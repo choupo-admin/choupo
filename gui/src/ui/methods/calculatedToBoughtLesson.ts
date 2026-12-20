@@ -67,14 +67,14 @@ export const CB_STEPS: readonly LessonStep[] = [
       { sym: "A_{\\mathrm{calc}}", means: "the area of the smallest bundle that delivers the duty", unit: "m2" },
       { sym: "Q", means: "the heat duty", unit: "W" },
       { sym: "U", means: "the {@overall-heat-transfer-coefficient|overall heat-transfer coefficient}, from the film coefficients, the wall and the declared fouling", unit: "W/(m2 K)" },
-      { sym: "F", means: "the correction of the log-mean temperature difference for the flow arrangement", unit: "–" },
+      { sym: "F", means: "the correction of the log-mean temperature difference for the flow arrangement", unit: "-" },
       { sym: "\\Delta T_{\\mathrm{lm}}", means: "the log-mean temperature difference of a counter-current exchanger", unit: "K" },
       { sym: "A_{\\mathrm{req}}", means: "the area required once the margin is added", unit: "m2" },
-      { sym: "m", means: "the margin the case declares, as a fraction of the duty", unit: "–" },
+      { sym: "m", means: "the margin the case declares, as a fraction of the duty", unit: "-" },
       { sym: "A_{\\mathrm{bought}}", means: "the installed area of the bundle that is bought", unit: "m2" },
       { sym: "d_{\\mathrm{o}}", means: "the outside diameter of a tube", unit: "m" },
       { sym: "L", means: "the tube length, one of the stock lengths", unit: "m" },
-      { sym: "N", means: "the number of tubes, a whole number", unit: "–" },
+      { sym: "N", means: "the number of tubes, a whole number", unit: "-" },
     ],
     derivation: [
       { step: "The rate equation of a bundle: the duty is the coefficient times the area times the corrected mean temperature difference.  The calculated area makes it equal to the duty.",
@@ -99,10 +99,10 @@ export const CB_STEPS: readonly LessonStep[] = [
     formula: String.raw`A_{\mathrm{bought}} = \min_{L \in S_L}\ \pi\,d_{\mathrm{o}}\,L\,N(L),\qquad D_{\mathrm{bought}} = \min\{D \in S_D : D \ge D_{\mathrm{bundle}}\}`,
     where: [
       { sym: "A_{\\mathrm{bought}}", means: "the installed area of the bought bundle", unit: "m2" },
-      { sym: "S_L", means: "the set of stock tube lengths the case declares", unit: "–" },
+      { sym: "S_L", means: "the set of stock tube lengths the case declares", unit: "-" },
       { sym: "d_{\\mathrm{o}}", means: "the outside diameter of a tube", unit: "m" },
       { sym: "L", means: "a stock tube length", unit: "m" },
-      { sym: "N(L)", means: "the smallest whole tube count that delivers the required duty on the length L", unit: "–" },
+      { sym: "N(L)", means: "the smallest whole tube count that delivers the required duty on the length L", unit: "-" },
       { sym: "D_{\\mathrm{bought}}", means: "the inside diameter of the shell bought", unit: "m" },
       { sym: "S_D", means: "the set of stock shell inside diameters the case declares", unit: "m" },
       { sym: "D_{\\mathrm{bundle}}", means: "the shell inside diameter the bundle needs, from the bundle diameter and the clearance", unit: "m" },
@@ -128,14 +128,14 @@ export const CB_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "A_{\\mathrm{bought}}", means: "the installed area of the bought bundle", unit: "m2" },
       { sym: "A_{\\mathrm{calc}}", means: "the calculated area of the first section", unit: "m2" },
-      { sym: "u", means: "the fraction by which the overall coefficient may fall below the one used", unit: "–" },
+      { sym: "u", means: "the fraction by which the overall coefficient may fall below the one used", unit: "-" },
       { sym: "Q_{\\mathrm{delivered}}", means: "the heat a bundle of area A delivers when the coefficient has fallen by u", unit: "W" },
       { sym: "A", means: "the area of a candidate bundle", unit: "m2" },
       { sym: "U", means: "the overall heat-transfer coefficient of the bought bundle", unit: "W/(m2 K)" },
-      { sym: "F", means: "the correction of the log-mean temperature difference", unit: "–" },
+      { sym: "F", means: "the correction of the log-mean temperature difference", unit: "-" },
       { sym: "\\Delta T_{\\mathrm{lm}}", means: "the log-mean temperature difference", unit: "K" },
       { sym: "Q", means: "the heat duty", unit: "W" },
-      { sym: "u_{\\max}", means: "the largest fall of the coefficient the bought bundle tolerates", unit: "–" },
+      { sym: "u_{\\max}", means: "the largest fall of the coefficient the bought bundle tolerates", unit: "-" },
     ],
     derivation: [
       { step: "If the true coefficient is the calculated one times one minus u, a bundle of area A delivers that fraction of the duty the calculated one would.",
@@ -152,6 +152,10 @@ export const CB_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Pipe: the next nominal size",
+    defines: [
+      { id: "nominal-pipe-size", name: "Nominal pipe size",
+        terms: ["nominal pipe size", "nominal size", "nominal sizes"] },
+    ],
     body: "A line is sized to a velocity window: fast enough to keep the line small and slow enough to avoid erosion and noise.  The window's ceiling \\(v_{\\max}\\) fixes the smallest bore, "
       + "and the line bought is the first nominal size of the list whose bore is at or above it.  Because the velocity at a constant flow falls with the square of the bore, the flow area the "
       + "bought line has over the minimum equals the ceiling over the actual velocity, less one.  The window of the chapter's case for a liquid discharge is declared in the case from "
@@ -160,7 +164,7 @@ export const CB_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "d_{\\min}", means: "the smallest inside diameter whose velocity does not pass the ceiling", unit: "m" },
       { sym: "\\dot V", means: "the volumetric flow, fixed by the process", unit: "m3/s" },
-      { sym: "\\pi", means: "the ratio of a circle's circumference to its diameter", unit: "–" },
+      { sym: "\\pi", means: "the ratio of a circle's circumference to its diameter", unit: "-" },
       { sym: "v_{\\max}", means: "the ceiling of the velocity window for the service", unit: "m/s" },
       { sym: "d", means: "the inside diameter of the bought line, from the engine's line list", unit: "m" },
       { sym: "v", means: "the velocity in the bought line, from the engine's line list", unit: "m/s" },
@@ -187,7 +191,7 @@ export const CB_STEPS: readonly LessonStep[] = [
     formula: String.raw`\begin{gathered}P_{\mathrm{rated}} = m_d\,P_{\mathrm{shaft}}\\ P_{\mathrm{frame}} = s\,\left\lceil P_{\mathrm{rated}}/s \right\rceil\end{gathered}`,
     where: [
       { sym: "P_{\\mathrm{rated}}", means: "the driver rating the sizer asks for", unit: "kW" },
-      { sym: "m_d", means: "the driver margin, as a factor on the shaft power", unit: "–" },
+      { sym: "m_d", means: "the driver margin, as a factor on the shaft power", unit: "-" },
       { sym: "P_{\\mathrm{shaft}}", means: "the shaft power the machine needs, from the engine", unit: "kW" },
       { sym: "P_{\\mathrm{frame}}", means: "the frame bought: the rating rounded up to a rung of the ladder", unit: "kW" },
       { sym: "s", means: "the step between rungs of the assumed ladder", unit: "kW" },
@@ -198,7 +202,7 @@ export const CB_STEPS: readonly LessonStep[] = [
       { step: "A ladder of equal steps has rungs at whole multiples of the step; the frame is the first rung at or above the rating.",
         eq: String.raw`P_{\mathrm{frame}} = s\,\left\lceil P_{\mathrm{rated}}/s \right\rceil` },
     ],
-    note: "In the engine (CompressorDesign.cpp), driverMargin is a declared assumption of 1.10 with its source note, and the rating is the margin times the greatest shaft power.  At the sizer's own margin "
+    note: "In the engine (CompressorDesign.cpp), driverMargin is a {@model-assumption|declared assumption} of 1.10 with its source note, and the rating is the margin times the greatest shaft power.  At the sizer's own margin "
       + "the rating of this chapter's arithmetic equals the engine's printed rating.  The engine prices no driver, so no cost is shown.  Standard motor frames follow a preferred series, not equal steps.",
   },
 ];

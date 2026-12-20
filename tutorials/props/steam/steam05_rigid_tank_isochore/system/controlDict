@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  steam05_rigid_tank_isochore --- run control.  See system/propsDict for what the
+  case evaluates and why.
+\*---------------------------------------------------------------------------*/
+
+application   choupoProps;
+description   "A sealed tank of water heated at constant volume: the saturation line of IAPWS-IF97 from 100 degC to 373.9 degC and the single-phase continuation on IAPWS-95 at three fills, the numbers behind the sealed-tank experiment of the chapter thermo-experiments.";
+verbosity     2;

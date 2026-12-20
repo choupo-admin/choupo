@@ -71,10 +71,10 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       { sym: "\\phi", means: "generalised Thiele modulus, on the volume-to-surface length", unit: "-" },
       { sym: "L_c", means: "characteristic dimension: half-thickness of the slab, radius of the cylinder or sphere", unit: "m" },
       { sym: "\\Lambda", means: "volume-to-surface length of the pellet", unit: "m" },
-      { sym: "V_p", means: "volume of the pellet", unit: "m³" },
-      { sym: "S_p", means: "external surface of the pellet through which the reactant enters", unit: "m²" },
+      { sym: "V_p", means: "volume of the pellet", unit: "m3" },
+      { sym: "S_p", means: "external surface of the pellet through which the reactant enters", unit: "m2" },
       { sym: "k", means: "first-order rate constant per unit pellet volume, a number declared by the case", unit: "1/s" },
-      { sym: "D_\\mathrm{eff}", means: "effective diffusivity of the reactant in the pore network", unit: "m²/s" },
+      { sym: "D_\\mathrm{eff}", means: "effective diffusivity of the reactant in the pore network", unit: "m2/s" },
     ],
     note: "Small \\(\\phi\\): diffusion is fast, and the whole pellet sees the surface concentration.  Large "
       + "\\(\\phi\\): reaction consumes the reactant near the surface and the interior is supplied at a much "
@@ -102,7 +102,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\varepsilon_p", means: "void fraction (porosity) of the pellet", unit: "-" },
       { sym: "\\tau", means: "tortuosity of the pore network", unit: "-" },
-      { sym: "D_\\mathrm{mol}", means: "molecular diffusivity of the reactant in the carrier fluid", unit: "m²/s" },
+      { sym: "D_\\mathrm{mol}", means: "molecular diffusivity of the reactant in the carrier fluid", unit: "m2/s" },
     ],
   },
   {
@@ -110,20 +110,20 @@ export const THIELE_STEPS: readonly LessonStep[] = [
     title: "Concentration profile",
     body: "A steady balance on a shell of the pellet equates diffusion, \\(D_\\mathrm{eff}\\) times the "
       + "divergence of the gradient, to first-order consumption, \\(k\\,c\\).  With \\(\\xi\\) the coordinate "
-      + "measured from the centre of the pellet (\\(\\xi = r/L_c\\)), \\(u = c/c_s\\) the concentration on the "
+      + "measured from the centre of the pellet (\\(\\xi = r/L_c\\)), \\(u = C/C_s\\) the concentration on the "
       + "external surface value, and primes denoting derivatives with respect to \\(\\xi\\), the balance is the "
       + "equation below.  The shape factor \\(s\\) is 0 for the slab, 1 for the cylinder and 2 for the sphere.  "
-      + "The surface concentration is the boundary condition (the external film is neglected), and the centre "
+      + "The surface concentration is the {@boundary-condition|boundary condition} (the external film is neglected), and the centre "
       + "carries the symmetry condition.  For a first-order rate the profile is positive everywhere: the interior "
-      + "is starved of reactant and keeps reacting, and a finite region with \\(c = 0\\) requires an order below "
+      + "is starved of reactant and keeps reacting, and a finite region with \\(C = 0\\) requires an order below "
       + "one.  The engine solves the problem numerically and also evaluates the closed form at the same nodes, so "
       + "the deviation of one from the other is published.  The numerical scheme is second-order central "
       + "differences on a uniform grid of an odd number of nodes; at the centre the singular term is removed by "
-      + "L'Hôpital's rule and the symmetry condition, which gives \\((1+s)\\,u'' = \\phi_c^2\\,u\\); the residual "
+      + "L'Hôpital's rule and the symmetry condition, which gives \\((1+s)\\,u'' = \\phi_c^2\\,u\\); the {@residual|residual} "
       + "is multiplied by \\(h^2\\) so that its entries are of order one, and {@newton-method|Newton's method} with a "
       + "{@finite-difference-jacobian|finite-difference} {@jacobian|Jacobian} converges in one step because the discretised problem is linear.  The "
       + "truncation error scales as \\((\\phi_c h)^2\\), and the engine announces when \\(\\phi_c h\\) exceeds "
-      + "0.25, the boundary layer of thickness \\(1/\\phi_c\\) then spanning a few cells.  The closed forms "
+      + "0.25, the {@boundary-layer|boundary layer} of thickness \\(1/\\phi_c\\) then spanning a few cells.  The closed forms "
       + "below are evaluated with rescaled exponentials and, for \\(I_0\\) and \\(I_1\\), with the ascending "
       + "power series, whose terms are all positive.  The centre value of the sphere is \\(\\phi_c/\\sinh\\phi_c\\).",
     formula: String.raw`u'' + \frac{s}{\xi}\,u' = \phi_c^2\,u \qquad u'(0) = 0 \qquad u(1) = 1`,
@@ -131,7 +131,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       { sym: "u", means: "concentration of the reactant divided by its value on the external surface", unit: "-" },
       { sym: "\\xi", means: "coordinate from the centre of the pellet, divided by the characteristic dimension", unit: "-" },
       { sym: "s", means: "shape factor: 0 for the slab, 1 for the cylinder, 2 for the sphere", unit: "-" },
-      { sym: "c_s", means: "reactant concentration on the external surface of the pellet", unit: "kmol/m³" },
+      { sym: "C_s", means: "reactant concentration on the external surface of the pellet, in kmol/m3 as the engine prints it", unit: "kmol/m3" },
       { sym: "I_0", means: "modified Bessel function of the first kind, order 0", unit: "-" },
     ],
     derivation: [
@@ -147,7 +147,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "over the pellet, to the rate it would deliver with the surface concentration everywhere.  For a "
       + "first-order rate it is the volume average of \\(u\\).  The engine computes it by two independent "
       + "routes from the same numerical field and publishes both: the volume integral by the composite "
-      + "Simpson rule (the reason the number of grid points is odd), and the surface flux, with \\(u'(1)\\) from "
+      + "Simpson rule (the reason the number of grid points is odd), and the surface {@flux|flux}, with \\(u'(1)\\) from "
       + "a second-order one-sided difference, since the whole rate must enter through the surface.  A third "
       + "value is the closed form below.  For the sphere, with \\(\\phi = \\phi_c/3\\), the closed form reads "
       + "\\(\\eta = (1/\\phi)\\,[1/\\tanh(3\\phi) - 1/(3\\phi)]\\), the expression the reactor models of the "
@@ -175,8 +175,8 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "kinetically controlled: the observed rate is the intrinsic rate, and conversion rises with catalyst "
       + "activity or temperature.  At large modulus \\(\\eta \\to (s+1)/\\phi_c = 1/\\phi\\) for every shape, "
       + "which is why the generalised modulus brings the three shapes together, and the pellet is diffusion "
-      + "controlled.  The observed rate per unit pellet volume, \\(\\eta k c_s\\), then tends to "
-      + "\\(\\sqrt{k\\,D_\\mathrm{eff}}\\,c_s/\\Lambda\\): it grows as the square root of \\(k\\), so doubling the "
+      + "controlled.  The observed rate per unit pellet volume, \\(\\eta k C_s\\), then tends to "
+      + "\\(\\sqrt{k\\,D_\\mathrm{eff}}\\,C_s/\\Lambda\\): it grows as the square root of \\(k\\), so doubling the "
       + "intrinsic activity raises the observed rate by the factor \\(\\sqrt{2} = 1.41\\), while halving "
       + "\\(\\Lambda\\) doubles it.  In the same regime the apparent activation energy falls towards half of the "
       + "intrinsic one when the temperature dependence of \\(D_\\mathrm{eff}\\) is negligible (a textbook "
@@ -194,19 +194,19 @@ export const THIELE_STEPS: readonly LessonStep[] = [
     ],
     body: "The Thiele modulus contains \\(k\\), the quantity an experiment sets out to establish.  The "
       + "Weisz-Prater criterion replaces \\(k\\) by the observed rate: \\(\\eta\\,\\phi^2\\) equals the observed "
-      + "rate per unit pellet volume multiplied by \\(\\Lambda^2\\) and divided by \\(D_\\mathrm{eff}\\,c_s\\), "
+      + "rate per unit pellet volume multiplied by \\(\\Lambda^2\\) and divided by \\(D_\\mathrm{eff}\\,C_s\\), "
       + "all measurable except \\(D_\\mathrm{eff}\\), which is an estimate from the porosity and tortuosity, so "
       + "the criterion is a judgement under the uncertainty of that estimate.  A value well below 1 indicates "
       + "kinetic control and a value well above 1 internal diffusion limitation; 1 is a screening value, since "
       + "the limitation grows smoothly through it.  The engine publishes \\(M_W = \\eta\\,\\phi^2\\) on "
       + "\\(\\Lambda\\), the generalised convention.  The conventional Weisz-Prater number is built on the "
-      + "radius, \\(C_\\mathrm{WP} = r_\\mathrm{obs}R^2/(D_\\mathrm{eff}c_s)\\), and for the sphere equals "
+      + "radius, \\(C_\\mathrm{WP} = r_\\mathrm{obs}R^2/(D_\\mathrm{eff}C_s)\\), and for the sphere equals "
       + "\\(9\\,M_W\\) because \\(\\Lambda = R/3\\).  Both conventions appear in the literature, and a "
       + "threshold taken from one and compared with a number of the other is off by an {@order-of-magnitude|order of magnitude}.",
-    formula: String.raw`M_W = \eta\,\phi^2 = \frac{r_\mathrm{obs}\,\Lambda^2}{D_\mathrm{eff}\,c_s}`,
+    formula: String.raw`M_W = \eta\,\phi^2 = \frac{r_\mathrm{obs}\,\Lambda^2}{D_\mathrm{eff}\,C_s}`,
     where: [
       { sym: "M_W", means: "generalised Weisz modulus, on the volume-to-surface length", unit: "-" },
-      { sym: "r_\\mathrm{obs}", means: "observed reaction rate per unit pellet volume", unit: "kmol/(m³ s)" },
+      { sym: "r_\\mathrm{obs}", means: "observed reaction rate per unit pellet volume", unit: "kmol/(m3 s)" },
     ],
   },
   {
@@ -227,12 +227,15 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "problem with an Arrhenius rate constant can have three steady states at one modulus and \\(\\eta > 1\\); "
       + "its answer is a set and a single curve cannot stand for it.  \\(\\beta\\) is the size of the "
       + "excursion that an Arrhenius factor would act on.",
-    formula: String.raw`T - T_s = \beta\,T_s\,(1 - u) \qquad \beta = \frac{(-\Delta H)\,D_\mathrm{eff}\,c_s}{k_\mathrm{eff}\,T_s}`,
+    formula: String.raw`T - T_s = \beta\,T_s\,(1 - u) \qquad \beta = \frac{(-\Delta H_\mathrm{rxn})\,D_\mathrm{eff}\,C_s}{k_\mathrm{eff}\,T_s}`,
     where: [
       { sym: "T", means: "local temperature in the pellet", unit: "K" },
       { sym: "T_s", means: "temperature on the external surface, prescribed by the case", unit: "K" },
       { sym: "\\beta", means: "Prater number: relative temperature excursion between surface and centre at \\(u = 0\\)", unit: "-" },
-      { sym: "\\Delta H", means: "heat of reaction per unit amount of reactant, negative for an exothermic reaction", unit: "J/kmol" },
+      { sym: "\\Delta H_\\mathrm{rxn}", means: "heat of reaction per mole of reactant, negative for an exothermic reaction.  The case's key "
+        + "heatOfReaction holds it per kilomole, in J/kmol; the page's one conversion (heatOfReactionKJPerMol of its facts "
+        + "module) divides that by a million.  With \\(C_s\\) in kmol/m3 the product of the two in \\(\\beta\\) is in MJ/m3",
+        unit: "kJ/mol" },
       { sym: "k_\\mathrm{eff}", means: "effective thermal conductivity of the pellet", unit: "W/(m K)" },
     ],
   },
@@ -248,14 +251,14 @@ export const THIELE_LIMITS: readonly LessonLimit[] = [
       + "consequence of the concentration field just solved; the rate constant does not rise where the pellet is "
       + "hotter.  The coupled non-isothermal pellet is outside the operation: with an Arrhenius rate it has up to "
       + "three steady states for one modulus and \\(\\eta\\) may exceed 1, so its answer is a set and a Newton "
-      + "iteration would return whichever root the initial guess was nearest.  First order is chosen because "
+      + "iteration would return whichever root the {@initial-estimate|initial guess} was nearest.  First order is chosen because "
       + "it supplies a closed form in all three geometries at once (cosh, \\(I_0\\), sinh), so the numerical "
       + "answer is checked against an oracle; other orders would leave the numerical answer unchecked.",
   },
   {
     id: "film",
     title: "External films",
-    body: "Every profile starts at \\(c/c_s = 1\\) on the surface by construction: the external mass-transfer "
+    body: "Every profile starts at \\(C/C_s = 1\\) on the surface by construction: the external mass-transfer "
       + "film is neglected, and a film resistance would stand in series with everything drawn.  The same holds "
       + "on the thermal side: \\(T_s\\) is prescribed and not computed from a bulk gas temperature, so no "
       + "heat-transfer coefficient, Nusselt correlation or pellet-to-gas energy balance enters, and the "
@@ -302,7 +305,7 @@ export const THIELE_LIMITS: readonly LessonLimit[] = [
   {
     id: "grid",
     title: "Resolution at large modulus",
-    body: "A run whose numerical answer misses the case's declared verification tolerance (field 1e-4 absolute, "
+    body: "A run whose numerical answer misses the case's declared verification {@convergence-criterion|tolerance} (field 1e-4 absolute, "
       + "\\(\\eta\\) 1e-4 relative) exits with failure, and the browser then returns no profile.  At a large rate "
       + "constant the cause is the grid: the boundary layer is of thickness \\(1/\\phi_c\\), and the remedy the "
       + "engine names is more grid points, the criterion being \\(\\phi_c h\\), which the engine computes and "

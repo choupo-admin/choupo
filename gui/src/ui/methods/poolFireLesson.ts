@@ -196,7 +196,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "fifth to a third for the fuels of this chapter, as thermal radiation in every direction.  A "
       + "receiver (a person, a wall, a vessel) takes a share of that radiation which falls with "
       + "distance: from a small source, as the inverse square of the distance.  Harm starts at a level "
-      + "of flux.  A person tolerates a low flux for minutes and is burned in seconds by a higher one; a "
+      + "of {@flux|flux}.  A person tolerates a low flux for minutes and is burned in seconds by a higher one; a "
       + "timber wall survives one flux and ignites at another.  A separation distance is therefore the "
       + "distance at which the flux has fallen to the level a given target bears.  The chapter builds "
       + "the flux from the fuel upward (the burning rate, the flame height, the emissive power), "
@@ -244,10 +244,10 @@ export const POOL_STEPS: readonly LessonStep[] = [
         + "catalogue record declares it (O2 is an element: zero)",
         unit: "J/mol" },
       { sym: "\\nu_{\\ce{O2}}", means: "the moles of O2 one mole of fuel "
-        + "takes", unit: "–" },
-      { sym: "a", means: "carbon atoms in the fuel molecule", unit: "–" },
-      { sym: "b", means: "hydrogen atoms in the fuel molecule", unit: "–" },
-      { sym: "c", means: "oxygen atoms in the fuel molecule", unit: "–" },
+        + "takes", unit: "-" },
+      { sym: "a", means: "carbon atoms in the fuel molecule", unit: "-" },
+      { sym: "b", means: "hydrogen atoms in the fuel molecule", unit: "-" },
+      { sym: "c", means: "oxygen atoms in the fuel molecule", unit: "-" },
       { sym: "\\Delta H_\\mathrm{v}", means: "the latent heat of "
         + "vaporisation at the temperature in brackets", unit: "J/mol" },
       { sym: "\\Delta H_\\mathrm{v,b}", means: "the latent heat at the "
@@ -307,7 +307,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { sym: "k", means: "the extinction coefficient of the flame gases; "
         + "only the product k beta is ever fitted", unit: "1/m" },
       { sym: "\\beta", means: "a mean-beam-length factor that turns the "
-        + "pool diameter into the flame's path length", unit: "–" },
+        + "pool diameter into the flame's path length", unit: "-" },
       { sym: "D", means: "the pool diameter", unit: "m" },
       { sym: "C_\\mathrm{B}", means: "the Burgess constant, 0.001",
         unit: "kg/(m2 s)" },
@@ -352,7 +352,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { sym: "\\dot{Q}", means: "the heat release rate of the fire",
         unit: "W" },
       { sym: "\\pi", means: "the circle constant: the pool is round",
-        unit: "–" },
+        unit: "-" },
     ],
   },
 
@@ -363,7 +363,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
     body: "To radiate, the flame needs a size, and the simplest shape that works is a cylinder on the "
       + "pool, as wide as the pool and as tall as the mean visible flame.  Thomas correlated the "
       + "height of flames over burning wood cribs with the burning flux made dimensionless by the air "
-      + "density and the speed a body falling through the diameter reaches.  Heskestad correlated it "
+      + "density and the velocity scale √(gD) of the diameter.  Heskestad correlated it "
       + "with the heat release rate alone, from pool fires and burners.  The two disagree, and "
       + "measurement decides between them: Example 4 sets both against the mean flame heights NIST "
       + "measured over 30 cm methanol and acetone pans and a 1 m methanol pan.  A methanol flame is "
@@ -416,7 +416,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\chi_\\mathrm{r}", means: "the radiative fraction: the part "
         + "of the heat release that leaves the fire as radiation",
-        unit: "–" },
+        unit: "-" },
       { sym: "E", means: "the surface emissive power of the flame's side",
         unit: "W/m2" },
       { sym: "E_\\mathrm{max}", means: "Mudan and Croce's emissive power of "
@@ -451,7 +451,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
     formula: String.raw`q = \frac{\tau\,\chi_\mathrm{r}\,\dot{Q}}{4\pi r^2}, \qquad r^2 = x^2 + \left(\frac{L}{2} - z\right)^2`,
     where: [
       { sym: "\\tau", means: "the atmospheric transmissivity: the part of "
-        + "the radiation the air lets through (see the section on transmissivity)", unit: "–" },
+        + "the radiation the air lets through (see the section on transmissivity)", unit: "-" },
       { sym: "r", means: "the distance from the point, half way up the "
         + "flame, to the receiver", unit: "m" },
       { sym: "z", means: "the receiver's height above the ground", unit: "m" },
@@ -462,6 +462,10 @@ export const POOL_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "Solid-flame model and the view factor",
+    defines: [
+      { id: "view-factor", name: "View factor",
+        terms: ["view factor", "view factors"] },
+    ],
     body: "The solid-flame model keeps the cylinder.  A receiver sees the flame's side under some "
       + "solid angle, and the fraction of the emitted radiation that reaches it is the view factor, a "
       + "geometric number between 0 and 1 that depends on where the receiver is and how it faces.  For "
@@ -476,14 +480,14 @@ export const POOL_STEPS: readonly LessonStep[] = [
     formula: String.raw`q = \tau\,F\,E`,
     where: [
       { sym: "F", means: "the view factor from the flame's side to the "
-        + "receiver", unit: "–" },
+        + "receiver", unit: "-" },
       { sym: "F_\\mathrm{V}", means: "the view factor from a cylinder whose "
-        + "base is level with a vertical receiver facing it", unit: "–" },
+        + "base is level with a vertical receiver facing it", unit: "-" },
       { sym: "S", means: "the receiver's distance from the axis over the "
-        + "pool radius", unit: "–" },
+        + "pool radius", unit: "-" },
       { sym: "h", means: "the cylinder's height over the pool radius",
-        unit: "–" },
-      { sym: "A", means: "an auxiliary group of S and h", unit: "–" },
+        unit: "-" },
+      { sym: "A", means: "an auxiliary group of S and h", unit: "-" },
       { sym: "H", means: "the height of the part of the flame on one side "
         + "of the receiver's level", unit: "m" },
     ],
@@ -537,7 +541,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { sym: "q_\\mathrm{point}", means: "the point-source flux",
         unit: "W/m2" },
       { sym: "\\chi_E", means: "the radiative fraction the solid flame's "
-        + "emissive power implies", unit: "–" },
+        + "emissive power implies", unit: "-" },
     ],
     derivation: [
       { step: "At the flame's surface, half way up (each half of the "

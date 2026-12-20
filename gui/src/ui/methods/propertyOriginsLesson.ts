@@ -70,7 +70,7 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
     title: "Measured, correlated and estimated values",
     body: "A measured value comes from an instrument and carries the uncertainty of the instrument and of the "
       + "sample: the normal boiling point, the critical temperature and pressure, the {@latent-heat|latent heat} at the boiling "
-      + "point, the enthalpy of formation (from calorimetry) and the third-law entropy (from heat capacities and "
+      + "point, the enthalpy of formation (from calorimetry) and the third-law {@entropy|entropy} (from heat capacities and "
       + "transition enthalpies integrated from low temperature).  The molar mass is a different case: it is the "
       + "sum of the standard atomic masses over the formula, with no model of the substance behind it.  A "
       + "correlated value is a parameter of an equation fitted to measurements; it describes the equation and "
@@ -121,7 +121,7 @@ export const ORIGINS_SECTIONS: readonly LessonStep[] = [
     body: "A group-contribution method postulates that a property of a molecule is a constant plus the sum of an "
       + "increment for every structural group present, each group counted as often as it occurs.  The increments "
       + "are obtained once, by regression over a training set of molecules whose property was measured: with the "
-      + "counts collected in a matrix, the sum of squared residuals is minimised by the normal equations of the "
+      + "counts collected in a matrix, the sum of squared {@residual|residuals} is minimised by the normal equations of the "
       + "derivation.  The postulate is first-order: the increment of a group does not depend on its neighbours, "
       + "so isomers with the same groups receive the same estimate, and a strong interaction between groups "
       + "(hydrogen bonding, conjugation) is outside it.  The method needs the structure and nothing else, "

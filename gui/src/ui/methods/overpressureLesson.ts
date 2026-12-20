@@ -137,7 +137,7 @@ export const OVERPRESSURE_OPENING = "A relief device is sized for the credible c
   + "The relieving pressure \\(P_1\\) is the set pressure, taken at the maximum allowable working pressure "
   + "(MAWP), plus the accumulation the pressure-vessel code allows: 10 % or 3 psi for one device, 16 % or "
   + "4 psi for several, 21 % for fire.  The area follows from the critical or subcritical gas equation, the "
-  + "liquid equation, or, for fire, from the heat input \\(Q = C F A_\\mathrm{wet}^{0.82}\\) divided by the "
+  + "liquid equation, or, for fire, from the heat input \\(\\dot Q = C F A_\\mathrm{wet}^{0.82}\\) divided by the "
   + "latent heat.  The fluid properties at the relieving state (compressibility factor, ratio of specific "
   + "heats, boiling temperature, latent heat) are the engine's; the sizing arithmetic is this chapter's, "
   + "held to the worked examples of API 520 through the open implementation that reproduces them.  "
@@ -167,8 +167,8 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "millimetre many times faster than a kilogram of vapour, so a "
       + "vapour load several times smaller than a liquid one can need the "
       + "larger valve.  API 520's own worked examples show the size of the "
-      + "effect: the liquid of Example 5 is about fifteen times the mass "
-      + "flow of the gas of Example 1, and needs the smaller area (two "
+      + "effect: the liquid of API 520's Example 5 is about fifteen times the mass "
+      + "flow of the gas of API 520's Example 1, and needs the smaller area (two "
       + "different services, set side by side only for that).  In the acetone drum of Examples 3 and 4 a fire and a pump blocked into the drum are two causes, and Example 5 shows which one governs.  The engine's reliefValve sizer "
       + "takes the governing scenario the same way, by the largest area "
       + "(src/postProcessing/sizing/ReliefValveSize.cpp:567).  A cause whose "
@@ -187,7 +187,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
         + "device is sized for: that of the governing scenario", unit: "mm2" },
       { sym: "A_s", means: "the area cause s needs to pass its own flow at "
         + "its own relieving state", unit: "mm2" },
-      { sym: "s", means: "one credible cause (a scenario)", unit: "–" },
+      { sym: "s", means: "one credible cause (a scenario)", unit: "-" },
       { sym: "W_s", means: "the rate that one credible cause s would push "
         + "through the device", unit: "kg/h" },
       { sym: "P_{1,s}", means: "the relieving pressure of cause s, absolute "
@@ -251,14 +251,14 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "wetted area of the vessel, which is the larger and so the conservative figure.  The "
       + "exponent below 1 is the empirical admission that a big vessel is "
       + "not engulfed as evenly as a small one.",
-    formula: String.raw`Q = C\, F\, A_\mathrm{wet}^{0.82}, \qquad W = \frac{Q}{\lambda}`,
+    formula: String.raw`\dot Q = C\, F\, A_\mathrm{wet}^{0.82}, \qquad W = \frac{\dot Q}{\lambda}`,
     where: [
-      { sym: "Q", means: "the heat the fire puts into the liquid", unit: "W" },
+      { sym: "\\dot Q", means: "the heat the fire puts into the liquid, positive into the liquid", unit: "W" },
       { sym: "C", means: "the API 521 coefficient: 21 000 or 34 500 in "
         + "Btu/h with A in ft2 (43 190 or 70 960 in W with A in m2)",
         unit: "W/m to the power 1.64" },
       { sym: "F", means: "the environment factor: 1 for a bare vessel",
-        unit: "–" },
+        unit: "-" },
       { sym: "A_\\mathrm{wet}", means: "the wetted surface the fire can "
         + "reach", unit: "m2" },
       { sym: "\\lambda", means: "the {@latent-heat|latent heat} of the liquid at the "
@@ -289,9 +289,9 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "the relieving pressure, not the operating one, so its latent heat "
       + "and composition shift; and a reboiler that loses its own heat "
       + "medium at the same moment makes less vapour.",
-    formula: String.raw`W = \frac{Q_\mathrm{c}}{\lambda}`,
+    formula: String.raw`W = \frac{\dot Q_\mathrm{c}}{\lambda}`,
     where: [
-      { sym: "Q_\\mathrm{c}", means: "the condenser duty that is lost",
+      { sym: "\\dot Q_\\mathrm{c}", means: "the condenser duty that is lost",
         unit: "W" },
     ],
   },
@@ -343,11 +343,15 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Operating, design, set and relieving pressure",
+    defines: [
+      { id: "set-pressure", name: "Set pressure",
+        terms: ["set pressure"] },
+    ],
     body: "Four pressures, and they are four different quantities.  The "
       + "operating pressure is where the process runs.  The design pressure "
       + "is what the designer chooses to design the vessel for, above the "
       + "operating pressure with a margin so that normal swings do not lift "
-      + "the device; the Design Guide's rule of thumb, the larger of 10 % "
+      + "the device; the Design Guide's {@design-heuristic|rule of thumb}, the larger of 10 % "
       + "and 1.7 bar above the operating pressure, gives a preliminary "
       + "design pressure and nothing more.  The maximum allowable working "
       + "pressure (MAWP) is a property of the built vessel: what its actual "
@@ -381,7 +385,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "P_1", means: "the relieving pressure, absolute", unit: "Pa" },
       { sym: "a", means: "the allowed accumulation: 0.10 one device, 0.16 "
-        + "several, 0.21 fire", unit: "–" },
+        + "several, 0.21 fire", unit: "-" },
       { sym: "\\mathrm{MAWP}", means: "the maximum allowable working "
         + "pressure of the built vessel, gauge -- assumed in this chapter, "
         + "never derived from the rule of thumb", unit: "Pa g" },
@@ -395,6 +399,10 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Relief devices and back pressure",
+    defines: [
+      { id: "back-pressure", name: "Back pressure",
+        terms: ["back pressure"] },
+    ],
     body: "A conventional spring-loaded valve holds its disc shut with a "
       + "spring; whatever pressure sits on the outlet side pushes on the "
       + "disc too, so back pressure changes when it opens and how far it "
@@ -424,7 +432,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
     formula: String.raw`K_\mathrm{c} = 0.9 \;\; \text{(disc + valve, not certified together)}`,
     where: [
       { sym: "K_\\mathrm{c}", means: "the combination factor: 1 for a valve "
-        + "alone", unit: "–" },
+        + "alone", unit: "-" },
     ],
   },
   // ---- Part 3: sizing ----------------------------------------------------
@@ -450,7 +458,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { step: "An ideal gas expanding isentropically from rest at P1 and T1 "
         + "chokes when the throat pressure falls to the critical ratio.",
         eq: String.raw`\frac{P_\mathrm{cf}}{P_1} = \left(\frac{2}{k+1}\right)^{\frac{k}{k-1}}` },
-      { step: "The mass flux at the throat then depends only on the "
+      { step: "The mass {@flux|flux} at the throat then depends only on the "
         + "upstream state.",
         eq: String.raw`\dot{m}_\mathrm{t} = P_1 \sqrt{\frac{k\, M}{Z\, R\, T} \left(\frac{2}{k+1}\right)^{\frac{k+1}{k-1}}}` },
       { step: "The valve passes a fraction of the ideal nozzle's flow.",
@@ -465,18 +473,18 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "A", means: "the effective discharge area the valve needs",
         unit: "mm2" },
       { sym: "C", means: "the critical-flow coefficient, a function of k",
-        unit: "–" },
+        unit: "-" },
       { sym: "K_\\mathrm{d}", means: "the effective discharge coefficient: "
         + "0.975 for preliminary sizing of a gas valve, 0.62 for a rupture "
-        + "disc alone", unit: "–" },
+        + "disc alone", unit: "-" },
       { sym: "K_\\mathrm{b}", means: "the back-pressure correction "
-        + "(1 for a conventional valve within its limit)", unit: "–" },
+        + "(1 for a conventional valve within its limit)", unit: "-" },
       { sym: "T", means: "the relieving temperature", unit: "K" },
-      { sym: "Z", means: "the compressibility factor at relieving "
-        + "conditions", unit: "–" },
+      { sym: "Z", means: "the {@compressibility-factor|compressibility factor} at relieving "
+        + "conditions", unit: "-" },
       { sym: "M", means: "the molar mass of the gas", unit: "kg/kmol" },
       { sym: "k", means: "the ratio of specific heats Cp/Cv (ideal gas)",
-        unit: "–" },
+        unit: "-" },
       { sym: "P_\\mathrm{cf}", means: "the critical flow pressure at the "
         + "throat", unit: "kPa" },
       { sym: "\\dot{m}_\\mathrm{t}", means: "the choked mass flux at the throat of the ideal nozzle",
@@ -510,8 +518,8 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
     formula: String.raw`A = \frac{17.9\, W}{F_2\, K_\mathrm{d}\, K_\mathrm{c}} \sqrt{\frac{T\, Z}{M\, P_1 (P_1 - P_2)}}, \qquad F_2 = \sqrt{\frac{k}{k-1}\, r^{2/k} \frac{1 - r^{(k-1)/k}}{1 - r}}`,
     where: [
       { sym: "P_2", means: "the back pressure, absolute", unit: "kPa" },
-      { sym: "F_2", means: "the subcritical flow coefficient", unit: "–" },
-      { sym: "r", means: "the ratio P2/P1", unit: "–" },
+      { sym: "F_2", means: "the subcritical flow coefficient", unit: "-" },
+      { sym: "r", means: "the ratio P2/P1", unit: "-" },
     ],
   },
   {
@@ -548,8 +556,8 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "reach and which is not the same thing as either: once the "
       + "vaporising vena contracta limits the flow, a lower outlet pressure "
       + "no longer raises it, even with the outlet still above the vapour "
-      + "pressure (the letdown chapter puts the ammonia throttle's choke at "
-      + "about 5.39 bar against a vapour pressure of 2.124 bar).  An area "
+      + "pressure (the letdown chapter's ammonia throttle chokes at an outlet "
+      + "pressure well above the vapour pressure of its liquid).  An area "
       + "sized on the whole difference p1 - p2 is then too small, because "
       + "the flow it was sized for never arrives.  A liquid drawn from a "
       + "drum is saturated at the drum's pressure, so relieved to a lower "
@@ -566,10 +574,10 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "Q_\\mathrm{L}", means: "the liquid flow to relieve",
         unit: "L/min" },
       { sym: "K_\\mathrm{w}", means: "the back-pressure correction of a "
-        + "balanced valve in liquid service", unit: "–" },
-      { sym: "K_\\mathrm{v}", means: "the viscosity correction", unit: "–" },
+        + "balanced valve in liquid service", unit: "-" },
+      { sym: "K_\\mathrm{v}", means: "the viscosity correction", unit: "-" },
       { sym: "G", means: "the specific gravity: liquid density over that of "
-        + "water", unit: "–" },
+        + "water", unit: "-" },
       { sym: "p_1", means: "the relieving pressure, gauge", unit: "kPa g" },
       { sym: "p_2", means: "the back pressure, gauge", unit: "kPa g" },
     ],
@@ -648,7 +656,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "W_\\mathrm{disposal}", means: "the rate the knock-out drum, "
         + "flare or scrubber can take", unit: "kg/h" },
       { sym: "v", means: "each relief device that one cause opens at the "
-        + "same time into the same disposal system", unit: "–" },
+        + "same time into the same disposal system", unit: "-" },
       { sym: "W_v", means: "the rate device v passes in that cause", unit: "kg/h" },
     ],
   },
@@ -699,13 +707,13 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "equations are not in this chapter: neither Leung's papers nor the "
       + "standard's annex could be read for it, and a correlation copied "
       + "from memory is the false source this project refuses to publish.",
-    formula: String.raw`W = \frac{Q_\mathrm{r}}{x\, \lambda}`,
+    formula: String.raw`W = \frac{\dot Q_\mathrm{r}}{x\, \lambda}`,
     where: [
-      { sym: "Q_\\mathrm{r}", means: "the power the runaway releases at the "
+      { sym: "\\dot Q_\\mathrm{r}", means: "the power the runaway releases at the "
         + "relieving temperature while the vent holds the pressure -- a "
         + "rate, set by the kinetics there", unit: "W" },
       { sym: "x", means: "the mass fraction of vapour in what the vent "
-        + "passes, taken constant", unit: "–" },
+        + "passes, taken constant", unit: "-" },
     ],
     note: "The formula is a restricted estimate of latent-heat removal, "
       + "not a sizing method: under its hypotheses (constant power, no "
@@ -717,7 +725,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   {
     n: 14,
     title: "Accumulation, energy and the vent",
-    body: "The process-safety chapter computed the MTSR of a batch whose "
+    body: "The process-safety chapter computed the {@mtsr|MTSR} of a batch whose "
       + "cooling fails, and stopped at the boiling point: the engine's "
       + "batch reactor has no vapour phase, and in Stoessel's classes 3 and "
       + "4 the boiling can be the barrier, provided the condenser or vent "
@@ -736,28 +744,28 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "accumulation.  The integral below holds only if the main reaction "
       + "runs to completion and nothing else reacts (no secondary "
       + "decomposition, no further dosing).  Dosing the reactant so that "
-      + "little of it is ever there to run away -- the inherently safer "
+      + "little of it is ever there to run away -- the {@inherently-safer-design|inherently safer} "
       + "answer of that chapter -- still helps the vent: less energy may never "
       + "bring the mass to the relieving pressure at all, and with less "
       + "reactant present a reaction of positive order is slower at any "
       + "given temperature.  How much smaller the vent becomes is a kinetic "
       + "question, which a rate measured by adiabatic calorimetry answers "
       + "and the accumulation alone does not.",
-    formula: String.raw`E_\mathrm{ac} = X_\mathrm{ac}\, n_\mathrm{A}\, (-\Delta H_\mathrm{r}) = \int Q_\mathrm{r}\, \mathrm{d}t`,
+    formula: String.raw`E_\mathrm{ac} = X_\mathrm{ac}\, n_\mathrm{A}\, (-\Delta H_\mathrm{r}) = \int \dot Q_\mathrm{r}\, \mathrm{d}t`,
     where: [
       { sym: "E_\\mathrm{ac}", means: "the energy the accumulation holds: "
         + "what the unreacted reactant would release reacting completely",
         unit: "J" },
       { sym: "X_\\mathrm{ac}", means: "the accumulation: the fraction of all "
         + "the {@limiting-reactant|limiting reactant} the batch will receive that is in the "
-        + "vessel, unreacted, when the cooling fails (the process-safety chapter's accumulation)", unit: "–" },
+        + "vessel, unreacted, when the cooling fails (the process-safety chapter's accumulation)", unit: "-" },
       { sym: "n_\\mathrm{A}", means: "the moles of the limiting reactant the "
         + "whole batch receives", unit: "mol" },
       { sym: "\\Delta H_\\mathrm{r}", means: "the heat of reaction per mole "
         + "of the limiting reactant (negative: exothermic)", unit: "J/mol" },
     ],
     note: "The integral runs over the runaway, from the failure to the end "
-      + "of the reaction; the vent must handle the largest value Q_r takes "
+      + "of the reaction; the vent must handle the largest value \\(\\dot Q_\\mathrm{r}\\) takes "
       + "while it is open, which the integral does not fix.",
   },
 ];

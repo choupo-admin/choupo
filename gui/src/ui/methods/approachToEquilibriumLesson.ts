@@ -67,10 +67,10 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
       + "statement the model admits: a species that is listed is available to the minimisation, and one that "
       + "is not listed cannot form, however favourable its formation.  The element-potential construction is "
       + "developed in the chapter on the Claus furnace; this chapter takes it as given.",
-    formula: String.raw`\min_{n \ge 0}\; G(T,P,n) = \sum_i n_i\,\mu_i(T,P,n)
+    formula: String.raw`\min_{n \ge 0}\; \dot G(T,P,n) = \sum_i n_i\,\mu_i(T,P,n)
 \qquad \text{subject to} \qquad A\,n = b`,
     where: [
-      { sym: "G", means: "total Gibbs energy of the outlet mixture, the quantity minimised", unit: "J/s" },
+      { sym: "\\dot G", means: "total Gibbs energy flow of the outlet mixture, the quantity minimised", unit: "J/s" },
       { sym: "n", means: "vector of outlet molar flows, one entry per candidate species: the unknown", unit: "mol/s" },
       { sym: "n_i", means: "outlet molar flow of species i, one component of n", unit: "mol/s" },
       { sym: "\\mu_i", means: "{@chemical-potential|chemical potential} of species i in the outlet mixture; for an ideal gas the "
@@ -86,7 +86,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
       { sym: "\\pi_j", means: "element potential of element j ({@lagrange-multiplier|Lagrange multiplier} of its balance), in units of RT" },
       { sym: "y_i", means: "mole fraction of species i in the outlet gas", unit: "mol/mol" },
       { sym: "P_0", means: "reference pressure of the standard state, 1 bar", unit: "Pa" },
-      { sym: "g^\\circ_i", means: "standard Gibbs energy of pure species i as an ideal gas", unit: "J/mol" },
+      { sym: "g^\\circ_i", means: "molar standard Gibbs energy of pure species i as an ideal gas", unit: "J/mol" },
       { sym: "g^{\\mathrm{eff}}_i", means: "effective standard Gibbs energy of species i in units of RT" },
       { sym: "\\varphi_i", means: "fugacity coefficient of species i in the outlet gas; 1 for an ideal-gas package" },
     ],
@@ -140,14 +140,14 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
       + "horizontal distance on a plot of conversion against temperature.",
     formula: String.raw`\begin{aligned}
 n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
-H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
+\dot H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
 \end{aligned}`,
     where: [
       { sym: "\\Delta T", means: "temperature approach to equilibrium, declared as temperatureApproach in the "
         + "operation block of the reactor; zero, the default, is true equilibrium", unit: "K" },
       { sym: "n_\\mathrm{eq}", means: "equilibrium composition function: the minimiser of step 1 at the "
         + "temperature and pressure it is given", unit: "mol/s" },
-      { sym: "H", means: "enthalpy flow carried by the outlet stream, on the elements and formation datum of "
+      { sym: "\\dot H", means: "enthalpy flow carried by the outlet stream, on the elements and formation datum of "
         + "the engine; the quantity the energy balance and the downstream exchangers use", unit: "J/s" },
       { sym: "h_i", means: "{@partial-molar-property|partial molar enthalpy} of species i, at the physical temperature and pressure and "
         + "not at the shifted one", unit: "J/mol" },
@@ -196,7 +196,7 @@ H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
       { sym: "X_\\mathrm{eq}", means: "equilibrium conversion, or a monotone measure of it such as the "
         + "equilibrium mole fraction of the product", unit: "mol/mol" },
       { sym: "K", means: "{@equilibrium-constant|equilibrium constant} of the reaction whose thermicity is in question; a Gibbs reactor "
-        + "forms none, and the van 't Hoff equation serves for the sign alone", unit: "activity based, dimensionless" },
+        + "forms none, and the van 't Hoff equation serves for the sign alone", unit: "- (activity based)" },
       { sym: "R", means: "gas constant", unit: "J/(mol K)" },
     ],
     derivation: [
@@ -246,8 +246,9 @@ H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
       + "operation and, since 2026-09-27, the equilibriumReactor, which takes a declared reaction list and "
       + "reads the approach per reaction on the same sign rule (EquilibriumReactor.cpp; the chapter on "
       + "declared pathways treats it).  A case that declares an approach can mean only this definition.  The "
-      + "pellet effectiveness factor η is a separate quantity and is absent: the kinetic reactors evaluate "
-      + "the rate at bulk conditions, which is η = 1, and say so without judging it (CatalystPellet.cpp).  It "
+      + "pellet effectiveness factor η is a separate quantity: the kinetic reactors take η = 1, evaluating "
+      + "the rate at bulk conditions, and say so without judging it (CatalystPellet.cpp), and the engine "
+      + "computes η for a pellet in the thielePellet operation (chapter on the {@thiele-modulus|Thiele modulus}).  It "
       + "is the next step beyond the equilibrium reactor, the one that turns an assumed approach into a "
       + "predicted one.",
     formula: String.raw`\eta_\mathrm{eq} = \frac{X}{X_\mathrm{eq}(T,\,P)}
@@ -279,7 +280,7 @@ H &= \sum_i n_i\, h_i(T,\, P) && \text{the state is priced here}
       + "and not of the plant.  A first-pass model of a converter is therefore one Gibbs reactor at the outlet "
       + "temperature with an approach, and its duty is the heat the intercoolers remove.  The number of beds, "
       + "their inlet temperatures against the catalyst limit and their catalyst volumes are questions of "
-      + "rate, which a kinetic plug-flow reactor answers: in Choupo, plant/ammoniaReactor04_kineticSizing.",
+      + "rate, which a kinetic {@plug-flow-reactor|plug-flow reactor} answers: in Choupo, plant/ammoniaReactor04_kineticSizing.",
     formula: String.raw`\begin{aligned}
 A\,n_k &= A\,n_\mathrm{feed} = b, \qquad k = 1,\dots,N\\
 n_N &= n_\mathrm{eq}\big(T_N + \Delta T,\; P;\; b\big)
@@ -350,7 +351,7 @@ export const APPROACH_LIMITS: readonly LessonLimit[] = [
     title: "Equivalence of the two constructions",
     body: "The outlet composition depends on the evaluation temperature only through the standard Gibbs "
       + "energies and, in a real-gas package, through the fugacity coefficients (gibbsGasSolve in "
-      + "GibbsMethod.cpp builds the residual from g_eff, ln(P/P0) and the atom matrix alone, and g_eff equals "
+      + "GibbsMethod.cpp builds the {@residual|residual} from g_eff, ln(P/P0) and the atom matrix alone, and g_eff equals "
       + "g°/RT when the package is ideal).  Both witnesses of the figure run at 1 bar with fugacityModel "
       + "idealGas, so the coefficients are 1 and a shifted run and a declared approach agree to every digit "
       + "the engine prints.  Under a real equation of state they differ: a declared approach evaluates the "

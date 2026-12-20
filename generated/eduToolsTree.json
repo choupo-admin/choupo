@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 151,
+      "chapterCount": 164,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -29,10 +29,22 @@
           "href": "/app/?workspace=methods&tool=run-log"
         },
         {
+          "tool": "logic-and-measurement",
+          "label": "Proof and assumption",
+          "why": "The verdicts of the laws that hold for any input, the assumed numbers that only a measurement gives, and where the band breaks.",
+          "href": "/app/?workspace=methods&tool=logic-and-measurement"
+        },
+        {
           "tool": "process-formulation",
           "label": "Process formulation",
           "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
           "href": "/app/?workspace=methods&tool=process-formulation"
+        },
+        {
+          "tool": "recycle-and-purge",
+          "label": "Recycle and purge",
+          "why": "Two boundaries around a loop: recycle ratio, conversion per pass and overall, the purge of an inert, the bypass.",
+          "href": "/app/?workspace=methods&tool=recycle-and-purge"
         },
         {
           "tool": "thermodynamic-system",
@@ -61,7 +73,7 @@
         {
           "tool": "thermo-experiments",
           "label": "Experiments",
-          "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
+          "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
         },
         {
@@ -81,6 +93,18 @@
           "label": "Steam cycle",
           "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
           "href": "/app/?workspace=methods&tool=rankine-cycle"
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "label": "Heat pump",
+          "why": "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes.",
+          "href": "/app/?workspace=methods&tool=heat-pump-cycle"
+        },
+        {
+          "tool": "cold-from-heat",
+          "label": "Cold from heat",
+          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
+          "href": "/app/?workspace=methods&tool=cold-from-heat"
         },
         {
           "tool": "two-roots",
@@ -165,6 +189,12 @@
           "label": "Validity",
           "why": "Consistency of the data, fit windows, extrapolation, and the partition between two liquids.",
           "href": "/app/?workspace=methods&tool=fitted-model-limits"
+        },
+        {
+          "tool": "reaction-equilibrium",
+          "label": "Reaction equilibrium",
+          "why": "The extent, the slope of the Gibbs energy, the equilibrium constant, the quotient and the element balances of one reaction, read on two runs of the engine.",
+          "href": "/app/?workspace=methods&tool=reaction-equilibrium"
         },
         {
           "tool": "standard-state",
@@ -269,6 +299,12 @@
           "href": "/app/?workspace=methods&tool=what-is-exergy"
         },
         {
+          "tool": "local-balance",
+          "label": "Local balances and fluxes",
+          "why": "The balance on a small volume, the three flux laws, boundary conditions and the flux at a wall, read on a catalyst pellet the engine solves.",
+          "href": "/app/?workspace=methods&tool=local-balance"
+        },
+        {
           "tool": "dimensionless-groups",
           "label": "Dimensionless groups",
           "why": "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare, and where each is defined.",
@@ -345,6 +381,12 @@
           "label": "Mechanism",
           "why": "Methane mechanism assembled from library reactions, checked against a shock tube.",
           "href": "/app/?workspace=methods&tool=methane-assembly"
+        },
+        {
+          "tool": "unit-operation-principle",
+          "label": "The principle of a unit operation",
+          "why": "Purity, recovery, separation factor, separating agent, equilibrium stage and countercurrent contact, on one feed taken to a flash, a shortcut design and a column.",
+          "href": "/app/?workspace=methods&tool=unit-operation-principle"
         },
         {
           "tool": "flow-in-a-line",
@@ -455,6 +497,12 @@
           "href": "/app/?workspace=methods&tool=column-design"
         },
         {
+          "tool": "reboiler-condenser-choice",
+          "label": "Reboiler and condenser",
+          "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
+          "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+        },
+        {
           "tool": "feed-stage",
           "label": "Feed",
           "why": "Optimum feed stage, and the penalty of a misplaced feed.",
@@ -465,6 +513,12 @@
           "label": "Batch",
           "why": "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation).",
           "href": "/app/?workspace=methods&tool=rayleigh"
+        },
+        {
+          "tool": "steam-distillation",
+          "label": "Steam",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
           "tool": "equilibrium-or-rate-based",
@@ -587,10 +641,10 @@
           "href": "/app/?workspace=methods&tool=psychro"
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "label": "Equilibrium",
           "why": "The moisture content a solid dries toward in a given gas, and what sets it.",
-          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
+          "href": "/app/?workspace=methods&tool=equilibrium-moisture"
         },
         {
           "tool": "drying",
@@ -605,10 +659,10 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
-          "href": "/app/?workspace=methods&tool=why-did-it-not-dry"
+          "href": "/app/?workspace=methods&tool=dryer-diagnosis"
         },
         {
           "tool": "membrane-separation",
@@ -641,6 +695,12 @@
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
         },
         {
+          "tool": "product-to-investment",
+          "label": "From product to investment",
+          "why": "The product and its capacity, the economic potential, the order of the design decisions and the investment decision, read on one appraised plant.",
+          "href": "/app/?workspace=methods&tool=product-to-investment"
+        },
+        {
           "tool": "route-screening",
           "label": "Route",
           "why": "Screening routes to a product, cheapest filter first.",
@@ -659,10 +719,10 @@
           "href": "/app/?workspace=methods&tool=pinch-composite"
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
-          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
+          "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         },
         {
           "tool": "calculated-to-bought",
@@ -693,6 +753,12 @@
           "label": "Batch plant",
           "why": "Lots, limiting cycle time, campaigns and yearly hours of a batch plant.",
           "href": "/app/?workspace=methods&tool=campaign-plan"
+        },
+        {
+          "tool": "economics-from-zero",
+          "label": "Books from zero",
+          "why": "The income statement, cash-flow statement and balance sheet of one plant, one change at a time.",
+          "href": "/app/?workspace=methods&tool=economics-from-zero"
         },
         {
           "tool": "front-end-loading",
@@ -729,6 +795,12 @@
           "label": "Demand",
           "why": "Three demand forecasts on one history, set beside two engine runs.",
           "href": "/app/?workspace=methods&tool=demand-forecast"
+        },
+        {
+          "tool": "chemical-competition",
+          "label": "Competition",
+          "why": "Cost curve, marginal producer and the price it sets, with the capacity cycle.",
+          "href": "/app/?workspace=methods&tool=chemical-competition"
         },
         {
           "tool": "patent-expiry",
@@ -821,6 +893,12 @@
           "href": "/app/?workspace=methods&tool=bund"
         },
         {
+          "tool": "equations-to-result",
+          "label": "From equations to a result",
+          "why": "The residual, the iteration and its order, the tolerance and a measurement's uncertainty, read on the engine's own tables.",
+          "href": "/app/?workspace=methods&tool=equations-to-result"
+        },
+        {
           "tool": "property-origins",
           "label": "Origins",
           "why": "Measured, correlated and estimated property values",
@@ -849,6 +927,12 @@
           "label": "Fit and verdict",
           "why": "Fit, held-out test and verdict of a binary pair, run live.",
           "href": "/app/?workspace=methods&tool=sentence-to-decision"
+        },
+        {
+          "tool": "choosing-a-model",
+          "label": "Model choice",
+          "why": "What a model asks and what it gives, for one decision: counts, deviations, cost and where each is wrong.",
+          "href": "/app/?workspace=methods&tool=choosing-a-model"
         },
         {
           "tool": "linear-algebra-without-pain",
@@ -933,13 +1017,13 @@
         "edutools",
         "how-choupo-works"
       ],
-      "line": "The case a run reads and the log it writes: the two pages to open before any other.",
-      "intro": "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Two chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, and the run log.",
+      "line": "The case a run reads, the log it writes and what the result is worth: the pages to open first.",
+      "intro": "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Three chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, the run log, and what the verdicts of a run prove and what the numbers only assume.",
       "entry": "case-assembly",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -952,6 +1036,12 @@
           "label": "Run log",
           "why": "Header, unit traces, verdicts and exit codes of an engine run.",
           "href": "/app/?workspace=methods&tool=run-log"
+        },
+        {
+          "tool": "logic-and-measurement",
+          "label": "Proof and assumption",
+          "why": "The verdicts of the laws that hold for any input, the assumed numbers that only a measurement gives, and where the band breaks.",
+          "href": "/app/?workspace=methods&tool=logic-and-measurement"
         }
       ],
       "toWrite": [],
@@ -970,17 +1060,40 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 1,
+      "chapterCount": 2,
       "chapters": [
         {
           "tool": "process-formulation",
           "label": "Process formulation",
           "why": "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet.",
           "href": "/app/?workspace=methods&tool=process-formulation"
+        },
+        {
+          "tool": "recycle-and-purge",
+          "label": "Recycle and purge",
+          "why": "Two boundaries around a loop: recycle ratio, conversion per pass and overall, the purge of an inert, the bypass.",
+          "href": "/app/?workspace=methods&tool=recycle-and-purge"
         }
       ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "logic-and-measurement",
+          "why": "Closure is not validity: a decanter whose every balance closes while the second liquid is lost."
+        },
+        {
+          "tool": "tank-response",
+          "why": "Accumulation: the same tank with the term a steady balance sets to zero, a ramp with a pump and a first-order lag for a tracer."
+        },
+        {
+          "tool": "reactor-balances",
+          "why": "The balance with reaction: in, out, generation and accumulation of a species in a reactor."
+        },
+        {
+          "tool": "thermodynamic-system",
+          "why": "The mass, energy and entropy balances of a system and its boundary."
+        }
+      ]
     },
     {
       "id": "balance-equations",
@@ -991,7 +1104,7 @@
         "balance-equations"
       ],
       "line": null,
-      "intro": null,
+      "intro": "The balances of a boundary one at a time: total mass, each component, each element and energy, with and without reaction.  The balances of a boundary without reaction are the entry chapter of this branch; the balance with reaction opens Reaction engineering.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -1010,7 +1123,7 @@
         "accumulation"
       ],
       "line": null,
-      "intro": null,
+      "intro": "The term a steady balance sets to zero: a tank that fills, empties or changes composition with time.  Its chapter is the entry of the branch on dynamics, the tank in time.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -1029,15 +1142,35 @@
         "recycle-purge-bypass"
       ],
       "line": null,
-      "intro": null,
+      "intro": "A stream that returns gives a flowsheet two boundaries.  What the balance of each says: the feed of the reactor, the conversion per pass and overall, the exit of an inert by a purge, and the bypass as the same splitter joined downstream.",
       "entry": null,
       "sequence": false,
       "lookup": false,
-      "published": false,
-      "chapterCount": 0,
-      "chapters": [],
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "recycle-and-purge",
+          "label": "Recycle and purge",
+          "why": "Two boundaries around a loop: recycle ratio, conversion per pass and overall, the purge of an inert, the bypass.",
+          "href": "/app/?workspace=methods&tool=recycle-and-purge"
+        }
+      ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "limiting-reactant",
+          "why": "The fresh-feed ratio against the reactor-inlet ratio of a loop with a purge."
+        },
+        {
+          "tool": "tear-streams",
+          "why": "How a loop is solved: the stream that is cut and iterated."
+        },
+        {
+          "tool": "wegstein",
+          "why": "Acceleration of the iteration on a recycle stream."
+        }
+      ]
     },
     {
       "id": "thermo",
@@ -1052,7 +1185,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 39,
+      "chapterCount": 42,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1081,7 +1214,7 @@
         {
           "tool": "thermo-experiments",
           "label": "Experiments",
-          "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
+          "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
         },
         {
@@ -1101,6 +1234,18 @@
           "label": "Steam cycle",
           "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
           "href": "/app/?workspace=methods&tool=rankine-cycle"
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "label": "Heat pump",
+          "why": "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes.",
+          "href": "/app/?workspace=methods&tool=heat-pump-cycle"
+        },
+        {
+          "tool": "cold-from-heat",
+          "label": "Cold from heat",
+          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
+          "href": "/app/?workspace=methods&tool=cold-from-heat"
         },
         {
           "tool": "two-roots",
@@ -1185,6 +1330,12 @@
           "label": "Validity",
           "why": "Consistency of the data, fit windows, extrapolation, and the partition between two liquids.",
           "href": "/app/?workspace=methods&tool=fitted-model-limits"
+        },
+        {
+          "tool": "reaction-equilibrium",
+          "label": "Reaction equilibrium",
+          "why": "The extent, the slope of the Gibbs energy, the equilibrium constant, the quotient and the element balances of one reaction, read on two runs of the engine.",
+          "href": "/app/?workspace=methods&tool=reaction-equilibrium"
         },
         {
           "tool": "standard-state",
@@ -1335,7 +1486,7 @@
         {
           "tool": "thermo-experiments",
           "label": "Experiments",
-          "why": "A prediction typed first, then the engine's reading: the adiabatic piston, reversible against sudden.",
+          "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
         },
         {
@@ -1357,12 +1508,12 @@
         "pure-fluids-cycles"
       ],
       "line": null,
-      "intro": "The states of one substance, the saturation line, quality and latent heat, and the steam power cycle that crosses the dome: the entry chapter first, then the cycle.",
+      "intro": "The states of one substance, the saturation line, quality and latent heat, the steam power cycle that crosses the dome and the same cycle run backwards as a heat pump: the entry chapter first, then the two cycles.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "pure-fluid-states",
@@ -1375,6 +1526,18 @@
           "label": "Steam cycle",
           "why": "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams.",
           "href": "/app/?workspace=methods&tool=rankine-cycle"
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "label": "Heat pump",
+          "why": "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes.",
+          "href": "/app/?workspace=methods&tool=heat-pump-cycle"
+        },
+        {
+          "tool": "cold-from-heat",
+          "label": "Cold from heat",
+          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
+          "href": "/app/?workspace=methods&tool=cold-from-heat"
         }
       ],
       "toWrite": [],
@@ -1664,12 +1827,18 @@
       ],
       "line": null,
       "intro": "The enthalpy and the standard state behind every equilibrium constant, the enthalpy of reaction and its temperature, the maps of equilibrium composition, equilibrium over declared reactions, the element potentials by which a Gibbs reactor solves, and two worked instances: the Claus furnace and synthesis gas.",
-      "entry": null,
+      "entry": "reaction-equilibrium",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 7,
+      "chapterCount": 8,
       "chapters": [
+        {
+          "tool": "reaction-equilibrium",
+          "label": "Reaction equilibrium",
+          "why": "The extent, the slope of the Gibbs energy, the equilibrium constant, the quotient and the element balances of one reaction, read on two runs of the engine.",
+          "href": "/app/?workspace=methods&tool=reaction-equilibrium"
+        },
         {
           "tool": "standard-state",
           "label": "Standard state",
@@ -1713,13 +1882,7 @@
           "href": "/app/?workspace=methods&tool=syngas"
         }
       ],
-      "toWrite": [
-        {
-          "id": "reaction-equilibrium",
-          "title": "Entry: extent of reaction and Gibbs energy",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": [
         {
           "tool": "approach-to-equilibrium",
@@ -1890,13 +2053,19 @@
         "transport"
       ],
       "line": "Local balances and the fluxes of momentum, heat and mass; dimensional analysis carries the lab to the plant.",
-      "intro": null,
-      "entry": null,
+      "intro": "The balance on a small volume and the three flux laws, then the dimensionless groups and time scales that carry a laboratory result to the plant.",
+      "entry": "local-balance",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 4,
+      "chapterCount": 5,
       "chapters": [
+        {
+          "tool": "local-balance",
+          "label": "Local balances and fluxes",
+          "why": "The balance on a small volume, the three flux laws, boundary conditions and the flux at a wall, read on a catalyst pellet the engine solves.",
+          "href": "/app/?workspace=methods&tool=local-balance"
+        },
         {
           "tool": "dimensionless-groups",
           "label": "Dimensionless groups",
@@ -1922,13 +2091,7 @@
           "href": "/app/?workspace=methods&tool=orders-of-magnitude"
         }
       ],
-      "toWrite": [
-        {
-          "id": "local-balance",
-          "title": "Entry: local balance, convection, molecular transport, fluxes, gradients, boundary conditions (flux laws; nu and alpha are defined in dimensionless-groups)",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -1989,6 +2152,14 @@
         {
           "tool": "one-flux-many-units",
           "why": "Film coefficients, Henry constants, overall coefficients and reaction in the film."
+        },
+        {
+          "tool": "psychro",
+          "why": "Humid-gas properties and the psychrometric chart: the state of the gas where heat and mass cross one film at once."
+        },
+        {
+          "tool": "merkel",
+          "why": "Heat and mass at once in a cooling tower: the enthalpy driving force."
         }
       ]
     },
@@ -2001,7 +2172,7 @@
         "momentum-transport"
       ],
       "line": null,
-      "intro": null,
+      "intro": "Shear stress and the velocity profile of a fluid in a tube, and the friction factor that follows from them.  The balance of a whole line is in Fluid movement.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -2020,7 +2191,7 @@
         "heat-transfer"
       ],
       "line": null,
-      "intro": null,
+      "intro": "Conduction through a wall, convection at a film and radiation, and the resistances in series that give an overall coefficient.  The exchanger built on them is in Heating and cooling.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -2039,7 +2210,7 @@
         "mass-transfer"
       ],
       "line": null,
-      "intro": null,
+      "intro": "Diffusion, the film coefficient of each phase and the overall coefficient between two phases.  The coefficients are developed where the packed column uses them, in Absorption and extraction.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -2058,7 +2229,7 @@
         "simultaneous-transport"
       ],
       "line": null,
-      "intro": null,
+      "intro": "Heat and mass crossing one film at once: the wet-bulb temperature, the Lewis relation and the enthalpy driving force of a cooling tower.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -2301,12 +2472,18 @@
       ],
       "line": "Moving fluids, heating and cooling, the separations, and the operations with solids.",
       "intro": null,
-      "entry": null,
+      "entry": "unit-operation-principle",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 49,
+      "chapterCount": 52,
       "chapters": [
+        {
+          "tool": "unit-operation-principle",
+          "label": "The principle of a unit operation",
+          "why": "Purity, recovery, separation factor, separating agent, equilibrium stage and countercurrent contact, on one feed taken to a flash, a shortcut design and a column.",
+          "href": "/app/?workspace=methods&tool=unit-operation-principle"
+        },
         {
           "tool": "flow-in-a-line",
           "label": "Line",
@@ -2416,6 +2593,12 @@
           "href": "/app/?workspace=methods&tool=column-design"
         },
         {
+          "tool": "reboiler-condenser-choice",
+          "label": "Reboiler and condenser",
+          "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
+          "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+        },
+        {
           "tool": "feed-stage",
           "label": "Feed",
           "why": "Optimum feed stage, and the penalty of a misplaced feed.",
@@ -2426,6 +2609,12 @@
           "label": "Batch",
           "why": "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation).",
           "href": "/app/?workspace=methods&tool=rayleigh"
+        },
+        {
+          "tool": "steam-distillation",
+          "label": "Steam",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
           "tool": "equilibrium-or-rate-based",
@@ -2548,10 +2737,10 @@
           "href": "/app/?workspace=methods&tool=psychro"
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "label": "Equilibrium",
           "why": "The moisture content a solid dries toward in a given gas, and what sets it.",
-          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
+          "href": "/app/?workspace=methods&tool=equilibrium-moisture"
         },
         {
           "tool": "drying",
@@ -2566,10 +2755,10 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
-          "href": "/app/?workspace=methods&tool=why-did-it-not-dry"
+          "href": "/app/?workspace=methods&tool=dryer-diagnosis"
         },
         {
           "tool": "membrane-separation",
@@ -2602,13 +2791,33 @@
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
         }
       ],
-      "toWrite": [
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "unit-operation-principle-entry",
+      "title": "The principle of a unit operation",
+      "path": [
+        "edutools",
+        "unit-operations",
+        "unit-operation-principle-entry"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
         {
-          "id": "unit-operation-principle",
-          "title": "Entry: feed, product specifications, the transformation wanted, the physical principle (a feed, a purity and a recovery)",
-          "backlog": null
+          "tool": "unit-operation-principle",
+          "label": "The principle of a unit operation",
+          "why": "Purity, recovery, separation factor, separating agent, equilibrium stage and countercurrent contact, on one feed taken to a flash, a shortcut design and a column.",
+          "href": "/app/?workspace=methods&tool=unit-operation-principle"
         }
       ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -2748,7 +2957,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 36,
+      "chapterCount": 38,
       "chapters": [
         {
           "tool": "column-system",
@@ -2793,6 +3002,12 @@
           "href": "/app/?workspace=methods&tool=column-design"
         },
         {
+          "tool": "reboiler-condenser-choice",
+          "label": "Reboiler and condenser",
+          "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
+          "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+        },
+        {
           "tool": "feed-stage",
           "label": "Feed",
           "why": "Optimum feed stage, and the penalty of a misplaced feed.",
@@ -2803,6 +3018,12 @@
           "label": "Batch",
           "why": "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation).",
           "href": "/app/?workspace=methods&tool=rayleigh"
+        },
+        {
+          "tool": "steam-distillation",
+          "label": "Steam",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
           "tool": "equilibrium-or-rate-based",
@@ -2925,10 +3146,10 @@
           "href": "/app/?workspace=methods&tool=psychro"
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "label": "Equilibrium",
           "why": "The moisture content a solid dries toward in a given gas, and what sets it.",
-          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
+          "href": "/app/?workspace=methods&tool=equilibrium-moisture"
         },
         {
           "tool": "drying",
@@ -2943,10 +3164,10 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
-          "href": "/app/?workspace=methods&tool=why-did-it-not-dry"
+          "href": "/app/?workspace=methods&tool=dryer-diagnosis"
         },
         {
           "tool": "membrane-separation",
@@ -2980,12 +3201,12 @@
         "distillation"
       ],
       "line": null,
-      "intro": "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
+      "intro": "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, steam distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
       "entry": "column-system",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 13,
+      "chapterCount": 15,
       "chapters": [
         {
           "tool": "column-system",
@@ -3030,6 +3251,12 @@
           "href": "/app/?workspace=methods&tool=column-design"
         },
         {
+          "tool": "reboiler-condenser-choice",
+          "label": "Reboiler and condenser",
+          "why": "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers.",
+          "href": "/app/?workspace=methods&tool=reboiler-condenser-choice"
+        },
+        {
           "tool": "feed-stage",
           "label": "Feed",
           "why": "Optimum feed stage, and the penalty of a misplaced feed.",
@@ -3040,6 +3267,12 @@
           "label": "Batch",
           "why": "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation).",
           "href": "/app/?workspace=methods&tool=rayleigh"
+        },
+        {
+          "tool": "steam-distillation",
+          "label": "Steam",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
           "tool": "equilibrium-or-rate-based",
@@ -3085,7 +3318,7 @@
           "why": "Control structures of a two-product column and its temperature-sensing tray."
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "why": "The measured splitter with a heat pump: its exergy before and after, and where the steam's exergy goes."
         }
       ]
@@ -3251,10 +3484,10 @@
           "href": "/app/?workspace=methods&tool=psychro"
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "label": "Equilibrium",
           "why": "The moisture content a solid dries toward in a given gas, and what sets it.",
-          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
+          "href": "/app/?workspace=methods&tool=equilibrium-moisture"
         },
         {
           "tool": "drying",
@@ -3269,10 +3502,10 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
-          "href": "/app/?workspace=methods&tool=why-did-it-not-dry"
+          "href": "/app/?workspace=methods&tool=dryer-diagnosis"
         }
       ],
       "toWrite": [],
@@ -3441,12 +3674,18 @@
       ],
       "line": "From the product and the capacity to the route, the integration and the investment decision.",
       "intro": null,
-      "entry": null,
+      "entry": "product-to-investment",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 18,
+      "chapterCount": 21,
       "chapters": [
+        {
+          "tool": "product-to-investment",
+          "label": "From product to investment",
+          "why": "The product and its capacity, the economic potential, the order of the design decisions and the investment decision, read on one appraised plant.",
+          "href": "/app/?workspace=methods&tool=product-to-investment"
+        },
         {
           "tool": "route-screening",
           "label": "Route",
@@ -3466,10 +3705,10 @@
           "href": "/app/?workspace=methods&tool=pinch-composite"
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
-          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
+          "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         },
         {
           "tool": "calculated-to-bought",
@@ -3500,6 +3739,12 @@
           "label": "Batch plant",
           "why": "Lots, limiting cycle time, campaigns and yearly hours of a batch plant.",
           "href": "/app/?workspace=methods&tool=campaign-plan"
+        },
+        {
+          "tool": "economics-from-zero",
+          "label": "Books from zero",
+          "why": "The income statement, cash-flow statement and balance sheet of one plant, one change at a time.",
+          "href": "/app/?workspace=methods&tool=economics-from-zero"
         },
         {
           "tool": "front-end-loading",
@@ -3538,6 +3783,12 @@
           "href": "/app/?workspace=methods&tool=demand-forecast"
         },
         {
+          "tool": "chemical-competition",
+          "label": "Competition",
+          "why": "Cost curve, marginal producer and the price it sets, with the capacity cycle.",
+          "href": "/app/?workspace=methods&tool=chemical-competition"
+        },
+        {
           "tool": "patent-expiry",
           "label": "Patent expiry",
           "why": "Price erosion, generic volume and the economics of an expiring patent.",
@@ -3556,13 +3807,33 @@
           "href": "/app/?workspace=methods&tool=sines-pta"
         }
       ],
-      "toWrite": [
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "product-to-investment-entry",
+      "title": "From product to investment",
+      "path": [
+        "edutools",
+        "design-economics",
+        "product-to-investment-entry"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
         {
-          "id": "product-to-investment",
-          "title": "Entry: from the product and the capacity to the route, the integration and the investment decision",
-          "backlog": null
+          "tool": "product-to-investment",
+          "label": "From product to investment",
+          "why": "The product and its capacity, the economic potential, the order of the design decisions and the investment decision, read on one appraised plant.",
+          "href": "/app/?workspace=methods&tool=product-to-investment"
         }
       ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -3625,14 +3896,18 @@
           "href": "/app/?workspace=methods&tool=pinch-composite"
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
-          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
+          "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         }
       ],
       "toWrite": [],
       "seeAlso": [
+        {
+          "tool": "heat-pump-cycle",
+          "why": "The machine behind a heat pump on a column: the cycle, its coefficient of performance and its Carnot bound, on ammonia."
+        },
         {
           "tool": "what-is-exergy",
           "why": "Exergy of heat and of a stream, its destruction, second-law efficiency."
@@ -3679,6 +3954,10 @@
         {
           "tool": "dryer-selection",
           "why": "Dryer types by feed form, heat sensitivity, scale, mode and heat supply."
+        },
+        {
+          "tool": "reboiler-condenser-choice",
+          "why": "Reboiler routes and condenser variants on one column, by the engine's areas and limits."
         },
         {
           "tool": "rules-of-thumb",
@@ -3759,13 +4038,19 @@
         "economics"
       ],
       "line": null,
-      "intro": "Nine chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand and patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+      "intro": "Eleven chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 11,
       "chapters": [
+        {
+          "tool": "economics-from-zero",
+          "label": "Books from zero",
+          "why": "The income statement, cash-flow statement and balance sheet of one plant, one change at a time.",
+          "href": "/app/?workspace=methods&tool=economics-from-zero"
+        },
         {
           "tool": "front-end-loading",
           "label": "Stages and estimate classes",
@@ -3801,6 +4086,12 @@
           "label": "Demand",
           "why": "Three demand forecasts on one history, set beside two engine runs.",
           "href": "/app/?workspace=methods&tool=demand-forecast"
+        },
+        {
+          "tool": "chemical-competition",
+          "label": "Competition",
+          "why": "Cost curve, marginal producer and the price it sets, with the capacity cycle.",
+          "href": "/app/?workspace=methods&tool=chemical-competition"
         },
         {
           "tool": "patent-expiry",
@@ -3888,7 +4179,12 @@
         }
       ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "thermometer-trust",
+          "why": "Instrumentation: what a temperature sensor reports, its scale and the limits of agreement between two instruments."
+        }
+      ]
     },
     {
       "id": "tank-response-entry",
@@ -3925,7 +4221,7 @@
         "identification"
       ],
       "line": null,
-      "intro": null,
+      "intro": "A process model read from a test on the plant: the reaction curve of a step, a gain, a time constant and a dead time, and a sequence of pulses when a step is too costly.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -3944,7 +4240,7 @@
         "instrumentation"
       ],
       "line": null,
-      "intro": null,
+      "intro": "What a loop sees and what it moves: the sensor with its range, accuracy and lag, the transmitter and the final control element.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -4111,7 +4407,12 @@
         }
       ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "operator-panels",
+          "why": "The alarm as a layer of protection: limits, priorities and the operator's panel."
+        }
+      ]
     },
     {
       "id": "inherent-safety",
@@ -4153,7 +4454,7 @@
         "scenarios-layers"
       ],
       "line": null,
-      "intro": null,
+      "intro": "From a deviation to its consequence: the scenarios of a plant section and the independent layers, from the control loop and the alarm to the relief device and the bund, that stand between them.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -4265,13 +4566,19 @@
         "computation-data"
       ],
       "line": "From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.",
-      "intro": null,
-      "entry": null,
+      "intro": "The entry chapter on residuals, iteration and measurement, then property data, regression, solvers and optimisation.",
+      "entry": "equations-to-result",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 14,
+      "chapterCount": 16,
       "chapters": [
+        {
+          "tool": "equations-to-result",
+          "label": "From equations to a result",
+          "why": "The residual, the iteration and its order, the tolerance and a measurement's uncertainty, read on the engine's own tables.",
+          "href": "/app/?workspace=methods&tool=equations-to-result"
+        },
         {
           "tool": "property-origins",
           "label": "Origins",
@@ -4301,6 +4608,12 @@
           "label": "Fit and verdict",
           "why": "Fit, held-out test and verdict of a binary pair, run live.",
           "href": "/app/?workspace=methods&tool=sentence-to-decision"
+        },
+        {
+          "tool": "choosing-a-model",
+          "label": "Model choice",
+          "why": "What a model asks and what it gives, for one decision: counts, deviations, cost and where each is wrong.",
+          "href": "/app/?workspace=methods&tool=choosing-a-model"
         },
         {
           "tool": "linear-algebra-without-pain",
@@ -4357,13 +4670,7 @@
           "href": "/app/?workspace=methods&tool=interior-point"
         }
       ],
-      "toWrite": [
-        {
-          "id": "equations-to-result",
-          "title": "Entry: from equations and measurements to a verifiable result; F(x) = 0, residual, error, convergence",
-          "backlog": null
-        }
-      ],
+      "toWrite": [],
       "seeAlso": []
     },
     {
@@ -4418,12 +4725,12 @@
         "regression-validation"
       ],
       "line": null,
-      "intro": "What a fitted parameter is worth by least squares, and the path from a request to a fitted and tested binary pair with its verdict.",
+      "intro": "What a fitted parameter is worth by least squares, the path from a request to a fitted and tested binary pair with its verdict, and the choice between models by what each asks and gives.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
         {
           "tool": "least-squares",
@@ -4436,10 +4743,20 @@
           "label": "Fit and verdict",
           "why": "Fit, held-out test and verdict of a binary pair, run live.",
           "href": "/app/?workspace=methods&tool=sentence-to-decision"
+        },
+        {
+          "tool": "choosing-a-model",
+          "label": "Model choice",
+          "why": "What a model asks and what it gives, for one decision: counts, deviations, cost and where each is wrong.",
+          "href": "/app/?workspace=methods&tool=choosing-a-model"
         }
       ],
       "toWrite": [],
       "seeAlso": [
+        {
+          "tool": "logic-and-measurement",
+          "why": "What a run proves for any input and what only a measurement gives, before any fit is read."
+        },
         {
           "tool": "sle-pair",
           "why": "NRTL pair fitted to the solubility of a solid."
@@ -4625,10 +4942,26 @@
       "id": "thermodynamic-system",
       "home": "thermodynamics",
       "family": "thermodynamics",
-      "referencedFrom": []
+      "referencedFrom": [
+        "balances"
+      ]
     },
     {
       "id": "rankine-cycle",
+      "home": "pure-fluids-cycles",
+      "family": "pure-fluids-cycles",
+      "referencedFrom": []
+    },
+    {
+      "id": "heat-pump-cycle",
+      "home": "pure-fluids-cycles",
+      "family": "pure-fluids-cycles",
+      "referencedFrom": [
+        "energy-integration"
+      ]
+    },
+    {
+      "id": "cold-from-heat",
       "home": "pure-fluids-cycles",
       "family": "pure-fluids-cycles",
       "referencedFrom": []
@@ -4664,7 +4997,9 @@
       "id": "thermometer-trust",
       "home": "thermodynamics",
       "family": "thermodynamics",
-      "referencedFrom": []
+      "referencedFrom": [
+        "control"
+      ]
     },
     {
       "id": "property-origins",
@@ -4795,6 +5130,18 @@
       "referencedFrom": []
     },
     {
+      "id": "chemical-competition",
+      "home": "economics",
+      "family": "economics",
+      "referencedFrom": []
+    },
+    {
+      "id": "choosing-a-model",
+      "home": "regression-validation",
+      "family": "regression-validation",
+      "referencedFrom": []
+    },
+    {
       "id": "orders-of-magnitude",
       "home": "modelling",
       "family": "modelling",
@@ -4822,7 +5169,24 @@
       "id": "tank-response",
       "home": "tank-response-entry",
       "family": null,
+      "referencedFrom": [
+        "balances"
+      ]
+    },
+    {
+      "id": "recycle-and-purge",
+      "home": "recycle-purge-bypass",
+      "family": null,
       "referencedFrom": []
+    },
+    {
+      "id": "logic-and-measurement",
+      "home": "how-choupo-works",
+      "family": "how-choupo-works",
+      "referencedFrom": [
+        "balances",
+        "regression-validation"
+      ]
     },
     {
       "id": "column-case-study",
@@ -4831,11 +5195,19 @@
       "referencedFrom": []
     },
     {
-      "id": "distillation-not-the-villain",
+      "id": "column-exergy-heat-pump",
       "home": "energy-integration",
       "family": "energy-integration",
       "referencedFrom": [
         "distillation"
+      ]
+    },
+    {
+      "id": "reboiler-condenser-choice",
+      "home": "distillation",
+      "family": "distillation",
+      "referencedFrom": [
+        "sizing-selection"
       ]
     },
     {
@@ -4847,9 +5219,45 @@
       ]
     },
     {
+      "id": "reaction-equilibrium",
+      "home": "chemical-equilibrium",
+      "family": "chemical-equilibrium",
+      "referencedFrom": []
+    },
+    {
       "id": "ionic-solutions",
       "home": "electrolyte-solutions",
       "family": "electrolyte-solutions",
+      "referencedFrom": []
+    },
+    {
+      "id": "economics-from-zero",
+      "home": "economics",
+      "family": "economics",
+      "referencedFrom": []
+    },
+    {
+      "id": "unit-operation-principle",
+      "home": "unit-operation-principle-entry",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "local-balance",
+      "home": "transport",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "product-to-investment",
+      "home": "product-to-investment-entry",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "equations-to-result",
+      "home": "computation-data",
+      "family": null,
       "referencedFrom": []
     },
     {
@@ -4953,7 +5361,7 @@
       "referencedFrom": []
     },
     {
-      "id": "which-towel-dries-first",
+      "id": "equilibrium-moisture",
       "home": "drying",
       "family": "drying",
       "referencedFrom": []
@@ -4964,6 +5372,7 @@
       "family": "drying",
       "referencedFrom": [
         "mixtures-phase-equilibrium",
+        "modelling",
         "heat"
       ]
     },
@@ -5122,10 +5531,18 @@
       "id": "merkel",
       "home": "heat",
       "family": "heat",
-      "referencedFrom": []
+      "referencedFrom": [
+        "modelling"
+      ]
     },
     {
       "id": "rayleigh",
+      "home": "distillation",
+      "family": "distillation",
+      "referencedFrom": []
+    },
+    {
+      "id": "steam-distillation",
       "home": "distillation",
       "family": "distillation",
       "referencedFrom": []
@@ -5160,7 +5577,9 @@
       "id": "reactor-balances",
       "home": "reactors",
       "family": "reactors",
-      "referencedFrom": []
+      "referencedFrom": [
+        "balances"
+      ]
     },
     {
       "id": "levenspiel",
@@ -5201,6 +5620,7 @@
       "home": "ideal-reactors",
       "family": "reactors",
       "referencedFrom": [
+        "recycle-purge-bypass",
         "flowsheets"
       ]
     },
@@ -5234,7 +5654,7 @@
       ]
     },
     {
-      "id": "why-did-it-not-dry",
+      "id": "dryer-diagnosis",
       "home": "drying",
       "family": "drying",
       "referencedFrom": []
@@ -5343,7 +5763,9 @@
       "id": "operator-panels",
       "home": "alarms-diagnosis",
       "family": "alarms-diagnosis",
-      "referencedFrom": []
+      "referencedFrom": [
+        "safety"
+      ]
     },
     {
       "id": "data-reconciliation",
@@ -5357,7 +5779,9 @@
       "id": "tear-streams",
       "home": "flowsheets",
       "family": "flowsheets",
-      "referencedFrom": []
+      "referencedFrom": [
+        "recycle-purge-bypass"
+      ]
     },
     {
       "id": "linear-algebra-without-pain",
@@ -5375,7 +5799,9 @@
       "id": "wegstein",
       "home": "flowsheets",
       "family": "flowsheets",
-      "referencedFrom": []
+      "referencedFrom": [
+        "recycle-purge-bypass"
+      ]
     },
     {
       "id": "active-set-qp",

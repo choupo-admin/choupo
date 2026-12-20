@@ -61,7 +61,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     body: "The system is a liquid mixture of \\(N\\) components in contact with its vapour, at a temperature "
       + "\\(T\\) and a pressure \\(P\\) held fixed.  Matter passes between the phases until the {@gibbs-energy|Gibbs energy} "
       + "of the whole is at its lowest, and there the {@chemical-potential|chemical potential} of every component is the same in "
-      + "both phases.  The chemical potential is awkward to use, because it tends to minus infinity as a "
+      + "both phases, the {@equilibrium-criterion|criterion of equilibrium}.  The chemical potential is awkward to use, because it tends to minus infinity as a "
       + "component vanishes; Lewis (1901) replaced it by the {@fugacity|fugacity}, a pressure that carries the same "
       + "information and has the ideal-gas value \\(y_i P\\) in the limit of low pressure.  The condition is "
       + "then written as the equality of fugacities, one equation for each component, and it is the one "
@@ -118,7 +118,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       { sym: "\\varphi_i^{\\mathrm{sat}}", means: "Fugacity coefficient of pure component i, saturated vapour at T.", unit: "-" },
       { sym: "\\varphi_i^{\\mathrm{V}}", means: "Fugacity coefficient of component i in the vapour mixture.", unit: "-" },
       { sym: "\\varphi_i^{\\mathrm{L}}", means: "Fugacity coefficient of component i in the liquid mixture, liquid root of the equation of state.", unit: "-" },
-      { sym: "v_i^{\\mathrm{L}}", means: "Molar volume of pure liquid i, taken constant between Psat and P.", unit: "m^3/mol" },
+      { sym: "v_i^{\\mathrm{L}}", means: "Molar volume of pure liquid i, taken constant between Psat and P.", unit: "m3/mol" },
       { sym: "R", means: "Gas constant.", unit: "J/(mol K)" },
       { sym: "K_i", means: "Equilibrium ratio of component i, y_i / x_i.", unit: "-" },
     ],
@@ -311,7 +311,7 @@ export const MIXTURE_LIMITS: readonly { id: string; title: string; body: string 
   {
     id: "finite-differences",
     title: "Gibbs-Duhem by finite differences",
-    body: "The check differentiates the engine's rows at a step of the scan.  Its residual is a "
+    body: "The check differentiates the engine's rows at a step of the scan.  Its {@residual|residual} is a "
       + "truncation error of the step, not an error of the engine: it falls with the square of the step "
       + "and is not zero.  A test of experimental data uses the integrated form over the whole composition "
       + "range, not this local one.",

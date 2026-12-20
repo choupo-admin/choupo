@@ -1,0 +1,267 @@
+{
+ "_comment": "REAL ENGINE OUTPUT, primary build, 2026-12-19 (C747 P8 unit-operation-principle): choupoSolve on three runs of ONE declared feed (50 + 50 kmol/h benzene + toluene, 370 K, 101 325 Pa): tutorials/steady/flash/flash01_benzene_toluene with the feed 50/50 and the flash pressure 101325 Pa; tutorials/steady/distillation/shortcut01_benzene_toluene with the feed temperature 370 K; tutorials/steady/distillation/column01_benzene_toluene as shipped. Each entry: the streams, the unit KPIs, the energy boundary and the component molar masses of the result block of the run log, unedited.",
+ "flash": {
+  "converged": true,
+  "streams": {
+   "feed": {
+    "F": 0.0277777777778,
+    "T": 370,
+    "P": 101325,
+    "vf": 0.697241895187,
+    "H": 64065.3879889,
+    "H_kW": 1779.5941108,
+    "F_mass": 2.36465277778,
+    "F_solid_mass": 0,
+    "composition": {
+     "benzene": 0.5,
+     "toluene": 0.5
+    }
+   },
+   "liquid": {
+    "F": 0.00840994735591,
+    "T": 370,
+    "P": 101325,
+    "vf": 0,
+    "H": 35949.7570868,
+    "H_kW": 302.335564558,
+    "F_mass": 0.733914940356,
+    "F_solid_mass": 0,
+    "composition": {
+     "benzene": 0.347438276861,
+     "toluene": 0.652561723139
+    }
+   },
+   "vapor": {
+    "F": 0.0193678304219,
+    "T": 370,
+    "P": 101325,
+    "vf": 1,
+    "H": 76273.8269629,
+    "H_kW": 1477.25854624,
+    "F_mass": 1.63073783742,
+    "F_solid_mass": 0,
+    "composition": {
+     "benzene": 0.566245729758,
+     "toluene": 0.433754270242
+    }
+   }
+  },
+  "kpis": {
+   "flash01": {
+    "F_alpha": 0.00840994735591,
+    "F_beta": 0.0193678304219,
+    "F_in": 0.0277777777778,
+    "K_benzene": 1.62977359568,
+    "K_toluene": 0.664694625599,
+    "P": 101325,
+    "Q": 0,
+    "Q_kW": 0,
+    "T": 370,
+    "V_over_F": 0.697241895187,
+    "phaseSet": 0
+   }
+  },
+  "globalEnergyBoundary": {
+   "H_feeds_kW": 1779.5941108,
+   "Q_boundary_kW": 0,
+   "Q_heat_kW": 0,
+   "W_shaft_kW": 0,
+   "H_products_kW": 1779.5941108,
+   "residual_kW": 2.27373675443e-13,
+   "residual_pct": null,
+   "residual_pct_available": false,
+   "residual_denom_kW": null,
+   "residual_basis": "UNAVAILABLE -- this plant declares no duty and carries no boundary heat, so there is no exchanged-energy scale to express the residual as a fraction of; read residual_kW",
+   "n_feeds": 1,
+   "n_products": 2,
+   "n_gap": 0,
+   "noBoundary": false,
+   "datum": "elements"
+  },
+  "componentMolarMass": {
+   "benzene": 78.114,
+   "toluene": 92.141
+  }
+ },
+ "shortcut": {
+  "converged": true,
+  "streams": {
+   "bottoms": {
+    "F": 0.0138888888889,
+    "T": 383.301805591,
+    "P": 101325,
+    "vf": 0,
+    "H": 26070.7563231,
+    "H_kW": 362.09383782,
+    "F_mass": 1.27778791667,
+    "F_solid_mass": 0,
+    "composition": {
+     "benzene": 0.01,
+     "toluene": 0.99
+    }
+   },
+   "distillate": {
+    "F": 0.0138888888889,
+    "T": 353.453429419,
+    "P": 101325,
+    "vf": 0,
+    "H": 56485.8619632,
+    "H_kW": 784.5258606,
+    "F_mass": 1.08686486111,
+    "F_solid_mass": 0,
+    "composition": {
+     "benzene": 0.99,
+     "toluene": 0.01
+    }
+   },
+   "feed": {
+    "F": 0.0277777777778,
+    "T": 370,
+    "P": 101325,
+    "vf": 0.697241895187,
+    "H": 64065.3879889,
+    "H_kW": 1779.5941108,
+    "F_mass": 2.36465277778,
+    "F_solid_mass": 0,
+    "composition": {
+     "benzene": 0.5,
+     "toluene": 0.5
+    }
+   }
+  },
+  "kpis": {
+   "column": {
+    "B": 0.0138888888889,
+    "D": 0.0138888888889,
+    "N_min": 10.0677850289,
+    "N_theoretical": 20.7872846563,
+    "Q_condenser_kW": -1506.95192474,
+    "Q_reboiler_kW": 868.466851686,
+    "R": 2.46921923504,
+    "R_min": 1.89939941157,
+    "T_alpha_K": 365.266024889,
+    "alpha_LK_HK": 2.49137883569,
+    "feed_stage": 10.3936423281,
+    "theta": 1.64522056266,
+    "x_B_HK": 0.99,
+    "x_D_LK": 0.99
+   }
+  },
+  "globalEnergyBoundary": {
+   "H_feeds_kW": 1779.5941108,
+   "Q_boundary_kW": -638.485073053,
+   "Q_heat_kW": -638.485073053,
+   "W_shaft_kW": 0,
+   "H_products_kW": 1146.61970115,
+   "residual_kW": -5.51066339854,
+   "residual_pct": -0.231987027013,
+   "residual_pct_available": true,
+   "residual_denom_kW": 2375.41877643,
+   "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+   "n_feeds": 1,
+   "n_products": 2,
+   "n_gap": 0,
+   "noBoundary": false,
+   "datum": "elements"
+  },
+  "componentMolarMass": {
+   "benzene": 78.114,
+   "toluene": 92.141
+  }
+ },
+ "column": {
+  "converged": true,
+  "streams": {
+   "bottoms": {
+    "F": 0.0138888888889,
+    "T": 381.514100302,
+    "P": 101325,
+    "vf": 0,
+    "H": 27163.0828902,
+    "H_kW": 377.265040141,
+    "F_mass": 1.27019333178,
+    "F_solid_mass": 0,
+    "composition": {
+     "benzene": 0.0489826842483,
+     "toluene": 0.951017315752
+    }
+   },
+   "distillate": {
+    "F": 0.0138888888889,
+    "T": 354.247899371,
+    "P": 101325,
+    "vf": 0,
+    "H": 55198.3924525,
+    "H_kW": 766.644339619,
+    "F_mass": 1.09445944629,
+    "F_solid_mass": 0,
+    "composition": {
+     "benzene": 0.951017314267,
+     "toluene": 0.0489826857325
+    }
+   },
+   "feed": {
+    "F": 0.0277777777778,
+    "T": 370,
+    "P": 101325,
+    "vf": 0.697241895187,
+    "H": 64065.3879889,
+    "H_kW": 1779.5941108,
+    "F_mass": 2.36465277778,
+    "F_solid_mass": 0,
+    "composition": {
+     "benzene": 0.5,
+     "toluene": 0.5
+    }
+   }
+  },
+  "kpis": {
+   "column01": {
+    "B": 0.0138888888889,
+    "D": 0.0138888888889,
+    "L_rect": 0.0277777777778,
+    "L_strip": 0.0361877251337,
+    "Q_condenser_kW": -1315.09269215,
+    "Q_reboiler_kW": 679.407961112,
+    "Q_reboiler_ownEnvelope_kW": 772.533850417,
+    "R": 2,
+    "T_bottom": 381.514100302,
+    "T_top": 355.689111449,
+    "V_boilup_kmol_h": 80.2758104813,
+    "V_rect": 0.0416666666667,
+    "V_strip": 0.0222988362448,
+    "boilupRatio": 1.60551620963,
+    "feedStage": 8,
+    "iterations": 41,
+    "nStages": 15,
+    "stagesUnstable": 0,
+    "tpdMin": 0,
+    "tpdMinStage": 1,
+    "tpdTested": 1,
+    "x_B_HK": 0.951017315752,
+    "x_D_LK": 0.951017314267
+   }
+  },
+  "globalEnergyBoundary": {
+   "H_feeds_kW": 1779.5941108,
+   "Q_boundary_kW": -635.684731042,
+   "Q_heat_kW": -635.684731042,
+   "W_shaft_kW": 0,
+   "H_products_kW": 1143.90937976,
+   "residual_kW": 0,
+   "residual_pct": 0,
+   "residual_pct_available": true,
+   "residual_denom_kW": 1994.50065327,
+   "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
+   "n_feeds": 1,
+   "n_products": 2,
+   "n_gap": 0,
+   "noBoundary": false,
+   "datum": "elements"
+  },
+  "componentMolarMass": {
+   "benzene": 78.114,
+   "toluene": 92.141
+  }
+ }
+}

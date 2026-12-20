@@ -113,7 +113,7 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
       { sym: "K(T)", means: "equilibrium constant of that reaction at the temperature of the point" },
       { sym: "\\gamma_j", means: "activity coefficient of master species j" },
       { sym: "m_j", means: "molality of master species j", unit: "mol/kg" },
-      { sym: "\\nu_{ji}", means: "stoichiometric coefficient of master species j in species i" },
+      { sym: "\\nu_{ji}", means: "{@stoichiometric-coefficient|stoichiometric coefficient} of master species j in species i" },
       { sym: "n_j", means: "total of master species j supplied by the apparent components, per kilogram of water", unit: "mol/kg" },
       { sym: "z_i", means: "charge number of species i" },
     ],
@@ -130,7 +130,7 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
       + "divided by the pressure and by the liquid mole fraction where the trial liquid is below its {@bubble-point|bubble "
       + "point}.  The two expressions agree at a state on the bubble line.  The ions remain internal to each "
       + "stage, the unknowns of the column are the apparent components alone, and the dimension of the {@jacobian|Jacobian} "
-      + "does not depend on the chemistry declared; the cost is one reactive flash per stage per residual "
+      + "does not depend on the chemistry declared; the cost is one reactive flash per stage per {@residual|residual} "
       + "evaluation, for which the case selects the simultaneous model (the legacy Newton, declared in the case "
       + "dictionary).  The vapour of the case is an ideal gas and its volatile components are the list "
       + "NH3, CO2 and water; H2S is listed as a component and not as a volatile, and its vapour mole fraction is zero on "
@@ -155,8 +155,8 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
       + "volatile acid gas, leaves the liquid first and removal of an acid raises the pH when it is the only "
       + "change.  Two further changes accompany it: ammonia, the base, also leaves the liquid, and the "
       + "sulfide stays, because the case lists H2S as a component and not as a volatile (section 3), so the "
-      + "bisulfide molality rises toward the reboiler while the bicarbonate molality falls by several orders of "
-      + "magnitude.  The departing ammonia and the accumulating bisulfide acidify the liquid faster than the "
+      + "bisulfide molality rises toward the reboiler while the bicarbonate molality falls by several {@order-of-magnitude|orders of "
+      + "magnitude}.  The departing ammonia and the accumulating bisulfide acidify the liquid faster than the "
       + "departing carbonate alkalinises it.  The direction is a property of this feed and of the declared "
       + "volatile list, and a column of the same machinery fed without sulfide (stripper01_sour_water) rises "
       + "in pH from the second stage down.  The top stage is excluded from comparisons of pH across stages: it "
@@ -246,8 +246,8 @@ export const SOURWATER_QUIZ: readonly QuizQuestion[] = [
 export const SOURWATER_LIMITS: readonly LessonLimit[] = [
   {
     id: "equilibrium-stages",
-    title: "Equilibrium stages",
-    body: "Every stage is an equilibrium stage and no tray efficiency is applied.  The case stripper02_sour_water_h2s "
+    title: "Stages assumed at equilibrium",
+    body: "Every stage is an {@equilibrium-stage|equilibrium stage} and no tray efficiency is applied.  The case stripper02_sour_water_h2s "
       + "declares eight stages, a feed on the second, a reflux ratio of 0.5 and a distillate of 5 kmol/h of a feed of "
       + "100 kmol/h; these are a teaching configuration.",
   },

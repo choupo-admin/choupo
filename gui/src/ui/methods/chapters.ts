@@ -213,7 +213,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "wet-bulb-is-a-balance-not-another-thermometer-reading": "wet-bulb-temperature",
     "what-the-chart-is-made-of": "saturation-and-relative-humidity",
   },
-  "which-towel-dries-first": {
+  "equilibrium-moisture": {
     // 2026-12-06 (C535 rollout): the two-towels page became the chapter on equilibrium
     "example-2-two-rooms-and-one-target-moisture-content": "example-2-two-gas-states-and-one-target-moisture-content",
     // moisture content, the two trays its worked example.
@@ -228,7 +228,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-the-air-carried-away": "gas-humidity-and-the-constant-drying-rate",
     "what-the-chart-chapter-adds": "the-limit-set-by-the-gas-state",
   },
-  "why-did-it-not-dry": {
+  "dryer-diagnosis": {
     // 2026-12-06 (C535 rollout): the three ceilings, the runs and the decision became
     "remedies-and-what-each-one-moves": "remedies-by-limit",
     "example-4-one-tray-in-five-airs-of-rising-humidity": "example-4-one-tray-at-five-air-humidities",
@@ -440,6 +440,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   },
   "hunter-nash": {
     // 2026-12-06 (C535 rollout, Absorption and extraction): the page became a handbook chapter, its sections named by the quantity.
+    // 2026-12-19 (C747 P8b, rule D1): the section named after the concept names what it does here.
+    "countercurrent-cascade": "cascade-of-extraction-stages",
     "check-your-understanding": "problems",
     "mixing-is-a-straight-line-and-it-is-the-lever-rule-again": "lever-rule-and-the-mixing-point",
     "the-operating-line-becomes-a-point-and-it-is-usually-off-the-page": "difference-point",
@@ -702,7 +704,9 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-lever-readback-is-an-identity-not-a-check": "lever-rule-at-the-top-stage",
     "the-lever-rule-flows-read-off-the-diagram-with-a-ruler": "internal-flows-by-the-lever-rule",
     "the-liquid-curve-carries-no-heat-of-mixing": "heat-of-mixing",
-    "total-condenser-only": "total-condenser",
+    // 2026-12-19 (C747 P8b, rule D1): the limit named after the concept names what it assumes.
+    "total-condenser-only": "condenser-assumed-total",
+    "total-condenser": "condenser-assumed-total",
     "two-balances-at-once-and-why-that-forces-a-straight-line": "difference-point-of-the-rectifying-section",
     "what-ponchon-savarit-adds-and-it-is-the-point-of-the-whole-page": "constant-molar-overflow",
   },
@@ -928,7 +932,9 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "rung-1-what-the-atoms-allow-a-declared-conversion": "conversion-reactor",
     "rung-2-what-thermodynamics-allows-the-limit": "equilibrium-reactor",
     "rung-2-with-a-margin-the-temperature-approach": "temperature-approach",
-    "rung-3-what-the-rate-delivers-a-volume": "plug-flow-reactor",
+    "rung-3-what-the-rate-delivers-a-volume": "plug-flow-reactor-with-a-reversible-rate-law",
+    // 2026-12-20 (C720 F5d, rule D1): the section named after the concept names what it does here.
+    "plug-flow-reactor": "plug-flow-reactor-with-a-reversible-rate-law",
     "the-order-a-design-climbs-in": "five-models-of-one-reaction",
     "the-reactor-ladder-stoichiometry-then-the-limit-then-the-rate": "five-models-of-one-reaction",
     "where-each-rung-is-used": "choosing-the-model-by-the-data-available",
@@ -1001,6 +1007,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "two-ways-to-run-it-and-they-trade-against-each-other": "reflux-policies",
   },
   "residue-curves": {
+    // 2026-12-20 (C666 K2, D1): retitled by what is local.
+    "limits/pair-parameters": "pair-parameters-of-this-ternary",
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-residue-curve-is-the-pot-of-a-simple-still-followed-in-time": "residue-curve",
     "check-your-understanding": "problems",
@@ -1294,6 +1302,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "yesterday-as-today-s-prior": "yesterday-s-estimate-as-a-prior",
   },
   "fault-diagnosis": {
+    // 2026-12-20 (C666 K2, D1): retitled by what is local.
+    "limits/identifiability": "what-the-residuals-of-a-plant-can-tell-apart",
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-controller-can-measure-the-wrong-thing": "controller-sensing-its-own-effect",
     "a-dehumidifier-that-made-the-house-cooler-every-few-hours": "case-history-a-periodic-stop-of-a-dehumidifier",
@@ -1301,8 +1311,9 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "a-residual-what-you-measured-minus-what-the-plant-should-do": "balance-residuals",
     "challenges-you-are-the-diagnostician": "diagnosis-exercises",
     "check-your-understanding": "problems",
-    "compare-with-what-is-conserved-not-with-what-depends-on-temperature": "comparison-on-a-common-basis-absolute-humidity",
-    "comparison-on-a-conserved-basis-absolute-humidity": "comparison-on-a-common-basis-absolute-humidity",
+    "compare-with-what-is-conserved-not-with-what-depends-on-temperature": "comparison-on-a-common-basis-humidity-ratio-and-absolute-humidity",
+    "comparison-on-a-conserved-basis-absolute-humidity": "comparison-on-a-common-basis-humidity-ratio-and-absolute-humidity",
+    "comparison-on-a-common-basis-absolute-humidity": "comparison-on-a-common-basis-humidity-ratio-and-absolute-humidity",
     "data-reconciliation-adjust-the-meters-so-the-balances-close-and-see-who-needed-i": "data-reconciliation",
     "fouling-is-a-slow-drift-a-broken-thermometer-is-a-step": "heat-exchanger-fouling-and-thermometer-shift",
     "four-lessons-from-one-dehumidifier": "principles-of-diagnosis",
@@ -1422,7 +1433,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-recycle-makes-the-flowsheet-a-fixed-point-problem": "fixed-point-form-of-a-recycle",
     "check-your-understanding": "problems",
-    "direct-substitution-and-why-it-can-crawl": "direct-substitution-and-the-loop-gain",
+    "direct-substitution-and-the-loop-gain": "wegstein-s-acceleration-of-the-loop",
+    "direct-substitution-and-why-it-can-crawl": "wegstein-s-acceleration-of-the-loop",
     "measured-a-real-recycle-solved-in-your-browser": "wegstein-in-the-engine-keys-and-a-measured-recycle",
     "the-clamp-and-the-two-degenerate-cases-the-code-handles-by-name": "the-clamp-on-the-coefficient",
     "the-price-n-scalar-secants-are-blind-to-the-coupling": "coupling-and-the-cost-of-newton-s-jacobian",
@@ -1581,6 +1593,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-funnel-the-cheapest-filter-first": "order-of-the-filters",
   },
   "economics-errors": {
+    // 2026-12-20 (C525 K2, D1): retitled by what is local.
+    "working-capital": "three-rules-for-the-working-capital",
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-building-cost-per-square-metre-five-times-another-s": "unit-cost-of-a-building",
     "a-declared-unit-cost": "unit-cost-of-a-building",
@@ -1597,8 +1611,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-tax-base": "tax-on-taxable-income",
     "the-tax-is-charged-on-taxable-income-not-on-sales": "tax-on-taxable-income",
     "the-utility-bill-and-its-units": "units-of-a-utility-bill",
-    "three-working-capitals-on-one-plant": "working-capital",
-    "working-capital-three-methods-three-very-different-numbers": "working-capital",
+    "three-working-capitals-on-one-plant": "three-rules-for-the-working-capital",
+    "working-capital-three-methods-three-very-different-numbers": "three-rules-for-the-working-capital",
   },
   "front-end-loading": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.

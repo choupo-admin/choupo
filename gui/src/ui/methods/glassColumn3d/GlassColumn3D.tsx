@@ -3,7 +3,7 @@
 /*  GlassColumn3D (C672 G4): the laboratory glass column on the glass lab kit.
  *  Mounts the scene of buildColumn.ts with GlassLabView, a legend, a pick card
  *  (T, x, y, L, V of the clicked stage, straight from the model) and the
- *  standing banner.  Not wired into the tool (slice G6).
+ *  standing banner.  Mounted by GlassColumnTool (GlassColumnView).
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, Paper, Text } from "@mantine/core";
@@ -13,11 +13,23 @@ import type { GlassLabHandle } from "../../glassLab/mountGlassLab.js";
 import { GlassLabView } from "../../glassLab/GlassLabView.js";
 import type { ViewMode } from "../../glassLab/modes.js";
 import type { TierName } from "../../glassLab/quality.js";
-import { soundMix } from "../../glassLab/soundMap.js";
+import { Q_REF_KW, soundMix, type SoundRef } from "../../glassLab/soundMap.js";
+import { probeWebGL2 } from "../../glassLab/webglProbe.js";
 import { COLUMN_LIGHT, columnCamera, columnRoom, makeBuildColumn } from "./buildColumn.js";
-import { columnLayout, layoutKey, pickCard, stateFromScene, type ColumnState } from "./sceneParams.js";
+import { columnLayout, DRAW, floodedStages, layoutKey, pickCard, stateFromScene, type ColumnState } from "./sceneParams.js";
 
 export const BANNER = "Animation of a steady state computed by the engine: the motion shows its flows; it is not a start-up or a response.";
+
+/** The flood note (design 3.2): the trigger is the engine's rating, the picture of a flooded plate is drawn. */
+export function floodNote(stages: readonly number[]): string {
+  return `Flood approach at or above 1 on plate${stages.length > 1 ? "s" : ""} ${stages.join(", ")} (the engine's rating, made after the solution). `
+    + "The picture of a flooded plate is illustrative, and the x, y and T shown are still those of an ideal stage.";
+}
+
+/** The engine's weep count (KPI weepingStages), said once under the picture; no drops are drawn. */
+export function weepNote(n: number): string {
+  return `${n} tray${n > 1 ? "s" : ""} weep${n > 1 ? "" : "s"} (the engine's weep check, made after the solution): the liquid drains through the holes; no drops are drawn.`;
+}
 
 export interface GlassColumn3DProps {
   scene: ColumnScene3d;
@@ -29,8 +41,28 @@ export interface GlassColumn3DProps {
   frozenTime?: number;
   view?: "whole" | "upper" | "plate" | "head" | "flask";
   plate?: number;
+  /** the case's sound references (a full boil, a full trickle); the kit's fixed ones where omitted */
+  soundRef?: SoundRef;
   /** initially picked stage */
   picked?: number | null;
+}
+
+/** What the scene draws for the eye, with no engine number behind its look (design C672 3D, section 3.2). */
+export const ILLUSTRATIVE_LINE = "Illustrative (grey, drawn for the eye): the froth and its height (a drawing law on the flood approach: "
+  + "the froth touches the plate above at 1, and above 1 drops are carried through that plate), bubble size and motion, "
+  + "the film and the ripples of the liquid, the look and the scale of the condensate film on the coil, "
+  + "the thickness of the reflux and distillate streams, the liquid level in the flask, "
+  + "the condenser coil, the glassware, the stand and the room.";
+export const ENGINE_LINE = "Engine: the colour of each plate (x), the downcomer level (backup), how high each plate froths "
+  + "(flood approach), how much condensate runs on the coil (condenser duty), the heater display, the labels of the schematic. "
+  + "Bubble count and arrow widths follow the stage flows.";
+
+/** The drawing scale, said where the case's bore is not the drawn one. */
+export function scaleLine(scene: ColumnScene3d): string | null {
+  const d = scene.geometry.diameter_m, drawn = 2 * DRAW.ri;
+  if (d === null || Math.abs(d - drawn) < 1e-9) return null;
+  return `Drawing scale: illustrative. The case declares a bore of ${d.toFixed(2)} m; the picture draws it as laboratory glass of ${drawn.toFixed(2)} m, `
+    + "with the weir and the downcomer level as the same fractions of the plate spacing.";
 }
 
 function RampLegend({ lightKey }: { lightKey: string }) {
@@ -51,7 +83,7 @@ function RampLegend({ lightKey }: { lightKey: string }) {
       <div style={{ display: "flex", justifyContent: "space-between", width: 160 }}>
         <Text size="xs">0</Text><Text size="xs">x {lightKey}</Text><Text size="xs">1</Text>
       </div>
-      <Text size="xs" c="dimmed">Grey in the picture: froth, bubble size and motion are illustrative.</Text>
+      <Text size="xs" c="dimmed" data-legend="short">Grey: illustrative (list under the picture).</Text>
     </div>
   );
 }
@@ -60,7 +92,9 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
   const key = layoutKey(p.scene);
   const [picked, setPicked] = useState<number | null>(p.picked ?? null);
   const layout = useMemo(() => columnLayout(p.scene), [key]);
-  const build = useMemo(() => makeBuildColumn(p.scene), [key]);
+  //  the duty drawn as a full condensate film: the case's reference boil (illustrative scale, as the sound's)
+  const filmRef = p.soundRef?.QR_kW ?? Q_REF_KW;
+  const build = useMemo(() => makeBuildColumn(p.scene, undefined, filmRef), [key, filmRef]);
   const room = useMemo(() => columnRoom(layout), [layout]);
   const light = useMemo(() => COLUMN_LIGHT(layout), [layout]);
   const handle = useRef<GlassLabHandle<ColumnState> | null>(null);
@@ -70,21 +104,37 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
   const go = (v: "whole" | "upper" | "plate", plate?: number) => { const c = columnCamera(layout, v, plate); handle.current?.flyTo({ position: c.position, target: c.target }); };
   const state = useMemo(() => stateFromScene(p.scene), [p.scene]);
   const plateIds = useMemo(() => p.scene.plates.map((q) => q.stage), [p.scene]);
-  const soundMap = useMemo(() => (st: ColumnState) => { const m = soundMix(st, plateIds); return { bed: m.bed, blip: m.blip, boil: m.boil, drop: m.drop, trickle: m.drop }; }, [plateIds]);
+  const soundMap = useMemo(() => (st: ColumnState) => { const m = soundMix(st, plateIds, p.soundRef); return { bed: m.bed, blip: m.blip, boil: m.boil, drop: m.drop, trickle: m.drop }; }, [plateIds, p.soundRef]);
   const card = picked !== null ? pickCard(p.scene, picked) : null;
+  const flooded = floodedStages(p.scene);
+  //  the list under the picture describes the 3D scene: without WebGL2 the SVG figure stands there with its own caption
+  const [webgl2] = useState(() => probeWebGL2(() => document.createElement("canvas")));
+  const scale = scaleLine(p.scene);
+  //  The overlay on the canvas stays small (the ramp): a taller one hid the schematic's labels on its side
+  //  (review G7, seen on a headless render).  The card and the engine-or-illustrative list stand under the picture.
   const legend = (
-    <Paper p="xs" withBorder shadow="xs" style={{ maxWidth: 260 }}>
+    <Paper p="xs" withBorder shadow="xs" style={{ maxWidth: 180 }}>
       <RampLegend lightKey={p.scene.lightKey} />
-      {card && (
-        <div style={{ marginTop: 6 }} data-testid="pick-card">
-          <Text size="sm" fw={600}>{card.title}</Text>
-          {card.rows.map((r) => <Text size="xs" key={r.label}>{r.label}: {r.value}</Text>)}
-          {card.note && <Text size="xs" c="dimmed">{card.note}</Text>}
-        </div>
-      )}
     </Paper>
   );
+  const below = (
+    <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "flex-start", marginTop: 4 }}>
+      {card && (
+        <Paper p="xs" withBorder style={{ minWidth: 220, maxWidth: 320 }} data-testid="pick-card">
+          <Text size="sm" fw={600}>{card.title}</Text>
+          {card.rows.map((r) => <Text size="xs" key={r.label}>{r.label}: {r.value} <Text span size="xs" c="dimmed">({r.origin})</Text></Text>)}
+          {card.note && <Text size="xs" c="dimmed">{card.note}</Text>}
+        </Paper>
+      )}
+      {webgl2 && <div style={{ flex: "1 1 320px", maxWidth: 560 }} data-legend="list">
+        <Text size="xs" data-legend="engine">{ENGINE_LINE}</Text>
+        <Text size="xs" c="dimmed" data-legend="illustrative">{ILLUSTRATIVE_LINE}</Text>
+        <Text size="xs" c="dimmed" data-legend="sound">Sound: rate and loudness follow the engine&apos;s flows and duty; the timbre is synthesised, illustrative.</Text>
+      </div>}
+    </div>
+  );
   return (
+    <div>
     <GlassLabView
       build={build} state={state} room={room} camera={camera} light={light}
       fallback={p.fallback} height={p.height ?? 640} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
@@ -97,8 +147,13 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
         {picked !== null && picked <= layout.nPlates && <Button size="compact-xs" variant="default" onClick={() => go("plate", picked)}>Go to plate {picked}</Button>}
       </>}
       onMode={(m) => go(m === "schematic" ? "whole" : "upper")}
-      banner={<><Text size="xs" c="dimmed">{BANNER}</Text><Text size="xs" c="dimmed">The wheel scrolls the page; Ctrl + wheel zooms the view and a drag turns it (on a phone: two fingers); the lower plates and the reboiler are below this view (Whole column shows everything). Click a plate to read it.</Text></>}
+      banner={<><Text size="xs" c="dimmed">{BANNER}</Text>
+        {scale && <Text size="xs" c="dimmed" data-legend="scale">{scale}</Text>}
+        {flooded.length > 0 && <Text size="xs" c="red" data-flood-note="">{floodNote(flooded)}</Text>}
+        {p.scene.weepingStages !== null && p.scene.weepingStages > 0 && <Text size="xs" data-weep-note="">{weepNote(p.scene.weepingStages)}</Text>}<Text size="xs" c="dimmed">The wheel scrolls the page; Ctrl + wheel zooms the view and a drag turns it (on a phone: two fingers); the lower plates and the reboiler are below this view (Whole column shows everything). Click a plate to read it.</Text></>}
       onPick={(id) => { const m = /^stage:(\d+)$/.exec(id); if (m) setPicked(Number(m[1])); }}
     />
+    {below}
+    </div>
   );
 }

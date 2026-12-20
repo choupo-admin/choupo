@@ -69,7 +69,11 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Fitted parameters and their data",
-    body: "The {@nrtl|NRTL} model gives the molar excess Gibbs energy of a liquid from one pair of interaction "
+    defines: [
+      { id: "validity-range", name: "Validity range",
+        terms: ["validity range"] },
+    ],
+    body: "A fitted model carries a validity range, the range of conditions of the data it was fitted on.  The {@nrtl|NRTL} model gives the molar excess Gibbs energy of a liquid from one pair of interaction "
       + "terms per pair of components. The engine evaluates it in "
       + "src/thermo/activityCoefficient/NRTL.cpp, where \\(\\tau_{ij}\\) is linear in "
       + "\\(1/T\\), so a pair carries \\(a_{ij}\\), \\(a_{ji}\\) (pure numbers), \\(b_{ij}\\), "
@@ -84,7 +88,7 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "temperature all fall within what was regressed. It leaves the data in one of four ways, "
       + "treated in the sections that follow in order of increasing risk: another composition, another "
       + "temperature, a third component, another kind of equilibrium.",
-    note: "A predictive model (group contributions, a surface-charge model) is bounded in the same way, "
+    note: "A {@predictive-model|predictive model} (group contributions, a surface-charge model) is bounded in the same way, "
       + "with the database it was built on in the place of the fitted set.",
   },
   {
@@ -95,8 +99,8 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "temperature and the vapour composition at a known pressure is therefore over-determined, and "
       + "the surplus is a test of the measurements that uses no model. The engine's vleConsistency "
       + "operation (src/propertyOps/VleConsistency.cpp) applies it as follows. Each measured point "
-      + "gives the two activity coefficients by modified {@raoult-law|Raoult's law}, with the {@vapour-pressure|vapour pressure} of each "
-      + "pure component from the thermodynamic package; the pure ends are skipped. The area test "
+      + "gives the two {@activity-coefficient-from-data|activity coefficients from measured equilibrium} by modified {@raoult-law|Raoult's law}, with the {@vapour-pressure|vapour pressure} of each "
+      + "pure component from the thermodynamic package; the pure ends are skipped. The {@herington-area-test|area test} "
       + "integrates \\(\\ln(\\gamma_1/\\gamma_2)\\) over composition by the trapezoidal rule between "
       + "the first and the last measured interior point, and reports the net area as a percentage D of "
       + "the total. For a set at constant pressure it computes the allowance J from the lowest and the "
@@ -104,24 +108,20 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "evaluates the left-hand side of the Gibbs-Duhem equation at each interior point with central "
       + "differences over its two neighbours. The activity coefficients the operation reports as "
       + "infinite-dilution values are those of the most dilute measured point at each end. The textbook "
-      + "forms differ in three places. The area integral of Redlich and Kister, and of Herington, runs "
+      + "forms differ in four places. The area integral of Redlich and Kister, and of Herington, runs "
       + "from \\(x_1 = 0\\) to 1, which requires extrapolating the measured curve to both pure ends; "
       + "the engine integrates the measured span only. The rigorous activity coefficient carries the "
       + "vapour-phase {@fugacity|fugacity} coefficients and the {@poynting-factor|Poynting factor}, which modified Raoult's law sets "
       + "to one. And the Gibbs-Duhem equation at constant pressure has a term in the heat of mixing and "
       + "the slope of temperature with composition, which the isothermal point form omits (the header "
-      + "VleConsistency.H states this); the allowance J of the area test stands for that term. A set "
+      + "VleConsistency.H states this); the allowance J of the area test stands for that term. Fourth, "
+      + "the engine accepts the set when \\(|D - J| < 10\\), where the usual statement is \\(D - J < 10\\), so "
+      + "a set with \\(J - D \\ge 10\\) fails here and passes the textbook test. A set "
       + "that fails is not corrected by a regression: the parameters absorb the inconsistency and "
       + "every later use carries it. A curve computed from a model satisfies the equation identically, "
       + "because both activity coefficients are derivatives of one excess Gibbs energy; the test has "
       + "content for measured points only.",
-    formula: String.raw`\gamma_i = \frac{y_i\,P}{x_i\,P_i^{\mathrm{sat}}(T)}
-\qquad
-x_1\,\frac{d\ln\gamma_1}{dx_1} + x_2\,\frac{d\ln\gamma_2}{dx_1} = 0
-\qquad
-D = 100\,\frac{\left|\int \ln(\gamma_1/\gamma_2)\,dx_1\right|}{\int \left|\ln(\gamma_1/\gamma_2)\right|dx_1}
-\qquad
-J = 150\,\frac{T_{\max}-T_{\min}}{T_{\min}}`,
+    formula: String.raw`x_1\,\frac{d\ln\gamma_1}{dx_1} + x_2\,\frac{d\ln\gamma_2}{dx_1} = 0`,
     where: [
       { sym: "\\gamma_i", means: "activity coefficient of component i, computed from the measured point" },
       { sym: "x_i", means: "liquid mole fraction of component i" },
@@ -140,7 +140,7 @@ J = 150\,\frac{T_{\max}-T_{\min}}{T_{\min}}`,
       { sym: "T_{\\min}", means: "lowest temperature in the measured set", unit: "K" },
     ],
     note: "A stricter test regresses the liquid model to the pressures, predicts the vapour composition "
-      + "and judges the residual of y; it is described by Van Ness, Byer and Gibbs.",
+      + "and judges the {@residual|residual} of y; it is described by Van Ness, Byer and Gibbs.",
     leadsTo: {
       tool: "database-to-parameters",
       toolLabel: "Binary parameters from measured data",
@@ -152,9 +152,9 @@ J = 150\,\frac{T_{\max}-T_{\min}}{T_{\min}}`,
     n: 3,
     title: "Extrapolation in composition",
     body: "At a temperature inside the window, a composition outside the fitted range is the mildest "
-      + "extrapolation, and the dilute ends are the usual case. The infinite-dilution activity "
-      + "coefficient \\(\\gamma_i^{\\infty}\\) is the limit of \\(\\gamma_i\\) as \\(x_i\\) goes to "
-      + "zero; for a binary the NRTL relation of the first section gives it in closed form, below. It "
+      + "extrapolation, and the dilute ends are the usual case. For the "
+      + "{@infinite-dilution-activity-coefficient|infinite-dilution activity coefficient} \\(\\gamma_i^{\\infty}\\) "
+      + "of a binary the NRTL relation of the first section gives a closed form, below. It "
       + "is the quantity that sets the {@relative-volatility|relative volatility} in the last percent of a separation and the "
       + "partition of a solute between two liquids. A regression to bubble points determines it "
       + "weakly: in the bubble pressure of a binary, written below with an ideal vapour as the pair "
@@ -165,9 +165,7 @@ J = 150\,\frac{T_{\max}-T_{\min}}{T_{\min}}`,
       + "measurement of the dilute end itself (an ebulliometric or gas-stripping value of "
       + "\\(\\gamma^{\\infty}\\), a partition coefficient) regressed together with the bubble points "
       + "determines it directly.",
-    formula: String.raw`\gamma_i^{\infty} = \lim_{x_i \to 0}\gamma_i
-\qquad
-\ln\gamma_1^{\infty} = \tau_{21} + \tau_{12}\,G_{12}
+    formula: String.raw`\ln\gamma_1^{\infty} = \tau_{21} + \tau_{12}\,G_{12}
 \qquad
 P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
     where: [
@@ -281,7 +279,7 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
       + "carried by the case props/scan/nrtl_ternary_ethanol_water_benzene. Its header and the two "
       + "pair records give its origin: a least-squares regression made outside the engine to the tie "
       + "lines at 298.15 K of Bancroft and Hubard, to the mutual solubility of benzene and water and "
-      + "to bubble temperatures of ethanol and benzene, with the tie lines of Varteressian and {@fenske-equation|Fenske} "
+      + "to bubble temperatures of ethanol and benzene, with the tie lines of Varteressian and Fenske "
       + "held out to judge it. The engine evaluates the set; it did not regress it. Three results "
       + "bound what the added parameters achieve. On the fitted tie lines the error band of the "
       + "partition of ethanol narrows severalfold against pairs alone; the examples give both bands. "

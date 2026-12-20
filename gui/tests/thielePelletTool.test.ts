@@ -62,7 +62,7 @@ import {
   REFINEMENT_CSV, SWEEP_CSV, THIELE_KNOBS, THIELE_WITNESS,
   WITNESS_CATALYST, defaultKnobValues, dimensionKey, fieldBands, fieldColor,
   nearestLadderIndex, overridesFor, readEtaPhiSweep, readPelletDiagnostics,
-  readPelletField, fieldTemperatureRange, temperatureColor,
+  readPelletField, fieldTemperatureRange, temperatureColor, heatOfReactionKJPerMol,
 } from "../src/case/thielePellet.js";
 import { applyScalarOverride, methodCase } from "../src/case/methodRun.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -875,5 +875,18 @@ describe("knob and case text keeps its physics", () => {
     expect(0.021 / cTot(873.15)).toBeGreaterThan(1.5);
     expect(0.002 / cTot(873.15)).toBeLessThan(0.2);
     expect(0.002 / cTot(373.15)).toBeLessThan(0.1);
+  });
+});
+
+// ---- The heat of reaction, one conversion (C722, D2) ---------------------------
+
+describe("heatOfReactionKJPerMol: the page's one conversion of the case key", () => {
+  it("turns the witness's J/kmol into the kJ/mol the lesson's gloss names", () => {
+    const props = tutorialByName(THIELE_WITNESS)!.files.rawFiles![PROPS_DICT]!;
+    const declared = declaredNumber(props, "heatOfReaction");
+    expect(declared, "the witness declares heatOfReaction").not.toBeNull();
+    // J/kmol -> kJ/mol: 1e3 for the kilomole and 1e3 for the kilojoule.
+    expect(heatOfReactionKJPerMol(declared!) * 1.0e3 * 1.0e3).toBeCloseTo(declared!, 3);
+    expect(heatOfReactionKJPerMol(declared!)).toBeLessThan(0);
   });
 });

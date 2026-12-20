@@ -51,11 +51,11 @@ export const RATIO_TEXT: Readonly<Record<string, { reason: string; fails: string
   },
   conductivity: {
     reason: "Heat is carried by the same collisions as momentum, so the ratio resembles the viscosity's; the hydrogen bonds of water raise its conductivity.",
-    fails: "A liquid metal conducts by electrons, and the ratio then reverses.",
+    fails: "A liquid metal conducts by electrons, and the ratio grows by another factor of about a hundred: the collision picture no longer applies.",
   },
   "heat-capacity": {
     reason: "Per mole the two heat capacities are of one size; water's small molar mass makes it large per kilogram.",
-    fails: "Per unit volume the ratio is the density ratio times this one, and the order reverses in favour of the liquid by several thousand.",
+    fails: "Per unit volume the ratio is multiplied by the density ratio, and the liquid's lead grows to several thousand.",
   },
   diffusivity: {
     reason: "A molecule crosses a gas by free flights and a liquid by jumping from one cage to the next, which is several decades slower.",
@@ -82,7 +82,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       tool: "rules-of-thumb",
       toolLabel: "Design heuristics",
       stepTitle: "Deviation of a heuristic from a run",
-      body: "That chapter sets a rule of thumb beside a run of the engine and measures how far the rule is from it.",
+      body: "That chapter sets a {@design-heuristic|rule of thumb} beside a run of the engine and measures how far the rule is from it.",
     },
   },
   {
@@ -161,7 +161,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
     title: "The volume of a gas, a head of water, the unit of energy",
     body: "The molar volume of an ideal gas at atmospheric pressure is one number at two temperatures: the case reads it "
       + "at the freezing point and at room temperature, and the density of any gas near ambient is its molar mass over "
-      + "that volume.  The row holds under the case's own hypothesis that the compressibility factor is one; for a state where it is "
+      + "that volume.  The row holds under the case's own hypothesis that the {@compressibility-factor|compressibility factor} is one; for a state where it is "
       + "not, see the chapter on the {@equation-of-state|equation of state}.  The pressure under a head of water is read "
       + "from the elevation row of a shipped line: the engine's pressure change over the rise it declares, per metre, "
       + "then the page's head, at the density of that line's water at its own temperature.  The kilowatt-hour is the "
@@ -191,7 +191,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       tool: "pure-fluid-states",
       toolLabel: "States of a pure fluid",
       stepTitle: "Latent heat and the slope of the saturation line",
-      body: "That chapter reads the dome of water and the latent heat as the entropy difference times the temperature.",
+      body: "That chapter reads the dome of water and the latent heat as the {@entropy|entropy} difference times the temperature.",
     },
   },
   {
@@ -215,7 +215,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       + "and does not store.",
     formula: String.raw`\Delta s_{vap} = \frac{\Delta h_{vap}}{T_b}`,
     where: [
-      { sym: "\\Delta s_{vap}", means: "The entropy of vaporisation at the boiling point: the page's quotient.", unit: "J/(mol K)" },
+      { sym: "\\Delta s_{vap}", means: "The molar entropy of vaporisation at the boiling point: the page's quotient.", unit: "J/(mol K)" },
       { sym: "\\Delta h_{vap}", means: "The molar latent heat at the boiling point the package finds.", unit: "J/mol" },
       { sym: "T_b", means: "The boiling temperature at atmospheric pressure, from the boiling temperature the package finds.", unit: "K" },
     ],
@@ -272,19 +272,21 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
     body: "Two shipped lines carry fluids whose densities differ by a large factor, a liquid and a gas at pressure, and "
       + "both have nearly the same {@friction-factor|friction factor}, because both flows are turbulent in a commercial "
       + "pipe, where the factor depends weakly on the {@reynolds-number|Reynolds number}.  The card reads the two factors "
-      + "and the two densities from the golden rows of the two cases; the curve of the factor against the Reynolds number "
-      + "is drawn by the chapter on the line of pipe and is not redrawn here.  A well-mixed tank is a "
+      + "and the two densities from the golden rows of the two cases.  The first chart draws the curve of the factor "
+      + "against the Reynolds number that the pipe unit gives when the flow is multiplied (a recorded run of each line, "
+      + "the golden point of each lying on its curve): the factor falls slowly where the flow is turbulent, and the page's quotient "
+      + "states by how much over the recorded span.  A well-mixed tank is a "
       + "{@time-constant|time constant}, its volume over its throughput, and the chapter on the tank in time holds its "
-      + "run.  The cost of equipment rises with its size less than proportionally; the chart draws the power law of "
-      + "the plant-cost chapter, as the relative cost against the relative size, by that chapter's own function and "
-      + "with the exponent declared on this page.  It carries no price and no year, because the page reads none: the "
-      + "curve of the correlation itself needs the constants of an item's design sheet, which that chapter reads from a run.  "
+      + "run.  The cost of equipment rises with its size less than proportionally; the second chart draws the purchased cost of a stirred tank "
+      + "against its volume as the costing pass of a shipped case prints it, with the cost year and the index the engine prints, and beside it the "
+      + "line of the plant-cost chapter at the exponent this page declares; the local exponents of the engine's rows are "
+      + "page quotients and are not all equal to it.  "
       + "Velocities and pressure drops of practice are in the guide of the reference ranges, not here.",
     leadsTo: {
       tool: "plant-cost",
       toolLabel: "From purchased cost to fixed capital",
       stepTitle: "Purchased cost as a function of size",
-      body: "That chapter holds the correlation with its local exponent and its validity range.",
+      body: "That chapter holds the correlation with its local exponent and its {@validity-range|validity range}.",
     },
   },
   {
@@ -356,8 +358,8 @@ export const ORDERS_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "drawn",
     title: "What is not drawn",
-    body: "The curve of the friction factor against the Reynolds number and the curve of purchased cost against size are "
-      + "produced by runs inside the chapters that own them; the facts of those chapters export no static data to draw, "
-      + "so this chapter draws only the power law of the cost rule and the two golden points of the lines.",
+    body: "The two curves of step ten are recorded runs of shipped cases (the flow of a pipe multiplied; the volume of a stirred tank "
+      + "multiplied with its feed), not golden rows; the cost curve is one equipment class and one cost year, and the chapters that own the "
+      + "live figures keep them.",
   },
 ];

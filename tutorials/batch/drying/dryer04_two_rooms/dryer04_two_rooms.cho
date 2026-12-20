@@ -1,0 +1,4 @@
+application   choupoBatch;
+description   "Two equal trays of wet sugar in two rooms at 25 C, one dry and one humid: which dries first, and how dry each can get";
+
+verbosity     3;

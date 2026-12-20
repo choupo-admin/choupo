@@ -28,6 +28,7 @@ import { describe, expect, it } from "vitest";
 import {
   VAN_HEERDEN_LIMITS, VAN_HEERDEN_OPENING, VAN_HEERDEN_QUIZ, VAN_HEERDEN_STEPS,
 } from "../src/ui/methods/vanHeerdenLesson.js";
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 
 const SRC = readFileSync(
   new URL("../src/ui/methods/VanHeerdenTool.tsx", import.meta.url), "utf-8");
@@ -36,7 +37,7 @@ const LESSON = readFileSync(
 
 /** Line breaks and run-on spacing are LAYOUT; asserting through them would
  *  make a re-wrap look like a changed claim. */
-const prose = (s: string): string => s.replace(/\s+/g, " ").trim();
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ").trim();
 const step = (n: number) => VAN_HEERDEN_STEPS.find((s) => s.n === n)!;
 
 describe("the chapter on ignition and extinction", () => {
@@ -56,8 +57,8 @@ describe("the chapter on ignition and extinction", () => {
 
   it("derives the two curves from the ONE residual the engine solves", () => {
     const s1 = step(1);
-    expect(prose(s1.formula!)).toContain(String.raw`\varphi(T) &= H_\mathrm{out}(T) - H_\mathrm{in} - Q_\mathrm{ext}(T) = 0`);
-    expect(prose(s1.formula!)).toContain(String.raw`G(T) &= H_\mathrm{in} - H\bigl(T_\mathrm{in}, x(T)\bigr)`);
+    expect(prose(s1.formula!)).toContain(String.raw`\varphi(T) &= \dot H_\mathrm{out}(T) - \dot H_\mathrm{in} - \dot Q_\mathrm{ext}(T) = 0`);
+    expect(prose(s1.formula!)).toContain(String.raw`G(T) &= \dot H_\mathrm{in} - \dot H\bigl(T_\mathrm{in}, x(T)\bigr)`);
     expect(prose(s1.note!)).toContain("identity");
     expect(prose(s1.note!)).toContain("R − G reproduces the engine's residual phi");
   });

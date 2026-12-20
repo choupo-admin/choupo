@@ -78,7 +78,7 @@ describe("the humidity arithmetic is Choupo's own water record", () => {
   });
   it("uses the molar mass the record carries, to its printed digits", () => {
     const mw = Number(/^MW\s+([\d.]+);/m.exec(dat)![1]);
-    expect(Math.abs(1000 * M_WATER - mw)).toBeLessThan(0.002);
+    expect(1000 * M_WATER).toBeCloseTo(mw, 9);   // one quantity, one value: the record's MW (C633 criterion 6)
   });
   it("gives water's saturation pressure at 100 C and at 20 C", () => {
     expect(psatWater(100)).toBeCloseTo(101418, -1);          // one atmosphere is 101 325 Pa
@@ -127,7 +127,7 @@ describe("the story's two divisions and the room toy", () => {
     expect(dip(20)).toBeLessThan(dip(40));
   });
   it("the sensor in warmed air reads about five points low (1.5 K, 20 C, 55 %)", () => {
-    expect(selfHeatingShift(20, 1.5, 55)).toBeCloseTo(4.854, 3);
+    expect(selfHeatingShift(20, 1.5, 55)).toBeCloseTo(4.853, 3);   // the steam tables' rows (the Wagner form of the water record gave 4.854)
     expect(selfHeatingShift(20, 0, 55)).toBe(0);
     expect(selfHeatingShift(20, 3, 55)).toBeGreaterThan(selfHeatingShift(20, 1.5, 55));
   });
@@ -489,7 +489,7 @@ describe("the lesson", () => {
   it("is registered, live, drawing exactly the origins it declares", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "fault-diagnosis")!;
     expect(t.status).toBe("live");
-    expect([...t.origins]).toEqual(["page", "reference", "assumption"]);
+    expect([...t.origins]).toEqual(["engine", "page", "reference", "assumption"]);
     expect(FAULT_DIAGNOSIS_QUIZ.length).toBeGreaterThanOrEqual(4);
   });
 });

@@ -394,7 +394,9 @@ describe("the lesson", () => {
     for (const k of ["engine", "page", "reference"]) expect(t.origins).toContain(k);
     expect(t.theory).toBe("ch:feed-stage");
     const steps = METHOD_FAMILIES.find((f) => f.id === "distillation")!.steps.map((s) => s.tool);
-    expect(steps.indexOf("feed-stage")).toBe(steps.indexOf("column-design") + 1);
+    //  C588: reboiler-condenser-choice joined the family between column-design and the feed
+    expect(steps.indexOf("reboiler-condenser-choice")).toBe(steps.indexOf("column-design") + 1);
+    expect(steps.indexOf("feed-stage")).toBe(steps.indexOf("reboiler-condenser-choice") + 1);
     expect(METHOD_FAMILIES.find((f) => f.id === "distillation")!.steps
       .find((s) => s.tool === "feed-stage")!.label).toBe("Feed");
   });

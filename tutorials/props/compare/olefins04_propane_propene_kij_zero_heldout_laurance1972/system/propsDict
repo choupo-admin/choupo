@@ -1,0 +1,95 @@
+/*---------------------------------------------------------------------------*\
+  olefins04_propane_propene_kij_zero_heldout_laurance1972 -- the BASELINE of
+  olefins03: the same split of the same 63 rows, scored with kij = 0.
+
+  olefins03 regresses one kij per cubic and scores it on the 27 held-out
+  points (110, 130, 150 degF).  A fitted number is only worth what it adds to
+  the number that needs no fit; this case scores kij = 0 on those same 27
+  points, in the bubble pressure and in the relative volatility, for SRK and
+  Peng-Robinson.  Each operation is a fitParameters whose parameter is bounded at [0, 0]: the
+  parameter stays at 0 and the residual is evaluated, on the
+  fit rows and on the held-out rows, exactly as in olefins03.  Nothing is
+  regressed and no record is proposed.
+\*---------------------------------------------------------------------------*/
+
+operations
+(
+    {
+        name        base_srk_P;
+        type        fitParameters;
+        parameters  ( { path equilibrium.equationOfState.binaryInteractions.propane-propylene.kij;  initial 0;  min 0;  max 0; } );
+        evidence
+        (
+            { dataset "constant/experiments/propane-propene-laurance1972-all.dat"; role fit;        discard ( 10 11 12 13 14 15 16 17 18  28 29 30 31 32 33 34 35 36  46 47 48 49 50 51 52 53 54 ); }
+            { dataset "constant/experiments/propane-propene-laurance1972-all.dat"; role validation; discard ( 1 2 3 4 5 6 7 8 9  19 20 21 22 23 24 25 26 27  37 38 39 40 41 42 43 44 45  55 56 57 58 59 60 61 62 63 ); }
+        );
+        objective { method leastSquares; }
+        residual  { kind P_bubble;  components ( propylene propane ); }
+        options   { maxIter 60;  tolerance 1.0e-10;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+        output    { fit_log base_srk_P_history.csv;  parity base_srk_P_parity.csv;  proposal base_srk_P.proposal.dat; }
+    }
+    {
+        name        base_srk_alpha;
+        type        fitParameters;
+        parameters  ( { path equilibrium.equationOfState.binaryInteractions.propane-propylene.kij;  initial 0;  min 0;  max 0; } );
+        evidence
+        (
+            { dataset "constant/experiments/propane-propene-laurance1972-all.dat"; role fit;        discard ( 10 11 12 13 14 15 16 17 18  28 29 30 31 32 33 34 35 36  46 47 48 49 50 51 52 53 54 ); }
+            { dataset "constant/experiments/propane-propene-laurance1972-all.dat"; role validation; discard ( 1 2 3 4 5 6 7 8 9  19 20 21 22 23 24 25 26 27  37 38 39 40 41 42 43 44 45  55 56 57 58 59 60 61 62 63 ); }
+        );
+        objective { method leastSquares; }
+        residual  { kind P_bubble;  components ( propylene propane );  weights { P 0;  alpha 1;  alphaColumn alpha; } }
+        options   { maxIter 60;  tolerance 1.0e-10;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+        output    { fit_log base_srk_alpha_history.csv;  parity base_srk_alpha_parity.csv;  proposal base_srk_alpha.proposal.dat; }
+    }
+    {
+        name        base_pr_P;
+        type        fitParameters;
+        thermo
+        {
+            equilibrium
+            {
+                equationOfState
+                {
+                    model PengRobinson;  mixingRule vanDerWaalsOneFluid;
+                    binaryInteractions { propane-propylene { i propylene;  j propane;  kij 0.0;  variedBy fitParameters; } }
+                }
+            }
+        }
+        parameters  ( { path equilibrium.equationOfState.binaryInteractions.propane-propylene.kij;  initial 0;  min 0;  max 0; } );
+        evidence
+        (
+            { dataset "constant/experiments/propane-propene-laurance1972-all.dat"; role fit;        discard ( 10 11 12 13 14 15 16 17 18  28 29 30 31 32 33 34 35 36  46 47 48 49 50 51 52 53 54 ); }
+            { dataset "constant/experiments/propane-propene-laurance1972-all.dat"; role validation; discard ( 1 2 3 4 5 6 7 8 9  19 20 21 22 23 24 25 26 27  37 38 39 40 41 42 43 44 45  55 56 57 58 59 60 61 62 63 ); }
+        );
+        objective { method leastSquares; }
+        residual  { kind P_bubble;  components ( propylene propane ); }
+        options   { maxIter 60;  tolerance 1.0e-10;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+        output    { fit_log base_pr_P_history.csv;  parity base_pr_P_parity.csv;  proposal base_pr_P.proposal.dat; }
+    }
+    {
+        name        base_pr_alpha;
+        type        fitParameters;
+        thermo
+        {
+            equilibrium
+            {
+                equationOfState
+                {
+                    model PengRobinson;  mixingRule vanDerWaalsOneFluid;
+                    binaryInteractions { propane-propylene { i propylene;  j propane;  kij 0.0;  variedBy fitParameters; } }
+                }
+            }
+        }
+        parameters  ( { path equilibrium.equationOfState.binaryInteractions.propane-propylene.kij;  initial 0;  min 0;  max 0; } );
+        evidence
+        (
+            { dataset "constant/experiments/propane-propene-laurance1972-all.dat"; role fit;        discard ( 10 11 12 13 14 15 16 17 18  28 29 30 31 32 33 34 35 36  46 47 48 49 50 51 52 53 54 ); }
+            { dataset "constant/experiments/propane-propene-laurance1972-all.dat"; role validation; discard ( 1 2 3 4 5 6 7 8 9  19 20 21 22 23 24 25 26 27  37 38 39 40 41 42 43 44 45  55 56 57 58 59 60 61 62 63 ); }
+        );
+        objective { method leastSquares; }
+        residual  { kind P_bubble;  components ( propylene propane );  weights { P 0;  alpha 1;  alphaColumn alpha; } }
+        options   { maxIter 60;  tolerance 1.0e-10;  fdStep 1.0e-4;  lambda0 1.0e-3; }
+        output    { fit_log base_pr_alpha_history.csv;  parity base_pr_alpha_parity.csv;  proposal base_pr_alpha.proposal.dat; }
+    }
+);

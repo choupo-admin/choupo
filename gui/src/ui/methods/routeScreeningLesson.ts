@@ -91,6 +91,10 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Stoichiometric gross margin",
+    defines: [
+      { id: "gross-margin", name: "Stoichiometric gross margin",
+        terms: ["gross margin", "gross margins"] },
+    ],
     body: "The reaction equation fixes the mass of each raw material that accompanies one kilogram of product: "
       + "\\(\\nu_P\\) kilomoles of product, of mass \\(\\nu_P M_P\\), are formed from \\(|\\nu_r|\\) kilomoles of raw material \\(r\\), of mass "
       + "\\(|\\nu_r| M_r\\). Multiplied by the prices and subtracted from the price of the product, the masses give the stoichiometric "
@@ -113,9 +117,9 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       { sym: "GM", means: "the stoichiometric gross margin per kilogram of product", unit: "€/kg" },
       { sym: "p_P", means: "the price of the product, methanol", unit: "€/kg" },
       { sym: "m_r", means: "the mass of raw material r consumed per kilogram of product", unit: "kg/kg" },
-      { sym: "\\nu_r", means: "the stoichiometric coefficient of raw material r (negative; its magnitude is used)", unit: "–" },
+      { sym: "\\nu_r", means: "the {@stoichiometric-coefficient|stoichiometric coefficient} of raw material r (negative; its magnitude is used)", unit: "-" },
       { sym: "M_r", means: "the molar mass of raw material r", unit: "kg/kmol" },
-      { sym: "\\nu_P", means: "the stoichiometric coefficient of the product", unit: "–" },
+      { sym: "\\nu_P", means: "the stoichiometric coefficient of the product", unit: "-" },
       { sym: "M_P", means: "the molar mass of the product", unit: "kg/kmol" },
       { sym: "p_r", means: "the price of raw material r", unit: "€/kg" },
       { sym: "p_k^{\\mathrm{be}}", means: "the price of raw material k at which GM is zero, the other prices held", unit: "€/kg" },
@@ -128,6 +132,10 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Atom economy",
+    defines: [
+      { id: "atom-economy", name: "Atom economy",
+        terms: ["atom economy"] },
+    ],
     body: "Atom economy is the fraction of the mass fed that appears in the product when the reaction proceeds exactly as written "
       + "(Trost, Science 254 (1991) 1471). It is the margin's physical counterpart: where the margin counts euros, the atom economy "
       + "counts kilograms. A route whose equation carries every atom of the feed into the product has \\(AE=1\\). Where a co-product "
@@ -136,10 +144,10 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       + "discharged as water, the same fact the margin sees in euros.",
     formula: String.raw`AE=\frac{\nu_P\,M_P}{\sum_r |\nu_r|\,M_r},\qquad \frac{m_\mathrm{co}}{m_P}=\frac{1-AE}{AE}`,
     where: [
-      { sym: "AE", means: "the atom economy", unit: "–" },
-      { sym: "\\nu_P", means: "the stoichiometric coefficient of the product", unit: "–" },
+      { sym: "AE", means: "the atom economy", unit: "-" },
+      { sym: "\\nu_P", means: "the stoichiometric coefficient of the product", unit: "-" },
       { sym: "M_P", means: "the molar mass of the product", unit: "kg/kmol" },
-      { sym: "\\nu_r", means: "the stoichiometric coefficient of reactant r", unit: "–" },
+      { sym: "\\nu_r", means: "the stoichiometric coefficient of reactant r", unit: "-" },
       { sym: "M_r", means: "the molar mass of reactant r", unit: "kg/kmol" },
       { sym: "m_\\mathrm{co}", means: "the mass of co-products formed", unit: "kg" },
       { sym: "m_P", means: "the mass of product formed", unit: "kg" },
@@ -152,14 +160,14 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
     title: "Equilibrium conversion",
     body: "A route that makes money on paper can still be forbidden by thermodynamics at the temperature a catalyst works at. "
       + "For a single reaction in an ideal-gas mixture, equilibrium at temperature \\(T\\) and pressure \\(P\\) fixes the composition through the "
-      + "{@equilibrium-constant|equilibrium constant} \\(K(T)\\), a function of temperature alone, defined from the standard Gibbs energy of reaction at the "
+      + "{@equilibrium-constant|equilibrium constant} \\(K(T)\\), a function of temperature alone, defined from the standard {@reaction-gibbs-energy|Gibbs energy of reaction} at the "
       + "standard pressure of 1 bar (Smith, Van Ness and Abbott, Introduction to Chemical Engineering Thermodynamics, chapter 13). "
-      + "The conversion follows from the extent \\(\\xi\\) that satisfies \\(Q(\\xi)=K\\). Two consequences hold for the three routes. "
+      + "The conversion follows from the {@extent-of-reaction|extent} \\(\\xi\\) that satisfies \\(Q(\\xi)=K\\). Two consequences hold for the three routes. "
       + "The coefficients sum to a negative number in each (\\(-2\\), \\(-2\\) and \\(-1\\) for A, B and C), so the factor \\((P/P^\\circ)^{\\sum\\nu}\\) "
       + "falls as the pressure rises and the extent at which \\(Q=K\\) rises with it. Each reaction is exothermic, so by the {@vant-hoff-equation|van 't Hoff} "
       + "relation \\(K\\) falls as the temperature rises, and the conversion with it. A conversion below one is not a verdict on the route: "
       + "unreacted feed is separated and recycled at a cost in flow, compression and separation, which the next level of design prices, "
-      + "and with recycle the consumption of raw material is set by the selectivity and the losses, not by the conversion per pass. "
+      + "and with recycle the consumption of raw material is set by the selectivity and the losses, not by the {@single-pass-conversion|conversion per pass}. "
       + "A conversion of \\(10^{-6}\\) would end the route; a conversion of one half does not.",
     derivation: [
       { step: "The equilibrium constant is the exponential of the standard Gibbs energy of reaction, the sum of the standard Gibbs energies of the species over the coefficients (ideal gas, 1 bar).",
@@ -170,23 +178,23 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
         eq: String.raw`n_i=n_{i,0}+\nu_i\,\xi,\qquad y_i=\frac{n_i}{\sum_j n_j}` },
       { step: "For route A, fed with 1 kmol of CO and 2 kmol of H2, the product over the species reduces to one equation in the extent.",
         eq: String.raw`K\left(\frac{P}{P^\circ}\right)^{2}=\frac{\xi\,(3-2\xi)^{2}}{4\,(1-\xi)^{3}}` },
-      { step: "The temperature enters through the van 't Hoff relation; with the enthalpy and entropy of reaction held at their values at 298.15 K, integration gives a hand estimate of K.",
+      { step: "The temperature enters through the van 't Hoff relation; with the enthalpy and {@entropy|entropy} of reaction held at their values at 298.15 K, integration gives a hand estimate of K.",
         eq: String.raw`\frac{\mathrm{d}\ln K}{\mathrm{d}T}=\frac{\Delta H^\circ}{R\,T^{2}},\qquad \ln K\approx-\frac{\Delta H^\circ_{298}}{R\,T}+\frac{\Delta S^\circ_{298}}{R}` },
     ],
     formula: String.raw`K(T)=\exp\!\left(-\frac{\Delta G^\circ(T)}{R\,T}\right)=\prod_i\left(\frac{y_i\,P}{P^\circ}\right)^{\nu_i}`,
     where: [
-      { sym: "K", means: "the equilibrium constant of the route's reaction", unit: "–" },
+      { sym: "K", means: "the equilibrium constant of the route's reaction", unit: "-" },
       { sym: "T", means: "the reactor temperature", unit: "K" },
       { sym: "\\Delta G^\\circ", means: "the standard Gibbs energy of reaction", unit: "J/mol" },
       { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
       { sym: "g_i^\\circ", means: "the standard molar {@gibbs-energy|Gibbs energy} of species i, ideal gas at 1 bar, on the datum of the elements", unit: "J/mol" },
-      { sym: "\\nu_i", means: "the stoichiometric coefficient of species i", unit: "–" },
-      { sym: "y_i", means: "the mole fraction of species i at equilibrium", unit: "–" },
+      { sym: "\\nu_i", means: "the stoichiometric coefficient of species i", unit: "-" },
+      { sym: "y_i", means: "the mole fraction of species i at equilibrium", unit: "-" },
       { sym: "P", means: "the reactor pressure", unit: "bar" },
       { sym: "P^\\circ", means: "the standard pressure, 1 bar", unit: "bar" },
       { sym: "n_i", means: "the amount of species i at the extent \\xi", unit: "kmol" },
       { sym: "n_{i,0}", means: "the amount of species i in the feed", unit: "kmol" },
-      { sym: "\\xi", means: "the extent of the reaction, equal to the conversion of every reactant for a stoichiometric feed", unit: "–" },
+      { sym: "\\xi", means: "the extent of the reaction, equal to the conversion of every reactant for a stoichiometric feed", unit: "-" },
       { sym: "n_j", means: "the amount of species j at the extent \\xi (the sum runs over all species)", unit: "kmol" },
       { sym: "\\Delta H^\\circ", means: "the standard enthalpy of reaction", unit: "J/mol" },
       { sym: "\\Delta H^\\circ_{298}", means: "the standard enthalpy of reaction at 298.15 K", unit: "J/mol" },
@@ -214,10 +222,10 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
     where: [
       { sym: "\\Delta H_\\mathrm{rxn}", means: "the enthalpy of reaction as written, on the datum of the elements", unit: "kJ/mol" },
       { sym: "T", means: "the reactor temperature", unit: "K" },
-      { sym: "\\nu_i", means: "the stoichiometric coefficient of species i", unit: "–" },
+      { sym: "\\nu_i", means: "the stoichiometric coefficient of species i", unit: "-" },
       { sym: "h_i", means: "the molar enthalpy of species i, enthalpy of formation included", unit: "kJ/mol" },
       { sym: "q", means: "the heat released per kilogram of product (kJ/mol over kg/kmol gives MJ/kg)", unit: "MJ/kg" },
-      { sym: "\\nu_P", means: "the stoichiometric coefficient of the product", unit: "–" },
+      { sym: "\\nu_P", means: "the stoichiometric coefficient of the product", unit: "-" },
       { sym: "M_P", means: "the molar mass of the product", unit: "kg/kmol" },
     ],
     note: "In the engine. conversionReactor at a conversion of one (src/unitOperations/reactor/ConversionReactor.cpp) publishes "
@@ -251,19 +259,19 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
     ],
     formula: String.raw`\mu_i^\circ+R\,T\ln\frac{y_i\,P}{P^\circ}=\sum_k \lambda_k\,a_{ki}`,
     where: [
-      { sym: "G", means: "the Gibbs energy of the mixture", unit: "J" },
+      { sym: "G", means: "the Gibbs energy of the mixture: the sum of the amounts times their {@partial-molar-property|partial molar} Gibbs energies", unit: "J" },
       { sym: "n_i", means: "the amount of species i", unit: "mol" },
       { sym: "\\mu_i", means: "the chemical potential of species i", unit: "J/mol" },
-      { sym: "a_{ki}", means: "the number of atoms of element k in a molecule of species i", unit: "–" },
+      { sym: "a_{ki}", means: "the number of atoms of element k in a molecule of species i", unit: "-" },
       { sym: "b_k", means: "the amount of element k fed", unit: "mol" },
       { sym: "\\mu_i^\\circ", means: "the standard chemical potential of species i, ideal gas at 1 bar", unit: "J/mol" },
       { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "the reactor temperature", unit: "K" },
-      { sym: "y_i", means: "the mole fraction of species i in the outlet", unit: "–" },
+      { sym: "y_i", means: "the mole fraction of species i in the outlet", unit: "-" },
       { sym: "P", means: "the reactor pressure", unit: "bar" },
       { sym: "P^\\circ", means: "the standard pressure, 1 bar", unit: "bar" },
       { sym: "\\lambda_k", means: "the multiplier of the balance of element k", unit: "J/mol" },
-      { sym: "X_\\mathrm{max}", means: "the largest conversion of methane the oxygen of the feed allows through the combustion", unit: "–" },
+      { sym: "X_\\mathrm{max}", means: "the largest conversion of methane the oxygen of the feed allows through the combustion", unit: "-" },
       { sym: "n_{\\mathrm{O_2}}", means: "the amount of oxygen fed", unit: "mol" },
       { sym: "n_{\\mathrm{CH_4}}", means: "the amount of methane fed", unit: "mol" },
     ],
@@ -318,7 +326,7 @@ export const SCREEN_LIMITS: readonly LessonLimit[] = [
     id: "hand-estimate",
     title: "Constant enthalpy and entropy in the hand estimate of K",
     body: "The estimate holds the enthalpy and entropy of reaction at their values at 298.15 K, so it omits the heat capacity of reaction. "
-      + "It is a bound on the {@order-of-magnitude|order of magnitude} of K, and the distance from the engine's value grows with the distance of the temperature from 298.15 K.",
+      + "It is an estimate of the {@order-of-magnitude|order of magnitude} of K, and the distance from the engine's value grows with the distance of the temperature from 298.15 K.",
   },
   {
     id: "mass-metrics",

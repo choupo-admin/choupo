@@ -51,6 +51,10 @@ export const BODE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Frequency response of a linear system",
+    defines: [
+      { id: "frequency-response", name: "Frequency response",
+        terms: ["frequency response"] },
+    ],
     body: "A linear, time-invariant and stable system driven by a sinusoid answers, once the "
       + "start-up transient has decayed, with a sinusoid of the same frequency.  Linearity "
       + "preserves the frequency and the shape, time invariance makes the answer the same from "
@@ -68,7 +72,7 @@ export const BODE_STEPS: readonly LessonStep[] = [
       + "\\(\\operatorname{atan2}(c,b)\\) (src/dynamicDriver/DynamicDriver.cpp:2135), published "
       + "as the lag of the outlet behind the drive (src/dynamicDriver/DynamicDriver.cpp:2147), "
       + "and the share of the outlet's variance that a single sinusoid leaves unexplained is "
-      + "published as `fit_residual_rel` (src/dynamicDriver/DynamicDriver.cpp:2152).  The "
+      + "published as `fit_{@residual|residual}_rel` (src/dynamicDriver/DynamicDriver.cpp:2152).  The "
       + "engine's own description of this output is \"one point of a Bode plot\" "
       + "(src/control/signal/Signal.H:42).",
     derivation: [
@@ -78,7 +82,7 @@ export const BODE_STEPS: readonly LessonStep[] = [
           + "described by two unknowns.",
         eq: String.raw`y(t) = \mathrm{mean}_\mathrm{out} + A\, \mathrm{AR} \sin(\omega t + \varphi)`},
       { step: "The two unknowns are the ordinates of the Bode diagram, each against ω "
-          + "on a logarithmic axis." },
+          + "on a {@logarithmic-scale|logarithmic axis}." },
     ],
     formula: String.raw`\begin{aligned}
 \text{in}\quad u(t) &= \mathrm{mean} + A \sin(\omega t)\\
@@ -136,6 +140,9 @@ export const BODE_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "The first-order lag of a stirred tank",
+    defines: [
+      { id: "first-order-frequency-response", name: "Frequency response of a first-order lag", terms: ["frequency response of a first-order lag"] },
+    ],
     body: "A constant-volume stirred tank fed with a tracer is the one element that the engine "
       + "measures, and its lag follows from the engine's own balance.  The unit integrates "
       + "dn/dt = F z_in - F (n/Sum n), with the outflow equal to the inflow "
@@ -145,7 +152,7 @@ export const BODE_STEPS: readonly LessonStep[] = [
       + "ordinary differential equation whose {@time-constant|time constant} is the residence time that the "
       + "unit computes for itself (src/unitOperations/dynamic/DynamicCSTR.cpp:629).  Substituting "
       + "\\(x_\\mathrm{in}=\\exp(i\\omega t)\\) gives the response in one line, and its "
-      + "magnitude and angle are the two curves of the diagram.",
+      + "magnitude and angle are the two curves of the diagram, the frequency response of a first-order lag.",
     derivation: [
       { step: "The tracer balance with constant inventory N and constant flow F.",
         eq: String.raw`N \frac{\mathrm{d}x}{\mathrm{d}t} = F x_\mathrm{in} - F x`},
@@ -179,6 +186,10 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
   {
     n: 4,
     title: "Corner frequency and asymptotes",
+    defines: [
+      { id: "corner-frequency", name: "Corner frequency",
+        terms: ["corner frequency"] },
+    ],
     body: "The curve of a first-order lag is fixed by three facts.  For \\(\\omega\\tau\\ll1\\) "
       + "the amplitude ratio is 1 (0 dB) and the phase is zero.  For \\(\\omega\\tau\\gg1\\) "
       + "the amplitude ratio falls as \\(1/(\\omega\\tau)\\), that is -20 dB per decade, and the "
@@ -274,12 +285,18 @@ K_p &= K_c &\qquad K_i &= \frac{K_c}{\tau_I} &\qquad K_d &= K_c \tau_D
       { sym: "\\tau_D", means: "derivative time, the lead with which the derivative term extrapolates the error", unit: "s" },
       { sym: "K_p \\,/\\, K_i \\,/\\, K_d",
         means: "the three gains of the engine's dict, in the parallel form; e is in the unit of the measured variable (PV) and u in that of the manipulated variable (MV), so that K_p is dimensionless only when the two share a unit",
-        unit: "K_p [MV/PV], K_i [MV/(PV·s)], K_d [MV·s/PV]" },
+        unit: "K_p [MV/PV], K_i [MV/(PV s)], K_d [MV s/PV]" },
     ],
   },
   {
     n: 7,
     title: "The open loop, and the two crossover frequencies",
+    defines: [
+      { id: "phase-margin", name: "Phase margin",
+        terms: ["phase margin"] },
+      { id: "gain-margin", name: "Gain margin",
+        terms: ["gain margin"] },
+    ],
     body: "Stability is read from the open loop: the response met by a signal that goes once "
       + "round the ring with the feedback connection cut.  Its magnitude is the product of the "
       + "blocks and its phase the sum, drawn here as the sum of the curves.  If a disturbance "

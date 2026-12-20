@@ -141,6 +141,29 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "chemicalCompetitionFacts.ts", "demand", 0.0, 3985.9,
+     "the demand of the cost-curve chapter lies between zero and the production of the eight producers together, 3985.8 kt/yr "
+     "(recorded in chemicalCompetitionTable.json); the knob runs 300 to 3900 kt/yr, and a demand above the production of the industry without producer B "
+     "(2430.4 kt/yr) is answered 'short of capacity' by the page function (C1000 K1)", False),
+    (M + "chemicalCompetitionFacts.ts", "hydrogen", 1.5, 10.0,
+     "the hydrogen price of producer C runs over the grid the generator ran (1.5 to 10 EUR/kg, 18 recorded native runs, the cited range of the case's hydrogen costs reaching 8 and 10); "
+     "the engine's cash cost is linear in it over the whole grid (C1000 K2)", False),
+    (M + "chemicalCompetitionFacts.ts", "operatingRate", 0.0, 1.0,
+     "the operating rate is the engine's stream factor, a share of the year on stream, valid between 0 and 1 (the case declares 0.90); the knob runs 0.5 to 0.95 on the recorded runs (C1000 K2)", False),
+    (M + "chemicalCompetitionFacts.ts", "minPaid", 0.0, 1.0,
+     "the minimum paid share of the feed bill under a take-or-pay clause is a fraction between 0 and 1 (page arithmetic on the engine's raw-material bill); the knob runs 0.5 to 1 (C1000 K2)", False),
+    (M + "chemicalCompetitionFacts.ts", "freight", 0.0, None,
+     "freight per tonne cannot be negative; it is a declared input of the page with no upper physical bound, the knob runs 0 to 600 EUR/t (C1000 K2)", False),
+    (M + "chemicalCompetitionFacts.ts", "duty", 0.0, 1.0,
+     "an ad valorem duty is a fraction of the customs value between 0 and 1; the knob runs 0 to 0.10 and the range includes zero because a real duty depends on the product, the origin and the date (C1000 K2)", False),
+    (M + "chemicalCompetitionFacts.ts", "demandRegion1", 0.0, 2430.5,
+     "the demand of region 1 lies between zero and the production of its four producers together, 2430.4 kt/yr (chemicalCompetitionTable.json); the page function imports the excess of a larger demand (C1000 K2)", False),
+    (M + "chemicalCompetitionFacts.ts", "demandRegion2", 0.0, 3985.9,
+     "the demand of region 2 lies between zero and the production of the eight producers together, 3985.8 kt/yr; the part above its own producers' 1555.4 kt/yr is imported by the page function, and the pair of demands is checked against the total (C1000 K2)", False),
+    (M + "ReboilerCondenserChoiceTool.tsx", "P", 0.3, 1.2,
+     "the live column pressure of the reboiler chapter runs over the range in which no tray of the column weeps: "
+     "MEASURED natively on column32 and column32b (bin/curate/c588_reboiler_runs.py, pressureScan: 0 weeping trays "
+     "from 0.3 to 1.2 bar, 1 at 1.3 bar, 5 at 1.6 bar) and every point of it sizes both reboilers on steamLP", False),
     (M + "rankineCycleFacts.ts", "boilerPressure", 0.00611657, 220.64,
      "water on IAPWS-IF97 has a saturation line from the triple point (611.657 Pa) to the critical pressure "
      "(22.064 MPa = 220.64 bar); the engine refuses a boiler pressure above it (measured: 250 bar, exit 2); the knob runs 10 to 200 bar", False),
@@ -153,6 +176,37 @@ DOMAINS = [
      "an isentropic efficiency lies in (0, 1]; the engine refuses 0 and above 1 (Turbine.cpp:83)", False),
     (M + "rankineCycleFacts.ts", "pumpEta", 0.0, 1.0,
      "an isentropic efficiency lies in (0, 1]", False),
+    (M + "glassBedKnobs.ts", "u", 0.0, 0.15,
+     "a superficial velocity is positive; the engine answers (exit 0, mass closure 1e-13) over 0.02 to 0.15 m/s, but below 0.05 m/s with "
+     "10 % CO2 the feed has not reached 95 % of itself inside the case's 4260 s window and the run publishes no t_breakthrough_95pct_CO2 "
+     "(measured natively 2026-12-20: 0.04 m/s at 10 % CO2 t_st 4700 s); the 0.15 m/s end is the Wakao-Funazkri film window and the float "
+     "scale of the drawn rotameter (FEED_U_MAX_M_S)", False),
+    (M + "glassBedKnobs.ts", "yCO2", 0.0, 1.0,
+     "a mole fraction lies in (0, 1) and N2 is the rest; the knob runs 0.10 to 0.30: below 0.10 at the case's 0.05 m/s the 95 % "
+     "breakthrough falls outside the 4260 s window (0.05 m/s, 5 % CO2: no t_breakthrough_95pct_CO2, t_st 4925 s; measured natively 2026-12-20), "
+     "0.30 is the largest fraction run (all corners exit 0)", False),
+    (M + "glassColumnKnobs.ts", "refluxRatio", 0.0, None,
+     "a reflux ratio is positive; the knob runs 1.0 to 5 on the range measured on both glass cases (2026-12-12, flowsheetDict headers): every state exits 0 and the full MESH converges, the flood approach passes 1 between R = 3 and 5 (C672 G6)", False),
+    (M + "glassColumnKnobs.ts", "nStages", 3, 30,
+     "a full MESH column needs at least a condenser-side tray, a feed tray and the reboiler; the engine answered 6 to 20 on the pilot and 6 to 30 on the industrial case (measured 2026-12-12), the knob runs 6 to 20 (C672 G6)", False),
+    (M + "glassColumnKnobs.ts", "feedStage", 2, 29,
+     "the feed enters a tray between the top tray and the stage above the reboiler: 2 to N-1; the page clamps it to the stage count (C672 G6)", False),
+    (M + "heatPumpCycleFacts.ts", "evapT", 195.49, 405.56,
+     "ammonia on Gao2023 is valid from 195.49 K (the equation's window starts there) and a saturation temperature exists up to the critical "
+     "temperature 405.56 K; the knob runs 240 to 283.15 K: it starts at ammonia's normal boiling point 239.82 K rounded up, so the evaporator "
+     "is never under vacuum, and the 32 corners of the box were measured with the compressor outlet at most 725 K and no EXTRAPOLATED line", False),
+    (M + "heatPumpCycleFacts.ts", "condT", 195.49, 405.56,
+     "the condensing temperature must lie on the saturation line of ammonia, below the critical temperature 405.56 K; the knob runs 298.15 to "
+     "343.15 K, the largest top at which the corner with the lowest efficiency keeps the compressor outlet at most 725 K (measured, C776 A0)", False),
+    (M + "heatPumpCycleFacts.ts", "eta", 0.0, 1.0,
+     "an isentropic efficiency lies in (0, 1]; the engine refuses 0 and above 1 (Compressor.cpp); the knob runs 0.60 to 1.00, the bound the "
+     "measured box needs for the compressor outlet to stay inside the equation's validity", False),
+    (M + "heatPumpCycleFacts.ts", "superheat", 0.0, 10.0,
+     "superheat is a distance above the saturation temperature, zero or positive (PhaseChanger.cpp reads it as a temperature difference); "
+     "the box was measured to 10 K", False),
+    (M + "heatPumpCycleFacts.ts", "subcool", 0.0, 10.0,
+     "subcooling is a distance below the saturation temperature, zero or positive; the box was measured to 10 K and the liquid stays above "
+     "the evaporating temperature at the smallest lift (15 K)", False),
     (M + "UtilitiesHeatQualityTool.tsx", "tC", -273.15, None,
      "the Carnot factor 1 - T0/T needs an absolute temperature above zero (the knob is in degrees C and runs "
      "30 to 900, the page's own choice around the ranges of process heat)", False),
@@ -210,6 +264,18 @@ DOMAINS = [
      "a grace period is not negative; the engine refuses grace plus term beyond the case's 15-year project life (the slider runs 0 to 3; C535)", False),
     (M + "PlantCostTool.tsx", "term", 1, None,
      "a loan term of at least one year; the engine refuses grace plus term beyond the case's 15-year project life (the slider runs 3 to 12; C535)", False),
+    (M + "economicsFromZeroFacts.ts", "depreciableLife", 1, 10,
+     "the straight-line life of the fixed capital: MEASURED natively on economics04 (bin/curate/c525_economics_runs.py scan, 2026-12-19): lives 1, 3, 9 and 10 all answer (NPV 7 181 974, 7 113 245, 6 951 107, 6 929 294); the project life is 10 years and the knob runs 3 to 9", False),
+    (M + "economicsFromZeroFacts.ts", "taxRate", 0.0, 1.0,
+     "a tax rate is a share of the taxable income; MEASURED natively on economics04: 0 and 0.5 both answer; the knob runs 0 to 0.5", False),
+    (M + "economicsFromZeroFacts.ts", "discountRate", 0.0, None,
+     "a discount rate is positive; MEASURED natively on economics04: 0.02 and 0.25 both answer; the knob runs 0.02 to 0.25", False),
+    (M + "economicsFromZeroFacts.ts", "receivables", 0, 365,
+     "days of sales owed by customers: between none and a year; MEASURED natively on economics05: 0 and 120 days both answer; the knob runs 0 to 120", False),
+    (M + "economicsFromZeroFacts.ts", "rate", 0.0, 1.0,
+     "the annual interest rate of a loan: MEASURED natively on economics05b (second `rate` of the dictionary, the royalty's is the first): 0.01 and 0.15 both answer; the knob runs 0.01 to 0.15", False),
+    (M + "economicsFromZeroFacts.ts", "debtFraction", 0.0, 1.0,
+     "the share of the financed capital that is lent lies STRICTLY between 0 and 1: the engine refuses 0 (`no loan; delete the block`) and 1 or more (measured, recorded in the chapter's fixture); 0.1 and 0.9 both answer natively; the knob runs 0.1 to 0.9", False),
     (M + "PlantRunTool.tsx", "discountRate", 0.0, None,
      "a discount rate is not negative (the slider runs 0.02 to 0.25; C535)", False),
     (M + "PlantRunTool.tsx", "taxRate", 0.0, 1.0,

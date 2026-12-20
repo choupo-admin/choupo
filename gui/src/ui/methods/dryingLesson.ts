@@ -92,7 +92,7 @@ export const DRYING_CITES: Readonly<Record<string, DryingCite>> = {
 };
 
 /** The chapter's first paragraph: its summary (the one number follows it on the page, live). */
-export const DRYING_OPENING = "A drying curve is the moisture content \\(X\\) of a solid, in kg of "
+export const DRYING_OPENING = "A drying curve is the {@moisture-content|moisture content} \\(X\\) of a solid, in kg of "
   + "moisture per kg of dry solid, plotted against time \\(t\\) for a batch exposed to a gas of fixed "
   + "temperature and humidity (constant drying conditions).  Its slope gives the drying flux \\(R\\), "
   + "the mass of moisture evaporated per unit exposed area and time.  A solid whose surface starts "
@@ -110,8 +110,8 @@ export const DRYING_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "The drying curve",
     body: "The figure has two views of one engine run, chosen with the control \"plot\".  "
-      + "\\(X(t)\\): abscissa, time in s; ordinate, moisture content \\(X\\) in kg of moisture per kg of "
-      + "dry solid.  \\(R(X)\\): abscissa, moisture content; ordinate, drying flux \\(R\\) in kg/(m² s); "
+      + "\\(X(t)\\): abscissa, time in s; ordinate, {@moisture-content|moisture content} \\(X\\) in kg of moisture per kg of "
+      + "dry solid.  \\(R(X)\\): abscissa, moisture content; ordinate, drying {@flux|flux} \\(R\\) in kg/(m² s); "
       + "the run proceeds from right to left.  Both curves are columns of the engine's trajectory; "
       + "the two colours separate the samples with \\(X > X_c\\) (constant rate) from those with "
       + "\\(X \\le X_c\\) (falling rate), by the comparison the engine's flux uses.  The dashed lines "
@@ -132,22 +132,22 @@ R &= \begin{cases} R_c, & X > X_c\\ R_c\, f(\Phi), & X \le X_c \end{cases}
 \end{aligned}`,
     where: [
       { sym: "\\mathrm{d}X/\\mathrm{d}t", means: "Rate of change of the moisture content of the charge.",
-        unit: "kg/(kg·s)" },
+        unit: "kg/(kg s)" },
       { sym: "\\mathrm{d}X", means: "Change of the moisture content.", unit: "kg/kg dry solid" },
       { sym: "\\mathrm{d}t", means: "Interval of time.", unit: "s" },
-      { sym: "X", means: "Moisture content on the dry basis.  (Other chapters use the letter for a "
+      { sym: "X", means: "Moisture content on the {@dry-basis|dry basis}.  (Other chapters use the letter for a "
         + "conversion or a mole ratio.)", unit: "kg moisture / kg dry solid" },
       { sym: "t", means: "Time from the start of the run.", unit: "s" },
       { sym: "R", means: "Drying flux: mass of moisture evaporated per unit exposed area and time.  "
-        + "(Not a reflux ratio and not the gas constant.)", unit: "kg/(m²·s)" },
-      { sym: "A", means: "Exposed area of the charge, constant.", unit: "m²" },
+        + "(Not a reflux ratio and not the gas constant.)", unit: "kg/(m2 s)" },
+      { sym: "A", means: "Exposed area of the charge, constant.", unit: "m2" },
       { sym: "m_s", means: "Mass of dry solid in the charge, constant.", unit: "kg" },
-      { sym: "R_c", means: "Flux of the constant-rate period.", unit: "kg/(m²·s)" },
+      { sym: "R_c", means: "Flux of the constant-rate period.", unit: "kg/(m2 s)" },
       { sym: "X_c", means: "Critical moisture content, a declared input.", unit: "kg/kg dry solid" },
       { sym: "f", means: "Characteristic drying curve: the flux relative to the constant-rate flux, "
-        + "f = R/R_c, as a function of Φ; f(1) = 1 and f(0) = 0.", unit: "—" },
+        + "f = R/R_c, as a function of Φ; f(1) = 1 and f(0) = 0.", unit: "-" },
       { sym: "\\Phi", means: "Normalised free moisture content: 1 at the critical moisture content, 0 at "
-        + "equilibrium.", unit: "—" },
+        + "equilibrium.", unit: "-" },
       { sym: "X_\\mathrm{eq}", means: "Equilibrium moisture content of the solid in the gas.",
         unit: "kg/kg dry solid" },
     ],
@@ -158,7 +158,7 @@ R &= \begin{cases} R_c, & X > X_c\\ R_c\, f(\Phi), & X \le X_c \end{cases}
   {
     n: 2,
     title: "Moisture content",
-    body: "The moisture content on the dry basis, \\(X\\), is the mass of moisture per unit mass of dry "
+    body: "The {@moisture-content|moisture content} on the {@dry-basis|dry basis}, \\(X\\), is the mass of moisture per unit mass of dry "
       + "solid.  The dry solid is conserved through the dryer, so the moisture removed between two "
       + "states is \\(m_s\\) times the difference of two values of \\(X\\); \\(X\\) is unbounded above and "
       + "exceeds 1 for a solid holding more than its own dry mass of moisture.  The moisture content "
@@ -199,7 +199,7 @@ w &= \frac{X}{1 + X} \qquad X = \frac{w}{1 - w}
       + "{@saturation|saturation pressure} of the thermodynamic package, third line.  The flux is then formed on the "
       + "mass-transfer side alone, second line, with a gas-{@mass-transfer-coefficient|film coefficient} \\(k_Y\\) that is declared "
       + "sample and equipment data: no correlation in gas velocity or geometry is evaluated, so the "
-      + "controls move \\(T_\\mathrm{wb}\\) and the driving force and leave \\(k_Y\\) as the case declares "
+      + "controls move \\(T_\\mathrm{wb}\\) and the {@driving-force|driving force} and leave \\(k_Y\\) as the case declares "
       + "it.  The textbook form on the heat-transfer side, \\(R_c = h\\,(T - T_\\mathrm{wb})/\\lambda\\), "
       + "is the same statement when \\(h = k_Y (c_c + Y c_v)\\).  \\(R_c\\) depends on the gas "
       + "(temperature, humidity, and velocity through \\(k_Y\\)) and on neither the solid nor the "
@@ -222,12 +222,12 @@ Y_\mathrm{sat}(T) &= \frac{M_w}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
         + "the charge is not a state of this tray: it is carried at the value the case charged, 300.53 K "
         + "against a wet bulb of 300.6169 K, a closeness the case was authored to and the engine did "
         + "not compute.", unit: "K" },
-      { sym: "c_c", means: "Specific heat capacity of the dry carrier gas at T.", unit: "J/(kg·K)" },
+      { sym: "c_c", means: "Specific heat capacity of the dry carrier gas at T.", unit: "J/(kg K)" },
       { sym: "c_v", means: "Specific heat capacity of the moisture vapour at T; c_c + Y c_v is the humid heat.",
-        unit: "J/(kg·K)" },
+        unit: "J/(kg K)" },
       { sym: "\\lambda", means: "Latent heat of vaporisation of the moisture per unit mass.", unit: "J/kg" },
       { sym: "k_Y", means: "Gas-film mass-transfer coefficient: flux per unit difference of humidity ratio.  "
-        + "Declared data, with no default.", unit: "kg/(m²·s)" },
+        + "Declared data, with no default.", unit: "kg/(m2 s)" },
       { sym: "M_c", means: "Molar mass of the carrier gas, from its component record.", unit: "kg/kmol" },
       { sym: "P_\\mathrm{sat}", means: "Saturation pressure of the moisture, from the thermodynamic package.",
         unit: "Pa" },
@@ -260,6 +260,9 @@ Y_\mathrm{sat}(T) &= \frac{M_w}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
   {
     n: 5,
     title: "Falling-rate period",
+    defines: [
+      { id: "characteristic-drying-curve", name: "Characteristic drying curve", terms: ["characteristic drying curve"] },
+    ],
     body: "Below \\(X_c\\) the moisture must travel from inside the solid to a surface that is partly "
       + "dry or receding, and that transport, not the gas film, limits the flux, which falls to zero "
       + "at \\(X_\\mathrm{eq}\\).  The engine represents the period by a characteristic drying curve "
@@ -288,7 +291,7 @@ n = 1:\quad \Phi &= \exp\!\left(-\frac{t - t_c}{\tau}\right)\\[4pt]
 n \ne 1:\quad \Phi &= \left[\,1 - (1 - n)\,\frac{t - t_c}{\tau}\right]^{1/(1 - n)}
 \end{aligned}`,
     where: [
-      { sym: "n", means: "Exponent of the power-law curve; n = 1 is the linear law.", unit: "—" },
+      { sym: "n", means: "Exponent of the power-law curve; n = 1 is the linear law.", unit: "-" },
       { sym: "\\tau", means: "Time scale of the falling-rate period, formed from the same R_c and A as "
         + "the constant-rate period: for n = 1, the time in which the free moisture content falls by a "
         + "factor e.", unit: "s" },
@@ -320,10 +323,10 @@ X_\mathrm{eq} &= \frac{X_m\, C\, K\, a_w}{(1 - K a_w)\,(1 - K a_w + C K a_w)}
 \end{aligned}`,
     where: [
       { sym: "p_v", means: "Partial pressure of the moisture in the gas.", unit: "Pa" },
-      { sym: "a_w", means: "Water activity of the gas: its relative humidity as a fraction.", unit: "—" },
+      { sym: "a_w", means: "Water activity of the gas: its relative humidity as a fraction.", unit: "-" },
       { sym: "X_m", means: "GAB monolayer moisture content of the solid.", unit: "kg/kg dry solid" },
-      { sym: "C", means: "GAB constant of the first sorbed layer.", unit: "—" },
-      { sym: "K", means: "GAB constant of the multilayer.", unit: "—" },
+      { sym: "C", means: "GAB constant of the first sorbed layer.", unit: "-" },
+      { sym: "K", means: "GAB constant of the multilayer.", unit: "-" },
     ],
   },
   {
@@ -352,8 +355,8 @@ n \ne 1:\quad t &= t_c + \tau\, \frac{1 - \Phi^{\,1 - n}}{1 - n}\\[4pt]
 L &= \frac{m_s}{A} \qquad t_c = \frac{L}{R_c}\,(X_0 - X_c) \qquad \tau = \frac{L}{R_c}\,(X_c - X_\mathrm{eq})
 \end{aligned}`,
     where: [
-      { sym: "\\mathrm{d}\\Phi", means: "Change of the normalised free moisture content.", unit: "—" },
-      { sym: "L", means: "Tray loading: mass of dry solid per unit exposed area.", unit: "kg/m²" },
+      { sym: "\\mathrm{d}\\Phi", means: "Change of the normalised free moisture content.", unit: "-" },
+      { sym: "L", means: "Tray loading: mass of dry solid per unit exposed area.", unit: "kg/m2" },
     ],
   },
   {
@@ -386,6 +389,9 @@ L &= \frac{m_s}{A} \qquad t_c = \frac{L}{R_c}\,(X_0 - X_c) \qquad \tau = \frac{L
   {
     n: 9,
     title: "Residence time in a spray chamber",
+    defines: [
+      { id: "spray-residence-time", name: "Residence time of a spray droplet", terms: ["residence time of the droplet"] },
+    ],
     body: "In a spray dryer the same two periods act on a falling droplet, and the time available is "
       + "the residence time of the droplet in the chamber.  The engine's spray dryer gives the spray "
       + "a single droplet size and a residence time fixed by the chamber height and the speed at "

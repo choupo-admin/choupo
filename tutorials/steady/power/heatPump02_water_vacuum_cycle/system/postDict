@@ -1,0 +1,134 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  heatPump02_water_vacuum_cycle -- the rows the heat-pump chapter reads (C776 A0).
+
+  This postDict runs no pass.  It declares three tables over what the run
+  already publishes; it computes nothing and types no model number.  Every
+  cell is a unit KPI or a stream value of THIS run, so a chapter that shows
+  the work, a duty or a state reads it here and nowhere else (one quantity,
+  one value).
+
+    cycle_energy   the shaft work and the two duties; their sum is the
+                   first-law residual of the loop (the page adds the row,
+                   the engine's own residual is globalEnergyBoundary)
+    cycle_states   the four states of the cycle: T, P, vapour fraction
+    cycle_devices  what each device did: the two saturation temperatures,
+                   the compressor outlet real and isentropic, the vapour
+                   fraction after the valve, the entropy generated
+
+  The specific enthalpy and entropy of the four states and the exergy
+  destroyed per device are NOT view sources (a stream publishes T, P, F and
+  the vapour fraction; a unit its KPIs): they are read from
+  reports/streams/streamTable.csv and reports/balances/{entropy,exergy}
+  Balance_byUnit.csv, which every run writes.
+\*---------------------------------------------------------------------------*/
+
+views
+(
+    {
+        name    cycle_energy;
+        type    table;
+        title   "The three energy flows of the cycle";
+        note    "Shaft work and duties as the engine prints them, in kW, positive INTO the fluid: the evaporator and the compressor add energy, the condenser removes it. Their sum is the first law of the closed loop and is zero to round-off (globalEnergyBoundary residual).";
+        columns
+        (
+            { name Q_evaporator; label "evaporator duty";    unit "kW"; }
+            { name W_compressor; label "compressor shaft work"; unit "kW"; }
+            { name Q_condenser;  label "condenser duty";     unit "kW"; }
+        );
+        rows
+        (
+            {
+                name    choupo;
+                label   "Choupo";
+                cells
+                {
+                    Q_evaporator { unitOp evaporator; key Q_kW; }
+                    W_compressor { unitOp compressor; key W_shaft_kW; }
+                    Q_condenser  { unitOp condenser;  key Q_kW; }
+                }
+            }
+        );
+    }
+
+    {
+        name    cycle_states;
+        type    table;
+        title   "The four states of the cycle";
+        note    "Temperature, pressure and vapour fraction of each stream of the loop. The two low-pressure states sit on the evaporating isobar, the two high-pressure ones on the condensing isobar; the valve changes the pressure and the vapour fraction at constant enthalpy.";
+        columns
+        (
+            { name T;  label "temperature";    unit "K"; }
+            { name P;  label "pressure";       unit "bar"; }
+            { name vf; label "vapour fraction"; unit "-"; }
+        );
+        rows
+        (
+            { name liquidHP;   label "liquid, high pressure (condenser exit)";  cells { T { stream liquidHP;   key T; } P { stream liquidHP;   key P; } vf { stream liquidHP;   key vf; } } }
+            { name twoPhaseLP; label "two phase, low pressure (valve exit)";    cells { T { stream twoPhaseLP; key T; } P { stream twoPhaseLP; key P; } vf { stream twoPhaseLP; key vf; } } }
+            { name vapourLP;   label "vapour, low pressure (evaporator exit)";  cells { T { stream vapourLP;   key T; } P { stream vapourLP;   key P; } vf { stream vapourLP;   key vf; } } }
+            { name vapourHP;   label "vapour, high pressure (compressor exit)"; cells { T { stream vapourHP;   key T; } P { stream vapourHP;   key P; } vf { stream vapourHP;   key vf; } } }
+        );
+    }
+
+    {
+        name    cycle_devices;
+        type    table;
+        title   "What each device did";
+        note    "The saturation temperatures are those of the two pressures the case declares; the isentropic outlet is the diagnostic beside the real outlet (the compressor's isentropic efficiency is the knob); the vapour fraction after the valve is the lever rule on enthalpy at the evaporating pressure.";
+        columns
+        (
+            { name T_evaporating;   label "evaporating temperature";   unit "K"; }
+            { name T_condensing;    label "condensing temperature";    unit "K"; }
+            { name T_out;           label "compressor outlet";         unit "K"; }
+            { name T_out_isen;      label "isentropic outlet";         unit "K"; }
+            { name vf_valve;        label "vapour fraction after the valve"; unit "-"; }
+            { name dS_gen;          label "entropy generated in the compressor"; unit "W/K"; }
+        );
+        rows
+        (
+            {
+                name    choupo;
+                label   "Choupo";
+                cells
+                {
+                    T_evaporating { unitOp evaporator;     key Tsat; }
+                    T_condensing  { unitOp condenser;      key Tsat; }
+                    T_out         { unitOp compressor;     key T_out; }
+                    T_out_isen    { unitOp compressor;     key T_out_isen; }
+                    vf_valve      { unitOp expansionValve; key vf; }
+                    dS_gen        { unitOp compressor;     key dS_gen; }
+                }
+            }
+        );
+    }
+
+    {
+        name    pump_energy;
+        type    table;
+        title   "The price of lifting a liquid";
+        note    "The same mass of liquid water lifted across the same two pressures by an open pump; shaft work in W, as the engine prints it.";
+        columns
+        (
+            { name W_pump; label "pump shaft work"; unit "W"; }
+        );
+        rows
+        (
+            {
+                name    choupo;
+                label   "Choupo";
+                cells
+                {
+                    W_pump { unitOp liquidPump; key W_shaft; }
+                }
+            }
+        );
+    }
+);

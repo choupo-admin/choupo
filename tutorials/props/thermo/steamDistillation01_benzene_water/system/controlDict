@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application  choupoProps;
+tier         witness;
+description  "Water and benzene boiling as two liquids under one vapour (steam distillation): the boiling temperature and the vapour across the composition range at 101 325 Pa and at 20 kPa on the catalogue NRTL pair benzene-water, and the vapour pressures of the two pure liquids against temperature. See README.";
+verbosity    3;

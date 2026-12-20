@@ -60,11 +60,27 @@ License
   in a question needed an origin.  That is the pedagogy, and it is Vitor's.
 \*---------------------------------------------------------------------------*/
 
+import { EFZ_QUIZ } from "../src/ui/methods/economicsFromZeroQuiz.js";
+import { EFZ_STEPS } from "../src/ui/methods/economicsFromZeroLesson.js";
+import { EconomicsFromZeroTool } from "../src/ui/methods/EconomicsFromZeroTool.js";
+import { CHOOSING_QUIZ } from "../src/ui/methods/choosingAModelQuiz.js";
+import { CHOOSING_STEPS } from "../src/ui/methods/choosingAModelLesson.js";
 import { ORDERS_QUIZ } from "../src/ui/methods/ordersOfMagnitudeQuiz.js";
 import { ORDERS_STEPS } from "../src/ui/methods/ordersOfMagnitudeLesson.js";
 import { OrdersOfMagnitudeTool } from "../src/ui/methods/OrdersOfMagnitudeTool.js";
+import { ChemicalCompetitionTool } from "../src/ui/methods/ChemicalCompetitionTool.js";
+import { COMPETITION_QUIZ } from "../src/ui/methods/chemicalCompetitionQuiz.js";
+import { COMPETITION_STEPS } from "../src/ui/methods/chemicalCompetitionLesson.js";
 import { TANK_QUIZ, TANK_STEPS } from "../src/ui/methods/tankResponseLesson.js";
+import { LOGIC_STEPS } from "../src/ui/methods/logicAndMeasurementLesson.js";
+import { LOGIC_QUIZ } from "../src/ui/methods/logicAndMeasurementQuiz.js";
+import { HEATPUMP_QUIZ, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
+import { COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
+import { STEAMDIST_QUIZ, STEAMDIST_STEPS } from "../src/ui/methods/steamDistillationLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
+import { RecycleAndPurgeTool } from "../src/ui/methods/RecycleAndPurgeTool.js";
+import { RECYCLE_QUIZ, RECYCLE_STEPS } from "../src/ui/methods/recycleAndPurgeLesson.js";
+import { LogicAndMeasurementTool } from "../src/ui/methods/LogicAndMeasurementTool.js";
 import { readFileSync, readdirSync } from "node:fs";
 import { createElement, type FunctionComponent } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -84,6 +100,7 @@ vi.mock("../src/ui/plotting/plotly.js", () => ({
 import { NOT_VILLAIN_QUIZ, NOT_VILLAIN_STEPS } from "../src/ui/methods/notVillainLesson.js";
 import { CASE_STUDY_QUIZ, CASE_STUDY_STEPS } from "../src/ui/methods/columnCaseStudyLesson.js";
 import { PACKING_QUIZ, PACKING_STEPS } from "../src/ui/methods/packingCorrelationsLesson.js";
+import { RC_QUIZ, RC_STEPS } from "../src/ui/methods/reboilerCondenserChoiceLesson.js";
 import { commitPrediction } from "../src/ui/methods/lessonPredict.js";
 import { pickStatus, QuizQuestionView, type QuizQuestion, type QuizStepRef } from "../src/ui/methods/lessonQuiz.js";
 import { METHOD_TOOLS, type MethodToolId } from "../src/ui/methods/registry.js";
@@ -352,12 +369,12 @@ interface QuizEntry {
 const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   //  C535 handbook form: no `tool` here; tests/whichTowel.test.ts renders the chapter and
   //  finds every problem under "Problems" (check (d) there).
-  "which-towel-dries-first": {
+  "equilibrium-moisture": {
     quiz: TOWEL_QUIZ, quizName: "TOWEL_QUIZ",
     lesson: TOWEL_STEPS, lessonName: "TOWEL_STEPS",
     file: "src/ui/methods/WhichTowelTool.tsx",
   },
-  "why-did-it-not-dry": {
+  "dryer-diagnosis": {
     quiz: WHY_QUIZ, quizName: "WHY_QUIZ",
     lesson: WHY_STEPS, lessonName: "WHY_STEPS",
     file: "src/ui/methods/WhyDidItNotDryTool.tsx", tool: WhyDidItNotDryTool,
@@ -387,7 +404,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: OPT_QUIZ_ALL, quizName: "OPT_QUIZ_ALL",
     lesson: OPT_STEPS_ALL, lessonName: "OPT_STEPS_ALL",
     file: "src/ui/methods/OptimizersTool.tsx", tool: OptimizersTool,
-    maxQuestions: { n: 18, why: "C499, C535, C587: the chapter carries three lessons, the three optimisers with their quantitative problems (10 questions), the Bayesian sections (5) and the closing group on MADS in blocks, the quadratic search and the relaxed stage count (3)" },
+    maxQuestions: { n: 24, why: "C499, C535, C587, C1001: the chapter carries four lessons, the three optimisers with their quantitative problems (10 questions), the Bayesian sections (5), the closing group on MADS in blocks, the quadratic search and the relaxed stage count (3) and the group on integer decisions (6)" },
   },
   "stiff-chemistry": {
     quiz: SC_QUIZ, quizName: "SC_QUIZ",
@@ -551,13 +568,46 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: BJERRUM_QUIZ, quizName: "BJERRUM_QUIZ", lesson: BJERRUM_STEPS, lessonName: "BJERRUM_STEPS",
     file: "src/ui/methods/BjerrumTool.tsx", tool: BjerrumTool,
   },
+  "economics-from-zero": {
+    quiz: EFZ_QUIZ, quizName: "EFZ_QUIZ", lesson: EFZ_STEPS, lessonName: "EFZ_STEPS",
+    file: "src/ui/methods/EconomicsFromZeroTool.tsx", tool: EconomicsFromZeroTool,
+  },
+  "chemical-competition": {
+    quiz: COMPETITION_QUIZ, quizName: "COMPETITION_QUIZ", lesson: COMPETITION_STEPS, lessonName: "COMPETITION_STEPS",
+    file: "src/ui/methods/ChemicalCompetitionTool.tsx", tool: ChemicalCompetitionTool,
+    maxQuestions: { n: 11, why: "C1000 K2+K3: the four questions of steps 1-6 keep their ids; seven are added for the capital exponent, the variable share, the formula price, take-or-pay, the delivered cost, the import parity and the royalty row, each computed by a page function" },
+  },
+  "choosing-a-model": {
+    quiz: CHOOSING_QUIZ, quizName: "CHOOSING_QUIZ", lesson: CHOOSING_STEPS, lessonName: "CHOOSING_STEPS",
+    file: "src/ui/methods/ChoosingAModelTool.tsx",
+  },
   "orders-of-magnitude": {
     quiz: ORDERS_QUIZ, quizName: "ORDERS_QUIZ", lesson: ORDERS_STEPS, lessonName: "ORDERS_STEPS",
     file: "src/ui/methods/OrdersOfMagnitudeTool.tsx", tool: OrdersOfMagnitudeTool,
   },
+  "logic-and-measurement": {
+    quiz: LOGIC_QUIZ, quizName: "LOGIC_QUIZ", lesson: LOGIC_STEPS, lessonName: "LOGIC_STEPS",
+    file: "src/ui/methods/LogicAndMeasurementTool.tsx", tool: LogicAndMeasurementTool,
+  },
+  "recycle-and-purge": {
+    quiz: RECYCLE_QUIZ, quizName: "RECYCLE_QUIZ", lesson: RECYCLE_STEPS, lessonName: "RECYCLE_STEPS",
+    file: "src/ui/methods/RecycleAndPurgeTool.tsx", tool: RecycleAndPurgeTool,
+  },
   "tank-response": {
     quiz: TANK_QUIZ, quizName: "TANK_QUIZ", lesson: TANK_STEPS, lessonName: "TANK_STEPS",
     file: "src/ui/methods/TankResponseTool.tsx", tool: TankResponseTool,
+  },
+  "heat-pump-cycle": {
+    quiz: HEATPUMP_QUIZ, quizName: "HEATPUMP_QUIZ", lesson: HEATPUMP_STEPS, lessonName: "HEATPUMP_STEPS",
+    file: "src/ui/methods/HeatPumpCycleTool.tsx",
+  },
+  "cold-from-heat": {
+    quiz: COLD_QUIZ, quizName: "COLD_QUIZ", lesson: COLD_STEPS, lessonName: "COLD_STEPS",
+    file: "src/ui/methods/ColdFromHeatTool.tsx",
+  },
+  "steam-distillation": {
+    quiz: STEAMDIST_QUIZ, quizName: "STEAMDIST_QUIZ", lesson: STEAMDIST_STEPS, lessonName: "STEAMDIST_STEPS",
+    file: "src/ui/methods/SteamDistillationTool.tsx",
   },
   bode: {
     quiz: BODE_QUIZ, quizName: "BODE_QUIZ", lesson: BODE_STEPS, lessonName: "BODE_STEPS",
@@ -882,9 +932,13 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: CASE_STUDY_QUIZ, quizName: "CASE_STUDY_QUIZ", lesson: CASE_STUDY_STEPS, lessonName: "CASE_STUDY_STEPS",
     file: "src/ui/methods/ColumnCaseStudyTool.tsx",
   },
-  "distillation-not-the-villain": {
+  "column-exergy-heat-pump": {
     quiz: NOT_VILLAIN_QUIZ, quizName: "NOT_VILLAIN_QUIZ", lesson: NOT_VILLAIN_STEPS, lessonName: "NOT_VILLAIN_STEPS",
     file: "src/ui/methods/NotVillainTool.tsx",
+  },
+  "reboiler-condenser-choice": {
+    quiz: RC_QUIZ, quizName: "RC_QUIZ", lesson: RC_STEPS, lessonName: "RC_STEPS",
+    file: "src/ui/methods/ReboilerCondenserChoiceTool.tsx",
   },
   "packing-correlations": {
     quiz: PACKING_QUIZ, quizName: "PACKING_QUIZ", lesson: PACKING_STEPS, lessonName: "PACKING_STEPS",
@@ -916,7 +970,7 @@ describe("the quiz coverage (C158)", () => {
     //  statement, and no multiple choice.  tests/dryingBalance.test.ts holds that they are drawn
     //  and that their numbers close; a tool is added here only with a test that does the same.
     //  `glass-adsorber`: tests/glassBedCompare.test.ts (problems drawn, numbers closed on the fixtures).
-    const WORKED_PROBLEMS: readonly MethodToolId[] = ["drying-balance", "column-system", "process-formulation", "gibbs-chemical-potential", "pure-fluid-states", "phases-in-contact", "ionic-solutions", "glass-column", "membrane-separation", "laval-nozzle", "heat-between-two-streams", "flow-in-a-line", "reactor-balances", "thermodynamic-system", "rankine-cycle", "thermo-experiments", "uf-virtual-lab", "phase-contact", "adsorption-operation", "mixture-equilibrium", "glass-adsorber", "electrolyte-engineering", "electrolyte-parameter-sets", "electrolyte-temperature", "electrolyte-side-by-side"];
+    const WORKED_PROBLEMS: readonly MethodToolId[] = ["drying-balance", "column-system", "process-formulation", "gibbs-chemical-potential", "pure-fluid-states", "phases-in-contact", "ionic-solutions", "unit-operation-principle", "glass-column", "membrane-separation", "laval-nozzle", "heat-between-two-streams", "flow-in-a-line", "reactor-balances", "thermodynamic-system", "rankine-cycle", "thermo-experiments", "uf-virtual-lab", "phase-contact", "adsorption-operation", "mixture-equilibrium", "glass-adsorber", "electrolyte-engineering", "electrolyte-parameter-sets", "electrolyte-temperature", "electrolyte-side-by-side", "local-balance", "product-to-investment", "reaction-equilibrium", "equations-to-result"];
     const missing = live.filter((t) => QUIZZES[t.id] === undefined && !WORKED_PROBLEMS.includes(t.id)).map((t) => t.id);
     expect(missing, `live tool(s) with no quiz: ${missing.join(", ")}`).toEqual([]);
   });

@@ -35,7 +35,7 @@ import {
   CASE_A, CASE_B, CASE_C, CASE_PIPE, CASE_PATH, KWH_IN_MJ, NU_DIAGONALS_M2S, PAGE_INPUTS, PIPE_DZ_M,
   CASE_RATE, CASE_HX, CASE_COND, CASE_GAS_COOLER, CASE_GAS_LINE, COST_RULE,
   arrheniusRows, closureGap, filmRatio, filmRows, geometricMidpoint, latentFall, lines, overallRows, problemSolutions,
-  recallItems, relativeCost, scanCurves, troutonRows, troutonSpread,
+  recallItems, scanCurves, moodyCurves, costCurve, sixTenthsLine, localExponents, troutonRows, troutonSpread,
   cloudDistance, decadeGap, diffusionTime, dGas, dLiquid, fluidPoints, groups, headNumber, hydrogenViscosity,
   kettle, molarVolumes, pipeDensity, pressurePerMetre, pressureUnderHead, ratioRows, ratiosAtHighPressure,
   rulerMarks, spans,
@@ -396,10 +396,10 @@ function Step9(): JSX.Element {
 // ---- step 10 --------------------------------------------------------------------------------
 function Step10(): JSX.Element {
   const L = lines();
-  const sizes = COST_RULE.sizeRatios;
+  const mc = moodyCurves(), cc = costCurve(), six = sixTenthsLine(), ln = localExponents();
   return (
     <Frame id="step10" title="A liquid line and a gas line; the cost of a larger item">
-      {engineMark(CASE_PIPE)}{engineMark(CASE_GAS_LINE)}{pageMark("the density quotient of the two lines; the cost curve is the plant-cost chapter's function at the exponent this page declares")}
+      {engineMark(CASE_PIPE)}{engineMark(CASE_GAS_LINE)}{pageMark("the density quotient of the two lines")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="lines">
           <Table.Thead><Table.Tr><Table.Th>line</Table.Th><Table.Th>density, kg/m3</Table.Th><Table.Th>velocity, m/s</Table.Th><Table.Th>friction factor</Table.Th><Table.Th>head numbers</Table.Th></Table.Tr></Table.Thead>
@@ -410,20 +410,53 @@ function Step10(): JSX.Element {
         </Table>
       </Box>
       <Text size="sm" mt="xs" data-lines-ratio={sig(L.densityRatio)}>The densities differ by a factor of {sig(L.densityRatio, 3)} (head number {sig(headNumber(L.densityRatio), 2)}) and the friction factors by a factor of {sig(L.water.f / L.gas.f, 3)}.</Text>
-      <Box style={{ minWidth: 0, height: 260 }} data-chart="C5">
+      <Text size="sm" mt="xs">Friction factor against Reynolds number on log axes, each point one run of the pipe unit with the flow multiplied
+        (recorded runs); the golden point of each line lies on its curve.</Text>
+      <Box style={{ minWidth: 0, height: 300 }} data-chart="C6">
         <Plot
-          data={[{ x: [...sizes], y: sizes.map((r) => relativeCost(r)), type: "scatter", mode: "lines+markers", name: "power law",
-            line: { color: PLOT_COLORS.accent }, hovertemplate: "size %{x}: cost %{y:.3g} of the smallest<extra></extra>" },
-          { x: [...sizes], y: [...sizes], type: "scatter", mode: "lines", name: "proportional", line: { color: PLOT_COLORS.grid, dash: "dot" } }]}
+          data={[
+            ...mc.map((c, i) => ({ x: c.points.map((q) => q.Re), y: c.points.map((q) => q.f), type: "scatter", mode: "lines+markers", name: `${c.label}, eps/D ${exp2(c.relativeRoughness)}`,
+              line: { color: i === 0 ? PLOT_COLORS.accent : PLOT_COLORS.warm }, hovertemplate: `${c.label}: Re %{x:.3g}, f %{y:.4g}<extra></extra>` })),
+            { x: [L.waterRe, L.gasRe], y: [L.water.f, L.gas.f], type: "scatter", mode: "markers", name: "golden points", marker: { size: 11, symbol: "diamond-open", color: PLOT_COLORS.accent2 },
+              hovertemplate: "golden row: Re %{x:.4g}, f %{y:.4g}<extra></extra>" },
+          ]}
           layout={{
             ...darkLayout, margin: { l: 60, r: 20, t: 20, b: 50 },
-            xaxis: { ...darkLayout.xaxis, type: "log", title: { text: "size over the smallest size (log axis)" } },
-            yaxis: { ...darkLayout.yaxis, type: "log", title: { text: "cost over the cost of the smallest (log axis)" } },
+            xaxis: { ...darkLayout.xaxis, type: "log", title: { text: "Reynolds number (log axis)" } },
+            yaxis: { ...darkLayout.yaxis, type: "log", title: { text: "friction factor (log axis)" } },
           }}
           useResizeHandler style={{ width: "100%", height: "100%" }}
         />
       </Box>
-      <Text size="xs" c="dimmed">Exponent declared by the page: {COST_RULE.exponent}; the function is the plant-cost chapter's scaleBySize; no price, no year.</Text>
+      <Text size="sm" mt="xs" data-moody-ratio={sig(mc[0]!.points[0]!.f / mc[0]!.points[mc[0]!.points.length - 1]!.f)}>
+        Over the recorded span of the water line the Reynolds number grows by a factor of {sig(mc[0]!.points[mc[0]!.points.length - 1]!.Re / mc[0]!.points[0]!.Re, 3)} while the
+        friction factor falls by a factor of {sig(mc[0]!.points[0]!.f / mc[0]!.points[mc[0]!.points.length - 1]!.f, 3)} (page quotients of engine rows).</Text>
+      {pageMark("quotients of recorded engine rows; the local exponents between neighbouring points; the six-tenths line by the plant-cost chapter's scaleBySize")}
+      <OriginMark of="engine" run={{ mode: "recorded", case: CASE_PATH.cost!, commit: "recorded runs" }} note={`stirred-tank volume swept, feed in proportion; ${cc.correlation}; index ${cc.cepci} (base ${cc.cepci2001}); year ${cc.year}; ${cc.currency}`} />
+      <Box style={{ minWidth: 0, height: 300 }} data-chart="C5">
+        <Plot
+          data={[
+            { x: cc.points.map((q) => q.S), y: cc.points.map((q) => q.purchased), type: "scatter", mode: "lines+markers", name: "engine, purchased cost",
+              line: { color: PLOT_COLORS.accent }, hovertemplate: "volume %{x:.3g} m3: %{y:.4g} EUR<extra></extra>" },
+            { x: six.map((q) => q.S), y: six.map((q) => q.cost), type: "scatter", mode: "lines", name: `exponent ${COST_RULE.exponent} through the first point`,
+              line: { color: PLOT_COLORS.warm, dash: "dot" } },
+          ]}
+          layout={{
+            ...darkLayout, margin: { l: 70, r: 20, t: 20, b: 50 },
+            xaxis: { ...darkLayout.xaxis, type: "log", title: { text: `${cc.equipment} volume, ${cc.sizeUnit} (log axis)` } },
+            yaxis: { ...darkLayout.yaxis, type: "log", title: { text: `purchased cost, ${cc.currency} (log axis)` } },
+          }}
+          useResizeHandler style={{ width: "100%", height: "100%" }}
+        />
+      </Box>
+      <Text size="xs" c="dimmed" data-cost-index={cc.cepci}>Cost of a {cc.equipment} (case {cc.case}, unit {cc.unit}) as the engine prints it: correlation {cc.correlation}, cost year {cc.year}, index {cc.cepci} against the base index {cc.cepci2001}, {cc.currency} at {cc.usdToEur} per dollar.
+        The dotted line is the rule of the plant-cost chapter at the exponent this page declares ({COST_RULE.exponent}).</Text>
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="local-exponent">
+          <Table.Thead><Table.Tr><Table.Th>between volumes (geometric mean), m3</Table.Th><Table.Th>local exponent of the engine's rows (page)</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{ln.map((x, i) => (<Table.Tr key={i} data-local-exponent={sig(x.n)}><Table.Td>{sig(x.S, 3)}</Table.Td><Table.Td>{sig(x.n, 3)}</Table.Td></Table.Tr>))}</Table.Tbody>
+        </Table>
+      </Box>
     </Frame>
   );
 }

@@ -430,7 +430,10 @@ through the WASM adapter.
   components with no UNIFAC groups (`ComponentMeta.hasUnifac`); a gas+water set
   links to the psychrometric tool (`?workspace=methods&tool=psychro&carrier=..`),
   whose state-point inputs feed the op's optional `state { T; RH; }` block (the
-  readout is engine-computed; an older WASM bundle shows a placeholder);
+  readout is engine-computed; an older WASM bundle shows a placeholder; a
+  stream's panel and a unit's Plots row open it too, C598: `ui/methods/psychroSeed.ts`
+  holds the pair rule and the address `&P=&T=&Y=` (`&T2=&Y2=` for an air path), the
+  op's `state { T; Y; }` form carries the stream's humidity);
   the record panel closes on entering the surfaces; the measured-data lens has
   a "Compare with measured data" button on T-x-y, P-x-y, y-x and gamma;
   synthetic datasets start unchecked in the evidence lens; Help has "Open a

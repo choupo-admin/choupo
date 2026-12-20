@@ -10,7 +10,11 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import { columnScene3d, deriveTraffic, readGlassColumn } from "../src/case/glassColumn.js";
-import { arrowWidth, chordForAreaFraction, columnLayout, DRAW, K, layoutKey, pickCard, plateLabel, stateFromScene } from "../src/ui/methods/glassColumn3d/sceneParams.js";
+import {
+  arrowWidth, chordForAreaFraction, columnLayout, condensateFilm, DRAW, FILM, flowLabels, floodedStages, FROTH_LAW, frothLaw, frothTop, K, layoutKey,
+  pickCard, plateLabel, stateFromScene,
+} from "../src/ui/methods/glassColumn3d/sceneParams.js";
+import { ENGINE_LINE, floodNote, ILLUSTRATIVE_LINE, scaleLine } from "../src/ui/methods/glassColumn3d/GlassColumn3D.js";
 import { flowArrows } from "../src/ui/methods/glassColumn3d/arrows.js";
 import { arc, rect, stroke, verticalArrow } from "../src/ui/methods/glassColumn3d/schematicShapes.js";
 
@@ -170,5 +174,107 @@ describe("schematic arrows, as a classroom diagram (C672 G4b)", () => {
     expect(f.stage).toBe(8);
     expect(f.flow).toBeCloseTo(s.D + s.B, 9);
     expect(f.width).toBeGreaterThan(0);
+  });
+});
+
+//  Review G7 (2026-12-20, docs/reviews/2026-12-20-c672-g7-illustrative-review.md): what the scene says is the
+//  engine's is read from the run, and what is drawn for the eye is said on screen.
+describe("engine or illustrative (review G7)", () => {
+  const s = stateFromScene(scene);
+  it("the schematic's R is the engine's KPI and its F the engine's feed stream, not a quotient or a sum of the page", () => {
+    expect(scene.refluxRatio).toBe(fx.kpis.R);
+    expect(scene.feedOrigin).toBe("engine");
+    expect(scene.feed_kmolh).toBeCloseTo(fx.streams.feed.F * 3600, 9);
+    const l = flowLabels(scene, s);
+    expect(l.R).toBe(`R  ${fx.kpis.R.toFixed(2)}`);
+    expect(l.F).not.toMatch(/page/);
+    expect(l.F).toMatch(/stage 8/);
+  });
+  it("a run without a feed stream labels its F as the page's D + B", () => {
+    const noFeed = columnScene3d(readGlassColumn({ ...run, streams: [] } as unknown as RunResult)!, hyd);
+    expect(noFeed.feedOrigin).toBe("page");
+    expect(flowLabels(noFeed, stateFromScene(noFeed)).F).toMatch(/= D \+ B \(page\)/);
+  });
+  it("the card of a rated plate carries the engine's flood approach, pressure drop and backup, and says the froth height is illustrative", () => {
+    const card = pickCard(scene, 5)!, c = fx.profile.columns;
+    const get = (l: string) => card.rows.find((r) => r.label === l)!;
+    expect(get("flood approach").value).toBe(c["floodApproach"][4].toFixed(3));
+    expect(get("pressure drop").value).toBe(`${c["dP_Pa"][4].toFixed(0)} Pa`);
+    expect(get("downcomer backup").value).toBe(`${c["h_backup_mm"][4].toFixed(1)} mm`);
+    expect(get("flood approach").origin).toBe("engine");
+    expect(card.note).toMatch(/Froth height: illustrative/);
+    expect(card.note).toMatch(/declared weir, 50 mm/);
+    expect(pickCard(scene, 15)!.rows.some((r) => r.label === "flood approach")).toBe(false);
+  });
+  it("the drawing scale is said when the declared bore is not the drawn one, and only then", () => {
+    expect(scaleLine(scene)).toMatch(/1\.35 m/);
+    expect(scaleLine(columnScene3d(col, { ...hyd, diameter_m: 2 * DRAW.ri }))).toBeNull();
+  });
+  it("the legend names every illustrative item of the design's table and the flood note keeps the stage model honest", () => {
+    for (const w of ["froth", "height", "bubble", "film", "ripples", "reflux", "flask", "coil"]) expect(ILLUSTRATIVE_LINE).toContain(w);
+    expect(ENGINE_LINE).toMatch(/flood approach/);
+    expect(floodedStages(scene)).toEqual([]);
+    expect(floodNote([3, 4])).toMatch(/plates 3, 4.*illustrative.*ideal stage/);
+  });
+});
+
+//  C672, review G7 rows 9 and 21.  Defects each would have caught: a plate at flood approach 1 drawn with froth to
+//  HALF the free height (the code before this slice; a flooded plate did not look flooded), carry-over drawn below
+//  flooding, a condensate film that stays the same when the engine's condenser duty doubles, a film drawn on a
+//  condenser with no duty, the sign of Q_C (the engine prints it negative) read as "no film".
+//    HAND: weir 25 mm, ceiling 296 mm: free height 271 mm; approach 0.5 -> top 25 + 135.5 = 160.5 mm; approach 1.109 (the
+//    knob fixture's last tray) -> entrain (1.109 - 1) / 0.25 = 0.436; film at |Q_C| = 16.5 kW against 33 kW: u = 0.5,
+//    thickness 0.6 + 0.5 * 1.8 = 1.5 mm, 22 of 44 beads.
+describe("illustrative froth law on the engine's flood approach", () => {
+  it("rises linearly with the approach and touches the plate above at 1", () => {
+    expect(frothLaw(0).fill).toBe(0);
+    expect(frothLaw(0.5).fill).toBeCloseTo(0.5, 12);
+    expect(frothLaw(1).fill).toBe(1);
+    expect(frothTop(0.5, 0.025, 0.296)).toBeCloseTo(0.1605, 12);
+    expect(frothTop(1, 0.025, 0.296)).toBeCloseTo(0.296, 12);
+    expect(frothTop(1.109, 0.025, 0.296)).toBeCloseTo(0.296, 12);
+    expect(frothTop(0, 0.025, 0.296)).toBeCloseTo(0.025, 12);
+  });
+  it("carries drops through the plate above only past 1, growing to its full share over the declared span", () => {
+    expect(frothLaw(0.99).entrain).toBe(0);
+    expect(frothLaw(1).entrain).toBe(0);
+    expect(frothLaw(1.109).entrain).toBeCloseTo(0.436, 12);
+    expect(frothLaw(1 + FROTH_LAW.entrainSpan).entrain).toBe(1);
+    expect(frothLaw(3).entrain).toBe(1);
+    expect(frothLaw(Number.NaN)).toEqual({ fill: 0, entrain: 0 });
+  });
+  it("the scene state carries the engine's approach unclamped, the model's own number", () => {
+    const st = stateFromScene(scene);
+    for (const p of scene.plates) expect(st[K.approach(p.stage)]).toBe(p.floodApproach ?? 0);
+    expect(st[K.approach(1)]).toBeCloseTo(fx.profile.columns.floodApproach[0], 12);
+  });
+});
+
+describe("illustrative condensate film on the engine's condenser duty", () => {
+  it("thickness, beads and speed are linear in |Q_C| over the reference and clamp at a full film", () => {
+    const half = condensateFilm(-16.5, 33), full = condensateFilm(-33, 33), over = condensateFilm(-80, 33);
+    expect(half.u).toBeCloseTo(0.5, 12);
+    expect(half.thickness).toBeCloseTo(0.0015, 12);
+    expect(half.beads).toBe(22);
+    expect(full.thickness).toBeCloseTo(FILM.max, 12);
+    expect(full.beads).toBe(FILM.beads);
+    expect(over).toEqual(full);
+    expect(half.speed).toBeLessThan(full.speed);
+  });
+  it("the sign of the duty does not matter; no duty or no reference draws nothing", () => {
+    expect(condensateFilm(16.5, 33)).toEqual(condensateFilm(-16.5, 33));
+    expect(condensateFilm(0, 33).thickness).toBe(0);
+    expect(condensateFilm(-16.5, 0).beads).toBe(0);
+    expect(condensateFilm(Number.NaN, 33).u).toBe(0);
+  });
+  it("the fixture's own duty draws a thicker film than half of it", () => {
+    const q = stateFromScene(scene).QC;
+    expect(q).toBe(fx.kpis.Q_condenser_kW);
+    expect(condensateFilm(q, 2650).thickness).toBeGreaterThan(condensateFilm(q / 2, 2650).thickness);
+  });
+  it("the list under the picture names both laws as illustrative and their triggers as the engine's", () => {
+    expect(ILLUSTRATIVE_LINE).toMatch(/touches the plate above at 1/);
+    expect(ILLUSTRATIVE_LINE).toMatch(/condensate film/);
+    expect(ENGINE_LINE).toMatch(/condenser duty/);
   });
 });

@@ -26,6 +26,8 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+import daviesRecorded from "./bjerrumDaviesRecorded.json";
+
 /*---------------------------------------------------------------------------*\
   The arithmetic of the chapter "Carbonate speciation against pH: the Bjerrum
   diagram" (tool bjerrum; C535).
@@ -192,11 +194,13 @@ export function logGammaRatioAt(bs: readonly Beaker[], c: Crossing, a: 0 | 1, b:
   return lg(p0) + c.t * (lg(p1) - lg(p0));
 }
 
-/** Davies' activity coefficient of an ion of charge z at ionic strength I:
- *  log10 gamma = -A z^2 (sqrt(I)/(1+sqrt(I)) - 0.3 I), A = 0.51 at 298.15 K
- *  (SpeciationSolver::daviesA).  The chapter's own arithmetic, for ionic
- *  strengths the witness does not run. */
-export function daviesGamma(z: number, I: number, A = 0.51): number {
-  const s = Math.sqrt(I);
-  return 10 ** (-A * z * z * (s / (1 + s) - 0.3 * I));
-}
+/** The engine's activity coefficients of a univalent ion (bicarbonate) and a
+ *  divalent ion (carbonate) at four ionic strengths: ONE recorded native run
+ *  of the witness with the chloride of four acid beakers changed
+ *  (bin/curate/c633_davies_rows.py; --check re-runs).  Example 7 reads these
+ *  rows; the page evaluates no activity-coefficient law (C633 criterion 6:
+ *  it used to type Davies' law with A = 0.51, while the engine's A is a
+ *  function of temperature, SpeciationSolver::daviesA). */
+export interface DaviesRow { beaker: string; Cl_molkg: number; I: number; gamma_z1: number; gamma_z2: number; pH: number }
+export const BJERRUM_DAVIES: { T_K: number; rows: readonly DaviesRow[] } = { T_K: daviesRecorded.T_K, rows: daviesRecorded.rows };
+export const BJERRUM_DAVIES_RECORDER = "bin/curate/c633_davies_rows.py";

@@ -171,13 +171,13 @@ Q_\mathrm{rec,max} &= H_\mathrm{hot}(T_\mathrm{hot,max}) - Q_\mathrm{C,min}
         + "the duty.", unit: "K" },
       { sym: "T_\\mathrm{out}", means: "Target temperature: the process-side outlet of the same unit.",
         unit: "K" },
-      { sym: "Q", means: "Heat duty of the unit in the converged run; its magnitude enters CP.",
+      { sym: "Q", means: "Heat duty of the unit in the converged run, positive: heat added (a removal is negative); its magnitude enters CP.",
         unit: "kW" },
       { sym: "\\mathrm{CP}", means: "Heat-capacity flow rate, a power per kelvin; it is not the specific "
         + "heat capacity, whose unit is kJ/(kg K).  The engine obtains it by division, so a specific heat "
         + "that varies with temperature is replaced by its mean over the unit.", unit: "kW/K" },
       { sym: "\\dot m\\,c_p", means: "Mass flow rate times mean specific heat capacity: the definition of "
-        + "CP for a stream without change of phase.", unit: "kg/s × kJ/(kg K)" },
+        + "CP for a stream without change of phase.", unit: "kg/s kJ/(kg K)" },
     ],
     note: "The population is each unit's generic duty Q paired with its first inlet and outlet stream "
       + "that is not a utility: heaters, coolers, phase changers, flash drums and two-stream exchangers.  "
@@ -210,7 +210,7 @@ H(T_{k+1}) &= H(T_k) + \mathrm{CP}_{\mathrm{tot},k}\,(T_{k+1} - T_k), \qquad H(T
     where: [
       { sym: "\\Delta H", means: "Heat flow rate exchanged over a temperature change ΔT.", unit: "kW" },
       { sym: "\\Delta T", means: "Temperature change of the stream, or width of the interval.", unit: "K" },
-      { sym: "k", means: "Index of a temperature interval.", unit: "none" },
+      { sym: "k", means: "Index of a temperature interval.", unit: "-" },
       { sym: "\\mathrm{CP}_{\\mathrm{tot},k}", means: "Sum of the CP of the streams of one kind present in "
         + "interval k, formed separately for the hot and the cold populations.", unit: "kW/K" },
       { sym: "T_k, T_{k+1}", means: "The k-th distinct supply or target temperature of the population and "
@@ -244,10 +244,10 @@ A &= \frac{Q}{U \cdot \Delta T_\mathrm{lm}}
       { sym: "T_\\mathrm{hot}", means: "A temperature on the hot streams' own scale.", unit: "K" },
       { sym: "T_\\mathrm{cold}", means: "The temperature on the cold streams' scale at the same T*; "
         + "T_hot − T_cold = ΔT_min.", unit: "K" },
-      { sym: "A", means: "Heat-transfer area of an exchanger.", unit: "m²" },
+      { sym: "A", means: "Heat-transfer area of an exchanger.", unit: "m2" },
       { sym: "Q", means: "Duty of the exchanger, in W when U is in W/(m² K).", unit: "W" },
       { sym: "U", means: "{@overall-heat-transfer-coefficient|Overall heat-transfer coefficient}.  The pinch pass evaluates none.",
-        unit: "W/(m² K)" },
+        unit: "W/(m2 K)" },
       { sym: "\\Delta T_\\mathrm{lm}", means: "Logarithmic-mean temperature difference of the exchanger.",
         unit: "K" },
     ],
@@ -288,10 +288,10 @@ A_k &= \frac{Q_k}{U_k\,\Delta T_{\mathrm{lm},k}}
       { sym: "C_A", means: "Installed cost of one exchanger as a function of its area, commonly "
         + "a + b·A^c.", unit: "currency" },
       { sym: "k", means: "Index of an exchanger of the network; the sum runs over all of them, so the "
-        + "number of units enters with the area.", unit: "none" },
-      { sym: "A_k", means: "Heat-transfer area of exchanger k.", unit: "m²" },
+        + "number of units enters with the area.", unit: "-" },
+      { sym: "A_k", means: "Heat-transfer area of exchanger k.", unit: "m2" },
       { sym: "Q_k", means: "Duty of exchanger k, in W when U_k is in W/(m² K).", unit: "W" },
-      { sym: "U_k", means: "Overall heat-transfer coefficient of exchanger k.", unit: "W/(m² K)" },
+      { sym: "U_k", means: "Overall heat-transfer coefficient of exchanger k.", unit: "W/(m2 K)" },
       { sym: "\\Delta T_{\\mathrm{lm},k}", means: "Logarithmic-mean temperature difference of exchanger k; "
         + "it falls with ΔT_min.", unit: "K" },
     ],
@@ -328,7 +328,7 @@ R'_k &= R_k + Q_\mathrm{H,min} \ \ge 0, \qquad Q_\mathrm{C,min} = R'_N
         + "column cascade of the table).", unit: "kW" },
       { sym: "R'_k", means: "The same flow with Q_H,min supplied at the top (the column corrected); "
         + "never negative.", unit: "kW" },
-      { sym: "N", means: "Number of intervals.", unit: "none" },
+      { sym: "N", means: "Number of intervals.", unit: "-" },
       { sym: "Q_\\mathrm{H,min}", means: "Minimum hot-utility target.", unit: "kW" },
       { sym: "Q_\\mathrm{C,min}", means: "Minimum cold-utility target.", unit: "kW" },
     ],
@@ -426,8 +426,8 @@ Q_H - Q_\mathrm{H,min} \;=\; Q_C - Q_\mathrm{C,min}
 \;=\; Q_\mathrm{cross} + Q_\mathrm{heat,below} + Q_\mathrm{cool,above}
 \end{aligned}`,
     where: [
-      { sym: "Q_H", means: "Hot-utility duty the network uses.", unit: "kW" },
-      { sym: "Q_C", means: "Cold-utility duty the network uses.", unit: "kW" },
+      { sym: "Q_H", means: "Hot-utility duty the network uses, positive: heat added to the process streams.", unit: "kW" },
+      { sym: "Q_C", means: "Cold-utility duty the network uses, a magnitude: heat removed from the process streams (the engine prints a removal negative).", unit: "kW" },
       { sym: "Q_\\mathrm{cross}", means: "Heat transferred by process exchangers from above the pinch to "
         + "below it.", unit: "kW" },
       { sym: "Q_\\mathrm{heat,below}", means: "Hot-utility duty delivered to cold streams below the "
@@ -548,7 +548,7 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
       + "latentWidth, 1 K by default, with Q ≠ 0) enters as a "
       + "near-isothermal slice of that width at the unit's temperature, the "
       + "standard composite-curve treatment of latent duty, and a visible "
-      + "approximation on the curve. The width is a declared assumption "
+      + "approximation on the curve. The width is a {@model-assumption|declared assumption} "
       + "(latentWidth in the postDict): it moves the boundaries "
       + "of the problem table, and the pass runs no sensitivity on it, so a "
       + "target that sits on a latent slice is to be re-run at another "

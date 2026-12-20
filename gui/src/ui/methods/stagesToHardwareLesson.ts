@@ -16,7 +16,7 @@
   DATA (tool id `stages-to-hardware`; BACKLOG C755, design
   docs/design/c733-c755-column-design-chapters.md sections 4 and 10).
 
-  THIS FILE HOLDS SLICE A1: steps 1-7 (parts 1 and 2, the steps on the stage
+  THIS FILE HOLDS SLICES A1 and A2a: steps 1-10 (parts 1 and 2, the steps on the stage
   model and on the first hardware decisions).  Steps 8-12 (the device, the
   catalogue HETP, the controlling film, the fast reaction and the absorber's
   solvent) are slice A2 and wait for engine request R9 and for the sourced
@@ -201,6 +201,63 @@ export const STAGES_STEPS: readonly LessonStep[] = [
         + "produces one point at a time.",
     },
   },
+  {
+    n: 8,
+    title: "Trays, random packing or structured packing",
+    body: "The same question, what must the separation pay in pressure for one theoretical stage, has three answers on three "
+      + "devices, each from one run of the engine at total reflux.  A sieve-tray column returns its pressure drop and the "
+      + "number of theoretical stages its trays provide; a bed returns the pressure drop per metre and the height that does "
+      + "the work of one stage.  The table forms, for each device, the pressure drop per theoretical stage, which is the "
+      + "product or the quotient of two numbers of one run, and prints beside it the loading of the device as that run "
+      + "reports it: the approach to flooding of the trays, the approach of the structured bed to its flood pressure drop, "
+      + "and the liquid load and the holdup of the two beds.  The three columns separate different mixtures at different "
+      + "pressures, so the page compares the way each device answers, not one against another as a verdict.",
+    note: "A table of the service each device suits, with the page of the book that says so, is not on this page: a row "
+      + "without a read page is not written.",
+    leadsTo: {
+      tool: "packing-correlations",
+      toolLabel: "Packings",
+      stepTitle: "What a packed bed asks of a correlation",
+      body: "That chapter sets the hydraulic and mass-transfer correlations of the packings beside measured beds.",
+    },
+  },
+  {
+    n: 9,
+    title: "Fast reaction or slow: area or liquid volume",
+    body: "When a gas reacts with the liquid inside the film that carries it, the {@hatta-number|Hatta number} says whether "
+      + "the reaction is fast enough to be finished in the film.  The table shows the carbon dioxide and sodium hydroxide "
+      + "absorber: the engine reports the smallest and the largest Hatta number along the bed and the enhancement factor "
+      + "it applies at the same two places, and the page forms their quotient.  When the quotient is near one, the "
+      + "enhancement is the film-limited value and what the device must buy is interfacial area.  The case beside it asks "
+      + "for the slow regime, where the bulk liquid reacts and the volume of liquid counts; that case ends in the engine's "
+      + "stop, and its own description is quoted.",
+    note: "The stop is the engine's, not the page's: the slow regime belongs to a device with a large liquid volume.",
+    leadsTo: {
+      tool: "one-flux-many-units",
+      toolLabel: "Mass-transfer coefficients",
+      stepTitle: "Reaction in the liquid film",
+      body: "That chapter derives the enhancement factor and the Hatta number.",
+    },
+  },
+  {
+    n: 10,
+    title: "The absorber and its solvent",
+    body: "Three absorbers of the shipped cases show what the choice of solvent and device changes in the numbers the engine "
+      + "returns.  Carbon dioxide in water under pressure in a structured bed gives a recovery that rests on the physical "
+      + "solubility at the declared gas pressure; carbon dioxide in a caustic solution at atmospheric pressure gives a "
+      + "recovery that rests on the reaction in the film, in a shorter bed, with a pressure drop of the packing alone; "
+      + "ammonia in water in a stage absorber gives a recovery that the stage model alone supplies.  The table prints, for "
+      + "each, the recovery, the height or stage count the case declares and the gas pressure or the pressure drop the "
+      + "case reports.  The choice among packed, tray, spray, bubble-column and venturi devices, and among water, caustic "
+      + "and amine solvents, waits for the sourced table of the design note: the page writes no row that has neither an "
+      + "engine number nor a read page.",
+    leadsTo: {
+      tool: "kremser",
+      toolLabel: "Stagewise absorption and stripping",
+      stepTitle: "Absorption factor and stripping factor",
+      body: "That chapter gives the stage count of a stage absorber from the absorption factor.",
+    },
+  },
 ];
 
 export const STAGES_LIMITS: readonly { id: string; title: string; body: string }[] = [
@@ -238,6 +295,14 @@ export const STAGES_LIMITS: readonly { id: string; title: string; body: string }
     body: "The three copies run live in Steps 2 and 5 remove the hydraulics block as well as the efficiency block, "
       + "so that the only difference to the shipped column is the efficiency.  Their duties and purities are "
       + "therefore not those of a column with its pressure drop.",
+  },
+  {
+    id: "waiting",
+    title: "What waits for the engine and for sources",
+    body: "The step on the catalogue height of a packed bed against the absorption factor and the step on the controlling "
+      + "film wait for the engine to print the absorption factor, the equivalent height and the liquid-film share beside "
+      + "the transfer coefficients (engine request R9).  The two tables of the design note, device against service and "
+      + "absorber against solvent, wait for read pages (slice S0).  The chapter stays planned until those exist.",
   },
   {
     id: "page-arithmetic",

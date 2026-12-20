@@ -60,6 +60,7 @@ import {
   ActionIcon,
   Box,
   Group,
+  Menu,
   ScrollArea,
   Select,
   Stack,
@@ -68,6 +69,7 @@ import {
 } from "@mantine/core";
 import {
   IconChevronDown,
+  IconChartLine,
   IconChevronRight,
   IconExternalLink,
   IconHelp,
@@ -101,6 +103,10 @@ import {
 } from "../case/unitPlots.js";
 import { parseUnitBanners } from "../case/unitBanner.js";
 import { openGuide } from "../help/guideLinks.js";
+import { CATALOGUE } from "../case/catalogue.js";
+import { openAppTab } from "./openInTab.js";
+import { unitPsychroLinks } from "./methods/psychroSeed.js";
+import { findRunStream } from "./streamPopOut.js";
 import { selectedUnitIn, selectedUnitTypeIn, tabHelp } from "./tabChrome.js";
 
 import { useMeasuredBoxWidth } from "./methods/methodsChrome.js";
@@ -217,6 +223,20 @@ export function PlotsWorkspace() {
       kind: "case", selectedUnitType: unitTypeOf(unit),
       selectedUnit: selectedUnitIn(`unit:${unit}`, flowsheet), activeWorkspace: null,
     }).url);
+  };
+
+  //  C598: the humid-gas streams of a unit open the engine's psychrometric chart (inlet and outlet
+  //  states, and the path between them).  The unit's ports come from the flowsheet, the states from
+  //  the run's own streams; psychroSeed.ts holds the rule.
+  const psychroLinksOf = (unit: string) => {
+    if (!result) return [];
+    const u = selectedUnitIn(`unit:${unit}`, flowsheet);
+    if (!u) return [];
+    const list = (v: unknown): string[] => (Array.isArray(v) ? v : typeof v === "string" ? [v] : []).map(String);
+    return unitPsychroLinks(
+      list(u["in"] ?? u["inputs"]), list(u["outputs"]),
+      (n) => findRunStream(result.streams, n, result.streamAliases),
+      result.componentMolarMass, CATALOGUE);
   };
 
   // Build the navigator from what the current run produced.  Items
@@ -456,6 +476,24 @@ export function PlotsWorkspace() {
                 <Text span size="xs" c="dimmed" fs="italic"> · nothing published</Text>
               )}
             </Text>
+            {psychroLinksOf(node.unit).length > 0 && (
+              <Menu withinPortal position="right-start" shadow="md">
+                <Menu.Target>
+                  <ActionIcon variant="subtle" size="xs" c="dimmed"
+                    aria-label={`Psychrometric chart of ${node.unit}`}
+                    data-unit-psychro={node.unit}
+                    onClick={(e) => e.stopPropagation()}>
+                    <IconChartLine size={12} />
+                  </ActionIcon>
+                </Menu.Target>
+                <Menu.Dropdown>
+                  <Menu.Label>Psychrometric chart (new tab)</Menu.Label>
+                  {psychroLinksOf(node.unit).map((l) => (
+                    <Menu.Item key={l.label} onClick={() => openAppTab(l.search)}>{l.label}</Menu.Item>
+                  ))}
+                </Menu.Dropdown>
+              </Menu>
+            )}
             <Tooltip label={`Theory of ${node.unit}${type ? ` (${type})` : ""}  ·  F1`}
               openDelay={300} withArrow position="right">
               <ActionIcon variant="subtle" size="xs" c="dimmed"

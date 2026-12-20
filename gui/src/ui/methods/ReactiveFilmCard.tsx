@@ -65,12 +65,12 @@ const OUTPUT_ROWS: readonly { key: string; sym: string; unit: string }[] = [
   { key: "a", sym: "a = Ha coth Ha", unit: "-" },
   { key: "b", sym: "b = Ha/sinh Ha", unit: "-" },
   { key: "aMinusB", sym: "a − b", unit: "-" },
-  { key: "CI", sym: "C_I", unit: "mol/m³" },
+  { key: "CI", sym: "c_I", unit: "mol/m³" },
   { key: "J0", sym: "J_0", unit: "mol/(m² s)" },
   { key: "J_delta", sym: "J_δ", unit: "mol/(m² s)" },
   { key: "consumed", sym: "J_0 − J_δ", unit: "mol/(m² s)" },
-  { key: "E", sym: "E = J_0/[k_L (C_I − C_b)]", unit: "-" },
-  { key: "gasSideFlux", sym: "k_G (C_G,b − m_c C_I)", unit: "mol/(m² s)" },
+  { key: "E", sym: "E = J_0/[k_L (c_I − c_b)]", unit: "-" },
+  { key: "gasSideFlux", sym: "k_G (c_G,b − m_c c_I)", unit: "mol/(m² s)" },
 ];
 
 export interface ReactiveFilmViewProps {
@@ -150,8 +150,8 @@ export function ReactiveFilmView({ run, busy, err, logK, setLogK, kprime }: Reac
               xLabel="Ha" yLabel="J / (mol m⁻² s⁻¹)" xlog yZero
               series={[
                 ...bulks.flatMap((cb) => [
-                  { name: `J_0, C_b = ${sig(cb, 3)} mol/m³`, color: colour(cb), line: sweepFor(shown, cb).map((r): XY => [r.Ha, r.J0]) },
-                  { name: `J_δ, C_b = ${sig(cb, 3)} mol/m³`, color: colour(cb), dash: "5 3", line: sweepFor(shown, cb).map((r): XY => [r.Ha, r.J_delta]) },
+                  { name: `J_0, c_b = ${sig(cb, 3)} mol/m³`, color: colour(cb), line: sweepFor(shown, cb).map((r): XY => [r.Ha, r.J0]) },
+                  { name: `J_δ, c_b = ${sig(cb, 3)} mol/m³`, color: colour(cb), dash: "5 3", line: sweepFor(shown, cb).map((r): XY => [r.Ha, r.J_delta]) },
                 ]),
                 ...(d ? [
                   { name: "J_0 of the run", color: TEXT, points: [[d.Ha!, d.J0!]] as XY[] },
@@ -163,15 +163,15 @@ export function ReactiveFilmView({ run, busy, err, logK, setLogK, kprime }: Reac
                 const f = firstNegative(sweepFor(rows, cb));
                 return (
                   <Text size="xs" key={cb} c="dimmed">
-                    C_b = {sig(cb, 3)} mol/m³: {f ? `J_δ is first negative at the sweep value Ha = ${sig(f.Ha, 4)} (J_δ = ${sig(f.J_delta, 4)} mol/(m² s))` : "J_δ is positive over the whole sweep"}.
+                    c_b = {sig(cb, 3)} mol/m³: {f ? `J_δ is first negative at the sweep value Ha = ${sig(f.Ha, 4)} (J_δ = ${sig(f.J_delta, 4)} mol/(m² s))` : "J_δ is positive over the whole sweep"}.
                   </Text>
                 );
               })}
             </Stack>
             <Text size="sm" fw={600} mt={6}>Enhancement of a film with a zero bulk concentration</Text>
-            <OriginMark of="engine" run={live} note="column E_zeroBulk of the sweep file: a at the same Ha, the value of E when C_b = 0" />
+            <OriginMark of="engine" run={live} note="column E_zeroBulk of the sweep file: a at the same Ha, the value of E when c_b = 0" />
             <XYPlot ariaLabel="E at zero bulk concentration against Ha, from the sweep file, with the Ha of the run"
-              xLabel="Ha" yLabel="E (C_b = 0)" xlog ylog
+              xLabel="Ha" yLabel="E (c_b = 0)" xlog ylog
               series={[
                 { name: "E = a = Ha/tanh Ha (sweep file)", color: TEXT, line: sweepFor(rows, bulks[0]!).map((r): XY => [r.Ha, r.E_zeroBulk]) },
                 ...(d ? [{ name: "Ha of the run", color: BLUE, points: [[d.Ha!, d.E_zeroBulk!]] as XY[] }] : []),

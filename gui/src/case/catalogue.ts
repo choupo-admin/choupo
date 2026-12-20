@@ -119,6 +119,10 @@ export interface ComponentMeta {
    *  { group OH; count 1; } ... ) }`), for the family tree in the browser
    *  (case/family.ts).  Empty when the record carries no block. */
   unifacGroups: string[];
+  /** The record declares a `hansen { dD; dP; dH; }` block (three positive numbers): the
+   *  component can be a solute or a solvent of the solvent-screen chapter.  Read from the
+   *  record, never from a name list.  Optional so a hand-built meta need not carry it. */
+  hasHansen?: boolean;
   /** Carries the three data a Hildebrand solubility parameter is DERIVED from:
    *  HvapTb, Tc and Vliq.  Not a stored delta -- the tree holds no derivative
    *  -- but the ability to compute one.  A component without all three is
@@ -275,6 +279,8 @@ function metaFromDat(body: string, origin: ComponentMeta["origin"] = "standard")
       }).filter((g) => g !== "")
     : [];
   const num = (v: unknown) => (typeof v === "number" && v > 0 ? v : undefined);
+  const hs = j.hansen as Record<string, unknown> | undefined;
+  const hasHansen = !!hs && typeof hs === "object" && [hs.dD, hs.dP, hs.dH].every((v) => num(v) !== undefined);
   const forms = (b: unknown): string[] => b && typeof b === "object" && !Array.isArray(b)
     ? Object.entries(b as Record<string, unknown>)
         .filter(([, v]) => v !== null && typeof v === "object" && !Array.isArray(v)).map(([k]) => k)
@@ -286,7 +292,7 @@ function metaFromDat(body: string, origin: ComponentMeta["origin"] = "standard")
     && typeof j.HvapTb === "number" && j.HvapTb > 0
     && typeof j.Vliq === "number" && j.Vliq > 0
     && !nonvol;
-  return { name, formula, kind, vleAble, isElectrolyte, isPermanentGas, isSaltOrMineral, isCombustion, isRoomTemperatureGas, isSynthetic, aliases, hasThermochem, isPureSolid, hasUnifac, unifacGroups,
+  return { name, formula, kind, vleAble, isElectrolyte, isPermanentGas, isSaltOrMineral, isCombustion, isRoomTemperatureGas, isSynthetic, aliases, hasThermochem, isPureSolid, hasUnifac, unifacGroups, hasHansen,
     deltaAble, origin, tc: num(j.Tc), pc: num(j.Pc), tb: num(j.Tb), vliq: num(j.Vliq),
     viscForms: forms(j.liquidViscosity), condForms: forms(j.liquidThermalConductivity) };
 }

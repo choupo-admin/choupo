@@ -222,13 +222,33 @@ export function TexText({ text }: { text: string }): JSX.Element {
   );
 }
 
+/** A glossary unit as the reader sees it.  The lesson modules carry the engine's
+ *  ASCII spelling (`m3/s`, `J/(mol K)`, `-`; rule N9 of C722, held by
+ *  check_lesson_notation), which is what a case dictionary accepts; the page
+ *  typesets it: a digit that follows a unit letter is an exponent, and a bare
+ *  `-` is the word.  Presentation only: no unit is converted. */
+export function unitText(unit: string): string | JSX.Element {
+  if (unit.trim() === "-") return "dimensionless";
+  const parts: (string | JSX.Element)[] = [];
+  const re = /(?<![\d.])([A-Za-z\u03a9\u00b5\u03bc])(-?\d+(?:\.\d+)?)(?![\dA-Za-z.])/g;
+  let last = 0, m: RegExpExecArray | null, k = 0;
+  while ((m = re.exec(unit)) !== null) {
+    parts.push(unit.slice(last, m.index) + m[1]!);
+    parts.push(<sup key={k++}>{m[2]!.replace("-", "\u2212")}</sup>);
+    last = m.index + m[0].length;
+  }
+  if (last === 0) return unit;                    // nothing to raise: the string as written
+  parts.push(unit.slice(last));
+  return <>{parts}</>;
+}
+
 /** The definitions of a step's symbols, one line each. */
 function glosses(where: readonly SymbolGloss[]): JSX.Element[] {
   return where.map((g) => (
     <Text key={g.sym} size="xs" c="dimmed" style={{ lineHeight: 1.6 }}>
       <Tex src={g.sym} mode="inline" />
       {"  "}<TexText text={g.means} />
-      {g.unit ? <Text span c="dimmed"> [{g.unit}]</Text> : null}
+      {g.unit ? <Text span c="dimmed"> [{unitText(g.unit)}]</Text> : null}
     </Text>
   ));
 }

@@ -77,6 +77,10 @@ export const FEL_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Estimate classes",
+    defines: [
+      { id: "estimate-class", name: "Estimate class",
+        terms: ["estimate class", "estimate classes", "class of estimate", "classes of estimate"] },
+    ],
     body: "AACE 18R-97, written for the process industries, classifies a cost estimate by the maturity of the project definition, measured on its "
       + "engineering deliverables (flow diagrams, heat and material balances, equipment lists, datasheets). A class carries an end usage, a typical "
       + "estimating method and an expected accuracy range. Class 5 is concept screening, 0 to 2 % of the definition complete, capacity factored (a whole "
@@ -89,9 +93,9 @@ export const FEL_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "C_\\mathrm{low}", means: "the low end of the accuracy band", unit: "M€" },
       { sym: "C", means: "the point estimate of the cost", unit: "M€" },
-      { sym: "L", means: "the low-range fraction of the class (negative; Class 4 lies between -0.15 and -0.30)", unit: "–" },
+      { sym: "L", means: "the low-range fraction of the class (negative; Class 4 lies between -0.15 and -0.30)", unit: "-" },
       { sym: "C_\\mathrm{high}", means: "the high end of the accuracy band", unit: "M€" },
-      { sym: "H", means: "the high-range fraction of the class (Class 4 lies between +0.20 and +0.50)", unit: "–" },
+      { sym: "H", means: "the high-range fraction of the class (Class 4 lies between +0.20 and +0.50)", unit: "-" },
     ],
     note: "In the engine: src/postProcessing/EstimateClass.H holds Table 1 (rev. 2020-08-07); EconomicsPass.cpp prints the band of the declared class. "
       + "A case that declares `accuracyBand ( lo hi );` owns its band; otherwise the engine reports the pessimistic corner of the class and announces that it did.",
@@ -112,10 +116,10 @@ export const FEL_STEPS: readonly LessonStep[] = [
       + "understating an interval of confidence is the one error that is not conservative.",
     formula: String.raw`L_{i,\mathrm{opt}} = L_{j,\mathrm{pess}}, \qquad H_{i,\mathrm{opt}} = H_{j,\mathrm{pess}}`,
     where: [
-      { sym: "L_{i,\\mathrm{opt}}", means: "the low fraction of class i at the optimistic (narrow) end of its range", unit: "–" },
-      { sym: "L_{j,\\mathrm{pess}}", means: "the low fraction of class j at the pessimistic (wide) end of its range", unit: "–" },
-      { sym: "H_{i,\\mathrm{opt}}", means: "the high fraction of class i at the optimistic end", unit: "–" },
-      { sym: "H_{j,\\mathrm{pess}}", means: "the high fraction of class j at the pessimistic end", unit: "–" },
+      { sym: "L_{i,\\mathrm{opt}}", means: "the low fraction of class i at the optimistic (narrow) end of its range", unit: "-" },
+      { sym: "L_{j,\\mathrm{pess}}", means: "the low fraction of class j at the pessimistic (wide) end of its range", unit: "-" },
+      { sym: "H_{i,\\mathrm{opt}}", means: "the high fraction of class i at the optimistic end", unit: "-" },
+      { sym: "H_{j,\\mathrm{pess}}", means: "the high fraction of class j at the pessimistic end", unit: "-" },
     ],
     note: "In the engine: the pessimistic-corner default and its announcement are in src/postProcessing/EconomicsPass.cpp (section 9, the report); the header EstimateClass.H "
       + "explains why the default is the pessimistic corner.",
@@ -158,21 +162,21 @@ export const FEL_STEPS: readonly LessonStep[] = [
 \end{aligned}`,
     where: [
       { sym: "C_A", means: "the point estimate of the cheaper option", unit: "M€" },
-      { sym: "H", means: "the high-range fraction of the class", unit: "–" },
+      { sym: "H", means: "the high-range fraction of the class", unit: "-" },
       { sym: "C_B", means: "the point estimate of the dearer option", unit: "M€" },
-      { sym: "L", means: "the low-range fraction of the class (negative)", unit: "–" },
+      { sym: "L", means: "the low-range fraction of the class (negative)", unit: "-" },
       { sym: "\\sigma_D", means: "the standard uncertainty of the difference C_B − C_A", unit: "M€" },
       { sym: "\\sigma_A", means: "the standard uncertainty of option A's total", unit: "M€" },
       { sym: "\\sigma_B", means: "the standard uncertainty of option B's total", unit: "M€" },
-      { sym: "\\rho", means: "the correlation between the two estimates' errors: 0 when independent, near 1 when they share basis, prices and method", unit: "–" },
-      { sym: "\\Phi", means: "the standard normal cumulative distribution", unit: "–" },
-      { sym: "P", means: "the probability of the event in brackets", unit: "–" },
+      { sym: "\\rho", means: "the correlation between the two estimates' errors: 0 when independent, near 1 when they share basis, prices and method", unit: "-" },
+      { sym: "\\Phi", means: "the standard normal cumulative distribution", unit: "-" },
+      { sym: "P", means: "the probability of the event in brackets", unit: "-" },
       { sym: "m_A", means: "the midpoint of option A's band", unit: "M€" },
       { sym: "m_B", means: "the midpoint of option B's band", unit: "M€" },
       { sym: "\\sigma_i", means: "the standard deviation of option i when its band is the 10 to 90 % interval", unit: "M€" },
       { sym: "C_{i,\\mathrm{high}}", means: "the high end of option i's band", unit: "M€" },
       { sym: "C_{i,\\mathrm{low}}", means: "the low end of option i's band", unit: "M€" },
-      { sym: "z_{0.9}", means: "the 90th percentile of the standard normal (1.2816)", unit: "–" },
+      { sym: "z_{0.9}", means: "the 90th percentile of the standard normal (1.2816)", unit: "-" },
     ],
     note: "The decision chart and its table treat the two errors as independent and are a conservative reading: they show when the range ends decide and "
       + "leave open what else can. A difference between two designs of different detail is an estimate of the detail as well as of the cost.",
@@ -189,8 +193,8 @@ export const FEL_STEPS: readonly LessonStep[] = [
       + "equilibrium. The kinetic rung does not size the reactor first; it refines a size that a space velocity had already produced.",
     formula: String.raw`V = \frac{\dot V}{\mathrm{SV}}`,
     where: [
-      { sym: "V", means: "the catalyst volume of the converter", unit: "m³" },
-      { sym: "\\dot V", means: "the inlet gas flow of the converter as a volume at normal conditions (273.15 K, 101 325 Pa, ideal gas)", unit: "m³/h" },
+      { sym: "V", means: "the catalyst volume of the converter", unit: "m3" },
+      { sym: "\\dot V", means: "the inlet gas flow of the converter as a volume at normal conditions (273.15 K, 101 325 Pa, ideal gas)", unit: "m3/h" },
       { sym: "\\mathrm{SV}", means: "the declared space velocity, quoted on the normal gas volume", unit: "1/h" },
     ],
     note: "In the engine: src/postProcessing/sizing/VesselSize.cpp (the `spaceVelocity` branch) evaluates the relation for tutorials/steady/reactors/ammoniaReactor03_equilibriumApproach (declared `spaceVelocity` and `spaceVelocityBasis normal`) and ammoniaReactor04_kineticSizing (outerDict path `converter.approach_K`, value 5 K).",
@@ -199,7 +203,7 @@ export const FEL_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "Choupo at each stage",
     body: "The natural home of the engine is feasibility: a converged heat and material balance, a specification sheet per sized item, an "
-      + "equipment-factored capital cost and a discounted-cash-flow appraisal, which is what a Class 4 estimate is made of. Above and below that "
+      + "equipment-factored {@capital-cost|capital cost} and a discounted-{@cash-flow|cash-flow} appraisal, which is what a Class 4 estimate is made of. Above and below that "
       + "it serves part of each stage, and the table below states which part. A kinetic bed whose volume the engine solves, and exchangers "
       + "designed tube by tube, are FEED-level process work. The capital cost beside them is still factored from an equipment list, which is the "
       + "method of Class 4. Individual process items solved at FEED-like fidelity do not make the project definition FEED: the class follows the "

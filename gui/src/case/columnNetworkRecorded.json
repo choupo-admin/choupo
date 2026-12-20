@@ -10,29 +10,29 @@
    "converged": true,
    "wegstein": 3,
    "solvent_kmolh": 120.49999999991999,
-   "xD_ethanol": 0.998647521802,
-   "xD_glycol": 2.34951585709e-06,
-   "water_in_recycle": 4.87016386132e-08,
-   "glycol_in_waterProduct": 0.0312375961056,
-   "Qreb_extractive_kW": 2876.65826033,
-   "Qreb_extractive_envelope_kW": 3903.76620006,
-   "Qreb_recovery_kW": 790.68690844,
-   "Qcool_solvent_kW": -676.486421223,
-   "T_bottom_extractive_K": 434.006044808,
+   "xD_ethanol": 0.999275415503,
+   "xD_glycol": 3.15350192098e-06,
+   "water_in_recycle": 2.42925614449e-08,
+   "glycol_in_waterProduct": 0.031233345568,
+   "Qreb_extractive_kW": 2878.77883152,
+   "Qreb_extractive_envelope_kW": 2878.77883152,
+   "Qreb_recovery_kW": 787.646185472,
+   "Qcool_solvent_kW": -676.486497273,
+   "T_bottom_extractive_K": 434.338767698,
    "tearHistory": [
     {
      "it": 0,
-     "dTear": 0.00589,
+     "dTear": 0.005889,
      "F_kmolh": 120.0
     },
     {
      "it": 1,
-     "dTear": 2.233e-06,
+     "dTear": 3.036e-06,
      "F_kmolh": 120.0
     },
     {
      "it": 2,
-     "dTear": 8.46e-10,
+     "dTear": 1.565e-09,
      "F_kmolh": 120.0
     }
    ],
@@ -57,60 +57,60 @@
     },
     "solvent": {
      "F_kmolh": 120.49999999991999,
-     "T_K": 359.757297629,
+     "T_K": 359.757297632,
      "composition": {
-      "ethanol": 9.16324319861e-16,
-      "water": 4.84995571251e-08,
-      "ethyleneGlycol": 0.9999999515
+      "ethanol": 4.04798364185e-16,
+      "water": 2.41917623542e-08,
+      "ethyleneGlycol": 0.999999975808
      }
     },
     "solventRecycle": {
      "F_kmolh": 119.99999999987999,
      "T_K": 360,
      "composition": {
-      "ethanol": 9.2014233786e-16,
-      "water": 4.87016386132e-08,
-      "ethyleneGlycol": 0.999999951298
+      "ethanol": 4.06485095521e-16,
+      "water": 2.42925614449e-08,
+      "ethyleneGlycol": 0.999999975707
      }
     },
     "bottoms1": {
      "F_kmolh": 136.00000000008,
-     "T_K": 434.006044808,
+     "T_K": 434.338767698,
      "composition": {
-      "ethanol": 0.0045167971156,
-      "water": 0.109455293373,
-      "ethyleneGlycol": 0.886027909511
+      "ethanol": 0.00412667198515,
+      "water": 0.10984589703,
+      "ethyleneGlycol": 0.886027430985
      }
     },
     "ethanolProduct": {
      "F_kmolh": 84.49999999991999,
-     "T_K": 351.448597825,
+     "T_K": 351.450372264,
      "composition": {
-      "ethanol": 0.998647521802,
-      "water": 0.00135012868184,
-      "ethyleneGlycol": 2.34951585709e-06
+      "ethanol": 0.999275415503,
+      "water": 0.000721430994896,
+      "ethyleneGlycol": 3.15350192098e-06
      }
     },
     "waterProduct": {
      "F_kmolh": 15.999999999984,
-     "T_K": 365.776722757,
+     "T_K": 367.034041735,
      "composition": {
-      "ethanol": 0.0383927754826,
-      "water": 0.930369628412,
-      "ethyleneGlycol": 0.0312375961056
+      "ethanol": 0.0350767118738,
+      "water": 0.933689942558,
+      "ethyleneGlycol": 0.031233345568
      }
     },
     "glycolBottoms": {
      "F_kmolh": 119.99999999987999,
-     "T_K": 470.509158315,
+     "T_K": 470.509168283,
      "composition": {
-      "ethanol": 9.2014233786e-16,
-      "water": 4.87016386132e-08,
-      "ethyleneGlycol": 0.999999951298
+      "ethanol": 4.06485095521e-16,
+      "water": 2.42925614449e-08,
+      "ethyleneGlycol": 0.999999975707
      }
     }
    },
-   "commit": "1b969487f6"
+   "commit": "369bdaa37a"
   },
   "solvent": [
    {
@@ -130,15 +130,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 20.999999999988002,
-    "xD_ethanol": 0.917891948455,
-    "xD_glycol": 4.37994177999e-07,
-    "water_in_recycle": 3.72073850136e-12,
-    "glycol_in_waterProduct": 0.0312476869339,
-    "Qreb_extractive_kW": 2437.66631369,
-    "Qreb_extractive_envelope_kW": 2642.89309429,
-    "Qreb_recovery_kW": 682.512624765,
+    "xD_ethanol": 0.922920272915,
+    "xD_glycol": 4.73839785178e-07,
+    "water_in_recycle": 4.70348185963e-12,
+    "glycol_in_waterProduct": 0.0312474975336,
+    "Qreb_extractive_kW": 2438.21171761,
+    "Qreb_extractive_envelope_kW": 2438.21171829,
+    "Qreb_recovery_kW": 681.428822008,
     "Qcool_solvent_kW": -115.566456212,
-    "T_bottom_extractive_K": 373.481310542
+    "T_bottom_extractive_K": 374.29476482
    },
    {
     "tag": "S40",
@@ -149,15 +149,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 41.000000000040004,
-    "xD_ethanol": 0.954489245541,
-    "xD_glycol": 9.099149132e-07,
-    "water_in_recycle": 6.5371050417e-11,
-    "glycol_in_waterProduct": 0.0312451946773,
-    "Qreb_extractive_kW": 2489.58329756,
-    "Qreb_extractive_envelope_kW": 2890.08649567,
-    "Qreb_recovery_kW": 739.881184745,
-    "Qcool_solvent_kW": -228.314218305,
-    "T_bottom_extractive_K": 391.981929765
+    "xD_ethanol": 0.958918546891,
+    "xD_glycol": 1.04470854666e-06,
+    "water_in_recycle": 5.78576528726e-11,
+    "glycol_in_waterProduct": 0.0312444826327,
+    "Qreb_extractive_kW": 2492.3832521,
+    "Qreb_extractive_envelope_kW": 2492.38325208,
+    "Qreb_recovery_kW": 736.215711125,
+    "Qcool_solvent_kW": -228.314218313,
+    "T_bottom_extractive_K": 393.403690573
    },
    {
     "tag": "S60",
@@ -168,15 +168,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 60.99999999983999,
-    "xD_ethanol": 0.9775615117,
-    "xD_glycol": 1.36094280388e-06,
-    "water_in_recycle": 5.77453648198e-10,
-    "glycol_in_waterProduct": 0.0312428140903,
-    "Qreb_extractive_kW": 2573.14757459,
-    "Qreb_extractive_envelope_kW": 3172.78965015,
-    "Qreb_recovery_kW": 765.719364293,
-    "Qcool_solvent_kW": -341.061979627,
-    "T_bottom_extractive_K": 408.530669649
+    "xD_ethanol": 0.981040212505,
+    "xD_glycol": 1.63737183534e-06,
+    "water_in_recycle": 4.0414604588e-10,
+    "glycol_in_waterProduct": 0.03124135263,
+    "Qreb_extractive_kW": 2577.97522321,
+    "Qreb_extractive_envelope_kW": 2577.97522321,
+    "Qreb_recovery_kW": 759.588499969,
+    "Qcool_solvent_kW": -341.061979899,
+    "T_bottom_extractive_K": 410.086192809
    },
    {
     "tag": "S90",
@@ -187,15 +187,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 91.00000000008,
-    "xD_ethanol": 0.993883742726,
-    "xD_glycol": 1.92438276326e-06,
-    "water_in_recycle": 7.10322282359e-09,
-    "glycol_in_waterProduct": 0.0312398400033,
-    "Qreb_extractive_kW": 2725.03734459,
-    "Qreb_extractive_envelope_kW": 3574.34290891,
-    "Qreb_recovery_kW": 778.369594724,
-    "Qcool_solvent_kW": -510.183607084,
-    "T_bottom_extractive_K": 425.298711086
+    "xD_ethanol": 0.995723099066,
+    "xD_glycol": 2.45345338168e-06,
+    "water_in_recycle": 4.17306792664e-09,
+    "glycol_in_waterProduct": 0.0312370426993,
+    "Qreb_extractive_kW": 2729.4937417,
+    "Qreb_extractive_envelope_kW": 2729.4937417,
+    "Qreb_recovery_kW": 772.46700574,
+    "Qcool_solvent_kW": -510.183613969,
+    "T_bottom_extractive_K": 426.237587758
    },
    {
     "tag": "S119.5",
@@ -206,15 +206,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998647521802,
-    "xD_glycol": 2.34951585709e-06,
-    "water_in_recycle": 4.87016386132e-08,
-    "glycol_in_waterProduct": 0.0312375961056,
-    "Qreb_extractive_kW": 2876.65826033,
-    "Qreb_extractive_envelope_kW": 3903.76620006,
-    "Qreb_recovery_kW": 790.68690844,
-    "Qcool_solvent_kW": -676.486421223,
-    "T_bottom_extractive_K": 434.006044808
+    "xD_ethanol": 0.999275415503,
+    "xD_glycol": 3.15350192098e-06,
+    "water_in_recycle": 2.42925614449e-08,
+    "glycol_in_waterProduct": 0.031233345568,
+    "Qreb_extractive_kW": 2878.77883152,
+    "Qreb_extractive_envelope_kW": 2878.77883152,
+    "Qreb_recovery_kW": 787.646185472,
+    "Qcool_solvent_kW": -676.486497273,
+    "T_bottom_extractive_K": 434.338767698
    },
    {
     "tag": "S150",
@@ -225,15 +225,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 150.99999999984,
-    "xD_ethanol": 0.999726715491,
-    "xD_glycol": 2.70239668523e-06,
-    "water_in_recycle": 2.50889039523e-07,
-    "glycol_in_waterProduct": 0.0312357323379,
-    "Qreb_extractive_kW": 3032.71408538,
-    "Qreb_extractive_envelope_kW": 4225.41777152,
-    "Qreb_recovery_kW": 805.9064371,
-    "Qcool_solvent_kW": -848.425929893,
-    "T_bottom_extractive_K": 439.359840725
+    "xD_ethanol": 0.999883834362,
+    "xD_glycol": 3.81760143762e-06,
+    "water_in_recycle": 1.07019920686e-07,
+    "glycol_in_waterProduct": 0.0312298382924,
+    "Qreb_extractive_kW": 3033.61231749,
+    "Qreb_extractive_envelope_kW": 3033.61231749,
+    "Qreb_recovery_kW": 804.392797495,
+    "Qcool_solvent_kW": -848.426492069,
+    "T_bottom_extractive_K": 439.469516394
    },
    {
     "tag": "S200",
@@ -242,17 +242,17 @@
     "feedStage": 28,
     "solventStage": 3,
     "converged": true,
-    "wegstein": 2,
+    "wegstein": 3,
     "solvent_kmolh": 200.99999999988,
-    "xD_ethanol": 0.999968571161,
-    "xD_glycol": 3.17154246504e-06,
-    "water_in_recycle": 2.24817424962e-06,
-    "glycol_in_waterProduct": 0.0312332502744,
-    "Qreb_extractive_kW": 3293.47974611,
-    "Qreb_extractive_envelope_kW": 4729.58778649,
-    "Qreb_recovery_kW": 826.845180412,
-    "Qcool_solvent_kW": -1130.28461233,
-    "T_bottom_extractive_K": 445.108571185
+    "xD_ethanol": 0.999986073859,
+    "xD_glycol": 4.83907418923e-06,
+    "water_in_recycle": 8.22993040737e-07,
+    "glycol_in_waterProduct": 0.0312244436395,
+    "Qreb_extractive_kW": 3293.94801363,
+    "Qreb_extractive_envelope_kW": 3293.94801363,
+    "Qreb_recovery_kW": 825.867657319,
+    "Qcool_solvent_kW": -1130.29203138,
+    "T_bottom_extractive_K": 445.149542022
    },
    {
     "tag": "S300",
@@ -263,15 +263,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 300.99999999996004,
-    "xD_ethanol": 0.999919447064,
-    "xD_glycol": 3.86803503302e-06,
-    "water_in_recycle": 6.14889961379e-05,
-    "glycol_in_waterProduct": 0.0312295759657,
-    "Qreb_extractive_kW": 3830.32116135,
-    "Qreb_extractive_envelope_kW": 5642.71531862,
-    "Qreb_recovery_kW": 853.312492232,
-    "Qcool_solvent_kW": -1693.55549211,
-    "T_bottom_extractive_K": 451.863615294
+    "xD_ethanol": 0.999956254822,
+    "xD_glycol": 6.69175015918e-06,
+    "water_in_recycle": 2.61013647278e-05,
+    "glycol_in_waterProduct": 0.0312146596929,
+    "Qreb_extractive_kW": 3831.02292024,
+    "Qreb_extractive_envelope_kW": 3831.02292024,
+    "Qreb_recovery_kW": 852.365263461,
+    "Qcool_solvent_kW": -1693.83150023,
+    "T_bottom_extractive_K": 451.902893862
    }
   ],
   "reflux": [
@@ -284,15 +284,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998643313747,
-    "xD_glycol": 1.35474990487e-05,
-    "water_in_recycle": 4.87050444129e-08,
-    "glycol_in_waterProduct": 0.0311784522711,
-    "Qreb_extractive_kW": 1921.84720613,
-    "Qreb_extractive_envelope_kW": 2711.02195898,
-    "Qreb_recovery_kW": 790.684281534,
-    "Qcool_solvent_kW": -676.486421212,
-    "T_bottom_extractive_K": 434.00290778
+    "xD_ethanol": 0.988920125056,
+    "xD_glycol": 2.97217297616e-05,
+    "water_in_recycle": 1.7527692489e-08,
+    "glycol_in_waterProduct": 0.0310930321147,
+    "Qreb_extractive_kW": 1898.5648841,
+    "Qreb_extractive_envelope_kW": 1898.5648841,
+    "Qreb_recovery_kW": 817.123667655,
+    "Qcool_solvent_kW": -676.48651835,
+    "T_bottom_extractive_K": 430.305886285
    },
    {
     "tag": "R1",
@@ -303,15 +303,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998919964547,
-    "xD_glycol": 4.29794517974e-06,
-    "water_in_recycle": 4.87849179158e-08,
-    "glycol_in_waterProduct": 0.031227301477,
-    "Qreb_extractive_kW": 2399.96618548,
-    "Qreb_extractive_envelope_kW": 3306.85351086,
-    "Qreb_recovery_kW": 789.80425327,
-    "Qcool_solvent_kW": -676.486420963,
-    "T_bottom_extractive_K": 434.12027102
+    "xD_ethanol": 0.99897843919,
+    "xD_glycol": 6.55228481856e-06,
+    "water_in_recycle": 2.40415150485e-08,
+    "glycol_in_waterProduct": 0.0312153957458,
+    "Qreb_extractive_kW": 2400.61142807,
+    "Qreb_extractive_envelope_kW": 2400.61142799,
+    "Qreb_recovery_kW": 788.581799253,
+    "Qcool_solvent_kW": -676.486498055,
+    "T_bottom_extractive_K": 434.215606687
    },
    {
     "tag": "R1.5",
@@ -322,15 +322,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998647521802,
-    "xD_glycol": 2.34951585709e-06,
-    "water_in_recycle": 4.87016386132e-08,
-    "glycol_in_waterProduct": 0.0312375961056,
-    "Qreb_extractive_kW": 2876.65826033,
-    "Qreb_extractive_envelope_kW": 3903.76620006,
-    "Qreb_recovery_kW": 790.68690844,
-    "Qcool_solvent_kW": -676.486421223,
-    "T_bottom_extractive_K": 434.006044808
+    "xD_ethanol": 0.999275415503,
+    "xD_glycol": 3.15350192098e-06,
+    "water_in_recycle": 2.42925614449e-08,
+    "glycol_in_waterProduct": 0.031233345568,
+    "Qreb_extractive_kW": 2878.77883152,
+    "Qreb_extractive_envelope_kW": 2878.77883152,
+    "Qreb_recovery_kW": 787.646185472,
+    "Qcool_solvent_kW": -676.486497273,
+    "T_bottom_extractive_K": 434.338767698
    },
    {
     "tag": "R2.5",
@@ -341,15 +341,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.997462802674,
-    "xD_glycol": 1.17449912078e-06,
-    "water_in_recycle": 4.83428388957e-08,
-    "glycol_in_waterProduct": 0.031243798224,
-    "Qreb_extractive_kW": 3828.46538389,
-    "Qreb_extractive_envelope_kW": 5096.08043361,
-    "Qreb_recovery_kW": 794.442815913,
-    "Qcool_solvent_kW": -676.486422341,
-    "T_bottom_extractive_K": 433.513143431
+    "xD_ethanol": 0.998770712521,
+    "xD_glycol": 1.42153165204e-06,
+    "water_in_recycle": 2.3863516016e-08,
+    "glycol_in_waterProduct": 0.031242492536,
+    "Qreb_extractive_kW": 3832.30853324,
+    "Qreb_extractive_envelope_kW": 3832.30853459,
+    "Qreb_recovery_kW": 789.242987846,
+    "Qcool_solvent_kW": -676.48649861,
+    "T_bottom_extractive_K": 434.130648473
    },
    {
     "tag": "R4",
@@ -360,15 +360,15 @@
     "converged": true,
     "wegstein": 2,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.994558744397,
-    "xD_glycol": 6.52484557808e-07,
-    "water_in_recycle": 4.74662729071e-08,
-    "glycol_in_waterProduct": 0.0312465542101,
-    "Qreb_extractive_kW": 5253.7704764,
-    "Qreb_extractive_envelope_kW": 6874.01089913,
-    "Qreb_recovery_kW": 803.203702456,
-    "Qcool_solvent_kW": -676.486425072,
-    "T_bottom_extractive_K": 432.335991957
+    "xD_ethanol": 0.996875734703,
+    "xD_glycol": 7.44489593027e-07,
+    "water_in_recycle": 2.23677181368e-08,
+    "glycol_in_waterProduct": 0.0312460681637,
+    "Qreb_extractive_kW": 5259.95700031,
+    "Qreb_extractive_envelope_kW": 5259.95700167,
+    "Qreb_recovery_kW": 795.063219547,
+    "Qcool_solvent_kW": -676.48650327,
+    "T_bottom_extractive_K": 433.36001106
    },
    {
     "tag": "R8",
@@ -379,15 +379,15 @@
     "converged": true,
     "wegstein": 2,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.983470312673,
-    "xD_glycol": 2.85395262411e-07,
-    "water_in_recycle": 4.41453569174e-08,
-    "glycol_in_waterProduct": 0.0312484927711,
-    "Qreb_extractive_kW": 9051.36590919,
-    "Qreb_extractive_envelope_kW": 11495.2493777,
-    "Qreb_recovery_kW": 832.33729977,
-    "Qcool_solvent_kW": -676.486435419,
-    "T_bottom_extractive_K": 428.211863875
+    "xD_ethanol": 0.987569351805,
+    "xD_glycol": 3.09421355459e-07,
+    "water_in_recycle": 1.68568378471e-08,
+    "glycol_in_waterProduct": 0.0312483658681,
+    "Qreb_extractive_kW": 9060.24862682,
+    "Qreb_extractive_envelope_kW": 9060.24862682,
+    "Qreb_recovery_kW": 820.619173855,
+    "Qcool_solvent_kW": -676.48652044,
+    "T_bottom_extractive_K": 429.818993403
    }
   ],
   "feedStage": [
@@ -400,15 +400,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.985226507377,
-    "xD_glycol": 2.23631962586e-06,
-    "water_in_recycle": 4.46694311397e-08,
-    "glycol_in_waterProduct": 0.0312381935336,
-    "Qreb_extractive_kW": 2844.48074255,
-    "Qreb_extractive_envelope_kW": 3909.93111282,
-    "Qreb_recovery_kW": 828.09263836,
-    "Qcool_solvent_kW": -676.486433786,
-    "T_bottom_extractive_K": 428.828407007
+    "xD_ethanol": 0.988273188401,
+    "xD_glycol": 3.03268261668e-06,
+    "water_in_recycle": 1.71948409101e-08,
+    "glycol_in_waterProduct": 0.0312339836449,
+    "Qreb_extractive_kW": 2852.24240042,
+    "Qreb_extractive_envelope_kW": 2852.24240042,
+    "Qreb_recovery_kW": 818.828112091,
+    "Qcool_solvent_kW": -676.486519387,
+    "T_bottom_extractive_K": 430.073174235
    },
    {
     "tag": "NF16",
@@ -419,15 +419,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.994051987059,
-    "xD_glycol": 2.31036623037e-06,
-    "water_in_recycle": 4.73143185194e-08,
-    "glycol_in_waterProduct": 0.031237802727,
-    "Qreb_extractive_kW": 2864.96966463,
-    "Qreb_extractive_envelope_kW": 3920.64724678,
-    "Qreb_recovery_kW": 804.672170495,
-    "Qcool_solvent_kW": -676.486425545,
-    "T_bottom_extractive_K": 432.134767108
+    "xD_ethanol": 0.995828154768,
+    "xD_glycol": 3.11527747521e-06,
+    "water_in_recycle": 2.16099269319e-08,
+    "glycol_in_waterProduct": 0.0312335474408,
+    "Qreb_extractive_kW": 2870.04802869,
+    "Qreb_extractive_envelope_kW": 2870.04802869,
+    "Qreb_recovery_kW": 798.172277401,
+    "Qcool_solvent_kW": -676.486505631,
+    "T_bottom_extractive_K": 432.941289851
    },
    {
     "tag": "NF22",
@@ -438,15 +438,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.997267045777,
-    "xD_glycol": 2.33771283526e-06,
-    "water_in_recycle": 4.82841623747e-08,
-    "glycol_in_waterProduct": 0.0312376583996,
-    "Qreb_extractive_kW": 2873.06734524,
-    "Qreb_extractive_envelope_kW": 3911.77666683,
-    "Qreb_recovery_kW": 795.050666691,
-    "Qcool_solvent_kW": -676.486422524,
-    "T_bottom_extractive_K": 433.432263871
+    "xD_ethanol": 0.998315435794,
+    "xD_glycol": 3.14282355834e-06,
+    "water_in_recycle": 2.34899113287e-08,
+    "glycol_in_waterProduct": 0.0312334019631,
+    "Qreb_extractive_kW": 2876.30656021,
+    "Qreb_extractive_envelope_kW": 2876.30656021,
+    "Qreb_recovery_kW": 790.662074837,
+    "Qcool_solvent_kW": -676.486499774,
+    "T_bottom_extractive_K": 433.943622042
    },
    {
     "tag": "NF28",
@@ -457,15 +457,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998647521802,
-    "xD_glycol": 2.34951585709e-06,
-    "water_in_recycle": 4.87016386132e-08,
-    "glycol_in_waterProduct": 0.0312375961056,
-    "Qreb_extractive_kW": 2876.65826033,
-    "Qreb_extractive_envelope_kW": 3903.76620006,
-    "Qreb_recovery_kW": 790.68690844,
-    "Qcool_solvent_kW": -676.486421223,
-    "T_bottom_extractive_K": 434.006044808
+    "xD_ethanol": 0.999275415503,
+    "xD_glycol": 3.15350192098e-06,
+    "water_in_recycle": 2.42925614449e-08,
+    "glycol_in_waterProduct": 0.031233345568,
+    "Qreb_extractive_kW": 2878.77883152,
+    "Qreb_extractive_envelope_kW": 2878.77883152,
+    "Qreb_recovery_kW": 787.646185472,
+    "Qcool_solvent_kW": -676.486497273,
+    "T_bottom_extractive_K": 434.338767698
    },
    {
     "tag": "NF34",
@@ -476,15 +476,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.999227737948,
-    "xD_glycol": 2.35448762389e-06,
-    "water_in_recycle": 4.88772927864e-08,
-    "glycol_in_waterProduct": 0.0312375698662,
-    "Qreb_extractive_kW": 2878.1887974,
-    "Qreb_extractive_envelope_kW": 3899.36236995,
-    "Qreb_recovery_kW": 788.805290394,
-    "Qcool_solvent_kW": -676.486420676,
-    "T_bottom_extractive_K": 434.250312055
+    "xD_ethanol": 0.999643008486,
+    "xD_glycol": 3.15759775172e-06,
+    "water_in_recycle": 2.46127847484e-08,
+    "glycol_in_waterProduct": 0.0312333239369,
+    "Qreb_extractive_kW": 2879.73407485,
+    "Qreb_extractive_envelope_kW": 2879.73407485,
+    "Qreb_recovery_kW": 786.472384495,
+    "Qcool_solvent_kW": -676.486496276,
+    "T_bottom_extractive_K": 434.491325799
    },
    {
     "tag": "NF38",
@@ -495,15 +495,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.999181481995,
-    "xD_glycol": 2.35409102751e-06,
-    "water_in_recycle": 4.88632852032e-08,
-    "glycol_in_waterProduct": 0.0312375719603,
-    "Qreb_extractive_kW": 2878.06631234,
-    "Qreb_extractive_envelope_kW": 3899.73902697,
-    "Qreb_recovery_kW": 788.956384135,
-    "Qcool_solvent_kW": -676.486420719,
-    "T_bottom_extractive_K": 434.230770339
+    "xD_ethanol": 0.99956760128,
+    "xD_glycol": 3.15675723067e-06,
+    "water_in_recycle": 2.45464877949e-08,
+    "glycol_in_waterProduct": 0.0312333283759,
+    "Qreb_extractive_kW": 2879.5377286,
+    "Qreb_extractive_envelope_kW": 2879.5377286,
+    "Qreb_recovery_kW": 786.714060118,
+    "Qcool_solvent_kW": -676.486496482,
+    "T_bottom_extractive_K": 434.459973529
    }
   ],
   "solventStage": [
@@ -524,15 +524,15 @@
     "converged": true,
     "wegstein": 4,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998684761368,
-    "xD_glycol": 0.000122026384297,
-    "water_in_recycle": 4.87629374138e-08,
-    "glycol_in_waterProduct": 0.0306055481565,
-    "Qreb_extractive_kW": 2877.86824551,
-    "Qreb_extractive_envelope_kW": 3903.1270618,
-    "Qreb_recovery_kW": 790.393648933,
-    "Qcool_solvent_kW": -676.486421032,
-    "T_bottom_extractive_K": 434.006999979
+    "xD_ethanol": 0.999214936048,
+    "xD_glycol": 0.00016323193233,
+    "water_in_recycle": 2.43518638302e-08,
+    "glycol_in_waterProduct": 0.0303879313574,
+    "Qreb_extractive_kW": 2880.10676953,
+    "Qreb_extractive_envelope_kW": 2880.10676979,
+    "Qreb_recovery_kW": 787.60752693,
+    "Qcool_solvent_kW": -676.486497088,
+    "T_bottom_extractive_K": 434.294053048
    },
    {
     "tag": "NS3",
@@ -543,15 +543,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998647521802,
-    "xD_glycol": 2.34951585709e-06,
-    "water_in_recycle": 4.87016386132e-08,
-    "glycol_in_waterProduct": 0.0312375961056,
-    "Qreb_extractive_kW": 2876.65826033,
-    "Qreb_extractive_envelope_kW": 3903.76620006,
-    "Qreb_recovery_kW": 790.68690844,
-    "Qcool_solvent_kW": -676.486421223,
-    "T_bottom_extractive_K": 434.006044808
+    "xD_ethanol": 0.999275415503,
+    "xD_glycol": 3.15350192098e-06,
+    "water_in_recycle": 2.42925614449e-08,
+    "glycol_in_waterProduct": 0.031233345568,
+    "Qreb_extractive_kW": 2878.77883152,
+    "Qreb_extractive_envelope_kW": 2878.77883152,
+    "Qreb_recovery_kW": 787.646185472,
+    "Qcool_solvent_kW": -676.486497273,
+    "T_bottom_extractive_K": 434.338767698
    },
    {
     "tag": "NS6",
@@ -573,77 +573,77 @@
   "shortcut": {
    "lightKey": "water",
    "heavyKey": "ethyleneGlycol",
-   "recoveryLK": 0.9999996074035274,
-   "recoveryHK": 0.00414773763567288,
+   "recoveryLK": 0.9999998048619364,
+   "recoveryHK": 0.004147175487787453,
    "feed_kmolh": {
-    "ethanol": 0.6142844077219615,
-    "water": 14.885919898736757,
-    "ethyleneGlycol": 120.49979569356688
+    "ethanol": 0.5612273899807302,
+    "water": 14.939041996088788,
+    "ethyleneGlycol": 120.4997306140309
    },
-   "feed_T_K": 434.006044808,
+   "feed_T_K": 434.338767698,
    "rows": [
     {
      "refluxFactor": 1.05,
-     "N_min": 5.18916835033,
-     "R_min": 0.414140558558,
-     "R": 0.434847586485,
-     "N_theoretical": 18.6235080413,
-     "feed_stage": 1.21046770175,
-     "alpha_LK_HK": 19.3894291675
+     "N_min": 5.19740026879,
+     "R_min": 0.417360650823,
+     "R": 0.438228683364,
+     "N_theoretical": 18.6242350394,
+     "feed_stage": 1.21140884813,
+     "alpha_LK_HK": 19.2990992276
     },
     {
      "refluxFactor": 1.2,
-     "N_min": 5.18916835033,
-     "R_min": 0.414140558558,
-     "R": 0.496968670269,
-     "N_theoretical": 14.5466499012,
-     "feed_stage": 0.945485127455,
-     "alpha_LK_HK": 19.3894291675
+     "N_min": 5.19740026879,
+     "R_min": 0.417360650823,
+     "R": 0.500832780987,
+     "N_theoretical": 14.5540693088,
+     "feed_stage": 0.946665905994,
+     "alpha_LK_HK": 19.2990992276
     },
     {
      "refluxFactor": 1.5,
-     "N_min": 5.18916835033,
-     "R_min": 0.414140558558,
-     "R": 0.621210837836,
-     "N_theoretical": 12.0633019635,
-     "feed_stage": 0.784075554987,
-     "alpha_LK_HK": 19.3894291675
+     "N_min": 5.19740026879,
+     "R_min": 0.417360650823,
+     "R": 0.626040976234,
+     "N_theoretical": 12.0644144657,
+     "feed_stage": 0.784726910948,
+     "alpha_LK_HK": 19.2990992276
     },
     {
      "refluxFactor": 2.0,
-     "N_min": 5.18916835033,
-     "R_min": 0.414140558558,
-     "R": 0.828281117115,
-     "N_theoretical": 10.0169464428,
-     "feed_stage": 0.651069074222,
-     "alpha_LK_HK": 19.3894291675
+     "N_min": 5.19740026879,
+     "R_min": 0.417360650823,
+     "R": 0.834721301646,
+     "N_theoretical": 10.0161328134,
+     "feed_stage": 0.651496927985,
+     "alpha_LK_HK": 19.2990992276
     },
     {
      "refluxFactor": 3.0,
-     "N_min": 5.18916835033,
-     "R_min": 0.414140558558,
-     "R": 1.24242167567,
-     "N_theoretical": 8.2623739447,
-     "feed_stage": 0.537027544846,
-     "alpha_LK_HK": 19.3894291675
+     "N_min": 5.19740026879,
+     "R_min": 0.417360650823,
+     "R": 1.25208195247,
+     "N_theoretical": 8.26270539121,
+     "feed_stage": 0.537445666854,
+     "alpha_LK_HK": 19.2990992276
     },
     {
      "refluxFactor": 5.0,
-     "N_min": 5.18916835033,
-     "R_min": 0.414140558558,
-     "R": 2.07070279279,
-     "N_theoretical": 6.99767183672,
-     "feed_stage": 0.454826004156,
-     "alpha_LK_HK": 19.3894291675
+     "N_min": 5.19740026879,
+     "R_min": 0.417360650823,
+     "R": 2.08680325411,
+     "N_theoretical": 7.00027468275,
+     "feed_stage": 0.455331167808,
+     "alpha_LK_HK": 19.2990992276
     },
     {
      "refluxFactor": 10.0,
-     "N_min": 5.18916835033,
-     "R_min": 0.414140558558,
-     "R": 4.14140558558,
-     "N_theoretical": 6.09168586797,
-     "feed_stage": 0.395939850647,
-     "alpha_LK_HK": 19.3894291675
+     "N_min": 5.19740026879,
+     "R_min": 0.417360650823,
+     "R": 4.17360650823,
+     "N_theoretical": 6.09669773254,
+     "feed_stage": 0.396558224375,
+     "alpha_LK_HK": 19.2990992276
     }
    ]
   },
@@ -660,15 +660,15 @@
     "converged": true,
     "wegstein": 3,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998647521802,
-    "xD_glycol": 2.34951585709e-06,
-    "water_in_recycle": 4.87016386132e-08,
-    "glycol_in_waterProduct": 0.0312375961056,
-    "Qreb_extractive_kW": 2876.65826033,
-    "Qreb_extractive_envelope_kW": 3903.76620006,
-    "Qreb_recovery_kW": 790.68690844,
-    "Qcool_solvent_kW": -676.486421223,
-    "T_bottom_extractive_K": 434.006044808
+    "xD_ethanol": 0.999275415503,
+    "xD_glycol": 3.15350192098e-06,
+    "water_in_recycle": 2.42925614449e-08,
+    "glycol_in_waterProduct": 0.031233345568,
+    "Qreb_extractive_kW": 2878.77883152,
+    "Qreb_extractive_envelope_kW": 2878.77883152,
+    "Qreb_recovery_kW": 787.646185472,
+    "Qcool_solvent_kW": -676.486497273,
+    "T_bottom_extractive_K": 434.338767698
    },
    {
     "tag": "rec_R1_N20_NF10",
@@ -679,7 +679,18 @@
     "R2": 1.0,
     "N2": 20,
     "feedStage2": 10,
-    "failed": "namic advisories raised during the solve\n        * (C)/(D) the Jacobian at the best iterate: finiteness, empty equations and unknowns, equilibrated conditioning\n        * a retry of the same equations from the thermodynamic starting profile\n\nERROR: Flowsheet: unit 'recoveryColumn' failed to converge"
+    "converged": true,
+    "wegstein": 3,
+    "solvent_kmolh": 120.49999999991999,
+    "xD_ethanol": 0.999274907136,
+    "xD_glycol": 3.15349367493e-06,
+    "water_in_recycle": 5.054515784e-07,
+    "glycol_in_waterProduct": 0.0312333456116,
+    "Qreb_extractive_kW": 2878.77683053,
+    "Qreb_extractive_envelope_kW": 2878.77683053,
+    "Qreb_recovery_kW": 595.298698037,
+    "Qcool_solvent_kW": -676.484998149,
+    "T_bottom_extractive_K": 434.338473129
    },
    {
     "tag": "rec_R0.5_N20_NF10",
@@ -691,17 +702,17 @@
     "N2": 20,
     "feedStage2": 10,
     "converged": true,
-    "wegstein": 3,
+    "wegstein": 4,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998537532511,
-    "xD_glycol": 2.34856136193e-06,
-    "water_in_recycle": 0.000104793519978,
-    "glycol_in_waterProduct": 0.0312376070869,
-    "Qreb_extractive_kW": 2876.22166308,
-    "Qreb_extractive_envelope_kW": 3903.64143405,
-    "Qreb_recovery_kW": 501.646795684,
-    "Qcool_solvent_kW": -676.160200476,
-    "T_bottom_extractive_K": 433.941740586
+    "xD_ethanol": 0.996347933482,
+    "xD_glycol": 3.10621978044e-06,
+    "water_in_recycle": 0.00278234449119,
+    "glycol_in_waterProduct": 0.0312328687617,
+    "Qreb_extractive_kW": 2867.50067355,
+    "Qreb_extractive_envelope_kW": 2867.50067355,
+    "Qreb_recovery_kW": 502.416317216,
+    "Qcool_solvent_kW": -667.907395311,
+    "T_bottom_extractive_K": 432.675576312
    },
    {
     "tag": "rec_R0.5_N20_NF5",
@@ -712,18 +723,7 @@
     "R2": 0.5,
     "N2": 20,
     "feedStage2": 5,
-    "converged": true,
-    "wegstein": 3,
-    "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998645417265,
-    "xD_glycol": 2.34949759521e-06,
-    "water_in_recycle": 2.05197909833e-06,
-    "glycol_in_waterProduct": 0.0312375917376,
-    "Qreb_extractive_kW": 2876.64990283,
-    "Qreb_extractive_envelope_kW": 3903.76402618,
-    "Qreb_recovery_kW": 501.515081318,
-    "Qcool_solvent_kW": -676.480179745,
-    "T_bottom_extractive_K": 434.004813479
+    "failed": "namic advisories raised during the solve\n        * (C)/(D) the Jacobian at the best iterate: finiteness, empty equations and unknowns, equilibrated conditioning\n        * a retry of the same equations from the thermodynamic starting profile\n\nERROR: Flowsheet: unit 'recoveryColumn' failed to converge"
    },
    {
     "tag": "rec_R0.5_N20_NF3",
@@ -735,17 +735,17 @@
     "N2": 20,
     "feedStage2": 3,
     "converged": true,
-    "wegstein": 4,
+    "wegstein": 6,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998646886263,
-    "xD_glycol": 2.34951034228e-06,
-    "water_in_recycle": 6.53213322071e-07,
-    "glycol_in_waterProduct": 0.0312375914641,
-    "Qreb_extractive_kW": 2876.65573876,
-    "Qreb_extractive_envelope_kW": 3903.76554721,
-    "Qreb_recovery_kW": 501.513283058,
-    "Qcool_solvent_kW": -676.484537776,
-    "T_bottom_extractive_K": 434.005672961
+    "xD_ethanol": 0.993423413412,
+    "xD_glycol": 3.05938946245e-06,
+    "water_in_recycle": 0.00558615890498,
+    "glycol_in_waterProduct": 0.0312365213808,
+    "Qreb_extractive_kW": 2856.69646375,
+    "Qreb_extractive_envelope_kW": 2856.69646375,
+    "Qreb_recovery_kW": 505.279279263,
+    "Qcool_solvent_kW": -659.440158259,
+    "T_bottom_extractive_K": 431.076717361
    },
    {
     "tag": "rec_R0.5_N20_NF15",
@@ -757,17 +757,17 @@
     "N2": 20,
     "feedStage2": 15,
     "converged": true,
-    "wegstein": 3,
+    "wegstein": 4,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.994917512129,
-    "xD_glycol": 2.31706417e-06,
-    "water_in_recycle": 0.00357048469516,
-    "glycol_in_waterProduct": 0.0312379580801,
-    "Qreb_extractive_kW": 2862.24623908,
-    "Qreb_extractive_envelope_kW": 3889.90702115,
-    "Qreb_recovery_kW": 505.687896527,
-    "Qcool_solvent_kW": -665.508499702,
-    "T_bottom_extractive_K": 431.878743649
+    "xD_ethanol": 0.993666712409,
+    "xD_glycol": 3.06326946408e-06,
+    "water_in_recycle": 0.00535169348713,
+    "glycol_in_waterProduct": 0.0312340929145,
+    "Qreb_extractive_kW": 2857.57785402,
+    "Qreb_extractive_envelope_kW": 2857.57785402,
+    "Qreb_recovery_kW": 505.055730504,
+    "Qcool_solvent_kW": -660.140173363,
+    "T_bottom_extractive_K": 431.207357811
    },
    {
     "tag": "rec_R0.5_N12_NF4",
@@ -781,15 +781,15 @@
     "converged": true,
     "wegstein": 4,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998124946764,
-    "xD_glycol": 2.34497954189e-06,
-    "water_in_recycle": 0.000497988643234,
-    "glycol_in_waterProduct": 0.0312376120601,
-    "Qreb_extractive_kW": 2874.59041334,
-    "Qreb_extractive_envelope_kW": 3902.98209733,
-    "Qreb_recovery_kW": 502.144171115,
-    "Qcool_solvent_kW": -674.9379026,
-    "T_bottom_extractive_K": 433.701406727
+    "xD_ethanol": 0.995783247254,
+    "xD_glycol": 3.09714611703e-06,
+    "water_in_recycle": 0.00332182240296,
+    "glycol_in_waterProduct": 0.0312333765806,
+    "Qreb_extractive_kW": 2865.37958566,
+    "Qreb_extractive_envelope_kW": 2865.37958566,
+    "Qreb_recovery_kW": 503.000608876,
+    "Qcool_solvent_kW": -666.264473756,
+    "T_bottom_extractive_K": 432.36212092
    },
    {
     "tag": "rec_R0.45_N20_NF5",
@@ -801,17 +801,17 @@
     "N2": 20,
     "feedStage2": 5,
     "converged": true,
-    "wegstein": 4,
+    "wegstein": 5,
     "solvent_kmolh": 120.49999999991999,
-    "xD_ethanol": 0.998637568517,
-    "xD_glycol": 2.34942948785e-06,
-    "water_in_recycle": 9.52439050562e-06,
-    "glycol_in_waterProduct": 0.0312375845757,
-    "Qreb_extractive_kW": 2876.61872408,
-    "Qreb_extractive_envelope_kW": 3903.75583163,
-    "Qreb_recovery_kW": 491.885418194,
-    "Qcool_solvent_kW": -676.456899279,
-    "T_bottom_extractive_K": 434.000221629
+    "xD_ethanol": 0.991099895802,
+    "xD_glycol": 3.02246848104e-06,
+    "water_in_recycle": 0.00783075791161,
+    "glycol_in_waterProduct": 0.0312357772395,
+    "Qreb_extractive_kW": 2848.4221688,
+    "Qreb_extractive_envelope_kW": 2848.4221688,
+    "Qreb_recovery_kW": 497.590459159,
+    "Qcool_solvent_kW": -652.787335613,
+    "T_bottom_extractive_K": 429.848492262
    }
   ]
  },
@@ -913,7 +913,7 @@
      "F_kmolh": 49.95,
      "T_K": 337.698098944,
      "composition": {
-      "acetone": 3.01010000284e-05,
+      "acetone": 3.01010000285e-05,
       "methanol": 0.999969899
      }
     },
@@ -926,7 +926,7 @@
      }
     }
    },
-   "commit": "1b969487f6"
+   "commit": "369bdaa37a"
   },
   "pressure": [
    {

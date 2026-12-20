@@ -297,7 +297,8 @@ describe("every quotation is the record's, verbatim", () => {
     ].join(" ");
     const quoted = [...texts.matchAll(/"([^"]{12,})"/g)].map((m) => m[1]!);
     expect(quoted.length).toBeGreaterThan(12);
-    for (const q of quoted) expect(prose(RECORD)).toContain(prose(q));
+    //  a concept mark inside a quotation changes how the words link, never the words
+    for (const q of quoted) expect(prose(RECORD)).toContain(prose(q.replace(/\{@[a-z0-9-]+\|([^}]*)\}/g, "$1")));
   });
 });
 
@@ -572,7 +573,7 @@ describe("the chapter's register", () => {
       expect(first.body).toContain(w);
     //  the four terms of the figure, said in words before the figure
     for (const w of ["The spread is", "The merchant share is", "The net present value (NPV) is",
-      "The break-even spread is"]) expect(first.body).toContain(w);
+      "The break-even spread is"]) expect(first.body.replace(/\{@[a-z0-9-]+\|([^{}|]*)\}/g, "$1")).toContain(w);
     expect(prose(SINES_OPENING)).toContain("The chapter asks the question an engineer faces");
   });
 

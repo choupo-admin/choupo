@@ -1,0 +1,6 @@
+# lesson_notation_debt.tsv -- the violations of the notation standard (C722) the lessons carry TODAY.
+# Written by `bin/curate/check_lesson_notation.py --write`; sorted; one row per line, so that a slice
+# that closes its rows only deletes lines of its own modules.  Key: module, rule, canonical symbol
+# (never a line).  A row nothing matches any more FAILS the gate ("paid: delete the row").  Rows grow
+# only with `--write --grow "<reason>"`.  Rules: docs/design/c722-notation-per-branch.md section 6.
+# module<TAB>rule<TAB>symbol<TAB>unit<TAB>reason

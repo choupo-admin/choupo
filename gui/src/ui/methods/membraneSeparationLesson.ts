@@ -86,13 +86,18 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Recovery, stage cut and rejection",
-    body: "Two numbers describe the split.  The recovery \\(Y\\) is the fraction of the feed that becomes "
+    defines: [
+      { id: "stage-cut", name: "Stage cut", terms: ["stage cut"] },
+      { id: "rejection", name: "Rejection", terms: ["observed rejection", "intrinsic rejection", "salt rejection"] },
+    ],
+    body: "Two numbers describe the split.  The {@recovery|recovery} \\(Y\\) is the fraction of the feed that becomes "
       + "permeate, on a volume basis for liquids.  For a gas module the same fraction on a molar basis is "
       + "the stage cut \\(\\theta\\).  The rejection \\(R\\) measures how much of a retained component stays "
       + "behind.  The observed rejection \\(R_\\mathrm{obs}\\) compares the permeate with the bulk feed and "
       + "is the quantity measured at the module; the intrinsic rejection \\(R_\\mathrm{int}\\) compares the "
-      + "permeate with the concentration at the membrane wall \\(c_m\\), and is a property of the "
-      + "membrane and the solute that does not change with the flow along the channel.  The two differ "
+      + "permeate with the concentration at the membrane wall \\(c_m\\), ; it removes the effect of "
+      + "polarisation but not of the flux: in the solution-diffusion model \\(R_\\mathrm{int} = J_v/(J_v + B)\\), so it falls "
+      + "along the channel as the net pressure, and with it the water {@flux|flux}, falls.  The two differ "
       + "whenever the wall is more concentrated than the bulk, so a rejection quoted without its basis "
       + "is not a number that can be used.  Recovery and rejection are not independent of the retentate: "
       + "with a given rejection, a higher recovery leaves the retained component in less retentate, and "
@@ -109,17 +114,17 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
         eq: String.raw`R_\mathrm{int} = 1 - \frac{c_P}{c_m}` },
     ],
     where: [
-      { sym: "R_\\mathrm{obs}", means: "Observed rejection of the retained component.", unit: "dimensionless" },
-      { sym: "R_\\mathrm{int}", means: "Intrinsic rejection.", unit: "dimensionless" },
-      { sym: "R", means: "Rejection, either basis.", unit: "dimensionless" },
-      { sym: "c_F", means: "Concentration of the retained component in the feed.", unit: "kg/m³" },
-      { sym: "c_P", means: "Concentration of the retained component in the permeate.", unit: "kg/m³" },
-      { sym: "c_R", means: "Concentration of the retained component in the retentate.", unit: "kg/m³" },
-      { sym: "c_m", means: "Concentration of the retained component at the membrane wall.", unit: "kg/m³" },
-      { sym: "Y", means: "Recovery: permeate flow over feed flow, by volume.", unit: "dimensionless" },
-      { sym: "\\theta", means: "Stage cut: permeate flow over feed flow, in moles.", unit: "dimensionless" },
-      { sym: "Q_F", means: "Volume flow of the feed.", unit: "m³/s" },
-      { sym: "Q_P", means: "Volume flow of the permeate.", unit: "m³/s" },
+      { sym: "R_\\mathrm{obs}", means: "Observed rejection of the retained component.", unit: "-" },
+      { sym: "R_\\mathrm{int}", means: "Intrinsic rejection.", unit: "-" },
+      { sym: "R", means: "Rejection, either basis.", unit: "-" },
+      { sym: "c_F", means: "Mass concentration of the retained component in the feed.", unit: "kg/m3" },
+      { sym: "c_P", means: "Mass concentration of the retained component in the permeate.", unit: "kg/m3" },
+      { sym: "c_R", means: "Mass concentration of the retained component in the retentate.", unit: "kg/m3" },
+      { sym: "c_m", means: "Mass concentration of the retained component at the membrane wall.", unit: "kg/m3" },
+      { sym: "Y", means: "Recovery: permeate flow over feed flow, by volume.", unit: "-" },
+      { sym: "\\theta", means: "Stage cut: permeate flow over feed flow, in moles.", unit: "-" },
+      { sym: "Q_F", means: "Volume flow of the feed.", unit: "m3/s" },
+      { sym: "Q_P", means: "Volume flow of the permeate.", unit: "m3/s" },
       { sym: "n_F", means: "Molar flow of the feed.", unit: "mol/s" },
       { sym: "n_P", means: "Molar flow of the permeate.", unit: "mol/s" },
     ],
@@ -132,9 +137,12 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Flux, permeance and driving force",
-    body: "The flux of a species through the barrier, in moles or in volume per unit area and time, is "
-      + "proportional to the driving force acting on it, with a coefficient that belongs to the membrane "
-      + "and the species.  This is the one law common to all variants.  In the solution-diffusion model "
+    defines: [
+      { id: "permeance", name: "Permeance", terms: ["permeance", "permeances"] },
+    ],
+    body: "The {@flux|flux} of a species through the barrier, in moles or in volume per unit area and time, is "
+      + "proportional to the {@driving-force|driving force} acting on it, with a coefficient that belongs to the membrane "
+      + "and the species, the permeance.  This is the one law common to all variants.  In the solution-diffusion model "
       + "(Wijmans and Baker, 1995) the species dissolves in the barrier, diffuses across it under a "
       + "gradient of {@chemical-potential|chemical potential}, and leaves on the other side; each variant is that gradient "
       + "written in its own measurable form.  In reverse osmosis and nanofiltration the driving force "
@@ -167,14 +175,14 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
         eq: String.raw`n_\mathrm{ion} = \frac{\xi\,N\,I}{z\,F_\mathrm{a}}` },
     ],
     where: [
-      { sym: "J_i", means: "Flux of species \\(i\\) through the barrier.", unit: "mol/(m² s) or m/s" },
+      { sym: "J_i", means: "Flux of species \\(i\\) through the barrier.", unit: "mol/(m2 s) or m/s" },
       { sym: "L_i", means: "Permeance of the membrane to species \\(i\\): the coefficient of the driving force.",
         unit: "flux per unit of driving force" },
       { sym: "\\Delta\\phi_i", means: "Driving force on species \\(i\\) in the form of the variant: a pressure "
         + "less an osmotic pressure, a partial-pressure difference, an activity difference, or an electric potential.",
         unit: "Pa or V" },
       { sym: "J_w", means: "Volume flux of water, the permeate volume flow per unit membrane area.", unit: "m/s" },
-      { sym: "J_s", means: "Flux of the solute.", unit: "kmol/(m² s)" },
+      { sym: "J_s", means: "Flux of the solute.", unit: "kmol/(m2 s)" },
       { sym: "J_v", means: "Volume flux of the permeate in filtration.", unit: "m/s" },
       { sym: "A", means: "Water permeability of the membrane.", unit: "m/(s Pa)" },
       { sym: "B", means: "Solute permeability of the membrane.", unit: "m/s" },
@@ -183,20 +191,20 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       { sym: "\\mu", means: "Viscosity of the permeate.", unit: "Pa s" },
       { sym: "R_m", means: "Hydraulic resistance of the clean membrane.", unit: "1/m" },
       { sym: "R_f", means: "Hydraulic resistance of the deposited layer.", unit: "1/m" },
-      { sym: "\\Pi_i", means: "Permeability of the membrane to species \\(i\\).", unit: "mol m/(m² s Pa)" },
+      { sym: "\\Pi_i", means: "Permeability of the membrane to species \\(i\\).", unit: "mol m/(m2 s Pa)" },
       { sym: "\\ell", means: "Thickness of the selective layer.", unit: "m" },
       { sym: "p_F", means: "Total pressure on the feed side.", unit: "Pa" },
       { sym: "p_P", means: "Total pressure on the permeate side.", unit: "Pa" },
       { sym: "x_i", means: "Mole fraction of \\(i\\) in the feed liquid or gas.", unit: "mol/mol" },
       { sym: "y_i", means: "Mole fraction of \\(i\\) in the permeate.", unit: "mol/mol" },
-      { sym: "\\gamma_i", means: "{@activity-coefficient|Activity coefficient} of \\(i\\) in the feed liquid.", unit: "dimensionless" },
+      { sym: "\\gamma_i", means: "{@activity-coefficient|Activity coefficient} of \\(i\\) in the feed liquid.", unit: "-" },
       { sym: "p_i^{\\mathrm{sat}}", means: "{@saturation|Saturation pressure} of pure \\(i\\) at the feed temperature.", unit: "Pa" },
       { sym: "n_\\mathrm{ion}", means: "Molar flow of ion pairs moved from diluate to concentrate.", unit: "mol/s" },
       { sym: "\\xi", means: "Current efficiency: the fraction of the current carried by the ion considered.",
-        unit: "dimensionless" },
-      { sym: "N", means: "Number of cell pairs in the stack.", unit: "dimensionless" },
+        unit: "-" },
+      { sym: "N", means: "Number of cell pairs in the stack.", unit: "-" },
       { sym: "I", means: "Electric current.", unit: "A" },
-      { sym: "z", means: "Charge number of the ion.", unit: "dimensionless" },
+      { sym: "z", means: "Charge number of the ion.", unit: "-" },
       { sym: "F_\\mathrm{a}", means: "Faraday constant, 96 485 C/mol.", unit: "C/mol" },
     ],
     note: "The osmotic pressure of a dilute solution is \\(\\pi = \\nu\\,c\\,R\\,T\\), with \\(\\nu\\) the "
@@ -207,9 +215,12 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Concentration polarisation: the wall is not the bulk",
+    defines: [
+      { id: "concentration-polarisation", name: "Concentration polarisation", terms: ["concentration polarisation", "concentration polarization"] },
+    ],
     body: "The permeate carries water through the barrier and leaves the retained species behind.  They "
       + "accumulate in a thin layer next to the wall, until the diffusion back into the bulk balances the "
-      + "convection toward the wall.  At steady state the concentration at the wall \\(c_m\\) exceeds the "
+      + "convection toward the wall.  This build-up is concentration polarisation: at steady state the concentration at the wall \\(c_m\\) exceeds the "
       + "concentration in the bulk \\(c_b\\), and the film model of mass transfer gives the ratio from "
       + "the flux and the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\) of the channel.  The consequences are the same "
       + "in every variant that retains a solute: the osmotic pressure is that of the wall, so the net "
@@ -221,12 +232,12 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "too high, and by an amount that grows with the flux itself.",
     formula: String.raw`\frac{c_m - c_P}{c_b - c_P} = \exp\!\left(\frac{J_v}{k}\right), \qquad \Gamma = \frac{c_m - c_b}{c_b}`,
     where: [
-      { sym: "c_b", means: "Concentration of the retained component in the bulk of the feed channel.", unit: "kmol/m³" },
+      { sym: "c_b", means: "Concentration of the retained component in the bulk of the feed channel, in kmol/m³ as the engine prints it.", unit: "kmol/m3" },
       { sym: "k", means: "Mass-transfer coefficient of the feed channel.", unit: "m/s" },
-      { sym: "\\Gamma", means: "Polarisation index: the relative excess of the wall concentration.", unit: "dimensionless" },
+      { sym: "\\Gamma", means: "Polarisation index: the relative excess of the wall concentration.", unit: "-" },
       { sym: "\\pi", means: "Osmotic pressure of the solution.", unit: "Pa" },
-      { sym: "\\nu", means: "Number of ions per formula unit; 2 for NaCl.", unit: "dimensionless" },
-      { sym: "c", means: "Molar concentration of the solute.", unit: "kmol/m³" },
+      { sym: "\\nu", means: "Number of ions per formula unit; 2 for NaCl.", unit: "-" },
+      { sym: "c", means: "Molar concentration of the solute, in kmol/m³ as the engine prints it.", unit: "kmol/m3" },
       { sym: "R_\\mathrm{g}", means: "Universal gas constant, 8.314 J/(mol K).", unit: "J/(mol K)" },
       { sym: "T", means: "Absolute temperature.", unit: "K" },
     ],
@@ -287,7 +298,7 @@ export const SEPARATION_LIMITS: readonly { id: string; title: string; body: stri
     id: "osmotic-model",
     title: "Osmotic pressure by the van 't Hoff relation",
     body: "The page computes the osmotic pressure as \\(\\nu c R T\\), which is the engine's default model and "
-      + "sets the osmotic coefficient to one.  Concentrated brines depart from it; the engine offers a "
+      + "sets the {@osmotic-coefficient|osmotic coefficient} to one.  Concentrated brines depart from it; the engine offers a "
       + "{@pitzer-equations|Pitzer} model for them, declared by the case.  The flux of the example reproduces the "
       + "membrane record's permeability within one per cent on the van 't Hoff pressure, a "
       + "check of the model on this one case and not a proof of it at other concentrations.",

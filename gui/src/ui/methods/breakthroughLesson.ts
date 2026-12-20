@@ -45,7 +45,7 @@ export const BREAKTHROUGH_OPENING = "A fixed-bed adsorber is a column packed wit
   + "to the outlet, so the unit has no steady state and the quantity it is designed on is a "
   + "time.  The breakthrough curve is the solute concentration at the outlet as a fraction of "
   + "that of the feed, \\(c_\\mathrm{out}/c_\\mathrm{in}\\), against time.  A solute balance over "
-  + "the bed gives the stoichiometric time \\(t_\\mathrm{st} = (L/u)(\\varepsilon + \\rho_b "
+  + "the bed gives the {@stoichiometric-time|stoichiometric time} \\(t_\\mathrm{st} = (L/u)(\\varepsilon + \\rho_b "
   + "q^*/c_\\mathrm{in})\\), at which a front of zero width would leave a bed of length \\(L\\) "
   + "fed at the superficial velocity \\(u\\).  The finite rate of uptake and axial dispersion "
   + "spread the front into a mass-transfer zone, so the outlet reaches its permitted limit "
@@ -90,9 +90,9 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
         + "concentration; the ordinate of the breakthrough curve" },
       { sym: "t", means: "time since the feed was admitted to the bed", unit: "s" },
       { sym: "c_\\mathrm{out}", means: "concentration of the solute in the gas leaving the "
-        + "bed", unit: "mol/m³" },
+        + "bed", unit: "mol/m3" },
       { sym: "c_\\mathrm{in}", means: "concentration of the solute in the feed",
-        unit: "mol/m³" },
+        unit: "mol/m3" },
       { sym: "t_b", means: "the breakthrough time, here at the 0.05 level", unit: "s" },
       { sym: "t_{50}", means: "the time at which the outlet reaches half the feed "
         + "concentration", unit: "s" },
@@ -108,11 +108,11 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "accumulation on the solid carries the bulk density \\(\\rho_b\\), kilograms of "
       + "adsorbent per cubic metre of bed; the particle density \\(\\rho_p = "
       + "\\rho_b/(1-\\varepsilon)\\) is derived and printed, and is not an input.  The uptake "
-      + "follows a linear driving force (LDF) in the loading of the solid: one declared "
-      + "coefficient \\(k_i\\) stands for the film, macropore and micropore resistances "
+      + "follows a linear {@driving-force|driving force} (LDF) in the loading of the solid: one declared "
+      + "coefficient \\(k_{\\mathrm{LDF},i}\\) stands for the film, macropore and micropore resistances "
       + "together, and the driving force is the difference between the loading \\(q^*_i\\) in "
       + "equilibrium with the gas at that position and the loading \\(q_i\\) there.  At the "
-      + "inlet the total flux of each component is imposed as \\(u\\,c_{\\mathrm{in},i}\\) "
+      + "inlet the total {@flux|flux} of each component is imposed as \\(u\\,c_{\\mathrm{in},i}\\) "
       + "(the Danckwerts condition); at the outlet the concentration gradient is zero.  The "
       + "equations are discretised by conservative finite volumes on a uniform mesh whose "
       + "number of cells the case declares, with a second-order van Leer-limited convection "
@@ -122,11 +122,11 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
     formula: String.raw`\begin{aligned}
 \varepsilon \frac{\partial c_i}{\partial t} + \rho_b \frac{\partial q_i}{\partial t}
  &= -\frac{\partial (u\, c_i)}{\partial z} + D_\mathrm{ax} \frac{\partial^2 c_i}{\partial z^2}\\[4pt]
-\frac{\partial q_i}{\partial t} &= k_i \left( q^*_i - q_i \right)\\[4pt]
+\frac{\partial q_i}{\partial t} &= k_{\mathrm{LDF},i} \left( q^*_i - q_i \right)\\[4pt]
 \mathrm{Pe} &= \frac{u L}{D_\mathrm{ax}}
 \end{aligned}`,
     where: [
-      { sym: "c_i", means: "concentration of component i in the gas", unit: "mol/m³" },
+      { sym: "c_i", means: "concentration of component i in the gas", unit: "mol/m3" },
       { sym: "q_i", means: "loading of component i on the solid, per mass of adsorbent",
         unit: "mol/kg" },
       { sym: "q^*_i", means: "loading in equilibrium with the gas at the same position, "
@@ -134,13 +134,13 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       { sym: "\\varepsilon", means: "void fraction of the bed: the fraction of its volume "
         + "between the particles" },
       { sym: "\\rho_b", means: "bulk density of the packing: mass of adsorbent per volume "
-        + "of bed, voids included", unit: "kg/m³" },
+        + "of bed, voids included", unit: "kg/m3" },
       { sym: "u", means: "superficial velocity: volumetric flow divided by the empty "
         + "cross-section", unit: "m/s" },
       { sym: "z", means: "distance along the bed from the inlet", unit: "m" },
       { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the bed basis "
-        + "(per unit of total cross-section)", unit: "m²/s" },
-      { sym: "k_i", means: "linear-driving-force coefficient of component i, on the solid "
+        + "(per unit of total cross-section)", unit: "m2/s" },
+      { sym: "k_{\\mathrm{LDF},i}", means: "{@linear-driving-force|linear-driving-force} coefficient of component i, on the solid "
         + "loading", unit: "1/s" },
       { sym: "\\mathrm{Pe}", means: "Péclet number of the bed: convection over axial "
         + "dispersion" },
@@ -148,9 +148,9 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       { sym: "v", means: "interstitial velocity, the superficial velocity over the void "
         + "fraction", unit: "m/s" },
       { sym: "\\rho_p", means: "particle density, the bulk density over one minus the "
-        + "void fraction", unit: "kg/m³" },
+        + "void fraction", unit: "kg/m3" },
       { sym: "D_L", means: "axial dispersion coefficient on the interstitial basis, the "
-        + "bed-basis coefficient over the void fraction", unit: "m²/s" },
+        + "bed-basis coefficient over the void fraction", unit: "m2/s" },
     ],
     derivation: [
       { step: "Form of most adsorption texts, on the interstitial velocity.  Divide the "
@@ -180,21 +180,21 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       + "from the concentration by the ideal-gas law, in the pressure unit the record "
       + "declares.  The record of carbon dioxide on zeolite 13X in the chapter case declares "
       + "a saturation loading of 5 mol/kg, an affinity of 9 per bar at 298 K and a heat of "
-      + "adsorption of −45 kJ/mol.  The separation factor \\(r\\) measures the curvature of "
+      + "adsorption of −45 kJ/mol.  The {@separation-factor|separation factor} \\(r\\) measures the curvature of "
       + "the isotherm between zero and the feed: 1 for a linear isotherm, below 1 for a "
       + "favourable one, tending to 0 for an irreversible one.  It is not an engine output; "
       + "in this chapter it is the page's arithmetic on the engine's loading.  The isotherm "
       + "models registered in the engine (src/thermo/adsorbent/IsothermModel.cpp) are henry, "
       + "which is linear, and langmuir.",
     formula: String.raw`\begin{aligned}
-q^*_i &= \frac{q_\mathrm{sat,i}\, b_i(T)\, p_i}{1 + \sum_j b_j(T)\, p_j}, \qquad p_i = c_i R T\\[4pt]
+q^*_i &= \frac{q_{\mathrm{max},i}\, b_i(T)\, p_i}{1 + \sum_j b_j(T)\, p_j}, \qquad p_i = c_i R T\\[4pt]
 b(T) &= b(T_\mathrm{ref}) \exp\!\left[ -\frac{\Delta H_\mathrm{ads}}{R} \left( \frac{1}{T} - \frac{1}{T_\mathrm{ref}} \right) \right]\\[4pt]
-r &= \frac{1}{1 + b\, p_\mathrm{in}} = 1 - \frac{q^*(c_\mathrm{in})}{q_\mathrm{sat}}
+r &= \frac{1}{1 + b\, p_\mathrm{in}} = 1 - \frac{q^*(c_\mathrm{in})}{q_\mathrm{max}}
 \end{aligned}`,
     where: [
-      { sym: "q_\\mathrm{sat,i}", means: "saturation loading of component i (q_max in the "
+      { sym: "q_{\\mathrm{max},i}", means: "saturation loading of component i (q_max in the "
         + "record)", unit: "mol/kg" },
-      { sym: "q_\\mathrm{sat}", means: "the same saturation loading, written without the "
+      { sym: "q_\\mathrm{max}", means: "the same saturation loading, written without the "
         + "component index for a single adsorbate", unit: "mol/kg" },
       { sym: "b_i", means: "Langmuir affinity of component i, on the pressure basis the "
         + "record declares (`pressureBasis`; per bar for CO2 on 13X)",
@@ -205,7 +205,7 @@ r &= \frac{1}{1 + b\, p_\mathrm{in}} = 1 - \frac{q^*(c_\mathrm{in})}{q_\mathrm{s
         + "record declares", unit: "bar (declared)" },
       { sym: "b_j,\\ p_j", means: "the same two quantities for each adsorbing species" },
       { sym: "\\sum_j", means: "sum over every adsorbing species, component i included" },
-      { sym: "R", means: "gas constant", unit: "J/(mol·K)" },
+      { sym: "R", means: "gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "temperature of the bed", unit: "K" },
       { sym: "T_\\mathrm{ref}", means: "reference temperature of the record (tRef)",
         unit: "K" },
@@ -218,7 +218,7 @@ r &= \frac{1}{1 + b\, p_\mathrm{in}} = 1 - \frac{q^*(c_\mathrm{in})}{q_\mathrm{s
         unit: "bar (declared)" },
     ],
     note: "For a single adsorbate the extended form reduces to "
-      + "\\(q^* = q_\\mathrm{sat}\\, b\\, p/(1 + b\\, p)\\).  Texts often write the Langmuir "
+      + "\\(q^* = q_\\mathrm{max}\\, b\\, p/(1 + b\\, p)\\).  Texts often write the Langmuir "
       + "isotherm in concentration, with \\(b\\,R\\,T\\) as the constant; the engine keeps the "
       + "partial pressure and the unit of the record.",
   },
@@ -231,7 +231,7 @@ r &= \frac{1}{1 + b\, p_\mathrm{in}} = 1 - \frac{q^*(c_\mathrm{in})}{q_\mathrm{s
       + "on the solid.  Divided by the feed concentration this is the retention factor "
       + "\\(R_f\\) (the engine's name, and its KPI retention_factor): the number of empty-bed "
       + "volumes of feed that saturate the bed.  A front of zero width therefore travels at "
-      + "\\(u_\\mathrm{sh} = u/R_f\\) and leaves the bed at the stoichiometric time "
+      + "\\(u_\\mathrm{sh} = u/R_f\\) and leaves the bed at the {@stoichiometric-time|stoichiometric time} "
       + "\\(t_\\mathrm{st}\\).  The engine computes the three from the declared feed before "
       + "it integrates, prints them in the run header and publishes \\(t_\\mathrm{st}\\) as "
       + "the KPI t_stoichiometric.  The same balance applies to the real curve: the area "
@@ -286,7 +286,7 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f\\[4pt]
     where: [
       { sym: "u_c", means: "velocity at which a given concentration travels through the bed "
         + "under local equilibrium", unit: "m/s" },
-      { sym: "c", means: "concentration of the solute in the gas", unit: "mol/m³" },
+      { sym: "c", means: "concentration of the solute in the gas", unit: "mol/m3" },
     ],
   },
   {
@@ -297,25 +297,25 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f\\[4pt]
       + "observed in time, as the interval between breakthrough and exhaustion, here "
       + "between the 0.05 and 0.95 levels.  Multiplied by the velocity of the front the "
       + "interval is a length, which has a meaning when the zone travels without change of "
-      + "shape.  Three things set the width: the uptake rate (the coefficient \\(k\\)), "
+      + "shape.  Three things set the width: the uptake rate (the coefficient \\(k_\\mathrm{LDF}\\)), "
       + "axial dispersion (the Péclet number) and the isotherm (the separation factor).  "
       + "For a constant pattern with a linear driving force on the solid loading, a Langmuir "
       + "isotherm and no dispersion, the rate equation integrates in closed form and gives "
       + "the time between two levels \\(X_1\\) and \\(X_2\\) at a fixed position.  That "
-      + "width is inversely proportional to \\(k\\), does not depend on the bed length, and "
+      + "width is inversely proportional to \\(k_\\mathrm{LDF}\\), does not depend on the bed length, and "
       + "grows without bound as \\(r\\) tends to 1, where a constant pattern is not reached.  "
       + "The engine evaluates no closed form of the zone: its width is that of the "
       + "integrated solution, which includes axial dispersion and, on a coarse mesh, a "
       + "contribution of the convection scheme (Limits).",
     formula: String.raw`\begin{aligned}
 \Delta t_\mathrm{MTZ} &= t_e - t_b, \qquad L_\mathrm{MTZ} = u_\mathrm{sh}\, \Delta t_\mathrm{MTZ}\\[4pt]
-k\,(1-r)\,(t_2 - t_1) &= r \ln\frac{X_2}{X_1} + \ln\frac{1-X_1}{1-X_2}
+k_\mathrm{LDF}\,(1-r)\,(t_2 - t_1) &= r \ln\frac{X_2}{X_1} + \ln\frac{1-X_1}{1-X_2}
 \end{aligned}`,
     where: [
       { sym: "\\Delta t_\\mathrm{MTZ}", means: "width of the mass-transfer zone in time at "
         + "the outlet, between the 0.05 and 0.95 levels", unit: "s" },
       { sym: "L_\\mathrm{MTZ}", means: "length of the mass-transfer zone", unit: "m" },
-      { sym: "k", means: "linear-driving-force coefficient of the solute", unit: "1/s" },
+      { sym: "k_\\mathrm{LDF}", means: "linear-driving-force coefficient of the solute", unit: "1/s" },
       { sym: "q", means: "loading of the solute on the solid at the position considered",
         unit: "mol/kg" },
       { sym: "X_1,\\ X_2", means: "two levels of the breakthrough curve" },
@@ -329,9 +329,9 @@ k\,(1-r)\,(t_2 - t_1) &= r \ln\frac{X_2}{X_1} + \ln\frac{1-X_1}{1-X_2}
       { step: "Langmuir isotherm in reduced form, with the separation factor.",
         eq: String.raw`\frac{q^*(c)}{q^*(c_\mathrm{in})} = \frac{X}{r + (1-r)\,X}` },
       { step: "Linear driving force at a fixed position, with the two relations above.",
-        eq: String.raw`\frac{\mathrm{d}X}{\mathrm{d}t} = k\, \frac{(1-r)\, X\, (1-X)}{r + (1-r)\,X}` },
+        eq: String.raw`\frac{\mathrm{d}X}{\mathrm{d}t} = k_\mathrm{LDF}\, \frac{(1-r)\, X\, (1-X)}{r + (1-r)\,X}` },
       { step: "Separate the variables and integrate between the two levels; for the 0.05 "
-          + "and 0.95 levels the result is \\((1+r)\\ln 19 / [k\\,(1-r)]\\)." },
+          + "and 0.95 levels the result is \\((1+r)\\ln 19 / [k_\\mathrm{LDF}\\,(1-r)]\\)." },
     ],
   },
   {
@@ -412,10 +412,10 @@ t_u &= \int_0^{t_b} \left( 1 - X \right) \mathrm{d}t \approx t_b\\[4pt]
     formula: String.raw`c_\mathrm{tot} = \frac{P}{R\, T}, \qquad n_\mathrm{fab}(t) = \rho_b\, A\, L \left[ q_\mathrm{av}(t) - q_\mathrm{av}(0) \right]`,
     where: [
       { sym: "c_\\mathrm{tot}", means: "total concentration of the gas, constant in this "
-        + "flow model", unit: "mol/m³" },
+        + "flow model", unit: "mol/m3" },
       { sym: "n_\\mathrm{fab}", means: "carrier created by the closure up to time t, equal "
         + "to the net uptake of the solid (KPI carrier_fabricated_mol)", unit: "mol" },
-      { sym: "A", means: "cross-section of the bed", unit: "m²" },
+      { sym: "A", means: "cross-section of the bed", unit: "m2" },
       { sym: "q_\\mathrm{av}", means: "loading averaged over the bed (the trajectory column "
         + "qbar, and the KPI qbar_final at the end time)", unit: "mol/kg" },
     ],

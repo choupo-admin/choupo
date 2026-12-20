@@ -224,6 +224,10 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "The ductile-brittle transition",
+    defines: [
+      { id: "ductile-brittle-transition", name: "Ductile-brittle transition",
+        terms: ["ductile-brittle transition"] },
+    ],
     body: "A ferritic steel bar pulled at room temperature stretches, necks and tears, absorbing much energy. Below its ductile-brittle transition it fractures flat, "
       + "like glass, with little energy absorbed. In BCC iron the stress needed to make atoms slip rises steeply as the temperature falls, while the stress "
       + "needed to cleave the crystal hardly changes; below the transition the steel cleaves before it yields. An FCC metal (austenitic stainless steel, "
@@ -236,6 +240,10 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
   {
     n: 11,
     title: "Creep and the homologous temperature",
+    defines: [
+      { id: "creep", name: "Creep",
+        terms: ["creep"] },
+    ],
     body: "A metal under constant load at sufficient temperature extends slowly and continuously: creep. It becomes significant at roughly four tenths of the "
       + "absolute melting temperature. Above that temperature the allowable stress is set by the stress the metal survives for the design life without rupture, "
       + "not by the strength measured in a short test, and the code tables of allowable stress fall steeply with temperature for that reason. Carbon steel reaches "
@@ -251,7 +259,7 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
       { step: "The threshold T_h = 0.4 applied to iron gives the service temperature at which creep enters the design.",
         eq: String.raw`T_\mathrm{h} \approx 0.4 \;\Rightarrow\; T \approx 0.4 \times 1811\ \text{K} \approx 724\ \text{K} \approx 451\ {}^{\circ}\text{C}` },
     ],
-    note: "Four tenths is a rule of thumb that locates the range; the temperature at which creep governs a given steel is read from the code's allowable-stress "
+    note: "Four tenths is a {@design-heuristic|rule of thumb} that locates the range; the temperature at which creep governs a given steel is read from the code's allowable-stress "
       + "tables (ASME Section II Part D). The same rule puts the onset for aluminium near 0.4 x 933 = 373 K.",
   },
   {
@@ -281,6 +289,10 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
   {
     n: 13,
     title: "Sensitisation, the L grades and loss of passivity",
+    defines: [
+      { id: "sensitisation", name: "Sensitisation",
+        terms: ["sensitisation", "sensitised"] },
+    ],
     body: "Austenitic stainless steel has its own welding hazard. Held between roughly 450 and 850 degrees C, a range the HAZ of every weld crosses, the carbon of 304 "
       + "combines with chromium as carbides along the grain boundaries. The metal beside each boundary retains too little chromium to remain passive and, in an "
       + "acid, corrodes along the boundaries while the grains survive: sensitisation, or weld decay. Two remedies act by composition: the L grades (304L, UNS "
@@ -294,6 +306,10 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
   {
     n: 14,
     title: "Shell wall and corrosion allowance",
+    defines: [
+      { id: "corrosion-allowance", name: "Corrosion allowance",
+        terms: ["corrosion allowance", "corrosion allowances"] },
+    ],
     body: "Where a metal corrodes evenly, the design pays for the loss in advance. A corrosion rate in millimetres per year, from coupon tests in the process "
       + "fluid, plant experience or the published corrosion surveys (Fontana; the AMPP data), times the design life is the corrosion allowance, added to the "
       + "thickness the pressure requires. That thickness follows from one force balance, the form in the inside diameter of the cylindrical-shell rule of ASME "

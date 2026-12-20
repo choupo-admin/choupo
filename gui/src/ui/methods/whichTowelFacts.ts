@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   whichTowelFacts -- what the chapter "Equilibrium moisture content" (tool id
-  `which-towel-dries-first`, Drying family; handbook form, C535) reads from its
+  `equilibrium-moisture`, Drying family; handbook form, C535) reads from its
   two engine runs and from the bundled case, as pure functions so a test holds
   them without a browser.
 
@@ -25,10 +25,11 @@
   X_eq from X (the free moisture) and divides R_c by the declared k_Y.  It
   says which of those it did.
 
-  THE WITNESS IS AN INTERIM.  The case dryer04_two_rooms (two trays in two
-  rooms, one run) is requested from the laptop; until it exists the page runs
+  THE LIVE TRAYS RUN THE dryer01 WITNESS.  The page runs
   `batch/drying/dryer01_sucrose_tray` twice, with the humidity ratio of the
-  gas moved, and says so in its last section.
+  gas moved, and says so in its last section.  Example 2 (two rooms at one
+  target) is NOT live: it reads the RECORDED run of the case
+  dryer04_two_rooms (twoRoomsDecisionRecorded.json, whichTowelDecision.ts).
 \*---------------------------------------------------------------------------*/
 
 import type { DictOverride } from "../../case/methodRun.js";

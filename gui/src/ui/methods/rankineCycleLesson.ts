@@ -61,8 +61,8 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       + "outlet, 2 at the pump outlet, 3 at the turbine inlet and 4 at the turbine outlet.  The generator "
       + "is named here and not computed: the engine has a unit for it (an efficiency on the shaft work), "
       + "and the case of this chapter stops at the shaft.",
-    note: "The loop is closed, so nothing feeds it: the flow that circulates is fixed by the starting "
-      + "value of the condensate stream and by nothing else.  The page therefore shows the engine's powers "
+    note: "The loop is closed, so nothing feeds it: the flow that circulates is fixed by the {@initial-estimate|starting "
+      + "value} of the condensate stream and by nothing else.  The page therefore shows the engine's powers "
       + "in kW and, beside them, the same quantities per kg of steam; every kW scales with the circulating "
       + "flow and every kJ/kg does not.",
   },
@@ -75,7 +75,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       + "The boiler exchanges heat and no work.  The turbine and the pump exchange work and no heat: both "
       + "are adiabatic by the model.  The condenser exchanges heat and no work, and its heat is negative "
       + "because it leaves.  The table sums the four terms of each device from the engine's own rows; the "
-      + "last column is the residual, and it is zero to the digits the engine prints.",
+      + "last column is the {@residual|residual}, and it is zero to the digits the engine prints.",
     formula: String.raw`\dot Q + \dot W + \dot m\,h_\mathrm{in} - \dot m\,h_\mathrm{out} = 0`,
     where: [
       { sym: "\\dot Q", means: "Heat flow into the device (zero for the turbine and the pump).", unit: "kW" },
@@ -105,7 +105,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       { sym: "\\dot Q_\\mathrm{c}", means: "Heat in the condenser (negative: rejected).", unit: "kW" },
       { sym: "\\dot W_\\mathrm{t}", means: "Shaft power of the turbine (negative: delivered).", unit: "kW" },
       { sym: "\\dot W_\\mathrm{p}", means: "Shaft power of the pump (positive: absorbed).", unit: "kW" },
-      { sym: "\\eta_\\mathrm{th}", means: "Thermal efficiency of the cycle.", unit: "–" },
+      { sym: "\\eta_\\mathrm{th}", means: "Thermal efficiency of the cycle.", unit: "-" },
     ],
     note: "One definition serves the opening paragraph, the bar of the figure and the comparison of the next "
       + "section: the thermal efficiency is computed once by the page and quoted wherever it appears.",
@@ -114,8 +114,8 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Why heat must be rejected",
     body: "The first law allows the whole of the heat to become work.  The second law does not.  The working "
-      + "fluid returns to state 1 after each turn, so in {@steady-state|steady state} the entropy it receives with the heat "
-      + "and the entropy generated inside the devices must all leave, and the only exit is the heat at the "
+      + "fluid returns to state 1 after each turn, so in {@steady-state|steady state} the {@entropy|entropy} it receives with the heat "
+      + "and the {@entropy-generation|entropy generated} inside the devices must all leave, and the only exit is the heat at the "
       + "cold end.  The engine's ledger prices each duty at a temperature of the unit's own streams, the "
       + "hottest for a heat received and the coldest for a heat rejected: the boiler heat at the steam "
       + "temperature and the condenser heat at the condensate temperature.  With no generation and the "
@@ -133,7 +133,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       { sym: "T_\\mathrm{b}", means: "Temperature at which the ledger prices the boiler heat.", unit: "K" },
       { sym: "T_\\mathrm{c}", means: "Temperature at which the ledger prices the condenser heat.", unit: "K" },
       { sym: "\\dot S_\\mathrm{gen}", means: "Entropy generated in all the devices of the cycle.", unit: "kW/K" },
-      { sym: "\\eta_\\mathrm{C}", means: "Carnot efficiency of the two temperatures.", unit: "–" },
+      { sym: "\\eta_\\mathrm{C}", means: "Carnot efficiency of the two temperatures.", unit: "-" },
       { sym: "T_\\mathrm{h}", means: "Temperature of the hot end, where the heat is received.", unit: "K" },
       { sym: "T_\\mathrm{m}", means: "Mean temperature of heat addition in the boiler.", unit: "K" },
       { sym: "\\dot S_3", means: "Entropy flow of the steam leaving the boiler (state 3).", unit: "kW/K" },
@@ -171,7 +171,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       + "Turbine engineers work on this diagram for that reason.",
     formula: String.raw`\eta_\mathrm{s} = \frac{h_3 - h_4}{h_3 - h_{4\mathrm{s}}}`,
     where: [
-      { sym: "\\eta_\\mathrm{s}", means: "Isentropic efficiency of the turbine, a declared input of the case.", unit: "–" },
+      { sym: "\\eta_\\mathrm{s}", means: "Isentropic efficiency of the turbine, a declared input of the case.", unit: "-" },
       { sym: "h_3", means: "Specific enthalpy at the turbine inlet.", unit: "kJ/kg" },
       { sym: "h_4", means: "Specific enthalpy of the real exhaust.", unit: "kJ/kg" },
       { sym: "h_{4\\mathrm{s}}", means: "Specific enthalpy of the isentropic exhaust at the same pressure, state 4s.", unit: "kJ/kg" },
@@ -216,7 +216,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
     body: "The cycle does not care where the heat comes from: the boiler is a duty, and what changes with the source is the "
       + "steam it can make.  A boiler fired with fossil fuel or biomass is the base case.  A field of mirrors heats a "
       + "transfer fluid that raises steam of conditions close to the base case, and the plant stops with the sun.  A "
-      + "pressurised-water reactor makes saturated steam at a moderate pressure and cannot superheat it, so the expansion "
+      + "pressurised-water reactor makes steam at a moderate pressure, most designs delivering it saturated (a few, with once-through generators, slightly superheated), so the expansion "
       + "ends very wet, and real turbines separate the liquid and reheat the steam between sections.  A geothermal well "
       + "gives saturated steam at a low pressure, with the same wet exhaust and a low efficiency.  A low-temperature "
       + "source of heat is the field of the organic Rankine cycle, whose working fluid is not water but one whose "

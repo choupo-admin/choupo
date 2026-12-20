@@ -165,7 +165,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "feed, and it is the equilibrium only of a feed for which both lever-rule fractions lie "
       + "between 0 and 1.  The engine's own source states the numerical consequence "
       + "(IsothermalFlash.cpp): an iteration on these equations can converge to the trivial pair "
-      + "with zero residual, a saddle of the Gibbs energy, so its liquid-liquid flash locates the "
+      + "with zero {@residual|residual}, a saddle of the Gibbs energy, so its liquid-liquid flash locates the "
       + "pair by minimising the Gibbs energy and uses the equal-activity equations only to refine "
       + "it.  In the figure of this section each activity is plotted against composition: inside the "
       + "gap the curves are not monotonic, so one activity level is met at three compositions.",
@@ -250,7 +250,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "At fixed \\(y\\) the modified distance is lowest at \\(S = \\exp[-\\mathrm{tm}(y)]\\), where "
       + "it equals \\(1 - \\exp[-\\mathrm{tm}(y)]\\); it therefore has the stationary compositions and "
       + "the sign of \\(\\mathrm{tm}\\), and at a stationary point it equals \\(1 - S\\).  The "
-      + "iteration is the successive substitution \\(Y_i \\leftarrow \\exp[h_i - \\ln\\gamma_i(y)]\\), "
+      + "iteration is the {@fixed-point-iteration|successive substitution} \\(Y_i \\leftarrow \\exp[h_i - \\ln\\gamma_i(y)]\\), "
       + "at most 100 passes, stopped when \\(\\sum_i|\\Delta Y_i| < 10^{-6}\\).  It is started from "
       + "each nearly pure component (mole fraction 0.99) and from the feed displaced by 0.05 in mole "
       + "fraction; a caller may add starts.  Three points differ from the textbook procedure, which "
@@ -294,7 +294,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "that is not negative proves nothing about the compositions the starts did not reach.  The "
       + "props operation stabilityCertificate asks the other question: whether "
       + "\\(\\mathrm{tm}(y) \\ge -\\ln(1+\\varepsilon)\\) at every composition \\(y\\) of the simplex, "
-      + "with \\(\\varepsilon\\) a tolerance the case declares (the default is \\(10^{-4}\\)).  The "
+      + "with \\(\\varepsilon\\) a {@convergence-criterion|tolerance} the case declares (the default is \\(10^{-4}\\)).  The "
       + "simplex of \\((y_1, \\dots, y_{n-1})\\) is covered by boxes.  On each box, cut by the "
       + "simplex, interval arithmetic gives a lower bound of \\(\\mathrm{tm}\\): the larger of the "
       + "natural interval extension of its expression and the mean-value form about the centre of "
@@ -352,7 +352,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "is computed.  (2) For an unstable or marginal feed the test has already found a trial "
       + "composition \\(y\\) at which the tangent-plane distance is negative: the incipient "
       + "liquid, the composition the second phase starts from.  From that phase and the feed the "
-      + "engine computes a phase fraction by Rachford-Rice, improves the two compositions by "
+      + "engine computes a phase fraction by {@rachford-rice-equation|Rachford-Rice}, improves the two compositions by "
       + "successive substitution of the distribution ratios, and finishes with Newton's method on "
       + "the equal-activity equations.  The start is far from the feed, so the iteration does not "
       + "fall into the trivial pair \\(x' = x'' = z\\), which also satisfies the equations.  "
@@ -360,9 +360,9 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "back, and says so in a NOTE line, to minimising the Gibbs energy of two liquids directly, "
       + "per mole of feed and over \\(RT\\), over one phase fraction and the composition of one "
       + "liquid, by the Nelder-Mead simplex method from several starts (at most 400 iterations "
-      + "each, tolerances \\(10^{-5}\\) on the variables and \\(10^{-7}\\) on \\(G/RT\\), every "
+      + "each, tolerances \\(10^{-5}\\) on the variables and \\(10^{-7}\\) on \\(g_\\mathrm{mix}/RT\\), every "
       + "variable held between \\(10^{-4}\\) and \\(1 - 10^{-4}\\)); a simplex method compares "
-      + "values of \\(G\\) and solves no equation, so the trivial pair does not attract it either.  "
+      + "values of \\(g_\\mathrm{mix}\\) and solves no equation, so the trivial pair does not attract it either.  "
       + "The same minimisation is the whole route when the case declares "
       + "model gibbsMinimisation;.  (4) The pair is verified before it is published: the largest difference of "
       + "\\(\\ln a_i\\) between the two liquids is at most \\(10^{-6}\\), and each liquid passes the "
@@ -371,12 +371,12 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "on which the minimiser finds no state below the feed, the engine continues from the trial "
       + "phase of the stability test, and failing that also reports no convergence: an unstable "
       + "feed is never published as one liquid.",
-    formula: String.raw`\frac{G}{RT} = \beta'\,g(x') + \beta''\,g(x'') \qquad z = \beta' x' + \beta'' x''`,
+    formula: String.raw`\frac{g_\mathrm{mix}}{RT} = \beta'\,g(x') + \beta''\,g(x'') \qquad z = \beta' x' + \beta'' x''`,
     where: [
-      { sym: "G", means: "The Gibbs energy of mixing of the two liquids together, per mole of feed; "
-        + "the engine's log prints G/RT for the feed as one liquid and for the pair found.", unit: "J/mol" },
+      { sym: "g_\\mathrm{mix}", means: "The molar Gibbs energy of mixing of the two liquids together, per mole of feed; "
+        + "the engine's log prints G/RT (this over RT) for the feed as one liquid and for the pair found.", unit: "J/mol" },
     ],
-    note: "For the binary of this chapter the minimum of G/RT over the pairs is the value of the "
+    note: "For the binary of this chapter the minimum of g_mix/RT over the pairs is the value of the "
       + "common tangent at the feed, and its difference from g(z) is the fall of the second section.",
   },
 ];
@@ -393,7 +393,7 @@ export const PHASES_LIMITS: readonly { id: string; title: string; body: string }
     id: "local-split",
     title: "Stationary pairs above the lowest Gibbs energy",
     body: "A general mixture can satisfy equal activities with the trivial pair, with a pair that is "
-      + "only a local minimum of G, and with the equilibrium pair.  This binary's curve has one "
+      + "only a {@local-optimum|local minimum} of G, and with the equilibrium pair.  This binary's curve has one "
       + "concave stretch, so the figures show the trivial pair and the equilibrium pair only.  A "
       + "local minimum needs three components or a second concave stretch.",
   },
@@ -431,7 +431,7 @@ export const PHASES_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "certificate-model",
     title: "What a certificate proves",
-    body: "A verdict of the certificate holds for the activity model and the pair parameters as "
+    body: "A verdict of the certificate holds for the activity model and the {@pair-parameter|pair parameters} as "
       + "stored, at the declared temperature, and under the stated assumption on the exponential "
       + "and logarithm of the C library.  It is no statement about the real mixture, about the "
       + "engine's double-precision evaluation of the activity coefficients inside a flash, or about "

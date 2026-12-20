@@ -240,7 +240,7 @@ function CrossSection({ run, x, paint, tRange }: {
         fill={TEXT}>η = {fmt(d?.eta, 5)}</text>
       <text x={cx} y={STRIP_Y + 199} textAnchor="middle" fontSize={9.5}
         fill={INK}>
-        closed form {fmt(d?.etaClosed, 5)} · c(centre)/c_s = {fmt(d?.cCentre, 4)}
+        closed form {fmt(d?.etaClosed, 5)} · C(centre)/C_s = {fmt(d?.cCentre, 4)}
       </text>
     </g>
   );
@@ -252,7 +252,7 @@ function CrossSection({ run, x, paint, tRange }: {
  *
  *  It took no `paint` prop at all: switching the discs to temperature
  *  repainted them with `temperatureColor` while this went on drawing the
- *  concentration ramp and writing "fill = c/c_s".  A key that names the wrong
+ *  concentration ramp and writing "fill = C/C_s".  A key that names the wrong
  *  quantity is worse than no key -- the reader has no way to see it is wrong,
  *  and every colour they read is mis-attributed.  */
 function RampLegend({ y, paint, tRange }: {
@@ -278,7 +278,7 @@ function RampLegend({ y, paint, tRange }: {
         {hot ? tRange!.hi.toFixed(1) : "1"}
       </text>
       <text x={x0 + w + (hot ? 46 : 22)} y={y + 8} fontSize={9.5} fill={INK}>
-        {hot ? "fill = T [K], as published" : "fill = c/c_s, as published"}
+        {hot ? "fill = T [K], as published" : "fill = C/C_s, as published"}
       </text>
     </g>
   );
@@ -339,7 +339,7 @@ function ProfileChart({ runs }: { runs: readonly Run[] }): JSX.Element {
       </text>
       <text x={14} y={(PLOT_T + PLOT_B) / 2} fontSize={11} fill={INK}
         transform={`rotate(-90 14 ${(PLOT_T + PLOT_B) / 2})`}
-        textAnchor="middle">c / c_s</text>
+        textAnchor="middle">C / C_s</text>
 
       {runs.map((r) => {
         if (!r.field || !r.field.ok) return null;
@@ -710,7 +710,7 @@ export function ThielePelletTool(): JSX.Element {
             onChange={(v) => setPaint(v === "temperature"
               ? "temperature" : "concentration")}
             data={[
-              { label: "c / c_s", value: "concentration" },
+              { label: "C / C_s", value: "concentration" },
               { label: "temperature", value: "temperature" },
             ]} />
         </KnobField>
@@ -794,7 +794,7 @@ export function ThielePelletTool(): JSX.Element {
             + "a cylinder and a sphere painted from the engine's own "
             + (paint === "temperature"
               ? "temperature field in kelvin, "
-              : "c/c_s concentration field, ")
+              : "C/C_s concentration field, ")
             + "each with its Thiele modulus and effectiveness factor, "
             + "over a chart of the concentration field against the "
             + "normalised coordinate with the closed form drawn on top "
@@ -1047,7 +1047,7 @@ export function ThielePelletTool(): JSX.Element {
         </Text>
       )}
       <Text size="sm">
-        β is the same for the three shapes, since it is formed from D_eff, c_s, k_eff and T_s alone, and the
+        β is the same for the three shapes, since it is formed from D_eff, C_s, k_eff and T_s alone, and the
         centre is hotter by the excursion β T_s (1 − u(0)); the shapes differ through u(0).
       </Text>
     </Example>

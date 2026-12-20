@@ -87,16 +87,16 @@ S_1 &= 1, \qquad S_N = \sum_{j=1}^{N-1} S_j\,S_{N-j}\\[6pt]
 S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
 \end{aligned}`,
     where: [
-      { sym: "N", means: "Number of products, ordered by volatility.", unit: "dimensionless" },
+      { sym: "N", means: "Number of products, ordered by volatility.", unit: "-" },
       { sym: "S_N", means: "Number of sequences of N - 1 simple columns that make the N "
-          + "products by sharp splits.", unit: "dimensionless" },
-      { sym: "j", means: "Number of products above the first column's cut.", unit: "dimensionless" },
+          + "products by sharp splits.", unit: "-" },
+      { sym: "j", means: "Number of products above the first column's cut.", unit: "-" },
       { sym: "S_1", means: "The count for one product, which takes no column: one.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "S_j", means: "Number of sequences for the j products above the first cut.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "S_{N-j}", means: "Number of sequences for the N - j products below the first cut.",
-        unit: "dimensionless" },
+        unit: "-" },
     ],
     note: "The page evaluates the recursion and lists the sequences it generates; the closed "
       + "form is held equal to the recursion by the page's test.",
@@ -108,7 +108,7 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
       + "or corrosive component first, so that the rest of the train is built of ordinary "
       + "materials. Remove the most plentiful component first (largest flow first), so "
       + "that later columns carry less. Make the difficult separation last, the one whose "
-      + "{@relative-volatility|relative volatility} is nearest to one or whose product purity is highest, so that "
+      + "{@relative-volatility|relative volatility} is nearest to one or whose product {@purity|purity} is highest, so that "
       + "its many stages and its high reflux act on the smallest flow. Favour splits that "
       + "divide the feed into two nearly equimolar parts, so that neither section of the "
       + "column is oversized for its traffic. With nothing else to choose between them, "
@@ -120,14 +120,14 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
       + "and a reference, with no engine number: the tree holds no study of alternative "
       + "sequences, and the two plants of this chapter were not chosen from one.",
     note: "The Design Guide's section on the sequencing of multicomponent splits lists the "
-      + "same heuristics with their sources; the reference list below gives the textbook "
+      + "same {@design-heuristic|heuristics} with their sources; the reference list below gives the textbook "
       + "behind them.",
   },
   {
     n: 3,
     title: "Vapour load and reboiler duty",
     body: "The textbook measure of a sequence is the vapour its columns must generate. In a "
-      + "column with constant molar overflow and a total condenser the vapour that leaves "
+      + "column with constant molar overflow and a {@total-condenser|total condenser} the vapour that leaves "
       + "the top stage is V = (R + 1) D, and its least value is fixed by the minimum "
       + "reflux, which Underwood's equations give for constant relative volatilities. The "
       + "sequences are compared by the sum of V_min over their columns: the vapour sets "
@@ -146,7 +146,10 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
       + "different mixtures or carry a large sensible load: the reboiler of an "
       + "extractive column also heats the circulating solvent to the base temperature, "
       + "and the base of a recovery column boils the solvent itself. The example prints "
-      + "both measures for the extractive plant, with the duty per unit of top vapour.",
+      + "both measures for the extractive plant, with the duty per unit of top vapour. "
+      + "Both recorded plants run the full MESH model, so the example's reboiler duty and "
+      + "the reboiler's own envelope are one number: the check that the stage energy "
+      + "balances of the run close.",
     formula: String.raw`\begin{aligned}
 V &= (R + 1)\,D, \qquad V_\mathrm{min} = (R_\mathrm{min} + 1)\,D\\[6pt]
 Q_\mathrm{reb} &= \Delta H - Q_\mathrm{cond}, \qquad
@@ -156,11 +159,11 @@ Q_\mathrm{reb} &= \Delta H - Q_\mathrm{cond}, \qquad
       { sym: "V", means: "Vapour leaving the top stage of a column with a total condenser, "
           + "under constant molar overflow.", unit: "kmol/h" },
       { sym: "R", means: "Reflux ratio, liquid returned to the top divided by distillate.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "D", means: "Distillate rate.", unit: "kmol/h" },
       { sym: "V_\\mathrm{min}", means: "The same vapour at the minimum reflux.", unit: "kmol/h" },
       { sym: "R_\\mathrm{min}", means: "Minimum reflux ratio (Underwood, constant relative "
-          + "volatilities).", unit: "dimensionless" },
+          + "volatilities).", unit: "-" },
       { sym: "Q_\\mathrm{reb}", means: "Reboiler duty as the engine publishes it: the "
           + "column's overall first law.", unit: "kW" },
       { sym: "Q_\\mathrm{cond}", means: "Condenser duty, negative when heat is removed.",
@@ -168,7 +171,7 @@ Q_\mathrm{reb} &= \Delta H - Q_\mathrm{cond}, \qquad
       { sym: "\\Delta H", means: "Enthalpy flow of the column's products (distillate, "
           + "bottoms, side draws) minus that of its feeds.", unit: "kW" },
       { sym: "F", means: "Molar flow of a product or feed stream.", unit: "kmol/h" },
-      { sym: "h", means: "Molar enthalpy of that stream at its own state.", unit: "kJ/kmol" },
+      { sym: "h", means: "Molar enthalpy of that stream at its own state.", unit: "J/mol" },
     ],
     note: "The engine publishes a duty per column and the page adds them; the sum over a "
       + "sequence is the page's arithmetic.",
@@ -217,11 +220,11 @@ D_\mathrm{HP} &= B_\mathrm{HP}\,\frac{x_\mathrm{B} - x_\mathrm{LP}}{x_\mathrm{LP
       { sym: "B_\\mathrm{HP}", means: "Bottoms rate of the high-pressure column (the acetone "
           + "product).", unit: "kmol/h" },
       { sym: "x_\\mathrm{B}", means: "Mole fraction of acetone in the high-pressure bottoms.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_\\mathrm{LP}", means: "Mole fraction of acetone in the low-pressure column's "
-          + "distillate, the high-pressure column's feed.", unit: "dimensionless" },
+          + "distillate, the high-pressure column's feed.", unit: "-" },
       { sym: "x_\\mathrm{HP}", means: "Mole fraction of acetone in the high-pressure column's "
-          + "distillate, the recycle.", unit: "dimensionless" },
+          + "distillate, the recycle.", unit: "-" },
     ],
     note: "When the two distillate rates sum to the fresh feed plus the make-up the first "
       + "line gives S+ = S for every S. The second line is the acetone balance of the "
@@ -292,45 +295,45 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
   \left(\frac{x_{B,\mathrm{LK}}}{x_{D,\mathrm{HK}}}\right)^{2}\frac{B}{D}\right]^{0.206}
 \end{aligned}`,
     where: [
-      { sym: "N_\\mathrm{min}", means: "Minimum number of equilibrium stages, at total reflux "
-          + "(Fenske).", unit: "dimensionless" },
+      { sym: "N_\\mathrm{min}", means: "Minimum number of {@equilibrium-stage|equilibrium stages}, at total reflux "
+          + "(Fenske).", unit: "-" },
       { sym: "r_\\mathrm{LK}", means: "Declared fraction of the feed's light key recovered in "
-          + "the distillate.", unit: "dimensionless" },
+          + "the distillate.", unit: "-" },
       { sym: "r_\\mathrm{HK}", means: "Declared fraction of the feed's heavy key recovered in "
-          + "the distillate.", unit: "dimensionless" },
+          + "the distillate.", unit: "-" },
       { sym: "\\alpha_i", means: "Relative volatility of component i to the heavy key, K_i "
-          + "over K_HK at the feed's bubble point.", unit: "dimensionless" },
+          + "over K_HK at the feed's bubble point.", unit: "-" },
       { sym: "\\alpha_\\mathrm{LK}", means: "Relative volatility of the light key to the heavy "
-          + "key at the same state.", unit: "dimensionless" },
-      { sym: "z_i", means: "Mole fraction of component i in the feed.", unit: "dimensionless" },
+          + "key at the same state.", unit: "-" },
+      { sym: "z_i", means: "Mole fraction of component i in the feed.", unit: "-" },
       { sym: "\\theta", means: "Underwood's root, between one and the light key's "
-          + "volatility.", unit: "dimensionless" },
+          + "volatility.", unit: "-" },
       { sym: "q", means: "Liquid fraction of the feed, one minus its vapour fraction.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "R_\\mathrm{min}", means: "Minimum reflux ratio; published as zero when the sum "
-          + "gives a negative value.", unit: "dimensionless" },
+          + "gives a negative value.", unit: "-" },
       { sym: "x_{D,i}", means: "Mole fraction of component i in the distillate, from Fenske's "
-          + "distribution of the components.", unit: "dimensionless" },
+          + "distribution of the components.", unit: "-" },
       { sym: "R", means: "Reflux ratio of the column, liquid returned to the top divided by "
-          + "distillate drawn off.", unit: "dimensionless" },
+          + "distillate drawn off.", unit: "-" },
       { sym: "f", means: "The multiple of the minimum reflux the design chooses "
-          + "(refluxFactor in the case).", unit: "dimensionless" },
-      { sym: "X", means: "Gilliland's abscissa.", unit: "dimensionless" },
+          + "(refluxFactor in the case).", unit: "-" },
+      { sym: "X", means: "Gilliland's abscissa.", unit: "-" },
       { sym: "Y", means: "Gilliland's ordinate, (N - N_min)/(N + 1), in Molokanov's closed "
-          + "form.", unit: "dimensionless" },
-      { sym: "N", means: "Number of equilibrium stages at the reflux R.", unit: "dimensionless" },
+          + "form.", unit: "-" },
+      { sym: "N", means: "Number of equilibrium stages at the reflux R.", unit: "-" },
       { sym: "N_\\mathrm{R}", means: "Stages above the feed (rectifying section).",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "N_\\mathrm{S}", means: "Stages below the feed (stripping section); the engine "
-          + "publishes the feed stage N - N_S, counted from the top.", unit: "dimensionless" },
+          + "publishes the feed stage N - N_S, counted from the top.", unit: "-" },
       { sym: "z_\\mathrm{HK}", means: "Mole fraction of the heavy key in the feed.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "z_\\mathrm{LK}", means: "Mole fraction of the light key in the feed.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_{B,\\mathrm{LK}}", means: "Mole fraction of the light key in the bottoms.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_{D,\\mathrm{HK}}", means: "Mole fraction of the heavy key in the distillate.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "B", means: "Bottoms rate.", unit: "kmol/h" },
       { sym: "D", means: "Distillate rate.", unit: "kmol/h" },
     ],
@@ -415,11 +418,11 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
       + "the seed; it proves nothing about the seed as a design, and the extractive "
       + "plant shows it: the solvent flow comes out where it went in. The other way to "
       + "choose the stage counts, the feed stages, the reflux ratios and the recycle "
-      + "together is an optimiser, and the literature poses this as a mixed-integer "
-      + "nonlinear programme in which the number of trays and the feed tray are binary "
+      + "together is an optimiser, and the literature poses this as a {@mixed-integer-program|mixed-integer nonlinear programme} "
+      + "in which the number of trays and the feed tray are binary "
       + "variables (the references below, cited by title: none of them was read for "
-      + "this page). Choupo's optimiser searches a continuous variable, and an integer "
-      + "variable such as a stage count is enumerated, one run per value, or handled "
+      + "this page). Choupo's optimiser searches a continuous variable, and an {@integer-variable|integer variable} "
+      + "such as a stage count is enumerated, one run per value, or handled "
       + "natively by its mesh-adaptive method (OptimizationDriver.cpp, the integer "
       + "branch).",
     note: "The chapter sweeps one variable at a time; an optimisation over all of them at "
@@ -432,17 +435,26 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
       + "test the procedure of the preceding sections. The extractive plant's stage "
       + "counts and reflux ratios were scaled from a textbook example of another system, "
       + "its solvent ratio swept for purity (not for cost), and its feed stages declared "
-      + "without a sweep. Applying the procedure to its recovery column (a reflux from "
-      + "the shortcut's minimum, the feed stage by sweep) cuts that column's reboiler "
-      + "duty with the plant's product purity unchanged to the precision of the table, "
-      + "and the same table shows what a wrong feed stage costs the whole plant. The "
+      + "without a sweep. The procedure's design for its recovery column is a reflux at a "
+      + "low multiple of the shortcut's minimum, with the feed stage found by sweep, and "
+      + "the rigorous plant is its judge. At the procedure's own point the run stops "
+      + "without converging and is listed with the engine's message. Every converged "
+      + "neighbour at that reflux (the feed a few stages up or down, a shorter column, a "
+      + "slightly lower reflux) cuts the recovery reboiler and leaves water in the glycol "
+      + "that returns, and the extractive column pays for that water in product purity. "
+      + "A reflux between the shortcut's and the shipped one keeps part of the saving "
+      + "with the recycle nearly as dry as shipped. The shortcut sizes one column to its "
+      + "own key recoveries; a recycle carries whatever that column lets through to the "
+      + "column that depends on it, so the shortcut's design is a starting point and the "
+      + "rigorous run of the whole plant decides. The "
       + "pressure-swing pair is a published design that is already the product of an "
       + "optimisation, and the procedure leaves it as it is; the pressure row shows how "
       + "its duties move with the one variable the design left at a round value. The "
       + "example sets the shipped design against the changed one, row by row, with the "
       + "measured consequence.",
-    note: "The changed design is better than the shipped one on the column it touched; "
-      + "with one variable moved at a time and no annual cost it is short of an optimum.",
+    note: "The row at the intermediate reflux betters the shipped design on the column it "
+      + "touched; with one variable moved at a time and no annual cost it is short of an "
+      + "optimum.",
   },
 ];
 
@@ -469,8 +481,8 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
     id: "not-an-optimum",
     title: "One variable at a time.",
     body: "The page moves one variable and holds the others, and it carries no annual "
-      + "cost. A design chosen by the procedure beats the shipped one on the column it "
-      + "touched, and it is not the cheapest plant.",
+      + "cost. The changed designs that converge trade reboiler duty against product "
+      + "purity, and the cheapest plant is outside what these rows decide.",
   },
   {
     id: "thermo-quality",
@@ -482,14 +494,14 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
       + "not their third figure; each case's README says the same.",
   },
   {
-    id: "cmo-duty",
-    title: "Constant molar overflow in the extractive plant's record.",
-    body: "The extractive plant's runs were recorded with the simultaneous model at "
-      + "constant molar overflow: a duty is the column's overall first law, the stage "
-      + "traffic is the assumed one, and the reboiler's own envelope printed beside the "
-      + "duty differs from it. The shipped case has since been moved to the full MESH "
-      + "model, on which the two agree; its header gives the duties of that model. The "
-      + "pressure-swing pair's record is the full MESH model.",
+    id: "solver-model",
+    title: "Solver model of the two records.",
+    body: "Both plants' runs were recorded with the full MESH model, which solves the "
+      + "stage energy balances with the material balances and the equilibrium: a "
+      + "reboiler duty is the column's overall first law, and the reboiler's own "
+      + "envelope on the stage traffic, printed beside it, equals it. An earlier record "
+      + "of the extractive plant was made at constant molar overflow; every number of "
+      + "that plant on this page is of the full MESH record.",
   },
   {
     id: "sequencing-not-computed",
@@ -520,8 +532,10 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
     title: "Swept points without convergence.",
     body: "A point whose recycle or column did not converge is recorded as failed with "
       + "the engine's message and listed under its sweep; it is absent from the curves. "
-      + "A failed point is a limit of the engine's robustness on that change, not a "
-      + "statement about the plant.",
+      + "A failed point is a limit of the engine's robustness on that change, from the "
+      + "case's own starting profile, and it leaves open whether a steady state exists "
+      + "there: the recovery column's point at the shortcut's reflux is one of them, "
+      + "with converged runs on both sides of its feed stage.",
   },
 ];
 
@@ -599,7 +613,9 @@ export const COLUMN_NETWORK_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "The shortcut freezes one relative volatility; where a split is easy and the "
-      + "volatility is large it is a sound first design, and at an azeotrope the volatility "
+      + "volatility is large it is a sound starting point, which the rigorous run of the "
+      + "whole plant then judges (in the recorded plant a reflux near the shortcut's "
+      + "minimum leaves water in the recycled glycol); at an azeotrope the volatility "
       + "falls to one and the rigorous curve replaces it.",
   },
   {

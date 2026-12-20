@@ -49,9 +49,16 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Direct substitution and the loop gain",
+    defines: [
+      { id: "loop-gain", name: "Loop gain of a recycle",
+        terms: ["loop gain of a recycle", "loop gain"],
+        not: ["valve gain and loop gain", "the loop gain can be multiplied", "contribution to the loop gain",
+          "give the loop gain", "proportionally higher loop gain", "the loop gain may grow",
+          "the loop gain should not vary", "a loop gain K Kp", "other loop gains", "closed-loop gain", "open-loop gain"] },
+    ],
     body: "A recycle has no first unit, so a sequential simulator cuts one stream (the tear), assigns a "
       + "guess x, solves the units once in order and obtains the stream G(x) that returns to the cut.  "
-      + "The converged state x* satisfies x* = G(x*).  Direct substitution takes G(x) as the next guess.  "
+      + "The converged state x* satisfies x* = G(x*).  {@fixed-point-iteration|Direct substitution} takes G(x) as the next guess.  "
       + "Close to x*, G is replaced by its tangent, G(x* + u) = x* + a u, where the slope a = G'(x*) is "
       + "the loop gain; the error u = x - x* is then multiplied by a at every pass.  The iteration "
       + "converges if and only if |a| < 1.  A positive gain approaches x* from one side, a negative gain "
@@ -196,12 +203,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Newton's method and the line search",
-    defines: [
-      { id: "newton-method", name: "Newton's method",
-        terms: ["Newton's method", "Newton method", "Newton-Raphson", "Newton iteration", "Newton step"],
-        not: ["Gauss-Newton", "quasi-Newton"] },
-    ],
-    body: "Newton's method uses the whole slope of the residual r(x) = G(x) - x, which is a - 1 on the "
+    body: "{@newton-method|Newton's method} uses the whole slope of the {@residual|residual} r(x) = G(x) - x, which is a - 1 on the "
       + "linear loop, and lands on x* in one pass for any a other than 1.  On a nonlinear residual the "
       + "slope is a local model and the full step can overshoot.  A fixed factor would shorten every "
       + "step, including those that need no shortening; the line search tries the full step and shortens "
@@ -236,7 +238,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "appear in the steady incompressible example of the OpenFOAM user guide, section 4.6.6.  A "
       + "sequential-modular tear loop is the same kind of problem, which is why the engine offers "
       + "`recycleRelaxation` on the tear.  A unit's own equations are solved coupled by Newton with a line "
-      + "search in the main (a few units use another solver, such as Rachford-Rice or the Wang-Henke "
+      + "search in the main (a few units use another solver, such as {@rachford-rice-equation|Rachford-Rice} or the Wang-Henke "
       + "column), so a fixed factor on them would only lengthen the iteration.",
     note: "The three rungs of the tear loop: a factor set by the case (relaxation), a factor estimated "
       + "per variable (Wegstein), the whole slope with a line search (Newton).",
@@ -246,7 +248,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
     title: "Inexact inner solves",
     body: "Where one solve sits inside another, the inner solve needs the precision the outer iteration "
       + "can use at that point.  Early in the outer iteration the guess is far from its answer, so full "
-      + "inner precision is work the next outer step discards.  The remedy ties the inner tolerance to "
+      + "inner precision is work the next outer step discards.  The remedy ties the inner {@convergence-criterion|tolerance} to "
       + "the outer residual and solves to full tolerance only on the last pass.  In Newton's method this "
       + "is the inexact-Newton idea: each linear system is solved until its residual is a fraction eta, "
       + "the forcing term, of the outer residual (Dembo, Eisenstat and Steihaug 1982; Eisenstat and "

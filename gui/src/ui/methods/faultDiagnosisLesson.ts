@@ -94,31 +94,31 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Controller sensing its own effect",
-    body: "The unit switched on above 55 % relative humidity and off below 50 %. The band is narrow and the sensor sat in the unit's own warm air. Warm air holds more water at saturation, so the same vapour reads as a lower percentage: a running unit lowers its own reading by about the width of the band. The controller then regulates its own heating more than the moisture of the room. In the figure the self-heating is a control: with none the unit switches a few times an hour, with a kelvin or two it switches many times. The band of an on/off controller is wide compared with the error its sensor can make by sensing the controller's own effect.",
+    body: "The unit switched on above 55 % relative humidity and off below 50 %. The band is narrow and the sensor sat in the unit's own warm air. The saturation pressure of water rises with temperature, so the same vapour reads as a lower percentage: a running unit lowers its own reading by about the width of the band. The controller then regulates its own heating more than the moisture of the room. In the figure the self-heating is a control: with none the unit switches a few times an hour, with a kelvin or two it switches many times. The band of an on/off controller must be wide compared with the error its sensor can make by sensing the controller's own effect.",
     formula: String.raw`\Delta\varphi \approx \varphi\left(1 - \frac{p_{\mathrm{sat}}(T)}{p_{\mathrm{sat}}(T+\Delta T)}\right)`,
     where: [
       { sym: "\\Delta\\varphi", means: "how much lower the sensor reads than the room, in points of relative humidity" },
       { sym: "\\varphi", means: "the room's relative humidity, as a fraction" },
-      { sym: "p_{\\mathrm{sat}}", means: "{@saturation|saturation pressure} of water at the given temperature, from the Wagner equation of the Choupo water record", unit: "Pa" },
+      { sym: "p_{\\mathrm{sat}}", means: "{@saturation|saturation pressure} of water at the given temperature, read from the engine's recorded saturation line (steam tables)", unit: "Pa" },
       { sym: "T", means: "the room's temperature", unit: "C" },
       { sym: "\\Delta T", means: "how much the unit warms the air at its sensor", unit: "K" },
     ],
   },
   {
     n: 4,
-    title: "Comparison on a common basis: absolute humidity",
+    title: "Comparison on a common basis: humidity ratio and absolute humidity",
     body: "Relative humidity is a ratio against a saturation value that rises with temperature, so two correct sensors in two places at different temperatures can differ by tens of points. Each reading converts to the mass of water per volume of air, the absolute humidity, and the conversions are compared. (The mass of water is conserved when a parcel of air is heated at constant pressure, but the mass per volume is not: the volume grows and the density of the vapour falls by the ratio of the absolute temperatures. Heating from 18.4 to 22.3 C explains about 0.14 of the 0.43 g/m3 difference; a comparison of the mixing ratio, kg of water per kg of dry air, or of both densities reduced to one state, removes it.) In the history, one sensor read 18.4 C and 68 %, another 22.3 C and 52 %: sixteen points apart, yet within half a gram per cubic metre of each other, which is compatible with the same air (about 0.14 of that difference is the heating itself; the rest needs the sensors' uncertainties, the pressure and a check that both see the same air). The unit's own sensor, compared on this basis with an independent one, read about 15 points high. A second sensor of the same quantity, compared on a common basis, is the cheapest fault detector.",
-    formula: String.raw`\rho_{\mathrm{v}} = \frac{\varphi\,p_{\mathrm{sat}}(T)}{R_{\mathrm{v}}\,(T + 273.15)}`,
+    formula: String.raw`\rho_{\mathrm{v}} = \frac{\varphi\,p_{\mathrm{sat}}(T)}{R_s\,(T + 273.15)}`,
     where: [
       { sym: "\\rho_{\\mathrm{v}}", means: "absolute humidity: mass of water vapour per volume of air (the figure prints it in g/m3)", unit: "kg/m3" },
-      { sym: "R_{\\mathrm{v}}", means: "specific gas constant of water vapour: the gas constant over the molar mass of water", unit: "J/(kg K)" },
+      { sym: "R_s", means: "specific gas constant of water vapour: the gas constant R over the molar mass of water", unit: "J/(kg K)" },
     ],
     note: "The chapter's arithmetic gives 10.70 and 10.27 g/m3 for the two sensors; the history rounded them to about 10.7 and 10.2.",
   },
   {
     n: 5,
     title: "Principles of diagnosis",
-    body: "Four rules of practice follow from the case history. First, the observation chosen is the one on which the hypotheses differ: the length of a stop and the response to a change of load. Second, a quantity that does not move with the state of the measurement (the mass of water per mass of dry air, a balance) is compared in preference to one that depends on it (a relative humidity that moves with temperature). Third, two independent measurements of the same quantity, reduced to a common basis, cannot both be right if they disagree: redundancy exposes a biased sensor. Fourth, a controller whose measured quantity is dominated by its own effect regulates itself and not the process. The following sections treat these rules as methods: limits, residuals, redundancy, reconciliation, time signatures and control charts. Exercises with a hidden fault close the chapter.",
+    body: "Four rules of practice follow from the case history. First, the observation chosen is the one on which the hypotheses differ: the length of a stop and the response to a change of load. Second, a quantity that does not move with the state of the measurement (the mass of water per mass of dry air, a balance) is compared in preference to one that depends on it (a relative humidity that moves with temperature). Third, two independent measurements of the same quantity, reduced to a common basis, cannot both be right if they disagree: redundancy exposes a biased sensor. Fourth, a controller whose measured quantity is dominated by its own effect regulates itself and not the process. The following sections treat these rules as methods: limits, {@residual|residuals}, redundancy, reconciliation, time signatures and control charts. Exercises with a hidden fault close the chapter.",
   },
   {
     n: 6,
@@ -143,11 +143,11 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "Heat exchanger: fouling and thermometer shift",
     body: "The overall conductance UA of an exchanger is estimated from the measured temperatures and flows. Fouling builds up slowly and its rate falls as the deposit grows: the estimated UA drifts. A thermometer that shifts does so at one moment: the estimated UA steps. A further check separates the two: the heat lost by the hot side equals the heat gained by the cold side. With fouling both duties still agree and only UA falls; with a shifted thermometer the two duties disagree from the day of the shift. The figure draws the estimated UA and the difference of the duties for either fault or none.",
-    formula: String.raw`UA = \frac{Q}{\Delta T_{\mathrm{lm}}}, \qquad \Delta T_{\mathrm{lm}} = \frac{\Delta T_1 - \Delta T_2}{\ln\left(\Delta T_1 / \Delta T_2\right)}`,
+    formula: String.raw`UA = \frac{\dot Q}{\Delta T_{\mathrm{lm}}}, \qquad \Delta T_{\mathrm{lm}} = \frac{\Delta T_1 - \Delta T_2}{\ln\left(\Delta T_1 / \Delta T_2\right)}`,
     where: [
       { sym: "U", means: "{@overall-heat-transfer-coefficient|overall heat-transfer coefficient}", unit: "kW/(m2 K)" },
       { sym: "A", means: "heat-transfer area (U times A is the conductance that the figure calls UA)", unit: "m2" },
-      { sym: "Q", means: "heat duty, taken here from the cold stream", unit: "kW" },
+      { sym: "\\dot Q", means: "heat duty, taken here from the cold stream", unit: "kW" },
       { sym: "\\Delta T_{\\mathrm{lm}}", means: "{@log-mean-difference|log-mean temperature difference} of a counter-current exchanger", unit: "K" },
       { sym: "\\Delta T_1 \\,/\\, \\Delta T_2", means: "the temperature differences between the streams at the two ends of the exchanger", unit: "K" },
     ],
@@ -290,7 +290,7 @@ export const FAULT_DIAGNOSIS_QUIZ: readonly QuizQuestion[] = [
     feedback: "A residual accuses the set of quantities in the balance, not one of "
       + "them. A third, independent piece of information (a pump curve, another meter) "
       + "is needed to choose. A flat level does not exclude a leak: with an inflow of 10, a "
-      + "measured outflow of 9 and a leak of 1 kg/s the accumulation is 10 - 9 - 1 = 0 and both meters are right.",
+      + "measured outflow of 9 and a leak of 1 m3/h the accumulation is 10 - 9 - 1 = 0 and both meters are right.",
     steps: [7, 10],
   },
   {
@@ -363,7 +363,7 @@ export const FAULT_DIAGNOSIS_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "identifiability",
-    title: "Identifiability",
+    title: "What the residuals of a plant can tell apart",
     body: "A balance accuses the quantities in it; a one-balance reconciliation chooses "
       + "none of its meters; two sensors leave open which of them is wrong. Naming the "
       + "fault requires one more independent piece of information, and some faults are "

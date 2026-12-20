@@ -45,7 +45,7 @@ import {
   type BjerrumPoint,
 } from "../src/ui/methods/BjerrumTool.js";
 import {
-  apparentPK, baseRatio, closure, crossing, daviesGamma, fractions, logGammaRatioAt, nearestRatio,
+  apparentPK, baseRatio, BJERRUM_DAVIES, BJERRUM_DAVIES_RECORDER, closure, crossing, fractions, logGammaRatioAt, nearestRatio,
   pkSpread, readBeakers, titrantOf,
 } from "../src/ui/methods/bjerrumBench.js";
 import {
@@ -281,13 +281,26 @@ describe("the arithmetic of the chapter, against the case's own golden", () => {
     expect(baseRatio("base_1p0", 0)).toBeNull();
   });
 
-  it("evaluates Davies' relation as the lesson states it (Example 7)", () => {
-    //  recomputed here from the stated relation with A = 0.51, I = 0.5
-    const f = Math.sqrt(0.5) / (1 + Math.sqrt(0.5)) - 0.3 * 0.5;
-    expect(daviesGamma(1, 0.5)).toBeCloseTo(10 ** (-0.51 * f), 12);
-    expect(daviesGamma(2, 0.5)).toBeCloseTo(10 ** (-4 * 0.51 * f), 12);
-    expect(daviesGamma(2, 0.5)).toBeCloseTo(daviesGamma(1, 0.5) ** 4, 12);
-    expect(daviesGamma(0, 0.5)).toBe(1);
+  it("Example 7 reads the engine's recorded rows, and they obey Davies' relation as the lesson states it", () => {
+    //  C633 criterion 6 (A7, D3): the page typed the law with A = 0.51; the rows are the engine's now.  The law is
+    //  evaluated HERE, in the test, to hold the lesson's sentence to the rows: the engine's A at the case's temperature
+    //  rounds to the 0.51 the lesson states, and a divalent ion's coefficient is the fourth power of a univalent's.
+    expect(BJERRUM_DAVIES.rows.length).toBe(4);
+    for (const r of BJERRUM_DAVIES.rows) {
+      const f = Math.sqrt(r.I) / (1 + Math.sqrt(r.I)) - 0.3 * r.I;
+      const A = -Math.log10(r.gamma_z1) / f;
+      expect(A.toFixed(2)).toBe("0.51");
+      expect(r.gamma_z2 / r.gamma_z1 ** 4).toBeCloseTo(1, 5);
+      expect(r.I).toBeLessThanOrEqual(r.Cl_molkg * 1.001);
+      expect(r.I).toBeGreaterThan(0.9 * r.Cl_molkg);
+    }
+    const dict = readFileSync(new URL("../../tutorials/props/electrolyte/bjerrum01_carbonate_pH/system/propsDict", import.meta.url), "utf-8");
+    expect(dict).toMatch(new RegExp(`^\\s*T\\s+${BJERRUM_DAVIES.T_K}\\s+K;`, "m"));
+    const bench = readFileSync(new URL("../src/ui/methods/bjerrumBench.ts", import.meta.url), "utf-8");
+    const tool = readFileSync(new URL("../src/ui/methods/BjerrumTool.tsx", import.meta.url), "utf-8");
+    expect(bench).not.toContain("export function daviesGamma");
+    expect(tool).toContain("BJERRUM_DAVIES.rows.map(");
+    expect(readFileSync(new URL(`../../${BJERRUM_DAVIES_RECORDER}`, import.meta.url), "utf-8")).toContain("bjerrum01_carbonate_pH");
   });
 });
 

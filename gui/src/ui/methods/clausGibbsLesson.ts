@@ -84,8 +84,8 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     body: "At fixed temperature and pressure a closed system is at equilibrium when its {@gibbs-energy|Gibbs energy} is a "
       + "minimum over the compositions that conserve every element.  The elements are declared in the case "
       + "(C, H, N, O and S, in that order) and each candidate species carries its atoms per molecule in an "
-      + "atom matrix \\(A\\); the feed fixes the element totals \\(b_j\\).  No reaction, stoichiometric "
-      + "coefficient or conversion appears.  The gas is ideal in this case ({@fugacity|fugacity} coefficients equal to 1), "
+      + "atom matrix \\(A\\); the feed fixes the element totals \\(b_j\\).  No reaction, {@stoichiometric-coefficient|stoichiometric "
+      + "coefficient} or conversion appears.  The gas is ideal in this case ({@fugacity|fugacity} coefficients equal to 1), "
       + "so the {@chemical-potential|chemical potential} of species \\(i\\) is its standard-state Gibbs energy at \\(T\\) plus "
       + "\\(RT\\ln(y_iP/P^\\circ)\\) with \\(P^\\circ = 10^5\\) Pa.  The engine (GibbsReactor.cpp, "
       + "GibbsMethod.cpp) takes \\(\\ln(P/P^\\circ)\\) with the standard pressure of 1 bar, not the pressure "
@@ -96,7 +96,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "only phase.",
     formula: String.raw`\min_{n}\; G = \sum_i n_i\,\mu_i \quad \text{subject to} \quad \sum_i A_{ji}\,n_i = b_j,\; n_i \ge 0 \qquad \mu_i = g^{\circ}_i(T) + RT\ln\frac{y_i\,P}{P^{\circ}}`,
     where: [
-      { sym: "G", means: "Gibbs energy of the gas mixture", unit: "J" },
+      { sym: "G", means: "Gibbs energy of the gas mixture: the sum of the amounts times their {@partial-molar-property|partial molar} Gibbs energies", unit: "J" },
       { sym: "n_i", means: "amount of species i at equilibrium (the unknowns)", unit: "mol" },
       { sym: "\\mu_i", means: "chemical potential of species i", unit: "J/mol" },
       { sym: "A_{ji}", means: "atoms of element j in one molecule of species i" },
@@ -119,7 +119,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "where \\(M\\) is the number of elements.  Substitution into the \\(M\\) element balances and into "
       + "\\(\\sum_i n_i = n_t\\) leaves \\(M + 1\\) equations.  The engine (GibbsMethod.cpp) solves them by a "
       + "{@newton-method|Newton iteration} with a {@finite-difference-jacobian|finite-difference} {@jacobian|Jacobian}, seeded by a least-squares fit of the potentials "
-      + "to the feed composition, with a residual tolerance of \\(10^{-8}\\) of the feed's moles; the "
+      + "to the feed composition, with a {@residual|residual} {@convergence-criterion|tolerance} of \\(10^{-8}\\) of the feed's moles; the "
       + "exponent of every amount is limited to \\(\\pm 50\\) inside the residual so that a trial point "
       + "cannot overflow.  The reactor publishes \\(\\lambda_j = \\pi_j RT\\) among its "
       + "results, in J/mol.  At the solution every species present satisfies "
@@ -145,7 +145,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     title: "Standard-state Gibbs energy of a species",
     body: "The minimisation rests on one function per species, \\(g^\\circ_i(T)\\).  The engine "
       + "(Component.cpp, g_pure_ig) evaluates it from the component's own record as \\(h_i - T s_i\\), with "
-      + "the enthalpy of formation at 298.15 K and the absolute entropy at 298.15 K from the record's "
+      + "the enthalpy of formation at 298.15 K and the absolute {@entropy|entropy} at 298.15 K from the record's "
       + "standardThermochemistry block, both integrated to \\(T\\) with the record's ideal-gas heat capacity.  "
       + "A species enters the minimisation only when its record carries such a block; the engine stops on a species without one and names it.  The heat "
       + "capacity of a record is a polynomial or a NASA nine-coefficient law, each with a declared validity "
@@ -167,13 +167,13 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "h_i", means: "molar enthalpy of species i as an ideal gas at T, elements datum", unit: "J/mol" },
       { sym: "s_i", means: "molar entropy of species i as an ideal gas at T and 1 bar", unit: "J/(mol K)" },
-      { sym: "h^{f}_i", means: "enthalpy of formation of species i at 298.15 K", unit: "J/mol" },
-      { sym: "s^{0}_i", means: "absolute entropy of species i at 298.15 K and 1 bar", unit: "J/(mol K)" },
+      { sym: "h^{f}_i", means: "molar enthalpy of formation of species i at 298.15 K", unit: "J/mol" },
+      { sym: "s^{0}_i", means: "molar absolute entropy of species i at 298.15 K and 1 bar", unit: "J/(mol K)" },
       { sym: "c_{p,i}", means: "ideal-gas molar heat capacity of species i", unit: "J/(mol K)" },
       { sym: "\\theta", means: "integration variable, temperature", unit: "K" },
-      { sym: "g^{\\circ}_8", means: "standard-state Gibbs energy of S8", unit: "J/mol" },
-      { sym: "g^{\\circ}_2", means: "standard-state Gibbs energy of S2", unit: "J/mol" },
-      { sym: "\\Delta g^{\\circ}", means: "standard Gibbs energy change of 4 S2 giving S8", unit: "J/mol" },
+      { sym: "g^{\\circ}_8", means: "molar standard-state Gibbs energy of S8", unit: "J/mol" },
+      { sym: "g^{\\circ}_2", means: "molar standard-state Gibbs energy of S2", unit: "J/mol" },
+      { sym: "\\Delta g^{\\circ}", means: "molar standard Gibbs energy change of 4 S2 giving S8", unit: "J/mol" },
       { sym: "y_8", means: "mole fraction of S8 in the gas", unit: "mol/mol" },
       { sym: "y_2", means: "mole fraction of S2 in the gas", unit: "mol/mol" },
     ],
@@ -183,7 +183,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     title: "Adiabatic furnace temperature",
     body: "The furnace is adiabatic and its temperature is not specified.  The outlet is the equilibrium "
       + "composition at the unknown \\(T\\), and \\(T\\) is the value at which the enthalpy flow of the outlet "
-      + "equals that of the feed plus the heat added \\(Q\\), which is zero here.  The engine "
+      + "equals that of the feed plus the heat added \\(\\dot Q\\), which is zero here.  The engine "
       + "(GibbsReactor.cpp) iterates on \\(T\\) with a safeguarded one-dimensional Newton method, bounded to "
       + "250 K to 5000 K with a step limited to 200 K; each trial temperature is one complete minimisation of "
       + "section 3, and a trial at which the minimisation does not converge is treated as infeasible and "
@@ -193,12 +193,12 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "flame temperature uses the same balance with the equilibrium composition replaced by an assumed "
       + "one.  With the whole of the equilibrium included, endothermic dissociation reactions such as the "
       + "cracking of hydrogen sulfide lower the temperature relative to complete combustion.",
-    formula: String.raw`f(T) = H_{\mathrm{out}}(T) - H_{\mathrm{in}} - Q = 0`,
+    formula: String.raw`f(T) = \dot H_{\mathrm{out}}(T) - \dot H_{\mathrm{in}} - \dot Q = 0`,
     where: [
       { sym: "f", means: "energy residual driven to zero by the outer iteration", unit: "W" },
-      { sym: "H_{\\mathrm{out}}", means: "enthalpy flow of the equilibrium outlet at T, elements datum", unit: "W" },
-      { sym: "H_{\\mathrm{in}}", means: "enthalpy flow of the feed, elements datum", unit: "W" },
-      { sym: "Q", means: "heat added to the reactor", unit: "W" },
+      { sym: "\\dot H_{\\mathrm{out}}", means: "enthalpy flow of the equilibrium outlet at T, elements datum", unit: "W" },
+      { sym: "\\dot H_{\\mathrm{in}}", means: "enthalpy flow of the feed, elements datum", unit: "W" },
+      { sym: "\\dot Q", means: "heat added to the reactor", unit: "W" },
     ],
   },
   {
@@ -211,7 +211,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "\\(\\mathrm{S_8}\\): both were offered and the minimum of Gibbs energy selects the proportions at "
       + "each temperature, which determines \\(x\\) of section 1.  The mean molecule size of the elemental "
       + "sulfur, \\(\\bar{x}\\), measures it.  The boiler's duty is the enthalpy change of the gas between "
-      + "the two temperatures, \\(H_{\\mathrm{out}} - H_{\\mathrm{in}}\\), negative for cooling.  The gas "
+      + "the two temperatures, \\(\\dot H_{\\mathrm{out}} - \\dot H_{\\mathrm{in}}\\), negative for cooling.  The gas "
       + "phase is the only phase of the model, so the composition is that of the vapour; the condensation "
       + "of sulfur that follows in a plant is outside it (Limits and sources).",
     formula: String.raw`\bar{x} = \frac{y_1 + 2\,y_2 + 8\,y_8}{y_1 + y_2 + y_8}`,

@@ -70,7 +70,7 @@ export const TREE_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Atom balance of a route",
-    body: "An edge is a chemical equation, balanced atom by atom. With a negative stoichiometric number for a reactant "
+    body: "An edge is a chemical equation, balanced atom by atom. With a negative {@stoichiometric-coefficient|stoichiometric number} for a reactant "
       + "and a positive one for a product, the balance states that each element is conserved over one pass of the "
       + "reaction as written. The target of a route is the substance it is built to make; every other substance on its "
       + "right-hand side is a forced co-product, derived from the equation and listed in no record. An equation "

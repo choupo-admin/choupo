@@ -576,7 +576,7 @@ export function ReactorLadderTool(): JSX.Element {
     { id: "equilibrium-reactor", title: titleOf(3), pieces: [{ kind: "step", n: 3 }, bench(example2)] },
     { id: "gibbs-reactor", title: titleOf(4), pieces: [{ kind: "step", n: 4 }, bench(example3)] },
     { id: "temperature-approach", title: titleOf(5), pieces: [{ kind: "step", n: 5 }, bench(example4)] },
-    { id: "plug-flow-reactor", title: titleOf(6), pieces: [{ kind: "step", n: 6 }, bench(example5)] },
+    { id: "plug-flow-reactor-with-a-reversible-rate-law", title: titleOf(6), pieces: [{ kind: "step", n: 6 }, bench(example5)] },
     { id: "choosing-the-model", title: titleOf(7), pieces: [{ kind: "step", n: 7 }, bench(
       <Text size="sm" data-ladder-links="">
         Related chapters:{" "}

@@ -66,7 +66,7 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Header and assembled property package",
     body: "The top of the log fixes what was run.  The banner's first line carries the version, and on "
-      + "a development build the exact commit.  The case folder follows, then one line for each "
+      + "a development build the exact commit.  The {@case-folder|case folder} follows, then one line for each "
       + "question the case's system/ answers: the binary, the description, the verbosity, and whether "
       + "an outerDict, a postDict and a solverDict were found; an absent file is reported as \"not "
       + "present (built-in defaults)\".  The property package follows as assembled, for flash01 "
@@ -86,13 +86,15 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Newton trace of a unit",
     body: "Inside a unit's block the unit reports its own solve.  The isothermal flash prints its feed, "
-      + "its {@k-value|K-values} from the vapour pressures, a phase test, and then the Rachford-Rice {@newton-method|Newton "
-      + "iteration}: on each row the vapour fraction V, the residual g(V), its slope g'(V) and the "
+      + "its {@k-value|K-values} from the vapour pressures, a phase test, and then the {@rachford-rice-equation|Rachford-Rice} {@newton-method|Newton "
+      + "iteration}: on each row the vapour fraction V, the {@residual|residual} g(V), its slope g'(V) and the "
       + "step.  The equation is derived from the {@component-balance|component balances} with K_i = y_i / x_i (Rachford "
       + "and Rice 1952; Seader, Henley and Roper, Separation Process Principles, isothermal flash "
-      + "chapter).  The residual is strictly decreasing in V, so one root lies in the interval "
-      + "between the bounds on V, and the Newton step uses the two printed numbers.  Near the root "
-      + "the error obeys e_{k+1} ≈ (g''/2g') e_k², the quadratic convergence of Newton's method "
+      + "chapter).  Between the poles of g the residual is strictly decreasing in V, so it has "
+      + "at most one root there; that root lies between 0 and 1 when \\(g(0) = \\sum z_i K_i - 1 > 0\\) and "
+      + "\\(g(1) = 1 - \\sum z_i/K_i < 0\\), that is when the feed lies between its bubble and dew points, which "
+      + "the phase test checks first.  The Newton step uses the two printed numbers.  Near the root "
+      + "the error obeys e_{k+1} ≈ (g''/2g') e_k², the {@order-of-convergence|quadratic convergence} of Newton's method "
       + "(Burden and Faires, Numerical Analysis, section on Newton's method): the residual column "
       + "falls by about the square at each row.  A residual that stalls, oscillates or grows marks "
       + "a solve in difficulty.  The unit ends with its result block, for the flash \"Flash Result\" "
@@ -133,7 +135,7 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
       + "plant and large for a trace species.  The convergence home of the engine divides the summed "
       + "absolute residual by the spread of the terms that the equations balance, plus a floor of "
       + "1e-20, and takes the verdict on the quotient.  The textbook test compares one norm of the "
-      + "residual with one tolerance; the engine's test compares the normalised residual with the "
+      + "residual with one {@convergence-criterion|tolerance}; the engine's test compares the normalised residual with the "
       + "tolerance (the absolute test) or its reduction since the start with relTol (the relative "
       + "test), whichever holds first.  When the terms carry no spread beyond the residual itself, as "
       + "in a one-equation balance, the normalisation is declared degenerate in the source and the "

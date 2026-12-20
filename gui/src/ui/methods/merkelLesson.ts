@@ -72,7 +72,7 @@ export const MERKEL_STEPS: readonly LessonStep[] = [
       + "of dry air, from a datum of dry gas and liquid water at 0 °C.  Upper curve: the saturation "
       + "curve \\(h^*(T)\\), the enthalpy of air saturated at the water temperature.  Lower line: the "
       + "{@operating-line|operating line} \\(h(T)\\), the enthalpy of the bulk air at the section of the packing where "
-      + "the water is at \\(T\\).  The shaded band between them is the driving force \\(h^* - h\\) "
+      + "the water is at \\(T\\).  The shaded band between them is the {@driving-force|driving force} \\(h^* - h\\) "
       + "whose reciprocal Merkel's integral sums over the range.  The two vertical markers are the "
       + "water outlet and the water inlet as the engine publishes them.  The dashed line at the left "
       + "is the {@wet-bulb-temperature|wet-bulb temperature} of the inlet air; the distance from it to the water-outlet "
@@ -122,7 +122,7 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
         + "component of the hot-water stream; any other component of that stream is not counted.  "
         + "(The distillation chapters use the same letter for a molar liquid flow.)", unit: "kg/s" },
       { sym: "\\mathrm{cp}_L", means: "Specific heat capacity of liquid water, evaluated once and held "
-        + "constant (the section on the operating line states where).", unit: "kJ/(kg·K)" },
+        + "constant (the section on the operating line states where).", unit: "kJ/(kg K)" },
     ],
     note: "Example 1 gives the range, the approach and the duty of the tower in the controls.",
   },
@@ -159,9 +159,9 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
         unit: "kg vapour / kg dry gas" },
       { sym: "c_\\mathrm{pc}", means: "Specific heat capacity of the dry gas (ideal gas), the "
         + "mole-fraction mean over every component of the air stream but the condensable, at the mean "
-        + "of the two inlet temperatures.", unit: "kJ/(kg·K)" },
+        + "of the two inlet temperatures.", unit: "kJ/(kg K)" },
       { sym: "c_\\mathrm{pv}", means: "Specific heat capacity of the vapour (ideal gas), at the same "
-        + "mean temperature.", unit: "kJ/(kg·K)" },
+        + "mean temperature.", unit: "kJ/(kg K)" },
       { sym: "T_\\mathrm{air,in}", means: "Dry-bulb temperature of the entering air.", unit: "K" },
       { sym: "\\lambda", means: "Latent heat of vaporisation of the condensable at the temperature "
         + "given: its {@partial-molar-property|partial molar enthalpy} in the saturated gas less the enthalpy of the pure liquid, the two "
@@ -195,7 +195,7 @@ Y_\mathrm{sat}(T) &= \frac{M_v}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
 h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
 \end{aligned}`,
     where: [
-      { sym: "h", means: "Enthalpy of humid air per unit mass of dry gas.", unit: "kJ per kg dry air" },
+      { sym: "h", means: "Specific enthalpy of humid air, per kilogram of dry air.", unit: "kJ/kg dry air" },
       { sym: "T", means: "Temperature: of the gas in the first relation, of the water where the "
         + "saturation curve is read.", unit: "K" },
       { sym: "Y", means: "Humidity ratio: mass of vapour per unit mass of dry gas.",
@@ -209,8 +209,8 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
       { sym: "P_\\mathrm{sat}", means: "Saturation pressure of the condensable at T, from the "
         + "thermodynamic package of the case.", unit: "Pa" },
       { sym: "P", means: "Total pressure: that of the hot-water stream.", unit: "Pa" },
-      { sym: "h^*", means: "Enthalpy of air saturated at the water temperature: the saturation "
-        + "curve of the diagram.", unit: "kJ per kg dry air" },
+      { sym: "h^*", means: "Specific enthalpy of air saturated at the water temperature, per kilogram of dry air: the saturation "
+        + "curve of the diagram.", unit: "kJ/kg dry air" },
     ],
     note: "The relation is the handbook's \\(h = c_s (T - T_0) + Y \\lambda_0\\) with the humid heat "
       + "\\(c_s = c_\\mathrm{pc} + Y c_\\mathrm{pv}\\).  The engine's psychrometric-chart operation "
@@ -240,9 +240,9 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
       { sym: "G", means: "Mass flow of dry gas: every component of the air stream but the "
         + "condensable.  It is the same at every section of the tower.", unit: "kg/s dry air" },
       { sym: "K", means: "{@overall-mass-transfer-coefficient|Overall mass-transfer coefficient} on the enthalpy driving force.  It never "
-        + "appears alone in the engine.", unit: "kg/(m²·s)" },
-      { sym: "a", means: "Interfacial area per unit volume of packing.", unit: "m²/m³" },
-      { sym: "V", means: "Volume of packing.", unit: "m³" },
+        + "appears alone in the engine.", unit: "kg/(m2 s)" },
+      { sym: "a", means: "Interfacial area per unit volume of packing.", unit: "m2/m3" },
+      { sym: "V", means: "Volume of packing.", unit: "m3" },
     ],
     note: "At the wet-bulb temperature the driving force is small and not exactly zero.  From the "
       + "relation of the wet-bulb section and the definition of \\(h\\), "
@@ -284,8 +284,8 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
       + "attributes this to a liquid-to-gas ratio far too high).",
     formula: String.raw`h(T) = h_\mathrm{in} + \frac{L\, \mathrm{cp}_L}{G}\,(T - T_\mathrm{water,out})`,
     where: [
-      { sym: "h_\\mathrm{in}", means: "Enthalpy of the air entering the bottom of the tower, at its "
-        + "dry-bulb temperature and humidity.", unit: "kJ per kg dry air" },
+      { sym: "h_\\mathrm{in}", means: "Specific enthalpy of the air entering the bottom of the tower, per kilogram of dry air, at its "
+        + "dry-bulb temperature and humidity.", unit: "kJ/kg dry air" },
     ],
     note: "The same letters are used on other bases elsewhere: here \\(L\\) and \\(G\\) are mass "
       + "flows of water and of dry gas, and \\(L/G\\) is a mass ratio.  Example 4 reads the slope of "
@@ -320,15 +320,15 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
 \end{aligned}`,
     where: [
       { sym: "\\mathrm{Me}", means: "Merkel number: the tower characteristic, the integral of the "
-        + "reciprocal driving force over the range.", unit: "dimensionless" },
+        + "reciprocal driving force over the range.", unit: "-" },
       { sym: "T_\\mathrm{out}", means: "Lower limit of the integral: the cold-water temperature, "
         + "written T_water,out in the sections above.", unit: "K" },
       { sym: "T_\\mathrm{in}", means: "Upper limit: the hot-water temperature, T_water,in above.  Both "
         + "limits are water temperatures; the air enters only through the driving force.", unit: "K" },
       { sym: "T_i", means: "The four water temperatures of the Chebyshev rule.", unit: "K" },
       { sym: "f_i", means: "The four fractions of the range at which the rule reads the driving "
-        + "force: 0.1, 0.4, 0.6 and 0.9.", unit: "dimensionless" },
-      { sym: "i", means: "Index of the four points, 1 to 4.", unit: "dimensionless" },
+        + "force: 0.1, 0.4, 0.6 and 0.9.", unit: "-" },
+      { sym: "i", means: "Index of the four points, 1 to 4.", unit: "-" },
     ],
     note: "A packing is characterised by its supplier as a curve of \\(KaV/L\\) against \\(L/G\\), "
       + "which falls as \\(L/G\\) rises; the operating point of a tower is where that curve meets "
@@ -354,7 +354,7 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
       + "h_\\mathrm{in})\\) equals \\(L\\,\\mathrm{cp}_L\\) times the range by construction, since "
       + "the exit enthalpy is defined by the constant-\\(L\\) operating line: the agreement of the "
       + "two sides is an identity and not a check.  The balance of the four streams as published, "
-      + "the cold water at \\(L - E\\), leaves the residual of the last relation: the enthalpy the "
+      + "the cold water at \\(L - E\\), leaves the {@residual|residual} of the last relation: the enthalpy the "
       + "evaporated water would carry as liquid at the cold-water temperature.  The engine "
       + "publishes it as H_closure_gap_kW, announces it with every run, and does not correct it.",
     formula: String.raw`\begin{aligned}
@@ -365,8 +365,8 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
 \Delta H &= -E\, \mathrm{cp}_L\,(T_\mathrm{water,out} - T_0)
 \end{aligned}`,
     where: [
-      { sym: "h_\\mathrm{out}", means: "Enthalpy of the air leaving the top of the tower.",
-        unit: "kJ per kg dry air" },
+      { sym: "h_\\mathrm{out}", means: "Specific enthalpy of the air leaving the top of the tower, per kilogram of dry air.",
+        unit: "kJ/kg dry air" },
       { sym: "T_\\mathrm{air,out}", means: "Temperature of the exit air, assumed saturated.", unit: "K" },
       { sym: "Y_\\mathrm{out}", means: "Humidity ratio of the exit air.", unit: "kg vapour / kg dry gas" },
       { sym: "E", means: "Evaporation: the water transferred to the air.", unit: "kg/s" },

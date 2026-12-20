@@ -67,7 +67,7 @@ export const FUG_STEPS: readonly LessonStep[] = [
       + "to the distillate is specified; components lighter than the light key leave almost "
       + "wholly in the distillate and components heavier than the heavy key almost wholly in "
       + "the bottoms.  The engine's shortcut column takes the two keys by name and two "
-      + "recoveries, each the fraction of that key's feed that leaves in the distillate, each "
+      + "{@recovery|recoveries}, each the fraction of that key's feed that leaves in the distillate, each "
       + "strictly between 0 and 1: a sharp separation is a light-key recovery near 1 and a "
       + "heavy-key recovery near 0.  The product flows and compositions are results, the sums "
       + "of the component flows that the Fenske distribution assigns to each product.  A "
@@ -82,24 +82,24 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
 \end{aligned}`,
     where: [
       { sym: "r_\\mathrm{LK}", means: "recovery of the light key in the distillate "
-        + "(recoveryLK in the case)", unit: "dimensionless" },
+        + "(recoveryLK in the case)", unit: "-" },
       { sym: "r_\\mathrm{HK}", means: "recovery of the heavy key in the distillate "
         + "(recoveryHK in the case); the fraction lost to the bottoms is its complement",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "d_i", means: "molar flow of component i in the distillate", unit: "kmol/s" },
       { sym: "b_i", means: "molar flow of component i in the bottoms", unit: "kmol/s" },
       { sym: "d_\\mathrm{LK}", means: "molar flow of the light key in the distillate", unit: "kmol/s" },
       { sym: "d_\\mathrm{HK}", means: "molar flow of the heavy key in the distillate", unit: "kmol/s" },
       { sym: "F", means: "molar flow of the feed", unit: "kmol/s" },
       { sym: "z_i", means: "mole fraction of component i in the feed, normalised by the "
-        + "engine to a sum of 1", unit: "dimensionless" },
-      { sym: "z_\\mathrm{LK}", means: "mole fraction of the light key in the feed", unit: "dimensionless" },
-      { sym: "z_\\mathrm{HK}", means: "mole fraction of the heavy key in the feed", unit: "dimensionless" },
+        + "engine to a sum of 1", unit: "-" },
+      { sym: "z_\\mathrm{LK}", means: "mole fraction of the light key in the feed", unit: "-" },
+      { sym: "z_\\mathrm{HK}", means: "mole fraction of the heavy key in the feed", unit: "-" },
       { sym: "D", means: "molar flow of the distillate; as a subscript, the distillate", unit: "kmol/s" },
       { sym: "B", means: "molar flow of the bottoms; as a subscript, the bottoms", unit: "kmol/s" },
-      { sym: "x_{D,i}", means: "mole fraction of component i in the distillate", unit: "dimensionless" },
-      { sym: "x_{B,i}", means: "mole fraction of component i in the bottoms", unit: "dimensionless" },
-      { sym: "\\sum_i", means: "sum over every component of the case", unit: "none" },
+      { sym: "x_{D,i}", means: "mole fraction of component i in the distillate", unit: "-" },
+      { sym: "x_{B,i}", means: "mole fraction of component i in the bottoms", unit: "-" },
+      { sym: "\\sum_i", means: "sum over every component of the case", unit: "-" },
     ],
     note: "In the chapter case the heavy-key recovery is tied to the light-key recovery, "
       + "\\(r_\\mathrm{HK} = 1 - r_\\mathrm{LK}\\).  On an equimolar binary feed the tie fixes "
@@ -122,7 +122,7 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
       + "that temperature and composition, and holds the resulting \\(\\alpha_i\\) constant "
       + "in Fenske, Underwood and Kirkbride.  The run publishes \\(\\alpha_\\mathrm{LK}\\) "
       + "and the temperature at which it was evaluated.  The feed temperature the case "
-      + "declares is the initial guess of the bubble-point solution; if that solution fails "
+      + "declares is the {@initial-estimate|initial guess} of the bubble-point solution; if that solution fails "
       + "to converge the run stops with an error, and the declared temperature is never used "
       + "in its place.  A heavy key with \\(K = 0\\) and a light key with "
       + "\\(\\alpha_\\mathrm{LK} \\le 1\\) each stop the run with an error.  A distillation "
@@ -137,17 +137,17 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
 \end{aligned}`,
     where: [
       { sym: "\\alpha_i", means: "relative volatility of component i referred to the heavy key",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "K_i", means: "equilibrium ratio y_i/x_i of component i, from the case's "
-        + "thermodynamic models", unit: "dimensionless" },
+        + "thermodynamic models", unit: "-" },
       { sym: "K_\\mathrm{HK}", means: "equilibrium ratio of the heavy key at the same state",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\alpha_\\mathrm{m}", means: "mean relative volatility of the light key over the column",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\alpha_\\mathrm{top}", means: "relative volatility of the light key at the top "
-        + "(distillate) temperature", unit: "dimensionless" },
+        + "(distillate) temperature", unit: "-" },
       { sym: "\\alpha_\\mathrm{bot}", means: "relative volatility of the light key at the "
-        + "bottom (bottoms) temperature", unit: "dimensionless" },
+        + "bottom (bottoms) temperature", unit: "-" },
     ],
     note: "A constant \\(\\alpha_\\mathrm{LK}\\) stays on one side of 1 at every composition.  "
       + "At an {@azeotrope|azeotrope} the relative volatility equals 1, so an azeotropic pair of keys lies "
@@ -163,14 +163,14 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
     ],
     body: "At total reflux the operating lines coincide with the diagonal, the composition of "
       + "the vapour rising from a stage equals that of the liquid descending to it, and each "
-      + "equilibrium stage multiplies the ratio of the two key mole fractions by "
+      + "{@equilibrium-stage|equilibrium stage} multiplies the ratio of the two key mole fractions by "
       + "\\(\\alpha_\\mathrm{LK}\\).  In the Fenske equation the product of the two key ratios between distillate "
-      + "and bottoms is the separation factor \\(S\\), and the number of stages that gives it "
+      + "and bottoms is the {@separation-factor|separation factor} \\(S\\), and the number of stages that gives it "
       + "is \\(N_\\mathrm{min}\\).  The engine evaluates \\(S\\) from the two recoveries, "
       + "which is the same quantity as the mole-fraction form a handbook prints, because the "
       + "ratio of two mole fractions in one stream is the ratio of the two component flows.  "
       + "\\(N_\\mathrm{min}\\) counts every equilibrium stage between the distillate and "
-      + "bottoms compositions: with a total condenser it includes the partial reboiler.  It "
+      + "bottoms compositions: with a {@total-condenser|total condenser} it includes the partial reboiler.  It "
       + "is a lower bound on the stage count of any column for the separation, and a column "
       + "at total reflux yields no product.  The result is independent of the feed "
       + "composition and of the feed's thermal condition, except through the temperature at "
@@ -182,15 +182,15 @@ N_\mathrm{min} &= \frac{\ln S}{\ln \alpha_\mathrm{LK}}
 \end{aligned}`,
     where: [
       { sym: "S", means: "separation factor of the two keys between distillate and bottoms",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_\\mathrm{LK}", means: "mole fraction of the light key in the product named by "
-        + "the subscript outside the bracket", unit: "dimensionless" },
+        + "the subscript outside the bracket", unit: "-" },
       { sym: "x_\\mathrm{HK}", means: "mole fraction of the heavy key in the same product",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "N_\\mathrm{min}", means: "minimum number of equilibrium stages, at total reflux; "
         + "a real number", unit: "equilibrium stages" },
       { sym: "\\alpha_\\mathrm{LK}", means: "relative volatility of the light key referred to "
-        + "the heavy key, at the feed bubble point in the engine", unit: "dimensionless" },
+        + "the heavy key, at the feed bubble point in the engine", unit: "-" },
     ],
   },
   {
@@ -234,7 +234,7 @@ d_i &= F z_i\,\frac{d_i/b_i}{1 + d_i/b_i} &\qquad b_i &= F z_i - d_i
       + "\\(\\alpha_i\\) and one root between each pair of adjacent volatilities.  The engine "
       + "searches the interval between the keys only, from \\(1 + 10^{-6}\\) to "
       + "\\(\\alpha_\\mathrm{LK} - 10^{-6}\\), by bisection, up to 200 halvings, until the "
-      + "residual of the first equation is below \\(10^{-10}\\).  It takes \\(q = 1 - "
+      + "{@residual|residual} of the first equation is below \\(10^{-10}\\).  It takes \\(q = 1 - "
       + "v_\\mathrm{f}\\), with the vapour fraction of the feed resolved by a flash at the "
       + "feed's declared temperature and pressure unless the feed stream carries one; \\(q\\) "
       + "therefore lies between 0 and 1, and a {@subcooling|subcooled} feed is treated as \\(q = 1\\), a "
@@ -248,14 +248,14 @@ q &= 1 - v_\mathrm{f}
 \end{aligned}`,
     where: [
       { sym: "\\theta", means: "root of the first Underwood equation between the volatilities "
-        + "of the two keys", unit: "dimensionless" },
+        + "of the two keys", unit: "-" },
       { sym: "q", means: "liquid fraction of the feed as the engine takes it; in a handbook, "
         + "the heat to vaporise one mole of feed divided by the molar {@latent-heat|heat of vaporisation}, "
         + "which exceeds 1 for a subcooled feed and is negative for a superheated one",
-        unit: "dimensionless" },
-      { sym: "v_\\mathrm{f}", means: "molar vapour fraction of the feed", unit: "dimensionless" },
+        unit: "-" },
+      { sym: "v_\\mathrm{f}", means: "molar vapour fraction of the feed", unit: "-" },
       { sym: "R_\\mathrm{min}", means: "minimum reflux ratio, the reflux-to-distillate molar "
-        + "ratio at which the number of stages is infinite", unit: "dimensionless" },
+        + "ratio at which the number of stages is infinite", unit: "-" },
     ],
     note: "A non-key component whose volatility lies between those of the keys distributes "
       + "between the products and places a pole inside the interval searched.  The handbook "
@@ -292,11 +292,11 @@ N &= \frac{N_\mathrm{min} + Y}{1 - Y}
 \end{aligned}`,
     where: [
       { sym: "R", means: "operating reflux ratio, the molar flow of liquid returned to the "
-        + "top of the column per mole of distillate", unit: "dimensionless" },
+        + "top of the column per mole of distillate", unit: "-" },
       { sym: "X", means: "reduced reflux variable of the Gilliland correlation",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "Y", means: "reduced stage variable of the Gilliland correlation",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "N", means: "number of equilibrium stages at the operating reflux ratio, on the "
         + "same count as the minimum; a real number", unit: "equilibrium stages" },
     ],
@@ -327,9 +327,9 @@ N_\mathrm{S} &= \frac{N}{1 + N_\mathrm{R}/N_\mathrm{S}} &\qquad N_\mathrm{R} &= 
       { sym: "N_\\mathrm{S}", means: "number of stages below the feed (stripping section)",
         unit: "equilibrium stages" },
       { sym: "x_{B,\\mathrm{LK}}", means: "mole fraction of the light key in the bottoms",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_{D,\\mathrm{HK}}", means: "mole fraction of the heavy key in the distillate",
-        unit: "dimensionless" },
+        unit: "-" },
     ],
   },
   {
@@ -340,10 +340,12 @@ N_\mathrm{S} &= \frac{N}{1 + N_\mathrm{R}/N_\mathrm{S}} &\qquad N_\mathrm{R} &= 
       + "pressure, as {@saturation|saturated liquid}: a total condenser and a partial reboiler.  The "
       + "condenser duty is the heat of condensation of the overhead vapour, \\((R + 1) D\\), "
       + "at the distillate composition and bubble point; the reboiler duty is the remainder "
-      + "of the enthalpy balance over the column, with the feed at its declared state.  "
+      + "of the enthalpy balance over the column, with the feed at its declared state.  The vapour is priced at the bubble "
+      + "temperature, not at its dew temperature: the sensible heat of the overhead between the two is left out of the "
+      + "condenser and falls on the reboiler, which closes the balance; the two coincide for a pure distillate.  "
       + "Where the distillate contains a component whose critical temperature is below the "
       + "distillate's bubble point, a liquid distillate is unphysical; the engine then "
-      + "reports a partial condenser, the distillate leaving as saturated vapour at its {@dew-point|dew "
+      + "reports a {@partial-condenser|partial condenser}, the distillate leaving as saturated vapour at its {@dew-point|dew "
       + "point} and the condenser duty being that of the reflux \\(R D\\) alone, and "
       + "announces the change in the run's report.",
     formula: String.raw`\begin{aligned}
@@ -448,12 +450,12 @@ export const FUG_LIMITS: readonly { id: string; title: string; body: string }[] 
     id: "stage-count-not-a-design",
     title: "Equipment sizing",
     body: "The result is a stage count, not a design: column diameter, tray spacing, "
-      + "downcomers, flooding margin, pressure drop and capital cost are computed by a "
+      + "downcomers, flooding margin, pressure drop and {@capital-cost|capital cost} are computed by a "
       + "sizing calculation on a solved stage-by-stage column.",
   },
   {
     id: "equilibrium-stages",
-    title: "Equilibrium stages",
+    title: "Stages assumed at equilibrium",
     body: "Every stage is taken to leave its two streams at equilibrium.  The number of real "
       + "trays follows from N and a tray (Murphree) or overall efficiency, which is outside "
       + "the shortcut.",

@@ -37,7 +37,7 @@ describe("the extraction chapter: one section per quantity or method", () => {
       "Binodal curve and tie lines",
       "Plait point",
       "Single equilibrium stage",
-      "Countercurrent cascade",
+      "Cascade of extraction stages",
       "Difference point",
       "Stepping off stages (Hunter-Nash)",
       "Minimum solvent-to-feed ratio",

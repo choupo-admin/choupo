@@ -55,9 +55,9 @@ export const EM_CITATIONS: readonly { file: string; line: number; contains: stri
 
 /** The opening paragraph of the chapter: its summary. */
 export const EM_OPENING =
-  "The activity coefficient of an ion in water is below one at every "
-  + "concentration, because the Coulomb field of the ion orders its "
-  + "surroundings; the Debye-Hückel limiting law gives that effect exactly "
+  "The activity coefficient of an ion in dilute water is below one, because "
+  + "the Coulomb field of the ion orders its surroundings; at higher molality "
+  + "short-range terms raise it again, above one for several salts; the Debye-Hückel limiting law gives that effect exactly "
   + "as the solution becomes infinitely dilute, and every model for "
   + "electrolytes contains it as its first term. Davies adds a correction "
   + "that depends on the charges alone, Pitzer adds a virial expansion "
@@ -72,6 +72,10 @@ export const EM_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Debye-Hückel limiting law",
+    defines: [
+      { id: "debye-huckel-limiting-law", name: "Debye-Hückel limiting law",
+        terms: ["Debye-Hückel", "Debye-Hueckel", "Debye and Hückel"] },
+    ],
     body: "A charged ion orders the solution around it: ions of the opposite "
       + "sign gather closer, ions of the same sign are displaced. This ionic "
       + "atmosphere lowers the energy of the ion, so its activity is lower "
@@ -128,7 +132,7 @@ export const EM_STEPS: readonly LessonStep[] = [
       { sym: "T", means: "temperature, 298.15 K in this chapter", unit: "K" },
       { sym: "\\gamma_i", means: "activity coefficient of ion i on the molality scale: activity divided by molality" },
       { sym: "A_\\phi", means: "Debye-Hückel osmotic slope of water, 0.3915 (kg/mol)^1/2 at 25 °C in the engine; "
-        + "3 A_phi / ln 10 = 0.510 is the log10 slope", unit: "(kg/mol)^1/2" },
+        + "3 A_phi / ln 10 = 0.510 is the log10 slope", unit: "kg0.5/mol0.5" },
       { sym: "\\gamma_\\pm", means: "{@mean-ionic-activity-coefficient|mean ionic activity coefficient} of the salt: the quantity measured tables report" },
       { sym: "\\nu_+", means: "cations one formula unit of the salt releases (2 for Na2SO4)" },
       { sym: "\\nu_-", means: "anions one formula unit releases (2 for CaCl2)" },
@@ -165,7 +169,7 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "describes ion pairing, not the water.",
     formula: String.raw`\ln\gamma_i = -\ln(10)\,A\,z_i^2\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right), \qquad \log_{10}\gamma_\pm = -A\,\lvert z_+ z_-\rvert\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right)`,
     where: [
-      { sym: "A", means: "Davies' slope on the log10 scale, 0.51 at 25 °C in the engine, 3 A_phi / ln 10 rounded", unit: "(kg/mol)^1/2" },
+      { sym: "A", means: "Davies' slope on the log10 scale, 0.51 at 25 °C in the engine, 3 A_phi / ln 10 rounded", unit: "kg0.5/mol0.5" },
     ],
     note: "In the engine: the Davies kernel of src/thermo/electrolyte/AqueousActivity.cpp "
       + "(A = 0.51 times debyeHuckelFactor(T)), reached through the speciation solver "
@@ -200,16 +204,16 @@ export const EM_STEPS: readonly LessonStep[] = [
     ],
     where: [
       { sym: "f^\\gamma", means: "Pitzer's extended Debye-Hückel term" },
-      { sym: "b", means: "Pitzer's closest-approach constant, 1.2 for every salt", unit: "(kg/mol)^1/2" },
+      { sym: "b", means: "Pitzer's closest-approach constant, 1.2 for every salt", unit: "kg0.5/mol0.5" },
       { sym: "B^\\gamma", means: "second virial coefficient of the salt as it enters the activity coefficient", unit: "kg/mol" },
-      { sym: "C^\\gamma", means: "third virial coefficient of the salt as it enters the activity coefficient", unit: "(kg/mol)^2" },
+      { sym: "C^\\gamma", means: "third virial coefficient of the salt as it enters the activity coefficient", unit: "kg2/mol2" },
       { sym: "\\beta^{(0)}", means: "first Pitzer parameter of the salt, from its catalogue record", unit: "kg/mol" },
       { sym: "\\beta^{(1)}", means: "second Pitzer parameter of the salt, from its catalogue record", unit: "kg/mol" },
-      { sym: "C^\\phi", means: "third Pitzer parameter of the salt, from its catalogue record", unit: "(kg/mol)^2" },
+      { sym: "C^\\phi", means: "third Pitzer parameter of the salt, from its catalogue record", unit: "kg2/mol2" },
       { sym: "\\beta^{(2)}", means: "optional fourth parameter, zero unless the record carries one", unit: "kg/mol" },
       { sym: "\\alpha_1", means: "ionic-strength scale of beta(1): 2.0 for salts with a univalent ion "
-        + "(Pitzer and Mayorga 1973, p. 2301), 1.4 for 2-2 salts (Pitzer and Kim 1974, p. 5702)", unit: "(kg/mol)^1/2" },
-      { sym: "\\alpha_2", means: "ionic-strength scale of beta(2), 12.0 (Pitzer and Kim 1974, p. 5702)", unit: "(kg/mol)^1/2" },
+        + "(Pitzer and Mayorga 1973, p. 2301), 1.4 for 2-2 salts (Pitzer and Kim 1974, p. 5702)", unit: "kg0.5/mol0.5" },
+      { sym: "\\alpha_2", means: "ionic-strength scale of beta(2), 12.0 (Pitzer and Kim 1974, p. 5702)", unit: "kg0.5/mol0.5" },
       { sym: "e", means: "base of the natural logarithm" },
     ],
     note: "In the engine: lnGammaPM of src/thermo/electrolyte/PitzerSingleSalt.H, built "
@@ -247,6 +251,10 @@ export const EM_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Comparison with measured tables",
+    defines: [
+      { id: "osmotic-coefficient", name: "Osmotic coefficient",
+        terms: ["osmotic coefficient", "osmotic coefficients"] },
+    ],
     body: "The critically evaluated tables of Hamer and Wu (1972), Goldberg and "
       + "Nuttall (1978) and Goldberg (1981) give \\(\\gamma_\\pm\\) and "
       + "\\(\\phi\\) of each salt from 0.1 mol/kg. The deviation of a model is "

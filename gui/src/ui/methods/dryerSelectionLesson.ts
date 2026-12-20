@@ -151,7 +151,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Scale and mode of operation",
     body: "The throughput decides whether the dryer is filled and emptied in lots (batch) or fed "
-      + "without interruption (continuous).  Perry's rule of thumb is that batch dryers are almost invariably used below a mean "
+      + "without interruption (continuous).  Perry's {@design-heuristic|rule of thumb} is that batch dryers are almost invariably used below a mean "
       + "throughput of 50 kg/h and continuous dryers generally above 1 t/h, either being "
       + "suitable in between (p.12-36).  The other two books put the line elsewhere: Mujumdar "
       + "says a batch dryer may suit a feed rate below 100 kg/h (p.28), and van 't Land that "
@@ -220,17 +220,17 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Balances along the dryer, as the engine solves them",
-    body: "Three balances run along the length of the dryer (the driving force, the critical "
-      + "moisture X_c and the characteristic drying curve are defined in the chapter on the "
+    body: "Three balances run along the length of the dryer (the {@driving-force|driving force}, the critical "
+      + "moisture X_c and the {@characteristic-drying-curve|characteristic drying curve} are defined in the chapter on the "
       + "drying curve).  "
       + "The water balance equates the water lost by the solid "
       + "to the water gained by the gas.  In the heat balance the gas cools as it gives up the "
       + "heat of evaporation (the engine prices both streams on the package's own enthalpy "
       + "surface, so the unit's first law closes and is printed).  The rate equation gives the "
-      + "local drying flux as proportional to the distance of the local gas from saturation, "
+      + "local drying {@flux|flux} as proportional to the distance of the local gas from saturation, "
       + "the driving force, and to a function of the solid's moisture, the characteristic drying "
       + "curve.  Together they give the engine one differential equation "
-      + "for the solid's moisture (kilograms of water per kilogram of dry solid, the dry basis) "
+      + "for the solid's moisture (kilograms of water per kilogram of dry solid, the {@dry-basis|dry basis}) "
       + "along the fraction of the contact area: the gas humidity follows from the water "
       + "balance, and the saturation humidity at the surface from the local gas temperature, "
       + "which the heat balance gives, so the three balances are solved together "
@@ -353,7 +353,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "near the agitated vacuum dryer (the batchDryer is a tray in air, not a jacketed vessel under vacuum).  The spray dryer is the engine's sprayDryer unit, and its "
       + "case dries a sugar solution.  The fluidised-bed type is nearest to the engine's "
       + "solidDryer, a powder dried toward the moisture set by the hot air and its sorption "
-      + "isotherm (water activity and the isotherm are defined in the chapter on equilibrium moisture content); it has no fluidisation or bed height.  The continuous convective dryers "
+      + "isotherm (water activity and the isotherm are defined in the chapter on equilibrium {@moisture-content|moisture content}); it has no fluidisation or bed height.  The continuous convective dryers "
       + "(co-current or counter-current over a contact area, as in a rotary dryer) are "
       + "nearest to the convectiveDryer unit, which has no shell, flights or belt.  The "
       + "batch tray dryer is the engine's batchDryer, one tray of wet sucrose in declared "
@@ -378,7 +378,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "is the page's arithmetic on a cited table: it ranks the types by the energy they use, "
       + "and it is not a design.",
     formula: String.raw`\dot m_\mathrm{w} = \dot m_\mathrm{s}\,(X_0 - X_\mathrm{f}),\qquad
-\dot Q = \dot m_\mathrm{w}\,e,\qquad
+Q = \frac{\dot m_\mathrm{w}\,e}{3600},\qquad
 \eta \approx \frac{\Delta h_\mathrm{vap}}{e}`,
     where: [
       { sym: "\\dot m_\\mathrm{w}", means: "The water the dryer must evaporate.", unit: "kg/h" },
@@ -388,8 +388,10 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
         + "kilogram of dry solid.", unit: "kg/kg" },
       { sym: "X_\\mathrm{f}", means: "The moisture of the product on a dry basis, the same "
         + "units.", unit: "kg/kg" },
-      { sym: "\\dot Q", means: "The heat the dryer consumes, at the energy per kilogram of "
-        + "water of the chosen type.", unit: "kJ/h" },
+      { sym: "Q", means: "The heat duty of the dryer, at the energy per kilogram of "
+        + "water of the chosen type: kilograms per hour times kilojoules per kilogram, over the "
+        + "3600 seconds of an hour (the page's one conversion, the function dutyKW of its facts module).",
+        unit: "kW" },
       { sym: "e", means: "The typical energy consumption of the type, kilojoules per "
         + "kilogram of water evaporated (Mujumdar Table 1.4): a range, never one number.",
         unit: "kJ/kg" },

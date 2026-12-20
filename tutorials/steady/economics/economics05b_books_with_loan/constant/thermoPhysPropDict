@@ -1,0 +1,90 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- T1 + T13: ideal gamma-phi mixture WITH the full
+  transport surface the drying kinetics need.  Three components:
+      water    -- the volatile solvent (evaporates into the air)
+      air      -- the drying-air carrier gas
+      sucrose  -- the non-volatile solid (leaves as powder; never enters
+                  the vapour, so it carries no Antoine block)
+
+  Each transport property names its model in its own phase block, computed
+  from the per-component .dat data (no new data): Chung gas viscosity (mu),
+  Eucken gas k (Cp + mu), Fuller binary gas D (Sigma v).  The water-in-air
+  diffusivity (Fuller) drives the mass-transfer Sherwood number; component
+  order makes water (0) the diffusing species and air (1) the carrier.
+  sucrose stays out of the gas (y = 0) so its missing critical data are
+  never touched by the mixing rules.
+
+  interface surfaceTension { model StoredCorrelation; } supplies the atomisation
+  sigma from the property layer -- sigma(T) of the volatile solvent (water,
+  the record's own law) evaluated at the feed temperature, instead of a
+  hardcoded 0.072 N/m constant.  C730: this case used Brock-Bird, a
+  corresponding-states correlation for NON-POLAR liquids (Poling p. 12.3,
+  p. 12.8), which OVERPREDICTS strongly H-bonding water by about half
+  at 25 C; the record's own law is the right number.
+
+  C256 (2026-11-09), MEASURED: N2, O2 and Ar are priced above their critical
+  temperatures somewhere in this run (Psat continued past Tc), but no stream
+  holding a liquid carries any of them at a temperature above its own Tc and
+  no K of theirs is printed, so no printed number depends on that K.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( water air sucrose );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid
+    {
+        activityModel ideal;            // gamma = 1 identically (Raoult)
+        standardState pureLiquid;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+transport
+{
+    //  The FEED's viscosity, which the atomiser reads (DEV.md 4c C421: a liquid property is never typed in the
+    //  unit).  Swindells et al. (1958), the NBS table: 30-50 wt % sucrose, 20-35 C, `kind measured`; the feed is 40 wt % at 25 C, inside the rows.
+    liquid
+    {
+        viscosity
+        {
+            measured
+            {
+                swindellsSucroseWaterViscosity
+                {
+                    use            method;
+                    interpolation  ( logReciprocal monotoneCubic );     // T, then w[sucrose]
+                }
+            }
+        }
+    }
+
+    vapour
+    {
+        viscosity           { model Chung; }    // gas mu (drying h/k_c)
+        thermalConductivity { model Eucken; }   // gas k  (Cp + mu)
+        diffusivity         { model Fuller; }   // binary gas D (Sigma v)
+    }
+
+    interface
+    {
+        surfaceTension { model StoredCorrelation; }   // record's own law. Brock-Bird is a corresponding-states correlation for NON-POLAR liquids (Poling, 5th ed., p. 12.3; p. 12.8: not satisfactory for H-bonded liquids); on water it overpredicts by about half, so this case uses the record's own sigma(T) law (C730).
+    }
+}

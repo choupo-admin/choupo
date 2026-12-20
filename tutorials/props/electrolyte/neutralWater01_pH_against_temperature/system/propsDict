@@ -1,0 +1,40 @@
+/*---------------------------------------------------------------------------*\
+  neutralWater01_pH_against_temperature --- the pH of PURE water against temperature.
+  Pure water at 25, 100 and 250 C: the pH is SOLVED from electroneutrality
+  (H+ against OH-) with the water ionisation constant at each temperature.
+  The only master total is a trace of HCO3 (1e-12 mol/kg, a placeholder that
+  lets the speciation solver run; it moves no printed digit).  The feed
+  charge-imbalance advisory is EXPECTED: a trace anion with no cation is not
+  an analysis.  The neutral pH falls as the temperature rises: neutrality is
+  pH = pK_w/2, not 7.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        pure25;
+        type        speciate;
+        totals      { HCO3 1e-12 mol/kg; }
+        pH          solve;
+        temperature 298.15;
+        diagSpecies ( OH );
+        output      { file pure25.csv; }
+    }
+    {
+        name        pure100;
+        type        speciate;
+        totals      { HCO3 1e-12 mol/kg; }
+        pH          solve;
+        temperature 373.15;
+        diagSpecies ( OH );
+        output      { file pure100.csv; }
+    }
+    {
+        name        pure250;
+        type        speciate;
+        totals      { HCO3 1e-12 mol/kg; }
+        pH          solve;
+        temperature 523.15;
+        diagSpecies ( OH );
+        output      { file pure250.csv; }
+    }
+);

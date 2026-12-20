@@ -38,6 +38,7 @@ import type { EngineRun } from "./origin.js";
 import {
   CITATIONS, MT1_LOG, MT1_RECORD, PARALLEL_RECORD, SEARCH_RECORD, TRICKS, type Trick,
 } from "./optimizersLesson.js";
+import { mt1Facts } from "./optimizersMinlpFacts.js";
 import {
   SEARCH_EXAMPLE, activeStages, parseMadsSearchLog, parseRelaxationLog, pollBlockExample, quadraticThrough,
 } from "./optimizersMath.js";

@@ -59,7 +59,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Sum of squared residuals",
     body: "A model gives, for each measured point \\(i\\), a value of the measured quantity from "
-      + "the coordinates of the point and the coefficients \\(p\\).  The residual \\(r_i\\) is that "
+      + "the coordinates of the point and the coefficients \\(p\\).  The {@residual|residual} \\(r_i\\) is that "
       + "value minus the measured one.  For the case of this chapter the quantity is the bubble "
       + "temperature at the measured liquid composition and pressure, each value being the root of "
       + "a {@bubble-point|bubble-point} calculation over the thermodynamic package built for the current "
@@ -82,7 +82,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       { sym: "T_i", means: "the bubble temperature at measurement i, as the model computes it or as the laboratory reported it", unit: "K" },
       { sym: "i", means: "the index over the measurements handed to the fit, from 1 to N" },
       { sym: "N", means: "the number of measurements handed to the fit; the withheld ones are not counted" },
-      { sym: "\\chi", means: "the sum of squared residuals, the single number the search minimises", unit: "K² here" },
+      { sym: "\\chi", means: "the sum of squared residuals, the single number the search minimises", unit: "K2 here" },
     ],
     note: "The engine prints this sum as chi2 without a factor.  The Theory Guide writes the "
       + "objective with a factor of one half; the minimiser is the same and the printed number "
@@ -115,7 +115,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\chi^2_w(p) = \sum_{i=1}^{N} \left(\frac{r_i(p)}{\sigma_i}\right)^2`,
     where: [
-      { sym: "\\chi_{w}", means: "the weighted sum of squares, each residual measured in units of its own point's standard uncertainty", unit: "dimensionless" },
+      { sym: "\\chi_{w}", means: "the weighted sum of squares, each residual measured in units of its own point's standard uncertainty", unit: "-" },
       { sym: "\\sigma_i", means: "the standard uncertainty of measurement i.  The engine reads the stated expanded uncertainty instead, under `weighting uncertainty`", unit: "K" },
       { sym: "L", means: "the likelihood of the measurements for the coefficients p" },
     ],
@@ -181,7 +181,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\left( J' J + \lambda\,\operatorname{diag}(J' J) \right) \delta = -J' r`,
     where: [
-      { sym: "\\lambda", means: "the damping: zero is Gauss-Newton, large is a short step down the gradient.  The case declares its starting value as lambda0, and the engine moves it at every iteration" },
+      { sym: "\\lambda", means: "the damping: zero is Gauss-Newton, large is a short step down the gradient.  The case declares its {@initial-estimate|starting value} as lambda0, and the engine moves it at every iteration" },
       { sym: "I", means: "the identity matrix, Levenberg's unscaled damping, shown for comparison" },
       { sym: "j", means: "an index over the parameters, so that the last line is one diagonal entry at a time" },
     ],
@@ -197,12 +197,12 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "matrix multiplies \\(\\lambda\\) by 10 and the step is repeated.  The factors are fixed and "
       + "asymmetric: the damping relaxes slowly and tightens quickly.  Beyond \\(10^{12}\\) the engine "
       + "stops with the message that the starting guess is poor or the parameters are not "
-      + "identifiable, and returns no values.  The textbook rule of Marquardt and of trust-region "
+      + "{@identifiability|identifiable}, and returns no values.  The textbook rule of Marquardt and of trust-region "
       + "methods compares the actual fall of \\(\\chi^2\\) with the fall the linear model predicts "
       + "and sets the damping by that ratio; the engine uses the sign of the fall alone and the "
       + "fixed factors.  Each trial step is clamped to the bounds declared for the coefficients, "
       + "and the run reports parameters left at a bound.  Convergence is declared on the relative "
-      + "fall of \\(\\chi^2\\) on an accepted step, against the declared tolerance, or when a rejected "
+      + "fall of \\(\\chi^2\\) on an accepted step, against the declared {@convergence-criterion|tolerance}, or when a rejected "
       + "step is already below a thousandth of the finite-difference step, below which the Jacobian "
       + "cannot resolve it; the size of the residual itself is not a criterion.",
     derivation: [
@@ -220,8 +220,8 @@ export const LS_STEPS: readonly LessonStep[] = [
 \qquad \lambda > 10^{12} \Rightarrow \text{stop}`,
     where: [
       { sym: "\\lambda", means: "the damping, carried from one iteration to the next; the declared lambda0 is its starting value" },
-      { sym: "\\chi_{\\mathrm{old}}", means: "the sum of squares before the accepted step", unit: "K² here" },
-      { sym: "\\chi_{\\mathrm{new}}", means: "the sum of squares after the accepted step", unit: "K² here" },
+      { sym: "\\chi_{\\mathrm{old}}", means: "the sum of squares before the accepted step", unit: "K2 here" },
+      { sym: "\\chi_{\\mathrm{new}}", means: "the sum of squares after the accepted step", unit: "K2 here" },
       { sym: "\\mathrm{tol}", means: "the tolerance the operation declares on the relative fall of the sum of squares" },
     ],
     note: "In the engine: src/propertyOps/FitParameters.cpp (the iteration loop).",
@@ -293,11 +293,11 @@ export const LS_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`s^2 = \frac{\chi^2_{\mathrm{in}}}{N - m}`,
     where: [
-      { sym: "\\chi_{\\mathrm{in}}", means: "the in-sample sum of squares, over the fitted points only", unit: "K² here" },
+      { sym: "\\chi_{\\mathrm{in}}", means: "the in-sample sum of squares, over the fitted points only", unit: "K2 here" },
       { sym: "\\mathrm{rms}", means: "the root-mean-square residual over the fitted points", unit: "K" },
       { sym: "\\nu", means: "the degrees of freedom left after the fit" },
       { sym: "m", means: "the number of fitted parameters" },
-      { sym: "s", means: "the in-sample estimate of the variance of one measurement, the engine's chi2_reduced", unit: "K² here" },
+      { sym: "s", means: "the in-sample estimate of the variance of one measurement, the engine's chi2_reduced", unit: "K2 here" },
     ],
     note: "In the engine: src/propertyOps/FitParameters.cpp (the statistics after the search).",
   },
@@ -377,7 +377,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     formula: String.raw`\frac{\Delta(1/T)}{1/\bar T} = \frac{T_{\max} - T_{\min}}{\bar T}`,
     where: [
       { sym: "\\tau", means: "the NRTL interaction term of one ordered pair of components" },
-      { sym: "a", means: "the constant part of the interaction term", unit: "dimensionless" },
+      { sym: "a", means: "the constant part of the interaction term", unit: "-" },
       { sym: "b", means: "the temperature part of the interaction term", unit: "K" },
       { sym: "T", means: "the temperature", unit: "K" },
       { sym: "\\bar T", means: "the mean temperature of the data", unit: "K" },
@@ -390,6 +390,10 @@ export const LS_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "Held-out deviation and acceptance band",
+    defines: [
+      { id: "held-out-deviation", name: "Held-out deviation",
+        terms: ["held-out deviation", "held-out deviations"] },
+    ],
     body: "A deviation computed on the points the fit used cannot show that the model "
       + "predicts.  The case therefore declares, before the fit, which dataset has the role fit and "
       + "which the role validation, and an acceptance band with the reason it was set where it was; "
@@ -398,7 +402,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "lives in another, so that the separation is a property of the program and a rule that "
       + "nobody can edit away.  After the search the same residual routine is run on the held-out "
       + "points, so a difference between the two sets cannot come from two evaluators.  The "
-      + "statistic is the average absolute deviation, as a percentage of each measured "
+      + "held-out deviation is the {@average-absolute-deviation|average absolute deviation} of the model's temperature on those points, as a percentage of each measured "
       + "temperature.  A band declared after the residual was seen can be chosen to be met; a band "
       + "with no stated origin cannot be told apart from one, and the engine requires the origin "
       + "wherever a band exists.  Holding out points of the same experiment tests interpolation "

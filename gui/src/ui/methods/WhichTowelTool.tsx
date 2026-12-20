@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   WhichTowelTool -- the chapter "Equilibrium moisture content" of the Drying
-  family (tool id `which-towel-dries-first`, kept), in the handbook form
+  family (tool id `equilibrium-moisture`, kept), in the handbook form
   (C535, docs/design/c535-handbook-chapter.md).
 
   THE TASK, in one sentence: an engineering student opens the chapter to learn
@@ -317,5 +317,5 @@ export function WhichTowelTool({ recorded }: { recorded?: RecordedDecision | nul
       rooms: <ExampleTwoRooms rec={recording} />,
     }),
   };
-  return <LessonDocument tool="which-towel-dries-first" doc={doc} />;
+  return <LessonDocument tool="equilibrium-moisture" doc={doc} />;
 }

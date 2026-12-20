@@ -64,6 +64,7 @@ export const reboilerKW = (): number => gold("before", "kpi", "splitter", "Q_reb
 export const condenserKW = (): number => -gold("before", "kpi", "splitter", "Q_condenser_kW");
 export const coilKW = (): number => -gold("after", "kpi", "reboilerCoil", "Q_kW");
 export const workKW = (): number => gold("after", "kpi", "mvrCompressor", "W_shaft_kW");
+export const liftK = (): number => gold("after", "kpi", "mvrCompressor", "dT");
 export const subcoolerKW = (): number => -gold("after", "kpi", "refluxSubcooler", "Q_kW");
 export const trimKW = (): number => reboilerKW() - coilKW();
 export const coveragePct = (): number => 100 * coilKW() / reboilerKW();

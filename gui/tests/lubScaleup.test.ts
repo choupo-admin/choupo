@@ -335,7 +335,7 @@ describe("the chapter, as data", () => {
 
   it("states the model the engine integrates, and its crossing rule against the page's", () => {
     const s1 = LUB_SCALEUP_STEPS[0]!;
-    expect(s1.formula).toContain(String.raw`\frac{\partial q}{\partial t} &= k \left( q^* - q \right)`);
+    expect(s1.formula).toContain(String.raw`\frac{\partial q}{\partial t} &= k_\mathrm{LDF} \left( q^* - q \right)`);
     expect(s1.note).toContain("t_breakthrough_5pct");
     expect(s1.note).toMatch(/written samples/);
   });

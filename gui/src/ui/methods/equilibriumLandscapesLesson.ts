@@ -38,7 +38,7 @@ export const LANDSCAPE_OPENING = "The equilibrium composition of a reacting mixt
   + "\\(T\\) and pressure \\(P\\) is the composition of minimum Gibbs energy under the element balances.  "
   + "Mapped over a grid of \\(T\\) and \\(P\\), it gives a landscape: one curve of a chosen metric, a mole "
   + "fraction or an element yield, for each pressure.  Two signs fix the shape of an ideal-gas landscape, "
-  + "that of the reaction enthalpy \\(\\Delta H_\\mathrm{rxn}\\) and that of the change in the number of gas "
+  + "that of the reaction enthalpy \\(\\Delta_r H\\) and that of the change in the number of gas "
   + "moles \\(\\Delta\\nu\\).  A temperature approach \\(|\\Delta T|\\) moves the chemistry to a shifted "
   + "temperature while the physical state stays at \\(T\\), so that the model reports a composition short of "
   + "equilibrium; its effect equals the local slope of the curve multiplied by \\(|\\Delta T|\\), and the "
@@ -70,7 +70,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       { sym: "Y_E", means: "the element yield: the fraction of the atoms of "
         + "element E that were fed and leave in the chosen product p.  For "
         + "the shift, with E = C and p = CO₂, it is the CO conversion",
-        unit: "—" },
+        unit: "-" },
       { sym: "a_{E,p}", means: "the atom count of element E in one molecule "
         + "of product p, the entry of the atom matrix the case declares in "
         + "its `atoms ( ... )` list", unit: "atoms per molecule" },
@@ -80,7 +80,7 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       { sym: "b_E", means: "the atoms of element E in the feed, computed from "
         + "the feed and the atom matrix, never declared", unit: "mol of atoms" },
       { sym: "y_p", means: "the other permitted metric: the gas-phase mole "
-        + "fraction of product p at the cell", unit: "—" },
+        + "fraction of product p at the cell", unit: "-" },
       { sym: "n_i^{\\mathrm{gas}}", means: "the equilibrium molar amount of "
         + "species i in the gas phase; the sum runs over every declared "
         + "species", unit: "mol" },
@@ -110,28 +110,28 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       + "endothermic and mole-conserving: a rising curve that pressure hardly moves.  The Gibbs reactor "
       + "never forms \\(K\\); it minimises \\(G\\).  The relations above are the shortest route to the two "
       + "signs, not the computation.",
-    formula: String.raw`\left(\frac{\partial \ln K}{\partial T}\right)_P = \frac{\Delta H_\mathrm{rxn}}{R\,T^{2}}
+    formula: String.raw`\left(\frac{\partial \ln K}{\partial T}\right)_P = \frac{\Delta_r H}{R\,T^{2}}
 \qquad\qquad K_y = K \left(\frac{P}{P^\circ}\right)^{-\Delta\nu}`,
     where: [
       { sym: "K", means: "the equilibrium constant of the reaction in "
         + "activities; for the ideal gas of the kernel, in {@partial-pressure|partial "
-        + "pressures} over the standard pressure", unit: "—" },
+        + "pressures} over the standard pressure", unit: "-" },
       { sym: "T", means: "the temperature of the cell, the abscissa of every "
         + "curve of the figure", unit: "K" },
       { sym: "P", means: "the pressure of the cell; each curve is one "
         + "pressure of the witness's grid", unit: "Pa" },
-      { sym: "\\Delta H_\\mathrm{rxn}", means: "the enthalpy change of the "
+      { sym: "\\Delta_r H", means: "the enthalpy change of the "
         + "reaction, negative when it releases heat; its sign decides "
         + "whether the curve falls or rises with T", unit: "J/mol" },
-      { sym: "R", means: "the gas constant", unit: "J/(mol·K)" },
+      { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
       { sym: "K_y", means: "the equilibrium constant written in mole "
-        + "fractions, the quantity a landscape draws", unit: "—" },
+        + "fractions, the quantity a landscape draws", unit: "-" },
       { sym: "P^\\circ", means: "the standard pressure the constant K refers "
         + "to", unit: "Pa" },
       { sym: "\\Delta\\nu", means: "the change in the number of gas moles "
         + "across the reaction as written: negative for ammonia synthesis, "
         + "zero for the shift and for NO formation, positive for reforming",
-        unit: "—" },
+        unit: "-" },
     ],
     note: "The engine differs from this textbook picture in one visible respect.  The kernel compares every "
       + "condensable species with its {@vapour-pressure|vapour pressure} at the physical temperature (ElementPotential.cpp) "
@@ -159,20 +159,20 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       + "undetermined.  A map that crosses a thermicity boundary has solves of both signs, and no single "
       + "signed number describes it; the column does.",
     formula: String.raw`X_\mathrm{reported}(T,P) = X_\mathrm{eq}\!\left(T + s\,|\Delta T|,\; P\right),
-\qquad s = -\operatorname{sgn}\!\left(\Delta H_\mathrm{rxn}\right)`,
+\qquad s = -\operatorname{sgn}\!\left(\Delta_r H\right)`,
     where: [
       { sym: "X_\\mathrm{reported}", means: "what the model reports at the "
         + "physical (T, P) once an approach is declared: the metric of the "
-        + "equilibrium at the shifted temperature", unit: "— (the metric)" },
+        + "equilibrium at the shifted temperature", unit: "- (the metric)" },
       { sym: "X_\\mathrm{eq}", means: "the true equilibrium metric as a "
-        + "function of temperature and pressure, the curve at |ΔT| = 0", unit: "— (the metric)" },
+        + "function of temperature and pressure, the curve at |ΔT| = 0", unit: "- (the metric)" },
       { sym: "s", means: "the sign the engine assigns at that cell: +1 when "
         + "the overall transformation from the feed is exothermic, −1 when "
-        + "endothermic; never declared", unit: "—" },
+        + "endothermic; never declared", unit: "-" },
       { sym: "|\\Delta T|", means: "the declared magnitude of the approach",
         unit: "K" },
       { sym: "\\operatorname{sgn}", means: "the sign function: +1 for a "
-        + "positive argument, −1 for a negative one", unit: "—" },
+        + "positive argument, −1 for a negative one", unit: "-" },
     ],
     note: "The sign is decided per cell, not per map, because the thermicity read is that of the "
       + "transformation from this feed to the equilibrium at this temperature.  A feed on the reactant side "
@@ -218,11 +218,11 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
       + "\\(T + |\\Delta T|\\) is a higher temperature on a rising curve: the model with an approach "
       + "reports more NO than the true equilibrium at the physical temperature, an outlet beyond equilibrium "
       + "for the minor product from a parameter intended to fall short.",
-    formula: String.raw`\ce{N2 + O2 <=> 2 NO}\quad (\Delta H_\mathrm{rxn} > 0)
+    formula: String.raw`\ce{N2 + O2 <=> 2 NO}\quad (\Delta_r H > 0)
 \qquad\text{inside}\qquad
-\ce{CH4 + 2 O2 -> CO2 + 2 H2O}\quad (\Delta H_\mathrm{rxn} < 0)`,
+\ce{CH4 + 2 O2 -> CO2 + 2 H2O}\quad (\Delta_r H < 0)`,
     where: [
-      { sym: "\\Delta H_\\mathrm{rxn}", means: "the enthalpy change of each "
+      { sym: "\\Delta_r H", means: "the enthalpy change of each "
         + "reaction as written; the engine reads only the overall one, from "
         + "the feed to the equilibrium, and it is dominated by the "
         + "combustion", unit: "J/mol" },
@@ -269,25 +269,25 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
         + "the overall reaction as written, every species on its declared "
         + "standard state; negative is exergonic, the equilibrium permitting "
         + "it", unit: "J/mol" },
-      { sym: "\\nu_i", means: "the stoichiometric coefficient of species i in "
+      { sym: "\\nu_i", means: "the {@stoichiometric-coefficient|stoichiometric coefficient} of species i in "
         + "the reaction as written, negative for a reactant, from the "
         + "`stoichiometry` block of the witness's constant/reactions",
-        unit: "—" },
-      { sym: "h_i(T)", means: "the standard-state enthalpy of species i on its "
+        unit: "-" },
+      { sym: "h_i(T)", means: "the molar standard-state enthalpy of species i on its "
         + "declared phase, referenced to the elements at 298.15 K: the "
         + "record's `dHf_298` at the datum temperature, or "
         + "`Component::h_formation` beyond it", unit: "J/mol" },
-      { sym: "s_i(T)", means: "the third-law absolute entropy of species i on "
+      { sym: "s_i(T)", means: "the molar third-law absolute {@entropy|entropy} of species i on "
         + "its declared phase: the record's `s_298` at the datum, or "
         + "`Component::s_formation` beyond it; for liquid water, the "
-        + "vaporisation crossing from the ideal-gas datum", unit: "J/(mol·K)" },
+        + "vaporisation crossing from the ideal-gas datum", unit: "J/(mol K)" },
       { sym: "T", means: "the temperature the route is priced at: the datum, "
         + "298.15 K, body temperature, 310.15 K, and for the industrial route "
         + "the converter's 700 K", unit: "K" },
       { sym: "K", means: "the equilibrium constant of the overall reaction, "
         + "on the standard states declared: a pure liquid's activity is 1 "
-        + "in it, a gas's is its {@partial-pressure|partial pressure} over 1 bar", unit: "—" },
-      { sym: "R", means: "the gas constant", unit: "J/(mol·K)" },
+        + "in it, a gas's is its {@partial-pressure|partial pressure} over 1 bar", unit: "-" },
+      { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
     ],
     note: "Pricing every species on the ideal-gas rung, g_pure_ig, refuses a record tabulated on the "
       + "solid standard state by name: a gibbsMap with glucose beside the gases refused with \"reading "

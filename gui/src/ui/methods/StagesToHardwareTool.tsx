@@ -39,7 +39,7 @@ import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import { STAGES_LIMITS, STAGES_OPENING, STAGES_STEPS } from "./stagesToHardwareLesson.js";
 import {
-  CASE_NAMES, LOOP_WITNESS, SPLITTER_WITNESS, caseText, diameterMargin, efficiencySpread, golden,
+  CASE_NAMES, LOOP_WITNESS, SPLITTER_WITNESS, caseText, deviceRows, diameterMargin, efficiencySpread, fastReaction, golden,
   loopFacts, purityChange, splitterCopy, splitterRun, type CopyKind, type LoopFacts, type SplitterRun,
 } from "./stagesToHardwareFacts.js";
 
@@ -257,9 +257,75 @@ function SpecCard(): JSX.Element {
   );
 }
 
+function DeviceCard(): JSX.Element {
+  const rows = deviceRows();
+  return (
+    <Box p="xs" style={CARD} data-card="device">
+      <Title order={5}>Example 8. Pressure drop per theoretical stage on three devices</Title>
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.tray)} /><OriginMark of="engine" run={GOLDEN(CASE_NAMES.bed)} /><OriginMark of="engine" run={GOLDEN(CASE_NAMES.structured)} />
+      {pageMark("pressure drop per stage: the product or the quotient of two numbers of one run")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="device">{HEAD}<Table.Tbody>
+          {rows.map((r) => <Row key={r.id} what={`${r.label}: pressure drop per theoretical stage`} value={g4(r.dPperStage_mbar)} unit="mbar" by="page" />)}
+          {rows.map((r) => <Row key={r.id + "n"} what={`${r.label}: theoretical stages`} value={g4(r.stages)} unit="" by="golden" />)}
+          <Row what="trays: approach to flooding, largest" value={g4(golden("tray", "floodApproach_max"))} unit="" by="golden" />
+          <Row what="structured packing: pressure drop over its flood value, largest" value={g4(golden("structured", "dP_over_dPflood_max"))} unit="" by="golden" />
+          <Row what="random packing: liquid load, mean" value={g4(golden("bed", "uL_mean_m3_m2h"))} unit="m3/(m2 h)" by="golden" />
+          <Row what="structured packing: liquid load, mean" value={g4(golden("structured", "uL_mean_m3_m2h"))} unit="m3/(m2 h)" by="golden" />
+          <Row what="random packing: holdup, mean" value={g4(golden("bed", "holdup_mean"))} unit="" by="golden" />
+          <Row what="structured packing: holdup, mean" value={g4(golden("structured", "holdup_mean"))} unit="" by="golden" />
+        </Table.Tbody></Table>
+      </Box>
+    </Box>
+  );
+}
+
+function ReactionCard(): JSX.Element {
+  const f = fastReaction();
+  return (
+    <Box p="xs" style={CARD} data-card="reaction">
+      <Title order={5}>Example 9. Hatta number and enhancement in a caustic absorber</Title>
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.reactive)} />
+      {pageMark("enhancement factor over Hatta number at the same place of the bed")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="reaction">{HEAD}<Table.Tbody>
+          <Row what="Hatta number, smallest along the bed" value={g4(f.haMin)} unit="" by="golden" />
+          <Row what="Hatta number, largest along the bed" value={g4(f.haMax)} unit="" by="golden" />
+          <Row what="enhancement factor, smallest" value={g4(f.eMin)} unit="" by="golden" />
+          <Row what="enhancement factor, largest" value={g4(f.eMax)} unit="" by="golden" />
+          <Row what="enhancement over Hatta, smallest" value={g4(f.ratioMin)} unit="" by="page" />
+          <Row what="enhancement over Hatta, largest" value={g4(f.ratioMax)} unit="" by="page" />
+        </Table.Tbody></Table>
+      </Box>
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.slowRegime)} note="the case's own description of the slow regime it asks for" />
+      <Text size="xs" data-case-text="slow-regime">{caseText("slowRegime", "description")}</Text>
+    </Box>
+  );
+}
+
+function AbsorberCard(): JSX.Element {
+  return (
+    <Box p="xs" style={CARD} data-card="absorbers">
+      <Title order={5}>Example 10. Three absorbers: solvent, device, recovery</Title>
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.absorber)} /><OriginMark of="engine" run={GOLDEN(CASE_NAMES.reactive)} /><OriginMark of="engine" run={GOLDEN(CASE_NAMES.stageAbsorber)} />
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="absorbers">{HEAD}<Table.Tbody>
+          <Row what="water under pressure, structured bed: recovery of carbon dioxide" value={g4(golden("absorber", "recovery_CO2"))} unit="" by="golden" />
+          <Row what="water under pressure, structured bed: gas pressure" value={g4(golden("absorber", "P_gasIn_Pa"))} unit="Pa" by="golden" />
+          <Row what="water under pressure, structured bed: bed height" value={g4(golden("absorber", "height_m"))} unit="m" by="golden" />
+          <Row what="caustic at atmospheric pressure, packed bed: recovery of carbon dioxide" value={g4(golden("reactive", "recovery_CO2"))} unit="" by="golden" />
+          <Row what="caustic at atmospheric pressure, packed bed: bed height" value={g4(golden("reactive", "height_m"))} unit="m" by="golden" />
+          <Row what="caustic at atmospheric pressure, packed bed: pressure drop" value={g4(golden("reactive", "dP_bed_Pa"))} unit="Pa" by="golden" />
+          <Row what="water, stage absorber: recovery of ammonia" value={g4(golden("stageAbsorber", "recovery_NH3"))} unit="" by="golden" />
+        </Table.Tbody></Table>
+      </Box>
+    </Box>
+  );
+}
+
 // ---- the chapter ---------------------------------------------------------------------------
 
-export function stagesBlocks(parts: Record<"loop" | "stage" | "count" | "diameter" | "efficiency" | "packing" | "spec", React.ReactNode>): LessonBlock[] {
+export function stagesBlocks(parts: Record<"loop" | "stage" | "count" | "diameter" | "efficiency" | "packing" | "spec" | "device" | "reaction" | "absorbers", React.ReactNode>): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, node: React.ReactNode): LessonBlock =>
     ({ id, title: STAGES_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, bench(node)] });
@@ -267,6 +333,7 @@ export function stagesBlocks(parts: Record<"loop" | "stage" | "count" | "diamete
     section("loop", 1, parts.loop), section("stage-model", 2, parts.stage), section("count", 3, parts.count),
     section("diameter", 4, parts.diameter), section("efficiency", 5, parts.efficiency),
     section("packing", 6, parts.packing), section("spec", 7, parts.spec),
+    section("device", 8, parts.device), section("reaction", 9, parts.reaction), section("absorbers", 10, parts.absorbers),
   ];
 }
 
@@ -296,6 +363,7 @@ export function StagesToHardwareTool({ result }: { result?: RunResult | null } =
     blocks: stagesBlocks({
       loop: <LoopCard f={f} busy={busy} />, stage: <StageModelCard c={copies} />, count: <CountCard c={copies} />,
       diameter: <DiameterCard />, efficiency: <EfficiencyCard c={copies} />, packing: <PackingCard />, spec: <SpecCard />,
+      device: <DeviceCard />, reaction: <ReactionCard />, absorbers: <AbsorberCard />,
     }),
   };
   return <LessonDocument tool="stages-to-hardware" doc={doc} />;

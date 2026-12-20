@@ -23,7 +23,8 @@
   one blend recomputed by hand) is marked `page`, and the counts are of rows.
 \*---------------------------------------------------------------------------*/
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { soluteInSearch } from "./solventScreenSeed.js";
 import { Box, Group, Loader, Select, Slider, Stack, Table, Text, Title } from "@mantine/core";
 
 import { tutorialByName } from "../../cases/tutorials.js";
@@ -136,6 +137,15 @@ export function SolventScreenTool(): JSX.Element {
 
   const options = useMemo(
     () => [MEASURED_SOLUTE, ...baseTable.pure.map((r) => r.solvents[0]!).sort()], [baseTable]);
+  //  SEEDED FROM THE ADDRESS (`&solute=`, the Explorer's link): taken once, and only when the
+  //  catalogue's screen lists that name; any other word leaves the shipped solute.
+  const seed = useMemo(() => (typeof window === "undefined" ? "" : soluteInSearch(window.location.search)), []);
+  const [seeded, setSeeded] = useState(false);
+  useEffect(() => {
+    if (seeded || !seed || options.length <= 1) return;
+    setSeeded(true);
+    if (options.includes(seed)) setSolute(seed);
+  }, [seeded, seed, options]);
   const inside = table.pure.filter((r) => r.RED < 1).length;
   const maxRed = table.pure.reduce((m, r) => Math.max(m, r.RED), 0);
 

@@ -49,7 +49,10 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Layout of a case",
-    body: "Choupo keeps no project file and no database of cases.  A case is a folder of plain-text "
+    defines: [
+      { id: "case-folder", name: "Case folder", terms: ["case folder", "case folders"] },
+    ],
+    body: "Choupo keeps no project file and no database of cases.  A case is one case folder of plain-text "
       + "files, and the engine is pointed at the folder: runCase "
       + "tutorials/steady/flash/flash01_benzene_toluene.  Inside, three folders divide the case by "
       + "the question each one answers.  system/ states how the case runs: which program, how much "
@@ -164,7 +167,10 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Precedence of records",
-    body: "A component's record is read from three places, and the order is fixed.  The "
+    defines: [
+      { id: "record-precedence", name: "Precedence of records", terms: ["precedence of records", "record precedence"] },
+    ],
+    body: "A component's record is read from three places, and the precedence of records is fixed.  The "
       + "installation catalogue, data/standards/components/<name>.dat, is the base ("
       + at("componentStandards") + ").  A file of the case, constant/components/<name>.dat, found "
       + "by walking up from the case folder, is laid over the base field by field, so that the case "

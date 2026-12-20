@@ -1272,33 +1272,122 @@ The conventions used throughout this manual and inside the simulator,
 so you can read the run-time log without translation.
 \end{whatyoulllearn}
 
-\subsection{Units}
+\subsection{Units and signs the engine prints}
 
-The simulator works in SI-derived process units, not strict SI:
+The engine works in SI base units with one exception, the stream flow
+(kmol/s). A case dictionary may carry a unit on any scalar (\code{bar},
+\code{kmol/h}, \code{kW}); the value is converted on reading and every
+number the engine prints, writes to a result file or checks against a golden
+row is in the unit of the table below. A bare number for a flow is read as
+kmol/s. The examples are the rows of the golden file of
+\file{tutorials/steady/power/rankine05\_condensing\_cycle} and of its run log.
 
 \begin{center}\small
-\begin{tabularx}{0.85\linewidth}{@{}lll@{}}
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}lp{2.6cm}X@{}}
 \toprule
-\textbf{Quantity}              & \textbf{Symbol}        & \textbf{Unit} \\
+\textbf{Quantity}       & \textbf{Symbol} & \textbf{Printed unit} & \textbf{Source and example} \\
 \midrule
-Molar flow rate                 & $F, L, V$              & kmol/h \\
-Temperature                     & $T$                    & K \\
-Pressure                        & $P$                    & bar \\
-Volume                          & $V_R$                  & m\textsuperscript{3} \\
-Heat duty                       & $Q$                    & kJ/kmol of feed \\
-Specific heat capacity          & $C_p$                  & J/(mol\,K) \\
-Heat of vaporisation            & $\Hvap$                & J/mol \\
-Saturation pressure             & $\Psat$                & bar \\
+Molar flow rate         & $F, L, V$   & kmol/s   & \file{src/streams/Carried.cpp:234}; \file{StreamStateIO.cpp:1121} (canonical flow unit); \code{F 0.001} \\
+Temperature             & $T$         & K        & \code{T 773.15} \\
+Pressure                & $P$         & Pa       & \code{P 8000000} (8~MPa); \code{dP 7990000} \\
+Molar enthalpy          & $h$         & J/mol    & \code{H\_in: 3.63727e+03  J/mol} (\file{PhaseChanger.cpp:798--801}) \\
+Enthalpy flow           & $\dot H$    & kW       & \code{H\_kW} of the stream table ($F\,h$) \\
+Heat duty               & $\dot Q$    & kW       & \file{PhaseChanger.cpp:804}: \code{DUTY (result): 57.6024 kW (+ = added, - = removed)} \\
+Shaft power             & $\dot W$    & kW       & \file{Turbine.cpp:161}: \code{W\_shaft = -19.435 kW (extracted)} \\
+Boundary heat and work  & $\dot Q,\dot W$ & kW   & \file{CaseSummary.cpp:624}: \code{boundary heat (+ added to the process)} \\
+Volume                  & $V_R$       & m\textsuperscript{3} & case dictionaries \\
+Heat capacity, entropy  & $c_p$, $s$  & J/(mol\,K) & molar, per mole of the stream \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
+\paragraph{Signs.}
+Heat and shaft work are positive when added to the process and negative when
+removed. A condenser duty is therefore negative (\code{-38.3492 kW}) and a
+turbine shaft power is negative as well (\code{-19.435 kW}, ``extracted'');
+the quantity reported as generated, \code{W\_generated}, is the same number
+with the sign of a product. A magnitude is written $\lvert Q\rvert$.
+
 \begin{intuition}
-Plant data sheets use these units. SI purists wince at bar and
-\code{kmol/h}, but these are what every plant data sheet uses and the
-arithmetic is friendlier. The simulator does no hidden conversions ---
-what you read in the log is in the unit above.
+Nothing is converted behind the reader's back: the unit of a printed number
+is the one in the table, and a number typed in a case with its own unit is
+converted once, on reading. A flow typed without a unit is a flow in
+kmol/s; a flow that means kmol/h must say so.
 \end{intuition}
+
+\subsection{Notation of the EduTools, branch by branch}
+\label{sec:edutools-notation}
+
+The lessons of the EduTools show the engine's numbers, so a symbol keeps
+one meaning inside a branch of the curriculum tree; between branches the
+letter may follow the texts of that field (reflux ratio $R$ in distillation,
+gas constant $R$ in thermodynamics). The rules N1--N9 of the notation design
+are held by the gate \file{bin/curate/check\_lesson\_notation.py}, which
+reads every glossed symbol of every lesson. Heat per mole is written in
+J/mol, never in kJ/kmol; lower-case $h,s,g$ are per amount and the gloss
+says \emph{molar} or \emph{specific}; capital $H,S,G$ are extensive.
+
+\begin{center}\scriptsize
+\begin{tabularx}{\linewidth}{@{}p{2.1cm}XXXXX@{}}
+\toprule
+\textbf{Rule, quantity} & \textbf{Thermodynamics, balances} & \textbf{Reaction engineering} & \textbf{Transport} & \textbf{Unit operations} & \textbf{Design, control, safety} \\
+\midrule
+N1 heat, duty, sign &
+$\dot Q$ (W or kW) for a rate, $Q$ (J) for a closed process; positive into the system &
+$\dot Q$, positive into the system &
+$\dot Q$ (W); flux $q$ in W/m\textsuperscript{2} &
+$Q$ with a subscript ($Q_C$, $Q_R$) in kW; the engine's sign (condenser negative), a magnitude $\lvert Q_C\rvert$ &
+design: $Q$ in kW (pinch $Q_\mathrm{H,min}$); control and safety: $\dot Q$ \\
+N2 $h,s,g$ &
+lower case per amount, the gloss says molar (J/mol) or specific (J/kg); capital $H,S,G$ extensive (J, J/K; flows $\dot H$ in W) &
+$h_i$ molar, $\Delta H_\mathrm{rxn}$ in J/mol &
+$h$ molar &
+$h$ molar; specific in nozzle, drying and humid air (per kg of dry gas, said in the unit) &
+design $h$ molar; safety $\Delta h$ specific, $\Delta H$ molar \\
+N3 gas constant &
+$R$, J/(mol\,K) everywhere &
+$R$ &
+$R$ &
+$R$; $R_\mathrm{g}$ where $R$ is the chapter's own quantity; $R_s$ (J/(kg\,K)) only in compression chapters &
+$R$; $R_s$ in fault diagnosis \\
+N4 concentration &
+$c_i$ (molality $m_i$, mol/kg) &
+capital $C_A$, $C_i$, mol/m\textsuperscript{3} (the unit the engine printed is kept and said) &
+$c$, mol/m\textsuperscript{3} &
+lower case $c$, mol/m\textsuperscript{3}; a mass concentration says so &
+$c$ \\
+N5 adsorbed loading &
+$q_i$, mol/kg &
+-- &
+-- &
+$q$, $q^{*}$, $q_\mathrm{max}$, mol/kg (mg/g only with the conversion in the gloss; \file{FixedBedAdsorber.cpp:1705}) &
+-- \\
+N6 rate constants &
+-- &
+$k$ (unit by the order), $k_f$, $k_r$, $A$, $E_a$ in J/mol &
+$k$, 1/s &
+reaction $k$; uptake $k_\mathrm{LDF}$, 1/s &
+safety $k$, $E_a$ \\
+N7 time constants &
+$\tau$, s &
+$\tau$ space time, s &
+$\tau$, s &
+$\tau$ where free; a residence time beside another $\tau$ or $\theta$ is $t_\mathrm{res}$, $t_L$ &
+control $\tau$, $\tau_I$, $\tau_D$, dead time $\theta$ \\
+N8 dimensionless groups &
+\multicolumn{5}{p{0.78\linewidth}}{Upright two letters in every branch: $\mathrm{Re}$, $\mathrm{Pr}$, $\mathrm{Nu}$, $\mathrm{Sc}$, $\mathrm{Sh}$, $\mathrm{Pe}$, $\mathrm{Da}$, $\mathrm{Bi}$, $\mathrm{St}$, $\mathrm{Le}$; variants by subscript; unit \code{-}.} \\
+N9 unit strings &
+\multicolumn{5}{p{0.78\linewidth}}{The engine's ASCII spelling: \code{m3}, \code{m2}, \code{J/(mol K)}, \code{kg/(m2 s)}, \code{-} for a pure number.} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A parameter published in the unit of its source (a mechanism in cal, mol,
+cm\textsuperscript{3}; a group-contribution set in kcal/mol) keeps that unit
+and the gloss names whose unit it is. The reactors of the engine print
+concentrations in mol/m\textsuperscript{3} (\file{CSTR.cpp:701}) or
+kmol/m\textsuperscript{3} (\file{BatchReactor.cpp:450}); a lesson that shows
+such a number gives the unit the run printed.
 
 \subsection{Vectors and components}
 
@@ -6821,6 +6910,64 @@ advisory.  Source: the first and second laws of a closed system are the textbook
 Chemical Engineering Thermodynamics}, 7th ed., 2005; cited from its catalogue record, the text not read for this section); the
 implementation facts are the source lines named above.
 
+\subsubsection{A sealed tank at constant volume: the lever rule on the saturation line and the critical density}\label{sec:isochore-two-phase}
+The second experiment of the chapter is a rigid, sealed tank of water and its vapour, with no air, heated.  The system is the water; the wall
+is rigid, so $W = 0$, and the tank is sealed, so the mass is fixed.  The mass balance fixes the specific volume of the contents,
+$v = V/m = 1/\rho$, at every temperature, and the energy balance reduces to $Q = m\,(u_2 - u_1)$.  While two phases remain, the pressure
+is the saturation pressure of the temperature, the same for every fill (Section~\ref{sec:bubble-pressure} gives the condition of equal
+chemical potentials behind it), and the contents are a mixture of the saturated liquid and the saturated vapour at that temperature, so
+that the lever rule on the specific volume gives the vapour quality and the volume fraction of the liquid, the level in the sight glass,
+\begin{equation}
+x = \frac{v - v_f}{v_g - v_f}, \qquad \varepsilon = \frac{(1-x)\,v_f}{v}, \qquad u = (1-x)\,u_f + x\,u_g, \qquad u = h - P_\mathrm{sat}\,v .
+\end{equation}
+The volumes $v_f$ and $v_g$ of the two saturated legs move with temperature while $v$ does not, so $x$ and $\varepsilon$ move.  The
+heating ends when $x$ reaches $0$ (the last drop of liquid is gone: a mean density below the critical density $\rho_c = 322$ kg/m$^3$
+of \file{src/thermo/iapws/IF97.H}) or $1$ (the last bubble is gone and the tank is full of liquid: a mean density above $\rho_c$); only
+a tank filled to $\rho_c$ reaches the critical point, where $v_f = v_g$ and the meniscus fades in the middle of the glass.  A fill
+slightly below $\rho_c$ shows a level that first rises, because the liquid expands faster than the vapour space shrinks, and then
+falls.  The state of the full tank, once one phase is left, is a single-phase state at known $(T, \rho)$, and the page reads it from the
+reference equation IAPWS-95~\cite{IAPWS_R695}, while the saturation line is that of the industrial formulation
+IAPWS-IF97~\cite{IAPWS_R797}; the two give the same saturation pressure at one temperature to a few parts in $10^{5}$, printed on the
+page.  Because liquid water is almost incompressible, the pressure of a liquid-full tank rises steeply with temperature, which is the
+reason a vessel that is filled to the top is dangerous when heated.  The case read is
+\code{props/steam/steam05\_rigid\_tank\_isochore}: the \code{steamTables} saturation operation from 100 to 373.9 $^\circ$C and
+\code{referenceEoS} states at the engine's fills; the quality, the level, the internal energy of the two-phase tank, the heat added and
+the join are the page's arithmetic on those rows, marked on the page.
+
+\subsubsection{Throttling a real gas: the enthalpy is kept and the temperature follows the gas}\label{sec:isenthalpic-gas}
+The third experiment of the chapter sets an insulated valve beside the piston of the first.  The system is the gas passing through the
+valve; no shaft crosses the boundary and no heat does, so the steady energy balance reduces to $h_\mathrm{out} = h_\mathrm{in}$, the
+throttling of Section~\ref{sec:heat-pump-cycle}, and the entropy balance has only the generation left, $s_\mathrm{gen} = s_\mathrm{out} - s_\mathrm{in}$.
+The temperature of the outlet is the root of $h(T, P_\mathrm{out}) = h_\mathrm{in}$ on the surface of the package; an ideal gas, whose enthalpy
+has no pressure term, leaves at the temperature it entered, and a real gas leaves cooler or warmer according to the sign of the
+Joule--Thomson coefficient $\mu_\mathrm{JT} = (\partial T/\partial P)_h = [T(\partial v/\partial T)_P - v]/c_P$, which is positive below the inversion
+temperature and negative above it.  The engine evaluates no coefficient: the page forms the mean coefficient over the whole drop as the finite
+difference $(T_\mathrm{out} - T_\mathrm{in})/(P_\mathrm{out} - P_\mathrm{in})$ of two engine rows, and the inversion temperature by linear interpolation
+between the two rows of the table, from 100~bar, at which the change of temperature reverses sign.  The cooling that a student expects belongs to the
+piston of the first experiment, where the gas does work and the entropy balance allows the temperature to fall to the isentropic value; the valve
+spends the pressure as entropy generated, which for the gases of the page is close to $R\ln(P_\mathrm{in}/P_\mathrm{out})$.  The experiment reads three gases on the
+Soave--Redlich--Kwong equation (nitrogen, hydrogen, carbon dioxide), and for nitrogen and carbon dioxide a second route: the reference equations of
+Span et al.~\cite{Span2000N2} and Span and Wagner~\cite{SpanWagner1996} (Section~\ref{sec:helmholtz-eos-reach}) return the enthalpy of the upstream state, and the
+page finds the temperature at 1~bar at which the same equation returns that enthalpy, between the rows of a short grid.  The cubic equation gives the smaller cooling in both
+comparisons, and its hydrogen has no reference to compare with.  The case read is \code{props/thermo/throttle01\_gas\_inversion}:
+\code{flashSpec} by pressure and enthalpy with \code{targetFrom} the upstream state, \code{propertyPoint} for the upstream entropy, \code{flashSpec}
+by pressure and entropy for the reversible piston, and \code{referenceEoS} states; the differences, the coefficient and the interpolations are the page's arithmetic.
+
+\subsubsection{A binary mixture boiled at constant pressure: the boiling range of a closed charge}\label{sec:isobaric-boiling-range}
+The fourth experiment heats one mole of a two-component liquid under a piston at constant pressure.  The charge is closed, so its overall
+composition $z$ never changes, and the piston's work is already inside the enthalpy at constant pressure, so the heat added is $Q = n\,(h_2 - h_1)$.
+A pure liquid boils at one temperature; a mixture boils from the bubble point, where the first vapour appears, to the dew point, where the last liquid
+disappears (Section~\ref{sec:bubble-pressure} gives the equal-fugacity conditions behind both), and the benzene balance
+\begin{equation}
+z = (1 - \psi)\,x + \psi\,y
+\end{equation}
+divides the charge between the phases at every state in between ($\psi$ the moles of vapour per mole of charge).  The first bubble is richer in the more
+volatile component than the liquid and the last drop is poorer than the charge, both phases change composition on the way, and the boiling range
+$T_\mathrm{dew} - T_\mathrm{bub}$ and the heat from the first bubble to the last drop are the page's differences of engine rows.  The package is ideal
+gamma--phi with Raoult's law declared, so the relative volatility $(y_B/x_B)/(y_T/x_T)$ is the ratio of the two vapour pressures and varies little along the range; a
+pair with an azeotrope has a composition at which the range is zero.  The case read is \code{props/thermo/boil01\_binary\_isobaric\_charge}:
+\code{flashSpec} by pressure and vapour fraction at 0, 0.25, 0.5, 0.75 and 1 and by pressure and enthalpy below and above the range, for benzene and toluene at 101\,325~Pa.
+
 \subsection{The entropy and exergy balances of a steady run}
 \label{sec:second-law-ledger}
 
@@ -9963,6 +10110,42 @@ as the speciation of the engine follows them (Parkhurst and Appelo, 2013); measu
 Case: \code{composition02\_nacl\_dilute}.  Chapter: \code{tool=ionic-solutions} of the EduTools Guide.
 
 % ---------------------------------------------------------------------
+
+\subsection{From equations to a result: the residual, the iteration, its order, the tolerance and the uncertainty of a measurement}\label{sec:equations-to-result}
+
+A numerical answer is a point $x^{\ast}$ at which the \emph{residual} of the model vanishes, with every equation written as zero on its right-hand side,
+\begin{equation}\label{eq:etr-residual}
+F(x^{\ast}) = 0 .
+\end{equation}
+For the bubble temperature of a liquid of fixed composition and pressure the unknown is $T$ and the residual is $F(T) = \sum_i K_i(T)\,x_i - 1$.  The
+engine's routine improves an \emph{initial estimate} $x_0$ by Newton's step, the zero of the tangent of the residual at the current point,
+\begin{equation}\label{eq:etr-newton}
+F(x_k) + F'(x_k)\,\Delta x_k = 0, \qquad x_{k+1} = x_k + \Delta x_k ,
+\end{equation}
+and prints, at every iteration, the temperature, the residual, its slope and the correction.  For $n$ unknowns the same step is the linear system
+$J(x_k)\,\Delta x_k = -F(x_k)$ with the Jacobian matrix $J_{ij} = \partial F_i/\partial x_j$, which is the form of the engine's Newton iteration on a tear
+stream (Section~\ref{ch:newton-tears}).  A \emph{fixed-point iteration} writes the model as $x = G(x)$ and takes $x_{k+1} = G(x_k)$; the residual of a recycle
+loop is $G(x) - x$, and Wegstein's acceleration \cite{Wegstein,Westerberg1979} weights the old estimate and $G(x_k)$ by a coefficient estimated from the secant
+slope of the last two passes (Section~\ref{sec:conv-recycle}).  The \emph{order of convergence} $p$ of an iteration is the exponent in
+$e_{k+1} \approx C\,e_k^{\,p}$; three successive errors give it without the answer,
+\begin{equation}\label{eq:etr-order}
+p_k = \frac{\ln\left(e_{k+1}/e_k\right)}{\ln\left(e_k/e_{k-1}\right)},
+\end{equation}
+which is two for Newton's method near a simple root and one, with the factor $|G'(x^{\ast})|$, for a fixed-point iteration.  A \emph{convergence criterion}
+stops the iteration when $\|F(x_k)\| \le \varepsilon$ or when the correction is below $\varepsilon(1 + \|x_k\|)$; the first states that the equations hold to that
+size and the second that the iteration has stopped moving.  Neither states that the equations are the right ones, so the closure of the mass, element and energy
+balances computed from the converged streams is the independent check (Section~\ref{sec:process-formulation}).  A result is judged against a measurement through
+the \emph{uncertainty} $u$ of the measurement,
+\begin{equation}\label{eq:etr-z}
+z = \frac{y_{\mathrm{model}} - y_{\mathrm{meas}}}{u},
+\end{equation}
+and a tolerance of the iteration far below $u$, converted to the unknown through the slope of the model, adds digits that no measurement supports.  Validity:
+equations~\eqref{eq:etr-residual} and~\eqref{eq:etr-newton} hold for any smooth residual with a nonzero slope at the answer; equation~\eqref{eq:etr-order} is
+asymptotic, so the first rows of a table give a rough estimate and rows at the floor of the arithmetic none.  Source: the Newton step and the order of convergence as in Nocedal and Wright,
+\emph{Numerical Optimization}, chapters~3 and~11; the engine's iteration is in the bubble-point routine and in the flowsheet's recycle solver.  Engine: the bubble
+tables, the three recycle solvers and their verdict lines are the engine's (\code{bubbleT01\_ethanol\_water}, \code{process03\_recycle}); the orders, ratios and
+differences are the page's declared arithmetic.
+
 \section{Electrolyte-NRTL: the activity coefficient of the
 \emph{ion}}\label{ch:enrtl}
 
@@ -23289,6 +23472,93 @@ stops about $\mu/z$ inside the active lower bound of the feed pressure).  On
 a two-variable problem whose active set the first QP finds, the SQP is the
 cheaper method, and the case says so.
 
+\subsection{Integer decisions: the problem class and what a run certifies}\label{sec:minlp-what-is-certified}
+
+A design problem with a number of stages or a feed stage among its decisions
+is a mixed-integer nonlinear program,
+\begin{equation}
+  \min_{x,\,y}\; f(x, y)\quad\text{subject to}\quad g(x, y)\le 0,\qquad
+  x_{\mathrm{lo}}\le x\le x_{\mathrm{hi}},\qquad y\in\mathbb{Z}^{p},
+  \label{eq:minlp}
+\end{equation}
+with $x$ the continuous decisions (a reflux ratio, a distillate rate) and $y$
+the $p$ integer ones.  An integer of a column is a count of equations: a
+column of $N$ stages is $N$ copies of the stage block, $2c+3$ unknowns and as
+many equations for $c$ components (the liquid and vapour fractions, the
+temperature and two flows, against the material balances, the equilibrium
+relations, two summations and the enthalpy balance), so $N$ and $N+1$ are two
+systems of different size and no derivative with respect to $N$ exists.  A
+relaxation therefore never simulates a fractional column of the original
+model: it solves a larger, different problem, the share superstructure of
+Section~\ref{sec:column-relaxation}, whose integer vertices are the ordinary
+columns \cite{Kraemer2009}.
+
+\paragraph{How the engine searches.}  Four routes, each with its own end:
+\begin{itemize}
+\item \emph{Exhaustive enumeration.}  A variable declared \code{integer;}
+  under \code{sqp}, \code{interiorPoint} or \code{nelderMead} is enumerated:
+  one whole inner optimisation per value, each on a unit built again from the
+  case, the full table printed.  One integer variable is taken; the engine
+  stops by name on a second (\code{OptimizationDriver.cpp}, the routine
+  \code{runIntegerEnumeration}).  With $p$ variables of $v$ values the product
+  would cost $v^{p}$ inner optimisations.
+\item \emph{A neighbourhood on the integer lattice.}  \code{method mads}
+  takes any number of integer variables beside continuous ones; the mesh and
+  the frame of an integer have a floor of one (Section~\ref{sec:mads-int}).
+  On an all-integer problem the run stops when one poll at that floor fails.
+  A poll is a set of directions and not the list of the $3^{p}-1$ lattice
+  neighbours, so the stop states that this poll failed.
+\item \emph{Relaxation, then rounding to neighbours.}  \code{method
+  columnRelaxation} solves the relaxed problem and then the ordinary columns
+  of the neighbourhood of
+  paragraph~\ref{sec:column-relaxation-neighbourhood}: three stage counts
+  around an integral relaxed count, four around a fractional one, each moving
+  feed one stage either side, two starts each.
+\item \emph{Rounding inside a surrogate.}  \code{method bayesian} rounds an
+  integer variable before every simulation.
+\end{itemize}
+Branch and bound, and outer approximation, the two families that carry lower
+and upper bounds to a proof of optimality on a convex problem, are literature
+here \cite{BieglerGrossmannWesterberg1997}; Viswanathan and Grossmann solved
+the column problems of \cite{ViswanathanGrossmann1993a,ViswanathanGrossmann1993b}
+with the combined penalty function and outer-approximation method of
+\cite{ViswanathanGrossmann1990}.
+
+\paragraph{What the end of a run certifies.}  Three statements, in order of
+strength.  (i) A \emph{global} optimum needs the integer space exhausted with
+each continuous subproblem solved to its own global optimum, or a bounding
+method on a convex problem; the MESH equations are nonconvex, so the
+enumeration states the best of the local optima the inner method found, one
+per value, all on the table.  (ii) A \emph{local} optimum within a declared
+integer neighbourhood: the stop of MADS at its floor, or the best row of the
+columns the relaxation ran.  (iii) A \emph{feasible} design, its balances
+closed and its replay identical to its table row, which every run checks,
+pass or fail.  The relaxed value is a lower bound on the integer optimum only
+if the relaxed problem was solved to its global optimum; the run prints that
+its relaxed optimum is a local one and that the gap is printed, not
+attributed.
+
+\paragraph{The size of what is visited.}  The count below is a hand check on
+the case \code{optim14\_column\_relaxation\_mt1} of
+paragraph~\ref{sec:column-relaxation-witnesses}.  Its superstructure has 39
+stages, the reflux on any of stages 1 to 38 and each of two feeds on any of
+stages 2 to 38.  By the admissibility rule of the neighbourhood (a stage
+count of at least 3, the reflux and each feed on a declared candidate, a feed
+on stage 2 to $N$ of its column) an ordinary column of $N$ stages has $N-2$
+positions for each feed, $N=3,\dots,39$, so the posed problem holds
+\begin{equation}
+  \sum_{m=1}^{37} m^{2} = \frac{37\cdot 38\cdot 75}{6} = 17\,575
+  \label{eq:minlp-mt1-space}
+\end{equation}
+ordinary columns, against $2+38+37+37=114$ continuous variables of the
+relaxation.  A fractional relaxed count gives a neighbourhood of
+$4\times 3\times 3=36$ columns, 72 continuous optimisations.  When the best
+of them has the lowest stage count visited, as in that case, the search has
+ended on the edge of what it tried, and nothing in the run speaks for the
+counts below.  A stage count written with a fraction in a case
+(\code{nStages 12.5}) is read by its whole part by the engine of this tree,
+in silence; the EduTool \code{optimizers} shows the recorded run.
+
 % ---------------------------------------------------------------------
 \section{The relaxed column design problem}\label{sec:column-relaxation}
 
@@ -24408,6 +24678,38 @@ extension; the C++ wiring is on the v1.x roadmap.  Every chapter that
 follows closes with a candid status note.
 
 % ---------------------------------------------------------------------
+% ---------------------------------------------------------------------
+\subsection{Local balances and fluxes: the balance on a differential volume, the three flux laws and the flux at a wall}\label{sec:local-balance}
+
+A balance written for a vessel as one point holds for every small volume of it.  With $c$ the amount of the conserved quantity per unit
+volume, $\vec{v}$ the velocity of the bulk motion, $\vec{J}$ the molecular flux and $S$ the generation per unit volume and time,
+\begin{equation}\label{eq:local-balance-divergence}
+\frac{\partial c}{\partial t} + \nabla\!\cdot(c\,\vec{v}) + \nabla\!\cdot\vec{J} = S .
+\end{equation}
+The molecular flux of momentum, heat and a species follows one law of one shape, a coefficient times a gradient,
+\begin{equation}\label{eq:local-balance-flux-laws}
+\tau_{yx} = -\mu\,\frac{\mathrm{d}v_x}{\mathrm{d}y}, \qquad q_x = -k\,\frac{\mathrm{d}T}{\mathrm{d}x}, \qquad J_{A,x} = -D_{AB}\,\frac{\mathrm{d}c_A}{\mathrm{d}x},
+\end{equation}
+Newton's law of viscosity, Fourier's law and Fick's law; each coefficient divided by the capacity of the quantity (the density, the density times
+the heat capacity, one) is a diffusivity in $\mathrm{m^2/s}$ (Section~\ref{sec:dimensionless-groups}).  In a stationary solid with a first-order consumption
+$S = -k\,c$, equation~\eqref{eq:local-balance-divergence} in a sphere of radius $R$ with the effective coefficient $D_{\mathrm{eff}} = D\,\varepsilon/\tau$ is
+\begin{equation}\label{eq:local-balance-sphere}
+\frac{1}{r^{2}}\frac{\mathrm{d}}{\mathrm{d}r}\!\left(r^{2}\,D_{\mathrm{eff}}\,\frac{\mathrm{d}c}{\mathrm{d}r}\right) = k\,c, \qquad
+\left.\frac{\mathrm{d}c}{\mathrm{d}r}\right|_{r=0} = 0, \qquad c(R) = c_s ,
+\end{equation}
+whose solution $c/c_s = (R/r)\sinh(\phi\,r/R)/\sinh\phi$, with $\phi = R\sqrt{k/D_{\mathrm{eff}}}$, gives the concentration at the centre
+$c_{\mathrm{centre}}/c_s = \phi/\sinh\phi$ (Section~\ref{ch:thiele}).  The flux at the wall is $-D_{\mathrm{eff}}\,\mathrm{d}c/\mathrm{d}r$ at $r = R$; written as
+$J = k_c\,\Delta c$ it defines a transfer coefficient $k_c$ for the driving force $\Delta c$, and $\delta = D/k_c$ is the thickness of the layer in
+which the gradient is concentrated.  Integrated over the volume, equation~\eqref{eq:local-balance-sphere} says that the consumption in the pellet equals the flux through its
+surface; the engine reports the effectiveness factor from the volume integral and from that flux, and the two agree to the truncation error of its grid.
+Validity: equation~\eqref{eq:local-balance-flux-laws} holds for gradients small on the scale of the molecular free path and constant coefficients;
+equation~\eqref{eq:local-balance-sphere} holds for the first-order consumption and the isotropic pellet it states.  Source: the Thiele modulus of Thiele~\cite{Thiele1939}; the Prater
+temperature rise and the Weisz modulus of Weisz and Prater~\cite{WeiszPrater1954}; the three laws and the balance as in Bird, Stewart and Lightfoot (2002).
+Engine: \file{src/propertyOps/ThielePellet.cpp} (the \code{thielePellet} property operation; \code{eta}, \code{eta\_flux}, \code{prater\_beta}).
+Cases: \code{thiele01\_sphere\_first\_order}, \code{thiele02\_prater\_temperature}, \code{headNumbers01\_water\_nitrogen\_20C}.
+Chapter: \code{tool=local-balance} of the EduTools Guide.
+
+
 \section{Viscosity}\label{ch:viscosity}
 
 \begin{whatyoulllearn}
@@ -26200,7 +26502,106 @@ the vapour pressure are a recorded run, not golden rows.  Cases:
 \code{tutorials/props/thermo/headNumbers03\_boiling\_and\_vapour\_pressure}, \code{tutorials/props/kinetics/rate02\_arrhenius\_ten\_kelvin},
 \code{heatExchanger02\_geometry\_U}, \code{condenser01\_film\_nusselt}, \code{heatExchanger06\_gas\_cooler\_in\_tubes},
 \code{tutorials/steady/hydraulics/pipe01\_water\_line}, \code{pipe09\_isothermal\_gas\_line}.
+
+\subsection{Choosing a model: what it asks and what it gives}\label{sec:choosing-a-model}
+
+A model is weighed for one decision on two pans.  On the first pan stand what it asks: the parameters of the molecule or of the pair, the
+measurement that produces each, how many of them the catalogue holds, and the work of one evaluation as a ratio to a named reference.  On the
+second stand what it gives: a deviation from a measured or reference value, with the data set, the property and the statistic named, and the
+states in which it is importantly wrong.  The chapter reads the counts of the catalogue from the generated file of
+\code{bin/curate/model\_appetite.py} (the records that carry the segment parameters of PC-SAFT, the pair records of each activity model, the group
+and the sigma-profile records) and shows the engine's own stop sentence when a loaded component lacks the segment parameters of Gross and Sadowski~\cite{GrossSadowski2001}.  The average
+absolute deviation of four models of one pair at one pressure is read from the golden rows of
+\code{tutorials/props/compare/compare\_vle\_etoh\_water}, and the surface-charge model from its own case on its own data set.  The value of one
+binary parameter is the difference between two held-out scores on the same points, with the parameter held at zero and fitted,
+\code{olefins04} against \code{olefins03}, scored on the bubble pressure and on the relative volatility
+\begin{equation}\label{eq:cm-alpha}
+\alpha_{12}=\frac{y_1/x_1}{y_2/x_2}
+\end{equation}
+because the decision of a splitter reads the second.  A parameter the data cannot fix (two parameters that trade along a valley of the
+objective) is not identifiable; the diagnostics of the fit (Chapter~\ref{ch:lm}) say so.  The cost of a model is the ratio of
+instruction counts of one native run to the NRTL equation (\code{bin/curate/c666\_model\_cost.py}), never seconds.  The range of use against the
+range of the data is shown with the Davies equation beside Pitzer-HMW on the same sodium chloride solutions: one model against another, the
+second standing in for a measurement that Chapter~\ref{ch:electrolytes} holds.  Where a model is importantly wrong is read from the golden rows
+of \code{eosLadder01} and \code{eosLadder02}: the compressibility factor of SRK, Peng-Robinson and PC-SAFT at a low-pressure state of water (the
+ideal-gas limit, held by all three), the ratios of their liquid molar volumes (the key \code{v\_molar\_liq}; \code{v\_molar} is the vapour root,
+even at a liquid state) at one state, which need no molar mass, and the number of density roots each returns for water above its critical
+temperature and pressure, where the reference equation returns one.  The reference density is shown beside the volumes in its own unit and no
+percentage is formed between the two bases.  The two forms of UNIFAC on four isomeric butanols (\code{unifacDortmund02}) are a statement of logic.
+Two decisions are told apart by the golden rows of the exchanger with two correlations for the tube-side Nusselt number
+(\code{hxWorkflow2}, \code{hxWorkflow2b}) and of the decanter whose UNIQUAC pair is scaled in four steps (\code{vlle01}, \code{vlle13} to
+\code{vlle16}): the duty moves by a few per cent, the second liquid disappears.  Validity: the deviations are those of one pair, one
+pressure and one set of measured points; the costs are counts of one run; the Davies comparison is not a score against a measurement.
+Cases: \code{compare\_vle\_etoh\_water}, \code{cosmoSAC03\_ethanol\_water\_predictive}, \code{olefins01}, \code{olefins03}, \code{olefins04},
+\code{davies01\_band\_edge}, \code{eosLadder01}, \code{eosLadder02}, \code{unifacDortmund02\_butanol\_water\_gamma\_infinity},
+\code{vlle01\_waterButanol}, \code{hxWorkflow2\_rate\_designed}.
 Chapter: \code{tool=orders-of-magnitude} of the EduTools Guide.
+
+\subsection{How chemical companies compete: the cost curve, contracts, geography and entry}\label{sec:chemical-competition}
+
+The chapter builds an industry from one flowsheet: the feasibility stage of the green-ammonia family
+(\code{tutorials/plant/ammoniaPEQ02\_feasibility150bar}), run eight times as eight producers that differ in two scalars, the price of the hydrogen
+bought at the fence (a figure of the case's own provenance for each) and the scale of the plant (the feeds, the four shaft powers and the tear seed
+move together).  The construction is declared a teaching construction: no company stands behind a producer.  For producer $k$ the engine gives the
+annual production $Q_k$ (revenue over the product price), the cash cost $c_k$ (\code{productionCostPerKg}, the cost of manufacture without depreciation
+per kilogram) and the full cost $f_k$ (\code{breakEven\_price\_ProductNH3}, the price at a net present value of zero); the page forms the direct variable cost
+\begin{equation}\label{eq:cc-variable}
+v_k=\frac{C_{\mathrm{RM},k}+C_{\mathrm{UT},k}+C_{\mathrm{WT},k}}{Q_k},\qquad v_k\le c_k\le f_k ,
+\end{equation}
+the short-run floor below which a plant is better closed.  The utility bill of the case is a lower bound, so every cash cost is one.  The producers are sorted by
+cash cost and placed side by side, so the running sum of the productions is the production the industry delivers at or below a cost; the marginal producer
+for a demand $Q_\mathrm{dem}$ is the first at which the sum reaches it, and the medium-term price of the constructed market is its cash cost,
+\begin{equation}\label{eq:cc-marginal}
+k^{*}=\min\Big\{k:\sum_{j\le k}Q_j\ge Q_\mathrm{dem}\Big\},\qquad p=c_{k^{*}} .
+\end{equation}
+A demand equal to the running sum at the end of a producer is supplied in full by that producer, which sets the price; a demand above the production of the
+industry has no producer to supply it and the page answers ``short of capacity''.  Margins are page differences, $m_k=p-c_k$ over the cash cost and
+$M_k=p-f_k$ over the full cost; a producer between its floor and its cash cost runs at a cash loss, below its floor it stops (the page's model: idling,
+mothballing and closure differ).  The industry operating rate is
+\begin{equation}\label{eq:cc-rate}
+u=\min\Big(1,\frac{Q_\mathrm{dem}}{\sum_j Q_j}\Big),
+\end{equation}
+on the production at the declared stream factor, not on a nameplate.  A lump of capacity (producer B, four times the scale of the shipped case) moves the demand
+line to a cheaper step of the curve.  Capacity enters in lumps and its timing is coordinated among producers: Lieberman (1987b, \emph{RAND J.\ Econ.}
+18(4), 533) and Gilbert and Lieberman (1987, \emph{RAND J.\ Econ.}\ 18(1), 17), cited for what their titles and abstracts state.  Producer C is also run
+live at the market price by the page, with the product price of the case replaced; the net present value so obtained holds if that price held for the
+whole life of the plant.  Validity: the eight producers are one plant model; the price of a route is inside the price of the hydrogen bought; the
+public price is an import customs value and the finding that no producer of the curve earns its full cost at it is about the construction.
+Chapter steps 7 to 14 add the following.  \emph{Scale and feedstock.}  The cash cost is linear in the price $h$ of the hydrogen bought, with slope
+$\phi\,(\mathrm{d}C_\mathrm{RM}/\mathrm{d}h)/Q$ (the hydrogen bought per kilogram of product times the factor $\phi$ the costing method puts on the raw-material bill), and the
+break-even hydrogen price does not move with $h$.  The capital exponent between two scales is
+\begin{equation}\label{eq:cc-exponent}
+n_{ab}=\frac{\ln\,(I_b/I_a)}{\ln\,(s_b/s_a)} ,
+\end{equation}
+formed by the page from the fixed capital $I$ of two runs; each run names the cost correlations the engine itself announces as evaluated outside their fitted
+sizes, so the exponent belongs to the costing method and to the synthesis loop (the capital of the hydrogen plant is inside the hydrogen price), and Haldi and
+Whitcomb (1967, \emph{J.\ Polit.\ Econ.}\ 75(4), 373) and Lieberman (1987c, \emph{J.\ Ind.\ Econ.}\ 36(2), 175) are cited for plants.  \emph{Commodity and specialty.}  The
+variable share $\sigma=V/(V+F)$ of the break-even appraisal is read on golden rows of the ammonia case and of two tablet plants; cost leadership and
+differentiation are named from Porter (1980).  \emph{Integration.}  The break-even hydrogen price of a run, an engine row, is the highest hydrogen price at which the
+plant repays its capital at the declared product price; Williamson (1999 reprint, 17) and Lieberman (1991, \emph{J.\ Ind.\ Econ.}\ 39(5), 451) are cited.
+\emph{Contracts.}  The operating rate (the engine's stream factor) moves revenue, raw materials and utilities together, so the spread of the net present value over
+the rates is the volume exposure of the seller.  A take-or-pay clause on the feed obliges the plant to pay
+\begin{equation}\label{eq:cc-top}
+P_\mathrm{paid}=\max\bigl(C_\mathrm{RM}(u),\,m\,C_\mathrm{RM}(u_0)\bigr),
+\end{equation}
+where $u_0$ is the declared stream factor and $m$ the minimum paid share; the page forms it from the engine's bill, the engine runs no clause (Masten and Crocker 1985,
+\emph{Am.\ Econ.\ Rev.}\ 75(5), 1083, for the mechanism; Joskow 1987, \emph{Am.\ Econ.\ Rev.}\ 77(1), 168).  A formula price $p(h)=p_0+s\,\gamma\,(h-h_0)$ with the hydrogen per kilogram of product $\gamma$ is an
+input of the page, run by the engine; a share $s$ above one is an allocation of the general-expense factor of the costing method, not a commercial term.
+\emph{Geography.}  With the eight producers split between two regions (a declared construction), freight $\tau$ per tonne and one ad valorem duty $\delta$ on the
+customs value, the duty-paid delivered cost of producer $k$ in the other region is
+\begin{equation}\label{eq:cc-delivered}
+d_k=(c_k+\tau)(1+\delta),\qquad p_\mathrm{net}=\frac{P}{1+\delta}-\tau ,
+\end{equation}
+and $p_\mathrm{net}$ is the netback at the exporter's gate of the duty-paid price $P$.  With demands that do not react to price the equilibrium is a transport problem: product
+moves from the exporter to the importer one kilotonne at a time while the delivered cost of the exporter's next unit is below the cost of the local unit it displaces; a region whose
+demand exceeds its capacity imports the excess whatever the price.  The importer's price is the larger of its local marginal cost and the import parity $d_{k^{*}}$ of the marginal
+exporter; the price gap stays within freight and duty (equality when imports set the price) and exceeds them only when the exporter's capacity is used up; a test holds mass balance, capacity,
+the bound and the netback.  \emph{Licence, barriers, questions.}  The royalty row of \code{economics04} (a declared share of sales for a declared window) is an added line, possibly
+counted twice with the costing method's own allowance for patents and royalties; the entry band $g_k=f_k-c_k$ is the price rise an entrant needs over an incumbent's running price;
+the licensing, entry and capacity references (Arora 1997; Arora and Fosfuri 2003; Lieberman 1984, 1987a; Spence 1977; Dixit 1980; Ghemawat 1984; Porter 1979) are cited for what their titles
+and abstracts state.  Validity: the producers, the regions, the freight and the duty are constructions of the page; no cost of insurance, terminal or export duty is formed; the Official Journal
+and the tariff database were not read.
+Chapter: \code{tool=chemical-competition} of the EduTools Guide.
 
 \subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}
 
@@ -26226,6 +26627,44 @@ only while the molar volume of the contents does not drift, which it does when t
 perfectly mixed, ideal liquid (no heat of mixing), isothermal, one lumped inlet.  The Bode point of an integrator ($-90^\circ$) is a statement
 of the page, not a measurement.  Cases: \code{tutorials/ctrl/ctrl25\_tank\_imposed\_outflow\_step}, \code{ctrl26\_tank\_tracer\_step},
 \code{ctrl24\_tank\_two\_feeds\_step} and the Bode witness \code{ctrl19\_freq\_response\_cstr}.  Chapter: \code{tool=tank-response} of the EduTools Guide.
+
+\subsection{What a run proves and what it assumes: laws, declared assumptions and anchor rows}\label{sec:logic-and-measurement}
+
+A run says two kinds of sentence.  The first kind is true for any input.  The balances of mass and of each element close on every run
+(Section~\ref{sec:process-formulation}); in a unit at steady state the entropy generated cannot be negative,
+\begin{equation}\label{eq:lm-second-law}
+\dot S_\mathrm{gen} \ge 0,
+\end{equation}
+and the engine counts it per unit against a tolerance (\file{src/reporting/SecondLawLedger.cpp}).  Each judgement is written once per run as a
+\emph{law verdict} in \file{reports/laws/summary.csv} (\file{src/reporting/LawVerdicts.cpp}): the law, a severity (mass and elements are gross,
+energy, second law and exergy are alarms), the verdict HOLDS, VIOLATES, NOT\_JUDGED or NOT\_APPLICABLE with its reason, the value and its band.
+The element row prints the deviation of the worst element and the mass row a closure, so the verdict, not the value, is the common reading.
+The second kind of sentence depends on a \emph{declared assumption}: an isentropic efficiency
+\begin{equation}\label{eq:lm-efficiency}
+\dot W = \eta_\mathrm{s}\,\dot W_\mathrm{rev},\qquad 0<\eta_\mathrm{s}\le 1,
+\end{equation}
+that no law fixes (logic gives the ceiling at one, and the engine refuses a value above one at the input, \file{src/unitOperations/rotating/Turbine.cpp}),
+a correlation of the film coefficient, or a pair of interaction parameters.  The effect of an assumption on an answer is two numbers from two runs.
+For a duty $\dot Q$ and an overall coefficient $U$ made of resistances in series,
+\begin{equation}\label{eq:lm-attenuation}
+\frac{1}{U}=R_\mathrm{i}+R_\mathrm{w}+R_\mathrm{o},\qquad \alpha=\frac{\mathrm{d}\ln\dot Q}{\mathrm{d}\ln U},
+\end{equation}
+the attenuation $\alpha$ is below one at an operating point of moderate effectiveness, so a correlation uncertain by tens of per cent moves the duty by a few.
+An assumption can also change an answer in kind: a pair of liquid-liquid parameters scaled down on purpose turns a decanter's two liquids into one while
+every balance closes, and the stability certificate (Section~\ref{sec:stability-certificate}) proves the single liquid stable for the model and the parameters
+as stored.  The \emph{anchor rows} of a golden file carry a measured or a calculated number against which the engine's row is compared; their source is
+read from the case (a steam-table calculation is a hand check, a plant's purity a measurement), and a golden row without the word \code{anchor} pins what a
+run prints, not whether it is right.  Validity: the page counts the phase rule and reads no verdict of it from the engine; the scaled pairs are a damaged
+record, case-local, with the origin word \code{assumed}.  Cases: \code{tutorials/steady/power/rankine05\_condensing\_cycle},
+\code{tutorials/steady/heat/hxWorkflow2\_rate\_designed} and \code{hxWorkflow2b\_rate\_designed\_dittus\_boelter},
+\code{tutorials/steady/flash/vlle01\_waterButanol} and \code{vlle13} to \code{vlle16}, \code{tutorials/steady/distillation/column14\_klemola\_c4\_splitter}.
+Two more exhibits read where an assumption changes the answer in kind.  Near the critical point the volumes of three equations of state
+(SRK, Peng--Robinson, PC-SAFT) agree at a low-pressure state of water and spread by a factor of about two at 650\,K and 230\,bar, where the reference
+equation has one density root and PC-SAFT returns two (case \code{tutorials/props/compare/eosLadder01\_water\_methane\_against\_reference}; the
+percentage against the reference density waits for the molar-mass key of the engine's output).  For a sodium chloride brine the Davies law, which the
+engine's advisory calls indicative beyond an ionic strength of about one half, follows Pitzer--HMW closely when dilute and departs from it by a factor of
+several at 4 to 6\,mol/kg; Pitzer--HMW is itself held to the measured coefficients of Hamer and Wu (cases
+\code{tutorials/props/electrolyte/davies01\_band\_edge}, \code{pitzer\_gamma\_hamer\_wu}).  Chapter: \code{tool=logic-and-measurement} of the EduTools Guide.
 
 \section{Isothermal flash, vapour--liquid}\label{ch:flash}
 
@@ -27323,6 +27762,38 @@ substitution would have been fine.
 \end{intuition}
 
 % ---------------------------------------------------------------------
+\subsection{The principle of a unit operation: purity, recovery, separation factor, separating agent, equilibrium stage and countercurrent contact}\label{sec:unit-operation-principle}
+
+A separation takes a feed $F$ of component flows $n_{i,F}$ to two products $P$ and returns them with compositions that differ from the feed's.
+Two numbers are asked of each product: the \emph{purity} of the wanted component $A$, its mole fraction in the product, and its
+\emph{recovery}, the fraction of the feed's flow of $A$ that the product carries,
+\begin{equation}\label{eq:unit-purity-recovery}
+y_{A,P} = \frac{n_{A,P}}{n_P}, \qquad \rho_{A,P} = \frac{n_{A,P}}{n_{A,F}} .
+\end{equation}
+Either alone is trivial to reach by the choice of the cut; the separation made is measured by the \emph{separation factor} of two components $A$ and $B$ between the two
+products, the ratio of their mole ratios,
+\begin{equation}\label{eq:unit-separation-factor}
+S_{AB} = \frac{y_A / y_B}{x_A / x_B} .
+\end{equation}
+For two phases in equilibrium, $y_i = K_i x_i$, so that $S_{AB} = K_A/K_B = \alpha_{AB}$, the relative volatility: one \emph{equilibrium stage}, a piece of
+equipment whose outlets are in equilibrium at one temperature and pressure, makes the separation factor $\alpha$ and no more, whatever the cut.  The cut is fixed by the
+temperature or the vapour fraction, and the product of purity and recovery cannot both approach one in a single stage.  The second phase is made by a
+\emph{separating agent}: energy (heat added or removed, as in the flash and in distillation, where the boundary heat of the column is
+$Q_{\mathrm{reboiler}} + Q_{\mathrm{condenser}}$) or a material added to the system (a solvent, an adsorbent, a membrane).  Stages repeated with the two phases moving in
+opposite directions, \emph{countercurrent contact}, multiply the factors: at total reflux, $N$ stages of constant relative volatility give
+$S_{AB} = \alpha_{AB}^{\,N}$, so that the minimum number of stages for a specification is
+\begin{equation}\label{eq:unit-fenske}
+N_{\min} = \frac{\ln S_{AB}}{\ln \alpha_{AB}},
+\end{equation}
+the equation of Fenske.  A real stage reaches equilibrium only in part; the departure is the efficiency, or the height of the contact when the rate of transfer
+is written out.  Rating gives the equipment and asks the products; design gives the products and asks the equipment.  Validity: equation~\eqref{eq:unit-purity-recovery} and~\eqref{eq:unit-separation-factor} hold for any
+separation of two components; the equality $S = \alpha$ holds for the outlets of one equilibrium stage, and equation~\eqref{eq:unit-fenske} for a constant relative volatility
+and total reflux (the shortcut design of Section~\ref{ch:column-design}).  Source: the definitions are the textbook ones of the separation processes; the minimum-stage equation is Fenske
+(\emph{Ind.\ Eng.\ Chem.} 24 (1932) 482); the isothermal flash is Section~\ref{ch:flash}.  Engine: \file{src/unitOperations/separation/} (the flash, the shortcut column
+and the rigorous column publish the streams and the unit values the chapter reads).
+Cases: \code{flash01\_benzene\_toluene}, \code{shortcut01\_benzene\_toluene}, \code{column01\_benzene\_toluene}.  Chapter: \code{tool=unit-operation-principle} of the EduTools Guide.
+
+% ---------------------------------------------------------------------
 \section{Phase changer: the dome-crossing boiler / condenser}\label{ch:phase-changer}
 
 \begin{whatyoulllearn}
@@ -27814,6 +28285,57 @@ case at the two declared temperatures, the same numbers read twice.  Validity: t
 with one efficiency and saturated exits unless a knob says otherwise; the reference equation is held to its published check values and no experimental anchor
 is claimed for the cycle.  Source: Gao, Wu, Bell, Harvey and Lemmon, J.\ Phys.\ Chem.\ Ref.\ Data 52, 013102 (2023), for the fluid; the cycle relations are textbook
 (Smith, Van Ness and Abbott, 7th ed.).
+\paragraph{The live knobs and the two chained runs.}  The chapter's five knobs (evaporating temperature 240 to 283.15~K, condensing temperature 298.15 to 343.15~K, compressor
+isentropic efficiency 0.60 to 1.00, superheat and subcooling 0 to 10~K) are the largest box whose thirty-two corners all solve with the compressor outlet at most 725~K, the top of the
+equation's window, and a log with no \code{EXTRAPOLATED} line; the evaporating temperature starts at ammonia's normal boiling point (239.82~K) rounded up, so the evaporator is never under
+vacuum.  A temperature cannot be typed where the valve and the compressor need a pressure, so the page runs the properties case first, writes the two temperatures into the \code{T} lines of
+its \code{evap} and \code{cond} operations, and writes the two \code{psat} rows into the valve's \code{P} and the compressor's \code{P\_out}; the evaporator then prints the asked temperature
+to three decimals.  Superheat and subcooling replace \code{outletState} by \code{superheat} and \code{subcool} (\file{PhaseChanger.cpp}:437, :443).
+\paragraph{Diagrams, exergy and the utility record.}  The T-s diagram plots each state at its specific entropy, the entropy flow of the engine's entropy ledger divided by the mass flow, over the
+dome of the properties case (the same datum: the saturated liquid of the cycle has the properties case's $s_\mathrm{L}$); the log P-h diagram plots the three lengths of Eq.~\eqref{eq:hp-pph},
+the heat picked up, the work and the heat delivered per kilogram.  The exergy ledger prices each heat at the temperature of the unit against the surroundings $T_0$ and lists the exergy
+destroyed per unit; Eq.~\eqref{eq:hp-exergy} is its balance, and the page reads $T_0$ back from the ledger's own rows.  The utility record \file{data/standards/utilities/refrigerationNH3.dat} prices cold by
+a Carnot coefficient between its own temperature and the cooling-water return times a second-law fraction it declares; the chapter's run at the lowest evaporating temperature gives that fraction as a result.
+The volumetric cooling capacity of the working-fluid step is $\rho_\mathrm{V} q_\mathrm{e}$.
+\begin{align}
+  q_\mathrm{e} = h_3 - h_2, \quad w = h_4 - h_3, \quad q_\mathrm{c} &= h_4 - h_1 = q_\mathrm{e} + w, \label{eq:hp-pph}\\
+  \dot W = \dot E_\mathrm{cold} + \dot E_\mathrm{rej} &+ \sum_i \dot E_{\mathrm{d},i}, \label{eq:hp-exergy}\\
+  \varphi = \mathrm{COP}_\mathrm{c} / \mathrm{COP}_\mathrm{c,rev}, \qquad q_\mathrm{vol} &= \rho_\mathrm{V}\,(h_\mathrm{V} - h_\mathrm{L}). \label{eq:hp-fraction}
+\end{align}
+Validity: the ledger's exergy of the cold is a lower bound (the heat is priced at the stream's temperature, below the room that gives it); the compressor and the valve paths on the diagrams are
+the page's straight segments between engine states.
+
+\subsection{Cold from heat: the reversible bound, the pump against the compressor and the steam jet}\label{sec:cold-from-heat}
+The EduTool \emph{Cold from heat} (C776, slice B1, reduced form) answers whether spare steam can make cold, with the case
+\code{steady/power/heatPump02\_water\_vacuum\_cycle}: water on IAPWS-IF97 round \code{expansionValve} $\to$ \code{evaporator} $\to$ \code{compressor} $\to$
+\code{condenser} between 5 and 40~$^\circ$C (872.57~Pa and 7384.4~Pa), with two lines beside the loop, \code{liquidPump} and \code{motiveBoiler}.  Symbols:
+$T_\mathrm{g}$ the temperature of the heat source, $T_0$ that of the surroundings, $T_\mathrm{e}$ the cold level (K); $\dot Q_\mathrm{e}$ the cold and $\dot Q_\mathrm{g}$ the
+heat taken from the source (kW); $\zeta$ the heat ratio; $\omega$ the entrainment ratio of the ejector (kg of cold vapour per kg of motive steam).
+\paragraph{The reversible bound.}  A reversible heat engine between $T_\mathrm{g}$ and $T_0$ delivers $W = (1 - T_0/T_\mathrm{g})\dot Q_\mathrm{g}$; a reversible refrigerator
+between $T_\mathrm{e}$ and $T_0$ moves $\dot Q_\mathrm{e} = W\,T_\mathrm{e}/(T_0 - T_\mathrm{e})$.  Their product bounds every heat-driven refrigerator, whatever its fluid:
+\begin{equation}
+  \zeta_\mathrm{rev} = \frac{\dot Q_\mathrm{e}}{\dot Q_\mathrm{g}} = \left(1 - \frac{T_0}{T_\mathrm{g}}\right)\frac{T_\mathrm{e}}{T_0 - T_\mathrm{e}} .
+  \label{eq:cold-bound}
+\end{equation}
+The page takes $T_\mathrm{g}$ (400.3~K) and $T_0$ (308.15~K) from the supply temperature of the low-pressure steam record and the return temperature of the cooling-water record
+(\file{data/standards/utilities/}), and $T_\mathrm{e}$ from the evaporator of the run; the two factors are those of Section~\ref{sec:heat-pump-cycle} and of the exergy of heat.
+\paragraph{The pump against the compressor.}  The compressor does $\dot W = \dot m (h_\mathrm{out} - h_\mathrm{in})$ on a vapour; the pump, on the same mass of liquid across the
+same two pressures, does $\dot W = \dot V \Delta P/\eta$ (\file{src/unitOperations/rotating/Pump.cpp}), a work smaller by about the ratio of the two specific volumes.  The ratio of the
+two engine powers is the page's arithmetic.  An absorption machine pumps a solution of several times the refrigerant's mass, so the ratio is the upper end of the saving.
+\paragraph{Absorption: drawn, no number.}  The catalogue holds lithium bromide in water as a Pitzer pair at 25~$^\circ$C without temperature terms
+(\file{data/standards/parameters/Pitzer/pairs/Li-Br.dat}) and ammonia in water as a Henry constant fitted to the dilute end between 273 and 373~K
+(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37).  A chiller works far outside both, so the chapter draws the machine and shows no heat ratio of one; a
+published value enters only as a quotation of a verified reference.  The requests for the two models are named to the engine session (lithium bromide and water over the range of a chiller;
+ammonia and water at generator conditions).
+\paragraph{The steam jet.}  The ejector of Section~\ref{sec:laval-nozzle} is a one-dimensional model of a dry perfect gas with assumed efficiencies; its function returns the
+entrainment ratio $\omega$ that reaches the compression ratio of the run.  The heat ratio is the mixed product
+\begin{equation}
+  \zeta_\mathrm{jet} = \omega\,\frac{q_\mathrm{e}}{q_\mathrm{b}}, \label{eq:cold-jet}
+\end{equation}
+with $q_\mathrm{e}$ the cold per kg of cold vapour and $q_\mathrm{b}$ the boiler heat per kg of motive steam, both read from the run, and $\omega$ the model's.  Real motive steam expands wet, which the
+model does not carry, so $\zeta_\mathrm{jet}$ overstates the energy of the jet: an order of magnitude with a stated bias.
+Validity: the water surface is the IF97 formulation within its range (the evaporator at 278.15~K is far inside it); the bound belongs to no fluid; the jet's $\omega$ holds for a dry perfect gas and the three assumed efficiencies of the Laval chapter.
+The reference for the property surface is the IAPWS release R7-97(2012); the chapter's references were checked on 2026-12-20.
 
 \subsection{Material balance with reaction extent}
 
@@ -32524,6 +33046,34 @@ the corpus's own gas-and-ideal-liquid cases.
 
 % ---------------------------------------------------------------------
 \paragraph{The declared-reaction reactor and its starting point.}\label{sec:equil-start}  The \texttt{equilibriumReactor} solves the same problem over the extents of the reactions the case names, in $\ln n_i$.  Its start must have a positive inventory of every species, and a species absent from the feed is given a foothold along a reaction that produces it; every such reaction is tried, in both directions, and the one that leaves the smallest inventory largest is kept, so the converged answer does not depend on the order of the \texttt{reactions} list (witnesses \texttt{equil05\_order\_independent\_a} and \texttt{\_b}, identical goldens).  The start is refused only when no reaction can supply the species, and the refusal names those species with the reactions that touch them (witness \texttt{equil06\_refusal\_no\_carbon\_feed}: a reformer fed steam only).
+
+% ---------------------------------------------------------------------
+\subsection{Reaction equilibrium: the extent, the slope of $G$, the constant and the quotient}\label{sec:reaction-equilibrium-k}
+
+For a reaction written once with stoichiometric coefficients $\nu_i$ (negative for a reactant), the amounts of all species follow one number,
+the extent $\xi$,
+\begin{equation}\label{eq:rx-extent}
+n_i = n_i^{0} + \nu_i\,\xi .
+\end{equation}
+At fixed $T$ and $P$ the Gibbs energy of the contents is a function of $\xi$ alone, and its slope is the reaction Gibbs energy,
+\begin{equation}\label{eq:rx-slope}
+\Delta_r G \equiv \left(\frac{\partial G}{\partial \xi}\right)_{T,P} = \sum_i \nu_i\,\mu_i ,
+\end{equation}
+which is zero at the minimum.  With $\mu_i = \mu_i^{\circ} + R\,T\ln a_i$ the slope separates into a standard part and the logarithm of the
+quotient $Q = \prod_i a_i^{\nu_i}$,
+\begin{equation}\label{eq:rx-quotient}
+\Delta_r G = \Delta_r G^{\circ} + R\,T\ln Q = R\,T\ln\frac{Q}{K}, \qquad \Delta_r G^{\circ} = -R\,T\ln K = \Delta_r H^{\circ} - T\,\Delta_r S^{\circ},
+\end{equation}
+so that $K$, the value of $Q$ at equilibrium, depends on temperature alone, and the sign of $\ln(Q/K)$ gives the direction of change: $Q<K$ the
+extent grows, $Q>K$ it falls (Le Chatelier's principle is this statement read for a disturbance of a mixture at rest).  The element balances
+$\sum_i a_{ie}\,\nu_i = 0$ hold for every element $e$; the number of independent reactions is the number of species less the rank of the matrix of atoms.
+When the element potentials $\lambda_e$ are the unknowns, $\mu_i = \sum_e a_{ie}\lambda_e$ and equation~\eqref{eq:rx-slope} is zero by the element
+balances, which is what the Gibbs reactor of Section~\ref{ch:gibbs-reactor} uses.  Validity: ideal gases at the standard pressure of one bar; for a
+real mixture the activity is the fugacity over the standard pressure; the curve of $G$ against $\xi$ is not drawn.  Source: the textbook development
+(Smith, Van Ness and Abbott, \emph{Introduction to Chemical Engineering Thermodynamics}, 7th ed., 2005, Ch.~13).  Engine: \code{reactionGibbs}
+(standard enthalpy, entropy, Gibbs energy and $\ln K$ from the formation data) and the Gibbs reactor (\file{src/unitOperations/reactor/GibbsReactor.cpp}).
+Cases: \code{gibbs01\_water\_gas\_shift} and \code{reactionEquilibrium01\_water\_gas\_shift\_K}, whose two routes meet at one $K$ at $800$~K.
+Chapter: \code{tool=reaction-equilibrium} of the EduTools Guide.
 
 \subsection{Equilibrium maps and the temperature approach}\label{sec:gibbs-maps}
 
@@ -44840,6 +45390,19 @@ Stated plainly, because the boundary is a decision and not a to-do list:
 \end{itemize}
 
 % ---------------------------------------------------------------------
+\subsection{Water at the boiler and the pH of pure water}\label{sec:utilities-water-states}
+The utility ladder prices heat by the temperature at which a steam level condenses.  The latent heat of that condensation is the difference
+$\Delta h_\mathrm{vap}=h_\mathrm{V}-h_\mathrm{L}$ of the saturated enthalpies of the reference equation of water~\cite{IAPWS_R695}, and
+it falls to zero, together with the density difference $\rho_\mathrm{L}-\rho_\mathrm{V}$, as the saturation temperature approaches
+the critical temperature.  Above the critical pressure no state is two-phase: heated at constant pressure the water passes from liquid-like
+to vapour-like with continuous density and a maximum of the heat capacity, so a supercritical boiler has no boiling and no drum.  The
+engine prints these rows from \file{tutorials/props/thermo/steamLevels01\_utility\_ladder\_supercritical}; the chapter reads the golden
+rows and holds no experimental anchor beyond the equation's own check values.  The pH of pure water is the neutral value
+$\tfrac12\mathrm{p}K_\mathrm{w}$, solved by the engine from electroneutrality, and falls with temperature as $K_\mathrm{w}$ grows
+(\file{tutorials/props/electrolyte/neutralWater01\_pH\_against\_temperature}).  Validity: the pH rests on the engine's ionisation
+constant of water and on the Davies convention for the activity coefficient of the ions; the neutral value claims no measured anchor
+here.
+
 \section{Shortcut distillation: Fenske--Underwood--Gilliland}\label{ch:fug}
 
 \begin{figure}[ht]
@@ -45847,7 +46410,7 @@ Tables~1 and~2, transcribed in the case's \code{constant/reference/}.  Chapter: 
 
 \section{Distillation is not the villain: what the heat-pump chapter reads}\label{sec:not-the-villain}
 
-The chapter \code{tool=distillation-not-the-villain} of the EduTools Guide sets the measured i-butane/n-butane splitter of Klemola and Ilme
+The chapter \code{tool=column-exergy-heat-pump} of the EduTools Guide sets the measured i-butane/n-butane splitter of Klemola and Ilme
 \cite{Klemola1996} (\code{column14\_klemola\_c4\_splitter}) beside its twin with a mechanical-vapour-recompression heat pump
 (\code{column44\_klemola\_mvr}, Section~\ref{sec:mvr-heat-pump}) and reads the engine's second-law ledger of both (Section~\ref{sec:exergy}).  It
 runs nothing: the twin contains the 13-second column, so every number is read from a table written from the golden rows of the two cases and from the
@@ -45872,7 +46435,7 @@ utility and not a unit.  A small lift between the ends of a close-boiling column
 and three engine limits are stated on the page as the case states them: the column publishes neither its top vapour nor a reboiler fed by a stream, so
 the loop is built beside it; the ledger of the coil is negative, which no physical process allows; and the engine's own summary efficiency of the twin
 ignores the steam trim.  \emph{Source}: Klemola and Ilme, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 4579; Kiss, Flores Landaeta and Infante Ferreira,
-\emph{Energy} \textbf{47} (2012) 531--542, Tables~2 and~3.  Chapter: \code{tool=distillation-not-the-villain} of the EduTools Guide.
+\emph{Energy} \textbf{47} (2012) 531--542, Tables~2 and~3.  Chapter: \code{tool=column-exergy-heat-pump} of the EduTools Guide.
 \section{The packing laws against measured points: what the packings chapter reads}\label{sec:packing-correlations-chapter}
 
 The chapter \code{tool=packing-correlations} of the EduTools Guide puts the packing laws of Sections~\ref{sec:packing-anchor},
@@ -45905,7 +46468,36 @@ HETP section of the equilibrium-or-rate-based chapter, not by this one.
 Wang, Song, Seibert and Rochelle, Ind.\ Eng.\ Chem.\ Res.\ 55 (2016) 5373; Rocha, Bravo and Fair~\cite{RochaBravoFair1996}, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 1660; Tsai, Seibert, Eldridge and Rochelle,
 AIChE J.\ 57 (2011) 1173; Billet and Schultes~\cite{BilletSchultes1999}, Chem.\ Eng.\ Res.\ Des.\ 77 (1999) 498.  Chapter: \code{tool=packing-correlations} of the EduTools Guide.
 
+\section{Choosing the reboiler: what the chapter reads}\label{sec:reboiler-condenser-choice}
+
+The chapter \code{tool=reboiler-condenser-choice} of the EduTools Guide puts the two reboilers the design route sizes beside each other on one column and
+one duty.  The sizing is the engine's and is derived in Sections~\ref{sec:kettle-boiling} (the kettle: Mostinski's reduced-pressure law with Palen's pressure, bundle and mixture
+factors, the critical heat flux of a bundle and the vapour space) and~\ref{sec:thermosiphon-reboiler} (the vertical thermosiphon: the pressure balance of the loop, Chen's flow boiling, the sensible zone
+and the two limits); this section adds only the comparison.  Both cases are the same flowsheet to the last key, \code{column32\_kettle\_reboiler\_boiling} and
+\code{column32b\_thermosiphon\_reboiler}, and a test holds the column's rows and the condenser's equal.  The area of either route is
+\begin{equation}\label{eq:reboiler-area}
+A = \frac{|Q|}{U\,F\,\Delta T_\mathrm{lm}},
+\end{equation}
+with $U$ built from the boiling film, the heating-side film, the wall and the declared fouling; for the thermosiphon the tube has a boiling zone and a sensible zone, each with its own $U$,
+so the area is the sum of the two lengths and the quotient above holds for the whole tube only through an average.  The thermosiphon's loop closes when
+\begin{equation}\label{eq:reboiler-loop}
+\Delta P_\mathrm{leg} = \Delta P_\mathrm{static,2\phi} + \Delta P_\mathrm{acc} + \Delta P_\mathrm{f,boil} + \Delta P_\mathrm{f,sens} + \Delta P_\mathrm{f,in} + \Delta P_\mathrm{f,ret},
+\end{equation}
+and the circulation rate is the root of this balance; the page forms the sum of the six terms from the rows the design prints.  The condenser variants (step~8) are read from the same design route (Section~\ref{sec:condenser-zones}): the film of the condensing vapour is Nusselt's laminar film, on the outside of horizontal tubes in the shipped case,
+and the engine prints a warning where the film Reynolds number of a vertical arrangement leaves the laminar bound and another where the condensing vapour is a mixture whose vapour-side resistance is not credited.  The decision tables of step~9 carry engine rows only, each with the run it comes from.
+The page's own arithmetic is ratios of two engine rows, this sum, the difference of the
+steam and pool temperatures, and the area recovered from a duty, a coefficient and a temperature difference in the first problem.  The variants of the chapter (the steam level, the column pressure, the return line, the boiling law, and the condenser) are native runs of the two cases with one key changed,
+written by \code{bin/curate/c588\_reboiler\_runs.py}; the script stops if a run expected to be sized is refused and keeps the sentence the engine printed where it did not size an item.
+\emph{Validity.}  The cost of the area is the engine's single purchase curve for a shell-and-tube exchanger, which reads the area alone; below its fitted range the engine warns that the cost is extrapolated.
+The thermosiphon is limited by the critical heat flux of a vertical thermosiphon, by a mist bound on the mass flux and by the turbulent threshold of the tube friction factor; a horizontal thermosiphon, a pumped loop and
+the sizing of the lines are not modelled (Section~\ref{sec:thermosiphon-reboiler}).  The knob of the live card, the column pressure, is held to the range in which the column's own tray check reports no weeping, measured natively.
+\emph{Source}: Serth and Lestina, \emph{Process Heat Transfer}, 2nd ed.~\cite{SerthLestina2014}; Palen's design methods~\cite{Palen1988}; Chen's flow-boiling correlation~\cite{Chen1966}.
+Chapter: \code{tool=reboiler-condenser-choice} of the EduTools Guide.
+
 \section{Designing a network of columns}\label{ch:column-network}
+% The five tables and the shipped reboiler duty of this chapter are generated
+% (bin/curate/c560_column_network_tex.py) from the recorded engine runs.
+\input{theoryGuide-columnNetworkTables.tex}
 
 \begin{whatyoulllearn}
 Why the distillate rate of a column in a plant with a recycle is a result of the
@@ -45976,89 +46568,47 @@ design specification and swept.
 
 Every table is a recorded engine run of a scratch copy of a shipped case with
 one dict scalar moved (\file{bin/curate/c560\_column\_network\_table.py}); a
-point that did not converge is recorded as failed and is absent from the tables.
+point that did not converge is recorded as failed and carries no number in the
+tables.  Both plants are recorded on the full MESH model: in every converged run
+of the extractive plant the reboiler duty of the overall first law and the
+reboiler's own envelope on the stage traffic are one number (\columnNetworkShippedReboilerKW~kW in the
+run as shipped).
 
 \paragraph{Solvent circulation (the tear seed), reflux of the extractive column
 as shipped.}  Purity rises steeply with the solvent and flattens, while the
 extractive reboiler duty, the recovery reboiler and the solvent cooler keep
 rising:
 
-\begin{center}\small
-\begin{tabular}{@{}rrrrr@{}}
-\toprule
-seed [kmol/h] & converged [kmol/h] & $x_D$ ethanol & $Q_\mathrm{reb}$ extractive [kW] & $Q_\mathrm{reb}$ recovery [kW] \\
-\midrule
-20.0 & 21.00 & 0.91789 & 2437.7 & 682.5 \\
-40.0 & 41.00 & 0.95449 & 2489.6 & 739.9 \\
-60.0 & 61.00 & 0.97756 & 2573.1 & 765.7 \\
-90.0 & 91.00 & 0.99388 & 2725.0 & 778.4 \\
-119.5 & 120.50 & 0.99865 & 2876.7 & 790.7 \\
-150.0 & 151.00 & 0.99973 & 3032.7 & 805.9 \\
-200.0 & 201.00 & 0.99997 & 3293.5 & 826.8 \\
-300.0 & 301.00 & 0.99992 & 3830.3 & 853.3 \\
-\bottomrule
-\end{tabular}
-\end{center}
+\columnNetworkTableSolvent
 
 \paragraph{Reflux of the extractive column (solvent as shipped).}  In an
 extractive column more reflux gives a worse product above an optimum, because
 reflux dilutes the solvent on the stages, so $R=fR_\mathrm{min}$ has no meaning
 there:
 
-\begin{center}\small
-\begin{tabular}{@{}rrrr@{}}
-\toprule
-$R$ & $x_D$ ethanol & glycol in the distillate & $Q_\mathrm{reb}$ extractive [kW] \\
-\midrule
-0.5 & 0.99864 & $1.4\times10^{-5}$ & 1921.8 \\
-1.0 & 0.99892 & $4.3\times10^{-6}$ & 2400.0 \\
-1.5 & 0.99865 & $2.3\times10^{-6}$ & 2876.7 \\
-2.5 & 0.99746 & $1.2\times10^{-6}$ & 3828.5 \\
-4.0 & 0.99456 & $6.5\times10^{-7}$ & 5253.8 \\
-8.0 & 0.98347 & $2.9\times10^{-7}$ & 9051.4 \\
-\bottomrule
-\end{tabular}
-\end{center}
+\columnNetworkTableReflux
 
 \paragraph{The recovery column redesigned by the procedure.}  The engine's
 \code{shortcutColumn}, run on the recovery column's converged feed with water
 and ethylene glycol as keys, gives the minimum reflux; the shipped column runs at
 a multiple of it that the first table shows.
 
-\begin{center}\small
-\begin{tabular}{@{}rrrr@{}}
-\toprule
-$R/R_\mathrm{min}$ & $R$ & $N$ (Gilliland) & Kirkbride feed stage \\
-\midrule
-1.05 & 0.435 & 18.6 & 1.21 \\
-1.20 & 0.497 & 14.5 & 0.95 \\
-1.50 & 0.621 & 12.1 & 0.78 \\
-2.00 & 0.828 & 10.0 & 0.65 \\
-3.00 & 1.242 & 8.3 & 0.54 \\
-5.00 & 2.071 & 7.0 & 0.45 \\
-10.00 & 4.141 & 6.1 & 0.40 \\
-\bottomrule
-\end{tabular}
-\end{center}
+\columnNetworkTableShortcut
 
 The whole plant re-solved with the recovery column at a multiple of the
-shortcut's minimum reflux near $1.2$ and the feed stage swept:
+shortcut's minimum reflux near $1.2$ and the feed stage swept, with one row at
+an intermediate reflux.  The rigorous plant is the judge of the shortcut's
+design: at the procedure's own point (reflux 0.5, feed stage 5) the run stops
+without converging, and every converged run at that reflux or below cuts the
+recovery reboiler by about a third and leaves between $2.8\times10^{-3}$ and
+$7.8\times10^{-3}$ of water in the recycled glycol, which the extractive column
+pays for in product purity.  At reflux 1.0 the reboiler falls by a quarter with
+the recycle nearly as dry as shipped.  The shortcut sizes one column to its own
+key recoveries; the recycle carries what that column lets through.  A failed
+point is a limit of the solve from the case's starting profile, with converged
+runs on both sides of its feed stage:
 
-\begin{center}\small
-\begin{tabular}{@{}rrrrrr@{}}
-\toprule
-$R$ & $N$ & feed stage & $Q_\mathrm{reb}$ recovery [kW] & water in the recycled glycol & plant $x_D$ ethanol \\
-\midrule
-2.00 & 20 & 10 & 790.7 & $4.9\times10^{-8}$ & 0.99865 \\
-0.50 & 20 & 10 & 501.6 & $1.0\times10^{-4}$ & 0.99854 \\
-0.50 & 20 & 5 & 501.5 & $2.1\times10^{-6}$ & 0.99865 \\
-0.50 & 20 & 3 & 501.5 & $6.5\times10^{-7}$ & 0.99865 \\
-0.50 & 20 & 15 & 505.7 & $3.6\times10^{-3}$ & 0.99492 \\
-0.50 & 12 & 4 & 502.1 & $5.0\times10^{-4}$ & 0.99812 \\
-0.45 & 20 & 5 & 491.9 & $9.5\times10^{-6}$ & 0.99864 \\
-\bottomrule
-\end{tabular}
-\end{center}
+\columnNetworkTableRecovery
 
 \paragraph{Pressure of the high-pressure column.}  With the shipped recycle kept
 the pair goes off specification as the pressure falls; with the recycle re-set by
@@ -46067,29 +46617,7 @@ printed compositions) both columns' duties fall as the pressure rises, and the
 price is the temperature of the high-pressure reboiler (runs recorded before the
 sourced latent heats of 2026-12; the shipped point now gives $2912 + 1471$~kW):
 
-\begin{center}\small
-\begin{tabular}{@{}llrrrrr@{}}
-\toprule
-$P_\mathrm{HP}$ [bar] & recycle kept & $D_\mathrm{HP}$ [kmol/h] & $x_\mathrm{HP}$ & products (MeOH / acetone) & $Q_\mathrm{reb}$ LP + HP [kW] & $T_\mathrm{bot,HP}$ [K] \\
-\midrule
-3.0000 & shipped & 34.89 & 0.619 & 0.8599 / 0.8592 & 2871 + 1326 = 4197 & 362.8 \\
-3.0000 & balance & \multicolumn{5}{l}{did not converge (recorded as failed)} \\
-5.0000 & shipped & 34.89 & 0.535 & 0.9178 / 0.9169 & 2872 + 1379 = 4251 & 382.7 \\
-5.0000 & balance & 54.87 & 0.541 & 0.9998 / 0.9988 & 3546 + 2119 = 5665 & 384.6 \\
-5.0000 & balance & 56.36 & 0.540 & 1.0000 / 0.9990 & 3599 + 2175 = 5774 & 384.6 \\
-7.5000 & shipped & 34.89 & 0.463 & 0.9675 / 0.9665 & 2874 + 1427 = 4301 & 401.0 \\
-7.5000 & balance & 41.40 & 0.466 & 1.0000 / 0.9990 & 3095 + 1673 = 4768 & 402.1 \\
-7.5000 & balance & 41.85 & 0.465 & 1.0000 / 0.9990 & 3111 + 1690 = 4801 & 402.1 \\
-10.1325 & shipped & 34.89 & 0.408 & 1.0000 / 0.9990 & 2877 + 1468 = 4344 & 416.2 \\
-10.1325 & balance & 34.89 & 0.408 & 1.0000 / 0.9990 & 2877 + 1468 = 4344 & 416.2 \\
-10.1325 & balance & 34.89 & 0.408 & 1.0000 / 0.9990 & 2877 + 1468 = 4344 & 416.2 \\
-15.0000 & shipped & 34.89 & 0.329 & 1.0000 / 0.9990 & 2898 + 1520 = 4419 & 436.4 \\
-15.0000 & balance & 28.48 & 0.333 & 0.9999 / 0.9989 & 2660 + 1274 = 3934 & 436.4 \\
-15.0000 & balance & 28.73 & 0.333 & 1.0000 / 0.9990 & 2670 + 1284 = 3953 & 436.4 \\
-10.1325 & below the balance & 32.00 & 0.407 & 0.9856 / 0.9847 & 2777 + 1357 = 4134 & 415.6 \\
-\bottomrule
-\end{tabular}
-\end{center}
+\columnNetworkTablePressure
 
 \subsection*{Validity and what is in-sample}
 
@@ -46097,10 +46625,11 @@ The thermodynamics is a regression used outside its data: both glycol pairs are
 auto-promoted regressions (the water and glycol pair graded severe), and the
 acetone and methanol record is fitted near atmospheric pressure and used at ten
 times that with an ideal-gas vapour; read the shapes of the curves.  The
-extractive plant runs constant molar overflow (its duties are the overall first
-law); the pressure-swing pair runs the full MESH model.  One variable is moved at
-a time and no annual cost is computed: the procedure's design is better than the
-shipped one, not optimal.  No sequencing study of alternative column orders is
+extractive plant and the pressure-swing pair both run the full MESH model (each
+reboiler duty equals its own envelope on the stage traffic).  One variable is
+moved at a time and no annual cost is computed: the recovery column at the
+intermediate reflux is better than the shipped one, not optimal, and the
+shortcut's own design point is not a converged run.  No sequencing study of alternative column orders is
 run, and the pressure-swing pair is not heat-integrated.  The optimisation of the
 number of trays and of the feed tray as a mixed-integer nonlinear programme is
 the subject of Viswanathan and Grossmann~\cite{ViswanathanGrossmann1990,
@@ -51554,6 +52083,80 @@ country's chart of accounts is imposed.  Worked cases: \code{economics01\_esteri
 (unlevered) and \code{economics03\_startup\_years} (a loan).
 
 % ---------------------------------------------------------------------
+% ---------------------------------------------------------------------
+\subsection{The books of a plant, from zero}\label{sec:economics-from-zero}
+
+The chapter reads the three statements of Section~\ref{sec:plant-books} on one small plant, a spray dryer making a powder, for ten years, and
+changes one number at a time.  It derives nothing a neighbouring section has derived: the cost of manufacture, the discounting sum, the break-even relations and the capital cost are in Chapter~\ref{ch:economics}.  What it adds is the reading
+order, and the three statements together with the identities that tie them to one another and to the appraisal.  The plant is one ladder of
+three runs of the engine, each a block more than the one before: the working capital as one line, the working capital itemised, a loan.  Every
+account is a row the engine publishes with its own label and sentence.  Years run $t=1-N_c,\dots,N$ as in the cash flow, year~0 the end of
+construction; the notation is that of Section~\ref{sec:plant-books}.
+
+\paragraph{The three statements.}  The \emph{income statement} runs from the revenue $R_t$ to the profit after tax through the variable and fixed
+costs, the royalty, $\mathrm{EBITDA}_t$ (earnings before interest, tax, depreciation and amortisation), the depreciation $D_t$, the interest $I_t$ and the tax $T_t$;
+its taxable income is $\mathrm{PBT}_t=\mathrm{EBITDA}_t-D_t-I_t$ and the profit after tax is
+$\mathrm{PAT}_t=\mathrm{PBT}_t-T_t$ (the rows are written at \code{src/postProcessing/PlantBooks.cpp:280-287}).  The \emph{cash-flow statement} starts from
+the profit after tax, adds back $D_t$ because it was never paid, adds the working-capital movement, the investing flows (the capital out before
+year~1, the sale in the last year) and the financing flows (the draw and the repayment of a declared loan), and ends at the closing cash
+$\mathrm{Cash}_t=\mathrm{Cash}_{t-1}+\text{flows}_t$ (opening and closing cash at \code{PlantBooks.cpp:175-178}).  The \emph{balance sheet} lists in every year what the
+plant owns, the net fixed assets, the land, the stocks, the receivables, the cash reserve and the closing cash, and what funds it, the payables, the loan
+balance and the equity.
+
+\paragraph{Identity 1: the balance sheet balances.}  In every year
+\begin{equation}
+  A_t \;=\; \underbrace{B_t+L_t+W^{\mathrm{inv}}_t+W^{\mathrm{rec}}_t+W^{\mathrm{res}}_t+W^{\mathrm{und}}_t+\mathrm{Cash}_t}_{\text{what the plant owns}}
+  \;=\; \underbrace{W^{\mathrm{pay}}_t+K_t}_{\text{liabilities}} + \underbrace{S_t+\mathrm{RE}_t}_{\text{equity}}, \label{eq:efz-balance}
+\end{equation}
+where $B_t$ is the net fixed assets (cost less accumulated depreciation), $L_t$ the land, $W^{\mathrm{inv}}_t$, $W^{\mathrm{rec}}_t$, $W^{\mathrm{res}}_t$ and $W^{\mathrm{und}}_t$ the
+working-capital stocks, receivables, cash reserve and undivided line, $W^{\mathrm{pay}}_t$ the payables, $K_t$ the loan balance, $S_t$ the share capital paid in and
+$\mathrm{RE}_t$ the retained earnings.  The two sides are not forced equal: the left side is summed from the asset accounts
+(\code{PlantBooks.cpp:201}), the right from the liabilities and the equity (\code{:208}), and the difference of every year is published as a row and tracked as the
+worst relative error over the years (\code{:229}).  They agree because the retained earnings roll forward by the net profit,
+$\mathrm{RE}_t=\mathrm{RE}_{t-1}+\mathrm{PAT}_t+(\text{result on disposal and its tax})_t$ (no dividends are paid; checked at \code{:232}, \code{:183-185}), and because the cash
+carries every flow of the cash-flow statement.
+
+\paragraph{Identity 2: the cash ties to the appraisal.}  The cash the statements move equals, in every year, the cash flow that the net
+present value discounts:
+\begin{equation}
+  \underbrace{\mathrm{CFO}_t+\mathrm{CFI}_t+\mathrm{draw}_t-\mathrm{repaid}_t}_{\text{cash-flow statement}} \;=\; \mathrm{CF}_t^{\mathrm{appraisal}}, \label{eq:efz-cash-tie}
+\end{equation}
+where $\mathrm{CFO}_t$ and $\mathrm{CFI}_t$ are the operating and investing cash and $\mathrm{CF}_t^{\mathrm{appraisal}}$ is the appraisal's cash flow of the year,
+the equity cash flow when a loan is declared (\code{PlantBooks.cpp:169-170}).  Two further checks are printed beside it: the EBIT of the income statement
+equals the appraisal's taxable income (\code{:234-240}), and the owners' flows sum to the closing cash plus the dividends less the capital paid in (\code{:247-253}).
+The engine reports the worst relative error of each identity, in the summary line of \code{PlantBooks.cpp:338}, and the suite holds each to rounding; they are the
+reason a student may trust a row: two descriptions of the same money, written by different code, agree.
+
+\paragraph{Validity and limits.}  The depreciation is straight line over the depreciable life, $D_t=F/N_d$ (\code{src/postProcessing/EconomicsPass.cpp:1895-1896}); any other word
+in the case's \code{depreciation} entry is announced and replaced by straight line (\code{EconomicsPass.cpp:2995-3009}).  The books are those of one plant on constant prices, without
+dividends, deferred tax or loss carry-forward: a loss year earns a tax credit or none, as the case's \code{taxOnLoss} says.  The engine refuses what has no meaning: an
+appraisal with no yearly rows, or a loan schedule of another length than the cash flow (\code{PlantBooks.cpp:53-58}); a loan share outside the open interval $(0,1)$,
+because a share of 1 leaves the owners nothing invested and an equity return on nothing has no meaning (\code{EconomicsPass.cpp:1400-1409}); and, in the sensitivity block, a rate or a fraction outside its range
+(\code{EconomicsPass.cpp:2685-2694}).  The depreciation, the discounting and the working capital follow the textbook relations of~\cite{Turton};
+the engine's own cost factors are those of Section~\ref{sec:plant-books}.  The ten-year plant and its prices are author-set teaching
+assumptions, announced as such by the engine, so the returns the chapter reads are those of the assumptions and validate nothing about spray drying.
+
+\subsection{From product to investment: the capacity, the economic potential and the order of the decisions}\label{sec:product-to-investment}
+
+A plant is first the boundary of Section~\ref{sec:process-formulation} with two lists across it, what is bought and what is sold, on the basis of one
+year.  The \emph{production capacity} is the quantity of the product made in a year, the mass flow $\dot m$ of the product stream multiplied by the
+hours $H$ in which the plant is on stream, $H = f\,H_0$ with the stream factor $f$ and $H_0 = 8760$~h; every hourly flow of raw material, utility and
+product is multiplied by the same hours, so that one number sizes every annual figure.  The \emph{economic potential} is the first economic test, made on the
+input-output structure alone, before any equipment is chosen,
+\begin{equation}\label{eq:p2i-economic-potential}
+\mathrm{EP} = R - C_{\mathrm{RM}}, \qquad R = 3600\,f\,H_{0}\sum_{\mathrm{p}} p_{\mathrm{p}}\,\dot m_{\mathrm{p}}, \qquad C_{\mathrm{RM}} = 3600\,f\,H_{0}\sum_{\mathrm{f}} p_{\mathrm{f}}\,\dot m_{\mathrm{f}},
+\end{equation}
+with the prices $p$ in EUR per kilogram and the flows in kilogram per second; for one priced product and one priced feed it is positive exactly when
+$\dot m_{\mathrm{p}}/\dot m_{\mathrm{f}} > p_{\mathrm{f}}/p_{\mathrm{p}}$.  Every decision taken afterwards adds cost to $C_{\mathrm{RM}}$ and removes none, so a
+negative potential is a verdict on the route, not on the equipment.  The \emph{hierarchy of decisions} (Douglas, 1985, 1988) orders the rest by the size of the
+money each moves: the route and the input-output structure, then the recycle structure, the separation and the energy integration.  What is bought once
+(the capital, $C_{\mathrm{TCI}}$ of Section~\ref{ch:cost-guthrie}) and what is paid every year (the cost of manufacture, $C_{\mathrm{OP}}$) are the two lists of
+the appraisal of this chapter, and the multiple $\theta = C_{\mathrm{OP}}/C_{\mathrm{TCI}}$ says which of them the decision rests on.  Validity: the potential is a
+screening figure for a plant with priced streams; a stream with no declared price contributes nothing to $R$.  Source: the cost of manufacture, the capital
+and the discounted cash flow follow \cite{Turton}; the hierarchy follows Douglas (1985, 1988).  Engine: \file{src/postProcessing/EconomicsPass.cpp} (the
+gross margins $R - C_{\mathrm{RM}}$ and $R - C_{\mathrm{RM}} - C_{\mathrm{UT}}$ of the appraisal block).  Case: \code{economics01\_esterification\_dcf}.
+Chapter: \code{tool=product-to-investment} of the EduTools Guide.
+
 \section{Turton bare-module costing}\label{ch:cost-guthrie}
 
 \begin{whatyoulllearn}
@@ -51805,6 +52408,11 @@ Geological Survey Bulletin 2131 (1995).
 
 \bibitem{BinnewiesMilke2002} Binnewies, M., \& Milke, E.,
 \emph{Thermochemical Data of Elements and Compounds}, 2nd ed., Wiley-VCH (2002).
+
+\bibitem{Span2000N2} R.~Span, E.~W.~Lemmon, R.~T Jacobsen, W.~Wagner and
+  A.~Yokozeki, A Reference Equation of State for the Thermodynamic Properties
+  of Nitrogen for Temperatures from 63.151 to 1000\,K and Pressures to
+  2200\,MPa, \emph{J.\ Phys.\ Chem.\ Ref.\ Data} 29 (2000) 1361--1433.
 
 \bibitem{Renon} Renon, H., \& Prausnitz, J. M., ``Local Compositions in
 Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
@@ -52177,11 +52785,6 @@ and ternary data (Tables 1--3) the Lee--Kesler--Pl\"ocker case is compared with.
 A Reference Equation of State with an Associating Term for the Thermodynamic
 Properties of Ammonia, \emph{J. Phys. Chem. Ref. Data} \textbf{52} (2023) 013102.
 
-\bibitem{Span2000N2} R.~Span, E.~W.~Lemmon, R.~T Jacobsen, W.~Wagner and
-  A.~Yokozeki, A Reference Equation of State for the Thermodynamic Properties
-  of Nitrogen for Temperatures from 63.151 to 1000\,K and Pressures to
-  2200\,MPa, \emph{J.\ Phys.\ Chem.\ Ref.\ Data} 29 (2000) 1361--1433.
-
 \bibitem{GVL} Golub, G. H., \& Van Loan, C. F.,
 \emph{Matrix Computations}, 4th ed., Johns Hopkins University Press,
 2013. Reference for the Gauss elimination with partial pivoting used
@@ -52300,6 +52903,21 @@ design of distillation processes for homogeneous azeotropic mixtures,'' \emph{In
 Res.}\ \textbf{48}(14), 6749--6764 (2009).  doi:\code{10.1021/ie900143e}.  Read: superstructure (a),
 loose/tight steps, eq.~12 and 17.
 
+\bibitem{ViswanathanGrossmann1993a} Viswanathan, J., \& Grossmann, I. E., ``Optimal feed
+locations and number of trays for distillation columns with multiple feeds,''
+\emph{Ind. Eng. Chem. Res.}\ \textbf{32}(11), 2942--2949 (1993).
+doi:\code{10.1021/ie00023a069}.  Cited by title: the text was not read.
+
+\bibitem{ViswanathanGrossmann1993b} Viswanathan, J., \& Grossmann, I. E., ``An alternate
+MINLP model for finding the number of trays required for a specified separation
+objective,'' \emph{Comput. Chem. Eng.}\ \textbf{17}(9), 949--955 (1993).
+doi:\code{10.1016/0098-1354(93)80076-y}.  Cited by title: the text was not read.
+
+\bibitem{ViswanathanGrossmann1990} Viswanathan, J., \& Grossmann, I. E., ``A combined
+penalty function and outer-approximation method for MINLP optimization,''
+\emph{Comput. Chem. Eng.}\ \textbf{14}(7), 769--782 (1990).
+doi:\code{10.1016/0098-1354(90)87085-4}.  Cited by title: the text was not read.
+
 \bibitem{AuditNOMAD4} Audet, C., Le Digabel, S., Rochon Montplaisir, V.,
 \& Tribes, C., ``Algorithm 1027: NOMAD version 4: nonlinear optimization
 with the MADS algorithm'', \emph{ACM Trans. Math. Software} (2022),
@@ -52398,6 +53016,18 @@ $\ln\mu = A + B/T$ form, as given in Reid, Prausnitz \& Poling, 4th ed.\
 339--355, 1925, and Tammann, G. \& Hesse, W., \emph{Z. Anorg. Allg.
 Chem.}\ \textbf{156}, 245--257, 1926.  The three-constant
 $\ln\mu = A + B/(T-C)$ form; Choupo's \code{Vogel} model.
+
+\bibitem{Thiele1939} Thiele, E.W., ``Relation between catalytic
+activity and size of particle'', \emph{Ind.\ Eng.\ Chem.} \textbf{31} (1939)
+916.  The pellet balance Eq.~\eqref{eq:pellet-balance}, the modulus
+Eq.~\eqref{eq:thiele-char} and the closed forms
+Eqs.~\eqref{eq:eta-slab}--\eqref{eq:eta-sphere}.
+
+\bibitem{WeiszPrater1954} Weisz, P.B.\ and Prater, C.D., ``Interpretation of
+measurements in experimental catalysis'', \emph{Advances in Catalysis}
+\textbf{6} (1954) 143.  The observable criterion Eq.~\eqref{eq:weisz-prater},
+which removes the intrinsic rate constant that a diffusion-limited experiment
+cannot measure.
 
 \bibitem{ChemSep} Kooijman, H. A. \& Taylor, R., the ChemSep
 pure-component database.  Distributed under the Artistic License 2.0
@@ -52572,23 +53202,11 @@ acetic acid esterification with methanol and methyl acetate hydrolysis'',
 rate law, Table 11), the adsorption constants (Table 10), the UNIQUAC parameters
 they were regressed with (Tables 2--3), and the independent $K_a$ of Eq.~17.
 
-\bibitem{Thiele1939} Thiele, E.W., ``Relation between catalytic
-activity and size of particle'', \emph{Ind.\ Eng.\ Chem.} \textbf{31} (1939)
-916.  The pellet balance Eq.~\eqref{eq:pellet-balance}, the modulus
-Eq.~\eqref{eq:thiele-char} and the closed forms
-Eqs.~\eqref{eq:eta-slab}--\eqref{eq:eta-sphere}.
-
 \bibitem{Aris1957} Aris, R., ``On shape factors for irregular particles~---
 I.\ The steady state problem.\ Diffusion and reaction'', \emph{Chemical
 Engineering Science} \textbf{6} (1957) 262.  The volume-to-surface length
 $\Lambda$ of Eq.~\eqref{eq:thiele-generalised}, on which the three geometries
 nearly collapse onto one $\eta(\phi)$ curve.
-
-\bibitem{WeiszPrater1954} Weisz, P.B.\ and Prater, C.D., ``Interpretation of
-measurements in experimental catalysis'', \emph{Advances in Catalysis}
-\textbf{6} (1954) 143.  The observable criterion Eq.~\eqref{eq:weisz-prater},
-which removes the intrinsic rate constant that a diffusion-limited experiment
-cannot measure.
 
 \bibitem{Danckwerts1970} Danckwerts, P. V., \emph{Gas--Liquid Reactions}, McGraw-Hill, New York, 1970.
 
@@ -53305,21 +53923,6 @@ Res.}\ \textbf{35} (1996) 1660--1667.
 transfer columns with dumped and arranged packings: updated summary of the
 calculation method of Billet and Schultes'', \emph{Trans.\ IChemE} \textbf{77}
 Part~A (1999) 498--504.  Eqs.~(5)--(16), (23)--(44) and Tables~1--3.
-
-\bibitem{ViswanathanGrossmann1990} Viswanathan, J., \& Grossmann, I. E., ``A combined
-penalty function and outer-approximation method for MINLP optimization,''
-\emph{Comput. Chem. Eng.}\ \textbf{14}(7), 769--782 (1990).
-doi:\code{10.1016/0098-1354(90)87085-4}.  Cited by title: the text was not read.
-
-\bibitem{ViswanathanGrossmann1993a} Viswanathan, J., \& Grossmann, I. E., ``Optimal feed
-locations and number of trays for distillation columns with multiple feeds,''
-\emph{Ind. Eng. Chem. Res.}\ \textbf{32}(11), 2942--2949 (1993).
-doi:\code{10.1021/ie00023a069}.  Cited by title: the text was not read.
-
-\bibitem{ViswanathanGrossmann1993b} Viswanathan, J., \& Grossmann, I. E., ``An alternate
-MINLP model for finding the number of trays required for a specified separation
-objective,'' \emph{Comput. Chem. Eng.}\ \textbf{17}(9), 949--955 (1993).
-doi:\code{10.1016/0098-1354(93)80076-y}.  Cited by title: the text was not read.
 
 \bibitem{Luyben2008} Luyben, W. L., ``Comparison of extractive distillation and
 pressure-swing distillation for acetone-methanol separation,'' \emph{Ind. Eng.
@@ -54677,6 +55280,36 @@ the still's unrouted distillate recorded as an external outlet
 (0.889\,kg), and the campaign closing to $10^{-15}$ with every element
 independently balanced.
 \end{tutoriallink}
+
+\subsection{Steam distillation: two liquids boiling under one vapour}\label{sec:steam-distillation}
+The EduTool \emph{Steam distillation} (C674) reads the case \code{props/thermo/steamDistillation01\_benzene\_water}: water and benzene on the catalogue NRTL pair
+\cite{Renon} fitted to measured mutual solubilities and tie lines, with an ideal-gas vapour.  Symbols: $P$ the pressure of the still (Pa);
+$P^\mathrm{sat}_\mathrm{W}$, $P^\mathrm{sat}_\mathrm{A}$ the vapour pressures of pure water and of the pure organic (Pa); $T_3$ the three-phase boiling temperature (K);
+$x_i\gamma_i$ the activity of each liquid in its own phase; $y_\mathrm{A}$, $y_\mathrm{W}$ the mole fractions in the vapour; $M_\mathrm{W}$, $M_\mathrm{A}$ the molar masses (kg/kmol);
+$z_\mathrm{A}$ the mole fraction of the organic in the charge; $V/F$ the vapour fraction.
+\paragraph{As implemented.}  With two liquid phases and a vapour in equilibrium, each component has one fugacity in the three phases.  For an ideal-gas vapour,
+\begin{equation}
+  P = x_\mathrm{W}\gamma_\mathrm{W} P^\mathrm{sat}_\mathrm{W}(T_3) + x_\mathrm{A}\gamma_\mathrm{A} P^\mathrm{sat}_\mathrm{A}(T_3), \label{eq:steamdist-engine}
+\end{equation}
+with water taken in the water-rich liquid and the organic in the organic-rich liquid.  The engine reaches this state by two routes.  The operation \code{phaseSplitScan}
+with \code{phaseSet VLLE} solves one isothermal three-phase flash per grid temperature (\file{src/unitOperations/flash/IsothermalFlash.cpp}, direct minimisation of the Gibbs energy with a
+vapour, a water-rich and an organic-rich liquid); for two components at fixed pressure the phase rule leaves the three phases one temperature, so the scan brackets $T_3$
+between the last grid value with two liquids and the first with vapour.  The operation \code{propertyScan1D} with \code{T\_bubble} returns, at every composition inside the miscibility gap, the temperature
+found by a bisection on the appearance of vapour in that same flash, 0.02~K wide, and the vapour evaluated 0.05~K above it (\file{src/propertyOps/PropertyEvaluator.cpp}, \code{findHetero}).
+\paragraph{The hand rule.}  When the two liquids are nearly pure, $x_i\gamma_i \to 1$ and Equation~\ref{eq:steamdist-engine} becomes the rule of the textbooks,
+\begin{equation}
+  P = P^\mathrm{sat}_\mathrm{W}(T_3) + P^\mathrm{sat}_\mathrm{A}(T_3), \qquad y_\mathrm{A} = \frac{P^\mathrm{sat}_\mathrm{A}}{P}, \qquad
+  \frac{m_\mathrm{W}}{m_\mathrm{A}} = \frac{y_\mathrm{W} M_\mathrm{W}}{y_\mathrm{A} M_\mathrm{A}}, \label{eq:steamdist-hand}
+\end{equation}
+the last being the mass of steam that leaves with each unit mass of organic.  The page evaluates the rule by one linear interpolation of the sum of the two vapour-pressure laws
+(operations \code{psat\_atm}, \code{psat\_50kPa}) to the pressure; this and the ratios are the page's arithmetic.  While both liquids are present the temperature and the vapour are fixed; the
+organic-rich liquid of a charge with $z_\mathrm{A} < y_\mathrm{A}$ is used up first, at $V/F = z_\mathrm{A}/y_\mathrm{A}$ when the water-rich liquid is taken as pure water.
+\paragraph{Numbers of the case.}  At 101\,325~Pa the scan brackets $T_3$ between 342.44 and 342.46~K and the composition scan returns 342.47~K; the first vapour holds 0.7013 of benzene (0.7006 by the
+composition scan).  The hand rule gives 342.26~K, about 0.2~K lower, the activities of Equation~\ref{eq:steamdist-engine} being slightly below one.  Pure water boils at 373.12~K and pure benzene at 353.25~K at that
+pressure.  The steam ratio is 0.0982~kg per kg of benzene.  At 50~kPa the bracket is 324.00 to 324.05~K and the vapour holds 0.7418 of benzene.
+\paragraph{Validity and source.}  The pair was fitted to mutual solubilities (Jou and Mather, doi 10.1021/je034033g) and tie lines; its record quotes, as a point judged against the model and kept out of the fit,
+the boiling of water with benzene at 69.25~$^\circ$C with 8.83 weight per cent of water in the distillate (Young, \emph{J.\ Chem.\ Soc., Trans.}\ 81 (1902), p.~710): 342.40~K against the bracket above, and 8.94 weight per cent
+from the engine's vapour.  The 50~kPa state stands uncompared.  The vapour is an ideal gas; every row is an equilibrium state, so the steam that heats the charge and the efficiency of vaporisation of a real still are outside the model and add to the steam ratio.  The grids of the case are the windows in which the three-phase search answers the charge at every grid value; what it publishes outside them is in the README of the case.
 
 \section{Residue curve maps}\label{ch:residue-curves}
 

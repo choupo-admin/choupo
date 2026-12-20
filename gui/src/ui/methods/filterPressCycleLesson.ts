@@ -80,6 +80,10 @@ export const PRESS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Constant-pressure cake filtration",
+    defines: [
+      { id: "ruth-law", name: "Ruth's law",
+        terms: ["Ruth's law", "Ruth law"] },
+    ],
     body: "The filtrate crosses two resistances in series: the cloth, of resistance \\(R_m\\), which does "
       + "not change, and the cake, whose resistance grows in proportion to the mass of solids deposited, "
       + "\\(c_S V\\).  Darcy's law for the two in series, at the constant pressure drop \\(\\Delta p\\) and "
@@ -94,7 +98,7 @@ export const PRESS_STEPS: readonly LessonStep[] = [
     formula: String.raw`K_p = \frac{\mu\,\alpha\,c_S}{A^2\,\Delta p} \qquad B = \frac{\mu\,R_m}{A\,\Delta p} \qquad \frac{t_f}{V} = \frac{K_p}{2}\,V + B \qquad t_f = \frac{K_p}{2}\,V^2 + B\,V`,
     where: [
       { sym: "K_p", means: "Cake constant of the press.", unit: "s/m6" },
-      { sym: "\\mu", means: "Dynamic viscosity of the filtrate.", unit: "Pa·s" },
+      { sym: "\\mu", means: "Dynamic viscosity of the filtrate.", unit: "Pa s" },
       { sym: "\\alpha", means: "Specific resistance of the cake, a property of the solid and the pressure.",
         unit: "m/kg" },
       { sym: "c_S", means: "Mass of cake solids deposited per volume of filtrate.", unit: "kg/m3" },

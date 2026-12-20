@@ -1213,7 +1213,8 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/TreeOfChemistryTool.tsx": 1,
     "gui/src/ui/methods/VanHeerdenTool.tsx": 1,
     "gui/src/ui/methods/WegsteinCobweb.tsx": 1,
-    "gui/src/ui/methods/WhatIsEntropyTool.tsx": 2,
+    "gui/src/ui/methods/WhatIsEntropyTool.tsx": 1,
+    "gui/src/ui/methods/whatIsEntropyLesson.ts": 1,  # the sentence on the ideal-gas enthalpy moved word for word from the page (C747)
     "gui/src/ui/methods/WhatIsExergyTool.tsx": 2,
     "gui/src/ui/methods/adsorptionIsothermsLesson.ts": 1,
     "gui/src/ui/methods/approachToEquilibriumLesson.ts": 6,

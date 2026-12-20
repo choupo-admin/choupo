@@ -183,6 +183,7 @@ export function stepRows(n: number): Row[] {
       eng("largest approach to flooding", gold("sized", "kpi", "splitter", "floodApproach_max"), "-", s),
     ];
     case 7: return [
+      pg("reflux over the shortcut's minimum", rOverRmin(), "-", c),
       pl("Murphree efficiency of the plant, an input of the case", declared("murphreeEfficiency"), "-", m),
       pl("overall efficiency of the plant (ideal trays over real trays)", plantGeom("overallEfficiency"), "%", m),
       pl("point efficiency of the plant", plantGeom("pointEfficiency"), "%", m),

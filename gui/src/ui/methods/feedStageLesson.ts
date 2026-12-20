@@ -61,7 +61,7 @@ export const FEED_STAGE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Optimum feed stage on the McCabe-Thiele diagram",
-    body: "Stages are counted from the top. With a total condenser the vapour leaving stage 1 "
+    body: "Stages are counted from the top. With a {@total-condenser|total condenser} the vapour leaving stage 1 "
       + "has the distillate composition, and the reboiler is stage \\(N\\), whose liquid is the "
       + "bottoms. Under constant molar overflow the liquid and vapour flows are constant within "
       + "each section, so the compositions of the streams passing between two stages, the liquid "
@@ -90,26 +90,26 @@ x_{N_F} &\le x_I < x_{N_F - 1}
 \end{aligned}`,
     where: [
       { sym: "y_{j+1}", means: "Light-key mole fraction of the vapour rising from stage j+1 to stage j.",
-        unit: "dimensionless" },
-      { sym: "x_j", means: "Light-key mole fraction of the liquid leaving stage j.", unit: "dimensionless" },
+        unit: "-" },
+      { sym: "x_j", means: "Light-key mole fraction of the liquid leaving stage j.", unit: "-" },
       { sym: "j", means: "Stage number, counted from the top; the reboiler is stage N.", unit: "stage number" },
       { sym: "R", means: "Reflux ratio: liquid returned to the top divided by distillate taken off, L/D.",
-        unit: "dimensionless" },
-      { sym: "x_D", means: "Light-key mole fraction of the distillate.", unit: "dimensionless" },
+        unit: "-" },
+      { sym: "x_D", means: "Light-key mole fraction of the distillate.", unit: "-" },
       { sym: "N_F", means: "The feed stage, counted from the top.", unit: "stage number" },
       { sym: "L'", means: "Molar flow of liquid below the feed.", unit: "kmol/h" },
       { sym: "V'", means: "Molar flow of vapour below the feed, the boil-up.", unit: "kmol/h" },
       { sym: "B", means: "Molar flow of the bottoms.", unit: "kmol/h" },
-      { sym: "x_B", means: "Light-key mole fraction of the bottoms.", unit: "dimensionless" },
+      { sym: "x_B", means: "Light-key mole fraction of the bottoms.", unit: "-" },
       { sym: "D", means: "Molar flow of the distillate.", unit: "kmol/h" },
       { sym: "q", means: "Feed quality: the moles of liquid the feed adds to the feed stage per mole of feed.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "F", means: "Molar flow of the feed.", unit: "kmol/h" },
-      { sym: "x_I", means: "Abscissa of the intersection of the two operating lines.", unit: "dimensionless" },
+      { sym: "x_I", means: "Abscissa of the intersection of the two operating lines.", unit: "-" },
       { sym: "x_{N_F}", means: "Light-key mole fraction of the liquid leaving the feed stage.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_{N_F - 1}", means: "Light-key mole fraction of the liquid leaving the stage above the feed stage.",
-        unit: "dimensionless" },
+        unit: "-" },
     ],
     note: "Validity: constant molar overflow, which holds when the molar latent heats of the "
       + "components are close and heat effects are small. The engine's model with stage energy "
@@ -145,20 +145,20 @@ x_{N_F} &\le x_I < x_{N_F - 1}
       + "stops the run with a message naming both values. The page reads \\(q\\) from the column's own traffic, as the "
       + "balance around the feed stage gives it.",
     formula: String.raw`\begin{aligned}
-q &= \frac{H_{V} - H_F}{H_{V} - H_{L}}\\[6pt]
+q &= \frac{h_{V} - h_F}{h_{V} - h_{L}}\\[6pt]
 y &= \frac{q}{q-1}\,x - \frac{z}{q-1}\\[6pt]
 q &= \frac{V' + B - R\,D}{F}
 \end{aligned}`,
     where: [
-      { sym: "H_{V}", means: "Molar enthalpy of the feed composition as saturated vapour at its {@dew-point|dew point}, at the column pressure.",
+      { sym: "h_{V}", means: "Molar enthalpy of the feed composition as saturated vapour at its {@dew-point|dew point}, at the column pressure.",
         unit: "J/mol" },
-      { sym: "H_F", means: "Molar enthalpy of the feed as it arrives.", unit: "J/mol" },
-      { sym: "H_{L}", means: "Molar enthalpy of the feed composition as saturated liquid at its bubble point, at the column pressure.",
+      { sym: "h_F", means: "Molar enthalpy of the feed as it arrives.", unit: "J/mol" },
+      { sym: "h_{L}", means: "Molar enthalpy of the feed composition as saturated liquid at its bubble point, at the column pressure.",
         unit: "J/mol" },
-      { sym: "y", means: "Ordinate of the q-line: vapour mole fraction of the light key.", unit: "dimensionless" },
-      { sym: "x", means: "Abscissa of the q-line: liquid mole fraction of the light key.", unit: "dimensionless" },
-      { sym: "z", means: "Light-key mole fraction of the feed.", unit: "dimensionless" },
-      { sym: "\\psi", means: "Molar vapour fraction of a two-phase feed, from its flash.", unit: "dimensionless" },
+      { sym: "y", means: "Ordinate of the q-line: vapour mole fraction of the light key.", unit: "-" },
+      { sym: "x", means: "Abscissa of the q-line: liquid mole fraction of the light key.", unit: "-" },
+      { sym: "z", means: "Light-key mole fraction of the feed.", unit: "-" },
+      { sym: "\\psi", means: "Molar vapour fraction of a two-phase feed, from its flash.", unit: "-" },
     ],
     note: "The third relation is the page's: the total balance below the feed, with the engine's "
       + "published boil-up. Where the run publishes its enthalpic q the example prints both.",
@@ -174,7 +174,7 @@ q &= \frac{V' + B - R\,D}{F}
       + "stages just below the feed change the composition very little. With the feed below the "
       + "optimum the staircase stays on the rectifying line past the intersection and the short "
       + "steps are above the feed. In both cases fewer stages do useful work and both products "
-      + "are less pure. At a fixed distillate rate the light-key balance ties the two purities, "
+      + "are less pure. At a fixed distillate rate the light-key balance ties the two {@purity|purities}, "
       + "so one number measures the loss; the page uses the distillate purity. The textbook "
       + "states the same penalty at fixed purities and reflux as extra stages. The engine's "
       + "column is a rating model, with \\(N\\) and \\(N_F\\) as inputs, so the penalty appears "
@@ -184,10 +184,10 @@ q &= \frac{V' + B - R\,D}{F}
     formula: String.raw`\Delta x_D(N_F) = x_D^{\max} - x_D(N_F), \qquad D\,x_D + B\,x_B = F\,z`,
     where: [
       { sym: "\\Delta x_D", means: "Loss of distillate purity at feed stage N_F against the best feed stage of the sweep.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_D^{\\max}", means: "The highest distillate purity over the feed stages of the sweep.",
-        unit: "dimensionless" },
-      { sym: "N", means: "The number of equilibrium stages of the column, the reboiler included; "
+        unit: "-" },
+      { sym: "N", means: "The number of {@equilibrium-stage|equilibrium stages} of the column, the reboiler included; "
           + "the total condenser is outside the count.", unit: "stages" },
     ],
     note: "The best feed stage of the sweep is found on integer stages; when two neighbouring "
@@ -215,16 +215,16 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
 \varepsilon(N_F) &= \frac{Q_\mathrm{reb}(N_F)}{Q_\mathrm{reb}^{*}} - 1
 \end{aligned}`,
     where: [
-      { sym: "g", means: "The pair of specification residuals; the designSpec drives both to zero.",
-        unit: "dimensionless" },
+      { sym: "g", means: "The pair of specification {@residual|residuals}; the designSpec drives both to zero.",
+        unit: "-" },
       { sym: "x_D^{*}", means: "The specified light-key mole fraction of the distillate.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_{B,HK}", means: "Mole fraction of the heavy key in the bottoms the column reaches.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_{B,HK}^{*}", means: "The specified heavy-key mole fraction of the bottoms.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\varepsilon", means: "Excess of the reboiler duty at feed stage N_F over the least duty of the sweep, "
-          + "as a fraction (the page prints it in per cent).", unit: "dimensionless" },
+          + "as a fraction (the page prints it in per cent).", unit: "-" },
       { sym: "Q_\\mathrm{reb}", means: "Reboiler duty the engine computed at that feed stage.",
         unit: "kW" },
       { sym: "Q_\\mathrm{reb}^{*}", means: "The least reboiler duty over the recorded feed stages.", unit: "kW" },
@@ -247,7 +247,7 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
       + "next, and with the feed too low the same block appears above it. The page reads both "
       + "quantities from the engine's stage profile of each recorded column: the gap between the "
       + "feed composition and the liquid on the feed stage, and the length of the block of "
-      + "nearly constant composition next to it. The block is counted with a tolerance stated "
+      + "nearly constant composition next to it. The block is counted with a {@convergence-criterion|tolerance} stated "
       + "under the table, so its length is a definition of the page. For a binary mixture, "
       + "matching the composition and crossing the intersection select the same stage or its "
       + "neighbour. For a multicomponent mixture the liquid on a stage cannot equal the feed in "
@@ -256,14 +256,14 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
     where: [
       { sym: "L_{f-1}", means: "Molar flow of liquid leaving the stage above the feed stage.",
         unit: "kmol/h" },
-      { sym: "x_{f-1}", means: "Light-key mole fraction of that liquid.", unit: "dimensionless" },
+      { sym: "x_{f-1}", means: "Light-key mole fraction of that liquid.", unit: "-" },
       { sym: "V_{f+1}", means: "Molar flow of vapour arriving from the stage below the feed stage.",
         unit: "kmol/h" },
-      { sym: "y_{f+1}", means: "Light-key mole fraction of that vapour.", unit: "dimensionless" },
+      { sym: "y_{f+1}", means: "Light-key mole fraction of that vapour.", unit: "-" },
       { sym: "L_f", means: "Molar flow of liquid leaving the feed stage.", unit: "kmol/h" },
-      { sym: "x_f", means: "Light-key mole fraction of the liquid on the feed stage.", unit: "dimensionless" },
+      { sym: "x_f", means: "Light-key mole fraction of the liquid on the feed stage.", unit: "-" },
       { sym: "V_f", means: "Molar flow of vapour leaving the feed stage.", unit: "kmol/h" },
-      { sym: "y_f", means: "Light-key mole fraction of that vapour.", unit: "dimensionless" },
+      { sym: "y_f", means: "Light-key mole fraction of that vapour.", unit: "-" },
     ],
     note: "A profile is recorded for every feed stage of the first sweep; the other sweeps record "
       + "the duty and the reflux.",
@@ -293,10 +293,10 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
     where: [
       { sym: "N_R", means: "Stages of the rectifying section, above the feed.", unit: "stages" },
       { sym: "N_S", means: "Stages of the stripping section, below the feed.", unit: "stages" },
-      { sym: "z_{HK}", means: "Mole fraction of the heavy key in the feed.", unit: "dimensionless" },
-      { sym: "z_{LK}", means: "Mole fraction of the light key in the feed.", unit: "dimensionless" },
-      { sym: "x_{LK,B}", means: "Mole fraction of the light key in the bottoms.", unit: "dimensionless" },
-      { sym: "x_{HK,D}", means: "Mole fraction of the heavy key in the distillate.", unit: "dimensionless" },
+      { sym: "z_{HK}", means: "Mole fraction of the heavy key in the feed.", unit: "-" },
+      { sym: "z_{LK}", means: "Mole fraction of the light key in the feed.", unit: "-" },
+      { sym: "x_{LK,B}", means: "Mole fraction of the light key in the bottoms.", unit: "-" },
+      { sym: "x_{HK,D}", means: "Mole fraction of the heavy key in the distillate.", unit: "-" },
       { sym: "N_G", means: "Stage count of the shortcut column, from Gilliland's correlation.", unit: "stages" },
       { sym: "N_F^{\\mathrm{K}}", means: "Kirkbride's feed stage carried onto the column of N stages.",
         unit: "stage number" },
@@ -366,7 +366,7 @@ export const FEED_STAGE_LIMITS: readonly { id: string; title: string; body: stri
   },
   {
     id: "equilibrium-stages",
-    title: "Ideal stages",
+    title: "Stages assumed ideal",
     body: "Each stage is an equilibrium stage. With a Murphree efficiency below one the number "
       + "of trays scales and the intersection rule is unchanged; the duties shown carry an "
       + "efficiency of one.",

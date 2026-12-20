@@ -36,7 +36,7 @@ import { WHY_LIMITS, WHY_QUIZ, WHY_STEPS } from "./fixtures/lessonSkeletonWhy.js
 const wrap = (n: ReactNode): string =>
   renderToStaticMarkup(createElement(MantineProvider, null, n));
 const draw = (doc: LessonDoc): string =>
-  wrap(createElement(LessonDocument, { tool: "why-did-it-not-dry", doc }));
+  wrap(createElement(LessonDocument, { tool: "dryer-diagnosis", doc }));
 const anchors = (html: string): string[] =>
   [...html.matchAll(/data-lesson-anchor="(\w+)"/g)].map((m) => m[1]!);
 

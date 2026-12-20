@@ -100,7 +100,7 @@ describe("the declared-pathways lesson", () => {
   });
 
   it("states the bound: the declared answer is a CONSTRAINED minimum", () => {
-    expect(all(3)).toContain(String.raw`constrained minimum of the same \(G\)`);
+    expect(all(3)).toContain(String.raw`constrained minimum of the same \(\dot G\)`);
     expect(prose(step(3).formula!)).toContain(String.raw`\ge`);
   });
 

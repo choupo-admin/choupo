@@ -70,7 +70,7 @@ export const PATHWAYS_STEPS: readonly LessonStep[] = [
       + "constant/reactions, each a stoichiometry.  The outlet moves only along those reactions, "
       + "\\(n = n_0 + \\nu^{\\top}\\xi\\); the engine imposes this as the conservation laws that the declared "
       + "set leaves intact, and drives each declared reaction to its own {@equilibrium-constant|equilibrium constant} through the "
-      + "residual \\(\\ln Q_j - \\ln K_j\\) (EquilibriumReactor.cpp).  Every \\(K_j\\) comes from the same "
+      + "{@residual|residual} \\(\\ln Q_j - \\ln K_j\\) (EquilibriumReactor.cpp).  Every \\(K_j\\) comes from the same "
       + "formation data the Gibbs reactor minimises over (pureSolidPhase::reactionEquilibrium, which is "
       + "Reaction::equilibrium itself for a reaction with no pure solid).  The engine evaluates \\(K_j\\) on "
       + "the ideal-gas rung and forms \\(Q_j\\) from mole fractions and the pressure ratio \\(P/P^\\circ\\); "
@@ -78,11 +78,11 @@ export const PATHWAYS_STEPS: readonly LessonStep[] = [
       + "engine solves for the logarithms of the outlet amounts and recovers \\(\\xi\\) from them, which "
       + "changes the route to the solution and leaves the equilibrium unchanged; a species at "
       + "\\(10^{-14}\\) of the feed is resolved and not lost to a subtraction.",
-    formula: String.raw`\min_{n \ge 0}\; G(T,P,n) \quad \text{subject to} \quad A\,n = b
+    formula: String.raw`\min_{n \ge 0}\; \dot G(T,P,n) \quad \text{subject to} \quad A\,n = b
 \qquad\text{versus}\qquad
 n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \ln K_j(T)`,
     where: [
-      { sym: "G", means: "the total Gibbs energy of the outlet mixture, the function the Gibbs reactor "
+      { sym: "\\dot G", means: "the total Gibbs energy flow of the outlet mixture, the function the Gibbs reactor "
         + "minimises", unit: "J/s" },
       { sym: "T", means: "the temperature of the reactor and of the stream that leaves it", unit: "K" },
       { sym: "P", means: "the reactor pressure", unit: "Pa" },
@@ -96,7 +96,7 @@ n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \l
         + "one column per species, negative for a reactant and positive for a product" },
       { sym: "\\xi", means: "the vector of reaction extents, one per declared reaction; negative for a "
         + "reaction that runs backward from the feed", unit: "mol/s" },
-      { sym: "\\nu_{ji}", means: "the stoichiometric coefficient of species i in reaction j" },
+      { sym: "\\nu_{ji}", means: "the {@stoichiometric-coefficient|stoichiometric coefficient} of species i in reaction j" },
       { sym: "i", means: "the species index" },
       { sym: "j", means: "the reaction index, over the declared reactions only" },
       { sym: "y_i", means: "the outlet mole fraction of species i" },
@@ -143,11 +143,11 @@ n = n_0 + \nu^{\top}\xi, \quad \sum_i \nu_{ji}\,\ln\frac{y_i\,P}{P^{\circ}} = \l
       + "methanation omitted the reactor converts 61 % of the carbon monoxide fed to methanol and forms no "
       + "methane (Example 2).  Every outlet the declared list reaches conserves every atom, so it is an "
       + "outlet the Gibbs reactor can also reach; the reverse does not hold once a reaction is omitted.  The "
-      + "minimum of \\(G\\) over a subset cannot lie below the minimum over the whole set, so the declared "
-      + "equilibrium is a constrained minimum of the same \\(G\\) and the Gibbs result is its lower bound.",
+      + "minimum of \\(\\dot G\\) over a subset cannot lie below the minimum over the whole set, so the declared "
+      + "equilibrium is a constrained minimum of the same \\(\\dot G\\) and the Gibbs result is its lower bound.",
     formula: String.raw`\xi_\mathrm{methanation} \equiv 0
 \qquad\implies\qquad
-\min_{\xi}\; G\!\left(T,P,\,n_0 + \nu^{\top}\xi\right) \;\ge\; \min_{n \ge 0,\; A n = b} G(T,P,n)`,
+\min_{\xi}\; \dot G\!\left(T,P,\,n_0 + \nu^{\top}\xi\right) \;\ge\; \min_{n \ge 0,\; A n = b} \dot G(T,P,n)`,
     where: [
       { sym: "\\xi_\\mathrm{methanation}", means: "the extent of the methanation reaction, fixed at zero by "
         + "leaving the reaction off the list", unit: "mol/s" },

@@ -3394,6 +3394,23 @@ if [ "$#" -eq 0 ]; then
     fi
     rm -f /tmp/lsym.$$
 
+    #  EduTool NOTATION gate (C722 slice G): a symbol may change meaning between
+    #  domains, never inside one.  The gas constant on one basis, h/s/g glossed
+    #  molar or specific with a unit that agrees, a heat rate with the domain's
+    #  symbol, one case of concentration, one loading, one activation energy;
+    #  every violation present today is pinned (lesson_notation_debt.tsv) and
+    #  the file only shrinks.  File reading; its --selftest is the nightly tier.
+    gate_exec "$ROOT/bin/curate/check_lesson_notation.py" > /tmp/lnot.$$ 2>&1
+    if [ $? = 0 ]; then
+        printf "PASS  %-40s  (%s)\n" "lesson-notation-gate" "$(grep -m1 '^check_lesson_notation: OK' /tmp/lnot.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_lesson_notation.py)\n" "lesson-notation-gate"
+        cat /tmp/lnot.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/lnot.$$
+
     #  EduTool REFERENCES gate (DEV.md 4c C259 (a)): every bibliographic
     #  reference a lesson page prints carries the record of how it was
     #  verified (Crossref, a PDF read, a catalogue, an official page), every
@@ -7686,6 +7703,20 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/gateself.$$
+
+    # The notation gate's own self-test (C722): six synthetic entries, each must
+    # fire exactly its rule, and three ratchet arms; nightly tier.
+    if nightly_defer check_lesson_notation_selftest; then
+        :
+    elif gate_exec "$ROOT/bin/curate/check_lesson_notation_selftest.py" > /tmp/lnotself.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "lesson-notation-selftest" "$(tail -1 /tmp/lnotself.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_lesson_notation_selftest.py)\n" "lesson-notation-selftest"
+        cat /tmp/lnotself.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/lnotself.$$
 
     # THE CASE A STUDENT TAKES AWAY RUNS ALONE (contract K4, design 7b): one
     # case per tutorial family exported through the tool's own path, run with

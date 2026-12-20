@@ -40,7 +40,7 @@ import { useMemo, useState } from "react";
 import { Box, Group, SegmentedControl, Table, Text } from "@mantine/core";
 
 import {
-  componentBalance, glassGeometry, kValue, stageBalance,
+  componentBalance, feedFlow, flowText, glassGeometry, kValue, stageBalance,
   type ColourMode, type GlassColumn as GlassModel, type GlassTray,
 } from "../../case/glassColumn.js";
 import { gradientColor, gradientCss } from "../plotting/palette.js";
@@ -48,13 +48,7 @@ import { OriginMark } from "./origin.js";
 
 const RAMP = "viridis" as const;
 const num = (v: number, d = 3): string => (Number.isFinite(v) ? v.toFixed(d) : "-");
-/** A flow in kmol/h with three significant digits, so a pilot's 0.05 kmol/h is not drawn as 0 (review 2026-12-18, 3.1). */
-export const flowText = (v: number): string => {
-  if (!Number.isFinite(v)) return "-";
-  if (v === 0) return "0";
-  const a = Math.abs(v);
-  return a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : Number(v.toPrecision(3)).toString();
-};
+export { flowText };
 
 export type Pick = { kind: "stage"; stage: number } | { kind: "condenser" };
 
@@ -246,9 +240,13 @@ export default function GlassColumn({ model, mode: mode0 = "composition", pick: 
         </text>
       </svg>
       <Text size="xs" c="dimmed" data-caption="figure" mt={4}>
-        Colour, arrow widths, duties, flood gauges and the feed tray are the engine&apos;s numbers for this run.
-        The glass highlight, the bubbles and the exchanger shapes are decoration; the liquid layer on a tray is drawn
-        at a constant depth{showRating ? " (not the clear-liquid head)" : ""}. A drawn tray is an equilibrium stage.
+        Colour, arrow widths, duties, flood gauges{geo.trays.some((t) => t.backupFraction !== undefined) ? ", downcomer levels" : ""} and the feed tray are the engine&apos;s numbers for this run
+        {feedFlow(model).feedOrigin === "page" ? " (the feed arrow is the page's sum D + B)" : ""}.
+        The glass highlight, the bubbles, the exchanger shapes, the pipe runs and the liquid level drawn in the reboiler are decoration.
+        {geo.trays.some((t) => t.liquidIsEngine)
+          ? " The liquid layer on a tray is the declared weir height plus the engine's weir crest, enlarged four times against the tray spacing."
+          : " The liquid layer on a tray is drawn at a constant depth (not the clear-liquid head)."}
+        {" "}A drawn tray is an equilibrium stage.
         {!model.hasTraffic && " The stage flows L and V are not published by this model, and none is drawn."}
       </Text>
       <PickCard model={model} pick={pick} />

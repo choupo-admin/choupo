@@ -64,7 +64,7 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Counter-current absorber",
     body: "The gas feed enters below the bottom stage and the solvent above the top stage.  "
-      + "An ideal stage delivers a gas and a liquid in equilibrium with each other.  Stages "
+      + "An {@equilibrium-stage|ideal stage} delivers a gas and a liquid in equilibrium with each other.  Stages "
       + "are numbered from the top, as in the engine's absorber unit "
       + "(src/unitOperations/separation/Absorber.cpp): the lean solvent, of solute mole "
       + "fraction \\(x_0\\), enters stage 1 and the clean gas, \\(y_1\\), leaves it; the gas "
@@ -138,7 +138,7 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
       + "support.",
     formula: String.raw`y_{j+1} = \frac{L}{V}\,x_j + y_1 - \frac{L}{V}\,x_0`,
     derivation: [
-      { step: "Solute-free flows and mole ratios (the textbook's exact form).  The carrier "
+      { step: "Solute-free flows and {@mole-ratio|mole ratios} (the textbook's exact form).  The carrier "
         + "gas and the solvent cross the column unchanged, so the balance in mole ratios is "
         + "a straight line at any concentration.",
         eq: String.raw`Y_{j+1} = \frac{L'}{V'}\,X_j + Y_1 - \frac{L'}{V'}\,X_0 \qquad Y = \frac{y}{1-y} \qquad X = \frac{x}{1-x}` },
@@ -176,7 +176,7 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
     title: "Minimum liquid-to-gas ratio",
     body: "For a required fraction absorbed, a lower solvent rate lowers the slope of the "
       + "operating line until the line meets the equilibrium line.  At the point of contact "
-      + "the driving force is zero and the number of stages is infinite: that slope is the "
+      + "the {@driving-force|driving force} is zero and the number of stages is infinite: that slope is the "
       + "minimum liquid-to-gas ratio.  With straight lines the contact is at the rich end, "
       + "where the liquid leaving stage \\(N\\) is in equilibrium with the gas feed, "
       + "\\(x_N = y_{N+1}/K\\).",
@@ -404,7 +404,7 @@ export const KREMSER_LIMITS: readonly { id: string; title: string; body: string 
   },
   {
     id: "ideal-stages",
-    title: "Ideal stages",
+    title: "Stages assumed ideal",
     body: "N is a count of ideal equilibrium stages.  A real tray column needs an "
       + "efficiency; a packed column needs the count converted to a height through an HTU "
       + "or an {@hetp|HETP}, which depends on the packing, the flows and the system.  That "

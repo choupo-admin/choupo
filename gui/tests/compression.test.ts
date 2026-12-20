@@ -389,7 +389,7 @@ describe("compression: the chapter is one section per quantity or method", () =>
     expect(step(4).formula).toContain(String.raw`\frac{n-1}{n} = \frac{a}{\eta_p}`);
     expect(step(5).formula).toContain(String.raw`\eta_s = \frac{r^{a}-1}{r^{a/\eta_p}-1}`);
     expect(step(6).formula).toContain(String.raw`T_2 = T_1\,r^{(n-1)/n}`);
-    expect(step(7).formula).toContain(String.raw`Z = \frac{P\,M}{\rho\,R_\mathrm{u}\,T}`);
+    expect(step(7).formula).toContain(String.raw`Z = \frac{P\,M}{\rho\,R_\mathrm{g}\,T}`);
     expect(step(8).formula).toContain("R^{1/N}");
     expect(step(9).formula).toContain(String.raw`\frac{m\ln R}{R^{m}-1}`);
   });

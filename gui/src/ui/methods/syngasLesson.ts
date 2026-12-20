@@ -109,17 +109,17 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "no reaction list and no rate enter.  This is the model of a reformer whose catalyst brings the gas "
       + "close to equilibrium at the tube exit; the departure of a real outlet from equilibrium is the temperature "
       + "approach of the chapter on the Gibbs reactor, and the minimisation itself is the subject of the "
-      + "chapter on element potentials.  The duty Q the reactor publishes is the enthalpy flow of the outlet "
-      + "minus that of the feed, both on the elements datum, so a positive Q is heat supplied to the gas.  The "
+      + "chapter on element potentials.  The duty \\(\\dot Q\\) the reactor publishes is the enthalpy flow of the outlet "
+      + "minus that of the feed, both on the elements datum, so a positive \\(\\dot Q\\) is heat supplied to the gas.  The "
       + "steam-to-carbon ratio S/C of the feed is the molar flow of steam per mole of methane.",
-    formula: String.raw`Q = H_\mathrm{out}(T) - H_\mathrm{in}(T_\mathrm{feed}), \qquad \mathrm{S/C} = \frac{n_{\ce{H2O}}}{n_{\ce{CH4}}}`,
+    formula: String.raw`\dot Q = \dot H_\mathrm{out}(T) - \dot H_\mathrm{in}(T_\mathrm{feed}), \qquad \mathrm{S/C} = \frac{n_{\ce{H2O}}}{n_{\ce{CH4}}}`,
     where: [
-      { sym: "Q", means: "the reactor duty: positive is heat supplied to the "
+      { sym: "\\dot Q", means: "the reactor duty: positive is heat supplied to the "
         + "gas, negative is heat removed", unit: "kW" },
-      { sym: "H_\\mathrm{out}", means: "the enthalpy flow of the outlet at the "
+      { sym: "\\dot H_\\mathrm{out}", means: "the enthalpy flow of the outlet at the "
         + "reactor temperature, elements datum", unit: "kW" },
       { sym: "T", means: "the reactor temperature", unit: "K" },
-      { sym: "H_\\mathrm{in}", means: "the enthalpy flow of the feed at its own "
+      { sym: "\\dot H_\\mathrm{in}", means: "the enthalpy flow of the feed at its own "
         + "temperature, the same datum", unit: "kW" },
       { sym: "T_\\mathrm{feed}", means: "the feed temperature", unit: "K" },
       { sym: "\\mathrm{S/C}", means: "the steam-to-carbon ratio: moles of steam "
@@ -151,12 +151,12 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "oxidation two and CO2 reforming one, and the equilibrium gas departs from those values because the "
       + "water-gas shift runs inside the reformer as well, so that the steam reformer at S/C 3 reads 5.74.  "
       + "Example 1 runs the three routes on the same methane.",
-    formula: String.raw`H_\mathrm{out}(T_\mathrm{ad}) = H_\mathrm{in}(T_\mathrm{feed})`,
+    formula: String.raw`\dot H_\mathrm{out}(T_\mathrm{ad}) = \dot H_\mathrm{in}(T_\mathrm{feed})`,
     where: [
       { sym: "T_\\mathrm{ad}", means: "the adiabatic outlet temperature, which "
         + "the engine solves for", unit: "K" },
     ],
-    note: "The adiabatic mode word and its residual, the enthalpy out less the enthalpy in, driven to zero by a "
+    note: "The adiabatic mode word and its {@residual|residual}, the enthalpy out less the enthalpy in, driven to zero by a "
       + "{@newton-method|Newton iteration} on T, are in GibbsReactor.cpp (solve).  An adiabatic reactor publishes no duty, so "
       + "the Q column is blank for it.",
   },
@@ -176,7 +176,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Equilibrium of an ideal-gas reaction: the product of the "
         + "{@partial-pressure|partial pressures}, each over the standard pressure and raised to "
-        + "its stoichiometric coefficient, equals the equilibrium constant.",
+        + "its {@stoichiometric-coefficient|stoichiometric coefficient}, equals the equilibrium constant.",
         eq: String.raw`K(T) = \prod_i \left(\frac{y_i P}{P^\circ}\right)^{\nu_i}` },
       { step: "For steam reforming the coefficients are -1, -1, +1, +3, so the "
         + "pressure appears to the power of the mole change, 1 + 3 - 1 - 1 = 2.",
@@ -184,7 +184,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       { step: "Van 't Hoff: the constant moves with temperature as the "
         + "reaction enthalpy over RT squared.  Reforming absorbs heat, so the "
         + "slope is positive.",
-        eq: String.raw`\frac{\mathrm{d}\ln K}{\mathrm{d}T} = \frac{\Delta H^\circ_\mathrm{rxn}}{R\,T^2} > 0` },
+        eq: String.raw`\frac{\mathrm{d}\ln K}{\mathrm{d}T} = \frac{\Delta_r H^\circ}{R\,T^2} > 0` },
     ],
     where: [
       { sym: "K", means: "the equilibrium constant of the reaction, a function "
@@ -199,7 +199,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       { sym: "y_{\\ce{H2}}", means: "the mole fraction of hydrogen" },
       { sym: "y_{\\ce{CH4}}", means: "the mole fraction of methane" },
       { sym: "y_{\\ce{H2O}}", means: "the mole fraction of steam" },
-      { sym: "\\Delta H^\\circ_\\mathrm{rxn}", means: "the standard enthalpy of "
+      { sym: "\\Delta_r H^\\circ", means: "the standard enthalpy of "
         + "reaction", unit: "J/mol" },
       { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
     ],
@@ -292,7 +292,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
     ],
     note: "The shift reactors are equilibrium reactors given one reaction, reactions ( wgs ), so they cannot "
       + "make methane: the pathways a catalyst allows are the subject of the chapter on declared reactions.  "
-      + "The constant is computed from the standard Gibbs energy of reaction at the reactor temperature "
+      + "The constant is computed from the standard {@reaction-gibbs-energy|Gibbs energy of reaction} at the reactor temperature "
       + "(EquilibriumReactor.cpp, the reaction constant) and the pressure is read from the feed.",
     leadsTo: {
       tool: "declared-pathways",
@@ -348,7 +348,7 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
       + "hydrogen and one CO2 to the numerator and exchanges one CO for one CO2 in the denominator.  Once the "
       + "methane is converted, the module of any of these gases is fixed by what was fed and not by the "
       + "temperature, the pressure or the shift: three for steam reforming whatever its conditions, two for "
-      + "partial oxidation at half a mole of oxygen per carbon, less than two for autothermal reforming.  "
+      + "partial oxidation at half a mole of oxygen per carbon, less than two for autothermal reforming at the usual oxygen-to-methane ratio above one half.  "
       + "Natural gas, with four hydrogen per carbon, gives a hydrogen-rich gas; coal, with far less hydrogen "
       + "than carbon, gives a gas poor in hydrogen.  A module too high for methanol is corrected by adding "
       + "CO2, and one too low by shifting and removing CO2; removal is the one operation here that moves the "
@@ -376,8 +376,8 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
       { sym: "h", means: "hydrogen fed", unit: "kmol/h" },
     ],
     note: "This is algebra on the atoms and not a model.  With methane left unconverted the numerator loses "
-      + "three times the slip and the denominator once; with carbon deposited the denominator loses the "
-      + "carbon, which is why the coking reformer of Example 3 reads a module above three.",
+      + "three times the slip and the denominator once; with carbon deposited the numerator and the denominator "
+      + "each lose the carbon once, and \\((3a - s)/(a - s)\\) exceeds three, which is why the coking reformer of Example 3 reads a module above three.",
   },
 
   // ---- cleaning -----------------------------------------------------------------------------
@@ -394,12 +394,12 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
       + "held as the tail gas.  At the bed's 313 K the Henry slopes of the host case's zeolite 5A records are "
       + "about 16.2 for CO2, 1.54 for CO, 0.87 for CH4, 0.55 for N2 and 0.045 for H2, in mol/(kg bar), so "
       + "CO2 > CO > CH4 > N2 > H2 in the strength with which they are held, and the adsorber removes CO2 "
-      + "first and nitrogen last.  Methane nevertheless reaches the product before CO, because the feed "
-      + "carries more of it (5 % against 4 %).  Molar mass does not order the species: methane is lighter "
+      + "first and nitrogen last.  Methane, held more weakly than CO, reaches the product before it, and its larger "
+      + "share of the feed (5 % against 4 %) adds to that.  Molar mass does not order the species: methane is lighter "
       + "than nitrogen and is held more strongly.",
     formula: String.raw`\Delta q_i = \eta\,\bigl(q_i(P_\mathrm{high}) - q_i(P_\mathrm{low})\bigr), \qquad S_i = \min(\Delta q_i\, w\, F,\; z_i F)`,
     where: [
-      { sym: "\\Delta q_i", means: "the working capacity of the adsorbent for "
+      { sym: "\\Delta q_i", means: "the {@working-capacity|working capacity} of the adsorbent for "
         + "species i: what a bed holds at the high pressure and gives up at "
         + "the low", unit: "mol/kg" },
       { sym: "\\eta", means: "the utilisation of the equilibrium capacity (the "
@@ -423,10 +423,10 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
   {
     n: 13,
     title: "Hydrogen purity, recovery and purge",
-    body: "In Example 6 a higher regeneration pressure lowers the purity: a bed blown down to a higher "
+    body: "In Example 6 a higher regeneration pressure lowers the {@purity|purity}: a bed blown down to a higher "
       + "pressure gives up less, holds less on the next cycle, and methane and CO enter the product.  The "
       + "purge is a stream drawn from the product, sized as a fraction of the feed, and sent back through the "
-      + "bed to sweep it; in this model the recovery changes with it and the purity does not.  In this "
+      + "bed to sweep it; in this model the {@recovery|recovery} changes with it and the purity does not.  In this "
       + "equilibrium shortcut the purge leaves at the product's own composition, so it can only cost "
       + "hydrogen.  What a purge supplies in a real cycle, a cleaner bed end and therefore a purer product, "
       + "is outside the model.  Purity is the hydrogen share of the product and recovery the fraction of the "
@@ -485,7 +485,7 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
       toolLabel: "Screening routes to a product",
       stepTitle: "Order of the filters",
       body: "CO2 hydrogenation against syngas against direct oxidation, on the same host case this chapter "
-        + "borrows its partial-oxidation feed from, with the heat, equilibrium and atom-economy filters.",
+        + "borrows its partial-oxidation feed from, with the heat, equilibrium and {@atom-economy|atom-economy} filters.",
     },
   },
   {
@@ -517,7 +517,7 @@ export const SYNGAS_LIMITS: readonly LessonLimit[] = [
       + "model.  Carbon is predicted as equilibrium graphite, which states whether the gas favours deposition; "
       + "the filamentary carbon that grows on nickel, and its rate of growth, are not modelled." },
   { id: "tubes", title: "Reformer tubes and furnace",
-    body: "The duty Q is a number at the reactor boundary.  Heat transfer through the tube wall, the tube-wall "
+    body: "The duty \\(\\dot Q\\) is a number at the reactor boundary.  Heat transfer through the tube wall, the tube-wall "
       + "temperature that limits a real reformer, the furnace firing and the pressure drop are not computed." },
   { id: "gasifier", title: "Solid feeds",
     body: "A coal or biomass feed is a solid, and no reactor in Choupo carries a solid feed into its "
