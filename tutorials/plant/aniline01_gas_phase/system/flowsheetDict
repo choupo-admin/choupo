@@ -31,15 +31,15 @@
   (140-180 C); separator at 40 C and 2.9 bar ("under pressure"); purge 0.1 %
   of the separator gas (the make-up is pure hydrogen: the purge only guards
   against inerts and is a named loss); recycle compressor 600 kW at eta 0.75
-  (enough to lift the 2.9 bar separator gas over the bed's 0.106 bar, so no
+  (enough to lift the 2.9 bar separator gas over the bed's 0.103 bar, so no
   unit downstream of the bed raises the pressure); steam raised at the 11 bar
   MEDIUM-pressure header (steamMP: the highest catalogue level the 160 C
   effluent outlet allows -- Ullmann says "high pressure steam", but the 41 bar
   steamHP boils at 252 C and would cross the effluent; at 11 bar the water
   starts boiling where the effluent is near 196 C, about 12 K above its
   184 C), boiler feed water 3073 kmol/h at 105 C, which raises it to
-  steam at 473.3 K, 16 K superheated (README); dewatering distillate 41.25 kmol/h
-  (the stand-alone 41.17 left 540 ppm water in the product; 41.25 gives 423).
+  steam at 469.7 K, 12 K superheated (README); dewatering distillate 41.25 kmol/h
+  (the stand-alone 41.17 left 540 ppm water in the product; 41.25 gives 421).
   The 0/ seeds of the loop are a converged loop-only run (README).
   PIECES REUSED (copied with their provenance, one number one home):
   reactor = anilineReactor01_adiabatic_pd bed120 (same law, pellet factor,
@@ -89,36 +89,20 @@ units
     { name cooler;  type phaseChanger;  in effluent160;  outputs ( effluent40 );
       operation { outletT 313.15 K; } }
 
-    //  THE SEPARATOR, as a drum and its boot: the gas is drawn off one liquid
-    //  (VL), and the condensate settles into two layers (LL) at the same T and P.
-    //  A one-step VLLE flash on this feed (95 % hydrogen, 4 % liquid) did not
-    //  verify (tpdNewton and the Gibbs multi-start both refused, announced; the
-    //  same flash converges on vlle12's 14 % hydrogen feed): the case answers
-    //  the two narrower questions instead (README, "The separator").
+    //  THE SEPARATOR: gas, crude aniline and waste water leave one drum in
+    //  equilibrium at 40 C and 2.9 bar.  Until 2026-12-20 the case asked two
+    //  narrower questions, a vapour-liquid drum and then a liquid-liquid boot: the
+    //  gas was in equilibrium with a liquid that does not exist (README).
     {
         name        separator;
         type        isothermalFlash;
         in          effluent40;
-        outputs     ( condensate  gas );
+        outputs     ( gas  organic  waterLayer );
         operation
         {
             T          313.15 K;
             P          2.9 bar;      // the loop's low point, declared; the compressor restores the loop drop
-            phaseSet   VL;
-        }
-        compositionTol   1e-7;
-        maxOuterIter     200;
-    }
-    {
-        name        settler;
-        type        flash;
-        in          condensate;
-        outputs     ( organic  waterLayer );
-        operation
-        {
-            T          313.15 K;
-            P          2.9 bar;
-            phaseSet   LL;
+            phaseSet   VLLE;
             alphaRich  aniline;
             betaRich   water;
         }
@@ -166,7 +150,7 @@ units
         {
             nStages        12;
             feedStage      2;
-            distillateRate 41.25 kmol/h;   // the stand-alone case's 41.17 + 0.08: product water 540 -> 423 ppm
+            distillateRate 41.25 kmol/h;   // the stand-alone case's 41.17 + 0.08: product water 540 -> 421 ppm
             P              1.01325 bar;
             condenser
             {
@@ -181,7 +165,7 @@ units
         maxOuterIter     200;
     }
 
-    //  The crude waste water: the settler's water layer and the column's decanter water.
+    //  The crude waste water: the separator's water layer and the column's decanter water.
     { name wasteMix;  type mixer;  inputs ( waterLayer  columnAqueous );  outputs ( wasteWater ); }
 
     //  FINISHING: anilineRectification01's column, unchanged; its feed is let down

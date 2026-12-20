@@ -39,6 +39,14 @@ Description
     descent (`liquidPairs`; the two liquids share one activity model, which the
     flash has already required).
 
+    THREE PHASES FROM THE NARROWER ANSWERS (`threePhases`).  A feed that is nearly
+    all gas (a hydrogen loop's separator, 4 % liquid) has its three phases in a
+    corner the general search misses.  Vapour and one liquid, that liquid's own
+    split, then both liquids and the vapour together: successive substitution on
+    the two sets of K, each pass solving the two-fraction Rachford-Rice problem,
+    the minimum of a convex function (Michelsen 1994).  It reads K through the
+    package, so a Henry solute is allowed.
+
     Starts: the incipient liquid reached from a liquid nearly pure in each component
     present, and the incipient vapour of the feed as a liquid.  A finite set of
     starts is a search, not a proof of the global minimum.
@@ -358,6 +366,102 @@ inline std::vector<State> liquidPairs(const ThermoPackage& thermo, scalar T, sca
     std::stable_sort(all.begin(), all.end(),
                      [](const State& p, const State& q) { return p.G < q.G; });
     return all;
+}
+
+struct ThreePhases
+{
+    bool    converged = false;
+    scalar  betaV = 0.0, betaA = 0.0, betaB = 0.0;
+    sVector y, xA, xB;
+    scalar  residual = 0.0;                      // max |d ln f| between the phases
+    int     iterations = 0;
+    const char* why = "";
+};
+
+inline ThreePhases threePhases(const ThermoPackage& thermo, scalar T, scalar P,
+                               const sVector& z, sVector y, sVector xA, sVector xB,
+                               scalar tol)
+{
+    ThreePhases r;
+    const std::size_t n = z.size();
+    sVector a(n, 0.0), b(n, 0.0);                // 1/K - 1 of each liquid
+    scalar u = 0.1, w = 0.1;                     // fractions of liquids A and B
+    auto D = [&](std::size_t i, scalar p, scalar q) { return 1.0 + p * a[i] + q * b[i]; };
+    auto value = [&](scalar p, scalar q) {
+        scalar f = 0.0;
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            if (!(z[i] > 0.0)) continue;
+            const scalar d = D(i, p, q);
+            if (!(d > 0.0)) return std::numeric_limits<scalar>::infinity();
+            f -= z[i] * std::log(d);
+        }
+        return f;
+    };
+    sVector lnA(n, 0.0), lnB(n, 0.0);
+    constexpr int maxIter = 2000;
+    for (int it = 0; it < maxIter; ++it)
+    {
+        r.iterations = it + 1;
+        const sVector KA = thermo.Kvec(T, P, xA, y), KB = thermo.Kvec(T, P, xB, y);
+        scalar res = 0.0;
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            if (!(z[i] > 0.0)) continue;
+            if (!(KA[i] > 0.0) || !(KB[i] > 0.0) || !std::isfinite(KA[i]) || !std::isfinite(KB[i]))
+            { r.why = "a component has no K-value in one of the liquids"; return r; }
+            if (it > 0) res = std::max({res, std::abs(std::log(KA[i]) - lnA[i]),
+                                             std::abs(std::log(KB[i]) - lnB[i])});
+            lnA[i] = std::log(KA[i]); lnB[i] = std::log(KB[i]);
+            a[i] = 1.0 / KA[i] - 1.0; b[i] = 1.0 / KB[i] - 1.0;
+        }
+        r.residual = res;
+        if (it > 0 && res < tol)
+        {
+            if (!(r.betaV > 0.0 && r.betaA > 0.0 && r.betaB > 0.0))
+            { r.why = "one phase vanishes"; return r; }
+            scalar apart = 0.0;
+            for (std::size_t i = 0; i < n; ++i) apart = std::max(apart, std::abs(xA[i] - xB[i]));
+            if (!(apart > 1.0e-3)) { r.why = "the two liquids are one"; return r; }
+            r.y = y; r.xA = xA; r.xB = xB;
+            r.converged = true;
+            return r;
+        }
+        //  The fractions at these K: Newton with halving on the convex function.
+        if (!std::isfinite(value(u, w))) { u = 0.0; w = 0.0; }
+        for (int k = 0; k < 100; ++k)
+        {
+            scalar g1 = 0.0, g2 = 0.0, h11 = 0.0, h12 = 0.0, h22 = 0.0;
+            for (std::size_t i = 0; i < n; ++i)
+            {
+                if (!(z[i] > 0.0)) continue;
+                const scalar d = D(i, u, w), p = a[i] / d, q = b[i] / d;
+                g1 -= z[i] * p;  g2 -= z[i] * q;
+                h11 += z[i] * p * p;  h12 += z[i] * p * q;  h22 += z[i] * q * q;
+            }
+            const scalar det = h11 * h22 - h12 * h12;
+            if (!(det > 1.0e-14 * h11 * h22)) { r.why = "the two liquids are one"; return r; }
+            const scalar d1 = -( h22 * g1 - h12 * g2) / det;
+            const scalar d2 = -(-h12 * g1 + h11 * g2) / det;
+            const scalar f0 = value(u, w), slope = g1 * d1 + g2 * d2;
+            if (!(slope < -1.0e-26)) break;
+            scalar t = 1.0;
+            while (t > 1.0e-12 && !(value(u + t * d1, w + t * d2) <= f0 + 1.0e-4 * t * slope)) t *= 0.5;
+            if (!(t > 1.0e-12)) break;
+            u += t * d1;  w += t * d2;
+        }
+        r.betaA = u; r.betaB = w; r.betaV = 1.0 - u - w;
+        for (std::size_t i = 0; i < n; ++i)
+        {
+            if (!(z[i] > 0.0)) { y[i] = xA[i] = xB[i] = 0.0; continue; }
+            y[i]  = z[i] / D(i, u, w);
+            xA[i] = y[i] * (a[i] + 1.0);
+            xB[i] = y[i] * (b[i] + 1.0);
+        }
+        y = normalised(y); xA = normalised(xA); xB = normalised(xB);
+    }
+    r.why = "the substitution did not converge";
+    return r;
 }
 
 } // namespace gibbsDescent

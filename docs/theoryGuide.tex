@@ -15285,22 +15285,24 @@ fit-consistency only).  Hydrogen is a mixed-solvent Henry solute over aniline,
 water and nitrobenzene (Section~\ref{sec:henry-mixed}).  Its records H$_2$--aniline
 and H$_2$--nitrobenzene come from Srebniak et al.~\cite{Srebniak2017}, and
 H$_2$--water from the Sander compilation.  This is what puts the dissolved hydrogen
-where it goes: 0.045~kmol\,h$^{-1}$ in the organic layer at 2.9\,bar, of which
-the degasser vents 0.032.  The rest (0.014) rides the dewatering column overhead
+where it goes: 0.041~kmol\,h$^{-1}$ in the organic layer at 2.9\,bar, of which
+the degasser vents 0.028.  The rest (0.014) rides the dewatering column overhead
 and leaves in the decanter's water draw, since the decanter has no vent.  The
-separator is a VL drum and an LL boot at the same $T$ and $P$.  The one-step
-VLLE flash on a 95\,\% hydrogen feed did not verify, and the run announces it.
+separator is one three-phase flash.  On a 95\,\% hydrogen feed the general
+search finds no state, so the flash starts from the vapour--liquid answer,
+splits its liquid and brings the three phases to equal fugacities
+(Section~\ref{sec:flash-gibbs-descent}); the run announces it.
 The dewatering column's draw is set by the water balance.  The finishing
 column, at 0.4\,bar the lowest pressure whose whole profile lies inside
 aniline's fitted Antoine window, sends the aniline overhead and the
 nitrobenzene to a 0.5~kmol\,h$^{-1}$ bottoms.
 
 \paragraph{What the plant prints, and what rests on no measurement.}
-The product is 131.61~kmol\,h$^{-1}$ at 99.958\,\% aniline, with 423~ppm water
+The product is 131.61~kmol\,h$^{-1}$ at 99.958\,\% aniline, with 421~ppm water
 and 0.7~ppm nitrobenzene by mass, against the specification's 99.9\,\%,
 500~ppm and 2~ppm.  The run also prints the H$_2$ make-up (418.56~kmol\,h$^{-1}$),
 the aniline lost to the waste water (1.60\,\% of the make, not recovered) and
-the closures: elements exact, and energy $-0.07$~kW on 151\,836~kW exchanged.
+the closures: elements exact, and energy $-0.30$~kW on 151\,275~kW exchanged.
 Several inputs are announced rather than measured:
 (i)~the nitrobenzene pairs are IDEAL (no primary pair in hand), so the 2~ppm
 comparison is not a prediction;
@@ -26717,7 +26719,11 @@ the lowest state found, one phase included.  A unit's final answer is replaced,
 with an announcement, when the descent holds a lower one; a search that found
 nothing takes the descent's state.  A vapour--liquid answer whose liquid would
 split in two is published with a warning: \code{phaseSet VL} looks for one
-liquid.  The starts are finite in number, so this is a search and not a proof.
+liquid.  The starts are finite in number, so this is a search and not a proof.  A
+three-phase search that finds nothing is asked through its narrower questions:
+vapour and one liquid, the split of that liquid, then successive substitution on
+the two sets of $K$ with the fractions from the two-variable Rachford--Rice
+problem, a convex minimisation; both liquids must pass the stability test.
 It is asked only of an ideal-gas vapour without association and of components
 with a vapour-pressure curve.
 

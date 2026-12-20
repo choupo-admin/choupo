@@ -23736,7 +23736,6 @@
     "compressor",
     "decanter",
     "distillationColumn",
-    "flash",
     "heater",
     "isothermalFlash",
     "mixer",
@@ -37928,7 +37927,6 @@
     "tutorials/batch/adsorber/batch31_glass_bed_packings"
    ],
    "flash": [
-    "tutorials/plant/aniline01_gas_phase",
     "tutorials/steady/distillation/anilineDewatering01_decanter",
     "tutorials/steady/distillation/anilineDewatering02_henryGroupInert",
     "tutorials/steady/flash/anilineDecanter01_ll"

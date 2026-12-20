@@ -5029,6 +5029,52 @@ static FlashSolution againstDescent(FlashSolution sol, const FlashInput& in,
     return sol;
 }
 
+//  C1006: a VLLE search that found nothing, asked through its narrower questions.
+static FlashSolution fromNarrower(FlashSolution sol, const FlashInput& in,
+                                  const ThermoPackage& thermo, const FlashOptions& opts)
+{
+    if (sol.converged || thermo.hasReactiveEquilibrium() || thermo.vleWorld() == "phiPhi"
+        || !thermo.hasVapourModel() || !thermo.phasesOfType("solid").empty()) return sol;
+    const auto liquids = thermo.phasesOfType("liquid");
+    if (liquids.size() < 2) return sol;
+    FlashOptions o = opts;
+    o.verbosity = 0; o.certifyLiquids = false; o.stableLiquidVL = false;
+    o.phaseSet = PhaseSet::VL;
+    const FlashSolution vl = IsothermalFlash::solveCore(in, thermo, o);
+    if (!vl.converged || !(vl.V_over_F > 0.0 && vl.V_over_F < 1.0)) return sol;
+    FlashInput drum = in;
+    drum.z = vl.x;
+    o.phaseSet = PhaseSet::LL;
+    const FlashSolution ll = IsothermalFlash::solveCore(drum, thermo, o);
+    if (!ll.converged || !ll.liquidLiquid) return sol;
+    const auto r = gibbsDescent::threePhases(thermo, in.T, in.P, in.z, vl.y, ll.x, ll.y,
+                                             opts.fugacityTol);
+    if (!r.converged) return sol;
+    for (const auto& x : {r.xA, r.xB})
+        if (solver::michelsenTPD(thermo.phase(liquids[0]), in.T, in.P, x).unstable) return sol;
+    FlashSolution s;
+    s.threePhase = true;
+    s.V_over_F   = r.betaA;                      // the packing of a three-phase answer
+    s.betaVapor  = r.betaV;
+    s.x = r.xA; s.y = r.xB; s.xVapor = r.y;
+    s.K.assign(thermo.n(), 1.0);
+    for (std::size_t i = 0; i < thermo.n(); ++i) if (s.x[i] > 0.0) s.K[i] = s.y[i] / s.x[i];
+    s.iterations = sol.iterations + vl.iterations + ll.iterations + r.iterations;
+    s.equilibriumResidual = s.residual = r.residual;
+    s.converged  = true;
+    s.regime     = "three-phase (V + L\u03b1 + L\u03b2, from the vapour-liquid answer and its"
+                   " liquid's split; the search found no state, announced)";
+    AdvisoryLog::instance().add("solver", "info", "isothermalFlash VLLE",
+        "the three-phase search found no state; the published one starts from the"
+        " vapour-liquid answer and the split of its liquid, all three phases at equal"
+        " fugacities, both liquids passing the stability test.");
+    if (opts.verbosity >= 2)
+        std::cout << "  [flash] " << s.regime << ": max |d ln f| = " << std::scientific
+                  << std::setprecision(2) << r.residual << std::defaultfloat << " after "
+                  << r.iterations << " passes.\n";
+    return s;
+}
+
 //  C655: the search, then the liquid stability certificate (see
 //  LiquidCertificate.H).  Sub-solves of the search clear the flag.
 FlashSolution
@@ -5041,7 +5087,7 @@ IsothermalFlash::solveCore(const FlashInput&    in,
         return opts.stableLiquidVL || !sol.converged
             ? againstDescent(std::move(sol), in, thermo, opts) : sol;
     if (opts.phaseSet == PhaseSet::VLLE)
-        sol = againstDescent(std::move(sol), in, thermo, opts);
+        sol = fromNarrower(againstDescent(std::move(sol), in, thermo, opts), in, thermo, opts);
     if (!(opts.certifyLiquids && opts.phaseSet != PhaseSet::VL)) return sol;
     //  C655 slice 1b: an UNSTABLE verdict restarts the search from the
     //  certificate's point, at most twice, then re-certifies.
