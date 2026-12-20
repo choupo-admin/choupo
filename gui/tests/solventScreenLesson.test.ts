@@ -135,6 +135,38 @@ describe("solvent-screen: the engine's rows", () => {
   });
 });
 
+describe("solvent-screen: one liquid, decided by the package's own components", () => {
+  //  The engine's rule (SolventScreen.cpp, "the phase check"): a blend is tested for one liquid only where every
+  //  solvent of its set is in the package's components() AND the liquid is a non-ideal activity model; any other
+  //  blend carries the word notChecked.  A twoPhase blend is refused by the engine and never listed.
+  const thermo = tree(`${CASE}/constant/thermoPhysPropDict`);
+  const components = (): string[] => {
+    const m = /^\s*components\s*\(([^)]*)\)/m.exec(thermo);
+    return m ? m[1]!.trim().split(/\s+/).filter((w) => w !== "") : [];
+  };
+  const liquidModel = (): string => /liquid\s*\{[^}]*?activityModel\s+(\w+)/.exec(thermo)?.[1] ?? "";
+  const expectedWord = (set: string[]): string =>
+    liquidModel() !== "ideal" && set.every((s) => components().includes(s)) ? "homogeneous" : "notChecked";
+  it("the case lists its solvents in components() under a liquid model the test reads", () => {
+    expect(components().length).toBeGreaterThan(0);
+    expect(liquidModel()).not.toBe("");
+  });
+  it("every listed blend carries the word the package decides, and none is two-phase", () => {
+    const t = readScreenCsv(witnessOutput(CASE, "solvent_screen.csv"));
+    const blends = [...t.blend2, ...t.blend3];
+    expect(blends.length).toBeGreaterThan(0);
+    for (const b of blends) {
+      expect(b.oneLiquid, rowLabel(b)).not.toBe("twoPhase");
+      expect(b.oneLiquid.startsWith(expectedWord(b.solvents)), `${rowLabel(b)}: ${b.oneLiquid}`).toBe(true);
+    }
+  });
+  it("a blend of two package solvents under a non-ideal liquid is asked, a catalogue blend is not", () => {
+    //  the rule itself, on declared sets: the shipped package is ideal, so its own solvents answer notChecked
+    expect(expectedWord(["toluene", "acetone"])).toBe(liquidModel() === "ideal" ? "notChecked" : "homogeneous");
+    expect(expectedWord(["toluene", "pyridine"])).toBe("notChecked");
+  });
+});
+
 describe("solvent-screen: the quiz's hand arithmetic", () => {
   it("Ra and RED of the worked question", () => {
     const ra = distance({ dD: 16, dP: 4, dH: 8 }, { dD: 18, dP: 8, dH: 10 });
