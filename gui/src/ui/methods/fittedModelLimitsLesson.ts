@@ -69,7 +69,11 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Fitted parameters and their data",
-    body: "The {@nrtl|NRTL} model gives the molar excess Gibbs energy of a liquid from one pair of interaction "
+    defines: [
+      { id: "validity-range", name: "Validity range",
+        terms: ["validity range"] },
+    ],
+    body: "A fitted model carries a validity range, the range of conditions of the data it was fitted on.  The {@nrtl|NRTL} model gives the molar excess Gibbs energy of a liquid from one pair of interaction "
       + "terms per pair of components. The engine evaluates it in "
       + "src/thermo/activityCoefficient/NRTL.cpp, where \\(\\tau_{ij}\\) is linear in "
       + "\\(1/T\\), so a pair carries \\(a_{ij}\\), \\(a_{ji}\\) (pure numbers), \\(b_{ij}\\), "

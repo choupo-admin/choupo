@@ -6388,6 +6388,20 @@
           }
         }
       ]
+    },
+    "choosing-a-model": {
+      "references": [
+        {
+          "text": "Box, G. E. P. (1976). Science and Statistics. Journal of the American Statistical Association 71(356), 791–799.",
+          "doi": "10.1080/01621459.1976.10480949",
+          "note": "The source of the sentence that every model is wrong and some are useful, and of the call to look for what is importantly wrong.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/01621459.1976.10480949: author, title, container, volume, issue and pages matched (C666 K1)",
+            "date": "2026-12-20"
+          }
+        }
+      ]
     }
   }
 }

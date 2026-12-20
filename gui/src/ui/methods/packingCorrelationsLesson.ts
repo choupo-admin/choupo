@@ -107,7 +107,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
       + "properties.  The law of Rocha, Bravo and Fair is low at every point of both sets; the law of Tsai and co-workers "
       + "is within a few per cent of both.  Billet and Schultes's law, on the two ring packings of the second laboratory, is low "
       + "too.  The deviation is the engine's value minus the measured, over the measured, with its sign; the table lists "
-      + "the points of the first laboratory one by one, the average absolute deviation (AAD) of each set, and the mean "
+      + "the points of the first laboratory one by one, the {@average-absolute-deviation|average absolute deviation} (AAD) of each set, and the mean "
       + "signed deviation.  Where the sign never changes the model is biased, not noisy.",
     leadsTo: {
       tool: "one-flux-many-units",

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 161 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 162 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -206,6 +206,7 @@ From equations and measurements to a verifiable result: property data, regressio
 - Consistency of property data (`property-trust`, C): Consistency tests of property records and measured equilibrium data.
 - Least squares: what a fitted parameter is worth (`least-squares`, C): Fitted parameters: Levenberg-Marquardt, covariance, intervals, held-out verdict.
 - Fitting and testing a binary pair: from a request to a decision (`sentence-to-decision`, A): Fit, held-out test and verdict of a binary pair, run live.
+- Model choice (`choosing-a-model`, C): What a model asks and what it gives, weighed for one decision.
 - Linear algebra of the Newton step (`linear-algebra-without-pain`, C): LU factorisation, pivoting, conditioning, block structure and definiteness.
 - Stiff chemical kinetics and stiff integrators (`stiff-chemistry`, A): Stability limits, Jacobians and the cost of stiff integrators in kinetics.
 - Relaxation (the first rung of recycle numerics) (`relaxation`, C): Relaxation factor and loop gain of a recycle, with measured engine runs.
@@ -251,7 +252,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Alarms and diagnosis (`alarms-diagnosis`): `operator-panels`, `fault-diagnosis`, `data-reconciliation`.
 - Fire and dispersion (`fire-dispersion`): `pool-fire`, `stack-dispersion`.
 - Properties and estimation (`property-estimation`): `property-origins`, `property-data-sources`, `property-trust`.
-- Regression and validation (`regression-validation`): `least-squares`, `sentence-to-decision`.
+- Regression and validation (`regression-validation`): `least-squares`, `sentence-to-decision`, `choosing-a-model`.
 - Algebraic and differential equations (`equations`): `linear-algebra-without-pain`, `stiff-chemistry`.
 - Flowsheets (`flowsheets`): `relaxation`, `wegstein`, `tear-streams`.
 - Optimisation (`optimisation`): `active-set-qp`, `quasi-newton`, `optimizers`, `interior-point`.

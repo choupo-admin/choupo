@@ -313,7 +313,12 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "Average absolute deviation",
-    body: "The engine compares each model curve with the measured points "
+    defines: [
+      { id: "average-absolute-deviation", name: "Average absolute deviation",
+        terms: ["average absolute deviation"] },
+    ],
+    body: "The average absolute deviation of a model is the mean distance between its curve and the measured points.  "
+      + "The engine compares each model curve with the measured points "
       + "(src/applications/choupoProps/AadCompare.cpp).  The model curve is "
       + "interpolated linearly onto the abscissa of each measured point, "
       + "never the reverse; a measured point outside the scanned range of "

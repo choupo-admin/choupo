@@ -63,6 +63,8 @@ License
 import { EFZ_QUIZ } from "../src/ui/methods/economicsFromZeroQuiz.js";
 import { EFZ_STEPS } from "../src/ui/methods/economicsFromZeroLesson.js";
 import { EconomicsFromZeroTool } from "../src/ui/methods/EconomicsFromZeroTool.js";
+import { CHOOSING_QUIZ } from "../src/ui/methods/choosingAModelQuiz.js";
+import { CHOOSING_STEPS } from "../src/ui/methods/choosingAModelLesson.js";
 import { ORDERS_QUIZ } from "../src/ui/methods/ordersOfMagnitudeQuiz.js";
 import { ORDERS_STEPS } from "../src/ui/methods/ordersOfMagnitudeLesson.js";
 import { OrdersOfMagnitudeTool } from "../src/ui/methods/OrdersOfMagnitudeTool.js";
@@ -569,6 +571,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "chemical-competition": {
     quiz: COMPETITION_QUIZ, quizName: "COMPETITION_QUIZ", lesson: COMPETITION_STEPS, lessonName: "COMPETITION_STEPS",
     file: "src/ui/methods/ChemicalCompetitionTool.tsx", tool: ChemicalCompetitionTool,
+  },
+  "choosing-a-model": {
+    quiz: CHOOSING_QUIZ, quizName: "CHOOSING_QUIZ", lesson: CHOOSING_STEPS, lessonName: "CHOOSING_STEPS",
+    file: "src/ui/methods/ChoosingAModelTool.tsx",
   },
   "orders-of-magnitude": {
     quiz: ORDERS_QUIZ, quizName: "ORDERS_QUIZ", lesson: ORDERS_STEPS, lessonName: "ORDERS_STEPS",

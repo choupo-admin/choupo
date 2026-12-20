@@ -498,6 +498,9 @@ const TankResponseTool = lazy(() =>
 const ChemicalCompetitionTool = lazy(() =>
   import("./methods/ChemicalCompetitionTool.js")
     .then((m) => ({ default: m.ChemicalCompetitionTool })));
+const ChoosingAModelTool = lazy(() =>
+  import("./methods/ChoosingAModelTool.js")
+    .then((m) => ({ default: m.ChoosingAModelTool })));
 const OrdersOfMagnitudeTool = lazy(() =>
   import("./methods/OrdersOfMagnitudeTool.js")
     .then((m) => ({ default: m.OrdersOfMagnitudeTool })));
@@ -864,6 +867,7 @@ export function MethodsWorkspace() {
               : tool === "process-formulation" ? <ProcessFormulationTool />
               : tool === "stages-to-hardware" ? <StagesToHardwareTool />
               : tool === "chemical-competition" ? <ChemicalCompetitionTool />
+              : tool === "choosing-a-model" ? <ChoosingAModelTool />
               : tool === "orders-of-magnitude" ? <OrdersOfMagnitudeTool />
               : tool === "gibbs-chemical-potential" ? <GibbsChemicalPotentialTool />
               : tool === "pure-fluid-states" ? <PureFluidStatesTool />

@@ -107,3 +107,9 @@ logic-and-measurement	mass-transfer-coefficient	other-sense	the film coefficient
 pinch-composite	model-assumption	debt	C656 L2: the home of this concept is new (logic-and-measurement); the mention should link and the next edit of the chapter marks it
 batch-adsorption	model-assumption	debt	C656 L2: the home of this concept is new (logic-and-measurement); the mention should link and the next edit of the chapter marks it
 calculated-to-bought	model-assumption	debt	C656 L2: the home of this concept is new (logic-and-measurement); the mention should link and the next edit of the chapter marks it
+property-data-sources	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
+electrolyte-parameter-sets	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
+residue-curves	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
+how-many-phases	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
+fitted-model-limits	predictive-model	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
+least-squares	identifiability	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited

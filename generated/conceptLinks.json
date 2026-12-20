@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 197,
-  "linkCount": 1288,
-  "chapterCount": 152,
+  "conceptCount": 203,
+  "linkCount": 1316,
+  "chapterCount": 153,
   "concepts": [
     {
       "id": "exact-differential",
@@ -464,6 +464,36 @@
       ]
     },
     {
+      "id": "average-absolute-deviation",
+      "name": "Average absolute deviation",
+      "terms": [
+        "average absolute deviation"
+      ],
+      "not": [],
+      "tool": "four-ways-mixture",
+      "toolLabel": "Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)",
+      "key": "average-absolute-deviation",
+      "title": "Average absolute deviation",
+      "linkedFrom": [
+        {
+          "tool": "property-data-sources",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
+          "marks": 1
+        },
+        {
+          "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "least-squares",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "cosmo-sac",
       "name": "COSMO-SAC",
       "terms": [
@@ -495,6 +525,10 @@
         },
         {
           "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
           "marks": 1
         }
       ]
@@ -530,6 +564,10 @@
         },
         {
           "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
           "marks": 1
         },
         {
@@ -572,6 +610,10 @@
         },
         {
           "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
           "marks": 1
         },
         {
@@ -685,6 +727,10 @@
         {
           "tool": "pcsaft-theory",
           "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
+          "marks": 2
         },
         {
           "tool": "mccabe",
@@ -1246,6 +1292,73 @@
       "linkedFrom": []
     },
     {
+      "id": "model-parameter",
+      "name": "Model parameter",
+      "terms": [
+        "model parameter",
+        "model parameters"
+      ],
+      "not": [],
+      "tool": "choosing-a-model",
+      "toolLabel": "Model choice",
+      "key": "two-pans-what-a-model-asks-and-what-it-gives",
+      "title": "Two pans: what a model asks and what it gives",
+      "linkedFrom": []
+    },
+    {
+      "id": "pair-parameter",
+      "name": "Pair parameter",
+      "terms": [
+        "pair parameter",
+        "pair parameters",
+        "binary interaction parameter"
+      ],
+      "not": [],
+      "tool": "choosing-a-model",
+      "toolLabel": "Model choice",
+      "key": "what-each-family-asks-and-what-the-catalogue-holds",
+      "title": "What each family asks, and what the catalogue holds",
+      "linkedFrom": [
+        {
+          "tool": "choosing-a-model",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "predictive-model",
+      "name": "Predictive model",
+      "terms": [
+        "predictive model",
+        "predictive models"
+      ],
+      "not": [],
+      "tool": "choosing-a-model",
+      "toolLabel": "Model choice",
+      "key": "what-each-family-asks-and-what-the-catalogue-holds",
+      "title": "What each family asks, and what the catalogue holds",
+      "linkedFrom": [
+        {
+          "tool": "choosing-a-model",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "identifiability",
+      "name": "Identifiability",
+      "terms": [
+        "identifiability",
+        "identifiable"
+      ],
+      "not": [],
+      "tool": "choosing-a-model",
+      "toolLabel": "Model choice",
+      "key": "what-one-parameter-buys-and-whether-the-data-can-fix-it",
+      "title": "What one parameter buys, and whether the data can fix it",
+      "linkedFrom": []
+    },
+    {
       "id": "order-of-magnitude",
       "name": "Order of magnitude",
       "terms": [
@@ -1264,6 +1377,10 @@
         },
         {
           "tool": "rules-of-thumb",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
           "marks": 1
         },
         {
@@ -1362,6 +1479,10 @@
       "key": "what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove",
       "title": "What a logarithmic scale hides, and what a balance does not prove",
       "linkedFrom": [
+        {
+          "tool": "choosing-a-model",
+          "marks": 1
+        },
         {
           "tool": "compression",
           "marks": 1
@@ -1664,6 +1785,10 @@
         },
         {
           "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
           "marks": 1
         },
         {
@@ -2180,6 +2305,10 @@
         },
         {
           "tool": "local-composition",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
           "marks": 1
         },
         {
@@ -2815,6 +2944,10 @@
           "marks": 2
         },
         {
+          "tool": "choosing-a-model",
+          "marks": 1
+        },
+        {
           "tool": "column-case-study",
           "marks": 1
         },
@@ -3165,6 +3298,10 @@
       "title": "What a packed bed asks of a correlation",
       "linkedFrom": [
         {
+          "tool": "choosing-a-model",
+          "marks": 1
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "marks": 1
         },
@@ -3509,6 +3646,10 @@
           "marks": 1
         },
         {
+          "tool": "choosing-a-model",
+          "marks": 1
+        },
+        {
           "tool": "logic-and-measurement",
           "marks": 1
         },
@@ -3807,6 +3948,10 @@
       "title": "A feed, two products and the two numbers asked of them",
       "linkedFrom": [
         {
+          "tool": "choosing-a-model",
+          "marks": 1
+        },
+        {
           "tool": "logic-and-measurement",
           "marks": 1
         },
@@ -3999,6 +4144,10 @@
         },
         {
           "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
           "marks": 1
         },
         {
@@ -5125,6 +5274,28 @@
       ]
     },
     {
+      "id": "validity-range",
+      "name": "Validity range",
+      "terms": [
+        "validity range"
+      ],
+      "not": [],
+      "tool": "fitted-model-limits",
+      "toolLabel": "Validity of fitted activity-coefficient models",
+      "key": "fitted-parameters-and-their-data",
+      "title": "Fitted parameters and their data",
+      "linkedFrom": [
+        {
+          "tool": "choosing-a-model",
+          "marks": 2
+        },
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "pitzer-equations",
       "name": "Pitzer equations",
       "terms": [
@@ -5142,6 +5313,10 @@
         },
         {
           "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
           "marks": 1
         },
         {
@@ -5192,6 +5367,10 @@
         },
         {
           "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
           "marks": 1
         },
         {
@@ -5747,6 +5926,10 @@
       "key": "film-coefficients-and-their-driving-forces",
       "title": "Film coefficients and their driving forces",
       "linkedFrom": [
+        {
+          "tool": "choosing-a-model",
+          "marks": 1
+        },
         {
           "tool": "orders-of-magnitude",
           "marks": 1
@@ -6315,6 +6498,10 @@
       "key": "nusselt-sherwood-and-stanton-numbers-a-coefficient-made-dimensionless",
       "title": "Nusselt, Sherwood and Stanton numbers: a coefficient made dimensionless",
       "linkedFrom": [
+        {
+          "tool": "choosing-a-model",
+          "marks": 1
+        },
         {
           "tool": "orders-of-magnitude",
           "marks": 1
@@ -7970,6 +8157,10 @@
           "marks": 1
         },
         {
+          "tool": "choosing-a-model",
+          "marks": 1
+        },
+        {
           "tool": "orders-of-magnitude",
           "marks": 2
         },
@@ -8292,6 +8483,10 @@
           "in": "Selection of a source"
         },
         {
+          "concept": "average-absolute-deviation",
+          "in": "Uncertainty and the held-out deviation"
+        },
+        {
           "concept": "bubble-point",
           "in": "Uncertainty and the held-out deviation"
         },
@@ -8601,8 +8796,8 @@
     },
     {
       "tool": "four-ways-mixture",
-      "label": "four-ways-mixture",
-      "homes": 0,
+      "label": "Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)",
+      "homes": 1,
       "marks": [
         {
           "concept": "k-value",
@@ -9184,6 +9379,109 @@
       ]
     },
     {
+      "tool": "choosing-a-model",
+      "label": "Model choice",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "wilson-equation",
+          "in": "What each family asks, and what the catalogue holds"
+        },
+        {
+          "concept": "average-absolute-deviation",
+          "in": "Parameters of the system against parameters of the molecule"
+        },
+        {
+          "concept": "unifac",
+          "in": "Parameters of the system against parameters of the molecule"
+        },
+        {
+          "concept": "bubble-point",
+          "in": "Parameters of the system against parameters of the molecule"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "Parameters of the system against parameters of the molecule"
+        },
+        {
+          "concept": "nrtl",
+          "in": "Parameters of the system against parameters of the molecule"
+        },
+        {
+          "concept": "cosmo-sac",
+          "in": "Parameters of the system against parameters of the molecule"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "What one parameter buys, and whether the data can fix it"
+        },
+        {
+          "concept": "relative-volatility",
+          "in": "What one parameter buys, and whether the data can fix it"
+        },
+        {
+          "concept": "unifac",
+          "in": "Importantly wrong: the half of the sentence that is forgotten"
+        },
+        {
+          "concept": "critical-point",
+          "in": "The more physical model is not always the nearer"
+        },
+        {
+          "concept": "logarithmic-scale",
+          "in": "The cost of calculation, as a ratio"
+        },
+        {
+          "concept": "pitzer-equations",
+          "in": "The range of the data against the range of use"
+        },
+        {
+          "concept": "molality",
+          "in": "The range of the data against the range of use"
+        },
+        {
+          "concept": "validity-range",
+          "in": "The range of the data against the range of use"
+        },
+        {
+          "concept": "effective-interfacial-area",
+          "in": "Equipment correlations are models too"
+        },
+        {
+          "concept": "mass-transfer-coefficient",
+          "in": "Equipment correlations are models too"
+        },
+        {
+          "concept": "purity",
+          "in": "Equipment correlations are models too"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Equipment correlations are models too"
+        },
+        {
+          "concept": "nusselt-number",
+          "in": "The decision sets the complexity"
+        },
+        {
+          "concept": "pair-parameter",
+          "in": "The decision sets the complexity"
+        },
+        {
+          "concept": "predictive-model",
+          "in": "Where development pays"
+        },
+        {
+          "concept": "validity-range",
+          "in": "Before choosing: seven questions"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "Before choosing: seven questions"
+        }
+      ]
+    },
+    {
       "tool": "orders-of-magnitude",
       "label": "Orders of magnitude",
       "homes": 4,
@@ -9274,6 +9572,10 @@
         },
         {
           "concept": "time-constant",
+          "in": "Lines, tanks and the size of a plant"
+        },
+        {
+          "concept": "validity-range",
           "in": "Lines, tanks and the size of a plant"
         },
         {
@@ -9696,6 +9998,10 @@
           "in": "Two models on one bed"
         },
         {
+          "concept": "average-absolute-deviation",
+          "in": "Effective area against two laboratories"
+        },
+        {
           "concept": "recovery",
           "in": "What the choice of law costs in bed height"
         }
@@ -10081,8 +10387,8 @@
     },
     {
       "tool": "fitted-model-limits",
-      "label": "fitted-model-limits",
-      "homes": 0,
+      "label": "Validity of fitted activity-coefficient models",
+      "homes": 1,
       "marks": [
         {
           "concept": "nrtl",
@@ -13551,6 +13857,10 @@
         {
           "concept": "vapour-pressure",
           "in": "Finite-difference Jacobian"
+        },
+        {
+          "concept": "average-absolute-deviation",
+          "in": "Held-out deviation and acceptance band"
         },
         {
           "concept": "azeotrope",

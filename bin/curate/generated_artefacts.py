@@ -165,6 +165,11 @@ ENTRIES = [
        [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",
        note="C754: the Klemola chapter's numbers, read from the cases' goldens "
             "and reference files (the page does not run the 13 s column live)"),
+    _e("choosingAModelTable", ["gui/src/ui/methods/choosingAModelTable.json"],
+       [PY, "bin/curate/c666_choosing_table.py"],
+       [PY, "bin/curate/c666_choosing_table.py", "--check"], "pre",
+       note="C666: the model-choice chapter's numbers, read from the goldens of sixteen cases "
+            "and the two refusal sentences of the source"),
     _e("notVillainTable", ["gui/src/ui/methods/notVillainTable.json"],
        [PY, "bin/curate/c759_not_villain_table.py"],
        [PY, "bin/curate/c759_not_villain_table.py", "--check"], "pre",

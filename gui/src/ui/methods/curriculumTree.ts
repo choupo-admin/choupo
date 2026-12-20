@@ -728,10 +728,11 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "regression-validation", title: "Regression and validation",
-          intro: "What a fitted parameter is worth by least squares, and the path from a request to a fitted and tested binary pair with its verdict.",
+          intro: "What a fitted parameter is worth by least squares, the path from a request to a fitted and tested binary pair with its verdict, and the choice between models by what each asks and gives.",
           children: [
             { tool: "least-squares", label: "Least squares", why: "Fitted parameters" },
             { tool: "sentence-to-decision", label: "Fit and verdict", why: "Fit, held-out test and verdict of a binary pair, run live." },
+            { tool: "choosing-a-model", label: "Model choice", why: "What a model asks and what it gives, for one decision: counts, deviations, cost and where each is wrong." },
           ],
           seeAlso: [
             { tool: "logic-and-measurement", why: "What a run proves for any input and what only a measurement gives, before any fit is read." },
