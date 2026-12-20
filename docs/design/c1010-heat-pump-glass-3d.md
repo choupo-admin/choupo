@@ -432,3 +432,57 @@ the zone split as engine rows; the corresponding lines leave the banner.
   engine's own words.
 * The predicted megawatt numbers of section 3 are the goldens multiplied by
   hand; they are not results until S1a records them.
+
+## 10. Architect's decisions on the review (2026-12-20)
+
+Review: `docs/reviews/2026-12-20-c1010-design-review.md`.  Every S1 and S2
+finding is accepted; these decisions replace the sections they contradict.
+
+* **R1 (S1-1).** The compressor's `dS_gen` is molar (J/(mol K)); the view
+  column that labels it W/K is removed from both `postDict` in S1a-1.  The
+  entropy made by the compressor is shown from the second-law ledger only
+  (one home).
+* **R2 (S1-2).** No fluid toggle.  The same scene mounts in two chapters,
+  each on its own chapter's run: `heat-pump-cycle` (ammonia, five knobs) and
+  `cold-from-heat` (water under vacuum, its own knobs).  Section 5's "fluid
+  choice" is withdrawn.
+* **R3 (S1-3).** S1a is split.  S1a-1: the two cases to 1 kg/s by
+  `componentMassFlows`, re-recorded by `--record`, the `postDict` fix of R1,
+  READMEs, and a written list of every golden row in three named sets
+  (equal; scaled by the mass factor; round-off or new), the ratio test at
+  1e-6 relative on the scaled set.  S1a-2: a recorder
+  `bin/curate/c776_heatpump_fixtures.py` with `--check` for the four
+  recorded fixtures, `refEoS03_ammonia_dome/README.md` and its Tutorials
+  Guide copy, `coldFromHeat.test.ts`, the guides and PDFs.
+* **R4 (S2-1).** S2 builds the scene unmounted (tests, headless stills); S3
+  mounts it and documents it in one commit (Theory Guide, EduTools Guide,
+  catalogue, docs/ai, capability index, PDFs).
+* **R5 (S2-2).** The desuperheat/subcool split of the condenser's sensible
+  duty is one page function in the facts module, marked page, ammonia only,
+  held to the engine's `Q_sensible_kW` at 1e-6; E3 stays a request.
+* **R6 (S2-3).** The COP badge reads `copArithmetic.ts` and carries the page
+  mark; `g3/g4/g5` move from `HeatPumpCycleTool.tsx` to the facts module.
+  E1 is not needed before go-live.
+* **R7 (S2-4).** The work arrow is labelled "shaft work"; no electric number
+  and no motor in the scene.  The chapter's "Electric power" lines are a
+  separate fix in S1a-2 (they must name the drive efficiency the run uses).
+* **R8 (S2-5).** Arrows carry magnitudes from one facts function (as
+  `specificEnergies`), the sign is the arrow's direction.
+* **R9 (S2-6).** The scene loads when its step is visible; the quality
+  monitor is armed after the chained runs are idle; the WASM time of one
+  knob release is measured in S2 and written in the design.
+* **R10 (S2-7).** S1b adds a `steamTables` (IF97) saturation case for the
+  water cycle on the `plateau` pattern of `steam04_rankine_dome` (never
+  IAPWS95: a second saturation home), with `eta` occurring once and `P_out`
+  once per compressor stage so the knobs can address them.
+* **R11 (S2-8).** 1 kg/s for both fluids.  The water cycle's suction volume
+  (about 147 m3/s) is stated in its README and in the scene's caption.
+* **R12 (S2-9).** Each slice names the gates it must pass by name; banner and
+  caption sentences are worded as what the scene draws, not as absences; S1b
+  ends with a measured yes/no (the case runs and its saturation rows equal
+  the cycle's to 1e-6); S4 is cut until E2/E3 land.
+* **R13 (S3 notes).** Taken as written into the S2/S3 briefs: say once that
+  the case circulates 1 kg/s; re-read Problems 1 and 4 after the rescale;
+  the scene's prediction uses `LessonDoc.predictions`; one `KnobPanel`
+  state (the scene reads it, it does not own a second); the tint ramp is
+  decided on the first still.
