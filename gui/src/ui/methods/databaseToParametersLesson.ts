@@ -368,7 +368,7 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "src/propertyOps/FitObjective.H", line: 49, contains: "by a Nelder-Mead search" },
   { file: "src/propertyOps/FitWeighting.H", line: 39, contains: "is weighted by 1/U_k" },
   { file: "src/propertyOps/FitParameters.cpp", line: 177, contains: "res = ok ? (r.T - tData_exp[k]) * (weights ? (*weights)[k] : 1.0) : 1.0e3;" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 455, contains: "`weighting` is not" },
+  { file: "src/propertyOps/FitParameters.cpp", line: 449, contains: "`weighting` is not" },
   { file: "bin/curate/property_grades.py", line: 26, contains: "CLASS_A_PCT = (5.0, 10.0, 20.0)" },
   { file: "bin/curate/property_grades.py", line: 28, contains: "CLASS_C_K = (1.0, 2.0, 4.0)" },
   { file: "bin/curate/pairs_c283.py", line: 94, contains: "GRADE_K" },
@@ -377,10 +377,10 @@ export const CITATIONS: readonly { file: string; line: number; contains: string 
   { file: "docs/design/binary-pairs-from-open-measurements.md", line: 1335, contains: "Rule 3 (severe records out" },
   { file: "bin/curate/check_regressed_pairs.py", line: 38, contains: "ONE LIQUID WHERE THE EVIDENCE SAYS ONE" },
   { file: "docs/design/from-a-database-to-binary-parameters.md", line: 189, contains: "Review is not validation" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 428, contains: "\"P_bubble\"" },
+  { file: "src/propertyOps/FitParameters.cpp", line: 422, contains: "\"P_bubble\"" },
   { file: "src/propertyOps/LleResidual.H", line: 102, contains: "T_bubble+LLE" },
   { file: "data/standards/parameters/NRTL/nButanol-water.dat", line: 26, contains: "tie lines" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 3256, contains: "residual_rel" },
+  { file: "src/propertyOps/FitParameters.cpp", line: 3250, contains: "residual_rel" },
 ];
 
 /** The problems at the end of the chapter, optional; each names the section

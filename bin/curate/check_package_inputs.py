@@ -86,6 +86,7 @@ def main():
                " viscosity { model Chung; } thermalConductivity { model Eucken; } } }")
         for drop in ("", "Pc", "Tc"):
             data = td / ("data" + drop)
+            # C421 exception: the data/standards tree, not a case; one renamed N2 record is added.
             shutil.copytree(ROOT / "data" / "standards", data / "standards", symlinks=True)
             x = re.sub(r"(?m)^(\s*name\s+)N2\s*;", r"\1X;", text)
             if drop:

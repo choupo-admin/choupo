@@ -58,7 +58,7 @@ export const SLE_ENGINE_SOURCES: readonly EngineSource[] = [
   { file: "src/unitOperations/flash/IsothermalFlash.cpp", line: 196,
     contains: "FlashSolution solveSLE(",
     claim: "the flash has a liquid + crystallising-solid branch (used today for ice)" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 428,
+  { file: "src/propertyOps/FitParameters.cpp", line: 422,
     contains: "kind != \"T_bubble\" && kind != \"P_bubble\"",
     claim: "the engine's pair fitter reads bubble-point and liquid-liquid evidence only: "
       + "the solubility of a solid is outside its residual kinds" },

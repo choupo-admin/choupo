@@ -54,6 +54,9 @@ ROOT = Path(__file__).resolve().parents[2]
 BUILD = ROOT / "build" / "linux64Gcc"
 SRC = ROOT / "bin" / "curate" / "_optimisationAnswersProbe.cpp"
 NAME = "check_optimisation_answers"
+# The only directory walk is over the gate's own temporary directory (the front the
+# probe writes); the probe source and the engine library come from src.
+SCAN_ROOTS = ("src",)
 
 X = "{ path x; min 0; max 1; initial 0.1; }"
 I = "{ path i; min 0; max 2; integer true; }"
