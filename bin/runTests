@@ -10948,6 +10948,27 @@ if [ "$#" -eq 0 ]; then
     fi
     rm -f /tmp/energyclos.$$
 
+    #  A PUBLISHED PHASE IS A STABLE PHASE (2026-12-20, BACKLOG C1003; the
+    #  defect is C1002: `phaseSplitScan` published ONE vapour of the feed
+    #  composition 0.4 K above the three-phase temperature of water + benzene,
+    #  the water at 50.7 kPa where its vapour pressure is 31 kPa, and every
+    #  gate passed it).  Reads the result blocks this walk printed (every
+    #  solved phaseSplitScan point, every single-phase flash outlet) and asks
+    #  the engine's own Michelsen test about each phase against liquid and
+    #  vapour trials.  Proves itself on the C1002 sabotage in a private copy.
+    #  Nightly tier: 170 s standalone on four workers.
+    if nightly_defer check_phase_stability; then
+        :
+    elif gate_exec "$ROOT/bin/curate/check_phase_stability.py" > /tmp/phstab.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "phase-stability-gate" "$(gate_claim check_phase_stability /tmp/phstab.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_phase_stability.py)\n" "phase-stability-gate"
+        cat /tmp/phstab.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/phstab.$$
+
     #  THE THIRD CONSERVATION LAW, corpus-wide (2026-09-24).  The coverage map
     #  in docs/design/what-a-passing-suite-does-not-say.md put two rows side by
     #  side on 2026-09-08 and called them the same shape -- a law asserted on

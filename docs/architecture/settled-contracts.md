@@ -1969,6 +1969,25 @@ block goes through `PropertyOperation::resultBlock()`.  Gate
 `check_phase_split_scan`; record
 `docs/design/a-phase-split-scan-along-t-or-p.md`.
 
+**A PUBLISHED PHASE IS ASKED WHETHER IT IS STABLE (2026-12-20, BACKLOG
+C1003).**  The scan of water + benzene published one vapour of the feed
+composition just above the three-phase temperature (C1002) and every gate
+passed it, because none asked whether a published phase is stable.  Gate
+`check_phase_stability` (nightly tier) reads the result block of every case
+with a `phaseSplitScan` or a flash unit, and asks the engine's own Michelsen
+test (`solver::michelsenTPD`, threshold `solver::tmRefusalThreshold`) about
+each published vapour and liquid at its T, P and composition, against a
+liquid and a vapour trial, through the probe
+`bin/curate/_phaseStabilityProbe.cpp` (the equation of state on a phi-phi
+package, the K door on a gamma-phi one, the unit's own `thermo <variant>;`).
+The props operation `stabilityCertificate` is a liquid-against-liquid proof
+and cannot be asked about a vapour, hence the probe.  A pass is a search over
+the test's starts, not a proof.  Not read: column stages, decanters, sector
+flowsheets, solid phases, reactive and electrolyte packages.  A case it
+reproves is pinned BY NAME in the gate's `KNOWN_OPEN` with its measured tm;
+the gate changes no case.  Its selftest extends the witness's scan into the
+C1002 window in a private copy and must go red there.
+
 ### A RELIEF VALVE IS A SIZED ITEM OF THE UNIT IT PROTECTS (2026-10-11, DEV.md 4c C62, on a stated default)
 
 **A RELIEF VALVE IS A SIZED ITEM OF THE UNIT IT PROTECTS (2026-10-11, DEV.md
