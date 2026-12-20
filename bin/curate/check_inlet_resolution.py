@@ -788,7 +788,9 @@ def arm_o(tmp: pathlib.Path, fail: list) -> str:
                         f"{INCIPIENT_HOME.relative_to(ROOT)}")
     flash = strip_comments(FLASH_SRC.read_text())
     for fn in ("vapour", "liquid"):
-        if not re.search(r"incipientPhase::" + fn + r"\s*\(", flash):
+        #  The flash asks the liquid from several starts (C1002): liquidFromEveryCorner,
+        #  which calls `liquid` from the package's own K first.
+        if not re.search(r"incipientPhase::" + fn + r"(FromEveryCorner)?\s*\(", flash):
             fail.append(f"(o1) IsothermalFlash.cpp does not call "
                         f"`incipientPhase::{fn}` -- its phase test reads the "
                         "single-phase verdict at x = y = z alone")
