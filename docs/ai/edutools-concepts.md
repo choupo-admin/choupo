@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 289 concepts, each with one home section, and 1521 links to them from the prose of 163 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 292 concepts, each with one home section, and 1533 links to them from the prose of 163 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -13,7 +13,7 @@ There are 289 concepts, each with one home section, and 1521 links to them from 
 | Coefficient of performance (`coefficient-of-performance`) | COP | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 3 chapters |
 | Heat pump (`heat-pump`) | - | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 5 chapters |
 | Temperature lift (`temperature-lift`) | - | `heat-pump-cycle`: The best a machine could do: the Carnot bound (`step=the-best-a-machine-could-do-the-carnot-bound`) | 1 chapters |
-| Refrigerant (`refrigerant`) | working fluid of a heat pump | `heat-pump-cycle`: Which fluid may be used: three questions (`step=which-fluid-may-be-used-three-questions`) | 2 chapters |
+| Refrigerant (`refrigerant`) | working fluid of a heat pump | `heat-pump-cycle`: Which fluid may be used: three questions (`step=which-fluid-may-be-used-three-questions`) | 3 chapters |
 | Natural refrigerant (`natural-refrigerant`) | natural alternative | `heat-pump-cycle`: Which fluid may be used: three questions (`step=which-fluid-may-be-used-three-questions`) | 1 chapters |
 | Global warming potential (`global-warming-potential`) | GWP | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 1 chapters |
 | CO2 equivalent (`co2-equivalent`) | tonnes of CO2 equivalent | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 0 chapters |
@@ -132,7 +132,7 @@ There are 289 concepts, each with one home section, and 1521 links to them from 
 | Retained earnings (`retained-earnings`) | - | `economics-from-zero`: The balance sheet, year by year (`step=the-balance-sheet-year-by-year`) | 0 chapters |
 | Equity return (`equity-return`) | return on equity, leverage, the owners' return | `economics-from-zero`: A loan (`step=a-loan`) | 0 chapters |
 | Purity (`purity`) | purities | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 14 chapters |
-| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 12 chapters |
+| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 13 chapters |
 | Separation factor (`separation-factor`) | separation factors | `unit-operation-principle`: One stage reaches a separation factor, not a separation (`step=one-stage-reaches-a-separation-factor-not-a-separation`) | 2 chapters |
 | Separating agent (`separating-agent`) | separating agents | `unit-operation-principle`: Energy or a second phase brings the difference about (`step=energy-or-a-second-phase-brings-the-difference-about`) | 0 chapters |
 | Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 19 chapters |
@@ -147,12 +147,12 @@ There are 289 concepts, each with one home section, and 1521 links to them from 
 | Production capacity (`production-capacity`) | - | `product-to-investment`: The product, the capacity and the time on stream (`step=the-product-the-capacity-and-the-time-on-stream`) | 1 chapters |
 | Economic potential (`economic-potential`) | - | `product-to-investment`: Input-output structure and the economic potential (`step=input-output-structure-and-the-economic-potential`) | 2 chapters |
 | Hierarchy of decisions (`decision-hierarchy`) | decision hierarchy | `product-to-investment`: The hierarchy of decisions (`step=the-hierarchy-of-decisions`) | 0 chapters |
-| Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 46 chapters |
+| Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 47 chapters |
 | Initial estimate (`initial-estimate`) | initial estimates, initial guess, starting value, first estimate | `equations-to-result`: One unknown, solved by iteration (`step=one-unknown-solved-by-iteration`) | 6 chapters |
 | Fixed-point iteration (`fixed-point-iteration`) | fixed point iteration, direct substitution, successive substitution | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 7 chapters |
 | Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 27 chapters |
 | Order of convergence (`order-of-convergence`) | rate of convergence, convergence rate, quadratic convergence, linear convergence | `equations-to-result`: How fast: the order of convergence (`step=how-fast-the-order-of-convergence`) | 1 chapters |
-| Convergence criterion (`convergence-criterion`) | convergence criteria, tolerance, convergence tolerance | `equations-to-result`: When to stop: tolerance and what "converged" says (`step=when-to-stop-tolerance-and-what-converged-says`) | 21 chapters |
+| Convergence criterion (`convergence-criterion`) | convergence criteria, tolerance, convergence tolerance | `equations-to-result`: When to stop: tolerance and what "converged" says (`step=when-to-stop-tolerance-and-what-converged-says`) | 22 chapters |
 | Measurement uncertainty (`measurement-uncertainty`) | uncertainty of a measurement, experimental uncertainty, stated uncertainty | `equations-to-result`: A measurement and its uncertainty (`step=a-measurement-and-its-uncertainty`) | 2 chapters |
 | Total condenser (`total-condenser`) | total condensers | `column-system`: Reflux and the condenser (`step=reflux-and-the-condenser`) | 10 chapters |
 | Partial condenser (`partial-condenser`) | partial condensers | `column-system`: Reflux and the condenser (`step=reflux-and-the-condenser`) | 6 chapters |
@@ -242,8 +242,7 @@ There are 289 concepts, each with one home section, and 1521 links to them from 
 | Tear stream (`tear-stream`) | tear streams | `tear-streams`: Tear stream and the fixed-point problem (`step=tear-stream-and-the-fixed-point-problem`) | 6 chapters |
 | Jacobian (`jacobian`) | Jacobians | `linear-algebra-without-pain`: Newton step and the Jacobian system (`step=newton-step-and-the-jacobian-system`) | 16 chapters |
 | Loop gain of a recycle (`loop-gain`) | loop gain | `relaxation`: Direct substitution and the loop gain (`step=direct-substitution-and-the-loop-gain`) | 1 chapters |
-| KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `active-set-qp`: Convex quadratic programme and its optimality conditions (`step=convex-quadratic-programme-and-its-optimality-conditions`) | 1 chapters |
-| Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 7 chapters |
+| Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers, shadow price, shadow prices | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 7 chapters |
 | mixed-integer nonlinear program (`mixed-integer-program`) | mixed-integer nonlinear programme, mixed-integer program, MINLP | `optimizers`: What a mixed-integer nonlinear program is (`step=what-a-mixed-integer-nonlinear-program-is`) | 1 chapters |
 | integer variable (`integer-variable`) | integer variables, integer decision, integer decisions | `optimizers`: What a mixed-integer nonlinear program is (`step=what-a-mixed-integer-nonlinear-program-is`) | 1 chapters |
 | continuous relaxation (`continuous-relaxation`) | relaxed problem, relaxed optimum | `optimizers`: A continuous stand-in: the relaxation (`step=a-continuous-stand-in-the-relaxation`) | 0 chapters |
@@ -251,6 +250,10 @@ There are 289 concepts, each with one home section, and 1521 links to them from 
 | integer neighbourhood (`integer-neighbourhood`) | integer neighbourhoods, neighbourhood of ordinary columns | `optimizers`: Searching several integer variables (`step=searching-several-integer-variables`) | 0 chapters |
 | global optimum (`global-optimum`) | global minimum, globally optimal | `optimizers`: What the end of a run certifies (`step=what-the-end-of-a-run-certifies`) | 0 chapters |
 | local optimum (`local-optimum`) | local minimum, local optima | `optimizers`: What the end of a run certifies (`step=what-the-end-of-a-run-certifies`) | 2 chapters |
+| KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `optimizers`: The Lagrangian and the four conditions (`step=the-lagrangian-and-the-four-conditions`) | 2 chapters |
+| complementary slackness (`complementary-slackness`) | complementarity condition, complementarity conditions | `optimizers`: Complementarity read on a run (`step=complementarity-read-on-a-run`) | 0 chapters |
+| active constraint (`active-constraint`) | active constraints | `optimizers`: Complementarity read on a run (`step=complementarity-read-on-a-run`) | 1 chapters |
+| stationarity condition (`stationarity-condition`) | stationarity conditions | `optimizers`: Stationarity as a vector sum (`step=stationarity-as-a-vector-sum`) | 4 chapters |
 | Finite-difference Jacobian (`finite-difference-jacobian`) | finite-difference step, forward difference | `least-squares`: Finite-difference Jacobian (`step=finite-difference-jacobian`) | 6 chapters |
 | Held-out deviation (`held-out-deviation`) | held-out deviations | `least-squares`: Held-out deviation and acceptance band (`step=held-out-deviation-and-acceptance-band`) | 2 chapters |
 | Case folder (`case-folder`) | case folders | `case-assembly`: Layout of a case (`step=layout-of-a-case`) | 1 chapters |

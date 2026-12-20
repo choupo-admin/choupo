@@ -113,8 +113,8 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Element potentials",
     body: "A constrained minimum is a stationary point of the Lagrangian.  With one multiplier \\(\\lambda_j\\) "
-      + "per element balance, written in units of \\(RT\\) as \\(\\pi_j = \\lambda_j/RT\\), the stationarity "
-      + "condition gives every amount in closed form from the potentials and the total \\(n_t\\).  The "
+      + "per element balance, written in units of \\(RT\\) as \\(\\pi_j = \\lambda_j/RT\\), the {@stationarity-condition|stationarity "
+      + "condition} gives every amount in closed form from the potentials and the total \\(n_t\\).  The "
       + "\\(N\\) unknown amounts reduce to \\(M + 1\\) unknowns, the \\(M\\) potentials and \\(\\ln n_t\\), "
       + "where \\(M\\) is the number of elements.  Substitution into the \\(M\\) element balances and into "
       + "\\(\\sum_i n_i = n_t\\) leaves \\(M + 1\\) equations.  The engine (GibbsMethod.cpp) solves them by a "
@@ -289,7 +289,7 @@ export const CLAUS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "multipliers", steps: [3],
-    q: "How many unknowns remain after the stationarity condition is written in terms of the element potentials, for five elements and fourteen species?",
+    q: "How many unknowns remain after the {@stationarity-condition|stationarity condition} is written in terms of the element potentials, for five elements and fourteen species?",
     options: [
       "Six: one potential per element and the total amount",
       "Fourteen: one per species",

@@ -21676,6 +21676,67 @@ an inequality) is the marginal change in the optimal $f$ per unit
 relaxation of its constraint --- which is exactly the sensitivity a
 process engineer wants, so Choupo prints them every iteration.
 
+\subsection{The KKT certificate as the engine prints it}\label{sec:kkt-certificate}
+
+At the end of a converged \code{method sqp} run the driver prints the
+multipliers of every constraint row and a five-line certificate
+(\code{OptimizationDriver.cpp}, the multipliers at lines 1849--1861 and
+the certificate at 1889--1905).  Four conditions of Nocedal and Wright
+\cite{NocedalWright}, chapter~12, stand behind the five lines, primal
+feasibility being split into its equality and its inequality part:
+\begin{align}
+  \bigl\lVert\nabla f+\textstyle\sum_j\lambda_j\nabla h_j+\sum_i\mu_i\nabla g_i
+     +\sum_k\nu_k\,\mathbf e_k\bigr\rVert_\infty &\le \varepsilon_{\mathrm{stat}}
+     &&\text{stationarity},\label{eq:kkt-stat}\\
+  \max|h_j|\le\varepsilon_h,\qquad \max_i g_i^{+}&\le\varepsilon_g
+     &&\text{primal feasibility},\label{eq:kkt-feas}\\
+  \max_i\max(0,-\mu_i)&=0 &&\text{dual feasibility},\label{eq:kkt-dual}\\
+  \max_i|\mu_i\,g_i|&\le\varepsilon_c &&\text{complementarity}.\label{eq:kkt-compl}
+\end{align}
+Here $\nu_k$ is the multiplier of an active bound on variable $k$.  The
+engine writes every inequality as $g\le 0$ (an upper limit is
+$g=\mathrm{response}-\mathrm{limit}$, a lower limit
+$g=\mathrm{limit}-\mathrm{response}$) and divides an equality by its
+tolerance, so the multiplier of an equality is a price per tolerance
+unit (\code{OptimizationDriver.cpp:1552--1555}).  The multipliers are
+printed under the word \code{lambda}, the inequality ones marked
+\code{ACTIVE} above $10^{-8}$; on this page $\lambda$ stands for an
+equality row and $\mu$ for an inequality row.  The residuals of
+Eq.~\ref{eq:kkt-stat}--\ref{eq:kkt-compl} are computed at
+\code{SQP.cpp:1247--1266} with the \emph{new} QP multipliers.  The
+multiplier of an active bound enters Eq.~\ref{eq:kkt-stat} (\code{SQP.cpp:1249--1256})
+and is dropped from the multipliers the solver returns
+(\code{SQP.cpp:1108--1110}), so the printed rows alone do not add up the
+balance.
+
+\paragraph{Measured on the membrane case.}  The case
+\code{optim04\_membrane\_recovery\_scaling} maximises the water recovery
+under two scaling limits.  The EduTool \code{optimizers} (steps 27 to 32)
+reads one table of native runs of scratch copies of it, written by
+\code{bin/curate/c1012\_kkt\_runs.py}: the shipped run converges in two
+iterations with a calcite multiplier of $1.1808$, the gypsum row slack with a multiplier of
+zero, and a complementarity residual that equals $\max|\mu g|$ computed from the two printed numbers.
+The calcite limit moved by $+0.01$ raises the recovery by a slope equal to the
+mean of the two end multipliers to four digits (Eq.~\ref{eq:sensitivity},
+with the sign of a maximisation).  A step backward does \emph{not} follow
+its multipliers: the limit is a maximum over the elements of the vessel
+and, in plain runs at fixed module counts, stays flat while the
+recovery rises for about $0.07$ of an element after each whole one, so for a
+limit at the plateau's value the optimal value \emph{jumps}.  The price is
+local: it holds on the smooth piece the optimum rides on and says nothing
+across a change of the active element.  A run that stopped
+(\code{OptimizationDriver.cpp:1910--1921}) prints no certificate, and
+the table holds no objective for it.
+
+\paragraph{What the certificate does not say.}  The five lines are first
+order.  They hold at a local minimum, at a saddle point and at a local
+maximum of a nonconvex problem alike.  The matrix the SQP stores is a damped
+quasi-Newton approximation of the Hessian of the Lagrangian
+(\code{SQP.cpp:886--891}), positive definite by construction, so it cannot
+witness the curvature; a second-order check on the null space of the
+active gradients is a request to the engine.  Section~\ref{sec:minlp-what-is-certified}
+states what the end of a run certifies when integers are present.
+
 \subsection{From KKT to a quadratic program}
 
 Newton's method on the nonlinear KKT system

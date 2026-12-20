@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 289,
-  "linkCount": 1521,
+  "conceptCount": 292,
+  "linkCount": 1533,
   "chapterCount": 163,
   "concepts": [
     {
@@ -214,6 +214,10 @@
       "linkedFrom": [
         {
           "tool": "cold-from-heat",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
           "marks": 1
         },
         {
@@ -5143,6 +5147,10 @@
           "marks": 1
         },
         {
+          "tool": "optimizers",
+          "marks": 1
+        },
+        {
           "tool": "quasi-newton",
           "marks": 1
         }
@@ -5856,6 +5864,10 @@
           "marks": 1
         },
         {
+          "tool": "optimizers",
+          "marks": 1
+        },
+        {
           "tool": "interior-point",
           "marks": 1
         },
@@ -6192,6 +6204,10 @@
         },
         {
           "tool": "active-set-qp",
+          "marks": 1
+        },
+        {
+          "tool": "optimizers",
           "marks": 1
         },
         {
@@ -8966,37 +8982,15 @@
       ]
     },
     {
-      "id": "kkt-conditions",
-      "name": "KKT conditions",
-      "terms": [
-        "KKT conditions",
-        "Karush-Kuhn-Tucker conditions",
-        "Karush-Kuhn-Tucker"
-      ],
-      "not": [
-        "KKT system",
-        "KKT multiplier",
-        "KKT multipliers"
-      ],
-      "tool": "active-set-qp",
-      "toolLabel": "Quadratic programming with constraints (active set)",
-      "key": "convex-quadratic-programme-and-its-optimality-conditions",
-      "title": "Convex quadratic programme and its optimality conditions",
-      "linkedFrom": [
-        {
-          "tool": "optimizers",
-          "marks": 1
-        }
-      ]
-    },
-    {
       "id": "lagrange-multiplier",
       "name": "Lagrange multiplier",
       "terms": [
         "Lagrange multiplier",
         "Lagrange multipliers",
         "KKT multiplier",
-        "KKT multipliers"
+        "KKT multipliers",
+        "shadow price",
+        "shadow prices"
       ],
       "not": [],
       "tool": "optimizers",
@@ -9156,6 +9150,99 @@
         {
           "tool": "how-many-phases",
           "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "kkt-conditions",
+      "name": "KKT conditions",
+      "terms": [
+        "KKT conditions",
+        "Karush-Kuhn-Tucker conditions",
+        "Karush-Kuhn-Tucker"
+      ],
+      "not": [
+        "KKT system",
+        "KKT multiplier",
+        "KKT multipliers"
+      ],
+      "tool": "optimizers",
+      "toolLabel": "Optimisation of a flowsheet",
+      "key": "the-lagrangian-and-the-four-conditions",
+      "title": "The Lagrangian and the four conditions",
+      "linkedFrom": [
+        {
+          "tool": "active-set-qp",
+          "marks": 1
+        },
+        {
+          "tool": "optimizers",
+          "marks": 2
+        }
+      ]
+    },
+    {
+      "id": "complementary-slackness",
+      "name": "complementary slackness",
+      "terms": [
+        "complementary slackness",
+        "complementarity condition",
+        "complementarity conditions"
+      ],
+      "not": [],
+      "tool": "optimizers",
+      "toolLabel": "Optimisation of a flowsheet",
+      "key": "complementarity-read-on-a-run",
+      "title": "Complementarity read on a run",
+      "linkedFrom": []
+    },
+    {
+      "id": "active-constraint",
+      "name": "active constraint",
+      "terms": [
+        "active constraint",
+        "active constraints"
+      ],
+      "not": [],
+      "tool": "optimizers",
+      "toolLabel": "Optimisation of a flowsheet",
+      "key": "complementarity-read-on-a-run",
+      "title": "Complementarity read on a run",
+      "linkedFrom": [
+        {
+          "tool": "interior-point",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "stationarity-condition",
+      "name": "stationarity condition",
+      "terms": [
+        "stationarity condition",
+        "stationarity conditions"
+      ],
+      "not": [],
+      "tool": "optimizers",
+      "toolLabel": "Optimisation of a flowsheet",
+      "key": "stationarity-as-a-vector-sum",
+      "title": "Stationarity as a vector sum",
+      "linkedFrom": [
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "active-set-qp",
+          "marks": 1
+        },
+        {
+          "tool": "interior-point",
+          "marks": 1
+        },
+        {
+          "tool": "element-potential",
+          "marks": 2
         }
       ]
     },
@@ -11417,6 +11504,10 @@
         {
           "concept": "partial-molar-property",
           "in": "Gibbs-energy minimisation with element balances"
+        },
+        {
+          "concept": "stationarity-condition",
+          "in": "Element potentials"
         },
         {
           "concept": "newton-method",
@@ -13929,6 +14020,10 @@
         {
           "concept": "throttling",
           "in": "Refrigeration: work per unit of cold"
+        },
+        {
+          "concept": "refrigerant",
+          "in": "Refrigerants and their temperature ranges"
         },
         {
           "concept": "vapour-compression-cycle",
@@ -16532,11 +16627,15 @@
     },
     {
       "tool": "active-set-qp",
-      "label": "Quadratic programming with constraints (active set)",
-      "homes": 1,
+      "label": "active-set-qp",
+      "homes": 0,
       "marks": [
         {
           "concept": "local-optimum",
+          "in": "Convex quadratic programme and its optimality conditions"
+        },
+        {
+          "concept": "kkt-conditions",
           "in": "Convex quadratic programme and its optimality conditions"
         },
         {
@@ -16548,6 +16647,10 @@
           "in": "Reconciliation of a laboratory analysis as a quadratic programme"
         },
         {
+          "concept": "stationarity-condition",
+          "in": "Multipliers of the reconciliation as corrections in standard deviations"
+        },
+        {
           "concept": "ph",
           "in": "Reconciliation and chemistry"
         }
@@ -16556,7 +16659,7 @@
     {
       "tool": "optimizers",
       "label": "Optimisation of a flowsheet",
-      "homes": 8,
+      "homes": 12,
       "marks": [
         {
           "concept": "purity",
@@ -16565,6 +16668,10 @@
         {
           "concept": "capital-cost",
           "in": "Problem statement and test landscapes"
+        },
+        {
+          "concept": "kkt-conditions",
+          "in": "Sequential quadratic programming and the Lagrange multiplier"
         },
         {
           "concept": "equilibrium-stage",
@@ -16577,6 +16684,18 @@
         {
           "concept": "lagrange-multiplier",
           "in": "What the end of a run certifies"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "The Lagrangian and the four conditions"
+        },
+        {
+          "concept": "recovery",
+          "in": "The Lagrangian and the four conditions"
+        },
+        {
+          "concept": "residual",
+          "in": "Stationarity as a vector sum"
         }
       ]
     },
@@ -16605,6 +16724,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "stationarity-condition",
+          "in": "Barrier problem and central path"
+        },
+        {
           "concept": "convergence-criterion",
           "in": "Barrier problem and central path"
         },
@@ -16631,6 +16754,10 @@
         {
           "concept": "chemical-potential",
           "in": "Multipliers and element potentials of the Gibbs reactor"
+        },
+        {
+          "concept": "active-constraint",
+          "in": "Published test optima"
         }
       ]
     },
@@ -16703,6 +16830,10 @@
           "in": "Unknowns of the element-potential method"
         },
         {
+          "concept": "stationarity-condition",
+          "in": "Unknowns of the element-potential method"
+        },
+        {
           "concept": "jacobian",
           "in": "Unknowns of the element-potential method"
         },
@@ -16721,6 +16852,10 @@
         {
           "concept": "convergence-criterion",
           "in": "Newton iteration and line search"
+        },
+        {
+          "concept": "stationarity-condition",
+          "in": "Element potentials at the converged state"
         },
         {
           "concept": "stoichiometric-coefficient",

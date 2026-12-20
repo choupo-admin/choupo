@@ -2161,6 +2161,14 @@ hand checks on its golden rows; and the three statements a run can make at its e
 feasible and replayed).  Six questions, four recall questions and two problems with worked solutions close the group; two boxes are
 named slots that wait for the engine's product over several integer variables and for the repaired search on \code{optim14}
 (Theory Guide, \code{sec:minlp-what-is-certified}).
+A last group, on optimality conditions (steps 27 to 32), reads the certificate the SQP prints: the Lagrangian and the four
+conditions with the symbol mapping of the engine's \code{lambda} (\(\lambda\) for an equality row, \(\mu\) for an inequality row); the
+five lines of the shipped \code{optim04} run each against its tolerance; complementarity on its two scaling rows (one slack, one
+active); stationarity as a balance, with what the run prints of it and a named slot for the gradients and the bound multiplier; the
+multiplier as a price, checked by re-running the case with the calcite limit moved (the slope of the recovery equals the mean of the
+end multipliers); the price as a local statement, with the plateau of the constraint around a whole module count and the jump of the
+optimal value across it; and what a first-order certificate leaves open, with the run that stopped and prints none.  Five questions
+and one problem with a worked solution close the group (Theory Guide, \code{sec:kkt-certificate}).
 \declaredanchor{ch:sqp}
 \subsection*{Element potentials: how a Gibbs reactor solves \quad(\code{tool=element-potential})}\label{sec:edu-element-potential}
 A handbook chapter on the solution method of the Gibbs reactor: the stationarity condition derived from the Lagrangian, the change of
