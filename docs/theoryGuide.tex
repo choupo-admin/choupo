@@ -25810,6 +25810,38 @@ the vapour pressure are a recorded run, not golden rows.  Cases:
 \code{tutorials/steady/hydraulics/pipe01\_water\_line}, \code{pipe09\_isothermal\_gas\_line}.
 Chapter: \code{tool=orders-of-magnitude} of the EduTools Guide.
 
+\subsection{How chemical companies compete: the cost curve and the marginal producer}\label{sec:chemical-competition}
+
+The chapter builds an industry from one flowsheet: the feasibility stage of the green-ammonia family
+(\code{tutorials/plant/ammoniaPEQ02\_feasibility150bar}), run eight times as eight producers that differ in two scalars, the price of the hydrogen
+bought at the fence (a figure of the case's own provenance for each) and the scale of the plant (the feeds, the four shaft powers and the tear seed
+move together).  The construction is declared a teaching construction: no company stands behind a producer.  For producer $k$ the engine gives the
+annual production $Q_k$ (revenue over the product price), the cash cost $c_k$ (\code{productionCostPerKg}, the cost of manufacture without depreciation
+per kilogram) and the full cost $f_k$ (\code{breakEven\_price\_ProductNH3}, the price at a net present value of zero); the page forms the direct variable cost
+\begin{equation}\label{eq:cc-variable}
+v_k=\frac{C_{\mathrm{RM},k}+C_{\mathrm{UT},k}+C_{\mathrm{WT},k}}{Q_k},\qquad v_k\le c_k\le f_k ,
+\end{equation}
+the short-run floor below which a plant is better closed.  The utility bill of the case is a lower bound, so every cash cost is one.  The producers are sorted by
+cash cost and placed side by side, so the running sum of the productions is the production the industry delivers at or below a cost; the marginal producer
+for a demand $Q_\mathrm{dem}$ is the first at which the sum reaches it, and the medium-term price of the constructed market is its cash cost,
+\begin{equation}\label{eq:cc-marginal}
+k^{*}=\min\Big\{k:\sum_{j\le k}Q_j\ge Q_\mathrm{dem}\Big\},\qquad p=c_{k^{*}} .
+\end{equation}
+A demand equal to the running sum at the end of a producer is supplied in full by that producer, which sets the price; a demand above the production of the
+industry has no producer to supply it and the page answers ``short of capacity''.  Margins are page differences, $m_k=p-c_k$ over the cash cost and
+$M_k=p-f_k$ over the full cost; a producer between its floor and its cash cost runs at a cash loss, below its floor it stops (the page's model: idling,
+mothballing and closure differ).  The industry operating rate is
+\begin{equation}\label{eq:cc-rate}
+u=\min\Big(1,\frac{Q_\mathrm{dem}}{\sum_j Q_j}\Big),
+\end{equation}
+on the production at the declared stream factor, not on a nameplate.  A lump of capacity (producer B, four times the scale of the shipped case) moves the demand
+line to a cheaper step of the curve.  Capacity enters in lumps and its timing is coordinated among producers: Lieberman (1987b, \emph{RAND J.\ Econ.}
+18(4), 533) and Gilbert and Lieberman (1987, \emph{RAND J.\ Econ.}\ 18(1), 17), cited for what their titles and abstracts state.  Producer C is also run
+live at the market price by the page, with the product price of the case replaced; the net present value so obtained holds if that price held for the
+whole life of the plant.  Validity: the eight producers are one plant model; the price of a route is inside the price of the hydrogen bought; the
+public price is an import customs value and the finding that no producer of the curve earns its full cost at it is about the construction.
+Chapter: \code{tool=chemical-competition} of the EduTools Guide.
+
 \subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}
 
 Keep the accumulation term that the steady balance of Section~\ref{sec:process-formulation} drops.  For the moles $n$ held in a perfectly

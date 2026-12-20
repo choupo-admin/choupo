@@ -149,6 +149,11 @@ ENTRIES = [
        [PY, "bin/curate/c666_model_cost.py", "--check"], "build",
        note="C666: instruction counts per evaluation of each model, as ratios to NRTL, "
             "from native runs under callgrind (never wall time); needs the built engine"),
+    _e("chemicalCompetitionTable", ["gui/src/ui/methods/chemicalCompetitionTable.json"],
+       [PY, "bin/curate/c779_cost_curve.py"],
+       [PY, "bin/curate/c779_cost_curve.py", "--check"], "build",
+       note="C779: the eight producers of one ammonia flowsheet (cited hydrogen costs, scales), native runs of "
+            "plant/ammoniaPEQ02_feasibility150bar under scalar overrides; needs the built engine (CHOUPO_SOLVE in a worktree)"),
     _e("columnCaseStudyTable", ["gui/src/ui/methods/columnCaseStudyTable.json"],
        [PY, "bin/curate/c754_case_study_table.py"],
        [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",

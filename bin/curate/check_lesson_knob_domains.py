@@ -141,6 +141,10 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "chemicalCompetitionFacts.ts", "demand", 0.0, 3985.9,
+     "the demand of the cost-curve chapter lies between zero and the production of the eight producers together, 3985.8 kt/yr "
+     "(recorded in chemicalCompetitionTable.json); the knob runs 300 to 3900 kt/yr, and a demand above the production of the industry without producer B "
+     "(2430.4 kt/yr) is answered 'short of capacity' by the page function (C779 K1)", False),
     (M + "ReboilerCondenserChoiceTool.tsx", "P", 0.3, 1.2,
      "the live column pressure of the reboiler chapter runs over the range in which no tray of the column weeps: "
      "MEASURED natively on column32 and column32b (bin/curate/c588_reboiler_runs.py, pressureScan: 0 weeping trays "

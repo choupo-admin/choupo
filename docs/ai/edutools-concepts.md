@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 188 concepts, each with one home section, and 1264 links to them from the prose of 150 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 194 concepts, each with one home section, and 1274 links to them from the prose of 151 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -31,6 +31,12 @@ There are 188 concepts, each with one home section, and 1264 links to them from 
 | Element balance (`element-balance`) | element balances, atom balance, atom balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 15 chapters |
 | Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `process-formulation`: Unknowns, equations and specifications (`step=unknowns-equations-and-specifications`) | 8 chapters |
 | Balance closure (`balance-closure`) | closure of the balance, closure of the balances, closure of a balance | `process-formulation`: Closure of a solved problem (`step=closure-of-a-solved-problem`) | 5 chapters |
+| Commodity chemical (`commodity-chemical`) | commodity chemicals | `chemical-competition`: The same product, eight producers (`step=the-same-product-eight-producers`) | 0 chapters |
+| Cash cost (`cash-cost`) | cash costs | `chemical-competition`: Three costs of one producer (`step=three-costs-of-one-producer`) | 0 chapters |
+| Cost curve (`cost-curve`) | supply curve, cost curves | `chemical-competition`: The cost curve and who sets the price (`step=the-cost-curve-and-who-sets-the-price`) | 0 chapters |
+| Marginal producer (`marginal-producer`) | marginal producers | `chemical-competition`: The cost curve and who sets the price (`step=the-cost-curve-and-who-sets-the-price`) | 0 chapters |
+| Operating rate (`operating-rate`) | industry operating rate | `chemical-competition`: Capacity arrives in lumps (`step=capacity-arrives-in-lumps`) | 0 chapters |
+| Capacity cycle (`capacity-cycle`) | capacity cycles | `chemical-competition`: Capacity arrives in lumps (`step=capacity-arrives-in-lumps`) | 0 chapters |
 | Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 14 chapters |
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 1 chapters |
 | Trouton's rule (`trouton-rule`) | entropy of vaporisation | `orders-of-magnitude`: Latent heat, boiling point and vapour pressure (`step=latent-heat-boiling-point-and-vapour-pressure`) | 0 chapters |
@@ -96,8 +102,8 @@ There are 188 concepts, each with one home section, and 1264 links to them from 
 | Boundary condition (`boundary-condition`) | boundary conditions | `local-balance`: Boundary conditions and the heat balance of the same volume (`step=boundary-conditions-and-the-heat-balance-of-the-same-volume`) | 2 chapters |
 | Driving force (`driving-force`) | driving forces | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 21 chapters |
 | Boundary layer (`boundary-layer`) | boundary layers | `local-balance`: From the gradient at a wall to a transfer coefficient (`step=from-the-gradient-at-a-wall-to-a-transfer-coefficient`) | 5 chapters |
-| Production capacity (`production-capacity`) | - | `product-to-investment`: The product, the capacity and the time on stream (`step=the-product-the-capacity-and-the-time-on-stream`) | 0 chapters |
-| Economic potential (`economic-potential`) | - | `product-to-investment`: Input-output structure and the economic potential (`step=input-output-structure-and-the-economic-potential`) | 1 chapters |
+| Production capacity (`production-capacity`) | - | `product-to-investment`: The product, the capacity and the time on stream (`step=the-product-the-capacity-and-the-time-on-stream`) | 1 chapters |
+| Economic potential (`economic-potential`) | - | `product-to-investment`: Input-output structure and the economic potential (`step=input-output-structure-and-the-economic-potential`) | 2 chapters |
 | Hierarchy of decisions (`decision-hierarchy`) | decision hierarchy | `product-to-investment`: The hierarchy of decisions (`step=the-hierarchy-of-decisions`) | 0 chapters |
 | Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 45 chapters |
 | Initial estimate (`initial-estimate`) | initial estimates, initial guess, starting value, first estimate | `equations-to-result`: One unknown, solved by iteration (`step=one-unknown-solved-by-iteration`) | 6 chapters |
@@ -179,17 +185,17 @@ There are 188 concepts, each with one home section, and 1264 links to them from 
 | Inherently safer design (`inherently-safer-design`) | inherently safer, inherent safety | `process-safety`: The inherently safer principles (`step=the-inherently-safer-principles`) | 1 chapters |
 | MTSR (`mtsr`) | maximum temperature of the synthesis reaction | `process-safety`: Cooling failure, accumulation and the MTSR (`step=cooling-failure-accumulation-and-the-mtsr`) | 1 chapters |
 | Criticality class (`criticality-class`) | criticality classes | `process-safety`: The five criticality classes (`step=the-five-criticality-classes`) | 0 chapters |
-| Capital cost (`capital-cost`) | total capital investment | `plant-cost`: Fixed capital, working capital and the estimate class (`step=fixed-capital-working-capital-and-the-estimate-class`) | 6 chapters |
-| Six-tenths rule (`six-tenths-rule`) | - | `plant-cost`: Purchased cost as a function of size (`step=purchased-cost-as-a-function-of-size`) | 0 chapters |
+| Capital cost (`capital-cost`) | total capital investment | `plant-cost`: Fixed capital, working capital and the estimate class (`step=fixed-capital-working-capital-and-the-estimate-class`) | 7 chapters |
+| Six-tenths rule (`six-tenths-rule`) | - | `plant-cost`: Purchased cost as a function of size (`step=purchased-cost-as-a-function-of-size`) | 1 chapters |
 | Working capital (`working-capital`) | - | `plant-cost`: Working capital (`step=working-capital`) | 6 chapters |
-| Operating cost (`operating-cost`) | cost of manufacture | `plant-running-cost`: Cost of manufacture: the itemised sum and the three-term form (`step=cost-of-manufacture-the-itemised-sum-and-the-three-term-form`) | 7 chapters |
+| Operating cost (`operating-cost`) | cost of manufacture | `plant-running-cost`: Cost of manufacture: the itemised sum and the three-term form (`step=cost-of-manufacture-the-itemised-sum-and-the-three-term-form`) | 8 chapters |
 | Depreciation (`depreciation`) | depreciable life | `plant-running-cost`: Depreciation: straight line and asset classes (`step=depreciation-straight-line-and-asset-classes`) | 5 chapters |
-| Cash flow (`cash-flow`) | - | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 8 chapters |
-| Net present value (`net-present-value`) | NPV | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 5 chapters |
-| Discount rate (`discount-rate`) | - | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 5 chapters |
+| Cash flow (`cash-flow`) | - | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 9 chapters |
+| Net present value (`net-present-value`) | NPV | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 6 chapters |
+| Discount rate (`discount-rate`) | - | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 6 chapters |
 | Internal rate of return (`internal-rate-of-return`) | IRR | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 3 chapters |
 | Payback time (`payback-time`) | payback | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 3 chapters |
-| Break-even (`break-even`) | break even | `plant-running-cost`: Break-even: the operating, NPV and price answers (`step=break-even-the-operating-npv-and-price-answers`) | 4 chapters |
+| Break-even (`break-even`) | break even | `plant-running-cost`: Break-even: the operating, NPV and price answers (`step=break-even-the-operating-npv-and-price-answers`) | 5 chapters |
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 6 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 3 chapters |

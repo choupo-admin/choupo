@@ -6341,6 +6341,108 @@
           }
         }
       ]
+    },
+    "dryer-diagnosis": {
+      "references": [
+        {
+          "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill. ISBN 0-07-065176-0.",
+          "note": "Chapter 12 'Drying': the moisture bases, equilibrium moisture against the humidity of the air, and the rate curve (printed pp. 655–670).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/treybal-mass-transfer-operations-3ed.pdf, PDF pp. 670-697 read (printed page = PDF page - 15) (C259 separations/heat/control audit, heat references)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill. ISBN 978-0-07-183408-7.",
+          "note": "Section 12, solids drying, pp. 12-23 and 12-24.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/perry-chemical-engineers-handbook-9ed.pdf, the pages named in the note read; Open Library ISBN 9780071834087 (C259 separations/heat/control audit, heat references)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Anderson, R. B. (1946). Modifications of the Brunauer, Emmett and Teller equation. J. Am. Chem. Soc. 68(4), 686–691.",
+          "doi": "10.1021/ja01208a049",
+          "note": "One of the three originals of the GAB isotherm.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01208a049: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "equilibrium-moisture": {
+      "references": [
+        {
+          "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill. ISBN 0-07-065176-0.",
+          "note": "Chapter 12 'Drying': the moisture bases, equilibrium moisture against the humidity of the air, and the rate curve (printed pp. 655–670).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/treybal-mass-transfer-operations-3ed.pdf, PDF pp. 670-697 read (printed page = PDF page - 15) (C259 separations/heat/control audit, heat references)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill. ISBN 978-0-07-183408-7.",
+          "note": "Section 12, solids drying, pp. 12-23 and 12-24.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/perry-chemical-engineers-handbook-9ed.pdf, the pages named in the note read; Open Library ISBN 9780071834087 (C259 separations/heat/control audit, heat references)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "column-exergy-heat-pump": {
+      "references": [
+        {
+          "text": "Kiss, A. A.; Flores Landaeta, S. J.; Infante Ferreira, C. A. (2012). Towards energy efficient distillation technologies - Making the right choice. Energy 47(1), 531–542.",
+          "doi": "10.1016/j.energy.2012.09.038",
+          "note": "The review whose Table 3 note gives the boiler efficiency 0.85 and the electricity conversion 0.42 used here, and whose Tables 2 and 3 list the COPs of heat-pump distillation that the twin case's README quotes; the page compares and does not anchor.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.energy.2012.09.038: authors, title, container Energy, volume 47, pages 531-542 and year 2012 matched (C759)",
+            "date": "2026-12-19"
+          }
+        },
+        {
+          "text": "Klemola, K. T.; Ilme, J. K. (1996). Distillation Efficiencies of an Industrial-Scale i-Butane/n-Butane Fractionator. Ind. Eng. Chem. Res. 35(12), 4579–4586.",
+          "doi": "10.1021/ie960390r",
+          "note": "The measured plant whose column both cases carry; the paper's tables are transcribed in the case's reference files, the paper itself is not reproduced.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie960390r: authors, title, container, volume, issue, pages and year matched (C754 K1, reused here)",
+            "date": "2026-12-18"
+          }
+        }
+      ]
+    },
+    "chemical-competition": {
+      "references": [
+        {
+          "text": "Lieberman, M. B. (1987). Postentry Investment and Market Structure in the Chemical Processing Industries. The RAND Journal of Economics 18(4), 533–549.",
+          "doi": "10.2307/2555640",
+          "note": "Capacity added after entry in the chemical processing industries (step 6).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2555640: title, author, container, volume, issue and first page matched; text not read for this page (C779 K1)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Gilbert, R. J.; Lieberman, M. (1987). Investment and Coordination in Oligopolistic Industries. The RAND Journal of Economics 18(1), 17–33.",
+          "doi": "10.2307/2555532",
+          "note": "The timing of lumps of capacity among producers (step 6).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2555532: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K1)",
+            "date": "2026-12-20"
+          }
+        }
+      ]
     }
   }
 }

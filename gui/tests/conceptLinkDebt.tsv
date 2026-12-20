@@ -80,3 +80,7 @@ drying-balance	thermosiphon-circulation	other-sense	"circulation rate" there is 
 utilities-heat-quality	leadsTo:Carnot factor of heat	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
 reaction-enthalpy	k-value	other-sense	"298.15 K value" is the value of a quantity at 298.15 kelvin, not the vapour-liquid ratio y/x
 fitted-model-limits	fenske-equation	other-sense	Fenske is the author of the 1937 tie-line data (Varteressian and Fenske), not the minimum-stages equation
+plant-cost	cash-cost	debt	a symbol gloss ("days of cash cost held as minimum cash") in the same sense; C779 K3 marks the neighbours of the competition chapter
+sines-pta	cash-cost	other-sense	a trade publication's "cash cost" quoted from the project's documents, with its own perimeter (the home says so: not the appraisal's cost of manufacture)
+reboiler-condenser-choice	cost-curve	other-sense	the extrapolation of a purchased-cost correlation (a cost against size), not the industry's cost curve of producers
+

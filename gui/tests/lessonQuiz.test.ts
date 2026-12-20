@@ -66,6 +66,9 @@ import { EconomicsFromZeroTool } from "../src/ui/methods/EconomicsFromZeroTool.j
 import { ORDERS_QUIZ } from "../src/ui/methods/ordersOfMagnitudeQuiz.js";
 import { ORDERS_STEPS } from "../src/ui/methods/ordersOfMagnitudeLesson.js";
 import { OrdersOfMagnitudeTool } from "../src/ui/methods/OrdersOfMagnitudeTool.js";
+import { ChemicalCompetitionTool } from "../src/ui/methods/ChemicalCompetitionTool.js";
+import { COMPETITION_QUIZ } from "../src/ui/methods/chemicalCompetitionQuiz.js";
+import { COMPETITION_STEPS } from "../src/ui/methods/chemicalCompetitionLesson.js";
 import { TANK_QUIZ, TANK_STEPS } from "../src/ui/methods/tankResponseLesson.js";
 import { HEATPUMP_QUIZ, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
@@ -559,6 +562,9 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "economics-from-zero": {
     quiz: EFZ_QUIZ, quizName: "EFZ_QUIZ", lesson: EFZ_STEPS, lessonName: "EFZ_STEPS",
     file: "src/ui/methods/EconomicsFromZeroTool.tsx", tool: EconomicsFromZeroTool,
+  "chemical-competition": {
+    quiz: COMPETITION_QUIZ, quizName: "COMPETITION_QUIZ", lesson: COMPETITION_STEPS, lessonName: "COMPETITION_STEPS",
+    file: "src/ui/methods/ChemicalCompetitionTool.tsx", tool: ChemicalCompetitionTool,
   },
   "orders-of-magnitude": {
     quiz: ORDERS_QUIZ, quizName: "ORDERS_QUIZ", lesson: ORDERS_STEPS, lessonName: "ORDERS_STEPS",
