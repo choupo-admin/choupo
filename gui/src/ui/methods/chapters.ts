@@ -1433,7 +1433,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-recycle-makes-the-flowsheet-a-fixed-point-problem": "fixed-point-form-of-a-recycle",
     "check-your-understanding": "problems",
-    "direct-substitution-and-why-it-can-crawl": "direct-substitution-and-the-loop-gain",
+    "direct-substitution-and-the-loop-gain": "wegstein-s-acceleration-of-the-loop",
+    "direct-substitution-and-why-it-can-crawl": "wegstein-s-acceleration-of-the-loop",
     "measured-a-real-recycle-solved-in-your-browser": "wegstein-in-the-engine-keys-and-a-measured-recycle",
     "the-clamp-and-the-two-degenerate-cases-the-code-handles-by-name": "the-clamp-on-the-coefficient",
     "the-price-n-scalar-secants-are-blind-to-the-coupling": "coupling-and-the-cost-of-newton-s-jacobian",

@@ -192,15 +192,13 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
-    title: "Direct substitution and the loop gain",
-    body: "Direct substitution accepts the returned stream as the next assumption.  Close to the "
-      + "fixed point G is replaced by its tangent, G(x* + u) = x* + a u, where a = G'(x*) is the loop "
-      + "gain and u = x - x* the error; the error is multiplied by a at every pass.  The iteration "
-      + "converges if and only if |a| < 1, and the number of passes for a given accuracy grows without "
-      + "bound as |a| approaches 1: a loop that recycles most of what it makes needs hundreds of "
-      + "passes, each of which re-solves every flash, reactor and column of the plant.  The criterion "
-      + "is the contraction condition of successive substitution (Burden and Faires, Numerical "
-      + "Analysis, section on fixed-point iteration).",
+    title: "Wegstein's acceleration of the loop",
+    body: "Direct substitution accepts the returned stream as the next assumption, so the error is "
+      + "multiplied by the {@loop-gain|loop gain} a at every pass and the iteration converges for |a| < 1.  "
+      + "The number of passes for a given accuracy grows without bound as |a| approaches 1: a loop that "
+      + "recycles most of what it makes needs hundreds of passes, each of which re-solves every flash, "
+      + "reactor and column of the plant.  The passes needed to reduce the error by a factor epsilon follow "
+      + "from the geometric error by taking logarithms.",
     derivation: [
       { step: "Accept the consequence as the next assumption.",
         eq: String.raw`x_\mathrm{next} = G(x)`},

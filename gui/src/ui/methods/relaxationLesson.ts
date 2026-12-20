@@ -49,6 +49,13 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Direct substitution and the loop gain",
+    defines: [
+      { id: "loop-gain", name: "Loop gain of a recycle",
+        terms: ["loop gain of a recycle", "loop gain"],
+        not: ["valve gain and loop gain", "the loop gain can be multiplied", "contribution to the loop gain",
+          "give the loop gain", "proportionally higher loop gain", "the loop gain may grow",
+          "the loop gain should not vary", "a loop gain K Kp", "other loop gains", "closed-loop gain", "open-loop gain"] },
+    ],
     body: "A recycle has no first unit, so a sequential simulator cuts one stream (the tear), assigns a "
       + "guess x, solves the units once in order and obtains the stream G(x) that returns to the cut.  "
       + "The converged state x* satisfies x* = G(x*).  {@fixed-point-iteration|Direct substitution} takes G(x) as the next guess.  "
