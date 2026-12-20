@@ -6,7 +6,7 @@
     bin/curate/check_lesson_notation.py                       the gate
     bin/curate/check_lesson_notation.py --write               rewrite the debt file (sorted)
     bin/curate/check_lesson_notation.py --write --grow "why"  ... also when it gains rows
-    bin/curate/check_lesson_notation.py --selftest            six synthetic entries, each fires its rule
+    bin/curate/check_lesson_notation.py --selftest            eight synthetic entries, each fires its rule
 
 THE DEFECT IT WOULD HAVE CAUGHT.  The compression chapter carried the gas
 constant on three bases (`R`, `R_s`, `R_\\mathrm{u}` in J/(kmol K); backlog C722,
@@ -26,7 +26,16 @@ WHAT IT READS (text only, seconds, writes nothing in the tree):
     section 2 as data (longest prefix wins).
 
 WHAT IT HOLDS: rules G1-G11, each a pure function of one entry and its domain
-(`check_entry`).  G12, the spelling of unit strings (N9), is HELD since slice Z
+(`check_entry`).  The units of G1, G8 and G9 are DATA of the table since the
+decisions of 2026-12-20 (keys gas_constant_unit, concentration_unit,
+loading_unit; design section "Decisions 2026-12-20"): a branch that takes
+another unit says so in one row.  G8 reads a concentration by its HEAD NOUN
+("its concentration in the permeate", "CO concentration"), and a module states
+"as the engine prints it" once for an engine unit that is not the branch's.
+G13 (2026-12-20): in a domain with `duty_symbol` rows, a condenser or reboiler
+duty is written with one of the listed symbols, and one module writes ONE of
+them (the defect: columnDesignLesson wrote the reboiler duty Q_r in one step
+and Q_reb in another).  G12, the spelling of unit strings (N9), is HELD since slice Z
 (`G12_ON`, 2026-12-20): the OK line prints how many entries it fires on (the
 pinned ones).  A module placed in no domain FAILS, except the ones the table
 places by hand and the allowed file names (tools whose registry status is
@@ -69,7 +78,7 @@ ALLOWED = HERE / "lesson_notation_allowed.tsv"
 
 G12_ON = True         # slice Z (2026-12-20): N9, the unit spelling, is held
 
-RULES = ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "PLACE", "PARSE")
+RULES = ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "G13", "PLACE", "PARSE")
 
 # The slices of the design (section 5): module -> slice letter, for the reason column.
 SLICES = {
@@ -177,6 +186,41 @@ MASS_LOADING_UNIT = re.compile(r"/\s*g\b|\bkg/kg\b|\bg/g\b|/\s*kg\b(?<!mol/kg)")
 HEAT_START = re.compile(r"^(the )?(net |total |rate of |heat )*(heat|duty)\b|^(the )?(heat|thermal) (duty|flow|load|power)\b")
 WORKHEAT_START = re.compile(r"^(the )?(net |total |rate of |shaft )*(heat|duty|work|power)\b")
 CONC_START = re.compile(r"^(the )?(molar |bulk |inlet |outlet |feed |liquid |solute |fluid[- ]phase |equilibrium |initial |gas |surface |wall )*concentration\b")
+# a concentration by its head noun: at most three words before it, none of them a word that makes the
+# concentration the OBJECT of another quantity ("slope of ... concentration", "loading per unit concentration")
+CONC_HEAD = re.compile(r"^(?:the |its |a |an )?((?:[\w₂₃()'’,/-]+ ){0,3})concentration\b")
+CONC_NOT_HEAD = re.compile(r"\b(of|per|at|in|over|to|from|between|with|that|which|times|and|on|by|for|mass|differential|"
+                           r"change|difference|rate|product|loading|slope|coefficient|constant|isotherm|velocity|solubility|"
+                           r"volatility|limit|efficiency-weighted)\b|:")
+DUTY_START = re.compile(r"^(?:the )?(?:magnitude of the |change of the |least |minimum |largest )*(condenser|reboiler) duty\b")
+
+
+def is_concentration(ml):
+    if CONC_START.match(ml):
+        return True
+    m = CONC_HEAD.match(ml)
+    return bool(m) and not CONC_NOT_HEAD.search(m.group(1))
+
+
+def fold_duty(sh):
+    """`\\lvert Q_C\\rvert`, `\\Delta Q_\\mathrm{reb}`, `Q_\\mathrm{reb}^{*}` -> `Q_C`, `Q_reb`, `Q_reb`."""
+    s = sh.replace("\\lvert", "").replace("\\rvert", "").replace("\\left|", "").replace("\\right|", "").replace("|", "")
+    s = re.sub(r"^\\Delta", "", s)
+    s = re.sub(r"\\mathrm\{([A-Za-z0-9,]+)\}", r"\1", s)
+    s = re.sub(r"\^.*$", "", s)
+    s = re.sub(r"\(.*$", "", s)
+    return s
+
+
+def duty_symbols(tab, dom, kind):
+    """The symbols the domain writes the `kind` duty with (table rows `duty_symbol`, value `kind SYMBOL`)."""
+    return [v.split(" ", 1)[1] for v in lookup(tab, dom, "duty_symbol") if v.split(" ", 1)[0] == kind]
+
+
+def table_unit(tab, dom, key, default):
+    return lg.norm_unit((lookup(tab, dom, key) or [default])[0])
+
+
 BAD_SIGN = re.compile(r"taken positive|positive out|positive (when|if) [^.;]*(removed|rejected|released|leaves)|positive for (heat )?(removed|rejected|released)")
 GOOD_SIGN = re.compile(r"positive into|positive: heat added|negative when heat is removed|positive (when|if) heat (is )?(added|into|enters)|positive: added")
 BASIS_WORDS = re.compile(r"\bmolar\b|\bspecific\b|partial molar|per kilogram|per kg|per mole|per mol\b")
@@ -222,7 +266,7 @@ def check_entry(e, ctx):
             pass                                  # the unit sits in the gloss itself
         elif sh not in ("R", "R_\\mathrm{g}"):
             out.append(("G1", "gas constant written %s" % sym))
-        elif un != JMOLK:
+        elif un != table_unit(tab, dom, "gas_constant_unit", "J/(mol K)"):
             out.append(("G1", "gas constant in %s" % unit))
         elif sh == "R_\\mathrm{g}" and not ctx["other_R"]:
             out.append(("G1", "R_g escape in a module with no other R"))
@@ -288,16 +332,18 @@ def check_entry(e, ctx):
         out.append(("G7", "sign taken the other way"))
 
     # G8 -- concentration
-    if CONC_START.match(ml) and is_molar_conc_unit(unit) and base and "mathrm{m}" not in sh.lower():
+    if is_concentration(ml) and is_molar_conc_unit(unit) and base and "mathrm{m}" not in sh.lower() \
+            and not sh.startswith("\\mathrm{d}") and not sh.startswith("d"):
         want = (lookup(tab, dom, "concentration_case") or ["lower"])[0]
         if (base.isupper() and want == "lower") or (base.islower() and want == "upper"):
             out.append(("G8", "%s-case concentration in a %s-case domain" % ("upper" if base.isupper() else "lower", want)))
-        if un != MOL_M3 and "as the engine prints it" not in ml:
+        if un != table_unit(tab, dom, "concentration_unit", "mol/m3") and "as the engine prints it" not in ml \
+                and not ctx.get("c_declared"):
             out.append(("G8@unit", "concentration in %s without 'as the engine prints it'" % unit))
 
     # G9 -- adsorbed loading
     if ("loading" in ml or "adsorbed" in ml) and sh.startswith("q"):
-        if un != MOL_KG and MASS_LOADING_UNIT.search(unit) and "mol/kg" not in ml and not ctx.get("q_converted"):
+        if un != table_unit(tab, dom, "loading_unit", "mol/kg") and MASS_LOADING_UNIT.search(unit) and "mol/kg" not in ml and not ctx.get("q_converted"):
             out.append(("G9", "loading in %s without the mol/kg conversion" % unit))
     if re.match(r"^q_", sh) and "^" not in sh and "max" not in fold_max(sh) \
             and re.search(r"saturation (capacity|loading)|maximum (loading|capacity)|capacity of the adsorbent|monolayer capacity", ml):
@@ -326,6 +372,13 @@ def check_entry(e, ctx):
             out.append(("G11", "integral time written %s" % sym))
         if ml.startswith("time constant") and not sh.startswith("\\tau"):
             out.append(("G11", "time constant written %s" % sym))
+
+    # G13 -- the condenser and reboiler duty of a domain that names its symbols
+    d = DUTY_START.match(ml)
+    if d and (base == "Q" or sh.startswith("\\lvert") or sh.startswith("\\Delta") or dot):
+        want = duty_symbols(tab, dom, d.group(1))
+        if want and fold_duty(sh) not in want:
+            out.append(("G13", "%s duty written %s (the domain writes %s)" % (d.group(1), sym, " or ".join(want))))
 
     # G12 -- unit spelling (N9); off until slice Z
     if unit_misspelt(unit):
@@ -381,12 +434,23 @@ def collect(tab):
         in_rs = stem in {v for d in doms for v in lookup(tab, d, "Rs_modules")}
         q_conv = any(("loading" in e["means"].lower() or "adsorbed" in e["means"].lower())
                      and e["sym"].startswith("q") and "mol/kg" in e["means"].lower() for e in es)
+        c_decl = any("concentration" in e["means"].lower() and "as the engine prints it" in e["means"].lower() for e in es)
+        duty_forms = defaultdict(set)
+        for e in es:
+            ml = re.sub(r"\s+", " ", e["means"].lower()).strip()
+            dm = DUTY_START.match(ml)
+            if dm and any(duty_symbols(tab, d, dm.group(1)) for d in doms):
+                duty_forms[dm.group(1)].add(fold_duty(shape(e["sym"])))
+        for kind, forms in duty_forms.items():
+            if len(forms) > 1:
+                viol[(stem, "G13", "(two forms of the %s duty)" % kind)] = {
+                    "unit": "", "why": "one module writes the %s duty as %s" % (kind, " and ".join(sorted(forms)))}
         q_first_done = False
         for e in es:
             e = dict(e)
             for d in doms:
                 ctx = {"domain": d, "table": tab, "module": stem, "other_R": other_R, "module_in_Rs": in_rs,
-                       "q_converted": q_conv or q_first_done}
+                       "q_converted": q_conv or q_first_done, "c_declared": c_decl}
                 for rule, why in check_entry(e, ctx):
                     sub = ""
                     if "@" in rule:
@@ -491,6 +555,12 @@ def selftest():
         ("q in mg/g without the conversion",
          {"sym": "q", "means": "adsorbed loading at equilibrium", "unit": "mg/g"}, "unit-operations/separations/adsorption", "G9",
          {"sym": "q", "means": "adsorbed loading at equilibrium; divided by the molar mass it is the loading in mol/kg", "unit": "mg/g"}),
+        ("its concentration in kmol/m3, undeclared",
+         {"sym": "c_p", "means": "its concentration in the permeate", "unit": "kmol/m3"}, "unit-operations/separations/membranes", "G8@unit",
+         {"sym": "c_p", "means": "its concentration in the permeate, in kmol/m3 as the engine prints it", "unit": "kmol/m3"}),
+        ("reboiler duty written Q_r",
+         {"sym": "Q_\\mathrm{r}", "means": "Reboiler duty the column publishes.", "unit": "W"}, "unit-operations/separations/distillation", "G13",
+         {"sym": "Q_\\mathrm{reb}", "means": "Reboiler duty the column publishes.", "unit": "W"}),
         ("N_{Re}",
          {"sym": "N_{Re}", "means": "Reynolds number of the pipe", "unit": "-"}, "transport/modelling", "G11",
          {"sym": "\\mathrm{Re}", "means": "Reynolds number of the pipe", "unit": "-"}),

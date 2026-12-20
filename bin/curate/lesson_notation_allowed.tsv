@@ -2,6 +2,7 @@
 # Hand-written (never rewritten by --write).  A row that matches nothing any more FAILS the gate.
 # module<TAB>rule<TAB>symbol<TAB>reason
 cosmoSacTheoryLesson	G1	R	source unit: R in kcal/(mol K), the unit of the fitted COSMO-SAC constants (design N3; the gloss names whose unit it is)
+knowKLesson	G8	C_{\mathrm{OH},0} [unit]	source unit: mol/cm3, the unit of the kinetic tables the chapter reads (design N4)
 knowKLesson	G8	C_{\mathrm{H}_2,0} [unit]	source unit: mol/cm3, the unit of the kinetic tables the chapter reads (design N4)
 knowKLesson	G8	C_{\mathrm{H}_2} [unit]	source unit: mol/cm3, the unit of the kinetic tables the chapter reads (design N4)
 knowKLesson	G8	C_{\mathrm{OH}} [unit]	source unit: mol/cm3, the unit of the kinetic tables the chapter reads (design N4)

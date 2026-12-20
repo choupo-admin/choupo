@@ -15,6 +15,12 @@
 #       concentration_case upper | lower   the case of a molar concentration (N4)
 #       sign_home         <module>         states the sign of heat once (N1)
 #       Rs_modules        <module>         may write R_s, J/(kg K) (N3)
+#       gas_constant_unit <unit>          the one unit of R (N3; decisions 2026-12-20)
+#       concentration_unit <unit>         the unit of a molar concentration (N4); another
+#                                         unit says "as the engine prints it" or is ALLOWED
+#       loading_unit      <unit>          the unit of an adsorbed loading (N5)
+#       duty_symbol       <kind> <symbol> a symbol the domain writes the condenser or
+#                                         reboiler duty with (folded: no \mathrm, no bars)
 #       place / domain    `@<module>`      a module the tree does not place yet
 #                                          (a tool whose registry status is planned)
 *	N1	heat_rate_symbol	dotQ
@@ -36,6 +42,13 @@ unit-operations/separations/distillation	N1	sign_home	columnSystemLesson
 unit-operations/heat	N1	sign_home	heatBetweenTwoStreamsLesson
 design-economics	N1	sign_home	pinchLesson
 safety	N1	sign_home	overpressureLesson
+*	N3	gas_constant_unit	J/(mol K)
+*	N4	concentration_unit	mol/m3
+*	N5	loading_unit	mol/kg
+unit-operations/separations/distillation	N1	duty_symbol	condenser Q_C
+unit-operations/separations/distillation	N1	duty_symbol	condenser Q_cond
+unit-operations/separations/distillation	N1	duty_symbol	reboiler Q_R
+unit-operations/separations/distillation	N1	duty_symbol	reboiler Q_reb
 *	N3	Rs_modules	compressionLesson
 *	N3	Rs_modules	compressorChoiceLesson
 *	N3	Rs_modules	faultDiagnosisLesson
