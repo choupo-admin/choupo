@@ -113,7 +113,8 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     note: "A partial condenser returns the reflux as a liquid and leaves the distillate as a vapour; then "
       + "\\(V_1 = L_0 + D\\) still holds but \\(x_D\\) is the composition of the vapour product, not of the "
       + "reflux.  The engine reports the duty of the condenser as a negative number, heat leaving the "
-      + "system; the formula above is its magnitude, the heat removed, positive.",
+      + "system; the formula above is its magnitude, the heat removed, positive.  The engine sizes the condenser on the "
+      + "{@film-condensation|condensate film} that forms on its tubes.",
     defines: [
       { id: "total-condenser", name: "Total condenser", terms: ["total condenser", "total condensers"] },
       { id: "partial-condenser", name: "Partial condenser", terms: ["partial condenser", "partial condensers"] },
@@ -137,7 +138,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       { sym: "h_{L,B}", means: "Molar enthalpy of the bottoms.", unit: "J/mol" },
       { sym: "h_{L,N-1}", means: "Molar enthalpy of the liquid from the last tray.", unit: "J/mol" },
     ],
-    note: "A {@thermosiphon-circulation|thermosiphon}, a kettle and a forced-circulation reboiler differ in how the boil-up is produced "
+    note: "A {@thermosiphon-circulation|thermosiphon}, a kettle (its pool boils by {@nucleate-boiling|nucleate boiling}) and a forced-circulation reboiler differ in how the boil-up is produced "
       + "and in the equipment, not in this balance.  Where the heat is delivered by direct steam, the "
       + "steam enters as one more feed.",
   },

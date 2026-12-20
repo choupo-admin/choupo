@@ -246,7 +246,9 @@ Y = \frac{N - N_\mathrm{min}^{\mathrm{FUG}}}{N + 1} = 1 - \exp\!\left[\frac{1 + 
       + "the record, and the stage solution takes it as given. The link to the coolant is "
       + "made at sizing: the area of "
       + "each exchanger is its duty divided by a declared overall coefficient and a "
-      + "declared mean temperature difference (ColumnSize.cpp), and the utility that "
+      + "declared mean temperature difference (ColumnSize.cpp); the coefficient of a reboiler rests on its boiling film, the "
+      + "{@nucleate-boiling|nucleate boiling} of a kettle's pool or the flow of a {@thermosiphon-circulation|thermosiphon}, and that of a condenser on its "
+      + "{@film-condensation|condensate film}.  The utility that "
       + "serves each duty is priced from its record. The designer therefore verifies the "
       + "declared temperature difference against the top and bottom temperatures the run "
       + "prints.",

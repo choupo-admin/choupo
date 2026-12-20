@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 172 concepts, each with one home section, and 1208 links to them from the prose of 150 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 172 concepts, each with one home section, and 1216 links to them from the prose of 150 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -58,10 +58,10 @@ There are 172 concepts, each with one home section, and 1208 links to them from 
 | Dew point (`dew-point`) | dew temperature | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 8 chapters |
 | Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 5 chapters |
 | Time constant (`time-constant`) | time constants | `tank-response`: A tracer at constant volume: the first-order lag (`step=a-tracer-at-constant-volume-the-first-order-lag`) | 8 chapters |
-| Nucleate boiling (`nucleate-boiling`) | pool boiling | `reboiler-condenser-choice`: The kettle: a pool around a bundle (`step=the-kettle-a-pool-around-a-bundle`) | 0 chapters |
+| Nucleate boiling (`nucleate-boiling`) | pool boiling | `reboiler-condenser-choice`: The kettle: a pool around a bundle (`step=the-kettle-a-pool-around-a-bundle`) | 3 chapters |
 | Critical heat flux (`critical-heat-flux`) | - | `reboiler-condenser-choice`: The kettle: a pool around a bundle (`step=the-kettle-a-pool-around-a-bundle`) | 0 chapters |
-| Thermosiphon circulation (`thermosiphon-circulation`) | thermosiphon, circulation rate | `reboiler-condenser-choice`: The thermosiphon: a loop driven by a density difference (`step=the-thermosiphon-a-loop-driven-by-a-density-difference`) | 1 chapters |
-| Film condensation (`film-condensation`) | condensate film | `reboiler-condenser-choice`: The condenser: where the vapour condenses and how much of it (`step=the-condenser-where-the-vapour-condenses-and-how-much-of-it`) | 0 chapters |
+| Thermosiphon circulation (`thermosiphon-circulation`) | thermosiphon, circulation rate | `reboiler-condenser-choice`: The thermosiphon: a loop driven by a density difference (`step=the-thermosiphon-a-loop-driven-by-a-density-difference`) | 3 chapters |
+| Film condensation (`film-condensation`) | condensate film | `reboiler-condenser-choice`: The condenser: where the vapour condenses and how much of it (`step=the-condenser-where-the-vapour-condenses-and-how-much-of-it`) | 3 chapters |
 | Effective interfacial area of a packing (`effective-interfacial-area`) | effective interfacial area, effective area of a packing | `packing-correlations`: What a packed bed asks of a correlation (`step=what-a-packed-bed-asks-of-a-correlation`) | 3 chapters |
 | Loading point and flood point of a packing (`loading-and-flooding`) | loading point, flood point of a packing | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |
 | Packing factor (`packing-factor`) | - | `packing-correlations`: Pressure drop, holdup and the flood point (`step=pressure-drop-holdup-and-the-flood-point`) | 0 chapters |

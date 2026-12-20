@@ -186,6 +186,8 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       + "the condenser duty is two parts, the heat of condensing the vapour and the heat of "
       + "{@subcooling|subcooling} the reflux below its bubble point.  The two duties and the products' enthalpies "
       + "close the boundary, and the card shows the sum of the duties beside the heat the engine reports crossing it.  "
+      + "The area behind each duty's cost follows from the way the reboiler boils the bottoms, by {@nucleate-boiling|nucleate boiling} in a kettle or by "
+      + "{@thermosiphon-circulation|thermosiphon} flow, and from the {@film-condensation|condensate film} of the condenser.  "
       + "The steam and the cooling water are the utilities the case names, and the plant's own boiler duty is a "
       + "comparison.  A {@heat-pump|heat pump} that lifts the overhead heat to the reboiler is another way to supply the same "
       + "duties, and it is the subject of its own case, not of this step.",

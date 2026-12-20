@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 172,
-  "linkCount": 1208,
+  "linkCount": 1216,
   "chapterCount": 150,
   "concepts": [
     {
@@ -2899,7 +2899,20 @@
       "toolLabel": "Reboiler and condenser",
       "key": "the-kettle-a-pool-around-a-bundle",
       "title": "The kettle: a pool around a bundle",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "critical-heat-flux",
@@ -2928,7 +2941,15 @@
       "title": "The thermosiphon: a loop driven by a density difference",
       "linkedFrom": [
         {
+          "tool": "column-case-study",
+          "marks": 1
+        },
+        {
           "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
           "marks": 1
         }
       ]
@@ -2945,7 +2966,20 @@
       "toolLabel": "Reboiler and condenser",
       "key": "the-condenser-where-the-vapour-condenses-and-how-much-of-it",
       "title": "The condenser: where the vapour condenses and how much of it",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "column-case-study",
+          "marks": 1
+        },
+        {
+          "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "effective-interfacial-area",
@@ -8730,6 +8764,18 @@
           "in": "The two duties, and what could supply them"
         },
         {
+          "concept": "nucleate-boiling",
+          "in": "The two duties, and what could supply them"
+        },
+        {
+          "concept": "thermosiphon-circulation",
+          "in": "The two duties, and what could supply them"
+        },
+        {
+          "concept": "film-condensation",
+          "in": "The two duties, and what could supply them"
+        },
+        {
           "concept": "heat-pump",
           "in": "The two duties, and what could supply them"
         },
@@ -9167,11 +9213,19 @@
           "in": "Reflux and the condenser"
         },
         {
+          "concept": "film-condensation",
+          "in": "Reflux and the condenser"
+        },
+        {
           "concept": "equilibrium-stage",
           "in": "Boil-up and the reboiler"
         },
         {
           "concept": "thermosiphon-circulation",
+          "in": "Boil-up and the reboiler"
+        },
+        {
+          "concept": "nucleate-boiling",
           "in": "Boil-up and the reboiler"
         },
         {
@@ -11025,6 +11079,18 @@
         {
           "concept": "saturation",
           "in": "Minimum reflux and minimum stages by the shortcut"
+        },
+        {
+          "concept": "nucleate-boiling",
+          "in": "Column pressure and the condenser coolant"
+        },
+        {
+          "concept": "thermosiphon-circulation",
+          "in": "Column pressure and the condenser coolant"
+        },
+        {
+          "concept": "film-condensation",
+          "in": "Column pressure and the condenser coolant"
         },
         {
           "concept": "overall-heat-transfer-coefficient",
