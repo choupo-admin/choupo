@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 176,
-  "linkCount": 1216,
+  "conceptCount": 177,
+  "linkCount": 1220,
   "chapterCount": 149,
   "concepts": [
     {
@@ -6386,6 +6386,37 @@
       "linkedFrom": []
     },
     {
+      "id": "plug-flow-reactor",
+      "name": "Plug-flow reactor",
+      "terms": [
+        "plug-flow reactor",
+        "plug flow reactor"
+      ],
+      "not": [],
+      "tool": "reactor-balances",
+      "toolLabel": "Mole and energy balances of a chemical reactor",
+      "key": "plug-flow-reactor",
+      "title": "Plug-flow reactor",
+      "linkedFrom": [
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "fluidised-beds",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "kirchhoff-relation",
       "name": "Kirchhoff's relation",
       "terms": [
@@ -11239,7 +11270,7 @@
     {
       "tool": "reactor-balances",
       "label": "Mole and energy balances of a chemical reactor",
-      "homes": 6,
+      "homes": 7,
       "marks": [
         {
           "concept": "stoichiometric-coefficient",
@@ -11264,6 +11295,10 @@
       "label": "levenspiel",
       "homes": 0,
       "marks": [
+        {
+          "concept": "plug-flow-reactor",
+          "in": "Reactor volume as an area"
+        },
         {
           "concept": "limiting-reactant",
           "in": "Reactor volume as an area"
@@ -11320,6 +11355,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "plug-flow-reactor",
+          "in": "Five models of one reaction"
+        },
+        {
           "concept": "limiting-reactant",
           "in": "Conversion reactor"
         },
@@ -11365,11 +11404,11 @@
         },
         {
           "concept": "arrhenius-law",
-          "in": "Plug-flow reactor"
+          "in": "Plug-flow reactor with a reversible rate law"
         },
         {
           "concept": "equation-of-state",
-          "in": "Plug-flow reactor"
+          "in": "Plug-flow reactor with a reversible rate law"
         }
       ]
     },
@@ -11424,6 +11463,10 @@
         },
         {
           "concept": "exact-differential",
+          "in": "Gibbs beds in series"
+        },
+        {
+          "concept": "plug-flow-reactor",
           "in": "Gibbs beds in series"
         },
         {
@@ -12134,6 +12177,10 @@
       "label": "Fluidised beds: minimum fluidisation, regimes and bubbles",
       "homes": 2,
       "marks": [
+        {
+          "concept": "plug-flow-reactor",
+          "in": "Minimum fluidisation velocity"
+        },
         {
           "concept": "reynolds-number",
           "in": "Minimum fluidisation velocity"

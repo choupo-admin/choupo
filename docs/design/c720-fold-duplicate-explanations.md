@@ -1053,6 +1053,61 @@ is now printed (the home's); the questions `ethane-route`,
 After F5c the BRAIN line of section 5 is written (sections folded, debt
 rows left by kind), with F5d named as waiting for X1.
 
+## 9. Status (2026-12-20)
+
+Landed: F0 (rules D1 and D2, `gui/tests/conceptDuplicateDebt.tsv`), F1a-F4
+(the sections of section 2), F5a, F5b, F5c (section 8), and now **F5d** (the
+plug-flow reactor): `plug-flow-reactor` is declared in step 5 of
+`reactor-balances`; `levenspiel` step 1 lost the conversion definition and
+the slice balance and marks the home; `reactor-ladder` step 6 is retitled
+"Plug-flow reactor with a reversible rate law" (alias in `chapters.ts`);
+`reactor-ladder`, `approach-to-equilibrium` and `fluidised-beds` mark the
+concept at their first mention; one D2 `restated` row
+(`levenspiel / reactor-volume-as-an-area / plug-flow-reactor`).  C747 X1
+(five entry chapters, 15 homes) landed the same day, so the concepts F5d and
+section 8.9 waited for exist.
+
+### F6 -- the measurement of what remains (2026-12-20)
+
+Run: `bin/curate/measure_duplicate_explanations.py` on
+`concept_links.mjs --units` of the merge of
+`claude/choupo-simulator-new-session-s494v2` plus X1 and F5d.  Numbers:
+
+| | 2026-12-15 (section 1.2) | 2026-12-20 |
+|---|---|---|
+| concepts | 62 | 177 |
+| sections (units) | about 2020 | 2258 |
+| (concept, section) pairs with any signal | 560 | 1772 |
+| flagged pairs ("strong": T, E, V, L with mention, D with L or W) | 106 | 304 |
+| flagged pairs of score 5 or more (the ones read in full) | not counted | 96, in 81 distinct sections |
+| flagged pairs of score 8 or more | not counted | 15 |
+| by signal over all pairs | T 72, E 13, L 135, D 30, V 28, W 351 | T 230, E 30, L 373, D 80, V 73, W 1201 |
+| rows of `conceptDuplicateDebt.tsv` | 13 | 30 (D1: 5 debt + 2 other-sense; D2: 20 restated + 3 other-equation) |
+
+The flagged count tripled because the concepts nearly tripled (115 homes
+founded by C747, C754, C775 and X1), not because the chapters repeat more:
+the three concepts with the most flagged sections are `activity-coefficient`
+(11 sections, 7 chapters), `flux` (10, 6), `steady-state` (9, 6), and
+`gibbs-energy`, `residual`, `moisture-content` (9 each).  Most of the new T
+pairs are one word in another sense (residual, flux, steady-state, recovery
+in a heat or control chapter) or the home's own family; the section 1.3
+reading found 13 of 72 T pairs real.  Rules D1 and D2 are green and exact,
+so every flagged pair whose TITLE equals a concept's name or whose equation
+is canonically equal to a home's is already listed; what the gates cannot see
+is the 96 pairs of score 5 or more minus the 30 listed rows: **78 pairs by
+(chapter, concept), NOT READ**.  Their signals: TV 37, TVW 7, LV 7, DT 7,
+EV 6, LVW 6, EW 4, LTVW 3; by concept: `nrtl` 5, `gibbs-energy` 5, `flux` 5,
+`driving-force` 4, `operating-line` 4, `unifac` 3, `newton-method` 3,
+`residual` 3.
+
+What remains of C720: the READING of those 78 pairs (classes A to F of
+section 1.3), then the folds the reading finds (F7, one slice per branch as
+F1-F4), the 22 equations of section 8.9 (which has not been re-measured:
+its homes `fugacity`, `gibbs-energy`, `extent-of-reaction`, `moisture-content`
+now exist), the five D1 `debt` rows (retitle when each chapter is next
+edited), and the canonical-form slice of section 8.9.  Nothing is built
+beyond F5d; no number of the engine moves.
+
 ## Appendix A -- the measurement, reproducible
 
 Two files, both read-only.  The first asks the bundler for the sections (the

@@ -280,7 +280,7 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
       + "and not of the plant.  A first-pass model of a converter is therefore one Gibbs reactor at the outlet "
       + "temperature with an approach, and its duty is the heat the intercoolers remove.  The number of beds, "
       + "their inlet temperatures against the catalyst limit and their catalyst volumes are questions of "
-      + "rate, which a kinetic plug-flow reactor answers: in Choupo, plant/ammoniaReactor04_kineticSizing.",
+      + "rate, which a kinetic {@plug-flow-reactor|plug-flow reactor} answers: in Choupo, plant/ammoniaReactor04_kineticSizing.",
     formula: String.raw`\begin{aligned}
 A\,n_k &= A\,n_\mathrm{feed} = b, \qquad k = 1,\dots,N\\
 n_N &= n_\mathrm{eq}\big(T_N + \Delta T,\; P;\; b\big)

@@ -932,7 +932,9 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "rung-1-what-the-atoms-allow-a-declared-conversion": "conversion-reactor",
     "rung-2-what-thermodynamics-allows-the-limit": "equilibrium-reactor",
     "rung-2-with-a-margin-the-temperature-approach": "temperature-approach",
-    "rung-3-what-the-rate-delivers-a-volume": "plug-flow-reactor",
+    "rung-3-what-the-rate-delivers-a-volume": "plug-flow-reactor-with-a-reversible-rate-law",
+    // 2026-12-20 (C720 F5d, rule D1): the section named after the concept names what it does here.
+    "plug-flow-reactor": "plug-flow-reactor-with-a-reversible-rate-law",
     "the-order-a-design-climbs-in": "five-models-of-one-reaction",
     "the-reactor-ladder-stoichiometry-then-the-limit-then-the-rate": "five-models-of-one-reaction",
     "where-each-rung-is-used": "choosing-the-model-by-the-data-available",

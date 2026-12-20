@@ -262,6 +262,9 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Plug-flow reactor",
+    defines: [
+      { id: "plug-flow-reactor", name: "Plug-flow reactor", terms: ["plug-flow reactor", "plug flow reactor"] },
+    ],
     body: "In a plug-flow reactor (PFR) the fluid moves through a tube or a packed bed as a front, with no "
       + "mixing along the direction of flow and uniform conditions across each section.  Composition "
       + "changes with position, so the balance is written on a slice of volume \\(\\mathrm{d}V\\) in which "
