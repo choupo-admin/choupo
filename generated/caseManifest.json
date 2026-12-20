@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2164,
+  "cases": 2166,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 51
@@ -26762,6 +26762,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/boil01_binary_isobaric_charge": {
+   "application": "choupoProps",
+   "ops": [
+    "flashSpec"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/bubble01_reaction_mass_boiling_point": {
    "application": "choupoProps",
    "ops": [
@@ -27038,6 +27052,19 @@
     "activityModels": [
      "ideal"
     ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/props/thermo/throttle01_gas_inversion": {
+   "application": "choupoProps",
+   "ops": [
+    "flashSpec",
+    "propertyPoint",
+    "referenceEoS"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
    },
    "roles": [],
    "hasGolden": true
@@ -37017,6 +37044,7 @@
     "tutorials/props/steam/steam03_if97_region3",
     "tutorials/props/steam/steam04_rankine_dome",
     "tutorials/props/steam/steam05_rigid_tank_isochore",
+    "tutorials/props/thermo/boil01_binary_isobaric_charge",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
@@ -37037,6 +37065,7 @@
     "tutorials/props/thermo/steamLevels01_utility_ladder_supercritical",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
+    "tutorials/props/thermo/throttle01_gas_inversion",
     "tutorials/props/thermoTest/atoms01_formula_parser",
     "tutorials/props/thermoTest/h_surface_identity",
     "tutorials/props/thermoTest/model4_speciation_scaling",
@@ -41226,6 +41255,7 @@
     "tutorials/props/steam/steam03_if97_region3",
     "tutorials/props/steam/steam04_rankine_dome",
     "tutorials/props/steam/steam05_rigid_tank_isochore",
+    "tutorials/props/thermo/boil01_binary_isobaric_charge",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
@@ -42664,11 +42694,13 @@
    "flashSpec": [
     "tutorials/props/heat/table02_water_liquid_cp_points",
     "tutorials/props/heat/table03_trial_state_refused",
+    "tutorials/props/thermo/boil01_binary_isobaric_charge",
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
     "tutorials/props/thermo/flashSpec03_vapour_fraction_edges",
     "tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew",
-    "tutorials/props/thermo/piston01_adiabatic_n2"
+    "tutorials/props/thermo/piston01_adiabatic_n2",
+    "tutorials/props/thermo/throttle01_gas_inversion"
    ],
    "freezePath": [
     "tutorials/props/electrolyte/freeze01_nacl_ice_path",
@@ -43073,6 +43105,7 @@
     "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
+    "tutorials/props/thermo/throttle01_gas_inversion",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C",
     "tutorials/props/transport/liquidDiffusivity01_pelkonen_ternary",
@@ -44042,6 +44075,7 @@
     "tutorials/props/thermo/refEoS02_water_saturation_phases",
     "tutorials/props/thermo/refEoS03_ammonia_dome",
     "tutorials/props/thermo/steamLevels01_utility_ladder_supercritical",
+    "tutorials/props/thermo/throttle01_gas_inversion",
     "tutorials/props/transport/headNumbers01_water_nitrogen_20C",
     "tutorials/props/transport/headNumbers02_fluid_map_20C"
    ],

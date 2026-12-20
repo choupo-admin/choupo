@@ -258,8 +258,8 @@ describe("(e) the page", async () => {
   it("is a handbook chapter whose first block states the balances, not a question", () => {
     expect(EXPERIMENTS_OPENING.trim().endsWith("?")).toBe(false);
     expect(EXPERIMENTS_STEPS[0]!.title).toBe("The piston and its two balances");
-    const blocks = experimentsBlocks({ piston: null, tank: null, problems: null });
-    expect(blocks.map((b) => b.id)).toEqual(["balances", "sudden-step", "experiment-piston", "lots", "free-expansion", "tank-balances", "lever-rule", "experiment-tank", "problems"]);
+    const blocks = experimentsBlocks({ piston: null, tank: null, throttle: null, boil: null, problems: null });
+    expect(blocks.map((b) => b.id)).toEqual(["balances", "sudden-step", "experiment-piston", "lots", "free-expansion", "tank-balances", "lever-rule", "experiment-tank", "valve-balances", "experiment-valve", "boiling-range", "experiment-boil", "problems"]);
     expect(h).toContain("Limits and sources");
   });
   it("draws the experiment's parts: apparatus, predict, move, read, balance strip", () => {
@@ -288,9 +288,9 @@ describe("(e) the page", async () => {
   });
   it("draws two open problems, the solution apart and folded, and no multiple choice", () => {
     expect(raw.match(/data-problem="\d"/g)?.length).toBe(PISTON_PROBLEMS.length);
-    expect(raw.match(/<details data-problem-solution=""/g)?.length).toBe(PISTON_PROBLEMS.length + 2);   // the tank's two follow
+    expect(raw.match(/<details data-problem-solution=""/g)?.length).toBe(PISTON_PROBLEMS.length + 6);   // the tank's two, the valve's two and the boiling charge's two follow
     //  the only radios are the experiments' own knobs (the number of lots, the fill of the tank), never a question
-    expect(raw.match(/type="radio"/g)?.length ?? 0).toBe(PISTON_KNOBS.steps.length + 1 + 3);
+    expect(raw.match(/type="radio"/g)?.length ?? 0).toBe(PISTON_KNOBS.steps.length + 1 + 3 + 3 + 3);
     expect(raw).not.toContain("data-lesson-quiz");
     expect(raw).not.toContain("Check your understanding");
     const sol = problemSolutions(R);

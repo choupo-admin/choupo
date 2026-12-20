@@ -44,8 +44,17 @@ import {
   PISTON_WITNESS, R_GAS, pistonCycle, pistonRun, stepPressures, type CycleResult, type PistonResult,
 } from "./experiments/pistonModel.js";
 import { usePistonTask } from "./experiments/usePistonRun.js";
+import { ThrottleBench, useThrottleSource } from "./experiments/ThrottleBench.js";
+import { BoilBench, useBoilSource } from "./experiments/BoilBench.js";
 import {
-  EXPERIMENTS_LIMITS, EXPERIMENTS_OPENING, EXPERIMENTS_STEPS, PISTON_PROBLEM, PISTON_PROBLEMS, TANK_PROBLEM, TANK_PROBLEMS,
+  GAS_NAME, THROTTLE_BAR, T_UP as THROTTLE_T_UP, THROTTLE_WITNESS, inversionRows, inversionTemperature, valveRow, type OpSource as ThrottleSource,
+} from "./experiments/throttleModel.js";
+import {
+  BOIL_WITNESS, boilStates, boilingRange, heatOfBoiling, relativeVolatility, stateAtVaporComposition, type OpSource as BoilSource,
+} from "./experiments/boilModel.js";
+import {
+  BOIL_PROBLEM, BOIL_PROBLEMS, EXPERIMENTS_LIMITS, EXPERIMENTS_OPENING, EXPERIMENTS_STEPS, PISTON_PROBLEM, PISTON_PROBLEMS, TANK_PROBLEM,
+  TANK_PROBLEMS, THROTTLE_PROBLEM, THROTTLE_PROBLEMS, type ExperimentProblem,
 } from "./thermoExperimentsLesson.js";
 
 export const EXPERIMENTS_THEORY_LABEL = "sec:thermo-experiments";
@@ -199,10 +208,85 @@ function TankProblems({ data, busy, err }: { data: TankData | null; busy: boolea
   );
 }
 
+// ---- the problems of Experiments 3 and 4, the valve and the boiling charge -----------
+
+type Solution = { lines: string[]; error: string };
+
+/** The worked solution of each valve problem, as lines; exported so a test reads the numbers. */
+export function throttleProblemSolutions(src: ThrottleSource | null): Readonly<Record<number, Solution>> {
+  const lines1: string[] = [], lines2: string[] = [];
+  if (src) {
+    for (const g of ["H2", "N2"] as const) {
+      const rows = inversionRows(src, g), T = inversionTemperature(rows);
+      lines1.push(`${GAS_NAME[g]} from ${THROTTLE_PROBLEM.inversionBar} bar: ${rows.map((r) => `${r.Tin} K gives ${g5(r.Tout)} K (change ${g4(r.dT)} K)`).join("; ")}.`);
+      lines1.push(T === null ? `The change does not reverse inside these rows for ${GAS_NAME[g]}.` : `The change reverses sign between two rows, at about ${g5(T)} K by linear interpolation (page): above it the gas warms across the valve.`);
+    }
+    lines1.push("Hydrogen at room temperature is above its inversion temperature on this package and warms across a valve; the same valve cools nitrogen.");
+    const rows = THROTTLE_BAR.CO2.map((b) => valveRow(src, "CO2", b)).filter((r) => r !== null);
+    lines2.push(`Mean coefficient (T_out − T_in) / (P_out − P_in) at ${THROTTLE_T_UP} K: ${rows.map((r) => `${r!.bar} bar, ${g4(r!.mu)} K/bar`).join("; ")}.`);
+    const first = rows[0], last = rows[rows.length - 1];
+    if (first && last) lines2.push(`The cooling per bar is ${Math.abs(first.mu) > Math.abs(last.mu) ? "larger at the lowest" : "larger at the highest"} upstream pressure of the rows: ${g4(first.mu)} K/bar at ${first.bar} bar against ${g4(last.mu)} K/bar at ${last.bar} bar.  An ideal gas gives 0 K/bar.`);
+  }
+  return {
+    1: { lines: lines1, error: "Taking expansion as the cause of cooling: the same pressure drop warms hydrogen at room temperature, because the sign belongs to the gas and to the temperature it starts at." },
+    2: { lines: lines2, error: "Reading the coefficient as a constant: it is a finite difference over the whole drop, and the pressure dependence of the gas changes it from one upstream pressure to the next." },
+  };
+}
+
+/** The worked solution of each boiling problem, as lines; exported so a test reads the numbers. */
+export function boilProblemSolutions(src: BoilSource | null): Readonly<Record<number, Solution>> {
+  const lines1: string[] = [], lines2: string[] = [];
+  if (src) {
+    const r1 = boilStates(src, BOIL_PROBLEM.z), b = r1.find((r) => r.state === "bub"), d = r1.find((r) => r.state === "dew");
+    if (b && d) {
+      lines1.push(`Engine: bubble point ${g5(b.T)} K with the first bubble at y = ${g4(b.y)}; dew point ${g5(d.T)} K with the last drop at x = ${g4(d.x)}.`);
+      lines1.push(`Page: boiling range = ${g5(d.T)} − ${g5(b.T)} = ${g4(boilingRange(b, d))} K; heat from the first bubble to the last drop = ${g5(d.H / 1000)} − ${g5(b.H / 1000)} = ${g5(heatOfBoiling(b, d) / 1000)} kJ/mol.`);
+      lines1.push(`Page: the relative volatility (y_B / x_B) / (y_T / x_T) is ${g4(relativeVolatility(b))} at the first bubble; at the last drop it is ${g4(d.x === null ? null : (d.z / d.x) / ((1 - d.z) / (1 - d.x)))}, so a nearly constant volatility is what makes Raoult's law a good description of this pair.`);
+    }
+    const r2 = boilStates(src, BOIL_PROBLEM.z2), st = stateAtVaporComposition(r2, BOIL_PROBLEM.y2), b2 = r2.find((r) => r.state === "bub");
+    if (st && b2) {
+      lines2.push(`The engine's rows at vapour fractions 0, 0.25, 0.5 and 0.75 give y = ${r2.filter((r) => r.y !== null && r.V < 1 && r.state !== "sub").map((r) => `${g4(r.y)} at ${g4(r.V)}`).join(", ")}.  Linear interpolation between the two rows around y = ${BOIL_PROBLEM.y2} (page) gives a vapour fraction of ${g4(st.V)}.`);
+      lines2.push(`Heat from the first bubble: ${g5(st.H / 1000)} − ${g5(b2.H / 1000)} = ${g5((st.H - b2.H) / 1000)} kJ/mol; liquid left ${g4(st.liquidLeft)} mol, of benzene fraction x = ${g4(st.x)} by the lever rule on the benzene balance.`);
+    }
+  }
+  return {
+    1: { lines: lines1, error: "Taking the mole-average of the two boiling points as the bubble point, and the charge's own composition as that of the first bubble: the first bubble is richer in benzene than the liquid it leaves." },
+    2: { lines: lines2, error: "Counting only the latent heat: the heat from the first bubble includes the sensible heat of the liquid and the vapour as the temperature climbs across the range." },
+  };
+}
+
+function ProblemsOf({ attr, offset, problems, sol, busy, err, witness, runKey, arithmetic, note, ready }: {
+  attr: string; offset: number; problems: readonly ExperimentProblem[]; sol: Readonly<Record<number, Solution>>;
+  busy: boolean; err: string | null; witness: string; runKey: string; arithmetic: string; note: string; ready: boolean;
+}): JSX.Element {
+  return (
+    <Stack gap="sm" data-problems-extra={attr}>
+      {busy && <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">computing the states of the problems</Text></Group>}
+      {err && <Text size="xs" c="red" ff="monospace">{err}</Text>}
+      <OriginMark of="engine" run={{ mode: "live", case: witness, busy, runKey: ready ? runKey : "wait" }}
+        note="every temperature, enthalpy and composition of the worked solutions is the engine's" />
+      <OriginMark of="page" arithmetic={arithmetic} note={note} />
+      {problems.map((p) => (
+        <Box key={p.n} p="xs" style={CARD} data-problem={`${attr}-${p.n}`}>
+          <Title order={5}>Problem {p.n + offset}. {p.title}</Title>
+          <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
+          <details data-problem-solution="" style={{ marginTop: 6 }}>
+            <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }}>Worked solution</summary>
+            <Stack gap={2} mt={4}>
+              {sol[p.n]!.lines.map((l) => <Text key={l} size="sm">{l}</Text>)}
+              <Text size="sm" c="dimmed">Frequent error. {sol[p.n]!.error}</Text>
+            </Stack>
+          </details>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
+
 // ---- the chapter --------------------------------------------------------------------
 
 /** The sections of the chapter, as data; exported so a test reads the table of contents. */
-export function experimentsBlocks(parts: { piston: React.ReactNode; tank: React.ReactNode; problems: React.ReactNode }): LessonBlock[] {
+export function experimentsBlocks(parts: { piston: React.ReactNode; tank: React.ReactNode; throttle: React.ReactNode; boil: React.ReactNode; problems: React.ReactNode }): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: EXPERIMENTS_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
@@ -215,12 +299,16 @@ export function experimentsBlocks(parts: { piston: React.ReactNode; tank: React.
     section("tank-balances", 5),
     section("lever-rule", 6),
     { id: "experiment-tank", title: "Experiment 2. The sealed tank of water", pieces: [bench(parts.tank)] },
+    section("valve-balances", 7),
+    { id: "experiment-valve", title: "Experiment 3. The valve beside the piston", pieces: [bench(parts.throttle)] },
+    section("boiling-range", 8),
+    { id: "experiment-boil", title: "Experiment 4. A mixture boiled under a piston", pieces: [bench(parts.boil)] },
     { id: "problems", title: "Problems", pieces: [bench(parts.problems)] },
   ];
 }
 
 /** The runs a test hands in place of the live ones. */
-export interface ExperimentRuns extends ProblemRuns { piston: PistonResult | null; tank?: TankData | null }
+export interface ExperimentRuns extends ProblemRuns { piston: PistonResult | null; tank?: TankData | null; throttle?: ThrottleSource | null; boil?: BoilSource | null }
 
 export function ThermoExperimentsTool({ runs }: { runs?: ExperimentRuns } = {}): JSX.Element {
   const live = runs === undefined;
@@ -233,6 +321,9 @@ export function ThermoExperimentsTool({ runs }: { runs?: ExperimentRuns } = {}):
     : { lots: runs.lots, once: runs.once, cycle: runs.cycle };
   const tankLive = useTankData();
   const tankData = live ? tankLive.data : runs.tank ?? null;
+  const throttleLive = useThrottleSource(), boilLive = useBoilSource();
+  const throttleSrc = live ? throttleLive.src : runs.throttle ?? null;
+  const boilSrc = live ? boilLive.src : runs.boil ?? null;
   const doc: LessonDoc = {
     form: "handbook",
     title: "Experiments in thermodynamics",
@@ -243,12 +334,24 @@ export function ThermoExperimentsTool({ runs }: { runs?: ExperimentRuns } = {}):
     blocks: experimentsBlocks({
       piston: <PistonBench {...(live ? {} : { preset: runs.piston ?? undefined })} />,
       tank: <TankBench {...(live ? {} : runs.tank ? { preset: runs.tank } : {})} />,
+      throttle: <ThrottleBench {...(live ? {} : runs.throttle ? { preset: runs.throttle } : {})} />,
+      boil: <BoilBench {...(live ? {} : runs.boil ? { preset: runs.boil } : {})} />,
       problems: (
         <Stack gap="md">
           <Problems runs={problemRuns}
             busy={live && (lotsTask.busy || onceTask.busy || cycleTask.busy)}
             err={live ? lotsTask.err ?? onceTask.err ?? cycleTask.err : null} />
           <TankProblems data={tankData} busy={live && tankLive.busy} err={live ? tankLive.err : null} />
+          <ProblemsOf attr="throttle" offset={PISTON_PROBLEMS.length + TANK_PROBLEMS.length} problems={THROTTLE_PROBLEMS}
+            sol={throttleProblemSolutions(throttleSrc)} busy={live && throttleLive.busy} err={live ? throttleLive.err : null}
+            witness={THROTTLE_WITNESS} runKey="done" ready={throttleSrc !== null}
+            arithmetic="ΔT = T_out − T_in; mean coefficient = ΔT / (P_out − P_in); the inversion by linear interpolation between two engine rows"
+            note="the differences, the coefficients and the inversion are arithmetic of the page on engine numbers" />
+          <ProblemsOf attr="boil" offset={PISTON_PROBLEMS.length + TANK_PROBLEMS.length + THROTTLE_PROBLEMS.length} problems={BOIL_PROBLEMS}
+            sol={boilProblemSolutions(boilSrc)} busy={live && boilLive.busy} err={live ? boilLive.err : null}
+            witness={BOIL_WITNESS} runKey="done" ready={boilSrc !== null}
+            arithmetic="boiling range = T_dew − T_bub; heat = ΔH; the vapour fraction at a given vapour composition by linear interpolation between two engine rows; x from the lever rule"
+            note="the range, the heats, the interpolation and the liquid composition are arithmetic of the page on engine numbers" />
         </Stack>
       ),
     }),

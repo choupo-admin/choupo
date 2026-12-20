@@ -411,6 +411,13 @@ Y &= 1 - \frac{x_\mathrm{eff}}{3\,F_\gamma\, x_T}, \qquad W \propto Y \sqrt{x_\m
       + "(src/unitOperations/flash/StreamEquilibrium.H); the volume ratio is the valve's own "
       + "result, the outlet volumetric flow divided by the inlet one "
       + "(src/unitOperations/valve/Valve.cpp).",
+    leadsTo: {
+      tool: "thermo-experiments",
+      toolLabel: "Experiments in thermodynamics",
+      stepTitle: "The valve beside the piston: the enthalpy is kept",
+      body: "The experiment sets this valve beside a piston on the same gas and between the same pressures, for "
+        + "nitrogen, hydrogen and carbon dioxide, and finds where the sign of the temperature change reverses.",
+    },
   },
 
   // ---- liquid ----------------------------------------------------------------------

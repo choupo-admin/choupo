@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoProps;
+tier          witness;
+description   "A valve beside a piston: nitrogen, hydrogen and carbon dioxide throttled from 300 K to 1 bar (enthalpy kept, flashSpec pair PH) against the reversible piston, hydrogen and nitrogen throttled from several upstream temperatures to find the inversion, and the reference equations of nitrogen and carbon dioxide as a second route";
+verbosity     2;
