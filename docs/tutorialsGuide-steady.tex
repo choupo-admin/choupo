@@ -6237,25 +6237,25 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \end{tutnarrative}
 \tutreadme{The plant of economics04\_building\_royalty\_breakeven (one sized spray dryer in a 17-room oral-solid-dose block) with ONE block changed: the single working-capital fraction workingCapital 0.15; becomes an itemised workingCapital \{ ... \} block. Every income-statement row and the fixed capital are the same as in economics04; the books and the appraisal gain the four accounts the block names. It is the first rung above economics04 of the ladder of "the books of one plant, one change at a time" (item C525); the second rung is economics05b\_books\_with\_loan.}
 \tutreadme{The block declares, in days of the flow each account follows (author-set teaching round numbers): raw-material stock 30 days, receivables 30 days, payables 30 days, minimum cash 15 days. The run prints what the plant holds and what it owes:}
-\tutreadme{$\ast$ receivables 526705 EUR (30 days of sales); $\ast$ raw-material stock 97203 EUR; $\ast$ minimum cash 165790 EUR; $\ast$ payables, owed to suppliers and so the FIRST LIABILITY of the books, 97203 EUR.}
-\tutreadme{The working capital is the assets less the payables: 692495 EUR, against 612576 EUR that the 0.15 fraction of the fixed capital gave in economics04. The total capital invested is 4776332 EUR (the fixed capital 4083837 EUR and the working capital). In the balance sheet of year 0 the assets are 4873535 EUR against a share capital of 4776332 EUR: the payables make up the difference, and the books balance in every year (assets = liabilities + equity, the balanceError row, gated absolutely at 1e-9).}
-\tutreadme{The appraisal moves with the capital and with nothing else: NPV 6902000 EUR at 10 \%, IRR 0.3699, discounted payback 3.20 years, minimum selling price of the powder 15.42 EUR/kg.}
+\tutreadme{$\ast$ receivables 526432 EUR (30 days of sales); $\ast$ raw-material stock 97203 EUR; $\ast$ minimum cash 165791 EUR; $\ast$ payables, owed to suppliers and so the FIRST LIABILITY of the books, 97203 EUR.}
+\tutreadme{The working capital is the assets less the payables: 692223 EUR, against 612600 EUR that the 0.15 fraction of the fixed capital gave in economics04. The total capital invested is 4776223 EUR (the fixed capital 4084000 EUR and the working capital). In the balance sheet of year 0 the assets are 4873426 EUR against a share capital of 4776223 EUR: the payables make up the difference, and the books balance in every year (assets = liabilities + equity, the balanceError row, gated absolutely at 1e-9).}
+\tutreadme{The appraisal moves with the capital and with nothing else: NPV 6886093 EUR at 10 \%, IRR 0.3693, discounted payback 3.21 years, minimum selling price of the powder 15.43 EUR/kg.}
 \tutreadme{A sensitivity \{\} block holds the seven inputs of the tornado (powder price, fixed capital over its estimate-class band, stream factor, labour rate, feed price, discount rate, tax rate); each is moved alone, with no re-solve, and no end flips the sign of the NPV. The table is a sensitivity, not an uncertainty analysis.}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
 \goldrow{stream}{dryingAir}{T}{473.15}
-\goldrow{stream}{exhaustAir}{F}{0.0148042047738}
-\goldrow{stream}{exhaustAir}{T}{366.305438879}
+\goldrow{stream}{exhaustAir}{F}{0.0148045297784}
+\goldrow{stream}{exhaustAir}{T}{367.432248267}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{stream}{powder}{T}{366.305438879}
-\goldrow{kpi}{books}{balanceError}{9.60439627201e-17}
-\goldrow{kpi}{books}{cashTieError}{2.401099068e-17}
-\goldrow{kpi}{books}{closingCash}{19393672.4025}
-\goldrow{kpi}{books}{netProfitTotal}{14617340.5538}
-\goldrow{kpi}{books}{shareCapitalPaidIn}{4776331.84868}
-\goldrow{kpi}{books}{totalAssets\_y0}{4873534.50233}
+\goldrow{stream}{powder}{F}{4.19702215987e-05}
+\goldrow{stream}{powder}{T}{367.432248267}
+\goldrow{kpi}{books}{balanceError}{1.92348306506e-16}
+\goldrow{kpi}{books}{cashTieError}{1.20217691566e-17}
+\goldrow{kpi}{books}{closingCash}{19367419.2725}
+\goldrow{kpi}{books}{netProfitTotal}{14591196.2747}
+\goldrow{kpi}{books}{shareCapitalPaidIn}{4776222.99779}
+\goldrow{kpi}{books}{totalAssets\_y0}{4873425.65144}
 \goldmore{409}
 \end{tutgolden}
 
@@ -6282,26 +6282,26 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 
 \end{tutnarrative}
 \tutreadme{The plant of economics05\_books\_working\_capital (the spray dryer with the working capital itemised) with ONE block added: a bank financing \{ ... \} loan. It is the second rung of the ladder of "the books of one plant, one change at a time" (item C525). The loan is half the fixed capital at 6 \% a year, repaid by a level annuity over operating years 1 to 8 with no grace period; the owners discount their own cash flow at 12 \%. The terms are author-set teaching assumptions, not a bank's offer.}
-\tutreadme{$\ast$ the bank pays 2041918 EUR of the fixed capital, so the owners pay in a share capital of 2734413 EUR instead of the whole capital; $\ast$ the balance sheet gains a liability (the loan balance) and the income statement an interest line, so the tax falls and the profit falls by less than the interest; the interest paid over the loan's life is 588660 EUR; $\ast$ the owners' view separates from the project's: equity NPV 6421054 EUR at 12 \%, equity IRR 0.5527, equity discounted payback 2.16 years.}
-\tutreadme{What the loan does NOT move is the project: NPV 6902000 EUR, IRR 0.3699 and discounted payback 3.20 years are those of economics05\_books\_working\_capital to the last digit, because a project's merit does not depend on how it is financed. reports/economics/financing.csv prints the loan year by year (draw, interest, principal, balance, tax, equity cash flow, discount factor) and the summary above.}
-\tutreadme{The books close in every year: assets = liabilities + equity (the balanceError row, gated absolutely at 1e-9), and the closing cash of year 10 is 16886713 EUR.}
+\tutreadme{$\ast$ the bank pays 2042000 EUR of the fixed capital, so the owners pay in a share capital of 2734223 EUR instead of the whole capital; $\ast$ the balance sheet gains a liability (the loan balance) and the income statement an interest line, so the tax falls and the profit falls by less than the interest; the interest paid over the loan's life is 588683 EUR; $\ast$ the owners' view separates from the project's: equity NPV 6406472 EUR at 12 \%, equity IRR 0.5517, equity discounted payback 2.17 years.}
+\tutreadme{What the loan does NOT move is the project: NPV 6886093 EUR, IRR 0.3693 and discounted payback 3.21 years are those of economics05\_books\_working\_capital to the last digit, because a project's merit does not depend on how it is financed. reports/economics/financing.csv prints the loan year by year (draw, interest, principal, balance, tax, equity cash flow, discount factor) and the summary above.}
+\tutreadme{The books close in every year: assets = liabilities + equity (the balanceError row, gated absolutely at 1e-9), and the closing cash of year 10 is 16860360 EUR.}
 \tutreadme{The sensitivity \{\} block holds the seven inputs of the tornado; with a loan declared the table gains the owners' NPV beside the project's.}
 \tutreadme{Every price, rate, term and fraction is an author-set teaching assumption, not a datum.}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
 \goldrow{stream}{dryingAir}{T}{473.15}
-\goldrow{stream}{exhaustAir}{F}{0.0148042047738}
-\goldrow{stream}{exhaustAir}{T}{366.305438879}
+\goldrow{stream}{exhaustAir}{F}{0.0148045297784}
+\goldrow{stream}{exhaustAir}{T}{367.432248267}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{stream}{powder}{T}{366.305438879}
-\goldrow{kpi}{books}{balanceError}{1.10302411417e-16}
-\goldrow{kpi}{books}{cashTieError}{2.75756028544e-17}
-\goldrow{kpi}{books}{closingCash}{16886712.8587}
-\goldrow{kpi}{books}{netProfitTotal}{14152299.4363}
-\goldrow{kpi}{books}{shareCapitalPaidIn}{2734413.42242}
-\goldrow{kpi}{books}{totalAssets\_y0}{4873534.50233}
+\goldrow{stream}{powder}{F}{4.19702215987e-05}
+\goldrow{stream}{powder}{T}{367.432248267}
+\goldrow{kpi}{books}{balanceError}{1.10474817474e-16}
+\goldrow{kpi}{books}{cashTieError}{1.38093521842e-17}
+\goldrow{kpi}{books}{closingCash}{16860359.5989}
+\goldrow{kpi}{books}{netProfitTotal}{14126136.5831}
+\goldrow{kpi}{books}{shareCapitalPaidIn}{2734223.0158}
+\goldrow{kpi}{books}{totalAssets\_y0}{4873425.65144}
 \goldmore{431}
 \end{tutgolden}
 
@@ -9903,7 +9903,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0.46148668041}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
 \goldmore{3}
 \end{tutgolden}
 
@@ -9942,7 +9942,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0.546067313975}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
 \goldmore{3}
 \end{tutgolden}
 
@@ -9981,7 +9981,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0.787451681207}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
 \goldmore{3}
 \end{tutgolden}
 
@@ -10020,7 +10020,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
 \goldmore{3}
 \end{tutgolden}
 
@@ -12751,19 +12751,19 @@ The geometry designed in hxWorkflow1\_design\_from\_duty is a FIXED given (`mode
 \tutreadme{$\ast$ The geometry is a fixed given (model geometry;), the bundle designed in hxWorkflow1\_design\_from\_duty; the case rates it, it does not size it. $\ast$ Single-phase clean service; both films are correlations, each with its own validity window.}
 \begin{tutgolden}
 \goldrow{stream}{coldOut}{F}{2.22027777778}
-\goldrow{stream}{coldOut}{T}{311.050008574}
+\goldrow{stream}{coldOut}{T}{311.031890449}
 \goldrow{stream}{coldTube}{F}{2.22027777778}
 \goldrow{stream}{coldTube}{T}{300}
 \goldrow{stream}{hotOut}{F}{1.66527777778}
-\goldrow{stream}{hotOut}{T}{315.267769922}
+\goldrow{stream}{hotOut}{T}{315.29192672}
 \goldrow{stream}{hotShell}{F}{1.66527777778}
 \goldrow{stream}{hotShell}{T}{330}
-\goldrow{kpi}{hx}{C\_cold}{167630.972222}
-\goldrow{kpi}{hx}{C\_hot}{125728.472222}
-\goldrow{kpi}{hx}{C\_r}{0.750031277368}
-\goldrow{kpi}{hx}{H\_closure\_gap\_kW}{3.41515260516e-10}
-\goldrow{kpi}{hx}{LMTD}{17.0426339805}
-\goldrow{kpi}{hx}{NTU}{0.956589142008}
+\goldrow{kpi}{hx}{C\_cold}{167171.080792}
+\goldrow{kpi}{hx}{C\_hot}{125439.402417}
+\goldrow{kpi}{hx}{C\_r}{0.750365444927}
+\goldrow{kpi}{hx}{H\_closure\_gap\_kW}{-1.59388946486e-10}
+\goldrow{kpi}{hx}{LMTD}{17.064071202}
+\goldrow{kpi}{hx}{NTU}{0.958192906115}
 \goldmore{39}
 \end{tutgolden}
 
