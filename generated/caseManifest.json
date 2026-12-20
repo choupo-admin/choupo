@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2172,
+  "cases": 2173,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 52
@@ -33550,6 +33550,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/power/boiler01_three_sections": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heater",
+    "phaseChanger"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/power/brayton01_gas_turbine": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37602,6 +37617,7 @@
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
     "tutorials/steady/optimisation/sensitivity03_status_failed_holes",
     "tutorials/steady/optimisation/sensitivity04_values_wtpct",
+    "tutorials/steady/power/boiler01_three_sections",
     "tutorials/steady/power/brayton01_gas_turbine",
     "tutorials/steady/power/combined01_brayton_rankine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
@@ -38327,6 +38343,7 @@
     "tutorials/steady/optimisation/optim02_process_cost",
     "tutorials/steady/optimisation/optim05_reactor_npv",
     "tutorials/steady/optimisation/optim09_sqp_fdmode_auto",
+    "tutorials/steady/power/boiler01_three_sections",
     "tutorials/steady/power/brayton01_gas_turbine",
     "tutorials/steady/power/combined01_brayton_rankine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
@@ -38567,6 +38584,7 @@
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
+    "tutorials/steady/power/boiler01_three_sections",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/rankine04_wet_condenser",
@@ -41634,6 +41652,7 @@
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
     "tutorials/steady/optimisation/sensitivity03_status_failed_holes",
     "tutorials/steady/optimisation/sensitivity04_values_wtpct",
+    "tutorials/steady/power/boiler01_three_sections",
     "tutorials/steady/power/brayton01_gas_turbine",
     "tutorials/steady/power/combined01_brayton_rankine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",

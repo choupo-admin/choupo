@@ -67,7 +67,7 @@ as a limit and drawn as a schematic that says so.
   (`UnitOperation.cpp`, same list).  `stripper` is a Kremser cascade that
   holds the solvent in the liquid and REFUSES steam as the stripping gas by
   name (MEASURED: "has no rule for solvent that arrives as VAPOUR (steam
-  stripping ...)", acceptance of `src/unitOperations/separation/Stripper.H`).
+  stripping ...)", `src/unitOperations/separation/KremserAcceptance.cpp:226`).
   `distillationColumn` always carries a condenser and a reboiler
   (`refluxRatio` and `distillateRate`, e.g.
   `tutorials/steady/distillation/stripper01_sour_water`).
@@ -82,7 +82,9 @@ as a limit and drawn as a schematic that says so.
   `src/postProcessing/sizing/ShellTubeHX.cpp:867`, `:1625`; Theory Guide
   `sec:thermosiphon-reboiler`): case
   `tutorials/steady/distillation/column32b_thermosiphon_reboiler` pins
-  `values.circulationRate 22.257 kg/s` and `values.exitVapourFraction 0.0809`.
+  `values.circulationRate 22.257 kg/s` and `values.exitVapourFraction 0.0809`
+  (golden rows keyed `column25/reboiler`: `circulationRate 22.2571`,
+  `exitVapourFraction 0.08093`, `expected:140`, `:153`).
 * Shipped cases that already carry a "boiler": `rankine01`-`rankine05`,
   `combined01/02`, `heatPump02` under `tutorials/steady/power/`.  In
   `rankine05_condensing_cycle` the boiler is ONE `phaseChanger` on
@@ -115,8 +117,9 @@ What the chapter reads: the T-Q diagram (water line with its flat evaporator,
 gas line above it), the pinch at the point where the water starts to boil
 (gas 776.73 K against the drum's 568.16 K: 208.6 K at 1.5 mol/s; 90.0 K at
 1.3 mol/s; a difference of two engine numbers, `page`), the stack
-temperature, the share of each section in the total (28.5 %, 49.7 %, 21.7 %
-of 53.204 kW, `page`), and the economiser approach (5 K, the case's input).
+temperature, the share of each section in the total (superheater 21.7 %, evaporator 49.7 %,
+economiser 28.6 % of 53.204 kW, `page`; one order everywhere: superheater,
+evaporator, economiser), and the economiser approach (5 K, the case's input).
 
 ### 2.3 The condenser (MEASURED)
 
@@ -148,7 +151,7 @@ are `hotwell` and `airVent`.  Exit 0; mass, elements, energy HOLD.
 
 With 1 % of air (flows in kmol/h for 3.6 kmol/h of exhaust):
 
-| T / K | vent: air | vent: steam | steam per mole of air (`page`) | hotwell O2 |
+| T / K | vent: air | vent: steam | steam per mole of air (`page`; moves fast with the kelvin below saturation: state T beside it) | hotwell O2 (a FLOW, kmol/h; the chapter shows one unit of dissolved oxygen, ug/kg) |
 |---|---|---|---|---|
 | 318 | 0.0360 | 0.7165 | 19.9 | 4.54e-8 |
 | 310 | 0.0360 | 0.0595 | 1.65 | 5.06e-7 |
@@ -253,7 +256,7 @@ WIRE that compares the giver's and the receiver's temperature ranges (the
 entropy made by the transfer; a negative value VIOLATES), or a refusal of a
 wire whose giver ends colder than its receiver starts.  Witness `boil4` at
 1.3 and 1.25 mol/s.  Goldens: new rows only on the cases that wire heat
-(`heatlink01`, `heatlink02` and the cases with `kind heat` inputs).  Until
+(the 17 flowsheets under `tutorials/` that carry heat wires, among them `heatlink01` and `heatlink02`).  Until
 then the PAGE refuses to draw a crossed diagram as a boiler: it shows the
 two engine temperatures and the sentence "the gas would leave colder than
 the water enters: not a boiler", from a comparison of two engine numbers.
@@ -332,7 +335,7 @@ sensible parts, water in and out, gas in and out.  Beside it the T-Q diagram
 drawn from the same rows (cumulative duty on the abscissa, the two lines,
 the pinch marked).  A badge on the drum: "circulation: schematic".  A link
 card "natural circulation, solved" opens the thermosiphon reboiler of
-`column32b` (circulation rate and exit vapour fraction from its golden; the
+`column32b` (circulation rate and exit vapour fraction from its golden row `column25/reboiler`; the
 ratio of liquid circulated to vapour made is 1 / 0.0809 = 12.4, `page`) and
 says it is a column reboiler, the same loop physics in another vessel.
 Attemperation and reheat are not drawn (no engine row).  Blowdown IS drawn
@@ -374,7 +377,7 @@ resistance bars (`R_film`, `R_wall`, `R_coolant`) with the controlling one
 named by `controllingResistanceCode`; a hotwell at the bottom (level
 schematic) with the condensate's temperature and dissolved O2; a baffled
 air-cooling zone at the cold end of the bundle with the vent line leaving to
-"vacuum system (C777)".  In the air bench a grey haze gathers in the
+"vacuum system" (no backlog number on a user-facing surface).  In the air bench a grey haze gathers in the
 air-cooling zone, its density mapped to the engine's air mole fraction of
 `airVent`.
 
@@ -452,7 +455,7 @@ film coefficient with air (E8); one equilibrium stage and a Henry law
 outside its window (E5, E7); CO2 as a molecule; no combustion, no fuel, no
 boiler efficiency; no drum level or dynamics.  Homes: `economiser`,
 `steam-drum` ("natural circulation"), `pinch-point` (if `pinch-composite` does not
-already home it: check `conceptLinks` first), `surface-condenser`,
+already home it: `gui/src/ui/methods/conceptLinks*.ts` does not exist; find where `pinchLesson.ts` registers its homes first), `surface-condenser`,
 `non-condensable-gas`, `deaeration`, `blowdown`.
 
 Sources (primary; none could be opened from the cloud session, each is "to
@@ -460,7 +463,7 @@ be read" before its sentence is written, and `lessonReferences.json` takes
 only what was read): Nusselt 1916 (already carried by `condenser01`); Sander
 2015 (the Henry records' own source); Fernandez-Prini, Alvarez & Harvey
 2003; Colburn & Hougen 1934; Minkowycz & Sparrow 1966; Fair 1960 and Serth &
-Lestina 2014 sec. 10.5 (existing keys `Fair1960`, `SerthLestina2014`); Kern
+Lestina 2014 sec. 10.5 (`Fair1960` and `SerthLestina2014` are `\cite` keys of `docs/theoryGuide.tex`; `lessonReferences.json` holds Serth & Lestina as a text record, lines 1403 and 4480, and no Fair 1960); Kern
 1950, Process Heat Transfer (surface condensers); Kitto & Stultz (eds.)
 2005, Steam: Its Generation and Use, 41st ed. (boiler circuits); IAPWS
 R7-97(2012) (existing).
@@ -630,6 +633,28 @@ geometry variant: refused), `cond2` (copy of `condenser01_film_nusselt` at
 * The session branch does not merge cleanly into the lote-42 base (C1004,
   section 9); this design was written on a branch cut from the session
   branch itself.
+
+## S1a build findings (2026-12-20, branch build/c1005-s1a)
+
+* The shipped `boiler01_three_sections` carries NO drum.  The drum of R8
+  (`evaporator outletQuality 0.98` + `adiabaticFlash` `blowdown satSteam`,
+  outputs in that order: liquid first) runs on a water-only package (the
+  reviewer's `b3`: superheater 11.3125 kW) but NOT on the case's package of
+  N2, O2, CO2 and water: the superheater prices its inlet, the drum's vapour
+  outlet, as the saturated LIQUID (H_in 23.727 kW per mol/s, `vf_in 1`) and
+  books 36.762 kW instead of 11.31; the gas then crosses and the heater
+  refuses (exit 2).  Reproduced on the reviewer's `b3` with the component
+  list widened to four.  Same family as C1007 (a pure saturated stream with
+  no pinned phase on the plateau); reported to Main.
+* Finding 15 applied: shares in one order, one unit of dissolved oxygen,
+  the temperature beside every steam-per-air quotient, the backlog number
+  off the picture, the `conceptLinks` home looked up.  Still for S2/S3: say
+  that 1 % of air is exaggerated to be visible (a tight condenser leaks far
+  less; no figure without a source), and the entropy card shows the three
+  gas-to-water transfers read from the ledger only.
+* The case therefore ships the three sections with `evaporator
+  outletState saturatedVapour` (Q_latent 25.969 kW, Q 26.468 kW) and the
+  `subcool 5 K` workaround; blowdown waits for the drum.
 
 ## Architect's decisions (2026-12-20, on docs/reviews/2026-12-20-c1005-design-review.md)
 
