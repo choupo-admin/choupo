@@ -157,6 +157,15 @@ DOMAINS = [
      "an isentropic efficiency lies in (0, 1]; the engine refuses 0 and above 1 (Turbine.cpp:83)", False),
     (M + "rankineCycleFacts.ts", "pumpEta", 0.0, 1.0,
      "an isentropic efficiency lies in (0, 1]", False),
+    (M + "glassBedKnobs.ts", "u", 0.0, 0.15,
+     "a superficial velocity is positive; the engine answers (exit 0, mass closure 1e-13) over 0.02 to 0.15 m/s, but below 0.05 m/s with "
+     "10 % CO2 the feed has not reached 95 % of itself inside the case's 4260 s window and the run publishes no t_breakthrough_95pct_CO2 "
+     "(measured natively 2026-12-20: 0.04 m/s at 10 % CO2 t_st 4700 s); the 0.15 m/s end is the Wakao-Funazkri film window and the float "
+     "scale of the drawn rotameter (FEED_U_MAX_M_S)", False),
+    (M + "glassBedKnobs.ts", "yCO2", 0.0, 1.0,
+     "a mole fraction lies in (0, 1) and N2 is the rest; the knob runs 0.10 to 0.30: below 0.10 at the case's 0.05 m/s the 95 % "
+     "breakthrough falls outside the 4260 s window (0.05 m/s, 5 % CO2: no t_breakthrough_95pct_CO2, t_st 4925 s; measured natively 2026-12-20), "
+     "0.30 is the largest fraction run (all corners exit 0)", False),
     (M + "heatPumpCycleFacts.ts", "evapT", 195.49, 405.56,
      "ammonia on Gao2023 is valid from 195.49 K (the equation's window starts there) and a saturation temperature exists up to the critical "
      "temperature 405.56 K; the knob runs 240 to 283.15 K: it starts at ammonia's normal boiling point 239.82 K rounded up, so the evaporator "

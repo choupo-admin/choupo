@@ -26,17 +26,18 @@
 \*---------------------------------------------------------------------------*/
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Box, Button, Group, Loader, Radio, Select, Stack, Table, Text, Title } from "@mantine/core";
+import { Box, Button, Group, Loader, Radio, Select, Slider, Stack, Table, Text, Title } from "@mantine/core";
 import { useReducedMotion } from "@mantine/hooks";
 
 import { useMethodRun, useMethodRunSweep } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import {
-  GLASS_BED_WITNESS, PACKINGS, compareBeds, fmtMillimetres, fmtPa, fmtPercent, fmtSeconds, packingById,
+  CASE_FEED, GLASS_BED_WITNESS, PACKINGS, compareBeds, fmtMillimetres, fmtPa, fmtPercent, fmtSeconds, packingById,
   packingOverrides, predictionAnswer, readGlassBed, runEnd_s,
-  type GlassBedRun, type PackingId,
+  type FeedKnobs, type GlassBedRun, type PackingId,
 } from "../../case/glassBed.js";
-import { FEED_U_M_S, feedFlow_Lmin } from "./glassBed3d/sceneParams.js";
+import { GLASS_FEED_KNOBS, feedFromKnobs } from "./glassBedKnobs.js";
+import { feedFlow_Lmin } from "./glassBed3d/sceneParams.js";
 import GlassBed3D, { PairBed3D } from "./glassBed3d/GlassBed3D.js";
 import { CompareChart, TimeBar, useClock } from "./glassBedTime.js";
 import { glassProblemSolutions } from "./glassBedProblems.js";
@@ -78,7 +79,9 @@ export function GlassBedReadings({ run, busy }: { run: GlassBedRun; busy: boolea
         <OriginMark of={["page"]} arithmetic="t_5 / t_st, L (1 - t_5 / t_st), and u x area for the feed" /></Group>
       <Table withTableBorder={false} verticalSpacing={2} fz="sm"><Table.Tbody>
         {row("Capacity used at breakthrough", fmtPercent(r.capacityUsed))}
-        {row("Feed flow, u x area (case inputs)", `${f(feedFlow_Lmin(FEED_U_M_S), 2)} L/min`)}
+        {row("Feed velocity, as posed (the case's 0.05 m/s unless the knob moved it)", `${f(run.feed.u_m_s, 2)} m/s`)}
+        {row("CO2 in the feed, as posed (the case's 0.15 unless the knob moved it)", f(run.feed.yCO2, 2))}
+        {row("Feed flow, u x area", `${f(feedFlow_Lmin(run.feed.u_m_s), 2)} L/min`)}
         {row("Length of unused bed", fmtMillimetres(r.lub_m))}
       </Table.Tbody></Table>
       <Group gap={8}><Text size="sm" fw={600}>Assumed, as the case declares</Text>
@@ -157,8 +160,10 @@ export function PredictionVerdict({ a, b, guess }: { a: GlassBedRun; b: GlassBed
 }
 
 /** The comparison of two packings: question, run, one scene with one clock, the table and the chart. */
-export function GlassBedCompare({ clock, reduced, injected, onEnd, onRuns }: {
+export function GlassBedCompare({ clock, reduced, injected, onEnd, onRuns, feed = CASE_FEED }: {
   clock: ReturnType<typeof useClock>; reduced: boolean;
+  /** the feed of both beds (the knobs of the first view); the case's own when omitted */
+  feed?: FeedKnobs;
   injected?: readonly (RunResult | null)[]; onEnd: (end: number) => void;
   /** the two runs (or null), for the page's sound */
   onRuns?: (runs: [GlassBedRun, GlassBedRun] | null) => void;
@@ -166,16 +171,16 @@ export function GlassBedCompare({ clock, reduced, injected, onEnd, onRuns }: {
   const [ids, setIds] = useState<[PackingId, PackingId]>(["beads13X_4mm", "beads13X_1mm"]);
   const [ran, setRan] = useState(injected !== undefined);
   const [guess, setGuess] = useState<Guess>({ first: null, pressure: null });
-  const sets = useMemo(() => ids.map((i) => packingOverrides(i)), [ids]);
-  const sweep = useMethodRunSweep(ran && injected === undefined ? GLASS_BED_WITNESS : null, sets, ids.join("|"), "choupoBatch");
+  const sets = useMemo(() => ids.map((i) => packingOverrides(i, feed)), [ids, feed]);
+  const sweep = useMethodRunSweep(ran && injected === undefined ? GLASS_BED_WITNESS : null, sets, `${ids.join("|")}|${feed.u_m_s}|${feed.yCO2}`, "choupoBatch");
   const results = injected ?? sweep.results;
   const busy = injected === undefined && sweep.busy;
   const runs = useMemo<[GlassBedRun, GlassBedRun] | null>(() => {
     try {
       if (!results[0] || !results[1]) return null;
-      return [readGlassBed(results[0], ids[0]), readGlassBed(results[1], ids[1])];
+      return [readGlassBed(results[0], ids[0], undefined, feed), readGlassBed(results[1], ids[1], undefined, feed)];
     } catch { return null; }
-  }, [results, ids]);
+  }, [results, ids, feed]);
   const err = sweep.errs.find((e) => e) ?? null;
   const end = runs ? Math.max(runEnd_s(runs[0]), runEnd_s(runs[1])) : 0;
   useEffect(() => { onEnd(end); }, [end, onEnd]);
@@ -283,7 +288,7 @@ export function GlassProblems({ injected }: { injected?: readonly RunResult[] })
 /** The sound of the page: one button (off until clicked, state visible), the hiss at u / u_max, one blip per
  *  bed when the cursor passes its engine breakthrough time.  Timbre ILLUSTRATIVE.  Reduced motion keeps the
  *  sound but no Play exists, so no blip sounds then. */
-function useBedSound(cursor: number, targets: BlipTarget[], reduced: boolean) {
+function useBedSound(cursor: number, targets: BlipTarget[], reduced: boolean, u_m_s: number) {
   const ctl = useRef<BedSoundController | null>(null);
   const [on, setOn] = useState(false);
   const get = (): BedSoundController => (ctl.current ??= createBedSoundController(createLabSound()));
@@ -291,7 +296,8 @@ function useBedSound(cursor: number, targets: BlipTarget[], reduced: boolean) {
   const key = targets.map((t) => `${t.id}:${t.t5_s}`).join("|");
   useEffect(() => { ctl.current?.reset(); }, [key]);
   useEffect(() => { get().move(cursor, targets, !reduced); }, [cursor]);   // eslint-disable-line react-hooks/exhaustive-deps
-  const toggle = () => { void get().toggle(FEED_U_M_S).then(setOn); };
+  useEffect(() => { ctl.current?.setVelocity(u_m_s); }, [u_m_s]);
+  const toggle = () => { void get().toggle(u_m_s).then(setOn); };
   return { on, toggle };
 }
 
@@ -302,15 +308,18 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
   problemRuns?: readonly RunResult[];
 } = {}): JSX.Element {
   const [which, setWhich] = useState<PackingId>(initial);
-  const overrides = useMemo(() => packingOverrides(which), [which]);
-  const run = useMethodRun(result === undefined ? GLASS_BED_WITNESS : null, overrides, which, "choupoBatch");
+  const [knobs, setKnobs] = useState<{ [id: string]: number }>({});
+  const feed = useMemo(() => feedFromKnobs(knobs), [knobs]);
+  const overrides = useMemo(() => packingOverrides(which, feed), [which, feed]);
+  const run = useMethodRun(result === undefined ? GLASS_BED_WITNESS : null, overrides,
+    `${which}|${feed.u_m_s}|${feed.yCO2}`, "choupoBatch");
   const res = result === undefined ? run.result : result;
   const busy = result === undefined && run.busy;
   const model = useMemo<{ run: GlassBedRun | null; err: string | null }>(() => {
     if (!res) return { run: null, err: null };
-    try { return { run: readGlassBed(res, which), err: null }; }
+    try { return { run: readGlassBed(res, which, undefined, feed), err: null }; }
     catch (e) { return { run: null, err: e instanceof Error ? e.message : String(e) }; }
-  }, [res, which]);
+  }, [res, which, feed]);
   const reduced = useReducedMotion();
   const [pairEnd, setPairEnd] = useState(0);
   const end = Math.max(model.run ? runEnd_s(model.run) : 0, pairEnd);
@@ -320,13 +329,33 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
     ? [{ id: "A", t5_s: pairRuns[0].readout.tBreakthrough_s, pitch: BLIP_PITCH.a },
        { id: "B", t5_s: pairRuns[1].readout.tBreakthrough_s, pitch: BLIP_PITCH.b }]
     : model.run ? [{ id: "A", t5_s: model.run.readout.tBreakthrough_s, pitch: BLIP_PITCH.a }] : [], [pairRuns, model.run]);
-  const sound = useBedSound(clock.cursor, blipTargets, !!reduced);
+  const sound = useBedSound(clock.cursor, blipTargets, !!reduced, feed.u_m_s);
 
   const view = (
     <Stack gap="xs">
       <Select size="xs" label="Packing" value={which} allowDeselect={false}
         data={PACKINGS.map((p) => ({ value: p.id, label: p.label }))}
         onChange={(v) => { if (v) setWhich(v as PackingId); }} />
+      <Group gap="md" align="flex-start" wrap="wrap" data-testid="feed-knobs">
+        {GLASS_FEED_KNOBS.map((k) => {
+          const v = feed[k.field];
+          return (
+            <Box key={k.id} style={{ minWidth: 220, flex: 1 }} data-knob={k.id}>
+              <Text size="xs">{k.label}: <b>{v.toFixed(2)}</b> {k.unit === "1" ? "" : k.unit}</Text>
+              <Slider size="sm" min={k.min} max={k.max} step={k.step} value={v}
+                label={null} aria-label={k.label}
+                onChange={(x) => setKnobs((s) => ({ ...s, [k.id]: x }))} />
+            </Box>
+          );
+        })}
+        <Button size="compact-xs" variant="default" onClick={() => setKnobs({})}
+          disabled={feed.u_m_s === CASE_FEED.u_m_s && feed.yCO2 === CASE_FEED.yCO2}>The case&apos;s own feed</Button>
+      </Group>
+      <Text size="xs" c="dimmed">
+        Each knob is one number of the case&apos;s dictionary, rewritten before the engine runs (u in flowsheetDict; the CO2
+        fraction and the N2 beside it).  The ranges are the ones on which the engine publishes every breakthrough time inside
+        the case&apos;s 4260 s.
+      </Text>
       {model.run
         ? <>
             <GlassBed3D run={model.run} height={560} cursor_s={clock.cursor} />
@@ -364,7 +393,7 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
     quiz: [],
     limits: GLASS_ADSORBER_LIMITS,
     blocks: glassAdsorberBlocks(view, model.run ? <GlassBedReadings run={model.run} busy={busy} /> : null,
-      <GlassBedCompare clock={clock} reduced={!!reduced} injected={pair} onEnd={setPairEnd} onRuns={setPairRuns} />,
+      <GlassBedCompare clock={clock} reduced={!!reduced} injected={pair} onEnd={setPairEnd} onRuns={setPairRuns} feed={feed} />,
       <GlassProblems injected={problemRuns} />),
   };
   //  no wrapper: the lesson document is its own scroll container (lessonDocumentScroll.test.ts)
