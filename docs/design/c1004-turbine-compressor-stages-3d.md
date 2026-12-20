@@ -383,3 +383,44 @@ compressor).  Links OUT: those chapters and `pure-fluid-states` (quality).
 * The session branch does not merge cleanly into the lote-42 worktree base
   (conflict in `tutorials/props/heat/psychro02_air_water/expected`); this
   design was written on a branch cut from the session branch itself.
+
+## 10. Architect's decisions (2026-12-20, on docs/reviews/2026-12-20-c1004-design-review.md)
+
+Every finding of the review is accepted.  What changes in the build:
+
+* **R1 (S1).**  The whole-machine isentropic reference is a UNIT of each
+  shipped case (`whole`: one turbine or compressor, eta 1, on a twin of the
+  inlet stream, same overall `P_out`), so every factor and overall efficiency
+  on the page is a quotient of two engine rows of the SAME run, live or
+  recorded, at any knob position.  The twin feed is a named stream.
+* **R2 (S1).**  E1 (wet turbine inlet) is not part of C1004's build.  It is an
+  engine item for the engine session, with its own design and review, under
+  the constraints of the review: `minInletQuality` default 1 (no shipped case
+  or golden moves; dry inlet bit for bit), a wet inlet priced on the state's
+  own h and s, the compressor untouched, the two acceptance gates and the
+  generated unit manual moved with it.  Until it lands the steam machine is a
+  named limit of the live chapter (go-live does not wait for it).
+* **R3-R5.**  Total shaft work and cooler duty are read from
+  `globalEnergyBoundary` (`W_shaft_kW`, `Q_heat_kW`); the page's sum is a
+  tested hand check against the engine's residual row, not a second value.
+  Entropy made per stage is read from the second-law ledger only.
+* **R6.**  The names and definitions of the reheat and preheat factors wait
+  for ONE primary text read in hand (laptop literature); S2a does not write
+  them before that; the slices before it do not need them.
+* **R7.**  The equal-ratio rule has one home, the generator
+  (`bin/curate/c1004_stage_runs.py`); the TypeScript writer is tested against
+  its rows, writes nothing at the case's own ratio, and a live run is compared
+  with the recorded one on a band.
+* **R8.**  The intercooling optimum (two stages, 1 to 16 bar, minimum at the
+  geometric mean) is an experiment on a recorded sweep.
+* **R9.**  The steam bench states its two limits (equilibrium expansion: no
+  supersaturation, no moisture loss) and reads the crossing pressure, not the
+  first wet stage; its card shows the isentropic vapour fraction.
+* **R10.**  E2 and E3 go to the engine session as one slice; E3 can wait.
+* **R11.**  The h-s line in kJ/kg: one division, in the generator.
+* **R12.**  Slices: S1a (three air cases with the `whole` reference units and
+  goldens), S1b (generator, recorded table with the intercooling sweep, facts
+  module and test), S2a (chapter without 3D: lesson, tool, knobs, experiments),
+  S2b (quiz, problems, limits, homes, Theory Guide, guides), S3 (glass scene),
+  S3b (go-live), S4 (steam, after E1).  The five drifted line citations of
+  the review are corrected by S1a.
