@@ -144,6 +144,9 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Failure of protective layers: Gall and Kletz",
+    defines: [
+      { id: "protective-layer", name: "Protective layer", terms: ["protective layer", "protective layers", "layers of protection"] },
+    ],
     body: "John Gall was a paediatrician who wrote Systemantics (first "
       + "published 1975; its third edition is The Systems Bible, 2002), a "
       + "short book of laws about how systems behave, set in his own "
@@ -246,6 +249,9 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "The inherently safer principles",
+    defines: [
+      { id: "inherently-safer-design", name: "Inherently safer design", terms: ["inherently safer design", "inherently safer", "inherent safety"] },
+    ],
     body: "Kletz and Amyotte organise inherently safer design under five "
       + "headings, in this order (Process Plants: A Handbook for Inherently "
       + "Safer Design, 2nd ed., 2010; the definitions here are ours).  "
@@ -274,6 +280,9 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Cooling failure, accumulation and the MTSR",
+    defines: [
+      { id: "mtsr", name: "MTSR", terms: ["MTSR", "maximum temperature of the synthesis reaction"] },
+    ],
     body: "An exothermic reaction runs at a process temperature T_p, held "
       + "there by a jacket that removes the heat as fast as the reaction "
       + "makes it.  The thermal-safety methodology of the chemical industry "
@@ -391,8 +400,11 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "The five criticality classes",
+    defines: [
+      { id: "criticality-class", name: "Criticality class", terms: ["criticality class", "criticality classes"] },
+    ],
     body: "Stoessel orders the four temperatures T_p, MTSR, MTT and T_D24 "
-      + "and reads off one of five classes.  The table below is the one an "
+      + "and reads off one of five criticality classes.  The table below is the one an "
       + "open-access 2025 paper prints citing his book (Molecules 30 (2025) "
       + "2939, Table 11); the book itself was not read.  The last column is "
       + "our reading of what each ordering implies, not a quotation, and not "

@@ -102,7 +102,7 @@ export type { LessonLimit, LessonStep, SymbolGloss };
 export const BATCH_MEMBRANE_OPENING = "A batch membrane rig charges a vessel with a volume \\(V_0\\) of "
   + "solution, applies a transmembrane pressure and withdraws permeate; every quantity of interest "
   + "(the retentate volume \\(V\\), the bulk concentrations \\(c_i\\), the water flux \\(J_w\\) and "
-  + "the observed rejection \\(R_i\\)) is a function of time.  Two operations are run: "
+  + "the {@rejection|observed rejection} \\(R_i\\)) is a function of time.  Two operations are run: "
   + "concentration, in which nothing is added and the vessel shrinks, and constant-volume "
   + "diafiltration, in which clean solvent is added at the permeate rate.  The two differ in "
   + "one term of the volume balance, the diafiltrate rate \\(Q_d\\), and each has its own "
@@ -140,7 +140,7 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
       { sym: "J_w", means: "the water {@flux|flux} through the membrane, volume of permeate per unit "
         + "area and time.  The engine computes it in m/s and publishes it in L/(m²·h) "
         + "(BatchDiafilter.cpp)", unit: "L/(m²·h)" },
-      { sym: "R_i", means: "the observed rejection of solute i, \\(1 - c_p/c_b\\), measured "
+      { sym: "R_i", means: "the {@rejection|observed rejection} of solute i, \\(1 - c_p/c_b\\), measured "
         + "against the bulk; the section on observed rejection treats its variation" },
     ],
     note: "The engine's vessel is well mixed: one bulk composition, with the local flux law "
@@ -368,7 +368,7 @@ c_m > c_b & \text{the wall is richer than the bulk}\\[8pt]
       + "concentrates (the model contains this, in concentration mode), the viscosity rises "
       + "with concentration (the model keeps the viscosity fixed), and material accumulates on "
       + "or in the membrane, which is fouling.  The engine represents fouling as a resistance "
-      + "in series on the permeance handed to the transport law, applied where the transport "
+      + "in series on the {@permeance|permeance} handed to the transport law, applied where the transport "
       + "context is assembled, so solution-diffusion and dspm-de are served alike "
       + "(BatchDiafilter.cpp).  The resistance grows with the volume filtered per unit area "
       + "by one of Hermia's blocking laws.",

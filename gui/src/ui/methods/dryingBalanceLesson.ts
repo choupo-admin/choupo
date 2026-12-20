@@ -59,6 +59,10 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Moisture content and the water to remove",
+    defines: [
+      { id: "moisture-content", name: "Moisture content", terms: ["moisture content", "moisture contents"] },
+      { id: "dry-basis", name: "Dry basis", terms: ["dry basis", "dry-basis"] },
+    ],
     body: "The moisture of a solid is quoted on two bases.  The wet basis \\(w\\) is the mass of water per "
       + "unit mass of wet solid, the number a moisture analyser prints as a percentage.  The dry basis "
       + "\\(X\\) is the mass of water per unit mass of dry solid.  The dry solid passes through the dryer "

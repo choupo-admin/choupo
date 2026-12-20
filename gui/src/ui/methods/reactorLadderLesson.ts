@@ -72,7 +72,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
       + "model is given is listed in the second column of the table: the conversion reactor the stoichiometry and "
       + "\\(X\\); the equilibrium reactor the stoichiometry alone; the equilibrium reactor with an approach the "
       + "same and a magnitude \\(\\Delta T\\); the Gibbs reactor the elements and four species and no reaction; the "
-      + "plug-flow reactor the stoichiometry, the orders, a rate constant and a bed volume.  The data are of "
+      + "{@plug-flow-reactor|plug-flow reactor} the stoichiometry, the orders, a rate constant and a bed volume.  The data are of "
       + "different cost.  A conversion is supplied by a plant, a patent or a vendor.  The formation data of the "
       + "equilibrium and Gibbs reactors are in the catalogue.  A rate law is measured on one catalyst over one "
       + "range of conditions, and is the costliest of the five.  A design proceeds as far along the list as the "
@@ -218,7 +218,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
-    title: "Plug-flow reactor",
+    title: "Plug-flow reactor with a reversible rate law",
     body: "The plug-flow reactor integrates the rate along the bed volume.  The single-reaction path of the engine "
       + "(PFR.cpp, solve) holds the temperature and the pressure of the feed along the bed, takes the forward rate "
       + "from the orders declared in the reaction and an {@arrhenius-law|Arrhenius} constant, and marches the molar flows of the "

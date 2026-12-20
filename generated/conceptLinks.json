@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 172,
-  "linkCount": 1236,
+  "conceptCount": 188,
+  "linkCount": 1264,
   "chapterCount": 150,
   "concepts": [
     {
@@ -5193,6 +5193,68 @@
       ]
     },
     {
+      "id": "moisture-content",
+      "name": "Moisture content",
+      "terms": [
+        "moisture content",
+        "moisture contents"
+      ],
+      "not": [],
+      "tool": "drying-balance",
+      "toolLabel": "Moisture and heat balances of a dryer",
+      "key": "moisture-content-and-the-water-to-remove",
+      "title": "Moisture content and the water to remove",
+      "linkedFrom": [
+        {
+          "tool": "equilibrium-moisture",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-diagnosis",
+          "marks": 1
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "dry-basis",
+      "name": "Dry basis",
+      "terms": [
+        "dry basis",
+        "dry-basis"
+      ],
+      "not": [],
+      "tool": "drying-balance",
+      "toolLabel": "Moisture and heat balances of a dryer",
+      "key": "moisture-content-and-the-water-to-remove",
+      "title": "Moisture content and the water to remove",
+      "linkedFrom": [
+        {
+          "tool": "equilibrium-moisture",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-diagnosis",
+          "marks": 2
+        },
+        {
+          "tool": "drying",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "wet-bulb-temperature",
       "name": "Wet-bulb temperature",
       "terms": [
@@ -5302,6 +5364,77 @@
         },
         {
           "tool": "hunter-nash",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "adsorption-isotherm",
+      "name": "Adsorption isotherm",
+      "terms": [
+        "adsorption isotherm",
+        "adsorption isotherms"
+      ],
+      "not": [],
+      "tool": "adsorption-operation",
+      "toolLabel": "Adsorption as an operation: a fluid, a solid and a capacity",
+      "key": "capacity-the-isotherm",
+      "title": "Capacity: the isotherm",
+      "linkedFrom": [
+        {
+          "tool": "open-molecular-tools",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "stoichiometric-time",
+      "name": "Stoichiometric time",
+      "terms": [
+        "stoichiometric time"
+      ],
+      "not": [],
+      "tool": "adsorption-operation",
+      "toolLabel": "Adsorption as an operation: a fluid, a solid and a capacity",
+      "key": "the-fixed-bed-the-front-and-the-stoichiometric-time",
+      "title": "The fixed bed: the front and the stoichiometric time",
+      "linkedFrom": [
+        {
+          "tool": "glass-adsorber",
+          "marks": 1
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "lub-scaleup",
+          "marks": 1
+        },
+        {
+          "tool": "chromatography",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "working-capacity",
+      "name": "Working capacity",
+      "terms": [
+        "working capacity"
+      ],
+      "not": [],
+      "tool": "adsorption-operation",
+      "toolLabel": "Adsorption as an operation: a fluid, a solid and a capacity",
+      "key": "regeneration-and-the-cycle",
+      "title": "Regeneration and the cycle",
+      "linkedFrom": [
+        {
+          "tool": "syngas",
+          "marks": 1
+        },
+        {
+          "tool": "adsorbent-selection",
           "marks": 1
         }
       ]
@@ -6421,6 +6554,37 @@
       "linkedFrom": []
     },
     {
+      "id": "plug-flow-reactor",
+      "name": "Plug-flow reactor",
+      "terms": [
+        "plug-flow reactor",
+        "plug flow reactor"
+      ],
+      "not": [],
+      "tool": "reactor-balances",
+      "toolLabel": "Mole and energy balances of a chemical reactor",
+      "key": "plug-flow-reactor",
+      "title": "Plug-flow reactor",
+      "linkedFrom": [
+        {
+          "tool": "levenspiel",
+          "marks": 1
+        },
+        {
+          "tool": "reactor-ladder",
+          "marks": 1
+        },
+        {
+          "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "fluidised-beds",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "kirchhoff-relation",
       "name": "Kirchhoff's relation",
       "terms": [
@@ -6629,6 +6793,84 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "stage-cut",
+      "name": "Stage cut",
+      "terms": [
+        "stage cut"
+      ],
+      "not": [],
+      "tool": "membrane-separation",
+      "toolLabel": "The membrane as a separator",
+      "key": "recovery-stage-cut-and-rejection",
+      "title": "Recovery, stage cut and rejection",
+      "linkedFrom": []
+    },
+    {
+      "id": "rejection",
+      "name": "Rejection",
+      "terms": [
+        "observed rejection",
+        "intrinsic rejection",
+        "salt rejection"
+      ],
+      "not": [],
+      "tool": "membrane-separation",
+      "toolLabel": "The membrane as a separator",
+      "key": "recovery-stage-cut-and-rejection",
+      "title": "Recovery, stage cut and rejection",
+      "linkedFrom": [
+        {
+          "tool": "uf-virtual-lab",
+          "marks": 1
+        },
+        {
+          "tool": "batch-membrane",
+          "marks": 1
+        },
+        {
+          "tool": "ip-strategy",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "permeance",
+      "name": "Permeance",
+      "terms": [
+        "permeance",
+        "permeances"
+      ],
+      "not": [],
+      "tool": "membrane-separation",
+      "toolLabel": "The membrane as a separator",
+      "key": "flux-permeance-and-driving-force",
+      "title": "Flux, permeance and driving force",
+      "linkedFrom": [
+        {
+          "tool": "uf-virtual-lab",
+          "marks": 1
+        },
+        {
+          "tool": "batch-membrane",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "concentration-polarisation",
+      "name": "Concentration polarisation",
+      "terms": [
+        "concentration polarisation",
+        "concentration polarization"
+      ],
+      "not": [],
+      "tool": "membrane-separation",
+      "toolLabel": "The membrane as a separator",
+      "key": "concentration-polarisation-the-wall-is-not-the-bulk",
+      "title": "Concentration polarisation: the wall is not the bulk",
+      "linkedFrom": []
     },
     {
       "id": "thiele-modulus",
@@ -6891,6 +7133,107 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "case-folder",
+      "name": "Case folder",
+      "terms": [
+        "case folder",
+        "case folders"
+      ],
+      "not": [],
+      "tool": "case-assembly",
+      "toolLabel": "Assembly of a case from its dictionaries",
+      "key": "layout-of-a-case",
+      "title": "Layout of a case",
+      "linkedFrom": [
+        {
+          "tool": "run-log",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "record-precedence",
+      "name": "Precedence of records",
+      "terms": [
+        "precedence of records",
+        "record precedence"
+      ],
+      "not": [],
+      "tool": "case-assembly",
+      "toolLabel": "Assembly of a case from its dictionaries",
+      "key": "precedence-of-records",
+      "title": "Precedence of records",
+      "linkedFrom": []
+    },
+    {
+      "id": "protective-layer",
+      "name": "Protective layer",
+      "terms": [
+        "protective layer",
+        "protective layers",
+        "layers of protection"
+      ],
+      "not": [],
+      "tool": "process-safety",
+      "toolLabel": "Process safety: inherent safety and layers of protection",
+      "key": "failure-of-protective-layers-gall-and-kletz",
+      "title": "Failure of protective layers: Gall and Kletz",
+      "linkedFrom": []
+    },
+    {
+      "id": "inherently-safer-design",
+      "name": "Inherently safer design",
+      "terms": [
+        "inherently safer design",
+        "inherently safer",
+        "inherent safety"
+      ],
+      "not": [],
+      "tool": "process-safety",
+      "toolLabel": "Process safety: inherent safety and layers of protection",
+      "key": "the-inherently-safer-principles",
+      "title": "The inherently safer principles",
+      "linkedFrom": [
+        {
+          "tool": "overpressure",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "mtsr",
+      "name": "MTSR",
+      "terms": [
+        "MTSR",
+        "maximum temperature of the synthesis reaction"
+      ],
+      "not": [],
+      "tool": "process-safety",
+      "toolLabel": "Process safety: inherent safety and layers of protection",
+      "key": "cooling-failure-accumulation-and-the-mtsr",
+      "title": "Cooling failure, accumulation and the MTSR",
+      "linkedFrom": [
+        {
+          "tool": "overpressure",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "criticality-class",
+      "name": "Criticality class",
+      "terms": [
+        "criticality class",
+        "criticality classes"
+      ],
+      "not": [],
+      "tool": "process-safety",
+      "toolLabel": "Process safety: inherent safety and layers of protection",
+      "key": "the-five-criticality-classes",
+      "title": "The five criticality classes",
+      "linkedFrom": []
     },
     {
       "id": "capital-cost",
@@ -7777,6 +8120,10 @@
         },
         {
           "concept": "vapour-pressure",
+          "in": "Coexistence and adsorption by molecular simulation"
+        },
+        {
+          "concept": "adsorption-isotherm",
           "in": "Coexistence and adsorption by molecular simulation"
         },
         {
@@ -9391,6 +9738,10 @@
         {
           "concept": "ergun-equation",
           "in": "The instruments and where each number comes from"
+        },
+        {
+          "concept": "stoichiometric-time",
+          "in": "The instruments and where each number comes from"
         }
       ]
     },
@@ -9984,8 +10335,8 @@
     },
     {
       "tool": "drying-balance",
-      "label": "drying-balance",
-      "homes": 0,
+      "label": "Moisture and heat balances of a dryer",
+      "homes": 2,
       "marks": [
         {
           "concept": "latent-heat",
@@ -10022,6 +10373,14 @@
       "label": "equilibrium-moisture",
       "homes": 0,
       "marks": [
+        {
+          "concept": "moisture-content",
+          "in": "Moisture content against time in two gas states"
+        },
+        {
+          "concept": "dry-basis",
+          "in": "Moisture content against time in two gas states"
+        },
         {
           "concept": "mass-transfer-coefficient",
           "in": "Moisture content against time in two gas states"
@@ -10148,8 +10507,8 @@
     },
     {
       "tool": "adsorption-operation",
-      "label": "adsorption-operation",
-      "homes": 0,
+      "label": "Adsorption as an operation: a fluid, a solid and a capacity",
+      "homes": 3,
       "marks": [
         {
           "concept": "partial-pressure",
@@ -10614,12 +10973,20 @@
           "in": "Balances along the dryer, as the engine solves them"
         },
         {
+          "concept": "dry-basis",
+          "in": "Balances along the dryer, as the engine solves them"
+        },
+        {
           "concept": "lewis-number",
           "in": "Balances along the dryer, as the engine solves them"
         },
         {
           "concept": "mass-transfer-coefficient",
           "in": "Balances along the dryer, as the engine solves them"
+        },
+        {
+          "concept": "moisture-content",
+          "in": "Engine models of the nine types"
         },
         {
           "concept": "latent-heat",
@@ -11361,7 +11728,7 @@
     {
       "tool": "reactor-balances",
       "label": "Mole and energy balances of a chemical reactor",
-      "homes": 6,
+      "homes": 7,
       "marks": [
         {
           "concept": "stoichiometric-coefficient",
@@ -11386,6 +11753,10 @@
       "label": "levenspiel",
       "homes": 0,
       "marks": [
+        {
+          "concept": "plug-flow-reactor",
+          "in": "Reactor volume as an area"
+        },
         {
           "concept": "limiting-reactant",
           "in": "Reactor volume as an area"
@@ -11442,6 +11813,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "plug-flow-reactor",
+          "in": "Five models of one reaction"
+        },
+        {
           "concept": "limiting-reactant",
           "in": "Conversion reactor"
         },
@@ -11487,11 +11862,11 @@
         },
         {
           "concept": "arrhenius-law",
-          "in": "Plug-flow reactor"
+          "in": "Plug-flow reactor with a reversible rate law"
         },
         {
           "concept": "equation-of-state",
-          "in": "Plug-flow reactor"
+          "in": "Plug-flow reactor with a reversible rate law"
         }
       ]
     },
@@ -11546,6 +11921,10 @@
         },
         {
           "concept": "exact-differential",
+          "in": "Gibbs beds in series"
+        },
+        {
+          "concept": "plug-flow-reactor",
           "in": "Gibbs beds in series"
         },
         {
@@ -11819,6 +12198,10 @@
           "in": "Module and the atoms of the feed"
         },
         {
+          "concept": "working-capacity",
+          "in": "Gas cleaning: sulfur, CO2 and the last impurities"
+        },
+        {
           "concept": "langmuir-isotherm",
           "in": "Gas cleaning: sulfur, CO2 and the last impurities"
         },
@@ -11893,6 +12276,10 @@
           "in": "Four dryers and their limits"
         },
         {
+          "concept": "dry-basis",
+          "in": "Four dryers and their limits"
+        },
+        {
           "concept": "wet-bulb-temperature",
           "in": "Four dryers and their limits"
         },
@@ -11907,6 +12294,14 @@
         {
           "concept": "saturation",
           "in": "Four dryers and their limits"
+        },
+        {
+          "concept": "moisture-content",
+          "in": "Moisture specifications and their basis"
+        },
+        {
+          "concept": "dry-basis",
+          "in": "Moisture specifications and their basis"
         },
         {
           "concept": "lewis-number",
@@ -11936,7 +12331,15 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "moisture-content",
+          "in": "The drying curve"
+        },
+        {
           "concept": "flux",
+          "in": "The drying curve"
+        },
+        {
+          "concept": "dry-basis",
           "in": "The drying curve"
         },
         {
@@ -12083,6 +12486,10 @@
         {
           "concept": "vant-hoff-equation",
           "in": "Adsorption equilibrium"
+        },
+        {
+          "concept": "working-capacity",
+          "in": "Working capacity and regeneration"
         }
       ]
     },
@@ -12120,6 +12527,10 @@
           "in": "Adsorption isotherm"
         },
         {
+          "concept": "stoichiometric-time",
+          "in": "Stoichiometric front"
+        },
+        {
           "concept": "element-balance",
           "in": "Constant-velocity closure"
         },
@@ -12151,6 +12562,10 @@
           "in": "Breakthrough curve and breakthrough time"
         },
         {
+          "concept": "stoichiometric-time",
+          "in": "Stoichiometric time"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Scale-up at constant superficial velocity"
         },
@@ -12180,6 +12595,10 @@
         {
           "concept": "flux",
           "in": "Elution column"
+        },
+        {
+          "concept": "stoichiometric-time",
+          "in": "Retention time and retention factor"
         },
         {
           "concept": "boundary-condition",
@@ -12217,6 +12636,10 @@
       "homes": 2,
       "marks": [
         {
+          "concept": "plug-flow-reactor",
+          "in": "Minimum fluidisation velocity"
+        },
+        {
           "concept": "reynolds-number",
           "in": "Minimum fluidisation velocity"
         },
@@ -12228,8 +12651,8 @@
     },
     {
       "tool": "membrane-separation",
-      "label": "membrane-separation",
-      "homes": 0,
+      "label": "The membrane as a separator",
+      "homes": 4,
       "marks": [
         {
           "concept": "steady-state",
@@ -12295,12 +12718,20 @@
           "in": "Flux, pressure and the plateau"
         },
         {
+          "concept": "permeance",
+          "in": "Flux, pressure and the plateau"
+        },
+        {
           "concept": "mass-transfer-coefficient",
           "in": "Flux, pressure and the plateau"
         },
         {
           "concept": "boundary-layer",
           "in": "Flux, pressure and the plateau"
+        },
+        {
+          "concept": "rejection",
+          "in": "Rejection of the salt"
         },
         {
           "concept": "steady-state",
@@ -12322,7 +12753,15 @@
           "in": "State variables of a batch membrane run"
         },
         {
+          "concept": "rejection",
+          "in": "State variables of a batch membrane run"
+        },
+        {
           "concept": "driving-force",
+          "in": "Fouling resistance and Hermia's blocking laws"
+        },
+        {
+          "concept": "permeance",
           "in": "Fouling resistance and Hermia's blocking laws"
         },
         {
@@ -12846,8 +13285,8 @@
     },
     {
       "tool": "case-assembly",
-      "label": "case-assembly",
-      "homes": 0,
+      "label": "Assembly of a case from its dictionaries",
+      "homes": 2,
       "marks": [
         {
           "concept": "tear-stream",
@@ -12868,6 +13307,10 @@
       "label": "run-log",
       "homes": 0,
       "marks": [
+        {
+          "concept": "case-folder",
+          "in": "Header and assembled property package"
+        },
         {
           "concept": "k-value",
           "in": "Newton trace of a unit"
@@ -12923,8 +13366,8 @@
     },
     {
       "tool": "process-safety",
-      "label": "process-safety",
-      "homes": 0,
+      "label": "Process safety: inherent safety and layers of protection",
+      "homes": 4,
       "marks": [
         {
           "concept": "limiting-reactant",
@@ -12972,6 +13415,14 @@
         {
           "concept": "vapour-pressure",
           "in": "Liquid valve"
+        },
+        {
+          "concept": "mtsr",
+          "in": "Accumulation, energy and the vent"
+        },
+        {
+          "concept": "inherently-safer-design",
+          "in": "Accumulation, energy and the vent"
         },
         {
           "concept": "limiting-reactant",
@@ -13122,6 +13573,10 @@
         {
           "concept": "purity",
           "in": "Insufficiency of disclosure: a process patent whose recipe fails"
+        },
+        {
+          "concept": "rejection",
+          "in": "Reverse osmosis, part 1: the first membrane and the composite"
         },
         {
           "concept": "flux",

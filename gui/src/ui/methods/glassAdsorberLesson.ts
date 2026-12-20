@@ -49,7 +49,7 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
       + "half a cell short of the inlet face, and the display says so.  The two pressure displays and the "
       + "analyser are the engine's pressures and outlet CO2 fraction at the instant shown.  The rotameter shows the "
       + "superficial velocity of the case; the height of its float is drawn for the eye.  The chart marks the "
-      + "times at which the outlet reaches 5, 50 and 95 % of the feed and the stoichiometric time, all read "
+      + "times at which the outlet reaches 5, 50 and 95 % of the feed and the {@stoichiometric-time|stoichiometric time}, all read "
       + "from the engine.  A gas bed does not bubble and 100 Pa does not move a dial, so none is drawn.",
   },
   {

@@ -745,7 +745,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "so that the two layers could be studied separately; microporous "
       + "supports of engineering plastics, polysulfone above all, followed "
       + "in 1966; and in 1970 the polyethylenimine-based NS-100, optimised "
-      + "to over 99 % salt rejection in seawater tests (Cadotte, 1985).  "
+      + "to over 99 % {@rejection|salt rejection} in seawater tests (Cadotte, 1985).  "
       + "Interfacial polyamides made on polysulfone in the late 1960s all "
       + "appeared highly defective and were abandoned as 'inherently "
       + "defective'; the support and the chemistry 'were available to us in "

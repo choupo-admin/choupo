@@ -714,7 +714,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
   {
     n: 14,
     title: "Accumulation, energy and the vent",
-    body: "The process-safety chapter computed the MTSR of a batch whose "
+    body: "The process-safety chapter computed the {@mtsr|MTSR} of a batch whose "
       + "cooling fails, and stopped at the boiling point: the engine's "
       + "batch reactor has no vapour phase, and in Stoessel's classes 3 and "
       + "4 the boiling can be the barrier, provided the condenser or vent "
@@ -733,7 +733,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "accumulation.  The integral below holds only if the main reaction "
       + "runs to completion and nothing else reacts (no secondary "
       + "decomposition, no further dosing).  Dosing the reactant so that "
-      + "little of it is ever there to run away -- the inherently safer "
+      + "little of it is ever there to run away -- the {@inherently-safer-design|inherently safer} "
       + "answer of that chapter -- still helps the vent: less energy may never "
       + "bring the mass to the relieving pressure at all, and with less "
       + "reactant present a reaction of positive order is slower at any "

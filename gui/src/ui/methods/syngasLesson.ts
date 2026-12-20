@@ -399,7 +399,7 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
       + "than nitrogen and is held more strongly.",
     formula: String.raw`\Delta q_i = \eta\,\bigl(q_i(P_\mathrm{high}) - q_i(P_\mathrm{low})\bigr), \qquad S_i = \min(\Delta q_i\, w\, F,\; z_i F)`,
     where: [
-      { sym: "\\Delta q_i", means: "the working capacity of the adsorbent for "
+      { sym: "\\Delta q_i", means: "the {@working-capacity|working capacity} of the adsorbent for "
         + "species i: what a bed holds at the high pressure and gives up at "
         + "the low", unit: "mol/kg" },
       { sym: "\\eta", means: "the utilisation of the equilibrium capacity (the "

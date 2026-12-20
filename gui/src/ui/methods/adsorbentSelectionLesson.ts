@@ -58,7 +58,7 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 export const ADS_SEL_OPENING: string =
   "An adsorbent is a porous solid that holds molecules on its inner surface. Its selection "
   + "for a separation rests on three things: the basis of the selectivity (equilibrium, rate "
-  + "of diffusion into the pores, or exclusion by the pore opening), the working capacity "
+  + "of diffusion into the pores, or exclusion by the pore opening), the {@working-capacity|working capacity} "
   + "(the loading it gives back between the adsorption and the regeneration condition), and "
   + "the regeneration itself, by raising the temperature (temperature swing adsorption, TSA) "
   + "or lowering the pressure (pressure swing adsorption, PSA). The chapter covers eight "
@@ -170,7 +170,7 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
     body: "Regeneration removes the adsorbate so that the bed can be used again. A temperature "
       + "swing heats the bed to a temperature at which the affinity is small; a pressure swing "
       + "lowers the partial pressure of the adsorbate. The "
-      + "working capacity is defined here as the difference between the equilibrium loadings "
+      + "{@working-capacity|working capacity} is defined here as the difference between the equilibrium loadings "
       + "at the two ends of the cycle. It is an upper bound: a real cycle stops short of "
       + "equilibrium at both ends, and a pressure swing is not isothermal. Multiplied by the "
       + "packed bulk density it is the amount cycled per volume of bed. A strongly held "

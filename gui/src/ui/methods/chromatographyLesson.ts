@@ -120,7 +120,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "locates the centre (the first moment) of the peak, not its maximum.  Before a run "
       + "the engine prints for each solute a retention factor on the bed-volume basis, "
       + "\\(R_f = \\varepsilon + \\rho_b\\,q^*(c_\\mathrm{in})/c_\\mathrm{in}\\), and the "
-      + "stoichiometric time \\(t_\\mathrm{st} = (L/u)\\,R_f\\), published as the KPI "
+      + "{@stoichiometric-time|stoichiometric time} \\(t_\\mathrm{st} = (L/u)\\,R_f\\), published as the KPI "
       + "`t_stoichiometric_<solute>`.  On a linear isotherm \\(R_f = \\varepsilon(1+k')\\) "
       + "and \\(t_\\mathrm{st} = t_R\\); on a curved isotherm \\(R_f\\) is evaluated on the "
       + "chord of the isotherm at the feed concentration, and \\(t_\\mathrm{st}\\) is the "

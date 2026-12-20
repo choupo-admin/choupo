@@ -85,7 +85,7 @@ export const OT_GROUPS: readonly OtGroupRow[] = [
   },
   {
     id: "simulation",
-    question: "Coexistence curve, Henry constant or adsorption isotherm from a force field",
+    question: "Coexistence curve, Henry constant or {@adsorption-isotherm|adsorption isotherm} from a force field",
     answer: "Monte Carlo with a force field, in the Gibbs ensemble or the grand-canonical one.",
   },
   {
@@ -657,7 +657,7 @@ export const OT_STEPS: readonly LessonStep[] = [
       + "and {@chemical-potential|chemical potentials} of the coexisting phases are equal; the densities of the two boxes are the "
       + "{@saturation|saturated liquid} and vapour densities, and the pressure is the {@vapour-pressure|vapour pressure} (Panagiotopoulos, "
       + "1987).  In the grand-canonical ensemble a single box exchanges molecules with a reservoir of fixed "
-      + "chemical potential; the mean number of molecules in a pore gives one point of an adsorption isotherm.  "
+      + "chemical potential; the mean number of molecules in a pore gives one point of an {@adsorption-isotherm|adsorption isotherm}.  "
       + "The acceptance rule of a molecule transfer in the Gibbs ensemble follows from the statistical weight "
       + "of a configuration.  Its prefactor, about the density of the box the molecule leaves over the density "
       + "of the box it enters, favours a move out of the denser box; the Boltzmann factor of the energy change "
