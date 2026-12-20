@@ -58,7 +58,7 @@ Counts: **A 8** (1 fixed here), **B 6**, **C 21** chapter groups, **D 3** (2 fix
 |---|---|---|---|---|---|
 | A1 | utilities-heat-quality, Example 3 | `UtilitiesHeatQualityTool.tsx:282` (was `tsatWater`) | boiling temperature of water at the pressure of the three steam records | `SteamTables.cpp:284-285`, diagnostic `Tsat_K` of an isobar | **FIXED**: three operations added to `steamLevels01_utility_ladder_supercritical`, rows read through `utilitiesHeatFacts.ts` |
 | A2 | utilities-heat-quality, Examples 4 and 9 | `utilitiesHeatMath.ts:152`; `UtilitiesHeatQualityTool.tsx:313`, `:559` | the same temperature at a pressure set by a control | the same diagnostic | open: needs a live `choupoProps` run per control, or a recorded `Tsat(P)` curve; marked `page` today; a test now holds the page's inversion within 0.02 K of the engine's three rows |
-| A3 | utilities-heat-quality, Example 5 | `utilitiesHeatMath.ts:187` (`lmtd`), `:200` (`exchanger`) | one counter-current exchanger: heat recovered, LMTD, area from Q = U A LMTD at constant heat-capacity flows | the `heatExchanger` unit (the witness `heatExchanger01_water_water` runs live in `EpsilonNtuTool.tsx`) | open: a live run of that witness with the controls as overrides; marked `page` |
+| A3 | utilities-heat-quality, the exchanger example | `utilitiesHeatMath.ts:187` (`lmtd`), `:199` (`exchanger`) | one counter-current exchanger: heat recovered, LMTD, area from Q = U A LMTD at constant heat-capacity flows | the `heatExchanger` unit (the witness `heatExchanger01_water_water` runs live in `EpsilonNtuTool.tsx`) | open: a live run of that witness with the controls as overrides; marked `page` |
 | A4 | fault-diagnosis, the opening story | `faultDiagnosisMath.ts:124` (`psatWater`), `:134` (`absoluteHumidity`); `FaultDiagnosisTool.tsx:116-118`; `FaultFigures.tsx:173-176`, `:502` | saturation pressure of water (Wagner form, coefficients of `water.dat`) and the vapour density at the story's fixed temperatures | `propertyPoint` prints `Psat`; `steamTables` prints psat | open: a small props case at the story's temperatures and a generated table; the page's origin is `page` and a test reads the record |
 | A5 | gas-line, flow-in-a-line | `gasLine.ts:85` (`churchill`), `:110` (`gasState`), `:127` (`pExact`), `:139`, `:182` | friction factor, pressure profile, choking pressure and longest line of an isothermal gas line as the flow and length controls move | `Pipe.cpp:217` (`solveGasLine`), `FrictionFactorCorrelation.cpp:286` | open: held to the golden of `pipe09_isothermal_gas_line` at the defaults only; off the defaults the number is the page's.  The friction factor against Reynolds of this very case is already recorded (`gui/src/case/ordersOfMagnitudeCurves.json`, C665): the chart of f can read it; P(x) needs a live run with two overrides |
 | A6 | overpressure | `overpressure.ts:278-368` (`criticalCoefficient`, `gasArea`, `liquidArea`, `fireHeatInput`) | relief areas for gas, liquid and fire | `ReliefArithmetic.H:124-155`, the `reliefValve` sizer | open: the two homes are held equal by `bin/curate/check_relief_valve.py`; the sizer runs in one shipped case (`plant/ammoniaPEQ03_basicDesign`), none of the chapter's two witnesses is a flowsheet (request R4) |
@@ -74,7 +74,7 @@ Counts: **A 8** (1 fixed here), **B 6**, **C 21** chapter groups, **D 3** (2 fix
 | B3 | letdown, control-valve | `letdown.ts:223`, `:234`, `:256`, `:306`; `controlValveMath.ts` | valve flow fraction, liquid critical-ratio factor, staged drop, authority, installed characteristic | R3 |
 | B4 | fluidised-beds | `gui/src/case/fluidisedBeds.ts` (19 functions: `:185` minimum fluidisation, `:288` minimum bubbling, `:457` interchange) | all of the chapter; registry origins `page, assumption` | R5 (the proposal exists: `docs/design/fluidised-bed-hydrodynamics.md`) |
 | B5 | laval-nozzle, cold-from-heat | `lavalNozzle.ts:138-403` (16 functions) | isentropic nozzle, normal shock, one-dimensional ejector on a perfect gas | R6 (the ejector unit is already asked: C776 M5) |
-| B6 | mixture-equilibrium, problem 3; several | `mixtureEquilibriumFacts.ts:229` and 46 typed homes of R | the gas constant, typed once per module with one value | R7 |
+| B6 | mixture-equilibrium, problem 3; several | `mixtureEquilibriumFacts.ts:229` and the typed homes of R (the literal 8.314462618 stands in 53 files of the two directories) | the gas constant, typed once per module with one value | R7 |
 
 ### C: declared teaching arithmetic
 
@@ -103,7 +103,7 @@ UF plant models of the virtual laboratory) are C-method by construction.
 
 | # | site | defect | state |
 |---|---|---|---|
-| D1 | `faultDiagnosisMath.ts:120` | water's molar mass typed as 0.01801528 kg/mol while the record the same file says it follows carries `MW 18.015` (`data/standards/components/water.dat:68`) and five other pages use 18.015: one quantity, two values (1.6e-5 relative; the old test allowed 0.002 g/mol) | **FIXED**: 0.018015, test holds it equal to the record |
+| D1 | `faultDiagnosisMath.ts:120` | water's molar mass typed as 0.01801528 kg/mol while the record the same file says it follows carries `MW 18.015` (`data/standards/components/water.dat:68`) and six other modules use 18.015: one quantity, two values (1.6e-5 relative; the old test allowed 0.002 g/mol) | **FIXED**: 0.018015, test holds it equal to the record |
 | D2 | `KnowKTool.tsx:576` | the row "k of the engine's law at T (Reaction.cpp, modifiedArrheniusRate)" reads as an engine number; the page evaluates it | **LABELLED**: the row says it is evaluated on the page from the announced A, Ea and the record's b.  Lines `:196` and `:612` print the same number under the Example's `page` mark (not relabelled) |
 | D3 | `bjerrumBench.ts:199` | Davies' A typed as 0.51 with the engine function named beside it; the engine's `daviesA(T)` is a function of temperature, the page's a constant at 298.15 K | open: said in the mark ("A = 0.51 at 298.15 K"); goes with A7 |
 
@@ -149,7 +149,7 @@ builders).  5 are numeric or signal generators (`faultSignals.ts:58`, `:86`; `te
   proposal is `docs/design/fluidised-bed-hydrodynamics.md` (B4).
 * **R6** the nozzle and ejector unit already asked under C776 (M5); the Laval chapter would read the same unit (B5).
 * **R7** the physical constants the engine uses (R, g, the standard atmosphere, Faraday) published once in the
-  result JSON or in a generated TypeScript module written from `src/core`, so the 46 typed homes of R in the pages
+  result JSON or in a generated TypeScript module written from `src/core`, so the typed homes of R in the pages (53 files)
   read one (B6).  A ratchet on typed constants can follow; the script's K column is its measurement.
 * **R8** `steamTables`: a `saturation { P ...; }` point (the boiling temperature at a pressure without an isobar's
   scan), for A2 as a live run.
