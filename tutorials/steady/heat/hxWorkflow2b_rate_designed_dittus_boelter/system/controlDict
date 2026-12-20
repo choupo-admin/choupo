@@ -1,0 +1,11 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoSolve;
+description   "The exchanger of hxWorkflow2_rate_designed rated again with the tube-side film on Dittus-Boelter instead of Gnielinski: same geometry, same streams, same shell law (Kern); only the tube-side Nusselt law changes.  Sibling for the comparison of the two laws on one fixed bundle. See README.";
+verbosity     3;

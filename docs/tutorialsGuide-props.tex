@@ -504,6 +504,96 @@ Piece 2 -- the `experimental \{\}` overlay: lists the two ops as `models`, and p
 \end{tutgolden}
 
 \clearpage
+\tutentry{eosLadder01\_water\_methane\_against\_reference}{tutorials/props/compare/eosLadder01\_water\_methane\_against\_reference}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{ch4\_300K\_10bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{ch4\_300K\_10bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{ch4\_300K\_10bar\_pcsaft}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{ch4\_300K\_10bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{ch4\_195K\_50bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{ch4\_195K\_50bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{ch4\_195K\_50bar\_pcsaft}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{ch4\_195K\_50bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{ch4\_120K\_10bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{ch4\_120K\_10bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{ch4\_120K\_10bar\_pcsaft}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{ch4\_120K\_10bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Seven states of methane and water: the molar volume of SRK, Peng-Robinson and PC-SAFT against the reference equations of state (Setzmann-Wagner 1991 for methane, IAPWS-95 for water), each read from the root the state asks for.}
+\begin{tutnarrative}
+eosLadder01 --- one state, four equations: SRK, Peng-Robinson, PC-SAFT and the reference equation of the substance, at seven states of methane and water. Each state is three propertyPoint operations (one per cubic or PC-SAFT, the equation chosen by a per-operation `thermo \{\}` block) and one referenceEoS operation at the same T and p. `v\_molar` is the vapour (or single) root, `v\_molar\_liq` the liquid root; the reference prints its own density in kg/m3.
+
+\end{tutnarrative}
+\tutreadme{Seven states of methane and water. For each state: the molar volume from SRK, Peng-Robinson and PC-SAFT, and the density from the reference equation of the substance (Setzmann-Wagner 1991 for methane, IAPWS-95 for water) at the same temperature and pressure.}
+\tutreadme{Every number below is a golden row of this case, as the engine prints it, on the basis it prints it. v\_molar is the vapour (or single) root of the equation of state, in m3/mol; v\_molar\_liq is the liquid root, in m3/mol; the reference equation prints its own density rho in kg/m3. The two bases are not mixed on this page: no density percentage is quoted here, because converting a molar volume to a density needs the molar mass, and a golden row holds what the engine prints.}
+\tutreadme{$\ast$ Liquid states are read from v\_molar\_liq. At methane 120 K / 10 bar the vapour root v\_molar of each cubic is also published (about 5.9e-4 m3/mol) and is NOT the liquid: the liquid rows are the v\_molar\_liq rows above. Quoting v\_molar for a liquid state would compare a vapour root with a liquid reference. $\ast$ The reference is a density. The reference rows are rho in kg/m3; a molar volume of the same state is M / rho, with the molar mass of the substance. This page does not form that quotient. $\ast$ Ratios between equations of state need no molar mass. At the liquid states the three equations differ among themselves through v\_molar\_liq alone; the spread between the cubics and PC-SAFT is read directly from the rows (water, 600 K, 150 bar: the liquid root of PC-SAFT is the smallest of the three). $\ast$ Roots. At water, 650 K, 230 bar PC-SAFT publishes TWO roots (v\_molar and v\_molar\_liq) where SRK and Peng-Robinson publish one: the cubics return one root there, PC-SAFT returns two (the second is the v\_molar\_liq row).}
+\tutreadme{It puts four ways of pricing the same fluid state on one page: two cubics, PC-SAFT with the catalogue's parameters, and the reference equation of the substance. It is the case of the chapter that weighs which model is worth its cost; it carries no verdict. A comparison is only as good as its states: seven are chosen here, none a fit.}
+\tutreadme{$\ast$ The package is ideal; every operation overrides it with thermo \{ equilibrium \{ formulation phiPhi; equationOfState \{ model <SRKPCSAFT>; \} \} \}. $\ast$ Methane below 250 K is outside the declared Trange of its ideal-gas heat capacity (the run announces it); the molar volumes do not depend on that law. $\ast$ PC-SAFT parameters are the catalogue's (methane and water carry a pcsaft block; water as the 2B associating set). $\ast$ No binary interaction is declared: every pair runs k\_ij = 0 (announced); the states are pure.}
+\tutreadme{runCase tutorials/props/compare/eosLadder01\_water\_methane\_against\_reference; light (a few seconds).}
+\begin{tutgolden}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{Cp\_ig}{35.66066}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{H\_R}{-164.567817182}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{H\_ig}{-74454.1240426}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{H\_real}{-74618.6918598}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{P}{1000000}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{S\_R}{-0.411810504152}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{S\_ig}{167.345508367}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{S\_real}{166.933697863}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{T}{300}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{Z}{0.98366679678}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{gamma}{1.30404456246}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{v\_molar}{0.00245359824312}
+\goldrow{diag}{ch4\_300K\_10bar\_pr}{Cp\_ig}{35.66066}
+\goldrow{diag}{ch4\_300K\_10bar\_pr}{H\_R}{-180.117900968}
+\goldmore{369}
+\end{tutgolden}
+
+\clearpage
+\tutentry{eosLadder02\_co2\_cubics\_against\_reference}{tutorials/props/compare/eosLadder02\_co2\_cubics\_against\_reference}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{co2\_310K\_10bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{co2\_310K\_10bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{co2\_310K\_10bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{co2\_310K\_80bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{co2\_310K\_80bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{co2\_310K\_80bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{co2\_280K\_60bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{co2\_280K\_60bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{co2\_280K\_60bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Three states of carbon dioxide: the molar volume of SRK and Peng-Robinson against the Span-Wagner reference equation; PC-SAFT is not run (the catalogue carries no PC-SAFT block for CO2).}
+\begin{tutnarrative}
+eosLadder02 --- SRK and Peng-Robinson against the Span-Wagner reference equation of CO2 at three states: a dilute gas, a dense gas near the critical region, and a compressed liquid. `v\_molar` is the vapour (or single) root, `v\_molar\_liq` the liquid root.
+
+\end{tutnarrative}
+\tutreadme{Three states of carbon dioxide: the molar volume from SRK and Peng-Robinson, and the density from the reference equation of Span and Wagner (1996) at the same temperature and pressure.}
+\tutreadme{Every number below is a golden row of this case, as the engine prints it, on the basis it prints it. v\_molar is the vapour (or single) root of the equation of state, in m3/mol; v\_molar\_liq is the liquid root, in m3/mol; the reference equation prints its own density rho in kg/m3. The two bases are not mixed on this page: no density percentage is quoted here, because converting a molar volume to a density needs the molar mass, and a golden row holds what the engine prints.}
+\tutreadme{$\ast$ The liquid state is read from v\_molar\_liq. At 280 K / 60 bar the cubics also publish a vapour root v\_molar (not a liquid; not quoted). $\ast$ The reference is a density (rho, kg/m3); no density percentage is formed on this page (it needs the molar mass, which a golden row does not hold). $\ast$ PC-SAFT is not run. The catalogue carries no PC-SAFT block for carbon dioxide; asking for it is a refusal, so this case holds the two cubics only. The refusal is the engine's own and is shown in the chapter, not recorded here. $\ast$ The Peng-Robinson molar volume is the smaller of the two cubics in all three rows; the gap is widest in the dense and the liquid state (read it from the rows).}
+\tutreadme{$\ast$ Ideal base package; each operation overrides it by thermo \{ equilibrium \{ formulation phiPhi; equationOfState \{ model SRK | PengRobinson; \} \} \}. $\ast$ Pure fluid: no binary interaction enters.}
+\tutreadme{runCase tutorials/props/compare/eosLadder02\_co2\_cubics\_against\_reference; light (a few seconds).}
+\begin{tutgolden}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{Cp\_ig}{37.69379365}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{H\_R}{-385.496339768}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{H\_ig}{-393076.415713}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{H\_real}{-393461.912053}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{P}{1000000}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{S\_R}{-0.878408538767}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{S\_ig}{196.104159725}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{S\_real}{195.225751186}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{T}{310}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{Z}{0.955477760157}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{gamma}{1.28300381002}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{v\_molar}{0.00246272807694}
+\goldrow{diag}{co2\_310K\_10bar\_pr}{Cp\_ig}{37.69379365}
+\goldrow{diag}{co2\_310K\_10bar\_pr}{H\_R}{-399.027981019}
+\goldmore{107}
+\end{tutgolden}
+
+\clearpage
 \tutentry{evidence01\_methanol\_water\_points}{tutorials/props/compare/evidence01\_methanol\_water\_points}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -1003,6 +1093,46 @@ Two fitParameters operations, identical but for the equation of state: the SRK o
 \goldrow{diag}{kij\_srk}{dof}{35}
 \goldrow{diag}{kij\_srk}{identifiable}{1}
 \goldmore{193}
+\end{tutgolden}
+
+\clearpage
+\tutentry{olefins04\_propane\_propene\_kij\_zero\_heldout\_laurance1972}{tutorials/props/compare/olefins04\_propane\_propene\_kij\_zero\_heldout\_laurance1972}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{base\_srk\_P}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{base\_srk\_alpha}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{base\_pr\_P}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{base\_pr\_alpha}\\[-1pt]{\tiny fitParameters}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The kij = 0 baseline of olefins03: SRK and Peng-Robinson scored on the same 27 held-out points of Laurance and Swift, in bubble pressure and in relative volatility, with the parameter held at zero (no iteration, no record proposed).}
+\begin{tutnarrative}
+the BASELINE of olefins03: the same split of the same 63 rows, scored with kij = 0.
+
+olefins03 regresses one kij per cubic and scores it on the 27 held-out points (110, 130, 150 degF). A fitted number is only worth what it adds to the number that needs no fit; this case scores kij = 0 on those same 27 points, in the bubble pressure and in the relative volatility, for SRK and Peng-Robinson. Each operation is a fitParameters whose parameter is bounded at [0, 0]: the parameter stays at 0 and the residual is evaluated, on the fit rows and on the held-out rows, exactly as in olefins03. Nothing is regressed and no record is proposed.
+
+\end{tutnarrative}
+\tutreadme{olefins03\_propane\_propene\_kij\_fit\_laurance1972 regresses one binary interaction parameter per cubic and scores it on 27 held-out points (110, 130 and 150 degF) of Laurance and Swift (1972), Table IV. A fitted number is worth what it adds to the number that needs no fit. This case scores k\_ij = 0 on the SAME 27 points, in the bubble pressure and in the relative volatility alpha = (y1/x1)/(y2/x2), for SRK and Peng-Robinson. It uses the same data file, the same split and the same residual as olefins03; the only difference is that the parameter cannot move (min 0; max 0;), so nothing is regressed and no record is proposed.}
+\tutreadme{runCase tutorials/props/compare/olefins04\_propane\_propene\_kij\_zero\_heldout\_laurance1972; fast.}
+\tutreadme{Reading it: with k\_ij = 0 both cubics reproduce the bubble pressure within 1 \% and miss the relative volatility by about 1.8 \%. A splitter's tray count goes as 1/ln(alpha), and alpha - 1 is small for propene/propane, so a 1.8 \% miss in alpha is a large miss in the tower. A k\_ij regressed on the bubble pressure leaves the SRK pressure score where it was (the regression returns k\_ij = 0 within its uncertainty) and does not touch alpha; a k\_ij regressed on alpha lowers the SRK alpha deviation to the fitted column above. The two columns are the worth of fitting to alpha.}
+\tutreadme{The pressure rows are the golden rows aad\_heldout\_pct of the pressure-weighted operations; the alpha rows are the same key of the alpha-weighted operations (weights \{ P 0; alpha 1; \}), equal to aad\_heldout\_alpha\_rel times 100. The largest held-out deviations are golden rows too (bubble\_max\_heldout, as fractions): SRK pressure 0.0100, SRK alpha 0.0423.}
+\tutreadme{$\ast$ Same 63 rows of the paper (each file with a T column), same split (fit 100, 120, 140, 160 degF; held out 110, 130, 150 degF) as olefins03; the held-out rows are the 27 never fitted. $\ast$ The residual of the alpha-weighted operations is relative, on alpha recomputed from the engine's y and the printed x. $\ast$ The parameter is bounded at [0, 0]; a fit that converges at once is the evaluation. The k\_ij is an inline pair announced as "varied by fitParameters" in every run. $\ast$ curation/propylene.dossier is an evidence record written by the run, as in olefins03; nothing is promoted from it.}
+\begin{tutgolden}
+\goldrow{diag}{base\_srk\_P}{aad\_heldout\_pct}{0.37205089886}
+\goldrow{diag}{base\_srk\_P}{aad\_heldout\_rel}{0.0037205089886}
+\goldrow{diag}{base\_srk\_P}{bubble\_aad\_fit}{0.00427486651743}
+\goldrow{diag}{base\_srk\_P}{bubble\_aad\_heldout}{0.0037205089886}
+\goldrow{diag}{base\_srk\_P}{bubble\_max\_fit}{0.0106490820713}
+\goldrow{diag}{base\_srk\_P}{bubble\_max\_heldout}{0.0100441300853}
+\goldrow{diag}{base\_srk\_P}{chi2}{0.000934736837039}
+\goldrow{diag}{base\_srk\_P}{chi2\_in\_sample}{0.000934736837039}
+\goldrow{diag}{base\_srk\_P}{chi2\_reduced}{2.67067667725e-05}
+\goldrow{diag}{base\_srk\_P}{cond\_JtJ}{1}
+\goldrow{diag}{base\_srk\_P}{converged}{1}
+\goldrow{diag}{base\_srk\_P}{corr\_computed}{1}
+\goldrow{diag}{base\_srk\_P}{dof}{35}
+\goldrow{diag}{base\_srk\_P}{identifiable}{1}
+\goldmore{108}
 \end{tutgolden}
 
 \clearpage

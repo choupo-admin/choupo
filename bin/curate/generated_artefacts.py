@@ -139,6 +139,16 @@ ENTRIES = [
        [PY, "bin/curate/c588_reboiler_runs.py", "--check"], "build",
        note="C588: recorded native runs of column32 and column32b with one key changed, and the "
             "pressure scan behind the knob's domain; needs the built engine (CHOUPO_SOLVE in a worktree)"),
+    _e("modelAppetite", ["gui/src/ui/methods/modelAppetite.json"],
+       [PY, "bin/curate/model_appetite.py"],
+       [PY, "bin/curate/model_appetite.py", "--check"], "pre",
+       note="C666: what each model family asks of the data and what the catalogue holds, "
+            "counted from data/standards/ (pair counts equal releaseInventory.json)"),
+    _e("modelCost", ["gui/src/ui/methods/modelCost.json"],
+       [PY, "bin/curate/c666_model_cost.py"],
+       [PY, "bin/curate/c666_model_cost.py", "--check"], "build",
+       note="C666: instruction counts per evaluation of each model, as ratios to NRTL, "
+            "from native runs under callgrind (never wall time); needs the built engine"),
     _e("columnCaseStudyTable", ["gui/src/ui/methods/columnCaseStudyTable.json"],
        [PY, "bin/curate/c754_case_study_table.py"],
        [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",

@@ -50,6 +50,8 @@ path = [
   "gui/src/ui/methods/vanHeerdenRecorded.json",
   "gui/src/ui/methods/columnCaseStudyProfile.json",
   "gui/src/ui/methods/columnCaseStudyTable.json",
+  "gui/src/ui/methods/modelAppetite.json",
+  "gui/src/ui/methods/modelCost.json",
   "gui/src/ui/methods/notVillainTable.json",
   "gui/src/ui/methods/utilitiesHeatTable.json",
   "gui/src/ui/methods/packingCorrelationsTable.json",
