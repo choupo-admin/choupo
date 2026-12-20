@@ -116,8 +116,8 @@ export const WAGNER = {
   coefficients: [-7.85951783, 1.84408259, -11.7866497, 22.6807411, -15.9618719, 1.80122502],
 } as const;
 
-/** Molar mass of water, kg/mol, and the gas constant, J/(mol K). */
-export const M_WATER = 0.01801528;
+/** Molar mass of water, kg/mol (the `MW 18.015` of data/standards/components/water.dat, held by the test), and the gas constant, J/(mol K). */
+export const M_WATER = 0.018015;
 export const R_GAS = 8.314462618;
 
 /** Saturation pressure of water, Pa, at T in degrees C. */
