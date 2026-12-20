@@ -1,0 +1,143 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  machineStagesChapterFacts -- what the chapter "Turbine and compressor, stage
+  by stage" (tool id `machine-stages`; BACKLOG C1004, slice S2a) selects from
+  the recorded table read by machineStagesFacts.ts.  NO PHYSICS.
+
+  SELECTION.  `selectedRun` returns ONE recorded run for the knobs (machine,
+  stage count, stage efficiency, intercooling).  The efficiency sweep exists at
+  four stages without intercooling only; at any other position the base
+  efficiency is the run.
+  PAGE ARITHMETIC (marked `page`, one function each):
+    workShares        stage W_shaft_kW over the chain total (the sum of the rows);
+    coolingSaving     1 - W_intercooled / W_plain, two rows of the same count;
+    geometricMeanBar  sqrt(P_in P_out), the pressure the optimum is read against.
+  The hs line and the stations are rows of the table read as they are.
+\*---------------------------------------------------------------------------*/
+
+import {
+  CONSTANTS, STAGE_COUNTS, chainWorkKW, etaSweepRun, intercoolingMinimum, recordedRun, type MachineKey, type RunRow, type Station,
+} from "./machineStagesFacts.js";
+
+export type Machine = "compressor" | "turbine";
+export const MACHINES: readonly Machine[] = ["compressor", "turbine"];
+export const COUNTS: readonly number[] = STAGE_COUNTS;
+export const ETA_SWEEP: readonly number[] = CONSTANTS.eta_sweep;
+export const BASE_ETA = CONSTANTS.eta_stage;
+export const OVERALL_RATIO = CONSTANTS.overall_ratio;
+export const SWEEP_COUNT = 4;
+
+/** True where the efficiency sweep is recorded: four stages, no intercooling. */
+export function etaIsFree(n: number, intercooled: boolean): boolean {
+  return n === SWEEP_COUNT && !intercooled;
+}
+
+/** The recorded run for the knobs; null when no such run was recorded. */
+export function selectedRun(machine: Machine, n: number, eta: number, intercooled: boolean): RunRow | null {
+  const cooled = machine === "compressor" && intercooled;
+  if (!cooled && etaIsFree(n, false) && Math.abs(eta - BASE_ETA) > 1e-9) return etaSweepRun(machine, eta);
+  const key: MachineKey = machine === "turbine" ? "turbine" : cooled ? "compressorIntercooled" : "compressor";
+  return recordedRun(key, n);
+}
+
+/** The case the run came from (for the origin mark). */
+export function caseOf(machine: Machine, intercooled: boolean): string {
+  return machine === "turbine" ? "stages03_air_turbine_chain"
+    : intercooled ? "stages02_air_compressor_intercooled" : "stages01_air_compressor_chain";
+}
+
+/** `page`: the share of each stage in the chain total, W_k / sum of the stage rows. */
+export function workShares(run: RunRow): number[] {
+  const total = chainWorkKW(run.stages);
+  return run.stages.map((s) => s.W_shaft_kW / total);
+}
+
+/** `page`: the fraction of the plain chain's work that intercooling removes, at the same count. */
+export function coolingSaving(n: number): number | null {
+  const a = recordedRun("compressor", n), b = recordedRun("compressorIntercooled", n);
+  if (!a || !b) return null;
+  return 1 - b.chain.W_shaft_kW / a.chain.W_shaft_kW;
+}
+
+/** `page`: the geometric mean of the end pressures, in bar: sqrt(P_in P_out). */
+export function geometricMeanBar(): number {
+  return Math.sqrt(CONSTANTS.P_small_Pa * CONSTANTS.P_big_Pa) / 1e5;
+}
+
+/** The interstage pressure of least work of the recorded sweep, in bar (an engine reading). */
+export function sweepOptimumBar(): number {
+  return intercoolingMinimum().interstage_bar;
+}
+
+/** The stations of a run as they are: feed, between-stage points, discharge. */
+export function stationsOf(run: RunRow): readonly Station[] {
+  return run.stations;
+}
+
+/** Overall efficiency of the machine (null on an intercooled chain: it rejects heat the adiabatic reference does not). */
+export function overallEta(run: RunRow): number | null {
+  return run.overall ? run.overall.eta : null;
+}
+/** The sum of the stage isentropic works over the whole machine's own (the table's `overall.factor`). */
+export function isentropicSumRatio(run: RunRow): number | null {
+  return run.overall ? run.overall.factor : null;
+}
+/** The chain's isentropic total at an arbitrary run: the sum of the stage isentropic rows (kW). */
+export function stageWorkRows(run: RunRow): { stage: number; W_shaft_kW: number; W_isen_kW: number; P_in: number; P_out: number }[] {
+  return run.stages.map((s) => ({ stage: s.stage, W_shaft_kW: s.W_shaft_kW, W_isen_kW: s.W_isen_kW, P_in: s.P_in, P_out: s.P_out }));
+}
+
+/** `page`: Pa to bar, a unit conversion. */
+export const barOf = (pa: number): number => pa / 1e5;
+
+/** `page`: the work of the last stage over the work of the first, W_N / W_1 (both rows of one run). */
+export function lastOverFirst(run: RunRow): number {
+  return run.stages[run.stages.length - 1]!.W_shaft_kW / run.stages[0]!.W_shaft_kW;
+}
+
+/** Which statement of experiment 1 the rows support: 0 compressor lower and turbine higher than the stage,
+ *  1 the opposite, 2 both lower, 3 both higher, 4 equal.  An ordering of two quotients of the table. */
+export function stageVersusMachine(): number {
+  const c = overallEta(recordedRun("compressor", SWEEP_COUNT)!)!, t = overallEta(recordedRun("turbine", SWEEP_COUNT)!)!;
+  const lo = (x: number): boolean => x < BASE_ETA - 1e-9, hi = (x: number): boolean => x > BASE_ETA + 1e-9;
+  if (lo(c) && hi(t)) return 0;
+  if (hi(c) && lo(t)) return 1;
+  if (lo(c) && lo(t)) return 2;
+  if (hi(c) && hi(t)) return 3;
+  return 4;
+}
+
+/** Experiment 2: 0 the compressor's overall efficiency falls with the count, 1 it rises, 2 it does not move
+ *  (first against last recorded count). */
+export function countTrend(): number {
+  const first = overallEta(recordedRun("compressor", COUNTS[0]!)!)!, last = overallEta(recordedRun("compressor", COUNTS[COUNTS.length - 1]!)!)!;
+  return last < first - 1e-9 ? 0 : last > first + 1e-9 ? 1 : 2;
+}
+
+/** Experiment 3: the last stage of the plain compressor chain against the first: 0 more work, 1 the same, 2 less. */
+export function plainLastStage(): number {
+  const q = lastOverFirst(recordedRun("compressor", SWEEP_COUNT)!);
+  return q > 1 + 1e-6 ? 0 : q < 1 - 1e-6 ? 2 : 1;
+}
+
+/** Experiment 4: where the sweep's least work lies: 0 the low end, 1 the geometric mean (the grid point nearest to it),
+ *  2 the high end. */
+export function optimumPosition(): number {
+  const rows = intercoolingMinimum(), g = geometricMeanBar();
+  const opt = rows.interstage_bar;
+  if (Math.abs(opt - g) < 1e-9) return 1;
+  return opt < g ? 0 : 2;
+}

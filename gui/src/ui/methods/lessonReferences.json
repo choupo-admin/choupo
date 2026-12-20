@@ -6606,6 +6606,19 @@
           }
         }
       ]
+    },
+    "machine-stages": {
+      "references": [
+        {
+          "text": "Brown, R. N. (2005). Compressors: Selection and Sizing, 3rd ed. Gulf Professional Publishing (Elsevier). ISBN 0-7506-7545-4.",
+          "note": "Compressor stages and intercooling as machine practice, the context of the chapter's compressor chain; the chapter's numbers are engine runs, none taken from the book (this page's use: C1004 S2a, text not re-read for this page).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/brown-compressors-selection-sizing-3ed.pdf: authors, title, edition, publisher, copyright 2005 and ISBN 0-7506-7545-4 read in the text layer; PDF pp. 57-61, 85-86 and 217-221 read in the text layer (printed page = PDF page - 21) (compression, C442)",
+            "date": "2026-11-19"
+          }
+        }
+      ]
     }
   }
 }

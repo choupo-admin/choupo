@@ -1,0 +1,396 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  MachineStagesTool -- the chapter "Turbine and compressor, stage by stage"
+  (tool id `machine-stages`; BACKLOG C1004, slice S2a: no 3D scene, status
+  planned), in the handbook form (lessonDocument.tsx).
+
+  THE TASK, in one sentence: split a compressor and a turbine into stages of
+  equal ratio and read what the stages do to the efficiency of the whole, to
+  the work of each stage and, with cooling between stages, to the work of the
+  compressor.
+
+  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  Every number is a row of the
+  recorded table (machineStagesTable.json, written by
+  bin/curate/c1004_stage_runs.py from native runs of the three cases
+  stages01-03); a sum or a quotient is marked `page` and made by a named
+  function of machineStagesChapterFacts.ts.  The strip draws stations and
+  stages: the blades are not drawn.  Stage count and efficiency are RECORDED
+  runs, not live.
+\*---------------------------------------------------------------------------*/
+
+import { useState } from "react";
+import { Box, SegmentedControl, Switch, Table, Text, Title, Group, Stack } from "@mantine/core";
+
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import type { Prediction } from "./lessonPredict.js";
+import { OriginMark } from "./origin.js";
+import type { EngineRun } from "./originKinds.js";
+import { MACHINE_LIMITS, MACHINE_OPENING, MACHINE_STEPS } from "./machineStagesLesson.js";
+import { CONSTANTS, chainWorkKW, intercoolingRows, recordedRun } from "./machineStagesFacts.js";
+import {
+  BASE_ETA, COUNTS, ETA_SWEEP, MACHINES, SWEEP_COUNT, barOf, caseOf, coolingSaving, countTrend, etaIsFree, geometricMeanBar,
+  isentropicSumRatio, lastOverFirst, optimumPosition, overallEta, plainLastStage, selectedRun, stageVersusMachine, stationsOf,
+  sweepOptimumBar, workShares, type Machine,
+} from "./machineStagesChapterFacts.js";
+import type { RunRow } from "./machineStagesFacts.js";
+
+const sig = (n: number) => (v: number | null | undefined): string =>
+  typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
+const g3 = sig(3), g4 = sig(4);
+const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
+const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
+const INK = "currentColor";
+
+const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "recorded table" });
+const engineMark = (c: string, note: string): JSX.Element => <OriginMark of="engine" run={recorded(c)} note={note} />;
+const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note="the page's arithmetic on rows of the table" />;
+
+export interface Knobs { machine: Machine; n: number; eta: number; intercooled: boolean }
+export const DEFAULT_KNOBS: Knobs = { machine: "compressor", n: SWEEP_COUNT, eta: BASE_ETA, intercooled: false };
+
+/** The run the knobs select; an efficiency off the base value counts only where the sweep was recorded. */
+function runOf(k: Knobs): RunRow | null {
+  const cooled = k.machine === "compressor" && k.intercooled;
+  return selectedRun(k.machine, k.n, etaIsFree(k.n, cooled) ? k.eta : BASE_ETA, cooled);
+}
+
+// ---- the knobs --------------------------------------------------------------------------------
+
+function KnobBar({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element {
+  const cooled = k.machine === "compressor" && k.intercooled;
+  const free = etaIsFree(k.n, cooled);
+  return (
+    <Stack gap={6} data-knobs="">
+      <Group gap="md" wrap="wrap" align="flex-end">
+        <Box>
+          <Text size="xs" c="dimmed">machine</Text>
+          <SegmentedControl size="xs" value={k.machine} data={MACHINES.map((m) => ({ value: m, label: m }))}
+            onChange={(v) => set({ ...k, machine: v as Machine, intercooled: v === "turbine" ? false : k.intercooled })} />
+        </Box>
+        <Box>
+          <Text size="xs" c="dimmed">number of stages (recorded runs)</Text>
+          <SegmentedControl size="xs" value={String(k.n)} data={COUNTS.map((n) => ({ value: String(n), label: String(n) }))}
+            onChange={(v) => set({ ...k, n: Number(v), eta: BASE_ETA })} />
+        </Box>
+        <Box>
+          <Text size="xs" c="dimmed">stage efficiency (recorded at this count: {free ? "yes" : "base value only"})</Text>
+          <SegmentedControl size="xs" value={String(free ? k.eta : BASE_ETA)} disabled={!free}
+            data={ETA_SWEEP.map((e) => ({ value: String(e), label: e.toFixed(2) }))} onChange={(v) => set({ ...k, eta: Number(v) })} />
+        </Box>
+        <Switch size="sm" label="intercooled (compressor)" checked={cooled} disabled={k.machine === "turbine"}
+          onChange={(e) => set({ ...k, intercooled: e.currentTarget.checked, eta: BASE_ETA })} />
+      </Group>
+    </Stack>
+  );
+}
+
+// ---- the strip --------------------------------------------------------------------------------
+
+/** A schematic strip: one box per stage (and per cooler), one column of labels per station. */
+export function StageStrip({ run, machine }: { run: RunRow; machine: Machine }): JSX.Element {
+  const st = stationsOf(run);
+  const colW = 74, W = 40 + colW * st.length, H = 190, y0 = 60, h0 = 56;
+  const x = (i: number): number => 30 + i * colW + colW / 2;
+  const t = { fontSize: 10.5, fill: INK } as const;
+  const segs = st.slice(1).map((s, i) => ({ cooler: s.stream.startsWith("c"), i }));
+  let stage = 0;
+  return (
+    <Box data-figure="strip" style={SCROLL}>
+      <svg viewBox={`0 0 ${W} ${H}`} style={{ minWidth: Math.min(W, 640), width: "100%" }} role="img"
+        aria-label="Schematic strip of the stages, with pressure and temperature at each station">
+        {segs.map(({ cooler, i }) => {
+          const xa = x(i), xb = x(i + 1);
+          if (cooler) {
+            return (<g key={`c${i}`}><rect x={xa + 8} y={y0 + 10} width={xb - xa - 16} height={h0 - 20} fill="none" stroke="var(--mantine-color-blue-6)" strokeWidth={1.4} strokeDasharray="4 3" />
+              <text x={(xa + xb) / 2} y={y0 + h0 / 2 + 4} textAnchor="middle" {...t}>cooler</text></g>);
+          }
+          stage += 1;
+          //  a schematic: the passage narrows along a compressor and widens along a turbine
+          const grow = machine === "turbine" ? 1 : -1, n = Math.max(1, st.filter((s) => !s.stream.startsWith("c")).length - 1);
+          const ha = h0 * (1 + grow * 0.35 * (stage - 1) / n), hb = h0 * (1 + grow * 0.35 * stage / n);
+          return (<g key={`s${i}`}>
+            <polygon points={`${xa},${y0 + (h0 - ha) / 2} ${xb},${y0 + (h0 - hb) / 2} ${xb},${y0 + (h0 + hb) / 2} ${xa},${y0 + (h0 + ha) / 2}`}
+              fill="none" stroke={INK} strokeWidth={1.6} />
+            <text x={(xa + xb) / 2} y={y0 + h0 / 2 + 4} textAnchor="middle" {...t}>stage {stage}</text></g>);
+        })}
+        {st.map((s, i) => (
+          <g key={s.stream}>
+            <line x1={x(i)} y1={y0 + h0 + 4} x2={x(i)} y2={y0 + h0 + 14} stroke={INK} strokeWidth={1} />
+            <text x={x(i)} y={y0 + h0 + 28} textAnchor="middle" {...t}>{g3(barOf(s.P))} bar</text>
+            <text x={x(i)} y={y0 + h0 + 42} textAnchor="middle" {...t}>{g4(s.T)} K</text>
+          </g>
+        ))}
+        <text x={8} y={14} {...t}>schematic: the states are the engine's; the blades are not drawn</text>
+      </svg>
+    </Box>
+  );
+}
+
+function StripCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element {
+  const run = runOf(k);
+  const cooled = k.machine === "compressor" && k.intercooled;
+  return (
+    <Box p="xs" style={CARD} data-card="strip">
+      <Title order={5}>Example 1. The stages of one machine, with pressure and temperature at each station</Title>
+      {engineMark(caseOf(k.machine, cooled), "P and T of every station are stream rows of a recorded run of the case; a recorded run, not a live one")}
+      <KnobBar k={k} set={set} />
+      {run ? <StageStrip run={run} machine={k.machine} /> : <Text size="sm">no recorded run at this position of the knobs</Text>}
+      {run && (
+        <Box style={SCROLL}>
+          <Table withTableBorder withColumnBorders fz="xs" data-table="stations">
+            <Table.Thead><Table.Tr>
+              <Table.Th>station</Table.Th><Table.Th>P, bar (page: Pa / 1e5)</Table.Th><Table.Th>T, K (engine)</Table.Th>
+            </Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {stationsOf(run).map((s) => (
+                <Table.Tr key={s.stream}><Table.Td>{s.stream}</Table.Td><Table.Td>{g4(barOf(s.P))}</Table.Td><Table.Td>{g4(s.T)}</Table.Td></Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Box>
+      )}
+    </Box>
+  );
+}
+
+// ---- the h-s line -----------------------------------------------------------------------------
+
+/** The path of the gas: stations on the plane of entropy (x) and enthalpy (y), both in the table's mass units. */
+export function HsFigure({ run }: { run: RunRow }): JSX.Element {
+  const st = stationsOf(run);
+  const W = 560, H = 280, L = 62, R = 16, T = 14, B = 40;
+  const sMin = Math.min(...st.map((p) => p.s_kJ_per_kgK)), sMax = Math.max(...st.map((p) => p.s_kJ_per_kgK));
+  const hMin = Math.min(...st.map((p) => p.h_kJ_per_kg)), hMax = Math.max(...st.map((p) => p.h_kJ_per_kg));
+  const x = (s: number): number => L + (sMax === sMin ? 0.5 : (s - sMin) / (sMax - sMin)) * (W - L - R);
+  const y = (h: number): number => H - B - (hMax === hMin ? 0.5 : (h - hMin) / (hMax - hMin)) * (H - T - B);
+  const t = { fontSize: 11, fill: INK } as const;
+  const pts = st.map((p) => `${x(p.s_kJ_per_kgK).toFixed(1)},${y(p.h_kJ_per_kg).toFixed(1)}`).join(" ");
+  return (
+    <Box data-figure="hs" style={SCROLL}>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Path of the gas on the plane of specific enthalpy and specific entropy">
+        <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={INK} /><line x1={L} y1={T} x2={L} y2={H - B} stroke={INK} />
+        <polyline points={pts} fill="none" stroke={INK} strokeWidth={1.8} />
+        {st.map((p) => <circle key={p.stream} cx={x(p.s_kJ_per_kgK)} cy={y(p.h_kJ_per_kg)} r={3} fill={INK} />)}
+        <text x={x(st[0]!.s_kJ_per_kgK) + 6} y={y(st[0]!.h_kJ_per_kg) - 6} {...t}>feed</text>
+        <text x={L} y={H - B + 14} {...t}>{g4(sMin)}</text><text x={W - R} y={H - B + 14} textAnchor="end" {...t}>{g4(sMax)}</text>
+        <text x={L - 4} y={H - B} textAnchor="end" {...t}>{g4(hMin)}</text><text x={L - 4} y={T + 8} textAnchor="end" {...t}>{g4(hMax)}</text>
+        <text x={(L + W - R) / 2} y={H - 8} textAnchor="middle" {...t}>specific entropy, kJ/(kg K)</text>
+        <text x={12} y={(T + H - B) / 2} textAnchor="middle" transform={`rotate(-90 12 ${(T + H - B) / 2})`} {...t}>specific enthalpy, kJ/kg</text>
+      </svg>
+    </Box>
+  );
+}
+
+function HsCard({ k }: { k: Knobs }): JSX.Element {
+  const run = runOf(k);
+  const cooled = k.machine === "compressor" && k.intercooled;
+  return (
+    <Box p="xs" style={CARD} data-card="hs">
+      <Title order={5}>Example 2. The path of the gas, enthalpy against entropy</Title>
+      {engineMark(caseOf(k.machine, cooled), "h and s of every station: the stream enthalpy and the second-law ledger's entropy, per kilogram (one division, in the generator)")}
+      {run ? <HsFigure run={run} /> : <Text size="sm">no recorded run at this position of the knobs</Text>}
+      {run && (
+        <Box style={SCROLL}>
+          <Table withTableBorder withColumnBorders fz="xs" data-table="hs">
+            <Table.Thead><Table.Tr><Table.Th>station</Table.Th><Table.Th>h, kJ/kg (engine)</Table.Th><Table.Th>s, kJ/(kg K) (engine)</Table.Th></Table.Tr></Table.Thead>
+            <Table.Tbody>
+              {stationsOf(run).map((s) => (
+                <Table.Tr key={s.stream}><Table.Td>{s.stream}</Table.Td><Table.Td>{g4(s.h_kJ_per_kg)}</Table.Td><Table.Td>{g4(s.s_kJ_per_kgK)}</Table.Td></Table.Tr>
+              ))}
+            </Table.Tbody>
+          </Table>
+        </Box>
+      )}
+    </Box>
+  );
+}
+
+// ---- experiments 1 and 2: the machine against its stage ----------------------------------------
+
+function CountCard(): JSX.Element {
+  return (
+    <Box p="xs" style={CARD} data-card="count">
+      <Title order={5}>Example 4. The same machine in more stages</Title>
+      {engineMark("stages01_air_compressor_chain", "overall efficiency: a quotient of two rows of ONE recorded run (the whole-machine isentropic unit and the chain), made in the generator")}
+      <Text size="sm" data-sweep-title="">Stage efficiency {BASE_ETA.toFixed(2)}, overall ratio {CONSTANTS.overall_ratio}, against the number of stages; the last columns are the sum of the stage isentropic works over the whole machine's own (a row of the table).</Text>
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="by-count">
+          <Table.Thead><Table.Tr>
+            <Table.Th>stages</Table.Th><Table.Th>compressor: overall efficiency</Table.Th><Table.Th>compressor: sum of stage isentropic works over the machine's</Table.Th>
+            <Table.Th>turbine: overall efficiency</Table.Th><Table.Th>turbine: sum of stage isentropic works over the machine's</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {COUNTS.map((n) => {
+              const c = recordedRun("compressor", n)!, t = recordedRun("turbine", n)!;
+              return (<Table.Tr key={n} data-row={n}><Table.Td>{n}</Table.Td>
+                <Table.Td>{g4(overallEta(c))}</Table.Td><Table.Td>{g4(isentropicSumRatio(c))}</Table.Td>
+                <Table.Td>{g4(overallEta(t))}</Table.Td><Table.Td>{g4(isentropicSumRatio(t))}</Table.Td></Table.Tr>);
+            })}
+          </Table.Tbody>
+        </Table>
+      </Box>
+    </Box>
+  );
+}
+
+function EfficiencyCard(): JSX.Element {
+  return (
+    <Box p="xs" style={CARD} data-card="efficiency">
+      <Title order={5}>Example 3. The efficiency of the whole machine against the efficiency of its stage</Title>
+      {engineMark("stages01_air_compressor_chain", "overall efficiency of the recorded four-stage runs: a quotient of two rows of one run")}
+      <Text size="sm">Four stages at each stage efficiency of the recorded sweep:</Text>
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="by-eta">
+          <Table.Thead><Table.Tr><Table.Th>stage efficiency</Table.Th><Table.Th>compressor: overall</Table.Th><Table.Th>turbine: overall</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {ETA_SWEEP.map((e) => {
+              const c = selectedRun("compressor", SWEEP_COUNT, e, false)!, t = selectedRun("turbine", SWEEP_COUNT, e, false)!;
+              return (<Table.Tr key={e}><Table.Td>{e.toFixed(2)}</Table.Td><Table.Td>{g4(overallEta(c))}</Table.Td><Table.Td>{g4(overallEta(t))}</Table.Td></Table.Tr>);
+            })}
+          </Table.Tbody>
+        </Table>
+      </Box>
+    </Box>
+  );
+}
+
+// ---- experiment 3: where the work goes --------------------------------------------------------
+
+function ChainTable({ run, id, title }: { run: RunRow; id: string; title: string }): JSX.Element {
+  const shares = workShares(run);
+  return (
+    <Box style={SCROLL}>
+      <Text size="sm" fw={600}>{title}</Text>
+      <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
+        <Table.Thead><Table.Tr>
+          <Table.Th>stage</Table.Th><Table.Th>ratio (engine)</Table.Th><Table.Th>shaft work, kW (engine)</Table.Th><Table.Th>share of the chain (page)</Table.Th>
+        </Table.Tr></Table.Thead>
+        <Table.Tbody>
+          {run.stages.map((s, i) => (
+            <Table.Tr key={s.stage}><Table.Td>{s.stage}</Table.Td><Table.Td>{g4(s.ratio)}</Table.Td><Table.Td>{g4(s.W_shaft_kW)}</Table.Td><Table.Td>{g3(shares[i])}</Table.Td></Table.Tr>
+          ))}
+          <Table.Tr data-row="total"><Table.Td>chain total (page: sum of the rows)</Table.Td><Table.Td /><Table.Td>{g4(chainWorkKW(run.stages))}</Table.Td><Table.Td /></Table.Tr>
+          <Table.Tr><Table.Td>cooler duty, kW (engine)</Table.Td><Table.Td /><Table.Td>{g4(run.chain.cooler_Q_kW)}</Table.Td><Table.Td /></Table.Tr>
+          <Table.Tr><Table.Td>the engine's energy residual of the case, kW (engine)</Table.Td><Table.Td /><Table.Td>{g3(run.chain.engine_energy_residual_kW)}</Table.Td><Table.Td /></Table.Tr>
+        </Table.Tbody>
+      </Table>
+    </Box>
+  );
+}
+
+function WorkCard({ k }: { k: Knobs }): JSX.Element {
+  const n = k.n, plain = recordedRun("compressor", n)!, cooled = recordedRun("compressorIntercooled", n)!;
+  const saving = coolingSaving(n);
+  return (
+    <Box p="xs" style={CARD} data-card="work">
+      <Title order={5}>Example 5. Where the work of the compressor goes, with and without cooling between the stages</Title>
+      {engineMark("stages01_air_compressor_chain", "W_shaft_kW of each stage: unit rows of the recorded run")}
+      {engineMark("stages02_air_compressor_intercooled", "the same chain with a cooler after each stage but the last, to the feed temperature")}
+      {pageMark("share = W_k / sum of the stage rows; saving = 1 - W_cooled / W_plain")}
+      <Text size="xs" c="dimmed" data-knob-scope="">The tables follow the number of stages of the strip above ({n}).</Text>
+      <ChainTable run={plain} id="work-plain" title="Without cooling" />
+      <ChainTable run={cooled} id="work-cooled" title="With cooling between the stages" />
+      <Text size="sm" data-saving="">Work removed by the cooling at {n} stages (page): {saving === null ? "—" : g3(saving)} of the plain chain's.  Last stage over first, plain chain (page): {g3(lastOverFirst(plain))}; cooled chain (page): {g3(lastOverFirst(cooled))}.</Text>
+    </Box>
+  );
+}
+
+// ---- experiment 4: the interstage pressure ----------------------------------------------------
+
+function OptimumCard(): JSX.Element {
+  const rows = intercoolingRows();
+  return (
+    <Box p="xs" style={CARD} data-card="optimum">
+      <Title order={5}>Example 6. The interstage pressure of two cooled stages</Title>
+      {engineMark("stages02_air_compressor_intercooled", "work of the two-stage chain at each interstage pressure of the recorded sweep (sum of the two stage rows)")}
+      {pageMark("geometric mean = sqrt(P_in P_out)")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="sweep">
+          <Table.Thead><Table.Tr>
+            <Table.Th>interstage pressure, bar</Table.Th><Table.Th>ratio of stage 1 (engine)</Table.Th><Table.Th>ratio of stage 2 (engine)</Table.Th>
+            <Table.Th>chain work, kW (page: sum of the two rows)</Table.Th><Table.Th>cooler duty, kW (engine)</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {rows.map((r) => (
+              <Table.Tr key={r.interstage_bar} data-row={r.interstage_bar}>
+                <Table.Td>{r.interstage_bar}</Table.Td><Table.Td>{g4(r.ratios[0])}</Table.Td><Table.Td>{g4(r.ratios[1])}</Table.Td>
+                <Table.Td>{g4(r.W_shaft_kW)}</Table.Td><Table.Td>{g4(r.cooler_Q_kW)}</Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm" data-optimum="">Least work in the sweep, at {sweepOptimumBar()} bar; geometric mean of the end pressures (page): {g4(geometricMeanBar())} bar.</Text>
+    </Box>
+  );
+}
+
+// ---- the predictions and the chapter ------------------------------------------------------------
+
+const eta0 = BASE_ETA.toFixed(2);
+export const PREDICTIONS: readonly Prediction[] = [
+  { id: "ms-a", q: `Four stages, each of efficiency ${eta0}, over one overall ratio.  How do the compressor and the turbine compare with their stage?`,
+    options: ["the compressor is below the stage and the turbine above", "the compressor is above the stage and the turbine below", "both are below", "both are above", "both equal the stage"],
+    observed: stageVersusMachine(), why: "Both overall efficiencies are rows of the table, each a quotient of two rows of the same run." },
+  { id: "ms-b", q: "As the same machine is split into more stages, what does the overall efficiency of the compressor do?",
+    options: ["it falls", "it rises", "it does not move"], observed: countTrend(), why: "First against last recorded stage count." },
+  { id: "ms-c", q: "In the compressor without cooling, how does the work of the last stage compare with the work of the first?",
+    options: ["the last stage takes more", "the same", "the last stage takes less"], observed: plainLastStage(), why: "A quotient of two stage rows of one run." },
+  { id: "ms-d", q: "Two compressor stages with cooling between them, the interstage pressure swept: where is the work of the chain least?",
+    options: ["at the low end of the sweep", "at the geometric mean of the end pressures", "at the high end of the sweep"], observed: optimumPosition(),
+    why: "The sweep's least row against the geometric mean of the end pressures." },
+];
+
+export function machineBlocks(parts: Record<"strip" | "hs" | "efficiency" | "count" | "work" | "optimum", React.ReactNode>): LessonBlock[] {
+  const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
+    ({ id, title: MACHINE_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
+  return [
+    section("strip", 1, bench(parts.strip)),
+    section("hs", 2, bench(parts.hs)),
+    section("efficiency", 3, { kind: "predict", id: "ms-a", children: parts.efficiency }, { kind: "predict", id: "ms-b", children: parts.count }),
+    section("work", 4, { kind: "predict", id: "ms-c", children: parts.work }),
+    section("optimum", 5, { kind: "predict", id: "ms-d", children: parts.optimum }),
+  ];
+}
+
+export function MachineStagesTool({ initial }: { initial?: Partial<Knobs> } = {}): JSX.Element {
+  const [k, set] = useState<Knobs>({ ...DEFAULT_KNOBS, ...initial });
+  const doc: LessonDoc = {
+    form: "handbook",
+    title: "Turbine and compressor, stage by stage",
+    question: MACHINE_OPENING,
+    openingNumber: (
+      <Group gap={8} wrap="wrap" align="center" data-opening-number="">
+        <Text size="sm">
+          Four stages of efficiency {eta0}: the compressor as a whole reaches {g4(overallEta(recordedRun("compressor", SWEEP_COUNT)!))},
+          the turbine {g4(overallEta(recordedRun("turbine", SWEEP_COUNT)!))}.
+        </Text>
+        {engineMark("stages01_air_compressor_chain", "overall efficiencies of the recorded four-stage runs")}
+      </Group>
+    ),
+    steps: MACHINE_STEPS,
+    quiz: [],
+    limits: MACHINE_LIMITS,
+    predictions: PREDICTIONS,
+    blocks: machineBlocks({
+      strip: <StripCard k={k} set={set} />, hs: <HsCard k={k} />, efficiency: <EfficiencyCard />, count: <CountCard />, work: <WorkCard k={k} />, optimum: <OptimumCard />,
+    }),
+  };
+  return <LessonDocument tool="machine-stages" doc={doc} />;
+}
+
+export default MachineStagesTool;

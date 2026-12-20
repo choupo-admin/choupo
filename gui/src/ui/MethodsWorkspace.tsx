@@ -516,6 +516,9 @@ const SteamDistillationTool = lazy(() =>
 const ColdFromHeatTool = lazy(() =>
   import("./methods/ColdFromHeatTool.js")
     .then((m) => ({ default: m.ColdFromHeatTool })));
+const MachineStagesTool = lazy(() =>
+  import("./methods/MachineStagesTool.js")
+    .then((m) => ({ default: m.MachineStagesTool })));
 const StagesToHardwareTool = lazy(() =>
   import("./methods/StagesToHardwareTool.js")
     .then((m) => ({ default: m.StagesToHardwareTool })));
@@ -875,6 +878,7 @@ export function MethodsWorkspace() {
               : tool === "tank-response" ? <TankResponseTool />
               : tool === "logic-and-measurement" ? <LogicAndMeasurementTool />
               : tool === "process-formulation" ? <ProcessFormulationTool />
+              : tool === "machine-stages" ? <MachineStagesTool />
               : tool === "stages-to-hardware" ? <StagesToHardwareTool />
               : tool === "chemical-competition" ? <ChemicalCompetitionTool />
               : tool === "choosing-a-model" ? <ChoosingAModelTool />
