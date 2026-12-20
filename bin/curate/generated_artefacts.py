@@ -167,6 +167,12 @@ ENTRIES = [
             "cases' own candidate lists, the count of ordinary columns of optim14 by the engine's admissibility "
             "rule, and two recorded native runs of scratch copies (a stage count of 12.5; the head of optim14); "
             "needs the built engine (CHOUPO_SOLVE in a worktree)"),
+    _e("uf-synthetic-bench-datasets", ["tutorials/steady/membranes/membrane30_uf_bench_fit/constant/experimental/synthetic_*.dat"],
+       [PY, "bin/curate/c1009_synthetic_bench.py"],
+       [PY, "bin/curate/c1009_synthetic_bench.py", "--check"], "build",
+       note="C1009 S1: the NAMED SYNTHETIC bench datasets of membrane30_uf_bench_fit (source synthetic): the engine's "
+            "exact flux of the declared reference rig (membrane29) at the points of three designs, times a seeded "
+            "declared noise; needs the built engine (CHOUPO_BIN or choupoSolve of this tree)"),
     _e("columnCaseStudyTable", ["gui/src/ui/methods/columnCaseStudyTable.json"],
        [PY, "bin/curate/c754_case_study_table.py"],
        [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",
