@@ -319,7 +319,7 @@ source  dryer                  surfaceTension   StoredCorrelation/Butler exact
 kpi     economics              breakEven_price_powder 15.4419433351    1e-4
 boundary global                 noBoundary       false            exact
 kpi     books                  balanceError     1.93142350397e-16 abs:1e-09
-kpi     books                  cashTieError     1.20713968998e-17 1e-4
+kpi     books                  cashTieError     1.20713968998e-17 abs:1e-09
 kpi     books                  closingCash      19287796.2333    1e-4
 kpi     books                  netProfitTotal   14591196.2747    1e-4
 kpi     books                  shareCapitalPaidIn 4696599.95856    1e-4

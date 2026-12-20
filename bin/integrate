@@ -2307,6 +2307,14 @@ def amend_cases(delta):
     return sorted(out)
 
 
+def cases_called(wt, name):
+    """The tracked case directories (holding an `expected`) of that name."""
+    if not re.fullmatch(r"[\w.+-]+", name):
+        return []
+    got = git(wt, "ls-files", "--", f":(glob)tutorials/**/{name}/expected") or ""
+    return sorted(f.rsplit("/", 1)[0] for f in got.split())
+
+
 def parse_verdict_checks(text):
     """-> [(name, ok, [inner FAIL labels])] from a printed verdict's
     `checks:` block (the format print_verdict writes)."""
@@ -2611,6 +2619,10 @@ def run_amend(o, wt, label, br_sha, base_sha, conflicted, reg, logdir,
             pass                        # runs below in any case
         elif (wt / name).is_dir():
             cases = sorted(set(cases) | {name})
+        elif cases_called(wt, name):
+            #  the sweep's row carries the case's NAME, not its path
+            #  (2026-12-20: two red goldens could not be re-run alone)
+            cases = sorted(set(cases) | set(cases_called(wt, name)))
         else:
             argv = runtests_label_argv(wt, name)
             if not argv:

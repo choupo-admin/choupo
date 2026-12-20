@@ -712,7 +712,7 @@ equipment WaterCooler            cost.totalModule 508069.787778    1e-4
 boundary global                 H_feeds_kW       533.06073992     1e-4
 boundary global                 Q_boundary_kW    -58714.3035278   1e-4
 boundary global                 H_products_kW    -58183.0007262   1e-4
-boundary global                 residual_kW      1.75793834442    abs:0.8527
+boundary global                 residual_kW      1.75793834442    abs:0.001
 boundary global                 W_shaft_kW       13728            1e-4
 utility Aftercooler            cooling.coolingWater.duty_kW -5482.93802652   1e-4
 utility Aftercooler            cooling.coolingWater.T 313.15           1e-4

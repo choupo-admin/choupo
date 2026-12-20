@@ -30,7 +30,7 @@ kpi     column                 nSideDraws       0                1e-4
 boundary global                 H_feeds_kW       -7734.36305272   1e-4
 boundary global                 Q_boundary_kW    5.38467025751    1e-4
 boundary global                 H_products_kW    -7728.97838246   1e-4
-boundary global                 residual_kW      0                abs:0.01997
+boundary global                 residual_kW      0                abs:0.001
 kpi     column                 Q_reboiler_ownEnvelope_kW 1007.90661672    1e-4
 kpi     column                 feed_feed_T_bubble 354.913720734    1e-4
 kpi     column                 feed_feed_T_dew  364.57106619     1e-4
