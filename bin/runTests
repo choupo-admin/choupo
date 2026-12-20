@@ -3487,6 +3487,22 @@ if [ "$#" -eq 0 ]; then
     fi
     rm -f /tmp/lac.$$
 
+    #  Dated-readings gate (BACKLOG C1011 L1, decision R5): a page that quotes a law quotes a DATED reading of it --
+    #  every row of gui/src/case/refrigerantLaw.json has locator, quote, https address and a primary source; a row a
+    #  corrigendum touched says it is quoted as corrected; the screen prints the read-on date; no legal number of a row
+    #  is typed again in a lesson file.  File reading; its --selftest and check_law_currency (the network half, a
+    #  warning) are the nightly tier.
+    gate_exec "$ROOT/bin/curate/check_dated_readings.py" > /tmp/ddr.$$ 2>&1
+    if [ $? = 0 ]; then
+        printf "PASS  %-40s  (%s)\n" "dated-readings-gate" "$(grep -m1 '^check_dated_readings: OK' /tmp/ddr.$$ | cut -c1-160)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_dated_readings.py)\n" "dated-readings-gate"
+        cat /tmp/ddr.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/ddr.$$
+
     #  Lesson typed-numbers gate (DEV.md 4c C455 class 4): a number a lesson
     #  types from a case equals the case's golden row to half a unit of its
     #  last digit.  File reading.
@@ -7678,6 +7694,25 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/lnotself.$$
+
+    # THE LAW READING'S CURRENCY (C1011 L1, decision R5; nightly tier): the Publications Office is asked for corrigenda and
+    # consolidated versions after the reading's date -- a WARNING line, never a red -- and the dated-readings gate's own
+    # sabotage arms run beside it (a gate that tests a gate).  Real defect: Annex IV point 7(d) quoted from the text as
+    # first published, 21 months after a corrigendum changed it.
+    if nightly_defer check_law_currency; then
+        :
+    else
+        gate_exec "$ROOT/bin/curate/check_law_currency.py" > /tmp/lawcur.$$ 2>&1
+        if python3 "$ROOT/bin/curate/check_dated_readings.py" --selftest >> /tmp/lawcur.$$ 2>&1; then
+            printf "PASS  %-40s  (%s)\n" "law-currency" "$(head -1 /tmp/lawcur.$$ | cut -c1-160)"
+            pass=$((pass+1))
+        else
+            printf "FAIL  %-40s  (run bin/curate/check_dated_readings.py --selftest)\n" "law-currency"
+            cat /tmp/lawcur.$$
+            fail=$((fail+1))
+        fi
+        rm -f /tmp/lawcur.$$
+    fi
 
     # THE CASE A STUDENT TAKES AWAY RUNS ALONE (contract K4, design 7b): one
     # case per tutorial family exported through the tool's own path, run with

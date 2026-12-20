@@ -2,17 +2,23 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 283 concepts, each with one home section, and 1515 links to them from the prose of 163 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 289 concepts, each with one home section, and 1521 links to them from the prose of 163 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
 | Exact differential (`exact-differential`) | state function, function of state | `thermodynamic-system`: State functions and path quantities: d and δ (`step=state-functions-and-path-quantities-d-and-δ`) | 2 chapters |
 | Path quantity (`path-quantity`) | inexact differential, path function | `thermodynamic-system`: State functions and path quantities: d and δ (`step=state-functions-and-path-quantities-d-and-δ`) | 1 chapters |
-| Vapour-compression cycle (`vapour-compression-cycle`) | vapour compression cycle, refrigeration cycle | `heat-pump-cycle`: Why the fluid boils cold and condenses hot (`step=why-the-fluid-boils-cold-and-condenses-hot`) | 3 chapters |
+| Vapour-compression cycle (`vapour-compression-cycle`) | vapour compression cycle, refrigeration cycle | `heat-pump-cycle`: Why the fluid boils cold and condenses hot (`step=why-the-fluid-boils-cold-and-condenses-hot`) | 4 chapters |
 | Throttling (`throttling`) | expansion valve | `heat-pump-cycle`: The four devices (`step=the-four-devices`) | 6 chapters |
 | Coefficient of performance (`coefficient-of-performance`) | COP | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 3 chapters |
 | Heat pump (`heat-pump`) | - | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 5 chapters |
 | Temperature lift (`temperature-lift`) | - | `heat-pump-cycle`: The best a machine could do: the Carnot bound (`step=the-best-a-machine-could-do-the-carnot-bound`) | 1 chapters |
+| Refrigerant (`refrigerant`) | working fluid of a heat pump | `heat-pump-cycle`: Which fluid may be used: three questions (`step=which-fluid-may-be-used-three-questions`) | 2 chapters |
+| Natural refrigerant (`natural-refrigerant`) | natural alternative | `heat-pump-cycle`: Which fluid may be used: three questions (`step=which-fluid-may-be-used-three-questions`) | 1 chapters |
+| Global warming potential (`global-warming-potential`) | GWP | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 1 chapters |
+| CO2 equivalent (`co2-equivalent`) | tonnes of CO2 equivalent | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 0 chapters |
+| Fluorinated greenhouse gas (`fluorinated-greenhouse-gas`) | F-gas, hydrofluorocarbon | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 0 chapters |
+| Hydrofluorocarbon phase-down (`hfc-phase-down`) | phase-down, HFC quota | `heat-pump-cycle`: Why the law looks at the molecule: global warming potential (`step=why-the-law-looks-at-the-molecule-global-warming-potential`) | 0 chapters |
 | Absorption refrigeration (`absorption-refrigeration`) | absorption chiller, absorption machine | `cold-from-heat`: Absorption: dissolve, pump, boil out (`step=absorption-dissolve-pump-boil-out`) | 1 chapters |
 | Heat ratio (`heat-ratio`) | thermal coefficient of performance | `cold-from-heat`: What the heat costs: the heat ratio (`step=what-the-heat-costs-the-heat-ratio`) | 0 chapters |
 | Steam-jet refrigeration (`steam-jet-refrigeration`) | steam jet refrigeration, steam jet machine | `cold-from-heat`: The steam jet: an ejector for a compressor (`step=the-steam-jet-an-ejector-for-a-compressor`) | 0 chapters |
@@ -288,4 +294,4 @@ There are 283 concepts, each with one home section, and 1515 links to them from 
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 6 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 4 chapters |
-| Equation of state (`equation-of-state`) | equations of state | `two-roots`: Isotherm of a cubic equation of state (`step=isotherm-of-a-cubic-equation-of-state`) | 36 chapters |
+| Equation of state (`equation-of-state`) | equations of state | `two-roots`: Isotherm of a cubic equation of state (`step=isotherm-of-a-cubic-equation-of-state`) | 37 chapters |

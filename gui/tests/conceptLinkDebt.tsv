@@ -94,3 +94,4 @@ thermometer-trust	firstSentence:compressibility-factor	debt	the definition is th
 bode	firstSentence:frequency-response	debt	the body describes the response of a linear system to a sinusoid (same frequency, another amplitude, shifted phase) and names it only in the title and the opening
 front-end-loading	firstSentence:estimate-class	debt	the body states what a class carries ("A class carries an end usage, a typical estimating method and an expected accuracy range") and writes the two words together only in the title
 unit-operation-principle	mole-ratio	other-sense	the ratio of the mole ratios of two components between two products (the separation factor), not the solute-free composition variable X, Y of phase contact
+utilities-heat-quality	refrigerant	debt	the first mention is the gloss of a symbol of the cooling-work formula (T_evap, T_cond), where a mark is not drawn; the step that treats refrigerants links it (C1011 L1)

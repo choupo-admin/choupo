@@ -28152,6 +28152,62 @@ The volumetric cooling capacity of the working-fluid step is $\rho_\mathrm{V} q_
 Validity: the ledger's exergy of the cold is a lower bound (the heat is priced at the stream's temperature, below the room that gives it); the compressor and the valve paths on the diagrams are
 the page's straight segments between engine states.
 
+% The law tables of this subsection are generated (bin/curate/c1011_law_tex.py) from the dated reading
+% gui/src/case/refrigerantLaw.json; nothing legal is typed in this file.
+\input{theoryGuide-refrigerantLawTables.tex}
+\subsection{The choice of working fluid: what the law reads}\label{sec:refrigerant-law}
+The steps \emph{Which fluid may be used} of the EduTool \emph{How a heat pump works} (C1011, slice L1) read the law of the European Union
+on working fluids as a \emph{dated reading}: every row is a sentence or a value of Regulation (EU) 2024/573 on fluorinated greenhouse gases
+(Official Journal L, 2024/573, 20.2.2024) in its consolidated text \refrigerantLawVersion{} with the corrigendum of Official Journal L 2025/90271, or of the
+foreword and scope of the product safety standard IEC~60335-2-40, and carries its article or annex point, its address and its read-on date,
+\refrigerantLawReadOn.  The Official Journal act with its corrigendum binds; the consolidated text says of itself that it is a documentation
+tool with no legal effect.  Laws change: the tables below are a photograph of the reading date, regenerated from the file and held by the gate
+\code{check\_dated\_readings}; a nightly check asks the Publications Office for later corrigenda.
+
+\paragraph{Definitions as implemented.}
+The regulation counts a gas by its global warming potential over 100 years, $\mathrm{GWP}$, the warming of one kilogram of the gas relative to one kilogram
+of carbon dioxide (Article~3, point~(1)); a mass $m$ of gas is $m\,\mathrm{GWP}$ of CO$_2$ equivalent.  The page does two quotients and one test on the annex values:
+\begin{equation}
+m_\mathrm{fluid} = \frac{m_{\mathrm{CO_2e}}}{\mathrm{GWP}}, \qquad
+\mathrm{GWP}_\mathrm{mix} = \sum_i w_i\,\mathrm{GWP}_i, \qquad
+\text{a fluid passes a row} \iff \mathrm{GWP} < \mathrm{GWP}_\mathrm{limit} .
+\label{eq:law-gwp}
+\end{equation}
+Here $m_{\mathrm{CO_2e}}$ is the quota expressed in mass of CO$_2$ equivalent (one tonne in the tables), $w_i$ the mass fraction of component $i$ (Annex~VI, tolerance
+$\pm 1$\,\%) and $\mathrm{GWP}_\mathrm{limit}$ the threshold of the Annex~IV row; a substance listed in no annex has the default value zero (Annex~VI), and carbon dioxide is the
+reference of the definition.  The share of Table~\ref{tab:law-quota} is the quotient of a period's maximum by the base value of 2015 (Annex~VII, point~2).
+
+\paragraph{Which report each potential uses.}
+The 100-year value of the hydrofluorocarbons of Annex~I, Section~1 is from the Fourth Assessment Report of the IPCC (recital~8), the 20-year value printed
+``for information only'' and the values of Annexes~II and~III from the Sixth, and the non-fluorinated substances of Annex~VI from the Sixth with the footnoted exceptions; the Commission may
+amend the values by delegated act (Article~35(1)), so a potential is dated too.
+
+\paragraph{The tables (generated).}
+\begin{table}[htbp]\centering\caption{Global warming potentials of the fluids named in the chapter.}\label{tab:law-gwp}
+\refrigerantLawGwpTable
+\end{table}
+\begin{table}[htbp]\centering\caption{Annex~IV: placing-on-the-market prohibitions that name heat pumps, air conditioners and chillers.}\label{tab:law-annex-iv}
+\refrigerantLawProhibitionTable
+\end{table}
+\begin{table}[htbp]\centering\caption{Annex~VII: maximum quantity of hydrofluorocarbons placed on the Union market.}\label{tab:law-quota}
+\refrigerantLawQuotaTable
+\end{table}
+\begin{table}[htbp]\centering\caption{Dated provisions around the table, and the one corrected by a corrigendum.}\label{tab:law-rules}
+\refrigerantLawRuleTable
+\end{table}
+\begin{table}[htbp]\centering\caption{Corrigenda of the regulation listed by the Publications Office on the reading date.}\label{tab:law-corrigenda}
+\refrigerantLawCorrigendaTable
+\end{table}
+
+\paragraph{Validity.}
+A row is exact on its reading date and only then.  A prohibition names a date of \emph{placing on the market}; the putting into operation of equipment under the safety-exception points after
+that date needs the operator's evidence (Article~13(19)), and the subsequent supply of earlier equipment after one year needs evidence of its earlier placing (Article~11(1), last subparagraph).
+The safety exception refers to ``safety requirements'' set in Union or national law or in a technical standard that has to be applied at the site (Article~3, point~(42)); the page does not
+decide when it applies.  No charge limit and no safety class is quoted: the annex of the product standard that sets the charge limits and the table of classes of the refrigerant
+designation standard are outside the free previews the reading used.  Sources: the Official Journal act and corrigendum at the addresses of Table~\ref{tab:law-corrigenda}'s source
+(\texttt{https://data.europa.eu/eli/reg/2024/573/oj}), and the publisher's free previews of IEC~60335-2-40 editions~7.0 and~8.0.
+Chapter: \code{tool=heat-pump-cycle} of the EduTools Guide.
+
 \subsection{Cold from heat: the reversible bound, the pump against the compressor and the steam jet}\label{sec:cold-from-heat}
 The EduTool \emph{Cold from heat} (C776, slice B1, reduced form) answers whether spare steam can make cold, with the case
 \code{steady/power/heatPump02\_water\_vacuum\_cycle}: water on IAPWS-IF97 round \code{expansionValve} $\to$ \code{evaporator} $\to$ \code{compressor} $\to$
