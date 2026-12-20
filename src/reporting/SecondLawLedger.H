@@ -58,6 +58,7 @@ Description
       reports/balances/entropyBalance_byUnit.csv (+ entropyBalance.meta)
       reports/balances/exergyBalance_byUnit.csv  (+ exergyBalance.meta)
       reports/laws/summary.csv, reports/laws/units.csv
+      reports/balances/heatWires.csv (only with a heat wire: HeatWireLedger.H)
 
     A run the ledger cannot reach writes summary.csv all the same, every
     law NOT_JUDGED with the run-level reason (`writeLawsNotJudged`).
