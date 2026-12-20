@@ -280,13 +280,12 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     title: "Gibbs energy and equilibrium",
     body: "Four energies are in use.  The internal energy U is conserved by the first law.  The enthalpy adds "
       + "the pressure-volume term, so that heat at constant pressure is a difference of H.  The Helmholtz "
-      + "energy subtracts T·S from U; the Gibbs energy subtracts T·S from H.  None is minimised because of a "
-      + "principle that nature minimises energy.  The second law states that the entropy of a system and its "
-      + "surroundings together does not decrease in a spontaneous process.  For a closed system at a "
-      + "temperature and a pressure imposed by reservoirs, with expansion work only, the total entropy change "
-      + "is minus the system's Gibbs energy change divided by the temperature.  At fixed T and P a spontaneous "
-      + "change therefore lowers G, and the stable equilibrium is the minimum of G compatible with the "
-      + "constraints.  The value of G at the minimum depends on the datum and is not zero in general.",
+      + "energy subtracts T·S from U; the {@gibbs-energy|Gibbs energy} subtracts T·S from H.  None is minimised "
+      + "because of a principle that nature minimises energy.  The minimum is the second law, written for a "
+      + "closed system held at a temperature and a pressure by reservoirs, with expansion work only; the "
+      + "home of the Gibbs energy derives the inequality from the entropy generated.  At fixed T and P a "
+      + "spontaneous change therefore lowers G, and the stable equilibrium is the minimum of G compatible with "
+      + "the constraints.  The value of G at the minimum depends on the datum and is not zero in general.",
     formula: String.raw`H = U + P V, \qquad A = U - T S, \qquad G = H - T S`,
     where: [
       { sym: "U", means: "internal energy", unit: "J" },
@@ -295,33 +294,15 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { sym: "A", means: "Helmholtz energy", unit: "J" },
       { sym: "S", means: "entropy", unit: "J/K" },
       { sym: "G", means: "Gibbs energy", unit: "J" },
-      { sym: "\\Delta S_{\\mathrm{total}}", means: "(derivation) entropy change of system "
-        + "and surroundings together", unit: "J/K" },
-      { sym: "\\Delta S", means: "(derivation) entropy change of the system", unit: "J/K" },
-      { sym: "\\Delta S_{\\mathrm{surr}}", means: "(derivation) entropy change of the "
-        + "surroundings, a reservoir at T", unit: "J/K" },
-      { sym: "\\Delta H", means: "(derivation) enthalpy change of the system, the heat it "
-        + "takes in at constant P with expansion work only", unit: "J" },
-      { sym: "\\Delta G", means: "(derivation) Gibbs energy change of the system", unit: "J" },
     ],
-    derivation: [
-      { step: "Second law for system plus surroundings:",
-        eq: String.raw`\Delta S_{\mathrm{total}} = \Delta S + \Delta S_{\mathrm{surr}} \ge 0` },
-      { step: "The surroundings are a reservoir at T; the heat they receive is "
-          + "minus the heat the system receives, and at constant pressure with "
-          + "expansion work only that heat is the system's enthalpy change:",
-        eq: String.raw`\Delta S_{\mathrm{surr}} = -\frac{\Delta H}{T}` },
-      { step: "Substitution and multiplication by −T (negative, so that the inequality reverses) give:",
-        eq: String.raw`\Delta S_{\mathrm{total}} = \Delta S - \frac{\Delta H}{T} = -\frac{\Delta G}{T} \;\Rightarrow\; \Delta G \le 0` },
-      { step: "Equality is equilibrium: no further change at fixed T and P lowers G.  What vanishes, "
-          + "for a reaction whose species are all present and that can run either way, is the first-order "
-          + "change \\(\\Delta_r G = 0\\).  At a boundary, with a species or a phase absent, a displacement can "
-          + "go one way only, and the minimum requires only that G not fall along it: "
-          + "\\(\\Delta_r G \\ge 0\\) for forming the absent one, with either the amount zero or "
-          + "\\(\\Delta_r G = 0\\).  That condition is a stability test and an inequality; solid carbon on the "
-          + "Declared pathways page is an instance, with graphite forming only where the gas has a carbon "
-          + "activity above one." },
-    ],
+    note: "Equality is equilibrium: no further change at fixed T and P lowers G.  What vanishes, "
+      + "for a reaction whose species are all present and that can run either way, is the first-order "
+      + "change \\(\\Delta_r G = 0\\).  At a boundary, with a species or a phase absent, a displacement can "
+      + "go one way only, and the minimum requires only that G not fall along it: "
+      + "\\(\\Delta_r G \\ge 0\\) for forming the absent one, with either the amount zero or "
+      + "\\(\\Delta_r G = 0\\).  That condition is a stability test and an inequality; solid carbon on the "
+      + "Declared pathways page is an instance, with graphite forming only where the gas has a carbon "
+      + "activity above one.",
   },
   {
     n: 10,

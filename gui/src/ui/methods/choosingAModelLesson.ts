@@ -252,7 +252,7 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "property-trust",
       toolLabel: "Property trust",
-      stepTitle: "Gibbs-Duhem equation",
+      stepTitle: "Gibbs-Duhem constraint on measured activity coefficients",
       body: "That chapter tests a set of measured points against the Gibbs-Duhem relation, a limit that a model must keep.",
     },
   },

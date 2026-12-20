@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 215,
-  "linkCount": 1355,
+  "linkCount": 1356,
   "chapterCount": 154,
   "concepts": [
     {
@@ -1862,7 +1862,7 @@
         },
         {
           "tool": "standard-state",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "equilibrium-landscapes",
@@ -9026,15 +9026,15 @@
         },
         {
           "concept": "partial-molar-property",
-          "in": "Gibbs-Duhem equation"
+          "in": "Gibbs-Duhem constraint on measured activity coefficients"
         },
         {
           "concept": "gibbs-duhem",
-          "in": "Gibbs-Duhem equation"
+          "in": "Gibbs-Duhem constraint on measured activity coefficients"
         },
         {
           "concept": "gibbs-energy",
-          "in": "Gibbs-Duhem equation"
+          "in": "Gibbs-Duhem constraint on measured activity coefficients"
         },
         {
           "concept": "antoine-equation",
@@ -13093,6 +13093,10 @@
         {
           "concept": "kirchhoff-relation",
           "in": "Standard reaction enthalpy at 298.15 K and at the process temperature"
+        },
+        {
+          "concept": "gibbs-energy",
+          "in": "Gibbs energy and equilibrium"
         },
         {
           "concept": "kirchhoff-relation",
