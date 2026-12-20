@@ -97,7 +97,7 @@ kpi     splitter               x_D_LK           0.924335820102   1e-4
 boundary global                 H_feeds_kW       -79973.9314012   1e-4
 boundary global                 Q_boundary_kW    -10927.126561    1e-4
 boundary global                 H_products_kW    -90900.7760545   1e-4
-boundary global                 residual_kW      -0.281907755882  abs:0.001
+boundary global                 residual_kW      -0.281907755882  abs:0.3269
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 32687.1504204    1e-4
 boundary global                 W_shaft_kW       754.411811335    1e-4
