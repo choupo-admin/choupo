@@ -163,7 +163,8 @@ double iapwsHeatCapacity(const Database& db, const std::string& record, double T
         Pref = ThermoPackageBuilder::build(d, db).Psat(0, 298.15);
         of = record;
     }
-    const PureFluidModel& pm = liquidProperty::referenceFluidModel("IAPWS95", 18.015268);
+    static const std::string equation = "IAPWS95";
+    const PureFluidModel& pm = liquidProperty::referenceFluidModel(equation, 18.015268);
     const double d = 0.01;
     return T * (pm.s_molarLiquid(T + d, Pref) - pm.s_molarLiquid(T - d, Pref)) / (2.0 * d);
 }

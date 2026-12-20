@@ -244,7 +244,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "cross-flow the rate of every element depends on the solid's moisture alone, because "
       + "its gas is fresh (ConvectiveDryer.H:85), and the engine takes the gas through the "
       + "element as plug flow, which gives the log-mean form (ConvectiveDryer.H:86; "
-      + "ConvectiveDryer.cpp:478).  How the counter-current march is solved, and the book "
+      + "ConvectiveDryer.cpp:515).  How the counter-current march is solved, and the book "
       + "equation numbers, are in Limits and sources.",
     formula: String.raw`\begin{aligned}
 S\,\frac{\mathrm{d}X}{\mathrm{d}\xi} &= -R\,A, \qquad R = k_Y\,(Y^{*}-Y)\,f(\Phi), \qquad \Phi = \frac{X-X_\mathrm{eq}}{X_c-X_\mathrm{eq}} \\
@@ -563,7 +563,7 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
     title: "Solution of the convective dryer's balances",
     body: "Counter-current flow does not know the exhaust, so the engine guesses the outlet "
       + "moisture and bisects on it until the gas arriving at the far end is the gas fed "
-      + "(ConvectiveDryer.cpp:576); co-current flow starts from known inlets.  The Theory Guide, "
+      + "(ConvectiveDryer.cpp:608); co-current flow starts from known inlets.  The Theory Guide, "
       + "section on continuous convective dryers, carries the equations with their book "
       + "equation numbers (Mujumdar 2006, Eq. 3.12 to 3.15, p. 57; Eq. 3.66 to 3.78, pp. 65 "
       + "and 66).  Mujumdar develops the three arrangements as the cases of his "

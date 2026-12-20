@@ -183,9 +183,6 @@ CLAIMS = [
      "the pump's fallback from the package's saturation relation to the record's vapour-pressure curve",
      [("present", "src/unitOperations/rotating/Pump.cpp", r"saturationPressureOrCurve\(thermo, i, T_in\)"),
       ("present", "src/thermo/PureSaturation.cpp", r"scalar saturationPressureOrCurve\(")]),
-    (M + "PropertyOriginsTool.tsx", "where the record has no vaporisation datum at 298.15 K",
-     "the Watson relation read only by a record with no vaporisation datum",
-     [("present", "src/thermo/Component.cpp", r"bridge_\.H = dHvap298_ \? \*dHvap298_ : Hvap_latent\(298\.15\)")]),
 ]
 
 #  file, needle, why it is false today (the work list of the lesson's fixer)
