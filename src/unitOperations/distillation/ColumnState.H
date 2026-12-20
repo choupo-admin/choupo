@@ -54,6 +54,7 @@ Description
 #include "core/Types.H"
 #include "unitOperations/distillation/ColumnDecanter.H"
 #include "unitOperations/distillation/ColumnLayout.H"
+#include "unitOperations/distillation/ColumnStageExchange.H"
 
 #include <atomic>
 #include <cstddef>
@@ -91,6 +92,9 @@ struct Continuation
     //    off (the row is clamped at 1e-300) under `newton legacy;`.
     bool    refuseFractions = true;
     bool    refuseQuotient  = true;
+    //  C1011: the fraction of the declared stage duties in force (1 = the declared column).
+    //  Written only between Newtons, by the stage-duty rung.
+    scalar  stageHeatScale  = 1.0;
 };
 
 struct TrialRecorder
@@ -146,6 +150,11 @@ struct ColumnEval
     //  ColumnSpec refuses it elsewhere).  nullptr = the reflux at the bubble point of y_D,
     //  every site bit for bit as before.  Read by the full MESH's stage-1 energy row only.
     const scalar*                 refluxT = nullptr;
+
+    //  C1011: what the case DECLARES on the stages (`operation.stageHeat`), read-only; nullptr =
+    //  nothing declared, every row bit for bit as before.  Read by the full MESH's interior
+    //  energy rows only (the key is refused elsewhere); the per-stage record is the residual's own.
+    const columnStageExchange::Declarations* exchange = nullptr;
 };
 
 //  The full MESH's own homotopy switches (C566 S6b): reaction on, K_a weight, ln offsets.

@@ -1659,6 +1659,24 @@ Wang-Henke / totalReflux / rateBased, with `reaction {}`, beside `efficiency {}`
 by the sizer when `pressureDesign` (gauge) is below P_N.  Published only when declared: profile column `P` [kPa],
 KPIs `P_top_bar`, `P_bottom_bar`.  `trayDrop 0` prints what a single pressure prints.
 
+**Heat on a stage** (side reboiler, side condenser, interheater, intercooler; C1011 S1; Theory Guide
+`sec:column-stage-heat`; witness `column45_side_reboiler_intercooler`).  `model fullMESH;` only:
+```
+operation { nStages 15; feedStage 8; refluxRatio 2.0; distillateRate 50 kmol/h; P 1.01325 bar;
+    stageHeat ( { name intercooler;  stage 4;  duty -150 kW; utility coolingWater; }     // negative cools
+                { name sideReboiler; stage 12; duty  300 kW; utility steamLP; } );        // positive heats
+}
+```
+`name`, `stage`, `duty` required, `utility` optional (inside the entry; else picked by the stage's temperature).
+Stages 2 to nStages-1.  Several entries on one stage add up.  The term is in that stage's energy row only;
+`Q_reboiler_kW = dH - Q_condenser_kW - sum of the stage duties`, checked against the reboiler's own envelope.
+Publishes `Q_<name>_kW`, `T_<name>`, a `columnParts` entry (kind `stageExchanger`), and the profile columns
+`V_kmol_h`, `L_kmol_h`, `Q_stage_kW` (the heat each interior stage took, read back).  In the energy balance, the
+second-law ledger (at the stage's T) and the utility allocation.  REFUSED by name: every other model; stage 1 under
+every condenser; the reboiler stage; a repeated name or one the column uses (`reboiler`, `condenser`, `top`,
+`bottom`, ...); an unknown key; `from <column>.<name>;` heat wires (not built).  The exchanger is not sized (said by
+the sizer).  A duty too large ends not converged and names the stage that ran dry and the nearest duty.
+
 **Murphree tray efficiency** (optional `operation { murphreeEfficiency <E>; }`, E > 0,
 every model: `WangHenke`, `simultaneous`, `fullMESH`).
 `y_j = E·K_j·x_j + (1−E)·y_{j+1}`, folded into an effective K with `y_{j+1}` lagged one

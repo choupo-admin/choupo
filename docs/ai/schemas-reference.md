@@ -248,6 +248,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `totalReflux` |   | object | — | Read only under `model totalReflux;`: no feed, no products. The c open degrees of freedom are closed by the boil-up (exactly one of `boil… |
 | `efficiency` |   | object | — | Computes each tray's Murphree efficiency from the `hydraulics` geometry, the tray traffic and the transport properties (AIChE correlation… |
 | `packing` |   | object | — | Under `model totalReflux;` replaces the trays by a packed bed: Rocha-Bravo-Fair holdup, pressure drop and flooding (IECR 32 (1993) 641, E… |
+| `stageHeat` |   | array[object] | — | `( { name <word>; stage <k>; duty <kW>; utility <word>; } ... )`: heat added to (positive) or removed from (negative) a stage: side reboi… |
 | `refluxReturn` |   | array[object] | — | `( { stage <k>; share <c>; } ... )`: the reflux is returned over trays by shares in [0, 1] summing to 1 (never the reboiler); stages abov… |
 
 ## `compactionFit`  (compactionFit operation)
@@ -434,6 +435,7 @@ Multistage distillation column with constant molar overflow. Solved by the seque
 | `totalReflux` |   | object | — | Read only under `model totalReflux;`: no feed, no products. The c open degrees of freedom are closed by the boil-up (exactly one of `boil… |
 | `efficiency` |   | object | — | Computes each tray's Murphree efficiency from the `hydraulics` geometry, the tray traffic and the transport properties (AIChE correlation… |
 | `packing` |   | object | — | Under `model totalReflux;` replaces the trays by a packed bed: Rocha-Bravo-Fair holdup, pressure drop and flooding (IECR 32 (1993) 641, E… |
+| `stageHeat` |   | array[object] | — | `( { name <word>; stage <k>; duty <kW>; utility <word>; } ... )`: heat added to (positive) or removed from (negative) a stage: side reboi… |
 | `refluxReturn` |   | array[object] | — | `( { stage <k>; share <c>; } ... )`: the reflux is returned over trays by shares in [0, 1] summing to 1 (never the reboiler); stages abov… |
 
 ## `dynamicCSTR`  (dynamicCSTR operation)

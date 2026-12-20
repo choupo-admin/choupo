@@ -722,6 +722,10 @@ std::vector<EquipmentSizing> ColumnSize::size(const std::string& unitName,
     for (const auto& pt : colParts.parts)
         if ((pt.kind == "condenser" || pt.kind == "reboiler") && !pt.dutyKpi.empty())
             exchangers.push_back({ pt.tag, pt.dutyKpi, pt.kind });
+        else if (pt.kind == "stageExchanger")          // C1011: said by name, never left out in silence
+            itemNotBuilt(unitName, pt.tag, "the exchanger of a `stageHeat` entry (stage "
+                + std::to_string(pt.stage) + ") is not sized yet: its duty is in the energy and utility"
+                  " reports, its area and cost are not.");
     for (const auto& e : exchangers)
     {
         const scalar* Q = have(e.kpi);

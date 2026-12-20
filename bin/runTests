@@ -98,7 +98,8 @@
 #  = `<model>.<property>.<statistic>`), `closure` (inside the top-level
 #  `"energyClosures"` model-boundary ledger, `name` = the unit), `utility`
 #  (inside the top-level `"utilityAllocation"` array, `name` = the unit and
-#  `key` = `<tier>.<utility>.<field>`, or `<tier>.<port>.unserved` for a duty
+#  `key` = `<tier>.<utility>.<field>` (`<utility>@<port>` for a second duty of
+#  the unit on one utility), or `<tier>.<port>.unserved` for a duty
 #  no catalogue utility can meet), `ledger` (inside the top-level
 #  `"transfers"` or `"energyLedger"` array -- the two choupoBatch CAMPAIGN
 #  ledgers; `name` = the material ledger's EDGE `<from>-><to>` or the energy
@@ -1080,6 +1081,11 @@ get_closure() {
 #     `name` is the unit, `key` is `<tier>.<utility>.<field>`,
 #     `<tier>.<port>.unserved` or `<tier>.<port>.carried` (port `-` when the
 #     entry declares none).
+#
+#     TWO DUTIES OF ONE UNIT ON ONE UTILITY (C1011): a column with a reboiler
+#     and a side reboiler both on steamLP has two entries under one key.  The
+#     first keeps the plain key; a later one names its port,
+#     `<tier>.<utility>@<port>.<field>`.
 get_utility() {
     local out="$1" unit="$2" key="$3"
     local tier util field
@@ -1087,6 +1093,7 @@ get_utility() {
     util=${key#*.}; util=${util%.*}
     awk -v u="$unit" -v t="$tier" -v w="$util" -v f="$field" '
         function norm(s) { gsub(/[ \t]+/, "_", s); return s }
+        BEGIN { if ((at = index(w, "@")) > 0) { wp = substr(w, at+1); w = substr(w, 1, at-1) } }
         /"utilityAllocation":/ {
             n = split($0, rec, /\}, *\{/)
             for (i = 1; i <= n; i++) {
@@ -1108,6 +1115,7 @@ get_utility() {
                 if (!alloc) continue
                 if (!match(rec[i], /"utility": "[^"]*"/)) continue
                 if (norm(substr(rec[i], RSTART+12, RLENGTH-13)) != w) continue
+                if (wp != "" && index(rec[i], "\"port\": \"" wp "\"") == 0) continue
                 if (match(rec[i], "\"" f "\": *-?[0-9][0-9.eE+-]*")) {
                     v = substr(rec[i], RSTART, RLENGTH); sub(/^"[^"]*": */, "", v)
                     print v; exit
@@ -2842,6 +2850,8 @@ auto_generate_raw() {
                     }
                     if (!match(rec[i], /"utility": "[^"]*"/)) continue
                     w = norm(substr(rec[i], RSTART+12, RLENGTH-13))
+                    if (taken[u, t, w]++ && match(rec[i], /"port": "[^"]+"/))
+                        w = w "@" norm(substr(rec[i], RSTART+9, RLENGTH-10))
                     split("duty_kW T kg_s eur_h", f, " ")
                     for (j = 1; j <= 4; j++) {
                         if (!match(rec[i], "\"" f[j] "\": *-?[0-9][0-9.eE+-]*")) continue
@@ -9336,6 +9346,18 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/cajgate.$$
+
+    # Heat on a stage (C1011 S1): the declared duty is on its own stage, once, in every ledger.  The judge is
+    # the same column with the liquid drawn, heated outside and returned through the flowsheet's recycle.
+    if gate_exec "$ROOT/bin/curate/check_column_stage_heat.py" > /tmp/cshgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "column-stage-heat-gate" "$(head -1 /tmp/cshgate.$$ | cut -c1-200)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_stage_heat.py)\n" "column-stage-heat-gate"
+        cat /tmp/cshgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/cshgate.$$
 
     # Murphree efficiency in the MESH rows (C538): simultaneous equals Wang-Henke at E = 0.7 as closely as at
     # E = 1 (total and partial condenser), E = 1 written out is the ideal stage, purity rises with E, the

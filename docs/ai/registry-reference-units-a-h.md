@@ -297,6 +297,11 @@ packing.Ch n
 packing.CP0 n
 packing.CL n
 packing.CV n
+stageHeat a<o>
+stageHeat[].name* s
+stageHeat[].stage* i >=2
+stageHeat[].duty* n [kW]
+stageHeat[].utility s
 refluxReturn a<o>
 refluxReturn[].stage* i >=1
 refluxReturn[].share* n >=0 <=1

@@ -38,6 +38,7 @@ License
 #define ColumnSpec_H
 
 #include "unitOperations/distillation/ColumnInternal.H"
+#include "unitOperations/distillation/ColumnStageExchange.H"
 
 #include <functional>
 #include <memory>
@@ -132,6 +133,7 @@ struct ColumnSpec
     //  (c_{N-1} = 0, sum 1); empty = the reflux returns to stage 1 (today).
     std::vector<scalar> refluxShare;
     bool    feedSplit = false;             // some feed declares `stages (...)`
+    columnStageExchange::Declarations exchange;   // C1011: `operation.stageHeat` (empty unless declared)
     ColumnReaction rx;                     // filled by readColumnReaction
 };
 

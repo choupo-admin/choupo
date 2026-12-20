@@ -1017,6 +1017,16 @@ std::vector<EnergyWire> resolveEnergyInputs(const DictPtr&                      
             continue;
         }
 
+        //  C1011: a stage duty of the column is not a heat port yet; said by name.
+        if (srcType == "distillationColumn" && srcDict->found("operation")
+            && srcDict->subDict("operation")->hasDictList("stageHeat"))
+            for (const auto& e : srcDict->subDict("operation")->lookupDictList("stageHeat"))
+                if (e->lookupWordOrDefault("name", "") == srcPort)
+                    throw std::runtime_error("Flowsheet: energyInput on unit '" + consumerName
+                        + "' reads `from " + from + "`, and '" + srcPort + "' is a `stageHeat` entry of"
+                          " the column.  A stage duty cannot be wired to another unit yet; only"
+                          " `condenser` and `reboiler` can.  Declare a `utility` in the entry instead.");
+
         // Locate the matching energyOutputs entry on the source.
         if (!srcDict->found("energyOutputs"))
             throw std::runtime_error("Flowsheet: source unit '" + srcUnit

@@ -743,8 +743,70 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
         }
         if (decant && decRes.split)
             columnDecanter::announceRefluxBoundary(dict->name(), thermo, decSpec, Ptop / 1.0e5, T[0], decRes.xReflux, verbosity);
+        //  THE REBOILER CLOSES THE COLUMN: one expression, read by the KPI and by the closure below.
+        //  C1011: the heat declared on the stages is not the reboiler's; its sum has one home
+        //  (columnStageExchange::otherDuties_kW).  Nothing declared: the same double as before.
+        scalar Q_reb = decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;
+        if (in.exchange) Q_reb -= columnStageExchange::otherDuties_kW(*in.exchange);
         kpis_["Q_condenser_kW"] = Q_cond;
-        kpis_["Q_reboiler_kW"]  = decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;
+        kpis_["Q_reboiler_kW"]  = Q_reb;
+        std::vector<columnStageExchange::StageExchange> exchanged;     // per stage, as the rows took it
+        if (in.exchange)
+        {
+            exchanged = columnStageExchange::record(*in.exchange, 1.0, N);
+            parts_.parts.clear();              // a recovery search publishes more than once
+            for (const auto& s : in.exchange->heat)
+            {
+                kpis_[columnStageExchange::kpiOf(s)]     = s.duty_kW;
+                kpis_[columnStageExchange::tempKpiOf(s)] = T[s.j];
+                ColumnPart p;
+                p.kind = "stageExchanger";  p.tag = s.name;
+                p.dutyKpi = columnStageExchange::kpiOf(s);
+                p.tempKpi = columnStageExchange::tempKpiOf(s);
+                p.stage   = static_cast<int>(s.j) + 1;
+                parts_.parts.push_back(std::move(p));      // solve() keeps them beside the condenser's graph
+                if (verbosity >= 1)
+                {
+                    std::ostringstream m;                      // leave std::cout's format as found
+                    m << std::setprecision(6) << "  [stage heat] " << s.name << ": " << s.duty_kW << " kW "
+                      << (s.duty_kW < 0.0 ? "(removed from" : "(added to") << " stage " << s.j + 1 << ", at "
+                      << T[s.j] << " K), inside that stage's energy balance.\n";
+                    std::cout << m.str();
+                }
+            }
+            //  EVERY INTERIOR STAGE'S HEAT, READ BACK from the solved state: what leaves the stage minus
+            //  what enters it, on the published vapour and the duty's own enthalpies.  It must be the
+            //  declared duty where one is declared and zero elsewhere (`check_column_stage_heat`).  Stage 1
+            //  and the reboiler have their own duties and read NaN here.
+            const auto hLst = [&](std::size_t j) {
+                return splitRan && splitIn[j]
+                    ? (1.0 - splitCtx.beta[j]) * hs.hLat(splitCtx.xI[j], T[j], Pstage[j])
+                      + splitCtx.beta[j] * hs.hLat(splitCtx.xII[j], T[j], Pstage[j])
+                    : hs.hLat(x[j], T[j], Pstage[j]);
+            };
+            std::vector<scalar> Qst(N, std::numeric_limits<scalar>::quiet_NaN()), Vk(N), Lk(N);
+            for (std::size_t j = 0; j < N; ++j) { Vk[j] = V[j] * 3600.0;  Lk[j] = L[j] * 3600.0; }
+            for (std::size_t j = 1; j + 1 < N; ++j)
+            {
+                scalar hIn = L[j-1] * hLst(j-1)
+                           + V[j+1] * hs.hVat(normalisedY(yPub[j+1]), T[j+1], Pstage[j+1]);
+                for (const auto& r : feedRecords)
+                {
+                    scalar Fj = (r.split.empty() && r.j == j) ? r.F : 0.0;
+                    for (const auto& [js, phi] : r.split) if (js == j) Fj += phi * r.F;
+                    if (Fj <= 0.0) continue;
+                    hIn += r.state
+                        ? feedEnthalpy(*r.state, Fj, r.T, r.P > 0.0 ? r.P : Pstage[j], r.z, thermo, hs)
+                        : Fj * hs.hQualityAt(1.0 - r.q, r.z, r.T, Pstage[j]);
+                }
+                if (in.refluxShare) hIn += (*in.refluxShare)[j] * R * D * hs.hL(xD, dStream.T);
+                Qst[j] = (L[j] + Udraw[j]) * hLst(j)
+                       + (V[j] + Wdraw[j]) * hs.hVat(normalisedY(yPub[j]), T[j], Pstage[j]) - hIn;
+            }
+            profile_.columns["V_kmol_h"]   = Vk;
+            profile_.columns["L_kmol_h"]   = Lk;
+            profile_.columns["Q_stage_kW"] = Qst;
+        }
         //  THE TOP'S INTERNAL STREAMS (C589): the numbers this site holds,
         //  handed to the one helper; the sizer and the layout read the result.
         {
@@ -833,10 +895,12 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
                       + std::abs(hLN) + std::abs(hFr);
             }
             closures_.clear();
-            closures_.push_back(reboilerClosure(decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater
-                                                                              : dH - Q_cond, Q_own, fullMesh,
+            closures_.push_back(reboilerClosure(Q_reb, Q_own, fullMesh,
                                                 terms,
                                                 "a column of fewer than two stages"));
+            if (in.exchange)
+                closures_.back().rule = "Q_reboiler = dH(streams) - Q_condenser - the declared stage duties:"
+                                        " the column's whole first law, closed by the reboiler";
             if (Q_own) kpis_["Q_reboiler_ownEnvelope_kW"] = *Q_own;
             //  THE BOTTOM'S INTERNAL STREAMS (C589 slice 3a): only where the
             //  reboiler stage has no feed and no draw of its own, so that
@@ -895,7 +959,8 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
                     const sVector yp = normalisedY(yPub[j+1]);
                     const scalar a = L[j-1] * hLsp(j-1), b = V[j+1] * hs.hVat(yp, T[j+1], Pstage[j+1]);
                     const scalar d = (L[j] + Udraw[j]) * hLsp(j), e = (V[j] + Wdraw[j]) * hs.hVat(yj, T[j], Pstage[j]);
-                    worst = std::max(worst, std::abs(a + b + hf - d - e));
+                    const scalar q = exchanged.empty() ? 0.0 : exchanged[j].Q;      // C1011
+                    worst = std::max(worst, std::abs(q == 0.0 ? a + b + hf - d - e : a + b + hf + q - d - e));
                     terms = std::max(terms, std::abs(a) + std::abs(b) + std::abs(hf) + std::abs(d) + std::abs(e));
                 }
                 c.check      = "the stage energy rows re-read from the published profile with the two-liquid price";
