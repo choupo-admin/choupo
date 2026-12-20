@@ -332,10 +332,36 @@ describe("the lesson", () => {
     const formula = COLUMN_NETWORK_STEPS.find((s) => s.title === "Shortcut sizing")!.formula!;
     for (const lit of ["54.4", "117.2", "0.206"]) expect(formula).toContain(lit);
   });
-  it("the shipped extractive case runs the full MESH today; its record was made on constant molar overflow", () => {
+  it("the shipped extractive case runs the full MESH and the chapter says its record is of that model", () => {
     const fsd = read("tutorials/steady/distillation/column23_extractive_ethanol_water_glycol/system/flowsheetDict");
     expect(fsd).toMatch(/model\s+fullMESH;/);
-    expect(COLUMN_NETWORK_LIMITS.find((l) => l.id === "cmo-duty")!.body).toContain("since been moved to the full MESH");
+    const lim = COLUMN_NETWORK_LIMITS.find((l) => l.id === "solver-model")!.body;
+    expect(lim).toContain("recorded with the full MESH model");
+    expect(lim).toContain("equals it");
+    //  the defect this holds: prose that still tells the constant-molar-overflow story of the old record
+    const step3 = COLUMN_NETWORK_STEPS.find((s) => s.title === "Vapour load and reboiler duty")!.body;
+    expect(step3).toContain("are one number");
+    for (const row of [RECORD.column23.base, ...RECORD.column23.reflux, ...RECORD.column23.recovery])
+      if (didConverge(row))
+        expect(Math.abs(row.Qreb_extractive_envelope_kW! - row.Qreb_extractive_kW!)).toBeLessThan(1e-6 * row.Qreb_extractive_kW!);
+  });
+  it("Example 11's recovery rows: every converged run at the shortcut's reflux leaks water; the intermediate reflux keeps the purity", () => {
+    const ship = shippedRecovery();
+    const low = recoveryRows().filter((r) => r.R2! <= 0.5 && didConverge(r));
+    expect(low.length).toBeGreaterThan(3);
+    for (const r of low) {
+      expect(r.water_in_recycle!, r.tag).toBeGreaterThan(1e4 * ship.water_in_recycle!);
+      expect(r.xD_ethanol!, r.tag).toBeLessThan(ship.xD_ethanol! - 1e-3);
+      expect(r.Qreb_recovery_kW!, r.tag).toBeLessThan(ship.Qreb_recovery_kW!);
+    }
+    const mid = recoveryRows().find((r) => r.R2 === 1.0 && r.N2 === 20 && r.feedStage2 === ship.feedStage2)!;
+    expect(didConverge(mid)).toBe(true);
+    expect(mid.Qreb_recovery_kW!).toBeLessThan(0.8 * ship.Qreb_recovery_kW!);
+    expect(Math.abs(mid.xD_ethanol! - ship.xD_ethanol!)).toBeLessThan(1e-5);
+    expect(mid.water_in_recycle!).toBeLessThan(1e-5);
+    const body = COLUMN_NETWORK_STEPS.find((s) => s.title === "Shipped designs and the procedure")!.body;
+    expect(body).toContain("stops without converging");
+    expect(body).not.toContain("purity unchanged");
   });
   it("holds the lesson's two engine claims to the tree", () => {
     for (const c of ["column23_extractive_ethanol_water_glycol", "column24_pressure_swing_acetone_methanol"]) {
@@ -395,6 +421,12 @@ describe("the page prints the record's numbers", () => {
     expect(out).toContain("data-column-network-figure");
     expect(out).toContain("data-column-network-heuristics");
     expect(out).toContain("data-lesson-quiz");
+  });
+  it("Example 11 draws the procedure's point as failed, its converged neighbour and the intermediate reflux", () => {
+    for (const row of ["procedureFailed", "procedureNeighbour", "intermediateReflux"])
+      expect(out, row).toContain(`data-column-network-row="${row}"`);
+    expect(out).toContain("the run stopped without converging");
+    expect(out).not.toContain("differs from the duty");
   });
   it("is a handbook chapter: the opening paragraph, the figure before the first section, no lead, no anchor tag, no gate", () => {
     expect(out).toContain("data-handbook-opening");

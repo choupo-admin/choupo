@@ -397,8 +397,9 @@ function ExampleVapour(): JSX.Element {
         <Chip color="gray">pressure-swing pair, base run: reboilers {f(b24.Qreb_lp_kW, 0)} + {f(b24.Qreb_hp_kW, 0)} = {f(totalReboiler24(b24), 0)} kW</Chip>
       </Group>
       <Text size="xs" c="dimmed">
-        The record of the extractive plant was made with the simultaneous model at constant molar overflow,
-        so its top vapour is (R + 1) D exactly and the reboiler&apos;s own envelope differs from the duty. The
+        The record of the extractive plant was made with the full MESH model: the reboiler&apos;s own
+        envelope on the stage traffic equals the duty of the overall first law, which is the check that the
+        stage energy balances close. The top vapour (R + 1) D is the balance around the total condenser. The
         duty per unit of vapour is each column&apos;s own: it carries the latent heat of the mixture boiling
         at the base and the sensible heat of the bottoms. A minimum vapour for the extractive column is
         left blank on purpose: Underwood&apos;s constant volatility is invalid across its azeotrope.
@@ -790,6 +791,11 @@ function ExampleShipped(): JSX.Element {
   const base = RECORD.column23.base;
   const rec = shippedRecovery();
   const proc = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === 5);
+  const rmin = shortcutRows()[0]!.R_min!;
+  //  the converged neighbour of the procedure's point (same reflux and stages, feed on the shipped stage)
+  //  and the intermediate reflux on the shipped column
+  const near = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === rec.feedStage2);
+  const mid = recoveryRows().find((r) => r.R2 === 1.0 && r.N2 === 20 && r.feedStage2 === rec.feedStage2);
   const wrongFeed = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === 15);
   const r1 = refluxRows().find((r) => r.R1 === 1.0);
   const nf = feedStageRows().find((r) => r.feedStage === 34);
@@ -807,14 +813,29 @@ function ExampleShipped(): JSX.Element {
             <Table.Th>measured consequence</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             {proc && didConverge(proc) && (
-              <Table.Tr><Table.Td>Recovery column: R = {f(proc.R2, 2)} (about {f(proc.R2! / shortcutRows()[0]!.R_min!, 2)} R_min), feed stage {proc.feedStage2}</Table.Td>
+              <Table.Tr><Table.Td>Recovery column: R = {f(proc.R2, 2)} (about {f(proc.R2! / rmin, 2)} R_min), feed stage {proc.feedStage2}</Table.Td>
                 <Table.Td>Q_reb {f(rec.Qreb_recovery_kW, 1)} kW; plant x_D {f(rec.xD_ethanol, 5)}</Table.Td>
                 <Table.Td>Q_reb {f(proc.Qreb_recovery_kW, 1)} kW; plant x_D {f(proc.xD_ethanol, 5)}</Table.Td>
                 <Table.Td>recovery reboiler {signed(percentChange(rec.Qreb_recovery_kW!, proc.Qreb_recovery_kW!))} %</Table.Td></Table.Tr>)}
+            {proc && !didConverge(proc) && (
+              <Table.Tr data-column-network-row="procedureFailed"><Table.Td>Recovery column by the procedure: R = {f(proc.R2, 2)} (about {f(proc.R2! / rmin, 2)} R_min), feed stage {proc.feedStage2}</Table.Td>
+                <Table.Td>Q_reb {f(rec.Qreb_recovery_kW, 1)} kW; plant x_D {f(rec.xD_ethanol, 6)}</Table.Td>
+                <Table.Td>the run stopped without converging (recorded as failed)</Table.Td>
+                <Table.Td>the shortcut&apos;s point is a starting point; the rigorous run is the judge</Table.Td></Table.Tr>)}
+            {near && didConverge(near) && (
+              <Table.Tr data-column-network-row="procedureNeighbour"><Table.Td>The same reflux, R = {f(near.R2, 2)}, with the feed on the shipped stage {near.feedStage2}</Table.Td>
+                <Table.Td>Q_reb {f(rec.Qreb_recovery_kW, 1)} kW; plant x_D {f(rec.xD_ethanol, 6)}; water in the recycle {e(rec.water_in_recycle, 2)}</Table.Td>
+                <Table.Td>Q_reb {f(near.Qreb_recovery_kW, 1)} kW; plant x_D {f(near.xD_ethanol, 6)}; water in the recycle {e(near.water_in_recycle, 2)}</Table.Td>
+                <Table.Td>recovery reboiler {signed(percentChange(rec.Qreb_recovery_kW!, near.Qreb_recovery_kW!))} %; the recycle carries the water to the extractive column</Table.Td></Table.Tr>)}
+            {mid && didConverge(mid) && (
+              <Table.Tr data-column-network-row="intermediateReflux"><Table.Td>Recovery column: R = {f(mid.R2, 2)} (about {f(mid.R2! / rmin, 2)} R_min), feed stage {mid.feedStage2}</Table.Td>
+                <Table.Td>Q_reb {f(rec.Qreb_recovery_kW, 1)} kW; plant x_D {f(rec.xD_ethanol, 6)}; water in the recycle {e(rec.water_in_recycle, 2)}</Table.Td>
+                <Table.Td>Q_reb {f(mid.Qreb_recovery_kW, 1)} kW; plant x_D {f(mid.xD_ethanol, 6)}; water in the recycle {e(mid.water_in_recycle, 2)}</Table.Td>
+                <Table.Td>recovery reboiler {signed(percentChange(rec.Qreb_recovery_kW!, mid.Qreb_recovery_kW!))} %</Table.Td></Table.Tr>)}
             {wrongFeed && didConverge(wrongFeed) && (
-              <Table.Tr><Table.Td>The same recovery column with its feed on stage {wrongFeed.feedStage2}</Table.Td>
-                <Table.Td>plant x_D {f(rec.xD_ethanol, 5)}</Table.Td>
-                <Table.Td>plant x_D {f(wrongFeed.xD_ethanol, 5)}; water in the recycle {e(wrongFeed.water_in_recycle, 2)}</Table.Td>
+              <Table.Tr><Table.Td>Recovery column at R = {f(wrongFeed.R2, 2)} with its feed on stage {wrongFeed.feedStage2}</Table.Td>
+                <Table.Td>plant x_D {f(rec.xD_ethanol, 6)}</Table.Td>
+                <Table.Td>plant x_D {f(wrongFeed.xD_ethanol, 6)}; water in the recycle {e(wrongFeed.water_in_recycle, 2)}</Table.Td>
                 <Table.Td>the recovery column&apos;s feed stage costs the plant its purity</Table.Td></Table.Tr>)}
             {r1 && (
               <Table.Tr><Table.Td>Extractive column: R = {f(r1.R1, 1)} instead of {f(base.R1, 1)}</Table.Td>
@@ -836,7 +857,10 @@ function ExampleShipped(): JSX.Element {
       <Text size="xs" c="dimmed">
         The extractive plant was fixed by scaling a textbook example and sweeping the solvent for purity;
         the pressure-swing design is a published optimum scaled to 100 kmol/h, which the procedure leaves
-        as it is, and the pressure row is the page&apos;s addition. The changed column is better, short of optimal.
+        as it is, and the pressure row is the page&apos;s addition. On the recovery column the reflux near the
+        shortcut&apos;s minimum is judged by the rigorous plant: its own point is listed as failed in the
+        feed-stage example with the engine&apos;s message, and its converged neighbours leave water in the
+        recycled glycol. The row at the intermediate reflux is better than the shipped column, short of optimal.
       </Text>
       <RecordedLine run={RUN23} />
       <RecordedLine run={RUN24} />

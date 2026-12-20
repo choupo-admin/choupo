@@ -146,7 +146,10 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
       + "different mixtures or carry a large sensible load: the reboiler of an "
       + "extractive column also heats the circulating solvent to the base temperature, "
       + "and the base of a recovery column boils the solvent itself. The example prints "
-      + "both measures for the extractive plant, with the duty per unit of top vapour.",
+      + "both measures for the extractive plant, with the duty per unit of top vapour. "
+      + "Both recorded plants run the full MESH model, so the example's reboiler duty and "
+      + "the reboiler's own envelope are one number: the check that the stage energy "
+      + "balances of the run close.",
     formula: String.raw`\begin{aligned}
 V &= (R + 1)\,D, \qquad V_\mathrm{min} = (R_\mathrm{min} + 1)\,D\\[6pt]
 Q_\mathrm{reb} &= \Delta H - Q_\mathrm{cond}, \qquad
@@ -432,17 +435,26 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
       + "test the procedure of the preceding sections. The extractive plant's stage "
       + "counts and reflux ratios were scaled from a textbook example of another system, "
       + "its solvent ratio swept for purity (not for cost), and its feed stages declared "
-      + "without a sweep. Applying the procedure to its recovery column (a reflux from "
-      + "the shortcut's minimum, the feed stage by sweep) cuts that column's reboiler "
-      + "duty with the plant's product purity unchanged to the precision of the table, "
-      + "and the same table shows what a wrong feed stage costs the whole plant. The "
+      + "without a sweep. The procedure's design for its recovery column is a reflux at a "
+      + "low multiple of the shortcut's minimum, with the feed stage found by sweep, and "
+      + "the rigorous plant is its judge. At the procedure's own point the run stops "
+      + "without converging and is listed with the engine's message. Every converged "
+      + "neighbour at that reflux (the feed a few stages up or down, a shorter column, a "
+      + "slightly lower reflux) cuts the recovery reboiler and leaves water in the glycol "
+      + "that returns, and the extractive column pays for that water in product purity. "
+      + "A reflux between the shortcut's and the shipped one keeps part of the saving "
+      + "with the recycle nearly as dry as shipped. The shortcut sizes one column to its "
+      + "own key recoveries; a recycle carries whatever that column lets through to the "
+      + "column that depends on it, so the shortcut's design is a starting point and the "
+      + "rigorous run of the whole plant decides. The "
       + "pressure-swing pair is a published design that is already the product of an "
       + "optimisation, and the procedure leaves it as it is; the pressure row shows how "
       + "its duties move with the one variable the design left at a round value. The "
       + "example sets the shipped design against the changed one, row by row, with the "
       + "measured consequence.",
-    note: "The changed design is better than the shipped one on the column it touched; "
-      + "with one variable moved at a time and no annual cost it is short of an optimum.",
+    note: "The row at the intermediate reflux betters the shipped design on the column it "
+      + "touched; with one variable moved at a time and no annual cost it is short of an "
+      + "optimum.",
   },
 ];
 
@@ -469,8 +481,8 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
     id: "not-an-optimum",
     title: "One variable at a time.",
     body: "The page moves one variable and holds the others, and it carries no annual "
-      + "cost. A design chosen by the procedure beats the shipped one on the column it "
-      + "touched, and it is not the cheapest plant.",
+      + "cost. The changed designs that converge trade reboiler duty against product "
+      + "purity, and the cheapest plant is outside what these rows decide.",
   },
   {
     id: "thermo-quality",
@@ -482,14 +494,14 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
       + "not their third figure; each case's README says the same.",
   },
   {
-    id: "cmo-duty",
-    title: "Constant molar overflow in the extractive plant's record.",
-    body: "The extractive plant's runs were recorded with the simultaneous model at "
-      + "constant molar overflow: a duty is the column's overall first law, the stage "
-      + "traffic is the assumed one, and the reboiler's own envelope printed beside the "
-      + "duty differs from it. The shipped case has since been moved to the full MESH "
-      + "model, on which the two agree; its header gives the duties of that model. The "
-      + "pressure-swing pair's record is the full MESH model.",
+    id: "solver-model",
+    title: "Solver model of the two records.",
+    body: "Both plants' runs were recorded with the full MESH model, which solves the "
+      + "stage energy balances with the material balances and the equilibrium: a "
+      + "reboiler duty is the column's overall first law, and the reboiler's own "
+      + "envelope on the stage traffic, printed beside it, equals it. An earlier record "
+      + "of the extractive plant was made at constant molar overflow; every number of "
+      + "that plant on this page is of the full MESH record.",
   },
   {
     id: "sequencing-not-computed",
@@ -520,8 +532,10 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
     title: "Swept points without convergence.",
     body: "A point whose recycle or column did not converge is recorded as failed with "
       + "the engine's message and listed under its sweep; it is absent from the curves. "
-      + "A failed point is a limit of the engine's robustness on that change, not a "
-      + "statement about the plant.",
+      + "A failed point is a limit of the engine's robustness on that change, from the "
+      + "case's own starting profile, and it leaves open whether a steady state exists "
+      + "there: the recovery column's point at the shortcut's reflux is one of them, "
+      + "with converged runs on both sides of its feed stage.",
   },
 ];
 
@@ -599,7 +613,9 @@ export const COLUMN_NETWORK_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "The shortcut freezes one relative volatility; where a split is easy and the "
-      + "volatility is large it is a sound first design, and at an azeotrope the volatility "
+      + "volatility is large it is a sound starting point, which the rigorous run of the "
+      + "whole plant then judges (in the recorded plant a reflux near the shortcut's "
+      + "minimum leaves water in the recycled glycol); at an azeotrope the volatility "
       + "falls to one and the rigorous curve replaces it.",
   },
   {
