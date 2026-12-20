@@ -289,7 +289,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     ],
     note: "For a compressor or a pump the efficiency is the inverse ratio, the isentropic work over the "
       + "work supplied.  The entropy generated, multiplied by the temperature of the environment, is the "
-      + "work lost; the chapters Entropy and {@exergy|Exergy} take the subject from here.",
+      + "work lost; the chapters on entropy and {@exergy|exergy} take the subject from here.",
   },
   {
     n: 7,

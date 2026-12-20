@@ -5,7 +5,7 @@
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
 plant-cost	limits/estimate-class	estimate-class	D1	debt	no	the limit is titled after the concept homed in front-end-loading (C747 leftovers); a slice of C720 retitles it by what is local (the class of this chapter's routes)
 column-control	limits/relative-gain	relative-gain-array	D1	debt	no	the limit is titled after a term of the concept homed in loop-placement (C747 leftovers); a slice of C720 retitles it by what is local
-# D2 (47)
+# D2 (48)
 fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
 four-ways-mixture	nrtl-record-of-the-pair	nrtl	D2	restated	no	the chapter evaluates four models on one record with the home's tau, G and ln gamma; marked
 four-ways-mixture	unifac-on-the-pair	unifac	D2	restated	no	one line, ln gamma = combinatorial + residual, the chapter compares four models with it; marked
@@ -53,6 +53,7 @@ heat-between-two-streams	integrated-forms-log-mean-difference-and-effectiveness	
 compressor-choice	duty-inlet-volume-flow-pressure-ratio-and-head	isentropic-temperature-exponent	D2	restated	yes	a is the first of the two exponents of the head the sheet prints per stage (m = a/eta_p); marked (C720 8.9)
 equilibrium-moisture	free-moisture	characteristic-drying-curve	D2	restated	no	the n = 1 solution X(t) of the falling rate is the curve the chapter's witness run is read against; marked (C720 8.9)
 dryer-diagnosis	time-limited-operation	spray-residence-time	D2	restated	no	t_res = H/v_p opens the particle-velocity relations (v_p, Stokes) the time-limited diagnosis evaluates; marked (C720 8.9)
+dryer-diagnosis	remedies-by-limit	characteristic-drying-curve	D2	restated	no	the step writes the rate law R = R_c f(Phi) of the home as the local rate of the dryer march it explains; marked (C720 8.9)
 adsorption-isotherms	concentration-and-loading	batch-solute-balance	D2	restated	yes	the flask balance gives each laboratory point q from c, the quantity the page's regression takes; marked (C720 8.9)
 one-flux-many-units	flux-laws-of-the-engine-s-unit-operations	linear-driving-force	D2	restated	yes	one row of the table of the engine's flux laws, with the three-resistance constant of the fixed bed; marked in the glossary (C720 8.9)
 tank-response	the-same-experiment-in-frequency	first-order-frequency-response	D2	restated	no	the amplitude ratio and phase at omega tau = 1 are the numbers the recorded engine run of the step is compared with; marked (C720 8.9)
