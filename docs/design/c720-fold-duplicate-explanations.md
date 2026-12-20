@@ -1108,6 +1108,24 @@ now exist), the five D1 `debt` rows (retitle when each chapter is next
 edited), and the canonical-form slice of section 8.9.  Nothing is built
 beyond F5d; no number of the engine moves.
 
+### F7 -- the reading of the pairs of score 5 or more (2026-12-20)
+
+`docs/reviews/2026-12-20-c720-f7-reading.md`.  Measured again on the merge of
+the same day: 215 concepts, 2353 sections, 324 flagged pairs, 103 of score 5
+or more in 87 sections, 84 pairs (85 sections) outside the debt file, all
+read in full.  Classes of section 1.3 by section: A 1, B 20, C 1, D 44, E 9,
+F 10.  Folded: `standard-state` "Gibbs energy and equilibrium" (the
+derivation of dG <= 0, class A; the home's derivation stands alone) and
+`property-trust` step 5 retitled "Gibbs-Duhem constraint on measured
+activity coefficients" (class C).  The reading found one pair of twins
+outside the declared concepts (`relaxation` step 1 and `wegstein` step 3,
+the loop gain of a recycle) and re-measured section 8.9: of its 22
+equations only the two drying bases have a home that rule D2 sees; two more
+(`G = \sum n_i \mu_i`, the log-mean difference) have a home that the
+canonical form hides (subscript braces, an `aligned` block).  Remaining: the
+homes listed in that file, the canonical-form slice, the five D1 `debt`
+rows, the 221 flagged pairs under score 5.
+
 ## Appendix A -- the measurement, reproducible
 
 Two files, both read-only.  The first asks the bundler for the sections (the
