@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
   steamCycleEquipmentFacts -- BACKLOG C1005 slice S1c.  What these tests hold:
-    (a) the recorded base rows (boiler 1.5 mol/s, condenser 293.15 K, air 1 %,
+    (a) the recorded base rows (boiler 1.5 mol of gas per mol of water (100 kg/s of steam), condenser 293.15 K, air 1 %,
         steam 85 kmol/h) equal the shipped goldens (`expected`) to 1e-9
         (compositions to 1e-8: the golden prints them at 12 digits);
     (b) rankine05's feedwater state: the three water duties sum to that case's
@@ -33,7 +33,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { applyScalarOverride } from "../src/case/methodRun";
 import {
-  CONSTANTS, GAS_FLOOR_MOL_S, GAS_GRID_MOL_S, GAS_KNOB_MIN_MOL_S, FEEDWATER_T_K, OWN_GAS_MOL_S,
+  CONSTANTS, GAS_FLOOR_PER_WATER, GAS_GRID_PER_WATER, GAS_KNOB_MIN_PER_WATER, FEEDWATER_T_K, OWN_GAS_PER_WATER,
   airFractionOverrides, airFractionsOffered, boilerRow, condenser02Row, condenser03Row, coolantOffered,
   coolantOverrides, crossedExhibit, deaeratorRow, deaeratorRows, gasFlowOffered, gasFlowOverrides,
   rankine05Row, residualVentProduct, steamOverrides,
@@ -57,9 +57,9 @@ const near = (a: number, b: number, rel: number) => Math.abs(a - b) <= rel * Mat
 const text = (c: string, f: string) => readFileSync(resolve(STEADY, c, f), "utf8");
 
 describe("recorded base rows equal the shipped goldens", () => {
-  it("boiler at 1.5 mol/s: every section and gas heater row, the stream temperatures", () => {
+  it("boiler at 1.5 mol of gas per mol of water: every section and gas heater row, the stream temperatures", () => {
     const g = golden(CASE.boiler);
-    const r = boilerRow(OWN_GAS_MOL_S)!;
+    const r = boilerRow(OWN_GAS_PER_WATER)!;
     for (const u of ["economiser", "evaporator", "superheater"] as const) {
       const s = r.sections[u];
       for (const k of ["Q_kW", "Q_latent_kW", "Q_sensible_kW", "T_in", "T_out", "Tsat"] as const) {
@@ -121,51 +121,54 @@ describe("rankine05's feedwater state (R9)", () => {
     const g = golden(CASE.r05);
     expect(near(x.golden_boiler_Q_kW, g.get("kpi/boiler/Q_kW")!, 1e-12)).toBe(true);
     expect(near(x.feedwater_T_K, g.get("kpi/boiler/T_in")!, 1e-12)).toBe(true);
+    // rankine05 runs 1 mol/s of water, the boiler case 100 kg/s: the comparison is per mol/s of water
+    const W = CONSTANTS.water_mol_s;
     const sum = x.row.sections.economiser.Q_kW + x.row.sections.evaporator.Q_kW + x.row.sections.superheater.Q_kW;
-    expect(near(sum, g.get("kpi/boiler/Q_kW")!, 1e-8), `${sum} vs ${g.get("kpi/boiler/Q_kW")}`).toBe(true);
+    expect(near(sum / W, g.get("kpi/boiler/Q_kW")!, 1e-8), `${sum / W} vs ${g.get("kpi/boiler/Q_kW")}`).toBe(true);
     expect(near(x.row.water_Q_kW, sum, 1e-12)).toBe(true);
-    // the latent part is the same row as rankine05's Q_latent_kW
-    expect(near(x.row.sections.evaporator.Q_latent_kW, g.get("kpi/boiler/Q_latent_kW")!, 1e-8)).toBe(true);
+    // the latent part is the same row as rankine05's Q_latent_kW, per mol/s
+    expect(near(x.row.sections.evaporator.Q_latent_kW / W, g.get("kpi/boiler/Q_latent_kW")!, 1e-8)).toBe(true);
     expect(x.row.stack_above_feedwater).toBe(true);
   });
 });
 
 describe("the gas-flow floor (R4)", () => {
   it("every offered row keeps the stack at or above the feedwater; none is below the floor", () => {
-    expect(GAS_KNOB_MIN_MOL_S).toBeGreaterThanOrEqual(GAS_FLOOR_MOL_S);
-    expect(GAS_KNOB_MIN_MOL_S - GAS_FLOOR_MOL_S).toBeLessThan(CONSTANTS.gas_step_mol_s);
-    expect(Math.min(...GAS_GRID_MOL_S)).toBe(GAS_KNOB_MIN_MOL_S);
-    for (const g of GAS_GRID_MOL_S) {
+    expect(GAS_KNOB_MIN_PER_WATER).toBeGreaterThanOrEqual(GAS_FLOOR_PER_WATER);
+    expect(GAS_KNOB_MIN_PER_WATER - GAS_FLOOR_PER_WATER).toBeLessThan(CONSTANTS.gas_step_per_water);
+    expect(Math.min(...GAS_GRID_PER_WATER)).toBe(GAS_KNOB_MIN_PER_WATER);
+    for (const g of GAS_GRID_PER_WATER) {
       const r = boilerRow(g)!;
       expect(r, `gas ${g}`).not.toBeNull();
       expect(r.rc).toBe(0);
       expect(r.stack_T_K, `gas ${g}`).toBeGreaterThanOrEqual(FEEDWATER_T_K);
       expect(gasFlowOffered(g)).toBe(true);
     }
-    expect(OWN_GAS_MOL_S).toBeGreaterThanOrEqual(GAS_KNOB_MIN_MOL_S);
+    expect(OWN_GAS_PER_WATER).toBeGreaterThanOrEqual(GAS_KNOB_MIN_PER_WATER);
   });
   it("the writer refuses a flow below the floor, and writes nothing at the case's own", () => {
     for (const g of [1.0, 1.3, 1.39, 1.3999]) {
       expect(gasFlowOffered(g), `${g}`).toBe(false);
       expect(() => gasFlowOverrides(g), `${g}`).toThrow();
     }
-    expect(gasFlowOverrides(OWN_GAS_MOL_S)).toEqual([]);
+    expect(gasFlowOverrides(OWN_GAS_PER_WATER)).toEqual([]);
     const o = gasFlowOverrides(2);
     expect(o.map((x) => x.key)).toEqual(["N2", "O2", "CO2"]);
-    expect(near(o[0]!.value, 1.74, 1e-12)).toBe(true);
-    expect(near(o.reduce((s, x) => s + x.value, 0), 2, 1e-12)).toBe(true);
+    const W = CONSTANTS.water_mol_s;
+    expect(near(o[0]!.value, 1.74 * W, 1e-9)).toBe(true);
+    expect(near(o.reduce((s, x) => s + x.value, 0), 2 * W, 1e-9)).toBe(true);
   });
   it("the crossed exhibit is the one recorded row below the feedwater, labelled, and the engine says nothing", () => {
     const c = crossedExhibit();
     expect(c.label).toMatch(/CROSSED/);
     expect(c.label).toMatch(/C1008/);
-    expect(c.row.gas_mol_s).toBeLessThan(GAS_FLOOR_MOL_S);
+    expect(c.row.gas_per_water).toBeLessThan(GAS_FLOOR_PER_WATER);
     expect(c.row.rc).toBe(0);
     expect(c.row.stack_above_feedwater).toBe(false);
     expect(c.row.stack_T_K).toBeLessThan(FEEDWATER_T_K);
     expect(c.row.laws.secondLaw).toBe("HOLDS");
     expect(c.row.laws.energy).toBe("HOLDS");
-    expect(GAS_GRID_MOL_S).not.toContain(c.row.gas_mol_s);
+    expect(GAS_GRID_PER_WATER).not.toContain(c.row.gas_per_water);
   });
 });
 
@@ -191,7 +194,7 @@ describe("the deaerator: residual inversely proportional to the vent (R11)", () 
 
 describe("what the pictures read twice: one number", () => {
   it("T-Q water line ends at the total duty; shares sum to one; gas line starts at the stack", () => {
-    for (const g of GAS_GRID_MOL_S) {
+    for (const g of GAS_GRID_PER_WATER) {
       const r = boilerRow(g)!;
       const w = r.tq.water;
       expect(near(w[w.length - 1]!.Q_kW, r.water_Q_kW, 1e-9), `gas ${g}`).toBe(true);
@@ -241,11 +244,11 @@ describe("live scalar overrides on stream-state values and dictionary keys", () 
       return out;
     };
     const gas = apply(CASE.boiler, gasFlowOverrides(2));
-    expect(gas["0/flueHot"]).toMatch(/N2\s+1\.74\s+mol\/s;/);
+    expect(gas["0/flueHot"]).toMatch(/N2\s+9658\.6182\s+mol\/s;/);
     const cool = apply(CASE.cond02, coolantOverrides(303.15));
     expect(cool["system/flowsheetDict"]).toMatch(/T_in\s+303\.15\s+K;/);
     const air = apply(CASE.cond03, airFractionOverrides(0.02));
-    expect(air["0/exhaust"]).toMatch(/water\s+0\.98\s+mol\/s;/);
+    expect(air["0/exhaust"]).toMatch(/water\s+5439\.9114\s+mol\/s;/);
     const dea = apply(CASE.dea, steamOverrides(90));
     expect(dea["0/steam"]).toMatch(/water\s+90\s+kmol\/h;/);
     expect(airFractionOverrides(0.01)).toEqual([]);
@@ -257,9 +260,10 @@ describe("live scalar overrides on stream-state values and dictionary keys", () 
     const n2 = Number(/N2\s+([0-9.]+)\s+mol\/s;/.exec(t)![1]);
     const o2 = Number(/O2\s+([0-9.]+)\s+mol\/s;/.exec(t)![1]);
     const co2 = Number(/CO2\s+([0-9.]+)\s+mol\/s;/.exec(t)![1]);
-    expect(n2 + o2 + co2).toBeCloseTo(OWN_GAS_MOL_S, 12);
-    expect(near(n2 / OWN_GAS_MOL_S, CONSTANTS.gas_fractions.N2!, 1e-12)).toBe(true);
-    expect(near(o2 / OWN_GAS_MOL_S, CONSTANTS.gas_fractions.O2!, 1e-12)).toBe(true);
-    expect(near(co2 / OWN_GAS_MOL_S, CONSTANTS.gas_fractions.CO2!, 1e-12)).toBe(true);
+    const own = OWN_GAS_PER_WATER * CONSTANTS.water_mol_s;
+    expect(near(n2 + o2 + co2, own, 1e-9)).toBe(true);
+    expect(near(n2 / own, CONSTANTS.gas_fractions.N2!, 1e-9)).toBe(true);
+    expect(near(o2 / own, CONSTANTS.gas_fractions.O2!, 1e-9)).toBe(true);
+    expect(near(co2 / own, CONSTANTS.gas_fractions.CO2!, 1e-9)).toBe(true);
   });
 });

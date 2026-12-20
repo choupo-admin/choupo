@@ -12,7 +12,8 @@
 
   A HEAT-RECOVERY steam generator on a DECLARED dry gas.  There is no
   furnace and no fuel: the gas (N2 0.87, CO2 0.10, O2 0.03 by mole, no water)
-  ENTERS at 1500 K and 1 atm, 1.5 mol/s.  Water, 1 mol/s at 80 bar from
+  ENTERS at 1500 K and 1 atm, 8326.395 mol/s (1.5 mol of gas per mol of water).
+  Water, 5550.93 mol/s (100 kg/s, a utility boiler) at 80 bar from
   378.15 K, passes three sections:
 
       economiser   (phaseChanger, subcool 5 K)               heats to 5 K below saturation

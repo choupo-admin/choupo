@@ -21,7 +21,7 @@
         -> condenser (model geometry)
         -> condensate (saturated; a small vapour fraction is what is left)
 
-  The tube count (84) sits just under the area at which the engine says the
+  The tube count (16970, 100 kg/s of steam) sits just under the area at which the engine says the
   feed is exhausted at this coolant (the area named by the sentence of its refusal), so almost all of
   the latent heat is removed.  condenser01_film_nusselt is the same unit at
   1 bar with an undersized bundle.  The pressure is an INPUT: the coolant of
@@ -49,7 +49,7 @@ units
                 tubeOD        0.025 m;
                 tubeID        0.021 m;
                 tubeL         2.0   m;
-                nTubes        84;               // one tube more and the engine refuses: the feed is exhausted (README, Limits)
+                nTubes        16970;            // one tube more and the engine refuses: the feed is exhausted (README, Limits)
                 wall          carbonSteel;
             }
 

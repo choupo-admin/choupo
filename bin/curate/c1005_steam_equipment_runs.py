@@ -13,14 +13,16 @@ tracked cases are not touched):
 
   boiler     tutorials/steady/power/boiler01_three_sections
              gas flow sweep (0/flueHot, the three component flows in the case's own
-             fractions) from the MEASURED FLOOR (the smallest flow whose stack stays
+             fractions, the flow as MOLES OF GAS PER MOLE OF WATER x the case's water
+             flow, 100 kg/s since 20-12: the sweep does not depend on the scale) from the MEASURED FLOOR (the smallest flow whose stack stays
              at or above the feedwater, found by bisection on the engine's own stack
              temperature) upward; each row the duties of the three water sections with
              Q_latent_kW and Q_sensible_kW (R9), the gas temperatures between sections,
              the T-Q diagram points, the second-law ledger;
              ONE crossed exhibit (stack below the feedwater: what the engine does not
              yet catch, C1008, R3/R4), labelled as such;
-             ONE row at rankine05's feedwater state (R9), read with its golden boiler duty.
+             ONE row at rankine05's feedwater state (R9), read with its golden boiler duty
+             (rankine05 runs 1 mol/s of water: the comparison is per mol/s of water).
   condenser02  tutorials/steady/heat/condenser02_surface_vacuum
              coolant temperature sweep (system/flowsheetDict `T_in`): Q, U, the three
              resistances, the wall temperature; a refused run is a recorded row with the
@@ -57,9 +59,10 @@ ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
 BAND_REL, BAND_ABS = 1e-6, 1e-9            # the --check band
 
 GAS_FRACTIONS = {"N2": 0.87, "O2": 0.03, "CO2": 0.10}   # the case's own, 1.305 : 0.045 : 0.15
-GAS_STEP = 0.1                                          # mol/s, the knob's grid
+WATER_MOL_S = 5550.93                                   # 100 kg/s of water at M = 18.015 g/mol: the plant scale of boiler01 and condenser03 (C1005, 20-12)
+GAS_STEP = 0.1                                          # mol of gas per mol of water, the knob's grid (plant scale: the SAME ratio at any scale)
 GAS_MAX = 3.0
-CROSSED_GAS = 1.30                                      # mol/s, the design's crossed exhibit
+CROSSED_GAS = 1.30                                      # mol/mol, the design's crossed exhibit
 COOLANT_T = [283.15, 288.15, 293.15, 298.15, 303.15, 308.15, 313.15]
 AIR_FRACTIONS = [0.0, 0.0025, 0.005, 0.01, 0.02, 0.03]
 AIR_SPLIT = {"O2": 0.21, "N2": 0.79}
@@ -164,7 +167,7 @@ BOILER_GAS = {"superheater": "gasSuperheater", "evaporator": "gasEvaporator", "e
 def gas_edits(g):
     """THE gas-flow rule: each component = case fraction x total, rounded to 12 digits (the twin is
     gasFlowOverrides in steamCycleEquipmentFacts.ts); a knob at the case's own flow writes nothing."""
-    return [("0/flueHot", k, round(f * g, 12)) for k, f in GAS_FRACTIONS.items()]
+    return [("0/flueHot", k, round(f * g * WATER_MOL_S, 9)) for k, f in GAS_FRACTIONS.items()]
 
 
 def boiler_row(g, t_feed=None):
@@ -173,7 +176,7 @@ def boiler_row(g, t_feed=None):
         edits.append(("0/feedwater", "T", t_feed))
     r = run("boiler", edits)
     if r["rc"] != 0:
-        return {"gas_mol_s": g, "rc": r["rc"], "message": r["message"]}
+        return {"gas_per_water": g, "rc": r["rc"], "message": r["message"]}
     k, s = r["kpis"], r["streams"]
     sec = {}
     for u in BOILER_WATER:
@@ -194,7 +197,7 @@ def boiler_row(g, t_feed=None):
           # the gas line has a point at each section boundary only (the engine prices one heater per section)
           "gas": [{"Q_kW": 0.0, "T": gas["economiser"]["T_out"]}, {"Q_kW": q1, "T": gas["economiser"]["T_in"]},
                   {"Q_kW": q3, "T": gas["evaporator"]["T_in"]}, {"Q_kW": q4, "T": gas["superheater"]["T_in"]}]}
-    return {"gas_mol_s": g, "feedwater_T_K": s["feedwater"]["T"], "rc": 0,
+    return {"gas_per_water": g, "feedwater_T_K": s["feedwater"]["T"], "rc": 0,
             "sections": sec, "gas": gas,
             "stack_T_K": s["stack"]["T"], "stack_above_feedwater": s["stack"]["T"] >= s["feedwater"]["T"],
             "water_Q_kW": total, "shares": shares, "tq": tq,
@@ -245,7 +248,7 @@ def boiler_block():
     t_r = golden_value("rankine05", "boiler", "T_in")
     r05 = boiler_row(1.5, t_feed=t_r)
     assert r05["rc"] == 0 and r05["stack_above_feedwater"], "rankine05 row crosses"
-    return {"feedwater_T_K": t_feed, "floor_gas_mol_s": floor, "knob_floor_gas_mol_s": grid[0], "grid_gas_mol_s": grid,
+    return {"feedwater_T_K": t_feed, "floor_gas_per_water": floor, "knob_floor_gas_per_water": grid[0], "grid_gas_per_water": grid,
             "rows": rows,
             "crossedExhibit": {"label": "CROSSED: the stack leaves below the feedwater; the engine exits 0 and says nothing (C1008, R3/R4)",
                                "row": crossed},
@@ -272,8 +275,8 @@ def cond02_row(t_cool):
 
 
 def cond03_row(a):
-    edits = [("0/exhaust", "O2", round(AIR_SPLIT["O2"] * a, 12)), ("0/exhaust", "N2", round(AIR_SPLIT["N2"] * a, 12)),
-             ("0/exhaust", "water", round(1.0 - a, 12))]
+    edits = [("0/exhaust", "O2", round(AIR_SPLIT["O2"] * a * WATER_MOL_S, 9)), ("0/exhaust", "N2", round(AIR_SPLIT["N2"] * a * WATER_MOL_S, 9)),
+             ("0/exhaust", "water", round((1.0 - a) * WATER_MOL_S, 9))]
     r = run("condenser03", edits)
     if r["rc"] != 0:
         return {"air_fraction": a, "rc": r["rc"], "message": r["message"]}
@@ -331,8 +334,8 @@ def build():
     data = {
         "_comment": "RECORDED native runs by bin/curate/c1005_steam_equipment_runs.py; --check re-runs. Do not edit.",
         "cases": {k: v for k, v in CASES.items()},
-        "constants": {"gas_fractions": GAS_FRACTIONS, "gas_step_mol_s": GAS_STEP, "gas_max_mol_s": GAS_MAX,
-                      "crossed_gas_mol_s": CROSSED_GAS, "coolant_T_K": COOLANT_T, "air_fractions": AIR_FRACTIONS,
+        "constants": {"water_mol_s": WATER_MOL_S, "gas_fractions": GAS_FRACTIONS, "gas_step_per_water": GAS_STEP, "gas_max_per_water": GAS_MAX,
+                      "crossed_gas_per_water": CROSSED_GAS, "coolant_T_K": COOLANT_T, "air_fractions": AIR_FRACTIONS,
                       "air_split": AIR_SPLIT, "steam_kmol_h": STEAM_KMOL_H,
                       "molar_mass_kg_per_kmol": {c: molar_mass(c) for c in ("O2", "N2", "CO2", "water")}},
         "derivation": {
@@ -343,11 +346,11 @@ def build():
             "boiler.tq": "T-Q points, cold end first: Q is the running sum of the section duties "
                          "(economiser Q_kW; + evaporator Q_sensible_kW to the drum temperature; + the evaporator Q_kW to saturated vapour; + superheater Q_kW); "
                          "T are the sections' T_in/T_out/Tsat and the gas heaters' T_in/T_out rows; the gas line has a point at each section boundary only",
-            "boiler.floor_gas_mol_s": "bisection on the engine's own stack temperature at 0/flueHot scaled in the case's fractions: smallest flow with stack T >= feedwater T",
-            "boiler.knob_floor_gas_mol_s": "the first grid step (0.1 mol/s) at or above floor_gas_mol_s; no row below it is offered as a knob value (R4)",
+            "boiler.floor_gas_per_water": "bisection on the engine's own stack temperature at 0/flueHot scaled in the case's fractions (moles of gas per mole of water, the water at WATER_MOL_S = 100 kg/s): smallest ratio with stack T >= feedwater T",
+            "boiler.knob_floor_gas_per_water": "the first grid step (0.1 mol of gas per mol of water) at or above floor_gas_per_water; no row below it is offered as a knob value (R4)",
             "boiler.crossedExhibit": "ONE row below the floor, recorded as the engine ran it (exit 0, laws as printed): the exhibit of what the engine does not yet catch (C1008)",
-            "boiler.rankine05": "the same chain at the feedwater temperature of rankine05's golden (kpi boiler T_in) and 80 bar, gas 1.5 mol/s; "
-                                "water_Q_kW equals rankine05's golden boiler Q_kW (a test); both workarounds (subcool 5 K, saturatedVapour evaporator) leave with C1007",
+            "boiler.rankine05": "the same chain at the feedwater temperature of rankine05's golden (kpi boiler T_in) and 80 bar, gas 1.5 mol per mol of water; "
+                                "water_Q_kW / water_mol_s (per mol/s of water) equals rankine05's golden boiler Q_kW, which runs 1 mol/s (a test); both workarounds (subcool 5 K, saturatedVapour evaporator) leave with C1007",
             "condenser02.rows": "unit KPIs of `condenser` (Q_kW, Q_UAdT_kW, Q_capacity_kW, U_overall, h_condensation, R_film, R_wall, R_coolant, T_wall, Tsat, dT_film, area, controllingResistanceCode); "
                                 "resistance_shares = R_i / (R_film + R_wall + R_coolant) of the same run; a refused run keeps rc and the engine's sentence",
             "condenser03.rows": "stream rows F and composition (flows = F x mole fraction, kmol/s); steam_per_mole_air = water flow / (O2 + N2 + CO2 flow) of the SAME stream; "
