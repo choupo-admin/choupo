@@ -26,8 +26,8 @@
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Every value the page shows is
   a row of machineStagesTable.json (read through machineStagesFacts.ts and
   machineStagesChapterFacts.ts); sums and quotients are page arithmetic.
-  NOT LIVE: status `planned`; no quiz, problems, homes or Theory Guide section
-  until slice S2b.
+  NOT LIVE: status `planned` until the glass scene (slice S3b).  Quiz: machineStagesQuiz.ts;
+  problems: MachineStagesTool.tsx, rows from machineStagesChapterFacts.ts (slice S2b).
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep } from "./lessonStep.js";
@@ -45,7 +45,12 @@ export const MACHINE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "A chain of stages at an equal pressure ratio",
-    body: "The machine is split into stages that each take the same ratio of pressures, so the outlet pressure of a "
+    defines: [
+      { id: "stage-pressure-ratio", name: "Pressure ratio of a stage",
+        terms: ["pressure ratio of a stage", "stage pressure ratio", "equal pressure ratio"] },
+    ],
+    body: "The pressure ratio of a stage is its outlet pressure over its inlet pressure, and a machine split into stages of "
+      + "equal pressure ratio gives every stage the same one: the outlet pressure of a "
       + "stage is the inlet pressure times the overall ratio to the power of the stage's share of the chain.  The strip "
       + "shows the stations the engine printed: the feed, the outlet of every stage and, in the intercooled "
       + "compressor, the outlet of every cooler.  Pressure and temperature at each station are rows of the run.  The "
@@ -66,8 +71,8 @@ export const MACHINE_STEPS: readonly LessonStep[] = [
     title: "The path of the gas on the enthalpy-entropy plane",
     body: "Every station has a specific enthalpy and a specific entropy, both rows of the run in kilojoules per kilogram "
       + "(the enthalpy datum is the elements').  Joining the stations gives the path of the gas.  A compressor "
-      + "stage raises the entropy a little: the line leans to the right as it climbs, and the entropy made is the "
-      + "engine's own second-law row.  In a turbine the entropy rises along each stage too, while the enthalpy falls.  With more stages the steps are "
+      + "stage raises the entropy a little: the line leans to the right as it climbs, and the "
+      + "{@entropy-generation|entropy generated} is the engine's own second-law row.  In a turbine the entropy rises along each stage too, while the enthalpy falls.  With more stages the steps are "
       + "smaller and the line follows the curve of constant entropy more closely at each step.",
     note: "A cooler between compressor stages moves the gas down at nearly constant pressure, so the intercooled path "
       + "is a sawtooth.",
@@ -75,8 +80,16 @@ export const MACHINE_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "The machine against its stage",
-    body: "The overall efficiency of a compressor is the work of one isentropic machine over the same overall ratio "
-      + "divided by the work of the chain; for a turbine it is the work of the chain divided by the work of the "
+    defines: [
+      { id: "stage-efficiency", name: "Stage efficiency",
+        terms: ["stage efficiency", "efficiency of a stage"] },
+      { id: "overall-machine-efficiency", name: "Overall efficiency of a machine",
+        terms: ["overall efficiency", "overall isentropic efficiency"] },
+    ],
+    body: "The stage efficiency is the isentropic efficiency of one stage: the work of the ideal stage over the work of the "
+      + "real one for a compressor, and the real work over the ideal for a turbine; the case declares it and every stage of "
+      + "the chain carries the same value.  The overall efficiency of a compressor is the work of one isentropic machine over the same "
+      + "overall ratio divided by the work of the chain; for a turbine it is the work of the chain divided by the work of the "
       + "isentropic machine.  Both works are rows of ONE run: the case carries the isentropic machine as a unit of "
       + "its own beside the chain.  Four stages of one efficiency over a ratio of sixteen give a compressor whose "
       + "overall efficiency is lower than the stage's and a turbine whose overall efficiency is higher.  The reason is "
@@ -97,7 +110,12 @@ export const MACHINE_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Where the work of the compressor goes",
-    body: "The shaft work of the chain is the sum of the shaft work of the stages, and the table lists each stage's "
+    defines: [
+      { id: "intercooling", name: "Intercooling",
+        terms: ["intercooling", "intercooled", "intercooler"] },
+    ],
+    body: "Intercooling is the cooling of the gas between two compressor stages, here back to the feed temperature, "
+      + "and it decides where the work goes.  The shaft work of the chain is the sum of the shaft work of the stages, and the table lists each stage's "
       + "share.  Without cooling every stage compresses hotter gas than the one before, so the work per stage grows "
       + "along the chain.  With the gas cooled back to the feed temperature between stages every stage starts from the "
       + "same temperature, the work of every stage is the same, and the total is smaller.  The "
@@ -114,11 +132,20 @@ export const MACHINE_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "The best pressure between two stages",
-    body: "Two compressor stages with the gas cooled to the feed temperature between them have one free number, the "
-      + "interstage pressure.  The recorded sweep runs it from a low value to a high one and prints the work of "
+    defines: [
+      { id: "interstage-pressure", name: "Interstage pressure",
+        terms: ["interstage pressure"] },
+    ],
+    body: "The interstage pressure is the pressure of the gas between two stages, and two compressor stages with the gas "
+      + "cooled to the feed temperature between them have it as their one free number.  The recorded sweep runs it from a low value to a high one and prints the work of "
       + "the chain at each.  The work is least where the two stages take the same ratio, which is the geometric mean of "
       + "the inlet and outlet pressures; the table shows the engine's minimum next to that mean.  Either side of it "
       + "one stage works over a larger ratio and the other over a smaller one, and the sum rises.",
+    formula: String.raw`P_\mathrm{mid} = \sqrt{P_\mathrm{in}\,P_\mathrm{out}}`,
+    where: [
+      { sym: "P_\\mathrm{mid}", means: "Interstage pressure at which the two stages take the same pressure ratio.", unit: "Pa" },
+      { sym: "P_\\mathrm{in}, P_\\mathrm{out}", means: "Pressure at the inlet and at the outlet of the two-stage machine.", unit: "Pa" },
+    ],
     note: "The sweep is on the grid of the table, so the minimum is read to the grid's spacing.",
   },
 ];

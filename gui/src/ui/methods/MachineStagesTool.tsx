@@ -14,8 +14,8 @@
 
 /*---------------------------------------------------------------------------*\
   MachineStagesTool -- the chapter "Turbine and compressor, stage by stage"
-  (tool id `machine-stages`; BACKLOG C1004, slice S2a: no 3D scene, status
-  planned), in the handbook form (lessonDocument.tsx).
+  (tool id `machine-stages`; BACKLOG C1004, slices S2a and S2b: no 3D scene, status
+  planned; S2b adds the quiz, the problems and the homes), in the handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: split a compressor and a turbine into stages of
   equal ratio and read what the stages do to the efficiency of the whole, to
@@ -39,10 +39,11 @@ import type { Prediction } from "./lessonPredict.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import { MACHINE_LIMITS, MACHINE_OPENING, MACHINE_STEPS } from "./machineStagesLesson.js";
+import { MACHINE_QUIZ } from "./machineStagesQuiz.js";
 import { CONSTANTS, chainWorkKW, intercoolingRows, recordedRun } from "./machineStagesFacts.js";
 import {
   BASE_ETA, COUNTS, ETA_SWEEP, MACHINES, SWEEP_COUNT, barOf, caseOf, coolingSaving, countTrend, etaIsFree, geometricMeanBar,
-  isentropicSumRatio, lastOverFirst, optimumPosition, overallEta, plainLastStage, selectedRun, stageVersusMachine, stationsOf,
+  isentropicSumRatio, lastOverFirst, optimumPosition, overallEta, plainLastStage, problemRows, selectedRun, stageVersusMachine, stationsOf,
   sweepOptimumBar, workShares, type Machine,
 } from "./machineStagesChapterFacts.js";
 import type { RunRow } from "./machineStagesFacts.js";
@@ -340,6 +341,35 @@ function OptimumCard(): JSX.Element {
   );
 }
 
+// ---- the problems -------------------------------------------------------------------------------
+
+function Problems(): JSX.Element {
+  const r = problemRows(), a = r.interstage, m = r.machine, c = r.count;
+  const P: { id: string; statement: string; solution: JSX.Element }[] = [
+    { id: "p1",
+      statement: "Two compressor stages take the gas from the feed pressure to the outlet pressure of the sweep, with the gas cooled to the feed temperature between them.  Which interstage pressure should be chosen, and by how much does the work of the chain grow at each end of the sweep?",
+      solution: <>The two stages do the same work when they take the same pressure ratio, and each ratio is then the square root of the overall one: the geometric mean of the end pressures is {g4(a.geometricBar)} bar (page).  The sweep's least row sits at {a.optimumBar} bar, at {mw(a.optimumKW)} MW, with the ratios {g4(a.ratiosAtOptimum[0])} and {g4(a.ratiosAtOptimum[1])} (engine); at {a.lowBar} bar the chain takes {g3(a.lowOverOptimum)} times that work and at {a.highBar} bar {g3(a.highOverOptimum)} times (page: quotients of two rows).  Cooled to the same inlet temperature, one stage's work grows with its ratio faster than the other's falls, so the sum is least where the two are equal; the work of the two stages {a.stageWorksEqual ? "is equal" : "differs"} in the two-stage row of the intercooled chain.</> },
+    { id: "p2",
+      statement: "Four stages of one efficiency compress the gas over the overall ratio of the chapter.  How much more shaft work does the chain need than one isentropic machine, and how much less does the four-stage turbine deliver than its isentropic machine?  Relate each to the overall efficiency.",
+      solution: <>The compressor chain takes {mw(m.compressorChainKW)} MW against {mw(m.compressorWholeKW)} MW for the isentropic machine (engine rows of one run): {mw(m.compressorExcessKW)} MW more (page), and the quotient is the overall efficiency {g4(m.compressorEta)}.  The turbine chain delivers {mw(m.turbineChainKW)} MW against {mw(m.turbineWholeKW)} MW: {mw(m.turbineShortfallKW)} MW less (page), an overall efficiency of {g4(m.turbineEta)}.  The compressor needs more than the ideal and the turbine delivers less, as any real machine does; the overall efficiency of the compressor is lower than the stage's because the heat of each stage is paid for again, and that of the turbine is higher because the heat of each stage is partly recovered.</> },
+    { id: "p3",
+      statement: "The same machine is split from four stages into the largest count recorded.  By how much does the overall efficiency of the compressor change, and by how much that of the turbine?  What does the direction say about the stage count?",
+      solution: <>Between {c.n1} and {c.n2} stages the compressor's overall efficiency goes from {g4(c.compressorEta1)} to {g4(c.compressorEta2)}, a fall of {g3(c.compressorStep)}, and the turbine's from {g4(c.turbineEta1)} to {g4(c.turbineEta2)}, a rise of {g3(c.turbineStep)} (page: differences of table rows).  More stages make the compressor worse and the turbine better at the same stage efficiency, so a count is chosen by what each stage costs and what the pressure ratio of one stage allows, not by the efficiency of the machine alone; the aerodynamic limit on one stage's ratio is outside the chapter.</> },
+  ];
+  return (
+    <Box p="xs" style={CARD} data-card="problems">
+      <Title order={5}>Open problems, with worked solutions</Title>
+      {pageMark("quotients and differences of rows of the recorded table; the working of each problem is in the solution")}
+      {P.map((p) => (
+        <Box key={p.id} mt="xs" data-problem={p.id}>
+          <Text size="sm">{p.statement}</Text>
+          <details><summary style={{ cursor: "pointer" }}>Worked solution</summary><Text size="sm" mt={4}>{p.solution}</Text></details>
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
 // ---- the predictions and the chapter ------------------------------------------------------------
 
 const eta0 = BASE_ETA.toFixed(2);
@@ -356,7 +386,7 @@ export const PREDICTIONS: readonly Prediction[] = [
     why: "The sweep's least row against the geometric mean of the end pressures." },
 ];
 
-export function machineBlocks(parts: Record<"strip" | "hs" | "efficiency" | "count" | "work" | "optimum", React.ReactNode>): LessonBlock[] {
+export function machineBlocks(parts: Record<"strip" | "hs" | "efficiency" | "count" | "work" | "optimum" | "problems", React.ReactNode>): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: MACHINE_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
@@ -365,7 +395,7 @@ export function machineBlocks(parts: Record<"strip" | "hs" | "efficiency" | "cou
     section("hs", 2, bench(parts.hs)),
     section("efficiency", 3, { kind: "predict", id: "ms-a", children: parts.efficiency }, { kind: "predict", id: "ms-b", children: parts.count }),
     section("work", 4, { kind: "predict", id: "ms-c", children: parts.work }),
-    section("optimum", 5, { kind: "predict", id: "ms-d", children: parts.optimum }),
+    section("optimum", 5, { kind: "predict", id: "ms-d", children: parts.optimum }, bench(parts.problems)),
   ];
 }
 
@@ -385,11 +415,11 @@ export function MachineStagesTool({ initial }: { initial?: Partial<Knobs> } = {}
       </Group>
     ),
     steps: MACHINE_STEPS,
-    quiz: [],
+    quiz: MACHINE_QUIZ,
     limits: MACHINE_LIMITS,
     predictions: PREDICTIONS,
     blocks: machineBlocks({
-      strip: <StripCard k={k} set={set} />, hs: <HsCard k={k} />, efficiency: <EfficiencyCard />, count: <CountCard />, work: <WorkCard k={k} />, optimum: <OptimumCard />,
+      strip: <StripCard k={k} set={set} />, hs: <HsCard k={k} />, efficiency: <EfficiencyCard />, count: <CountCard />, work: <WorkCard k={k} />, optimum: <OptimumCard />, problems: <Problems />,
     }),
   };
   return <LessonDocument tool="machine-stages" doc={doc} />;

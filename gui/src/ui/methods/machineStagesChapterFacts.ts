@@ -26,10 +26,11 @@
     coolingSaving     1 - W_intercooled / W_plain, two rows of the same count;
     geometricMeanBar  sqrt(P_in P_out), the pressure the optimum is read against.
   The hs line and the stations are rows of the table read as they are.
+  S2b adds `problemRows` (the quotients of the three worked problems, one function).
 \*---------------------------------------------------------------------------*/
 
 import {
-  CONSTANTS, STAGE_COUNTS, chainWorkKW, etaSweepRun, intercoolingMinimum, recordedRun, type MachineKey, type RunRow, type Station,
+  CONSTANTS, STAGE_COUNTS, chainWorkKW, etaSweepRun, intercoolingMinimum, intercoolingRows, recordedRun, type MachineKey, type RunRow, type Station,
 } from "./machineStagesFacts.js";
 
 export type Machine = "compressor" | "turbine";
@@ -140,4 +141,51 @@ export function optimumPosition(): number {
   const opt = rows.interstage_bar;
   if (Math.abs(opt - g) < 1e-9) return 1;
   return opt < g ? 0 : 2;
+}
+
+// ---- the problems (slice S2b) ------------------------------------------------------------------
+
+/** `page`: the rows the three worked problems read -- every number a row of the table or one named quotient of rows. */
+export interface ProblemRows {
+  /** P1: the interstage sweep of two cooled stages. */
+  interstage: { geometricBar: number; optimumBar: number; optimumKW: number; lowBar: number; lowKW: number; highBar: number; highKW: number;
+    lowOverOptimum: number; highOverOptimum: number; ratiosAtOptimum: number[]; stageWorksEqual: boolean };
+  /** P2: the chain against the isentropic machine, four stages. */
+  machine: { compressorChainKW: number; compressorWholeKW: number; compressorExcessKW: number; compressorEta: number;
+    turbineChainKW: number; turbineWholeKW: number; turbineShortfallKW: number; turbineEta: number };
+  /** P3: what the number of stages does. */
+  count: { n1: number; n2: number; compressorEta1: number; compressorEta2: number; turbineEta1: number; turbineEta2: number;
+    compressorStep: number; turbineStep: number };
+}
+
+/** `page`: the quotients of the problems' rows, in one function.  Magnitudes: a turbine's rows are negative. */
+export function problemRows(): ProblemRows {
+  const rows = intercoolingRows(), opt = intercoolingMinimum();
+  const at = (bar: number) => rows.find((r) => r.interstage_bar === bar) ?? rows[0]!;
+  const low = rows[0]!, high = rows[rows.length - 1]!, best = at(opt.interstage_bar);
+  const cooled2 = recordedRun("compressorIntercooled", 2)!;
+  const c4 = recordedRun("compressor", SWEEP_COUNT)!, t4 = recordedRun("turbine", SWEEP_COUNT)!;
+  const first = COUNTS[0]!, last = COUNTS[COUNTS.length - 1]!;
+  const c1 = overallEta(recordedRun("compressor", SWEEP_COUNT)!)!, c2 = overallEta(recordedRun("compressor", last)!)!;
+  const t1 = overallEta(recordedRun("turbine", SWEEP_COUNT)!)!, t2 = overallEta(recordedRun("turbine", last)!)!;
+  void first;
+  return {
+    interstage: {
+      geometricBar: geometricMeanBar(), optimumBar: opt.interstage_bar, optimumKW: opt.W_shaft_kW,
+      lowBar: low.interstage_bar, lowKW: low.W_shaft_kW, highBar: high.interstage_bar, highKW: high.W_shaft_kW,
+      lowOverOptimum: low.W_shaft_kW / best.W_shaft_kW, highOverOptimum: high.W_shaft_kW / best.W_shaft_kW,
+      ratiosAtOptimum: best.ratios,
+      stageWorksEqual: Math.abs(cooled2.stages[0]!.W_shaft_kW - cooled2.stages[1]!.W_shaft_kW) < 1e-6 * Math.abs(cooled2.stages[0]!.W_shaft_kW),
+    },
+    machine: {
+      compressorChainKW: chainWorkKW(c4.stages), compressorWholeKW: c4.whole.W_shaft_kW,
+      compressorExcessKW: chainWorkKW(c4.stages) - c4.whole.W_shaft_kW, compressorEta: c1,
+      turbineChainKW: -chainWorkKW(t4.stages), turbineWholeKW: -t4.whole.W_shaft_kW,
+      turbineShortfallKW: -(t4.whole.W_shaft_kW - chainWorkKW(t4.stages)), turbineEta: t1,
+    },
+    count: {
+      n1: SWEEP_COUNT, n2: last, compressorEta1: c1, compressorEta2: c2, turbineEta1: t1, turbineEta2: t2,
+      compressorStep: c1 - c2, turbineStep: t2 - t1,
+    },
+  };
 }

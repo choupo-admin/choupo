@@ -40433,6 +40433,89 @@ expanded to 0.1~bar with $\eta=0.85$ gives $-19.435$~kW, quality $0.8899$; the
 steam tables (IAPWS-IF97, Wagner and Kruse 1998) give $h_s = 2129.4$,
 $h_{\text{out}} = 2319.9$~kJ/kg, $x = 0.8896$ and $-19.45$~kW at 0.018015~kg/s.
 
+\subsection{A machine as a chain of stages}\label{sec:machine-stages}
+
+The EduTool \emph{Turbine and compressor, stage by stage} (C1004; tool id
+\code{machine-stages}) draws one compressor and one turbine as a chain of
+\code{compressor} or \code{turbine} units, one unit per stage, each on its own
+outlet pressure and its own isentropic efficiency.  Symbols: $P_\mathrm{in}$,
+$P_\mathrm{out}$ the inlet and outlet pressure of the whole machine (Pa);
+$N$ the number of stages; $k=1,\dots,N$ the stage index; $P_k$ the outlet
+pressure of stage $k$ (Pa); $\eta$ the isentropic efficiency of one stage;
+$\dot W_k$ the shaft work of stage $k$ (kW; negative for a turbine as the unit
+prints it); $\dot W_{\mathrm{s},k}$ the isentropic work of stage $k$ (kW);
+$\dot W_\mathrm{s}$ the shaft work of the reference machine (kW).
+
+\paragraph{As implemented.}  The unit of one stage is the turbine on
+\code{P\_out} of the previous subsection and the compressor on \code{P\_out}: the
+isentropic state is $(P_k, s_\mathrm{in})$, a turbine delivers
+$h_\mathrm{out}=h_\mathrm{in}-\eta\,(h_\mathrm{in}-h_s)$
+(\file{src/unitOperations/rotating/Turbine.cpp}, comment at line 84, the
+isentropic work printed at line 154) and a compressor takes
+$w_\mathrm{real}=w_\mathrm{isen}/\eta$
+(\file{src/unitOperations/rotating/Compressor.cpp}, line 161).  The machine
+is the chain of $N$ such units in one flowsheet, the outlet of a stage being the
+feed of the next.  The engine has no stage-count keyword: a stage is a unit.  The three
+shipped cases \code{stages01\_air\_compressor\_chain},
+\code{stages02\_air\_compressor\_intercooled} and
+\code{stages03\_air\_turbine\_chain} carry four stages of equal pressure ratio and
+$\eta=0.85$ for 100~kg/s of air as an ideal-gas vapour; in \code{stages02} a
+\code{phaseChanger} on \code{outletT} cools the gas back to the feed
+temperature after every stage but the last.  The equal-ratio rule
+\begin{equation}
+  P_k = P_\mathrm{in}\left(\frac{P_\mathrm{out}}{P_\mathrm{in}}\right)^{k/N}
+  \label{eq:machine-stages-ratio}
+\end{equation}
+is how the generator \file{bin/curate/c1004\_stage\_runs.py} writes the $N$
+outlet pressures of a recorded chain (and how the page writes them for a live
+override); the engine solves each unit on the pressure it is given.  Each case also carries a
+\code{whole} unit, one machine at $\eta=1$ over the same overall pressure
+change, fed by a named twin of the inlet stream, so that every efficiency below
+is a quotient of two rows of the SAME run.  The overall efficiency
+and the sum of the stage isentropic works over the machine's own are
+\begin{equation}
+  \eta_\mathrm{c}=\frac{\dot W_\mathrm{s,c}}{\sum_k \dot W_k},\qquad
+  \eta_\mathrm{t}=\frac{\sum_k \dot W_k}{\dot W_\mathrm{s,t}},\qquad
+  \frac{\sum_k \dot W_{\mathrm{s},k}}{\dot W_\mathrm{s}},
+  \label{eq:machine-stages-overall}
+\end{equation}
+the subscripts c and t naming the compressor and the turbine (page arithmetic
+on unit rows, \file{gui/src/ui/methods/machineStagesFacts.ts} and the generator, which hold one
+function each, tested equal).  The chain total is the sum of the stage rows; the
+engine's energy boundary of these cases counts the \code{whole} unit with the
+chain, so it is not read as the chain's total (engine request E4), and the page
+shows the engine's own residual row beside the sum.  For two cooled stages the
+least work lies where the two take the same ratio, so the interstage pressure is
+\begin{equation}
+  P_\mathrm{mid}=\sqrt{P_\mathrm{in}\,P_\mathrm{out}},
+  \label{eq:machine-stages-mid}
+\end{equation}
+the page comparing it with the minimum of a recorded sweep of the interstage pressure.
+
+\paragraph{Numbers of the cases.}  With $N=4$ and $\eta=0.85$ over an overall ratio of 16 the
+compressor chain takes 44.78~MW against 36.10~MW for the isentropic machine
+(overall efficiency 0.8063, below the stage's 0.85); with the gas cooled between the
+stages it takes 30.98~MW, 30.8~\% less, every stage doing the same work.
+The turbine chain delivers 60.85~MW against 68.91~MW (overall efficiency 0.8830, above the
+stage's).  The overall efficiency of the compressor falls with the number of
+stages and that of the turbine rises (recorded counts 1, 2, 3, 4, 6, 8 and 12); the
+two-stage sweep of the interstage pressure is least at 4~bar, the geometric mean of 1 and 16~bar.
+All are rows of \file{gui/src/case/machineStagesTable.json}.
+
+\paragraph{Validity and source.}  Equal pressure ratio and equal efficiency in
+every stage are declarations of the case, not a design; air is an ideal gas, so
+the stage heat is the only reason the machine differs from its stage.  The
+engine models no blade, no velocity triangle, no stage loading, no surge or choke
+line: why a compressor row takes a smaller pressure step than a turbine row is an
+aerodynamic question the chapter leaves open.  A turbine stage fed with wet steam
+is refused by the unit, so a steam chain stops at the first wet inlet (engine
+request E1).  The reasoning on staging and intercooling follows Brown
+\cite{Brown2005}; the interstage pressure that makes the work of a cooled
+chain least, with the gas properties, the pressure drops of the coolers and the
+stage efficiencies included, is derived by Lugo-M\'endez et
+al.\ \cite{LugoMendez2021}; the chapter's numbers are the engine's runs and none is
+taken from either source.
+
 \subsection{Why a nested Newton (compressor / turbine)}
 
 The catch: $P_{\text{out}}$ is unknown --- it is what we furnished work
@@ -53623,6 +53706,11 @@ tail areas at $t=1,2,3$ (pp.~1360--1362).
 polytropic exponent, real-gas exponent), Fig.~1-2 (machine ranges), the
 centrifugal procedure of Chapter~5 and the axial one of Chapter~6, and the
 motor margin of Chapter~7, read at the pages named in the section.
+
+\bibitem{LugoMendez2021} Lugo-M\'endez, H., Lopez-Arenas, T., Torres-Aldaco, A.,
+Torres-Gonz\'alez, E.~V., Sales-Cruz, M., \& Lugo-Leyte, R., ``Interstage
+Pressures of a Multistage Compressor with Intercooling'', \emph{Entropy} 23(3),
+2021, 351.  doi:10.3390/e23030351.
 
 \bibitem{Weisbach1845} Weisbach, J., \emph{Lehrbuch der Ingenieur- und
 Maschinen-Mechanik}, Vol.~1, Braunschweig, 1845; and Darcy, H.,

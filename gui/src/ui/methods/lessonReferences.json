@@ -6647,6 +6647,16 @@
             "evidence": "Library copy Books/brown-compressors-selection-sizing-3ed.pdf: authors, title, edition, publisher, copyright 2005 and ISBN 0-7506-7545-4 read in the text layer; PDF pp. 57-61, 85-86 and 217-221 read in the text layer (printed page = PDF page - 21) (compression, C442)",
             "date": "2026-11-19"
           }
+        },
+        {
+          "text": "Lugo-Méndez, H.; Lopez-Arenas, T.; Torres-Aldaco, A.; Torres-González, E. V.; Sales-Cruz, M.; Lugo-Leyte, R. (2021). Interstage Pressures of a Multistage Compressor with Intercooling. Entropy 23(3), 351.",
+          "doi": "10.3390/e23030351",
+          "note": "Derives the interstage pressure of least compression work with the gas properties, the cooler pressure drops and the stage efficiencies included: the general form of the geometric-mean rule the chapter reads on a recorded sweep; none of the chapter's numbers is taken from the paper (S2b: Crossref record and abstract read, full text not read).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "Crossref works/10.3390/e23030351 on 2026-12-20: title, six authors, Entropy 23(3), published 2021-03-15, MDPI; the abstract (minimum-work criterion, interstage pressure with gas properties, cooler pressure drops, suction temperatures and stage isentropic efficiencies; number of stages) read in the record",
+            "date": "2026-12-20"
+          }
         }
       ]
     }

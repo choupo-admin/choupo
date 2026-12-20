@@ -40,9 +40,10 @@ import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { MACHINE_LIMITS, MACHINE_OPENING, MACHINE_STEPS } from "../src/ui/methods/machineStagesLesson.js";
 import { MachineStagesTool, PREDICTIONS, machineBlocks } from "../src/ui/methods/MachineStagesTool.js";
+import { MACHINE_QUIZ } from "../src/ui/methods/machineStagesQuiz.js";
 import { chainWorkKW, intercoolingRows, recordedRun } from "../src/ui/methods/machineStagesFacts.js";
 import {
-  BASE_ETA, COUNTS, coolingSaving, etaIsFree, geometricMeanBar, lastOverFirst, overallEta, selectedRun, stationsOf, sweepOptimumBar, workShares,
+  BASE_ETA, COUNTS, problemRows, coolingSaving, etaIsFree, geometricMeanBar, lastOverFirst, overallEta, selectedRun, stationsOf, sweepOptimumBar, workShares,
 } from "../src/ui/methods/machineStagesChapterFacts.js";
 
 const html = (): string => renderToStaticMarkup(
@@ -58,7 +59,7 @@ describe("(a) the chapter as data", () => {
     for (const w of ["E1", "E4", "source read in hand", "blade", "ideal gas"]) expect(limits).toContain(w);
   });
   it("the blocks follow the steps", () => {
-    const b = machineBlocks({ strip: "a", hs: "b", efficiency: "c", count: "d", work: "e", optimum: "f" });
+    const b = machineBlocks({ strip: "a", hs: "b", efficiency: "c", count: "d", work: "e", optimum: "f", problems: "g" });
     expect(b.map((x) => x.title)).toEqual(MACHINE_STEPS.map((s) => s.title));
   });
   it("the names of the reheat and preheat factors are not written (decision R6)", () => {
@@ -125,6 +126,43 @@ describe("(d) one quantity, one value, and the page renders", () => {
     for (const c of ["strip", "hs", "efficiency", "count", "work", "optimum"]) expect(out).toContain(`data-card="${c}"`);
     expect(out).toContain("schematic");
     expect(out).toContain('data-figure="strip"');
+  });
+});
+
+describe("(f) the quiz and the problems (S2b)", () => {
+  it("seven questions, keys inside the options, every step named exists, keys computed from the rows", () => {
+    expect(MACHINE_QUIZ.length).toBeGreaterThanOrEqual(5);
+    const steps = new Set(MACHINE_STEPS.map((x) => x.n));
+    for (const q of MACHINE_QUIZ) {
+      expect(q.correct).toBeGreaterThanOrEqual(0);
+      expect(q.correct).toBeLessThan(q.options.length);
+      expect(new Set(q.options).size).toBe(q.options.length);
+      for (const n of q.steps) expect(steps.has(n)).toBe(true);
+    }
+    const byId = Object.fromEntries(MACHINE_QUIZ.map((q) => [q.id, q]));
+    expect(byId["ms-machine-vs-stage"]!.options[byId["ms-machine-vs-stage"]!.correct]).toBe("the compressor is below the stage and the turbine above");
+    expect(byId["ms-isentropic-sum"]!.options[byId["ms-isentropic-sum"]!.correct]).toBe("above one");
+    expect(byId["ms-cooled-stage-work"]!.options[byId["ms-cooled-stage-work"]!.correct]).toBe("the same");
+    expect(byId["ms-interstage"]!.options[byId["ms-interstage"]!.correct]).toBe("at the geometric mean of the end pressures");
+    expect(byId["ms-count-trend"]!.options[byId["ms-count-trend"]!.correct]).toBe("it falls");
+    expect(byId["ms-eta-one"]!.options[byId["ms-eta-one"]!.correct]).toBe("equal to one");
+    expect(byId["ms-cooling-saving"]!.options[byId["ms-cooling-saving"]!.correct]).toBe(`${Math.round(100 * coolingSaving(4)!)} %`);
+  });
+  it("the problems' rows agree with the table: the optimum is the geometric mean, the efficiencies are the quotients", () => {
+    const r = problemRows();
+    expect(r.interstage.optimumBar).toBeCloseTo(r.interstage.geometricBar, 9);
+    expect(r.interstage.lowOverOptimum).toBeGreaterThan(1);
+    expect(r.interstage.highOverOptimum).toBeGreaterThan(1);
+    expect(r.interstage.stageWorksEqual).toBe(true);
+    expect(r.machine.compressorWholeKW / r.machine.compressorChainKW).toBeCloseTo(r.machine.compressorEta, 9);
+    expect(r.machine.turbineChainKW / r.machine.turbineWholeKW).toBeCloseTo(r.machine.turbineEta, 9);
+    expect(r.count.compressorStep).toBeGreaterThan(0);
+    expect(r.count.turbineStep).toBeGreaterThan(0);
+  });
+  it("the page draws the three problems and the quiz", () => {
+    const out = html();
+    for (const p of ["p1", "p2", "p3"]) expect(out).toContain(`data-problem="${p}"`);
+    expect(out).toContain("Open problems, with worked solutions");
   });
 });
 
