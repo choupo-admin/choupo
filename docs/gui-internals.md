@@ -528,7 +528,7 @@ classification, `classifyPhase` in `ui/plotting/palette.ts` (C555): `twoLiquid` 
 top vapour -> CONDENSER part (`ui/ColumnPartNode.tsx`, id `duty:<unit>:condPart`; the cold utility
 enters here) -> condensate -> DECANTER -> organic layer back to the column, aqueous layer out;
 the REBOILER part (`duty:<unit>:reboilerPart`) hangs below the base with its hot utility, and
-carries no stream because the engine publishes none at the bottom yet.  The nodes and wires are
+names the phases of its sump liquid and boil-up where the run publishes them.  The nodes and wires are
 the dict's (the layout is fixed before a run); their CONTENT is the engine's `columnParts`
 (`RunResult.columnParts`, parsed in `WasmAdapter.ts`, read only by `case/columnPartsView.ts`):
 condenser zones listed as consecutive exchangers when several `condenser` parts are published, and
@@ -536,6 +536,23 @@ each internal wire (`overhead`, `condensate`, `reflux`) coloured by the phase of
 stream through `classifyPhase` (the condensate is `twoLiquid` when it carries `organicLiquid`).
 A result without `columnParts` draws the same structure with toGraph's default phases and the KPI
 reading of `decanterView.ts`.  Columns without a decanter are drawn as before.
+
+**The column page (C589, C605 level 2).**  The flowsheet keeps the column as one block; the
+whole system is drawn on the first tab ("Column") of its internals page (`?internals=`).
+`case/columnPage.ts` is PURE and decides what is drawn and where, on one fixed sheet: tower with
+feeds and side draws in stage order (spread for reading, not to scale), condenser, reflux drum or
+decanter, reboiler, every internal stream and both utilities.  `ui/ColumnPage.tsx` adds ink, the
+reader's units, the stream table under it and the shared hover / selection.  Structure: the
+published parts, or the dictionary before a run (then no number and no table).  States: `columnParts`
+and the unit's ports, stashed by `ui/unitFocus.ts` (`ports`, `columnParts`, `utilities`,
+`componentMolarMass`).  The mass flow of an internal stream is the Streams table's own
+(`computePerStream`).  A stream with no published state keeps a thin neutral pipe and a dash, and
+one sentence says why (total reflux, shortcut method, a feed on the reboiler stage, a packed
+bed).  `utilityAllocation` carries no utility temperatures, so none are shown.  An absorber or a
+stripper draws its tower and four ports only.  Ways in: double-click the column; click the
+CONDENSER or REBOILER label on the flowsheet (`ui/ColumnPartLink.tsx`, `&part=` marks the part).
+The sheet is never drawn under its own size (`MIN_TEXT_PX`); a narrow window scrolls it.
+Tests: `tests/columnPage.test.ts`.
 
 ## 11. Theme (C579, reverted 12-01)
 

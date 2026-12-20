@@ -99,6 +99,45 @@ export function declaredSI(v: unknown): number | undefined {
 const dictOf = (v: unknown): { [k: string]: unknown } =>
   v && typeof v === "object" && !Array.isArray(v) ? v as { [k: string]: unknown } : {};
 
+/** The feeds and the side draws as the case DECLARED them (stage 1 = top); the feed
+ *  stage falls back on the one the engine published.  Read by the stage sheet and by
+ *  the column page (case/columnPage.ts). */
+export function declaredFeedsAndDraws(
+  unit: Pick<UnitSpec, "in" | "outputs"> & { operation?: unknown }, k: Kpis,
+): Pick<ColumnStageModel, "feeds" | "draws"> {
+  const op = dictOf(unit.operation);
+  const inputs = Array.isArray(unit.in) ? unit.in : (unit.in ? [unit.in] : []);
+  const feeds: ColumnStageModel["feeds"] = [];
+  const declFeeds = op["feeds"];
+  if (Array.isArray(declFeeds)) {
+    for (const f of declFeeds) {
+      const d = dictOf(f);
+      const st = declaredSI(d["stage"]);
+      if (st !== undefined) feeds.push({ stage: Math.round(st),
+        name: String(d["stream"] ?? "feed"), who: "declared" });
+    }
+  } else if (op["feedStage"] !== undefined) {
+    const st = declaredSI(op["feedStage"]);
+    if (st !== undefined) feeds.push({ stage: Math.round(st),
+      name: inputs[0] ?? "feed", who: "declared" });
+  } else if (k["feedStage"] !== undefined) {
+    feeds.push({ stage: Math.round(k["feedStage"]), name: inputs[0] ?? "feed",
+      who: "engine" });
+  }
+  const draws: ColumnStageModel["draws"] = [];
+  const declDraws = op["sideDraws"];
+  if (Array.isArray(declDraws)) {
+    declDraws.forEach((dr, i) => {
+      const d = dictOf(dr);
+      const st = declaredSI(d["stage"]);
+      if (st !== undefined) draws.push({ stage: Math.round(st),
+        name: unit.outputs?.[2 + i] ?? `side draw ${i + 1}`,
+        phase: String(d["phase"] ?? "liquid") });
+    });
+  }
+  return { feeds, draws };
+}
+
 /*  ---- the in-sample statements, quoted from the engine's own header -------
  *
  *  The engine PRINTS a sentence about each correlation's data to the run log
@@ -311,36 +350,7 @@ export function columnStageModel(unit: UnitSpec, kpis: Kpis | undefined,
       + "equilibrium stage");
   }
 
-  //  ---- feeds and side draws, as the case DECLARED them -------------------
-  const inputs = Array.isArray(unit.in) ? unit.in : (unit.in ? [unit.in] : []);
-  const feeds: ColumnStageModel["feeds"] = [];
-  const declFeeds = op["feeds"];
-  if (Array.isArray(declFeeds)) {
-    for (const f of declFeeds) {
-      const d = dictOf(f);
-      const st = declaredSI(d["stage"]);
-      if (st !== undefined) feeds.push({ stage: Math.round(st),
-        name: String(d["stream"] ?? "feed"), who: "declared" });
-    }
-  } else if (op["feedStage"] !== undefined) {
-    const st = declaredSI(op["feedStage"]);
-    if (st !== undefined) feeds.push({ stage: Math.round(st),
-      name: inputs[0] ?? "feed", who: "declared" });
-  } else if (k["feedStage"] !== undefined) {
-    feeds.push({ stage: Math.round(k["feedStage"]), name: inputs[0] ?? "feed",
-      who: "engine" });
-  }
-  const draws: ColumnStageModel["draws"] = [];
-  const declDraws = op["sideDraws"];
-  if (Array.isArray(declDraws)) {
-    declDraws.forEach((dr, i) => {
-      const d = dictOf(dr);
-      const st = declaredSI(d["stage"]);
-      if (st !== undefined) draws.push({ stage: Math.round(st),
-        name: unit.outputs?.[2 + i] ?? `side draw ${i + 1}`,
-        phase: String(d["phase"] ?? "liquid") });
-    });
-  }
+  const { feeds, draws } = declaredFeedsAndDraws(unit, k);
 
   const worst = hasHydraulics && k["floodStage"] ? Math.round(k["floodStage"]) : undefined;
   const em = typeof eff["model"] === "string" ? eff["model"] as string : undefined;

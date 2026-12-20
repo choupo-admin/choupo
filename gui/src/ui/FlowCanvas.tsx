@@ -1600,6 +1600,12 @@ function CanvasInner({ flowsheet, scrubInstant }: {
             // unit IS the tab's subject -- opening another internals of
             // itself would only duplicate the parent's pop-out, so: no-op.
             if (!tutorialName.startsWith("focus:")) popOutUnitInternals(uname);
+          } else if (!tutorialName.startsWith("focus:")) {
+            // A column's condenser / reboiler card: the same page, at that part.
+            const d = n.data as { ownerUnit?: string; dutyPort?: string; part?: string };
+            const part = d.dutyPort ?? d.part;
+            if (d.ownerUnit && (part === "condenser" || part === "reboiler"))
+              popOutUnitInternals(d.ownerUnit, part);
           }
         }}
         onEdgeClick={(_, e) => {

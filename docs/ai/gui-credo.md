@@ -625,7 +625,11 @@ the run KPIs and the allocated utility + cost (€/h) from the solver's
 `utilityAllocation`, so the stub shows which utility serves it and at
 what cost.  (For the underlying heat-port / heat-link / utility model,
 see `docs/ai/energy.md`.)  Duty stubs are part of the **utility**
-stream class for show/hide.
+stream class for show/hide.  The word CONDENSER or REBOILER on a stub
+is a link (it carries the ↗): it opens the column's internals page at
+that part.  The flowsheet keeps the column as one block; its condenser,
+reflux drum, reboiler and internal streams are drawn there
+(`docs/gui-internals.md`, "The column page").
 
 ### Pop-out pattern
 Used in: Files (single file from the Case workspace), Streams table
@@ -761,7 +765,7 @@ monster of one-off controls.
 TWO unit surfaces: the selection card (single click; its what-if
 fields edit the open copy only, see above) and the
 unit's internals page (double-click; tables + plots + the What-if
-tab).  A pop-out tab is a REAL tab: it must survive F5 (stable,
+tab; a column opens on the drawing of its whole system).  A pop-out tab is a REAL tab: it must survive F5 (stable,
 never-consumed stash), carry a distinguishing `document.title`, and
 when its source is gone it refuses honestly ("expired — reopen from
 the parent") — it must NEVER silently degrade into another surface

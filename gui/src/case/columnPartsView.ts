@@ -7,8 +7,7 @@
  * PURE and numberless: it only reads which parts exist, in which order, and the
  * phase of each internal stream through the ONE classifier (palette.ts
  * classifyPhase).  Nothing is invented: a stream the engine did not publish has
- * no phase here (undefined), the reboiler's streams are not published yet and
- * so none are drawn.  A result without `columnParts` returns null and the node
+ * no phase here (undefined) and is not drawn.  A result without `columnParts` returns null and the node
  * falls back to the KPI reading (decanterView.ts).
  */
 import type { ColumnPartRecord, ColumnPartsRecord } from "../adapters/SolverAdapter.js";
