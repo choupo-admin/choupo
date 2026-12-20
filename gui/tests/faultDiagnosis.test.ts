@@ -78,7 +78,7 @@ describe("the humidity arithmetic is Choupo's own water record", () => {
   });
   it("uses the molar mass the record carries, to its printed digits", () => {
     const mw = Number(/^MW\s+([\d.]+);/m.exec(dat)![1]);
-    expect(Math.abs(1000 * M_WATER - mw)).toBeLessThan(0.002);
+    expect(1000 * M_WATER).toBeCloseTo(mw, 9);   // one quantity, one value: the record's MW (C633 criterion 6)
   });
   it("gives water's saturation pressure at 100 C and at 20 C", () => {
     expect(psatWater(100)).toBeCloseTo(101418, -1);          // one atmosphere is 101 325 Pa

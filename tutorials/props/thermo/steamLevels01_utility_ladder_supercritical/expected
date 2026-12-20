@@ -183,3 +183,9 @@ diag    super25MPa_T800        checkValues      81               1e-4
 diag    super25MPa_T800        checksReproduced 81               1e-4
 diag    super25MPa_T800        nRoots           1                1e-4
 diag    super25MPa_T800        worstCheckRelDev 4.99275183559e-07 1e-4
+diag    tsatLP                 Tsat_K           400.563629257    1e-4
+diag    tsatLP                 n_points         3                1e-4
+diag    tsatMP                 Tsat_K           457.219675678    1e-4
+diag    tsatMP                 n_points         3                1e-4
+diag    tsatHP                 Tsat_K           524.976004652    1e-4
+diag    tsatHP                 n_points         3                1e-4

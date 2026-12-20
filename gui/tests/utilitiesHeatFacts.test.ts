@@ -24,7 +24,9 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   APPROACH_OPS, NEUTRAL_PH, STEAM_LEVELS, SUBCRITICAL_OPS, SUPERCRITICAL_OPS, latentHeat, relGap, steamRow,
+  tsatAtRecordPressure,
 } from "../src/ui/methods/utilitiesHeatFacts.js";
+import { tsatWater } from "../src/ui/methods/utilitiesHeatMath.js";
 
 const ROOT = resolve(__dirname, "../..");
 const golden = (dir: string, op: string, key: string): number => {
@@ -52,6 +54,31 @@ describe("the table equals the golden rows", () => {
       const rec = readFileSync(resolve(ROOT, "data/standards/utilities", `${l.record}.dat`), "utf8");
       expect(rec).toContain(`T_in        ${l.T.toFixed(1)} K`);
     }
+  });
+});
+
+describe("the boiling temperature at a steam record's pressure (C633 criterion 6)", () => {
+  //  Example 3 printed the page's own inversion of the Wagner equation; it reads the engine's row now.
+  it("is the golden Tsat_K of the steam-tables isobar run at the pressure the record types", () => {
+    const ops: Record<string, string> = { steamLP: "tsatLP", steamMP: "tsatMP", steamHP: "tsatHP" };
+    for (const l of STEAM_LEVELS) {
+      expect(l.tsatAtRecordP).toBe(golden(STEAM, ops[l.record]!, "Tsat_K"));
+      expect(tsatAtRecordPressure(l.record)).toBe(l.tsatAtRecordP);
+      const dict = readFileSync(resolve(ROOT, STEAM, "system/propsDict"), "utf8");
+      expect(dict).toMatch(new RegExp(`name\\s+${ops[l.record]};[\\s\\S]*?isobar \\{ P ${l.recordP_bar} bar;`));
+    }
+    expect(tsatAtRecordPressure("dowthermA")).toBeNull();
+  });
+  it("one quantity, one value: the page's inversion (the header-pressure controls) is within 0.02 K of the engine's row", () => {
+    //  two formulations of one saturation line: the Wagner form of the water record against IAPWS-IF97
+    for (const l of STEAM_LEVELS)
+      expect(Math.abs((tsatWater(l.recordP_bar! * 1e5) as number) - l.tsatAtRecordP)).toBeLessThan(0.02);
+  });
+  it("the tool's Example 3 reads the engine's row and no longer the page's inversion", () => {
+    const tool = readFileSync(resolve(ROOT, "gui/src/ui/methods/UtilitiesHeatQualityTool.tsx"), "utf8");
+    const card = tool.slice(tool.indexOf("function SteamRecordsCard"), tool.indexOf("function LadderCard"));
+    expect(card).toContain("tsatAtRecordPressure(u.name)");
+    expect(card).not.toContain("tsatWater(");
   });
 });
 
