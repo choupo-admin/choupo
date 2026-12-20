@@ -39,10 +39,10 @@ export type { LessonStep, SymbolGloss };
 export interface EngineSource { file: string; line: number; contains: string; claim: string }
 
 export const SLE_ENGINE_SOURCES: readonly EngineSource[] = [
-  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 406,
+  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 410,
     contains: "scalar t = a(i,j) + b(i,j) / T;",
     claim: "the engine's NRTL builds tau_ij = a_ij + b_ij/T; this chapter's fit uses a_ij = 0" },
-  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 445,
+  { file: "src/thermo/activityCoefficient/NRTL.cpp", line: 449,
     contains: "lnGamma[i] = termA + termB;",
     claim: "ln gamma_i is the sum of the two NRTL terms; slePairMath.ts transcribes the "
       + "loop and a test holds it to the engine's printed gamma to 1e-10" },
@@ -58,7 +58,7 @@ export const SLE_ENGINE_SOURCES: readonly EngineSource[] = [
   { file: "src/unitOperations/flash/IsothermalFlash.cpp", line: 196,
     contains: "FlashSolution solveSLE(",
     claim: "the flash has a liquid + crystallising-solid branch (used today for ice)" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 412,
+  { file: "src/propertyOps/FitParameters.cpp", line: 428,
     contains: "kind != \"T_bubble\" && kind != \"P_bubble\"",
     claim: "the engine's pair fitter reads bubble-point and liquid-liquid evidence only: "
       + "the solubility of a solid is outside its residual kinds" },

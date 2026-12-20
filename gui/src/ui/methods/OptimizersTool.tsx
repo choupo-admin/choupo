@@ -760,7 +760,7 @@ export function OptimizersTool(): JSX.Element {
         group("The quadratic search on the integer column (optim12, run in the page)", <SearchCard />),
         group("Relaxation of two columns (optim15 and optim13, run in the page)", <RelaxationCard />)] },
     { id: "relaxation-mt1", title: titleOf(18),
-      pieces: [...MT1_PARAS.map(para), { kind: "step", n: 18 }, group("optim14, the comparison the method does not reach", <Mt1Card />)] },
+      pieces: [...MT1_PARAS.map(para), { kind: "step", n: 18 }, group("optim14, the MT1 problem of 1993", <Mt1Card />)] },
     { id: "group-tricks", title: titleOf(19),
       pieces: [{ kind: "step", n: 19 }, bench(<TrickCards />)] },
     section("selection", 7,

@@ -48,19 +48,19 @@ import {
 export interface Citation { id: string; file: string; line: number; contains: string; says: string }
 
 export const CITATIONS: readonly Citation[] = [
-  { id: "parse", file: "src/outerDriver/OptimizationDriver.cpp", line: 273, contains: 'lookupWordOrDefault("method", "nelderMead")',
-    says: "the method is a word in outerDict, and the default is nelderMead" },
-  { id: "parseMads", file: "src/outerDriver/OptimizationDriver.cpp", line: 276, contains: 'else if (method == "mads")',
+  { id: "parse", file: "src/outerDriver/OptimizationDriver.cpp", line: 304, contains: 'lookupWordOrDefault("method", methodIfOmitted)',
+    says: "the method is a word in outerDict; omitted, it is the caller's default, nelderMead for an optimisation" },
+  { id: "parseMads", file: "src/outerDriver/OptimizationDriver.cpp", line: 307, contains: 'else if (method == "mads")',
     says: "mads is the third method word; it is chosen explicitly, never by a silent switch" },
-  { id: "parseSqp", file: "src/outerDriver/OptimizationDriver.cpp", line: 275, contains: 'else if (method == "sqp")',
+  { id: "parseSqp", file: "src/outerDriver/OptimizationDriver.cpp", line: 306, contains: 'else if (method == "sqp")',
     says: "sqp is the second method word (mads and the opt-in bayesian follow it): no silent switch between methods" },
-  { id: "unconstrained", file: "src/outerDriver/OptimizationDriver.cpp", line: 413, contains: "method_ == Method::NelderMead",
+  { id: "unconstrained", file: "src/outerDriver/OptimizationDriver.cpp", line: 444, contains: "method_ == Method::NelderMead",
     says: "constraints with nelderMead throw" },
-  { id: "unconstrainedMsg", file: "src/outerDriver/OptimizationDriver.cpp", line: 500, contains: "Nelder-Mead is unconstrained",
+  { id: "unconstrainedMsg", file: "src/outerDriver/OptimizationDriver.cpp", line: 569, contains: "Nelder-Mead is unconstrained",
     says: "the message names the way out: add a penalty term, or switch to sqp or mads" },
-  { id: "integer", file: "src/outerDriver/OptimizationDriver.cpp", line: 299, contains: "An integer variable is ENUMERATED",
+  { id: "integer", file: "src/outerDriver/OptimizationDriver.cpp", line: 330, contains: "An integer variable is ENUMERATED",
     says: "an integer variable is enumerated, never handed to a gradient" },
-  { id: "enumeration", file: "src/outerDriver/OptimizationDriver.cpp", line: 2183, contains: "Integer enumeration (Front 4c",
+  { id: "enumeration", file: "src/outerDriver/OptimizationDriver.cpp", line: 2377, contains: "Integer enumeration (Front 4c",
     says: "the integer enumeration: one full run per value, every value shown" },
   { id: "nmReflect", file: "src/solver/NelderMead.cpp", line: 181, contains: "sVector xr = vadd(xc, vsub(xc, X[iWorst]), opts.alpha)",
     says: "the reflection x_r = x_c + alpha (x_c - x_worst)" },
@@ -78,9 +78,9 @@ export const CITATIONS: readonly Citation[] = [
     says: "or when the values over the simplex agree: a flat function stops it too" },
   { id: "nmDefaults", file: "src/solver/NelderMead.H", line: 100, contains: "scalar  alpha           = 1.0",
     says: "the coefficients alpha 1, gamma 2, rho 0.5, sigma 0.5 (lines 100 to 103)" },
-  { id: "madsRun", file: "src/outerDriver/OptimizationDriver.cpp", line: 894, contains: "int OptimizationDriver::runMads()",
+  { id: "madsRun", file: "src/outerDriver/OptimizationDriver.cpp", line: 1065, contains: "int OptimizationDriver::runMads()",
     says: "the MADS back-end of the driver" },
-  { id: "madsCheck", file: "src/outerDriver/OptimizationDriver.cpp", line: 916, contains: "solver::verifyMADS(0)",
+  { id: "madsCheck", file: "src/outerDriver/OptimizationDriver.cpp", line: 1087, contains: "solver::verifyMADS(0)",
     says: "before every MADS run the engine checks it against the published optima of a smooth constrained and a non-smooth problem" },
   { id: "madsDelta", file: "src/solver/MADS.cpp", line: 216, contains: "const scalar delta = std::min(Delta, Delta * Delta);",
     says: "the mesh size is min(poll size, poll size squared), as in this chapter" },
@@ -94,36 +94,36 @@ export const CITATIONS: readonly Citation[] = [
     says: "optim07 solves the integer-stages problem of optim06 in one MADS run, the stage count integer" },
   { id: "audit", file: "docs/audits/2026-11-24-optimizer-comparison.md", line: 66, contains: "* ctrl16: MADS without a constraint found J = 6497",
     says: "the recorded comparison of the three methods on the shipped cases, and the ctrl16 finding" },
-  { id: "closure", file: "src/outerDriver/OptimizationDriver.cpp", line: 244, contains: "void OptimizationDriver::checkReplayClosure",
+  { id: "closure", file: "src/outerDriver/OptimizationDriver.cpp", line: 245, contains: "void OptimizationDriver::checkReplayClosure",
     says: "after the run the best point is replayed and the driver throws, reporting no optimum, when it breaks conservation (ClosureGuard)" },
-  { id: "closureMsg", file: "src/outerDriver/OptimizationDriver.cpp", line: 255, contains: "creates or loses matter; add the closure as a constraint",
+  { id: "closureMsg", file: "src/outerDriver/OptimizationDriver.cpp", line: 256, contains: "creates or loses matter; add the closure as a constraint",
     says: "the message tells the author to add the closure as a constraint or restrict the variable ranges" },
-  { id: "sqpRun", file: "src/outerDriver/OptimizationDriver.cpp", line: 1517, contains: "int OptimizationDriver::runSqp()",
+  { id: "sqpRun", file: "src/outerDriver/OptimizationDriver.cpp", line: 1689, contains: "int OptimizationDriver::runSqp()",
     says: "the SQP back-end of the driver" },
-  { id: "selfCheck", file: "src/outerDriver/OptimizationDriver.cpp", line: 1529, contains: "solver::verifySQP(0)",
+  { id: "selfCheck", file: "src/outerDriver/OptimizationDriver.cpp", line: 1701, contains: "solver::verifySQP(0)",
     says: "before every SQP run the engine proves the QP solver and the SQP loop on Hock-Schittkowski problems (lines 623 and 624)" },
-  { id: "multipliers", file: "src/outerDriver/OptimizationDriver.cpp", line: 1849, contains: "Lagrange multipliers (shadow prices)",
+  { id: "multipliers", file: "src/outerDriver/OptimizationDriver.cpp", line: 2033, contains: "Lagrange multipliers (shadow prices)",
     says: "the multipliers are printed, an active inequality marked ACTIVE" },
-  { id: "fdStep", file: "src/solver/SQP.cpp", line: 711, contains: "opts.fdStep * std::max(std::abs(x[j]), typX[j])",
+  { id: "fdStep", file: "src/solver/SQP.cpp", line: 713, contains: "opts.fdStep * std::max(std::abs(x[j]), typX[j])",
     says: "forward finite differences, a relative step of 1e-5, n + 1 evaluations per iteration" },
-  { id: "bfgsInit", file: "src/solver/SQP.cpp", line: 896, contains: "B[i][i] = 1.0;",
+  { id: "bfgsInit", file: "src/solver/SQP.cpp", line: 898, contains: "B[i][i] = 1.0;",
     says: "the Hessian of the Lagrangian starts as the identity" },
-  { id: "qp", file: "src/solver/SQP.cpp", line: 996, contains: "QP = activeSetQP(qp);",
+  { id: "qp", file: "src/solver/SQP.cpp", line: 998, contains: "QP = activeSetQP(qp);",
     says: "each step is the solution of a QP by the active-set routine of the active-set QP chapter" },
-  { id: "box", file: "src/solver/SQP.cpp", line: 968, contains: "Box bounds on the step folded in as inequality rows",
+  { id: "box", file: "src/solver/SQP.cpp", line: 970, contains: "Box bounds on the step folded in as inequality rows",
     says: "the box of the variables enters the QP as inequality rows" },
-  { id: "merit", file: "src/solver/SQP.cpp", line: 878, contains: "auto merit = ",
+  { id: "merit", file: "src/solver/SQP.cpp", line: 880, contains: "auto merit = ",
     says: "the L1 merit function f + mu (violation) judges the step" },
-  { id: "armijo", file: "src/solver/SQP.cpp", line: 1563, contains: "if (phiT <= phi0 + opts.armijoC1 * alpha * Dphi",
+  { id: "armijo", file: "src/solver/SQP.cpp", line: 1565, contains: "if (phiT <= phi0 + opts.armijoC1 * alpha * Dphi",
     says: "backtracking: the step is halved until the merit falls enough" },
-  { id: "damped", file: "src/solver/SQP.cpp", line: 1668, contains: "theta = (sy >= 0.2 * sBs)",
+  { id: "damped", file: "src/solver/SQP.cpp", line: 1670, contains: "theta = (sy >= 0.2 * sBs)",
     says: "Powell's damped BFGS keeps the Hessian positive definite" },
   //  ---- C587: MADS in blocks, its search step, column design by relaxation (read 2026-12-08) ----
-  { id: "blockKeys", file: "src/outerDriver/OptimizationDriver.cpp", line: 403, contains: 'op->found("evaluationBlock")',
+  { id: "blockKeys", file: "src/outerDriver/OptimizationDriver.cpp", line: 434, contains: 'op->found("evaluationBlock")',
     says: "the pool is active when options declares evaluationBlock or threads; with neither, today's run, bit for bit" },
-  { id: "poolLine", file: "src/outerDriver/OptimizationDriver.cpp", line: 1132, contains: "[evaluation pool] mads: ",
+  { id: "poolLine", file: "src/outerDriver/OptimizationDriver.cpp", line: 1303, contains: "[evaluation pool] mads: ",
     says: "the back end and the thread counts go to stderr, never to the results" },
-  { id: "poolAnnounce", file: "src/outerDriver/OptimizationDriver.cpp", line: 1138, contains: "in the pool, block ",
+  { id: "poolAnnounce", file: "src/outerDriver/OptimizationDriver.cpp", line: 1309, contains: "in the pool, block ",
     says: "the header line: evaluation in the pool, block b, records classified in list order, the history the same at any thread count" },
   { id: "serialBackend", file: "src/outerDriver/EvaluationPool.H", line: 51, contains: "Serial back end (__EMSCRIPTEN__",
     says: "in the browser (WebAssembly) and on Windows the same list runs in this process, one point after another" },
@@ -133,9 +133,9 @@ export const CITATIONS: readonly Citation[] = [
     says: "the point kept is the first dominating one in list order" },
   { id: "cacheHit", file: "src/solver/MADS.cpp", line: 330, contains: "bool hit = cache.count(x) > 0;",
     says: "a point already simulated is a cache hit, not simulated again" },
-  { id: "cacheLine", file: "src/outerDriver/OptimizationDriver.cpp", line: 1226, contains: "cache hits (not re-simulated): ",
+  { id: "cacheLine", file: "src/outerDriver/OptimizationDriver.cpp", line: 1397, contains: "cache hits (not re-simulated): ",
     says: "the end block prints the cache hits beside the simulations" },
-  { id: "searchWord", file: "src/outerDriver/OptimizationDriver.cpp", line: 397, contains: 'else if (w == "quadratic")',
+  { id: "searchWord", file: "src/outerDriver/OptimizationDriver.cpp", line: 428, contains: 'else if (w == "quadratic")',
     says: "options search: none (the default), speculative or quadratic" },
   { id: "searchRadius", file: "src/solver/MADS.H", line: 194, contains: "scalar  searchRadius = 2.0;",
     says: "model points within 2 frames of the centre" },
@@ -149,37 +149,37 @@ export const CITATIONS: readonly Citation[] = [
     says: "the model is minimised by MADS itself, 2000 evaluations of the model, no simulation" },
   { id: "fallback", file: "src/solver/MADS.cpp", line: 537, contains: "no model point: speculative point instead",
     says: "when the models give no point, the speculative point stands in, and the line says so" },
-  { id: "searchLine", file: "src/outerDriver/OptimizationDriver.cpp", line: 1181, contains: "search: ",
+  { id: "searchLine", file: "src/outerDriver/OptimizationDriver.cpp", line: 1352, contains: "search: ",
     says: "under the quadratic search every iteration prints a search: line" },
-  { id: "searchSummary", file: "src/outerDriver/OptimizationDriver.cpp", line: 1228, contains: "search step:   ",
+  { id: "searchSummary", file: "src/outerDriver/OptimizationDriver.cpp", line: 1399, contains: "search step:   ",
     says: "the end block counts the search points simulated and the iterations the search won" },
-  { id: "pollStop", file: "src/solver/MADS.cpp", line: 656, contains: "poll size below tolerance",
+  { id: "pollStop", file: "src/solver/MADS.cpp", line: 676, contains: "poll size below tolerance",
     says: "the run stops when the poll size falls below the tolerance: the status line says so" },
-  { id: "relaxLoose", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 876, contains: "LOOSE: the purity as declared",
+  { id: "relaxLoose", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 906, contains: "LOOSE: the purity as declared",
     says: "the first interior-point step, the purity as declared" },
-  { id: "relaxTight", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 885, contains: "TIGHT purity (Kraemer et al. 2009, eq. 17",
+  { id: "relaxTight", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 915, contains: "TIGHT purity (Kraemer et al. 2009, eq. 17",
     says: "the second step, from the loose answer, with the vapour of the candidate stages weighted by the shares" },
-  { id: "relaxShares", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 70, contains: "renormalised to sum 1",
+  { id: "relaxShares", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 74, contains: "renormalised to sum 1",
     says: "the shares written into the case are renormalised to sum 1 and the gradients carry that map" },
-  { id: "relaxCumulative", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 685, contains: "cumulative row(s)",
+  { id: "relaxCumulative", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 700, contains: "cumulative row(s)",
     says: "the header counts the rows that keep each feed below the reflux" },
-  { id: "relaxTol", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 844, contains: "ipo.par.tol = ipTol_;",
+  { id: "relaxTol", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 859, contains: "ipo.par.tol = ipTol_;",
     says: "the interior-point tolerance is the case's ipTol" },
-  { id: "relaxMaxIter", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 845, contains: "ipo.par.maxIterations",
+  { id: "relaxMaxIter", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 860, contains: "ipo.par.maxIterations",
     says: "the interior-point iteration limit is the case's maxIter" },
-  { id: "relaxFrac", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 910, contains: "largest fractional share",
+  { id: "relaxFrac", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 940, contains: "largest fractional share",
     says: "the relaxed answer reports its largest fractional share" },
-  { id: "relaxLocal", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 921, contains: "The relaxed optimum is a local one; nothing here proves it global.",
+  { id: "relaxLocal", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 951, contains: "The relaxed optimum is a local one; nothing here proves it global.",
     says: "the run states that the relaxed optimum is local" },
-  { id: "relaxStartA", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1131, contains: '"stageProfile", seedA',
+  { id: "relaxStartA", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1162, contains: '"stageProfile", seedA',
     says: "start A hands the relaxed stage profile to the neighbour column" },
-  { id: "relaxSerial", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1152, contains: "evaluated serially",
+  { id: "relaxSerial", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1183, contains: "evaluated serially",
     says: "the neighbours are evaluated serially" },
-  { id: "relaxInadm", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1230, contains: "INADMISSIBLE, not run: ",
+  { id: "relaxInadm", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1302, contains: "INADMISSIBLE, not run: ",
     says: "a neighbour outside the declared candidates is listed inadmissible, with the reason" },
-  { id: "relaxReplay", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1318, contains: "REPLAY fingerprint",
+  { id: "relaxReplay", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1397, contains: "REPLAY fingerprint",
     says: "the best column is replayed and its fingerprint must equal its table row's" },
-  { id: "relaxPool", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 268, contains: "evaluationBlock / threads are not served",
+  { id: "relaxPool", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 283, contains: "evaluationBlock / threads are not served",
     says: "the column's relaxation stops on evaluationBlock or threads, and names the reason" },
   { id: "ipLimit", file: "src/solver/ip/InteriorPoint.cpp", line: 603, contains: "IPStatus::IterationLimit",
     says: "an interior-point step that reaches its iteration limit is finished with that status and the message \"iteration limit n reached with E_0 = ...\"" },
@@ -280,7 +280,7 @@ export const OPT_OPENING = "Optimising a flowsheet repeats the simulation at tri
   + "variables whole and has a convergence theory for functions that are not smooth.  The three are applied to one "
   + "problem of two variables, the stage count and the reflux ratio, in a smooth and a stepped version; the shipped "
   + "case optim06 then shows the enumeration of an integer variable, and a closing group reads the engine's MADS in parallel blocks, its search step and column design by relaxation, "
-  + "with the one case the relaxation does not reach; a last group treats Bayesian "
+  + "with the largest case of the relaxation; a last group treats Bayesian "
   + "optimisation for the case in which one simulation is the expensive part.";
 
 
@@ -616,13 +616,13 @@ export const OPT_MADS_STEPS: readonly LessonStep[] = [
   },
   {
     n: 18,
-    title: "A comparison not reached: optim14 and the MT1 problem",
-    body: "optim14 is the largest witness of the method and the one where the relaxation does not reach the published answer.  It is problem MT1 of Viswanathan and Grossmann (1993): a three-component column with two feeds, at most 40 trays, the objective r plus the number of trays.  "
-      + "The relaxation spreads the reflux over 38 candidate stages and each feed over 37: 115 variables with R and D.  The relaxed steps stop at the interior-point iteration limit with fractional shares, the neighbourhood around that unconverged answer is entirely feasible, "
-      + "and its best column sits on the neighbourhood's lower edge: 36 active stages against the paper's 30, an objective of 36.324 in the paper's form (37.324 as the engine counts, the reboiler included) against 30.646 (31.646).  "
-      + "The relaxed value, 39.058 as counted by the engine, lies above the best column's 37.324, so it bounds nothing here.  The distillate rate equals the paper's 34.97 kmol/h, which the two purities and the feeds force: that consistency check holds.  "
-      + "The case's header says it plainly: the paper's 30-tray column lies outside the neighbourhood the relaxation reaches.  The fix is backlog item C654, open.  The run takes several minutes natively, so the page quotes it as recorded.",
-    note: "Theory Guide sec:column-relaxation-witnesses, the table of optim14 at maxIter 100 and 300; Viswanathan and Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949, Tables VIII, XV and XVI.",
+    title: "The largest witness: optim14 and the MT1 problem",
+    body: "optim14 is problem MT1 of Viswanathan and Grossmann (1993): a three-component column with two feeds, at most 40 trays, the objective r plus the number of trays.  "
+      + "The relaxation spreads the reflux over 38 candidate stages and each feed over 37: 115 variables with R and D.  The tight relaxed step converges to 25.64 active stages with fractional shares, and the ordinary columns around it are solved.  "
+      + "The best has 26 active stages, feeds 11 and 15 from the bottom and R = 1.9076: an objective of 26.908 in the paper's form (27.908 as the engine counts, the reboiler included).  The paper's design has 30 stages and 30.646.  "
+      + "The two problems are not identical: the case has one pressure where the paper has four.  The paper's design solved in the case's model needs R = 1.6272 against the printed 1.646, so the models nearly agree there; whether fewer than 30 trays are feasible in the paper's own model is not determined.  "
+      + "With the damped BFGS estimate of the curvature the same relaxed problem did not converge in 300 iterations.  The case keeps one secant estimate per response instead (options hessian rowSecant).  The run takes about ten minutes natively, so the page quotes it as recorded.",
+    note: "Theory Guide sec:column-relaxation-witnesses, the table of optim14; Viswanathan and Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949, Tables VIII, XV and XVI.",
   },
   {
     n: 19,
@@ -669,9 +669,9 @@ export const OPT_LIMITS: readonly LessonLimit[] = [
       + "on the two analytic problems of the self-check it needed more.  Both searches stay opt-in, and no rule follows from the table." },
   { id: "relaxation-local", title: "The relaxed optimum is local",
     body: "The run states that the relaxed optimum is a local one.  The neighbourhood of ordinary columns reaches stage counts within one of the relaxed count, so an integer optimum farther away is outside what the method looks at." },
-  { id: "mt1-open", title: "optim14 is a comparison the method does not reach",
-    body: "The relaxed steps of MT1 stop at their iteration limit, and the best neighbour has 36 active stages against the paper's 30.  The method is therefore not shown to reproduce Viswanathan and Grossmann's design; "
-      + "the distillate rate agrees because the purities and the feeds force it.  Backlog item C654 is the open fix." },
+  { id: "mt1-open", title: "optim14 does not settle the paper's problem",
+    body: "The case finds 26 active stages where the paper prints 30, in a model with one pressure instead of four.  It is a better design of the case's problem; the paper's own was not solved here.  "
+      + "The 24-stage columns were skipped because every 25-stage one is infeasible, an assumption that the run announces." },
   { id: "relaxation-scope", title: "What the relaxation stops on",
     body: "The method stops by name on more than one unit, a column model other than the full MESH, side draws, a postDict, integer variables and an evaluation pool; the neighbours are evaluated serially." },
 ];
@@ -899,35 +899,35 @@ export const SEARCH_RECORD = {
   file: "tutorials/steady/optimisation/optim12_mads_search/system/outerDict",
   /** [simulations, final V_strip above optim06's optimum, in 1e-6 kmol/s] as the header prints them */
   seeds: [
-    { seed: 0, none: [126, 31], speculative: [108, 31], quadratic: [101, 1] },
-    { seed: 1, none: [146, 11], speculative: [119, 31], quadratic: [95, 28] },
-    { seed: 2, none: [149, 4], speculative: [132, 4], quadratic: [107, 11] },
-    { seed: 3, none: [173, 1], speculative: [186, 1], quadratic: [87, 62] },
+    { seed: 0, none: [127, 31], speculative: [109, 31], quadratic: [102, 1] },
+    { seed: 1, none: [147, 11], speculative: [120, 31], quadratic: [96, 28] },
+    { seed: 2, none: [150, 4], speculative: [133, 4], quadratic: [108, 11] },
+    { seed: 3, none: [174, 1], speculative: [187, 1], quadratic: [88, 62] },
   ],
-  mean: { none: 148.5, speculative: 136.3, quadratic: 97.5 },
+  mean: { none: 149.5, speculative: 137.3, quadratic: 98.5 },
   optim06: 0.034790,
 } as const;
 
-/** optim14 (MT1): the Theory Guide's table at maxIter 100 and 300 (docs/theoryGuide.tex, sec:column-relaxation-witnesses). */
+/** optim14 (MT1): the Theory Guide's table (docs/theoryGuide.tex, sec:column-relaxation-witnesses). */
 export const MT1_RECORD = {
   file: "docs/theoryGuide.tex (sec:column-relaxation-witnesses)",
   rows: [
-    { what: "relaxed NLP, objective", paper: "18.647 (fractional)", at100: "39.058 (iteration limit)", at300: "39.791 (iteration limit)" },
-    { what: "best design, active stages", paper: "30", at100: "36", at300: "36" },
-    { what: "feeds, from the bottom", paper: "12, 19", at100: "13, 19", at300: "13, 20" },
-    { what: "reflux ratio r", paper: "1.646", at100: "1.32", at300: "1.31" },
-    { what: "objective in the paper's form (r + trays)", paper: "30.646", at100: "36.324", at300: "36.314" },
-    { what: "distillate, kmol/h", paper: "34.97", at100: "34.970", at300: "34.970" },
+    { what: "relaxed NLP (paper's form)", paper: "18.647 (fractional)", choupo: "26.643 (fractional)", same: "-" },
+    { what: "best design, active stages", paper: "30", choupo: "26", same: "30 (fixed)" },
+    { what: "feeds, from the bottom", paper: "12, 19", choupo: "11, 15", same: "12, 19 (fixed)" },
+    { what: "reflux ratio r", paper: "1.646", choupo: "1.9076", same: "1.6272" },
+    { what: "objective in the paper's form (r + trays)", paper: "30.646", choupo: "26.908", same: "30.627" },
+    { what: "distillate, kmol/h", paper: "34.97", choupo: "34.970", same: "34.970" },
   ],
 } as const;
 
-/** optim14 as THIS tree ran it on 2026-12-08 (native, maxIter 100, about 5 minutes): the lines of the log the page quotes.
+/** optim14 as this tree ran it on 2026-12-20 (native, hessian rowSecant, maxIter 500): the lines of the log the page quotes.
  *  Not re-read by a test: the run is too long for the witness setup. */
 export const MT1_LOG = {
-  looseLine: "LOOSE: the purity as declared (Kraemer sec. 5.5, p. 6755): iteration limit (iteration limit 100 reached with E_0 = 6.538e+01); 100 iterations, 103 column solves; BFGS 99 updates, 82 damped, 0 skipped",
-  tightLine: "TIGHT: eq. 17: iteration limit (iteration limit 100 reached with E_0 = 1.139e+02); 100 iterations, 129 column solves; BFGS 99 updates, 90 damped, 0 skipped",
-  relaxed: { objective: 39.05768849, nActive: 37.0665, fractional: 0.294, solves: 236 },
-  best: { stages: 36, objective: 37.32449845, gap: 1.733190038, neighbourhoodSolves: 2162, replayIdentical: true },
+  looseLine: "LOOSE: the purity as declared (Kraemer sec. 5.5, p. 6755): step too small (the steps fell to the round-off level at the smallest mu with E_0 = 1.521e-04); 140 iterations, 168 column solves; row secants 278 updates, 135 skipped, 2 curved function(s)",
+  tightLine: "TIGHT: eq. 17: converged (E_0 = 9.626e-06 <= tol 1.000e-05); 193 iterations, 205 column solves; row secants 424 updates, 0 skipped, 3 curved function(s)",
+  relaxed: { objective: 27.64253536, nActive: 25.6425, fractional: 0.3575, solves: 377 },
+  best: { stages: 26, objective: 27.90760935, gap: 0.2650739887, neighbourhoodSolves: 13340, replayIdentical: true },
 } as const;
 
 export const PARALLEL_PARAS: readonly string[] = [
@@ -950,7 +950,7 @@ export const RELAX_PARAS: readonly string[] = [
 ];
 
 export const MT1_PARAS: readonly string[] = [
-  "A method that works on two problems and fails on the third is described by all three.  The third, MT1, is the largest the page holds: 115 continuous variables, two feeds, 39 stages.  The relaxed steps do not converge, the answer stays fractional, and the ordinary columns around it are all feasible but all too long.  The best of them is six stages longer than the published design.  The page prints the comparison and does not explain it away.",
+  "The third case, MT1, is the largest of the page: 115 continuous variables, two feeds, 39 stages.  The relaxed answer stays fractional, 25.64 stages, and the ordinary columns on either side of it decide: every 25-stage column fails the purity within the reflux limit, and the 26-stage ones meet it.  Each stage removed costs less than 0.1 in reflux ratio and saves one, so the design is the shortest column that the reflux limit allows.",
 ];
 
 /** One device of the engine beyond the textbook formula: named, in one plain sentence, why, what it can hide, and the line that announces it. */

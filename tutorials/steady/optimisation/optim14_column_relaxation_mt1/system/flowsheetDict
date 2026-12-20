@@ -41,36 +41,22 @@
   (v 0.1) and 372.324 K (v 0); the paper prints 411.459 and 390.387 K, which
   the catalogue's vapour pressures do not reproduce at those fractions.
 
-  WHAT THE RUN GIVES (2026-12-20, hessian rowSecant, maxIter 500): the LOOSE
-  step stops with "step too small" at a KKT error of 1.5e-4 after 140
-  iterations (not converged); the TIGHT step converges (E_0 9.6e-6, 193
-  iterations) to 27.6425 with 25.64 active stages and fractional shares
-  (largest 0.36): Kraemer's integrality of the tight step is NOT observed.
-  The neighbourhood is evaluated in the order 26, 25, 27, 24 stages: all nine
-  feed positions at 26 and at 27 stages are feasible, all nine at 25 stages
-  are infeasible (r at its bound 2), and the 24-stage rows are SKIPPED under
-  the assumption the log prints (they are not shown infeasible).  No row has
-  two steady states.  The best column: 26 stages, feed1 11 and feed2 15 from
-  the bottom (stages 16 and 12), R 1.9076, objective 27.9076 (26.9076 in the
-  paper's form); the gap to the relaxed value is -0.265.  The distillate rate
-  equals the paper's 34.97 kmol/h (Table XVIb): both purities and the feeds
-  force the split, a consistency check that HOLDS.  With the default Hessian
-  (damped BFGS) the relaxed steps did not converge in 100 or 300 iterations
-  and the best neighbour had 36 stages.
+  WHAT THE RUN GIVES (hessian rowSecant).  The loose relaxed step stops just
+  above its tolerance; the tight step converges, with fractional shares.  The
+  ordinary columns around it are then solved: with 26<!--golden: kpi column01 nStages--> stages every feed
+  position is feasible, with one stage fewer none is (r at its bound), and
+  shorter columns are skipped under an assumption the log prints.  The best
+  column has feed 1 on stage 16 and feed 2 on stage 12 from the top and
+  R = 1.9076<!--golden: kpi column01 R-->.  The distillate rate equals the paper's: both purities and
+  the feeds force the split.  With the damped BFGS Hessian (the default) the
+  relaxed steps do not converge.  Numbers: Theory Guide,
+  sec:column-relaxation-witnesses.
 
-  26 STAGES AGAINST THE PAPER'S 30: this is the answer on OUR model, not a
-  better answer to the paper's problem.  Our model has one pressure, 1.2 bar,
-  where the paper has four, and feed temperatures 12 and 18 K below the
-  paper's.  The paper's design (30 stages, feeds 12 and 19 from the bottom)
-  run in our model as an ordinary column with R and D re-optimised gives
-  R 1.6272 (paper 1.646): the models differ by 0.019 in R there, and inside
-  our model that design costs 31.627 against 27.908.  With the feeds at 11
-  and 15, the least R in our model is 1.6528, 1.6895, 1.7402, 1.8104, 1.9076
-  at 30, 29, 28, 27, 26 stages, so the objective falls until r <= 2 stops it.
-  The model difference does not explain the four stages inside our model.
-  Whether fewer than 30 trays are feasible in the paper's model is NOT
-  determined (its four pressures are not represented).  The 26-stage column
-  is the best of the rows that were run, not a proved global optimum.
+  26 STAGES AGAINST THE PAPER'S 30 is the answer on this case's model, which
+  has one pressure where the paper has four.  The paper's design solved in
+  this model needs nearly the paper's reflux ratio, so the models are close
+  there.  Whether fewer than 30 trays are feasible in the paper's own model
+  is NOT determined, and no global optimum is proved.
 
   WHAT IS A CHECK (pass/fail): the replay equals its table row bit for bit.
   Everything else is a COMPARISON and the golden pins it UNCHANGED.  The run

@@ -1692,7 +1692,7 @@
     "boundary",
     "global",
     "Q_boundary_kW",
-    -227.985029141,
+    -225.345584681,
     ""
    ],
    [
@@ -1706,14 +1706,14 @@
     "boundary",
     "global",
     "residual_kW",
-    -2.63944445939,
+    4.72937244922e-11,
     ""
    ],
    [
     "boundary",
     "global",
     "residual_denom_kW",
-    16768.6004409,
+    16771.2398854,
     ""
    ],
    [
