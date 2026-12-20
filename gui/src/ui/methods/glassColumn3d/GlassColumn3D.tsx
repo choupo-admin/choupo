@@ -13,7 +13,7 @@ import type { GlassLabHandle } from "../../glassLab/mountGlassLab.js";
 import { GlassLabView } from "../../glassLab/GlassLabView.js";
 import type { ViewMode } from "../../glassLab/modes.js";
 import type { TierName } from "../../glassLab/quality.js";
-import { soundMix, type SoundRef } from "../../glassLab/soundMap.js";
+import { Q_REF_KW, soundMix, type SoundRef } from "../../glassLab/soundMap.js";
 import { probeWebGL2 } from "../../glassLab/webglProbe.js";
 import { COLUMN_LIGHT, columnCamera, columnRoom, makeBuildColumn } from "./buildColumn.js";
 import { columnLayout, DRAW, floodedStages, layoutKey, pickCard, stateFromScene, type ColumnState } from "./sceneParams.js";
@@ -48,11 +48,14 @@ export interface GlassColumn3DProps {
 }
 
 /** What the scene draws for the eye, with no engine number behind its look (design C672 3D, section 3.2). */
-export const ILLUSTRATIVE_LINE = "Illustrative (grey, drawn for the eye): the froth and its height, bubble size and motion, "
-  + "the film and the ripples of the liquid, the thickness of the reflux and distillate streams, the liquid level in the flask, "
+export const ILLUSTRATIVE_LINE = "Illustrative (grey, drawn for the eye): the froth and its height (a drawing law on the flood approach: "
+  + "the froth touches the plate above at 1, and above 1 drops are carried through that plate), bubble size and motion, "
+  + "the film and the ripples of the liquid, the look and the scale of the condensate film on the coil, "
+  + "the thickness of the reflux and distillate streams, the liquid level in the flask, "
   + "the condenser coil, the glassware, the stand and the room.";
-export const ENGINE_LINE = "Engine: the colour of each plate (x), the downcomer level (backup), which plate froths more "
-  + "(flood approach), the heater display, the labels of the schematic. Bubble count and arrow widths follow the stage flows.";
+export const ENGINE_LINE = "Engine: the colour of each plate (x), the downcomer level (backup), how high each plate froths "
+  + "(flood approach), how much condensate runs on the coil (condenser duty), the heater display, the labels of the schematic. "
+  + "Bubble count and arrow widths follow the stage flows.";
 
 /** The drawing scale, said where the case's bore is not the drawn one. */
 export function scaleLine(scene: ColumnScene3d): string | null {
@@ -89,7 +92,9 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
   const key = layoutKey(p.scene);
   const [picked, setPicked] = useState<number | null>(p.picked ?? null);
   const layout = useMemo(() => columnLayout(p.scene), [key]);
-  const build = useMemo(() => makeBuildColumn(p.scene), [key]);
+  //  the duty drawn as a full condensate film: the case's reference boil (illustrative scale, as the sound's)
+  const filmRef = p.soundRef?.QR_kW ?? Q_REF_KW;
+  const build = useMemo(() => makeBuildColumn(p.scene, undefined, filmRef), [key, filmRef]);
   const room = useMemo(() => columnRoom(layout), [layout]);
   const light = useMemo(() => COLUMN_LIGHT(layout), [layout]);
   const handle = useRef<GlassLabHandle<ColumnState> | null>(null);
