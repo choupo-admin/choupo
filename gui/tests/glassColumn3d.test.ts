@@ -10,7 +10,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import { columnScene3d, deriveTraffic, readGlassColumn } from "../src/case/glassColumn.js";
-import { arrowWidth, chordForAreaFraction, columnLayout, DRAW, flowLabels, floodedStages, K, layoutKey, pickCard, plateLabel, stateFromScene } from "../src/ui/methods/glassColumn3d/sceneParams.js";
+import {
+  arrowWidth, chordForAreaFraction, columnLayout, condensateFilm, DRAW, FILM, flowLabels, floodedStages, FROTH_LAW, frothLaw, frothTop, K, layoutKey,
+  pickCard, plateLabel, stateFromScene,
+} from "../src/ui/methods/glassColumn3d/sceneParams.js";
 import { ENGINE_LINE, floodNote, ILLUSTRATIVE_LINE, scaleLine } from "../src/ui/methods/glassColumn3d/GlassColumn3D.js";
 import { flowArrows } from "../src/ui/methods/glassColumn3d/arrows.js";
 import { arc, rect, stroke, verticalArrow } from "../src/ui/methods/glassColumn3d/schematicShapes.js";
@@ -212,5 +215,66 @@ describe("engine or illustrative (review G7)", () => {
     expect(ENGINE_LINE).toMatch(/flood approach/);
     expect(floodedStages(scene)).toEqual([]);
     expect(floodNote([3, 4])).toMatch(/plates 3, 4.*illustrative.*ideal stage/);
+  });
+});
+
+//  C672, review G7 rows 9 and 21.  Defects each would have caught: a plate at flood approach 1 drawn with froth to
+//  HALF the free height (the code before this slice; a flooded plate did not look flooded), carry-over drawn below
+//  flooding, a condensate film that stays the same when the engine's condenser duty doubles, a film drawn on a
+//  condenser with no duty, the sign of Q_C (the engine prints it negative) read as "no film".
+//    HAND: weir 25 mm, ceiling 296 mm: free height 271 mm; approach 0.5 -> top 25 + 135.5 = 160.5 mm; approach 1.109 (the
+//    knob fixture's last tray) -> entrain (1.109 - 1) / 0.25 = 0.436; film at |Q_C| = 16.5 kW against 33 kW: u = 0.5,
+//    thickness 0.6 + 0.5 * 1.8 = 1.5 mm, 22 of 44 beads.
+describe("illustrative froth law on the engine's flood approach", () => {
+  it("rises linearly with the approach and touches the plate above at 1", () => {
+    expect(frothLaw(0).fill).toBe(0);
+    expect(frothLaw(0.5).fill).toBeCloseTo(0.5, 12);
+    expect(frothLaw(1).fill).toBe(1);
+    expect(frothTop(0.5, 0.025, 0.296)).toBeCloseTo(0.1605, 12);
+    expect(frothTop(1, 0.025, 0.296)).toBeCloseTo(0.296, 12);
+    expect(frothTop(1.109, 0.025, 0.296)).toBeCloseTo(0.296, 12);
+    expect(frothTop(0, 0.025, 0.296)).toBeCloseTo(0.025, 12);
+  });
+  it("carries drops through the plate above only past 1, growing to its full share over the declared span", () => {
+    expect(frothLaw(0.99).entrain).toBe(0);
+    expect(frothLaw(1).entrain).toBe(0);
+    expect(frothLaw(1.109).entrain).toBeCloseTo(0.436, 12);
+    expect(frothLaw(1 + FROTH_LAW.entrainSpan).entrain).toBe(1);
+    expect(frothLaw(3).entrain).toBe(1);
+    expect(frothLaw(Number.NaN)).toEqual({ fill: 0, entrain: 0 });
+  });
+  it("the scene state carries the engine's approach unclamped, the model's own number", () => {
+    const st = stateFromScene(scene);
+    for (const p of scene.plates) expect(st[K.approach(p.stage)]).toBe(p.floodApproach ?? 0);
+    expect(st[K.approach(1)]).toBeCloseTo(fx.profile.columns.floodApproach[0], 12);
+  });
+});
+
+describe("illustrative condensate film on the engine's condenser duty", () => {
+  it("thickness, beads and speed are linear in |Q_C| over the reference and clamp at a full film", () => {
+    const half = condensateFilm(-16.5, 33), full = condensateFilm(-33, 33), over = condensateFilm(-80, 33);
+    expect(half.u).toBeCloseTo(0.5, 12);
+    expect(half.thickness).toBeCloseTo(0.0015, 12);
+    expect(half.beads).toBe(22);
+    expect(full.thickness).toBeCloseTo(FILM.max, 12);
+    expect(full.beads).toBe(FILM.beads);
+    expect(over).toEqual(full);
+    expect(half.speed).toBeLessThan(full.speed);
+  });
+  it("the sign of the duty does not matter; no duty or no reference draws nothing", () => {
+    expect(condensateFilm(16.5, 33)).toEqual(condensateFilm(-16.5, 33));
+    expect(condensateFilm(0, 33).thickness).toBe(0);
+    expect(condensateFilm(-16.5, 0).beads).toBe(0);
+    expect(condensateFilm(Number.NaN, 33).u).toBe(0);
+  });
+  it("the fixture's own duty draws a thicker film than half of it", () => {
+    const q = stateFromScene(scene).QC;
+    expect(q).toBe(fx.kpis.Q_condenser_kW);
+    expect(condensateFilm(q, 2650).thickness).toBeGreaterThan(condensateFilm(q / 2, 2650).thickness);
+  });
+  it("the list under the picture names both laws as illustrative and their triggers as the engine's", () => {
+    expect(ILLUSTRATIVE_LINE).toMatch(/touches the plate above at 1/);
+    expect(ILLUSTRATIVE_LINE).toMatch(/condensate film/);
+    expect(ENGINE_LINE).toMatch(/condenser duty/);
   });
 });

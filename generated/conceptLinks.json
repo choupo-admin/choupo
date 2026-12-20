@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 215,
-  "linkCount": 1356,
+  "linkCount": 1357,
   "chapterCount": 154,
   "concepts": [
     {
@@ -3594,6 +3594,10 @@
         },
         {
           "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "glass-column",
           "marks": 1
         },
         {
@@ -10792,6 +10796,10 @@
         {
           "concept": "total-condenser",
           "in": "What the view shows"
+        },
+        {
+          "concept": "film-condensation",
+          "in": "What the engine computed and what is illustrative"
         },
         {
           "concept": "steady-state",

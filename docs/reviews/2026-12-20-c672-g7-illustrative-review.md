@@ -86,3 +86,48 @@ S1: 3 (all fixed).  S2: 17 (10 fixed, 1 fixed in part, 6 left: rows 9, 21,
 `check_lesson_typed_numbers`, `check_lesson_symbols`,
 `check_lesson_prose_citations`, `check_source_headers`,
 `check_origin_vocabulary`, `check_lesson_knob_domains`: OK.
+
+## Rows 9 and 21 closed on renders (architect's general, 2026-12-20, later slice)
+
+The two rows left "for the architect's eye" were changed and then LOOKED AT: Playwright chromium (SwiftShader),
+vite dev server, a scratch page mounting `GlassColumn3D` on the two fixtures and on the knob fixture
+`gui/tests/fixtures/c672_column36_knobs_R4_N14_f7.json` (trays 7 to 13 at a flood approach of 1.043 to 1.109),
+frozen time 3.2 s, 760 x 600.  The scratch page was deleted.
+
+| # | what changed | where |
+|---|---|---|
+| 9 | Froth law is the design's: `frothLaw(a)` gives `fill = clamp(a, 0, 1)` of the free height (liquid level to the underside of the plate above), so the froth touches the plate above at 1; above 1 a share `0.35 * clamp((a - 1) / 0.25, 0, 1)` of the froth cells rises as drops through the plate above.  Both constants are declared drawing choices.  The state carries the engine's approach unclamped (`K.approach`). | `sceneParams.ts` (`FROTH_LAW`, `frothLaw`, `frothTop`), `buildColumn.ts` |
+| 21 | Condensate film on the coil: a liquid sleeve round the coil, beads running down it, drops falling into the dividing funnel, in the colour of the reflux (y of stage 1).  `condensateFilm(Q_C, ref)`: `u = |Q_C| / ref` clamped; thickness 0.6 to 2.4 mm, up to 44 beads, speed, all linear in u.  `ref` is the case's reference duty already used by the sound (twice the default run's reboiler duty). | `sceneParams.ts` (`FILM`, `condensateFilm`), `buildColumn.ts`, `GlassColumn3D.tsx` |
+
+What the first renders showed, and what was fixed because of them:
+
+* The froth cells alone (glassy spheres, some tens a plate) did not read as a froth that fills the spacing, and
+  vanished in the whole-column view.  Added a froth BODY: three stacked pale hazes (the froth height, 0.62 and 0.3
+  of it), denser at the liquid; cells grow with the fill.  Illustrative, as the cells.
+* The flood hatch of G6 was a striped disc on the deck: edge-on and unreadable from the side.  It is now a band of
+  diagonal stripes round the glass over the flooded spacing, front faces only (both faces crossed into a grid
+  that hid the froth).
+* The schematic had no mark of flooding and its labels came out pale grey (mip-mapped 56 px glyphs).  Labels are
+  now stroked, unmipped, not tone-mapped; a flooded plate carries red diagonal strokes over its spacing and the
+  word "flooded" in its label (shape and text, not colour alone).
+
+Stills (`docs/reviews/c672-stills/`), one judgement each:
+
+* `01-pilot-augmented-upper.png`: pilot, augmented, head and top plates.  Froth bodies stand at about 0.6 of the
+  spacing (approach 0.59 to 0.60), clear gap under each plate; the orange film on the coil is visible at this
+  distance.  The haze has a flat top: reads as a body, not as foam texture.
+* `02-pilot-head-condensate-film.png`: pilot, head view.  The sleeve and its beads read as liquid on the coil
+  (u = 0.49); the falling drops at the funnel are too small to see here.
+* `03-industrial-schematic.png`: industrial, schematic.  All 15 stage labels, Q_C, Q_R, R, D, B, F legible and
+  dark at 760 px; no overlap.
+* `04-flooded-augmented-whole.png`: knob fixture, augmented, whole column.  Trays 7 to 13 read as a red-striped
+  section, trays 1 to 6 do not; at this size the froth itself is too small to judge.
+* `05-flooded-plate8-froth-hatch.png`: knob fixture, plate 8 close.  Froth fills the spacing to the plate above,
+  drops carried over from plate 9 show under the deck, the stripes leave the froth visible.
+* `06-flooded-schematic.png`: knob fixture, schematic.  "flooded" on labels 7 to 13 and red strokes over those
+  spacings; labels legible.
+
+Still weak after this slice: the industrial whole-column view in augmented mode is a thin column on a large wall
+(froth and film cannot be read there, only the colour bands and the hatch); the haze has a hard flat top; in
+real-glass mode a flooded plate carries no hatch (froth only, by design of that mode); the renders are SwiftShader
+at one frozen instant, the motion of the beads and of the carried drops was not seen; no screen in a real browser.

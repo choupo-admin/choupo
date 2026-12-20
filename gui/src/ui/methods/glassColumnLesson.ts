@@ -90,8 +90,10 @@ export const GLASS_STEPS: readonly LessonStep[] = [
       + "backup of the rated plates.  Declared by the case: the weir height, at which the liquid of a plate is drawn, the plate "
       + "spacing and the bore.  Computed by the page from engine numbers, and marked so on the card: the "
       + "stage flows \\(L\\) and \\(V\\) where the profile carries none (the card says page).  Illustrative, drawn for the eye "
-      + "and carrying no measurement: the froth and its height, the size and rise of the bubbles, the film and the motion "
-      + "of the liquid, the thickness of the reflux and distillate streams, the liquid level in the flask, the condenser coil, "
+      + "and carrying no measurement: the froth and its height (a drawing law on the flood approach: the froth takes that share of the "
+      + "free height, touches the plate above at 1, and above 1 drops are carried through that plate), the size and rise of the bubbles, the film and the motion "
+      + "of the liquid, the {@film-condensation|condensate film} on the condenser coil (its thickness and the speed of its drops grow with the condenser duty, on a drawing scale), "
+      + "the thickness of the reflux and distillate streams, the liquid level in the flask, the condenser coil, "
       + "the picture of a flooded plate, the drawing scale of the industrial column, and the timbre of the sound.  The sound follows engine numbers in its rate and loudness: "
       + "bubbling follows the vapour flow of each plate, relative to the largest; a flooded plate sounds lower "
       + "and at full level; boiling follows the reboiler duty; dripping follows the reflux flow.  Which sound is "
@@ -118,7 +120,8 @@ export const GLASS_LIMITS: readonly LessonLimit[] = [
     id: "drawn-for-the-eye",
     title: "Drawn for the eye",
     body: "Froth height, bubble size and the motion of the liquid are drawn from the flood approach and the vapour "
-      + "flow in a way that looks right; they are not predictions of the froth of a real plate.  The weir height, "
+      + "flow in a way that looks right; they are not predictions of the froth of a real plate.  The condensate film on the coil "
+      + "is drawn from the condenser duty in the same way.  The weir height, "
       + "plate spacing and diameter are those the case declares in its hydraulics block, drawn to the scale of "
       + "the pilot glass column.",
   },

@@ -85,7 +85,43 @@ export const K = {
   x: (j: number) => `x${j}`, y: (j: number) => `y${j}`, T: (j: number) => `T${j}`,
   L: (j: number) => `L${j}`, V: (j: number) => `V${j}`,
   froth: (j: number) => `fi${j}`, frothH: (j: number) => `fh${j}`, backup: (j: number) => `bk${j}`, flood: (j: number) => `fl${j}`,
+  /** the engine's flood approach of plate j, unclamped (the froth law reads it above 1) */
+  approach: (j: number) => `fa${j}`,
 } as const;
+
+/** ILLUSTRATIVE froth law (design C672 3D, section 3.2).  The engine computes no froth height; the picture
+ *  draws one as a DECLARED function of the engine's flood approach a of the plate:
+ *    fill    = clamp(a, 0, 1)                    share of the free height above the liquid that the froth takes:
+ *                                                it rises linearly and touches the plate above at a = 1;
+ *    entrain = clamp((a - 1) / entrainSpan, 0, 1)  above 1, the share of the drawn carry-over: of the froth cells,
+ *                                                entrainShare * entrain rise as drops through the plate above.
+ *  Both constants are drawing choices with no measurement behind them. */
+export const FROTH_LAW = { entrainSpan: 0.25, entrainShare: 0.35 } as const;
+export function frothLaw(floodApproach: number): { fill: number; entrain: number } {
+  const a = Number.isFinite(floodApproach) ? floodApproach : 0;
+  return { fill: clamp01(a), entrain: clamp01((a - 1) / FROTH_LAW.entrainSpan) };
+}
+/** Top of the drawn froth above the deck, m: from the liquid level `lq` to the ceiling (the underside of the
+ *  plate above), by the fill of frothLaw.  ILLUSTRATIVE. */
+export function frothTop(floodApproach: number, lq: number, ceiling: number): number {
+  return lq + frothLaw(floodApproach).fill * Math.max(0, ceiling - lq);
+}
+
+/** ILLUSTRATIVE condensate film on the condenser coil (design 3.2, row "condensate film on the coil").  The
+ *  engine's condenser duty Q_C sets how much of it is drawn, as u = |Q_C| / ref clamped to [0, 1], with `ref` the
+ *  duty drawn as a full film (the case's reference of soundMap.SoundRef.QR_kW: twice the default run's reboiler
+ *  duty).  Thickness, number of running beads and their speed are linear in u; the millimetres are drawing choices. */
+export const FILM = { min: 0.0006, max: 0.0024, beads: 44, drips: 8, speedMin: 0.012, speedMax: 0.06 } as const;
+export interface CondensateFilm { u: number; thickness: number; beads: number; drips: number; speed: number }
+export function condensateFilm(QC_kW: number, ref_kW: number): CondensateFilm {
+  const q = Number.isFinite(QC_kW) ? Math.abs(QC_kW) : 0;
+  const u = ref_kW > 0 ? clamp01(q / ref_kW) : 0;
+  if (u === 0) return { u: 0, thickness: 0, beads: 0, drips: 0, speed: 0 };
+  return {
+    u, thickness: FILM.min + (FILM.max - FILM.min) * u, beads: Math.max(1, Math.round(FILM.beads * u)),
+    drips: Math.max(1, Math.round(FILM.drips * u)), speed: FILM.speedMin + (FILM.speedMax - FILM.speedMin) * u,
+  };
+}
 
 /** The flat state of a model.  A null (pinch, no hydraulics) becomes 0: no arrow, no bubbles. */
 export function stateFromScene(scene: ColumnScene3d): ColumnState {
@@ -101,6 +137,7 @@ export function stateFromScene(scene: ColumnScene3d): ColumnState {
     s[K.L(j)] = p.downcomerFlow_kmolh ?? 0; s[K.V(j)] = p.vapourFlow_kmolh ?? 0;
     s[K.froth(j)] = p.frothIntensity ?? 0; s[K.frothH(j)] = p.frothHeightFraction ?? 0;
     s[K.backup(j)] = p.downcomerBackupFraction ?? 0; s[K.flood(j)] = p.flooded ? 1 : 0;
+    s[K.approach(j)] = p.floodApproach ?? 0;
   }
   return s;
 }
@@ -139,7 +176,7 @@ export function pickCard(scene: ColumnScene3d, stage: number): PickCard | null {
     notes.push(p.crestPublished
       ? `Clear liquid ${p.clearLiquid_mm.toFixed(1)} mm: declared weir plus the engine's crest.`
       : `Liquid drawn at the declared weir, ${p.clearLiquid_mm.toFixed(0)} mm; the weir crest is outside the published profile.`);
-  if (p.floodApproach !== null) notes.push("Froth height: illustrative, drawn from the flood approach.");
+  if (p.floodApproach !== null) notes.push("Froth height: illustrative, drawn from the flood approach; it reaches the plate above at 1 and drops are carried through it above 1.");
   return {
     title: p.isReboiler ? `Stage ${p.stage}: reboiler` : `Stage ${p.stage}${p.isFeed ? " (feed)" : ""}`,
     rows,
