@@ -11,7 +11,7 @@
 
 componentMolarFlows
 {
-    water 1 mol/s;
+    water 5550.93 mol/s;
 }
 
 T               378.15 K;

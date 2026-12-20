@@ -2,16 +2,16 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
-stream  condensate             F                0.0277777777778  1e-4
+stream  condensate             F                5.55093          1e-4
 stream  condensate             T                318.957548207    1e-4
-stream  steam                  F                0.0277777777778  1e-4
+stream  steam                  F                5.55093          1e-4
 stream  steam                  T                318.96           1e-4
-kpi     condenser              F                0.0277777777778  1e-4
+kpi     condenser              F                5.55093          1e-4
 kpi     condenser              P                10000            1e-4
-kpi     condenser              Q                -1184026.92094   1e-4
-kpi     condenser              Q_UAdT_kW        1184.02692107    1e-4
-kpi     condenser              Q_capacity_kW    1197.03640057    1e-4
-kpi     condenser              Q_kW             -1184.02692094   1e-4
+kpi     condenser              Q                -239201629.147   1e-4
+kpi     condenser              Q_UAdT_kW        239201.629174    1e-4
+kpi     condenser              Q_capacity_kW    239207.949612    1e-4
+kpi     condenser              Q_kW             -239201.629147   1e-4
 kpi     condenser              R_coolant        0.00014880952381 1e-4
 kpi     condenser              R_film           9.51991173843e-05 1e-4
 kpi     condenser              R_wall           4.35883467862e-05 1e-4
@@ -22,21 +22,21 @@ kpi     condenser              T_utility_in     293.15           1e-4
 kpi     condenser              T_wall           310.414844655    1e-4
 kpi     condenser              Tsat             318.957548207    1e-4
 kpi     condenser              U_overall        3477.08787572    1e-4
-kpi     condenser              area             13.1946891451    1e-4
+kpi     condenser              area             2665.64136657    1e-4
 kpi     condenser              controllingResistanceCode 1                1e-4
 kpi     condenser              dT_film          8.54270355244    1e-4
 kpi     condenser              h_condensation   10504.2990678    1e-4
 kpi     condenser              vf_in            1                1e-4
-kpi     condenser              vf_out           0.0108680951613  1e-4
-boundary global                 H_feeds_kW       1293.02246996    1e-4
-boundary global                 Q_boundary_kW    -1184.02692094   1e-4
-boundary global                 H_products_kW    108.995549014    1e-4
+kpi     condenser              vf_out           2.64225229809e-05 1e-4
+boundary global                 H_feeds_kW       258389.179889    1e-4
+boundary global                 Q_boundary_kW    -239201.629147   1e-4
+boundary global                 H_products_kW    19187.550742     1e-4
 boundary global                 noBoundary       false            exact
-boundary global                 residual_denom_kW 1184.02692094    1e-4
-utility condenser              cooling.coolingWater.duty_kW -1184.02692094   1e-4
+boundary global                 residual_denom_kW 239201.629147    1e-4
+utility condenser              cooling.coolingWater.duty_kW -239201.629147   1e-4
 utility condenser              cooling.coolingWater.T 318.957548207    1e-4
-utility condenser              cooling.coolingWater.kg_s 28.3260028933    1e-4
-utility condenser              cooling.coolingWater.eur_h 1.70499876616    1e-4
+utility condenser              cooling.coolingWater.kg_s 5722.5270131     1e-4
+utility condenser              cooling.coolingWater.eur_h 344.450345972    1e-4
 source  condenser              liquidDensity    pureFluid.IF97   exact
 source  condenser              liquidThermalConductivity pureFluid.IF97   exact
 source  condenser              liquidViscosity  pureFluid.IF97   exact

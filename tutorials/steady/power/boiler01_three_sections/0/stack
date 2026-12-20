@@ -11,9 +11,9 @@
 
 componentMolarFlows
 {
-    N2 1.305 mol/s;
-    O2 0.045 mol/s;
-    CO2 0.15 mol/s;
+    N2 7243.96365 mol/s;
+    O2 249.79185 mol/s;
+    CO2 832.6395 mol/s;
 }
 
 T               1500 K;

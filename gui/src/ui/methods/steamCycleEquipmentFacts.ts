@@ -39,7 +39,7 @@ import table from "../../case/steamCycleEquipmentTable.json";
 export interface BoilerSection { Q_kW: number; Q_latent_kW: number; Q_sensible_kW: number; T_in: number; T_out: number; Tsat: number }
 export interface TQPoint { Q_kW: number; T: number }
 export interface BoilerRow {
-  gas_mol_s: number; rc: number; feedwater_T_K: number;
+  gas_per_water: number; rc: number; feedwater_T_K: number;
   sections: Record<"economiser" | "evaporator" | "superheater", BoilerSection>;
   gas: Record<"economiser" | "evaporator" | "superheater", { Q_kW: number; T_in: number; T_out: number }>;
   stack_T_K: number; stack_above_feedwater: boolean; water_Q_kW: number;
@@ -76,11 +76,11 @@ export interface DeaeratorRow {
 }
 
 const T = table as unknown as {
-  constants: { gas_fractions: Record<string, number>; gas_step_mol_s: number; gas_max_mol_s: number; crossed_gas_mol_s: number;
+  constants: { water_mol_s: number; gas_fractions: Record<string, number>; gas_step_per_water: number; gas_max_per_water: number; crossed_gas_per_water: number;
     coolant_T_K: number[]; air_fractions: number[]; air_split: Record<string, number>; steam_kmol_h: number[];
     molar_mass_kg_per_kmol: Record<string, number> };
   boiler: {
-    feedwater_T_K: number; floor_gas_mol_s: number; knob_floor_gas_mol_s: number; grid_gas_mol_s: number[];
+    feedwater_T_K: number; floor_gas_per_water: number; knob_floor_gas_per_water: number; grid_gas_per_water: number[];
     rows: Record<string, BoilerRow>;
     crossedExhibit: { label: string; row: BoilerRow };
     rankine05: { feedwater_T_K: number; golden_boiler_Q_kW: number; row: BoilerRow };
@@ -91,14 +91,14 @@ const T = table as unknown as {
 };
 
 export const CONSTANTS = T.constants;
-/** The measured floor of the boiler's gas flow (mol/s): the stack stays at or above the feedwater from here up. */
-export const GAS_FLOOR_MOL_S = T.boiler.floor_gas_mol_s;
+/** The measured floor of the boiler's gas flow (mol of gas per mol of water): the stack stays at or above the feedwater from here up. */
+export const GAS_FLOOR_PER_WATER = T.boiler.floor_gas_per_water;
 /** The lowest gas flow a knob offers: the first grid step at or above the floor. */
-export const GAS_KNOB_MIN_MOL_S = T.boiler.knob_floor_gas_mol_s;
-export const GAS_GRID_MOL_S: readonly number[] = T.boiler.grid_gas_mol_s;
+export const GAS_KNOB_MIN_PER_WATER = T.boiler.knob_floor_gas_per_water;
+export const GAS_GRID_PER_WATER: readonly number[] = T.boiler.grid_gas_per_water;
 export const FEEDWATER_T_K = T.boiler.feedwater_T_K;
-/** The case's own gas flow (the one the shipped dictionary declares). */
-export const OWN_GAS_MOL_S = 1.5;
+/** The case's own gas flow, in moles of gas per mole of water (8326.395 mol/s over 5550.93 mol/s). */
+export const OWN_GAS_PER_WATER = 1.5;
 
 export function boilerRow(gas: number): BoilerRow | null {
   return T.boiler.rows[String(gas)] ?? null;
@@ -135,16 +135,16 @@ export function deaeratorRows(): DeaeratorRow[] {
 
 /** `page`: THE guard of R4 -- a gas flow is a knob value only on the recorded grid at or above the measured floor. */
 export function gasFlowOffered(gas: number): boolean {
-  return gas >= GAS_KNOB_MIN_MOL_S - 1e-9 && gas <= T.constants.gas_max_mol_s + 1e-9;
+  return gas >= GAS_KNOB_MIN_PER_WATER - 1e-9 && gas <= T.constants.gas_max_per_water + 1e-9;
 }
 
-/** `page`: the live gas-flow rule, each component = the case's fraction x the total, rounded to 12 digits
+/** `page`: the live gas-flow rule, each component = the case's fraction x ratio x the case's water flow (constants.water_mol_s), rounded to 9 digits
  *  (twin of `gas_edits`).  Writes NOTHING at the case's own flow; REFUSES a flow below the floor (R4). */
 export function gasFlowOverrides(gas: number): ScalarOverride[] {
-  if (!gasFlowOffered(gas)) throw new Error(`gas flow ${gas} mol/s is below the measured floor ${GAS_KNOB_MIN_MOL_S} mol/s: the stack would leave below the feedwater`);
-  if (gas === OWN_GAS_MOL_S) return [];
+  if (!gasFlowOffered(gas)) throw new Error(`gas flow ${gas} mol/mol of water is below the measured floor ${GAS_KNOB_MIN_PER_WATER} mol/mol of water: the stack would leave below the feedwater`);
+  if (gas === OWN_GAS_PER_WATER) return [];
   return Object.entries(T.constants.gas_fractions).map(([key, f]) => ({
-    file: "0/flueHot", key, value: Math.round(f * gas * 1e12) / 1e12, unit: "mol/s",
+    file: "0/flueHot", key, value: Math.round(f * gas * T.constants.water_mol_s * 1e9) / 1e9, unit: "mol/s",
   }));
 }
 /** `page`: the coolant inlet temperature of the geometry condenser (a dictionary key; nothing at the case's own 293.15 K). */
@@ -157,7 +157,8 @@ export function coolantOverrides(tK: number): ScalarOverride[] {
 export function airFractionOverrides(a: number): ScalarOverride[] {
   if (!(a > 0 && a < 1)) throw new Error("the air fraction must lie between 0 and 1 (zero air is a refused run)");
   if (a === 0.01) return [];
-  const r = (x: number) => Math.round(x * 1e12) / 1e12;
+  const w = T.constants.water_mol_s;
+  const r = (x: number) => Math.round(x * w * 1e9) / 1e9;
   return [
     { file: "0/exhaust", key: "O2", value: r(T.constants.air_split.O2! * a), unit: "mol/s" },
     { file: "0/exhaust", key: "N2", value: r(T.constants.air_split.N2! * a), unit: "mol/s" },
@@ -171,4 +172,9 @@ export function steamOverrides(kmolH: number): ScalarOverride[] {
 /** `page`: residual x vent of a recorded row, the product the lesson proves constant (R11), for one gas. */
 export function residualVentProduct(r: DeaeratorRow, gas: "O2" | "N2" | "CO2" = "O2"): number {
   return r.residual_ug_per_kg[gas] * r.vent_kmol_h;
+}
+
+/** The ONE formatter of a power on this chapter's pages: MW from 1000 kW up (plant scale), kW below. */
+export function fmtPower(kW: number): string {
+  return Math.abs(kW) >= 1000 ? `${(kW / 1000).toPrecision(4)} MW` : `${kW.toPrecision(4)} kW`;
 }

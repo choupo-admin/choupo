@@ -8,14 +8,15 @@
   "rankine05": "power/rankine05_condensing_cycle"
  },
  "constants": {
+  "water_mol_s": 5550.93,
   "gas_fractions": {
    "N2": 0.87,
    "O2": 0.03,
    "CO2": 0.1
   },
-  "gas_step_mol_s": 0.1,
-  "gas_max_mol_s": 3.0,
-  "crossed_gas_mol_s": 1.3,
+  "gas_step_per_water": 0.1,
+  "gas_max_per_water": 3.0,
+  "crossed_gas_per_water": 1.3,
   "coolant_T_K": [
    283.15,
    288.15,
@@ -59,10 +60,10 @@
   "boiler.water_Q_kW": "sum of the three water sections' Q_kW rows of the SAME run",
   "boiler.shares": "section Q_kW / water_Q_kW, one order (superheater, evaporator, economiser)",
   "boiler.tq": "T-Q points, cold end first: Q is the running sum of the section duties (economiser Q_kW; + evaporator Q_sensible_kW to the drum temperature; + the evaporator Q_kW to saturated vapour; + superheater Q_kW); T are the sections' T_in/T_out/Tsat and the gas heaters' T_in/T_out rows; the gas line has a point at each section boundary only",
-  "boiler.floor_gas_mol_s": "bisection on the engine's own stack temperature at 0/flueHot scaled in the case's fractions: smallest flow with stack T >= feedwater T",
-  "boiler.knob_floor_gas_mol_s": "the first grid step (0.1 mol/s) at or above floor_gas_mol_s; no row below it is offered as a knob value (R4)",
+  "boiler.floor_gas_per_water": "bisection on the engine's own stack temperature at 0/flueHot scaled in the case's fractions (moles of gas per mole of water, the water at WATER_MOL_S = 100 kg/s): smallest ratio with stack T >= feedwater T",
+  "boiler.knob_floor_gas_per_water": "the first grid step (0.1 mol of gas per mol of water) at or above floor_gas_per_water; no row below it is offered as a knob value (R4)",
   "boiler.crossedExhibit": "ONE row below the floor, recorded as the engine ran it (exit 0, laws as printed): the exhibit of what the engine does not yet catch (C1008)",
-  "boiler.rankine05": "the same chain at the feedwater temperature of rankine05's golden (kpi boiler T_in) and 80 bar, gas 1.5 mol/s; water_Q_kW equals rankine05's golden boiler Q_kW (a test); both workarounds (subcool 5 K, saturatedVapour evaporator) leave with C1007",
+  "boiler.rankine05": "the same chain at the feedwater temperature of rankine05's golden (kpi boiler T_in) and 80 bar, gas 1.5 mol per mol of water; water_Q_kW / water_mol_s (per mol/s of water) equals rankine05's golden boiler Q_kW, which runs 1 mol/s (a test); both workarounds (subcool 5 K, saturatedVapour evaporator) leave with C1007",
   "condenser02.rows": "unit KPIs of `condenser` (Q_kW, Q_UAdT_kW, Q_capacity_kW, U_overall, h_condensation, R_film, R_wall, R_coolant, T_wall, Tsat, dT_film, area, controllingResistanceCode); resistance_shares = R_i / (R_film + R_wall + R_coolant) of the same run; a refused run keeps rc and the engine's sentence",
   "condenser03.rows": "stream rows F and composition (flows = F x mole fraction, kmol/s); steam_per_mole_air = water flow / (O2 + N2 + CO2 flow) of the SAME stream; O2_ug_per_kg = x_O2 x MW_O2 / (F_mass / F) x 1e9 (R10: divided here, live runs show mole fractions)",
   "deaerator.rows": "dea KPIs T_out, V_over_F, F_vapor (kmol/s, x 3600 = vent_kmol_h); residual_ug_per_kg = x_i MW_i / (F_mass / F) x 1e9 of the deaerated stream; residual_x_vent = residual_ug_per_kg x vent_kmol_h (R11: the product the lesson proves constant)",
@@ -70,9 +71,9 @@
  },
  "boiler": {
   "feedwater_T_K": 378.15,
-  "floor_gas_mol_s": 1.3998024465203338,
-  "knob_floor_gas_mol_s": 1.4,
-  "grid_gas_mol_s": [
+  "floor_gas_per_water": 1.3998024465209704,
+  "knob_floor_gas_per_water": 1.4,
+  "grid_gas_per_water": [
    1.4,
    1.5,
    1.6,
@@ -93,30 +94,30 @@
   ],
   "rows": {
    "1.4": {
-    "gas_mol_s": 1.4,
+    "gas_per_water": 1.4,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -124,28 +125,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1266.84385349
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1266.84385349,
       "T_out": 722.09770743
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 722.09770743,
       "T_out": 378.326594378
      }
     },
     "stack_T_K": 378.326594378,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -154,19 +155,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -176,42 +177,42 @@
        "T": 378.326594378
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 722.09770743
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1266.84385349
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.7446232,
+      "S_gen_W_per_K": 4133.352,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 9.453374,
+      "S_gen_W_per_K": 52475.02,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 11.71392,
+      "S_gen_W_per_K": 65023.17,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -222,34 +223,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": -0.002651,
     "engine_energy_residual_pct": 0.0
    },
    "1.5": {
-    "gas_mol_s": 1.5,
+    "gas_per_water": 1.5,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -257,28 +258,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1282.23535609
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1282.23535609,
       "T_out": 776.732369582
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 776.732369582,
       "T_out": 461.07236577
      }
     },
     "stack_T_K": 461.07236577,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -287,19 +288,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -309,42 +310,42 @@
        "T": 461.07236577
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 776.732369582
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1282.23535609
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.6845131,
+      "S_gen_W_per_K": 3799.684,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 7.909768,
+      "S_gen_W_per_K": 43906.57,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 7.933214,
+      "S_gen_W_per_K": 44036.72,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -355,34 +356,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": -0.000181,
+    "engine_energy_residual_kW": -1.006995,
     "engine_energy_residual_pct": -0.0002
    },
    "1.6": {
-    "gas_mol_s": 1.6,
+    "gas_per_water": 1.6,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -390,28 +391,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1295.70750611
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1295.70750611,
       "T_out": 823.949653408
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 823.949653408,
       "T_out": 532.26944488
      }
     },
     "stack_T_K": 532.26944488,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -420,19 +421,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -442,42 +443,42 @@
        "T": 532.26944488
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 823.949653408
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1295.70750611
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.6333964,
+      "S_gen_W_per_K": 3515.939,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 6.782279,
+      "S_gen_W_per_K": 37647.96,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 5.84302,
+      "S_gen_W_per_K": 32434.2,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -488,34 +489,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 2.1e-05,
+    "engine_energy_residual_kW": 0.116427,
     "engine_energy_residual_pct": 0.0
    },
    "1.7": {
-    "gas_mol_s": 1.7,
+    "gas_per_water": 1.7,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -523,28 +524,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1307.60104049
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1307.60104049,
       "T_out": 865.194721958
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 865.194721958,
       "T_out": 594.109521803
      }
     },
     "stack_T_K": 594.109521803,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -553,19 +554,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -575,42 +576,42 @@
        "T": 594.109521803
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 865.194721958
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1307.60104049
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.5894287,
+      "S_gen_W_per_K": 3271.878,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 5.926192,
+      "S_gen_W_per_K": 32895.88,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 4.549369,
+      "S_gen_W_per_K": 25253.23,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -621,34 +622,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": -0.001297,
     "engine_energy_residual_pct": 0.0
    },
    "1.8": {
-    "gas_mol_s": 1.8,
+    "gas_per_water": 1.8,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -656,28 +657,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1318.17846279
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1318.17846279,
       "T_out": 901.547828446
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 901.547828446,
-      "T_out": 648.294591959
+      "T_out": 648.29459196
      }
     },
-    "stack_T_K": 648.294591959,
+    "stack_T_K": 648.29459196,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -686,64 +687,64 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
      "gas": [
       {
        "Q_kW": 0.0,
-       "T": 648.294591959
+       "T": 648.29459196
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 901.547828446
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1318.17846279
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.551175,
+      "S_gen_W_per_K": 3059.534,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 5.255952,
+      "S_gen_W_per_K": 29175.42,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 3.684836,
+      "S_gen_W_per_K": 20454.27,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -754,34 +755,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": -7.8e-05,
+    "engine_energy_residual_kW": -0.430251,
     "engine_energy_residual_pct": -0.0001
    },
    "1.9": {
-    "gas_mol_s": 1.9,
+    "gas_per_water": 1.9,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -789,28 +790,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1327.64796738
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1327.64796738,
       "T_out": 933.845339584
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 933.845339584,
       "T_out": 696.155827439
      }
     },
     "stack_T_K": 696.155827439,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -819,19 +820,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -841,42 +842,42 @@
        "T": 696.155827439
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 933.845339584
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1327.64796738
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.517597,
+      "S_gen_W_per_K": 2873.145,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 4.718104,
+      "S_gen_W_per_K": 26189.87,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 3.073579,
+      "S_gen_W_per_K": 17061.22,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -887,34 +888,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": -0.002377,
     "engine_energy_residual_pct": 0.0
    },
    "2": {
-    "gas_mol_s": 2.0,
+    "gas_per_water": 2.0,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -922,28 +923,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1336.17564505
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1336.17564505,
       "T_out": 962.741552715
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 962.741552715,
       "T_out": 738.747522181
      }
     },
     "stack_T_K": 738.747522181,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -952,19 +953,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -974,42 +975,42 @@
        "T": 738.747522181
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 962.741552715
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1336.17564505
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.4878857,
+      "S_gen_W_per_K": 2708.22,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 4.277645,
+      "S_gen_W_per_K": 23744.91,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 2.622654,
+      "S_gen_W_per_K": 14558.17,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -1020,34 +1021,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": -0.0003,
     "engine_energy_residual_pct": 0.0
    },
    "2.1": {
-    "gas_mol_s": 2.1,
+    "gas_per_water": 2.1,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -1055,28 +1056,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1343.89585949
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1343.89585949,
       "T_out": 988.758186705
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 988.758186705,
       "T_out": 776.904288884
      }
     },
     "stack_T_K": 776.904288884,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -1085,19 +1086,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -1107,42 +1108,42 @@
        "T": 776.904288884
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 988.758186705
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1343.89585949
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.4614086,
+      "S_gen_W_per_K": 2561.247,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 3.910865,
+      "S_gen_W_per_K": 21708.94,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 2.278543,
+      "S_gen_W_per_K": 12648.03,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -1153,34 +1154,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": -0.000162,
+    "engine_energy_residual_kW": -0.898424,
     "engine_energy_residual_pct": -0.0002
    },
    "2.2": {
-    "gas_mol_s": 2.2,
+    "gas_per_water": 2.2,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -1188,28 +1189,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1350.91849743
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1350.91849743,
       "T_out": 1012.30641873
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 1012.30641873,
       "T_out": 811.287361339
      }
     },
     "stack_T_K": 811.287361339,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -1218,19 +1219,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -1240,42 +1241,42 @@
        "T": 811.287361339
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 1012.30641873
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1350.91849743
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.437664,
+      "S_gen_W_per_K": 2429.442,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 3.600725,
+      "S_gen_W_per_K": 19987.37,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 2.008726,
+      "S_gen_W_per_K": 11150.3,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -1286,34 +1287,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": -9e-06,
+    "engine_energy_residual_kW": -0.049528,
     "engine_energy_residual_pct": 0.0
    },
    "2.3": {
-    "gas_mol_s": 2.3,
+    "gas_per_water": 2.3,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -1321,28 +1322,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1357.33431773
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1357.33431773,
       "T_out": 1033.73282803
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 1033.73282803,
       "T_out": 842.443988764
      }
     },
     "stack_T_K": 842.443988764,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -1351,19 +1352,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -1373,42 +1374,42 @@
        "T": 842.443988764
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 1033.73282803
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1357.33431773
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.4162492,
+      "S_gen_W_per_K": 2310.57,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 3.335466,
+      "S_gen_W_per_K": 18514.94,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 1.792298,
+      "S_gen_W_per_K": 9948.922,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -1419,34 +1420,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": -0.001405,
     "engine_energy_residual_pct": 0.0
    },
    "2.4": {
-    "gas_mol_s": 2.4,
+    "gas_per_water": 2.4,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -1454,28 +1455,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1363.21894413
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1363.21894413,
       "T_out": 1053.31471803
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 1053.31471803,
       "T_out": 870.81403331
      }
     },
     "stack_T_K": 870.81403331,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -1484,19 +1485,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -1506,42 +1507,42 @@
        "T": 870.81403331
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 1053.31471803
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1363.21894413
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.3968367,
+      "S_gen_W_per_K": 2202.813,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 3.106066,
+      "S_gen_W_per_K": 17241.56,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 1.615414,
+      "S_gen_W_per_K": 8967.051,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -1552,34 +1553,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": -0.000417,
     "engine_energy_residual_pct": 0.0
    },
    "2.5": {
-    "gas_mol_s": 2.5,
+    "gas_per_water": 2.5,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -1587,28 +1588,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1368.63590501
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1368.63590501,
       "T_out": 1071.28410504
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 1071.28410504,
       "T_out": 896.761742386
      }
     },
     "stack_T_K": 896.761742386,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -1617,19 +1618,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -1639,42 +1640,42 @@
        "T": 896.761742386
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 1071.28410504
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1368.63590501
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.379158,
+      "S_gen_W_per_K": 2104.68,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 2.905805,
+      "S_gen_W_per_K": 16129.92,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 1.468505,
+      "S_gen_W_per_K": 8151.571,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -1685,34 +1686,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": -0.000511,
     "engine_energy_residual_pct": 0.0
    },
    "2.6": {
-    "gas_mol_s": 2.6,
+    "gas_per_water": 2.6,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -1720,28 +1721,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1373.63896284
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1373.63896284,
       "T_out": 1087.83524823
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 1087.83524823,
       "T_out": 920.590189909
      }
     },
     "stack_T_K": 920.590189909,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -1750,19 +1751,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -1772,42 +1773,42 @@
        "T": 920.590189909
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 1087.83524823
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1373.63896284
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.3629904,
+      "S_gen_W_per_K": 2014.934,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 2.729527,
+      "S_gen_W_per_K": 15151.41,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 1.344796,
+      "S_gen_W_per_K": 7464.871,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -1818,34 +1819,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": -0.000106,
     "engine_energy_residual_pct": 0.0
    },
    "2.7": {
-    "gas_mol_s": 2.7,
+    "gas_per_water": 2.7,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -1853,28 +1854,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1378.27392519
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1378.27392519,
       "T_out": 1103.13208799
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 1103.13208799,
       "T_out": 942.553512253
      }
     },
     "stack_T_K": 942.553512253,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -1883,19 +1884,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -1905,42 +1906,42 @@
        "T": 942.553512253
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 1103.13208799
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1378.27392519
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.3481478,
+      "S_gen_W_per_K": 1932.544,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 2.573211,
+      "S_gen_W_per_K": 14283.71,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 1.239367,
+      "S_gen_W_per_K": 6879.64,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -1951,34 +1952,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": -1e-06,
     "engine_energy_residual_pct": 0.0
    },
    "2.8": {
-    "gas_mol_s": 2.8,
+    "gas_per_water": 2.8,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -1986,28 +1987,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1382.58006637
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1382.58006637,
       "T_out": 1117.31397456
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 1117.31397456,
       "T_out": 962.866401471
      }
     },
     "stack_T_K": 962.866401471,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -2016,19 +2017,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -2038,42 +2039,42 @@
        "T": 962.866401471
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 1117.31397456
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1382.58006637
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.3344735,
+      "S_gen_W_per_K": 1856.639,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 2.433682,
+      "S_gen_W_per_K": 13509.2,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 1.148567,
+      "S_gen_W_per_K": 6375.614,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -2084,34 +2085,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": 1.1e-05,
     "engine_energy_residual_pct": 0.0
    },
    "2.9": {
-    "gas_mol_s": 2.9,
+    "gas_per_water": 2.9,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -2119,28 +2120,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1386.59125425
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1386.59125425,
       "T_out": 1130.50174837
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 1130.50174837,
       "T_out": 981.713128147
      }
     },
     "stack_T_K": 981.713128147,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -2149,19 +2150,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -2171,42 +2172,42 @@
        "T": 981.713128147
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 1130.50174837
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1386.59125425
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.3218346,
+      "S_gen_W_per_K": 1786.481,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 2.30851,
+      "S_gen_W_per_K": 12814.38,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 1.069634,
+      "S_gen_W_per_K": 5937.462,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -2217,34 +2218,34 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": -0.000165,
+    "engine_energy_residual_kW": -0.917895,
     "engine_energy_residual_pct": -0.0002
    },
    "3": {
-    "gas_mol_s": 3.0,
+    "gas_per_water": 3.0,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -2252,28 +2253,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1390.33685123
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1390.33685123,
       "T_out": 1142.7932566
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 1142.7932566,
       "T_out": 999.245146746
      }
     },
     "stack_T_K": 999.245146746,
     "stack_above_feedwater": true,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -2282,19 +2283,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -2304,42 +2305,42 @@
        "T": 999.245146746
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 1142.7932566
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1390.33685123
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.3101178,
+      "S_gen_W_per_K": 1721.442,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 2.195299,
+      "S_gen_W_per_K": 12185.95,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 1.000458,
+      "S_gen_W_per_K": 5553.471,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -2350,37 +2351,37 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": -0.001055,
     "engine_energy_residual_pct": 0.0
    }
   },
   "crossedExhibit": {
    "label": "CROSSED: the stack leaves below the feedwater; the engine exits 0 and says nothing (C1008, R3/R4)",
    "row": {
-    "gas_mol_s": 1.3,
+    "gas_per_water": 1.3,
     "feedwater_T_K": 378.15,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 15.1925040302,
+      "Q_kW": 84332.5263964,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 15.1925040302,
+      "Q_sensible_kW": 84332.5263964,
       "T_in": 378.15,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -2388,28 +2389,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1249.08802513
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1249.08802513,
       "T_out": 658.128406741
      },
      "economiser": {
-      "Q_kW": -15.1925040302,
+      "Q_kW": -84332.5263964,
       "T_in": 658.128406741,
       "T_out": 281.300497211
      }
     },
     "stack_T_K": 281.300497211,
     "stack_above_feedwater": false,
-    "water_Q_kW": 53.204098839,
+    "water_Q_kW": 295332.228369,
     "shares": {
-     "superheater": 0.2169629581891996,
-     "evaporator": 0.4974856583323625,
-     "economiser": 0.2855513834784379
+     "superheater": 0.21696295818938074,
+     "evaporator": 0.4974856583326483,
+     "economiser": 0.28555138347797093
     },
     "tq": {
      "water": [
@@ -2418,19 +2419,19 @@
        "T": 378.15
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 563.159121229
       },
       {
-       "Q_kW": 15.691593934246,
+       "Q_kW": 87102.93951747,
        "T": 568.159121229
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 568.159121229
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 773.15
       }
      ],
@@ -2440,42 +2441,42 @@
        "T": 281.300497211
       },
       {
-       "Q_kW": 15.1925040302,
+       "Q_kW": 84332.5263964,
        "T": 658.128406741
       },
       {
-       "Q_kW": 41.6607801671,
+       "Q_kW": 231256.0744534,
        "T": 1249.08802513
       },
       {
-       "Q_kW": 53.204098839,
+       "Q_kW": 295332.228369,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.8163572,
+      "S_gen_W_per_K": 4531.542,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 11.67794,
+      "S_gen_W_per_K": 64823.4,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 19.93076,
+      "S_gen_W_per_K": 110634.3,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 5.483098,
+      "S_gen_W_per_K": 30436.29,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -2486,7 +2487,7 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": 0.0,
+    "engine_energy_residual_kW": -0.001477,
     "engine_energy_residual_pct": 0.0
    }
   },
@@ -2494,30 +2495,30 @@
    "feedwater_T_K": 319.710442948,
    "golden_boiler_Q_kW": 57.602427855,
    "row": {
-    "gas_mol_s": 1.5,
+    "gas_per_water": 1.5,
     "feedwater_T_K": 319.710442948,
     "rc": 0,
     "sections": {
      "economiser": {
-      "Q_kW": 19.5908330462,
+      "Q_kW": 108747.342881,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 19.5908330462,
+      "Q_sensible_kW": 108747.342881,
       "T_in": 319.710442948,
       "T_out": 563.159121229,
       "Tsat": 568.159121229
      },
      "evaporator": {
-      "Q_kW": 26.4682761369,
-      "Q_latent_kW": 25.9691862329,
-      "Q_sensible_kW": 0.499089904046,
+      "Q_kW": 146923.548057,
+      "Q_latent_kW": 144153.134936,
+      "Q_sensible_kW": 2770.41312107,
       "T_in": 563.159121229,
       "T_out": 568.159121229,
       "Tsat": 568.159121229
      },
      "superheater": {
-      "Q_kW": 11.5433186719,
+      "Q_kW": 64076.1539156,
       "Q_latent_kW": 0,
-      "Q_sensible_kW": 11.5433186719,
+      "Q_sensible_kW": 64076.1539156,
       "T_in": 568.159121229,
       "T_out": 773.15,
       "Tsat": 568.159121229
@@ -2525,28 +2526,28 @@
     },
     "gas": {
      "superheater": {
-      "Q_kW": -11.5433186719,
+      "Q_kW": -64076.1539156,
       "T_in": 1500,
       "T_out": 1282.23535609
      },
      "evaporator": {
-      "Q_kW": -26.4682761369,
+      "Q_kW": -146923.548057,
       "T_in": 1282.23535609,
       "T_out": 776.732369582
      },
      "economiser": {
-      "Q_kW": -19.5908330462,
+      "Q_kW": -108747.342881,
       "T_in": 776.732369582,
       "T_out": 365.187758616
      }
     },
     "stack_T_K": 365.187758616,
     "stack_above_feedwater": true,
-    "water_Q_kW": 57.602427855,
+    "water_Q_kW": 319747.04485360003,
     "shares": {
-     "superheater": 0.20039639129373985,
-     "evaporator": 0.4594993149165066,
-     "economiser": 0.3401042937897535
+     "superheater": 0.20039639129405568,
+     "evaporator": 0.4594993149171111,
+     "economiser": 0.34010429378883317
     },
     "tq": {
      "water": [
@@ -2555,19 +2556,19 @@
        "T": 319.710442948
       },
       {
-       "Q_kW": 19.5908330462,
+       "Q_kW": 108747.342881,
        "T": 563.159121229
       },
       {
-       "Q_kW": 20.089922950246,
+       "Q_kW": 111517.75600207,
        "T": 568.159121229
       },
       {
-       "Q_kW": 46.0591091831,
+       "Q_kW": 255670.890938,
        "T": 568.159121229
       },
       {
-       "Q_kW": 57.602427855,
+       "Q_kW": 319747.0448536,
        "T": 773.15
       }
      ],
@@ -2577,42 +2578,42 @@
        "T": 365.187758616
       },
       {
-       "Q_kW": 19.5908330462,
+       "Q_kW": 108747.342881,
        "T": 776.732369582
       },
       {
-       "Q_kW": 46.0591091831,
+       "Q_kW": 255670.890938,
        "T": 1282.23535609
       },
       {
-       "Q_kW": 57.602427855,
+       "Q_kW": 319747.0448536,
        "T": 1500
       }
      ]
     },
     "ledger": {
      "gasSuperheater": {
-      "S_gen_W_per_K": 0.6845131,
+      "S_gen_W_per_K": 3799.684,
       "second_law": "HOLDS"
      },
      "gasEvaporator": {
-      "S_gen_W_per_K": 7.909768,
+      "S_gen_W_per_K": 43906.57,
       "second_law": "HOLDS"
      },
      "gasEconomiser": {
-      "S_gen_W_per_K": 17.9382,
+      "S_gen_W_per_K": 99573.68,
       "second_law": "HOLDS"
      },
      "economiser": {
-      "S_gen_W_per_K": 10.30591,
+      "S_gen_W_per_K": 57207.41,
       "second_law": "HOLDS"
      },
      "evaporator": {
-      "S_gen_W_per_K": 0.003896161,
+      "S_gen_W_per_K": 21.62732,
       "second_law": "HOLDS"
      },
      "superheater": {
-      "S_gen_W_per_K": 2.752023,
+      "S_gen_W_per_K": 15276.29,
       "second_law": "HOLDS"
      }
     },
@@ -2623,7 +2624,7 @@
      "secondLaw": "HOLDS",
      "exergy": "HOLDS"
     },
-    "engine_energy_residual_kW": -0.000181,
+    "engine_energy_residual_kW": -1.006977,
     "engine_energy_residual_pct": -0.0002
    }
   }
@@ -2633,19 +2634,19 @@
    "283.15": {
     "coolant_T_K": 283.15,
     "rc": 2,
-    "message": "ERROR: phaseChanger(geometry): the geometry demands 1581 kW but the feed can give (take) at most 1197.04 kW as condensation to saturated liquid -- the phase this model assumes is EXHAUSTED (the film flux x area is not bounded by the latent heat).  The area that already exhausts it is 9.99021 m2 (given 13.1947 m2).  Beyond it the outlet would leave the saturated state and its temperature would be set by the coolant, which this model carries only as a film coefficient and an inlet temperature (no flow, no heat capacity).  Reduce the area (nTubes / tubeL / charLength) or raise the feed flow; to subcool the condensate use a heatExchanger with the coolant as a stream, or a heater after this condenser."
+    "message": "ERROR: phaseChanger(geometry): the geometry demands 319400 kW but the feed can give (take) at most 239208 kW as condensation to saturated liquid -- the phase this model assumes is EXHAUSTED (the film flux x area is not bounded by the latent heat).  The area that already exhausts it is 1996.38 m2 (given 2665.64 m2).  Beyond it the outlet would leave the saturated state and its temperature would be set by the coolant, which this model carries only as a film coefficient and an inlet temperature (no flow, no heat capacity).  Reduce the area (nTubes / tubeL / charLength) or raise the feed flow; to subcool the condensate use a heatExchanger with the coolant as a stream, or a heater after this condenser."
    },
    "288.15": {
     "coolant_T_K": 288.15,
     "rc": 2,
-    "message": "ERROR: phaseChanger(geometry): the geometry demands 1385.2 kW but the feed can give (take) at most 1197.04 kW as condensation to saturated liquid -- the phase this model assumes is EXHAUSTED (the film flux x area is not bounded by the latent heat).  The area that already exhausts it is 11.4024 m2 (given 13.1947 m2).  Beyond it the outlet would leave the saturated state and its temperature would be set by the coolant, which this model carries only as a film coefficient and an inlet temperature (no flow, no heat capacity).  Reduce the area (nTubes / tubeL / charLength) or raise the feed flow; to subcool the condensate use a heatExchanger with the coolant as a stream, or a heater after this condenser."
+    "message": "ERROR: phaseChanger(geometry): the geometry demands 279843 kW but the feed can give (take) at most 239208 kW as condensation to saturated liquid -- the phase this model assumes is EXHAUSTED (the film flux x area is not bounded by the latent heat).  The area that already exhausts it is 2278.57 m2 (given 2665.64 m2).  Beyond it the outlet would leave the saturated state and its temperature would be set by the coolant, which this model carries only as a film coefficient and an inlet temperature (no flow, no heat capacity).  Reduce the area (nTubes / tubeL / charLength) or raise the feed flow; to subcool the condensate use a heatExchanger with the coolant as a stream, or a heater after this condenser."
    },
    "293.15": {
     "coolant_T_K": 293.15,
     "rc": 0,
-    "Q_kW": -1184.02692094,
-    "Q_UAdT_kW": 1184.02692107,
-    "Q_capacity_kW": 1197.03640057,
+    "Q_kW": -239201.629147,
+    "Q_UAdT_kW": 239201.629174,
+    "Q_capacity_kW": 239207.949612,
     "U_overall": 3477.08787572,
     "h_condensation": 10504.2990678,
     "R_film": 9.51991173843e-05,
@@ -2659,9 +2660,9 @@
     "T_wall": 310.414844655,
     "Tsat": 318.957548207,
     "dT_film": 8.54270355244,
-    "area": 13.1946891451,
+    "area": 2665.64136657,
     "controllingResistanceCode": 1,
-    "vf_out": 0.0108680951613,
+    "vf_out": 2.64225229809e-05,
     "vf_in": 1,
     "laws": {
      "mass": "HOLDS",
@@ -2674,9 +2675,9 @@
    "298.15": {
     "coolant_T_K": 298.15,
     "rc": 0,
-    "Q_kW": -976.829877873,
-    "Q_UAdT_kW": 976.82987813,
-    "Q_capacity_kW": 1197.03640057,
+    "Q_kW": -197342.893185,
+    "Q_UAdT_kW": 197342.893237,
+    "Q_capacity_kW": 239207.949612,
     "U_overall": 3557.94198468,
     "h_condensation": 11278.600109,
     "R_film": 8.86634857464e-05,
@@ -2690,9 +2691,9 @@
     "T_wall": 312.393608655,
     "Tsat": 318.957548207,
     "dT_film": 6.56393955183,
-    "area": 13.1946891451,
+    "area": 2665.64136657,
     "controllingResistanceCode": 1,
-    "vf_out": 0.183960120802,
+    "vf_out": 0.175015670662,
     "vf_in": 1,
     "laws": {
      "mass": "HOLDS",
@@ -2705,9 +2706,9 @@
    "303.15": {
     "coolant_T_K": 303.15,
     "rc": 0,
-    "Q_kW": -762.599875956,
-    "Q_UAdT_kW": 762.599876543,
-    "Q_capacity_kW": 1197.03640057,
+    "Q_kW": -154063.332083,
+    "Q_UAdT_kW": 154063.332202,
+    "Q_capacity_kW": 239207.949612,
     "U_overall": 3656.22616799,
     "h_condensation": 12329.2118029,
     "R_film": 8.11081856642e-05,
@@ -2721,9 +2722,9 @@
     "T_wall": 314.269821831,
     "Tsat": 318.957548207,
     "dT_film": 4.68772637585,
-    "area": 13.1946891451,
+    "area": 2665.64136657,
     "controllingResistanceCode": 1,
-    "vf_out": 0.362927467227,
+    "vf_out": 0.355944637645,
     "vf_in": 1,
     "laws": {
      "mass": "HOLDS",
@@ -2736,9 +2737,9 @@
    "308.15": {
     "coolant_T_K": 308.15,
     "rc": 0,
-    "Q_kW": -539.663339993,
-    "Q_UAdT_kW": 539.663341787,
-    "Q_capacity_kW": 1197.03640057,
+    "Q_kW": -109024.843806,
+    "Q_UAdT_kW": 109024.844168,
+    "Q_capacity_kW": 239207.949612,
     "U_overall": 3784.39599214,
     "h_condensation": 13918.8357031,
     "R_film": 7.18450897282e-05,
@@ -2752,9 +2753,9 @@
     "T_wall": 316.019081021,
     "Tsat": 318.957548207,
     "dT_film": 2.93846718619,
-    "area": 13.1946891451,
+    "area": 2665.64136657,
     "controllingResistanceCode": 1,
-    "vf_out": 0.549168236052,
+    "vf_out": 0.544226749365,
     "vf_in": 1,
     "laws": {
      "mass": "HOLDS",
@@ -2767,9 +2768,9 @@
    "313.15": {
     "coolant_T_K": 313.15,
     "rc": 0,
-    "Q_kW": -304.729928486,
-    "Q_UAdT_kW": 304.729928487,
-    "Q_capacity_kW": 1197.03640057,
+    "Q_kW": -61562.7010287,
+    "Q_UAdT_kW": 61562.7010288,
+    "Q_capacity_kW": 239207.949612,
     "U_overall": 3976.7026912,
     "h_condensation": 16930.0010999,
     "R_film": 5.90667415849e-05,
@@ -2783,9 +2784,9 @@
     "T_wall": 317.593408155,
     "Tsat": 318.957548207,
     "dT_film": 1.3641400522,
-    "area": 13.1946891451,
+    "area": 2665.64136657,
     "controllingResistanceCode": 1,
-    "vf_out": 0.745431172464,
+    "vf_out": 0.742640879381,
     "vf_in": 1,
     "laws": {
      "mass": "HOLDS",
@@ -2812,7 +2813,7 @@
       "T": 330,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 0.001,
+      "F_kmol_s": 5.55093,
       "composition": {
        "O2": 0.000525,
        "N2": 0.001975,
@@ -2824,7 +2825,7 @@
       "T": 318,
       "P": 10000,
       "vf": 0,
-      "F_kmol_s": 0.00094774686953,
+      "F_kmol_s": 5.26087653048,
       "composition": {
        "O2": 1.59535257773e-08,
        "N2": 3.24041938007e-08,
@@ -2836,7 +2837,7 @@
       "T": 318,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 5.22531304696e-05,
+      "F_kmol_s": 0.290053469517,
       "composition": {
        "O2": 0.0100469555676,
        "N2": 0.0377961907981,
@@ -2848,7 +2849,7 @@
       "T": 303,
       "P": 10000,
       "vf": 0.0826363605163,
-      "F_kmol_s": 5.22531304696e-05,
+      "F_kmol_s": 0.290053469517,
       "composition": {
        "O2": 0.0100469555676,
        "N2": 0.0377961907981,
@@ -2860,7 +2861,7 @@
       "T": 303,
       "P": 10000,
       "vf": 0,
-      "F_kmol_s": 4.7935121942e-05,
+      "F_kmol_s": 0.266084506441,
       "composition": {
        "O2": 2.52039332577e-07,
        "N2": 4.89699583886e-07,
@@ -2872,7 +2873,7 @@
       "T": 303,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 4.31800852759e-06,
+      "F_kmol_s": 0.023968963076,
       "composition": {
        "O2": 0.121577527049,
        "N2": 0.457374227633,
@@ -2883,19 +2884,19 @@
     },
     "steam_per_mole_air": {
      "airVent": 19.90163536394475,
-     "ventOut": 0.7272596411306648
+     "ventOut": 0.7272596411306649
     },
     "O2_ug_per_kg": {
-     "hotwell": 28.33732200079557,
-     "drain": 447.68264409707126
+     "hotwell": 28.337322000840132,
+     "drain": 447.6826440957382
     },
     "O2_kmol_s": {
-     "hotwell": 1.5119904113402234e-11,
-     "drain": 1.2081536141258788e-11
+     "hotwell": 8.392952934020527e-08,
+     "drain": 6.70637614124701e-08
     },
     "Q_kW": {
-     "condenser": -41.8666017137,
-     "airCooler": -2.15329093535
+     "condenser": -232398.575451,
+     "airCooler": -11952.7672518
     },
     "laws": {
      "mass": "HOLDS",
@@ -2913,7 +2914,7 @@
       "T": 330,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 0.001,
+      "F_kmol_s": 5.55093,
       "composition": {
        "O2": 0.00105,
        "N2": 0.00395,
@@ -2925,7 +2926,7 @@
       "T": 318,
       "P": 10000,
       "vf": 0,
-      "F_kmol_s": 0.000895492728305,
+      "F_kmol_s": 4.97081745033,
       "composition": {
        "O2": 1.59536138796e-08,
        "N2": 3.24041462324e-08,
@@ -2937,7 +2938,7 @@
       "T": 318,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 0.000104507271695,
+      "F_kmol_s": 0.580112549669,
       "composition": {
        "O2": 0.0100470110513,
        "N2": 0.0377961353145,
@@ -2949,7 +2950,7 @@
       "T": 303,
       "P": 10000,
       "vf": 0.0826363605152,
-      "F_kmol_s": 0.000104507271695,
+      "F_kmol_s": 0.580112549669,
       "composition": {
        "O2": 0.0100470110513,
        "N2": 0.0377961353145,
@@ -2961,7 +2962,7 @@
       "T": 303,
       "P": 10000,
       "vf": 0,
-      "F_kmol_s": 9.58711711145e-05,
+      "F_kmol_s": 0.532174159875,
       "composition": {
        "O2": 2.52040724452e-07,
        "N2": 4.89698865029e-07,
@@ -2973,7 +2974,7 @@
       "T": 303,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 8.63610058023e-06,
+      "F_kmol_s": 0.0479383897938,
       "composition": {
        "O2": 0.121578198454,
        "N2": 0.457373556227,
@@ -2987,16 +2988,16 @@
      "ventOut": 0.727259641131921
     },
     "O2_ug_per_kg": {
-     "hotwell": 28.337478491873927,
-     "drain": 447.68511640103236
+     "hotwell": 28.337478491846916,
+     "drain": 447.68511640248335
     },
     "O2_kmol_s": {
-     "hotwell": 1.4286345219367518e-11,
-     "drain": 2.416343942176024e-11
+     "hotwell": 7.930250226854257e-08,
+     "drain": 1.3412956078952948e-07
     },
     "Q_kW": {
-     "condenser": -39.580533263,
-     "airCooler": -4.3066235228
+     "condenser": -219708.769506,
+     "airCooler": -23905.7657114
     },
     "laws": {
      "mass": "HOLDS",
@@ -3014,7 +3015,7 @@
       "T": 330,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 0.001,
+      "F_kmol_s": 5.55093,
       "composition": {
        "O2": 0.0021,
        "N2": 0.0079,
@@ -3026,7 +3027,7 @@
       "T": 318,
       "P": 10000,
       "vf": 0,
-      "F_kmol_s": 0.000790984445854,
+      "F_kmol_s": 4.39069929002,
       "composition": {
        "O2": 1.59536579311e-08,
        "N2": 3.24041224481e-08,
@@ -3038,7 +3039,7 @@
       "T": 318,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 0.000209015554146,
+      "F_kmol_s": 1.16023070998,
       "composition": {
        "O2": 0.0100470387933,
        "N2": 0.0377961075725,
@@ -3050,7 +3051,7 @@
       "T": 303,
       "P": 10000,
       "vf": 0.0826363605147,
-      "F_kmol_s": 0.000209015554146,
+      "F_kmol_s": 1.16023070998,
       "composition": {
        "O2": 0.0100470387933,
        "N2": 0.0377961075725,
@@ -3062,7 +3063,7 @@
       "T": 303,
       "P": 10000,
       "vf": 0,
-      "F_kmol_s": 0.000191743269461,
+      "F_kmol_s": 1.06435346675,
       "composition": {
        "O2": 2.52041420393e-07,
        "N2": 4.89698505598e-07,
@@ -3074,7 +3075,7 @@
       "T": 303,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 1.72722846856e-05,
+      "F_kmol_s": 0.09587724323,
       "composition": {
        "O2": 0.121578534159,
        "N2": 0.457373220523,
@@ -3084,20 +3085,20 @@
      }
     },
     "steam_per_mole_air": {
-     "airVent": 19.901635363903157,
-     "ventOut": 0.7272596411306649
+     "airVent": 19.901635363903154,
+     "ventOut": 0.727259641130665
     },
     "O2_ug_per_kg": {
-     "hotwell": 28.337556737943757,
-     "drain": 447.68635256169495
+     "hotwell": 28.337556737951203,
+     "drain": 447.68635256221523
     },
     "O2_kmol_s": {
-     "hotwell": 1.2619095277975405e-11,
-     "drain": 4.832724598574818e-11
+     "hotwell": 7.004771455130271e-08,
+     "drain": 2.682611595598837e-07
     },
     "Q_kW": {
-     "condenser": -35.0083963616,
-     "airCooler": -8.61328869775
+     "condenser": -194329.157616,
+     "airCooler": -47811.762631
     },
     "laws": {
      "mass": "HOLDS",
@@ -3115,7 +3116,7 @@
       "T": 330,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 0.001,
+      "F_kmol_s": 5.55093,
       "composition": {
        "O2": 0.0042,
        "N2": 0.0158,
@@ -3127,7 +3128,7 @@
       "T": 318,
       "P": 10000,
       "vf": 0,
-      "F_kmol_s": 0.000581967880949,
+      "F_kmol_s": 3.2304629694,
       "composition": {
        "O2": 1.59536799568e-08,
        "N2": 3.24041105558e-08,
@@ -3139,7 +3140,7 @@
       "T": 318,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 0.000418032119051,
+      "F_kmol_s": 2.3204670306,
       "composition": {
        "O2": 0.0100470526643,
        "N2": 0.0377960937014,
@@ -3151,7 +3152,7 @@
       "T": 303,
       "P": 10000,
       "vf": 0.0826363605144,
-      "F_kmol_s": 0.000418032119051,
+      "F_kmol_s": 2.3204670306,
       "composition": {
        "O2": 0.0100470526643,
        "N2": 0.0377960937014,
@@ -3163,7 +3164,7 @@
       "T": 303,
       "P": 10000,
       "vf": 0,
-      "F_kmol_s": 0.000383487466154,
+      "F_kmol_s": 2.1287120805,
       "composition": {
        "O2": 2.52041768365e-07,
        "N2": 4.89698325882e-07,
@@ -3175,7 +3176,7 @@
       "T": 303,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 3.45446528965e-05,
+      "F_kmol_s": 0.191754950103,
       "composition": {
        "O2": 0.121578702012,
        "N2": 0.45737305267,
@@ -3189,16 +3190,16 @@
      "ventOut": 0.7272596411306648
     },
     "O2_ug_per_kg": {
-     "hotwell": 28.33759586087702,
-     "drain": 447.6869706427467
+     "hotwell": 28.337595860963702,
+     "drain": 447.6869706438116
     },
     "O2_kmol_s": {
-     "hotwell": 9.284529317797429e-12,
-     "drain": 9.665485911526723e-11
+     "hotwell": 5.1537772326101386e-08,
+     "drain": 5.365243571091582e-07
     },
     "Q_kW": {
-     "condenser": -25.8641225588,
-     "airCooler": -17.2266190477
+     "condenser": -143569.933835,
+     "airCooler": -95623.7564704
     },
     "laws": {
      "mass": "HOLDS",
@@ -3216,7 +3217,7 @@
       "T": 330,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 0.001,
+      "F_kmol_s": 5.55093,
       "composition": {
        "O2": 0.0063,
        "N2": 0.0237,
@@ -3228,7 +3229,7 @@
       "T": 318,
       "P": 10000,
       "vf": 0,
-      "F_kmol_s": 0.000372951316046,
+      "F_kmol_s": 2.07022664878,
       "composition": {
        "O2": 1.59536872988e-08,
        "N2": 3.24041065918e-08,
@@ -3240,7 +3241,7 @@
       "T": 318,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 0.000627048683954,
+      "F_kmol_s": 3.48070335122,
       "composition": {
        "O2": 0.010047057288,
        "N2": 0.0377960890778,
@@ -3252,7 +3253,7 @@
       "T": 303,
       "P": 10000,
       "vf": 0.0826363605145,
-      "F_kmol_s": 0.000627048683954,
+      "F_kmol_s": 3.48070335122,
       "composition": {
        "O2": 0.010047057288,
        "N2": 0.0377960890778,
@@ -3264,7 +3265,7 @@
       "T": 303,
       "P": 10000,
       "vf": 0,
-      "F_kmol_s": 0.000575231662846,
+      "F_kmol_s": 3.19307069424,
       "composition": {
        "O2": 2.52041884355e-07,
        "N2": 4.89698265976e-07,
@@ -3276,7 +3277,7 @@
       "T": 303,
       "P": 10000,
       "vf": 1,
-      "F_kmol_s": 5.18170211073e-05,
+      "F_kmol_s": 0.287632656975,
       "composition": {
        "O2": 0.121578757963,
        "N2": 0.457372996719,
@@ -3287,19 +3288,19 @@
     },
     "steam_per_mole_air": {
      "airVent": 19.901635363903154,
-     "ventOut": 0.7272596411306649
+     "ventOut": 0.7272596411306647
     },
     "O2_ug_per_kg": {
-     "hotwell": 28.337608902071736,
-     "drain": 447.6871766712576
+     "hotwell": 28.337608902064687,
+     "drain": 447.6871766692024
     },
     "O2_kmol_s": {
-     "hotwell": 5.949948673873815e-12,
-     "drain": 1.449824722443659e-10
+     "hotwell": 3.302774859227877e-08,
+     "drain": 8.047875546549776e-07
     },
     "Q_kW": {
-     "condenser": -16.719848756,
-     "airCooler": -25.8399493976
+     "condenser": -92810.710055,
+     "airCooler": -143435.750309
     },
     "laws": {
      "mass": "HOLDS",
