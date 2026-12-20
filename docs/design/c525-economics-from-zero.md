@@ -679,3 +679,5 @@ designed; see S2.1 for one more wait.
    from stderr of a recorded run and quoted.
 8. F1-F5 go to Main.  The script in Portuguese that R0 names is not written:
    Vítor reads the page itself first, as with every chapter.
+9. Tornado on R1, accepted 2026-12-20: the rung changes once and the page names
+   the plant (the itemised one, second rung) and its net present value beside the bars.

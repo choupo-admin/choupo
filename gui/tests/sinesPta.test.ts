@@ -572,7 +572,7 @@ describe("the chapter's register", () => {
       expect(first.body).toContain(w);
     //  the four terms of the figure, said in words before the figure
     for (const w of ["The spread is", "The merchant share is", "The net present value (NPV) is",
-      "The break-even spread is"]) expect(first.body).toContain(w);
+      "The break-even spread is"]) expect(first.body.replace(/\{@[a-z0-9-]+\|([^{}|]*)\}/g, "$1")).toContain(w);
     expect(prose(SINES_OPENING)).toContain("The chapter asks the question an engineer faces");
   });
 

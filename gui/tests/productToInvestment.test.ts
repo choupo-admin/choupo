@@ -101,8 +101,8 @@ describe("(a) the chapter as data", () => {
   });
   it("links the five economic concepts to their homes in the steps that name them", () => {
     const marks = (n: number): string[] => [...P2I_STEPS[n - 1]!.body.matchAll(/\{@([a-z0-9-]+)\|/g)].map((m) => m[1]!);
-    expect(marks(4)).toEqual(["capital-cost", "operating-cost"]);
-    expect(marks(5)).toEqual(["cash-flow", "net-present-value", "discount-rate", "break-even"]);
+    expect(marks(4)).toEqual(["capital-cost", "working-capital", "operating-cost"]);
+    expect(marks(5)).toEqual(["cash-flow", "net-present-value", "discount-rate", "break-even", "internal-rate-of-return", "payback-time"]);
   });
   it("names no engine result in the prose", () => {
     const prose = [P2I_OPENING, ...P2I_STEPS.map((s) => s.body + (s.note ?? "")), ...P2I_LIMITS.map((l) => l.body)].join(" ");

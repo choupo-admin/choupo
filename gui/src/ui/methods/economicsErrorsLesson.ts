@@ -77,7 +77,7 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
       + "states that the plant must sell more than it sells. The test is one line: the break-even put back into the NPV returns zero. "
       + "In the simple chain below, a plant that pays \\(I\\) at year 0 and earns the after-tax {@cash-flow|cash flow} \\(C\\) in each of \\(L\\) years has the NPV \\(-I+C\\,a\\), "
       + "where \\(a\\) is the present value of one unit paid at the end of each year; setting the NPV to zero and solving for the quantity gives \\(N^{*}\\). "
-      + "As the engine evaluates it, the chain is longer (construction years, ramp-up, working capital, royalty window, tax credit on a loss), so a break-even is found by pricing "
+      + "As the engine evaluates it, the chain is longer (construction years, ramp-up, {@working-capital|working capital}, royalty window, tax credit on a loss), so a break-even is found by pricing "
       + "the whole appraisal again with only the quantity, or only the price, moved, and the NPV there is zero by construction. Because the NPV is linear in the price, "
       + "the price at which it is zero is \\(p^{*}=p-\\mathrm{NPV}/b\\), with \\(b\\) the change of the NPV per unit of price.",
     formula: String.raw`C=\big[(p-v)N-F-d\big](1-t)+d\qquad \mathrm{NPV}=-I+C\,a\qquad a=\frac{1-(1+i)^{-L}}{i}\qquad N^{*}=\frac{\left(\dfrac{I}{a}-d\right)\dfrac{1}{1-t}+F+d}{p-v}`,
@@ -99,7 +99,7 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
       { sym: "b", means: "change of the NPV per unit of price; constant, because the NPV is linear in the price", unit: "million EUR per (EUR per pack)" },
     ],
     derivation: [
-      { step: "Annual cash flow: profit after tax on the taxable income, with the depreciation, which is not paid, added back", eq: String.raw`C=\big[(p-v)N-F-d\big](1-t)+d` },
+      { step: "Annual cash flow: profit after tax on the {@taxable-income|taxable income}, with the {@depreciation|depreciation}, which is not paid, added back", eq: String.raw`C=\big[(p-v)N-F-d\big](1-t)+d` },
       { step: "NPV of the outlay at year 0 and L equal yearly flows", eq: String.raw`\mathrm{NPV}=-I+C\,a` },
       { step: "Zero NPV requires the cash flow to repay the outlay over the annuity", eq: String.raw`C=\frac{I}{a}\;\Rightarrow\;(p-v)N^{*}-F-d=\left(\frac{I}{a}-d\right)\frac{1}{1-t}` },
       { step: "Solving for the quantity", eq: String.raw`N^{*}=\frac{\left(\dfrac{I}{a}-d\right)\dfrac{1}{1-t}+F+d}{p-v}` },
@@ -187,7 +187,7 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
     n: 6,
     title: "Discount rate and internal rate of return",
     body: "The discount rate is the return required on the money, at the risk of this plant, because the money could earn that elsewhere; it is declared before the calculation and enters the NPV. "
-      + "The internal rate of return is another quantity: the rate at which the NPV of this cash flow is zero. It is a property of the cash flow and does not depend on the rate declared. "
+      + "The {@internal-rate-of-return|internal rate of return} is another quantity: the rate at which the NPV of this cash flow is zero. It is a property of the cash flow and does not depend on the rate declared. "
       + "An IRR of several hundred per cent therefore states that the cash flow is enormous next to the investment, which is almost always a scale error upstream (the first section), "
       + "and not a consequence of the rate. A discount rate of 40 to 80 % has its own effect: it discounts the later years to almost nothing, and any rate above the IRR makes the NPV negative. "
       + "As the engine evaluates it, the IRR is found by bisection and Newton on the cash-flow table; above 200 % a warning prints that the appraisal may be mis-scaled, "

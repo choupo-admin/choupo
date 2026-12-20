@@ -214,11 +214,12 @@ export const EFZ_STEPS: readonly LessonStep[] = [
   {
     n: 12,
     title: "Which input matters: the sensitivity",
-    body: "The engine moves each of seven inputs alone, to a low and to a high value, and reads the net present value at each end on the "
+    body: "The bars stand on the itemised plant of the second rung, the plant of the step before, with its working capital built from days; "
+      + "its net present value is the base line of the bars and is printed beside them.  The engine moves each of seven inputs alone, to a low and to a high value, and reads the net present value at each end on the "
       + "same converged plant.  The bars are in the order of the swing, the largest first.  The table prints the engine's caveat as it is: "
       + "the bars say which input the result is most exposed to, and say nothing of how likely any end is.  The bar of the worse end that "
       + "leaves the smallest net present value names the input to question first.",
-    note: "The sensitivity block is declared on the itemised rung; the numbers are those of that rung.",
+    note: "The sensitivity block is declared on the itemised rung (the second); every number of the bars and of problem 4 is that plant's, and the first rung's net present value is a different number of a different plant.",
   },
   {
     n: 13,
@@ -233,6 +234,12 @@ export const EFZ_STEPS: readonly LessonStep[] = [
       + "moves is the owners' view, the equity return, which the engine prints beside the project's: the same earnings on "
       + "a smaller stake.  The two knobs below change one number each: the rate of the interest and the share that is lent.",
     note: "A share of 0 is no loan and a share of 1 leaves the owners with nothing invested; the engine's sentences for both are quoted below from recorded runs.",
+    leadsTo: {
+      tool: "sines-pta",
+      toolLabel: "Economic appraisal and project risk: lessons from the Sines PTA plant",
+      stepTitle: "Conclusion: questions to ask before signing",
+      body: "The seven questions that can be put to any project before capital is committed, read on a real plant and its financing.",
+    },
   },
 ];
 
