@@ -687,7 +687,7 @@ void print(std::ostream& os, const std::string& title, const ThermoPackage& pkg,
             d.push_back("  the liquid Cp_i dT (Component::h_formation); h = sum x_i h_i + H^E");
             const bool fit = pkg.hasActivity() && pkg.activity().calorimetricFit();
             d.push_back(fit ? "  H^E: from the activity model (every pair carries `calorimetricFit true;`)"
-                            : "  H^E: omitted, 0 -- no pair of the activity model carries `calorimetricFit true;`"
+                            : "  H^E: omitted, 0 -- not every pair of the activity model carries `calorimetricFit true;`"
                               " (the heat of mixing is an announced omission)");
             d.push_back("  s = sum x_i s_i - R sum x_i ln x_i + H^E/T - R sum x_i ln gamma_i (G^E from the activity model)");
         }

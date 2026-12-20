@@ -21,6 +21,7 @@
 #include <array>
 #include <cmath>
 #include <iostream>
+#include <set>
 #include <stdexcept>
 #include <vector>
 
@@ -94,6 +95,7 @@ PCSAFT::PCSAFT(const DictPtr& dict, const std::vector<Component>& comps)
                      " geometric with the sigma^3 correction)\n";
     // Optional k_ij from equationOfState { binaryInteractions ( ... ) } -- the
     // same declarative slot the cubic reads; absent pairs stay 0 (announced).
+    std::set<std::pair<std::size_t, std::size_t>> declaredPairs;
     if (dict && dict->found("binaryInteractions"))
         for (const auto& p : dict->lookupDictList("binaryInteractions"))
         {
@@ -105,6 +107,13 @@ PCSAFT::PCSAFT(const DictPtr& dict, const std::vector<Component>& comps)
                 if (comps[k].name() == nj) b = k;
             }
             if (a == n_ || b == n_) throw std::runtime_error("PCSAFT: binaryInteractions references unknown component '" + (a == n_ ? ni : nj) + "' -- a kij is refused by name, never dropped in silence (C245)");
+            if (a == b)
+                throw std::runtime_error("PCSAFT: binaryInteractions names '" + ni
+                    + "' twice in one pair; a k_ii would change the PURE fluid.");
+            if (!declaredPairs.insert({ std::min(a, b), std::max(a, b) }).second)
+                throw std::runtime_error("PCSAFT: the pair " + ni + "-" + nj + " is"
+                    " declared twice in binaryInteractions; the kij used would depend"
+                    " on the order of the declarations.  Keep one.");
             kij_[a*n_+b] = kij_[b*n_+a] = p->lookupScalar("kij");
         }
 

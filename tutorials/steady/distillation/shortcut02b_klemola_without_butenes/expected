@@ -13,7 +13,7 @@ kpi     column                 D                0.0389470697836  1e-4
 kpi     column                 N_min            52.4239819529    1e-4
 kpi     column                 N_theoretical    113.062761988    1e-4
 kpi     column                 Q_condenser_kW   -8498.29273502   1e-4
-kpi     column                 Q_reboiler_kW    8270.30770588    1e-4
+kpi     column                 Q_reboiler_kW    8272.94715034    1e-4
 kpi     column                 R                11.440296        1e-4
 kpi     column                 R_min            9.92066471416    1e-4
 kpi     column                 T_alpha_K        329.26127562     1e-4

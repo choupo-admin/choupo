@@ -21491,7 +21491,10 @@ geometrically.}
 The multipliers are \emph{shadow prices} --- $\lambda_j$ (or $\mu_k$ for
 an inequality) is the marginal change in the optimal $f$ per unit
 relaxation of its constraint --- which is exactly the sensitivity a
-process engineer wants, so Choupo prints them every iteration.
+process engineer wants, so Choupo prints them every iteration.  They are per
+unit of the constrained response: an \code{equals} row is divided by its
+\code{tol} inside the solver, and its multiplier is divided by \code{tol}
+again before it is printed, so the number does not depend on that scale.
 
 \subsection{From KKT to a quadratic program}
 
@@ -23264,7 +23267,7 @@ named stop, the iterations, the simulator runs and gradient passes, the failed
 evaluations by cause, the barrier parameter and the KKT error at exit, the
 BFGS updates (damped, skipped), the optimum, the \emph{active bounds} with
 their shadow prices in the user's units, and the multipliers of the
-constraints (an inactive row keeps a residue of order $\mu/\text{slack}$,
+constraints, per unit of the response (an inactive row keeps a residue of order $\mu/\text{slack}$,
 said as such).  A run that did not converge says so and exits 1.  Last, the
 caveat: \emph{the optimum is only as valid as the model at that point}.  The
 optimiser moves the case to a state its author did not run; the replay at the
@@ -44915,8 +44918,12 @@ not}\label{sec:fug-limits}
         \emph{vapour} at its dew point $T_{dew}$, the reflux $RD$ is
         liquid there, and $Q_c = R\,D\,(H^{L}_{D}-H^{V}_{D})$ at $T_{dew}$.
         The bottoms leave at their bubble point, and the reboiler duty is
-        the remainder of the column's first-law balance, so the energy
-        closes by construction.
+        the remainder of the column's first-law balance.  The feed enters
+        that balance at its own state: a two-phase feed as $(1-\beta)\,
+        H^{L}(x)+\beta\,H^{V}(y)$ at the flash compositions, not with both
+        phases at the overall $z$.  The remainder absorbs whatever the other
+        terms hold, so the duties are checked against the streams apart from
+        it (\code{check\_package\_inputs}).
   \item \textbf{Constant molar overflow.}  Underwood's derivation assumes
         equal molar latent heats, so the internal $V$ and $L$ do not
         change from stage to stage.  This is the same CMO assumption the

@@ -602,6 +602,26 @@ MADSResult mads(const MADSEvaluator& eval,
             if (secondary) addAround(secondary, 1);
             stage = 2;
             runList(pollList, static_cast<std::size_t>(std::max(1, opts.block)), centres);
+
+            //  The rounded poll directions may be diagonal, so an unsuccessful
+            //  poll at the floor of the mesh has not tried every neighbour.
+            //  Before the run may stop, x +- 1 along each integer is tried.
+            const bool wouldStop = !improving
+                && ((allInt && floorAll) || (!allInt && Delta * opts.tau < opts.epsStop));
+            if (!dominating && wouldStop)
+            {
+                std::vector<sVector> axial, axialCentres;
+                for (std::size_t i = 0; i < n; ++i)
+                    for (int sgn = 1; isInt[i] && sgn >= -1; sgn -= 2)
+                    {
+                        sVector xt = primary->x;
+                        xt[i] += sgn;
+                        if (xt[i] < lo[i] || xt[i] > hi[i]) continue;
+                        axial.push_back(std::move(xt));
+                        axialCentres.push_back(primary->x);
+                    }
+                runList(axial, static_cast<std::size_t>(std::max(1, opts.block)), axialCentres);
+            }
         }
 
         std::string outcome;
