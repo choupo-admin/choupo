@@ -66,7 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude" | "choosing-a-model" | "reboiler-condenser-choice"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -887,6 +887,19 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:tray-efficiency-mesh",
     fedBy: "gui/src/case/stagesToHardwareTable.json (bin/curate/c755_stages_table.py, golden rows of shortcut03, column37, column21, "
       + "ratebased05 and packedAbsorber03) and live copies of column37 and process05",
+  },
+  //  C666 (2026-12-20), slices K1-K2: which model to choose and which is worth developing, on two pans (what a model
+  //  asks, what it gives), every weight an engine run or a count of the catalogue.  Branch 9, node
+  //  `regression-validation`, third child after `sentence-to-decision`.
+  {
+    id: "choosing-a-model", level: "core",
+    blurb: "What a model asks and what it gives, weighed for one decision.",
+    label: "Model choice",
+    discipline: "Property data & parameters", kind: "construction", status: "planned",
+    origins: ["engine", "page"],
+    teaches: "Models weighed on two pans for one decision: what each family asks (parameters of the molecule or of the pair, the measurement that produces them, how many the catalogue holds, the engine's stop sentence for a parameter that no source holds), what it gives (the average absolute deviation of four models of one pair against twelve measured points, two data sets named; what a binary parameter buys on held-out points, scored on the quantity the decision reads; whether the data can fix it), what a calculation costs (instruction counts as a ratio to NRTL, never seconds), how far a parameter-free law stretches beyond its derivation, the equipment correlations as models, and seven questions to ask before choosing.",
+    theory: "sec:choosing-a-model",
+    fedBy: "gui/src/ui/methods/choosingAModelTable.json (bin/curate/c666_choosing_table.py, golden rows of sixteen cases), modelAppetite.json and modelCost.json",
   },
   //  C665 (2026-12-19), slices K1-K2: the numbers an engineer carries; LAST in the node `modelling`.
   {

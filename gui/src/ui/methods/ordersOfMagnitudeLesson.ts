@@ -284,7 +284,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       tool: "plant-cost",
       toolLabel: "From purchased cost to fixed capital",
       stepTitle: "Purchased cost as a function of size",
-      body: "That chapter holds the correlation with its local exponent and its validity range.",
+      body: "That chapter holds the correlation with its local exponent and its {@validity-range|validity range}.",
     },
   },
   {

@@ -217,7 +217,6 @@ REGISTERED = re.compile(r'(?:registerType|reg)\("([A-Za-z0-9_]+)"')
 #  33 after the per-equation slice of 2026-10-05 (C3), re-measured by
 #  `--seed`.
 KNOWN_UNCITED = {
-    "ch:balances",
     "ch:batch-adiabatic",
     "ch:conversion-reactor",
     "ch:coolingTower",

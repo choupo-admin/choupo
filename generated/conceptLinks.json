@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 172,
-  "linkCount": 1208,
+  "conceptCount": 174,
+  "linkCount": 1212,
   "chapterCount": 150,
   "concepts": [
     {
@@ -459,6 +459,32 @@
         },
         {
           "tool": "process-safety",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "average-absolute-deviation",
+      "name": "Average absolute deviation",
+      "terms": [
+        "average absolute deviation"
+      ],
+      "not": [],
+      "tool": "four-ways-mixture",
+      "toolLabel": "Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)",
+      "key": "average-absolute-deviation",
+      "title": "Average absolute deviation",
+      "linkedFrom": [
+        {
+          "tool": "property-data-sources",
+          "marks": 1
+        },
+        {
+          "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "least-squares",
           "marks": 1
         }
       ]
@@ -4886,6 +4912,24 @@
       ]
     },
     {
+      "id": "validity-range",
+      "name": "Validity range",
+      "terms": [
+        "validity range"
+      ],
+      "not": [],
+      "tool": "fitted-model-limits",
+      "toolLabel": "Validity of fitted activity-coefficient models",
+      "key": "fitted-parameters-and-their-data",
+      "title": "Fitted parameters and their data",
+      "linkedFrom": [
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "pitzer-equations",
       "name": "Pitzer equations",
       "terms": [
@@ -7593,6 +7637,10 @@
           "in": "Selection of a source"
         },
         {
+          "concept": "average-absolute-deviation",
+          "in": "Uncertainty and the held-out deviation"
+        },
+        {
           "concept": "bubble-point",
           "in": "Uncertainty and the held-out deviation"
         },
@@ -7898,8 +7946,8 @@
     },
     {
       "tool": "four-ways-mixture",
-      "label": "four-ways-mixture",
-      "homes": 0,
+      "label": "Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)",
+      "homes": 1,
       "marks": [
         {
           "concept": "k-value",
@@ -8527,6 +8575,10 @@
           "in": "Lines, tanks and the size of a plant"
         },
         {
+          "concept": "validity-range",
+          "in": "Lines, tanks and the size of a plant"
+        },
+        {
           "concept": "balance-closure",
           "in": "What a logarithmic scale hides, and what a balance does not prove"
         }
@@ -8869,6 +8921,10 @@
         {
           "concept": "stripping-factor",
           "in": "Two models on one bed"
+        },
+        {
+          "concept": "average-absolute-deviation",
+          "in": "Effective area against two laboratories"
         },
         {
           "concept": "recovery",
@@ -9228,8 +9284,8 @@
     },
     {
       "tool": "fitted-model-limits",
-      "label": "fitted-model-limits",
-      "homes": 0,
+      "label": "Validity of fitted activity-coefficient models",
+      "homes": 1,
       "marks": [
         {
           "concept": "nrtl",
@@ -12594,6 +12650,10 @@
         {
           "concept": "vapour-pressure",
           "in": "Finite-difference Jacobian"
+        },
+        {
+          "concept": "average-absolute-deviation",
+          "in": "Held-out deviation and acceptance band"
         },
         {
           "concept": "azeotrope",

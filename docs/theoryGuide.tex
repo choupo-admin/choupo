@@ -25784,6 +25784,30 @@ the vapour pressure are a recorded run, not golden rows.  Cases:
 \code{tutorials/props/thermo/headNumbers03\_boiling\_and\_vapour\_pressure}, \code{tutorials/props/kinetics/rate02\_arrhenius\_ten\_kelvin},
 \code{heatExchanger02\_geometry\_U}, \code{condenser01\_film\_nusselt}, \code{heatExchanger06\_gas\_cooler\_in\_tubes},
 \code{tutorials/steady/hydraulics/pipe01\_water\_line}, \code{pipe09\_isothermal\_gas\_line}.
+
+\subsection{Choosing a model: what it asks and what it gives}\label{sec:choosing-a-model}
+
+A model is weighed for one decision on two pans.  On the first pan stand what it asks: the parameters of the molecule or of the pair, the
+measurement that produces each, how many of them the catalogue holds, and the work of one evaluation as a ratio to a named reference.  On the
+second stand what it gives: a deviation from a measured or reference value, with the data set, the property and the statistic named, and the
+states in which it is importantly wrong.  The chapter reads the counts of the catalogue from the generated file of
+\code{bin/curate/model\_appetite.py} (the records that carry the segment parameters of PC-SAFT, the pair records of each activity model, the group
+and the sigma-profile records) and shows the engine's own stop sentence when a loaded component lacks the segment parameters of Gross and Sadowski~\cite{GrossSadowski2001}.  The average
+absolute deviation of four models of one pair at one pressure is read from the golden rows of
+\code{tutorials/props/compare/compare\_vle\_etoh\_water}, and the surface-charge model from its own case on its own data set.  The value of one
+binary parameter is the difference between two held-out scores on the same points, with the parameter held at zero and fitted,
+\code{olefins04} against \code{olefins03}, scored on the bubble pressure and on the relative volatility
+\begin{equation}\label{eq:cm-alpha}
+\alpha_{12}=\frac{y_1/x_1}{y_2/x_2}
+\end{equation}
+because the decision of a splitter reads the second.  A parameter the data cannot fix (two parameters that trade along a valley of the
+objective) is not identifiable; the diagnostics of the fit (Chapter~\ref{ch:lm}) say so.  The cost of a model is the ratio of
+instruction counts of one native run to the NRTL equation (\code{bin/curate/c666\_model\_cost.py}), never seconds.  The range of use against the
+range of the data is shown with the Davies equation beside Pitzer-HMW on the same sodium chloride solutions: one model against another, the
+second standing in for a measurement that Chapter~\ref{ch:electrolytes} holds.  Validity: the deviations are those of one pair, one
+pressure and one set of measured points; the costs are counts of one run; the Davies comparison is not a score against a measurement.
+Cases: \code{compare\_vle\_etoh\_water}, \code{cosmoSAC03\_ethanol\_water\_predictive}, \code{olefins01}, \code{olefins03}, \code{olefins04},
+\code{davies01\_band\_edge}, \code{eosLadder01}, \code{eosLadder02}.
 Chapter: \code{tool=orders-of-magnitude} of the EduTools Guide.
 
 \subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}

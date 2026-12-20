@@ -398,7 +398,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "lives in another, so that the separation is a property of the program and a rule that "
       + "nobody can edit away.  After the search the same residual routine is run on the held-out "
       + "points, so a difference between the two sets cannot come from two evaluators.  The "
-      + "statistic is the average absolute deviation, as a percentage of each measured "
+      + "statistic is the {@average-absolute-deviation|average absolute deviation}, as a percentage of each measured "
       + "temperature.  A band declared after the residual was seen can be chosen to be met; a band "
       + "with no stated origin cannot be told apart from one, and the engine requires the origin "
       + "wherever a band exists.  Holding out points of the same experiment tests interpolation "
