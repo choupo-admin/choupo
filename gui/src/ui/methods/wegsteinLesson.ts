@@ -200,24 +200,17 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
       + "reactor and column of the plant.  The passes needed to reduce the error by a factor epsilon follow "
       + "from the geometric error by taking logarithms.",
     derivation: [
-      { step: "Accept the consequence as the next assumption.",
-        eq: String.raw`x_\mathrm{next} = G(x)`},
-      { step: "Write the error against the answer and linearise G about it; the next error is the "
-          + "current one multiplied by the slope.",
-        eq: String.raw`e_\mathrm{next} = a\, e, \qquad a = G'(x^{*})`},
-      { step: "The error is geometric.",
+      { step: "Each sweep multiplies the error by the loop gain, so the error is geometric.",
         eq: String.raw`e_k = a^k e_0`},
       { step: "The passes needed to reduce the error by a factor epsilon follow by taking "
           + "logarithms.",
         eq: String.raw`k = \frac{\ln \varepsilon}{\ln a}`},
     ],
-    formula: String.raw`x_\mathrm{next} = G(x) \qquad e_k = a^k e_0 \qquad k = \frac{\ln \varepsilon}{\ln a}`,
+    formula: String.raw`e_k = a^k e_0 \qquad k = \frac{\ln \varepsilon}{\ln a}`,
     where: [
-      { sym: "e \\,/\\, e_k \\,/\\, e_\\mathrm{next} \\,/\\, e_0", means: "the error: the distance of the assumption from the fixed point, at sweep k, one sweep on, and at the first guess" },
+      { sym: "e_k \\,/\\, e_0", means: "the error: the distance of the assumption from the fixed point, at sweep k and at the first guess" },
       { sym: "a", means: "the loop gain: the slope of G at the fixed point; the loop contracts for |a| < 1" },
       { sym: "k", means: "the sweep counter: each k is one complete pass through every unit of the plant" },
-      { sym: "x_\\mathrm{next}", means: "the assumption handed to the next sweep" },
-      { sym: "x^{*}", means: "the fixed point of the plant" },
       { sym: "\\varepsilon", means: "the factor by which the error is to be reduced" },
     ],
     note: "A sweep re-solves every unit of the plant, so the sweep count is the cost of a recycle.",
