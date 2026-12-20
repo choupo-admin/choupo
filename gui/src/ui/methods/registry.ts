@@ -512,11 +512,11 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  Thermodynamics family.  One page; each experiment is the same six parts (apparatus, predict,
     //  move, read, the line of the balance, problems).  L1 builds the shared pieces and the piston.
     id: "thermo-experiments", level: "intro",
-    blurb: "Predict, then read the engine: the adiabatic piston, reversible against sudden.",
+    blurb: "Predict, then read the engine: an adiabatic piston, a sealed water tank.",
     label: "Experiments in thermodynamics",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "An adiabatic change of a closed gas is isentropic only when it is reversible: the same gas compressed to the same pressure in one sudden step against a constant external pressure, in 2, 4 or 8 lots of equal pressure ratio, or reversibly, ends at different temperatures with different work and entropy generated; the enthalpy target of a sudden step, h2 = h1 + (P2 - P1) v1, taken from the first law of the closed system and run on the engine's flash by pressure and enthalpy; free expansion into a vacuum; a typed prediction before every reading, the state read from the engine and the balance line that explains the difference; two open problems on new states with their worked solutions.",
+    teaches: "An adiabatic change of a closed gas is isentropic only when it is reversible: the same gas compressed to the same pressure in one sudden step against a constant external pressure, in 2, 4 or 8 lots of equal pressure ratio, or reversibly, ends at different temperatures with different work and entropy generated; the enthalpy target of a sudden step, h2 = h1 + (P2 - P1) v1, taken from the first law of the closed system and run on the engine's flash by pressure and enthalpy; free expansion into a vacuum; a typed prediction before every reading, the state read from the engine and the balance line that explains the difference; two open problems on new states with their worked solutions; a sealed tank of water heated at constant volume (Experiment 2): the level in the sight glass rises to a liquid-full tank or falls to a dry one according to the mean density against the critical density, the pressure is the saturation pressure of the temperature while two phases remain, and the state after the last phase is gone is read from the reference equation.",
     theory: "sec:thermo-experiments",
   },
   {

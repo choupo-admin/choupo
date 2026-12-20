@@ -6549,6 +6549,30 @@ advisory.  Source: the first and second laws of a closed system are the textbook
 Chemical Engineering Thermodynamics}, 7th ed., 2005; cited from its catalogue record, the text not read for this section); the
 implementation facts are the source lines named above.
 
+\subsubsection{A sealed tank at constant volume: the lever rule on the saturation line and the critical density}\label{sec:isochore-two-phase}
+The second experiment of the chapter is a rigid, sealed tank of water and its vapour, with no air, heated.  The system is the water; the wall
+is rigid, so $W = 0$, and the tank is sealed, so the mass is fixed.  The mass balance fixes the specific volume of the contents,
+$v = V/m = 1/\rho$, at every temperature, and the energy balance reduces to $Q = m\,(u_2 - u_1)$.  While two phases remain, the pressure
+is the saturation pressure of the temperature, the same for every fill (Section~\ref{sec:bubble-pressure} gives the condition of equal
+chemical potentials behind it), and the contents are a mixture of the saturated liquid and the saturated vapour at that temperature, so
+that the lever rule on the specific volume gives the vapour quality and the volume fraction of the liquid, the level in the sight glass,
+\begin{equation}
+x = \frac{v - v_f}{v_g - v_f}, \qquad \varepsilon = \frac{(1-x)\,v_f}{v}, \qquad u = (1-x)\,u_f + x\,u_g, \qquad u = h - P_\mathrm{sat}\,v .
+\end{equation}
+The volumes $v_f$ and $v_g$ of the two saturated legs move with temperature while $v$ does not, so $x$ and $\varepsilon$ move.  The
+heating ends when $x$ reaches $0$ (the last drop of liquid is gone: a mean density below the critical density $\rho_c = 322$ kg/m$^3$
+of \file{src/thermo/iapws/IF97.H}) or $1$ (the last bubble is gone and the tank is full of liquid: a mean density above $\rho_c$); only
+a tank filled to $\rho_c$ reaches the critical point, where $v_f = v_g$ and the meniscus fades in the middle of the glass.  A fill
+slightly below $\rho_c$ shows a level that first rises, because the liquid expands faster than the vapour space shrinks, and then
+falls.  The state of the full tank, once one phase is left, is a single-phase state at known $(T, \rho)$, and the page reads it from the
+reference equation IAPWS-95~\cite{IAPWS_R695}, while the saturation line is that of the industrial formulation
+IAPWS-IF97~\cite{IAPWS_R797}; the two give the same saturation pressure at one temperature to a few parts in $10^{5}$, printed on the
+page.  Because liquid water is almost incompressible, the pressure of a liquid-full tank rises steeply with temperature, which is the
+reason a vessel that is filled to the top is dangerous when heated.  The case read is
+\code{props/steam/steam05\_rigid\_tank\_isochore}: the \code{steamTables} saturation operation from 100 to 373.9 $^\circ$C and
+\code{referenceEoS} states at the engine's fills; the quality, the level, the internal energy of the two-phase tank, the heat added and
+the join are the page's arithmetic on those rows, marked on the page.
+
 \subsection{The entropy and exergy balances of a steady run}
 \label{sec:second-law-ledger}
 

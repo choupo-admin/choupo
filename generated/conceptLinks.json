@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 172,
-  "linkCount": 1224,
+  "linkCount": 1228,
   "chapterCount": 150,
   "concepts": [
     {
@@ -1886,6 +1886,10 @@
           "marks": 1
         },
         {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
+        {
           "tool": "what-is-temperature",
           "marks": 1
         },
@@ -2061,6 +2065,10 @@
       "title": "The saturation line: vapour pressure against temperature",
       "linkedFrom": [
         {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
+        {
           "tool": "mixture-equilibrium",
           "marks": 1
         },
@@ -2118,6 +2126,10 @@
           "marks": 1
         },
         {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
+        {
           "tool": "reboiler-condenser-choice",
           "marks": 1
         }
@@ -2137,6 +2149,10 @@
       "linkedFrom": [
         {
           "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "thermo-experiments",
           "marks": 1
         },
         {
@@ -7569,6 +7585,22 @@
         {
           "concept": "residual",
           "in": "No weights at all: free expansion"
+        },
+        {
+          "concept": "saturation",
+          "in": "Inside the dome: the lever rule at constant volume"
+        },
+        {
+          "concept": "lever-rule",
+          "in": "Inside the dome: the lever rule at constant volume"
+        },
+        {
+          "concept": "vapour-quality",
+          "in": "Inside the dome: the lever rule at constant volume"
+        },
+        {
+          "concept": "critical-point",
+          "in": "Inside the dome: the lever rule at constant volume"
         },
         {
           "concept": "equation-of-state",
