@@ -425,7 +425,7 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             {
               id: "distillation", title: "Distillation",
-              intro: "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
+              intro: "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, steam distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
               entry: "column-system",
               children: [
                 { tool: "column-system", label: "System", why: "The column as one system: feed, products, reflux, two duties, and the balances that hold for every variant." },
@@ -438,6 +438,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "reboiler-condenser-choice", label: "Reboiler and condenser", why: "A kettle and a vertical thermosiphon on one duty, and the condenser variants, with the engine's numbers." },
                 { tool: "feed-stage", label: "Feed", why: "Optimum feed stage, and the penalty of a misplaced feed." },
                 { tool: "rayleigh", label: "Batch", why: "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation)." },
+                { tool: "steam-distillation", label: "Steam", why: "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs." },
                 { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
                 { tool: "residue-curves", label: "Azeotropic", why: "Residue curves of a ternary mixture: azeotropes, distillation boundaries and why an entrainer or a second column is needed." },
                 { tool: "column-network", label: "Network", why: "Column sequences, and plants of columns with a recycle." },

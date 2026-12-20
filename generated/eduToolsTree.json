@@ -515,6 +515,12 @@
           "href": "/app/?workspace=methods&tool=rayleigh"
         },
         {
+          "tool": "steam-distillation",
+          "label": "Steam",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "href": "/app/?workspace=methods&tool=steam-distillation"
+        },
+        {
           "tool": "equilibrium-or-rate-based",
           "label": "Models",
           "why": "Tray efficiency, HETP and the rate-based model: when each describes a column.",
@@ -2470,7 +2476,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 51,
+      "chapterCount": 52,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -2603,6 +2609,12 @@
           "label": "Batch",
           "why": "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation).",
           "href": "/app/?workspace=methods&tool=rayleigh"
+        },
+        {
+          "tool": "steam-distillation",
+          "label": "Steam",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
           "tool": "equilibrium-or-rate-based",
@@ -2945,7 +2957,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 37,
+      "chapterCount": 38,
       "chapters": [
         {
           "tool": "column-system",
@@ -3006,6 +3018,12 @@
           "label": "Batch",
           "why": "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation).",
           "href": "/app/?workspace=methods&tool=rayleigh"
+        },
+        {
+          "tool": "steam-distillation",
+          "label": "Steam",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
           "tool": "equilibrium-or-rate-based",
@@ -3183,12 +3201,12 @@
         "distillation"
       ],
       "line": null,
-      "intro": "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
+      "intro": "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, steam distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
       "entry": "column-system",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 14,
+      "chapterCount": 15,
       "chapters": [
         {
           "tool": "column-system",
@@ -3249,6 +3267,12 @@
           "label": "Batch",
           "why": "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation).",
           "href": "/app/?workspace=methods&tool=rayleigh"
+        },
+        {
+          "tool": "steam-distillation",
+          "label": "Steam",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
           "tool": "equilibrium-or-rate-based",
@@ -5513,6 +5537,12 @@
     },
     {
       "id": "rayleigh",
+      "home": "distillation",
+      "family": "distillation",
+      "referencedFrom": []
+    },
+    {
+      "id": "steam-distillation",
       "home": "distillation",
       "family": "distillation",
       "referencedFrom": []

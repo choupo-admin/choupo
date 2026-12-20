@@ -76,6 +76,7 @@ import { LOGIC_STEPS } from "../src/ui/methods/logicAndMeasurementLesson.js";
 import { LOGIC_QUIZ } from "../src/ui/methods/logicAndMeasurementQuiz.js";
 import { HEATPUMP_QUIZ, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
+import { STEAMDIST_QUIZ, STEAMDIST_STEPS } from "../src/ui/methods/steamDistillationLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
 import { RecycleAndPurgeTool } from "../src/ui/methods/RecycleAndPurgeTool.js";
 import { RECYCLE_QUIZ, RECYCLE_STEPS } from "../src/ui/methods/recycleAndPurgeLesson.js";
@@ -603,6 +604,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "cold-from-heat": {
     quiz: COLD_QUIZ, quizName: "COLD_QUIZ", lesson: COLD_STEPS, lessonName: "COLD_STEPS",
     file: "src/ui/methods/ColdFromHeatTool.tsx",
+  },
+  "steam-distillation": {
+    quiz: STEAMDIST_QUIZ, quizName: "STEAMDIST_QUIZ", lesson: STEAMDIST_STEPS, lessonName: "STEAMDIST_STEPS",
+    file: "src/ui/methods/SteamDistillationTool.tsx",
   },
   bode: {
     quiz: BODE_QUIZ, quizName: "BODE_QUIZ", lesson: BODE_STEPS, lessonName: "BODE_STEPS",

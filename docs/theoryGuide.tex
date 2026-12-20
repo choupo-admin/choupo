@@ -54547,6 +54547,36 @@ the still's unrouted distillate recorded as an external outlet
 independently balanced.
 \end{tutoriallink}
 
+\subsection{Steam distillation: two liquids boiling under one vapour}\label{sec:steam-distillation}
+The EduTool \emph{Steam distillation} (C674) reads the case \code{props/thermo/steamDistillation01\_benzene\_water}: water and benzene on the catalogue NRTL pair
+\cite{Renon} fitted to measured mutual solubilities and tie lines, with an ideal-gas vapour.  Symbols: $P$ the pressure of the still (Pa);
+$P^\mathrm{sat}_\mathrm{W}$, $P^\mathrm{sat}_\mathrm{A}$ the vapour pressures of pure water and of the pure organic (Pa); $T_3$ the three-phase boiling temperature (K);
+$x_i\gamma_i$ the activity of each liquid in its own phase; $y_\mathrm{A}$, $y_\mathrm{W}$ the mole fractions in the vapour; $M_\mathrm{W}$, $M_\mathrm{A}$ the molar masses (kg/kmol);
+$z_\mathrm{A}$ the mole fraction of the organic in the charge; $V/F$ the vapour fraction.
+\paragraph{As implemented.}  With two liquid phases and a vapour in equilibrium, each component has one fugacity in the three phases.  For an ideal-gas vapour,
+\begin{equation}
+  P = x_\mathrm{W}\gamma_\mathrm{W} P^\mathrm{sat}_\mathrm{W}(T_3) + x_\mathrm{A}\gamma_\mathrm{A} P^\mathrm{sat}_\mathrm{A}(T_3), \label{eq:steamdist-engine}
+\end{equation}
+with water taken in the water-rich liquid and the organic in the organic-rich liquid.  The engine reaches this state by two routes.  The operation \code{phaseSplitScan}
+with \code{phaseSet VLLE} solves one isothermal three-phase flash per grid temperature (\file{src/unitOperations/flash/IsothermalFlash.cpp}, direct minimisation of the Gibbs energy with a
+vapour, a water-rich and an organic-rich liquid); for two components at fixed pressure the phase rule leaves the three phases one temperature, so the scan brackets $T_3$
+between the last grid value with two liquids and the first with vapour.  The operation \code{propertyScan1D} with \code{T\_bubble} returns, at every composition inside the miscibility gap, the temperature
+found by a bisection on the appearance of vapour in that same flash, 0.02~K wide, and the vapour evaluated 0.05~K above it (\file{src/propertyOps/PropertyEvaluator.cpp}, \code{findHetero}).
+\paragraph{The hand rule.}  When the two liquids are nearly pure, $x_i\gamma_i \to 1$ and Equation~\ref{eq:steamdist-engine} becomes the rule of the textbooks,
+\begin{equation}
+  P = P^\mathrm{sat}_\mathrm{W}(T_3) + P^\mathrm{sat}_\mathrm{A}(T_3), \qquad y_\mathrm{A} = \frac{P^\mathrm{sat}_\mathrm{A}}{P}, \qquad
+  \frac{m_\mathrm{W}}{m_\mathrm{A}} = \frac{y_\mathrm{W} M_\mathrm{W}}{y_\mathrm{A} M_\mathrm{A}}, \label{eq:steamdist-hand}
+\end{equation}
+the last being the mass of steam that leaves with each unit mass of organic.  The page evaluates the rule by one linear interpolation of the sum of the two vapour-pressure laws
+(operations \code{psat\_atm}, \code{psat\_50kPa}) to the pressure; this and the ratios are the page's arithmetic.  While both liquids are present the temperature and the vapour are fixed; the
+organic-rich liquid of a charge with $z_\mathrm{A} < y_\mathrm{A}$ is used up first, at $V/F = z_\mathrm{A}/y_\mathrm{A}$ when the water-rich liquid is taken as pure water.
+\paragraph{Numbers of the case.}  At 101\,325~Pa the scan brackets $T_3$ between 342.44 and 342.46~K and the composition scan returns 342.47~K; the first vapour holds 0.7013 of benzene (0.7006 by the
+composition scan).  The hand rule gives 342.26~K, about 0.2~K lower, the activities of Equation~\ref{eq:steamdist-engine} being slightly below one.  Pure water boils at 373.12~K and pure benzene at 353.25~K at that
+pressure.  The steam ratio is 0.0982~kg per kg of benzene.  At 50~kPa the bracket is 324.00 to 324.05~K and the vapour holds 0.7418 of benzene.
+\paragraph{Validity and source.}  The pair was fitted to mutual solubilities (Jou and Mather, doi 10.1021/je034033g) and tie lines; its record quotes, as a point judged against the model and kept out of the fit,
+the boiling of water with benzene at 69.25~$^\circ$C with 8.83 weight per cent of water in the distillate (Young, \emph{J.\ Chem.\ Soc., Trans.}\ 81 (1902), p.~710): 342.40~K against the bracket above, and 8.94 weight per cent
+from the engine's vapour.  The 50~kPa state stands uncompared.  The vapour is an ideal gas; every row is an equilibrium state, so the steam that heats the charge and the efficiency of vaporisation of a real still are outside the model and add to the steam ratio.  The grids of the case are the windows in which the three-phase search answers the charge at every grid value; what it publishes outside them is in the README of the case.
+
 \section{Residue curve maps}\label{ch:residue-curves}
 
 A simple batch still on a mixture of three components obeys the same

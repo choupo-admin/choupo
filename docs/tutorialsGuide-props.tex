@@ -8674,6 +8674,53 @@ Path 1: A $\to$ C1 (heat at constant P) $\to$ B (compress at constant T). Path 2
 \end{tutgolden}
 
 \clearpage
+\tutentry{steamDistillation01\_benzene\_water}{tutorials/props/thermo/steamDistillation01\_benzene\_water}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{boil\_atm}\\[-1pt]{\tiny phaseSplitScan}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{boil\_atm\_above}\\[-1pt]{\tiny phaseSplitScan}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{boil\_50kPa}\\[-1pt]{\tiny phaseSplitScan}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{psat}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{psat\_atm}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{psat\_50kPa}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{txy\_atm}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{txy\_50kPa}\\[-1pt]{\tiny propertyScan1D}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water and benzene boiling as two liquids under one vapour (steam distillation): the boiling temperature and the vapour across the composition range at 101 325 Pa and at 20 kPa on the catalogue NRTL pair benzene-water, and the vapour pressures of the two pure liquids against temperature. See README.}
+\begin{tutnarrative}
+TWO LIQUIDS BOILING UNDER ONE VAPOUR. Water and benzene are nearly immiscible (catalogue NRTL pair benzene-water, fitted to measured tie lines; ideal-gas vapour). An equimolar charge is heated at constant pressure, one isothermal three-phase flash per grid point (phaseSplitScan, the flash unit's own solver): two liquids and no vapour up to the three-phase temperature, and one grid step above it the benzene-rich liquid is gone, with the vapour that carried it away over the water-rich liquid. For a binary at fixed pressure the three phases coexist at ONE temperature, so the scan brackets it between two neighbouring grid values and the first row with vapour gives the vapour of the three-phase boiling.
+
+The operations: boil\_atm 101 325 Pa, a 0.02 K grid across the three-phase temperature boil\_atm\_above 101 325 Pa, 1 K grid above it, to the dew point of the charge boil\_50kPa 50 kPa, a 0.05 K grid across the three-phase temperature psat the vapour pressures of the two pure liquids against temperature (the hand rule adds them and looks for the temperature at which the sum is the pressure) psat\_atm, psat\_50kPa the same two laws on the grids of the two fine scans txy\_atm, txy\_50kPa the boiling temperature and its vapour along the composition at the two pressures: the flat three-phase line across the gap (the evaluator's own bisection) and, at the two ends, the boiling points of the pure liquids
+
+The grids are the windows in which the three-phase search answers this charge; the README says what it publishes outside them. The numbers are in the README and pinned in `expected`.
+
+\end{tutnarrative}
+\tutreadme{What this witnesses. Water and benzene are nearly immiscible, so a pot that holds both boils where the two vapour pressures ADDED reach the pressure, below the boiling point of either liquid alone: the principle of steam distillation. The case heats an equimolar charge at constant pressure, one isothermal three-phase flash per grid value (phaseSplitScan with phaseSet VLLE, the flash unit's own solver), on the catalogue NRTL pair benzene-water (fitted to measured mutual solubilities and tie lines) with an ideal-gas vapour.}
+\tutreadme{What the run shows. For two components at a fixed pressure the three phases coexist at ONE temperature, so the scan brackets it between two neighbouring grid values, and the first row with vapour gives the vapour of that boiling.}
+\tutreadme{The composition scans txy\_atm and txy\_50kPa (propertyScan1D, T\_bubble) give the same boiling from the evaluator's own bisection: one temperature and one vapour at every composition inside the gap, 342.47 K with 0.7006 of benzene at 101 325 Pa and 324.01 K with 0.7417 at 50 kPa. That temperature is the upper end of a bisection 0.02 K wide and its vapour is evaluated 0.05 K above it (src/propertyOps/PropertyEvaluator.cpp, findHetero), which is why the two routes agree to a few hundredths of a kelvin and to the third decimal of the vapour and no closer.}
+\tutreadme{One grid step above the plateau the benzene-rich liquid is gone: the vapour is richer in benzene than the charge, so benzene leaves first, and the vapour stands over the water-rich liquid. boil\_atm\_above follows the charge from there on a one-kelvin grid to its dew point (the last liquid is gone between 354 and 355 K). The operations psat, psat\_atm and psat\_50kPa print the vapour pressures of the two pure liquids, which the hand rule adds: the sum reaches the pressure about 0.2 K below the engine's bracket at 101 325 Pa and about 0.1 K below it at 50 kPa (page arithmetic of the EduTool, not a row of this case), because the flash multiplies each vapour pressure by the activity of its liquid, slightly below one with a little of the other liquid dissolved.}
+\tutreadme{A measured point. The pair record of the case (constant/parameters/NRTL/benzene-water.dat, provenance of its ternary set) quotes Young (1902), p. 710: water + benzene boil at 69.25 $^\circ$C with 8.83 weight per cent of water in the distillate; the point was judged against the model and kept out of the fit. 69.25 $^\circ$C is 342.40 K, 0.05 K below the middle of the bracket above.}
+\tutreadme{The windows, and what lies outside them (stated plainly). The grids cover the windows in which the three-phase search answers this charge at every grid value. Outside them, measured on 2026-12-20 with this case's records:}
+\begin{tutgolden}
+\goldrow{diag}{boil\_atm}{first\_L1}{342}
+\goldrow{diag}{boil\_atm}{first\_L2}{342}
+\goldrow{diag}{boil\_atm}{first\_V}{342.46}
+\goldrow{diag}{boil\_atm}{last\_L1}{342.8}
+\goldrow{diag}{boil\_atm}{last\_L2}{342.44}
+\goldrow{diag}{boil\_atm}{last\_V}{342.8}
+\goldrow{diag}{boil\_atm}{n\_announcements}{9}
+\goldrow{diag}{boil\_atm}{n\_events}{2}
+\goldrow{diag}{boil\_atm}{n\_points}{41}
+\goldrow{diag}{boil\_atm}{n\_refused}{0}
+\goldrow{diag}{boil\_atm}{n\_solved}{41}
+\goldrow{diag}{boil\_atm}{points\_L1}{41}
+\goldrow{diag}{boil\_atm}{points\_L2}{23}
+\goldrow{diag}{boil\_atm}{points\_V}{18}
+\goldmore{173}
+\end{tutgolden}
+
+\clearpage
 \tutentry{steamLevels01\_utility\_ladder\_supercritical}{tutorials/props/thermo/steamLevels01\_utility\_ladder\_supercritical}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

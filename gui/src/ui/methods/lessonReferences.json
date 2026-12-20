@@ -6584,6 +6584,28 @@
           }
         }
       ]
+    },
+    "steam-distillation": {
+      "references": [
+        {
+          "text": "McCabe, W. L.; Smith, J. C.; Harriott, P. (2005). Unit Operations of Chemical Engineering, 7th ed. McGraw-Hill. ISBN 978-0-07-284823-6.",
+          "note": "Textbook treatment of distillation, cited as the place to read further on the distillation of immiscible liquids with steam; not the source of any number of the page.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0072848235: title, '7th ed. / Warren L. McCabe, Julian C. Smith, Peter Harriott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit; C259 separations/heat/control audit) (record carried to steam-distillation, C674, 2026-12-20: the record is what was checked; the text was not re-read for this chapter)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "Textbook treatment of the vapour-liquid-liquid equilibrium of a binary with a miscibility gap (the three-phase temperature at fixed pressure); cited as the place to read further, not as the source of any number of the page.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to steam-distillation, C674, 2026-12-20: the record is what was checked; the text was not re-read for this chapter)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }

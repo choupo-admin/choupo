@@ -60,7 +60,7 @@ export { CURRICULUM_TREE };
 
 export type MethodToolId =
   | "mccabe" | "fug" | "psychro" | "kremser" | "pinch-composite" | "entu"
-  | "pump-system" | "breakthrough" | "merkel" | "rayleigh" | "levenspiel"
+  | "pump-system" | "breakthrough" | "merkel" | "rayleigh" | "steam-distillation" | "levenspiel"
   | "vanheerden" | "drying" | "hunter-nash" | "column-control" | "thiele"
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
@@ -1735,6 +1735,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The Rayleigh equation for a binary batch still as the engine evaluates it: the area under 1/(y*-x) against the engine's holdup ratio, the closed form for a constant relative volatility, batch rectification with a moving staircase, and the two reflux policies.",
     theory: "ch:rayleigh",
+  },
+  //  C674 (2026-12-20): the Distillation family's gap "steam distillation".  Golden rows of
+  //  props/thermo/steamDistillation01_benzene_water (three-phase flash scans of water + benzene, the two
+  //  vapour-pressure laws) through a generated table; the hand rule, the steam ratio and the lever rule are the page's.
+  {
+    id: "steam-distillation", level: "core", blurb: "Two immiscible liquids boil where their vapour pressures add up.",
+    label: "Steam distillation",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "Why water and an organic liquid that stay apart boil together below the boiling point of either: the sum of the two vapour pressures against the pressure of the still, the three-phase boiling temperature read from the engine's flash of water and benzene beside the hand rule and one measured boiling point, the vapour and the mass of steam per kilogram of organic from the molar masses, the plateau and the lever rule that says which liquid goes first, the same still at a lower pressure, and when the method is the choice; a quiz of five and two problems with worked solutions.",
+    theory: "sec:steam-distillation",
   },
   //  The ternary sequel of the batch still (residue curve maps): the
   //  ENGINE supplies T_bubble and y* at every composition of a triangular

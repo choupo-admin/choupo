@@ -755,6 +755,7 @@
         "reboiler-condenser-choice",
         "feed-stage",
         "rayleigh",
+        "steam-distillation",
         "equilibrium-or-rate-based",
         "residue-curves",
         "column-network",
@@ -834,6 +835,7 @@
             "reboiler-condenser-choice",
             "feed-stage",
             "rayleigh",
+            "steam-distillation",
             "equilibrium-or-rate-based",
             "residue-curves",
             "column-network",
@@ -1753,7 +1755,7 @@
     {
       "id": "distillation",
       "title": "Distillation",
-      "intro": "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
+      "intro": "In a handbook's order: the column as a system, one equilibrium stage, the column seen from inside, the binary column by McCabe-Thiele and by Ponchon-Savarit, the shortcut, the design of a column, the feed stage, batch distillation, steam distillation, the stage models, azeotropic mixtures by residue curves, networks of columns, and one measured industrial column taken through every decision.",
       "href": "/app/?workspace=methods&family=distillation",
       "steps": [
         {
@@ -1815,6 +1817,12 @@
           "label": "Batch",
           "why": "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation).",
           "href": "/app/?workspace=methods&tool=rayleigh"
+        },
+        {
+          "tool": "steam-distillation",
+          "label": "Steam",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
           "tool": "equilibrium-or-rate-based",
@@ -3726,6 +3734,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=rayleigh"
+    },
+    {
+      "id": "steam-distillation",
+      "label": "Steam distillation",
+      "blurb": "Two immiscible liquids boil where their vapour pressures add up.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "Why water and an organic liquid that stay apart boil together below the boiling point of either: the sum of the two vapour pressures against the pressure of the still, the three-phase boiling temperature read from the engine's flash of water and benzene beside the hand rule and one measured boiling point, the vapour and the mass of steam per kilogram of organic from the molar masses, the plateau and the lever rule that says which liquid goes first, the same still at a lower pressure, and when the method is the choice; a quiz of five and two problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=steam-distillation"
     },
     {
       "id": "residue-curves",
