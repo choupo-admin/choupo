@@ -82,7 +82,7 @@ about it (no `surge` in `src/unitOperations/rotating/` or in
 ### 2.2 A chain of stages is expressible today when every stage is dry
 
 MEASURED, air (N2 0.79, O2 0.21, ideal-gas vapour, the package of
-`compressor01_air`), 1 mol/s, equal pressure ratio per stage, stage
+`compressor01_air`), 100 kg/s of air, equal pressure ratio per stage, stage
 efficiency 0.85, overall ratio 16, exit code 0, laws HOLD:
 
 | run | stages | P / bar | T_out / K per stage | W / kW per stage | sum W / kW |
@@ -256,7 +256,7 @@ surge or choke; no blade speed.
 ### 5.1 Shipped cases (authored with the `choupo-record` skill, goldens by `bin/runTests --record`)
 
 Under `tutorials/steady/rotating/`, each a chain of four units on `P_out`
-and `eta 0.85`, self-contained, 1 mol/s:
+and `eta 0.85`, self-contained, 100 kg/s of air:
 
 * `stages01_air_compressor_chain` -- air 1 bar, 298.15 K to 16 bar.
 * `stages02_air_compressor_intercooled` -- the same with three

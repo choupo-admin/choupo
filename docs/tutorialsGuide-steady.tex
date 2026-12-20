@@ -18993,25 +18993,25 @@ One air compressor drawn as four stages: four `compressor` units in series on 1 
 The stage-by-stage numbers, the sum of the stage works and the overall efficiency are in the README, marked to the golden rows.
 
 \end{tutnarrative}
-\tutreadme{Air (1 mol/s, ideal-gas vapour) from 1 bar and 298.15 K to 16 bar through four compressor units of equal pressure ratio 2 and isentropic efficiency 0.85 each. Each stage is fixed by its outlet pressure; work and outlet temperature are results. whole is the reference machine: one compressor over the same 1 to 16 bar at eta 1, fed by the named twin stream feedTwin. Every figure is a row of the case's expected file.}
-\tutreadme{$\ast$ Total work of the four stages: 12.918 kW, equal to the work of the plant boundary less that of whole (the boundary row W\_shaft of the case counts both machines: 23.333 kW). $\ast$ Every later stage costs more than the one before for the same pressure ratio: it compresses a hotter gas. $\ast$ Overall isentropic efficiency of the machine (hand check, quotient of two rows): 10.415 / 12.918 = 0.8063, below the stage's 0.85: the heat each stage rejects into the gas is compressed again by the next. $\ast$ Sum of the stage isentropic works 10.980 kW over the whole machine's 10.415 kW = 1.0542 (the preheat factor; hand check).}
-\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy boundary residual -0.0016 kW (0.007 \% of the energy exchanged). That residual is the temperature-from-enthalpy tolerance of the compressor outlet (about 1 J/mol per stage), not a missing term; the per-unit rows of energyBalance\_byUnit.csv show it on stages 1 to 3.}
+\tutreadme{Air (100 kg/s of air, ideal-gas vapour; 3.466 kmol/s, the feed declared as component mass flows of N2 and O2 in the 0.79 / 0.21 mole ratio) from 1 bar and 298.15 K to 16 bar through four compressor units of equal pressure ratio 2 and isentropic efficiency 0.85 each. Each stage is fixed by its outlet pressure; work and outlet temperature are results. whole is the reference machine: one compressor over the same 1 to 16 bar at eta 1, fed by the named twin stream feedTwin. Every figure is a row of the case's expected file.}
+\tutreadme{$\ast$ Total work of the four stages: 44.78 MW, equal to the work of the plant boundary less that of whole (the boundary row W\_shaft of the case counts both machines: 80.88 MW). $\ast$ Every later stage costs more than the one before for the same pressure ratio: it compresses a hotter gas. $\ast$ Overall isentropic efficiency of the machine (hand check, quotient of two rows): 36.10 / 44.78 = 0.8063, below the stage's 0.85: the heat each stage rejects into the gas is compressed again by the next. $\ast$ Sum of the stage isentropic works 38.06 MW over the whole machine's 36.10 MW = 1.0542 (the preheat factor; hand check).}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy boundary residual -5.71 kW (0.007 \% of the energy exchanged). That residual is the temperature-from-enthalpy tolerance of the compressor outlet (about 1 J/mol per stage), not a missing term; the per-unit rows of energyBalance\_byUnit.csv show it on stages 1 to 3.}
 \tutreadme{Change eta of one stage; move one P\_out; add feedTwin-style references of your own. Next: stages02\_air\_compressor\_intercooled (the same with coolers) and stages03\_air\_turbine\_chain (the expansion).}
 \begin{tutgolden}
-\goldrow{stream}{feed}{F}{0.001}
+\goldrow{stream}{feed}{F}{3.46619732769}
 \goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{feedTwin}{F}{0.001}
+\goldrow{stream}{feedTwin}{F}{3.46619732769}
 \goldrow{stream}{feedTwin}{T}{298.15}
-\goldrow{stream}{s1}{F}{0.001}
-\goldrow{stream}{s1}{T}{374.453087814}
-\goldrow{stream}{s2}{F}{0.001}
-\goldrow{stream}{s2}{T}{469.342643697}
-\goldrow{stream}{s3}{F}{0.001}
-\goldrow{stream}{s3}{T}{585.982180111}
-\goldrow{stream}{s4}{F}{0.001}
-\goldrow{stream}{s4}{T}{727.233369135}
-\goldrow{stream}{wholeOut}{F}{0.001}
-\goldrow{stream}{wholeOut}{T}{646.845165086}
+\goldrow{stream}{s1}{F}{3.46619732769}
+\goldrow{stream}{s1}{T}{374.453087902}
+\goldrow{stream}{s2}{F}{3.46619732769}
+\goldrow{stream}{s2}{T}{469.342644045}
+\goldrow{stream}{s3}{F}{3.46619732769}
+\goldrow{stream}{s3}{T}{585.982180975}
+\goldrow{stream}{s4}{F}{3.46619732769}
+\goldrow{stream}{s4}{T}{727.233370833}
+\goldrow{stream}{wholeOut}{F}{3.46619732769}
+\goldrow{stream}{wholeOut}{T}{646.845166309}
 \goldmore{102}
 \end{tutgolden}
 
@@ -19048,26 +19048,26 @@ One air compressor drawn as four stages: four `compressor` units in series, with
 The stage-by-stage numbers, the sum of the stage works and the overall efficiency are in the README, marked to the golden rows.
 
 \end{tutnarrative}
-\tutreadme{The compressor of stages01\_air\_compressor\_chain with a phaseChanger between stages that returns the gas to 298.15 K (outletT; the duty is a result). Equal ratio 2 per stage, eta 0.85, 1 mol/s of air, 1 to 16 bar. whole is the same reference machine (one compressor, eta 1, 1 to 16 bar) on the twin stream feedTwin. Every figure is a row of expected.}
-\tutreadme{$\ast$ Every stage takes the same gas (298.15 K, ratio 2) and so does the same work: 2.234 kW, outlet 374.45 K, in all four stages. $\ast$ Total work of the four stages: 8.938 kW, against 12.918 kW without intercooling (stages01, its own rows), and 10.415 kW for the isentropic single machine. The saving is 30.8\% (hand check). $\ast$ Each of the three coolers removes 2.235 kW, as much as one stage's work: the heat of compression taken out between stages. The plant boundary heat is 6.704 kW. $\ast$ Total work below the isentropic single machine's is not an efficiency above one: the stages compress cooled gas, which is a different path.}
-\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy boundary residual -0.0007 kW (0.003 \% of the energy exchanged), the same outlet-temperature tolerance as in stages01.}
+\tutreadme{The compressor of stages01\_air\_compressor\_chain with a phaseChanger between stages that returns the gas to 298.15 K (outletT; the duty is a result). Equal ratio 2 per stage, eta 0.85, 100 kg/s of air (3.466 kmol/s), 1 to 16 bar. whole is the same reference machine (one compressor, eta 1, 1 to 16 bar) on the twin stream feedTwin. Every figure is a row of expected.}
+\tutreadme{$\ast$ Every stage takes the same gas (298.15 K, ratio 2) and so does the same work: 7.745 MW, outlet 374.45 K, in all four stages. $\ast$ Total work of the four stages: 30.98 MW, against 44.78 MW without intercooling (stages01, its own rows), and 36.10 MW for the isentropic single machine. The saving is 30.8\% (hand check). $\ast$ Each of the three coolers removes 7.746 MW, as much as one stage's work: the heat of compression taken out between stages. The plant boundary heat is 23.24 MW (three coolers). $\ast$ Total work below the isentropic single machine's is not an efficiency above one: the stages compress cooled gas, which is a different path.}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy boundary residual -2.60 kW (0.003 \% of the energy exchanged), the same outlet-temperature tolerance as in stages01.}
 \tutreadme{Change an outletT; remove one cooler; compare with compressor03\_staged\_design, which sizes the same idea as a design sheet.}
 \begin{tutgolden}
-\goldrow{stream}{c1}{F}{0.001}
+\goldrow{stream}{c1}{F}{3.46619732769}
 \goldrow{stream}{c1}{T}{298.15}
-\goldrow{stream}{c2}{F}{0.001}
+\goldrow{stream}{c2}{F}{3.46619732769}
 \goldrow{stream}{c2}{T}{298.15}
-\goldrow{stream}{c3}{F}{0.001}
+\goldrow{stream}{c3}{F}{3.46619732769}
 \goldrow{stream}{c3}{T}{298.15}
-\goldrow{stream}{feed}{F}{0.001}
+\goldrow{stream}{feed}{F}{3.46619732769}
 \goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{feedTwin}{F}{0.001}
+\goldrow{stream}{feedTwin}{F}{3.46619732769}
 \goldrow{stream}{feedTwin}{T}{298.15}
-\goldrow{stream}{s1}{F}{0.001}
-\goldrow{stream}{s1}{T}{374.453087814}
-\goldrow{stream}{s2}{F}{0.001}
-\goldrow{stream}{s2}{T}{374.453087814}
-\goldmore{149}
+\goldrow{stream}{s1}{F}{3.46619732769}
+\goldrow{stream}{s1}{T}{374.453087902}
+\goldrow{stream}{s2}{F}{3.46619732769}
+\goldrow{stream}{s2}{T}{374.453087902}
+\goldmore{150}
 \end{tutgolden}
 
 \clearpage
@@ -19097,25 +19097,25 @@ One gas turbine drawn as four stages: four `turbine` units in series on 1 mol/s 
 The stage-by-stage numbers, the sum of the stage works and the overall efficiency are in the README, marked to the golden rows.
 
 \end{tutnarrative}
-\tutreadme{Air (1 mol/s, ideal-gas vapour) from 1200 K and 16 bar to 1 bar through four turbine units of equal expansion ratio 2 and isentropic efficiency 0.85 each. Each stage is fixed by its outlet pressure; work and outlet temperature are results. whole is the reference machine: one turbine over the same 16 to 1 bar at eta 1, on the twin stream feedTwin. Every figure is a row of expected.}
-\tutreadme{$\ast$ Total work of the four stages: 17.554 kW. $\ast$ Every later stage generates less work for the same expansion ratio: it expands a colder gas. $\ast$ Overall isentropic efficiency (hand check, quotient of two rows): 17.554 / 19.881 = 0.8830, ABOVE the stage's 0.85: the heat each stage loses to friction is partly recovered by the next, which expands a hotter gas than the isentropic path would give. $\ast$ Sum of the stage isentropic works (each stage's work over 0.85, hand check) 20.652 kW over the whole machine's 19.881 kW = 1.0388 (the reheat factor). $\ast$ The turbine publishes no isentropic-work row; the stage's isentropic work is its work over eta\_isen (request E2 of the design asks for the row).}
+\tutreadme{Air (100 kg/s of air, ideal-gas vapour; 3.466 kmol/s, declared as component mass flows of N2 and O2 in the 0.79 / 0.21 mole ratio) from 1200 K and 16 bar to 1 bar through four turbine units of equal expansion ratio 2 and isentropic efficiency 0.85 each. Each stage is fixed by its outlet pressure; work and outlet temperature are results. whole is the reference machine: one turbine over the same 16 to 1 bar at eta 1, on the twin stream feedTwin. Every figure is a row of expected.}
+\tutreadme{$\ast$ Total work of the four stages: 60.85 MW. $\ast$ Every later stage generates less work for the same expansion ratio: it expands a colder gas. $\ast$ Overall isentropic efficiency (hand check, quotient of two rows): 60.85 / 68.91 = 0.8830, ABOVE the stage's 0.85: the heat each stage loses to friction is partly recovered by the next, which expands a hotter gas than the isentropic path would give. $\ast$ Sum of the stage isentropic works (each stage's work over 0.85, hand check) 71.58 MW over the whole machine's 68.91 MW = 1.0388 (the reheat factor). $\ast$ The turbine publishes no isentropic-work row; the stage's isentropic work is its work over eta\_isen (request E2 of the design asks for the row).}
 \tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy boundary residual 0.0000 kW.}
 \tutreadme{Change eta of one stage; lower the inlet temperature; compare with turbine01\_air.}
 \begin{tutgolden}
-\goldrow{stream}{feed}{F}{0.001}
+\goldrow{stream}{feed}{F}{3.46619732769}
 \goldrow{stream}{feed}{T}{1200}
-\goldrow{stream}{feedTwin}{F}{0.001}
+\goldrow{stream}{feedTwin}{F}{3.46619732769}
 \goldrow{stream}{feedTwin}{T}{1200}
-\goldrow{stream}{s1}{F}{0.001}
-\goldrow{stream}{s1}{T}{1038.89070853}
-\goldrow{stream}{s2}{F}{0.001}
-\goldrow{stream}{s2}{T}{897.349395385}
-\goldrow{stream}{s3}{F}{0.001}
-\goldrow{stream}{s3}{T}{772.31630477}
-\goldrow{stream}{s4}{F}{0.001}
-\goldrow{stream}{s4}{T}{662.119343904}
-\goldrow{stream}{wholeOut}{F}{0.001}
-\goldrow{stream}{wholeOut}{T}{586.365538535}
+\goldrow{stream}{s1}{F}{3.46619732769}
+\goldrow{stream}{s1}{T}{1038.890708}
+\goldrow{stream}{s2}{F}{3.46619732769}
+\goldrow{stream}{s2}{T}{897.349394349}
+\goldrow{stream}{s3}{F}{3.46619732769}
+\goldrow{stream}{s3}{T}{772.316303316}
+\goldrow{stream}{s4}{F}{3.46619732769}
+\goldrow{stream}{s4}{T}{662.119342163}
+\goldrow{stream}{wholeOut}{F}{3.46619732769}
+\goldrow{stream}{wholeOut}{T}{586.36553664}
 \goldmore{81}
 \end{tutgolden}
 

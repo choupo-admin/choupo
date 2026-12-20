@@ -50,6 +50,8 @@ import type { RunRow } from "./machineStagesFacts.js";
 const sig = (n: number) => (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
 const g3 = sig(3), g4 = sig(4);
+/** page: the ONE power formatter of the chapter -- the engine rows are in kW, the 100 kg/s machine is read in MW (kW / 1000). */
+const mw = (kW: number | null | undefined): string => (typeof kW === "number" ? g4(kW / 1000) : "—");
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 const INK = "currentColor";
@@ -276,14 +278,14 @@ function ChainTable({ run, id, title }: { run: RunRow; id: string; title: string
       <Text size="sm" fw={600}>{title}</Text>
       <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
         <Table.Thead><Table.Tr>
-          <Table.Th>stage</Table.Th><Table.Th>ratio (engine)</Table.Th><Table.Th>shaft work, kW (engine)</Table.Th><Table.Th>share of the chain (page)</Table.Th>
+          <Table.Th>stage</Table.Th><Table.Th>ratio (engine)</Table.Th><Table.Th>shaft work, MW (engine, kW / 1000)</Table.Th><Table.Th>share of the chain (page)</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>
           {run.stages.map((s, i) => (
-            <Table.Tr key={s.stage}><Table.Td>{s.stage}</Table.Td><Table.Td>{g4(s.ratio)}</Table.Td><Table.Td>{g4(s.W_shaft_kW)}</Table.Td><Table.Td>{g3(shares[i])}</Table.Td></Table.Tr>
+            <Table.Tr key={s.stage}><Table.Td>{s.stage}</Table.Td><Table.Td>{g4(s.ratio)}</Table.Td><Table.Td>{mw(s.W_shaft_kW)}</Table.Td><Table.Td>{g3(shares[i])}</Table.Td></Table.Tr>
           ))}
-          <Table.Tr data-row="total"><Table.Td>chain total (page: sum of the rows)</Table.Td><Table.Td /><Table.Td>{g4(chainWorkKW(run.stages))}</Table.Td><Table.Td /></Table.Tr>
-          <Table.Tr><Table.Td>cooler duty, kW (engine)</Table.Td><Table.Td /><Table.Td>{g4(run.chain.cooler_Q_kW)}</Table.Td><Table.Td /></Table.Tr>
+          <Table.Tr data-row="total"><Table.Td>chain total (page: sum of the rows)</Table.Td><Table.Td /><Table.Td>{mw(chainWorkKW(run.stages))}</Table.Td><Table.Td /></Table.Tr>
+          <Table.Tr><Table.Td>cooler duty, MW (engine, kW / 1000)</Table.Td><Table.Td /><Table.Td>{mw(run.chain.cooler_Q_kW)}</Table.Td><Table.Td /></Table.Tr>
           <Table.Tr><Table.Td>the engine's energy residual of the case, kW (engine)</Table.Td><Table.Td /><Table.Td>{g3(run.chain.engine_energy_residual_kW)}</Table.Td><Table.Td /></Table.Tr>
         </Table.Tbody>
       </Table>
@@ -321,13 +323,13 @@ function OptimumCard(): JSX.Element {
         <Table withTableBorder withColumnBorders fz="xs" data-table="sweep">
           <Table.Thead><Table.Tr>
             <Table.Th>interstage pressure, bar</Table.Th><Table.Th>ratio of stage 1 (engine)</Table.Th><Table.Th>ratio of stage 2 (engine)</Table.Th>
-            <Table.Th>chain work, kW (page: sum of the two rows)</Table.Th><Table.Th>cooler duty, kW (engine)</Table.Th>
+            <Table.Th>chain work, MW (page: sum of the two rows)</Table.Th><Table.Th>cooler duty, MW (engine, kW / 1000)</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {rows.map((r) => (
               <Table.Tr key={r.interstage_bar} data-row={r.interstage_bar}>
                 <Table.Td>{r.interstage_bar}</Table.Td><Table.Td>{g4(r.ratios[0])}</Table.Td><Table.Td>{g4(r.ratios[1])}</Table.Td>
-                <Table.Td>{g4(r.W_shaft_kW)}</Table.Td><Table.Td>{g4(r.cooler_Q_kW)}</Table.Td>
+                <Table.Td>{mw(r.W_shaft_kW)}</Table.Td><Table.Td>{mw(r.cooler_Q_kW)}</Table.Td>
               </Table.Tr>
             ))}
           </Table.Tbody>
