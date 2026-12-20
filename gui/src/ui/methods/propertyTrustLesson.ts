@@ -168,7 +168,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
   },
   {
     n: 5,
-    title: "Gibbs-Duhem equation",
+    title: "Gibbs-Duhem constraint on measured activity coefficients",
     body: "The activity coefficients of the two components of a liquid are {@partial-molar-property|partial molar quantities} of one "
       + "function, \\(g^E\\), and cannot vary independently.  The relation between their changes is the "
       + "{@gibbs-duhem|Gibbs-Duhem} equation; at constant temperature and pressure it reduces to a single constraint on the "

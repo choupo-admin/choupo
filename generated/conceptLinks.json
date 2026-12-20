@@ -9026,15 +9026,15 @@
         },
         {
           "concept": "partial-molar-property",
-          "in": "Gibbs-Duhem equation"
+          "in": "Gibbs-Duhem constraint on measured activity coefficients"
         },
         {
           "concept": "gibbs-duhem",
-          "in": "Gibbs-Duhem equation"
+          "in": "Gibbs-Duhem constraint on measured activity coefficients"
         },
         {
           "concept": "gibbs-energy",
-          "in": "Gibbs-Duhem equation"
+          "in": "Gibbs-Duhem constraint on measured activity coefficients"
         },
         {
           "concept": "antoine-equation",
