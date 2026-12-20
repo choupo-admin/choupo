@@ -167,6 +167,13 @@ ENTRIES = [
             "cases' own candidate lists, the count of ordinary columns of optim14 by the engine's admissibility "
             "rule, and two recorded native runs of scratch copies (a stage count of 12.5; the head of optim14); "
             "needs the built engine (CHOUPO_SOLVE in a worktree)"),
+    _e("optimizersKktTable", ["gui/src/ui/methods/optimizersKktTable.json"],
+       [PY, "bin/curate/c1012_kkt_runs.py"],
+       [PY, "bin/curate/c1012_kkt_runs.py", "--check"], "build",
+       note="C1012: the KKT group of the optimizers chapter: native SQP runs of scratch copies of optim04 with the "
+            "calcite limit moved (multipliers, the five certificate numbers, the status, the response of the "
+            "constraint) and plain runs at fixed module counts around a whole element; needs the built engine "
+            "(CHOUPO_BIN or CHOUPO_SOLVE in a worktree)"),
     _e("uf-synthetic-bench-datasets", ["tutorials/steady/membranes/membrane30_uf_bench_fit/constant/experimental/synthetic_*.dat"],
        [PY, "bin/curate/c1009_synthetic_bench.py"],
        [PY, "bin/curate/c1009_synthetic_bench.py", "--check"], "build",

@@ -100,8 +100,8 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "and \\(\\ln N\\), never the amounts: the water-gas shift reactor of the figure carries four species over "
       + "three elements (C, H, O) and has four unknowns, \\(\\pi_C\\), \\(\\pi_H\\), \\(\\pi_O\\) and \\(\\ln N\\); the steam "
       + "reformer of Example 1 carries six species and still has four.  The number of unknowns is set by the "
-      + "elements, never by the species list.  The closed form is built into the {@residual|residual}, so the stationarity "
-      + "condition of every species holds at every iterate, whatever the Newton is doing; what the Newton "
+      + "elements, never by the species list.  The closed form is built into the {@residual|residual}, so the {@stationarity-condition|stationarity "
+      + "condition} of every species holds at every iterate, whatever the Newton is doing; what the Newton "
       + "has still to achieve is that the atoms balance and that \\(N\\) is the true total.",
     derivation: [
       { step: "The function made stationary is the Gibbs energy of the gas minus a multiple of each atom "
@@ -219,7 +219,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "convergence the identity also holds, with \\(y_i = n_i/N\\), but \\(N\\) is then not the sum of the "
       + "amounts, so that \\(y\\) is the composition of no real mixture.",
     derivation: [
-      { step: "Each stationarity condition of species i is multiplied by the {@stoichiometric-coefficient|stoichiometric coefficient} of the species "
+      { step: "Each {@stationarity-condition|stationarity condition} of species i is multiplied by the {@stoichiometric-coefficient|stoichiometric coefficient} of the species "
           + "in a reaction and the products are added.",
         eq: String.raw`\sum_i \nu_i \frac{\mu_i}{RT} = \sum_k \pi_k \sum_i \nu_i A_{ki}` },
       { step: "A reaction conserves every element, so the inner sum is zero for every k and the left side is the "

@@ -1,0 +1,487 @@
+{
+ "_comment": "Written by bin/curate/c1012_kkt_runs.py (C1012 S1): recorded SQP runs of scratch copies of optim04_membrane_recovery_scaling with the calcite limit moved, parsed from what the engine prints; plain runs at fixed module counts; two sentences read from the source; --check does it again.",
+ "case": "optim04_membrane_recovery_scaling",
+ "constraint": "vessel.maxSI_calcite_wall",
+ "otherConstraint": "vessel.maxSI_gypsum_wall",
+ "plain": [
+  {
+   "elements": 6,
+   "exitCode": 0,
+   "maxSI_calcite_wall": -0.00572938418733,
+   "nMods": 5.9,
+   "water_recovery": 0.38691934208
+  },
+  {
+   "elements": 6,
+   "exitCode": 0,
+   "maxSI_calcite_wall": -0.0019386019354,
+   "nMods": 5.99,
+   "water_recovery": 0.391429872333
+  },
+  {
+   "elements": 6,
+   "exitCode": 0,
+   "maxSI_calcite_wall": -0.00155978582957,
+   "nMods": 5.999,
+   "water_recovery": 0.391878987055
+  },
+  {
+   "elements": 6,
+   "exitCode": 0,
+   "maxSI_calcite_wall": -0.00151769817108,
+   "nMods": 6.0,
+   "water_recovery": 0.391928866927
+  },
+  {
+   "elements": 7,
+   "exitCode": 0,
+   "maxSI_calcite_wall": -0.00151769817108,
+   "nMods": 6.04,
+   "water_recovery": 0.393877644021
+  },
+  {
+   "elements": 7,
+   "exitCode": 0,
+   "maxSI_calcite_wall": -0.00151769817108,
+   "nMods": 6.07,
+   "water_recovery": 0.395334695554
+  },
+  {
+   "elements": 7,
+   "exitCode": 0,
+   "maxSI_calcite_wall": -0.00138092069462,
+   "nMods": 6.08,
+   "water_recovery": 0.395819516022
+  },
+  {
+   "elements": 7,
+   "exitCode": 0,
+   "maxSI_calcite_wall": -0.000562190946116,
+   "nMods": 6.1,
+   "water_recovery": 0.396787861586
+  },
+  {
+   "elements": 7,
+   "exitCode": 0,
+   "maxSI_calcite_wall": 0.0354994524653,
+   "nMods": 6.99,
+   "water_recovery": 0.438124796223
+  },
+  {
+   "elements": 7,
+   "exitCode": 0,
+   "maxSI_calcite_wall": 0.0358997992746,
+   "nMods": 7.0,
+   "water_recovery": 0.438569699453
+  },
+  {
+   "elements": 8,
+   "exitCode": 0,
+   "maxSI_calcite_wall": 0.0358997992746,
+   "nMods": 7.04,
+   "water_recovery": 0.440302317234
+  },
+  {
+   "elements": 8,
+   "exitCode": 0,
+   "maxSI_calcite_wall": 0.0358997992746,
+   "nMods": 7.07,
+   "water_recovery": 0.441597250308
+  },
+  {
+   "elements": 8,
+   "exitCode": 0,
+   "maxSI_calcite_wall": 0.0358997992746,
+   "nMods": 7.08,
+   "water_recovery": 0.44202803162
+  },
+  {
+   "elements": 8,
+   "exitCode": 0,
+   "maxSI_calcite_wall": 0.0366621523431,
+   "nMods": 7.1,
+   "water_recovery": 0.442888299523
+  }
+ ],
+ "plainFeedPressure_Pa": 1000000.0,
+ "runs": [
+  {
+   "certificate": {
+    "complementarity": 5.567e-07,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 0.0,
+    "stationarity": 1.039e-06,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "constraintValues": {
+    "vessel.maxSI_calcite_wall": -4.71511e-07,
+    "vessel.maxSI_gypsum_wall": -0.962634
+   },
+   "exitCode": 0,
+   "historyRows": 3,
+   "id": "shipped",
+   "iterations": 2,
+   "limit": 0.0,
+   "maxSI_calcite_wall": -4.71510823052e-07,
+   "maxSI_gypsum_wall": -0.962634497532,
+   "multipliers": [
+    {
+     "active": false,
+     "g": -0.962634,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "vessel.maxSI_gypsum_wall"
+    },
+    {
+     "active": true,
+     "g": -4.71511e-07,
+     "kind": "inequality",
+     "lambda": 1.1808,
+     "path": "vessel.maxSI_calcite_wall"
+    }
+   ],
+   "nMods": 6.113726,
+   "objective": 0.3974514,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 25,
+   "status": "CONVERGED",
+   "variables": {
+    "streams.feed.P": 1000000.0,
+    "variables.nMods": 6.113726
+   },
+   "water_recovery_replay": 0.397451442556
+  },
+  {
+   "certificate": {
+    "complementarity": 5.321e-12,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 0.0,
+    "stationarity": 9.239e-12,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "constraintValues": {
+    "vessel.maxSI_calcite_wall": -0.01,
+    "vessel.maxSI_gypsum_wall": -0.970636
+   },
+   "exitCode": 0,
+   "historyRows": 4,
+   "id": "minus001",
+   "iterations": 3,
+   "limit": -0.01,
+   "maxSI_calcite_wall": -0.0100000000044,
+   "maxSI_gypsum_wall": -0.970636254831,
+   "multipliers": [
+    {
+     "active": false,
+     "g": -0.970636,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "vessel.maxSI_gypsum_wall"
+    },
+    {
+     "active": true,
+     "g": -0.01,
+     "kind": "inequality",
+     "lambda": 1.2027,
+     "path": "vessel.maxSI_calcite_wall"
+    }
+   ],
+   "nMods": 5.798736,
+   "objective": 0.3818022,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 34,
+   "status": "CONVERGED",
+   "variables": {
+    "streams.feed.P": 1000000.0,
+    "variables.nMods": 5.798736
+   },
+   "water_recovery_replay": 0.381802201629
+  },
+  {
+   "certificate": {
+    "complementarity": 6.947e-09,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 0.0,
+    "stationarity": 1.355e-08,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "constraintValues": {
+    "vessel.maxSI_calcite_wall": 0.00999999,
+    "vessel.maxSI_gypsum_wall": -0.954647
+   },
+   "exitCode": 0,
+   "historyRows": 4,
+   "id": "plus001",
+   "iterations": 3,
+   "limit": 0.01,
+   "maxSI_calcite_wall": 0.00999999401452,
+   "maxSI_gypsum_wall": -0.954646526609,
+   "multipliers": [
+    {
+     "active": false,
+     "g": -0.954647,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "vessel.maxSI_gypsum_wall"
+    },
+    {
+     "active": true,
+     "g": 0.00999999,
+     "kind": "inequality",
+     "lambda": 1.1607,
+     "path": "vessel.maxSI_calcite_wall"
+    }
+   ],
+   "nMods": 6.35873,
+   "objective": 0.409159,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 34,
+   "status": "CONVERGED",
+   "variables": {
+    "streams.feed.P": 1000000.0,
+    "variables.nMods": 6.35873
+   },
+   "water_recovery_replay": 0.409158995519
+  },
+  {
+   "certificate": {
+    "complementarity": 2.855e-07,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 0.0,
+    "stationarity": 5.776e-07,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "constraintValues": {
+    "vessel.maxSI_calcite_wall": 0.0199997,
+    "vessel.maxSI_gypsum_wall": -0.946665
+   },
+   "exitCode": 0,
+   "historyRows": 4,
+   "id": "plus002",
+   "iterations": 3,
+   "limit": 0.02,
+   "maxSI_calcite_wall": 0.0199997497967,
+   "maxSI_gypsum_wall": -0.94666460001,
+   "multipliers": [
+    {
+     "active": false,
+     "g": -0.946665,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "vessel.maxSI_gypsum_wall"
+    },
+    {
+     "active": true,
+     "g": 0.0199997,
+     "kind": "inequality",
+     "lambda": 1.1411,
+     "path": "vessel.maxSI_calcite_wall"
+    }
+   ],
+   "nMods": 6.605053,
+   "objective": 0.4206675,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 34,
+   "status": "CONVERGED",
+   "variables": {
+    "streams.feed.P": 1000000.0,
+    "variables.nMods": 6.605053
+   },
+   "water_recovery_replay": 0.420667474776
+  },
+  {
+   "certificate": {
+    "complementarity": 5.641e-11,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 0.0,
+    "stationarity": 1.35e-10,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "constraintValues": {
+    "vessel.maxSI_calcite_wall": 0.05,
+    "vessel.maxSI_gypsum_wall": -0.922737
+   },
+   "exitCode": 0,
+   "historyRows": 6,
+   "id": "plus005",
+   "iterations": 5,
+   "limit": 0.05,
+   "maxSI_calcite_wall": 0.049999999948,
+   "maxSI_gypsum_wall": -0.922737142062,
+   "multipliers": [
+    {
+     "active": false,
+     "g": -0.922737,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "vessel.maxSI_gypsum_wall"
+    },
+    {
+     "active": true,
+     "g": 0.05,
+     "kind": "inequality",
+     "lambda": 1.0855,
+     "path": "vessel.maxSI_calcite_wall"
+    }
+   ],
+   "nMods": 7.446682,
+   "objective": 0.4575258,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 52,
+   "status": "CONVERGED",
+   "variables": {
+    "streams.feed.P": 1000000.0,
+    "variables.nMods": 7.446682
+   },
+   "water_recovery_replay": 0.457525763911
+  },
+  {
+   "certificate": {
+    "complementarity": 7.582e-13,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 0.0,
+    "stationarity": 1.351e-12,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "constraintValues": {
+    "vessel.maxSI_calcite_wall": -0.004,
+    "vessel.maxSI_gypsum_wall": -0.96584
+   },
+   "exitCode": 0,
+   "historyRows": 7,
+   "id": "minus004",
+   "iterations": 6,
+   "limit": -0.004,
+   "maxSI_calcite_wall": -0.00400000000064,
+   "maxSI_gypsum_wall": -0.965840259175,
+   "multipliers": [
+    {
+     "active": false,
+     "g": -0.96584,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "vessel.maxSI_gypsum_wall"
+    },
+    {
+     "active": true,
+     "g": -0.004,
+     "kind": "inequality",
+     "lambda": 1.1902,
+     "path": "vessel.maxSI_calcite_wall"
+    }
+   ],
+   "nMods": 5.941045,
+   "objective": 0.3889808,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 61,
+   "status": "CONVERGED",
+   "variables": {
+    "streams.feed.P": 1000000.0,
+    "variables.nMods": 5.941045
+   },
+   "water_recovery_replay": 0.388980758326
+  },
+  {
+   "certificate": {
+    "complementarity": 1.591e-13,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 0.0,
+    "stationarity": 2.811e-13,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "constraintValues": {
+    "vessel.maxSI_calcite_wall": -0.006,
+    "vessel.maxSI_gypsum_wall": -0.967439
+   },
+   "exitCode": 0,
+   "historyRows": 6,
+   "id": "minus006",
+   "iterations": 5,
+   "limit": -0.006,
+   "maxSI_calcite_wall": -0.00600000000013,
+   "maxSI_gypsum_wall": -0.967438697783,
+   "multipliers": [
+    {
+     "active": false,
+     "g": -0.967439,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "vessel.maxSI_gypsum_wall"
+    },
+    {
+     "active": true,
+     "g": -0.006,
+     "kind": "inequality",
+     "lambda": 1.1943,
+     "path": "vessel.maxSI_calcite_wall"
+    }
+   ],
+   "nMods": 5.893579,
+   "objective": 0.3865962,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 52,
+   "status": "CONVERGED",
+   "variables": {
+    "streams.feed.P": 1000000.0,
+    "variables.nMods": 5.893579
+   },
+   "water_recovery_replay": 0.386596209558
+  },
+  {
+   "certified": false,
+   "exitCode": 1,
+   "historyRows": 3,
+   "id": "minus002",
+   "iterations": 3,
+   "limit": -0.002,
+   "noCertificateLine": true,
+   "reason": "line search failed -- no merit decrease above alphaMin (FD-gradient noise or a too-flat merit)",
+   "returnedPoint": "INFEASIBLE",
+   "simulatorRuns": 63,
+   "status": "STOPPED"
+  }
+ ],
+ "sentences": {
+  "multipliers": {
+   "file": "src/outerDriver/OptimizationDriver.cpp",
+   "line": 1849,
+   "text": "Lagrange multipliers (shadow prices):"
+  },
+  "noCertificate": {
+   "file": "src/outerDriver/OptimizationDriver.cpp",
+   "line": 1911,
+   "text": "*** This point is NOT a certified optimum. ***"
+  }
+ },
+ "variableBounds": {
+  "streams.feed.P": {
+   "max": 3000000.0,
+   "min": 1000000.0
+  },
+  "variables.nMods": {
+   "max": 9.0,
+   "min": 3.0
+  }
+ }
+}

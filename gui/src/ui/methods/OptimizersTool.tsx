@@ -48,6 +48,8 @@ import {
 import {
   CertifiesCard, HalfTrayCard, IntegerFamiliesCard, MinlpCasesCard, MinlpProblemsCard, MinlpRecallCard, Mt1StripCard, RelaxationStartCard,
 } from "./OptimizersMinlpCards.js";
+import { KktCertificateCard, KktComplementarityCard, KktLocalCard, KktPriceCard, KktProblemCard, KktStationarityCard } from "./OptimizersKktCards.js";
+import { KKT_GROUP_TITLE } from "./optimizersKktLesson.js";
 import {
   OPT_LIMITS_ALL, OPT_QUIZ_ALL, OPT_STEPS_ALL,
 } from "./bayesOpt/optimizersWithBayes.js";
@@ -776,6 +778,15 @@ export function OptimizersTool(): JSX.Element {
     section("minlp-certifies", 25, bench(<CertifiesCard />),
       { kind: "check", ids: ["q-minlp-product", "q-minlp-edge", "q-minlp-bound", "q-minlp-split", "q-minlp-share", "q-minlp-whole-box"] }),
     section("minlp-recall", 26, bench(<MinlpRecallCard />), bench(<MinlpProblemsCard />)),
+    //  C1012 S1: the group on the optimality conditions, after the group on integer decisions.
+    { id: "kkt-conditions", title: titleOf(27),
+      pieces: [{ kind: "heading", title: KKT_GROUP_TITLE }, { kind: "step", n: 27 }, bench(<KktCertificateCard />)] },
+    section("kkt-complementarity", 28, bench(<KktComplementarityCard />)),
+    section("kkt-stationarity", 29, bench(<KktStationarityCard />)),
+    section("kkt-price", 30, bench(<KktPriceCard />)),
+    section("kkt-local", 31, bench(<KktLocalCard />)),
+    section("kkt-certifies", 32, bench(<KktProblemCard />),
+      { kind: "check", ids: ["q-kkt-slack", "q-kkt-predict", "q-kkt-backward", "q-kkt-bound", "q-kkt-certifies"] }),
     section("selection", 7,
       bench(<Example n={7} title="Selection by the shape of the problem"><SelectionExample /></Example>),
       bench(<RelatedChapters />)),
