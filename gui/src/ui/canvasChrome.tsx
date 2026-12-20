@@ -56,6 +56,7 @@ import { IconChevronLeft, IconChevronRight, IconX } from "@tabler/icons-react";
 import { MIN_TEXT_PX } from "../case/legibility.js";
 import { useStore } from "../state/store.js";
 import { ErrorBoundary } from "./ErrorBoundary.js";
+import { useCoarsePointer } from "./methods/methodsChrome.js";
 import { cardFoldOffset, CARD_BODY_W, CARD_HANDLE_W, CARD_MARGIN } from "./panelFold.js";
 
 /** The canvas surface: `gray-1` on the light scheme (C168 slice 2: it was a
@@ -82,8 +83,13 @@ export function arrowMarker(color: string) {
 }
 
 /** The keys of the canvas, bottom-right, and -- when the fit hides labels
- *  below the minimum size -- the sentence that says so. */
-export function CanvasKeyHint({ legibility, keys }: { legibility: "full" | "overview"; keys: string }) {
+ *  below the minimum size -- the sentence that says so.  On a touch screen
+ *  there is no wheel and no key: it names the gestures instead.  Its width
+ *  stops short of the zoom buttons, bottom-left. */
+export function CanvasKeyHint({ legibility, keys, touchKeys }: {
+  legibility: "full" | "overview"; keys: string; touchKeys: string;
+}) {
+  const touch = useCoarsePointer();
   return (
     <Box
       style={{
@@ -91,6 +97,7 @@ export function CanvasKeyHint({ legibility, keys }: { legibility: "full" | "over
         right: 12,
         bottom: 12,
         zIndex: 5,
+        maxWidth: "calc(100% - 68px)",
         padding: "4px 8px",
         borderRadius: 4,
         background: "light-dark(rgba(255,255,255,0.9), rgba(0,0,0,0.45))",
@@ -99,10 +106,11 @@ export function CanvasKeyHint({ legibility, keys }: { legibility: "full" | "over
     >
       {legibility === "overview" && (
         <Text size="11px" ff="monospace" fw={600} data-legibility-hint="">
-          Overview: labels under {MIN_TEXT_PX} px are hidden -- zoom in (+, wheel) to read them
+          {touch ? "Overview: zoom in to read the small labels"
+            : `Overview: labels under ${MIN_TEXT_PX} px are hidden -- zoom in (+, wheel) to read them`}
         </Text>
       )}
-      <Text size="11px" c="dimmed" ff="monospace" data-canvas-keys="">{keys}</Text>
+      <Text size="11px" c="dimmed" ff="monospace" data-canvas-keys="">{touch ? touchKeys : keys}</Text>
     </Box>
   );
 }

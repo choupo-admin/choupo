@@ -44,6 +44,7 @@
 
 import type { RunResult, StreamResult } from "../adapters/SolverAdapter.js";
 import { massBalance } from "./balances.js";
+import { violatedLaws } from "./secondLawSurface.js";
 
 export interface RunSummary {
   /** The engine's `converged`; null when the result carries none. */
@@ -55,6 +56,8 @@ export interface RunSummary {
   /** The plant-boundary first law the engine published, or null. */
   energy: { residualKW: number; pct: number | null } | null;
   advisories: number;
+  /** The laws the engine's verdict table says this run violates, in words. */
+  violatedLaws: string[];
   /** The sector name when this is a drilled-in sector's INHERITED result
    *  (the numbers come from the parent run); null for a real run. */
   inheritedFrom: string | null;
@@ -104,6 +107,7 @@ export function runSummary(r: RunResult): RunSummary {
     mass,
     energy,
     advisories: r.advisories?.length ?? 0,
+    violatedLaws: violatedLaws(r.csvFiles),
     inheritedFrom: r.inheritedFrom ?? null,
     declaredViews: (r.postProcessing?.items ?? []).filter((i) => i.origin === "declared").length,
     modelBoundaries: { total: mb.length, refused: mb.filter((b) => b.refused).length },

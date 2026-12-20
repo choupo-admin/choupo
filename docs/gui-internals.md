@@ -600,3 +600,22 @@ is changes to the open case (`applyEdits`) or refused.  Only GRAMMAR is checked
 (the GUI's dict parser); the engine checks the rest at Run.  The copy half stays
 in `ui/ClipboardBridge.tsx`.  The promise the menu label keeps is
 `docs/ai/prompts.md`; `tests/openFromAnswer.test.ts` holds the two equal.
+
+## 14. Hiding the run summary and the canvas panels
+
+Two blocks fold to one line or one button: the run summary
+(`ui/RunSummaryStrip.tsx`) and the canvas panels SHOW, colour legend and WIRES
+(`ui/FlowCanvas.tsx`).  `ui/FoldButton.tsx` holds the button and `useFold`: the
+reader's stored answer (`PANELS.runSummary`, `PANELS.canvasPanels` in
+`state/prefs.ts`), else folded under `useNarrowViewport` and open above it.  The
+button keeps one place in the tree in both states, so it keeps the focus.
+Folded, the summary keeps the status sentence (red when not converged) and a red
+badge per law that `laws/summary.csv` gives as VIOLATES (`violatedLaws`,
+`case/secondLawSurface.ts`).  A failed run has no button: its reason stays.
+"Following <compound>" stays with the canvas panels folded.
+
+On a phone: `widthBeside` (`methodsChrome.tsx`) never answers 0 for a measured
+header, because `fitsRow` reads 0 as "not measured" and kept nine tabs squeezed
+into 390 px; the open SHOW bar starts under the run badge; `CanvasKeyHint` stops
+short of the zoom buttons and names gestures under a coarse pointer.
+Tests: `tests/canvasFold.test.ts`.

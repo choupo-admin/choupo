@@ -76,7 +76,7 @@ import { ExpiredTabPanel, AmbiguousCasePanel } from "./ExpiredTabPanel.js";
 import { LogWorkspace } from "./LogWorkspace.js";
 import { LiteratureWorkspace } from "./LiteratureWorkspace.js";
 import { MenuBar } from "./MenuBar.js";
-import { fitsRow, useMeasuredBoxWidth } from "./methods/methodsChrome.js";
+import { fitsRow, useMeasuredBoxWidth, widthBeside } from "./methods/methodsChrome.js";
 import { ReportsWorkspace } from "./ReportsWorkspace.js";
 import { StreamsWorkspace } from "./StreamsWorkspace.js";
 import { VariablesWorkspace } from "./VariablesWorkspace.js";
@@ -238,7 +238,11 @@ export function AppShell() {
   const [topBarMinPx, setTopBarMinPx] = useState(0);
   const [menuRowPx, setMenuRowPx] = useState(0);
   const headerWidth = header.width;
-  const menuAvailablePx = Math.max(0, headerWidth - topBarMinPx);
+  //  NEVER 0 ONCE MEASURED: `fitsRow` reads 0 as "not measured yet" and keeps
+  //  the expanded row.  On a 390 px phone the top bar alone needs more than
+  //  the screen, the difference clamped to 0, and all nine tabs were squeezed
+  //  to one or two letters each (2026-12-20).
+  const menuAvailablePx = widthBeside(headerWidth, topBarMinPx);
   const narrowHeader = !fitsRow(menuRowPx + topBarMinPx, headerWidth);
   const headerRowPx = narrowHeader ? 64 : 32;
 
