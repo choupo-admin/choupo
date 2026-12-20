@@ -198,23 +198,28 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
         r.Tsrc = Tmax;  r.Tsink = Tmin;
 
         bool anyHeat = false;
+        int  nNamed = 0;
         auto it = ctx.result.kpis.find(u.name);
         if (it != ctx.result.kpis.end())
             for (const auto& [k, v] : it->second)
             {
-                if (!isEnergyItemKpi(k)) continue;
+                if (!isEnergyItemKpi(k, partsOf(ctx.result.columnParts, u.name))) continue;
                 if (isWorkItemKpi(k)) { r.W += v; continue; }
                 if (isInternalMediumDutyKpi(k) || u.internalExchanger) continue;
                 anyHeat = true;
                 r.Q  += v;
-                r.SQ += v > 0.0 ? v / Tmax : v / Tmin;
+                //  C1011: a duty the case named crosses at its own stage's temperature.
+                const scalar Tn = namedDutyT(k, partsOf(ctx.result.columnParts, u.name), it->second);
+                if (Tn > 0.0) { r.SQ += v / Tn;  ++nNamed; }
+                else r.SQ += v > 0.0 ? v / Tmax : v / Tmin;
             }
         const scalar dS = r.Sout - r.Sin;
         r.tol = kSecondLawRelTol * (scale + kR * Fsum);
         r.SgenNoImplied = dS - r.SQ;
         if (anyHeat)
             r.heatBasis = "declared duty at the unit's stream temperature"
-                          " (hottest for a heat received; coldest for a heat rejected)";
+                          " (hottest for a heat received; coldest for a heat rejected)"
+                        + std::string(nNamed ? "; a stage duty at its stage's temperature" : "");
         else if (u.internalExchanger)
             r.heatBasis = "none (process-to-process exchanger)";
         else if (u.type.find("olumn") != std::string::npos)

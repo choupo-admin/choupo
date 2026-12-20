@@ -523,6 +523,12 @@ Verdict diagnose(const Facts& f, const Layout& L, const ResidualFn& residual, co
         v.headline = "the specification is physically infeasible";
         v.lines = specLines;
     }
+    else if (!f.driedStage.empty())
+    {
+        v.cause = Cause::infeasibleSpecification;
+        v.headline = "a declared stage duty leaves a stage without one of its two phases";
+        v.lines = {f.driedStage};
+    }
     else if (faultHard && thermoLines.empty())
     {
         v.cause = Cause::implementationFault;
@@ -556,7 +562,7 @@ Verdict diagnose(const Facts& f, const Layout& L, const ResidualFn& residual, co
     //  (A2) is a NAMED SUSPECT, not a cause: a hard but feasible column (50 stages,
     //  R = 60, D = the benzene fed) sits in the same window, so it never changes the
     //  verdict's letter; it leads the lines, and the advisory quotes it first.
-    if (!nearLine.empty())
+    if (!nearLine.empty() && f.driedStage.empty())
         v.lines.insert(v.lines.begin(), nearLine);
     if (v.cause != Cause::infeasibleSpecification && !softLines.empty())
     {

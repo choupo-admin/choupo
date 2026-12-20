@@ -1,0 +1,48 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column45_side_reboiler_intercooler
+  ==================================
+
+  The benzene/toluene column of column06_fullMESH with heat on two of its
+  trays: a side reboiler on stage 12 (+300 kW) and an intercooler on stage 4
+  (-150 kW).  Same feed, same reflux ratio, same distillate rate.
+
+  Each duty is one more term in the energy balance of ITS stage.  The vapour
+  flow steps up above the side reboiler and down above the intercooler, and
+  the bottom reboiler makes what is left.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        column45;
+        type        distillationColumn;
+        model       fullMESH;          // the only model with a stage energy balance
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            nStages        15;
+            feedStage      8;
+            refluxRatio    2.0;
+            distillateRate 50.0 kmol/h;
+            P              1.01325 bar;
+
+            stageHeat      // positive heats the stage; stages 2 to 14 only
+            (
+                { name intercooler;  stage 4;   duty -150 kW;  utility coolingWater; }
+                { name sideReboiler; stage 12;  duty  300 kW;  utility steamLP; }
+            );
+        }
+    }
+);

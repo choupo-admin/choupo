@@ -469,6 +469,7 @@ int DistillationColumn::solveModel(const DictPtr& dict,
     const std::string method = dict->lookupWordOrDefault(
         "model", operDict->lookupWordOrDefault("method", "WangHenke"));
     refusePressureProfile(dict, method);   // C765 S1b: before any solver reads the block
+    (void)columnStageExchange::read(dict, method);   // C1011: refused by name on a model with no stage energy balance
 
     //  A BLOCK ONLY `totalReflux` READS IS REFUSED ELSEWHERE (RB-03, 2026-11-12).
     //  `efficiency { model AIChE|ChanFair|SyedaChuang; }` and `packing { ... }`
@@ -1470,6 +1471,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         lnKaAt, rateAt };
     ev.refluxShare = refluxShare;                  // C587 S-B3a1 (nullptr: stage 1)
     ev.refluxT = spec.hasRefluxT ? &spec.Treflux : nullptr;   // C603 S1 (nullptr: bubble point)
+    ev.exchange = spec.exchange.empty() ? nullptr : &spec.exchange;   // C1011 (nullptr: no stage duty)
     auto requireFractions = [&](const sVector& xj) { columnResidual::requireFractions(ev, xj); };
     auto stageKOnTrial = [&](std::size_t j, scalar Tj, const sVector& xj) -> sVector
     { return columnResidual::stageKOnTrial(ev, j, Tj, xj); };
@@ -2604,6 +2606,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  when a Newton below has returned NOT converged; it reads the residual,
     //  the best iterate and what the run raised, writes its verdict to the log
     //  and the advisory list, and moves no number (ColumnDiagnosis.H).
+    std::string driedStageNote;        // C1011: the stage a declared duty dried, from the stage-duty rung
     auto diagnoseFailure = [&](const std::function<sVector(const sVector&)>& Fn, const solver::NDResult& r,
                                bool full, bool distillateUnknown, bool seedFailed)
     {
@@ -2623,6 +2626,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         fa.trialRefusals = r.trialRefusals;  fa.boundedSteps = r.boundedSteps;
         fa.seedFailed = seedFailed;
         fa.retryTried = retryNote;
+        if (full) fa.driedStage = driedStageNote;        // C1011
         {
             std::lock_guard<std::mutex> lk(trialRefusalLock);
             fa.trialRefusal = evidenceFrozen ? firstTrialRefusal : trialRefusal;
@@ -3843,12 +3847,74 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             resF.x = w0;  resF.converged = false;  resF.iterations = 0;
             resF.residual = std::numeric_limits<scalar>::quiet_NaN();
         }
+        //  THE STAGE-DUTY RUNG (C1011 S1).  The run above carried the declared duties from its first
+        //  Newton.  Only when it did NOT converge: the same column with no stage duty, then the duties
+        //  raised from 0 to the declared value, the full step first and a failed step halved.  If the
+        //  declared value is not reached, the last fraction that solved is read for a stage that ran dry,
+        //  and the first attempt stands.
+        if (!handPadded && !resF.converged && ev.exchange)
+        {
+            const solver::NDResult first = resF;
+            const bool firstRxnOnF = rxnOnF;  const scalar firstSF = sF;
+            const scalar firstMCat = mCatScale;  const sVector firstLnOffF = lnOffF;
+            rxnOnF = false;  sF = 1.0;  mCatScale = 1.0;  cont.stageHeatScale = 0.0;
+            const solver::NDResult plain = fullPhases(w0);
+            auto percent = [](scalar s) { std::ostringstream o; o << 100.0 * s; return o.str(); };
+            scalar sDone = 0.0;
+            sVector wDone = plain.x;
+            if (plain.converged)
+                for (scalar ds = 1.0; sDone < 1.0 && ds >= 1.0 / 128.0; )
+                {
+                    cont.stageHeatScale = std::min(1.0, sDone + ds);
+                    const solver::NDResult r = newtonF(wDone);
+                    if (verbosity >= 3)
+                        std::cout << "  [solver] stage duties at " << percent(cont.stageHeatScale) << " %: "
+                                  << (r.converged ? "converged in " : "NOT converged after ") << r.iterations
+                                  << " iterations (|F| = " << r.residual << ")\n";
+                    if (r.converged)
+                    {
+                        sDone = cont.stageHeatScale;  wDone = r.x;  resF = r;
+                        ds = std::min(2.0 * ds, 1.0 - sDone);
+                    }
+                    else ds *= 0.5;
+                }
+            cont.stageHeatScale = 1.0;
+            const bool reached = sDone >= 1.0;
+            if (!reached)
+            {
+                resF = first;
+                rxnOnF = firstRxnOnF;  sF = firstSF;  mCatScale = firstMCat;  lnOffF = firstLnOffF;
+                if (plain.converged)
+                {
+                    sVector V0(N), L0(N), V1(N), L1(N), xj;
+                    scalar Tj = 0.0;
+                    for (std::size_t j = 0; j < N; ++j)
+                    {
+                        unpackF(plain.x, j, xj, Tj, V0[j], L0[j]);
+                        unpackF(wDone, j, xj, Tj, V1[j], L1[j]);
+                    }
+                    driedStageNote = columnStageExchange::driedStage(spec.exchange, sDone, V0, L0, V1, L1);
+                }
+            }
+            std::ostringstream m;
+            m << "column '" << dict->name() << "' (" << fmModel << "): the run with the declared `stageHeat`"
+                 " from the start did not converge; "
+              << (reached ? "the same column without it did, and the duties were raised from there to the"
+                            " declared value"
+                  : plain.converged ? "the same column without it did, and the duties could be raised to "
+                                      + percent(sDone) + " % of the declared value only"
+                                    : std::string("the same column without it did not converge either"))
+              << ".";
+            AdvisoryLog::instance().add("solver", reached ? "info" : "warning", "distillationColumn", m.str());
+            std::cerr << "  [solver] " << m.str() << "\n";
+        }
         //  RETRY RUNG (C184 slice 2), the full MESH: from the thermodynamic
         //  profile's T and x with the constant-molal flows the CMO already
         //  gave, only when the run from the CMO seed returned NOT converged.
         //  The same residual, the same box, the same verdict rule: the final
         //  answer is the full MESH's own, never another model's.
-        if (!handPadded && !resF.converged && retryWithThermoSeed)
+        //  (Not after a stage the declared duties dried, C1011: another start finds no other column.)
+        if (!handPadded && !resF.converged && retryWithThermoSeed && driedStageNote.empty())
         {
             announceTrialRefusals();   // the CMO-seeded run's own announcement, before the retry resets it
             const std::string kFullFirst = "the full MESH seeded from the constant-molal-overflow profile";
@@ -4313,7 +4379,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         splitIn, splitCtx, feedRecords, extentOf, rxStages, feedQualityPublished,
         decSpec, decSeed, hs, operDict,
         applyMurphree, lnKaAt, rateAt, decanterReflux,
-        res.converged, res.iterations, res.residual, murphreeJacobianRan, spec.hasPressureProfile};
+        res.converged, res.iterations, res.residual, murphreeJacobianRan, spec.hasPressureProfile, ev.exchange, refluxShare};
     const int published = publishSimultaneous(dict, thermo, verbosity, pubIn);
     //  C734 S3: the computed efficiency's profile columns and KPIs (design 2.2).  E_MV is the
     //  value the published rows were solved at; E_OG, Pe, F_active and sigma are the kernel's on
@@ -4531,6 +4597,7 @@ int DistillationColumn::solve(const DictPtr& dict,
             : ct == CondenserType::decanter ? "decanter" : "total",
             parts_.atTotalReflux);
         g.atTotalReflux = parts_.atTotalReflux;
+        for (auto& p : parts_.parts) g.parts.push_back(std::move(p));   // C1011: the stage exchangers, if any
         g.reboilerEnvelope_kW = parts_.reboilerEnvelope_kW;
         g.streams = std::move(parts_.streams);
         g.returnHeater = parts_.returnHeater;

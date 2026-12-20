@@ -4329,6 +4329,47 @@ CITED: Kiss et al., Energy 47 (2012) 531-542, Table 3 note (p. 539): boiler effi
 \end{tutgolden}
 
 \clearpage
+\tutentry{column45\_side\_reboiler\_intercooler}{tutorials/steady/distillation/column45\_side\_reboiler\_intercooler}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column45) at (0.0,-0.0) {\textbf{column45}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column45.west)+(-1.05,0.00)$) -- ($(column45.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column45.east)+(0,-0.17)$) -- ($(column45.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column45.east)+(0,0.17)$) -- ($(column45.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Heat on two stages of a full-MESH column: a side reboiler below the feed and an intercooler above it (benzene/toluene; compare column06)}
+\begin{tutnarrative}
+The benzene/toluene column of column06\_fullMESH with heat on two of its trays: a side reboiler on stage 12 (+300 kW) and an intercooler on stage 4 (-150 kW). Same feed, same reflux ratio, same distillate rate.
+
+Each duty is one more term in the energy balance of ITS stage. The vapour flow steps up above the side reboiler and down above the intercooler, and the bottom reboiler makes what is left.
+
+\end{tutnarrative}
+\tutreadme{The benzene/toluene column of column06\_fullMESH (15 stages, feed on stage 8, reflux ratio 2, distillate 50 kmol/h) with heat on two of its trays:}
+\tutreadme{Each duty is one term in the energy balance of its stage, and nowhere else:}
+\tutreadme{$\ast$ the reboiler sends up 122 kmol/h; $\ast$ the side reboiler on stage 12 boils more liquid: 153 kmol/h leave it; $\ast$ the intercooler on stage 4 condenses part of the vapour: 163 kmol/h arrive and 148 kmol/h leave.}
+\tutreadme{The top does not change much. The reflux ratio and the distillate rate fix the flows above the intercooler, so the condenser duty stays at -1320 kW.}
+\tutreadme{The reboiler gives what is left: 1338.5 - 300 + 150 = 1188.5 kW, and the rest of the difference is the small change of the products.}
+\tutreadme{$\ast$ A side reboiler does not save heat. It moves heat to a colder place: stage 12 is at 379.4 K, the reboiler at 383.0 K. That pays when a cheaper hot stream can serve 379 K and not 383 K. With one steam level, as here, it pays nothing. $\ast$ It has a price. The trays below stage 12 see less vapour and separate less. $\ast$ An intercooler under a fixed reflux ratio costs heat: every kW it removes is made again in the reboiler. In return the trays between the two see more liquid and more vapour and separate more. That is why the distillate is purer here than in column06.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{382.95273941}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{353.604279122}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{365}
+\goldrow{kpi}{column45}{B}{0.0138888888889}
+\goldrow{kpi}{column45}{D}{0.0138888888889}
+\goldrow{kpi}{column45}{Q\_condenser\_kW}{-1319.93128466}
+\goldrow{kpi}{column45}{Q\_intercooler\_kW}{-150}
+\goldrow{kpi}{column45}{Q\_reboiler\_kW}{1187.46519281}
+\goldrow{kpi}{column45}{Q\_reboiler\_ownEnvelope\_kW}{1187.46519337}
+\goldrow{kpi}{column45}{Q\_sideReboiler\_kW}{300}
+\goldrow{kpi}{column45}{R}{2}
+\goldmore{40}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

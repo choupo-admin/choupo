@@ -1146,6 +1146,8 @@ void emitResultJson(std::ostream& os, const SimulationResult& r)
                    << ", \"tag\": " << esc(p.tag)
                    << ", \"variant\": " << esc(p.variant)
                    << ", \"dutyKpi\": " << esc(p.dutyKpi);
+                if (p.stage > 0) os << ", \"stage\": " << p.stage;                  // C1011: named duties only
+                if (!p.tempKpi.empty()) os << ", \"tempKpi\": " << esc(p.tempKpi);
                 for (int io = 0; io < 2; ++io)
                 {
                     const auto& names = io == 0 ? p.in : p.out;

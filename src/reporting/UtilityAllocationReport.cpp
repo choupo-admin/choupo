@@ -191,6 +191,11 @@ allocateUtilities(const SimulationResult& result, const DictPtr& flowsheet, scal
                 if (pd && pd->found("utility"))
                     declaredUtility[uname + "/" + port] = pd->lookupWord("utility");
             }
+        //  C1011: a stage duty carries its utility INSIDE its own entry; its port is its name.
+        if (op && op->hasDictList("stageHeat"))
+            for (const auto& e : op->lookupDictList("stageHeat"))
+                if (e->found("utility"))
+                    declaredUtility[uname + "/" + e->lookupWord("name")] = e->lookupWord("utility");
     }
 
     // ---- heat-links (energy wires kind heat): BOTH ends carried -----------
@@ -296,7 +301,8 @@ allocateUtilities(const SimulationResult& result, const DictPtr& flowsheet, scal
     std::set<std::string> declaredServed;    // declarations that served a duty
     for (const auto& [unit, k] : result.kpis)
     {
-        for (const auto& dty : reporting::unitHeatDuties(k, unit))
+        for (const auto& dty : reporting::unitHeatDuties(k, unit,
+                 reporting::partsOf(result.columnParts, unit)))
         {
             dutyPorts.insert(unit + "/" + dty.port);
             const scalar Q = dty.W;                    // W, + heating / - cooling

@@ -101,6 +101,7 @@ ColumnAnalytic::ColumnAnalytic(const columnState::FullEval& fe,
            fe.sumNuAll, fe.totDrawF, fe.energyScale, stageFeedH_ }
 {
     rec_.seedPriced.store(true);
+    ev_.exchange = fe.ev.exchange;             // C1011: the declared stage duties are in the rows
     const std::size_t N = N_, n = n_, mv = mv_;
     const sVector& Pstage = fe.ev.Pstage;      // C765: a feed with no P takes its stage's
 

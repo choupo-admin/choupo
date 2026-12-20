@@ -1,0 +1,51 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column45_side_reboiler_intercooler -- the figures the case needs.
+
+  The lesson: heat on a stage changes the flows of the stages on one side of
+  it.  The first plot shows the two steps in the vapour flow; the second shows
+  which stages took heat, read back from the solved profile.
+
+  This declares how the run is DRAWN, over what the run already publishes; it
+  computes nothing and changes no number.
+\*---------------------------------------------------------------------------*/
+
+views
+(
+    {
+        name    flows_by_stage;
+        type    profile;
+        title   "Heat on a stage: the internal flows";
+        xAxis   { label "stage (1 = top)"; unit "-"; scale linear; }
+        yAxis   { label "molar flow leaving the stage"; unit "kmol/h"; scale linear; }
+        note    "Stage 1 is the top; the last stage is the reboiler. Read it from the bottom up: the reboiler sends vapour up, the side reboiler (stage 12) adds more, and the intercooler (stage 4) condenses part of it. Above stage 4 the flows are those the reflux ratio and the distillate rate fix.";
+        series
+        (
+            { name V; label "vapour"; unitOp column45; table profile; x stage; y V_kmol_h; style linesMarkers; }
+            { name L; label "liquid"; unitOp column45; table profile; x stage; y L_kmol_h; style linesMarkers; }
+            { name V_12; label "side reboiler (stage 12)"; unitOp column45; table profile; select { stage 12; } x stage; y V_kmol_h; style markers; }
+            { name V_4; label "intercooler (stage 4)"; unitOp column45; table profile; select { stage 4; } x stage; y V_kmol_h; style markers; }
+        );
+    }
+    {
+        name    composition_by_stage;
+        type    profile;
+        title   "Heat on a stage: benzene by stage";
+        xAxis   { label "stage (1 = top)"; unit "-"; scale linear; }
+        yAxis   { label "benzene mole fraction"; unit "-"; scale linear; }
+        note    "The same staircase as column06; the marker is the feed stage (8). Below stage 12 there is less vapour than in column06, so the last trays separate less; between the two exchangers there is more.";
+        series
+        (
+            { name x_benzene; label "liquid on the stage"; unitOp column45; table profile; x stage; y x_benzene; style linesMarkers; }
+            { name y_benzene; label "vapour leaving the stage"; unitOp column45; table profile; x stage; y y_benzene; style linesMarkers; }
+            { name x_benzene_8; label "feed stage (8)"; unitOp column45; table profile; select { stage 8; } x stage; y x_benzene; style markers; }
+        );
+    }
+);

@@ -613,6 +613,8 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     s.Udraw = Udraw;  s.Wdraw = Wdraw;  s.feedComp = feedComp;
     s.feedRecords = std::move(feedRecords);
     s.Tf = Tf;  s.NF = NF;  s.z = z;  s.nDraws = nDraws;
+    s.exchange = columnStageExchange::read(dict, dict->lookupWordOrDefault(
+        "model", operDict->lookupWordOrDefault("method", "WangHenke")));   // C1011
     return s;
 }
 

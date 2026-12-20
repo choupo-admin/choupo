@@ -158,7 +158,7 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
         auto it = ctx.result.kpis.find(unit);
         if (it != ctx.result.kpis.end())
             for (const auto& [k, v] : it->second)
-                if (reporting::isEnergyItemKpi(k)
+                if (reporting::isEnergyItemKpi(k, reporting::partsOf(ctx.result.columnParts, unit))
                     && !reporting::isInternalMediumDutyKpi(k))
                 {
                     s += v; mag += std::abs(v); ++n;
@@ -964,7 +964,7 @@ void EnergyBalanceReport::run(const DictPtr& dict, const ReportContext& ctx)
         auto it = ctx.result.kpis.find(u.name);
         if (it == ctx.result.kpis.end()) continue;
         for (const auto& [k, v] : it->second)
-            if (reporting::isEnergyItemKpi(k))
+            if (reporting::isEnergyItemKpi(k, reporting::partsOf(ctx.result.columnParts, u.name)))
                 f << u.name << "," << k << "," << std::fixed
                   << std::setprecision(4) << v << "\n";
     }

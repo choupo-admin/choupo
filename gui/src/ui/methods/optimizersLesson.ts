@@ -201,7 +201,7 @@ export const CITATIONS: readonly Citation[] = [
     says: "an ordinary column of the posed problem: its reflux and each feed on a declared candidate stage" },
   { id: "relaxBounds", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1364, contains: "The relaxed value bounds nothing unless",
     says: "the run prints that the gap is no bound unless the relaxation found its global minimum" },
-  { id: "stageCountRead", file: "src/unitOperations/distillation/DistillationColumn.cpp", line: 613, contains: 'static_cast<int>(operDict->lookupScalar("nStages"))',
+  { id: "stageCountRead", file: "src/unitOperations/distillation/DistillationColumn.cpp", line: 614, contains: 'static_cast<int>(operDict->lookupScalar("nStages"))',
     says: "the stage count is read as a number and its whole part kept" },
   { id: "optim11", file: "tutorials/steady/optimisation/optim11_mads_parallel_recycle/system/outerDict", line: 109, contains: "evaluationBlock  4;",
     says: "optim11 polls its ammonia loop in blocks of four, on four processes" },

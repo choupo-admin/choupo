@@ -33,6 +33,10 @@ it is restated here, not reinvented:
     "(carried: ...)") and is never a key; it publishes ONE row,
     `<tier>.<norm(port) or "-">.<carried|unserved>`, value 1, the kind read
     off the typed `carried` field and never off the prose;
+  * a second entry of one unit on one tier and one utility (a column's
+    reboiler and side reboiler both on steamLP, C1011) names its port:
+    `<tier>.<norm(utility)>@<norm(port)>.<field>`; the first keeps the plain
+    key (`rows_of`);
   * whitespace in a name is `_` (a golden row is whitespace-delimited);
   * a lookup takes the FIRST entry of the unit that publishes the key, in the
     order the result lists them.
@@ -60,7 +64,7 @@ def _is_number(v) -> bool:
     return isinstance(v, (int, float)) and not isinstance(v, bool)
 
 
-def row_values(entry: dict) -> dict:
+def row_values(entry: dict, repeated: bool = False) -> dict:
     """{"<tier>.<name>.<field>": value} -- every `utility` row key ONE parsed
     `utilityAllocation` entry publishes, with the value a row reads back."""
     tier = entry.get("tier")
@@ -74,17 +78,30 @@ def row_values(entry: dict) -> dict:
     if name is None:
         return {}
     name = norm(name)
+    if repeated and entry.get("port"):
+        name += "@" + norm(entry["port"])
     return {"%s.%s.%s" % (tier, name, f): float(entry[f])
             for f in FIELDS if _is_number(entry.get(f))}
+
+
+def rows_of(allocations):
+    """Yield (entry, row_values) over a result's `utilityAllocation` list, a
+    repeated (unit, tier, utility) carrying its port in the key."""
+    taken = set()
+    for e in allocations or []:
+        k = (e.get("unit"), e.get("tier"), norm(e.get("utility")))
+        yield e, row_values(e, k in taken)
+        if e.get("allocated") is True:
+            taken.add(k)
 
 
 def lookup(allocations, unit: str, key: str):
     """The value a `utility <unit> <key>` row reads from a result's
     `utilityAllocation` list, or None when no entry publishes it."""
-    for e in allocations or []:
+    for e, values in rows_of(allocations):
         if e.get("unit") != unit:
             continue
-        v = row_values(e).get(key)
+        v = values.get(key)
         if v is not None:
             return v
     return None

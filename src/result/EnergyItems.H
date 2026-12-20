@@ -38,6 +38,7 @@ Description
 #pragma once
 
 #include "core/Types.H"
+#include "result/ColumnParts.H"
 
 #include <algorithm>
 #include <cmath>
@@ -97,9 +98,53 @@ inline const std::map<std::string, EnergyItemKind>& energyItemKpis()
     return items;
 }
 
-inline bool isEnergyItemKpi(const std::string& k)
+//  THE DUTIES A CASE NAMES (C1011).  `stageHeat ( { name intercooler; ... } )`
+//  publishes `Q_intercooler_kW`: no static table can hold that name, so the
+//  UNIT states it, through its parts (`ColumnPart::tempKpi` non-empty), and
+//  this is the one reader of that statement.
+//
+//  EVERY question below therefore takes the unit's parts beside the KPI name:
+//  the energy report, the second-law ledger, the heat wires, the utility
+//  allocation and the pinch pass all ask here.  There is no one-argument form
+//  on purpose: a reader that forgot the parts would count a named duty in one
+//  ledger and lose it in another, and nothing would go red.  Now it does not
+//  compile.  `nullptr` (a unit with no parts) leaves the static table alone.
+inline const ColumnParts* partsOf(const std::map<std::string, ColumnParts>& all,
+                                  const std::string& unit)
 {
-    return energyItemKpis().count(k) > 0;
+    const auto it = all.find(unit);
+    return it == all.end() ? nullptr : &it->second;
+}
+
+inline std::vector<const ColumnPart*> namedHeatDuties(const ColumnParts* parts)
+{
+    std::vector<const ColumnPart*> out;
+    if (parts)
+        for (const auto& p : parts->parts)
+            if (!p.tempKpi.empty() && !p.dutyKpi.empty()) out.push_back(&p);
+    return out;
+}
+
+//  The temperature a named duty crosses at [K], or -1 when `k` is not one (the
+//  static items keep the rule of whoever asks).
+inline scalar namedDutyT(const std::string& k, const ColumnParts* parts,
+                         const std::map<std::string, scalar>& kpis)
+{
+    for (const ColumnPart* p : namedHeatDuties(parts))
+        if (p->dutyKpi == k)
+        {
+            const auto it = kpis.find(p->tempKpi);
+            return it == kpis.end() ? -1.0 : it->second;
+        }
+    return -1.0;
+}
+
+inline bool isEnergyItemKpi(const std::string& k, const ColumnParts* parts)
+{
+    if (energyItemKpis().count(k) > 0) return true;
+    for (const ColumnPart* p : namedHeatDuties(parts))
+        if (p->dutyKpi == k) return true;
+    return false;
 }
 
 //  Is this item SHAFT WORK?  Asked by the plant-boundary accumulator so the
@@ -219,7 +264,8 @@ struct UnitHeatDuty
 };
 
 inline std::vector<UnitHeatDuty>
-unitHeatDuties(const std::map<std::string, scalar>& kpis, const std::string& unit)
+unitHeatDuties(const std::map<std::string, scalar>& kpis, const std::string& unit,
+               const ColumnParts* parts)
 {
     //  Every Heat item that crosses the boundary must have a port row.
     for (const auto& [key, kind] : energyItemKpis())
@@ -279,6 +325,13 @@ unitHeatDuties(const std::map<std::string, scalar>& kpis, const std::string& uni
         d.T = tp ? *tp : unitT();
         out.push_back(std::move(d));
     }
+    //  C1011: then the duties the case named, in the order it named them.
+    for (const ColumnPart* p : namedHeatDuties(parts))
+        if (const scalar* kW = find(p->dutyKpi))
+        {
+            const scalar* tp = find(p->tempKpi);
+            out.push_back({ p->dutyKpi, p->tag, *kW * 1000.0, tp ? *tp : unitT() });
+        }
     return out;
 }
 

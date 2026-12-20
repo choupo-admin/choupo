@@ -102,7 +102,8 @@ Side readSide(const ReportContext& ctx, const SecondLawUnit& u,
     scalar Q = 0.0;
     if (k != ctx.result.kpis.end())
         for (const auto& [name, v] : k->second)
-            if (isEnergyItemKpi(name) && !isWorkItemKpi(name)) Q += v;
+            if (isEnergyItemKpi(name, partsOf(ctx.result.columnParts, u.name))
+                && !isWorkItemKpi(name)) Q += v;
     s.sole = std::abs(Q - dutyKW) <= kSoleRel * std::abs(dutyKW);
     if (Q * dutyKW < 0.0)
     {
