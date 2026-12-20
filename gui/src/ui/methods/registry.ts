@@ -2868,6 +2868,21 @@ export { ORIGIN_KINDS, ORIGIN_MEANING } from "./originKinds.js";
 export const theoryUrl = (dest: string): string =>
   guideUrl("theoryGuide", dest);
 
+/** OLD TOOL ADDRESSES (C535).  A tool renamed by the quantity or decision it
+ *  teaches keeps its old id here, so a bookmark, a citation or a printed link
+ *  `?tool=<old id>` still opens the tool.  old id -> current id; an old id
+ *  never shadows a live one (tests/toolAliases.test.ts). */
+export const TOOL_ALIASES: Readonly<Record<string, string>> = {};
+
+/** The current id for an address's tool id (itself when it is not an alias). */
+export function resolveToolId(
+  id: string | null,
+  aliases: Readonly<Record<string, string>> = TOOL_ALIASES,
+): string | null {
+  if (id === null) return null;
+  return Object.prototype.hasOwnProperty.call(aliases, id) ? aliases[id]! : id;
+}
+
 /** Boot tool from the URL: `?workspace=methods&tool=<id>` (the contract), or
  *  the legacy Explorer deep-link `?explore=mccabe` WITHOUT a `&key=` stash
  *  (with a key it is the analyzer pop-out tab, which AppShell routes first). */
@@ -2875,7 +2890,7 @@ export function bootTool(): MethodToolId | null {
   if (typeof window !== "undefined") {
     const q = new URLSearchParams(window.location.search);
     if (q.get("explore") === "mccabe" && !q.has("key")) return "mccabe";
-    const t = q.get("tool");
+    const t = resolveToolId(q.get("tool"));
     if (METHOD_TOOLS.some((m) => m.id === t && m.status === "live"))
       return t as MethodToolId;
     // `&path=<id>` without a tool opens that sequence's first step.
@@ -2898,7 +2913,7 @@ export function bootChapter(): string | null {
   if (typeof window === "undefined") return null;
   const q = new URLSearchParams(window.location.search);
   const step = q.get("step");
-  return step && q.get("tool") === bootTool() ? step : null;
+  return step && resolveToolId(q.get("tool")) === bootTool() ? step : null;
 }
 
 // ---- The selection (one home, two readers) ---------------------------------
