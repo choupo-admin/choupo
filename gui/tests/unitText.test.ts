@@ -27,7 +27,7 @@ import { describe, expect, it } from "vitest";
 
 import { unitText } from "../src/ui/methods/lessonStep.js";
 
-const html = (u: string): string => renderToStaticMarkup(unitText(u));
+const html = (u: string): string => { const t = unitText(u); return typeof t === "string" ? t : renderToStaticMarkup(t); };
 
 describe("a glossary unit on the page", () => {
   it("raises the digit that follows a unit letter", () => {

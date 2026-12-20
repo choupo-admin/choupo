@@ -227,8 +227,8 @@ export function TexText({ text }: { text: string }): JSX.Element {
  *  check_lesson_notation), which is what a case dictionary accepts; the page
  *  typesets it: a digit that follows a unit letter is an exponent, and a bare
  *  `-` is the word.  Presentation only: no unit is converted. */
-export function unitText(unit: string): JSX.Element {
-  if (unit.trim() === "-") return <>dimensionless</>;
+export function unitText(unit: string): string | JSX.Element {
+  if (unit.trim() === "-") return "dimensionless";
   const parts: (string | JSX.Element)[] = [];
   const re = /(?<![\d.])([A-Za-z\u03a9\u00b5\u03bc])(-?\d+(?:\.\d+)?)(?![\dA-Za-z.])/g;
   let last = 0, m: RegExpExecArray | null, k = 0;
@@ -237,6 +237,7 @@ export function unitText(unit: string): JSX.Element {
     parts.push(<sup key={k++}>{m[2]!.replace("-", "\u2212")}</sup>);
     last = m.index + m[0].length;
   }
+  if (last === 0) return unit;                    // nothing to raise: the string as written
   parts.push(unit.slice(last));
   return <>{parts}</>;
 }
