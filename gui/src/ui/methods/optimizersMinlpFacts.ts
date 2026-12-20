@@ -1,0 +1,179 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+
+/*---------------------------------------------------------------------------*\
+  optimizersMinlpFacts -- what the group "Integer decisions (MINLP)" of the
+  chapter `optimizers` (BACKLOG C1001, design docs/design/c1001-minlp-section.md)
+  reads from the engine, and the arithmetic the page does on it.
+
+  ONE SOURCE.  optimizersMinlpTable.json, written by
+  bin/curate/c1001_minlp_runs.py: golden rows of optim06, optim07, optim13,
+  optim14 and optim15, what their dictionaries declare, the number of ordinary
+  columns of optim14 by the engine's admissibility rule, two recorded runs of
+  scratch copies and three sentences read from the source.  NO PHYSICS HERE:
+  every sum, ratio, product and difference below is the PAGE's arithmetic on
+  those rows (origin: page) and each lives in one function; the paper's
+  numbers are origin `reference` and are declared once, in MT1_PAPER.
+\*---------------------------------------------------------------------------*/
+
+import table from "./optimizersMinlpTable.json";
+import { neighbourCounts } from "./optimizersMath.js";
+
+export const MINLP_TABLE = table;
+export const MINLP_GENERATOR = "bin/curate/c1001_minlp_runs.py";
+export const MINLP_CASE_DIR = "tutorials/steady/optimisation/";
+
+/** Problem MT1 as its paper prints it: Viswanathan and Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949,
+ *  Tables XV and XVI (origin: reference).  The objective is the paper's form, reflux ratio plus trays. */
+export const MT1_PAPER = {
+  objective: 30.646, stages: 30, feedsFromBottom: [12, 19], reflux: 1.646, distillate_kmol_h: 34.97,
+} as const;
+
+const SECONDS_PER_HOUR = 3600;
+const sum = (xs: readonly number[]): number => xs.reduce((a, b) => a + b, 0);
+
+/** H1, H3 and the golden rows of optim14 that steps 18 and 24 both read.  `objectiveEngine` is the page's
+ *  sum of two golden rows (the engine counts the reboiler as a stage); the paper's form is one less. */
+export function mt1Facts(): {
+  nStages: number; R: number; feedStageTop: number; feedFromBottom: number;
+  objectiveEngine: number; objectivePaperForm: number; paperObjectiveEngineForm: number;
+  ratioToPaper: number; percentAbovePaper: number; stagesAbovePaper: number;
+} {
+  const g = table.golden.optim14;
+  const objectiveEngine = g.R + g.nStages;
+  const objectivePaperForm = objectiveEngine - 1;
+  const ratioToPaper = objectivePaperForm / MT1_PAPER.objective;
+  return {
+    nStages: g.nStages, R: g.R, feedStageTop: g.feedStage, feedFromBottom: g.nStages - g.feedStage + 1,
+    objectiveEngine, objectivePaperForm, paperObjectiveEngineForm: MT1_PAPER.objective + 1,
+    ratioToPaper, percentAbovePaper: 100 * (ratioToPaper - 1), stagesAbovePaper: g.nStages - MT1_PAPER.stages,
+  };
+}
+
+/** H2: the split forced by the two purities, D = F (z - x_B)/(x_D - x_B), on any feeds and limits. */
+export function splitByBalance(feeds: readonly { F: number; z: number }[], xD: number, xB: number): {
+  F: number; lightFed: number; z: number; D: number; B: number;
+} {
+  const F = sum(feeds.map((f) => f.F));
+  const lightFed = sum(feeds.map((f) => f.F * f.z));
+  const z = lightFed / F;
+  const D = F * (z - xB) / (xD - xB);
+  return { F, lightFed, z, D, B: F - D };
+}
+
+/** H2 on optim14: the case's two feeds and two purity limits against the golden D and B (kmol/h). */
+export function mt1Split(): {
+  feeds: { name: string; F: number; z: number }[]; xD: number; xB: number;
+  byBalance: ReturnType<typeof splitByBalance>; goldenD: number; goldenB: number; goldenSum: number;
+} {
+  const d = table.declared.optim14;
+  const feeds = Object.entries(d.feedFlows_kmol_h).map(([name, flows]) => {
+    const F = sum(Object.values(flows));
+    return { name, F, z: flows.benzene / F };
+  });
+  const g = table.golden.optim14;
+  const goldenD = g.D * SECONDS_PER_HOUR, goldenB = g.B * SECONDS_PER_HOUR;
+  return { feeds, xD: d.purity.distillate, xB: d.purity.bottoms,
+    byBalance: splitByBalance(feeds, d.purity.distillate, d.purity.bottoms), goldenD, goldenB, goldenSum: goldenD + goldenB };
+}
+
+/** H4: the posed integer space of optim14 and the relaxation's variable count, from the case's lists.
+ *  `columns` is the generator's enumeration by the engine's rule; `byFormula` is the closed sum of squares. */
+export function mt1Counts(): {
+  nSuperstructure: number; refluxCandidates: number; feedCandidates: number[]; declaredVariables: number;
+  relaxationVariables: number; columns: number; byFormula: number; stageCountMin: number; stageCountMax: number;
+} {
+  const d = table.declared.optim14;
+  const feedCandidates = Object.values(d.feedCandidates).map((c) => c.length);
+  const m = table.space.stageCountMax - 2;
+  return {
+    nSuperstructure: d.nSuperstructure, refluxCandidates: d.refluxCandidates.length, feedCandidates,
+    declaredVariables: d.declaredVariables.length,
+    relaxationVariables: d.declaredVariables.length + d.refluxCandidates.length + sum(feedCandidates),
+    columns: table.space.columns, byFormula: m * (m + 1) * (2 * m + 1) / 6,
+    stageCountMin: table.space.stageCountMin, stageCountMax: table.space.stageCountMax,
+  };
+}
+
+/** H5: the neighbourhood the engine builds around a relaxed count (its rule, cited as `relaxCounts` in the chapter's CITATIONS):
+ *  the stage counts, three positions for each moving feed, two starts for each tuple. */
+export function neighbourhood(nStar: number, movingFeeds: number): {
+  counts: number[]; tuples: number; optimisations: number; lowest: number; highest: number;
+} {
+  const counts = neighbourCounts(nStar);
+  const tuples = counts.length * 3 ** movingFeeds;
+  return { counts, tuples, optimisations: 2 * tuples, lowest: counts[0]!, highest: counts[counts.length - 1]! };
+}
+
+/** H5 on optim14, for a relaxed count read from the recorded log. */
+export function mt1Visited(nStar: number): ReturnType<typeof neighbourhood> & {
+  percentOfSpace: number; timesTheNeighbourhood: number; bestOnLowerEdge: boolean; countsBelowToPaper: number;
+} {
+  const nb = neighbourhood(nStar, mt1Counts().feedCandidates.length);
+  const c = mt1Counts();
+  return { ...nb, percentOfSpace: 100 * nb.tuples / c.columns, timesTheNeighbourhood: c.columns / nb.tuples,
+    bestOnLowerEdge: table.golden.optim14.nStages === nb.lowest, countsBelowToPaper: nb.lowest - MT1_PAPER.stages };
+}
+
+/** H6: the enumeration (optim06) against one MADS run (optim07) on the same one-integer problem. */
+export function enumerationAgainstMads(): { vEnumeration: number; vMads: number; ratio: number; percentAbove: number; sameStages: boolean } {
+  const a = table.golden.optim06, b = table.golden.optim07;
+  const ratio = b.V_strip / a.V_strip;
+  return { vEnumeration: a.V_strip, vMads: b.V_strip, ratio, percentAbove: 100 * (ratio - 1), sameStages: a.nStages === b.nStages };
+}
+
+/** H7: p integer variables of `values` values each: the exhaustive product and the lattice neighbours of radius 1. */
+export function integerCosts(p: number, values: number): { product: number; neighbours: number } {
+  return { product: values ** p, neighbours: 3 ** p - 1 };
+}
+/** The number of values of optim06's integer box, from its outerDict. */
+export function optim06BoxValues(): number {
+  const d = table.declared.optim06;
+  return d.nStagesMax - d.nStagesMin + 1;
+}
+
+/** H8: the relaxation's start on optim14: uniform reflux shares give the mean of N - k + 1 over the candidates;
+ *  the objective adds the reflux ratio the run lists as its start. */
+export function mt1Start(): { activeStages: number; refluxStart: number; objective: number } {
+  const d = table.declared.optim14;
+  const activeStages = sum(d.refluxCandidates.map((k) => d.nSuperstructure - k + 1)) / d.refluxCandidates.length;
+  const refluxStart = table.mt1Head.variables[0]!.start;
+  return { activeStages, refluxStart, objective: activeStages + refluxStart };
+}
+
+/** Step 21: the textbook count of one equilibrium stage (c liquid fractions, c vapour fractions, temperature and
+ *  two flows against c material balances, c equilibrium relations, two summations and one enthalpy balance),
+ *  for optim06's mixture.  Page arithmetic; the engine's own stage block is not read here. */
+export function stageBlock(nStages: number): { components: number; perStage: number; unknowns: number } {
+  const components = Object.keys(table.declared.optim06.feedFlows_kmol_h.feed).length;
+  const perStage = 2 * components + 3;
+  return { components, perStage, unknowns: perStage * nStages };
+}
+
+/** The recorded run of step 21: a stage count written with a fraction, and what the result carries. */
+export function halfTray(): { written: number; nStages: number; feedStage: number; exitCode: number; linesNamingTheCount: number; wholePart: boolean } {
+  const h = table.halfTray;
+  return { written: h.written, nStages: h.nStages, feedStage: h.feedStage, exitCode: h.exitCode,
+    linesNamingTheCount: h.linesNamingTheCount, wholePart: h.nStages === Math.trunc(h.written) };
+}
+
+/** Problem P2: a new two-feed column, the page's inputs (declared), solved by the balance of H2. */
+export const P2_INPUT = { feeds: [{ F: 60, z: 0.20 }, { F: 40, z: 0.50 }], xD: 0.995, xB: 0.005 } as const;
+export function problemSplit(): ReturnType<typeof splitByBalance> {
+  return splitByBalance(P2_INPUT.feeds, P2_INPUT.xD, P2_INPUT.xB);
+}
+
+/** Display helpers of the group: one rounding per quantity, used by prose, cards and quiz alike. */
+export const f3 = (x: number): string => x.toFixed(3);
+export const thousands = (n: number): string => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");

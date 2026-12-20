@@ -62,6 +62,7 @@ path = [
   "gui/src/ui/methods/reboilerCondenserRuns.json",
   "gui/src/ui/methods/chemicalCompetitionTable.json",
   "gui/src/ui/methods/logicAndMeasurementTable.json",
+  "gui/src/ui/methods/optimizersMinlpTable.json",
   "gui/src/case/ordersOfMagnitudeTable.json",
   "gui/src/case/ordersOfMagnitudeScans.json",
   "gui/src/case/ordersOfMagnitudeCurves.json",

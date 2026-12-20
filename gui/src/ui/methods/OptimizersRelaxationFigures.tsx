@@ -38,6 +38,7 @@ import type { EngineRun } from "./origin.js";
 import {
   CITATIONS, MT1_LOG, MT1_RECORD, PARALLEL_RECORD, SEARCH_RECORD, TRICKS, type Trick,
 } from "./optimizersLesson.js";
+import { mt1Facts } from "./optimizersMinlpFacts.js";
 import {
   SEARCH_EXAMPLE, activeStages, parseMadsSearchLog, parseRelaxationLog, pollBlockExample, quadraticThrough,
 } from "./optimizersMath.js";
@@ -420,8 +421,8 @@ export function Mt1Card(): JSX.Element {
         </Box>
         <Text size="sm">
           Read as it stands: the relaxed steps end at the iteration limit with fractional shares, the best ordinary column has 36 active stages against the paper's 30, and the paper's column lies outside the neighbourhood that the relaxation reaches.
-          The engine counts the reboiler, so its objective is the paper's plus one: 31.646 for the paper's design, 37.324 for the best column found.  The distillate rate equals the paper's, which the two purities and the feeds force.
-          The relaxed objective of 39.058 is above the best column's 37.324, so it is not a bound.  Backlog item C654 is the open fix.
+          The engine counts the reboiler, so its objective is the paper's plus one: {f(mt1Facts().paperObjectiveEngineForm)} for the paper's design, {f(mt1Facts().objectiveEngine)} for the best column found.  The distillate rate equals the paper's, which the two purities and the feeds force.
+          The relaxed objective of {MT1_LOG.relaxed.objective.toFixed(3)} is above the best column's {f(mt1Facts().objectiveEngine)}, so it is not a bound.  Backlog item C654 is the open fix.
         </Text>
         <Cites ids={["optim14", "relaxMaxIter", "ipLimit", "relaxLocal"]} />
       </Stack>

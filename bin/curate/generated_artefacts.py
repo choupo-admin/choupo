@@ -160,6 +160,13 @@ ENTRIES = [
        note="C656: the goldens of the decanter, exchanger, steam-cycle and splitter cases and native runs of "
             "copies (the turbine efficiency ladder and its refusal, four liquid models, the laws summary "
             "of each); needs the built engine (CHOUPO_SOLVE in a worktree)"),
+    _e("optimizersMinlpTable", ["gui/src/ui/methods/optimizersMinlpTable.json"],
+       [PY, "bin/curate/c1001_minlp_runs.py"],
+       [PY, "bin/curate/c1001_minlp_runs.py", "--check"], "build",
+       note="C1001: the MINLP group of the optimizers chapter: golden rows of optim06, 07, 13, 14 and 15, the "
+            "cases' own candidate lists, the count of ordinary columns of optim14 by the engine's admissibility "
+            "rule, and two recorded native runs of scratch copies (a stage count of 12.5; the head of optim14); "
+            "needs the built engine (CHOUPO_SOLVE in a worktree)"),
     _e("columnCaseStudyTable", ["gui/src/ui/methods/columnCaseStudyTable.json"],
        [PY, "bin/curate/c754_case_study_table.py"],
        [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",

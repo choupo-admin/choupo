@@ -2127,6 +2127,14 @@ references.
 The chapter closes with the engine's MADS in blocks of poll points on a pool of processes (the same history at any thread count), its
 speculative and quadratic search step, and column design by relaxation (\code{optim13}, \code{optim15}), and shows by
 \code{optim14} the case it does not reach; every device the engine adds is listed with the log line that announces it.
+A group on integer decisions (steps 20 to 26) follows: what a mixed-integer nonlinear program is, on three shipped cases split into
+their integer and continuous decisions; why a stage count is a count of equations, with the recorded run of a count written with a
+fraction; the relaxation as a larger problem whose corners are ordinary columns; five families of search over several integer
+variables with their cost and with where the engine runs each; the stage counts of \code{optim14} posed, visited and published, with
+hand checks on its golden rows; and the three statements a run can make at its end (global, local in a declared neighbourhood,
+feasible and replayed).  Six questions, four recall questions and two problems with worked solutions close the group; two boxes are
+named slots that wait for the engine's product over several integer variables and for the repaired search on \code{optim14}
+(Theory Guide, \code{sec:minlp-what-is-certified}).
 \declaredanchor{ch:sqp}
 \subsection*{Element potentials: how a Gibbs reactor solves \quad(\code{tool=element-potential})}\label{sec:edu-element-potential}
 A handbook chapter on the solution method of the Gibbs reactor: the stationarity condition derived from the Lagrangian, the change of
