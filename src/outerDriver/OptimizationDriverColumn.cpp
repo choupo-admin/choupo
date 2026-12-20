@@ -55,7 +55,8 @@ Description
     differenced (ColumnAnalytic.H).  A trial whose column does not
     converge, or whose view refuses its regime (two liquids on a stage, a
     homotopy not at its end), is a FAILED evaluation, said on its line.
-    Hessian: the damped BFGS of solver/ip/DampedBFGS.H.
+    Hessian: the damped BFGS of solver/ip/DampedBFGS.H, or with `options {
+    hessian rowSecant; }` one SR1 secant per curved function (RowSecant.H).
 
     THEN THE NEIGHBOURHOOD (C587 S-B4b, DESIGN 4.2 steps 3-6): ordinary columns
     around the relaxed answer (stage counts floor/ceil and +-1, each feed
@@ -66,6 +67,9 @@ Description
     profile's wet stages, handed in memory through InternalStateIO's seed
     override; B: the unit's own seed), the table, the best row REPLAYED with
     its winning start and its fingerprint checked equal, the signed gap.
+    The stage counts are evaluated outward from the relaxed one; once every
+    feed position of a count is infeasible the counts below it are skipped,
+    which is an assumption printed on the log (see the loop).
 
     The shares written into the case are renormalised to sum 1 (the column
     refuses a sum off by more than 1e-12, ColumnSpec.cpp:500); the objective
@@ -1050,6 +1054,7 @@ int OptimizationDriver::runColumnRelaxation()
         long N = 0;
         std::vector<long> b, s;            // per feed: bottom and top numbering
         std::string inadmissible;          // non-empty: listed, not run
+        std::string skipped;               // non-empty: listed, not run (the stage-count assumption below)
         struct Start
         {
             bool ran = false, ok = false, ipConverged = false, feasible = false;
@@ -1177,10 +1182,47 @@ int OptimizationDriver::runColumnRelaxation()
               << " wet stages, declared stageProfile, in memory) and start B (the unit's own seed);\n"
                  "  evaluated serially (one view is recorded per process; a pool is refused above)\n";
 
+    //  ORDER AND THE SKIP.  The stage counts are evaluated outward from the relaxed N* (nearest
+    //  first; the table below stays in ascending order).  When every admissible feed position
+    //  of a count N has been evaluated and none is feasible (each has at least one start whose
+    //  IP ended on a solved column that violates a constraint, and no start is feasible), the
+    //  counts below N are NOT RUN.  This is an ASSUMPTION, announced on the log, not a proof:
+    //  the feed positions are kept in bottom numbering, so a neighbour of N - 1 stages is a
+    //  neighbour of N with one stage taken off above the upper feed, and the assumption is
+    //  that taking a rectifying stage off makes no infeasible window feasible.  It holds for
+    //  the usual case (purity rows that tighten as stages are removed); it is not proved for
+    //  a multicomponent column, and the skipped feed positions are not shown infeasible.
+    std::vector<long> order = counts;
+    std::stable_sort(order.begin(), order.end(), [&](long a, long b)
+        { return std::abs(static_cast<scalar>(a) - nActStar) < std::abs(static_cast<scalar>(b) - nActStar); });
+    std::cout << "  order of evaluation (outward from the relaxed count):";
+    for (long c : order) std::cout << " " << c;
+    std::cout << "\n";
+    bool haveWall = false;
+    long wallN = 0;                        // the largest count found infeasible at every feed position
+
     const std::size_t solvesBeforeNb = static_cast<std::size_t>(ledger_.total);
-    for (auto& nb : nbs)
+    for (long Nnow : order)
     {
-        if (!nb.inadmissible.empty()) continue;
+      if (haveWall && Nnow < wallN)
+      {
+        std::size_t nSkip = 0;
+        for (auto& nb : nbs) if (nb.N == Nnow && nb.inadmissible.empty())
+        {
+            nb.skipped = "every feed position of " + std::to_string(wallN) + " stages is infeasible";
+            ++nSkip;
+        }
+        std::cout << "  " << Nnow << " stages: " << nSkip << " feed position(s) SKIPPED, not run -- every feed"
+                     " position of " << wallN << " stages is infeasible.\n"
+                     "    ASSUMPTION (not a proof): with the feeds at the same heights above the reboiler, a"
+                     " column with fewer\n    stages above them is not feasible where the taller one is not."
+                     "  The skipped positions are NOT shown infeasible.\n";
+        continue;
+      }
+      std::size_t nRan = 0, nShownInfeasible = 0;
+      for (auto& nb : nbs)
+      {
+        if (nb.N != Nnow || !nb.inadmissible.empty()) continue;
         shape = shapeFor(nb);
         for (int a = 0; a < 2; ++a)
         {
@@ -1238,6 +1280,10 @@ int OptimizationDriver::runColumnRelaxation()
         for (int a = 0; a < 2; ++a)
             if (nb.st[a].ok && nb.st[a].feasible && (w < 0 || better(nb.st[a].f, nb.st[w].f))) w = a;
         nb.won = w;
+        ++nRan;
+        if (w < 0 && (nb.st[0].ok || nb.st[1].ok)) ++nShownInfeasible;
+      }
+      if (nRan > 0 && nShownInfeasible == nRan && (!haveWall || Nnow > wallN)) { haveWall = true; wallN = Nnow; }
     }
     shape = nullptr;
     InternalStateIO::clearSeedOverride();
@@ -1254,6 +1300,12 @@ int OptimizationDriver::runColumnRelaxation()
         {
             std::cout << "  " << std::right << std::setw(6) << nb.N << "  " << std::left << std::setw(28) << fs.str()
                       << std::right << "  --     INADMISSIBLE, not run: " << nb.inadmissible << "\n";
+            continue;
+        }
+        if (!nb.skipped.empty())
+        {
+            std::cout << "  " << std::right << std::setw(6) << nb.N << "  " << std::left << std::setw(28) << fs.str()
+                      << std::right << "  --     SKIPPED, not run (assumption): " << nb.skipped << "\n";
             continue;
         }
         for (int a = 0; a < 2; ++a)
@@ -1286,6 +1338,7 @@ int OptimizationDriver::runColumnRelaxation()
     for (const auto& nb : nbs)
     {
         if (!nb.inadmissible.empty()) { csv << "neighbour,N=" << nb.N << ",inadmissible\n"; continue; }
+        if (!nb.skipped.empty())      { csv << "neighbour,N=" << nb.N << ",skipped\n"; continue; }
         for (int a = 0; a < 2; ++a)
         {
             csv << "neighbour,N=" << nb.N << ";feeds=";
