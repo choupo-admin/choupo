@@ -276,6 +276,10 @@ export const COLUMN_VARIANTS: readonly ColumnVariant[] = [
     changes: "The charge in the still falls in amount and in light component with time; the balances are "
       + "written as differential balances on the still, with no steady feed.",
     chapters: ["rayleigh"], where: "" },
+  { id: "steam", variant: "Steam distillation",
+    changes: "Water is boiled with an organic liquid it stays apart from; the still holds two liquids, and the "
+      + "boiling temperature is set by the sum of the two vapour pressures in place of a bubble point of one liquid.",
+    chapters: ["steam-distillation"], where: "" },
   { id: "reactive", variant: "Reactive distillation",
     changes: "A reaction term is added to the component balance of each stage and its heat to the energy "
       + "balance; the total moles are not conserved unless the stoichiometric coefficients sum to zero.",
