@@ -85,13 +85,7 @@ operation { nStages 15; refluxRatio 2.0; distillateRate 50 kmol/h; P 1.01325 bar
 ```
 Stages above the topmost share are DRY; a feed there is refused.  Witness column33_reflux_return_cmo; KPI `nStagesActive`; Theory Guide `sec:column-reflux-return`.
 
-Heat on a stage (`model fullMESH;` only; stages 2 to nStages-1; + heats, - cools; several on one stage add up):
-```
-operation { nStages 15; feedStage 8; refluxRatio 2.0; distillateRate 50 kmol/h; P 1.01325 bar;
-    stageHeat ( { name intercooler; stage 4; duty -150 kW; utility coolingWater; }  { name sideReboiler; stage 12; duty 300 kW; } );
-}
-```
-Publishes `Q_<name>_kW`, `T_<name>`; the reboiler gives the rest. Not sized, not a heat port yet. Witness column45_side_reboiler_intercooler; Theory Guide `sec:column-stage-heat`.
+Stage heat (fullMESH): `stageHeat ( { name sideReboiler; stage 12; duty 300 kW; } );` `unit-ops.md`.
 
 Models: `WangHenke` = bubble-point sweep, cheap per pass, hundreds of passes, can fail near azeotropes; `simultaneous` = Newton on the whole column, ~6 iterations, stable through azeotropes; both assume constant molar overflow (CMO: no stage energy balance, so the reboiler duty is a remainder and does not close its own envelope). `fullMESH` carries the stage energy balances: it IS the rigorous MESH (reactive columns and `murphreeEfficiency` run on it). CMO suits similar molar latent heats; else `fullMESH` (column30). CMO to `fullMESH`: copy `converged/internalStates/<unit>` to `0/internalStates/<unit>`; see `azeotropic-column.md` §6 and `stream-state.md` §7. How-to: User Guide `sec:column-practice`.
 
