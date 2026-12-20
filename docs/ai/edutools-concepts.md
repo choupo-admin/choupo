@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 217 concepts, each with one home section, and 1359 links to them from the prose of 153 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 217 concepts, each with one home section, and 1364 links to them from the prose of 153 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -60,7 +60,7 @@ There are 217 concepts, each with one home section, and 1359 links to them from 
 | Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 5 chapters |
 | Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 24 chapters |
 | Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 19 chapters |
-| Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 6 chapters |
+| Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 8 chapters |
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 11 chapters |
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 2 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 21 chapters |
@@ -176,7 +176,7 @@ There are 217 concepts, each with one home section, and 1359 links to them from 
 | Arrhenius law (`arrhenius-law`) | Arrhenius | `how-do-we-know-k`: Temperature dependence: the modified Arrhenius law (`step=temperature-dependence-the-modified-arrhenius-law`) | 7 chapters |
 | Fall-off of a rate constant (`fall-off`) | fall-off, Lindemann, Troe | `how-do-we-know-k`: Pressure dependence: Lindemann and Troe fall-off (`step=pressure-dependence-lindemann-and-troe-fall-off`) | 1 chapters |
 | Lewis factor (`lewis-factor`) | - | `merkel`: Lewis factor (`step=limits/lewis-factor`) | 1 chapters |
-| Extent of reaction (`extent-of-reaction`) | - | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 6 chapters |
+| Extent of reaction (`extent-of-reaction`) | - | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 7 chapters |
 | Limiting reactant (`limiting-reactant`) | - | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 9 chapters |
 | Conversion (`conversion`) | fractional conversion, conversion of the limiting reactant, conversion of A | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 3 chapters |
 | Percent excess (`percent-excess`) | excess of B, excess reactant | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 1 chapters |

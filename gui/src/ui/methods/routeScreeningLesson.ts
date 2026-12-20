@@ -154,7 +154,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       + "For a single reaction in an ideal-gas mixture, equilibrium at temperature \\(T\\) and pressure \\(P\\) fixes the composition through the "
       + "{@equilibrium-constant|equilibrium constant} \\(K(T)\\), a function of temperature alone, defined from the standard {@reaction-gibbs-energy|Gibbs energy of reaction} at the "
       + "standard pressure of 1 bar (Smith, Van Ness and Abbott, Introduction to Chemical Engineering Thermodynamics, chapter 13). "
-      + "The conversion follows from the extent \\(\\xi\\) that satisfies \\(Q(\\xi)=K\\). Two consequences hold for the three routes. "
+      + "The conversion follows from the {@extent-of-reaction|extent} \\(\\xi\\) that satisfies \\(Q(\\xi)=K\\). Two consequences hold for the three routes. "
       + "The coefficients sum to a negative number in each (\\(-2\\), \\(-2\\) and \\(-1\\) for A, B and C), so the factor \\((P/P^\\circ)^{\\sum\\nu}\\) "
       + "falls as the pressure rises and the extent at which \\(Q=K\\) rises with it. Each reaction is exothermic, so by the {@vant-hoff-equation|van 't Hoff} "
       + "relation \\(K\\) falls as the temperature rises, and the conversion with it. A conversion below one is not a verdict on the route: "
@@ -251,7 +251,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
     ],
     formula: String.raw`\mu_i^\circ+R\,T\ln\frac{y_i\,P}{P^\circ}=\sum_k \lambda_k\,a_{ki}`,
     where: [
-      { sym: "G", means: "the Gibbs energy of the mixture", unit: "J" },
+      { sym: "G", means: "the Gibbs energy of the mixture: the sum of the amounts times their {@partial-molar-property|partial molar} Gibbs energies", unit: "J" },
       { sym: "n_i", means: "the amount of species i", unit: "mol" },
       { sym: "\\mu_i", means: "the chemical potential of species i", unit: "J/mol" },
       { sym: "a_{ki}", means: "the number of atoms of element k in a molecule of species i", unit: "-" },

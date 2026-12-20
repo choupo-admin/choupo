@@ -96,7 +96,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "only phase.",
     formula: String.raw`\min_{n}\; G = \sum_i n_i\,\mu_i \quad \text{subject to} \quad \sum_i A_{ji}\,n_i = b_j,\; n_i \ge 0 \qquad \mu_i = g^{\circ}_i(T) + RT\ln\frac{y_i\,P}{P^{\circ}}`,
     where: [
-      { sym: "G", means: "Gibbs energy of the gas mixture", unit: "J" },
+      { sym: "G", means: "Gibbs energy of the gas mixture: the sum of the amounts times their {@partial-molar-property|partial molar} Gibbs energies", unit: "J" },
       { sym: "n_i", means: "amount of species i at equilibrium (the unknowns)", unit: "mol" },
       { sym: "\\mu_i", means: "chemical potential of species i", unit: "J/mol" },
       { sym: "A_{ji}", means: "atoms of element j in one molecule of species i" },

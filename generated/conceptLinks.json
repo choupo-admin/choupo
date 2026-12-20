@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 217,
-  "linkCount": 1359,
+  "linkCount": 1364,
   "chapterCount": 153,
   "concepts": [
     {
@@ -2027,6 +2027,10 @@
           "marks": 1
         },
         {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-models",
           "marks": 1
         },
@@ -2036,6 +2040,10 @@
         },
         {
           "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
           "marks": 1
         }
       ]
@@ -5897,7 +5905,7 @@
         },
         {
           "tool": "drying",
-          "marks": 1
+          "marks": 2
         }
       ]
     },
@@ -5928,7 +5936,7 @@
         },
         {
           "tool": "drying",
-          "marks": 1
+          "marks": 2
         }
       ]
     },
@@ -7106,6 +7114,10 @@
         },
         {
           "tool": "vanheerden",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
           "marks": 1
         }
       ]
@@ -9568,6 +9580,10 @@
         },
         {
           "concept": "vapour-pressure",
+          "in": "Gibbs-energy minimisation with element balances"
+        },
+        {
+          "concept": "partial-molar-property",
           "in": "Gibbs-energy minimisation with element balances"
         },
         {
@@ -13504,6 +13520,14 @@
           "in": "The drying curve"
         },
         {
+          "concept": "moisture-content",
+          "in": "Moisture content"
+        },
+        {
+          "concept": "dry-basis",
+          "in": "Moisture content"
+        },
+        {
           "concept": "latent-heat",
           "in": "Constant-rate period"
         },
@@ -14663,6 +14687,10 @@
           "in": "Equilibrium conversion"
         },
         {
+          "concept": "extent-of-reaction",
+          "in": "Equilibrium conversion"
+        },
+        {
           "concept": "vant-hoff-equation",
           "in": "Equilibrium conversion"
         },
@@ -14688,6 +14716,10 @@
         },
         {
           "concept": "chemical-potential",
+          "in": "Composition at the minimum of Gibbs energy"
+        },
+        {
+          "concept": "partial-molar-property",
           "in": "Composition at the minimum of Gibbs energy"
         },
         {
