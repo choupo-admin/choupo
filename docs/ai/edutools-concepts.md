@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 215 concepts, each with one home section, and 1356 links to them from the prose of 154 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 232 concepts, each with one home section, and 1387 links to them from the prose of 155 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -17,6 +17,9 @@ There are 215 concepts, each with one home section, and 1356 links to them from 
 | Heat ratio (`heat-ratio`) | thermal coefficient of performance | `cold-from-heat`: What the heat costs: the heat ratio (`step=what-the-heat-costs-the-heat-ratio`) | 0 chapters |
 | Steam-jet refrigeration (`steam-jet-refrigeration`) | steam jet refrigeration, steam jet machine | `cold-from-heat`: The steam jet: an ejector for a compressor (`step=the-steam-jet-an-ejector-for-a-compressor`) | 0 chapters |
 | Antoine equation (`antoine-equation`) | Antoine | `property-origins`: Correlated values: vapour pressure and the acentric factor (`step=correlated-values-vapour-pressure-and-the-acentric-factor`) | 4 chapters |
+| Activity coefficient from measured equilibrium (`activity-coefficient-from-data`) | activity coefficients from measured equilibrium | `property-trust`: Activity coefficients from measured equilibrium (`step=activity-coefficients-from-measured-equilibrium`) | 1 chapters |
+| Herington's area test (`herington-area-test`) | area test of Herington, area test | `property-trust`: Area test of Herington (`step=area-test-of-herington`) | 2 chapters |
+| Residual of a fitted point (`fit-residual`) | residual of point k | `database-to-parameters`: Objective function (`step=objective-function`) | 1 chapters |
 | Poynting factor (`poynting-factor`) | Poynting correction, Poynting | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 6 chapters |
 | Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 9 chapters |
 | Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 19 chapters |
@@ -27,6 +30,8 @@ There are 215 concepts, each with one home section, and 1356 links to them from 
 | NRTL equation (`nrtl`) | NRTL | `local-composition`: NRTL equation (`step=nrtl-equation`) | 15 chapters |
 | UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 8 chapters |
 | UNIFAC (`unifac`) | - | `unifac-theory`: Activity coefficient by group contributions (`step=activity-coefficient-by-group-contributions`) | 9 chapters |
+| Activity coefficient at infinite dilution (`infinite-dilution-activity-coefficient`) | activity coefficients at infinite dilution, infinite-dilution activity coefficient, infinite-dilution activity coefficients | `unifac-theory`: Activity coefficient at infinite dilution (`step=activity-coefficient-at-infinite-dilution`) | 4 chapters |
+| Operating line of a flash (`flash-line`) | operating line of the flash | `flash-operating-line`: Flash balance and operating line (`step=flash-balance-and-operating-line`) | 1 chapters |
 | System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 4 chapters |
 | Stream specification (`stream-specification`) | stream specifications | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 1 chapters |
 | Basis of calculation (`basis-of-calculation`) | calculation basis | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 1 chapters |
@@ -62,7 +67,7 @@ There are 215 concepts, each with one home section, and 1356 links to them from 
 | Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 19 chapters |
 | Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 6 chapters |
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 11 chapters |
-| Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 2 chapters |
+| Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 3 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 21 chapters |
 | Vapour pressure (`vapour-pressure`) | vapor pressure | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 33 chapters |
 | Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapour, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 35 chapters |
@@ -134,6 +139,7 @@ There are 215 concepts, each with one home section, and 1356 links to them from 
 | Measurement uncertainty (`measurement-uncertainty`) | uncertainty of a measurement, experimental uncertainty, stated uncertainty | `equations-to-result`: A measurement and its uncertainty (`step=a-measurement-and-its-uncertainty`) | 2 chapters |
 | Total condenser (`total-condenser`) | total condensers | `column-system`: Reflux and the condenser (`step=reflux-and-the-condenser`) | 10 chapters |
 | Partial condenser (`partial-condenser`) | partial condensers | `column-system`: Reflux and the condenser (`step=reflux-and-the-condenser`) | 6 chapters |
+| Energy balance of a column (`column-energy-balance`) | energy balance of the column | `column-system`: Energy balance of the column (`step=energy-balance-of-the-column`) | 1 chapters |
 | Validity range (`validity-range`) | - | `fitted-model-limits`: Fitted parameters and their data (`step=fitted-parameters-and-their-data`) | 2 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 11 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 15 chapters |
@@ -143,8 +149,9 @@ There are 215 concepts, each with one home section, and 1356 links to them from 
 | Moisture content (`moisture-content`) | moisture contents | `drying-balance`: Moisture content and the water to remove (`step=moisture-content-and-the-water-to-remove`) | 4 chapters |
 | Dry basis (`dry-basis`) | dry-basis | `drying-balance`: Moisture content and the water to remove (`step=moisture-content-and-the-water-to-remove`) | 4 chapters |
 | Wet-bulb temperature (`wet-bulb-temperature`) | wet-bulb temperatures, wet-bulb | `psychro`: Wet-bulb temperature (`step=wet-bulb-temperature`) | 7 chapters |
+| Mole ratio (`mole-ratio`) | mole ratios, solute mole ratio | `phase-contact`: The system and the solute balance (`step=the-system-and-the-solute-balance`) | 3 chapters |
 | Operating line (`operating-line`) | - | `phase-contact`: Operating line (`step=operating-line`) | 14 chapters |
-| Adsorption isotherm (`adsorption-isotherm`) | adsorption isotherms | `adsorption-operation`: Capacity: the isotherm (`step=capacity-the-isotherm`) | 1 chapters |
+| Adsorption isotherm (`adsorption-isotherm`) | adsorption isotherms | `adsorption-operation`: Capacity: the isotherm (`step=capacity-the-isotherm`) | 2 chapters |
 | Stoichiometric time (`stoichiometric-time`) | - | `adsorption-operation`: The fixed bed: the front and the stoichiometric time (`step=the-fixed-bed-the-front-and-the-stoichiometric-time`) | 4 chapters |
 | Working capacity (`working-capacity`) | - | `adsorption-operation`: Regeneration and the cycle (`step=regeneration-and-the-cycle`) | 2 chapters |
 | Absorption factor (`absorption-factor`) | absorption factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 1 chapters |
@@ -158,7 +165,9 @@ There are 215 concepts, each with one home section, and 1356 links to them from 
 | Enhancement factor (`enhancement-factor`) | - | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 1 chapters |
 | Pinch (heat integration) (`heat-pinch`) | pinch analysis, pinch temperature, heat pinch | `pinch-composite`: The pinch (`step=the-pinch`) | 1 chapters |
 | Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 11 chapters |
+| Number of transfer units (NTU) of an exchanger (`number-of-transfer-units`) | NTU | `entu`: Number of transfer units (`step=number-of-transfer-units`) | 1 chapters |
 | Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 7 chapters |
+| Isentropic temperature exponent (`isentropic-temperature-exponent`) | - | `compression`: Isentropic work and head (`step=isentropic-work-and-head`) | 1 chapters |
 | Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
 | Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
 | Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 11 chapters |
@@ -185,7 +194,11 @@ There are 215 concepts, each with one home section, and 1356 links to them from 
 | Plug-flow reactor (`plug-flow-reactor`) | plug flow reactor | `reactor-balances`: Plug-flow reactor (`step=plug-flow-reactor`) | 4 chapters |
 | Kirchhoff's relation (`kirchhoff-relation`) | Kirchhoff relation | `reaction-enthalpy`: Kirchhoff's relation (`step=kirchhoff-s-relation`) | 1 chapters |
 | van 't Hoff equation (`vant-hoff-equation`) | van 't Hoff, van't Hoff | `standard-state`: Temperature dependence of the equilibrium constant (`step=temperature-dependence-of-the-equilibrium-constant`) | 16 chapters |
+| Characteristic drying curve (`characteristic-drying-curve`) | - | `drying`: Falling-rate period (`step=falling-rate-period`) | 3 chapters |
+| Residence time of a spray droplet (`spray-residence-time`) | residence time of the droplet | `drying`: Residence time in a spray chamber (`step=residence-time-in-a-spray-chamber`) | 1 chapters |
 | Langmuir isotherm (`langmuir-isotherm`) | Langmuir | `adsorption-isotherms`: Langmuir isotherm (`step=langmuir-isotherm`) | 7 chapters |
+| Solute balance of a batch contact (`batch-solute-balance`) | batch solute balance | `batch-adsorption`: Material balance and operating line (`step=material-balance-and-operating-line`) | 1 chapters |
+| Linear driving force (`linear-driving-force`) | - | `batch-adsorption`: Solid-phase linear driving force: the engine's batch adsorber (`step=solid-phase-linear-driving-force-the-engine-s-batch-adsorber`) | 5 chapters |
 | Breakthrough curve (`breakthrough-curve`) | breakthrough curves | `breakthrough`: Breakthrough curve (`step=breakthrough-curve`) | 2 chapters |
 | Archimedes number (`archimedes-number`) | - | `fluidised-beds`: Minimum fluidisation velocity (`step=minimum-fluidisation-velocity`) | 1 chapters |
 | Ergun equation (`ergun-equation`) | Ergun | `fluidised-beds`: Minimum fluidisation velocity (`step=minimum-fluidisation-velocity`) | 3 chapters |
@@ -195,6 +208,7 @@ There are 215 concepts, each with one home section, and 1356 links to them from 
 | Concentration polarisation (`concentration-polarisation`) | concentration polarization | `membrane-separation`: Concentration polarisation: the wall is not the bulk (`step=concentration-polarisation-the-wall-is-not-the-bulk`) | 0 chapters |
 | Thiele modulus (`thiele-modulus`) | Thiele moduli | `thiele`: Thiele modulus (`step=thiele-modulus`) | 3 chapters |
 | Weisz modulus (`weisz-modulus`) | Weisz-Prater | `thiele`: Weisz modulus (`step=weisz-modulus`) | 1 chapters |
+| Frequency response of a first-order lag (`first-order-frequency-response`) | - | `bode`: The first-order lag of a stirred tank (`step=the-first-order-lag-of-a-stirred-tank`) | 1 chapters |
 | Tear stream (`tear-stream`) | tear streams | `tear-streams`: Tear stream and the fixed-point problem (`step=tear-stream-and-the-fixed-point-problem`) | 5 chapters |
 | Jacobian (`jacobian`) | Jacobians | `linear-algebra-without-pain`: Newton step and the Jacobian system (`step=newton-step-and-the-jacobian-system`) | 16 chapters |
 | KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `active-set-qp`: Convex quadratic programme and its optimality conditions (`step=convex-quadratic-programme-and-its-optimality-conditions`) | 0 chapters |
@@ -217,6 +231,9 @@ There are 215 concepts, each with one home section, and 1356 links to them from 
 | Internal rate of return (`internal-rate-of-return`) | IRR | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 3 chapters |
 | Payback time (`payback-time`) | payback | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 3 chapters |
 | Break-even (`break-even`) | break even | `plant-running-cost`: Break-even: the operating, NPV and price answers (`step=break-even-the-operating-npv-and-price-answers`) | 5 chapters |
+| Hansen distance (`hansen-distance`) | distance of Hansen | `solvent-mixture`: Hansen distance and relative energy difference (`step=hansen-distance-and-relative-energy-difference`) | 1 chapters |
+| Relative energy difference (`relative-energy-difference`) | - | `solvent-mixture`: Hansen distance and relative energy difference (`step=hansen-distance-and-relative-energy-difference`) | 1 chapters |
+| Volume-fraction average of the Hansen parameters (`hansen-blend-average`) | volume-fraction average | `solvent-mixture`: Mixture of solvents (`step=mixture-of-solvents`) | 1 chapters |
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 6 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 4 chapters |

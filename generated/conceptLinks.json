@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 215,
-  "linkCount": 1356,
-  "chapterCount": 154,
+  "conceptCount": 232,
+  "linkCount": 1387,
+  "chapterCount": 155,
   "concepts": [
     {
       "id": "exact-differential",
@@ -273,6 +273,67 @@
         },
         {
           "tool": "letdown",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "activity-coefficient-from-data",
+      "name": "Activity coefficient from measured equilibrium",
+      "terms": [
+        "activity coefficient from measured equilibrium",
+        "activity coefficients from measured equilibrium"
+      ],
+      "not": [],
+      "tool": "property-trust",
+      "toolLabel": "Consistency of property data",
+      "key": "activity-coefficients-from-measured-equilibrium",
+      "title": "Activity coefficients from measured equilibrium",
+      "linkedFrom": [
+        {
+          "tool": "fitted-model-limits",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "herington-area-test",
+      "name": "Herington's area test",
+      "terms": [
+        "Herington's area test",
+        "area test of Herington",
+        "area test"
+      ],
+      "not": [],
+      "tool": "property-trust",
+      "toolLabel": "Consistency of property data",
+      "key": "area-test-of-herington",
+      "title": "Area test of Herington",
+      "linkedFrom": [
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "fitted-model-limits",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "fit-residual",
+      "name": "Residual of a fitted point",
+      "terms": [
+        "residual of point k"
+      ],
+      "not": [],
+      "tool": "database-to-parameters",
+      "toolLabel": "Binary parameters from measured data",
+      "key": "objective-function",
+      "title": "Objective function",
+      "linkedFrom": [
+        {
+          "tool": "sentence-to-decision",
           "marks": 1
         }
       ]
@@ -829,6 +890,57 @@
         },
         {
           "tool": "solvent-mixture",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "infinite-dilution-activity-coefficient",
+      "name": "Activity coefficient at infinite dilution",
+      "terms": [
+        "activity coefficient at infinite dilution",
+        "activity coefficients at infinite dilution",
+        "infinite-dilution activity coefficient",
+        "infinite-dilution activity coefficients"
+      ],
+      "not": [],
+      "tool": "unifac-theory",
+      "toolLabel": "UNIFAC (activity coefficients from groups)",
+      "key": "activity-coefficient-at-infinite-dilution",
+      "title": "Activity coefficient at infinite dilution",
+      "linkedFrom": [
+        {
+          "tool": "four-ways-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "cosmo-sac-theory",
+          "marks": 1
+        },
+        {
+          "tool": "fitted-model-limits",
+          "marks": 1
+        },
+        {
+          "tool": "sle-pair",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "flash-line",
+      "name": "Operating line of a flash",
+      "terms": [
+        "operating line of the flash"
+      ],
+      "not": [],
+      "tool": "flash-operating-line",
+      "toolLabel": "Equilibrium flash",
+      "key": "flash-balance-and-operating-line",
+      "title": "Flash balance and operating line",
+      "linkedFrom": [
+        {
+          "tool": "thermo-experiments",
           "marks": 1
         }
       ]
@@ -2115,6 +2227,10 @@
       "key": "equilibrium-as-the-minimum-of-the-gibbs-energy",
       "title": "Equilibrium as the minimum of the Gibbs energy",
       "linkedFrom": [
+        {
+          "tool": "mixture-equilibrium",
+          "marks": 1
+        },
         {
           "tool": "pure-fluid-states",
           "marks": 1
@@ -5592,6 +5708,24 @@
       ]
     },
     {
+      "id": "column-energy-balance",
+      "name": "Energy balance of a column",
+      "terms": [
+        "energy balance of the column"
+      ],
+      "not": [],
+      "tool": "column-system",
+      "toolLabel": "The column as a system",
+      "key": "energy-balance-of-the-column",
+      "title": "Energy balance of the column",
+      "linkedFrom": [
+        {
+          "tool": "ponchon-savarit",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "validity-range",
       "name": "Validity range",
       "terms": [
@@ -5979,6 +6113,33 @@
       ]
     },
     {
+      "id": "mole-ratio",
+      "name": "Mole ratio",
+      "terms": [
+        "mole ratios",
+        "solute mole ratio"
+      ],
+      "not": [],
+      "tool": "phase-contact",
+      "toolLabel": "Two phases in counter-current contact",
+      "key": "the-system-and-the-solute-balance",
+      "title": "The system and the solute balance",
+      "linkedFrom": [
+        {
+          "tool": "psychro",
+          "marks": 1
+        },
+        {
+          "tool": "kremser",
+          "marks": 1
+        },
+        {
+          "tool": "transfer-unit",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "operating-line",
       "name": "Operating line",
       "terms": [
@@ -6063,6 +6224,10 @@
       "linkedFrom": [
         {
           "tool": "open-molecular-tools",
+          "marks": 1
+        },
+        {
+          "tool": "adsorption-isotherms",
           "marks": 1
         }
       ]
@@ -6515,6 +6680,24 @@
       ]
     },
     {
+      "id": "number-of-transfer-units",
+      "name": "Number of transfer units (NTU) of an exchanger",
+      "terms": [
+        "NTU"
+      ],
+      "not": [],
+      "tool": "entu",
+      "toolLabel": "Heat exchanger rating (ε-NTU)",
+      "key": "number-of-transfer-units",
+      "title": "Number of transfer units",
+      "linkedFrom": [
+        {
+          "tool": "heat-between-two-streams",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "log-mean-difference",
       "name": "Log-mean temperature difference",
       "terms": [
@@ -6554,6 +6737,24 @@
         },
         {
           "tool": "calculated-to-bought",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "isentropic-temperature-exponent",
+      "name": "Isentropic temperature exponent",
+      "terms": [
+        "isentropic temperature exponent"
+      ],
+      "not": [],
+      "tool": "compression",
+      "toolLabel": "Gas compression: work, head, efficiency and staging",
+      "key": "isentropic-work-and-head",
+      "title": "Isentropic work and head",
+      "linkedFrom": [
+        {
+          "tool": "compressor-choice",
           "marks": 1
         }
       ]
@@ -7383,6 +7584,50 @@
       ]
     },
     {
+      "id": "characteristic-drying-curve",
+      "name": "Characteristic drying curve",
+      "terms": [
+        "characteristic drying curve"
+      ],
+      "not": [],
+      "tool": "drying",
+      "toolLabel": "Drying curve (batch dryer)",
+      "key": "falling-rate-period",
+      "title": "Falling-rate period",
+      "linkedFrom": [
+        {
+          "tool": "equilibrium-moisture",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-diagnosis",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "spray-residence-time",
+      "name": "Residence time of a spray droplet",
+      "terms": [
+        "residence time of the droplet"
+      ],
+      "not": [],
+      "tool": "drying",
+      "toolLabel": "Drying curve (batch dryer)",
+      "key": "residence-time-in-a-spray-chamber",
+      "title": "Residence time in a spray chamber",
+      "linkedFrom": [
+        {
+          "tool": "dryer-diagnosis",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "langmuir-isotherm",
       "name": "Langmuir isotherm",
       "terms": [
@@ -7408,6 +7653,58 @@
         },
         {
           "tool": "adsorbent-selection",
+          "marks": 1
+        },
+        {
+          "tool": "breakthrough",
+          "marks": 1
+        },
+        {
+          "tool": "lub-scaleup",
+          "marks": 1
+        },
+        {
+          "tool": "chromatography",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "batch-solute-balance",
+      "name": "Solute balance of a batch contact",
+      "terms": [
+        "batch solute balance"
+      ],
+      "not": [],
+      "tool": "batch-adsorption",
+      "toolLabel": "Batch adsorption in a stirred tank",
+      "key": "material-balance-and-operating-line",
+      "title": "Material balance and operating line",
+      "linkedFrom": [
+        {
+          "tool": "adsorption-isotherms",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "linear-driving-force",
+      "name": "Linear driving force",
+      "terms": [
+        "linear driving force"
+      ],
+      "not": [],
+      "tool": "batch-adsorption",
+      "toolLabel": "Batch adsorption in a stirred tank",
+      "key": "solid-phase-linear-driving-force-the-engine-s-batch-adsorber",
+      "title": "Solid-phase linear driving force: the engine's batch adsorber",
+      "linkedFrom": [
+        {
+          "tool": "adsorption-operation",
+          "marks": 1
+        },
+        {
+          "tool": "one-flux-many-units",
           "marks": 1
         },
         {
@@ -7616,6 +7913,24 @@
       "linkedFrom": [
         {
           "tool": "dimensionless-groups",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "first-order-frequency-response",
+      "name": "Frequency response of a first-order lag",
+      "terms": [
+        "frequency response of a first-order lag"
+      ],
+      "not": [],
+      "tool": "bode",
+      "toolLabel": "Frequency response (Bode diagram)",
+      "key": "the-first-order-lag-of-a-stirred-tank",
+      "title": "The first-order lag of a stirred tank",
+      "linkedFrom": [
+        {
+          "tool": "tank-response",
           "marks": 1
         }
       ]
@@ -8337,6 +8652,61 @@
       ]
     },
     {
+      "id": "hansen-distance",
+      "name": "Hansen distance",
+      "terms": [
+        "Hansen distance",
+        "distance of Hansen"
+      ],
+      "not": [],
+      "tool": "solvent-mixture",
+      "toolLabel": "Choosing a solvent, or a solvent mixture",
+      "key": "hansen-distance-and-relative-energy-difference",
+      "title": "Hansen distance and relative energy difference",
+      "linkedFrom": [
+        {
+          "tool": "solvent-screen",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "relative-energy-difference",
+      "name": "Relative energy difference",
+      "terms": [
+        "relative energy difference"
+      ],
+      "not": [],
+      "tool": "solvent-mixture",
+      "toolLabel": "Choosing a solvent, or a solvent mixture",
+      "key": "hansen-distance-and-relative-energy-difference",
+      "title": "Hansen distance and relative energy difference",
+      "linkedFrom": [
+        {
+          "tool": "solvent-screen",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "hansen-blend-average",
+      "name": "Volume-fraction average of the Hansen parameters",
+      "terms": [
+        "volume-fraction average"
+      ],
+      "not": [],
+      "tool": "solvent-mixture",
+      "toolLabel": "Choosing a solvent, or a solvent mixture",
+      "key": "mixture-of-solvents",
+      "title": "Mixture of solvents",
+      "linkedFrom": [
+        {
+          "tool": "solvent-screen",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "friction-factor",
       "name": "Friction factor",
       "terms": [
@@ -8792,6 +9162,10 @@
           "in": "A mixture boils over a range of temperature"
         },
         {
+          "concept": "flash-line",
+          "in": "A mixture boils over a range of temperature"
+        },
+        {
           "concept": "azeotrope",
           "in": "A mixture boils over a range of temperature"
         },
@@ -8985,8 +9359,8 @@
     },
     {
       "tool": "property-trust",
-      "label": "property-trust",
-      "homes": 0,
+      "label": "Consistency of property data",
+      "homes": 2,
       "marks": [
         {
           "concept": "vapour-pressure",
@@ -9044,8 +9418,8 @@
     },
     {
       "tool": "database-to-parameters",
-      "label": "database-to-parameters",
-      "homes": 0,
+      "label": "Binary parameters from measured data",
+      "homes": 1,
       "marks": [
         {
           "concept": "bubble-point",
@@ -9119,6 +9493,10 @@
           "in": "Weighted least squares"
         },
         {
+          "concept": "fit-residual",
+          "in": "Weighted least squares"
+        },
+        {
           "concept": "measurement-uncertainty",
           "in": "Weighted least squares"
         }
@@ -9135,6 +9513,10 @@
         },
         {
           "concept": "chemical-potential",
+          "in": "The system and the criterion of equilibrium"
+        },
+        {
+          "concept": "equilibrium-criterion",
           "in": "The system and the criterion of equilibrium"
         },
         {
@@ -9249,6 +9631,10 @@
           "in": "Thermodynamic consistency of the measured data"
         },
         {
+          "concept": "herington-area-test",
+          "in": "Thermodynamic consistency of the measured data"
+        },
+        {
           "concept": "residual",
           "in": "Thermodynamic consistency of the measured data"
         },
@@ -9279,6 +9665,10 @@
         {
           "concept": "cosmo-sac",
           "in": "COSMO-SAC and the profiles of the public tree"
+        },
+        {
+          "concept": "infinite-dilution-activity-coefficient",
+          "in": "Average absolute deviation"
         }
       ]
     },
@@ -9294,6 +9684,10 @@
         {
           "concept": "uniquac",
           "in": "Combinatorial part"
+        },
+        {
+          "concept": "infinite-dilution-activity-coefficient",
+          "in": "Activity coefficient at infinite dilution and in the pure liquid"
         }
       ]
     },
@@ -9339,7 +9733,7 @@
     {
       "tool": "unifac-theory",
       "label": "UNIFAC (activity coefficients from groups)",
-      "homes": 1,
+      "homes": 2,
       "marks": [
         {
           "concept": "activity-coefficient",
@@ -9474,6 +9868,10 @@
         {
           "concept": "partial-condenser",
           "in": "Difference point of the rectifying section"
+        },
+        {
+          "concept": "column-energy-balance",
+          "in": "Difference point of the stripping section"
         },
         {
           "concept": "composition-pinch",
@@ -9644,8 +10042,8 @@
     },
     {
       "tool": "flash-operating-line",
-      "label": "flash-operating-line",
-      "homes": 0,
+      "label": "Equilibrium flash",
+      "homes": 1,
       "marks": [
         {
           "concept": "bubble-point",
@@ -10122,6 +10520,10 @@
         {
           "concept": "steady-state",
           "in": "Accumulation: the outlet flow is imposed"
+        },
+        {
+          "concept": "first-order-frequency-response",
+          "in": "The same experiment in frequency"
         },
         {
           "concept": "time-constant",
@@ -10716,7 +11118,7 @@
     {
       "tool": "column-system",
       "label": "The column as a system",
-      "homes": 2,
+      "homes": 3,
       "marks": [
         {
           "concept": "steady-state",
@@ -10844,11 +11246,19 @@
           "in": "Thermodynamic consistency of measured data"
         },
         {
+          "concept": "activity-coefficient-from-data",
+          "in": "Thermodynamic consistency of measured data"
+        },
+        {
           "concept": "raoult-law",
           "in": "Thermodynamic consistency of measured data"
         },
         {
           "concept": "vapour-pressure",
+          "in": "Thermodynamic consistency of measured data"
+        },
+        {
+          "concept": "herington-area-test",
           "in": "Thermodynamic consistency of measured data"
         },
         {
@@ -10862,6 +11272,10 @@
         {
           "concept": "residual",
           "in": "Thermodynamic consistency of measured data"
+        },
+        {
+          "concept": "infinite-dilution-activity-coefficient",
+          "in": "Extrapolation in composition"
         },
         {
           "concept": "relative-volatility",
@@ -10955,6 +11369,10 @@
         },
         {
           "concept": "order-of-magnitude",
+          "in": "Composition range fixed by the measurements"
+        },
+        {
+          "concept": "infinite-dilution-activity-coefficient",
           "in": "Composition range fixed by the measurements"
         }
       ]
@@ -11483,6 +11901,10 @@
           "in": "Free moisture"
         },
         {
+          "concept": "characteristic-drying-curve",
+          "in": "Free moisture"
+        },
+        {
           "concept": "time-constant",
           "in": "Free moisture"
         },
@@ -11522,6 +11944,10 @@
           "in": "Humidity ratio"
         },
         {
+          "concept": "mole-ratio",
+          "in": "Humidity ratio"
+        },
+        {
           "concept": "vapour-pressure",
           "in": "Saturation and relative humidity"
         },
@@ -11558,7 +11984,7 @@
     {
       "tool": "phase-contact",
       "label": "Two phases in counter-current contact",
-      "homes": 1,
+      "homes": 2,
       "marks": [
         {
           "concept": "recovery",
@@ -11608,6 +12034,10 @@
           "in": "Rates: resistances in series"
         },
         {
+          "concept": "linear-driving-force",
+          "in": "Rates: resistances in series"
+        },
+        {
           "concept": "steady-state",
           "in": "Regeneration and the cycle"
         },
@@ -11637,6 +12067,10 @@
         {
           "concept": "partial-pressure",
           "in": "Equilibrium line: Henry's law"
+        },
+        {
+          "concept": "mole-ratio",
+          "in": "Operating line of the absorber"
         },
         {
           "concept": "driving-force",
@@ -11675,6 +12109,10 @@
         },
         {
           "concept": "absorption-factor",
+          "in": "Differential balance and the transfer unit"
+        },
+        {
+          "concept": "mole-ratio",
           "in": "Differential balance and the transfer unit"
         },
         {
@@ -11790,6 +12228,10 @@
         },
         {
           "concept": "effective-interfacial-area",
+          "in": "Flux laws of the engine's unit operations"
+        },
+        {
+          "concept": "linear-driving-force",
           "in": "Flux laws of the engine's unit operations"
         },
         {
@@ -11956,13 +12398,17 @@
         {
           "concept": "log-mean-difference",
           "in": "Integrated forms: log-mean difference and effectiveness"
+        },
+        {
+          "concept": "number-of-transfer-units",
+          "in": "Integrated forms: log-mean difference and effectiveness"
         }
       ]
     },
     {
       "tool": "entu",
       "label": "Heat exchanger rating (ε-NTU)",
-      "homes": 1,
+      "homes": 2,
       "marks": [
         {
           "concept": "overall-heat-transfer-coefficient",
@@ -12015,8 +12461,8 @@
     },
     {
       "tool": "compression",
-      "label": "compression",
-      "homes": 0,
+      "label": "Gas compression: work, head, efficiency and staging",
+      "homes": 1,
       "marks": [
         {
           "concept": "logarithmic-scale",
@@ -12055,6 +12501,10 @@
         },
         {
           "concept": "driving-force",
+          "in": "Balances along the dryer, as the engine solves them"
+        },
+        {
+          "concept": "characteristic-drying-curve",
           "in": "Balances along the dryer, as the engine solves them"
         },
         {
@@ -12134,6 +12584,10 @@
       "label": "compressor-choice",
       "homes": 0,
       "marks": [
+        {
+          "concept": "isentropic-temperature-exponent",
+          "in": "Duty: inlet volume flow, pressure ratio and head"
+        },
         {
           "concept": "throttling",
           "in": "Surge margin and the anti-surge recycle"
@@ -13413,6 +13867,10 @@
           "in": "Air-limited operation"
         },
         {
+          "concept": "spray-residence-time",
+          "in": "Time-limited operation"
+        },
+        {
           "concept": "reynolds-number",
           "in": "Time-limited operation"
         },
@@ -13423,13 +13881,17 @@
         {
           "concept": "mass-transfer-coefficient",
           "in": "Remedies by limit"
+        },
+        {
+          "concept": "characteristic-drying-curve",
+          "in": "Remedies by limit"
         }
       ]
     },
     {
       "tool": "drying",
-      "label": "drying",
-      "homes": 0,
+      "label": "Drying curve (batch dryer)",
+      "homes": 2,
       "marks": [
         {
           "concept": "moisture-content",
@@ -13495,6 +13957,14 @@
       "homes": 1,
       "marks": [
         {
+          "concept": "batch-solute-balance",
+          "in": "Concentration and loading"
+        },
+        {
+          "concept": "adsorption-isotherm",
+          "in": "Isotherm and its shape"
+        },
+        {
           "concept": "partial-pressure",
           "in": "Linear isotherm"
         },
@@ -13522,8 +13992,8 @@
     },
     {
       "tool": "batch-adsorption",
-      "label": "batch-adsorption",
-      "homes": 0,
+      "label": "Batch adsorption in a stirred tank",
+      "homes": 2,
       "marks": [
         {
           "concept": "langmuir-isotherm",
@@ -13620,6 +14090,10 @@
           "in": "Bed balance and linear driving force"
         },
         {
+          "concept": "linear-driving-force",
+          "in": "Bed balance and linear driving force"
+        },
+        {
           "concept": "langmuir-isotherm",
           "in": "Adsorption isotherm"
         },
@@ -13671,6 +14145,10 @@
           "in": "Breakthrough curve and breakthrough time"
         },
         {
+          "concept": "linear-driving-force",
+          "in": "Breakthrough curve and breakthrough time"
+        },
+        {
           "concept": "stoichiometric-time",
           "in": "Stoichiometric time"
         },
@@ -13703,6 +14181,10 @@
         },
         {
           "concept": "flux",
+          "in": "Elution column"
+        },
+        {
+          "concept": "linear-driving-force",
           "in": "Elution column"
         },
         {
@@ -14034,8 +14516,8 @@
     },
     {
       "tool": "bode",
-      "label": "bode",
-      "homes": 0,
+      "label": "Frequency response (Bode diagram)",
+      "homes": 1,
       "marks": [
         {
           "concept": "residual",
@@ -14868,8 +15350,8 @@
     },
     {
       "tool": "solvent-mixture",
-      "label": "solvent-mixture",
-      "homes": 0,
+      "label": "Choosing a solvent, or a solvent mixture",
+      "homes": 3,
       "marks": [
         {
           "concept": "latent-heat",
@@ -14890,6 +15372,25 @@
         {
           "concept": "unifac",
           "in": "Activity model of the phase check"
+        }
+      ]
+    },
+    {
+      "tool": "solvent-screen",
+      "label": "solvent-screen",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "hansen-distance",
+          "in": "Distance and relative energy difference"
+        },
+        {
+          "concept": "relative-energy-difference",
+          "in": "Distance and relative energy difference"
+        },
+        {
+          "concept": "hansen-blend-average",
+          "in": "Blends of two and three solvents"
         }
       ]
     },
