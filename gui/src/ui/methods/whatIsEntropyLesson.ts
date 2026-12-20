@@ -74,6 +74,13 @@ export const WHAT_IS_ENTROPY_STEPS: readonly LessonStep[] = [
       + "arrives in the coolant.\n\nFor a steady unit with streams in and out, with \\(\\dot n\\) the molar "
       + "flow (mol/s), \\(s\\) the molar entropy of a stream, \\(\\dot Q\\) the heat received at the boundary "
       + "temperature \\(T_b\\) and \\(\\dot S_{\\mathrm{gen}}\\) the generation (W/K):",
+    formula: String.raw`\Delta S = \int \frac{\delta Q}{T_b} + S_{\mathrm{gen}}, \qquad S_{\mathrm{gen}} \ge 0`,
+    where: [
+      { sym: "\\Delta S", means: "the variation: the change of the entropy of the system", unit: "J/K" },
+      { sym: "\\delta Q", means: "the heat that crosses the boundary", unit: "J" },
+      { sym: "T_b", means: "the temperature of the boundary where the heat crosses", unit: "K" },
+      { sym: "S_{\\mathrm{gen}}", means: "the generation: the entropy created inside by irreversibilities", unit: "J/K" },
+    ],
   },
   {
     n: 2,
@@ -93,6 +100,12 @@ export const WHAT_IS_ENTROPY_STEPS: readonly LessonStep[] = [
       + "(carbon monoxide, ice) freeze with molecules in more than one orientation and keep a residual "
       + "entropy at 0 K; the calorimetric integral then falls short of the true value by that residual.\n\n"
       + "The engine starts the integral at 298.15 K, from the stored datum:",
+    formula: String.raw`\mathrm{d}S = \frac{\delta Q_{\mathrm{rev}}}{T}`,
+    where: [
+      { sym: "S", means: "the entropy of the closed system", unit: "J/K" },
+      { sym: "\\delta Q_{\\mathrm{rev}}", means: "the heat received along a reversible path", unit: "J" },
+      { sym: "T", means: "the temperature of the system, on such a path equal to that of the boundary", unit: "K" },
+    ],
   },
   {
     n: 3,

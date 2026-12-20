@@ -65,10 +65,10 @@ const SRC = readFileSync(
   "utf-8");
 const prose = (src: string): string => src.replace(/\s+/g, " ");
 /** The code, without the header comment (which records what was removed), and
- *  the paragraphs the lesson module holds since C747 (drawn by the page where
+ *  the paragraphs and defining relations the lesson module holds since C747 (drawn by the page where
  *  the chapter has them). */
 const CODE = SRC.slice(SRC.indexOf("import { useMemo")) + " "
-  + WHAT_IS_ENTROPY_STEPS.map((s) => s.body).join(" ");
+  + WHAT_IS_ENTROPY_STEPS.map((s) => `${s.body} ${s.formula ?? ""}`).join(" ");
 const HTML = renderToStaticMarkup(
   createElement(MantineProvider, null, createElement(WhatIsEntropyTool)));
 const TEXT = HTML.replace(/<style[^>]*>.*?<\/style>/gs, " ").replace(/<annotation[^>]*>.*?<\/annotation>/gs, " ")

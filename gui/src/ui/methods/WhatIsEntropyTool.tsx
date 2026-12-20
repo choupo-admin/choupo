@@ -477,6 +477,9 @@ function MixingKnob({ T }: { T: number }) {
 // ---- the chapter ------------------------------------------------------------
 
 const titleOf = (n: number): string => WHAT_IS_ENTROPY_STEPS.find((s) => s.n === n)!.title;
+/** The defining relation of section n, as the lesson module holds it. */
+const formulaOf = (n: number): string => WHAT_IS_ENTROPY_STEPS.find((s) => s.n === n)!.formula!;
+
 /** Paragraph k of section n, as the lesson module holds it. */
 const para = (n: number, k: number): string =>
   WHAT_IS_ENTROPY_STEPS.find((s) => s.n === n)!.body.split(PARAGRAPH)[k]!;
@@ -530,7 +533,7 @@ export function WhatIsEntropyTool(): JSX.Element {
         <TexText text={para(1, 0)} />
       </Para>
       <Tex mode="display"
-        src="\Delta S = \int \frac{\delta Q}{T_b} + S_{\mathrm{gen}}, \qquad S_{\mathrm{gen}} \ge 0" />
+        src={formulaOf(1)} />
       <Para>
         <TexText text={para(1, 1)} />
       </Para>
@@ -585,7 +588,7 @@ export function WhatIsEntropyTool(): JSX.Element {
         <M t="\delta Q_{\mathrm{rev}}" /> the heat received:
       </Para>
       <Tex mode="display"
-        src="\mathrm{d}S = \frac{\delta Q_{\mathrm{rev}}}{T}" />
+        src={formulaOf(2)} />
       <Para>
         <TexText text={para(2, 0)} />
       </Para>

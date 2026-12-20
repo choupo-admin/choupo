@@ -476,6 +476,9 @@ function GouyStodolaKnob() {
 // ---- the chapter ------------------------------------------------------------
 
 const titleOf = (n: number): string => WHAT_IS_EXERGY_STEPS.find((s) => s.n === n)!.title;
+/** The defining relation of section n, as the lesson module holds it. */
+const formulaOf = (n: number): string => WHAT_IS_EXERGY_STEPS.find((s) => s.n === n)!.formula!;
+
 /** Paragraph k of section n, as the lesson module holds it. */
 const para = (n: number, k: number): string =>
   WHAT_IS_EXERGY_STEPS.find((s) => s.n === n)!.body.split(PARAGRAPH)[k]!;
@@ -528,7 +531,7 @@ export function WhatIsExergyTool(): JSX.Element {
         <TexText text={para(1, 0)} />
       </Para>
       <Tex mode="display"
-        src="b_{\mathrm{ph}} = (h - h_0) - T_0\,(s - s_0)" />
+        src={formulaOf(1)} />
       <Para>
         <TexText text={para(1, 1)} />
       </Para>
@@ -724,7 +727,7 @@ export function WhatIsExergyTool(): JSX.Element {
       <Tex mode="display"
         src="\sum_{\mathrm{in}} \dot n\,b \;+\; \sum_k \dot Q_k\left(1 - \frac{T_0}{T_k}\right) \;+\; \dot W \;=\; \sum_{\mathrm{out}} \dot n\,b \;+\; \dot B_{\mathrm{destroyed}}" />
       <Tex mode="display"
-        src="B_{\mathrm{destroyed}} = T_0\,S_{\mathrm{gen}} \ge 0" />
+        src={formulaOf(4)} />
       <Para>
         <TexText text={para(4, 1)} />
       </Para>

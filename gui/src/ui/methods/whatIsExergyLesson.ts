@@ -79,6 +79,15 @@ export const WHAT_IS_EXERGY_STEPS: readonly LessonStep[] = [
       + "exergy of a closed system, the flow exergy of a stream is negative where the pressure term "
       + "outweighs the thermal one below \\(P_0\\): work must be supplied to discharge a sub-atmospheric "
       + "stream into the environment.  The table shows it at 250 K and 0.5 bar.",
+    formula: String.raw`b_{\mathrm{ph}} = (h - h_0) - T_0\,(s - s_0)`,
+    where: [
+      { sym: "b_{\\mathrm{ph}}", means: "the physical flow exergy of the stream", unit: "J/mol" },
+      { sym: "h", means: "the molar enthalpy of the stream", unit: "J/mol" },
+      { sym: "h_0", means: "the molar enthalpy at the temperature and pressure of the environment, with the composition of the stream", unit: "J/mol" },
+      { sym: "T_0", means: "the temperature of the environment", unit: "K" },
+      { sym: "s", means: "the molar entropy of the stream", unit: "J/(mol K)" },
+      { sym: "s_0", means: "the molar entropy at the temperature and pressure of the environment, with the composition of the stream", unit: "J/(mol K)" },
+    ],
   },
   {
     n: 2,
@@ -122,6 +131,12 @@ export const WHAT_IS_EXERGY_STEPS: readonly LessonStep[] = [
       + "\\(\\dot W\\) the work received (W) and \\(S_{\\mathrm{gen}}\\) the {@entropy-generation|entropy generated} (W/K).  The "
       + "second line is the Gouy–Stodola relation.  Energy is conserved in the real process; exergy is "
       + "destroyed, in energy units, relative to the declared environment.",
+    formula: String.raw`B_{\mathrm{destroyed}} = T_0\,S_{\mathrm{gen}} \ge 0`,
+    where: [
+      { sym: "B_{\\mathrm{destroyed}}", means: "the exergy destroyed", unit: "J" },
+      { sym: "T_0", means: "the temperature of the environment", unit: "K" },
+      { sym: "S_{\\mathrm{gen}}", means: "the entropy generated", unit: "J/K" },
+    ],
   },
   {
     n: 5,
