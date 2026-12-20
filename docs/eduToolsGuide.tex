@@ -334,13 +334,18 @@ The second chapter of the Distillation family, written as a handbook chapter, an
 fallback.  The page runs the engine's full MESH solution of a pilot glass sieve-plate column of benzene and toluene (case
 \code{steady/distillation/column36\_glass\_pilot}, ten stages, a declared 0.18~m bore) live in the browser, or the industrial column of the
 same mixture (\code{column35\_glass\_column}, fifteen stages), chosen by a selector, and draws it: each plate coloured by the mole fraction
-of the more volatile component in its liquid, arrow widths proportional to the molar flows, a click on a plate opening its card with $T$, $x$,
-$y$, $L$ and $V$.  The three modes (\emph{Real glass}, \emph{Augmented}, \emph{Schematic}) change the drawing and not the numbers.  Without
+of the more volatile component in its liquid, the arrow widths of the schematic proportional to the molar flows, a click on a plate opening
+its card with $T$, $x$, $y$, $L$, $V$ and the plate's rating, every row naming its origin (engine or page).  The three modes (\emph{Real glass}, \emph{Augmented}, \emph{Schematic}) change the drawing and not the numbers.  Without
 WebGL2 the page draws the two-and-a-half-dimensional figure of the same model.
 \emph{What is the engine's:} the temperature and liquid and vapour compositions of every stage, the product and reflux flows, the duties, and
-the tray rating (flood approach, weir crest, downcomer backup).  \emph{What is the page's arithmetic on engine numbers:} the stage flows $L$
-and $V$ where the engine does not publish them, marked on the card.  \emph{What is illustrative:} the froth, the size and rise of the
-bubbles, the motion of the liquid and the timbre of the sound.  The motion animates a steady state; it is not a start-up or a response.
+the tray rating (flood approach, pressure drop, downcomer backup), the reflux ratio and the feed flow of the schematic's labels.
+\emph{What the case declares:} the weir height, at which the liquid of a plate is drawn (the weir crest is outside the published profile and
+the card says so), the plate spacing and the bore.  \emph{What is the page's arithmetic on engine numbers:} the stage flows $L$
+and $V$ where the profile carries none, marked on the card.  \emph{What is illustrative, and listed so under the picture:} the froth and
+its height (drawn from the flood approach), the size and rise of the bubbles, the film and the motion of the liquid, the thickness of the
+reflux and distillate streams, the liquid level in the flask, the condenser coil, the picture of a flooded plate (a note then says that
+$x$, $y$ and $T$ are still those of an ideal stage), the drawing scale of the industrial column (its 1.35~m bore drawn as 0.18~m glass,
+said above the picture) and the timbre of the sound.  The motion animates a steady state; it is not a start-up or a response.
 \emph{Sound} is off until the reader turns it on.  Its rates and levels follow engine numbers through the mappings of
 \file{gui/src/ui/glassLab/soundMap.ts}: the bubbling of plate $j$ follows $V_j/V_\mathrm{max}$ (rate up to 40 events per second, level the
 square of that ratio), a flooded plate sounds at full level and an octave lower, boiling follows the reboiler duty $Q_R$ against a reference

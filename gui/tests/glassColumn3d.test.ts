@@ -10,7 +10,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import { columnScene3d, deriveTraffic, readGlassColumn } from "../src/case/glassColumn.js";
-import { arrowWidth, chordForAreaFraction, columnLayout, DRAW, K, layoutKey, pickCard, plateLabel, stateFromScene } from "../src/ui/methods/glassColumn3d/sceneParams.js";
+import { arrowWidth, chordForAreaFraction, columnLayout, DRAW, flowLabels, floodedStages, K, layoutKey, pickCard, plateLabel, stateFromScene } from "../src/ui/methods/glassColumn3d/sceneParams.js";
+import { ENGINE_LINE, floodNote, ILLUSTRATIVE_LINE, scaleLine } from "../src/ui/methods/glassColumn3d/GlassColumn3D.js";
 import { flowArrows } from "../src/ui/methods/glassColumn3d/arrows.js";
 import { arc, rect, stroke, verticalArrow } from "../src/ui/methods/glassColumn3d/schematicShapes.js";
 
@@ -170,5 +171,46 @@ describe("schematic arrows, as a classroom diagram (C672 G4b)", () => {
     expect(f.stage).toBe(8);
     expect(f.flow).toBeCloseTo(s.D + s.B, 9);
     expect(f.width).toBeGreaterThan(0);
+  });
+});
+
+//  Review G7 (2026-12-20, docs/reviews/2026-12-20-c672-g7-illustrative-review.md): what the scene says is the
+//  engine's is read from the run, and what is drawn for the eye is said on screen.
+describe("engine or illustrative (review G7)", () => {
+  const s = stateFromScene(scene);
+  it("the schematic's R is the engine's KPI and its F the engine's feed stream, not a quotient or a sum of the page", () => {
+    expect(scene.refluxRatio).toBe(fx.kpis.R);
+    expect(scene.feedOrigin).toBe("engine");
+    expect(scene.feed_kmolh).toBeCloseTo(fx.streams.feed.F * 3600, 9);
+    const l = flowLabels(scene, s);
+    expect(l.R).toBe(`R  ${fx.kpis.R.toFixed(2)}`);
+    expect(l.F).not.toMatch(/page/);
+    expect(l.F).toMatch(/stage 8/);
+  });
+  it("a run without a feed stream labels its F as the page's D + B", () => {
+    const noFeed = columnScene3d(readGlassColumn({ ...run, streams: [] } as unknown as RunResult)!, hyd);
+    expect(noFeed.feedOrigin).toBe("page");
+    expect(flowLabels(noFeed, stateFromScene(noFeed)).F).toMatch(/= D \+ B \(page\)/);
+  });
+  it("the card of a rated plate carries the engine's flood approach, pressure drop and backup, and says the froth height is illustrative", () => {
+    const card = pickCard(scene, 5)!, c = fx.profile.columns;
+    const get = (l: string) => card.rows.find((r) => r.label === l)!;
+    expect(get("flood approach").value).toBe(c["floodApproach"][4].toFixed(3));
+    expect(get("pressure drop").value).toBe(`${c["dP_Pa"][4].toFixed(0)} Pa`);
+    expect(get("downcomer backup").value).toBe(`${c["h_backup_mm"][4].toFixed(1)} mm`);
+    expect(get("flood approach").origin).toBe("engine");
+    expect(card.note).toMatch(/Froth height: illustrative/);
+    expect(card.note).toMatch(/declared weir, 50 mm/);
+    expect(pickCard(scene, 15)!.rows.some((r) => r.label === "flood approach")).toBe(false);
+  });
+  it("the drawing scale is said when the declared bore is not the drawn one, and only then", () => {
+    expect(scaleLine(scene)).toMatch(/1\.35 m/);
+    expect(scaleLine(columnScene3d(col, { ...hyd, diameter_m: 2 * DRAW.ri }))).toBeNull();
+  });
+  it("the legend names every illustrative item of the design's table and the flood note keeps the stage model honest", () => {
+    for (const w of ["froth", "height", "bubble", "film", "ripples", "reflux", "flask", "coil"]) expect(ILLUSTRATIVE_LINE).toContain(w);
+    expect(ENGINE_LINE).toMatch(/flood approach/);
+    expect(floodedStages(scene)).toEqual([]);
+    expect(floodNote([3, 4])).toMatch(/plates 3, 4.*illustrative.*ideal stage/);
   });
 });
