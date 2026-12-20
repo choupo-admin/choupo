@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 159,
+      "chapterCount": 160,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -27,6 +27,12 @@
           "label": "Run log",
           "why": "Header, unit traces, verdicts and exit codes of an engine run.",
           "href": "/app/?workspace=methods&tool=run-log"
+        },
+        {
+          "tool": "logic-and-measurement",
+          "label": "Proof and assumption",
+          "why": "The verdicts of the laws that hold for any input, the assumed numbers that only a measurement gives, and where the band breaks.",
+          "href": "/app/?workspace=methods&tool=logic-and-measurement"
         },
         {
           "tool": "process-formulation",
@@ -981,13 +987,13 @@
         "edutools",
         "how-choupo-works"
       ],
-      "line": "The case a run reads and the log it writes: the two pages to open before any other.",
-      "intro": "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Two chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, and the run log.",
+      "line": "The case a run reads, the log it writes and what the result is worth: the pages to open first.",
+      "intro": "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Three chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, the run log, and what the verdicts of a run prove and what the numbers only assume.",
       "entry": "case-assembly",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -1000,6 +1006,12 @@
           "label": "Run log",
           "why": "Header, unit traces, verdicts and exit codes of an engine run.",
           "href": "/app/?workspace=methods&tool=run-log"
+        },
+        {
+          "tool": "logic-and-measurement",
+          "label": "Proof and assumption",
+          "why": "The verdicts of the laws that hold for any input, the assumed numbers that only a measurement gives, and where the band breaks.",
+          "href": "/app/?workspace=methods&tool=logic-and-measurement"
         }
       ],
       "toWrite": [],
@@ -1028,7 +1040,12 @@
         }
       ],
       "toWrite": [],
-      "seeAlso": []
+      "seeAlso": [
+        {
+          "tool": "logic-and-measurement",
+          "why": "Closure is not validity: a decanter whose every balance closes while the second liquid is lost."
+        }
+      ]
     },
     {
       "id": "balance-equations",
@@ -4987,6 +5004,14 @@
       "home": "tank-response-entry",
       "family": null,
       "referencedFrom": []
+    },
+    {
+      "id": "logic-and-measurement",
+      "home": "how-choupo-works",
+      "family": "how-choupo-works",
+      "referencedFrom": [
+        "balances"
+      ]
     },
     {
       "id": "column-case-study",

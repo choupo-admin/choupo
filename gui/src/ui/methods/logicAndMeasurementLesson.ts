@@ -47,8 +47,8 @@ export const LOGIC_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "law-verdict", name: "Law verdict", terms: ["law verdict", "verdict of the laws"] },
     ],
-    body: "Every steady run closes with a file of {@law-verdict|law verdicts}, one row for each law the engine judges: the mass "
-      + "balance, the element balance, the energy balance, the second law and the exergy balance.  A row carries the law, a "
+    body: "Every steady run closes with a file of law verdicts, one row for each law the engine judges: the mass "
+      + "balance, the {@element-balance|element balance}, the energy balance, the second law and the exergy balance.  A row carries the law, a "
       + "severity, the verdict, the value that was measured, the band the value had to stay in and the scope of the check.  "
       + "The table below is that file for a steam cycle, as the engine wrote it.  The verdict of a row is one of "
       + "HOLDS, VIOLATES, NOT_JUDGED or NOT_APPLICABLE, and the last two come with a reason.  One quantity is printed on two "
@@ -105,7 +105,7 @@ export const LOGIC_STEPS: readonly LessonStep[] = [
       { id: "model-assumption", name: "Declared assumption", terms: ["declared assumption"] },
     ],
     body: "A real turbine delivers a fraction of the work of the reversible one.  That fraction, the isentropic efficiency, is "
-      + "a {@model-assumption|declared assumption}: no law fixes it, a test bench does.  Logic sets its bounds.  At the value one "
+      + "a declared assumption: no law fixes it, a test bench does.  Logic sets its bounds.  At the value one "
       + "the machine is reversible and gives the most work the inlet and the outlet pressure allow; a value above one would make "
       + "entropy, so the engine stops the run on it, at the input and with its own sentence, before any entropy is counted.  Between the "
       + "bounds every value passes every law.  The slider is the efficiency slider of the steam-cycle chapter, and the table "
@@ -128,7 +128,7 @@ export const LOGIC_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "A correlation",
     body: "A heat exchanger sized by rate needs a film coefficient, and the film coefficient comes from a correlation fitted to "
-      + "measurements, two of which differ by some tens of per cent in the Nusselt number.  The same exchanger, with the same "
+      + "measurements, two of which differ by some tens of per cent in the {@nusselt-number|Nusselt number}.  The same exchanger, with the same "
       + "geometry, is run twice with the tube side on each.  The change in the correlation is large, the change in the overall "
       + "coefficient is smaller and the change in the duty smaller still, for two reasons that logic gives.  The tube film is one "
       + "of several resistances in series, so the overall coefficient moves by its share of the total.  And the duty depends on the "
@@ -189,15 +189,49 @@ export const LOGIC_STEPS: readonly LessonStep[] = [
     },
   },
   {
+    n: 8,
+    title: "Where the band breaks: near the critical point",
+    body: "Far from the {@critical-point|critical point} the choice of an {@equation-of-state|equation of state} is a detail: "
+      + "three of them give the volume of steam at low pressure within a small fraction of a per cent of one another.  Near the "
+      + "critical point the choice is the answer.  At a state of water just above the critical temperature and near the critical "
+      + "pressure the volumes of the three equations spread by a factor of about two, two of them return one root and the third "
+      + "returns two, a liquid and a vapour, where the fluid has one phase and the reference equation finds one density.  The "
+      + "ratio between equations needs no molar mass, so the card gives ratios; the percentage of each against the reference "
+      + "density waits for the molar-mass key of the engine's output.  The page tags this exhibit assumes: three models, none of "
+      + "them a measurement here.",
+    leadsTo: {
+      tool: "pure-fluid-states",
+      toolLabel: "States of a pure fluid",
+      stepTitle: "Outside the dome, and which pair of variables names a state",
+      body: "That chapter owns the critical point of a pure fluid; this step shows what the choice of an equation does near it.",
+    },
+  },
+  {
+    n: 9,
+    title: "Where the band breaks: an electrolyte outside its range",
+    body: "A simple law for the activity of ions, the Davies law, is built for dilute solutions.  Inside its range it follows the "
+      + "{@pitzer-equations|Pitzer model}, which is itself held to the measurements of Hamer and Wu, to a few parts in a hundred; six units of {@molality|molality} "
+      + "further, in a brine, it is a factor of several away, and the run still closes its charge and its mass.  The engine says "
+      + "so in its own words, in an advisory printed when the case reads the simple law: the activity is indicative beyond the "
+      + "range.  The advisory is the warning; the closure is not.  The table reads the same brines on both models; Pitzer-HMW is "
+      + "a model, and the measured rows behind it are the last card of the table.  {@ionic-strength|Ionic strength} sets the range.",
+    leadsTo: {
+      tool: "electrolyte-models",
+      toolLabel: "Activity models for aqueous electrolytes",
+      stepTitle: "Comparison with measured tables",
+      body: "That chapter puts the models side by side and says what each is held to.",
+    },
+  },
+  {
     n: 10,
     title: "What only a measurement gives",
     defines: [
       { id: "validation-anchor", name: "Validation anchor", terms: ["anchor row"] },
     ],
     body: "Logic proves what it can, and one number per family of models is then taken from a laboratory or a plant.  In the "
-      + "engine that number is an {@validation-anchor|anchor row} of a case\u2019s golden file.  The two kinds on this card must "
+      + "engine that number is an anchor row of a case\u2019s golden file.  The two kinds on this card must "
       + "not be read alike.  The steam cycle\u2019s anchor rows are a hand calculation with the steam tables: a check of the engine "
-      + "against logic, tagged hand check.  The butane splitter\u2019s anchor rows are the plant\u2019s own purities, a measurement, "
+      + "against logic, tagged hand check.  The butane splitter\u2019s anchor rows are the plant\u2019s own {@purity|purities}, a measurement, "
       + "and the engine sits a fraction of a per cent from them.  A golden row without the word anchor pins what a run prints: "
       + "\u201cunchanged\u201d, not \u201cright\u201d.  The count of cases that carry an anchor row is generated from the tree, and "
       + "it is not a count of measured cases.",
@@ -220,5 +254,7 @@ export const LOGIC_LIMITS: readonly LessonLimit[] = [
   { id: "alarm", title: "Second law and energy are alarms", body: "A violation of the second law or of the energy balance is reported and the run continues; mass and elements are the gross checks.  An efficiency above one stops the run at the input, before any entropy is counted." },
   { id: "recorded", title: "Most runs are recorded", body: "The ladder, the damaged pairs and the other models are native runs written once into a table; the slider of step 4 and the laws it shows are a live run in the browser." },
   { id: "two-scales", title: "Two scales in one file", body: "The element row prints a deviation under a band written as a closure; the page explains it once, in step 1." },
+  { id: "molar-mass", title: "Percentages of density wait for the molar-mass key", body: "Step 8 gives ratios between the equations and the root counts; the percentage of each against the reference density needs a molar mass the engine does not yet publish with the diagnostics, and the page does not supply one of its own." },
+  { id: "model-held", title: "Pitzer-HMW is a model", body: "Step 9 compares a simple law with a model that is itself held to measured coefficients; the comparison is between two models, and the measurement is the third card." },
   { id: "decanter-scope", title: "One decanter at one temperature", body: "The scaled pair is one pair in one case; its numbers are not a general sensitivity of any decanter." },
 ];

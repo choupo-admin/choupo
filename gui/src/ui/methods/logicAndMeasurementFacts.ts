@@ -63,7 +63,7 @@ export type Tag = "proves" | "assumes" | "hand check" | "measures";
 /** The tag of every exhibit of the chapter (a test reads that each card carries its tag). */
 export const EXHIBIT_TAGS = {
   laws: "proves", closures: "proves", units: "proves", efficiency: "assumes", correlation: "assumes",
-  threeValues: "proves", pairStrength: "assumes", modelsAgree: "assumes",
+  threeValues: "proves", pairStrength: "assumes", modelsAgree: "assumes", criticalPoint: "assumes", electrolyteRange: "assumes",
   anchorsHand: "hand check", anchorsPlant: "measures",
 } as const satisfies Record<string, Tag>;
 export type ExhibitId = keyof typeof EXHIBIT_TAGS;
@@ -80,6 +80,9 @@ export const CASES = {
   hxGnielinski: "steady/heat/hxWorkflow2_rate_designed",
   hxDittusBoelter: "steady/heat/hxWorkflow2b_rate_designed_dittus_boelter",
   decanter: "steady/flash/vlle01_waterButanol",
+  eosLadder: "props/compare/eosLadder01_water_methane_against_reference",
+  davies: "props/electrolyte/davies01_band_edge",
+  hamerWu: "props/electrolyte/pitzer_gamma_hamer_wu",
   splitter: "steady/distillation/column14_klemola_c4_splitter",
 } as const;
 export const PAIR_CASES: Record<string, string> = {
@@ -106,6 +109,7 @@ interface Table {
     turbineEta: Record<string, RecordedRun>; turbineEtaRefused: RecordedRun; rankine: RecordedRun;
     hxGnielinski: RecordedRun; hxDittusBoelter: RecordedRun;
     pairScale: Record<string, RecordedRun>; liquidModel: Record<string, RecordedRun>;
+    daviesAdvisory: string;
   };
 }
 export const TABLE = table as unknown as Table;
@@ -261,3 +265,68 @@ export function plantAnchors(): AnchorLine[] {
   ];
 }
 export const anchoredCases = (): number => TABLE.anchorCases;
+
+// ---- step 8: where the band breaks, near the critical point -----------------------------------------
+
+export const EOS_MODELS = [{ id: "srk", label: "SRK" }, { id: "pr", label: "Peng-Robinson" }, { id: "pcsaft", label: "PC-SAFT" }] as const;
+export interface EosRow { label: string; v450: number | null; v650: number | null; v650second: number | null; roots650: number }
+const eg = (k: string, key: string): number | null => gold("eosLadder", "diag", k, key);
+export function eosRows(): EosRow[] {
+  return EOS_MODELS.map((m) => {
+    const second = eg(`water_650K_230bar_${m.id}`, "v_molar_liq");
+    return { label: m.label, v450: eg(`water_450K_1bar_${m.id}`, "v_molar"), v650: eg(`water_650K_230bar_${m.id}`, "v_molar"), v650second: second, roots650: second === null ? 1 : 2 };
+  });
+}
+/** PAGE: the largest volume over the smallest among the three equations (no molar mass is needed for a ratio between them). */
+export function eosSpread(which: "v450" | "v650"): number | null {
+  const v = eosRows().map((r) => r[which]);
+  if (v.some((x) => x === null)) return null;
+  const a = v as number[]; return Math.max(...a) / Math.min(...a);
+}
+export interface EosReference { rho450: number | null; roots450: number | null; rho650: number | null; roots650: number | null }
+export const eosReference = (): EosReference => ({
+  rho450: eg("water_450K_1bar_ref", "rho"), roots450: eg("water_450K_1bar_ref", "nRoots"),
+  rho650: eg("water_650K_230bar_ref", "rho"), roots650: eg("water_650K_230bar_ref", "nRoots"),
+});
+
+// ---- step 9: where the band breaks, an electrolyte outside its range --------------------------------
+
+export const DAVIES_MOLALITIES = ["0p05", "0p1", "0p25", "0p5", "1p0", "2p0", "4p0", "6p0"] as const;
+export interface DaviesRow { m: string; I: number | null; davies: number | null; hmw: number | null; ratio: number | null }
+export function daviesRows(): DaviesRow[] {
+  return DAVIES_MOLALITIES.map((m) => {
+    const d = gold("davies", "diag", `davies_m${m}`, "gamma_Na"), h = gold("davies", "diag", `hmw_m${m}`, "gamma_Na");
+    return { m: m.replace("p", "."), I: gold("davies", "diag", `davies_m${m}`, "I"), davies: d, hmw: h, ratio: d === null || h === null || h === 0 ? null : d / h };
+  });
+}
+export interface HamerWu { aadPct: number | null; nMeasured: number | null; gamma1m: number | null }
+/** ENGINE: Pitzer-HMW against the measured mean activity coefficients of Hamer and Wu (a model held to measurements). */
+export const hamerWu = (): HamerWu => ({ aadPct: gold("hamerWu", "diag", "gamma_nacl", "gamma_AAD_pct"), nMeasured: gold("hamerWu", "diag", "gamma_nacl", "gamma_nMeas"), gamma1m: gold("hamerWu", "diag", "gamma_nacl", "gamma_pm_1m") });
+export const daviesAdvisory = (): string => TABLE.runs.daviesAdvisory;
+
+// ---- the open problems: worked solutions, the page's arithmetic on the rows above -------------------
+
+export interface ProblemSolution { lines: string[]; error: string }
+const f3 = (v: number | null): string => (v === null ? "\u2014" : String(Number(v.toPrecision(3))));
+export function problemSolutions(): Record<number, ProblemSolution> {
+  const c = ceilingWork(), w92 = workAtEta(0.92);
+  const rows = pairRows(); const p = (s: string) => rows.find((r) => r.scale === s)!;
+  const d4 = daviesRows().find((r) => r.m === "4.0")!;
+  return {
+    1: { lines: [
+      `The work of the machine at the quoted efficiency is the efficiency times the work at efficiency one: 0.92 x ${f3(c)} kW = ${f3(w92)} kW.`,
+      "The second law refutes an efficiency above one, and the engine stops the run on it at the input; every value from just above zero to one passes the second law, the energy balance and the exergy balance.",
+      "So the laws cannot refute 0.92: only a test of this machine at its own conditions can confirm or reject it.",
+    ], error: "Reading HOLDS in the laws file as agreement with the vendor: the verdicts hold for any efficiency between the bounds." },
+    2: { lines: [
+      `The product with the cited pair is ${f3(p("1.0").goldenKmolH)} kmol/h; a window of 10 % around 40 kmol/h is 36 to 44 kmol/h.`,
+      `A pair one tenth weaker gives ${f3(p("0.9").goldenKmolH)} kmol/h, outside the window: the product moves ${f3(productChangePct("0.9"))} % for a tenth of the pair.`,
+      "So the strength of the pair must be known better than a tenth, and the three agreeing sources of step 7 are the first evidence; only a measured tie line settles it.",
+    ], error: "Asking how uncertain the pair is before asking how much of the product it controls: the decanter amplifies the pair's uncertainty here." },
+    3: { lines: [
+      `At 4 mol/kg of NaCl the simple law gives a mean ion coefficient of ${f3(d4.davies)} and the Pitzer model, held to the measurements of Hamer and Wu, ${f3(d4.hmw)}: a ratio of ${f3(d4.ratio)} (page).`,
+      "The run still closes its charge and its mass, and the engine's own advisory says the activity is indicative beyond an ionic strength of about one half.",
+      "What to do: change the activity model to Pitzer-HMW for the brine; the closures were never the question.",
+    ], error: "Trusting a run that closes: the closure holds for the wrong activity as it holds for the right one." },
+  };
+}

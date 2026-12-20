@@ -25841,7 +25841,13 @@ run prints, not whether it is right.  Validity: the page counts the phase rule a
 record, case-local, with the origin word \code{assumed}.  Cases: \code{tutorials/steady/power/rankine05\_condensing\_cycle},
 \code{tutorials/steady/heat/hxWorkflow2\_rate\_designed} and \code{hxWorkflow2b\_rate\_designed\_dittus\_boelter},
 \code{tutorials/steady/flash/vlle01\_waterButanol} and \code{vlle13} to \code{vlle16}, \code{tutorials/steady/distillation/column14\_klemola\_c4\_splitter}.
-Chapter: \code{tool=logic-and-measurement} of the EduTools Guide.
+Two more exhibits read where an assumption changes the answer in kind.  Near the critical point the volumes of three equations of state
+(SRK, Peng--Robinson, PC-SAFT) agree at a low-pressure state of water and spread by a factor of about two at 650\,K and 230\,bar, where the reference
+equation has one density root and PC-SAFT returns two (case \code{tutorials/props/compare/eosLadder01\_water\_methane\_against\_reference}; the
+percentage against the reference density waits for the molar-mass key of the engine's output).  For a sodium chloride brine the Davies law, which the
+engine's advisory calls indicative beyond an ionic strength of about one half, follows Pitzer--HMW closely when dilute and departs from it by a factor of
+several at 4 to 6\,mol/kg; Pitzer--HMW is itself held to the measured coefficients of Hamer and Wu (cases
+\code{tutorials/props/electrolyte/davies01\_band\_edge}, \code{pitzer\_gamma\_hamer\_wu}).  Chapter: \code{tool=logic-and-measurement} of the EduTools Guide.
 
 \section{Isothermal flash, vapour--liquid}\label{ch:flash}
 

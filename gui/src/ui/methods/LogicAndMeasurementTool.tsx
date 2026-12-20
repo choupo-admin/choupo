@@ -37,6 +37,7 @@ import {
   CASES, ETA_CASE, ETA_GUESS, EXHIBIT_TAGS, TABLE, TAG_WORDS, agreementSpreadPct, anchoredCases, ceilingWork, etaRows,
   guessShortfallPct, handAnchors, hxRatios, hxRows, lawOf, lawRowsOf, modelRows, pairRows, plantAnchors, productChangePct,
   relPct, scaleChangePct, turbineRefusal, wilsonRefusal, workAtEta, RANKINE_WITNESS,
+  daviesAdvisory, daviesRows, eosReference, eosRows, eosSpread, hamerWu, problemSolutions,
   type AnchorLine, type ExhibitId, type LawRow, type RecordedRun,
 } from "./logicAndMeasurementFacts.js";
 import { LOGIC_LIMITS, LOGIC_OPENING, LOGIC_STEPS } from "./logicAndMeasurementLesson.js";
@@ -329,6 +330,65 @@ export function RecallCard(): JSX.Element {
   );
 }
 
+// ---- step 8 ------------------------------------------------------------------------------------------
+
+export function EosCard(): JSX.Element {
+  const rows = eosRows(); const ref = eosReference();
+  return (
+    <Frame id="critical-point" tag="criticalPoint" title="Example 8. Three equations of state far from and near the critical point (golden rows)" run={rec(CASES.eosLadder)}
+      arithmetic="the largest volume over the smallest among the three equations at each state">
+      {SIMPLE(["equation", "volume at the low-pressure state, m3/mol", "volume at the near-critical state, m3/mol", "roots at the near-critical state"], "eos",
+        rows.map((r) => ({ key: r.label, by: "engine", cells: [r.label, g6(r.v450), g6(r.v650), String(r.roots650)] })))}
+      <Text size="xs" mt={4} data-eos-spread="">
+        Largest volume over smallest: {g4(eosSpread("v450"))} at the low-pressure state, {g4(eosSpread("v650"))} at the near-critical state (page).
+        The reference equation finds {g3(ref.roots650)} density root there ({g6(ref.rho650)} kg/m3) and {g3(ref.roots450)} at the low-pressure state (engine).
+      </Text>
+    </Frame>
+  );
+}
+
+// ---- step 9 ------------------------------------------------------------------------------------------
+
+export function DaviesCard(): JSX.Element {
+  const rows = daviesRows(); const hw = hamerWu();
+  return (
+    <Frame id="electrolyte-range" tag="electrolyteRange" title="Example 9. Sodium in NaCl brines, the simple law against Pitzer-HMW (golden rows)" run={rec(CASES.davies)}
+      arithmetic="the coefficient of the simple law over that of Pitzer-HMW at each molality">
+      {SIMPLE(["molality, mol/kg", "ionic strength, mol/kg", "simple law", "Pitzer-HMW", "ratio (page)"], "davies",
+        rows.map((r) => ({ key: r.m, by: "engine", cells: [r.m, g4(r.I), g6(r.davies), g6(r.hmw), g4(r.ratio)] })))}
+      <Text size="xs" mt={4} data-advisory="">The engine's own advisory, printed when the case reads the simple law:</Text>
+      <Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }} data-advisory-text="">{daviesAdvisory()}</Text>
+      <Text size="xs" mt={4} data-held="">
+        Pitzer-HMW is held to {g3(hw.nMeasured)} measured coefficients of Hamer and Wu with a mean deviation of {g3(hw.aadPct)} % (engine, a fit-consistency row).
+      </Text>
+    </Frame>
+  );
+}
+
+// ---- the open problems ------------------------------------------------------------------------------
+
+export function ProblemsCard(): JSX.Element {
+  const sol = problemSolutions();
+  return (
+    <Stack gap="sm" data-problems="">
+      <OriginMark of="page" arithmetic="the arithmetic of the chapter's rows evaluated on the numbers of each statement" note="the solutions are the page's arithmetic on engine rows" />
+      {LOGIC_PROBLEMS.map((p) => (
+        <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
+          <Title order={5}>Problem {p.n}. {p.title}</Title>
+          <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
+          <details data-problem-solution="" style={{ marginTop: 6 }}>
+            <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }}>Worked solution</summary>
+            <Stack gap={2} mt={4}>
+              {sol[p.n]!.lines.map((l) => <Text key={l} size="sm">{l}</Text>)}
+              <Text size="sm" c="dimmed">Where it goes wrong. {sol[p.n]!.error}</Text>
+            </Stack>
+          </details>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
+
 // ---- the document ------------------------------------------------------------------------------------
 
 export function logicBlocks(parts: Record<string, React.ReactNode>): LessonBlock[] {
@@ -369,7 +429,7 @@ export function LogicAndMeasurementTool({ results }: { results?: LogicRuns } = {
       laws: <LawsCard />, closures: <ClosuresCard />, units: <UnitsCard />,
       efficiency: <EfficiencyCard eta={eta} setEta={setEta} run={etaRun} busy={isLive && run.busy} />,
       correlation: <CorrelationCard />, "three-values": <ThreeValuesCard />, "pair-strength": <PairCard />,
-      anchors: <AnchorsCard />, recall: <RecallCard />,
+      "critical-point": <EosCard />, "electrolyte-range": <DaviesCard />, anchors: <AnchorsCard />, recall: <RecallCard />, problems: <ProblemsCard />,
     }),
   };
   return <LessonDocument tool="logic-and-measurement" doc={doc} />;

@@ -96,13 +96,14 @@ export const CURRICULUM_TREE: TreeNode =
   children: [
     {
       id: "how-choupo-works", title: "How Choupo works",
-      line: "The case a run reads and the log it writes: the two pages to open before any other.",
-      intro: "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Two chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, and the run log.",
+      line: "The case a run reads, the log it writes and what the result is worth: the pages to open first.",
+      intro: "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Three chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, the run log, and what the verdicts of a run prove and what the numbers only assume.",
       entry: "case-assembly",
       accent: "How Choupo works",
       children: [
         { tool: "case-assembly", label: "Case", why: "Folders, grammar, order of reading and record precedence of a case." },
         { tool: "run-log", label: "Run log", why: "Header, unit traces, verdicts and exit codes of an engine run." },
+        { tool: "logic-and-measurement", label: "Proof and assumption", why: "The verdicts of the laws that hold for any input, the assumed numbers that only a measurement gives, and where the band breaks." },
       ],
     },
     {
@@ -110,6 +111,9 @@ export const CURRICULUM_TREE: TreeNode =
       line: "Boundary, streams, basis, unknowns and specifications before any equation is solved.",
       entry: "process-formulation",
       accent: "Modelling & scale-up",
+      seeAlso: [
+        { tool: "logic-and-measurement", why: "Closure is not validity: a decanter whose every balance closes while the second liquid is lost." },
+      ],
       children: [
         { tool: "process-formulation", label: "Process formulation", why: "Boundary, streams, basis, unknowns, specifications and closure, on a tank with two feeds and one outlet." },
         {
@@ -729,6 +733,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "sentence-to-decision", label: "Fit and verdict", why: "Fit, held-out test and verdict of a binary pair, run live." },
           ],
           seeAlso: [
+            { tool: "logic-and-measurement", why: "What a run proves for any input and what only a measurement gives, before any fit is read." },
             { tool: "sle-pair", why: "NRTL pair fitted to the solubility of a solid." },
             { tool: "database-to-parameters", why: "Regress an NRTL pair on measured bubble points, and grade it." },
             { tool: "salt-mixing", why: "Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility." },

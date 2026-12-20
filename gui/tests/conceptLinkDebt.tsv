@@ -96,3 +96,10 @@ product-to-investment	internal-rate-of-return	debt	C525 K2: the home of this con
 economics-errors	internal-rate-of-return	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
 product-to-investment	payback-time	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
 column-design	payback-time	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+logic-and-measurement	tie-line	debt	C656 L2: the mention is in a limit's text, where no mark is drawn; the next edit moves it into a step and marks it
+logic-and-measurement	convergence-criterion	other-sense	the tolerance of a law's verdict in the laws file, not the tolerance of an iteration
+logic-and-measurement	transfer-unit	other-sense	the transfer units of a heat exchanger read as an effectiveness curve, not those of a mass-transfer column
+logic-and-measurement	mass-transfer-coefficient	other-sense	the film coefficient of heat transfer in a tube, not a mass-transfer coefficient
+pinch-composite	model-assumption	debt	C656 L2: the home of this concept is new (logic-and-measurement); the mention should link and the next edit of the chapter marks it
+batch-adsorption	model-assumption	debt	C656 L2: the home of this concept is new (logic-and-measurement); the mention should link and the next edit of the chapter marks it
+calculated-to-bought	model-assumption	debt	C656 L2: the home of this concept is new (logic-and-measurement); the mention should link and the next edit of the chapter marks it

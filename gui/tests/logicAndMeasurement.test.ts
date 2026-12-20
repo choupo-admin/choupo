@@ -43,9 +43,11 @@ import { KNOBS } from "../src/ui/methods/rankineCycleFacts.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import {
   CASES, EXHIBIT_TAGS, PAIR_CASES, TABLE, agreementSpreadPct, anchorRowsOf, anchoredCases, certificateWord, ceilingWork, etaRows,
-  gold, guessShortfallPct, handAnchors, hxRatios, lawOf, lawRowsOf, pairRows, plantAnchors, productChangePct, turbineRefusal, workAtEta,
+  gold, guessShortfallPct, daviesRows, eosReference, eosRows, eosSpread, hamerWu, problemSolutions, daviesAdvisory, handAnchors, hxRatios, lawOf, lawRowsOf, pairRows, plantAnchors, productChangePct, turbineRefusal, workAtEta,
 } from "../src/ui/methods/logicAndMeasurementFacts.js";
 import { LOGIC_LIMITS, LOGIC_STEPS } from "../src/ui/methods/logicAndMeasurementLesson.js";
+import { LOGIC_PROBLEMS, LOGIC_QUIZ } from "../src/ui/methods/logicAndMeasurementQuiz.js";
+import { CURRICULUM_TREE } from "../src/ui/methods/curriculumTree.js";
 import { LogicAndMeasurementTool, type LogicRuns } from "../src/ui/methods/LogicAndMeasurementTool.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -199,5 +201,59 @@ describe("logic-and-measurement: the knob, the tags and the wiring", () => {
     expect(ids).toEqual(["law-verdict", "model-assumption", "validation-anchor"]);
     for (const s of LOGIC_STEPS) for (const d of s.defines ?? []) for (const term of d.terms) expect(["holds", "assumption", "verdict", "anchor"]).not.toContain(term);
     expect(LOGIC_LIMITS.length).toBeGreaterThan(3);
+  });
+});
+
+describe("logic-and-measurement: steps 8 and 9, the quiz and the place in the tree", () => {
+  it("(g1) near the critical point the equations spread and the roots differ; far from it they agree", () => {
+    expect(eosSpread("v450")!).toBeLessThan(1.01);
+    expect(eosSpread("v650")!).toBeGreaterThan(2);
+    const rows = eosRows();
+    expect(rows.map((r) => r.roots650)).toEqual([1, 1, 2]);
+    const ref = eosReference();
+    expect(ref.roots650).toBe(1);
+    expect(ref.rho650!).toBeCloseTo(388.4927, 3);
+  });
+  it("(g2) the simple law follows Pitzer-HMW when dilute and departs from it in a brine; the advisory is the engine's line", () => {
+    const rows = daviesRows();
+    expect(Math.abs(rows[0]!.ratio! - 1)).toBeLessThan(0.002);
+    expect(rows[rows.length - 1]!.ratio!).toBeGreaterThan(3);
+    expect(daviesAdvisory()).toContain("indicative beyond");
+    expect(daviesAdvisory()).toContain("0.5 mol/kg");
+  });
+  it("(g3) one number: Pitzer-HMW at one molal is the value of the fit-consistency case, and the fit is a few parts in a thousand", () => {
+    const hw = hamerWu();
+    const one = daviesRows().find((r) => r.m === "1.0")!;
+    expect(one.hmw!).toBeCloseTo(hw.gamma1m!, 5);
+    expect(hw.aadPct!).toBeLessThan(0.2);
+    expect(hw.nMeasured!).toBeGreaterThan(5);
+  });
+  it("(g4) the quiz keys are computed from the rows and the problems have worked solutions", () => {
+    expect(LOGIC_QUIZ).toHaveLength(5);
+    const q2 = LOGIC_QUIZ.find((q) => q.id === "work-at-half")!;
+    expect(q2.options[q2.correct]).toContain(String(Number(workAtEta(0.5)!.toPrecision(4))));
+    expect(q2.options[0]).not.toBe(q2.options[q2.correct]);
+    for (const q of LOGIC_QUIZ) for (const n of q.steps) expect(LOGIC_STEPS.some((s) => s.n === n)).toBe(true);
+    const sol = problemSolutions();
+    expect(LOGIC_PROBLEMS.map((p) => p.n)).toEqual([1, 2, 3]);
+    for (const p of LOGIC_PROBLEMS) expect(sol[p.n]!.lines.length).toBeGreaterThanOrEqual(3);
+    expect(sol[2]!.lines.join(" ")).toContain("outside the window");
+  });
+  it("(g5) the chapter is the third child of How Choupo works, live, with the node's line and intro saying three", () => {
+    const node = CURRICULUM_TREE.children.find((n) => "id" in n && n.id === "how-choupo-works") as { children: { tool?: string }[]; line: string; intro: string; entry: string };
+    expect(node.children.map((c) => c.tool)).toEqual(["case-assembly", "run-log", "logic-and-measurement"]);
+    expect(node.entry).toBe("case-assembly");
+    expect(node.intro).toContain("Three chapters");
+    expect(node.line).not.toContain("two pages");
+    expect(METHOD_TOOLS.find((m) => m.id === "logic-and-measurement")!.status).toBe("live");
+    expect(LOGIC_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  });
+  it("(g6) the tool draws the two new exhibits with their tags, the quiz and the problems", () => {
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(LogicAndMeasurementTool as (p: { results?: LogicRuns }) => JSX.Element, { results: { eta: null } })));
+    expect(html).toContain('data-card="critical-point"');
+    expect(html).toContain('data-card="electrolyte-range"');
+    for (const q of LOGIC_QUIZ) expect(html).toContain(`data-quiz-question="${q.id}"`);
+    for (const p of LOGIC_PROBLEMS) expect(html).toContain(`data-problem="${p.n}"`);
+    expect(html).toContain('data-tag="assumes"');
   });
 });

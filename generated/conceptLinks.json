@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 172,
-  "linkCount": 1208,
-  "chapterCount": 150,
+  "conceptCount": 175,
+  "linkCount": 1222,
+  "chapterCount": 151,
   "concepts": [
     {
       "id": "exact-differential",
@@ -718,6 +718,10 @@
           "marks": 1
         },
         {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
           "tool": "column-case-study",
           "marks": 1
         },
@@ -798,6 +802,10 @@
         {
           "tool": "tank-response",
           "marks": 2
+        },
+        {
+          "tool": "logic-and-measurement",
+          "marks": 1
         },
         {
           "tool": "local-balance",
@@ -1002,6 +1010,10 @@
           "marks": 1
         },
         {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
           "tool": "reaction-equilibrium",
           "marks": 1
         },
@@ -1123,6 +1135,10 @@
         },
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "logic-and-measurement",
           "marks": 1
         },
         {
@@ -2069,6 +2085,10 @@
           "marks": 1
         },
         {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 2
         },
@@ -2453,6 +2473,10 @@
         },
         {
           "tool": "process-formulation",
+          "marks": 1
+        },
+        {
+          "tool": "logic-and-measurement",
           "marks": 1
         },
         {
@@ -2888,6 +2912,46 @@
       ]
     },
     {
+      "id": "law-verdict",
+      "name": "Law verdict",
+      "terms": [
+        "law verdict",
+        "verdict of the laws"
+      ],
+      "not": [],
+      "tool": "logic-and-measurement",
+      "toolLabel": "Proof and assumption",
+      "key": "one-run-five-verdicts",
+      "title": "One run, five verdicts",
+      "linkedFrom": []
+    },
+    {
+      "id": "model-assumption",
+      "name": "Declared assumption",
+      "terms": [
+        "declared assumption"
+      ],
+      "not": [],
+      "tool": "logic-and-measurement",
+      "toolLabel": "Proof and assumption",
+      "key": "an-assumed-efficiency",
+      "title": "An assumed efficiency",
+      "linkedFrom": []
+    },
+    {
+      "id": "validation-anchor",
+      "name": "Validation anchor",
+      "terms": [
+        "anchor row"
+      ],
+      "not": [],
+      "tool": "logic-and-measurement",
+      "toolLabel": "Proof and assumption",
+      "key": "what-only-a-measurement-gives",
+      "title": "What only a measurement gives",
+      "linkedFrom": []
+    },
+    {
       "id": "nucleate-boiling",
       "name": "Nucleate boiling",
       "terms": [
@@ -3305,6 +3369,10 @@
           "marks": 1
         },
         {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
           "tool": "bjerrum",
           "marks": 1
         },
@@ -3356,6 +3424,10 @@
       "linkedFrom": [
         {
           "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "logic-and-measurement",
           "marks": 1
         },
         {
@@ -3580,6 +3652,10 @@
       "key": "a-feed-two-products-and-the-two-numbers-asked-of-them",
       "title": "A feed, two products and the two numbers asked of them",
       "linkedFrom": [
+        {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
         {
           "tool": "column-case-study",
           "marks": 1
@@ -4906,6 +4982,10 @@
           "marks": 1
         },
         {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
           "tool": "salt-mixing",
           "marks": 1
         },
@@ -5592,6 +5672,10 @@
           "marks": 1
         },
         {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
           "tool": "reboiler-condenser-choice",
           "marks": 1
         },
@@ -5937,6 +6021,10 @@
       "linkedFrom": [
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "logic-and-measurement",
           "marks": 1
         },
         {
@@ -7220,6 +7308,10 @@
       "title": "Tangent-plane distance",
       "linkedFrom": [
         {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
           "tool": "column-case-study",
           "marks": 1
         },
@@ -7296,6 +7388,10 @@
         },
         {
           "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
+          "tool": "logic-and-measurement",
           "marks": 1
         },
         {
@@ -8649,6 +8745,69 @@
         {
           "concept": "steady-state",
           "in": "Integrator or self-regulating: the outlet law decides"
+        }
+      ]
+    },
+    {
+      "tool": "logic-and-measurement",
+      "label": "Proof and assumption",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "element-balance",
+          "in": "One run, five verdicts"
+        },
+        {
+          "concept": "system-boundary",
+          "in": "Mass and elements: what goes in comes out"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Mass and elements: what goes in comes out"
+        },
+        {
+          "concept": "balance-closure",
+          "in": "Mass and elements: what goes in comes out"
+        },
+        {
+          "concept": "nusselt-number",
+          "in": "A correlation"
+        },
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "A correlation"
+        },
+        {
+          "concept": "phase-rule",
+          "in": "Where the band breaks: the number of phases"
+        },
+        {
+          "concept": "tangent-plane-distance",
+          "in": "Where the band breaks: the number of phases"
+        },
+        {
+          "concept": "critical-point",
+          "in": "Where the band breaks: near the critical point"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "Where the band breaks: near the critical point"
+        },
+        {
+          "concept": "pitzer-equations",
+          "in": "Where the band breaks: an electrolyte outside its range"
+        },
+        {
+          "concept": "molality",
+          "in": "Where the band breaks: an electrolyte outside its range"
+        },
+        {
+          "concept": "ionic-strength",
+          "in": "Where the band breaks: an electrolyte outside its range"
+        },
+        {
+          "concept": "purity",
+          "in": "What only a measurement gives"
         }
       ]
     },
