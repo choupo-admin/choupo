@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2167,
+  "cases": 2168,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 52
@@ -22593,6 +22593,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/batch/drying/dryer04_two_rooms": {
+   "application": "choupoBatch",
+   "unitTypes": [
+    "batchDryer"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/batch/electrodialysis/edbatch01_constant_current": {
    "application": "choupoBatch",
    "unitTypes": [
@@ -35519,6 +35533,7 @@
     "tutorials/batch/drying/dryer01_sucrose_tray",
     "tutorials/batch/drying/dryer02_characteristic_curves",
     "tutorials/batch/drying/dryer03_solid_temperature",
+    "tutorials/batch/drying/dryer04_two_rooms",
     "tutorials/batch/electrodialysis/edbatch01_constant_current",
     "tutorials/batch/electrodialysis/edbatch02_constant_voltage",
     "tutorials/batch/electrodialysis/edbatch03_multiionic_split",
@@ -37744,7 +37759,8 @@
    "batchDryer": [
     "tutorials/batch/drying/dryer01_sucrose_tray",
     "tutorials/batch/drying/dryer02_characteristic_curves",
-    "tutorials/batch/drying/dryer03_solid_temperature"
+    "tutorials/batch/drying/dryer03_solid_temperature",
+    "tutorials/batch/drying/dryer04_two_rooms"
    ],
    "batchElectrodialysis": [
     "tutorials/batch/electrodialysis/edbatch01_constant_current",
@@ -41101,6 +41117,7 @@
     "tutorials/batch/drying/dryer01_sucrose_tray",
     "tutorials/batch/drying/dryer02_characteristic_curves",
     "tutorials/batch/drying/dryer03_solid_temperature",
+    "tutorials/batch/drying/dryer04_two_rooms",
     "tutorials/batch/electrodialysis/edbatch01_constant_current",
     "tutorials/batch/electrodialysis/edbatch02_constant_voltage",
     "tutorials/batch/electrodialysis/edbatch03_multiionic_split",

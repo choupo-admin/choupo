@@ -1,0 +1,18 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+application   choupoBatch;
+description   "Two equal trays of wet sugar in two rooms at 25 C, one dry and one humid: which dries first, and how dry each can get";
+
+verbosity     3;
+
+startTime       0;        // s
+endTime         21600;    // s   (6 h: both trays reach their floors)
+deltaT          5.0;      // s   (RK4; the slowest falling-rate constant is
+                          //      far above this step)
+writeInterval   300;      // s

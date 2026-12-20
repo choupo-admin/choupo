@@ -162,10 +162,12 @@ describe("sequences of simple columns and the two measures, against hand calcula
     near(topVapour(1.5, 84.5), 211.25, 1e-12);
     near(dutyPerVapour(1000, 100), 36, 1e-12);
   });
-  it("the record's own envelope differs from the first-law duty (the constant-molar-overflow record)", () => {
+  it("the record's own envelope equals the first-law duty once column23 runs fullMESH (the stage balances close)", () => {
+    //  re-recorded 2026-12-20 on the solver change: the constant-molar-overflow record had the envelope 36 % above the duty
     const b = RECORD.column23.base;
-    expect(Math.abs(b.Qreb_extractive_envelope_kW! - b.Qreb_extractive_kW!)).toBeGreaterThan(0.1 * b.Qreb_extractive_kW!);
+    expect(Math.abs(b.Qreb_extractive_envelope_kW! - b.Qreb_extractive_kW!)).toBeLessThan(1e-3 * b.Qreb_extractive_kW!);
   });
+
 });
 
 describe("the structural finding: the extractive plant's solvent rate is the tear's seed", () => {
@@ -218,24 +220,27 @@ describe("what the sweeps show", () => {
     for (let i = 1; i < sc.length; ++i)
       expect(sc[i]!.N_theoretical!, "Gilliland falls with R").toBeLessThan(sc[i - 1]!.N_theoretical!);
   });
-  it("recovery column: the reflux the procedure picks (near 1.2 R_min) cuts the reboiler and keeps the plant's purity", () => {
+  it("recovery column: the procedure's point (R 0.5, feed stage 5) does not converge under fullMESH; the neighbouring feed stage cuts the reboiler and loses purity", () => {
     const rmin = shortcutRows()[0]!.R_min!;
     const proc = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === 5)!;
-    expect(didConverge(proc)).toBe(true);
-    const mult = proc.R2! / rmin;
+    expect(didConverge(proc), "recorded as failed, never dropped").toBe(false);
+    expect(proc.failed).toBeTruthy();
+    const near10 = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === 10)!;
+    expect(didConverge(near10)).toBe(true);
+    const mult = near10.R2! / rmin;
     expect(mult).toBeGreaterThan(1.1);
     expect(mult).toBeLessThan(1.4);
     const ship = shippedRecovery();
-    expect(proc.Qreb_recovery_kW!).toBeLessThan(0.8 * ship.Qreb_recovery_kW!);
-    near(proc.xD_ethanol!, ship.xD_ethanol!, 1e-3, "plant purity");
+    expect(near10.Qreb_recovery_kW!).toBeLessThan(0.8 * ship.Qreb_recovery_kW!);
+    expect(near10.xD_ethanol!).toBeLessThan(ship.xD_ethanol!);
+    expect(near10.water_in_recycle!).toBeGreaterThan(ship.water_in_recycle!);
   });
   it("recovery column: a feed stage too low costs the plant its purity", () => {
     const low = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === 15);
-    const good = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === 5)!;
-    if (low && didConverge(low)) {
-      expect(low.xD_ethanol!).toBeLessThan(good.xD_ethanol!);
-      expect(low.water_in_recycle!).toBeGreaterThan(good.water_in_recycle!);
-    }
+    const good = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === 10)!;
+    expect(low && didConverge(low)).toBe(true);
+    expect(low!.xD_ethanol!).toBeLessThan(good.xD_ethanol!);
+    expect(low!.water_in_recycle!).toBeGreaterThan(good.water_in_recycle!);
   });
 });
 
