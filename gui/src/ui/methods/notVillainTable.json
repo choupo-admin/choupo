@@ -36,13 +36,13 @@
     "kpi",
     "splitter",
     "Q_condenser_kW",
-    -10152.968018
+    -10526.224954
    ],
    [
     "kpi",
     "splitter",
     "Q_reboiler_kW",
-    9762.21885039
+    10125.6001184
    ],
    [
     "kpi",
@@ -54,13 +54,13 @@
     "kpi",
     "splitter",
     "T_bottom",
-    335.085238048
+    335.085203347
    ],
    [
     "kpi",
     "splitter",
     "T_top",
-    319.767242057
+    319.767242477
    ],
    [
     "kpi",
@@ -84,67 +84,67 @@
     "kpi",
     "splitter",
     "x_B_HK",
-    0.982482074068
+    0.982479883087
    ],
    [
     "kpi",
     "splitter",
     "x_D_LK",
-    0.924342416452
+    0.924335820102
    ],
    [
     "utility",
     "splitter",
     "heating.steamLP.duty_kW",
-    9762.21885039
+    10125.6001184
    ],
    [
     "utility",
     "splitter",
     "heating.steamLP.T",
-    335.085238048
+    335.085203347
    ],
    [
     "utility",
     "splitter",
     "heating.steamLP.kg_s",
-    4.46579087392
+    4.63202201206
    ],
    [
     "utility",
     "splitter",
     "heating.steamLP.eur_h",
-    421.727854337
+    437.425925113
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.duty_kW",
-    -10152.968018
+    -10526.224954
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.T",
-    319.767242057
+    319.767242477
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.kg_s",
-    242.893971723
+    251.823563493
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.eur_h",
-    14.6202739459
+    15.1577639338
    ],
    [
     "stream",
     "bottoms",
     "T",
-    335.085238048
+    335.085203347
    ],
    [
     "stream",
@@ -162,19 +162,19 @@
     "boundary",
     "global",
     "H_feeds_kW",
-    -17635.8745491
+    -17713.3254781
    ],
    [
     "boundary",
     "global",
     "Q_boundary_kW",
-    -390.749167616
+    -400.624835634
    ],
    [
     "boundary",
     "global",
     "H_products_kW",
-    -18026.6237167
+    -18113.9503137
    ],
    [
     "boundary",
@@ -198,37 +198,37 @@
     "stream",
     "distillate",
     "nButane",
-    0.00011286774745
+    0.000117660685922
    ],
    [
     "stream",
     "bottoms",
     "isoButane",
-    0.00414787677173
+    0.00415089214054
    ],
    [
     "stream",
     "distillate",
     "isoButane",
-    0.924342416452
+    0.924335820102
    ],
    [
     "stream",
     "bottoms",
     "nButane",
-    0.982482074068
+    0.982479883087
    ],
    [
     "kpi",
     "splitter",
     "refluxSubcooling_K",
-    26.4026705028
+    26.4027288896
    ],
    [
     "boundary",
     "global",
     "residual_denom_kW",
-    19915.1868684
+    20651.8250724
    ],
    [
     "kpi",
@@ -258,13 +258,13 @@
     "stream",
     "boilup",
     "F",
-    0.53724454662
+    0.537527909718
    ],
    [
     "stream",
     "boilup",
     "T",
-    335.085238048
+    335.085203347
    ],
    [
     "stream",
@@ -288,7 +288,7 @@
     "stream",
     "overhead",
     "T",
-    319.767242057
+    319.767242477
    ],
    [
     "stream",
@@ -306,37 +306,37 @@
     "stream",
     "sumpLiquid",
     "F",
-    0.623546602453
+    0.623829965552
    ],
    [
     "stream",
     "sumpLiquid",
     "T",
-    334.938680455
+    334.938625601
    ],
    [
     "kpi",
     "splitter",
     "Q_condenserCondensing_kW",
-    -8332.02398618
+    -8705.27698807
    ],
    [
     "kpi",
     "splitter",
     "Q_condenserSubcooling_kW",
-    -1820.94403183
+    -1820.94796592
    ],
    [
     "kpi",
     "splitter",
     "V_boilup_kmol_h",
-    1934.08036783
+    1935.10047499
    ],
    [
     "kpi",
     "splitter",
     "boilupRatio",
-    6.22516510681
+    6.22844849439
    ],
    [
     "kpi",
@@ -354,7 +354,13 @@
     "kpi",
     "splitter",
     "refluxInternalToExternal",
-    1.22222115332
+    1.2107821657
+   ],
+   [
+    "kpi",
+    "splitter",
+    "Q_reboiler_ownEnvelope_kW",
+    10125.6001184
    ]
   ],
   "column44_klemola_mvr": [
@@ -368,7 +374,7 @@
     "stream",
     "bottoms",
     "T",
-    335.085238048
+    335.085203347
    ],
    [
     "stream",
@@ -416,7 +422,7 @@
     "stream",
     "ovhHot",
     "T",
-    341.516340374
+    341.516558025
    ],
    [
     "stream",
@@ -428,7 +434,7 @@
     "stream",
     "ovhLetdown",
     "T",
-    318.551392543
+    318.53382614
    ],
    [
     "stream",
@@ -482,7 +488,7 @@
     "kpi",
     "mvrCompressor",
     "T_out",
-    341.516340374
+    341.516558025
    ],
    [
     "kpi",
@@ -518,13 +524,13 @@
     "kpi",
     "mvrCompressor",
     "dS_gen",
-    1.12976602054
+    1.13117018349
    ],
    [
     "kpi",
     "mvrCompressor",
     "dT",
-    21.7490983735
+    21.7493160249
    ],
    [
     "kpi",
@@ -572,7 +578,7 @@
     "kpi",
     "mvrValve",
     "Q_out",
-    0.371895871381
+    0.358853525023
    ],
    [
     "kpi",
@@ -584,7 +590,7 @@
     "kpi",
     "mvrValve",
     "T_out",
-    318.551392543
+    318.53382614
    ],
    [
     "kpi",
@@ -596,7 +602,7 @@
     "kpi",
     "mvrValve",
     "dT",
-    -21.6093229042
+    -21.6268893065
    ],
    [
     "kpi",
@@ -608,13 +614,13 @@
     "kpi",
     "mvrValve",
     "rho_L_out",
-    520.808051653
+    520.812335646
    ],
    [
     "kpi",
     "mvrValve",
     "rho_V_out",
-    16.4018881654
+    16.3997180858
    ],
    [
     "kpi",
@@ -626,25 +632,25 @@
     "kpi",
     "mvrValve",
     "rho_out",
-    75.5065692156
+    78.2508165458
    ],
    [
     "kpi",
     "mvrValve",
     "vf",
-    0.193744883956
+    0.185803654068
    ],
    [
     "kpi",
     "mvrValve",
     "volumeRatio",
-    6.44924507099
+    6.22307077213
    ],
    [
     "kpi",
     "mvrValve",
     "x_mass_out",
-    0.191770969961
+    0.183880303515
    ],
    [
     "kpi",
@@ -662,31 +668,31 @@
     "kpi",
     "reboilerCoil",
     "Q",
-    -7468908.9219
+    -7842613.53668
    ],
    [
     "kpi",
     "reboilerCoil",
     "Q_kW",
-    -7468.9089219
+    -7842.61353668
    ],
    [
     "kpi",
     "reboilerCoil",
     "Q_latent_kW",
-    -7339.56855396
+    -7713.29055021
    ],
    [
     "kpi",
     "reboilerCoil",
     "Q_sensible_kW",
-    -129.340367942
+    -129.32298647
    ],
    [
     "kpi",
     "reboilerCoil",
     "T_in",
-    341.516340374
+    341.516558025
    ],
    [
     "kpi",
@@ -704,7 +710,7 @@
     "kpi",
     "reboilerCoil",
     "vf_in",
-    0.995519918594
+    0.995796400106
    ],
    [
     "kpi",
@@ -746,7 +752,7 @@
     "kpi",
     "refluxSubcooler",
     "T_in",
-    318.551392543
+    318.53382614
    ],
    [
     "kpi",
@@ -758,7 +764,7 @@
     "kpi",
     "refluxSubcooler",
     "dT",
-    -26.9013930593
+    -26.8838266569
    ],
    [
     "kpi",
@@ -782,31 +788,31 @@
     "kpi",
     "splitter",
     "Q_condenserCondensing_kW",
-    -8332.02398618
+    -8705.27698807
    ],
    [
     "kpi",
     "splitter",
     "Q_condenserSubcooling_kW",
-    -1820.94403183
+    -1820.94796592
    ],
    [
     "kpi",
     "splitter",
     "Q_condenser_kW",
-    -10152.968018
+    -10526.224954
    ],
    [
     "kpi",
     "splitter",
     "Q_reboiler_kW",
-    9762.21885039
+    10125.6001184
    ],
    [
     "kpi",
     "splitter",
     "Q_reboiler_ownEnvelope_kW",
-    9762.21885039
+    10125.6001184
    ],
    [
     "kpi",
@@ -818,25 +824,25 @@
     "kpi",
     "splitter",
     "T_bottom",
-    335.085238048
+    335.085203347
    ],
    [
     "kpi",
     "splitter",
     "T_top",
-    319.767242057
+    319.767242477
    ],
    [
     "kpi",
     "splitter",
     "V_boilup_kmol_h",
-    1934.08036783
+    1935.10047499
    ],
    [
     "kpi",
     "splitter",
     "boilupRatio",
-    6.22516510681
+    6.22844849439
    ],
    [
     "kpi",
@@ -872,13 +878,13 @@
     "kpi",
     "splitter",
     "refluxInternalToExternal",
-    1.22222115332
+    1.2107821657
    ],
    [
     "kpi",
     "splitter",
     "refluxSubcooling_K",
-    26.4026705028
+    26.4027288896
    ],
    [
     "kpi",
@@ -908,43 +914,43 @@
     "kpi",
     "splitter",
     "x_B_HK",
-    0.982482074068
+    0.982479883087
    ],
    [
     "kpi",
     "splitter",
     "x_D_LK",
-    0.924342416452
+    0.924335820102
    ],
    [
     "boundary",
     "global",
     "H_feeds_kW",
-    -79896.4804723
+    -79973.9314012
    ],
    [
     "boundary",
     "global",
     "Q_boundary_kW",
-    -10543.5462782
+    -10927.126561
    ],
    [
     "boundary",
     "global",
     "H_products_kW",
-    -90440.1968437
+    -90900.7760545
    ],
    [
     "boundary",
     "global",
     "residual_kW",
-    0.170093274588
+    -0.281907755882
    ],
    [
     "boundary",
     "global",
     "residual_denom_kW",
-    31576.8076016
+    32687.1504204
    ],
    [
     "boundary",
@@ -956,7 +962,7 @@
     "utility",
     "reboilerCoil",
     "cooling.coolingWater.duty_kW",
-    -7468.9089219
+    -7842.61353668
    ],
    [
     "utility",
@@ -968,13 +974,13 @@
     "utility",
     "reboilerCoil",
     "cooling.coolingWater.kg_s",
-    178.682031625
+    187.622333413
    ],
    [
     "utility",
     "reboilerCoil",
     "cooling.coolingWater.eur_h",
-    10.7552288475
+    11.2933634928
    ],
    [
     "utility",
@@ -1004,49 +1010,49 @@
     "utility",
     "splitter",
     "heating.steamLP.duty_kW",
-    9762.21885039
+    10125.6001184
    ],
    [
     "utility",
     "splitter",
     "heating.steamLP.T",
-    335.085238048
+    335.085203347
    ],
    [
     "utility",
     "splitter",
     "heating.steamLP.kg_s",
-    4.46579087392
+    4.63202201206
    ],
    [
     "utility",
     "splitter",
     "heating.steamLP.eur_h",
-    421.727854337
+    437.425925113
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.duty_kW",
-    -10152.968018
+    -10526.224954
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.T",
-    319.767242057
+    319.767242477
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.kg_s",
-    242.893971723
+    251.823563493
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.eur_h",
-    14.6202739459
+    15.1577639338
    ],
    [
     "utility",
@@ -1076,39 +1082,39 @@
  },
  "readme": {
   "primary_kW": [
-   11485.0,
-   4494.0
+   11912.0,
+   4482.0
   ],
-  "primary_saving_pct": -60.9,
+  "primary_saving_pct": -62.4,
   "exergyPurchased_kW": [
-   2491.0,
-   1340.0
+   2584.0,
+   1337.0
   ],
-  "exergyPurchased_saving_pct": -46.0,
+  "exergyPurchased_saving_pct": -48.0,
   "etaII_pct": [
-   7.6,
+   7.3,
    14.1
   ],
-  "COP": 9.9,
-  "steamTrim_kW": 2293.3,
-  "steamTrim_pct": 23.5,
+  "COP": 10.4,
+  "steamTrim_kW": 2283.0,
+  "steamTrim_pct": 22.5,
   "Wsepmin_kW": 188.6,
   "etaII_plantRow": 0.25,
   "destroyed_kW": {
-   "column": 1137.3,
-   "compressor": 165.5,
-   "coil": -46.9,
-   "valve": 90.2,
-   "subcooler": 203.5,
-   "loop": 412.8
+   "column": 1185.7,
+   "compressor": 165.3,
+   "coil": -92.8,
+   "valve": 93.8,
+   "subcooler": 200.0,
+   "loop": 366.2
   },
-  "column_ledgerEfficiency": 0.127,
-  "coilHand_kW": 99.0,
+  "column_ledgerEfficiency": 0.122,
+  "coilHand_kW": 104.0,
   "steamDrop_kW": [
-   1415.0,
-   332.0
+   1468.0,
+   331.0
   ],
-  "coverage_pct": 76.5,
+  "coverage_pct": 77.5,
   "kiss": {
    "COP_lo": 5.5,
    "COP_hi": 7.5,

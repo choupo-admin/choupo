@@ -80,10 +80,14 @@ export const TANK_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "A tracer at constant volume: the first-order lag",
+    defines: [
+      { id: "time-constant", name: "Time constant",
+        terms: ["time constant", "time constants"] },
+    ],
     body: "Now hold the volume and the throughput constant and change one thing, the composition of the feed.  "
       + "A well-mixed tank has the composition of its outlet everywhere, so the balance on the tracer has one "
       + "unknown and the answer is a first-order lag.  The tracer fraction in the tank approaches the fraction "
-      + "in the feed along an exponential, and the {@time-constant|time constant} is the residence time \\(\\tau\\), the moles held "
+      + "in the feed along an exponential, and the time constant is the residence time \\(\\tau\\), the moles held "
       + "over the molar throughput.  After one \\(\\tau\\) the tank has covered \\(1 - e^{-1}\\) of the way, 63.2 per cent; "
       + "after five, 99.3 per cent.  The run substitutes the tracer for the carrier so that the throughput never moves.",
     formula: String.raw`\tau\,\frac{\mathrm{d}x}{\mathrm{d}t} = x_\mathrm{in} - x, \qquad \tau = \frac{N}{F}`,

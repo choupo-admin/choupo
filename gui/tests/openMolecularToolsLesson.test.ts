@@ -168,9 +168,9 @@ describe("open-molecular-tools: what the chapter says about Choupo is true", () 
   it("ethanol's catalogue groups are the ones ugropy's example prints", () => {
     const rec = lines("data/standards/components/ethanol.dat");
     const u = OT_CARDS.find((c) => c.id === "ugropy")!;
-    expect(rec[102]).toMatch(/CH3.*CH2.*OH/);
+    expect(rec[128]).toMatch(/CH3.*CH2.*OH/);
     expect(u.code.evidence).toContain("{'CH3': 1, 'CH2': 1, 'OH': 1}");
-    expect(rec[103]).toContain("OH_p");
+    expect(rec[129]).toContain("OH_p");
     expect(u.code.evidence).toContain("'OH (P)'");
   });
   it("the xtb row's entropy gap is the arithmetic of its two numbers", () => {

@@ -22,6 +22,7 @@
   those (by: page): a unit conversion, a sum or difference, a ratio.
 \*---------------------------------------------------------------------------*/
 
+import { copValue } from "./copArithmetic.js";
 import TABLE from "./notVillainTable.json";
 
 type GoldenRow = readonly [string, string, string, number];
@@ -65,7 +66,6 @@ export const coilKW = (): number => -gold("after", "kpi", "reboilerCoil", "Q_kW"
 export const workKW = (): number => gold("after", "kpi", "mvrCompressor", "W_shaft_kW");
 export const subcoolerKW = (): number => -gold("after", "kpi", "refluxSubcooler", "Q_kW");
 export const trimKW = (): number => reboilerKW() - coilKW();
-export const copValue = (): number => coilKW() / workKW();
 export const coveragePct = (): number => 100 * coilKW() / reboilerKW();
 export const loopClosureKW = (): number => coilKW() + subcoolerKW() - workKW() - condenserKW();
 export const primaryKW = (): [number, number] => [reboilerKW() / CITED.boilerEfficiency,
@@ -104,10 +104,10 @@ export function stepRows(n: number): Row[] {
     case 4: return [
       E("Top temperature", gold("before", "kpi", "splitter", "T_top"), "K", c14), E("Bottom temperature", gold("before", "kpi", "splitter", "T_bottom"), "K", c14),
       P("Boiling-point difference of the ends", dTb(), "K", c14), E("Temperature lift of the compressor", gold("after", "kpi", "mvrCompressor", "dT"), "K", c44),
-      E("Pressure ratio", gold("after", "kpi", "mvrCompressor", "ratio"), "-", c44), P("COP = coil duty / shaft work", copValue(), "-", c44),
+      E("Pressure ratio", gold("after", "kpi", "mvrCompressor", "ratio"), "-", c44), P("COP = coil duty / shaft work", copValue(coilKW(), workKW()), "-", c44),
     ];
     case 5: return [
-      P("Engine COP", copValue(), "-", c44),
+      P("Engine COP", copValue(coilKW(), workKW()), "-", c44),
       ...([C("Published COP, lowest of the four cases the README lists (review, Table 3)", r.kiss.COP_lo, "-", c44 + " README"),
         C("Published COP, highest of the four", r.kiss.COP_hi, "-", c44 + " README"),
         C("Published COP, butane / isobutane (review, Table 3)", r.kiss.butaneIsobutane_COP, "-", c44 + " README")]),
@@ -136,7 +136,7 @@ export const DEFECTS = [
     text: "A distillationColumn publishes only its products and side draws (ColumnPublish.cpp:488-509): not its top vapour V1 = (R+1) D, not its reflux, and its reboiler duty cannot be fed by a stream (docs/ai/energy.md sec. 4: the reboiler is a heat PORT that cools a supplier, one duty, no partial supply).",
     means: "The heat-pump loop is built beside the column, and its feed is declared at the column's own top state and checked against the column's reflux, distillate and top temperature; the steam trim is the page's subtraction, not a wired stream.  The numbers of steps 3 and 6 are therefore consistent by construction and by that check, not by the engine closing one flowsheet." },
   { id: "negative-coil", file: "README.md", n: 2,
-    text: "the coil's -46.9 kW (-157 W/K) is the package's entropy of condensing this mixture at 11 bar being 0.7 % larger than its enthalpy allows at the coil's cold end (the same value with a `heater` in the coil's place: the phase changer is not the cause).  Open engine finding, not hidden.",
+    text: "the coil's -92.8 kW (-311 W/K) is the package's entropy of condensing this mixture at 11 bar being 1.4 % larger than its enthalpy allows at the coil's cold end (the same value with a `heater` in the coil's place: the phase changer is not the cause).  It was -46.9 kW on the Watson estimate of the latent heats that the sourced data of 2026-12 replaced, so that estimate was not the cause either.  Open engine finding, not hidden.",
     means: "The ledger of the loop (step 7) contains one impossible value, so its sum is not a physical total; the other three units are lower bounds that may carry the same bias, and the by-hand loss of the coil is shown beside it." },
   { id: "blind-ledger", file: "README.md", n: 3,
     text: "The PLANT row of THIS run also prints eta_II = 0.250: that is W_sep_min over the SHAFT work only, blind to the steam trim; the 14.1 % above counts both.",

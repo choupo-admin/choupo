@@ -1,20 +1,20 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
-stream  feed                   F                0.111837055556     1e-4
-stream  feed                   T                313.15             1e-4
-stream  organic                F                0.0482126568506    1e-4
-stream  organic                T                313.15             1e-4
-stream  wasteWater             F                0.063624398705     1e-4
-stream  wasteWater             T                313.15             1e-4
-kpi     decanter01             F_alpha          0.0482126568506    1e-4
-kpi     decanter01             F_beta           0.063624398705     1e-4
-kpi     decanter01             F_in             0.111837055556     1e-4
-kpi     decanter01             P                101325             1e-4
-kpi     decanter01             T                313.15             1e-4
-kpi     decanter01             betaFraction     0.568902662797     1e-4
-kpi     decanter01             phaseSet         1                  1e-4
-boundary global               H_feeds_kW       -19906.826844      1e-4
-boundary global               Q_boundary_kW    0                  1e-4
-boundary global               H_products_kW    -19906.826844      1e-4
-boundary global               noBoundary       false              exact
+stream  feed                   F                0.111837055556   1e-4
+stream  feed                   T                313.15           1e-4
+stream  organic                F                0.0482126568506  1e-4
+stream  organic                T                313.15           1e-4
+stream  wasteWater             F                0.063624398705   1e-4
+stream  wasteWater             T                313.15           1e-4
+kpi     decanter01             F_alpha          0.0482126568506  1e-4
+kpi     decanter01             F_beta           0.063624398705   1e-4
+kpi     decanter01             F_in             0.111837055556   1e-4
+kpi     decanter01             P                101325           1e-4
+kpi     decanter01             T                313.15           1e-4
+kpi     decanter01             betaFraction     0.568902662797   1e-4
+kpi     decanter01             phaseSet         1                1e-4
+boundary global                 H_feeds_kW       -19864.4365606   1e-4
+boundary global                 Q_boundary_kW    0                1e-4
+boundary global                 H_products_kW    -19864.4365606   1e-4
+boundary global                 noBoundary       false            exact

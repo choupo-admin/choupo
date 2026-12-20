@@ -2246,7 +2246,7 @@ WHAT TO LOOK FOR. (this run's numbers, Davies, 25 C) 1. The acid alone (Na = 0):
 \tutwhat{A DILUTE apparent-salt analysis (NaCl 0.05 mol/kg) with the pH SOLVED: electroneutrality closes the system, the ionic strength is 0.05 mol/kg, inside the Davies activity model's range, and nothing is raised on the advisory log.}
 \tutreadme{The same analysis input as composition01\_nacl, composition \{ NaCl 0.05 mol/kg; \}, at a concentration where the engine's default activity model (Davies) is inside its stated range. composition01\_nacl is at 2.0 mol/kg, where the log says Davies is beyond its \textasciitilde{}0.5 mol/kg trust range and the result is indicative; this one raises nothing on the advisory log.}
 \tutreadme{The golden: the solved pH is 7.003, the ionic strength 0.0500 mol/kg, the water activity 0.99820, and the single-ion activity coefficient of Na+ and Cl- 0.8212.}
-\tutreadme{1. Unknowns, equations, closure. The log states the system: "2 master total(s) + pH SOLVED (H+ joins the unknowns; electroneutrality sum z\_i m\_i = 0 closes the system)". Na and Cl totals are given (0.05 mol/kg each); H+ is the one extra unknown and charge balance is the one extra equation. 2. The balance closes, and says how well. The charge residual is -4.7e-15 (a rounding error): "electroneutrality IMPOSED -- this is the residual of the row". 3. Activities are not molalities. gamma = 0.8212 at I = 0.05 mol/kg (Davies), so the activity of Na+ is 0.0411, not 0.05. 4. pH 7.003, not 7.000. Pure NaCl does not change the pH of water; the small offset comes from the activity coefficient of H+ and OH- in the ionic atmosphere (pH is -log10 of an ACTIVITY).}
+\tutreadme{1. Unknowns, equations, closure. The log states the system: "2 master total(s) + pH SOLVED (H+ joins the unknowns; electroneutrality sum z\_i m\_i = 0 closes the system)". Na and Cl totals are given (0.05 mol/kg each); H+ is the one extra unknown and charge balance is the one extra equation. 2. The balance closes, and says how well. The charge residual is -4.7e-15 (a rounding error): "electroneutrality IMPOSED -- this is the residual of the row". 3. Activities are not molalities. gamma = 0.8212 at I = 0.05 mol/kg (Davies), so the activity of Na+ is 0.0411, not 0.05. 4. pH 7.003, not 7.000. H+ and OH- carry the same activity coefficient here, so it cannot move the pH. The offset is the neutral species HCl(aq), which takes 1.4e-9 mol/kg of the chloride out of the charge balance: m(OH-) - m(H+) = m(HCl(aq)), so the activity of H+ is a little below that of OH- and pH = -log10 a(H+) a little above 7. The molalities of all five species are published (diagSpecies).}
 \tutreadme{$\ast$ 298.15 K, Davies with the charge-symmetric single-ion convention; pH scale = free H+ activity. $\ast$ Five species (Na+, Cl-, H+, OH-, HCl(aq)); halite is only a saturation index (-4.34), no solid is formed.}
 \begin{tutgolden}
 \goldrow{diag}{naclDilute}{I}{0.0500001209579}
@@ -2256,10 +2256,14 @@ WHAT TO LOOK FOR. (this run's numbers, Davies, 25 C) 1. The acid alone (Na = 0):
 \goldrow{diag}{naclDilute}{chargeImposed}{1}
 \goldrow{diag}{naclDilute}{chargeResidual}{-4.67876415971e-15}
 \goldrow{diag}{naclDilute}{gamma\_Cl}{0.821202924984}
+\goldrow{diag}{naclDilute}{gamma\_H}{0.821202924984}
+\goldrow{diag}{naclDilute}{gamma\_HClaq}{1}
 \goldrow{diag}{naclDilute}{gamma\_Na}{0.821202924984}
+\goldrow{diag}{naclDilute}{gamma\_OH}{0.821202924984}
 \goldrow{diag}{naclDilute}{m\_Cl}{0.0499999985858}
-\goldrow{diag}{naclDilute}{m\_Na}{0.05}
-\goldrow{diag}{naclDilute}{pH}{7.00291524636}
+\goldrow{diag}{naclDilute}{m\_H}{1.20957907743e-07}
+\goldrow{diag}{naclDilute}{m\_HClaq}{1.41418176596e-09}
+\goldmore{3}
 \end{tutgolden}
 
 \clearpage
@@ -4861,12 +4865,12 @@ THE FIGURE (C480). The chart is published as a table and drawn on the Studies pa
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{airWater}{Y\_adiabatic\_last}{0.0151001801258}
+\goldrow{diag}{airWater}{Y\_adiabatic\_last}{0.0149439594052}
 \goldrow{diag}{airWater}{Y\_sat\_first}{0.00390281704274}
 \goldrow{diag}{airWater}{Y\_sat\_last}{0.157636066911}
 \goldrow{diag}{airWater}{nRhCurves}{4}
 \goldrow{diag}{airWater}{nSaturationPoints}{61}
-\goldrow{diag}{airWater}{Lewis\_last}{0.816578}
+\goldrow{diag}{airWater}{Lewis\_last}{0.816577884897}
 \goldrow{diag}{airWater}{nAdiabaticCurves}{3}
 \goldrow{diag}{airWater}{nTrueWetBulbCurves}{3}
 \end{tutgolden}
@@ -4887,7 +4891,7 @@ What the twin buys over psychro01: Y\_sat(60 C) = 0.1534 against the \textasciit
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{diag}{airWater}{Lewis\_last}{0.850543035475}
-\goldrow{diag}{airWater}{Y\_adiabatic\_last}{0.014672507579}
+\goldrow{diag}{airWater}{Y\_adiabatic\_last}{0.0145221876859}
 \goldrow{diag}{airWater}{Y\_sat\_first}{0.00377519384732}
 \goldrow{diag}{airWater}{Y\_sat\_last}{0.152481323977}
 \goldrow{diag}{airWater}{nAdiabaticCurves}{3}
@@ -4897,9 +4901,9 @@ What the twin buys over psychro01: Y\_sat(60 C) = 0.1534 against the \textasciit
 \goldrow{diag}{airWater}{state\_RH\_pct}{50}
 \goldrow{diag}{airWater}{state\_T\_C}{30}
 \goldrow{diag}{airWater}{state\_Y}{0.0133156193521}
-\goldrow{diag}{airWater}{state\_adiabaticSat\_C}{21.9774369961}
+\goldrow{diag}{airWater}{state\_adiabaticSat\_C}{22.0082605736}
 \goldrow{diag}{airWater}{state\_dewPoint\_C}{18.4474699364}
-\goldrow{diag}{airWater}{state\_enthalpy\_kJperKgDry}{64.6274932191}
+\goldrow{diag}{airWater}{state\_enthalpy\_kJperKgDry}{64.1020919298}
 \goldmore{1}
 \end{tutgolden}
 
@@ -4982,7 +4986,7 @@ THE TWO FLUID PROPERTIES A LETDOWN VALVE IS JUDGED BY (DEV.md 4c C64, the "Large
 
 The throttles themselves run in tutorials/steady/hydraulics/ letdown01\_ammonia\_flashing. A valve's hydraulic regime is decided by two more numbers, which a flowsheet unit does not publish, so this props case computes them at the two valve inlets of that case:
 
-the GAS: the loop purge at 140 bar and 253.15 K, let down to a fuel header. Whether its flow is choked is decided by the ratio of specific heats k = Cp/Cv -- propertyPoint's `gamma`, Cp\_ig/(Cp\_ig - R), the ideal-gas ratio the critical-pressure-ratio formula is derived with -- and the SRK compressibility Z. the LIQUID: the 20 bar drum liquid of letdown01, at the temperature its first throttle left it (255.682354808 K, copied from that case's converged/LetdownLiquid; gui/tests/letdown.test.ts holds it to the ValveHP T\_out golden). Whether its second throttle cavitates or flashes is judged by the ammonia's VAPOUR PRESSURE at that temperature, Psat\_NH3 (the record's Antoine curve), against the pressure at the valve's vena contracta -- the PURE ammonia's, so for a liquid holding dissolved gas a didactic approximation.
+the GAS: the loop purge at 140 bar and 253.15 K, let down to a fuel header. Whether its flow is choked is decided by the ratio of specific heats k = Cp/Cv -- propertyPoint's `gamma`, Cp\_ig/(Cp\_ig - R), the ideal-gas ratio the critical-pressure-ratio formula is derived with -- and the SRK compressibility Z. the LIQUID: the 20 bar drum liquid of letdown01, at the temperature its first throttle left it (255.674266723 K, copied from that case's converged/LetdownLiquid; gui/tests/letdown.test.ts holds it to the ValveHP T\_out golden). Whether its second throttle cavitates or flashes is judged by the ammonia's VAPOUR PRESSURE at that temperature, Psat\_NH3 (the record's Antoine curve), against the pressure at the valve's vena contracta -- the PURE ammonia's, so for a liquid holding dissolved gas a didactic approximation.
 
 Compositions are the component flows in kmol/h exactly as letdown01's converged streams print them; propertyPoint normalises them. The liquid's dissolved H2, N2 and Ar do not enter Psat\_NH3 -- that key is the pure ammonia's vapour pressure, the P\_v of the valve-sizing equations. The drum liquid is in equilibrium with its gas at 20 bar, so even a small drop below it can begin to release the gas it still holds, and that is letdown01's to show, not this case's.
 
@@ -5000,8 +5004,8 @@ Compositions are the component flows in kmol/h exactly as letdown01's converged 
 \goldrow{diag}{purge}{Z}{1.06685658189}
 \goldrow{diag}{purge}{gamma}{1.40299613895}
 \goldrow{diag}{purge}{v\_molar}{0.000160394740043}
-\goldrow{diag}{liquidLP}{Cp\_ig}{34.3168705851}
-\goldrow{diag}{liquidLP}{H\_R}{-2083.9194288}
+\goldrow{diag}{liquidLP}{Cp\_ig}{34.3166267672}
+\goldrow{diag}{liquidLP}{H\_R}{-2084.20988844}
 \goldmore{13}
 \end{tutgolden}
 
@@ -5212,6 +5216,37 @@ Why the case exists: `kinetics1D` had NO case and no gate. Its sibling vaporPres
 \goldrow{diag}{rate\_arrhenius}{k0}{4e+06}
 \goldrow{diag}{rate\_arrhenius}{n\_temps}{3}
 \goldrow{diag}{rate\_arrhenius}{order}{2}
+\end{tutgolden}
+
+\clearpage
+\tutentry{rate02\_arrhenius\_ten\_kelvin}{tutorials/props/kinetics/rate02\_arrhenius\_ten\_kelvin}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{arrhenius}\\[-1pt]{\tiny rateLawBench}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{ten\_kelvin}\\[-1pt]{\tiny table}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{How much faster does a reaction run when it is ten kelvin warmer? An Arrhenius law written in the case (Ea 50 kJ/mol) put on the rate-law bench at 298.15, 308.15, 600 and 610 K: the ratio of the two rates is the law's own arithmetic, 1.92 near room temperature and 1.18 near 600 K, so the rule that a rate doubles every ten kelvin is one point of a surface.}
+\begin{tutnarrative}
+the temperature dependence of a rate, and nothing else. A first-order Arrhenius law (Ea 50 kJ/mol; constant/ reactions) is evaluated at four temperatures on pure n-butane:
+
+298.15 K and 308.15 K -- ten kelvin around room temperature 600 K and 610 K -- ten kelvin where a process runs
+
+The page's ratios are arithmetic on these four rows:
+
+k(308.15)/k(298.15) = exp[(Ea/R)(1/298.15 - 1/308.15)] = 1.92 k(610)/k(600) = exp[(Ea/R)(1/600 - 1/610)] = 1.18
+
+The same activation energy gives "doubles every ten kelvin" near room temperature and far less where a plant runs: the rule is one point of a surface. k0 is author-set and cancels in both ratios.
+
+\end{tutnarrative}
+\tutreadme{A first-order Arrhenius law written in the case (constant/reactions, type expression, Ea 50 kJ/mol, n-butane to isobutane) put on the rate-law bench at four temperatures. Read by the chapter orders-of-magnitude (step "Rate and temperature").}
+\tutreadme{The ratios are the law's own arithmetic on the rows: k(308.15)/k(298.15) = 1.92 and k(610)/k(600) = 1.18; both equal exp[(Ea/R)(1/T1 - 1/T2)]. The same activation energy gives "a rate doubles every ten kelvin" near room temperature and far less where a plant runs: the rule of thumb is one point of a surface in (T, Ea).}
+\tutreadme{$\ast$ k0 (1e8 kmol/(m3 s)) is AUTHOR-SET and cancels in every ratio: the case measures how a rate moves with temperature, never how large it is. The bench is a run of the law's own exp(): it adds a provenance line, not physics. $\ast$ The law is written on x[...] (the bench refuses c[i] by name: it forms no concentration) and the report unit must have the law's dimensions. $\ast$ The ratio holds for an elementary step with ONE activation energy; a mechanism with competing steps does not follow one Arrhenius line.}
+\begin{tutgolden}
+\goldrow{diag}{arrhenius}{T298\_k}{0.173931796809}
+\goldrow{diag}{arrhenius}{T308\_k}{0.334690836957}
+\goldrow{diag}{arrhenius}{T600\_k}{4438.11266767}
+\goldrow{diag}{arrhenius}{T610\_k}{5230.65080474}
 \end{tutgolden}
 
 \subsection{membrane}
@@ -7010,10 +7045,10 @@ Run-only + KPI golden; see README.md for the provenance of every number and for 
 \goldrow{diag}{hxy}{P\_Pa}{101325}
 \goldrow{diag}{hxy}{T\_bubble\_pure1\_K}{351.452745505}
 \goldrow{diag}{hxy}{T\_bubble\_pure2\_K}{373.124295805}
-\goldrow{diag}{hxy}{h\_liquid\_pure1\_J\_per\_mol}{-271912.766061}
-\goldrow{diag}{hxy}{h\_liquid\_pure2\_J\_per\_mol}{-280741.0324}
-\goldrow{diag}{hxy}{lambda\_max\_J\_per\_mol}{44937.3967789}
-\goldrow{diag}{hxy}{lambda\_min\_J\_per\_mol}{40679.5858817}
+\goldrow{diag}{hxy}{h\_liquid\_pure1\_J\_per\_mol}{-271424.10168}
+\goldrow{diag}{hxy}{h\_liquid\_pure2\_J\_per\_mol}{-280170.412025}
+\goldrow{diag}{hxy}{lambda\_max\_J\_per\_mol}{44383.0403636}
+\goldrow{diag}{hxy}{lambda\_min\_J\_per\_mol}{40190.9215003}
 \goldrow{diag}{hxy}{n\_nodes}{82}
 \goldrow{diag}{hxy}{n\_refused}{0}
 \end{tutgolden}
@@ -7798,11 +7833,11 @@ THE FIRST BUBBLE AND THE LAST DROP. A liquid of 50 mol \% benzene and 50 mol \% 
 \tutreadme{A mixture of two components in two phases has two free intensive variables (the phase rule, F = C - Pi + 2 = 2): the pressure is given, and one more number names the state, here the vapour fraction. The temperature is then a consequence, and between the bubble and the dew temperature it moves while the two compositions slide along the two curves, the pair (x, y) at one temperature being the ends of a tie line. The state at 370 K of flash01\_benzene\_toluene lies between the two temperatures printed here.}
 \tutreadme{$\ast$ Ideal liquid (gamma = 1) and ideal-gas vapour: K\_i = Psat\_i / P. $\ast$ The Antoine law of benzene is extrapolated above its declared range (287.7 to 354.07 K); the run announces it, and the same extrapolation is in flash01\_benzene\_toluene.}
 \begin{tutgolden}
-\goldrow{diag}{bubble}{H}{40666.5295265}
-\goldrow{diag}{bubble}{H\_per\_mass}{477.713189352}
+\goldrow{diag}{bubble}{H}{40348.5286759}
+\goldrow{diag}{bubble}{H\_per\_mass}{473.977606248}
 \goldrow{diag}{bubble}{P}{101325}
-\goldrow{diag}{bubble}{S}{232.900436821}
-\goldrow{diag}{bubble}{S\_per\_mass}{2.73590128714}
+\goldrow{diag}{bubble}{S}{231.833856742}
+\goldrow{diag}{bubble}{S\_per\_mass}{2.72337208002}
 \goldrow{diag}{bubble}{T}{365.26602489}
 \goldrow{diag}{bubble}{onSaturationPlateau}{0}
 \goldrow{diag}{bubble}{target}{0}
@@ -7813,6 +7848,55 @@ THE FIRST BUBBLE AND THE LAST DROP. A liquid of 50 mol \% benzene and 50 mol \% 
 \goldrow{diag}{bubble}{y\_toluene}{0.286419792204}
 \goldrow{diag}{dew}{H}{74436.9562692}
 \goldmore{34}
+\end{tutgolden}
+
+\clearpage
+\tutentry{headNumbers03\_boiling\_and\_vapour\_pressure}{tutorials/props/thermo/headNumbers03\_boiling\_and\_vapour\_pressure}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{tb\_water}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{tb\_ethanol}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{tb\_toluene}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{hv\_water}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{hv\_ethanol}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{hv\_toluene}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{satWater\_boil}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{satWater\_20C}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{satWater\_40C}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{liquid20}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{scan\_water}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{scan\_ethanol}\\[-1pt]{\tiny propertyScan1D}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The boiling point, latent heat and vapour pressure of water, ethanol and toluene, every number an engine row: T\_bubble of each pure liquid at 101 325 Pa, the molar latent heat at that temperature (Trouton's row: about 86 J/(mol K) for toluene, about 109 for the two hydrogen-bonded liquids), water's enthalpies on the saturation line from IAPWS-95 per kilogram (the kettle: 335 kJ/kg to heat, 2256 to boil), and three vapour-pressure scans each held inside its law's own window.}
+\begin{tutnarrative}
+the boiling point, the latent heat and the vapour pressure of water, ethanol and toluene, every number an engine row; water's caloric numbers from IAPWS-95.
+
+tb\_<c> the normal boiling point the package finds (T\_bubble of the pure liquid at 101 325 Pa): 373.124, 351.453 and 383.773 K hv\_<c> the molar latent heat of each record at ITS OWN boiling point (the temperature typed is the one tb\_<c> returned: one state per liquid), then the entropy of vaporisation is the page's arithmetic (Trouton's row) satWater\_$\ast$ water on IAPWS-95 on the saturation line, mass basis: at the boiling point (h\_f, h\_fg, vapour density), at 20 C, and at 40 C (the reduced pressure of the kettle at altitude) liquid20 the compressed liquid at 20 C and 1 atm (the kettle's start) scan\_<c> the vapour pressure of each liquid over the window of its OWN law (water: Wagner, 280 to 500 K; ethanol: Antoine, 280 to 369 K; toluene: Antoine, 280 to 380 K), so that no point is an extrapolation the engine would have to announce
+
+\end{tutnarrative}
+\tutreadme{Water, ethanol and toluene at their normal boiling points, every number an engine row; water's caloric numbers from IAPWS-95 (referenceEoS, mass basis), the other two from the records. Read by the chapter orders-of-magnitude (steps "Heating and boiling water" and "Latent heat, boiling point and vapour pressure"; chart C3).}
+\tutreadme{T\_bubble of the pure liquid at 101 325 Pa: water 373.124 K, ethanol 351.453 K, toluene 383.773 K. Each later row is evaluated at THAT temperature (typed to three decimals): one state per liquid.}
+\tutreadme{The liquid at 20 C and 1 atm has h = 84.01 kJ/kg, so heating 1 kg to the boil takes 335.0 kJ/kg and boiling it takes 2256.5: boiling costs 6.7 times heating. On a 2 kW element (the page's declared power): 2.8 min and 18.8 min. Vapour density at the boil: 0.5977 kg/m3 against 958.37 kg/m3 of liquid. At 40 C (a reduced pressure) the sensible part shrinks and the latent part is 2405.98 kJ/kg.}
+\tutreadme{The rule of the row (about 88 J/(mol K)) holds for the non-polar liquid and is exceeded by 24-25 \% by the two with hydrogen bonds.}
+\tutreadme{Three propertyScan1D, each over the window of its OWN law (water: Wagner, 280-500 K; ethanol: Antoine, 280-369 K; toluene: Antoine, 280-380 K), so no drawn point is an extrapolation. Honest limit: toluene's normal boiling point (383.8 K) lies 3.8 K ABOVE its Antoine window (273-380 K): T\_bubble of toluene and its latent heat there rest on an announced extrapolation, and the chapter says so; ethanol's boiling point is inside its window.}
+\tutreadme{Ideal gas and Raoult declared (pure liquids: no mixing). No balance applies (property points); the reference equations reproduce 81 of their check values at load. Water's latent heat is the IAPWS-95 difference of the two phases' enthalpies, not the record's Hvap\_water (that row prints 40661.5 J/mol at its own boiling point: the two routes agree to 0.03 \%).}
+\begin{tutgolden}
+\goldrow{diag}{tb\_water}{Cp\_ig}{34.055209}
+\goldrow{diag}{tb\_water}{H\_R}{0}
+\goldrow{diag}{tb\_water}{H\_ig}{-240070.657473}
+\goldrow{diag}{tb\_water}{H\_real}{-240070.657473}
+\goldrow{diag}{tb\_water}{P}{101325}
+\goldrow{diag}{tb\_water}{S\_R}{0}
+\goldrow{diag}{tb\_water}{S\_ig}{194.151778871}
+\goldrow{diag}{tb\_water}{S\_real}{194.151778871}
+\goldrow{diag}{tb\_water}{T}{350}
+\goldrow{diag}{tb\_water}{T\_bubble}{373.124295805}
+\goldrow{diag}{tb\_water}{Z}{1}
+\goldrow{diag}{tb\_water}{gamma}{1.32300782948}
+\goldrow{diag}{tb\_water}{v\_molar}{0.0287200781278}
+\goldrow{diag}{tb\_ethanol}{Cp\_ig}{73.730117375}
+\goldmore{124}
 \end{tutgolden}
 
 \clearpage
@@ -8081,6 +8165,54 @@ to the digits of the saturation solve: equal chemical potential in the two phase
 \goldrow{diag}{liquid450}{u}{748114.566733}
 \goldrow{diag}{liquid450}{w}{1400.3716679}
 \goldmore{16}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refEoS03\_ammonia\_dome}{tutorials/props/thermo/refEoS03\_ammonia\_dome}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{evap}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{cond}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{evapMin}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{evapMax}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{condMin}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{condMax}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{dome200}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{dome225}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{dome250}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{dome275}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{dome300}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{dome325}\\[-1pt]{\tiny referenceEoS}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Ammonia on its reference equation (Gao 2023): the saturation pressures of the heat-pump cycle (evaporating 263.15 K and condensing 308.15 K, the two ends of the knob domain), the saturation dome from 200 to 400 K (T, psat, rho, h, s of both branches) and three superheated states on the condensing isobar; the properties the vapour-compression chapter draws its T-s and log P-h diagrams from.}
+\begin{tutnarrative}
+the saturation properties of ammonia that the heat-pump cycle (steady/power/heatPump01\_ammonia\_cycle) is built on, all from the reference equation of Gao et al. (2023), valid 195.49 to 725 K.
+
+evap, cond the saturation pressure at the evaporating (263.15 K) and condensing (308.15 K) temperatures: the two pressures typed into the cycle, 2.906396 and 13.499922 bar, and the saturated enthalpies whose difference is the cycle's evaporator duty evapMin..condMax the same at the ends of the knob domain of the chapter (evaporating 240 to 283.15 K, condensing 298.15 to 343.15 K) dome200..dome400 the dome, T, psat, rhoL, rhoV, hL, hV, sL, sV, every 25 K: the T-s and log P-h diagrams isobar330..400 three vapour states on the condensing isobar (13.499922 bar): the superheat horn of the T-s diagram
+
+referenceEoS gives ONE saturation point per operation, hence one operation per temperature.
+
+\end{tutnarrative}
+\tutreadme{Ammonia on its reference equation (Gao et al. 2023, valid 195.49 to 725 K), choupoProps, operations of type referenceEoS. referenceEoS gives ONE saturation point per operation, hence one operation per temperature:}
+\tutreadme{$\ast$ evap (263.15 K) and cond (308.15 K): saturation pressure 290 639.6 Pa and 1 349 992.2 Pa, the two pressures typed into steady/power/heatPump01\_ammonia\_cycle (2.906396 and 13.499922 bar), and the saturated enthalpies whose difference, times the mass flow, is that cycle's evaporator duty: m (h\_V(263.15 K) - h\_L(308.15 K)) = 0.01703 (1 595 949.5 - 511 555.5) = 18.4672 kW, equal to the cycle's engine duty to 1e-6 relative. $\ast$ evapMin 240 K, evapMax 283.15 K, condMin 298.15 K, condMax 343.15 K: the saturation pressures at the ends of the chapter's knob domain (the domain is measured in the README of the cycle). $\ast$ dome200 to dome400 every 25 K: T, psat, rhoL, rhoV, hL, hV, sL, sV (J/kg, J/(kg K)), the dome of the T-s and log P-h diagrams (the critical temperature is 405.56 K). $\ast$ isobar330, isobar360, isobar400: three vapour states on the condensing isobar (13.499922 bar), the superheat horn of the T-s diagram (the cycle's compressor outlet is at 402.88 K).}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C776, to be built) and checked against steady/power/heatPump01\_ammonia\_cycle. The property surface is held by the record's own check values (every check value of Gao2023 reproduced at load); no experimental anchor is claimed.}
+\begin{tutgolden}
+\goldrow{diag}{evap}{T}{263.15}
+\goldrow{diag}{evap}{checkValues}{100}
+\goldrow{diag}{evap}{checksReproduced}{100}
+\goldrow{diag}{evap}{hL}{299736.684413}
+\goldrow{diag}{evap}{hLV}{1296212.8396}
+\goldrow{diag}{evap}{hV}{1595949.52401}
+\goldrow{diag}{evap}{psat}{290639.614895}
+\goldrow{diag}{evap}{rhoL}{652.014098394}
+\goldrow{diag}{evap}{rhoV}{2.39071447645}
+\goldrow{diag}{evap}{sL}{1312.96280389}
+\goldrow{diag}{evap}{sV}{6238.71936706}
+\goldrow{diag}{evap}{worstCheckRelDev}{3.77066525762e-07}
+\goldrow{diag}{cond}{T}{308.15}
+\goldrow{diag}{cond}{checkValues}{100}
+\goldmore{211}
 \end{tutgolden}
 
 \clearpage
@@ -8445,6 +8577,106 @@ WHICH GYPSUM CONSTANT. A solubility constant belongs to the parameter set it was
 
 \subsection{transport}
 \grouptheory{transport}
+\clearpage
+\tutentry{headNumbers01\_water\_nitrogen\_20C}{tutorials/props/transport/headNumbers01\_water\_nitrogen\_20C}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{water20}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{n2gas20}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{dgas}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{dliq}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{v273}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{v298}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{refWater20}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{refN2\_20}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{thermal}\\[-1pt]{\tiny table}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{transport}\\[-1pt]{\tiny table}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water and nitrogen side by side at 20 C and 1 atm, every number an engine row: density, heat capacity and enthalpy per kilogram from the reference equations (IAPWS-95, Span 2000), viscosity and conductivity from the package (Chapman-Enskog and modified Eucken for the gas), the diffusivity of water vapour in nitrogen and of ethanol in water, and the molar volume of an ideal gas at 0 and 25 C. The ratios the chapter orders-of-magnitude shows (density 857, viscosity 58, kinematic viscosity 15 the other way, conductivity 23, heat capacity per kg 4) are arithmetic on these rows.}
+\begin{tutnarrative}
+water and nitrogen side by side at 20 C and 1 atm, every number an engine row.
+
+Water is read from IAPWS-95 (referenceEoS) and nitrogen from Span et al. 2000 (referenceEoS), both on a MASS basis: density, cp, h. The transport rows (viscosity, conductivity, diffusivity) come from propertyPoint on the transport block of constant/thermoPhysPropDict. The ratios the chapter `orders-of-magnitude` shows (density \textasciitilde{}860, viscosity \textasciitilde{}58, kinematic viscosity 15 the other way, conductivity \textasciitilde{}24, cp per kg \textasciitilde{}4) are arithmetic on these rows; nothing is typed from memory.
+
+Nitrogen stands for air ("four fifths of it"): air as a mixture needs a molar mass the property route does not print yet, and the page says so.
+
+water20 the liquid: transport rows of the package n2gas20 the gas: transport rows of the package (ChapmanEnskog, modifiedEucken) dgas water vapour diffusing in nitrogen (Fuller) dliq ethanol at infinite dilution in water (Wilke-Chang) v273, v298 the molar volume of an ideal gas at 0 and 25 C refWater20, refN2\_20 the reference equations at 293.15 K and 101 325 Pa
+
+\end{tutnarrative}
+\tutreadme{Water and nitrogen at 20 C and 1 atm, every number an engine row. Water is read from the reference equation IAPWS-95 and nitrogen from Span et al. 2000 (referenceEoS, mass basis); the transport rows (viscosity, conductivity, diffusivity) come from propertyPoint on the package's transport block. Nitrogen stands for air ("four fifths of it"): air as a mixture needs a molar mass the property route does not print, and the chapter says so.}
+\tutreadme{Read by the chapter orders-of-magnitude (step "Water and air at 20 C and 1 atm"), whose ratios are the arithmetic of the rows below, never typed.}
+\tutreadme{$\ast$ kinematic viscosity: mu / rho gives 1.0029e-6 m2/s for water and 1.494e-5 m2/s for the gas, so the gas diffuses momentum about 15 times FASTER although it is 58 times less viscous: it is 857 times lighter; $\ast$ the gas is an ideal gas in the package (Z = 1), its molar volume at 293.15 K is 0.02406 m3/mol, and one volume serves every gas near ambient: 0.02241 m3/mol at 273.15 K and 0.02447 at 298.15 K (22.4 and 24.5 L/mol are one number at two temperatures); $\ast$ water vapour diffusing in nitrogen: 2.5016 x 1e-5 m2/s (Fuller); ethanol at infinite dilution in water: 1.224 x 1e-9 m2/s (Wilke-Chang): four decades apart; $\ast$ water's surface tension: 0.07231 N/m.}
+\tutreadme{The ratios (arithmetic on the rows): density 857, viscosity 58, kinematic viscosity 15 the other way, conductivity 23, heat capacity per kg 4.0.}
+\tutreadme{$\ast$ Gas viscosity: Chapman-Enskog over Svehla's fitted Lennard-Jones pair (the case-local record of nitrogen, copied from transport02\_chapman\_enskog; the public catalogue carries none). Gas conductivity: the modified Eucken, the model the engine recommends for a polyatomic gas. $\ast$ Water's viscosity and conductivity: the catalogue record's liquid laws. Water's density: the reference equation (the kernel reads it). $\ast$ The run prints "omitted" notes for the vapour viscosity and conductivity of WATER: the record carries no Lennard-Jones pair and the case never asks for them.}
+\tutreadme{$\ast$ 1 atm, 20 C. The gas density scales with pressure, so every ratio that contains it changes at 10 bar (density ratio 86, kinematic ratio 1.5). $\ast$ Nitrogen at 293.15 K is supercritical: the reference equation has one root and no branch word. $\ast$ No balance applies (a property point); the reference equations reproduce 81 and 67 of their publications' check values at load (rows checkValues and checksReproduced).}
+\begin{tutgolden}
+\goldrow{diag}{water20}{Cp\_ig}{33.6234929148}
+\goldrow{diag}{water20}{H\_R}{0}
+\goldrow{diag}{water20}{H\_ig}{-241994.207588}
+\goldrow{diag}{water20}{H\_real}{-241994.207588}
+\goldrow{diag}{water20}{P}{101325}
+\goldrow{diag}{water20}{S\_R}{0}
+\goldrow{diag}{water20}{S\_ig}{188.155602526}
+\goldrow{diag}{water20}{S\_real}{188.155602526}
+\goldrow{diag}{water20}{T}{293.15}
+\goldrow{diag}{water20}{Z}{1}
+\goldrow{diag}{water20}{gamma}{1.32851762871}
+\goldrow{diag}{water20}{rho\_liquid\_kernel}{998.207150468}
+\goldrow{diag}{water20}{surface\_tension}{0.072307376855}
+\goldrow{diag}{water20}{thermal\_conductivity\_liquid}{0.597128822943}
+\goldmore{101}
+\end{tutgolden}
+
+\clearpage
+\tutentry{headNumbers02\_fluid\_map\_20C}{tutorials/props/transport/headNumbers02\_fluid\_map\_20C}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{L\_water}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{L\_methanol}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{L\_acetone}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{L\_benzene}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{L\_cyclohexane}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{L\_chloroform}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{L\_ethyleneGlycol}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{L\_13Butanediol}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{G\_N2}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{G\_CO2}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{G\_CH4}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{G\_H2}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The map of fluids at 20 C and 1 atm: density and viscosity of eight liquids (water to 1,3-butanediol, 0.33 to 133 mPa s) and viscosity, conductivity and density of four gases (hydrogen to nitrogen and carbon dioxide). Liquids differ little in density and much in viscosity; gases differ by molar mass in density and little in viscosity. Gas density from the reference equations, gas viscosity by Chapman-Enskog, liquid viscosity from each record's own law inside its window.}
+\begin{tutnarrative}
+the map of fluids: density against viscosity at 20 C and 1 atm, eight liquids and three gases (a fourth gas, hydrogen, with its viscosity only).
+
+Liquid density is the property kernel's (rho\_liquid\_kernel; water and the catalogue fluids with a reference equation read it from there), liquid viscosity the records' preferred laws. Gas DENSITY is the reference equation's (Span 2000 N2, Span-Wagner 1996 CO2, Setzmann-Wagner 1991 CH4): the property route prints no molar mass yet, so hydrogen has no density row here and the map omits it from the density axis; its viscosity stays, because it is the lightest gas the page quotes. The range of the viscous end is spanned by 1,3-butanediol (0.13 Pa s), inside its law's window. Glycerol is not here: its record has no viscosity law, and the engine refuses it by name.
+
+\end{tutnarrative}
+\tutreadme{Density against viscosity at 20 C and 1 atm: eight liquids and four gases, every number an engine row. Read by the chapter orders-of-magnitude (step "Fluids on a map", chart C2: log-log axes with the diagonals of constant kinematic viscosity).}
+\tutreadme{Density spans a factor 1.9 (cyclohexane to chloroform); viscosity spans a factor of about 410 (acetone to 1,3-butanediol), 2.6 decades: liquids differ little in density and much in viscosity. Every viscosity is inside its law's declared window at 293.15 K (1,3-butanediol's window starts at 293.15 K, its edge). Glycerol is NOT here: its record has no viscosity law and the engine refuses it by name.}
+\tutreadme{Gas viscosity spans a factor 2.0 (hydrogen to nitrogen), gas density a factor 2.8 among the three with a reference equation (its molar-mass ratio): gases differ by M in density and little in viscosity. Hydrogen's density waits for a molar-mass row in the property route; its viscosity is kept because it is the lightest gas the page quotes. One molar volume (0.02406 m3/mol, ideal gas) serves all four.}
+\tutreadme{The liquid cloud and the gas cloud are three decades apart in density (about 780-1500 against 0.67-1.8 kg/m3) and under two decades apart in viscosity at the nearest (acetone to nitrogen: 19; the viscous end: 7600).}
+\tutreadme{$\ast$ Gas models as in headNumbers01\_water\_nitrogen\_20C: the four gas records are the case-local ones of transport02\_chapman\_enskog (Lennard-Jones pair). The run prints "omitted" notes for the vapour keys of the liquids and for the surface tension of records without a law: no key is asked that the record cannot answer. $\ast$ Helium is not here: no Lennard-Jones record exists for it.}
+\tutreadme{1 atm, 293.15 K, ideal gas for v\_molar. A property point: no balance applies.}
+\begin{tutgolden}
+\goldrow{diag}{L\_water}{Cp\_ig}{33.6234929148}
+\goldrow{diag}{L\_water}{H\_R}{0}
+\goldrow{diag}{L\_water}{H\_ig}{-241994.207588}
+\goldrow{diag}{L\_water}{H\_real}{-241994.207588}
+\goldrow{diag}{L\_water}{P}{101325}
+\goldrow{diag}{L\_water}{S\_R}{0}
+\goldrow{diag}{L\_water}{S\_ig}{188.155602526}
+\goldrow{diag}{L\_water}{S\_real}{188.155602526}
+\goldrow{diag}{L\_water}{T}{293.15}
+\goldrow{diag}{L\_water}{Z}{1}
+\goldrow{diag}{L\_water}{gamma}{1.32851762871}
+\goldrow{diag}{L\_water}{rho\_liquid\_kernel}{998.207150468}
+\goldrow{diag}{L\_water}{surface\_tension}{0.072307376855}
+\goldrow{diag}{L\_water}{v\_molar}{0.0240551168662}
+\goldmore{205}
+\end{tutgolden}
+
 \clearpage
 \tutentry{liquidDiffusivity01\_pelkonen\_ternary}{tutorials/props/transport/liquidDiffusivity01\_pelkonen\_ternary}
 \begin{tutscheme}

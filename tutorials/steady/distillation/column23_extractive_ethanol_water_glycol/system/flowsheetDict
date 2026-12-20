@@ -38,9 +38,9 @@
   that leaves is the 0.5 kmol/h in the water product (3.1 mol %).
 
   EXTRACTIVE COLUMN.  40 stages, R = 1.5, 1.01325 bar, `model fullMESH`
-  (two feeds: solvent on stage 3, mixture on stage 28).  Condenser -2387 kW,
-  reboiler 2879 kW.  RECOVERY COLUMN: 20 stages, feed stage 10, R = 2.0;
-  condenser -577 kW, reboiler 788 kW; the bottoms are 100 % EG at 470.5 K.
+  (two feeds: solvent on stage 3, mixture on stage 28).  Condenser -2358 kW,
+  reboiler 2850 kW.  RECOVERY COLUMN: 20 stages, feed stage 10, R = 2.0;
+  condenser -570 kW, reboiler 780 kW; the bottoms are 100 % EG at 470.5 K.
   SOLVENT COOLER: a `phaseChanger` with `outletT 360 K` (the duty, -676 kW, is
   the result; Choupo's heater takes a duty, so the temperature specification
   is the phaseChanger's, as the acetone plant's vaporiser does).
@@ -51,10 +51,11 @@
   the announcement is the engine's convergence aid, never silent.  Recycle:
   converged in 3 Wegstein iterations.  Closures printed by the run: mass
   100.000 %, worst element 0.0000 %, plant-boundary first law residual
-  at round-off.  Both columns are the full MESH: the reboiler duty (2878.78 and
-  787.65 kW) equals the reboiler's own envelope on the stage traffic (the run
-  prints it as VERIFIED by a second route).  The CMO model gave 2878.28 kW for
-  the extractive reboiler (right to 0.02 %), but its envelope on CMO traffic
+  at round-off.  Both columns are the full MESH: the reboiler duty (2850.48 and
+  780.35 kW) equals the reboiler's own envelope on the stage traffic (the run
+  prints it as VERIFIED by a second route).  On the records before 2026-12-19
+  the CMO model gave 2878.28 kW for the extractive reboiler against the
+  MESH's 2878.78 (right to 0.02 %), but its envelope on CMO traffic
   was 3893.2 kW: the envelope on the wrong traffic, which is what the
   rigorous energy balance removes.
 

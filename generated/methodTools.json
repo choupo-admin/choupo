@@ -484,6 +484,7 @@
         "unifac-theory",
         "cosmo-sac-theory",
         "solvent-mixture",
+        "solvent-screen",
         "database-to-parameters",
         "fitted-model-limits",
         "standard-state",
@@ -493,6 +494,7 @@
         "element-potential",
         "claus-gibbs",
         "syngas",
+        "ionic-solutions",
         "bjerrum",
         "electrolyte-models",
         "electrolyte-engineering",
@@ -556,6 +558,7 @@
             "unifac-theory",
             "cosmo-sac-theory",
             "solvent-mixture",
+            "solvent-screen",
             "database-to-parameters",
             "fitted-model-limits"
           ]
@@ -577,8 +580,9 @@
         {
           "id": "electrolyte-solutions",
           "title": "Electrolyte solutions",
-          "entry": "bjerrum",
+          "entry": "ionic-solutions",
           "tools": [
+            "ionic-solutions",
             "bjerrum",
             "electrolyte-models",
             "electrolyte-engineering",
@@ -608,7 +612,8 @@
       "tools": [
         "dimensionless-groups",
         "correlation-simplicity",
-        "fast-and-slow"
+        "fast-and-slow",
+        "orders-of-magnitude"
       ],
       "groups": [
         {
@@ -618,7 +623,8 @@
           "tools": [
             "dimensionless-groups",
             "correlation-simplicity",
-            "fast-and-slow"
+            "fast-and-slow",
+            "orders-of-magnitude"
           ]
         }
       ]
@@ -1337,6 +1343,12 @@
           "href": "/app/?workspace=methods&tool=solvent-mixture"
         },
         {
+          "tool": "solvent-screen",
+          "label": "Solvent screen",
+          "why": "Every catalogue solvent, and the best blends of two and three, ranked by Hansen distance for one solute.",
+          "href": "/app/?workspace=methods&tool=solvent-screen"
+        },
+        {
           "tool": "database-to-parameters",
           "label": "Regression",
           "why": "An NRTL pair regressed on measured bubble points, with its grade.",
@@ -1403,9 +1415,15 @@
     {
       "id": "electrolyte-solutions",
       "title": "Electrolyte solutions",
-      "intro": "Speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
+      "intro": "The entry chapter on ionic solutions, then speciation against pH, the activity models of aqueous electrolytes, the mixing parameters of a salt mixture from ternary solubility, and the volatile weak electrolytes of a sour-water stripper.",
       "href": "/app/?workspace=methods&family=electrolyte-solutions",
       "steps": [
+        {
+          "tool": "ionic-solutions",
+          "label": "Ionic solutions",
+          "why": "The charge balance, the molality, the ionic strength, the mean activity coefficient and the pH of one dilute salt, read on a run of the engine.",
+          "href": "/app/?workspace=methods&tool=ionic-solutions"
+        },
         {
           "tool": "bjerrum",
           "label": "Speciation",
@@ -1487,6 +1505,12 @@
           "label": "Time scales",
           "why": "Reduced models from fast and slow variables, with error and window.",
           "href": "/app/?workspace=methods&tool=fast-and-slow"
+        },
+        {
+          "tool": "orders-of-magnitude",
+          "label": "Orders of magnitude",
+          "why": "The numbers an engineer carries, each with its reason and the case where it fails.",
+          "href": "/app/?workspace=methods&tool=orders-of-magnitude"
         }
       ]
     },
@@ -1910,7 +1934,7 @@
         },
         {
           "tool": "distillation-not-the-villain",
-          "label": "Heat pump",
+          "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
           "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
         }
@@ -2195,8 +2219,8 @@
       ]
     }
   ],
-  "liveTools": 148,
-  "registryTools": 148,
+  "liveTools": 151,
+  "registryTools": 153,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2603,6 +2627,21 @@
       "href": "/app/?workspace=methods&tool=process-formulation"
     },
     {
+      "id": "orders-of-magnitude",
+      "label": "Orders of magnitude",
+      "blurb": "The numbers an engineer carries, each with its reason and its limit.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "Water against a gas at ambient conditions in six ratios with the reason for each, the three transports on one logarithmic ruler of m2/s and the time to diffuse a length, twelve fluids on a map of viscosity against density, the molar volume of an ideal gas, the pressure under a head of water and the kilowatt-hour, the kettle, the entropy of vaporisation and the vapour pressure of three liquids, the ratio of a rate for ten kelvin, film coefficients and the resistance that governs, two lines and the cost rule, what a logarithmic axis hides, and a recall of the numbers; every value is a golden row of a case rounded by one rule to two significant figures, and each estimate is asked before the engine's value is shown.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=orders-of-magnitude"
+    },
+    {
       "id": "gibbs-chemical-potential",
       "label": "Gibbs energy and chemical potential",
       "blurb": "Gibbs energy as the potential at fixed T and P; chemical potential.",
@@ -2705,6 +2744,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=packing-correlations"
+    },
+    {
+      "id": "ionic-solutions",
+      "label": "Ionic solutions",
+      "blurb": "Charge balance, molality, ionic strength, mean coefficient, pH.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "What an ion adds to a balance and to a scale of composition: the species of a sodium chloride solution and the balance of each total, the charge balance that closes the system and fixes the pH, the molality and the activity of an ion, the ionic strength and the mean ionic activity coefficient, and the pH as an activity, read on one dilute run of the engine; three open problems with worked solutions.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=ionic-solutions"
     },
     {
       "id": "column-system",
@@ -4220,7 +4274,7 @@
       "blurb": "Appraisal of a commodity plant: spread, offtake, NPV and break-even.",
       "level": "core",
       "discipline": "Process design & economics",
-      "teaches": "The spread over the feedstock as the margin of a commodity plant; a capital cost stated with different perimeters; the merchant share of an offtake contract whose 450 kt/yr is a maximum; a simplified pre-tax, unfinanced discounted cash flow with its break-even spread, a tornado and downside cases, set beside the engine's own NPV line in the selling price on a bundled case; the risks a lender's risk department recorded, each read as risk identified, condition recommended, decision recorded and later outcome; and ten loss and price figures, each defined, that overlap and are not added. Read from public documents; an illustrative teaching scenario, not the business plan.",
+      "teaches": "The spread over the feedstock as the margin of a commodity plant; a capital cost stated with different perimeters; the merchant share of an offtake contract whose 450 kt/yr is a maximum; a simplified pre-tax, unfinanced discounted cash flow with its break-even spread, a tornado and downside cases, set beside the engine's own NPV line in the selling price on a bundled case; the risks a lender's risk department recorded, each read as risk identified, condition recommended, decision recorded and later outcome; ten loss and price figures, each defined, that overlap and are not added; and a conclusion of seven questions to ask of a project before signing, each stated as an action and linked to the section that answers it. The case is told first: what was decided, on which numbers, what went wrong and what was on record. Read from public documents; an illustrative teaching scenario, not the business plan.",
       "origins": [
         "engine",
         "page",
@@ -4385,6 +4439,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=solvent-mixture"
+    },
+    {
+      "id": "solvent-screen",
+      "label": "Every solvent in the catalogue",
+      "blurb": "Every catalogue solvent and its blends, ranked for one solute.",
+      "level": "core",
+      "discipline": "Thermodynamics",
+      "teaches": "The Hansen distance and the relative energy difference of every solvent of the catalogue against one solute; the ranked list and the count inside the sphere; the best blends of two and of three by the volume-fraction rule; the radius a solute without a measured one has to be given; why a blend not tested for one liquid is a candidate and not a recipe.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=solvent-screen"
     },
     {
       "id": "calculated-to-bought",

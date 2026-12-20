@@ -251,7 +251,7 @@ export const VAN_HEERDEN_LIMITS: readonly LessonLimit[] = [
     body: "The construction generalises (G sums over the extents when several reactions run, and the engine scans "
       + "the same way), but the chapter case carries one reaction, propylene oxide hydration, on the rate law "
       + "measured by Furusawa, Nishimura and Miyauchi (1969).  Its heat is the engine's, priced from pure-liquid "
-      + "formation enthalpies on an ideal liquid: an adiabatic rise of 57.8 K where the paper measured 45.5 to "
+      + "formation enthalpies on an ideal liquid: an adiabatic rise of 57.9 K where the paper measured 45.5 to "
       + "48.6 K.  The excess of about 24 % moves the three-crossing window to shorter residence times, so the "
       + "engine finds three crossings at the first condition of the paper, where the experiment saw one cold state, "
       + "and one ignited state at its second, where the experiment saw two.  The chapter shows the construction on "

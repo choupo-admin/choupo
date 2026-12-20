@@ -1,0 +1,11 @@
+{
+ "_comment": "REAL ENGINE OUTPUT of tutorials/props/thermo/refEoS03_ammonia_dome run natively with choupoProps (2026-12-19, C776 A1): the two saturation rows the chapter reads, unedited.",
+ "exit": 0,
+ "result": {
+  "converged": true
+ },
+ "files": {
+  "Gao2023_evap.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n2.631500000000e+02,2.906396148950e+05,6.520140983939e+02,2.390714476454e+00,2.997366844131e+05,1.595949524011e+06,1.312962803892e+03,6.238719367062e+03\n",
+  "Gao2023_cond.csv": "T,psat,rhoL,rhoV,hL,hV,sL,sV\n3.081500000000e+02,1.349992160726e+06,5.875862758713e+02,1.044802434801e+01,5.115554664911e+05,1.634110553613e+06,2.049433275679e+03,5.692318517028e+03\n"
+ }
+}

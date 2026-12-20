@@ -37,7 +37,7 @@ export const BODE_OPENING = "The frequency response of a stable, linear, time-in
   + "the steady answer to a sinusoidal input: an output sinusoid of the same angular frequency "
   + "\\(\\omega\\), whose amplitude ratio \\(\\mathrm{AR}\\) and phase \\(\\varphi\\) depend on "
   + "\\(\\omega\\) alone.  The Bode diagram plots \\(20\\log_{10}\\mathrm{AR}\\) and \\(\\varphi\\) "
-  + "against \\(\\omega\\) on a logarithmic axis.  Blocks in series multiply their amplitude ratios "
+  + "against \\(\\omega\\) on a {@logarithmic-scale|logarithmic axis}.  Blocks in series multiply their amplitude ratios "
   + "and add their phases, so on these axes an open loop is the sum of its blocks.  Two "
   + "frequencies are read from it: the gain crossover \\(\\omega_c\\), where \\(\\mathrm{AR}=1\\), "
   + "and the phase crossover \\(\\omega_u\\), where \\(\\varphi=-180^\\circ\\); the phase margin and "
@@ -136,17 +136,13 @@ export const BODE_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "The first-order lag of a stirred tank",
-    defines: [
-      { id: "time-constant", name: "Time constant",
-        terms: ["time constant", "time constants"] },
-    ],
     body: "A constant-volume stirred tank fed with a tracer is the one element that the engine "
       + "measures, and its lag follows from the engine's own balance.  The unit integrates "
       + "dn/dt = F z_in - F (n/Sum n), with the outflow equal to the inflow "
       + "(src/unitOperations/dynamic/DynamicCSTR.cpp:805-808).  The witness case holds F fixed "
       + "by substituting tracer for carrier, so that the residence time cannot move with the "
       + "experiment.  Written for the tracer in mole fraction, the balance is a first-order "
-      + "ordinary differential equation whose time constant is the residence time that the "
+      + "ordinary differential equation whose {@time-constant|time constant} is the residence time that the "
       + "unit computes for itself (src/unitOperations/dynamic/DynamicCSTR.cpp:629).  Substituting "
       + "\\(x_\\mathrm{in}=\\exp(i\\omega t)\\) gives the response in one line, and its "
       + "magnitude and angle are the two curves of the diagram.",

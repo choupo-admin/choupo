@@ -44,8 +44,8 @@ equipment drum                   values.u_allowable 1.18904832363    1e-4
 equipment drum                   values.u_drop_terminal 0.554170392292   1e-4
 equipment drum                   values.u_vapour  1.07330489126    1e-4
 equipment drum                   values.weight    2534.65502674    1e-4
-boundary global                 H_feeds_kW       13257.7625708    1e-4
+boundary global                 H_feeds_kW       13197.7102531    1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    13257.7625708    1e-4
+boundary global                 H_products_kW    13197.7102531    1e-4
 boundary global                 noBoundary       false            exact
 source  drum_'drum'            liquidDensity    idealMixing[anchoredRackett] exact

@@ -107,6 +107,9 @@ int ElectrolytePackageActivity::run(const DictPtr& dict,
             const scalar Mbar = x[is] * Ms + x[iw] * Mw;               // g/mol
             return thermo.H_liquid_formation(TT, x) / Mbar;            // J/g = kJ/kg
         };
+        std::cout << "  [electrolyteActivity] BPE_linear = -(R T^2/dHvap) ln a_w is the"
+                     " linearised form, dHvap the record's Watson correlation of "
+                  << thermo.comp(iw).name() << "; BPE_exact reads Psat only\n";
         sVector xw(thermo.n(), 0.0);  xw[iw] = 1.0;
         const scalar hw0  = thermo.H_liquid_formation(273.15, xw) / Mw;  // kJ/kg
         const scalar hs20 = e.aqueousSaltEnthalpy(0.0, 293.15) / Ms;     // kJ/kg salt
@@ -116,6 +119,10 @@ int ElectrolytePackageActivity::run(const DictPtr& dict,
                 const scalar w = byMolality ? v * Ms / (1000.0 + v * Ms) : v;
                 const scalar m = byMolality ? v : 1000.0 * w / (Ms * (1.0 - w));
                 const scalar aw = e.waterActivity(m, TT);
+                //  BPE_linear is the textbook linearised Clausius-Clapeyron
+                //  form, printed beside the exact root: its latent heat is the
+                //  record's Watson correlation (a correlation input, W1c), and
+                //  the exact root takes it as a seed only.
                 const scalar dHv = thermo.comp(iw).Hvap_latent(TT);
                 const scalar lin = -(constant::R * TT * TT / dHv) * std::log(aw);
                 const scalar ex = exactBoilingPointRise(

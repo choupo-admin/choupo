@@ -87,3 +87,19 @@ solidPhases
         }
     }
 }
+
+// CRYSTAL heat capacity (halite).  A measured property of the solid alone; the
+// solid's ENTHALPY stays ion-derived (header): H(T) = Sum nu.hfAq - dissolutionEnthalpy
+// + INT_298.15^T Cp dT.
+solidHeatCapacity
+{
+    model         polynomial;          // Cp = A1 + A2 T  [J/(mol*K)]
+    coefficients  ( 45.15  1.797e-2 );
+    Trange        ( 298  1074 );       // K
+    check         { T 298.15 K; value 50.51 J/mol/K; tolerance 0.0002; }   // printed p. 255
+}
+
+provenance
+{
+    solidHeatCapacity { origin literature; method "Robie & Hemingway, U.S. Geological Survey Bulletin 2131 (1995) p. 53, halite A1 and A2 as printed (the other terms are blank); Cp(298.15 K) 50.51 J/(mol K) is the value its p. 255 tabulates"; }
+}

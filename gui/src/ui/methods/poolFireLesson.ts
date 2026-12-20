@@ -227,8 +227,9 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "steam.  The catalogue's formation enthalpies are those of the ideal gas, so the sum is the heat "
       + "of burning the fuel's vapour.  A pool burns a liquid, which must first be vaporised, so the "
       + "{@latent-heat|latent heat} at 25 °C is subtracted, by Watson's rule from the record's boiling point, "
-      + "critical temperature and latent heat at the boiling point: the crossing the engine takes when "
-      + "it prices a gas-datum species as a liquid.  The textbook route reads a tabulated heat of "
+      + "critical temperature and latent heat at the boiling point: the crossing the engine takes for a "
+      + "record that carries no measured latent heat at 25 °C.  A record with one (its `vaporisation` datum: methanol's "
+      + "here) the engine bridges by that datum; the chapter keeps Watson's rule for every fuel.  The textbook route reads a tabulated heat of "
       + "combustion; the chapter evaluates the engine's route and compares it, for methanol, with the "
       + "net heat of combustion that US Bureau of Mines Bulletin 680 lists (159 kcal/mol, "
       + "665 kJ/mol), two independent routes.",
@@ -272,11 +273,11 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { step: "Per kilogram, by the record's molar mass:",
         eq: String.raw`\Delta h_\mathrm{c} = \frac{\Delta H_\mathrm{c}^\mathrm{liq}}{M}` },
     ],
-    note: "The rules are the engine's: Watson at src/thermo/Component.cpp:1551-1557 "
+    note: "The rules are the engine's: Watson at src/thermo/Component.cpp:1554-1560 "
       + "(Component::Hvap_latent), whose exponent 0.38 is the one home "
       + "closures::watsonLatent at src/thermo/DerivedClosures.H:85, and the "
       + "gas-to-liquid crossing at "
-      + "Component.cpp:1364-1365.  The chapter's Watson reproduces the "
+      + "Component.cpp:1367-1368.  The chapter's Watson reproduces the "
       + "24 076.63 J/mol the engine prints for acetone at 399.46 K in the "
       + "relief02 witness's pinned golden, to the last digit.",
   },

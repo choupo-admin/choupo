@@ -293,7 +293,7 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       + "residence time: a value much below one means that the fluid leaves before it has reacted, and a value "
       + "much above one means that the reaction is complete long before it leaves.  The group needs a time "
       + "for the transport and a time for the reaction, and the choice of the first changes the meaning: with "
-      + "the residence time of a reactor it fixes the conversion, and with a time of diffusion across a film or a "
+      + "the residence time of a reactor it fixes the conversion, and with a {@diffusion-time|time of diffusion} across a film or a "
       + "pellet it compares reaction with transport inside the equipment.  The {@hatta-number|Hatta number} of a "
       + "gas absorbed into a reacting liquid and the modulus of a catalyst pellet are this idea with diffusion "
       + "as the transport, and each has its derivation in the chapter of its equipment.",
@@ -339,7 +339,7 @@ export const DIMENSIONLESS_LIMITS: readonly { id: string; title: string; body: s
   {
     id: "estimates",
     title: "Ratios of estimates",
-    body: "A group compares the order of magnitude of two terms, scaled with a velocity and a length that the "
+    body: "A group compares the {@order-of-magnitude|order of magnitude} of two terms, scaled with a velocity and a length that the "
       + "author chooses.  A group of order one means that both mechanisms matter and decides nothing else, and "
       + "the value at which a regime changes is a property of the geometry, stated by the chapter of the equipment.",
   },

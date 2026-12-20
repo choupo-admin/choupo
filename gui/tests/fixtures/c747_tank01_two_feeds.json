@@ -1,13 +1,13 @@
 {
- "_comment": "REAL ENGINE OUTPUT of tutorials/steady/flowsheets/tank01_two_feeds run with choupoSolve (primary build, 2026-12-15, C747 P1 process-formulation): the three stream rows, the unit's KPIs, the energy boundary and the three balance reports unedited; and the first ERROR line of two damaged copies (exit 2): the file 0/outlet deleted, and the temperature line of 0/feedA deleted.",
+ "_comment": "REAL ENGINE OUTPUT of tutorials/steady/flowsheets/tank01_two_feeds run with choupoSolve (primary build, 2026-12-19, lot 42, C747 P1 process-formulation): the three stream rows, the unit's KPIs, the energy boundary and the three balance reports unedited; and the first ERROR line of two damaged copies (exit 2): the file 0/outlet deleted, and the temperature line of 0/feedA deleted.",
  "streams": {
   "feedA": {
    "F": 0.000277777777778,
    "T": 300,
    "P": 101325,
    "vf": 0,
-   "H": -286260.288579,
-   "H_kW": -79.5167468275,
+   "H": -285689.022265,
+   "H_kW": -79.3580617404,
    "F_mass": 0.00500416666667,
    "F_solid_mass": 0,
    "composition": {
@@ -20,8 +20,8 @@
    "T": 340,
    "P": 101325,
    "vf": 0,
-   "H": -277214.11088,
-   "H_kW": -77.003919689,
+   "H": -276695.002827,
+   "H_kW": -76.8597230076,
    "F_mass": 0.00967983333333,
    "F_solid_mass": 0,
    "composition": {
@@ -31,11 +31,11 @@
   },
   "outlet": {
    "F": 0.000555555555556,
-   "T": 322.550745227,
+   "T": 322.572324847,
    "P": 101325,
    "vf": 0,
-   "H": -281737.19973,
-   "H_kW": -156.520666516,
+   "H": -281192.012546,
+   "H_kW": -156.217784748,
    "F_mass": 0.014684,
    "F_solid_mass": 0,
    "composition": {
@@ -52,18 +52,18 @@
   "tank": {
    "F_out": 0.000555555555556,
    "P_out": 101325,
-   "T_out": 322.550745227,
+   "T_out": 322.572324847,
    "n_in": 2,
    "vf": 0
   }
  },
  "globalEnergyBoundary": {
-  "H_feeds_kW": -156.520666516,
+  "H_feeds_kW": -156.217784748,
   "Q_boundary_kW": 0,
   "Q_heat_kW": 0,
   "W_shaft_kW": 0,
-  "H_products_kW": -156.520666516,
-  "residual_kW": 0,
+  "H_products_kW": -156.217784748,
+  "residual_kW": -1.47792889038e-12,
   "residual_pct": null,
   "residual_pct_available": false,
   "residual_denom_kW": null,

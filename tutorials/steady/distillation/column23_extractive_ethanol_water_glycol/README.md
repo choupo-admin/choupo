@@ -36,9 +36,9 @@ pair would move the solvent flow the purity needs, not the qualitative lesson.
 **Which energy model the columns use.** Both columns run `model fullMESH`, the
 rigorous Naphtali-Sandholm MESH: a stage energy balance is solved, so the
 vapour and liquid traffic are energy-consistent and the reboiler duty
-(2878.78 kW; recovery column 787.65 kW) equals the reboiler's own envelope on
+(2850.48 kW; recovery column 780.35 kW) equals the reboiler's own envelope on
 the solver's stage traffic to 2e-10 kW. The constant-molar-overflow (CMO)
-model, which this case used before, gave 2878.28 kW: right to 0.02 %, because
+model, which this case used before, gave 2878.28 kW on the water and ethanol records of that day, on which the MESH gave 2878.78 kW: right to 0.02 %, because
 its plug is the column's overall first law minus the condenser duty. What CMO
 got wrong is the traffic: ethanol, water and ethylene glycol have different
 molar latent heats, so the reboiler envelope evaluated on CMO's constant

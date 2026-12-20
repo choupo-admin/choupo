@@ -1039,7 +1039,9 @@ two-phase stream is refused.  `fire` reads the wetted area from the protected
 vessel's own D and H and the liquid level from its declared `inventory {}`
 (the held liquid's `fraction` and `stream`), Q = C F A^0.82 (API 521), P1 =
 MAWP x 1.21 + 1 atm, the liquid's bubble point at P1 on the case's package,
-and the latent heat of the incipient vapour; a liquid at or above its main
+and the latent heat of the incipient vapour (the package's vapour less liquid
+where its vapour carries a departure, else the record's Watson correlation,
+named on the run); a liquid at or above its main
 component's critical point at P1 is refused.  Z and k = Cp_ig/(Cp_ig - R)
 come from the case's package.  Governing = the largest area, published as
 the REQUIRED effective area; NO API 526 orifice letter is selected (its

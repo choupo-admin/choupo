@@ -1658,11 +1658,12 @@ run (\code{Component::datumBridge298}).  For acetic acid it is about
 $51.8\,\mathrm{kJ/mol}$ (the NBS liquid and monomer formation enthalpies
 give $52.25$); the liquid's formation enthalpy comes out
 $-484.06\,\mathrm{kJ/mol}$ against the NBS $-484.3$, and the liquid-phase
-esterification heat about $-2.7\,\mathrm{kJ/mol}$ at $298\,\mathrm{K}$
-(measured calorimetry: about $-3$ to $-4$; with the calorimetric heat alone
+esterification heat $-2.97\,\mathrm{kJ/mol}$ at $298\,\mathrm{K}$
+(measured by calorimetry: $-3.7 \pm 0.2$; with the calorimetric heat alone
 it would read $-26$, the heat of making dimers).  A record with no liquid
 heat capacity keeps Watson on the monomer and says so.  A component with
-no curated association keeps the plain Watson bridge.
+no curated association is bridged by its record's own vaporisation datum
+(Section~\ref{sec:liquid-vaporisation-datum}) or, without one, by plain Watson.
 
 The same record makes the \emph{vapour} associated, wherever the vapour
 model is an ideal gas: the chemical theory of vapour imperfection treats
@@ -3659,7 +3660,7 @@ and a scan whose last point past the table is refused.  At 25\,$^\circ$C the fit
 1.526, where the viscosity curves most and the two part by 1.6\,\% (the
 fit's window was 10--100\,$^\circ$C; the table's 10\,K step is the
 interpolant's own limit, and a finer table is the remedy).  \file{tutorials/props/heat/table02\_water\_liquid\_cp\_points}:
-liquid water's heat capacity from the record's constant (75.5) and from eleven
+liquid water's heat capacity from the record's polynomial (degree 7, IAPWS-95, 273.16--523.15\,K) and from eleven
 evaluated points (a record table, per mass, \code{monotoneCubic}); the
 liquid enthalpy at 80\,$^\circ$C differs by 7.4\,J/mol, the integral of the
 difference from 298.15\,K; and the same points as the case's own table,
@@ -5303,8 +5304,8 @@ $h$, $s$, $g$, $c_p$ and $v$.  The door is \emph{lazy}: a quantity nobody asks
 for is never formed, so a record with an enthalpy datum and no entropy datum
 answers $h$ and refuses $s$ by name, exactly as before.
 
-\paragraph{What it computes today.}  The door registers two laws, and both
-\emph{forward} to the existing arithmetic (\file{src/thermo/phase/PurePhase.cpp:53-71}),
+\paragraph{What it computes today.}  Two of the door's laws \emph{forward} to
+the existing arithmetic (\file{src/thermo/phase/PurePhase.cpp:53-71}),
 so no number moves:
 \begin{equation}
   h_i^{\phi}(T) = \texttt{Component::h\_formation}(T,\phi),\quad
@@ -5337,10 +5338,11 @@ absolute tolerance $\max(10^{-3}\,\mathrm{J/mol},\,10^{-8}\max(|g|,|h|,T|s|))$. 
 the door's $g$, and it needs the first record that names a solid.
 
 \paragraph{Anchors, and the legality the gate holds.}  Every phase other than
-the datum is anchored by one preferred law of five kinds: \code{datum},
-\code{legacyCrossing}, \code{fusion} (to the liquid), \code{dissolution} (to
-the aqueous species) and \code{sublimationPressure} (to the vapour).  Only the
-first two exist in the engine; the others land with their first case.  Arm~(c)
+the datum is anchored by one preferred law of six kinds: \code{datum},
+\code{legacyCrossing}, \code{vaporisation} (the liquid, to the gas datum;
+Section~\ref{sec:liquid-vaporisation-datum}), \code{fusion} (to the liquid), \code{dissolution} (to
+the aqueous species, Section~\ref{sec:dissolution-anchor}) and \code{sublimationPressure} (to the vapour).  The engine
+holds the first five; \code{sublimationPressure} lands with its first case.  Arm~(c)
 of the gate already refuses, by name, an anchor tree with a cycle or a missing
 target, two anchors on one phase with no \code{preferred}, a
 \code{sublimationPressure} solid on a record that has a liquid not declared on saturation,
@@ -5349,11 +5351,328 @@ solid, and an equation-of-state limit passed off as a triple point.
 
 \paragraph{Validity and limits.}  A pure condensed phase has activity~1 and no
 mixing term (a solid solution is a future anchor kind, never a pure column).
-The door moves no arithmetic, so the 298~K crossing keeps its known residue at
-the water liquid--vapour transition ($-97$~J/mol at 373.15~K); it is measured
-and removed by later slices, not hidden here.  The contract is
+The door moves no arithmetic.  For a record whose liquid is still reached by
+the Watson estimate the 298~K crossing keeps its residue at the
+liquid--vapour transition, pinned record by record in the gate; for a record
+with a vaporisation datum it is Section~\ref{sec:liquid-vaporisation-datum}.  The contract is
 \file{docs/architecture/settled-contracts.md}, entry \emph{A substance is ONE
 component; its states are NAMED PHASES on ONE Gibbs surface}.
+
+\subsection{A crystal anchored by its dissolution: salts}
+\label{sec:dissolution-anchor}
+
+The record of NaCl, KCl or NaOH holds no formation enthalpy of the crystal.
+It holds the enthalpy of dissolution, and the ions hold theirs; the crystal's
+enthalpy is the difference, and storing it would be storing a derivative.  The
+\code{dissolution} law of the door
+(\file{src/thermo/phase/DissolutionAnchor.cpp},
+\file{src/thermo/phase/PurePhase.cpp}) forms it at $T_0 = 298.15$~K and carries
+it with the crystal's own heat capacity:
+\begin{equation}
+  h_s(T) = \sum_i \nu_i\,h^{\circ}_{f,i}(\mathrm{aq}) - \Delta H_{\mathrm{diss}}
+           + \int_{T_0}^{T} c_{p,s}\,dT',
+  \label{eq:dissolution-anchor-h}
+\end{equation}
+with $\Delta H_{\mathrm{diss}}$ the record's \code{dissolutionEnthalpy}
+(crystal to infinite dilution, positive when dissolving absorbs heat).  Where
+the phase also has a \code{logK25}, the entropy follows from the Gibbs energy
+of the same dissolution:
+\begin{equation}
+  s_s(T) = \sum_i \nu_i\,s^{\circ}_{i}(\mathrm{aq})
+           - \frac{\Delta H_{\mathrm{diss}} + R\,T_0 \ln(10)\,\log_{10}K_{25}}{T_0}
+           + \int_{T_0}^{T} \frac{c_{p,s}}{T'}\,dT'.
+  \label{eq:dissolution-anchor-s}
+\end{equation}
+NaOH has no \code{logK25}: the door answers its $h$ and refuses its $s$ and $g$
+by name.  A record with a dissolution enthalpy and no \code{solidHeatCapacity}
+(NH$_4$Cl is one) keeps the duty at 298.15~K, and the run says what is missing.
+
+\paragraph{The heat of crystallisation is a difference of these enthalpies.}
+Per kilogram of water, a crop takes the liquor from $m_1$ to $m_2$ moles of
+salt.  Writing the salt in solution as
+$h_\infty(T) + L_\phi(m,T)$, with
+$h_\infty = \sum_i \nu_i [h^{\circ}_{f,i} + c_{p,i}(T - T_0)]$, the enthalpy
+before less the enthalpy after, per mole of crystal, is
+\begin{equation}
+  q(T) = h_\infty(T) - h_s(T)
+       + \frac{m_1 L_\phi(m_1,T) - m_2 L_\phi(m_2,T)}{m_1 - m_2},
+  \label{eq:crystallisation-duty}
+\end{equation}
+which tends to $h_\infty - h_s + \overline{L}_2(m)$ as the crop vanishes.  The
+last term exists only for a calorimetrically fitted pair
+(Section~\ref{ch:electrolytes}).  The steady and the batch crystalliser read
+this one function (\file{src/unitOperations/crystallisation/CrystallisationHeat.cpp}),
+so the duty is the difference of the stream enthalpies and the balance closes.
+
+\paragraph{In a mixed solvent.}  $L_\phi$ is fitted on aqueous data.  With an
+antisolvent in the liquor it is still carried, by the streams and by the duty,
+read at moles of salt per kilogram of \emph{water}.  Dropping it would make the
+enthalpy jump between a brine and the same brine with a drop of ethanol, and a
+crystalliser fed with the first and discharging the second could not close.
+The size of the error is not known: a mixed-solvent curve is an unfitted gap,
+and the run raises one advisory that says so.
+
+\paragraph{The mineral heat capacity.}  \code{model robieHemingway;} is the
+form of the USGS tables~\cite{RobieHemingway1995},
+\begin{equation}
+  c_p(T) = A_1 + A_2 T + A_3 T^{-2} + A_4 T^{-1/2} + A_5 T^{2}
+  \qquad [\mathrm{J\,mol^{-1}\,K^{-1}}],
+  \label{eq:robie-hemingway-cp}
+\end{equation}
+with the five coefficients in the order of the printed columns (a blank column
+is 0) and the closed-form integrals for $h$ and $s$
+(\file{src/thermo/heatCapacity/RobieHemingwayCp.cpp}).  Outside \code{Trange}
+it is evaluated and announced.
+
+\paragraph{Validity and sources.}  Halite: \cite{RobieHemingway1995}, p.~53,
+298 to 1074~K.  Sylvite: the same page, 298 to 1043~K.  $\alpha$-NaOH:
+\cite{BinnewiesMilke2002}, p.~564, 298 to 572~K.  The entropy of
+\eqref{eq:dissolution-anchor-s} carries the error of a solubility product and
+of two ions, not that of a calorimeter: at 298.15~K it gives 72.43 for halite
+and 84.08~J\,mol$^{-1}$\,K$^{-1}$ for sylvite, where the third-law values
+of~\cite{RobieHemingway1995} are $72.1 \pm 0.2$ and $82.6 \pm 0.2$.  The gate
+\code{check\_phase\_transitions}, arm~(f), prints that comparison and bounds it
+at 2~J\,mol$^{-1}$\,K$^{-1}$, about 0.1 in $\log_{10}K$.
+The crystal carries no $v\,dP$ term.  A dissolved salt's volume term is priced
+only where a density law covers the solution
+(Section~\ref{sec:aqueous-caloric-pressure}): \code{crystalliser10}, fed with
+NaOH in water and discharging it in water and ethanol, loses that term and
+closes to 3.3~W of 72.7~kW for it.
+
+\subsection{The liquid, bridged by a measured heat}
+\label{sec:liquid-vaporisation-datum}
+
+A record stores one formation datum, and for a volatile substance it is the
+ideal gas's.  The liquid is derived: it lies one heat of vaporisation below
+the gas at 298.15~K, and its own heat capacity carries it to $T$.  That heat
+can be estimated from the one at the boiling point by Watson, or it can be
+\emph{read}: the record may hold, inside \code{standardThermochemistry},
+\begin{lstlisting}[language=dict]
+vaporisation { dH_298 44004; checks { ... } }
+\end{lstlisting}
+the enthalpy from the liquid at 1~bar to the \emph{ideal} gas at 1~bar.  For
+water it is the difference of two CODATA Key Values,
+$-241.826 - (-285.830) = 44.004$~kJ/mol.  It is a transition datum and not a
+second formation datum, so there is still one number to be wrong about.
+
+\paragraph{What is derived.}  With $P_0 = P^{\mathrm{sat}}(298.15)$,
+\begin{align}
+  h^{\mathrm{L}}(298.15) &= \Delta h_f^{\circ} - \Delta h_{298}, \\
+  s^{\mathrm{L}}(298.15) &= s^{\circ} - \frac{\Delta h_{298}}{298.15}
+        - R\ln\frac{P_0}{P_{\mathrm{ref}}}, \\
+  g^{\mathrm{L}}(298.15) &= g^{\circ} + R\,(298.15)\ln\frac{P_0}{P_{\mathrm{ref}}} .
+\end{align}
+The last line does not contain $\Delta h_{298}$: the vapour pressure fixes
+the Gibbs energy, and an error in the heat is paid back by the entropy.  An
+equilibrium at 298.15~K is therefore blind to it; an energy balance is not.
+Watson on water's \code{HvapTb} gave 44.576~kJ/mol, which put the liquid
+0.57~kJ/mol too low and its entropy 1.9~J/(mol\,K) too low while $g$ was
+right.  Read from the record, $h^{\mathrm{L}}$ is CODATA's and
+$s^{\mathrm{L}} = 69.941$ against CODATA's $69.95 \pm 0.03$~J/(mol\,K), an
+independent check, because that entropy was never an input.
+
+\paragraph{Does the liquid meet its vapour?}  On the saturation line it must,
+and the vapour it meets is the \emph{real} one.  The derived liquid lives on
+the isobar $P_0$, so it is first compressed to $P^{\mathrm{sat}}(T)$:
+\begin{equation}
+  g^{\mathrm{L}}(T) + \int_{P_0}^{P^{\mathrm{sat}}} v^{\mathrm{L}}\,dP
+  \;=\; g^{\mathrm{ig}}(T)
+  + RT\ln\frac{\varphi^{\mathrm{sat}}P^{\mathrm{sat}}}{P_{\mathrm{ref}}} .
+  \label{eq:liquid-meets-real-vapour}
+\end{equation}
+With $\varphi^{\mathrm{sat}}$ and $v^{\mathrm{L}}$ from IAPWS-95 the two
+sides of \eqref{eq:liquid-meets-real-vapour} differ by
+$+4.4$, $+4.0$, $+2.3$ and $+6.1$~J/mol at 273.16, 298.15, 373.15 and
+423.15~K, where Watson's bridge missed by $-43.5$, $+4.0$, $+146$ and
+$+246$.
+One part of it is known beforehand: the tie at 298.15~K used the vapour
+pressure where the fugacity belongs, which leaves
+$-RT\ln\varphi^{\mathrm{sat}}(298.15) = +4.0$~J/mol at 298.15~K, growing as
+$T$.  Against an ideal-gas vapour the same liquid misses by
+$-46.5$~J/mol at 373.15~K and $-147$ at 423.15~K; that is the error of the ideal-gas vapour, not of the liquid.  The
+gate \code{check\_phase\_transitions} prints both.
+
+\paragraph{The liquids that react beside water.}  In a liquid reaction every
+species brings its own bridge, and correcting one alone spoils a sum whose
+errors had been cancelling: with water's datum and Watson for the partners the
+heat of $\mathrm{CH_3COOH + C_2H_5OH \to CH_3COOC_2H_5 + H_2O}$ fell from
+$-2.66$ to $-2.09$~kJ/mol, away from the calorimetric $-3.7 \pm 0.2$.  Eight
+organic records therefore carry the same datum (kJ/mol, 298.15~K):
+\begin{center}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & Watson & record, & real & computed & $\pm$ \\
+ & & ideal gas & vapour & correction & \\
+\midrule
+ethanol          & 42.95 & 42.46 & 42.32 & 0.18 & 0.1 \\
+ethyl acetate    & 35.30 & 35.69 & 35.60 & 0.14 & 0.45 \\
+methanol         & 38.06 & 37.83 & 37.43 & 0.26 & 0.3 \\
+methyl acetate   & 32.30 & 32.50 & 32.29 & 0.21 & 0.3 \\
+propylene oxide  & 27.85 & 28.31 & 27.89 & 0.40 & one source \\
+methyl \emph{tert}-butyl ether & 30.15 & 30.04 & 29.82 & 0.24 & 0.6 \\
+2-butanol        & 47.38 & 49.81 & 49.72 & 0.07 & 0.1 \\
+isobutanol       & 49.18 & 50.89 & 50.82 & 0.05 & 0.1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The record's value is that of Majer and Svoboda (\emph{Enthalpies of
+Vaporization of Organic Compounds}, Blackwell, 1985) as the NIST Chemistry
+WebBook tabulates it; the real-vapour column is the CRC Handbook, 82nd ed.,
+``Enthalpy of Vaporization''.  The two differ by what separates a real vapour
+from an ideal one, $P^{\mathrm{sat}}(T\,dB/dT - B)$, computed in the next
+column with Tsonopoulos' second virial coefficient; a value ``to the
+vapour'' read as if it were to the ideal gas would be wrong by that much.  The
+last column is the spread of the calorimetric values on the same page.
+
+\paragraph{What it does to the reactions.}  Liquid, 298.15~K, kJ/mol:
+\begin{center}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+ & Watson & water & all & measured \\
+ & for all & alone & & \\
+\midrule
+ethyl acetate esterification  & $-2.66$ & $-2.09$ & $-2.97$ & $-3.7 \pm 0.2$ (Wads\"o 1958) \\
+methyl acetate esterification & $-4.44$ & $-3.87$ & $-4.30$ & $-4.39$, in aqueous HCl (Coon 1933) \\
+propylene oxide hydration     & $-93.03$ & $-93.60$ & $-93.14$ & $-92.6 \pm 4.2$, formation data \\
+MTBE synthesis                & $-36.68$ & $-36.68$ & $-36.80$ & $-33.8$ (Sol\`a 1994) \\
+isobutanol to 2-butanol       & $-7.90$ & $-7.90$ & $-8.62$ & $-8.0 \pm 1.3$, formation data \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two move \emph{away} from their reference, by 0.1 and 0.5~kJ/mol,
+although each liquid is nearer its own measured formation enthalpy than
+before.  What remains in the first line, 0.73~kJ/mol, is not in the heats of
+vaporisation: it is in the four gas formation enthalpies, which come from
+different evaluations.  Methyl acetate is a warning of the same kind: its
+reaction agrees, and its liquid sits 4.6~kJ/mol above the one measured
+formation enthalpy.
+
+\paragraph{Ammonia: the vapour is far from ideal.}  At 298.15~K ammonia boils
+at 10~bar, and the word \emph{ideal} in the definition carries weight.  The
+record holds $\Delta h_{298} = 21.043$~kJ/mol, computed from the reference
+equation of ammonia (Gao et al.\ 2023, \file{Gao2023.dat}) as
+$h^{\mathrm{ig}} - h^{\mathrm{L}}$ at 1~bar.  The equation carries its own
+ideal-gas part, so the two terms share one datum;
+\file{bin/curate/nh3\_vaporisation\_datum.py} prints the calculation.  From
+the same equation:
+\begin{center}
+\small
+\begin{tabular}{lr}
+\toprule
+298.15~K & kJ/mol \\
+\midrule
+liquid to the real saturated vapour (the latent heat) & 19.854 \\
+real saturated vapour to the ideal gas, $h^{\mathrm{ig}} - h^{\mathrm{V}}$ & 1.182 \\
+liquid, from 10.03~bar to 1~bar & 0.006 \\
+\midrule
+liquid at 1~bar to the ideal gas, $\Delta h_{298}$ & 21.043 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Molecules in the saturated vapour at 10~bar attract each other; separating them
+to the ideal gas costs the 1.182~kJ/mol, 6\,\% of the latent heat.  For water
+at 0.03~bar the same term is 0.03~kJ/mol and the distinction goes
+unnoticed.
+
+An equation-of-state package computes that departure itself.  If the bridge is
+the latent heat to the real vapour, as Watson's is, the departure is counted
+twice.  With the Soave--Redlich--Kwong vapour the latent heat of ammonia then
+came out 4.2, 4.0 and 3.3\,\% low at 240, 273 and 300~K; with the datum it is
+1.2, 1.9 and 3.1\,\% high.  What remains is the cubic's own departure, 0.63
+against 1.23~kJ/mol at 300~K.  Without an equation of state the engine's latent
+heat, 20.961~kJ/mol at 300~K, meets the reference equation's heat to the
+\emph{ideal} gas, 20.952.
+
+Two residues stay, and both are pinned by the gates with their parts.  The
+vapour-pressure tie above sets $\varphi^{\mathrm{sat}} = 1$, and at 10~bar it is
+0.896: the liquid's $g$ is 0.27~kJ/mol too high at 298.15~K, and its entropy
+0.93~J/(mol\,K) below the equation's 104.02.  At 240~K a further
+$-59$~J/mol appears, of which $-52$ is the record's Antoine (1.8\,\% high
+there, 0.8\,\% low at 298~K) and $-7$ mostly the constant liquid heat
+capacity.
+
+\paragraph{Every other volatile.}
+\label{par:vaporisation-data-rule}
+The remaining records get the datum from one script,
+\file{bin/curate/vaporisation\_data.py}, which types no number:
+\begin{equation}
+  \Delta h_{298} = \Delta h^{\mathrm{vap}}(298.15)
+  + P_0\left(T\,\frac{dB}{dT} - B\right) ,
+  \label{eq:vaporisation-datum-rule}
+\end{equation}
+with $\Delta h^{\mathrm{vap}}$ the heat to the real vapour in the ChemSep
+pure-component databank v8.3 (Artistic-2.0), equation 106, matched by CAS
+number, and $B$ from Tsonopoulos' correlation on the record's $T_c$, $P_c$ and
+$\omega$.  One source is not evidence, so the number is written only when a
+second route comes within 3\,\% of it.  The second route is, in this order:
+measured heats of vaporisation within 15~K of 298.15~K; the slope of measured
+vapour pressures around it, both located through the ThermoML archive; the
+slope of the record's own vapour-pressure law, if 298.15~K lies in its window;
+the slope of the databank's separate vapour-pressure equation.  Where the
+measurements refute the databank's heat, or the databank has none, the slope of
+the record's own law is the datum if the measurements agree with it.  Watson
+from \code{HvapTb} is no second route: \code{HvapTb} is the same equation 106,
+read at $T_b$.
+
+Of 525 substances with a vapour pressure and a gas formation datum, 301 received
+the block this way: 274 from the databank and 27 from their own
+vapour-pressure law.  Ten already had one.  The other 214 keep Watson, and the
+script lists each by name:
+\begin{center}
+\small
+\begin{tabular}{rl}
+\toprule
+records & why no number was written \\
+\midrule
+64 & not in the databank, and no measurement to hold the record's own slope to \\
+35 & solid at 298.15~K, the databank's heat starting at the melting point \\
+35 & the databank's heat and its own vapour pressure more than 3\,\% apart, nothing measured \\
+19 & vapour too dense at 298.15~K for the second virial equation (CO$_2$, propane, R134a) \\
+18 & vapour that associates, with no heat to the monomer (carboxylic acids, NO$_2$) \\
+14 & critical temperature below 298.15~K \\
+8 & a measurement contradicts the databank or the record's slope; the script prints the articles \\
+3 & a measured heat agrees, but it is the only check and its article is unread \\
+8 & a heat is ready, but the record has no liquid heat capacity (Cl$_2$, SO$_2$, monoethanolamine) \\
+10 & the databank's heat, or every vapour pressure, starts above 298.15~K or stops below it \\
+\bottomrule
+\end{tabular}
+\end{center}
+Against Watson the datum moves by more than 2\,\% in 70 of the 263 substances that
+had both, and by more than 5\,\% in 24.  The largest: 1-heptanol 59.54 to
+68.72~kJ/mol, 2-dimethylaminoethanol 54.53 to 46.58, cyclohexanol 54.38 to
+61.55, nonadecane 84.91 to 94.95, \emph{m}-cresol 59.01 to 65.60.  Watson's
+exponent is fitted to fluids whose heat falls smoothly from $T_b$; it fails
+where hydrogen bonds break on the way, and where $T_b$ is far above 298~K.
+
+\paragraph{A right heat shows a wrong vapour pressure.}
+The residue $g^{\mathrm{L}} - g^{\mathrm{V}}$ at $T_b$, against an ideal gas,
+tests three inputs at once: the heat, the two heat capacities, and
+$P^{\mathrm{sat}}$ at \emph{both} ends.  Where the vapour-pressure window
+covers 298.15~K (71 substances), the datum lowers the median residue from 110 to
+82~J/mol, and to 20 once the vapour at $T_b$ is real ($BP$, about
+$-100$~J/mol at 1~atm).  Where the window starts \emph{above} 298.15~K (192
+substances) the median rises, from 107 to 184~J/mol.  The heat is not at fault.
+Below its window the engine continues $\ln P^{\mathrm{sat}}$ along a straight
+line in $1/T$, that is, with the heat of vaporisation of the window's edge,
+which is smaller than the one at 298.15~K.  $P_0$ comes out too high, and
+Watson, too low for the same substances, had been hiding it.  With $P_0$ from
+the databank's equation, whose window reaches 298.15~K, and the real vapour, the
+median of the 192 falls to 62~J/mol.  An energy balance reads the heat and not
+$P_0$, so it gains in both groups; a Gibbs energy of the liquid waits for the
+vapour pressure.  The residues are pinned in
+\code{check\_phase\_transitions}, not corrected.
+
+\paragraph{Limits.}  The block is refused on a record whose datum is not the
+ideal gas, beside a \code{pureLiquid} sub-block (two routes to one liquid),
+without a vapour-pressure law, and for an associating vapour, whose bridge
+goes through the dimer equilibrium.  It fixes the liquid at 298.15~K only:
+away from it the surface is as good as the two heat capacities.  It is not
+the latent heat at $T$ (Section~\ref{sec:unit-latent-heat}), and
+\code{Component::Hvap\_latent} remains the Watson correlation, to the real
+vapour.  A record without the block keeps the estimate: Watson on its
+\code{HvapTb} places its liquid at 298.15~K.
 
 \subsection{Where every number comes from --- the three questions
             a black-box tool won't answer}
@@ -6022,7 +6341,49 @@ a few percent across the practically interesting range $T_b < T <
 0.95\,T_c$.
 
 Implementation: \code{Component::Hvap\_latent(T)} in
-\file{src/thermo/Component.cpp}, ~6 lines.
+\file{src/thermo/Component.cpp}, ~6 lines.  It is the record's correlation,
+read by the property \code{Hvap\_}$\langle$comp$\rangle$, the solubility
+parameter, the ebullioscopic constant and the linearised boiling-point rise;
+a unit that balances against its streams reads the difference below.
+
+\subsection{The latent heat a unit balances with}\label{sec:unit-latent-heat}
+
+A dryer or a cooling tower that evaporates a mole of $i$ publishes a liquid
+stream that has lost it and a vapour stream that has gained it.  Both are
+priced by the package, so the heat the evaporation takes is already fixed:
+\begin{equation}
+   \boxed{\;
+   \lambda_i(T,P,\mathbf y) \;=\; \bar h_i^{\,V}(T,P,\mathbf y) \;-\; h_i^{L}(T,P)
+   \;}
+   \qquad
+   \bar h_i^{\,V} = h_i^{\mathrm{ig}}(T)
+      + \left.\frac{\partial\,(N\,h^{\mathrm{res}})}{\partial n_i}\right|_{T,P,n_{j\ne i}} .
+   \label{eq:unit-latent-heat}
+\end{equation}
+$h^{\mathrm{res}}$ is the departure of the vapour (the equation of state, plus
+the association of an associating vapour), zero for an ideal gas; $h_i^{L}$ is
+the pure liquid as a stream carries it, its vaporisation datum, heat capacity
+and pressure term included.  A second latent heat, Watson's, would leave the
+difference of the two unpaid in every energy balance: on
+\file{coolingTower01\_merkel} the boundary residual is $1.94$~kW with Watson's
+and $1.48$~kW with Eq.~\eqref{eq:unit-latent-heat}, of which $1.41$~kW is
+Merkel's own.  For water in an ideal-gas package and against IAPWS-IF97,
+Eq.~\eqref{eq:unit-latent-heat} is $0.04\,\%$ high at 298~K, $0.6\,\%$ at
+373~K and $2\,\%$ at 423~K, where the ideal vapour is the error; Watson is
+$1.3\,\%$ high, $0.02\,\%$ high and $1.1\,\%$ low.
+
+Read by: \code{coolingTower}, the shared wet bulb (\file{Psychrometry.H}),
+\code{batchDryer}, \code{evaporativeDryer}, \code{convectiveDryer},
+\code{solidDryer}, \code{sprayDryer}, the psychrometric chart, and
+\code{evaporator} where a solute has no formation datum.  A species the
+package cannot place on the elements datum has no stream enthalpy to agree
+with: Watson answers, announced.  A component on a pure-fluid method takes
+both legs from its own formulation.  A relief valve needs the \emph{real}
+vapour: it reads Eq.~\eqref{eq:unit-latent-heat} where the package's vapour
+carries a departure and otherwise Watson, named on the run.
+A column's condenser and reboiler duties are differences of the same stream
+enthalpies, so they carry the same latent heat without naming it.
+Implementation: \code{ThermoPackage::latentHeat}.
 
 \begin{example}[Acetic acid latent heat at $T = 350$~K]
 With $T_c = 591.95$~K, $T_b = 391.05$~K, $\Delta h^{\mathrm{vap}}_{T_b}
@@ -9564,6 +9925,44 @@ The rung gives $1024.41$~kg/m$^3$ at $1.01$~bar for that composition ($S=35.09$~
 minor ions (Sr, F, Br, borate) have no $\bar V^{\circ}$ in the records and are refused by name.
 
 % ---------------------------------------------------------------------
+\subsection{Ionic solutions: the charge balance, the molality, the ionic strength, the mean activity coefficient and the pH}\label{sec:ionic-solutions}
+
+A solution whose species are ions keeps the balance of every master total and adds one: the balance of electric charge.  With $m_j$ the
+molality of species $j$ (moles per kilogram of solvent), $a_{kj}$ the number of units of the master species $k$ that species $j$ holds,
+$M_k$ the total of the analysis and $z_i$ the charge number of species $i$,
+\begin{equation}\label{eq:ion-balances}
+M_k = \sum_j a_{kj}\, m_j \quad (k = 1, \dots, K),
+\end{equation}
+\begin{equation}\label{eq:ion-electroneutrality}
+\sum_i z_i\, m_i = 0 .
+\end{equation}
+Equation~\eqref{eq:ion-electroneutrality} is \emph{electroneutrality}.  When the pH is not given it is the equation that fixes the hydrogen-ion
+molality, so that the unknowns (the molality of every species) meet the $K$ balances, the mass-action law of each equilibrium of the network
+and this one; the engine prints that count in its log (Section~\ref{ch:speciation}).  The composition scale is the \emph{molality}, because
+the mass of the solvent does not change when solute is added and does not depend on the temperature.  The chemical potential and the activity
+of an ion on that scale are
+\begin{equation}\label{eq:ion-activity}
+\mu_i = \mu_i^{\circ} + R\,T\ln a_i, \qquad a_i = \frac{\gamma_i\, m_i}{m^{\circ}}, \qquad m^{\circ} = 1~\mathrm{mol/kg}.
+\end{equation}
+The \emph{ionic strength} measures how strongly the ions act on one another, and the \emph{mean ionic activity coefficient} is the
+measurable combination of the coefficients of the ions of a salt $\nu_+ \mathrm{M} + \nu_- \mathrm{X}$,
+\begin{equation}\label{eq:ion-strength}
+I = \tfrac{1}{2}\sum_i z_i^{2}\, m_i, \qquad \gamma_\pm = \left(\gamma_+^{\,\nu_+}\,\gamma_-^{\,\nu_-}\right)^{1/(\nu_+ + \nu_-)} .
+\end{equation}
+The \emph{pH} is the negative decimal logarithm of an activity, not of a concentration,
+\begin{equation}\label{eq:ion-ph}
+\mathrm{pH} = -\log_{10} a_{\mathrm{H^+}} = -\log_{10}\!\left(\gamma_{\mathrm{H^+}}\, m_{\mathrm{H^+}} / m^{\circ}\right).
+\end{equation}
+For sodium chloride in water with the neutral pair HCl(aq) in the network, the two balances and equation~\eqref{eq:ion-electroneutrality} give
+$m_{\mathrm{OH^-}} - m_{\mathrm{H^+}} = m_{\mathrm{HCl(aq)}}$, so that the solution is a little alkaline of the pH of pure water even though the
+salt supplies neither acid nor base.  Validity: equations~\eqref{eq:ion-balances}, \eqref{eq:ion-electroneutrality} and \eqref{eq:ion-strength} hold for any
+solution; the coefficient $\gamma_i$ is the object of the models of Sections~\ref{ch:electrolytes} and~\ref{ch:enrtl}, and the dilute case of the chapter is inside the range
+the engine states for its default model (Davies, ionic strength about $0.5$~mol/kg).  Source: the ionic strength, the charge balance and the pH as in Stumm and Morgan (1996); the pH scale and the charge-balance residual
+as the speciation of the engine follows them (Parkhurst and Appelo, 2013); measured mean activity coefficients of uni-univalent salts in Hamer and Wu (1972).  Engine:
+\file{src/propertyOps/Speciate.cpp} (the \code{speciate} operation; \code{diagSpecies} publishes the molality and the coefficient of a species).
+Case: \code{composition02\_nacl\_dilute}.  Chapter: \code{tool=ionic-solutions} of the EduTools Guide.
+
+% ---------------------------------------------------------------------
 \section{Electrolyte-NRTL: the activity coefficient of the
 \emph{ion}}\label{ch:enrtl}
 
@@ -10653,6 +11052,7 @@ package; elsewhere the word is \emph{notChecked} and the run names that debt.
 A triple with a target inside its triangle reaches RED $\approx 0$ on a
 fine grid for many sets, so the blend ranking is a shortlist for the bench,
 not a recommendation; $R_a$ remains an affinity and never a solubility.
+The EduTool \emph{Every solvent in the catalogue} runs the operation in the browser for a solute the reader picks, and draws the ranked list and the best blends.
 
 \subsection{How Choupo evaluates it}
 
@@ -11650,7 +12050,7 @@ record less them:
 h_\mathrm{ice}(T)=h_\mathrm{liq}(T)-\Delta H_\mathrm{fus}(T),\qquad
 s_\mathrm{ice}(T)=s_\mathrm{liq}(T)-\Delta S_\mathrm{fus}(T).\label{eq:ice-rung}
 \end{equation}
-The liquid leg stays the record's (water: $C_p=75.5$\,J/mol/K, constant), so the
+The liquid leg stays the record's (water: the degree-7 polynomial fitted to IAPWS-95, 273.16--523.15\,K; it was the constant 75.5\,J/mol/K until slice W1b), so the
 ice heat capacity is IMPLIED, $C_{p,\mathrm{ice}}=C_{p,\mathrm{liq}}-\mathrm d\Delta
 H_\mathrm{fus}/\mathrm dT$, with $\mathrm d\Delta H_\mathrm{fus}/\mathrm dT=RT\,(2\,\mathrm d\ln r/\mathrm dT+T\,\mathrm d^2\ln r/\mathrm dT^2)$:
 \begin{center}
@@ -11658,7 +12058,8 @@ H_\mathrm{fus}/\mathrm dT$, with $\mathrm d\Delta H_\mathrm{fus}/\mathrm dT=RT\,
 $T$ / K & 273.15 & 263.15 & 258.15 & 253.15\\\hline
 $\Delta H_\mathrm{fus}$ / J\,mol$^{-1}$ & 6001.9 & 5620.5 & 5424.0 & 5218.8\\
 $\Delta S_\mathrm{fus}$ / J\,mol$^{-1}$K$^{-1}$ & 21.972 & 20.549 & 19.795 & 18.993\\
-implied $C_{p,\mathrm{ice}}$ / J\,mol$^{-1}$K$^{-1}$ & 37.9 & 36.7 & 35.5 & 33.2\\
+implied $C_{p,\mathrm{ice}}$ / J\,mol$^{-1}$K$^{-1}$ (constant 75.5) & 37.9 & 36.7 & 35.5 & 33.2\\
+implied $C_{p,\mathrm{ice}}$ (polynomial, W1b) & 38.4 & 37.9 & 37.2 & 35.5\\
 \end{tabular}
 \end{center}
 Before this rung, the crossing was taken at 298\,K with $C_{p,\mathrm{ice}}\approx
@@ -18031,6 +18432,103 @@ P_{\mathrm{bubble}}$ round trip at one composition.  In the Explorer: two
 VLE-able compounds, lens \emph{Binary boiling envelope at fixed T (P-x-y)}.
 \end{tutoriallink}
 
+\subsection{The saturation line of a pure component}\label{sec:pure-saturation}
+
+A pure fluid has \emph{one} saturation line on one property package: the states
+$(T,P)$ where its liquid and its vapour have the same fugacity, which is where
+the package's own $K$-value is one,
+\begin{equation}
+   f^{L}(T,P) = f^{V}(T,P)
+   \quad\Longleftrightarrow\quad
+   \ln K(T,P) = 0 .
+   \label{eq:pure-saturation}
+\end{equation}
+Read at given $P$ it is $T^{\mathrm{sat}}(P)$; read at given $T$ it is
+$P^{\mathrm{sat}}(T)$.  Every unit that publishes either number for a pure
+fluid (the valve and the other isenthalpic or isentropic outlets on the
+plateau, the phase changer, the heater's dome guard, a $(P,V/F)$ or $(T,V/F)$
+specification, the pump's NPSH, the liquefied-gas store) reads this one
+relation, \file{src/thermo/PureSaturation.H}.  What the package declares
+decides which equation draws the line:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{a declared pure-fluid method} (\code{pureFluids}): the method's
+        own line inside its window --- IF97 region~4, or the Maxwell solution of
+        a Helmholtz equation.  Below the triple point the record's correlation
+        continues it, joined at the edge and announced;
+  \item \textbf{an equation of state on both phases} (\code{formulation
+        phiPhi}), with the two fugacity coefficients on their own volume roots,
+        \begin{equation}
+           \ln\varphi^{L}(T,P) = \ln\varphi^{V}(T,P);
+           \label{eq:pure-saturation-eos}
+        \end{equation}
+  \item \textbf{every other package}: the vapour-pressure curve,
+        $\Psat(T)=P$.  With
+        $K=\Psat\,\varphi^{\mathrm{sat}}\,\mathcal{P}/(\varphi\,P)$ and
+        $\mathcal{P}$ the Poynting factor, $K=1$ at $P=\Psat$ by construction,
+        so the curve \emph{is} \eqref{eq:pure-saturation}.
+\end{itemize}
+
+\paragraph{Why the curve is not the line of an equation of state.}  A cubic
+built on $T_c$, $P_c$ and $\omega$ has a vapour pressure of its own, close to
+the measured one and not equal to it.  For propane at $3.45$~bar Peng--Robinson
+\cite{PengRobinson1976} saturates at $263.170$~K and the record's correlation
+at $262.232$~K.  A phase changer that took the second number wrote a
+``saturated vapour'' $0.94$~K below the line of its own package, where every
+flash downstream calls it a liquid.  The consistent number is the package's;
+that it differs from the measured boiling point is the model error of the
+cubic, and an \code{alphaFunction} fitted to the curve reduces it.
+
+\paragraph{The solve.}  Equation \eqref{eq:pure-saturation-eos} is solved by
+Newton with its exact slopes.  From
+$(\partial\ln\varphi/\partial T)_P=-H^{R}/(RT^{2})$ and
+$(\partial\ln\varphi/\partial\ln P)_T=Z-1$,
+\begin{equation}
+   \left(\frac{\partial\ln K}{\partial T}\right)_{\!P}
+      = \frac{H^{R,V}-H^{R,L}}{R\,T^{2}} > 0,
+   \qquad
+   \left(\frac{\partial\ln K}{\partial\ln P}\right)_{\!T}
+      = Z^{L}-Z^{V} < 0 ,
+   \label{eq:pure-saturation-slopes}
+\end{equation}
+whose ratio is Clapeyron's equation: the latent heat the enthalpy balance
+prices and the slope of the saturation line come from the same surface.  The
+start is Wilson's estimate at $K=1$,
+$\ln(P/P_c)=5.373\,(1+\omega)(1-T_c/T)$, which is exact at the critical point.
+The iteration
+stops inside the flash's own tolerance, $|\ln K|\le10^{-8}$, at the
+arithmetic's floor (about $10^{-13}$ on a cubic).  PC-SAFT takes $\ln\varphi$
+as a numerical derivative, with a noise up to $5\times10^{-6}$ in $\ln K$ for
+propane at $0.1$~bar: its best iterate is accepted at $10^{-5}$, about
+$2\times10^{-4}$~K, and a line it does not resolve is refused by name.
+
+\paragraph{A single root is not saturation.}  Where the equation of state has
+one volume root the two coefficients are the same number, $\ln K=0$
+identically, and \eqref{eq:pure-saturation} says nothing.  Only a state with two
+distinct, real roots is accepted; a Newton step that leaves that region is
+halved back.
+
+\paragraph{Validity, and when there is no value.}  The line ends at the critical
+point of the record: at $P\ge P_c$ or $T\ge T_c$ there is no saturation.  The
+search starts at $\min(150\,\mathrm{K},0.4\,T_c)$ on a vapour-pressure curve
+and at $0.25\,T_c$ on an equation of state, and not below it.  A
+nonvolatile or gas-only species has no line.  Each case returns its reason, and
+the unit that refuses prints it.  A Henry solute is not a pure liquid to its
+package ($K=H/P$), so a flash specification on one is refused.
+
+\paragraph{What is not this relation.}  The property \code{Psat\_<component>}
+is the vapour-pressure \emph{curve}, a term of the $\gamma$--$\varphi$
+$K$-value, on every package; on an equation of state compare it with
+\code{P\_bubble} of the pure liquid, which is this line.  The start of a column
+or of a bubble-point search also reads the curve, because a start is needed
+above the critical pressure too; it is never published.
+
+\begin{tutoriallink}
+\file{tutorials/steady/flash/valve03\_propane\_letdown\_evaporator} --- propane
+on Peng--Robinson through a valve and an evaporator at one pressure: both end
+at $263.170$~K.  The gate \code{check\_flash\_specification} holds the valve,
+the phase changer and the \code{flashSpec} pair to one number.
+\end{tutoriallink}
+
 \section*{Part IV --- Numerical methods}
 
 
@@ -22911,16 +23409,16 @@ The size of that difference is the same case at the two ends of the book's press
 \hline
  & book & 1.05 bar & 1.12 bar & 1.20 bar\\
 \hline
-objective $P_1-50r$ & 13.144 & 13.8103 & 12.9205 & 11.9466\\
-$r$ & 0.925 & 0.91639 & 0.92870 & 0.94215\\
-$P_1$ [kmol/h] & 59.396 & 59.630 & 59.356 & 59.054\\
+objective $P_1-50r$ & 13.144 & 13.8351 & 12.9436 & 11.9676\\
+$r$ & 0.925 & 0.91601 & 0.92836 & 0.94186\\
+$P_1$ [kmol/h] & 59.396 & 59.636 & 59.361 & 59.060\\
 feed (book tray) & 4 & 4 & 4 & 4\\
-feed on stage 4 / stage 6 & -- & 13.688 / 8.967 & 12.371 / 8.097 & 10.653 / 7.146\\
+feed on stage 4 / stage 6 & -- & 13.720 / 8.993 & 12.404 / 8.121 & 10.687 / 7.170\\
 \hline
 \end{tabular}
 \end{center}
 The book's objective lies inside the band; the feed tray agrees at every pressure, but its margin
-over the next candidate (0.12 at 1.05~bar) is smaller than the band (1.86), so it is reported as a
+over the next candidate (0.12 at 1.05~bar) is smaller than the band (1.87), so it is reported as a
 comparison, not a check.
 
 \emph{\code{optim15\_column\_relaxation\_optim06\_twin}}: \code{optim06}'s question (how many
@@ -22934,10 +23432,10 @@ enumeration of \code{optim06} run on the same model and objective:
 $N$ & enumeration (SQP per $N$) & relaxation and neighbourhood\\
 \hline
 8--11 & $R\le6$ cannot reach 0.98 & --\\
-12 & 1891.28 kW, $R=4.794579$ & --\\
-13 & 1418.20 kW, $R=3.708914$ (feed 8 from the top) & 1319.87 kW, $R=3.48326$ (feed 7 from the top)\\
-14 & 1179.085 kW, $R=3.160165$, best & 1179.085 kW, $R=3.160165$, best\\
-simulator passes & 132 & 72\\
+12 & 1908.90 kW, $R=4.789898$ & --\\
+13 & 1431.45 kW, $R=3.705303$ (feed 8 from the top) & 1332.30 kW, $R=3.48007$ (feed 7 from the top)\\
+14 & 1190.132 kW, $R=3.157104$, best & 1190.132 kW, $R=3.157104$, best\\
+simulator passes & 129 & 72\\
 \hline
 \end{tabular}
 \end{center}
@@ -22955,10 +23453,10 @@ objective $R+N_\text{active}$ is the paper's $r+$trays plus one (the reboiler).
 \hline
  & paper & Choupo, maxIter 100 & maxIter 300\\
 \hline
-relaxed NLP & 18.647, fractional & 39.058 (limit), fractional, $N^*=37.07$ & 39.791 (limit), $N^*=37.80$\\
+relaxed NLP & 18.647, fractional & 39.071 (limit), fractional, $N^*=37.08$ & 39.652 (no step accepted), $N^*=37.66$\\
 best design, active stages & 30 & 36 & 36\\
 feeds (from the bottom) & 12, 19 & 13, 19 & 13, 20\\
-$r$ & 1.646 & 1.3245 & 1.3141 \\
+$r$ & 1.646 & 1.3238 & 1.3135 \\
 objective (paper's form) & 30.646 & 36.324 & 36.314\\
 distillate [kmol/h] & 34.97 & 34.970 & 34.970\\
 \hline
@@ -25557,6 +26055,39 @@ they were solved from, not that the equations are the right ones.  The liquid mi
 zero and the outlet temperature is slightly cooler than the real one.  Implementation: the mixer (\file{src/unitOperations/mixer/Mixer.cpp}),
 the balance reports (\file{src/reporting/BalanceMath.H}).  Chapter: \code{tool=process-formulation} of the EduTools Guide.
 
+\subsection{Orders of magnitude: the numbers an engineer carries}\label{sec:orders-of-magnitude}
+
+A number in the head is the engine's value of a named state, rounded, with the reason for its size and the case where the reason stops holding.
+The rounding is one rule for every row: two significant figures.  The chapter reads water from the reference equation of Wagner and Pruss and nitrogen
+from the one of Span and co-workers (\code{referenceEoS}), and the transport rows from the package's blocks, at 293.15\,K and 101325\,Pa.  The ratios
+of water to the gas are quotients of those rows; the kinematic viscosity $\nu=\mu/\rho$ reverses the order of the dynamic viscosities because the gas
+is lighter by more than it is less viscous.  Viscosity, thermal diffusivity $\alpha=k/(\rho c_p)$ and diffusivity $D$ carry the same unit, and the
+quotients of the first two and of the first and third are the Prandtl and Schmidt numbers.  The time to cross a length $L$ by diffusion is written
+\begin{equation}\label{eq:om-diffusion-time}
+t=\frac{L^{2}}{D}
+\end{equation}
+without a numerical factor; it fails once the fluid moves (the P\'eclet number decides).  The pressure under a head of water is the elevation row of the
+engine's pipe over its rise, times the head, at the density of that pipe's water; the kilowatt-hour is $3.6$\,MJ by definition.  The heat to bring a
+kilogram of water from ambient temperature to its boiling point at atmospheric pressure is the difference of two enthalpies of the reference
+equation, and its evaporation is the saturation row $h_\mathrm{LV}$; their ratio is the page's quotient.  The entropy of vaporisation at the boiling point
+is the page's quotient
+\begin{equation}\label{eq:om-trouton}
+\Delta s_\mathrm{vap}=\frac{\Delta h_\mathrm{vap}}{T_b}
+\end{equation}
+of two engine rows (Trouton's rule: nearly one number for liquids without association; the two liquids with hydrogen bonds lie above it); the vapour
+pressures are drawn on a logarithmic axis against $1/T$ and against $T_b/T$, only inside the window of each record's law.  The ratio of the rate
+constants of the case's Arrhenius law at two temperatures ten kelvin apart is a quotient of two engine rows; it falls with temperature at one
+activation energy.  The overall coefficient is the reciprocal of the sum of the three resistances of the exchanger, shown beside the engine's value;
+the film coefficients of a gas and of a liquid are drawn on one logarithmic bar.  The cost rule is drawn as the relative cost against the relative
+size by the function of Section~\ref{sec:plant-cost}, with an exponent the page declares and no price.  Validity: the gas is ideal where the
+pressure is changed on the page; liquid diffusivities are at infinite dilution; the record's viscosity law holds inside its window; the curves of
+the vapour pressure are a recorded run, not golden rows.  Cases:
+\code{tutorials/props/transport/headNumbers01\_water\_nitrogen\_20C}, \code{headNumbers02\_fluid\_map\_20C},
+\code{tutorials/props/thermo/headNumbers03\_boiling\_and\_vapour\_pressure}, \code{tutorials/props/kinetics/rate02\_arrhenius\_ten\_kelvin},
+\code{heatExchanger02\_geometry\_U}, \code{condenser01\_film\_nusselt}, \code{heatExchanger06\_gas\_cooler\_in\_tubes},
+\code{tutorials/steady/hydraulics/pipe01\_water\_line}, \code{pipe09\_isothermal\_gas\_line}.
+Chapter: \code{tool=orders-of-magnitude} of the EduTools Guide.
+
 \subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}
 
 Keep the accumulation term that the steady balance of Section~\ref{sec:process-formulation} drops.  For the moles $n$ held in a perfectly
@@ -26746,27 +27277,23 @@ distance from saturation; you must give \code{subcool}/\code{superheat} instead.
 \subsection{The saturation temperature}
 
 Every spec mode needs the position of the dome at $P_{\mathrm{out}}$, i.e.\ the
-saturation temperature $T^{\mathrm{sat}}(P)$.  Choupo locates it from the
-\emph{dominant} component (the one with the largest mole fraction) by two routes:
-
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Pure-fluid route.}  If the dominant species carries an IF97-class
-        pure-fluid kernel \emph{and} the feed is effectively pure, the kernel's
-        closed-form $T^{\mathrm{sat}}(P)$ is used directly.
-  \item \textbf{Generic route.}  Otherwise the dominant component's vapour-pressure
-        curve is inverted by bisection,
-        \begin{equation}
-          \Psat_{\mathrm{dom}}\!\big(T^{\mathrm{sat}}\big) = P_{\mathrm{out}},
-          \label{eq:pc-tsat}
-        \end{equation}
-        over $T\in[150,1200]\,$K (the Antoine root, Sec.~\ref{ch:vap}).
-        The \emph{dominant} component is the one of largest mole fraction; components
-        within $10^{-9}$ (relative) of it are tied and the tie goes to the lowest
-        species \emph{name}, never to the position in the \code{components} list
-        (an equimolar benzene/toluene feed used to take whichever was listed first,
-        $T^{\mathrm{sat}}=352.8$ or $383.3$\,K, and the published latent/sensible
-        split moved with it while the total duty did not).
-\end{itemize}
+saturation temperature $T^{\mathrm{sat}}(P)$.  It is that of the
+\emph{dominant} component (the one with the largest mole fraction), from the
+package's one saturation relation (Sec.~\ref{sec:pure-saturation}),
+\begin{equation}
+  K_{\mathrm{dom}}\!\big(T^{\mathrm{sat}},\,P_{\mathrm{out}}\big) = 1 :
+  \label{eq:pc-tsat}
+\end{equation}
+the line of a declared pure-fluid method, the equal-fugacity line of an
+equation of state, or $\Psat_{\mathrm{dom}}(T^{\mathrm{sat}})=P_{\mathrm{out}}$
+on a $\gamma$--$\varphi$ package.  A valve that flashes the same fluid to the
+same pressure reads the same relation and lands on the same temperature.
+The \emph{dominant} component is the one of largest mole fraction; components
+within $10^{-9}$ (relative) of it are tied and the tie goes to the lowest
+species \emph{name}, never to the position in the \code{components} list
+(an equimolar benzene/toluene feed used to take whichever was listed first,
+$T^{\mathrm{sat}}=352.8$ or $383.3$\,K, and the published latent/sensible
+split moved with it while the total duty did not).
 
 For a \emph{pure} (or dominant-component) dome the saturation plateau is a single
 $T = T^{\mathrm{sat}}$ and the vapour fraction $\mathrm{vf}$ is the free
@@ -27104,6 +27631,36 @@ A single-reaction steady-state CSTR collapses to a one-dimensional
 Newton solve in the reaction extent $\xi$. The simulator does exactly
 that.
 \end{whatyoulllearn}
+
+\subsection{The vapour-compression cycle: the heat pump and the refrigerator}\label{sec:heat-pump-cycle}
+The EduTool \emph{How a heat pump works} (C776) reads one closed cycle of ammonia on its reference equation (Gao et al.\ 2023, valid from
+195.49 to 725~K), the case \code{steady/power/heatPump01\_ammonia\_cycle}: \code{expansionValve} $\to$ \code{evaporator} $\to$
+\code{compressor} $\to$ \code{condenser} $\to$ the tear stream \code{liquidHP}, with the saturation rows of
+\code{props/thermo/refEoS03\_ammonia\_dome}.  The states are numbered 1 (condenser outlet, saturated liquid), 2 (valve outlet, wet vapour),
+3 (evaporator outlet, saturated vapour) and 4 (compressor outlet, hot vapour).  Symbols: $\dot W$ compressor shaft power, $\dot Q_\mathrm{e}$ and
+$\dot Q_\mathrm{c}$ evaporator and condenser duties (kW, positive into the fluid); $h$ specific enthalpy (kJ/kg); $T_\mathrm{e}$, $T_\mathrm{c}$ the
+two saturation temperatures (K).
+\paragraph{Devices as implemented.}  The evaporator and the condenser are \code{phaseChanger} units (\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}:284--285,
+\code{outletState saturatedVapour} and \code{saturatedLiquid}, or \code{superheat} and \code{subcool}, :437 and :443): the duty is the result and the pressure of the
+inlet is held, so there is no pressure drop.  The compressor takes \code{P\_out} and \code{eta} (\file{src/unitOperations/rotating/Compressor.cpp}:95, :142):
+the isentropic state is found at $(P_\mathrm{out}, s_\mathrm{in})$ and the real one by $h_\mathrm{out} = h_\mathrm{in} + (h_\mathrm{out,s} - h_\mathrm{in})/\eta_\mathrm{s}$.  The
+valve takes \code{P} (\file{src/unitOperations/valve/Valve.cpp}:55, :210--218) and conserves the enthalpy; its outlet is flashed at $(P_\mathrm{out}, h)$ and a
+discharge inside the dome is published two-phase with its vapour fraction.
+\begin{align}
+  h_{1} &= h_{2} \quad\text{(the valve)}, \qquad x = \frac{h_2 - h_\mathrm{L}}{h_\mathrm{V} - h_\mathrm{L}}, \label{eq:hp-valve}\\
+  \dot W + \dot Q_\mathrm{e} + \dot Q_\mathrm{c} &= 0 \quad\text{(the loop)}, \label{eq:hp-loop}\\
+  \mathrm{COP}_\mathrm{c} = \frac{\dot Q_\mathrm{e}}{\dot W}, \quad \mathrm{COP}_\mathrm{h} &= \frac{-\dot Q_\mathrm{c}}{\dot W} = \mathrm{COP}_\mathrm{c} + 1, \label{eq:hp-cop}\\
+  \mathrm{COP}_\mathrm{c,rev} = \frac{T_\mathrm{e}}{T_\mathrm{c} - T_\mathrm{e}}, \quad \mathrm{COP}_\mathrm{h,rev} &= \frac{T_\mathrm{c}}{T_\mathrm{c} - T_\mathrm{e}} . \label{eq:hp-carnot}
+\end{align}
+The page evaluates Eq.~\eqref{eq:hp-valve} on the engine's enthalpy flows (a specific enthalpy is the flow divided by the mass flow) and the saturated enthalpies of
+the properties case, Eq.~\eqref{eq:hp-loop} beside the engine's own plant boundary line (\code{globalEnergyBoundary}, \code{residual\_kW}), and
+Eqs.~\eqref{eq:hp-cop} and~\eqref{eq:hp-carnot} by one function (\file{gui/src/ui/methods/copArithmetic.ts}), the same one the chapter on the butane splitter uses.
+Eq.~\eqref{eq:hp-loop} follows from the first law of the closed loop at steady state; Eq.~\eqref{eq:hp-carnot} is the entropy balance of a reversible machine that takes
+heat at $T_\mathrm{e}$ and gives it at $T_\mathrm{c}$, so no machine between those temperatures exceeds it.  The pressures of the cycle are the saturation pressures of the properties
+case at the two declared temperatures, the same numbers read twice.  Validity: the model has no pressure drop, no exchanger approach, one adiabatic compressor
+with one efficiency and saturated exits unless a knob says otherwise; the reference equation is held to its published check values and no experimental anchor
+is claimed for the cycle.  Source: Gao, Wu, Bell, Harvey and Lemmon, J.\ Phys.\ Chem.\ Ref.\ Data 52, 013102 (2023), for the fluid; the cycle relations are textbook
+(Smith, Van Ness and Abbott, 7th ed.).
 
 \subsection{Material balance with reaction extent}
 
@@ -28299,6 +28856,9 @@ on the chest tubes:
    Q   \; = \;   F_{\!\text{steam}} \cdot \Delta H_{\mathrm{vap},\,\text{solv}}(T_{\!\text{steam}}).
    \label{eq:evap-Q-chest}
 \end{equation}
+$\Delta H_{\mathrm{vap}}$ is the vapour's enthalpy less the condensate's on the
+package's own surface (Eq.~\ref{eq:unit-latent-heat}), also when a solute has
+no formation datum; only a solvent without one keeps Watson's, announced.
 
 \paragraph{2. Driving force from hardware (closed-form).}
 The geometry of the heat exchanger gives the LMTD-equivalent driving
@@ -28515,17 +29075,18 @@ of each: the boiling-point rise (Pitzer $a_w$) agrees with the measured
 partial pressures of Perry's Table~2-19\cite{Perry9} to $0.2$\,K there
 ($3.48/4.00/5.02$ against $3.25/3.79/4.88$\,K).
 
-\paragraph{Water above 373\,K.}
+\paragraph{Water above 523.15\,K.}
 The solvent's liquid enthalpy in an electrolyte package is the formation-datum
-leg with the record's liquid heat capacity (water: a constant
-$75.5$\,J/(mol\,K), declared window 273--373\,K).  Above the top of that
+leg with the record's liquid heat capacity (water: a degree-7 polynomial fitted to
+IAPWS-95, declared window 273.16--523.15\,K; it was a constant
+$75.5$\,J/(mol\,K) over 273--373\,K).  Above the top of that
 window (a 130\,\textdegree C steam chest, a condensate at 401\,K) the engine no
 longer extrapolates the polynomial: the solvent's enthalpy is the polynomial's
 own value at the window top plus $\int_{T_{\max}}^{T} c_{p}^{\mathrm{ref}}\,dT'$,
 where $c_{p}^{\mathrm{ref}}$ is the isobaric heat capacity of the saturated liquid
 from the component's reference equation (IAPWS-95 for water).  The surface stays
-continuous at $T_{\max}$ while $c_p$ steps there (75.5 against the equation's
-value), the run announces it once, and a solvent with no reference equation keeps
+continuous at $T_{\max}$ while $c_p$ steps there (88.76\,J/(mol\,K) of the
+polynomial at 523.15\,K against the equation's saturated-liquid value, about one percent), the run announces it once, and a solvent with no reference equation keeps
 the polynomial.  Only electrolyte packages are affected; molecular water is not.
 
 \paragraph{Past the window.}
@@ -28596,8 +29157,8 @@ above $T_r$ it returns $P_r$ and the base class announces the excursion.  The
 release's Table~1 values are reproduced to $1.5\times10^{-7}$ (relative) at
 273.16\,K, 373.124\,K and 647.096\,K.  The fundamental-equation route
 \texttt{pureFluids \{ water \{ method IF97; \} \}} is not available with a
-dissolved salt.  The water liquid heat capacity (a constant, window
-273--373\,K) and the latent heat of the enthalpy surface ($\approx 2$\,\% above
+dissolved salt.  The water liquid heat capacity (IAPWS-95 polynomial, window
+273.16--523.15\,K, announced outside it) and the latent heat of the enthalpy surface ($\approx 2$\,\% above
 the steam table near 390\,K) stay announced limits.
 
 \begin{intuition}
@@ -28837,9 +29398,11 @@ kJ/kg (20\,wt\,\%, 60$^\circ$C) and 511.7 against 505 (50\,wt\,\%,
 89.5$^\circ$C).  These and the chart are not fully independent of the
 paper: its enthalpy data for $x=0.20$--0.52 are McCabe's laboratory's, the
 lineage of the chart.  Above 100$^\circ$C the package prices water on its
-own liquid heat capacity (75.5~J/mol/K, fitted to 373~K), which sits
-$-34$~kJ/kg below the paper's water at 200$^\circ$C; that, not the
-correlation, is the $-13$ to $-26$~kJ/kg the bench shows there.
+own liquid heat capacity (until slice W1b a constant 75.5~J/mol/K, fitted to
+373~K, which sat $-34$~kJ/kg below the paper's water at 200$^\circ$C and
+was the $-13$ to $-26$~kJ/kg the bench showed there; the record is now the
+IAPWS-95 polynomial and the bench is to be re-read when the goldens are
+re-recorded).
 Single-effect witness: \code{evaporator11\_naoh\_olsson\_50wt} rates
 Geankoplis's Example 32.4-3 (20 $\to$ 50\,wt\,\%).
 
@@ -32544,36 +33107,36 @@ have no energy rows (constant molar overflow), so the internal reflux must be
 Eq.~\eqref{eq:subcooled-reflux} read from the converged top; $\varphi$ moves
 the top, so the column is solved again until $\varphi$ settles
 (\file{ColumnWangHenke.cpp:649-685}, at most 12 passes).  On column14 that is
-three column solves: saturated reflux, then $\varphi = 0.21862$, then
-$0.21855$, which settles.  Both routes describe the same physics.  They do not
+three column solves: saturated reflux, then $\varphi = 0.20925$, then
+$0.20918$, which settles.  Both routes describe the same physics.  They do not
 give the same number to the last figure, because Wang--Henke's $\varphi$ is
 the ratio of two enthalpy differences of the overhead, while
 Eq.~\eqref{eq:fullmesh-subcooled-stage1} balances the real enthalpies of the
 streams on stage~1: on column14 Wang--Henke's internal-to-external ratio is
-$1.21855$, the full MESH's $L_1/(R\,D) = 1.22222$.
+$1.20918$, the full MESH's $L_1/(R\,D) = 1.21078$.
 
 \paragraph{A worked number.}  On column14 $R = 11.440296$ and
 $D = 0.039451$~kmol/s, so $R\,D = 0.45133$~kmol/s comes back from the drum and
-the full MESH returns $L_1 = 1.22222 \times 0.45133 = 0.55163$~kmol/s from
-stage~1: about $0.100$~kmol/s of vapour condenses on the top tray to bring the
+the full MESH returns $L_1 = 1.21078 \times 0.45133 = 0.54646$~kmol/s from
+stage~1: about $0.095$~kmol/s of vapour condenses on the top tray to bring the
 cold reflux to its temperature.
 
-\paragraph{Not all of column14's 1.22 is subcooling.}  It is tempting to read
-$L_1/(R\,D) = 1.2222$ as the cold reflux alone.  It is not.  The same ratio
-is already $0.980277$ on a column whose reflux returns at its bubble point,
+\paragraph{Not all of column14's 1.21 is subcooling.}  It is tempting to read
+$L_1/(R\,D) = 1.2108$ as the cold reflux alone.  It is not.  The same ratio
+is already $0.980499$ on a column whose reflux returns at its bubble point,
 that is, at \emph{zero} subcooling (\file{column34\_subcooled\_reflux\_limit},
-$T_{\text{bub}} - T_R = 3\times10^{-10}$~K).  The reason is that the latent
+$T_{\text{bub}} - T_R = 4\times10^{-10}$~K).  The reason is that the latent
 heat of the mixture is not the same on every tray, so the vapour that
 condenses on one tray is not exactly replaced by the vapour that boils on the
 next: the molar flows $L_j$ and $V_j$ drift from stage to stage.  That drift
 is the departure from constant molal overflow, and it is precisely what the
 energy rows of the full MESH resolve and what Wang--Henke, which has no energy
-rows, assumes away (its ratio is $1 + \varphi = 1.21855$ on column14, and
+rows, assumes away (its ratio is $1 + \varphi = 1.20918$ on column14, and
 $\varphi$ carries the subcooling only).  So on column14 the full MESH's
-$1.2222$ is the sum of two effects, the subcooling and this variation of the
+$1.2108$ is the sum of two effects, the subcooling and this variation of the
 latent heat, and only the first is removed by returning the reflux at its
-bubble point.  Compare the numbers: Wang--Henke $1.21855$, full MESH $1.22222$
-(subcooled by 26.40~K), full MESH $0.980277$ (not subcooled, other column).
+bubble point.  Compare the numbers: Wang--Henke $1.20918$, full MESH $1.21078$
+(subcooled by 26.40~K), full MESH $0.980499$ (not subcooled, other column).
 The ratio $1$ would be constant molal overflow with a saturated reflux; the
 distance of the last number from $1$ is the latent-heat effect alone.
 
@@ -32583,8 +33146,8 @@ runs one eight-stage column twice in one flowsheet: \code{colSat} with no
 \code{refluxTemperature}, and \code{colLimit} with \code{refluxTemperature}
 set equal to the distillate's bubble point.  The two must be the same column.
 They agree to $10^{-7}$ relative on every output compared (duties, flows,
-temperatures, compositions), \code{refluxSubcooling\_K} is $3\times10^{-10}$~K
-and \code{Q\_condenserSubcooling\_kW} is $-1.8\times10^{-9}$~kW, both zero on
+temperatures, compositions), \code{refluxSubcooling\_K} is $4\times10^{-10}$~K
+and \code{Q\_condenserSubcooling\_kW} is $-2.3\times10^{-9}$~kW, both zero on
 the scale of a balance that closes to $10^{-6}$~kW.  The gate
 \file{bin/curate/check\_subcooled\_reflux\_limit.py} reads the case's recorded
 golden and fails if either part of that statement breaks.
@@ -32603,15 +33166,15 @@ condenser (\code{condenserDuty}, \file{ColumnEnthalpy.cpp}) on the whole
 envelope, and the run prints $Q_{c,\text{cond}} + Q_{c,\text{sub}} - Q_c$.
 That difference is zero only when the solver's $V_1$ equals $(R+1)D$, so it
 is a check, not a sum restated.  Column14:
-$Q_{c,\text{cond}} = -8332.02$~kW, $Q_{c,\text{sub}} = -1820.94$~kW, sum
-$-10152.97$~kW against $Q_c = -10152.97$~kW, difference $0.000000$~kW.  Read
+$Q_{c,\text{cond}} = -8705.28$~kW, $Q_{c,\text{sub}} = -1820.95$~kW, sum
+$-10526.22$~kW against $Q_c = -10526.22$~kW, difference $0.000000$~kW.  Read
 per kmol: $(R+1)D = 0.49078$~kmol/s, so the condensing part is
-$16977$~kJ/kmol (the overhead's latent heat) and the subcooling part is
-$1820.94/(0.49078 \times 26.40) = 140.5$~kJ/(kmol\,K), the liquid's heat
-capacity.  Subcooling by 26~K adds 22\,\% to the condensing duty, and since the reboiler closes the column's energy balance
+$17738$~kJ/kmol (the overhead's latent heat) and the subcooling part is
+$1820.95/(0.49078 \times 26.40) = 140.5$~kJ/(kmol\,K), the liquid's heat
+capacity.  Subcooling by 26~K adds 21\,\% to the condensing duty, and since the reboiler closes the column's energy balance
 ($Q_{\text{reb}} = \Delta H - Q_c$), the reboiler supplies it again.  The
 reboiler duty is then checked by a second route, the reboiler's own envelope
-on the solved stage traffic (gap $2\times10^{-10}$~kW on column14).
+on the solved stage traffic (gap $3\times10^{-11}$~kW on column14).
 
 The distillate leaves the same drum as the reflux, so it is published at
 $T_R$ (the Wang--Henke precedent): one state for the residual, the condenser
@@ -32658,18 +33221,23 @@ message (\file{ColumnSpec.cpp:165-189}, \file{:529-532};
 
 \paragraph{Against the plant: one duty, honestly.}  With the reflux inside the
 equations, the full MESH gives column14 \emph{one} reboiler duty,
-$9762.2$~kW, where Wang--Henke gave two that bracketed the plant (9.76~MW
-from the overall balance, 10.45~MW from the reboiler's own envelope on CMO
+$10125.6$~kW, where Wang--Henke gives two that bracket the plant (10.13~MW
+from the overall balance, 10.75~MW from the reboiler's own envelope on CMO
 traffic).  Klemola and Ilme report a boiler duty of $10.240$~MW
-\cite{Klemola1996} (Table~2, p.~4580): the engine is $-4.7\,\%$.  Three facts
-keep that number in its place.  (1) With $V_1$, $R$ and $D$ specified, the
+\cite{Klemola1996} (Table~2, p.~4580): the engine is $-1.1\,\%$.  On the Watson estimate
+of the C$_4$ latent heats it was $-4.7\,\%$ ($9762.2$~kW): the sourced heats of
+vaporisation (Section~\ref{sec:liquid-vaporisation-datum}) closed most of a gap that had been
+looked for in the feed and in the plant's figure.  Three facts
+keep the number in its place.  (1) With $V_1$, $R$ and $D$ specified, the
 overall balance gives $Q_{\text{reb}} = H_B - H_F + V_1 h_V(\yv_1,T_1) -
 R\,D\,h_L(\yv_D,T_R)$: the duty tests the package's latent heat of the
 overhead and the feed's enthalpy, hardly the stage model.  (2) The paper gives
 the feed's pressure (892.67~kPa) and no feed temperature; the case assumes a
 saturated liquid at that pressure let down to the column.  The same column
 fed a saturated liquid at the column pressure ($q = 1$, 329.23~K) needs
-$10019.3$~kW: the feed state alone is worth $257$~kW of the $478$~kW gap.
+$10392.5$~kW, above the measured duty: the feed state alone is worth $267$~kW, more than
+twice the $114$~kW that separate the engine from the plant, so the comparison
+cannot resolve a smaller error.
 (3) The paper says its operating data ``were gathered from the automation
 system including flow rates and temperature and pressure data'' (p.~4579)
 and titles Table~2 ``Performance Data (Product Flow Rates Adjusted)''
@@ -43175,7 +43743,7 @@ follows the bought area, so the margin has a price, and the next subsection's
 question --- which margin is worth buying --- is the case's to answer for its
 own uncertainty.  Worked case: \file{hxBought01\_margin\_and\_stock} (the
 condenser of \file{column17\_exchanger\_design} with a 10\,\% margin: calculated
-42.40\,m$^2$, required 46.64\,m$^2$, bought 46.70\,m$^2$ on a 6.096\,m length in a
+42.77\,m$^2$, required 47.05\,m$^2$, bought 47.43\,m$^2$ on a 6.096\,m length in a
 0.35\,m shell).  Source: \file{src/postProcessing/sizing/ShellTubeHX.cpp}; the EduTool
 \emph{From the calculated to the bought} runs it live.
 
@@ -43590,7 +44158,8 @@ water at $273.15$\,K), the humid enthalpy is
    h(T, Y) = c_{p,\text{dry}}\,(T - T_0)
            + Y\,\bigl[\lambda_0 + c_{p,\text{vap}}\,(T - T_0)\bigr],
 \end{equation}
-and $h^{*}(T) = h(T, Y_{\text{sat}}(T))$ with
+with $\lambda_0$ the latent heat at $T_0$ of Eq.~\eqref{eq:unit-latent-heat},
+the one the streams carry, and $h^{*}(T) = h(T, Y_{\text{sat}}(T))$ with
 $Y_{\text{sat}} = (M_v/M_c)\,P^{\text{sat}}/(P - P^{\text{sat}})$ ---
 the same saturation curve the psychrometric chart draws
 (\S\ref{ch:drying}).  A counter-current energy balance from the bottom
@@ -43638,8 +44207,8 @@ thing), and the last few kelvin toward it are exponentially expensive in
 packing.  Witness \file{coolingTower01\_merkel}: water $45\,^{\circ}$C at
 $L/G = 0.99$ against air at $25\,^{\circ}$C and $62\,\%$ RH
 ($T_{\text{wb}} = 293.0$\,K), packing $\mathrm{Me} = 1.5$ $\to$
-$T_{\text{out}} = 300.78$\,K --- a range of $17.4$\,K bought at an
-approach of $7.8$\,K, evaporating $2.40\,\%$ of the circulating water
+$T_{\text{out}} = 300.89$\,K --- a range of $17.3$\,K bought at an
+approach of $7.9$\,K, evaporating $2.42\,\%$ of the circulating water
 (the folklore ``$1\,\%$ per $7$\,K'' emerging from the latent heat, not
 quoted to it).  A target at or below the wet bulb refuses by name; so
 does an operating line that touches $h^{*}(T)$ (the tower analogue of a
@@ -44931,8 +45500,8 @@ engine's weep check exists only when the case declares the weep constant.
 to a teaching-laboratory pilot: $F=1.2346$\,kmol/h, ten stages (nine sieve plates
 and the reboiler), feed on stage~5, $R=2$, rated at a declared bore of
 0.18\,m, plate spacing 0.30\,m, weir 25\,mm, 5\,mm holes at 10\,\% of the active
-area.  The run prints a flood approach of 59.1 to 66.8\,\%, a weir crest of 2.9 to
-4.8\,mm, a downcomer backup of 85.8 to 91.6\,mm against a limit of 162.5\,mm, a
+area.  The run prints a flood approach of 59.1 to 66.9\,\%, a weir crest of 2.9 to
+4.8\,mm, a downcomer backup of 85.8 to 91.7\,mm against a limit of 162.5\,mm, a
 vapour velocity of 0.66 to 0.67\,m/s, and no weeping tray.
 
 The flooding velocity is Souders--Brown's form with Fair's capacity parameter
@@ -45176,8 +45745,8 @@ The HETP, the height of an overall transfer unit and the liquid-film share of a 
 \code{HETP}, \code{HOG}, \code{liquidShare} and \code{sweep}$k$ of the operation's worked example in \code{packingAnchor01}; they are read by the
 HETP section of the equilibrium-or-rate-based chapter, not by this one.
 \emph{Source}: Valenz, Rejl, \v{S}\'{\i}ma and Linek, Ind.\ Eng.\ Chem.\ Res.\ 50 (2011) 12134; Wang (dissertation, The University of Texas at Austin, 2015, Appendices C and D) and
-Wang, Song, Seibert and Rochelle, Ind.\ Eng.\ Chem.\ Res.\ 55 (2016) 5373; Rocha, Bravo and Fair, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 1660~\cite{RochaBravoFair1996}; Tsai, Seibert, Eldridge and Rochelle,
-AIChE J.\ 57 (2011) 1173; Billet and Schultes, Chem.\ Eng.\ Res.\ Des.\ 77 (1999) 498~\cite{BilletSchultes1999}.  Chapter: \code{tool=packing-correlations} of the EduTools Guide.
+Wang, Song, Seibert and Rochelle, Ind.\ Eng.\ Chem.\ Res.\ 55 (2016) 5373; Rocha, Bravo and Fair~\cite{RochaBravoFair1996}, Ind.\ Eng.\ Chem.\ Res.\ 35 (1996) 1660; Tsai, Seibert, Eldridge and Rochelle,
+AIChE J.\ 57 (2011) 1173; Billet and Schultes~\cite{BilletSchultes1999}, Chem.\ Eng.\ Res.\ Des.\ 77 (1999) 498.  Chapter: \code{tool=packing-correlations} of the EduTools Guide.
 
 \section{Designing a network of columns}\label{ch:column-network}
 
@@ -45338,7 +45907,8 @@ $R$ & $N$ & feed stage & $Q_\mathrm{reb}$ recovery [kW] & water in the recycled 
 the pair goes off specification as the pressure falls; with the recycle re-set by
 Eq.~\eqref{eq:column-network-lever} (two substitutions from the previous run's
 printed compositions) both columns' duties fall as the pressure rises, and the
-price is the temperature of the high-pressure reboiler:
+price is the temperature of the high-pressure reboiler (runs recorded before the
+sourced latent heats of 2026-12; the shipped point now gives $2912 + 1471$~kW):
 
 \begin{center}\small
 \begin{tabular}{@{}llrrrrr@{}}
@@ -47175,7 +47745,7 @@ $E = 1.191$ and $E = 0.6$, a kink case among them.
 \paragraph{What it buys.}  Column14 under \code{model fullMESH}, single
 thread: $158.5$~s with the dense Jacobian, $6.51$~s with the chain rule; the
 same iterations (CMO 31 in two solves against 30, full MESH 5 and 5) and the
-same answer to the twelve figures printed ($Q_{\text{reb}} =
+same answer to the twelve figures printed (on the latent heats of that day, 2026-12-08: $Q_{\text{reb}} =
 9762.21885039$~kW, $x_{D,LK} = 0.924342416452$, $x_{B,HK} = 0.982482074068$).
 The browser build has no threads, so this is the difference between a column
 that opens in seconds and one that does not.
@@ -47749,7 +48319,7 @@ $q$ over the mean of its weirs).  Treybal prints $q/Z$ (length of travel) in
 Eqs.~(6.61) and (6.63) and uses it in his Illustration~6.4; that is the other
 reading, not followed, so the illustration is not reproduced in $N_G$ and
 $D_E$.  Perry prints no $D_E$ equation, so Treybal's Eq.~(6.63) keeps its form
-with the same rate; $h_L$ and $t_L$ keep Treybal's $z$.  The case \file{column38\_klemola\_computed\_efficiency} (Klemola and Ilme 1996, 74 valve trays, i-butane/n-butane) prints the dry quantities under both readings: with the length of travel the mean $N_{tG}$ is 5.59, with the weir length 2.77, against Klemola's own AIChE value 2.56 (observed 2.22); $N_{tL}$ (5.54 against 4.20) is not explained; the comparison is not an anchor.  \textbf{The AIChE correlations carry no
+with the same rate; $h_L$ and $t_L$ keep Treybal's $z$.  The case \file{column38\_klemola\_computed\_efficiency} (Klemola and Ilme 1996, 74 valve trays, i-butane/n-butane) prints the dry quantities under both readings: with the length of travel the mean $N_{tG}$ is 5.56, with the weir length 2.76, against Klemola's own AIChE value 2.56 (observed 2.22); $N_{tL}$ (5.57 against 4.20) is not explained; the comparison is not an anchor.  \textbf{The AIChE correlations carry no
 hole area}: open area reaches the efficiency only through the flood approach.
 
 \subsubsection{Chan and Fair (\code{model ChanFair;})}\label{sec:eff-chanfair}
@@ -48185,7 +48755,7 @@ anchor.  The engine's Eqs.~(1)--(2) equal a second transcription to $10^{-15}$ (
 
 \emph{Two laws on one bed.}  The witnesses \code{ratebased05\_billetSchultes\_pall25\_c6c7} and
 \code{ratebased06\_onda\_pall25\_c6c7} are the same 25~mm metal Pall-ring bed, cyclohexane/$n$-heptane at
-total reflux, 1~atm, with the two laws: HETP 0.4659~m (Billet--Schultes) against 0.3495~m (Onda).  The cause
+total reflux, 1~atm, with the two laws: HETP 0.4658~m (Billet--Schultes) against 0.3496~m (Onda).  The cause
 is the interfacial area: the mean $a_e/a_p$ is 0.348 with Billet--Schultes and 0.856 with Onda, a wetted area
 2.5 times larger at the same $a_t$ (Onda's $a_w$ is the area wetted at all; Billet and Schultes' $a_{Ph}$ is
 the phase-contact area, which depends on the flow regime).  Neither is measured here: the difference is the
@@ -49384,18 +49954,18 @@ their F-factor sweeps, 1.6 for \code{01}/\code{02} and 1.8 for
 \hline
 case & HETP vs TU & $-N_{oX}/N_{pX}$ & $\max|T_I-T_V|$ & $\max|T_L-T_I|$ & $V_{top}/V_{bot}$ & $s_L$ mean \\
 \hline
-\code{ratebased01} (RBF, 0.10 bar) & $+0.19\,\%$ & 0.974--1.009 & 0.40 K & 0.013 K & 1.0095 & 0.17 \\
-\code{ratebased02} (RBF, 0.02 bar) & $+0.17\,\%$ & 0.987--1.007 & 0.57 K & 0.012 K & 1.0074 & 0.14 \\
-\code{ratebased03} (Delft, 0.10 bar) & $+0.07\,\%$ & 0.971--0.996 & 0.41 K & 0.005 K & 1.0092 & 0.07 \\
-\code{ratebased04} (Delft, 0.02 bar) & $+0.03\,\%$ & 0.978--0.999 & 0.53 K & 0.005 K & 1.0090 & 0.07 \\
+\code{ratebased01} (RBF, 0.10 bar) & $+0.32\,\%$ & 0.964--1.000 & 0.39 K & 0.013 K & 1.0158 & 0.18 \\
+\code{ratebased02} (RBF, 0.02 bar) & $+0.33\,\%$ & 0.978--0.998 & 0.57 K & 0.012 K & 1.0147 & 0.15 \\
+\code{ratebased03} (Delft, 0.10 bar) & $+0.13\,\%$ & 0.961--0.987 & 0.41 K & 0.005 K & 1.0152 & 0.07 \\
+\code{ratebased04} (Delft, 0.02 bar) & $+0.08\,\%$ & 0.968--0.990 & 0.53 K & 0.004 K & 1.0158 & 0.07 \\
 \hline
 \end{tabular}
 \end{center}
 The first column, ``HETP vs TU'', is at equal \emph{reboiler} load (the same
 F-factor at the reboiler in both models).  At equal \emph{bed-mean} load, the
 abscissa of the comparison with the measurement below, the two models differ
-by $-0.015$ to $+0.009\,\%$ on \code{ratebased01}: most of the $+0.19\,\%$ is
-the vapour growing $0.9\,\%$ up the bed (a different load profile for the same
+by $-0.02\,\%$ on \code{ratebased01}: most of the $+0.32\,\%$ is
+the vapour growing $1.6\,\%$ up the bed (a different load profile for the same
 reboiler load), not interface physics.
 The rising vapour is superheated over the interface by a few tenths of a
 kelvin (it comes from hotter sections and the vapour film resists heat); the
@@ -49869,7 +50439,7 @@ arithmetic is a definition, not a model.
 
 \subsection{The free-moisture dryer: three limits and a first root}\label{sec:evaporative-dryer}
 
-\code{evaporativeDryer} (\file{EvaporativeDryer.cpp}) dries a \emph{non-sorbing} solid (a crystalline inorganic) whose moisture is free surface water, so no isotherm, no \code{sorption} block and no drying curve enter; the isotherm-bound units of this chapter, \code{solidDryer} and the others, share only the bounds of Section~\ref{sec:drying-three-ceilings}.  Two streams: the wet solid (crystals in the solid vector, free water in the fluid) and the hot gas.  Symbols: $G$ gas flow, $c_{p,g}$ its ideal-gas heat capacity at $T_g$, $n_w$ free water fed, $n_r$ water removed, $\lambda(T)$ the Watson latent heat of the moisture, $T_{wb}$ the gas wet bulb, $C_s=\sum n_{s}c_{p,s}$ the solid's heat capacity flow.
+\code{evaporativeDryer} (\file{EvaporativeDryer.cpp}) dries a \emph{non-sorbing} solid (a crystalline inorganic) whose moisture is free surface water, so no isotherm, no \code{sorption} block and no drying curve enter; the isotherm-bound units of this chapter, \code{solidDryer} and the others, share only the bounds of Section~\ref{sec:drying-three-ceilings}.  Two streams: the wet solid (crystals in the solid vector, free water in the fluid) and the hot gas.  Symbols: $G$ gas flow, $c_{p,g}$ its ideal-gas heat capacity at $T_g$, $n_w$ free water fed, $n_r$ water removed, $\lambda(T)$ the latent heat of the moisture (Eq.~\ref{eq:unit-latent-heat}), $T_{wb}$ the gas wet bulb, $C_s=\sum n_{s}c_{p,s}$ the solid's heat capacity flow.
 
 \paragraph{Equations as implemented.}  Solid and exhaust leave at one temperature $T$.  The energy balance on this unit's own hand surface (constant $c_{p,g}$ at the gas inlet temperature, liquid water warmed at its $c_p$ evaluated at the mean film temperature) is
 \begin{equation}
@@ -49881,7 +50451,7 @@ every solid the feed carries counted in the mass, the moisture ratio and $C_s$. 
   n_{\mathrm{pay}}=\frac{G\,c_{p,g}(T_g-T_{wb})-(C_s+n_wc_{p,w})(T_{wb}-T_w)}{\lambda(T_{wb})}.
   \label{eq:evapdryer-pay}
 \end{equation}
-The evaporation is $n_r=\min(n_w,n_{\mathrm{pay}})$ unless the exhaust would exceed the cap $a_{w,\max}$ (\code{maxExhaustHumidity}, default $0.95$), where the exhaust water activity is $a_w=y_wP/p^{\mathrm{sat}}(T)$ with $y_w=(y_{w,g}G+n_r)/(G+n_r)$.  Saturation and the outlet temperature are coupled (evaporation cools the gas), so the cap is solved by bisection on $n_r$ inside $[0,n_r^{\max}]$, and the limit announced is the one that binds the answer: \emph{complete} (all water gone), \emph{energy} (the solid leaves at $T_{wb}$ with the water the gas can pay for) or \emph{saturation} (the cap).  The outlet $T$ is the first sign change of \eqref{eq:evapdryer-energy} found by a scan of 400 steps above $T_{wb}$ and below the moisture's critical temperature, refined by bisection to $10^{-9}$\,K; the Watson latent heat vanishes at $T_c$, so the balance has a spurious second root close below it.  Outputs: \code{drySolid} (with $X_{\mathrm{final}}=m_{\mathrm{water,final}}/m_{\mathrm{solid}}$) and \code{humidExhaust}, with the KPIs \code{X\_final}, \code{water\_removed}, \code{exhaust\_humidity}, \code{T\_out} and \code{T\_wetbulb}.
+The evaporation is $n_r=\min(n_w,n_{\mathrm{pay}})$ unless the exhaust would exceed the cap $a_{w,\max}$ (\code{maxExhaustHumidity}, default $0.95$), where the exhaust water activity is $a_w=y_wP/p^{\mathrm{sat}}(T)$ with $y_w=(y_{w,g}G+n_r)/(G+n_r)$.  Saturation and the outlet temperature are coupled (evaporation cools the gas), so the cap is solved by bisection on $n_r$ inside $[0,n_r^{\max}]$, and the limit announced is the one that binds the answer: \emph{complete} (all water gone), \emph{energy} (the solid leaves at $T_{wb}$ with the water the gas can pay for) or \emph{saturation} (the cap).  The outlet $T$ is the first sign change of \eqref{eq:evapdryer-energy} found by a scan of 400 steps above $T_{wb}$ and below the moisture's critical temperature, refined by bisection to $10^{-9}$\,K; above $T_c$ there is no liquid to evaporate and no root is accepted.  Outputs: \code{drySolid} (with $X_{\mathrm{final}}=m_{\mathrm{water,final}}/m_{\mathrm{solid}}$) and \code{humidExhaust}, with the KPIs \code{X\_final}, \code{water\_removed}, \code{exhaust\_humidity}, \code{T\_out} and \code{T\_wetbulb}.
 
 \paragraph{Validity and what it does not model.}  Refused by name: a gas that cannot warm the feed to the wet bulb even evaporating nothing; a cap the gas alone already exceeds (the feasible range is printed); no outlet root below $T_c$; a feed without a solid or without a volatile with a vapour pressure.  Defaults that are used are announced: a missing solid heat capacity is taken as zero sensible heat, a missing liquid heat capacity as $75.4$\,J/(mol\,K).  The unit has no kinetics, so no residence time or drying-time verdict; no falling-rate period (free water only); no particle size or particle temperature.  Its energy balance is its own hand surface, not the formation surface the energy report prices on, because the crystals of its shipped cases carry no formation datum.  Source: the unit's equations and the shared psychrometry; no external citation is claimed.
 
@@ -49945,8 +50515,8 @@ would take above $Y^{*}$).  The local air $Y(\xi)$, $T(\xi)$ of the profile is t
 \emph{leaving the element at $\xi$} (Fig.~3.9), not one stream running down the length.
 
 \paragraph{What the same dryer gives.}  On convDryer01--03 (one feed, one air, $A=300$~m$^2$,
-$k_Y=0.05$): outlet moisture $X$ of 0.0236 (co-current), 0.0090 (cross-flow) and 0.0047
-(counter-current) kg/kg; exhaust air 359.7, 354.7 and 353.3~K at $Y$ 0.0393, 0.0415, 0.0421.
+$k_Y=0.05$): outlet moisture $X$ of 0.0232 (co-current), 0.0088 (cross-flow) and 0.0047
+(counter-current) kg/kg; exhaust air 360.4, 355.5 and 354.1~K at $Y$ 0.0394, 0.0415, 0.0421.
 The book orders only counter-current below parallel; cross-flow in between is what
 Eq.~3.66--3.78 give for these conditions.  Which to use is mostly decided by the material, not by
 $X_{out}$: counter-current for robust solids needing very low moisture, parallel for heat-sensitive
@@ -49983,7 +50553,7 @@ its moisture (no internal gradient: small Biot number), the surface at $T_{wb}$ 
   h &= k_Y\,(c_{p,c} + Y c_{p,v}) = k_Y\,c_H. \label{eq:solidT-h}
 \end{align}
 $m_s$ is the dry-solid mass, $A$ the exposed area, $\lambda$ the latent heat of the
-moisture (Watson), $c_{p,s}$ and $c_{p,w}$ the solid's and the liquid moisture's heat
+moisture (Eq.~\ref{eq:unit-latent-heat}), $c_{p,s}$ and $c_{p,w}$ the solid's and the liquid moisture's heat
 capacities (the records' \code{solidHeatCapacity} and \code{liquidHeatCapacity}, evaluated
 once at the mean of $T_{wb}$ and $T_{air}$), $c_H$ the humid heat of the air.
 Equation~\eqref{eq:solidT-h} is the Chilton--Colburn analogy at Lewis~$=1$ --- the very
@@ -51070,6 +51640,14 @@ Concentrations'', \emph{Int.\ J.\ Thermophys.}, 18(3), 779--793 (1997).
 Vapour pressure (Eqs.~(1)--(5), Tables~II--III) and enthalpy (Eqs.~(12)--(16),
 Tables~VI--VII) of NaOH(aq), 0--200$^\circ$C, water mass fraction 0.2--1;
 the coefficients of the \code{OlssonNaOH} model.
+
+\bibitem{RobieHemingway1995} Robie, R. A., \& Hemingway, B. S.,
+\emph{Thermodynamic Properties of Minerals and Related Substances at 298.15~K
+and 1~Bar ($10^5$ Pascals) Pressure and at Higher Temperatures}, U.S.\
+Geological Survey Bulletin 2131 (1995).
+
+\bibitem{BinnewiesMilke2002} Binnewies, M., \& Milke, E.,
+\emph{Thermochemical Data of Elements and Compounds}, 2nd ed., Wiley-VCH (2002).
 
 \bibitem{Renon} Renon, H., \& Prausnitz, J. M., ``Local Compositions in
 Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
@@ -53898,9 +54476,10 @@ resolver the steady crystalliser uses (ion-derived
 \code{dissolutionEnthalpy}, the molecular solution tier, or a declared
 constant that confesses itself) --- the source travels in the record's
 basis, and steady and batch can never diverge on the number.  The
-vessel-enthalpy half is an honestly \emph{named} gap: a magma is
-dissolved solute plus crystal, and until inventories price on the solid
-rung the campaign balance reports it unavailable, verbatim.
+vessel's enthalpy is dissolved solute plus crystal, the crystal on the
+pure-phase door (Section~\ref{sec:dissolution-anchor}), so the campaign
+balance closes; for a solute whose record cannot price its crystal the
+balance is reported unavailable, with the reason.
 
 The campaign closes on inventories.  Each vessel reports its ALL-phase
 per-component inventory (a crystalliser adds its crystal magma

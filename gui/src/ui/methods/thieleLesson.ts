@@ -202,7 +202,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "\\(\\Lambda\\), the generalised convention.  The conventional Weisz-Prater number is built on the "
       + "radius, \\(C_\\mathrm{WP} = r_\\mathrm{obs}R^2/(D_\\mathrm{eff}c_s)\\), and for the sphere equals "
       + "\\(9\\,M_W\\) because \\(\\Lambda = R/3\\).  Both conventions appear in the literature, and a "
-      + "threshold taken from one and compared with a number of the other is off by an order of magnitude.",
+      + "threshold taken from one and compared with a number of the other is off by an {@order-of-magnitude|order of magnitude}.",
     formula: String.raw`M_W = \eta\,\phi^2 = \frac{r_\mathrm{obs}\,\Lambda^2}{D_\mathrm{eff}\,c_s}`,
     where: [
       { sym: "M_W", means: "generalised Weisz modulus, on the volume-to-surface length", unit: "-" },

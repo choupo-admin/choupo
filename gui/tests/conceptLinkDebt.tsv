@@ -46,3 +46,10 @@ distillation-not-the-villain	leadsTo:What the column itself destroys	debt	the ha
 distillation-not-the-villain	leadsTo:Before and after, in energy and in exergy	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
 distillation-not-the-villain	leadsTo:The ledger of the loop	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
 distillation-not-the-villain	leadsTo:Against a membrane or any other separation	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
+heat-between-two-streams	transfer-unit	other-sense	NTU of a heat exchanger (number of transfer units of heat), not the mass-transfer height and number of the packed bed
+entu	transfer-unit	other-sense	NTU of a heat exchanger (number of transfer units of heat), not the mass-transfer height and number of the packed bed
+merkel	transfer-unit	other-sense	the Merkel number of a cooling tower is a number of transfer units of enthalpy, not the gas-phase mass-transfer unit
+sour-water	order-of-magnitude	debt	the mention is in a place a mark cannot reach (a table cell or a card of the tool, not a step body); a mark lands with the chapter's next edit (C665 K2)
+adsorbent-selection	order-of-magnitude	debt	the mention is in a place a mark cannot reach (a table cell or a card of the tool, not a step body); a mark lands with the chapter's next edit (C665 K2)
+methane-assembly	order-of-magnitude	debt	the first mention beyond the marked one is in a quiz question and a comment, which carry no marks; the marked mention at the chapter's opening already links it (C665 K2)
+bode	logarithmic-scale	debt	the second mention is a figure note that carries no marks; the chapter links the concept at its first mention (C665 K2)

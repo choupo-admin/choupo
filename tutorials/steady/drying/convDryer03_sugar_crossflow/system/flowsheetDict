@@ -18,11 +18,11 @@
   three outlets compare one to one:
 
                       co-current   counter-current   cross-flow
-    X out [kg/kg]       0.02359       0.00474          0.00902
-    Y out [kg/kg dry]   0.03930       0.04214          0.04149
-    T air out [K]       359.7         353.3            354.7
-    T solid out [K]     316.1         315.7            315.7
-    X_c crossed at      6.4 % of A    12.4 % of A      27.2 % of A
+    X out [kg/kg]       0.02318       0.00466          0.00881
+    Y out [kg/kg dry]   0.03936       0.04215          0.04152
+    T air out [K]       360.4         354.1            355.5
+    T solid out [K]     316.3         315.8            315.8
+    X_c crossed at      6.3 % of A    12.1 % of A      26.9 % of A
 
   Theory: Theory Guide sec:dryer-flow-arrangements; gate
   check_dryer_arrangements (an independent integration of each arrangement).
@@ -32,8 +32,8 @@
   the elements (Mujumdar 2006 s.3.6.2.3.1, Eq. 3.66-3.78, Figs. 3.8-3.9).
   The air never depletes along the length: each element's rate is set by
   fresh air at 420 K, so the first quarter of the length dries at a CONSTANT
-  rate (the solid sits at the inlet air's wet bulb, 315.7 K; the air that
-  leaves those elements is nearly saturated at 319.7 K) and the falling-rate
+  rate (the solid sits at the inlet air's wet bulb, 315.8 K; the air that
+  leaves those elements is nearly saturated at 320.1 K) and the falling-rate
   period then runs against the same fresh-air driving force.  The local air
   leaving the last element is the hottest and driest (415.6 K), the first the
   coolest; the exhaust is their mix.

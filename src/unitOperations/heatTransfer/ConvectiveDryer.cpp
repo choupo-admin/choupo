@@ -66,6 +66,47 @@ struct InfeasibleMarch : std::runtime_error
         : std::runtime_error(w), tooLittleWater(little) {}
 };
 
+//  ONE RK4 STEP OF THE SOLID'S MOISTURE, SPLIT AT THE CRITICAL MOISTURE.
+//
+//  The characteristic curve has a corner at Phi = 1, that is at X = X_c
+//  whatever the local X_eq: the rate is constant above it and falls below it.
+//  Classical RK4 is fourth order on a smooth rate only.  A step that straddles
+//  the corner commits an error O(h^2) whose size depends on WHERE inside the
+//  step X_c falls, so a change of the inlet or of a property moved the outlet
+//  moisture by 1e-5 relative at 100 steps and the step-halving test passed or
+//  failed by luck (found 2026-12-19, when the new latent heat of water moved
+//  the crossing inside its step).  So the march lands on X_c: the fraction s of
+//  the step that ends there is found (Illinois iteration; the sub-step sees
+//  only the smooth side), and the rest of the step starts from X_c.
+//  The knots of a `table` curve are corners too, weaker and at an X that moves
+//  with X_eq; the march does not land on those.
+template <class Rate>
+scalar stepOnCurve(scalar X, scalar h, scalar X_c, const Rate& dXdxi)
+{
+    auto rk4 = [&](scalar x0, scalar dh) -> scalar
+    {
+        const scalar k1 = dXdxi(x0);
+        const scalar k2 = dXdxi(std::max(0.0, x0 + 0.5 * dh * k1));
+        const scalar k3 = dXdxi(std::max(0.0, x0 + 0.5 * dh * k2));
+        const scalar k4 = dXdxi(std::max(0.0, x0 + dh * k3));
+        return x0 + dh * (k1 + 2.0 * k2 + 2.0 * k3 + k4) / 6.0;
+    };
+    const scalar X1 = rk4(X, h);
+    if (!(X > X_c && X1 < X_c)) return X1;
+
+    scalar a = 0.0, ga = X - X_c, b = 1.0, gb = X1 - X_c, s = 1.0;
+    int kept = 0;
+    for (int it = 0; it < 50; ++it)
+    {
+        s = (a * gb - b * ga) / (gb - ga);
+        const scalar g = rk4(X, s * h) - X_c;
+        if (std::abs(g) <= 1.0e-12 * X_c) break;
+        if (g > 0.0) { a = s; ga = g; if (kept == 1)  gb *= 0.5; kept = 1; }
+        else         { b = s; gb = g; if (kept == -1) ga *= 0.5; kept = -1; }
+    }
+    return rk4(X_c, (1.0 - s) * h);
+}
+
 } // namespace
 
 int ConvectiveDryer::solve(const DictPtr& dict,
@@ -313,7 +354,7 @@ int ConvectiveDryer::solve(const DictPtr& dict,
     {
         return psychrometry::wetBulb(thermo, iW, Mv, Mc, cpDry(T),
                                      moist.cpIdealGas().Cp(T) / Mv * 1000.0,
-                                     P, T, Y, who);
+                                     P, T, Y, yDry, who);
     };
     auto Yof = [&](scalar X, scalar Y_end) -> scalar
     {   //  water balance from the solid inlet to the point of moisture X
@@ -400,11 +441,7 @@ int ConvectiveDryer::solve(const DictPtr& dict,
                 rows->push_back({ k * h, X, L.Y, L.T, L.Tw, L.R, L.phi });
             }
             if (k == N) break;
-            const scalar k1 = dXdxi(X);
-            const scalar k2 = dXdxi(std::max(0.0, X + 0.5 * h * k1));
-            const scalar k3 = dXdxi(std::max(0.0, X + 0.5 * h * k2));
-            const scalar k4 = dXdxi(std::max(0.0, X + h * k3));
-            X += h * (k1 + 2.0 * k2 + 2.0 * k3 + k4) / 6.0;
+            X = stepOnCurve(X, h, X_c, dXdxi);
             if (X < 0.0) throw InfeasibleMarch("moisture overshot below zero");
             //  Counter-current air only GAINS water on its way from xi = 1
             //  to xi = 0, so at no ACCEPTED point may it hold less than it
@@ -483,12 +520,7 @@ int ConvectiveDryer::solve(const DictPtr& dict,
         std::vector<scalar> Xk(N + 1, X_in);
         for (int k = 0; k < N; ++k)
         {
-            const scalar X = Xk[k];
-            const scalar k1 = dXdxi(X);
-            const scalar k2 = dXdxi(std::max(0.0, X + 0.5 * h * k1));
-            const scalar k3 = dXdxi(std::max(0.0, X + 0.5 * h * k2));
-            const scalar k4 = dXdxi(std::max(0.0, X + h * k3));
-            Xk[k + 1] = X + h * (k1 + 2.0 * k2 + 2.0 * k3 + k4) / 6.0;
+            Xk[k + 1] = stepOnCurve(Xk[k], h, X_c, dXdxi);
             if (Xk[k + 1] < 0.0)
                 throw std::runtime_error(who + ": cross-flow march -- the"
                     " moisture overshot below zero");

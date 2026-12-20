@@ -47,6 +47,12 @@ Description
                        by bisection on [273.65 K, T] to 1e-7 K, the humid
                        heat evaluated at the air's own T (a HYPOTHESIS: cp
                        moves by well under a percent across the depression).
+                       lambda(T_wb) is `latentHeat` below.
+      latentHeat       the latent heat per kg of moisture leaving its pure
+                       liquid for the GAS SATURATED WITH IT at (T, P): the
+                       package's own difference (`ThermoPackage::latentHeat`,
+                       W1c 2026-12-19), so the wet bulb and the units' duties
+                       are written on the enthalpy scale their streams carry.
       gasWetBulb       the wet bulb of a GAS STREAM given as mole fractions
                        over the package's components (2026-10-05, DEV.md C35
                        item 7): the dry carrier's mean molar mass and mass
@@ -136,15 +142,35 @@ inline scalar gabMoisture(const Component& sol, scalar aw,
          / ((1.0 - Ka) * (1.0 - Ka + sol.sorpC() * Ka));
 }
 
+//- Latent heat of the moisture [J/kg] into the gas `yGas` (mole fractions
+//  over the package; its moisture content is replaced by saturation) at T, P.
+inline scalar latentHeat(const ThermoPackage& thermo, std::size_t iMoist,
+                         const sVector& yGas, scalar T, scalar P)
+{
+    const scalar yv = std::min<scalar>(1.0, std::max<scalar>(0.0,
+                                       thermo.Psat(iMoist, T) / P));
+    scalar dry = 0.0;
+    for (std::size_t i = 0; i < yGas.size(); ++i)
+        if (i != iMoist && yGas[i] > 0.0) dry += yGas[i];
+    sVector y(thermo.n(), 0.0);
+    if (dry > 0.0)
+        for (std::size_t i = 0; i < yGas.size(); ++i)
+            if (i != iMoist && yGas[i] > 0.0)
+                y[i] = (1.0 - yv) * yGas[i] / dry;
+    y[iMoist] = (dry > 0.0) ? yv : 1.0;
+    return thermo.latentHeat(iMoist, T, P, y)
+         / thermo.comp(iMoist).MW() * 1000.0;
+}
+
 inline scalar wetBulb(const ThermoPackage& thermo, std::size_t iMoist,
                       scalar Mv, scalar Mc,
                       scalar cpc, scalar cpv, scalar P, scalar T, scalar Y,
-                      const std::string& who)
+                      const sVector& yGas, const std::string& who)
 {
     const Component& moist = thermo.comp(iMoist);
     auto fWb = [&](scalar Twb) -> scalar
     {
-        const scalar lam = moist.Hvap_latent(Twb) / Mv * 1000.0;     // J/kg
+        const scalar lam = latentHeat(thermo, iMoist, yGas, Twb, P);      // J/kg
         return Ysat(thermo, iMoist, Mv, Mc, P, Twb, who) - Y
              - (cpc + Y * cpv) * (T - Twb) / lam;
     };
@@ -253,7 +279,7 @@ inline scalar gasWetBulb(const ThermoPackage& thermo, const sVector& y,
     const scalar cpc = (cpMolar / nDry) / Mc * 1000.0;           // J/(kg K)
     const scalar cpv = moist.cpIdealGas().Cp(T) / Mv * 1000.0;   // J/(kg K)
     const scalar Y   = (y[iMoist] > 0.0) ? y[iMoist] * Mv / mDry : 0.0;
-    return wetBulb(thermo, iMoist, Mv, Mc, cpc, cpv, P, T, Y, who);
+    return wetBulb(thermo, iMoist, Mv, Mc, cpc, cpv, P, T, Y, y, who);
 }
 
 } // namespace psychrometry

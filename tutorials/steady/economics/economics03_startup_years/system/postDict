@@ -28,29 +28,29 @@
   1/(1+i)^t, so an outflow at t < 0 is COMPOUNDED to start-up.
 
   CHECK IT BY HAND (i = 0.10, tau = 0.21; the run prints every input; the
-  figures are this run's, read off it on 2026-10-25):
-    FCI = 55 416 333,  WC = 0.15 FCI = 8 312 450,  d = FCI/9 = 6 157 370,
-    R = 239 167 353,   C_OL = 1 041 193,  C_RM + C_UT = 162 705 455,
+  figures are this run's, read off it on 2026-12-19):
+    FCI = 56 161 445,  WC = 0.15 FCI = 8 424 217,  d = FCI/9 = 6 240 161,
+    R = 232 423 634,   C_OL = 1 041 193,  C_RM + C_UT = 163 541 766,
     COM_d,t = 0.180 FCI + 2.73 C_OL + 1.23 p_t (C_RM + C_UT)
-            = 12 817 398 + p_t x 200 127 710.
-    t = -2   -0.3 FCI          = -16 624 900   x 1.21 = -20 116 129
-    t = -1   -0.5 FCI          = -27 708 166   x 1.10 = -30 478 983
-    t =  0   -0.2 FCI - WC     = -19 395 716   x 1.00 = -19 395 716
-    t =  1   p = 0.6:  R_1 = 143 500 412,  COM_d,1 = 132 894 024,
-             start-up S = 0.10 FCI = 5 541 633 (an EXPENSE of year 1),
-             taxable = R_1 - COM_d,1 - S - d = -1 092 616  (a tax CREDIT,
-             -229 449: the pass's standing convention that a loss offsets
+            = 12 951 518 + p_t x 201 156 372.
+    t = -2   -0.3 FCI          = -16 848 434   x 1.21 = -20 386 605
+    t = -1   -0.5 FCI          = -28 080 723   x 1.10 = -30 888 795
+    t =  0   -0.2 FCI - WC     = -19 656 506   x 1.00 = -19 656 506
+    t =  1   p = 0.6:  R_1 = 139 454 180,  COM_d,1 = 133 645 341,
+             start-up S = 0.10 FCI = 5 616 145 (an EXPENSE of year 1),
+             taxable = R_1 - COM_d,1 - S - d = -6 047 466  (a tax CREDIT,
+             -1 269 968: the pass's standing convention that a loss offsets
              other income),
-             CF_1 = taxable x (1 - tau) + d = 5 294 204
-    t =  2   p = 0.85: R_2 = 203 292 250,  COM_d,2 = 182 925 952,
-             CF_2 = (R_2 - COM_d,2 - d)(1 - tau) + d = 17 382 423
-    t >= 3   full production, CF = 22 008 621 (20 715 573 once the
-             depreciation ends after year 9; + WC at t = 15: 29 028 023)
-  The run's NPV is 77 991 866 EUR at start-up (58 596 444 at the start of
-  construction, CAPCOST's year 0: / 1.1^3), the IRR 21.99 %, the discounted
-  payback 5.45 operating years.  The one-year twin -- this case with one
-  construction year and none of the four keys, run on 2026-10-25 -- is at
-  NPV 103 272 141 and IRR 34.04 % -- the difference is what the start-up
+             CF_1 = taxable x (1 - tau) + d = 1 462 663
+    t =  2   p = 0.85: R_2 = 197 560 089,  COM_d,2 = 183 934 434,
+             CF_2 = (R_2 - COM_d,2 - d)(1 - tau) + d = 12 074 701
+    t >= 3   full production, CF = 15 779 872 (14 469 438 once the
+             depreciation ends after year 9; + WC at t = 15: 22 893 655)
+  The run's NPV is 32 609 531 EUR at start-up (24 500 023 at the start of
+  construction, CAPCOST's year 0: / 1.1^3), the IRR 15.49 %, the discounted
+  payback 8.42 operating years.  The one-year twin -- this case with one
+  construction year and none of the four keys, by the same hand sum -- is at
+  NPV 55 033 543 and IRR 23.29 % -- the difference is what the start-up
   years cost.
 
   THE WORKING CAPITAL DOES NOT FOLLOW THE RAMP-UP: it is invested in full at
@@ -73,26 +73,26 @@
   every project KPI to the last bit.  The loan adds a SECOND view, the
   EQUITY (owners') one, beside them:
     draws, at the END of each construction year (r = 0.06):
-      t = -2   0.5 x 0.3 FCI =  8 312 450
-      t = -1   0.5 x 0.5 FCI = 13 854 083,  interest CAPITALISED
-               0.06 x  8 312 450 =    498 747  -> balance 22 665 280
-      t =  0   0.5 x 0.2 FCI =  5 541 633,  interest capitalised
-               0.06 x 22 665 280 =  1 359 917  -> P = 29 566 830
-    interest during construction 1 858 664, depreciated with the plant
-    over 9 yr: 206 518 a year (IAS 23 / NCRF 10, a stated convention).
-    Operating years 1-2 (grace): interest only, 0.06 x P = 1 774 010.
-    Years 3-10: a level payment A = P r / (1 - 1.06^-8) = 4 761 323; in
-    year 3 interest 1 774 010 + principal 2 987 313; the balance clears at
+      t = -2   0.5 x 0.3 FCI =  8 424 217
+      t = -1   0.5 x 0.5 FCI = 14 040 361,  interest CAPITALISED
+               0.06 x  8 424 217 =    505 453  -> balance 22 970 031
+      t =  0   0.5 x 0.2 FCI =  5 616 145,  interest capitalised
+               0.06 x 22 970 031 =  1 378 202  -> P = 29 964 377
+    interest during construction 1 883 655, depreciated with the plant
+    over 9 yr: 209 295 a year (IAS 23 / NCRF 10, a stated convention).
+    Operating years 1-2 (grace): interest only, 0.06 x P = 1 797 863.
+    Years 3-10: a level payment A = P r / (1 - 1.06^-8) = 4 825 342; in
+    year 3 interest 1 797 863 + principal 3 027 479; the balance clears at
     year 10.  The equity cash flow of an operating year is the project's
-    less (interest + 206 518)(1 - tau), plus 206 518, less the principal
-    (year 1: 5 294 204 - 1 980 528 x 0.79 + 206 518 = 3 936 105); of a
+    less (interest + 209 295)(1 - tau), plus 209 295, less the principal
+    (year 1: 1 462 663 - 2 007 158 x 0.79 + 209 295 = 86 303); of a
     construction year, the project's plus the draw -- so the owners invest
-    8 312 450 + 13 854 083 + 13 854 083 = 36 020 616.
-  The equity NPV at 12 % is 71 086 928 EUR, the equity IRR 30.35 %, the
-  equity discounted payback 3.98 operating years.  The sensitivity moves
+    8 424 217 + 14 040 361 + 14 040 361 = 36 504 939.
+  The equity NPV at 12 % is 30 728 941 EUR, the equity IRR 20.71 %, the
+  equity discounted payback 6.85 operating years.  The sensitivity moves
   `financing.rate` (4 % -> 8 %) and `financing.debtFraction` (0.3 -> 0.7):
   the project NPV swing is EXACTLY zero, the equity NPV moves
-  (73 309 917 -> 68 733 263 and 66 493 995 -> 75 679 861).  Not modelled: a
+  (32 981 819 -> 28 343 629 and 26 074 253 -> 35 383 629).  Not modelled: a
   balloon or a loan longer than the plant (refused), several loans, fees, a
   variable rate, tax-loss carry-forward, a cost of equity derived from
   leverage (the 12 % is declared), a country's tax law on capitalised

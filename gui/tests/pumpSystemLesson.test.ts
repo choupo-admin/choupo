@@ -344,7 +344,9 @@ describe("the engine is as the chapter states it", () => {
         if (statSync(p).isDirectory()) { walk(p); continue; }
         if (!/\.(H|cpp)$/.test(e)) continue;
         if (/rotating\/Pump(Selection)?\.(H|cpp)$/.test(p)) continue;
-        if (/NPSH|cavitat/i.test(readFileSync(p, "utf-8"))) hits.push(p);
+        //  The CODE: a comment that names the pump as a reader (PureSaturation.H) forms no NPSH.
+        const code = readFileSync(p, "utf-8").replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
+        if (/NPSH|cavitat/i.test(code)) hits.push(p);
       }
     };
     walk(join(REPO, "src"));
@@ -360,7 +362,9 @@ describe("the engine is as the chapter states it", () => {
     expect(pumpCpp).toContain('lookupScalarOrDefault("inletVelocity", 0.0)');
     expect(pumpCpp).toContain('lookupScalarOrDefault("lineLoss", 0.0)');
     //  Raoult's bubble pressure.
-    expect(pumpCpp).toContain("p_v += x[i] * thermo.Psat(i, T_in)");
+    expect(pumpCpp).toContain("p_v += x[i] * saturationPressureOrCurve(thermo, i, T_in)");
+    expect(prose(PUMP_STEPS.find((s) => s.title === "Net positive suction head")!.where!
+      .find((w) => w.sym === "p^\\mathrm{sat}_i")!.means)).toContain("one saturation relation");
     //  The minimum of the section.
     expect(selH).toContain("NPSHA >= max(1.25 NPSH3, NPSH3 + 0.6 m)");
     const s6 = PUMP_STEPS.find((s) => s.n === 6)!;

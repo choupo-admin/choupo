@@ -83,12 +83,13 @@ TYPED = [
     (M + "EquilibriumLandscapesTool.tsx", "0.323866847046", "gibbs10_ammonia_fugacity", "kpi ammonia y_NH3"),
     (M + "FlashOperatingLineTool.tsx", "0.30398", "flash01_benzene_toluene", "kpi flash01 V_over_F"),
     (M + "FlashOperatingLineTool.tsx", "0.30398357314", "flash01_benzene_toluene", "kpi flash01 V_over_F"),
+    (M + "optimizersLesson.ts", "2.899363", "optim06_integer_stages", "kpi column01 R"),
     (M + "gasLine.ts", "1.78433840676e-5", "pipe09_isothermal_gas_line", "kpi P1 viscosity"),
     (M + "frontEndLoading.ts", "20.8443421556", "ammoniaReactor03_equilibriumApproach", "equipment converter values.V_R"),
     (M + "frontEndLoading.ts", "8.20104783768", "ammoniaReactor04_kineticSizing", "kpi converter V_R"),
-    (M + "frontEndLoading.ts", "42028905.8397", "ammoniaPEQ02_feasibility150bar", "kpi economics FCI"),
-    (M + "frontEndLoading.ts", "63235341.3022", "ammoniaPEQ03_basicDesign", "kpi economics FCI"),
-    (M + "frontEndLoading.ts", "120588979.252", "ammoniaPEQ_baseCase", "kpi economics FCI"),
+    (M + "frontEndLoading.ts", "42089195.383", "ammoniaPEQ02_feasibility150bar", "kpi economics FCI"),
+    (M + "frontEndLoading.ts", "63323531.1202", "ammoniaPEQ03_basicDesign", "kpi economics FCI"),
+    (M + "frontEndLoading.ts", "120677169.07", "ammoniaPEQ_baseCase", "kpi economics FCI"),
     (M + "SourWaterTool.tsx", "0.007862483", "stripper02_sour_water_h2s", "csv reports/unitOperations/tower/profile.csv 7:m_H2Saq"),
     (M + "SourWaterTool.tsx", "0.27828666", "stripper02_sour_water_h2s", "csv reports/unitOperations/tower/profile.csv 1:m_HS"),
     (M + "SourWaterTool.tsx", "0.28899549", "stripper02_sour_water_h2s", "csv reports/unitOperations/tower/profile.csv 7:m_HS"),
@@ -114,7 +115,7 @@ TYPED = [
     (M + "compressionLesson.ts", "2.3568", "compressor03_staged_design", "equipment compressor1 values.rStage"),
     (M + "compressionLesson.ts", "28.845", "compressor03_staged_design", "equipment compressor1 values.MW"),
     (M + "declaredPathwaysLesson.ts", "3.228", "equil04_reforming_carbon_declared_pathways", "kpi complete Kp_methaneCracking"),
-    (M + "dryingLesson.ts", "300.5343", "dryer02_characteristic_curves", "kpi concave T_wb"),
+    (M + "dryingLesson.ts", "300.6169", "dryer02_characteristic_curves", "kpi concave T_wb"),
     (M + "overpressure.ts", "399.459968689", "relief02_acetone_fire_case", "diag relieving T"),
     (M + "overpressure.ts", "4994440.127", "ammoniaPEQ02_feasibility50bar", "kpi FeedPreheater P"),
     (M + "reactorLadderLesson.ts", "0.420716387613", "ladder01_wgs_three_rungs", "kpi gibbs y_CO2"),
@@ -138,6 +139,7 @@ TYPED = [
     (M + "OptimizersTool.tsx", "0.979999", "optim06_integer_stages", "kpi column01 x_D_LK"),
     (M + "optimizersLesson.ts", "0.03479", "optim06_integer_stages", "kpi column01 V_strip"),
     (M + "optimizersLesson.ts", "2.8994", "optim06_integer_stages", "kpi column01 R"),
+    (M + "optimizersLesson.ts", "2.899363", "optim06_integer_stages", "kpi column01 R"),   # the same R in the lesson's N = 14 table row
     (M + "optimizersLesson.ts", "0.979999", "optim06_integer_stages", "kpi column01 x_D_LK"),
 ]
 

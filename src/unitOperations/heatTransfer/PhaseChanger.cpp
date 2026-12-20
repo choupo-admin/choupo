@@ -47,6 +47,7 @@ License
 #include <limits>
 #include <sstream>
 #include <stdexcept>
+#include "thermo/PureSaturation.H"
 #include "thermo/pureFluid/PureFluidModel.H"
 #include "thermo/vaporPressure/VaporPressureModel.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
@@ -55,34 +56,21 @@ namespace Choupo {
 
 namespace {
 
-// Saturation temperature [K] at pressure P for the dome-crossing solve, or
-// NOTHING when the dominant component has no saturation dome at P.
-//   * pure-fluid route (IF97 et al., effectively-pure flagged component):
-//       the kernel's Tsat(P) -- closed form, frozen.
-//   * generic route: invert the DOMINANT component's vapour-pressure curve
-//       Psat_dom(T) = P by bisection (a pure / dominant-component dome).
+// Saturation temperature [K] of the DOMINANT component at pressure P for the
+// dome-crossing solve, or NOTHING when it has no saturation dome at P.  The
+// number is the package's one saturation relation (thermo/PureSaturation.H),
+// the same one a valve or a (P, V/F) flash lands on: a declared pure-fluid
+// method's line, the equation of state's equal-fugacity line, or the record's
+// vapour-pressure curve on a gamma-phi package.
 // For a genuine multicomponent mixture the dome has WIDTH in T (bubble..dew),
 // so the saturated / quality targets are solved on the flash directly and this
 // single Tsat is used only as a bracket centre.
 //
-//  A SUPERCRITICAL DOMINANT COMPONENT HAS NO Tsat (DEV.md 4c C256 (a),
-//  2026-11-24; review round the same day).  Above its critical temperature a
-//  component has no vapour pressure; the engine CONTINUES its Psat curve there
-//  (a numerical surface, announced `[psatContinued]`), and a bisection on that
-//  continued curve returned a number that is not a temperature of anything:
-//  150 K, the lower bracket, for hydrogen (Tc = 33 K).  A dome exists at P iff
-//    (1) P is below the component's declared critical pressure Pc -- NOT only
-//        "the Psat curve reaches P below Tc": CO2's Antoine is fitted on the
-//        sublimation range and reaches 100 bar below Tc = 304 K although Pc is
-//        73.8 bar, so that test alone kept a Tsat for a supercritical-pressure
-//        CO2; and
-//    (2) the curve reaches P at or below Tc (the root lies on the real dome).
-//  The root is searched from a lower bracket taken from the COMPONENT, not a
-//  constant: 150 K, or 0.4 Tc when that is lower (the records carry no triple
-//  point in general), so N2, H2, CO and Ar get their real Tsat below Tc
-//  (N2 at 1 bar: 77 K) instead of a "no dome" that is false.  For Tc >= 375 K
-//  the bracket is the old 150 K and the bisection is the old one, bit for bit.
-//  The caller learns WHY there is no value (`DomeWhy`), so its sentence is true.
+//  A SUPERCRITICAL DOMINANT COMPONENT HAS NO Tsat (C256 (a)).  Above its
+//  critical point a component has no vapour pressure; the engine CONTINUES its
+//  Psat curve there, and a bisection on that continued curve returned 150 K,
+//  the lower bracket, for hydrogen (Tc = 33 K).  The relation returns WHY there
+//  is no value, so the unit's sentence is true.
 //  THE DOMINANT COMPONENT, ORDER-FREE (C514).  The largest mole fraction;
 //  components within 1e-9 (relative) of it are TIED and the tie goes to the
 //  lowest species NAME, never to the list position.  It was `z[i] > z[dom]`
@@ -104,50 +92,19 @@ std::size_t dominantIndex(const ThermoPackage& thermo, const sVector& z)
     return dom;
 }
 
-enum class DomeWhy { Dome, AboveCritical, BelowBracket };
-
 std::optional<scalar> saturationT(const ThermoPackage& thermo, scalar P_Pa,
-                                  const sVector& z, DomeWhy* why = nullptr)
+                                  const sVector& z, PureSaturation* full = nullptr)
 {
-    if (why) *why = DomeWhy::Dome;
-    // Dominant component.
     const std::size_t dom = dominantIndex(thermo, z);
-
-    if (thermo.hasPureFluid(dom) && ThermoPackage::isEffectivelyPure(z, dom))
-        return thermo.pureFluid(dom).T_sat(P_Pa);
-
-    if (!thermo.comp(dom).hasVaporPressure())
+    if (!thermo.hasSaturationCurve(dom))
         throw std::runtime_error(
             "phaseChanger: dominant component '" + thermo.comp(dom).name()
             + "' has no vapour-pressure model -- cannot locate the saturation "
               "dome.  Add an Antoine block to its .dat or flag a pureFluids "
               "kernel.");
-
-    const auto& vp = thermo.comp(dom).vp();
-    const scalar Tc = thermo.comp(dom).Tc();
-    const scalar Pc = thermo.comp(dom).Pc() * 1.0e5;
-    scalar lo = 150.0, hi = 1200.0;
-    if (Tc > 0.0) lo = std::min(150.0, 0.4 * Tc);
-    if ((Pc > 0.0 && P_Pa >= Pc) || (Tc > 0.0 && !(vp.Psat_Pa(Tc) >= P_Pa)))
-    {
-        if (why) *why = DomeWhy::AboveCritical;
-        return std::nullopt;
-    }
-    if (Tc > 0.0 && vp.Psat_Pa(lo) >= P_Pa)
-    {
-        if (why) *why = DomeWhy::BelowBracket;
-        return std::nullopt;
-    }
-    //  The root lies on the real dome, at or below Tc (tested above): never search
-    //  the continued curve past it, so the answer cannot depend on where that
-    //  curve sits.
-    if (Tc > 0.0) hi = Tc;
-    for (int it = 0; it < 90; ++it)
-    {
-        const scalar mid = 0.5 * (lo + hi);
-        if (vp.Psat_Pa(mid) < P_Pa) lo = mid; else hi = mid;
-    }
-    return 0.5 * (lo + hi);
+    const PureSaturation s = pureSaturationTemperature(thermo, dom, P_Pa);
+    if (full) *full = s;
+    return s.value;
 }
 
 //  The sentence every caller says, once per unit, when the dominant component
@@ -157,21 +114,40 @@ std::string noDomeSentence(const ThermoPackage& thermo, const sVector& z,
                            scalar P_Pa)
 {
     const std::size_t dom = dominantIndex(thermo, z);
-    DomeWhy why = DomeWhy::Dome;
-    saturationT(thermo, P_Pa, z, &why);
+    PureSaturation s;
+    saturationT(thermo, P_Pa, z, &s);
     std::ostringstream m;
     m << "the dominant component " << thermo.comp(dom).name();
-    if (why == DomeWhy::BelowBracket)
+    switch (s.why)
+    {
+      case SaturationMiss::belowBracket:
         m << " has its saturation temperature at " << (P_Pa / 1.0e5)
           << " bar below the lowest temperature the unit searches ("
-          << std::min(150.0, 0.4 * thermo.comp(dom).Tc()) << " K)";
-    else
+          << s.Tlow << " K)";
+        break;
+      case SaturationMiss::noTwoRoots:
+        m << " has no saturation dome at " << (P_Pa / 1.0e5) << " bar on this "
+             "package: " << thermo.eos().modelName() << " shows one density "
+             "root, not a liquid and a vapour, at every temperature searched";
+        break;
+      case SaturationMiss::notConverged:
+        m << " has a saturation line at " << (P_Pa / 1.0e5) << " bar that "
+          << thermo.eos().modelName() << " does not resolve: ln K does not "
+             "settle within the model's numerical noise";
+        break;
+      case SaturationMiss::noCurve:
+        m << " has no saturation line on this package (a nonvolatile or "
+             "gas-only species, or a record without the critical constants its "
+             "equation of state needs)";
+        break;
+      default:
         m << " has no saturation dome at " << (P_Pa / 1.0e5) << " bar (critical "
           << "temperature " << thermo.comp(dom).Tc() << " K, critical pressure "
           << thermo.comp(dom).Pc() << " bar: at this pressure it is above its "
              "critical point at every temperature the unit spans, where there "
              "is no vapour pressure and the continued Psat curve is a "
              "numerical surface, not a saturation temperature)";
+    }
     return m.str();
 }
 

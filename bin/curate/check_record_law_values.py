@@ -31,6 +31,11 @@ WHAT IT CHECKS, over data/standards/components:
      the reference formulation evaluated over the law's window: each must lie
      within its tolerance; a law that cannot be evaluated, or a block the
      engine cannot read, fails;
+     The same run reads the `checks` of a vaporisation datum
+     (`standardThermochemistry { vaporisation { dH_298; checks { ... } } }`):
+     the liquid's formation enthalpy and entropy the engine DERIVES through
+     it, against the source's printed values (absolute tolerances, SI);
+     its `realVapour` check is evaluated by check_phase_transitions;
   3. THE DEBT: the laws that carry no check value, counted per property, are
      pinned in debt_registry.LAWS_WITHOUT_CHECK; a count may only shrink (a new law without a
      check fails, a check added lowers the pin, said in the commit).  The
@@ -59,6 +64,16 @@ OUT = ROOT / "build" / "recordLawChecks" / "checks.tsv"
 #  its why and remedy): the laws without a check value, per property block;
 #  a count may only shrink.
 PINNED = LAWS_WITHOUT_CHECK
+
+#  A DERIVED LIQUID NUMBER OUTSIDE ITS TOLERANCE, KNOWN AND PINNED (derived less
+#  source, SI).  The engine ties the liquid's g at 298.15 K to Psat with
+#  phi_sat = 1 (check_phase_transitions, arm (a)).  For ammonia, at 10 bar, that
+#  is a real number: -0.927 J/(mol K) on s, of which -0.910 is R ln phi_sat
+#  (phi_sat 0.896), -0.085 the v dP from 10 bar to the source's 1 bar, and
+#  +0.069 the record's Antoine, 0.8 % low; bin/curate/nh3_vaporisation_datum.py
+#  prints the three.  The tolerance is the source's and stays.  A pin that
+#  drifts by more than 0.002, or that is no longer needed, fails.
+KNOWN_OPEN_DATUM = {("NH3", "liquidS298"): -0.9269}
 
 
 def carries_check(block):
@@ -103,7 +118,7 @@ def main():
         print(f"{NAME}: FAIL -- choupoProps --record-law-checks exited {r.returncode}\n{r.stdout[-2000:]}\n{r.stderr[-2000:]}")
         return 1
     nocheck = {p: 0 for p in PINNED}
-    checked, not_loaded = [], 0
+    checked, not_loaded, open_seen = [], 0, set()
     for line in OUT.read_text().splitlines():
         if line.startswith("#"):
             continue
@@ -132,8 +147,27 @@ def main():
                              f" {what} gives {c[6]}: relative {rel:+.4g} beyond the tolerance {tol}"
                              " -- a coefficient in another unit, a logarithm in another base, or a"
                              " transcription error")
+        elif status == "checkedAbs":
+            #  A vaporisation datum's own checks: the liquid's number the
+            #  engine DERIVES, against the source's, absolute tolerance in SI.
+            diff, tol = float(c[8]), float(c[9])
+            pin = KNOWN_OPEN_DATUM.get((c[0], c[2]))
+            if pin is not None:
+                open_seen.add((c[0], c[2]))
+                if abs(diff) <= tol:
+                    fails.append(f"{c[0]}: {c[2]} is within {tol:g} again: delete its KNOWN_OPEN_DATUM line")
+                elif not abs(diff - pin) <= 0.002:
+                    fails.append(f"{c[0]}: {c[2]} derived through the vaporisation datum is off by"
+                                 f" {diff:+.4f}, drifted from its pin {pin:+.4f}")
+                continue
+            checked.append(f"{c[0]}.{c[1]}.{c[2]} (derived) off by {diff:+.4g} within {tol:g}")
+            if not abs(diff) <= tol:
+                fails.append(f"{c[0]}: {c[2]} derived through the vaporisation datum is {c[7]},"
+                             f" the source prints {c[6]}: off by {diff:+.4g}, beyond {tol:g}")
         elif status in ("notEvaluable", "unreadable"):
             fails.append(f"{c[0]}: {c[1]} law `{c[2]}`: {status} -- {c[-1]}")
+    for rec, name in sorted(set(KNOWN_OPEN_DATUM) - open_seen):
+        fails.append(f"{rec}: the KNOWN_OPEN_DATUM line for {name} matches no check (stale pin)")
     #  The records not loadable alone are a pinned count that only shrinks (CV-08).
     if not_loaded > RECORDS_NOT_LOADABLE:
         fails.append(f"{not_loaded} records cannot be loaded alone, the pin is {RECORDS_NOT_LOADABLE}"
@@ -157,7 +191,9 @@ def main():
             print("  " + x)
         return 1
     print(f"{NAME}: OK -- every block of several laws marks one preferred; {len(checked)} check"
-          f" value(s) read back within tolerance ({'; '.join(checked)}); laws without a check"
+          f" value(s) read back within tolerance ({'; '.join(checked)}); KNOWN_OPEN, pinned"
+          f" outside tolerance: {', '.join(f'{a}.{b} off by {v:+.4g}' for (a, b), v in sorted(KNOWN_OPEN_DATUM.items()))}"
+          f"; laws without a check"
           f" (the pinned debt): {sum(nocheck.values())}; records not loadable alone: {not_loaded}"
           f" (pinned {RECORDS_NOT_LOADABLE}, none of them carrying a check)")
     return 0

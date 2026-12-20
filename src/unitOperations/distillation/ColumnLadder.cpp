@@ -73,9 +73,9 @@ SaturationRange feedSaturationRange(const ThermoPackage& thermo, scalar Ptop, sc
         if (!fed) continue;
         //  C765: the lower bound at the top's pressure, the upper at the sump's (one call when
         //  they are the same number).
-        const scalar ts = pureSaturationTemperature(thermo, i, Ptop);
+        const scalar ts = saturationCurveSeed(thermo, i, Ptop);
         if (!(ts > 0.0)) continue;
-        const scalar tsB = (Pbottom == Ptop) ? ts : pureSaturationTemperature(thermo, i, Pbottom);
+        const scalar tsB = (Pbottom == Ptop) ? ts : saturationCurveSeed(thermo, i, Pbottom);
         r.tsMin = (r.tsMin > 0.0) ? std::min(r.tsMin, ts) : ts;
         r.tsMax = std::max(r.tsMax, (tsB > 0.0) ? tsB : ts);
     }

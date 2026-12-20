@@ -308,7 +308,7 @@ void gammaPhiBubbleRefusals(const saturationVerdict::Verdict& verdict,
 //  Newton walked down to its 200 K bracket (column14's feed at 8.93 bar).
 //  A vapour whose fugacity depends on composition therefore uses each
 //  component's own saturation temperature at P
-//  (`pureSaturationTemperature`); an ideal vapour keeps the plain weighted
+//  (`saturationCurveSeed`); an ideal vapour keeps the plain weighted
 //  Tb, byte-identical.  ONE helper, both Newtons call it.
 scalar weightedBoilingGuess(const ThermoPackage& thermo, const sVector& x,
                             scalar P)
@@ -321,7 +321,7 @@ scalar weightedBoilingGuess(const ThermoPackage& thermo, const sVector& x,
         scalar t = (thermo.comp(i).Tb() > 0 ? thermo.comp(i).Tb() : 350.0);
         if (real && x[i] > 0.0)
         {
-            const scalar ts = pureSaturationTemperature(thermo, i, P);
+            const scalar ts = saturationCurveSeed(thermo, i, P);
             if (ts > 0.0) t = ts;
         }
         T0 += x[i] * t;

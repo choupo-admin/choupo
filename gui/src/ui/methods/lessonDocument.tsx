@@ -120,7 +120,9 @@ const BLOCK_SECTION: Readonly<Partial<Record<AnchorId | "diagnose", SectionId>>>
   question: "question", act: "try", explain: "see", diagnose: "why",
 };
 
-const blockDomId = (id: string): string => `lesson-block-${id}`;
+/** The DOM id of a block: what a link inside the chapter (a conclusion that
+ *  points back to the section answering each question) scrolls to. */
+export const blockDomId = (id: string): string => `lesson-block-${id}`;
 
 /** Fixed titles, fixed order: the reader learns one skeleton. */
 const SECTION_TITLES: readonly { id: SectionId; title: string }[] = [

@@ -12,10 +12,19 @@
     ACTIVE:  drowning-out saturation (eNRTL mixed-solvent; Na-OH taus anchored
              to the Parker-slotted Pitzer surface), BPE-grade water activity,
              differential-Ksp lineage, wet-cake split.
-    ANNOUNCED OMISSIONS (honest): heat of dilution / crystallisation heat use
-    the dHcryst constant (the eNRTL kernel is NOT calorimetrically fitted --
-    per-kernel flag); water-ethanol heat of mixing gated until the H_E refit;
-    the solid is ANHYDROUS NaOH until the NaOH.H2O hydrate forms entry lands.
+    HEAT OF CRYSTALLISATION: the salt at infinite dilution less the crystal,
+    -44.51 kJ/mol at 298.15 K (the record's dissolutionEnthalpy), read from
+    the same two enthalpies as the stream table.
+    ANNOUNCED OMISSIONS: the heat of dilution (the eNRTL kernel is NOT
+    calorimetrically fitted -- per-kernel flag); water-ethanol heat of mixing
+    gated until the H_E refit; the solid is ANHYDROUS NaOH until the NaOH.H2O
+    hydrate forms entry lands.
+    THE BALANCE CLOSES TO 3.3 W OF 72.7 kW, and the 3.3 W has a name: the
+    pressure term of the dissolved NaOH, V_app (1 - alpha T) (P - 3.17 kPa).
+    The liquor fed is NaOH-water, whose solution record gives V_app; the
+    mother liquor holds ethanol too, no record gives that volume, and the run
+    prints "NOT PRICED".  At P = 3.17 kPa the residual is zero, and it grows
+    in proportion to P - 3.17 kPa.
 \*---------------------------------------------------------------------------*/
 // stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
 units
@@ -30,7 +39,7 @@ units
             operatingTemperature 298.15 K;
             solute               NaOH;
             cakeMoisture         0.10;
-            dHcryst              0.0;     // constant path (eNRTL not calorimetrically fitted) -- announced
+            dHcryst              0.0;     // not read here: the record carries a dissolutionEnthalpy
         }
     }
 );

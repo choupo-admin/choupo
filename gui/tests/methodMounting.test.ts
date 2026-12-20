@@ -249,8 +249,15 @@ describe("every EduTool is mounted", () => {
     }
   });
 
+  //  A chapter built in slices is mounted before it is live, so its lesson stays
+  //  reachable to the Find (eduToolsFind.test.ts) while the menu, the tree and
+  //  the catalogue still hide it.  Each row names a PLANNED tool; the list only
+  //  shrinks: the row goes when the tool turns live (C755 A2 for this one).
+  const UNDER_CONSTRUCTION = ["stages-to-hardware", "heat-pump-cycle"];
   it("the two sides are the same size (neither is a subset by accident)", () => {
     const live = METHOD_TOOLS.filter((t) => t.status === "live").length;
-    expect(mountedIds()).toHaveLength(live);
+    for (const id of UNDER_CONSTRUCTION)
+      expect(METHOD_TOOLS.find((t) => t.id === id)?.status, id).toBe("planned");
+    expect(mountedIds()).toHaveLength(live + UNDER_CONSTRUCTION.length);
   });
 });

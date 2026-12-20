@@ -1,0 +1,38 @@
+/*---------------------------------------------------------------------------*\
+  reactions -- a first-order Arrhenius law, n-butane to isobutane, every
+  number written here.  The pre-exponential factor k0 is AUTHOR-SET and
+  cancels in every ratio of this case: the case measures how a rate moves
+  with temperature, never how large it is.  The law reads x[...] and P, not
+  concentrations: the bench forms no concentration (it refuses by name).
+\*---------------------------------------------------------------------------*/
+
+isomerisation
+{
+    stoichiometry
+    (
+        { component nButane;   nu -1; }
+        { component isoButane; nu  1; }
+    );
+
+    kinetics
+    {
+        type     expression;
+        source   "Arrhenius, Z. Phys. Chem. 4 (1889) 226-248: k = k0 exp(-Ea/(R T)); Ea 50 kJ/mol is the case's declared input, k0 is author-set";
+        basis    reactorVolume;
+        rateOf   isoButane;
+
+        parameters
+        {
+            k0   1.0e8   kmol/m3/s;
+            Ea   50000   J/mol;
+            Rg   8.314462618  J/mol/K;
+        }
+
+        definitions
+        {
+            k  "k0 * exp(-Ea/(Rg*T))";
+        }
+
+        rate  "k * x[nButane]";
+    }
+}

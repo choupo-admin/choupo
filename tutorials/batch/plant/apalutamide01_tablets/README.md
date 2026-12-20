@@ -215,7 +215,7 @@ SOLUTION AND SPRAY DRYING (closed nitrogen loop)
   apiFeed (BOUGHT) -----------------------------+-> [solutionPrep 25 C] -> sprayFeed --> [SD pressure nozzle]
   hpmcasFeed (LG) ------------------------------+                                       |   |
   n2Makeup -> [n2Mix] -> [blower 1 kW] -> [gasHeater -> 120 C] -> dryingGas ----------> |   |
-                 ^                                                            asdPowder  exhaustGas 46 C
+                 ^                                                            asdPowder  exhaustGas 45 C
                  |                                                                 |      |
                  |                                   [exhaustCooler -> 35 C, cooling water]
                  |                                   [solventCondenser -> -10 C, NH3 refrigeration]
@@ -278,7 +278,7 @@ What the dossier sourced is marked *(dossier)*; the rest is the case's.
 | `solutionPrep`, `coatingSuspensionPrep` | jacketed tanks at | 25 C |
 | `blower` | shaft power, efficiency | 1 kW, 0.70 (the pressure it reaches is a result) |
 | `gasHeater` | drying-gas inlet | 120 C (the patent gives none) |
-| `0/n2Makeup` | nitrogen make-up 22.5 kg/h with a 5 % purge, so the loop holds 450 kg/h of nitrogen | set so that the exhaust leaves at **46 C**, the patent's PSD-3 outlet *(dossier)* |
+| `0/n2Makeup` | nitrogen make-up 22.5 kg/h with a 5 % purge, so the loop holds 450 kg/h of nitrogen | set so that the exhaust left at **46 C**, the patent's PSD-3 outlet *(dossier)*; on acetone's sourced latent heat (2026-12) the same make-up gives 45.0 C, and it was not re-tuned |
 | `SD` | a pressure nozzle *(dossier)* at an atomising pressure of 30 bar, sized by the class-average curve; chamber 1.2 m x 2.5 m; the liquid atomised is the solvent (acetone's own viscosity: nothing dissolves in this model) | the pressure and the chamber are NOT in any document read; the viscosity of an HPMCAS solution in acetone (the earlier 0.02 Pa s guess, no longer typed or read) must be measured |
 | `exhaustCooler`, `solventCondenser` | outlet temperatures | 35 C, **-10 C** (the recovery knob; the patent's PSD-3 condenser runs at -9 C *(dossier)*) |
 | `purgeSplit` | purge fraction | 5 % |
@@ -297,14 +297,14 @@ Mass balance 100.000 %; first law closes (residual below 0.001 kW).
 | | |
 |---|---|
 | Spray dryer: acetone evaporated | 71.25 kg/h (all of it: the powder leaves bone-dry, see 8) |
-| Spray dryer: drying gas in / exhaust out | 393.15 K / 319.2 K (**46.1 C**, the patent's 46 C); wet bulb 284.0 K |
+| Spray dryer: drying gas in / exhaust out | 393.15 K / 318.1 K (**45.0 C**; the patent's is 46 C); wet bulb 283.8 K |
 | Spray dryer: gas heater duty | 18.14 kW (MP steam) |
-| Droplet / particle size | 66.4 µm / 20.7 µm (Sauter); residence 11.5 s |
-| Exhaust cooler / solvent condenser | 1.93 kW (cooling water) / 18.48 kW (ammonia refrigeration) |
+| Droplet / particle size | 66.4 µm / 20.7 µm (Sauter); residence 11.6 s |
+| Exhaust cooler / solvent condenser | 1.74 kW (cooling water) / 18.68 kW (ammonia refrigeration) |
 | Acetone recovered | 68.58 kg/h of 71.25 (**96.3 %**), 99.8 mol % acetone |
 | Acetone lost in the purge | 2.67 kg/h, to a vent treatment the plant does not model |
 | Coated tablets | 11.222 kg/h = 15 468.75 tablets/h at the flowsheet basis (0.72546 g each: 700 mg core, 21 mg coat); they keep 0.069 kg/h of water, 0.61 % of their mass (1.49 % on the cellulose, the isotherm's basis) |
-| Coating dryer | exhaust 321.6 K; 1.230 kg/h of the coat's 1.299 kg/h of water evaporated |
+| Coating dryer | exhaust 321.7 K; 1.230 kg/h of the coat's 1.299 kg/h of water evaporated |
 | Batch plan (section 2a) | lot 410.4 kg of product (400 kg of blend), 25 lots a year; `T_L` 42.6 h (spray drying, the solution tank) and 10 h (solid dose, packaging); both trains announced idle most of the year |
 | Fixed capital (the solvent section + the quoted solid-dose train, scaled with the batch plan, and the building, see 6) | 23.91 MEUR (of it, the HVAC from the supply air 0.33 MEUR, the quoted machines 15.85 MEUR of bare-module cost is QUOTED placeholders) |
 | Land (the layout's plot, 16 056 m2 at 80 EUR/m2) | 1.28 MEUR |

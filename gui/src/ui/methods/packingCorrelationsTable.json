@@ -1465,6 +1465,30 @@
     "scrubber",
     "y_out_CO2",
     0.0070679473642
+   ],
+   [
+    "kpi",
+    "scrubber",
+    "gasOut_mistFraction",
+    0.0
+   ],
+   [
+    "kpi",
+    "scrubber",
+    "gasOut_mistHeat_kW",
+    0.0
+   ],
+   [
+    "kpi",
+    "scrubber",
+    "outerLastChange",
+    2.50620102857e-11
+   ],
+   [
+    "kpi",
+    "scrubber",
+    "outerPassCapHit",
+    0.0
    ]
   ],
   "packedAbsorber03c_gpdc_near_flood": [
@@ -1696,157 +1720,157 @@
     "kpi",
     "column",
     "HETP",
-    0.465889690922
+    0.465828567803
    ],
    [
     "kpi",
     "column",
     "HETP_halfSegments",
-    0.465759707829
+    0.465698563679
    ],
    [
     "kpi",
     "column",
     "P_bottom_bar",
-    0.505458837018
+    0.50547385148
    ],
    [
     "kpi",
     "column",
     "Q_condenser_kW",
-    -107.675064786
+    -108.233743686
    ],
    [
     "kpi",
     "column",
     "Q_reboiler_kW",
-    107.675064786
+    108.233743686
    ],
    [
     "kpi",
     "column",
     "Q_reboiler_ownEnvelope_kW",
-    107.675064786
+    108.233743686
    ],
    [
     "kpi",
     "column",
     "TI_minus_TV_maxAbs",
-    1.89504017926
+    1.89449431865
    ],
    [
     "kpi",
     "column",
     "TL_minus_TI_maxAbs",
-    0.113853129756
+    0.113875180586
    ],
    [
     "kpi",
     "column",
     "T_bottom",
-    340.020607299
+    340.021476
    ],
    [
     "kpi",
     "column",
     "T_top",
-    332.389310353
+    332.389238442
    ],
    [
     "kpi",
     "column",
     "V_boilup",
-    0.00332327112161
+    0.00332331603799
    ],
    [
     "kpi",
     "column",
     "V_top_over_V_bottom",
-    1.03416915699
+    1.0361631057
    ],
    [
     "kpi",
     "column",
     "aeOverAp_mean",
-    0.347940824921
+    0.348137221818
    ],
    [
     "kpi",
     "column",
     "alpha_mean",
-    1.83806261475
+    1.8380601207
    ],
    [
     "kpi",
     "column",
     "dP_bed_mbar_per_m",
-    1.81961233947
+    1.82461716011
    ],
    [
     "kpi",
     "column",
     "discretisationError_est",
-    9.29999063002e-05
+    9.30271581154e-05
    ],
    [
     "kpi",
     "column",
     "dzOverHOG_max",
-    0.0823443883474
+    0.0823530663401
    ],
    [
     "kpi",
     "column",
     "fFactor_bedBottom",
-    1.19975894054
+    1.19979095527
    ],
    [
     "kpi",
     "column",
     "fFactor_bedTop",
-    1.19542463877
+    1.19774328057
    ],
    [
     "kpi",
     "column",
     "fluxRatio_max",
-    1.0753025781
+    1.06809258305
    ],
    [
     "kpi",
     "column",
     "fluxRatio_mean",
-    0.902032554077
+    0.897391786093
    ],
    [
     "kpi",
     "column",
     "fluxRatio_min",
-    0.889864791948
+    0.885394606346
    ],
    [
     "kpi",
     "column",
     "holdup_mean",
-    0.0262488639557
+    0.0262720814857
    ],
    [
     "kpi",
     "column",
     "liquidFilmShare_max",
-    0.22789370941
+    0.227896830042
    ],
    [
     "kpi",
     "column",
     "liquidFilmShare_mean",
-    0.194060036092
+    0.194181492493
    ],
    [
     "kpi",
     "column",
     "liquidFilmShare_min",
-    0.182088568745
+    0.18225409476
    ],
    [
     "kpi",
@@ -1864,7 +1888,7 @@
     "kpi",
     "column",
     "rateFactor_max",
-    0.00653280880141
+    0.0069732199021
    ],
    [
     "kpi",
@@ -1876,25 +1900,25 @@
     "kpi",
     "column",
     "theoreticalStages_bed",
-    6.43929251592
+    6.44013743972
    ],
    [
     "kpi",
     "column",
     "uL_mean_m3_m2h",
-    7.35860479663
+    7.36880522479
    ],
    [
     "kpi",
     "column",
     "uV_over_uVFl_max",
-    0.367400106587
+    0.367410976345
    ],
    [
     "kpi",
     "column",
     "x_belowBed_LK",
-    0.643750928051
+    0.643750266478
    ],
    [
     "kpi",
@@ -1906,7 +1930,7 @@
     "kpi",
     "column",
     "x_reflux_LK",
-    0.989135781956
+    0.989141182651
    ],
    [
     "kpi",
@@ -1920,157 +1944,157 @@
     "kpi",
     "column",
     "HETP",
-    0.34949395603
+    0.349594035072
    ],
    [
     "kpi",
     "column",
     "HETP_halfSegments",
-    0.349307982331
+    0.349408136824
    ],
    [
     "kpi",
     "column",
     "P_bottom_bar",
-    0.505444261758
+    0.505461012473
    ],
    [
     "kpi",
     "column",
     "Q_condenser_kW",
-    -107.513017288
+    -108.071815997
    ],
    [
     "kpi",
     "column",
     "Q_reboiler_kW",
-    107.513017288
+    108.071815997
    ],
    [
     "kpi",
     "column",
     "Q_reboiler_ownEnvelope_kW",
-    107.513017288
+    108.071815997
    ],
    [
     "kpi",
     "column",
     "TI_minus_TV_maxAbs",
-    1.58468667796
+    1.58422313203
    ],
    [
     "kpi",
     "column",
     "TL_minus_TI_maxAbs",
-    0.175513502689
+    0.175540642873
    ],
    [
     "kpi",
     "column",
     "T_bottom",
-    340.01976399
+    340.020733167
    ],
    [
     "kpi",
     "column",
     "T_top",
-    332.284295572
+    332.284354998
    ],
    [
     "kpi",
     "column",
     "V_boilup",
-    0.00332322751842
+    0.00332327762962
    ],
    [
     "kpi",
     "column",
     "V_top_over_V_bottom",
-    1.03384515692
+    1.0358906314
    ],
    [
     "kpi",
     "column",
     "aeOverAp_mean",
-    0.855508553124
+    0.855688278341
    ],
    [
     "kpi",
     "column",
     "alpha_mean",
-    1.83840892709
+    1.83840568699
    ],
    [
     "kpi",
     "column",
     "dP_bed_mbar_per_m",
-    1.81475391922
+    1.82033749104
    ],
    [
     "kpi",
     "column",
     "discretisationError_est",
-    0.000177374263292
+    0.000177251544538
    ],
    [
     "kpi",
     "column",
     "dzOverHOG_max",
-    0.115503482691
+    0.115502918056
    ],
    [
     "kpi",
     "column",
     "fFactor_bedBottom",
-    1.19963312921
+    1.19967982216
    ],
    [
     "kpi",
     "column",
     "fFactor_bedTop",
-    1.19367351891
+    1.1960534812
    ],
    [
     "kpi",
     "column",
     "fluxRatio_max",
-    1.08164899384
+    1.07419781609
    ],
    [
     "kpi",
     "column",
     "fluxRatio_mean",
-    0.907394920744
+    0.902681579565
    ],
    [
     "kpi",
     "column",
     "fluxRatio_min",
-    0.896899009248
+    0.892322797413
    ],
    [
     "kpi",
     "column",
     "holdup_mean",
-    0.0261873532896
+    0.0262133088937
    ],
    [
     "kpi",
     "column",
     "liquidFilmShare_max",
-    0.353903089312
+    0.353901274825
    ],
    [
     "kpi",
     "column",
     "liquidFilmShare_mean",
-    0.334461402282
+    0.334502837597
    ],
    [
     "kpi",
     "column",
     "liquidFilmShare_min",
-    0.329942605179
+    0.329997481921
    ],
    [
     "kpi",
@@ -2088,7 +2112,7 @@
     "kpi",
     "column",
     "rateFactor_max",
-    0.00535464152115
+    0.00572373298912
    ],
    [
     "kpi",
@@ -2100,7 +2124,7 @@
     "kpi",
     "column",
     "theoreticalStages_bed",
-    8.5838394291
+    8.58138211477
    ],
    [
     "kpi",
@@ -2112,19 +2136,19 @@
     "kpi",
     "column",
     "uL_mean_m3_m2h",
-    7.29949536579
+    7.31087792327
    ],
    [
     "kpi",
     "column",
     "uV_over_uVFl_max",
-    0.367324648099
+    0.367340150166
    ],
    [
     "kpi",
     "column",
     "x_belowBed_LK",
-    0.643751570291
+    0.643750832194
    ],
    [
     "kpi",
@@ -2136,7 +2160,7 @@
     "kpi",
     "column",
     "x_reflux_LK",
-    0.99703641778
+    0.997031939062
    ]
   ],
   "packing01_schulz_0p10bar": [
@@ -2162,13 +2186,13 @@
     "kpi",
     "column",
     "Q_condenser_kW",
-    -437.950920391
+    -442.372764642
    ],
    [
     "kpi",
     "column",
     "Q_reboiler_kW",
-    437.950920391
+    442.372764642
    ],
    [
     "kpi",
@@ -2290,13 +2314,13 @@
     "kpi",
     "column",
     "Q_condenser_kW",
-    -489.477088339
+    -494.41665647
    ],
    [
     "kpi",
     "column",
     "Q_reboiler_kW",
-    489.477088339
+    494.41665647
    ],
    [
     "kpi",

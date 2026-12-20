@@ -59,30 +59,30 @@ authority on its own numbers.
 
 | | 150 bar | **50 bar** |
 |---|---|---|
-| ammonia produced | 1180.3 t/day | 1180.3 t/day |
+| ammonia produced | 1183.8 t/day | 1183.7 t/day |
 | converter outlet NH₃ | 19.70 % | **15.07 %** |
-| hydrogen converted per pass | 29.7 % | **19.6 %** |
-| recycle / make-up (mol/mol) | 2.28 | **4.18** |
-| NH₃ in the recycle gas | 2.16 % | **4.97 %** |
-| purge | 11.4 kmol/h | 20.9 kmol/h |
-| compression | 13.67 MW, 278 kWh/t | **6.55 MW, 133 kWh/t** |
+| hydrogen converted per pass | 29.3 % | **19.4 %** |
+| recycle / make-up (mol/mol) | 2.33 | **4.26** |
+| NH₃ in the recycle gas | 2.56 % | **5.16 %** |
+| purge | 11.6 kmol/h | 21.3 kmol/h |
+| compression | 13.67 MW, 277 kWh/t | **6.55 MW, 133 kWh/t** |
 | · make-up compressors | 10.71 MW | 3.23 MW |
 | · recycle compressor | 0.85 MW | 1.21 MW |
-| refrigeration (−20 °C) | 20.24 MW | **31.23 MW** |
-| converter heat, raised as HP steam | 30.94 MW | 22.30 MW |
-| feed preheat (bought) | 60.86 MW, molten salt | 82.24 MW, hot oil (`dowthermA`) |
-| plant first law | 9.0 kW | 0.09 kW |
+| refrigeration (−20 °C) | 21.55 MW | **32.45 MW** |
+| converter heat, raised as HP steam | 30.72 MW | 21.96 MW |
+| feed preheat (bought) | 62.01 MW, molten salt | 83.66 MW, hot oil (`dowthermA`) |
+| plant first law | 1.8 kW | 0.08 kW |
 
 The consequences the run shows, in order:
 
 * **The equilibrium falls with the pressure**, so the per-pass conversion
-  falls (29.7 → 19.6 % of the hydrogen), even at a converter 60 K cooler.
-* **So the recycle grows** (2.28 → 4.18 mol per mol of make-up), and with
+  falls (29.3 → 19.4 % of the hydrogen), even at a converter 60 K cooler.
+* **So the recycle grows** (2.33 → 4.26 mol per mol of make-up), and with
   it the gas the loop must heat, cool and recompress.
 * **The separation gets harder.** At −20 °C ammonia's vapour pressure is a
   larger share of 47 bar than of 140 bar, so the recycle gas carries more
-  than twice the ammonia fraction (4.2 times the ammonia flow) and the
-  chiller removes 54 % more heat.
+  than twice the ammonia fraction (3.7 times the ammonia flow) and the
+  chiller removes 51 % more heat.
 * **Compression halves**, almost all of it in the make-up: the loop now
   sits close to the electrolyser's own 30 bar.
 * **Less steam is raised**: the converter releases less heat at a lower
@@ -96,17 +96,17 @@ The consequences the run shows, in order:
 | raw materials C_RM (H₂ at 2.0, N₂ at 0.0175 EUR/kg) | 145.87 | 145.87 |
 | **R − C_RM** | **60.23** | **60.22** |
 | electricity | 11.35 | 5.44 |
-| heating the converter feed | 26.40 | 23.75 |
-| ammonia refrigeration | 9.41 | 14.15 |
-| cooling water and LP steam | 0.95 | 1.21 |
+| heating the converter feed | 26.40 | 23.74 |
+| ammonia refrigeration | 9.76 | 14.61 |
+| cooling water and LP steam | 0.94 | 1.21 |
 | HP steam raised (credit) | −15.69 | −11.22 |
-| C_UT | 32.42 | 33.32 |
-| **R − C_RM − C_UT** | **27.82** | **26.91** |
+| C_UT | 32.77 | 33.78 |
+| **R − C_RM − C_UT** | **27.46** | **26.44** |
 
 R − C_RM does not move: the products and the raw materials are the same
 molecules. What moves is the energy, and at the cited prices the
 compression saved is paid back by refrigeration and lost steam: the
-unintegrated margin is 0.9 M EUR/yr **lower** at 50 bar (both margins are
+unintegrated margin is 1.0 M EUR/yr **lower** at 50 bar (both margins are
 positive with hydrogen at the 2.0 EUR/kg cost of conventional hydrogen, and
 neither plant pays: see the 150 bar case). Both margins are
 upper bounds for the same reason (the `StorageFlash`'s −35 °C duty, which
@@ -114,7 +114,7 @@ no catalogue utility serves).
 
 **The pinch moves the comparison.** At 50 bar, as at 150, the minimum
 heating is **zero** (pinch at the hot end, 673.15 / 663.15 K) and the
-minimum cooling is 41.89 MW, against 82.65 MW of heating and 124.5 MW of
+minimum cooling is 43.31 MW, against 84.07 MW of heating and 127.4 MW of
 cooling bought today. Once the feed is preheated by the effluent — which
 the targets say is possible at both pressures — the heating bill leaves
 both columns, and what remains is electricity, refrigeration and steam:
@@ -122,10 +122,10 @@ the comparison a group should make with the basic-design stage in hand,
 not this one.
 
 The fixed capital, sized on assumed U values and costed by Turton, is
-35.9 M EUR against 42.1 M EUR at 150 bar (a 55 bar g design pressure, one
+36.0 M EUR against 42.1 M EUR at 150 bar (a 55 bar g design pressure, one
 compressor fewer, carbon steel wherever the 700 K rule allows; the run's
-equipment table itemises it); the NPV is −195.8 M EUR
-against −201.5 M EUR. Class 4 is −30 % / +50 %: those two capitals are inside
+equipment table itemises it); the NPV is −199.4 M EUR
+against −204.3 M EUR. Class 4 is −30 % / +50 %: those two capitals are inside
 each other's band, so at this stage they **cannot** decide between the two
 pressures — the point the *Front-End Loading* EduTool draws.
 
@@ -138,43 +138,43 @@ from natural gas without carbon capture that the ACER report quotes, around
 the 2.0 base), nitrogen 0.0159 /
 0.0175 EUR/kg; the three utility bills ±20 %, discount
 rate 8 % / 12 % and stream factor 0.85 / 0.95 are round figures). Its tornado
-(`reports/economics/sensitivity.csv`), M EUR, base NPV −195.75, beside the
+(`reports/economics/sensitivity.csv`), M EUR, base NPV −199.38, beside the
 150 bar swings:
 
 | input (low / high end) | NPV at low | NPV at high | swing | swing at 150 bar |
 |---|---|---|---|---|
-| H₂ price (1.7 / 3.9 EUR/kg) | −39.59 | −1 184.81 | 1 145.22 | 1 145.22 |
-| NH₃ price (0.380 / 0.692 EUR/kg) | −542.58 | **+178.82** | 721.41 | 721.42 |
-| hot-oil bill, `dowthermA` (×0.8 / ×1.2) | −160.19 | −231.32 | 71.13 | 79.09 (molten salt) |
-| **FCI, the accuracy band** (25.13 / 53.85 M EUR) | −174.63 | −230.96 | 56.34 | 65.96 |
-| HP-steam credit (×0.8 / ×1.2) | −212.56 | −178.95 | 33.61 | 47.01 |
-| discount rate (8 % / 12 %) | −211.00 | −182.86 | 28.14 | 28.11 |
-| electricity bill (×0.8 / ×1.2) | −187.61 | −203.90 | 16.29 | 34.01 |
-| stream factor (0.85 / 0.95) | −190.42 | −201.09 | 10.68 | 9.92 |
-| N₂ price (0.0159 / 0.0175 EUR/kg) | −191.99 | −195.85 | 3.86 | 3.86 |
+| H₂ price (1.7 / 3.9 EUR/kg) | −43.22 | −1 188.44 | 1 145.22 | 1 145.22 |
+| NH₃ price (0.380 / 0.692 EUR/kg) | −546.21 | **+175.19** | 721.41 | 721.42 |
+| hot-oil bill, `dowthermA` (×0.8 / ×1.2) | −163.82 | −234.95 | 71.13 | 79.09 (molten salt) |
+| **FCI, the accuracy band** (25.17 / 53.93 M EUR) | −178.23 | −234.65 | 56.42 | 66.05 |
+| HP-steam credit (×0.8 / ×1.2) | −216.19 | −182.58 | 33.61 | 47.01 |
+| discount rate (8 % / 12 %) | −215.07 | −186.13 | 28.95 | 28.73 |
+| electricity bill (×0.8 / ×1.2) | −191.24 | −207.53 | 16.29 | 34.01 |
+| stream factor (0.85 / 0.95) | −193.85 | −204.92 | 11.07 | 10.22 |
+| N₂ price (0.0159 / 0.0175 EUR/kg) | −195.62 | −199.48 | 3.86 | 3.86 |
 
-The two alternatives differ in NPV by **5.7 M EUR** — less than every bar
+The two alternatives differ in NPV by **4.9 M EUR** — less than every bar
 of either tornado but the nitrogen price's (3.86 M EUR) — and the inputs that
 dominate both (the hydrogen and ammonia prices) move the two loops by the
 same amount to within 0.02 M EUR, because the same molecules are bought and
 sold. So nothing a price does can rank the two pressures; what differs is
 only what each loop buys: half the electricity swing (less compression), a
 smaller steam credit (−11.22 against −15.69 M EUR/yr in the margin table
-above), and a capital band whose own swing (56.3 M EUR) is ten times the
+above), and a capital band whose own swing (56.4 M EUR) is eleven times the
 difference. As at 150 bar, one input flips the NPV's sign, the ammonia price
-(+179 M EUR at 0.692 EUR/kg, IRR 45.3 %); the low end of the hydrogen range
-does not (−40 M EUR at 1.7 EUR/kg), and the discount-rate and
+(+175 M EUR at 0.692 EUR/kg, IRR 44.5 %); the low end of the hydrogen range
+does not (−43 M EUR at 1.7 EUR/kg), and the discount-rate and
 stream-factor bars point the "wrong" way because the cost of manufacture
 exceeds the sales on every hour the plant runs.
 
 **The break-even** (`breakEven { price ( ProductNH3 H2Feed ); }`): the NPV
-reaches zero with ammonia at 0.615 EUR/kg (0.617 at 150 bar) or with
-hydrogen at 1.624 EUR/kg (1.613 at 150 bar), every other price held. Against
+reaches zero with ammonia at 0.616 EUR/kg (0.618 at 150 bar) or with
+hydrogen at 1.617 EUR/kg (1.608 at 150 bar), every other price held. Against
 ACER's cost of renewable hydrogen, around 8 EUR/kg, a renewable feed would
 need about 6.4 EUR of support per kg of hydrogen at either pressure.
 
 The NPV includes the engine's assumed tax credit on
-losses (42.7 M EUR here). A sensitivity, not an uncertainty analysis: no probability is attached to
+losses (43.7 M EUR here). A sensitivity, not an uncertainty analysis: no probability is attached to
 any end.
 
 ## What this case does NOT claim

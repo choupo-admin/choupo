@@ -93,15 +93,15 @@ describe("(a) the chapter as data", () => {
     expect(blocks.map((b) => b.title)).toEqual([...SECTIONS, "Problems"]);
     expect(PURE_OPENING.trim().endsWith("?")).toBe(false);
   });
-  it("is the home of the nine concepts and of nothing else", () => {
+  it("is the home of the ten concepts and of nothing else (vapour-pressure moved here by C747 M3)", () => {
     const ids = PURE_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id));
-    expect(ids).toEqual(["saturation", "triple-point", "critical-point", "vapour-quality", "lever-rule", "latent-heat",
+    expect(ids).toEqual(["vapour-pressure", "saturation", "triple-point", "critical-point", "vapour-quality", "lever-rule", "latent-heat",
       "clapeyron-equation", "superheat", "subcooling"]);
   });
-  it("marks the vapour pressure and does not define it: the home stays until the move M3", () => {
-    const prose = PURE_STEPS.map((s) => s.body).join(" ");
-    expect(prose).toContain("{@vapour-pressure|vapour pressure}");
-    expect(PURE_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id))).not.toContain("vapour-pressure");
+  it("defines the vapour pressure in the step of the saturation line and does not mark it there", () => {
+    const step = PURE_STEPS.find((s) => (s.defines ?? []).some((d) => d.id === "vapour-pressure"))!;
+    expect(step.n).toBe(2);
+    expect(step.body).not.toContain("{@vapour-pressure|");
   });
   it("names no engine result in the prose", () => {
     const prose = [PURE_OPENING, ...PURE_STEPS.map((s) => s.body + (s.note ?? "")), ...PURE_LIMITS.map((l) => l.body)].join(" ");

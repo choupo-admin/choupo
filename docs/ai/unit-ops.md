@@ -314,8 +314,8 @@ lands on the one root — leaving a single function of temperature,
 removed* balance, and it can have **three** roots.  Choupo does not hide that: it
 **scans** the bracket, prints every steady state it finds, and reports the one nearest
 `T_guess`.  Requires `standardThermochemistry` on every reacting species.  Example:
-`cstr04_adiabatic` (esterification, +5.3 K — nearly thermoneutral after the acetic-acid
-correction; the PFR on the same reaction reaches +6.6 K) · `cstr05_multiplicity` (the scan
+`cstr04_adiabatic` (esterification, +6.1 K — nearly thermoneutral after the acetic-acid
+correction; the PFR on the same reaction reaches +7.5 K) · `cstr05_multiplicity` (the scan
 counts the steady states in KPI `steadyStates`; the shipped nearly thermoneutral case has
 ONE, 300.04 K — a case with three needs a genuinely exothermic reaction, planned) · `cstr06_jacketed` (`Q_kW` equals `UA (T_coolant − T_out)` to the digit).
 
@@ -395,7 +395,7 @@ march is resolved at its own (T, P, z) -- local phase equilibrium along the bed 
 is recovered on the surface the outlet is published and priced on, see `cstr`).
 `T(V)` lands in the axial profile — a hot spot is something you
 *see*.  Requires `standardThermochemistry` on every reacting species (a fictitious toy has no
-elements datum → refused, loudly).  Example: `pfr04_adiabatic` (esterification, +6.6 K).
+elements datum → refused, loudly).  Example: `pfr04_adiabatic` (esterification, +7.5 K).
 **A packed bed's geometry and pressure drop** (multi-reaction path, opt-in, C66):
 ```
 operation
@@ -1089,8 +1089,10 @@ the chest (steam -- declare `phase gas;` on a saturated supply); the unit
 propagates mass + energy through the vessel; T_boil, V/F, P_op all RESULTS.
 The duty is `F_chest [h(chest) - h(condensate)]` and the process side is
 balanced on the same enthalpy surface the energy report prices, so the
-unit's energy row closes; a component with no enthalpy datum falls back to
-the Watson latent heat, announced.
+unit's energy row closes.  A component with no enthalpy datum drops the sensible
+heats to ideal pure-liquid Cp integrals, announced; the latent heat is still the
+package's (`ThermoPackage::latentHeat`) unless the SOLVENT has no datum either,
+and only then the record's Watson correlation.
 
 ```
 inputs  (feed  steam );
@@ -1561,10 +1563,10 @@ point.  The CMO phase that seeds the full MESH is re-solved at `R (1 + phi_0)`
 `Q_condenserCondensing_kW` (V_1 down to the bubble point), `Q_condenserSubcooling_kW`
 ((R+1) D from the bubble point to T_R), `refluxInternalToExternal` (`L_1/(R D)`); the
 run prints their sum against `Q_condenser_kW` (zero difference when V_1 = (R+1) D).
-column14 on fullMESH: L_1/(R D) 1.2222 (Wang-Henke 1 + phi 1.2185), condensing
--8332.0 + subcooling -1820.9 = -10153.0 kW, Q_reboiler 9762.2 kW against 10240 kW
-measured (-4.7 %, a comparison: the paper does not give the feed temperature, and
-a q = 1 feed moves it by 257 kW).
+column14 on fullMESH: L_1/(R D) 1.2108 (Wang-Henke 1 + phi 1.2092), condensing
+-8705.3 + subcooling -1820.9 = -10526.2 kW, Q_reboiler 10125.6 kW against 10240 kW
+measured (-1.1 %, a comparison: the paper does not give the feed temperature, and
+a q = 1 feed moves it by 267 kW).
 
 **A decanter that returns BOTH liquids** (the organic layer whole and part of
 the aqueous one) is not `condenser { type decanter; }`, which sends the whole
@@ -1787,7 +1789,7 @@ neutral or positive in surface tension (no Marangoni correction).  The published
 paper's Table 2 is in-sample.  Catalogue (random): `PallRing-metal-50`, `PallRing-metal-25`,
 `PallRing-plastic-50`, `PallRing-plastic-25`, `Raschig-ceramic-25`.  Example:
 `ratebased05_billetSchultes_pall25_c6c7`.  Theory Guide: sec:billetSchultes.
-**`model Onda;`** (Onda, Takeuchi & Okumoto, J Chem Eng Japan 1 (1968) 56; `model rateBased;` ONLY) gives `a_w`, `k_L`, `k_G` of a RANDOM packing from its Eqs (1)-(3); needs `nominalSize` and `criticalSurfaceTension` (Bravo & Fair 1982 p. 163) under `correlations { Onda { } }` of the record, and takes hydraulics from Billet-Schultes on the same record (refused by name without its six constants).  `k_G` constant 2.00 below 15 mm, else 5.23, announced.  Stated scatter +-20 % (k_L), +-30 % (k_G); Table 1 check worst -34.7 % (fit-consistency, `check_onda`).  Same bed as ratebased05: HETP 0.3495 m against 0.4659 m (wetted fraction 0.856 against 0.348).  Example `ratebased06_onda_pall25_c6c7`, props `onda01_table1_liquids`.  Theory Guide: sec:packing-onda.
+**`model Onda;`** (Onda, Takeuchi & Okumoto, J Chem Eng Japan 1 (1968) 56; `model rateBased;` ONLY) gives `a_w`, `k_L`, `k_G` of a RANDOM packing from its Eqs (1)-(3); needs `nominalSize` and `criticalSurfaceTension` (Bravo & Fair 1982 p. 163) under `correlations { Onda { } }` of the record, and takes hydraulics from Billet-Schultes on the same record (refused by name without its six constants).  `k_G` constant 2.00 below 15 mm, else 5.23, announced.  Stated scatter +-20 % (k_L), +-30 % (k_G); Table 1 check worst -34.7 % (fit-consistency, `check_onda`).  Same bed as ratebased05: HETP 0.3496 m against 0.4658 m (wetted fraction 0.856 against 0.348).  Example `ratebased06_onda_pall25_c6c7`, props `onda01_table1_liquids`.  Theory Guide: sec:packing-onda.
 
 **Packing records for measured columns** (C715 S4): `Berl-ceramic-13` (Billet-Schultes 1999 Table 2a: `Ch`, `CL`, `CV` only; `CS`, `CFl`, `CP0` are blank in the paper, so `model BilletSchultes;` and `model Onda;` refuse it by name) and `Mellapak-250Y` (Tsai 2011 Table 2 geometry, `surfaceEnhancement` 0.350 from Rocha 1996 Table 1; no element height, no `CL`/`CV`: Delft and Billet-Schultes refuse by name).  Valenz et al. 2011 measured kLa and a on Mellapak 250Y in water; Rocha-Bravo-Fair answers for aqueous liquids since C715 S4b (cos gamma = 5.211e-16.835 sigma above 0.055 N/m, Rocha 1996 Eq 12): a_e AAD 74.1 % and kLa AAD 49.2 % against the measurements (model below at every point), pinned by `check_packing_anchor`.  `effectiveArea Tsai;` in a `model RochaBravoFair;` packing (default `RochaBravoFair`) swaps the area for Tsai et al. 2011 Eq 21 (reads `corrugationSide`, `corrugationBase`, `corrugationHeight`; no `surface`, no `surfaceEnhancement`; k_L, k_G, hydraulics stay Rocha-Bravo-Fair's: a combination); window ap 125-500, 2.5-75 m/h, sigma 30-72 mN/m; on Valenz: a_e AAD 7.5 %, kLa AAD 125.9 % (film coefficient high).  `filmCoefficients Wang;` (default `RochaBravoFair`) in the same block replaces k_L and k_G by Wang 2015 Eqs 5-16, 5-17 (Sh_L = 1.79 Re^0.74 Mi^0.42 Sc^0.5, Sh_G = 0.83 Re^0.58 Mi^0.30 Sc^0.5, Mi = 6/(a_p^3 B^2 h tan theta); reads `corrugationBase`, `corrugationHeight`; aqueous data, outside that window the law is not held); in-sample on Wang's Appendix D: k_L AAD 16.5 % (Mellapak 250Y), k_G 2.5 % (fit-consistency, not validation); independent, Tsai area x Wang k_L against Valenz: kLa AAD 25.0 % (signed -55 % at 2.5 m/h to +3 % at 100).  Theory Guide: sec:packing-anchor, sec:packing-tsai, sec:packing-wang-films.
 
@@ -3280,8 +3282,8 @@ warmed up to it, which is what makes a starved gas run out of heat before its
 exhaust saturates.
 Saturation and the adiabatic outlet T are solved coupled (evaporation cools
 the air); the limit announced is the one the answer satisfies.  No duty.  Its
-energy balance is the unit's own hand surface (constant air Cp, Watson latent
-heat), and a heat capacity it must default (a salt with no
+energy balance is the unit's own hand surface (constant air Cp; the latent heat
+is the package's, `ThermoPackage::latentHeat`), and a heat capacity it must default (a salt with no
 `solidHeatCapacity`) is announced.
 ```
 inputs  (wetSolid  hotAir );   outputs (drySolid  humidExhaust );
@@ -3571,7 +3573,7 @@ operation { fractions ( 0.6  0.4 ); }
 <!-- END GENERATED unit-acceptance splitter -->
 
 ### `valve`
-Isenthalpic throttle (outlet = the (P, H) flash via `flashState::specifiedFlash`; a pure fluid thrown into its saturation plateau leaves at Tsat(P) with the lever-rule vapour fraction: `valve02_wet_letdown_water`): drops pressure to `P` at constant enthalpy; `T_out`
+Isenthalpic throttle (outlet = the (P, H) flash via `flashState::specifiedFlash`; a pure fluid thrown into its saturation plateau leaves at Tsat(P) with the lever-rule vapour fraction: `valve02_wet_letdown_water`, and on an equation of state `valve03_propane_letdown_evaporator`): drops pressure to `P` at constant enthalpy; `T_out`
 and the vapour fraction are RESULTS (a real-gas EoS flashes the let-down).
 Use it upstream of a flash to set the drum pressure.  REFUSES by name if `P > P_in` (a raise has w = 0 and delta s < 0; use a `pump` or `compressor`).
 ```

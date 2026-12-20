@@ -95,7 +95,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "A first estimate before any stage is solved",
-    body: "Before the rigorous column, a shortcut gives the order of magnitude.  On the full feed the engine's shortcut "
+    body: "Before the rigorous column, a shortcut gives the {@order-of-magnitude|order of magnitude}.  On the full feed the engine's shortcut "
       + "stops, and says why: three butenes boil between the keys.  The sentence is on the card, verbatim.  A second "
       + "case lists the feed without them (a named change) and the shortcut answers: a minimum number of stages, a "
       + "minimum reflux, and the stages at the plant's reflux.  That reflux is only a little above the minimum, where "
@@ -122,7 +122,8 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       + "plant.  The card gives the temperatures of the two ends, the reflux inside the column against the pumped one, "
       + "the boil-up, the two purities against the plant's, and the same column with an efficiency of one.  The two key "
       + "purities agree with the plant within one per cent; the plant's duty is only compared, because the study does "
-      + "not say how it was obtained.",
+      + "not say how it was obtained and prints no feed temperature.  The difference the card shows is smaller than what "
+      + "that temperature can move the duty by, so it neither confirms nor refutes the column's energy balance.",
     leadsTo: {
       tool: "glass-column",
       toolLabel: "Glass column",

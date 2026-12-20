@@ -28,7 +28,7 @@ ARMS
       (5e-12); the liquid enthalpy and entropy differences
       between two temperatures, priced by (P, H) flashes, against this gate's
       Gauss-Legendre integrals of the same interpolant -- as the difference
-      from the record's constant-Cp law over the same interval, so that every
+      from the record's own Cp law over the same interval, so that every
       term that is not Cp cancels -- to 1e-8 of the interval's sensible part,
       over one interval into the upper extension and one into the lower.
   (c) A HARD REFUSAL IS NEVER A NUMBER (TG-01).  pipe01 with a caloric table pin
@@ -128,6 +128,23 @@ PROPS = ROOT / "choupoProps"
 SOLVE = ROOT / "choupoSolve"
 T01 = ROOT / "tutorials/props/transport/table01_water_viscosity_points"
 T02 = ROOT / "tutorials/props/heat/table02_water_liquid_cp_points"
+
+
+def recordCp(T):
+    """The catalogue water record's own liquid cp (J/mol/K), computed here from its
+    liquidHeatCapacity block: the polynomial inside Trange and, under
+    `extrapolation linear;`, the tangent at the nearer edge outside it (the degree-7
+    polynomial diverges there).  It was the constant 75.5 until 2026-12-19."""
+    t = (ROOT / "data/standards/components/water.dat").read_text()
+    blk = t[t.index("\nliquidHeatCapacity"):]
+    blk = re.sub(r"//[^\n]*", "", blk[:blk.index("\n}")])
+    a = [float(c) for c in re.search(r"\bcoefficients\s*\(([^)]*)\)", blk).group(1).split()]
+    lo, hi = (float(x) for x in re.search(r"\bTrange\s*\(([^)]*)\)", blk).group(1).split())
+    E = min(max(T, lo), hi) if re.search(r"\bextrapolation\s+linear\s*;", blk) else T
+    slope = sum(i * c * E ** (i - 1) for i, c in enumerate(a) if i)
+    return sum(c * E ** i for i, c in enumerate(a)) + slope * (T - E)
+
+
 T03 = ROOT / "tutorials/props/heat/table03_trial_state_refused"
 T05 = ROOT / "tutorials/steady/flowsheets/table05_sector_table_pins"
 PIPE = ROOT / "tutorials/steady/hydraulics/pipe01_water_line"
@@ -371,9 +388,9 @@ def arm_b(tmp):
         ht = op(res, f"b_h_{v}_{b!r}").get("ref_H", math.nan) - op(res, f"b_h_{v}_{a!r}").get("ref_H", math.nan)
         sc = op(res, f"b_h_const_{b!r}").get("S", math.nan) - op(res, f"b_h_const_{a!r}").get("S", math.nan)
         st = op(res, f"b_h_{v}_{b!r}").get("S", math.nan) - op(res, f"b_h_{v}_{a!r}").get("S", math.nan)
-        wantH = gauss(lambda T: f(T) - 75.5, a, b, xs)
-        wantS = gauss(lambda T: (f(T) - 75.5) / T, a, b, xs)
-        scaleH = 75.5 * (b - a)
+        wantH = gauss(lambda T: f(T) - recordCp(T), a, b, xs)
+        wantS = gauss(lambda T: (f(T) - recordCp(T)) / T, a, b, xs)
+        scaleH = 75.5 * (b - a)   # a scale only
         scaleS = 75.5 * math.log(b / a)
         if not (abs((ht - hc) - wantH) <= 1e-8 * scaleH):
             fail("b", f"H({b} K) - H({a} K): table minus constant {ht - hc!r} J/mol, this gate "

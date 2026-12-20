@@ -54,8 +54,8 @@ otherwise.
 |---|---|---|---|---|---|---|
 | 1 | `vaporPressure` Antoine (5.40221, 1838.675, -31.737), `Trange (273 373)`, :52-57 | `ThermoPackage::Psat` (the package's one door since C39, 2026-10-06: K-values, bubble/dew, Raoult, the psychrometry, the dryers, the Gibbs methods), which reads this record UNLESS the case declares `pureFluids { water { method IF97; } }` -- then IF97 owns the curve on 273.15 .. 647.096 K (docs/design/a-saturation-curve-with-two-homes.md); seven reads in six files stay on the record, each with its reason there | vs IAPWS SR1-86(1992) Eq. 1: -0.07 % at 273.16 K, -0.10 % at 298.15 K, +0.49 % at 333.15 K, **+2.47 % at 373.15 K** (inside its own window), +6.4 % at 423 K, +18 % at 573 K.  The fit's own normal boiling point is **372.45 K**, not the Tb 373.15 the record declares | IAPWS SR1-86(1992), Eq. 1 (six coefficients, reducing constants in its Sec. 2).  "Unrestricted publication allowed in all countries" (cover page) | Every water VLE case.  Sample run: 38 of 102 staged cases move, 268 rows (§4) | NOT flipped.  `Wagner` model added (opt-in, §3.2); list in §4 |
 | 2 | `liquidHeatCapacity` constant 75.5 J/(mol K), `Trange (273 373)`, :66-71 | `Component.cpp:1134` (the liquid leg of `h_formation`), `Hliq_pure`, and 23 unit call sites of `cpLiquid()` | vs IF97 region 1 on psat(T): -0.69 % at 273.16 K, within 0.3 % over 298-348 K, -0.61 % at 373 K, **-6.7 % at 473 K, -27 % at 573 K** | IAPWS-95 (the scientific formulation; IF97 in the tree is its industrial companion).  Free on iapws.org | Every case with liquid water above ~400 K (boilers, evaporators, the Rankine and steam cases) | NOT flipped; no candidate built (§5) |
-| 3 | The latent heat.  There is NO Hvap(T) block in the grammar: `Component::Hvap_latent` (`Component.cpp:1286`) is Watson on the record's own Tc/Tb/HvapTb with n = 0.38 | `Evaporator.cpp:383` (since 2026-10-05 only the boiling-point rise and the no-datum path), `SprayDryer.cpp:290, 314, 327, 416, 496`, `CoolingTower.cpp:160, 187`, `SolidDryer.cpp:154`, `EvaporativeDryer.cpp:141`, `BatchDryer.cpp:310`, and `h_formation`'s crossing (`Component.cpp:1134`) | Watson vs SR1-86 h''-h' (Eqs. 1-3, 6, 7): **+1.33 % at 298.15 K**, +0.02 % at 373.15 K, -0.62 % at 401.63 K, -2.1 % at 473 K, -2.65 % at 523 K.  AND the enthalpy SURFACE carries a SECOND latent heat, h_ig(T) - h_liq(T) = Watson(298.15) + int(Cp_ig - 75.5): +1.98 % at 373 K, **+2.66 % at 401.63 K**, +7.0 % at 473 K, +14.5 % at 523 K.  The two are 3.30 % apart at 401.63 K -- exactly the evaporator residual CLAUDE.md §6 reserved, until Vítor ruled the evaporator's duty onto the SURFACE's latent heat on 2026-10-05 (DEV.md 4c C35 item 3) | SR1-86(1992) Eqs. 1-7 (the same release as #1) | The evaporator, dryer and cooling-tower families; every energy balance that vaporises water | Named, NOT built: it needs a record grammar for Hvap(T) and a decision on which of the two surfaces is THE latent heat -- architecture, Vítor's |
-| 4 | The LIQUID formation datum.  Only the ideal-gas datum is stored (:45-51) | `Component::h_formation(T,"liquid")` crossing at `Component.cpp:1134`; `ReactionGibbs.cpp:83-89` reads a `pureLiquid` rung when one is declared | Derived through Watson at 298.15 K: -286.40 kJ/mol, against the CODATA Key Value for H2O(l), **-285.830 +/- 0.040 kJ/mol** (0.57 kJ/mol).  CODATA H2O(g) -241.826 +/- 0.040 agrees with the record; s_298(g) 188.834 is inside CODATA's 188.835 +/- 0.010 | CODATA Key Values for Thermodynamics (Cox, Wagman & Medvedev, Hemisphere 1989), table at codata.info.  A published consensus value; cited as the primary | Every liquid-water energy balance on the formation datum (the error is the Watson term, not the datum) | NOT stored -- and it may not be: see §5.1.  Recorded as cross-checks in the record's header |
+| 3 | The latent heat.  There is NO Hvap(T) block in the grammar: `Component::Hvap_latent` (`Component.cpp:1286`) is Watson on the record's own Tc/Tb/HvapTb with n = 0.38 | `Evaporator.cpp:383` (since 2026-10-05 only the boiling-point rise and the no-datum path), `SprayDryer.cpp:290, 314, 327, 416, 496`, `CoolingTower.cpp:160, 187`, `SolidDryer.cpp:154`, `EvaporativeDryer.cpp:141`, `BatchDryer.cpp:310`, and `h_formation`'s crossing (`Component.cpp:1134`) | Watson vs SR1-86 h''-h' (Eqs. 1-3, 6, 7): **+1.33 % at 298.15 K**, +0.02 % at 373.15 K, -0.62 % at 401.63 K, -2.1 % at 473 K, -2.65 % at 523 K.  AND the enthalpy SURFACE carries a SECOND latent heat, h_ig(T) - h_liq(T) = Watson(298.15) + int(Cp_ig - 75.5): +1.98 % at 373 K, **+2.66 % at 401.63 K**, +7.0 % at 473 K, +14.5 % at 523 K.  The two are 3.30 % apart at 401.63 K -- exactly the evaporator residual CLAUDE.md §6 reserved, until Vítor ruled the evaporator's duty onto the SURFACE's latent heat on 2026-10-05 (DEV.md 4c C35 item 3) | SR1-86(1992) Eqs. 1-7 (the same release as #1) | The evaporator, dryer and cooling-tower families; every energy balance that vaporises water | HALF BUILT, 2026-12-19: the 298.15 K bridge of the enthalpy surface is the record's `vaporisation { dH_298 44004; }` (§5.3), which takes the SECOND latent heat's 1.3 % offset away.  `Hvap_latent(T)` itself is still Watson; the units that read it are the next slice |
+| 4 | The LIQUID formation datum.  Only the ideal-gas datum is stored (:45-51) | `Component::h_formation(T,"liquid")` crossing at `Component.cpp:1134`; `ReactionGibbs.cpp:83-89` reads a `pureLiquid` rung when one is declared | Derived through Watson at 298.15 K: -286.40 kJ/mol, against the CODATA Key Value for H2O(l), **-285.830 +/- 0.040 kJ/mol** (0.57 kJ/mol).  CODATA H2O(g) -241.826 +/- 0.040 agrees with the record; s_298(g) 188.834 is inside CODATA's 188.835 +/- 0.010 | CODATA Key Values for Thermodynamics (Cox, Wagman & Medvedev, Hemisphere 1989), table at codata.info.  A published consensus value; cited as the primary | Every liquid-water energy balance on the formation datum (the error is the Watson term, not the datum) | NOT stored -- and it may not be: see §5.1.  DERIVED through the vaporisation datum since 2026-12-19 and equal to CODATA (§5.3); CODATA's liquid H and S are the datum's `checks` |
 | 5 | No `liquidThermalConductivity` block (345 other records carry one) | `ChemSepCond16.cpp:42` (refused water by name), reached through `ThermoPackage.cpp:1783-1800` by `HeatExchanger.cpp:231`, `PhaseChanger.cpp:764, 1206`, `PropertyEvaluator.cpp:248` | -- (absent) | IAPWS R15-11 (2011).  "Publication in whole or in part is allowed in all countries provided that attribution is given" (cover page) | ZERO: no corpus case selects `chemsepEq16` with water; the one that asks for water's liquid k selects the predictive `SatoRiedel`, which reads no block | **FILLED** (§3.1) |
 | 6 | No `lennardJones` block (no catalogue component carries one) | `ChapmanEnskog.cpp:63-115` (refuses by name without it) | Svehla 1962 Table I(a), H2O: sigma 2.641 A, eps/k 809.1 K, method 1 (least-squares fit to viscosity data) | Svehla, NASA TR R-132 (1962), US-government work, public domain; transcription `bin/curate/svehla1962/` | ZERO today (the witness `transport02_chapman_enskog` carries its own blocks) | NOT promoted: promotion is Vítor's review (CLAUDE.md §6).  The fragment was generated to `data/local/lennardJones/water.dat` by `bin/curate/propose_lennard_jones.py` (gitignored) |
 | 7 | Liquid density: a single `Vliq 1.807e-5` (:36) | `ThermoPackage.cpp:1942-1978` (Vliq x Rackett(T)/Rackett(298.15)), `Pump.cpp:75`, `CSTR.cpp:181, 530`, `PFR.cpp:387, 822` (constant, no T dependence), `SprayDryer.cpp:341` | At 298.15 K Vliq agrees with SR1-86 Eq. 2 (997.0 kg/m3).  The Rackett SHAPE does not fit water: engine density **+1.99 % high at 273.16 K** (it cannot see water's density maximum), **-3.5 % at 373 K**, -5.9 % at 473 K, -6.6 % at 573 K | SR1-86(1992) Eq. 2 (saturated-liquid density) | Pumps, pipes, volumetric reactors | Named, NOT built: no per-component liquid-density correlation exists in the grammar |
@@ -294,6 +294,42 @@ cp on the saturation line is straightforward, but choosing its window
 (the saturated-liquid cp rises 36 % between 373 and 573 K) and whether it
 should be paired with an Hvap(T) block so the two latent heats of row 3
 become one are the same decision.
+
+### 5.3 What was built on 2026-12-19: the vaporisation datum
+
+Vítor ordered the bridge of §5.1 replaced.  `standardThermochemistry` now
+holds, beside the gas datum, the enthalpy from the liquid at 1 bar to the
+ideal gas at 1 bar, 298.15 K: 44004 J/mol, the difference of the two CODATA
+Key Values.  Nothing else is stored.  What the engine derives from it:
+
+| at 298.15 K | before (Watson) | now | CODATA |
+|---|---|---|---|
+| dHf(l) | -286401.6 J/mol | -285830.0 | -285830 +/- 40 |
+| S(l) | 68.024 J/(mol K) | 69.941 | 69.95 +/- 0.03 |
+| G(l) | -306683.0 J/mol | unchanged (one unit in the last place, 6e-11) | -306685.6 |
+
+G cannot move: it is the gas datum plus R T ln(Psat/Pref), and the bridge
+cancels in H - T S.
+
+Against the REAL vapour (phi_sat and v_l from IAPWS-95; the liquid carried
+from the isobar it lives on, Psat(298.15 K), to Psat(T)), J/mol:
+
+| T / K | residue | INT v dP | RT ln phi_sat | against an ideal-gas vapour | of it, the 298.15 K tie |
+|---|---|---|---|---|---|
+| 273.16 | +4.4 | -0.05 | -1.3 | +3.2 | +3.6 |
+| 298.15 | +4.0 | 0 | -4.0 | 0 | +4.0 |
+| 373.15 | +2.3 | +1.9 | -46.9 | -46.5 | +5.0 |
+| 423.15 | +6.1 | +9.3 | -143.8 | -147.0 | +5.6 |
+
+The last column is a known offset, not a fit: tying G_l(298.15) to Psat with
+phi = 1 leaves -R T ln phi_sat(298.15).  What remains beyond it is the
+constant liquid Cp of row 2, which is not changed here.
+
+A case that keeps its OWN copy of water.dat does not follow: 153 copies (130
+and 23 with two different gas heat capacities) still price the liquid on
+Watson and miss the real vapour by -43.5, +4.0, +146 and +246 J/mol at the
+same temperatures (+145 and +242 for the 23).  `check_phase_transitions`
+pins the two groups; a group may only shrink.
 
 ## 6. Sources read for this record
 

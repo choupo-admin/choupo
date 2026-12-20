@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+
+application   choupoProps;
+description   "Water and nitrogen side by side at 20 C and 1 atm, every number an engine row: density, heat capacity and enthalpy per kilogram from the reference equations (IAPWS-95, Span 2000), viscosity and conductivity from the package (Chapman-Enskog and modified Eucken for the gas), the diffusivity of water vapour in nitrogen and of ethanol in water, and the molar volume of an ideal gas at 0 and 25 C. The ratios the chapter orders-of-magnitude shows (density 857, viscosity 58, kinematic viscosity 15 the other way, conductivity 23, heat capacity per kg 4) are arithmetic on these rows.";
+verbosity     2;

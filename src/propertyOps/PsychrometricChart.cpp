@@ -45,6 +45,7 @@ License
 #include "thermo/heatCapacity/HeatCapacityModel.H"
 
 #include "thermo/RecordResolver.H"
+#include "unitOperations/heatTransfer/Psychrometry.H"
 namespace Choupo {
 
 namespace {
@@ -200,6 +201,21 @@ int PsychrometricChart::run(const DictPtr& dict, const ThermoPackage& thermo, in
         }
     }
 
+    //  THE LATENT HEAT of the chart [J/kg]: the package's vapour less liquid
+    //  into the carrier saturated at T (`psychrometry::latentHeat`, W1c), the
+    //  one the dryers and the cooling tower balance with.
+    auto lamAt = [&](double T_K) -> double
+    {
+        std::size_t iV = 0;
+        sVector yDry(thermo.n(), 0.0);
+        for (std::size_t i = 0; i < thermo.n(); ++i)
+        {
+            if (&thermo.comp(i) == cond)    iV = i;
+            if (&thermo.comp(i) == carrier) yDry[i] = 1.0;
+        }
+        return psychrometry::latentHeat(thermo, iV, yDry, T_K, P);
+    };
+
     // -- adiabatic-saturation (wet-bulb) lines -- the drying tool -------------
     const bool canWB = carrier->hasCpIdealGas() && cond->hasCpIdealGas()
                     && cond->Hvap_Tb() > 0.0 && cond->Tc() > 0.0;
@@ -228,7 +244,7 @@ int PsychrometricChart::run(const DictPtr& dict, const ThermoPackage& thermo, in
             const double Tas_K = TasC + 273.15;
             const double Yas = Ysat(Tas_K);
             if (Yas < 0.0) continue;                       // T_as past boiling
-            const double lam = cond->Hvap_latent(Tas_K) / Mv * 1000.0;   // J/kg
+            const double lam = lamAt(Tas_K);   // J/kg
             if (lam <= 0.0) continue;
             const double cpc = cpMass(*carrier, Tas_K);
             const double cpv = cpMass(*cond,    Tas_K);
@@ -297,7 +313,7 @@ int PsychrometricChart::run(const DictPtr& dict, const ThermoPackage& thermo, in
             const double Tas_K = TasC + 273.15;
             const double Yas = Ysat(Tas_K);
             if (Yas < 0.0) { ++skipYas; continue; }
-            const double lam = cond->Hvap_latent(Tas_K) / Mv * 1000.0;   // J/kg
+            const double lam = lamAt(Tas_K);   // J/kg
             if (lam <= 0.0) { ++skipLatent; continue; }
             const double cpc = cpMass(*carrier, Tas_K);
             const double cpv = cpMass(*cond, Tas_K);
@@ -378,7 +394,6 @@ int PsychrometricChart::run(const DictPtr& dict, const ThermoPackage& thermo, in
             if (pm > 0.0 && pm < pv) lo = mid; else hi = mid;
         }
         const double Tdew = 0.5 * (lo + hi);
-        auto lamAt = [&](double T_K) { return cond->Hvap_latent(T_K) / Mv * 1000.0; };   // J/kg
         double Tas = std::nan(""), Twb = std::nan(""), Le_st = std::nan("");
         if (canWB)
         {

@@ -50,8 +50,8 @@ kpi     thickener              underflowConcentration_kg_m3 700              1e-
 kpi     thickener              underflowLine_Hu_m 0.128571428571   1e-4
 kpi     thickener              underflowLiquid_kg_s 10.5643950963    1e-4
 kpi     thickener              unitArea_m2_per_tpd 0.980253212396   1e-4
-boundary global                 H_feeds_kW       -696119.686374   1e-4
+boundary global                 H_feeds_kW       -694967.901205   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -696119.686374   1e-4
+boundary global                 H_products_kW    -694967.901205   1e-4
 source  thickener              liquidDensity    referenceEquation.IAPWS95 exact
 boundary global                 noBoundary       false            exact

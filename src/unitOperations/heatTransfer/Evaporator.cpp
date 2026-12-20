@@ -374,15 +374,17 @@ int Evaporator::solve(const DictPtr& dict,
         return molality_of(VoF, useElectrolyte ? thermo.electrolyte().soluteIndex() : n);
     };
 
-    //  The Watson correlation on the solvent record's own Tc/Tb/HvapTb.  Since
-    //  2026-10-05 it prices heat ONLY on the no-datum path (a feed or chest
-    //  whose components the package cannot place on the elements datum, where
-    //  the energy report is UNAVAILABLE too -- see THE LATENT HEAT THE REPORT
-    //  PRICES).  Its other use is the Clausius-Clapeyron step of the
-    //  boiling-point rise below, a colligative ESTIMATE, not an energy term.
-    auto dHvap_solv = [&](scalar T) -> scalar
+    //  The solvent's latent heat on the NO-DATUM path (a feed or chest with a
+    //  component the package cannot place on the elements datum -- see THE
+    //  LATENT HEAT THE REPORT PRICES).  It is the PACKAGE's vapour less liquid
+    //  (`ThermoPackage::latentHeat`, W1c): the solvent usually HAS its datum
+    //  even where a lumped solute has none, and then the vapour this unit
+    //  sends on carries exactly this heat.  A solvent with no datum either
+    //  keeps the record's Watson correlation, announced by the package.
+    auto dHvap_solv = [&](scalar T, scalar P) -> scalar
     {
-        return solv.Hvap_latent(T);
+        return thermo.latentHeat(iSolvent, T,
+                                 (P > 0.0) ? P : thermo.Psat(iSolvent, T));
     };
 
     // Heat of dilution (slice 4, docs/electrolyte-enthalpy-spec.md):
@@ -445,7 +447,10 @@ int Evaporator::solve(const DictPtr& dict,
                 molality_salt(VoF), T_boil);
             return exactBoilingPointRise(
                 [&](scalar T) { return thermo.Psat(iSolvent, T); }, aw, T_boil,
-                -(constant::R * T_boil * T_boil / dHvap_solv(T_boil)) * std::log(aw));
+                //  the SEED only, the linearised form on the record's Watson
+                //  latent heat: the root is Psat's and does not depend on it
+                -(constant::R * T_boil * T_boil / solv.Hvap_latent(T_boil))
+                    * std::log(aw));
         }
         return K_b * molality_solute(VoF);
     };
@@ -485,11 +490,12 @@ int Evaporator::solve(const DictPtr& dict,
     //  aqueous-ion reference -- `ThermoPackage::hasEnthalpyDatum`, the SAME
     //  predicate the report's UNAVAILABLE verdict reads) has no surface to
     //  price on, and the report has no first law to close for it either.
-    //  There the unit keeps its earlier balance -- the Watson latent heat and
-    //  ideal pure-liquid Cp integrals -- and SAYS so, once per run, naming the
-    //  components.  Measured 2026-10-05: evaporator01/03/04/05 and
-    //  model1_lumped_evaporator take it (a lumped `NaCl` or a declared
-    //  `agua`/`solidos` with no formation datum), unchanged to the last digit.
+    //  There the unit keeps its earlier balance -- the solvent's latent heat
+    //  and ideal pure-liquid Cp integrals -- and SAYS so, once per run, naming
+    //  the components.  evaporator01/03/04/05 and model1_lumped_evaporator
+    //  take it (a lumped `NaCl` or a declared `agua`/`solidos` with no
+    //  formation datum).  Since W1c the latent heat there is the package's
+    //  where the SOLVENT has a datum, the record's Watson where it has none.
     // -------------------------------------------------------------------
     std::string noDatum;
     for (std::size_t i = 0; i < n; ++i)
@@ -501,8 +507,12 @@ int Evaporator::solve(const DictPtr& dict,
         const std::string msg =
             "no elements-datum enthalpy for " + noDatum
             + ", so the duty and the balance are NOT priced on the package's"
-              " surface: the latent heat is the solvent's Watson correlation"
-              " and the sensible heats are ideal pure-liquid Cp integrals"
+              " surface: the latent heat is "
+            + (thermo.latentHeatOnSurface(iSolvent)
+                   ? std::string("the package's own vapour-less-liquid difference"
+                                 " of the solvent, which has a datum,")
+                   : std::string("the solvent's Watson correlation"))
+            + " and the sensible heats are ideal pure-liquid Cp integrals"
               " (the energy report is UNAVAILABLE for the same reason).";
         if (AdvisoryLog::instance().addAnnouncedOnce(
                 "evaporator-no-datum:" + dict->name(), "thermo", "info",
@@ -576,7 +586,8 @@ int Evaporator::solve(const DictPtr& dict,
         }
         const scalar F_mol_s = F_in_kmols * 1000.0;
         const scalar V_mol_s = VoF * F_mol_s;
-        return F_mol_s * dH_per_mol_feed + V_mol_s * dHvap_solv(T_boil)
+        const scalar P_op = thermo.Psat(iSolvent, T_boil - BPE_of(VoF, T_boil));
+        return F_mol_s * dH_per_mol_feed + V_mol_s * dHvap_solv(T_boil, P_op)
              + Q_dilution(VoF, T_boil);
     };
 
@@ -605,7 +616,7 @@ int Evaporator::solve(const DictPtr& dict,
     const scalar F_steam_kmols   = steamDict->lookupScalar("F", Dims::molarFlow);
     const scalar F_steam_mol_s   = F_steam_kmols * 1000.0;
     const scalar dHcond_at_steam = onSurface ? (h_chest - h_cond)     // J/mol
-                                             : dHvap_solv(T_steam);
+                                             : dHvap_solv(T_steam, P_cond);
     const scalar Q_J_s           = F_steam_mol_s * dHcond_at_steam;
     F_steam_kmol_s_              = F_steam_kmols;
 
@@ -668,7 +679,7 @@ int Evaporator::solve(const DictPtr& dict,
     const scalar P_seed = (P_feed > 0.0) ? P_feed : P_cond;
     const scalar latentAtBoil = onSurface
         ? h_vap_at(T_boil, P_seed) - h_conc_at(T_boil, P_seed, y_solv)
-        : dHvap_solv(T_boil);
+        : dHvap_solv(T_boil, 0.0);
     scalar VF0 = Q_J_s / std::max(1.0, F_mol_s * latentAtBoil);
     VF0 = std::min(0.95, std::max(0.05, VF0));
     auto r = solver::newton1D(g, dg, VF0, nro);
@@ -766,7 +777,7 @@ int Evaporator::solve(const DictPtr& dict,
                            //  is an ANCHOR and the agreement is printed.
                            //  A student must be able to see which number is
                            //  the answer and which is the cross-check.
-                           + "        K_b = R·Tb²·M/ΔHvap(Tb) "
+                           + "        K_b = R·Tb²·M/ΔHvap(Tb), ΔHvap(Tb) the record's HvapTb "
                            + (solv.K_b_derived() ? "(derived from "
                                : "(NOT derivable -- using the declared value; ")
                            + solv.name() + ".dat)"

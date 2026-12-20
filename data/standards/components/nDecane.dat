@@ -65,6 +65,25 @@ standardThermochemistry
     dHf_298   -249730;      // J/mol ideal-gas -- provenance: see the structured dHf_298 block below
     dGf_298   33320;      // J/mol  ideal-gas [Joback]
     s_298     545.526;      // J/(mol*K) third-law [DERIVED: (dHf-dGf)/T + CODATA element S]
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  51.39 kJ/mol = 51.38 to the real vapour (ChemSep v8.3,
+    //  equation 106 at 298.15 K, 243.51-617.7 K)
+    //  + 0.01 from it to the ideal gas, Psat (T dB/dT - B), Psat 183.2 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by calorimetry near 298 K, located through the
+    //  ThermoML archive, articles not opened:
+    //  doi:10.1016/j.jct.2019.02.001
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   51390;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of this record's vapour pressure
+            liquidHf298 { value -301488; tolerance 1542; }       // J/mol
+        }
+    }
 }
 
 // UNIQUAC van der Waals volume r and surface area q: the sum of the
@@ -216,6 +235,13 @@ provenance
             aad_pct     1.253530;
             max_pct     2.554448;
         }
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ChemSep v8.3 heat of vaporisation, equation 106 at 298.15 K (51.38 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.01 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "ChemSep pure-component databank v8.3, Artistic-2.0, by CAS";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
     }
 }
 cosmo

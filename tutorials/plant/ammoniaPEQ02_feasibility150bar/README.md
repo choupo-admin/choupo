@@ -83,16 +83,16 @@ Every number below is read off a run of this case; the golden
 
 | | |
 |---|---|
-| ammonia produced | 1180.3 t/day |
+| ammonia produced | 1183.8 t/day |
 | converter outlet | 19.70 % NH₃ at 460 °C, 150 bar |
-| recycle / make-up | 13 378 / 5 880 kmol/h (ratio 2.28) |
-| hydrogen converted per pass | 29.7 % (2 928 kmol/h NH₃ made from 14 802 kmol/h H₂ in the converter feed) |
-| converter heat, raised as HP steam | 30.94 MW (18.05 kg/s of steam) |
-| feed preheat (bought) | 60.86 MW of molten salt |
-| effluent cooling (to cooling water) | 59.17 MW |
-| refrigeration (−20 °C) | 20.24 MW |
-| compression | 13.67 MW, 278 kWh/t |
-| plant first law | closes to 9.0 kW (0.004 %) |
+| recycle / make-up | 13 687 / 5 880 kmol/h (ratio 2.33) |
+| hydrogen converted per pass | 29.3 % (2 928 kmol/h NH₃ made from 14 990 kmol/h H₂ in the converter feed) |
+| converter heat, raised as HP steam | 30.72 MW (17.92 kg/s of steam) |
+| feed preheat (bought) | 62.01 MW of molten salt |
+| effluent cooling (to cooling water) | 60.29 MW |
+| refrigeration (−20 °C) | 21.55 MW |
+| compression | 13.67 MW, 277 kWh/t |
+| plant first law | closes to 1.8 kW (0.0008 %) |
 
 ### The gross margin
 
@@ -104,14 +104,14 @@ before any capital (`grossMargin_RM`, `grossMargin_RM_UT`, DEV.md 4c C57):
 | revenue R (ammonia at 0.530 EUR/kg) | 206.09 |
 | raw materials C_RM (H₂ at 2.0 EUR/kg, N₂ at 0.0175 EUR/kg) | 145.87 |
 | **R − C_RM** — the margin of stage 1 | **60.23** |
-| utilities C_UT, of which: | 32.42 |
+| utilities C_UT, of which: | 32.77 |
 | · electricity for the four compressors | 11.35 |
 | · molten salt for the feed preheater | 26.40 |
-| · ammonia refrigeration for the chiller | 9.41 |
+| · ammonia refrigeration for the chiller | 9.76 |
 | · cooling water | 0.92 |
-| · LP steam on two flash drums | 0.03 |
+| · LP steam on the separator | 0.02 |
 | · HP steam raised by the converter (a **credit**) | −15.69 |
-| **R − C_RM − C_UT** — the margin with the energy priced | **27.82** |
+| **R − C_RM − C_UT** — the margin with the energy priced | **27.46** |
 
 Hydrogen is priced **as the base case prices it**, as a purchased raw
 material at the 2.0 EUR/kg ACER gives as the average cost of CONVENTIONAL
@@ -127,11 +127,11 @@ against the break-even below.
 
 The margin with the energy is an **upper bound**, and the run says so: the
 `StorageFlash` must cool to −35 °C and the coldest catalogue utility boils
-at −33.3 °C, so that 0.74 MW is listed as unserved, as in the base case.
+at −33.3 °C, so that 0.81 MW is listed as unserved, as in the base case.
 Every price is a cited public figure (`constant/economics`): the ammonia is
 sold at the EU's 2025 import unit value of conventional ammonia (0.530
 EUR/kg), the hydrogen bought at ACER's 2.0 EUR/kg. At those prices **both
-margins are positive** (60.2 and 27.8 M EUR/yr; the hydrogen costs 0.36 EUR
+margins are positive** (60.2 and 27.5 M EUR/yr; the hydrogen costs 0.36 EUR
 per kg of ammonia, 68 % of its price) — and the plant still does not pay,
 because a margin is not a cost of manufacture: see the capital and the
 break-even below. With hydrogen at 8 EUR/kg the first margin was −360 M
@@ -143,9 +143,9 @@ EUR/yr, negative before any energy was bought.
 
 | | |
 |---|---|
-| heating the flowsheet buys today | 60.95 MW (the preheater, and 0.09 MW on two flash drums) |
+| heating the flowsheet buys today | 62.07 MW (the preheater, and 0.06 MW on the separator) |
 | **minimum heating, Q_H,min** | **0** |
-| minimum cooling, Q_C,min | 40.36 MW (against 101.3 MW cooled today) |
+| minimum cooling, Q_C,min | 41.68 MW (against 103.7 MW cooled today) |
 | pinch | at the hot end: 733.15 K hot / 723.15 K cold, ΔT_min 10 K |
 
 The converter effluent is hot enough to preheat the converter's own feed
@@ -162,11 +162,11 @@ METHOD HYPOTHESES). It is served by the declared steam generation instead.
 
 Sized on assumed U values (the base case's own, from before its
 exchangers were designed) and costed by Turton, the fixed capital is
-42.0 M EUR and the NPV **−201.5 M EUR** at the base case's appraisal knobs
+42.1 M EUR and the NPV **−204.3 M EUR** at the base case's appraisal knobs
 (it was −3 325 M EUR with hydrogen at 8 EUR/kg). The estimate is Class 4
 (−30 % / +50 %). There is no IRR and no payback: the margin with the energy
 is positive, but the cost of manufacture, COM_d = 0.180 FCI + 2.73 C_OL +
-1.23 (C_RM + C_UT) = 229.9 M EUR/yr, is above the 206.1 M EUR/yr of sales.
+1.23 (C_RM + C_UT) = 230.3 M EUR/yr, is above the 206.1 M EUR/yr of sales.
 
 ### The break-even: what hydrogen may cost, and what a renewable feed needs
 
@@ -176,8 +176,8 @@ price held:
 
 | | NPV = 0 at | declared | |
 |---|---|---|---|
-| ammonia, the minimum selling price | 0.617 EUR/kg | 0.530 | 16 % above the market |
-| hydrogen, the highest price the plant can bear | 1.613 EUR/kg | 2.0 | 19 % below the cited conventional cost |
+| ammonia, the minimum selling price | 0.618 EUR/kg | 0.530 | 17 % above the market |
+| hydrogen, the highest price the plant can bear | 1.608 EUR/kg | 2.0 | 20 % below the cited conventional cost |
 
 Two readings. **Bought at its cited cost, even fossil hydrogen does not pay
 here**: the plant needs it 0.39 EUR/kg cheaper — which is why ammonia plants
@@ -212,30 +212,30 @@ factor 0.85 / 0.95 are the customary round figures, not cited.
 
 | input (low / high end) | NPV at low | NPV at high | swing |
 |---|---|---|---|
-| H₂ price (1.7 / 3.9 EUR/kg) | −45.30 | −1 190.51 | 1 145.22 |
-| NH₃ price (0.380 / 0.692 EUR/kg) | −548.30 | **+173.12** | 721.42 |
-| molten-salt bill, `hitecSalt` (×0.8 / ×1.2) | −161.92 | −241.01 | 79.09 |
-| **FCI, the accuracy band** (29.42 / 63.05 M EUR) | −176.73 | −242.69 | 65.96 |
-| HP-steam credit, `steamGenerationHP` (×0.8 / ×1.2) | −224.97 | −177.96 | 47.01 |
-| electricity bill (×0.8 / ×1.2) | −184.46 | −218.47 | 34.01 |
-| discount rate (8 % / 12 %) | −216.69 | −188.59 | 28.11 |
-| stream factor (0.85 / 0.95) | −196.50 | −206.43 | 9.92 |
-| N₂ price (0.0159 / 0.0175 EUR/kg) | −197.70 | −201.56 | 3.86 |
+| H₂ price (1.7 / 3.9 EUR/kg) | −48.13 | −1 193.35 | 1 145.22 |
+| NH₃ price (0.380 / 0.692 EUR/kg) | −551.14 | **+170.29** | 721.42 |
+| molten-salt bill, `hitecSalt` (×0.8 / ×1.2) | −164.75 | −243.84 | 79.09 |
+| **FCI, the accuracy band** (29.46 / 63.13 M EUR) | −179.53 | −245.58 | 66.05 |
+| HP-steam credit, `steamGenerationHP` (×0.8 / ×1.2) | −227.80 | −180.79 | 47.01 |
+| electricity bill (×0.8 / ×1.2) | −187.29 | −221.30 | 34.01 |
+| discount rate (8 % / 12 %) | −219.87 | −191.14 | 28.73 |
+| stream factor (0.85 / 0.95) | −199.19 | −209.41 | 10.22 |
+| N₂ price (0.0159 / 0.0175 EUR/kg) | −200.54 | −204.39 | 3.86 |
 
-M EUR; the base NPV is −201.46 M EUR. What it teaches:
+M EUR; the base NPV is −204.30 M EUR. What it teaches:
 
 * **The two prices decide, the capital does not.** The hydrogen range
   swings the NPV by 1.15 G EUR — seventeen times the whole
   −30 / +50 % capital band (66 M EUR) — and the ammonia range by 0.72 G EUR,
   eleven times. At this stage a better capital estimate cannot rescue or sink
   the project; the margin R − C_RM can. The capital band also moves the NPV
-  about twice as far as the capital itself (66 M EUR for a 33.6 M EUR spread
+  about twice as far as the capital itself (66 M EUR for a 33.7 M EUR spread
   of FCI), because 0.180 FCI rides inside COM_d every year.
 * **One input flips the sign: the ammonia price.** At the highest monthly
-  import value of 2025 (0.692 EUR/kg) the NPV is +173 M EUR, with an IRR of
-  41.7 % and a discounted payback of 2.9 years; the minimum selling price
-  is 0.617 EUR/kg (the break-even above). The low end of the hydrogen range
-  (1.7 EUR/kg) does not: it leaves −45 M EUR, the break-even being 1.613.
+  import value of 2025 (0.692 EUR/kg) the NPV is +170 M EUR, with an IRR of
+  41.2 % and a discounted payback of 2.9 years; the minimum selling price
+  is 0.618 EUR/kg (the break-even above). The low end of the hydrogen range
+  (1.7 EUR/kg) does not: it leaves −48 M EUR, the break-even being 1.608.
   A reading across this table would not give those two prices exactly,
   because the tax credit on losses changes slope where the plant starts to
   pay tax; the `breakEven` block solves them. Both prices moving together is
@@ -244,9 +244,9 @@ M EUR; the base NPV is −201.46 M EUR. What it teaches:
 * **Two bars point the "wrong" way, and both say the same thing.** A higher
   discount rate makes the NPV *less* negative, and more hours on stream make
   it *worse*: at the base prices the cost of manufacture exceeds the sales
-  on every hour the plant runs (R − COM_d = −23.8 M EUR/yr), so discounting
+  on every hour the plant runs (R − COM_d = −24.3 M EUR/yr), so discounting
   those losses harder, or running fewer hours, helps. Both bars are small
-  now (28 and 10 M EUR), under the capital band's.
+  now (29 and 10 M EUR), under the capital band's.
 * **The molten-salt bill outranks the capital band** — the 26.4 M EUR/yr
   that the pinch says a feed/effluent match can avoid (the basic-design
   case installs it), a sum larger than the whole yearly loss.
@@ -255,7 +255,7 @@ It is a **sensitivity, not an uncertainty analysis**: no probability is
 attached to any end, and inputs that move together in a market (the
 hydrogen and the electricity prices) are moved one at a time. The table's
 own header says so. And the NPV includes the engine's assumed tax credit on
-losses (43.6 M EUR of it here: the base case's README says what that
+losses (44.4 M EUR of it here: the base case's README says what that
 reading assumes).
 
 ## What this case does NOT claim

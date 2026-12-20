@@ -954,7 +954,7 @@ scalar dewTemperature(const ThermoPackage& tp, const sVector& z, scalar P,
     scalar hi = Tbub;
     for (std::size_t i = 0; i < tp.n() && i < z.size(); ++i)
         if (z[i] > 1.0e-6)
-            hi = std::max(hi, pureSaturationTemperature(tp, i, P));
+            hi = std::max(hi, saturationCurveSeed(tp, i, P));
     hi += 1.0;
     for (int k = 0; k < 40 && !allVapour(hi); ++k) hi += 5.0;
     if (!allVapour(hi)) throw std::runtime_error("no dew point found below "

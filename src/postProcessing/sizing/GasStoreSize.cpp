@@ -13,6 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 #include "GasStoreSize.H"
+#include "thermo/PureSaturation.H"
 #include "thermo/PropertyDomainError.H"
 #include "thermo/LiquidPropertyDoor.H"
 #include "DesignDefaults.H"
@@ -690,7 +691,7 @@ std::vector<EquipmentSizing> LiquefiedGasStoreSize::size(
     for (std::size_t i = 1; i < s.z.size() && i < tp.n(); ++i)
         if (s.z[i] > s.z[j]) j = i;
     const bool   hasPsat = tp.hasSaturationCurve(j);
-    const scalar PsatMain = hasPsat ? tp.Psat(j, T) : 0.0;
+    const scalar PsatMain = hasPsat ? saturationPressureOrCurve(tp, j, T) : 0.0;
     if (Pd < bub.P * (1.0 - pressureSlack))
         throw std::runtime_error(who + ": designPressure ("
             + fmt("%.6g", Pd * 1.0e-5) + " bar) is BELOW the bubble pressure of"

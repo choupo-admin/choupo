@@ -15,14 +15,14 @@ Run: `choupoSolve tutorials/steady/distillation/column36_glass_pilot`.
 | quantity | value | where it is shown |
 |---|---|---|
 | D = B | 0.6173 kmol/h | stream table, KPIs, Products block |
-| x_D(benzene) = x_B(toluene) | 0.93972 | profile, Products, KPIs |
+| x_D(benzene) = x_B(toluene) | 0.93977 | profile, Products, KPIs |
 | T_top (vapour leaving stage 1) / T_bottom | 356.22 K / 381.01 K | profile, KPIs |
 | distillate and reflux (condensate) T | 354.48 K | stream table, `columnParts` |
-| Q_condenser / Q_reboiler | -16.273 kW / 16.494 kW | KPIs |
-| boil-up | 1.7148 kmol/h | KPIs, `columnParts` boilup stream |
-| flood approach | 59.1 to 66.8 % (worst on stage 9) | rating table |
+| Q_condenser / Q_reboiler | -16.438 kW / 16.659 kW | KPIs |
+| boil-up | 1.7163 kmol/h | KPIs, `columnParts` boilup stream |
+| flood approach | 59.1 to 66.9 % (worst on stage 9) | rating table |
 | weir crest | 2.9 to 4.8 mm | rating table |
-| downcomer backup | 85.8 to 91.6 mm of 162.5 mm | rating table |
+| downcomer backup | 85.8 to 91.7 mm of 162.5 mm | rating table |
 | vapour velocity | 0.66 to 0.67 m/s | rating table |
 | weeping / flooded trays | none / none | rating table |
 

@@ -42,7 +42,8 @@ ethanol content is exactly the driver of the drowning-out captured above.
   & Evans water–NaCl), so the numbers are qualitative. The Farelo data is the
   path to a **quantitative refit** of the KCl–water–ethanol interaction (the
   paper reports Pitzer β⁰/β¹/Cᵞ per solvent composition).
-- The **mass / yield is the reliable output**. The crystalliser's heat term
-  carries the shared electrolyte-enthalpy caveat (a dissolved salt's formation
-  datum lives in its ions, so the stream enthalpy falls back to the sensible
-  datum and is announced) — identical to `crystalliser06`.
+- The **mass / yield is the reliable output**. The heat of crystallisation is
+  the dissolution enthalpy of sylvite (17.2 kJ/mol at 298.15 K) and the energy
+  balance closes on it, but the eNRTL pair has no fitted heat of dilution, so
+  that part of the duty is missing from both the streams and the duty. The same
+  holds for `crystalliser06`.

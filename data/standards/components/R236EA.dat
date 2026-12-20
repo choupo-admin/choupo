@@ -60,6 +60,25 @@ standardThermochemistry
     dHf_298   -1.30122e+06;      // J/mol ideal-gas -- provenance: see the structured dHf_298 block below
     dGf_298   -1.19652e+06;      // J/mol  ideal-gas [Joback]
     s_298     405.134;      // J/(mol*K) third-law [DERIVED: (dHf-dGf)/T + CODATA element S]
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  24.27 kJ/mol = 23.64 to the real vapour (Clausius-
+    //  Clapeyron on this record's vapour-pressure law, 298.15 K in its window)
+    //  + 0.63 from it to the ideal gas, Psat (T dB/dT - B), Psat 2.052e+05 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of measured vapour pressures near 298 K, located through the
+    //  ThermoML archive, articles not opened:
+    //  doi:10.1007/s10765-007-0369-6
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   24270;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of the measured vapour pressures, regressed by the script
+            liquidHf298 { value -1326123; tolerance 728; }       // J/mol
+        }
+    }
 }
 
 groups { joback ( { group CH; count 2; } { group C; count 1; } { group F; count 6; } ); }
@@ -82,6 +101,17 @@ provenance
     liquidCp       "polynomial fitted to CoolProp sat-liquid cp, maxerr 0.00%";
     triplePoint    "CoolProp reference EOS triple-point T,P";
     preserved      "from prior proposal (NOT CoolProp): standardThermochemistry, groups";
+    vaporisation
+    {
+        origin        derived;
+        method        "Clausius-Clapeyron at 298.15 K on this record's own vapour-pressure law (23.64 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.63 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "this record's vaporPressure, and its provenance";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
+        inputs        // J/mol to the ideal gas, the slope of each article's vapour pressures
+        (
+            { value 24903; unit J/mol; doi "10.1007/s10765-007-0369-6"; }
+        );
+    }
 }
 
 cosmo

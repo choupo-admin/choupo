@@ -44,7 +44,8 @@ import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { CURRICULUM_TREE } from "../src/ui/methods/curriculumTree.js";
 import { NOT_VILLAIN_QUIZ, NOT_VILLAIN_STEPS } from "../src/ui/methods/notVillainLesson.js";
 import { NotVillainTool } from "../src/ui/methods/NotVillainTool.js";
-import { CITED, DEFECTS, NV_TABLE, columnShareOfHeatPct, condenserKW, coilKW, copValue, coveragePct, dTb, etaIIPct, exergyBoughtKW, gold, loopClosureKW, pct, primaryKW, reboilerKW, stepRows, subcoolerKW, trimKW, workKW } from "../src/ui/methods/notVillainFacts.js";
+import { CITED, DEFECTS, NV_TABLE, columnShareOfHeatPct, condenserKW, coilKW, coveragePct, dTb, etaIIPct, exergyBoughtKW, gold, loopClosureKW, pct, primaryKW, reboilerKW, stepRows, subcoolerKW, trimKW, workKW } from "../src/ui/methods/notVillainFacts.js";
+import { copValue } from "../src/ui/methods/copArithmetic.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..");
@@ -85,7 +86,7 @@ describe("(b) one quantity, one value", () => {
   const r = NV_TABLE.readme;
   it("the page's arithmetic equals the README's printed figure", () => {
     expect(trimKW()).toBeCloseTo(r.steamTrim_kW, 1);
-    expect(copValue()).toBeCloseTo(r.COP, 1);
+    expect(copValue(coilKW(), workKW())).toBeCloseTo(r.COP, 1);
     expect(coveragePct()).toBeCloseTo(r.coverage_pct, 1);
     expect(primaryKW()[0]).toBeCloseTo(r.primary_kW[0], 0);
     expect(primaryKW()[1]).toBeCloseTo(r.primary_kW[1], 0);
@@ -98,7 +99,7 @@ describe("(b) one quantity, one value", () => {
     expect(100 * r.steamTrim_kW / reboilerKW()).toBeCloseTo(r.steamTrim_pct, 1);
   });
   it("the loop's first law closes to the engine's own residual (the column condenser)", () => {
-    // the engine's own boundary residual is 0.170 kW against the golden tolerance abs:0.3158
+    // the engine's own boundary residual is -0.282 kW against the golden tolerance abs:0.3158
     expect(Math.abs(loopClosureKW())).toBeLessThan(0.3158);
     expect(Math.abs(Math.abs(loopClosureKW()) - Math.abs(gold("after", "boundary", "global", "residual_kW")))).toBeLessThan(0.01);
   });
@@ -164,5 +165,19 @@ describe("(d) the wiring", () => {
     for (const s of NOT_VILLAIN_STEPS) expect(h.replace(/<[^>]+>/g, " ")).toContain(s.title);
     expect((h.match(/data-defect="/g) ?? []).length).toBe(3);
     expect(h).not.toMatch(/NaN|undefined/);
+  });
+});
+
+describe("(d) the engine line the publication paragraph cites", () => {
+  // notVillainFacts.ts cites ColumnPublish.cpp:488-509 for "publishes only its
+  // products and side draws"; this anchor keeps the range on the side-draw loop.
+  const ANCHORS: [string, number, string][] = [
+    ["src/unitOperations/distillation/ColumnPublish.cpp", 495, "produced_.push_back(s);"],
+  ];
+  it("lands on the side-draw publication", () => {
+    for (const [path, line, needle] of ANCHORS) {
+      const text = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "../..", path), "utf-8").split("\n")[line - 1] ?? "";
+      expect(text, `${path}:${line}`).toContain(needle);
+    }
   });
 });

@@ -14,7 +14,7 @@ UNIQUAC surface (aniline-water, the case's own record copied from
 | anilineRich | 12.943 | 8.34e-4 | x_aniline 0.7620 |
 | waterRich | 17.032 | 1.35e-4 | x_aniline 0.00795 |
 
-Duty -43.015 kW (cooling water).  Mass 100.000 %, element 0.0000 %, energy
+Duty -42.964 kW (cooling water).  Mass 100.000 %, element 0.0000 %, energy
 residual 0.000 kW: the closures hold.
 
 ## What it is not

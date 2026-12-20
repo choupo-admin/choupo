@@ -91,37 +91,37 @@ propertyManifest
         "components/aceticAcid.dat"
         {
             type          imported;
-            sha256        "86cbaa15445343117cb5689f97b382c70cc757bfd8952f841b5bffd9f8af068b";
-            computationalSha256 "d7b882c31c2c0ed0135e15c61ed71815d4b9f15e42eddf71056f01d1d90b5a84";
+            sha256        "7bbca6b335f2cb30922e80664b9462f12ae2899ffde67d201ff290d59c5237c1";
+            computationalSha256 "12b1e213d8a4f2fefc25a4d417510b8a0e1058d85d30a309ead10f6fa3f303fb";
             origin        "data/standards/components/aceticAcid.dat";
-            originSha256  "6c0bbe250ef300f6bf33c38fbe0e04bdf8ad02d9dc27de4f2102bb7703c50918";
+            originSha256  "88cd8dd83abbc449518bc4d18a92bb61bc2ea1f2dbe4e73e9a0bddf0260e3996";
             release       Choupo-2608;
         }
         "components/ethanol.dat"
         {
             type          imported;
-            sha256        "de30b8ed610aa712b221d0b332003f7040e4512a0ed1898d321fab590951c553";
-            computationalSha256 "93a2192d059b854c64f06948adbb5e0d13ef7e11c86e5d111d3d18e28f0fcc1c";
+            sha256        "433bd2b735994cefa61e14be3cb84d91118560370dd97aaea819ded8a90789bf";
+            computationalSha256 "e3adfecf528053990bf24e712bbcdefa56a713312821369e8bda0f25ce314cda";
             origin        "data/standards/components/ethanol.dat";
-            originSha256  "e8686d7a0465131c6432207234e244f3aa3f6eec4362fe701e0d8052354a1806";
+            originSha256  "b9869777a59e7b0dfa27a0770ba650eb3826b3a8d2682e88e91060d6efaa6610";
             release       Choupo-2608;
         }
         "components/ethylAcetate.dat"
         {
             type          imported;
-            sha256        "63acc2bd8f84fc41d8f9139a9aabe46df62bb49cccca1640e9480b5615769130";
-            computationalSha256 "79f6d91b1bcb51998e5f41829494bb923622ae336ed2e2bc7eb3e35a9a8380fa";
+            sha256        "51fbfa4455869a5ebd965390369a4a616a69aff47a6dfe016d3e7c12230e57e5";
+            computationalSha256 "c2e97d6f300530ee026d076fe2bec9a1db1999396fc1924c3b73aa7613aac488";
             origin        "data/standards/components/ethylAcetate.dat";
-            originSha256  "fa316577eb67fa1d771a76a3805aa6d35f2c3210974249ad28fa31f53d504a70";
+            originSha256  "6ffe0044ffb9fafb49a64e057f163576c0792b537a2cc40306dabac255e627c7";
             release       Choupo-2608;
         }
         "components/water.dat"
         {
             type          imported;
-            sha256        "80737a2defbbf35fccba8637a365dc1ea32985d6b6698a96c612b385457d4429";
-            computationalSha256 "48c5d595561791dd22af8f820e91b4c82844b8cc22541c4f5800322a495a3802";
+            sha256        "8374d503f59bd7676d0825ac6aaf9e1e8d0f5e0b490e6088727cb623956a6043";
+            computationalSha256 "29d89b26e076846209b801e0434585b207b3ac9c45e02a1b2f269fed2f16df02";
             origin        "data/standards/components/water.dat";
-            originSha256  "12f2c1a12742a7dbb5dd8bf3e44af45ba1612c21bc78af8d236499e61539de7e";
+            originSha256  "54fb8183720c40df7c6fdcdaef877aaf4b3c7ed8c0ef3b670b75a6eefc977c28";
             release       Choupo-2608;
         }
         "parameters/Helmholtz/IAPWS95.dat"

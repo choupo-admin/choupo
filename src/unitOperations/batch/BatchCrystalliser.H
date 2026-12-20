@@ -171,8 +171,10 @@ private:
     bool        timeSeen_   = false;
     scalar      segStart_   = 0.0;
     scalar      segMu3Start_ = 0.0;
-    scalar      dHcrystPerMol_ = 0.0;   // J/mol, dissolution sign; resolved once
-    std::string dHcrystSource_;         // which path spoke (travels in basis)
+    scalar      segMolalityStart_ = 0.0;   // mol/kg water, at segStart_
+    bool        useElec_ = false, mixedSolvent_ = false;   // the resolver's path
+    scalar      dHcrystConst_ = 0.0;       // J/mol, operation.dHcryst
+    scalar      molality_() const;         // of the liquor, mol/kg water
     std::vector<SimulationResult::EnergyRecord> energyLog_;
     void closeSegment_(scalar t);
 };

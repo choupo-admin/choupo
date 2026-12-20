@@ -91,7 +91,7 @@ scalar bubbleT(const ThermoPackage& thermo,
     return s.T;
 }
 
-scalar pureSaturationTemperature(const ThermoPackage& thermo, std::size_t i,
+scalar saturationCurveSeed(const ThermoPackage& thermo, std::size_t i,
                                  scalar P)
 {
     if (!thermo.hasSaturationCurve(i)) return 0.0;

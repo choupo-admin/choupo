@@ -56,7 +56,7 @@ export const EE_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "One parameter per salt",
     body: "Bromley (1973) writes the mean activity coefficient of a single salt as the "
-      + "Debye-Hückel term in a closest-approach form, plus a term in the ionic strength "
+      + "Debye-Hückel term in a closest-approach form, plus a term in the {@ionic-strength|ionic strength} "
       + "with a coefficient that depends on the single parameter \\(B\\), plus a term "
       + "linear in \\(I\\). The parameter is fitted to the activity data of the salt "
       + "at 25 °C, so inside the data the equation is a smooth fit with one adjustable "
@@ -65,7 +65,7 @@ export const EE_STEPS: readonly LessonStep[] = [
       + "states which of the two it used, in a note under the figure.",
     formula: String.raw`\log_{10}\gamma_\pm = -\frac{A\,z_+z_-\sqrt{I}}{1+\sqrt{I}} + \frac{(0.06+0.6B)\,z_+z_-\,I}{\left(1+\frac{1.5}{z_+z_-}\,I\right)^{2}} + B\,I`,
     where: [
-      { sym: "\\gamma_\\pm", means: "mean ionic activity coefficient of the salt on the molality scale" },
+      { sym: "\\gamma_\\pm", means: "{@mean-ionic-activity-coefficient|mean ionic activity coefficient} of the salt on the {@molality|molality} scale" },
       { sym: "A", means: "Debye-Hückel slope of water at 25 °C on the log10 scale, 0.511 in the engine", unit: "(kg/mol)^1/2" },
       { sym: "z_+z_-", means: "product of the magnitudes of the charge numbers of cation and anion (1 for NaCl, 2 for CaCl2 and for Na2SO4)" },
       { sym: "I", means: "ionic strength, half the sum of molality times charge squared over the ions", unit: "mol/kg" },

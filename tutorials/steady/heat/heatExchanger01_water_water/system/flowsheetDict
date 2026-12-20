@@ -25,10 +25,10 @@
       C_hot  = 100/3.6 * 75  ~ 2083 W/K  (= C_min)
       C_cold = 120/3.6 * 75  ~ 2500 W/K
       NTU = U.A/C_min ~ 2.4,  C_r ~ 0.83,  effectiveness ~ 0.75
-      Q ~ 93 kW
+      Q ~ 94 kW
       T_hot_out  ~ 315 K   (cooled ~45 K)
       T_cold_out ~ 337 K   (heated ~37 K)
-      LMTD ~ 18.8 K, and U.A.LMTD ~ Q (cross-check: 5000 * 18.76 = 93.8 kW)
+      LMTD ~ 18.7 K, and U.A.LMTD ~ Q (cross-check: 5000 * 18.75 = 93.7 kW)
       energy balance: hot stream loses what the cold stream gains.
 \*---------------------------------------------------------------------------*/
 

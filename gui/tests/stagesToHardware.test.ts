@@ -1,0 +1,169 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+
+/*---------------------------------------------------------------------------*\
+  stagesToHardware -- the chapter "From ideal stages to hardware" (tool id
+  `stages-to-hardware`; BACKLOG C755, slice A1: steps 1-7).
+
+  WHAT IS HELD, and the defect each arm would have caught.
+    (a) the chapter as data: seven steps, in order, none a concept's name,
+        no digit of a run typed in the prose;
+    (b) the table is the goldens: every row the page reads equals the row
+        of the case's `expected` file (a page that drifts from the golden,
+        or a table left stale, fails);
+    (c) the loop: the log reader finds the units of the first pass, the tear
+        iterations and the column's own report in a recorded log;
+    (d) the copies: the text edits remove or add exactly the blocks they
+        name, and the shipped case is untouched;
+    (e) one quantity, one value: the purity of the splitter is the same
+        text in the opening, Step 3 and Step 5 (the golden's);
+    (f) the wiring: the registry entry exists and is not yet live.
+\*---------------------------------------------------------------------------*/
+
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createElement, type FC } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MantineProvider } from "@mantine/core";
+import { describe, expect, it } from "vitest";
+
+import type { RunResult } from "../src/adapters/SolverAdapter.js";
+import { OriginWordsProvider } from "../src/ui/methods/origin.js";
+import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
+import { StagesToHardwareTool, stagesBlocks } from "../src/ui/methods/StagesToHardwareTool.js";
+import { STAGES_LIMITS, STAGES_OPENING, STAGES_STEPS } from "../src/ui/methods/stagesToHardwareLesson.js";
+import {
+  CASE_NAMES, caseText, diameterMargin, efficiencySpread, findBlock, golden, loopFacts, removeBlock, splitterCopy,
+} from "../src/ui/methods/stagesToHardwareFacts.js";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const REPO = join(HERE, "..", "..");
+const STEADY = join(REPO, "tutorials", "steady");
+const FOLDER: Record<keyof typeof CASE_NAMES, string> = {
+  splitter: "distillation", shortcut: "distillation", design: "distillation", bed: "distillation", absorber: "absorption",
+};
+const UNIT: Record<keyof typeof CASE_NAMES, string> = {
+  splitter: "column37", shortcut: "column", design: "column", bed: "column", absorber: "scrubber",
+};
+const LOG = readFileSync(join(HERE, "fixtures", "stagesToHardware_process05.log.txt"), "utf8");
+const SPLITTER_DICT = readFileSync(join(STEADY, "distillation", CASE_NAMES.splitter, "system", "flowsheetDict"), "utf8");
+
+function expectedRow(which: keyof typeof CASE_NAMES, key: string): number {
+  const text = readFileSync(join(STEADY, FOLDER[which], CASE_NAMES[which], "expected"), "utf8");
+  for (const l of text.split("\n")) {
+    const p = l.trim().split(/\s+/);
+    if (p[0] === "kpi" && p[1] === UNIT[which] && p[2] === key) return Number(p[3]);
+  }
+  throw new Error(`no golden row ${which}.${key}`);
+}
+
+const html = (res: RunResult | null): string => renderToStaticMarkup(
+  createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" },
+    createElement(StagesToHardwareTool as FC<{ result?: RunResult | null }>, { result: res }))));
+
+describe("(a) the chapter as data", () => {
+  it("seven steps in order, with limits and an opening, and no digit of a run in the prose", () => {
+    expect(STAGES_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(STAGES_LIMITS.length).toBeGreaterThan(3);
+    expect(STAGES_OPENING.length).toBeGreaterThan(200);
+    const prose = STAGES_STEPS.map((s) => s.body + (s.note ?? "")).join(" ") + STAGES_OPENING;
+    expect(prose.replace(/Step \d/g, "")).not.toMatch(/\d/);
+  });
+  it("the blocks follow the steps", () => {
+    const b = stagesBlocks({ loop: "a", stage: "b", count: "c", diameter: "d", efficiency: "e", packing: "f", spec: "g" });
+    expect(b.map((x) => x.title)).toEqual(STAGES_STEPS.map((s) => s.title));
+  });
+});
+
+describe("(b) the table is the goldens", () => {
+  const rows: [keyof typeof CASE_NAMES, string][] = [
+    ["splitter", "E_MV_mean"], ["splitter", "E_MV_min"], ["splitter", "E_MV_max"], ["splitter", "x_D_LK"],
+    ["splitter", "diameter"], ["splitter", "diameter_stripping"], ["splitter", "floodApproach_max"], ["splitter", "efficiencyPasses"],
+    ["shortcut", "N_min"], ["shortcut", "R_min"], ["shortcut", "N_theoretical"], ["design", "R"], ["design", "x_B_HK"],
+    ["design", "diameterDesigned"], ["bed", "HETP"], ["bed", "theoreticalStages_bed"], ["absorber", "N_OG_CO2"],
+    ["absorber", "H_OG_CO2_m"], ["absorber", "height_m"], ["absorber", "recovery_CO2"],
+  ];
+  for (const [w, k] of rows) it(`${w}.${k}`, () => expect(golden(w, k)).toBe(expectedRow(w, k)));
+  it("the page's two arithmetic rows are differences of those numbers", () => {
+    expect(efficiencySpread()).toBeCloseTo(golden("splitter", "E_MV_max") - golden("splitter", "E_MV_min"), 12);
+    expect(diameterMargin()).toBeCloseTo(
+      golden("splitter", "diameter") - Math.max(golden("splitter", "diameter_rectifying"), golden("splitter", "diameter_stripping")), 12);
+  });
+  it("the transfer units times their height are the height of the bed the case declares", () => {
+    expect(golden("absorber", "N_OG_CO2") * golden("absorber", "H_OG_CO2_m")).toBeCloseTo(golden("absorber", "height_m"), 6);
+  });
+  it("the case text is the file's", () => {
+    expect(caseText("splitter", "stageModelText")).toContain("nStages");
+    expect(caseText("design", "specText")).toContain("targets");
+    expect(caseText("bed", "packingText")).toContain("height");
+  });
+});
+
+describe("(c) the loop, read from a recorded log", () => {
+  const f = loopFacts({ log: LOG } as unknown as RunResult);
+  it("the units of the first pass, the tear's iterations and its verdict, the column's own report", () => {
+    expect(f?.order).toEqual(["mixer", "reactor", "column"]);
+    expect(f?.tearIterations.length).toBeGreaterThan(0);
+    expect(f?.tearVerdict).toMatch(/^Recycle converged/);
+    expect(f?.columnConverged).toBe("yes");
+    expect(f?.columnOuterIterations).toBeGreaterThan(0);
+    expect(f!.solves["column"]).toBe(f!.solves["mixer"]);
+  });
+  it("no log, no facts", () => expect(loopFacts(null)).toBeNull());
+});
+
+describe("(d) the copies", () => {
+  const raw = { "system/flowsheetDict": SPLITTER_DICT };
+  it("the ideal copy has neither block, the others keep their own", () => {
+    const t = splitterCopy(raw, "ideal")["system/flowsheetDict"]!;
+    expect(findBlock(t, "efficiency")).toBeNull();
+    expect(findBlock(t, "hydraulics")).toBeNull();
+    expect(t).toContain("nStages");
+    expect(t).not.toContain("murphreeEfficiency");
+  });
+  it("the declared copy carries the mean of the computed efficiencies, once, and no block", () => {
+    const t = splitterCopy(raw, "declared")["system/flowsheetDict"]!;
+    expect(t.match(/murphreeEfficiency/g)?.length).toBe(1);
+    expect(t).toContain(String(golden("splitter", "E_MV_mean")));
+    expect(findBlock(t, "efficiency")).toBeNull();
+  });
+  it("the doubly declared copy keeps the block and adds the line; the shipped text is untouched", () => {
+    const t = splitterCopy(raw, "both")["system/flowsheetDict"]!;
+    expect(findBlock(t, "efficiency")).not.toBeNull();
+    expect(t).toContain("murphreeEfficiency");
+    expect(raw["system/flowsheetDict"]).toBe(SPLITTER_DICT);
+    expect(() => removeBlock("a { }", "b")).toThrow();
+  });
+});
+
+describe("(e) one quantity, one value, and the page renders", () => {
+  const out = html({ log: LOG } as unknown as RunResult);
+  it("the purity of the splitter is the golden's, wherever it is shown", () => {
+    const v = String(Number(golden("splitter", "x_D_LK").toPrecision(4)));
+    expect(out.split(v).length - 1).toBeGreaterThanOrEqual(3);
+  });
+  it("the seven cards are on the page, each row marked with its origin", () => {
+    for (const c of ["loop", "stage-model", "count", "diameter", "efficiency", "packing", "spec"]) expect(out).toContain(`data-card="${c}"`);
+    expect(out).toContain('data-number-of="golden"');
+    expect(out).toContain('data-number-of="page"');
+  });
+});
+
+describe("(f) the wiring", () => {
+  it("the registry entry exists and is not live until steps 8-12 exist", () => {
+    const e = METHOD_TOOLS.find((m) => m.id === "stages-to-hardware");
+    expect(e).toBeDefined();
+    expect(e?.status).toBe("planned");
+  });
+});

@@ -4,8 +4,8 @@
 stream  feed                   F                0.0277777777778  1e-4
 stream  magma                  F                0.0277777777778  1e-4
 kpi     cryst                  Ksp_activity     38.4846213082    1e-4
-kpi     cryst                  Q_kW             -2.50670156624   1e-4
-kpi     cryst                  Q_removed        2506.70156624    1e-4
+kpi     cryst                  Q_kW             -2.9919474022    1e-4
+kpi     cryst                  Q_removed        2991.9474022     1e-4
 kpi     cryst                  T_op             298.15           1e-4
 kpi     cryst                  c_sat            0.35905536       1e-4
 kpi     cryst                  crystal_flow     0.036683987968   1e-4
@@ -18,7 +18,12 @@ kpi     cryst                  solute_in        0.1948           1e-4
 kpi     cryst                  yield            0.18831616       1e-4
 stream  feed                   T                298.15           1e-4
 stream  magma                  T                298.15           1e-4
-utility cryst                  cooling.chilledWater.duty_kW -2.50670156624   1e-4
+utility cryst                  cooling.chilledWater.duty_kW -2.9919474022    1e-4
 utility cryst                  cooling.chilledWater.T 298.15           1e-4
-utility cryst                  cooling.chilledWater.kg_s 0.11936674125    1e-4
-utility cryst                  cooling.chilledWater.eur_h 0.0360965025539  1e-4
+utility cryst                  cooling.chilledWater.kg_s 0.142473685819   1e-4
+utility cryst                  cooling.chilledWater.eur_h 0.0430840425917  1e-4
+boundary global                 H_feeds_kW       -8350.15920078   1e-4
+boundary global                 Q_boundary_kW    -2.9919474022    1e-4
+boundary global                 H_products_kW    -8353.15114819   1e-4
+boundary global                 noBoundary       false            exact
+boundary global                 residual_denom_kW 2.9919474022     1e-4

@@ -42,12 +42,12 @@
                           H2O(g): -241.826 +/- 0.040 kJ/mol (agrees).
     s_298   (gas)       ; CODATA Key Values: 188.835 +/- 0.010 J/(mol K);
                           this record's 188.834 is inside that uncertainty.
-    The LIQUID datum is NOT stored here (one formation datum per component;
-    check_record_form).  The engine DERIVES it through the Watson latent
-    heat at 298.15 K, which gives -286.40 kJ/mol against the CODATA Key
-    Value for H2O(l), -285.830 +/- 0.040 kJ/mol: the derivation, not the
-    datum, is what is 0.57 kJ/mol off (Watson with this record's Tc/Tb/HvapTb
-    overstates the 298.15 K latent heat by 1.33 % against SR1-86).
+    The LIQUID's formation datum is NOT stored here (one formation datum per
+    component; check_record_form).  The engine DERIVES it from the gas datum
+    through `vaporisation { dH_298 }` below, a CODATA difference, and lands on
+    the CODATA Key Value for H2O(l), -285.830 +/- 0.040 kJ/mol.  Until
+    2026-12-19 the bridge was the Watson latent heat at 298.15 K, which put
+    the liquid at -286.40 kJ/mol.
 \*---------------------------------------------------------------------------*/
 
 name        water;
@@ -87,6 +87,22 @@ standardThermochemistry
     s_298     188.834;         // J/(mol·K)  -- third-law absolute
     referenceState idealGas;   // explicit: these two are the GAS-phase datum
 
+    //  TRANSITION datum, not a second formation datum: liquid at 1 bar to the
+    //  IDEAL gas at 1 bar, 298.15 K.  CODATA Key Values (Cox, Wagman & Medvedev
+    //  1989): H2O(g) -241.826 +/- 0.040 less H2O(l) -285.830 +/- 0.040 kJ/mol.
+    //  (The engine's liquid lives at Psat(298.15 K) = 3.17 kPa, not at 1 bar:
+    //  1.6 J/mol, neglected.)  Its S and G follow from Psat and are not stored.
+    vaporisation
+    {
+        dH_298   44004;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            liquidHf298 { value -285830; tolerance 40; }       // J/mol, CODATA
+            liquidS298  { value 69.95;   tolerance 0.03; }     // J/(mol K), CODATA
+            //  G_l against the real vapour, phi_sat and v_l from the equation
+            realVapour  { equation IAPWS95; temperatures (273.16 298.15 373.15 423.15); tolerance 5; }
+        }
+    }
 }
 vaporPressure
 {
@@ -129,12 +145,14 @@ liquidHeatCapacity
 // route its own note demanded.  For one day this paragraph said K_f was
 // REFERENCE-ONLY: parsed, consumed by nothing, and underivable because no
 // record in the tree declared a heat of fusion.  Both halves stopped being
-// true the moment the `sublimation { Hfus }` and `triplePoint { T }` blocks
+// true the moment the `sublimation { Hfus }` (now the ice law, below) and `triplePoint { T }` blocks
 // below were curated.  The engine now derives
 //
-//     K_f = R * Tf^2 * M / dHfus  =  1.8603 K.kg/mol
+//     K_f = R * Tf^2 * M / dHfus  =  1.862 K.kg/mol
 //
-// from this record's own triple-point temperature, MW and Hfus, and the 1.853
+// from this record's own triple-point temperature, MW and the heat of fusion
+// its `solidPhases.iceIh.fusion` law implies there (6002 J/mol; 6008 before
+// that law carried the crystal, named-phases S2), and the 1.853
 // below validates that derivation exactly as 0.512 validates K_b.  They are
 // 0.39 % apart: two independent primaries disagreeing is a FINDING, not an
 // error, and the calorimetric datum is the one that wins.
@@ -163,24 +181,46 @@ triplePoint
     //  defining fixed point of the kelvin and is still the accepted value.
 }
 
-sublimation
+//  ---- ICE Ih: the crystal of water is anchored to its LIQUID ---------------
+//  The `fusion` anchor of the pure-phase door (named-phases design sec. 3.1):
+//
+//      G_ice(T) = G_liq(T) - dG_fus(T),   dG_fus = -R T ln(p_ice/p_liq)
+//
+//  with ln p_ice the Murphy & Koop (2005) eq. (7), p. 1542, and ln p_liq their
+//  eq. (10), p. 1543 (supercooled liquid included), each ln(p/Pa):
+//
+//      ice     a0 + a1/T + a2 ln T + a3 T
+//      liquid  b0 + b1/T + b2 ln T + b3 T + tanh(b4 (T - b5)) (b6 + b7/T + b8 ln T + b9 T)
+//
+//  dS_fus, dH_fus (= R T^2 d ln r/dT) and dCp_fus follow by Gibbs-Helmholtz, so
+//  the equilibrium (freezing point, ice liquidus), the enthalpy and the entropy
+//  of the crystal are ONE law.  Murphy & Koop's own check value is the fusion
+//  enthalpy this law implies at 273.15 K, 6001.9 J/mol, against the IAPWS
+//  calorimetric 6008 J/mol (333.4 J/g x 18.0153 g/mol, IAPWS R14-08 / Feistel &
+//  Wagner 2006): 0.10 % apart.  The `Hfus 6008` that stood in a retired
+//  `sublimation {}` block is no longer a second source: it is this block's
+//  `check`.  Outside Trange the law is refused by name.
+solidPhases
 {
-    Hfus   6008.0;      // J/mol at the melting point
-    //  source: IAPWS -- enthalpy of fusion of ice Ih, 333.4 J/g x 18.0153
-    //  g/mol.  Quoted as 6.01 kJ/mol in the usual handbooks.
-    //
-    //  NOTE THE 0.01 K APPROXIMATION, since nothing else will say it: the
-    //  fusion model uses `triplePoint.T` (273.16 K) as the melting
-    //  temperature, while fusion at 1 bar is at 273.15 K.  There is no Tfus
-    //  field in the grammar.  The error in dG_fus is under 0.3 J/mol and is
-    //  announced here rather than hidden; if a case ever needs better, the
-    //  remedy is a Tfus field, not a fudged Hfus.
+    iceIh
+    {
+        fusion
+        {
+            model    murphyKoop2005;
+            ice      (9.550426 -5723.265 3.53068 -0.00728332);
+            liquid   (54.842763 -6763.22 -4.210 0.000367 0.0415 218.8 53.878 -1331.22 -9.44523 0.014025);
+            Trange   (123 332);
+            check    { T 273.15 K; quantity Hfus; value 6008 J/mol; tolerance 0.005; }
+        }
+        //  Feistel & Wagner (2006) / IAPWS R10-06: rho(ice Ih, 273.16 K, 611.657 Pa) = 916.709 kg/m3.
+        molarVolume { model constant; value 1.96528e-5; }   // m3/mol
+    }
 }
 
 ebulioscopic
 {
     K_b   0.512;
-    K_f   1.853;    // ANCHOR: the engine derives 1.8603 from Hfus/triplePoint
+    K_f   1.853;    // ANCHOR: the engine derives 1.862 from the ice law's dH_fus at triplePoint.T
 }
 
 // Liquid transport (v0.62+).  associationFactor = Wilke-Chang phi (solvent).
@@ -291,8 +331,49 @@ cubicAlpha
     }
 }
 
+//  HANSEN solubility-parameter triple (DEV.md 4c C428; read by `hansenMixture`
+//  and the Explorer's solvent lens).  Hansen 1969, Table I row B05 "Water":
+//  delta_d = 6.0, delta_p = 15.3, delta_h = 16.7 (cal/cm3)^0.5, x sqrt(4.184e6) = 2045.4828.
+hansen
+{
+    dD    12272.9;        // Pa^0.5   = 6.0 (cal/cm3)^0.5, Table I row B05
+    dP    31295.9;        // Pa^0.5   = 15.3
+    dH    34159.6;        // Pa^0.5   = 16.7
+    Tref  298.15 K;       // adopted: the paper prints no temperature beside Table I
+}
+
 provenance
 {
+    hansen
+    {
+        origin        literature;
+        method        "Hansen 1969, Table I row B05 (Water); (cal/cm3)^0.5 x 2045.4828 -> Pa^0.5";
+        citation      "Hansen, C. M., The universality of the solubility parameter, Ind. Eng. Chem. Prod. Res. Dev. 8 (1969) 2-11, Table I (p. 4), row B05; doi 10.1021/i360029a002";
+        reviewStatus  interim;
+        notes         "table I marks this row as 'values uncertain'; transcribed from the page image 2026-11-25 (one reading of the image, diffed against two OCR layers); Tref 298.15 K adopted, the paper states no temperature beside Table I";
+    }
+    standardThermochemistry
+    {
+        vaporisation
+        {
+            origin       literature;
+            method       "difference of the CODATA Key Values dHf(298.15 K) of H2O(g) and H2O(l), both at 1 bar";
+            citation     "Cox, J. D., Wagman, D. D. and Medvedev, V. A., CODATA Key Values for Thermodynamics, Hemisphere, New York (1989); https://www.codata.info/resources/databases/key1.html";
+            uncertainty  "each enthalpy +/- 40 J/mol; the source prints none for the difference; the tree's IAPWS-IF97 gives 44013.5 J/mol";
+            replaces     "the Watson estimate from HvapTb, 44575.6 J/mol";
+        }
+    }
+    solidPhases
+    {
+        iceIh
+        {
+            origin       literature;
+            method       "fusion Gibbs energy -R T ln(p_ice/p_liq), the coefficients transcribed from Murphy & Koop 2005 eq. (7) (ice, p. 1542) and eq. (10) (liquid and supercooled liquid, p. 1543); molar volume 18.01528 g/mol over IAPWS R10-06 rho_ice";
+            citation     "Murphy, D. M. and Koop, T., Review of the vapour pressures of ice and supercooled water for atmospheric applications, Q. J. R. Meteorol. Soc. 131 (2005) 1539-1565, doi 10.1256/qj.04.94, eqs. (7) and (10); Feistel, R. and Wagner, W., J. Phys. Chem. Ref. Data 35 (2006) 1021, doi 10.1063/1.2183324 (Ih density, heat of fusion)";
+            validity     (123 332);
+            uncertainty  "dH_fus(273.15 K) = 6001.9 J/mol against IAPWS 6008 (-0.10 %); against Feistel & Wagner 2006 between -0.04 % and -0.13 % at the three temperatures compared (-0.08 % at 273.15 K)";
+        }
+    }
     vaporPressure
     {
         origin       literature;
@@ -317,7 +398,7 @@ provenance
         fittedBy      "bin/curate/transport_fit.py";
         reviewStatus  autoPromoted;
         review        { by none; }   // DEV.md 4c C300 rule 4: nobody has reviewed it
-        fitGrade      clean;   // DEV.md 4c C285 limits 5 / 10 / 20 % on the max relative error
+        fitGrade      clean;   // DEV.md 4c C336 class B limits 10 / 20 / 30 % on the max relative error
         fitGradeBasis inSample;   // DEV.md 4c C300 rule 1
         fitGradeMaxRelativeError_pct 2.710171;
         Trange        (249.9 353.15);   // K, the kept points -- outside it the engine announces an extrapolation

@@ -67,7 +67,7 @@ export const DRYING_CITES: Readonly<Record<string, DryingCite>> = {
   humidHeatAtGasT: { file: UNIT, symbol: "BatchDryer::initialise",
     contains: "const scalar cpc = carr.cpIdealGas().Cp(T_air_) / Mc * 1000.0;" },
   latentAtWetBulb: { file: UNIT, symbol: "BatchDryer::initialise",
-    contains: "lambda_wb_ = moist.Hvap_latent(T_wb_) / Mv * 1000.0;" },
+    contains: "lambda_wb_ = lambdaOf_(T_wb_);" },
   wetBulbBalance: { file: PSY, symbol: "psychrometry::wetBulb", contains: "- (cpc + Y * cpv) * (T - Twb) / lam;" },
   wetBulbBracket: { file: PSY, symbol: "psychrometry::wetBulb", contains: "scalar lo = 273.65, hi = T;" },
   saturationHumidity: { file: PSY, symbol: "psychrometry::Ysat", contains: "return (Mv / Mc) * pv / (P - pv);" },
@@ -220,7 +220,7 @@ Y_\mathrm{sat}(T) &= \frac{M_w}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
         + "temperature at Le = 1.  The surface is held at it while X > X_c.", unit: "K" },
       { sym: "T", means: "Dry-bulb temperature of the gas, constant through the run.  The temperature of "
         + "the charge is not a state of this tray: it is carried at the value the case charged, 300.53 K "
-        + "against a wet bulb of 300.5343 K, an agreement the case was authored to and the engine did "
+        + "against a wet bulb of 300.6169 K, a closeness the case was authored to and the engine did "
         + "not compute.", unit: "K" },
       { sym: "c_c", means: "Specific heat capacity of the dry carrier gas at T.", unit: "J/(kg·K)" },
       { sym: "c_v", means: "Specific heat capacity of the moisture vapour at T; c_c + Y c_v is the humid heat.",

@@ -35,8 +35,12 @@ ROOT = Path(__file__).resolve().parents[2]
 SOLVE = ROOT / "build" / "linux64Gcc" / "choupoSolve"
 #  A molecular case with full enthalpy data and NO reports{} block.
 CLEAN = ROOT / "tutorials" / "steady" / "absorption" / "absorption01_CO2_water"
-#  A case whose NaCl carries no standardThermochemistry -> the energy gap.
-GAP = ROOT / "tutorials" / "steady" / "crystallisation" / "crystalliser06_nacl_antisolvent"
+#  A case with a component that has no enthalpy datum -> the energy gap.  It was
+#  crystalliser06_nacl_antisolvent until 2026-12-19: halite's heat capacity (S4a)
+#  filled that gap and the case now closes its energy balance.  The witness is the
+#  generic A -> B -> C reaction: compA, compB, compC are no real substances, so
+#  no curation will ever give them a formation datum.
+GAP = ROOT / "tutorials" / "steady" / "reactors" / "cstr03_series_selectivity"
 
 failures = []
 

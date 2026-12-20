@@ -253,7 +253,7 @@ Equilibrium packageEquilibrium(const ThermoPackage& thermo, scalar P)
     auto Tsat = std::make_shared<sVector>(n, 350.0);
     for (std::size_t i = 0; i < n; ++i)
     {
-        const scalar t = pureSaturationTemperature(thermo, i, P);
+        const scalar t = saturationCurveSeed(thermo, i, P);
         if (t > 0.0) (*Tsat)[i] = t;
     }
     Equilibrium eq;

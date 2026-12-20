@@ -16,7 +16,7 @@
     * X > X_c: T_s IS the wet bulb, 300.52 K (dryer01's), held (hypothesis 2).
       h = k_Y c_H = 0.05 * 1060.2 = 53.01 W/(m2 K) (Lewis = 1: the relation the
       wet-bulb equation is written in), so at the wet bulb h A (T_air - T_wb) =
-      R_c A lambda(T_wb) = 0.8648 kW: the heat in equals the latent load, and the
+      R_c A lambda(T_wb) = 0.8649 kW: the heat in equals the latent load, and the
       temperature leaves the wet bulb continuously at X_c.
     * X <= X_c: C(X) dT_s/dt = h A (T_air - T_s) - R A lambda(T_s), C = m_s (cp_s +
       X cp_w), cp_s = 1243 J/(kg K) (the record's 425.5 J/(mol K)), cp_w = 4191.
@@ -24,16 +24,17 @@
       falling-rate time tau = 595 s, so T_s follows the air with a lag and
       T_air - T_s decays with the drying curve (T_air - T_s ~ 1.4 K at 3000 s).
     * LIMIT, by hand: X -> X_eq makes R -> 0 and T_s -> T_air (333.15 K); at 3000 s
-      X = 0.01963 against X_eq = 0.01586, 3.6 % of the free moisture left, and
-      T_s = 331.78 K, 1.37 K below the air.
+      X = 0.01964 against X_eq = 0.01586, 3.6 % of the free moisture left, and
+      T_s = 331.77 K, 1.38 K below the air.
     * INDEPENDENT CHECK: the same two equations integrated outside the engine
-      (a ten-line RK4 with the printed constants and the Watson latent heat) end
-      at T_s = 331.7796 K against the engine's 331.7787 K, X = 0.019628 against
-      0.019631.
-    * THE ENERGY LEDGER closes: E_conv = 1470.48 kJ in from the air, E_out =
-      1387.63 kJ out with the vapour (latent + its sensible), and the solid
-      stores (m_s cp_s + m_w cp_w)(T_s - T_wb) = 2650.7 J/K * 31.26 K = 82.85
-      kJ: 1470.48 - 1387.63 - 82.85 = 0 to 1.1e-9 of E_conv (KPI
+      (a ten-line RK4 with the printed constants and the latent heat rebuilt
+      from the water record by Kirchhoff) end
+      at T_s = 331.7685 K against the engine's 331.7684 K, X = 0.019636 against
+      0.019636.
+    * THE ENERGY LEDGER closes: E_conv = 1472.05 kJ in from the air, E_out =
+      1389.22 kJ out with the vapour (latent + its sensible), and the solid
+      stores (m_s cp_s + m_w cp_w)(T_s - T_wb) = 2650.7 J/K * 31.25 K = 82.83
+      kJ: 1472.05 - 1389.22 - 82.83 = 0 to 5.5e-10 of E_conv (KPI
       solidEnergy_closure_rel).  The campaign's own energy balance stays
       unavailable (the air is outside it), as in dryer01.
     * Announced assumptions: R is the characteristic drying curve and does not
@@ -49,19 +50,20 @@
   residual, never as a silent leak).
 
   THE HAND ESTIMATE, computed from this case's own curated records
-  (water Antoine + Watson Hvap + the two ideal-gas Cp polynomials, the
+  (water Antoine + the latent heat of its enthalpy surface, Watson's at
+  298.15 K carried to T by the two heat capacities + the gas Cp polynomials, the
   case-local GAB isotherm on sucrose) -- the run must reproduce it:
 
     air water activity      p_v = P Y/(Y + Mv/Mc) = 1551 Pa
                             a_w = p_v / Psat(333.15 K) = 0.0774
     GAB equilibrium         K a_w = 0.0743
                             X_eq  = Xm C Ka /((1-Ka)(1-Ka+C Ka)) = 0.01580 kg/kg
-    wet bulb (Lewis = 1)    T_wb  = 300.53 K   (27.4 C, a 32.6 K depression)
+    wet bulb (Lewis = 1)    T_wb  = 300.52 K   (27.4 C, a 32.6 K depression)
     driving force           Y_sat(T_wb) - Y    = 0.014011 kg/kg
     constant-rate flux      R_c = k_Y dY = 0.05 * 0.014011
                                 = 7.0057e-4 kg/(m2 s)
                             R_c A          = 3.5028e-4 kg/s
-    latent load             R_c A lambda(T_wb) = 0.8645 kW  (the AIR's, not
+    latent load             R_c A lambda(T_wb) = 0.8649 kW  (the AIR's, not
                                 the campaign's -- KPI only, never ledgered)
     break time              t_c = m_s (X_0 - X_c)/(R_c A) = 1027.7 s
     falling-rate constant   tau = m_s (X_c - X_eq)/(R_c A) = 595.0 s

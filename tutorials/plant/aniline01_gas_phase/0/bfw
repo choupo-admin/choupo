@@ -6,7 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
-/*  Boiler feed water at 105 C and 11 bar (declared, the steamMP header): 3073 kmol/h is sized so the steam raised by the steam generator's duty leaves saturated (vf 0.9997), not superheated. */
+/*  Boiler feed water at 105 C and 11 bar (declared, the steamMP header): 3073 kmol/h was sized so the steam raised by the steam generator's duty left saturated (vf 0.9997) with the earlier water record; with the present one it leaves 16 K superheated, at 473.3 K. */
 
 componentMolarFlows
 {

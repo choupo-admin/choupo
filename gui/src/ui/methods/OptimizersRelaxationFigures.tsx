@@ -175,7 +175,7 @@ export function RelaxationFigure(): JSX.Element {
   const nLo = 11.5, nHi = 15.5, cLo = 1050, cHi = 2000;
   const sx = (n: number): number => X0 + ((n - nLo) / (nHi - nLo)) * (X1 - X0);
   const sy = (c: number): number => Y0 - ((c - cLo) / (cHi - cLo)) * (Y0 - Y1);
-  const P: [number, number][] = [[12, 1891.28], [13, 1418.2], [14, 1179]];
+  const P: [number, number][] = [[12, 1908.9], [13, 1431.45], [14, 1190.13]];
   const lag = (n: number): number => P.reduce((s, [ni, ci], i) => s + ci * P.reduce((p, [nj], j) => (i === j ? p : p * (n - nj) / (ni - nj)), 1), 0);
   const path = Array.from({ length: 36 }, (_, i) => 11.7 + (i * (14.3 - 11.7)) / 35).map((n, i) => `${i === 0 ? "M" : "L"}${sx(n).toFixed(1)},${sy(lag(n)).toFixed(1)}`).join(" ");
   const nStar = activeStages(14, [0.5, 0.5]);

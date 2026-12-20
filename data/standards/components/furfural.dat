@@ -21,6 +21,27 @@ standardThermochemistry
 {
     dHf_298   -151000;        // J/mol   [ChemSep v8.3, ideal gas]
     s_298     333.3;        // J/(mol.K)  third-law absolute
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  51.54 kJ/mol = 51.53 to the real vapour (Clausius-
+    //  Clapeyron on this record's vapour-pressure law, 298.15 K in its window)
+    //  + 0.01 from it to the ideal gas, Psat (T dB/dT - B), Psat 258.3 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of measured vapour pressures near 298 K, located through the
+    //  ThermoML archive, articles not opened:
+    //  doi:10.1021/je060406c
+    //  One body of evidence, not two: this record's law was itself fitted to
+    //  measured vapour pressures located there.
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   51540;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of the measured vapour pressures, regressed by the script
+            liquidHf298 { value -201621; tolerance 1546; }       // J/mol
+        }
+    }
 }
 
 vaporPressure
@@ -200,6 +221,17 @@ provenance
             awMax_pct   9.343422;
             Tnb_fit     432.3106;   // K, the fitted curve at 101.325 kPa
         }
+    }
+    vaporisation
+    {
+        origin        derived;
+        method        "Clausius-Clapeyron at 298.15 K on this record's own vapour-pressure law (51.53 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.01 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "this record's vaporPressure, and its provenance";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
+        inputs        // J/mol to the ideal gas, the slope of each article's vapour pressures
+        (
+            { value 50621; unit J/mol; doi "10.1021/je060406c"; }
+        );
     }
 }
 

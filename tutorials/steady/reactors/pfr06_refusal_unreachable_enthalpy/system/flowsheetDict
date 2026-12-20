@@ -20,7 +20,7 @@
       dT/dV   = SUM_j (-dH_j(T)) r_j / SUM_i F_i cp_i(T)
 
   The esterification is only mildly exothermic in the liquid (dH_rxn about
-  -2.7 kJ/mol after the acetic-acid correction,
+  -3.0 kJ/mol after the acetic-acid correction,
   docs/design/acetic-acid-latent-heat-closure.md), so the stream warms by only
   a few kelvin (the hot spot is the outlet).  The Arrhenius feedback is
   present but weak.  T(V) is in the axial profile: plot it.

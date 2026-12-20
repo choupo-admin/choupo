@@ -426,7 +426,7 @@ t_u &= \int_0^{t_b} \left( 1 - X \right) \mathrm{d}t \approx t_b\\[4pt]
     body: "The axial dispersion coefficient and the linear-driving-force coefficient are "
       + "inputs of a case.  The chapter case declares both, the second with the remark that "
       + "Glueckauf's relation, 15 times the effective diffusivity over the square of the "
-      + "particle radius, gives its order of magnitude.  When a case declares the block "
+      + "particle radius, gives its {@order-of-magnitude|order of magnitude}.  When a case declares the block "
       + "transportCorrelations the engine evaluates, at the feed state, literature "
       + "correlations for the axial dispersion coefficient (Wakao and Funazkri, Edwards and "
       + "Richardson, Chung and Wen, Gunn), for the external {@mass-transfer-coefficient|film coefficient} (Wakao and "

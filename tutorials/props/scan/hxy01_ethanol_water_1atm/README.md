@@ -69,16 +69,16 @@ meaningless, and shows nothing on its face to say so.
 
 | quantity | value |
 |---|---|
-| bubble temperature, pure water | 372.45 K |
+| bubble temperature, pure water | 373.12 K |
 | bubble temperature, pure ethanol | 351.45 K |
-| lowest temperature on the locus | 351.26 K |
+| lowest temperature on the locus | 351.29 K |
 | azeotrope (where `y1 − x1` changes sign) | between x_ethanol = 0.875 and 0.900 on this grid |
-| tie-line gap λ = H(y\*) − h(x), minimum | 40 680 J/mol (at x_ethanol = 1) |
-| tie-line gap λ, maximum | 45 053 J/mol (at x_ethanol = 0.125) |
+| tie-line gap λ = H(y\*) − h(x), minimum | 40 191 J/mol (at x_ethanol = 1) |
+| tie-line gap λ, maximum | 44 383 J/mol (at x_ethanol = 0.15) |
 
 The last two lines are the point of the case.  **Constant molar overflow is
 the assumption that those two numbers are the same one.**  Here they differ
-by 11 %: a mole of vapour condensing in the rectifying section does not
+by 10 %: a mole of vapour condensing in the rectifying section does not
 release what a mole of liquid needs to boil, and the flows are therefore not
 constant down a section.  McCabe–Thiele cannot show that, because it has no
 enthalpy axis to show it on.
@@ -101,7 +101,7 @@ ethanol–water VLE-IG bank, `origin literature`, declared validity 298–373 K,
 `nDataPoints 0` (the record is a literature quotation, not a refit here).
 Its own note predicts the azeotrope at x_ethanol ≈ 0.894, T ≈ 351.4 K; this
 scan's coarse grid brackets it between 0.875 and 0.900 with a lowest node
-temperature of 351.26 K, which is consistent and is the only cross-check the
+temperature of 351.29 K, which is consistent and is the only cross-check the
 case makes against that claim.
 
 **The vapour** — ideal gas, matching the ideal-gas basis the DECHEMA pair was
@@ -135,11 +135,12 @@ Read this list before quoting any number above.
 
    | | λ from this locus | record `HvapTb` | gap |
    |---|---|---|---|
-   | ethanol | 40 680 J/mol | 38 560 J/mol | +5.50 % |
-   | water | 41 488 J/mol | 40 660 J/mol | +2.04 % |
+   | ethanol | 40 191 J/mol | 38 560 J/mol | +4.23 % |
+   | water | 40 889 J/mol | 40 660 J/mol | +0.56 % |
 
-   Neither is an error in this case.  The elements-datum liquid leg takes the
-   Watson transition at **298.15 K** and then integrates the **declared
+   Neither is an error in this case.  The elements-datum liquid leg crosses at
+   **298.15 K** -- ethanol and water each by its record's own sourced datum
+   (`vaporisation { dH_298 42460; }` and `44004`) -- and then integrates the **declared
    liquid Cp** to T (`Component::h_formation`, the Kirchhoff-consistent state
    form), while `HvapTb` is an independent datum measured at Tb.  The two
    come from different data and disagree.  The gate pins the gap in **both**

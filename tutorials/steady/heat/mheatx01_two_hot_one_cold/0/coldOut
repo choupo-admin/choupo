@@ -12,7 +12,7 @@
 
 componentMolarFlows
 {
-    water    340 kmol/h;
+    water    341.52 kmol/h;
 }
 
 T               320 K;

@@ -957,10 +957,17 @@ Exit 1 listing failures."""
                     #  95719.5 -> 95710.3 on 2026-12-14 (C707): the dissolved H2, N2 and Ar
                     #  carry their heat of dissolution, so the let-down and separator
                     #  duties moved again; the independent cascade still equals the engine.
-                    if not close(k["Q_C_min_kW"], 95710.3, 1e-5) or \
+                    #  95710.3 -> 96923.0 on 2026-12-19 (lote 42): ammonia's liquid is tied to its gas
+                    #  by the vaporisation datum 21043.0 J/mol at 298.15 K, where the Watson relation
+                    #  gave 23330 ((405.40 - 298.15)/(405.40 - 239.82))^0.38 = 19780.8 J/mol.  By hand:
+                    #  no flow or temperature of the plant moves, and with no hot utility the target is
+                    #  the sum of the process duties, so it rises by the ammonia that leaves liquid
+                    #  times the difference: (3458.735 kmol/h / 3600)(21043.0 - 19780.8) = 1212.7 kW,
+                    #  and 95710.3 + 1212.7 = 96923.0.
+                    if not close(k["Q_C_min_kW"], 96923.0, 1e-5) or \
                             abs(k["Q_H_min_kW"] or 0.0) > 1e-3:
                         failures.append("RIGHT: targets are not the hand-computed"
-                                        " 0 / 95710.3 kW (engine %r / %r)"
+                                        " 0 / 96923.0 kW (engine %r / %r)"
                                         % (k["Q_H_min_kW"], k["Q_C_min_kW"]))
                     if pin:
                         failures.append("RIGHT: a pinch was found; the problem is"
@@ -988,7 +995,7 @@ Exit 1 listing failures."""
         print("check_pinch_utility: OK -- ammonia02's cooling water (declared"
               " circuit CW1) is a utility row, not a stream: targets equal the"
               " independent cascade over the 5 process segments (Q_H,min 0,"
-              " Q_C,min 95710.3 kW, no pinch); the same case with the circuit"
+              " Q_C,min 96923.0 kW, no pinch); the same case with the circuit"
               " deleted counts the water and gives the old pinch, so the gate"
               " tells them apart (the exclusion reads the declared circuit and"
               " category, never a stream name)")

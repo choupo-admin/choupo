@@ -48,8 +48,8 @@ Global mass closure 100.000 %, worst element closure 0.0000 %.
 | reactor out, kmol/h | 92.6 | 91.84 | −0.8 % |
 | C1 condenser, MW | 1.045 | 0.989 | −5.4 % |
 | C1 reboiler, MW | 1.217 | 0.987 | −18.9 % |
-| C2 condenser, MW | 0.1193 | 0.119 | −0.2 % |
-| C2 reboiler, MW | 0.1204 | 0.127 | +5.6 % |
+| C2 condenser, MW | 0.1193 | 0.118 | −0.7 % |
+| C2 reboiler, MW | 0.1204 | 0.126 | +4.8 % |
 
 **The plant makes 85 % of his acetone at a purity that misses his spec, and
 loses three times as much of it out of the top.** Nothing was tuned to get

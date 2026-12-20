@@ -1,0 +1,54 @@
+/*---------------------------------------------------------------------------*\
+  rate02_arrhenius_ten_kelvin --- the temperature dependence of a rate, and
+  nothing else.  A first-order Arrhenius law (Ea 50 kJ/mol; constant/
+  reactions) is evaluated at four temperatures on pure n-butane:
+
+      298.15 K and 308.15 K    -- ten kelvin around room temperature
+      600 K    and 610 K       -- ten kelvin where a process runs
+
+  The page's ratios are arithmetic on these four rows:
+
+      k(308.15)/k(298.15) = exp[(Ea/R)(1/298.15 - 1/308.15)]  = 1.92
+      k(610)/k(600)       = exp[(Ea/R)(1/600 - 1/610)]        = 1.18
+
+  The same activation energy gives "doubles every ten kelvin" near room
+  temperature and far less where a plant runs: the rule is one point of a
+  surface.  k0 is author-set and cancels in both ratios.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name      arrhenius;
+        type      rateLawBench;
+        reaction  isomerisation;
+        report    ( { name k; unit kmol/m3/s; } );
+        points
+        (
+            { label T298;  T 298.15 K;  P 1 bar;  composition { nButane 1.0; isoButane 0.0; } }
+            { label T308;  T 308.15 K;  P 1 bar;  composition { nButane 1.0; isoButane 0.0; } }
+            { label T600;  T 600 K;     P 1 bar;  composition { nButane 1.0; isoButane 0.0; } }
+            { label T610;  T 610 K;     P 1 bar;  composition { nButane 1.0; isoButane 0.0; } }
+        );
+    }
+);
+
+views
+(
+    {
+        name    ten_kelvin;
+        type    table;
+        title   "How much faster is the reaction ten kelvin warmer? The same law at four temperatures";
+        note    "The ratio of the rates 10 K apart is 1.92 near room temperature and 1.18 near 600 K: the same activation energy, the rule of thumb true at one end only. k0 is author-set and cancels in every ratio.";
+        columns
+        (
+            { name k; label "rate constant"; unit "kmol/m3/s"; }
+        );
+        rows
+        (
+            { name T298; label "298.15 K"; cells { k { op arrhenius; key T298_k; } } }
+            { name T308; label "308.15 K"; cells { k { op arrhenius; key T308_k; } } }
+            { name T600; label "600 K";    cells { k { op arrhenius; key T600_k; } } }
+            { name T610; label "610 K";    cells { k { op arrhenius; key T610_k; } } }
+        );
+    }
+);

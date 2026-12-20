@@ -65,8 +65,8 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -80,7 +80,7 @@ export type MethodToolId =
   | "reaction-enthalpy" | "standard-state" | "case-assembly" | "run-log"
   | "front-end-loading" | "process-safety" | "overpressure" | "letdown"
   | "plant-layout" | "gmp-layout" | "pool-fire" | "bund" | "materials" | "syngas"
-  | "dimensionless-groups" | "correlation-simplicity" | "data-reconciliation" | "solvent-mixture"
+  | "dimensionless-groups" | "correlation-simplicity" | "data-reconciliation" | "solvent-mixture" | "solvent-screen"
   | "sines-pta" | "ip-strategy" | "tree-of-chemistry" | "patent-expiry"
   | "economics-errors" | "demand-forecast" | "plant-cost" | "plant-running-cost"
   | "site-process-price" | "campaign-plan" | "stack-dispersion" | "residue-curves"
@@ -494,6 +494,22 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "The four devices of a steam power plant and the working fluid between them, with the engine's state on each line; the energy balance of each device and of the cycle, the thermal efficiency and the back-work ratio; why heat must be rejected, by the entropy account of the second-law ledger, and the Carnot efficiencies of the extreme temperatures and of the mean temperature of heat addition against the engine's cycle; the cycle on the temperature-entropy and the enthalpy-entropy diagrams drawn on the saturation dome of the same steam equations, with the isentropic exhaust beside the real one; four open problems with worked solutions on engine runs.",
     theory: "sec:rankine-cycle",
   },
+  //  C776 A1 (2026-12-19; docs/design/c776-heat-pumps-and-cold-from-steam.md): "How a heat pump works",
+  //  steps 1-5 of the design's twelve (mechanism, four devices, first law, COP, Carnot bound).  NOT LIVE
+  //  until slices A2 (live knobs) and A3 (diagrams, the rest): then status becomes "live" and the tool
+  //  enters the tree after "rankine-cycle" in "pure-fluids-cycles".  Its homes (`defines`) enter the
+  //  concept index at that point.
+  {
+    id: "heat-pump-cycle", level: "intro",
+    blurb: "Why a change of pressure moves heat uphill, and what it costs.",
+    label: "How a heat pump works",
+    discipline: "Thermodynamics", kind: "construction", status: "planned",
+    origins: ["engine", "page"],
+    teaches: "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, and the Carnot bound between the same two temperatures with the fraction a real machine reaches.",
+    theory: "sec:heat-pump-cycle",
+    fedBy: "steady/power/heatPump01_ammonia_cycle (unit kpis, stream rows) and props/thermo/refEoS03_ammonia_dome (saturation rows), live runs; "
+      + "gui/src/ui/methods/heatPumpCycleFacts.ts and copArithmetic.ts",
+  },
   {
     //  C679 (2026-12-12, slice L1; docs/design/c679-thermo-virtual-labs.md): the experiments of the
     //  Thermodynamics family.  One page; each experiment is the same six parts (apparatus, predict,
@@ -860,6 +876,32 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "A process problem before any equation: the system boundary and the streams that cross it, the stream specification and the basis of calculation, steady state with the component and element balances, the energy balance of the same boundary, the count of unknowns, equations and specifications that says whether the problem is posed, and the closure of a solved problem; one tank with two feeds run live, the engine's stop on an absent outlet file and on an absent temperature, and three open problems on new states with worked solutions.",
     theory: "sec:process-formulation",
   },
+  //  C755 A1 (2026-12-19): "From ideal stages to hardware", steps 1-7 of 12.  NOT LIVE until slice A2
+  //  adds steps 8-12 (the device, the catalogue HETP, the controlling film, the fast reaction, the
+  //  absorber's solvent); then status becomes "live" and the tool enters the Distillation family of
+  //  the curriculum tree after "equilibrium-or-rate-based".
+  {
+    id: "stages-to-hardware", level: "core",
+    blurb: "The decisions that turn a stage model into a real column.",
+    label: "Hardware",
+    discipline: "Process design & economics", kind: "construction", status: "planned",
+    origins: ["engine", "page"],
+    teaches: "One cyclohexane and n-heptane splitter followed through the decisions of a design: the flowsheet loop and the all-stage column solve, what the stage model is given and never asked, a stage count before any stage is solved, a diameter before an efficiency, one declared efficiency against one computed for every tray, a bed's height and diameter in place of trays, and the engine varying one declared number to meet a target.",
+    theory: "sec:tray-efficiency-mesh",
+    fedBy: "gui/src/case/stagesToHardwareTable.json (bin/curate/c755_stages_table.py, golden rows of shortcut03, column37, column21, "
+      + "ratebased05 and packedAbsorber03) and live copies of column37 and process05",
+  },
+  //  C665 (2026-12-19), slices K1-K2: the numbers an engineer carries; LAST in the node `modelling`.
+  {
+    id: "orders-of-magnitude", level: "core",
+    blurb: "The numbers an engineer carries, each with its reason and its limit.",
+    label: "Orders of magnitude",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Water against a gas at ambient conditions in six ratios with the reason for each, the three transports on one logarithmic ruler of m2/s and the time to diffuse a length, twelve fluids on a map of viscosity against density, the molar volume of an ideal gas, the pressure under a head of water and the kilowatt-hour, the kettle, the entropy of vaporisation and the vapour pressure of three liquids, the ratio of a rate for ten kelvin, film coefficients and the resistance that governs, two lines and the cost rule, what a logarithmic axis hides, and a recall of the numbers; every value is a golden row of a case rounded by one rule to two significant figures, and each estimate is asked before the engine's value is shown.",
+    theory: "sec:orders-of-magnitude",
+    fedBy: "gui/src/case/ordersOfMagnitudeTable.json (bin/curate/c665_head_numbers_table.py, golden rows of headNumbers01-03, rate02, three exchangers and two lines; ordersOfMagnitudeScans.json is a recorded run)",
+  },
   //  C747 P2 (2026-12-15): the last chapter of the trunk of the branch "Thermodynamics".  The Gibbs
   //  energy as the potential at fixed T and P, the chemical potential, the partial molar property,
   //  the Gibbs-Duhem relation and the criterion of equilibrium, on water on its saturation line
@@ -953,6 +995,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "What a packed bed asks of a correlation (the effective area, two film coefficients, the holdup and the pressure drop), a packing as a record and the sentence the engine prints for a packing declared with too few constants, two models on one bed, the effective area against two laboratories, the liquid and the gas film, the pressure drop, the holdup and the flood point, what the choice of law costs in the height of one bed, and the window of each law; three open problems with worked solutions.",
     theory: "sec:packing-correlations-chapter",
+  },
+  //  C747 P6 (2026-12-19): the entry chapter of the sub-branch "Electrolyte solutions" of Thermodynamics.
+  //  What an ion adds to a balance and to a scale of composition: the charge balance, the molality, the
+  //  ionic strength, the mean activity coefficient and the pH, read on a dilute sodium chloride solution
+  //  (props/electrolyte/composition02_nacl_dilute).  The models of the coefficient are the chapter on the
+  //  electrolyte models; `speciation` is homed here (moved from the sour-water chapter by M6).
+  {
+    id: "ionic-solutions", level: "core",
+    blurb: "Charge balance, molality, ionic strength, mean coefficient, pH.",
+    label: "Ionic solutions",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "What an ion adds to a balance and to a scale of composition: the species of a sodium chloride solution and the balance of each total, the charge balance that closes the system and fixes the pH, the molality and the activity of an ion, the ionic strength and the mean ionic activity coefficient, and the pH as an activity, read on one dilute run of the engine; three open problems with worked solutions.",
+    theory: "sec:ionic-solutions",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every
@@ -2413,7 +2469,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The spread over the feedstock as the margin of a commodity plant; a capital cost stated with different perimeters; the merchant share of an offtake contract whose 450 kt/yr is a maximum; a simplified pre-tax, unfinanced discounted cash flow with its break-even spread, a tornado and downside cases, set beside the engine's own NPV line in the selling price on a bundled case; the risks a lender's risk department recorded, each read as risk identified, condition recommended, decision recorded and later outcome; and ten loss and price figures, each defined, that overlap and are not added. Read from public documents; an illustrative teaching scenario, not the business plan.",
+    teaches: "The spread over the feedstock as the margin of a commodity plant; a capital cost stated with different perimeters; the merchant share of an offtake contract whose 450 kt/yr is a maximum; a simplified pre-tax, unfinanced discounted cash flow with its break-even spread, a tornado and downside cases, set beside the engine's own NPV line in the selling price on a bundled case; the risks a lender's risk department recorded, each read as risk identified, condition recommended, decision recorded and later outcome; ten loss and price figures, each defined, that overlap and are not added; and a conclusion of seven questions to ask of a project before signing, each stated as an action and linked to the section that answers it. The case is told first: what was decided, on which numbers, what went wrong and what was on record. Read from public documents; an illustrative teaching scenario, not the business plan.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-10-24 (DEV.md 4c C140), with two addenda and two
@@ -2568,6 +2624,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Hansen parameters and the reference temperature of a placement; the distance and the relative energy difference to the sphere of a solute; the volume-fraction mixture rule, derived within regular-solution theory; the conversion of a declared basis to volume fractions; the Teas fractions; the phase check that declines to average a pair the activity model finds two-phase; the comparison with Hansen's observed dissolution ratings.",
     theory: "ch:hansen-mixture",
+  },
+  //  C766 (2026-12-19): the sibling's question asked the other way round --
+  //  one solute against EVERY catalogue solvent and the best blends of two and
+  //  three, by the engine's `solventScreen` operation run in the browser.
+  {
+    id: "solvent-screen", level: "core", blurb: "Every catalogue solvent and its blends, ranked for one solute.",
+    label: "Every solvent in the catalogue",
+    discipline: "Thermodynamics", kind: "selection", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The Hansen distance and the relative energy difference of every solvent of the catalogue against one solute; the ranked list and the count inside the sphere; the best blends of two and of three by the volume-fraction rule; the radius a solute without a measured one has to be given; why a blend not tested for one liquid is a candidate and not a recipe.",
+    theory: "sec:hansen-screen",
   },
   //  COMMISSIONED 2026-11-24 (DEV.md 4c C503), from a reading of a practitioner's
   //  design book: a calculation gives a minimum specification and a purchase

@@ -94,7 +94,10 @@ The arithmetic that turns the paper's Table 2 into the inputs of this case (the 
 
   and 0/feed carries the COLUMN-INLET state (329.5214 K, 658600 Pa; the
   V/F is not declared -- a mixture's (T, P) fix it, and the engine resolves
-  it), not the line state.  The paper's 892.67 kPa therefore appears in this
+  it), not the line state.  Under the sourced latent heats of 2026-12 the same
+  flash gives V/F = 0.109584 at 329.5112 K, 0.010 K below the temperature
+  declared; the declared state is kept (its V/F resolves to 0.113974), and the
+  difference is worth about 10 kW of reboiler duty.  The paper's 892.67 kPa therefore appears in this
   case only as the premise of A1, stated above.  A `feedQuality` key would be
   a CROSS-CHECK against the feed stream's resolved state, which the column
   reads (2026-09-12): a key that contradicts it is refused by name.  None is
@@ -108,14 +111,14 @@ The arithmetic that turns the paper's Table 2 into the inputs of this case (the 
 
   Sensitivity, MEASURED rather than asserted -- the competing assumption was
   run.  Declaring instead "saturated liquid AT THE COLUMN PRESSURE" gives
-  T = 323.2706 K (bubble point at 658.6 kPa) and q = 1.0 exactly, and the whole
+  T = 329.2345 K (bubble point at 658.6 kPa) and q = 1.0 exactly, and the whole
   column moves by:
 
-      x_D(i-butane)   0.92571  ->  0.92576      (+5e-5)
-      x_B(i-butane)   0.00352  ->  0.00350      (-2e-5)
+      x_D(i-butane)   0.92434  ->  0.92436      (+3e-05)
+      x_B(i-butane)   0.00415  ->  0.00414      (-1e-05)
 
-  i.e. below the resolution of anything this case compares against.  A1 is
-  therefore chosen on FIDELITY TO THE RECORD, not on the answer, and the
+  i.e. below the resolution of any COMPOSITION this case compares against; the
+  boiler duty does feel it (8).  A1 is therefore chosen on FIDELITY TO THE RECORD, not on the answer, and the
   simpler assumption is available to anyone who prefers one derived number to
   three.
 
@@ -146,7 +149,7 @@ The arithmetic that turns the paper's Table 2 into the inputs of this case (the 
   self-consistent conversion would iterate the mean MW against the predicted
   composition.  It is not iterated here, and the size of what is left on the
   table is MEASURED rather than waved at: the run's own converged/distillate
-  comes out at mean MW 57.2147, i.e. +0.13 % on the 57.13841 used above, so the
+  comes out at mean MW 57.2160, i.e. +0.14 % on the 57.13841 used above, so the
   distillate leaves at 8126.0 kg/h against the Table-2 8115 kg/h.  One
   iteration would close that; it is left open because the residue is smaller
   than the 0.1 wt % resolution of the composition it came from.  If a future
@@ -197,16 +200,16 @@ The arithmetic that turns the paper's Table 2 into the inputs of this case (the 
   runs down the rectifying section is the pumped reflux times (1 + phi),
   phi = sensible heat of the reflux / latent heat of the overhead.  On the
   full MESH (10) the subcooling sits INSIDE stage 1's energy row, no phi loop:
-  the run prints L_1/(R D) = 1.222<!--golden: kpi splitter refluxInternalToExternal-->,
+  the run prints L_1/(R D) = 1.211<!--golden: kpi splitter refluxInternalToExternal-->,
   i.e. the internal reflux is that much larger than the external 11.44 the
   flow meters give; the overhead is 26.40<!--golden: kpi splitter refluxSubcooling_K--> K
   below its bubble point.  `refluxRatio` stays the EXTERNAL ratio of Table 2.  The
   distillate leaves the same drum, so it is published at 18.5 C too.
 
   Until 2026-11-09 this number was transcribed and NOT USED (the column had
-  no such keyword), and the case ran a column with 18 % less internal
-  traffic than the plant's.  That was the larger part of the boiler-duty gap
-  in (8).
+  no such keyword), and the case ran a column with 17 % less internal
+  traffic than the plant's.  That was the largest part of the boiler-duty gap
+  of the time.
 
   ---------------------------------------------------------------------------
   8.  BOILER DUTY 10.240 MW -- compared, and NOT claimed as an anchor
@@ -216,29 +219,35 @@ The arithmetic that turns the paper's Table 2 into the inputs of this case (the 
   reboiler duty, and the reboiler's own envelope on the solved traffic agrees
   with it (the run prints both, to 1e-9 kW):
 
-      Q_reboiler_kW              9.76 MW<!--golden: kpi splitter Q_reboiler_kW *1e-3-->   against the Table-2 10.240 MW: -4.7 %
+      Q_reboiler_kW              10.13 MW<!--golden: kpi splitter Q_reboiler_kW *1e-3-->   against the Table-2 10.240 MW: -1.1 %
 
-  The condenser duty of 10.15 MW<!--golden: kpi splitter Q_condenser_kW *-1e-3--> is split by the run into the latent
-  heat of the overhead, 8.33 MW<!--golden: kpi splitter Q_condenserCondensing_kW *-1e-3-->, and the sensible heat of
+  The condenser duty of 10.53 MW<!--golden: kpi splitter Q_condenser_kW *-1e-3--> is split by the run into the latent
+  heat of the overhead, 8.71 MW<!--golden: kpi splitter Q_condenserCondensing_kW *-1e-3-->, and the sensible heat of
   taking the reflux down to 18.5 C, 1.82 MW<!--golden: kpi splitter Q_condenserSubcooling_kW *-1e-3-->.  (On Wang-Henke,
   until 2026-12, the same column gave a BRACKET -- one duty from the overall balance and a higher one from the
   reboiler's envelope on constant-molar-overflow traffic -- because that path solves no stage energy
-  balance.  The full MESH replaces the bracket by one number; the price is that it is a
-  prediction that can miss, and it misses.)
+  balance.  The full MESH replaces the bracket by one number, a prediction that can miss.)
 
   The duty is a COMPARISON, not an anchor, and the budget of the gap is
   this, each line MEASURED or stated as unknown:
     * the feed state is an assumption (A1: Table 2 prints no feed temperature).  Declaring
-      the feed a saturated liquid at the column pressure instead (q = 1, the
-      variant S3 ran) gives 10019 kW, so the feed state alone is worth 257 kW of the
-      478; that variant is NOT adopted here, it is the measured size of the assumption.
-    * the remaining 221 kW to 10240 kW lies inside what the paper leaves unknown: the origin of
-      its duty figure (a steam-meter reading or a reconciled / simulated number is not
-      stated), and A2 (one column pressure; a 74-tray valve column puts the reboiler
-      above the top pressure, which raises the reboiler enthalpy).
+      the feed a saturated liquid at the column pressure instead (q = 1, 329.2345 K)
+      gives 10393 kW, 153 kW ABOVE Table 2.  The feed state alone is worth 267 kW, more
+      than twice the gap of 114 kW, and the two feed states put the measured duty between
+      them: this comparison cannot resolve anything smaller.  The variant is not adopted.
+    * the paper leaves unknown the origin of its duty figure (a steam-meter reading or a
+      reconciled / simulated number is not stated), and A2 declares one column pressure (a
+      74-tray valve column puts the reboiler above the top pressure, which raises the
+      reboiler enthalpy).  Neither is sized here.
+    * the latent heat.  Until 2026-12 the records of the C4s carried no vaporisation datum
+      and the package priced them by a Watson estimate; the duty read 9.76 MW (-4.7 %), and
+      this section looked for the 478 kW in the feed state and in the plant figure.  The
+      condensing duty is 4.5 % larger on the sourced data, 373 kW, so most of that gap was
+      the estimate, not the plant.  The data were taken from the property sources for 301
+      components at once, not chosen on this column.
     * the 119.1 % efficiency is a TWO-KEY average (p. 4580, defined on the pseudo-binary key
       fraction) that this model applies to every component: an extrapolation, stated in (11).
-  Nothing was adjusted to bring the number closer.
+  Nothing in this case was adjusted to bring the number closer.
 
   ---------------------------------------------------------------------------
   9.  THERMO -- mirroring the paper, not substituting for it
@@ -277,8 +286,8 @@ The arithmetic that turns the paper's Table 2 into the inputs of this case (the 
       duty split by the run into condensing and subcooling (8);
     * traffic that is solved, not constant molar overflow.
   Its Newton starts from the constant-molar-overflow solution at the internal
-  reflux (announced by the run) and converges in 5 full-MESH iterations after the
-  31 of that start, with the Jacobian of the Murphree map by the chain rule
+  reflux (announced by the run) and converges in 4 full-MESH iterations after the
+  30 of that start, with the Jacobian of the Murphree map by the chain rule
   (announced).  Measured on one thread (the browser has no threads): 6.5 s, about half the time
   of the Wang-Henke run of the same column, which is why the case ships on the
   full MESH and the home page can run it in the browser.  (Earlier, `model
@@ -402,10 +411,10 @@ The arithmetic that turns the paper's Table 2 into the inputs of this case (the 
 
   TWO OF THE FOUR KEY ROWS AGREE, AT THE 1 % LEVEL THE SOURCE ITSELF SUPPORTS;
   TWO DO NOT, AND THEY MISS IN OPPOSITE SENSES: the rectifying section
-  is too clean (n-butane overhead 0.011 wt % against 0.2) while the stripping
+  is too clean (n-butane overhead 0.012 wt % against 0.2) while the stripping
   section is not clean enough (i-butane in the bottoms 38 % high).  The first
   WIDENED when the subcooled reflux was declared (7): the internal reflux rose
-  by 22 % and the overhead got cleaner still (it was 0.11 wt % on saturated
+  by 21 % and the overhead got cleaner still (it was 0.11 wt % on saturated
   reflux).  The traffic is now the plant's and the overhead is cleaner than
   the plant's, so the open question sits in the separating power itself --
   the relative volatility near the top, or the 119 % efficiency, which the
@@ -413,7 +422,7 @@ The arithmetic that turns the paper's Table 2 into the inputs of this case (the 
   effect at the printing-resolution band.  They are recorded, not tuned.  What
   can be said without guessing:
     * The efficiency does not explain the pair.  Column15 (E_MV = 1) gives
-      0.076 wt % n-butane overhead and 0.444 wt % i-butane in the bottoms --
+      0.081 wt % n-butane overhead and 0.447 wt % i-butane in the bottoms --
       the plant's 0.2 lies ABOVE both arms and its 0.3 BELOW both.
     * The paper's own balance cannot resolve either number.  Feed i-butane
       (7712.8 kg/h) less the printed distillate i-butane (7587.5) leaves 125
@@ -431,7 +440,7 @@ The arithmetic that turns the paper's Table 2 into the inputs of this case (the 
   THE OTHER FIVE COMPONENTS ARE NOT ANCHOR ROWS and are listed only so nobody
   reads their absence as concealment: propane 4.84 vs 5.3 wt % overhead and
   0.00 vs 0.3 in the bottoms; trans-2-butene 0.001 vs 0.6 overhead;
-  1-butene / i-butene 0.63 / 0.63 against the printed 0.4 / 0.0.  Record section 5.4 already showed these do not close in the SOURCE --
+  1-butene / i-butene 0.62 / 0.63 against the printed 0.4 / 0.0.  Record section 5.4 already showed these do not close in the SOURCE --
   propane +23 %, i-butene -100 %, trans-2-butene +155 % between the feed and
   the two products as printed -- so a number computed here has nothing to be
   compared against.  Anchoring on them would be measuring the printing.
@@ -441,26 +450,26 @@ The arithmetic that turns the paper's Table 2 into the inputs of this case (the 
   ---------------------------------------------------------------------------
 
   column14 (E_MV = 1.191) against column15 (E_MV = 1.0), everything else
-  identical but the solution method (10) (column14 on the full MESH, re-run 2026-12-08; column15 on Wang-Henke, run
-  2026-11-09; subcooled reflux declared in both):
+  identical but the solution method (10) (column14 on the full MESH, re-run 2026-12-19; column15 on Wang-Henke, re-run
+  2026-12-19; subcooled reflux declared in both):
 
       quantity                        E_MV 1.191    E_MV 1.0    measured
       -------------------------------------------------------------------
-      distillate i-butane, wt %          93.898      93.831       93.5
-      distillate n-butane, wt %           0.0115      0.0755       0.2
-      bottoms    i-butane, wt %           0.414       0.444        0.3
-      bottoms    n-butane, wt %          97.977      97.949       98.1
-      reboiler temperature, K           335.085     335.081        --
-      reboiler duty, MW                   9.762<!--golden: kpi splitter Q_reboiler_kW *1e-3-->       9.756<!--golden: @steady/distillation/column15_klemola_ideal_trays kpi splitter Q_reboiler_kW *1e-3-->       10.24
-      Newton / outer iterations       5 (+31 CMO)   711 outer     --
+      distillate i-butane, wt %          93.898      93.825       93.5
+      distillate n-butane, wt %           0.0120      0.0808       0.2
+      bottoms    i-butane, wt %           0.414       0.447        0.3
+      bottoms    n-butane, wt %          97.977      97.946       98.1
+      reboiler temperature, K           335.085     335.080        --
+      reboiler duty, MW                   10.126<!--golden: kpi splitter Q_reboiler_kW *1e-3-->       10.120<!--golden: @steady/distillation/column15_klemola_ideal_trays kpi splitter Q_reboiler_kW *1e-3-->       10.24
+      Newton / outer iterations       4 (+30 CMO)   1363 passes    --
 
   WHAT THE EFFICIENCY BUYS, read off that table: the major components move by
   less than 0.1 wt % and the MINOR key overhead by a factor of 7 (n-butane,
-  0.076 -> 0.011 wt %, a factor of 7 across the two paths); i-butane in the bottoms moves by 7 %.  With the
+  0.081 -> 0.012 wt %, a factor of 7 across the two paths); i-butane in the bottoms moves by 8 %.  With the
   plant's internal reflux BOTH arms are cleaner overhead than the plant
   (0.2 wt %).  On saturated reflux the two arms bracketed that number, and
   the case read the bracket as support for the measured efficiency; that
-  reading rested on a column with 18 % too little traffic and is withdrawn.
+  reading rested on a column with 17 % too little traffic and is withdrawn.
   What stands: the efficiency acts on the impurity, not on the major split.
 
   That shape is worth more than a single number.  At 74 trays and R = 11.4 this

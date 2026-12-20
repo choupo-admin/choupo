@@ -235,7 +235,7 @@
   ammonia (0.530 EUR/kg) and buys hydrogen at ACER's cost of CONVENTIONAL
   (natural-gas) hydrogen, 2.0 EUR/kg: at those prices it does NOT pay (README,
   'Hydrogen price scenarios'); it pays below the break-even hydrogen price
-  the run prints (1.685 EUR/kg), and at the 8 EUR/kg cost of electrolytic
+  the run prints (1.679 EUR/kg), and at the 8 EUR/kg cost of electrolytic
   hydrogen it loses heavily.
   The appraisal knobs below
   are ammonia02's, also assumptions.  N_np, the number of processing steps

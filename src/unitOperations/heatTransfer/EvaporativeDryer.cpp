@@ -189,11 +189,21 @@ int EvaporativeDryer::solve(const DictPtr& dict,
     // from T_air to Tout, minus what warming (or cooling) the solid and its
     // water from their feed T_w to Tout and evaporating `water_rem` at Tout
     // cost.
+    //  The latent heat is the package's, into the exhaust this evaporation
+    //  makes (`ThermoPackage::latentHeat`, W1c), [J/mol].
+    auto latent = [&](scalar Tout, scalar water_rem) -> scalar
+    {
+        sVector yEx(n, 0.0);
+        const scalar F_ex = F_air + water_rem;
+        for (std::size_t i = 0; i < n; ++i)
+            yEx[i] = (F_air * yAir[i] + (i == iSolv ? water_rem : 0.0)) / F_ex;
+        return thermo.latentHeat(iSolv, Tout, P, yEx);
+    };
     auto fEner = [&](scalar Tout, scalar water_rem) -> scalar
     {
         const scalar supply = F_air * 1000.0 * cp_air * (T_air - Tout);
         const scalar demand = (solid_cp + water_in * cpLiq) * 1000.0 * (Tout - T_w)
-                            + water_rem * 1000.0 * solv.Hvap_latent(Tout);
+                            + water_rem * 1000.0 * latent(Tout, water_rem);
         return supply - demand;
     };
 
@@ -213,10 +223,11 @@ int EvaporativeDryer::solve(const DictPtr& dict,
 
     // ---- THE OUTLET T IS THE FIRST ROOT ABOVE THE FLOOR (2026-10-05) -----
     //
-    //  This surface's latent heat is Watson's, which VANISHES at the
-    //  moisture's critical temperature, while the free water is warmed as a
-    //  liquid at a constant cp -- so close below Tc the demand can FALL with
-    //  T, and fEner has a second, spurious root there and a third above Tc.
+    //  With Watson's latent heat, which VANISHES at the moisture's critical
+    //  temperature, while the free water is warmed as a liquid at a constant
+    //  cp, the demand could FALL with T close below Tc: fEner had a second,
+    //  spurious root there and a third above Tc.  The package's difference
+    //  (W1c) is 0 at and above Tc, so the bracket below still stops there.
     //  The bisection on [floor, T_air] took its first midpoint above Tc
     //  whenever the gas was hot (the lithium plant's 950 K flue gas with a
     //  20 % gas margin: T_out 672.28 K, DEV.md C35 item 11).  Now the
@@ -289,7 +300,6 @@ int EvaporativeDryer::solve(const DictPtr& dict,
     //  Now the evaporation is capped by what the air can pay for, the exhaust
     //  cap is solved inside that, and the limit announced is the one that
     //  binds the answer.
-    const scalar lambda_f  = solv.Hvap_latent(T_floor);                  // J/mol
     const scalar heat_f    = fEner(T_floor, 0.0);                         // W
     if (heat_f < 0.0)
     {
@@ -303,6 +313,11 @@ int EvaporativeDryer::solve(const DictPtr& dict,
              " or hotter gas, or a warmer feed.";
         throw std::runtime_error(m.str());
     }
+    //  lambda depends on the exhaust it enters only through a real vapour's
+    //  departure (not at all for an ideal one): taken at the saturated gas.
+    const scalar lambda_f  = psychrometry::latentHeat(thermo, iSolv, yAir,
+                                                      T_floor, P)
+                           * MW_solv / 1000.0;                            // J/mol
     const scalar water_pay = (lambda_f > 0.0)
         ? heat_f / (1000.0 * lambda_f) : water_in;                        // kmol/s
     const bool   heatBinds = water_pay < water_in;
@@ -360,7 +375,7 @@ int EvaporativeDryer::solve(const DictPtr& dict,
              " gas (" << T_air << " K, " << (F_air * 3600.0) << " kmol/h)"
              " carries more heat than the evaporation and the warm-up absorb"
              " below it.  This unit prices the free water as a liquid and"
-             " evaporates it at a Watson latent heat that vanishes at Tc, so"
+             " evaporates it, and there is no liquid to evaporate above Tc, so"
              " it cannot price an outlet there.  Use less or cooler gas.";
         throw std::runtime_error(m.str());
     }
