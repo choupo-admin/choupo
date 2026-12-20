@@ -54,7 +54,7 @@ export function stateFromRun(run: GlassBedRun, t_s?: number): BedState {
   const it = instantAt(run, t_s ?? last.t_s);
   return {
     t_s: it.t_s, yOut: it.yOut, cOverCin: it.cOverCin, loaded: it.loadedFraction,
-    dP_Pa: it.pressureDrop_Pa, pIn_Pa: run.readout.pInletCell_Pa, pOut_Pa: run.readout.pOut_Pa, u: FEED_U_M_S,
+    dP_Pa: it.pressureDrop_Pa, pIn_Pa: run.readout.pInletCell_Pa, pOut_Pa: run.readout.pOut_Pa, u: run.feed.u_m_s,
   };
 }
 

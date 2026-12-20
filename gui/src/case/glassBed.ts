@@ -170,9 +170,36 @@ export function packingById(id: PackingId): PackingPreset {
   return p;
 }
 
-/** The overrides of a packing, ready for `useMethodRun(GLASS_BED_WITNESS, ...)`. */
-export function packingOverrides(id: PackingId): DictOverride[] {
-  return [...packingById(id).overrides];
+/** The two FEED knobs (C705, design section 4): the superficial velocity of the
+ *  gas and its CO2 mole fraction (N2 is the rest).  Each is a scalar override
+ *  of the witness's flowsheetDict; a knob at the case's own value writes
+ *  nothing, so the default runs are the recorded ones, bit for bit. */
+export interface FeedKnobs { u_m_s: number; yCO2: number }
+/** The case's own feed (flowsheetDict `u 0.05 m/s`; feed `CO2 0.15; N2 0.85`),
+ *  held to the dictionary by tests/glassBedKnobs.test.ts. */
+export const CASE_FEED: Readonly<FeedKnobs> = { u_m_s: 0.05, yCO2: 0.15 };
+
+/** The overrides of the feed knobs.  N2 = 1 - CO2 is the page's complement of
+ *  a mole fraction (origin "page"); the engine normalises nothing it was not
+ *  given.  Rounded to 6 decimals so the dictionary never carries a float tail. */
+export function feedOverrides(feed: FeedKnobs): DictOverride[] {
+  const out: DictOverride[] = [];
+  if (feed.u_m_s !== CASE_FEED.u_m_s)
+    out.push({ file: FS, key: "u", value: feed.u_m_s, unit: "m/s" });
+  if (feed.yCO2 !== CASE_FEED.yCO2) {
+    if (!(feed.yCO2 > 0 && feed.yCO2 < 1))
+      throw new Error(`glassBed: a CO2 mole fraction lies in (0, 1), not ${feed.yCO2}`);
+    out.push({ file: FS, key: "CO2", value: feed.yCO2 });
+    // the feed's N2 is the first `N2` line of the file (the clean-bed `initial` is the second)
+    out.push({ file: FS, key: "N2", value: Number((1 - feed.yCO2).toFixed(6)), occurrence: 1 });
+  }
+  return out;
+}
+
+/** The overrides of a packing (and, optionally, of the feed), ready for
+ *  `useMethodRun(GLASS_BED_WITNESS, ...)`. */
+export function packingOverrides(id: PackingId, feed: FeedKnobs = CASE_FEED): DictOverride[] {
+  return [...packingById(id).overrides, ...feedOverrides(feed)];
 }
 
 // ---- What the run publishes ---------------------------------------------
@@ -246,6 +273,8 @@ export interface GlassBedInstant {
 
 export interface GlassBedRun {
   packing: PackingPreset;
+  /** The feed this run was posed with (the case's, or the knobs'). */
+  feed: FeedKnobs;
   readout: GlassBedReadout;
   /** One per engine row (121 for the case's 120 intervals). */
   instants: GlassBedInstant[];
@@ -260,6 +289,7 @@ const PROFILE_STATUS = "awaiting C706: the engine does not store the axial profi
 export function readGlassBed(
   run: RunResult, packing: PackingId,
   unit: string = GLASS_BED_UNIT,
+  feed: FeedKnobs = CASE_FEED,
 ): GlassBedRun {
   const k = run.kpis?.[unit];
   if (!k) throw new Error(`glassBed: the run has no KPIs for unit '${unit}'`);
@@ -311,7 +341,7 @@ export function readGlassBed(
       profile: null,
     };
   });
-  return { packing: preset, readout, instants, profileStatus: PROFILE_STATUS };
+  return { packing: preset, feed: { ...feed }, readout, instants, profileStatus: PROFILE_STATUS };
 }
 
 /** The scene state at a cursor: linear between the two neighbouring engine

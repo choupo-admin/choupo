@@ -12,6 +12,12 @@ packing's own numbers decide the front.  Run:
 case (`gui/src/case/glassBed.ts`); nothing is copied.  Theory Guide:
 `sec:packing-of-a-fixed-bed`.
 
+The page also moves the FEED by two more overrides of the same dictionary: the
+superficial velocity `u` (0.05 to 0.15 m/s) and the CO2 fraction of the feed
+(0.10 to 0.30, with the N2 beside it as the rest).  The window of the case
+(`endTime`) is the reason for the range: below it the bed does not reach 95 %
+of the feed inside the window and the run publishes no 95 % time.
+
 ## The packings and the keys they write
 
 | packing | keys written |
