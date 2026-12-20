@@ -128,6 +128,7 @@ path = [
   "docs/theoryGuide.tex",
   "docs/theoryGuide.pdf",
   "docs/theoryGuide-unitAcceptanceTable.tex",
+  "docs/theoryGuide-columnNetworkTables.tex",
   "docs/developerGuide.tex",
   "docs/developerGuide.pdf",
   "docs/designGuide.tex",

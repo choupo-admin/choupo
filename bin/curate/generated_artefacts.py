@@ -298,6 +298,12 @@ ENTRIES = [
        [PY, "bin/curate/gen_unit_acceptance_docs.py", "--check"], "build",
        note="the same lists as the unit-ops.md regions, for the GUI's Model "
             "tab; one generator writes both"),
+    _e("columnNetworkTex", ["docs/theoryGuide-columnNetworkTables.tex"],
+       [PY, "bin/curate/c560_column_network_tex.py"],
+       [PY, "bin/curate/c560_column_network_tex.py", "--check"], "pre",
+       note="C560: the five tables of the Theory Guide chapter ch:column-network, "
+            "from gui/src/case/columnNetworkRecorded.json; a re-record of the "
+            "engine runs cannot leave the guide on the old numbers"),
     _e("unitAcceptanceTex", ["docs/theoryGuide-unitAcceptanceTable.tex"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py", "--check"], "build",
