@@ -7018,6 +7018,53 @@ that a unit converged to $10^{-6}$ leaves in a difference of entropy
 flows.  A sector or plant row sums its members; it is not judged while
 one of its members is not.
 
+\paragraph{A heat wire is judged on temperatures.}
+\label{sec:heat-wire-crossing}
+A heat wire carries a duty $\dot Q$ from one unit (the giver, $h$) to
+another (the taker, $c$).  The balance above judges each end alone, so it
+cannot see a giver colder than its taker.  Each wire therefore has its own
+row, judged at the two ends of a counter-current exchange:
+\begin{align}
+  T_{h,\mathrm{in}} - T_{c,\mathrm{out}} \ge 0, \qquad
+  T_{h,\mathrm{out}} - T_{c,\mathrm{in}} \ge 0
+  \label{eq:heat-wire-ends}
+\end{align}
+(within 0.01~K).  Both are necessary in \emph{every} arrangement: no
+giver can be cooled below the coldest point of its taker, and no taker can be
+heated above the hottest point of its giver.  A wire that breaks one
+VIOLATES the law whether or not an arrangement is declared.  When the ends
+hold but the giver leaves colder than the taker leaves
+($T_{h,\mathrm{out}} < T_{c,\mathrm{out}}$), the exchange is possible
+counter-current only: the row holds and says so.  A wire that declares
+\code{arrangement coCurrent;} is judged on
+$T_{h,\mathrm{in}} \ge T_{c,\mathrm{in}}$ and
+$T_{h,\mathrm{out}} \ge T_{c,\mathrm{out}}$.
+
+In that counter-current case the temperatures can also cross \emph{between}
+the ends, first where a pure fluid starts to boil or to condense.  The ledger
+then follows both temperatures along the duty, from the package's enthalpy at
+constant pressure, and the smallest difference must not be negative.  It does so where
+each side is a pure fluid or keeps one phase; for a mixture that changes
+phase the row says that the inside was not checked.
+
+The entropy made by the pair,
+$\Delta\dot S_h + \Delta\dot S_c$, is printed beside and is \emph{not} the
+test: it is a sum over the whole exchange, and a wide difference at one end
+pays for a crossing at the other.  With 1.39~mol/s of flue gas against
+1~mol/s of water at 80~bar, the gas leaves the economiser at 369.3~K, below
+the 378.15~K at which the water enters, and the pair still makes
+$+3.58$~W/K.
+
+A column's condenser gives heat between the top-tray temperature and the
+distillate's; its reboiler takes heat at the bottom temperature; a
+\code{cstr} exchanges at its one temperature.  A unit that does not publish
+where its heat is exchanged, a wire that is not the whole duty of its unit,
+and a unit whose pressure changes by more than 5\,\% are NOT\_JUDGED by name,
+unless the known temperatures already decide.  The test says that the exchange
+is possible, not that an exchanger of a given area can do it.  Source:
+\code{src/reporting/HeatWireLedger.cpp}; numbers:
+\code{reports/balances/heatWires.csv}.
+
 \paragraph{The mass, element and energy rows are copied, never re-judged.}
 Each binary takes its own conservation decision, with its own band and
 scope, and stamps it when it takes it; one writer

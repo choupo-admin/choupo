@@ -570,6 +570,7 @@ struct EnergyWire
     std::string toTarget;     // operation-block key receiving the value
     std::string kind;         // "work" or "heat"
     scalar      value = 0.0;  // resolved scalar [W] (canonical SI)
+    std::string arrangement;  // heat only: counterCurrent | coCurrent; empty: not declared
 };
 
 struct CostBreakdown
