@@ -22,13 +22,13 @@
   Two knobs: the charge (the overall benzene fraction, three engine charges)
   and the heat added (the engine's seven states of the charge, from the liquid
   below its boiling range to the vapour above it).  Everything printed is an
-  engine row or the page's arithmetic on engine rows (boilModel.ts).  The
-  piston of the figure is drawn in SVG, at a height that follows the vapour
-  fraction (schematic); a glass scene of the shared kit is not built for this
-  experiment.
+  engine row or the page's arithmetic on engine rows (boilModel.ts).  A glass
+  scene of the shared kit (boil3d/) shows the charge under its piston, the
+  piston at a height that follows the vapour fraction (schematic); the SVG
+  drawing stays beside it and is the whole figure where WebGL2 is absent.
 \*---------------------------------------------------------------------------*/
 
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { Box, Group, Loader, SegmentedControl, Slider, Stack, Table, Text } from "@mantine/core";
 
 import { OriginMark } from "../origin.js";
@@ -40,12 +40,15 @@ import {
   BOIL_CHARGES, BOIL_P_PA, BOIL_WITNESS, STATE_LABEL, boilStates, boilingRange, heatOfBoiling, heatSince, leverResidual, lensRows, relativeVolatility,
   type BoilRow, type LensPoint, type OpSource,
 } from "./boilModel.js";
+import { sceneState } from "./boil3d/boilScene.js";
 
 const sig = (n: number) => (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
 const g4 = sig(4), g5 = sig(5);
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
+
+const Boil3D = lazy(() => import("./boil3d/Boil3D.js"));
 
 /** The live run of the witness. */
 export function useBoilSource(): { src: OpSource | null; busy: boolean; err: string | null; runKey: string } {
@@ -128,6 +131,11 @@ export function BoilBench({ preset, initialCharge = 0.5, initialIndex = 1 }: {
         charge, the second the heat added, stepping through the engine's states from the liquid below its boiling range
         to the vapour above it.
       </Text>
+      {row && (
+        <Suspense fallback={null}>
+          <Boil3D state={sceneState(row)} fallback={null} />
+        </Suspense>
+      )}
       {row && lens.length > 0 && (
         <ApparatusFrame id="boil"
           caption="The charge under its piston at the chosen heat, and the bubble line (solid) and the dew line (dashed) of benzene and toluene at 1 atm; the dotted vertical is the charge and the horizontal segment joins the liquid and the vapour at the temperature read.">

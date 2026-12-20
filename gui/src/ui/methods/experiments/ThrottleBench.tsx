@@ -22,11 +22,12 @@
   Two knobs: the gas (nitrogen, hydrogen, carbon dioxide) and the upstream
   pressure (the five engine rows of the case).  Everything printed is an
   engine row or the page's arithmetic on engine rows (throttleModel.ts).  The
-  scene of the figure is drawn in SVG; a glass scene of the shared kit is not
-  built for this experiment.
+  glass scene of the shared kit (throttle3d/) shows the valve, its two
+  thermometers and gauges and the reversible piston; the SVG drawing stays
+  beside it and is the whole figure where WebGL2 is absent.
 \*---------------------------------------------------------------------------*/
 
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { Box, Group, Loader, SegmentedControl, Slider, Stack, Table, Text } from "@mantine/core";
 
 import { OriginMark } from "../origin.js";
@@ -38,12 +39,15 @@ import {
   inversionRows, inversionTemperature, pistonRow, referenceRow, shortfall, valveRow,
   type Gas, type OpSource, type ValveRow,
 } from "./throttleModel.js";
+import { sceneState } from "./throttle3d/throttleScene.js";
 
 const sig = (n: number) => (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
 const g4 = sig(4), g5 = sig(5);
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
+
+const Throttle3D = lazy(() => import("./throttle3d/Throttle3D.js"));
 
 /** The operation diagnostics of a run, by operation name. */
 export function opSourceOf(results: readonly { name: string; diagnostics?: unknown }[] | undefined): OpSource {
@@ -141,6 +145,11 @@ export function ThrottleBench({ preset, initialGas = "N2", initialIndex = 4 }: {
         between the same two pressures does its expansion work against a piston.  The first slider sets the gas, the
         second the upstream pressure.
       </Text>
+      {row && (
+        <Suspense fallback={null}>
+          <Throttle3D state={sceneState(row, piston, P_OUT_BAR)} fallback={null} />
+        </Suspense>
+      )}
       {row && (
         <ApparatusFrame id="throttle"
           caption="The valve and the outlet temperature of the chosen gas against the upstream pressure; the dashed line is the ideal gas, whose temperature does not change across a valve.  The dot is the chosen state.">
