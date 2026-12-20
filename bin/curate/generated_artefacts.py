@@ -309,6 +309,13 @@ ENTRIES = [
        [PY, "bin/curate/c633_davies_rows.py", "--check"], "build",
        note="C633 criterion 6 (A7, D3): one recorded native run of bjerrum01_carbonate_pH with the chloride of four "
             "acid beakers changed; the activity coefficients Example 7 of the chapter bjerrum reads; needs the built engine"),
+    _e("heatPumpFixtures", ["gui/tests/fixtures/c776_heatpump_base.json", "gui/tests/fixtures/c776_heatpump_runs.json",
+                            "gui/tests/fixtures/c776_heatpump_corners.json", "gui/tests/fixtures/c776_coldfromheat_water.json"],
+       [PY, "bin/curate/c776_heatpump_fixtures.py"],
+       [PY, "bin/curate/c776_heatpump_fixtures.py", "--check"], "build",
+       note="C1010 S1a-2: the four recorded-run fixtures of the chapters heat-pump-cycle and cold-from-heat (base run, "
+            "eight named runs, 32 corners, the water cycle) written from native runs of the 1 kg/s cases, and the corner "
+            "table of the heatPump01 README; needs the built engine"),
     _e("twoRoomsDecisionRecorded", ["gui/src/ui/methods/twoRoomsDecisionRecorded.json"],
        [PY, "bin/curate/c535_two_rooms_decision.py"],
        [PY, "bin/curate/c535_two_rooms_decision.py", "--check"], "build",

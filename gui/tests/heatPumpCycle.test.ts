@@ -42,7 +42,7 @@ import {
 } from "../src/ui/methods/heatPumpCycleFacts.js";
 import { HEATPUMP_LIMITS, HEATPUMP_OPENING, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
-import { CYCLE, DOME, RECORDED_RUNS } from "./heatPumpFixtures.js";
+import { AMMONIA_CASE, CYCLE, DOME, RECORDED_RUNS, golden, sameTo } from "./heatPumpFixtures.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { coilKW, workKW } from "../src/ui/methods/notVillainFacts.js";
 
@@ -71,12 +71,16 @@ describe("(a) the chapter as data", () => {
 describe("(b) the table of the case README, from the recorded run", () => {
   const e = energy(CYCLE);
   it("work and duties", () => {
-    expect(e.W!).toBeCloseTo(5.064, 3);
-    expect(e.Qe!).toBeCloseTo(18.467, 3);
-    expect(e.Qc!).toBeCloseTo(-23.531, 3);
-    expect(kpi(CYCLE, "compressor", "T_out")!).toBeCloseTo(402.88, 2);
-    expect(kpi(CYCLE, "compressor", "T_out_isen")!).toBeCloseTo(373.51, 2);
-    expect(kpi(CYCLE, VALVE.unit, "vf")!).toBeCloseTo(0.1634, 4);
+    //  the golden rows of the case (1 kg/s), not retyped numbers: the fixture is the same run
+    const g = (kind: string, name: string, key: string): number => golden(AMMONIA_CASE, kind, name, key);
+    expect(sameTo(e.W!, g("kpi", "compressor", "W_shaft_kW"))).toBe(true);
+    expect(sameTo(e.Qe!, g("kpi", "evaporator", "Q_kW"))).toBe(true);
+    expect(sameTo(e.Qc!, g("kpi", "condenser", "Q_kW"))).toBe(true);
+    expect(sameTo(kpi(CYCLE, "compressor", "T_out")!, g("kpi", "compressor", "T_out"))).toBe(true);
+    expect(sameTo(kpi(CYCLE, "compressor", "T_out_isen")!, g("kpi", "compressor", "T_out_isen"))).toBe(true);
+    expect(sameTo(kpi(CYCLE, VALVE.unit, "vf")!, g("kpi", "expansionValve", "vf"))).toBe(true);
+    expect(sameTo(state(CYCLE, VALVE.inlet).m!, g("kpi", "expansionValve", "massFlow"))).toBe(true);
+    expect(state(CYCLE, VALVE.inlet).m!).toBe(1);
   });
   it("COP and Carnot", () => {
     const c = cops(e), b = carnot(CYCLE);

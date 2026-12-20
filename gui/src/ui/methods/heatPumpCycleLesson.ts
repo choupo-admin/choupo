@@ -347,8 +347,8 @@ export const HEATPUMP_PROBLEMS: readonly HeatPumpProblem[] = [
     n: 1, title: "A domestic heat pump", run: "domestic",
     statement: "A house is heated by a heat pump that takes heat from the ground at 5 °C (evaporating at 278.15 K) and delivers it to "
       + "water at 60 °C (condensing at 333.15 K), with the compressor at the efficiency of the base case.  Calculate the "
-      + "coefficient of performance of heating, the fraction of the Carnot value it reaches, and the electric power for "
-      + "10 kW of heat delivered.",
+      + "coefficient of performance of heating, the fraction of the Carnot value it reaches, and the shaft power of the "
+      + "compressor for 10 kW of heat delivered (the case circulates 1 kg/s of fluid; the coefficient does not depend on it).",
   },
   {
     n: 2, title: "A freezer cabinet", run: "freezer",
@@ -360,13 +360,13 @@ export const HEATPUMP_PROBLEMS: readonly HeatPumpProblem[] = [
   {
     n: 3, title: "Subcooling the liquid", run: "subcooled",
     statement: "The liquid leaving the condenser of the base case is cooled a further 5 K before the valve.  Calculate the "
-      + "change in the heat picked up in the evaporator, in the work, and in the coefficient of performance of cooling, "
+      + "change in the heat picked up in the evaporator, in the work (for the 1 kg/s the case circulates), and in the coefficient of performance of cooling, "
       + "and say why subcooling buys cold for no work.",
   },
   {
     n: 4, title: "A megawatt of cold", run: "base",
     statement: "A cold store needs 1 MW of cold at -10 °C (evaporating at 263.15 K), rejecting at 35 °C (condensing at 308.15 K) "
-      + "through the compressor of the base case.  Calculate the electric power of the compressor and the heat rejected "
+      + "through the compressor of the base case.  Calculate the shaft power of the compressor (the drive's own loss is not in the case) and the heat rejected "
       + "to the cooling water.",
   },
 ];

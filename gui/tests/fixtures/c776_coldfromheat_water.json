@@ -1,108 +1,108 @@
 {
- "_comment": "Recorded native run of steady/power/heatPump02_water_vacuum_cycle (choupoSolve, 2026-12-20, exit 0), the result block of the log and two report files, read by gui/tests/coldFromHeat.test.ts.  Real engine output; regenerate by running the case and keeping the same keys.",
+ "_comment": "Recorded native run of steady/power/heatPump02_water_vacuum_cycle (1 kg/s, choupoSolve) written by bin/curate/c776_heatpump_fixtures.py: the result block of the log and two report files, read by gui/tests/coldFromHeat.test.ts.  Real engine output.  Do not edit; --check re-runs.",
  "exit": 0,
  "result": {
   "converged": true,
   "streams": {
    "boilerFeed": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "T": 313.15,
     "P": 800000,
     "vf": 0,
     "H": 3030.90596875,
-    "H_kW": 3.03090596875,
-    "F_mass": 0.018015,
+    "H_kW": 168.243462046,
+    "F_mass": 1,
     "F_solid_mass": 0,
     "composition": {
      "water": 1
     }
    },
    "coldLiquid": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "T": 278,
     "P": 872.5748611,
     "vf": 0,
     "H": 367.2992337,
-    "H_kW": 0.3672992337,
-    "F_mass": 0.018015,
+    "H_kW": 20.3885225479,
+    "F_mass": 1,
     "F_solid_mass": 0,
     "composition": {
      "water": 1
     }
    },
    "liquidHP": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "T": 313.15,
     "P": 7384.427487,
     "vf": 0,
     "H": 3018.25196635,
-    "H_kW": 3.01825196635,
-    "F_mass": 0.018015,
+    "H_kW": 167.541047258,
+    "F_mass": 1,
     "F_solid_mass": 0,
     "composition": {
      "water": 1
     }
    },
    "motiveSteam": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "T": 453.150010814,
     "P": 800000,
     "vf": 1,
     "H": 50305.737943,
-    "H_kW": 50.305737943,
-    "F_mass": 0.018015,
+    "H_kW": 2792.4361889,
+    "F_mass": 1,
     "F_solid_mass": 0,
     "composition": {
      "water": 1
     }
    },
    "pumpedLiquid": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "T": 278.000522042,
     "P": 7384.427487,
     "vf": 0,
     "H": 367.45566095,
-    "H_kW": 0.36745566095,
-    "F_mass": 0.018015,
+    "H_kW": 20.3972057147,
+    "F_mass": 1,
     "F_solid_mass": 0,
     "composition": {
      "water": 1
     }
    },
    "twoPhaseLP": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "T": 278.15,
     "P": 872.5748611,
     "vf": 0.0588664560545,
     "H": 3018.25196635,
-    "H_kW": 3.01825196635,
-    "F_mass": 0.018015,
+    "H_kW": 167.541047258,
+    "F_mass": 1,
     "F_solid_mass": 0,
     "composition": {
      "water": 1
     }
    },
    "vapourHP": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "T": 529.624890549,
     "P": 7384.427487,
     "vf": 1,
     "H": 53870.2734256,
-    "H_kW": 53.8702734256,
-    "F_mass": 0.018015,
+    "H_kW": 2990.30105055,
+    "F_mass": 1,
     "F_solid_mass": 0,
     "composition": {
      "water": 1
     }
    },
    "vapourLP": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "T": 278.15,
     "P": 872.5748611,
     "vf": 1,
     "H": 45218.9419795,
-    "H_kW": 45.2189419795,
-    "F_mass": 0.018015,
+    "H_kW": 2510.07171688,
+    "F_mass": 1,
     "F_solid_mass": 0,
     "composition": {
      "water": 1
@@ -111,16 +111,16 @@
   },
   "kpis": {
    "compressor": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "P_in": 872.5748611,
     "P_out": 7384.427487,
     "T_in": 278.15,
     "T_out": 529.624890549,
     "T_out_isen": 468.274955202,
-    "W_isen": 6488.49858458,
-    "W_isen_kW": 6.48849858458,
-    "W_shaft": 8651.3314461,
-    "W_shaft_kW": 8.6513314461,
+    "W_isen": 360172.000254,
+    "W_isen_kW": 360.172000254,
+    "W_shaft": 480229.333672,
+    "W_shaft_kW": 480.229333672,
     "dS_gen": 4.33946242674,
     "dT": 251.474890549,
     "dT_isen": 190.124955203,
@@ -128,12 +128,12 @@
     "ratio": 8.46280109158
    },
    "condenser": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "P": 7384.427487,
-    "Q": -50852.0214593,
-    "Q_kW": -50.8520214593,
-    "Q_latent_kW": -43.3441146725,
-    "Q_sensible_kW": -7.50790678681,
+    "Q": -2822760.00329,
+    "Q_kW": -2822.76000329,
+    "Q_latent_kW": -2406.00136955,
+    "Q_sensible_kW": -416.758633739,
     "T_in": 529.624890549,
     "T_out": 313.15,
     "Tsat": 313.15,
@@ -141,12 +141,12 @@
     "vf_out": 0
    },
    "evaporator": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "P": 872.5748611,
-    "Q": 42200.6900132,
-    "Q_kW": 42.2006900132,
-    "Q_latent_kW": 42.2006900132,
-    "Q_sensible_kW": -1.42108547152e-14,
+    "Q": 2342530.66962,
+    "Q_kW": 2342.53066962,
+    "Q_latent_kW": 2342.53066962,
+    "Q_sensible_kW": 0,
     "T_in": 278.15,
     "T_out": 278.15,
     "Tsat": 278.15,
@@ -154,16 +154,16 @@
     "vf_out": 1
    },
    "expansionValve": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "P_in": 7384.427487,
     "P_out": 872.5748611,
-    "Q_in": 1.81569300178e-05,
-    "Q_out": 0.155925283794,
+    "Q_in": 0.00100787843563,
+    "Q_out": 8.65530301383,
     "T_in": 313.15,
     "T_out": 278.15,
     "dP": 6511.8526259,
     "dT": -35.0000000003,
-    "massFlow": 0.018015,
+    "massFlow": 1,
     "rho_L_out": 999.917529709,
     "rho_V_out": 0.00680194073195,
     "rho_in": 992.183148931,
@@ -173,14 +173,14 @@
     "x_mass_out": 0.0588664560545
    },
    "liquidPump": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "P_in": 872.5748611,
     "P_out": 7384.427487,
     "T_in": 278,
     "T_out": 278.000522042,
-    "W_hydraulic": 0.11732043961,
-    "W_shaft": 0.156427252813,
-    "W_shaft_kW": 0.000156427252813,
+    "W_hydraulic": 6.51237522118,
+    "W_shaft": 8.68316696157,
+    "W_shaft_kW": 0.00868316696157,
     "dP": 6511.8526259,
     "dT": 0.000522042303373,
     "eta": 0.75,
@@ -188,12 +188,12 @@
     "v_molar_liq": 1.80164457566e-05
    },
    "motiveBoiler": {
-    "F": 0.001,
+    "F": 0.0555092978074,
     "P": 800000,
-    "Q": 47274.8319742,
-    "Q_kW": 47.2748319742,
-    "Q_latent_kW": 36.8818323628,
-    "Q_sensible_kW": 10.3929996114,
+    "Q": 2624192.72685,
+    "Q_kW": 2624.19272685,
+    "Q_latent_kW": 2047.28461631,
+    "Q_sensible_kW": 576.908110539,
     "T_in": 313.15,
     "T_out": 453.150010814,
     "Tsat": 443.563510814,
@@ -202,15 +202,15 @@
    }
   },
   "globalEnergyBoundary": {
-   "H_feeds_kW": 3.39820520245,
-   "Q_boundary_kW": 47.2749884015,
-   "Q_heat_kW": 38.6235005281,
-   "W_shaft_kW": 8.65148787336,
-   "H_products_kW": 50.6731936039,
-   "residual_kW": 2.57927013081e-12,
-   "residual_pct": 1.73129742351e-12,
+   "H_feeds_kW": 188.631984594,
+   "Q_boundary_kW": 2624.20141002,
+   "Q_heat_kW": 2143.96339318,
+   "W_shaft_kW": 480.238016839,
+   "H_products_kW": 2812.83339461,
+   "residual_kW": 1.42790668178e-10,
+   "residual_pct": 1.72666842068e-12,
    "residual_pct_available": true,
-   "residual_denom_kW": 148.97903132,
+   "residual_denom_kW": 8269.7214166,
    "residual_basis": "energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)",
    "n_feeds": 2,
    "n_products": 2,
@@ -223,7 +223,7 @@
   }
  },
  "files": {
-  "reports/balances/globalEnergyBoundary.csv": "quantity,value_kW\nH_feeds,3.398205\nQ_boundary,47.274988\nQ_heat,38.623501\nW_shaft,8.651488\nH_products,50.673194\ninputs,50.673194\noutputs,50.673194\nresidual,0.000000\nresidual_pct,0.0000\nresidual_denom_kW,148.9790\nresidual_basis,energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)\nn_feeds,2\nn_products,2\nn_gap,0\n",
-  "reports/streams/streamTable.csv": "stream,role,F_kmol_per_h,F_mass_kg_per_h,T_K,P_bar,vapourFraction,solids_kg_per_h,enthalpy_kW,x_water\nboilerFeed,feed,3.600000,64.854000,313.150,8.0000,0.0000,0.000000,3.0309,1.000000\ncoldLiquid,feed,3.600000,64.854000,278.000,0.0087,0.0000,0.000000,0.3673,1.000000\nliquidHP,intermediate,3.600000,64.854000,313.150,0.0738,0.0000,0.000000,3.0183,1.000000\ntwoPhaseLP,intermediate,3.600000,64.854000,278.150,0.0087,0.0589,0.000000,3.0183,1.000000\nvapourHP,intermediate,3.600000,64.854000,529.625,0.0738,1.0000,0.000000,53.8703,1.000000\nvapourLP,intermediate,3.600000,64.854000,278.150,0.0087,1.0000,0.000000,45.2189,1.000000\nmotiveSteam,product,3.600000,64.854000,453.150,8.0000,1.0000,0.000000,50.3057,1.000000\npumpedLiquid,product,3.600000,64.854000,278.001,0.0738,0.0000,0.000000,0.3675,1.000000\n"
+  "reports/balances/globalEnergyBoundary.csv": "quantity,value_kW\nH_feeds,188.631985\nQ_boundary,2624.201410\nQ_heat,2143.963393\nW_shaft,480.238017\nH_products,2812.833395\ninputs,2812.833395\noutputs,2812.833395\nresidual,0.000000\nresidual_pct,0.0000\nresidual_denom_kW,8269.7214\nresidual_basis,energy exchanged (the larger of: sum of |declared duties and work|, and |Q boundary|)\nn_feeds,2\nn_products,2\nn_gap,0\n",
+  "reports/streams/streamTable.csv": "stream,role,F_kmol_per_h,F_mass_kg_per_h,T_K,P_bar,vapourFraction,solids_kg_per_h,enthalpy_kW,x_water\nboilerFeed,feed,199.833472,3600.000000,313.150,8.0000,0.0000,0.000000,168.2435,1.000000\ncoldLiquid,feed,199.833472,3600.000000,278.000,0.0087,0.0000,0.000000,20.3885,1.000000\nliquidHP,intermediate,199.833472,3600.000000,313.150,0.0738,0.0000,0.000000,167.5410,1.000000\ntwoPhaseLP,intermediate,199.833472,3600.000000,278.150,0.0087,0.0589,0.000000,167.5410,1.000000\nvapourHP,intermediate,199.833472,3600.000000,529.625,0.0738,1.0000,0.000000,2990.3011,1.000000\nvapourLP,intermediate,199.833472,3600.000000,278.150,0.0087,1.0000,0.000000,2510.0717,1.000000\nmotiveSteam,product,199.833472,3600.000000,453.150,8.0000,1.0000,0.000000,2792.4362,1.000000\npumpedLiquid,product,199.833472,3600.000000,278.001,0.0738,0.0000,0.000000,20.3972,1.000000\n"
  }
 }

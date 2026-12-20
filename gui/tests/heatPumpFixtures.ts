@@ -43,6 +43,20 @@ export function runOf(fx: Fixture): RunResult {
 }
 export const fixture = (name: string): Fixture => JSON.parse(readFileSync(join(HERE, "fixtures", name), "utf-8")) as Fixture;
 export const run = (name: string): RunResult => runOf(fixture(name));
+/** One golden row of a shipped case: the value the engine printed when `bin/runTests --record` last ran (the case's `expected`). */
+export function golden(caseDir: string, kind: string, name: string, key: string): number {
+  const txt = readFileSync(join(HERE, "..", "..", "tutorials", caseDir, "expected"), "utf-8");
+  for (const line of txt.split("\n")) {
+    if (line.startsWith("#")) continue;
+    const t = line.trim().split(/\s+/);
+    if (t[0] === kind && t[1] === name && t[2] === key) return Number(t[3]);
+  }
+  throw new Error(`no golden row ${kind} ${name} ${key} in ${caseDir}`);
+}
+/** a and b equal to a relative 1e-6 (two runs of one case differ by the print digits of their pressures). */
+export const sameTo = (a: number, b: number, rel = 1e-6): boolean => Math.abs(a - b) <= rel * Math.max(Math.abs(a), Math.abs(b));
+export const AMMONIA_CASE = "steady/power/heatPump01_ammonia_cycle";
+export const WATER_CASE = "steady/power/heatPump02_water_vacuum_cycle";
 export const CYCLE = run("c776_heatpump_base.json");
 export const DOME = run("c776_heatpump_dome.json");
 type NamedFx = { exitProps: number; exitCycle: number; result: unknown; files: Record<string, string> };
