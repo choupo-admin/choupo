@@ -152,27 +152,27 @@ export const ECON_ERRORS_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "Three rules for the working capital",
     body: "The money tied up in running the plant (raw material in stock, customers who have not yet paid, cash kept for wages, less what suppliers have not yet been paid) "
-      + "is the working capital. Three rules are in use: a fraction of the fixed capital, a fraction of the annual sales, and a build-up from days of stock, receivables, cash and payables. "
+      + "is the {@working-capital|working capital}. Three rules are in use: a fraction of the fixed capital, a fraction of the annual sales, and a build-up from days of stock, receivables, cash and payables. "
       + "They answer one question with numbers that can differ by a large factor, and choosing the rule for its result is a choice about the result. "
       + "The capital is invested at the start and recovered at the end of the project, so it costs the NPV only its time value, \\(W\\,[1-(1+i)^{-L}]\\), and the size of the sum matters "
       + "less than the cash it ties up in the meantime. As the engine evaluates it, the appraisal uses one method, a fraction of the fixed capital by default or the build-up "
       + "when `workingCapital {}` is declared as a block with all four periods and their units; the declared fractions of the sales and of the fixed capital are printed beside "
       + "the method used, with the ratio of the largest to the smallest.",
-    formula: String.raw`W_A=\alpha\,I\qquad W_B=\beta\,S\qquad W_C=\frac{\delta_s M+\delta_r S+\delta_c K-\delta_p M}{365}\qquad \Delta\mathrm{NPV}=-W\big[1-(1+i)^{-L}\big]`,
+    formula: String.raw`W_{\mathrm{F}}=\beta\,F\qquad W_{\mathrm{S}}=\alpha\,S\qquad W_{\mathrm{i}}=\frac{d_{\mathrm{r}}M+d_{\mathrm{s}}S+d_{\mathrm{k}}K-d_{\mathrm{y}}M}{365}\qquad \Delta\mathrm{NPV}=-W\big[1-(1+i)^{-L}\big]`,
     where: [
-      { sym: "W_A", means: "working capital as a fraction of the fixed capital", unit: "million EUR" },
-      { sym: "W_B", means: "working capital as a fraction of the annual sales", unit: "million EUR" },
-      { sym: "W_C", means: "working capital built up from days of stock, receivables and cash, less payables", unit: "million EUR" },
-      { sym: "\\alpha", means: "fraction of the fixed capital, method A" },
-      { sym: "\\beta", means: "fraction of the annual sales, method B" },
-      { sym: "I", means: "fixed capital investment", unit: "million EUR" },
+      { sym: "W_{\\mathrm{F}}", means: "working capital as a fraction of the fixed capital", unit: "million EUR" },
+      { sym: "W_{\\mathrm{S}}", means: "working capital as a fraction of the annual sales", unit: "million EUR" },
+      { sym: "W_{\\mathrm{i}}", means: "itemised working capital: days of stock, receivables and cash, less payables (the product stock of the plant-cost build-up is not used here)", unit: "million EUR" },
+      { sym: "\\beta", means: "fraction of the fixed capital" },
+      { sym: "\\alpha", means: "fraction of the annual sales" },
+      { sym: "F", means: "fixed capital investment", unit: "million EUR" },
       { sym: "S", means: "annual sales", unit: "million EUR per year" },
       { sym: "K", means: "annual cost of manufacture, depreciation excluded", unit: "million EUR per year" },
       { sym: "M", means: "annual purchases of raw material", unit: "million EUR per year" },
-      { sym: "\\delta_s", means: "days of raw material held in stock", unit: "day" },
-      { sym: "\\delta_r", means: "days of sales that customers still owe", unit: "day" },
-      { sym: "\\delta_c", means: "days of cost of manufacture kept as cash", unit: "day" },
-      { sym: "\\delta_p", means: "days of raw-material purchases not yet paid to suppliers", unit: "day" },
+      { sym: "d_{\\mathrm{r}}", means: "days of raw material held in stock", unit: "day" },
+      { sym: "d_{\\mathrm{s}}", means: "days of sales that customers still owe", unit: "day" },
+      { sym: "d_{\\mathrm{k}}", means: "days of cost of manufacture kept as cash", unit: "day" },
+      { sym: "d_{\\mathrm{y}}", means: "days of raw-material purchases not yet paid to suppliers", unit: "day" },
       { sym: "W", means: "the working capital of the method adopted", unit: "million EUR" },
       { sym: "\\Delta\\mathrm{NPV}", means: "change of the NPV caused by the working capital, invested at year 0 and recovered at the end of year L", unit: "million EUR" },
       { sym: "i", means: "discount rate" },
