@@ -29,7 +29,7 @@ State, laws and properties; the equations of state, phase and chemical equilibri
 - Temperature (`what-is-temperature`, I): Heat direction, units and scales, thermometer measurement, reported value.
 - Thermometer validation (`thermometer-trust`, C): Gas thermometer, ITS-90 and the limits of agreement as validation.
 - Entropy (`what-is-entropy`, I): Entropy balance, third-law datum, the ledger of a gas, generation.
-- Experiments in thermodynamics (`thermo-experiments`, I): Predict, then read the engine: the adiabatic piston, reversible against sudden.
+- Experiments in thermodynamics (`thermo-experiments`, I): Predict, then read the engine: an adiabatic piston, a sealed water tank.
 - Gibbs energy and chemical potential (`gibbs-chemical-potential`, C): Gibbs energy as the potential at fixed T and P; chemical potential.
 - States of a pure fluid (`pure-fluid-states`, C): Saturation line, quality, lever rule and latent heat of water.
 - Electricity from heat: the steam cycle (`rankine-cycle`, I): Boiler, turbine, condenser and pump: the steam cycle on the T-s diagram.

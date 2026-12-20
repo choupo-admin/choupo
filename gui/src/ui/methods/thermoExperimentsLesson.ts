@@ -43,8 +43,9 @@ export const EXPERIMENTS_OPENING = "A closed volume of gas under a piston exchan
   + "Two ways of changing the pressure on the gas, many small steps or one large one, therefore end at the same "
   + "pressure with different temperatures, different work and different entropy.  The chapter states the two "
   + "balances for the piston once, derives the enthalpy of a gas pushed by a constant external pressure, and runs "
-  + "the engine on the piston for the number of steps the reader sets.  Experiment 1 is the adiabatic piston; the "
-  + "later experiments of the chapter use the same layout.";
+  + "the engine on the piston for the number of steps the reader sets.  Experiment 1 is the adiabatic piston; "
+  + "Experiment 2 is a sealed tank of water, which keeps its volume and takes heat instead of work.  Both use the "
+  + "same layout.";
 
 export const EXPERIMENTS_STEPS: readonly LessonStep[] = [
   {
@@ -143,6 +144,51 @@ s_2 - s_1 &= \int \frac{\delta q}{T_b} + s_\mathrm{gen} = s_\mathrm{gen}, \qquad
       { sym: "R", means: "Universal gas constant.", unit: "J/(mol K)" },
     ],
   },
+  {
+    n: 5,
+    title: "The sealed tank: the balances at constant volume",
+    body: "The system is the water in a rigid, sealed tank, with no air.  The wall is rigid, so no work crosses "
+      + "the boundary; the tank is sealed, so the mass is fixed.  Mass and volume together fix the mean density, and "
+      + "heating moves the state along the line of constant specific volume.  The energy balance then gives the "
+      + "heat added from the change of internal energy alone, and the mass balance says the specific volume "
+      + "does not change, whatever the temperature does.",
+    formula: String.raw`v = \frac{V}{m} = \frac{1}{\rho}, \qquad Q = m\,(u_2 - u_1)`,
+    where: [
+      { sym: "V", means: "Volume of the tank.", unit: "m3" },
+      { sym: "m", means: "Mass of water in the tank.", unit: "kg" },
+      { sym: "v", means: "Specific volume of the contents, fixed by the fill.", unit: "m3/kg" },
+      { sym: "\\rho", means: "Mean density of the contents, \\(m / V\\).", unit: "kg/m3" },
+      { sym: "Q", means: "Heat added to the water, with no work.", unit: "J" },
+      { sym: "u", means: "Specific internal energy of the contents.", unit: "J/kg" },
+    ],
+    note: "The mean density is the whole of the fill: a tank that is half full of liquid by volume at one "
+      + "temperature has a different fill from one that is half full at another.",
+  },
+  {
+    n: 6,
+    title: "Inside the dome: the lever rule at constant volume",
+    body: "While two phases remain, the pressure is the {@saturation|saturation} pressure of the temperature, the same for every "
+      + "fill, and the contents are a mixture of the saturated liquid and the saturated vapour at that "
+      + "temperature.  Their masses follow from the specific volume of the tank by the {@lever-rule|lever rule}: the {@vapour-quality|vapour quality} is the share "
+      + "of the vapour in the mass, and the level of the sight glass is the volume fraction of the liquid.  The "
+      + "specific volumes of the two saturated legs change with temperature, so the quality and the level change "
+      + "although the tank's own specific volume does not.  The internal energy of each leg is its enthalpy less "
+      + "\\(P v\\).",
+    formula: String.raw`x = \frac{v - v_f}{v_g - v_f}, \qquad \varepsilon = \frac{(1-x)\,v_f}{v}, \qquad u = (1-x)\,u_f + x\,u_g, \quad u = h - P_\mathrm{sat}\,v`,
+    where: [
+      { sym: "x", means: "Vapour quality, the vapour's share of the mass.", unit: "–" },
+      { sym: "v_f", means: "Specific volume of the saturated liquid at the temperature.", unit: "m3/kg" },
+      { sym: "v_g", means: "Specific volume of the saturated vapour at the temperature.", unit: "m3/kg" },
+      { sym: "\\varepsilon", means: "Liquid volume fraction of the tank: the level in the sight glass.", unit: "–" },
+      { sym: "P_\\mathrm{sat}", means: "Saturation pressure at the temperature.", unit: "Pa" },
+      { sym: "h", means: "Specific enthalpy of a saturated leg.", unit: "J/kg" },
+      { sym: "u_{f}", means: "Specific internal energy of the saturated liquid.", unit: "J/kg" },
+      { sym: "u_{g}", means: "Specific internal energy of the saturated vapour.", unit: "J/kg" },
+    ],
+    note: "A fill below the critical density ends with the last drop of liquid gone; a fill above it ends with "
+      + "the last bubble gone, the liquid filling the tank.  Only the critical fill reaches the {@critical-point|critical point}, "
+      + "where the two legs have the same volume and the meniscus fades in the middle of the glass.",
+  },
 ];
 
 export const EXPERIMENTS_LIMITS: readonly { id: string; title: string; body: string }[] = [
@@ -176,6 +222,16 @@ export const EXPERIMENTS_LIMITS: readonly { id: string; title: string; body: str
       + "capacity of the catalogue, so the departure from the ideal gas at 1 bar and 300 K is of the order of "
       + "three parts in a hundred thousand in the compressibility factor.  The constant-heat-capacity values "
       + "printed beside the engine's differ from it because the heat capacity of nitrogen rises with temperature.",
+  },
+  {
+    id: "tank-two-formulations",
+    title: "Two formulations of water in the sealed tank",
+    body: "Inside the dome the tank is read from the saturation line of the industrial formulation IAPWS-IF97; "
+      + "after the last phase is gone it is read from the reference equation IAPWS-95 at the mean density and the "
+      + "temperature.  The page prints the saturation pressure of both at one temperature, and the two agree to a "
+      + "few parts in a hundred thousand there.  The tank is uniform in temperature and in equilibrium at every instant, no "
+      + "air is present, and within a few kelvin of the critical point the lever rule divides two nearly equal "
+      + "volumes, so the level is drawn only where the engine's rows resolve it.",
   },
 ];
 
@@ -215,5 +271,38 @@ export const PISTON_PROBLEMS: readonly PistonProblem[] = [
       + "at the end, the net work received over the two strokes, the entropy generated in them, the heat that "
       + `must be removed to bring the gas back to ${PB.cycle.T1} K at ${PB.cycle.P1} bar and the entropy that `
       + `leaves with it to surroundings at ${PB.cycle.T1} K.`,
+  },
+];
+
+/** The knobs of Experiment 2, the sealed tank. */
+export const TANK_KNOBS = {
+  /** mean densities of the fills, kg/m3 (the engine runs the single-phase continuation of each) */
+  fills: [150, 322, 500] as const,
+  defaultFill: 500,
+} as const;
+
+/** The two open problems of Experiment 2, on new states. */
+export const TANK_PROBLEM = {
+  /** problem 1: a vessel of V litres holding m kg of water, observed at T degC */
+  vessel: { V_L: 50, m_kg: 35, T_C: 150 },
+  /** problem 2: the level at the first temperature equals the level at the second */
+  equalLevel: { T1_C: 100, T2_C: 300 },
+} as const;
+
+export interface TankProblem { n: number; title: string; statement: string }
+const TP = TANK_PROBLEM;
+export const TANK_PROBLEMS: readonly TankProblem[] = [
+  {
+    n: 1, title: "A liquid-full vessel",
+    statement: `A sealed vessel of ${TP.vessel.V_L} L holds ${TP.vessel.m_kg} kg of water at ${TP.vessel.T_C} °C. `
+      + "Calculate the level in the sight glass and the pressure at that temperature, the temperature at which "
+      + "the vessel is full of liquid, and the pressure a few kelvin above that temperature, and say why a "
+      + "vessel that is full of liquid is dangerous when it is heated.",
+  },
+  {
+    n: 2, title: "The fill that keeps its level",
+    statement: `A sealed tank is heated from ${TP.equalLevel.T1_C} °C to ${TP.equalLevel.T2_C} °C and the level in `
+      + "its sight glass is the same at both temperatures.  Calculate the mean density of the fill, and say what "
+      + "the level does in between.",
   },
 ];

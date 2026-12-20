@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2153,
+  "cases": 2154,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 51
@@ -26698,6 +26698,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/steam/steam05_rigid_tank_isochore": {
+   "application": "choupoProps",
+   "ops": [
+    "referenceEoS",
+    "steamTables"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/bubble01_reaction_mass_boiling_point": {
    "application": "choupoProps",
    "ops": [
@@ -36859,6 +36874,7 @@
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/steam/steam03_if97_region3",
     "tutorials/props/steam/steam04_rankine_dome",
+    "tutorials/props/steam/steam05_rigid_tank_isochore",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
@@ -41050,6 +41066,7 @@
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/steam/steam03_if97_region3",
     "tutorials/props/steam/steam04_rankine_dome",
+    "tutorials/props/steam/steam05_rigid_tank_isochore",
     "tutorials/props/thermo/bubble01_reaction_mass_boiling_point",
     "tutorials/props/thermo/flashSpec01_wet_steam_expansion",
     "tutorials/props/thermo/flashSpec02_window_edges",
@@ -43853,6 +43870,7 @@
     "tutorials/props/reactor/reactiveFilm02_noLiquidFilm_refused"
    ],
    "referenceEoS": [
+    "tutorials/props/steam/steam05_rigid_tank_isochore",
     "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
     "tutorials/props/thermo/refEoS01_iapws95_verification",
     "tutorials/props/thermo/refEoS02_water_saturation_phases",
@@ -43928,7 +43946,8 @@
    "steamTables": [
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/steam/steam03_if97_region3",
-    "tutorials/props/steam/steam04_rankine_dome"
+    "tutorials/props/steam/steam04_rankine_dome",
+    "tutorials/props/steam/steam05_rigid_tank_isochore"
    ],
    "table": [
     "tutorials/props/estimate/estimate_acetone",

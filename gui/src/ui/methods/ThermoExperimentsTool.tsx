@@ -36,12 +36,16 @@ import { Box, Group, Loader, Stack, Text, Title } from "@mantine/core";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import { PistonBench, g4, g5 } from "./experiments/PistonBench.js";
+import { TankBench, useTankData } from "./experiments/TankBench.js";
+import {
+  TANK_FULL_RHO, TANK_FULL_T, fillOfEqualLevel, joinOf, satAt, twoPhaseAt, type TankData,
+} from "./experiments/tankModel.js";
 import {
   PISTON_WITNESS, R_GAS, pistonCycle, pistonRun, stepPressures, type CycleResult, type PistonResult,
 } from "./experiments/pistonModel.js";
 import { usePistonTask } from "./experiments/usePistonRun.js";
 import {
-  EXPERIMENTS_LIMITS, EXPERIMENTS_OPENING, EXPERIMENTS_STEPS, PISTON_PROBLEM, PISTON_PROBLEMS,
+  EXPERIMENTS_LIMITS, EXPERIMENTS_OPENING, EXPERIMENTS_STEPS, PISTON_PROBLEM, PISTON_PROBLEMS, TANK_PROBLEM, TANK_PROBLEMS,
 } from "./thermoExperimentsLesson.js";
 
 export const EXPERIMENTS_THEORY_LABEL = "sec:thermo-experiments";
@@ -129,10 +133,76 @@ function Problems({ runs, busy, err }: { runs: ProblemRuns; busy: boolean; err: 
   );
 }
 
+
+// ---- the problems of Experiment 2, the sealed tank ----------------------------------
+
+/** The worked solution of each tank problem, as lines; exported so a test reads the numbers. */
+export function tankProblemSolutions(data: TankData | null): Readonly<Record<number, { lines: string[]; error: string }>> {
+  const V = TANK_PROBLEM.vessel, E = TANK_PROBLEM.equalLevel;
+  const rho = V.m_kg / (V.V_L / 1000);
+  const lines1: string[] = [`Mean density ρ = m/V = ${V.m_kg} kg / ${V.V_L / 1000} m3 = ${g5(rho)} kg/m3, above the critical density, so the heating ends with the vessel full of liquid.`];
+  const lines2: string[] = [];
+  if (data) {
+    const row = satAt(data.dome, V.T_C + 273.15);
+    const j = joinOf(data.dome, rho);
+    if (row) {
+      const st = twoPhaseAt(row, rho);
+      lines1.push(`At ${V.T_C} °C the saturation line gives v_f = ${g5(row.vf)} and v_g = ${g5(row.vg)} m3/kg, so x = ${g5(st.x)}, the liquid volume fraction (the level) is ${g5(st.level)} and the pressure is ${g5(row.psat / 1e6)} MPa.`);
+    }
+    const cont = (T: number) => data.continuation.find((c) => c.rho === TANK_FULL_RHO && c.T === T);
+    if (j) {
+      const at = satAt(data.dome, j.T);
+      const hot = TANK_FULL_T.map((T) => ({ T, c: cont(T) })).find((x) => x.c !== undefined && x.T > j.T);
+      lines1.push(`The liquid fills the vessel at ${g5(j.T)} K (${g5(j.T - 273.15)} °C), where v_f reaches ${g5(1 / rho)} m3/kg; the saturation pressure there is ${g5((at?.psat ?? NaN) / 1e6)} MPa.`);
+      if (hot && hot.c) lines1.push(`The engine's IAPWS-95 state at ${hot.T} K, ${g5(hot.T - j.T)} K above that temperature and at the same density, is ${g5(hot.c.p / 1e6)} MPa: heating the full vessel raises the pressure by ${g5((hot.c.p - (at?.psat ?? NaN)) / 1e6)} MPa in ${g5(hot.T - j.T)} K, about ${g5((hot.c.p - (at?.psat ?? NaN)) / 1e6 / (hot.T - j.T))} MPa per kelvin, because liquid water is almost incompressible and has nowhere to expand.`);
+    }
+    const rho2 = fillOfEqualLevel(data.dome, E.T1_C + 273.15, E.T2_C + 273.15);
+    if (rho2 !== null) {
+      const eps = (T: number): number | null => { const r = satAt(data.dome, T); return r ? twoPhaseAt(r, rho2).level : null; };
+      lines2.push(
+        `At each temperature the level is ε = (ρ − ρ_g)/(ρ_f − ρ_g), with ρ_f = 1/v_f and ρ_g = 1/v_g of the saturation line; equating the two levels and solving for ρ gives ρ = ${g5(rho2)} kg/m3.`,
+        `Check on the engine rows: ε(${E.T1_C} °C) = ${g5(eps(E.T1_C + 273.15))} and ε(${E.T2_C} °C) = ${g5(eps(E.T2_C + 273.15))}.`,
+        `In between, at ${(E.T1_C + E.T2_C) / 2} °C, the level is ${g5(eps((E.T1_C + E.T2_C) / 2 + 273.15))}: the liquid first expands and the level rises, then the vapour space shrinks the other way as the liquid density falls.`,
+      );
+    }
+  }
+  return {
+    1: { lines: lines1, error: "Taking the pressure of a liquid-full vessel from the saturation line: once the last bubble is gone the pressure is that of a compressed liquid at the fixed density, and it climbs steeply." },
+    2: { lines: lines2, error: "Expecting the level to fall because the water boils: the level at constant volume depends on the mean density against the critical density, and the same fill can rise first and fall afterwards." },
+  };
+}
+
+function TankProblems({ data, busy, err }: { data: TankData | null; busy: boolean; err: string | null }): JSX.Element {
+  const sol = tankProblemSolutions(data);
+  return (
+    <Stack gap="sm" data-problems-tank="">
+      {busy && <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">computing the states of the sealed-tank problems</Text></Group>}
+      {err && <Text size="xs" c="red" ff="monospace">{err}</Text>}
+      <OriginMark of="engine" run={{ mode: "live", case: "props/steam/steam05_rigid_tank_isochore", busy, runKey: data ? "done" : "wait" }}
+        note="the saturation line and the single-phase states at 700 kg/m3 of the worked solutions are the engine's" />
+      <OriginMark of="page" arithmetic="x = (v − v_f)/(v_g − v_f); level = (1 − x) v_f / v; the fill of equal level by solving two linear relations in ρ; pressure rise per kelvin = Δp / ΔT"
+        note="the quality, the levels, the join and the fill of equal level are arithmetic of the page on engine numbers" />
+      {TANK_PROBLEMS.map((p) => (
+        <Box key={p.n} p="xs" style={CARD} data-problem={`tank-${p.n}`}>
+          <Title order={5}>Problem {p.n + PISTON_PROBLEMS.length}. {p.title}</Title>
+          <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
+          <details data-problem-solution="" style={{ marginTop: 6 }}>
+            <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }}>Worked solution</summary>
+            <Stack gap={2} mt={4}>
+              {sol[p.n]!.lines.map((l) => <Text key={l} size="sm">{l}</Text>)}
+              <Text size="sm" c="dimmed">Frequent error. {sol[p.n]!.error}</Text>
+            </Stack>
+          </details>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
+
 // ---- the chapter --------------------------------------------------------------------
 
 /** The sections of the chapter, as data; exported so a test reads the table of contents. */
-export function experimentsBlocks(parts: { piston: React.ReactNode; problems: React.ReactNode }): LessonBlock[] {
+export function experimentsBlocks(parts: { piston: React.ReactNode; tank: React.ReactNode; problems: React.ReactNode }): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: EXPERIMENTS_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
@@ -142,12 +212,15 @@ export function experimentsBlocks(parts: { piston: React.ReactNode; problems: Re
     { id: "experiment-piston", title: "Experiment 1. The adiabatic piston", pieces: [bench(parts.piston)] },
     section("lots", 3),
     section("free-expansion", 4),
+    section("tank-balances", 5),
+    section("lever-rule", 6),
+    { id: "experiment-tank", title: "Experiment 2. The sealed tank of water", pieces: [bench(parts.tank)] },
     { id: "problems", title: "Problems", pieces: [bench(parts.problems)] },
   ];
 }
 
 /** The runs a test hands in place of the live ones. */
-export interface ExperimentRuns extends ProblemRuns { piston: PistonResult | null }
+export interface ExperimentRuns extends ProblemRuns { piston: PistonResult | null; tank?: TankData | null }
 
 export function ThermoExperimentsTool({ runs }: { runs?: ExperimentRuns } = {}): JSX.Element {
   const live = runs === undefined;
@@ -158,6 +231,8 @@ export function ThermoExperimentsTool({ runs }: { runs?: ExperimentRuns } = {}):
   const problemRuns: ProblemRuns = live
     ? { lots: lotsTask.result, once: onceTask.result, cycle: cycleTask.result }
     : { lots: runs.lots, once: runs.once, cycle: runs.cycle };
+  const tankLive = useTankData();
+  const tankData = live ? tankLive.data : runs.tank ?? null;
   const doc: LessonDoc = {
     form: "handbook",
     title: "Experiments in thermodynamics",
@@ -167,9 +242,15 @@ export function ThermoExperimentsTool({ runs }: { runs?: ExperimentRuns } = {}):
     limits: EXPERIMENTS_LIMITS,
     blocks: experimentsBlocks({
       piston: <PistonBench {...(live ? {} : { preset: runs.piston ?? undefined })} />,
-      problems: <Problems runs={problemRuns}
-        busy={live && (lotsTask.busy || onceTask.busy || cycleTask.busy)}
-        err={live ? lotsTask.err ?? onceTask.err ?? cycleTask.err : null} />,
+      tank: <TankBench {...(live ? {} : runs.tank ? { preset: runs.tank } : {})} />,
+      problems: (
+        <Stack gap="md">
+          <Problems runs={problemRuns}
+            busy={live && (lotsTask.busy || onceTask.busy || cycleTask.busy)}
+            err={live ? lotsTask.err ?? onceTask.err ?? cycleTask.err : null} />
+          <TankProblems data={tankData} busy={live && tankLive.busy} err={live ? tankLive.err : null} />
+        </Stack>
+      ),
     }),
   };
   return <LessonDocument tool="thermo-experiments" doc={doc} />;

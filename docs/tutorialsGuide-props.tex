@@ -7697,6 +7697,62 @@ VALIDATED: the property surface is held by steam01\_if97\_verification against t
 \goldrow{diag}{plateau}{psat\_to\_Pa}{8000000.0883}
 \end{tutgolden}
 
+\clearpage
+\tutentry{steam05\_rigid\_tank\_isochore}{tutorials/props/steam/steam05\_rigid\_tank\_isochore}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{dome}\\[-1pt]{\tiny steamTables}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{fill150\_650}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{fill150\_700}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{fill150\_750}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{fill322\_650}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{fill322\_700}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{fill322\_750}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{fill500\_650}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{fill500\_700}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{fill500\_750}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{fill700\_590}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{fill700\_650}\\[-1pt]{\tiny referenceEoS}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A sealed tank of water heated at constant volume: the saturation line of IAPWS-IF97 from 100 degC to 373.9 degC and the single-phase continuation on IAPWS-95 at three fills, the numbers behind the sealed-tank experiment of the chapter thermo-experiments.}
+\begin{tutnarrative}
+what a sealed tank of water does when heated.
+
+A rigid, sealed tank holds water and its vapour (no air). Its mean density is fixed by how full it is, and heating it moves the state along a line of constant specific volume. Two parts of the line are read from the engine:
+
+`dome` -- the saturation line of IAPWS-IF97 (R7-97(2012)) from 100 degC to 373.9 degC, 111 points: T, psat, v\_f, v\_g, h\_f, h\_g, s\_f, s\_g, h\_fg. While two phases remain the state of the tank at (T, v) lies on the line between the saturated legs, so these columns feed every fill (the lever rule is the page's arithmetic, shown on the page). `fillNNN\_TTT` -- the single-phase continuation, IAPWS-95 (Wagner and Pruss 2002) at the tank's mean density NNN kg/m3 and the temperature TTT K above the critical temperature: p and u of the state. Three fills are run: 150 kg/m3 (below the critical density, 322 kg/m3 in src/thermo/iapws/IF97.H), 322 kg/m3 (the critical fill) and 500 kg/m3 (above it), at 650, 700 and 750 K; and 700 kg/m3 at 590 and 650 K (a liquid-full vessel, the problem of the page).
+
+THE IDEA. Whether the liquid level rises until the tank is liquid-full or falls until it is dry is decided by one number, the mean density against the critical density. Only a tank filled to the critical density passes through the critical point.
+
+TWO FORMULATIONS. The dome is IF97 and the continuation is IAPWS-95. The operations `joinIF97` and `joinIAPWS95` give the saturation pressure of the two at the same temperature (640 K, near the joins of the 150 and 500 kg/m3 fills), so the page can print the two together.
+
+VALIDATED: the dome is the surface held by steam01\_if97\_verification against the release's printed tables; the continuation by refEoS01\_iapws95\_verification at the equation's own check values. This case adds no printed value. Its golden rows pin that the numbers have not moved, never that they are right.
+
+\end{tutnarrative}
+\tutreadme{choupoProps on water. A rigid, sealed tank holds water and its vapour (no air); its mean density is how full it is, and heating moves the state along a line of constant specific volume. The case gives the two parts of that line the EduTool thermo-experiments (Experiment 2, the sealed tank) draws:}
+\tutreadme{$\ast$ dome (steamTables, IAPWS-IF97): the saturation line from 100 degC to 373.9 degC, 111 rows: T, psat, v\_f, v\_g, h\_f, h\_g, s\_f, s\_g, h\_fg. While two phases remain the tank is a mixture of the two saturated legs, and these columns feed every fill. $\ast$ fill<rho>\_<T> (referenceEoS, IAPWS-95): the single-phase state at the mean density rho and temperature T after the last phase is gone: p, u. Fills of 150, 322 and 500 kg/m3 at 650, 700 and 750 K, and 700 kg/m3 (a liquid-full vessel) at 590 and 650 K. $\ast$ joinIF97 and joinIAPWS95: the saturation pressure of the two formulations at 640 K.}
+\tutreadme{1. Whether the liquid level rises until the tank is liquid-full or falls until it is dry is decided by one number, the mean density against the critical density (322 kg/m3 in src/thermo/iapws/IF97.H). Only a tank filled to the critical density passes through the critical point. 2. While two phases remain, the pressure is the saturation pressure of the temperature, the same for every fill; the fills differ only in what the heat does to the level. 3. The page's lever rule x = (v - v\_f)/(v\_g - v\_f), level = (1 - x) v\_f / v and u = (1 - x) u\_f + x u\_g are arithmetic on these rows, marked page on the screen.}
+\tutreadme{Read the rows of expected: the point count and the end pressures of dome, the p and u of each fill<rho>\_<T>, and the two psat rows at 640 K. The page's test holds the lever rule, the common pressure and the agreement of the two formulations on the recorded run.}
+\tutreadme{No air; uniform temperature; equilibrium at every instant. The dome is IF97 and the continuation IAPWS-95, announced on the page with the pressure of both at one temperature.}
+\begin{tutgolden}
+\goldrow{diag}{dome}{n\_points}{111}
+\goldrow{diag}{dome}{psat\_from\_Pa}{101417.977921}
+\goldrow{diag}{dome}{psat\_to\_Pa}{22051673.3133}
+\goldrow{diag}{fill150\_650}{T}{650}
+\goldrow{diag}{fill150\_650}{checkValues}{81}
+\goldrow{diag}{fill150\_650}{checksReproduced}{81}
+\goldrow{diag}{fill150\_650}{cp}{17004.4773004}
+\goldrow{diag}{fill150\_650}{cv}{3503.84750627}
+\goldrow{diag}{fill150\_650}{g}{-787300.455175}
+\goldrow{diag}{fill150\_650}{h}{2536633.61415}
+\goldrow{diag}{fill150\_650}{p}{21098325.4246}
+\goldrow{diag}{fill150\_650}{phi}{0.677976587808}
+\goldrow{diag}{fill150\_650}{rho}{150}
+\goldrow{diag}{fill150\_650}{s}{5113.74472203}
+\goldmore{158}
+\end{tutgolden}
+
 \subsection{thermo}
 \grouptheory{thermo}
 \clearpage
