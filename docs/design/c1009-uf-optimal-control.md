@@ -493,3 +493,16 @@ list of numbers the user sees twice checked, no screen claimed as seen.
 * **Refactor `choupoBatch`'s `main` into a callable campaign for E3**: right in
   the long run, not the smallest request; left to the engine session's
   judgement after S0.
+
+## Owner's answer to Q1 (2026-12-20)
+
+Vítor: every year the students receive NEW conditions, so that they have to
+think.  Architect's decision: the chapter does not ship one year's accepted
+ranges as the answer.  The conditions (feed volume and concentrations, salt
+and PEG targets, pressure window, batch time, prices) are the case's DECLARED
+inputs; the page lets the conditions be changed and the engine computes the
+answer for whatever conditions are set; the student's answer is checked
+against the engine's own result for those conditions (with its uncertainty
+band from the fit), not against a typed range.  The course's current ranges
+stay out of the repository.  Q2 is moot until bench tables of new reports are
+supplied.
