@@ -204,9 +204,9 @@ export const STACK_STEPS: readonly LessonStep[] = [
     title: "Plume rise: Briggs' buoyancy flux",
     body: "Hot gas leaves the stack lighter than the surrounding air and keeps "
       + "rising after it leaves.  The strength of the push is the buoyancy "
-      + "{@flux|flux}, built from the exit velocity, the diameter and the temperature "
+      + "flux, built from the exit velocity, the diameter and the temperature "
       + "excess of the gas.  Briggs gave the final rise in neutral and "
-      + "unstable air in two regimes, split at a flux of 55 m4/s3, and in "
+      + "unstable air in two regimes, split at a buoyancy flux of 55 m4/s3, and in "
       + "stable air a third law, because the stratification of stable air resists "
       + "the rise.  The effective height is the stack height plus the "
       + "rise, and it is the effective height that enters the plume "
@@ -217,9 +217,9 @@ export const STACK_STEPS: readonly LessonStep[] = [
       + "guide (see the sources).",
     formula: String.raw`F=\frac{g\,v_s\,d^{2}\,(T_s-T_a)}{4\,T_s}`,
     derivation: [
-      { step: "Neutral and unstable air, A to D, flux below 55 m4/s3:",
+      { step: "Neutral and unstable air, A to D, buoyancy flux below 55 m4/s3:",
         eq: String.raw`\Delta h=\frac{21.425\,F^{3/4}}{u}` },
-      { step: "Neutral and unstable air, flux of 55 m4/s3 or more:",
+      { step: "Neutral and unstable air, buoyancy flux of 55 m4/s3 or more:",
         eq: String.raw`\Delta h=\frac{38.71\,F^{3/5}}{u}` },
       { step: "Stable air, E and F, with the stability parameter s made of "
           + "the potential-temperature gradient:",

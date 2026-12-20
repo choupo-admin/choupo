@@ -3,7 +3,7 @@
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 216,
   "linkCount": 1357,
-  "chapterCount": 154,
+  "chapterCount": 153,
   "concepts": [
     {
       "id": "exact-differential",
@@ -4565,7 +4565,9 @@
         "flux",
         "fluxes"
       ],
-      "not": [],
+      "not": [
+        "buoyancy flux"
+      ],
       "tool": "local-balance",
       "toolLabel": "Local balances and fluxes",
       "key": "the-balance-on-a-differential-volume",
@@ -4645,10 +4647,6 @@
         },
         {
           "tool": "pool-fire",
-          "marks": 1
-        },
-        {
-          "tool": "stack-dispersion",
           "marks": 1
         },
         {
@@ -8057,7 +8055,7 @@
         },
         {
           "tool": "economics-errors",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "plant-running-cost",
@@ -14606,17 +14604,6 @@
       ]
     },
     {
-      "tool": "stack-dispersion",
-      "label": "stack-dispersion",
-      "homes": 0,
-      "marks": [
-        {
-          "concept": "flux",
-          "in": "Plume rise: Briggs' buoyancy flux"
-        }
-      ]
-    },
-    {
       "tool": "materials",
       "label": "materials",
       "homes": 0,
@@ -14818,6 +14805,10 @@
         {
           "concept": "operating-cost",
           "in": "Tax on taxable income"
+        },
+        {
+          "concept": "working-capital",
+          "in": "Three rules for the working capital"
         },
         {
           "concept": "internal-rate-of-return",
