@@ -1,0 +1,216 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  eosLadder01 --- one state, four equations: SRK, Peng-Robinson, PC-SAFT and
+  the reference equation of the substance, at seven states of methane and
+  water.  Each state is three propertyPoint operations (one per cubic or
+  PC-SAFT, the equation chosen by a per-operation `thermo {}` block) and one
+  referenceEoS operation at the same T and p.  `v_molar` is the vapour (or
+  single) root, `v_molar_liq` the liquid root; the reference prints its own
+  density in kg/m3.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        ch4_300K_10bar_srk;
+        type        propertyPoint;
+        state       { T 300 K;  P 10 bar;  composition { CH4 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name        ch4_300K_10bar_pr;
+        type        propertyPoint;
+        state       { T 300 K;  P 10 bar;  composition { CH4 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name        ch4_300K_10bar_pcsaft;
+        type        propertyPoint;
+        state       { T 300 K;  P 10 bar;  composition { CH4 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PCSAFT; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name     ch4_300K_10bar_ref;
+        type     referenceEoS;
+        equation SetzmannWagner1991;
+        state    { T 300 K; p 10 bar; }
+        output   { file ch4_300K_10bar_ref.csv; }
+    }
+    {
+        name        ch4_195K_50bar_srk;
+        type        propertyPoint;
+        state       { T 195 K;  P 50 bar;  composition { CH4 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name        ch4_195K_50bar_pr;
+        type        propertyPoint;
+        state       { T 195 K;  P 50 bar;  composition { CH4 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name        ch4_195K_50bar_pcsaft;
+        type        propertyPoint;
+        state       { T 195 K;  P 50 bar;  composition { CH4 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PCSAFT; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name     ch4_195K_50bar_ref;
+        type     referenceEoS;
+        equation SetzmannWagner1991;
+        state    { T 195 K; p 50 bar; }
+        output   { file ch4_195K_50bar_ref.csv; }
+    }
+    {
+        name        ch4_120K_10bar_srk;
+        type        propertyPoint;
+        state       { T 120 K;  P 10 bar;  composition { CH4 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
+        properties  ( Z v_molar v_molar_liq );
+    }
+    {
+        name        ch4_120K_10bar_pr;
+        type        propertyPoint;
+        state       { T 120 K;  P 10 bar;  composition { CH4 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } } }
+        properties  ( Z v_molar v_molar_liq );
+    }
+    {
+        name        ch4_120K_10bar_pcsaft;
+        type        propertyPoint;
+        state       { T 120 K;  P 10 bar;  composition { CH4 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PCSAFT; } } }
+        properties  ( Z v_molar v_molar_liq );
+    }
+    {
+        name     ch4_120K_10bar_ref;
+        type     referenceEoS;
+        equation SetzmannWagner1991;
+        state    { T 120 K; p 10 bar; }
+        output   { file ch4_120K_10bar_ref.csv; }
+    }
+    {
+        name        water_450K_1bar_srk;
+        type        propertyPoint;
+        state       { T 450 K;  P 1 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name        water_450K_1bar_pr;
+        type        propertyPoint;
+        state       { T 450 K;  P 1 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name        water_450K_1bar_pcsaft;
+        type        propertyPoint;
+        state       { T 450 K;  P 1 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PCSAFT; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name     water_450K_1bar_ref;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 450 K; p 1 bar; }
+        output   { file water_450K_1bar_ref.csv; }
+    }
+    {
+        name        water_298K_1bar_srk;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 1 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
+        properties  ( Z v_molar v_molar_liq );
+    }
+    {
+        name        water_298K_1bar_pr;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 1 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } } }
+        properties  ( Z v_molar v_molar_liq );
+    }
+    {
+        name        water_298K_1bar_pcsaft;
+        type        propertyPoint;
+        state       { T 298.15 K;  P 1 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PCSAFT; } } }
+        properties  ( Z v_molar v_molar_liq );
+    }
+    {
+        name     water_298K_1bar_ref;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 298.15 K; p 1 bar; }
+        output   { file water_298K_1bar_ref.csv; }
+    }
+    {
+        name        water_600K_150bar_srk;
+        type        propertyPoint;
+        state       { T 600 K;  P 150 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
+        properties  ( Z v_molar v_molar_liq );
+    }
+    {
+        name        water_600K_150bar_pr;
+        type        propertyPoint;
+        state       { T 600 K;  P 150 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } } }
+        properties  ( Z v_molar v_molar_liq );
+    }
+    {
+        name        water_600K_150bar_pcsaft;
+        type        propertyPoint;
+        state       { T 600 K;  P 150 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PCSAFT; } } }
+        properties  ( Z v_molar v_molar_liq );
+    }
+    {
+        name     water_600K_150bar_ref;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 600 K; p 150 bar; }
+        output   { file water_600K_150bar_ref.csv; }
+    }
+    {
+        name        water_650K_230bar_srk;
+        type        propertyPoint;
+        state       { T 650 K;  P 230 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name        water_650K_230bar_pr;
+        type        propertyPoint;
+        state       { T 650 K;  P 230 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name        water_650K_230bar_pcsaft;
+        type        propertyPoint;
+        state       { T 650 K;  P 230 bar;  composition { water 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PCSAFT; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name     water_650K_230bar_ref;
+        type     referenceEoS;
+        equation IAPWS95;
+        state    { T 650 K; p 230 bar; }
+        output   { file water_650K_230bar_ref.csv; }
+    }
+);
