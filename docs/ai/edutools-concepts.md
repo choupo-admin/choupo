@@ -2,17 +2,20 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 203 concepts, each with one home section, and 1316 links to them from the prose of 153 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 206 concepts, each with one home section, and 1326 links to them from the prose of 154 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
 | Exact differential (`exact-differential`) | state function, function of state | `thermodynamic-system`: State functions and path quantities: d and δ (`step=state-functions-and-path-quantities-d-and-δ`) | 2 chapters |
 | Path quantity (`path-quantity`) | inexact differential, path function | `thermodynamic-system`: State functions and path quantities: d and δ (`step=state-functions-and-path-quantities-d-and-δ`) | 1 chapters |
-| Vapour-compression cycle (`vapour-compression-cycle`) | vapour compression cycle, refrigeration cycle | `heat-pump-cycle`: Why the fluid boils cold and condenses hot (`step=why-the-fluid-boils-cold-and-condenses-hot`) | 2 chapters |
-| Throttling (`throttling`) | expansion valve | `heat-pump-cycle`: The four devices (`step=the-four-devices`) | 4 chapters |
-| Coefficient of performance (`coefficient-of-performance`) | COP | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 2 chapters |
-| Heat pump (`heat-pump`) | - | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 3 chapters |
+| Vapour-compression cycle (`vapour-compression-cycle`) | vapour compression cycle, refrigeration cycle | `heat-pump-cycle`: Why the fluid boils cold and condenses hot (`step=why-the-fluid-boils-cold-and-condenses-hot`) | 3 chapters |
+| Throttling (`throttling`) | expansion valve | `heat-pump-cycle`: The four devices (`step=the-four-devices`) | 5 chapters |
+| Coefficient of performance (`coefficient-of-performance`) | COP | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 3 chapters |
+| Heat pump (`heat-pump`) | - | `heat-pump-cycle`: What the work buys: the coefficient of performance (`step=what-the-work-buys-the-coefficient-of-performance`) | 4 chapters |
 | Temperature lift (`temperature-lift`) | - | `heat-pump-cycle`: The best a machine could do: the Carnot bound (`step=the-best-a-machine-could-do-the-carnot-bound`) | 1 chapters |
+| Absorption refrigeration (`absorption-refrigeration`) | absorption chiller, absorption machine | `cold-from-heat`: Absorption: dissolve, pump, boil out (`step=absorption-dissolve-pump-boil-out`) | 1 chapters |
+| Heat ratio (`heat-ratio`) | thermal coefficient of performance | `cold-from-heat`: What the heat costs: the heat ratio (`step=what-the-heat-costs-the-heat-ratio`) | 0 chapters |
+| Steam-jet refrigeration (`steam-jet-refrigeration`) | steam jet refrigeration, steam jet machine | `cold-from-heat`: The steam jet: an ejector for a compressor (`step=the-steam-jet-an-ejector-for-a-compressor`) | 0 chapters |
 | Antoine equation (`antoine-equation`) | Antoine | `property-origins`: Correlated values: vapour pressure and the acentric factor (`step=correlated-values-vapour-pressure-and-the-acentric-factor`) | 4 chapters |
 | Poynting factor (`poynting-factor`) | Poynting correction, Poynting | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 6 chapters |
 | Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 8 chapters |
@@ -42,7 +45,7 @@ There are 203 concepts, each with one home section, and 1316 links to them from 
 | Pair parameter (`pair-parameter`) | pair parameters, binary interaction parameter | `choosing-a-model`: What each family asks, and what the catalogue holds (`step=what-each-family-asks-and-what-the-catalogue-holds`) | 1 chapters |
 | Predictive model (`predictive-model`) | predictive models | `choosing-a-model`: What each family asks, and what the catalogue holds (`step=what-each-family-asks-and-what-the-catalogue-holds`) | 1 chapters |
 | Identifiability (`identifiability`) | identifiable | `choosing-a-model`: What one parameter buys, and whether the data can fix it (`step=what-one-parameter-buys-and-whether-the-data-can-fix-it`) | 0 chapters |
-| Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 15 chapters |
+| Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 16 chapters |
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 1 chapters |
 | Trouton's rule (`trouton-rule`) | entropy of vaporisation | `orders-of-magnitude`: Latent heat, boiling point and vapour pressure (`step=latent-heat-boiling-point-and-vapour-pressure`) | 0 chapters |
 | Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 4 chapters |
@@ -53,7 +56,7 @@ There are 203 concepts, each with one home section, and 1316 links to them from 
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 2 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 21 chapters |
 | Vapour pressure (`vapour-pressure`) | vapor pressure | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 33 chapters |
-| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapour, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 34 chapters |
+| Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapour, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 35 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 6 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 11 chapters |
 | Vapour quality (`vapour-quality`) | vapor quality, steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 4 chapters |
@@ -123,7 +126,7 @@ There are 203 concepts, each with one home section, and 1316 links to them from 
 | Total condenser (`total-condenser`) | total condensers | `column-system`: Reflux and the condenser (`step=reflux-and-the-condenser`) | 10 chapters |
 | Partial condenser (`partial-condenser`) | partial condensers | `column-system`: Reflux and the condenser (`step=reflux-and-the-condenser`) | 6 chapters |
 | Validity range (`validity-range`) | - | `fitted-model-limits`: Fitted parameters and their data (`step=fitted-parameters-and-their-data`) | 2 chapters |
-| Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 10 chapters |
+| Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 11 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 15 chapters |
 | Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 8 chapters |
 | Composition pinch (`composition-pinch`) | pinch | `fug`: Minimum reflux ratio: the Underwood equations (`step=minimum-reflux-ratio-the-underwood-equations`) | 7 chapters |
@@ -140,7 +143,7 @@ There are 203 concepts, each with one home section, and 1316 links to them from 
 | Transfer unit (`transfer-unit`) | transfer units, H_OG, N_OG | `transfer-unit`: Differential balance and the transfer unit (`step=differential-balance-and-the-transfer-unit`) | 4 chapters |
 | Two-film model (`two-film-model`) | two film model | `one-flux-many-units`: Two-film model of the interfacial flux (`step=two-film-model-of-the-interfacial-flux`) | 5 chapters |
 | Mass-transfer coefficient (`mass-transfer-coefficient`) | mass-transfer coefficients, film coefficient, film coefficients | `one-flux-many-units`: Film coefficients and their driving forces (`step=film-coefficients-and-their-driving-forces`) | 20 chapters |
-| Henry's law (`henry-law`) | Henry constant, Henry's constant | `one-flux-many-units`: Henry's law constants (`step=henry-s-law-constants`) | 5 chapters |
+| Henry's law (`henry-law`) | Henry constant, Henry's constant | `one-flux-many-units`: Henry's law constants (`step=henry-s-law-constants`) | 6 chapters |
 | Overall mass-transfer coefficient (`overall-mass-transfer-coefficient`) | overall mass-transfer coefficients, overall mass transfer coefficient | `one-flux-many-units`: Overall coefficients (`step=overall-coefficients`) | 2 chapters |
 | Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 2 chapters |
 | Enhancement factor (`enhancement-factor`) | - | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 1 chapters |

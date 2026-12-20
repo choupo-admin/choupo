@@ -1178,6 +1178,17 @@ are marked engine, page or record.  The live path runs on the WebAssembly engine
 Theory: Section~\ref{sec:heat-pump-cycle}.
 \declaredanchor{sec:heat-pump-cycle}
 
+\subsection*{Cold from heat \quad(\code{tool=cold-from-heat})}\label{sec:edu-cold-from-heat}
+A handbook chapter (C776, slice B1, reduced form), live: whether spare steam can make cold.  It opens with the answer, yes, in two ways (an absorption machine and a steam jet),
+and the reversible bound of a heat-driven refrigerator from three temperatures (the steam supply and the cooling-water return from the utility records, the cold level from the run).  One
+engine run of \code{steady/power/heatPump02\_water\_vacuum\_cycle} (water as the refrigerant between 5 and 40 degrees Celsius, under vacuum) gives the cold, the compressor's kilowatts, and,
+on a separate line, the watts a pump takes to lift the same mass of liquid across the same two pressures: the idea absorption is built on.  The absorption machine is a drawing with a box that quotes the two catalogue records of its working
+pairs (lithium bromide as a 25~$^\circ$C Pitzer pair, ammonia as a dilute Henry constant) and says why the page shows no number of one; a test holds that no heat ratio of an absorption machine appears without a reference id.  The steam jet reads the Laval chapter's own ejector function at its motive
+steam; the heat ratio built on it is marked mixed origin and carries the dry-perfect-gas bias.  A table sets the three machines side by side, a quiz of four and three problems with worked solutions close the page.
+Rows are marked engine, page, reference or assumption.  The live path runs on the WebAssembly engine; the tests read a recorded native run.
+Theory: Section~\ref{sec:cold-from-heat}.
+\declaredanchor{sec:cold-from-heat}
+
 \subsection*{Experiments in thermodynamics \quad(\code{tool=thermo-experiments})}\label{sec:edu-thermo-experiments}
 The last chapter of the Thermodynamics family (C679), written as a handbook chapter.  Each experiment is one apparatus with the same six
 parts: the apparatus drawn from the numbers of a run, a prediction typed first (one number; never locked, never graded, never stored; the

@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 203,
-  "linkCount": 1316,
-  "chapterCount": 153,
+  "conceptCount": 206,
+  "linkCount": 1326,
+  "chapterCount": 154,
   "concepts": [
     {
       "id": "exact-differential",
@@ -68,6 +68,10 @@
           "marks": 1
         },
         {
+          "tool": "cold-from-heat",
+          "marks": 1
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         }
@@ -86,6 +90,10 @@
       "key": "the-four-devices",
       "title": "The four devices",
       "linkedFrom": [
+        {
+          "tool": "cold-from-heat",
+          "marks": 1
+        },
         {
           "tool": "utilities-heat-quality",
           "marks": 1
@@ -118,6 +126,10 @@
       "title": "What the work buys: the coefficient of performance",
       "linkedFrom": [
         {
+          "tool": "cold-from-heat",
+          "marks": 2
+        },
+        {
           "tool": "column-exergy-heat-pump",
           "marks": 1
         },
@@ -139,6 +151,10 @@
       "key": "what-the-work-buys-the-coefficient-of-performance",
       "title": "What the work buys: the coefficient of performance",
       "linkedFrom": [
+        {
+          "tool": "cold-from-heat",
+          "marks": 1
+        },
         {
           "tool": "column-case-study",
           "marks": 1
@@ -170,6 +186,57 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "absorption-refrigeration",
+      "name": "Absorption refrigeration",
+      "terms": [
+        "absorption refrigeration",
+        "absorption chiller",
+        "absorption machine"
+      ],
+      "not": [],
+      "tool": "cold-from-heat",
+      "toolLabel": "Cold from heat",
+      "key": "absorption-dissolve-pump-boil-out",
+      "title": "Absorption: dissolve, pump, boil out",
+      "linkedFrom": [
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "heat-ratio",
+      "name": "Heat ratio",
+      "terms": [
+        "heat ratio",
+        "thermal coefficient of performance"
+      ],
+      "not": [
+        "specific heat ratio"
+      ],
+      "tool": "cold-from-heat",
+      "toolLabel": "Cold from heat",
+      "key": "what-the-heat-costs-the-heat-ratio",
+      "title": "What the heat costs: the heat ratio",
+      "linkedFrom": []
+    },
+    {
+      "id": "steam-jet-refrigeration",
+      "name": "Steam-jet refrigeration",
+      "terms": [
+        "steam-jet refrigeration",
+        "steam jet refrigeration",
+        "steam jet machine"
+      ],
+      "not": [],
+      "tool": "cold-from-heat",
+      "toolLabel": "Cold from heat",
+      "key": "the-steam-jet-an-ejector-for-a-compressor",
+      "title": "The steam jet: an ejector for a compressor",
+      "linkedFrom": []
     },
     {
       "id": "antoine-equation",
@@ -1372,6 +1439,10 @@
       "title": "Estimate, then compute",
       "linkedFrom": [
         {
+          "tool": "cold-from-heat",
+          "marks": 1
+        },
+        {
           "tool": "what-is-temperature",
           "marks": 1
         },
@@ -2114,6 +2185,10 @@
         },
         {
           "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "cold-from-heat",
           "marks": 1
         },
         {
@@ -5308,6 +5383,10 @@
       "title": "Pitzer equations",
       "linkedFrom": [
         {
+          "tool": "cold-from-heat",
+          "marks": 1
+        },
+        {
           "tool": "local-composition",
           "marks": 1
         },
@@ -6022,6 +6101,10 @@
       "key": "henry-s-law-constants",
       "title": "Henry's law constants",
       "linkedFrom": [
+        {
+          "tool": "cold-from-heat",
+          "marks": 1
+        },
         {
           "tool": "mixture-equilibrium",
           "marks": 1
@@ -8366,6 +8449,49 @@
         {
           "concept": "subcooling",
           "in": "Saturated exits unless a knob says otherwise"
+        }
+      ]
+    },
+    {
+      "tool": "cold-from-heat",
+      "label": "Cold from heat",
+      "homes": 3,
+      "marks": [
+        {
+          "concept": "heat-pump",
+          "in": "Yes: heat can drive a refrigerator, in two ways"
+        },
+        {
+          "concept": "coefficient-of-performance",
+          "in": "Yes: heat can drive a refrigerator, in two ways"
+        },
+        {
+          "concept": "vapour-compression-cycle",
+          "in": "The compressor is the expensive part: a liquid is cheap to pump"
+        },
+        {
+          "concept": "throttling",
+          "in": "Absorption: dissolve, pump, boil out"
+        },
+        {
+          "concept": "coefficient-of-performance",
+          "in": "What the heat costs: the heat ratio"
+        },
+        {
+          "concept": "order-of-magnitude",
+          "in": "The steam jet: an ejector for a compressor"
+        },
+        {
+          "concept": "pitzer-equations",
+          "in": "Absorption is drawn, and no number is shown"
+        },
+        {
+          "concept": "henry-law",
+          "in": "Absorption is drawn, and no number is shown"
+        },
+        {
+          "concept": "saturation",
+          "in": "Ideal exchangers"
         }
       ]
     },
@@ -11416,6 +11542,10 @@
         },
         {
           "concept": "heat-pinch",
+          "in": "Heat recovery before the cold utility"
+        },
+        {
+          "concept": "absorption-refrigeration",
           "in": "Heat recovery before the cold utility"
         },
         {

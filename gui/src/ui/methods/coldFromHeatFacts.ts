@@ -1,0 +1,156 @@
+/*---------------------------------------------------------------------------*\
+       \|/       C hemicals     | Open-source, glass-box chemical process simulator
+      \\|//      H eat-transfer | https://choupo.org
+     \\\|///     O perations    |
+      \\|//      U nits         | Copyright (C) 2026 Vítor Geraldes
+       \|/       P roperties    | Licence: GPL-3.0-or-later
+        |        O ptimization  |
+       /|\                      |
+-------------------------------------------------------------------------------
+    SPDX-License-Identifier: GPL-3.0-or-later
+    Credit and attribution: see AUTHORS
+    Required legal notices:  see NOTICE
+\*---------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  coldFromHeatFacts -- what the chapter "Cold from heat" (tool id `cold-from-heat`;
+  BACKLOG C776, slice B1; design docs/design/c776-heat-pumps-and-cold-from-steam.md,
+  chapter B) reads from its one engine run, and the arithmetic the page does on it,
+  as pure functions.
+
+  ENGINE.  One run: steady/power/heatPump02_water_vacuum_cycle, water on IAPWS-IF97
+  between 5 and 40 degC round expansionValve -> evaporator -> compressor ->
+  condenser, with two separate lines beside the loop: liquidPump (the SAME mass of
+  liquid lifted across the same two pressures) and motiveBoiler (liquid at the
+  condensing temperature raised to the motive steam of the Laval chapter's ejector).
+  From it: the unit kpis (W_shaft_kW, W_shaft, Q_kW, Tsat) and the stream rows
+  (T, P, F_mass, H_kW).
+
+  REFERENCE.  The Laval chapter's ejector function `ejectorEntrainment` and its
+  recorded steam heat capacity are IMPORTED, never copied; the motive state is that
+  chapter's own (JET_MOTIVE_P, MOTIVE_T_K).  That function is a dry perfect-gas
+  model with assumed efficiencies: a number it returns is a number of THAT model.
+
+  PAGE.  Specific energies (a kW over a kg/s), the ratio of the compressor's work to
+  the pump's, the reversible bound of a heat-driven refrigerator (the two Carnot
+  factors the earlier chapters founded), the heat ratio of the steam jet (the
+  evaporator's kJ/kg times the model's entrainment ratio over the boiler's kJ/kg:
+  a mixed-origin number, said so).  No physics is computed here, and NO heat ratio
+  of an absorption machine appears in this module.
+\*---------------------------------------------------------------------------*/
+
+import type { RunResult } from "../../adapters/SolverAdapter.js";
+import { COMPRESSOR, CONDENSER, EVAPORATOR, VALVE, boundaryResidual, energy, kpi, loopSum, state } from "./heatPumpCycleFacts.js";
+import { JET_MOTIVE_P, MOTIVE_T_K } from "./LavalNozzleTool.js";
+import {
+  EJECTOR_ETA, ENGINE_GAS, cpAt, ejectorEntrainment, gammaOfCp, recordedCp, type EjectorInput,
+} from "./lavalNozzle.js";
+import { carnotFactor, UTILITY_LEVELS } from "./utilitiesHeatMath.js";
+
+export const COLD_WITNESS = "steady/power/heatPump02_water_vacuum_cycle";
+export { COMPRESSOR, CONDENSER, EVAPORATOR, VALVE, boundaryResidual, energy, kpi, loopSum, state };
+
+/** The two lines beside the loop, as the case's flowsheetDict names them. */
+export const PUMP = { unit: "liquidPump", inlet: "coldLiquid", outlet: "pumpedLiquid" } as const;
+export const BOILER = { unit: "motiveBoiler", inlet: "boilerFeed", outlet: "motiveSteam" } as const;
+
+const all = (...v: (number | null)[]): boolean => v.every((x) => x !== null);
+
+/** ENGINE: the pump's shaft work, W (the engine's `W_shaft` kpi is in watts). */
+export const pumpWork_W = (r: RunResult | null | undefined): number | null => kpi(r, PUMP.unit, "W_shaft");
+
+/** PAGE: the heat picked up per kg of refrigerant, kJ/kg (the evaporator's duty over the loop's mass flow). */
+export function coldPerKg(r: RunResult | null | undefined): number | null {
+  const q = energy(r).Qe, m = state(r, EVAPORATOR.outlet).m;
+  return all(q, m) && m! > 0 ? q! / m! : null;
+}
+
+/** PAGE: the shaft work per kg of refrigerant, kJ/kg, of the compressor. */
+export function compressionPerKg(r: RunResult | null | undefined): number | null {
+  const w = energy(r).W, m = state(r, COMPRESSOR.outlet).m;
+  return all(w, m) && m! > 0 ? w! / m! : null;
+}
+
+/** PAGE: the compressor's shaft work over the pump's, the same mass across the same two pressures (a ratio of two engine powers). */
+export function liftCostRatio(r: RunResult | null | undefined): number | null {
+  const w = energy(r).W, p = pumpWork_W(r);
+  return all(w, p) && p! > 0 ? (w! * 1000) / p! : null;
+}
+
+/** PAGE: the pressure ratio the lift spans, high over low, from the two streams the engine printed. */
+export function pressureRatio(r: RunResult | null | undefined): number | null {
+  const lo = state(r, VALVE.outlet).P, hi = state(r, VALVE.inlet).P;
+  return all(lo, hi) && lo! > 0 ? hi! / lo! : null;
+}
+
+/** The three temperatures of the reversible bound (K): the heat source, the surroundings (where heat is
+ *  rejected) and the cold level.  The first two are rows of the utility records the earlier chapters read
+ *  (UTILITY_LEVELS: steamLP supply, coolingWater return); the third is the evaporator's printed saturation temperature. */
+export interface BoundTemperatures { Tg: number; T0: number; Te: number }
+export function boundTemperatures(r: RunResult | null | undefined): BoundTemperatures | null {
+  const steam = UTILITY_LEVELS.find((u) => u.name === "steamLP"), water = UTILITY_LEVELS.find((u) => u.name === "coolingWater");
+  const Te = kpi(r, EVAPORATOR.unit, "Tsat");
+  return steam && water && Te !== null ? { Tg: steam.tIn, T0: water.tOut, Te } : null;
+}
+
+/** PAGE: the heat ratio of a reversible heat-driven refrigerator, (1 - T0/Tg) Te / (T0 - Te): a heat engine between
+ *  the source and the surroundings driving a reversible refrigerator between the cold level and the surroundings.
+ *  The two factors are those of the earlier chapters; the product is the bound of this chapter. */
+export function reversibleHeatRatio(t: BoundTemperatures | null): number | null {
+  return t && t.T0 > t.Te && t.Tg > t.T0 ? carnotFactor(t.Tg, t.T0) * (t.Te / (t.T0 - t.Te)) : null;
+}
+
+/** PAGE: the two factors of the bound, for the table of the step. */
+export function boundFactors(t: BoundTemperatures | null): { engine: number | null; refrigerator: number | null } {
+  return t && t.T0 > t.Te && t.Tg > t.T0
+    ? { engine: carnotFactor(t.Tg, t.T0), refrigerator: t.Te / (t.T0 - t.Te) }
+    : { engine: null, refrigerator: null };
+}
+
+/** PAGE: the heat the boiler supplies per kg of motive steam, kJ/kg (the boiler's duty over the steam's mass flow). */
+export function boilerPerKg(r: RunResult | null | undefined): number | null {
+  const q = kpi(r, BOILER.unit, "Q_kW"), m = state(r, BOILER.outlet).m;
+  return all(q, m) && m! > 0 ? q! / m! : null;
+}
+
+/** The ejector's input as the Laval chapter builds it: ITS motive state and efficiencies, its recorded heat
+ *  capacity of steam for k, the suction state from the engine's cold vapour. */
+export function jetInput(r: RunResult | null | undefined): EjectorInput | null {
+  const motive = state(r, BOILER.outlet), suction = state(r, EVAPORATOR.outlet);
+  if (!all(motive.T, motive.P, suction.T, suction.P)) return null;
+  const k = gammaOfCp(cpAt(recordedCp("steam"), motive.T!));
+  return { k, MW: ENGINE_GAS.steam.MW, Pm: motive.P!, Tm: motive.T!, Ps: suction.P!, Ts: suction.T!, ...EJECTOR_ETA };
+}
+
+/** The Laval chapter's own motive state, for the test that holds the run's boiler to it. */
+export const LAVAL_MOTIVE = { P: JET_MOTIVE_P, T: MOTIVE_T_K } as const;
+
+/** MODEL (the Laval chapter's function): kg of cold vapour entrained per kg of motive steam at the run's pressure ratio. */
+export function jetEntrainment(r: RunResult | null | undefined): number | null {
+  const e = jetInput(r), cr = pressureRatio(r);
+  return e && cr !== null ? ejectorEntrainment(e, cr) : null;
+}
+
+/** PAGE (mixed origin): the heat ratio of the steam jet, w * (kJ of cold per kg of cold vapour) / (kJ of boiler heat per kg of motive steam). */
+export function jetHeatRatio(r: RunResult | null | undefined): number | null {
+  const w = jetEntrainment(r), c = coldPerKg(r), b = boilerPerKg(r);
+  return w !== null && all(c, b) && b! > 0 ? (w * c!) / b! : null;
+}
+
+/** PAGE: the compressor machine's COP of cooling on the same run (heat picked up over shaft work), by the one function. */
+export function compressorCop(r: RunResult | null | undefined): number | null {
+  const e = energy(r);
+  return all(e.Qe, e.W) ? e.Qe! / e.W! : null;
+}
+
+/** The two records the absorption box quotes, with the line each statement stands on.  gui/tests/coldFromHeat.test.ts
+ *  reads both files and holds every needle to its line. */
+export const ABSORPTION_RECORDS = [
+  { id: "libr", file: "data/standards/parameters/Pitzer/pairs/Li-Br.dat", line: 19, needle: "parameters",
+    says: "lithium bromide in water is a Pitzer pair: three coefficients (beta0, beta1, Cphi) with no temperature terms, fitted at 25 degC for dilute to moderate solutions" },
+  { id: "libr-source", file: "data/standards/parameters/Pitzer/pairs/Li-Br.dat", line: 29, needle: "Appelo, Parkhurst & Post",
+    says: "source of that pair: Appelo, Parkhurst and Post (2014)" },
+  { id: "nh3-range", file: "data/standards/parameters/Henry/NH3-water.dat", line: 37, needle: "Trange",
+    says: "ammonia in water is a Henry constant with a temperature range of 273 to 373 K" },
+  { id: "nh3-dilute", file: "data/standards/parameters/Henry/NH3-water.dat", line: 18, needle: "x_NH3 < 0.05",
+    says: "the record's own header: the linear form holds at the dilute end only" },
+] as const;

@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 162,
+      "chapterCount": 163,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -93,6 +93,12 @@
           "label": "Heat pump",
           "why": "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes.",
           "href": "/app/?workspace=methods&tool=heat-pump-cycle"
+        },
+        {
+          "tool": "cold-from-heat",
+          "label": "Cold from heat",
+          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
+          "href": "/app/?workspace=methods&tool=cold-from-heat"
         },
         {
           "tool": "two-roots",
@@ -1129,7 +1135,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 41,
+      "chapterCount": 42,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1184,6 +1190,12 @@
           "label": "Heat pump",
           "why": "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes.",
           "href": "/app/?workspace=methods&tool=heat-pump-cycle"
+        },
+        {
+          "tool": "cold-from-heat",
+          "label": "Cold from heat",
+          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
+          "href": "/app/?workspace=methods&tool=cold-from-heat"
         },
         {
           "tool": "two-roots",
@@ -1451,7 +1463,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "pure-fluid-states",
@@ -1470,6 +1482,12 @@
           "label": "Heat pump",
           "why": "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes.",
           "href": "/app/?workspace=methods&tool=heat-pump-cycle"
+        },
+        {
+          "tool": "cold-from-heat",
+          "label": "Cold from heat",
+          "why": "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model.",
+          "href": "/app/?workspace=methods&tool=cold-from-heat"
         }
       ],
       "toWrite": [],
@@ -4853,6 +4871,12 @@
       "referencedFrom": [
         "energy-integration"
       ]
+    },
+    {
+      "id": "cold-from-heat",
+      "home": "pure-fluids-cycles",
+      "family": "pure-fluids-cycles",
+      "referencedFrom": []
     },
     {
       "id": "thermo-experiments",

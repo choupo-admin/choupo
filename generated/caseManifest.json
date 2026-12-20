@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2164,
+  "cases": 2165,
   "witnesses": 16,
   "validationOp": 12,
-  "anchored": 51
+  "anchored": 52
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -33564,6 +33564,25 @@
    ],
    "hasGolden": true
   },
+  "tutorials/steady/power/heatPump02_water_vacuum_cycle": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "pump",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/steady/power/rankine01_water": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37483,6 +37502,7 @@
     "tutorials/steady/power/combined01_brayton_rankine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
+    "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine03_wet_exhaust",
@@ -37789,6 +37809,7 @@
     "tutorials/steady/power/brayton01_gas_turbine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
+    "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/rotating/compressor01_air",
     "tutorials/steady/rotating/compressor02_designspec_pout",
@@ -38437,6 +38458,7 @@
     "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
+    "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing"
    ],
@@ -38484,6 +38506,7 @@
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley",
     "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer",
+    "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/rotating/pump01_water",
@@ -38717,7 +38740,8 @@
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
     "tutorials/steady/flowsheets/valve_refusal_pressure_raise",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
-    "tutorials/steady/power/heatPump01_ammonia_cycle"
+    "tutorials/steady/power/heatPump01_ammonia_cycle",
+    "tutorials/steady/power/heatPump02_water_vacuum_cycle"
    ],
    "williamsOttoPlant": [
     "tutorials/ctrl/ctrl12_williams_otto",
@@ -41499,6 +41523,7 @@
     "tutorials/steady/power/combined01_brayton_rankine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
+    "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine03_wet_exhaust",

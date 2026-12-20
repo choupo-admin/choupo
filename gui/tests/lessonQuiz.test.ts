@@ -75,6 +75,7 @@ import { TANK_QUIZ, TANK_STEPS } from "../src/ui/methods/tankResponseLesson.js";
 import { LOGIC_STEPS } from "../src/ui/methods/logicAndMeasurementLesson.js";
 import { LOGIC_QUIZ } from "../src/ui/methods/logicAndMeasurementQuiz.js";
 import { HEATPUMP_QUIZ, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
+import { COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
 import { TankResponseTool } from "../src/ui/methods/TankResponseTool.js";
 import { LogicAndMeasurementTool } from "../src/ui/methods/LogicAndMeasurementTool.js";
 import { readFileSync, readdirSync } from "node:fs";
@@ -591,6 +592,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "heat-pump-cycle": {
     quiz: HEATPUMP_QUIZ, quizName: "HEATPUMP_QUIZ", lesson: HEATPUMP_STEPS, lessonName: "HEATPUMP_STEPS",
     file: "src/ui/methods/HeatPumpCycleTool.tsx",
+  },
+  "cold-from-heat": {
+    quiz: COLD_QUIZ, quizName: "COLD_QUIZ", lesson: COLD_STEPS, lessonName: "COLD_STEPS",
+    file: "src/ui/methods/ColdFromHeatTool.tsx",
   },
   bode: {
     quiz: BODE_QUIZ, quizName: "BODE_QUIZ", lesson: BODE_STEPS, lessonName: "BODE_STEPS",
