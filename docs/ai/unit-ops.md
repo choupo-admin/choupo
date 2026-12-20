@@ -1552,6 +1552,9 @@ refused.  Witness: `column14_klemola_c4_splitter` (a measured plant: reboiler
 8.09 MW on saturated reflux, 9.77 MW with the plant's 18.5 C, 10.24 MW
 measured).
 `column38_klemola_computed_efficiency` is the same plant with `efficiency { model AIChE; }` (the E_MV computed, mean 1.41 against the measured 1.191); it publishes the dry N_tG, N_tL, N_tOG, E_OG (profile columns, KPI means, per-width variants) and compares them with Klemola's Table 4; the per-width reading puts N_tG within 8 % of Klemola, the per-path default is 2.2 times larger (a comparison, default unchanged).
+`column46_jakobsson_dehexaniser` is a second measured plant (40 NYE valve trays, 25
+hydrocarbons, SRK, `pressureProfile`, reflux at 35 C): one fitted E_MV = 0.767, tray
+temperatures within 0.7 K.
 
 Under `model fullMESH;` (C603; Theory Guide `sec:fullmesh-subcooled-reflux`) there is
 no phi loop: stage 1's energy row prices the reflux `R D` at `hL(y_D, T_R)` and the
