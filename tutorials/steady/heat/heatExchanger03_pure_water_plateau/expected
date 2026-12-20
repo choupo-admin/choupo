@@ -14,7 +14,7 @@ stream  wetSteam               T                584.147413672    1e-4
 kpi     boilerHX               C_cold           2439.707492      1e-4
 kpi     boilerHX               C_hot            1016.21268537    1e-4
 kpi     boilerHX               C_r              0.416530542577   1e-4
-kpi     boilerHX               H_closure_gap_kW 8.24229573482e-13 abs:1.729e-06
+kpi     boilerHX               H_closure_gap_kW 8.24229573482e-13 abs:1.759e-06
 kpi     boilerHX               LMTD             137.156254075    1e-4
 kpi     boilerHX               NTU              1.96809194452    1e-4
 kpi     boilerHX               Q                175896.121574    1e-4

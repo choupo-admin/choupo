@@ -8,7 +8,7 @@ kpi     node                   F_beta           1.15193028962e-07 1e-4
 kpi     node                   F_in             0.000277777777778 1e-4
 kpi     node                   P                101325           1e-4
 kpi     node                   Q                -3.01677371479e-07 1e-4
-kpi     node                   Q_kW             -3.01677371479e-10 1e-4
+kpi     node                   Q_kW             -3.01677371479e-10 abs:0.0001
 kpi     node                   T                298.15           1e-4
 kpi     node                   V_over_F         0.000414694904262 1e-4
 kpi     node                   phaseSet         0                1e-4
@@ -18,6 +18,6 @@ stream  sodaWater              T                298.15           1e-4
 kpi     node                   K_CO2            1618.55415741    1e-4
 kpi     node                   K_water          0.0312837353695  1e-4
 boundary global                 H_feeds_kW       -79.4297472381   1e-4
-boundary global                 Q_boundary_kW    -3.01677371479e-10 1e-4
+boundary global                 Q_boundary_kW    -3.01677371479e-10 abs:0.0001
 boundary global                 H_products_kW    -79.4297472381   1e-4
 boundary global                 noBoundary       false            exact

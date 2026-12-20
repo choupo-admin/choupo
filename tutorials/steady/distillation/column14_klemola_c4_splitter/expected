@@ -30,7 +30,7 @@ stream  feed                   T                329.5214         1e-4
 boundary global                 H_feeds_kW       -17713.3254781   1e-4
 boundary global                 Q_boundary_kW    -400.624835634   1e-4
 boundary global                 H_products_kW    -18113.9503137   1e-4
-boundary global                 residual_kW      0                abs:0.1992
+boundary global                 residual_kW      0                abs:0.001
 
 # =============================================================================
 #  THE KLEMOLA ANCHORS (C239, 2026-11-08).  Measured plant: Klemola & Ilme,

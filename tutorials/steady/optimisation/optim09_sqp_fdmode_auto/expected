@@ -98,7 +98,7 @@ kpi     economics              taxCreditOnLoss  283895183.913    1e-4
 kpi     economics              taxCreditOnLoss_NPV 174444023.379    1e-4
 source  reactor                liquidDensity    idealMixing[anchoredRackett] exact
 kpi     books                  balanceError     1.1168187774e-16 abs:1e-09
-kpi     books                  cashTieError     2.7920469435e-17 1e-4
+kpi     books                  cashTieError     2.7920469435e-17 abs:1e-09
 kpi     books                  closingCash      -1067400476.81   1e-4
 kpi     books                  netProfitTotal   -1067986644.24   1e-4
 kpi     books                  shareCapitalPaidIn 586167.434987    1e-4

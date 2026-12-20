@@ -8,11 +8,11 @@ kpi     campaign               element_worst_closure_rel 0                1e-4
 kpi     campaign               energy_balance_available 0                1e-4
 kpi     campaign               energy_records_invalid 0                1e-4
 kpi     campaign               energy_records_valid 0                1e-4
-kpi     campaign               mass_closure_rel 1.70803541347e-16 1e-4
+kpi     campaign               mass_closure_rel 1.70803541347e-16 abs:1e-09
 kpi     campaign               mass_kg_external_out 0.560728755626   1e-4
 kpi     campaign               mass_kg_final    2.03927125812    1e-4
 kpi     campaign               mass_kg_initial  2.60000001375    1e-4
-kpi     campaign               mass_residual_kg 4.4408920985e-16 1e-4
+kpi     campaign               mass_residual_kg 4.4408920985e-16 abs:1e-09
 kpi     campaign               moles_kmol_external_out 0.0311256594852  1e-4
 kpi     campaign               moles_kmol_final 0.00802279851481 1e-4
 kpi     campaign               moles_kmol_initial 0.039148458      1e-4

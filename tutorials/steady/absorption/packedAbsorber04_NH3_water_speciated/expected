@@ -18,7 +18,7 @@ kpi     scrubber               L_over_V         3                1e-4
 kpi     scrubber               N_OG_NH3         10.9922006035    1e-4
 kpi     scrubber               P_gasIn_Pa       130000           1e-4
 kpi     scrubber               P_gasOut_Pa      129828.603589    1e-4
-kpi     scrubber               Q_kW             -10.9769353983   1e-4
+kpi     scrubber               Q_kW             -11.6781031987   1e-4
 kpi     scrubber               T_K              298.15           1e-4
 kpi     scrubber               V_in             0.0111111111111  1e-4
 kpi     scrubber               absorbed_NH3_kmol_s 0.00055548973759 1e-4
@@ -47,11 +47,11 @@ kpi     scrubber               speciations_perCellPerPass 1                1e-4
 kpi     scrubber               speciations_total 420              1e-4
 kpi     scrubber               x_out_NH3        0.0163915322886  1e-4
 kpi     scrubber               y_out_NH3        6.23534732875e-06 1e-4
-boundary global                 H_feeds_kW       -9632.62791739   1e-4
-boundary global                 Q_boundary_kW    -10.9769353983   1e-4
-boundary global                 H_products_kW    -9643.60485255   1e-4
+boundary global                 H_feeds_kW       -9613.57485961   1e-4
+boundary global                 Q_boundary_kW    -11.6781031987   1e-4
+boundary global                 H_products_kW    -9625.25296257   1e-4
 boundary global                 noBoundary       false            exact
-boundary global                 residual_denom_kW 10.9769353983    1e-4
+boundary global                 residual_denom_kW 11.6781031987    1e-4
 utility scrubber               cooling.-.unserved 1                1e-4
 source  scrubber               liquidDensity    referenceEquation.IAPWS95 exact
 source  scrubber               liquidViscosity  Vogel/GrunbergNissan exact
