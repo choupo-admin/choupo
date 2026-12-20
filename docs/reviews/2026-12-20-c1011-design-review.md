@@ -242,7 +242,7 @@ Annex IV after the respective prohibition date ... shall be prohibited unless
 the operator can provide evidence that: (a) the relevant safety requirements
 at the particular location do not permit ...; or (b) the equipment or
 product was placed on the market before the relevant prohibition date".
-Article 11(1), fifth subparagraph: one year after each Annex IV date,
+Article 11(1), last subparagraph: one year after each Annex IV date,
 subsequent supply of equipment lawfully placed before it is allowed "only if
 evidence is provided" of that.  Also: Annex IV's headings limit points 7 to
 9 to STATIONARY equipment, and Article 11(1) exempts military equipment.
