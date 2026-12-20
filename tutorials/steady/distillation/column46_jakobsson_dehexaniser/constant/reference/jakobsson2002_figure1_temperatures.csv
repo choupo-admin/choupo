@@ -1,0 +1,14 @@
+# Temperatures of Figure 1 (printed in the drawing, not read from an axis) of
+#   K. Jakobsson, J. Aittamaa, K. I. Keskinen, J. Ilme, Plate efficiencies of industrial scale dehexaniser, Distillation and Absorption 2002, paper 32-4
+#   (https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/32-4.pdf).
+#   PRINTED values, in the paper's own units and rounding, nothing converted or normalised.
+# LICENCE: the numbers are FACTS, cited above; the paper's text and figures are not in the tree.
+#   item     the paper's place (tray numbers count from the BOTTOM: tray 1 is the lowest, tray 40 the top)
+#   stage    the same place in this case (1 = top tray, 41 = reboiler): stage = 41 - tray
+#   T_C      degC.  The overhead vapour leaves tray 40, so it is set against stage 1.
+item,stage,T_C
+overhead,1,74.9
+tray34,7,85.6
+tray31,10,87.4
+tray4,37,125.3
+bottoms,41,139.8

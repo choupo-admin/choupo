@@ -1,0 +1,110 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  bottoms                F                0.548830758611     1e-4
+stream  bottoms                T                412.761403531      1e-4
+stream  distillate             F                0.246577055556     1e-4
+stream  distillate             T                308.15             1e-4
+stream  feed                   F                0.795407814167     1e-4
+stream  feed                   T                393.55             1e-4
+kpi     dehexaniser            B                0.548830758611     1e-4
+kpi     dehexaniser            D                0.246577055556     1e-4
+kpi     dehexaniser            P_bottom_bar     2.162              1e-4
+kpi     dehexaniser            P_top_bar        1.884              1e-4
+kpi     dehexaniser            Q_condenserCondensing_kW -16176.5996324     1e-4
+kpi     dehexaniser            Q_condenserSubcooling_kW -3122.21960695     1e-4
+kpi     dehexaniser            Q_condenser_kW   -19298.8192393     1e-4
+kpi     dehexaniser            Q_reboiler_kW    18047.4763184      1e-4
+kpi     dehexaniser            Q_reboiler_ownEnvelope_kW 18047.4763184      1e-4
+kpi     dehexaniser            R                1.367518           1e-4
+kpi     dehexaniser            T_bottom         412.761403531      1e-4
+kpi     dehexaniser            T_top            346.357524757      1e-4
+kpi     dehexaniser            V_boilup_kmol_h  1875.98530061      1e-4
+kpi     dehexaniser            boilupRatio      0.949485829233     1e-4
+kpi     dehexaniser            feedStage        21                 1e-4
+kpi     dehexaniser            feed_feed_T_bubble 374.95897649       1e-4
+kpi     dehexaniser            feed_feed_T_dew  419.152170693      1e-4
+kpi     dehexaniser            feed_feed_q      0.887660366548     1e-4
+kpi     dehexaniser            murphreeEfficiency 0.767              1e-4
+kpi     dehexaniser            nFeeds           1                  1e-4
+kpi     dehexaniser            nSideDraws       0                  1e-4
+kpi     dehexaniser            nStages          41                 1e-4
+kpi     dehexaniser            refluxInternalToExternal 1.16525084564      1e-4
+kpi     dehexaniser            refluxSubcooling_K 29.188504021       1e-4
+kpi     dehexaniser            stagesUnstable   0                  1e-4
+kpi     dehexaniser            tpdMin           0                  1e-4
+kpi     dehexaniser            tpdMinStage      1                  1e-4
+kpi     dehexaniser            tpdTested        1                  1e-4
+kpi     dehexaniser            x_B_HK           0.0360528563148    1e-4
+kpi     dehexaniser            x_D_LK           0.14079139712      1e-4
+boundary global               H_feeds_kW       -125270.138864     1e-4
+boundary global               Q_boundary_kW    -1251.34292092     1e-4
+boundary global               H_products_kW    -126521.481785     1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 37346.2955577      1e-4
+utility dehexaniser            heating.steamMP.duty_kW 18047.4763184      1e-4
+utility dehexaniser            heating.steamMP.T 412.761403531      1e-4
+utility dehexaniser            heating.steamMP.kg_s 9.06452853761      1e-4
+utility dehexaniser            heating.steamMP.eur_h 974.563721193      1e-4
+utility dehexaniser            cooling.coolingWater.duty_kW -19298.8192393     1e-4
+utility dehexaniser            cooling.coolingWater.T 346.357524757      1e-4
+utility dehexaniser            cooling.coolingWater.kg_s 461.694240175      1e-4
+utility dehexaniser            cooling.coolingWater.eur_h 27.7902997046      1e-4
+
+# =============================================================================
+#  THE PLANT ANCHORS.  Jakobsson, Aittamaa, Keskinen and Ilme, Distillation and
+#  Absorption 2002, paper 32-4: Table 2 (reconciled wt %, here as mole
+#  fractions on each record's molar mass) and Figure 1 (bottoms, 139.8 C).
+#
+#  THE BAND.  The paper gives no uncertainty.  4 % relative is the distance at
+#  which the paper's own reference run (efficiency 0.75, Figure 5, read from the
+#  plot: 15.0 against 15.602 wt %) gives n-hexane in the distillate; a model of
+#  the source cannot be asked for more.  1 K on the bottoms temperature is this
+#  case's choice, not the paper's.
+#
+#  WHAT THEY TEST.  The efficiency is fitted to n-hexane against 2-methylhexane,
+#  so 2-methylhexane is not an anchor.  Benzene disagrees (distillate 23 % low,
+#  bottoms 34 % high) and is not an anchor either; the README says why.
+stream  distillate             nPentane         0.265200           4e-2     anchor
+stream  distillate             nHexane          0.142291           4e-2     anchor
+stream  bottoms                cyclohexane      0.044183           4e-2     anchor
+stream  bottoms                T                412.95             abs:1.0  anchor
+#
+#  The model's own product compositions (self-recorded), read by the README.
+stream  distillate             isoButane                    0.000165036307109  1e-4
+stream  distillate             nButane                      0.0211243194881    1e-4
+stream  distillate             isopentane                   0.204434295786     1e-4
+stream  distillate             nPentane                     0.265811923493     1e-4
+stream  distillate             22Dimethylbutane             0.00403753081051   1e-4
+stream  distillate             23Dimethylbutane             0.0412511125869    1e-4
+stream  distillate             isohexane                    0.112070061946     1e-4
+stream  distillate             3Methylpentane               0.0622582051807    1e-4
+stream  distillate             nHexane                      0.14079139712      1e-4
+stream  distillate             methylcyclopentane           0.0824284087758    1e-4
+stream  distillate             benzene                      0.023015949355     1e-4
+stream  distillate             cyclohexane                  0.0391039276747    1e-4
+stream  distillate             2Methylhexane                0.00192117616965   1e-4
+stream  distillate             trans12Dimethylcyclopentane  0.000851149206901  1e-4
+stream  distillate             3Methylhexane                0.000594281338694  1e-4
+stream  distillate             nHeptane                     7.77759507713e-05  1e-4
+stream  distillate             methylcyclohexane            5.95287883385e-05  1e-4
+stream  bottoms                23Dimethylbutane             0.000537085033929  1e-4
+stream  bottoms                isohexane                    0.0020260130445    1e-4
+stream  bottoms                3Methylpentane               0.00320136247086   1e-4
+stream  bottoms                nHexane                      0.0220591320619    1e-4
+stream  bottoms                methylcyclopentane           0.0254909346529    1e-4
+stream  bottoms                benzene                      0.0121138152652    1e-4
+stream  bottoms                cyclohexane                  0.0426342166861    1e-4
+stream  bottoms                2Methylhexane                0.0360528563148    1e-4
+stream  bottoms                trans12Dimethylcyclopentane  0.0450019011072    1e-4
+stream  bottoms                3Methylhexane                0.0267569459948    1e-4
+stream  bottoms                nHeptane                     0.0633028716472    1e-4
+stream  bottoms                methylcyclohexane            0.0993300573592    1e-4
+stream  bottoms                toluene                      0.0954590702368    1e-4
+stream  bottoms                2Methylheptane               0.0722988579603    1e-4
+stream  bottoms                nOctane                      0.08021994678      1e-4
+stream  bottoms                nPropylcyclopentane          0.0615896140432    1e-4
+stream  bottoms                mXylene                      0.112686815142     1e-4
+stream  bottoms                nNonane                      0.0732627568937    1e-4
+stream  bottoms                nDecane                      0.122589969271     1e-4
+stream  bottoms                nUndecane                    0.00338204592984   1e-4

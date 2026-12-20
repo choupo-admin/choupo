@@ -1,0 +1,156 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  The views the run is read through: the measured plant against Choupo.  No
+  pass is run and no number is computed here; every Choupo value is read from
+  the run, every measured one from constant/reference/.
+\*---------------------------------------------------------------------------*/
+
+references
+(
+    {
+        name      jakobsson;
+        file      "constant/reference/jakobsson2002_table2.csv";
+        role      experiment;
+        citation  "K. Jakobsson, J. Aittamaa, K. I. Keskinen, J. Ilme, Plate efficiencies of industrial scale dehexaniser, Distillation and Absorption 2002, paper 32-4, Table 2 and Figure 1 (reconciled plant data)";
+        units     { feed_wt "%"; distillate_wt "%"; bottoms_wt "%"; flow_kgph "kg/h"; }
+    }
+    {
+        name      jakobssonT;
+        file      "constant/reference/jakobsson2002_figure1_temperatures.csv";
+        role      experiment;
+        citation  "K. Jakobsson, J. Aittamaa, K. I. Keskinen, J. Ilme, Plate efficiencies of industrial scale dehexaniser, Distillation and Absorption 2002, paper 32-4, Figure 1 (plant temperatures)";
+        units     { stage "-"; T_C "degC"; }
+    }
+);
+
+views
+(
+    {
+        name    parity_products;
+        type    parity;
+        title   "Product compositions: Choupo against the measured plant (Table 2)";
+        xAxis   { label "reconciled mass fraction (Table 2)"; unit "%"; scale log; min 0.05; max 30; }
+        yAxis   { label "Choupo mass fraction"; unit "%"; scale log; min 0.05; max 30; }
+        note    "Every component printed at 0.05 wt % or more, in both products, on log axes; the line is a perfect prediction. One number was fitted, the Murphree efficiency, on the split of n-hexane against 2-methylhexane. Benzene falls low in the distillate and high in the bottoms: the equation of state runs with no benzene-alkane interaction parameter, because the catalogue holds none. Components printed below 0.05 wt % are left out; the column gives almost none of the C8 and heavier ones in the distillate, where the paper prints about 0.01 wt %.";
+        series
+        (
+            {
+                name    atLeastOnePercent;
+                label   "1 wt % and above";
+                style   markers;
+                pairs
+                (
+                    { reference jakobsson; select { item nButane; } x distillate_wt; stream distillate; y w_nButane; }
+                    { reference jakobsson; select { item isopentane; } x distillate_wt; stream distillate; y w_isopentane; }
+                    { reference jakobsson; select { item nPentane; } x distillate_wt; stream distillate; y w_nPentane; }
+                    { reference jakobsson; select { item 23Dimethylbutane; } x distillate_wt; stream distillate; y w_23Dimethylbutane; }
+                    { reference jakobsson; select { item isohexane; } x distillate_wt; stream distillate; y w_isohexane; }
+                    { reference jakobsson; select { item 3Methylpentane; } x distillate_wt; stream distillate; y w_3Methylpentane; }
+                    { reference jakobsson; select { item nHexane; } x distillate_wt; stream distillate; y w_nHexane; }
+                    { reference jakobsson; select { item nHexane; } x bottoms_wt; stream bottoms; y w_nHexane; }
+                    { reference jakobsson; select { item methylcyclopentane; } x distillate_wt; stream distillate; y w_methylcyclopentane; }
+                    { reference jakobsson; select { item methylcyclopentane; } x bottoms_wt; stream bottoms; y w_methylcyclopentane; }
+                    { reference jakobsson; select { item benzene; } x distillate_wt; stream distillate; y w_benzene; }
+                    { reference jakobsson; select { item cyclohexane; } x distillate_wt; stream distillate; y w_cyclohexane; }
+                    { reference jakobsson; select { item cyclohexane; } x bottoms_wt; stream bottoms; y w_cyclohexane; }
+                    { reference jakobsson; select { item 2Methylhexane; } x bottoms_wt; stream bottoms; y w_2Methylhexane; }
+                    { reference jakobsson; select { item trans12Dimethylcyclopentane; } x bottoms_wt; stream bottoms; y w_trans12Dimethylcyclopentane; }
+                    { reference jakobsson; select { item 3Methylhexane; } x bottoms_wt; stream bottoms; y w_3Methylhexane; }
+                    { reference jakobsson; select { item nHeptane; } x bottoms_wt; stream bottoms; y w_nHeptane; }
+                    { reference jakobsson; select { item methylcyclohexane; } x bottoms_wt; stream bottoms; y w_methylcyclohexane; }
+                    { reference jakobsson; select { item toluene; } x bottoms_wt; stream bottoms; y w_toluene; }
+                    { reference jakobsson; select { item 2Methylheptane; } x bottoms_wt; stream bottoms; y w_2Methylheptane; }
+                    { reference jakobsson; select { item nOctane; } x bottoms_wt; stream bottoms; y w_nOctane; }
+                    { reference jakobsson; select { item nPropylcyclopentane; } x bottoms_wt; stream bottoms; y w_nPropylcyclopentane; }
+                    { reference jakobsson; select { item mXylene; } x bottoms_wt; stream bottoms; y w_mXylene; }
+                    { reference jakobsson; select { item nNonane; } x bottoms_wt; stream bottoms; y w_nNonane; }
+                    { reference jakobsson; select { item nDecane; } x bottoms_wt; stream bottoms; y w_nDecane; }
+                );
+            }
+            {
+                name    belowOnePercent;
+                label   "0.05 to 1 wt %";
+                style   markers;
+                pairs
+                (
+                    { reference jakobsson; select { item 22Dimethylbutane; } x distillate_wt; stream distillate; y w_22Dimethylbutane; }
+                    { reference jakobsson; select { item isohexane; } x bottoms_wt; stream bottoms; y w_isohexane; }
+                    { reference jakobsson; select { item 3Methylpentane; } x bottoms_wt; stream bottoms; y w_3Methylpentane; }
+                    { reference jakobsson; select { item benzene; } x bottoms_wt; stream bottoms; y w_benzene; }
+                    { reference jakobsson; select { item 2Methylhexane; } x distillate_wt; stream distillate; y w_2Methylhexane; }
+                    { reference jakobsson; select { item trans12Dimethylcyclopentane; } x distillate_wt; stream distillate; y w_trans12Dimethylcyclopentane; }
+                    { reference jakobsson; select { item 3Methylhexane; } x distillate_wt; stream distillate; y w_3Methylhexane; }
+                    { reference jakobsson; select { item nUndecane; } x bottoms_wt; stream bottoms; y w_nUndecane; }
+                );
+            }
+        );
+    }
+
+    {
+        name    table_measured_vs_choupo;
+        type    table;
+        title   "The components around the cut: measured against Choupo";
+        note    "2-methylhexane in the distillate is half of the fit of the efficiency, so its agreement is not a test. The other columns are predictions.";
+        columns
+        (
+            { name nC6_D; label "n-hexane, distillate (wt)"; unit "%"; }
+            { name nC6_B; label "n-hexane, bottoms (wt)"; unit "%"; }
+            { name MH_D; label "2-methylhexane, distillate (FITTED) (wt)"; unit "%"; }
+            { name CC6_D; label "cyclohexane, distillate (wt)"; unit "%"; }
+            { name Bz_D; label "benzene, distillate (wt)"; unit "%"; }
+            { name Bz_B; label "benzene, bottoms (wt)"; unit "%"; }
+        );
+        rows
+        (
+            {
+                name    measured;
+                label   "Table 2 (reconciled)";
+                cells
+                {
+                    nC6_D { reference jakobsson; select { item nHexane; } key distillate_wt; }
+                    nC6_B { reference jakobsson; select { item nHexane; } key bottoms_wt; }
+                    MH_D { reference jakobsson; select { item 2Methylhexane; } key distillate_wt; }
+                    CC6_D { reference jakobsson; select { item cyclohexane; } key distillate_wt; }
+                    Bz_D { reference jakobsson; select { item benzene; } key distillate_wt; }
+                    Bz_B { reference jakobsson; select { item benzene; } key bottoms_wt; }
+                }
+            }
+            {
+                name    choupo;
+                label   "Choupo";
+                cells
+                {
+                    nC6_D { stream distillate; key w_nHexane; }
+                    nC6_B { stream bottoms; key w_nHexane; }
+                    MH_D { stream distillate; key w_2Methylhexane; }
+                    CC6_D { stream distillate; key w_cyclohexane; }
+                    Bz_D { stream distillate; key w_benzene; }
+                    Bz_B { stream bottoms; key w_benzene; }
+                }
+            }
+            { name diff; label "Choupo - Table 2";    difference ( choupo measured ); relative no; }
+            { name rel;  label "relative to Table 2"; difference ( choupo measured ); relative yes; }
+        );
+    }
+
+    {
+        name    profile_temperature;
+        type    profile;
+        title   "Temperature profile: Choupo against the five measured temperatures";
+        xAxis   { label "stage (1 = top tray, 41 = reboiler)"; unit "-"; scale linear; }
+        yAxis   { label "temperature"; unit "degC"; scale linear; }
+        note    "The markers are the plant's thermometers (Figure 1): overhead vapour, trays 34, 31 and 4 counted from the bottom, and the bottoms. None of them was used in the fit of the efficiency. The line is the liquid's temperature; the overhead marker is a vapour, which is hotter than the top tray's liquid, and its dew point agrees (README). Trays 34 and 31 are the test of the feed state: with a feed flashed at the tray pressure they read about 8 to 10 K hotter (README).";
+        series
+        (
+            { name choupo;   label "Choupo"; unitOp dehexaniser; table profile; x stage; y T; style lines; }
+            { name measured; label "measured (Figure 1)"; reference jakobssonT; x stage; y T_C; style markers; }
+        );
+    }
+);

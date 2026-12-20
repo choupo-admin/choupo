@@ -1,0 +1,38 @@
+# Table 2 (reconciled compositions of feed, distillate and bottoms, weight %) and the flows of Figure 1 of
+#   K. Jakobsson, J. Aittamaa, K. I. Keskinen, J. Ilme, Plate efficiencies of industrial scale dehexaniser, Distillation and Absorption 2002, paper 32-4
+#   (https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/32-4.pdf).
+#   PRINTED values, in the paper's own units and rounding, nothing converted or normalised.
+# LICENCE: the numbers are FACTS, cited above; the paper's text and figures are not in the tree.
+#   item         the component, named as constant/thermoPhysPropDict names it (isohexane is the paper's
+#                2-methylpentane), or the stream whose flow is given
+#   *_wt         weight %;  flow_kgph  kg/h (Figure 1)
+item,feed_wt,distillate_wt,bottoms_wt,flow_kgph
+isoButane,0.003,0.013,0.000,
+nButane,0.384,1.560,0.000,
+isopentane,4.613,18.738,0.009,
+nPentane,5.998,24.345,0.019,
+22Dimethylbutane,0.109,0.425,0.006,
+23Dimethylbutane,1.144,4.634,0.006,
+isohexane,3.142,12.161,0.202,
+3Methylpentane,1.870,6.825,0.255,
+nHexane,5.118,15.602,1.701,
+methylcyclopentane,3.663,8.302,2.151,
+benzene,1.221,2.961,0.653,
+cyclohexane,3.527,3.821,3.432,
+2Methylhexane,2.575,0.255,3.331,
+trans12Dimethylcyclopentane,3.102,0.154,4.063,
+3Methylhexane,1.885,0.088,2.471,
+nHeptane,4.418,0.029,5.848,
+methylcyclohexane,6.791,0.029,8.995,
+toluene,6.123,0.011,8.114,
+2Methylheptane,5.749,0.011,7.619,
+nOctane,6.379,0.008,8.455,
+nPropylcyclopentane,4.811,0.013,6.375,
+mXylene,8.328,0.010,11.039,
+nNonane,6.541,0.007,8.671,
+nDecane,12.142,0.000,16.099,
+nUndecane,0.368,0.000,0.488,
+feed,,,,283839
+distillate,,,,69768
+bottoms,,,,214071
+reflux,,,,95409

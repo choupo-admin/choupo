@@ -49203,6 +49203,26 @@ not an identity: the feed and the liquid composition differ below the top.
 
 The case \file{column38\_klemola\_computed\_efficiency} runs this loop on a measured industrial splitter and compares the computed $E_{MV}$ (mean 1.41) and the dry transfer units with Klemola and Ilme's Table~4 (Section~\ref{sec:eff-aiche}).
 
+\paragraph{A measured column that does discriminate the efficiency.}  The case
+\file{column46\_jakobsson\_dehexaniser} runs the plant of Jakobsson and others
+\cite{Jakobsson2002} (40 two-pass NYE valve trays, 3.672\,m, about 200\,kPa, 25
+hydrocarbons) at its own rates, on the full MESH with a linear pressure profile
+(Section~\ref{sec:column-pressure-profile}).  One declared $E_{MV}$ for all trays
+and components is fitted to the separation of n-hexane from 2-methylhexane,
+\[
+  \ln\frac{(d/b)_{\mathrm{nC6}}}{(d/b)_{\mathrm{2MH}}} = 4.786 ,
+\]
+with $d$ and $b$ the component flows in the distillate and the bottoms.  The fit
+gives $E_{MV}=0.767$ with SRK for both phases and about $0.81$ with a UNIFAC
+liquid, inside the $0.75$ to $0.85$ of the paper.  At $E_{MV}=1$ the
+2-methylhexane in the distillate falls to 0.10\,wt\,\%, against 0.255 measured.
+The AIChE route on the paper's Table~1 gives a mean dry $E_{OG}$ of 0.84 and a
+mean $E_{MV}$ of 1.13: the point value is near the fit and the plate value is far
+too high, as the authors found with other correlations.  The NYE tray is outside
+the range of all of them.  The paper prints no feed pressure; the feed is taken
+as a liquid in the line, because a feed flashed at the tray pressure puts two
+measured trays 8 to 10\,K too hot, at $E_{MV}=0.75$ and at $1$.
+
 \paragraph{Limits.}  The loop is a fixed point, not a Newton on the augmented
 system; $\rho$ is measured, not bounded a priori, and a column whose
 efficiencies depend strongly on the flood approach near flood may need the
@@ -54036,6 +54056,14 @@ of the art'', \emph{Chem.\ Eng.\ Sci.}\ \textbf{37} (1982) 1441--1464.
 \bibitem{GarciaFair2000a} Garcia, J.~A.\ and Fair, J.~R., ``A fundamental
 model for the prediction of distillation sieve tray efficiency.\ 1.\ Database
 development'', \emph{Ind.\ Eng.\ Chem.\ Res.}\ \textbf{39} (2000) 1809--1817.
+
+\bibitem{Jakobsson2002} Jakobsson, K., Aittamaa, J., Keskinen, K.~I.\ and
+Ilme, J., ``Plate efficiencies of industrial scale dehexaniser'',
+\emph{Distillation and Absorption 2002} (634th Event of the European Federation
+of Chemical Engineering), paper 32-4.
+\url{https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/32-4.pdf}.
+Table~1 (trays), Table~2 (reconciled compositions), Figure~1 (flows,
+temperatures, pressures).
 
 \bibitem{RochaBravoFair1993} Rocha, J.~A., Bravo, J.~L.\ and Fair, J.~R.,
 ``Distillation columns containing structured packings: a comprehensive model

@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2171,
+  "cases": 2172,
   "witnesses": 16,
   "validationOp": 12,
-  "anchored": 52
+  "anchored": 53
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -29118,6 +29118,23 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/column46_jakobsson_dehexaniser": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH",
+    "linear"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [
+    "anchored"
+   ],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37300,6 +37317,7 @@
     "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/column43_valve_turndown",
     "tutorials/steady/distillation/column44_klemola_mvr",
+    "tutorials/steady/distillation/column46_jakobsson_dehexaniser",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -38061,6 +38079,7 @@
     "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/column43_valve_turndown",
     "tutorials/steady/distillation/column44_klemola_mvr",
+    "tutorials/steady/distillation/column46_jakobsson_dehexaniser",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",

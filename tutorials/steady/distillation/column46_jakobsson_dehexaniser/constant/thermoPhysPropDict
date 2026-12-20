@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- the Soave-Redlich-Kwong equation of state for both
+  phases, the model the source paper used for its own simulations.
+
+  WHY A CUBIC.  25 hydrocarbons near 2 bar, between C4 and C11, all below
+  their critical temperature except isobutane at the reboiler (a trace
+  of the feed in Table 2).  One equation gives the K-values and the enthalpies of both
+  phases, so the energy balance of the trays and the equilibrium agree.
+
+  WHAT IT LACKS.  The catalogue holds no SRK interaction parameter for any of
+  these pairs, so every k_ij is zero, and the run says so.  That is a good
+  assumption between alkanes and a poor one for benzene and toluene in
+  alkanes.  The README gives the size of the error on benzene.  The paper does
+  not print the parameters it used ("in-house database"), so none is copied.
+
+  COMPONENTS.  All 25 of Table 2 have a catalogue record; nothing is added and
+  nothing is lumped.  isohexane is the paper's 2-methylpentane (CAS 107-83-5).
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components
+(
+    isoButane
+    nButane
+    isopentane
+    nPentane
+    22Dimethylbutane
+    23Dimethylbutane
+    isohexane
+    3Methylpentane
+    nHexane
+    methylcyclopentane
+    benzene
+    cyclohexane
+    2Methylhexane
+    trans12Dimethylcyclopentane
+    3Methylhexane
+    nHeptane
+    methylcyclohexane
+    toluene
+    2Methylheptane
+    nOctane
+    nPropylcyclopentane
+    mXylene
+    nNonane
+    nDecane
+    nUndecane
+);
+
+equilibrium
+{
+    formulation phiPhi;
+
+    equationOfState
+    {
+        model      SRK;
+        mixingRule vanDerWaalsOneFluid;
+    }
+
+    liquid { fugacityRoute equationOfState; root liquid; }
+    vapour { fugacityRoute equationOfState; root vapour; }
+}
+
+caloric
+{
+    energyBasis elementsDatum;
+    liquid { departureRoute equilibriumEquationOfState; root liquid; }
+    vapour { departureRoute equilibriumEquationOfState; root vapour; }
+}
