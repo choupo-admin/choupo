@@ -5,6 +5,9 @@
 
     bin/curate/c633_page_arithmetic.py              the ranked list of functions (TSV on stdout)
     bin/curate/c633_page_arithmetic.py --files      one row per file (sum of its functions)
+    bin/curate/c633_page_arithmetic.py --chapters   one row per chapter (tool id): the scoring functions of its
+                                                    component and of every module it imports (transitively, inside
+                                                    the two directories), beside the registry's `origins`
     bin/curate/c633_page_arithmetic.py --summary    counts only
 
 Read-only and deterministic: it reads gui/src/ui/methods/ and gui/src/case/ (TypeScript only), writes nothing, and
@@ -26,8 +29,11 @@ WHAT COUNTS AS A SIGNAL, per function body (comments and string literals removed
 score = T + 3 K + 2 N.  A function scores only when T + K > 0 (a name alone is a reader, not arithmetic).
 
 WHAT IS REPORTED BESIDE THE SCORE (it does not change it):
-  declared  "page" when the function's own leading comment, or the 3 lines above it, says "page arithmetic",
-            "page's arithmetic", "closed form" or "(page)"; "file" when only the file's banner says so; "-" otherwise.
+  declared  "page" when the function's own text, or the 3 lines above it, carries a sentence of DECL_RE ("page
+            arithmetic", "the page's arithmetic", "closed form", "by hand", "arithmetic of the ...", ...); "file" when
+            only the file's first 9000 characters (its banner) do; "-" otherwise.  A WORD SEARCH: it says that the file
+            speaks of its own arithmetic, never that the reader is told; the reader's side is the registry's `origins`
+            (--chapters) and the OriginMark on the panel, which a person reads.
   numeric   "yes" when the file belongs to a chapter that TEACHES a numerical method or statistics (the arithmetic is
             the subject): the path matches NUMERIC_CHAPTERS below.
 """
@@ -55,7 +61,10 @@ N_WORDS = ["antoine", "clausius", "arrhenius", "raoult", "nusselt", "reynolds", 
            "wetbulb", "wetBulb", "humidity", "enthalpy", "entropy", "fugacity", "viscosity", "diffusiv", "thiele",
            "isentropic", "mach", "darcy", "fanning", "lmtd", "ntu", "carnot", "exergy", "gibbs", "equilibriumConstant"]
 N_RE = re.compile("|".join(sorted(set(w.lower() for w in N_WORDS))), re.IGNORECASE)
-DECL_RE = re.compile(r"page arithmetic|page's arithmetic|page\u2019s arithmetic|closed form|\(page\)|PAGE ARITHMETIC", re.IGNORECASE)
+DECL_RE = re.compile(
+    r"page arithmetic|page['\u2019]s (own )?(arithmetic|model|inversion)|closed forms?|\(page\)|PAGE['\u2019]S|"
+    r"arithmetic of the|the arithmetic|ARITHMETIC|chapter['\u2019]s (own )?arithmetic|this chapter['\u2019]s|"
+    r"origin is `page`|marked `page`|by hand|pure mathematics|Pure geometry|METHOD GEOMETRY", re.IGNORECASE)
 NUMERIC_CHAPTERS = re.compile(
     r"(interiorPoint|bayesOpt|simplex|newton|wegstein|relaxation|regression|statistic|leastSquares|optimi[sz]|"
     r"sqp|lineSearch|uncertaint|monteCarlo|doe|experimentDesign|numerical|quadrature|ode[A-Z]|stiff|"
@@ -133,7 +142,7 @@ def measure(path):
     text = path.read_text(encoding="utf-8")
     code = blank(text)
     rel = path.relative_to(ROOT).as_posix()
-    banner_declared = bool(DECL_RE.search(text[:6000]))
+    banner_declared = bool(DECL_RE.search(text[:9000]))
     numeric = "yes" if NUMERIC_CHAPTERS.search(path.name) else "no"
     line_of = lambda off: text.count("\n", 0, off) + 1
     rows, covered_to = [], -1
@@ -157,10 +166,82 @@ def measure(path):
     return rows
 
 
+IMPORT_RE = re.compile(r"""(?:from|import\()\s*["'](\.{1,2}/[^"']+)["']""")
+
+
+def chapters(files, rows):
+    """tool id -> (component file, registry origins, the files it reaches).  The component is the JSX element of the
+    `tool === "<id>"` arm of MethodsWorkspace.tsx; the origins are the registry entry's."""
+    ws = (ROOT / "gui/src/ui/MethodsWorkspace.tsx").read_text(encoding="utf-8")
+    reg = (ROOT / "gui/src/ui/methods/registry.ts").read_text(encoding="utf-8")
+    comp_file = {m.group(1): m.group(2) for m in re.finditer(
+        r"const\s+(\w+)\s*=\s*lazy\(\s*\(\)\s*=>\s*import\(\s*[\"']\./(methods/[^\"']+)[\"']", ws)}
+    arm = {m.group(1): m.group(2) for m in re.finditer(r'tool === "([\w-]+)"\s*\?\s*\(?\s*<(\w+)', ws)}
+    origins = {m.group(1): m.group(2) for m in re.finditer(
+        r'\bid:\s*"([\w-]+)"[^{}]*?origins:\s*\[([^\]]*)\]', reg, re.DOTALL)}
+    known = {p.relative_to(ROOT).as_posix(): p for p in files}
+    graph = {}
+    for rel, p in known.items():
+        out = set()
+        for spec in IMPORT_RE.findall(p.read_text(encoding="utf-8")):
+            base = (p.parent / spec).resolve()
+            stem = re.sub(r"\.(js|jsx|ts|tsx)$", "", base.as_posix())
+            for ext in (".ts", ".tsx"):
+                cand = Path(stem + ext)
+                if cand.is_file():
+                    try:
+                        r = cand.relative_to(ROOT).as_posix()
+                    except ValueError:
+                        continue
+                    if r in known:
+                        out.add(r)
+        graph[rel] = out
+    by_file = {}
+    for r in rows:
+        by_file.setdefault(r[1], []).append(r)
+    table, reach, starts = [], {}, {}
+    for tool in sorted(arm):
+        f = comp_file.get(arm[tool])
+        if f is None:
+            continue
+        start = "gui/src/ui/" + re.sub(r"\.js$", "", f) + ".tsx"
+        starts[tool] = start
+        seen, todo = set(), [start]
+        while todo:
+            x = todo.pop()
+            if x in seen or x not in graph:
+                continue
+            seen.add(x)
+            todo.extend(sorted(graph[x]))
+        reach[tool] = seen
+    shared = {}
+    for seen in reach.values():
+        for x in seen:
+            shared[x] = shared.get(x, 0) + 1
+    for tool in sorted(reach):
+        start, seen = starts[tool], reach[tool]
+        #  a module five or more chapters reach is a shared helper (a plot, a panel): counted for its own chapter only
+        hit = [r for x in sorted(seen) for r in by_file.get(x, [])
+               if r[8] == "no" and (shared[x] < 5 or x == start)]
+        table.append((sum(r[0] for r in hit), tool, start, len(hit), sum(r[5] for r in hit),
+                      sum(1 for r in hit if r[7] == "-"), origins.get(tool, "?").replace('"', "").replace(" ", "")))
+    table.sort(key=lambda t: (-t[0], t[1]))
+    return table
+
+
 def main(argv):
     files = sorted(p for d in SCAN for p in (ROOT / d).rglob("*") if p.suffix in (".ts", ".tsx") and p.is_file())
     rows = [r for p in files for r in measure(p)]
     rows.sort(key=lambda r: (-r[0], r[1], r[2]))
+    if "--chapters" in argv:
+        print("score\ttool\tcomponent\tfunctions\tK\tundeclared\torigins")
+        table = chapters(files, rows)
+        for t in table:
+            print("\t".join(str(x) for x in t))
+        print(f"# chapters {len(table)}; with a scoring function {sum(1 for t in table if t[3])}; "
+              f"scoring and without `page` in the registry origins "
+              f"{sum(1 for t in table if t[3] and 'page' not in t[6].split(','))}")
+        return 0
     if "--summary" in argv or "--files" in argv:
         per = {}
         for r in rows:
