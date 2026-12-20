@@ -1272,33 +1272,122 @@ The conventions used throughout this manual and inside the simulator,
 so you can read the run-time log without translation.
 \end{whatyoulllearn}
 
-\subsection{Units}
+\subsection{Units and signs the engine prints}
 
-The simulator works in SI-derived process units, not strict SI:
+The engine works in SI base units with one exception, the stream flow
+(kmol/s). A case dictionary may carry a unit on any scalar (\code{bar},
+\code{kmol/h}, \code{kW}); the value is converted on reading and every
+number the engine prints, writes to a result file or checks against a golden
+row is in the unit of the table below. A bare number for a flow is read as
+kmol/s. The examples are the rows of the golden file of
+\file{tutorials/steady/power/rankine05\_condensing\_cycle} and of its run log.
 
 \begin{center}\small
-\begin{tabularx}{0.85\linewidth}{@{}lll@{}}
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}lp{2.6cm}X@{}}
 \toprule
-\textbf{Quantity}              & \textbf{Symbol}        & \textbf{Unit} \\
+\textbf{Quantity}       & \textbf{Symbol} & \textbf{Printed unit} & \textbf{Source and example} \\
 \midrule
-Molar flow rate                 & $F, L, V$              & kmol/h \\
-Temperature                     & $T$                    & K \\
-Pressure                        & $P$                    & bar \\
-Volume                          & $V_R$                  & m\textsuperscript{3} \\
-Heat duty                       & $Q$                    & kJ/kmol of feed \\
-Specific heat capacity          & $C_p$                  & J/(mol\,K) \\
-Heat of vaporisation            & $\Hvap$                & J/mol \\
-Saturation pressure             & $\Psat$                & bar \\
+Molar flow rate         & $F, L, V$   & kmol/s   & \file{src/streams/Carried.cpp:234}; \file{StreamStateIO.cpp:1121} (canonical flow unit); \code{F 0.001} \\
+Temperature             & $T$         & K        & \code{T 773.15} \\
+Pressure                & $P$         & Pa       & \code{P 8000000} (8~MPa); \code{dP 7990000} \\
+Molar enthalpy          & $h$         & J/mol    & \code{H\_in: 3.63727e+03  J/mol} (\file{PhaseChanger.cpp:798--801}) \\
+Enthalpy flow           & $\dot H$    & kW       & \code{H\_kW} of the stream table ($F\,h$) \\
+Heat duty               & $\dot Q$    & kW       & \file{PhaseChanger.cpp:804}: \code{DUTY (result): 57.6024 kW (+ = added, - = removed)} \\
+Shaft power             & $\dot W$    & kW       & \file{Turbine.cpp:161}: \code{W\_shaft = -19.435 kW (extracted)} \\
+Boundary heat and work  & $\dot Q,\dot W$ & kW   & \file{CaseSummary.cpp:624}: \code{boundary heat (+ added to the process)} \\
+Volume                  & $V_R$       & m\textsuperscript{3} & case dictionaries \\
+Heat capacity, entropy  & $c_p$, $s$  & J/(mol\,K) & molar, per mole of the stream \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
+\paragraph{Signs.}
+Heat and shaft work are positive when added to the process and negative when
+removed. A condenser duty is therefore negative (\code{-38.3492 kW}) and a
+turbine shaft power is negative as well (\code{-19.435 kW}, ``extracted'');
+the quantity reported as generated, \code{W\_generated}, is the same number
+with the sign of a product. A magnitude is written $\lvert Q\rvert$.
+
 \begin{intuition}
-Plant data sheets use these units. SI purists wince at bar and
-\code{kmol/h}, but these are what every plant data sheet uses and the
-arithmetic is friendlier. The simulator does no hidden conversions ---
-what you read in the log is in the unit above.
+Nothing is converted behind the reader's back: the unit of a printed number
+is the one in the table, and a number typed in a case with its own unit is
+converted once, on reading. A flow typed without a unit is a flow in
+kmol/s; a flow that means kmol/h must say so.
 \end{intuition}
+
+\subsection{Notation of the EduTools, branch by branch}
+\label{sec:edutools-notation}
+
+The lessons of the EduTools show the engine's numbers, so a symbol keeps
+one meaning inside a branch of the curriculum tree; between branches the
+letter may follow the texts of that field (reflux ratio $R$ in distillation,
+gas constant $R$ in thermodynamics). The rules N1--N9 of the notation design
+are held by the gate \file{bin/curate/check\_lesson\_notation.py}, which
+reads every glossed symbol of every lesson. Heat per mole is written in
+J/mol, never in kJ/kmol; lower-case $h,s,g$ are per amount and the gloss
+says \emph{molar} or \emph{specific}; capital $H,S,G$ are extensive.
+
+\begin{center}\scriptsize
+\begin{tabularx}{\linewidth}{@{}p{2.1cm}XXXXX@{}}
+\toprule
+\textbf{Rule, quantity} & \textbf{Thermodynamics, balances} & \textbf{Reaction engineering} & \textbf{Transport} & \textbf{Unit operations} & \textbf{Design, control, safety} \\
+\midrule
+N1 heat, duty, sign &
+$\dot Q$ (W or kW) for a rate, $Q$ (J) for a closed process; positive into the system &
+$\dot Q$, positive into the system &
+$\dot Q$ (W); flux $q$ in W/m\textsuperscript{2} &
+$Q$ with a subscript ($Q_C$, $Q_R$) in kW; the engine's sign (condenser negative), a magnitude $\lvert Q_C\rvert$ &
+design: $Q$ in kW (pinch $Q_\mathrm{H,min}$); control and safety: $\dot Q$ \\
+N2 $h,s,g$ &
+lower case per amount, the gloss says molar (J/mol) or specific (J/kg); capital $H,S,G$ extensive (J, J/K; flows $\dot H$ in W) &
+$h_i$ molar, $\Delta H_\mathrm{rxn}$ in J/mol &
+$h$ molar &
+$h$ molar; specific in nozzle, drying and humid air (per kg of dry gas, said in the unit) &
+design $h$ molar; safety $\Delta h$ specific, $\Delta H$ molar \\
+N3 gas constant &
+$R$, J/(mol\,K) everywhere &
+$R$ &
+$R$ &
+$R$; $R_\mathrm{g}$ where $R$ is the chapter's own quantity; $R_s$ (J/(kg\,K)) only in compression chapters &
+$R$; $R_s$ in fault diagnosis \\
+N4 concentration &
+$c_i$ (molality $m_i$, mol/kg) &
+capital $C_A$, $C_i$, mol/m\textsuperscript{3} (the unit the engine printed is kept and said) &
+$c$, mol/m\textsuperscript{3} &
+lower case $c$, mol/m\textsuperscript{3}; a mass concentration says so &
+$c$ \\
+N5 adsorbed loading &
+$q_i$, mol/kg &
+-- &
+-- &
+$q$, $q^{*}$, $q_\mathrm{max}$, mol/kg (mg/g only with the conversion in the gloss; \file{FixedBedAdsorber.cpp:1705}) &
+-- \\
+N6 rate constants &
+-- &
+$k$ (unit by the order), $k_f$, $k_r$, $A$, $E_a$ in J/mol &
+$k$, 1/s &
+reaction $k$; uptake $k_\mathrm{LDF}$, 1/s &
+safety $k$, $E_a$ \\
+N7 time constants &
+$\tau$, s &
+$\tau$ space time, s &
+$\tau$, s &
+$\tau$ where free; a residence time beside another $\tau$ or $\theta$ is $t_\mathrm{res}$, $t_L$ &
+control $\tau$, $\tau_I$, $\tau_D$, dead time $\theta$ \\
+N8 dimensionless groups &
+\multicolumn{5}{p{0.78\linewidth}}{Upright two letters in every branch: $\mathrm{Re}$, $\mathrm{Pr}$, $\mathrm{Nu}$, $\mathrm{Sc}$, $\mathrm{Sh}$, $\mathrm{Pe}$, $\mathrm{Da}$, $\mathrm{Bi}$, $\mathrm{St}$, $\mathrm{Le}$; variants by subscript; unit \code{-}.} \\
+N9 unit strings &
+\multicolumn{5}{p{0.78\linewidth}}{The engine's ASCII spelling: \code{m3}, \code{m2}, \code{J/(mol K)}, \code{kg/(m2 s)}, \code{-} for a pure number.} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A parameter published in the unit of its source (a mechanism in cal, mol,
+cm\textsuperscript{3}; a group-contribution set in kcal/mol) keeps that unit
+and the gloss names whose unit it is. The reactors of the engine print
+concentrations in mol/m\textsuperscript{3} (\file{CSTR.cpp:701}) or
+kmol/m\textsuperscript{3} (\file{BatchReactor.cpp:450}); a lesson that shows
+such a number gives the unit the run printed.
 
 \subsection{Vectors and components}
 

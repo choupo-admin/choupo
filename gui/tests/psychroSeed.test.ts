@@ -113,3 +113,27 @@ describe("the tool's seeding reaches the engine's dictionary", () => {
     expect(withRH).toMatch(/"RH":50/);
   });
 });
+
+describe("door 3: a dryer's air stream opens the chart at ITS pressure", () => {
+  it("the stream's own P and state survive the address, and the P reaches the engine's dictionary", () => {
+    const s = air("dryerAirIn", 343.15, 0.04, { P: 60000 });
+    const l = streamPsychroLink(s, M, CATALOGUE)!;
+    const r = psychroSeedOf(l.search);
+    expect(r.P).toBe(60000);
+    expect(r.carrier).toBe("air"); expect(r.condensable).toBe("water");
+    expect(r.state?.TC).toBeCloseTo(70, 9);
+    const spec = psychroSpec({
+      pair: ["air", "water"], catalogue: CATALOGUE, P: r.P!, TminK: 273.15, TmaxK: 373.15,
+      gridN: 20, rhFrom: 10, rhTo: 90, rhStep: 20, wbStepC: 10, state: { TC: r.state!.TC, Y: r.state!.Y } });
+    expect(JSON.stringify(synthesizeExploreCase(spec))).toMatch(/60000/);
+  });
+  it("without a seed the tool's default is unchanged (no P, no state)", () => {
+    expect(psychroSeedOf("?workspace=methods&tool=psychro")).toEqual({});
+  });
+  it("the Drying chapter says where the chart at the stream's pressure is drawn", async () => {
+    const { readFileSync } = await import("node:fs");
+    const src = readFileSync(new URL("../src/ui/methods/dryingBalanceLesson.ts", import.meta.url), "utf8");
+    expect(src).toMatch(/See on the psychrometric chart/);
+    expect(src).toMatch(/that stream's pressure/);
+  });
+});
