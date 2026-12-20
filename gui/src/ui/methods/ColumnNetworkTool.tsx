@@ -806,7 +806,7 @@ function ExampleShipped(): JSX.Element {
             <Table.Th>result as shipped</Table.Th><Table.Th>result after the change</Table.Th>
             <Table.Th>measured consequence</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
-            {proc && (
+            {proc && didConverge(proc) && (
               <Table.Tr><Table.Td>Recovery column: R = {f(proc.R2, 2)} (about {f(proc.R2! / shortcutRows()[0]!.R_min!, 2)} R_min), feed stage {proc.feedStage2}</Table.Td>
                 <Table.Td>Q_reb {f(rec.Qreb_recovery_kW, 1)} kW; plant x_D {f(rec.xD_ethanol, 5)}</Table.Td>
                 <Table.Td>Q_reb {f(proc.Qreb_recovery_kW, 1)} kW; plant x_D {f(proc.xD_ethanol, 5)}</Table.Td>
