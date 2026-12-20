@@ -190,6 +190,9 @@ export const UNIFAC_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Activity coefficient at infinite dilution",
+    defines: [
+      { id: "infinite-dilution-activity-coefficient", name: "Activity coefficient at infinite dilution", terms: ["activity coefficient at infinite dilution", "activity coefficients at infinite dilution", "infinite-dilution activity coefficient", "infinite-dilution activity coefficients"] },
+    ],
     body: "The activity coefficient at infinite dilution \\(\\gamma_i^{\\infty}\\) is the limit of "
       + "\\(\\gamma_i\\) as \\(x_i \\to 0\\): one molecule of \\(i\\) surrounded by the other component.  "
       + "It is the largest departure from ideality of the pair for a system with positive deviations, and "

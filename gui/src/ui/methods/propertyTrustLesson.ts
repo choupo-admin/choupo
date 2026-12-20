@@ -143,11 +143,14 @@ export const TRUST_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Activity coefficients from measured equilibrium",
+    defines: [
+      { id: "activity-coefficient-from-data", name: "Activity coefficient from measured equilibrium", terms: ["activity coefficient from measured equilibrium", "activity coefficients from measured equilibrium"] },
+    ],
     body: "For a binary at constant pressure \\(P\\), a measured set gives, at each point, the liquid mole fraction "
       + "\\(x_1\\), the vapour mole fraction \\(y_1\\) and the temperature \\(T\\).  With the vapour taken as an "
       + "ideal gas and the {@poynting-factor|Poynting factor} and the {@fugacity|fugacity} coefficients of the textbook equation of "
       + "equilibrium set to 1 (modified {@raoult-law|Raoult's law}), each {@activity-coefficient|activity coefficient} follows directly from the data "
-      + "without a model of the liquid.  The textbook relation retains the fugacity coefficients of the "
+      + "without a model of the liquid: an activity coefficient from measured equilibrium.  The textbook relation retains the fugacity coefficients of the "
       + "vapour and of the saturated liquid and a Poynting correction; the engine's leg omits them, and the "
       + "approximation is the better the lower the pressure.  The vapour pressure \\(P_i^{\\mathrm{sat}}(T)\\) is "
       + "the record's own correlation at the measured temperature of the point, so an error of the "
@@ -206,6 +209,9 @@ export const TRUST_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Area test of Herington",
+    defines: [
+      { id: "herington-area-test", name: "Herington's area test", terms: ["Herington's area test", "area test of Herington", "area test"] },
+    ],
     body: "Integrating the result of section 5 over the whole composition range, with \\(g^E = 0\\) at both "
       + "pure ends, gives the area test: \\(\\int_0^1 \\ln(\\gamma_1/\\gamma_2)\\,\\mathrm{d}x_1 = 0\\), so the "
       + "area of \\(\\ln(\\gamma_1/\\gamma_2)\\) above zero and below zero are equal for an isothermal set.  "

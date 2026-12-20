@@ -99,8 +99,8 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "temperature and the vapour composition at a known pressure is therefore over-determined, and "
       + "the surplus is a test of the measurements that uses no model. The engine's vleConsistency "
       + "operation (src/propertyOps/VleConsistency.cpp) applies it as follows. Each measured point "
-      + "gives the two activity coefficients by modified {@raoult-law|Raoult's law}, with the {@vapour-pressure|vapour pressure} of each "
-      + "pure component from the thermodynamic package; the pure ends are skipped. The area test "
+      + "gives the two {@activity-coefficient-from-data|activity coefficients from measured equilibrium} by modified {@raoult-law|Raoult's law}, with the {@vapour-pressure|vapour pressure} of each "
+      + "pure component from the thermodynamic package; the pure ends are skipped. The {@herington-area-test|area test} "
       + "integrates \\(\\ln(\\gamma_1/\\gamma_2)\\) over composition by the trapezoidal rule between "
       + "the first and the last measured interior point, and reports the net area as a percentage D of "
       + "the total. For a set at constant pressure it computes the allowance J from the lowest and the "
@@ -121,13 +121,7 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "every later use carries it. A curve computed from a model satisfies the equation identically, "
       + "because both activity coefficients are derivatives of one excess Gibbs energy; the test has "
       + "content for measured points only.",
-    formula: String.raw`\gamma_i = \frac{y_i\,P}{x_i\,P_i^{\mathrm{sat}}(T)}
-\qquad
-x_1\,\frac{d\ln\gamma_1}{dx_1} + x_2\,\frac{d\ln\gamma_2}{dx_1} = 0
-\qquad
-D = 100\,\frac{\left|\int \ln(\gamma_1/\gamma_2)\,dx_1\right|}{\int \left|\ln(\gamma_1/\gamma_2)\right|dx_1}
-\qquad
-J = 150\,\frac{T_{\max}-T_{\min}}{T_{\min}}`,
+    formula: String.raw`x_1\,\frac{d\ln\gamma_1}{dx_1} + x_2\,\frac{d\ln\gamma_2}{dx_1} = 0`,
     where: [
       { sym: "\\gamma_i", means: "activity coefficient of component i, computed from the measured point" },
       { sym: "x_i", means: "liquid mole fraction of component i" },
@@ -158,9 +152,9 @@ J = 150\,\frac{T_{\max}-T_{\min}}{T_{\min}}`,
     n: 3,
     title: "Extrapolation in composition",
     body: "At a temperature inside the window, a composition outside the fitted range is the mildest "
-      + "extrapolation, and the dilute ends are the usual case. The infinite-dilution activity "
-      + "coefficient \\(\\gamma_i^{\\infty}\\) is the limit of \\(\\gamma_i\\) as \\(x_i\\) goes to "
-      + "zero; for a binary the NRTL relation of the first section gives it in closed form, below. It "
+      + "extrapolation, and the dilute ends are the usual case. For the "
+      + "{@infinite-dilution-activity-coefficient|infinite-dilution activity coefficient} \\(\\gamma_i^{\\infty}\\) "
+      + "of a binary the NRTL relation of the first section gives a closed form, below. It "
       + "is the quantity that sets the {@relative-volatility|relative volatility} in the last percent of a separation and the "
       + "partition of a solute between two liquids. A regression to bubble points determines it "
       + "weakly: in the bubble pressure of a binary, written below with an ideal vapour as the pair "
@@ -171,9 +165,7 @@ J = 150\,\frac{T_{\max}-T_{\min}}{T_{\min}}`,
       + "measurement of the dilute end itself (an ebulliometric or gas-stripping value of "
       + "\\(\\gamma^{\\infty}\\), a partition coefficient) regressed together with the bubble points "
       + "determines it directly.",
-    formula: String.raw`\gamma_i^{\infty} = \lim_{x_i \to 0}\gamma_i
-\qquad
-\ln\gamma_1^{\infty} = \tau_{21} + \tau_{12}\,G_{12}
+    formula: String.raw`\ln\gamma_1^{\infty} = \tau_{21} + \tau_{12}\,G_{12}
 \qquad
 P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
     where: [
