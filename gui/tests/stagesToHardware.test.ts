@@ -44,7 +44,7 @@ import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { StagesToHardwareTool, stagesBlocks } from "../src/ui/methods/StagesToHardwareTool.js";
 import { STAGES_LIMITS, STAGES_OPENING, STAGES_STEPS } from "../src/ui/methods/stagesToHardwareLesson.js";
 import {
-  CASE_NAMES, caseText, diameterMargin, efficiencySpread, findBlock, golden, loopFacts, removeBlock, splitterCopy,
+  CASE_NAMES, caseText, deviceRows, diameterMargin, fastReaction, efficiencySpread, findBlock, golden, loopFacts, removeBlock, splitterCopy,
 } from "../src/ui/methods/stagesToHardwareFacts.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -52,9 +52,11 @@ const REPO = join(HERE, "..", "..");
 const STEADY = join(REPO, "tutorials", "steady");
 const FOLDER: Record<keyof typeof CASE_NAMES, string> = {
   splitter: "distillation", shortcut: "distillation", design: "distillation", bed: "distillation", absorber: "absorption",
+  tray: "distillation", structured: "distillation", reactive: "absorption", stageAbsorber: "absorption", slowRegime: "absorption",
 };
 const UNIT: Record<keyof typeof CASE_NAMES, string> = {
   splitter: "column37", shortcut: "column", design: "column", bed: "column", absorber: "scrubber",
+  tray: "column", structured: "column", reactive: "scrubber", stageAbsorber: "scrubber", slowRegime: "none",
 };
 const LOG = readFileSync(join(HERE, "fixtures", "stagesToHardware_process05.log.txt"), "utf8");
 const SPLITTER_DICT = readFileSync(join(STEADY, "distillation", CASE_NAMES.splitter, "system", "flowsheetDict"), "utf8");
@@ -73,15 +75,15 @@ const html = (res: RunResult | null): string => renderToStaticMarkup(
     createElement(StagesToHardwareTool as FC<{ result?: RunResult | null }>, { result: res }))));
 
 describe("(a) the chapter as data", () => {
-  it("seven steps in order, with limits and an opening, and no digit of a run in the prose", () => {
-    expect(STAGES_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+  it("ten steps in order, with limits and an opening, and no digit of a run in the prose", () => {
+    expect(STAGES_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     expect(STAGES_LIMITS.length).toBeGreaterThan(3);
     expect(STAGES_OPENING.length).toBeGreaterThan(200);
     const prose = STAGES_STEPS.map((s) => s.body + (s.note ?? "")).join(" ") + STAGES_OPENING;
     expect(prose.replace(/Step \d/g, "")).not.toMatch(/\d/);
   });
   it("the blocks follow the steps", () => {
-    const b = stagesBlocks({ loop: "a", stage: "b", count: "c", diameter: "d", efficiency: "e", packing: "f", spec: "g" });
+    const b = stagesBlocks({ loop: "a", stage: "b", count: "c", diameter: "d", efficiency: "e", packing: "f", spec: "g", device: "h", reaction: "i", absorbers: "j" });
     expect(b.map((x) => x.title)).toEqual(STAGES_STEPS.map((s) => s.title));
   });
 });
@@ -93,12 +95,28 @@ describe("(b) the table is the goldens", () => {
     ["shortcut", "N_min"], ["shortcut", "R_min"], ["shortcut", "N_theoretical"], ["design", "R"], ["design", "x_B_HK"],
     ["design", "diameterDesigned"], ["bed", "HETP"], ["bed", "theoreticalStages_bed"], ["absorber", "N_OG_CO2"],
     ["absorber", "H_OG_CO2_m"], ["absorber", "height_m"], ["absorber", "recovery_CO2"],
+    ["absorber", "P_gasIn_Pa"], ["tray", "dP_column_kPa"], ["tray", "theoreticalStages_trays"], ["tray", "floodApproach_max"],
+    ["structured", "HETP"], ["structured", "dP_bed_mbar_per_m"], ["structured", "dP_over_dPflood_max"], ["structured", "holdup_mean"],
+    ["bed", "holdup_mean"], ["bed", "uL_mean_m3_m2h"], ["bed", "dP_bed_mbar_per_m"], ["reactive", "Ha_min"], ["reactive", "Ha_max"],
+    ["reactive", "E_min"], ["reactive", "E_max"], ["reactive", "recovery_CO2"], ["reactive", "dP_bed_Pa"], ["stageAbsorber", "recovery_NH3"],
   ];
   for (const [w, k] of rows) it(`${w}.${k}`, () => expect(golden(w, k)).toBe(expectedRow(w, k)));
   it("the page's two arithmetic rows are differences of those numbers", () => {
     expect(efficiencySpread()).toBeCloseTo(golden("splitter", "E_MV_max") - golden("splitter", "E_MV_min"), 12);
     expect(diameterMargin()).toBeCloseTo(
       golden("splitter", "diameter") - Math.max(golden("splitter", "diameter_rectifying"), golden("splitter", "diameter_stripping")), 12);
+  });
+  it("A2a: the pressure drop per stage and the enhancement quotient are the arithmetic of the rows they name", () => {
+    const r = deviceRows();
+    expect(r[0]!.dPperStage_mbar).toBeCloseTo((golden("tray", "dP_column_kPa") * 10) / golden("tray", "theoreticalStages_trays"), 9);
+    expect(r[1]!.dPperStage_mbar).toBeCloseTo(golden("bed", "dP_bed_mbar_per_m") * golden("bed", "HETP"), 9);
+    expect(r[2]!.dPperStage_mbar).toBeCloseTo(golden("structured", "dP_bed_mbar_per_m") * golden("structured", "HETP"), 9);
+    const f = fastReaction();
+    expect(f.ratioMax).toBeCloseTo(golden("reactive", "E_max") / golden("reactive", "Ha_max"), 12);
+    expect(f.eMin).toBeLessThan(f.eMax);
+    expect(caseText("slowRegime", "description")).toMatch(/slow regime/);
+    const page = html(null);
+    for (const c of ["device", "reaction", "absorbers"]) expect(page).toContain(`data-card="${c}"`);
   });
   it("the transfer units times their height are the height of the bed the case declares", () => {
     expect(golden("absorber", "N_OG_CO2") * golden("absorber", "H_OG_CO2_m")).toBeCloseTo(golden("absorber", "height_m"), 6);

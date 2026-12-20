@@ -1,5 +1,12 @@
 {
   "cases": {
+    "absorber01_NH3_water": {
+      "kpis": {
+        "scrubber": {
+          "recovery_NH3": 0.677327870379
+        }
+      }
+    },
     "column21_design_curve_ethanol_water": {
       "kpis": {
         "column": {
@@ -46,6 +53,7 @@
           "H_OG_CO2_m": 0.508039529602,
           "L_over_V": 60.0,
           "N_OG_CO2": 7.87340308566,
+          "P_gasIn_Pa": 3000000.0,
           "dP_bed_Pa": 1.14858750859,
           "diameter_m": 1.0,
           "floodFraction_max": 0.000306438675919,
@@ -56,13 +64,44 @@
       },
       "packingText": "packing\n{\n    record     Mellapak-250Y;        // data/standards/assets (Tsai 2011 Table 2; Rocha 1996 Table 1)\n    model      RochaBravoFair;       // hydraulics; its films and area are replaced below\n    effectiveArea     Tsai;          // a_e: Tsai et al. 2011 Eq 21\n    filmCoefficients  Wang;          // k_L, k_G: Wang 2015 Eqs 5-16, 5-17\n    diameter   1.0 m;\n    height     4.0 m;\n    segments   40;\n}"
     },
+    "packedAbsorber05_CO2_NaOH_reactive": {
+      "kpis": {
+        "scrubber": {
+          "E_max": 12.1958048891,
+          "E_min": 11.517456768,
+          "Ha_max": 12.2367121097,
+          "Ha_min": 11.5906212046,
+          "dP_bed_Pa": 546.086041249,
+          "diameter_m": 0.3,
+          "height_m": 3.0,
+          "recovery_CO2": 0.448028561844
+        }
+      }
+    },
+    "packedAbsorber95_refusal_reactive_film_slow_regime": {
+      "description": "Refusal: the reactive film in the slow regime (Ha < 3 and Da_b < 10), C715 E1b"
+    },
+    "packing01_schulz_0p10bar": {
+      "kpis": {
+        "column": {
+          "HETP": 0.160598020389,
+          "dP_bed_mbar_per_m": 1.37138476809,
+          "dP_over_dPflood_max": 0.135033509668,
+          "holdup_mean": 0.040608388717,
+          "theoreticalStages_bed": 13.6987989931,
+          "uL_mean_m3_m2h": 4.30255009581
+        }
+      }
+    },
     "ratebased05_billetSchultes_pall25_c6c7": {
       "kpis": {
         "column": {
           "HETP": 0.465889690922,
           "dP_bed_mbar_per_m": 1.81961233947,
+          "holdup_mean": 0.0262488639557,
           "segments": 100.0,
           "theoreticalStages_bed": 6.43929251592,
+          "uL_mean_m3_m2h": 7.35860479663,
           "uV_over_uVFl_max": 0.367400106587
         }
       },
@@ -78,6 +117,15 @@
           "R_min": 1.59031956812,
           "feed_stage": 4.44132324191,
           "x_D_LK": 0.8954
+        }
+      }
+    },
+    "trayEfficiency01_yanagi14": {
+      "kpis": {
+        "column": {
+          "dP_column_kPa": 3.7988238341,
+          "floodApproach_max": 0.557775531719,
+          "theoreticalStages_trays": 6.45222472692
         }
       }
     }
