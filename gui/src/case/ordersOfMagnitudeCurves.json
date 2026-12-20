@@ -1,0 +1,175 @@
+{
+ "_comment": "RECORDED native runs by bin/curate/c665_curves.py (the curves no golden row carries); --check re-runs.",
+ "cost": {
+  "K1": 3.4974,
+  "K2": 0.4485,
+  "K3": 0.1074,
+  "case": "process02_with_design",
+  "cepci": 820.0,
+  "cepci2001": 397.0,
+  "correlation": "log-quadratic",
+  "currency": "EUR",
+  "equipment": "stirredTank",
+  "points": [
+   {
+    "S": 0.3,
+    "bareModule": 29054.522,
+    "purchased": 3724.4612
+   },
+   {
+    "S": 0.5,
+    "bareModule": 34920.623,
+    "purchased": 4476.4291
+   },
+   {
+    "S": 1.0,
+    "bareModule": 46597.375,
+    "purchased": 5973.2566
+   },
+   {
+    "S": 2.0,
+    "bareModule": 65028.823,
+    "purchased": 8335.9598
+   },
+   {
+    "S": 5.0,
+    "bareModule": 108223.29,
+    "purchased": 13873.002
+   },
+   {
+    "S": 10.0,
+    "bareModule": 167595.15,
+    "purchased": 21483.804
+   },
+   {
+    "S": 20.0,
+    "bareModule": 271435.8,
+    "purchased": 34795.001
+   },
+   {
+    "S": 50.0,
+    "bareModule": 553228.27,
+    "purchased": 70503.264
+   },
+   {
+    "S": 100.0,
+    "bareModule": 1087194.5,
+    "purchased": 126710.08
+   }
+  ],
+  "sizeKey": "V_R",
+  "sizeUnit": "m3",
+  "unit": "reactor",
+  "usdToEur": 0.92,
+  "year": 2026
+ },
+ "moody": {
+  "gas": {
+   "case": "pipe09_isothermal_gas_line",
+   "points": [
+    {
+     "Re": 9994.53333279,
+     "f": 0.0325649029769,
+     "multiplier": 0.02
+    },
+    {
+     "Re": 24986.333332,
+     "f": 0.0267997610174,
+     "multiplier": 0.05
+    },
+    {
+     "Re": 49972.6666639,
+     "f": 0.0239548848439,
+     "multiplier": 0.1
+    },
+    {
+     "Re": 99945.3333279,
+     "f": 0.0220631171435,
+     "multiplier": 0.2
+    },
+    {
+     "Re": 199890.666656,
+     "f": 0.0208686476186,
+     "multiplier": 0.4
+    },
+    {
+     "Re": 349808.666648,
+     "f": 0.0202618806192,
+     "multiplier": 0.7
+    },
+    {
+     "Re": 499726.666639,
+     "f": 0.019993143999,
+     "multiplier": 1
+    },
+    {
+     "Re": 549699.333303,
+     "f": 0.019933541877,
+     "multiplier": 1.1
+    }
+   ],
+   "relativeRoughness": 0.00092
+  },
+  "water": {
+   "case": "pipe01_water_line",
+   "points": [
+    {
+     "Re": 1492.9131749,
+     "f": 0.0428692059394,
+     "multiplier": 0.01
+    },
+    {
+     "Re": 2985.82634981,
+     "f": 0.0432472900072,
+     "multiplier": 0.02
+    },
+    {
+     "Re": 7464.56587452,
+     "f": 0.0343530099771,
+     "multiplier": 0.05
+    },
+    {
+     "Re": 14929.131749,
+     "f": 0.0288065020196,
+     "multiplier": 0.1
+    },
+    {
+     "Re": 29858.2634981,
+     "f": 0.0247607418677,
+     "multiplier": 0.2
+    },
+    {
+     "Re": 59716.5269961,
+     "f": 0.0218396284405,
+     "multiplier": 0.4
+    },
+    {
+     "Re": 104503.922243,
+     "f": 0.0201286540335,
+     "multiplier": 0.7
+    },
+    {
+     "Re": 149291.31749,
+     "f": 0.0192870918591,
+     "multiplier": 1
+    },
+    {
+     "Re": 223936.976236,
+     "f": 0.0185286428614,
+     "multiplier": 1.5
+    },
+    {
+     "Re": 373228.293726,
+     "f": 0.0178216830771,
+     "multiplier": 2.5
+    },
+    {
+     "Re": 522519.611216,
+     "f": 0.0174780853731,
+     "multiplier": 3.5
+    }
+   ],
+   "relativeRoughness": 0.00046
+  }
+ }
+}

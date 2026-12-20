@@ -60,7 +60,7 @@ import {
   CASE_PATH, HEAD_FIGURES, cloudDistance, d, decadeGap, diffusionTime, groups, headNumber, kettle, k, ratioRows,
   ratiosAtHighPressure, rulerMarks, seenTwice, spans, fluidPoints, pressureUnderHead, PIPE_DZ_M,
   arrheniusRows, areaFromGasFilm, filmRatio, filmRows, geometricMidpoint, latentFall, lines, overallRows, problemSolutions,
-  recallItems, relativeCost, scanCurves, troutonRows, troutonSpread, COST_RULE,
+  recallItems, relativeCost, scanCurves, moodyCurves, costCurve, localExponents, sixTenthsLine, troutonRows, troutonSpread, COST_RULE,
 } from "../src/ui/methods/ordersOfMagnitudeFacts.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -270,14 +270,38 @@ describe("(h) slice K2: steps 7 to 12", () => {
     expect(s.p3.time).toBeCloseTo(diffusionTime(0.01, d("headNumbers01_water_nitrogen_20C", "dliq", "D_L_inf_ethanol_in_water")), 9);
     expect(s.p4.steamKg).toBeGreaterThan(0);
   });
-  it("charts C3, C4 and C5 are on logarithmic axes", () => {
+  it("charts C3 to C6 are on logarithmic axes", () => {
     PLOTS.length = 0;
     renderToStaticMarkup(createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" }, createElement(OrdersOfMagnitudeTool))));
-    expect(PLOTS.length).toBe(5);
+    expect(PLOTS.length).toBe(6);
     expect(PLOTS[2]!.layout.yaxis?.type).toBe("log");
     expect(PLOTS[3]!.layout.xaxis?.type).toBe("log");
-    expect(PLOTS[4]!.layout.xaxis?.type).toBe("log");
-    expect(PLOTS[4]!.layout.yaxis?.type).toBe("log");
+    for (const i of [4, 5]) { expect(PLOTS[i]!.layout.xaxis?.type).toBe("log"); expect(PLOTS[i]!.layout.yaxis?.type).toBe("log"); }
+  });
+  it("C665 K3: the recorded curves carry the golden points, the engine's index and a rising cost", () => {
+    const L = lines();
+    const [water, gas] = moodyCurves();
+    const near = (a: number, b: number): boolean => Math.abs(a - b) <= 1e-4 * Math.abs(b);
+    // the golden point of each line IS a recorded point (multiplier 1): one number, one value across the two chapters
+    expect(water!.points.some((p) => near(p.Re, L.waterRe) && near(p.f, L.water.f))).toBe(true);
+    expect(gas!.points.some((p) => near(p.Re, L.gasRe) && near(p.f, L.gas.f))).toBe(true);
+    expect(L.water.f).toBe(k("P1", "frictionFactor"));
+    // laminar rows: the pipe unit's factor is 64/Re inside its window (the engine's law, read back from the first point)
+    expect(water!.points[0]!.f * water!.points[0]!.Re).toBeCloseTo(64, 0);
+    for (const c of [water!, gas!]) {
+      const re = c.points.map((p) => p.Re);
+      expect([...re].sort((a, b) => a - b)).toEqual(re);
+      expect(c.relativeRoughness).toBeGreaterThan(0);
+    }
+    const cc = costCurve();
+    expect(cc.cepci).toBeGreaterThan(cc.cepci2001);
+    expect(cc.year).toBeGreaterThan(2000);
+    for (let i = 1; i < cc.points.length; i++) expect(cc.points[i]!.purchased).toBeGreaterThan(cc.points[i - 1]!.purchased);
+    for (const x of localExponents(cc)) { expect(x.n).toBeGreaterThan(0.3); expect(x.n).toBeLessThan(1); }
+    // the six-tenths line passes through the first recorded point and is the plant-cost chapter's function
+    const six = sixTenthsLine(cc);
+    expect(six[0]!.cost).toBeCloseTo(cc.points[0]!.purchased, 6);
+    expect(six[2]!.cost).toBeCloseTo(cc.points[0]!.purchased * Math.pow(cc.points[2]!.S / cc.points[0]!.S, COST_RULE.exponent), 6);
   });
   it("the no-physics rule: the facts module imports only the table, the scans and the cost function", () => {
     expect(FACTS_SRC).not.toMatch(/Math\.pow\(/);

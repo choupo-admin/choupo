@@ -33,6 +33,7 @@
 
 import table from "../../case/ordersOfMagnitudeTable.json";
 import scanFixture from "../../case/ordersOfMagnitudeScans.json";
+import curveFixture from "../../case/ordersOfMagnitudeCurves.json";
 import { scaleBySize } from "./plantCostMath.js";
 
 export const HEAD_FIGURES = 2;
@@ -50,7 +51,9 @@ export const CASE_HX = "heatExchanger02_geometry_U";
 export const CASE_COND = "condenser01_film_nusselt";
 export const CASE_GAS_COOLER = "heatExchanger06_gas_cooler_in_tubes";
 export const CASE_GAS_LINE = "pipe09_isothermal_gas_line";
+export const CASE_COST = "process02_with_design";
 export const CASE_PATH: Readonly<Record<string, string>> = {
+  cost: "steady/flowsheets/" + CASE_COST,
   [CASE_A]: "props/transport/" + CASE_A, [CASE_B]: "props/transport/" + CASE_B,
   [CASE_C]: "props/thermo/" + CASE_C, [CASE_PIPE]: "steady/hydraulics/" + CASE_PIPE,
   [CASE_RATE]: "props/kinetics/" + CASE_RATE, [CASE_HX]: "steady/heat/" + CASE_HX, [CASE_COND]: "steady/heat/" + CASE_COND,
@@ -320,10 +323,10 @@ export function areaFromGasFilm(): { estimate: number; engine: number } {
 }
 
 // ---- step 10: two lines, a tank, the size of a plant -----------------------------------------
-export function lines(): { water: { f: number; rho: number; v: number; dPf: number }; gas: { f: number; rho: number; v: number }; densityRatio: number } {
+export function lines(): { water: { f: number; rho: number; v: number; dPf: number }; gas: { f: number; rho: number; v: number }; waterRe: number; gasRe: number; densityRatio: number } {
   const water = { f: k("P1", "frictionFactor"), rho: k("P1", "density"), v: k("P1", "velocity"), dPf: k("P1", "dP_friction") };
   const gas = { f: k("P1", "frictionFactor", CASE_GAS_LINE), rho: k("P1", "density", CASE_GAS_LINE), v: k("P1", "velocity", CASE_GAS_LINE) };
-  return { water, gas, densityRatio: water.rho / gas.rho };
+  return { water, gas, waterRe: k("P1", "reynolds"), gasRe: k("P1", "reynolds", CASE_GAS_LINE), densityRatio: water.rho / gas.rho };
 }
 /** The exponent of the page's declared power law (the rule of the plant-cost chapter) and the sizes it is drawn between. */
 export const COST_RULE = { exponent: 0.6, sizeRatios: [1, 2, 5, 10, 20, 50, 100] as readonly number[] };
@@ -362,3 +365,29 @@ export function recallItems(): RecallItem[] {
     mk("film-ratio", "film coefficient of water over that of a gas in the same tube", "-", k("hx", "h_inner", CASE_HX) / k("hx", "h_inner", CASE_GAS_COOLER), "step 9"),
   ];
 }
+
+// ---- the two curves the owning chapters do not export (BACKLOG C665 K3): RECORDED engine runs -----------------
+//  gui/src/case/ordersOfMagnitudeCurves.json, written by bin/curate/c665_curves.py: every point is one run of a shipped
+//  case with one input changed (the feed flow of a pipe; the volume of a stirred tank with its feed).  The slopes and the
+//  six-tenths line below are the page's arithmetic on those rows, marked `page` where drawn.
+export interface MoodyPoint { multiplier: number; Re: number; f: number }
+export interface MoodyCurve { id: "water" | "gas"; label: string; case: string; relativeRoughness: number; points: MoodyPoint[] }
+export function moodyCurves(): MoodyCurve[] {
+  const m = curveFixture.moody as unknown as Record<string, { case: string; relativeRoughness: number; points: MoodyPoint[] }>;
+  const label: Record<string, string> = { water: "water line", gas: "gas line" };
+  return (["water", "gas"] as const).map((id) => ({ id, label: label[id]!, ...m[id]! }));
+}
+export interface CostPoint { S: number; purchased: number; bareModule: number }
+export interface CostCurve {
+  case: string; unit: string; equipment: string; sizeKey: string; sizeUnit: string; correlation: string; currency: string;
+  year: number; cepci: number; cepci2001: number; usdToEur: number; K1: number; K2: number; K3: number; points: CostPoint[];
+}
+export const costCurve = (): CostCurve => curveFixture.cost as unknown as CostCurve;
+/** The local exponent d ln C / d ln S between neighbouring recorded points (page arithmetic on two engine rows). */
+export function localExponents(c: CostCurve = costCurve()): { S: number; n: number }[] {
+  const p = c.points;
+  return p.slice(1).map((b, i) => ({ S: Math.sqrt(p[i]!.S * b.S), n: Math.log(b.purchased / p[i]!.purchased) / Math.log(b.S / p[i]!.S) }));
+}
+/** The six-tenths line through the first recorded point, by plant-cost's own scaleBySize (never re-derived here). */
+export const sixTenthsLine = (c: CostCurve = costCurve()): { S: number; cost: number }[] =>
+  c.points.map((q) => ({ S: q.S, cost: scaleBySize(c.points[0]!.purchased, c.points[0]!.S, q.S, COST_RULE.exponent) }));
