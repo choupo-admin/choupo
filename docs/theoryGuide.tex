@@ -24045,7 +24045,7 @@ surface; the engine reports the effectiveness factor from the volume integral an
 Validity: equation~\eqref{eq:local-balance-flux-laws} holds for gradients small on the scale of the molecular free path and constant coefficients;
 equation~\eqref{eq:local-balance-sphere} holds for the first-order consumption and the isotropic pellet it states.  Source: the Thiele modulus of Thiele~\cite{Thiele1939}; the Prater
 temperature rise and the Weisz modulus of Weisz and Prater~\cite{WeiszPrater1954}; the three laws and the balance as in Bird, Stewart and Lightfoot (2002).
-Engine: \file{src/unitOperations/reactor/pellet/ThielePellet.cpp} (the \code{thielePellet} operation; \code{eta}, \code{eta\_flux}, \code{prater\_beta}).
+Engine: \file{src/propertyOps/ThielePellet.cpp} (the \code{thielePellet} property operation; \code{eta}, \code{eta\_flux}, \code{prater\_beta}).
 Cases: \code{thiele01\_sphere\_first\_order}, \code{thiele02\_prater\_temperature}, \code{headNumbers01\_water\_nitrogen\_20C}.
 Chapter: \code{tool=local-balance} of the EduTools Guide.
 

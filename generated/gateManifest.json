@@ -2215,6 +2215,16 @@
       "exit": 0,
       "claim": "check_phase_transitions: OK -- arm (c): 2247 records read, 764 name solids, anchor legality holds (5 rules proved on synthesised negatives); arm (d): Gibbs-Helmholtz on the door at 3883 (record, phase, T) points, 827 refused by name, 909 skipped where a law is extrapolated, 11 liquid legs KNOWN_OPEN by name; (a) 1178 V-L points on 402 volatiles: 8 within 1.0 J/mol, 1170 KNOWN_OPEN pinned; 0 S-L triple points read; (b) 9 double-home minerals bounded at 0.05 log K; 61 triple points set against Psat; (e) 1081 phase heat capacities positive over their scanned range.  NOT covered: aragonite's anchor to calcite; the sublimation check; no record was edited, the residues are PINNED, not fixed",
       "seconds": 4.0
+    },
+    "check_lesson_notation": {
+      "exit": 0,
+      "claim": "check_lesson_notation: OK  162 modules, 6522 entries, 2 debt rows, 12 allowed rows; G12 (unit spelling, held since slice Z) fires on 0 entries in 0 modules (all pinned)",
+      "seconds": 0.5
+    },
+    "check_lesson_notation_selftest": {
+      "exit": 0,
+      "claim": "check_lesson_notation_selftest: OK",
+      "seconds": 0.0
     }
   }
 }
