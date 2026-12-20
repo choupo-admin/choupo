@@ -26,9 +26,9 @@
 \*---------------------------------------------------------------------------*/
 
 import { useMemo, useState } from "react";
-import { Group, Loader, SegmentedControl, Stack, Text } from "@mantine/core";
+import { Box, Button, Group, Loader, SegmentedControl, Slider, Stack, Text } from "@mantine/core";
 
-import { useMethodRun, type DictOverride } from "../../case/methodRun.js";
+import { useMethodRun } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import {
   columnScene3d, readGlassColumn, type DeclaredHydraulics, type GlassColumn as GlassModel,
@@ -36,8 +36,12 @@ import {
 import GlassColumn from "./GlassColumn.js";
 import GlassColumn3D from "./glassColumn3d/GlassColumn3D.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import type { SoundRef } from "../glassLab/soundMap.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
+import {
+  COLUMN_CASE_KNOBS, COLUMN_KNOBS, COLUMN_SOUND_REF, COLUMN_TRANSITION_BANNER, columnOverrides, knobsFromValues,
+} from "./glassColumnKnobs.js";
 import { GLASS_LIMITS, GLASS_OPENING, GLASS_STEPS } from "./glassColumnLesson.js";
 
 export const GLASS_THEORY_LABEL = "sec:column-as-a-system";
@@ -57,7 +61,6 @@ export const GLASS_CASES: Readonly<Record<GlassCase, {
   },
 };
 
-const NO_OVERRIDES: readonly DictOverride[] = [];
 const g = (v: number | null | undefined, d: number): string =>
   typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "—";
 
@@ -66,7 +69,7 @@ function liveRun(witness: string, busy: boolean, key: string): EngineRun {
 }
 
 /** The view: 3D where WebGL2 is available (GlassLabView decides), the SVG figure otherwise. */
-export function GlassColumnView({ model, hyd }: { model: GlassModel; hyd: DeclaredHydraulics }): JSX.Element {
+export function GlassColumnView({ model, hyd, soundRef }: { model: GlassModel; hyd: DeclaredHydraulics; soundRef?: SoundRef }): JSX.Element {
   const scene = useMemo(() => columnScene3d(model, hyd), [model, hyd]);
   const figure = (
     <GlassColumn model={model}
@@ -74,7 +77,7 @@ export function GlassColumnView({ model, hyd }: { model: GlassModel; hyd: Declar
       {...(hyd.weirHeight_m !== undefined ? { weirHeight_mm: hyd.weirHeight_m * 1000 } : {})} />
   );
   return (
-    <GlassColumn3D scene={scene} fallback={figure} height={560} />
+    <GlassColumn3D scene={scene} fallback={figure} height={560} {...(soundRef ? { soundRef } : {})} />
   );
 }
 
@@ -94,7 +97,14 @@ export function glassBlocks(view: React.ReactNode): LessonBlock[] {
 export function GlassColumnTool({ result, initial = "pilot" }: { result?: RunResult | null; initial?: GlassCase } = {}): JSX.Element {
   const [which, setWhich] = useState<GlassCase>(initial);
   const c = GLASS_CASES[which];
-  const run = useMethodRun(result === undefined ? c.witness : null, NO_OVERRIDES, which, "choupoSolve");
+  //  THE KNOBS (G6): reflux ratio, number of stages and feed stage are scalars of the case's flowsheetDict,
+  //  rewritten before each engine run; a knob at the case's own value writes nothing.
+  const [values, setValues] = useState<{ [id: string]: number }>({});
+  const base = COLUMN_CASE_KNOBS[which];
+  const knobs = useMemo(() => knobsFromValues(base, values), [base, values]);
+  const overrides = useMemo(() => columnOverrides(base, knobs), [base, knobs]);
+  const run = useMethodRun(result === undefined ? c.witness : null, overrides,
+    `${which}|${knobs.refluxRatio}|${knobs.nStages}|${knobs.feedStage}`, "choupoSolve");
   const res = result === undefined ? run.result : result;
   const busy = result === undefined && run.busy;
   const read = useMemo(() => readGlassColumn(res), [res]);
@@ -104,13 +114,38 @@ export function GlassColumnTool({ result, initial = "pilot" }: { result?: RunRes
   //  shows no number, figure or provenance of the other case -- never a mix.
   const model = read && read.unit === c.unit ? read : null;
   const stale = read !== null && read.unit !== c.unit;
+  //  a state is pending while the engine has not answered the knobs as set: the shown model is the previous steady state
+  const pending = result === undefined && model !== null
+    && (busy || model.N !== knobs.nStages || model.feedStage !== knobs.feedStage || Math.abs(model.R - knobs.refluxRatio) > 1e-9);
 
   const view = (
     <Stack gap="xs">
-      <SegmentedControl size="xs" value={which} onChange={(v) => setWhich(v as GlassCase)}
+      <SegmentedControl size="xs" value={which} onChange={(v) => { setWhich(v as GlassCase); setValues({}); }}
         data={(Object.keys(GLASS_CASES) as GlassCase[]).map((k) => ({ value: k, label: GLASS_CASES[k].label }))} />
+      <Group gap="md" align="flex-start" wrap="wrap" data-testid="column-knobs">
+        {COLUMN_KNOBS.map((k) => {
+          const v = knobs[k.id];
+          const max = k.id === "feedStage" ? knobs.nStages - 1 : k.max;
+          return (
+            <Box key={k.id} style={{ minWidth: 200, flex: 1 }} data-knob={k.id}>
+              <Text size="xs">{k.label}: <b>{k.id === "refluxRatio" ? v.toFixed(1) : v}</b></Text>
+              <Slider size="sm" min={k.min} max={max} step={k.step} value={v}
+                label={null} aria-label={k.label}
+                onChange={(x) => setValues((st) => ({ ...st, [k.id]: x }))} />
+            </Box>
+          );
+        })}
+        <Button size="compact-xs" variant="default" onClick={() => setValues({})}
+          disabled={overrides.length === 0}>The case&apos;s own column</Button>
+      </Group>
+      {pending && (
+        <Text size="xs" c="dimmed" data-transition-banner="">{COLUMN_TRANSITION_BANNER}</Text>
+      )}
+      {run.err && model && result === undefined && (
+        <Text size="xs" c="red" data-knob-error="">The engine did not solve this state: {run.err}</Text>
+      )}
       {model
-        ? <GlassColumnView model={model} hyd={c.hyd} />
+        ? <GlassColumnView model={model} hyd={c.hyd} soundRef={COLUMN_SOUND_REF[which]} />
         : (run.err && !stale) || result === null
           ? <Text size="sm" c="red">The column did not run{run.err ? `: ${run.err}` : "."}</Text>
           : <Group gap="xs" data-computing={which}><Loader size="sm" />

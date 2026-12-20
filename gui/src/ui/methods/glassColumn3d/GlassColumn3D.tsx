@@ -13,7 +13,7 @@ import type { GlassLabHandle } from "../../glassLab/mountGlassLab.js";
 import { GlassLabView } from "../../glassLab/GlassLabView.js";
 import type { ViewMode } from "../../glassLab/modes.js";
 import type { TierName } from "../../glassLab/quality.js";
-import { soundMix } from "../../glassLab/soundMap.js";
+import { soundMix, type SoundRef } from "../../glassLab/soundMap.js";
 import { probeWebGL2 } from "../../glassLab/webglProbe.js";
 import { COLUMN_LIGHT, columnCamera, columnRoom, makeBuildColumn } from "./buildColumn.js";
 import { columnLayout, DRAW, floodedStages, layoutKey, pickCard, stateFromScene, type ColumnState } from "./sceneParams.js";
@@ -26,6 +26,11 @@ export function floodNote(stages: readonly number[]): string {
     + "The picture of a flooded plate is illustrative, and the x, y and T shown are still those of an ideal stage.";
 }
 
+/** The engine's weep count (KPI weepingStages), said once under the picture; no drops are drawn. */
+export function weepNote(n: number): string {
+  return `${n} tray${n > 1 ? "s" : ""} weep${n > 1 ? "" : "s"} (the engine's weep check, made after the solution): the liquid drains through the holes; no drops are drawn.`;
+}
+
 export interface GlassColumn3DProps {
   scene: ColumnScene3d;
   /** the drawing shown without WebGL (the SVG figure) */
@@ -36,6 +41,8 @@ export interface GlassColumn3DProps {
   frozenTime?: number;
   view?: "whole" | "upper" | "plate" | "head" | "flask";
   plate?: number;
+  /** the case's sound references (a full boil, a full trickle); the kit's fixed ones where omitted */
+  soundRef?: SoundRef;
   /** initially picked stage */
   picked?: number | null;
 }
@@ -92,7 +99,7 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
   const go = (v: "whole" | "upper" | "plate", plate?: number) => { const c = columnCamera(layout, v, plate); handle.current?.flyTo({ position: c.position, target: c.target }); };
   const state = useMemo(() => stateFromScene(p.scene), [p.scene]);
   const plateIds = useMemo(() => p.scene.plates.map((q) => q.stage), [p.scene]);
-  const soundMap = useMemo(() => (st: ColumnState) => { const m = soundMix(st, plateIds); return { bed: m.bed, blip: m.blip, boil: m.boil, drop: m.drop, trickle: m.drop }; }, [plateIds]);
+  const soundMap = useMemo(() => (st: ColumnState) => { const m = soundMix(st, plateIds, p.soundRef); return { bed: m.bed, blip: m.blip, boil: m.boil, drop: m.drop, trickle: m.drop }; }, [plateIds, p.soundRef]);
   const card = picked !== null ? pickCard(p.scene, picked) : null;
   const flooded = floodedStages(p.scene);
   //  the list under the picture describes the 3D scene: without WebGL2 the SVG figure stands there with its own caption
@@ -137,7 +144,8 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
       onMode={(m) => go(m === "schematic" ? "whole" : "upper")}
       banner={<><Text size="xs" c="dimmed">{BANNER}</Text>
         {scale && <Text size="xs" c="dimmed" data-legend="scale">{scale}</Text>}
-        {flooded.length > 0 && <Text size="xs" c="red" data-flood-note="">{floodNote(flooded)}</Text>}<Text size="xs" c="dimmed">The wheel scrolls the page; Ctrl + wheel zooms the view and a drag turns it (on a phone: two fingers); the lower plates and the reboiler are below this view (Whole column shows everything). Click a plate to read it.</Text></>}
+        {flooded.length > 0 && <Text size="xs" c="red" data-flood-note="">{floodNote(flooded)}</Text>}
+        {p.scene.weepingStages !== null && p.scene.weepingStages > 0 && <Text size="xs" data-weep-note="">{weepNote(p.scene.weepingStages)}</Text>}<Text size="xs" c="dimmed">The wheel scrolls the page; Ctrl + wheel zooms the view and a drag turns it (on a phone: two fingers); the lower plates and the reboiler are below this view (Whole column shows everything). Click a plate to read it.</Text></>}
       onPick={(id) => { const m = /^stage:(\d+)$/.exec(id); if (m) setPicked(Number(m[1])); }}
     />
     {below}

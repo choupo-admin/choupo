@@ -391,6 +391,8 @@ export interface ColumnScene3d {
   feed_kmolh: number; feedOrigin: "engine" | "page";
   /** Column pressure [Pa] (engine overhead stream); null if not published. */
   P_Pa: number | null;
+  /** Engine KPI `weepingStages`: the number of trays the weep check flags; null where the run publishes none. */
+  weepingStages: number | null;
 }
 
 const R_GAS = 8.314462618;
@@ -448,6 +450,7 @@ export function columnScene3d(col: GlassColumn, hyd?: DeclaredHydraulics): Colum
     boilup_kmolh: col.parts["boilup"]?.F_kmolh ?? col.V_boilup_kmolh,
     distillate_kmolh: col.D, bottoms_kmolh: col.B, P_Pa: P,
     refluxRatio: col.R, ...feedFlow(col),
+    weepingStages: col.rating?.weepingStages ?? null,
   };
 }
 
