@@ -254,8 +254,8 @@ Y = \frac{N - N_\mathrm{min}^{\mathrm{FUG}}}{N + 1} = 1 - \exp\!\left[\frac{1 + 
       + "prints.",
     formula: String.raw`\begin{aligned}
 T_\mathrm{bub}(x_D, P) &\ge T_\mathrm{c,out} + \Delta T_\mathrm{min}\\[4pt]
-A_\mathrm{c} &= \frac{Q_\mathrm{c}}{U_\mathrm{c}\,\Delta T_\mathrm{lm,c}}, \qquad
-A_\mathrm{r} = \frac{Q_\mathrm{r}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
+A_\mathrm{c} &= \frac{Q_\mathrm{cond}}{U_\mathrm{c}\,\Delta T_\mathrm{lm,c}}, \qquad
+A_\mathrm{r} = \frac{Q_\mathrm{reb}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
 \end{aligned}`,
     where: [
       { sym: "T_\\mathrm{bub}", means: "Bubble temperature of a liquid at the pressure named.",
@@ -266,8 +266,8 @@ A_\mathrm{r} = \frac{Q_\mathrm{r}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
           + "condenser.", unit: "K" },
       { sym: "A_\\mathrm{c}", means: "Heat-transfer area of the condenser.", unit: "m2" },
       { sym: "A_\\mathrm{r}", means: "Heat-transfer area of the reboiler.", unit: "m2" },
-      { sym: "Q_\\mathrm{c}", means: "Condenser duty the column publishes.", unit: "W" },
-      { sym: "Q_\\mathrm{r}", means: "Reboiler duty the column publishes.", unit: "W" },
+      { sym: "Q_\\mathrm{cond}", means: "Condenser duty the column publishes.", unit: "W" },
+      { sym: "Q_\\mathrm{reb}", means: "Reboiler duty the column publishes.", unit: "W" },
       { sym: "U_\\mathrm{c}", means: "{@overall-heat-transfer-coefficient|Overall heat-transfer coefficient} of the condenser, "
           + "declared in the case.", unit: "W/(m2 K)" },
       { sym: "U_\\mathrm{r}", means: "Overall heat-transfer coefficient of the reboiler, "

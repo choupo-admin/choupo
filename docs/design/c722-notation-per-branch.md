@@ -2,7 +2,7 @@
 
 Design, 2026-12-19.  Backlog item C722 ("notação, unidades, sinais e estados
 de referência coerentes dentro de cada domínio").  Kind: DESIGN.  Status:
-DESIGNED; slice G built; slices A, B, C and D built 2026-12-19; slice Z built 2026-12-20 (963 unit strings in 81 modules, G12 held; 4 rows of `thermoExperimentsLesson` pinned while that file is under edit; the two rows D1, D2 each need a facts function); T open.  It changes no lesson, no number and no physics; it
+DESIGNED; slice G built; slices A, B, C and D built 2026-12-19; slice Z built 2026-12-20 (963 unit strings in 81 modules, G12 held; 4 rows of `thermoExperimentsLesson` pinned while that file is under edit; the two rows D1, D2 each need a facts function); DECISIONS per branch written 2026-12-20 (last section): D1 and D2 paid, the debt file empty, G13 and three unit keys added to the gate; T open.  It changes no lesson, no number and no physics; it
 decides the rule, lists the edits, cuts them into slices that do not overlap,
 and specifies the ratchet gate `check_lesson_notation.py` for a builder.
 
@@ -662,3 +662,71 @@ J/mol 19, kW 14, mol/kg 13).
   gate holds twelve narrow rules on named quantities and the census stays a
   measurement re-run by hand.
 * **Line-keyed debt.**  Rejected: every unrelated edit would move the keys.
+
+## Decisions 2026-12-20
+
+The reference notation of each branch, decided on the tree at `3fe7190a5b`
+plus the EduTools branch (162 modules, 6517 glossary entries; census re-run:
+`docs/audits/2026-12-20-c722-notation-census.md`).  One symbol per quantity
+and one meaning per symbol INSIDE a branch; a letter may change meaning
+between branches.  Where a page shows engine numbers, the engine's printed
+name and unit win and the gloss says so ("as the engine prints it").  Every
+row is held by `bin/curate/check_lesson_notation.py` through the rule and the
+key of `bin/curate/lesson_notation_table.tsv` named in the last column; the
+debt file is EMPTY since this date and the allowed file lists the decisions
+that are exceptions (13 rows, each with its reason).
+
+| branch (domain prefix) | heat: amount, rate, per amount | sign of heat and work | `h`, `s`, `g` per amount | concentration | adsorbed loading | gas constant | held by |
+|---|---|---|---|---|---|---|---|
+| How Choupo works (`how-choupo-works`) | `Q` J; `\dot Q` W or kW | positive into the system | lower case, molar, J/mol | `c`, mol/m3 | - | `R`, J/(mol K) | G1, G4, G6 (`*` rows) |
+| 1. Balances (`balances`) | `\dot Q`, kW | positive into the system; stated in `processFormulationLesson` | lower case; molar | `c_i`, mol/m3 | - | `R`, J/(mol K) | G6, G7 `sign_home` |
+| 2. Thermodynamics, first chapters (`thermo/thermodynamics`) | `Q` J; `\dot Q` W or kW; `q` J/mol | positive into the system; stated in `thermodynamicSystemLesson` | lower case; the gloss says molar (J/mol) or specific (J/kg, kJ/kg) and the unit agrees; capital `H`, `S`, `G` extensive (J, J/K) | `c_i`, mol/m3; molality `m_i`, mol/kg | - | `R`, J/(mol K) | G3, G4 `basis word`, G5, G6, G7 |
+| 2. Pure fluids and cycles (`thermo/pure-fluids-cycles`) | `\dot Q` with the device as subscript (`\dot Q_\mathrm{b}`, `\dot Q_\mathrm{c}`, `\dot Q_\mathrm{e}`), kW; `q` kJ/kg | positive into the fluid; a rejected heat is negative and the gloss says it | SPECIFIC, J/kg or kJ/kg (steam tables and the reference equations print per kilogram) | - | - | `R`, J/(mol K) | G4 `basis specific`, G6 |
+| 2. Mixtures, phase and chemical equilibrium, electrolytes (`thermo/mixtures-phase-equilibrium`, `thermo/chemical-equilibrium`, `thermo/electrolyte-solutions`) | `\dot Q` W or kW; `q` J/mol | positive into the system | MOLAR, J/mol and J/(mol K) (kJ/mol where the page's numbers are in it); a change of a named process is capital with the process marked (`\Delta_r H^\circ`, `\Delta H_\mathrm{fus}`), J/mol | `c_i`, mol/m3; molality `m_i`, mol/kg | `q_i`, mol/kg | `R`, J/(mol K); source units of a fitted set are ALLOWED rows (`cosmoSacTheoryLesson`) | G1, G3, G4 `basis molar`, G5 |
+| 3. Transport (`transport`) | `\dot Q` W; heat flux `q`, W/m2 | positive into the system | molar; `\Delta h_{vap}`, J/mol | lower case `c`, `c_A`; mol/m3; kmol/m3 only "as the engine prints it" | - | `R`, J/(mol K) | G6, G8 `concentration_case lower`, `concentration_unit` |
+| 4. Reaction engineering (`reactors`) | `\dot Q`, W or kW; in the van Heerden chapter `G` and `R` are the heat generated and the heat removed, both positive (the letters of the diagram), and the gas constant there is `R_\mathrm{g}` | positive into the reactor; stated in `reactorBalancesLesson` | `h_i` molar, J/mol; `\Delta H_\mathrm{rxn}` per mole, J/mol or kJ/mol (the pellet case key in J/kmol is converted by ONE page function, `heatOfReactionKJPerMol`) | CAPITAL `C_A`, `C_i`; mol/m3; kmol/m3 only "as the engine prints it"; mol/cm3 of a cited kinetic table is an ALLOWED row | - | `R`, J/(mol K); `R_\mathrm{g}` where `R` is the chapter's own quantity; cal/(mol K) of a mechanism file ALLOWED | G1, G3, G6, G7, G8 `concentration_case upper` |
+| 5. Unit operations, every domain (`unit-operations`) | a duty is `Q` with a subscript naming the unit, W or kW, no dot; heat per mass `q` only where no loading `q` lives (else `q_\mathrm{heat}`) | a duty carries the engine's sign (heat removed negative); a magnitude is written `\lvert Q\rvert`; the duty of a two-stream exchanger is the heat passed hot to cold, positive (stated in `heatBetweenTwoStreamsLesson`) | the gloss says molar or specific and the unit agrees | lower case `c`; mol/m3; a mass concentration says so and is in kg/m3 or the bench's unit | `q`, mol/kg | `R`, J/(mol K); `R_s`, J/(kg K), "over the molar mass", only in `compressionLesson`, `compressorChoiceLesson` | G1, G2 `Rs_modules`, G4 `basis word`, G6 `heat_rate_symbol Q`, G8 |
+| 5. Distillation (`unit-operations/separations/distillation`) | condenser and reboiler duty: `Q_C`, `Q_R` in a chapter that derives the balances (the letters of the cited text); `Q_\mathrm{cond}`, `Q_\mathrm{reb}` in a chapter whose tables carry the engine's columns of those names; ONE of the two in a module, nothing else | the engine prints `Q_C` negative; stated in `columnSystemLesson` | MOLAR, J/mol; stream totals without a dot (`H` in kW) | lower case | - | `R` is the reflux ratio; no chapter of the domain glosses a gas constant today (it would be `R_\mathrm{g}`, G1) | G4 `basis molar`, G7 `sign_home`, G13 `duty_symbol` (new) |
+| 5. Adsorption (`.../adsorption`) | `\Delta H_\mathrm{ads}`, J/mol, negative when exothermic; heat per mass of gas `q_\mathrm{heat}` | as the branch | molar | `c`, mol/m3 (the fixed bed's unit); a bench chapter in mg/L says "mass concentration" | `q`, `q^{*}`, `q_\mathrm{max}`; mol/kg; mg/g only with the conversion to mol/kg in the first gloss of the module | `R`, J/(mol K) | G8, G9 `loading_unit`, G10 (`k_\mathrm{LDF}`) |
+| 5. Membranes (`.../membranes`) | - | - | - | lower case `c`; kmol/m3 "as the engine prints it", said once per module; mass concentration in kg/m3 or g/L by the word; capital `C` only for the retained polymer of the ultrafiltration bench (the letter of its source) | - | `R` is the rejection; the gas constant is `R_\mathrm{g}` | G8 (head noun, `c_declared`) |
+| 5. Drying, humid air, cooling towers (`.../drying`, `unit-operations/heat`) | `Q` kW (the dryer-selection chapter's kJ/h became kW through `dutyKW`); `\lvert Q_c\rvert` a magnitude; heat flux `q`, W/m2 | as the branch | SPECIFIC per kilogram of dry gas, said in the unit (`kJ/kg dry air`); molar elsewhere in `heat` | - | - | `R` is the drying flux in `dryingLesson`; no gas constant is glossed there today (it would be `R_\mathrm{g}`, G1) | G3, G4, G6 |
+| 5. Pressure and flow (`unit-operations/pressure-and-flow`) | `q`, J/kg (gas line) | as the branch | molar in compression and valves; specific in gas dynamics (nozzle, gas line), by the word | - | - | `R`, J/(mol K); `R_s`, J/(kg K), in the two compression chapters | G2, G4 |
+| 6. Design and economics (`design-economics`) | `Q` with a subscript, kW (pinch: `Q_\mathrm{H,min}`, `Q_\mathrm{C,min}`; `H`, `\Delta H` the heat flow of the composite curves, kW); `q` J/kg or MJ/kg | hot utility positive, cold utility a magnitude; stated in `pinchLesson` | molar; the specific enthalpies the reference equation of water prints are ALLOWED rows (`utilitiesHeatLesson`) | - | - | `R`, J/(mol K) | G6 `heat_rate_symbol Q`, G7 `sign_home` |
+| 7. Dynamics and control (`control`) | `\dot Q`, kW | positive into the system | by the word | `c`, mol/m3 | - | `R`; `R_s` in `faultDiagnosisLesson` | G6, G11 (`\tau`, `\tau_I`, `\theta`) |
+| 8. Safety (`safety`) | `\dot Q`, W; `Q` J | positive into the liquid or vessel; stated in `overpressureLesson` | `\Delta h` specific, `\Delta H_\mathrm{r}`, `\Delta H_\mathrm{v}` molar, by the word | capital `C`, a MASS concentration in g/m3, the unit of the limit quoted (dispersion chapter, the only one; the molar-concentration rule does not reach it) | - | `R`, J/(mol K) | G3, G4 `basis word`, G6, G7 |
+| 9. Computation and data, Reference shelf (`computation-data`, `reference`) | the Thermodynamics rows for any of these quantities | same | molar; the Reference shelf's capital `S`, J/(mol K), is the letter of its statistical-mechanics source (ALLOWED) | `c`, mol/m3 | - | `R`, J/(mol K) | G1, G5 |
+
+What changed against section 2 (the standard of 2026-12-19):
+
+* **Distillation duties** are decided as two closed families instead of
+  "a subscript naming the unit": `Q_C`/`Q_R` and `Q_\mathrm{cond}`/`Q_\mathrm{reb}`.
+  Renaming the engine-table chapters to `Q_R` was tried and withdrawn: the
+  tables of `ColumnDesignTool`, `ColumnNetworkTool` and `FeedStageTool` head
+  their engine columns `Q_reb`, and the formula beside a table must read as
+  the table does.  The one conflict found, `columnDesignLesson` writing the
+  reboiler duty `Q_\mathrm{r}` in the exchanger-area step and `Q_\mathrm{reb}`
+  in the cost step, is corrected, and G13 holds "one form per module".
+* **Safety concentration** is capital `C` in g/m3, as the one chapter that
+  shows a concentration writes it (section 2 said lower case; no chapter did).
+* **The units of the gas constant, of a molar concentration and of a loading
+  are data** of the table (`gas_constant_unit`, `concentration_unit`,
+  `loading_unit`, all on `*` today): a branch that ever takes another unit
+  writes one row, and the gate needs no edit.
+* **G8 reads a concentration by its head noun.**  "its concentration in the
+  permeate" and "CO concentration" were outside the rule (it wanted the gloss
+  to BEGIN with the word); 18 more entries with a molar unit are now read.  It found one
+  undeclared symbol in `knowKLesson` (same source unit as its four allowed
+  rows; a fifth row) and nothing else.
+* **Debt D1 and D2 are paid.**  `dryerSelectionLesson`: `Q` in kW, the
+  formula divides by 3600 and the gloss names `dutyKW` (the function the
+  page's numbers already came from; a test holds kJ/h over 3600 equal to it).
+  `thieleLesson`: `\Delta H_\mathrm{rxn}` in kJ/mol, the gloss names the case
+  key's J/kmol and `heatOfReactionKJPerMol` of `gui/src/case/thielePellet.ts`
+  (a test reads the witness's declared value through it).  No value of this
+  quantity is displayed by the tool today.
+
+Left as it is, by decision (the census lists them; a reader's judgement, not
+debt): `R` and `G` of the van Heerden diagram; the heat-capacity rate `C` of
+the exchanger chapters against `\mathrm{CP}` of the pinch chapter (two
+branches); `\Phi` for the heat entering a trapped liquid in the thermal-relief
+step of `overpressureLesson`, beside `\dot Q` of the fire case.

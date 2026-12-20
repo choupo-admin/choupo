@@ -310,6 +310,8 @@ describe("(c) the lesson prints the data's numbers", () => {
     expect(efficiency(4500)).toBeCloseTo(0.5016, 4);
     expect(efficiency(11500)).toBeCloseTo(0.1963, 4);
     expect(dutyKW(3600, 5000)).toBeCloseTo(5000, 9);
+    // C722 D1: the gloss of Q names kW; the product in kJ/h over 3600 s/h is the same number.
+    expect(dutyKW(1000, 4500) * 3600).toBeCloseTo(1000 * 4500, 6);
     expect(waterEvaporated(1000, 1.5, 0.05)).toBeCloseTo(1450, 9);
     expect(waterEvaporated(1000, 0.05, 0.5)).toBe(0);
   });

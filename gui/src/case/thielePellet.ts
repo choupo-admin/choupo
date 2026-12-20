@@ -514,6 +514,16 @@ export interface PelletDiagnostics {
   gatesPass?: boolean;
 }
 
+/** The heat of reaction in kJ/mol from the engine's value in J/kmol (the unit
+ *  of the case key `heatOfReaction` and of the diagnostic
+ *  `prater_heatOfReaction`).  PAGE: a unit conversion, the only one of this
+ *  quantity; the lesson's gloss of \Delta H_rxn names kJ/mol and this function
+ *  (C722, notation rule N2: a heat of a named process is per mole). */
+export const J_PER_KMOL_IN_KJ_PER_MOL = 1.0e6;
+export function heatOfReactionKJPerMol(jPerKmol: number): number {
+  return jPerKmol / J_PER_KMOL_IN_KJ_PER_MOL;
+}
+
 const num = (d: { [k: string]: number }, k: string): number | undefined =>
   Number.isFinite(d[k]) ? d[k] : undefined;
 

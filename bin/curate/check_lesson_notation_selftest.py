@@ -5,7 +5,7 @@
 
     bin/curate/check_lesson_notation_selftest.py
 
-Runs `check_lesson_notation.py --selftest`: six synthetic entries, one per
+Runs `check_lesson_notation.py --selftest`: eight synthetic entries, one per
 family (gas constant in J/(kmol K), "specific enthalpy" in J/mol, Q in kW in a
 dotQ domain, C_A in a lower-case domain, q in mg/g without the conversion,
 N_{Re}), each must fire exactly its rule while its conforming twin stays quiet,
