@@ -345,7 +345,8 @@ function TornadoCard({ a, busy }: { a: Appraisal | null; busy: boolean }): JSX.E
   const lo = Math.min(0, ...(t?.bars ?? []).map((b) => Math.min(b.npvLow, b.npvHigh))), hi = Math.max(1, ...(t?.bars ?? []).flatMap((b) => [b.npvLow, b.npvHigh]), a?.eco.NPV ?? 0);
   const W = 520, x = (v: number): number => 140 + (v - lo) / (hi - lo) * (W - 150);
   return (
-    <Frame id="tornado" title="Example 13. The sensitivity bars (engine run)" busy={busy} rung={TORNADO_RUNG} arithmetic="the horizontal position of each end of a bar, from the engine's net present value at that end">
+    <Frame id="tornado" title="Example 14. The sensitivity bars (engine run)" busy={busy} rung={TORNADO_RUNG} arithmetic="the horizontal position of each end of a bar, from the engine's net present value at that end">
+      <Text size="sm" data-tornado-base="">The bars stand on the itemised plant (second rung): its net present value is {money(a?.eco.NPV)} EUR at the base values.</Text>
       <Text size="xs" data-caveat="">{t?.caveat ?? ""}</Text>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="tornado" style={{ minWidth: 520 }}>
@@ -437,14 +438,14 @@ const PROBLEMS: readonly { n: number; title: string; statement: string }[] = [
   { n: 1, title: "Year 2 from year 1", statement: "From the balance sheet of year 1 and the income statement and cash-flow statement of year 2 of the first rung, rebuild the cash, the net fixed assets and the retained earnings of year 2, and compare with the engine's balance sheet." },
   { n: 2, title: "The net present value from the table", statement: "From the printed cash flows and discount factors of the discounted-flow table, add the discounted flows and compare the sum with the engine's net present value." },
   { n: 3, title: "A tax rate for a longer payback", statement: "Find the tax rate at which the discounted payback of the first rung passes four years, and say what it does to the profit and to the capital." },
-  { n: 4, title: "The input to question first", statement: "From the sensitivity bars, find the single input whose worse end leaves the smallest net present value, and say whether any end changes the sign of the value." },
+  { n: 4, title: "The input to question first", statement: "From the sensitivity bars of the itemised plant (the second rung), find the single input whose worse end leaves the smallest net present value, and say whether any end changes the sign of the value." },
 ];
 
 function Problems({ A, R1 }: { A: Appraisal | null; R1: Appraisal | null }): JSX.Element {
   const sol = problemSolutions(A, R1);
   return (
     <Stack gap="sm" data-problems="">
-      <OriginMark of="page" arithmetic="each solution is the page's sum on the rows of the runs above" note="the problems are solved on the first rung's rows, and on the tornado's rung for the last" />
+      <OriginMark of="page" arithmetic="each solution is the page's sum on the rows of the runs above" note="the problems are solved on the first rung's rows, and on the itemised plant (second rung) for the last" />
       {PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
           <Title order={5}>Problem {p.n}. {p.title}</Title>
@@ -464,9 +465,9 @@ function LoanCard({ r2, rate, debt, valRate, valDebt, onRate, onDebt, busy }: {
 }): JSX.Element {
   return (
     <Stack gap="xs" data-card-group="loan">
-      <ChangeCard id="loanRate" title="Example 14. One change: the interest rate of the loan (engine runs)" knob={KNOBS.rate} value={valRate} onValue={onRate}
+      <ChangeCard id="loanRate" title="Example 15. One change: the interest rate of the loan (engine runs)" knob={KNOBS.rate} value={valRate} onValue={onRate}
         base={r2} changed={rate} busy={busy} rung="r2" statements={["incomeStatement"]} year={1} extra={equityRows} />
-      <ChangeCard id="loanShare" title="Example 15. One change: the share of the fixed capital that is lent (engine runs)" knob={KNOBS.debtFraction} value={valDebt} onValue={onDebt}
+      <ChangeCard id="loanShare" title="Example 16. One change: the share of the fixed capital that is lent (engine runs)" knob={KNOBS.debtFraction} value={valDebt} onValue={onDebt}
         base={r2} changed={debt} busy={busy} rung="r2" statements={["balanceSheet"]} year={1} extra={equityRows} />
       <Box p="xs" style={CARD} data-card="loanSentence">
         <OriginMark of="engine" run={run(RUNG_CASE.r2, busy, "loanSentence")} note="the sentence is the engine's, from a recorded run" />
@@ -491,7 +492,7 @@ export function efzBlocks(parts: Readonly<Record<string, React.ReactNode>>): Les
   const blocks: LessonBlock[] = EFZ_STEPS.map((s) =>
     ({ id: EFZ_SECTION_IDS[s.n - 1]!, title: s.title, pieces: [{ kind: "step", n: s.n }, bench(parts[EFZ_SECTION_IDS[s.n - 1]!])] }));
   if (parts["questions"] !== undefined) blocks.push({ id: "questions", title: "The questions of an experienced engineer", pieces: [bench(parts["questions"])] });
-  if (parts["problems"] !== undefined) blocks.push({ id: "problems", title: "Problems", pieces: [bench(parts["problems"])] });
+  if (parts["problems"] !== undefined) blocks.push({ id: "problems", title: "Open problems", pieces: [bench(parts["problems"])] });
   return blocks;
 }
 

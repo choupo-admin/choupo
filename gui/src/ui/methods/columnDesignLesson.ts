@@ -511,7 +511,7 @@ C_\mathrm{inst} = \sum_{\text{five items}} C_\mathrm{TM}
       + "the tower is carbon steel at atmospheric pressure, the module cost stops at "
       + "contingency and fee, and the capital charge is a capital-recovery factor alone. "
       + "Each of these moves the optimum towards more stages. A tray efficiency below one, "
-      + "an alloy, a charge that includes maintenance and a short payback, or cheaper heat "
+      + "an alloy, a charge that includes maintenance and a short {@payback-time|payback}, or cheaper heat "
       + "move it back towards the textbook range; the two controls show the last two. The "
       + "textbook range also carries a margin for the uncertainty of the equilibrium data "
       + "and for control, which a cost minimum on exact stages leaves out.",

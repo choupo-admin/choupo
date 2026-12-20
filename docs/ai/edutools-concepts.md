@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 172 concepts, each with one home section, and 1208 links to them from the prose of 150 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 172 concepts, each with one home section, and 1224 links to them from the prose of 150 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -78,8 +78,8 @@ There are 172 concepts, each with one home section, and 1208 links to them from 
 | pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 7 chapters |
 | Balance sheet (`balance-sheet`) | balance sheets | `economics-from-zero`: What is paid once (`step=what-is-paid-once`) | 0 chapters |
 | Income statement (`income-statement`) | income statements, profit and loss account | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 0 chapters |
-| EBITDA (`ebitda`) | - | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 0 chapters |
-| Taxable income (`taxable-income`) | - | `economics-from-zero`: Tax (`step=tax`) | 0 chapters |
+| EBITDA (`ebitda`) | - | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 1 chapters |
+| Taxable income (`taxable-income`) | - | `economics-from-zero`: Tax (`step=tax`) | 2 chapters |
 | Cash-flow statement (`cash-flow-statement`) | cash flow statement, cash-flow statements | `economics-from-zero`: The cash-flow statement: profit is not cash (`step=the-cash-flow-statement-profit-is-not-cash`) | 0 chapters |
 | Retained earnings (`retained-earnings`) | - | `economics-from-zero`: The balance sheet, year by year (`step=the-balance-sheet-year-by-year`) | 0 chapters |
 | Equity return (`equity-return`) | return on equity, leverage, the owners' return | `economics-from-zero`: A loan (`step=a-loan`) | 0 chapters |
@@ -165,14 +165,14 @@ There are 172 concepts, each with one home section, and 1208 links to them from 
 | Finite-difference Jacobian (`finite-difference-jacobian`) | finite-difference step, forward difference | `least-squares`: Finite-difference Jacobian (`step=finite-difference-jacobian`) | 6 chapters |
 | Capital cost (`capital-cost`) | total capital investment | `plant-cost`: Fixed capital, working capital and the estimate class (`step=fixed-capital-working-capital-and-the-estimate-class`) | 6 chapters |
 | Six-tenths rule (`six-tenths-rule`) | - | `plant-cost`: Purchased cost as a function of size (`step=purchased-cost-as-a-function-of-size`) | 0 chapters |
-| Working capital (`working-capital`) | - | `plant-cost`: Working capital (`step=working-capital`) | 1 chapters |
+| Working capital (`working-capital`) | - | `plant-cost`: Working capital (`step=working-capital`) | 6 chapters |
 | Operating cost (`operating-cost`) | cost of manufacture | `plant-running-cost`: Cost of manufacture: the itemised sum and the three-term form (`step=cost-of-manufacture-the-itemised-sum-and-the-three-term-form`) | 7 chapters |
-| Depreciation (`depreciation`) | depreciable life | `plant-running-cost`: Depreciation: straight line and asset classes (`step=depreciation-straight-line-and-asset-classes`) | 1 chapters |
+| Depreciation (`depreciation`) | depreciable life | `plant-running-cost`: Depreciation: straight line and asset classes (`step=depreciation-straight-line-and-asset-classes`) | 5 chapters |
 | Cash flow (`cash-flow`) | - | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 8 chapters |
 | Net present value (`net-present-value`) | NPV | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 5 chapters |
 | Discount rate (`discount-rate`) | - | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 5 chapters |
-| Internal rate of return (`internal-rate-of-return`) | IRR | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 1 chapters |
-| Payback time (`payback-time`) | payback | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 1 chapters |
+| Internal rate of return (`internal-rate-of-return`) | IRR | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 3 chapters |
+| Payback time (`payback-time`) | payback | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 3 chapters |
 | Break-even (`break-even`) | break even | `plant-running-cost`: Break-even: the operating, NPV and price answers (`step=break-even-the-operating-npv-and-price-answers`) | 4 chapters |
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 6 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |

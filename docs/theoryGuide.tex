@@ -51120,14 +51120,53 @@ country's chart of accounts is imposed.  Worked cases: \code{economics01\_esteri
 
 The chapter reads the three statements of Section~\ref{sec:plant-books} on one small plant, a spray dryer making a powder, for ten years, and
 changes one number at a time.  It derives nothing a neighbouring section has derived: the cost of manufacture, the discounting sum, the break-even relations and the capital cost are in Chapter~\ref{ch:economics}.  What it adds is the reading
-order.  The \emph{income statement} runs from revenue to the profit after tax through the variable and fixed costs, the royalty, EBITDA, the
-depreciation, the interest and the tax; the \emph{cash-flow statement} starts from the profit after tax, adds back the depreciation, adds the
-investing and financing flows and ends at the closing cash; the \emph{balance sheet} lists in every year what the plant owns and what funds it, and
-its two sides are equal because the retained earnings carry the net profit and the cash carries the cash flow.  The plant is one ladder of
+order, and the three statements together with the identities that tie them to one another and to the appraisal.  The plant is one ladder of
 three runs of the engine, each a block more than the one before: the working capital as one line, the working capital itemised, a loan.  Every
-account is a row the engine publishes with its own label and sentence; the engine's checks (assets equal liabilities plus equity, closing cash equal
-to the balance sheet's cash, the statement's flows equal to the appraisal's cash flow) are printed for the base run and for every changed run.  The
-straight-line depreciation is the only method of the engine; the sections cited above give the validity of the appraisal.
+account is a row the engine publishes with its own label and sentence.  Years run $t=1-N_c,\dots,N$ as in the cash flow, year~0 the end of
+construction; the notation is that of Section~\ref{sec:plant-books}.
+
+\paragraph{The three statements.}  The \emph{income statement} runs from the revenue $R_t$ to the profit after tax through the variable and fixed
+costs, the royalty, $\mathrm{EBITDA}_t$ (earnings before interest, tax, depreciation and amortisation), the depreciation $D_t$, the interest $I_t$ and the tax $T_t$;
+its taxable income is $\mathrm{PBT}_t=\mathrm{EBITDA}_t-D_t-I_t$ and the profit after tax is
+$\mathrm{PAT}_t=\mathrm{PBT}_t-T_t$ (the rows are written at \code{src/postProcessing/PlantBooks.cpp:280-287}).  The \emph{cash-flow statement} starts from
+the profit after tax, adds back $D_t$ because it was never paid, adds the working-capital movement, the investing flows (the capital out before
+year~1, the sale in the last year) and the financing flows (the draw and the repayment of a declared loan), and ends at the closing cash
+$\mathrm{Cash}_t=\mathrm{Cash}_{t-1}+\text{flows}_t$ (opening and closing cash at \code{PlantBooks.cpp:175-178}).  The \emph{balance sheet} lists in every year what the
+plant owns, the net fixed assets, the land, the stocks, the receivables, the cash reserve and the closing cash, and what funds it, the payables, the loan
+balance and the equity.
+
+\paragraph{Identity 1: the balance sheet balances.}  In every year
+\begin{equation}
+  A_t \;=\; \underbrace{B_t+L_t+W^{\mathrm{inv}}_t+W^{\mathrm{rec}}_t+W^{\mathrm{res}}_t+W^{\mathrm{und}}_t+\mathrm{Cash}_t}_{\text{what the plant owns}}
+  \;=\; \underbrace{W^{\mathrm{pay}}_t+K_t}_{\text{liabilities}} + \underbrace{S_t+\mathrm{RE}_t}_{\text{equity}}, \label{eq:efz-balance}
+\end{equation}
+where $B_t$ is the net fixed assets (cost less accumulated depreciation), $L_t$ the land, $W^{\mathrm{inv}}_t$, $W^{\mathrm{rec}}_t$, $W^{\mathrm{res}}_t$ and $W^{\mathrm{und}}_t$ the
+working-capital stocks, receivables, cash reserve and undivided line, $W^{\mathrm{pay}}_t$ the payables, $K_t$ the loan balance, $S_t$ the share capital paid in and
+$\mathrm{RE}_t$ the retained earnings.  The two sides are not forced equal: the left side is summed from the asset accounts
+(\code{PlantBooks.cpp:201}), the right from the liabilities and the equity (\code{:208}), and the difference of every year is published as a row and tracked as the
+worst relative error over the years (\code{:229}).  They agree because the retained earnings roll forward by the net profit,
+$\mathrm{RE}_t=\mathrm{RE}_{t-1}+\mathrm{PAT}_t+(\text{result on disposal and its tax})_t$ (no dividends are paid; checked at \code{:232}, \code{:183-185}), and because the cash
+carries every flow of the cash-flow statement.
+
+\paragraph{Identity 2: the cash ties to the appraisal.}  The cash the statements move equals, in every year, the cash flow that the net
+present value discounts:
+\begin{equation}
+  \underbrace{\mathrm{CFO}_t+\mathrm{CFI}_t+\mathrm{draw}_t-\mathrm{repaid}_t}_{\text{cash-flow statement}} \;=\; \mathrm{CF}_t^{\mathrm{appraisal}}, \label{eq:efz-cash-tie}
+\end{equation}
+where $\mathrm{CFO}_t$ and $\mathrm{CFI}_t$ are the operating and investing cash and $\mathrm{CF}_t^{\mathrm{appraisal}}$ is the appraisal's cash flow of the year,
+the equity cash flow when a loan is declared (\code{PlantBooks.cpp:169-170}).  Two further checks are printed beside it: the EBIT of the income statement
+equals the appraisal's taxable income (\code{:234-240}), and the owners' flows sum to the closing cash plus the dividends less the capital paid in (\code{:247-253}).
+The engine reports the worst relative error of each identity, in the summary line of \code{PlantBooks.cpp:338}, and the suite holds each to rounding; they are the
+reason a student may trust a row: two descriptions of the same money, written by different code, agree.
+
+\paragraph{Validity and limits.}  The depreciation is straight line over the depreciable life, $D_t=F/N_d$ (\code{src/postProcessing/EconomicsPass.cpp:1895-1896}); any other word
+in the case's \code{depreciation} entry is announced and replaced by straight line (\code{EconomicsPass.cpp:2995-3009}).  The books are those of one plant on constant prices, without
+dividends, deferred tax or loss carry-forward: a loss year earns a tax credit or none, as the case's \code{taxOnLoss} says.  The engine refuses what has no meaning: an
+appraisal with no yearly rows, or a loan schedule of another length than the cash flow (\code{PlantBooks.cpp:53-58}); a loan share outside the open interval $(0,1)$,
+because a share of 1 leaves the owners nothing invested and an equity return on nothing has no meaning (\code{EconomicsPass.cpp:1400-1409}); and, in the sensitivity block, a rate or a fraction outside its range
+(\code{EconomicsPass.cpp:2685-2694}).  The depreciation, the discounting and the working capital follow the textbook relations of~\cite{Turton};
+the engine's own cost factors are those of Section~\ref{sec:plant-books}.  The ten-year plant and its prices are author-set teaching
+assumptions, announced as such by the engine, so the returns the chapter reads are those of the assumptions and validate nothing about spray drying.
 
 \subsection{From product to investment: the capacity, the economic potential and the order of the decisions}\label{sec:product-to-investment}
 

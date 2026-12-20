@@ -159,7 +159,7 @@ export const PATENT_STEPS: readonly LessonStep[] = [
       + "plan's production), a fraction of that production reached in each of the first operating years (`rampUp`, each between 0 and 1, "
       + "one entry per year, 1 afterwards), and one price per kilogram for the whole life (`price` in constant/economics). The engine "
       + "discounts year \\(t\\) by \\((1+i)^{-t}\\) with year 0 at the end of construction, scales revenue and variable costs by the "
-      + "production fraction, and invests the working capital in full at year 0, so the working capital does not follow the ramp-up. "
+      + "production fraction, and invests the {@working-capital|working capital} in full at year 0, so the working capital does not follow the ramp-up. "
       + "A price that falls year by year cannot be written in that grammar. The volume profile is carried by the list \\(u_j=N_j/Q\\). "
       + "The single price must reproduce the present value of the revenue of the falling price for the same volumes, which makes it the "
       + "discounted-volume-weighted mean of the yearly prices. It differs from the volume-weighted mean of the yearly prices, because "

@@ -108,7 +108,7 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       { id: "depreciation", name: "Depreciation", terms: ["depreciation", "depreciable life"] },
     ],
     body: "Depreciation is not a payment. It is the part of the cost of the plant that the tax rules allow to be charged to each year; charged to the year it "
-      + "lowers the taxable income, and the cash flow takes the depreciation back because it was never paid. Different assets are written off over different "
+      + "lowers the {@taxable-income|taxable income}, and the cash flow takes the depreciation back because it was never paid. Different assets are written off over different "
       + "lives (engineering and start-up in a few years, equipment in about ten, buildings in decades, the last two possibly with a residual value), set by the "
       + "tax rules of a country and a year. Writing the whole plant off over one life changes when the tax is saved and not the total: the sooner the shield, "
       + "the larger its present value at a positive discount rate. As the engine evaluates it, depreciation is the fixed capital over one depreciable life, "
@@ -138,7 +138,7 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       { id: "payback-time", name: "Payback time", terms: ["payback", "payback time"] },
     ],
     body: "In each operating year the cash flow is the revenue less the cost of manufacture and the depreciation, taxed, with the depreciation, "
-      + "which was not paid, added back. The capital goes out before the first year and the working capital at start-up; the working capital, and the "
+      + "which was not paid, added back. The capital goes out before the first year and the {@working-capital|working capital} at start-up; the working capital, and the "
       + "salvage after tax, return in the last year. Discounting every flow to the start-up instant and summing gives the NPV; the rate at which it is zero is "
       + "the IRR; the discounted payback is the year in which the running sum of the discounted flows turns positive. The discount rate is declared: it can be "
       + "built from components (a risk-free rate and a premium) that multiply and do not add, and in current prices inflation is a further factor. "

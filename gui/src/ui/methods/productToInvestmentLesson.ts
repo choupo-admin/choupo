@@ -133,7 +133,7 @@ export const P2I_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "What is bought once and what is paid every year",
     body: "Two lists of money stand under every appraisal.  The {@capital-cost|capital cost} is paid once, before the plant runs: "
-      + "the fixed capital of the equipment and its installation, and the working capital that a running plant keeps tied up.  "
+      + "the fixed capital of the equipment and its installation, and the {@working-capital|working capital} that a running plant keeps tied up.  "
       + "The {@operating-cost|operating cost} is paid every year the plant runs, whatever the capital: raw materials, utilities, "
       + "labour, maintenance and the other lines of the cost of manufacture.  The two are estimated by different methods in different "
       + "chapters, and each has its own home; the engine prints both in one block, and the page shows them side by side.  Their ratio "
@@ -142,7 +142,7 @@ export const P2I_STEPS: readonly LessonStep[] = [
     formula: String.raw`\theta=\frac{C_{\mathrm{OP}}}{C_{\mathrm{TCI}}}`,
     where: [
       { sym: "\\theta", means: "annual operating cost as a multiple of the total capital investment" },
-      { sym: "C_{\\mathrm{OP}}", means: "annual cost of manufacture without depreciation", unit: "million EUR per year" },
+      { sym: "C_{\\mathrm{OP}}", means: "annual cost of manufacture without {@depreciation|depreciation}", unit: "million EUR per year" },
       { sym: "C_{\\mathrm{TCI}}", means: "total capital investment: fixed plus working capital", unit: "million EUR" },
     ],
     leadsTo: {
@@ -162,13 +162,13 @@ export const P2I_STEPS: readonly LessonStep[] = [
       + "earns more than the rate asked of it; negative, less.  The {@break-even|break-even} names the fraction of the capacity, or "
       + "the price, at which the sum is zero.  These are the subject of the chapter on the running cost, and are linked here and not "
       + "derived.  The table reads the verdict of the plant under the page: the value of the sum, the rate and the life it was "
-      + "computed with, whether an internal rate of return exists, and the payback.  The engine's own sentence on the loss years is "
+      + "computed with, whether an {@internal-rate-of-return|internal rate of return} exists, and the {@payback-time|payback}.  The engine's own sentence on the loss years is "
       + "quoted, because the tax rule it announces moves the sum by the amount the page forms.",
     leadsTo: {
-      tool: "plant-running-cost",
-      toolLabel: "Operating cost and cash flow",
-      stepTitle: "Cash flow, net present value, internal rate of return and payback",
-      body: "That chapter writes the cash flow of a year, discounts it, and finds the rate at which the sum is zero and the year in which it turns positive.",
+      tool: "economics-from-zero",
+      toolLabel: "Economics from zero",
+      stepTitle: "One plant, one year",
+      body: "That chapter builds the three statements of one plant, then the cash flow, the net present value, the internal rate of return and the payback from them, one change at a time.",
     },
     note: "The sum, the rate, the life, the internal rate, the payback and the credit are the engine's; the sum without the credit is the page's difference of two engine numbers.",
   },

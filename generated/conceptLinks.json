@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 172,
-  "linkCount": 1208,
+  "linkCount": 1224,
   "chapterCount": 150,
   "concepts": [
     {
@@ -3505,7 +3505,12 @@
       "toolLabel": "Books from zero",
       "key": "the-income-statement-of-a-year",
       "title": "The income statement of a year",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "taxable-income",
@@ -3518,7 +3523,16 @@
       "toolLabel": "Books from zero",
       "key": "tax",
       "title": "Tax",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        },
+        {
+          "tool": "plant-running-cost",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "cash-flow-statement",
@@ -6895,6 +6909,26 @@
         {
           "tool": "economics-from-zero",
           "marks": 2
+        },
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "patent-expiry",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        },
+        {
+          "tool": "plant-running-cost",
+          "marks": 1
         }
       ]
     },
@@ -6957,6 +6991,22 @@
         {
           "tool": "economics-from-zero",
           "marks": 2
+        },
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
+          "tool": "sines-pta",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
+        },
+        {
+          "tool": "plant-cost",
+          "marks": 1
         }
       ]
     },
@@ -7091,6 +7141,14 @@
         {
           "tool": "economics-from-zero",
           "marks": 1
+        },
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
+          "tool": "economics-errors",
+          "marks": 1
         }
       ]
     },
@@ -7109,6 +7167,14 @@
       "linkedFrom": [
         {
           "tool": "economics-from-zero",
+          "marks": 1
+        },
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
           "marks": 1
         }
       ]
@@ -9085,7 +9151,15 @@
           "in": "What is bought once and what is paid every year"
         },
         {
+          "concept": "working-capital",
+          "in": "What is bought once and what is paid every year"
+        },
+        {
           "concept": "operating-cost",
+          "in": "What is bought once and what is paid every year"
+        },
+        {
+          "concept": "depreciation",
           "in": "What is bought once and what is paid every year"
         },
         {
@@ -9102,6 +9176,14 @@
         },
         {
           "concept": "break-even",
+          "in": "Money in time: the investment decision"
+        },
+        {
+          "concept": "internal-rate-of-return",
+          "in": "Money in time: the investment decision"
+        },
+        {
+          "concept": "payback-time",
           "in": "Money in time: the investment decision"
         }
       ]
@@ -11035,6 +11117,10 @@
           "in": "Trays or packing"
         },
         {
+          "concept": "payback-time",
+          "in": "Annual cost and the optimum reflux"
+        },
+        {
           "concept": "log-mean-difference",
           "in": "Cost model"
         },
@@ -12909,7 +12995,19 @@
           "in": "The decision, the outcome and the question"
         },
         {
+          "concept": "ebitda",
+          "in": "Offtake and merchant share"
+        },
+        {
+          "concept": "depreciation",
+          "in": "Offtake and merchant share"
+        },
+        {
           "concept": "discount-rate",
+          "in": "Net present value of the simplified appraisal"
+        },
+        {
+          "concept": "working-capital",
           "in": "Net present value of the simplified appraisal"
         },
         {
@@ -12960,6 +13058,10 @@
         {
           "concept": "discount-rate",
           "in": "Revenue and present value"
+        },
+        {
+          "concept": "working-capital",
+          "in": "The ramp-up list and the single price of the case"
         }
       ]
     },
@@ -12981,12 +13083,28 @@
           "in": "Break-even and net present value on one revenue"
         },
         {
+          "concept": "working-capital",
+          "in": "Break-even and net present value on one revenue"
+        },
+        {
+          "concept": "taxable-income",
+          "in": "Break-even and net present value on one revenue"
+        },
+        {
+          "concept": "depreciation",
+          "in": "Break-even and net present value on one revenue"
+        },
+        {
           "concept": "discount-rate",
           "in": "Break-even and net present value on one revenue"
         },
         {
           "concept": "operating-cost",
           "in": "Tax on taxable income"
+        },
+        {
+          "concept": "internal-rate-of-return",
+          "in": "Discount rate and internal rate of return"
         }
       ]
     },
@@ -13023,6 +13141,10 @@
           "in": "Working capital"
         },
         {
+          "concept": "depreciation",
+          "in": "Working capital"
+        },
+        {
           "concept": "net-present-value",
           "in": "Interest during construction and the loan schedule"
         },
@@ -13036,7 +13158,16 @@
       "tool": "plant-running-cost",
       "label": "Operating cost, cash flow and break-even of a plant",
       "homes": 8,
-      "marks": []
+      "marks": [
+        {
+          "concept": "taxable-income",
+          "in": "Depreciation: straight line and asset classes"
+        },
+        {
+          "concept": "working-capital",
+          "in": "Cash flow, net present value, internal rate of return and payback"
+        }
+      ]
     },
     {
       "tool": "site-process-price",
