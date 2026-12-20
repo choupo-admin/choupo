@@ -51,7 +51,8 @@ export const LOCAL_STEPS: readonly LessonStep[] = [
     title: "The balance on a differential volume",
     defines: [
       { id: "flux", name: "Flux",
-        terms: ["flux", "fluxes"] },
+        terms: ["flux", "fluxes"],
+        not: ["buoyancy flux"] },
     ],
     body: "The system is a small volume fixed in space, inside a fluid or a solid, with the same quantity conserved in it as in "
       + "a vessel.  A flux is the amount of a quantity that crosses a unit of area in a unit of time, in a stated "

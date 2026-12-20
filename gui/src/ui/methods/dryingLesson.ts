@@ -158,7 +158,7 @@ R &= \begin{cases} R_c, & X > X_c\\ R_c\, f(\Phi), & X \le X_c \end{cases}
   {
     n: 2,
     title: "Moisture content",
-    body: "The moisture content on the dry basis, \\(X\\), is the mass of moisture per unit mass of dry "
+    body: "The {@moisture-content|moisture content} on the {@dry-basis|dry basis}, \\(X\\), is the mass of moisture per unit mass of dry "
       + "solid.  The dry solid is conserved through the dryer, so the moisture removed between two "
       + "states is \\(m_s\\) times the difference of two values of \\(X\\); \\(X\\) is unbounded above and "
       + "exceeds 1 for a solid holding more than its own dry mass of moisture.  The moisture content "

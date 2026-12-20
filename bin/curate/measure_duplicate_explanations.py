@@ -32,6 +32,9 @@ SPLIT = re.compile(r"\\qquad|\\quad|\\\\|;\s|,\s*\;|\\text\{\s*(?:and|with|where
 def canon(eq):
     eq = re.sub(r"\\(?:mathrm|text|mathit|operatorname)\{([^{}]*)\}", r"\1", eq)
     eq = re.sub(r"\\[dt]frac", r"\\frac", eq)
+    eq = re.sub(r"\\(?:begin|end)\{(?:aligned|alignedat|align|gathered|split)\}", "", eq)
+    eq = eq.replace("&", "")
+    eq = re.sub(r"([_^])\{([A-Za-z0-9])\}", r"\1\2", eq)
     eq = SPACING.sub("", eq)
     return eq.strip(".,;")
 def equations(formula):

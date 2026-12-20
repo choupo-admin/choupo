@@ -192,34 +192,25 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
-    title: "Direct substitution and the loop gain",
-    body: "Direct substitution accepts the returned stream as the next assumption.  Close to the "
-      + "fixed point G is replaced by its tangent, G(x* + u) = x* + a u, where a = G'(x*) is the loop "
-      + "gain and u = x - x* the error; the error is multiplied by a at every pass.  The iteration "
-      + "converges if and only if |a| < 1, and the number of passes for a given accuracy grows without "
-      + "bound as |a| approaches 1: a loop that recycles most of what it makes needs hundreds of "
-      + "passes, each of which re-solves every flash, reactor and column of the plant.  The criterion "
-      + "is the contraction condition of successive substitution (Burden and Faires, Numerical "
-      + "Analysis, section on fixed-point iteration).",
+    title: "Wegstein's acceleration of the loop",
+    body: "Direct substitution accepts the returned stream as the next assumption, so the error is "
+      + "multiplied by the {@loop-gain|loop gain} a at every pass and the iteration converges for |a| < 1.  "
+      + "The number of passes for a given accuracy grows without bound as |a| approaches 1: a loop that "
+      + "recycles most of what it makes needs hundreds of passes, each of which re-solves every flash, "
+      + "reactor and column of the plant.  The passes needed to reduce the error by a factor epsilon follow "
+      + "from the geometric error by taking logarithms.",
     derivation: [
-      { step: "Accept the consequence as the next assumption.",
-        eq: String.raw`x_\mathrm{next} = G(x)`},
-      { step: "Write the error against the answer and linearise G about it; the next error is the "
-          + "current one multiplied by the slope.",
-        eq: String.raw`e_\mathrm{next} = a\, e, \qquad a = G'(x^{*})`},
-      { step: "The error is geometric.",
+      { step: "Each sweep multiplies the error by the loop gain, so the error is geometric.",
         eq: String.raw`e_k = a^k e_0`},
       { step: "The passes needed to reduce the error by a factor epsilon follow by taking "
           + "logarithms.",
         eq: String.raw`k = \frac{\ln \varepsilon}{\ln a}`},
     ],
-    formula: String.raw`x_\mathrm{next} = G(x) \qquad e_k = a^k e_0 \qquad k = \frac{\ln \varepsilon}{\ln a}`,
+    formula: String.raw`e_k = a^k e_0 \qquad k = \frac{\ln \varepsilon}{\ln a}`,
     where: [
-      { sym: "e \\,/\\, e_k \\,/\\, e_\\mathrm{next} \\,/\\, e_0", means: "the error: the distance of the assumption from the fixed point, at sweep k, one sweep on, and at the first guess" },
+      { sym: "e_k \\,/\\, e_0", means: "the error: the distance of the assumption from the fixed point, at sweep k and at the first guess" },
       { sym: "a", means: "the loop gain: the slope of G at the fixed point; the loop contracts for |a| < 1" },
       { sym: "k", means: "the sweep counter: each k is one complete pass through every unit of the plant" },
-      { sym: "x_\\mathrm{next}", means: "the assumption handed to the next sweep" },
-      { sym: "x^{*}", means: "the fixed point of the plant" },
       { sym: "\\varepsilon", means: "the factor by which the error is to be reduced" },
     ],
     note: "A sweep re-solves every unit of the plant, so the sweep count is the cost of a recycle.",
@@ -250,6 +241,7 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "s", means: "the secant slope through the last two passes: the estimate of the loop gain, dimensionless" },
       { sym: "q", means: "the Wegstein coefficient: the weight kept on the current assumption; q = 0 is direct substitution, q = -1 a step twice as long" },
+      { sym: "x_\\mathrm{next}", means: "the assumption handed to the next sweep" },
       { sym: "x_\\mathrm{prev}", means: "the assumption used on the previous pass: the second point of the secant" },
       { sym: "x_k", means: "the assumption used on the current pass" },
     ],

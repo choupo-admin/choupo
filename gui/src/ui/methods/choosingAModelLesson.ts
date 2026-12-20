@@ -111,8 +111,8 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
         terms: ["identifiability", "identifiable"] },
     ],
     body: "Propene and propane, measured at seven temperatures: the {@equation-of-state|equation of state} with its binary "
-      + "parameter held at zero already lands close in bubble pressure, and a parameter fitted to the pressure moves the held-out "
-      + "deviation by a hundredth of a point.  The decision of a splitter, however, is the {@relative-volatility|relative volatility}, "
+      + "parameter held at zero already lands close in bubble pressure, and a parameter fitted to the pressure moves the {@held-out-deviation|held-out "
+      + "deviation} by a hundredth of a point.  The decision of a splitter, however, is the {@relative-volatility|relative volatility}, "
       + "and there the same parameter fitted to that quantity shrinks the held-out deviation by a large factor.  The two scores "
       + "stand on the same held-out points, so the comparison is like with like.  A parameter is worth fitting to the quantity "
       + "that the decision reads.  Whether the data can fix a parameter is its identifiability: two parameters "

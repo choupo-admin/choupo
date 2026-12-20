@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 215,
-  "linkCount": 1356,
-  "chapterCount": 154,
+  "conceptCount": 217,
+  "linkCount": 1364,
+  "chapterCount": 153,
   "concepts": [
     {
       "id": "exact-differential",
@@ -2027,6 +2027,10 @@
           "marks": 1
         },
         {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-models",
           "marks": 1
         },
@@ -2036,6 +2040,10 @@
         },
         {
           "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
           "marks": 1
         }
       ]
@@ -4565,7 +4573,9 @@
         "flux",
         "fluxes"
       ],
-      "not": [],
+      "not": [
+        "buoyancy flux"
+      ],
       "tool": "local-balance",
       "toolLabel": "Local balances and fluxes",
       "key": "the-balance-on-a-differential-volume",
@@ -4645,10 +4655,6 @@
         },
         {
           "tool": "pool-fire",
-          "marks": 1
-        },
-        {
-          "tool": "stack-dispersion",
           "marks": 1
         },
         {
@@ -5899,7 +5905,7 @@
         },
         {
           "tool": "drying",
-          "marks": 1
+          "marks": 2
         }
       ]
     },
@@ -5930,7 +5936,7 @@
         },
         {
           "tool": "drying",
-          "marks": 1
+          "marks": 2
         }
       ]
     },
@@ -7109,6 +7115,10 @@
         {
           "tool": "vanheerden",
           "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
         }
       ]
     },
@@ -7735,6 +7745,37 @@
       ]
     },
     {
+      "id": "loop-gain",
+      "name": "Loop gain of a recycle",
+      "terms": [
+        "loop gain of a recycle",
+        "loop gain"
+      ],
+      "not": [
+        "valve gain and loop gain",
+        "the loop gain can be multiplied",
+        "contribution to the loop gain",
+        "give the loop gain",
+        "proportionally higher loop gain",
+        "the loop gain may grow",
+        "the loop gain should not vary",
+        "a loop gain K Kp",
+        "other loop gains",
+        "closed-loop gain",
+        "open-loop gain"
+      ],
+      "tool": "relaxation",
+      "toolLabel": "Relaxation (the first rung of recycle numerics)",
+      "key": "direct-substitution-and-the-loop-gain",
+      "title": "Direct substitution and the loop gain",
+      "linkedFrom": [
+        {
+          "tool": "wegstein",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "kkt-conditions",
       "name": "KKT conditions",
       "terms": [
@@ -7830,6 +7871,29 @@
         },
         {
           "tool": "element-potential",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "held-out-deviation",
+      "name": "Held-out deviation",
+      "terms": [
+        "held-out deviation",
+        "held-out deviations"
+      ],
+      "not": [],
+      "tool": "least-squares",
+      "toolLabel": "Least squares: what a fitted parameter is worth",
+      "key": "held-out-deviation-and-acceptance-band",
+      "title": "Held-out deviation and acceptance band",
+      "linkedFrom": [
+        {
+          "tool": "property-data-sources",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
           "marks": 1
         }
       ]
@@ -8026,7 +8090,7 @@
         },
         {
           "tool": "economics-errors",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "plant-running-cost",
@@ -8892,6 +8956,10 @@
           "in": "Measured, fitted and estimated values"
         },
         {
+          "concept": "held-out-deviation",
+          "in": "Uncertainty and the held-out deviation"
+        },
+        {
           "concept": "average-absolute-deviation",
           "in": "Uncertainty and the held-out deviation"
         },
@@ -9515,6 +9583,10 @@
           "in": "Gibbs-energy minimisation with element balances"
         },
         {
+          "concept": "partial-molar-property",
+          "in": "Gibbs-energy minimisation with element balances"
+        },
+        {
           "concept": "newton-method",
           "in": "Element potentials"
         },
@@ -9842,6 +9914,10 @@
         },
         {
           "concept": "equation-of-state",
+          "in": "What one parameter buys, and whether the data can fix it"
+        },
+        {
+          "concept": "held-out-deviation",
           "in": "What one parameter buys, and whether the data can fix it"
         },
         {
@@ -13444,6 +13520,14 @@
           "in": "The drying curve"
         },
         {
+          "concept": "moisture-content",
+          "in": "Moisture content"
+        },
+        {
+          "concept": "dry-basis",
+          "in": "Moisture content"
+        },
+        {
           "concept": "latent-heat",
           "in": "Constant-rate period"
         },
@@ -14134,8 +14218,8 @@
     },
     {
       "tool": "relaxation",
-      "label": "relaxation",
-      "homes": 0,
+      "label": "Relaxation (the first rung of recycle numerics)",
+      "homes": 1,
       "marks": [
         {
           "concept": "fixed-point-iteration",
@@ -14195,6 +14279,10 @@
         {
           "concept": "steady-state",
           "in": "The tear vector"
+        },
+        {
+          "concept": "loop-gain",
+          "in": "Wegstein's acceleration of the loop"
         },
         {
           "concept": "jacobian",
@@ -14301,7 +14389,7 @@
     {
       "tool": "least-squares",
       "label": "Least squares: what a fitted parameter is worth",
-      "homes": 1,
+      "homes": 2,
       "marks": [
         {
           "concept": "residual",
@@ -14571,17 +14659,6 @@
       ]
     },
     {
-      "tool": "stack-dispersion",
-      "label": "stack-dispersion",
-      "homes": 0,
-      "marks": [
-        {
-          "concept": "flux",
-          "in": "Plume rise: Briggs' buoyancy flux"
-        }
-      ]
-    },
-    {
       "tool": "materials",
       "label": "materials",
       "homes": 0,
@@ -14610,6 +14687,10 @@
           "in": "Equilibrium conversion"
         },
         {
+          "concept": "extent-of-reaction",
+          "in": "Equilibrium conversion"
+        },
+        {
           "concept": "vant-hoff-equation",
           "in": "Equilibrium conversion"
         },
@@ -14635,6 +14716,10 @@
         },
         {
           "concept": "chemical-potential",
+          "in": "Composition at the minimum of Gibbs energy"
+        },
+        {
+          "concept": "partial-molar-property",
           "in": "Composition at the minimum of Gibbs energy"
         },
         {
@@ -14783,6 +14868,10 @@
         {
           "concept": "operating-cost",
           "in": "Tax on taxable income"
+        },
+        {
+          "concept": "working-capital",
+          "in": "Three rules for the working capital"
         },
         {
           "concept": "internal-rate-of-return",

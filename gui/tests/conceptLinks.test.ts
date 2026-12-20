@@ -329,6 +329,11 @@ export function canonEquation(eq: string): string {
   return eq
     .replace(/\\(?:mathrm|text|mathit|operatorname)\{([^{}]*)\}/g, "$1")
     .replace(/\\[dt]frac/g, "\\frac")
+    // C720 8.9: a one-token sub/superscript in braces is the same equation without them, and the alignment marks
+    // of an aligned/gathered block are layout, not part of the equation.
+    .replace(/\\(?:begin|end)\{(?:aligned|alignedat|align|gathered|split)\}/g, "")
+    .replace(/&/g, "")
+    .replace(/([_^])\{([A-Za-z0-9])\}/g, "$1$2")
     .replace(/\\(?:left|right|big|Big|bigg|Bigg|displaystyle|textstyle|,|!|;|:|quad|qquad)(?![a-zA-Z])|\\ |[\s~]/g, "")
     .replace(/^[.,;]+|[.,;]+$/g, "");
 }

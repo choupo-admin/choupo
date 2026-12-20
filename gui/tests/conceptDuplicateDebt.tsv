@@ -3,7 +3,7 @@
 # kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
 # D1 (3)
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
-# D2 (15)
+# D2 (25)
 fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
 four-ways-mixture	nrtl-record-of-the-pair	nrtl	D2	restated	no	the chapter evaluates four models on one record with the home's tau, G and ln gamma; marked
 four-ways-mixture	unifac-on-the-pair	unifac	D2	restated	no	one line, ln gamma = combinatorial + residual, the chapter compares four models with it; marked
@@ -22,6 +22,16 @@ four-ways-mixture	unifac-on-the-pair	cosmo-sac	D2	other-equation	no	UNIFAC's spl
 methane-assembly	pressure-dependent-recombination-of-methyl-radicals	fall-off	D2	restated	no	the same blend and Troe broadening as the home; the formula stays because both its equations are the home's and the chapter reads the record of reaction A1 into them; the clause on F_cent is deleted; marked
 ponchon-savarit	tie-lines	tie-line	D1	debt	no	C747 P4: retitle by what is local when the chapter is next edited; the section is the engine's tie lines of the enthalpy-concentration diagram of this chapter (where the two ends are read on the h-x plane), not the definition of the concept
 sour-water	k-values-of-a-reactive-stage	partial-pressure	D2	restated	no	the reactive stage's K-value computes with the partial pressure y_i P of the home (C747 P4)
+economics-errors	three-rules-for-the-working-capital	working-capital	D2	restated	yes	the three rules of plant-cost in its letters (W_F, W_S, W_i; alpha of the sales, beta of the fixed capital) because the step compares them and discounts the one it adopts; marked
+sle-pair	two-nrtl-parameters-from-the-activity-coefficients	nrtl	D2	restated	no	binary NRTL with a = 0, the form the regression fits; the braces of a one-token subscript no longer hide it from D2; marked
+four-ways-mixture	unifac-on-the-pair	uniquac	D2	restated	no	UNIFAC's split ln gamma = combinatorial + residual in the form of the home; D2 sees it since the canonical form drops one-token braces; marked
+claus-gibbs	gibbs-energy-minimisation-with-element-balances	partial-molar-property	D2	restated	no	G = sum n_i mu_i is the objective of the minimisation, the sum rule of the home (gibbsChemicalPotentialLesson.ts:164); marked
+route-screening	composition-at-the-minimum-of-gibbs-energy	partial-molar-property	D2	restated	yes	G = sum n_i mu_i is the objective of the route's Gibbs reactor, the sum rule of the home; marked
+transfer-unit	hetp-and-its-relation-to-the-height-of-a-transfer-unit	hetp	D2	restated	yes	the HETP relation of the home derived here from Kremser and Colburn; the body names the home; marked
+drying	moisture-content	moisture-content	D2	restated	no	the dry-basis moisture X = w/(1-w) of the home in the drying chapter's own section; marked
+drying	moisture-content	dry-basis	D2	restated	no	the same pair of bases, w = X/(1+X); marked
+utilities-heat-quality	heat-recovery-before-the-cold-utility	log-mean-difference	D2	restated	no	the log-mean relation of the home (entu) inside an aligned block, used to size a recovery exchanger; marked
+heat-between-two-streams	integrated-forms-log-mean-difference-and-effectiveness	log-mean-difference	D2	restated	yes	the log-mean relation of the home (entu) in another layout, with the correction factor F; the entry chapter of exchangers computes with it; marked
 sour-water	k-values-of-a-reactive-stage	k-value	D2	restated	no	the reactive stage's K-value is the ratio y_i/x_i of the home (C747 P4, move M4)
 adsorbent-selection	selectivity	selectivity	D1	other-sense	no	the selectivity of an adsorbent (separation factor between two adsorbates), not the product distribution of a reactor
 bode	the-first-order-lag-of-a-stirred-tank	time-constant	D2	restated	yes	the witness case's tracer balance is the home's first-order lag written in mole fraction, its time constant the residence time the unit computes; marked

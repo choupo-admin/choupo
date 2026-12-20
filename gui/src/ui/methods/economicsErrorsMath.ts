@@ -376,11 +376,11 @@ export interface WcInputs {
   com: number;
   /** annual raw-material purchases, M EUR / yr */
   rawMaterials: number;
-  /** method A: fraction of the fixed capital */
+  /** rule F (a): fraction of the fixed capital */
   fracFci: number;
-  /** method B: fraction of annual sales */
+  /** rule S (b): fraction of annual sales */
   fracSales: number;
-  /** method C: days of the build-up (the engine's block) */
+  /** rule i (c): days of the build-up (the engine's block) */
   daysStock: number;
   daysReceivables: number;
   daysPayables: number;
@@ -398,7 +398,7 @@ export const wcDefaults = (): WcInputs => ({
 
 export interface WcResult {
   a: number; b: number; c: number;
-  /** the five lines of method C: stock, receivables, cash, payables, net */
+  /** the five lines of the itemised rule: stock, receivables, cash, payables, net */
   cLines: { stock: number; receivables: number; cash: number; payables: number };
   /** largest over smallest of the three */
   spread: number;

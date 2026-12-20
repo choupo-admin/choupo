@@ -205,7 +205,7 @@ describe("the handbook form", () => {
 
   it("sections are titled by quantity or method, and step 4 keeps the title the relaxation chapter links to", () => {
     expect(WEGSTEIN_STEPS.map((s) => s.title)).toEqual([
-      "Fixed-point form of a recycle", "The tear vector", "Direct substitution and the loop gain",
+      "Fixed-point form of a recycle", "The tear vector", "Wegstein's acceleration of the loop",
       "Wegstein: two points make a line", "One secant per variable and the invariance to units",
       "The clamp on the coefficient", "Coupling and the cost of Newton's Jacobian",
       "The stopping test and its scaling", "Wegstein in the engine: keys and a measured recycle"]);

@@ -390,6 +390,10 @@ export const LS_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "Held-out deviation and acceptance band",
+    defines: [
+      { id: "held-out-deviation", name: "Held-out deviation",
+        terms: ["held-out deviation", "held-out deviations"] },
+    ],
     body: "A deviation computed on the points the fit used cannot show that the model "
       + "predicts.  The case therefore declares, before the fit, which dataset has the role fit and "
       + "which the role validation, and an acceptance band with the reason it was set where it was; "
@@ -398,7 +402,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       + "lives in another, so that the separation is a property of the program and a rule that "
       + "nobody can edit away.  After the search the same residual routine is run on the held-out "
       + "points, so a difference between the two sets cannot come from two evaluators.  The "
-      + "statistic is the {@average-absolute-deviation|average absolute deviation}, as a percentage of each measured "
+      + "held-out deviation is the {@average-absolute-deviation|average absolute deviation} of the model's temperature on those points, as a percentage of each measured "
       + "temperature.  A band declared after the residual was seen can be chosen to be met; a band "
       + "with no stated origin cannot be told apart from one, and the engine requires the origin "
       + "wherever a band exists.  Holding out points of the same experiment tests interpolation "
