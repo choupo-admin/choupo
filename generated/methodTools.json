@@ -454,7 +454,8 @@
       "light": "#8a3fc0",
       "dark": "#cd9cf0",
       "tools": [
-        "process-formulation"
+        "process-formulation",
+        "recycle-and-purge"
       ],
       "groups": [
         {
@@ -463,6 +464,14 @@
           "entry": "process-formulation",
           "tools": [
             "process-formulation"
+          ]
+        },
+        {
+          "id": "recycle-purge-bypass",
+          "title": "Recycle, purge and bypass",
+          "entry": "recycle-and-purge",
+          "tools": [
+            "recycle-and-purge"
           ]
         }
       ]
@@ -2326,8 +2335,8 @@
       ]
     }
   ],
-  "liveTools": 163,
-  "registryTools": 164,
+  "liveTools": 164,
+  "registryTools": 165,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2868,6 +2877,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=tank-response"
+    },
+    {
+      "id": "recycle-and-purge",
+      "label": "Recycle and purge",
+      "blurb": "Two boundaries of a loop: recycle ratio, conversion per pass, purge.",
+      "level": "core",
+      "discipline": "Modelling & scale-up",
+      "teaches": "A flowsheet with a stream that returns has two boundaries: the outer one balances the fresh feed against the products, the mixer's adds the recycle and gives what the reactor is fed.  The conversion per pass divides the extent by the reactant entering the reactor, the overall conversion by the fresh reactant only; an inert leaves a loop only by its purge and rises until the purge carries out what the make-up brings; total moles are counted with a generation term; a bypass is the same splitter joined downstream.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=recycle-and-purge"
     },
     {
       "id": "logic-and-measurement",

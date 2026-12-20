@@ -133,7 +133,14 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "recycle-purge-bypass", title: "Recycle, purge and bypass",
+          intro: "A stream that returns gives a flowsheet two boundaries.  What the balance of each says: the feed of the reactor, the conversion per pass and overall, the exit of an inert by a purge, and the bypass as the same splitter joined downstream.",
           children: [
+            { tool: "recycle-and-purge", label: "Recycle and purge", why: "Two boundaries around a loop: recycle ratio, conversion per pass and overall, the purge of an inert, the bypass." },
+          ],
+          seeAlso: [
+            { tool: "limiting-reactant", why: "The fresh-feed ratio against the reactor-inlet ratio of a loop with a purge." },
+            { tool: "tear-streams", why: "How a loop is solved: the stream that is cut and iterated." },
+            { tool: "wegstein", why: "Acceleration of the iteration on a recycle stream." },
           ],
         },
       ],

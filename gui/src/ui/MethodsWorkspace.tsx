@@ -492,6 +492,9 @@ const GlassColumnTool = lazy(() =>
 const LogicAndMeasurementTool = lazy(() =>
   import("./methods/LogicAndMeasurementTool.js")
     .then((m) => ({ default: m.LogicAndMeasurementTool })));
+const RecycleAndPurgeTool = lazy(() =>
+  import("./methods/RecycleAndPurgeTool.js")
+    .then((m) => ({ default: m.RecycleAndPurgeTool })));
 const TankResponseTool = lazy(() =>
   import("./methods/TankResponseTool.js")
     .then((m) => ({ default: m.TankResponseTool })));
@@ -865,6 +868,7 @@ export function MethodsWorkspace() {
               : tool === "active-set-qp" ? <ActiveSetQpTool />
               : tool === "optimizers" ? <OptimizersTool />
               : tool === "quasi-newton" ? <QuasiNewtonTool />
+              : tool === "recycle-and-purge" ? <RecycleAndPurgeTool />
               : tool === "tank-response" ? <TankResponseTool />
               : tool === "logic-and-measurement" ? <LogicAndMeasurementTool />
               : tool === "process-formulation" ? <ProcessFormulationTool />

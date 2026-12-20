@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 215,
-  "linkCount": 1356,
-  "chapterCount": 154,
+  "conceptCount": 219,
+  "linkCount": 1360,
+  "chapterCount": 155,
   "concepts": [
     {
       "id": "exact-differential",
@@ -848,6 +848,10 @@
       "linkedFrom": [
         {
           "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "recycle-and-purge",
           "marks": 1
         },
         {
@@ -3454,6 +3458,63 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "recycle-ratio",
+      "name": "Recycle ratio",
+      "terms": [
+        "recycle ratio",
+        "recycle ratios"
+      ],
+      "not": [],
+      "tool": "recycle-and-purge",
+      "toolLabel": "Recycle and purge",
+      "key": "two-boundaries-around-one-loop",
+      "title": "Two boundaries around one loop",
+      "linkedFrom": []
+    },
+    {
+      "id": "single-pass-conversion",
+      "name": "Single-pass conversion",
+      "terms": [
+        "single-pass conversion",
+        "conversion per pass",
+        "per-pass conversion"
+      ],
+      "not": [],
+      "tool": "recycle-and-purge",
+      "toolLabel": "Recycle and purge",
+      "key": "conversion-per-pass-and-overall-conversion",
+      "title": "Conversion per pass and overall conversion",
+      "linkedFrom": []
+    },
+    {
+      "id": "overall-conversion",
+      "name": "Overall conversion",
+      "terms": [
+        "overall conversion",
+        "overall conversions"
+      ],
+      "not": [],
+      "tool": "recycle-and-purge",
+      "toolLabel": "Recycle and purge",
+      "key": "conversion-per-pass-and-overall-conversion",
+      "title": "Conversion per pass and overall conversion",
+      "linkedFrom": []
+    },
+    {
+      "id": "purge-fraction",
+      "name": "Purge fraction",
+      "terms": [
+        "purge fraction",
+        "purge fractions"
+      ],
+      "not": [],
+      "tool": "recycle-and-purge",
+      "toolLabel": "Recycle and purge",
+      "key": "an-inert-leaves-only-by-the-purge",
+      "title": "An inert leaves only by the purge",
+      "linkedFrom": []
     },
     {
       "id": "law-verdict",
@@ -7087,6 +7148,10 @@
       "title": "Stoichiometry, extent of reaction and conversion",
       "linkedFrom": [
         {
+          "tool": "recycle-and-purge",
+          "marks": 1
+        },
+        {
           "tool": "reaction-equilibrium",
           "marks": 1
         },
@@ -7180,6 +7245,10 @@
       "key": "stoichiometry-extent-of-reaction-and-conversion",
       "title": "Stoichiometry, extent of reaction and conversion",
       "linkedFrom": [
+        {
+          "tool": "recycle-and-purge",
+          "marks": 1
+        },
         {
           "tool": "levenspiel",
           "marks": 1
@@ -7633,6 +7702,10 @@
       "key": "tear-stream-and-the-fixed-point-problem",
       "title": "Tear stream and the fixed-point problem",
       "linkedFrom": [
+        {
+          "tool": "recycle-and-purge",
+          "marks": 1
+        },
         {
           "tool": "equations-to-result",
           "marks": 1
@@ -10130,6 +10203,29 @@
         {
           "concept": "steady-state",
           "in": "Integrator or self-regulating: the outlet law decides"
+        }
+      ]
+    },
+    {
+      "tool": "recycle-and-purge",
+      "label": "Recycle and purge",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "system-boundary",
+          "in": "Two boundaries around one loop"
+        },
+        {
+          "concept": "extent-of-reaction",
+          "in": "Conversion per pass and overall conversion"
+        },
+        {
+          "concept": "conversion",
+          "in": "Conversion per pass and overall conversion"
+        },
+        {
+          "concept": "tear-stream",
+          "in": "Bypass: the same splitter, joined downstream"
         }
       ]
     },
