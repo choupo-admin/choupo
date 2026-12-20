@@ -294,10 +294,12 @@ describe("the three tools are registered and shelved", () => {
     //  are its own (quasiNewton.test.ts).
     //  `interior-point` (2026-11-25) joined the shelf; its lesson and tests
     //  are its own (interiorPointLesson.test.ts).
+    //  `equations-to-result` joined the shelf (2026-12); its tests are its own.
     expect(shelf).toEqual(
       [...ids.filter((i) => i !== "least-squares"), "element-potential",
         "linear-algebra-without-pain",
-        "relaxation", "stiff-chemistry", "optimizers", "quasi-newton", "interior-point"].sort());
+        "relaxation", "stiff-chemistry", "optimizers", "quasi-newton", "interior-point",
+        "equations-to-result"].sort());
   });
 
   it("each names a REAL label in the Theory Guide", () => {

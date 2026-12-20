@@ -39,6 +39,7 @@ import {
 } from "../src/ui/methods/McCabeTool.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { breaks, headingsOf } from "./chapterOrderKit.js";
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 
 // The Plotly kit never draws under node; mock it at its one seam (as the other tool tests do).
 vi.mock("../src/ui/plotting/plotly.js", () => ({
@@ -57,7 +58,7 @@ const WS = readFileSync(
   new URL("../src/ui/MethodsWorkspace.tsx", import.meta.url), "utf-8");
 const TOOL = readFileSync(
   new URL("../src/ui/methods/McCabeTool.tsx", import.meta.url), "utf-8");
-const prose = (s: string): string => s.replace(/\s+/g, " ");
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ");
 const step = (n: number) => MCCABE_STEPS.find((s) => s.n === n)!;
 const all = (s: { body: string; note?: string }): string => prose(`${s.body} ${s.note ?? ""}`);
 

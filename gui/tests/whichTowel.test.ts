@@ -244,7 +244,9 @@ describe("the page: a handbook chapter with the figure first and nothing locked"
 
   it("draws the title, the opening with its one number, then the figure and its control, with no commit", () => {
     expect(html).toContain(">Equilibrium moisture content</h3>");
-    expect(html).toContain("dries toward the moisture content at which");
+    //  the concept mark splits the phrase in the markup: each side is pinned apart
+    expect(html).toContain("dries toward the");
+    expect(html).toContain("at which the vapour pressure of its moisture equals the partial pressure of");
     for (const none of ["Commit my prediction", "data-waits-for-prediction", "This part draws once",
       "data-lesson-lead", "In ten minutes", "Short of time?", "data-lesson-anchor", "Predict first"])
       expect(html, none).not.toContain(none);

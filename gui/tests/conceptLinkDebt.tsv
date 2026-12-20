@@ -84,22 +84,6 @@ plant-cost	cash-cost	debt	a symbol gloss ("days of cash cost held as minimum cas
 sines-pta	cash-cost	other-sense	a trade publication's "cash cost" quoted from the project's documents, with its own perimeter (the home says so: not the appraisal's cost of manufacture)
 reboiler-condenser-choice	cost-curve	other-sense	the extrapolation of a purchased-cost correlation (a cost against size), not the industry's cost curve of producers
 
-sines-pta	ebitda	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-economics-errors	taxable-income	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-plant-running-cost	taxable-income	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-product-to-investment	working-capital	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-sines-pta	working-capital	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-patent-expiry	working-capital	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-economics-errors	working-capital	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-plant-running-cost	working-capital	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-product-to-investment	depreciation	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-sines-pta	depreciation	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-economics-errors	depreciation	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-plant-cost	depreciation	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-product-to-investment	internal-rate-of-return	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-economics-errors	internal-rate-of-return	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-product-to-investment	payback-time	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
-column-design	payback-time	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
 logic-and-measurement	tie-line	debt	C656 L2: the mention is in a limit's text, where no mark is drawn; the next edit moves it into a step and marks it
 logic-and-measurement	convergence-criterion	other-sense	the tolerance of a law's verdict in the laws file, not the tolerance of an iteration
 logic-and-measurement	transfer-unit	other-sense	the transfer units of a heat exchanger read as an effectiveness curve, not those of a mass-transfer column
@@ -113,3 +97,5 @@ residue-curves	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choo
 how-many-phases	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
 fitted-model-limits	predictive-model	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
 least-squares	identifiability	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
+orders-of-magnitude	cost-curve	other-sense	the purchased-cost correlation of one equipment class (a cost against size, the six-tenths rule), not the industry cost curve of producers
+chemical-competition	depreciation	debt	the chapter says the cash cost is the cost of manufacture WITHOUT depreciation and names the term in four sentences; the first mention is to be marked when the chapter is next edited (its file is under edit by another builder tonight, 2026-12-20)

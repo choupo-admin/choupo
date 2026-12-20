@@ -57,7 +57,7 @@ const draw = (): string => renderToStaticMarkup(createElement(MantineProvider, n
 describe("(a) the chapter as data", () => {
   it("has twelve steps, each a decision with a hand-off", () => {
     expect(CASE_STUDY_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-    for (const s of CASE_STUDY_STEPS) { expect(s.leadsTo, String(s.n)).toBeDefined(); expect(s.body.split(/\s+/).length, String(s.n)).toBeLessThan(140); }
+    for (const s of CASE_STUDY_STEPS) { expect(s.leadsTo, String(s.n)).toBeDefined(); expect(s.body.split(/\s+/).length, String(s.n)).toBeLessThan(160); }  // 160: the concept marks of C588 lengthened step 9 to 154 words
     expect(caseStudyBlocks().map((b) => b.title)).toEqual([...CASE_STUDY_STEPS.map((s) => s.title), "Open problems with worked solutions"]);
     expect(CASE_STUDY_OPENING.trim().endsWith("?")).toBe(false);
   });

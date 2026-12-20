@@ -28,6 +28,7 @@ import { describe, expect, it } from "vitest";
 import {
   VAN_HEERDEN_LIMITS, VAN_HEERDEN_OPENING, VAN_HEERDEN_QUIZ, VAN_HEERDEN_STEPS,
 } from "../src/ui/methods/vanHeerdenLesson.js";
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 
 const SRC = readFileSync(
   new URL("../src/ui/methods/VanHeerdenTool.tsx", import.meta.url), "utf-8");
@@ -36,7 +37,7 @@ const LESSON = readFileSync(
 
 /** Line breaks and run-on spacing are LAYOUT; asserting through them would
  *  make a re-wrap look like a changed claim. */
-const prose = (s: string): string => s.replace(/\s+/g, " ").trim();
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ").trim();
 const step = (n: number) => VAN_HEERDEN_STEPS.find((s) => s.n === n)!;
 
 describe("the chapter on ignition and extinction", () => {

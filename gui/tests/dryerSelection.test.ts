@@ -81,7 +81,7 @@ import {
 import {
   DRYER_SELECTION_LIMITS, DRYER_SELECTION_OPENING, DRYER_SELECTION_QUIZ, DRYER_SELECTION_STEPS,
 } from "../src/ui/methods/dryerSelectionLesson.js";
-import { texParses } from "../src/ui/methods/lessonTex.js";
+import { stripConceptMarks, texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { DryerSelectionTool } from "../src/ui/methods/DryerSelectionTool.js";
 import { chapterSlug } from "../src/ui/methods/chapters.js";
@@ -1094,8 +1094,8 @@ describe("Selection of dryers: a handbook chapter, the tree first, nothing locke
     }
   });
   it("steps 6 and 9 name the chapters where their quantities are defined (the page may be opened alone)", () => {
-    expect(DRYER_SELECTION_STEPS.find((s) => s.n === 9)!.body).toContain("chapter on equilibrium moisture content");
-    expect(DRYER_SELECTION_STEPS.find((s) => s.n === 6)!.body).toContain("chapter on the drying curve");
+    expect(stripConceptMarks(DRYER_SELECTION_STEPS.find((s) => s.n === 9)!.body)).toContain("chapter on equilibrium moisture content");
+    expect(stripConceptMarks(DRYER_SELECTION_STEPS.find((s) => s.n === 6)!.body)).toContain("chapter on the drying curve");
   });
   it("step 6 says where the engine is not the textbook: the solid's temperature in the falling-rate period", () => {
     const note = DRYER_SELECTION_STEPS.find((s) => s.n === 6)!.note!;

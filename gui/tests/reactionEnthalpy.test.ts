@@ -48,8 +48,9 @@ import {
   kirchhoffFromRecords, reactionCp, reactionSpecies, sensibleTerms, inRange,
 } from "../src/ui/methods/reactionEnthalpyBench.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 
-const prose = (s: string): string => s.replace(/\s+/g, " ").trim();
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ").trim();
 const step = (n: number) => ENTHALPY_STEPS.find((s) => s.n === n)!;
 const all = (n: number): string => {
   const s = step(n);
@@ -75,7 +76,8 @@ describe("the lesson", () => {
 
   it("says the degree sign fixes the state, not the temperature, with its source", () => {
     const s = all(1);
-    expect(s).toContain("temperature is not part of the definition of a standard state");
+    expect(s).toContain("It fixes nothing about temperature");
+    expect(s).toContain("leave temperature out of the definition of a standard state");
     expect(s).toContain("Pure Appl. Chem. 54 (1982) 1239");
   });
 

@@ -168,7 +168,7 @@ function ProductsCard({ facts, busy }: { facts: { [K in PrincipleMethod]: Method
       <Title order={5}>Example 1. One feed, three separators (engine runs)</Title>
       {busy && <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">solving the three cases</Text></Group>}
       {METHODS.map((m) => (
-        <OriginMark key={m} of="engine" run={liveRun(m, busy, `products:${facts[m]?.top.F ?? "-"}`)}
+        <OriginMark of="engine" key={m} run={liveRun(m, busy, `products:${facts[m]?.top.F ?? "-"}`)}
           note={`${PRINCIPLE_UNIT[m].label}: the stream rows of the run`} />
       ))}
       <OriginMark of="page" arithmetic="purity: the mole fraction of the product; recovery: the flow of the component in the product divided by its flow in the feed"

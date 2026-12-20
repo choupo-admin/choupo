@@ -190,7 +190,7 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       + "Nusselt number is the heat-transfer coefficient times a length divided by the thermal conductivity of "
       + "the fluid: it compares the heat that convection moves through the film with the heat that conduction "
       + "alone would move through a layer of thickness L, so a value of order one means conduction alone across "
-      + "that length; the exact conduction value depends on the geometry and on the length chosen (2 for a sphere on its diameter).  The Sherwood number does the same for mass: the {@mass-transfer-coefficient|mass-transfer "
+      + "that length; the exact conduction value depends on the geometry and on the length chosen (\\(2\\) for a sphere on its diameter).  The Sherwood number does the same for mass: the {@mass-transfer-coefficient|mass-transfer "
       + "coefficient} times a length divided by the diffusion coefficient.  Both use the property of the "
       + "fluid and not of the wall, which separates them from the Biot number of a later step.  "
       + "The Stanton number is the Nusselt number divided by the product of the Reynolds and Prandtl "

@@ -66,8 +66,9 @@ const RECORD = readFileSync(new URL(
   import.meta.url), "utf-8");
 const ADSORBENT = readFileSync(new URL(
   CASE + "constant/adsorbents/zeolite13X.dat", import.meta.url), "utf-8");
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 
-const prose = (s: string): string => s.replace(/\s+/g, " ");
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ");
 const step = (n: number) => BREAKTHROUGH_STEPS.find((s) => s.n === n)!;
 
 /** One golden KPI of the `bed` unit, by key. */
