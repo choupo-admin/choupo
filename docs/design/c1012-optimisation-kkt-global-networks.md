@@ -445,3 +445,55 @@ with other software.
    (a different instance, to be found in the primary literature)?
 4. The pooling case's components: a real sulfur species of the catalogue in
    a hydrocarbon carrier, or the honest analogy stated in the header?
+
+## 10. Architect's decisions on the review (2026-12-20)
+
+Review: `docs/reviews/2026-12-20-c1012-design-review.md`.  Every S1 and S2
+finding is accepted; these decisions replace what they contradict.
+
+* **R1 (S1-1).** The pooling case carries a NAMED carrier stream (solvent,
+  0.01 kmol/h, size measured in S0 at 1e-3 and 1e-4 too) on each blender, so
+  no stream is ever zero: the engine certifies both optima today (400.31 and
+  100.48, each CONVERGED with a KKT certificate).  E7 is withdrawn; slice S7
+  is deleted; E5, E6 are conveniences.
+* **R2 (S1-2).** The case maximises: the relaxation bounds from ABOVE, each
+  engine run from below.  The relaxation generator reads prices, limits,
+  bounds and carriers from the case's own dictionaries and relaxes that
+  problem; its test asserts bound >= every converged run per node.
+* **R3 (S1-3).** "Best of N local runs" is taken over CONVERGED runs only;
+  a stopped run is shown as stopped, its "best objective" never published
+  (E9 asks the engine to stop printing it).
+* **R4 (S2-1).** optim04's backward step is a plateau of the constraint
+  (`maxSI_calcite_wall` flat from 6.00 to about 6.075 modules) and a jump of
+  the optimal value; step 31 and its test say so.  The cause is E13 below.
+* **R5 (S2-2, S2-3, S2-4).** E12 is its own request (anti-cycling), measured
+  first; E5 becomes "a `compute` variable readable as a response"; E2 splits
+  into E2a (SQP active bounds with multipliers) and E2b (an equality's
+  multiplier in the response's units).
+* **R6 (S2-5).** Three HEN cases: `hen01` the MER network (areas by design
+  spec, not typed), `hen02` the network with fewer units, `hen03` the area
+  optimisation; all shipped units.
+* **R7 (S2-6).** E10 (a declared-recovery separator for a dissolved species,
+  the removed part a named stream) is firm for the water network's
+  regeneration; the operations are mixers with a named load stream.
+* **R8 (S2-7, S2-8).** No acceptance names a gate that does not exist (no
+  `check_one_number` until C671): a vitest of the facts module instead.
+  "Global" is held by typed rows with an origin and three assertions, not a
+  grep.
+* **R9 (S2-9).** The pooling instance is Choupo's own, with carriers, on two
+  real hydrocarbons with the analogy stated; the primary is cited for the
+  problem class only, and no number of a published instance ships unless
+  that paper is read.
+* **R10 (D5, open question 1).** Page arithmetic of a relaxation is legal
+  under six conditions, written into settled-contracts.md in slice S4: inputs
+  are declared case numbers or engine rows; no property, correlation,
+  constant or equation of state; the engine prints no such quantity; one
+  named, labelled module; computed twice by independent routes; its relation
+  to every engine number asserted in the test.
+* **R11 (S3).** Notes into the briefs: five certificate numbers (not four);
+  pinch page is 11 steps; symbol mapping lambda/mu stated once; move the
+  `kkt-conditions` home with a forward link; E8 takes a declared list of
+  starts; each slice's acceptance lists the four §3 documents.
+* **Engine order for Main:** E9, E12, E3, E2a, E2b, E1, E10, E6, E8, E5, E4;
+  E13 (membrane vessel's fractional last element) outside C1012; E7
+  withdrawn, E11 not now.

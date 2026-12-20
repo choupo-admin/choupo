@@ -12,7 +12,7 @@
 
 ---
 
-## 1. Why an index, when 307 records already exist
+## 1. Why an index, when 308 records already exist
 
 The decisions were recorded.  What did not exist was any way to ask **"has
 this been decided, and where?"** — and that question is the whole reason the
@@ -27,7 +27,7 @@ Three concrete costs, all observed:
 - `project-philosophy.md` §5 lists eleven CLOSED decisions and, until this
   file, could not point at the argument for any of them (correspondence C5,
   recorded UNVERIFIABLE).
-- Of 307 design records, **225 state a rejected alternative and 82 do not** —
+- Of 308 design records, **226 state a rejected alternative and 82 do not** —
   so for two in five, the reasoning that would prevent re-litigation is
   absent, and nothing said so.
 
@@ -409,6 +409,7 @@ is this index failing its own purpose; they move below with their rulings.
 | [`c1009-uf-optimal-control.md`](../design/c1009-uf-optimal-control.md) | DESIGN | yes | **2026-12-20, C1009 DESIGNED, not built, not reviewed** -- optimal control of the ultrafiltration laboratory on a model fitted to lab data (measure, fit, optimise, validate): the control variable is the diafiltrate ratio `alpha = Q_d/Q_p` set by the recipe (answers C709); the first optimum is the switch concentration found by the existing optimisers run over `choupoBatch`, compared with the maximum of `C*J` and with `c_gel/e` from the fitted `c_gel`; lab data of two declared kinds (the two measured student tables in `membrane29`, and a NAMED synthetic set generated from the bench case with seeded noise); MEASURED with the primary binaries: the gel law is refused by the membrane fit, no outer driver reads a batch case, one run cannot change mode, and a three-run chain puts the fastest wash between 107 and 112 g/L around `c_gel/e` = 110.4 with a 1.8 % step at each joint (C708); engine requests E1-E5 with witnesses; slices S0-S6; two questions for the owner (publishing the course's accepted ranges, using two further reports' tables). |
 | [`c1010-heat-pump-glass-3d.md`](../design/c1010-heat-pump-glass-3d.md) | DESIGN | yes | **2026-12-20, C1010 DESIGNED and REVIEWED, not built** -- a typical vapour-compression heat pump as an augmented-glass 3D scene: one pure scene mounted in two chapters on their own runs (`heat-pump-cycle` ammonia, `cold-from-heat` water), no fluid toggle; both cases to 1 kg/s; COP and the condenser's desuperheat/subcool split are page arithmetic in one facts home, marked page; engine requests E1-E3 (review `docs/reviews/2026-12-20-c1010-design-review.md`, decisions R1-R13 in section 10) |
 | [`c1011-refrigerant-choice.md`](../design/c1011-refrigerant-choice.md) | DESIGN | yes | **2026-12-20, C1011 DESIGNED and REVIEWED, not built** -- which refrigerants the law allows and why some are energetically better: the EU fluorinated-gases regulation read from the consolidated text with its corrigenda into one dated JSON (gate check_dated_readings, nightly check_law_currency); the energy comparison by engine runs of one cycle over the catalogue fluids, blocked on engine defect E1 (two saturation temperatures at one pressure on a cubic); the law half lands first (decisions R1-R14 in section 10) |
+| [`c1012-optimisation-kkt-global-networks.md`](../design/c1012-optimisation-kkt-global-networks.md) | DESIGN | yes | **2026-12-20, C1012 DESIGNED and REVIEWED, not built** -- the KKT conditions shown on the engine's own certificate, a pooling problem with named carrier streams whose two optima the engine certifies today, McCormick relaxation and branch-and-bound as labelled page arithmetic under six conditions, heat-exchanger networks by the sequential route on three cases and a water-use network; engine requests ordered E9, E12, E3, E2a, E2b, E1, E10, E6, E8, E5, E4 (decisions R1-R11 in section 10) |
 
 ### Historical
 
@@ -461,7 +462,7 @@ is not an argument.
 
 ## 5. What this index shows that no individual record could
 
-**82 of 307 records state no rejected alternative.**  For a FORUM or a STUDY
+**82 of 308 records state no rejected alternative.**  For a FORUM or a STUDY
 that is often fine.  For an ADR it means the decision is recorded without the
 argument that would prevent it being reopened — and reopening settled
 questions is the specific failure the constitutional layer exists to stop.
