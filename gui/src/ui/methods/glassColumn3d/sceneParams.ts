@@ -130,6 +130,9 @@ export function pickCard(scene: ColumnScene3d, stage: number): PickCard | null {
   if (p.floodApproach !== null) rows.push({ label: "flood approach", value: p.floodApproach.toFixed(3), origin: "engine" });
   if (p.dP_Pa !== null) rows.push({ label: "pressure drop", value: `${p.dP_Pa.toFixed(0)} Pa`, origin: "engine" });
   if (p.downcomerBackup_mm !== null) rows.push({ label: "downcomer backup", value: `${p.downcomerBackup_mm.toFixed(1)} mm`, origin: "engine" });
+  if (p.weeps !== null) rows.push({ label: "weeping (this tray)", value: p.weeps ? "yes" : "no", origin: "engine" });
+  const nTray = scene.plates.filter((q) => !q.isReboiler).length;
+  if (scene.weepingStages !== null) rows.push({ label: "trays that weep (column)", value: `${scene.weepingStages} of ${nTray}`, origin: "engine" });
   const notes: string[] = [];
   if (origin === "page") notes.push("L and V: balance on the engine's x, y, D, B (page).");
   if (p.clearLiquid_mm !== null)

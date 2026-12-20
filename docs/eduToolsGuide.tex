@@ -333,7 +333,7 @@ The second chapter of the Distillation family, written as a handbook chapter, an
 (\file{gui/src/ui/glassLab/}), a small three-dimensional room with a camera, three view modes, a quality tier, optional sound and a
 fallback.  The page runs the engine's full MESH solution of a pilot glass sieve-plate column of benzene and toluene (case
 \code{steady/distillation/column36\_glass\_pilot}, ten stages, a declared 0.18~m bore) live in the browser, or the industrial column of the
-same mixture (\code{column35\_glass\_column}, fifteen stages), chosen by a selector, and draws it: each plate coloured by the mole fraction
+same mixture (\code{column35\_glass\_column}, fifteen stages), chosen by a selector, and draws it, with three knobs (reflux ratio, number of stages, feed stage) each of which rewrites one scalar of the case's dictionary and re-runs the engine, the previous steady state staying on screen under a banner until the new one arrives: each plate coloured by the mole fraction
 of the more volatile component in its liquid, the arrow widths of the schematic proportional to the molar flows, a click on a plate opening
 its card with $T$, $x$, $y$, $L$, $V$ and the plate's rating, every row naming its origin (engine or page).  The three modes (\emph{Real glass}, \emph{Augmented}, \emph{Schematic}) change the drawing and not the numbers.  Without
 WebGL2 the page draws the two-and-a-half-dimensional figure of the same model.

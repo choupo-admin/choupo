@@ -185,6 +185,12 @@ DOMAINS = [
      "a mole fraction lies in (0, 1) and N2 is the rest; the knob runs 0.10 to 0.30: below 0.10 at the case's 0.05 m/s the 95 % "
      "breakthrough falls outside the 4260 s window (0.05 m/s, 5 % CO2: no t_breakthrough_95pct_CO2, t_st 4925 s; measured natively 2026-12-20), "
      "0.30 is the largest fraction run (all corners exit 0)", False),
+    (M + "glassColumnKnobs.ts", "refluxRatio", 0.0, None,
+     "a reflux ratio is positive; the knob runs 1.0 to 5 on the range measured on both glass cases (2026-12-12, flowsheetDict headers): every state exits 0 and the full MESH converges, the flood approach passes 1 between R = 3 and 5 (C672 G6)", False),
+    (M + "glassColumnKnobs.ts", "nStages", 3, 30,
+     "a full MESH column needs at least a condenser-side tray, a feed tray and the reboiler; the engine answered 6 to 20 on the pilot and 6 to 30 on the industrial case (measured 2026-12-12), the knob runs 6 to 20 (C672 G6)", False),
+    (M + "glassColumnKnobs.ts", "feedStage", 2, 29,
+     "the feed enters a tray between the top tray and the stage above the reboiler: 2 to N-1; the page clamps it to the stage count (C672 G6)", False),
     (M + "heatPumpCycleFacts.ts", "evapT", 195.49, 405.56,
      "ammonia on Gao2023 is valid from 195.49 K (the equation's window starts there) and a saturation temperature exists up to the critical "
      "temperature 405.56 K; the knob runs 240 to 283.15 K: it starts at ammonia's normal boiling point 239.82 K rounded up, so the evaporator "

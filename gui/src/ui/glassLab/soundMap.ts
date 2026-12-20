@@ -16,6 +16,12 @@ export const Q_REF_KW = 1000;
 /** reflux that sounds as a full trickle, kmol/h (illustrative) */
 export const REFLUX_REF = 100;
 
+/** The references a case sounds against: a full boil and a full trickle.  A table per case, set at twice the
+ *  case's own default run (glassColumnKnobs.ts COLUMN_SOUND_REF), so the shipped state sounds at half level and
+ *  a raised reflux is audible as more.  The constants above stay the fallback. */
+export interface SoundRef { QR_kW: number; reflux_kmolh: number }
+export const DEFAULT_SOUND_REF: SoundRef = { QR_kW: Q_REF_KW, reflux_kmolh: REFLUX_REF };
+
 const clamp = (v: number, lo: number, hi: number): number => (Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : lo);
 const norm = (v: number, ref: number): number => (ref > 0 ? clamp(v / ref, 0, 1) : 0);
 
@@ -27,13 +33,13 @@ export function bubbleVoice(s: Record<string, number>, j: number): VoiceParams {
   return { rate: clamp(MAX_RATE * u, 0, MAX_RATE), level: flooded ? 1 : u * u, pitch: flooded ? 0.5 : 1 };
 }
 /** boiling in the flask from Q_R. */
-export function boilVoice(s: Record<string, number>): VoiceParams {
-  const q = norm(s.QR ?? 0, Q_REF_KW);
+export function boilVoice(s: Record<string, number>, ref: SoundRef = DEFAULT_SOUND_REF): VoiceParams {
+  const q = norm(s.QR ?? 0, ref.QR_kW);
   return q === 0 ? SILENT : { rate: clamp(12 * q, 0, MAX_RATE), level: q, pitch: 1 };
 }
 /** the drip and trickle of the reflux L_0. */
-export function dripVoice(s: Record<string, number>): VoiceParams {
-  const r = norm(s.reflux ?? 0, REFLUX_REF);
+export function dripVoice(s: Record<string, number>, ref: SoundRef = DEFAULT_SOUND_REF): VoiceParams {
+  const r = norm(s.reflux ?? 0, ref.reflux_kmolh);
   return r === 0 ? SILENT : { rate: clamp(8 * r, 0, MAX_RATE), level: r, pitch: 1 };
 }
 /** the whole bubbling bed: the mean of the plates' levels, rate of the busiest. */
@@ -45,7 +51,7 @@ export function bedVoice(s: Record<string, number>, plates: number[]): VoicePara
   return level === 0 ? SILENT : { rate, level, pitch: Math.min(...vs.map((v) => v.pitch)) };
 }
 export interface SoundMix { bed: VoiceParams; blip: VoiceParams; boil: VoiceParams; drop: VoiceParams }
-export function soundMix(s: Record<string, number>, plates: number[]): SoundMix {
+export function soundMix(s: Record<string, number>, plates: number[], ref: SoundRef = DEFAULT_SOUND_REF): SoundMix {
   const bed = bedVoice(s, plates);
-  return { bed, blip: { rate: bed.rate, level: bed.level, pitch: bed.pitch }, boil: boilVoice(s), drop: dripVoice(s) };
+  return { bed, blip: { rate: bed.rate, level: bed.level, pitch: bed.pitch }, boil: boilVoice(s, ref), drop: dripVoice(s, ref) };
 }

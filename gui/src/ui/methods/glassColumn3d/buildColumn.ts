@@ -125,6 +125,15 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
   menGeo.rotateZ(a0); menGeo.rotateX(-Math.PI / 2); menGeo.scale(1, 0.5, 1);
   const bandGeo = keep(new T3.TorusGeometry(RO + 0.0078, 0.0012, 10, 96));
   const bandMats: T.MeshBasicMaterial[] = [];
+  //  A flooded plate is marked by SHAPE as well as colour (design 3.2: "shape and a hatched band, not colour alone"):
+  //  a disc of diagonal dark stripes over the deck, shown only where the engine's rating says floodApproach >= 1.
+  const hatchCv = document.createElement("canvas"); hatchCv.width = 64; hatchCv.height = 64;
+  { const g = hatchCv.getContext("2d"); if (g) { g.clearRect(0, 0, 64, 64); g.strokeStyle = "rgba(120,12,16,0.95)"; g.lineWidth = 7;
+      for (let q = -64; q <= 128; q += 16) { g.beginPath(); g.moveTo(q, 64); g.lineTo(q + 64, 0); g.stroke(); } } }
+  const hatchTex = keep(new T3.CanvasTexture(hatchCv)); hatchTex.wrapS = hatchTex.wrapT = T3.RepeatWrapping; hatchTex.repeat.set(5, 5);
+  const hatchMat = keep(new T3.MeshBasicMaterial({ map: hatchTex, transparent: true, depthWrite: false, side: T3.DoubleSide, toneMapped: false }));
+  const hatchGeo = keep(new T3.CircleGeometry(RO - 0.004, 48));
+  const hatches: T.Mesh[] = [];
   for (let j = 1; j <= n; j++) {
     const s = side[j - 1]!;
     const plate = new T3.Mesh(plateGeo, plateSkin);
@@ -149,6 +158,8 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
     const band = new T3.Mesh(bandGeo, bm); band.rotation.x = Math.PI / 2; band.position.y = yP[j - 1]! - 0.004; kit.scene.add(band); sceneObjs.push(band);
     band.layers.set(1); band.renderOrder = 20;
     bands.push(band);
+    const hatch = new T3.Mesh(hatchGeo, hatchMat); hatch.rotation.x = -Math.PI / 2; hatch.position.y = yP[j - 1]! + 0.0045;
+    hatch.visible = false; hatch.renderOrder = 21; kit.scene.add(hatch); sceneObjs.push(hatch); hatch.layers.set(1); hatches.push(hatch);
   }
 
   // ------------------------------------------------------------ the reboiler: flask, liquid, mantle, jack
@@ -279,6 +290,7 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
         // a coloured band of the liquid, not a light tube: dimmed and half transparent
         (bandMats[i]!.color as T.Color).copy(at(s, K.flood(j)) > 0.5 ? kit.ramp(1).setRGB(0.84, 0.15, 0.16, T3.SRGBColorSpace) : kit.ramp(rampPosition(x, 0, 1)).multiplyScalar(0.7));
         bands[i]!.visible = bandOn;
+        hatches[i]!.visible = bandOn && at(s, K.flood(j)) > 0.5;
         liqMeshes[i]!.scale.set(sd, Math.max(1e-4, lq - 0.0015), 1);
         surfMeshes[i]!.position.y = yP[i]! + lq - 0.0015; surfMeshes[i]!.scale.set(sd, 0.0015, 1); surfMeshes[i]!.visible = lq > 0;
         menisci[i]!.position.y = yP[i]! + lq; menisci[i]!.scale.set(sd, 1, 1); menisci[i]!.visible = lq > 0;
@@ -429,9 +441,12 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
     kit.scene.add(sp); kit.schematicOnly(sp, (w) => { mat.opacity = w; }); objs.push(sp);
     labels.push({ set, sprite: sp }); return set;
   };
+  //  Legible at 900 px on a tall column (review G7 row 27): the letter height grows with the height the whole-column
+  //  view must frame (about 28 mm of letter per metre of frame, 0.11 m on a short one), and the text stands to the left of the glass.
+  const stageLabelH = Math.max(0.11, 0.028 * (n * DRAW.spacing + 1.4));
   const stageLabels = scene.plates.map((p) => {
     const y = p.isReboiler ? cy : yP[p.stage - 1]!;
-    return label(plateLabel(p), -0.4, y, 0.11);
+    return label(plateLabel(p), -0.14, y, stageLabelH, "right");
   });
   const lC = label("", 0.12, yCond - 0.06, 0.11, "left"), lR = label("", 0.34, cy + 0.07, 0.11, "left");
   const lRef = label("", -0.27, (yRef + yCone + 0.04) / 2, 0.11, "right"), lD = label("", 0.33, yCone + 0.08, 0.11, "left"), lB = label("", 0.33, cy - 0.1, 0.11, "left");
