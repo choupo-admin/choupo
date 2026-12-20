@@ -69,13 +69,13 @@ describe("hand checks H1 to H8", () => {
   const m = mt1Facts(), c = mt1Counts(), v = mt1Visited(MT1_LOG.relaxed.nActive), s = mt1Split();
 
   it("H1: the objective of the best column in both forms, against the paper", () => {
-    expect(m.objectiveEngine).toBeCloseTo(T.golden.optim14.R + 36, 12);
-    expect(f3(m.objectiveEngine)).toBe("37.324");
-    expect(f3(m.objectivePaperForm)).toBe("36.324");
-    expect(m.ratioToPaper).toBeCloseTo(1.1853, 4);
-    expect(m.percentAbovePaper.toFixed(1)).toBe("18.5");
-    //  the recorded log of 2026-12-08 printed the same objective
-    expect(m.objectiveEngine).toBeCloseTo(MT1_LOG.best.objective, 2);   // the log predates the lote-42 data records: 6.8e-4 apart
+    expect(m.objectiveEngine).toBeCloseTo(T.golden.optim14.R + 26, 12);
+    expect(f3(m.objectiveEngine)).toBe("27.908");
+    expect(f3(m.objectivePaperForm)).toBe("26.908");
+    expect(m.ratioToPaper).toBeCloseTo(0.8780, 4);
+    expect(m.percentAbovePaper.toFixed(1)).toBe("-12.2");
+    //  the recorded log of 2026-12-20 printed the same objective
+    expect(m.objectiveEngine).toBeCloseTo(MT1_LOG.best.objective, 7);
   });
 
   it("H2: the split by the balance equals the golden distillate to its tolerance, and D + B closes", () => {
@@ -88,7 +88,7 @@ describe("hand checks H1 to H8", () => {
   });
 
   it("H3: the feed stage in the bottom numbering", () => {
-    expect(m.feedFromBottom).toBe(13);
+    expect(m.feedFromBottom).toBe(11);
   });
 
   it("H4: the columns of the posed problem, enumerated here by the engine's three refusals", () => {
@@ -119,12 +119,12 @@ describe("hand checks H1 to H8", () => {
   });
 
   it("H5: the neighbourhood of a fractional and of an integral relaxed count", () => {
-    expect(v.counts).toEqual([36, 37, 38, 39]);
+    expect(v.counts).toEqual([24, 25, 26, 27]);
     expect(v.tuples).toBe(36);
     expect(v.optimisations).toBe(72);
     expect(v.percentOfSpace.toFixed(2)).toBe("0.20");
-    expect(v.bestOnLowerEdge).toBe(true);
-    expect(v.countsBelowToPaper).toBe(6);
+    expect(v.bestOnLowerEdge).toBe(false);
+    expect(v.countsBelowToPaper).toBe(-6);
     //  the Theory Guide's Biegler variant: an integral count, one moving feed, 18 runs
     const b = neighbourhood(8, 1);
     expect(b.counts).toEqual([7, 8, 9]);
@@ -170,7 +170,7 @@ describe("one quantity, one value", () => {
       expect(body).toContain(f3(m.objectivePaperForm));
     }
     expect(s18).toContain("114 variables");
-    expect(MT1_RECORD.rows.find((r) => r.what.startsWith("objective"))!.at100).toBe(f3(m.objectivePaperForm));
+    expect(MT1_RECORD.rows.find((r) => r.what.startsWith("objective"))!.choupo).toBe(f3(m.objectivePaperForm));
     expect(MT1_RECORD.rows.find((r) => r.what.startsWith("objective"))!.paper).toBe(String(MT1_PAPER.objective));
     expect(MT1_RECORD.rows.find((r) => r.what.startsWith("best design"))!.paper).toBe(String(MT1_PAPER.stages));
     expect(MT1_RECORD.rows.find((r) => r.what.startsWith("feeds"))!.paper).toBe(MT1_PAPER.feedsFromBottom.join(", "));
@@ -188,10 +188,10 @@ describe("quiz, recall, problems, families", () => {
     expect(q("q-minlp-product").options[q("q-minlp-product").correct]).toBe(String(integerCosts(2, optim06BoxValues()).product));
     expect(new Set(q("q-minlp-product").options).size).toBe(4);
     expect(q("q-minlp-bound").q).toContain(f3(MT1_LOG.relaxed.objective));
-    expect(MT1_LOG.relaxed.objective).toBeGreaterThan(mt1Facts().objectiveEngine);       // the wrong sign for a bound
+    expect(MT1_LOG.relaxed.objective).toBeLessThan(mt1Facts().objectiveEngine);       // the sign of a lower bound
     expect(q("q-minlp-split").options[q("q-minlp-split").correct]).toContain(mt1Split().byBalance.D.toFixed(2));
     expect(q("q-minlp-whole-box").feedback).toContain(enumerationAgainstMads().vMads.toFixed(7));
-    expect(q("q-minlp-edge").q).toContain("36 to 39");
+    expect(q("q-minlp-edge").q).toContain("24 to 27");
     for (const x of OPT_MINLP_QUIZ) for (const n of x.steps) expect(OPT_MINLP_STEPS.some((s) => s.n === n)).toBe(true);
   });
 

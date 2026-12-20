@@ -747,7 +747,7 @@ export const DS_LIMITS: readonly LessonLimit[] = [
  *  relative to the repository root. */
 export const CITATIONS: readonly { file: string; line: number; contains: string }[] = [
   { file: "src/core/Origin.H", line: 51, contains: "enum class Origin" },
-  { file: "src/propertyOps/FitParameters.cpp", line: 1552, contains: "aadHeldOut   +=" },
+  { file: "src/propertyOps/FitParameters.cpp", line: 1562, contains: "aadHeldOut   +=" },
   { file: "src/thermo/PairAudit.H", line: 113, contains: "autoPromoted" },
   { file: "data/standards/parameters/NRTL/124Trimethylbenzene-2Pentanol.dat", line: 63, contains: "fitGrade" },
   { file: "data/standards/parameters/Henry/benzonitrile-water.dat", line: 10, contains: "CHANGES (indicated per CC-BY)" },

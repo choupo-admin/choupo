@@ -402,17 +402,17 @@ const TRICKS_HESSIAN: readonly Trick[] = [
     what: "When the measured curvature s′y along the last step is less than a fifth of what the table B says (s′Bs), y is replaced by a mixture of y and Bs, with θ = 0.8 s′Bs/(s′Bs − s′y).",
     why: "The update keeps B positive definite only if the measured curvature is positive; the mixture makes it so.",
     hides: "B no longer equals the measured curvature: a direction in which the true ground curves downward is smoothed away.",
-    log: "The column theta of the optimiser's iteration table: 1.0000 when the update is undamped, below 1 when it is damped (header OptimizationDriver.cpp:1731, value OptimizationDriver.cpp:1776; the rule SQP.cpp:1666-1669)." },
+    log: "The column theta of the optimiser's iteration table: 1.0000 when the update is undamped, below 1 when it is damped (header OptimizationDriver.cpp:1904, value OptimizationDriver.cpp:1961; the rule SQP.cpp:1668-1671)." },
   { name: "Skipped update",
     what: "When even the damped pair is unusable (the products s′r or s′Bs are not above 1e-14), B is left unchanged for that step.",
     why: "An update with a non-positive s′r would destroy the positive definiteness of B.",
     hides: "A run of skips means B has stopped learning, and the steps are those of an old table.",
-    log: "\"BFGS skipped -- curvature condition violated, likely gradient noise\" (DFP in place of BFGS when the DFP update is chosen), written to the note of the iteration (SQP.cpp:1724-1726)." },
+    log: "\"BFGS skipped -- curvature condition violated, likely gradient noise\" (DFP in place of BFGS when the DFP update is chosen), written to the note of the iteration (SQP.cpp:1726-1728)." },
   { name: "Identity start",
     what: "The first curvature table is the identity matrix B₀ = I, so the first step is a steepest-descent step.",
     why: "Nothing has been measured yet, and the identity is positive definite.",
     hides: "The first step is of arbitrary length, as the identity ignores the scale of every unknown.",
-    log: "Announced in no log line today (SQP.cpp:896)." },
+    log: "Announced in no log line today (SQP.cpp:898)." },
   { name: "Levenberg-Marquardt term",
     what: "In the Newton solver the matrix JᵀJ + μI replaces J when the line search fails; μI is what makes it positive definite.",
     why: "It gives a descent step where the Jacobian is singular or the model is poor.",
@@ -422,12 +422,12 @@ const TRICKS_HESSIAN: readonly Trick[] = [
     what: "When the linearised constraints cannot all hold inside the box, the QP is asked to remove only a fraction θ of the violation.",
     why: "A QP with no solution gives no step at all.",
     hides: "The step does not restore feasibility in one move; several relaxed steps in a row mean the constraints are in conflict with the bounds.",
-    log: "\"Powell relaxation: the linearised constraints cannot all hold inside the box; the QP removes theta = ... of the violation\" (SQP.cpp:1101-1102)." },
+    log: "\"Powell relaxation: the linearised constraints cannot all hold inside the box; the QP removes theta = ... of the violation\" (SQP.cpp:1103-1104)." },
   { name: "Merit line search",
     what: "A step is shortened until a merit function, the objective plus the constraint violation, decreases (header SQP.cpp:30).",
     why: "The objective and the constraints pull in different directions, and one number is needed to judge a step.",
     hides: "A step that improves feasibility but is rejected by the merit function is the Maratos effect; progress stalls.",
-    log: "The column alpha of the optimiser's iteration table: 1 for the full step, less when the step was shortened (header OptimizationDriver.cpp:1731, value OptimizationDriver.cpp:1775); the Maratos case writes a note to the iteration (SQP.cpp:1727)." },
+    log: "The column alpha of the optimiser's iteration table: 1 for the full step, less when the step was shortened (header OptimizationDriver.cpp:1904, value OptimizationDriver.cpp:1960); the Maratos case writes a note to the iteration (SQP.cpp:1729)." },
   { name: "Convex QP",
     what: "Every SQP step solves a quadratic programme whose matrix B must be symmetric positive definite.",
     why: "A positive definite B makes the QP a bowl in a box: it has one solution that the active-set method finds.",
@@ -437,7 +437,7 @@ const TRICKS_HESSIAN: readonly Trick[] = [
     what: "Gradients are measured by probes of h = fdStep × max(|x|, typX), with typX = 1 when none is declared.",
     why: "The responses come from models without formulas for their derivatives.",
     hides: "The gradient carries rounding noise divided by h; the certificate below declines a gradient whose error bar is too large.",
-    log: "The rule is SQP.cpp:248-258 (default typX at SQP.cpp:315-316); the report of the estimate is written to the iteration record when the adaptive rule is on (SQP.cpp:1721)." },
+    log: "The rule is SQP.cpp:248-258 (default typX at SQP.cpp:317-318); the report of the estimate is written to the iteration record when the adaptive rule is on (SQP.cpp:1723)." },
   { name: "Starting point and bounds",
     what: "The SQP starts from the point the case supplies and keeps every iterate in the declared box.",
     why: "The model is defined only inside its range.",
@@ -447,7 +447,7 @@ const TRICKS_HESSIAN: readonly Trick[] = [
     what: "The SQP is converged when the first-order conditions (stationarity, feasibility, complementarity) hold within tolerances and the gradient's error bar is small enough.",
     why: "These conditions are the necessary ones for a minimum with constraints.",
     hides: "They hold at a saddle too: no test of the curvature at the final point is made (item C653).",
-    log: "\"KKT conditions satisfied\" (SQP.cpp:1495); a failed certificate names the cause, for example \"the gradient's error bar (3 sd) ... exceeds the stationarity tolerance ...\" (SQP.cpp:1448-1450)." },
+    log: "\"KKT conditions satisfied\" (SQP.cpp:1497); a failed certificate names the cause, for example \"the gradient's error bar (3 sd) ... exceeds the stationarity tolerance ...\" (SQP.cpp:1448-1450)." },
 ];
 
 // ---- the chapter -----------------------------------------------------------------
@@ -648,7 +648,7 @@ export function LinearAlgebraTool(): JSX.Element {
       { kind: "heading", title: "How the table is learnt, and why it stays a bowl" },
       bench(<P>
         A simulator is not given formulas for second derivatives, so the SQP learns the Hessian: it starts from the
-        identity (SQP.cpp:896) and after each step corrects the table so that it agrees with the slope change
+        identity (SQP.cpp:898) and after each step corrects the table so that it agrees with the slope change
         measured along that step (the BFGS update; the DFP update is the sibling option). The picture compares the
         true bowl, A = [[4, 1], [1, 3]], with the learnt one after the first steps of BFGS with an exact line
         search: the damping never acts on this bowl, because the measured curvature is positive at every step, and

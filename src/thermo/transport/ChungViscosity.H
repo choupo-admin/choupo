@@ -78,6 +78,7 @@ public:
     explicit ChungViscosity(const DictPtr& /*dict*/) {}
 
     const std::string& modelName() const override { return name_; }
+    std::string unavailableReason(const Component& c) const override;
     const std::string& validityWindow() const override { return window_; }
     const std::string& citation() const override { return cite_; }
     scalar viscosityGasPure(const Component& c, scalar T_K) const override;

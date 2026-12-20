@@ -1480,25 +1480,12 @@ bool ThermoPackage::vapourFugacityDependsOnComposition() const
     return (eos_ && !eos_->isIdeal()) || vapourAssociationPriced();
 }
 
+//  One formulation, one K: the component of the vector (a phi-phi package used to
+//  answer a gamma-phi K here, 18.8 % away on propane/n-butane).
 scalar ThermoPackage::K(std::size_t i, scalar T, scalar P,
                         const sVector& x, const sVector& y) const
 {
-    if (isMixedHenrySolute(i))                           // C729 S2: K = gamma H_r / (phi P)
-    {
-        const sVector gm = activity_->gamma(T, x);
-        const sVector ph = eos_->phi(T, P, y);
-        return gm[i] * mixedHenry()->referenceFugacity(i, T)
-             / (ph[i] * std::exp(vapourAssociationLnPhi(T, P, y)[i]) * P);
-    }
-    if (components_[i].isGasOnly()) return kNoLiquidK;   // C458: non-condensable
-    if (absentNoLiquidModel(i, x, y)) return kNoLiquidK;
-    auto gam = activity_->gamma(T, x);
-    auto phi = eos_     ->phi  (T, P, y);
-    //  The associated ideal-gas vapour (one home: PsatLiquidReference +
-    //  vapourAssociationLnPhi); byte-identical when nothing associates.
-    const scalar lnPhiA = vapourAssociationLnPhi(T, P, y)[i];
-    return gam[i] * liquidReferenceFugacity(i, T, P)
-         / (phi[i] * std::exp(lnPhiA) * P);
+    return Kvec(T, P, x, y).at(i);
 }
 
 sVector ThermoPackage::Kvec(scalar T, scalar P,

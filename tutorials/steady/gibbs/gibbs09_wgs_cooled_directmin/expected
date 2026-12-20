@@ -26,7 +26,7 @@ stream  gas                    T                350              1e-4
 boundary global                 H_feeds_kW       -64.2267490818   1e-4
 boundary global                 Q_boundary_kW    2.13945618473    1e-4
 boundary global                 H_products_kW    -62.0872928971   1e-4
-boundary global                 residual_kW      -7.36122274247e-12 abs:0.001
+boundary global                 residual_kW      -7.36122274247e-12 abs:2.139e-05
 utility wgs                    heating.steamLP.duty_kW 2.13945618473    1e-4
 utility wgs                    heating.steamLP.T 350              1e-4
 utility wgs                    heating.steamLP.kg_s 0.000978708227232 1e-4

@@ -837,7 +837,7 @@ export const TRICKS_THREE_WAYS: readonly Trick[] = [
     what: "A model without an interval enclosure of ln gamma (every model but plain NRTL), a feed with a zero mole fraction or an unnormalised feed ends the operation as an error.",
     why: "A made-up verdict would be worse than none.",
     hides: "Nothing is hidden, but the certificate covers one model family today.",
-    log: "\"stabilityCertificate: NOT CERTIFIABLE: <reason>\" with a non-zero exit (StabilityCertificateOp.cpp:88-90; reasons StabilityCertificate.cpp:282-300 and NRTL.cpp:646-651)." },
+    log: "\"stabilityCertificate: NOT CERTIFIABLE: <reason>\" with a non-zero exit (StabilityCertificateOp.cpp:88-90; reasons StabilityCertificate.cpp:282-300 and NRTL.cpp:650-655)." },
   { name: "Proven for the model as stored",
     what: "The parameters, the temperature and the feed are taken as the doubles the run holds; the pressure is carried and unused, since an activity model does not depend on it.",
     why: "A proof needs a fixed object to prove about.",

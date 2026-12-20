@@ -293,6 +293,8 @@ SQPResult sqp(const SQPEvaluator& eval,
               const SQPOptions&   opts)
 {
     const std::size_t n = x0.size();
+    if (n == 0)
+        throw std::runtime_error("sqp: there is no free variable to optimise");
 
     SQPResult R;
     R.x = x0;
@@ -1754,7 +1756,7 @@ SQPResult sqp(const SQPEvaluator& eval,
     scalar fe = 0.0, fi = 0.0;
     for (scalar hv : base.h) fe = std::max(fe, std::abs(hv));
     for (scalar gv : base.g) fi = std::max(fi, std::max(0.0, gv));
-    R.feasible = (fe <= 1.0e-4 && fi <= 1.0e-4);
+    R.feasible = (fe <= opts.tolFeasEq && fi <= opts.tolFeasIneq);
     return R;
 }
 

@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2178,
+  "cases": 2179,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 52
@@ -33548,6 +33548,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/optimisation/optim17_integer_search_column": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/optimisation/pareto01_purity_energy": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37685,6 +37699,7 @@
     "tutorials/steady/optimisation/optim14_column_relaxation_mt1",
     "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
     "tutorials/steady/optimisation/optim16_sqp_dfp_vs_bfgs",
+    "tutorials/steady/optimisation/optim17_integer_search_column",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -38208,6 +38223,7 @@
     "tutorials/steady/optimisation/optim13_column_relaxation_biegler",
     "tutorials/steady/optimisation/optim14_column_relaxation_mt1",
     "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
+    "tutorials/steady/optimisation/optim17_integer_search_column",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -41729,6 +41745,7 @@
     "tutorials/steady/optimisation/optim14_column_relaxation_mt1",
     "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
     "tutorials/steady/optimisation/optim16_sqp_dfp_vs_bfgs",
+    "tutorials/steady/optimisation/optim17_integer_search_column",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",

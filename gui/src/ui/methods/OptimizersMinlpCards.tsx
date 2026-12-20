@@ -151,7 +151,7 @@ export function RelaxationStartCard(): JSX.Element {
           <Table.Tbody>
             <Table.Tr><Table.Td>{T.cases.optim15}</Table.Td><Table.Td>integral shares: an ordinary column</Table.Td><Table.Td>{g.optim15.nStages} stages, feed stage {g.optim15.feedStage}, R {g.optim15.R.toFixed(4)}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>{T.cases.optim13}</Table.Td><Table.Td>integral shares: an ordinary column</Table.Td><Table.Td>{g.optim13.nStages} stages, feed stage {g.optim13.feedStage}, R {g.optim13.R.toFixed(4)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>{T.cases.optim14}</Table.Td><Table.Td>fractional: {MT1_LOG.relaxed.nActive} active stages at the iteration limit</Table.Td><Table.Td>{g.optim14.nStages} stages, the best of the neighbourhood</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>{T.cases.optim14}</Table.Td><Table.Td>fractional: {MT1_LOG.relaxed.nActive} active stages at the tight step's convergence</Table.Td><Table.Td>{g.optim14.nStages} stages, the best of the neighbourhood</Table.Td></Table.Tr>
           </Table.Tbody>
         </Table>
       </Box>
@@ -278,7 +278,7 @@ export function CertifiesCard(): JSX.Element {
       <Box data-minlp-gap="">
         <OriginMark of={["engine", "page"]} note={"the relaxed objective is the line of the recorded log of optim14 (2026-12-08); the best column's objective is the page's sum of two golden rows"} />
         <Text size="sm">
-          MT1: relaxed objective {f3(MT1_LOG.relaxed.objective)}, best ordinary column {f3(m.objectiveEngine)}; the difference is +{f3(MT1_LOG.relaxed.objective - m.objectiveEngine)}, the wrong sign for a lower bound.
+          MT1: relaxed objective {f3(MT1_LOG.relaxed.objective)}, best ordinary column {f3(m.objectiveEngine)}; the difference is {f3(MT1_LOG.relaxed.objective - m.objectiveEngine)}, the sign of a lower bound.
         </Text>
       </Box>
       <Box p="xs" style={CARD} data-minlp-mads-floor="">

@@ -142,6 +142,10 @@ Wilson::Wilson(const DictPtr& dict, const std::vector<Component>& comps)
         if (i == j)
             throw std::runtime_error("Wilson: pair refers to same component '"
                 + ni + "' (" + sourceLabel + ")");
+        if (covered[i*n_ + j])
+            throw std::runtime_error("Wilson: the pair " + ni + "-" + nj
+                + " is declared twice (" + sourceLabel + "); the parameters used would"
+                " depend on the order of the declarations.  Keep one.");
 
         Amat_[i*n_ + j] = p->lookupScalar("A_ij");
         Amat_[j*n_ + i] = p->lookupScalar("A_ji");
@@ -155,8 +159,9 @@ Wilson::Wilson(const DictPtr& dict, const std::vector<Component>& comps)
         for (const auto& p : dict->lookupDictList("pairs"))
         {
             applyPair(p, "inline");
-            record(p->lookupWord("i"), p->lookupWord("j"), pairSourceOf(p).first, pairSourceOf(p).second, pairSourceOf(p).second,
-                   nullptr, p->lookupWordOrDefault("resolvedSet", ""));
+            record(p->lookupWord("i"), p->lookupWord("j"), pairSourceOf(p).first, pairSourceOf(p).second,
+                   declaredProvSource(p, pairSourceOf(p).second),
+                   declaredProvenance(p), p->lookupWordOrDefault("resolvedSet", ""));
         }
 
     // ---- Phase 2: file lookup for any uncovered pair -----------------

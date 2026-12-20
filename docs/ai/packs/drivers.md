@@ -84,9 +84,9 @@ report    { file optimization_history.csv; }
 constraints ( { kpi vessel.maxSI_gypsum_wall; atMost 0.0; } );        // atMost | atLeast | equals <rhs>; tol
 ```
   Witness `tutorials/steady/optimisation/optim04_membrane_recovery_scaling` (`variables ( { path streams.feed.P; min 10.0 bar; max 30.0 bar; } { path variables.nMods; ... } )`, objective maximise `vessel.water_recovery`).
-- An INTEGER knob (`feedStage`, `nStages`) among the variables means `method mads;` with `integer true;` on it (full snippet: `outer-drivers.md`, `method mads;`); `sqp` is for continuous variables only, it floats an integer (zero gradient). `views` in `system/postDict` are drawn once on an optimiser's final pass; a sweep draws only `op sweep` views.
+- An INTEGER knob (`feedStage`, `nStages`) among the variables takes `integer true;`: `method mads;` searches it natively (full snippet: `outer-drivers.md`); `sqp`, `interiorPoint` and `nelderMead` run once per value of one, and search the combinations of several (`options { integerSearch auto|exhaustive|neighbourhood; enumerateUpTo 50; maxSubproblems 200; integerStarts 3; }`, witness `tutorials/steady/optimisation/optim17_integer_search_column`); NOT declared so, it is floated (zero gradient). `views` in `system/postDict` are drawn once on an optimiser's final pass; a sweep draws only `op sweep` views.
 - MADS search: `options { search quadratic; }`; `tutorials/steady/optimisation/optim12_mads_search`.
-- A variable the objective does not depend on just floats (the header of `optim01_column_reflux` says so): an integer variable such as `feedStage` is carried as continuous and rounded by the unit; a true integer search: `tutorials/steady/optimisation/optim06_integer_stages`.
+- A variable the objective does not depend on just floats (header of `optim01_column_reflux`); one integer searched: `tutorials/steady/optimisation/optim06_integer_stages`.
 - Without a constraint a minimum often sits on a bound (R at the floor): add a purity constraint under `sqp`, or use the Pareto front.
 
 ## 6. paretoSweep: the front by epsilon-constraint

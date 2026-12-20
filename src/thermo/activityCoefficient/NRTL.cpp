@@ -146,6 +146,10 @@ NRTL::NRTL(const DictPtr& dict, const std::vector<std::string>& names)
         if (i == j)
             throw std::runtime_error("NRTL: pair refers to same component '"
                 + ni + "' (" + sourceLabel + ")");
+        if (covered[i*n_ + j])
+            throw std::runtime_error("NRTL: the pair " + ni + "-" + nj
+                + " is declared twice (" + sourceLabel + "); the parameters used would"
+                " depend on the order of the declarations.  Keep one.");
 
         const scalar a_ij  = p->lookupScalarOrDefault("a_ij",  0.0);
         const scalar b_ij  = p->lookupScalarOrDefault("b_ij",  0.0);
@@ -206,8 +210,8 @@ NRTL::NRTL(const DictPtr& dict, const std::vector<std::string>& names)
         {
             applyPair(p, "inline");
             const auto ps = pairSourceOf(p);   // a record file, else inline (SA-03)
-            recordResolution(p->lookupWord("i"), p->lookupWord("j"), ps.first, ps.second, ps.second,
-                             nullptr, p->lookupWordOrDefault("resolvedSet", ""));
+            recordResolution(p->lookupWord("i"), p->lookupWord("j"), ps.first, ps.second, declaredProvSource(p, ps.second),
+                             declaredProvenance(p), p->lookupWordOrDefault("resolvedSet", ""));
         }
 
     // ---- Phase 2: file lookup (case-local then standards) for any pair

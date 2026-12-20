@@ -84,7 +84,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
       { sym: "\\lambda_j", means: "the multiplier of equality row j, of either sign" },
       { sym: "\\mu_i", means: "the multiplier of inequality row i, zero or positive" },
     ],
-    note: "Nocedal and Wright, section 18.1 for the conditions of a constrained problem; the five lines are printed at src/outerDriver/OptimizationDriver.cpp:1889-1905 and computed at src/solver/SQP.cpp:1247-1266.  The multiplier rows of the table are the rows the engine prints at :1849-1861.  The symbol mapping (λ, μ) is stated here once and held by the notation gate.",
+    note: "Nocedal and Wright, section 18.1 for the conditions of a constrained problem; the five lines are printed at src/outerDriver/OptimizationDriver.cpp:2075-2091 and computed at src/solver/SQP.cpp:1251-1270.  The multiplier rows of the table are the rows the engine prints at :1849-1861.  The symbol mapping (λ, μ) is stated here once and held by the notation gate.",
   },
   {
     n: 28,
@@ -105,7 +105,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
     where: [
       { sym: "x^{*}", means: "the optimum returned by the run" },
     ],
-    note: "OptimizationDriver.cpp:1849-1861 prints the multiplier rows and marks the active ones; the complementarity number is max |μ g| (SQP.cpp:1247-1266).  The constraint values are the last row of the history CSV the run writes (the columns g[...]).",
+    note: "OptimizationDriver.cpp:2034-2047 prints the multiplier rows and marks the active ones; the complementarity number is max |μ g| (SQP.cpp:1251-1270).  The constraint values are the last row of the history CSV the run writes (the columns g[...]).",
   },
   {
     n: 29,
@@ -118,7 +118,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
       + `The engine prints its size and nothing of its parts: ||∇L||∞ = ${sci(SHIPPED.certificate.stationarity, 3)} against a tolerance of ${sci(SHIPPED.certificate.stationarityTol, 0)}.  `
       + `The shipped optimum has a second force that the printed rows leave out.  The feed pressure stands at ${BOUND.value.toFixed(0)} Pa, the ${BOUND.bound === "min" ? "minimum" : "maximum"} of its declared box (read from the case's outerDict), `
       + "so a bound is active beside the calcite row.  The solver carries the bound's multiplier into the gradient of the Lagrangian and drops it from the multipliers it returns "
-      + "(src/solver/SQP.cpp:1108-1110 and :1249-1256).  The {@residual|residual} printed is therefore the norm of a sum of three terms of which one multiplier is printed, "
+      + "(src/solver/SQP.cpp:1110-1112 and :1249-1256).  The {@residual|residual} printed is therefore the norm of a sum of three terms of which one multiplier is printed, "
       + "and the page can state the balance but not add it up.  The box under the step names what is needed to add it up.",
     formula: String.raw`\left\lVert\,\nabla f + \sum_i \mu_i\,\nabla g_i + \sum_k \nu_k\,e_k\,\right\rVert_\infty \le \varepsilon_{\mathrm{stat}}`,
     where: [
@@ -126,7 +126,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
       { sym: "e_k", means: "the unit vector of variable k" },
       { sym: "\\varepsilon_{\\mathrm{stat}}", means: "the stationarity tolerance of the run, printed beside the residual" },
     ],
-    note: "The sign of a bound multiplier follows the row of the QP that carries it (SQP.cpp:1249-1256: the row r contributes its multiplier times its sign to component j).  The interior-point method prints its active bounds with their multipliers (OptimizationDriverIP.cpp:476-490).",
+    note: "The sign of a bound multiplier follows the row of the QP that carries it (SQP.cpp:1251-1258: the row r contributes its multiplier times its sign to component j).  The interior-point method prints its active bounds with their multipliers (OptimizationDriverIP.cpp:477-491).",
   },
   {
     n: 30,
@@ -166,11 +166,11 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
     title: "What the certificate says, and what it leaves open",
     body: `A run that prints the five lines has found a first-order point: stationary, feasible, with multipliers of the right sign and complementary.  Three statements stay open.  `
       + "First, the point is local: the conditions hold at every local minimum, at a saddle point and at a local maximum of a nonconvex problem alike, and a second point of the same problem may print its own certificate with another objective (the section on what the end of a run certifies, step 25).  "
-      + `Second, the curvature is not read: the matrix the SQP stores is a damped quasi-Newton approximation kept positive definite by construction (src/solver/SQP.cpp:886-891 and :1623-1625), so it cannot witness that the point is a minimum.  `
+      + `Second, the curvature is not read: the matrix the SQP stores is a damped quasi-Newton approximation kept positive definite by construction (src/solver/SQP.cpp:888-893 and :1623-1625), so it cannot witness that the point is a minimum.  `
       + `Third, a run that stopped carries no certificate.  The run at limit ${f4(STOPPED.limit)} ends with status ${STOPPED.status.toLowerCase()} after ${STOPPED.iterations} iterations; the engine prints "${T.sentences.noCertificate.text}" and its returned point is ${String(STOPPED.returnedPoint).toLowerCase()}.  `
       + "The table holds no objective for it: the line the engine prints as the best objective of such a run is the value at an iterate that may violate a constraint, and a reader takes it for a result.  "
       + "Problem 1 below closes the group on the numbers of the table.",
-    note: "OptimizationDriver.cpp:1910-1921 prints the notice that withholds the certificate; the second-order check (a finite-difference Hessian of the Lagrangian on the null space of the active gradients) is request E4 of the design docs/design/c1012-optimisation-kkt-global-networks.md.",
+    note: "OptimizationDriver.cpp:2096-2107 prints the notice that withholds the certificate; the second-order check (a finite-difference Hessian of the Lagrangian on the null space of the active gradients) is request E4 of the design docs/design/c1012-optimisation-kkt-global-networks.md.",
   },
 ];
 
@@ -194,8 +194,8 @@ export const OPT_KKT_LIMITS: readonly LessonLimit[] = [
     body: `Every row of the group is a native run of a scratch copy of ${T.case}, written by ${"bin/curate/c1012_kkt_runs.py"}, or a plain run of the same copy at a fixed module count.  The reading of the plateau (a maximum over elements) is the page's, from those plain runs; the engine prints no sentence about it.` },
   { id: "kkt-slot", title: "Stationarity component by component waits for the engine",
     body: "Step 29 shows the balance and the residual's norm.  The objective gradient, each active row's gradient and the multiplier of an active bound are requests E1 and E2a of the design; the sum of the parts is added to the step when they are printed." },
-  { id: "kkt-equality", title: "An equality's multiplier is per tolerance unit",
-    body: "An equality row enters the solver divided by its tolerance (OptimizationDriver.cpp:1555) and its multiplier is printed as it comes.  This is a reading of the source; the shipped case of the group carries inequality rows only, so no run of the group shows it." },
+  { id: "kkt-equality", title: "An equality's multiplier is per unit of the response",
+    body: "An equality row enters the solver divided by its tolerance (OptimizationDriver.cpp:1548) and the multiplier is divided by that tolerance again before it is printed (OptimizationDriver.cpp:1922), so the printed value is per unit of the response, in the units of the inequalities' shadow prices.  This is a reading of the source; the shipped case of the group carries inequality rows only, so no run of the group shows it." },
 ];
 
 // ---- the quiz: five questions, keys computed from the table ----------------------------------------------------------
@@ -254,7 +254,7 @@ export const OPT_KKT_QUIZ: readonly QuizQuestion[] = [
       "The calcite multiplier is zero",
     ],
     correct: 1,
-    feedback: "The solver adds the active bound's multiplier into the gradient of the Lagrangian (SQP.cpp:1249-1256) and drops it from what it returns (:1108-1110).  The certificate's stationarity number covers all three terms; the printed rows show one multiplier.",
+    feedback: "The solver adds the active bound's multiplier into the gradient of the Lagrangian (SQP.cpp:1251-1258) and drops it from what it returns (:1108-1110).  The certificate's stationarity number covers all three terms; the printed rows show one multiplier.",
     steps: [29],
     origins: ["engine"],
   },

@@ -522,9 +522,16 @@ BayesResult bayesOpt(const BayesEvaluator& eval, const sVector& lo,
             runPoint(u, true, 0, 0, 0, 1, none, none, false);
             ++placed;
         }
-        while (placed < nInit)
+        //  Integers are rounded, so two design points may be one: it is simulated
+        //  once.  Where the domain has fewer points than the design, the tries end.
+        for (int tries = 0; placed < nInit && tries < 50 * nInit; ++tries)
         {
-            runPoint(nextHalton(), true, 0, 0, 0, 1, none, none, false);
+            const sVector u = nextHalton();
+            sVector us = u, x;
+            snap(us, x);
+            if (std::any_of(R.history.begin(), R.history.end(),
+                            [&](const BayesPoint& p) { return p.x == x; })) continue;
+            runPoint(u, true, 0, 0, 0, 1, none, none, false);
             ++placed;
         }
     }

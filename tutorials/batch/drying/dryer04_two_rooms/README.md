@@ -16,10 +16,10 @@ specification); the page orders the two times to the target.
 
 ## What the run gives
 
-* dry room: constant rate **0.00022537**<!--golden: kpi dryRoom R_constant--> kg/(m2 s), equilibrium moisture **0.044202 kg/kg**<!--golden: kpi dryRoom X_equilibrium-->,
-  wet bulb **287.43 K**<!--golden: kpi dryRoom T_wb-->, end of the constant-rate period at **3194.7 s**<!--golden: kpi dryRoom t_critical-->
-* humid room: constant rate **0.00034446**<!--golden: kpi humidRoom R_constant--> kg/(m2 s), equilibrium moisture **0.063611 kg/kg**<!--golden: kpi humidRoom X_equilibrium-->,
-  wet bulb **290.03 K**<!--golden: kpi humidRoom T_wb-->, end of the constant-rate period at **2090.2 s**<!--golden: kpi humidRoom t_critical-->
+* dry room: constant rate **0.00022558**<!--golden: kpi dryRoom R_constant--> kg/(m2 s), equilibrium moisture **0.044202 kg/kg**<!--golden: kpi dryRoom X_equilibrium-->,
+  wet bulb **287.44 K**<!--golden: kpi dryRoom T_wb-->, end of the constant-rate period at **3191.7 s**<!--golden: kpi dryRoom t_critical-->
+* humid room: constant rate **0.00034473**<!--golden: kpi humidRoom R_constant--> kg/(m2 s), equilibrium moisture **0.063611 kg/kg**<!--golden: kpi humidRoom X_equilibrium-->,
+  wet bulb **290.03 K**<!--golden: kpi humidRoom T_wb-->, end of the constant-rate period at **2088.6 s**<!--golden: kpi humidRoom t_critical-->
 * the humid room's tray has the higher flux (a larger k_Y outweighs a smaller driving force) and the higher floor (a larger water activity of the
   gas); to a target ABOVE both floors (X = 0.08) the humid tray is first, at about 2.9e3 s against 4.2e3 s (page arithmetic on the recorded X(t)); to a target
   between the two floors only the dry room can get there.
@@ -28,7 +28,7 @@ specification); the page orders the two times to the target.
 
 ## Hand check
 
-R_c = k_Y (Y_sat(T_wb) - Y).  Dry room: T_wb 287.43 K, p_sat(287.43 K) about 1.63 kPa, Y_sat = 0.6431 x 1630 / (101325 - 1630) = 0.01051 kg/kg
+R_c = k_Y (Y_sat(T_wb) - Y).  Dry room: T_wb 287.44 K, p_sat(287.44 K) about 1.63 kPa, Y_sat = 0.6431 x 1630 / (101325 - 1630) = 0.01051 kg/kg
 (0.6431 = M_water / M_N2); R_c = 0.05 x (0.01051 - 0.006) = 2.25e-4 kg/(m2 s), the engine's value to the digits of the vapour pressure read.
 
 ## What the run does not say

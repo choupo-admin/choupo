@@ -2648,6 +2648,11 @@ static DictPtr readActivityConfig(const DictPtr& v2, const DictPtr& holder,
                     //  the activity model records it as the pair's source.
                     p->insert("resolvedFrom", std::string(src));
                     if (setNamed) p->insert("resolvedSet", setUsed);
+                    //  Its provenance too: origin, validity span, review status
+                    //  and fit grade are the RECORD's, whichever way the case
+                    //  named the pair (PairAudit.H, declaredProvenance).
+                    if (pairRec->found("provenance"))
+                        p->insert("provenance", pairRec->entryValue("provenance"));
                     pairDicts.push_back(p);
                 }
                 else

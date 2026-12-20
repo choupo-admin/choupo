@@ -260,6 +260,8 @@ Outcome minimise(const std::function<scalar(const sVector&)>& f, const sVector& 
     Outcome out;
     out.ran = true;
     int evals = 0;
+    //  The budget is read between simplex steps: the step under way finishes, so
+    //  the count may pass maxEvaluations by at most n + 2.
     auto eval = [&](const sVector& x) { ++evals; return f(x); };
 
     sVector best = clampTo(x0, lo, hi);

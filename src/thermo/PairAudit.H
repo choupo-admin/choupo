@@ -385,4 +385,19 @@ inline std::pair<std::string, std::string> pairSourceOf(const DictPtr& p)
     return { from.rfind("data/standards/", 0) == 0 ? "standard" : "caseRoot", from };
 }
 
+//  The provenance{} of the record a by-name pair was resolved to (the builder
+//  carries it); null for a pair written inline, which has no record.
+inline DictPtr declaredProvenance(const DictPtr& p)
+{
+    return (p->found("resolvedFrom") && p->found("provenance"))
+         ? p->subDict("provenance") : nullptr;
+}
+
+//  Its `source` word, as the automatic lookup reads it; else `fallback`.
+inline std::string declaredProvSource(const DictPtr& p, const std::string& fallback)
+{
+    const DictPtr prov = declaredProvenance(p);
+    return prov ? prov->lookupWordOrDefault("source", "") : fallback;
+}
+
 } // namespace Choupo

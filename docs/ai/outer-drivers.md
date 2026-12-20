@@ -300,6 +300,28 @@ the same problem without it and converges).  `fdStep` is ignored.
 The self-check also runs HS35/HS21/HS71 under auto, clean and with 1e-7 noise.  Theory: Theory
 Guide `sec:sqp-adaptive-fd`.  Witness case: `tutorials/steady/optimisation/optim09_sqp_fdmode_auto`.
 
+### Several integer variables under `sqp`, `interiorPoint`, `nelderMead` (C654)
+
+One `integer true;` variable is enumerated (`optim06_integer_stages`).  Two or more, or
+one with any key below, are SEARCHED: each combination of the integers is one run of the
+declared method over the continuous variables, started where its neighbour ended (and cold
+if that fails).  Nothing is relaxed.
+
+* `options { integerSearch auto; }`: `exhaustive` (every combination), `neighbourhood`
+  (from neighbour to neighbour, steps halving to 1, then two integers at a time), or `auto`
+  (default): exhaustive up to `enumerateUpTo 50` combinations.
+* `maxSubproblems 200`: the budget; running out exits 1 and says so.  `integerStarts 3`:
+  the variables' `initial`, then Halton points.
+* `threads 3;` solves a ring of neighbours in parallel; same output as the serial run.
+* Output: a row per combination on the log and in `integer_search.csv`; KPIs
+  `integerSearch.{subproblems,combinations,exhaustive,neighbourhood_done,unknown}`.
+* WHAT IT PROVES, printed at the end: every combination tried, or no better one among those
+  that differ by one in one or two integers.  A local optimum, not a global one; a
+  combination with no state is counted `unknown`.
+* Witness `tutorials/steady/optimisation/optim17_integer_search_column`: stages, feed stage
+  and reflux; 68 of 550 combinations, the same design as all 550.  Theory Guide
+  `sec:integer-search`.
+
 ### `method mads;` (C494) — nonsmooth, constrained, integer
 
 Mesh Adaptive Direct Search with the progressive barrier (`src/solver/MADS.H` says
@@ -475,9 +497,17 @@ options { maxIter 60; ipTol 1e-5; gradientAudit true; }
   (Biegler 1997 Table 17.4; band at 1.05/1.12/1.20 bar 13.835/12.944/11.968 vs the book's 13.144;
   feed tray 4 at all three), `optim15_column_relaxation_optim06_twin` (optim06's question on the
   full MESH with Q_reboiler: same column as the enumeration, N 14, R 3.157104, 72 passes vs 129),
-  `optim14_column_relaxation_mt1` (Viswanathan & Grossmann 1993 MT1, 39-stage superstructure: the
-  relaxed steps stop at their iteration limit and the best neighbour is 36 stages vs the paper's 30;
-  the method's limit, shown).  A feed declared by `feedStage` is MOVED by the neighbourhood; a
+  `optim14_column_relaxation_mt1` (Viswanathan & Grossmann 1993 MT1, 39-stage superstructure: with
+  `options { hessian rowSecant; maxIter 500; }` the tight step converges, N* 25.64, fractional; best
+  neighbour 26 stages, feeds 11/15 from the bottom, R 1.9076, vs the paper's 30 -- on a one-pressure
+  model, so not a better answer to the paper's problem; the paper's design in this model has R 1.627).
+* `options { hessian rowSecant; }` (columnRelaxation only, default `bfgs`): one SR1 secant per curved
+  function (objective and each row), W = sigma H_f + sum lambda_k H_k (`src/solver/ip/RowSecant.H`,
+  Theory Guide `sec:column-relaxation-row-secant`).
+* Neighbourhood order and skip: counts evaluated outward from N*; once every admissible feed position
+  of a count N is infeasible the counts below N are listed SKIPPED and not run.  An ASSUMPTION printed
+  on the log, not a proof.
+* A feed declared by `feedStage` is MOVED by the neighbourhood; a
   one-stage `feeds ( { stream f; stage k; } )` entry keeps it fixed (OptimizationDriverColumn.cpp:996-1001).
 
 ## 4. Parameter estimation

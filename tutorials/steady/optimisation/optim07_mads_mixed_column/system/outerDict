@@ -40,7 +40,7 @@
   evaluations of all seven SQP runs).  MEASURED (docs/audits/2026-11-24-
   optimizer-comparison.md): the same optimum, nStages = 14 (the upper
   bound) at R = 2.90, V_strip 0.034821 against optim06's 0.034790 kmol/s
-  (0.09 % above: MADS stops on its poll-size tolerance, tolX), in 126
+  (0.09 % above: MADS stops on its poll-size tolerance, tolX), in 127
   simulations against the enumeration's 74 -- MADS is NOT cheaper here, and
   the smooth SQP inside the enumeration is the better tool for this smooth
   problem.  What each promises: MADS, a local optimum on the mesh, no
@@ -48,7 +48,7 @@
   visible, and the refusals (N = 8, N = 9..11) on the table.  The case is
   here for what MADS does that the enumeration cannot: more than one
   integer variable, a non-smooth response, no inner solver at all.  It
-  cost MORE simulations than the enumeration (126 against 74); what it buys
+  cost MORE simulations than the enumeration (127 against 74); what it buys
   instead is one run, mixed variables and no enumeration grammar -- not a
   better answer.
 

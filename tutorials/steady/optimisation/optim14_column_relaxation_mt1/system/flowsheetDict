@@ -13,8 +13,8 @@
   reflux return is spread over 38 candidate stages and each feed over 37 by
   continuous shares (114 variables with R and D), then the ordinary columns
   around the relaxed answer are re-solved and the best one is replayed.  It
-  is the method's largest witness, and the one where it does NOT reach the
-  published answer: read it as that.
+  is the method's largest witness.  It runs with `options { hessian
+  rowSecant; maxIter 500; }` (system/outerDict).
 
   SOURCE: Viswanathan & Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949,
   problem MT1: data Table VIII (p. 2946); paths Table XV (p. 2948); design
@@ -41,21 +41,27 @@
   (v 0.1) and 372.324 K (v 0); the paper prints 411.459 and 390.387 K, which
   the catalogue's vapour pressures do not reproduce at those fractions.
 
-  WHAT THE RUN GIVES (2026-12-07, maxIter 100): the relaxed LOOSE and TIGHT
-  steps stop at the ITERATION LIMIT with fractional shares; the neighbourhood
-  of the relaxed answer (a few stage counts x 3 x 3 feed positions) is all
-  feasible, none with two steady states, and its best column sits on the
-  neighbourhood's LOWER EDGE, well above the paper's objective (the relaxed
-  value is no bound here).  The distillate rate equals the paper's 34.97
-  kmol/h (Table XVIb): the consistency check (both purities and the feeds
-  force the split) HOLDS.  The relaxed and neighbour numbers of the scratch
-  runs (maxIter 100 and 300) are not rows of `expected` and are not quoted.
-  The paper's 30-tray column lies outside the neighbourhood the relaxation
-  reaches; Kraemer's integrality of the tight step is NOT observed here.
+  WHAT THE RUN GIVES (hessian rowSecant).  The loose relaxed step stops just
+  above its tolerance; the tight step converges, with fractional shares.  The
+  ordinary columns around it are then solved: with 26<!--golden: kpi column01 nStages--> stages every feed
+  position is feasible, with one stage fewer none is (r at its bound), and
+  shorter columns are skipped under an assumption the log prints.  The best
+  column has feed 1 on stage 16 and feed 2 on stage 12 from the top and
+  R = 1.9076<!--golden: kpi column01 R-->.  The distillate rate equals the paper's: both purities and
+  the feeds force the split.  With the damped BFGS Hessian (the default) the
+  relaxed steps do not converge.  Numbers: Theory Guide,
+  sec:column-relaxation-witnesses.
+
+  26 STAGES AGAINST THE PAPER'S 30 is the answer on this case's model, which
+  has one pressure where the paper has four.  The paper's design solved in
+  this model needs nearly the paper's reflux ratio, so the models are close
+  there.  Whether fewer than 30 trays are feasible in the paper's own model
+  is NOT determined, and no global optimum is proved.
 
   WHAT IS A CHECK (pass/fail): the replay equals its table row bit for bit.
   Everything else is a COMPARISON and the golden pins it UNCHANGED.  The run
-  takes several minutes (about 3000 column solves).
+  takes about ten minutes (about 13700 column solves, most of them in the
+  nine infeasible 25-stage rows).
 \*---------------------------------------------------------------------------*/
 
 units

@@ -1518,6 +1518,15 @@
   "Instant": [
    "src/unitOperations/batch/BatchElectrodialysis.H"
   ],
+  "IntegerSearchOptions": [
+   "src/solver/IntegerSearch.H"
+  ],
+  "IntegerSearchResult": [
+   "src/solver/IntegerSearch.H"
+  ],
+  "IntegerTrial": [
+   "src/solver/IntegerSearch.H"
+  ],
   "IntegrationFailure": [
    "src/solver/ODE/AdaptiveTimeStep.H"
   ],
@@ -2759,6 +2768,9 @@
    "src/result/EquipmentList.H",
    "src/unitOperations/analytic/AnalyticUnit.H",
    "src/unitOperations/distillation/ColumnJacobian.H"
+  ],
+  "RowSecant": [
+   "src/solver/ip/RowSecant.H"
   ],
   "RowlinsonBondi": [
    "src/thermo/heatCapacity/RowlinsonBondi.H"
@@ -6170,6 +6182,7 @@
    "src/solver/ActiveSetQP.H",
    "src/solver/BayesOpt.H",
    "src/solver/Convergence.H",
+   "src/solver/IntegerSearch.H",
    "src/solver/MADS.H",
    "src/solver/NelderMead.H",
    "src/solver/NewtonRaphson.H",
@@ -6232,6 +6245,7 @@
    "src/solver/ip/IPTrace.H",
    "src/solver/ip/InteriorPoint.H",
    "src/solver/ip/NLPProblem.H",
+   "src/solver/ip/RowSecant.H",
    "src/solver/ip/SymmetricIndefinite.H",
    "src/streams/Carried.H",
    "src/streams/ProcessStream.H",
@@ -12712,6 +12726,10 @@
    "src/core/Types.H",
    "src/solver/DominantEigenvalue.H"
   ],
+  "src/solver/IntegerSearch.cpp": [
+   "src/core/Types.H",
+   "src/solver/IntegerSearch.H"
+  ],
   "src/solver/LU.cpp": [
    "src/core/Types.H",
    "src/solver/LU.H"
@@ -15879,9 +15897,11 @@
    "src/core/Dictionary.H",
    "src/core/Dimensions.H",
    "src/core/Identifiers.H",
+   "src/core/InfeasibleTrial.H",
    "src/core/Origin.H",
    "src/core/Types.H",
    "src/thermo/Component.H",
+   "src/thermo/PropertyDomainError.H",
    "src/thermo/RecordLaws.H",
    "src/thermo/phase/DissolutionAnchor.H",
    "src/thermo/phase/FusionLaw.H",
@@ -26686,6 +26706,7 @@
    "src/thermo/liquidProperty/PureFluidLeaf.cpp",
    "src/thermo/liquidProperty/SolutionLaw.cpp",
    "src/thermo/phase/SaturatedVapour.cpp",
+   "src/thermo/transport/ChungViscosity.cpp",
    "src/thermo/transport/FlowCurve.cpp",
    "src/unitOperations/UnitAcceptance.cpp",
    "src/unitOperations/UnitOperation.cpp",
@@ -28630,6 +28651,7 @@
    "src/solver/BayesOpt.cpp",
    "src/solver/BlockTridiagonal.cpp",
    "src/solver/DominantEigenvalue.cpp",
+   "src/solver/IntegerSearch.cpp",
    "src/solver/LU.cpp",
    "src/solver/MADS.cpp",
    "src/solver/NelderMead.cpp",
@@ -31432,6 +31454,10 @@
    "src/solver/DominantEigenvalue.cpp",
    "src/unitOperations/flowsheet/Flowsheet.cpp"
   ],
+  "src/solver/IntegerSearch.H": [
+   "src/outerDriver/OptimizationDriver.cpp",
+   "src/solver/IntegerSearch.cpp"
+  ],
   "src/solver/LU.H": [
    "src/propertyOps/DataReconciliation.cpp",
    "src/solver/BlockTridiagonal.cpp",
@@ -32120,6 +32146,9 @@
   "src/solver/ip/Restoration.H": [
    "src/solver/ip/InteriorPoint.cpp",
    "src/solver/ip/Restoration.cpp"
+  ],
+  "src/solver/ip/RowSecant.H": [
+   "src/outerDriver/OptimizationDriverColumn.cpp"
   ],
   "src/solver/ip/SymmetricIndefinite.H": [
    "src/outerDriver/OptimizationDriverColumn.cpp",
@@ -34690,6 +34719,7 @@
    "src/thermo/liquidProperty/PureFluidLeaf.cpp",
    "src/thermo/liquidProperty/SolutionLaw.cpp",
    "src/thermo/phase/SaturatedVapour.cpp",
+   "src/thermo/transport/ChungViscosity.cpp",
    "src/thermo/transport/FlowCurve.cpp",
    "src/unitOperations/UnitAcceptance.cpp",
    "src/unitOperations/UnitOperation.cpp",

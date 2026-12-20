@@ -6115,6 +6115,32 @@ PYEOF
     fi
     rm -f /tmp/solvfail.$$
 
+    # optimisation answers gate (2026-12-20): the outer drivers solve the
+    # problem declared (bound, integer, zero free variables) and publish the
+    # solution they found; synthetic simulator of known solution.
+    if gate_exec "$ROOT/bin/curate/check_optimisation_answers.py" > /tmp/optans.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "optimisation-answers-gate" "$(gate_claim check_optimisation_answers /tmp/optans.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_optimisation_answers.py)\n" "optimisation-answers-gate"
+        cat /tmp/optans.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/optans.$$
+
+    # package inputs gate (2026-12-20): a missing Tc/Pc, a repeated pair or a
+    # pair declared by name never changes an answer in silence; the shortcut
+    # column's duties close on a two-phase feed.
+    if gate_exec "$ROOT/bin/curate/check_package_inputs.py" > /tmp/pkgin.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "package-inputs-gate" "$(gate_claim check_package_inputs /tmp/pkgin.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_package_inputs.py)\n" "package-inputs-gate"
+        cat /tmp/pkgin.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/pkgin.$$
+
     # newton-globalisation gate (2026-11-08, DEV.md 4c C245 slice 1).  The
     # multivariate Newton has a declared globalisation contract (typX, bounds,
     # maxStep, Armijo + Levenberg-Marquardt) whose defaults leave every

@@ -89,8 +89,14 @@ int ShortcutColumn::solve(const DictPtr& dict,
     //  authored feed means its own equilibrium (R-E2), single phase
     //  included: the carried default 0 made a vapour feed q = 1 (DEV.md
     //  C33/C34).  A produced feed keeps its producer's answer.
-    const scalar vf = flashState::resolvedInletVaporFraction(
-        feed, Tf, P, z, thermo, "shortcutColumn feed");
+    //  A two-phase feed keeps its SPLIT: the same resolved state gives q here
+    //  and the feed enthalpy of the reboiler balance below.
+    auto feedState = flashState::resolveStreamThermalState(
+        feed, Tf, P, z, thermo, "shortcutColumn feed", "model");
+    if (!feedState.split)
+        feedState.vf = flashState::resolvedInletVaporFraction(
+            feed, Tf, P, z, thermo, "shortcutColumn feed");
+    const scalar vf = feedState.vf;
 
     // ---- Operation -----------------------------------------------------
     auto oper = dict->subDict("operation");
@@ -409,9 +415,16 @@ int ShortcutColumn::solve(const DictPtr& dict,
             ? R * D * (thermo.H_stream_formation(Td, P, 0.0, xD)
                      - thermo.H_stream_formation(Td, P, 1.0, xD))
             : -(R + 1.0) * D * lambdaD;                           // kW (kmol/s x J/mol)
+        //  The feed is priced as the energy report prices its stream: a split at
+        //  its own phase compositions (x, y).  H_stream_formation(T, P, vf, z)
+        //  puts both phases at the overall z, exact only for a pure fluid
+        //  (propane/n-butane at 300 K, 5 bar: 357.776 kW short of 10 668 kW).
+        const scalar hF = feedState.split
+            ? flashState::hOfState(*feedState.split, Tf, P, z, thermo)
+            : thermo.H_stream_formation(Tf, P, vf, z);
         const scalar dH = D * thermo.H_stream_formation(dist.T, P, dist.vf, xD)
                         + B * thermo.H_stream_formation(bot.T, P, 0.0, xB)
-                        - F * thermo.H_stream_formation(Tf, P, vf, z);
+                        - F * hF;
         kpis_["Q_condenser_kW"] = Q_cond;
         kpis_["Q_reboiler_kW"]  = dH - Q_cond;
     }

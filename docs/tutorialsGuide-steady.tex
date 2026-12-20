@@ -4912,7 +4912,7 @@ shortcut02\_klemola\_c4\_splitter is refused: 1-butene, isobutene and trans-2-bu
 \goldrow{kpi}{column}{N\_min}{52.4239819529}
 \goldrow{kpi}{column}{N\_theoretical}{113.062761988}
 \goldrow{kpi}{column}{Q\_condenser\_kW}{-8498.29273502}
-\goldrow{kpi}{column}{Q\_reboiler\_kW}{8270.30770588}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{8272.94715034}
 \goldrow{kpi}{column}{R}{11.440296}
 \goldrow{kpi}{column}{R\_min}{9.92066471416}
 \goldmore{14}
@@ -15940,17 +15940,19 @@ A variant run (not shipped; reflux returned over stages 1..3 by shares and a sta
   \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Trays, two feed trays and reflux of a benzene/toluene/o-xylene column by relaxation (Viswanathan \& Grossmann 1993, MT1): a comparison the method does not reach}
+\tutwhat{Trays, two feed trays and reflux of a benzene/toluene/o-xylene column by relaxation with the row-secant Hessian (Viswanathan \& Grossmann 1993, MT1): 26 stages on a one-pressure model against the paper's 30, a comparison}
 \begin{tutnarrative}
-WHAT THIS CASE IS: the number of trays, the two feed trays and the reflux of a benzene/toluene/o-xylene column, all chosen by RELAXATION (`method columnRelaxation`, system/outerDict): the reflux return is spread over 38 candidate stages and each feed over 37 by continuous shares (114 variables with R and D), then the ordinary columns around the relaxed answer are re-solved and the best one is replayed. It is the method's largest witness, and the one where it does NOT reach the published answer: read it as that.
+WHAT THIS CASE IS: the number of trays, the two feed trays and the reflux of a benzene/toluene/o-xylene column, all chosen by RELAXATION (`method columnRelaxation`, system/outerDict): the reflux return is spread over 38 candidate stages and each feed over 37 by continuous shares (114 variables with R and D), then the ordinary columns around the relaxed answer are re-solved and the best one is replayed. It is the method's largest witness. It runs with `options \{ hessian rowSecant; maxIter 500; \}` (system/outerDict).
 
 SOURCE: Viswanathan \& Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949, problem MT1: data Table VIII (p. 2946); paths Table XV (p. 2948); design Table XVI (p. 2949). Ideal liquid and vapour, "Reid et al. (1987)"; total condenser, kettle reboiler; at most 40 trays; feed 1: 50 kmol/h, z (0.15, 0.25, 0.60), vapour fraction 0.1 at 1.2 bar; feed 2: 50 kmol/h, z (0.55, 0.25, 0.20), vapour fraction 0 at 1.2 bar; the paper's Table VIII pressures p\_reb 1.25, p\_bot 1.20, p\_top 1.10, p\_con 1.05 bar; x\_benzene(top) >= 0.999; x\_tol + x\_xyl (bottoms) >= 0.999; r <= 2; minimise r + (number of trays). Candidates: every tray (p. 2946 text). The paper's Table XV gives r 1.646, feeds on trays 12 and 19, reflux on tray 30 (bottom-up, reboiler tray 1), objective 30.646 = 1.646 + 29; the first relaxed NLP 18.647 with fractional binaries (Table XVa-b); products 34.97 / 65.03 kmol/h (Table XVIb).
 
 MAPPING: nStages 39 (the 40 trays less the condenser; stage 39 the reboiler); paper tray t = stage 40 - t. Reflux candidates trays 2..39 = stages 38..1; feed candidates the same less stage 1 (refused as a feed stage, ColumnCommon.cpp:64-73). nStagesActive counts the reboiler, so Choupo's objective R + nStagesActive = the paper's + 1 (the paper's value is 31.646 in Choupo's form). The bottoms purity is written as x\_benzene <= 0.001 (the same row for a three-component bottoms). One pressure, 1.2 bar (the feeds'); the paper's four are not represented. The feeds are declared at their vapour fraction by the ENGINE's own PVF flash at 1.2 bar: 399.497 K (v 0.1) and 372.324 K (v 0); the paper prints 411.459 and 390.387 K, which the catalogue's vapour pressures do not reproduce at those fractions.
 
-WHAT THE RUN GIVES (2026-12-07, maxIter 100): the relaxed LOOSE and TIGHT steps stop at the ITERATION LIMIT with fractional shares; the neighbourhood of the relaxed answer (a few stage counts x 3 x 3 feed positions) is all feasible, none with two steady states, and its best column sits on the neighbourhood's LOWER EDGE, well above the paper's objective (the relaxed value is no bound here). The distillate rate equals the paper's 34.97 kmol/h (Table XVIb): the consistency check (both purities and the feeds force the split) HOLDS. The relaxed and neighbour numbers of the scratch runs (maxIter 100 and 300) are not rows of `expected` and are not quoted. The paper's 30-tray column lies outside the neighbourhood the relaxation reaches; Kraemer's integrality of the tight step is NOT observed here.
+WHAT THE RUN GIVES (hessian rowSecant). The loose relaxed step stops just above its tolerance; the tight step converges, with fractional shares. The ordinary columns around it are then solved: with 26<!--golden: kpi column01 nStages-$\to$ stages every feed position is feasible, with one stage fewer none is (r at its bound), and shorter columns are skipped under an assumption the log prints. The best column has feed 1 on stage 16 and feed 2 on stage 12 from the top and R = 1.9076<!--golden: kpi column01 R-$\to$. The distillate rate equals the paper's: both purities and the feeds force the split. With the damped BFGS Hessian (the default) the relaxed steps do not converge. Numbers: Theory Guide, sec:column-relaxation-witnesses.
 
-WHAT IS A CHECK (pass/fail): the replay equals its table row bit for bit. Everything else is a COMPARISON and the golden pins it UNCHANGED. The run takes several minutes (about 3000 column solves).
+26 STAGES AGAINST THE PAPER'S 30 is the answer on this case's model, which has one pressure where the paper has four. The paper's design solved in this model needs nearly the paper's reflux ratio, so the models are close there. Whether fewer than 30 trays are feasible in the paper's own model is NOT determined, and no global optimum is proved.
+
+WHAT IS A CHECK (pass/fail): the replay equals its table row bit for bit. Everything else is a COMPARISON and the golden pins it UNCHANGED. The run takes about ten minutes (about 13700 column solves, most of them in the nine infeasible 25-stage rows).
 
 \end{tutnarrative}
 \begin{tutgolden}
@@ -15962,11 +15964,11 @@ WHAT IS A CHECK (pass/fail): the replay equals its table row bit for bit. Everyt
 \goldrow{stream}{feed1}{T}{399.49665391}
 \goldrow{stream}{feed2}{F}{0.0138888888889}
 \goldrow{stream}{feed2}{T}{372.324015164}
-\goldrow{stream}{boilup}{F}{0.0186006342797}
+\goldrow{stream}{boilup}{F}{0.0233735894212}
 \goldrow{stream}{boilup}{T}{407.325373759}
-\goldrow{stream}{condensate}{F}{0.0225732274661}
+\goldrow{stream}{condensate}{F}{0.0282441457269}
 \goldrow{stream}{condensate}{T}{358.869124489}
-\goldrow{stream}{overhead}{F}{0.0225732274661}
+\goldrow{stream}{overhead}{F}{0.0282441457269}
 \goldrow{stream}{overhead}{T}{358.900758445}
 \goldmore{36}
 \end{tutgolden}
@@ -16055,6 +16057,39 @@ Two design variables, written through \$references so the SQP can drive them and
 \goldrow{kpi}{vessel}{SI0\_module\_gypsum}{-1}
 \goldrow{kpi}{vessel}{SI0\_recovery\_calcite}{-1}
 \goldmore{158}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim17\_integer\_search\_column}{tutorials/steady/optimisation/optim17\_integer\_search\_column}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Stages, feed stage and reflux of one column in ONE run: two integers searched from neighbour to neighbour, one SQP over the reflux at each pair}
+\begin{tutnarrative}
+/ system/flowsheetDict -- the benzene/toluene column of optim06 (Raoult, constant molar overflow); outerDict moves its stage count, feed stage and reflux.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{382.835787031}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{353.65527276}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column01}{B}{0.0138888888889}
+\goldrow{kpi}{column01}{D}{0.0138888888889}
+\goldrow{kpi}{column01}{L\_rect}{0.0309503491346}
+\goldrow{kpi}{column01}{L\_strip}{0.0393602964905}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1421.18225255}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{781.319332307}
+\goldrow{kpi}{column01}{Q\_reboiler\_ownEnvelope\_kW}{890.966112023}
+\goldrow{kpi}{column01}{R}{2.22842513769}
+\goldmore{27}
 \end{tutgolden}
 
 \clearpage

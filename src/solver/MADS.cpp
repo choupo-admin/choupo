@@ -602,6 +602,26 @@ MADSResult mads(const MADSEvaluator& eval,
             if (secondary) addAround(secondary, 1);
             stage = 2;
             runList(pollList, static_cast<std::size_t>(std::max(1, opts.block)), centres);
+
+            //  The rounded poll directions may be diagonal, so an unsuccessful
+            //  poll at the floor of the mesh has not tried every neighbour.
+            //  Before the run may stop, x +- 1 along each integer is tried.
+            const bool wouldStop = !improving
+                && ((allInt && floorAll) || (!allInt && Delta * opts.tau < opts.epsStop));
+            if (!dominating && wouldStop)
+            {
+                std::vector<sVector> axial, axialCentres;
+                for (std::size_t i = 0; i < n; ++i)
+                    for (int sgn = 1; isInt[i] && sgn >= -1; sgn -= 2)
+                    {
+                        sVector xt = primary->x;
+                        xt[i] += sgn;
+                        if (xt[i] < lo[i] || xt[i] > hi[i]) continue;
+                        axial.push_back(std::move(xt));
+                        axialCentres.push_back(primary->x);
+                    }
+                runList(axial, static_cast<std::size_t>(std::max(1, opts.block)), axialCentres);
+            }
         }
 
         std::string outcome;
@@ -718,7 +738,7 @@ MADSResult solveMads(const MadsProblem& p, int seed, int block = 0,
     return mads(eval, p.x0, p.lo, p.hi, o);
 }
 
-scalar checkMads(const MadsProblem& p, int verbosity)
+scalar checkMads(const MadsProblem& p, int verbosity, bool contracts)
 {
     const MADSResult R  = solveMads(p, 0);
     const MADSResult R2 = solveMads(p, 0);
@@ -738,6 +758,8 @@ scalar checkMads(const MadsProblem& p, int verbosity)
     if (R.f != R2.f || R.evaluations != R2.evaluations)
         throw std::runtime_error("verifyMADS FAILED on " + p.name + ": two"
             " runs with the same seed differ -- the search is not deterministic");
+
+    if (!contracts) return err;
 
     //  THE BLOCK CONTRACT (C587 A.4).  (a) block 1 through the block
     //  evaluator IS the one-point path; (b) block 4 gives the same history at
@@ -844,7 +866,7 @@ scalar checkMads(const MadsProblem& p, int verbosity)
 
 } // anonymous namespace
 
-scalar verifyMADS(int verbosity)
+scalar verifyMADS(int verbosity, bool contracts)
 {
     scalar worst = verifyQuadraticModel(verbosity);
 
@@ -865,7 +887,7 @@ scalar verifyMADS(int verbosity)
         p.c = { [](const sVector& x){ return x[0] + x[1] + 2*x[2] - 3.0; } };
         p.lo = {0, 0, 0};  p.hi = {3, 3, 3};  p.x0 = {0.5, 0.5, 0.5};
         p.fStar = 0.11111111;  p.tol = 5.0e-3;
-        worst = std::max(worst, checkMads(p, verbosity));
+        worst = std::max(worst, checkMads(p, verbosity, contracts));
     }
 
     //  CB3: f = max{ x1^4 + x2^2, (2-x1)^2 + (2-x2)^2, 2 exp(-x1 + x2) },
@@ -882,7 +904,7 @@ scalar verifyMADS(int verbosity)
         };
         p.lo = {-5, -5};  p.hi = {5, 5};  p.x0 = {2.0, 2.0};
         p.fStar = 2.0;  p.tol = 2.0e-3;
-        worst = std::max(worst, checkMads(p, verbosity));
+        worst = std::max(worst, checkMads(p, verbosity, contracts));
     }
     return worst;
 }

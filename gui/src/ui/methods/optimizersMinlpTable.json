@@ -186,11 +186,11 @@
   "optim14": {
    "B": 0.018063905501,
    "D": 0.00971387227675,
-   "R": 1.32381349301,
+   "R": 1.90760935253,
    "feed1_F": 0.0138888888889,
    "feed2_F": 0.0138888888889,
-   "feedStage": 24.0,
-   "nStages": 36.0,
+   "feedStage": 16.0,
+   "nStages": 26.0,
    "x_B_benzene": 0.00099997933173,
    "x_D_benzene": 0.999000029401
   },
@@ -248,17 +248,17 @@
  "sentences": {
   "boundsNothing": {
    "file": "src/outerDriver/OptimizationDriverColumn.cpp",
-   "line": 1285,
+   "line": 1364,
    "text": "The relaxed value bounds nothing unless the relaxation found its global minimum, which nothing here proves; the gap is printed, not attributed."
   },
   "relaxedLocal": {
    "file": "src/outerDriver/OptimizationDriverColumn.cpp",
-   "line": 921,
+   "line": 951,
    "text": "The relaxed optimum is a local one; nothing here proves it global."
   },
   "secondInteger": {
    "file": "src/outerDriver/OptimizationDriver.cpp",
-   "line": 2197,
+   "line": 2392,
    "text": "OptimizationDriver: more than one `integer;` variable ('<name>' and '<name>') -- the exhaustive product is not supported yet; enumerate one and sweep the other, or ask the design forum for the cartesian version"
   }
  },

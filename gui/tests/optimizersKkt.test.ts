@@ -168,17 +168,18 @@ describe("R4 and the shadow price, each recomputed a second way", () => {
 
 describe("the engine lines the page cites hold what the page says they hold", () => {
   const ANCHORS: [string, number, string][] = [
-    ["src/outerDriver/OptimizationDriver.cpp", 1555, "h = (resp - rhs) / tol"],
-    ["src/outerDriver/OptimizationDriver.cpp", 1849, "Lagrange multipliers (shadow prices)"],
-    ["src/outerDriver/OptimizationDriver.cpp", 1861, "<- ACTIVE"],
-    ["src/outerDriver/OptimizationDriver.cpp", 1889, "KKT certificate (N&W 18.1)"],
-    ["src/outerDriver/OptimizationDriver.cpp", 1911, "NOT a certified optimum"],
-    ["src/outerDriver/OptimizationDriverIP.cpp", 477, "active bounds"],
-    ["src/solver/SQP.cpp", 886, "Damped-BFGS Hessian of the LAGRANGIAN"],
-    ["src/solver/SQP.cpp", 1108, "drop the bound"],
-    ["src/solver/SQP.cpp", 1255, "gL[boundRow[r].first]"],
-    ["src/solver/SQP.cpp", 1257, "normInf(gL)"],
-    ["src/solver/SQP.cpp", 1623, "damped-BFGS update of the LAGRANGIAN"],
+    ["src/outerDriver/OptimizationDriver.cpp", 1548, "(resp - c.rhs) / c.tol"],
+    ["src/outerDriver/OptimizationDriver.cpp", 1922, "lam / constraints_[eqIdx[e]].tol"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2034, "Lagrange multipliers (shadow prices)"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2047, "<- ACTIVE"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2075, "KKT certificate (N&W 18.1)"],
+    ["src/outerDriver/OptimizationDriver.cpp", 2097, "NOT a certified optimum"],
+    ["src/outerDriver/OptimizationDriverIP.cpp", 478, "active bounds"],
+    ["src/solver/SQP.cpp", 888, "Damped-BFGS Hessian of the LAGRANGIAN"],
+    ["src/solver/SQP.cpp", 1110, "drop the bound"],
+    ["src/solver/SQP.cpp", 1257, "gL[boundRow[r].first]"],
+    ["src/solver/SQP.cpp", 1259, "normInf(gL)"],
+    ["src/solver/SQP.cpp", 1625, "damped-BFGS update of the LAGRANGIAN"],
   ];
   it("each anchor line carries its needle", () => {
     for (const [file, line, needle] of ANCHORS) {
