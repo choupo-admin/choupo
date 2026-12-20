@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 216,
-  "linkCount": 1357,
+  "conceptCount": 217,
+  "linkCount": 1359,
   "chapterCount": 153,
   "concepts": [
     {
@@ -7864,6 +7864,29 @@
       ]
     },
     {
+      "id": "held-out-deviation",
+      "name": "Held-out deviation",
+      "terms": [
+        "held-out deviation",
+        "held-out deviations"
+      ],
+      "not": [],
+      "tool": "least-squares",
+      "toolLabel": "Least squares: what a fitted parameter is worth",
+      "key": "held-out-deviation-and-acceptance-band",
+      "title": "Held-out deviation and acceptance band",
+      "linkedFrom": [
+        {
+          "tool": "property-data-sources",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "case-folder",
       "name": "Case folder",
       "terms": [
@@ -8921,6 +8944,10 @@
           "in": "Measured, fitted and estimated values"
         },
         {
+          "concept": "held-out-deviation",
+          "in": "Uncertainty and the held-out deviation"
+        },
+        {
           "concept": "average-absolute-deviation",
           "in": "Uncertainty and the held-out deviation"
         },
@@ -9871,6 +9898,10 @@
         },
         {
           "concept": "equation-of-state",
+          "in": "What one parameter buys, and whether the data can fix it"
+        },
+        {
+          "concept": "held-out-deviation",
           "in": "What one parameter buys, and whether the data can fix it"
         },
         {
@@ -14334,7 +14365,7 @@
     {
       "tool": "least-squares",
       "label": "Least squares: what a fitted parameter is worth",
-      "homes": 1,
+      "homes": 2,
       "marks": [
         {
           "concept": "residual",

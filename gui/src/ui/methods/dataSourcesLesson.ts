@@ -563,8 +563,9 @@ export const DS_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "Uncertainty and the held-out deviation",
     body: "A pair is fitted to one part of a measured series and judged on the part the fit never saw.  The "
-      + "figure of merit is the {@average-absolute-deviation|average absolute deviation} of the model's {@bubble-point|bubble temperature} from the held-out "
-      + "measurements, as a percentage of the measured temperature.  The fit is accepted when the deviation "
+      + "figure of merit is the {@held-out-deviation|held-out deviation}, here the percentage variant of the {@average-absolute-deviation|average absolute deviation}: the "
+      + "mean of the distances of the model's {@bubble-point|bubble temperature} from the held-out "
+      + "measurements, each divided by the measured temperature.  The fit is accepted when the deviation "
       + "does not exceed a band that is declared before the fit and derived from the uncertainty of the "
       + "measurements; a band chosen after the fit proves nothing.  The derivation of the band follows the "
       + "rule of the catalogue's curation, and Examples 3 to 5 evaluate it for one series.",
