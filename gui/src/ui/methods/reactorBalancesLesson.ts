@@ -51,7 +51,8 @@ export const REACTOR_OPENING = "A chemical reactor is a volume in which species 
   + "balance is written on the same volume: it gives the duty of an isothermal reactor and the temperature "
   + "rise of an adiabatic one.  Industrial reactors (stirred vessels, tubes, fixed and fluidised beds of "
   + "catalyst, gas-liquid contactors, semibatch vessels) are combinations of these balances with a rate law "
-  + "and a description of the contact between phases.";
+  + "and a description of the contact between phases.  "
+  + "The caveat line above this page is the engine's note on the runs behind it: heat-capacity integrals of acetic acid, ethanol and ethyl acetate that run a few kelvin past their declared ranges, the vapour pressure of toluene, benzene, hydrogen and methane asked above their critical temperatures at the reactor temperature of the hydrodealkylation case, and the provenance note of the synthetic stand-in substances of the selectivity cases.  In the isothermal cases conversion, yield and selectivity follow from the rate laws and the stoichiometry; the adiabatic tube is the case in which a temperature rise, and through it the conversion, reads those heat capacities.";
 
 export const REACTOR_STEPS: readonly LessonStep[] = [
   {

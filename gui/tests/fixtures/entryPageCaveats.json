@@ -1,0 +1,292 @@
+{
+ "_how": "the end-of-run block 'ASSUMPTIONS AND CAVEATS' of one native run of each witness case the entry page runs (engine commit 7c86a2cbe6, 2026-12-20); one line per entry, under its group heading",
+ "pages": {
+  "drying-balance": {
+   "solidDryer01_sugar": [
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'N2': vapour pressure requested at T = 330 K, ABOVE its critical temperature Tc = 126.2 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'O2': vapour pressure requested at T = 330 K, ABOVE its critical temperature Tc = 154.58 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'Ar': vapour pressure requested at T = 330 K, ABOVE its critical temperature Tc = 150.86 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'sucrose': integrated from 298.15 K to 375 K, a path that LEAVES its declared Trange (280 330) over 45 K of its 76.85 K -- extrapolated, still returned"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': integrated from 298.15 K to 375 K, a path that LEAVES its declared Trange (273 373) over 2 K of its 76.85 K -- extrapolated, still returned"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'N2': vapour pressure requested at T = 330 K, ABOVE 126.2 K, the upper end of the window where Antoine is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 126.2 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'O2': vapour pressure requested at T = 330 K, ABOVE 154.58 K, the upper end of the window where Antoine is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 154.58 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'Ar': vapour pressure requested at T = 330 K, ABOVE 150.86 K, the upper end of the window where Antoine is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 150.86 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'sucrose': integrated from 298.15 K to 346.679827 K, a path that LEAVES its declared Trange (280 330) over 16.679827 K of its 48.529827 K -- extrapolated, still returned"
+    },
+    {
+     "group": "THE SOLVER'S PATH",
+     "line": "declared-phase verdict: 6 advisories"
+    }
+   ]
+  },
+  "thermodynamic-system": {
+   "rankine03_wet_exhaust": [
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': the declared pure-fluid method IF97 defines the saturation curve of 'water' on 273.15 .. 647.096 K only; asked at T = 773.15 K (ABOVE its critical point, where no saturation curve exists), the component record's own vapour-pressure correlation answers there instead, extrapolated as it is for every other component -- a K-value or humidity at that temperature is not on IF97's curve"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': asked at T = 773.15 K, above the IF97 saturation window of 'water', the record's vapour-pressure correlation answers SCALED by the IF97/record ratio at the window edge (647.096 K: factor 1), so the saturation pressure is continuous across the edge -- a numerical join for a solver in transit, not a measured vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': vapour pressure requested at T = 773.15 K, ABOVE its critical temperature Tc = 647.14 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': vapour pressure requested at T = 773.15 K, ABOVE 647.096 K, the upper end of the window where Wagner is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 647.14 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    },
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "turbine 'steamTurbine': the discharge CONDENSES at 318.55 K, 0.0980 bar: V/F = 0.8735, condensate 2.2792e-03 kg/s (the values of the pass that first raised this; a recycle re-solves them and the stream table carries the converged state).  The outlet is priced on its equilibrium phases, the surface the energy report uses, and published as a two-phase stream (DEV.md 4c C493)"
+    },
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "turbine 'steamTurbine': exhaust moisture 12.7 % above the 12.0 % erosion limit of the last stages: real designs reheat (a second heater and turbine section) or drain the liquid between stages; the numbers here are the ideal equilibrium expansion and are NOT changed by this advisory"
+    }
+   ],
+   "rankine04_wet_condenser": [
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': the declared pure-fluid method IF97 defines the saturation curve of 'water' on 273.15 .. 647.096 K only; asked at T = 773.15 K (ABOVE its critical point, where no saturation curve exists), the component record's own vapour-pressure correlation answers there instead, extrapolated as it is for every other component -- a K-value or humidity at that temperature is not on IF97's curve"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': asked at T = 773.15 K, above the IF97 saturation window of 'water', the record's vapour-pressure correlation answers SCALED by the IF97/record ratio at the window edge (647.096 K: factor 1), so the saturation pressure is continuous across the edge -- a numerical join for a solver in transit, not a measured vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': vapour pressure requested at T = 773.15 K, ABOVE its critical temperature Tc = 647.14 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': vapour pressure requested at T = 773.15 K, ABOVE 647.096 K, the upper end of the window where Wagner is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 647.14 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    },
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "turbine 'steamTurbine': the discharge CONDENSES at 318.55 K, 0.0980 bar: V/F = 0.8735, condensate 2.2792e-03 kg/s (the values of the pass that first raised this; a recycle re-solves them and the stream table carries the converged state).  The outlet is priced on its equilibrium phases, the surface the energy report uses, and published as a two-phase stream (DEV.md 4c C493)"
+    },
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "turbine 'steamTurbine': exhaust moisture 12.7 % above the 12.0 % erosion limit of the last stages: real designs reheat (a second heater and turbine section) or drain the liquid between stages; the numbers here are the ideal equilibrium expansion and are NOT changed by this advisory"
+    }
+   ],
+   "air01_heater_expand": [
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'N2': vapour pressure requested at T = 298.15 K, ABOVE its critical temperature Tc = 126.2 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'N2': vapour pressure requested at T = 298.15 K, ABOVE 126.2 K, the upper end of the window where Antoine is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 126.2 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'O2': vapour pressure requested at T = 298.15 K, ABOVE its critical temperature Tc = 154.58 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'O2': vapour pressure requested at T = 298.15 K, ABOVE 154.58 K, the upper end of the window where Antoine is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 154.58 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'Ar': vapour pressure requested at T = 298.15 K, ABOVE its critical temperature Tc = 150.86 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'Ar': vapour pressure requested at T = 298.15 K, ABOVE 150.86 K, the upper end of the window where Antoine is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 150.86 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    }
+   ],
+   "flashSpec01_wet_steam_expansion": [
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': the declared pure-fluid method IF97 defines the saturation curve of 'water' on 273.15 .. 647.096 K only; asked at T = 773.15 K (ABOVE its critical point, where no saturation curve exists), the component record's own vapour-pressure correlation answers there instead, extrapolated as it is for every other component -- a K-value or humidity at that temperature is not on IF97's curve"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': asked at T = 773.15 K, above the IF97 saturation window of 'water', the record's vapour-pressure correlation answers SCALED by the IF97/record ratio at the window edge (647.096 K: factor 1), so the saturation pressure is continuous across the edge -- a numerical join for a solver in transit, not a measured vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': vapour pressure requested at T = 773.15 K, ABOVE its critical temperature Tc = 647.14 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'water': vapour pressure requested at T = 773.15 K, ABOVE 647.096 K, the upper end of the window where Wagner is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 647.14 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    }
+   ],
+   "stateFunction01_two_paths_ideal_gas": []
+  },
+  "reactor-balances": {
+   "cstr01_first_order": [
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'aceticAcid': integrated from 298.15 K to 391.05 K, a path that LEAVES its declared Trange (290 390) over 1.05 K of its 92.9 K -- extrapolated, still returned"
+    },
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "vapour association aceticAcid: ideal-gas vapour of 'aceticAcid' is the equilibrium monomer + dimer mixture (logK25 = 3.107000 atm^-1, dH = -63.180000 kJ/mol dimer, /home/user/choupo/data/standards/chemistry/aceticAcid-dissolution.dat, source: Chao & Zwolinski, J. Phys. Chem. Ref. Data 7 (1978) 363, Table 14 (dH, 'This work' row) and the tabulated ideal-gas properties of the ethanoic acid monomer and dimer (logK) -- PRIMARY PAGES READ 2026-08-24; record: docs/design/interim-review-2026-08-24.md): fugacity = the monomer partial pressure, liquid referenced to the monomer saturation pressure, vapour enthalpy carries the association heat."
+    },
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "datumBridge aceticAcid: liquid bridged to the datum's ideal-gas MONOMER: Hvap_mono(Tb = 391.050000 K) = apparent 24.390000 + dimer dissociation 22.836875 (xi = 0.361457 dimer per mol vaporised) = 47.226875 kJ/mol; carried to 298.15 K by Kirchhoff on the record's own Cp_ig and liquid Cp (Tb -> 298.15 K adds 4.580183 kJ/mol) = 51.807058 kJ/mol  (from /home/user/choupo/data/standards/chemistry/aceticAcid-dissolution.dat, source: Chao & Zwolinski, J. Phys. Chem. Ref. Data 7 (1978) 363, Table 14 (dH, 'This work' row) and the tabulated ideal-gas properties of the ethanoic acid monomer and dimer (logK) -- PRIMARY PAGES READ 2026-08-24; record: docs/design/interim-review-2026-08-24.md)"
+    }
+   ],
+   "pfr01_first_order": [
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'aceticAcid': integrated from 298.15 K to 391.05 K, a path that LEAVES its declared Trange (290 390) over 1.05 K of its 92.9 K -- extrapolated, still returned"
+    },
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "vapour association aceticAcid: ideal-gas vapour of 'aceticAcid' is the equilibrium monomer + dimer mixture (logK25 = 3.107000 atm^-1, dH = -63.180000 kJ/mol dimer, /home/user/choupo/data/standards/chemistry/aceticAcid-dissolution.dat, source: Chao & Zwolinski, J. Phys. Chem. Ref. Data 7 (1978) 363, Table 14 (dH, 'This work' row) and the tabulated ideal-gas properties of the ethanoic acid monomer and dimer (logK) -- PRIMARY PAGES READ 2026-08-24; record: docs/design/interim-review-2026-08-24.md): fugacity = the monomer partial pressure, liquid referenced to the monomer saturation pressure, vapour enthalpy carries the association heat."
+    },
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "datumBridge aceticAcid: liquid bridged to the datum's ideal-gas MONOMER: Hvap_mono(Tb = 391.050000 K) = apparent 24.390000 + dimer dissociation 22.836875 (xi = 0.361457 dimer per mol vaporised) = 47.226875 kJ/mol; carried to 298.15 K by Kirchhoff on the record's own Cp_ig and liquid Cp (Tb -> 298.15 K adds 4.580183 kJ/mol) = 51.807058 kJ/mol  (from /home/user/choupo/data/standards/chemistry/aceticAcid-dissolution.dat, source: Chao & Zwolinski, J. Phys. Chem. Ref. Data 7 (1978) 363, Table 14 (dH, 'This work' row) and the tabulated ideal-gas properties of the ethanoic acid monomer and dimer (logK) -- PRIMARY PAGES READ 2026-08-24; record: docs/design/interim-review-2026-08-24.md)"
+    }
+   ],
+   "pfr04_adiabatic": [
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'aceticAcid': integrated from 298.15 K to 391.05 K, a path that LEAVES its declared Trange (290 390) over 1.05 K of its 92.9 K -- extrapolated, still returned"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'ethanol': integrated from 298.15 K to 356.368279 K, a path that LEAVES its declared Trange (280 351) over 5.368279 K of its 58.218279 K -- extrapolated, still returned"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'ethylAcetate': integrated from 298.15 K to 356.368279 K, a path that LEAVES its declared Trange (280 350) over 6.368279 K of its 58.218279 K -- extrapolated, still returned"
+    },
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "vapour association aceticAcid: ideal-gas vapour of 'aceticAcid' is the equilibrium monomer + dimer mixture (logK25 = 3.107000 atm^-1, dH = -63.180000 kJ/mol dimer, /home/user/choupo/data/standards/chemistry/aceticAcid-dissolution.dat, source: Chao & Zwolinski, J. Phys. Chem. Ref. Data 7 (1978) 363, Table 14 (dH, 'This work' row) and the tabulated ideal-gas properties of the ethanoic acid monomer and dimer (logK) -- PRIMARY PAGES READ 2026-08-24; record: docs/design/interim-review-2026-08-24.md): fugacity = the monomer partial pressure, liquid referenced to the monomer saturation pressure, vapour enthalpy carries the association heat."
+    },
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "datumBridge aceticAcid: liquid bridged to the datum's ideal-gas MONOMER: Hvap_mono(Tb = 391.050000 K) = apparent 24.390000 + dimer dissociation 22.836875 (xi = 0.361457 dimer per mol vaporised) = 47.226875 kJ/mol; carried to 298.15 K by Kirchhoff on the record's own Cp_ig and liquid Cp (Tb -> 298.15 K adds 4.580183 kJ/mol) = 51.807058 kJ/mol  (from /home/user/choupo/data/standards/chemistry/aceticAcid-dissolution.dat, source: Chao & Zwolinski, J. Phys. Chem. Ref. Data 7 (1978) 363, Table 14 (dH, 'This work' row) and the tabulated ideal-gas properties of the ethanoic acid monomer and dimer (logK) -- PRIMARY PAGES READ 2026-08-24; record: docs/design/interim-review-2026-08-24.md)"
+    },
+    {
+     "group": "THE SOLVER'S PATH",
+     "line": "specifiedFlash PH search: 2 advisories"
+    }
+   ],
+   "cstr03_series_selectivity": [
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "enthalpy-gap: Component 'compA': h_formation needs standardThermochemistry block in .dat"
+    },
+    {
+     "group": "UNVERIFIED DATA",
+     "line": "component 'compA': provenance source synthetic -- NOT a real substance (numerical stand-in for an algorithm audit; no physical primary exists)"
+    },
+    {
+     "group": "UNVERIFIED DATA",
+     "line": "component 'compB': provenance source synthetic -- NOT a real substance (numerical stand-in for an algorithm audit; no physical primary exists)"
+    },
+    {
+     "group": "UNVERIFIED DATA",
+     "line": "component 'compC': provenance source synthetic -- NOT a real substance (numerical stand-in for an algorithm audit; no physical primary exists)"
+    }
+   ],
+   "pfr03_series_selectivity": [
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "enthalpy-gap: Component 'compA': h_formation needs standardThermochemistry block in .dat"
+    },
+    {
+     "group": "UNVERIFIED DATA",
+     "line": "component 'compA': provenance source synthetic -- NOT a real substance (numerical stand-in for an algorithm audit; no physical primary exists)"
+    },
+    {
+     "group": "UNVERIFIED DATA",
+     "line": "component 'compB': provenance source synthetic -- NOT a real substance (numerical stand-in for an algorithm audit; no physical primary exists)"
+    },
+    {
+     "group": "UNVERIFIED DATA",
+     "line": "component 'compC': provenance source synthetic -- NOT a real substance (numerical stand-in for an algorithm audit; no physical primary exists)"
+    }
+   ],
+   "conversion02_parallel_selectivity": [
+    {
+     "group": "MODEL ASSUMPTIONS",
+     "line": "enthalpy-gap: Component 'compA': h_formation needs standardThermochemistry block in .dat"
+    },
+    {
+     "group": "UNVERIFIED DATA",
+     "line": "component 'compA': provenance source synthetic -- NOT a real substance (numerical stand-in for an algorithm audit; no physical primary exists)"
+    },
+    {
+     "group": "UNVERIFIED DATA",
+     "line": "component 'compB': provenance source synthetic -- NOT a real substance (numerical stand-in for an algorithm audit; no physical primary exists)"
+    },
+    {
+     "group": "UNVERIFIED DATA",
+     "line": "component 'compC': provenance source synthetic -- NOT a real substance (numerical stand-in for an algorithm audit; no physical primary exists)"
+    }
+   ],
+   "conversion01_hda": [
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'toluene': vapour pressure requested at T = 900 K, ABOVE its critical temperature Tc = 591.75 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'toluene': vapour pressure requested at T = 900 K, ABOVE 591.75 K, the upper end of the window where Antoine is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 591.75 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'H2': vapour pressure requested at T = 900 K, ABOVE its critical temperature Tc = 33.18 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'H2': vapour pressure requested at T = 900 K, ABOVE 33.18 K, the upper end of the window where Antoine is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 33.18 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'benzene': vapour pressure requested at T = 900 K, ABOVE its critical temperature Tc = 562.05 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'benzene': vapour pressure requested at T = 900 K, ABOVE 562.05 K, the upper end of the window where Antoine is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 562.05 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'CH4': vapour pressure requested at T = 900 K, ABOVE its critical temperature Tc = 190.56 K -- there is no saturation state there; the value returned is not a vapour pressure"
+    },
+    {
+     "group": "EXTRAPOLATIONS AND VALIDITY",
+     "line": "component 'CH4': vapour pressure requested at T = 900 K, ABOVE 190.56 K, the upper end of the window where Antoine is evaluated as fitted: below/above it ln Psat is CONTINUED linearly in 1/T with the value and slope it has there, so Psat and its slope stay continuous and finite for a solver in transit (this T is above Tc = 190.56 K: no saturation state exists) -- a numerical surface, not a vapour pressure"
+    }
+   ]
+  }
+ }
+}

@@ -26,7 +26,8 @@
     (e) no stopSentence sentence and no result number is typed in the prose; each sentence shown is the
         one a recorded run printed;
     (f) the reader of a live result (the design table of the engine, the `[not sized]` line);
-    (g) the wiring and the rendered page.
+    (g) the wiring and the rendered page;
+    (j) ONE NUMBER: the reboiler and condenser of column17 read by this chapter and by calculated-to-bought are equal.
 \*---------------------------------------------------------------------------*/
 
 import { execFileSync } from "node:child_process";
@@ -39,6 +40,7 @@ import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
+import { CB_ITEM, CB_WITNESS } from "../src/ui/methods/calculatedToBoughtMath.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { CURRICULUM_TREE } from "../src/ui/methods/curriculumTree.js";
 import { applyDictOverride, methodCase } from "../src/case/methodRun.js";
@@ -281,5 +283,35 @@ describe("(i) the three problems", () => {
     expect(s[1]!.lines[0]).toContain(String(Number(kettle.toPrecision(4))));
     expect(s[2]!.lines[0]).toContain("kPa");
     expect(s[3]!.lines[1]).toContain("tube count");
+  });
+});
+
+describe("(j) one number: the exchangers of column17 on this chapter and on calculated-to-bought", () => {
+  //  The chapter prices the Rohsenow reboiler of column17 (gv("R", ...)); the chapter calculated-to-bought
+  //  draws the same column's exchangers from the case hxBought01_margin_and_stock (CB_WITNESS), the
+  //  design of column17 with a margin and a stock list added.  What both show of the column is one
+  //  number: the reboiler's installed area and duty, and the condenser's calculated area (the chapter's
+  //  A_required, the other chapter's A_calculated).  A re-record of one case that moved the column would
+  //  show two values for one exchanger.
+  const golden = (rel: string, item: string, key: string): number => {
+    const re = new RegExp(`^equipment\\s+${item.replace("/", "\\/")}\\s+values\\.${key}\\s+(\\S+)`, "m");
+    const m = re.exec(read(`${rel}/expected`));
+    expect(m, `${rel}: ${item} ${key}`).not.toBeNull();
+    return Number(m![1]);
+  };
+  const BOUGHT = `tutorials/steady/heat/${CB_WITNESS}`;
+  it("calculated-to-bought reads the column of this chapter's Rohsenow run", () => {
+    expect(CB_ITEM.startsWith("column17/")).toBe(true);
+    expect(read("gui/src/ui/methods/CalculatedToBoughtTool.tsx")).toContain("CB_WITNESS");
+    expect(caseName("R")).toBe("column17_exchanger_design");
+  });
+  it("the reboiler's installed area and duty are equal on the two pages", () => {
+    close(golden(BOUGHT, "column17/reboiler", "A"), gv("R", "reboiler", "A"), 1e-4);
+    close(golden(BOUGHT, "column17/reboiler", "Q_kW"), gv("R", "reboiler", "Q_kW"), 1e-6);
+  });
+  it("the condenser's duty and its calculated area are equal on the two pages", () => {
+    const base = "tutorials/steady/distillation/column17_exchanger_design";
+    close(golden(BOUGHT, "column17/condenser", "Q_kW"), golden(base, "column17/condenser", "Q_kW"), 1e-6);
+    close(golden(BOUGHT, "column17/condenser", "A_calculated"), golden(base, "column17/condenser", "A_required"), 1e-6);
   });
 });

@@ -52,7 +52,8 @@ export const BALANCE_OPENING = "Drying removes a liquid, usually water, from a w
   + "reaches the solid: from a hot gas, through a heated wall, or by radiation.  The second is where the "
   + "vapour goes: into a carrier gas, into a condenser under vacuum, or into superheated steam.  The mass "
   + "balance of the vapour is written differently for each destination, and only the first of the three "
-  + "uses the humidity of a gas and its chart.";
+  + "uses the humidity of a gas and its chart.  "
+  + "The caveat line above this page is the engine's note on the run of the sugar dryer: the vapour pressure of nitrogen, oxygen and argon evaluated above their critical temperatures, a value the engine calls a numerical surface and a different thing from a vapour pressure, and heat-capacity integrals of water and sucrose that run a little past their declared temperature ranges.  The quantities of this page are moisture contents, flows and the humidity ratio, each formed from the declared flows and the stream compositions, and a sum of enthalpy flows that is a closure with both sides evaluated by the same enthalpy function.";
 
 export const BALANCE_STEPS: readonly LessonStep[] = [
   {
