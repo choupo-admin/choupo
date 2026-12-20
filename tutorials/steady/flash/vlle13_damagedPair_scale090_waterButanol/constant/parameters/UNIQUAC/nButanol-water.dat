@@ -27,7 +27,7 @@ parameters
 
 provenance
 {
-    origin        synthetic;
+    origin        assumed;
     method        "The Winkelman et al. (2009) Table 2 pair for 1-butanol/water with EVERY coefficient (a_ij b_ij c_ij a_ji b_ji c_ji) multiplied by 0.9: damaged on purpose, for a teaching exhibit of what a pair too weak to split does to a decanter.  The unscaled pair is the record of vlle01_waterButanol.";
     curation      "case-local only; NOT catalogue data";
 }

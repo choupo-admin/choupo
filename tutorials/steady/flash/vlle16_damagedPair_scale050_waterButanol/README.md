@@ -1,6 +1,6 @@
 # vlle16_damagedPair_scale050_waterButanol -- the decanter of vlle01 with its UNIQUAC pair damaged on purpose (scale 0.5)
 
-**This record is DAMAGED on purpose.** `constant/parameters/UNIQUAC/nButanol-water.dat` is the cited pair of `vlle01_waterButanol` (Winkelman, Kraai and Heeres, Fluid Phase Equilibria 284 (2009) 71-79, Table 2) with all six coefficients (`a_ij b_ij c_ij a_ji b_ji c_ji`) multiplied by **0.5**. It is a synthetic teaching record: the origin word `synthetic`, with a `method` line saying how it was scaled, and `curation "case-local only; NOT catalogue data"`. It never goes under `data/standards/`. What the cited pair gives is `vlle01_waterButanol`, run on the same feed at the same T and P.
+**This record is DAMAGED on purpose.** `constant/parameters/UNIQUAC/nButanol-water.dat` is the cited pair of `vlle01_waterButanol` (Winkelman, Kraai and Heeres, Fluid Phase Equilibria 284 (2009) 71-79, Table 2) with all six coefficients (`a_ij b_ij c_ij a_ji b_ji c_ji`) multiplied by **0.5**. It is a synthetic teaching record: the origin word `assumed`, with a `method` line saying how it was scaled, and `curation "case-local only; NOT catalogue data"`. It never goes under `data/standards/`. What the cited pair gives is `vlle01_waterButanol`, run on the same feed at the same T and P.
 
 ## Run it
 
