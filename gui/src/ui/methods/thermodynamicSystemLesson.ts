@@ -49,7 +49,8 @@ export const SYSTEM_OPENING = "A thermodynamic calculation begins with a boundar
   + "system: mass is conserved, energy is conserved, and entropy is generated and never destroyed.  The "
   + "state of what is inside, or of what flows, is fixed by a small number of variables, and every other "
   + "property follows from them.  The chapter writes the three balances once, applies them to a turbine "
-  + "and to a condenser on engine runs, and ends where the subject divides.";
+  + "and to a condenser on engine runs, and ends where the subject divides.  "
+  + "The caveat line above this page is the engine's note on the runs behind it: the saturation law of water asked at the turbine inlet temperature, above the critical point of water, where the engine continues the curve from the edge of its window, and the vapour pressure of nitrogen, oxygen and argon evaluated for air above their critical temperatures.  The inlet of the turbine is superheated steam, a single-phase state whose enthalpy and entropy are read from the stream table, and the air of the gas chapters is a single-phase gas.";
 
 export const SYSTEM_STEPS: readonly LessonStep[] = [
   {
