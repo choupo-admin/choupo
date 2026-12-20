@@ -1007,6 +1007,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "two-ways-to-run-it-and-they-trade-against-each-other": "reflux-policies",
   },
   "residue-curves": {
+    // 2026-12-20 (C666 K2, D1): retitled by what is local.
+    "limits/pair-parameters": "pair-parameters-of-this-ternary",
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-residue-curve-is-the-pot-of-a-simple-still-followed-in-time": "residue-curve",
     "check-your-understanding": "problems",
@@ -1300,6 +1302,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "yesterday-as-today-s-prior": "yesterday-s-estimate-as-a-prior",
   },
   "fault-diagnosis": {
+    // 2026-12-20 (C666 K2, D1): retitled by what is local.
+    "limits/identifiability": "what-the-residuals-of-a-plant-can-tell-apart",
     // 2026-12-06 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-controller-can-measure-the-wrong-thing": "controller-sensing-its-own-effect",
     "a-dehumidifier-that-made-the-house-cooler-every-few-hours": "case-history-a-periodic-stop-of-a-dehumidifier",
@@ -1588,6 +1592,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-funnel-the-cheapest-filter-first": "order-of-the-filters",
   },
   "economics-errors": {
+    // 2026-12-20 (C525 K2, D1): retitled by what is local.
+    "working-capital": "three-rules-for-the-working-capital",
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-building-cost-per-square-metre-five-times-another-s": "unit-cost-of-a-building",
     "a-declared-unit-cost": "unit-cost-of-a-building",
@@ -1604,8 +1610,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-tax-base": "tax-on-taxable-income",
     "the-tax-is-charged-on-taxable-income-not-on-sales": "tax-on-taxable-income",
     "the-utility-bill-and-its-units": "units-of-a-utility-bill",
-    "three-working-capitals-on-one-plant": "working-capital",
-    "working-capital-three-methods-three-very-different-numbers": "working-capital",
+    "three-working-capitals-on-one-plant": "three-rules-for-the-working-capital",
+    "working-capital-three-methods-three-very-different-numbers": "three-rules-for-the-working-capital",
   },
   "front-end-loading": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.

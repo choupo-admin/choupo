@@ -107,7 +107,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "after which the water activity falls and the solubility with it. A model that counts the "
       + "association twice puts the whole curve at a much higher level and almost flat over the upper "
       + "half of the range, with its maximum far from where the single count puts it. Davies, a "
-      + "single-parameter extension of the Debye-Hückel limit with no pair parameters, agrees "
+      + "single-parameter extension of the Debye-Hückel limit with no {@pair-parameter|pair parameters}, agrees "
       + "with the coefficients in pure water because the ionic strength there is so low, and "
       + "parts from them as soon as salt is added: the engine says so in a note, because Davies "
       + "is trusted only to a fraction of a mol/kg.",

@@ -140,7 +140,7 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
       { sym: "p_j", means: "partial pressure of species j", unit: "bar" },
       { sym: "b_0", means: "pre-exponential factor of the affinity", unit: "1/bar" },
     ],
-    note: "The pair records are marked teachingOnly: order-of-magnitude fits at 298 K, to be "
+    note: "The pair records are marked teachingOnly: {@order-of-magnitude|order-of-magnitude} fits at 298 K, to be "
       + "fitted again from their primary sources before any design use.",
   },
   {
