@@ -16795,6 +16795,166 @@ CHANGED, and each change is a consequence of the converter: the INTERCHANGER fal
 \end{tutgolden}
 
 \clearpage
+\tutentry{ammoniaConverter01\_industrial}{tutorials/steady/reactors/ammoniaConverter01\_industrial}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (feedHeating) at (0.0,-0.0) {\textbf{feedHeating}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed1) at (2.9,-0.0) {\textbf{bed1}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interchanger1) at (5.8,-0.0) {\textbf{interchanger1}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed2) at (8.7,-0.0) {\textbf{bed2}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interchanger2) at (11.6,-0.0) {\textbf{interchanger2}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed3) at (14.5,-0.0) {\textbf{bed3}\\[-1pt]{\tiny pfr}};
+  \draw[->] ($(feedHeating.west)+(-1.05,0.00)$) -- ($(feedHeating.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] (feedHeating) -- (bed1) node[midway, above, font=\tiny] {bed1In};
+  \draw[->] (bed1) -- (interchanger1) node[midway, above, font=\tiny] {bed1Out};
+  \draw[->] (interchanger1) -- (bed2) node[midway, above, font=\tiny] {bed2In};
+  \draw[->] (bed2) -- (interchanger2) node[midway, above, font=\tiny] {bed2Out};
+  \draw[->] (interchanger2) -- (bed3) node[midway, above, font=\tiny] {bed3In};
+  \draw[->] ($(bed3.east)+(0,0.00)$) -- ($(bed3.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {product};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{INDUSTRIAL VALIDATION -- A THREE-BED AMMONIA CONVERTER, NOTHING TUNED. The converter of Shamiri and Aliabadi (2021): 85.9 atm, 300 000 Nm3/h, adiabatic beds of 12.7, 22 and 32 m3, the measured bed inlet temperatures imposed, and the Dyson and Simon (1968) rate law with its own effectiveness factor. The law was fitted at 150-300 atm on another catalyst and it is too slow here: it makes about two thirds of the measured ammonia. The README holds the measured values beside the calculated ones, and the checks on the published data.}
+\begin{tutnarrative}
+THE INDUSTRIAL THREE-BED CONVERTER, RATED WITH AN UNTUNED RATE LAW.
+
+SOURCE OF THE PLANT DATA: A. Shamiri and N. Aliabadi, "Modeling and performance improvement of an industrial ammonia synthesis reactor", Chem. Eng. J. Adv. 8 (2021) 100177, doi:10.1016/j.ceja.2021.100177 (Tables 2-4, section 2, section 4.2 and Figure 1; read 2026-12-20).
+
+feed 234 C -[feedHeating]- 368 C -[bed1 12.7 m3]-[interchanger1]- 394 C -[bed2 22 m3]-[interchanger2]- 367 C -[bed3 32 m3]- product
+
+THE BED INLET TEMPERATURES ARE DATA. They are measured, so they are imposed. The bed outlets and the gas composition are results.
+
+THE QUENCH DOES NOT DILUTE THE GAS BETWEEN THE BEDS. Figure 1 and section 4.2 of the paper show two interchangers. The gas leaving a bed flows on one side. The feed flows on the other side, and the quench valves add cold feed to THAT side. All of the gas passes through all three beds, so flow and composition are unchanged between a bed and the next. The split of the feed over the four valves is not published, only valve positions. So the two interchangers are duties here, and `feedHeating` is their cold side as one unit. README section 4 closes the heat balance between them.
+
+\end{tutnarrative}
+\tutreadme{A plant measured what its converter does. This case asks what a published rate law, taken as it stands, says about the same converter. The answer is that the law is too slow here: it makes 897 kmol/h of ammonia where the plant makes 1302. Two companions use the same feed and the same bed inlet temperatures:}
+\tutreadme{A. Shamiri and N. Aliabadi, Chem. Eng. J. Adv. 8 (2021) 100177, doi:10.1016/j.ceja.2021.100177.}
+\tutreadme{Every number above is printed. Nothing in the case is read from a plot. Two things are read from the figures, and only for comparison here: the authors' effectiveness factor (0.385 to 0.436, Figure 3) and their ammonia after beds 1 and 2 (about 0.099 and 0.129, Figure 5). Both are results of their model. No gas analysis between the beds was published.}
+\tutreadme{Not published: the uncertainty of any measurement, the normal basis of the flow (0 C and 1 atm are assumed here, 13 384.5 kmol/h), the flow through each quench valve, and the age of the catalyst.}
+\tutreadme{By two interchangers, with the feed on the cold side (Figure 1, section 4.2). The quench valves add cold feed to that cold side, before bed 1. All of the gas then passes through all three beds. So the gas is cooled between beds and is not diluted: flow and composition stay the same from one bed outlet to the next bed inlet. One sentence of section 2 can be read as a cold shot between the beds; the figure, section 4.2 and the horizontal quench lines of Figure 8 all say otherwise. Only valve positions are printed, not flows, so the interchangers are two duties here. ammonia03\_quench\_converter is the converter that does dilute.}
+\tutreadme{What agrees. Nothing that tests the rate. Bed 3 lands within half a kelvin of the measurement by coincidence: beds 1 and 2 make too little ammonia, so bed 3 receives a gas that is too lean, runs further from equilibrium, and happens to rise by the right amount. The outlet gas shows it.}
+\begin{tutgolden}
+\goldrow{stream}{bed1In}{F}{3.71754166667}
+\goldrow{stream}{bed1In}{T}{641.15}
+\goldrow{stream}{bed1Out}{F}{3.65234974368}
+\goldrow{stream}{bed1Out}{T}{671.640348868}
+\goldrow{stream}{bed2In}{F}{3.65234974368}
+\goldrow{stream}{bed2In}{T}{667.15}
+\goldrow{stream}{bed2Out}{F}{3.54144736819}
+\goldrow{stream}{bed2Out}{T}{719.619542256}
+\goldrow{stream}{bed3In}{F}{3.54144736819}
+\goldrow{stream}{bed3In}{T}{640.15}
+\goldrow{stream}{feed}{F}{3.71754166667}
+\goldrow{stream}{feed}{T}{507.15}
+\goldrow{stream}{product}{F}{3.46839385174}
+\goldrow{stream}{product}{T}{674.985503321}
+\goldmore{122}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ammoniaConverter02\_activity}{tutorials/steady/reactors/ammoniaConverter02\_activity}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (feedHeating) at (0.0,-0.0) {\textbf{feedHeating}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed1) at (2.9,-0.0) {\textbf{bed1}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interchanger1) at (5.8,-0.0) {\textbf{interchanger1}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed2) at (8.7,-0.0) {\textbf{bed2}\\[-1pt]{\tiny pfr}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interchanger2) at (11.6,-0.0) {\textbf{interchanger2}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed3) at (14.5,-0.0) {\textbf{bed3}\\[-1pt]{\tiny pfr}};
+  \draw[->] ($(feedHeating.west)+(-1.05,0.00)$) -- ($(feedHeating.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] (feedHeating) -- (bed1) node[midway, above, font=\tiny] {bed1In};
+  \draw[->] (bed1) -- (interchanger1) node[midway, above, font=\tiny] {bed1Out};
+  \draw[->] (interchanger1) -- (bed2) node[midway, above, font=\tiny] {bed2In};
+  \draw[->] (bed2) -- (interchanger2) node[midway, above, font=\tiny] {bed2Out};
+  \draw[->] (interchanger2) -- (bed3) node[midway, above, font=\tiny] {bed3In};
+  \draw[->] ($(bed3.east)+(0,0.00)$) -- ($(bed3.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {product};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{INDUSTRIAL VALIDATION, ONE FITTED NUMBER. The converter of ammoniaConverter01\_industrial with one catalyst activity on all three beds, fitted to one measurement: the ammonia in the outlet gas. The three measured bed outlet temperatures are not fitted, and they do not agree: one activity does not describe this converter.}
+\begin{tutnarrative}
+THE CONVERTER OF ammoniaConverter01\_industrial WITH ONE FITTED NUMBER.
+
+SOURCE OF THE PLANT DATA: A. Shamiri and N. Aliabadi, "Modeling and performance improvement of an industrial ammonia synthesis reactor", Chem. Eng. J. Adv. 8 (2021) 100177, doi:10.1016/j.ceja.2021.100177 (Tables 2-4, section 2, section 4.2 and Figure 1; read 2026-12-20).
+
+The topology, the feed, the property package and the bed inlet temperatures are the base case's. Only `activity` in constant/reactions moved, from 1 to the value at which the outlet gas carries the measured 0.1535 ammonia.
+
+\end{tutnarrative}
+\tutreadme{The converter of ammoniaConverter01\_industrial, with one number changed: activity in constant/reactions. Read that README first. It holds the plant data, the checks on them and the rate law.}
+\tutreadme{The untuned law makes 897 kmol/h of ammonia and the plant makes 1302. The plant's catalyst and pressure are not those the law was fitted to. One factor on the rate is the simplest correction. It multiplies the forward and the reverse leg alike, so it moves the rate and leaves the equilibrium alone.}
+\tutreadme{$\ast$ Fitted to: the ammonia in the outlet gas, 0.1535 (Table 3 of the paper). It is the one measured mole fraction that agrees with the heat balance and with argon. $\ast$ Not fitted to: the three bed outlet temperatures and the other gases. $\ast$ Result: activity = 2.31993. It was found by bisection on this case; the engine's outer driver reaches flowsheet variables and not a rate parameter, so the number is typed. The calculated ammonia is 0.1535.}
+\tutreadme{One activity does not describe this converter. It makes the right amount of ammonia in the wrong beds. Bed 1 needs a faster catalyst: it reaches equilibrium in the plant and stops 42.4 K short here. Beds 2 and 3 get work that bed 1 should have done.}
+\tutreadme{A factor of 3 gives 456.6, 441.6 and 413.9 C with 0.1613 ammonia, and a factor of 5 gives 465.9, 438.8 and 414.3 C with 0.1664 (both run outside the shipped case). Bed 1 comes closer, and the outlet then has too much ammonia. So the first bed is more active than the last one. Why is not known from the paper. A different age, poisoning, uneven flow, or a wrong pressure or temperature dependence of the law would all look like this.}
+\tutreadme{The differences in N2 and H2 are not the model's: the plant's outlet gas does not balance with its feed (README of the base case, section 3).}
+\begin{tutgolden}
+\goldrow{stream}{bed1In}{F}{3.71754166667}
+\goldrow{stream}{bed1In}{T}{641.15}
+\goldrow{stream}{bed1Out}{F}{3.56083354325}
+\goldrow{stream}{bed1Out}{T}{714.898589265}
+\goldrow{stream}{bed2In}{F}{3.56083354325}
+\goldrow{stream}{bed2In}{T}{667.15}
+\goldrow{stream}{bed2Out}{F}{3.45199963523}
+\goldrow{stream}{bed2Out}{T}{719.105176313}
+\goldrow{stream}{bed3In}{F}{3.45199963523}
+\goldrow{stream}{bed3In}{T}{640.15}
+\goldrow{stream}{feed}{F}{3.71754166667}
+\goldrow{stream}{feed}{T}{507.15}
+\goldrow{stream}{product}{F}{3.35595283713}
+\goldrow{stream}{product}{T}{686.453817966}
+\goldmore{122}
+\end{tutgolden}
+
+\clearpage
+\tutentry{ammoniaConverter03\_equilibrium}{tutorials/steady/reactors/ammoniaConverter03\_equilibrium}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (feedHeating) at (0.0,-0.0) {\textbf{feedHeating}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed1) at (2.9,-0.0) {\textbf{bed1}\\[-1pt]{\tiny gibbsReactor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interchanger1) at (5.8,-0.0) {\textbf{interchanger1}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed2) at (8.7,-0.0) {\textbf{bed2}\\[-1pt]{\tiny gibbsReactor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (interchanger2) at (11.6,-0.0) {\textbf{interchanger2}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (bed3) at (14.5,-0.0) {\textbf{bed3}\\[-1pt]{\tiny gibbsReactor}};
+  \draw[->] ($(feedHeating.west)+(-1.05,0.00)$) -- ($(feedHeating.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] (feedHeating) -- (bed1) node[midway, above, font=\tiny] {bed1In};
+  \draw[->] (bed1) -- (interchanger1) node[midway, above, font=\tiny] {bed1Out};
+  \draw[->] (interchanger1) -- (bed2) node[midway, above, font=\tiny] {bed2In};
+  \draw[->] (bed2) -- (interchanger2) node[midway, above, font=\tiny] {bed2Out};
+  \draw[->] (interchanger2) -- (bed3) node[midway, above, font=\tiny] {bed3In};
+  \draw[->] ($(bed3.east)+(0,0.00)$) -- ($(bed3.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {product};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{INDUSTRIAL VALIDATION, THE UPPER BOUND. The converter of ammoniaConverter01\_industrial with each bed at chemical equilibrium (adiabatic Gibbs reactors, no rate law). It tells how much of each measured bed outlet is equilibrium and how much is catalyst.}
+\begin{tutnarrative}
+THE CONVERTER OF ammoniaConverter01\_industrial, EVERY BED AT EQUILIBRIUM.
+
+SOURCE OF THE PLANT DATA: A. Shamiri and N. Aliabadi, "Modeling and performance improvement of an industrial ammonia synthesis reactor", Chem. Eng. J. Adv. 8 (2021) 100177, doi:10.1016/j.ceja.2021.100177 (Tables 2-4, section 2, section 4.2 and Figure 1; read 2026-12-20).
+
+Each bed is an adiabatic `gibbsReactor`: the state an infinite bed of any catalyst would reach from the same inlet temperature. No volume and no rate law. CH4 is the only carrier of carbon declared, so it passes inert.
+
+\end{tutnarrative}
+\tutreadme{The converter of ammoniaConverter01\_industrial with every bed at chemical equilibrium. Read that README first. It holds the plant data and the checks on them.}
+\tutreadme{An adiabatic bed heats itself as it makes ammonia, and the equilibrium ammonia falls as it heats. The bed stops where the two meet. That point depends on the inlet gas, its temperature and the pressure. It does not depend on the catalyst or on the bed volume. Each bed is an adiabatic gibbsReactor on the SRK package.}
+\tutreadme{$\ast$ Bed 1 is at equilibrium, within a few kelvin. Its measured outlet is above the bound, which no bed can do. The plant's temperatures and its gas analysis disagree by about the same amount (base case, section 4). $\ast$ Bed 2 is close to equilibrium. $\ast$ Bed 3 is not. It holds nearly half of the catalyst and is the bed that the rate controls. The paper says the same.}
+\tutreadme{The bounds of beds 2 and 3 are those of the whole train: bed 2 receives the equilibrium gas of bed 1, and so on.}
+\tutreadme{Two equilibria are in use. This case minimises Gibbs energy with SRK fugacities. The rate law of the base case carries its own constant (Gillespie and Beattie). With an activity of 200 that law reaches 466.2, 438.7 and 414.4 C, and 0.1666 ammonia. The two differ by 1 to 2 K.}
+\tutreadme{A. Shamiri and N. Aliabadi, Chem. Eng. J. Adv. 8 (2021) 100177, doi:10.1016/j.ceja.2021.100177.}
+\begin{tutgolden}
+\goldrow{stream}{bed1In}{F}{3.71754166667}
+\goldrow{stream}{bed1In}{T}{641.15}
+\goldrow{stream}{bed1Out}{F}{3.50489289845}
+\goldrow{stream}{bed1Out}{T}{741.557976918}
+\goldrow{stream}{bed2In}{F}{3.50489289845}
+\goldrow{stream}{bed2In}{T}{667.15}
+\goldrow{stream}{bed2Out}{F}{3.40897290528}
+\goldrow{stream}{bed2Out}{T}{713.16566902}
+\goldrow{stream}{bed3In}{F}{3.40897290528}
+\goldrow{stream}{bed3In}{T}{640.15}
+\goldrow{stream}{feed}{F}{3.71754166667}
+\goldrow{stream}{feed}{T}{507.15}
+\goldrow{stream}{product}{F}{3.30930562658}
+\goldrow{stream}{product}{T}{688.429262647}
+\goldmore{98}
+\end{tutgolden}
+
+\clearpage
 \tutentry{ammoniaReactor01\_fixedConversion}{tutorials/steady/reactors/ammoniaReactor01\_fixedConversion}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

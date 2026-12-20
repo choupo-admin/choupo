@@ -1,0 +1,49 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  THE INDUSTRIAL THREE-BED CONVERTER, RATED WITH AN UNTUNED RATE LAW.
+
+  SOURCE OF THE PLANT DATA: A. Shamiri and N. Aliabadi, "Modeling and
+  performance improvement of an industrial ammonia synthesis reactor", Chem.
+  Eng. J. Adv. 8 (2021) 100177, doi:10.1016/j.ceja.2021.100177 (Tables 2-4,
+  section 2, section 4.2 and Figure 1; read 2026-12-20).
+
+  feed 234 C -[feedHeating]- 368 C -[bed1 12.7 m3]-[interchanger1]- 394 C
+       -[bed2 22 m3]-[interchanger2]- 367 C -[bed3 32 m3]- product
+
+  THE BED INLET TEMPERATURES ARE DATA.  They are measured, so they are
+  imposed.  The bed outlets and the gas composition are results.
+
+  THE QUENCH DOES NOT DILUTE THE GAS BETWEEN THE BEDS.  Figure 1 and section
+  4.2 of the paper show two interchangers.  The gas leaving a bed flows
+  on one side.  The feed flows on the other side, and the quench valves add
+  cold feed to THAT side.  All of the gas passes through all three beds, so
+  flow and composition are unchanged between a bed and the next.  The split
+  of the feed over the four valves is not published, only valve positions.
+  So the two interchangers are duties here, and `feedHeating` is their cold
+  side as one unit.  README section 4 closes the heat balance between them.
+\*---------------------------------------------------------------------------*/
+units
+(
+    { name feedHeating;  type phaseChanger;  in feed;  outputs ( bed1In );
+      operation { outletT 368 degC; } }
+    { name bed1;  type pfr;  in bed1In;  outputs ( bed1Out );
+      operation { V_R 12.7 m3;  nSteps 400;  thermalMode adiabatic; }
+      reactions ( ammoniaSynthesis ); }
+    { name interchanger1;  type phaseChanger;  in bed1Out;  outputs ( bed2In );
+      operation { outletT 394 degC; } }
+    { name bed2;  type pfr;  in bed2In;  outputs ( bed2Out );
+      operation { V_R 22 m3;  nSteps 400;  thermalMode adiabatic; }
+      reactions ( ammoniaSynthesis ); }
+    { name interchanger2;  type phaseChanger;  in bed2Out;  outputs ( bed3In );
+      operation { outletT 367 degC; } }
+    { name bed3;  type pfr;  in bed3In;  outputs ( product );
+      operation { V_R 32 m3;  nSteps 400;  thermalMode adiabatic; }
+      reactions ( ammoniaSynthesis ); }
+);

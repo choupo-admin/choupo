@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  THE CONVERTER OF ammoniaConverter01_industrial WITH ONE FITTED NUMBER.
+
+  SOURCE OF THE PLANT DATA: A. Shamiri and N. Aliabadi, "Modeling and
+  performance improvement of an industrial ammonia synthesis reactor", Chem.
+  Eng. J. Adv. 8 (2021) 100177, doi:10.1016/j.ceja.2021.100177 (Tables 2-4,
+  section 2, section 4.2 and Figure 1; read 2026-12-20).
+
+  The topology, the feed, the property package and the bed inlet temperatures
+  are the base case's.  Only `activity` in constant/reactions moved, from 1
+  to the value at which the outlet gas carries the measured 0.1535 ammonia.
+\*---------------------------------------------------------------------------*/
+units
+(
+    { name feedHeating;  type phaseChanger;  in feed;  outputs ( bed1In );
+      operation { outletT 368 degC; } }
+    { name bed1;  type pfr;  in bed1In;  outputs ( bed1Out );
+      operation { V_R 12.7 m3;  nSteps 400;  thermalMode adiabatic; }
+      reactions ( ammoniaSynthesis ); }
+    { name interchanger1;  type phaseChanger;  in bed1Out;  outputs ( bed2In );
+      operation { outletT 394 degC; } }
+    { name bed2;  type pfr;  in bed2In;  outputs ( bed2Out );
+      operation { V_R 22 m3;  nSteps 400;  thermalMode adiabatic; }
+      reactions ( ammoniaSynthesis ); }
+    { name interchanger2;  type phaseChanger;  in bed2Out;  outputs ( bed3In );
+      operation { outletT 367 degC; } }
+    { name bed3;  type pfr;  in bed3In;  outputs ( product );
+      operation { V_R 32 m3;  nSteps 400;  thermalMode adiabatic; }
+      reactions ( ammoniaSynthesis ); }
+);
