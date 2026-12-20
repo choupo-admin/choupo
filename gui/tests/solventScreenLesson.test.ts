@@ -167,6 +167,24 @@ describe("solvent-screen: one liquid, decided by the package's own components", 
   });
 });
 
+describe("solvent-screen: what the shipped case prints about the phase", () => {
+  //  The golden carries no phase count; what the run prints is the word per blend (read in the witness test above):
+  //  the shipped package is one ideal liquid of two components, so the engine asks no mixture question.
+  const golden = tree(`${CASE}/expected`);
+  const thermo = tree(`${CASE}/constant/thermoPhysPropDict`);
+  it("the golden pins no phase count, and the package is ideal with two listed components", () => {
+    expect(golden).not.toMatch(/phase|liquid|homogeneous|twoPhase/i);
+    expect(/activityModel\s+(\w+)/.exec(thermo)?.[1]).toBe("ideal");
+    expect(/^\s*components\s*\(([^)]*)\)/m.exec(thermo)![1]!.trim().split(/\s+/)).toEqual(["toluene", "acetone"]);
+  });
+  it("no solvent of the golden's ranked rows is a component of the package, so every blend is notChecked", () => {
+    const comps = ["toluene", "acetone"];
+    const ranked = [...golden.matchAll(/RED_(\w+)\s/g)].map((m) => m[1]!.toLowerCase());
+    expect(ranked.length).toBeGreaterThan(0);
+    for (const r of ranked) expect(comps, r).not.toContain(r);
+  });
+});
+
 describe("solvent-screen: the quiz's hand arithmetic", () => {
   it("Ra and RED of the worked question", () => {
     const ra = distance({ dD: 16, dP: 4, dH: 8 }, { dD: 18, dP: 8, dH: 10 });
