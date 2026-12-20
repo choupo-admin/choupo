@@ -41,7 +41,7 @@ import {
 import { OriginMark } from "./origin.js";
 import {
   APPROACH_OPS, NEUTRAL_PH, STEAM_LEVELS, STEAM_WITNESS, SUBCRITICAL_OPS, SUPERCRITICAL_OPS, WATER_WITNESS,
-  latentHeat, relGap, steamRow,
+  latentHeat, relGap, steamRow, tsatAtRecordPressure,
 } from "./utilitiesHeatFacts.js";
 import table from "./utilitiesHeatTable.json";
 import {
@@ -268,18 +268,21 @@ function SteamRecordsCard(): JSX.Element {
   const steam = UTILITY_LEVELS.filter((u) => u.mechanism === "condensation");
   return (
     <Example n={3} title="Saturation temperature at the pressures of the three steam records">
+      <OriginMark of="engine"
+        run={{ mode: "recorded", case: STEAM_WITNESS, commit: "golden rows" }}
+        note="T_sat at the record's pressure: the Tsat_K diagnostic of the operations tsatLP, tsatMP and tsatHP (steamTables, IAPWS-IF97)" />
       <OriginMark of="page"
-        arithmetic="T_sat: bisection on the Wagner vapour-pressure equation for p = the record's P; difference = record T_in − T_sat"
-        note="P, T_in and the duty per kg are the lines of the steam records named; T_sat is the page's inversion of the equation of the engine's water record" />
+        arithmetic="difference = record T_in − T_sat"
+        note="P, T_in and the duty per kg are the lines of the steam records named" />
       <Box style={SCROLL}>
         <Table withTableBorder fz="xs" w="auto" data-table="steam-records">
           <Table.Thead><Table.Tr>
             <Table.Th>record</Table.Th><Table.Th>P, bar</Table.Th><Table.Th>record T_in, K</Table.Th>
-            <Table.Th>T_sat at P (page), K</Table.Th><Table.Th>T_in − T_sat, K</Table.Th><Table.Th>latent heat (record), kJ/kg</Table.Th>
+            <Table.Th>T_sat at P (engine), K</Table.Th><Table.Th>T_in − T_sat, K</Table.Th><Table.Th>latent heat (record), kJ/kg</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {steam.map((u) => {
-              const ts = tsatWater(u.pBar * 1e5);
+              const ts = tsatAtRecordPressure(u.name);
               return (
                 <Table.Tr key={u.name}><Table.Td>{u.file}</Table.Td><Table.Td>{u.pBar}</Table.Td>
                   <Table.Td>{u.tIn}</Table.Td>
@@ -293,7 +296,7 @@ function SteamRecordsCard(): JSX.Element {
       </Box>
       <Text size="sm">
         The engine's allocation uses the typed T_in of each record.  The last-but-one column is the distance of that
-        typed value from the saturation temperature the water record's own equation gives at the record's pressure.
+        typed value from the saturation temperature the engine computes at the record's pressure.
       </Text>
     </Example>
   );

@@ -21,6 +21,10 @@
   * super25MPa_T*: a supercritical isobar (25 MPa, above the critical
     pressure): the density and the heat capacity vary continuously and
     there is no boiling.
+  * tsatLP, tsatMP, tsatHP: the boiling temperature AT the pressure the same
+    three records type (2.5, 11 and 41 bar), from the industrial formulation
+    (steamTables, IAPWS-IF97): the `Tsat_K` diagnostic of a short isobar
+    across the saturation line.
   Each operation writes its CSV (12 significant digits, SI).
 \*---------------------------------------------------------------------------*/
 operations
@@ -115,5 +119,28 @@ operations
         equation IAPWS95;
         state    { T 800 K; p 25 MPa; }
         output   { file super25MPa_T800.csv; }
+    }
+    // --- the boiling temperature AT the pressure of each steam record (IF97):
+    //     the isobar's Tsat_K diagnostic is the row the chapter reads --------
+    {
+        name   tsatLP;
+        type   steamTables;
+        source "IAPWS R7-97(2012)";
+        isobar { P 2.5 bar; from 380 K; to 420 K; n 3; }
+        output { file tsatLP.csv; }
+    }
+    {
+        name   tsatMP;
+        type   steamTables;
+        source "IAPWS R7-97(2012)";
+        isobar { P 11 bar; from 440 K; to 480 K; n 3; }
+        output { file tsatMP.csv; }
+    }
+    {
+        name   tsatHP;
+        type   steamTables;
+        source "IAPWS R7-97(2012)";
+        isobar { P 41 bar; from 505 K; to 545 K; n 3; }
+        output { file tsatHP.csv; }
     }
 );

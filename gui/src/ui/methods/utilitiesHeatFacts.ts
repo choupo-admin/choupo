@@ -47,15 +47,24 @@ export function steamRow(op: string, key: string): number {
   return v;
 }
 
-export interface Level { op: string; record: string; T: number; psat: number; recordP_bar: number | null; recordLatent: number }
+export interface Level { op: string; record: string; T: number; psat: number; recordP_bar: number | null; recordLatent: number;
+  /** ENGINE: the boiling temperature at the record's own pressure, K (steamTables isobar, diagnostic Tsat_K; IF97). */
+  tsatAtRecordP: number }
 
 /** The three steam levels: the record's supply temperature, the engine's psat there, the record's own pressure and latent heat. */
 export const STEAM_LEVELS: readonly Level[] = [
-  { op: "satLP", record: "steamLP" }, { op: "satMP", record: "steamMP" }, { op: "satHP", record: "steamHP" },
+  { op: "satLP", record: "steamLP", tsat: "tsatLP" }, { op: "satMP", record: "steamMP", tsat: "tsatMP" },
+  { op: "satHP", record: "steamHP", tsat: "tsatHP" },
 ].map((l) => ({
   op: l.op, record: l.record, T: steamRow(l.op, "T"), psat: steamRow(l.op, "psat"),
   recordP_bar: records[l.record]!.P_bar, recordLatent: records[l.record]!.dutyPerKg,
+  tsatAtRecordP: steamRow(l.tsat, "Tsat_K"),
 }));
+
+/** ENGINE: the boiling temperature at the pressure a steam record types, K; null for a record the case does not run. */
+export function tsatAtRecordPressure(record: string): number | null {
+  return STEAM_LEVELS.find((l) => l.record === record)?.tsatAtRecordP ?? null;
+}
 
 /** PAGE: the latent heat of a saturation state, J/kg. */
 export function latentHeat(op: string): number { return steamRow(op, "hV") - steamRow(op, "hL"); }

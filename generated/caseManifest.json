@@ -27016,7 +27016,8 @@
   "tutorials/props/thermo/steamLevels01_utility_ladder_supercritical": {
    "application": "choupoProps",
    "ops": [
-    "referenceEoS"
+    "referenceEoS",
+    "steamTables"
    ],
    "thermo": {
     "formulation": "gammaPhi",
@@ -44174,7 +44175,8 @@
     "tutorials/props/steam/steam01_if97_verification",
     "tutorials/props/steam/steam03_if97_region3",
     "tutorials/props/steam/steam04_rankine_dome",
-    "tutorials/props/steam/steam05_rigid_tank_isochore"
+    "tutorials/props/steam/steam05_rigid_tank_isochore",
+    "tutorials/props/thermo/steamLevels01_utility_ladder_supercritical"
    ],
    "table": [
     "tutorials/props/estimate/estimate_acetone",
