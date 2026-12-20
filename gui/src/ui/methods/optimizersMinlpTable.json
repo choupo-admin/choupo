@@ -1,0 +1,272 @@
+{
+ "_comment": "Written by bin/curate/c1001_minlp_runs.py (C1001): golden rows of five optimisation cases, what their dictionaries declare, counts by the engine's admissibility rule, two RECORDED native runs of scratch copies and three sentences read from the source; --check does it again.",
+ "cases": {
+  "optim06": "optim06_integer_stages",
+  "optim07": "optim07_mads_mixed_column",
+  "optim13": "optim13_column_relaxation_biegler",
+  "optim14": "optim14_column_relaxation_mt1",
+  "optim15": "optim15_column_relaxation_optim06_twin"
+ },
+ "declared": {
+  "optim06": {
+   "feedFlows_kmol_h": {
+    "feed": {
+     "benzene": 50.0,
+     "toluene": 50.0
+    }
+   },
+   "nStagesMax": 14,
+   "nStagesMin": 8,
+   "refluxMax": 6.0,
+   "refluxMin": 1.5
+  },
+  "optim14": {
+   "declaredVariables": [
+    "units[0].operation.refluxRatio",
+    "units[0].operation.distillateRate"
+   ],
+   "feedCandidates": {
+    "feed1": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ],
+    "feed2": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ]
+   },
+   "feedFlows_kmol_h": {
+    "feed1": {
+     "benzene": 7.5,
+     "oXylene": 30.0,
+     "toluene": 12.5
+    },
+    "feed2": {
+     "benzene": 27.5,
+     "oXylene": 10.0,
+     "toluene": 12.5
+    }
+   },
+   "nSuperstructure": 39,
+   "purity": {
+    "bottoms": 0.001,
+    "distillate": 0.999
+   },
+   "refluxCandidates": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "refluxStart": 1.8
+  }
+ },
+ "golden": {
+  "optim06": {
+   "R": 2.89936248984,
+   "V_strip": 0.0347899822012,
+   "feedStage": 8.0,
+   "nStages": 14.0
+  },
+  "optim07": {
+   "R": 2.9015625,
+   "V_strip": 0.0348205376337,
+   "feedStage": 8.0,
+   "nStages": 14.0
+  },
+  "optim13": {
+   "R": 0.928699803502,
+   "feedStage": 5.0,
+   "nStages": 8.0
+  },
+  "optim14": {
+   "B": 0.0180639055016,
+   "D": 0.00971387227617,
+   "R": 1.32449845424,
+   "feed1_F": 0.0138888888889,
+   "feed2_F": 0.0138888888889,
+   "feedStage": 24.0,
+   "nStages": 36.0,
+   "x_B_benzene": 0.00099997934344,
+   "x_D_benzene": 0.999000029438
+  },
+  "optim15": {
+   "Q_reboiler_kW": 1179.08523759,
+   "R": 3.16016506647,
+   "feedStage": 8.0,
+   "nStages": 14.0
+  }
+ },
+ "halfTray": {
+  "case": "optim06_integer_stages",
+  "edit": "system/outerDict removed; flowsheetDict `nStages 12.5;`",
+  "exitCode": 0,
+  "feedStage": 8.0,
+  "linesNamingTheCount": 0,
+  "nStages": 12.0,
+  "written": 12.5
+ },
+ "mt1Head": {
+  "case": "optim14_column_relaxation_mt1",
+  "shares": {
+   "feed1": {
+    "count": 37,
+    "first": 2,
+    "last": 38
+   },
+   "feed2": {
+    "count": 37,
+    "first": 2,
+    "last": 38
+   },
+   "reflux": {
+    "count": 38,
+    "first": 1,
+    "last": 38
+   }
+  },
+  "stoppedAfter": "the listing of the relaxation's variables",
+  "variables": [
+   {
+    "lower": 0.5,
+    "path": "units[0].operation.refluxRatio",
+    "start": 1.8,
+    "upper": 2.0
+   },
+   {
+    "lower": 0.00833333,
+    "path": "units[0].operation.distillateRate",
+    "start": 0.00972222,
+    "upper": 0.0111111
+   }
+  ]
+ },
+ "sentences": {
+  "boundsNothing": {
+   "file": "src/outerDriver/OptimizationDriverColumn.cpp",
+   "line": 1285,
+   "text": "The relaxed value bounds nothing unless the relaxation found its global minimum, which nothing here proves; the gap is printed, not attributed."
+  },
+  "relaxedLocal": {
+   "file": "src/outerDriver/OptimizationDriverColumn.cpp",
+   "line": 921,
+   "text": "The relaxed optimum is a local one; nothing here proves it global."
+  },
+  "secondInteger": {
+   "file": "src/outerDriver/OptimizationDriver.cpp",
+   "line": 2197,
+   "text": "OptimizationDriver: more than one `integer;` variable ('<name>' and '<name>') -- the exhaustive product is not supported yet; enumerate one and sweep the other, or ask the design forum for the cartesian version"
+  }
+ },
+ "space": {
+  "columns": 17575,
+  "rule": "src/outerDriver/OptimizationDriverColumn.cpp:1058-1082",
+  "stageCountMax": 39,
+  "stageCountMin": 3,
+  "tuplesAtLargestCount": 1369
+ }
+}

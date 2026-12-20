@@ -404,7 +404,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: OPT_QUIZ_ALL, quizName: "OPT_QUIZ_ALL",
     lesson: OPT_STEPS_ALL, lessonName: "OPT_STEPS_ALL",
     file: "src/ui/methods/OptimizersTool.tsx", tool: OptimizersTool,
-    maxQuestions: { n: 18, why: "C499, C535, C587: the chapter carries three lessons, the three optimisers with their quantitative problems (10 questions), the Bayesian sections (5) and the closing group on MADS in blocks, the quadratic search and the relaxed stage count (3)" },
+    maxQuestions: { n: 24, why: "C499, C535, C587, C1001: the chapter carries four lessons, the three optimisers with their quantitative problems (10 questions), the Bayesian sections (5), the closing group on MADS in blocks, the quadratic search and the relaxed stage count (3) and the group on integer decisions (6)" },
   },
   "stiff-chemistry": {
     quiz: SC_QUIZ, quizName: "SC_QUIZ",

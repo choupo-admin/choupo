@@ -23008,6 +23008,93 @@ stops about $\mu/z$ inside the active lower bound of the feed pressure).  On
 a two-variable problem whose active set the first QP finds, the SQP is the
 cheaper method, and the case says so.
 
+\subsection{Integer decisions: the problem class and what a run certifies}\label{sec:minlp-what-is-certified}
+
+A design problem with a number of stages or a feed stage among its decisions
+is a mixed-integer nonlinear program,
+\begin{equation}
+  \min_{x,\,y}\; f(x, y)\quad\text{subject to}\quad g(x, y)\le 0,\qquad
+  x_{\mathrm{lo}}\le x\le x_{\mathrm{hi}},\qquad y\in\mathbb{Z}^{p},
+  \label{eq:minlp}
+\end{equation}
+with $x$ the continuous decisions (a reflux ratio, a distillate rate) and $y$
+the $p$ integer ones.  An integer of a column is a count of equations: a
+column of $N$ stages is $N$ copies of the stage block, $2c+3$ unknowns and as
+many equations for $c$ components (the liquid and vapour fractions, the
+temperature and two flows, against the material balances, the equilibrium
+relations, two summations and the enthalpy balance), so $N$ and $N+1$ are two
+systems of different size and no derivative with respect to $N$ exists.  A
+relaxation therefore never simulates a fractional column of the original
+model: it solves a larger, different problem, the share superstructure of
+Section~\ref{sec:column-relaxation}, whose integer vertices are the ordinary
+columns \cite{Kraemer2009}.
+
+\paragraph{How the engine searches.}  Four routes, each with its own end:
+\begin{itemize}
+\item \emph{Exhaustive enumeration.}  A variable declared \code{integer;}
+  under \code{sqp}, \code{interiorPoint} or \code{nelderMead} is enumerated:
+  one whole inner optimisation per value, each on a unit built again from the
+  case, the full table printed.  One integer variable is taken; the engine
+  stops by name on a second (\code{OptimizationDriver.cpp}, the routine
+  \code{runIntegerEnumeration}).  With $p$ variables of $v$ values the product
+  would cost $v^{p}$ inner optimisations.
+\item \emph{A neighbourhood on the integer lattice.}  \code{method mads}
+  takes any number of integer variables beside continuous ones; the mesh and
+  the frame of an integer have a floor of one (Section~\ref{sec:mads-int}).
+  On an all-integer problem the run stops when one poll at that floor fails.
+  A poll is a set of directions and not the list of the $3^{p}-1$ lattice
+  neighbours, so the stop states that this poll failed.
+\item \emph{Relaxation, then rounding to neighbours.}  \code{method
+  columnRelaxation} solves the relaxed problem and then the ordinary columns
+  of the neighbourhood of
+  paragraph~\ref{sec:column-relaxation-neighbourhood}: three stage counts
+  around an integral relaxed count, four around a fractional one, each moving
+  feed one stage either side, two starts each.
+\item \emph{Rounding inside a surrogate.}  \code{method bayesian} rounds an
+  integer variable before every simulation.
+\end{itemize}
+Branch and bound, and outer approximation, the two families that carry lower
+and upper bounds to a proof of optimality on a convex problem, are literature
+here \cite{BieglerGrossmannWesterberg1997}; Viswanathan and Grossmann solved
+the column problems of \cite{ViswanathanGrossmann1993a,ViswanathanGrossmann1993b}
+with the combined penalty function and outer-approximation method of
+\cite{ViswanathanGrossmann1990}.
+
+\paragraph{What the end of a run certifies.}  Three statements, in order of
+strength.  (i) A \emph{global} optimum needs the integer space exhausted with
+each continuous subproblem solved to its own global optimum, or a bounding
+method on a convex problem; the MESH equations are nonconvex, so the
+enumeration states the best of the local optima the inner method found, one
+per value, all on the table.  (ii) A \emph{local} optimum within a declared
+integer neighbourhood: the stop of MADS at its floor, or the best row of the
+columns the relaxation ran.  (iii) A \emph{feasible} design, its balances
+closed and its replay identical to its table row, which every run checks,
+pass or fail.  The relaxed value is a lower bound on the integer optimum only
+if the relaxed problem was solved to its global optimum; the run prints that
+its relaxed optimum is a local one and that the gap is printed, not
+attributed.
+
+\paragraph{The size of what is visited.}  The count below is a hand check on
+the case \code{optim14\_column\_relaxation\_mt1} of
+paragraph~\ref{sec:column-relaxation-witnesses}.  Its superstructure has 39
+stages, the reflux on any of stages 1 to 38 and each of two feeds on any of
+stages 2 to 38.  By the admissibility rule of the neighbourhood (a stage
+count of at least 3, the reflux and each feed on a declared candidate, a feed
+on stage 2 to $N$ of its column) an ordinary column of $N$ stages has $N-2$
+positions for each feed, $N=3,\dots,39$, so the posed problem holds
+\begin{equation}
+  \sum_{m=1}^{37} m^{2} = \frac{37\cdot 38\cdot 75}{6} = 17\,575
+  \label{eq:minlp-mt1-space}
+\end{equation}
+ordinary columns, against $2+38+37+37=114$ continuous variables of the
+relaxation.  A fractional relaxed count gives a neighbourhood of
+$4\times 3\times 3=36$ columns, 72 continuous optimisations.  When the best
+of them has the lowest stage count visited, as in that case, the search has
+ended on the edge of what it tried, and nothing in the run speaks for the
+counts below.  A stage count written with a fraction in a case
+(\code{nStages 12.5}) is read by its whole part by the engine of this tree,
+in silence; the EduTool \code{optimizers} shows the recorded run.
+
 % ---------------------------------------------------------------------
 \section{The relaxed column design problem}\label{sec:column-relaxation}
 
@@ -52183,6 +52270,21 @@ design of distillation processes for homogeneous azeotropic mixtures,'' \emph{In
 Res.}\ \textbf{48}(14), 6749--6764 (2009).  doi:\code{10.1021/ie900143e}.  Read: superstructure (a),
 loose/tight steps, eq.~12 and 17.
 
+\bibitem{ViswanathanGrossmann1993a} Viswanathan, J., \& Grossmann, I. E., ``Optimal feed
+locations and number of trays for distillation columns with multiple feeds,''
+\emph{Ind. Eng. Chem. Res.}\ \textbf{32}(11), 2942--2949 (1993).
+doi:\code{10.1021/ie00023a069}.  Cited by title: the text was not read.
+
+\bibitem{ViswanathanGrossmann1993b} Viswanathan, J., \& Grossmann, I. E., ``An alternate
+MINLP model for finding the number of trays required for a specified separation
+objective,'' \emph{Comput. Chem. Eng.}\ \textbf{17}(9), 949--955 (1993).
+doi:\code{10.1016/0098-1354(93)80076-y}.  Cited by title: the text was not read.
+
+\bibitem{ViswanathanGrossmann1990} Viswanathan, J., \& Grossmann, I. E., ``A combined
+penalty function and outer-approximation method for MINLP optimization,''
+\emph{Comput. Chem. Eng.}\ \textbf{14}(7), 769--782 (1990).
+doi:\code{10.1016/0098-1354(90)87085-4}.  Cited by title: the text was not read.
+
 \bibitem{AuditNOMAD4} Audet, C., Le Digabel, S., Rochon Montplaisir, V.,
 \& Tribes, C., ``Algorithm 1027: NOMAD version 4: nonlinear optimization
 with the MADS algorithm'', \emph{ACM Trans. Math. Software} (2022),
@@ -53175,21 +53277,6 @@ Res.}\ \textbf{35} (1996) 1660--1667.
 transfer columns with dumped and arranged packings: updated summary of the
 calculation method of Billet and Schultes'', \emph{Trans.\ IChemE} \textbf{77}
 Part~A (1999) 498--504.  Eqs.~(5)--(16), (23)--(44) and Tables~1--3.
-
-\bibitem{ViswanathanGrossmann1990} Viswanathan, J., \& Grossmann, I. E., ``A combined
-penalty function and outer-approximation method for MINLP optimization,''
-\emph{Comput. Chem. Eng.}\ \textbf{14}(7), 769--782 (1990).
-doi:\code{10.1016/0098-1354(90)87085-4}.  Cited by title: the text was not read.
-
-\bibitem{ViswanathanGrossmann1993a} Viswanathan, J., \& Grossmann, I. E., ``Optimal feed
-locations and number of trays for distillation columns with multiple feeds,''
-\emph{Ind. Eng. Chem. Res.}\ \textbf{32}(11), 2942--2949 (1993).
-doi:\code{10.1021/ie00023a069}.  Cited by title: the text was not read.
-
-\bibitem{ViswanathanGrossmann1993b} Viswanathan, J., \& Grossmann, I. E., ``An alternate
-MINLP model for finding the number of trays required for a specified separation
-objective,'' \emph{Comput. Chem. Eng.}\ \textbf{17}(9), 949--955 (1993).
-doi:\code{10.1016/0098-1354(93)80076-y}.  Cited by title: the text was not read.
 
 \bibitem{Luyben2008} Luyben, W. L., ``Comparison of extractive distillation and
 pressure-swing distillation for acetone-methanol separation,'' \emph{Ind. Eng.

@@ -393,7 +393,7 @@ export const PHASES_LIMITS: readonly { id: string; title: string; body: string }
     id: "local-split",
     title: "Stationary pairs above the lowest Gibbs energy",
     body: "A general mixture can satisfy equal activities with the trivial pair, with a pair that is "
-      + "only a local minimum of G, and with the equilibrium pair.  This binary's curve has one "
+      + "only a {@local-optimum|local minimum} of G, and with the equilibrium pair.  This binary's curve has one "
       + "concave stretch, so the figures show the trivial pair and the equilibrium pair only.  A "
       + "local minimum needs three components or a second concave stretch.",
   },

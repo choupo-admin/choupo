@@ -11,7 +11,7 @@
   the two feed trays and the reflux of a benzene/toluene/o-xylene column, all
   chosen by RELAXATION (`method columnRelaxation`, system/outerDict): the
   reflux return is spread over 38 candidate stages and each feed over 37 by
-  continuous shares (115 variables with R and D), then the ordinary columns
+  continuous shares (114 variables with R and D), then the ordinary columns
   around the relaxed answer are re-solved and the best one is replayed.  It
   is the method's largest witness, and the one where it does NOT reach the
   published answer: read it as that.
