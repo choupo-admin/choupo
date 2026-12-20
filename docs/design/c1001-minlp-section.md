@@ -507,3 +507,11 @@ enumeration of H4, step 18 = step 24 on shared rows);
 reasoned; the four documentation items of section 7; gates of the builder
 brief section 4.  Estimated two slices: (A) steps 20-23 and the homes, (B)
 steps 24-26, quiz, problems, Theory Guide subsection.
+
+## Architect's decisions (2026-12-20)
+
+* Q1: build steps 20-23, 25, 26 now on today's rows; step 24's "after" box and S-L44a stay boxed as slots that name lote 44.
+* Q3: no verified primary source for a bypass/efficiency relaxation is in the tree; step 22 names only the engine's share superstructure (Kraemer 2009).
+* Q4: E1 (refuse a fractional stage count through `Dictionary::lookupCount`) is requested from Main for lote 44; until it lands step 21 shows the recorded silent truncation and says so.
+* Q5: `global-optimum` and `local-optimum` are homed here (this is the first chapter that has to say what a run certifies); a later numerics chapter marks them.
+* F3: the count of relaxation variables is 114 (the run's own listing); lesson step 18 and the case header comment are corrected in the build slice.
