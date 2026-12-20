@@ -42,3 +42,8 @@ export function solventScreenSearch(solute: string): string {
 export function soluteInSearch(search: string): string {
   try { return new URLSearchParams(search).get("solute") ?? ""; } catch { return ""; }
 }
+
+/** The Explorer link's text for `solute`. */
+export function screenLinkLabel(solute: string): string {
+  return `Choose a solvent for ${solute}`;
+}

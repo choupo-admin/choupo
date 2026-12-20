@@ -60,7 +60,7 @@ import type { ReactNode } from "react";
 import { Children, createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { openAppTab, toolsTabSearch } from "./openInTab.js";
 import { psychroPairOf } from "./methods/psychroSeed.js";
-import { screenSoluteFor, solventScreenSearch } from "./methods/solventScreenSeed.js";
+import { screenLinkLabel, screenSoluteFor, solventScreenSearch } from "./methods/solventScreenSeed.js";
 import {
   ActionIcon, Alert, Anchor, Badge, Box, Button, Chip, Code, Collapse, CopyButton, Group, Loader, NumberInput,
   Popover, SegmentedControl, Select, Stack, Switch, Text, Tooltip,
@@ -690,7 +690,7 @@ export function ExploreWorkspace() {
         <Box mt={unlockLine ? 4 : 0}>
           <Anchor component="button" type="button" size="xs" data-testid="open-solvent-screen"
             onClick={() => openAppTab(solventScreenSearch(screenSolute))}>
-            Screen solvents for this substance ({screenSolute}) — opens a new tab {"\u2197"}
+            {screenLinkLabel(screenSolute)} — opens a new tab {"\u2197"}
           </Anchor>
         </Box>
       )}

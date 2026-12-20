@@ -29,7 +29,7 @@ License
 
 import { describe, expect, it } from "vitest";
 import { CATALOGUE } from "../src/case/catalogue.js";
-import { screenSoluteFor, solventScreenSearch, soluteInSearch } from "../src/ui/methods/solventScreenSeed.js";
+import { screenLinkLabel, screenSoluteFor, solventScreenSearch, soluteInSearch } from "../src/ui/methods/solventScreenSeed.js";
 
 describe("the Explorer's way into the solvent screen", () => {
   const withHansen = CATALOGUE.filter((m) => m.hasHansen).map((m) => m.name);
@@ -56,5 +56,10 @@ describe("the Explorer's way into the solvent screen", () => {
     expect(s.startsWith("?workspace=methods&tool=solvent-screen&solute=")).toBe(true);
     expect(soluteInSearch(s)).toBe("ethyl acetate");
     expect(soluteInSearch("?workspace=methods&tool=solvent-screen")).toBe("");
+  });
+  it("the link text and the address both carry the component id", () => {
+    const id = screenSoluteFor(["acetone"], CATALOGUE)!;
+    expect(screenLinkLabel(id)).toBe("Choose a solvent for acetone");
+    expect(soluteInSearch(solventScreenSearch(id))).toBe(id);
   });
 });
