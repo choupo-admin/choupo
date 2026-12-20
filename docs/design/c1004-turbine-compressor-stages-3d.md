@@ -48,7 +48,7 @@ about it (no `surge` in `src/unitOperations/rotating/` or in
 * The outlet is priced on its equilibrium state (C493,
   `IsentropicCore.H:79-94`); a pure fluid on an expansion goes through the
   state-inversion door, pairs PS and PH (`IsentropicCore.H:65-74`,
-  `IsentropicCore.cpp:360`, `:426`), and the exhaust is published with its
+  `IsentropicCore.cpp:367`, `:451`, `:468`), and the exhaust is published with its
   vapour fraction (`Turbine.cpp:186-201`).  A condensing discharge is
   announced (`Turbine.cpp:202-204`, `Compressor.cpp:218-221`); moisture above
   `maxExhaustMoisture` (default 0.12) raises an advisory that changes no
@@ -56,13 +56,13 @@ about it (no `surge` in `src/unitOperations/rotating/` or in
 * The INLET of both machines must be a vapour (`Turbine.cpp:64-78`,
   `Turbine.cpp:275-289`; `Compressor.cpp:67-83`, `:249-257`): the inlet
   enthalpy and entropy are the vapour root at (T, P)
-  (`Turbine.cpp:122-123`).
+  (`Turbine.cpp:125-126`).
 * KPIs per unit.  Turbine (`Turbine.cpp:243-266`): `W_shaft`, `W_shaft_kW`,
   `W_generated`, `W_gen_kW`, `eta_isen`, `P_in`, `P_out`, `ratio`, `T_in`,
   `T_out`, `T_out_isen`, `dT`, `dT_isen`, `dS_gen`, `F`.  Compressor
   (`Compressor.cpp:227-241`): the same plus `W_isen`, `W_isen_kW`.  The
-  turbine prints its isentropic work in the log only (`Turbine.cpp:150-151`,
-  `:172-173`), not as a KPI.
+  turbine prints its isentropic work in the log only (`Turbine.cpp:154`,
+  `:175`), not as a KPI.
 * Per stream the result carries `F`, `T`, `P`, `vf`, `H`, `H_kW`, `F_mass`
   (measured on the result JSON of the scratch runs); entropy per unit is in
   the second-law ledger (`reports/balances/entropyBalance_byUnit.csv`:
