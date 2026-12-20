@@ -1509,6 +1509,12 @@ def run_preflight_whole(wt, logdir, results):
     p, f = map(int, tally[-1])
     fails = [ln.strip() for ln in out.splitlines()
              if ln.startswith(("FAIL ", "REFUSED "))]
+    #  A gate's own detail lines may start with FAIL too and filled the 20
+    #  printed rows, hiding four red gates (2026-12-20): when the rows of
+    #  runTests' form `FAIL  <check>  (...)` match the tally, they are the list.
+    rows = [x for x in fails if re.match(r"(FAIL|REFUSED)\s+[^\s/]+\s+\(", x)]
+    if len(rows) == f:
+        fails = rows
     names = [x.split()[1] for x in fails if len(x.split()) > 1]
     if (f or rc) and not names:
         names = [f"exit {rc}"]

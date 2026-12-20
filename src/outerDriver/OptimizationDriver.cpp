@@ -42,6 +42,7 @@ License
 #include "streams/StreamOverrides.H"
 
 #include "thermo/RecordResolver.H"
+#include <algorithm>
 #include <cmath>
 #include <fstream>
 #include <iomanip>

@@ -2215,6 +2215,16 @@
       "exit": 0,
       "claim": "check_phase_transitions: OK -- arm (c): 2253 records read, 765 name solids, anchor legality holds (5 rules proved on synthesised negatives); arm (d): Gibbs-Helmholtz on the door at 3982 (record, phase, T) points, 801 refused by name, 940 skipped where a law is extrapolated, 11 liquid legs KNOWN_OPEN by name; (a) 1229 V-L points on 426 volatiles: 11 within 1.0 J/mol, 1218 KNOWN_OPEN pinned; 2 records against the real vapour, 1 of their points KNOWN_OPEN with the vapour pressure's share and the rest pinned apart; 0 S-L triple points read; (a, copies) 165 stale case copies in 4 pinned groups, 1 copies carry the datum and are judged; (b) 9 double-home minerals bounded at 0.05 log K; 61 triple points set against Psat; (e) 1084 phase heat capacities positive over their scanned range; (f) 3 dissolution crystals: H against the records, G against logK25 where there is one, S(298.15 K) printed and bounded at 2.0 J/(mol K).  NOT covered: aragonite's anchor to calcite; the sublimation check; no record was edited, the residues are PINNED, not fixed",
       "seconds": 11.7
+    },
+    "check_optimisation_answers": {
+      "exit": 0,
+      "claim": "check_optimisation_answers: OK -- the drivers solve the problem declared (bound kept with `method` omitted and through the integer enumeration, zero free variables, all-failed runs refused, a replay at another state refused, equality multipliers independent of `tol`, MADS tries every axial neighbour: 6250 runs; four published mixed-integer optima reached).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.",
+      "seconds": 23.5
+    },
+    "check_package_inputs": {
+      "exit": 0,
+      "claim": "check_package_inputs: OK -- shortcutColumn closes the first law on a feed at its own equilibrium (6 feeds), a component without Tc or Pc is refused by Chung and Eucken at any fraction, a pair declared twice or of one component is refused (3 equations of state, NRTL), and a pair by name keeps the origin, span and warning of its record (NRTL, Wilson, UNIQUAC).  NOT CHECKED: whether the data are right, other transport models.",
+      "seconds": 2.8
     }
   }
 }
