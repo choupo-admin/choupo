@@ -271,6 +271,16 @@ ENTRIES = [
        [PY, "bin/curate/c665_curves.py"],
        [PY, "bin/curate/c665_curves.py", "--check"], "build",
        note="C665 K3: recorded native runs (pipe flow sweeps, stirred-tank volume sweep) the chapter orders-of-magnitude draws; needs the built engine"),
+    _e("waterSaturationCurve", ["gui/src/case/waterSaturationCurve.json"],
+       [PY, "bin/curate/c633_water_saturation.py"],
+       [PY, "bin/curate/c633_water_saturation.py", "--check"], "build",
+       note="C633 criterion 6 (A2, A4): recorded native runs of the steam tables' saturation line the chapters "
+            "fault-diagnosis and utilities-heat-quality read at the position of a control; needs the built engine"),
+    _e("bjerrumDaviesRecorded", ["gui/src/ui/methods/bjerrumDaviesRecorded.json"],
+       [PY, "bin/curate/c633_davies_rows.py"],
+       [PY, "bin/curate/c633_davies_rows.py", "--check"], "build",
+       note="C633 criterion 6 (A7, D3): one recorded native run of bjerrum01_carbonate_pH with the chloride of four "
+            "acid beakers changed; the activity coefficients Example 7 of the chapter bjerrum reads; needs the built engine"),
     _e("twoRoomsDecisionRecorded", ["gui/src/ui/methods/twoRoomsDecisionRecorded.json"],
        [PY, "bin/curate/c535_two_rooms_decision.py"],
        [PY, "bin/curate/c535_two_rooms_decision.py", "--check"], "build",
@@ -298,6 +308,12 @@ ENTRIES = [
        [PY, "bin/curate/gen_unit_acceptance_docs.py", "--check"], "build",
        note="the same lists as the unit-ops.md regions, for the GUI's Model "
             "tab; one generator writes both"),
+    _e("columnNetworkTex", ["docs/theoryGuide-columnNetworkTables.tex"],
+       [PY, "bin/curate/c560_column_network_tex.py"],
+       [PY, "bin/curate/c560_column_network_tex.py", "--check"], "pre",
+       note="C560: the five tables of the Theory Guide chapter ch:column-network, "
+            "from gui/src/case/columnNetworkRecorded.json; a re-record of the "
+            "engine runs cannot leave the guide on the old numbers"),
     _e("unitAcceptanceTex", ["docs/theoryGuide-unitAcceptanceTable.tex"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py", "--check"], "build",

@@ -69,10 +69,11 @@ describe("the boiling temperature at a steam record's pressure (C633 criterion 6
     }
     expect(tsatAtRecordPressure("dowthermA")).toBeNull();
   });
-  it("one quantity, one value: the page's inversion (the header-pressure controls) is within 0.02 K of the engine's row", () => {
-    //  two formulations of one saturation line: the Wagner form of the water record against IAPWS-IF97
+  it("one quantity, one value: the header-pressure controls read the same saturation line within 1 mK of the engine's row", () => {
+    //  both are the steam tables (IAPWS-IF97): the golden Tsat_K of an isobar against the recorded saturation rows
+    //  read between two adjacent rows 1 K apart (gui/src/case/waterSaturation.ts)
     for (const l of STEAM_LEVELS)
-      expect(Math.abs((tsatWater(l.recordP_bar! * 1e5) as number) - l.tsatAtRecordP)).toBeLessThan(0.02);
+      expect(Math.abs((tsatWater(l.recordP_bar! * 1e5) as number) - l.tsatAtRecordP)).toBeLessThan(1e-3);
   });
   it("the tool's Example 3 reads the engine's row and no longer the page's inversion", () => {
     const tool = readFileSync(resolve(ROOT, "gui/src/ui/methods/UtilitiesHeatQualityTool.tsx"), "utf8");

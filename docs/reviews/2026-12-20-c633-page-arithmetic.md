@@ -49,7 +49,7 @@ a table from a module that imports one function of it.  A module five or more ch
 
 ## 3. Findings (what was read)
 
-Counts: **A 8** (1 fixed here), **B 6**, **C 21** chapter groups, **D 3** (2 fixed or labelled here, 1 open),
+Counts: **A 8** (1 fixed in the first slice, 3 fixed and 1 held by a test in the second; A3, A6, A8 open), **B 6**, **C 21** chapter groups, **D 3** (all fixed or labelled),
 **G 22** functions of the 31 undeclared.
 
 ### A: the engine already publishes it
@@ -57,12 +57,12 @@ Counts: **A 8** (1 fixed here), **B 6**, **C 21** chapter groups, **D 3** (2 fix
 | # | chapter | page site | what it computes | engine home | state |
 |---|---|---|---|---|---|
 | A1 | utilities-heat-quality, Example 3 | `UtilitiesHeatQualityTool.tsx:282` (was `tsatWater`) | boiling temperature of water at the pressure of the three steam records | `SteamTables.cpp:284-285`, diagnostic `Tsat_K` of an isobar | **FIXED**: three operations added to `steamLevels01_utility_ladder_supercritical`, rows read through `utilitiesHeatFacts.ts` |
-| A2 | utilities-heat-quality, Examples 4 and 9 | `utilitiesHeatMath.ts:152`; `UtilitiesHeatQualityTool.tsx:313`, `:559` | the same temperature at a pressure set by a control | the same diagnostic | open: needs a live `choupoProps` run per control, or a recorded `Tsat(P)` curve; marked `page` today; a test now holds the page's inversion within 0.02 K of the engine's three rows |
+| A2 | utilities-heat-quality, Examples 4 and 9 | `utilitiesHeatMath.ts:152`; `UtilitiesHeatQualityTool.tsx:313`, `:559` | the same temperature at a pressure set by a control | the same diagnostic | **FIXED** (second slice): the controls read the engine's recorded saturation line (`bin/curate/c633_water_saturation.py`, `gui/src/case/waterSaturation.ts`); between two adjacent rows 1 K apart one declared page step; held within 1 mK of the three golden `Tsat_K` rows |
 | A3 | utilities-heat-quality, the exchanger example | `utilitiesHeatMath.ts:187` (`lmtd`), `:199` (`exchanger`) | one counter-current exchanger: heat recovered, LMTD, area from Q = U A LMTD at constant heat-capacity flows | the `heatExchanger` unit (the witness `heatExchanger01_water_water` runs live in `EpsilonNtuTool.tsx`) | open: a live run of that witness with the controls as overrides; marked `page` |
-| A4 | fault-diagnosis, the opening story | `faultDiagnosisMath.ts:124` (`psatWater`), `:134` (`absoluteHumidity`); `FaultDiagnosisTool.tsx:116-118`; `FaultFigures.tsx:173-176`, `:502` | saturation pressure of water (Wagner form, coefficients of `water.dat`) and the vapour density at the story's fixed temperatures | `propertyPoint` prints `Psat`; `steamTables` prints psat | open: a small props case at the story's temperatures and a generated table; the page's origin is `page` and a test reads the record |
-| A5 | gas-line, flow-in-a-line | `gasLine.ts:85` (`churchill`), `:110` (`gasState`), `:127` (`pExact`), `:139`, `:182` | friction factor, pressure profile, choking pressure and longest line of an isothermal gas line as the flow and length controls move | `Pipe.cpp:217` (`solveGasLine`), `FrictionFactorCorrelation.cpp:286` | open: held to the golden of `pipe09_isothermal_gas_line` at the defaults only; off the defaults the number is the page's.  The friction factor against Reynolds of this very case is already recorded (`gui/src/case/ordersOfMagnitudeCurves.json`, C665): the chart of f can read it; P(x) needs a live run with two overrides |
+| A4 | fault-diagnosis, the opening story | `faultDiagnosisMath.ts:124` (`psatWater`), `:134` (`absoluteHumidity`); `FaultDiagnosisTool.tsx:116-118`; `FaultFigures.tsx:173-176`, `:502` | saturation pressure of water (Wagner form, coefficients of `water.dat`) and the vapour density at the story's fixed temperatures | `propertyPoint` prints `Psat`; `steamTables` prints psat | **FIXED** (second slice): `psatWater` reads the same recorded rows (one per 0.1 K over the room temperatures; the story's two sensors sit on rows); the vapour density from it stays the page's ideal-gas step, marked |
+| A5 | gas-line, flow-in-a-line | `gasLine.ts:85` (`churchill`), `:110` (`gasState`), `:127` (`pExact`), `:139`, `:182` | friction factor, pressure profile, choking pressure and longest line of an isothermal gas line as the flow and length controls move | `Pipe.cpp:217` (`solveGasLine`), `FrictionFactorCorrelation.cpp:286` | **HELD** (second slice): a test holds the page's Re and f to the engine's recorded rows at eight flows (1e-6); P(x) off the defaults stays the page's, a live run with two overrides is open |
 | A6 | overpressure | `overpressure.ts:278-368` (`criticalCoefficient`, `gasArea`, `liquidArea`, `fireHeatInput`) | relief areas for gas, liquid and fire | `ReliefArithmetic.H:124-155`, the `reliefValve` sizer | open: the two homes are held equal by `bin/curate/check_relief_valve.py`; the sizer runs in one shipped case (`plant/ammoniaPEQ03_basicDesign`), none of the chapter's two witnesses is a flowsheet (request R4) |
-| A7 | bjerrum, Example 7 | `bjerrumBench.ts:199` (`daviesGamma`, A = 0.51 typed); `BjerrumTool.tsx:638` | Davies activity coefficients at ionic strengths the witness does not run | `SpeciationSolver.H:638` (`daviesA`), `gamma_*` diagnostics of a speciation | open: rows of the witness at the table's ionic strengths (a case edit and a record); marked `page`, the mark names the engine function |
+| A7 | bjerrum, Example 7 | `bjerrumBench.ts:199` (`daviesGamma`, A = 0.51 typed); `BjerrumTool.tsx:638` | Davies activity coefficients at ionic strengths the witness does not run | `SpeciationSolver.H:638` (`daviesA`), `gamma_*` diagnostics of a speciation | **FIXED** (second slice): Example 7 reads the engine's `I`, `gamma_HCO3`, `gamma_CO3` from one recorded run of the witness with the chloride of four acid beakers changed (`bin/curate/c633_davies_rows.py`); `daviesGamma` is deleted |
 | A8 | property-origins | `propertyOriginsJoback.ts:220` (`antoinePsat_bar`); `PropertyOriginsTool.tsx:265` | vapour pressure from the record's Antoine coefficients | `propertyPoint` prints `Psat` of the same record | open: one more operation in the chapter's live case; marked `page` |
 
 ### B: no engine output today (requests in section 5)
@@ -105,7 +105,7 @@ UF plant models of the virtual laboratory) are C-method by construction.
 |---|---|---|---|
 | D1 | `faultDiagnosisMath.ts:120` | water's molar mass typed as 0.01801528 kg/mol while the record the same file says it follows carries `MW 18.015` (`data/standards/components/water.dat:68`) and six other modules use 18.015: one quantity, two values (1.6e-5 relative; the old test allowed 0.002 g/mol) | **FIXED**: 0.018015, test holds it equal to the record |
 | D2 | `KnowKTool.tsx:576` | the row "k of the engine's law at T (Reaction.cpp, modifiedArrheniusRate)" reads as an engine number; the page evaluates it | **LABELLED**: the row says it is evaluated on the page from the announced A, Ea and the record's b.  Lines `:196` and `:612` print the same number under the Example's `page` mark (not relabelled) |
-| D3 | `bjerrumBench.ts:199` | Davies' A typed as 0.51 with the engine function named beside it; the engine's `daviesA(T)` is a function of temperature, the page's a constant at 298.15 K | open: said in the mark ("A = 0.51 at 298.15 K"); goes with A7 |
+| D3 | `bjerrumBench.ts:199` | Davies' A typed as 0.51 with the engine function named beside it; the engine's `daviesA(T)` is a function of temperature, the page's a constant at 298.15 K | **FIXED** with A7: the page types no A; a test finds the engine's A in the rows (0.51 to two decimals at the case's temperature) |
 
 No chapter draws page arithmetic without `page` in its registry origins (0 of 115), and no panel read lacked its mark.
 
@@ -130,6 +130,21 @@ builders).  5 are numeric or signal generators (`faultSignals.ts:58`, `:86`; `te
    Main re-records the case on the built tree.
 2. D1: `faultDiagnosisMath.ts:120`, test tightened.
 3. D2: the label of `KnowKTool.tsx:576`.
+
+## 4b. What was changed in the second slice (2026-12-20)
+
+1. A2, A4: `bin/curate/c633_water_saturation.py` records the steam tables' saturation line from native runs of a
+   scratch copy of `steam05_rigid_tank_isochore` into `gui/src/case/waterSaturationCurve.json`;
+   `gui/src/case/waterSaturation.ts` is the one home; `psatWater` and `tsatWater` read it; `tests/waterSaturation.test.ts`.
+2. A7, D3: `bin/curate/c633_davies_rows.py` into `gui/src/ui/methods/bjerrumDaviesRecorded.json`; Example 7 of
+   `BjerrumTool.tsx` reads it.  The rows are a strong acid: the engine's ionic strength is 0.461 mol/kg where 0.5 mol/kg
+   of chloride was set.
+3. A5: `tests/gasLine.test.ts` holds the flow control to the recorded rows of `ordersOfMagnitudeCurves.json`.
+4. Both recorders ran the primary checkout's `choupoProps`; their `--check` is a build-stage entry of
+   `generated_artefacts.py`.
+5. Still open: A3 (a live run of `heatExchanger01_water_water` with the controls as overrides; the example's streams
+   are constant heat-capacity flows the page declares, so the switch is a rewrite of the example), A6 (R4), A8 (one
+   more operation in `estimate_acetone` and a record on a built tree), the P(x) of A5.
 
 ## 5. Requests to Main (engine)
 

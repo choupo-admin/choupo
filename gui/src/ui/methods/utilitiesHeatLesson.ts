@@ -23,10 +23,13 @@
   sections in this order, worked examples where their quantity is defined,
   the problems last.
 
-  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The page runs no engine case.
+  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The page reads recorded
+  engine rows and runs nothing live.
   Its numbers are (1) the page's closed forms (utilitiesHeatMath.ts), (2) the
-  saturation temperature of water from the Wagner form of IAPWS SR1-86 that
-  the engine's water record carries, inverted by the page, and (3) values
+  saturation temperature of water at a pressure set by a control, read from
+  the engine's recorded saturation line (gui/src/case/waterSaturation.ts:
+  rows of the steam tables, the value between two adjacent rows the page's
+  one declared step), and (3) values
   transcribed from tracked records, each with its file: the nine heating and
   cooling records of data/standards/utilities/ and the Tb and Tc of seven
   component records.  The engine's selection rule was read in
@@ -153,10 +156,12 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
     title: "Steam",
     body: "Steam is the usual heating medium from about 100 °C to about 250 °C because it condenses at "
       + "one temperature and gives up a large {@latent-heat|latent heat}.  The temperature of a steam level is the "
-      + "{@saturation|saturation temperature} of water at the header pressure.  At a pressure set with a control the page obtains it by inverting, by "
-      + "bisection, the {@vapour-pressure|vapour-pressure} equation of the engine's water record "
+      + "{@saturation|saturation temperature} of water at the header pressure.  At a pressure set with a control the page reads it from the "
+      + "engine's recorded saturation line: rows of the steam tables written by a recorded run of "
+      + "tutorials/props/steam/steam05_rigid_tank_isochore, with the value between two adjacent rows taken linear in the "
+      + "logarithm of the {@vapour-pressure|vapour pressure} against the reciprocal temperature.  The engine's water record "
       + "(data/standards/components/water.dat: the Wagner form of IAPWS SR1-86, reduced by 647.096 K "
-      + "and 22.064 MPa), valid from the {@triple-point|triple point}, 273.16 K, to the {@critical-point|critical point}.  The "
+      + "and 22.064 MPa) is valid from the {@triple-point|triple point}, 273.16 K, to the {@critical-point|critical point}.  The "
       + "catalogue's three steam records carry their temperatures as typed values: steamLP 2.5 bar and "
       + "400.3 K, steamMP 11 bar and 457.2 K, steamHP 41 bar and 525 K.  The engine's allocation reads "
       + "those values and does not recompute them from the pressure; Example 3 sets beside them the "
@@ -454,7 +459,7 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
       "The heat-transfer coefficient of the exchanger",
     ],
     correct: 0,
-    feedback: "Steam condenses at one temperature for a given pressure, the saturation temperature; the page inverts the Wagner equation of the engine's water record for it (section Steam).",
+    feedback: "Steam condenses at one temperature for a given pressure, the saturation temperature; the page reads it from the engine's recorded saturation line of the steam tables (section Steam).",
   },
   {
     id: "why-pure-water", steps: [10],

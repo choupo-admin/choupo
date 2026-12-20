@@ -99,7 +99,7 @@ export const FAULT_DIAGNOSIS_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\Delta\\varphi", means: "how much lower the sensor reads than the room, in points of relative humidity" },
       { sym: "\\varphi", means: "the room's relative humidity, as a fraction" },
-      { sym: "p_{\\mathrm{sat}}", means: "{@saturation|saturation pressure} of water at the given temperature, from the Wagner equation of the Choupo water record", unit: "Pa" },
+      { sym: "p_{\\mathrm{sat}}", means: "{@saturation|saturation pressure} of water at the given temperature, read from the engine's recorded saturation line (steam tables)", unit: "Pa" },
       { sym: "T", means: "the room's temperature", unit: "C" },
       { sym: "\\Delta T", means: "how much the unit warms the air at its sensor", unit: "K" },
     ],

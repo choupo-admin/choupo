@@ -23,10 +23,10 @@
   and reads the section titled by the medium or the quantity wanted.
 
   EVERY NUMBER is (1) the page's closed-form arithmetic (utilitiesHeatMath.ts),
-  (2) a saturation temperature of water from the Wagner equation of the
-  engine's water record, inverted by the page, or (3) a value transcribed from
+  (2) a saturation temperature of water read from the engine's recorded
+  saturation line (gui/src/case/waterSaturation.ts), or (3) a value transcribed from
   a tracked record that the cell names (data/standards/utilities/,
-  data/standards/components/).  The page runs no engine case; its choice of a
+  data/standards/components/).  The page reads recorded engine rows; its choice of a
   level restates UtilityCatalogue::canServe and ::pickForDuty and says so.
   No price: worth is work per unit of heat or of cold.
 \*---------------------------------------------------------------------------*/
@@ -44,6 +44,7 @@ import {
   latentHeat, relGap, steamRow, tsatAtRecordPressure,
 } from "./utilitiesHeatFacts.js";
 import table from "./utilitiesHeatTable.json";
+import { SATURATION_RANGE, SATURATION_WITNESS } from "../../case/waterSaturation.js";
 import {
   ENGINE_DTMIN_DEFAULT, KELVIN, REFRIGERANTS, UTILITY_LEVELS, WATER_CRITICAL, canCondenseAt, canServe,
   carnotFactor, coldPrice, coldestEvaporator, exchanger, heatPumpPrice, levelMargin, pickForDuty, tsatWater,
@@ -317,17 +318,18 @@ function LadderCard(): JSX.Element {
     return t === null ? null : t - KELVIN;
   };
   const rungs: Rung[] = [
-    { name: "LP steam", tC: sat(pLp), basis: "computed: saturation at the pressure set" },
-    { name: "MP steam", tC: sat(pMp), basis: "computed: saturation at the pressure set" },
-    { name: "HP steam", tC: sat(pHp), basis: "computed: saturation at the pressure set" },
+    { name: "LP steam", tC: sat(pLp), basis: "engine rows: saturation at the pressure set" },
+    { name: "MP steam", tC: sat(pMp), basis: "engine rows: saturation at the pressure set" },
+    { name: "HP steam", tC: sat(pHp), basis: "engine rows: saturation at the pressure set" },
     { name: "thermal oil", tC: oilC, basis: "input" },
     { name: "fired heater", tC: fireC, basis: "input" },
   ];
   const worth = (r: Rung): number | null => (r.tC === null ? null : carnotFactor(r.tC + KELVIN, T0));
   return (
     <Example n={4} title="Work-equivalent of heat at chosen header pressures and at two higher levels">
-      <OriginMark of={["page", "assumption"]}
-        arithmetic="steam: T_sat by inversion of the Wagner equation at the header pressure; work-equivalent = 1 − T0/T per kW of heat"
+      <OriginMark of={["engine", "page", "assumption"]}
+        run={{ mode: "recorded", case: SATURATION_WITNESS, commit: "recorded rows" }}
+        arithmetic="steam: T_sat read between the two adjacent rows of the engine's recorded saturation line (steam tables, rows 1 K apart, ln p linear in 1/T); work-equivalent = 1 − T0/T per kW of heat"
         set={["the three header pressures", "the oil and fired-heater temperatures", "the ambient temperature T0"]}
         note="the work-equivalent is exergy per unit of heat, not a price" />
       <Box style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
@@ -563,10 +565,11 @@ function SteamCard(): JSX.Element {
   const eta = (tC: number): number => carnotFactor(tC + KELVIN, tSinkC + KELVIN);
   return (
     <Example n={9} title="Subcritical or supercritical boiler, and the Carnot bound of its steam">
-      <OriginMark of={["page", "assumption"]}
-        arithmetic="supercritical when the pressure exceeds the critical pressure; otherwise T_sat by inversion of the Wagner equation; bound = 1 − T_sink/T_steam"
+      <OriginMark of={["engine", "page", "assumption"]}
+        run={{ mode: "recorded", case: SATURATION_WITNESS, commit: "recorded rows" }}
+        arithmetic="supercritical when the pressure exceeds the critical pressure; otherwise T_sat read between the two adjacent rows of the engine's recorded saturation line (steam tables); bound = 1 − T_sink/T_steam"
         set={["the boiler pressure", "the steam temperature", "the heat-rejection temperature"]}
-        note="the critical constants are those of the Wagner (IAPWS) equation of the engine's water record; the Carnot bound is not a cycle efficiency" />
+        note="the critical constants are those of the engine's water record; the Carnot bound is an upper limit, above any cycle efficiency" />
       <Box style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
         <Num id="steam-p" label="boiler pressure, MPa" value={pMPa} min={0.1} max={35} step={0.5} onChange={setPMPa} />
         <Num id="steam-T" label="steam temperature, °C" value={tSteamC} min={200} max={700} step={10} onChange={setTSteamC} />
@@ -575,7 +578,9 @@ function SteamCard(): JSX.Element {
       <Table withTableBorder fz="xs" w="auto">
         <Table.Tbody>
           <Table.Tr><Table.Td>critical point of water</Table.Td><Table.Td>{g4(crit.T)} K, {g4(crit.P / 1e6)} MPa</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>at the pressure set</Table.Td><Table.Td>{sup ? "supercritical: the water does not boil, and a drum and its blowdown do not apply" : `subcritical: boils at ${g3((tsat ?? NaN) - KELVIN)} °C`}</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>at the pressure set</Table.Td><Table.Td>{sup ? "supercritical: the water does not boil, and a drum and its blowdown do not apply" : (tsat === null
+            ? `subcritical: boils between ${g4(SATURATION_RANGE.Tmax - KELVIN)} °C (the last recorded row) and the critical temperature`
+            : `subcritical: boils at ${g3(tsat - KELVIN)} °C`)}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>Carnot bound at the steam temperature set</Table.Td><Table.Td>{g3(eta(tSteamC))}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>Carnot bound with the steam 100 K hotter</Table.Td><Table.Td>{g3(eta(tSteamC + 100))}</Table.Td></Table.Tr>
         </Table.Tbody>
