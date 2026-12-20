@@ -74,13 +74,15 @@ import { Alert, Box, Group, Loader, Slider, Stack, Text, Title }
   from "@mantine/core";
 
 import { useMethodRun, type DictOverride } from "../../case/methodRun.js";
-import { Tex } from "./lessonStep.js";
+import { Tex, TexText } from "./lessonStep.js";
+import {
+  PARAGRAPH, EXERGY_OPENING, WHAT_IS_EXERGY_LIMITS, WHAT_IS_EXERGY_QUIZ, WHAT_IS_EXERGY_STEPS,
+} from "./whatIsExergyLesson.js";
+export { WHAT_IS_EXERGY_LIMITS, WHAT_IS_EXERGY_QUIZ, WHAT_IS_EXERGY_STEPS } from "./whatIsExergyLesson.js";
 import { OriginMark } from "./origin.js";
-import type { QuizQuestion } from "./lessonQuiz.js";
 import {
   LessonDocument, type LessonBlock, type LessonDoc, type Piece,
 } from "./lessonDocument.js";
-import type { LessonLimit } from "./lessonStep.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
@@ -473,173 +475,10 @@ function GouyStodolaKnob() {
 
 // ---- the chapter ------------------------------------------------------------
 
-/** The chapter's sections, as the problems point back to them (by title). */
-export const WHAT_IS_EXERGY_STEPS: readonly { n: number; title: string }[] = [
-  { n: 1, title: "Physical exergy of a stream" },
-  { n: 2, title: "Dead state" },
-  { n: 3, title: "Exergy of heat" },
-  { n: 4, title: "Exergy destruction" },
-  { n: 5, title: "Second-law efficiency" },
-  { n: 6, title: "Chemical, kinetic and potential exergy" },
-];
 const titleOf = (n: number): string => WHAT_IS_EXERGY_STEPS.find((s) => s.n === n)!.title;
-
-export const WHAT_IS_EXERGY_QUIZ: readonly QuizQuestion[] = [
-  {
-    id: "same-heat", steps: [3],
-    q: "Two reservoirs each supply 100 kJ of heat; the environment is at "
-      + "300 K.  One reservoir is at 600 K and the other at 350 K.  Which "
-      + "heat has the larger exergy?",
-    options: [
-      "The heat at 350 K, since the reservoir is closer to the environment",
-      "Both equally, because the energy supplied is the same",
-      "The heat at 600 K: 50 kJ against about 14.3 kJ",
-      "It depends on the design of the heat engine, not on the temperatures",
-    ],
-    correct: 2,
-    hint: "Evaluate the Carnot factor 1 - T0/T at each reservoir temperature.",
-    hintStep: 3,
-    feedback: "Heat received at T brings the entropy Q/T, which must be "
-      + "passed on to the environment at T0, so the work obtainable is at "
-      + "most Q(1 - T0/T): 100(1 - 300/600) = 50 kJ and 100(1 - 300/350) = "
-      + "14.3 kJ.  The energy is the same; its exergy is not.",
-  },
-  {
-    id: "declared-environment", steps: [2],
-    q: "Why does the exergy operation require the case to declare a dead "
-      + "state, instead of assuming one?",
-    options: [
-      "Because the exergy of a stream is a property of the stream alone",
-      "Because an exergy is a statement about a state and an environment, "
-        + "and the environment is a fact of the site, not of the engine",
-      "Because the dead state fixes the stream's composition",
-      "Because the enthalpy datum needs it",
-    ],
-    correct: 1,
-    hint: "The same heat is worth more work against a winter environment than against a summer one.",
-    hintStep: 2,
-    feedback: "T0 (and P0 for a stream) is a declaration, not a constant of "
-      + "nature: the same state has a different exergy against a different "
-      + "environment.  The property operation stops without the block; the "
-      + "exergy balance of a steady run takes 298.15 K unless the case "
-      + "declares another value, and prints the value it used.",
-  },
-  {
-    id: "compressed-gas", steps: [1],
-    q: "An ideal gas is at the environment temperature T0 and at twice "
-      + "the environment pressure.  Which term carries its physical exergy?",
-    options: [
-      "The enthalpy term, which is above the dead-state value",
-      "Its temperature, which is above the dead-state value",
-      "The entropy term alone: h equals h0 and s is below s0, so "
-        + "b = R T0 ln(P/P0)",
-      "Neither: its exergy is zero because its temperature equals T0",
-    ],
-    correct: 2,
-    hint: "The enthalpy of an ideal gas depends on temperature alone.",
-    hintStep: 1,
-    feedback: "The enthalpy of an ideal gas depends on temperature alone, "
-      + "so h - h0 is zero, while T0(s - s0) = -R T0 ln(P/P0) is negative: "
-      + "the stream absorbs heat from the environment on its reversible "
-      + "path to the dead state, and that heat leaves as work.",
-  },
-  {
-    id: "destroyed", steps: [4],
-    q: "A real compressor generates entropy S_gen.  What does the "
-      + "Gouy-Stodola relation state?",
-    options: [
-      "Energy is destroyed in proportion to S_gen",
-      "Exergy equal to T0 times S_gen is destroyed, while energy is "
-        + "conserved",
-      "S_gen is recovered as heat in the next unit",
-      "The exergy destroyed is independent of the environment temperature",
-    ],
-    correct: 1,
-    hint: "Compare the energy balance and the exergy balance of the same machine.",
-    hintStep: 4,
-    feedback: "The exergy destroyed is T0 S_gen, in energy units, relative "
-      + "to the declared environment.  The energy balance of the machine "
-      + "is unchanged: the work that was not recovered leaves as a hotter "
-      + "outlet stream.",
-  },
-  {
-    id: "second-law-efficiency", steps: [5], origins: ["engine", "page"],
-    q: "An adiabatic compressor is supplied 10 kW of shaft power; its "
-      + "exergy balance shows 1.26 kW destroyed and its isentropic "
-      + "efficiency is 0.75.  What is its second-law efficiency?",
-    options: [
-      "0.75, the isentropic efficiency under another name",
-      "0.874: one minus the exergy destroyed over the work supplied",
-      "0.126, the exergy destroyed over the work supplied",
-      "1, because an adiabatic machine loses no heat",
-    ],
-    correct: 1,
-    hint: "The work above the isentropic work heats the outlet stream, and a hotter stream carries exergy.",
-    hintStep: 5,
-    feedback: "The efficiency is 1 - 1.26/10 = 0.874.  It is above the "
-      + "isentropic efficiency because the 2.5 kW in excess of the "
-      + "isentropic work is not all destroyed: it raises the outlet "
-      + "temperature, and part of it remains in the stream as exergy.",
-  },
-];
-
-export const WHAT_IS_EXERGY_LIMITS: readonly LessonLimit[] = [
-  {
-    id: "physical-only",
-    title: "Physical exergy only",
-    body: "Chemical, kinetic and potential exergy are outside every number "
-      + "of this chapter.  A stream at (T0, P0) with a composition different "
-      + "from the environment's has zero physical exergy and a chemical "
-      + "exergy this chapter does not evaluate.",
-  },
-  {
-    id: "one-phase",
-    title: "Single-phase evaluation",
-    body: "The exergy operation evaluates the enthalpy and the entropy at "
-      + "(T, P, z) and at (T0, P0, z) and performs no phase-equilibrium "
-      + "calculation of its own.  The controls of the table stay where the "
-      + "air stream is one gas phase.",
-  },
-  {
-    id: "model",
-    title: "Dependence on the thermodynamic model",
-    body: "The table is the answer of the case's SRK package with the "
-      + "catalogue's ideal-gas heat capacities.  Nothing in it is compared "
-      + "with a measurement; the agreement of the re-addition with the "
-      + "engine's total is arithmetic.",
-  },
-  {
-    id: "recorded",
-    title: "Recorded compressor run",
-    body: "Examples 5 and 6 quote compressor01_air: its dS_gen from the "
-      + "case's golden record and its exergy-balance row from a run of the "
-      + "engine at the commit named beside it.  They do not follow the "
-      + "controls of the table, and the compressor case uses its own "
-      + "property package.",
-  },
-  {
-    id: "lower-bound",
-    title: "Lower bound on the exergy destroyed with heat transfer",
-    body: "The exergy balance of a steady run takes each heat at the stream "
-      + "temperature of the unit that favours it (received at the hottest "
-      + "stream, rejected at the coldest), because a case declares a duty "
-      + "and not the temperature of its source.  A real source is hotter and "
-      + "a real sink colder, so the real destruction is larger.",
-  },
-];
-
-const EXERGY_OPENING =
-  "Exergy is the maximum useful work obtainable when a system, or a transfer of energy, is brought "
-  + "reversibly to equilibrium with a specified environment, the dead state, at temperature \\(T_0\\) and "
-  + "pressure \\(P_0\\).  Heat \\(Q\\) exchanged at temperature \\(T\\) carries the exergy "
-  + "\\(Q\\,(1 - T_0/T)\\); a flowing stream carries the physical exergy "
-  + "\\(b_{\\mathrm{ph}} = (h - h_0) - T_0\\,(s - s_0)\\), in J/mol, with \\(h_0\\) and \\(s_0\\) evaluated at "
-  + "\\((T_0, P_0)\\) and the stream's own composition.  Energy is conserved and exergy is not: an "
-  + "irreversible process destroys \\(T_0\\,S_{\\mathrm{gen}}\\) (the Gouy-Stodola relation), and the "
-  + "second-law efficiency of a unit is the fraction of the exergy supplied to it that is not destroyed.  "
-  + "The engine evaluates \\(b_{\\mathrm{ph}}\\) in the exergy property operation, against a dead state the "
-  + "case declares, and writes an exergy balance of every unit of a steady run.  The table below is that "
-  + "operation on a stream of air, run in this browser.";
+/** Paragraph k of section n, as the lesson module holds it. */
+const para = (n: number, k: number): string =>
+  WHAT_IS_EXERGY_STEPS.find((s) => s.n === n)!.body.split(PARAGRAPH)[k]!;
 
 /** The sections of the chapter, as data: the engine's table first, then one
  *  section per quantity.  Exported so a test can read the sequence. */
@@ -685,23 +524,13 @@ export function WhatIsExergyTool(): JSX.Element {
   const stream = (
     <Stack gap="sm">
       <Para>
-        <strong>Definition.</strong> The physical (thermo-mechanical) flow
-        exergy of a stream is the maximum useful work obtainable as the
-        flowing stream is brought reversibly to <M t="(T_0, P_0)" />,
-        exchanging heat with the environment at <M t="T_0" /> only and
-        with its composition held fixed:
+        <strong>Definition.</strong>{" "}
+        <TexText text={para(1, 0)} />
       </Para>
       <Tex mode="display"
         src="b_{\mathrm{ph}} = (h - h_0) - T_0\,(s - s_0)" />
       <Para>
-        with <M t="b_{\mathrm{ph}}" />, <M t="h" /> in J/mol and{" "}
-        <M t="s" /> in J/(mol·K) on one basis (molar here), and{" "}
-        <M t="h_0" />, <M t="s_0" /> the enthalpy and entropy at{" "}
-        <M t="(T_0, P_0)" /> with the stream’s own composition.  It follows
-        from the energy and entropy balances of a steady reversible device
-        between the stream’s state and the dead state: the work is{" "}
-        <M t="h - h_0" /> less the heat <M t="T_0\,(s - s_0)" /> exchanged
-        with the environment.
+        <TexText text={para(1, 1)} />
       </Para>
       <Para>
         <strong>As the engine evaluates it.</strong> The exergy property
@@ -718,34 +547,21 @@ export function WhatIsExergyTool(): JSX.Element {
         The operation performs no phase-equilibrium calculation of its own.
       </Para>
       <Para>
-        <strong>The textbook closed form.</strong> For an ideal gas of
-        constant heat capacity <M t="c_p" />,
+        <strong>The textbook closed form.</strong>{" "}
+        <TexText text={para(1, 2)} />
       </Para>
       <Tex mode="display"
         src="b_{\mathrm{ph}} = c_p\left[(T - T_0) - T_0 \ln\frac{T}{T_0}\right] + R\,T_0 \ln\frac{P}{P_0}" />
       <Para>
-        with <M t="R" /> the gas constant.  The first bracket is zero at{" "}
-        <M t="T = T_0" /> and positive on both sides of it; the second term
-        has the sign of <M t="P - P_0" />.  The engine does not use this
-        form: its number differs from it by the temperature dependence of{" "}
-        <M t="c_p" /> and by the residual of the equation of state
-        (Example 2).
+        <TexText text={para(1, 3)} />
       </Para>
       <Para>
         <strong>Sign of the entropy term.</strong>{" "}
-        <M t="T_0\,(s - s_0)" /> is the heat the stream exchanges with the
-        environment on its reversible path to the dead state.  Positive, it
-        is rejected to the environment and <M t="b_{\mathrm{ph}}" /> is
-        smaller than the enthalpy drop.  Negative, the stream absorbs heat
-        from the environment and the work exceeds the enthalpy drop.  It is
-        not always a loss.
+        <TexText text={para(1, 4)} />
       </Para>
       <Para>
-        <strong>Sign of the flow exergy.</strong> Unlike the exergy of a
-        closed system, the flow exergy of a stream is negative where the
-        pressure term outweighs the thermal one below <M t="P_0" />: work must
-        be supplied to discharge a sub-atmospheric stream into the
-        environment.  The table shows it at 250 K and 0.5 bar.
+        <strong>Sign of the flow exergy.</strong>{" "}
+        <TexText text={para(1, 5)} />
       </Para>
       <Example n={1} title="The stream of the table, term by term">
         {lg ? (
@@ -811,15 +627,8 @@ export function WhatIsExergyTool(): JSX.Element {
   const dead = (
     <Stack gap="sm">
       <Para>
-        <strong>Definition.</strong> The dead state is the state of
-        equilibrium with the environment.  The <em>restricted dead state</em>
-        {" "}is thermal and mechanical equilibrium only: the stream at{" "}
-        <M t="(T_0, P_0)" /> with its composition held fixed.  The complete
-        dead state adds chemical equilibrium with an environment of declared
-        composition.  <M t="T_0" /> and <M t="P_0" /> are not constants of
-        nature: they are the temperature and pressure of the surroundings
-        the process finally exchanges with, and the same state has a
-        different exergy at another site or season.
+        <strong>Definition.</strong>{" "}
+        <TexText text={para(2, 0)} />
       </Para>
       <Para>
         <strong>As the engine takes it.</strong> The property operation and
@@ -871,42 +680,21 @@ export function WhatIsExergyTool(): JSX.Element {
   const heat = (
     <Stack gap="sm">
       <Para>
-        <strong>Definition.</strong> Heat <M t="Q" /> received reversibly at
-        temperature <M t="T" /> brings the entropy <M t="Q/T" /> (the
-        transfer term of the entropy balance).  Work carries none, so a
-        cyclic device that converts this heat to work must pass that entropy
-        on to the environment at <M t="T_0" />, as heat{" "}
-        <M t="T_0\,Q/T" />.  The remainder is the most work obtainable:
+        <strong>Definition.</strong>{" "}
+        <TexText text={para(3, 0)} />
       </Para>
       <Tex mode="display"
         src="B_Q = Q\left(1 - \frac{T_0}{T}\right)" />
       <Para>
-        with <M t="Q" /> and <M t="B_Q" /> in J (or W for rates) and both
-        temperatures in K.  The factor <M t="1 - T_0/T" /> is the Carnot
-        factor: the efficiency of a reversible engine between <M t="T" /> and
-        {" "}<M t="T_0" />.  Validity: heat from a reservoir at{" "}
-        <em>constant</em> temperature.  It is not the exergy of a stream, and
-        not that of a finite body whose temperature changes as it exchanges
-        heat, for which the factor is integrated,{" "}
-        <M t="B_Q = \int (1 - T_0/T)\,\delta Q" />; the stream relation of the
-        first section is that integral with the pressure term.
+        <TexText text={para(3, 1)} />
       </Para>
       <Para>
-        <strong>Below the environment’s temperature</strong> the Carnot
-        factor is negative: exergy flows opposite to the heat.  Removing
-        heat <M t="Q" /> from a space at <M t="T < T_0" /> requires at least
-        the work <M t="Q\,(T_0/T - 1)" />, and a cold reservoir is a source
-        of work.
+        <strong>Below the environment’s temperature</strong>{" "}
+        <TexText text={para(3, 2)} />
       </Para>
       <Para>
-        <strong>As the engine evaluates it.</strong> In the exergy balance
-        of a steady run each heat item of a unit carries{" "}
-        <M t="\dot Q - T_0\,\dot Q/T" />, signed, with <M t="T" /> the
-        temperature the entropy balance used: the hottest stream of the unit
-        for a heat received, the coldest for a heat rejected, since a case
-        declares a duty and not the temperature of its source.  A utility
-        that enters and leaves the unit as streams is in the stream terms
-        instead.
+        <strong>As the engine evaluates it.</strong>{" "}
+        <TexText text={para(3, 3)} />
       </Para>
       <Example n={4} title="The same heat from two reservoirs">
         <Para>
@@ -930,21 +718,15 @@ export function WhatIsExergyTool(): JSX.Element {
   const destruction = (
     <Stack gap="sm">
       <Para>
-        <strong>Definition.</strong> The exergy balance of a steady unit is
-        the energy balance less <M t="T_0" /> times the entropy balance:
+        <strong>Definition.</strong>{" "}
+        <TexText text={para(4, 0)} />
       </Para>
       <Tex mode="display"
         src="\sum_{\mathrm{in}} \dot n\,b \;+\; \sum_k \dot Q_k\left(1 - \frac{T_0}{T_k}\right) \;+\; \dot W \;=\; \sum_{\mathrm{out}} \dot n\,b \;+\; \dot B_{\mathrm{destroyed}}" />
       <Tex mode="display"
         src="B_{\mathrm{destroyed}} = T_0\,S_{\mathrm{gen}} \ge 0" />
       <Para>
-        with <M t="\dot n" /> the molar flows (mol/s),{" "}
-        <M t="\dot Q_k" /> the heats received at <M t="T_k" />,{" "}
-        <M t="\dot W" /> the work received (W) and{" "}
-        <M t="S_{\mathrm{gen}}" /> the entropy generated (W/K).  The second
-        line is the Gouy–Stodola relation.  Energy is conserved in the real
-        process; exergy is destroyed, in energy units, relative to the
-        declared environment.
+        <TexText text={para(4, 1)} />
       </Para>
       <Para>
         <strong>As the engine evaluates it.</strong> Two quantities are
@@ -985,18 +767,13 @@ export function WhatIsExergyTool(): JSX.Element {
   const efficiency = (
     <Stack gap="sm">
       <Para>
-        <strong>Definition.</strong> The second-law (exergetic) efficiency
-        of a unit is the exergy recovered in its product over the exergy
-        supplied to drive it,
+        <strong>Definition.</strong>{" "}
+        <TexText text={para(5, 0)} />
       </Para>
       <Tex mode="display"
         src="\eta_{\mathrm{II}} = \frac{B_{\mathrm{recovered}}}{B_{\mathrm{supplied}}} = 1 - \frac{B_{\mathrm{destroyed}}}{B_{\mathrm{supplied}}}" />
       <Para>
-        dimensionless, between 0 and 1; the second form holds where no exergy
-        leaves unused.  A first-law efficiency compares energies of
-        different quality; this one compares work equivalents.  What counts
-        as supplied and as recovered is a choice that must be stated with
-        the value.
+        <TexText text={para(5, 1)} />
       </Para>
       <Para>
         <strong>As the engine evaluates it.</strong> The exergy balance of a
@@ -1051,12 +828,8 @@ export function WhatIsExergyTool(): JSX.Element {
   const other = (
     <Stack gap="sm">
       <Para>
-        <strong>Definitions.</strong> The total exergy of a stream adds to
-        the physical part the chemical exergy, the work obtainable as the
-        stream at the restricted dead state comes to chemical equilibrium
-        with the environment (by reaction to, and diffusion into, the
-        environment’s reference substances), and the kinetic and potential
-        exergies, equal to the kinetic and potential energies themselves.
+        <strong>Definitions.</strong>{" "}
+        <TexText text={para(6, 0)} />
       </Para>
       <Para>
         <strong>As the engine treats them.</strong> Chemical exergy is

@@ -64,8 +64,11 @@ const SRC = readFileSync(
   new URL("../src/ui/methods/WhatIsEntropyTool.tsx", import.meta.url),
   "utf-8");
 const prose = (src: string): string => src.replace(/\s+/g, " ");
-/** The code, without the header comment (which records what was removed). */
-const CODE = SRC.slice(SRC.indexOf("import { useMemo"));
+/** The code, without the header comment (which records what was removed), and
+ *  the paragraphs the lesson module holds since C747 (drawn by the page where
+ *  the chapter has them). */
+const CODE = SRC.slice(SRC.indexOf("import { useMemo")) + " "
+  + WHAT_IS_ENTROPY_STEPS.map((s) => s.body).join(" ");
 const HTML = renderToStaticMarkup(
   createElement(MantineProvider, null, createElement(WhatIsEntropyTool)));
 const TEXT = HTML.replace(/<style[^>]*>.*?<\/style>/gs, " ").replace(/<annotation[^>]*>.*?<\/annotation>/gs, " ")
@@ -369,7 +372,7 @@ describe("claims kept from the earlier reviews", () => {
   });
 
   it("the definition's conditions and the irreversible-path caution", () => {
-    expect(prose(CODE)).toContain("<em>reversible</em> path");
+    expect(prose(CODE)).toContain("along a reversible path");
     expect(prose(CODE)).toContain("computed along any reversible path between the same two end states");
   });
 
