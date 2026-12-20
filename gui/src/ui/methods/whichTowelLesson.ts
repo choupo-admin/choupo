@@ -80,7 +80,7 @@ export const TOWEL_CITES: Readonly<Record<string, TowelCite>> = {
 
 /** The opening paragraph: the chapter's summary. */
 export const TOWEL_OPENING = "A wet solid held in a gas of fixed temperature, pressure and humidity dries "
-  + "toward the moisture content at which the vapour pressure of its moisture equals the partial pressure of "
+  + "toward the {@moisture-content|moisture content} at which the vapour pressure of its moisture equals the partial pressure of "
   + "the vapour in the gas.  That value is the equilibrium moisture content \\(X_\\mathrm{eq}\\), in kg of "
   + "moisture per kg of dry solid: \\(X_\\mathrm{eq} = f(a_w)\\), the sorption isotherm of the solid read at the "
   + "water activity of the gas, \\(a_w = p_v/P_\\mathrm{sat}(T)\\).  It is a property of the solid and of the "
@@ -95,7 +95,7 @@ export const TOWEL_STEPS: readonly LessonStep[] = [
     title: "Moisture content against time in two gas states",
     body: "The figure holds two runs of the engine's batch dryer on the same charge: a tray of wet sucrose "
       + "exposed to a gas of declared, constant state.  Abscissa: time \\(t\\), in s.  Ordinate: "
-      + "the moisture content of the solid on the dry basis, \\(X\\), in kg of water per kg of dry solid.  "
+      + "the {@moisture-content|moisture content} of the solid on the {@dry-basis|dry basis}, \\(X\\), in kg of water per kg of dry solid.  "
       + "Solid lines: \\(X(t)\\) of each tray, a column of the engine's trajectory.  Dotted horizontal lines, "
       + "in the colour of each tray: its equilibrium moisture content \\(X_\\mathrm{eq}\\), reported by the "
       + "engine.  Dashed grey line: the critical moisture \\(X_c\\) declared by the case, above which the "

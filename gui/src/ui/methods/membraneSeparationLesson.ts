@@ -86,6 +86,10 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Recovery, stage cut and rejection",
+    defines: [
+      { id: "stage-cut", name: "Stage cut", terms: ["stage cut"] },
+      { id: "rejection", name: "Rejection", terms: ["observed rejection", "intrinsic rejection", "salt rejection"] },
+    ],
     body: "Two numbers describe the split.  The {@recovery|recovery} \\(Y\\) is the fraction of the feed that becomes "
       + "permeate, on a volume basis for liquids.  For a gas module the same fraction on a molar basis is "
       + "the stage cut \\(\\theta\\).  The rejection \\(R\\) measures how much of a retained component stays "
@@ -133,9 +137,12 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Flux, permeance and driving force",
+    defines: [
+      { id: "permeance", name: "Permeance", terms: ["permeance", "permeances"] },
+    ],
     body: "The {@flux|flux} of a species through the barrier, in moles or in volume per unit area and time, is "
       + "proportional to the {@driving-force|driving force} acting on it, with a coefficient that belongs to the membrane "
-      + "and the species.  This is the one law common to all variants.  In the solution-diffusion model "
+      + "and the species, the permeance.  This is the one law common to all variants.  In the solution-diffusion model "
       + "(Wijmans and Baker, 1995) the species dissolves in the barrier, diffuses across it under a "
       + "gradient of {@chemical-potential|chemical potential}, and leaves on the other side; each variant is that gradient "
       + "written in its own measurable form.  In reverse osmosis and nanofiltration the driving force "
@@ -208,9 +215,12 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Concentration polarisation: the wall is not the bulk",
+    defines: [
+      { id: "concentration-polarisation", name: "Concentration polarisation", terms: ["concentration polarisation", "concentration polarization"] },
+    ],
     body: "The permeate carries water through the barrier and leaves the retained species behind.  They "
       + "accumulate in a thin layer next to the wall, until the diffusion back into the bulk balances the "
-      + "convection toward the wall.  At steady state the concentration at the wall \\(c_m\\) exceeds the "
+      + "convection toward the wall.  This build-up is concentration polarisation: at steady state the concentration at the wall \\(c_m\\) exceeds the "
       + "concentration in the bulk \\(c_b\\), and the film model of mass transfer gives the ratio from "
       + "the flux and the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\) of the channel.  The consequences are the same "
       + "in every variant that retains a solute: the osmotic pressure is that of the wall, so the net "

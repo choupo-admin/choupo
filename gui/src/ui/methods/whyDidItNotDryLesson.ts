@@ -94,7 +94,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
       + "solid dryer with ample air; the same dryer with one eighth of the air; a non-hygroscopic crystal "
       + "carrying free water in an evaporative dryer short of gas; and a coarse spray in a short chamber.  "
       + "A fifth row is the first dryer at the air flow set in the control beside the table.  Columns: the "
-      + "moisture of the feed and of the product on the dry basis, in kg of water per kg of dry solid; the "
+      + "moisture of the feed and of the product on the {@dry-basis|dry basis}, in kg of water per kg of dry solid; the "
       + "equilibrium moisture \\(X_\\mathrm{eq}\\) the unit reports; the water activity of the exhaust "
       + "\\(a_{w,\\mathrm{out}}\\) (its relative humidity as a fraction); the difference between the outlet "
       + "temperature and the {@wet-bulb-temperature|wet-bulb temperature} of the gas, in K; the residence time, in s.  A cell reads "
@@ -145,8 +145,8 @@ export const WHY_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Moisture specifications and their basis",
-    body: "A moisture content is stated on one of two bases.  On the wet basis, \\(w\\) is the mass of "
-      + "water per unit mass of wet product; on the dry basis, \\(X\\) is the mass of water per unit mass "
+    body: "A {@moisture-content|moisture content} is stated on one of two bases.  On the wet basis, \\(w\\) is the mass of "
+      + "water per unit mass of wet product; on the {@dry-basis|dry basis}, \\(X\\) is the mass of water per unit mass "
       + "of bone-dry solid.  A specification of \"ten per cent moisture\" is incomplete until the basis is "
       + "named; plant practice usually means the wet basis, and drying calculations use the dry basis.  "
       + "The dry solid is conserved through the dryer, so the water removed is the flow of dry solid "

@@ -75,6 +75,9 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Capacity: the isotherm",
+    defines: [
+      { id: "adsorption-isotherm", name: "Adsorption isotherm", terms: ["adsorption isotherm", "adsorption isotherms"] },
+    ],
     body: "At a given temperature the loading that the solid reaches when the fluid beside it has the "
       + "concentration \\(c\\) is a property of the pair of solute and solid, the adsorption isotherm "
       + "\\(q^{*}(c)\\).  It is measured, not derived: the same solid has a different isotherm for each solute and "
@@ -182,6 +185,9 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "The fixed bed: the front and the stoichiometric time",
+    defines: [
+      { id: "stoichiometric-time", name: "Stoichiometric time", terms: ["stoichiometric time"] },
+    ],
     body: "In a bed the fluid passes through the solid and meets, at each height, solid that it has not yet "
       + "reached.  The solute leaves the fluid in the first part of the bed, the first layers fill up, and the "
       + "zone in which the solid takes up the solute moves along the bed as a front.  The fluid leaving the "
@@ -274,6 +280,9 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
   {
     n: 9,
     title: "Regeneration and the cycle",
+    defines: [
+      { id: "working-capacity", name: "Working capacity", terms: ["working capacity"] },
+    ],
     body: "A solid that has taken up solute up to its capacity takes up no more: a bed is not an equipment "
       + "at {@steady-state|steady state} but one that fills.  To go on, the solid is given its capacity back, the "
       + "regeneration, which is done by lowering the loading in equilibrium: by raising the temperature "

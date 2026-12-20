@@ -92,7 +92,7 @@ export const DRYING_CITES: Readonly<Record<string, DryingCite>> = {
 };
 
 /** The chapter's first paragraph: its summary (the one number follows it on the page, live). */
-export const DRYING_OPENING = "A drying curve is the moisture content \\(X\\) of a solid, in kg of "
+export const DRYING_OPENING = "A drying curve is the {@moisture-content|moisture content} \\(X\\) of a solid, in kg of "
   + "moisture per kg of dry solid, plotted against time \\(t\\) for a batch exposed to a gas of fixed "
   + "temperature and humidity (constant drying conditions).  Its slope gives the drying flux \\(R\\), "
   + "the mass of moisture evaporated per unit exposed area and time.  A solid whose surface starts "
@@ -110,7 +110,7 @@ export const DRYING_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "The drying curve",
     body: "The figure has two views of one engine run, chosen with the control \"plot\".  "
-      + "\\(X(t)\\): abscissa, time in s; ordinate, moisture content \\(X\\) in kg of moisture per kg of "
+      + "\\(X(t)\\): abscissa, time in s; ordinate, {@moisture-content|moisture content} \\(X\\) in kg of moisture per kg of "
       + "dry solid.  \\(R(X)\\): abscissa, moisture content; ordinate, drying {@flux|flux} \\(R\\) in kg/(m² s); "
       + "the run proceeds from right to left.  Both curves are columns of the engine's trajectory; "
       + "the two colours separate the samples with \\(X > X_c\\) (constant rate) from those with "
@@ -135,7 +135,7 @@ R &= \begin{cases} R_c, & X > X_c\\ R_c\, f(\Phi), & X \le X_c \end{cases}
         unit: "kg/(kg·s)" },
       { sym: "\\mathrm{d}X", means: "Change of the moisture content.", unit: "kg/kg dry solid" },
       { sym: "\\mathrm{d}t", means: "Interval of time.", unit: "s" },
-      { sym: "X", means: "Moisture content on the dry basis.  (Other chapters use the letter for a "
+      { sym: "X", means: "Moisture content on the {@dry-basis|dry basis}.  (Other chapters use the letter for a "
         + "conversion or a mole ratio.)", unit: "kg moisture / kg dry solid" },
       { sym: "t", means: "Time from the start of the run.", unit: "s" },
       { sym: "R", means: "Drying flux: mass of moisture evaporated per unit exposed area and time.  "

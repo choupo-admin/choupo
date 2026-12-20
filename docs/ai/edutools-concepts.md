@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 161 concepts, each with one home section, and 1192 links to them from the prose of 149 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 176 concepts, each with one home section, and 1216 links to them from the prose of 149 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -106,8 +106,13 @@ There are 161 concepts, each with one home section, and 1192 links to them from 
 | Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 8 chapters |
 | Composition pinch (`composition-pinch`) | pinch | `fug`: Minimum reflux ratio: the Underwood equations (`step=minimum-reflux-ratio-the-underwood-equations`) | 7 chapters |
 | HETP (height equivalent to a theoretical plate) (`hetp`) | HETP, height equivalent to a theoretical plate | `equilibrium-or-rate-based`: HETP of a packed bed (`step=hetp-of-a-packed-bed`) | 6 chapters |
+| Moisture content (`moisture-content`) | moisture contents | `drying-balance`: Moisture content and the water to remove (`step=moisture-content-and-the-water-to-remove`) | 4 chapters |
+| Dry basis (`dry-basis`) | dry-basis | `drying-balance`: Moisture content and the water to remove (`step=moisture-content-and-the-water-to-remove`) | 4 chapters |
 | Wet-bulb temperature (`wet-bulb-temperature`) | wet-bulb temperatures, wet-bulb | `psychro`: Wet-bulb temperature (`step=wet-bulb-temperature`) | 7 chapters |
 | Operating line (`operating-line`) | - | `phase-contact`: Operating line (`step=operating-line`) | 14 chapters |
+| Adsorption isotherm (`adsorption-isotherm`) | adsorption isotherms | `adsorption-operation`: Capacity: the isotherm (`step=capacity-the-isotherm`) | 1 chapters |
+| Stoichiometric time (`stoichiometric-time`) | - | `adsorption-operation`: The fixed bed: the front and the stoichiometric time (`step=the-fixed-bed-the-front-and-the-stoichiometric-time`) | 4 chapters |
+| Working capacity (`working-capacity`) | - | `adsorption-operation`: Regeneration and the cycle (`step=regeneration-and-the-cycle`) | 2 chapters |
 | Absorption factor (`absorption-factor`) | absorption factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 1 chapters |
 | Stripping factor (`stripping-factor`) | stripping factors | `kremser`: Absorption factor and stripping factor (`step=absorption-factor-and-stripping-factor`) | 3 chapters |
 | Transfer unit (`transfer-unit`) | transfer units, H_OG, N_OG | `transfer-unit`: Differential balance and the transfer unit (`step=differential-balance-and-the-transfer-unit`) | 4 chapters |
@@ -149,6 +154,10 @@ There are 161 concepts, each with one home section, and 1192 links to them from 
 | Breakthrough curve (`breakthrough-curve`) | breakthrough curves | `breakthrough`: Breakthrough curve (`step=breakthrough-curve`) | 2 chapters |
 | Archimedes number (`archimedes-number`) | - | `fluidised-beds`: Minimum fluidisation velocity (`step=minimum-fluidisation-velocity`) | 1 chapters |
 | Ergun equation (`ergun-equation`) | Ergun | `fluidised-beds`: Minimum fluidisation velocity (`step=minimum-fluidisation-velocity`) | 3 chapters |
+| Stage cut (`stage-cut`) | - | `membrane-separation`: Recovery, stage cut and rejection (`step=recovery-stage-cut-and-rejection`) | 0 chapters |
+| Rejection (`rejection`) | observed rejection, intrinsic rejection, salt rejection | `membrane-separation`: Recovery, stage cut and rejection (`step=recovery-stage-cut-and-rejection`) | 3 chapters |
+| Permeance (`permeance`) | permeances | `membrane-separation`: Flux, permeance and driving force (`step=flux-permeance-and-driving-force`) | 2 chapters |
+| Concentration polarisation (`concentration-polarisation`) | concentration polarization | `membrane-separation`: Concentration polarisation: the wall is not the bulk (`step=concentration-polarisation-the-wall-is-not-the-bulk`) | 0 chapters |
 | Thiele modulus (`thiele-modulus`) | Thiele moduli | `thiele`: Thiele modulus (`step=thiele-modulus`) | 3 chapters |
 | Weisz modulus (`weisz-modulus`) | Weisz-Prater | `thiele`: Weisz modulus (`step=weisz-modulus`) | 1 chapters |
 | Tear stream (`tear-stream`) | tear streams | `tear-streams`: Tear stream and the fixed-point problem (`step=tear-stream-and-the-fixed-point-problem`) | 5 chapters |
@@ -156,6 +165,12 @@ There are 161 concepts, each with one home section, and 1192 links to them from 
 | KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `active-set-qp`: Convex quadratic programme and its optimality conditions (`step=convex-quadratic-programme-and-its-optimality-conditions`) | 0 chapters |
 | Lagrange multiplier (`lagrange-multiplier`) | Lagrange multipliers, KKT multiplier, KKT multipliers | `optimizers`: Local meaning of a multiplier (`step=limits/local-meaning-of-a-multiplier`) | 6 chapters |
 | Finite-difference Jacobian (`finite-difference-jacobian`) | finite-difference step, forward difference | `least-squares`: Finite-difference Jacobian (`step=finite-difference-jacobian`) | 6 chapters |
+| Case folder (`case-folder`) | case folders | `case-assembly`: Layout of a case (`step=layout-of-a-case`) | 1 chapters |
+| Precedence of records (`record-precedence`) | record precedence | `case-assembly`: Precedence of records (`step=precedence-of-records`) | 0 chapters |
+| Protective layer (`protective-layer`) | protective layers, layers of protection | `process-safety`: Failure of protective layers: Gall and Kletz (`step=failure-of-protective-layers-gall-and-kletz`) | 0 chapters |
+| Inherently safer design (`inherently-safer-design`) | inherently safer, inherent safety | `process-safety`: The inherently safer principles (`step=the-inherently-safer-principles`) | 1 chapters |
+| MTSR (`mtsr`) | maximum temperature of the synthesis reaction | `process-safety`: Cooling failure, accumulation and the MTSR (`step=cooling-failure-accumulation-and-the-mtsr`) | 1 chapters |
+| Criticality class (`criticality-class`) | criticality classes | `process-safety`: The five criticality classes (`step=the-five-criticality-classes`) | 0 chapters |
 | Capital cost (`capital-cost`) | total capital investment | `plant-cost`: Fixed capital, working capital and the estimate class (`step=fixed-capital-working-capital-and-the-estimate-class`) | 5 chapters |
 | Six-tenths rule (`six-tenths-rule`) | - | `plant-cost`: Purchased cost as a function of size (`step=purchased-cost-as-a-function-of-size`) | 0 chapters |
 | Operating cost (`operating-cost`) | cost of manufacture | `plant-running-cost`: Cost of manufacture: the itemised sum and the three-term form (`step=cost-of-manufacture-the-itemised-sum-and-the-three-term-form`) | 6 chapters |

@@ -53,7 +53,7 @@ export const LUB_SCALEUP_OPENING =
   "A fixed-bed adsorber is taken off stream at the breakthrough time \\(t_b\\), when "
   + "the outlet concentration reaches a set fraction \\(f_b\\) of the feed. At that "
   + "instant the mass-transfer zone is still inside the bed, so part of the capacity "
-  + "is not used. The stoichiometric time \\(t_\\mathrm{st}\\), the area above the "
+  + "is not used. The {@stoichiometric-time|stoichiometric time} \\(t_\\mathrm{st}\\), the area above the "
   + "breakthrough curve \\(c_\\mathrm{out}/c_\\mathrm{in}\\) against \\(t\\), is the "
   + "time at which a front with no width would leave the bed, and the length of "
   + "unused bed is \\(\\mathrm{LUB} = L_\\mathrm{lab}(1 - t_b/t_\\mathrm{st})\\), in m. "
@@ -126,7 +126,7 @@ f(t) &= \frac{c_\mathrm{out}(t)}{c_\mathrm{in}} \qquad f(t_b) = f_b
   {
     n: 2,
     title: "Stoichiometric time",
-    body: "The stoichiometric time \\(t_\\mathrm{st}\\) is the time at which a front "
+    body: "The {@stoichiometric-time|stoichiometric time} \\(t_\\mathrm{st}\\) is the time at which a front "
       + "of zero width, carrying the same amount of solute, would reach the outlet. "
       + "A solute balance on the bed between the start and saturation gives it as the "
       + "area above the breakthrough curve. On sampled data the page evaluates that "

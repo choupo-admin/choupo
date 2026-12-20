@@ -66,7 +66,7 @@ export const RUN_LOG_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Header and assembled property package",
     body: "The top of the log fixes what was run.  The banner's first line carries the version, and on "
-      + "a development build the exact commit.  The case folder follows, then one line for each "
+      + "a development build the exact commit.  The {@case-folder|case folder} follows, then one line for each "
       + "question the case's system/ answers: the binary, the description, the verbosity, and whether "
       + "an outerDict, a postDict and a solverDict were found; an absent file is reported as \"not "
       + "present (built-in defaults)\".  The property package follows as assembled, for flash01 "
