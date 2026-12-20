@@ -6328,6 +6328,30 @@
           }
         }
       ]
+    },
+    "chemical-competition": {
+      "references": [
+        {
+          "text": "Lieberman, M. B. (1987). Postentry Investment and Market Structure in the Chemical Processing Industries. The RAND Journal of Economics 18(4), 533–549.",
+          "doi": "10.2307/2555640",
+          "note": "Capacity added after entry in the chemical processing industries (step 6).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2555640: title, author, container, volume, issue and first page matched; text not read for this page (C779 K1)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Gilbert, R. J.; Lieberman, M. (1987). Investment and Coordination in Oligopolistic Industries. The RAND Journal of Economics 18(1), 17–33.",
+          "doi": "10.2307/2555532",
+          "note": "The timing of lumps of capacity among producers (step 6).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2555532: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K1)",
+            "date": "2026-12-20"
+          }
+        }
+      ]
     }
   }
 }

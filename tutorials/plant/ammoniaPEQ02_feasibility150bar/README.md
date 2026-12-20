@@ -277,3 +277,5 @@ reading assumes).
   declared for its exchangers before those were designed (git history of
   `tutorials/plant/ammoniaPEQ_baseCase/system/postDict`, DEV.md 4c C44
   slice 1), plus two new ones (the EffluentCooler and the FeedPreheater).
+
+The EduTools chapter *How chemical companies compete* (`chemical-competition`) runs this case eight times as eight producers of one product, under two scalar overrides (the price of the hydrogen bought and the scale of the plant), and live at the market price of its cost curve.

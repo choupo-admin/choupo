@@ -139,6 +139,11 @@ ENTRIES = [
        [PY, "bin/curate/c588_reboiler_runs.py", "--check"], "build",
        note="C588: recorded native runs of column32 and column32b with one key changed, and the "
             "pressure scan behind the knob's domain; needs the built engine (CHOUPO_SOLVE in a worktree)"),
+    _e("chemicalCompetitionTable", ["gui/src/ui/methods/chemicalCompetitionTable.json"],
+       [PY, "bin/curate/c779_cost_curve.py"],
+       [PY, "bin/curate/c779_cost_curve.py", "--check"], "build",
+       note="C779: the eight producers of one ammonia flowsheet (cited hydrogen costs, scales), native runs of "
+            "plant/ammoniaPEQ02_feasibility150bar under scalar overrides; needs the built engine (CHOUPO_SOLVE in a worktree)"),
     _e("columnCaseStudyTable", ["gui/src/ui/methods/columnCaseStudyTable.json"],
        [PY, "bin/curate/c754_case_study_table.py"],
        [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",

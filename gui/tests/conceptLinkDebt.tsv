@@ -77,3 +77,7 @@ standard-state	residual	other-sense	the residual (departure) enthalpy of the equ
 unifac-theory	residual	other-sense	the residual part of a split ln gamma = combinatorial + residual (UNIFAC), not the error of an equation
 why-did-it-not-dry	residual	other-sense	the residual moisture X_dry of a product, not the error of an equation
 drying-balance	thermosiphon-circulation	other-sense	"circulation rate" there is the air flow through a dryer, not the flow a thermosiphon loop sustains
+plant-cost	cash-cost	debt	a symbol gloss ("days of cash cost held as minimum cash") in the same sense; C779 K3 marks the neighbours of the competition chapter
+sines-pta	cash-cost	other-sense	a trade publication's "cash cost" quoted from the project's documents, with its own perimeter (the home says so: not the appraisal's cost of manufacture)
+reboiler-condenser-choice	cost-curve	other-sense	the extrapolation of a purchased-cost correlation (a cost against size), not the industry's cost curve of producers
+

@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 158 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 159 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -167,6 +167,7 @@ From the product and the capacity to the route, the integration and the investme
 - Errors in the economics of a plant (`economics-errors`, C): Eight recurring economics errors against the engine's cash flow of a plant.
 - Where to build it, what to make, and what it sells for (`site-process-price`, C): Site ranking, patent mass basis and the margin chain to shelf price.
 - Demand forecast for a drug product (`demand-forecast`, C): Three demand forecasts on one history, set beside two engine runs.
+- Competition (`chemical-competition`, C): Cost curve, marginal producer and the price it sets.
 - Patent expiry and generic entry (`patent-expiry`, I): Price erosion, generic volume and the economics of an expiring patent.
 - Intellectual property as competitive strategy (`ip-strategy`, I): Patent, trade secret and filing timing: criteria, cases and legal limits.
 - Economic appraisal and project risk: lessons from the Sines PTA plant (`sines-pta`, C): Appraisal of a commodity plant: spread, offtake, NPV and break-even.
@@ -243,7 +244,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Membranes (`membranes`): `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
 - Energy integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`, `distillation-not-the-villain`.
 - Layout and materials (`layout-materials`): `materials`, `plant-layout`, `gmp-layout`.
-- Costs and risk (`economics`): `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `patent-expiry`, `ip-strategy`, `sines-pta`.
+- Costs and risk (`economics`): `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `chemical-competition`, `patent-expiry`, `ip-strategy`, `sines-pta`.
 - Loops (`control-loops`): `loop-placement`, `column-control`.
 - Alarms and diagnosis (`alarms-diagnosis`): `operator-panels`, `fault-diagnosis`, `data-reconciliation`.
 - Fire and dispersion (`fire-dispersion`): `pool-fire`, `stack-dispersion`.

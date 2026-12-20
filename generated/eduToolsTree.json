@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 158,
+      "chapterCount": 159,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -765,6 +765,12 @@
           "label": "Demand",
           "why": "Three demand forecasts on one history, set beside two engine runs.",
           "href": "/app/?workspace=methods&tool=demand-forecast"
+        },
+        {
+          "tool": "chemical-competition",
+          "label": "Competition",
+          "why": "Cost curve, marginal producer and the price it sets, with the capacity cycle.",
+          "href": "/app/?workspace=methods&tool=chemical-competition"
         },
         {
           "tool": "patent-expiry",
@@ -3549,7 +3555,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 19,
+      "chapterCount": 20,
       "chapters": [
         {
           "tool": "product-to-investment",
@@ -3646,6 +3652,12 @@
           "label": "Demand",
           "why": "Three demand forecasts on one history, set beside two engine runs.",
           "href": "/app/?workspace=methods&tool=demand-forecast"
+        },
+        {
+          "tool": "chemical-competition",
+          "label": "Competition",
+          "why": "Cost curve, marginal producer and the price it sets, with the capacity cycle.",
+          "href": "/app/?workspace=methods&tool=chemical-competition"
         },
         {
           "tool": "patent-expiry",
@@ -3897,12 +3909,12 @@
         "economics"
       ],
       "line": null,
-      "intro": "Nine chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand and patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+      "intro": "Ten chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
         {
           "tool": "front-end-loading",
@@ -3939,6 +3951,12 @@
           "label": "Demand",
           "why": "Three demand forecasts on one history, set beside two engine runs.",
           "href": "/app/?workspace=methods&tool=demand-forecast"
+        },
+        {
+          "tool": "chemical-competition",
+          "label": "Competition",
+          "why": "Cost curve, marginal producer and the price it sets, with the capacity cycle.",
+          "href": "/app/?workspace=methods&tool=chemical-competition"
         },
         {
           "tool": "patent-expiry",
@@ -4938,6 +4956,12 @@
       "id": "process-formulation",
       "home": "balances",
       "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "chemical-competition",
+      "home": "economics",
+      "family": "economics",
       "referencedFrom": []
     },
     {

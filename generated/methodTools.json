@@ -912,6 +912,7 @@
         "economics-errors",
         "site-process-price",
         "demand-forecast",
+        "chemical-competition",
         "patent-expiry",
         "ip-strategy",
         "sines-pta"
@@ -980,6 +981,7 @@
             "economics-errors",
             "site-process-price",
             "demand-forecast",
+            "chemical-competition",
             "patent-expiry",
             "ip-strategy",
             "sines-pta"
@@ -2029,7 +2031,7 @@
     {
       "id": "economics",
       "title": "Costs and risk",
-      "intro": "Nine chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand and patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+      "intro": "Ten chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
       "href": "/app/?workspace=methods&family=economics",
       "steps": [
         {
@@ -2067,6 +2069,12 @@
           "label": "Demand",
           "why": "Three demand forecasts on one history, set beside two engine runs.",
           "href": "/app/?workspace=methods&tool=demand-forecast"
+        },
+        {
+          "tool": "chemical-competition",
+          "label": "Competition",
+          "why": "Cost curve, marginal producer and the price it sets, with the capacity cycle.",
+          "href": "/app/?workspace=methods&tool=chemical-competition"
         },
         {
           "tool": "patent-expiry",
@@ -2279,8 +2287,8 @@
       ]
     }
   ],
-  "liveTools": 158,
-  "registryTools": 159,
+  "liveTools": 159,
+  "registryTools": 160,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2700,6 +2708,22 @@
         "closure"
       ],
       "href": "/app/?workspace=methods&tool=process-formulation"
+    },
+    {
+      "id": "chemical-competition",
+      "label": "Competition",
+      "blurb": "Cost curve, marginal producer and the price it sets.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "One ammonia flowsheet run as eight producers that differ in the cost of the hydrogen they buy and in scale (a declared teaching construction), each with its direct variable cost, cash cost and full cost; the producers sorted by cash cost into a cost curve with the demand as a knob, the marginal producer and the price it sets, who earns and who closes at that price, the public price drawn on the curve, and the lump of capacity that moves the demand line to a cheaper step, with the industry operating rate before and after and live runs of one producer at each price.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=chemical-competition"
     },
     {
       "id": "orders-of-magnitude",

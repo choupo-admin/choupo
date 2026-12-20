@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 161,
-  "linkCount": 1180,
-  "chapterCount": 149,
+  "conceptCount": 167,
+  "linkCount": 1190,
+  "chapterCount": 150,
   "concepts": [
     {
       "id": "exact-differential",
@@ -1133,6 +1133,96 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "commodity-chemical",
+      "name": "Commodity chemical",
+      "terms": [
+        "commodity chemical",
+        "commodity chemicals"
+      ],
+      "not": [],
+      "tool": "chemical-competition",
+      "toolLabel": "Competition",
+      "key": "the-same-product-eight-producers",
+      "title": "The same product, eight producers",
+      "linkedFrom": []
+    },
+    {
+      "id": "cash-cost",
+      "name": "Cash cost",
+      "terms": [
+        "cash cost",
+        "cash costs"
+      ],
+      "not": [
+        "quotations of a trade publication, whose cash cost has its own perimeter"
+      ],
+      "tool": "chemical-competition",
+      "toolLabel": "Competition",
+      "key": "three-costs-of-one-producer",
+      "title": "Three costs of one producer",
+      "linkedFrom": []
+    },
+    {
+      "id": "cost-curve",
+      "name": "Cost curve",
+      "terms": [
+        "cost curve",
+        "supply curve",
+        "cost curves"
+      ],
+      "not": [],
+      "tool": "chemical-competition",
+      "toolLabel": "Competition",
+      "key": "the-cost-curve-and-who-sets-the-price",
+      "title": "The cost curve and who sets the price",
+      "linkedFrom": []
+    },
+    {
+      "id": "marginal-producer",
+      "name": "Marginal producer",
+      "terms": [
+        "marginal producer",
+        "marginal producers"
+      ],
+      "not": [],
+      "tool": "chemical-competition",
+      "toolLabel": "Competition",
+      "key": "the-cost-curve-and-who-sets-the-price",
+      "title": "The cost curve and who sets the price",
+      "linkedFrom": []
+    },
+    {
+      "id": "operating-rate",
+      "name": "Operating rate",
+      "terms": [
+        "operating rate",
+        "industry operating rate"
+      ],
+      "not": [
+        "the capacity factor of a forecast demand",
+        "the engine's `streamFactor` of one plant"
+      ],
+      "tool": "chemical-competition",
+      "toolLabel": "Competition",
+      "key": "capacity-arrives-in-lumps",
+      "title": "Capacity arrives in lumps",
+      "linkedFrom": []
+    },
+    {
+      "id": "capacity-cycle",
+      "name": "Capacity cycle",
+      "terms": [
+        "capacity cycle",
+        "capacity cycles"
+      ],
+      "not": [],
+      "tool": "chemical-competition",
+      "toolLabel": "Competition",
+      "key": "capacity-arrives-in-lumps",
+      "title": "Capacity arrives in lumps",
+      "linkedFrom": []
     },
     {
       "id": "order-of-magnitude",
@@ -4072,7 +4162,12 @@
       "toolLabel": "From product to investment",
       "key": "the-product-the-capacity-and-the-time-on-stream",
       "title": "The product, the capacity and the time on stream",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "chemical-competition",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "economic-potential",
@@ -4085,7 +4180,12 @@
       "toolLabel": "From product to investment",
       "key": "input-output-structure-and-the-economic-potential",
       "title": "Input-output structure and the economic potential",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "chemical-competition",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "decision-hierarchy",
@@ -6713,6 +6813,10 @@
       "title": "Fixed capital, working capital and the estimate class",
       "linkedFrom": [
         {
+          "tool": "chemical-competition",
+          "marks": 1
+        },
+        {
           "tool": "product-to-investment",
           "marks": 1
         },
@@ -6745,7 +6849,12 @@
       "toolLabel": "Capital cost of a plant",
       "key": "purchased-cost-as-a-function-of-size",
       "title": "Purchased cost as a function of size",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "chemical-competition",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "operating-cost",
@@ -6760,6 +6869,10 @@
       "key": "cost-of-manufacture-the-itemised-sum-and-the-three-term-form",
       "title": "Cost of manufacture: the itemised sum and the three-term form",
       "linkedFrom": [
+        {
+          "tool": "chemical-competition",
+          "marks": 1
+        },
         {
           "tool": "product-to-investment",
           "marks": 1
@@ -6798,6 +6911,10 @@
       "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
       "title": "Cash flow, net present value, internal rate of return and payback",
       "linkedFrom": [
+        {
+          "tool": "chemical-competition",
+          "marks": 1
+        },
         {
           "tool": "product-to-investment",
           "marks": 1
@@ -6842,6 +6959,10 @@
       "title": "Cash flow, net present value, internal rate of return and payback",
       "linkedFrom": [
         {
+          "tool": "chemical-competition",
+          "marks": 2
+        },
+        {
           "tool": "product-to-investment",
           "marks": 1
         },
@@ -6871,6 +6992,10 @@
       "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
       "title": "Cash flow, net present value, internal rate of return and payback",
       "linkedFrom": [
+        {
+          "tool": "chemical-competition",
+          "marks": 1
+        },
         {
           "tool": "product-to-investment",
           "marks": 1
@@ -6902,6 +7027,10 @@
       "key": "break-even-the-operating-npv-and-price-answers",
       "title": "Break-even: the operating, NPV and price answers",
       "linkedFrom": [
+        {
+          "tool": "chemical-competition",
+          "marks": 1
+        },
         {
           "tool": "product-to-investment",
           "marks": 1
@@ -8202,6 +8331,53 @@
         {
           "concept": "convergence-criterion",
           "in": "Closure of a solved problem"
+        }
+      ]
+    },
+    {
+      "tool": "chemical-competition",
+      "label": "Competition",
+      "homes": 6,
+      "marks": [
+        {
+          "concept": "operating-cost",
+          "in": "Three costs of one producer"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "Three costs of one producer"
+        },
+        {
+          "concept": "break-even",
+          "in": "Three costs of one producer"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "Three costs of one producer"
+        },
+        {
+          "concept": "capital-cost",
+          "in": "Who earns and who closes"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "Who earns and who closes"
+        },
+        {
+          "concept": "discount-rate",
+          "in": "The public price on the curve"
+        },
+        {
+          "concept": "production-capacity",
+          "in": "Capacity arrives in lumps"
+        },
+        {
+          "concept": "economic-potential",
+          "in": "Capacity arrives in lumps"
+        },
+        {
+          "concept": "six-tenths-rule",
+          "in": "Cost terms are the appraisal's"
         }
       ]
     },

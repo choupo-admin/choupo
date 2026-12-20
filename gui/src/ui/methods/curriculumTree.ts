@@ -579,7 +579,7 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "economics", title: "Costs and risk",
-          intro: "Nine chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand and patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+          intro: "Ten chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
           children: [
             { tool: "front-end-loading", label: "Stages and estimate classes", why: "Estimate classes, stage gates and when two cost bands separate options." },
             { tool: "plant-cost", label: "Capital cost", why: "Fixed capital from purchased cost" },
@@ -587,6 +587,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "economics-errors", label: "Errors", why: "Eight recurring economics errors against the engine's cash flow of a plant." },
             { tool: "site-process-price", label: "Site and price", why: "Site ranking, patent mass basis and the margin chain to shelf price." },
             { tool: "demand-forecast", label: "Demand", why: "Three demand forecasts on one history, set beside two engine runs." },
+            { tool: "chemical-competition", label: "Competition", why: "Cost curve, marginal producer and the price it sets, with the capacity cycle." },
             { tool: "patent-expiry", label: "Patent expiry", why: "Price erosion, generic volume and the economics of an expiring patent." },
             { tool: "ip-strategy", label: "Intellectual property", why: "Patent, trade secret and filing timing" },
             { tool: "sines-pta", label: "Case study", why: "Appraisal of a commodity plant" },
