@@ -1,0 +1,33 @@
+/*---------------------------------------------------------------------------*\
+  vlle15_damagedPair_scale070_waterButanol
+
+  The decanter of vlle01_waterButanol with its UNIQUAC pair DAMAGED on purpose:
+  the six coefficients of the cited Winkelman et al. pair are scaled by one
+  factor, in the case-local record constant/parameters/UNIQUAC/nButanol-water.dat
+  (synthetic, not catalogue data).  Feed, temperature, pressure and the flash
+  are those of vlle01_waterButanol; only the pair differs.  What the run gives
+  is in README.md, marked to the golden rows.
+\*---------------------------------------------------------------------------*/
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        decanter01;
+        type        isothermalFlash;
+        in          feed;
+        outputs     ( waterRich  butanolRich );
+
+        operation
+        {
+            T          320.0 K;
+            P          1.013 bar;
+            phaseSet   LL;
+            alphaRich  water;       // -> waterRich slot (alpha, ~98 mol% water)
+            betaRich   nButanol;    // -> butanolRich slot (beta, ~46 mol% butanol)
+        }
+
+        compositionTol   1e-5;
+        maxOuterIter     200;
+    }
+);
