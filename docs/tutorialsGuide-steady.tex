@@ -9826,6 +9826,162 @@ one isothermal VLLE drum. WHAT IT IS. The cold separator after the nitrobenzene 
 \goldmore{20}
 \end{tutgolden}
 
+\clearpage
+\tutentry{vlle13\_damagedPair\_scale090\_waterButanol}{tutorials/steady/flash/vlle13\_damagedPair\_scale090\_waterButanol}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {butanolRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Decanter of water + 1-butanol with the UNIQUAC pair damaged on purpose (every coefficient of the cited pair scaled by one factor, case-local synthetic record, not catalogue data); see README.}
+\begin{tutnarrative}
+The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: the six coefficients of the cited Winkelman et al. pair are scaled by one factor, in the case-local record constant/parameters/UNIQUAC/nButanol-water.dat (synthetic, not catalogue data). Feed, temperature, pressure and the flash are those of vlle01\_waterButanol; only the pair differs. What the run gives is in README.md, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{This record is DAMAGED on purpose. constant/parameters/UNIQUAC/nButanol-water.dat is the cited pair of vlle01\_waterButanol (Winkelman, Kraai and Heeres, Fluid Phase Equilibria 284 (2009) 71-79, Table 2) with all six coefficients (a\_ij b\_ij c\_ij a\_ji b\_ji c\_ji) multiplied by 0.9. It is a synthetic teaching record: the origin word synthetic, with a method line saying how it was scaled, and curation "case-local only; NOT catalogue data". It never goes under data/standards/. What the cited pair gives is vlle01\_waterButanol, run on the same feed at the same T and P.}
+\tutreadme{runCase tutorials/steady/flash/vlle13\_damagedPair\_scale090\_waterButanol; fast. The feed, the temperature (320 K), the pressure (1.013 bar), the flash and the topology are those of vlle01\_waterButanol; the one change is the scale of the pair.}
+\tutreadme{The feed splits in two liquids. The fraction of the feed that lands in the butanol-rich phase is 0.4615 (the undamaged pair, vlle01\_waterButanol: 0.4123), the butanol-rich stream carries 46.15 kmol/h and the water-rich stream 53.85 kmol/h, out of 100.00 kmol/h fed (mass, element and energy closures are gated like every shipped case).}
+\tutreadme{The stability test of the run prints tm\_min = -2.4618e-02 (the run log, not a golden row; scale 1.0 prints -4.0006e-02). The more negative, the stronger the push to split; as the pair is weakened the minimum approaches zero and the two liquids approach each other in composition. The butanol-rich fraction of the feed rises with the weakening (the lever rule: the butanol-rich phase gets poorer in butanol, so more of it is needed to carry the same butanol).}
+\tutreadme{$\ast$ The pair is scaled coefficient by coefficient; the temperature dependence A(T) = a + bT + cT\textasciicircum{}2 and the structural r, q of the catalogue are unchanged. $\ast$ Isothermal two-liquid flash by direct Gibbs minimisation (the phase set LL), as in vlle01\_waterButanol. $\ast$ A damaged record says how a result moves with a parameter; it says nothing about water and butanol.}
+\tutreadme{The scales 0.9, 0.8, 0.7 and 0.5 are vlle13 to vlle16; the cited pair (scale 1) is vlle01\_waterButanol.}
+\begin{tutgolden}
+\goldrow{stream}{butanolRich}{F}{0.0128190744558}
+\goldrow{stream}{butanolRich}{T}{320}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{stream}{waterRich}{F}{0.0149587033219}
+\goldrow{stream}{waterRich}{T}{320}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.0149587033219}
+\goldrow{kpi}{decanter01}{F\_beta}{0.0128190744558}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{P}{101300}
+\goldrow{kpi}{decanter01}{T}{320}
+\goldrow{kpi}{decanter01}{betaFraction}{0.46148668041}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldmore{3}
+\end{tutgolden}
+
+\clearpage
+\tutentry{vlle14\_damagedPair\_scale080\_waterButanol}{tutorials/steady/flash/vlle14\_damagedPair\_scale080\_waterButanol}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {butanolRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Decanter of water + 1-butanol with the UNIQUAC pair damaged on purpose (every coefficient of the cited pair scaled by one factor, case-local synthetic record, not catalogue data); see README.}
+\begin{tutnarrative}
+The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: the six coefficients of the cited Winkelman et al. pair are scaled by one factor, in the case-local record constant/parameters/UNIQUAC/nButanol-water.dat (synthetic, not catalogue data). Feed, temperature, pressure and the flash are those of vlle01\_waterButanol; only the pair differs. What the run gives is in README.md, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{This record is DAMAGED on purpose. constant/parameters/UNIQUAC/nButanol-water.dat is the cited pair of vlle01\_waterButanol (Winkelman, Kraai and Heeres, Fluid Phase Equilibria 284 (2009) 71-79, Table 2) with all six coefficients (a\_ij b\_ij c\_ij a\_ji b\_ji c\_ji) multiplied by 0.8. It is a synthetic teaching record: the origin word synthetic, with a method line saying how it was scaled, and curation "case-local only; NOT catalogue data". It never goes under data/standards/. What the cited pair gives is vlle01\_waterButanol, run on the same feed at the same T and P.}
+\tutreadme{runCase tutorials/steady/flash/vlle14\_damagedPair\_scale080\_waterButanol; fast. The feed, the temperature (320 K), the pressure (1.013 bar), the flash and the topology are those of vlle01\_waterButanol; the one change is the scale of the pair.}
+\tutreadme{The feed splits in two liquids. The fraction of the feed that lands in the butanol-rich phase is 0.5461 (the undamaged pair, vlle01\_waterButanol: 0.4123), the butanol-rich stream carries 54.61 kmol/h and the water-rich stream 45.39 kmol/h, out of 100.00 kmol/h fed (mass, element and energy closures are gated like every shipped case).}
+\tutreadme{The stability test of the run prints tm\_min = -1.1245e-02 (the run log, not a golden row; scale 1.0 prints -4.0006e-02). The more negative, the stronger the push to split; as the pair is weakened the minimum approaches zero and the two liquids approach each other in composition. The butanol-rich fraction of the feed rises with the weakening (the lever rule: the butanol-rich phase gets poorer in butanol, so more of it is needed to carry the same butanol).}
+\tutreadme{$\ast$ The pair is scaled coefficient by coefficient; the temperature dependence A(T) = a + bT + cT\textasciicircum{}2 and the structural r, q of the catalogue are unchanged. $\ast$ Isothermal two-liquid flash by direct Gibbs minimisation (the phase set LL), as in vlle01\_waterButanol. $\ast$ A damaged record says how a result moves with a parameter; it says nothing about water and butanol.}
+\tutreadme{The scales 0.9, 0.8, 0.7 and 0.5 are vlle13 to vlle16; the cited pair (scale 1) is vlle01\_waterButanol.}
+\begin{tutgolden}
+\goldrow{stream}{butanolRich}{F}{0.0151685364993}
+\goldrow{stream}{butanolRich}{T}{320}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{stream}{waterRich}{F}{0.0126092412785}
+\goldrow{stream}{waterRich}{T}{320}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.0126092412785}
+\goldrow{kpi}{decanter01}{F\_beta}{0.0151685364993}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{P}{101300}
+\goldrow{kpi}{decanter01}{T}{320}
+\goldrow{kpi}{decanter01}{betaFraction}{0.546067313975}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldmore{3}
+\end{tutgolden}
+
+\clearpage
+\tutentry{vlle15\_damagedPair\_scale070\_waterButanol}{tutorials/steady/flash/vlle15\_damagedPair\_scale070\_waterButanol}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {butanolRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Decanter of water + 1-butanol with the UNIQUAC pair damaged on purpose (every coefficient of the cited pair scaled by one factor, case-local synthetic record, not catalogue data); see README.}
+\begin{tutnarrative}
+The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: the six coefficients of the cited Winkelman et al. pair are scaled by one factor, in the case-local record constant/parameters/UNIQUAC/nButanol-water.dat (synthetic, not catalogue data). Feed, temperature, pressure and the flash are those of vlle01\_waterButanol; only the pair differs. What the run gives is in README.md, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{This record is DAMAGED on purpose. constant/parameters/UNIQUAC/nButanol-water.dat is the cited pair of vlle01\_waterButanol (Winkelman, Kraai and Heeres, Fluid Phase Equilibria 284 (2009) 71-79, Table 2) with all six coefficients (a\_ij b\_ij c\_ij a\_ji b\_ji c\_ji) multiplied by 0.7. It is a synthetic teaching record: the origin word synthetic, with a method line saying how it was scaled, and curation "case-local only; NOT catalogue data". It never goes under data/standards/. What the cited pair gives is vlle01\_waterButanol, run on the same feed at the same T and P.}
+\tutreadme{runCase tutorials/steady/flash/vlle15\_damagedPair\_scale070\_waterButanol; fast. The feed, the temperature (320 K), the pressure (1.013 bar), the flash and the topology are those of vlle01\_waterButanol; the one change is the scale of the pair.}
+\tutreadme{The feed splits in two liquids. The fraction of the feed that lands in the butanol-rich phase is 0.7875 (the undamaged pair, vlle01\_waterButanol: 0.4123), the butanol-rich stream carries 78.75 kmol/h and the water-rich stream 21.25 kmol/h, out of 100.00 kmol/h fed (mass, element and energy closures are gated like every shipped case).}
+\tutreadme{The stability test of the run prints tm\_min = -1.3467e-03 (the run log, not a golden row; scale 1.0 prints -4.0006e-02). The more negative, the stronger the push to split; as the pair is weakened the minimum approaches zero and the two liquids approach each other in composition. The butanol-rich fraction of the feed rises with the weakening (the lever rule: the butanol-rich phase gets poorer in butanol, so more of it is needed to carry the same butanol).}
+\tutreadme{$\ast$ The pair is scaled coefficient by coefficient; the temperature dependence A(T) = a + bT + cT\textasciicircum{}2 and the structural r, q of the catalogue are unchanged. $\ast$ Isothermal two-liquid flash by direct Gibbs minimisation (the phase set LL), as in vlle01\_waterButanol. $\ast$ A damaged record says how a result moves with a parameter; it says nothing about water and butanol.}
+\tutreadme{The scales 0.9, 0.8, 0.7 and 0.5 are vlle13 to vlle16; the cited pair (scale 1) is vlle01\_waterButanol.}
+\begin{tutgolden}
+\goldrow{stream}{butanolRich}{F}{0.0218736578113}
+\goldrow{stream}{butanolRich}{T}{320}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{stream}{waterRich}{F}{0.00590411996648}
+\goldrow{stream}{waterRich}{T}{320}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.00590411996648}
+\goldrow{kpi}{decanter01}{F\_beta}{0.0218736578113}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{P}{101300}
+\goldrow{kpi}{decanter01}{T}{320}
+\goldrow{kpi}{decanter01}{betaFraction}{0.787451681207}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldmore{3}
+\end{tutgolden}
+
+\clearpage
+\tutentry{vlle16\_damagedPair\_scale050\_waterButanol}{tutorials/steady/flash/vlle16\_damagedPair\_scale050\_waterButanol}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {butanolRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Decanter of water + 1-butanol with the UNIQUAC pair damaged on purpose (every coefficient of the cited pair scaled by one factor, case-local synthetic record, not catalogue data); see README.}
+\begin{tutnarrative}
+The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: the six coefficients of the cited Winkelman et al. pair are scaled by one factor, in the case-local record constant/parameters/UNIQUAC/nButanol-water.dat (synthetic, not catalogue data). Feed, temperature, pressure and the flash are those of vlle01\_waterButanol; only the pair differs. What the run gives is in README.md, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{This record is DAMAGED on purpose. constant/parameters/UNIQUAC/nButanol-water.dat is the cited pair of vlle01\_waterButanol (Winkelman, Kraai and Heeres, Fluid Phase Equilibria 284 (2009) 71-79, Table 2) with all six coefficients (a\_ij b\_ij c\_ij a\_ji b\_ji c\_ji) multiplied by 0.5. It is a synthetic teaching record: the origin word synthetic, with a method line saying how it was scaled, and curation "case-local only; NOT catalogue data". It never goes under data/standards/. What the cited pair gives is vlle01\_waterButanol, run on the same feed at the same T and P.}
+\tutreadme{runCase tutorials/steady/flash/vlle16\_damagedPair\_scale050\_waterButanol; fast. The feed, the temperature (320 K), the pressure (1.013 bar), the flash and the topology are those of vlle01\_waterButanol; the one change is the scale of the pair.}
+\tutreadme{The feed does NOT split: the run prints tm\_min = 1.4055e-12 (the run log, not a golden row; scale 1.0 prints -4.0006e-02), unstable = no, and proves the liquid stable. The whole feed leaves in ONE liquid: the water-rich slot carries 100.00 kmol/h of the 100.00 kmol/h fed, the butanol-rich slot 0.00 kmol/h, and the split fraction is 0.0.}
+\tutreadme{Read the stream names for what they are here: the slot called waterRich holds the single liquid, the 80/20 mixture, not a water-rich phase (a report line of the run that describes it by the weight fraction of butanol is describing that one liquid). The exhibit: a pair too weak to carry a miscibility gap gives a decanter with nothing to separate; nothing in the run is an error: the closure holds, the exit code is 0, and the stability certificate says so.}
+\tutreadme{$\ast$ The pair is scaled coefficient by coefficient; the temperature dependence A(T) = a + bT + cT\textasciicircum{}2 and the structural r, q of the catalogue are unchanged. $\ast$ Isothermal two-liquid flash by direct Gibbs minimisation (the phase set LL), as in vlle01\_waterButanol. $\ast$ A damaged record says how a result moves with a parameter; it says nothing about water and butanol.}
+\tutreadme{The scales 0.9, 0.8, 0.7 and 0.5 are vlle13 to vlle16; the cited pair (scale 1) is vlle01\_waterButanol.}
+\begin{tutgolden}
+\goldrow{stream}{butanolRich}{F}{0}
+\goldrow{stream}{butanolRich}{T}{320}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{stream}{waterRich}{F}{0.0277777777778}
+\goldrow{stream}{waterRich}{T}{320}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.0277777777778}
+\goldrow{kpi}{decanter01}{F\_beta}{0}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{P}{101300}
+\goldrow{kpi}{decanter01}{T}{320}
+\goldrow{kpi}{decanter01}{betaFraction}{0}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldmore{3}
+\end{tutgolden}
+
 \subsection{flowsheets}
 \grouptheory{flowsheets}
 \clearpage
@@ -12527,6 +12683,46 @@ Numbers are RESULTS pinned by --record. Same clean water-water service, same Gni
 \goldrow{kpi}{hx}{Pr\_tube}{5.87094963164}
 \goldrow{kpi}{hx}{Q}{1888394.47754}
 \goldmore{35}
+\end{tutgolden}
+
+\clearpage
+\tutentry{hxWorkflow2b\_rate\_designed\_dittus\_boelter}{tutorials/steady/heat/hxWorkflow2b\_rate\_designed\_dittus\_boelter}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hx) at (0.0,-0.0) {\textbf{hx}\\[-1pt]{\tiny heatExchanger}};
+  \draw[->] ($(hx.west)+(-1.05,-0.17)$) -- ($(hx.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {hotShell};
+  \draw[->] ($(hx.west)+(-1.05,0.17)$) -- ($(hx.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {coldTube};
+  \draw[->] ($(hx.east)+(0,-0.17)$) -- ($(hx.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {hotOut};
+  \draw[->] ($(hx.east)+(0,0.17)$) -- ($(hx.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {coldOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The exchanger of hxWorkflow2\_rate\_designed rated again with the tube-side film on Dittus-Boelter instead of Gnielinski: same geometry, same streams, same shell law (Kern); only the tube-side Nusselt law changes. Sibling for the comparison of the two laws on one fixed bundle. See README.}
+\begin{tutnarrative}
+hxWorkflow2\_rate\_designed with the tube-side law changed, and nothing else.
+
+The geometry designed in hxWorkflow1\_design\_from\_duty is a FIXED given (`model geometry;`) and is RATED, as in hxWorkflow2\_rate\_designed; the one edit is the tube-side Nusselt law (Gnielinski $\to$ DittusBoelter). The streams, the bundle and the shell law (Kern) are unchanged, so the area is equal in both cases and every difference of U, duty and outlet temperatures is the law's alone. The target outlet of part 1 is not claimed here: what this rating delivers is in README.md, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{hxWorkflow2\_rate\_designed rates a fixed 105-tube, 2-pass bundle with the tube-side film on Gnielinski. This sibling changes ONE word, tubeSide \{ model DittusBoelter; \}; the geometry, the streams, the shell law (Kern) and the flow arrangement are the same. The difference between the two runs is the law's alone.}
+\tutreadme{runCase tutorials/steady/heat/hxWorkflow2b\_rate\_designed\_dittus\_boelter; fast.}
+\tutreadme{The Reynolds number and the area are equal in the two cases (same bundle, same flow): the area is a property of the geometry, never of the film law. The left column is the golden of this case; the right column is read from the golden of hxWorkflow2\_rate\_designed. The Nusselt number changes by itself; U, Q and the outlets follow from it through the resistances, the shell side being unchanged.}
+\tutreadme{$\ast$ The geometry is a fixed given (model geometry;), the bundle designed in hxWorkflow1\_design\_from\_duty; the case rates it, it does not size it. $\ast$ Single-phase clean service; both films are correlations, each with its own validity window.}
+\begin{tutgolden}
+\goldrow{stream}{coldOut}{F}{2.22027777778}
+\goldrow{stream}{coldOut}{T}{311.050008574}
+\goldrow{stream}{coldTube}{F}{2.22027777778}
+\goldrow{stream}{coldTube}{T}{300}
+\goldrow{stream}{hotOut}{F}{1.66527777778}
+\goldrow{stream}{hotOut}{T}{315.267769922}
+\goldrow{stream}{hotShell}{F}{1.66527777778}
+\goldrow{stream}{hotShell}{T}{330}
+\goldrow{kpi}{hx}{C\_cold}{167630.972222}
+\goldrow{kpi}{hx}{C\_hot}{125728.472222}
+\goldrow{kpi}{hx}{C\_r}{0.750031277368}
+\goldrow{kpi}{hx}{H\_closure\_gap\_kW}{3.41515260516e-10}
+\goldrow{kpi}{hx}{LMTD}{17.0426339805}
+\goldrow{kpi}{hx}{NTU}{0.956589142008}
+\goldmore{39}
 \end{tutgolden}
 
 \clearpage
