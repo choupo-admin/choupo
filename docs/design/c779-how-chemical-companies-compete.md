@@ -963,3 +963,21 @@ whether a declared `royalty {}` removes the allowance.
   0.775).
 - **D-7** (Main): add E7 (royalty block against Turton's 0.03 COM
   allowance, S3-6) and extend E1 with `directVariableCostPerKg`.
+
+## Architect's decisions on the independent review (2026-12-20)
+
+Every recommendation of the review is accepted.
+- D-1: step 2's variable cost is the DIRECT cost (C_RM + C_UT + C_WT) / mass, page arithmetic on engine rows; `productionCostPerKg` is named the cash cost of manufacture and the page says that Turton's factor carries general expenses and that the utility bill is a lower bound (S2-2): every cash cost on the curve is a lower bound, said once.
+- D-2: the operating rate is on PRODUCTION at the declared stream factor, and the card says so (S1-1).
+- S1-2: the page function returns "short of capacity" above the total capacity, has a stated convention on a boundary, and is tested with B off at the top of the demand knob.
+- D-3: both outlines are drawn (direct variable cost and cash cost); the price read on the cash-cost curve is named the medium-term price, the variable-cost outline the short-run floor.
+- S2-3: one sentence says why capital looks small HERE (the plant is the synthesis loop; the hydrogen plant's capital is inside the bought hydrogen price).
+- S2-4: step 6 shows the YEAR's cash margin at each price; an NPV appears only labelled "if this price held for the plant's life".
+- D-4 / S2-5: the finding of step 5 is written with the review's qualifying sentence (0.530 is an import customs value set by producers making hydrogen from gas; these eight buy hydrogen at its full cost; the NPV includes the group tax credit); "mostly outside the EU" is cut.
+- S2-6: "labour does not move with scale" is stated as a property of the costing method.
+- D-6 / S2-7: only the in-range exponents are shown; the extrapolated ends are named as extrapolated by the engine's own warning.
+- S2-8: the indexed-price step does not present Turton's percentage allocation as an exposure of the seller.
+- S2-9: take-or-pay is shown where it lives in this case, on the hydrogen and nitrogen bought over the fence; the operating-rate family is called volume exposure.
+- D-5 / S2-10: geography: freight per tonne and ONE ad valorem duty knob on the customs value, a dated assumption whose range includes zero; the two-region equilibrium is solved as a transport problem (the regional price gap never exceeds freight; tested); the P_CIF relation is marked in `plant-running-cost`, not reprinted; ammonia is not called a regional product; section 10 is rewritten by K2.
+- D-7: E7 (royalty against Turton's allowance) and E1 extended (a direct variable cost row) go to Main.
+- S3 accepted (terms of `cash-cost`; sines-pta's two mentions become marks; step 2 prints no COM_d or V equation).
