@@ -1,0 +1,77 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    fit_Aw_exact           chi2             1.206946633e-09    1e-4
+diag    fit_Aw_exact           chi2_reduced     2.41389326599e-10  1e-4
+diag    fit_Aw_exact           cond_scaled      1                  1e-4
+diag    fit_Aw_exact           converged        1                  1e-4
+diag    fit_Aw_exact           dof              5                  1e-4
+diag    fit_Aw_exact           feedC_mean_molm3 0.001              1e-4
+diag    fit_Aw_exact           identifiable     1                  1e-4
+diag    fit_Aw_exact           inSample_AAD_pct 0.00112648777081   1e-4
+diag    fit_Aw_exact           iter             5                  1e-4
+diag    fit_Aw_exact           maxAbsCorr       0                  1e-4
+diag    fit_Aw_exact           n_fit            6                  1e-4
+diag    fit_Aw_exact           n_heldOut        0                  1e-4
+diag    fit_Aw_exact           n_params         1                  1e-4
+diag    fit_Aw_exact           n_points         6                  1e-4
+diag    fit_Aw_exact           rms              1.41830099826e-05  1e-4
+diag    fit_Aw_synthetic       chi2             0.00392786124657   1e-4
+diag    fit_Aw_synthetic       chi2_reduced     0.000785572249314  1e-4
+diag    fit_Aw_synthetic       cond_scaled      1                  1e-4
+diag    fit_Aw_synthetic       converged        1                  1e-4
+diag    fit_Aw_synthetic       dof              5                  1e-4
+diag    fit_Aw_synthetic       feedC_mean_molm3 0.001              1e-4
+diag    fit_Aw_synthetic       heldOut_AAD_pct  3.63762789146      1e-4
+diag    fit_Aw_synthetic       identifiable     1                  1e-4
+diag    fit_Aw_synthetic       inSample_AAD_pct 1.89901615376      1e-4
+diag    fit_Aw_synthetic       iter             5                  1e-4
+diag    fit_Aw_synthetic       maxAbsCorr       0                  1e-4
+diag    fit_Aw_synthetic       n_fit            6                  1e-4
+diag    fit_Aw_synthetic       n_heldOut        3                  1e-4
+diag    fit_Aw_synthetic       n_params         1                  1e-4
+diag    fit_Aw_synthetic       n_points         9                  1e-4
+diag    fit_Aw_synthetic       rms              0.0255860028354    1e-4
+diag    fit_Aw_groupB          chi2             0.0671174926501    1e-4
+diag    fit_Aw_groupB          chi2_reduced     0.0335587463251    1e-4
+diag    fit_Aw_groupB          cond_scaled      1                  1e-4
+diag    fit_Aw_groupB          converged        1                  1e-4
+diag    fit_Aw_groupB          dof              2                  1e-4
+diag    fit_Aw_groupB          feedC_mean_molm3 0.001              1e-4
+diag    fit_Aw_groupB          identifiable     1                  1e-4
+diag    fit_Aw_groupB          inSample_AAD_pct 12.0195151907      1e-4
+diag    fit_Aw_groupB          iter             5                  1e-4
+diag    fit_Aw_groupB          maxAbsCorr       0                  1e-4
+diag    fit_Aw_groupB          n_fit            3                  1e-4
+diag    fit_Aw_groupB          n_heldOut        0                  1e-4
+diag    fit_Aw_groupB          n_params         1                  1e-4
+diag    fit_Aw_groupB          n_points         3                  1e-4
+diag    fit_Aw_groupB          rms              0.149574388015     1e-4
+diag    score_NaCl_declared    chi2             0.195877307134     1e-4
+diag    score_NaCl_declared    chi2_reduced     0.0217641452372    1e-4
+diag    score_NaCl_declared    converged        1                  1e-4
+diag    score_NaCl_declared    dof              9                  1e-4
+diag    score_NaCl_declared    feedC_mean_molm3 17.1116            1e-4
+diag    score_NaCl_declared    identifiable     0                  1e-4
+diag    score_NaCl_declared    inSample_AAD_pct 12.9392800924      1e-4
+diag    score_NaCl_declared    iter             0                  1e-4
+diag    score_NaCl_declared    n_fit            9                  1e-4
+diag    score_NaCl_declared    n_heldOut        0                  1e-4
+diag    score_NaCl_declared    n_params         0                  1e-4
+diag    score_NaCl_declared    n_points         9                  1e-4
+diag    score_NaCl_declared    rms              0.147526761088     1e-4
+verdict fit_Aw_exact           verdict          validationRefused  exact
+verdict fit_Aw_synthetic       verdict          validated          exact
+verdict fit_Aw_groupB          verdict          validationRefused  exact
+verdict score_NaCl_declared    verdict          validationRefused  exact
+# The fitted water permeability itself (written by hand: the recorder reads
+# word-keyed diagnostics only).  fit.0 = A_w [m/s/Pa], the record's values
+# rounded to 6 significant figures; they pin that the fit has not MOVED.  The
+# declared A_w of the reference rig is 6.9444e-11 m/s/Pa (25.0 L/(m2 h bar)).
+diag    fit_Aw_exact           fit.0.value      6.94454e-11        1e-5
+diag    fit_Aw_exact           fit.0.ci95       1.13241936867e-15  1e-3
+diag    fit_Aw_synthetic       fit.0.value      7.07369e-11        1e-5
+diag    fit_Aw_synthetic       fit.0.ci95       2.08154673081e-12  1e-3
+diag    fit_Aw_groupB          fit.0.value      7.57797e-11        1e-5
+diag    fit_Aw_groupB          fit.0.ci95       3.48785317111e-11  1e-3

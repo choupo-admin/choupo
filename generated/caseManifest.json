@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2173,
+  "cases": 2174,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 52
@@ -33211,6 +33211,20 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/membranes/membrane30_uf_bench_fit": {
+   "application": "choupoProps",
+   "ops": [
+    "fitParameters"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/optimisation/designSpec01_triple_equal_areas": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37196,6 +37210,7 @@
     "tutorials/props/transport/table01_water_viscosity_points",
     "tutorials/props/transport/transport01_gas_bench",
     "tutorials/props/transport/transport02_chapman_enskog",
+    "tutorials/steady/membranes/membrane30_uf_bench_fit",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
     "tutorials/steady/optimisation/fitNRTL02_thermoml_isobars"
    ],
@@ -41632,6 +41647,7 @@
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/membranes/membrane28_water_permeance_from_sheets",
     "tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl",
+    "tutorials/steady/membranes/membrane30_uf_bench_fit",
     "tutorials/steady/optimisation/designSpec01_triple_equal_areas",
     "tutorials/steady/optimisation/optim01_column_reflux",
     "tutorials/steady/optimisation/optim02_process_cost",
@@ -42820,6 +42836,7 @@
     "tutorials/props/molecular/eval_nrtl_catalogue",
     "tutorials/props/molecular/eval_nrtl_pinned",
     "tutorials/steady/membranes/membrane24_fit_then_simulate",
+    "tutorials/steady/membranes/membrane30_uf_bench_fit",
     "tutorials/steady/optimisation/fitNRTL01_ethanol_water",
     "tutorials/steady/optimisation/fitNRTL02_thermoml_isobars"
    ],

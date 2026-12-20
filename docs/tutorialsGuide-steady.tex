@@ -14988,6 +14988,51 @@ ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820
 \goldmore{175}
 \end{tutgolden}
 
+\clearpage
+\tutentry{membrane30\_uf\_bench\_fit}{tutorials/steady/membranes/membrane30\_uf\_bench\_fit}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fit\_Aw\_exact}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{fit\_Aw\_synthetic}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{fit\_Aw\_groupB}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{score\_NaCl\_declared}\\[-1pt]{\tiny fitParameters}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Ultrafiltration bench fit: water permeability from generated and measured pure-water points, NaCl rejection declared}
+\begin{tutnarrative}
+PROPERTIES \& DATA MODE of membrane30\_uf\_bench\_fit (choupoProps). Four operations, one membrane record (constant/assets/UF10\_labstak.dat, the declared reference rig of membrane29\_labstak\_m20\_peg\_nacl):
+
+fit\_Aw\_exact the noise-free points of the rig: the fit returns the declared A\_w (a witness of the machinery); fit\_Aw\_synthetic generated noisy points, TMP 1-3 bar fitted, 4-6 bar held out, a band declared before the fit; fit\_Aw\_groupB the three MEASURED pure-water fluxes of one group; score\_NaCl\_declared the rig's DECLARED NaCl rejection, scored (no free parameter) on the nine measured rejections of that group.
+
+THE FEED OF A PURE-WATER ROW is NaCl at a trace (0.001 mol/m3): the fit grammar needs a solute (a feed of water alone leaves the law no solute, the flux is 0 and the normal matrix singular). The trace's osmotic pressure is about 5 Pa, 5e-5 of the lowest TMP.
+
+WHAT THE GEL LAW'S FIT WAITS FOR: `model gelPolarisation` is not a law this fit evaluates (FitParametersMembrane.cpp); the generated PEG designs in constant/experimental/ (synthetic\_design$\ast$.dat) are written for that fit and are read by no operation here. The group-A table has no pure-water point and two pressure columns the report does not tell apart; it is kept as printed and read by nothing.
+
+\end{tutnarrative}
+\tutreadme{Step one of the ultrafiltration laboratory's path from the bench to a fitted model (C1009). The student measures the flux of pure water against the transmembrane pressure and fits the water permeability A\_w of the membrane. This case does it on three kinds of points and says what each is.}
+\tutreadme{The reference rig. UF10\_labstak is the declared membrane of membrane29\_labstak\_m20\_peg\_nacl: A\_w = 6.9444e-11 m/s/Pa = 25.0 L/(m2 h bar) (constant/assets/UF10\_labstak.dat), a through-origin slope of one group's three points, declared and not a datasheet value.}
+\tutreadme{Four operations (system/propsDict), each a membrane fit of solutionDiffusion on rows of a transmembrane pressure dP and a measured flux Jv\_measured:}
+\tutreadme{In L/(m2 h bar) the values are 25.0003 (exact), 25.47 +- 0.75 (generated), 27.28 +- 12.56 (measured, group B); the declared one is 25.0.}
+\tutreadme{A feed of water alone leaves the solution-diffusion law no solute: every modelled flux is 0, chi2 equals the number of points (4 for 4) and the normal matrix is singular ("check that parameters are independent"). The datasets therefore declare NaCl at 0.001 mol/m3; its osmotic pressure is about 5 Pa. The dP column is written in Pa.}
+\tutreadme{$\ast$ Fitted: A\_w only. $\ast$ Declared, not fitted: the NaCl rejection. The gel law's observed rejection is (1 - S)/(1 - S + S e) with S = 0.99: 2e-3 at 20 L/(m2 h) and below 4e-5 at 68 L/(m2 h), never negative. A conductivity reading with any noise cannot tell that from zero, and the measured sets print -4 \% to -22 \% (group B) and +6 \% to -7 \% (group A), which the law cannot produce; the data files record the calibration (made in water without PEG) as the only supported reason. The case scores the declared rejection on group B's nine values and does not repair them. $\ast$ The generated datasets (constant/experimental/synthetic\_$\ast$.dat, source synthetic) come from bin/curate/c1009\_synthetic\_bench.py: the engine's exact flux of the reference rig at declared points times a seeded Gaussian (seed 1009, flux sigma 3 \%, rejection sigma 0.02, each in the file's header). The fit announces them as GENERATED: a verdict on them is a statement about the machinery, never about physics. Two further designs are written for the gel-law fit and read by nothing yet: PEG 5, 20, 40 g/L (the range the groups measured) and PEG 20 to 150 g/L (brackets c\_gel/e). $\ast$ The measured tables m20\_group\{A,B\}\_$\ast$.dat are copies of those of membrane29, as printed. Group B's three water points and nine rejections are converted column by column in m20\_groupB\_water\_fit.dat and m20\_groupB\_nacl\_rejection.dat (their headers say how). Group A is NOT read: it has no pure-water point and two pressure columns the report does not tell apart, and choosing one would repair a number the file forbids repairing.}
+\begin{tutgolden}
+\goldrow{diag}{fit\_Aw\_exact}{chi2}{1.206946633e-09}
+\goldrow{diag}{fit\_Aw\_exact}{chi2\_reduced}{2.41389326599e-10}
+\goldrow{diag}{fit\_Aw\_exact}{cond\_scaled}{1}
+\goldrow{diag}{fit\_Aw\_exact}{converged}{1}
+\goldrow{diag}{fit\_Aw\_exact}{dof}{5}
+\goldrow{diag}{fit\_Aw\_exact}{feedC\_mean\_molm3}{0.001}
+\goldrow{diag}{fit\_Aw\_exact}{identifiable}{1}
+\goldrow{diag}{fit\_Aw\_exact}{inSample\_AAD\_pct}{0.00112648777081}
+\goldrow{diag}{fit\_Aw\_exact}{iter}{5}
+\goldrow{diag}{fit\_Aw\_exact}{maxAbsCorr}{0}
+\goldrow{diag}{fit\_Aw\_exact}{n\_fit}{6}
+\goldrow{diag}{fit\_Aw\_exact}{n\_heldOut}{0}
+\goldrow{diag}{fit\_Aw\_exact}{n\_params}{1}
+\goldrow{diag}{fit\_Aw\_exact}{n\_points}{6}
+\goldmore{55}
+\end{tutgolden}
+
 \subsection{optimisation}
 \grouptheory{optimisation}
 \clearpage

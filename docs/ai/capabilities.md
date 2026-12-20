@@ -205,6 +205,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Solid-liquid separation of a slurry (cake filtration, rotary vacuum drum ...)
 - Membranes (RO, NF, UF, diafiltration)
 - Characterising a membrane from a laboratory record (an uncharged solute ...)
+- Water permeability of an ultrafiltration membrane from pure-water fluxes (generated ...)
 - Electrodialysis (ED stack, limiting current)
 - Adsorption, PSA, ion exchange (fixed-bed breakthrough, numerical dispersion, convection scheme)
 - Fixed-bed transport correlations (axial dispersion, film coefficient, LDF constant from ...)

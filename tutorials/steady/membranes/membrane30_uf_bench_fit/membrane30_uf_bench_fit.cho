@@ -1,0 +1,23 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  membrane30_uf_bench_fit -- from the bench to a fitted model, step one.
+  The student measures a membrane's pure-water flux, fits the water
+  permeability, and judges what the engine says of the points.  The case
+  shows the same fit on three kinds of points: the NOISE-FREE output of the
+  declared reference rig (the witness), GENERATED noisy bench readings of
+  that rig (source synthetic, never measurements), and the three MEASURED
+  pure-water fluxes of one student group.  The NaCl rejection of the gel law
+  is DECLARED (the rig's sieving), and scored against the same group's
+  measured rejections, never fitted.
+\*---------------------------------------------------------------------------*/
+application   choupoProps;
+description   "Ultrafiltration bench fit: water permeability from generated and measured pure-water points, NaCl rejection declared";
+
+verbosity     3;
