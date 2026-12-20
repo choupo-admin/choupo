@@ -34,6 +34,7 @@ License
 #include "result/ResultEmitter.H"
 #include "postProcessing/PostProcessor.H"
 #include "solver/ActiveSetQP.H"
+#include "solver/IntegerSearch.H"
 #include "solver/MADS.H"
 #include "solver/NelderMead.H"
 #include "solver/BayesOpt.H"
@@ -501,6 +502,33 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d,
                 " must be 'bfgs' or 'dfp' (got '" + m + "')");
         }
         if (op->found("ipTol")) ipTol_ = op->lookupScalar("ipTol");
+        for (const char* key : {"integerSearch", "enumerateUpTo", "maxSubproblems", "integerStarts"})
+        {
+            if (!op->found(key)) continue;
+            bool anyI = false;
+            for (const auto& v : vars_) anyI = anyI || v.isInt;
+            if (!anyI || (method_ != Method::Sqp && method_ != Method::InteriorPoint
+                          && method_ != Method::NelderMead))
+                throw std::runtime_error("OptimizationDriver: options." + std::string(key)
+                    + " serves an `integer` variable under `sqp`, `interiorPoint` or"
+                      " `nelderMead` (`mads` searches integers itself)");
+            if (intSearch_.empty()) intSearch_ = "auto";
+            if (std::string(key) == "integerSearch")
+            {
+                intSearch_ = op->lookupWord(key);
+                if (intSearch_ != "auto" && intSearch_ != "exhaustive" && intSearch_ != "neighbourhood")
+                    throw std::runtime_error("OptimizationDriver: options.integerSearch must be"
+                        " `auto`, `exhaustive` or `neighbourhood` (got '" + intSearch_ + "')");
+                continue;
+            }
+            const scalar v = op->lookupScalar(key);
+            if (!(v >= 1.0) || v != std::floor(v))
+                throw std::runtime_error("OptimizationDriver: options." + std::string(key)
+                    + " must be a whole number >= 1 (got " + std::to_string(v) + ")");
+            if      (std::string(key) == "enumerateUpTo")  intEnumerateUpTo_ = static_cast<long>(v);
+            else if (std::string(key) == "maxSubproblems") intMaxSub_ = static_cast<int>(v);
+            else                                           intStarts_ = static_cast<int>(v);
+        }
         if (op->found("gradientAudit"))
         {
             if (method_ != Method::ColumnRelaxation)
@@ -663,8 +691,12 @@ int OptimizationDriver::run()
         resolveStarts();
         return runColumnRelaxation();
     }
-    for (const auto& v : vars_)
-        if (v.isInt) return runIntegerEnumeration();
+    {
+        const auto nInt = std::count_if(vars_.begin(), vars_.end(),
+                                        [](const Var& v) { return v.isInt; });
+        if (nInt > 1 || (nInt == 1 && !intSearch_.empty())) return runIntegerSearch();
+        if (nInt == 1) return runIntegerEnumeration();
+    }
     if (vars_.empty()) return runFixedPoint();
     resolveStarts();
     if (method_ == Method::InteriorPoint) return runInteriorPoint();
@@ -673,6 +705,12 @@ int OptimizationDriver::run()
 
 std::unique_ptr<OptimizationDriver>
 OptimizationDriver::makeInner(const std::string& path, long v) const
+{
+    return makeInner({{path, static_cast<scalar>(v)}});
+}
+
+std::unique_ptr<OptimizationDriver> OptimizationDriver::makeInner(
+    const std::vector<std::pair<std::string, scalar>>& fixed) const
 {
     auto drv = std::make_unique<OptimizationDriver>(outerDict_, methodIfOmitted_);
     drv->setSimulator(simulator_);
@@ -683,7 +721,7 @@ OptimizationDriver::makeInner(const std::string& path, long v) const
         for (const auto& pv : vars_)
             if (pv.path == cv.path) cv = pv;
     for (const auto& [fp, fv] : fixedVars_) drv->fixVariable(fp, fv);
-    drv->fixVariable(path, static_cast<scalar>(v));
+    for (const auto& [fp, fv] : fixed) drv->fixVariable(fp, fv);
     drv->suppressResultJson();
     drv->setReportFile("integer_point_history.csv");
     return drv;
@@ -738,7 +776,10 @@ int OptimizationDriver::runFixedPoint()
     for (const auto& c : constraints_)
     {
         const ConstraintEval e = evaluateConstraint(c, r, "fixed point");
-        const bool ok = e.evaluated && e.residual <= 1.0e-6;
+        //  Absolute 1e-6 as the methods', relative for a large bound.
+        const scalar scale = std::max({ std::abs(c.rhs), c.tol, 1.0e-12 });
+        const bool ok = e.evaluated
+                     && e.residual * scale <= 1.0e-6 * std::max(scalar(1.0), std::abs(c.rhs));
         lastFeasible_ = lastFeasible_ && ok;
         std::cout << "    " << c.path << "  ";
         if (e.evaluated) std::cout << e.value; else std::cout << "UNREADABLE";
@@ -2566,6 +2607,246 @@ int OptimizationDriver::runIntegerEnumeration()
         if (emitJson_) emitResultJson(std::cout, rep);
     }
     return 0;
+}
+
+// ---------------------------------------------------------------------------
+//  Several integer variables (solver/IntegerSearch.H).
+// ---------------------------------------------------------------------------
+void OptimizationDriver::solveIntegerTrial(const std::vector<std::size_t>& ints,
+                                           const std::vector<std::size_t>& conts,
+                                           const std::vector<scalar>& warmX,
+                                           solver::IntegerTrial& t, EvaluationLedger& L) const
+{
+    using Status = solver::IntegerTrial::Status;
+    std::vector<std::pair<std::string, scalar>> fixed;
+    for (std::size_t k = 0; k < ints.size(); ++k)
+        fixed.emplace_back(vars_[ints[k]].path, static_cast<scalar>(t.z[k]));
+
+    //  Warm first, then cold if that did not give a solution: a start is an
+    //  execution aid and must not decide whether a design exists.
+    const bool warm = !conts.empty() && warmX.size() == conts.size();
+    for (int pass = warm ? 0 : 1; pass < 2 && t.status != Status::Solved; ++pass)
+    {
+        solver::IntegerTrial got;
+        auto drv = makeInner(fixed);
+        drv->disablePool();
+        try
+        {
+            if (pass == 0) drv->setInitialX(warmX);
+            drv->run();
+        }
+        catch (const std::exception&) { L.add(drv->evaluations()); continue; }
+        L.add(drv->evaluations());
+        if (!drv->hasFinalResult() || drv->solutionX().size() != conts.size()) continue;
+        got.z = t.z;
+        got.x = drv->solutionX();
+        got.f = objSense_ == Sense::Maximise ? -drv->solutionF() : drv->solutionF();
+        if (drv->solutionConverged() && drv->solutionFeasible()) got.status = Status::Solved;
+        else
+        {
+            got.status = Status::Infeasible;
+            for (const auto& c : constraints_)
+            {
+                const ConstraintEval e = evaluateConstraint(c, drv->finalResult(), "integer search");
+                if (!e.evaluated) { got.status = Status::Failed; break; }
+                got.violation += std::pow(std::max(scalar(0.0), e.residual), 2);
+            }
+        }
+        if (got.status < t.status
+            || (got.status == Status::Infeasible && got.violation < t.violation)) t = got;
+    }
+}
+
+int OptimizationDriver::runIntegerSearch()
+{
+    using solver::IntegerTrial;
+    using Status = IntegerTrial::Status;
+    std::vector<std::size_t> ints, conts;
+    for (std::size_t i = 0; i < vars_.size(); ++i) (vars_[i].isInt ? ints : conts).push_back(i);
+    const std::size_t nI = ints.size(), nC = conts.size();
+    solver::IntVector lo, hi, start;
+    for (std::size_t i : ints)
+    {
+        lo.push_back(std::lround(vars_[i].lo));
+        hi.push_back(std::lround(vars_[i].hi));
+        start.push_back(std::lround(vars_[i].x0));
+    }
+    auto sensed = [this](scalar f) { return objSense_ == Sense::Maximise ? -f : f; };
+
+    solver::IntegerSearchOptions o;
+    o.mode = intSearch_ == "exhaustive"    ? solver::IntegerSearchOptions::Mode::Exhaustive
+           : intSearch_ == "neighbourhood" ? solver::IntegerSearchOptions::Mode::Neighbourhood
+                                           : solver::IntegerSearchOptions::Mode::Auto;
+    o.enumerateUpTo  = intEnumerateUpTo_;
+    o.maxSubproblems = intMaxSub_;
+    o.starts         = intStarts_;
+
+    std::cout << "\n====================  Integer search  =====================\n";
+    for (std::size_t i : ints)
+        std::cout << "  " << vars_[i].path << " in {" << std::lround(vars_[i].lo) << " .. "
+                  << std::lround(vars_[i].hi) << "}, start " << std::lround(vars_[i].x0) << "\n";
+    std::cout << "  Each row below is one subproblem: the integers held, the " << nC
+              << " continuous variable(s) optimised by the declared method.\n"
+              << "===========================================================\n  ";
+    for (std::size_t k = 0; k < nI; ++k) std::cout << std::setw(7) << ("n" + std::to_string(k + 1));
+    std::cout << "        objective   status\n";
+
+    std::ofstream csv("integer_search.csv");
+    for (std::size_t i : ints)  csv << vars_[i].path << ",";
+    for (std::size_t i : conts) csv << vars_[i].path << ",";
+    csv << "objective,status,violation\n";
+    auto word = [](Status s)
+    { return s == Status::Solved ? "solved" : s == Status::Infeasible ? "infeasible" : "failed"; };
+
+    o.onBlock = [&](const std::vector<IntegerTrial>& got, const std::string& why,
+                    const IntegerTrial* best)
+    {
+        std::cout << "  -- " << why << "\n";
+        for (const auto& t : got)
+        {
+            std::cout << "  ";
+            for (long v : t.z) { std::cout << std::setw(7) << v; csv << v << ","; }
+            for (std::size_t k = 0; k < nC; ++k)
+                csv << (k < t.x.size() ? t.x[k] : std::numeric_limits<scalar>::quiet_NaN()) << ",";
+            std::cout << "  ";
+            if (t.status == Status::Failed) std::cout << std::setw(15) << "-";
+            else std::cout << std::setw(15) << std::scientific << std::setprecision(6) << sensed(t.f);
+            std::cout << "   " << word(t.status)
+                      << (best && best->z == t.z ? "   <- best so far" : "") << "\n";
+            csv << (t.status == Status::Failed ? std::numeric_limits<scalar>::quiet_NaN() : sensed(t.f))
+                << "," << word(t.status) << "," << t.violation << "\n";
+        }
+        csv.flush();
+    };
+
+    std::unique_ptr<EvaluationPool> pool;
+    if (madsPool_) pool = makeOuterPool("integer search", 2 * nI);
+    auto solveBlock = [&](const std::vector<solver::IntVector>& zs, const sVector& warm)
+    {
+        //  One subproblem, its console silenced: the table is the trace.
+        auto body = [&](const sVector& zv) -> EvalRecord
+        {
+            IntegerTrial t;
+            for (scalar v : zv) t.z.push_back(std::lround(v));
+            EvaluationLedger L;
+            std::ostringstream sink;
+            std::ios fmt(nullptr);
+            fmt.copyfmt(std::cout);
+            auto* outBuf = std::cout.rdbuf(sink.rdbuf());
+            auto* errBuf = std::cerr.rdbuf(sink.rdbuf());
+            try { solveIntegerTrial(ints, conts, warm, t, L); }
+            catch (...) { std::cout.rdbuf(outBuf); std::cerr.rdbuf(errBuf); throw; }
+            std::cout.rdbuf(outBuf); std::cerr.rdbuf(errBuf);
+            std::cout.copyfmt(fmt);
+            EvalRecord rec;
+            rec.ok = true;
+            rec.f  = t.f;
+            rec.c  = { static_cast<scalar>(t.status), t.violation,
+                       static_cast<scalar>(L.total), static_cast<scalar>(L.notConverged),
+                       static_cast<scalar>(L.threw), static_cast<scalar>(L.nonFinite),
+                       static_cast<scalar>(L.closure), static_cast<scalar>(L.crashed),
+                       static_cast<scalar>(L.timedOut) };
+            rec.c.insert(rec.c.end(), t.x.begin(), t.x.end());
+            return rec;
+        };
+        std::vector<sVector> xs;
+        for (const auto& z : zs) xs.emplace_back(z.begin(), z.end());
+        std::vector<EvalRecord> recs;
+        if (pool) { recs = pool->run(xs, body); noteChildThreads(recs); }
+        else for (const auto& x : xs) recs.push_back(body(x));
+
+        std::vector<IntegerTrial> out(zs.size());
+        for (std::size_t k = 0; k < zs.size(); ++k)
+        {
+            const EvalRecord& rec = recs[k];
+            out[k].z = zs[k];
+            if (pool && (rec.outcome != PoolOutcome::Completed || rec.c.size() < 9))
+            {
+                ++ledger_.total;
+                ++(rec.outcome == PoolOutcome::TimedOut ? ledger_.timedOut : ledger_.crashed);
+                continue;                                     // Failed
+            }
+            out[k].status    = static_cast<Status>(static_cast<int>(rec.c[0]));
+            out[k].f         = rec.f;
+            out[k].violation = rec.c[1];
+            out[k].x.assign(rec.c.begin() + 9, rec.c.end());
+            EvaluationLedger L;
+            L.total = static_cast<int>(rec.c[2]);     L.notConverged = static_cast<int>(rec.c[3]);
+            L.threw = static_cast<int>(rec.c[4]);     L.nonFinite = static_cast<int>(rec.c[5]);
+            L.closure = static_cast<int>(rec.c[6]);   L.crashed = static_cast<int>(rec.c[7]);
+            L.timedOut = static_cast<int>(rec.c[8]);
+            ledger_.add(L);
+            if (pool && pool->forks())
+                EvaluationPool::noteRemotePasses(static_cast<std::size_t>(L.total));
+        }
+        return out;
+    };
+
+    const auto R = solver::integerSearch(solveBlock, start, lo, hi, o);
+    csv.close();
+
+    std::cout << "\n  Integer search: " << R.subproblems << " subproblem(s) of "
+              << std::fixed << std::setprecision(0) << R.combinations << " combination(s), "
+              << ledger_.total << " simulation(s)";
+    if (ledger_.failed() > 0)
+        std::cout << " (" << ledger_.failed() << " failed: " << ledger_.byCause() << ")";
+    std::cout << "\n  Full table: integer_search.csv\n";
+    if (!R.found)
+    {
+        std::cout << "  NO feasible converged combination was found (" << R.reason << ")";
+        if (R.subproblems > 0 && R.best.status == Status::Infeasible)
+        {
+            std::cout << "; least violation at";
+            for (long v : R.best.z) std::cout << " " << v;
+        }
+        std::cout << ".\n";
+        return 1;
+    }
+
+    lastX_.assign(vars_.size(), 0.0);
+    std::vector<std::pair<std::string, scalar>> all;
+    for (std::size_t k = 0; k < nI; ++k) lastX_[ints[k]]  = static_cast<scalar>(R.best.z[k]);
+    for (std::size_t k = 0; k < nC; ++k) lastX_[conts[k]] = R.best.x[k];
+    std::cout << "\n  Best: objective " << std::scientific << std::setprecision(6)
+              << sensed(R.best.f) << " at\n";
+    for (std::size_t i = 0; i < vars_.size(); ++i)
+    {
+        all.emplace_back(vars_[i].path, lastX_[i]);
+        std::cout << "    " << vars_[i].path << " = " << std::fixed
+                  << std::setprecision(vars_[i].isInt ? 0 : 6) << lastX_[i] << "\n";
+    }
+    if (R.exhaustive)
+        std::cout << "  Every combination was tried: no other one is better, as each"
+                     " subproblem was solved (its method is local).\n";
+    else if (R.complete)
+        std::cout << "  No combination that differs by one in one or two integers is better, as"
+                     " each subproblem was solved.  This is a LOCAL optimum, not a global one.\n";
+    else
+        std::cout << "  STOPPED: " << R.reason << "; a neighbour may be better.  Raise"
+                     " `maxSubproblems`.\n";
+    if (R.unknown > 0)
+        std::cout << "  " << R.unknown << " of the combinations this rests on gave no state at"
+                     " all: their value is UNKNOWN, not worse.\n";
+
+    //  The state published: one simulation at the solution, checked against it.
+    std::cout << "\n[replaying simulator at optimum]\n";
+    auto final = makeInner(all);
+    final->disablePool();
+    final->run();
+    lastF_         = sensed(R.best.f);
+    lastConverged_ = R.complete;
+    lastFeasible_  = true;
+    SimulationResult rep = final->finalResult();
+    checkReplayAnswer(rep, "integer search");
+    auto& ek = rep.kpis["integerSearch"];
+    ek["subproblems"]        = static_cast<scalar>(R.subproblems);
+    ek["combinations"]       = R.combinations;
+    ek["exhaustive"]         = R.exhaustive ? 1.0 : 0.0;
+    ek["neighbourhood_done"] = R.complete ? 1.0 : 0.0;
+    ek["unknown"]            = static_cast<scalar>(R.unknown);
+    setFinalResult(rep);
+    if (emitJson_) emitResultJson(std::cout, rep);
+    return R.complete ? 0 : 1;
 }
 
 } // namespace Choupo

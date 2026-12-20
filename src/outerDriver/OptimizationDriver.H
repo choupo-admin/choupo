@@ -100,7 +100,7 @@ Description
 
 namespace Choupo {
 
-namespace solver { struct SQPResponse; }
+namespace solver { struct SQPResponse; struct IntegerTrial; }
 
 class OptimizationDriver : public OuterDriver
 {
@@ -263,6 +263,21 @@ private:
     //  The inner driver of one integer value: THIS problem (constraints injected
     //  after construction and warm starts included) with the value baked in.
     std::unique_ptr<OptimizationDriver> makeInner(const std::string& path, long v) const;
+    std::unique_ptr<OptimizationDriver> makeInner(
+        const std::vector<std::pair<std::string, scalar>>& fixed) const;
+    //  Several integers (or one with `options { integerSearch ...; }`): every
+    //  combination, or a search from neighbour to neighbour (solver/IntegerSearch.H);
+    //  each combination is one run of this problem's method over the continuous
+    //  variables, started where its neighbour ended.
+    int runIntegerSearch();
+    void solveIntegerTrial(const std::vector<std::size_t>& ints,
+                           const std::vector<std::size_t>& conts,
+                           const std::vector<scalar>& warmX, solver::IntegerTrial& t,
+                           EvaluationLedger& L) const;
+    std::string             intSearch_;             // "" = not declared
+    long                    intEnumerateUpTo_ = 50;
+    int                     intMaxSub_        = 200;
+    int                     intStarts_        = 3;
     //  No free variable left: one evaluation, judged like any other.
     int runFixedPoint();
     // Last-run solution (both back-ends; see the public accessors).

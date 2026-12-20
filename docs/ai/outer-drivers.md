@@ -300,6 +300,28 @@ the same problem without it and converges).  `fdStep` is ignored.
 The self-check also runs HS35/HS21/HS71 under auto, clean and with 1e-7 noise.  Theory: Theory
 Guide `sec:sqp-adaptive-fd`.  Witness case: `tutorials/steady/optimisation/optim09_sqp_fdmode_auto`.
 
+### Several integer variables under `sqp`, `interiorPoint`, `nelderMead` (C654)
+
+One `integer true;` variable is enumerated (`optim06_integer_stages`).  Two or more, or
+one with any key below, are SEARCHED: each combination of the integers is one run of the
+declared method over the continuous variables, started where its neighbour ended (and cold
+if that fails).  Nothing is relaxed.
+
+* `options { integerSearch auto; }`: `exhaustive` (every combination), `neighbourhood`
+  (from neighbour to neighbour, steps halving to 1, then two integers at a time), or `auto`
+  (default): exhaustive up to `enumerateUpTo 50` combinations.
+* `maxSubproblems 200`: the budget; running out exits 1 and says so.  `integerStarts 3`:
+  the variables' `initial`, then Halton points.
+* `threads 3;` solves a ring of neighbours in parallel; same output as the serial run.
+* Output: a row per combination on the log and in `integer_search.csv`; KPIs
+  `integerSearch.{subproblems,combinations,exhaustive,neighbourhood_done,unknown}`.
+* WHAT IT PROVES, printed at the end: every combination tried, or no better one among those
+  that differ by one in one or two integers.  A local optimum, not a global one; a
+  combination with no state is counted `unknown`.
+* Witness `tutorials/steady/optimisation/optim17_integer_search_column`: stages, feed stage
+  and reflux; 68 of 550 combinations, the same design as all 550.  Theory Guide
+  `sec:integer-search`.
+
 ### `method mads;` (C494) — nonsmooth, constrained, integer
 
 Mesh Adaptive Direct Search with the progressive barrier (`src/solver/MADS.H` says

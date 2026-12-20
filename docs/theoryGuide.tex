@@ -23781,6 +23781,60 @@ continuous, with a purity constraint --- in a single run, against
 \code{initialPollSize}, \code{tau}.
 
 % ---------------------------------------------------------------------
+\section{Several integer decisions}\label{sec:integer-search}
+Stages, a feed stage and a number of modules are whole numbers, and a design
+usually holds several at once:
+\begin{equation}
+  \min_{\mathbf{z},\,\xv}\; f(\mathbf{z},\xv)
+  \quad\text{s.t.}\quad \mathbf{g}(\mathbf{z},\xv)\le\mathbf{0},
+  \qquad \mathbf{z}\in\mathbb{Z}^p,\;\;
+  \mathbf{lo}\le\mathbf{z},\xv\le\mathbf{hi}.
+  \label{eq:minlp}
+\end{equation}
+Branch-and-bound and outer approximation solve \eqref{eq:minlp} from its
+relaxation, the same problem with $\mathbf{z}$ real.  A flowsheet has no such
+problem: a column of 17.5 stages cannot be simulated.  (A unit written for it
+can have one: \S\ref{sec:column-relaxation}.)  So \code{sqp},
+\code{interiorPoint} and \code{nelderMead} with several \code{integer}
+variables work on the function that does exist at whole numbers,
+\begin{equation}
+  \varphi(\mathbf{z}) = \min_{\xv}\; f(\mathbf{z},\xv)
+  \quad\text{s.t.}\quad \mathbf{g}(\mathbf{z},\xv)\le\mathbf{0},
+  \label{eq:integer-value-function}
+\end{equation}
+one continuous optimisation per $\mathbf{z}$, each solved once.
+
+\emph{Exhaustive.}  Every $\mathbf{z}$ of the box, up to
+\code{enumerateUpTo} (50) combinations unless asked for.  A combination with
+no state from the common start is tried again from the solution of a solved
+neighbour.
+
+\emph{Neighbourhood.}  From a start, the points $\mathbf{z}\pm s_j\mathbf{e}_j$
+are solved as one block, each started at the centre's $\xv$, and the best one
+becomes the centre.  When none is better the steps $s_j$ (a quarter of each
+range at first) halve; at $s_j=1$ the points
+$\mathbf{z}\pm\mathbf{e}_j\pm\mathbf{e}_k$ are solved too, and when none of
+those is better the start ends.  A feasible converged combination precedes any
+other, then the least violation $h$ (Eq.~\ref{eq:mads-h}).  \code{integerStarts}
+(3) descents are made: the declared \code{initial}, then Halton points.
+
+\emph{What is proved.}  Exhaustive: no other combination is better.
+Neighbourhood: none that differs by one in one or two integers is.  Both rest on
+\eqref{eq:integer-value-function} having been solved, and its solver is local, so
+neither is a global optimum of a nonconvex problem: with no relaxation, local
+optimality means the neighbours that were named \cite{AudetDennis2001Mixed}.
+A combination whose every
+simulation failed has an \emph{unknown} value, not a bad one, and the run counts
+those beside its claim.
+
+\emph{Measured.}  On the column of \code{optim17} (stages 10 to 34, feed stage 3
+to 24, reflux), the neighbourhood search solved 68 of the 550 combinations and
+ended at 18 stages with the feed on 9, the design found by solving all 550.  On a
+pressure vessel with two plate thicknesses in sixteenths of an inch (9801
+combinations) it reached the global optimum, proved to be 6059.7143
+\cite{YangPressureVessel2013}, in 71 subproblems (\code{check\_optimisation\_answers}).  MADS needs fewer simulations there (369
+against 5160 with \code{sqp}) and stopped at 6814.7.
+
 \section{Bayesian optimisation for an expensive simulation}\label{ch:bayesopt}
 
 SQP (§\ref{ch:sqp}) and MADS (§\ref{ch:mads}) spend simulations on
@@ -52203,6 +52257,19 @@ reference list of \cite{AuditNOMAD4}; not read.
 Algorithm for Nonsmooth Optimization)'', arXiv:2009.01037, Table~1. READ:
 CB3, 2 variables, optimal value 2 (the chained form of arXiv:2404.16273
 gives $2(n-1)$). Published optimum of CB3 used by \code{verifyMADS}.
+
+\bibitem{AudetDennis2001Mixed} Audet, C., \& Dennis, J. E., Jr., ``Pattern
+search algorithms for mixed variable programming'', \emph{SIAM J. Optim.}
+\textbf{11}(3), 573--594 (2001). Local optimality over a set of discrete
+neighbours chosen by the user. NOT READ in full (abstract and excerpts); the
+search of this guide is Choupo's own, not theirs.
+
+\bibitem{YangPressureVessel2013} Yang, X.-S., Huyck, C., Karamanoglu, M.,
+\& Khan, N., ``True global optimality of the pressure vessel design problem: a
+benchmark for bio-inspired optimisation algorithms'', \emph{Int. J.
+Bio-Inspired Computation} (2013), arXiv:1403.7793. The optimum
+6059.714335 at thicknesses 0.8125 and 0.4375~in. NOT READ in full (abstract
+and excerpts).
 
 \bibitem{RasmussenWilliams2006} Rasmussen, C. E., \& Williams, C. K. I.,
 \emph{Gaussian Processes for Machine Learning}, MIT Press (2006), chapters 2

@@ -26,7 +26,20 @@ built library) asks the same questions; f = (x - 0.8)^2 + (i - 2)^2.
       and interiorPoint (was `tol` times it); `tol 0` refused;
   (h) MADS on an integer grid never stops beside a better axial neighbour
       (6250 runs; 790 were wrong).
-NOT CHECKED: a real flowsheet, the pooled runs, columnRelaxation, global
+  (i) several integers (solver/IntegerSearch.H), sqp and interiorPoint, every
+      combination and neighbour to neighbour, on four published problems:
+      kocis    Kocis & Grossmann 1988, 2.0 at x = 0.5, y = 1;
+      floudas  Floudas 1995, 1.07654 at (0.94194, -2.1), y = 1;
+      yuan     Yuan et al. 1988, 3.557463 at (0.2, 1.280624, 1.954483),
+               y = (1, 0, 0, 1);
+      vessel   the pressure vessel in sixteenths of an inch, 6059.7143 at
+               (42.0984, 176.6366), y = (13, 7) of 9801 combinations, in at
+               most 120 subproblems.
+      The vessel's optimum is proved in Yang et al. 2013 (arXiv:1403.7793).
+      The first three statements and optima were written from MEMORY of the
+      literature, not read in the papers; this gate's enumeration holds them.  A budget of 5 subproblems exits 1 and says so; the options
+      are refused under `mads`.
+NOT CHECKED: a real flowsheet (tutorial optim17_integer_search_column), the pooled runs, columnRelaxation, global
 optimality.
 """
 import os
@@ -138,6 +151,25 @@ def main():
         a = ask("run", outer(X, "sqp", "constraints ( { kpi u.x; equals 0.3; tol 0; } );"), 1)
         need("must be positive" in a.get("refused", ""), "(g) tol 0", a)
 
+        PUB = {"kocis": (2.0, [0.5, 1]), "floudas": (1.076543, [0.941937, -2.1, 1]),
+               "yuan": (3.557463, [0.2, 1.280624, 1.954483, 1, 0, 0, 1]),
+               "vessel": (6059.714335, [42.0984456, 176.6365958, 13, 7])}
+        for prob, (fs, xs) in PUB.items():
+            for m in ("sqp", "interiorPoint"):
+                for mode in ("exhaustive", "neighbourhood"):
+                    if prob == "vessel" and mode == "exhaustive":
+                        continue
+                    a = ask("minlp", prob, m, "integerSearch %s;" % mode)
+                    s = nums(a, "search")
+                    need(a["died"] == 0 and a.get("rc") == "0" and near(nums(a, "f"), [fs], 1e-5 * max(1, fs))
+                         and near(nums(a, "x"), xs, 2e-4 * max(abs(v) for v in xs)) and len(s) == 5
+                         and s[2] == (mode == "exhaustive") and s[3] == 1 and s[0] <= 120,
+                         "(i) %s, %s, %s" % (prob, m, mode), a)
+        a = ask("minlp", "vessel", "sqp", "integerSearch neighbourhood; maxSubproblems 5;")
+        need(a.get("rc") == "1" and "STOPPED" in a["out"], "(i) a budget that runs out", a)
+        a = ask("minlp", "kocis", "mads", "integerSearch auto;")
+        need("searches integers itself" in a.get("refused", ""), "(i) the options under mads", a)
+
         a = ask("mads")
         need(a.get("mads") == "6250 0", "(h) MADS beside a better neighbour (runs, wrong)", a)
 
@@ -149,7 +181,7 @@ def main():
     print(f"{NAME}: OK -- the drivers solve the problem declared (bound kept with `method` omitted and"
           " through the integer enumeration, zero free variables, all-failed runs refused, a replay at"
           " another state refused, equality multipliers independent of `tol`, MADS tries every axial"
-          " neighbour: 6250 runs).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.")
+          " neighbour: 6250 runs; four published mixed-integer optima reached).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.")
     return 0
 
 

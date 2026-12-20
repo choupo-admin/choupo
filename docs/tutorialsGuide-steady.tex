@@ -15588,6 +15588,39 @@ Two design variables, written through \$references so the SQP can drive them and
 \end{tutgolden}
 
 \clearpage
+\tutentry{optim17\_integer\_search\_column}{tutorials/steady/optimisation/optim17\_integer\_search\_column}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column01) at (0.0,-0.0) {\textbf{column01}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column01.west)+(-1.05,0.00)$) -- ($(column01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(column01.east)+(0,-0.17)$) -- ($(column01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column01.east)+(0,0.17)$) -- ($(column01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Stages, feed stage and reflux of one column in ONE run: two integers searched from neighbour to neighbour, one SQP over the reflux at each pair}
+\begin{tutnarrative}
+/ system/flowsheetDict -- the benzene/toluene column of optim06 (Raoult, constant molar overflow); outerDict moves its stage count, feed stage and reflux.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.0138888888889}
+\goldrow{stream}{bottoms}{T}{382.835787031}
+\goldrow{stream}{distillate}{F}{0.0138888888889}
+\goldrow{stream}{distillate}{T}{353.65527276}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{370}
+\goldrow{kpi}{column01}{B}{0.0138888888889}
+\goldrow{kpi}{column01}{D}{0.0138888888889}
+\goldrow{kpi}{column01}{L\_rect}{0.0309503491346}
+\goldrow{kpi}{column01}{L\_strip}{0.0393602964905}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1421.18225255}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{781.319332307}
+\goldrow{kpi}{column01}{Q\_reboiler\_ownEnvelope\_kW}{890.966112023}
+\goldrow{kpi}{column01}{R}{2.22842513769}
+\goldmore{27}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pareto01\_purity\_energy}{tutorials/steady/optimisation/pareto01\_purity\_energy}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
