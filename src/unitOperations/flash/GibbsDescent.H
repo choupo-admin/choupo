@@ -283,7 +283,7 @@ inline bool descend(const ThermoPackage& thermo, scalar T, scalar P, const sVect
     return true;
 }
 
-//  Every vapour-liquid state found, one vapour and one liquid included, lowest
+//  Every vapour-liquid state found, a stable single phase included, lowest
 //  Gibbs energy first.
 inline std::vector<State> states(const ThermoPackage& thermo, scalar T, scalar P,
                                  const sVector& z, scalar fugacityTol)
@@ -294,7 +294,10 @@ inline std::vector<State> states(const ThermoPackage& thermo, scalar T, scalar P
     v.G = mixing(z);
     State l; l.V = 0.0; l.x = z; l.y.assign(n, 0.0); l.K = v.K;
     l.G = liquidG(thermo, T, P, z);
-    all.push_back(v); all.push_back(l);
+    //  One phase is a state only if no other phase forms from it (S <= 1): when a
+    //  split exists and the descent does not reach it, nothing is offered for it.
+    constexpr scalar forms = 1.0 + 1.0e-8;
+    bool vapourStands = true;
     //  Amounts `share` of a phase of composition w taken from the feed: the largest
     //  share that keeps the rest positive, halved until G is below the whole feed's.
     auto start = [&](const sVector& w, bool liquidTrial) {
@@ -322,9 +325,14 @@ inline std::vector<State> states(const ThermoPackage& thermo, scalar T, scalar P
         }
     };
     for (const auto& c : incipientPhase::liquidCorners(thermo, T, P, z))
+    {
         if (c.S > 1.0) start(c.trial, true);
+        if (c.S > forms) vapourStands = false;
+    }
     const auto b = incipientPhase::vapour(thermo, T, P, z, v.K);
     if (b.S > 1.0 && std::isfinite(b.S)) start(b.trial, false);
+    if (vapourStands)     all.push_back(v);
+    if (!(b.S > forms))   all.push_back(l);
     std::stable_sort(all.begin(), all.end(),
                      [](const State& p, const State& q) { return p.G < q.G; });
     return all;

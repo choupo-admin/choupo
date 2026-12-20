@@ -32,6 +32,8 @@ License
 #include "result/EnergyItems.H"
 #include "thermo/PureSaturation.H"
 
+#include <map>
+#include <limits>
 #include <algorithm>
 #include <cmath>
 #include <fstream>

@@ -4950,6 +4950,7 @@ static FlashSolution againstDescent(FlashSolution sol, const FlashInput& in,
                          [](const gibbsDescent::State& p, const gibbsDescent::State& q)
                          { return p.G < q.G; });
     }
+    if (all.empty()) return sol;
     gibbsDescent::State s = all.front();
     if (s.G < G - margin)
     {

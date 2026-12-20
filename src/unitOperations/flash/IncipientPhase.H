@@ -174,6 +174,23 @@ inline Result liquid(const ThermoPackage& thermo, scalar T, scalar P,
     return r;
 }
 
+//  What a trial that STOPPED MOVING OR NOT proves.  S = sum y / K says "condenses"
+//  only at a converged trial; at any composition w the tangent-plane distance
+//      D(w) = sum w_i (ln w_i + ln K_i(w, y) - ln y_i)
+//  below zero is a proof, and at a converged trial S = exp(-D).  So S becomes
+//  exp(-D) where the substitution cycled (strong negative deviations).
+inline void provenS(const ThermoPackage& thermo, scalar T, scalar P,
+                    const sVector& y, Result& r)
+{
+    if (r.converged || !std::isfinite(r.S) || r.K.empty()) return;
+    r.K = thermo.Kvec(T, P, r.trial, y);
+    scalar D = 0.0;
+    for (std::size_t i = 0; i < y.size(); ++i)
+        if (y[i] > 0.0 && r.trial[i] > 0.0)
+            D += r.trial[i] * (std::log(r.trial[i]) + std::log(r.K[i]) - std::log(y[i]));
+    r.S = std::exp(-D);
+}
+
 //  The same question asked from MORE THAN ONE START (C1002).  A strongly
 //  non-ideal LIQUID has several minima of its own (a water-rich and an
 //  organic-rich one), and the substitution above finds the one its seed leads
@@ -200,6 +217,7 @@ inline std::vector<Result> liquidCorners(const ThermoPackage& thermo, scalar T,
         try
         {
             Result c = liquid(thermo, T, P, y, seed, maxIter, tol);
+            provenS(thermo, T, P, y, c);
             if (std::isfinite(c.S) && !c.K.empty()) out.push_back(std::move(c));
         }
         catch (const std::exception&) { rethrowHardRefusal(); }
@@ -214,6 +232,7 @@ inline Result liquidFromEveryCorner(const ThermoPackage& thermo, scalar T, scala
 {
     Result best = liquid(thermo, T, P, y, K0);
     if (!std::isfinite(best.S)) return best;      // a nonvolatile: no vapour alone
+    provenS(thermo, T, P, y, best);
     int its = best.iterations;
     for (auto& c : liquidCorners(thermo, T, P, y))
     {
