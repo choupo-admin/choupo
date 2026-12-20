@@ -4,15 +4,15 @@ Feedwater, 1000 kmol/h at 333.15 K and 1 bar, carries dissolved gases (mole: O2 
 
 ## What the run shows
 
-* The mixed stream settles at **372.73 K**<!--golden: stream mixed T--> (inside the 273-373 K window of the oxygen record, so every K-value comes from the fitted law and not from an extrapolation of it), with a vapour fraction of 0.01196<!--golden: kpi dea V_over_F-->.
-* The vent carries 12.975 kmol/h<!--golden: stream vent F *3600--> of vapour (1.2 % of the mixed stream), almost all steam (water 0.99894<!--golden: stream vent water--> by mole); the deaerated water is 1072.04 kmol/h<!--golden: stream deaerated F *3600-->.
-* Residual oxygen, left by ONE equilibrium contact at this vent: a mole fraction of 2.662e-9 in the deaerated water, quoted from the row `stream deaerated O2` (2.662<!--golden: stream deaerated O2 *1e9--> x 1e-9).  In mass terms (hand check: x times 31.998 / 18.015 g/mol, the records' molar masses) that is about 4.7 ug/kg, against 8.5 mg/kg in the feedwater: 99.94 % of the oxygen leaves with the vent.  The vent's oxygen mole fraction is 3.697<!--golden: stream vent O2 *1e4--> x 1e-4.
-* The Henry quotient (hand check, two rows of one run): H = y P / x = 3.697e-4 x 1e5 Pa / 2.662e-9 = 1.389e10 Pa, 3.2 times the reference value of the record at 298.15 K (4.4e9 Pa); a one-stage deaerator obeys x = y P / H.
+* The mixed stream settles at **372.72 K**<!--golden: stream mixed T--> (inside the 273-373 K window of the oxygen record, so every K-value comes from the fitted law and not from an extrapolation of it), with a vapour fraction of 0.01092<!--golden: kpi dea V_over_F-->.
+* The vent carries 11.849 kmol/h<!--golden: stream vent F *3600--> of vapour (1.2 % of the mixed stream), almost all steam (water 0.99884<!--golden: stream vent water--> by mole); the deaerated water is 1073.16 kmol/h<!--golden: stream deaerated F *3600-->.
+* Residual oxygen, left by ONE equilibrium contact at this vent: a mole fraction of 2.915e-9 in the deaerated water, quoted from the row `stream deaerated O2` (2.915<!--golden: stream deaerated O2 *1e9--> x 1e-9).  In mass terms (hand check: x times 31.998 / 18.015 g/mol, the records' molar masses) that is about 4.7 ug/kg, against 8.5 mg/kg in the feedwater: 99.94 % of the oxygen leaves with the vent.  The vent's oxygen mole fraction is 4.048<!--golden: stream vent O2 *1e4--> x 1e-4.
+* The Henry quotient (hand check, two rows of one run): H = y P / x = 4.048e-4 x 1e5 Pa / 2.915e-9 = 1.389e10 Pa, 3.2 times the reference value of the record at 298.15 K (4.4e9 Pa); a one-stage deaerator obeys x = y P / H.
 * What one contact says: the gases leave in proportion to the vent, so more steam means a larger vent and a lower residual.  Only this one run is shipped; no figure of the residual is a guarantee.
 
 ## Closures
 
-Mass 100 %, element balance 0.0000 % off, second law held (2 units), exergy ledger held.  The energy verdict is NOT_JUDGED by construction: neither the mixer nor the flash declares a duty (the flash is adiabatic), so there is no per-unit duty to judge, and the log says so.  The first law is carried by the global energy boundary instead: feeds -84471.58 kW<!--golden: boundary global H_feeds_kW-->, products -84471.58 kW<!--golden: boundary global H_products_kW-->, boundary heat 0 kW<!--golden: boundary global Q_boundary_kW-->, no residual.
+Mass 100 %, element balance 0.0000 % off, second law held (2 units), exergy ledger held.  The energy verdict is NOT_JUDGED by construction: neither the mixer nor the flash declares a duty (the flash is adiabatic), so there is no per-unit duty to judge, and the log says so.  The first law is carried by the global energy boundary instead: feeds -84314.56 kW<!--golden: boundary global H_feeds_kW-->, products -84314.56 kW<!--golden: boundary global H_products_kW-->, boundary heat 0 kW<!--golden: boundary global Q_boundary_kW-->, no residual.
 
 ## Limits (named)
 

@@ -9,7 +9,7 @@ Pure steam, 19983 kmol/h (5550.93 mol/s, **100 kg/s**, the exhaust of a utility 
 | quantity | value |
 |---|---|
 | duty | 239.20 MW<!--golden: kpi condenser Q_kW *-0.001--> removed, against 239.21 MW<!--golden: kpi condenser Q_capacity_kW *0.001--> that condensing the whole feed would take |
-| vapour fraction at the outlet | 2.642<!--golden: kpi condenser vf_out *1e5--> x 1e-5 |
+| vapour fraction at the outlet | 2.920<!--golden: kpi condenser vf_out *1e5--> x 1e-5 |
 | outlet temperature | 318.96 K<!--golden: kpi condenser T_out--> (saturation) |
 | wall temperature (solved) | 310.41 K<!--golden: kpi condenser T_wall--> |
 | film temperature difference | 8.54 K<!--golden: kpi condenser dT_film--> |

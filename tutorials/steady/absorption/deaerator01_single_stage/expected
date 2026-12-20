@@ -2,36 +2,36 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
-stream  deaerated              F                0.297788490754   1e-4
-stream  deaerated              T                372.726320497    1e-4
+stream  deaerated              F                0.29810119155    1e-4
+stream  deaerated              T                372.723509353    1e-4
 stream  feedwater              F                0.277781594444   1e-4
 stream  feedwater              T                333.15           1e-4
 stream  mixed                  F                0.301392705556   1e-4
-stream  mixed                  T                372.726320497    1e-4
+stream  mixed                  T                372.723509353    1e-4
 stream  steam                  F                0.0236111111111  1e-4
 stream  steam                  T                372.756          1e-4
-stream  vent                   F                0.00360421480124 1e-4
-stream  vent                   T                372.726320497    1e-4
+stream  vent                   F                0.00329151400541 1e-4
+stream  vent                   T                372.723509353    1e-4
 kpi     dea                    F_in             0.301392705556   1e-4
-kpi     dea                    F_liquid         0.297788490754   1e-4
-kpi     dea                    F_vapor          0.00360421480124 1e-4
-kpi     dea                    H_residual       0                1e-4
+kpi     dea                    F_liquid         0.29810119155    1e-4
+kpi     dea                    F_vapor          0.00329151400541 1e-4
+kpi     dea                    H_residual       2.56113708019e-09 1e-4
 kpi     dea                    P                100000           1e-4
-kpi     dea                    T_drop           0                1e-4
-kpi     dea                    T_feed           372.726320497    1e-4
-kpi     dea                    T_out            372.726320497    1e-4
-kpi     dea                    V_over_F         0.0119585336168  1e-4
+kpi     dea                    T_drop           -2.27373675443e-13 1e-4
+kpi     dea                    T_feed           372.723509353    1e-4
+kpi     dea                    T_out            372.723509353    1e-4
+kpi     dea                    V_over_F         0.010921014161   1e-4
 kpi     mix                    F_out            0.301392705556   1e-4
 kpi     mix                    P_out            100000           1e-4
-kpi     mix                    T_out            372.726320497    1e-4
+kpi     mix                    T_out            372.723509353    1e-4
 kpi     mix                    n_in             2                1e-4
-kpi     mix                    vf               0.0119585336168  1e-4
-boundary global                 H_feeds_kW       -84471.5789719   1e-4
+kpi     mix                    vf               0.010921014161   1e-4
+boundary global                 H_feeds_kW       -84314.5624779   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -84471.5789719   1e-4
+boundary global                 H_products_kW    -84314.5624778   1e-4
 boundary global                 noBoundary       false            exact
 # Mole fractions of the deaerated water and of the vent (what the run printed; a regression row, not a measurement).
-stream  deaerated              O2               2.6623258088e-09 1e-4
-stream  deaerated              CO2              2.33172520946e-09 1e-4
-stream  vent                   O2               0.000369717288462 1e-4
-stream  vent                   water            0.998941712856   1e-4
+stream  deaerated              O2               2.91518669322e-09 1e-4
+stream  deaerated              CO2              2.5508086772e-09 1e-4
+stream  vent                   O2               0.000404818059567 1e-4
+stream  vent                   water            0.998841242407   1e-4

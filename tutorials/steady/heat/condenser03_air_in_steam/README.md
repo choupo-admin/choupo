@@ -17,12 +17,12 @@ The hotwell therefore stays near the steam temperature, and the cold zone sees o
 | ventOut (303 K) | 345.16<!--golden: stream ventOut F *3600--> | 145.33 | 0.1216<!--golden: stream ventOut O2--> |
 
 * The air leaves with steam: all 199.83 kmol/h of air goes out through the vent, and the vent leaving the cold zone is 42.1 %<!--golden: stream ventOut water *100--> steam by mole, 58 % air.  The main zone alone would send 3977.0 kmol/h of steam out with the air (the airVent row); the cold zone returns 3831.7 kmol/h of it as the `drain`, and 145.33 kmol/h (0.73 % of the steam fed) is lost with the vent.  Steam per mole of air in the vent: 3977.0 / 199.83 = 19.9 after the main zone, 145.33 / 199.83 = 0.73 after the cold zone (both at the temperature beside them: 318 K and 303 K; the quotient moves fast with the kelvin below saturation).
-* Duties: main zone 194.33 MW<!--golden: kpi condenser Q_kW *-0.001-->, air-cooling zone 47.81 MW<!--golden: kpi airCooler Q_kW *-0.001-->.  The vapour fraction leaving the main zone is 0.2090<!--golden: kpi condenser vf_out-->, leaving the cold zone's flash 0.0826<!--golden: kpi airZoneDrum V_over_F-->.
+* Duties: main zone 191.84 MW<!--golden: kpi condenser Q_kW *-0.001-->, air-cooling zone 47.20 MW<!--golden: kpi airCooler Q_kW *-0.001-->.  The vapour fraction leaving the main zone is 0.2090<!--golden: kpi condenser vf_out-->, leaving the cold zone's flash 0.0826<!--golden: kpi airZoneDrum V_over_F-->.
 * Where the dissolved oxygen leaves: the hotwell carries 2.52e-4 kmol/h of O2 (its fraction times its flow, hand check), the drain of the air zone 9.66e-4 kmol/h, together 1.22e-3 kmol/h, against 41.96 kmol/h of O2 that leaves in the vent.  The cold drain is richer in oxygen per mole than the hotwell (oxygen is more soluble in water at the lower temperature) but is a much smaller stream; it is a NAMED outlet so that its oxygen can be read, not lost in an average.
 
 ## Closures
 
-Mass 100 %, element balance 0.0000 % off, energy per unit held (4 units), second law held, exergy ledger held.  The global energy boundary: feeds -1322.97 MW<!--golden: boundary global H_feeds_kW *0.001-->, products -1565.11 MW<!--golden: boundary global H_products_kW *0.001-->, boundary heat -242.14 MW<!--golden: boundary global Q_boundary_kW *0.001--> (the two duties above; the streams sit on the elements datum).
+Mass 100 %, element balance 0.0000 % off, energy per unit held (4 units), second law held, exergy ledger held.  The global energy boundary: feeds -1322.97 MW<!--golden: boundary global H_feeds_kW *0.001-->, products -1562.01 MW<!--golden: boundary global H_products_kW *0.001-->, boundary heat -239.04 MW<!--golden: boundary global Q_boundary_kW *0.001--> (the two duties above; the streams sit on the elements datum).
 
 ## Limits (named)
 

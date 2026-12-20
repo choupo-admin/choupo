@@ -17,7 +17,7 @@ One mole under a piston at 101 325 Pa is a CLOSED charge: its overall compositio
    benzene: the first bubble is richer in benzene than the charge, the last drop poorer.
 2. Halfway (vapour fraction 0.5) the charge is at **368.64 K**<!--golden: diag vf50_50 T-->.
 3. The heat from the first bubble to the last drop is the difference of the two enthalpies of the
-   charge, **74 437 J/mol**<!--golden: diag dew50 H--> less **40 666.5 J/mol**<!--golden: diag bub50 H-->
+   charge, **74 437 J/mol**<!--golden: diag dew50 H--> less **40 348.5 J/mol**<!--golden: diag bub50 H-->
    (the piston's work is inside `H` at constant pressure).
 4. The lever rule `z = (1 - V/F) x + (V/F) y` is the page's arithmetic on the rows.
 

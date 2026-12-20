@@ -141,10 +141,10 @@ describe("logic-and-measurement: the numbers", () => {
     expect(rows.every((r) => r.allHold)).toBe(true);
     expect(guessShortfallPct()!).toBeCloseTo(-17.65, 1);
   });
-  it("(d2) the exchanger: the two correlations differ by 14 % in Nu, 5 % in U, 2 % in Q; the attenuation is 0.446", () => {
+  it("(d2) the exchanger: the two correlations differ by 14 % in Nu, 5 % in U, 2 % in Q; the attenuation is 0.445", () => {
     const r = hxRatios();
     expect(r.Nu!).toBeCloseTo(0.859, 3); expect(r.U!).toBeCloseTo(0.952, 3); expect(r.Q!).toBeCloseTo(0.978, 3);
-    expect(r.attenuation!).toBeCloseTo(0.446, 3);
+    expect(r.attenuation!).toBeCloseTo(0.445, 3);
     expect(r.tubeShare!).toBeGreaterThan(0.2); expect(r.tubeShare!).toBeLessThan(0.5);
   });
   it("(d3) the decanter's product: golden kmol/s times 3600 is the log's kmol/h", () => {
@@ -158,7 +158,7 @@ describe("logic-and-measurement: the numbers", () => {
     for (const a of handAnchors()) expect(Math.abs(a.diffPct!)).toBeLessThan(0.2);
     const p = plantAnchors();
     expect(p[0]!.anchor!).toBeCloseTo(0.919174, 6);
-    expect(p[0]!.engine!).toBeCloseTo(0.924342416452, 9);
+    expect(p[0]!.engine!).toBeCloseTo(0.924335820102, 9);
     expect(Math.abs(p[0]!.diffPct!)).toBeLessThan(1);
   });
 });

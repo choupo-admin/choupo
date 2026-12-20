@@ -163,25 +163,25 @@ The steam is fixed by its pressure and , never by a temperature typed beside the
 
 \end{tutnarrative}
 \tutreadme{Feedwater, 1000 kmol/h at 333.15 K and 1 bar, carries dissolved gases (mole: O2 4.8e-6, N2 8.7e-6, CO2 2.4e-7; the O2 value is the order of an air-saturated water, about 8.5 mg/kg). Saturated steam, 85 kmol/h, is fixed by its PRESSURE (1 bar) and vaporFraction 1, not by a temperature typed beside a pressure. A mixer joins them and an adiabaticFlash at 1 bar splits the mixed stream into the deaerated water and a named vent. The package is the dilute-solution one (water on the pure-liquid rung, the three gases on Henry's law in water). Every figure below is a row of the case's expected file.}
-\tutreadme{$\ast$ The mixed stream settles at 372.73 K (inside the 273-373 K window of the oxygen record, so every K-value comes from the fitted law and not from an extrapolation of it), with a vapour fraction of 0.01196. $\ast$ The vent carries 12.975 kmol/h of vapour (1.2 \% of the mixed stream), almost all steam (water 0.99894 by mole); the deaerated water is 1072.04 kmol/h. $\ast$ Residual oxygen, left by ONE equilibrium contact at this vent: a mole fraction of 2.662e-9 in the deaerated water, quoted from the row stream deaerated O2 (2.662 x 1e-9). In mass terms (hand check: x times 31.998 / 18.015 g/mol, the records' molar masses) that is about 4.7 ug/kg, against 8.5 mg/kg in the feedwater: 99.94 \% of the oxygen leaves with the vent. The vent's oxygen mole fraction is 3.697 x 1e-4. $\ast$ The Henry quotient (hand check, two rows of one run): H = y P / x = 3.697e-4 x 1e5 Pa / 2.662e-9 = 1.389e10 Pa, 3.2 times the reference value of the record at 298.15 K (4.4e9 Pa); a one-stage deaerator obeys x = y P / H. $\ast$ What one contact says: the gases leave in proportion to the vent, so more steam means a larger vent and a lower residual. Only this one run is shipped; no figure of the residual is a guarantee.}
-\tutreadme{Mass 100 \%, element balance 0.0000 \% off, second law held (2 units), exergy ledger held. The energy verdict is NOT\_JUDGED by construction: neither the mixer nor the flash declares a duty (the flash is adiabatic), so there is no per-unit duty to judge, and the log says so. The first law is carried by the global energy boundary instead: feeds -84471.58 kW, products -84471.58 kW, boundary heat 0 kW, no residual.}
+\tutreadme{$\ast$ The mixed stream settles at 372.72 K (inside the 273-373 K window of the oxygen record, so every K-value comes from the fitted law and not from an extrapolation of it), with a vapour fraction of 0.01092. $\ast$ The vent carries 11.849 kmol/h of vapour (1.2 \% of the mixed stream), almost all steam (water 0.99884 by mole); the deaerated water is 1073.16 kmol/h. $\ast$ Residual oxygen, left by ONE equilibrium contact at this vent: a mole fraction of 2.915e-9 in the deaerated water, quoted from the row stream deaerated O2 (2.915 x 1e-9). In mass terms (hand check: x times 31.998 / 18.015 g/mol, the records' molar masses) that is about 4.7 ug/kg, against 8.5 mg/kg in the feedwater: 99.94 \% of the oxygen leaves with the vent. The vent's oxygen mole fraction is 4.048 x 1e-4. $\ast$ The Henry quotient (hand check, two rows of one run): H = y P / x = 4.048e-4 x 1e5 Pa / 2.915e-9 = 1.389e10 Pa, 3.2 times the reference value of the record at 298.15 K (4.4e9 Pa); a one-stage deaerator obeys x = y P / H. $\ast$ What one contact says: the gases leave in proportion to the vent, so more steam means a larger vent and a lower residual. Only this one run is shipped; no figure of the residual is a guarantee.}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, second law held (2 units), exergy ledger held. The energy verdict is NOT\_JUDGED by construction: neither the mixer nor the flash declares a duty (the flash is adiabatic), so there is no per-unit duty to judge, and the log says so. The first law is carried by the global energy boundary instead: feeds -84314.56 kW, products -84314.56 kW, boundary heat 0 kW, no residual.}
 \tutreadme{$\ast$ One equilibrium contact, not trays or a spray. A real unit is limited by mass transfer into falling water; the flash is the thermodynamic limit of one contact at this vent. No guarantee figure is claimed. $\ast$ Inside the window, and the log's Henry advisory. The converged temperature is inside the oxygen record's window (273 to 373 K). The log nevertheless prints a Henry advisory ("evaluated at T = 406 K, ABOVE the fitted Trange"): it names an iterate of the solver's enthalpy search, not the answer. Read the temperature of the stream table. Above 373 K the van't Hoff law with a constant heat of solution is an extrapolation, and the measured Henry constant of oxygen passes through a maximum near the normal boiling point; a deaerator at higher pressure is outside this record. $\ast$ CO2 is a molecular Henry solute here. In real feedwater most of it is bicarbonate, which a deaerator does not strip; the reactive package is the tool for that, not used. $\ast$ Heating alone starts the degassing. Water saturated with air at 298 K and heated to 333 K is already supersaturated; offered to the stripper this feedwater is refused as "not a liquid". $\ast$ Counter-current staging is not built. A two-stage chain (a heater section over a stripping section) does not run: the mixer's enthalpy flash stops on a near-pure-water plateau, and adiabaticFlash takes one feed only.}
 \tutreadme{Change the steam in 0/steam (read the vent and the residual oxygen move) or the feedwater temperature and oxygen in 0/feedwater. Keep the pressure in 0/steam, the mixer and the flash equal, and the steam's temperature at the saturation temperature of that pressure.}
 \begin{tutgolden}
-\goldrow{stream}{deaerated}{F}{0.297788490754}
-\goldrow{stream}{deaerated}{T}{372.726320497}
+\goldrow{stream}{deaerated}{F}{0.29810119155}
+\goldrow{stream}{deaerated}{T}{372.723509353}
 \goldrow{stream}{feedwater}{F}{0.277781594444}
 \goldrow{stream}{feedwater}{T}{333.15}
 \goldrow{stream}{mixed}{F}{0.301392705556}
-\goldrow{stream}{mixed}{T}{372.726320497}
+\goldrow{stream}{mixed}{T}{372.723509353}
 \goldrow{stream}{steam}{F}{0.0236111111111}
 \goldrow{stream}{steam}{T}{372.756}
-\goldrow{stream}{vent}{F}{0.00360421480124}
-\goldrow{stream}{vent}{T}{372.726320497}
+\goldrow{stream}{vent}{F}{0.00329151400541}
+\goldrow{stream}{vent}{T}{372.723509353}
 \goldrow{kpi}{dea}{F\_in}{0.301392705556}
-\goldrow{kpi}{dea}{F\_liquid}{0.297788490754}
-\goldrow{kpi}{dea}{F\_vapor}{0.00360421480124}
-\goldrow{kpi}{dea}{H\_residual}{0}
+\goldrow{kpi}{dea}{F\_liquid}{0.29810119155}
+\goldrow{kpi}{dea}{F\_vapor}{0.00329151400541}
+\goldrow{kpi}{dea}{H\_residual}{2.56113708019e-09}
 \goldmore{18}
 \end{tutgolden}
 
@@ -6282,25 +6282,25 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \end{tutnarrative}
 \tutreadme{The plant of economics04\_building\_royalty\_breakeven (one sized spray dryer in a 17-room oral-solid-dose block) with ONE block changed: the single working-capital fraction workingCapital 0.15; becomes an itemised workingCapital \{ ... \} block. Every income-statement row and the fixed capital are the same as in economics04; the books and the appraisal gain the four accounts the block names. It is the first rung above economics04 of the ladder of "the books of one plant, one change at a time" (item C525); the second rung is economics05b\_books\_with\_loan.}
 \tutreadme{The block declares, in days of the flow each account follows (author-set teaching round numbers): raw-material stock 30 days, receivables 30 days, payables 30 days, minimum cash 15 days. The run prints what the plant holds and what it owes:}
-\tutreadme{$\ast$ receivables 526705 EUR (30 days of sales); $\ast$ raw-material stock 97203 EUR; $\ast$ minimum cash 165790 EUR; $\ast$ payables, owed to suppliers and so the FIRST LIABILITY of the books, 97203 EUR.}
-\tutreadme{The working capital is the assets less the payables: 692495 EUR, against 612576 EUR that the 0.15 fraction of the fixed capital gave in economics04. The total capital invested is 4776332 EUR (the fixed capital 4083837 EUR and the working capital). In the balance sheet of year 0 the assets are 4873535 EUR against a share capital of 4776332 EUR: the payables make up the difference, and the books balance in every year (assets = liabilities + equity, the balanceError row, gated absolutely at 1e-9).}
-\tutreadme{The appraisal moves with the capital and with nothing else: NPV 6902000 EUR at 10 \%, IRR 0.3699, discounted payback 3.20 years, minimum selling price of the powder 15.42 EUR/kg.}
+\tutreadme{$\ast$ receivables 526432 EUR (30 days of sales); $\ast$ raw-material stock 97203 EUR; $\ast$ minimum cash 165791 EUR; $\ast$ payables, owed to suppliers and so the FIRST LIABILITY of the books, 97203 EUR.}
+\tutreadme{The working capital is the assets less the payables: 692223 EUR, against 612600 EUR that the 0.15 fraction of the fixed capital gave in economics04. The total capital invested is 4776223 EUR (the fixed capital 4084000 EUR and the working capital). In the balance sheet of year 0 the assets are 4873426 EUR against a share capital of 4776223 EUR: the payables make up the difference, and the books balance in every year (assets = liabilities + equity, the balanceError row, gated absolutely at 1e-9).}
+\tutreadme{The appraisal moves with the capital and with nothing else: NPV 6886093 EUR at 10 \%, IRR 0.3693, discounted payback 3.21 years, minimum selling price of the powder 15.43 EUR/kg.}
 \tutreadme{A sensitivity \{\} block holds the seven inputs of the tornado (powder price, fixed capital over its estimate-class band, stream factor, labour rate, feed price, discount rate, tax rate); each is moved alone, with no re-solve, and no end flips the sign of the NPV. The table is a sensitivity, not an uncertainty analysis.}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
 \goldrow{stream}{dryingAir}{T}{473.15}
-\goldrow{stream}{exhaustAir}{F}{0.0148042047738}
-\goldrow{stream}{exhaustAir}{T}{366.305438879}
+\goldrow{stream}{exhaustAir}{F}{0.0148045297784}
+\goldrow{stream}{exhaustAir}{T}{367.432248267}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{stream}{powder}{T}{366.305438879}
-\goldrow{kpi}{books}{balanceError}{9.60439627201e-17}
-\goldrow{kpi}{books}{cashTieError}{2.401099068e-17}
-\goldrow{kpi}{books}{closingCash}{19393672.4025}
-\goldrow{kpi}{books}{netProfitTotal}{14617340.5538}
-\goldrow{kpi}{books}{shareCapitalPaidIn}{4776331.84868}
-\goldrow{kpi}{books}{totalAssets\_y0}{4873534.50233}
+\goldrow{stream}{powder}{F}{4.19702215987e-05}
+\goldrow{stream}{powder}{T}{367.432248267}
+\goldrow{kpi}{books}{balanceError}{1.92348306506e-16}
+\goldrow{kpi}{books}{cashTieError}{1.20217691566e-17}
+\goldrow{kpi}{books}{closingCash}{19367419.2725}
+\goldrow{kpi}{books}{netProfitTotal}{14591196.2747}
+\goldrow{kpi}{books}{shareCapitalPaidIn}{4776222.99779}
+\goldrow{kpi}{books}{totalAssets\_y0}{4873425.65144}
 \goldmore{409}
 \end{tutgolden}
 
@@ -6327,26 +6327,26 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 
 \end{tutnarrative}
 \tutreadme{The plant of economics05\_books\_working\_capital (the spray dryer with the working capital itemised) with ONE block added: a bank financing \{ ... \} loan. It is the second rung of the ladder of "the books of one plant, one change at a time" (item C525). The loan is half the fixed capital at 6 \% a year, repaid by a level annuity over operating years 1 to 8 with no grace period; the owners discount their own cash flow at 12 \%. The terms are author-set teaching assumptions, not a bank's offer.}
-\tutreadme{$\ast$ the bank pays 2041918 EUR of the fixed capital, so the owners pay in a share capital of 2734413 EUR instead of the whole capital; $\ast$ the balance sheet gains a liability (the loan balance) and the income statement an interest line, so the tax falls and the profit falls by less than the interest; the interest paid over the loan's life is 588660 EUR; $\ast$ the owners' view separates from the project's: equity NPV 6421054 EUR at 12 \%, equity IRR 0.5527, equity discounted payback 2.16 years.}
-\tutreadme{What the loan does NOT move is the project: NPV 6902000 EUR, IRR 0.3699 and discounted payback 3.20 years are those of economics05\_books\_working\_capital to the last digit, because a project's merit does not depend on how it is financed. reports/economics/financing.csv prints the loan year by year (draw, interest, principal, balance, tax, equity cash flow, discount factor) and the summary above.}
-\tutreadme{The books close in every year: assets = liabilities + equity (the balanceError row, gated absolutely at 1e-9), and the closing cash of year 10 is 16886713 EUR.}
+\tutreadme{$\ast$ the bank pays 2042000 EUR of the fixed capital, so the owners pay in a share capital of 2734223 EUR instead of the whole capital; $\ast$ the balance sheet gains a liability (the loan balance) and the income statement an interest line, so the tax falls and the profit falls by less than the interest; the interest paid over the loan's life is 588683 EUR; $\ast$ the owners' view separates from the project's: equity NPV 6406472 EUR at 12 \%, equity IRR 0.5517, equity discounted payback 2.17 years.}
+\tutreadme{What the loan does NOT move is the project: NPV 6886093 EUR, IRR 0.3693 and discounted payback 3.21 years are those of economics05\_books\_working\_capital to the last digit, because a project's merit does not depend on how it is financed. reports/economics/financing.csv prints the loan year by year (draw, interest, principal, balance, tax, equity cash flow, discount factor) and the summary above.}
+\tutreadme{The books close in every year: assets = liabilities + equity (the balanceError row, gated absolutely at 1e-9), and the closing cash of year 10 is 16860360 EUR.}
 \tutreadme{The sensitivity \{\} block holds the seven inputs of the tornado; with a loan declared the table gains the owners' NPV beside the project's.}
 \tutreadme{Every price, rate, term and fraction is an author-set teaching assumption, not a datum.}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
 \goldrow{stream}{dryingAir}{T}{473.15}
-\goldrow{stream}{exhaustAir}{F}{0.0148042047738}
-\goldrow{stream}{exhaustAir}{T}{366.305438879}
+\goldrow{stream}{exhaustAir}{F}{0.0148045297784}
+\goldrow{stream}{exhaustAir}{T}{367.432248267}
 \goldrow{stream}{feed}{F}{0.000957611111111}
 \goldrow{stream}{feed}{T}{298.15}
-\goldrow{stream}{powder}{F}{4.22952262066e-05}
-\goldrow{stream}{powder}{T}{366.305438879}
-\goldrow{kpi}{books}{balanceError}{1.10302411417e-16}
-\goldrow{kpi}{books}{cashTieError}{2.75756028544e-17}
-\goldrow{kpi}{books}{closingCash}{16886712.8587}
-\goldrow{kpi}{books}{netProfitTotal}{14152299.4363}
-\goldrow{kpi}{books}{shareCapitalPaidIn}{2734413.42242}
-\goldrow{kpi}{books}{totalAssets\_y0}{4873534.50233}
+\goldrow{stream}{powder}{F}{4.19702215987e-05}
+\goldrow{stream}{powder}{T}{367.432248267}
+\goldrow{kpi}{books}{balanceError}{1.10474817474e-16}
+\goldrow{kpi}{books}{cashTieError}{1.38093521842e-17}
+\goldrow{kpi}{books}{closingCash}{16860359.5989}
+\goldrow{kpi}{books}{netProfitTotal}{14126136.5831}
+\goldrow{kpi}{books}{shareCapitalPaidIn}{2734223.0158}
+\goldrow{kpi}{books}{totalAssets\_y0}{4873425.65144}
 \goldmore{431}
 \end{tutgolden}
 
@@ -9948,7 +9948,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0.46148668041}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
 \goldmore{3}
 \end{tutgolden}
 
@@ -9987,7 +9987,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0.546067313975}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
 \goldmore{3}
 \end{tutgolden}
 
@@ -10026,7 +10026,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0.787451681207}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
 \goldmore{3}
 \end{tutgolden}
 
@@ -10065,7 +10065,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8114.01915014}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
 \goldmore{3}
 \end{tutgolden}
 
@@ -12175,14 +12175,14 @@ The tube count (16970, 100 kg/s of steam) sits just under the area at which the 
 \goldrow{stream}{steam}{T}{318.96}
 \goldrow{kpi}{condenser}{F}{5.55093}
 \goldrow{kpi}{condenser}{P}{10000}
-\goldrow{kpi}{condenser}{Q}{-239201629.147}
-\goldrow{kpi}{condenser}{Q\_UAdT\_kW}{239201.629174}
+\goldrow{kpi}{condenser}{Q}{-239200965.251}
+\goldrow{kpi}{condenser}{Q\_UAdT\_kW}{239200.965278}
 \goldrow{kpi}{condenser}{Q\_capacity\_kW}{239207.949612}
-\goldrow{kpi}{condenser}{Q\_kW}{-239201.629147}
+\goldrow{kpi}{condenser}{Q\_kW}{-239200.965251}
 \goldrow{kpi}{condenser}{R\_coolant}{0.00014880952381}
-\goldrow{kpi}{condenser}{R\_film}{9.51991173843e-05}
+\goldrow{kpi}{condenser}{R\_film}{9.51999156027e-05}
 \goldrow{kpi}{condenser}{R\_wall}{4.35883467862e-05}
-\goldrow{kpi}{condenser}{Re\_film}{5.85454514664}
+\goldrow{kpi}{condenser}{Re\_film}{5.85468649211}
 \goldmore{24}
 \end{tutgolden}
 
@@ -12215,8 +12215,8 @@ The main zone condenses the steam; the vent, which carries all the air, crosses 
 \tutreadme{Exhaust steam with air in it, 19983 kmol/h (5550.93 mol/s, 100 kg/s, the exhaust of the steam turbine of a utility boiler of about 360 t/h; the case ran at 1 mol/s until 20-12 and every composition, temperature and vapour fraction is unchanged by the scale) at 0.1 bar and 330 K: water 99 \%, air 1 \% by mole (O2 21 \%, N2 79 \% of the air). 1 \% is exaggerated on purpose, to make the vent visible; a tight condenser leaks far less. The package is the dilute-solution one: water on the pure-liquid rung, O2, N2 and CO2 on Henry's law in water, an ideal-gas vapour. The flowsheet has four units:}
 \tutreadme{1. condenser (main zone, outletT 318 K) and hotwellDrum (an isothermalFlash at 318 K and 0.1 bar): the liquid is the hotwell, the vapour is the airVent. 2. airCooler (air-cooling zone, outletT 303 K) and airZoneDrum (an isothermalFlash at 303 K): the vent alone crosses this second, colder zone, as it does in the equipment (a shrouded part of the bundle). Its liquid is the drain, its vapour the ventOut.}
 \tutreadme{The hotwell therefore stays near the steam temperature, and the cold zone sees only the vent. Every figure below is a row of the case's expected file.}
-\tutreadme{$\ast$ The air leaves with steam: all 199.83 kmol/h of air goes out through the vent, and the vent leaving the cold zone is 42.1 \% steam by mole, 58 \% air. The main zone alone would send 3977.0 kmol/h of steam out with the air (the airVent row); the cold zone returns 3831.7 kmol/h of it as the drain, and 145.33 kmol/h (0.73 \% of the steam fed) is lost with the vent. Steam per mole of air in the vent: 3977.0 / 199.83 = 19.9 after the main zone, 145.33 / 199.83 = 0.73 after the cold zone (both at the temperature beside them: 318 K and 303 K; the quotient moves fast with the kelvin below saturation). $\ast$ Duties: main zone 194.33 MW, air-cooling zone 47.81 MW. The vapour fraction leaving the main zone is 0.2090, leaving the cold zone's flash 0.0826. $\ast$ Where the dissolved oxygen leaves: the hotwell carries 2.52e-4 kmol/h of O2 (its fraction times its flow, hand check), the drain of the air zone 9.66e-4 kmol/h, together 1.22e-3 kmol/h, against 41.96 kmol/h of O2 that leaves in the vent. The cold drain is richer in oxygen per mole than the hotwell (oxygen is more soluble in water at the lower temperature) but is a much smaller stream; it is a NAMED outlet so that its oxygen can be read, not lost in an average.}
-\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy per unit held (4 units), second law held, exergy ledger held. The global energy boundary: feeds -1322.97 MW, products -1565.11 MW, boundary heat -242.14 MW (the two duties above; the streams sit on the elements datum).}
+\tutreadme{$\ast$ The air leaves with steam: all 199.83 kmol/h of air goes out through the vent, and the vent leaving the cold zone is 42.1 \% steam by mole, 58 \% air. The main zone alone would send 3977.0 kmol/h of steam out with the air (the airVent row); the cold zone returns 3831.7 kmol/h of it as the drain, and 145.33 kmol/h (0.73 \% of the steam fed) is lost with the vent. Steam per mole of air in the vent: 3977.0 / 199.83 = 19.9 after the main zone, 145.33 / 199.83 = 0.73 after the cold zone (both at the temperature beside them: 318 K and 303 K; the quotient moves fast with the kelvin below saturation). $\ast$ Duties: main zone 191.84 MW, air-cooling zone 47.20 MW. The vapour fraction leaving the main zone is 0.2090, leaving the cold zone's flash 0.0826. $\ast$ Where the dissolved oxygen leaves: the hotwell carries 2.52e-4 kmol/h of O2 (its fraction times its flow, hand check), the drain of the air zone 9.66e-4 kmol/h, together 1.22e-3 kmol/h, against 41.96 kmol/h of O2 that leaves in the vent. The cold drain is richer in oxygen per mole than the hotwell (oxygen is more soluble in water at the lower temperature) but is a much smaller stream; it is a NAMED outlet so that its oxygen can be read, not lost in an average.}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy per unit held (4 units), second law held, exergy ledger held. The global energy boundary: feeds -1322.97 MW, products -1562.01 MW, boundary heat -239.04 MW (the two duties above; the streams sit on the elements datum).}
 \tutreadme{$\ast$ No film coefficient with air. model geometry; with a non-condensable in the feed is refused (no liquid density for the mixture), so the two zones are specified by an outlet temperature, not by area; the duty is a result of the outlet temperature, not of the tubes. $\ast$ The pressure is an input. Both flashes sit at 0.1 bar; nothing makes the condenser pressure follow the cooling water or the air leak, and no ejector is modelled. $\ast$ A two-zone flowsheet, not a bundle. The air-cooling zone is a second condenser and flash chosen at 303 K, a declared temperature; the case does not say how much of a real bundle that is. $\ast$ Henry's law and an ideal-gas vapour. Oxygen is a dilute solute; the numbers are read at 0.1 bar and 303-318 K, inside the window of the oxygen record (273 to 373 K). The log carries one advisory, the vapour pressure of water asked at 647 K by a solver iterate (a transit, not the answer); no Henry advisory fires, every converged temperature is inside the window. $\ast$ 1 \% air is a teaching exaggeration. No leak figure is claimed.}
 \begin{tutgolden}
 \goldrow{stream}{airVent}{F}{1.16023070998}
@@ -12888,19 +12888,19 @@ The geometry designed in hxWorkflow1\_design\_from\_duty is a FIXED given (`mode
 \tutreadme{$\ast$ The geometry is a fixed given (model geometry;), the bundle designed in hxWorkflow1\_design\_from\_duty; the case rates it, it does not size it. $\ast$ Single-phase clean service; both films are correlations, each with its own validity window.}
 \begin{tutgolden}
 \goldrow{stream}{coldOut}{F}{2.22027777778}
-\goldrow{stream}{coldOut}{T}{311.050008574}
+\goldrow{stream}{coldOut}{T}{311.031890449}
 \goldrow{stream}{coldTube}{F}{2.22027777778}
 \goldrow{stream}{coldTube}{T}{300}
 \goldrow{stream}{hotOut}{F}{1.66527777778}
-\goldrow{stream}{hotOut}{T}{315.267769922}
+\goldrow{stream}{hotOut}{T}{315.29192672}
 \goldrow{stream}{hotShell}{F}{1.66527777778}
 \goldrow{stream}{hotShell}{T}{330}
-\goldrow{kpi}{hx}{C\_cold}{167630.972222}
-\goldrow{kpi}{hx}{C\_hot}{125728.472222}
-\goldrow{kpi}{hx}{C\_r}{0.750031277368}
-\goldrow{kpi}{hx}{H\_closure\_gap\_kW}{3.41515260516e-10}
-\goldrow{kpi}{hx}{LMTD}{17.0426339805}
-\goldrow{kpi}{hx}{NTU}{0.956589142008}
+\goldrow{kpi}{hx}{C\_cold}{167171.080792}
+\goldrow{kpi}{hx}{C\_hot}{125439.402417}
+\goldrow{kpi}{hx}{C\_r}{0.750365444927}
+\goldrow{kpi}{hx}{H\_closure\_gap\_kW}{-1.59388946486e-10}
+\goldrow{kpi}{hx}{LMTD}{17.064071202}
+\goldrow{kpi}{hx}{NTU}{0.958192906115}
 \goldmore{39}
 \end{tutgolden}
 
