@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  dryer04_two_rooms  --  one tray of wet sugar, two rooms, one run.
+
+  Two identical trays (dryer01_sucrose_tray's sugar: 2.0 kg dry solid at
+  X_0 = 0.30 kg/kg, 0.5 m2, critical moisture 0.12, the linear falling-rate
+  curve, the GAB isotherm of constant/components/sucrose.dat) stand in two
+  rooms at 25 C (298.15 K).  Each room is a DECLARED, CONSTANT gas, an
+  environment the campaign does not own (as in dryer01):
+
+    dryRoom     Y = 0.006 kg water / kg dry carrier, still air (k_Y 0.05)
+    humidRoom   Y = 0.009 kg water / kg dry carrier, a fan that is ASSUMED
+                to double the gas-film coefficient (k_Y 0.10)
+
+  The fan is an assumption of the case, not a measured value.  The question
+  the case answers: the humid room has the higher flux at the start (a
+  larger k_Y times the driving force) but the higher equilibrium moisture
+  content (a larger water activity of the gas).  Which tray reaches a given
+  moisture first depends on where that moisture lies against the two floors.
+
+  Mass and element balances close because the dried water is an external
+  OUTLET of each dryer (as in dryer01); the energy balance is declared
+  unavailable (the drying heat comes from air the campaign never owned).
+  Each tray is charged at the wet bulb of its own room (0/internalStates).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        dryRoom;
+        type        batchDryer;
+
+        operation
+        {
+            area              0.5 m2;
+            k_Y               [1 -2 -1 0 0]  0.05;
+            criticalMoisture  0.12;         // kg/kg dry solid -- MEASURED
+
+            dryingCurve
+            {
+                shape     power;
+                exponent  1.0;              // n = 1: the LINEAR curve
+                source    "the linear curve, written as f = Phi^n with n = 1 so the drying EduTool can vary n -- a hypothetical teaching curve, not a measured material";
+            }
+
+            air
+            {
+                T        298.15 K;
+                Y        0.006;             // kg water / kg dry carrier
+                carrier  N2;
+            }
+        }
+    }
+    {
+        name        humidRoom;
+        type        batchDryer;
+
+        operation
+        {
+            area              0.5 m2;
+            k_Y               [1 -2 -1 0 0]  0.10;
+                                            // ASSUMED: a fan doubles k_Y
+            criticalMoisture  0.12;         // kg/kg dry solid -- MEASURED
+
+            dryingCurve
+            {
+                shape     power;
+                exponent  1.0;              // n = 1: the LINEAR curve
+                source    "the linear curve, written as f = Phi^n with n = 1 so the drying EduTool can vary n -- a hypothetical teaching curve, not a measured material";
+            }
+
+            air
+            {
+                T        298.15 K;
+                Y        0.009;             // kg water / kg dry carrier
+                carrier  N2;
+            }
+        }
+    }
+);

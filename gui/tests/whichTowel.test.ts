@@ -192,8 +192,8 @@ describe("the chapter as data: one section per quantity", () => {
     expect(b).toContain("`operation.air.Y`");
     expect(b).toContain("Example 2 is a recorded run of a second case, dryer04_two_rooms");
     expect(b).toContain("where the recording is absent the example is not drawn");
-    //  the case it names as absent is absent; when it lands this sentence and Example 2 change together
-    expect(tutorialByName("batch/drying/dryer04_two_rooms")).toBeFalsy();
+    //  the recorded case is bundled (landed 2026-12-20)
+    expect(tutorialByName("batch/drying/dryer04_two_rooms")).toBeTruthy();
     //  the carrier the chapter calls nitrogen is the case's
     expect(tutorialByName(TOWEL_WITNESS)!.files.rawFiles!["system/flowsheetDict"]).toMatch(/carrier\s+N2;/);
   });
@@ -374,9 +374,28 @@ describe("the orderings read engine numbers only", () => {
 });
 
 describe("Example 2, from a recording", () => {
-  it("is stated as unrecorded, in one paragraph, while the recording does not exist", () => {
-    expect(loadRecordedDecision()).toBeNull();
+  it("is the recorded run of dryer04_two_rooms: the file exists, names the case and agrees with the case's dictionary", () => {
+    const rec = loadRecordedDecision()!;
+    expect(rec).not.toBeNull();
+    expect(rec.case).toBe("batch/drying/dryer04_two_rooms");
+    expect(rec.rooms.map((r) => r.id)).toEqual(["dryRoom", "humidRoom"]);
+    const fs = readFileSync(join(REPO, "tutorials", rec.case, "system/flowsheetDict"), "utf-8");
+    for (const r of rec.rooms) {
+      const blk = fs.slice(fs.indexOf(`name        ${r.id};`));
+      expect(Number(/\bk_Y\s+\[[^\]]*\]\s+([0-9.eE+-]+)/.exec(blk)![1]), r.id).toBe(r.k_Y);
+      expect(Number(/\bY\s+([0-9.eE+-]+);/.exec(blk)![1]), r.id).toBe(r.Y);
+      expect(r.t.length).toBe(r.X.length);
+    }
+    const ex = buildRoomsExample(rec)!;
+    expect(ex).not.toBeNull();
+    expect(ex.winner).toBe(fasterRoom(rec));
     const h = draw();
+    expect(h).toContain("stored result of case");
+    expect(h).toContain("data-two-rooms-table");
+    expect(h).not.toContain("data-example-unrecorded");
+  });
+  it("is stated as unrecorded, in one paragraph, when the recording is absent", () => {
+    const h = draw(null);
     expect(h).toContain("data-example-unrecorded");
     expect(h).toContain("The recording of that run is absent");
     expect(h).not.toContain("stored result of case");
