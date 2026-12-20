@@ -26,9 +26,9 @@ WHAT IT READS (text only, seconds, writes nothing in the tree):
     section 2 as data (longest prefix wins).
 
 WHAT IT HOLDS: rules G1-G11, each a pure function of one entry and its domain
-(`check_entry`).  G12, the spelling of unit strings (N9), is specified and
-switched OFF until slice Z (`G12_ON`): the OK line prints how many entries it
-would fire on.  A module placed in no domain FAILS, except the ones the table
+(`check_entry`).  G12, the spelling of unit strings (N9), is HELD since slice Z
+(`G12_ON`, 2026-12-20): the OK line prints how many entries it fires on (the
+pinned ones).  A module placed in no domain FAILS, except the ones the table
 places by hand and the allowed file names (tools whose registry status is
 "planned").
 
@@ -67,7 +67,7 @@ TABLE = HERE / "lesson_notation_table.tsv"
 DEBT = HERE / "lesson_notation_debt.tsv"
 ALLOWED = HERE / "lesson_notation_allowed.tsv"
 
-G12_ON = False        # slice Z switches it on (N9, the unit spelling)
+G12_ON = True         # slice Z (2026-12-20): N9, the unit spelling, is held
 
 RULES = ("G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G10", "G11", "G12", "PLACE", "PARSE")
 
@@ -562,8 +562,8 @@ def main(argv=None):
     per_rule = defaultdict(int)
     for k in debt:
         per_rule[k[1]] += 1
-    print("check_lesson_notation: OK  %d modules, %d entries, %d debt rows, %d allowed rows; G12 (unit spelling, off until "
-          "slice Z) would fire on %d entries in %d modules"
+    print("check_lesson_notation: OK  %d modules, %d entries, %d debt rows, %d allowed rows; G12 (unit spelling, held since slice Z) "
+          "fires on %d entries in %d modules (all pinned)"
           % (stats["modules"], stats["entries"], len(debt), len(allowed), stats["g12"], stats["g12_modules"]))
     return 0
 

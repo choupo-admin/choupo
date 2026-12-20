@@ -105,7 +105,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       { sym: "\\dot Q_\\mathrm{c}", means: "Heat in the condenser (negative: rejected).", unit: "kW" },
       { sym: "\\dot W_\\mathrm{t}", means: "Shaft power of the turbine (negative: delivered).", unit: "kW" },
       { sym: "\\dot W_\\mathrm{p}", means: "Shaft power of the pump (positive: absorbed).", unit: "kW" },
-      { sym: "\\eta_\\mathrm{th}", means: "Thermal efficiency of the cycle.", unit: "–" },
+      { sym: "\\eta_\\mathrm{th}", means: "Thermal efficiency of the cycle.", unit: "-" },
     ],
     note: "One definition serves the opening paragraph, the bar of the figure and the comparison of the next "
       + "section: the thermal efficiency is computed once by the page and quoted wherever it appears.",
@@ -133,7 +133,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       { sym: "T_\\mathrm{b}", means: "Temperature at which the ledger prices the boiler heat.", unit: "K" },
       { sym: "T_\\mathrm{c}", means: "Temperature at which the ledger prices the condenser heat.", unit: "K" },
       { sym: "\\dot S_\\mathrm{gen}", means: "Entropy generated in all the devices of the cycle.", unit: "kW/K" },
-      { sym: "\\eta_\\mathrm{C}", means: "Carnot efficiency of the two temperatures.", unit: "–" },
+      { sym: "\\eta_\\mathrm{C}", means: "Carnot efficiency of the two temperatures.", unit: "-" },
       { sym: "T_\\mathrm{h}", means: "Temperature of the hot end, where the heat is received.", unit: "K" },
       { sym: "T_\\mathrm{m}", means: "Mean temperature of heat addition in the boiler.", unit: "K" },
       { sym: "\\dot S_3", means: "Entropy flow of the steam leaving the boiler (state 3).", unit: "kW/K" },
@@ -171,7 +171,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       + "Turbine engineers work on this diagram for that reason.",
     formula: String.raw`\eta_\mathrm{s} = \frac{h_3 - h_4}{h_3 - h_{4\mathrm{s}}}`,
     where: [
-      { sym: "\\eta_\\mathrm{s}", means: "Isentropic efficiency of the turbine, a declared input of the case.", unit: "–" },
+      { sym: "\\eta_\\mathrm{s}", means: "Isentropic efficiency of the turbine, a declared input of the case.", unit: "-" },
       { sym: "h_3", means: "Specific enthalpy at the turbine inlet.", unit: "kJ/kg" },
       { sym: "h_4", means: "Specific enthalpy of the real exhaust.", unit: "kJ/kg" },
       { sym: "h_{4\\mathrm{s}}", means: "Specific enthalpy of the isentropic exhaust at the same pressure, state 4s.", unit: "kJ/kg" },

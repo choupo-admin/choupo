@@ -87,8 +87,8 @@ K_1 &= \frac{a_{\mathrm{H}}\,a_{\mathrm{HCO_3}}}{a_{\mathrm{CO_2}}} & K_2 &= \fr
 a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
 \end{aligned}`,
     where: [
-      { sym: "K_1", means: "first dissociation constant, CO2(aq) + H2O to HCO3- + H+ (the water-activity factor is left out here)", unit: "dimensionless" },
-      { sym: "K_2", means: "second dissociation constant, HCO3- to CO3-- + H+", unit: "dimensionless" },
+      { sym: "K_1", means: "first dissociation constant, CO2(aq) + H2O to HCO3- + H+ (the water-activity factor is left out here)", unit: "-" },
+      { sym: "K_2", means: "second dissociation constant, HCO3- to CO3-- + H+", unit: "-" },
       { sym: "a_{\\mathrm{H}}", means: "activity of the hydrogen ion, whose negative decimal logarithm is the pH of the engine" },
       { sym: "a_{\\mathrm{HCO_3}}", means: "activity of the bicarbonate ion" },
       { sym: "a_{\\mathrm{CO_2}}", means: "activity of the dissolved molecule CO2(aq)" },
@@ -96,7 +96,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       { sym: "a_i", means: "activity of species i on the molality basis" },
       { sym: "\\gamma_i", means: "activity coefficient of species i, from the Davies model of the case" },
       { sym: "m_i", means: "molality of species i", unit: "mol/kg" },
-      { sym: "\\mathrm{p}K", means: "negative decimal logarithm of a dissociation constant", unit: "dimensionless" },
+      { sym: "\\mathrm{p}K", means: "negative decimal logarithm of a dissociation constant", unit: "-" },
     ],
     note: "The {@ph|pH} of the engine is -log10 of the activity of the free hydrogen ion, on the Davies convention: it is "
       + "neither the total proton concentration nor the operational scale of a meter calibrated with buffers.",
@@ -116,10 +116,10 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       + "(chargeImposed = 1: the electroneutrality condition is imposed).",
     formula: String.raw`\sum_i z_i\,m_i = 0 \quad\longrightarrow\quad a_{\mathrm{H}} = 10^{-\mathrm{pH}}`,
     where: [
-      { sym: "z_i", means: "signed charge number of species i: +1 for Na+, -2 for CO3--, 0 for CO2(aq)", unit: "dimensionless" },
+      { sym: "z_i", means: "signed charge number of species i: +1 for Na+, -2 for CO3--, 0 for CO2(aq)", unit: "-" },
       { sym: "m_i", means: "molality of species i; the sum runs over every aqueous species of the converged table, H+, OH- and every complex included", unit: "mol/kg" },
       { sym: "a_{\\mathrm{H}}", means: "activity of the hydrogen ion that results from the solved molality" },
-      { sym: "\\mathrm{pH}", means: "negative decimal logarithm of the hydrogen-ion activity", unit: "dimensionless" },
+      { sym: "\\mathrm{pH}", means: "negative decimal logarithm of the hydrogen-ion activity", unit: "-" },
     ],
     note: "The case declares \"totalsBasis stoichiometric;\" on every operation.  The default basis reads the totals as "
       + "a laboratory analysis, in which a charge imbalance is a measurement error and the run warns that the solved "
@@ -140,9 +140,9 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       + "the solution of sodium bicarbonate the textbook estimate is the mean alone.",
     formula: String.raw`\mathrm{pH} = \tfrac{1}{2}\left(\mathrm{p}K_1 + \mathrm{p}K_2\right) + \tfrac{1}{2}\log_{10}\frac{a_{\mathrm{CO_3}}}{a_{\mathrm{CO_2}}}`,
     where: [
-      { sym: "\\mathrm{pH}", means: "negative decimal logarithm of the hydrogen-ion activity of the solution", unit: "dimensionless" },
-      { sym: "\\mathrm{p}K_1", means: "apparent first dissociation exponent, pH - log10(a_HCO3/a_CO2)", unit: "dimensionless" },
-      { sym: "\\mathrm{p}K_2", means: "apparent second dissociation exponent, pH - log10(a_CO3/a_HCO3)", unit: "dimensionless" },
+      { sym: "\\mathrm{pH}", means: "negative decimal logarithm of the hydrogen-ion activity of the solution", unit: "-" },
+      { sym: "\\mathrm{p}K_1", means: "apparent first dissociation exponent, pH - log10(a_HCO3/a_CO2)", unit: "-" },
+      { sym: "\\mathrm{p}K_2", means: "apparent second dissociation exponent, pH - log10(a_CO3/a_HCO3)", unit: "-" },
       { sym: "a_{\\mathrm{CO_3}}", means: "activity of the carbonate ion" },
       { sym: "a_{\\mathrm{CO_2}}", means: "activity of the dissolved molecule CO2(aq)" },
     ],
@@ -165,15 +165,15 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       + "and none falls exactly on a crossing.",
     formula: String.raw`f_j = \frac{m_j}{m_{\mathrm{CO_2}} + m_{\mathrm{HCO_3}} + m_{\mathrm{CO_3}}} \qquad \mathrm{pH}_{\times,1} = \mathrm{p}K_1 + \log_{10}\frac{\gamma_{\mathrm{HCO_3}}}{\gamma_{\mathrm{CO_2}}}\qquad \mathrm{pH}_{\times,2} = \mathrm{p}K_2 + \log_{10}\frac{\gamma_{\mathrm{CO_3}}}{\gamma_{\mathrm{HCO_3}}}`,
     where: [
-      { sym: "f_j", means: "fraction of form j among the three drawn forms", unit: "dimensionless" },
+      { sym: "f_j", means: "fraction of form j among the three drawn forms", unit: "-" },
       { sym: "m_j", means: "molality of form j", unit: "mol/kg" },
       { sym: "m_{\\mathrm{CO_2}}", means: "molality of CO2(aq)", unit: "mol/kg" },
       { sym: "m_{\\mathrm{HCO_3}}", means: "molality of the bicarbonate ion", unit: "mol/kg" },
       { sym: "m_{\\mathrm{CO_3}}", means: "molality of the carbonate ion", unit: "mol/kg" },
-      { sym: "\\mathrm{pH}_{\\times,1}", means: "pH at which the fractions of CO2(aq) and bicarbonate are equal", unit: "dimensionless" },
-      { sym: "\\mathrm{pH}_{\\times,2}", means: "pH at which the fractions of bicarbonate and carbonate are equal", unit: "dimensionless" },
-      { sym: "\\mathrm{p}K_1", means: "first dissociation exponent", unit: "dimensionless" },
-      { sym: "\\mathrm{p}K_2", means: "second dissociation exponent", unit: "dimensionless" },
+      { sym: "\\mathrm{pH}_{\\times,1}", means: "pH at which the fractions of CO2(aq) and bicarbonate are equal", unit: "-" },
+      { sym: "\\mathrm{pH}_{\\times,2}", means: "pH at which the fractions of bicarbonate and carbonate are equal", unit: "-" },
+      { sym: "\\mathrm{p}K_1", means: "first dissociation exponent", unit: "-" },
+      { sym: "\\mathrm{p}K_2", means: "second dissociation exponent", unit: "-" },
       { sym: "\\gamma_{\\mathrm{HCO_3}}", means: "activity coefficient of the bicarbonate ion at the crossing" },
       { sym: "\\gamma_{\\mathrm{CO_2}}", means: "activity coefficient of CO2(aq), equal to 1" },
       { sym: "\\gamma_{\\mathrm{CO_3}}", means: "activity coefficient of the carbonate ion at the crossing" },
@@ -194,7 +194,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       + "from a reported zero.",
     formula: String.raw`\varphi = \frac{m_{\mathrm{CO_2}} + m_{\mathrm{HCO_3}} + m_{\mathrm{CO_3}}}{m_{\mathrm{CO_2}} + m_{\mathrm{HCO_3}} + m_{\mathrm{CO_3}} + m_{\mathrm{NaHCO_3}}}`,
     where: [
-      { sym: "\\varphi", means: "closure of the three drawn forms: the fraction of the carbon of the three forms and the pair that the three forms hold", unit: "dimensionless" },
+      { sym: "\\varphi", means: "closure of the three drawn forms: the fraction of the carbon of the three forms and the pair that the three forms hold", unit: "-" },
       { sym: "m_{\\mathrm{CO_2}}", means: "molality of CO2(aq)", unit: "mol/kg" },
       { sym: "m_{\\mathrm{HCO_3}}", means: "molality of the bicarbonate ion", unit: "mol/kg" },
       { sym: "m_{\\mathrm{CO_3}}", means: "molality of the carbonate ion", unit: "mol/kg" },
@@ -219,8 +219,8 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
     formula: String.raw`\log_{10}\gamma_z = -A\,z^{2}\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right)`,
     where: [
       { sym: "\\gamma_z", means: "activity coefficient of an ion of charge number z" },
-      { sym: "A", means: "Debye-Hückel slope of the Davies model; 0.51 at 298.15 K", unit: "dimensionless" },
-      { sym: "z", means: "charge number of the ion", unit: "dimensionless" },
+      { sym: "A", means: "Debye-Hückel slope of the Davies model; 0.51 at 298.15 K", unit: "-" },
+      { sym: "z", means: "charge number of the ion", unit: "-" },
       { sym: "I", means: "ionic strength on the molality basis", unit: "mol/kg" },
     ],
     note: "The case holds no background-electrolyte control: a second control for the ionic strength at fixed "

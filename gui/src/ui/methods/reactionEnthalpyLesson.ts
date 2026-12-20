@@ -80,12 +80,12 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
       { sym: "T", means: "the temperature it is evaluated at, any "
         + "temperature and not only 298.15 K", unit: "K" },
       { sym: "\\nu_i", means: "the {@stoichiometric-coefficient|stoichiometric coefficient} of species i, "
-        + "negative for a reactant and positive for a product", unit: "—" },
+        + "negative for a reactant and positive for a product", unit: "-" },
       { sym: "h_i^\\circ", means: "the molar enthalpy of species i in its "
         + "standard state, on the elements datum: its formation enthalpy at "
         + "298.15 K plus the heat needed to bring it from 298.15 K to T",
         unit: "J/mol" },
-      { sym: "i", means: "the species index", unit: "—" },
+      { sym: "i", means: "the species index", unit: "-" },
     ],
   },
   {
@@ -111,13 +111,13 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\Delta_r c_p^\\circ", means: "the reaction heat capacity: the sum "
         + "of the species' standard molar heat capacities weighted by their "
-        + "stoichiometric coefficients", unit: "J/(K·mol of reaction)" },
+        + "stoichiometric coefficients", unit: "J/(K mol of reaction)" },
       { sym: "T_0", means: "the temperature of the table, 298.15 K", unit: "K" },
       { sym: "\\Delta_f H_i^\\circ", means: "the standard formation enthalpy of "
         + "species i at the table temperature: the number the table prints",
         unit: "J/mol" },
       { sym: "c_{p,i}^\\circ", means: "the standard molar heat capacity of "
-        + "species i", unit: "J/(mol·K)" },
+        + "species i", unit: "J/(mol K)" },
     ],
     derivation: [
       { step: "Each species' standard enthalpy is its formation enthalpy at "
@@ -170,10 +170,10 @@ K(T)`,
 \Delta_r H^\circ(T) = \sum_i \nu_i\,\Delta_f H_i^\circ(T_0) + \sum_i \nu_i \int_{T_0}^{T} c_{p,i}^\circ\,\mathrm{d}T`,
     where: [
       { sym: "a_i", means: "the constant coefficient of the heat-capacity polynomial of species i, from its "
-        + "catalogue record (the idealGasHeatCapacity block)", unit: "J/(mol·K)" },
-      { sym: "b_i", means: "the coefficient of T in that polynomial", unit: "J/(mol·K²)" },
-      { sym: "c_i", means: "the coefficient of T² in that polynomial", unit: "J/(mol·K³)" },
-      { sym: "d_i", means: "the coefficient of T³ in that polynomial", unit: "J/(mol·K⁴)" },
+        + "catalogue record (the idealGasHeatCapacity block)", unit: "J/(mol K)" },
+      { sym: "b_i", means: "the coefficient of T in that polynomial", unit: "J/(mol K2)" },
+      { sym: "c_i", means: "the coefficient of T² in that polynomial", unit: "J/(mol K3)" },
+      { sym: "d_i", means: "the coefficient of T³ in that polynomial", unit: "J/(mol K4)" },
     ],
     note: "The witness is tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff, operation haberT; its "
       + "diagnostics are named haberBosch_T<temperature, integer kelvin>K_dH_kJ_mol, so that 773.15 K is read "
@@ -227,7 +227,7 @@ K(T)`,
       { sym: "\\dot{F}", means: "the total molar flow leaving the bed", unit:
         "mol/s" },
       { sym: "\\bar{c}_p", means: "the mean molar heat capacity of the "
-        + "outlet mixture between T_in and T_out", unit: "J/(mol·K)" },
+        + "outlet mixture between T_in and T_out", unit: "J/(mol K)" },
     ],
   },
   {

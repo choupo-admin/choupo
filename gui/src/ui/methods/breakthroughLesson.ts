@@ -90,9 +90,9 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
         + "concentration; the ordinate of the breakthrough curve" },
       { sym: "t", means: "time since the feed was admitted to the bed", unit: "s" },
       { sym: "c_\\mathrm{out}", means: "concentration of the solute in the gas leaving the "
-        + "bed", unit: "mol/m³" },
+        + "bed", unit: "mol/m3" },
       { sym: "c_\\mathrm{in}", means: "concentration of the solute in the feed",
-        unit: "mol/m³" },
+        unit: "mol/m3" },
       { sym: "t_b", means: "the breakthrough time, here at the 0.05 level", unit: "s" },
       { sym: "t_{50}", means: "the time at which the outlet reaches half the feed "
         + "concentration", unit: "s" },
@@ -126,7 +126,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
 \mathrm{Pe} &= \frac{u L}{D_\mathrm{ax}}
 \end{aligned}`,
     where: [
-      { sym: "c_i", means: "concentration of component i in the gas", unit: "mol/m³" },
+      { sym: "c_i", means: "concentration of component i in the gas", unit: "mol/m3" },
       { sym: "q_i", means: "loading of component i on the solid, per mass of adsorbent",
         unit: "mol/kg" },
       { sym: "q^*_i", means: "loading in equilibrium with the gas at the same position, "
@@ -134,12 +134,12 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       { sym: "\\varepsilon", means: "void fraction of the bed: the fraction of its volume "
         + "between the particles" },
       { sym: "\\rho_b", means: "bulk density of the packing: mass of adsorbent per volume "
-        + "of bed, voids included", unit: "kg/m³" },
+        + "of bed, voids included", unit: "kg/m3" },
       { sym: "u", means: "superficial velocity: volumetric flow divided by the empty "
         + "cross-section", unit: "m/s" },
       { sym: "z", means: "distance along the bed from the inlet", unit: "m" },
       { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the bed basis "
-        + "(per unit of total cross-section)", unit: "m²/s" },
+        + "(per unit of total cross-section)", unit: "m2/s" },
       { sym: "k_{\\mathrm{LDF},i}", means: "linear-driving-force coefficient of component i, on the solid "
         + "loading", unit: "1/s" },
       { sym: "\\mathrm{Pe}", means: "Péclet number of the bed: convection over axial "
@@ -148,9 +148,9 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       { sym: "v", means: "interstitial velocity, the superficial velocity over the void "
         + "fraction", unit: "m/s" },
       { sym: "\\rho_p", means: "particle density, the bulk density over one minus the "
-        + "void fraction", unit: "kg/m³" },
+        + "void fraction", unit: "kg/m3" },
       { sym: "D_L", means: "axial dispersion coefficient on the interstitial basis, the "
-        + "bed-basis coefficient over the void fraction", unit: "m²/s" },
+        + "bed-basis coefficient over the void fraction", unit: "m2/s" },
     ],
     derivation: [
       { step: "Form of most adsorption texts, on the interstitial velocity.  Divide the "
@@ -205,7 +205,7 @@ r &= \frac{1}{1 + b\, p_\mathrm{in}} = 1 - \frac{q^*(c_\mathrm{in})}{q_\mathrm{m
         + "record declares", unit: "bar (declared)" },
       { sym: "b_j,\\ p_j", means: "the same two quantities for each adsorbing species" },
       { sym: "\\sum_j", means: "sum over every adsorbing species, component i included" },
-      { sym: "R", means: "gas constant", unit: "J/(mol·K)" },
+      { sym: "R", means: "gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "temperature of the bed", unit: "K" },
       { sym: "T_\\mathrm{ref}", means: "reference temperature of the record (tRef)",
         unit: "K" },
@@ -286,7 +286,7 @@ t_\mathrm{st} &= \frac{L}{u}\, R_f\\[4pt]
     where: [
       { sym: "u_c", means: "velocity at which a given concentration travels through the bed "
         + "under local equilibrium", unit: "m/s" },
-      { sym: "c", means: "concentration of the solute in the gas", unit: "mol/m³" },
+      { sym: "c", means: "concentration of the solute in the gas", unit: "mol/m3" },
     ],
   },
   {
@@ -412,10 +412,10 @@ t_u &= \int_0^{t_b} \left( 1 - X \right) \mathrm{d}t \approx t_b\\[4pt]
     formula: String.raw`c_\mathrm{tot} = \frac{P}{R\, T}, \qquad n_\mathrm{fab}(t) = \rho_b\, A\, L \left[ q_\mathrm{av}(t) - q_\mathrm{av}(0) \right]`,
     where: [
       { sym: "c_\\mathrm{tot}", means: "total concentration of the gas, constant in this "
-        + "flow model", unit: "mol/m³" },
+        + "flow model", unit: "mol/m3" },
       { sym: "n_\\mathrm{fab}", means: "carrier created by the closure up to time t, equal "
         + "to the net uptake of the solid (KPI carrier_fabricated_mol)", unit: "mol" },
-      { sym: "A", means: "cross-section of the bed", unit: "m²" },
+      { sym: "A", means: "cross-section of the bed", unit: "m2" },
       { sym: "q_\\mathrm{av}", means: "loading averaged over the bed (the trajectory column "
         + "qbar, and the KPI qbar_final at the end time)", unit: "mol/kg" },
     ],

@@ -395,9 +395,9 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
         + "(k = 0) to the target nozzle (k = n)", unit: "m" },
       { sym: "n", means: "number of segments of the route" },
       { sym: "f", means: "share of the plot that the footprints cover" },
-      { sym: "A_\\mathrm{fp}", means: "area of the placed footprints", unit: "m^2" },
+      { sym: "A_\\mathrm{fp}", means: "area of the placed footprints", unit: "m2" },
       { sym: "A_\\mathrm{plot}", means: "plot area: the envelope grown by the declared margin",
-        unit: "m^2" },
+        unit: "m2" },
     ],
     note: "In the engine: the rack route and its length (segLength summed over the polyline) are "
       + "built in PlantLayout.cpp; the rack is the case's own or the engine's stated default, "

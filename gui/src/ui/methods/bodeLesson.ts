@@ -274,7 +274,7 @@ K_p &= K_c &\qquad K_i &= \frac{K_c}{\tau_I} &\qquad K_d &= K_c \tau_D
       { sym: "\\tau_D", means: "derivative time, the lead with which the derivative term extrapolates the error", unit: "s" },
       { sym: "K_p \\,/\\, K_i \\,/\\, K_d",
         means: "the three gains of the engine's dict, in the parallel form; e is in the unit of the measured variable (PV) and u in that of the manipulated variable (MV), so that K_p is dimensionless only when the two share a unit",
-        unit: "K_p [MV/PV], K_i [MV/(PV·s)], K_d [MV·s/PV]" },
+        unit: "K_p [MV/PV], K_i [MV/(PV s)], K_d [MV s/PV]" },
     ],
   },
   {

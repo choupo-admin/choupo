@@ -67,7 +67,7 @@ K_\mathrm{sp}(T) &= a_M\, a_X = m_M\, \gamma_M \; m_X\, \gamma_X\\
       { sym: "K_\\mathrm{sp}", means: "The solubility product of the salt "
         + "M X (here NaCl or KCl): the ion activity product at which the "
         + "solution is in equilibrium with the anhydrous crystal. It depends "
-        + "on temperature only.", unit: "(mol/kg)² on the molality scale" },
+        + "on temperature only.", unit: "mol2/kg2 on the molality scale" },
       { sym: "T", means: "Temperature.", unit: "K" },
       { sym: "a_M", means: "The activity of the cation M (Na⁺ or K⁺), "
         + "m_M γ_M on the molality scale." },
@@ -128,7 +128,7 @@ K_{\mathrm{sp},M} &= m_M\,(m_M + m_N)\;\gamma_M\,\gamma_X
         + "in solution.", unit: "mol/kg water" },
       { sym: "K_{\\mathrm{sp},M}", means: "The solubility product of salt "
         + "M X, the one that is saturated on this branch.",
-        unit: "(mol/kg)²" },
+        unit: "mol2/kg2" },
     ],
     note: "The frozen-activity column of Example 2 evaluates the quadratic; "
       + "the full-model column solves the saturation condition with the "
@@ -183,16 +183,16 @@ B_{MX} ={}& \beta^{(0)}_{MX} + \beta^{(1)}_{MX}\, g\!\left(\alpha\sqrt{I}\right)
       { sym: "Z", means: "Σ|z_i| m_i, twice the chloride molality here.",
         unit: "mol/kg" },
       { sym: "C_{MX}", means: "The third virial coefficient of M X in the "
-        + "activity form.", unit: "kg²/mol²" },
-      { sym: "C_{NX}", means: "The same for N X.", unit: "kg²/mol²" },
+        + "activity form.", unit: "kg2/mol2" },
+      { sym: "C_{NX}", means: "The same for N X.", unit: "kg2/mol2" },
       { sym: "S_C", means: "m_M m_X C_MX + m_N m_X C_NX, a term every ion "
-        + "carries.", unit: "dimensionless" },
+        + "carries.", unit: "-" },
       { sym: "\\theta_{MN}", means: "The mixing parameter of the two "
         + "cations (like charges, so usually small; negative values mean "
         + "that Na⁺ and K⁺ together are slightly more stable than apart).",
         unit: "kg/mol" },
       { sym: "\\psi_{MNX}", means: "The triplet mixing parameter: Na⁺ and "
-        + "K⁺ near a Cl⁻.", unit: "kg²/mol²" },
+        + "K⁺ near a Cl⁻.", unit: "kg2/mol2" },
       { sym: "\\beta^{(0)}_{MX}", means: "The single-salt parameters β⁽⁰⁾ and "
         + "β⁽¹⁾ of M X, from the catalogue record; their temperature form is "
         + "the record's own (Silvester-Pitzer for NaCl, linear slopes for "
@@ -201,7 +201,7 @@ B_{MX} ={}& \beta^{(0)}_{MX} + \beta^{(1)}_{MX}\, g\!\left(\alpha\sqrt{I}\right)
       { sym: "g", means: "Pitzer's function g(x) = 2[1 − (1 + x)e^(−x)]/x²." },
       { sym: "\\alpha", means: "2 kg^½ mol^−½ for a 1:1 salt." },
       { sym: "C^{\\phi}_{MX}", means: "The single-salt third virial "
-        + "parameter in the osmotic form.", unit: "kg²/mol²" },
+        + "parameter in the osmotic form.", unit: "kg2/mol2" },
       { sym: "G^{\\mathrm{ex}}_{\\mathrm{mix}}", means: "The mixing part of the "
         + "excess Gibbs energy of the solution: the part that vanishes when "
         + "θ = ψ = 0.", unit: "J" },
@@ -209,7 +209,7 @@ B_{MX} ={}& \beta^{(0)}_{MX} + \beta^{(1)}_{MX}\, g\!\left(\alpha\sqrt{I}\right)
         + "solution.", unit: "J" },
       { sym: "w", means: "The mass of water in the solution.", unit: "kg" },
       { sym: "R", means: "The gas constant, 8.314 J/(mol K).",
-        unit: "J/(mol·K)" },
+        unit: "J/(mol K)" },
       { sym: "\\ln\\gamma_M\\Big|_{\\mathrm{mix}}", means: "The part of ln γ_M "
         + "that contains θ and ψ." },
       { sym: "\\ln\\gamma_X\\Big|_{\\mathrm{mix}}", means: "The part of ln γ_X "
@@ -244,7 +244,7 @@ B_{MX} ={}& \beta^{(0)}_{MX} + \beta^{(1)}_{MX}\, g\!\left(\alpha\sqrt{I}\right)
       { sym: "\\Delta H", means: "The van't Hoff enthalpy the record pairs "
         + "with it (dH).", unit: "J/mol" },
       { sym: "R", means: "The gas constant, 8.314 J/(mol K).",
-        unit: "J/(mol·K)" },
+        unit: "J/(mol K)" },
       { sym: "T_\\mathrm{ref}", means: "298.15 K, where the record's "
         + "constant is stated.", unit: "K" },
     ],
@@ -301,7 +301,7 @@ S_{ab}\,\theta + S_{bb}\,\psi &= S_{br}
       { sym: "a_k", means: "The coefficient of θ in row k.",
         unit: "mol/kg" },
       { sym: "b_k", means: "The coefficient of ψ in row k.",
-        unit: "(mol/kg)²" },
+        unit: "mol2/kg2" },
       { sym: "S_{aa}", means: "Σ a_k², summed over the rows of the window." },
       { sym: "S_{ab}", means: "Σ a_k b_k, summed over the rows of the "
         + "window." },
@@ -315,7 +315,7 @@ S_{ab}\,\theta + S_{bb}\,\psi &= S_{br}
       { sym: "\\theta", means: "The mixing parameter of the two cations "
         + "(see step 3).", unit: "kg/mol" },
       { sym: "\\psi", means: "The triplet mixing parameter (see step 3).",
-        unit: "kg²/mol²" },
+        unit: "kg2/mol2" },
     ],
     note: "In the engine: the operation electrolyteMixingFit "
       + "(src/propertyOps/) solves the same linear problem, with the "
@@ -370,7 +370,7 @@ K_{\mathrm{sp},N} &= m_N\, m_X\, \gamma_N \gamma_X
 \end{aligned}`,
     where: [
       { sym: "K_{\\mathrm{sp},N}", means: "The solubility product of the "
-        + "second salt N X (KCl).", unit: "(mol/kg)²" },
+        + "second salt N X (KCl).", unit: "mol2/kg2" },
       { sym: "\\gamma_N", means: "Activity coefficient of the second "
         + "cation." },
     ],
@@ -449,7 +449,7 @@ K_{\mathrm{sp},N} &= m_N\, m_X\, \gamma_N \gamma_X
       { sym: "\\mathrm{IAP}", means: "The ion activity product of the "
         + "saturating solid at the measured composition." },
       { sym: "K", means: "The solubility product of the saturating solid at "
-        + "the measured temperature.", unit: "(mol/kg)²" },
+        + "the measured temperature.", unit: "mol2/kg2" },
     ],
     note: "In the engine: the operation electrolyteMixingFit of the case "
       + "data/curation/mixing/NH4-Na-Cl; the numbers of the three cards are "

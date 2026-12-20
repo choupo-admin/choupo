@@ -146,7 +146,7 @@ C_r &= \frac{C_\mathrm{min}}{C_\mathrm{max}} \qquad 0 < C_r \le 1
       { sym: "C", means: "Heat capacity rate of a stream.", unit: "W/K" },
       { sym: "\\dot n", means: "Molar flow of the stream.", unit: "mol/s" },
       { sym: "c_p", means: "Molar heat capacity of the stream in its inlet phase, at its mean "
-        + "temperature.", unit: "J/(mol·K)" },
+        + "temperature.", unit: "J/(mol K)" },
       { sym: "C_\\mathrm{hot} \\,/\\, C_\\mathrm{cold}",
         means: "Heat capacity rates of the hot and of the cold stream; the engine reports them "
         + "as C_hot and C_cold.", unit: "W/K" },
@@ -209,8 +209,8 @@ Q &= \varepsilon\, C_\mathrm{min} (T_{h,\mathrm{in}} - T_{c,\mathrm{in}})
     where: [
       { sym: "\\mathrm{NTU}", means: "Number of transfer units; the engine reports it as NTU." },
       { sym: "U", means: "{@overall-heat-transfer-coefficient|Overall heat-transfer coefficient}, from the hot fluid to the cold "
-        + "fluid through the wall.", unit: "W/(m²·K)" },
-      { sym: "A", means: "Heat-transfer area, on the basis to which U is referred.", unit: "m²" },
+        + "fluid through the wall.", unit: "W/(m2 K)" },
+      { sym: "A", means: "Heat-transfer area, on the basis to which U is referred.", unit: "m2" },
     ],
     note: "The unit has two further modes that produce \\(U\\) instead of reading it: "
       + "`model geometry` computes one \\(U\\) from a declared tube bundle, the film coefficients "

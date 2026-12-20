@@ -170,7 +170,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
     formula: String.raw`k = A\,T^{b}\,\exp\!\left(-\frac{E_a}{R\,T}\right), \qquad E_\mathrm{app} = E_a + b\,R\,T`,
     where: [
       { sym: "k", means: "rate constant at T", unit: "cm3/(mol s)" },
-      { sym: "A", means: "pre-exponential factor of the record", unit: "cm3/(mol s K^b)" },
+      { sym: "A", means: "pre-exponential factor of the record", unit: "cm3/(mol s Kb)" },
       { sym: "T", means: "temperature of the cell", unit: "K" },
       { sym: "b", means: "temperature exponent of the record (dimensionless)" },
       { sym: "E_a", means: "activation energy of the record", unit: "J/mol" },

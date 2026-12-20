@@ -63,7 +63,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
       { sym: "Z", means: "Height of packing.", unit: "m" },
       { sym: "H_{OG}", means: "Height of an overall gas-phase transfer unit.", unit: "m" },
       { sym: "N_{OG}", means: "Number of overall gas-phase transfer units.", unit: "-" },
-      { sym: "a_e", means: "Effective interfacial area per volume of bed.", unit: "m²/m³" },
+      { sym: "a_e", means: "Effective interfacial area per volume of bed.", unit: "m2/m3" },
       { sym: "K_G", means: "Overall gas-phase mass-transfer coefficient.", unit: "m/s" },
       { sym: "m", means: "Slope of the equilibrium line in the units of the two coefficients.", unit: "-" },
       { sym: "k_G, k_L", means: "Gas-film and liquid-film mass-transfer coefficients.", unit: "m/s" },

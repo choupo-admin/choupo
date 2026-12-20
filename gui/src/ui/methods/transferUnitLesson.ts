@@ -112,13 +112,13 @@ N_{OG} = \int_{y_\mathrm{out}}^{y_\mathrm{in}} \frac{\mathrm{d}y}{y - y^*}`,
       { sym: "H_{OG}", means: "height of an overall gas-phase transfer unit",
         unit: "m" },
       { sym: "N_{OG}", means: "number of overall gas-phase transfer units",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "z", means: "height along the packing", unit: "m" },
       { sym: "G", means: "molar flux of the gas, per unit column cross-section",
-        unit: "kmol/(m^2 s)" },
+        unit: "kmol/(m2 s)" },
       { sym: "K_y a", means: "overall gas-phase {@mass-transfer-coefficient|mass-transfer coefficient} "
         + "times the interfacial area per unit volume of bed",
-        unit: "kmol/(m^3 s)" },
+        unit: "kmol/(m3 s)" },
       { sym: "y, y^*", means: "solute mole fraction in the gas, and in the "
         + "gas that would be in equilibrium with the liquid at the same "
         + "height", unit: "mol/mol" },
@@ -158,28 +158,28 @@ H_{OG} = H_G + \lambda H_L,\qquad
 H_G = \frac{u_{Gs}}{k_G a_e},\quad H_L = \frac{u_{Ls}}{k_L a_e},\quad \lambda = \frac{mG}{L}`,
     where: [
       { sym: "N_A", means: "molar flux of the solute across the interface",
-        unit: "kmol/(m^2 s)" },
+        unit: "kmol/(m2 s)" },
       { sym: "k_y, k_x", means: "gas-film and liquid-film coefficients on "
-        + "mole-fraction driving forces", unit: "kmol/(m^2 s)" },
+        + "mole-fraction driving forces", unit: "kmol/(m2 s)" },
       { sym: "y_i, x_i", means: "gas and liquid mole fractions at the interface, "
         + "in equilibrium with each other", unit: "mol/mol" },
       { sym: "x", means: "solute mole fraction in the bulk liquid", unit: "mol/mol" },
       { sym: "m", means: "local slope of the equilibrium line, dy*/dx",
-        unit: "dimensionless" },
-      { sym: "K_y", means: "overall gas-phase coefficient", unit: "kmol/(m^2 s)" },
-      { sym: "a", means: "interfacial area per unit volume of bed", unit: "m^2/m^3" },
+        unit: "-" },
+      { sym: "K_y", means: "overall gas-phase coefficient", unit: "kmol/(m2 s)" },
+      { sym: "a", means: "interfacial area per unit volume of bed", unit: "m2/m3" },
       { sym: "L", means: "molar flux of the liquid, per unit column cross-section",
-        unit: "kmol/(m^2 s)" },
+        unit: "kmol/(m2 s)" },
       { sym: "H_G, H_L", means: "heights of a gas-film and of a liquid-film "
         + "transfer unit", unit: "m" },
       { sym: "\\lambda", means: "stripping factor mG/L: slope of the equilibrium "
-        + "line over slope of the operating line", unit: "dimensionless" },
+        + "line over slope of the operating line", unit: "-" },
       { sym: "u_{Gs}, u_{Ls}", means: "superficial velocities of the gas and of "
         + "the liquid", unit: "m/s" },
       { sym: "k_G, k_L", means: "film coefficients on concentration driving "
         + "forces, as the packing correlation returns them", unit: "m/s" },
       { sym: "a_e", means: "{@effective-interfacial-area|effective interfacial area} per unit volume of bed",
-        unit: "m^2/m^3" },
+        unit: "m2/m3" },
     ],
     note: "In the rate-based column the two film equations are solved with the "
       + "interface compositions as unknowns; H_G, H_L and H_OG are computed after "
@@ -222,9 +222,9 @@ A = \frac{L}{mG},\qquad R = 1 - \frac{y_\mathrm{out}}{y_\mathrm{in}}`,
       { sym: "x_\\mathrm{in}, x_\\mathrm{out}", means: "solute mole fraction in "
         + "the liquid entering and leaving the bed", unit: "mol/mol" },
       { sym: "A", means: "absorption factor: slope of the operating line over "
-        + "slope of the equilibrium line", unit: "dimensionless" },
+        + "slope of the equilibrium line", unit: "-" },
       { sym: "R", means: "recovery: fraction of the entering solute that is "
-        + "absorbed", unit: "dimensionless" },
+        + "absorbed", unit: "-" },
     ],
     note: "Treybal Eq. (8.50), written for x_in = 0.  A test "
       + "(tests/transferUnit.test.ts) holds the closed form and the log-mean form to "
@@ -247,9 +247,9 @@ A = \frac{L}{mG},\qquad R = 1 - \frac{y_\mathrm{out}}{y_\mathrm{in}}`,
 \left.N_{OG}\right|_{A=1} = \frac{R}{1-R}`,
     where: [
       { sym: "A_\\mathrm{min}", means: "absorption factor at which the leaving "
-        + "liquid is in equilibrium with the entering gas", unit: "dimensionless" },
+        + "liquid is in equilibrium with the entering gas", unit: "-" },
       { sym: "L_\\mathrm{min}", means: "minimum molar flux of the liquid for the "
-        + "recovery R", unit: "kmol/(m^2 s)" },
+        + "recovery R", unit: "kmol/(m2 s)" },
     ],
   },
   {
@@ -311,12 +311,12 @@ N_t = \frac{\ln\!\left[\dfrac{x_T/(1-x_T)}{x_B/(1-x_B)}\right]}{\ln\alpha}\quad\
         + "theoretical plate", unit: "m" },
       { sym: "N_{t}", means: "number of equilibrium stages for the same "
         + "separation: Kremser's for two straight lines, Fenske's at total reflux",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_T, x_B", means: "mole fraction of the light key in the liquid at "
         + "the top of the bed (the reflux) and in the liquid leaving the bed",
         unit: "mol/mol" },
       { sym: "\\alpha", means: "{@relative-volatility|relative volatility}, geometric mean of its values "
-        + "at the two ends of the bed", unit: "dimensionless" },
+        + "at the two ends of the bed", unit: "-" },
     ],
     note: "The relation for straight lines is derived here from Treybal Eq. (8.50) "
       + "and the Kremser count; the Theory Guide writes it in Eq. (packed-bed).  The "
@@ -352,7 +352,7 @@ N_{OG} = \sum_k \frac{\Delta z}{H_{OG,k}}`,
     where: [
       { sym: "\\Delta z", means: "height of one segment of the bed", unit: "m" },
       { sym: "k", means: "index of a segment, counted from the top of the bed",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "H_{OG,k}", means: "height of an overall gas-phase transfer unit "
         + "at segment k", unit: "m" },
     ],

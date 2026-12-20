@@ -132,7 +132,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       { sym: "b_k", means: "the feed's atoms of element k", unit: "mol/s" },
       { sym: "g^\\circ_i", means: "the standard-state molar Gibbs energy of species i at T, on the elements datum "
         + "(`g_pure_ig` in the engine)", unit: "J/mol" },
-      { sym: "R", means: "the gas constant", unit: "J/(mol·K)" },
+      { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "the reactor temperature", unit: "K" },
       { sym: "P", means: "the reactor pressure", unit: "Pa" },
       { sym: "P^\\circ", means: "the standard pressure of the formation data, 1 bar", unit: "Pa" },

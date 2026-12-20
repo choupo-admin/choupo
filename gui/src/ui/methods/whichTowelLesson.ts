@@ -136,7 +136,7 @@ X_\mathrm{eq} &= \frac{X_m\, C\, K\, a_w}{(1 - K a_w)(1 - K a_w + C\, K a_w)} \q
 \end{aligned}`,
     where: [
       { sym: "a_w", means: "Water activity of the gas: its relative humidity as a fraction.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "p_v", means: "Partial pressure of the vapour in the gas.", unit: "Pa" },
       { sym: "P_\\mathrm{sat}", means: "{@saturation|Saturation pressure} of the pure moisture at the temperature "
         + "in brackets, from the property package.", unit: "Pa" },
@@ -149,8 +149,8 @@ X_\mathrm{eq} &= \frac{X_m\, C\, K\, a_w}{(1 - K a_w)(1 - K a_w + C\, K a_w)} \q
       { sym: "X_\\mathrm{eq}", means: "Equilibrium moisture content of the solid in the gas, on the dry "
         + "basis.", unit: "kg moisture / kg dry solid" },
       { sym: "X_m", means: "GAB monolayer moisture content.", unit: "kg moisture / kg dry solid" },
-      { sym: "C", means: "GAB energy constant.", unit: "dimensionless" },
-      { sym: "K", means: "GAB multilayer factor.", unit: "dimensionless" },
+      { sym: "C", means: "GAB energy constant.", unit: "-" },
+      { sym: "K", means: "GAB multilayer factor.", unit: "-" },
     ],
     note: "At constant \\(Y\\) and \\(P\\) a higher gas temperature raises \\(P_\\mathrm{sat}\\), lowers "
       + "\\(a_w\\) and so lowers \\(X_\\mathrm{eq}\\): heating the gas extends the range of drying without "
@@ -181,7 +181,7 @@ n = 1:\quad X(t) &= X_\mathrm{eq} + (X_c - X_\mathrm{eq}) \exp\left( -\frac{t - 
 \end{aligned}`,
     where: [
       { sym: "\\Phi", means: "Reduced free moisture: the free moisture divided by its value at the "
-        + "critical moisture.", unit: "dimensionless" },
+        + "critical moisture.", unit: "-" },
       { sym: "X", means: "Moisture content of the solid, dry basis.", unit: "kg moisture / kg dry solid" },
       { sym: "X_c", means: "Critical moisture content, declared by the case: above it the surface is "
         + "wet and the rate is constant.", unit: "kg moisture / kg dry solid" },
@@ -189,9 +189,9 @@ n = 1:\quad X(t) &= X_\mathrm{eq} + (X_c - X_\mathrm{eq}) \exp\left( -\frac{t - 
         unit: "kg/(m2 s)" },
       { sym: "R_c", means: "Drying flux of the constant-rate period.", unit: "kg/(m2 s)" },
       { sym: "f", means: "Characteristic drying curve, declared by the case: the flux relative to "
-        + "the constant-rate flux, as a function of the reduced free moisture.", unit: "dimensionless" },
+        + "the constant-rate flux, as a function of the reduced free moisture.", unit: "-" },
       { sym: "n", means: "Exponent of the declared characteristic curve; 1 in the witness.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "t", means: "Time.", unit: "s" },
       { sym: "t_c", means: "Time at which the solid reaches the critical moisture.", unit: "s" },
       { sym: "\\tau", means: "{@time-constant|Time constant} of the falling-rate period for n = 1.", unit: "s" },

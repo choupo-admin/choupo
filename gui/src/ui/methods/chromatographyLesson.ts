@@ -73,25 +73,25 @@ export const CHROM_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\varepsilon", means: "void fraction between the particles (interparticle "
         + "porosity).  The pores of the particles are counted with the solid" },
-      { sym: "c", means: "concentration of the solute in the mobile phase", unit: "mol/m³" },
+      { sym: "c", means: "concentration of the solute in the mobile phase", unit: "mol/m3" },
       { sym: "t", means: "time from the start of the injection", unit: "s" },
       { sym: "\\rho_b", means: "bulk density of the packing, per volume of bed; read from "
-        + "the sorbent record", unit: "kg/m³" },
+        + "the sorbent record", unit: "kg/m3" },
       { sym: "q", means: "loading of the adsorbent", unit: "mol/kg" },
       { sym: "u", means: "superficial velocity: volumetric flow over the empty "
         + "cross-section, held constant along the bed", unit: "m/s" },
       { sym: "z", means: "distance from the inlet", unit: "m" },
       { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the superficial "
-        + "basis, declared in the case", unit: "m²/s" },
+        + "basis, declared in the case", unit: "m2/s" },
       { sym: "k_\\mathrm{LDF}", means: "linear-driving-force constant of the uptake (the engine's kLDF), "
         + "declared per solute", unit: "1/s" },
       { sym: "q^*", means: "loading at equilibrium with the local mobile phase", unit: "mol/kg" },
       { sym: "H", means: "Henry constant of the isotherm, per bar of partial pressure",
-        unit: "mol/(kg·bar)" },
+        unit: "mol/(kg bar)" },
       { sym: "p", means: "partial pressure of the solute, c R T/10⁵", unit: "bar" },
       { sym: "K_c", means: "slope of the isotherm on the concentration basis, dq*/dc",
-        unit: "m³/kg" },
-      { sym: "R", means: "gas constant, 8.314462618", unit: "J/(mol·K)" },
+        unit: "m3/kg" },
+      { sym: "R", means: "gas constant, 8.314462618", unit: "J/(mol K)" },
       { sym: "T", means: "temperature of the bed", unit: "K" },
     ],
     note: "Textbooks write the same balance per volume of mobile phase, with the "
@@ -169,7 +169,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\sigma_t^2 = \left[\frac{2}{\mathrm{Pe}} - \frac{2\,(1-e^{-\mathrm{Pe}})}{\mathrm{Pe}^2}\right] t_R^2 \;+\; \frac{2\,k'\,t_0}{k_\mathrm{LDF}} \;+\; \frac{t_\mathrm{inj}^2}{12}, \qquad \mathrm{Pe} = \frac{v\,L}{D_L} = \frac{u\,L}{D_\mathrm{ax}}`,
     where: [
-      { sym: "m_0", means: "zeroth moment: area of the peak", unit: "mol·s/m³" },
+      { sym: "m_0", means: "zeroth moment: area of the peak", unit: "mol s/m3" },
       { sym: "\\mu_1", means: "first moment: mean time of elution", unit: "s" },
       { sym: "\\sigma_t", means: "standard deviation of the peak in time; its square is "
         + "the second central moment", unit: "s" },
@@ -178,7 +178,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
         + "u L/D_ax as the KPI `Pe`" },
       { sym: "e", means: "base of the natural logarithm" },
       { sym: "D_L", means: "axial dispersion coefficient on the interstitial basis, "
-        + "D_ax/ε", unit: "m²/s" },
+        + "D_ax/ε", unit: "m2/s" },
     ],
     note: "Three points differ from the usual textbook statement.  (1) Boundary "
       + "conditions: Ruthven (Eqs. 8.37 and 8.40) and Nicoud (Table 2.4) print the "
@@ -261,13 +261,13 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "\\gamma", means: "obstruction factor of the packing for axial diffusion; "
         + "0.7 on this page, inside the published range 0.5 to 1" },
       { sym: "D_m", means: "molecular diffusivity of the solute in the mobile phase",
-        unit: "m²/s" },
+        unit: "m2/s" },
       { sym: "\\lambda", means: "eddy-dispersion factor; 0.5 on this page (a particle "
         + "Péclet number v d_p/D_L of 2 at high velocity), on the low side of the "
         + "published values for packed columns" },
       { sym: "d_p", means: "particle diameter", unit: "m" },
       { sym: "A", means: "eddy-dispersion term", unit: "m" },
-      { sym: "B", means: "axial-diffusion coefficient", unit: "m²/s" },
+      { sym: "B", means: "axial-diffusion coefficient", unit: "m2/s" },
       { sym: "C", means: "{@mass-transfer-coefficient|mass-transfer coefficient}", unit: "s" },
       { sym: "v_\\mathrm{opt}", means: "interstitial velocity of the minimum plate height",
         unit: "m/s" },
@@ -369,12 +369,12 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "q_\\mathrm{max}", means: "saturation capacity of the adsorbent, the same for both "
         + "solutes (the condition of thermodynamic consistency of the competitive Langmuir "
         + "model)", unit: "mol/kg" },
-      { sym: "b_i", means: "Langmuir affinity of solute i", unit: "m³/mol" },
-      { sym: "c_i", means: "concentration of solute i in the mobile phase", unit: "mol/m³" },
-      { sym: "b_j", means: "affinity of each solute j competing for the sites", unit: "m³/mol" },
-      { sym: "c_j", means: "concentration of each solute j", unit: "mol/m³" },
+      { sym: "b_i", means: "Langmuir affinity of solute i", unit: "m3/mol" },
+      { sym: "c_i", means: "concentration of solute i in the mobile phase", unit: "mol/m3" },
+      { sym: "b_j", means: "affinity of each solute j competing for the sites", unit: "m3/mol" },
+      { sym: "c_j", means: "concentration of each solute j", unit: "mol/m3" },
       { sym: "K_{c,i}", means: "slope of the isotherm of solute i at zero concentration, "
-        + "the K_c of the linear sections", unit: "m³/kg" },
+        + "the K_c of the linear sections", unit: "m3/kg" },
     ],
     note: "The engine's fixed bed evaluates the competitive Langmuir isotherm of a "
       + "catalogued adsorbent on partial pressures, for a gas.  The integration on this "

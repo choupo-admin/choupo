@@ -192,11 +192,11 @@ B &= \frac{E_a\, \Delta T_\mathrm{ad}}{R_\mathrm{g}\, T_\mathrm{in}^2} > \frac{4
       { sym: "T", means: "reactor temperature", unit: "K" },
       { sym: "T_\\mathrm{in}", means: "feed temperature", unit: "K" },
       { sym: "T_\\mathrm{coolant}", means: "coolant temperature", unit: "K" },
-      { sym: "B", means: "adiabatic temperature rise in units of the Arrhenius steepness", unit: "dimensionless" },
+      { sym: "B", means: "adiabatic temperature rise in units of the Arrhenius steepness", unit: "-" },
       { sym: "E_a", means: "activation energy of the rate constant", unit: "J/mol" },
       { sym: "\\Delta T_\\mathrm{ad}", means: "adiabatic temperature rise at complete conversion", unit: "K" },
       { sym: "R_\\mathrm{g}", means: "gas constant", unit: "J/(mol K)" },
-      { sym: "\\gamma", means: "activation energy in units of R_g T_in", unit: "dimensionless" },
+      { sym: "\\gamma", means: "activation energy in units of R_g T_in", unit: "-" },
     ],
     note: "The chapter case is adiabatic, with the rate law of Furusawa, Nishimura and Miyauchi (1969, Eq. 11), so the "
       + "handles available are the feed temperature, the feed flows and the reactor volume.  The esterification "

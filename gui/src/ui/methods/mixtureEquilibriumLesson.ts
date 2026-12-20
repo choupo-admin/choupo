@@ -118,7 +118,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       { sym: "\\varphi_i^{\\mathrm{sat}}", means: "Fugacity coefficient of pure component i, saturated vapour at T.", unit: "-" },
       { sym: "\\varphi_i^{\\mathrm{V}}", means: "Fugacity coefficient of component i in the vapour mixture.", unit: "-" },
       { sym: "\\varphi_i^{\\mathrm{L}}", means: "Fugacity coefficient of component i in the liquid mixture, liquid root of the equation of state.", unit: "-" },
-      { sym: "v_i^{\\mathrm{L}}", means: "Molar volume of pure liquid i, taken constant between Psat and P.", unit: "m^3/mol" },
+      { sym: "v_i^{\\mathrm{L}}", means: "Molar volume of pure liquid i, taken constant between Psat and P.", unit: "m3/mol" },
       { sym: "R", means: "Gas constant.", unit: "J/(mol K)" },
       { sym: "K_i", means: "Equilibrium ratio of component i, y_i / x_i.", unit: "-" },
     ],

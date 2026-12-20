@@ -231,7 +231,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
     formula: String.raw`q = K_F\, c^{n}`,
     where: [
       { sym: "K_F", means: "the Freundlich factor: the loading at c = 1 in the units chosen",
-        unit: "(units of q)·(units of c)^(−n)" },
+        unit: "(units of q) (units of c)-n" },
       { sym: "n", means: "the Freundlich exponent, written n here (some texts write it 1/n; "
         + "Limits: conventions)" },
       { sym: "\\mathrm{d}q/\\mathrm{d}c", means: "the slope of the isotherm",

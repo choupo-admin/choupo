@@ -111,13 +111,13 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
         + "superscript: the two liquids α and β of the equilibrium, or the extract E and the "
         + "raffinate R once they are named", unit: "mol/mol" },
       { sym: "\\gamma_i^{\\alpha}", means: "{@activity-coefficient|activity coefficient} of component i in that liquid, here "
-        + "from {@unifac|UNIFAC} at the temperature of the diagram", unit: "dimensionless" },
+        + "from {@unifac|UNIFAC} at the temperature of the diagram", unit: "-" },
       { sym: "z_i", means: "overall mole fraction of component i in the mixture that separates",
         unit: "mol/mol" },
       { sym: "\\beta", means: "fraction of the mixture, in moles, that forms liquid β",
         unit: "mol/mol" },
       { sym: "K_{D,i}", means: "distribution ratio of component i between the two liquids of one "
-        + "tie line, extract over raffinate, in mole fractions", unit: "dimensionless" },
+        + "tie line, extract over raffinate, in mole fractions", unit: "-" },
     ],
     note: "The engine solves the two-liquid equilibrium by minimising the Gibbs energy of mixing "
       + "of the two liquids, per mole of mixture and divided by RT, "
@@ -202,7 +202,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       { sym: "E_{j+1}", means: "extract arriving at stage j from stage j + 1", unit: "mol/s" },
       { sym: "E_{N+1}", means: "the stream arriving at stage N from the solvent end: the solvent "
         + "stream", unit: "mol/s" },
-      { sym: "N", means: "number of equilibrium stages of the cascade", unit: "dimensionless" },
+      { sym: "N", means: "number of equilibrium stages of the cascade", unit: "-" },
     ],
     note: "The engine rates a cascade: the number of stages, the two inlet streams and the "
       + "temperature are given, and \\(E_1\\) and \\(R_N\\) are results.  The textbook design "

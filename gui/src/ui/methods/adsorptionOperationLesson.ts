@@ -65,9 +65,9 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
       { sym: "m", means: "Mass of adsorbent.", unit: "kg" },
       { sym: "q", means: "Loading of the adsorbent at the end: solute held per mass of adsorbent.", unit: "mol/kg" },
       { sym: "q_{0}", means: "Loading of the adsorbent at the start.", unit: "mol/kg" },
-      { sym: "V", means: "Volume of the fluid in the vessel.", unit: "m^3" },
-      { sym: "c_{0}", means: "Concentration of the solute in the fluid at the start.", unit: "mol/m^3" },
-      { sym: "c", means: "Concentration of the solute in the fluid at the end.", unit: "mol/m^3" },
+      { sym: "V", means: "Volume of the fluid in the vessel.", unit: "m3" },
+      { sym: "c_{0}", means: "Concentration of the solute in the fluid at the start.", unit: "mol/m3" },
+      { sym: "c", means: "Concentration of the solute in the fluid at the end.", unit: "mol/m3" },
     ],
     note: "Where the fluid is a gas and the vessel holds a given amount of gas, the same balance is written on "
       + "the amount of solute in the gas, \\(n_{0} - n\\), in place of \\(V (c_{0} - c)\\).",
@@ -90,7 +90,7 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "q^{*}", means: "Loading in equilibrium with the fluid.", unit: "mol/kg" },
       { sym: "f", means: "The isotherm: a function of the pair of solute and solid, measured.", unit: "mol/kg" },
-      { sym: "c", means: "Concentration of the solute in the fluid.", unit: "mol/m^3" },
+      { sym: "c", means: "Concentration of the solute in the fluid.", unit: "mol/m3" },
       { sym: "T", means: "Temperature.", unit: "K" },
     ],
     note: "The loading falls with temperature for physical adsorption, which is why heating regenerates a bed; "
@@ -114,8 +114,8 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "q^{*}", means: "Loading in equilibrium with the fluid (Langmuir).", unit: "mol/kg" },
       { sym: "q_\\mathrm{max}", means: "Saturation loading of the solid.", unit: "mol/kg" },
-      { sym: "K", means: "Affinity of the solute for the solid; it falls as the temperature rises.", unit: "m^3/mol" },
-      { sym: "c", means: "Concentration of the solute in the fluid.", unit: "mol/m^3" },
+      { sym: "K", means: "Affinity of the solute for the solid; it falls as the temperature rises.", unit: "m3/mol" },
+      { sym: "c", means: "Concentration of the solute in the fluid.", unit: "mol/m3" },
     ],
     note: "For a gas the concentration is replaced by the partial pressure and \\(K\\) is in the inverse of "
       + "the pressure unit.  At \\(K c \\ll 1\\) the Langmuir form is the linear one, \\(q^{*} = q_\\mathrm{max} K c\\).",
@@ -137,10 +137,10 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "q_{i}^{*}", means: "Loading of solute i in equilibrium with the mixture.", unit: "mol/kg" },
       { sym: "q_{\\mathrm{max},i}", means: "Saturation loading of solute i.", unit: "mol/kg" },
-      { sym: "K_{i}", means: "Affinity of solute i.", unit: "m^3/mol" },
-      { sym: "c_{i}", means: "Concentration of solute i in the fluid.", unit: "mol/m^3" },
-      { sym: "K_{j}", means: "Affinity of solute j, of every solute of the mixture in the sum.", unit: "m^3/mol" },
-      { sym: "c_{j}", means: "Concentration of solute j in the fluid.", unit: "mol/m^3" },
+      { sym: "K_{i}", means: "Affinity of solute i.", unit: "m3/mol" },
+      { sym: "c_{i}", means: "Concentration of solute i in the fluid.", unit: "mol/m3" },
+      { sym: "K_{j}", means: "Affinity of solute j, of every solute of the mixture in the sum.", unit: "m3/mol" },
+      { sym: "c_{j}", means: "Concentration of solute j in the fluid.", unit: "mol/m3" },
       { sym: "q_{j}", means: "Loading of solute j in equilibrium with the mixture.", unit: "mol/kg" },
       { sym: "\\alpha_{ij}", means: "Selectivity of the solid for solute i against solute j.", unit: "-" },
     ],
@@ -166,10 +166,10 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "q", means: "Loading of the adsorbent.", unit: "mol/kg" },
       { sym: "q_{0}", means: "Loading of the adsorbent at the start.", unit: "mol/kg" },
-      { sym: "V", means: "Volume of the fluid.", unit: "m^3" },
+      { sym: "V", means: "Volume of the fluid.", unit: "m3" },
       { sym: "m", means: "Mass of adsorbent.", unit: "kg" },
-      { sym: "c_{0}", means: "Initial concentration in the fluid.", unit: "mol/m^3" },
-      { sym: "c", means: "Concentration in the fluid.", unit: "mol/m^3" },
+      { sym: "c_{0}", means: "Initial concentration in the fluid.", unit: "mol/m3" },
+      { sym: "c", means: "Concentration in the fluid.", unit: "mol/m3" },
     ],
     note: "The line is the balance of the first section, and the intersection gives the end of the contact, "
       + "the equilibrium, and not the time it takes to reach it: the time depends on the rate of the section "
@@ -217,13 +217,13 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
       { sym: "L", means: "Length of the bed.", unit: "m" },
       { sym: "u", means: "Superficial velocity of the fluid in the empty bed.", unit: "m/s" },
       { sym: "\\varepsilon", means: "Interparticle void fraction of the bed.", unit: "-" },
-      { sym: "\\rho_\\mathrm{b}", means: "Bulk density of the packed bed, mass of adsorbent per bed volume.", unit: "kg/m^3" },
+      { sym: "\\rho_\\mathrm{b}", means: "Bulk density of the packed bed, mass of adsorbent per bed volume.", unit: "kg/m3" },
       { sym: "q^{*}", means: "Loading in equilibrium with the feed.", unit: "mol/kg" },
-      { sym: "c_\\mathrm{f}", means: "Concentration of the solute in the feed.", unit: "mol/m^3" },
+      { sym: "c_\\mathrm{f}", means: "Concentration of the solute in the feed.", unit: "mol/m3" },
       { sym: "L_\\mathrm{UB}", means: "Length of unused bed at breakthrough.", unit: "m" },
       { sym: "t_\\mathrm{b}", means: "Breakthrough time, at which the outlet reaches a stated fraction of the feed.", unit: "s" },
       { sym: "n_{\\mathrm{in}}", means: "Solute brought by the feed in the time t_st.", unit: "mol" },
-      { sym: "A", means: "Cross-section of the bed.", unit: "m^2" },
+      { sym: "A", means: "Cross-section of the bed.", unit: "m2" },
       { sym: "n_{\\mathrm{bed}}", means: "Solute held by the solid and by the fluid of the voids at the end of that time.", unit: "mol" },
     ],
     note: "The second term of the bracket is the retention factor of the solute in the bed: the number of times "
@@ -301,9 +301,9 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
       { sym: "q^{*}_\\mathrm{reg}", means: "Loading in equilibrium with the regeneration fluid at the conditions of regeneration.", unit: "mol/kg" },
       { sym: "t_\\mathrm{feed}", means: "Time on the feed before the front reaches the outlet.", unit: "s" },
       { sym: "L", means: "Length of the bed.", unit: "m" },
-      { sym: "\\rho_\\mathrm{b}", means: "Bulk density of the bed.", unit: "kg/m^3" },
+      { sym: "\\rho_\\mathrm{b}", means: "Bulk density of the bed.", unit: "kg/m3" },
       { sym: "u", means: "Superficial velocity of the feed.", unit: "m/s" },
-      { sym: "c_\\mathrm{f}", means: "Concentration of the solute in the feed.", unit: "mol/m^3" },
+      { sym: "c_\\mathrm{f}", means: "Concentration of the solute in the feed.", unit: "mol/m3" },
     ],
     note: "The solid does not return to zero loading, and the bed does not start each cycle where the first "
       + "one started; the engine's cycle cases run to the cyclic steady state and report it.",

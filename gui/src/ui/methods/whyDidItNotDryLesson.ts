@@ -121,7 +121,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
         + "isotherm (the engine's kpi X_equilibrium).", unit: "kg water / kg dry solid" },
       { sym: "a_{w,\\mathrm{out}}", means: "Water activity of the exhaust: the {@partial-pressure|partial pressure} of water "
         + "vapour over the {@saturation|saturation pressure} at the outlet temperature (the engine's kpi "
-        + "exhaust_humidity); 1 for saturated gas.", unit: "dimensionless" },
+        + "exhaust_humidity); 1 for saturated gas.", unit: "-" },
       { sym: "T_\\mathrm{out}", means: "Outlet temperature of the gas (and, in the solid and evaporative "
         + "dryers, of the solid).", unit: "K" },
       { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature of the inlet gas (the engine's kpi T_wetbulb).",
@@ -129,9 +129,9 @@ export const WHY_STEPS: readonly LessonStep[] = [
       { sym: "t_\\mathrm{res}", means: "Residence time of the solid in the dryer (the engine's kpi "
         + "residenceTime; published by the spray dryer only).", unit: "s" },
       { sym: "\\epsilon_\\mathrm{iso}", means: "Relative tolerance on the equilibrium moisture.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\epsilon_\\mathrm{sat}", means: "Tolerance on the saturation of the exhaust.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\delta_T", means: "Tolerance on the approach to the wet bulb.", unit: "K" },
       { sym: "X_\\mathrm{dry}", means: "Residual moisture below which a solid without an isotherm counts "
         + "as dry.", unit: "kg water / kg dry solid" },
@@ -283,10 +283,10 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
       { sym: "X_m", means: "Monolayer moisture of the GAB isotherm, from the solid's sorption record.",
         unit: "kg water / kg dry solid" },
       { sym: "C", means: "GAB energy constant of the monolayer, from the sorption record.",
-        unit: "dimensionless" },
-      { sym: "K", means: "GAB multilayer constant, from the sorption record.", unit: "dimensionless" },
+        unit: "-" },
+      { sym: "K", means: "GAB multilayer constant, from the sorption record.", unit: "-" },
       { sym: "a_w", means: "Water activity of the gas: its relative humidity as a fraction.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "p_v", means: "Partial pressure of water vapour in the gas.", unit: "Pa" },
       { sym: "P_\\mathrm{sat}", means: "Saturation pressure of water at the temperature in brackets.",
         unit: "Pa" },
@@ -319,14 +319,14 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
       + "fresh gas.",
     formula: String.raw`\dot m_s\, \frac{\mathrm{d}X}{\mathrm{d}\xi} = -R\, A \qquad R = R_c\, f(\Phi) \qquad R_c = k_Y\,\bigl(Y_\mathrm{sat}(T_\mathrm{wb}) - Y\bigr) \qquad \Phi = \frac{X - X_\mathrm{eq}}{X_c - X_\mathrm{eq}}`,
     where: [
-      { sym: "\\xi", means: "Fraction of the contact area passed by the solid.", unit: "dimensionless" },
+      { sym: "\\xi", means: "Fraction of the contact area passed by the solid.", unit: "-" },
       { sym: "R", means: "Local drying rate per unit contact area.", unit: "kg/(m2 s)" },
       { sym: "A", means: "Gas-solid contact area (operation key area).", unit: "m2" },
       { sym: "R_c", means: "Constant drying rate at the local gas state.", unit: "kg/(m2 s)" },
       { sym: "f", means: "Characteristic drying curve of the material: the ratio of the rate to the "
-        + "constant rate, a function of the argument in brackets.", unit: "dimensionless" },
+        + "constant rate, a function of the argument in brackets.", unit: "-" },
       { sym: "\\Phi", means: "Characteristic moisture: 1 at the critical moisture, 0 at equilibrium.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "k_Y", means: "Gas-film mass-transfer coefficient on a humidity driving force (operation "
         + "key k_Y).", unit: "kg/(m2 s)" },
       { sym: "X_c", means: "Critical moisture of the material (operation key criticalMoisture).",
