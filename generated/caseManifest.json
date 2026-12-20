@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2169,
+  "cases": 2172,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 52
@@ -34563,6 +34563,49 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/rotating/stages01_air_compressor_chain": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/rotating/stages02_air_compressor_intercooled": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/rotating/stages03_air_turbine_chain": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "turbine"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/rotating/turbine01_air": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37627,6 +37670,9 @@
     "tutorials/steady/rotating/pump02_pressure_spec",
     "tutorials/steady/rotating/pump03_generic_selection",
     "tutorials/steady/rotating/pump04_manufacturer_curve",
+    "tutorials/steady/rotating/stages01_air_compressor_chain",
+    "tutorials/steady/rotating/stages02_air_compressor_intercooled",
+    "tutorials/steady/rotating/stages03_air_turbine_chain",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
@@ -37876,7 +37922,9 @@
     "tutorials/steady/rotating/compressor01_air",
     "tutorials/steady/rotating/compressor02_designspec_pout",
     "tutorials/steady/rotating/compressor03_staged_design",
-    "tutorials/steady/rotating/compressorTurbine01_turbo_booster"
+    "tutorials/steady/rotating/compressorTurbine01_turbo_booster",
+    "tutorials/steady/rotating/stages01_air_compressor_chain",
+    "tutorials/steady/rotating/stages02_air_compressor_intercooled"
    ],
    "condenser": [
     "tutorials/steady/heat/condenser01_film_nusselt",
@@ -38522,7 +38570,8 @@
     "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/rankine04_wet_condenser",
-    "tutorials/steady/reactors/ammoniaReactor04_kineticSizing"
+    "tutorials/steady/reactors/ammoniaReactor04_kineticSizing",
+    "tutorials/steady/rotating/stages02_air_compressor_intercooled"
    ],
    "pipe": [
     "tutorials/steady/hydraulics/pipe01_water_line",
@@ -38784,6 +38833,7 @@
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/rotating/compressorTurbine01_turbo_booster",
+    "tutorials/steady/rotating/stages03_air_turbine_chain",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine03_wet_expansion_gammaphi",
@@ -41646,6 +41696,9 @@
     "tutorials/steady/rotating/pump02_pressure_spec",
     "tutorials/steady/rotating/pump03_generic_selection",
     "tutorials/steady/rotating/pump04_manufacturer_curve",
+    "tutorials/steady/rotating/stages01_air_compressor_chain",
+    "tutorials/steady/rotating/stages02_air_compressor_intercooled",
+    "tutorials/steady/rotating/stages03_air_turbine_chain",
     "tutorials/steady/rotating/turbine01_air",
     "tutorials/steady/rotating/turbine02_n2_isentropic_state",
     "tutorials/steady/rotating/turbine06_mixture_near_dew",
