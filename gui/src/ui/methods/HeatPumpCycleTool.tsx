@@ -427,9 +427,9 @@ export function problemSolutions(runs: HeatPumpRuns): Record<number, { lines: st
   return {
     1: {
       lines: [
-        `Coefficient of performance of heating: ${g4(cDom.heating)} (the heat delivered ${g4(eDom.Qc === null ? null : -eDom.Qc)} kW over the work ${g4(eDom.W)} kW).`,
+        `Coefficient of performance of heating: ${g4(cDom.heating)} (the heat delivered ${g4(eDom.Qc === null ? null : -eDom.Qc)} kW over the work ${g4(eDom.W)} kW, for the 1 kg/s the case circulates).`,
         `Carnot value of cooling between the two temperatures the run printed: ${g4(carnot(dom?.cycle).cooling)}; the run reaches ${pct(fDom)} of it.`,
-        `Electric power for 10 kW of heat: 10 kW divided by ${g4(cDom.heating)} = ${g4(wDom)} kW.`,
+        `Shaft power of the compressor for 10 kW of heat: 10 kW divided by ${g4(cDom.heating)} = ${g4(wDom)} kW.`,
       ],
       error: "Using the coefficient of cooling for a heating duty: the heat delivered is the work plus the heat picked up, so the coefficient of heating is the larger by one.",
     },
@@ -452,7 +452,7 @@ export function problemSolutions(runs: HeatPumpRuns): Record<number, { lines: st
     4: {
       lines: [
         `Coefficient of performance of cooling of the base case: ${g4(cB.cooling)}.`,
-        `Electric power: 1000 kW divided by ${g4(cB.cooling)} = ${g4(wMW)} kW.`,
+        `Shaft power of the compressor: 1000 kW divided by ${g4(cB.cooling)} = ${g4(wMW)} kW.`,
         `Heat rejected to the cooling water: 1000 kW + ${g4(wMW)} kW = ${g4(wMW === null ? null : 1000 + wMW)} kW.`,
       ],
       error: "Rejecting only the cold that was removed: the cooling water also receives the work of the compressor, because the heat delivered is the sum of the two.",
@@ -468,7 +468,7 @@ function Problems({ runs, busy, err }: { runs: HeatPumpRuns; busy: boolean; err:
       {err && <Text size="xs" c="red" ff="monospace">{err}</Text>}
       <OriginMark of="engine" run={live(HEATPUMP_WITNESS, busy, `problems:${NAMED_IDS.map((i) => (runs.named[i]?.cycle ? 1 : 0)).join("")}`)}
         note="every coefficient, power and temperature of the worked solutions is a row of a run of the cycle case with the knob values the statement gives" />
-      {pageMark("coefficient = heat / work; electric power = heat / coefficient")}
+      {pageMark("coefficient = heat / work; shaft power = heat / coefficient")}
       {HEATPUMP_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
           <Title order={5}>Problem {p.n}. {p.title}</Title>

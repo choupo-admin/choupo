@@ -164,7 +164,7 @@ describe("(c) the chain: properties first, then the cycle", () => {
     }
   });
   it("the base named run is the case's own run", () => {
-    expect(energy(RECORDED_RUNS.named["base"]!.cycle).W!).toBeCloseTo(energy(CYCLE).W!, 6);
+    expect(Math.abs(energy(RECORDED_RUNS.named["base"]!.cycle).W! / energy(CYCLE).W! - 1)).toBeLessThan(1e-6);
   });
   it("no recorded named run extrapolates", () => {
     const fx = JSON.parse(readFileSync(join(HERE, "fixtures", "c776_heatpump_runs.json"), "utf-8")) as { runs: Record<string, { extrapolatedLines: number }> };
@@ -176,14 +176,14 @@ describe("(d) the ledgers close", () => {
   it("the exergy ledger sums to the work, and its surroundings are the engine's 298.15 K", () => {
     for (const id of NAMED_IDS) {
       const run = RECORDED_RUNS.named[id]!.cycle, l = exergyLedger(run);
-      expect(Math.abs(exergyResidual(l)!), id).toBeLessThan(1e-5);
+      expect(Math.abs(exergyResidual(l)!) / l.work!, id).toBeLessThan(1e-6);
       expect(ledgerSurroundings(run)!, id).toBeCloseTo(298.15, 4);
     }
   });
   it("the base run: the compressor destroys the most; the two products are the fractions of the work", () => {
     const l = exergyLedger(CYCLE);
     expect(largestDestruction(l)).toBe("compressor");
-    expect(l.cold! + l.rejected! + l.destroyed!).toBeCloseTo(l.work!, 6);
+    expect(Math.abs((l.cold! + l.rejected! + l.destroyed!) / l.work! - 1)).toBeLessThan(1e-6);
     expect(exergyFraction(l, "refrigerator")! + exergyFraction(l, "heatPump")!).toBeLessThan(1);
     expect(l.evaporator!).toBeLessThan(1e-6);
   });

@@ -128,9 +128,8 @@ COP < Carnot holds at every corner):
 | 283.15 | 343.15 | 1.00 | 10 | 0 | 428.9 | 269.5 | 954.5 | 3.542 | 4.719 |
 | 283.15 | 343.15 | 1.00 | 10 | 10 | 428.9 | 269.5 | 1007.8 | 3.740 | 4.719 |
 
-These are scratch runs (recorded here, not goldens): the W and Q_e columns are the 32 recorded runs of the chapter's fixture at the former
-0.01703 kg/s divided by 0.01703 (the cycle is linear in the flow; the W of five corners was re-run natively at 1 kg/s and agrees to six digits), the other
-columns are intensive and did not move; the chapter's corner test re-walks the fixture.  Superheat adds
+These are scratch runs (recorded here, not goldens): every row is a native run at 1 kg/s, written by `bin/curate/c776_heatpump_fixtures.py`
+(`gui/tests/fixtures/c776_heatpump_corners.json`), which also renders this table; the chapter's corner test re-walks the fixture.  Superheat adds
 duty at the evaporator (heat taken from the cold space beyond the latent heat) and costs work; subcooling adds
 duty for no work.
 
