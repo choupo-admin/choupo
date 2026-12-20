@@ -44,9 +44,15 @@ export const CASE_NAMES = {
   design: "column21_design_curve_ethanol_water",
   bed: "ratebased05_billetSchultes_pall25_c6c7",
   absorber: "packedAbsorber03_CO2_water_mellapak250Y",
+  tray: "trayEfficiency01_yanagi14",
+  structured: "packing01_schulz_0p10bar",
+  reactive: "packedAbsorber05_CO2_NaOH_reactive",
+  stageAbsorber: "absorber01_NH3_water",
+  slowRegime: "packedAbsorber95_refusal_reactive_film_slow_regime",
 } as const;
 const UNIT_OF: Record<keyof typeof CASE_NAMES, string> = {
   splitter: "column37", shortcut: "column", design: "column", bed: "column", absorber: "scrubber",
+  tray: "column", structured: "column", reactive: "scrubber", stageAbsorber: "scrubber", slowRegime: "none",
 };
 
 /** One golden row of a recorded case; throws on an absent key (the table and the page agree by construction). */
@@ -171,4 +177,22 @@ export function efficiencySpread(): number {
 /** PAGE: a change of purity between two runs of the splitter, in mole fraction. */
 export function purityChange(a: number | null, b: number | null): number | null {
   return a === null || b === null ? null : a - b;
+}
+
+// ---- A2a, steps 8-10: the device, the fast reaction, the absorber (every number a golden row or a page quotient) ----
+export interface DeviceRow { id: "trays" | "random" | "structured"; label: string; stages: number; dPperStage_mbar: number; of: string }
+/** Pressure drop per theoretical stage, each the product or quotient of two KPIs of ONE run (page arithmetic):
+ *  trays: dP_column over the stages the column provides; beds: dP per metre times the HETP (height per stage). */
+export function deviceRows(): DeviceRow[] {
+  const trayStages = golden("tray", "theoreticalStages_trays");
+  return [
+    { id: "trays", label: "sieve trays", stages: trayStages, dPperStage_mbar: (golden("tray", "dP_column_kPa") * 10) / trayStages, of: "trayEfficiency01_yanagi14: dP_column_kPa over theoreticalStages_trays" },
+    { id: "random", label: "random packing", stages: golden("bed", "theoreticalStages_bed"), dPperStage_mbar: golden("bed", "dP_bed_mbar_per_m") * golden("bed", "HETP"), of: "ratebased05: dP_bed_mbar_per_m times HETP" },
+    { id: "structured", label: "structured packing", stages: golden("structured", "theoreticalStages_bed"), dPperStage_mbar: golden("structured", "dP_bed_mbar_per_m") * golden("structured", "HETP"), of: "packing01_schulz_0p10bar: dP_bed_mbar_per_m times HETP" },
+  ];
+}
+/** Hatta number against the enhancement factor of the reactive absorber: the engine's two ranges and the quotient E/Ha. */
+export function fastReaction(): { haMin: number; haMax: number; eMin: number; eMax: number; ratioMin: number; ratioMax: number } {
+  const haMin = golden("reactive", "Ha_min"), haMax = golden("reactive", "Ha_max"), eMin = golden("reactive", "E_min"), eMax = golden("reactive", "E_max");
+  return { haMin, haMax, eMin, eMax, ratioMin: eMin / haMin, ratioMax: eMax / haMax };
 }

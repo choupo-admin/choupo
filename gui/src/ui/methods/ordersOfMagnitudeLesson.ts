@@ -272,13 +272,15 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
     body: "Two shipped lines carry fluids whose densities differ by a large factor, a liquid and a gas at pressure, and "
       + "both have nearly the same {@friction-factor|friction factor}, because both flows are turbulent in a commercial "
       + "pipe, where the factor depends weakly on the {@reynolds-number|Reynolds number}.  The card reads the two factors "
-      + "and the two densities from the golden rows of the two cases; the curve of the factor against the Reynolds number "
-      + "is drawn by the chapter on the line of pipe and is not redrawn here.  A well-mixed tank is a "
+      + "and the two densities from the golden rows of the two cases.  The first chart draws the curve of the factor "
+      + "against the Reynolds number that the pipe unit gives when the flow is multiplied (a recorded run of each line, "
+      + "the golden point of each lying on its curve): the factor falls slowly where the flow is turbulent, and the page's quotient "
+      + "states by how much over the recorded span.  A well-mixed tank is a "
       + "{@time-constant|time constant}, its volume over its throughput, and the chapter on the tank in time holds its "
-      + "run.  The cost of equipment rises with its size less than proportionally; the chart draws the power law of "
-      + "the plant-cost chapter, as the relative cost against the relative size, by that chapter's own function and "
-      + "with the exponent declared on this page.  It carries no price and no year, because the page reads none: the "
-      + "curve of the correlation itself needs the constants of an item's design sheet, which that chapter reads from a run.  "
+      + "run.  The cost of equipment rises with its size less than proportionally; the second chart draws the purchased cost of a stirred tank "
+      + "against its volume as the costing pass of a shipped case prints it, with the cost year and the index the engine prints, and beside it the "
+      + "line of the plant-cost chapter at the exponent this page declares; the local exponents of the engine's rows are "
+      + "page quotients and are not all equal to it.  "
       + "Velocities and pressure drops of practice are in the guide of the reference ranges, not here.",
     leadsTo: {
       tool: "plant-cost",
@@ -356,8 +358,8 @@ export const ORDERS_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "drawn",
     title: "What is not drawn",
-    body: "The curve of the friction factor against the Reynolds number and the curve of purchased cost against size are "
-      + "produced by runs inside the chapters that own them; the facts of those chapters export no static data to draw, "
-      + "so this chapter draws only the power law of the cost rule and the two golden points of the lines.",
+    body: "The two curves of step ten are recorded runs of shipped cases (the flow of a pipe multiplied; the volume of a stirred tank "
+      + "multiplied with its feed), not golden rows; the cost curve is one equipment class and one cost year, and the chapters that own the "
+      + "live figures keep them.",
   },
 ];

@@ -61,6 +61,7 @@ path = [
   "gui/src/ui/methods/chemicalCompetitionTable.json",
   "gui/src/case/ordersOfMagnitudeTable.json",
   "gui/src/case/ordersOfMagnitudeScans.json",
+  "gui/src/case/ordersOfMagnitudeCurves.json",
   "gui/src/case/stagesToHardwareTable.json",
   "gui/src/case/pcSaftRecorded.json",
   "gui/tests/fixtures/*.json",
