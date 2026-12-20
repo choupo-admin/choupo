@@ -159,6 +159,8 @@ export function ColumnPage({ input, part }: { input: ColumnPageInput; part?: str
       ? "" : ` top, ${formatPressure(P[1], prefs.pressure)} bottom`} ${pressureLabel(prefs.pressure)}` : null,
   ].filter((t): t is string => t !== null);
 
+  //  Why something is absent is said above the drawing; what a utility does not publish, below the table.
+  const said = page.notes.filter((n) => !/utility/.test(n));
   //  As large as the window allows with a few table rows in view, never under 1:1.
   const size: CSSProperties = {
     display: "block", margin: "0 auto", minWidth: SHEET.w,
@@ -167,7 +169,7 @@ export function ColumnPage({ input, part }: { input: ColumnPageInput; part?: str
   return (
     <ScrollArea h="100%" type="auto" scrollbars="y">
       <Box px="md" py="xs" data-testid="column-page" ff="Inter, sans-serif">
-        {!page.hasRun && <Text size="sm" ta="center" mb={4}>{page.notes[0]}</Text>}
+        {said.map((n) => <Text key={n} size="sm" ta="center" mb={4}>{n}</Text>)}
         <ScrollArea type="auto">
           <svg viewBox={`0 0 ${SHEET.w} ${SHEET.h}`} style={size} role="group"
             aria-label={`${input.name}: the column with its condenser, reflux, reboiler and utilities`}>
@@ -207,7 +209,7 @@ export function ColumnPage({ input, part }: { input: ColumnPageInput; part?: str
           </svg>
         </ScrollArea>
         {page.hasRun && <StreamRows page={page} prefs={prefs} active={active} colourOf={colourOf} point={point} />}
-        {page.notes.slice(page.hasRun ? 0 : 1).map((n) => <Text key={n} size="xs" c="dimmed" mt={4}>{n}</Text>)}
+        {page.notes.filter((n) => !said.includes(n)).map((n) => <Text key={n} size="xs" c="dimmed" mt={4}>{n}</Text>)}
       </Box>
     </ScrollArea>
   );

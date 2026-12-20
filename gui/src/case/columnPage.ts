@@ -172,7 +172,7 @@ export function columnPage(c: ColumnPageInput): ColumnPage | null {
   add("overhead", "overhead", "tower", "condenser", s("overhead"),
     [[[CX, TOWER.top], [CX, TOP], [EX - XR, TOP]]], { x: CX + 18, y: TOP });
   const rec = receiver === "decanter" ? "decanter" : receiver ? "reflux drum" : "split";
-  const midX = (DRUM.x0 + DRUM.x1) / 2, TEE = 600;
+  const midX = (DRUM.x0 + DRUM.x1) / 2, TEE = DRUM.x0 - 10;
   add("condensate", "condensate", "condenser", rec, s("condensate"),
     [receiver ? [[EX + XR, TOP], [midX, TOP], [midX, DRUM.y0]] : [[EX + XR, TOP], [TEE, TOP], [TEE, REFLUX]]],
     { x: EX + 40, y: TOP });
