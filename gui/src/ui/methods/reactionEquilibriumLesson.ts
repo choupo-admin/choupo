@@ -112,7 +112,7 @@ export const REACTION_STEPS: readonly LessonStep[] = [
       + "logarithms into the logarithm of the quotient of the activities.  At equilibrium the slope is zero, so the "
       + "quotient takes one value that depends on temperature alone: the equilibrium constant.  "
       + "Two routes of the engine reach it independently.  The reaction-pricing operation forms the standard reaction "
-      + "enthalpy and entropy from the formation data of the four species and gives the standard Gibbs energy and "
+      + "enthalpy and {@entropy|entropy} from the formation data of the four species and gives the standard Gibbs energy and "
       + "the logarithm of K at seven temperatures; the Gibbs reactor never forms K, it minimises G.  At 800 K the "
       + "quotient of the reactor's equilibrium mole fractions equals the exponential of the logarithm of K from "
       + "the other route.  For an ideal gas the activity of a species is its {@partial-pressure|partial pressure} over the standard "

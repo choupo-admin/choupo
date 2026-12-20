@@ -372,7 +372,7 @@ describe("claims kept from the earlier reviews", () => {
   });
 
   it("the definition's conditions and the irreversible-path caution", () => {
-    expect(prose(CODE)).toContain("along a reversible path");
+    expect(prose(CODE)).toContain("<em>reversible</em> path");
     expect(prose(CODE)).toContain("computed along any reversible path between the same two end states");
   });
 

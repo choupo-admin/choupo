@@ -181,6 +181,10 @@ export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Relative gain array",
+    defines: [
+      { id: "relative-gain-array", name: "Relative gain array",
+        terms: ["relative gain array", "relative gain", "relative gains", "RGA"] },
+    ],
     body: "Bristol's array compares each gain with the gain the same pairing "
       + "has once the other loop is closed, and needs only the gain matrix. "
       + "Pairings are chosen with positive relative gains as close to one as "

@@ -154,7 +154,7 @@ export const TANK_STEPS: readonly LessonStep[] = [
 export const TANK_LIMITS: readonly LessonLimit[] = [
   { id: "ideal", title: "The liquid is ideal and isothermal", body: "Ethanol and water mix here with no heat of mixing and the temperature stays at the inlet's; a real tank of this pair warms a little." },
   { id: "perfect-mixing", title: "Perfect mixing", body: "The tracer law assumes the whole tank has the composition of its outlet.  A real tank has a mixing time of its own, added to the lag." },
-  { id: "linear", title: "Linear, at one operating point", body: "The frequency response is read on a tank that is linear in its tracer.  The valve of Step 4 is not linear in the level (it follows a square root), so the lag is a local description." },
+  { id: "linear", title: "Linear, at one operating point", body: "The {@frequency-response|frequency response} is read on a tank that is linear in its tracer.  The valve of Step 4 is not linear in the level (it follows a square root), so the lag is a local description." },
   { id: "page-integrator", title: "The integrator's Bode point is not measured", body: "The engine measured the lag's point; the \\(-90^\\circ\\) of the integrator is the page's statement about the pump case." },
   { id: "one-inlet", title: "One inlet", body: "The two feeds of the steady tank are summed into one inlet, because the engine's mixer is not a dynamic unit; the step is on the ethanol component." },
 ];

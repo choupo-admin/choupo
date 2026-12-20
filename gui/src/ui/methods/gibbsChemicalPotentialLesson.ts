@@ -65,13 +65,13 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
         not: ["excess Gibbs energy", "Gibbs energy of mixing", "mixing Gibbs energy", "standard Gibbs energy",
           "Gibbs energy of formation", "Gibbs energy of reaction", "Gibbs energy of activation"] },
     ],
-    body: "The second law says that an isolated system never loses entropy, and that a system that exchanges heat "
+    body: "The second law says that an isolated system never loses {@entropy|entropy}, and that a system that exchanges heat "
       + "with its surroundings produces entropy whenever it changes spontaneously.  A change at the temperature "
       + "\\(T\\) of a bath and the pressure \\(P\\) of the atmosphere is the common case in a laboratory and in "
       + "a tank, and for it the second law can be written on the system alone.  The Gibbs energy of the system "
       + "is its enthalpy less the product of the temperature and the entropy.  At constant \\(T\\) and "
       + "\\(P\\), with no work other than the work of expansion, the change of the Gibbs energy equals "
-      + "\\(-T\\) times the entropy generated, and the entropy generated cannot be negative; so the Gibbs energy "
+      + "\\(-T\\) times the {@entropy-generation|entropy generated}, and the entropy generated cannot be negative; so the Gibbs energy "
       + "of a system under these constraints can only decrease, and it stops decreasing when no spontaneous "
       + "change is left.  That state is the equilibrium state of the system at that \\(T\\) and \\(P\\).",
     formula: String.raw`G = H - T S, \qquad (\mathrm{d}G)_{T,P} = -T\,\delta S_\mathrm{gen} \le 0`,

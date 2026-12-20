@@ -80,6 +80,10 @@ export const PRESS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Constant-pressure cake filtration",
+    defines: [
+      { id: "ruth-law", name: "Ruth's law",
+        terms: ["Ruth's law", "Ruth law"] },
+    ],
     body: "The filtrate crosses two resistances in series: the cloth, of resistance \\(R_m\\), which does "
       + "not change, and the cake, whose resistance grows in proportion to the mass of solids deposited, "
       + "\\(c_S V\\).  Darcy's law for the two in series, at the constant pressure drop \\(\\Delta p\\) and "

@@ -112,7 +112,7 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "a", means: "Speed of sound in the gas at the local temperature.", unit: "m/s" },
       { sym: "p", means: "Pressure of the gas at the section (static pressure).", unit: "Pa" },
-      { sym: "s", means: "Specific entropy, per unit mass; the subscript says the derivative is taken at constant entropy.", unit: "J/(kg K)" },
+      { sym: "s", means: "Specific {@entropy|entropy}, per unit mass; the subscript says the derivative is taken at constant entropy.", unit: "J/(kg K)" },
       { sym: "k", means: "Heat-capacity ratio, c_p over c_v; written gamma in aerodynamics texts.", unit: "-" },
       { sym: "R", means: "Universal gas constant.", unit: "J/(mol K)" },
       { sym: "M", means: "Molar mass of the gas.", unit: "kg/mol" },

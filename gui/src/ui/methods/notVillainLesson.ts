@@ -40,7 +40,7 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "What the column itself destroys",
-    body: "The second-law ledger charges each unit with the exergy it destroys.  For the conventional column the card gives the "
+    body: "The second-law ledger charges each unit with the {@exergy|exergy} it destroys.  For the conventional column the card gives the "
       + "reboiler and condenser duties, the exergy the column destroys, that destruction as a share of the reboiler heat, the "
       + "ledger efficiency, and the least work the engine says the separation needs.  Counted as exergy, the column "
       + "is a small destroyer next to what the card shows in step 2.",

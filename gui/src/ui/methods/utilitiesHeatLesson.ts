@@ -131,7 +131,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       body: "That chapter defines the exergy of a heat against a dead state, the quantity the Carnot factor weighs, and what an irreversibility destroys of it." },
     body: "Heat \\(Q\\) available at the absolute temperature \\(T\\), with surroundings at \\(T_0\\), "
       + "yields in a reversible engine at most the work \\(Q\\,(1 - T_0/T)\\).  The factor "
-      + "\\(1 - T_0/T\\) is the Carnot factor, the exergy of the heat per unit of heat.  It is zero at "
+      + "\\(1 - T_0/T\\) is the Carnot factor, the {@exergy|exergy} of the heat per unit of heat.  It is zero at "
       + "\\(T = T_0\\) and tends to 1 as \\(T\\) grows: equal quantities of heat at different "
       + "temperatures are equal in the first law and unequal in the second.  The factor ranks the "
       + "heating levels.  A level at a higher temperature carries more work-equivalent per unit of "

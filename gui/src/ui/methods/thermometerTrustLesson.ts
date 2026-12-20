@@ -69,6 +69,10 @@ export const THERMOMETER_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Gas thermometer and compressibility factor",
+    defines: [
+      { id: "compressibility-factor", name: "Compressibility factor",
+        terms: ["compressibility factor", "compressibility factors"] },
+    ],
     body: "A constant-volume gas thermometer determines temperature from the pressure of a fixed "
       + "amount of gas.  Its simplest, idealised form reads the temperature from the gas law, "
       + "\\(T = P v/R\\), which is exact only in the limit \\(P \\to 0\\).  At a finite pressure "

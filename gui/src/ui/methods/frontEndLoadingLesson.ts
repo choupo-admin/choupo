@@ -77,6 +77,10 @@ export const FEL_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Estimate classes",
+    defines: [
+      { id: "estimate-class", name: "Estimate class",
+        terms: ["estimate class", "estimate classes", "class of estimate", "classes of estimate"] },
+    ],
     body: "AACE 18R-97, written for the process industries, classifies a cost estimate by the maturity of the project definition, measured on its "
       + "engineering deliverables (flow diagrams, heat and material balances, equipment lists, datasheets). A class carries an end usage, a typical "
       + "estimating method and an expected accuracy range. Class 5 is concept screening, 0 to 2 % of the definition complete, capacity factored (a whole "

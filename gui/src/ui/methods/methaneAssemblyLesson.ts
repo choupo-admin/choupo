@@ -58,6 +58,10 @@ export const METHANE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Ignition delay",
+    defines: [
+      { id: "ignition-delay", name: "Ignition delay",
+        terms: ["ignition delay", "ignition delays"] },
+    ],
     body: "In a shock tube a reflected shock heats the test gas almost at once to a known temperature "
       + "and pressure and holds it there; after an induction time the mixture ignites and the "
       + "pressure and the temperature rise abruptly.  That induction time is the ignition delay.  "
@@ -156,6 +160,10 @@ export const METHANE_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Chain branching of the methyl radical",
+    defines: [
+      { id: "chain-branching", name: "Chain branching",
+        terms: ["chain branching"] },
+    ],
     body: "The methyl radical reacts with molecular oxygen to give \\(\\mathrm{CH_3O}\\) and an "
       + "oxygen atom: one radical consumed and two produced.  This chain branching multiplies the "
       + "radical pool, which is what makes a hydrocarbon mixture runaway.  The methyl radical "

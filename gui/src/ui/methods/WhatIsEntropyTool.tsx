@@ -579,21 +579,23 @@ export function WhatIsEntropyTool(): JSX.Element {
   const definition = (
     <Stack gap="sm">
       <Para>
-        <strong>Definition.</strong>{" "}
-        <TexText text={para(2, 0)} />
+        <strong>Definition.</strong> For a closed system taken along a{" "}
+        <em>reversible</em> path, with <M t="T" /> the system’s own
+        temperature (on such a path equal to the boundary’s) and{" "}
+        <M t="\delta Q_{\mathrm{rev}}" /> the heat received:
       </Para>
       <Tex mode="display"
         src="\mathrm{d}S = \frac{\delta Q_{\mathrm{rev}}}{T}" />
       <Para>
-        <TexText text={para(2, 1)} />
+        <TexText text={para(2, 0)} />
       </Para>
       <Para>
         <strong>Third law.</strong>{" "}
-        <TexText text={para(2, 2)} />
+        <TexText text={para(2, 1)} />
       </Para>
       <Para>
         <strong>As the engine evaluates it.</strong>{" "}
-        <TexText text={para(2, 3)} />
+        <TexText text={para(2, 2)} />
       </Para>
       <Tex mode="display"
         src="s^\circ_i(T) = s^\circ_{298,i} + \int_{298.15}^{T} \frac{c_{p,i}}{T}\,\mathrm{d}T" />

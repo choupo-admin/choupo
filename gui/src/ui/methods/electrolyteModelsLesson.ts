@@ -72,6 +72,10 @@ export const EM_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Debye-Hückel limiting law",
+    defines: [
+      { id: "debye-huckel-limiting-law", name: "Debye-Hückel limiting law",
+        terms: ["Debye-Hückel", "Debye-Hueckel", "Debye and Hückel"] },
+    ],
     body: "A charged ion orders the solution around it: ions of the opposite "
       + "sign gather closer, ions of the same sign are displaced. This ionic "
       + "atmosphere lowers the energy of the ion, so its activity is lower "
@@ -247,6 +251,10 @@ export const EM_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Comparison with measured tables",
+    defines: [
+      { id: "osmotic-coefficient", name: "Osmotic coefficient",
+        terms: ["osmotic coefficient", "osmotic coefficients"] },
+    ],
     body: "The critically evaluated tables of Hamer and Wu (1972), Goldberg and "
       + "Nuttall (1978) and Goldberg (1981) give \\(\\gamma_\\pm\\) and "
       + "\\(\\phi\\) of each salt from 0.1 mol/kg. The deviation of a model is "

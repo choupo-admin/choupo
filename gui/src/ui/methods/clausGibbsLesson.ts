@@ -145,7 +145,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     title: "Standard-state Gibbs energy of a species",
     body: "The minimisation rests on one function per species, \\(g^\\circ_i(T)\\).  The engine "
       + "(Component.cpp, g_pure_ig) evaluates it from the component's own record as \\(h_i - T s_i\\), with "
-      + "the enthalpy of formation at 298.15 K and the absolute entropy at 298.15 K from the record's "
+      + "the enthalpy of formation at 298.15 K and the absolute {@entropy|entropy} at 298.15 K from the record's "
       + "standardThermochemistry block, both integrated to \\(T\\) with the record's ideal-gas heat capacity.  "
       + "A species enters the minimisation only when its record carries such a block; the engine stops on a species without one and names it.  The heat "
       + "capacity of a record is a polynomial or a NASA nine-coefficient law, each with a declared validity "

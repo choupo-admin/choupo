@@ -367,7 +367,7 @@ Q &= C\,\sqrt{\Delta P_v}\\
       + "constant drop, equal percentage where the system absorbs a large share of the drop.  The "
       + "same book gives a working limit, which it calls a guideline with nothing exact about it: "
       + "the loop gain should not vary by more than 4:1 over the operating range.  If the rest of "
-      + "the loop is unchanged along the travel, the gain margin at the travel of highest gain is "
+      + "the loop is unchanged along the travel, the {@gain-margin|gain margin} at the travel of highest gain is "
       + "the margin at the travel of lowest gain divided by the ratio; the last column of the table "
       + "does that division for the margin set by the control beside it.",
     formula: String.raw`\begin{gathered}G_v(x) = \mathrm{d}q/\mathrm{d}x = \frac{a\,\mathrm{d}f/\mathrm{d}x}{\big(a+(1-a)f^2\big)^{3/2}}\\ \mathrm{GM}_{\mathrm{high}} = \frac{\mathrm{GM}_{\mathrm{low}}}{G_{v,\max}/G_{v,\min}}\end{gathered}`,
@@ -384,7 +384,7 @@ Q &= C\,\sqrt{\Delta P_v}\\
       + "the transmitter and the controller keep their gains while the valve moves.",
     leadsTo: {
       tool: "bode", toolLabel: "Frequency response", stepTitle: "The open loop, and the two crossover frequencies",
-      body: "The gain margin of a given loop, and what a change of its gain does to it, are worked on the frequency-response page.",
+      body: "The gain margin of a given loop, and what a change of its gain does to it, are worked on the {@frequency-response|frequency-response} page.",
     },
   },
   {

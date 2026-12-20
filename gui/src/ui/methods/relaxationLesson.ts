@@ -231,7 +231,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "appear in the steady incompressible example of the OpenFOAM user guide, section 4.6.6.  A "
       + "sequential-modular tear loop is the same kind of problem, which is why the engine offers "
       + "`recycleRelaxation` on the tear.  A unit's own equations are solved coupled by Newton with a line "
-      + "search in the main (a few units use another solver, such as Rachford-Rice or the Wang-Henke "
+      + "search in the main (a few units use another solver, such as {@rachford-rice-equation|Rachford-Rice} or the Wang-Henke "
       + "column), so a fixed factor on them would only lengthen the iteration.",
     note: "The three rungs of the tear loop: a factor set by the case (relaxation), a factor estimated "
       + "per variable (Wegstein), the whole slope with a line search (Newton).",

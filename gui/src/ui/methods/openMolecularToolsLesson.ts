@@ -504,7 +504,7 @@ export const OT_STEPS: readonly LessonStep[] = [
     title: "Ideal-gas entropy from molecular structure",
     body: "A quantum program supplies the equilibrium geometry, from which the moments of inertia follow, and the "
       + "harmonic vibration frequencies.  Statistical thermodynamics assigns the molecule a partition function q, "
-      + "and the entropy of the ideal gas follows from it.  In the rigid-rotor harmonic-oscillator (RRHO) "
+      + "and the {@entropy|entropy} of the ideal gas follows from it.  In the rigid-rotor harmonic-oscillator (RRHO) "
       + "approximation the energy separates into translation, rotation and vibration, so that q factorises and "
       + "the entropy is the sum of three terms.  The translational term is the Sackur-Tetrode relation; the "
       + "rotational term of a non-linear molecule is the high-temperature limit of the asymmetric top, divided "

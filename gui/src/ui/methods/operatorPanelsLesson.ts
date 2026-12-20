@@ -167,6 +167,10 @@ export const PANEL_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Alarm rate",
+    defines: [
+      { id: "alarm-flood", name: "Alarm flood",
+        terms: ["alarm flood", "alarm floods"] },
+    ],
     body: "A person acts on a limited number of alarms in a given time.  When one upset sets off many "
       + "alarms at once, an alarm flood, the alarm that matters is one of many.  The rate is counted from "
       + "the alarm onsets, the first instants of the engine's alarm intervals over all elements, and the "

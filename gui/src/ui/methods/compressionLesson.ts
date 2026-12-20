@@ -124,7 +124,7 @@ export const COMPRESSION_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Isentropic work and head",
-    body: "The reference path of an uncooled compressor is adiabatic and reversible: the entropy of the "
+    body: "The reference path of an uncooled compressor is adiabatic and reversible: the {@entropy|entropy} of the "
       + "gas is constant from the suction state to the discharge pressure.  Its end temperature "
       + "\\(T_{2s}\\) is defined by the first relation below and its work by the second.  The flowsheet "
       + "unit evaluates both on the property package: the entropy \\(s_1\\) and enthalpy \\(h_1\\) of the "
@@ -188,7 +188,7 @@ H_\mathrm{a} = R_s T_1\,\frac{k}{k-1}\left(r^{(k-1)/k} - 1\right)` },
       + "by the efficiency; the machine is adiabatic, so all of that work is the enthalpy rise of the "
       + "gas, and the discharge temperature is the temperature at which the package's enthalpy at "
       + "\\(P_2\\) equals \\(h_2\\).  With the shaft power declared instead, the same three relations "
-      + "are solved for the discharge pressure.  The unit also reports the entropy generated, "
+      + "are solved for the discharge pressure.  The unit also reports the {@entropy-generation|entropy generated}, "
       + "\\(s(T_2, P_2) - s_1\\), which is zero only at \\(\\eta_s = 1\\).",
     formula: String.raw`\eta_s = \frac{w_s}{w},\qquad
 h_2 = h_1 + \frac{w_s}{\eta_s},\qquad
@@ -240,7 +240,7 @@ W_\mathrm{shaft} = W_\mathrm{gas}\,(1+f_\mathrm{m})`,
       { sym: "H_\\mathrm{p}", means: "The polytropic head: the work the gas receives per kilogram "
         + "along a path of constant polytropic efficiency.  The sheet prints it as stageN_head.",
         unit: "J/kg" },
-      { sym: "Z", means: "The compressibility factor of the gas, P v = Z R_s T; in the head, its mean "
+      { sym: "Z", means: "The {@compressibility-factor|compressibility factor} of the gas, P v = Z R_s T; in the head, its mean "
         + "over the section (the section on real-gas effects).  Sheet key stageN_Zavg." },
       { sym: "n", means: "The polytropic exponent of the path.  Sheet key stageN_n; 1.6090244 for "
         + "each section of the reference service." },

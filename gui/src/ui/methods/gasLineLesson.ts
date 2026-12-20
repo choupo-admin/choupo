@@ -106,7 +106,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
       + "friction of the wall; the term \\(2\\ln(P_1/P_2)\\) is the kinetic energy the gas gains.  "
       + "As the engine evaluates it (Pipe::solveGasLine, src/unitOperations/hydraulics/Pipe.cpp): "
       + "\\(c\\) is the inlet pressure divided by the vapour density that the case's property "
-      + "package returns at the inlet, so the compressibility factor \\(Z\\) is that of the package's "
+      + "package returns at the inlet, so the {@compressibility-factor|compressibility factor} \\(Z\\) is that of the package's "
       + "{@equation-of-state|equation of state} at the inlet and is held there; the loss coefficients of the fittings "
       + "\\(\\sum K\\) are added to \\(f L/D\\) inside the bracket; the equation is solved for "
       + "\\(P_2\\) by {@newton-method|Newton's method} started from the mean-density value and kept between the "

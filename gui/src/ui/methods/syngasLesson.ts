@@ -485,7 +485,7 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
       toolLabel: "Screening routes to a product",
       stepTitle: "Order of the filters",
       body: "CO2 hydrogenation against syngas against direct oxidation, on the same host case this chapter "
-        + "borrows its partial-oxidation feed from, with the heat, equilibrium and atom-economy filters.",
+        + "borrows its partial-oxidation feed from, with the heat, equilibrium and {@atom-economy|atom-economy} filters.",
     },
   },
   {

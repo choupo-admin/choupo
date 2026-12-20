@@ -57,6 +57,10 @@ export const WHAT_IS_ENTROPY_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Entropy balance",
+    defines: [
+      { id: "entropy-generation", name: "Entropy generation",
+        terms: ["entropy generation", "entropy generated", "generation of entropy", "entropy production"] },
+    ],
     body: "The entropy balance of a system has three terms.  The variation is the change of the system’s "
       + "entropy.  The transfer is the entropy that crosses the boundary, carried by heat or by matter "
       + "and never by work.  The generation is the entropy created inside by irreversibilities (mixing, "
@@ -74,9 +78,11 @@ export const WHAT_IS_ENTROPY_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Definition and third-law datum",
-    body: "For a closed system taken along a reversible path, with \\(T\\) the system’s own temperature (on "
-      + "such a path equal to the boundary’s) and \\(\\delta Q_{\\mathrm{rev}}\\) the heat received:\n\n"
-      + "Entropy is a property of the state, so the change between two states is the same whatever "
+    defines: [
+      { id: "entropy", name: "Entropy",
+        terms: ["entropy"] },
+    ],
+    body: "Entropy is a property of the state, so the change between two states is the same whatever "
       + "happened between them.  For an irreversible process the change is computed along any reversible "
       + "path between the same two end states.  The heat of the actual irreversible path divided by "
       + "\\(T\\) gives the transfer only and omits the generation.\n\nThe definition fixes differences.  An "
@@ -109,7 +115,7 @@ export const WHAT_IS_ENTROPY_STEPS: readonly LessonStep[] = [
       + "\\(P\\), heat exchanged reversibly with surroundings at that \\(T\\).  For a partial split, a "
       + "non-ideal liquid or products at another pressure it is not the floor.  It is a work and cannot "
       + "be set beside the reboiler duty of a distillation column, which is a heat; the comparison needs "
-      + "the work-equivalent of that heat, the subject of the chapter on exergy.",
+      + "the work-equivalent of that heat, the subject of the chapter on {@exergy|exergy}.",
   },
   {
     n: 5,
@@ -216,7 +222,7 @@ export const WHAT_IS_ENTROPY_LIMITS: readonly LessonLimit[] = [
     title: "Gas routes of the ledger",
     body: "The ledger of this chapter is the assembly for a gas: datum, "
       + "temperature line, mixing line, pressure line and a residual from an "
-      + "equation of state.  A pureFluids{} IF97 route evaluates a "
+      + "{@equation-of-state|equation of state}.  A pureFluids{} IF97 route evaluates a "
       + "fundamental equation instead, and explainProperty stops on such a "
       + "state by name.",
   },
@@ -225,8 +231,8 @@ export const WHAT_IS_ENTROPY_LIMITS: readonly LessonLimit[] = [
     title: "Liquids, wet steam and stream tables",
     body: "A liquid priced by an equation of state carries its residual "
       + "entropy; a liquid priced by an activity model omits the excess "
-      + "entropy, since no temperature derivative of the activity "
-      + "coefficient is taken.  Wet-steam entropy and an entropy column on "
+      + "entropy, since no temperature derivative of the {@activity-coefficient|activity "
+      + "coefficient} is taken.  Wet-steam entropy and an entropy column on "
       + "streams lie outside the engine's tables: the entropy of a state is "
       + "read through the property operations and the unit KPI dS_gen "
       + "(docs/design/entropy-glass-box-trace.md).",

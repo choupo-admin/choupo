@@ -237,7 +237,7 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       + "in the year of the quotation (for equipment, a plant-cost index declared with its source). A figure in another currency is multiplied by a declared, dated "
       + "rate. The market a plant can supply is first estimated from the apparent consumption, production plus imports minus exports; customs data are often "
       + "FOB (free on board, at the exporter's port) and the buyer pays CIF (cost, insurance, freight), so a declared uplift for freight and insurance is added "
-      + "before a comparison with a delivered price. The unit gross margin, the price less the raw-material cost per unit, is the first check that a product "
+      + "before a comparison with a delivered price. The unit {@gross-margin|gross margin}, the price less the raw-material cost per unit, is the first check that a product "
       + "is worth making. The volume forecast is the subject of the demand-forecast chapter.",
     formula: String.raw`P_{now}=P_{x}\,\frac{J_{now}}{J_{x}}\qquad A=Q+M-X\qquad P_{CIF}=P_{FOB}\,(1+\phi+\nu)\qquad g=p-\frac{C_{RM}}{N}`,
     where: [

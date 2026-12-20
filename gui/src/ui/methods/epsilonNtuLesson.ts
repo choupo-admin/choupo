@@ -189,7 +189,7 @@ Q &= \varepsilon\, C_\mathrm{min} (T_{h,\mathrm{in}} - T_{c,\mathrm{in}})
         unit: "W" },
     ],
     note: "The effectiveness is not a thermodynamic efficiency.  It is a fraction of the "
-      + "largest duty the second law allows and says nothing about the exergy destroyed: heat "
+      + "largest duty the second law allows and says nothing about the {@exergy-destruction|exergy destroyed}: heat "
       + "crosses a finite temperature difference at every \\(\\varepsilon\\) below 1.  Only a "
       + "balanced counter-current exchanger closes the temperature difference everywhere as "
       + "\\(\\varepsilon \\to 1\\); any other arrangement at its limiting effectiveness still "

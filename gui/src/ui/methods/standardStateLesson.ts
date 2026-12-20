@@ -247,7 +247,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "the reference by construction.  A datum tabulated for the real gas at 1 bar would need its own "
       + "residual, h^R(298.15 K, 1 bar), taken off; for methane on SRK that term is small and not zero, and a "
       + "program that mixes the two conventions is wrong by it.  The ideal-gas term is independent of pressure, "
-      + "so whether a table's standard pressure is 1 bar or 1 atm moves an entropy or a {@gibbs-energy|Gibbs energy} and "
+      + "so whether a table's standard pressure is 1 bar or 1 atm moves an {@entropy|entropy} or a {@gibbs-energy|Gibbs energy} and "
       + "leaves an enthalpy unchanged.  With every species on the one datum, a reactor's energy balance on "
       + "these enthalpies requires no reaction enthalpy: the heat of reaction is contained in the formation "
       + "terms, as the chapter on reaction enthalpy shows for the ammonia converter.",
@@ -283,7 +283,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "energy subtracts T·S from U; the {@gibbs-energy|Gibbs energy} subtracts T·S from H.  None is minimised "
       + "because of a principle that nature minimises energy.  The minimum is the second law, written for a "
       + "closed system held at a temperature and a pressure by reservoirs, with expansion work only; the "
-      + "home of the Gibbs energy derives the inequality from the entropy generated.  At fixed T and P a "
+      + "home of the Gibbs energy derives the inequality from the {@entropy-generation|entropy generated}.  At fixed T and P a "
       + "spontaneous change therefore lowers G, and the stable equilibrium is the minimum of G compatible with "
       + "the constraints.  The value of G at the minimum depends on the datum and is not zero in general.",
     formula: String.raw`H = U + P V, \qquad A = U - T S, \qquad G = H - T S`,

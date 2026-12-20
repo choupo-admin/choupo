@@ -210,7 +210,7 @@ export const CC_STEPS: readonly LessonStep[] = [
       + "state need nearly the same power, the mass flow being proportional to the molar mass and the head inversely proportional to it. The head is the quantity a "
       + "dynamic machine is limited by (an impeller gives a head fixed by its tip speed), and the volume flow the quantity every type is sized by. "
       + "As the engine evaluates it: the isentropic exponent of a stage is not taken from a ratio of heat capacities but from the thermodynamic package, "
-      + "\\(a=\\ln(T_{2s}/T_1)/\\ln r\\) with \\(T_{2s}\\) the temperature at the discharge pressure and the suction entropy; the path exponent is \\(m=a/\\eta_p\\) "
+      + "\\(a=\\ln(T_{2s}/T_1)/\\ln r\\) with \\(T_{2s}\\) the temperature at the discharge pressure and the suction {@entropy|entropy}; the path exponent is \\(m=a/\\eta_p\\) "
       + "(so that \\(n=1/(1-m)\\)); \\(Z\\) is the arithmetic mean of the compressibility at the suction and at the discharge of the stage, each from the package's "
       + "density. The textbook form for an ideal gas of constant heat capacities, \\(a=(k-1)/k\\) with \\(k=c_p/c_v\\) and \\(Z=1\\), is the limit of these.",
     derivation: [
@@ -228,7 +228,7 @@ export const CC_STEPS: readonly LessonStep[] = [
       { sym: "H", means: "the polytropic head of one section: the work per kilogram along the path from suction to discharge pressure", unit: "J/kg" },
       { sym: "W", means: "the gas power of one compression section", unit: "W" },
       { sym: "\\dot m", means: "the mass flow through the section", unit: "kg/s" },
-      { sym: "Z", means: "the mean compressibility factor, suction and discharge averaged", unit: "-" },
+      { sym: "Z", means: "the mean {@compressibility-factor|compressibility factor}, suction and discharge averaged", unit: "-" },
       { sym: "R_s", means: "the specific gas constant: the gas constant over the molar mass", unit: "J/(kg K)" },
       { sym: "T_1", means: "the suction temperature", unit: "K" },
       { sym: "T_{2s}", means: "the temperature at the discharge pressure and the suction entropy, from the package", unit: "K" },

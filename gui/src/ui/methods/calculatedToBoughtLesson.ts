@@ -152,6 +152,10 @@ export const CB_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Pipe: the next nominal size",
+    defines: [
+      { id: "nominal-pipe-size", name: "Nominal pipe size",
+        terms: ["nominal pipe size", "nominal size", "nominal sizes"] },
+    ],
     body: "A line is sized to a velocity window: fast enough to keep the line small and slow enough to avoid erosion and noise.  The window's ceiling \\(v_{\\max}\\) fixes the smallest bore, "
       + "and the line bought is the first nominal size of the list whose bore is at or above it.  Because the velocity at a constant flow falls with the square of the bore, the flow area the "
       + "bought line has over the minimum equals the ceiling over the actual velocity, less one.  The window of the chapter's case for a liquid discharge is declared in the case from "

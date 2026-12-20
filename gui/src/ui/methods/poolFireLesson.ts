@@ -461,6 +461,10 @@ export const POOL_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "Solid-flame model and the view factor",
+    defines: [
+      { id: "view-factor", name: "View factor",
+        terms: ["view factor", "view factors"] },
+    ],
     body: "The solid-flame model keeps the cylinder.  A receiver sees the flame's side under some "
       + "solid angle, and the fraction of the emitted radiation that reaches it is the view factor, a "
       + "geometric number between 0 and 1 that depends on where the receiver is and how it faces.  For "

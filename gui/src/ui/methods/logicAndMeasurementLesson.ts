@@ -48,7 +48,7 @@ export const LOGIC_STEPS: readonly LessonStep[] = [
       { id: "law-verdict", name: "Law verdict", terms: ["law verdict", "verdict of the laws"] },
     ],
     body: "Every steady run closes with a file of law verdicts, one row for each law the engine judges: the mass "
-      + "balance, the {@element-balance|element balance}, the energy balance, the second law and the exergy balance.  A row carries the law, a "
+      + "balance, the {@element-balance|element balance}, the energy balance, the second law and the {@exergy|exergy} balance.  A row carries the law, a "
       + "severity, the verdict, the value that was measured, the band the value had to stay in and the scope of the check.  "
       + "The table below is that file for a steam cycle, as the engine wrote it.  The verdict of a row is one of "
       + "HOLDS, VIOLATES, NOT_JUDGED or NOT_APPLICABLE, and the last two come with a reason.  One quantity is printed on two "
@@ -81,7 +81,7 @@ export const LOGIC_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Energy and the second law, unit by unit",
-    body: "The first law gives a duty to each unit and the second law gives a sign: the entropy made inside a unit cannot be "
+    body: "The first law gives a duty to each unit and the second law gives a sign: the {@entropy|entropy} made inside a unit cannot be "
       + "negative.  The engine counts the entropy made per unit and compares it with a tolerance.  The card lists it for the "
       + "four units of the steam cycle: the pump, the boiler, the turbine and the condenser.  A unit that makes entropy shows a "
       + "positive value; a unit that is reversible shows zero, and the condenser of this cycle sits at zero within the tolerance printed "
@@ -89,7 +89,7 @@ export const LOGIC_STEPS: readonly LessonStep[] = [
       + "the assumed efficiency of step 4.",
     formula: String.raw`\dot S_\mathrm{gen} \ge 0`,
     where: [
-      { sym: "\\dot S_\\mathrm{gen}", means: "Entropy generated inside a unit per unit time; zero for a reversible unit.", unit: "W/K" },
+      { sym: "\\dot S_\\mathrm{gen}", means: "{@entropy-generation|Entropy generated} inside a unit per unit time; zero for a reversible unit.", unit: "W/K" },
     ],
     leadsTo: {
       tool: "thermodynamic-system",
@@ -110,7 +110,7 @@ export const LOGIC_STEPS: readonly LessonStep[] = [
       + "entropy, so the engine stops the run on it, at the input and with its own sentence, before any entropy is counted.  Between the "
       + "bounds every value passes every law.  The slider is the efficiency slider of the steam-cycle chapter, and the table "
       + "beside it holds the ladder.  A guess of seventy per cent where the machine has eighty-five leaves the work about a "
-      + "fifth short: that is the one place this chapter quotes the rule of thumb, and it is the ratio of two runs.",
+      + "fifth short: that is the one place this chapter quotes the {@design-heuristic|rule of thumb}, and it is the ratio of two runs.",
     formula: String.raw`\dot W = \eta_\mathrm{s}\,\dot W_\mathrm{rev}, \qquad 0 < \eta_\mathrm{s} \le 1`,
     where: [
       { sym: "\\dot W", means: "Shaft work delivered by the turbine.", unit: "kW" },

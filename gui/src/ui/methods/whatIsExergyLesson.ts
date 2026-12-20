@@ -57,17 +57,21 @@ export const WHAT_IS_EXERGY_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Physical exergy of a stream",
+    defines: [
+      { id: "exergy", name: "Exergy",
+        terms: ["exergy"] },
+    ],
     body: "The physical (thermo-mechanical) flow exergy of a stream is the maximum useful work obtainable "
       + "as the flowing stream is brought reversibly to \\((T_0, P_0)\\), exchanging heat with the "
       + "environment at \\(T_0\\) only and with its composition held fixed:\n\nwith \\(b_{\\mathrm{ph}}\\), "
       + "\\(h\\) in J/mol and \\(s\\) in J/(mol·K) on one basis (molar here), and \\(h_0\\), \\(s_0\\) the "
-      + "enthalpy and entropy at \\((T_0, P_0)\\) with the stream’s own composition.  It follows from the "
+      + "enthalpy and {@entropy|entropy} at \\((T_0, P_0)\\) with the stream’s own composition.  It follows from the "
       + "energy and entropy balances of a steady reversible device between the stream’s state and the "
       + "dead state: the work is \\(h - h_0\\) less the heat \\(T_0\\,(s - s_0)\\) exchanged with the "
       + "environment.\n\nFor an ideal gas of constant heat capacity \\(c_p\\),\n\nwith \\(R\\) the gas "
       + "constant.  The first bracket is zero at \\(T = T_0\\) and positive on both sides of it; the "
       + "second term has the sign of \\(P - P_0\\).  The engine does not use this form: its number differs "
-      + "from it by the temperature dependence of \\(c_p\\) and by the residual of the equation of state "
+      + "from it by the temperature dependence of \\(c_p\\) and by the residual of the {@equation-of-state|equation of state} "
       + "(Example 2).\n\n\\(T_0\\,(s - s_0)\\) is the heat the stream exchanges with the environment on its "
       + "reversible path to the dead state.  Positive, it is rejected to the environment and "
       + "\\(b_{\\mathrm{ph}}\\) is smaller than the enthalpy drop.  Negative, the stream absorbs heat from "
@@ -109,9 +113,13 @@ export const WHAT_IS_EXERGY_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Exergy destruction",
+    defines: [
+      { id: "exergy-destruction", name: "Exergy destruction",
+        terms: ["exergy destruction", "exergy destroyed", "exergy is destroyed", "destroyed exergy", "lost work"] },
+    ],
     body: "The exergy balance of a steady unit is the energy balance less \\(T_0\\) times the entropy "
       + "balance:\n\nwith \\(\\dot n\\) the molar flows (mol/s), \\(\\dot Q_k\\) the heats received at \\(T_k\\), "
-      + "\\(\\dot W\\) the work received (W) and \\(S_{\\mathrm{gen}}\\) the entropy generated (W/K).  The "
+      + "\\(\\dot W\\) the work received (W) and \\(S_{\\mathrm{gen}}\\) the {@entropy-generation|entropy generated} (W/K).  The "
       + "second line is the Gouy–Stodola relation.  Energy is conserved in the real process; exergy is "
       + "destroyed, in energy units, relative to the declared environment.",
   },

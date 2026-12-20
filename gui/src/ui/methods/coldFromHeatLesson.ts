@@ -143,7 +143,7 @@ export const COLD_STEPS: readonly LessonStep[] = [
     body: "A heat-driven machine is paid in heat, so its measure of success is the heat ratio: the cold picked "
       + "up per unit of heat taken from the source.  It is the counterpart of the {@coefficient-of-performance|coefficient "
       + "of performance} of the compressor machine, and the two must not be compared as they stand: one is paid in heat at "
-      + "the steam's temperature and the other in shaft work.  The fair comparisons are in exergy, where each unit of heat is "
+      + "the steam's temperature and the other in shaft work.  The fair comparisons are in {@exergy|exergy}, where each unit of heat is "
       + "weighed by its Carnot factor, or in primary energy, where each unit of work is weighed by the plant that made it.  "
       + "The page shows the reversible bound of the first step, which no machine passes, and the compressor machine's coefficient of "
       + "performance of the run beside it, each marked with its origin.  A heat ratio measured or published for a real "

@@ -51,6 +51,10 @@ export const BODE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Frequency response of a linear system",
+    defines: [
+      { id: "frequency-response", name: "Frequency response",
+        terms: ["frequency response"] },
+    ],
     body: "A linear, time-invariant and stable system driven by a sinusoid answers, once the "
       + "start-up transient has decayed, with a sinusoid of the same frequency.  Linearity "
       + "preserves the frequency and the shape, time invariance makes the answer the same from "
@@ -179,6 +183,10 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
   {
     n: 4,
     title: "Corner frequency and asymptotes",
+    defines: [
+      { id: "corner-frequency", name: "Corner frequency",
+        terms: ["corner frequency"] },
+    ],
     body: "The curve of a first-order lag is fixed by three facts.  For \\(\\omega\\tau\\ll1\\) "
       + "the amplitude ratio is 1 (0 dB) and the phase is zero.  For \\(\\omega\\tau\\gg1\\) "
       + "the amplitude ratio falls as \\(1/(\\omega\\tau)\\), that is -20 dB per decade, and the "
@@ -280,6 +288,12 @@ K_p &= K_c &\qquad K_i &= \frac{K_c}{\tau_I} &\qquad K_d &= K_c \tau_D
   {
     n: 7,
     title: "The open loop, and the two crossover frequencies",
+    defines: [
+      { id: "phase-margin", name: "Phase margin",
+        terms: ["phase margin"] },
+      { id: "gain-margin", name: "Gain margin",
+        terms: ["gain margin"] },
+    ],
     body: "Stability is read from the open loop: the response met by a signal that goes once "
       + "round the ring with the feedback connection cut.  Its magnitude is the product of the "
       + "blocks and its phase the sum, drawn here as the sum of the curves.  If a disturbance "
