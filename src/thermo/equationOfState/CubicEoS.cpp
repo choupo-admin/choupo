@@ -1017,10 +1017,17 @@ CubicEoS::readKij(const std::string& model, const DictPtr& eosDict,
                 throw std::runtime_error(
                     model + ": binaryInteractions references unknown component '"
                     + (idx_i == n ? i_name : j_name) + "'");
+            if (idx_i == idx_j)
+                throw std::runtime_error(model + ": binaryInteractions names '"
+                    + i_name + "' twice in one pair; a kij needs two distinct"
+                    " components.");
+            if (!declared.insert({ std::min(idx_i, idx_j),
+                                   std::max(idx_i, idx_j) }).second)
+                throw std::runtime_error(model + ": the pair " + i_name + "-"
+                    + j_name + " is declared twice in binaryInteractions; the kij"
+                    " used would depend on the order of the declarations.  Keep one.");
             kij[idx_i][idx_j] = k;
             kij[idx_j][idx_i] = k;
-            declared.insert({ std::min(idx_i, idx_j),
-                              std::max(idx_i, idx_j) });
             // Announce the fitted constant WHERE IT IS CONSUMED, so BOTH entry
             // paths -- a propertyPackage's parameters.kijPairs record (inlined
             // by the builder) AND a legacy inline binaryInteractions list --

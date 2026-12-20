@@ -1003,7 +1003,7 @@ export const RUNS: readonly RunWitness[] = [
     shows: "the bubble-T Newton and its result, the NRTL pair found by name "
       + "in the catalogue (C433), and a caveat block that says \"none raised\" "
       + "while two [unmarked] records are announced at their site",
-    prints: ["bubbleNewton", "bubbleResult", "caveatsNone", "unmarked"] },
+    prints: ["bubbleNewton", "bubbleResult", "caveatsBlock", "unmarked"] },
   { id: "quiet", case: "steady/heat/heatExchanger01_water_water", exit: 0,
     label: "heatExchanger01 · nothing raised",
     shows: "a run whose caveat block says \"none raised\" — and the "

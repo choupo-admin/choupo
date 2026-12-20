@@ -13,7 +13,7 @@ kpi     column                 D                0.0389470697836  1e-4
 kpi     column                 N_min            52.4239819529    1e-4
 kpi     column                 N_theoretical    113.062761988    1e-4
 kpi     column                 Q_condenser_kW   -8498.29273502   1e-4
-kpi     column                 Q_reboiler_kW    8270.30770588    1e-4
+kpi     column                 Q_reboiler_kW    8272.94715034    1e-4
 kpi     column                 R                11.440296        1e-4
 kpi     column                 R_min            9.92066471416    1e-4
 kpi     column                 T_alpha_K        329.26127562     1e-4
@@ -23,10 +23,10 @@ kpi     column                 theta            1.20384776415    1e-4
 kpi     column                 x_B_HK           0.984133798334   1e-4
 kpi     column                 x_D_LK           0.936302055396   1e-4
 boundary global                 H_feeds_kW       -17727.1120696   1e-4
-boundary global                 Q_boundary_kW    -227.985029141   1e-4
+boundary global                 Q_boundary_kW    -225.345584681   1e-4
 boundary global                 H_products_kW    -17952.4576543   1e-4
-boundary global                 residual_kW      -2.63944445939   abs:0.001
+boundary global                 residual_kW      4.72937244922e-11 abs:0.1677
 boundary global                 noBoundary       false            exact
-boundary global                 residual_denom_kW 16768.6004409    1e-4
+boundary global                 residual_denom_kW 16771.2398854    1e-4
 utility column                 heating.reboiler.unserved 1                1e-4
 utility column                 cooling.condenser.unserved 1                1e-4

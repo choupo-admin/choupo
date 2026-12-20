@@ -4047,6 +4047,14 @@ reflux range $R \le 6$, and the SQP says so --- a local infeasibility,
 announced, never an optimum outside the box --- while $N=8$ is refused
 aloud because the feed cannot sit on the bottom stage).
 
+With SEVERAL integer variables the combinations are searched, each one a
+run of the same continuous problem: all of them up to 50, beyond that from
+neighbour to neighbour (\code{options \{ integerSearch exhaustive; \}} or
+\code{neighbourhood;} chooses).  The run ends by saying what it proved:
+every combination tried, or no better neighbour --- a local optimum.
+\file{optim17\_integer\_search\_column} decides the stages, the feed stage
+and the reflux of one column in 68 of 550 combinations.
+
 \begin{tryit}
 \code{runCase tutorials/steady/optimisation/sensitivity01\_column\_reflux}
 produces \file{sweep\_results.csv}.  Plot $V_{\mathrm{strip}}$ against

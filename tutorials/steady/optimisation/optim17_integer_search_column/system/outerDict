@@ -1,0 +1,54 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  optim17_integer_search_column / system/outerDict
+
+  Three decisions of one column: how many stages, where the feed enters and
+  at what reflux, so that
+
+      minimise  N + 1000 V_strip      (V_strip in kmol/s)
+      subject to  x_D(benzene) >= 0.98
+
+  The weight says that one stage is worth 1 mol/s of boil-up: it is chosen so
+  that the two costs meet inside the ranges, not taken from a price.
+
+  N and the feed stage are whole numbers: a column of 17.5 stages cannot be
+  simulated, so nothing is relaxed.  At each pair the SQP finds the reflux;
+  the search moves from pair to pair and stops when no pair one step away in
+  one or both integers is better, from three starts.
+
+  WHAT TO LOOK AT.  The table of pairs: the feed stage matters as much as the
+  number of stages (N = 18 with the feed on 5 costs more than N = 15 with the
+  feed on 7).  Then the last lines, which say what was proved: a local optimum
+  on the grid of pairs.  Put `integerSearch exhaustive; maxSubproblems 550;`
+  to solve all 550 pairs: it ends at the same design.
+  Theory Guide, sec:integer-search.
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  sqp;
+
+variables
+(
+    { path units[0].operation.nStages;     integer true; min 10; max 34; initial 12; }
+    { path units[0].operation.feedStage;   integer true; min 3;  max 24; initial 7; }
+    { path units[0].operation.refluxRatio; min 1.5; max 6.0; initial 3.0; }
+);
+
+objective
+{
+    kind     weightedSum;
+    terms    ( { kpi column01.nStages; weight 1; }
+               { kpi column01.V_strip; weight 1000; } );
+    sense    minimise;
+}
+
+constraints ( { kpi column01.x_D_LK; atLeast 0.98; } );
+
+options { integerSearch neighbourhood; }

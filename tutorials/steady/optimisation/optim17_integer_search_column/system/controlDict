@@ -1,0 +1,16 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  optim17_integer_search_column / system/controlDict
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Stages, feed stage and reflux of one column in ONE run: two integers searched from neighbour to neighbour, one SQP over the reflux at each pair";
+
+verbosity     1;

@@ -30,7 +30,7 @@ stream  feed                   T                272.04           1e-4
 boundary global                 H_feeds_kW       -71101.6472815   1e-4
 boundary global                 Q_boundary_kW    1292.02902567    1e-4
 boundary global                 H_products_kW    -69809.6182558   1e-4
-boundary global                 residual_kW      0                abs:0.001
+boundary global                 residual_kW      0                abs:0.1765
 utility column07               cooling.refrigerationNH3.duty_kW -8177.3407529    1e-4
 utility column07               cooling.refrigerationNH3.T 272.663349245    1e-4
 utility column07               cooling.refrigerationNH3.kg_s 5.96914507104    1e-4

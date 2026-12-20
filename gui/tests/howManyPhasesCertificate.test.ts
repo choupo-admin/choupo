@@ -202,7 +202,7 @@ describe("every file:line the section cites lands on what it claims", () => {
     "StabilityCertificate.cpp:413-422": ["src/solver/StabilityCertificate.cpp", 413, 422, /Dc\.hi < thrDn[\s\S]*StabilityVerdict::Unstable/],
     "StabilityCertificateOp.cpp:88-90": ["src/propertyOps/StabilityCertificateOp.cpp", 88, 90, /NotCertifiable/],
     "StabilityCertificate.cpp:282-300": ["src/solver/StabilityCertificate.cpp", 282, 300, /std::string feedRefusal[\s\S]*z <= 0/],
-    "NRTL.cpp:646-651": ["src/thermo/activityCoefficient/NRTL.cpp", 646, 651, /no interval/],
+    "NRTL.cpp:650-655": ["src/thermo/activityCoefficient/NRTL.cpp", 650, 655, /no interval/],
   };
   const tsx = readFileSync(join(REPO, "gui/src/ui/methods/HowManyPhasesCertificateFigures.tsx"), "utf8");
   const cited = new Set([...tsx.matchAll(/\b((?:core\/)?(?:IsothermalFlash|StabilityTest|StabilityCertificate|StabilityCertificateOp|NRTL)\.(?:cpp|H)|core\/Interval\.H):(\d+)(?:-(\d+))?/g)]

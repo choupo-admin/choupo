@@ -37,6 +37,7 @@ constraints ( { kpi distillate.x_benzene; atLeast 0.999; }
 
 options
 {
-    maxIter       100;
+    maxIter       500;
+    hessian       rowSecant;
     ipTol         1e-5;
 }

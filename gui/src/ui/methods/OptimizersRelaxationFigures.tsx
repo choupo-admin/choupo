@@ -394,34 +394,33 @@ export function RelaxationCard(): JSX.Element {
   );
 }
 
-// ---- optim14: the comparison the method does not reach, as recorded -------------------------------------------------------------
+// ---- optim14: the MT1 problem, as recorded -------------------------------------------------------------
 
 export function Mt1Card(): JSX.Element {
   return (
     <Box data-orf-card="mt1" p="xs" style={CARD}>
       <Stack gap={6}>
-        <OriginMark of="reference" note="the table of the Theory Guide (sec:column-relaxation-witnesses) for optim14_column_relaxation_mt1, runs at maxIter 100 and 300 on the engine of 2026-12-07; the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI.  Not run in the page: about 3000 column solves, several minutes natively" />
+        <OriginMark of="reference" note="the table of the Theory Guide (sec:column-relaxation-witnesses) for optim14_column_relaxation_mt1, run of 2026-12-20 with hessian rowSecant; the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI.  Not run in the page: about 13700 column solves, ten minutes natively" />
         <Box data-pan-x="" style={{ overflowX: "auto" }}>
           <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-orf-mt1="">
-            <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>paper</Table.Th><Table.Th>Choupo, maxIter 100</Table.Th><Table.Th>Choupo, maxIter 300</Table.Th></Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>paper</Table.Th><Table.Th>Choupo</Table.Th><Table.Th>paper's design in the case's model</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>{MT1_RECORD.rows.map((r) => (
-              <Table.Tr key={r.what}><Table.Td>{r.what}</Table.Td><Table.Td>{r.paper}</Table.Td><Table.Td>{r.at100}</Table.Td><Table.Td>{r.at300}</Table.Td></Table.Tr>
+              <Table.Tr key={r.what}><Table.Td>{r.what}</Table.Td><Table.Td>{r.paper}</Table.Td><Table.Td>{r.choupo}</Table.Td><Table.Td>{r.same}</Table.Td></Table.Tr>
             ))}</Table.Tbody>
           </Table>
         </Box>
         <Box data-orf-mt1-log="">
-          <OriginMark of="engine" run={recorded(OPTIM14_CASE)} note="the lines of the log of the run of 2026-12-08 on this tree (native, maxIter 100, about five minutes), quoted as printed" />
+          <OriginMark of="engine" run={recorded(OPTIM14_CASE)} note="the lines of the log of the run of 2026-12-20 on this tree (native, about ten minutes), quoted as printed" />
           <Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{MT1_LOG.looseLine}</Text>
           <Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{MT1_LOG.tightLine}</Text>
           <Text size="sm" mt={4}>
             The relaxed answer: objective {MT1_LOG.relaxed.objective.toFixed(3)}, {MT1_LOG.relaxed.nActive} active stages, largest fractional share {MT1_LOG.relaxed.fractional} (the run marks it FRACTIONAL), {MT1_LOG.relaxed.solves} column solves.
-            The neighbourhood ran {MT1_LOG.best.neighbourhoodSolves} more; its best column has {MT1_LOG.best.stages} stages and objective {MT1_LOG.best.objective.toFixed(3)}, so the gap to the relaxed value is +{MT1_LOG.best.gap.toFixed(3)} and the replay equals its table row.
+            The neighbourhood ran {MT1_LOG.best.neighbourhoodSolves} more; its best column has {MT1_LOG.best.stages} stages and objective {MT1_LOG.best.objective.toFixed(3)}, so it lies above the relaxed value by {MT1_LOG.best.gap.toFixed(3)} and the replay equals its table row.
           </Text>
         </Box>
         <Text size="sm">
-          Read as it stands: the relaxed steps end at the iteration limit with fractional shares, the best ordinary column has 36 active stages against the paper's 30, and the paper's column lies outside the neighbourhood that the relaxation reaches.
-          The engine counts the reboiler, so its objective is the paper's plus one: 31.646 for the paper's design, 37.324 for the best column found.  The distillate rate equals the paper's, which the two purities and the feeds force.
-          The relaxed objective of 39.058 is above the best column's 37.324, so it is not a bound.  Backlog item C654 is the open fix.
+          The engine counts the reboiler, so its objective is the paper's plus one: 31.646 for the paper's design, 27.908 for the best column found.  The distillate rate equals the paper's, which the two purities and the feeds force.
+          The case has one pressure where the paper has four.  The last column of the table solves the paper's design in the case's model: the reflux ratio differs by 0.019, so the models nearly agree there.  Whether fewer than 30 trays are feasible in the paper's own model is not determined.
         </Text>
         <Cites ids={["optim14", "relaxMaxIter", "ipLimit", "relaxLocal"]} />
       </Stack>

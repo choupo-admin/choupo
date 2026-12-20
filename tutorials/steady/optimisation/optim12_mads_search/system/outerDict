@@ -40,14 +40,14 @@
   kmol/s (optim06's enumerated optimum is 0.034790):
 
       seed     none            speculative      quadratic
-      0        126  0.034821   108  0.034821    101  0.034791
-      1        146  0.034801   119  0.034821     95  0.034818
-      2        149  0.034794   132  0.034794    107  0.034801
-      3        173  0.034791   186  0.034791     87  0.034852
-      mean     148.5           136.3             97.5
+      0        127  0.034821   109  0.034821    102  0.034791
+      1        147  0.034801   120  0.034821     96  0.034818
+      2        150  0.034794   133  0.034794    108  0.034801
+      3        174  0.034791   187  0.034791     88  0.034852
+      mean     149.5           137.3             98.5
 
   READ HONESTLY: on this problem the quadratic search used fewer
-  simulations at every seed (87-107 against 126-173 with no search); the
+  simulations at every seed (88-108 against 127-174 with no search); the
   price is where it stops: at seed 3 it ends at 0.034852, 0.18 % above
   optim06's optimum and the worst answer of the twelve, and at seed 1 at
   0.034818.  The poll-size tolerance, not the model, decides where a run

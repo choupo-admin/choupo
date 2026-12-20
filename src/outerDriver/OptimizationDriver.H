@@ -100,12 +100,16 @@ Description
 
 namespace Choupo {
 
-namespace solver { struct SQPResponse; }
+namespace solver { struct SQPResponse; struct IntegerTrial; }
 
 class OptimizationDriver : public OuterDriver
 {
 public:
-    explicit OptimizationDriver(const DictPtr& outerDict);
+    //  `methodIfOmitted` is what an outerDict without `method` means to the
+    //  CALLER: Nelder-Mead on its own, SQP for a pareto point (whose bound is a
+    //  constraint).  One resolution, so the two cannot disagree.
+    explicit OptimizationDriver(const DictPtr& outerDict,
+                                const std::string& methodIfOmitted = "nelderMead");
 
     const std::string& type() const override { return type_; }
     //  Honoured in `run()` (both back-ends): per evaluation when the case
@@ -122,7 +126,8 @@ public:
     //  dict surgery.  setInitialX is an EXECUTION optimisation only (the
     //  caller announces warm vs cold); values are in USER units, one per
     //  declared variable, clamped-checked against the bounds.
-    void addConstraint(const ConstraintSpec& c) { constraints_.push_back(c); }
+    //  Refused under a method that has no constraints, as a declared one is.
+    void addConstraint(const ConstraintSpec& c);
     void setInitialX(const std::vector<scalar>& x0);
     void setReportFile(const std::string& f) { reportFile_ = f; }
     //  A parent driver (paretoSweep) emits ONE representative result JSON
@@ -250,10 +255,31 @@ private:
 
     bool                    emitJson_ = true;
     DictPtr                 outerDict_;   // kept for the enumeration children
+    std::string             methodIfOmitted_;
     std::vector<std::pair<std::string, scalar>> fixedVars_;
     // The integer-enumeration outer loop (run() dispatches to it when a
     // declared variable carries `integer;`).
     int runIntegerEnumeration();
+    //  The inner driver of one integer value: THIS problem (constraints injected
+    //  after construction and warm starts included) with the value baked in.
+    std::unique_ptr<OptimizationDriver> makeInner(const std::string& path, long v) const;
+    std::unique_ptr<OptimizationDriver> makeInner(
+        const std::vector<std::pair<std::string, scalar>>& fixed) const;
+    //  Several integers (or one with `options { integerSearch ...; }`): every
+    //  combination, or a search from neighbour to neighbour (solver/IntegerSearch.H);
+    //  each combination is one run of this problem's method over the continuous
+    //  variables, started where its neighbour ended.
+    int runIntegerSearch();
+    void solveIntegerTrial(const std::vector<std::size_t>& ints,
+                           const std::vector<std::size_t>& conts,
+                           const std::vector<scalar>& warmX, solver::IntegerTrial& t,
+                           EvaluationLedger& L) const;
+    std::string             intSearch_;             // "" = not declared
+    long                    intEnumerateUpTo_ = 50;
+    int                     intMaxSub_        = 200;
+    int                     intStarts_        = 3;
+    //  No free variable left: one evaluation, judged like any other.
+    int runFixedPoint();
     // Last-run solution (both back-ends; see the public accessors).
     std::vector<scalar>     lastX_;
     scalar                  lastF_ = 0.0;
@@ -291,6 +317,7 @@ private:
     int runInteriorPoint();   // method interiorPoint (OptimizationDriverIP.cpp)
     int runColumnRelaxation();   // method columnRelaxation (OptimizationDriverColumn.cpp, C587 S-B4a)
     bool                    relaxAudit_ = false;   // options.gradientAudit (columnRelaxation)
+    bool                    relaxRowSecant_ = false;   // options.hessian rowSecant (columnRelaxation)
 
     //  One simulator pass -> objective and constraints (SQP sign convention),
     //  shared by runSqp and runInteriorPoint.
@@ -326,6 +353,9 @@ private:
     //  publish it as the final result.
     void replayAtOptimum(const std::vector<scalar>& xUser, bool needPost,
                          const std::string& method);
+    //  The state published is the solution reported: the replay's objective and
+    //  constraints against lastF_ / lastFeasible_; refused when they disagree.
+    void checkReplayAnswer(const SimulationResult& r, const std::string& method) const;
 };
 
 } // namespace Choupo

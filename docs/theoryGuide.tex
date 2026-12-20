@@ -21491,7 +21491,10 @@ geometrically.}
 The multipliers are \emph{shadow prices} --- $\lambda_j$ (or $\mu_k$ for
 an inequality) is the marginal change in the optimal $f$ per unit
 relaxation of its constraint --- which is exactly the sensitivity a
-process engineer wants, so Choupo prints them every iteration.
+process engineer wants, so Choupo prints them every iteration.  They are per
+unit of the constrained response: an \code{equals} row is divided by its
+\code{tol} inside the solver, and its multiplier is divided by \code{tol}
+again before it is printed, so the number does not depend on that scale.
 
 \subsection{From KKT to a quadratic program}
 
@@ -23264,7 +23267,7 @@ named stop, the iterations, the simulator runs and gradient passes, the failed
 evaluations by cause, the barrier parameter and the KKT error at exit, the
 BFGS updates (damped, skipped), the optimum, the \emph{active bounds} with
 their shadow prices in the user's units, and the multipliers of the
-constraints (an inactive row keeps a residue of order $\mu/\text{slack}$,
+constraints, per unit of the response (an inactive row keeps a residue of order $\mu/\text{slack}$,
 said as such).  A run that did not converge says so and exits 1.  Last, the
 caveat: \emph{the optimum is only as valid as the model at that point}.  The
 optimiser moves the case to a state its author did not run; the replay at the
@@ -23331,6 +23334,27 @@ error of the Lagrangian gradient, and $\varepsilon_L/s_d$ with $s_d$ the dual sc
 KKT error $E_0$ (Wächter and Biegler 2006, eq.~5): the part of $E_0$ the gradients cannot
 certify.  The tolerance \code{ipTol} is set above it.
 
+\paragraph{The row secant (opt-in).}\label{sec:column-relaxation-row-secant}
+\code{options \{ hessian rowSecant; \}} replaces the damped BFGS on $\nabla_x\mathcal L$ by one
+symmetric rank-one (SR1) secant for the objective and one for each constraint row, each built
+from that function's own gradient differences, and assembles the Hessian of the Lagrangian with
+the current multipliers:
+\begin{equation}\label{eq:row-secant}
+  W=\sigma H_f+\sum_k\lambda_k H_k ,\qquad
+  H_k\leftarrow H_k+\frac{v_k v_k^{\mathsf T}}{s^{\mathsf T}v_k},\quad
+  v_k=\nabla c_k(x^+)-\nabla c_k(x)-H_k s,\quad s=x^+-x ,
+\end{equation}
+$\sigma$ the weight of the objective.  An update is skipped when
+$|s^{\mathsf T}v_k|<10^{-8}\,\|s\|\,\|v_k\|$ (\cite{NocedalWright}, eq.~6.26).  A function
+whose gradient does not change beyond round-off ($\|v_k\|\le10^{-12}\max|\nabla c_k|$) keeps no
+matrix, so linear rows cost nothing and the log counts the curved functions it found.  The $H_k$
+do not depend on the multipliers, so a change of $\lambda$ between iterations does not enter the
+secant, as it does for one BFGS on $\nabla_x\mathcal L$.  $W$ may be indefinite; the inertia
+correction of the interior-point method handles it.  The default stays \code{bfgs}.  Measured
+on the two small witnesses below with \code{rowSecant}: the same column in both;
+\code{optim13} 22 iterations against 33, \code{optim15} 16 and 11 (loose, tight) against 15
+and 13.  It is not the default because it has been measured on three cases only.
+
 \paragraph{Measured (benzene/toluene, Biegler, Grossmann and Westerberg 1997, Table 17.4).}\cite{BieglerGrossmannWesterberg1997}
 Eight stages, feed 70/30 kmol/h at its bubble point at 1.12~bar over stages 2--7, maximise
 $P_1 - 50R$ with $x_{D,\text{benzene}}\ge 0.95$: $R=0.92870$, $D=59.356$~kmol/h, objective
@@ -23381,6 +23405,16 @@ replay's fingerprint must equal its row's (pass/fail).  Then the signed gap, rel
 minus best enumerated, is printed and not attributed: the relaxed value bounds nothing unless
 the relaxation found its global optimum, which nothing here proves.  Neighbours are evaluated
 serially (one analytic view is recorded per process; a pool is refused).
+
+The stage counts are evaluated outward from the relaxed count, nearest first.  When every
+admissible feed position of a count $N$ has been run and none is feasible, the counts below $N$
+are not run; the log says so and the table lists their rows as skipped.  This is an assumption,
+not a proof.  The feeds are kept in bottom numbering, so a neighbour of $N-1$ stages is a
+neighbour of $N$ with one stage removed above the upper feed, and the assumption is that
+removing a rectifying stage does not make an infeasible position feasible.  The skipped
+positions are not shown infeasible.  The reason for the rule is cost: an infeasible neighbour
+ends in the restoration phase after hundreds to thousands of column solves, a feasible one
+takes a few tens.
 
 \paragraph{Measured neighbourhoods.}  Biegler's problem (above): the stage count is the case's
 (no reflux shares), so the 7- and 9-stage rows are listed and not run; of the three feed
@@ -23447,28 +23481,52 @@ same superstructure stage.
 Res.\ 32 (1993) 2942--2949, problem MT1: Table~VIII p.~2946, Table~XV p.~2948, Table~XVI
 p.~2949).  Benzene/toluene/o-xylene, ideal, at most 40 trays, two feeds, every tray a candidate:
 a 39-stage superstructure, 38 reflux and $2\times37$ feed shares, one pressure (1.2~bar).  The
-objective $R+N_\text{active}$ is the paper's $r+$trays plus one (the reboiler).
+objective $R+N_\text{active}$ is the paper's $r+$trays plus one (the reboiler).  The case runs
+with \code{hessian rowSecant} and \code{maxIter 500}.
 \begin{center}\small
 \begin{tabular}{lccc}
 \hline
- & paper & Choupo, maxIter 100 & maxIter 300\\
+ & paper & Choupo & paper's design in Choupo's model\\
 \hline
-relaxed NLP & 18.647, fractional & 39.071 (limit), fractional, $N^*=37.08$ & 39.652 (no step accepted), $N^*=37.66$\\
-best design, active stages & 30 & 36 & 36\\
-feeds (from the bottom) & 12, 19 & 13, 19 & 13, 20\\
-$r$ & 1.646 & 1.3238 & 1.3135 \\
-objective (paper's form) & 30.646 & 36.324 & 36.314\\
+relaxed NLP (paper's form) & 18.647, fractional & 26.643, fractional, $N^*=25.64$ & --\\
+active stages & 30 & 26 & 30 (fixed)\\
+feeds (from the bottom) & 12, 19 & 11, 15 & 12, 19 (fixed)\\
+$r$ & 1.646 & 1.9076 & 1.6272\\
+objective (paper's form) & 30.646 & 26.908 & 30.627\\
 distillate [kmol/h] & 34.97 & 34.970 & 34.970\\
 \hline
 \end{tabular}
 \end{center}
-The relaxed steps stop at their iteration limit (KKT error 65 and 114 at 100 iterations,
-$\text{cond}(J_s)\approx10^8$, $R$ at its bound), the relaxed answer stays fractional, and every
-neighbour run is feasible with the objective falling by about one per stage removed: the best sits
-on the neighbourhood's lower edge, six stages above the paper's design.  The distillate equals the
-paper's, as the two purities and the feeds force it (a consistency check that holds).  This
-witness shows the method's limit: a neighbourhood of $\pm1$ around an unconverged relaxation
-cannot walk to a distant integer optimum.
+The loose step stops with ``step too small'' at a KKT error of $1.5\cdot10^{-4}$ after 140
+iterations, above the tolerance.  The tight step converges ($E_0=9.6\cdot10^{-6}$, 193
+iterations, 205 column solves, $\mu$ from $10^{-1}$ to $1.8\cdot10^{-6}$); its answer is
+fractional (largest fractional share 0.36), so the integrality Kraemer reports for the tight
+step is not observed here.  With the damped BFGS neither step converged in 100 or in 300
+iterations and the best neighbour was a 36-stage column; that was a failure of the Hessian
+approximation on this problem, not a property of the relaxation.  The neighbourhood is
+evaluated in the order 26, 25, 27, 24: the nine feed positions at 26 and at 27 stages are
+feasible, the nine at 25 stages are infeasible ($r$ at its bound 2), and the 24-stage rows are
+skipped under the assumption of the neighbourhood paragraph.  The run makes 13718 simulator
+passes, 12227 of them in the nine infeasible 25-stage rows and 1113 in the eighteen feasible
+ones; with the 24-stage rows run as well it made 55867.  The best column has 26 stages,
+feeds 11 and 15 from the bottom, $R=1.9076$; the gap to the relaxed value is $-0.265$.  The
+distillate equals the paper's, as the two purities and the feeds force it.
+
+The 26 stages against the paper's 30 are an answer to OUR model's problem, not a better answer
+to the paper's.  Our model has one pressure, 1.2~bar, where the paper has four (1.05 to
+1.25~bar), and the feed temperatures that the catalogue's vapour pressures give at the declared
+vapour fractions are 12 and 18~K below the paper's.  To size that difference, the paper's
+design (30 active stages, feeds 12 and 19 from the bottom) was run in our model as an ordinary
+column with $R$ and $D$ re-optimised: $R=1.6272$ against the paper's 1.646, a difference of
+0.019.  So at the paper's design the two models nearly agree, and inside our model that design
+costs 30.627 against 26.908.  With the feeds at 11 and 15 the least $R$ in our model is 1.6528,
+1.6895, 1.7402, 1.8104, 1.9076 for 30, 29, 28, 27, 26 stages: each stage removed costs less
+than 0.1 in $R$ and saves 1, so the objective falls until the bound $r\le2$ stops it at 26.
+The model difference therefore does not explain the four stages inside our model.  Whether a
+column of fewer than 30 trays with $r\le2$ is feasible in the paper's model is not determined:
+the four pressures are not represented, and the margin at 26 stages (0.09 under the bound) is
+small.  The 26-stage column is the best of the rows that were run; it is not shown to be the
+global optimum of our model either.
 
 \paragraph{What is and is not shown.}  Shown: the relaxed optimum is a KKT point of the
 relaxation to \code{ipTol}, with gradients audited against whole solves; the best ordinary
@@ -23778,6 +23836,60 @@ continuous, with a purity constraint --- in a single run, against
 \code{initialPollSize}, \code{tau}.
 
 % ---------------------------------------------------------------------
+\section{Several integer decisions}\label{sec:integer-search}
+Stages, a feed stage and a number of modules are whole numbers, and a design
+usually holds several at once:
+\begin{equation}
+  \min_{\mathbf{z},\,\xv}\; f(\mathbf{z},\xv)
+  \quad\text{s.t.}\quad \mathbf{g}(\mathbf{z},\xv)\le\mathbf{0},
+  \qquad \mathbf{z}\in\mathbb{Z}^p,\;\;
+  \mathbf{lo}\le\mathbf{z},\xv\le\mathbf{hi}.
+  \label{eq:minlp}
+\end{equation}
+Branch-and-bound and outer approximation solve \eqref{eq:minlp} from its
+relaxation, the same problem with $\mathbf{z}$ real.  A flowsheet has no such
+problem: a column of 17.5 stages cannot be simulated.  (A unit written for it
+can have one: \S\ref{sec:column-relaxation}.)  So \code{sqp},
+\code{interiorPoint} and \code{nelderMead} with several \code{integer}
+variables work on the function that does exist at whole numbers,
+\begin{equation}
+  \varphi(\mathbf{z}) = \min_{\xv}\; f(\mathbf{z},\xv)
+  \quad\text{s.t.}\quad \mathbf{g}(\mathbf{z},\xv)\le\mathbf{0},
+  \label{eq:integer-value-function}
+\end{equation}
+one continuous optimisation per $\mathbf{z}$, each solved once.
+
+\emph{Exhaustive.}  Every $\mathbf{z}$ of the box, up to
+\code{enumerateUpTo} (50) combinations unless asked for.  A combination with
+no state from the common start is tried again from the solution of a solved
+neighbour.
+
+\emph{Neighbourhood.}  From a start, the points $\mathbf{z}\pm s_j\mathbf{e}_j$
+are solved as one block, each started at the centre's $\xv$, and the best one
+becomes the centre.  When none is better the steps $s_j$ (a quarter of each
+range at first) halve; at $s_j=1$ the points
+$\mathbf{z}\pm\mathbf{e}_j\pm\mathbf{e}_k$ are solved too, and when none of
+those is better the start ends.  A feasible converged combination precedes any
+other, then the least violation $h$ (Eq.~\ref{eq:mads-h}).  \code{integerStarts}
+(3) descents are made: the declared \code{initial}, then Halton points.
+
+\emph{What is proved.}  Exhaustive: no other combination is better.
+Neighbourhood: none that differs by one in one or two integers is.  Both rest on
+\eqref{eq:integer-value-function} having been solved, and its solver is local, so
+neither is a global optimum of a nonconvex problem: with no relaxation, local
+optimality means the neighbours that were named \cite{AudetDennis2001Mixed}.
+A combination whose every
+simulation failed has an \emph{unknown} value, not a bad one, and the run counts
+those beside its claim.
+
+\emph{Measured.}  On the column of \code{optim17} (stages 10 to 34, feed stage 3
+to 24, reflux), the neighbourhood search solved 68 of the 550 combinations and
+ended at 18 stages with the feed on 9, the design found by solving all 550.  On a
+pressure vessel with two plate thicknesses in sixteenths of an inch (9801
+combinations) it reached the global optimum, proved to be 6059.7143
+\cite{YangPressureVessel2013}, in 71 subproblems (\code{check\_optimisation\_answers}).  MADS needs fewer simulations there (369
+against 5160 with \code{sqp}) and stopped at 6814.7.
+
 \section{Bayesian optimisation for an expensive simulation}\label{ch:bayesopt}
 
 SQP (§\ref{ch:sqp}) and MADS (§\ref{ch:mads}) spend simulations on
@@ -44915,8 +45027,12 @@ not}\label{sec:fug-limits}
         \emph{vapour} at its dew point $T_{dew}$, the reflux $RD$ is
         liquid there, and $Q_c = R\,D\,(H^{L}_{D}-H^{V}_{D})$ at $T_{dew}$.
         The bottoms leave at their bubble point, and the reboiler duty is
-        the remainder of the column's first-law balance, so the energy
-        closes by construction.
+        the remainder of the column's first-law balance.  The feed enters
+        that balance at its own state: a two-phase feed as $(1-\beta)\,
+        H^{L}(x)+\beta\,H^{V}(y)$ at the flash compositions, not with both
+        phases at the overall $z$.  The remainder absorbs whatever the other
+        terms hold, so the duties are checked against the streams apart from
+        it (\code{check\_package\_inputs}).
   \item \textbf{Constant molar overflow.}  Underwood's derivation assumes
         equal molar latent heats, so the internal $V$ and $L$ do not
         change from stage to stage.  This is the same CMO assumption the
@@ -52196,6 +52312,19 @@ reference list of \cite{AuditNOMAD4}; not read.
 Algorithm for Nonsmooth Optimization)'', arXiv:2009.01037, Table~1. READ:
 CB3, 2 variables, optimal value 2 (the chained form of arXiv:2404.16273
 gives $2(n-1)$). Published optimum of CB3 used by \code{verifyMADS}.
+
+\bibitem{AudetDennis2001Mixed} Audet, C., \& Dennis, J. E., Jr., ``Pattern
+search algorithms for mixed variable programming'', \emph{SIAM J. Optim.}
+\textbf{11}(3), 573--594 (2001). Local optimality over a set of discrete
+neighbours chosen by the user. NOT READ in full (abstract and excerpts); the
+search of this guide is Choupo's own, not theirs.
+
+\bibitem{YangPressureVessel2013} Yang, X.-S., Huyck, C., Karamanoglu, M.,
+\& Khan, N., ``True global optimality of the pressure vessel design problem: a
+benchmark for bio-inspired optimisation algorithms'', \emph{Int. J.
+Bio-Inspired Computation} (2013), arXiv:1403.7793. The optimum
+6059.714335 at thicknesses 0.8125 and 0.4375~in. NOT READ in full (abstract
+and excerpts).
 
 \bibitem{RasmussenWilliams2006} Rasmussen, C. E., \& Williams, C. K. I.,
 \emph{Gaussian Processes for Machine Learning}, MIT Press (2006), chapters 2

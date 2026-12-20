@@ -113,7 +113,8 @@ public:
 
     //  Analytic d ln gamma / dx and d ln gamma / dT (C545; Theory Guide
     //  sec:nrtlDerivatives).  Convention in ActivityModel.H.
-    bool hasAnalyticDerivatives() const override { return true; }
+    //  With ternary terms lnGammaDerivatives differences nG^E: not analytic.
+    bool hasAnalyticDerivatives() const override { return !hasTernaryTerms(); }
     void lnGammaDerivatives(scalar T_K, const sVector& x,
                             sVector& dlng_dn, sVector& dlng_dT) const override;
 

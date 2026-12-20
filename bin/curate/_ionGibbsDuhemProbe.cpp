@@ -90,13 +90,13 @@ std::string esc(const std::string& s)
     return o;
 }
 
-//  A seawater-like multi-ion state, scaled by s.
+//  A seawater-like multi-ion state, scaled by s; electroneutral.
 IonState stateAt(double s)
 {
     IonState st;
     st.name     = {"Na",  "Cl",  "Mg",  "SO4", "K"};
     st.charge   = { 1.0, -1.0,   2.0,  -2.0,  1.0};
-    const std::vector<double> m0 = {0.50, 0.60, 0.05, 0.03, 0.01};
+    const std::vector<double> m0 = {0.50, 0.55, 0.05, 0.03, 0.01};
     st.molality.resize(m0.size());
     double I = 0.0;
     for (std::size_t i = 0; i < m0.size(); ++i)

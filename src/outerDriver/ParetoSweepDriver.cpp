@@ -104,8 +104,10 @@ int ParetoSweepDriver::run()
             + reportFile_ + "'");
 
     // Header: epsilon, achieved objective + tradeoff, variables, status.
-    // Variable names come from the first point's driver (same dict).
-    bool wroteHeader = false;
+    const std::size_t nv = outerDict_->lookupDictList("variables").size();
+    csv << "point,epsilon,objective," << tradeoffPath_;
+    for (std::size_t i = 0; i < nv; ++i) csv << ",x" << i;
+    csv << ",converged,feasible\n";
 
     std::vector<scalar> warmX;          // previous solution (execution aid)
     SimulationResult    representative;
@@ -130,7 +132,7 @@ int ParetoSweepDriver::run()
         // bound injected programmatically, never by dict surgery).
         auto solveAt = [&](bool warm) -> std::unique_ptr<OptimizationDriver>
         {
-            auto drv = std::make_unique<OptimizationDriver>(outerDict_);
+            auto drv = std::make_unique<OptimizationDriver>(outerDict_, "sqp");
             drv->setSimulator(simulator_);
             drv->setFlowsheetDict(flowsheetDict_);
             if (postDict_) drv->setPostDict(postDict_);
@@ -169,20 +171,11 @@ int ParetoSweepDriver::run()
             }
         }
 
-        if (!wroteHeader)
-        {
-            csv << "point,epsilon,objective," << tradeoffPath_;
-            const std::size_t nv = drv ? drv->solutionX().size() : 0;
-            for (std::size_t i = 0; i < nv; ++i) csv << ",x" << i;
-            csv << ",converged,feasible\n";
-            wroteHeader = true;
-        }
-
         csv << k << "," << eps;
         if (drv)
         {
             const bool conv = drv->solutionConverged();
-            const bool feas = drv->solutionFeasible();
+            bool       feas = drv->solutionFeasible();
             // The achieved tradeoff value at the optimum, read from the
             // final replayed result (the solver's own state).
             scalar tradeVal = std::numeric_limits<scalar>::quiet_NaN();
@@ -195,8 +188,22 @@ int ParetoSweepDriver::run()
                 }
                 catch (const std::exception&) {}
             }
+            //  The bound is read again on the state published: a point that
+            //  misses it, or does not publish it, is not on the front.
+            const scalar over = epsCon.op == ConstraintSpec::Op::AtMost
+                              ? tradeVal - eps : eps - tradeVal;
+            if (feas && !(over <= std::max(1.0e-3 * std::abs(eps), epsCon.tol)))
+            {
+                std::cout << "  [pareto] point " << k << ": " << tradeoffPath_ << " = "
+                          << tradeVal << " does not meet " << epsCon.opWord() << " "
+                          << eps << " -- marked infeasible\n";
+                feas = false;
+            }
             csv << "," << drv->solutionF() << "," << tradeVal;
-            for (scalar x : drv->solutionX()) csv << "," << x;
+            for (std::size_t i = 0; i < nv; ++i)
+                csv << "," << (i < drv->solutionX().size()
+                               ? drv->solutionX()[i]
+                               : std::numeric_limits<scalar>::quiet_NaN());
             csv << "," << (conv ? 1 : 0) << "," << (feas ? 1 : 0);
             if (conv) ++nConverged;
             if (feas) ++nFeasible;
@@ -211,7 +218,11 @@ int ParetoSweepDriver::run()
             }
         }
         else
-            csv << ",nan,nan,0,0";
+        {
+            csv << ",nan,nan";
+            for (std::size_t i = 0; i < nv; ++i) csv << ",nan";
+            csv << ",0,0";
+        }
         csv << "\n";
     }
     csv.close();

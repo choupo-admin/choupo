@@ -150,6 +150,10 @@ UNIQUAC::UNIQUAC(const DictPtr& dict, const std::vector<std::string>& names)
         if (i == j)
             throw std::runtime_error("UNIQUAC: pair refers to same component '"
                 + ni + "' (" + src + ")");
+        if (covered[i*n_ + j])
+            throw std::runtime_error("UNIQUAC: the pair " + ni + "-" + nj
+                + " is declared twice (" + src + "); the parameters used would"
+                " depend on the order of the declarations.  Keep one.");
         aMat_[i*n_ + j] = p->lookupScalarOrDefault("a_ij", 0.0);
         aMat_[j*n_ + i] = p->lookupScalarOrDefault("a_ji", 0.0);
         bMat_[i*n_ + j] = p->lookupScalarOrDefault("b_ij", 0.0);
@@ -165,8 +169,14 @@ UNIQUAC::UNIQUAC(const DictPtr& dict, const std::vector<std::string>& names)
         {
             applyPair(p, "inline");
             PairResolution r{ "UNIQUAC", p->lookupWord("i"), p->lookupWord("j"), pairSourceOf(p).first,
-                              pairSourceOf(p).second, pairSourceOf(p).first == "inline" ? "" : pairSourceOf(p).second };
+                              pairSourceOf(p).second, pairSourceOf(p).first == "inline" ? "" : declaredProvSource(p, pairSourceOf(p).second) };
             r.set = p->lookupWordOrDefault("resolvedSet", "");
+            if (const DictPtr prov = declaredProvenance(p))
+            {
+                fillPairAudit(r, prov, r.i + "-" + r.j, r.status == "standard");
+                spanGuard_.add("UNIQUAC", findIndex(names, r.i), findIndex(names, r.j),
+                               r.i + "-" + r.j, r);
+            }
             recordPair(std::move(r));
         }
 

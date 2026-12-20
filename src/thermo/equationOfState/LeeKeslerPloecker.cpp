@@ -257,7 +257,10 @@ LeeKeslerPloecker::LeeKeslerPloecker(const DictPtr& dict,
                       " cubic's convention, which this model does not use");
             kappa_[a*n_ + b] = k;
             kappa_[b*n_ + a] = k;
-            declared.insert({std::min(a, b), std::max(a, b)});
+            if (!declared.insert({std::min(a, b), std::max(a, b)}).second)
+                throw std::runtime_error("LeeKeslerPloecker: the pair " + iName
+                    + "-" + jName + " is declared twice in binaryInteractions."
+                      "  Keep one.");
             if (thermoAnnounce()
                 && AdvisoryLog::instance().add("thermo", "info",
                        "kappa(" + iName + "," + jName + ")",

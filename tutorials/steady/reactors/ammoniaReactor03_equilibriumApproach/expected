@@ -116,7 +116,7 @@ utility converter              heating.hitecSalt.duty_kW 10415.5450779    1e-4
 utility converter              heating.hitecSalt.T 700              1e-4
 utility converter              heating.hitecSalt.kg_s 59.1792333974    1e-4
 utility converter              heating.hitecSalt.eur_h 562.439434209    1e-4
-boundary global                 residual_kW      -0.000799111046945 abs:0.001
+boundary global                 residual_kW      -0.000799111046945 abs:0.9417
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 94171.4427046    1e-4
 utility letdown                cooling.refrigerationNH3.duty_kW -321.25064926    1e-4

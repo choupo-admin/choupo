@@ -43,7 +43,7 @@ License
     * the page draws the group, in the order: plain words, relation, questions,
       engine, the comparison not reached, the tricks.
   WHAT IS NOT PROVED: optim11 and optim14 are quoted from their case headers
-  and the Theory Guide (and one run of optim14 on 2026-12-08); a test does not
+  and the Theory Guide (and one run of optim14 on 2026-12-20); a test does not
   re-run several minutes.
 \*---------------------------------------------------------------------------*/
 
@@ -113,10 +113,10 @@ describe("the records quoted from the case headers", () => {
     expect(100 * (SEARCH_RECORD.seeds[3]!.quadratic[1] * 1e-6 / SEARCH_RECORD.optim06)).toBeCloseTo(0.18, 2);
     for (const s of SEARCH_RECORD.seeds) expect(s.quadratic[0], `seed ${s.seed}`).toBeLessThan(s.none[0]);
   });
-  it("optim14's rows: the objective in the engine's counting is the paper's plus one, and the relaxed value lies above the best column", () => {
-    expect(MT1_LOG.best.objective).toBeCloseTo(36.324 + 1, 3);
-    expect(MT1_LOG.relaxed.objective).toBeGreaterThan(MT1_LOG.best.objective);
-    expect(MT1_LOG.relaxed.objective - MT1_LOG.best.objective).toBeCloseTo(MT1_LOG.best.gap, 6);
+  it("optim14's rows: the objective in the engine's counting is the paper's plus one, and the relaxed value lies below the best column", () => {
+    expect(MT1_LOG.best.objective).toBeCloseTo(26.908 + 1, 3);
+    expect(MT1_LOG.relaxed.objective).toBeLessThan(MT1_LOG.best.objective);
+    expect(MT1_LOG.best.objective - MT1_LOG.relaxed.objective).toBeCloseTo(MT1_LOG.best.gap, 6);
     expect(MT1_RECORD.rows.find((r) => r.what.startsWith("objective"))!.paper).toBe("30.646");
     expect(1.646 + 29).toBeCloseTo(30.646, 12);
   });

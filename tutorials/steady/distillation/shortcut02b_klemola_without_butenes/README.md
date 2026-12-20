@@ -16,7 +16,7 @@ feed temperature (329.5214 K), UNIFAC + SRK thermodynamics, keys and `refluxRati
 | N (Gilliland, at R = 11.44) | 113.06 theoretical stages |
 | feed stage (Kirkbride) | 97.24 from the top |
 | alpha(LK/HK) at the feed bubble point (329.26 K) | 1.3181 |
-| condenser / reboiler duty | 8498 / 8270 kW |
+| condenser / reboiler duty | 8498 / 8273 kW |
 | mass closure / element closure | 100.000 % / 0.0000 % |
 
 Compare column14: 74 real trays + reboiler at E_MV = 1.191 (about 88 theoretical-equivalent), feed on stage 37.

@@ -110,6 +110,9 @@ inline std::vector<ConstraintSpec> parseConstraints(const DictPtr& d,
             throw std::runtime_error(who + ": each constraint needs EXACTLY"
                 " one of atMost / atLeast / equals (on '" + con.path + "')");
         con.tol = c->lookupScalarOrDefault("tol", 1.0e-4);
+        if (!(con.tol > 0.0))
+            throw std::runtime_error(who + ": constraint on '" + con.path
+                + "': `tol` must be positive (it divides the equality residual)");
         out.push_back(std::move(con));
     }
     return out;

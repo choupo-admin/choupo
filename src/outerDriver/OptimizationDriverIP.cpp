@@ -278,6 +278,7 @@ void OptimizationDriver::replayAtOptimum(const std::vector<scalar>& xUser, bool 
         for (auto& pp : chain) PostProcessor::runOrThrow(*pp, finalResult);
     }
     checkReplayClosure(finalResult);
+    checkReplayAnswer(finalResult, method);
     setFinalResult(finalResult);
     if (emitJson_) emitResultJson(std::cout, finalResult);
 }
@@ -493,7 +494,8 @@ int OptimizationDriver::runInteriorPoint()
     std::cout << "  Lagrange multipliers (shadow prices):\n";
     for (std::size_t e = 0; e < nEq && e < R.lambda.size(); ++e)
         std::cout << "    " << constraints_[eqIdx[e]].path << "  (equality)    lambda = "
-                  << std::scientific << std::setprecision(4) << R.lambda[e] << "\n";
+                  << std::scientific << std::setprecision(4)
+                  << R.lambda[e] / constraints_[eqIdx[e]].tol << "\n";   // per unit of rhs, not of the scaled row
     for (std::size_t q = 0; q < nIneq && nEq + q < R.lambda.size(); ++q)
     {
         const auto& c = constraints_[ineqIdx[q]];
@@ -529,7 +531,11 @@ int OptimizationDriver::runInteriorPoint()
         std::cerr << "[evaluation pool] interiorPoint: largest jacobianThreads seen inside a child "
                   << childJacobianThreadsMax_ << " (per-child cap " << poolChildCap_ << ")\n";
     replayAtOptimum(lastX_, needPost, "interiorPoint");
-    return converged ? 0 : 1;
+    if (converged && !lastFeasible_)
+        std::cout << "  *** The iteration met `ipTol`, but the constraints are violated by "
+                  << std::scientific << std::setprecision(2) << R.constraintViolation
+                  << ": this is not a solution.  Lower `ipTol`. ***\n";
+    return (converged && lastFeasible_) ? 0 : 1;
 }
 
 } // namespace Choupo

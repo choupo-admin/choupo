@@ -30,6 +30,7 @@ License
 #include "NeufeldOmega.H"
 #include "core/Advisory.H"
 #include "thermo/Component.H"
+#include "thermo/PropertyDomainError.H"
 
 #include <cmath>
 #include <string>
@@ -62,8 +63,25 @@ scalar ChungViscosity::kernel(scalar M, scalar Tc, scalar Pc, scalar w, scalar T
     return eta_uP * 1.0e-7;                          // 1 μP = 1e-7 Pa·s
 }
 
+std::string ChungViscosity::unavailableReason(const Component& c) const
+{
+    std::string miss;
+    auto need = [&](scalar v, const char* what)
+    {
+        if (!(std::isfinite(v) && v > 0.0)) miss += (miss.empty() ? "" : ", ") + std::string(what);
+    };
+    need(c.MW(), "MW"); need(c.Tc(), "Tc"); need(c.Pc(), "Pc");
+    return miss.empty() ? "" : "the record carries no " + miss;
+}
+
 scalar ChungViscosity::viscosityGasPure(const Component& c, scalar T) const
 {
+    //  A missing Pc reads 0 and gave Vc = inf, viscosity 0, and through Wilke
+    //  a ZERO viscosity and conductivity for the whole gas (2026-12-20).
+    if (const std::string why = unavailableReason(c); !why.empty())
+        throw PropertyDomainError(PropertyDomainError::Kind::missingDatum,
+            "Chung gas viscosity: component '" + c.name() + "' is present in the gas"
+            " and " + why + ".  Add the critical constants to the component record.");
     //  ANNOUNCED, not commented (2026-09-05).  The two departures from the
     //  1988 paper below are facts about THIS run's answer for THIS component,
     //  so they ride the AdvisoryLog into the result JSON and the end-of-run
