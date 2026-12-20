@@ -287,6 +287,11 @@ ENTRIES = [
        [PY, "bin/curate/c633_water_saturation.py", "--check"], "build",
        note="C633 criterion 6 (A2, A4): recorded native runs of the steam tables' saturation line the chapters "
             "fault-diagnosis and utilities-heat-quality read at the position of a control; needs the built engine"),
+    _e("machineStagesTable", ["gui/src/case/machineStagesTable.json"],
+       [PY, "bin/curate/c1004_stage_runs.py"],
+       [PY, "bin/curate/c1004_stage_runs.py", "--check"], "build",
+       note="C1004 S1b: recorded native runs of the three stages0N cases (N stages, stage efficiency sweep, "
+            "intercooling sweep) the chapter machine-stages reads; needs the built engine"),
     _e("bjerrumDaviesRecorded", ["gui/src/ui/methods/bjerrumDaviesRecorded.json"],
        [PY, "bin/curate/c633_davies_rows.py"],
        [PY, "bin/curate/c633_davies_rows.py", "--check"], "build",
