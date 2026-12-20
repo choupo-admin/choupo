@@ -10955,7 +10955,8 @@ if [ "$#" -eq 0 ]; then
     #  gate passed it).  Reads the result blocks this walk printed (every
     #  solved phaseSplitScan point, every single-phase flash outlet) and asks
     #  the engine's own Michelsen test about each phase against liquid and
-    #  vapour trials.  Proves itself on the C1002 sabotage in a private copy.
+    #  vapour trials.  Proves itself on a synthetic single vapour written
+    #  over a correct point of the witness (no engine defect needed).
     #  Nightly tier: 170 s standalone on four workers.
     if nightly_defer check_phase_stability; then
         :

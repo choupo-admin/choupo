@@ -62,14 +62,17 @@ measured tm and the reason.  A pinned case that stops failing, fails at more
 points or fails deeper is a FAILURE (the pin is re-measured, never widened
 silently).  No case, golden or source file is changed by this gate.
 
-SELFTEST (run with the gate, and alone by --selftest).  A private copy of
-`steamDistillation01_benzene_water` has its fine scan extended from 342.8 K
-to 343.6 K (40 added points).  The engine publishes some of them as a single
-vapour of the feed composition and the rest as the correct vapour over the
-water-rich liquid (which ones depends on the grid: the search is
-path-dependent).  The gate must reprove EXACTLY the single-vapour points, by
-count and by temperature, naming the case, the temperature, the phase and
-tm, reprove none of the vapour-liquid points, and pass the shipped case.
+SELFTEST (run with the gate, and alone by --selftest), two arms on
+`steamDistillation01_benzene_water`.  SYNTHETIC, the proof: in the result
+text of the shipped witness one correct vapour-over-liquid point is replaced
+by a single vapour of the feed composition at the same T and P; the gate
+must reprove exactly that phase, by a liquid trial with a negative tm, and
+nothing else.  It depends on no engine defect.  ENGINE, informative: a
+private copy has its fine scan extended from 342.8 K to 343.6 K (40 added
+points); every single vapour the engine publishes there must be reproved and
+no vapour-over-liquid point may be.  How many there are is printed, not
+asserted (12 on 2026-12-20; none once C1002 is fixed).  The shipped case
+must pass as it is.
 """
 
 import concurrent.futures
@@ -309,60 +312,91 @@ def build_probe(directory):
 
 
 def selftest(probe):
-    """The C1002 sabotage on a private copy, and the shipped twin.  Returns (failures, sentence)."""
+    """Two arms on the witness.  Returns (failures, sentence).
+
+    SYNTHETIC (the proof; it does not depend on any engine defect).  In the
+    result text of the SHIPPED witness, one correct vapour-over-liquid point
+    of `boil_atm` is replaced by a single vapour of the feed composition at
+    the same T and P.  The gate must reprove exactly that phase, against a
+    liquid trial, with a negative tm, and nothing else.
+
+    ENGINE (informative; C1002).  The fine scan is extended to 343.6 K in a
+    private copy.  Every single vapour the engine publishes there must be
+    reproved and no vapour-over-liquid point may be.  The count of single
+    vapours is printed, never asserted: it is 12 of 40 on 2026-12-20 and
+    will be 0 once C1002 is fixed.
+    """
     fails = []
     with gatekit.probe_copy(WITNESS, keep_library=True) as dst:
         code, txt = gatekit.run(gatekit.binary("choupoProps"), dst, timeout=600, inside=True)
-        if code != 0:
+        if code != 0 or RESULT.search(txt) is None:
             return ["selftest: the shipped witness did not run"], ""
         twin = judge_text(probe, WITNESS, dst, txt, {})
         if twin["error"] or twin["bad"] or not twin["tests"]:
             fails.append("selftest: the shipped witness must be judged clean, got %s"
                          % (twin["error"] or [bad_line(WITNESS, t) for t in twin["bad"]][:3]
                             or "no test at all"))
+
+        #  ---- the synthetic arm
+        result = json.loads(RESULT.search(txt).group(1))
+        scan = [x for x in result["phaseSplitScans"] if x.get("op") == "boil_atm"][0]
+        two = [p for p in scan["points"]
+               if p.get("solved") and sorted(p.get("phases") or {}) == ["L1", "V"]]
+        if not two:
+            return fails + ["selftest: the shipped `boil_atm` publishes no vapour-over-liquid point"
+                            " to replace"], ""
+        pt = two[-1]
+        feed = scan["feed"]
+        total = sum(feed.values())
+        pt["phases"] = {"V": {"amount": 1.0, "x": {c: v / total for c, v in feed.items()}}}
+        forged = RESULT.sub(lambda _: "<<<Choupo:result-begin>>>\n" + json.dumps(result)
+                            + "\n<<<Choupo:result-end>>>", txt, count=1)
+        syn = judge_text(probe, WITNESS, dst, forged, {})
+        want = "boil_atm T = %.6g K, P = %.6g Pa, phase V" % (pt["T"], pt["P"])
+        if syn["error"]:
+            fails.append("selftest: the forged result text was not read: " + syn["error"])
+        elif not (len(syn["bad"]) == 1 and syn["bad"][0][0] == want and syn["bad"][0][1] == "L"
+                  and syn["bad"][0][2] < 0.0):
+            fails.append("selftest: a single vapour of the feed composition written over the correct"
+                         " point `%s` must be reproved, that phase only, by a liquid trial with a"
+                         " negative tm; the gate reproved %s"
+                         % (want, [(t[0], t[1], t[2]) for t in syn["bad"]][:4] or "nothing"))
+        else:
+            line = bad_line(WITNESS, syn["bad"][0])
+            for word in (WITNESS, "T = ", "phase V", "tm = -"):
+                if word not in line:
+                    fails.append("selftest: the failure line must name the case, T, the phase and"
+                                 " tm: " + line)
+        syn_tm = syn["bad"][0][2] if syn["bad"] else float("nan")
+
+        #  ---- the engine arm
         gatekit.edit(dst / "system" / "propsDict", "to 342.8 K;  n 41;", "to 343.6 K;  n 81;")
         code, txt = gatekit.run(gatekit.binary("choupoProps"), dst, timeout=600, inside=True)
         sab = judge_text(probe, WITNESS, dst, txt, {})
     if sab["error"]:
-        return fails + ["selftest: the sabotaged copy was not read: " + sab["error"]], ""
+        return fails + ["selftest: the extended copy was not read: " + sab["error"]], ""
     hit = [t for t in sab["bad"] if t[0].startswith("boil_atm T") and t[0].endswith("phase V")
            and t[1] == "L"]
     temps = sorted(float(re.search(r"T = ([\d.]+) K", t[0]).group(1)) for t in hit)
-    if not hit:
-        fails.append("selftest: the scan extended to 343.6 K publishes the C1002 vapour and the gate"
-                     " did NOT reprove it (%d unstable tests in all)" % len(sab["bad"]))
-        return fails, ""
     if len(hit) != len(sab["bad"]):
-        fails.append("selftest: the sabotage must reprove the vapour of `boil_atm` only, and it"
-                     " also reproved %s" % [t[0] for t in sab["bad"] if t not in hit][:3])
-    if not (temps[0] > 342.8 and temps[-1] <= 343.6 + 1e-9):
-        fails.append("selftest: the reproved points must lie in the extension (342.8, 343.6] K,"
-                     " got %.2f..%.2f K" % (temps[0], temps[-1]))
-    #  EXACTLY the points the engine published as a single vapour, no more and
-    #  no fewer (measured 2026-12-20 on this grid: 12 of the 40 points of the
-    #  extension, 342.82-343.02 K and 343.60 K; the other 28 are the correct
-    #  vapour over the water-rich liquid, and none of those may be reproved).
+        fails.append("selftest: the extended scan may have only single vapours of `boil_atm` reproved,"
+                     " and the gate also reproved %s" % [t[0] for t in sab["bad"] if t not in hit][:3])
     scan = [x for x in json.loads(RESULT.search(txt).group(1))["phaseSplitScans"]
             if x.get("op") == "boil_atm"][0]
     ext = [p for p in scan["points"] if p["T"] > 342.8 + 1e-9 and p.get("solved")]
     single = sorted(p["T"] for p in ext if list(p.get("phases") or {}) == ["V"])
-    if not single or len(single) == len(ext):
-        fails.append("selftest: the extension must publish both single vapours and vapour-liquid"
-                     " points, got %d single of %d" % (len(single), len(ext)))
     if [round(t, 6) for t in temps] != [round(t, 6) for t in single]:
         fails.append("selftest: the engine published %d single-vapour points in the extension (%s) and"
                      " the gate reproved %d (%s): the two lists must be the same"
                      % (len(single), single, len(temps), temps))
-    line = bad_line(WITNESS, hit[0])
-    for word in (WITNESS, "T = ", "phase V", "tm = -"):
-        if word not in line:
-            fails.append("selftest: the failure line must name the case, T, the phase and tm: " + line)
-    sentence = ("sabotage C1002 (the witness's fine scan extended to 343.6 K in a private copy):"
-                " of its %d added points the engine publishes %d as a single vapour (%.2f to %.2f K) and"
-                " %d as vapour over liquid; the gate reproves exactly those %d (liquid trial, deepest"
-                " tm %.4f) and none of the others; the shipped witness clean on %d tests"
-                % (len(ext), len(single), temps[0], temps[-1], len(ext) - len(single), len(hit),
-                   min(t[2] for t in hit), twin["tests"]))
+    sentence = ("synthetic sabotage (a single vapour of the feed composition written over the correct"
+                " vapour-liquid point of the shipped witness at %.6g K): exactly that phase reproved,"
+                " liquid trial, tm %.4f; engine arm (C1002, the fine scan extended to 343.6 K in a"
+                " private copy): of %d added points the engine publishes %d as a single vapour and %d"
+                " as vapour over liquid, the gate reproves exactly the %d%s; the shipped witness clean"
+                " on %d tests"
+                % (pt["T"], syn_tm, len(ext), len(single), len(ext) - len(single), len(hit),
+                   (" (deepest tm %.4f)" % min(t[2] for t in hit)) if hit else "", twin["tests"]))
     return fails, sentence
 
 

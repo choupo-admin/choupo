@@ -1985,8 +1985,13 @@ and cannot be asked about a vapour, hence the probe.  A pass is a search over
 the test's starts, not a proof.  Not read: column stages, decanters, sector
 flowsheets, solid phases, reactive and electrolyte packages.  A case it
 reproves is pinned BY NAME in the gate's `KNOWN_OPEN` with its measured tm;
-the gate changes no case.  Its selftest extends the witness's scan into the
-C1002 window in a private copy and must go red there.
+the gate changes no case.  Its selftest has two arms: a SYNTHETIC one (a
+single vapour of the feed composition written over a correct vapour-liquid
+point of the witness's result text must be reproved, that phase only), which
+depends on no engine defect, and an informative ENGINE one (the witness's
+scan extended into the C1002 window in a private copy: every single vapour
+the engine publishes there is reproved and no vapour-liquid point is; their
+number is printed, not asserted).
 
 ### A RELIEF VALVE IS A SIZED ITEM OF THE UNIT IT PROTECTS (2026-10-11, DEV.md 4c C62, on a stated default)
 
