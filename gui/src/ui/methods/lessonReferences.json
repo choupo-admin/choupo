@@ -6249,6 +6249,26 @@
     "heat-pump-cycle": {
       "references": [
         {
+          "text": "European Parliament and Council (2024). Regulation (EU) 2024/573 of 7 February 2024 on fluorinated greenhouse gases, amending Directive (EU) 2019/1937 and repealing Regulation (EU) No 517/2014. Official Journal of the European Union L, 2024/573, 20.2.2024; with the corrigendum of 24.3.2025 (OJ L, 2025/90271).",
+          "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+          "note": "The law the steps on the choice of fluid quote: the potentials of the annexes, the quota of Annex VII and the prohibitions of Annex IV; every row of the dated reading carries its article or annex point.",
+          "verified": {
+            "method": "official",
+            "evidence": "Publications Office XHTML of the Official Journal act (CELEX 32024R0573) and the consolidated text 02024R0573-20240220 version 000.005 read in full, and the corrigendum 32024R0573R(05) read in full; every quoted row compared with the text (C1011 L1)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "International Electrotechnical Commission (2024). IEC 60335-2-40:2024 (Edition 8.0, corrected version 2026-11), Household and similar electrical appliances - Safety - Part 2-40: Particular requirements for electrical heat pumps, air-conditioners and dehumidifiers.",
+          "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60335-2-40%7Bed8.0%7Db.pdf",
+          "note": "The product safety standard for heat pumps; only the foreword and the scope of the publisher's free preview are quoted.",
+          "verified": {
+            "method": "official",
+            "evidence": "the publisher's free preview of edition 8.0 fetched and read: foreword and scope sentence quoted in the dated reading; the edition 7.0 preview read for its list of technical changes (C1011 L1)",
+            "date": "2026-12-20"
+          }
+        },
+        {
           "text": "Gao, K.; Wu, J.; Bell, I. H.; Harvey, A. H.; Lemmon, E. W. (2023). A Reference Equation of State with an Associating Term for the Thermodynamic Properties of Ammonia. Journal of Physical and Chemical Reference Data 52, 013102.",
           "doi": "10.1063/5.0128269",
           "note": "The reference equation of state of ammonia the cycle runs on; cited as the source of the fluid's properties, not of the cycle relations.",
@@ -6271,6 +6291,16 @@
     },
     "cold-from-heat": {
       "references": [
+        {
+          "text": "European Parliament and Council (2024). Regulation (EU) 2024/573 of 7 February 2024 on fluorinated greenhouse gases. Official Journal of the European Union L, 2024/573, 20.2.2024; with the corrigendum of 24.3.2025.",
+          "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+          "note": "The rules on the global warming potential of fluorinated gases, read in the heat-pump chapter as a dated reading; water and the absorption pairs are not among its fluorinated gases.",
+          "verified": {
+            "method": "official",
+            "evidence": "Publications Office XHTML of the act and the consolidated text read in full (C1011 L1, record carried to cold-from-heat)",
+            "date": "2026-12-20"
+          }
+        },
         {
           "text": "IAPWS (2012). R7-97(2012): Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam. International Association for the Properties of Water and Steam.",
           "url": "https://iapws.org/technical-guidance/release/IF97-Rev",

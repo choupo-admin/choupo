@@ -588,7 +588,7 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
     title: "Utility levels",
     body: "Q_H,min and Q_C,min are total duties at the two extremes. Which "
       + "services supply them (a lower-pressure steam placed against the "
-      + "grand composite, cooling water before a refrigerant) is a further "
+      + "grand composite, cooling water before a {@refrigerant|refrigerant}) is a further "
       + "targeting step this pass does not take. The separate "
       + "utility-allocation report picks a catalogue service per duty under "
       + "an approach of its own; that is a different question with its own "

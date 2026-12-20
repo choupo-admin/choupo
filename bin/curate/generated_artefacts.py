@@ -349,6 +349,12 @@ ENTRIES = [
        note="C560: the five tables of the Theory Guide chapter ch:column-network, "
             "from gui/src/case/columnNetworkRecorded.json; a re-record of the "
             "engine runs cannot leave the guide on the old numbers"),
+    _e("refrigerantLawTex", ["docs/theoryGuide-refrigerantLawTables.tex"],
+       [PY, "bin/curate/c1011_law_tex.py"],
+       [PY, "bin/curate/c1011_law_tex.py", "--check"], "pre",
+       note="C1011 L1: the law tables of the Theory Guide subsection sec:refrigerant-law, "
+            "from the dated reading gui/src/case/refrigerantLaw.json; an amendment of the "
+            "file cannot leave the guide on the old dates"),
     _e("unitAcceptanceTex", ["docs/theoryGuide-unitAcceptanceTable.tex"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py", "--check"], "build",

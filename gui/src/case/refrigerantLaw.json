@@ -1,0 +1,1095 @@
+{
+ "readOn": "2026-12-20",
+ "title": "Which working fluids the law admits in a heat pump: a dated reading",
+ "note": "A reading of the texts on the read-on date. Laws change: check the consolidated text before relying on a date. The Official Journal act with its corrigendum binds; the consolidated text is a reading aid.",
+ "sources": [
+  {
+   "id": "reg-2024-573",
+   "title": "Regulation (EU) 2024/573 of the European Parliament and of the Council of 7 February 2024 on fluorinated greenhouse gases, amending Directive (EU) 2019/1937 and repealing Regulation (EU) No 517/2014",
+   "citation": "OJ L, 2024/573, 20.2.2024",
+   "eli": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "readOn": "2026-12-20",
+   "readAs": "full text, English, Official Journal act (Publications Office XHTML of CELEX 32024R0573) and the consolidated text",
+   "kind": "primary",
+   "versionRead": "02024R0573-20240220 -- 000.005",
+   "versionUrl": "https://publications.europa.eu/resource/celex/02024R0573-20240220",
+   "versionNote": "The consolidated text states of itself: \"This text is meant purely as a documentation tool and has no legal effect.\"  The Official Journal act with its corrigendum is what binds.",
+   "corrigenda": [
+    {
+     "celex": "32024R0573R(01)",
+     "date": "2024-02-28",
+     "read": false
+    },
+    {
+     "celex": "32024R0573R(02)",
+     "date": "2024-04-25",
+     "read": false
+    },
+    {
+     "celex": "32024R0573R(03)",
+     "date": "2024-11-19",
+     "read": false
+    },
+    {
+     "celex": "32024R0573R(04)",
+     "date": "2024-12-17",
+     "read": false
+    },
+    {
+     "celex": "32024R0573R(05)",
+     "date": "2025-03-24",
+     "read": true,
+     "ref": "OJ L, 2025/90271",
+     "eli": "https://data.europa.eu/eli/reg/2024/573/corrigendum/2025-03-24/oj",
+     "touches": [
+      "Annex IV, point 7(d)",
+      "Article 13(19)",
+      "Article 10(1)",
+      "Article 13(6)"
+     ]
+    },
+    {
+     "celex": "32024R0573R(06)",
+     "date": "2025-05-07",
+     "read": false
+    },
+    {
+     "celex": "32024R0573R(07)",
+     "date": "2025-06-18",
+     "read": false
+    },
+    {
+     "celex": "32024R0573R(08)",
+     "date": "2025-07-01",
+     "read": false
+    },
+    {
+     "celex": "32024R0573R(09)",
+     "date": "2026-02-04",
+     "read": false
+    }
+   ],
+   "amendingActs": [],
+   "listedBy": "Publications Office SPARQL endpoint, resource_legal_id_celex of the works whose CELEX begins 32024R0573R or 02024R0573, on the read-on date"
+  },
+  {
+   "id": "iec-60335-2-40-ed8",
+   "title": "IEC 60335-2-40, Edition 8.0 (2024-12; corrected version 2026-11), Household and similar electrical appliances -- Safety -- Part 2-40: Particular requirements for electrical heat pumps, air-conditioners and dehumidifiers",
+   "citation": "IEC 60335-2-40:2024",
+   "eli": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60335-2-40%7Bed8.0%7Db.pdf",
+   "readOn": "2026-12-20",
+   "readAs": "the publisher's free preview: foreword and scope only",
+   "kind": "primary",
+   "versionRead": "Edition 8.0 2024-12, corrected version 2026-11",
+   "versionUrl": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60335-2-40%7Bed8.0%7Db.pdf",
+   "versionNote": "Clauses and annexes after the scope are outside the preview.",
+   "corrigenda": [],
+   "amendingActs": []
+  },
+  {
+   "id": "iec-60335-2-40-ed7",
+   "title": "IEC 60335-2-40, Edition 7.0 (2022-05), same title",
+   "citation": "IEC 60335-2-40:2022",
+   "eli": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60335-2-40%7Bed7.0%7Db.pdf",
+   "readOn": "2026-12-20",
+   "readAs": "the publisher's free preview: foreword and scope only",
+   "kind": "primary",
+   "versionRead": "Edition 7.0 2022-05",
+   "versionUrl": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60335-2-40%7Bed7.0%7Db.pdf",
+   "versionNote": "Cancelled and replaced by edition 8.0 (see its foreword).",
+   "corrigenda": [],
+   "amendingActs": []
+  }
+ ],
+ "rows": [
+  {
+   "id": "iv-7a",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 7(a)",
+   "quote": "Chillers that contain, or whose functioning relies upon: (a) HFCs with GWP of 2 500 or more except equipment intended for application designed to cool products to temperatures below – 50 °C;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "chiller",
+   "circuit": null,
+   "capacity": null,
+   "limit": {
+    "type": "hfcGwpAtLeast",
+    "gwp": 2500
+   },
+   "safetyException": "coolBelowMinus50",
+   "date": "2020-01-01",
+   "annexHeading": "Stationary chillers"
+  },
+  {
+   "id": "iv-7b",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 7(b)",
+   "quote": "(b) fluorinated greenhouse gases with a GWP of 150 GWP or more for chillers up to and including a rated capacity of 12 kW, except if required to meet safety requirements at the site of operation;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "chiller",
+   "circuit": null,
+   "capacity": {
+    "maxIncl": 12
+   },
+   "limit": {
+    "type": "gwpAtLeast",
+    "gwp": 150
+   },
+   "safetyException": "site",
+   "date": "2027-01-01",
+   "annexHeading": "Stationary chillers",
+   "quoteNote": "Printed so in the Official Journal and in the consolidated text (\"150 GWP or more\")."
+  },
+  {
+   "id": "iv-7c",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 7(c)",
+   "quote": "(c) fluorinated greenhouse gases for chillers up to and including a rated capacity of 12 kW, except if required to meet safety requirements at the site of operation;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "chiller",
+   "circuit": null,
+   "capacity": {
+    "maxIncl": 12
+   },
+   "limit": {
+    "type": "anyFluorinated"
+   },
+   "safetyException": "site",
+   "date": "2032-01-01",
+   "annexHeading": "Stationary chillers"
+  },
+  {
+   "id": "iv-7d",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 7(d)",
+   "quote": "(d) fluorinated greenhouse gases with a GWP of 750 or more for chillers above a rated capacity of 12 kW, except if required to meet safety requirements at the site of operation.",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "chiller",
+   "circuit": null,
+   "capacity": {
+    "minExcl": 12
+   },
+   "limit": {
+    "type": "gwpAtLeast",
+    "gwp": 750
+   },
+   "safetyException": "site",
+   "date": "2027-01-01",
+   "annexHeading": "Stationary chillers",
+   "correctedBy": "OJ L, 2025/90271 (corrigendum of 24.3.2025), point 14",
+   "quoteNote": "The act as published reads \"with a GWP of 750 for chillers above 12 kW\"; the corrigendum (point 14) reads as quoted here, and the consolidated text carries the correction.",
+   "urlCorrigendum": "https://data.europa.eu/eli/reg/2024/573/corrigendum/2025-03-24/oj"
+  },
+  {
+   "id": "iv-8a",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 8(a)",
+   "quote": "(a) plug-in room air-conditioning equipment which is moveable between rooms by the end user that contains HFCs with GWP of 150 or more;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "selfContained",
+   "circuit": null,
+   "capacity": null,
+   "limit": {
+    "type": "hfcGwpAtLeast",
+    "gwp": 150
+   },
+   "safetyException": "none",
+   "date": "2020-01-01",
+   "annexHeading": "Stationary air-conditioning equipment and stationary heat pumps",
+   "equipmentNote": "plug-in room units, moveable between rooms"
+  },
+  {
+   "id": "iv-8b",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 8(b)",
+   "quote": "(b) plug-in room air-conditioning equipment, monoblock air-conditioning equipment, other self-contained air-conditioning equipment and self-contained heat pumps, with a maximum rated capacity of up to and including 12 kW that contain fluorinated greenhouse gases with a GWP of 150 or more, except if required to meet safety requirements. If safety requirements at the site of operation would not allow using fluorinated greenhouse gases with GWP of less than 150, the GWP limit is 750;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "selfContained",
+   "circuit": null,
+   "capacity": {
+    "maxIncl": 12
+   },
+   "limit": {
+    "type": "gwpAtLeast",
+    "gwp": 150
+   },
+   "safetyException": "safety750",
+   "date": "2027-01-01",
+   "annexHeading": "Stationary air-conditioning equipment and stationary heat pumps",
+   "safetyGwp": 750
+  },
+  {
+   "id": "iv-8c",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 8(c)",
+   "quote": "(c) plug-in room air-conditioning equipment, monoblock air-conditioning equipment, other self-contained air-conditioning equipment and self-contained heat pumps, with a maximum rated capacity of up to and including 12 kW that contain fluorinated greenhouse gases, except if required to meet safety requirements. If safety requirements at the site of operation would not allow using alternatives to fluorinated greenhouse gases, the GWP limit is 750;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "selfContained",
+   "circuit": null,
+   "capacity": {
+    "maxIncl": 12
+   },
+   "limit": {
+    "type": "anyFluorinated"
+   },
+   "safetyException": "safety750",
+   "date": "2032-01-01",
+   "annexHeading": "Stationary air-conditioning equipment and stationary heat pumps",
+   "safetyGwp": 750
+  },
+  {
+   "id": "iv-8d",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 8(d)",
+   "quote": "(d) monoblock and other self-contained air-conditioning equipment and heat pumps, with a maximum rated capacity of more than 12 kW but not exceeding 50 kW that contains fluorinated greenhouse gases with a GWP of 150 or more, except if required to meet safety requirements. If safety requirements at the site of operation would not allow using fluorinated greenhouse gases with GWP of less than 150, the GWP limit is 750;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "selfContained",
+   "circuit": null,
+   "capacity": {
+    "minExcl": 12,
+    "maxIncl": 50
+   },
+   "limit": {
+    "type": "gwpAtLeast",
+    "gwp": 150
+   },
+   "safetyException": "safety750",
+   "date": "2027-01-01",
+   "annexHeading": "Stationary air-conditioning equipment and stationary heat pumps",
+   "safetyGwp": 750
+  },
+  {
+   "id": "iv-8e",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 8(e)",
+   "quote": "(e) other self-contained air-conditioning equipment and heat pumps that contain fluorinated greenhouse gases with GWP of 150 or more, except if required to meet safety requirements. If safety requirements at the site of operation would not allow using fluorinated greenhouse gases with GWP of less than 150, the GWP limit is 750.",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "selfContained",
+   "circuit": null,
+   "capacity": null,
+   "limit": {
+    "type": "gwpAtLeast",
+    "gwp": 150
+   },
+   "safetyException": "safety750",
+   "date": "2030-01-01",
+   "annexHeading": "Stationary air-conditioning equipment and stationary heat pumps",
+   "safetyGwp": 750,
+   "equipmentNote": "the point's own word is \"other\"; it carries no capacity of its own"
+  },
+  {
+   "id": "iv-9a",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 9(a)",
+   "quote": "(a) Single split systems, containing less than 3 kg of fluorinated greenhouse gases listed in Annex I, that contain, or whose functioning relies upon, fluorinated greenhouse gases listed in Annex I with GWP of 750 or more;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "split",
+   "circuit": null,
+   "capacity": null,
+   "limit": {
+    "type": "annexIGwpAtLeast",
+    "gwp": 750
+   },
+   "safetyException": "none",
+   "date": "2025-01-01",
+   "annexHeading": "Stationary air-conditioning equipment and stationary heat pumps",
+   "equipmentNote": "single split systems below 3 kg of Annex I gases"
+  },
+  {
+   "id": "iv-9b",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 9(b)",
+   "quote": "(b) Split air-to-water systems of a rated capacity up to and including 12 kW containing, or whose functioning relies upon, fluorinated greenhouse gases with GWP of 150 or more, except if required to meet safety requirements at the site of operation;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "split",
+   "circuit": "airToWater",
+   "capacity": {
+    "maxIncl": 12
+   },
+   "limit": {
+    "type": "gwpAtLeast",
+    "gwp": 150
+   },
+   "safetyException": "site",
+   "date": "2027-01-01",
+   "annexHeading": "Stationary air-conditioning equipment and stationary heat pumps"
+  },
+  {
+   "id": "iv-9c",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 9(c)",
+   "quote": "(c) Split air-to-air systems of a rated capacity up to and including 12 kW containing, or whose functioning relies upon, fluorinated greenhouse gases with GWP of 150 or more, except if required to meet safety requirements at the site of operation;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "split",
+   "circuit": "airToAir",
+   "capacity": {
+    "maxIncl": 12
+   },
+   "limit": {
+    "type": "gwpAtLeast",
+    "gwp": 150
+   },
+   "safetyException": "site",
+   "date": "2029-01-01",
+   "annexHeading": "Stationary air-conditioning equipment and stationary heat pumps"
+  },
+  {
+   "id": "iv-9d",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 9(d)",
+   "quote": "(d) Split systems of a rated capacity up to and including 12 kW containing, or whose functioning relies upon, fluorinated greenhouse gases, except if required to meet safety requirements at the site of operation;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "split",
+   "circuit": null,
+   "capacity": {
+    "maxIncl": 12
+   },
+   "limit": {
+    "type": "anyFluorinated"
+   },
+   "safetyException": "site",
+   "date": "2035-01-01",
+   "annexHeading": "Stationary air-conditioning equipment and stationary heat pumps"
+  },
+  {
+   "id": "iv-9e",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 9(e)",
+   "quote": "(e) Split systems of a rated capacity of more than 12 kW containing, or whose functioning relies upon, fluorinated greenhouse gases with GWP of 750 or more, except if required to meet safety requirements at the site of operation;",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "split",
+   "circuit": null,
+   "capacity": {
+    "minExcl": 12
+   },
+   "limit": {
+    "type": "gwpAtLeast",
+    "gwp": 750
+   },
+   "safetyException": "site",
+   "date": "2029-01-01",
+   "annexHeading": "Stationary air-conditioning equipment and stationary heat pumps"
+  },
+  {
+   "id": "iv-9f",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 9(f)",
+   "quote": "(f) Split systems of a rated capacity of more than 12 kW containing, or whose functioning relies upon, fluorinated greenhouse gases with GWP of 150 or more, except if required to meet safety requirements at the site of operation.",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "split",
+   "circuit": null,
+   "capacity": {
+    "minExcl": 12
+   },
+   "limit": {
+    "type": "gwpAtLeast",
+    "gwp": 150
+   },
+   "safetyException": "site",
+   "date": "2033-01-01",
+   "annexHeading": "Stationary air-conditioning equipment and stationary heat pumps"
+  },
+  {
+   "id": "iv-fn9",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, footnote (1) to point 9",
+   "quote": "For the purpose of this Regulation, fixed double duct heat pump and air-conditioning equipment shall be considered split (category number 9) and be subject to the same requirements.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "iv-2b",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 2(b)",
+   "quote": "(b) that contain fluorinated greenhouse gases, except if required to meet safety requirements at the site of operation.",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "domesticRefrigerator",
+   "circuit": null,
+   "capacity": null,
+   "limit": {
+    "type": "anyFluorinated"
+   },
+   "safetyException": "site",
+   "date": "2026-01-01",
+   "annexHeading": "Stationary refrigeration",
+   "comparison": true,
+   "equipmentNote": "domestic refrigerators and freezers"
+  },
+  {
+   "id": "iv-5c",
+   "source": "reg-2024-573",
+   "locator": "Annex IV, point 5(c)",
+   "quote": "(c) fluorinated greenhouse gases with a GWP of 150 or more, except if required to meet safety requirements at the site of operation.",
+   "kind": "prohibition",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "family": "refrigeration",
+   "circuit": null,
+   "capacity": null,
+   "limit": {
+    "type": "gwpAtLeast",
+    "gwp": 150
+   },
+   "safetyException": "site",
+   "date": "2030-01-01",
+   "annexHeading": "Stationary refrigeration",
+   "comparison": true,
+   "equipmentNote": "refrigeration equipment other than chillers and points (4) and (6)"
+  },
+  {
+   "id": "a2-scope",
+   "source": "reg-2024-573",
+   "locator": "Article 2(a)-(b)",
+   "quote": "This Regulation applies to: (a) the fluorinated greenhouse gases listed in Annexes I, II and III, whether alone or as mixtures; and (b) products and equipment, and parts thereof, containing fluorinated greenhouse gases or whose functioning relies upon those gases.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "a3-1-gwp",
+   "source": "reg-2024-573",
+   "locator": "Article 3, point (1)",
+   "quote": "‘global warming potential’ or ‘GWP’ means the climatic warming potential of a greenhouse gas relative to that of carbon dioxide (CO2), calculated in terms of the 100-year global warming potential, unless otherwise specified, of one kilogram of a greenhouse gas relative to one kilogram of CO2, as set out in Annexes I, II, III and VI or in the case of mixtures, calculated in accordance with Annex VI;",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "a3-41-heatpump",
+   "source": "reg-2024-573",
+   "locator": "Article 3, point (41)",
+   "quote": "‘heat pump’ means a piece of equipment capable of using ambient heat or waste heat from air, water or ground sources to provide heat or cooling and is based on the interconnection of one or more components forming a closed cooling circuit in which a refrigerant circulates to extract and release heat;",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "a3-42-safety",
+   "source": "reg-2024-573",
+   "locator": "Article 3, point (42)",
+   "quote": "‘safety requirements’ means requirements on the safety of using fluorinated greenhouse gases and natural refrigerants or products and equipment containing or relying on them, prohibiting the use of certain fluorinated greenhouse gases or their alternatives, including when contained in a product or in equipment at a specific place of intended utilisation due to site and application specificities that are set out in: (a) Union or national law; or (b) a non-legally binding act containing technical documentation or standards that have to be applied to ensure safety at the specific location, provided that they are in accordance with relevant Union or national law;",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "a10-1",
+   "source": "reg-2024-573",
+   "locator": "Article 10(1), first subparagraph, introductory wording (as corrected)",
+   "quote": "Natural persons shall be certified to carry out the following activities involving fluorinated greenhouse gases within the meaning of Article 4(7), Article 5(1) and Article 8(1), covering the fluorinated greenhouse gases specified therein, or involving relevant alternatives to fluorinated greenhouse gases, including natural refrigerants, where relevant:",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "correctedBy": "OJ L, 2025/90271, point 1",
+   "urlCorrigendum": "https://data.europa.eu/eli/reg/2024/573/corrigendum/2025-03-24/oj"
+  },
+  {
+   "id": "a11-1-main",
+   "source": "reg-2024-573",
+   "locator": "Article 11(1), first subparagraph",
+   "quote": "The placing on the market of products and equipment, including parts thereof, listed in Annex IV, with an exemption for military equipment, shall be prohibited from the date specified in that Annex, differentiating, where applicable, according to the type or global warming potential of the gas contained.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "a11-1-repair",
+   "source": "reg-2024-573",
+   "locator": "Article 11(1), second subparagraph",
+   "quote": "By way of derogation from the first subparagraph, the placing on the market of parts of products and equipment required for repair and servicing of existing equipment listed in Annex IV is allowed provided that the repair or servicing does not result in: (a) an increase in the capacity of the product or equipment; (b) an increase in the amount of fluorinated greenhouse gas contained in the product or equipment; or (c) a change in the type of fluorinated greenhouse gas used that would lead to an increase of the global warming potential of the fluorinated greenhouse gas used.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "a11-1-last",
+   "source": "reg-2024-573",
+   "locator": "Article 11(1), last subparagraph",
+   "quote": "One year following the individual dates listed in Annex IV, the subsequent supply or making available to another person in the Union for payment or free of charge of products or equipment lawfully placed on the market prior to the date referred to in the first subparagraph shall be allowed only if evidence is provided that the product or equipment was placed lawfully on the market prior to that date.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "a11-2",
+   "source": "reg-2024-573",
+   "locator": "Article 11(2)",
+   "quote": "The prohibition set out in paragraph 1, first subparagraph, shall not apply to equipment for which it has been established, pursuant to ecodesign requirements adopted under Directive 2009/125/EC, that its lifecycle CO2 equivalent emissions would be lower than those of equivalent equipment which meets those relevant ecodesign requirements.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "a11-5",
+   "source": "reg-2024-573",
+   "locator": "Article 11(5), introductory wording",
+   "quote": "Following a substantiated request by a competent authority of a Member State and taking into account the objectives of this Regulation, the Commission may, exceptionally, by means of implementing acts, authorise an exemption for up to 4 years to allow the placing on the market of products and equipment listed in Annex IV",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "a12-15",
+   "source": "reg-2024-573",
+   "locator": "Article 12(15), first sentence",
+   "quote": "In the cases referred to in points 2(b), 4, 5(c), 7(b), (c) and (d), 8(b) to (e), 9(b) to (f), 11(c), 16, 17(a), (b) and (c), and 19(a) and (b) of Annex IV, the product or equipment shall be labelled with an indication that it shall be used only where required by the safety requirements or national safety standards, as applicable.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "a13-3",
+   "source": "reg-2024-573",
+   "locator": "Article 13(3), first subparagraph",
+   "quote": "The use of fluorinated greenhouse gases, with a global warming potential of 2 500 or more, for the maintenance or servicing of refrigeration equipment with a charge size of 40 tonnes of CO2 equivalent or more, shall be prohibited. From 1 January 2025, the use of fluorinated greenhouse gases, with a global warming potential of 2 500 or more, for the maintenance or servicing of any refrigeration equipment shall be prohibited.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "date": "2025-01-01"
+  },
+  {
+   "id": "a13-4",
+   "source": "reg-2024-573",
+   "locator": "Article 13(4), first subparagraph",
+   "quote": "From 1 January 2026, the use of fluorinated greenhouse gases listed in Annex I, with a global warming potential of 2 500 or more, for the maintenance or servicing of air-conditioning equipment and heat pumps shall be prohibited.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "date": "2026-01-01",
+   "gwp": 2500
+  },
+  {
+   "id": "a13-4-recl",
+   "source": "reg-2024-573",
+   "locator": "Article 13(4), second subparagraph, points (a) and (b)",
+   "quote": "The prohibition referred to in the first subparagraph shall not apply to the following categories of fluorinated greenhouse gases until 1 January 2032: (a) reclaimed fluorinated greenhouse gases listed in Annex I with a global warming potential of 2 500 or more used for the maintenance or servicing of existing air-conditioning equipment and heat pumps, provided that containers containing those gases have been labelled in accordance with Article 12(7); (b) recycled fluorinated greenhouse gases listed in Annex I with a global warming potential of 2 500 or more used for the maintenance or servicing of existing air-conditioning equipment and heat pumps, provided those gases have been recovered from such equipment;",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "date": "2032-01-01"
+  },
+  {
+   "id": "a13-5",
+   "source": "reg-2024-573",
+   "locator": "Article 13(5), first subparagraph",
+   "quote": "From 1 January 2032, the use of fluorinated greenhouse gases listed in Annex I, with a global warming potential of 750 or more, for the maintenance or servicing of stationary refrigeration equipment, with the exclusion of chillers, shall be prohibited.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "date": "2032-01-01"
+  },
+  {
+   "id": "a13-19",
+   "source": "reg-2024-573",
+   "locator": "Article 13(19) (as corrected)",
+   "quote": "The putting into operation of any equipment or utilisation of any product listed in points 2(b), 4, 5(c), 7(b), (c) and (d), 8(b) to (e), 9(b) to (f), 11(c), 17(c) and 19(b) of Annex IV after the respective prohibition date specified in those points shall be prohibited unless the operator can provide evidence that: (a) the relevant safety requirements at the particular location do not permit the installation of equipment or utilisation of products using fluorinated greenhouse gases below the global warming potential value specified in the respective prohibitions; or (b) the equipment or product was placed on the market before the relevant prohibition date set out in Annex IV.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "correctedBy": "OJ L, 2025/90271, point 8",
+   "urlCorrigendum": "https://data.europa.eu/eli/reg/2024/573/corrigendum/2025-03-24/oj"
+  },
+  {
+   "id": "a35-1",
+   "source": "reg-2024-573",
+   "locator": "Article 35(1)",
+   "quote": "The Commission is empowered to adopt delegated acts in accordance with Article 32 to amend Annexes I, II, III and VI as regards the global warming potential of the gases listed therein, where it is necessary in the light of new Assessment Reports adopted by the IPCC or new reports of the Scientific Assessment Panel (SAP) of the Protocol.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "a35-5a",
+   "source": "reg-2024-573",
+   "locator": "Article 35(5), first subparagraph and point (a)",
+   "quote": "By 1 January 2030, the Commission shall publish a report on the effects of this Regulation. The report shall include an evaluation of the following: (a) whether cost-effective, technically feasible, energy-efficient, sufficiently available and reliable alternatives exist, which make the replacement of fluorinated greenhouse gases possible in the products and equipment listed in Annex IV covered by prohibitions that have not yet become applicable at the time of the evaluation, especially products and equipment subject to full fluorinated greenhouse gas prohibitions, including ‘split’ air conditioners and heat pumps;",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "date": "2030-01-01"
+  },
+  {
+   "id": "rec-3",
+   "source": "reg-2024-573",
+   "locator": "Recital 3 (last sentence)",
+   "quote": "There has also been a clear shift to the use of alternatives with a lower global warming potential, including natural alternatives (for example, air, CO2, ammonia, hydrocarbons and water), in many types of equipment that traditionally used fluorinated greenhouse gases.",
+   "kind": "recital",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "rec-8",
+   "source": "reg-2024-573",
+   "locator": "Recital 8 (first two sentences)",
+   "quote": "To ensure coherence with the obligations under the Protocol, global warming potential of HFCs should be calculated in terms of the 100-year global warming potential of one kilogram of a gas relative to that of one kilogram of CO2, based on the Fourth Assessment Report adopted by the IPCC. For other fluorinated greenhouse gases, the Sixth IPCC Assessment Report should be used.",
+   "kind": "recital",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "rec-16",
+   "source": "reg-2024-573",
+   "locator": "Recital 16 (first sentence)",
+   "quote": "In order to contribute to meeting the Union’s climate objectives and to encourage the use of technology that has no impact or less impact on the climate, that could involve the use of substances that are toxic, flammable or highly pressurised, or other relevant risks, Member States should take appropriate measures to target the need for skilled personnel so that a high number of natural persons, who carry out activities involving fluorinated greenhouse gases and technology replacing or reducing their use, are trained and certified.",
+   "kind": "recital",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "rec-19",
+   "source": "reg-2024-573",
+   "locator": "Recital 19 (second sentence)",
+   "quote": "Member States should ensure that national safety standards and building codes are updated to reflect the relevant international and European standards, including International Electrotechnical Commission (IEC) 60335-2-89 and IEC 60335-2-40.",
+   "kind": "recital",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "vi-mixture",
+   "source": "reg-2024-573",
+   "locator": "Annex VI, introductory paragraphs",
+   "quote": "The GWP of a mixture is calculated as a weighted average, derived from the sum of the weight fractions of the individual substances multiplied by their GWP, unless otherwise specified, including substances that are not fluorinated greenhouse gases.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj"
+  },
+  {
+   "id": "vi-default",
+   "source": "reg-2024-573",
+   "locator": "Annex VI, third introductory paragraph",
+   "quote": "For other substances not listed in this annex a default value of 0 applies.",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "gwp100": 0
+  },
+  {
+   "id": "vi-example",
+   "source": "reg-2024-573",
+   "locator": "Annex VI, worked example",
+   "quote": "For example: applying the formula to a mixture of gases consisting of 60 % dimethyl ether, 10 % HFC-152a and 30 % isobutane: Σ (60 % × 1) + (10 % × 124) + (30 % × 0) Total GWP = 13,0",
+   "kind": "rule",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "mixture": [
+    {
+     "fluid": "dimethyl-ether",
+     "wt": 0.6
+    },
+    {
+     "fluid": "hfc-152a",
+     "wt": 0.1
+    },
+    {
+     "fluid": "isobutane",
+     "wt": 0.3
+    }
+   ],
+   "gwpPrinted": "13,0"
+  },
+  {
+   "id": "vii-2025-2026",
+   "source": "reg-2024-573",
+   "locator": "Annex VII, point 1",
+   "quote": "2025 – 2026: 42 874 410",
+   "kind": "quota",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "from_year": 2025,
+   "to_year": 2026,
+   "tonnesCO2e": 42874410,
+   "label": "2025-2026"
+  },
+  {
+   "id": "vii-2027-2029",
+   "source": "reg-2024-573",
+   "locator": "Annex VII, point 1",
+   "quote": "2027 – 2029: 21 665 691",
+   "kind": "quota",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "from_year": 2027,
+   "to_year": 2029,
+   "tonnesCO2e": 21665691,
+   "label": "2027-2029"
+  },
+  {
+   "id": "vii-2030-2032",
+   "source": "reg-2024-573",
+   "locator": "Annex VII, point 1",
+   "quote": "2030 – 2032: 9 132 097",
+   "kind": "quota",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "from_year": 2030,
+   "to_year": 2032,
+   "tonnesCO2e": 9132097,
+   "label": "2030-2032"
+  },
+  {
+   "id": "vii-2033-2035",
+   "source": "reg-2024-573",
+   "locator": "Annex VII, point 1",
+   "quote": "2033 – 2035: 8 445 713",
+   "kind": "quota",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "from_year": 2033,
+   "to_year": 2035,
+   "tonnesCO2e": 8445713,
+   "label": "2033-2035"
+  },
+  {
+   "id": "vii-2036-2038",
+   "source": "reg-2024-573",
+   "locator": "Annex VII, point 1",
+   "quote": "2036 – 2038: 6 782 265",
+   "kind": "quota",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "from_year": 2036,
+   "to_year": 2038,
+   "tonnesCO2e": 6782265,
+   "label": "2036-2038"
+  },
+  {
+   "id": "vii-2039-2041",
+   "source": "reg-2024-573",
+   "locator": "Annex VII, point 1",
+   "quote": "2039 – 2041: 6 136 732",
+   "kind": "quota",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "from_year": 2039,
+   "to_year": 2041,
+   "tonnesCO2e": 6136732,
+   "label": "2039-2041"
+  },
+  {
+   "id": "vii-2042-2044",
+   "source": "reg-2024-573",
+   "locator": "Annex VII, point 1",
+   "quote": "2042 – 2044: 5 491 199",
+   "kind": "quota",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "from_year": 2042,
+   "to_year": 2044,
+   "tonnesCO2e": 5491199,
+   "label": "2042-2044"
+  },
+  {
+   "id": "vii-2045-2047",
+   "source": "reg-2024-573",
+   "locator": "Annex VII, point 1",
+   "quote": "2045 – 2047: 4 845 666",
+   "kind": "quota",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "from_year": 2045,
+   "to_year": 2047,
+   "tonnesCO2e": 4845666,
+   "label": "2045-2047"
+  },
+  {
+   "id": "vii-2048-2049",
+   "source": "reg-2024-573",
+   "locator": "Annex VII, point 1",
+   "quote": "2048 – 2049: 4 200 133",
+   "kind": "quota",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "from_year": 2048,
+   "to_year": 2049,
+   "tonnesCO2e": 4200133,
+   "label": "2048-2049"
+  },
+  {
+   "id": "vii-2050onwards",
+   "source": "reg-2024-573",
+   "locator": "Annex VII, point 1",
+   "quote": "2050 onwards: 0",
+   "kind": "quota",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "from_year": 2050,
+   "to_year": null,
+   "tonnesCO2e": 0,
+   "label": "2050 onwards"
+  },
+  {
+   "id": "vii-base",
+   "source": "reg-2024-573",
+   "locator": "Annex VII, point 2",
+   "quote": "The 2015 base-value for the maximum quantity is set to be: 176 700 479 tonnes CO2 equivalent.",
+   "kind": "quota",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "tonnesCO2e": 176700479,
+   "label": "2015 base value"
+  },
+  {
+   "id": "gwp-hfc-32",
+   "source": "reg-2024-573",
+   "locator": "Annex I, Section 1: Hydrofluorocarbons",
+   "quote": "HFC-32 | difluoromethane | CH2F2 | 675 | 2 690",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "hfc-32",
+   "iso": "R-32",
+   "chemicalName": "difluoromethane",
+   "formula": "CH2F2",
+   "gwp100": 675,
+   "gwp100Printed": "675",
+   "gwp20": 2690,
+   "gwp20Printed": "2 690",
+   "basis": "AR4/AR6",
+   "basisNote": "Fourth Assessment Report of the IPCC (100-year value of Annex I, Section 1); 20-year value: Sixth Assessment Report of the IPCC"
+  },
+  {
+   "id": "gwp-hfc-134a",
+   "source": "reg-2024-573",
+   "locator": "Annex I, Section 1: Hydrofluorocarbons",
+   "quote": "HFC-134a | 1,1,1,2-tetrafluoroethane | CH2FCF3 | 1 430 | 4 140",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "hfc-134a",
+   "iso": "R-134a",
+   "chemicalName": "1,1,1,2-tetrafluoroethane",
+   "formula": "CH2FCF3",
+   "gwp100": 1430,
+   "gwp100Printed": "1 430",
+   "gwp20": 4140,
+   "gwp20Printed": "4 140",
+   "basis": "AR4/AR6",
+   "basisNote": "Fourth Assessment Report of the IPCC (100-year value of Annex I, Section 1); 20-year value: Sixth Assessment Report of the IPCC"
+  },
+  {
+   "id": "gwp-hfc-125",
+   "source": "reg-2024-573",
+   "locator": "Annex I, Section 1: Hydrofluorocarbons",
+   "quote": "HFC-125 | pentafluoroethane | CHF2CF3 | 3 500 | 6 740",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "hfc-125",
+   "iso": "R-125",
+   "chemicalName": "pentafluoroethane",
+   "formula": "CHF2CF3",
+   "gwp100": 3500,
+   "gwp100Printed": "3 500",
+   "gwp20": 6740,
+   "gwp20Printed": "6 740",
+   "basis": "AR4/AR6",
+   "basisNote": "Fourth Assessment Report of the IPCC (100-year value of Annex I, Section 1); 20-year value: Sixth Assessment Report of the IPCC"
+  },
+  {
+   "id": "gwp-hfc-143a",
+   "source": "reg-2024-573",
+   "locator": "Annex I, Section 1: Hydrofluorocarbons",
+   "quote": "HFC-143a | 1,1,1-trifluoroethane | CH3CF3 | 4 470 | 7 840",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "hfc-143a",
+   "iso": "R-143a",
+   "chemicalName": "1,1,1-trifluoroethane",
+   "formula": "CH3CF3",
+   "gwp100": 4470,
+   "gwp100Printed": "4 470",
+   "gwp20": 7840,
+   "gwp20Printed": "7 840",
+   "basis": "AR4/AR6",
+   "basisNote": "Fourth Assessment Report of the IPCC (100-year value of Annex I, Section 1); 20-year value: Sixth Assessment Report of the IPCC"
+  },
+  {
+   "id": "gwp-hfc-152a",
+   "source": "reg-2024-573",
+   "locator": "Annex I, Section 1: Hydrofluorocarbons",
+   "quote": "HFC-152a | 1,1-difluoroethane | CH3CHF2 | 124 | 591",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "hfc-152a",
+   "iso": "R-152a",
+   "chemicalName": "1,1-difluoroethane",
+   "formula": "CH3CHF2",
+   "gwp100": 124,
+   "gwp100Printed": "124",
+   "gwp20": 591,
+   "gwp20Printed": "591",
+   "basis": "AR4/AR6",
+   "basisNote": "Fourth Assessment Report of the IPCC (100-year value of Annex I, Section 1); 20-year value: Sixth Assessment Report of the IPCC"
+  },
+  {
+   "id": "gwp-hfc-1234yf",
+   "source": "reg-2024-573",
+   "locator": "Annex II, Section 1: Unsaturated hydro(chloro)fluorocarbons",
+   "quote": "HFC-1234yf | CF3CF = CH2 | 0,501 | 1,81",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "hfc-1234yf",
+   "iso": "R-1234yf",
+   "chemicalName": "2,3,3,3-tetrafluoropropene",
+   "formula": "CF3CF=CH2",
+   "gwp100": 0.501,
+   "gwp100Printed": "0,501",
+   "gwp20": 1.81,
+   "gwp20Printed": "1,81",
+   "basis": "AR6",
+   "basisNote": "Sixth Assessment Report of the IPCC"
+  },
+  {
+   "id": "gwp-hfc-1234ze",
+   "source": "reg-2024-573",
+   "locator": "Annex II, Section 1: Unsaturated hydro(chloro)fluorocarbons",
+   "quote": "HFC-1234ze and isomers | CHF = CHCF3 | 1,37 | 4,94",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "hfc-1234ze",
+   "iso": "R-1234ze",
+   "chemicalName": "1,3,3,3-tetrafluoropropene",
+   "formula": "CHF=CHCF3",
+   "gwp100": 1.37,
+   "gwp100Printed": "1,37",
+   "gwp20": 4.94,
+   "gwp20Printed": "4,94",
+   "basis": "AR6",
+   "basisNote": "Sixth Assessment Report of the IPCC"
+  },
+  {
+   "id": "gwp-hcfc-1233zd",
+   "source": "reg-2024-573",
+   "locator": "Annex II, Section 1: Unsaturated hydro(chloro)fluorocarbons",
+   "quote": "HCFC-1233zd and isomers | CF3CH = CHCl | 3,88 | 14",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "hcfc-1233zd",
+   "iso": "R-1233zd",
+   "chemicalName": "1-chloro-3,3,3-trifluoropropene",
+   "formula": "CF3CH=CHCl",
+   "gwp100": 3.88,
+   "gwp100Printed": "3,88",
+   "gwp20": 14,
+   "gwp20Printed": "14",
+   "basis": "AR6",
+   "basisNote": "Sixth Assessment Report of the IPCC"
+  },
+  {
+   "id": "gwp-propane",
+   "source": "reg-2024-573",
+   "locator": "Annex VI",
+   "quote": "propane | R-290 | CH3CH2CH3 | 0,02",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "propane",
+   "iso": "R-290",
+   "chemicalName": "propane",
+   "formula": "CH3CH2CH3",
+   "gwp100": 0.02,
+   "gwp100Printed": "0,02",
+   "gwp20": null,
+   "gwp20Printed": null,
+   "basis": "AR6",
+   "basisNote": "Annex VI footnote (1): Sixth Assessment Report of the IPCC"
+  },
+  {
+   "id": "gwp-butane",
+   "source": "reg-2024-573",
+   "locator": "Annex VI",
+   "quote": "butane | R-600 | CH3CH2CH2CH3 | 0,006",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "butane",
+   "iso": "R-600",
+   "chemicalName": "butane",
+   "formula": "CH3CH2CH2CH3",
+   "gwp100": 0.006,
+   "gwp100Printed": "0,006",
+   "gwp20": null,
+   "gwp20Printed": null,
+   "basis": "AR6",
+   "basisNote": "Annex VI footnote (1): Sixth Assessment Report of the IPCC"
+  },
+  {
+   "id": "gwp-isobutane",
+   "source": "reg-2024-573",
+   "locator": "Annex VI",
+   "quote": "isobutane | R-600a | CH(CH3)2CH3 | 0 (3)",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "isobutane",
+   "iso": "R-600a",
+   "chemicalName": "isobutane",
+   "formula": "CH(CH3)2CH3",
+   "gwp100": 0,
+   "gwp100Printed": "0 (3)",
+   "gwp20": null,
+   "gwp20Printed": null,
+   "basis": "ozone assessment 2018",
+   "basisNote": "Annex VI footnote (3): WMO et al. (2018), Scientific Assessment of Ozone Depletion, where value is given as <<1"
+  },
+  {
+   "id": "gwp-propene",
+   "source": "reg-2024-573",
+   "locator": "Annex VI",
+   "quote": "propene | R-1270 | C3H6 | 0 (3)",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "propene",
+   "iso": "R-1270",
+   "chemicalName": "propene",
+   "formula": "C3H6",
+   "gwp100": 0,
+   "gwp100Printed": "0 (3)",
+   "gwp20": null,
+   "gwp20Printed": null,
+   "basis": "ozone assessment 2018",
+   "basisNote": "Annex VI footnote (3): WMO et al. (2018), Scientific Assessment of Ozone Depletion, where value is given as <<1"
+  },
+  {
+   "id": "gwp-ammonia",
+   "source": "reg-2024-573",
+   "locator": "Annex VI",
+   "quote": "ammonia | R-717 | NH3 | 0",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "ammonia",
+   "iso": "R-717",
+   "chemicalName": "ammonia",
+   "formula": "NH3",
+   "gwp100": 0,
+   "gwp100Printed": "0",
+   "gwp20": null,
+   "gwp20Printed": null,
+   "basis": "AR6",
+   "basisNote": "Annex VI footnote (1): Sixth Assessment Report of the IPCC"
+  },
+  {
+   "id": "gwp-dimethyl-ether",
+   "source": "reg-2024-573",
+   "locator": "Annex VI",
+   "quote": "dimethyl ether | CH3OCH3 | 1 (2)",
+   "kind": "gwp",
+   "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+   "fluid": "dimethyl-ether",
+   "iso": "",
+   "chemicalName": "dimethyl ether",
+   "formula": "CH3OCH3",
+   "gwp100": 1,
+   "gwp100Printed": "1 (2)",
+   "gwp20": null,
+   "gwp20Printed": null,
+   "basis": "AR4",
+   "basisNote": "Annex VI footnote (2): Fourth Assessment Report of the IPCC"
+  },
+  {
+   "id": "iec8-foreword",
+   "source": "iec-60335-2-40-ed8",
+   "locator": "Edition 8.0, Foreword",
+   "quote": "This eighth edition cancels and replaces the seventh edition published in 2022. This edition constitutes a technical revision.",
+   "kind": "standard",
+   "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60335-2-40%7Bed8.0%7Db.pdf"
+  },
+  {
+   "id": "iec8-scope",
+   "source": "iec-60335-2-40-ed8",
+   "locator": "Edition 8.0, Clause 1 (Scope), last paragraph before NOTE 103",
+   "quote": "This standard does not take into account refrigerants other than group A1, A2L, A2 and A3 as defined by ISO 817. Flammable refrigerants are limited to those of a molar mass of more than or equal to 42 kg/kmol based on WCF (worst case formulation) as specified in ISO 817.",
+   "kind": "standard",
+   "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60335-2-40%7Bed8.0%7Db.pdf",
+   "molarMassKgPerKmolAtLeast": 42
+  },
+  {
+   "id": "iec7-annexgg",
+   "source": "iec-60335-2-40-ed7",
+   "locator": "Edition 7.0, Foreword, list of significant technical changes, Annex GG",
+   "quote": "Annex GG – added requirements for applying releasable charge, added additional coverage for A2 and A3 refrigerants, including new charge limits for appliances with circulation airflow and for enhanced tightness refrigerating systems, and revised requirements for enhanced tightness refrigerating systems using A2L refrigerant;",
+   "kind": "standard",
+   "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60335-2-40%7Bed7.0%7Db.pdf"
+  },
+  {
+   "id": "iec7-clause22",
+   "source": "iec-60335-2-40-ed7",
+   "locator": "Edition 7.0, Foreword, list of significant technical changes, Clause 22",
+   "quote": "Clause 22 – removed limit on the sum of refrigerant charges for appliances with multiple refrigerating systems, and revised requirements for avoiding ignition sources, leak detection systems, safety shut-off valves, and particle foam material;",
+   "kind": "standard",
+   "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60335-2-40%7Bed7.0%7Db.pdf"
+  }
+ ]
+}

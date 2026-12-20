@@ -3985,3 +3985,18 @@ their own: the decision they copy is already pinned where it is taken (the
 closure KPIs, the alarm, the exit code), and a second pin would only make one
 quantity move in two places.  A gate that wants the verdict reads the file.  The
 quantity is still ONE value: the row's `value` is the number the report printed.
+
+### A page that quotes a law quotes a DATED reading of it (settled 2026-12-20, C1011 L1, do NOT relitigate)
+Every legal date, threshold, global warming potential, quota and quoted sentence of the
+chapter "How a heat pump works" is a row of `gui/src/case/refrigerantLaw.json`, typed from the
+primary texts on its `readOn` date (the Official Journal act, its consolidated version and its
+corrigenda; a product standard only as far as its free preview says).  A row carries `locator`
+(article or annex point), `quote` as printed, an https `url` and a primary `source`; a source
+carries its `readOn`, `versionRead` and the list of corrigenda and amending acts found that day;
+a row a corrigendum touched says `correctedBy`.  The screen prints `lawScreenLine()` (date and
+version) on every law card; no legal number of a row is typed in a lesson module or a `.tsx`
+(`check_dated_readings`, PRE, file-only); the Theory Guide table is generated from the file;
+`check_law_currency` (NIGHTLY, network) WARNS when the Publications Office lists a newer
+corrigendum or consolidated version, and never fails a suite.  No charge-limit figure and no
+safety-class column ship without the primary in hand (design R3, R11).  Record:
+[`docs/design/c1011-refrigerant-choice.md`](../design/c1011-refrigerant-choice.md) section 10.

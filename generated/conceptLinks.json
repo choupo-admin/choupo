@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 283,
-  "linkCount": 1515,
+  "conceptCount": 289,
+  "linkCount": 1521,
   "chapterCount": 163,
   "concepts": [
     {
@@ -65,6 +65,10 @@
       "linkedFrom": [
         {
           "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "heat-pump-cycle",
           "marks": 1
         },
         {
@@ -194,6 +198,110 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "refrigerant",
+      "name": "Refrigerant",
+      "terms": [
+        "refrigerant",
+        "working fluid of a heat pump"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "which-fluid-may-be-used-three-questions",
+      "title": "Which fluid may be used: three questions",
+      "linkedFrom": [
+        {
+          "tool": "cold-from-heat",
+          "marks": 1
+        },
+        {
+          "tool": "pinch-composite",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "natural-refrigerant",
+      "name": "Natural refrigerant",
+      "terms": [
+        "natural refrigerant",
+        "natural alternative"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "which-fluid-may-be-used-three-questions",
+      "title": "Which fluid may be used: three questions",
+      "linkedFrom": [
+        {
+          "tool": "cold-from-heat",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "global-warming-potential",
+      "name": "Global warming potential",
+      "terms": [
+        "global warming potential",
+        "GWP"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "why-the-law-looks-at-the-molecule-global-warming-potential",
+      "title": "Why the law looks at the molecule: global warming potential",
+      "linkedFrom": [
+        {
+          "tool": "cold-from-heat",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "co2-equivalent",
+      "name": "CO2 equivalent",
+      "terms": [
+        "CO2 equivalent",
+        "tonnes of CO2 equivalent"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "why-the-law-looks-at-the-molecule-global-warming-potential",
+      "title": "Why the law looks at the molecule: global warming potential",
+      "linkedFrom": []
+    },
+    {
+      "id": "fluorinated-greenhouse-gas",
+      "name": "Fluorinated greenhouse gas",
+      "terms": [
+        "fluorinated greenhouse gas",
+        "F-gas",
+        "hydrofluorocarbon"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "why-the-law-looks-at-the-molecule-global-warming-potential",
+      "title": "Why the law looks at the molecule: global warming potential",
+      "linkedFrom": []
+    },
+    {
+      "id": "hfc-phase-down",
+      "name": "Hydrofluorocarbon phase-down",
+      "terms": [
+        "phase-down",
+        "HFC quota"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "why-the-law-looks-at-the-molecule-global-warming-potential",
+      "title": "Why the law looks at the molecule: global warming potential",
+      "linkedFrom": []
     },
     {
       "id": "absorption-refrigeration",
@@ -10061,6 +10169,10 @@
           "marks": 1
         },
         {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
           "tool": "thermo-experiments",
           "marks": 2
         },
@@ -10297,7 +10409,7 @@
     {
       "tool": "heat-pump-cycle",
       "label": "How a heat pump works",
-      "homes": 5,
+      "homes": 11,
       "marks": [
         {
           "concept": "vapour-pressure",
@@ -10352,6 +10464,14 @@
           "in": "Where the work goes: the exergy ledger"
         },
         {
+          "concept": "vapour-compression-cycle",
+          "in": "Which fluid may be used: three questions"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "Which fluid may be used: three questions"
+        },
+        {
           "concept": "superheat",
           "in": "Saturated exits unless a knob says otherwise"
         },
@@ -10376,6 +10496,18 @@
         },
         {
           "concept": "vapour-compression-cycle",
+          "in": "The compressor is the expensive part: a liquid is cheap to pump"
+        },
+        {
+          "concept": "refrigerant",
+          "in": "The compressor is the expensive part: a liquid is cheap to pump"
+        },
+        {
+          "concept": "natural-refrigerant",
+          "in": "The compressor is the expensive part: a liquid is cheap to pump"
+        },
+        {
+          "concept": "global-warming-potential",
           "in": "The compressor is the expensive part: a liquid is cheap to pump"
         },
         {
@@ -13880,6 +14012,10 @@
         {
           "concept": "model-assumption",
           "in": "Linear segment per duty-carrying unit"
+        },
+        {
+          "concept": "refrigerant",
+          "in": "Utility levels"
         }
       ]
     },

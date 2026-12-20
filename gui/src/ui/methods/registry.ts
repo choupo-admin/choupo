@@ -516,8 +516,8 @@ export const METHOD_TOOLS: MethodTool[] = [
     blurb: "Why a change of pressure moves heat uphill, and what it costs.",
     label: "How a heat pump works",
     discipline: "Thermodynamics", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption"],
-    teaches: "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, the Carnot bound with the fraction a real machine reaches, the cycle on the T-s and log P-h diagrams, where the work goes in the exergy ledger, the cold utility's declared fraction against the run's, the working fluid, and the butane splitter's heat pump; five knobs, a typed prediction before two readings, a quiz of four and four problems with worked solutions.",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, the Carnot bound with the fraction a real machine reaches, the cycle on the T-s and log P-h diagrams, where the work goes in the exergy ledger, the cold utility's declared fraction against the run's, the working fluid, and the butane splitter's heat pump; which fluid the law of the European Union admits, as a dated reading of the regulation on fluorinated gases (global warming potentials, the phase-down quota, the prohibitions of Annex IV with a finder, flammable fluids and the product standard, what is still moving); five knobs, a typed prediction before two readings, a quiz of eight and five problems with worked solutions.",
     theory: "sec:heat-pump-cycle",
   },
   //  C776 B1 (2026-12-20; docs/design/c776-heat-pumps-and-cold-from-steam.md, chapter B, reduced form):

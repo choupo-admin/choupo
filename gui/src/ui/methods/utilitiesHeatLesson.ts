@@ -259,7 +259,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Refrigerants and their temperature ranges",
-    body: "The working range of a refrigerant in a {@vapour-compression-cycle|vapour-compression cycle} is bounded by two of its "
+    body: "The working range of a {@refrigerant|refrigerant} in a {@vapour-compression-cycle|vapour-compression cycle} is bounded by two of its "
       + "constants.  (a) Lower bound.  An evaporator kept at or above atmospheric pressure, so that air "
       + "cannot leak into the circuit, is no colder than the normal boiling point \\(T_\\mathrm{b}\\); "
       + "evaporation under vacuum goes lower at the price of that risk and of a larger suction volume.  "

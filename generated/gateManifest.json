@@ -2230,6 +2230,16 @@
       "exit": 0,
       "claim": "check_phase_stability: OK -- 412 published phases of 99 cases (every solved phaseSplitScan point, every single-phase flash outlet) asked 581 tangent-plane tests of the engine's own Michelsen test against liquid and vapour trial phases: none unstable below the engine's threshold tm = -0.001 outside KNOWN_OPEN (1 cases pinned by name: tutorials/plant/aniline01_gas_phase 4 tests, deepest tm -0.1934); synthetic sabotage (a single vapour of the feed composition written over the correct vapour-liquid point of the shipped witness at 342.8 K): exactly that phase reproved, liquid trial, tm -0.6489; engine arm (C1002, the fine scan extended to 343.6 K in a private copy): of 40 added points the engine publishes 12 as a single vapour and 28 as vapour over liquid, the gate reproves exactly the 12 (deepest tm -0.6475); the shipped witness clean on 268 tests.  NOT asked: 5 x a flash outlet that carries solids; 1 x a flash outlet that carries two liquids; 16 x a flash outlet with no flow; 11 x a solid phase; 38 x not asked: ThermoPackage::Kvec: this package declares NO vapour phase, so there is no vapour-liquid K; 1 x not asked: one component; 21 x not asked: reactive package; 40 x not asked: the K door has no value at the phase (a component with K = 0 or outside the model).  A search over the test's starts, not a proof; column stages and decanters are not read; no case, golden or source file was changed; 165 s",
       "seconds": 164.9
+    },
+    "check_dated_readings": {
+      "exit": 0,
+      "claim": "check_dated_readings: OK -- 72 law row(s) of 3 source(s), read on 2026-12-20: every row has locator, quote, https address and a primary source; 9 corrigendum(a) listed, each row they touch says it is quoted as corrected; 17 Annex IV row(s) dated; the screen sentence is built from the read-on date and the version and every law card draws it; no date, threshold, quota or potential of a row is typed in 4 lesson/tool file(s).  NOT checked: that the law has not changed since the read-on date (check_law_currency, nightly), or that a quote equals the Official Journal.",
+      "seconds": 0.1
+    },
+    "check_law_currency": {
+      "exit": 0,
+      "claim": "check_law_currency: OK -- the Publications Office lists 10 act(s) of 32024R0573/02024R0573; all are in the record of the reading of 2026-12-20.  NOT checked: amending acts that do not carry the CELEX base; the text of any new act.",
+      "seconds": 4.6
     }
   }
 }
