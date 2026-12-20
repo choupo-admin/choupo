@@ -906,6 +906,7 @@
         "plant-layout",
         "gmp-layout",
         "campaign-plan",
+        "economics-from-zero",
         "front-end-loading",
         "plant-cost",
         "plant-running-cost",
@@ -972,8 +973,9 @@
         {
           "id": "economics",
           "title": "Costs and risk",
-          "entry": "front-end-loading",
+          "entry": "economics-from-zero",
           "tools": [
+            "economics-from-zero",
             "front-end-loading",
             "plant-cost",
             "plant-running-cost",
@@ -2029,9 +2031,15 @@
     {
       "id": "economics",
       "title": "Costs and risk",
-      "intro": "Nine chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand and patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+      "intro": "Ten chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand and patent life of a drug product, intellectual property, and the appraisal of a built plant.",
       "href": "/app/?workspace=methods&family=economics",
       "steps": [
+        {
+          "tool": "economics-from-zero",
+          "label": "Books from zero",
+          "why": "The income statement, cash-flow statement and balance sheet of one plant, one change at a time.",
+          "href": "/app/?workspace=methods&tool=economics-from-zero"
+        },
         {
           "tool": "front-end-loading",
           "label": "Stages and estimate classes",
@@ -2279,7 +2287,7 @@
       ]
     }
   ],
-  "liveTools": 158,
+  "liveTools": 159,
   "registryTools": 160,
   "tools": [
     {
@@ -2864,6 +2872,20 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=ionic-solutions"
+    },
+    {
+      "id": "economics-from-zero",
+      "label": "Books from zero",
+      "blurb": "The three statements of one plant, one change at a time.",
+      "level": "core",
+      "discipline": "Process design & economics",
+      "teaches": "The money of one spray-drying plant read year by year from the engine's three statements: the income statement from revenue to profit after tax, the cash-flow statement from profit to closing cash and the balance sheet that ties the two to the plant and its owners, with one number changed at a time (depreciable life, tax rate, discount rate, days of credit, the loan's rate and share) to see which rows move and which stay, then the internal rate of return, the payback, the break-even price, the itemised working capital, the sensitivity bars and a loan.",
+      "origins": [
+        "engine",
+        "page"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=economics-from-zero"
     },
     {
       "id": "unit-operation-principle",

@@ -1034,19 +1034,16 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "What an ion adds to a balance and to a scale of composition: the species of a sodium chloride solution and the balance of each total, the charge balance that closes the system and fixes the pH, the molality and the activity of an ion, the ionic strength and the mean ionic activity coefficient, and the pH as an activity, read on one dilute run of the engine; three open problems with worked solutions.",
     theory: "sec:ionic-solutions",
   },
-  //  C525 K1 (2026-12-19): "The books of a plant, from zero", steps 1-7 of 12 (the three statements on one
-  //  plant, rung r0).  NOT LIVE until slice K2 adds steps 8-12 (the itemised working capital, money in
-  //  time, the IRR and payback, the break-even price, the loan and the tornado); then status becomes
-  //  "live" and the tool enters the node "Costs and risk" as its first child.
+  //  C525 (2026-12-19): "The books of a plant, from zero", the first chapter of the node "Costs and risk".  The three
+  //  statements of one spray-drying plant on a ladder of three runs (economics04, 05, 05b), thirteen steps, one knob per step.
   {
     id: "economics-from-zero", level: "core",
     blurb: "The three statements of one plant, one change at a time.",
     label: "Books from zero",
-    discipline: "Process design & economics", kind: "construction", status: "planned",
+    discipline: "Process design & economics", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "The money of one spray-drying plant read year by year from the engine's three statements: the income statement from revenue to profit after tax, the cash-flow statement from profit to closing cash and the balance sheet that ties the two to the plant and its owners, with one number changed at a time (the depreciable life, the tax rate) to see which rows move and which stay.",
+    teaches: "The money of one spray-drying plant read year by year from the engine's three statements: the income statement from revenue to profit after tax, the cash-flow statement from profit to closing cash and the balance sheet that ties the two to the plant and its owners, with one number changed at a time (depreciable life, tax rate, discount rate, days of credit, the loan's rate and share) to see which rows move and which stay, then the internal rate of return, the payback, the break-even price, the itemised working capital, the sensitivity bars and a loan.",
     theory: "sec:economics-from-zero",
-    fedBy: "the economics object of three runs of tutorials/steady/economics (economics04, economics05, economics05b): the appraisal and the books' rows with the engine's labels and help sentences; recorded in gui/tests/fixtures/c525_economics_from_zero.json (bin/curate/c525_economics_runs.py)",
   },
   //  C747 P8 (2026-12-19): the entry chapter of the branch "Unit operations".  What every separation does to
   //  a feed and what is asked of it: the purity and the recovery, the separation factor of one stage, the

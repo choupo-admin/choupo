@@ -209,6 +209,9 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Working capital",
+    defines: [
+      { id: "working-capital", name: "Working capital", terms: ["working capital"] },
+    ],
     body: "The fixed capital builds the plant; the working capital keeps it running before the first sale is paid. Three rules are in use. Itemised: what the plant "
       + "holds and owes, in days: raw-material stock at the purchase price, product stock at the cost to make it, receivables at the sales price, a minimum cash, less the "
       + "payables to suppliers; a day of an annual figure is 1/365 of it. A fraction \\(\\alpha\\) of the annual sales. A fraction \\(\\beta\\) of the fixed capital. They "

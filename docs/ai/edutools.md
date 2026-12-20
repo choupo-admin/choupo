@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 158 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 159 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -161,6 +161,7 @@ From the product and the capacity to the route, the integration and the investme
 - Plant layout: where each item stands, and why (`plant-layout`, C): Separation, wind and zone checks and pipe lengths of a plot plan.
 - The GMP interior of a tablet plant: rooms, air and the ways through them (`gmp-layout`, C): Rooms, cleanliness grades, pressures and routes of a tablet plant building.
 - Batch plant organisation: lots, campaigns and the Gantt chart (`campaign-plan`, C): Lots, limiting cycle time, campaigns and yearly hours of a batch plant.
+- Books from zero (`economics-from-zero`, C): The three statements of one plant, one change at a time.
 - Front-end loading and estimate classes (`front-end-loading`, I): Estimate classes, stage gates and when two cost bands separate options.
 - Capital cost of a plant (`plant-cost`, C): Fixed capital from purchased cost: size, index, bare-module, Lang, loan.
 - Operating cost, cash flow and break-even of a plant (`plant-running-cost`, C): Cost of manufacture, cash flow, NPV, payback and break-even of a plant.
@@ -243,7 +244,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Membranes (`membranes`): `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
 - Energy integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`, `distillation-not-the-villain`.
 - Layout and materials (`layout-materials`): `materials`, `plant-layout`, `gmp-layout`.
-- Costs and risk (`economics`): `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `patent-expiry`, `ip-strategy`, `sines-pta`.
+- Costs and risk (`economics`): `economics-from-zero`, `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `patent-expiry`, `ip-strategy`, `sines-pta`.
 - Loops (`control-loops`): `loop-placement`, `column-control`.
 - Alarms and diagnosis (`alarms-diagnosis`): `operator-panels`, `fault-diagnosis`, `data-reconciliation`.
 - Fire and dispersion (`fire-dispersion`): `pool-fire`, `stack-dispersion`.

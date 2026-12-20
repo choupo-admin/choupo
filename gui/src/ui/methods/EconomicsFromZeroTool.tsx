@@ -26,7 +26,7 @@
   of a year and the stacks of the chart are the page's arithmetic, marked so.
 \*---------------------------------------------------------------------------*/
 
-import { Box, Group, Loader, Table, Text, Title } from "@mantine/core";
+import { Box, Group, Loader, Stack, Table, Text, Title } from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
 
@@ -37,10 +37,12 @@ import type { EngineRun } from "./originKinds.js";
 import { useState } from "react";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import {
-  EFZ_LIMITS, EFZ_OPENING, EFZ_STEPS,
+  EFZ_LIMITS, EFZ_OPENING, EFZ_QUESTIONS, EFZ_STEPS,
 } from "./economicsFromZeroLesson.js";
+import { EFZ_QUIZ } from "./economicsFromZeroQuiz.js";
 import {
-  KNOBS, RUNG_CASE, SHOWN_YEARS, appraisal, headline, knobOverride, movedRows, rowOf, rowsOf, yearOfRow,
+  KNOBS, RUNG_CASE, SHOWN_YEARS, TORNADO_RUNG, appraisal, breakEvenPrice, cashFlowTable, discountOverride, headline, knobOverride, movedRows,
+  owners, paybackOf, priceOverride, rowOf, rowsAtTax, rowsOf, taxForPayback, tornado, worseEnd, workingCapital, yearOfRow,
   type Appraisal, type Knob, type Statement,
 } from "./economicsFromZeroFacts.js";
 
@@ -100,10 +102,12 @@ export function StatementTable({ a, s, years = SHOWN_YEARS, keys }: {
 }
 
 /** Two runs of one rung that differ in one knob: the knob, the headline numbers, and every row that moved, in each statement. */
-export function ChangeCard({ id, title, knob, value, onValue, base, changed, busy, rung, statements, year }: {
+export function ChangeCard({ id, title, knob, value, onValue, base, changed, busy, rung, statements, year, extra }: {
   id: string; title: string; knob: Knob; value: number; onValue: (v: number) => void;
   base: Appraisal | null; changed: Appraisal | null; busy: boolean; rung: "r0" | "r1" | "r2";
   statements: readonly Statement[]; year: number;
+  /** more headline rows of the engine (label, base, changed), for a rung with a loan */
+  extra?: (a: Appraisal | null) => [string, string][];
 }): JSX.Element {
   const hb = base ? headline(base) : null, hc = changed ? headline(changed) : null;
   const head: [string, string, string][] = [
@@ -112,6 +116,7 @@ export function ChangeCard({ id, title, knob, value, onValue, base, changed, bus
     ["discounted payback, years", yrs(hb?.discountedPayback), yrs(hc?.discountedPayback)],
     ["total capital", money(hb?.TCI), money(hc?.TCI)],
   ];
+  if (extra) { const e0 = extra(base), e1 = extra(changed); e0.forEach(([k, v], i) => head.push([k, v, e1[i]?.[1] ?? "—"])); }
   return (
     <Frame id={id} title={title} busy={busy} rung={rung}
       arithmetic={`the changed run's value less the base run's value of each row, in year ${year}; a row is listed when it differs in any year`}>
@@ -258,29 +263,266 @@ function BalanceCard({ a, busy }: { a: Appraisal | null; busy: boolean }): JSX.E
   );
 }
 
+
+// ---- steps 8 to 13 ---------------------------------------------------------------------------
+
+function MoneyCard(props: { base: Appraisal | null; changed: Appraisal | null; busy: boolean; value: number; onValue: (v: number) => void }): JSX.Element {
+  const t = props.base ? cashFlowTable(props.base) : [];
+  return (
+    <Stack gap="xs" data-card-group="money">
+      <Frame id="cashflow-table" title="Example 8. The discounted cash flow (engine run)" busy={props.busy} rung="r0" arithmetic="none: every column is the engine's">
+        <Box style={SCROLL}>
+          <Table withTableBorder withColumnBorders fz="xs" data-table="discounted" style={{ minWidth: 480 }}>
+            <Table.Thead><Table.Tr><Table.Th>year</Table.Th><Table.Th style={{ textAlign: "right" }}>cash flow</Table.Th><Table.Th style={{ textAlign: "right" }}>discount factor</Table.Th><Table.Th style={{ textAlign: "right" }}>discounted flow</Table.Th><Table.Th style={{ textAlign: "right" }}>running sum</Table.Th></Table.Tr></Table.Thead>
+            <Table.Tbody>{t.map((r) => (
+              <Table.Tr key={r.year} data-number-of="engine"><Table.Td>{r.year}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(r.cashFlow)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{frac(r.discountFactor, 4)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(r.discountedCF)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(r.cumulativeDCF)}</Table.Td></Table.Tr>
+            ))}</Table.Tbody>
+          </Table>
+        </Box>
+      </Frame>
+      <ChangeCard id="discount" title="Example 9. One change: the discount rate (engine runs)" knob={KNOBS.discountRate} value={props.value} onValue={props.onValue}
+        base={props.base} changed={props.changed} busy={props.busy} rung="r0" statements={["incomeStatement", "cashFlowStatement", "balanceSheet"]} year={1} />
+    </Stack>
+  );
+}
+
+function CompareCard({ id, title, rows, busy, rung, note }: { id: string; title: string; rows: [string, string, string][]; busy: boolean; rung: "r0" | "r1" | "r2"; note: string }): JSX.Element {
+  return (
+    <Frame id={id} title={title} busy={busy} rung={rung} arithmetic="none: each value is the engine's result of the run named in the column">
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
+          <Table.Thead><Table.Tr><Table.Th>result</Table.Th><Table.Th style={{ textAlign: "right" }}>base run</Table.Th><Table.Th style={{ textAlign: "right" }}>{note}</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{rows.map(([k, x, y]) => <Table.Tr key={k} data-number-of="engine"><Table.Td>{k}</Table.Td><Table.Td style={{ textAlign: "right" }}>{x}</Table.Td><Table.Td style={{ textAlign: "right" }}>{y}</Table.Td></Table.Tr>)}</Table.Tbody>
+        </Table>
+      </Box>
+    </Frame>
+  );
+}
+
+function IrrCard({ base, run, busy }: { base: Appraisal | null; run: Appraisal | null; busy: boolean }): JSX.Element {
+  const rows: [string, string, string][] = [
+    ["discount rate of the run", frac(base?.eco.discountRate), frac(run?.eco.discountRate, 12)],
+    ["net present value", money(base?.eco.NPV), money(run?.eco.NPV)],
+    ["internal rate of return", frac(base?.eco.IRR, 6), frac(run?.eco.IRR, 6)],
+    ["discounted payback, years", yrs(base?.eco.discountedPayback), yrs(run?.eco.discountedPayback)],
+    ["simple payback, years", yrs(base?.eco.simplePayback), yrs(run?.eco.simplePayback)],
+    ["project life, years", String(base?.eco.projectLife ?? "—"), String(run?.eco.projectLife ?? "—")],
+  ];
+  return <CompareCard id="irr" title="Example 10. The discount rate set to the internal rate of return (engine runs)" rows={rows} busy={busy} rung="r0" note="discount rate = the base run's internal rate of return" />;
+}
+
+function BreakEvenCard({ base, run, busy }: { base: Appraisal | null; run: Appraisal | null; busy: boolean }): JSX.Element {
+  const profit = (a: Appraisal | null): string => money(a ? yearOfRow(a, rowOf(a, "incomeStatement", "profitAfterTax"), 1) : null);
+  const rows: [string, string, string][] = [
+    ["price of the powder, EUR/kg", frac(base?.eco.breakEvenPrices?.[0]?.declared, 4), frac(breakEvenPrice(base), 10)],
+    ["net present value", money(base?.eco.NPV), money(run?.eco.NPV)],
+    ["internal rate of return", frac(base?.eco.IRR, 6), frac(run?.eco.IRR, 6)],
+    ["discount rate", frac(base?.eco.discountRate), frac(run?.eco.discountRate)],
+    ["profit after tax, year 1", profit(base), profit(run)],
+  ];
+  return <CompareCard id="breakEven" title="Example 11. The selling price set to the break-even price (engine runs)" rows={rows} busy={busy} rung="r0" note="price = the base run's break-even price" />;
+}
+
+function WorkingCapitalCard({ a, busy }: { a: Appraisal | null; busy: boolean }): JSX.Element {
+  const w = workingCapital(a);
+  return (
+    <Frame id="workingCapital" title="Example 12. The working capital, itemised (engine run)" busy={busy} rung="r1" arithmetic="none: each line, its rule and the net are the engine's">
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="workingCapital" style={{ minWidth: 480 }}>
+          <Table.Thead><Table.Tr><Table.Th>line</Table.Th><Table.Th style={{ textAlign: "right" }}>EUR</Table.Th><Table.Th>the engine's rule</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {(w?.lines ?? []).map((l) => <Table.Tr key={l.key} data-number-of="engine"><Table.Td>{l.sign < 0 ? "less: " : ""}{l.label}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(l.value)}</Table.Td><Table.Td>{l.rule}</Table.Td></Table.Tr>)}
+            <Table.Tr data-number-of="engine"><Table.Td fw={700}>working capital</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(w?.net)}</Table.Td><Table.Td>the line of the previous rungs, as a fraction of the fixed capital: {money(w?.fractionRule)}</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Box>
+    </Frame>
+  );
+}
+
+function TornadoCard({ a, busy }: { a: Appraisal | null; busy: boolean }): JSX.Element {
+  const t = tornado(a);
+  const lo = Math.min(0, ...(t?.bars ?? []).map((b) => Math.min(b.npvLow, b.npvHigh))), hi = Math.max(1, ...(t?.bars ?? []).flatMap((b) => [b.npvLow, b.npvHigh]), a?.eco.NPV ?? 0);
+  const W = 520, x = (v: number): number => 140 + (v - lo) / (hi - lo) * (W - 150);
+  return (
+    <Frame id="tornado" title="Example 13. The sensitivity bars (engine run)" busy={busy} rung={TORNADO_RUNG} arithmetic="the horizontal position of each end of a bar, from the engine's net present value at that end">
+      <Text size="xs" data-caveat="">{t?.caveat ?? ""}</Text>
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="tornado" style={{ minWidth: 520 }}>
+          <Table.Thead><Table.Tr><Table.Th>input</Table.Th><Table.Th style={{ textAlign: "right" }}>low end</Table.Th><Table.Th style={{ textAlign: "right" }}>net present value</Table.Th><Table.Th style={{ textAlign: "right" }}>high end</Table.Th><Table.Th style={{ textAlign: "right" }}>net present value</Table.Th><Table.Th style={{ textAlign: "right" }}>swing</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{(t?.bars ?? []).map((b) => (
+            <Table.Tr key={b.input} data-number-of="engine" data-bar={b.input}><Table.Td>{b.input}</Table.Td><Table.Td style={{ textAlign: "right" }}>{frac(b.valueLow, 3)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(b.npvLow)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{frac(b.valueHigh, 3)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(b.npvHigh)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(b.swing)}</Table.Td></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+      <svg viewBox={`0 0 ${W} ${22 * ((t?.bars.length ?? 0) + 1)}`} width="100%" style={{ maxWidth: W }} role="img" aria-label="net present value at the two ends of each input" data-chart="tornado">
+        {(t?.bars ?? []).map((b, i) => (
+          <g key={b.input}>
+            <text x={4} y={16 + 22 * i} fontSize="10" fill="currentColor">{b.input}</text>
+            <rect x={x(Math.min(b.npvLow, b.npvHigh))} y={6 + 22 * i} width={Math.max(1, x(Math.max(b.npvLow, b.npvHigh)) - x(Math.min(b.npvLow, b.npvHigh)))} height={12} fill="var(--mantine-color-blue-6)" />
+          </g>
+        ))}
+        {a && <line x1={x(a.eco.NPV)} x2={x(a.eco.NPV)} y1={0} y2={22 * ((t?.bars.length ?? 0) + 1)} stroke="currentColor" strokeDasharray="3 3" />}
+      </svg>
+    </Frame>
+  );
+}
+
+const equityRows = (a: Appraisal | null): [string, string][] => {
+  const o = owners(a);
+  return [["owners' net present value", money(o?.equityNPV)], ["owners' internal rate of return", frac(o?.equityIRR)], ["owners' money invested", money(o?.equityInvested)], ["interest paid over the loan", money(o?.interestPaid)]];
+};
+
+/** The sentences the two refusals print, as the recorded runs wrote them (held equal to the fixture by a test). */
+export const RECORDED_REFUSALS = {
+  debtFractionZero: "ERROR: economics { financing { ... } }: `debtFraction 0;` must lie strictly between 0 and 1 -- the share of the financed capital the loan lends.  0 is no loan (delete the block); 1 or more leaves the owners nothing invested, and an equity return on nothing has no meaning.",
+  depreciationNotice: "EconomicsPass: depreciation 'reducingBalance' not implemented (only straightLine) -- using straightLine.",
+} as const;
+
+/** ENGINE: a row of the question table read from the runs. */
+export function askValue(from: string, key: string, A: Appraisal | null, R1: Appraisal | null): number | null {
+  if (!A) return null;
+  if (from === "eco0") { const v = (A.eco as unknown as Record<string, unknown>)[key]; return typeof v === "number" ? v : null; }
+  if (from === "kpi0") return A.kpis[key] ?? null;
+  if (from === "wc1") return workingCapital(R1)?.lines.find((l) => l.key === key)?.value ?? null;
+  const last = A.books.years.length - 1;
+  if (key === "closingCash") return A.books.checks.closingCash;
+  if (key === "shareCapitalPaidIn") return A.books.checks.shareCapitalPaidIn;
+  if (key === "royaltyYear1") return yearOfRow(A, rowOf(A, "incomeStatement", "royalty"), 1);
+  if (key === "netFixedAssetsYear5") return yearOfRow(A, rowOf(A, "balanceSheet", "netFixedAssets"), 5);
+  void last;
+  return null;
+}
+
+function Questions({ A, R1 }: { A: Appraisal | null; R1: Appraisal | null }): JSX.Element {
+  return (
+    <Stack gap="xs" data-questions="">
+      <OriginMark of={["engine", "page"]} run={run(RUNG_CASE.r0, false, "questions")} arithmetic="none: each value is a row of a run; an answer marked open names what the engine does not price" />
+      {EFZ_QUESTIONS.map((k) => (
+        <Box key={k.id} p="xs" style={CARD} data-question={k.id} data-open={k.open ? "open" : "answered"}>
+          <Title order={6}>{k.q}</Title>
+          <Text size="sm">{k.answer}</Text>
+          {k.rows.map((r) => <Text key={r.key} size="xs" c="dimmed" data-number-of="engine">{r.label}: {money(askValue(r.from, r.key, A, R1))} {r.unit}</Text>)}
+          <Text size="xs" fw={700}>{k.open ? "Declared open" : "Answered by the rows above"}</Text>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
+
+/** PAGE: the worked solutions of the four problems, from the base run's rows (exported so the test reads the numbers). */
+export function problemSolutions(A: Appraisal | null, R1: Appraisal | null): Record<number, string[]> {
+  if (!A) return {};
+  const g = (s: Statement, k: string, y: number): number => yearOfRow(A, rowOf(A, s, k), y) ?? NaN;
+  const cash2 = g("balanceSheet", "cash", 1) + g("cashFlowStatement", "operatingCash", 2);
+  const fixed2 = g("balanceSheet", "netFixedAssets", 1) - g("incomeStatement", "depreciation", 2);
+  const re2 = g("balanceSheet", "retainedEarnings", 1) + g("incomeStatement", "netProfit", 2);
+  const t = cashFlowTable(A);
+  const npv = t.reduce((x, r) => x + r.cashFlow * r.discountFactor, 0);
+  const tx = taxForPayback(A, 4);
+  const bars = tornado(R1)?.bars ?? [];
+  const worst = bars.reduce((m, b) => (worseEnd(b) < worseEnd(m) ? b : m), bars[0]!);
+  return {
+    1: [`Cash of year 2 = cash of year 1 + cash from operations of year 2 = ${money(cash2)} EUR (the balance sheet: ${money(g("balanceSheet", "cash", 2))}).`,
+      `Net fixed assets of year 2 = those of year 1 less the depreciation of year 2 = ${money(fixed2)} EUR (the balance sheet: ${money(g("balanceSheet", "netFixedAssets", 2))}).`,
+      `Retained earnings of year 2 = those of year 1 + the net profit of year 2 = ${money(re2)} EUR (the balance sheet: ${money(g("balanceSheet", "retainedEarnings", 2))}).`],
+    2: [`Sum of the cash flow times the printed discount factor over the eleven years = ${money(npv)} EUR; the engine's net present value is ${money(A.eco.NPV)} EUR.  The two agree to the rounding of the printed factors.`],
+    3: [tx === null ? "No tax rate in the range gives that payback." : `The discounted payback reaches four years at a tax rate of ${frac(tx, 4)}; the base rate gives ${yrs(A.eco.discountedPayback)} years.  The page recomputes the cash flow at another rate from the taxable income of each year and holds that recomputation to the engine's own run at the rate of the tax step.`,
+      tx === null ? "" : `Check on the page's table at that rate: payback ${yrs(paybackOf(rowsAtTax(A, tx), A.eco.discountRate))} years.`],
+    4: [worst ? `The input whose worse end leaves the smallest net present value is ${worst.input}: ${money(worseEnd(worst))} EUR, against ${money(R1?.eco.NPV)} EUR at the base values.  No end of any input changes the sign of the net present value.` : ""],
+  };
+}
+
+const PROBLEMS: readonly { n: number; title: string; statement: string }[] = [
+  { n: 1, title: "Year 2 from year 1", statement: "From the balance sheet of year 1 and the income statement and cash-flow statement of year 2 of the first rung, rebuild the cash, the net fixed assets and the retained earnings of year 2, and compare with the engine's balance sheet." },
+  { n: 2, title: "The net present value from the table", statement: "From the printed cash flows and discount factors of the discounted-flow table, add the discounted flows and compare the sum with the engine's net present value." },
+  { n: 3, title: "A tax rate for a longer payback", statement: "Find the tax rate at which the discounted payback of the first rung passes four years, and say what it does to the profit and to the capital." },
+  { n: 4, title: "The input to question first", statement: "From the sensitivity bars, find the single input whose worse end leaves the smallest net present value, and say whether any end changes the sign of the value." },
+];
+
+function Problems({ A, R1 }: { A: Appraisal | null; R1: Appraisal | null }): JSX.Element {
+  const sol = problemSolutions(A, R1);
+  return (
+    <Stack gap="sm" data-problems="">
+      <OriginMark of="page" arithmetic="each solution is the page's sum on the rows of the runs above" note="the problems are solved on the first rung's rows, and on the tornado's rung for the last" />
+      {PROBLEMS.map((p) => (
+        <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
+          <Title order={5}>Problem {p.n}. {p.title}</Title>
+          <Text size="sm" mt={4}>{p.statement}</Text>
+          <details data-problem-solution="" style={{ marginTop: 6 }}>
+            <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }}>Worked solution</summary>
+            <Stack gap={2} mt={4}>{(sol[p.n] ?? []).filter((l) => l !== "").map((l) => <Text key={l} size="sm">{l}</Text>)}</Stack>
+          </details>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
+
+function LoanCard({ r2, rate, debt, valRate, valDebt, onRate, onDebt, busy }: {
+  r2: Appraisal | null; rate: Appraisal | null; debt: Appraisal | null; valRate: number; valDebt: number; onRate: (v: number) => void; onDebt: (v: number) => void; busy: boolean;
+}): JSX.Element {
+  return (
+    <Stack gap="xs" data-card-group="loan">
+      <ChangeCard id="loanRate" title="Example 14. One change: the interest rate of the loan (engine runs)" knob={KNOBS.rate} value={valRate} onValue={onRate}
+        base={r2} changed={rate} busy={busy} rung="r2" statements={["incomeStatement"]} year={1} extra={equityRows} />
+      <ChangeCard id="loanShare" title="Example 15. One change: the share of the fixed capital that is lent (engine runs)" knob={KNOBS.debtFraction} value={valDebt} onValue={onDebt}
+        base={r2} changed={debt} busy={busy} rung="r2" statements={["balanceSheet"]} year={1} extra={equityRows} />
+      <Box p="xs" style={CARD} data-card="loanSentence">
+        <OriginMark of="engine" run={run(RUNG_CASE.r2, busy, "loanSentence")} note="the sentence is the engine's, from a recorded run" />
+        <Text size="xs" ff="monospace" data-sentence="debtFractionZero">{RECORDED_REFUSALS.debtFractionZero}</Text>
+      </Box>
+    </Stack>
+  );
+}
+
 // ---- the chapter ---------------------------------------------------------------------------
 
-export interface EfzRuns { r0?: RunResult | null; depreciation?: RunResult | null; tax?: RunResult | null }
+export interface EfzRuns {
+  r0?: RunResult | null; depreciation?: RunResult | null; tax?: RunResult | null; discount?: RunResult | null; irr?: RunResult | null;
+  price?: RunResult | null; r1?: RunResult | null; receivables?: RunResult | null; r2?: RunResult | null; rate?: RunResult | null; debt?: RunResult | null;
+}
+
+export const EFZ_SECTION_IDS = ["year", "capital", "income", "depreciation", "tax", "cash", "balance", "money", "irr", "breakEven", "workingCapital", "tornado", "loan"] as const;
 
 /** The sections of the chapter, as data; exported so a test reads the table of contents. */
 export function efzBlocks(parts: Readonly<Record<string, React.ReactNode>>): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
-  const section = (id: string, n: number): LessonBlock =>
-    ({ id, title: EFZ_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, bench(parts[id])] });
-  return EFZ_STEPS.map((s) => section(["year", "capital", "income", "depreciation", "tax", "cash", "balance", "workingCapital", "money", "irr", "breakEven", "loan"][s.n - 1]!, s.n));
+  const blocks: LessonBlock[] = EFZ_STEPS.map((s) =>
+    ({ id: EFZ_SECTION_IDS[s.n - 1]!, title: s.title, pieces: [{ kind: "step", n: s.n }, bench(parts[EFZ_SECTION_IDS[s.n - 1]!])] }));
+  if (parts["questions"] !== undefined) blocks.push({ id: "questions", title: "The questions of an experienced engineer", pieces: [bench(parts["questions"])] });
+  if (parts["problems"] !== undefined) blocks.push({ id: "problems", title: "Problems", pieces: [bench(parts["problems"])] });
+  return blocks;
 }
 
 export function EconomicsFromZeroTool({ results }: { results?: EfzRuns } = {}): JSX.Element {
   const live = results === undefined;
   const [life, setLife] = useState<number>(KNOBS.depreciableLife.start);
   const [rate, setRate] = useState<number>(KNOBS.taxRate.start);
-  const base = useMethodRun(live ? RUNG_CASE.r0 : null, [], "base", "choupoSolve");
-  const dep = useMethodRun(live ? RUNG_CASE.r0 : null, [knobOverride(KNOBS.depreciableLife, life)], `life:${life}`, "choupoSolve");
-  const tax = useMethodRun(live ? RUNG_CASE.r0 : null, [knobOverride(KNOBS.taxRate, rate)], `tax:${rate}`, "choupoSolve");
+  const [disc, setDisc] = useState<number>(KNOBS.discountRate.start);
+  const [days, setDays] = useState<number>(KNOBS.receivables.start);
+  const [loanRate, setLoanRate] = useState<number>(KNOBS.rate.start);
+  const [share, setShare] = useState<number>(KNOBS.debtFraction.start);
+  const c0 = live ? RUNG_CASE.r0 : null;
+  const base = useMethodRun(c0, [], "base", "choupoSolve");
+  const dep = useMethodRun(c0, [knobOverride(KNOBS.depreciableLife, life)], `life:${life}`, "choupoSolve");
+  const tax = useMethodRun(c0, [knobOverride(KNOBS.taxRate, rate)], `tax:${rate}`, "choupoSolve");
+  const dsc = useMethodRun(c0, [knobOverride(KNOBS.discountRate, disc)], `disc:${disc}`, "choupoSolve");
   const A = appraisal(live ? base.result : results?.r0);
-  const D = appraisal(live ? dep.result : results?.depreciation);
-  const T = appraisal(live ? tax.result : results?.tax);
-  const busy = live && (base.busy || dep.busy || tax.busy);
+  //  the two runs that put the engine's own numbers back into the case: the internal rate as the discount rate, the break-even as the price
+  const irrV = A?.eco.IRR ?? null, pStar = breakEvenPrice(A);
+  const irr = useMethodRun(live && irrV !== null ? RUNG_CASE.r0 : null, [discountOverride(irrV ?? 0)], `irr:${irrV}`, "choupoSolve");
+  const prc = useMethodRun(live && pStar !== null ? RUNG_CASE.r0 : null, [priceOverride(pStar ?? 0)], `price:${pStar}`, "choupoSolve");
+  const r1 = useMethodRun(live ? RUNG_CASE.r1 : null, [], "base", "choupoSolve");
+  const rec = useMethodRun(live ? RUNG_CASE.r1 : null, [knobOverride(KNOBS.receivables, days)], `days:${days}`, "choupoSolve");
+  const r2 = useMethodRun(live ? RUNG_CASE.r2 : null, [], "base", "choupoSolve");
+  const rte = useMethodRun(live ? RUNG_CASE.r2 : null, [knobOverride(KNOBS.rate, loanRate)], `rate:${loanRate}`, "choupoSolve");
+  const dbt = useMethodRun(live ? RUNG_CASE.r2 : null, [knobOverride(KNOBS.debtFraction, share)], `share:${share}`, "choupoSolve");
+  const pick = (r: { result: RunResult | null }, k: keyof EfzRuns): Appraisal | null => appraisal(live ? r.result : results?.[k]);
+  const D = pick(dep, "depreciation"), T = pick(tax, "tax"), S = pick(dsc, "discount"), I = pick(irr, "irr"), P = pick(prc, "price");
+  const R1 = pick(r1, "r1"), RC = pick(rec, "receivables"), R2 = pick(r2, "r2"), RR = pick(rte, "rate"), RD = pick(dbt, "debt");
+  const busy = live && [base, dep, tax, dsc, irr, prc, r1, rec, r2, rte, dbt].some((r) => r.busy);
+  const tornadoA = TORNADO_RUNG === "r1" ? R1 : A;
 
   const doc: LessonDoc = {
     form: "handbook",
@@ -295,18 +537,40 @@ export function EconomicsFromZeroTool({ results }: { results?: EfzRuns } = {}): 
       </Group>
     ),
     steps: EFZ_STEPS,
-    quiz: [],
+    quiz: EFZ_QUIZ,
     limits: EFZ_LIMITS,
     blocks: efzBlocks({
       year: <YearCard a={A} busy={busy} />,
       capital: <CapitalCard a={A} busy={busy} />,
       income: <IncomeCard a={A} busy={busy} />,
-      depreciation: <ChangeCard id="depreciation" title="Example 4. One change: the depreciable life (engine runs)" knob={KNOBS.depreciableLife} value={life} onValue={setLife}
-        base={A} changed={D} busy={busy} rung="r0" statements={["incomeStatement", "cashFlowStatement"]} year={1} />,
+      depreciation: (
+        <Stack gap="xs">
+          <ChangeCard id="depreciation" title="Example 4. One change: the depreciable life (engine runs)" knob={KNOBS.depreciableLife} value={life} onValue={setLife}
+            base={A} changed={D} busy={busy} rung="r0" statements={["incomeStatement", "cashFlowStatement"]} year={1} />
+          <Box p="xs" style={CARD} data-card="notice">
+            <OriginMark of="engine" run={run(RUNG_CASE.r0, busy, "notice")} note="the sentence is the engine's, from a recorded run of the case with another depreciation word" />
+            <Text size="xs" ff="monospace" data-notice="depreciation">{RECORDED_REFUSALS.depreciationNotice}</Text>
+          </Box>
+        </Stack>
+      ),
       tax: <ChangeCard id="tax" title="Example 5. One change: the tax rate (engine runs)" knob={KNOBS.taxRate} value={rate} onValue={setRate}
         base={A} changed={T} busy={busy} rung="r0" statements={["incomeStatement"]} year={1} />,
       cash: <CashCard a={A} busy={busy} />,
       balance: <BalanceCard a={A} busy={busy} />,
+      money: <MoneyCard base={A} changed={S} busy={busy} value={disc} onValue={setDisc} />,
+      irr: <IrrCard base={A} run={I} busy={busy} />,
+      breakEven: <BreakEvenCard base={A} run={P} busy={busy} />,
+      workingCapital: (
+        <Stack gap="xs">
+          <WorkingCapitalCard a={R1} busy={busy} />
+          <ChangeCard id="receivables" title="Example 13. One change: the days customers take to pay (engine runs)" knob={KNOBS.receivables} value={days} onValue={setDays}
+            base={R1} changed={RC} busy={busy} rung="r1" statements={["incomeStatement", "balanceSheet"]} year={0} />
+        </Stack>
+      ),
+      tornado: <TornadoCard a={tornadoA} busy={busy} />,
+      loan: <LoanCard r2={R2} rate={RR} debt={RD} valRate={loanRate} valDebt={share} onRate={setLoanRate} onDebt={setShare} busy={busy} />,
+      questions: <Questions A={A} R1={R1} />,
+      problems: <Problems A={A} R1={tornadoA} />,
     }),
   };
   return <LessonDocument tool="economics-from-zero" doc={doc} />;

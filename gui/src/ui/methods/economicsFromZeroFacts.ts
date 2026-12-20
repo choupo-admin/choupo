@@ -139,3 +139,72 @@ export const noticeOf = (stderr: readonly string[] | undefined): string | null =
 
 /** The identities the engine checks, as it publishes them (Z-6). */
 export function checks(a: Appraisal): EconomicsBooks["checks"] { return a.books.checks; }
+
+// ---- steps 8 to 13 ---------------------------------------------------------------------------
+
+/** The rung the tornado is read on: the sensitivity block is declared on economics05 (the design asked for it on r0; recording a
+ *  block into economics04 is the architect's act, and the page reads whichever rung is named here). */
+export const TORNADO_RUNG: Rung = "r1";
+
+/** ENGINE: the cash-flow table of the appraisal, one row per year (year, cash flow, discount factor, discounted flow, running sum). */
+export function cashFlowTable(a: Appraisal): { year: number; cashFlow: number; discountFactor: number; discountedCF: number; cumulativeDCF: number }[] {
+  return a.eco.cashFlow.map((r) => ({ year: r.year, cashFlow: r.cashFlow, discountFactor: r.discountFactor, discountedCF: r.discountedCF, cumulativeDCF: r.cumulativeDCF }));
+}
+
+/** ENGINE: the itemised working capital of a rung that declares it: each line with the engine's own rule sentence, the liabilities and the net. */
+export interface WcLine { key: string; label: string; rule: string; value: number; sign: 1 | -1 }
+export interface WorkingCapital { lines: WcLine[]; gross: number; net: number; fractionRule: number; fractionUsed: number }
+export function workingCapital(a: Appraisal | null): WorkingCapital | null {
+  const w = (a?.eco as unknown as { workingCapital?: unknown } | undefined)?.workingCapital as unknown as { assets?: WcLine[]; liabilities?: WcLine[]; gross: number; net: number; fractionRule: number; fractionUsed: number } | undefined;
+  if (!w || !w.assets) return null;
+  return {
+    lines: [...w.assets.map((l) => ({ ...l, sign: 1 as const })), ...(w.liabilities ?? []).map((l) => ({ ...l, sign: -1 as const }))],
+    gross: w.gross, net: w.net, fractionRule: w.fractionRule, fractionUsed: w.fractionUsed,
+  };
+}
+
+/** ENGINE: the sensitivity bars in the engine's order (largest swing first), with the caveat the engine prints. */
+export interface Bar { input: string; unit: string; baseValue: number; valueLow: number; valueHigh: number; npvLow: number; npvHigh: number; swing: number; flips: boolean }
+export function tornado(a: Appraisal | null): { caveat: string; bars: Bar[] } | null {
+  const s = a?.eco.sensitivity as unknown as { caveat: string; inputs: { input: string; unit: string; baseValue: number; valueLow: number; valueHigh: number; NPV_low: number; NPV_high: number; NPVswing: number; NPVsignFlip: string }[] } | undefined;
+  if (!s) return null;
+  return { caveat: s.caveat, bars: s.inputs.map((i) => ({ input: i.input, unit: i.unit, baseValue: i.baseValue, valueLow: i.valueLow, valueHigh: i.valueHigh, npvLow: i.NPV_low, npvHigh: i.NPV_high, swing: i.NPVswing, flips: i.NPVsignFlip !== "" })) };
+}
+/** PAGE: the smaller of the two NPVs of a bar: the value at the bar's worse end. */
+export const worseEnd = (b: Bar): number => Math.min(b.npvLow, b.npvHigh);
+
+/** ENGINE: the owners' view of a loan (kpis.economics), beside the project's. */
+export interface Owners { equityNPV: number; equityIRR: number | null; equityInvested: number; interestPaid: number; loanDrawn: number; equityDiscountRate: number }
+export function owners(a: Appraisal | null): Owners | null {
+  const f = (a?.eco as unknown as { financing?: unknown } | undefined)?.financing as unknown as { equityNPV: number; equityIRR: number | null; equityInvested: number; interestPaidTotal: number; loanDrawn: number; equityDiscountRate: number } | undefined;
+  return f ? { equityNPV: f.equityNPV, equityIRR: f.equityIRR, equityInvested: f.equityInvested, interestPaid: f.interestPaidTotal, loanDrawn: f.loanDrawn, equityDiscountRate: f.equityDiscountRate } : null;
+}
+
+/** ENGINE: the break-even price of the first product, the price at which the engine's NPV is zero. */
+export const breakEvenPrice = (a: Appraisal | null): number | null => a?.eco.breakEvenPrices?.[0]?.breakEven ?? null;
+
+/** PAGE: the discounted payback of a cash-flow table at a discount rate: the year at which the running sum reaches zero, linear within the year. */
+export function paybackOf(rows: readonly { year: number; cashFlow: number }[], rate: number): number | null {
+  let cum = 0;
+  for (const r of rows) {
+    const v = r.cashFlow / Math.pow(1 + rate, r.year);
+    if (cum + v >= 0 && cum < 0 && r.year >= 1) return (r.year - 1) + (-cum) / v;
+    cum += v;
+  }
+  return null;
+}
+/** PAGE: the cash-flow table of the same plant at another tax rate: each operating year's cash flow moves by the tax rate's difference times the
+ *  taxable income of the year (the engine's tax is the rate times the taxable income in a year of profit; held to the engine's own run at 0.30 by a test). */
+export function rowsAtTax(a: Appraisal, taxRate: number): { year: number; cashFlow: number }[] {
+  return a.eco.cashFlow.map((r) => ({ year: r.year, cashFlow: r.cashFlow + (a.eco.taxRate - taxRate) * (r.year >= 1 ? r.taxableIncome : 0) }));
+}
+/** PAGE: the tax rate at which the discounted payback reaches a target, by bisection on the page's own table (the payback lengthens as the rate grows). */
+export function taxForPayback(a: Appraisal, years: number): number | null {
+  const f = (t: number): number | null => paybackOf(rowsAtTax(a, t), a.eco.discountRate);
+  let lo = 0, hi = 0.95;
+  const flo = f(lo), fhi = f(hi);
+  if (flo === null || flo > years) return null;
+  if (fhi !== null && fhi < years) return null;
+  for (let i = 0; i < 80; i++) { const mid = (lo + hi) / 2, v = f(mid); if (v !== null && v < years) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}

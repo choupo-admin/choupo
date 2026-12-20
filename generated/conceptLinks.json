@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 159,
-  "linkCount": 1034,
-  "chapterCount": 149,
+  "conceptCount": 170,
+  "linkCount": 1050,
+  "chapterCount": 150,
   "concepts": [
     {
       "id": "exact-differential",
@@ -3440,6 +3440,105 @@
       ]
     },
     {
+      "id": "balance-sheet",
+      "name": "Balance sheet",
+      "terms": [
+        "balance sheet",
+        "balance sheets"
+      ],
+      "not": [],
+      "tool": "economics-from-zero",
+      "toolLabel": "Books from zero",
+      "key": "what-is-paid-once",
+      "title": "What is paid once",
+      "linkedFrom": []
+    },
+    {
+      "id": "income-statement",
+      "name": "Income statement",
+      "terms": [
+        "income statement",
+        "income statements",
+        "profit and loss account"
+      ],
+      "not": [],
+      "tool": "economics-from-zero",
+      "toolLabel": "Books from zero",
+      "key": "the-income-statement-of-a-year",
+      "title": "The income statement of a year",
+      "linkedFrom": []
+    },
+    {
+      "id": "ebitda",
+      "name": "EBITDA",
+      "terms": [
+        "EBITDA"
+      ],
+      "not": [],
+      "tool": "economics-from-zero",
+      "toolLabel": "Books from zero",
+      "key": "the-income-statement-of-a-year",
+      "title": "The income statement of a year",
+      "linkedFrom": []
+    },
+    {
+      "id": "taxable-income",
+      "name": "Taxable income",
+      "terms": [
+        "taxable income"
+      ],
+      "not": [],
+      "tool": "economics-from-zero",
+      "toolLabel": "Books from zero",
+      "key": "tax",
+      "title": "Tax",
+      "linkedFrom": []
+    },
+    {
+      "id": "cash-flow-statement",
+      "name": "Cash-flow statement",
+      "terms": [
+        "cash-flow statement",
+        "cash flow statement",
+        "cash-flow statements"
+      ],
+      "not": [],
+      "tool": "economics-from-zero",
+      "toolLabel": "Books from zero",
+      "key": "the-cash-flow-statement-profit-is-not-cash",
+      "title": "The cash-flow statement: profit is not cash",
+      "linkedFrom": []
+    },
+    {
+      "id": "retained-earnings",
+      "name": "Retained earnings",
+      "terms": [
+        "retained earnings"
+      ],
+      "not": [],
+      "tool": "economics-from-zero",
+      "toolLabel": "Books from zero",
+      "key": "the-balance-sheet-year-by-year",
+      "title": "The balance sheet, year by year",
+      "linkedFrom": []
+    },
+    {
+      "id": "equity-return",
+      "name": "Equity return",
+      "terms": [
+        "equity return",
+        "return on equity",
+        "leverage",
+        "the owners' return"
+      ],
+      "not": [],
+      "tool": "economics-from-zero",
+      "toolLabel": "Books from zero",
+      "key": "a-loan",
+      "title": "A loan",
+      "linkedFrom": []
+    },
+    {
       "id": "purity",
       "name": "Purity",
       "terms": [
@@ -3887,7 +3986,12 @@
       "toolLabel": "From product to investment",
       "key": "input-output-structure-and-the-economic-potential",
       "title": "Input-output structure and the economic potential",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "economics-from-zero",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "decision-hierarchy",
@@ -6087,6 +6191,10 @@
       "title": "Fixed capital, working capital and the estimate class",
       "linkedFrom": [
         {
+          "tool": "economics-from-zero",
+          "marks": 1
+        },
+        {
           "tool": "product-to-investment",
           "marks": 1
         },
@@ -6122,6 +6230,24 @@
       "linkedFrom": []
     },
     {
+      "id": "working-capital",
+      "name": "Working capital",
+      "terms": [
+        "working capital"
+      ],
+      "not": [],
+      "tool": "plant-cost",
+      "toolLabel": "Capital cost of a plant",
+      "key": "working-capital",
+      "title": "Working capital",
+      "linkedFrom": [
+        {
+          "tool": "economics-from-zero",
+          "marks": 2
+        }
+      ]
+    },
+    {
       "id": "operating-cost",
       "name": "Operating cost",
       "terms": [
@@ -6134,6 +6260,10 @@
       "key": "cost-of-manufacture-the-itemised-sum-and-the-three-term-form",
       "title": "Cost of manufacture: the itemised sum and the three-term form",
       "linkedFrom": [
+        {
+          "tool": "economics-from-zero",
+          "marks": 2
+        },
         {
           "tool": "product-to-investment",
           "marks": 1
@@ -6161,6 +6291,25 @@
       ]
     },
     {
+      "id": "depreciation",
+      "name": "Depreciation",
+      "terms": [
+        "depreciation",
+        "depreciable life"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "depreciation-straight-line-and-asset-classes",
+      "title": "Depreciation: straight line and asset classes",
+      "linkedFrom": [
+        {
+          "tool": "economics-from-zero",
+          "marks": 2
+        }
+      ]
+    },
+    {
       "id": "cash-flow",
       "name": "Cash flow",
       "terms": [
@@ -6172,6 +6321,10 @@
       "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
       "title": "Cash flow, net present value, internal rate of return and payback",
       "linkedFrom": [
+        {
+          "tool": "economics-from-zero",
+          "marks": 2
+        },
         {
           "tool": "product-to-investment",
           "marks": 1
@@ -6216,6 +6369,10 @@
       "title": "Cash flow, net present value, internal rate of return and payback",
       "linkedFrom": [
         {
+          "tool": "economics-from-zero",
+          "marks": 2
+        },
+        {
           "tool": "product-to-investment",
           "marks": 1
         },
@@ -6246,6 +6403,10 @@
       "title": "Cash flow, net present value, internal rate of return and payback",
       "linkedFrom": [
         {
+          "tool": "economics-from-zero",
+          "marks": 1
+        },
+        {
           "tool": "product-to-investment",
           "marks": 1
         },
@@ -6264,6 +6425,44 @@
       ]
     },
     {
+      "id": "internal-rate-of-return",
+      "name": "Internal rate of return",
+      "terms": [
+        "internal rate of return",
+        "IRR"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
+      "title": "Cash flow, net present value, internal rate of return and payback",
+      "linkedFrom": [
+        {
+          "tool": "economics-from-zero",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "payback-time",
+      "name": "Payback time",
+      "terms": [
+        "payback",
+        "payback time"
+      ],
+      "not": [],
+      "tool": "plant-running-cost",
+      "toolLabel": "Operating cost, cash flow and break-even of a plant",
+      "key": "cash-flow-net-present-value-internal-rate-of-return-and-payback",
+      "title": "Cash flow, net present value, internal rate of return and payback",
+      "linkedFrom": [
+        {
+          "tool": "economics-from-zero",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "break-even",
       "name": "Break-even",
       "terms": [
@@ -6276,6 +6475,10 @@
       "key": "break-even-the-operating-npv-and-price-answers",
       "title": "Break-even: the operating, NPV and price answers",
       "linkedFrom": [
+        {
+          "tool": "economics-from-zero",
+          "marks": 1
+        },
         {
           "tool": "product-to-investment",
           "marks": 1
@@ -7929,6 +8132,77 @@
         {
           "concept": "activity-coefficient",
           "in": "The molality scale and the chemical potential of an ion"
+        }
+      ]
+    },
+    {
+      "tool": "economics-from-zero",
+      "label": "Books from zero",
+      "homes": 7,
+      "marks": [
+        {
+          "concept": "economic-potential",
+          "in": "One plant, one year"
+        },
+        {
+          "concept": "operating-cost",
+          "in": "One plant, one year"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "One plant, one year"
+        },
+        {
+          "concept": "working-capital",
+          "in": "What is paid once"
+        },
+        {
+          "concept": "capital-cost",
+          "in": "What is paid once"
+        },
+        {
+          "concept": "operating-cost",
+          "in": "The income statement of a year"
+        },
+        {
+          "concept": "depreciation",
+          "in": "The income statement of a year"
+        },
+        {
+          "concept": "depreciation",
+          "in": "Depreciation: a cost nobody pays in the year"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "Tax"
+        },
+        {
+          "concept": "cash-flow",
+          "in": "The cash-flow statement: profit is not cash"
+        },
+        {
+          "concept": "discount-rate",
+          "in": "Money in time"
+        },
+        {
+          "concept": "net-present-value",
+          "in": "Money in time"
+        },
+        {
+          "concept": "internal-rate-of-return",
+          "in": "Internal rate of return and payback"
+        },
+        {
+          "concept": "payback-time",
+          "in": "Internal rate of return and payback"
+        },
+        {
+          "concept": "break-even",
+          "in": "Break-even: profitable and worth nothing"
+        },
+        {
+          "concept": "working-capital",
+          "in": "Working capital, itemised"
         }
       ]
     },
@@ -11479,7 +11753,7 @@
     {
       "tool": "plant-cost",
       "label": "Capital cost of a plant",
-      "homes": 2,
+      "homes": 3,
       "marks": [
         {
           "concept": "operating-cost",
@@ -11498,7 +11772,7 @@
     {
       "tool": "plant-running-cost",
       "label": "Operating cost, cash flow and break-even of a plant",
-      "homes": 5,
+      "homes": 8,
       "marks": []
     },
     {

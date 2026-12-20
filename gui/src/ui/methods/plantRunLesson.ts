@@ -104,6 +104,9 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Depreciation: straight line and asset classes",
+    defines: [
+      { id: "depreciation", name: "Depreciation", terms: ["depreciation", "depreciable life"] },
+    ],
     body: "Depreciation is not a payment. It is the part of the cost of the plant that the tax rules allow to be charged to each year; charged to the year it "
       + "lowers the taxable income, and the cash flow takes the depreciation back because it was never paid. Different assets are written off over different "
       + "lives (engineering and start-up in a few years, equipment in about ten, buildings in decades, the last two possibly with a residual value), set by the "
@@ -131,6 +134,8 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       { id: "cash-flow", name: "Cash flow", terms: ["cash flow"] },
       { id: "net-present-value", name: "Net present value", terms: ["net present value", "NPV"] },
       { id: "discount-rate", name: "Discount rate", terms: ["discount rate"] },
+      { id: "internal-rate-of-return", name: "Internal rate of return", terms: ["internal rate of return", "IRR"] },
+      { id: "payback-time", name: "Payback time", terms: ["payback", "payback time"] },
     ],
     body: "In each operating year the cash flow is the revenue less the cost of manufacture and the depreciation, taxed, with the depreciation, "
       + "which was not paid, added back. The capital goes out before the first year and the working capital at start-up; the working capital, and the "
