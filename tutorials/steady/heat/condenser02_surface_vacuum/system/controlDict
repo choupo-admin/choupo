@@ -1,0 +1,20 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  condenser02_surface_vacuum  --  meta-control
+
+  A horizontal-tube steam condenser whose duty EMERGES from the Nusselt
+  (1916) film-condensation coefficient + the wall + a cooling-water film,
+  via the phaseChanger `model geometry;` resolution.  The duty is a RESULT,
+  not a spec.
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Surface condenser at 0.1 bar: Nusselt film, wall and coolant film -> duty, almost fully condensing";
+
+verbosity     3;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+    energyBalance  { }
+}

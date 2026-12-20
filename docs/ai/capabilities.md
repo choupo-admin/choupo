@@ -44,6 +44,9 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Turbine on its outlet pressure (a condensing Rankine cycle; steam ...)
 - A machine as a chain of stages (four compressor or ...)
 - A boiler as three sections against a gas (heat recovery ...)
+- A surface condenser that condenses almost all of its steam ...
+- Air in the steam of a condenser (non-condensable, air-cooling zone ...)
+- A deaerator as one equilibrium contact (feedwater heated by saturated ...)
 - Choosing a centrifugal pump (specific speed, expected efficiency, NPSH required ...)
 - Which compressor, and how far can I turn it down ...
 - A calculated size turned into a bought one (a declared ...)
