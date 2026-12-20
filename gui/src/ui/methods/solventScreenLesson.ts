@@ -76,9 +76,9 @@ export const SOLVENT_SCREEN_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Distance and relative energy difference",
-    body: "Each candidate is placed against the solute by the distance of Hansen (1967): the dispersion axis "
+    body: "Each candidate is placed against the solute by the {@hansen-distance|distance of Hansen} (1967): the dispersion axis "
       + "is drawn at twice the scale of the other two, which puts the factor 4 on the first term.  The relative "
-      + "energy difference is the distance over the radius; the sphere is the region where it is below 1.  "
+      + "energy difference, the {@relative-energy-difference|RED} of the sibling chapter, is the distance over the radius; the sphere is the region where it is below 1.  "
       + "The page recomputes the distance of the best solvent from the engine's own triple and compares it with "
       + "the engine's printed distance.",
     formula: String.raw`R_a^2 = 4\,(\delta_d - \delta_{d0})^2 + (\delta_p - \delta_{p0})^2 + (\delta_h - \delta_{h0})^2, \qquad \mathrm{RED} = \frac{R_a}{R_0}`,
@@ -111,7 +111,7 @@ export const SOLVENT_SCREEN_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Blends of two and three solvents",
-    body: "A blend is placed by the volume-fraction average of each parameter, the rule of the sibling chapter, "
+    body: "A blend is placed by the {@hansen-blend-average|volume-fraction average} of each parameter, the rule of the sibling chapter, "
       + "and its distance is taken to the same solute.  The engine scans every pair and every triple of the "
       + "pool over a grid of volume fractions and keeps, for each set of solvents, the point of lowest RED, then "
       + "lists the best of each kind.  The best blends are often two or three solvents that lie outside the "

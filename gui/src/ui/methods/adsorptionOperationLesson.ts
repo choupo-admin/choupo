@@ -253,7 +253,7 @@ export const ADSOP_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "q", means: "Mean loading of the particle.", unit: "mol/kg" },
       { sym: "t", means: "Time.", unit: "s" },
-      { sym: "k_\\mathrm{LDF}", means: "Linear driving-force coefficient.", unit: "1/s" },
+      { sym: "k_\\mathrm{LDF}", means: "{@linear-driving-force|Linear driving-force} coefficient.", unit: "1/s" },
       { sym: "q^{*}", means: "Loading in equilibrium with the fluid at the particle.", unit: "mol/kg" },
       { sym: "k_\\mathrm{film}", means: "Coefficient of the film resistance, expressed as a rate of loading.", unit: "1/s" },
       { sym: "k_\\mathrm{macro}", means: "Coefficient of the macropore resistance.", unit: "1/s" },

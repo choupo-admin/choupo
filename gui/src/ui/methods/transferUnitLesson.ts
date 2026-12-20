@@ -126,7 +126,7 @@ N_{OG} = \int_{y_\mathrm{out}}^{y_\mathrm{in}} \frac{\mathrm{d}y}{y - y^*}`,
         + "in the gas entering and leaving the bed", unit: "mol/mol" },
     ],
     note: "Treybal Eq. (8.37) defines H_tOG; his Eq. (8.36) writes the integral "
-      + "form of N_tOG in mole ratios.",
+      + "form of N_tOG in {@mole-ratio|mole ratios}.",
   },
   {
     n: 2,

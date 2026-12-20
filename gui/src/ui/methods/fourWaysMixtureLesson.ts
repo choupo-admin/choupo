@@ -92,7 +92,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "(src/propertyOps/VleConsistency.cpp) takes γ_i = y_i P/(x_i "
       + "P_i^sat(T)) at every measured point with 0 < x_1 < 1 (ideal-gas "
       + "vapour, the vapour pressures of the component records), and "
-      + "applies Herington's area test in the form below.  Three features "
+      + "applies {@herington-area-test|Herington's area test} in the form below.  Three features "
       + "of the evaluation differ from the usual statement of the test.  "
       + "The integrals are trapezoid sums over the interior measured points "
       + "only, so they span the measured composition range and stop short "
@@ -332,8 +332,8 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "choices that precede it: one data set (twelve T-x-y points at "
       + "101.325 kPa), two properties (bubble temperature and vapour mole "
       + "fraction of ethanol) and one statistic.  Another data set, "
-      + "another property (an excess enthalpy, an activity coefficient at "
-      + "infinite dilution) or another statistic (the maximum deviation) "
+      + "another property (an excess enthalpy, an "
+      + "{@infinite-dilution-activity-coefficient|activity coefficient at infinite dilution}) or another statistic (the maximum deviation) "
       + "can order the models differently.",
     formula: String.raw`\mathrm{AAD} = \frac{1}{N}\sum_{k=1}^{N}
       \left| f^{\mathrm{model}}(x_k) - f^{\mathrm{meas}}_k \right|`,

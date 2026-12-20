@@ -61,7 +61,7 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
     body: "The system is a liquid mixture of \\(N\\) components in contact with its vapour, at a temperature "
       + "\\(T\\) and a pressure \\(P\\) held fixed.  Matter passes between the phases until the {@gibbs-energy|Gibbs energy} "
       + "of the whole is at its lowest, and there the {@chemical-potential|chemical potential} of every component is the same in "
-      + "both phases.  The chemical potential is awkward to use, because it tends to minus infinity as a "
+      + "both phases, the {@equilibrium-criterion|criterion of equilibrium}.  The chemical potential is awkward to use, because it tends to minus infinity as a "
       + "component vanishes; Lewis (1901) replaced it by the {@fugacity|fugacity}, a pressure that carries the same "
       + "information and has the ideal-gas value \\(y_i P\\) in the limit of low pressure.  The condition is "
       + "then written as the equality of fugacities, one equation for each component, and it is the one "

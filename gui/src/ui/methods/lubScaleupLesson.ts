@@ -103,7 +103,7 @@ f(t) &= \frac{c_\mathrm{out}(t)}{c_\mathrm{in}} \qquad f(t_b) = f_b
       { sym: "z", means: "axial position from the inlet", unit: "m" },
       { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the "
         + "superficial basis, declared in the case", unit: "m2/s" },
-      { sym: "k_\\mathrm{LDF}", means: "linear-driving-force coefficient, declared in the case "
+      { sym: "k_\\mathrm{LDF}", means: "{@linear-driving-force|linear-driving-force} coefficient, declared in the case "
         + "as sample data", unit: "1/s" },
       { sym: "q^*", means: "loading in equilibrium with the local gas, from the "
         + "adsorbent's isotherm record", unit: "mol/kg" },

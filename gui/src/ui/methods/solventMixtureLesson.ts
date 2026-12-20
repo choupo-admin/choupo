@@ -125,11 +125,15 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Hansen distance and relative energy difference",
+    defines: [
+      { id: "hansen-distance", name: "Hansen distance", terms: ["Hansen distance", "distance of Hansen"] },
+      { id: "relative-energy-difference", name: "Relative energy difference", terms: ["relative energy difference"] },
+    ],
     body: "The solvents observed to dissolve a given solute fill a closed region of the three-dimensional "
       + "parameter space.  Hansen (1967) found the region to be a sphere when the dispersion axis is drawn at "
       + "twice the scale of the other two, which puts the factor 4 on the first term of the squared distance "
       + "(Eq. 8.2 of the thesis, an empirical statement about the shape of the solubility volumes and not a "
-      + "derivation).  The distance \\(R_a\\) from the centre of the sphere, divided by its radius \\(R_0\\), "
+      + "derivation).  The Hansen distance \\(R_a\\) from the centre of the sphere, divided by its radius \\(R_0\\), "
       + "is the relative energy difference: below 1 the solvent lies inside the sphere, above 1 outside.  "
       + "The engine publishes RED only where the target record declares \\(R_0\\); a record without a radius "
       + "receives the distance alone, because a cut-off the record did not measure would be an invented one.",
@@ -148,6 +152,9 @@ export const SOLVENT_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Mixture of solvents",
+    defines: [
+      { id: "hansen-blend-average", name: "Volume-fraction average of the Hansen parameters", terms: ["volume-fraction average"] },
+    ],
     body: "A blend of solvents is placed by the volume-fraction average of each parameter.  As the fraction of "
       + "the second solvent of a pair runs from 0 to 1, the point of the blend runs along the straight line "
       + "between the two pure points and its distance to the solute varies along it.  The rule is exact within "

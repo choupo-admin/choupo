@@ -231,7 +231,7 @@ s_2 - s_1 &= \int \frac{\delta q}{T_b} + s_\mathrm{gen} = s_\mathrm{gen}, \qquad
       + "{@bubble-point|bubble point}, where the first vapour appears, to the {@dew-point|dew point}, where the last liquid "
       + "disappears, and both phases change composition on the way.  The first bubble is richer in the more volatile "
       + "component than the liquid, and the last drop is poorer than the charge.  At every state in between the "
-      + "{@lever-rule|lever rule} on the benzene balance divides the charge between the phases.",
+      + "{@lever-rule|lever rule} on the benzene balance divides the charge between the phases.  Solved for \\(y\\), the same balance is the {@flash-line|operating line of the flash}.",
     formula: String.raw`z = (1 - \psi)\,x + \psi\,y, \qquad Q = n\,(h_2 - h_1)`,
     where: [
       { sym: "z", means: "Overall benzene mole fraction of the charge, fixed.", unit: "-" },

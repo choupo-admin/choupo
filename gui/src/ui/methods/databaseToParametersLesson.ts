@@ -249,6 +249,9 @@ export const DP_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Objective function",
+    defines: [
+      { id: "fit-residual", name: "Residual of a fitted point", terms: ["residual of point k"] },
+    ],
     body: "The residual of point k is \\(r_k = T_{\\mathrm{calc},k} - T_{\\mathrm{meas},k}\\) in kelvin for a "
       + "bubble temperature, and \\((P_{\\mathrm{calc},k} - P_{\\mathrm{meas},k})/P_{\\mathrm{meas},k}\\) for a "
       + "bubble pressure.  The regression has two stages (src/propertyOps/FitObjective.H).  Stage 1 minimises "

@@ -107,7 +107,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       { sym: "T_{\\mathrm{calc},k}", means: "the bubble temperature the model computes at the measured composition and pressure of point k", unit: "K" },
       { sym: "\\sigma_k", means: "the standard deviation of the measured temperature of point k", unit: "K" },
       { sym: "\\chi^{2}_{\\mathrm{engine}}", means: "the weighted sum of squares the engine minimises" },
-      { sym: "r_k", means: "the residual of point k, model minus measurement", unit: "K" },
+      { sym: "r_k", means: "the {@fit-residual|residual of point k}, model minus measurement", unit: "K" },
       { sym: "U_k", means: "the expanded uncertainty the file states for point k", unit: "K" },
       { sym: "k_{\\mathrm{c}}", means: "the coverage factor of the {@measurement-uncertainty|stated uncertainty}, \\(U_k = k_{\\mathrm{c}}\\sigma_k\\)" },
       { sym: "L", means: "the likelihood of the measured temperatures given the parameters" },

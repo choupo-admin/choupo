@@ -145,8 +145,11 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Energy balance of the column",
+    defines: [
+      { id: "column-energy-balance", name: "Energy balance of a column", terms: ["energy balance of the column"] },
+    ],
     body: "Drawn round the whole column, the boundary is crossed by the feed, the two products and the two "
-      + "duties, and by nothing else if the shell loses no heat.  The first law at steady state relates "
+      + "duties, and by nothing else if the shell loses no heat.  The first law at steady state, written as the energy balance of the column, relates "
       + "them.  The two duties are not independent: once the products, their enthalpies and the feed state "
       + "are known, one fixes the other.  The state of the feed decides how they differ.  A feed that "
       + "enters partly vaporised brings part of the boil-up with it, so the reboiler supplies less than the "

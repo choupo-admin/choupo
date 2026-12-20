@@ -83,3 +83,4 @@ logic-and-measurement	transfer-unit	other-sense	the transfer units of a heat exc
 logic-and-measurement	mass-transfer-coefficient	other-sense	the film coefficient of heat transfer in a tube, not a mass-transfer coefficient
 orders-of-magnitude	cost-curve	other-sense	the purchased-cost correlation of one equipment class (a cost against size, the six-tenths rule), not the industry cost curve of producers
 orders-of-magnitude	cost-curve	other-sense	the cost curve of ONE equipment class (purchased cost against size, one cost year), not the supply curve of an industry
+unit-operation-principle	mole-ratio	other-sense	the ratio of the mole ratios of two components between two products (the separation factor), not the solute-free composition variable X, Y of phase contact

@@ -72,6 +72,9 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Flash balance and operating line",
+    defines: [
+      { id: "flash-line", name: "Operating line of a flash", terms: ["operating line of the flash"] },
+    ],
     body: "At {@steady-state|steady state} the feed equals the sum of the two products, in total and for each component.  "
       + "Divided by the feed flow, the {@component-balance|component balance} is linear in \\(x\\) and \\(y\\): on the x-y "
       + "diagram it is a straight line, the operating line of the flash.  It passes through \\((z, z)\\) "

@@ -138,7 +138,7 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
       + "support.",
     formula: String.raw`y_{j+1} = \frac{L}{V}\,x_j + y_1 - \frac{L}{V}\,x_0`,
     derivation: [
-      { step: "Solute-free flows and mole ratios (the textbook's exact form).  The carrier "
+      { step: "Solute-free flows and {@mole-ratio|mole ratios} (the textbook's exact form).  The carrier "
         + "gas and the solvent cross the column unchanged, so the balance in mole ratios is "
         + "a straight line at any concentration.",
         eq: String.raw`Y_{j+1} = \frac{L'}{V'}\,X_j + Y_1 - \frac{L'}{V'}\,X_0 \qquad Y = \frac{y}{1-y} \qquad X = \frac{x}{1-x}` },

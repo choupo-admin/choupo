@@ -136,6 +136,9 @@ export const BODE_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "The first-order lag of a stirred tank",
+    defines: [
+      { id: "first-order-frequency-response", name: "Frequency response of a first-order lag", terms: ["frequency response of a first-order lag"] },
+    ],
     body: "A constant-volume stirred tank fed with a tracer is the one element that the engine "
       + "measures, and its lag follows from the engine's own balance.  The unit integrates "
       + "dn/dt = F z_in - F (n/Sum n), with the outflow equal to the inflow "
@@ -145,7 +148,7 @@ export const BODE_STEPS: readonly LessonStep[] = [
       + "ordinary differential equation whose {@time-constant|time constant} is the residence time that the "
       + "unit computes for itself (src/unitOperations/dynamic/DynamicCSTR.cpp:629).  Substituting "
       + "\\(x_\\mathrm{in}=\\exp(i\\omega t)\\) gives the response in one line, and its "
-      + "magnitude and angle are the two curves of the diagram.",
+      + "magnitude and angle are the two curves of the diagram, the frequency response of a first-order lag.",
     derivation: [
       { step: "The tracer balance with constant inventory N and constant flow F.",
         eq: String.raw`N \frac{\mathrm{d}x}{\mathrm{d}t} = F x_\mathrm{in} - F x`},

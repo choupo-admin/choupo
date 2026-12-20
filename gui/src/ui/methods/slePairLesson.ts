@@ -279,7 +279,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
     formula: String.raw`\gamma_2^\infty = \lim_{x_1 \to 1} \gamma_2`,
     where: [
       { sym: "\\gamma_2", means: "The activity coefficient of the solvent in the solution." },
-      { sym: "\\gamma_2^\\infty", means: "The solvent's activity coefficient at infinite dilution in the molten solid: the acid-rich end." },
+      { sym: "\\gamma_2^\\infty", means: "The solvent's {@infinite-dilution-activity-coefficient|activity coefficient at infinite dilution} in the molten solid: the acid-rich end." },
     ],
   },
 ];
