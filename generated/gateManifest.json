@@ -2229,12 +2229,22 @@
     "check_flash_gibbs_hull": {
       "exit": 0,
       "claim": "check_flash_gibbs_hull: OK -- 162508 binary flashes (1958 catalogued pairs) lie on the convex hull of the Gibbs energy and 2688 ternary ones have no composition below their tangent plane; none refused; 1 mixture(s) with an associating vapour not asked.  NOT checked: non-ideal vapours, phi-phi, Henry, electrolytes, phaseSet LL, more than three components.",
-      "seconds": 50.6
+      "seconds": 64.5
     },
     "check_heat_wire_crossing": {
       "exit": 0,
       "claim": "check_heat_wire_crossing: OK -- a heat wire whose giver is colder than its taker VIOLATES the second law at an end (also while the pair's entropy is positive) or inside where the water starts to boil; an uncrossed boiler HOLDS on its three wires; co-current is judged when declared and said when not; half a duty is NOT_JUDGED by name; the exit code stays 0; an unknown arrangement is refused.  NOT CHECKED: finite area, the inside of a mixture that changes phase.",
-      "seconds": 0.3
+      "seconds": 2.0
+    },
+    "check_lesson_notation": {
+      "exit": 0,
+      "claim": "check_lesson_notation: OK  166 modules, 6586 entries, 0 debt rows, 13 allowed rows; G12 (unit spelling, held since slice Z) fires on 0 entries in 0 modules (all pinned)",
+      "seconds": 3.1
+    },
+    "check_lesson_notation_selftest": {
+      "exit": 0,
+      "claim": "check_lesson_notation_selftest: OK",
+      "seconds": 0.4
     }
   }
 }

@@ -504,6 +504,96 @@ Piece 2 -- the `experimental \{\}` overlay: lists the two ops as `models`, and p
 \end{tutgolden}
 
 \clearpage
+\tutentry{eosLadder01\_water\_methane\_against\_reference}{tutorials/props/compare/eosLadder01\_water\_methane\_against\_reference}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{ch4\_300K\_10bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{ch4\_300K\_10bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{ch4\_300K\_10bar\_pcsaft}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{ch4\_300K\_10bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{ch4\_195K\_50bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{ch4\_195K\_50bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{ch4\_195K\_50bar\_pcsaft}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{ch4\_195K\_50bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{ch4\_120K\_10bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{ch4\_120K\_10bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{ch4\_120K\_10bar\_pcsaft}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{ch4\_120K\_10bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Seven states of methane and water: the molar volume of SRK, Peng-Robinson and PC-SAFT against the reference equations of state (Setzmann-Wagner 1991 for methane, IAPWS-95 for water), each read from the root the state asks for.}
+\begin{tutnarrative}
+eosLadder01 --- one state, four equations: SRK, Peng-Robinson, PC-SAFT and the reference equation of the substance, at seven states of methane and water. Each state is three propertyPoint operations (one per cubic or PC-SAFT, the equation chosen by a per-operation `thermo \{\}` block) and one referenceEoS operation at the same T and p. `v\_molar` is the vapour (or single) root, `v\_molar\_liq` the liquid root; the reference prints its own density in kg/m3.
+
+\end{tutnarrative}
+\tutreadme{Seven states of methane and water. For each state: the molar volume from SRK, Peng-Robinson and PC-SAFT, and the density from the reference equation of the substance (Setzmann-Wagner 1991 for methane, IAPWS-95 for water) at the same temperature and pressure.}
+\tutreadme{Every number below is a golden row of this case, as the engine prints it, on the basis it prints it. v\_molar is the vapour (or single) root of the equation of state, in m3/mol; v\_molar\_liq is the liquid root, in m3/mol; the reference equation prints its own density rho in kg/m3. The two bases are not mixed on this page: no density percentage is quoted here, because converting a molar volume to a density needs the molar mass, and a golden row holds what the engine prints.}
+\tutreadme{$\ast$ Liquid states are read from v\_molar\_liq. At methane 120 K / 10 bar the vapour root v\_molar of each cubic is also published (about 5.9e-4 m3/mol) and is NOT the liquid: the liquid rows are the v\_molar\_liq rows above. Quoting v\_molar for a liquid state would compare a vapour root with a liquid reference. $\ast$ The reference is a density. The reference rows are rho in kg/m3; a molar volume of the same state is M / rho, with the molar mass of the substance. This page does not form that quotient. $\ast$ Ratios between equations of state need no molar mass. At the liquid states the three equations differ among themselves through v\_molar\_liq alone; the spread between the cubics and PC-SAFT is read directly from the rows (water, 600 K, 150 bar: the liquid root of PC-SAFT is the smallest of the three). $\ast$ Roots. At water, 650 K, 230 bar PC-SAFT publishes TWO roots (v\_molar and v\_molar\_liq) where SRK and Peng-Robinson publish one: the cubics return one root there, PC-SAFT returns two (the second is the v\_molar\_liq row).}
+\tutreadme{It puts four ways of pricing the same fluid state on one page: two cubics, PC-SAFT with the catalogue's parameters, and the reference equation of the substance. It is the case of the chapter that weighs which model is worth its cost; it carries no verdict. A comparison is only as good as its states: seven are chosen here, none a fit.}
+\tutreadme{$\ast$ The package is ideal; every operation overrides it with thermo \{ equilibrium \{ formulation phiPhi; equationOfState \{ model <SRKPCSAFT>; \} \} \}. $\ast$ Methane below 250 K is outside the declared Trange of its ideal-gas heat capacity (the run announces it); the molar volumes do not depend on that law. $\ast$ PC-SAFT parameters are the catalogue's (methane and water carry a pcsaft block; water as the 2B associating set). $\ast$ No binary interaction is declared: every pair runs k\_ij = 0 (announced); the states are pure.}
+\tutreadme{runCase tutorials/props/compare/eosLadder01\_water\_methane\_against\_reference; light (a few seconds).}
+\begin{tutgolden}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{Cp\_ig}{35.66066}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{H\_R}{-164.567817182}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{H\_ig}{-74454.1240426}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{H\_real}{-74618.6918598}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{P}{1000000}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{S\_R}{-0.411810504152}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{S\_ig}{167.345508367}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{S\_real}{166.933697863}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{T}{300}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{Z}{0.98366679678}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{gamma}{1.30404456246}
+\goldrow{diag}{ch4\_300K\_10bar\_srk}{v\_molar}{0.00245359824312}
+\goldrow{diag}{ch4\_300K\_10bar\_pr}{Cp\_ig}{35.66066}
+\goldrow{diag}{ch4\_300K\_10bar\_pr}{H\_R}{-180.117900968}
+\goldmore{369}
+\end{tutgolden}
+
+\clearpage
+\tutentry{eosLadder02\_co2\_cubics\_against\_reference}{tutorials/props/compare/eosLadder02\_co2\_cubics\_against\_reference}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{co2\_310K\_10bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{co2\_310K\_10bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{co2\_310K\_10bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{co2\_310K\_80bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{co2\_310K\_80bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{co2\_310K\_80bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{co2\_280K\_60bar\_srk}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{co2\_280K\_60bar\_pr}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{co2\_280K\_60bar\_ref}\\[-1pt]{\tiny referenceEoS}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Three states of carbon dioxide: the molar volume of SRK and Peng-Robinson against the Span-Wagner reference equation; PC-SAFT is not run (the catalogue carries no PC-SAFT block for CO2).}
+\begin{tutnarrative}
+eosLadder02 --- SRK and Peng-Robinson against the Span-Wagner reference equation of CO2 at three states: a dilute gas, a dense gas near the critical region, and a compressed liquid. `v\_molar` is the vapour (or single) root, `v\_molar\_liq` the liquid root.
+
+\end{tutnarrative}
+\tutreadme{Three states of carbon dioxide: the molar volume from SRK and Peng-Robinson, and the density from the reference equation of Span and Wagner (1996) at the same temperature and pressure.}
+\tutreadme{Every number below is a golden row of this case, as the engine prints it, on the basis it prints it. v\_molar is the vapour (or single) root of the equation of state, in m3/mol; v\_molar\_liq is the liquid root, in m3/mol; the reference equation prints its own density rho in kg/m3. The two bases are not mixed on this page: no density percentage is quoted here, because converting a molar volume to a density needs the molar mass, and a golden row holds what the engine prints.}
+\tutreadme{$\ast$ The liquid state is read from v\_molar\_liq. At 280 K / 60 bar the cubics also publish a vapour root v\_molar (not a liquid; not quoted). $\ast$ The reference is a density (rho, kg/m3); no density percentage is formed on this page (it needs the molar mass, which a golden row does not hold). $\ast$ PC-SAFT is not run. The catalogue carries no PC-SAFT block for carbon dioxide; asking for it is a refusal, so this case holds the two cubics only. The refusal is the engine's own and is shown in the chapter, not recorded here. $\ast$ The Peng-Robinson molar volume is the smaller of the two cubics in all three rows; the gap is widest in the dense and the liquid state (read it from the rows).}
+\tutreadme{$\ast$ Ideal base package; each operation overrides it by thermo \{ equilibrium \{ formulation phiPhi; equationOfState \{ model SRK | PengRobinson; \} \} \}. $\ast$ Pure fluid: no binary interaction enters.}
+\tutreadme{runCase tutorials/props/compare/eosLadder02\_co2\_cubics\_against\_reference; light (a few seconds).}
+\begin{tutgolden}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{Cp\_ig}{37.69379365}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{H\_R}{-385.496339768}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{H\_ig}{-393076.415713}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{H\_real}{-393461.912053}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{P}{1000000}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{S\_R}{-0.878408538767}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{S\_ig}{196.104159725}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{S\_real}{195.225751186}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{T}{310}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{Z}{0.955477760157}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{gamma}{1.28300381002}
+\goldrow{diag}{co2\_310K\_10bar\_srk}{v\_molar}{0.00246272807694}
+\goldrow{diag}{co2\_310K\_10bar\_pr}{Cp\_ig}{37.69379365}
+\goldrow{diag}{co2\_310K\_10bar\_pr}{H\_R}{-399.027981019}
+\goldmore{107}
+\end{tutgolden}
+
+\clearpage
 \tutentry{evidence01\_methanol\_water\_points}{tutorials/props/compare/evidence01\_methanol\_water\_points}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -1003,6 +1093,46 @@ Two fitParameters operations, identical but for the equation of state: the SRK o
 \goldrow{diag}{kij\_srk}{dof}{35}
 \goldrow{diag}{kij\_srk}{identifiable}{1}
 \goldmore{193}
+\end{tutgolden}
+
+\clearpage
+\tutentry{olefins04\_propane\_propene\_kij\_zero\_heldout\_laurance1972}{tutorials/props/compare/olefins04\_propane\_propene\_kij\_zero\_heldout\_laurance1972}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{base\_srk\_P}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{base\_srk\_alpha}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{base\_pr\_P}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{base\_pr\_alpha}\\[-1pt]{\tiny fitParameters}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The kij = 0 baseline of olefins03: SRK and Peng-Robinson scored on the same 27 held-out points of Laurance and Swift, in bubble pressure and in relative volatility, with the parameter held at zero (no iteration, no record proposed).}
+\begin{tutnarrative}
+the BASELINE of olefins03: the same split of the same 63 rows, scored with kij = 0.
+
+olefins03 regresses one kij per cubic and scores it on the 27 held-out points (110, 130, 150 degF). A fitted number is only worth what it adds to the number that needs no fit; this case scores kij = 0 on those same 27 points, in the bubble pressure and in the relative volatility, for SRK and Peng-Robinson. Each operation is a fitParameters whose parameter is bounded at [0, 0]: the parameter stays at 0 and the residual is evaluated, on the fit rows and on the held-out rows, exactly as in olefins03. Nothing is regressed and no record is proposed.
+
+\end{tutnarrative}
+\tutreadme{olefins03\_propane\_propene\_kij\_fit\_laurance1972 regresses one binary interaction parameter per cubic and scores it on 27 held-out points (110, 130 and 150 degF) of Laurance and Swift (1972), Table IV. A fitted number is worth what it adds to the number that needs no fit. This case scores k\_ij = 0 on the SAME 27 points, in the bubble pressure and in the relative volatility alpha = (y1/x1)/(y2/x2), for SRK and Peng-Robinson. It uses the same data file, the same split and the same residual as olefins03; the only difference is that the parameter cannot move (min 0; max 0;), so nothing is regressed and no record is proposed.}
+\tutreadme{runCase tutorials/props/compare/olefins04\_propane\_propene\_kij\_zero\_heldout\_laurance1972; fast.}
+\tutreadme{Reading it: with k\_ij = 0 both cubics reproduce the bubble pressure within 1 \% and miss the relative volatility by about 1.8 \%. A splitter's tray count goes as 1/ln(alpha), and alpha - 1 is small for propene/propane, so a 1.8 \% miss in alpha is a large miss in the tower. A k\_ij regressed on the bubble pressure leaves the SRK pressure score where it was (the regression returns k\_ij = 0 within its uncertainty) and does not touch alpha; a k\_ij regressed on alpha lowers the SRK alpha deviation to the fitted column above. The two columns are the worth of fitting to alpha.}
+\tutreadme{The pressure rows are the golden rows aad\_heldout\_pct of the pressure-weighted operations; the alpha rows are the same key of the alpha-weighted operations (weights \{ P 0; alpha 1; \}), equal to aad\_heldout\_alpha\_rel times 100. The largest held-out deviations are golden rows too (bubble\_max\_heldout, as fractions): SRK pressure 0.0100, SRK alpha 0.0423.}
+\tutreadme{$\ast$ Same 63 rows of the paper (each file with a T column), same split (fit 100, 120, 140, 160 degF; held out 110, 130, 150 degF) as olefins03; the held-out rows are the 27 never fitted. $\ast$ The residual of the alpha-weighted operations is relative, on alpha recomputed from the engine's y and the printed x. $\ast$ The parameter is bounded at [0, 0]; a fit that converges at once is the evaluation. The k\_ij is an inline pair announced as "varied by fitParameters" in every run. $\ast$ curation/propylene.dossier is an evidence record written by the run, as in olefins03; nothing is promoted from it.}
+\begin{tutgolden}
+\goldrow{diag}{base\_srk\_P}{aad\_heldout\_pct}{0.37205089886}
+\goldrow{diag}{base\_srk\_P}{aad\_heldout\_rel}{0.0037205089886}
+\goldrow{diag}{base\_srk\_P}{bubble\_aad\_fit}{0.00427486651743}
+\goldrow{diag}{base\_srk\_P}{bubble\_aad\_heldout}{0.0037205089886}
+\goldrow{diag}{base\_srk\_P}{bubble\_max\_fit}{0.0106490820713}
+\goldrow{diag}{base\_srk\_P}{bubble\_max\_heldout}{0.0100441300853}
+\goldrow{diag}{base\_srk\_P}{chi2}{0.000934736837039}
+\goldrow{diag}{base\_srk\_P}{chi2\_in\_sample}{0.000934736837039}
+\goldrow{diag}{base\_srk\_P}{chi2\_reduced}{2.67067667725e-05}
+\goldrow{diag}{base\_srk\_P}{cond\_JtJ}{1}
+\goldrow{diag}{base\_srk\_P}{converged}{1}
+\goldrow{diag}{base\_srk\_P}{corr\_computed}{1}
+\goldrow{diag}{base\_srk\_P}{dof}{35}
+\goldrow{diag}{base\_srk\_P}{identifiable}{1}
+\goldmore{108}
 \end{tutgolden}
 
 \clearpage
@@ -3151,6 +3281,40 @@ HONESTY NOTE: Meissner's q is a correlation known to about +-0.1..0.3 in q; a fe
 \end{tutgolden}
 
 \clearpage
+\tutentry{neutralWater01\_pH\_against\_temperature}{tutorials/props/electrolyte/neutralWater01\_pH\_against\_temperature}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{pure25}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{pure100}\\[-1pt]{\tiny speciate}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{pure250}\\[-1pt]{\tiny speciate}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The pH of pure water at 25, 100 and 250 C solved from electroneutrality: the neutral pH falls as the water ionisation constant grows.}
+\begin{tutnarrative}
+the pH of PURE water against temperature. Pure water at 25, 100 and 250 C: the pH is SOLVED from electroneutrality (H+ against OH-) with the water ionisation constant at each temperature. The only master total is a trace of HCO3 (1e-12 mol/kg, a placeholder that lets the speciation solver run; it moves no printed digit). The feed charge-imbalance advisory is EXPECTED: a trace anion with no cation is not an analysis. The neutral pH falls as the temperature rises: neutrality is pH = pK\_w/2, not 7.
+
+\end{tutnarrative}
+\tutreadme{choupoProps, operations of type speciate: pure water at 25, 100 and 250 C with the pH SOLVED from electroneutrality (H+ against OH-). The neutral pH is 7.000 at 25 C, 6.122 at 100 C and 5.633 at 250 C: the ionisation constant of water grows with temperature, so neutrality is pH = pK\_w/2 and moves with T. The only master total is a trace of HCO3 (1e-12 mol/kg) that lets the speciation solver run; the feed charge-imbalance advisory it raises is expected. The dissolved-oxygen saturation of air-saturated water at 25 C is in props/electrolyte/rainwater\_air (m\_O2 in its expected).}
+\tutreadme{Read by the EduTool chapter utilities-heat-quality (C604): the feedwater-chemistry step. No experimental anchor is claimed here.}
+\begin{tutgolden}
+\goldrow{diag}{pure25}{m\_OH}{1.00036725174e-07}
+\goldrow{diag}{pure25}{pH}{6.99999822758}
+\goldrow{diag}{pure100}{m\_OH}{7.56380201562e-07}
+\goldrow{diag}{pure100}{pH}{6.12178103273}
+\goldrow{diag}{pure250}{m\_OH}{2.33347517858e-06}
+\goldrow{diag}{pure250}{pH}{5.63348788226}
+\goldrow{diag}{pure25}{I}{1.00037542454e-07}
+\goldrow{diag}{pure25}{T\_K}{298.15}
+\goldrow{diag}{pure25}{aw}{0.999999996396}
+\goldrow{diag}{pure25}{chargeImposed}{1}
+\goldrow{diag}{pure25}{chargeResidual}{4.6304730548e-16}
+\goldrow{diag}{pure25}{gamma\_OH}{0.999628799809}
+\goldrow{diag}{pure100}{I}{7.56380533228e-07}
+\goldrow{diag}{pure100}{T\_K}{373.15}
+\goldmore{10}
+\end{tutgolden}
+
+\clearpage
 \tutentry{olsson01\_naoh\_high\_concentration}{tutorials/props/electrolyte/olsson01\_naoh\_high\_concentration}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -4713,6 +4877,39 @@ The "$^\circ$" fixes the standard state (1 bar, ideal gas); it does not fix the 
 \end{tutgolden}
 
 \clearpage
+\tutentry{reactionEquilibrium01\_water\_gas\_shift\_K}{tutorials/props/gibbs/reactionEquilibrium01\_water\_gas\_shift\_K}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{shiftK}\\[-1pt]{\tiny reactionGibbs}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The equilibrium constant of the water-gas shift reaction from the formation surface at seven temperatures -- the second route of the reaction-equilibrium EduTool}
+\begin{tutnarrative}
+THE EQUILIBRIUM CONSTANT OF THE SHIFT REACTION. CO + H2O $\to$ CO2 + H2, every species an ideal gas at the standard pressure, priced by `reactionGibbs` on the formation surface at seven temperatures, 600 K to 1000 K. The reaction is the one of gibbs01\_water\_gas\_shift (steady/gibbs), whose Gibbs minimiser finds the equilibrium composition without ever forming K; the page of the EduTool `reaction-equilibrium` sets the two routes side by side at 800 K.
+
+\end{tutnarrative}
+\tutreadme{The second route of the EduTool Reaction equilibrium (reaction-equilibrium). One reactionGibbs operation prices CO + H$_2$O $\to$ CO$_2$ + H$_2$ (ideal gases at 1 bar) at seven temperatures, from 600 K to 1000 K, on the formation surface of the catalogue records: $\Delta$H$^\circ$, $\Delta$S$^\circ$, $\Delta$G$^\circ$ and ln K at each.}
+\tutreadme{The same reaction is solved the other way in [gibbs01\_water\_gas\_shift](../../../steady/gibbs/gibbs01\_water\_gas\_shift): the Gibbs reactor minimises the Gibbs energy over the element balances and never forms K. At 800 K the two routes meet: the quotient of the reactor's equilibrium mole fractions equals exp(ln K) printed here (golden rows shiftK / waterGasShift\_T800K\_lnK and wgs / y\_$\ast$; the EduTool shows both numbers and their ratio).}
+\tutreadme{constant/ is gibbs01\_water\_gas\_shift's own (the same four species, the same pins); constant/reactions carries the stoichiometry only.}
+\begin{tutgolden}
+\goldrow{diag}{shiftK}{waterGasShift\_T600K\_dG\_kJ\_mol}{-16.6514822647}
+\goldrow{diag}{shiftK}{waterGasShift\_T600K\_dH\_kJ\_mol}{-38.9410707335}
+\goldrow{diag}{shiftK}{waterGasShift\_T600K\_dS\_J\_molK}{-37.1493141148}
+\goldrow{diag}{shiftK}{waterGasShift\_T600K\_lnK}{3.33785497827}
+\goldrow{diag}{shiftK}{waterGasShift\_T700K\_dG\_kJ\_mol}{-13.0165893501}
+\goldrow{diag}{shiftK}{waterGasShift\_T700K\_dH\_kJ\_mol}{-37.9197210252}
+\goldrow{diag}{shiftK}{waterGasShift\_T700K\_dS\_J\_molK}{-35.575902393}
+\goldrow{diag}{shiftK}{waterGasShift\_T700K\_lnK}{2.23647979399}
+\goldrow{diag}{shiftK}{waterGasShift\_T750K\_dG\_kJ\_mol}{-11.2560325637}
+\goldrow{diag}{shiftK}{waterGasShift\_T750K\_dH\_kJ\_mol}{-37.3963946726}
+\goldrow{diag}{shiftK}{waterGasShift\_T750K\_dS\_J\_molK}{-34.8538161452}
+\goldrow{diag}{shiftK}{waterGasShift\_T750K\_lnK}{1.80505272653}
+\goldrow{diag}{shiftK}{waterGasShift\_T800K\_dG\_kJ\_mol}{-9.53046531549}
+\goldrow{diag}{shiftK}{waterGasShift\_T800K\_dH\_kJ\_mol}{-36.8714340669}
+\goldmore{14}
+\end{tutgolden}
+
+\clearpage
 \tutentry{thermoTable01\_propane\_radicals}{tutorials/props/gibbs/thermoTable01\_propane\_radicals}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -4886,9 +5083,13 @@ THE FIGURE (C480). The chart is published as a table and drawn on the Studies pa
 \begin{tutnarrative}
 THE TEXTBOOK CHART: dry AIR as the carrier, not a stand-in. Twin of psychro01\_n2\_water with the REAL carrier -- the lumped pseudo-component air (MW 28.96, ChemSep v8.3), which this case declares CASE-LOCALLY in constant/components/air.dat. That declaration is load-bearing, not a convenience: the catalogue also holds mixtures/air.dat (an expansion table, air $\to$ N2 + O2 + Ar), and the settled precedence -- the case always overrides -- is what makes the token load as the COMPONENT here; the run announces the shadowed expansion. Until 2026-08-31 that tie went to the mixture unconditionally and this exact case refused with "carrier 'air' is not a component".
 
-What the twin buys over psychro01: Y\_sat(60 C) = 0.1534 against the \textasciitilde{}0.152 a printed air chart reads (N2 gives 0.1586 -- the 3.4 \% MW error the registry note predicted), and Lewis = 0.851, the handbook air/water value the Le\textasciicircum{}(2/3) wet-bulb family exists to teach.
+What the twin buys over psychro01: Y\_sat(60 C) = 0.1534 against the \textasciitilde{}0.152 a printed air chart reads (N2 gives 0.1586 -- the 3.4 \% MW error the registry note predicted), and the Lewis number of the pair, the quantity the Le\textasciicircum{}(2/3) wet-bulb family exists to teach (README: the golden row `Lewis\_last`).
 
 \end{tutnarrative}
+\tutreadme{The chart of dry air (the case's lumped pseudo-component air) and water at 101.325 kPa: saturation and relative-humidity curves, adiabatic-saturation and wet-bulb lines, and one state point (30 degC, 50 \% RH) with its dew point, wet bulb and enthalpy. Every number is a row of expected.}
+\tutreadme{The vapour thermal conductivity of the package moved from Eucken to modifiedEucken (constant/thermoPhysPropDict, transport.vapour). The reason is ONE number for ONE air: the dimensionless-groups chapter (C721) forms the Prandtl and Lewis numbers of the same air with the modified Eucken model (Pr 0.690, -2.4 \% against the reference 0.707; plain Eucken gives +4 \%), so a psychrometric chart on plain Eucken would show a second Lewis number for the same gas. Decided by the architect (review point E6 of docs/design/c721-dimensionless-groups.md).}
+\tutreadme{Every other row (humidity ratios, dew point, adiabatic-saturation temperature, enthalpy) is unchanged: they do not read the conductivity. The wet bulb moves because the true wet-bulb line uses Le\textasciicircum{}(2/3).}
+\tutreadme{Readers re-recorded from the run, never typed: gui/src/ui/methods/chartDecisionRecorded.json (the four wet bulbs of the drying decision, bin/curate/c535\_chart\_decision.py).}
 \begin{tutgolden}
 \goldrow{diag}{airWater}{Lewis\_last}{0.850543035475}
 \goldrow{diag}{airWater}{Y\_adiabatic\_last}{0.0145221876859}
@@ -7660,8 +7861,114 @@ VALIDATED: the property surface is held by steam01\_if97\_verification against t
 \goldrow{diag}{plateau}{psat\_to\_Pa}{8000000.0883}
 \end{tutgolden}
 
+\clearpage
+\tutentry{steam05\_rigid\_tank\_isochore}{tutorials/props/steam/steam05\_rigid\_tank\_isochore}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{dome}\\[-1pt]{\tiny steamTables}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{fill150\_650}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{fill150\_700}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{fill150\_750}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{fill322\_650}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{fill322\_700}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{fill322\_750}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{fill500\_650}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{fill500\_700}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{fill500\_750}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{fill700\_590}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{fill700\_650}\\[-1pt]{\tiny referenceEoS}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A sealed tank of water heated at constant volume: the saturation line of IAPWS-IF97 from 100 degC to 373.9 degC and the single-phase continuation on IAPWS-95 at three fills, the numbers behind the sealed-tank experiment of the chapter thermo-experiments.}
+\begin{tutnarrative}
+what a sealed tank of water does when heated.
+
+A rigid, sealed tank holds water and its vapour (no air). Its mean density is fixed by how full it is, and heating it moves the state along a line of constant specific volume. Two parts of the line are read from the engine:
+
+`dome` -- the saturation line of IAPWS-IF97 (R7-97(2012)) from 100 degC to 373.9 degC, 111 points: T, psat, v\_f, v\_g, h\_f, h\_g, s\_f, s\_g, h\_fg. While two phases remain the state of the tank at (T, v) lies on the line between the saturated legs, so these columns feed every fill (the lever rule is the page's arithmetic, shown on the page). `fillNNN\_TTT` -- the single-phase continuation, IAPWS-95 (Wagner and Pruss 2002) at the tank's mean density NNN kg/m3 and the temperature TTT K above the critical temperature: p and u of the state. Three fills are run: 150 kg/m3 (below the critical density, 322 kg/m3 in src/thermo/iapws/IF97.H), 322 kg/m3 (the critical fill) and 500 kg/m3 (above it), at 650, 700 and 750 K; and 700 kg/m3 at 590 and 650 K (a liquid-full vessel, the problem of the page).
+
+THE IDEA. Whether the liquid level rises until the tank is liquid-full or falls until it is dry is decided by one number, the mean density against the critical density. Only a tank filled to the critical density passes through the critical point.
+
+TWO FORMULATIONS. The dome is IF97 and the continuation is IAPWS-95. The operations `joinIF97` and `joinIAPWS95` give the saturation pressure of the two at the same temperature (640 K, near the joins of the 150 and 500 kg/m3 fills), so the page can print the two together.
+
+VALIDATED: the dome is the surface held by steam01\_if97\_verification against the release's printed tables; the continuation by refEoS01\_iapws95\_verification at the equation's own check values. This case adds no printed value. Its golden rows pin that the numbers have not moved, never that they are right.
+
+\end{tutnarrative}
+\tutreadme{choupoProps on water. A rigid, sealed tank holds water and its vapour (no air); its mean density is how full it is, and heating moves the state along a line of constant specific volume. The case gives the two parts of that line the EduTool thermo-experiments (Experiment 2, the sealed tank) draws:}
+\tutreadme{$\ast$ dome (steamTables, IAPWS-IF97): the saturation line from 100 degC to 373.9 degC, 111 rows: T, psat, v\_f, v\_g, h\_f, h\_g, s\_f, s\_g, h\_fg. While two phases remain the tank is a mixture of the two saturated legs, and these columns feed every fill. $\ast$ fill<rho>\_<T> (referenceEoS, IAPWS-95): the single-phase state at the mean density rho and temperature T after the last phase is gone: p, u. Fills of 150, 322 and 500 kg/m3 at 650, 700 and 750 K, and 700 kg/m3 (a liquid-full vessel) at 590 and 650 K. $\ast$ joinIF97 and joinIAPWS95: the saturation pressure of the two formulations at 640 K.}
+\tutreadme{1. Whether the liquid level rises until the tank is liquid-full or falls until it is dry is decided by one number, the mean density against the critical density (322 kg/m3 in src/thermo/iapws/IF97.H). Only a tank filled to the critical density passes through the critical point. 2. While two phases remain, the pressure is the saturation pressure of the temperature, the same for every fill; the fills differ only in what the heat does to the level. 3. The page's lever rule x = (v - v\_f)/(v\_g - v\_f), level = (1 - x) v\_f / v and u = (1 - x) u\_f + x u\_g are arithmetic on these rows, marked page on the screen.}
+\tutreadme{Read the rows of expected: the point count and the end pressures of dome, the p and u of each fill<rho>\_<T>, and the two psat rows at 640 K. The page's test holds the lever rule, the common pressure and the agreement of the two formulations on the recorded run.}
+\tutreadme{No air; uniform temperature; equilibrium at every instant. The dome is IF97 and the continuation IAPWS-95, announced on the page with the pressure of both at one temperature.}
+\begin{tutgolden}
+\goldrow{diag}{dome}{n\_points}{111}
+\goldrow{diag}{dome}{psat\_from\_Pa}{101417.977921}
+\goldrow{diag}{dome}{psat\_to\_Pa}{22051673.3133}
+\goldrow{diag}{fill150\_650}{T}{650}
+\goldrow{diag}{fill150\_650}{checkValues}{81}
+\goldrow{diag}{fill150\_650}{checksReproduced}{81}
+\goldrow{diag}{fill150\_650}{cp}{17004.4773004}
+\goldrow{diag}{fill150\_650}{cv}{3503.84750627}
+\goldrow{diag}{fill150\_650}{g}{-787300.455175}
+\goldrow{diag}{fill150\_650}{h}{2536633.61415}
+\goldrow{diag}{fill150\_650}{p}{21098325.4246}
+\goldrow{diag}{fill150\_650}{phi}{0.677976587808}
+\goldrow{diag}{fill150\_650}{rho}{150}
+\goldrow{diag}{fill150\_650}{s}{5113.74472203}
+\goldmore{158}
+\end{tutgolden}
+
 \subsection{thermo}
 \grouptheory{thermo}
+\clearpage
+\tutentry{boil01\_binary\_isobaric\_charge}{tutorials/props/thermo/boil01\_binary\_isobaric\_charge}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{bub10}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{dew10}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{bub20}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{dew20}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{bub30}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{dew30}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{bub40}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{dew40}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{bub50}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{dew50}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{bub60}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{dew60}\\[-1pt]{\tiny flashSpec}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A closed charge of benzene and toluene boiled under a piston at 1 atm: the bubble and dew lines of the T-x-y lens for nine charges, three intermediate vapour fractions and a state below and one above the boiling range for three charges, the numbers behind the boiling experiment of the chapter thermo-experiments}
+\begin{tutnarrative}
+A MIXTURE BOILS OVER A RANGE OF TEMPERATURE.
+
+One mole of benzene and toluene under a piston at 101 325 Pa (ideal gamma-phi, Raoult's law declared, the package of flash01) is heated. The charge is closed, so the overall composition z never changes; the first bubble is richer in benzene than the liquid, and the last drop is poorer than the charge.
+
+bubNN, dewNN flashSpec pair PVF at vapour fraction 0 and 1 for the charge z = NN / 100 benzene, NN = 10 ... 90: the two lines of the T-x-y lens (the bubble line is T against z, the dew line T against z, and the first bubble's y and the last drop's x are the tie-line ends). vfNN\_FF the same at vapour fraction FF / 100 = 0.25, 0.5, 0.75 for the charges 0.3, 0.5 and 0.7: T, x, y and the molar enthalpy H of the whole charge. subNN, supNN flashSpec pair PH with the enthalpy of the charge typed 6 000 J/mol below the first bubble and above the last drop of that charge (the heat "added" to the closed charge is the change of H at constant pressure, with the piston's work inside H). The lever rule z = (1 - V/F) x + (V/F) y is the page's arithmetic on these rows.
+
+\end{tutnarrative}
+\tutreadme{choupoProps on benzene and toluene (ideal gamma-phi, Raoult declared, the package of flash01). One mole under a piston at 101 325 Pa is a CLOSED charge: its overall composition never changes.}
+\tutreadme{$\ast$ bub<NN>, dew<NN> (flashSpec pair PVF, vapour fraction 0 and 1): the first bubble and the last drop for the charges 0.1 ... 0.9 benzene (NN = 10 ... 90): the two lines of the T-x-y lens. $\ast$ vf<NN>\_<FF> (PVF, 0.25, 0.5, 0.75) for the charges 0.3, 0.5 and 0.7. $\ast$ sub<NN>, sup<NN> (flashSpec pair PH, H typed): the charge 6 000 J/mol below the first bubble and above the last drop.}
+\tutreadme{1. The 0.5 charge starts to boil at 365.27 K with a first bubble of 0.7136 benzene, and the last drop forms at 371.92 K with a liquid of 0.2910 benzene: the first bubble is richer in benzene than the charge, the last drop poorer. 2. Halfway (vapour fraction 0.5) the charge is at 368.64 K. 3. The heat from the first bubble to the last drop is the difference of the two enthalpies of the charge, 74 437 J/mol less 40 666.5 J/mol (the piston's work is inside H at constant pressure). 4. The lever rule z = (1 - V/F) x + (V/F) y is the page's arithmetic on the rows.}
+\tutreadme{Read the rows of expected: T, H, x\_benzene and y\_benzene of every bub$\ast$, dew$\ast$ and vf$\ast$ row. The EduTool thermo-experiments (Experiment 4) runs this case live.}
+\tutreadme{Equilibrium at every state; both phases uniform; a nearly ideal pair (a pair with an azeotrope has a composition at which the range is zero).}
+\begin{tutgolden}
+\goldrow{diag}{bub10}{H}{28614.5641818}
+\goldrow{diag}{bub10}{H\_per\_mass}{315.35265904}
+\goldrow{diag}{bub10}{P}{101325}
+\goldrow{diag}{bub10}{S}{256.315065137}
+\goldrow{diag}{bub10}{S\_per\_mass}{2.82477261682}
+\goldrow{diag}{bub10}{T}{379.287084883}
+\goldrow{diag}{bub10}{flashes}{39}
+\goldrow{diag}{bub10}{iterations}{35}
+\goldrow{diag}{bub10}{onSaturationPlateau}{0}
+\goldrow{diag}{bub10}{residual}{7.673298569e-13}
+\goldrow{diag}{bub10}{target}{0}
+\goldrow{diag}{bub10}{vaporFraction}{0}
+\goldrow{diag}{bub10}{x\_benzene}{0.1}
+\goldrow{diag}{bub10}{x\_toluene}{0.9}
+\goldmore{514}
+\end{tutgolden}
+
 \clearpage
 \tutentry{bubble01\_reaction\_mass\_boiling\_point}{tutorials/props/thermo/bubble01\_reaction\_mass\_boiling\_point}
 \begin{tutscheme}
@@ -8191,12 +8498,12 @@ the saturation properties of ammonia that the heat-pump cycle (steady/power/heat
 
 evap, cond the saturation pressure at the evaporating (263.15 K) and condensing (308.15 K) temperatures: the two pressures typed into the cycle, 2.906396 and 13.499922 bar, and the saturated enthalpies whose difference is the cycle's evaporator duty evapMin..condMax the same at the ends of the knob domain of the chapter (evaporating 240 to 283.15 K, condensing 298.15 to 343.15 K) dome200..dome400 the dome, T, psat, rhoL, rhoV, hL, hV, sL, sV, every 25 K: the T-s and log P-h diagrams isobar330..400 three vapour states on the condensing isobar (13.499922 bar): the superheat horn of the T-s diagram
 
-referenceEoS gives ONE saturation point per operation, hence one operation per temperature.
+referenceEoS gives ONE saturation point per operation, hence one operation per temperature. `evap` and `cond` are written on separate lines so that the chapter's two temperature knobs (gui heatPumpCycleFacts.ts) can override their `T` lines; evapMin..condMax stay on one line.
 
 \end{tutnarrative}
 \tutreadme{Ammonia on its reference equation (Gao et al. 2023, valid 195.49 to 725 K), choupoProps, operations of type referenceEoS. referenceEoS gives ONE saturation point per operation, hence one operation per temperature:}
 \tutreadme{$\ast$ evap (263.15 K) and cond (308.15 K): saturation pressure 290 639.6 Pa and 1 349 992.2 Pa, the two pressures typed into steady/power/heatPump01\_ammonia\_cycle (2.906396 and 13.499922 bar), and the saturated enthalpies whose difference, times the mass flow, is that cycle's evaporator duty: m (h\_V(263.15 K) - h\_L(308.15 K)) = 0.01703 (1 595 949.5 - 511 555.5) = 18.4672 kW, equal to the cycle's engine duty to 1e-6 relative. $\ast$ evapMin 240 K, evapMax 283.15 K, condMin 298.15 K, condMax 343.15 K: the saturation pressures at the ends of the chapter's knob domain (the domain is measured in the README of the cycle). $\ast$ dome200 to dome400 every 25 K: T, psat, rhoL, rhoV, hL, hV, sL, sV (J/kg, J/(kg K)), the dome of the T-s and log P-h diagrams (the critical temperature is 405.56 K). $\ast$ isobar330, isobar360, isobar400: three vapour states on the condensing isobar (13.499922 bar), the superheat horn of the T-s diagram (the cycle's compressor outlet is at 402.88 K).}
-\tutreadme{Read by the EduTool chapter heat-pump-cycle (C776, to be built) and checked against steady/power/heatPump01\_ammonia\_cycle. The property surface is held by the record's own check values (every check value of Gao2023 reproduced at load); no experimental anchor is claimed.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C776, live: the page writes its two temperature knobs into the T lines of evap and cond) and checked against steady/power/heatPump01\_ammonia\_cycle. The property surface is held by the record's own check values (every check value of Gao2023 reproduced at load); no experimental anchor is claimed.}
 \begin{tutgolden}
 \goldrow{diag}{evap}{T}{263.15}
 \goldrow{diag}{evap}{checkValues}{100}
@@ -8367,6 +8674,99 @@ Path 1: A $\to$ C1 (heat at constant P) $\to$ B (compress at constant T). Path 2
 \end{tutgolden}
 
 \clearpage
+\tutentry{steamDistillation01\_benzene\_water}{tutorials/props/thermo/steamDistillation01\_benzene\_water}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{boil\_atm}\\[-1pt]{\tiny phaseSplitScan}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{boil\_atm\_above}\\[-1pt]{\tiny phaseSplitScan}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{boil\_50kPa}\\[-1pt]{\tiny phaseSplitScan}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{psat}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{psat\_atm}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{psat\_50kPa}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{txy\_atm}\\[-1pt]{\tiny propertyScan1D}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{txy\_50kPa}\\[-1pt]{\tiny propertyScan1D}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water and benzene boiling as two liquids under one vapour (steam distillation): the boiling temperature and the vapour across the composition range at 101 325 Pa and at 20 kPa on the catalogue NRTL pair benzene-water, and the vapour pressures of the two pure liquids against temperature. See README.}
+\begin{tutnarrative}
+TWO LIQUIDS BOILING UNDER ONE VAPOUR. Water and benzene are nearly immiscible (catalogue NRTL pair benzene-water, fitted to measured tie lines; ideal-gas vapour). An equimolar charge is heated at constant pressure, one isothermal three-phase flash per grid point (phaseSplitScan, the flash unit's own solver): two liquids and no vapour up to the three-phase temperature, and one grid step above it the benzene-rich liquid is gone, with the vapour that carried it away over the water-rich liquid. For a binary at fixed pressure the three phases coexist at ONE temperature, so the scan brackets it between two neighbouring grid values and the first row with vapour gives the vapour of the three-phase boiling.
+
+The operations: boil\_atm 101 325 Pa, a 0.02 K grid across the three-phase temperature boil\_atm\_above 101 325 Pa, 1 K grid above it, to the dew point of the charge boil\_50kPa 50 kPa, a 0.05 K grid across the three-phase temperature psat the vapour pressures of the two pure liquids against temperature (the hand rule adds them and looks for the temperature at which the sum is the pressure) psat\_atm, psat\_50kPa the same two laws on the grids of the two fine scans txy\_atm, txy\_50kPa the boiling temperature and its vapour along the composition at the two pressures: the flat three-phase line across the gap (the evaluator's own bisection) and, at the two ends, the boiling points of the pure liquids
+
+The grids are the windows in which the three-phase search answers this charge; the README says what it publishes outside them. The numbers are in the README and pinned in `expected`.
+
+\end{tutnarrative}
+\tutreadme{What this witnesses. Water and benzene are nearly immiscible, so a pot that holds both boils where the two vapour pressures ADDED reach the pressure, below the boiling point of either liquid alone: the principle of steam distillation. The case heats an equimolar charge at constant pressure, one isothermal three-phase flash per grid value (phaseSplitScan with phaseSet VLLE, the flash unit's own solver), on the catalogue NRTL pair benzene-water (fitted to measured mutual solubilities and tie lines) with an ideal-gas vapour.}
+\tutreadme{What the run shows. For two components at a fixed pressure the three phases coexist at ONE temperature, so the scan brackets it between two neighbouring grid values, and the first row with vapour gives the vapour of that boiling.}
+\tutreadme{The composition scans txy\_atm and txy\_50kPa (propertyScan1D, T\_bubble) give the same boiling from the evaluator's own bisection: one temperature and one vapour at every composition inside the gap, 342.47 K with 0.7006 of benzene at 101 325 Pa and 324.01 K with 0.7417 at 50 kPa. That temperature is the upper end of a bisection 0.02 K wide and its vapour is evaluated 0.05 K above it (src/propertyOps/PropertyEvaluator.cpp, findHetero), which is why the two routes agree to a few hundredths of a kelvin and to the third decimal of the vapour and no closer.}
+\tutreadme{One grid step above the plateau the benzene-rich liquid is gone: the vapour is richer in benzene than the charge, so benzene leaves first, and the vapour stands over the water-rich liquid. boil\_atm\_above follows the charge from there on a one-kelvin grid to its dew point (the last liquid is gone between 354 and 355 K). The operations psat, psat\_atm and psat\_50kPa print the vapour pressures of the two pure liquids, which the hand rule adds: the sum reaches the pressure about 0.2 K below the engine's bracket at 101 325 Pa and about 0.1 K below it at 50 kPa (page arithmetic of the EduTool, not a row of this case), because the flash multiplies each vapour pressure by the activity of its liquid, slightly below one with a little of the other liquid dissolved.}
+\tutreadme{A measured point. The pair record of the case (constant/parameters/NRTL/benzene-water.dat, provenance of its ternary set) quotes Young (1902), p. 710: water + benzene boil at 69.25 $^\circ$C with 8.83 weight per cent of water in the distillate; the point was judged against the model and kept out of the fit. 69.25 $^\circ$C is 342.40 K, 0.05 K below the middle of the bracket above.}
+\tutreadme{The windows, and what lies outside them (stated plainly). The grids cover the windows in which the three-phase search answers this charge at every grid value. Outside them, measured on 2026-12-20 with this case's records:}
+\begin{tutgolden}
+\goldrow{diag}{boil\_atm}{first\_L1}{342}
+\goldrow{diag}{boil\_atm}{first\_L2}{342}
+\goldrow{diag}{boil\_atm}{first\_V}{342.46}
+\goldrow{diag}{boil\_atm}{last\_L1}{342.8}
+\goldrow{diag}{boil\_atm}{last\_L2}{342.44}
+\goldrow{diag}{boil\_atm}{last\_V}{342.8}
+\goldrow{diag}{boil\_atm}{n\_announcements}{9}
+\goldrow{diag}{boil\_atm}{n\_events}{2}
+\goldrow{diag}{boil\_atm}{n\_points}{41}
+\goldrow{diag}{boil\_atm}{n\_refused}{0}
+\goldrow{diag}{boil\_atm}{n\_solved}{41}
+\goldrow{diag}{boil\_atm}{points\_L1}{41}
+\goldrow{diag}{boil\_atm}{points\_L2}{23}
+\goldrow{diag}{boil\_atm}{points\_V}{18}
+\goldmore{173}
+\end{tutgolden}
+
+\clearpage
+\tutentry{steamLevels01\_utility\_ladder\_supercritical}{tutorials/props/thermo/steamLevels01\_utility\_ladder\_supercritical}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{satLP}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{satMP}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{satHP}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{satNear640}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{satNear646}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{sub10MPa\_T560}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{sub10MPa\_T600}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{super25MPa\_T600}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{super25MPa\_T640}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{super25MPa\_T650}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{super25MPa\_T660}\\[-1pt]{\tiny referenceEoS}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{super25MPa\_T700}\\[-1pt]{\tiny referenceEoS}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water on its reference equation (IAPWS-95): the saturation state at the three steam levels of the utility catalogue, the neighbourhood of the critical point, and a sub- and a supercritical isobar through the boiler.}
+\begin{tutnarrative}
+water from its REFERENCE equation of state (IAPWS-95, Helmholtz kernel) at the states the chapter "Heating and cooling utilities" (tool utilities-heat-quality) reads.
+
+satLP, satMP, satHP: saturation at the supply temperatures of the three steam records of data/standards/utilities (steamLP 400.3 K, steamMP 457.2 K, steamHP 525.0 K): pressure, latent heat, densities. satNear640, satNear646: the saturation line approaching the critical point (647.096 K): the latent heat and the density difference close. sub10MPa\_T560, sub10MPa\_T600: a subcritical isobar (10 MPa): the liquid below and the vapour above the boiling temperature, two densities. super25MPa\_T$\ast$: a supercritical isobar (25 MPa, above the critical pressure): the density and the heat capacity vary continuously and there is no boiling. tsatLP, tsatMP, tsatHP: the boiling temperature AT the pressure the same three records type (2.5, 11 and 41 bar), from the industrial formulation (steamTables, IAPWS-IF97): the `Tsat\_K` diagnostic of a short isobar across the saturation line. Each operation writes its CSV (12 significant digits, SI).
+
+\end{tutnarrative}
+\tutreadme{Water on its reference equation (IAPWS-95, the Helmholtz kernel of refEoS01\_iapws95\_verification), choupoProps, operations of type referenceEoS (and three of type steamTables, named below).}
+\tutreadme{$\ast$ satLP, satMP, satHP: saturation at the supply temperatures of the three steam records of data/standards/utilities/ (400.3 K, 457.2 K, 525.0 K): saturation pressure 248 022.8 Pa, 1 099 705.4 Pa and 4 101 877.5 Pa, with the enthalpies of the saturated liquid and vapour (their difference is the latent heat the record steamMP.dat carries as dutyPerKg). $\ast$ tsatLP, tsatMP, tsatHP (type steamTables, IAPWS-IF97): the boiling temperature at the pressure the same three records type (2.5, 11 and 41 bar): 400.564 K, 457.220 K and 524.976 K, the Tsat\_K diagnostic of a short isobar across the saturation line. $\ast$ satNear640, satNear646: the saturation line near the critical point (647.096 K): the latent heat and the density difference of the two phases shrink. $\ast$ sub10MPa\_T560, sub10MPa\_T600: a subcritical isobar (10 MPa): liquid below, vapour above the boiling temperature. $\ast$ super25MPa\_T600 ... super25MPa\_T800: a supercritical isobar (25 MPa, above the critical pressure 22.064 MPa): density and heat capacity vary continuously with the temperature and no state is two-phase.}
+\tutreadme{Read by the EduTool chapter utilities-heat-quality (C604): the steam ladder, the closing of the latent heat, the boiler isobars. The property surface is held by the record's own check values; no experimental anchor is added here.}
+\begin{tutgolden}
+\goldrow{diag}{satLP}{T}{400.3}
+\goldrow{diag}{satLP}{hL}{534231.013421}
+\goldrow{diag}{satLP}{hV}{2716123.96157}
+\goldrow{diag}{satLP}{psat}{248022.785473}
+\goldrow{diag}{satLP}{rhoL}{937.235288685}
+\goldrow{diag}{satLP}{rhoV}{1.38116747657}
+\goldrow{diag}{satLP}{sL}{1604.453677}
+\goldrow{diag}{satLP}{sV}{7055.0980641}
+\goldrow{diag}{satMP}{T}{457.2}
+\goldrow{diag}{satMP}{hL}{780974.931379}
+\goldrow{diag}{satMP}{hV}{2780638.57109}
+\goldrow{diag}{satMP}{psat}{1099705.35772}
+\goldrow{diag}{satMP}{rhoL}{882.632982046}
+\goldrow{diag}{satMP}{rhoV}{5.63400076978}
+\goldmore{172}
+\end{tutgolden}
+
+\clearpage
 \tutentry{temperature01\_gas\_thermometer}{tutorials/props/thermo/temperature01\_gas\_thermometer}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -8459,6 +8859,56 @@ DOWTHERM A IS ABSENT AND THAT IS A FINDING, not an oversight. The hot-oil fluid 
 \goldrow{diag}{rung\_H2}{v\_molar}{0.00167314969436}
 \goldrow{diag}{rung\_neon}{Cp\_ig}{20.7861}
 \goldmore{155}
+\end{tutgolden}
+
+\clearpage
+\tutentry{throttle01\_gas\_inversion}{tutorials/props/thermo/throttle01\_gas\_inversion}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{up\_N2\_10}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{valve\_N2\_10}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{up\_N2\_20}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{valve\_N2\_20}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-1.3) {\textbf{up\_N2\_50}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-1.3) {\textbf{valve\_N2\_50}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-2.6) {\textbf{up\_N2\_100}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-2.6) {\textbf{valve\_N2\_100}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-2.6) {\textbf{up\_N2\_200}\\[-1pt]{\tiny propertyPoint}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-3.9) {\textbf{valve\_N2\_200}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-3.9) {\textbf{piston\_N2\_10}\\[-1pt]{\tiny flashSpec}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-3.9) {\textbf{up\_H2\_10}\\[-1pt]{\tiny propertyPoint}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{A valve beside a piston: nitrogen, hydrogen and carbon dioxide throttled from 300 K to 1 bar (enthalpy kept, flashSpec pair PH) against the reversible piston, hydrogen and nitrogen throttled from several upstream temperatures to find the inversion, and the reference equations of nitrogen and carbon dioxide as a second route}
+\begin{tutnarrative}
+A VALVE DOES NO WORK AND EXCHANGES NO HEAT, SO THE ENTHALPY IS KEPT; WHAT THE TEMPERATURE DOES IS A PROPERTY OF THE GAS.
+
+Nitrogen, hydrogen and carbon dioxide at 300 K pass through an insulated valve to 1 bar. The valve is flashSpec pair PH with targetFrom the upstream state (the enthalpy is read from that state, nothing is typed). Beside it, the same gas between the same two pressures through a reversible piston (pair PS, 10 bar to 1 bar; 5 bar for carbon dioxide, whose reversible expansion from 10 bar ends two-phase in the package). The upstream state of every valve is a propertyPoint, whose S\_real gives the entropy generated s\_out - s\_in.
+
+inv\_$\ast$ hydrogen and nitrogen throttled from 100 bar at several upstream temperatures: where the outlet crosses the inlet temperature the sign of the effect changes (the inversion). ref$\ast$ the reference equations the engine carries (Span 2000 for nitrogen, Span and Wagner 1996 for carbon dioxide): the enthalpy of the upstream state and the enthalpy of the 1 bar isobar on a short temperature grid, so the page finds the temperature at which the reference equation returns the same enthalpy. The SRK package of the valve and the reference equation are two independent routes. An ideal gas does not change temperature across a valve (its enthalpy has no pressure term): a statement of the page, not a run.
+
+\end{tutnarrative}
+\tutreadme{choupoProps on nitrogen, hydrogen and carbon dioxide (SRK, vapour root, pure gases). Each gas at 300 K passes through an insulated valve to 1 bar. The valve does no work and exchanges no heat, so the enthalpy is kept: flashSpec pair PH with targetFrom the upstream state. The same case sets the reversible piston beside it, finds the inversion of hydrogen and nitrogen, and asks the reference equations of nitrogen and carbon dioxide for a second opinion.}
+\tutreadme{$\ast$ up\_<gas>\_<bar> (propertyPoint): H\_real, S\_real of the upstream state. $\ast$ valve\_<gas>\_<bar> (flashSpec PH): the outlet at 1 bar. Five upstream pressures per gas: 10, 20, 50, 100, 200 bar for nitrogen and hydrogen; 5, 10, 20, 30, 40 bar for carbon dioxide. $\ast$ piston\_<gas>\_<bar> (flashSpec PS): the reversible piston between the same pressures (10 bar for nitrogen and hydrogen, 5 bar for carbon dioxide: carbon dioxide reversibly expanded from 10 bar ends two-phase in the package). $\ast$ inv\_<gas>\_<T> (flashSpec PH): hydrogen and nitrogen from 100 bar at six upstream temperatures each; the outlet is cooler than the inlet below the inversion and warmer above it. $\ast$ refN2\_$\ast$, refCO2\_$\ast$ (referenceEoS, Span 2000 and Span and Wagner 1996): h of the upstream state (nitrogen at 200 bar, carbon dioxide at 20 bar) and of the 1 bar isobar on a short grid, so the EduTool finds the temperature at which the reference equation returns the same enthalpy.}
+\tutreadme{1. Nitrogen at 200 bar leaves at 271.83 K and carbon dioxide at 20 bar at 277.86 K: both cool. Hydrogen at 200 bar leaves at 305.31 K: it warms. An ideal gas does not change (its enthalpy depends on temperature alone: a statement of the page, not a run). 2. The cooling a student expects belongs to the piston: nitrogen expanded reversibly from 10 bar leaves at 155.80 K, the valve at 10 bar far above it. 3. The coefficient (T\_out - T\_in)/(P\_out - P\_in) is a finite difference of two rows, formed by the page; the engine evaluates none. 4. Carbon dioxide at 40 bar leaves at 247.71 K; at larger pressures the outlet approaches the sublimation temperature, which the package does not describe.}
+\tutreadme{Read the rows of expected: T of every valve\_$\ast$, inv\_$\ast$ and piston\_$\ast$ row, S of the valve\_$\ast$ rows against S\_real of the up\_$\ast$ rows (the entropy generated), and the h of the ref$\ast$ rows. The EduTool thermo-experiments (Experiment 3) runs this case live.}
+\tutreadme{Sign and size are those of the cubic equation in use; the reference equations are a second route for nitrogen and carbon dioxide only. Kinetic energy of the jet neglected. The ideal-gas heat capacity of the records is fitted over 250 to 1500 K; the reversible search visits lower temperatures and the run announces that as a trial advisory.}
+\begin{tutgolden}
+\goldrow{diag}{up\_N2\_10}{Cp\_ig}{29.17564}
+\goldrow{diag}{up\_N2\_10}{H\_R}{-60.3636589711}
+\goldrow{diag}{up\_N2\_10}{H\_ig}{53.9760697712}
+\goldrow{diag}{up\_N2\_10}{H\_real}{-6.38758919987}
+\goldrow{diag}{up\_N2\_10}{P}{1000000}
+\goldrow{diag}{up\_N2\_10}{S\_R}{-0.19949220244}
+\goldrow{diag}{up\_N2\_10}{S\_ig}{172.645719601}
+\goldrow{diag}{up\_N2\_10}{S\_real}{172.446227399}
+\goldrow{diag}{up\_N2\_10}{T}{300}
+\goldrow{diag}{up\_N2\_10}{Z}{0.999909924849}
+\goldrow{diag}{up\_N2\_10}{gamma}{1.39856152248}
+\goldrow{diag}{up\_N2\_10}{v\_molar}{0.00249411410746}
+\goldrow{diag}{valve\_N2\_10}{H}{-6.38758919987}
+\goldrow{diag}{valve\_N2\_10}{H\_per\_mass}{-0.228022318205}
+\goldmore{899}
 \end{tutgolden}
 
 \subsection{thermoTest}
