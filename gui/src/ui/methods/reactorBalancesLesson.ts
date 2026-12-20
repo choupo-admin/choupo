@@ -311,7 +311,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       + "slope is the adiabatic temperature rise \\(\\Delta T_\\mathrm{ad}\\), the rise at complete "
       + "conversion.  The adiabatic temperature rise is the first number of a thermal design: a small "
       + "value allows a simple adiabatic bed, a value of hundreds of kelvin requires cooling inside the "
-      + "reactor, cold feed between beds, dilution, or a limit on the conversion per pass.  The mole "
+      + "reactor, cold feed between beds, dilution, or a limit on the {@single-pass-conversion|conversion per pass}.  The mole "
       + "balance and the energy balance are coupled through the rate constant, which rises steeply with "
       + "temperature.",
     formula: String.raw`T = T_0 + \Delta T_\mathrm{ad}\,X, \qquad \Delta T_\mathrm{ad} = \frac{(-\Delta H_\mathrm{rxn})\,y_{A0}}{\bar{c}_p}`,

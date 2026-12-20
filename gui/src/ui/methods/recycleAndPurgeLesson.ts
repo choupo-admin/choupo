@@ -91,7 +91,7 @@ export const RECYCLE_STEPS: readonly LessonStep[] = [
       { id: "overall-conversion", name: "Overall conversion", terms: ["overall conversion", "overall conversions"] },
     ],
     body: "The same {@extent-of-reaction|extent of reaction} is divided by two different feeds.  The single-pass "
-      + "conversion, or conversion per pass, divides the reactant consumed by the reactant that enters the "
+      + "conversion, or conversion per pass, divides the {@limiting-reactant|limiting reactant} consumed by the reactant that enters the "
       + "reactor, fresh and recycled together: it is what the reactor does.  The overall conversion divides "
       + "the same consumption by the reactant of the fresh feed only: it is what the plant does.  The reactor "
       + "is fed more than the plant, so the overall conversion is the larger of the two, and the gap is the "
@@ -99,7 +99,7 @@ export const RECYCLE_STEPS: readonly LessonStep[] = [
       + "would bring the overall conversion to one at any conversion per pass.",
     formula: String.raw`X_\mathrm{pass} = \frac{\xi}{n_{A,\mathrm{fresh}} + n_{A,R}}, \qquad X_\mathrm{overall} = \frac{\xi}{n_{A,\mathrm{fresh}}}`,
     where: [
-      { sym: "\\xi", means: "Extent of reaction, for a reactant of stoichiometric coefficient minus one.", unit: "kmol/h" },
+      { sym: "\\xi", means: "Extent of reaction, counted on a reactant consumed mole for mole.", unit: "kmol/h" },
       { sym: "n_{A,\\mathrm{fresh}}", means: "Flow of the limiting reactant in the fresh feed.", unit: "kmol/h" },
       { sym: "n_{A,R}", means: "Flow of the limiting reactant in the recycle stream.", unit: "kmol/h" },
       { sym: "X_\\mathrm{pass}", means: "Single-pass conversion of the limiting reactant.", unit: "-" },
@@ -118,7 +118,7 @@ export const RECYCLE_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "purge-fraction", name: "Purge fraction", terms: ["purge fraction", "purge fractions"] },
     ],
-    body: "A species that reacts with nothing and stays in the recycled phase has one balance at steady state: "
+    body: "A species that reacts with nothing and stays in the recycled phase has one balance at {@steady-state|steady state}: "
       + "what enters with the make-up leaves the plant, or its amount in the loop grows without limit.  A "
       + "purge is a splitter on the recycled gas whose smaller outlet leaves the plant; the purge fraction is "
       + "the share of the split stream that goes to it.  The inert rises in the loop until the purge, small "
@@ -188,8 +188,8 @@ export const RECYCLE_LIMITS: readonly LessonLimit[] = [
   { id: "flows-only", title: "Flows and converter fractions", body: "The golden rows carry the flow and the temperature of every stream and the mole fractions at the converter.  The argon on each exit stream is read in the Streams tab of the case; the page shows the bound that the make-up and the purge flow give." },
   { id: "fresh-feed-input", title: "The feed compositions are inputs", body: "The ethanol of the fresh feed and the argon of the make-up are read from the stream files of the cases; they are specifications, marked as such." },
   { id: "bypass-page", title: "The bypass is a balance of the page", body: "Step 5 is the mixer balance written out; its relation holds for a component that the bypassed unit only removes or dilutes." },
-  { id: "tear-tolerance", title: "A loop closes to the tolerance of its iteration", body: "The recycle stream is the converged guess of an iteration.  The residuals of Example 1 are what the solver left when it stopped, small against the flows and larger than rounding." },
-  { id: "steady", title: "Steady state", body: "An inert builds up in a loop over many residence times before the purge balances it; both cases are the steady state at the end of that history." },
+  { id: "tear-tolerance", title: "A loop closes to the tolerance of its iteration", body: "The recycle stream is the converged guess of an iteration.  The {@residual|residuals} of Example 1 are what the solver left when it stopped, small against the flows and larger than rounding." },
+  { id: "steady", title: "Both cases are at the end of their history", body: "An inert builds up in a loop over many residence times before the purge balances it; both cases are the steady state at the end of that history." },
 ];
 
 export const RECYCLE_QUIZ: readonly QuizQuestion[] = [

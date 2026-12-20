@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 219 concepts, each with one home section, and 1360 links to them from the prose of 155 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 219 concepts, each with one home section, and 1366 links to them from the prose of 155 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -30,7 +30,7 @@ There are 219 concepts, each with one home section, and 1360 links to them from 
 | System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 5 chapters |
 | Stream specification (`stream-specification`) | stream specifications | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 1 chapters |
 | Basis of calculation (`basis-of-calculation`) | calculation basis | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 1 chapters |
-| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 30 chapters |
+| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 31 chapters |
 | Component balance (`component-balance`) | component balances, species balance, species balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 15 chapters |
 | Element balance (`element-balance`) | element balances, atom balance, atom balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 16 chapters |
 | Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `process-formulation`: Unknowns, equations and specifications (`step=unknowns-equations-and-specifications`) | 8 chapters |
@@ -82,7 +82,7 @@ There are 219 concepts, each with one home section, and 1360 links to them from 
 | Tie line (`tie-line`) | tie lines | `phases-in-contact`: The first bubble and the last drop (`step=the-first-bubble-and-the-last-drop`) | 6 chapters |
 | Time constant (`time-constant`) | time constants | `tank-response`: A tracer at constant volume: the first-order lag (`step=a-tracer-at-constant-volume-the-first-order-lag`) | 8 chapters |
 | Recycle ratio (`recycle-ratio`) | recycle ratios | `recycle-and-purge`: Two boundaries around one loop (`step=two-boundaries-around-one-loop`) | 0 chapters |
-| Single-pass conversion (`single-pass-conversion`) | conversion per pass, per-pass conversion | `recycle-and-purge`: Conversion per pass and overall conversion (`step=conversion-per-pass-and-overall-conversion`) | 0 chapters |
+| Single-pass conversion (`single-pass-conversion`) | conversion per pass, per-pass conversion | `recycle-and-purge`: Conversion per pass and overall conversion (`step=conversion-per-pass-and-overall-conversion`) | 3 chapters |
 | Overall conversion (`overall-conversion`) | overall conversions | `recycle-and-purge`: Conversion per pass and overall conversion (`step=conversion-per-pass-and-overall-conversion`) | 0 chapters |
 | Purge fraction (`purge-fraction`) | purge fractions | `recycle-and-purge`: An inert leaves only by the purge (`step=an-inert-leaves-only-by-the-purge`) | 0 chapters |
 | Law verdict (`law-verdict`) | verdict of the laws | `logic-and-measurement`: One run, five verdicts (`step=one-run-five-verdicts`) | 0 chapters |
@@ -129,7 +129,7 @@ There are 219 concepts, each with one home section, and 1360 links to them from 
 | Production capacity (`production-capacity`) | - | `product-to-investment`: The product, the capacity and the time on stream (`step=the-product-the-capacity-and-the-time-on-stream`) | 1 chapters |
 | Economic potential (`economic-potential`) | - | `product-to-investment`: Input-output structure and the economic potential (`step=input-output-structure-and-the-economic-potential`) | 2 chapters |
 | Hierarchy of decisions (`decision-hierarchy`) | decision hierarchy | `product-to-investment`: The hierarchy of decisions (`step=the-hierarchy-of-decisions`) | 0 chapters |
-| Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 45 chapters |
+| Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 46 chapters |
 | Initial estimate (`initial-estimate`) | initial estimates, initial guess, starting value, first estimate | `equations-to-result`: One unknown, solved by iteration (`step=one-unknown-solved-by-iteration`) | 6 chapters |
 | Fixed-point iteration (`fixed-point-iteration`) | fixed point iteration, direct substitution, successive substitution | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 7 chapters |
 | Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 27 chapters |
@@ -181,7 +181,7 @@ There are 219 concepts, each with one home section, and 1360 links to them from 
 | Fall-off of a rate constant (`fall-off`) | fall-off, Lindemann, Troe | `how-do-we-know-k`: Pressure dependence: Lindemann and Troe fall-off (`step=pressure-dependence-lindemann-and-troe-fall-off`) | 1 chapters |
 | Lewis factor (`lewis-factor`) | - | `merkel`: Lewis factor (`step=limits/lewis-factor`) | 1 chapters |
 | Extent of reaction (`extent-of-reaction`) | - | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 7 chapters |
-| Limiting reactant (`limiting-reactant`) | - | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 9 chapters |
+| Limiting reactant (`limiting-reactant`) | - | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 10 chapters |
 | Conversion (`conversion`) | fractional conversion, conversion of the limiting reactant, conversion of A | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 4 chapters |
 | Percent excess (`percent-excess`) | excess of B, excess reactant | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 1 chapters |
 | Yield (`yield`) | yield of the desired product, yield of B, yield of D | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 1 chapters |

@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 219,
-  "linkCount": 1360,
+  "linkCount": 1366,
   "chapterCount": 155,
   "concepts": [
     {
@@ -939,6 +939,10 @@
         {
           "tool": "tank-response",
           "marks": 2
+        },
+        {
+          "tool": "recycle-and-purge",
+          "marks": 1
         },
         {
           "tool": "logic-and-measurement",
@@ -3486,7 +3490,20 @@
       "toolLabel": "Recycle and purge",
       "key": "conversion-per-pass-and-overall-conversion",
       "title": "Conversion per pass and overall conversion",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "reactor-balances",
+          "marks": 1
+        },
+        {
+          "tool": "process-safety",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "overall-conversion",
@@ -5054,6 +5071,10 @@
         },
         {
           "tool": "flash-operating-line",
+          "marks": 1
+        },
+        {
+          "tool": "recycle-and-purge",
           "marks": 1
         },
         {
@@ -7189,6 +7210,10 @@
       "key": "stoichiometry-extent-of-reaction-and-conversion",
       "title": "Stoichiometry, extent of reaction and conversion",
       "linkedFrom": [
+        {
+          "tool": "recycle-and-purge",
+          "marks": 1
+        },
         {
           "tool": "levenspiel",
           "marks": 1
@@ -10220,12 +10245,24 @@
           "in": "Conversion per pass and overall conversion"
         },
         {
+          "concept": "limiting-reactant",
+          "in": "Conversion per pass and overall conversion"
+        },
+        {
           "concept": "conversion",
           "in": "Conversion per pass and overall conversion"
         },
         {
+          "concept": "steady-state",
+          "in": "An inert leaves only by the purge"
+        },
+        {
           "concept": "tear-stream",
           "in": "Bypass: the same splitter, joined downstream"
+        },
+        {
+          "concept": "residual",
+          "in": "A loop closes to the tolerance of its iteration"
         }
       ]
     },
@@ -12936,6 +12973,10 @@
           "in": "Continuous stirred-tank reactor"
         },
         {
+          "concept": "single-pass-conversion",
+          "in": "Energy balance and the adiabatic temperature rise"
+        },
+        {
           "concept": "arrhenius-law",
           "in": "Example: one reaction in a stirred tank and in a tube"
         }
@@ -14611,6 +14652,10 @@
           "in": "Test reaction and reactor model"
         },
         {
+          "concept": "single-pass-conversion",
+          "in": "Attenuation by pressure: the two ammonia loops"
+        },
+        {
           "concept": "equation-of-state",
           "in": "Inventory and volumetric flow of the loop gas"
         }
@@ -14707,6 +14752,10 @@
         },
         {
           "concept": "vant-hoff-equation",
+          "in": "Equilibrium conversion"
+        },
+        {
+          "concept": "single-pass-conversion",
           "in": "Equilibrium conversion"
         },
         {
