@@ -182,7 +182,10 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
       stepTitle: "Humidity ratio",
       body: "The chapter Gas-side chart defines the humidity ratio, the saturation humidity, the wet-bulb "
         + "temperature and the enthalpy of humid gas, and draws them on the chart of any carrier gas at a "
-        + "set total pressure.  It serves this destination of the vapour and no other.",
+        + "set total pressure.  It serves this destination of the vapour and no other.  The chart of a "
+        + "dryer's own air at another pressure is drawn there: the link \"See on the psychrometric chart\" "
+        + "of an air stream in the Streams panel, and the air-path link of a dryer's Plots row, open it at "
+        + "that stream's pressure with its state marked.",
     },
   },
   {
