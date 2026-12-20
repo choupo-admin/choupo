@@ -26,18 +26,18 @@
       373-375), and the full MESH does not publish V_strip.
   The comparison is therefore made against optim06's ENUMERATION run on the
   same model and objective (a scratch copy of optim06 with `model fullMESH;`
-  and `path column01.Q_reboiler_kW;`; run 2026-12-07):
+  and `path column01.Q_reboiler_kW;`; re-run 2026-12-19):
 
     N = 8-11   R <= 6 cannot reach 0.98 (both methods)
     N = 12, 13 the enumeration's rows and the relaxation's 13-stage neighbour
                (feed 7 from top) were read in that scratch run; they are not
                rows of this case's `expected`, so they are not quoted here
-    N = 14     both methods: 1179.085 kW at R 3.160165  BEST
-               relaxed (tight): 1179.085 kW, 14 active stages, shares integral
-               (8e-8); simulator passes: enumeration 132, relaxation 72
+    N = 14     both methods: 1190.132 kW at R 3.157104  BEST
+               relaxed (tight): 1190.132 kW, 14 active stages, shares integral
+               (8e-8); simulator passes: enumeration 129, relaxation 72
 
-  The two methods give the same column (N = 14, R 3.160165, Q_reboiler
-  1179.085 kW).  This is a SAME-MODEL COMPARISON, not an identity: the
+  The two methods give the same column (N = 14, R 3.157104, Q_reboiler
+  1190.132 kW).  This is a SAME-MODEL COMPARISON, not an identity: the
   enumeration's 13-stage row keeps the feed 8 stages from the TOP, the
   relaxation's neighbour keeps it on the same superstructure stage (7 from
   the bottom), so those two 13-stage columns are different columns.  The

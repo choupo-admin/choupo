@@ -25,10 +25,10 @@ moving.  Pass 1 starts at E = 1.  The efficiency is not stored: a restart from
 |---|---|
 | passes of the full MESH | 8 |
 | contraction rho per pass | 0.07 to 0.10 |
-| fixed-point residual max abs(f(u) - E) | 6.80e-9 |
+| fixed-point residual max abs(f(u) - E) | 7.03e-9 |
 | E_MV, top tray (stage 1) | 0.707 |
-| E_MV, bottom tray (stage 10) | 0.910 |
-| E_MV mean | 0.798 |
+| E_MV, bottom tray (stage 10) | 0.911 |
+| E_MV mean | 0.799 |
 | whole run | 0.04 s |
 | negative-trace vapour trays | 0 |
 

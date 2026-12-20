@@ -24,9 +24,10 @@
       a GENERIC in Europe for over a decade, with many manufacturers, so the
       price a new entrant can ask is the group's market study -- this figure
       is a placeholder, not a price read anywhere.  The stream
-      `packagedTablets` carries 206.879 kg/h for 712 800 tablets/h, so
-      the price per kg of that stream is 0.10 x 712 800 / 206.879 =
-      344.55 EUR/kg.  If the formulation, the coat or the reject
+      `packagedTablets` carries 206.884 kg/h for 712 800 tablets/h, so
+      the price per kg of that stream is 0.10 x 712 800 / 206.884 =
+      344.54 EUR/kg (declared below as 344.55, the division on an earlier
+      run's 206.879 kg/h, 0.003 % apart).  If the formulation, the coat or the reject
       fraction moves, so does the tablet mass: redo this division (it does
       not follow the run).
 

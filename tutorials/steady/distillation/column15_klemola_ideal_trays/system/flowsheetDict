@@ -72,16 +72,16 @@
 
       quantity                        E_MV 1.191    E_MV 1.0    measured
       -------------------------------------------------------------------
-      distillate i-butane, wt %          93.898      93.831       93.5
-      distillate n-butane, wt %           0.0115      0.0755       0.2
-      bottoms    i-butane, wt %           0.414       0.444        0.3
-      bottoms    n-butane, wt %          97.977      97.949       98.1
-      top temperature, K                319.767<!--golden: @steady/distillation/column14_klemola_c4_splitter kpi splitter T_top-->     319.646<!--golden: kpi splitter T_top-->       --
-      reboiler temperature, K           335.085<!--golden: @steady/distillation/column14_klemola_c4_splitter kpi splitter T_bottom-->     335.081<!--golden: kpi splitter T_bottom-->       --
-      reboiler duty, MW                   9.762<!--golden: @steady/distillation/column14_klemola_c4_splitter kpi splitter Q_reboiler_kW *1e-3-->       9.756<!--golden: kpi splitter Q_reboiler_kW *1e-3-->       10.24
-      iterations: Newton (+31 CMO)        5           711 outer      --
+      distillate i-butane, wt %          93.898      93.825       93.5
+      distillate n-butane, wt %           0.0120      0.0808       0.2
+      bottoms    i-butane, wt %           0.414       0.447        0.3
+      bottoms    n-butane, wt %          97.977      97.946       98.1
+      top temperature, K                319.767<!--golden: @steady/distillation/column14_klemola_c4_splitter kpi splitter T_top-->     319.647<!--golden: kpi splitter T_top-->       --
+      reboiler temperature, K           335.085<!--golden: @steady/distillation/column14_klemola_c4_splitter kpi splitter T_bottom-->     335.080<!--golden: kpi splitter T_bottom-->       --
+      reboiler duty, MW                   10.126<!--golden: @steady/distillation/column14_klemola_c4_splitter kpi splitter Q_reboiler_kW *1e-3-->       10.120<!--golden: kpi splitter Q_reboiler_kW *1e-3-->       10.24
+      iterations: Newton (+31 CMO)        5           1363 passes     --
 
-  (Header re-read 2026-11-25 against the engine's own run.  The table had been
+  (Table re-read 2026-12-19 against the engine's own run.  The table had been
   taken before the subcooled reflux was declared and said 94.033 / 93.975 and
   0.0015 / 0.0144 wt %, 0.351 / 0.378 and 97.984 / 97.977, tops at 314.250 /
   314.116 K and 349 / 426 iterations.  The wt % are read from the run's
@@ -98,7 +98,7 @@
   that either case can be read alone.
 
   WHAT THIS ARM ESTABLISHES, and it belongs here because this is the case that
-  establishes it: at E_MV = 1 the model already carries 0.0755 wt % n-butane
+  establishes it: at E_MV = 1 the model already carries 0.0808 wt % n-butane
   overhead against the plant's 0.2, so both arms are CLEANER overhead than the
   plant, and the declared efficiency moves the model further
   from that one number, not closer.  Recorded; not explained here and not
@@ -110,7 +110,7 @@
   product enthalpies agreed to 0.8 kW.  That is gone: both runs now close
   their plant energy boundary with a residual of 0.000 kW.  What remains is a
   CMO property, stated in the run: the reboiler's own envelope on the CMO
-  traffic (10.45 MW) does not agree with the plug's duty (9.76 MW), because
+  traffic (10.76 MW) does not agree with the plug's duty (10.12 MW), because
   CMO solves no stage energy balance.
 
   Neither case claims a duty anchor -- see column14's section 8.

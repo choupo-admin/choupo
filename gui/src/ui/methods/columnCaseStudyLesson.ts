@@ -122,7 +122,8 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       + "plant.  The card gives the temperatures of the two ends, the reflux inside the column against the pumped one, "
       + "the boil-up, the two purities against the plant's, and the same column with an efficiency of one.  The two key "
       + "purities agree with the plant within one per cent; the plant's duty is only compared, because the study does "
-      + "not say how it was obtained.",
+      + "not say how it was obtained and prints no feed temperature.  The difference the card shows is smaller than what "
+      + "that temperature can move the duty by, so it neither confirms nor refutes the column's energy balance.",
     leadsTo: {
       tool: "glass-column",
       toolLabel: "Glass column",

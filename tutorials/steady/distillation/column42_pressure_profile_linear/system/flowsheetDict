@@ -21,7 +21,7 @@
 
   Compare column06 (same column, uniform 1.01325 bar), whose numbers are in
   its own golden: this run's T_bottom is 385.06 K, hotter than column06's
-  (the liquid boils at a higher pressure), and its reboiler duty 1330.36 kW is
+  (the liquid boils at a higher pressure), and its reboiler duty 1343.73 kW is
   larger.  `trayDrop 0 kPa` reproduces column06 to the last digit.
   Theory Guide: sec:column-pressure-profile.
 \*---------------------------------------------------------------------------*/

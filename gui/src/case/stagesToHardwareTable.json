@@ -3,7 +3,7 @@
     "absorber01_NH3_water": {
       "kpis": {
         "scrubber": {
-          "recovery_NH3": 0.677327870379
+          "recovery_NH3": 0.676718900289
         }
       }
     },
@@ -11,9 +11,9 @@
       "kpis": {
         "column": {
           "D": 0.00958994708995,
-          "Q_reboiler_kW": 1165.6401668,
-          "R": 1.92046650924,
-          "diameter": 0.843545069206,
+          "Q_reboiler_kW": 1151.70782424,
+          "R": 1.92046618841,
+          "diameter": 0.843545021533,
           "diameterDesigned": 1.0,
           "feedStage": 27.0,
           "floodApproach_max": 0.8,
@@ -28,21 +28,21 @@
       "efficiencyText": "efficiency\n{\n    model            AIChE;\n    lightKey         cyclohexane;\n    entrainment      FairMedian;\n}",
       "kpis": {
         "column37": {
-          "E_MV_max": 0.909571615083,
-          "E_MV_mean": 0.798320704819,
-          "E_MV_min": 0.706930576589,
-          "Q_reboiler_kW": 684.526359286,
-          "dP_column_kPa": 4.33057996672,
+          "E_MV_max": 0.910744389517,
+          "E_MV_mean": 0.798751708923,
+          "E_MV_min": 0.706933407467,
+          "Q_reboiler_kW": 687.017763505,
+          "dP_column_kPa": 4.32407999828,
           "diameter": 1.2,
           "diameterDesigned": 0.0,
-          "diameter_rectifying": 1.07174793049,
-          "diameter_stripping": 1.1352036539,
+          "diameter_rectifying": 1.07109169555,
+          "diameter_stripping": 1.13324246534,
           "efficiencyPasses": 8.0,
           "feedStage": 6.0,
-          "floodApproach_max": 0.715937408791,
+          "floodApproach_max": 0.713465825143,
           "nStages": 11.0,
           "nTrays": 10.0,
-          "x_D_LK": 0.895378602227
+          "x_D_LK": 0.89535416485
         }
       },
       "stageModelText": "operation\n{\n    nStages        11;          // 10 sieve trays + the reboiler\n    feedStage      6;\n    refluxRatio    5;\n    distillateRate 12.5 kmol/h;\n    P              34 kPa;\n    condenser      { type total; }\n}"
@@ -96,13 +96,13 @@
     "ratebased05_billetSchultes_pall25_c6c7": {
       "kpis": {
         "column": {
-          "HETP": 0.465889690922,
-          "dP_bed_mbar_per_m": 1.81961233947,
-          "holdup_mean": 0.0262488639557,
+          "HETP": 0.465828567803,
+          "dP_bed_mbar_per_m": 1.82461716011,
+          "holdup_mean": 0.0262720814857,
           "segments": 100.0,
-          "theoreticalStages_bed": 6.43929251592,
-          "uL_mean_m3_m2h": 7.35860479663,
-          "uV_over_uVFl_max": 0.367400106587
+          "theoreticalStages_bed": 6.44013743972,
+          "uL_mean_m3_m2h": 7.36880522479,
+          "uV_over_uVFl_max": 0.367410976345
         }
       },
       "packingText": "packing\n{\n    record            PallRing-metal-25;   // data/standards/assets (Billet & Schultes 1999, Table 2a)\n    model             BilletSchultes;\n    diameter          0.5 m;\n    height            3.0 m;\n    lightKey          cyclohexane;\n    segments          100;\n}"
@@ -112,7 +112,7 @@
         "column": {
           "N_min": 6.80884949873,
           "N_theoretical": 8.88264648382,
-          "Q_reboiler_kW": 682.739660559,
+          "Q_reboiler_kW": 685.22939626,
           "R": 5.0,
           "R_min": 1.59031956812,
           "feed_stage": 4.44132324191,
@@ -123,9 +123,9 @@
     "trayEfficiency01_yanagi14": {
       "kpis": {
         "column": {
-          "dP_column_kPa": 3.7988238341,
-          "floodApproach_max": 0.557775531719,
-          "theoreticalStages_trays": 6.45222472692
+          "dP_column_kPa": 3.80456390965,
+          "floodApproach_max": 0.558131771362,
+          "theoreticalStages_trays": 6.44936874456
         }
       }
     }

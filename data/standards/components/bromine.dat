@@ -20,6 +20,23 @@ standardThermochemistry
 {
     dHf_298   30910;        // J/mol   [ChemSep v8.3, ideal gas]
     s_298     245.35;        // J/(mol.K)  third-law absolute
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  31.33 kJ/mol = 31.23 to the real vapour (ChemSep v8.3,
+    //  equation 106 at 298.15 K, 265.85-584.15 K)
+    //  + 0.10 from it to the ideal gas, Psat (T dB/dT - B), Psat 2.925e+04 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of ChemSep's vapour pressure (eq. 101), 30.74.
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   31330;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of ChemSep's vapour pressure, eq. 101
+            liquidHf298 { value 167; tolerance 940; }       // J/mol
+        }
+    }
 }
 
 vaporPressure
@@ -137,5 +154,12 @@ provenance
         methodVersion "choupo-aw-1989";
         uncertainty   "not quantified; validate against saturation data";
         notes         "computed from ChemSep Tc/Pc/omega";
+    }
+    vaporisation
+    {
+        origin        literature;
+        method        "ChemSep v8.3 heat of vaporisation, equation 106 at 298.15 K (31.23 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.10 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "ChemSep pure-component databank v8.3, Artistic-2.0, by CAS";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
     }
 }

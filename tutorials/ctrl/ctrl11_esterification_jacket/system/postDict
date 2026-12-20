@@ -15,8 +15,8 @@
                365 K set point?"  The PID TC1's PV against its set point on the
                left axis (K), its MV (the jacket T) on the right.  Read from
                this run's `trajectory` table of TC1 (a 10 s write grid): the
-               jacket peaks at 371.182 K at t = 10 s, PV passes 364 K at 190 s
-               and is 364.949 K at 600 s, the jacket 366.642 K.
+               jacket peaks at 371.067 K at t = 10 s, PV passes 364 K at 190 s
+               and is 364.949 K at 600 s, the jacket 366.559 K.
     holdup     "How far has the esterification gone?"  Two curves: the reactants' and
                the products' amounts in the vessel (reactor `trajectory`, kmol).  Read from the same
                table: ethanol and acetic acid fall from 0.030 to 0.01113 kmol,

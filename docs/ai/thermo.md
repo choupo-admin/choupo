@@ -518,7 +518,7 @@ the cubic's own (column08 reboiler +8.7 %, cavett01 flash duties +25 to +40 %); 
 `docs/audits/2026-11-17-c410-moved-goldens.md`.  Theory Guide `sec:cubic-liquid-root`.  Gate: `check_volume_translation`
 holds G = H - T S on both roots and the stream routing of the shipped phiPhi packages.
 
-**Electrolyte solvent above its liquid-Cp window (C377).**  In a package with an electrolyte, the solvent's liquid enthalpy above the top of its `liquidHeatCapacity` window (water: 373 K) is the polynomial's value there plus the integral of the component's reference equation's isobaric Cp of the saturated liquid (IAPWS-95 for water; found as the density leaf finds it: a case `pureFluids` selection, else a Helmholtz record naming the component).  Continuous in h, a step in Cp, announced once (`[thermo] water: liquid Cp above 373 K ...`); molecular packages and solvents without a reference equation keep the polynomial.  Code: `ThermoPackage::solventLiquidAboveWindow` (and the entropy partner `solventLiquidEntropyAboveWindow`, same path; no consumer yet because an electrolyte liquid entropy is refused by `S_liquid_formation`).  Witness: `tutorials/steady/evaporation/evaporator08_naoh_dilution_heat` (condensate at 401.6 K).  Theory Guide: `sec:evap-dilution-window`, paragraph Water above 373 K.
+**Electrolyte solvent above its liquid-Cp window (C377).**  In a package with an electrolyte, the solvent's liquid enthalpy above the top of its `liquidHeatCapacity` window (water: 523.15 K since W1b, a degree-7 IAPWS-95 polynomial; it was a constant 75.5 over 273-373 K) is the polynomial's value there plus the integral of the component's reference equation's isobaric Cp of the saturated liquid (IAPWS-95 for water; found as the density leaf finds it: a case `pureFluids` selection, else a Helmholtz record naming the component).  Continuous in h, a step in Cp, announced once (`[thermo] water: liquid Cp above 523.15 K ...`); molecular packages and solvents without a reference equation keep the polynomial.  Code: `ThermoPackage::solventLiquidAboveWindow` (and the entropy partner `solventLiquidEntropyAboveWindow`, same path; no consumer yet because an electrolyte liquid entropy is refused by `S_liquid_formation`).  Witness: `tutorials/steady/evaporation/evaporator08_naoh_dilution_heat` (condensate at 401.6 K).  Theory Guide: `sec:evap-dilution-window`, paragraph Water above 523.15 K.  A `polynomial` record takes up to 10 coefficients (`PolynomialCp.cpp`); outside its Trange the polynomial is extrapolated and announced, and a high degree diverges fast (water's degree 7 is garbage past about 700 K).
 
 #### Cubic mixing rules: `vanDerWaalsOneFluid` (default), `MHV1`, `MHV2` — a cubic fed a low-pressure G^E model
 
@@ -758,8 +758,8 @@ gap exceeds the paper's 2.15 kJ/kg (it does above ~100 C and 40 wt %: the
 paper's enthalpies there rest on extrapolated heat capacities).  Tell a user
 two things: off 25 C the Pitzer pair's L_phi is an extrapolation and sits
 2-11 kJ/mol below this model at 4-6 mol/kg, 60-200 C; and above 100 C the
-package still prices the water itself on a 75.5 J/mol/K liquid Cp fitted
-to 373 K (about -34 kJ/kg of water at 200 C).  Bench:
+package prices the water itself on the IAPWS-95 liquid Cp polynomial (to
+523 K; until W1b a constant 75.5 J/mol/K fitted to 373 K, about -34 kJ/kg of water at 200 C).  Bench:
 `tutorials/props/electrolyte/olsson01_naoh_high_concentration`
 (`electrolyteActivity` with a `table { massFractions (...); temperatures
 (...); file ...; }` block: a_w, exact and linearised BPE, L_phi, chart
@@ -1523,6 +1523,44 @@ leg, so sucrose does not need an ideal-gas Cp.  An attempt to send a
 `phase = solid` component into a vapour stream throws a clear error
 rather than fabricating a sublimation enthalpy.
 
+### The liquid of a gas-datum record: `vaporisation { dH_298; }`
+
+The liquid is DERIVED from the gas datum, never stored beside it.  The
+bridge at 298.15 K is the record's own sourced number when it has one:
+
+```
+standardThermochemistry
+{
+    dHf_298  -241826.0;  s_298  188.834;  referenceState idealGas;
+    vaporisation
+    {
+        dH_298   44004;      // J/mol, liquid at 1 bar -> IDEAL gas at 1 bar
+        checks               // SI, absolute tolerances; gates only, never a run
+        {
+            liquidHf298 { value -285830; tolerance 40; }
+            liquidS298  { value 69.95;   tolerance 0.03; }
+            realVapour  { equation IAPWS95; temperatures (273.16 298.15 373.15 423.15); tolerance 5; }
+        }
+    }
+}
+```
+
+H_l(298.15) = dHf_298 - dH_298; S and G follow from the record's Psat, so G
+does not depend on dH_298.  A record WITHOUT the block bridges by the Watson
+estimate from `HvapTb`.  Refused by name: a referenceState other than
+idealGas, a `pureLiquid {}` sub-block beside it, no `vaporPressure {}`, a
+vapour with a curated dimerisation.  `dH_298` is not the latent heat at T:
+`Component::Hvap_latent(T)` stays the Watson correlation to the real vapour
+(the property `Hvap_<comp>`, the solubility parameter, K_b, BPE_linear).
+
+THE LATENT HEAT OF A UNIT is `ThermoPackage::latentHeat(i, T, P, y)`: the
+partial enthalpy of i in the vapour y less the pure liquid's, on the surface
+the streams are priced on (Cp, vaporisation datum, EoS departure, liquid
+pressure term).  Cooling tower, wet bulb, dryers, psychrometric chart and the
+evaporator's no-datum path read it.  Never balance a unit on `Hvap_latent`.
+A species with no gas enthalpy on the elements datum falls back to Watson,
+announced.
+
 New components should always declare `phase` explicitly so the datum is
 unambiguous at the source of truth.  The same rule applies to per-case
 overlays under `<case>/constant/components/<name>.dat`.
@@ -1641,6 +1679,20 @@ models (gamma-phi) keep the search and the announced march: no critical point ex
 between them.  Theory: `sec:saturation-continuation`, `sec:saturation-on-envelope`,
 `sec:saturationStabilityCertificate`, `sec:mixture-envelope-traced`.  Witnesses:
 `bubbleT03_ch4_ethane_near_critical`, `envelope05_natural_gas_phiphi`.
+
+## One saturation temperature of a pure fluid (2026-12-19)
+
+`Tsat(P)` and `Psat(T)` of a pure component come from one relation,
+`src/thermo/PureSaturation.H`, and every unit that publishes one reads it
+(valve, `phaseChanger`, `flashSpec` PVF/TVF, heater's dome guard, pump NPSH,
+liquefied-gas store, `purePhaseDiagram`).  It follows the package:
+a `pureFluids` method's own line; on `formulation phiPhi` the temperature where
+ln phi_L = ln phi_V (two distinct roots); on any other package Psat(T) = P on the
+record's curve.  The key `Psat_<component>` is always the record's curve: on
+`phiPhi` the package's own saturation pressure of a pure liquid is `P_bubble`.
+Example: `valve03_propane_letdown_evaporator` (263.170 K at 3.45 bar on
+Peng-Robinson; the curve gives 262.232 K).  Above the critical pressure, or where
+the equation of state has one density root, the unit refuses and says which.
 
 ## The freeze path: ice withdrawn from the speciation (low-T L3, 2026-12-16)
 

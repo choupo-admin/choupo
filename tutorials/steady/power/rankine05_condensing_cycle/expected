@@ -46,7 +46,7 @@ kpi     condenser              F                0.001            1e-4
 kpi     condenser              P                10000            1e-4
 kpi     condenser              Q                -38349.1545023   1e-4
 kpi     condenser              Q_latent_kW      -38.3491545023   1e-4
-kpi     condenser              Q_sensible_kW    4.26325641456e-14 1e-4
+kpi     condenser              Q_sensible_kW    0                1e-4
 kpi     condenser              T_in             318.957548207    1e-4
 kpi     condenser              T_out            318.957548207    1e-4
 kpi     condenser              vf_in            0.889911460358   1e-4

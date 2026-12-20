@@ -89,9 +89,9 @@ void Component::setLiquidCp(const DictPtr& d)
     //  THE OTHER WAY a liquid Cp reaches a component (an electrolyte builder
     //  hands a salt's record block to its identity component): read through
     //  the record-law parser, a case pin honoured (C398 slice (b), review row
-    //  SB-02).  The body is readLiquidCpBlock_ at the end of this file, so no
+    //  SB-02).  The body is readCpBlock_ at the end of this file, so no
     //  line an EduTool lesson cites below moved.
-    readLiquidCpBlock_(d);
+    readCpBlock_("liquidHeatCapacity", d);
 }
 
 std::vector<std::string> Component::cosmoSetNames() const
@@ -918,7 +918,10 @@ void Component::readFromDict(const DictPtr& d)
             auto rd = g->subDict(r);
             rungs_[r] = { rd->lookupScalar("dHf_298"), rd->lookupScalar("s_298") };
         }
+        if (g->found("vaporisation")) readVaporisationDatum_(g->subDict("vaporisation"));
     }
+
+    readDissolutionAnchor_(d);   // named-phases S4b; body at the end of this file
 
 
     // ---- Per-value provenance (the keystone; parse-if-present, never throws) -
@@ -1457,7 +1460,7 @@ scalar Component::h_formation(scalar T, const std::string& targetPhase) const
 //
 //  Written 2026-08-07, after check_record_form caught a second formation
 //  datum being stored on water.dat.  The datum was not missing; the PATH to
-//  it was.  Enthalpy had a crossing (Watson Hvap) and entropy had none, so
+//  it was.  Enthalpy had a crossing (then Watson Hvap) and entropy had none, so
 //  anything needing a standard-state POTENTIAL on a phase other than the
 //  record's own had nowhere to go.
 scalar Component::s_formation(scalar T_K, const std::string& targetPhase) const
@@ -1556,6 +1559,14 @@ scalar Component::Hvap_latent(scalar T) const
     return closures::watsonLatent(Hvap_Tb_, Tb_, T, Tc_);   // 0 at or above Tc
 }
 
+scalar Component::vaporisationDatum298() const
+{
+    if (!dHvap298_)
+        throw std::runtime_error("Component '" + name_ + "': the record declares no"
+            " standardThermochemistry { vaporisation { dH_298; } }");
+    return *dHvap298_;
+}
+
 const Component::DatumBridge298& Component::datumBridge298() const
 {
     //  read by the H formation of every thread of a parallel Jacobian (CacheGuard.H):
@@ -1564,13 +1575,21 @@ const Component::DatumBridge298& Component::datumBridge298() const
         if (bridgeResolved_) return bridge_;   }
     std::unique_lock<std::shared_mutex> bridgeLock(bridgeGuard_.m);
     if (bridgeResolved_) return bridge_;
-    bridge_.H = Hvap_latent(298.15);
+    //  The record's own datum BEFORE any Watson call: a record that carries one
+    //  never asks for the estimate (nor needs Tb / HvapTb to reach its liquid).
+    bridge_.H = dHvap298_ ? *dHvap298_ : Hvap_latent(298.15);
     bridge_.pRefPa = vp_ ? vp().Psat_Pa(298.15) : 0.0;
     bridge_.associated = false;
     if (vp_ && bridge_.pRefPa > 0.0 && !formula_.empty())
     {
-        if (auto dim = vapourAssociation::find(formula_))
+        if (auto dim = vapourAssociation::find(formula_, cas_))
         {
+            if (dHvap298_)
+                throw std::runtime_error("Component '" + name_ + "': its vapour"
+                    " ASSOCIATES (" + dim->record + "), so the liquid is bridged to"
+                    " the ideal-gas monomer through the dimer's own equilibrium;"
+                    " standardThermochemistry.vaporisation.dH_298 beside it is a"
+                    " second route to one liquid.  Remove the block.");
             //  THE BRIDGE IS THE ARITHMETIC THE ENGINE WILL UNDO (DEV.md 4c
             //  C201 item 3).  The record's HvapTb is the APPARENT heat
             //  measured at Tb, to a vapour that is mostly dimer.  It is put on
@@ -2230,31 +2249,118 @@ std::function<void(const Model&)> Component::firstUse_(const std::string& proper
 }
 
 
-void Component::readLiquidCpBlock_(const DictPtr& d)
+void Component::readCpBlock_(const std::string& key, const DictPtr& d)
 {
-    //  THE OTHER WAY a liquid Cp reaches a component (an electrolyte builder
+    //  THE OTHER WAY a liquid or crystal Cp reaches a component (an electrolyte builder
     //  hands a salt's record block to its identity component).  It reads the
     //  block through the same record-law parser as readFromDict (C398 slice
     //  (b), review row SB-02): one law or several named laws with one
-    //  preferred, and a case pin of the salt's liquid heat capacity applies
+    //  preferred, and a case pin of the salt's heat capacity applies
     //  here too (the builder's RecordLawPinScope is open).  buildCp_ stamps
     //  the owner, so a warning names its component on both paths.
-    auto blk = recordLaws::parse(d, "liquidHeatCapacity", name_,
+    auto blk = recordLaws::parse(d, key, name_,
                                  [](const std::string& w) { return HeatCapacityModel::hasModel(w); });
-    refreshTables_("liquidHeatCapacity", blk);
+    refreshTables_(key, blk);
     if (blk.preferred < 0)
-        throw std::runtime_error("Component '" + name_ + "': liquidHeatCapacity holds "
+        throw std::runtime_error("Component '" + name_ + "': " + key + " holds "
             + std::to_string(blk.laws.size()) + " laws (" + blk.names() + ") and marks"
             " none `preferred` -- write `preferred <name>;` in the block.");
     const auto& L = blk.laws[std::size_t(blk.preferred)];
-    lawChoice_["liquidHeatCapacity"] = { L.name, L.type,
+    lawChoice_[key] = { L.name, L.type,
         blk.laws.size() == 1 ? "the record's one law" : "the record's preferred law" };
-    laws_["liquidHeatCapacity"] = blk;
-    buildCp_("liquidHeatCapacity", std::size_t(blk.preferred));
+    laws_[key] = blk;
+    buildCp_(key, std::size_t(blk.preferred));
     if (const auto* pins = RecordLawPinScope::active())
         for (const auto& p : *pins)
-            if (p.component == name_ && p.property == "liquidHeatCapacity")
+            if (p.component == name_ && p.property == key)
                 applyPin(p);
+}
+
+void Component::readCrystalThermo(const DictPtr& d)
+{
+    if (d->found("solidHeatCapacity"))
+        readCpBlock_("solidHeatCapacity", d->subDict("solidHeatCapacity"));
+    readDissolutionAnchor_(d);
+}
+
+//  THE LIQUID'S ANCHOR (named-phases, the `vaporisation` kind):
+//
+//      standardThermochemistry { ... vaporisation { dH_298 <J/mol>; } }
+//
+//  the enthalpy from the liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K.
+//  A transition datum, not a second formation datum: the liquid is still
+//  DERIVED from the gas datum (datumBridge298), with this number in the place
+//  of the Watson estimate.  `checks` is read by the record gates
+//  (RecordLawChecks.cpp, check_phase_transitions), never by a run.
+//  An associating vapour is refused where the bridge is formed: the
+//  association records are found through the active Database, not at load.
+void Component::readVaporisationDatum_(const DictPtr& v)
+{
+    const std::string who = "Component '" + name_ +
+        "': standardThermochemistry.vaporisation ";
+    for (const auto& k : v->keys())
+        if (k != "dH_298" && k != "checks")
+            throw std::runtime_error(who + "holds `" + k + "`, which it does not"
+                " read (dH_298 <J/mol>, and a `checks` block)");
+    if (refStateWord_ != "idealGas")
+        throw std::runtime_error(who + "bridges the liquid to an IDEAL-GAS datum, and"
+            " this record's referenceState is " + refStateWord_ + ": there is nothing"
+            " for it to bridge.  Remove the block, or store the gas datum.");
+    if (rungs_.count("pureLiquid"))
+        throw std::runtime_error(who + "stands beside a `pureLiquid {}` sub-block: two"
+            " routes to one liquid.  Keep the vaporisation datum and state the"
+            " liquid's formation enthalpy as one of its `checks`.");
+    if (!vp_)
+        throw std::runtime_error(who + "needs the record's `vaporPressure {}`: the"
+            " liquid's entropy and Gibbs energy are derived from Psat(298.15 K).");
+    const scalar dH = v->lookupScalar("dH_298");
+    if (!(dH > 0.0) || !std::isfinite(dH))
+        throw std::runtime_error(who + "dH_298 must be a positive enthalpy in J/mol, got "
+            + std::to_string(dH));
+    dHvap298_ = dH;
+}
+
+void Component::readDissolutionAnchor_(const DictPtr& d)
+{
+    //  A solid with a measured heat of dissolution, in a record that carries
+    //  no formation datum.  The ions come from the phase's
+    //  dissolutionReaction, else from dissociatesTo / aqueousMapping.
+    if (d->found("solidPhases") && !d->found("standardThermochemistry"))
+    {
+        auto spd = d->subDict("solidPhases");
+        for (const auto& ph : spd->keys())
+        {
+            auto pd = spd->subDict(ph);
+            if (!pd->found("calorimetric")) continue;
+            auto cal = pd->subDict("calorimetric");
+            if (!cal->found("dissolutionEnthalpy")) continue;
+            if (dissolution_)
+                throw std::runtime_error("Component '" + name_ + "': solid phases '"
+                    + dissolution_->phase() + "' and '" + ph + "' both carry a"
+                    " `dissolutionEnthalpy`; which crystal a stream holds is not"
+                    " declared, and the order of the file does not decide it.");
+            std::vector<std::pair<std::string, scalar>> bridge;
+            bool hydrate = false;
+            if (pd->found("dissolutionReaction"))
+            {
+                auto dr = pd->subDict("dissolutionReaction");
+                hydrate = dr->lookupScalarOrDefault("nuWater", 0.0) != 0.0;
+                for (const auto& m : dr->lookupDictList("masters"))
+                    bridge.emplace_back(m->lookupWord("ion"), m->lookupScalar("nu"));
+            }
+            else
+                for (const auto& st : aqueousMapping_)
+                    bridge.emplace_back(st.species.key, st.nu);
+            //  Water of crystallisation is not in the ion sum: no anchor.
+            if (bridge.empty() || hydrate) continue;
+            std::optional<scalar> logK25;
+            if (pd->found("equilibrium") && pd->subDict("equilibrium")->found("logK25"))
+                logK25 = pd->subDict("equilibrium")->lookupScalar("logK25");
+            dissolution_ = std::make_shared<const DissolutionAnchor>(name_, ph,
+                std::move(bridge),
+                cal->subDict("dissolutionEnthalpy")->lookupScalar("value"), logK25);
+        }
+    }
 }
 
 //  ---- a case's table, added to a constituent's block (C398 slice (c)) ------

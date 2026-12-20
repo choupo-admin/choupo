@@ -1,15 +1,15 @@
 # Reference KPIs (golden master, auto-recorded by runTests --record).
 # kind   name      key         expected        reltol
-stream  feed                   F                0.0277777777778    1e-4
-stream  liquid                 F                0.019333789635     1e-4
-stream  vapor                  F                0.00844398814279   1e-4
-kpi     flash                  F_alpha          0.019333789635     1e-4
-kpi     flash                  F_beta           0.00844398814279   1e-4
-kpi     flash                  F_in             0.0277777777778    1e-4
-kpi     flash                  P                100000             1e-4
-kpi     flash                  T                370                1e-4
-kpi     flash                  V_over_F         0.30398357314      1e-4
-kpi     flash                  phaseSet         0                  1e-4
+stream  feed                   F                0.0277777777778  1e-4
+stream  liquid                 F                0.019333789635   1e-4
+stream  vapor                  F                0.00844398814279 1e-4
+kpi     flash                  F_alpha          0.019333789635   1e-4
+kpi     flash                  F_beta           0.00844398814279 1e-4
+kpi     flash                  F_in             0.0277777777778  1e-4
+kpi     flash                  P                100000           1e-4
+kpi     flash                  T                370              1e-4
+kpi     flash                  V_over_F         0.30398357314    1e-4
+kpi     flash                  phaseSet         0                1e-4
 stream  feed                   T                370              1e-4
 stream  liquid                 T                370              1e-4
 stream  vapor                  T                370              1e-4
@@ -17,6 +17,7 @@ kpi     flash                  K_benzene        1.65136809583    1e-4
 kpi     flash                  K_toluene        0.673501829388   1e-4
 kpi     flash                  Q                0                1e-4
 kpi     flash                  Q_kW             0                1e-4
-boundary global                 H_feeds_kW       1325.77625708    1e-4
+boundary global                 H_feeds_kW       1319.77102531    1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    1325.77625708    1e-4
+boundary global                 H_products_kW    1319.77102531    1e-4
+boundary global                 noBoundary       false            exact

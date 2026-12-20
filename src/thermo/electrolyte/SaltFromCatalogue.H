@@ -860,17 +860,28 @@ inline bool ionAqReference(const std::string& cation, const std::string& anion,
 // dilution (S(H+,aq) = 0; the convention cancels for a neutral salt).  False
 // when an ion has no record or no `sAq` (the aqueous caloric door then
 // refuses the liquid's entropy by name).
-inline bool ionAqEntropy(const std::string& cation, const std::string& anion,
-                         double nu_c, double nu_a, double& sAqSum)
+inline bool ionAqEntropy(
+    const std::vector<std::pair<std::string, double>>& bridge,
+    double& sAqSum, std::string* missing = nullptr)
 {
     sAqSum = 0.0;
-    for (const auto& [sp, nu] : { std::make_pair(cation, nu_c), std::make_pair(anion, nu_a) })
+    for (const auto& [sp, nu] : bridge)
     {
-        auto r = findIon(sp);
-        if (!r || !r->found("sAq")) return false;
+        auto r = findAqueousSpecies(sp);
+        if (!r || !r->found("sAq"))
+        {
+            if (missing) *missing = sp;
+            return false;
+        }
         sAqSum += nu * r->lookupScalar("sAq");
     }
     return true;
+}
+
+inline bool ionAqEntropy(const std::string& cation, const std::string& anion,
+                         double nu_c, double nu_a, double& sAqSum)
+{
+    return ionAqEntropy({ { cation, nu_c }, { anion, nu_a } }, sAqSum);
 }
 
 // Criss-Cobble 1964 (JACS 86, 5390, Table II): the salt's T-AVERAGED ionic

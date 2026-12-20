@@ -350,7 +350,7 @@ describe("the stored results of the stage cases are their goldens", () => {
     const c4 = AACE_CLASSES.find((x) => x.cls === 4)!;
     const need = separatingRatio(c4, "pessimistic");
     expect(b / f).toBeCloseTo(1.5046, 3);
-    expect(r / f).toBeCloseTo(2.8691, 3);
+    expect(r / f).toBeCloseTo(2.8672, 3);
     expect(b / f).toBeLessThan(need);
     expect(r / f).toBeGreaterThan(need);
     expect(need).toBeCloseTo(2.142857, 5);

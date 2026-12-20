@@ -574,11 +574,15 @@ linked to a solid by its `dissolutionReaction`. A hydrate is its own
 component.
 
 **One reference state per component, and one tree of anchors.** Every phase
-other than the datum is anchored by ONE preferred law of five kinds:
+other than the datum is anchored by ONE preferred law of six kinds:
 * `datum`: the record's `pureSolid` rung, top-level or sub-rung, never
   beside another anchor;
 * `legacyCrossing`: today's 298 K crossing, for a record that names no
   solid;
+* `vaporisation`: the LIQUID's, to the gas datum, by the record's sourced
+  `standardThermochemistry { vaporisation { dH_298 <J/mol>; } }` (liquid at
+  1 bar to IDEAL gas at 1 bar, 298.15 K); its entropy and Gibbs energy
+  follow from the record's Psat;
 * `fusion`: to the liquid;
 * `dissolution`: to the aqueous species, with H = Sum nu hfAq -
   `dissolutionEnthalpy`, by the ION-DERIVED contract above;
@@ -2960,12 +2964,19 @@ advice that creates the bug; `datumOnIdealGasRung()` is kept SEPARATE from
 `hasCpIdealGas()`.  `water.dat` carries ONE formation datum, the ideal gas's,
 BY RULE (`check_record_form`: one datum per component, the other phases
 derive) -- this sentence used to call it a MISSING SECOND DATUM, and a
-`pureLiquid {}` block added on that reading was taken out again.  What is
-open is the DERIVATION: the liquid rung crosses through the Watson latent
-heat, 0.57 kJ/mol off CODATA's H2O(l) at 298.15 K; the remedy is an Hvap(T)
-grammar, RESERVED for Vítor (record
+`pureLiquid {}` block added on that reading was taken out again.  The
+DERIVATION is the record's: a `vaporisation { dH_298; }` datum inside the
+block bridges the liquid, and water's is the CODATA difference, 44004 J/mol
+(Vítor ordered this on 2026-12-19; until then the bridge was the Watson
+latent heat, 0.57 kJ/mol off CODATA's H2O(l)).  It is a TRANSITION datum, so
+the one-datum rule stands.  Refused by name: a referenceState other than
+idealGas, a `pureLiquid` sub-block beside it, no vapour-pressure model, an
+associating vapour.  A record without the block keeps the Watson bridge, to
+the byte.  `Component::Hvap_latent(T)` is still Watson: it is the latent heat
+to the REAL vapour and does not read this datum (record
 [`docs/design/what-water-dat-does-not-say.md`](docs/design/what-water-dat-does-not-say.md)).
-Gate: `check_reference_rung`.
+Gates: `check_reference_rung`, `check_phase_transitions` arm (a),
+`check_record_law_values`.
 Record: [`docs/design/reference-rung-refusal.md`](docs/design/reference-rung-refusal.md).
 
 ### ICE IS A PHASE, NOT A SPECIAL CASE (2026-08-07)

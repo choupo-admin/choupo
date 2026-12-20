@@ -99,7 +99,7 @@ describe("(b) one quantity, one value", () => {
     expect(100 * r.steamTrim_kW / reboilerKW()).toBeCloseTo(r.steamTrim_pct, 1);
   });
   it("the loop's first law closes to the engine's own residual (the column condenser)", () => {
-    // the engine's own boundary residual is 0.170 kW against the golden tolerance abs:0.3158
+    // the engine's own boundary residual is -0.282 kW against the golden tolerance abs:0.3158
     expect(Math.abs(loopClosureKW())).toBeLessThan(0.3158);
     expect(Math.abs(Math.abs(loopClosureKW()) - Math.abs(gold("after", "boundary", "global", "residual_kW")))).toBeLessThan(0.01);
   });

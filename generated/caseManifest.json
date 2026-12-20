@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2177,
+  "cases": 2178,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 52
@@ -31040,6 +31040,18 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/flash/valve03_propane_letdown_evaporator": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/flash/vlle01_waterButanol": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37513,6 +37525,7 @@
     "tutorials/steady/flash/mixer01_water_steam_plateau",
     "tutorials/steady/flash/rcm01_water_ethanol_benzene",
     "tutorials/steady/flash/valve02_wet_letdown_water",
+    "tutorials/steady/flash/valve03_propane_letdown_evaporator",
     "tutorials/steady/flash/vlle01_waterButanol",
     "tutorials/steady/flash/vlle03_audit_artificial",
     "tutorials/steady/flash/vlle04_two_liquids_decanter",
@@ -38648,6 +38661,7 @@
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column31_heteroazeo_muller_marquardt",
     "tutorials/steady/distillation/column44_klemola_mvr",
+    "tutorials/steady/flash/valve03_propane_letdown_evaporator",
     "tutorials/steady/heat/phasechange02_saturated_mixture",
     "tutorials/steady/power/boiler01_three_sections",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
@@ -38931,6 +38945,7 @@
     "tutorials/steady/distillation/column24_pressure_swing_acetone_methanol",
     "tutorials/steady/distillation/column44_klemola_mvr",
     "tutorials/steady/flash/valve02_wet_letdown_water",
+    "tutorials/steady/flash/valve03_propane_letdown_evaporator",
     "tutorials/steady/flowsheets/credo01_valve_heater_drum",
     "tutorials/steady/flowsheets/inletState01_undeclared_vapour",
     "tutorials/steady/flowsheets/valve_refusal_pressure_raise",

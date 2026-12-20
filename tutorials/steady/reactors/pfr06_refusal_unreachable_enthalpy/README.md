@@ -12,4 +12,4 @@ the unit and could end a recycle.
 
 ## What to try
 
-Set the feed back to 350 K (pfr04) and the bed runs: T is a result, 6.6 K of warming.
+Set the feed back to 350 K (pfr04) and the bed runs: T is a result, 7.5 K of warming.

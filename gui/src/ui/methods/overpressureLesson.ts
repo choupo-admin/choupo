@@ -171,7 +171,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "flow of the gas of API 520's Example 1, and needs the smaller area (two "
       + "different services, set side by side only for that).  In the acetone drum of Examples 3 and 4 a fire and a pump blocked into the drum are two causes, and Example 5 shows which one governs.  The engine's reliefValve sizer "
       + "takes the governing scenario the same way, by the largest area "
-      + "(src/postProcessing/sizing/ReliefValveSize.cpp:545).  A cause whose "
+      + "(src/postProcessing/sizing/ReliefValveSize.cpp:567).  A cause whose "
       + "discharge is two-phase -- a runaway that froths, a liquid that "
       + "flashes in the valve (the section on the liquid valve and the section on two-phase venting) -- cannot be sized by the "
       + "single-phase equations of the sizing sections.  It is marked as needing a "
@@ -268,9 +268,12 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "witness's propertyPoint asks for Hvap_acetone at the boiling "
       + "temperature it finds at the relieving pressure.  That key is "
       + "Component::Hvap_latent (src/thermo/Component.cpp), the "
-      + "record's HvapTb carried to T by the Watson correlation -- the same "
-      + "term the engine subtracts from the ideal-gas enthalpy to price a "
-      + "liquid (H_liquid_formation in src/thermo/ThermoPackage.H) -- exposed to choupoProps as the Hvap key (src/propertyOps/PropertyEvaluator.cpp).",
+      + "record's HvapTb carried to T by the Watson correlation, to the real "
+      + "{@saturation|saturated} vapour -- exposed to choupoProps as the Hvap key (src/propertyOps/PropertyEvaluator.cpp).  "
+      + "The engine's reliefValve sizer reads the same correlation where the package's vapour is an ideal gas, and "
+      + "says so; where the vapour carries a departure (an {@equation-of-state|equation of state}, an association, a declared pure-fluid "
+      + "method) it takes ThermoPackage::latentHeat (src/thermo/ThermoPackage.H), the vapour's {@partial-molar-property|partial molar enthalpy} "
+      + "less the pure liquid's, the difference the streams themselves carry.",
   },
   {
     n: 4,

@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 283,
-  "linkCount": 1510,
+  "linkCount": 1515,
   "chapterCount": 163,
   "concepts": [
     {
@@ -2547,7 +2547,15 @@
           "marks": 1
         },
         {
+          "tool": "merkel",
+          "marks": 1
+        },
+        {
           "tool": "approach-to-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
           "marks": 1
         },
         {
@@ -3051,6 +3059,10 @@
         },
         {
           "tool": "case-assembly",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
           "marks": 1
         },
         {
@@ -10121,6 +10133,10 @@
           "marks": 1
         },
         {
+          "tool": "pump-system",
+          "marks": 1
+        },
+        {
           "tool": "compression",
           "marks": 1
         },
@@ -10166,6 +10182,10 @@
         },
         {
           "tool": "process-safety",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
           "marks": 1
         },
         {
@@ -13955,6 +13975,10 @@
           "in": "Net positive suction head"
         },
         {
+          "concept": "equation-of-state",
+          "in": "Net positive suction head"
+        },
+        {
           "concept": "throttling",
           "in": "Flow control: throttling and speed"
         },
@@ -14462,6 +14486,10 @@
         },
         {
           "concept": "latent-heat",
+          "in": "Wet-bulb temperature of the inlet air"
+        },
+        {
+          "concept": "partial-molar-property",
           "in": "Wet-bulb temperature of the inlet air"
         },
         {
@@ -16713,6 +16741,18 @@
       "label": "Designing for overpressure: scenarios, devices and relief sizing",
       "homes": 2,
       "marks": [
+        {
+          "concept": "saturation",
+          "in": "External fire"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "External fire"
+        },
+        {
+          "concept": "partial-molar-property",
+          "in": "External fire"
+        },
         {
           "concept": "latent-heat",
           "in": "External fire"

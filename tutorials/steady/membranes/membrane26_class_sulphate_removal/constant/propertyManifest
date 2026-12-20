@@ -27,10 +27,10 @@ propertyManifest
         "assets/NF_OPEN.dat"  "ee13103d46c34a8dbcc20e1818f11e817689af5099dafcfd4677effdd75474c8";
         "assets/NF_TIGHT.dat"  "b0adc8137eaf0211b91df5b61b844b1e851d3bc62784a2d4c16f287958b6172c";
         "assets/SWRO.dat"  "5c0608d39a99013114d70c5c59934ce32ff524e7d448238c8dd5115f8e6f2076";
-        "chemistry/aceticAcid-dissolution.dat"  "99bfeeeb65c909aa335d2fae84480c0ccb9a9aaac24b26bee6afdb8091cb08e6";
+        "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "components/MgSO4.dat"  "d477057332cfe5d4b0d2b0e6dcd488eab02d7048056fa25b8a241d43eeb957f2";
-        "components/NaCl.dat"  "3d1ba703a92e85049fb8855689a78a3b17a3fca04d365b36bae0c31b9c233575";
-        "components/water.dat"  "55a662e42a7e043bcc930f784b95f7e273426bf0cc9784ac9f55e0faee60eafe";
+        "components/NaCl.dat"  "04bc866025433acbc7298f9ea385d0d0beea85a57c5cf9ee2a6500fefb75fbe7";
+        "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Helmholtz/SetzmannWagner1991.dat"  "2d75e1bff7b606847ff65b4854ca906f0f653cabb28036d87d7330109cf49b10";
         "parameters/Helmholtz/Span2000.dat"  "ff57a1c162fb3e3d2b93332832d5472106b988a43db93d6537f5a1e8751dd032";

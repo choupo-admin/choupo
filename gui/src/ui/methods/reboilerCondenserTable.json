@@ -72,19 +72,19 @@
     "kpi",
     "column25",
     "Q_condenser_kW",
-    -1315.09269215
+    -1328.47018421
    ],
    [
     "kpi",
     "column25",
     "Q_reboiler_kW",
-    679.407961112
+    686.617764618
    ],
    [
     "kpi",
     "column25",
     "Q_reboiler_ownEnvelope_kW",
-    772.533850417
+    779.565690481
    ],
    [
     "kpi",
@@ -216,13 +216,13 @@
     "equipment",
     "column25/condenser",
     "values.A",
-    42.6138197045
+    43.1975706594
    ],
    [
     "equipment",
     "column25/condenser",
     "values.A_required",
-    42.4005254216
+    42.7740663828
    ],
    [
     "equipment",
@@ -246,7 +246,7 @@
     "equipment",
     "column25/condenser",
     "values.Nu_tube",
-    263.211150415
+    262.424953591
    ],
    [
     "equipment",
@@ -258,19 +258,19 @@
     "equipment",
     "column25/condenser",
     "values.Q_kW",
-    -1315.09269215
+    -1328.47018421
    ],
    [
     "equipment",
     "column25/condenser",
     "values.R_film_shell",
-    0.0009880176886
+    0.000985418551002
    ],
    [
     "equipment",
     "column25/condenser",
     "values.R_film_tube",
-    0.000117809545938
+    0.000118162490616
    ],
    [
     "equipment",
@@ -294,13 +294,13 @@
     "equipment",
     "column25/condenser",
     "values.Re_film",
-    25.1869458753
+    24.9945193711
    ],
    [
     "equipment",
     "column25/condenser",
     "values.Re_tube",
-    43702.5321487
+    43550.5043235
    ],
    [
     "equipment",
@@ -324,7 +324,7 @@
     "equipment",
     "column25/condenser",
     "values.T_shell_props",
-    339.646350448
+    339.666018709
    ],
    [
     "equipment",
@@ -336,91 +336,91 @@
     "equipment",
     "column25/condenser",
     "values.T_wall",
-    324.324195485
+    324.363532007
    ],
    [
     "equipment",
     "column25/condenser",
     "values.U",
-    600.456793494
+    601.267748438
    ],
    [
     "equipment",
     "column25/condenser",
     "values.U_clean",
-    875.606577045
+    877.332097402
    ],
    [
     "equipment",
     "column25/condenser",
     "values.baffleSpacing",
-    0.354102103974
+    0.356217599559
    ],
    [
     "equipment",
     "column25/condenser",
     "values.cp_l",
-    1731.46928596
+    1731.46923888
    ],
    [
     "equipment",
     "column25/condenser",
     "values.dP_tube",
-    52.9156280162
+    52.57689913
    ],
    [
     "equipment",
     "column25/condenser",
     "values.dT_film",
-    30.6443099249
+    30.6049734028
    ],
    [
     "equipment",
     "column25/condenser",
     "values.h_fg",
-    398340.470497
+    402414.777713
    ],
    [
     "equipment",
     "column25/condenser",
     "values.h_shell",
-    1012.12762842
+    1014.79721382
    ],
    [
     "equipment",
     "column25/condenser",
     "values.h_tube",
-    10266.7725259
+    10236.1062569
    ],
    [
     "equipment",
     "column25/condenser",
     "values.lambda_l",
-    0.129107421109
+    0.129101503997
    ],
    [
     "equipment",
     "column25/condenser",
     "values.mdot_shell",
-    3.30142877653
+    3.30124602223
    ],
    [
     "equipment",
     "column25/condenser",
     "values.mdot_tube",
-    31.4615476592
+    31.7815833544
    ],
    [
     "equipment",
     "column25/condenser",
     "values.mdot_utility",
-    31.4615476592
+    31.7815833544
    ],
    [
     "equipment",
     "column25/condenser",
     "values.mu_l",
-    0.000363267228433
+    0.00036319078585
    ],
    [
     "equipment",
@@ -432,13 +432,13 @@
     "equipment",
     "column25/condenser",
     "values.nTubes",
-    146.0
+    148.0
    ],
    [
     "equipment",
     "column25/condenser",
     "values.overdesign",
-    0.00503046320289
+    0.00990095897872
    ],
    [
     "equipment",
@@ -450,13 +450,13 @@
     "equipment",
     "column25/condenser",
     "values.q_flux",
-    31015.9527288
+    31057.8417381
    ],
    [
     "equipment",
     "column25/condenser",
     "values.rho_l",
-    830.401016849
+    830.380167468
    ],
    [
     "equipment",
@@ -474,7 +474,7 @@
     "equipment",
     "column25/condenser",
     "values.shellID",
-    0.354102103974
+    0.356217599559
    ],
    [
     "equipment",
@@ -516,13 +516,13 @@
     "equipment",
     "column25/condenser",
     "values.tubesPerPass",
-    73.0
+    74.0
    ],
    [
     "equipment",
     "column25/condenser",
     "values.u_tube",
-    2.22157053022
+    2.21384236164
    ],
    [
     "equipment",
@@ -534,37 +534,37 @@
     "equipment",
     "column25/condenser",
     "values.weight",
-    1278.41459114
+    1295.92711978
    ],
    [
     "equipment",
     "column25/condenser",
     "cost.purchased",
-    34966.761778
+    35076.5945094
    ],
    [
     "equipment",
     "column25/condenser",
     "cost.bareModule",
-    115040.64625
+    115401.995936
    ],
    [
     "equipment",
     "column25/condenser",
     "cost.totalModule",
-    135747.962575
+    136174.355204
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.A",
-    45.1434071756
+    45.921741782
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.A_required",
-    44.7770780767
+    45.1869686794
    ],
    [
     "equipment",
@@ -582,13 +582,13 @@
     "equipment",
     "column25/reboiler",
     "values.F_b",
-    1.47579116823
+    1.47879454883
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.F_c",
-    0.896323357119
+    0.896303232847
    ],
    [
     "equipment",
@@ -612,13 +612,13 @@
     "equipment",
     "column25/reboiler",
     "values.Q_kW",
-    679.407961112
+    686.617764618
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.R_film_shell",
-    0.000722124221187
+    0.000720338187245
    ],
    [
     "equipment",
@@ -678,25 +678,25 @@
     "equipment",
     "column25/reboiler",
     "values.T_wall",
-    392.470977478
+    392.459667362
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.U",
-    807.686607861
+    808.853423975
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.U_clean",
-    1089.11163895
+    1091.23429738
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.baffleSpacing",
-    0.467138732337
+    0.470547478644
    ],
    [
     "equipment",
@@ -714,25 +714,25 @@
     "equipment",
     "column25/reboiler",
     "values.dT_excess",
-    10.956877176
+    10.9455670595
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.domeSegmentArea",
-    0.322183223444
+    0.322656406459
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.domeSegmentAreaRequired",
-    0.32218322339
+    0.322656406427
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.fluxOverCHF",
-    0.09567848225
+    0.0958688888652
    ],
    [
     "equipment",
@@ -744,19 +744,19 @@
     "equipment",
     "column25/reboiler",
     "values.h_boiling",
-    1384.80329376
+    1388.23682779
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.h_fg",
-    377195.554392
+    380639.276566
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.h_nb",
-    857.8887385
+    858.756088698
    ],
    [
     "equipment",
@@ -768,7 +768,7 @@
     "equipment",
     "column25/reboiler",
     "values.h_shell",
-    1384.80329376
+    1388.23682779
    ],
    [
     "equipment",
@@ -780,7 +780,7 @@
     "equipment",
     "column25/reboiler",
     "values.kettleShellID",
-    0.997043681515
+    1.0002231945
    ],
    [
     "equipment",
@@ -792,19 +792,19 @@
     "equipment",
     "column25/reboiler",
     "values.mdot_shell",
-    1.80120882444
+    1.80385421812
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.mdot_tube",
-    0.310799616245
+    0.314097788023
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.mdot_utility",
-    0.310799616245
+    0.314097788023
    ],
    [
     "equipment",
@@ -828,19 +828,19 @@
     "equipment",
     "column25/reboiler",
     "values.nTubes",
-    116.0
+    118.0
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.overdesign",
-    0.00818117471268
+    0.0162607301203
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.phi_b",
-    0.478865758297
+    0.474275051314
    ],
    [
     "equipment",
@@ -852,19 +852,19 @@
     "equipment",
     "column25/reboiler",
     "values.q_CHF",
-    158584.451235
+    158498.126691
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.q_CHF_tube",
-    331166.821781
+    334190.310563
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.q_flux",
-    15173.1196026
+    15195.0392931
    ],
    [
     "equipment",
@@ -888,7 +888,7 @@
     "equipment",
     "column25/reboiler",
     "values.shellID",
-    0.467138732337
+    0.470547478644
    ],
    [
     "equipment",
@@ -936,19 +936,19 @@
     "equipment",
     "column25/reboiler",
     "values.tubesPerPass",
-    58.0
+    59.0
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.u_vapour_surface",
-    0.128019545074
+    0.127858094144
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.vapourLoading",
-    1.14632664735
+    1.14632664743
    ],
    [
     "equipment",
@@ -960,7 +960,7 @@
     "equipment",
     "column25/reboiler",
     "values.vapourLoadingOverAllowable",
-    0.999999999831
+    0.999999999902
    ],
    [
     "equipment",
@@ -972,25 +972,25 @@
     "equipment",
     "column25/reboiler",
     "values.weight",
-    1354.30221527
+    1377.65225346
    ],
    [
     "equipment",
     "column25/reboiler",
     "cost.purchased",
-    35441.0349441
+    35586.0881127
    ],
    [
     "equipment",
     "column25/reboiler",
     "cost.bareModule",
-    116601.004966
+    117078.229891
    ],
    [
     "equipment",
     "column25/reboiler",
     "cost.totalModule",
-    137589.18586
+    138152.311271
    ],
    [
     "equipment",
@@ -1189,6 +1189,42 @@
     "column25/trays",
     "cost.totalModule",
     43953.6185788
+   ],
+   [
+    "kpi",
+    "column25",
+    "V_boilup_kmol_h",
+    80.2758104813
+   ],
+   [
+    "kpi",
+    "column25",
+    "boilupRatio",
+    1.60551620963
+   ],
+   [
+    "kpi",
+    "column25",
+    "stagesUnstable",
+    0.0
+   ],
+   [
+    "kpi",
+    "column25",
+    "tpdMin",
+    0.0
+   ],
+   [
+    "kpi",
+    "column25",
+    "tpdMinStage",
+    1.0
+   ],
+   [
+    "kpi",
+    "column25",
+    "tpdTested",
+    1.0
    ]
   ],
   "column32b_thermosiphon_reboiler": [
@@ -1262,19 +1298,19 @@
     "kpi",
     "column25",
     "Q_condenser_kW",
-    -1315.09269215
+    -1328.47018421
    ],
    [
     "kpi",
     "column25",
     "Q_reboiler_kW",
-    679.407961112
+    686.617764618
    ],
    [
     "kpi",
     "column25",
     "Q_reboiler_ownEnvelope_kW",
-    772.533850417
+    779.565690481
    ],
    [
     "kpi",
@@ -1406,13 +1442,13 @@
     "equipment",
     "column25/condenser",
     "values.A",
-    42.6138197045
+    43.1975706594
    ],
    [
     "equipment",
     "column25/condenser",
     "values.A_required",
-    42.4005254216
+    42.7740663828
    ],
    [
     "equipment",
@@ -1436,7 +1472,7 @@
     "equipment",
     "column25/condenser",
     "values.Nu_tube",
-    263.211150415
+    262.424953591
    ],
    [
     "equipment",
@@ -1448,19 +1484,19 @@
     "equipment",
     "column25/condenser",
     "values.Q_kW",
-    -1315.09269215
+    -1328.47018421
    ],
    [
     "equipment",
     "column25/condenser",
     "values.R_film_shell",
-    0.0009880176886
+    0.000985418551002
    ],
    [
     "equipment",
     "column25/condenser",
     "values.R_film_tube",
-    0.000117809545938
+    0.000118162490616
    ],
    [
     "equipment",
@@ -1484,13 +1520,13 @@
     "equipment",
     "column25/condenser",
     "values.Re_film",
-    25.1869458753
+    24.9945193711
    ],
    [
     "equipment",
     "column25/condenser",
     "values.Re_tube",
-    43702.5321487
+    43550.5043235
    ],
    [
     "equipment",
@@ -1514,7 +1550,7 @@
     "equipment",
     "column25/condenser",
     "values.T_shell_props",
-    339.646350448
+    339.666018709
    ],
    [
     "equipment",
@@ -1526,91 +1562,91 @@
     "equipment",
     "column25/condenser",
     "values.T_wall",
-    324.324195485
+    324.363532007
    ],
    [
     "equipment",
     "column25/condenser",
     "values.U",
-    600.456793494
+    601.267748438
    ],
    [
     "equipment",
     "column25/condenser",
     "values.U_clean",
-    875.606577045
+    877.332097402
    ],
    [
     "equipment",
     "column25/condenser",
     "values.baffleSpacing",
-    0.354102103974
+    0.356217599559
    ],
    [
     "equipment",
     "column25/condenser",
     "values.cp_l",
-    1731.46928596
+    1731.46923888
    ],
    [
     "equipment",
     "column25/condenser",
     "values.dP_tube",
-    52.9156280162
+    52.57689913
    ],
    [
     "equipment",
     "column25/condenser",
     "values.dT_film",
-    30.6443099249
+    30.6049734028
    ],
    [
     "equipment",
     "column25/condenser",
     "values.h_fg",
-    398340.470497
+    402414.777713
    ],
    [
     "equipment",
     "column25/condenser",
     "values.h_shell",
-    1012.12762842
+    1014.79721382
    ],
    [
     "equipment",
     "column25/condenser",
     "values.h_tube",
-    10266.7725259
+    10236.1062569
    ],
    [
     "equipment",
     "column25/condenser",
     "values.lambda_l",
-    0.129107421109
+    0.129101503997
    ],
    [
     "equipment",
     "column25/condenser",
     "values.mdot_shell",
-    3.30142877653
+    3.30124602223
    ],
    [
     "equipment",
     "column25/condenser",
     "values.mdot_tube",
-    31.4615476592
+    31.7815833544
    ],
    [
     "equipment",
     "column25/condenser",
     "values.mdot_utility",
-    31.4615476592
+    31.7815833544
    ],
    [
     "equipment",
     "column25/condenser",
     "values.mu_l",
-    0.000363267228433
+    0.00036319078585
    ],
    [
     "equipment",
@@ -1622,13 +1658,13 @@
     "equipment",
     "column25/condenser",
     "values.nTubes",
-    146.0
+    148.0
    ],
    [
     "equipment",
     "column25/condenser",
     "values.overdesign",
-    0.00503046320289
+    0.00990095897872
    ],
    [
     "equipment",
@@ -1640,13 +1676,13 @@
     "equipment",
     "column25/condenser",
     "values.q_flux",
-    31015.9527288
+    31057.8417381
    ],
    [
     "equipment",
     "column25/condenser",
     "values.rho_l",
-    830.401016849
+    830.380167468
    ],
    [
     "equipment",
@@ -1664,7 +1700,7 @@
     "equipment",
     "column25/condenser",
     "values.shellID",
-    0.354102103974
+    0.356217599559
    ],
    [
     "equipment",
@@ -1706,13 +1742,13 @@
     "equipment",
     "column25/condenser",
     "values.tubesPerPass",
-    73.0
+    74.0
    ],
    [
     "equipment",
     "column25/condenser",
     "values.u_tube",
-    2.22157053022
+    2.21384236164
    ],
    [
     "equipment",
@@ -1724,37 +1760,37 @@
     "equipment",
     "column25/condenser",
     "values.weight",
-    1278.41459114
+    1295.92711978
    ],
    [
     "equipment",
     "column25/condenser",
     "cost.purchased",
-    34966.761778
+    35076.5945094
    ],
    [
     "equipment",
     "column25/condenser",
     "cost.bareModule",
-    115040.64625
+    115401.995936
    ],
    [
     "equipment",
     "column25/condenser",
     "cost.totalModule",
-    135747.962575
+    136174.355204
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.A",
-    64.5885261262
+    65.3667011397
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.A_required",
-    64.5102059024
+    65.346617113
    ],
    [
     "equipment",
@@ -1766,19 +1802,19 @@
     "equipment",
     "column25/reboiler",
     "values.F_Chen",
-    2.15206880409
+    2.15185315282
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.G_mist",
-    1865.32379072
+    1865.67274408
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.G_tube",
-    190.278389965
+    188.325272475
    ],
    [
     "equipment",
@@ -1790,31 +1826,31 @@
     "equipment",
     "column25/reboiler",
     "values.L_boiling",
-    1.48850492881
+    1.4904543446
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.L_boiling_required",
-    1.48619411872
+    1.48986915249
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.L_sensible",
-    0.949495071189
+    0.947545655404
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.P_boilingZone",
-    112735.03383
+    112749.976944
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.P_reduced",
-    0.0271876743051
+    0.0271912780521
    ],
    [
     "equipment",
@@ -1832,31 +1868,31 @@
     "equipment",
     "column25/reboiler",
     "values.Q_delivered",
-    680.232813286
+    686.828793898
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.Q_kW",
-    679.407961112
+    686.617764618
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.Q_sensible",
-    148.905495239
+    149.348015358
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.R_film_shell",
-    0.000105821361412
+    0.000105739077302
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.R_film_tube",
-    0.000611201853352
+    0.00061285638476
    ],
    [
     "equipment",
@@ -1880,31 +1916,31 @@
     "equipment",
     "column25/reboiler",
     "values.Re_L",
-    15198.8331523
+    15042.9454979
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.Re_tube_liquidOnly",
-    15839.7674727
+    15677.179767
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.Re_twoPhase",
-    39616.8952916
+    39205.651082
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.S_Chen",
-    0.622574109039
+    0.625438531491
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.T_boilingZone",
-    385.438100747
+    385.443239802
    ],
    [
     "equipment",
@@ -1940,55 +1976,55 @@
     "equipment",
     "column25/reboiler",
     "values.T_wall",
-    393.673314156
+    393.68614127
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.U",
-    906.600350483
+    905.309921764
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.U_boiling",
-    906.600350483
+    905.309921764
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.U_clean",
-    1310.31899436
+    1307.6250964
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.U_sensible",
-    315.111561962
+    312.92801494
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.X_tt",
-    1.48296805048
+    1.48323377619
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.X_tt_exit",
-    0.764476963411
+    0.76461997708
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.baffleSpacing",
-    0.265147028487
+    0.266606738332
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.circulationRate",
-    22.2571393355
+    22.2940861365
    ],
    [
     "equipment",
@@ -2000,61 +2036,61 @@
     "equipment",
     "column25/reboiler",
     "values.dP_acceleration",
-    1.86864451175
+    1.87557285402
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.dP_friction_boiling",
-    0.701525541355
+    0.689816012111
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.dP_friction_inletLine",
-    2.91815945937
+    2.92673226674
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.dP_friction_returnLine",
-    2.67863405209
+    2.68602660918
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.dP_friction_sensible",
-    0.0352775574015
+    0.0345782104636
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.dP_liquidLeg",
-    11.4100338295
+    11.4249769443
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.dP_sat",
-    23945.9869838
+    23968.3419793
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.dP_static_twoPhase",
-    3.20779270757
+    3.21225099183
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.dT_excess",
-    8.23521340883
+    8.24290146773
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.dT_m_boiling",
-    14.8618992526
+    14.8567601978
    ],
    [
     "equipment",
@@ -2066,91 +2102,91 @@
     "equipment",
     "column25/reboiler",
     "values.exitVapourFraction",
-    0.0809272385499
+    0.0809117811371
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.f_inletLine",
-    0.0161899671463
+    0.0161837545482
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.f_returnLine",
-    0.0181829603078
+    0.0181759829356
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.f_tube",
-    0.0339664731983
+    0.0340571858139
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.fluxOverCHF",
-    0.181709665765
+    0.181382943672
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.gamma_acceleration",
-    6.81671091932
+    6.8151608948
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.h_ForsterZuber",
-    1518.34438883
+    1516.43639351
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.h_L",
-    472.488124333
+    468.607251579
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.h_boiling",
-    1962.10885777
+    1956.8117428
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.h_fg",
-    377195.554392
+    380639.276566
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.h_liquidOnly",
-    447.202445888
+    443.526404003
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.h_mac",
-    1016.82695268
+    1008.37399174
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.h_mic",
-    945.281905089
+    948.437751058
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.h_shell",
-    9449.8878738
+    9457.24159425
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.h_tube",
-    1962.10885777
+    1956.8117428
    ],
    [
     "equipment",
@@ -2174,25 +2210,25 @@
     "equipment",
     "column25/reboiler",
     "values.massFluxOverMist",
-    0.10200823627
+    0.100942286408
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.mdot_shell",
-    0.310799616245
+    0.314097788023
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.mdot_tube",
-    1.80120882444
+    1.80385421812
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.mdot_utility",
-    0.310799616245
+    0.314097788023
    ],
    [
     "equipment",
@@ -2216,25 +2252,25 @@
     "equipment",
     "column25/reboiler",
     "values.nTubes",
-    332.0
+    336.0
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.overdesign",
-    0.00121407493133
+    0.000307346081856
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.phi2_LO",
-    12.6849108113
+    12.6827147592
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.phi2_LO_returnLine",
-    20.0835960658
+    20.0800332349
    ],
    [
     "equipment",
@@ -2246,19 +2282,19 @@
     "equipment",
     "column25/reboiler",
     "values.q_CHF",
-    74150.1725541
+    74152.3549019
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.q_flux",
-    16158.3851751
+    16129.8063868
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.q_flux_outside",
-    13473.8030712
+    13449.9724123
    ],
    [
     "equipment",
@@ -2282,7 +2318,7 @@
     "equipment",
     "column25/reboiler",
     "values.rho_twoPhase",
-    219.678225263
+    219.695816562
    ],
    [
     "equipment",
@@ -2294,7 +2330,7 @@
     "equipment",
     "column25/reboiler",
     "values.sensibleFraction",
-    0.389456550939
+    0.388656954637
    ],
    [
     "equipment",
@@ -2306,7 +2342,7 @@
     "equipment",
     "column25/reboiler",
     "values.shellID",
-    0.662867571218
+    0.666516845831
    ],
    [
     "equipment",
@@ -2354,13 +2390,13 @@
     "equipment",
     "column25/reboiler",
     "values.tubesPerPass",
-    332.0
+    336.0
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.voidFraction_exit",
-    0.853456532399
+    0.853430536204
    ],
    [
     "equipment",
@@ -2372,31 +2408,31 @@
     "equipment",
     "column25/reboiler",
     "values.weight",
-    1937.65578379
+    1961.00103419
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.x_boilingZone",
-    0.040463619275
+    0.0404558905685
    ],
    [
     "equipment",
     "column25/reboiler",
     "cost.purchased",
-    38944.0167767
+    39079.2314493
    ],
    [
     "equipment",
     "column25/reboiler",
     "cost.bareModule",
-    128125.815195
+    128570.671468
    ],
    [
     "equipment",
     "column25/reboiler",
     "cost.totalModule",
-    151188.46193
+    151713.392333
    ],
    [
     "equipment",
@@ -2636,13 +2672,13 @@
     "equipment",
     "column25/reboiler",
     "values.T_film_utility",
-    399.742755805
+    399.744482881
    ],
    [
     "equipment",
     "column25/reboiler",
     "values.dT_film_utility",
-    1.1144883899
+    1.11103423878
    ]
   ],
   "column17_exchanger_design": [
@@ -2656,7 +2692,7 @@
     "stream",
     "bottoms",
     "T",
-    381.514100345
+    381.514100302
    ],
    [
     "stream",
@@ -2668,7 +2704,7 @@
     "stream",
     "distillate",
     "T",
-    354.247899351
+    354.247899371
    ],
    [
     "stream",
@@ -2704,25 +2740,25 @@
     "kpi",
     "column17",
     "L_strip",
-    0.0361877253979
+    0.0361877251337
    ],
    [
     "kpi",
     "column17",
     "Q_condensate_m3_s",
-    0.00403798363546
+    0.00403798363642
    ],
    [
     "kpi",
     "column17",
     "Q_condenser_kW",
-    -1315.0926919
+    -1328.47018421
    ],
    [
     "kpi",
     "column17",
     "Q_reboiler_kW",
-    679.407968963
+    686.617764618
    ],
    [
     "kpi",
@@ -2734,13 +2770,13 @@
     "kpi",
     "column17",
     "T_bottom",
-    381.514100345
+    381.514100302
    ],
    [
     "kpi",
     "column17",
     "T_top",
-    355.689111404
+    355.689111449
    ],
    [
     "kpi",
@@ -2752,19 +2788,19 @@
     "kpi",
     "column17",
     "V_strip",
-    0.022298836509
+    0.0222988362448
    ],
    [
     "kpi",
     "column17",
     "dP_column_kPa",
-    12.5904057614
+    12.5904057351
    ],
    [
     "kpi",
     "column17",
     "diameter",
-    1.22192972069
+    1.22192972092
    ],
    [
     "kpi",
@@ -2782,19 +2818,19 @@
     "kpi",
     "column17",
     "diameter_rectifying",
-    1.22192972069
+    1.22192972092
    ],
    [
     "kpi",
     "column17",
     "diameter_stripping",
-    0.969443381345
+    0.969443375754
    ],
    [
     "kpi",
     "column17",
     "downcomerBackup_max_mm",
-    199.941454729
+    199.94145473
    ],
    [
     "kpi",
@@ -2842,37 +2878,37 @@
     "kpi",
     "column17",
     "x_B_HK",
-    0.951017316705
+    0.951017315752
    ],
    [
     "kpi",
     "column17",
     "x_D_LK",
-    0.951017315221
+    0.951017314267
    ],
    [
     "equipment",
     "column17/condenser",
     "values.A",
-    42.6138197045
+    43.1975706594
    ],
    [
     "equipment",
     "column17/condenser",
     "values.A_required",
-    42.4005254358
+    42.7740663828
    ],
    [
     "equipment",
     "column17/condenser",
     "values.F",
-    0.999099474951
+    0.999099474936
    ],
    [
     "equipment",
     "column17/condenser",
     "values.LMTD",
-    51.7004868009
+    51.7004868343
    ],
    [
     "equipment",
@@ -2884,7 +2920,7 @@
     "equipment",
     "column17/condenser",
     "values.Nu_tube",
-    263.211150371
+    262.424953591
    ],
    [
     "equipment",
@@ -2896,19 +2932,19 @@
     "equipment",
     "column17/condenser",
     "values.Q_kW",
-    -1315.0926919
+    -1328.47018421
    ],
    [
     "equipment",
     "column17/condenser",
     "values.R_film_shell",
-    0.00098801768841
+    0.000985418551002
    ],
    [
     "equipment",
     "column17/condenser",
     "values.R_film_tube",
-    0.000117809545957
+    0.000118162490616
    ],
    [
     "equipment",
@@ -2932,37 +2968,37 @@
     "equipment",
     "column17/condenser",
     "values.Re_film",
-    25.1869458557
+    24.9945193711
    ],
    [
     "equipment",
     "column17/condenser",
     "values.Re_tube",
-    43702.5321402
+    43550.5043235
    ],
    [
     "equipment",
     "column17/condenser",
     "values.T_process_in",
-    355.689111404
+    355.689111449
    ],
    [
     "equipment",
     "column17/condenser",
     "values.T_process_out",
-    354.247899351
+    354.247899371
    ],
    [
     "equipment",
     "column17/condenser",
     "values.T_sat",
-    354.968505377
+    354.96850541
    ],
    [
     "equipment",
     "column17/condenser",
     "values.T_shell_props",
-    339.646350426
+    339.666018709
    ],
    [
     "equipment",
@@ -2974,91 +3010,91 @@
     "equipment",
     "column17/condenser",
     "values.T_wall",
-    324.324195475
+    324.363532007
    ],
    [
     "equipment",
     "column17/condenser",
     "values.U",
-    600.456793555
+    601.267748438
    ],
    [
     "equipment",
     "column17/condenser",
     "values.U_clean",
-    875.606577175
+    877.332097402
    ],
    [
     "equipment",
     "column17/condenser",
     "values.baffleSpacing",
-    0.354102103974
+    0.356217599559
    ],
    [
     "equipment",
     "column17/condenser",
     "values.cp_l",
-    1731.46928599
+    1731.46923888
    ],
    [
     "equipment",
     "column17/condenser",
     "values.dP_tube",
-    52.9156279974
+    52.57689913
    ],
    [
     "equipment",
     "column17/condenser",
     "values.dT_film",
-    30.6443099028
+    30.6049734028
    ],
    [
     "equipment",
     "column17/condenser",
     "values.h_fg",
-    398340.470527
+    402414.777713
    ],
    [
     "equipment",
     "column17/condenser",
     "values.h_shell",
-    1012.12762861
+    1014.79721382
    ],
    [
     "equipment",
     "column17/condenser",
     "values.h_tube",
-    10266.7725242
+    10236.1062569
    ],
    [
     "equipment",
     "column17/condenser",
     "values.lambda_l",
-    0.129107421117
+    0.129101503997
    ],
    [
     "equipment",
     "column17/condenser",
     "values.mdot_shell",
-    3.30142877564
+    3.30124602223
    ],
    [
     "equipment",
     "column17/condenser",
     "values.mdot_tube",
-    31.4615476531
+    31.7815833544
    ],
    [
     "equipment",
     "column17/condenser",
     "values.mdot_utility",
-    31.4615476531
+    31.7815833544
    ],
    [
     "equipment",
     "column17/condenser",
     "values.mu_l",
-    0.00036326722852
+    0.00036319078585
    ],
    [
     "equipment",
@@ -3070,13 +3106,13 @@
     "equipment",
     "column17/condenser",
     "values.nTubes",
-    146.0
+    148.0
    ],
    [
     "equipment",
     "column17/condenser",
     "values.overdesign",
-    0.00503046286584
+    0.00990095897872
    ],
    [
     "equipment",
@@ -3088,19 +3124,19 @@
     "equipment",
     "column17/condenser",
     "values.q_flux",
-    31015.9527125
+    31057.8417381
    ],
    [
     "equipment",
     "column17/condenser",
     "values.rho_l",
-    830.40101688
+    830.380167468
    ],
    [
     "equipment",
     "column17/condenser",
     "values.rho_v",
-    2.70535820157
+    2.70535820179
    ],
    [
     "equipment",
@@ -3112,7 +3148,7 @@
     "equipment",
     "column17/condenser",
     "values.shellID",
-    0.354102103974
+    0.356217599559
    ],
    [
     "equipment",
@@ -3154,13 +3190,13 @@
     "equipment",
     "column17/condenser",
     "values.tubesPerPass",
-    73.0
+    74.0
    ],
    [
     "equipment",
     "column17/condenser",
     "values.u_tube",
-    2.22157052979
+    2.21384236164
    ],
    [
     "equipment",
@@ -3172,37 +3208,37 @@
     "equipment",
     "column17/condenser",
     "values.weight",
-    1278.41459114
+    1295.92711978
    ],
    [
     "equipment",
     "column17/condenser",
     "cost.purchased",
-    34966.761778
+    35076.5945094
    ],
    [
     "equipment",
     "column17/condenser",
     "cost.bareModule",
-    115040.64625
+    115401.995936
    ],
    [
     "equipment",
     "column17/condenser",
     "cost.totalModule",
-    135747.962575
+    136174.355204
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.A",
-    55.2617570597
+    56.0400916662
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.A_required",
-    54.6486038329
+    55.624045297
    ],
    [
     "equipment",
@@ -3220,19 +3256,19 @@
     "equipment",
     "column17/reboiler",
     "values.LMTD",
-    18.7858996551
+    18.7858996979
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.Q_kW",
-    679.407968963
+    686.617764618
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.R_film_shell",
-    0.000995075804234
+    0.00100589717593
    ],
    [
     "equipment",
@@ -3262,25 +3298,25 @@
     "equipment",
     "column17/reboiler",
     "values.T_process_in",
-    381.514100345
+    381.514100302
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.T_process_out",
-    381.514100345
+    381.514100302
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.T_sat",
-    381.514100345
+    381.514100302
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.T_shell_props",
-    381.514100345
+    381.514100302
    ],
    [
     "equipment",
@@ -3292,55 +3328,55 @@
     "equipment",
     "column17/reboiler",
     "values.T_wall",
-    393.885183661
+    393.930796475
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.U",
-    661.789035133
+    657.083355592
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.U_clean",
-    839.53814898
+    831.979651812
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.baffleSpacing",
-    0.509142533663
+    0.512186803877
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.cp_l",
-    1704.95269113
+    1704.95269116
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.dT_excess",
-    12.371083316
+    12.4166961731
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.fluxOverCHF",
-    0.0375409056415
+    0.0369367441877
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.h_fg",
-    377195.554371
+    380639.276566
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.h_shell",
-    1004.94856346
+    994.137396871
    ],
    [
     "equipment",
@@ -3352,31 +3388,31 @@
     "equipment",
     "column17/reboiler",
     "values.lambda_l",
-    0.115801822732
+    0.115801822745
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.mdot_shell",
-    1.80120884536
+    1.80385421812
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.mdot_tube",
-    0.310799619837
+    0.314097788023
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.mdot_utility",
-    0.310799619837
+    0.314097788023
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.mu_l",
-    0.000254429006316
+    0.000254429006385
    ],
    [
     "equipment",
@@ -3388,13 +3424,13 @@
     "equipment",
     "column17/reboiler",
     "values.nTubes",
-    142.0
+    144.0
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.overdesign",
-    0.0112199248248
+    0.00747961366323
    ],
    [
     "equipment",
@@ -3406,25 +3442,25 @@
     "equipment",
     "column17/reboiler",
     "values.q_CHF",
-    331166.821748
+    334190.310563
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.q_flux",
-    12432.3024068
+    12343.9020113
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.rho_l",
-    781.389637741
+    781.389637788
    ],
    [
     "equipment",
     "column17/reboiler",
     "values.rho_v",
-    2.92128654678
+    2.92128654668
    ],
    [
     "equipment",
@@ -3442,7 +3478,7 @@
     "equipment",
     "column17/reboiler",
     "values.shellID",
-    0.509142533663
+    0.512186803877
    ],
    [
     "equipment",
@@ -3454,7 +3490,7 @@
     "equipment",
     "column17/reboiler",
     "values.sigma",
-    0.0184976969086
+    0.0184976969121
    ],
    [
     "equipment",
@@ -3490,7 +3526,7 @@
     "equipment",
     "column17/reboiler",
     "values.tubesPerPass",
-    71.0
+    72.0
    ],
    [
     "equipment",
@@ -3502,37 +3538,37 @@
     "equipment",
     "column17/reboiler",
     "values.weight",
-    1657.85271179
+    1681.20274999
    ],
    [
     "equipment",
     "column17/reboiler",
     "cost.purchased",
-    37294.6081713
+    37434.3570594
    ],
    [
     "equipment",
     "column17/reboiler",
     "cost.bareModule",
-    122699.260883
+    123159.034725
    ],
    [
     "equipment",
     "column17/reboiler",
     "cost.totalModule",
-    144785.127842
+    145327.660976
    ],
    [
     "equipment",
     "column17/refluxDrum",
     "values.D",
-    0.801108902088
+    0.801108902152
    ],
    [
     "equipment",
     "column17/refluxDrum",
     "values.H",
-    2.40332670626
+    2.40332670646
    ],
    [
     "equipment",
@@ -3544,13 +3580,13 @@
     "equipment",
     "column17/refluxDrum",
     "values.Q_condensate",
-    0.00403798363546
+    0.00403798363642
    ],
    [
     "equipment",
     "column17/refluxDrum",
     "values.V_R",
-    1.21139509064
+    1.21139509093
    ],
    [
     "equipment",
@@ -3568,49 +3604,49 @@
     "equipment",
     "column17/refluxDrum",
     "values.t_wall",
-    0.00357271153995
+    0.00357271154
    ],
    [
     "equipment",
     "column17/refluxDrum",
     "values.weight",
-    169.637495659
+    169.637495689
    ],
    [
     "equipment",
     "column17/refluxDrum",
     "cost.purchased",
-    6520.93455105
+    6520.93455177
    ],
    [
     "equipment",
     "column17/refluxDrum",
     "cost.bareModule",
-    26540.2036228
+    26540.2036257
    ],
    [
     "equipment",
     "column17/refluxDrum",
     "cost.totalModule",
-    31317.4402749
+    31317.4402784
    ],
    [
     "equipment",
     "column17/shell",
     "values.D",
-    1.22192972069
+    1.22192972092
    ],
    [
     "equipment",
     "column17/shell",
     "values.D_rectifying",
-    1.22192972069
+    1.22192972092
    ],
    [
     "equipment",
     "column17/shell",
     "values.D_stripping",
-    0.969443381345
+    0.969443375754
    ],
    [
     "equipment",
@@ -3622,7 +3658,7 @@
     "equipment",
     "column17/shell",
     "values.V_R",
-    10.7887260383
+    10.7887260423
    ],
    [
     "equipment",
@@ -3640,13 +3676,13 @@
     "equipment",
     "column17/shell",
     "values.swageGap",
-    0.206629182571
+    0.206629187296
    ],
    [
     "equipment",
     "column17/shell",
     "values.t_wall",
-    0.00387355570538
+    0.00387355570555
    ],
    [
     "equipment",
@@ -3658,37 +3694,37 @@
     "equipment",
     "column17/shell",
     "values.weight",
-    1073.89888353
+    1073.89888378
    ],
    [
     "equipment",
     "column17/shell",
     "cost.purchased",
-    22599.406328
+    22599.4063337
    ],
    [
     "equipment",
     "column17/shell",
     "cost.bareModule",
-    91979.5837551
+    91979.5837783
    ],
    [
     "equipment",
     "column17/shell",
     "cost.totalModule",
-    108535.908831
+    108535.908858
    ],
    [
     "equipment",
     "column17/trays",
     "values.A",
-    1.17268761285
+    1.1726876133
    ],
    [
     "equipment",
     "column17/trays",
     "values.D",
-    1.22192972069
+    1.22192972092
    ],
    [
     "equipment",
@@ -3706,25 +3742,25 @@
     "equipment",
     "column17/trays",
     "cost.purchased",
-    28354.6920287
+    28354.692034
    ],
    [
     "equipment",
     "column17/trays",
     "cost.bareModule",
-    37248.829297
+    37248.8293041
    ],
    [
     "equipment",
     "column17/trays",
     "cost.totalModule",
-    43953.6185705
+    43953.6185788
    ],
    [
     "kpi",
     "column17",
     "Q_reboiler_ownEnvelope_kW",
-    772.533859594
+    779.565690481
    ],
    [
     "kpi",
@@ -3749,6 +3785,18 @@
     "column17",
     "tpdTested",
     1.0
+   ],
+   [
+    "kpi",
+    "column17",
+    "V_boilup_kmol_h",
+    80.2758104813
+   ],
+   [
+    "kpi",
+    "column17",
+    "boilupRatio",
+    1.60551620963
    ]
   ]
  },

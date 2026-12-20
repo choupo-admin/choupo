@@ -86,13 +86,13 @@ function authored(file: string): Record<string, number> {
 }
 
 /** The stage profile of a recorded run of the witness (reports/unitOperations/scrubber/profile.csv of
- *  2026-12-14 (C707: the stage energy rows on H_stream_formation), stage 1 at the top); the profile is
+ *  2026-12-19 (lot 42: water and ammonia on their vaporisation data), stage 1 at the top); the profile is
  *  not a golden row, so it is held here as a record. */
 const PROFILE = {
   stage: [1, 2, 3, 4, 5, 6],
-  T_K: [308.79549, 314.42603, 316.79873, 317.66802, 317.66156, 315.35982],
-  x_NH3: [0.020249897, 0.031043253, 0.035614907, 0.037459674, 0.038693889, 0.043204293],
-  y_NH3: [0.03461155, 0.065682381, 0.08193611, 0.088757519, 0.091499598, 0.093330786],
+  T_K: [308.82901, 314.46446, 316.83363, 317.69939, 317.68937, 315.37935],
+  x_NH3: [0.020259038, 0.031031591, 0.035584581, 0.037419199, 0.038650466, 0.043167126],
+  y_NH3: [0.034674606, 0.065755298, 0.081975689, 0.088768579, 0.091495352, 0.093322032],
 };
 
 /** A RunResult made of GOLDEN rows and the recorded profile.  The ammonia of the two products is the

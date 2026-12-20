@@ -29,6 +29,7 @@ License
 #include "Pump.H"
 #include "PumpSelection.H"
 #include "core/PropertySourceLog.H"
+#include "thermo/PureSaturation.H"
 #include "thermo/LiquidPropertyDoor.H"
 #include "solver/NewtonRaphson.H"
 #include "core/Advisory.H"
@@ -551,8 +552,8 @@ int Pump::solve(const DictPtr& dict,
     // ---- THE SELECTION (C441): generic estimates, or the maker's curve ----
     //  NPSHA is the flowsheet's own: the inlet stream's pressure and
     //  temperature against the liquid's vapour pressure (Gulich Eq. T2.2.8,
-    //  p. 52).  p_v is the Raoult bubble pressure sum x_i Psat_i(T_in), from
-    //  the one door to the saturation curve; a dissolved ion with no curve is
+    //  p. 52).  p_v is the Raoult bubble pressure sum x_i Psat_i(T_in), each
+    //  Psat_i from the package's one saturation relation; a dissolved ion with no curve is
     //  non-volatile.  An ESTIMATE for a non-ideal mixture, said so below.
     std::map<std::string, scalar> sel;
     std::vector<std::string> selLines;
@@ -566,7 +567,7 @@ int Pump::solve(const DictPtr& dict,
         for (std::size_t i = 0; i < n; ++i)
         {
             if (x[i] <= 0.0) continue;
-            if (thermo.hasSaturationCurve(i)) p_v += x[i] * thermo.Psat(i, T_in);
+            if (thermo.hasSaturationCurve(i)) p_v += x[i] * saturationPressureOrCurve(thermo, i, T_in);
             else if (!thermo.comp(i).hasAqueousMapping())
                 throw std::runtime_error("pump '" + who + "': no saturation curve for '" + thermo.comp(i).name()
                     + "', so the NPSH available cannot be formed (Gulich Eq. T2.2.8 needs p_v).");

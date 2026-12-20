@@ -106,12 +106,12 @@ describe("the moisture bases are identities, and the ratios are ratios", () => {
       expect(100 * wetFromDry(b["X_final"]!), c.id).toBeCloseTo(b["moisture_pct_wb"]!, 6);
     }
   });
-  it("the starved crystal leaves a sixth of its mass as water and 86 percent of its water in it", () => {
+  it("the starved crystal leaves a sixth of its mass as water and 88 percent of its water in it", () => {
     const b = golden(`${D}/evapDryer02_energy_limited`)["dryer"]!;
     expect(b["moisture_pct_wb"]).toBeGreaterThan(16);
     expect(b["moisture_pct_wb"]).toBeLessThan(17);
-    expect(1 - shareRemoved(b["X_initial"]!, b["X_final"]!)).toBeGreaterThan(0.86);
-    expect(1 - shareRemoved(b["X_initial"]!, b["X_final"]!)).toBeLessThan(0.87);
+    expect(1 - shareRemoved(b["X_initial"]!, b["X_final"]!)).toBeGreaterThan(0.88);
+    expect(1 - shareRemoved(b["X_initial"]!, b["X_final"]!)).toBeLessThan(0.89);
   });
 });
 
@@ -355,9 +355,9 @@ describe("the lesson and its claims", () => {
     //  dryer pages on these lines.
     const ANCHORS: [string, number, string][] = [
       ["src/unitOperations/heatTransfer/SolidDryer.cpp", 268, "T_floor = psychrometry::gasWetBulb"],
-      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 666, "const scalar d   = (d32 > 0.0)"],
-      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 773, "Residence time = chamber height"],
-      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 922, "Tpz = T_wb + (Tgz - T_wb)"],
+      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 670, "const scalar d   = (d32 > 0.0)"],
+      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 777, "Residence time = chamber height"],
+      ["src/unitOperations/heatTransfer/SprayDryer.cpp", 926, "Tpz = T_wb + (Tgz - T_wb)"],
     ];
     for (const [file, line, text] of ANCHORS)
       expect(read(file).split("\n")[line - 1], `${file}:${line}`).toContain(text);
@@ -369,7 +369,7 @@ describe("two texts that stated what the goldens deny are corrected", () => {
     for (const f of ["system/controlDict", "system/flowsheetDict"]) {
       const t = read(`${D}/evapDryer02_energy_limited/${f}`);
       expect(t, f).not.toMatch(/16\.6 wt% of the water stays/);
-      expect(t, f).toMatch(/86 %/);
+      expect(t, f).toMatch(/88 %/);
     }
   });
   it("the sugar plant's DRYING headers no longer say the exhaust carries fines to a working cyclone", () => {

@@ -55,10 +55,10 @@ Description
             C_s the heat capacity flow of the solid and its free water.
 
     The outlet T is the FIRST root of the balance above the floor and below
-    the moisture's critical temperature: the Watson latent heat vanishes at
-    Tc, so close below it the balance has a second, spurious root, which a
-    plain bisection on [floor, T_air] reached for a hot gas (672.28 K on the
-    lithium plant's 950 K flue gas, DEV.md C35 item 11).  An answer with no
+    the moisture's critical temperature, above which there is no liquid to
+    evaporate: a plain bisection on [floor, T_air] once reached a spurious
+    root there for a hot gas (672.28 K on the lithium plant's 950 K flue gas,
+    DEV.md C35 item 11).  An answer with no
     root below Tc is refused by name.
 
     Saturation and the adiabatic outlet T are COUPLED (evaporation cools the
@@ -68,8 +68,9 @@ Description
     it used to be the one that would have bound had ALL the water left).
 
     The energy balance is this unit's own hand surface (constant air Cp at
-    the air's inlet T, a Watson latent heat), NOT the formation surface the
-    energy report prices on: the crystals of its shipped cases carry no
+    the air's inlet T, constant Cp for the solid and its water), NOT the
+    formation surface the energy report prices on, although its latent heat
+    IS that surface's (`ThermoPackage::latentHeat`, W1c): the crystals of its shipped cases carry no
     formation datum (a salt's is ion-derived), so the report refuses their
     energy balance.  A heat capacity it must DEFAULT is announced.
 

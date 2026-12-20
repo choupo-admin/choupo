@@ -26,10 +26,11 @@ temperature, which was the floor until then.  Both read it from
 floor is held here, arm (f).
 
 THE OUTLET IS THE FIRST ROOT ABOVE THE FLOOR, BELOW THE MOISTURE'S CRITICAL
-TEMPERATURE (C35 item 11's engine finding).  This unit's hand balance has a
+TEMPERATURE (C35 item 11's engine finding).  This unit's hand balance had a
 Watson latent heat, which vanishes at water's Tc (647 K), and the free water
-warmed as a liquid at a constant cp, so above ~Tc - 60 K it has a second,
-spurious root, and above Tc a third.  The old bisection on [floor, T_gas]
+warmed as a liquid at a constant cp, so above ~Tc - 60 K it had a second,
+spurious root, and above Tc a third.  (Since W1c, 2026-12-19, the latent heat
+is the package's vapour less liquid, 0 at and above Tc.)  The old bisection on [floor, T_gas]
 took its first midpoint there whenever the gas was hot: the lithium plant's
 950 K flue gas with a 20 % design margin returned T_out = 672.28 K.  The root
 is now the first sign change above the floor, and the bracket stops at Tc.
@@ -58,11 +59,14 @@ The gate holds, from the runs themselves:
       difference vanishes to 1e-9 relative; each run is heat-bound with
       T_out exactly its floor, and the energy WARNING is replayed in the
       caveat block;
-  (c) the heat-capacity DEFAULT the corpus uses (NaCl carries no
-      `solidHeatCapacity`, so the crystal's warm-up is priced at zero) is
-      announced at its site and in the caveat block;
+  (c) a solid with no `solidHeatCapacity` has its warm-up priced at ZERO, and
+      that DEFAULT is announced at its site and in the caveat block -- on a
+      fixture, evapDryer01 with a local NaCl record stripped of the block; the
+      case itself, whose NaCl has carried the block since the crystal
+      enthalpies, must NOT announce it;
   (d) THE FLOOR IS THE GAS'S WET BULB, recomputed here from the CASE'S OWN
-      RECORDS (Antoine, Watson from Tc/Tb/HvapTb, the ideal-gas Cp
+      RECORDS (Psat, the latent heat of the record's surface rebuilt by
+      Kirchhoff in record_latent.py, the ideal-gas Cp
       polynomials, the molar masses) by an independent bisection of the
       adiabatic-saturation equation at Lewis = 1, to 1e-6 K -- on
       evapDryer02 and on the solid-dryer fixture of (f); and it does NOT
@@ -147,6 +151,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import case_records  # noqa: E402  (C413: a case references the catalogue records it reads)
+import record_latent
 import record_psat  # noqa: E402  (Antoine or Wagner, read from the record's own text)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -279,7 +284,7 @@ def wet_bulb(case, gas, T, P):
     solved by bisection on [273.65 K, T'] where T' is where p_sat = 0.95 P."""
     w = record(case, "water")
     Mv = scalar_key(w, "MW", "water")
-    Tc, Tb, Hb = (scalar_key(w, k, "water") for k in ("Tc", "Tb", "HvapTb"))
+    Tc = scalar_key(w, "Tc", "water")
     cpw = block_coeffs(w, "idealGasHeatCapacity", "polynomial", "water")
 
     def poly(a, t):
@@ -289,7 +294,7 @@ def wet_bulb(case, gas, T, P):
         return record_psat.psat_pa(w, t)
 
     def lam(t):
-        return Hb * ((Tc - t) / (Tc - Tb)) ** 0.38 / Mv * 1000.0   # J/kg
+        return record_latent.latent_j_mol(w, t, P) / Mv * 1000.0   # J/kg
 
     n = sum(v for k, v in gas.items() if k != "water")
     mdry = cp = 0.0
@@ -347,8 +352,22 @@ def main():
                  f" above its floor: {k1}")
         if WARN in o1 or NOTE in o1:
             fail("(a) evapDryer01 dries completely but announces a limit")
-        if DEFAULT not in o1 or not replayed(o1, DEFAULT):
-            fail("(c) evapDryer01 prices NaCl's warm-up at a DEFAULT zero"
+        if DEFAULT in o1:
+            fail("(c) evapDryer01's NaCl carries a solidHeatCapacity, yet the"
+                 " run announces the zero default")
+
+        def strip_cp(w):
+            t = record(w, "NaCl")
+            s = re.sub(r"(?m)^solidHeatCapacity\s*\{(?:[^{}]|\{[^{}]*\})*\}", "", t)
+            s = re.sub(r"(?m)^\s*solidHeatCapacity\s*\{.*\}\s*$", "", s)
+            if s == t:
+                fail("(c) could not strip NaCl's solidHeatCapacity")
+            d = w / "constant" / "components"
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "NaCl.dat").write_text(s)
+        oc = run(EVAP01, tmp, "evap01nocp", strip_cp)
+        if DEFAULT not in oc or not replayed(oc, DEFAULT):
+            fail("(c) with no solidHeatCapacity on NaCl, evapDryer01 prices its warm-up at a DEFAULT zero"
                  " heat capacity and must say so at its site AND in the"
                  " caveat block")
 

@@ -6,7 +6,7 @@ six molar flows are kept unchanged -- not renormalised -- so the keys' flows, an
 (0.99027894 / 5.2512e-05), are exactly those of shortcut02; the feed total is 450.375409 kmol/h.  Pressure,
 feed temperature (329.5214 K), UNIFAC + SRK thermodynamics, keys and `refluxRatio 11.440296;` are column14's.
 
-## Key results (run 2026-12-16)
+## Key results (run 2026-12-19)
 
 | quantity | value |
 |---|---|
@@ -16,7 +16,7 @@ feed temperature (329.5214 K), UNIFAC + SRK thermodynamics, keys and `refluxRati
 | N (Gilliland, at R = 11.44) | 113.06 theoretical stages |
 | feed stage (Kirkbride) | 97.24 from the top |
 | alpha(LK/HK) at the feed bubble point (329.26 K) | 1.3181 |
-| condenser / reboiler duty | 8128 / 7909 kW |
+| condenser / reboiler duty | 8498 / 8270 kW |
 | mass closure / element closure | 100.000 % / 0.0000 % |
 
 Compare column14: 74 real trays + reboiler at E_MV = 1.191 (about 88 theoretical-equivalent), feed on stage 37.

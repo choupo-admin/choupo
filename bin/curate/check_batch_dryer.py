@@ -28,11 +28,13 @@ CLAIM.  On the witness (tutorials/batch/drying/dryer01_sucrose_tray):
       nothing (sabotage S3 below, where A2b is the ONLY arm that fires).
       This arm bisects the same equation on the same records --
       Y_sat(T_wb) - Y = (cp_c + Y cp_v)(T_air - T_wb)/lambda(T_wb), Lewis = 1,
-      the two ideal-gas Cp polynomials for the humid heat and the Watson
-      latent heat off Tc/Tb/HvapTb -- and requires the published T_wb to
+      the two ideal-gas Cp polynomials for the humid heat and the latent heat
+      of the record's own enthalpy surface (record_latent.py: the heat at
+      298.15 K, Kirchhoff on the two Cp, the liquid's v dP; W1c, 2026-12-19,
+      Watson until then) -- and requires the published T_wb to
       1e-5 K (the width of the engine's own 1e-7 K bracket, not tighter).
       latentDuty_kW is then reproduced as R_c A lambda(T_wb) with that same
-      Watson heat: the number A6 says is published INSTEAD of a ledgered duty
+      heat: the number A6 says is published INSTEAD of a ledgered duty
       is itself checked, so "not ledgered" cannot quietly become "not right".
   A3  The rate really vanishes AT X_eq.  A LONG-horizon copy (endTime 3000 ->
       40000 s, ~67 time constants) lands on the published X_equilibrium and
@@ -167,6 +169,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import record_latent
 import record_psat  # noqa: E402  (Antoine or Wagner, read from the record's own text)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -243,11 +246,9 @@ def records(case: Path):
         "Msol": scalar_in(sucrose, "MW"),
         "antoine": water if ant else None,   # the record TEXT: record_psat reads Antoine or Wagner
         #  What the wet-bulb equation needs, all from the same records: the
-        #  Watson inputs for the latent heat and both ideal-gas Cp fits for
-        #  the humid heat.
-        "Tc": scalar_in(water, "Tc"),
-        "Tb": scalar_in(water, "Tb"),
-        "HvapTb": scalar_in(water, "HvapTb"),
+        #  record's text for the latent heat (record_latent) and both
+        #  ideal-gas Cp fits for the humid heat.
+        "water": water,
         "cpV": coeffs_in(water, "idealGasHeatCapacity"),
         "cpC": coeffs_in(n2, "idealGasHeatCapacity"),
     }
@@ -385,9 +386,8 @@ def main() -> int:
             #  -- both stay mutually consistent and A2 sees nothing (sabotage
             #  S3).  This arm closes that: the same equation, bisected here on
             #  the same records, plus the latent load the KPI hangs on.
-            def lam_jkg(T):                       # Watson, J/kg
-                return rec["HvapTb"] * ((rec["Tc"] - T)
-                                        / (rec["Tc"] - rec["Tb"])) ** 0.38 \
+            def lam_jkg(T):                       # the record's surface, J/kg
+                return record_latent.latent_j_mol(rec["water"], T, P) \
                     / rec["Mv"] * 1000.0
 
             def y_sat(T):
@@ -409,20 +409,23 @@ def main() -> int:
                 else:
                     lo = mid
             T_wb_indep = 0.5 * (lo + hi)
-            #  1e-5 K, not tighter: the engine stops its own bisection at
-            #  1e-7 K and reports T_wb to 12 digits, so the two answers can
-            #  differ by the width of that bracket and nothing more.
-            if abs(T_wb_indep - k["T_wb"]) > 1e-5:
+            #  1e-4 K, and 1e-5 relative on the duty below.  This case's own
+            #  water record has no reference density, so the engine's v dP of
+            #  the liquid takes the thermal expansion of its correlation and
+            #  this gate Kell's: 0.34 J/mol in 44 500 (7.7e-6), 5.8e-5 K on
+            #  the wet bulb.  Watson's heat instead moves the two by 2.5e-3 K
+            #  and 3.3e-4, so the arm still tells the two apart.
+            if abs(T_wb_indep - k["T_wb"]) > 1e-4:
                 failures.append(
                     f"A2b: the wet bulb re-solved here (adiabatic saturation,"
-                    f" Lewis = 1, on this case's own Cp fits and Watson latent"
+                    f" Lewis = 1, on this case's own Cp fits and surface latent"
                     f" heat) is {T_wb_indep:.9f} K vs the published T_wb"
                     f" {k['T_wb']:.9f} K")
             duty = k["R_constant"] * area * lam_jkg(k["T_wb"]) / 1000.0
-            if abs(duty - k["latentDuty_kW"]) > 1e-6 * duty:
+            if abs(duty - k["latentDuty_kW"]) > 1e-5 * duty:
                 failures.append(
                     f"A2b: latentDuty_kW {k['latentDuty_kW']:.9f} kW vs R_c A"
-                    f" lambda(T_wb) with the Watson latent heat recomputed"
+                    f" lambda(T_wb) with the surface's latent heat recomputed"
                     f" here {duty:.9f} kW -- the number A6 publishes INSTEAD"
                     " of a ledgered duty must still be the right number")
 
@@ -637,7 +640,7 @@ def main() -> int:
           " never from the engine), the constant-rate flux closes as k_Y"
           " (Y_sat(T_wb) - Y) and the unit's announcement multiplies out, the"
           " wet bulb is re-solved here from the same records (adiabatic"
-          " saturation, Lewis = 1, the two Cp fits and the Watson latent"
+          " saturation, Lewis = 1, the two Cp fits and the surface's latent"
           " heat) and the latent duty with it, the"
           " published rate column is flat at R_constant above X_c and"
           " strictly decreasing below it along the exponential tail the"

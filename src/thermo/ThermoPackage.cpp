@@ -1315,7 +1315,7 @@ void ThermoPackage::henryPressureLeg(std::size_t i, scalar T, scalar P,
 // ---- VAPOUR ASSOCIATION (DEV.md 4c C201 item 1, piece 2) ----------------
 //
 //  Which component associates is resolved ONCE per package, from the
-//  component's own formula against the chemistry/ records the case's
+//  component's own formula and CAS against the chemistry/ records the case's
 //  resolver sees (`vapourAssociation::find`, the ONE parser -- the same call
 //  `Component::datumBridge298` makes, so the liquid bridge and the vapour can
 //  never disagree about whether a substance dimerises).
@@ -1333,7 +1333,7 @@ std::size_t ThermoPackage::associatingComponent() const
         {
             const std::string& f = components_[i].formula();
             if (f.empty() || !components_[i].hasVaporPressure()) continue;
-            if (auto d = vapourAssociation::find(f))
+            if (auto d = vapourAssociation::find(f, components_[i].cas()))
             {
                 if (associationIndex_ != n())
                     throw std::runtime_error("ThermoPackage: two components"
@@ -2039,6 +2039,9 @@ scalar ThermoPackage::Hvapour(scalar T, const sVector& y, scalar Tref) const
     for (std::size_t i = 0; i < n(); ++i)
     {
         if (y[i] <= 0.0) continue;
+        //  The SENSIBLE datum, asked only by a state some species of which has
+        //  no formation datum: no stream enthalpy exists to agree with, and
+        //  Hvap_pure adds the record's Watson latent heat (W1c).
         h += y[i] * components_[i].Hvap_pure(T, Tref);
     }
     return h;
@@ -2448,6 +2451,25 @@ scalar ThermoPackage::H_liquid_formation(scalar T, const sVector& x) const
                                   ? "L_phi heat-of-dilution ON (calorimetric fit)"
                                   : "L_phi OFF (no calorimetricFit -- valid at low molality)")
                           << "\n";
+            //  A MIXED SOLVENT: L_phi is the aqueous curve.  Dropping it for the
+            //  mixture would make the enthalpy jump between a brine and the
+            //  same brine with antisolvent, so it is kept, and said aloud.
+            if (el.calorimetricFit())
+                for (std::size_t i = 0; i < n(); ++i)
+                {
+                    if (i == is || i == iw || x[i] <= 1.0e-12
+                        || !components_[i].hasVaporPressure()) continue;
+                    const std::string msg = "the heat of dilution L_phi is the"
+                        " AQUEOUS curve, read at mol of salt per kg of WATER, in a"
+                        " liquid that also holds " + components_[i].name()
+                        + ": a mixed-solvent curve is an unfitted gap";
+                    if (AdvisoryLog::instance().addAnnouncedOnce(
+                            "LphiMixedSolvent:" + el.soluteName(), "thermo",
+                            "warning", "H_liquid '" + el.soluteName() + "'", msg))
+                        std::cerr << "[thermo] H_liquid(" << el.soluteName()
+                                  << "): " << msg << "\n";
+                    break;
+                }
             for (std::size_t i = 0; i < n(); ++i)
             {
                 if (i == is) continue;
@@ -2968,6 +2990,98 @@ scalar ThermoPackage::H_stream_formation(scalar T, scalar P_Pa,
                                     : H_liquid_formation(T, z)
                                       + liquidPressureEnthalpy(T, P_Pa, z))
          + vapFrac * (hNonvol + H_real(T, P_Pa, zV));
+}
+
+//  ---- THE LATENT HEAT A UNIT BALANCES WITH (W1c) ---------------------------
+//  The header states the formula and who reads the record's Watson
+//  correlation instead.
+bool ThermoPackage::latentHeatOnSurface(std::size_t i) const
+{
+    if (i >= n()) return false;
+    if (pureFluid_.count(i)) return true;
+    const Component& c = components_[i];
+    return c.hasGibbsData() && c.hasCpIdealGas() && c.datumOnIdealGasRung()
+        && !c.isNonvolatile() && !onIonDerivedLeg(i);
+}
+
+bool ThermoPackage::latentHeatToRealVapour(std::size_t i) const
+{
+    if (!latentHeatOnSurface(i)) return false;
+    return pureFluid_.count(i) || (eos_ && !eos_->isIdeal())
+        || (i == associatingComponent() && vapourAssociationPriced());
+}
+
+scalar ThermoPackage::latentHeat(std::size_t i, scalar T, scalar P) const
+{
+    sVector e(n(), 0.0);
+    if (i < n()) e[i] = 1.0;
+    return latentHeat(i, T, P, e);
+}
+
+scalar ThermoPackage::latentHeat(std::size_t i, scalar T, scalar P,
+                                 const sVector& y) const
+{
+    if (i >= n() || y.size() != n())
+        throw std::runtime_error("ThermoPackage::latentHeat: component index or"
+            " vapour composition does not match the package");
+    const Component& c = components_[i];
+    if (c.Tc() > 0.0 && T >= c.Tc()) return 0.0;
+
+    scalar sumY = 0.0;
+    for (const scalar v : y) sumY += v;
+
+    if (const auto pf = pureFluid_.find(i); pf != pureFluid_.end())
+    {
+        const PureFluidModel& m = *pf->second;
+        const scalar share = (sumY > 0.0) ? y[i] / sumY : 0.0;
+        const scalar ps = m.p_sat(T) * (1.0 - 1.0e-9);
+        const scalar pV = (share > 0.0) ? std::min(share * P, ps) : ps;
+        return m.h_molar(T, pureFluidStreamPressure(m, T, pV, 1.0))
+             - m.h_molar(T, pureFluidStreamPressure(m, T, P, 0.0));
+    }
+
+    if (!latentHeatOnSurface(i))
+    {
+        if (AdvisoryLog::instance().add("thermo", "info",
+                "latent heat " + c.name(),
+                "the package cannot place its vapour on the elements datum, so"
+                " no stream enthalpy exists to agree with: the latent heat is"
+                " the record's Watson correlation (Hvap_latent)"))
+            std::cerr << "[thermo] " << c.name() << ": no gas enthalpy on the"
+                         " elements datum -- latent heat from the record's"
+                         " Watson correlation\n";
+        return c.Hvap_latent(T);
+    }
+
+    scalar hV = c.h_pure_ig(T);
+    if (vapourFugacityDependsOnComposition())
+    {
+        //  d(N h_res)/dn_i at constant T, P and the other amounts, N = 1: a
+        //  central difference, one-sided (second order) for a trace.  Only the
+        //  RESIDUAL is differentiated, so the ideal-gas leg keeps every digit;
+        //  for y = e_i the residual is homogeneous and the result exact.
+        auto NhRes = [&](scalar dn) -> scalar
+        {
+            sVector w(y);
+            const scalar base = (sumY > 0.0) ? sumY : 1.0;
+            for (scalar& v : w) v /= base;
+            w[i] += dn;
+            scalar N = 0.0;
+            for (const scalar v : w) N += v;
+            if (!(N > 0.0)) return 0.0;
+            for (scalar& v : w) v /= N;
+            return N * ((eos_ ? eos_->H_residual(T, P, w) : 0.0)
+                        + associationResidualTotal(T, P, w, /*enthalpy*/ true));
+        };
+        const scalar e = 1.0e-4;
+        const scalar share = (sumY > 0.0) ? y[i] / sumY : 0.0;
+        hV += (share >= e) ? (NhRes(e) - NhRes(-e)) / (2.0 * e)
+                           : (4.0 * NhRes(e) - NhRes(2.0 * e) - 3.0 * NhRes(0.0))
+                             / (2.0 * e);
+    }
+    sVector pure(n(), 0.0);
+    pure[i] = 1.0;
+    return hV - H_stream_formation(T, P, 0.0, pure);
 }
 
 //  ---- THE ENTROPY COMPANIONS (DEV.md 4c C214 W1, 2026-11-03) ---------------

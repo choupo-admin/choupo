@@ -8,13 +8,13 @@ Poepken, Goetze and Gmehling (2000) Table 11 pseudohomogeneous law, ideal liquid
 ## Key result
 
 - Methyl acetate recovered from the gas: 17.0 %; absorbed 0.170 kmol/h, of which 0.0213 kmol/h is hydrolysed (reaction
-  extent -5.905e-6 kmol/s, i.e. 12.5 % of the absorbed ester) and 0.149 kmol/h leaves dissolved (x = 1.24e-3).
+  extent -5.907e-6 kmol/s, i.e. 12.5 % of the absorbed ester) and 0.149 kmol/h leaves dissolved (x = 1.24e-3).
 - Products in the liquid out: methanol x = 1.72e-4, acetic acid x = 1.77e-4 (nearly equal: they form 1:1, methanol also strips a little into the gas).
 - The 150 kg of catalyst sum over the 40 cells to the declared mass (relative difference 0).
 - Bulk liquid 2.04e-2 m3 (holdup less the film); film share at most 4.6 %, printed, not read by the catalyst law.
-- Temperatures: liquid in 323.15 K, out 321.71 K, maximum 323.73 K at 0.6 m; inside the 303-333 K validity of the law.
+- Temperatures: liquid in 323.15 K, out 321.73 K, maximum 323.75 K at 0.6 m; inside the 303-333 K validity of the law.
 - Element closures: per cell 1.9e-15, boundary 3.9e-16; the unit's four-stream energy closure 1.2e-10 kW.
-- Global first-law residual 0.052 kW on 9824 kW of feed enthalpy.  It is not the reaction (the same residual appears with the
+- Global first-law residual 0.052 kW on 9805 kW of feed enthalpy.  It is not the reaction (the same residual appears with the
   catalyst mass at 1e-6 kg) and not the unit's own closure; it appears only when methyl acetate is absorbed (zero with the
   ester removed from the gas) and is the difference between the stream-level and the packed section's pricing of the
   dissolved ester, about 1.1 kJ/mol of absorbed ester.  It is inside the 1 kW band of `check_energy_closure`.

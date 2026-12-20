@@ -839,7 +839,7 @@ PROVENANCE_OUTSIDE_BLOCK_DEBT = {
 LAWS_WITHOUT_CHECK = {
     "idealGasHeatCapacity":      552,   # 586 -> 552 on 2026-11-21: the 34 radicals left components/ (C458)
     "vaporPressure":             543,
-    "liquidHeatCapacity":        514,
+    "liquidHeatCapacity":        513,
     "liquidViscosity":           407,
     "liquidThermalConductivity": 380,
     "surfaceTension":            88,
@@ -1269,7 +1269,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/processSafety.ts": 1,
     "gui/src/ui/methods/processSafetyLesson.ts": 2,
     "gui/src/ui/methods/psychroLesson.ts": 1,
-    "gui/src/ui/methods/pumpSystemLesson.ts": 5,
+    "gui/src/ui/methods/pumpSystemLesson.ts": 4,
     "gui/src/ui/methods/rayleighLesson.ts": 3,
     "gui/src/ui/methods/registry.ts": 5,
     "gui/src/ui/methods/relaxationLesson.ts": 1,

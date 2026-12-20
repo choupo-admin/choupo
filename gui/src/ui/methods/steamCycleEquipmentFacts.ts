@@ -150,12 +150,12 @@ export function gasFlowOverrides(gas: number): ScalarOverride[] {
 /** `page`: the coolant inlet temperature of the geometry condenser (a dictionary key; nothing at the case's own 293.15 K). */
 export function coolantOverrides(tK: number): ScalarOverride[] {
   if (!coolantOffered().some((t) => Math.abs(t - tK) < 1e-9) && tK < Math.min(...coolantOffered()))
-    throw new Error(`coolant ${tK} K exhausts the feed with the shipped tube count: a recorded refusal, not a knob value`);
+    throw new Error(`coolant ${tK} K takes the whole feed with the shipped tube count: the engine stops there, outside the knob range`);
   return tK === 293.15 ? [] : [{ file: "system/flowsheetDict", key: "T_in", value: tK, unit: "K" }];
 }
 /** `page`: the air fraction of the exhaust, O2 : N2 as the case (twin of the generator's edit); nothing at 1 %. */
 export function airFractionOverrides(a: number): ScalarOverride[] {
-  if (!(a > 0 && a < 1)) throw new Error("the air fraction must lie between 0 and 1 (zero air is a refused run)");
+  if (!(a > 0 && a < 1)) throw new Error("the air fraction must lie between 0 and 1 (an air fraction of 0 stops the run)");
   if (a === 0.01) return [];
   const w = T.constants.water_mol_s;
   const r = (x: number) => Math.round(x * w * 1e9) / 1e9;

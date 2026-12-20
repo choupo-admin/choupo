@@ -118,6 +118,26 @@ OPTIONS
                       run is run whole too), and generated_artefacts --check; green records
                       the tree `ok` as "--amend of <base tree>: <delta>".
                       It never pushes.
+                      THE DELTA SCOPE (2026-12-19: a one-line change of one
+                      case's `expected` took 67 min because five gates walked
+                      the whole corpus again).  A gate that WALKS cases and
+                      declares `DELTA_SCOPE = "cases"` in its source judges
+                      only the cases the delta named, handed to it in
+                      CHOUPO_DELTA_CASES (bin/curate/delta_scope.py, the one
+                      home; the rule is its decide()).  Only when ALL hold:
+                      the gate PASSED in the base run, it declares support,
+                      and EVERY delta file that reaches it lies inside a case
+                      directory (system/controlDict under tutorials/ or
+                      data/).  A gate that failed in the base, a delta
+                      touching the gate, a helper it imports, data/standards,
+                      bin/runTests or any shared file, or a gate that does not
+                      declare it: WHOLE, as before (never assumed).  The
+                      gate's claim says "SCOPED TO THE DELTA: judged N named
+                      case(s) ... carried from the base verdict", the verdict
+                      row begins "SCOPED to N named case(s)", a note names
+                      each scoped gate and the reason a supporting gate ran
+                      whole, and the scoped claim is NEVER recorded in
+                      generated/gateManifest.json.
     --plan            print the validation the diff REACHES (cases, gates,
                       tiers) and touch nothing: no worktree, no merge, no
                       build.  Reads this checkout's generated maps.
@@ -234,6 +254,7 @@ import importlib.util
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -343,7 +364,7 @@ def tree_env(wt: Path, cache=None):
     env = dict(os.environ)
     for k in ("CHOUPO_SUITE_OUTPUTS", "CHOUPO_SUITE_SCOPE", "CHOUPO_SUITE_TIMED",
               "CHOUPO_WORKSPACE", "CHOUPO_SUITE_HANDOVER",
-              "CHOUPO_SUITE_STAMP_LEVEL"):
+              "CHOUPO_SUITE_STAMP_LEVEL", "CHOUPO_DELTA_CASES"):
         env.pop(k, None)
     if cache is not None:
         env["CHOUPO_SUITE_OUTPUTS"] = str(cache)
@@ -1182,13 +1203,28 @@ def gate_lanes(wt):
     return lanes
 
 
-def _gate_result(g, rc, out, secs, claim_mod, observed):
+def _gate_result(g, rc, out, secs, claim_mod, observed, scoped=None):
+    """`scoped` = the cases bin/integrate NAMED to this gate (delta scope), or
+    None.  A scoped PASS is never recorded as the gate's claim (the manifest
+    holds whole claims only) and its row says what it judged."""
     claim = claim_mod.claim_in(out, g)
     if rc is None or rc == 124:
         return (g, None, f"TIMED OUT after {GATE_TIMEOUT}s -- "
                 "run `make all` before believing anything after "
                 "it (a killed gate may leave a sabotaged build)")
     if rc == 0:
+        if scoped is not None:
+            n = load("integ_ds", TOOL_ROOT / "bin" / "curate"
+                     / "delta_scope.py").scoped_in(out)
+            OBSERVED_SECS[g] = secs
+            head = (f"SCOPED to {len(scoped)} named case(s) (the rest carried "
+                    f"from the base verdict)"
+                    + ("" if n is not None else "; the gate did NOT confirm "
+                       "its scope in its claim, so nothing is assumed")
+                    + ": ")
+            shown = head + (claim or (out.strip().splitlines() or
+                                      ["(no output)"])[-1][:200])
+            return (g, True, f"{shown}  [{secs:.1f}s]")
         observed[g] = claim
         OBSERVED_SECS[g] = secs
         if claim:
@@ -1201,18 +1237,26 @@ def _gate_result(g, rc, out, secs, claim_mod, observed):
     return (g, False, f"exit {rc}  [{secs:.1f}s]\n" + tail(out, 15))
 
 
-def run_gates(wt, gates, logdir, results, observed, jobs=None, cache=None):
+def run_gates(wt, gates, logdir, results, observed, jobs=None, cache=None,
+              scoped=None):
     """Run the gates; PAR/ISO ones N-wide through bin/curate/gate_pool.py (the
     ONE home of how gates run side by side, the lanes of suite_lanes.txt), the
     SERIAL and unlisted ones alone AFTER the pool.  Verdicts are appended in
     the order of `gates`, whatever the finishing order.  N = `jobs`, else
-    CHOUPO_GATE_JOBS, else 4; N = 1 is the plain serial loop."""
+    CHOUPO_GATE_JOBS, else 4; N = 1 is the plain serial loop.
+
+    `scoped` = {gate: [case dirs]} (--amend's DELTA SCOPE, bin/curate/
+    delta_scope.py): those gates get CHOUPO_DELTA_CASES and judge only the
+    named cases, their PASS is never fed to the gate manifest; every other
+    gate runs whole."""
+    scoped = scoped or {}      # {gate: [case dirs]}: --amend's DELTA SCOPE
     claim_mod = curate_module(wt, "gate_claim")
     #  Some gates evaluate the GUI's TypeScript (check_method_tools exits 2,
     #  CANNOT RUN, without gui/node_modules).  A fresh worktree has none unless
     #  gui/ moved, so install it before any gate runs (2026-12-02: a site-only
     #  branch failed on exactly this).
-    if gates and not (wt / "gui" / "node_modules").is_dir():
+    if gates and (wt / "gui").is_dir() and \
+            not (wt / "gui" / "node_modules").is_dir():
         npm_ci(wt, logdir)
     ds = None
     if (wt / "bin" / "curate" / "destructive_session.py").is_file():
@@ -1239,7 +1283,9 @@ def run_gates(wt, gates, logdir, results, observed, jobs=None, cache=None):
         # same argv and timeout as the serial path; `timeout` exits 124
         spec = "".join(
             f'{g}\t{lanes[g][0]}\t{lanes[g][1]}\t'
-            f'timeout {GATE_TIMEOUT} python3 "$ROOT/bin/curate/{g}.py"\n'
+            + (f'CHOUPO_DELTA_CASES={shlex.quote(":".join(scoped[g]))} '
+               if g in scoped else "")
+            + f'timeout {GATE_TIMEOUT} python3 "$ROOT/bin/curate/{g}.py"\n'
             for g in pooled)
         say(f"[{stamp()}] gates: {len(pooled)} pooled {jobs}-wide "
             f"(lanes of suite_lanes.txt), {len(gates) - len(pooled)} alone after")
@@ -1257,7 +1303,8 @@ def run_gates(wt, gates, logdir, results, observed, jobs=None, cache=None):
                            + tail((r.stdout or "") + (r.stderr or ""), 10))
                 continue
             (logdir / f"gate-{g}.log").write_text(out)
-            done[g] = _gate_result(g, rc, out, secs, claim_mod, observed)
+            done[g] = _gate_result(g, rc, out, secs, claim_mod, observed,
+                                   scoped.get(g))
         if r.returncode == 4 and (pf / "LEAK").is_file():
             leak = ("gate-isolation-leak", False,
                     "an ISO gate wrote into the real tree (make it SERIAL in "
@@ -1280,11 +1327,14 @@ def run_gates(wt, gates, logdir, results, observed, jobs=None, cache=None):
                                 "is open in the worktree"))
                 return
         t = time.monotonic()
+        genv = tree_env(wt, cache)
+        if g in scoped:
+            genv["CHOUPO_DELTA_CASES"] = ":".join(scoped[g])
         rc, out = run([sys.executable, f"bin/curate/{g}.py"], wt,
-                      env=tree_env(wt, cache), timeout=GATE_TIMEOUT,
+                      env=genv, timeout=GATE_TIMEOUT,
                       log=logdir / f"gate-{g}.log")
         results.append(_gate_result(g, rc, out, time.monotonic() - t,
-                                    claim_mod, observed))
+                                    claim_mod, observed, scoped.get(g)))
     if leak:
         results.append(leak)
 
@@ -2257,6 +2307,14 @@ def amend_cases(delta):
     return sorted(out)
 
 
+def cases_called(wt, name):
+    """The tracked case directories (holding an `expected`) of that name."""
+    if not re.fullmatch(r"[\w.+-]+", name):
+        return []
+    got = git(wt, "ls-files", "--", f":(glob)tutorials/**/{name}/expected") or ""
+    return sorted(f.rsplit("/", 1)[0] for f in got.split())
+
+
 def parse_verdict_checks(text):
     """-> [(name, ok, [inner FAIL labels])] from a printed verdict's
     `checks:` block (the format print_verdict writes)."""
@@ -2422,7 +2480,31 @@ def amend_base(repo, wt, label, br_sha, base_sha, base_log):
         f"{commit_sha[:10]}, recorded {rverdict}, a {base_kind}), verdict from {src}; "
         f"its failed checks: {', '.join(rerun + whole) or 'none'}")
     return dict(tree=tree, commit=commit_sha, when=when, rerun=rerun,
-                whole=whole)
+                whole=whole, passed=[n for n, ok, _ in checks if ok])
+
+
+def amend_delta_scope(wt, gates, plan, stems, base, verdict):
+    """{gate: [case dirs]} -- the gates of this --amend that judge only the
+    cases the delta named, the rest carried from the base verdict (THE RULE,
+    one home: bin/curate/delta_scope.py decide()).  Each gate that declares
+    support but runs whole gets its reason in the verdict's notes."""
+    ds = load("integ_ds", TOOL_ROOT / "bin" / "curate" / "delta_scope.py")
+    out = {}
+    for g in gates:
+        if not ds.declares(wt, g):
+            continue
+        cases, why = ds.decide(wt, g, plan["gates"].get(g, []),
+                               set(base.get("passed", [])), stems)
+        if cases is None:
+            verdict["notes"].append(f"{g} runs WHOLE under --amend: {why}")
+        else:
+            out[g] = cases
+            verdict["notes"].append(
+                f"{g} runs SCOPED to {len(cases)} named case(s) "
+                f"({', '.join(cases[:4])}{' ...' if len(cases) > 4 else ''}); "
+                "the rest is carried from the base verdict, where it PASSED "
+                "(not recorded in the gate manifest)")
+    return out
 
 
 def runtests_label_argv(wt, label):
@@ -2537,6 +2619,10 @@ def run_amend(o, wt, label, br_sha, base_sha, conflicted, reg, logdir,
             pass                        # runs below in any case
         elif (wt / name).is_dir():
             cases = sorted(set(cases) | {name})
+        elif cases_called(wt, name):
+            #  the sweep's row carries the case's NAME, not its path
+            #  (2026-12-20: two red goldens could not be re-run alone)
+            cases = sorted(set(cases) | set(cases_called(wt, name)))
         else:
             argv = runtests_label_argv(wt, name)
             if not argv:
@@ -2561,7 +2647,9 @@ def run_amend(o, wt, label, br_sha, base_sha, conflicted, reg, logdir,
             f"{name} (base failure)", rc == 0,
             f"{' '.join(argv[1:])}  [{time.monotonic() - t:.1f}s]"
             + ("" if rc == 0 else "\n" + tail(out, 15))))
-    run_gates(wt, gates, logdir, verdict["results"], observed, cache=cache)
+    scoped = amend_delta_scope(wt, gates, plan, stems, base, verdict)
+    run_gates(wt, gates, logdir, verdict["results"], observed, cache=cache,
+              scoped=scoped)
     head_gates = git(wt, "rev-parse", "HEAD")
     rc, out = run([sys.executable, "bin/curate/generated_artefacts.py",
                    "--check"], wt, env=tree_env(wt))

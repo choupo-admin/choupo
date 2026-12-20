@@ -47,16 +47,16 @@ says the hydraulics are not run (no Klein valve keys are declared).
 
 | quantity | Choupo | Klemola and Ilme |
 |---|---|---|
-| regimes (closed / partly open / fully open) | 0 / 46 / 28 | not reported |
+| regimes (closed / partly open / fully open) | 0 / 52 / 22 | not reported |
 | smallest closed balance point U_CBP | 0.916 m/s | not reported |
-| flood approach, column MEAN | 80.5 % (Fair, net area, F_LV per pass) | about 70 % (Glitsch method on the bubbling area, p. 4584) |
-| flood approach, worst tray | 83.3 % (stage 7) | not reported |
-| flood approach, top tray | 70.3 % (stage 1) | not reported |
-| column pressure drop | 37.85 kPa (0.51 kPa/tray) | not reported |
-| downcomer backup, worst | 226 mm against a 325.5 mm limit | not reported |
+| flood approach, column MEAN | 80.1 % (Fair, net area, F_LV per pass) | about 70 % (Glitsch method on the bubbling area, p. 4584) |
+| flood approach, worst tray | 82.5 % (stage 7) | not reported |
+| flood approach, top tray | 70.2 % (stage 1) | not reported |
+| column pressure drop | 37.70 kPa (0.51 kPa/tray) | not reported |
+| downcomer backup, worst | 225 mm against a 325.5 mm limit | not reported |
 
 * The 70 % is Klemola's AVERAGE over the trays, so it is set against the
-  column mean, 80.5 %, not against the top tray (70.3 %, which matches only by
+  column mean, 80.1 %, not against the top tray (70.2 %, which matches only by
   coincidence: the top tray carries less vapour).  The two numbers are not the
   same quantity: the paper's is a Glitsch jet-flood factor on the bubbling
   area, ours Fair's approach on the net area (tower less the largest
@@ -64,16 +64,16 @@ says the hydraulics are not run (no Klein valve keys are declared).
   hydraulics; it is a comparison, not an anchor.
 * Weeping is not checked (no valve weep correlation); 0 trays are below their
   closed balance point.  Klemola reports no tray or column pressure drop (the
-  feed pressure of Table 2 is a line pressure), so the 37.85 kPa has nothing
+  feed pressure of Table 2 is a line pressure), so the 37.70 kPa has nothing
   measured to be set against.
 * The dry head depends on the t_u hypothesis above (36 / 45 / 63 mm); the
   wet-head beta is flat.
 
 ### Column pressure drop against the one-pressure assumption (A2)
 
-The MESH holds 658.6 kPa on every stage.  A 37.85 kPa drop puts the reboiler
-near 696.4 kPa, 5.7 % above.  With the engine's Antoine laws (n-butane for the
-bottoms, x = 0.98) the saturation temperature at 696.4 kPa is 337.2 K against
+The MESH holds 658.6 kPa on every stage.  A 37.70 kPa drop puts the reboiler
+near 696.3 kPa, 5.7 % above.  With the engine's Antoine laws (n-butane for the
+bottoms, x = 0.98) the saturation temperature at 696.3 kPa is 337.2 K against
 334.9 K at 658.6 kPa: the bottom temperatures of this case read about 2.4 K
 LOW; the same shift on the i-butane-rich top, were the top at that pressure,
 is 2.3 K.  The top is the measured pressure, so it is unaffected; the column's
@@ -87,23 +87,25 @@ stays at one pressure (the paper gives no profile to put a drop on).
 |---|---|---|---|---|
 | Klemola, AIChE row | 2.56 | 4.20 | 1.57 | 79 % |
 | Klemola, observed | 2.22 | 7.39 | 1.71 | 81.6 % |
-| Choupo, liquid load per weir length (Perry 13-77) | 2.765 | 5.553 | 1.879 | 84.7 % |
-| Choupo, other reading: liquid load per flow path (Treybal 6.61, q/Z) | 5.579 | 5.553 | 2.864 | 94.2 % |
+| Choupo, liquid load per weir length (Perry 13-77) | 2.758 | 5.565 | 1.876 | 84.7 % |
+| Choupo, other reading: liquid load per flow path (Treybal 6.61, q/Z) | 5.558 | 5.565 | 2.860 | 94.2 % |
 
 * Since C735 the AIChE liquid term takes the load per unit weir length
-  (Perry 13-77), not per flow path.  The gas transfer number moves from 5.586
-  to 2.765, +8 % against Klemola's AIChE value (before: 2.2 times too large);
-  N_tOG from 2.877 to 1.879; E_OG from 94.3 to 84.7 %.
-* N_tL, 5.55 against 4.20 (AIChE row), is unexplained: it rests on the liquid
+  (Perry 13-77), not per flow path.  On the present run the gas transfer number is
+  2.758 instead of 5.558, +8 % against Klemola's AIChE value (the per-path reading is 2.2 times too large);
+  N_tOG is 1.876 instead of 2.860; E_OG 84.7 instead of 94.2 %.
+* N_tL, 5.57 against 4.20 (AIChE row), is unexplained: it rests on the liquid
   viscosity and diffusivity hypotheses above.
-* E_MV mean 1.277 (1.159 at stage 1 to 1.364 at stage 74; was 1.409, 1.279 to
+* E_MV mean 1.276 (1.160 at stage 1 to 1.364 at stage 74; was 1.409, 1.279 to
   1.496) against the measured 1.191: +7 %, no entrainment, AIChE eddy mixing.
 * The purities cannot discriminate the efficiency: i-butane top 93.91 against
   93.5 wt % (+0.44 %), n-butane bottoms 97.98 against 98.1 (-0.12 %), the same
-  as column14 at E = 1.191; the reboiler, 9.761 against 10.24 MW (-4.7 %), is
-  a comparison.  The reboiler moved from 9.765 MW with the efficiency.
+  as column14 at E = 1.191; the reboiler, 10.12 against 10.24 MW (-1.1 %), is
+  a comparison and not an anchor: the plant's feed temperature is not printed, and
+  it is worth more than that gap (column14, section 8).
 * Budget: 24.5 s wall multithreaded (measured under the load of a sweep;
-  17 s before the hydraulics).  The 28 trays that carried a negative trace
-  vapour flow before now carry none.
+  17 s before the hydraulics).  On 18 trays a trace component's
+  vapour flow comes out negative at round-off (worst n-pentane, -4e-16 kmol/s); the
+  efficiency and the hydraulics read it as zero, and the run says so.
 
 The views are in `system/postDict` (`table_dry_efficiency`, `table_murphree`).

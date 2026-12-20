@@ -18,9 +18,10 @@ kpi     P1                     velocity         1.27847370789    1e-4
 kpi     P1                     viscosity        0.000853566435819 1e-4
 stream  downstream             T                300              1e-4
 stream  feed                   T                300              1e-4
-boundary global                 H_feeds_kW       -159034.398185   1e-4
+boundary global                 H_feeds_kW       -158712.450274   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -159034.398185   1e-4
+boundary global                 H_products_kW    -158712.791282   1e-4
 source  P1                     liquidDensity    referenceEquation.IAPWS95 exact
 source  P1                     liquidViscosity  Vogel/GrunbergNissan exact
 boundary global                 noBoundary       false            exact
+boundary global                 residual_kW      0.341007460142   abs:0.001

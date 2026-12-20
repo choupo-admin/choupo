@@ -127,6 +127,10 @@ def probe_engine():
              "is not an interval"),
             ("unknown",  "Trange        unknown;",   0,
              "declares `Trange unknown;`"),
+            #  the same record with its `extrapolation linear;` kept: there is
+            #  no edge to continue from (2026-12-19)
+            ("unknownLinear", "Trange        unknown;", 2,
+             "declares no Trange (Tmin Tmax)"),
         ]:
             d = tmp / label
             case_records.copytree(src, d)
@@ -140,8 +144,18 @@ def probe_engine():
                     out.append("probe: %s has no liquidHeatCapacity Trange -- "
                                "the probe is stale" % PROBE_RECORD)
                     continue
-                rec.write_text(txt[:m.start(0)] + m.group(1) + repl
-                               + txt[m.end(0):])
+                txt = txt[:m.start(0)] + m.group(1) + repl + txt[m.end(0):]
+                if label == "unknown":
+                    #  `extrapolation linear;` continues cp from the window's
+                    #  edges, so it needs a window: with none the engine refuses
+                    #  BY NAME, which is arm "unknownLinear".  This arm is the
+                    #  record that declares no window and no such law.
+                    txt, n = re.subn(r'(liquidHeatCapacity\s*\{[^}]*?)'
+                                     r'extrapolation\s+linear;', r'\1', txt, count=1)
+                    if n != 1:
+                        out.append("probe: %s has no `extrapolation linear;` --"
+                                   " drop the unknownLinear arm" % PROBE_RECORD)
+                rec.write_text(txt)
             r = subprocess.run([str(exe), "."], cwd=str(d),
                                capture_output=True, text=True, timeout=300)
             blob = r.stdout + r.stderr

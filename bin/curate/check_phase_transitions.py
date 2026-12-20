@@ -13,8 +13,9 @@ Arms (a), (b), (e) (slice S3) read the SAME probe in `--census` mode.
 ARM (c) -- ANCHOR LEGALITY, read from the RECORDS (every
 data/standards/components record, and every case copy under tutorials/ and
 cases that carries a `solidPhases` block).  Every phase other than the datum
-is anchored by ONE preferred law of five kinds (`datum`, `legacyCrossing`,
-`fusion`, `dissolution`, `sublimationPressure`).  Refused, each by name:
+is anchored by ONE preferred law of six kinds (`datum`, `legacyCrossing`,
+`fusion`, `dissolution`, `sublimationPressure`, and the liquid's
+`vaporisation`).  Refused, each by name:
   c1  a phase anchored to a phase that is not in the record, or a CYCLE in the
       `anchoredTo` tree;
   c2  two anchors on one phase and no `preferred <kind>;` naming one of them;
@@ -45,14 +46,64 @@ for an element at 298 K, so the scale is the largest of the three).  It catches 
 crossing or a missing -Hfus/T: those are arm (a)'s, from the door's G.  A
 quantity the door refuses by name is counted, not failed.
 
-ARMS (a), (b), (e) -- slice S3, one function each, listed in ARMS (a later
+ARMS (a), (b), (e) -- slice S3 -- and (f) -- slice S4, one function each, listed in ARMS (a later
 slice appends one function and one list entry):
   (a) |G_l - G_v| at Tb and at both ends of the vapour-pressure window, and
       |G_s - G_l| at the triple temperature, all from the door's g (the gas
       branch at Psat is g_ig + R T ln(Psat/Pref)); tolerance 1 J/mol;
+      A record whose liquid is anchored by a vaporisation datum and whose
+      `checks` name a reference equation (`realVapour { equation;
+      temperatures; tolerance; }`) is judged against the REAL vapour at those
+      temperatures instead:
+          G_l + INT_P0^Ps v_l dP  =  G_ig + R T ln(phi_sat Ps/Pref)
+      with P0 = Psat(298.15 K), the isobar the door's liquid lives on, and
+      phi_sat and v_l from the equation.  One term is known and STATED, not
+      tuned away: the door ties G_l(298.15) to Psat with phi = 1, which
+      leaves -R T ln phi_sat(298.15) = +4.0 J/mol at 298.15 K for water,
+      proportional to T.  The residue less that term is held to the record's
+      tolerance.  The ideal-gas residue is printed beside it: it is the error
+      of the ideal-vapour assumption, not of the liquid;
+      THE VAPOUR PRESSURE'S SHARE is a number of its own: the residue reads the
+      record's Psat at T and at 298.15 K, and
+          share = R T [ln(P0/P0e) - ln(Ps/Pe)] + v_l [(Ps - P0) - (Pe - P0e)]
+      (e: the equation's) is what that curve alone puts into it, zero at
+      298.15 K.  A point beyond tolerance is KNOWN_OPEN, pinned as the two
+      numbers [share, rest] (`realVapour` in the pin file); the tolerance is
+      not widened for it.  One is open, NH3 at 240 K: -58.7 J/mol beyond the
+      tie, of which -51.8 is the record's Antoine (1.8 % high at 240 K, 0.8 %
+      low at 298.15 K against Gao 2023) and -6.9 the rest: -5.6 the constant
+      liquid heat capacity (80 against 76.0 to 81.4 J/(mol K)), -1.2 the datum
+      taken at 1 bar where the door's liquid lives at P0, -0.1 the gas's Cp.
+      Ammonia's stated tie is large, +271 J/mol at 298.15 K (phi_sat 0.896 at
+      10 bar): the door's g of the liquid is too high by that much;
+      THE PINS OF THE EIGHT ORGANICS BRIDGED BY A DATUM (2026-12-19, W1e).
+      Fifteen of their 24 ideal-gas residues fell (2Butanol at Tb -543 -> +64,
+      2Methyl1Propanol -666 -> -191, ethylAcetate -141 -> -72); nine ROSE, the
+      three points each of ethanol, methanol and methylTertButylEther.  The
+      ideal-gas residue of a right liquid is not zero: it is RT ln phi_sat(T)
+      less the tie.  From Tsonopoulos that is, at Tb, -76 J/mol for ethanol
+      (was +19, now -69: closer, the old near-zero was a cancellation), -51
+      for methanol (was -65, now -96) and -66 for the ether (was -117, now
+      -128): these two are FARTHER from it, by 30 and 11 J/mol.  Their heat at
+      298.15 K is the measured one; what misses is the constant or fitted heat
+      capacities that carry it to Tb, and the vapour-pressure slope;
+  (a, copies) a case's own copy of such a record is asked the same question.
+      A copy without the block still prices its liquid on the Watson
+      estimate: those are counted in GROUPS of equal residues, and a group
+      may only shrink (`copies` in the pin file);
   (b) the 9 minerals' bound (datum + ions against logK25, 0.05 log K); the
       triple point's P against Psat is printed;
-  (e) Cp > 0 on every phase heat capacity the door is asked for.
+  (e) Cp > 0 on every phase heat capacity the door is asked for;
+  (f) the `dissolution` crystals (DISSOLUTION, by name): the door's H(298.15 K)
+      against Sum nu hfAq - dissolutionEnthalpy read here from the records,
+      1e-3 J/mol; where the phase has a logK25, G(aq) - G(crystal) at 298.15 K
+      against -R T ln(10) logK25, 0.1 J/mol, and arm (d) must have answered
+      points for it; with no logK25 the entropy must be REFUSED.  The 298.15 K
+      entropy is then set against a calorimetric one and PRINTED, bounded at
+      2 J/(mol K) (0.1 log K) and NOT held to the source's own 0.2: the
+      anchor's entropy comes from a solubility product and the ions, and it
+      carries their error (halite 72.43 against 72.1, sylvite 84.08 against
+      82.6).
 A residue above tolerance is KNOWN_OPEN and PINNED with its number in
 bin/curate/phase_transitions_pins.json (written from a run with
 --write-pins; a pin that drifts, goes stale or a new residue fails).  The
@@ -65,8 +116,28 @@ Sabotages of S3 (2026-12-18, by hand, each restored with git checkout):
     from its pin" (and 1100+ more rows);
 (b) data/standards/components/CaCO3.dat dHf_298 +1000 J/mol:
     "(b) CaCO3|bound: +0.2652 log K drifted from pin +0.0900";
+(a, real vapour) data/standards/components/water.dat dH_298 44004 -> 44504
+    (2026-12-19): water's liquid "misses the real vapour (IAPWS95)" at 273.16,
+    373.15 and 423.15 K by -41.1, +123.1 and +210.0 J/mol beyond the stated
+    term (298.15 K is blind: G does not read dH_298 there), and
+    water|windowHi drifts from its pin.  check_reference_rung arm (i),
+    check_record_law_values and check_enthalpy_concentration fail too;
+    check_logk_crosscheck stays green, as it must (the datum cancels in G);
 (e) CaCO3.dat solidHeatCapacity coefficients negated:
     "(e) CaCO3: the solid Cp from the door is -110.8 J/(mol K) (<= 0)".
+
+Sabotages of S4 (2026-12-19), src/thermo/phase/DissolutionAnchor.cpp, each
+restored with git checkout and rebuilt:
+(f) s298_ with the sign of dG reversed: "(f) NaCl (halite): G(aq) - G(crystal)
+    at 298.15 K = 8961.575 J/mol, logK25 says -8961.575" and "S(298.15 K) =
+    132.54 J/(mol K) against the calorimetric 72.1 (> 2.0)"; KCl the same;
+(f) h298_ = hf + dHdiss_: "(f) NaCl (halite): the door's H(298.15 K) = -403400
+    J/mol, the records say ... -411160.000"; KCl and NaOH the same.
+The probe opens the catalogue since S4.  Two records then read a vapour-dimer
+record the engine always reads, aceticAcid and methylFormate, and their six
+arm-(a) pins were re-written for it.  methylFormate takes ACETIC ACID's dimer
+(both are C2H4O2 and the family record is found by formula): an engine defect,
+pinned here as it runs.
 
 Sabotage-verified (2026-12-18), each restored: (c) a record's `fusion` plus
 `dissolutionReaction` with no `preferred`; (d) the door's s() scaled by
@@ -108,6 +179,13 @@ KNOWN_OPEN = {
 }
 
 
+#  ARM (f): the crystals anchored by their dissolution, and the third-law
+#  S(298.15 K) [J/(mol K)] of Robie & Hemingway, U.S. Geological Survey
+#  Bulletin 2131 (1995), 0.2 stated.  None: no logK25, so no entropy to judge.
+DISSOLUTION = {"NaCl": ("halite", 72.1), "KCl": ("sylvite", 82.6),
+               "NaOH": ("sodiumHydroxide", None)}
+TOL_S_BOUND = 2.0     # J/(mol K), arm (f)
+
 R_GAS = 8.314462618
 TOL_G = 1.0           # J/mol, arms (a)
 TOL_LOGK = 0.05       # log K, arm (b) minerals
@@ -137,6 +215,11 @@ EOS_RATIO = 0.80
 
 #  KNOWN_OPEN residues, pinned with their number (J/mol).  Filled from the
 #  first census run: see `pins()` -- rows are (name, point) -> value.
+#  water|windowHi (647.096 K), -2355.4 -> -2901.7 on 2026-12-19: the liquid's cp is the
+#  degree-7 fit to 523.15 K and its tangent beyond, where it was the constant 75.5.  By
+#  hand, with dh(T) = 44004 + INT (cp_ig - cp_l) dT and ds(T) = 44004/298.15 +
+#  INT (cp_ig - cp_l)/T dT from 298.15 K, the residue -dh + T ds - R T ln(Psat(T)/Psat(298.15))
+#  is -2355.415 with 75.5 and -2901.693 J/mol with the tangent.
 PIN_FILE = Path(__file__).with_name("phase_transitions_pins.json")
 COMP = ROOT / "data" / "standards" / "components"
 SPECIES = ROOT / "data" / "standards" / "species"
@@ -281,6 +364,15 @@ def selftest():
         got = [r for r in check_record(rule, txt) if r.startswith(rule + " ")]
         if got:
             fails.append(f"arm (c) rule {rule}: its legal neighbour was refused: {got}")
+    #  arm (a), real vapour: (residue beyond the tie, share, pin, must pass)
+    for off, share, pin, want in ((3.0, 0.0, None, True), (-50.0, -48.0, [-48.0, -2.0], True),
+                                  (-50.0, -48.0, None, False), (-50.0, -48.0, [-40.0, -2.0], False),
+                                  (-60.0, -48.0, [-48.0, -2.0], False), (3.0, 1.0, [1.0, 2.0], False)):
+        d = {"equation": "E", "tolerance": 5.0,
+             "points": [{"T": 240.0, "resid": off + 2.0, "tie": 2.0, "psatShare": share}]}
+        if judge_real("X", d, [], {} if pin is None else {"X|240.00": pin}) is not want:
+            fails.append(f"arm (a) real vapour: residue {off}, share {share}, pin {pin}: "
+                         f"expected {'pass' if want else 'refusal'}")
     return fails
 
 
@@ -311,12 +403,12 @@ def build_probe():
     return r.returncode, r.stderr[-1500:]
 
 
-def run_census_probe():
-    names = sorted(p.stem for p in COMP.glob("*.dat"))
+def run_census_probe(names=None, lend=()):
+    names = names or sorted(p.stem for p in COMP.glob("*.dat"))
     env = dict(os.environ, CHOUPO_HOME=str(ROOT))
     out, step = [], (len(names) + 3) // 4
     for i in range(0, len(names), step):
-        r = subprocess.run([str(PROBE), "--census"] + names[i:i + step], capture_output=True,
+        r = subprocess.run([str(PROBE), "--census", *lend] + names[i:i + step], capture_output=True,
                            text=True, env=env, cwd=str(ROOT), timeout=600)
         for line in r.stdout.splitlines():
             if line.startswith("PHASEDOOR "):
@@ -326,6 +418,7 @@ def run_census_probe():
     return out
 
 
+D_ANCHOR = {}    # name/phase -> (anchor, points judged by arm (d))
 D_RESIDUE = {}   # name/phase -> worst |residue| (h, s) read by arm (d), for the census
 
 
@@ -360,6 +453,7 @@ def arm_d():
         if abs(res_h) > tol or abs(res_s) > tol:
             bad.add(f"{name}/{ph}")
         k = f"{name}/{ph}"
+        D_ANCHOR[k] = (anchor, D_ANCHOR.get(k, (anchor, 0))[1] + 1)
         D_RESIDUE[k] = max(D_RESIDUE.get(k, (0.0, 0.0)), (abs(res_h), abs(res_s)))
         if k in KNOWN_OPEN:
             continue
@@ -378,8 +472,103 @@ def num(x):
     return x if isinstance(x, (int, float)) else None
 
 
-def pins():
+def all_pins():
     return json.loads(PIN_FILE.read_text()) if PIN_FILE.exists() else {}
+
+
+def pins():
+    return {k: v for k, v in all_pins().items() if k not in ("copies", "realVapour")}
+
+
+# ---------------------------------------------------------------- arm (a), real vapour
+def judge_real(name, d, fail, pinned=None):
+    """One record's residues against the real vapour; True when all hold.
+
+    A point beyond the tolerance is KNOWN_OPEN only when its two parts are
+    pinned under `name|T` as [share, rest]: the vapour pressure's share (a
+    number of its own, see the probe) and what is left without it.
+    `pinned` None: no pin is accepted (a case's copy)."""
+    if "err" in d:
+        fail.append(f"(a) {name}: the real-vapour check could not be evaluated: {d['err']}")
+        return False
+    ok = True
+    for p in d["points"]:
+        k = f"{name}|{p['T']:.2f}"
+        pin = (pinned or {}).get(k)
+        off = num(p["resid"])
+        off = None if off is None else off - p["tie"]
+        if off is not None and abs(off) <= d["tolerance"]:
+            if pin is not None:
+                ok = False
+                fail.append(f"(a) {k}: within tolerance ({off:+.2f} J/mol) and still pinned: "
+                            "delete its realVapour pin")
+            continue
+        share = num(p.get("psatShare"))
+        rest = None if off is None or share is None else off - share
+        if pin is not None and rest is not None:
+            if abs(share - pin[0]) <= TOL_PIN and abs(rest - pin[1]) <= TOL_PIN:
+                continue
+            ok = False
+            fail.append(f"(a) {k}: the vapour pressure's share {share:.3f} and the rest {rest:.3f} "
+                        f"J/mol drifted from their pins {pin[0]:.3f} and {pin[1]:.3f}")
+            continue
+        ok = False
+        fail.append(f"(a) {name}: at T = {p['T']:.2f} K the liquid misses the real vapour "
+                    f"({d['equation']}) by {p['resid']} J/mol, {off} beyond the stated "
+                    f"{p['tie']:.2f} (tolerance {d['tolerance']}); the vapour pressure's share "
+                    f"is {share}, the rest {rest} -- not pinned")
+    return ok
+
+
+def copy_groups(recs, census):
+    """{record: [{resid, count, example}]} of the case copies that carry no
+    vaporisation block, grouped by equal residues (0.1 J/mol)."""
+    out = {}
+    for r in recs:
+        if not r.get("realCheck"):
+            continue
+        files = sorted(str(p.relative_to(ROOT)) for p in
+                       (ROOT / "tutorials").glob(f"**/components/{r['name']}.dat"))
+        if not files:
+            continue
+        rows = run_census_probe(files, ["--real", *r["realCheck"]])
+        groups, n_new, partial = {}, 0, 0
+        for c in rows:
+            d = c.get("real")
+            if not d or "err" in d:
+                partial += 1        # an overlay: no vapour pressure of its own
+            elif c["anchors"]["liquid"] == "vaporisation":
+                n_new += 1
+                census["copyJudged"].append((c["name"], d))
+            else:
+                groups.setdefault(tuple(round(p["resid"], 1) for p in d["points"]), []).append(c["name"])
+        out[r["name"]] = [{"resid": list(k), "count": len(v), "example": sorted(v)[0]}
+                          for k, v in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))]
+        census["copies"][r["name"]] = (len(files), n_new, partial, out[r["name"]])
+    return out
+
+
+def arm_a_copies(recs, fail, census):
+    got = copy_groups(recs, census)
+    census["copyGroups"] = got
+    for name, d in census["copyJudged"]:
+        judge_real(name, d, fail)
+    pinned = all_pins().get("copies", {})
+    for rec in sorted(set(got) | set(pinned)):
+        want = {tuple(g["resid"]): g["count"] for g in pinned.get(rec, [])}
+        have = {tuple(g["resid"]): g for g in got.get(rec, [])}
+        for k in sorted(set(want) | set(have)):
+            n, m = (have[k]["count"] if k in have else 0), want.get(k, 0)
+            if n > m:
+                fail.append(f"(a, copies) {rec}: {n} case copies without a vaporisation datum "
+                            f"read {list(k)} J/mol, the pin is {m} (e.g. {have[k]['example']}): "
+                            "a new copy comes with the record's block")
+            elif n < m:
+                fail.append(f"(a, copies) {rec}: {n} case copies read {list(k)} J/mol, below the "
+                            f"pin {m} -- rewrite the pins (the count only falls, and says so)")
+    tot = sum(g["count"] for v in got.values() for g in v)
+    return (f"(a, copies) {tot} stale case copies in {sum(len(v) for v in got.values())} pinned "
+            f"groups, {len(census['copyJudged'])} copies carry the datum and are judged")
 
 
 # ---------------------------------------------------------------- arm (a)
@@ -393,9 +582,26 @@ def arm_a(recs, fail, census):
             continue
         if not isinstance(r.get("sl"), (int, float)) and r.get("sl") is not None:
             census["slRefused"].append((r["name"], r["sl"].get("err", "")[:70]))
+        lo, upto = 0.0, -1.0
+        if r.get("realCheck"):
+            real = run_census_probe([r["name"]], ["--real", *r["realCheck"]])[0].get("real") \
+                or {"err": "the probe answered nothing"}
+            opened = all_pins().get("realVapour", {})
+            judge_real(r["name"], real, fail, opened)
+            census["realOpen"] += sum(k.split("|")[0] == r["name"] for k in opened)
+            got = {f"{r['name']}|{p['T']:.2f}" for p in real.get("points", [])}
+            for k in opened:
+                if k.split("|")[0] == r["name"] and k not in got:
+                    fail.append(f"(a) realVapour pin {k} matches no point of the check (stale pin)")
+            census["real"].append((r["name"], real))
+            lo = min((p["T"] for p in real.get("points", [])), default=0.0)
+            upto = max((p["T"] for p in real.get("points", [])), default=-1.0)
         for pt, d in (r.get("vl") or {}).items():
             v = num(d["resid"])
             if v is None:
+                continue
+            if lo <= d["T"] <= upto:      # judged above, against the real vapour
+                census["vl"].append((r["name"], pt, d["T"], v))
                 continue
             n_vl += 1
             census["vl"].append((r["name"], pt, d["T"], v))
@@ -436,6 +642,8 @@ def arm_a(recs, fail, census):
             fail.append(f"(a) pin {k} matches no probe row (stale pin)")
     return (f"(a) {n_vl} V-L points on {len(set(c[0] for c in census['vl']))} volatiles: "
             f"{n_ok} within {TOL_G} J/mol, {n_pinned} KNOWN_OPEN pinned; "
+            f"{len(census['real'])} records against the real vapour, {census['realOpen']} of their "
+            "points KNOWN_OPEN with the vapour pressure's share and the rest pinned apart; "
             f"{len(census['sl'])} S-L triple points read")
 
 
@@ -510,6 +718,61 @@ def arm_e(recs, fail, census):
     return f"(e) {n} phase heat capacities positive over their scanned range"
 
 
+# ---------------------------------------------------------------- arm (f)
+def arm_f(recs, fail, census):
+    by = {r["name"]: r for r in recs}
+    T = 298.15
+    for r in recs:
+        if (r.get("anchors") or {}).get("solid") == "dissolution" and r["name"] not in DISSOLUTION:
+            fail.append(f"(f) {r['name']}: a dissolution crystal that DISSOLUTION does not name")
+    judged = 0
+    for name, (phase, s_cal) in DISSOLUTION.items():
+        r = by.get(name) or {}
+        anchor = (r.get("anchors") or {}).get("solid")
+        if anchor != "dissolution":
+            fail.append(f"(f) {name}: the door anchors the crystal by '{anchor}', not 'dissolution'")
+            continue
+        t = live((COMP / f"{name}.dat").read_text())
+        phases, _ = block(t, re.search(r"^solidPhases\s*\{", t, re.M).end() - 1)
+        blk = top_level_blocks(phases)[phase]
+        ions = [(i, float(n)) for i, n in re.findall(r"ion\s+(\w+);\s*nu\s+(-?[\d.]+)", blk)]
+        if not ions:      # no dissolutionReaction: the record's own dissociation
+            body, _ = block(t, re.search(r"^dissociatesTo\s*\{", t, re.M).end() - 1)
+            ions = [(i, float(n)) for i, n in re.findall(r"(\w+)\s+([\d.]+)\s*;", body)]
+        dh = float(re.search(r"dissolutionEnthalpy\s*\{\s*value\s+(-?[\d.eE+]+)", blk).group(1))
+        lk = re.search(r"logK25\s+(-?[\d.]+)", blk)
+        h_aq = sum(n * species_hs(i)[0] for i, n in ions)
+        h, s = num(r["door298"]["solid_h"]), num(r["door298"]["solid_s"])
+        if h is None or abs(h - (h_aq - dh)) > 1e-3:
+            fail.append(f"(f) {name} ({phase}): the door's H(298.15 K) = {h} J/mol, the records say "
+                        f"Sum nu hfAq - dissolutionEnthalpy = {h_aq - dh:.3f}")
+            continue
+        if lk is None:
+            if s is not None:
+                fail.append(f"(f) {name} ({phase}): no logK25, yet the door answers S = {s:.3f} J/(mol K)")
+            census["dissolution"].append((name, phase, h, None, None))
+            judged += 1
+            continue
+        if s is None:
+            fail.append(f"(f) {name} ({phase}): has a logK25 and the door refuses its entropy: "
+                        f"{r['door298']['solid_s']}")
+            continue
+        dG = (h_aq - T * sum(n * species_hs(i)[1] for i, n in ions)) - (h - T * s)
+        want = -R_GAS * T * math.log(10.0) * float(lk.group(1))
+        if abs(dG - want) > 0.1:
+            fail.append(f"(f) {name} ({phase}): G(aq) - G(crystal) at 298.15 K = {dG:.3f} J/mol, "
+                        f"logK25 says {want:.3f}")
+        if D_ANCHOR.get(f"{name}/solid", ("", 0))[1] == 0:
+            fail.append(f"(f) {name} ({phase}): arm (d) judged no point of this crystal")
+        if abs(s - s_cal) > TOL_S_BOUND:
+            fail.append(f"(f) {name} ({phase}): S(298.15 K) = {s:.2f} J/(mol K) against the calorimetric "
+                        f"{s_cal} (> {TOL_S_BOUND})")
+        census["dissolution"].append((name, phase, h, s, s_cal))
+        judged += 1
+    return (f"(f) {judged} dissolution crystals: H against the records, G against logK25 where there is "
+            f"one, S(298.15 K) printed and bounded at {TOL_S_BOUND} J/(mol K)")
+
+
 def eos_limit_candidates(census):
     out = []
     for name, tt, tp, ps, lnr, tb, tc in census["tp"]:
@@ -521,6 +784,18 @@ def eos_limit_candidates(census):
 
 
 def print_census(census, recs):
+    print("CENSUS V-L against the REAL vapour (T_K  residue  ideal-gas residue  INT v dP  RT ln phi_sat  stated tie  | vapour pressure's share  what is left; Psat of the record and of the equation, bar):")
+    for name, d in census["real"]:
+        for p in d.get("points", []):
+            print(f"  {name:10s} {p['T']:8.2f} {p['resid']:+9.2f} {p['ideal']:+9.2f} "
+                  f"{p['vdP']:+8.2f} {p['RTlnPhi']:+9.2f} {p['tie']:+6.2f}  | "
+                  f"{p['psatShare']:+8.2f} {p['resid'] - p['tie'] - p['psatShare']:+8.2f}; "
+                  f"{p['Ps'] / 1e5:.4f} {p['PsEq'] / 1e5:.4f}")
+    for name, (n, new, part, groups) in census["copies"].items():
+        print(f"CENSUS case copies of {name}: {n} files, {new} with the datum, {part} partial (no "
+              "vapour pressure of their own), stale groups (count  residues  example):")
+        for g in groups:
+            print(f"  {g['count']:4d}  {g['resid']}  {g['example']}")
     print("CENSUS V-L (component point T_K  G_l - G_v J/mol), volatiles with a Psat law:")
     for name, pt, T, v in sorted(census["vl"]):
         print(f"  {name:28s} {pt:9s} {T:9.2f}  {v:+12.3f}")
@@ -535,6 +810,10 @@ def print_census(census, recs):
     for m, ph, a, b, d, dl in census["mineral"]:
         print(f"  {m:20s} {ph:12s} {a:+12.1f} {b:+12.1f} {d:+10.1f} {dl:+8.3f}"
               f"  {'ABOVE' if abs(dl) > TOL_LOGK else 'within'} {TOL_LOGK}")
+    print("CENSUS dissolution crystals (H298 J/mol, S298 of the anchor, S298 of USGS Bulletin 2131 with 0.2 stated, difference, J/(mol K)):")
+    for name, ph, h, s, sc in census["dissolution"]:
+        print(f"  {name:8s} {ph:16s} {h:+14.1f} " + ("  no logK25: the entropy is refused" if s is None
+              else f"{s:8.2f} {sc:8.1f} {s - sc:+7.2f}"))
     print("CENSUS triple points (T_tp, Tb, T_tp/Tb, EoS-limit candidate by `ratio` >= 0.80 with Tb >= 150 K or by a round-number `integerT`; ln(P_tp/Psat(T_tp))):")
     lnr = {c[0]: c[4] for c in census["tp"]}
     for name, tt, tb, ratio, cand, flag in sorted(eos_limit_candidates(census)):
@@ -545,7 +824,7 @@ def print_census(census, recs):
 
 
 #  THE LIST A LATER SLICE APPENDS TO.
-ARMS = [arm_a, arm_b, arm_e]
+ARMS = [arm_a, arm_a_copies, arm_b, arm_e, arm_f]
 
 
 def census_d(by):
@@ -572,7 +851,7 @@ def main():
     fails = st + cf + df
     rc, err = build_probe()
     recs = run_census_probe() if rc == 0 else []
-    census = {"nan": [], "vl": [], "sl": [], "slRefused": [], "skipped": [], "mineral": [], "tp": []}
+    census = {"real": [], "realOpen": 0, "copies": {}, "copyJudged": [], "copyGroups": {}, "nan": [], "vl": [], "sl": [], "slRefused": [], "skipped": [], "mineral": [], "tp": [], "dissolution": []}
     notes = []
     for r in recs:
         if "readErr" in r:
@@ -582,7 +861,12 @@ def main():
             notes.append(arm(recs, fails, census))
         if "--write-pins" in sys.argv:
             new = {}
+            span = {n: (min(p["T"] for p in d["points"]), max(p["T"] for p in d["points"]))
+                    for n, d in census["real"]}
             for name, pt, T, v in census["vl"]:
+                lo, hi = span.get(name, (0.0, -1.0))
+                if lo <= T <= hi:
+                    continue
                 if v != v:
                     new[f"{name}|{pt}"] = "nan"
                 elif abs(v) > TOL_G:
@@ -593,8 +877,15 @@ def main():
             for m, ph, a, b, d, dl in census["mineral"]:
                 if abs(dl) > TOL_LOGK:
                     new[f"{m}|bound"] = dl
+            n_new = len(new)
+            new["copies"] = census["copyGroups"]
+            #  [vapour pressure's share, what is left], only beyond tolerance
+            new["realVapour"] = {
+                f"{n}|{p['T']:.2f}": [p["psatShare"], p["resid"] - p["tie"] - p["psatShare"]]
+                for n, d in census["real"] for p in d.get("points", [])
+                if abs(p["resid"] - p["tie"]) > d["tolerance"]}
             PIN_FILE.write_text(json.dumps(new, indent=1, sort_keys=True) + "\n")
-            print(f"wrote {len(new)} pins to {PIN_FILE}")
+            print(f"wrote {n_new} pins and {len(new['copies'])} record(s) of copies to {PIN_FILE}")
             return 0
         if "--quiet" not in sys.argv:
             print_census(census, recs)

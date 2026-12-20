@@ -35,11 +35,11 @@ reached at xi = 0.08/0.295 = 0.27 and the constant-rate stretch is the first
 
 | | co-current | counter-current | cross-flow |
 |---|---|---|---|
-| X out [kg/kg] | 0.02359 | 0.00474 | 0.00902 |
-| Y out [kg/kg dry] | 0.03930 | 0.04214 | 0.04149 |
-| T air out [K] | 359.7 | 353.3 | 354.7 |
-| T solid out [K] | 316.1 | 315.7 | 315.7 |
-| X_c crossed at | 6.4 % | 12.4 % | 27.2 % |
+| X out [kg/kg] | 0.02318 | 0.00466 | 0.00881 |
+| Y out [kg/kg dry] | 0.03936 | 0.04215 | 0.04152 |
+| T air out [K] | 360.4 | 354.1 | 355.5 |
+| T solid out [K] | 316.3 | 315.8 | 315.8 |
+| X_c crossed at | 6.3 % | 12.1 % | 26.9 % |
 
 Profiles X(xi), Y(xi), T(xi): in the cross-flow case Y and T are the state of
 the air LEAVING the element at xi (Mujumdar Fig. 3.9), not one air stream

@@ -15,9 +15,9 @@ kpi     flash                  phaseSet         0                1e-4
 stream  feed                   T                353              1e-4
 stream  liquid                 T                353              1e-4
 stream  vapor                  T                353              1e-4
-kpi     flash                  K_ethanol        1.41953774527    1e-4
-kpi     flash                  K_water          0.646858684119   1e-4
-boundary global                 H_feeds_kW       -7437.90920127   1e-4
+kpi     flash                  K_ethanol        1.41953774485    1e-4
+kpi     flash                  K_water          0.64685868428    1e-4
+boundary global                 H_feeds_kW       -7426.48107909   1e-4
 boundary global                 Q_boundary_kW    -2.91038304567e-10 abs:0.0001
-boundary global                 H_products_kW    -7437.90920127   1e-4
+boundary global                 H_products_kW    -7426.48107909   1e-4
 boundary global                 noBoundary       false            exact

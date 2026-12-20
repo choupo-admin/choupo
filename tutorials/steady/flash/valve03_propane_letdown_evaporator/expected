@@ -1,0 +1,47 @@
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  highPressureLiquid     F                0.01               1e-4
+stream  highPressureLiquid     T                300                1e-4
+stream  suctionVapour          F                0.01               1e-4
+stream  suctionVapour          T                263.169915434      1e-4
+stream  wetPropane             F                0.01               1e-4
+stream  wetPropane             T                263.169915434      1e-4
+kpi     evaporator             F                0.01               1e-4
+kpi     evaporator             P                345000             1e-4
+kpi     evaporator             Q                129772.175097      1e-4
+kpi     evaporator             Q_kW             129.772175097      1e-4
+kpi     evaporator             Q_latent_kW      129.772175097      1e-4
+kpi     evaporator             Q_sensible_kW    -2.84217094304e-14 1e-4
+kpi     evaporator             T_in             263.169915434      1e-4
+kpi     evaporator             T_out            263.169915434      1e-4
+kpi     evaporator             Tsat             263.169915434      1e-4
+kpi     evaporator             vf_in            0.24490275784      1e-4
+kpi     evaporator             vf_out           1                  1e-4
+kpi     letdown                F                0.01               1e-4
+kpi     letdown                P_in             1380000            1e-4
+kpi     letdown                P_out            345000             1e-4
+kpi     letdown                Q_in             0.00090165862352   1e-4
+kpi     letdown                Q_out            0.0148378036779    1e-4
+kpi     letdown                T_in             300                1e-4
+kpi     letdown                T_out            263.169915434      1e-4
+kpi     letdown                dP               1035000            1e-4
+kpi     letdown                dT               -36.8300845665     1e-4
+kpi     letdown                massFlow         0.44096            1e-4
+kpi     letdown                rho_L_out        541.848037414      1e-4
+kpi     letdown                rho_V_out        7.59263469455      1e-4
+kpi     letdown                rho_in           489.054270095      1e-4
+kpi     letdown                rho_out          29.7186840838      1e-4
+kpi     letdown                vf               0.24490275784      1e-4
+kpi     letdown                volumeRatio      16.4561212978      1e-4
+kpi     letdown                x_mass_out       0.24490275784      1e-4
+boundary global               H_feeds_kW       -1206.12832073     1e-4
+boundary global               Q_boundary_kW    129.772175097      1e-4
+boundary global               H_products_kW    -1076.35614563     1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 129.772175097      1e-4
+utility evaporator             heating.steamLP.duty_kW 129.772175097      1e-4
+utility evaporator             heating.steamLP.T 263.169915434      1e-4
+utility evaporator             heating.steamLP.kg_s 0.0593651304195    1e-4
+utility evaporator             heating.steamLP.eur_h 5.60615796419      1e-4
+source  letdown                liquidDensity    idealMixing[anchoredRackett] exact

@@ -279,7 +279,7 @@
     "kpi",
     "condenser",
     "Q_sensible_kW",
-    4.26325641456e-14,
+    0.0,
     ""
    ],
    [
@@ -575,91 +575,91 @@
     "kpi",
     "hx",
     "C_cold",
-    167630.972222,
+    167170.420631,
     ""
    ],
    [
     "kpi",
     "hx",
     "C_hot",
-    125728.472222,
+    125437.937463,
     ""
    ],
    [
     "kpi",
     "hx",
     "C_r",
-    0.750031277368,
+    0.750359644899,
     ""
    ],
    [
     "kpi",
     "hx",
     "LMTD",
-    16.7498740107,
+    16.7723700316,
     ""
    ],
    [
     "kpi",
     "hx",
     "NTU",
-    1.00522927337,
+    1.00691560408,
     ""
    ],
    [
     "kpi",
     "hx",
     "Nu_shell",
-    195.283521062,
+    195.17471154,
     ""
    ],
    [
     "kpi",
     "hx",
     "Nu_tube",
-    416.603846461,
+    416.162889926,
     ""
    ],
    [
     "kpi",
     "hx",
     "Pr_shell",
-    3.16405821902,
+    3.15877224506,
     ""
    ],
    [
     "kpi",
     "hx",
     "Pr_tube",
-    5.87094963164,
+    5.85675381464,
     ""
    ],
    [
     "kpi",
     "hx",
     "Q",
-    1888394.47754,
+    1885219.36354,
     ""
    ],
    [
     "kpi",
     "hx",
     "Q_kW",
-    1888.39447754,
+    1885.21936354,
     ""
    ],
    [
     "kpi",
     "hx",
     "R_inner",
-    7.48332688451e-05,
+    7.49125604392e-05,
     ""
    ],
    [
     "kpi",
     "hx",
     "R_outer",
-    0.000134514326001,
+    0.000134589317476,
     ""
    ],
    [
@@ -694,7 +694,7 @@
     "kpi",
     "hx",
     "T_cold_out",
-    311.297345382,
+    311.278346158,
     ""
    ],
    [
@@ -708,21 +708,21 @@
     "kpi",
     "hx",
     "T_hot_out",
-    314.937997222,
+    314.963328782,
     ""
    ],
    [
     "kpi",
     "hx",
     "U",
-    4132.24602727,
+    4129.61325181,
     ""
    ],
    [
     "kpi",
     "hx",
     "UA",
-    126385.940774,
+    126305.416575,
     ""
    ],
    [
@@ -757,7 +757,7 @@
     "kpi",
     "hx",
     "effectiveness",
-    0.500654159493,
+    0.500970015313,
     ""
    ],
    [
@@ -778,14 +778,14 @@
     "kpi",
     "hx",
     "h_inner",
-    15868.6105569,
+    15851.8143425,
     ""
    ],
    [
     "kpi",
     "hx",
     "h_outer",
-    7434.15240391,
+    7430.01018769,
     ""
    ],
    [
@@ -799,7 +799,7 @@
     "stream",
     "coldOut",
     "T",
-    311.297345382,
+    311.278346158,
     ""
    ],
    [
@@ -813,7 +813,7 @@
     "stream",
     "hotOut",
     "T",
-    314.937997222,
+    314.963328782,
     ""
    ],
    [
@@ -848,14 +848,42 @@
     "boundary",
     "global",
     "H_products_kW",
-    11660.2416486,
+    11660.2416512,
     ""
    ],
    [
     "kpi",
     "hx",
     "H_closure_gap_kW",
-    -2.61154150394e-06,
+    -2.32989805227e-09,
+    ""
+   ],
+   [
+    "kpi",
+    "hx",
+    "UA_segments",
+    112390.733546,
+    ""
+   ],
+   [
+    "kpi",
+    "hx",
+    "dT_min_segments",
+    14.9633287825,
+    ""
+   ],
+   [
+    "kpi",
+    "hx",
+    "profile_residual",
+    2.90430149512e-12,
+    ""
+   ],
+   [
+    "kpi",
+    "hx",
+    "profile_segmentwise",
+    1.0,
     ""
    ]
   ],
@@ -1300,7 +1328,7 @@
     "boundary",
     "global",
     "H_feeds_kW",
-    -8114.08370112,
+    -8112.77647513,
     ""
    ],
    [
@@ -1314,7 +1342,7 @@
     "boundary",
     "global",
     "H_products_kW",
-    -8114.08370112,
+    -8112.77647513,
     ""
    ]
   ],
@@ -6062,14 +6090,14 @@
     "kpi",
     "splitter",
     "Q_condenser_kW",
-    -10152.968018,
+    -10526.224954,
     ""
    ],
    [
     "kpi",
     "splitter",
     "Q_reboiler_kW",
-    9762.21885039,
+    10125.6001184,
     ""
    ],
    [
@@ -6083,14 +6111,14 @@
     "kpi",
     "splitter",
     "T_bottom",
-    335.085238048,
+    335.085203347,
     ""
    ],
    [
     "kpi",
     "splitter",
     "T_top",
-    319.767242057,
+    319.767242477,
     ""
    ],
    [
@@ -6118,77 +6146,77 @@
     "kpi",
     "splitter",
     "x_B_HK",
-    0.982482074068,
+    0.982479883087,
     ""
    ],
    [
     "kpi",
     "splitter",
     "x_D_LK",
-    0.924342416452,
+    0.924335820102,
     ""
    ],
    [
     "utility",
     "splitter",
     "heating.steamLP.duty_kW",
-    9762.21885039,
+    10125.6001184,
     ""
    ],
    [
     "utility",
     "splitter",
     "heating.steamLP.T",
-    335.085238048,
+    335.085203347,
     ""
    ],
    [
     "utility",
     "splitter",
     "heating.steamLP.kg_s",
-    4.46579087392,
+    4.63202201206,
     ""
    ],
    [
     "utility",
     "splitter",
     "heating.steamLP.eur_h",
-    421.727854337,
+    437.425925113,
     ""
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.duty_kW",
-    -10152.968018,
+    -10526.224954,
     ""
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.T",
-    319.767242057,
+    319.767242477,
     ""
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.kg_s",
-    242.893971723,
+    251.823563493,
     ""
    ],
    [
     "utility",
     "splitter",
     "cooling.coolingWater.eur_h",
-    14.6202739459,
+    15.1577639338,
     ""
    ],
    [
     "stream",
     "bottoms",
     "T",
-    335.085238048,
+    335.085203347,
     ""
    ],
    [
@@ -6209,21 +6237,21 @@
     "boundary",
     "global",
     "H_feeds_kW",
-    -17635.8745491,
+    -17713.3254781,
     ""
    ],
    [
     "boundary",
     "global",
     "Q_boundary_kW",
-    -390.749167616,
+    -400.624835634,
     ""
    ],
    [
     "boundary",
     "global",
     "H_products_kW",
-    -18026.6237167,
+    -18113.9503137,
     ""
    ],
    [
@@ -6251,42 +6279,42 @@
     "stream",
     "distillate",
     "nButane",
-    0.00011286774745,
+    0.000117660685922,
     ""
    ],
    [
     "stream",
     "bottoms",
     "isoButane",
-    0.00414787677173,
+    0.00415089214054,
     ""
    ],
    [
     "stream",
     "distillate",
     "isoButane",
-    0.924342416452,
+    0.924335820102,
     ""
    ],
    [
     "stream",
     "bottoms",
     "nButane",
-    0.982482074068,
+    0.982479883087,
     ""
    ],
    [
     "kpi",
     "splitter",
     "refluxSubcooling_K",
-    26.4026705028,
+    26.4027288896,
     ""
    ],
    [
     "boundary",
     "global",
     "residual_denom_kW",
-    19915.1868684,
+    20651.8250724,
     ""
    ],
    [
@@ -6321,14 +6349,14 @@
     "stream",
     "boilup",
     "F",
-    0.53724454662,
+    0.537527909718,
     ""
    ],
    [
     "stream",
     "boilup",
     "T",
-    335.085238048,
+    335.085203347,
     ""
    ],
    [
@@ -6356,7 +6384,7 @@
     "stream",
     "overhead",
     "T",
-    319.767242057,
+    319.767242477,
     ""
    ],
    [
@@ -6377,42 +6405,42 @@
     "stream",
     "sumpLiquid",
     "F",
-    0.623546602453,
+    0.623829965552,
     ""
    ],
    [
     "stream",
     "sumpLiquid",
     "T",
-    334.938680455,
+    334.938625601,
     ""
    ],
    [
     "kpi",
     "splitter",
     "Q_condenserCondensing_kW",
-    -8332.02398618,
+    -8705.27698807,
     ""
    ],
    [
     "kpi",
     "splitter",
     "Q_condenserSubcooling_kW",
-    -1820.94403183,
+    -1820.94796592,
     ""
    ],
    [
     "kpi",
     "splitter",
     "V_boilup_kmol_h",
-    1934.08036783,
+    1935.10047499,
     ""
    ],
    [
     "kpi",
     "splitter",
     "boilupRatio",
-    6.22516510681,
+    6.22844849439,
     ""
    ],
    [
@@ -6433,7 +6461,14 @@
     "kpi",
     "splitter",
     "refluxInternalToExternal",
-    1.22222115332,
+    1.2107821657,
+    ""
+   ],
+   [
+    "kpi",
+    "splitter",
+    "Q_reboiler_ownEnvelope_kW",
+    10125.6001184,
     ""
    ]
   ]
@@ -6834,7 +6869,7 @@
      {
       "unit": "steamTurbine",
       "law": "secondLaw",
-      "value": "-1.387779e-14",
+      "value": "-2.775558e-14",
       "units": "W/K",
       "tolerance": "2.589804e-03",
       "outcome": "HOLDS",
@@ -7087,9 +7122,9 @@
     {
      "unit": "hx",
      "law": "secondLaw",
-     "value": "3.219334e+02",
+     "value": "3.218147e+02",
      "units": "W/K",
-     "tolerance": "1.438570e+00",
+     "tolerance": "1.438569e+00",
      "outcome": "HOLDS",
      "reason": "",
      "detail": ""
@@ -7162,9 +7197,9 @@
     {
      "unit": "hx",
      "law": "secondLaw",
-     "value": "3.202770e+02",
+     "value": "3.201461e+02",
      "units": "W/K",
-     "tolerance": "1.438553e+00",
+     "tolerance": "1.438552e+00",
      "outcome": "HOLDS",
      "reason": "",
      "detail": ""
@@ -7240,7 +7275,7 @@
       "law": "secondLaw",
       "value": "6.229859e+00",
       "units": "W/K",
-      "tolerance": "6.497094e-02",
+      "tolerance": "6.505453e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7315,7 +7350,7 @@
       "law": "secondLaw",
       "value": "3.293161e+00",
       "units": "W/K",
-      "tolerance": "6.507943e-02",
+      "tolerance": "6.516302e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7390,7 +7425,7 @@
       "law": "secondLaw",
       "value": "1.116382e+00",
       "units": "W/K",
-      "tolerance": "6.520024e-02",
+      "tolerance": "6.528383e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7465,7 +7500,7 @@
       "law": "secondLaw",
       "value": "4.290712e-02",
       "units": "W/K",
-      "tolerance": "6.533685e-02",
+      "tolerance": "6.542044e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7540,7 +7575,7 @@
       "law": "secondLaw",
       "value": "0.000000e+00",
       "units": "W/K",
-      "tolerance": "6.564546e-02",
+      "tolerance": "6.572905e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7617,7 +7652,7 @@
       "law": "secondLaw",
       "value": "4.310241e+00",
       "units": "W/K",
-      "tolerance": "6.475614e-02",
+      "tolerance": "6.483973e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7692,7 +7727,7 @@
       "law": "secondLaw",
       "value": "4.914908e+00",
       "units": "W/K",
-      "tolerance": "6.490325e-02",
+      "tolerance": "6.498684e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7767,7 +7802,7 @@
       "law": "secondLaw",
       "value": "0.000000e+00",
       "units": "W/K",
-      "tolerance": "6.676556e-02",
+      "tolerance": "6.684915e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""

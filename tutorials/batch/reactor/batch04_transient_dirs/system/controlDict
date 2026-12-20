@@ -7,7 +7,7 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoBatch;
-description   "Adiabatic batch esterification with OpenFOAM-style REAL-TIME instant dirs: scrub 0/ 30/ 60/ ... s to watch conversion climb to ~0.22 while T rises only 320 -> 322 K (the runaway of the old exotherm is gone; replacement case planned)";
+description   "Adiabatic batch esterification with OpenFOAM-style REAL-TIME instant dirs: scrub 0/ 30/ 60/ ... s to watch conversion climb to ~0.22 while T rises only 320 -> 322.6 K (the runaway of the old exotherm is gone; replacement case planned)";
 
 verbosity     3;
 

@@ -29,6 +29,8 @@ Description
 #include "thermo/ThermoPackage.H"
 #include "thermo/ThermoPackageBuilder.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
+#include "thermo/liquidProperty/PureFluidLeaf.H"
+#include "thermo/pureFluid/PureFluidModel.H"
 #include "thermo/transport/LiquidConductivityModel.H"
 #include "thermo/transport/LiquidViscosityModel.H"
 #include "thermo/vaporPressure/VaporPressureModel.H"
@@ -111,10 +113,11 @@ struct Formulation
     const char* property;
     double      uncertainty;
     const char* citation;
-    double (*evaluate)(const Database& db, double T);
+    //  `record` is the component whose law is being checked.
+    double (*evaluate)(const Database& db, const std::string& record, double T);
 };
 
-double iapwsConductivity(const Database& db, double T)
+double iapwsConductivity(const Database& db, const std::string&, double T)
 {
     //  The saturated liquid, through the package: water on IF97 with the
     //  IAPWS 2011 conductivity (src/thermo/iapws/IAPWSTransport.cpp), the
@@ -135,6 +138,37 @@ double iapwsConductivity(const Database& db, double T)
     return pk->thermalConductivityLiquid(T, { 1.0 });
 }
 
+//  Liquid water's isobaric heat capacity from the tree's IAPWS-95 kernel, ON THE
+//  ISOBAR THE ENGINE'S LIQUID SURFACE LIVES ON: the base liquid enthalpy is a
+//  fixed-pressure function at P_ref = psat(298.15 K), psat the record's own
+//  vapour-pressure law (ThermoPackage::liquidPressureLegAt); the pressure term
+//  is added by the package from there.  Above 298 K that pressure lies below
+//  psat(T), so the liquid is the kernel's metastable root (s_molarLiquid), and
+//  cp = T (ds/dT)_P by a central difference (the kernel has no liquid-branch cp).
+double iapwsHeatCapacity(const Database& db, const std::string& record, double T)
+{
+    //  The record under check, in a package of its own that declares no
+    //  pure-fluid method: the package then answers with the record's law, and
+    //  the saturation curve keeps its one home (ThermoPackage::Psat).
+    static std::string of;
+    static double Pref = 0.0;
+    if (of != record)
+    {
+        const DictPtr d = Dictionary::fromString(
+            "recordType thermophysicalPropertySystem;\nschemaVersion 1;\n"
+            "components ( " + record + " );\n"
+            "equilibrium { formulation gammaPhi; liquid { activityModel { model ideal; } }"
+            " vapour { fugacityModel idealGas; } }\n",
+            "<record-law check: IAPWS-95 isobar>");
+        Pref = ThermoPackageBuilder::build(d, db).Psat(0, 298.15);
+        of = record;
+    }
+    static const std::string equation = "IAPWS95";
+    const PureFluidModel& pm = liquidProperty::referenceFluidModel(equation, 18.015268);
+    const double d = 0.01;
+    return T * (pm.s_molarLiquid(T + d, Pref) - pm.s_molarLiquid(T - d, Pref)) / (2.0 * d);
+}
+
 const std::vector<Formulation>& formulations()
 {
     static const std::vector<Formulation> f = {
@@ -142,6 +176,19 @@ const std::vector<Formulation>& formulations()
           "IAPWS R15-11 (2011), background conductivity on the IF97 saturated-liquid"
           " density; its estimated uncertainty on the saturated-liquid line, Sec. 2.5",
           &iapwsConductivity },
+        //  IAPWS R6-95(2018) Sec. 6 and Fig. 3 (read in the release, 2026-12-19): the
+        //  estimated uncertainty of the isobaric heat capacity is 0.1 % in the liquid
+        //  between the saturation curve and 20 MPa, from the triple-point temperature
+        //  up to the critical region (0.2 % in the gas); no statistical meaning
+        //  ("the range of possible values as judged by IAPWS").  Above 298 K the
+        //  compared isobar (3.17 kPa) lies below psat(T): the liquid is the metastable
+        //  continuation, where the release states no tolerance of its own; its
+        //  smooth continuation is taken at the stable liquid's figure.
+        { "IAPWS-95", "liquidHeatCapacity", 0.001,
+          "IAPWS R6-95(2018), Sec. 6 and Fig. 3: estimated uncertainty of the isobaric heat"
+          " capacity of the liquid at pressures up to 20 MPa, 0.1 %; the isobar compared is the"
+          " one the liquid surface lives on, P_ref = psat(298.15 K)",
+          &iapwsHeatCapacity },
     };
     return f;
 }
@@ -167,6 +214,53 @@ Dimensions dimsOf(const std::string& property)
     if (property == "liquidThermalConductivity") return Dims::thermalCond;
     if (property == "surfaceTension")            return Dims::surfaceTension;
     return Dims::molarHeatCap;
+}
+
+//  THE CHECKS OF A VAPORISATION DATUM
+//  (`standardThermochemistry { vaporisation { dH_298; checks { ... } } }`):
+//  named entries, each `{ value; tolerance; }` in SI with an ABSOLUTE
+//  tolerance, the liquid's number at 298.15 K that the engine DERIVES through
+//  the datum.  `realVapour` names an equation of state and is evaluated by
+//  bin/curate/check_phase_transitions arm (a); any other name is refused.
+void vaporisationChecks(const std::string& rec, const Component& c, const DictPtr& d,
+                        std::ostream& os, long& checked, long& failed)
+{
+    if (!d->found("standardThermochemistry")) return;
+    const DictPtr th = d->subDict("standardThermochemistry");
+    if (!th->found("vaporisation")) return;
+    const DictPtr v = th->subDict("vaporisation");
+    const DictPtr cks = v->found("checks") ? v->subDict("checks") : nullptr;
+    if (!cks || cks->keys().empty())
+    {
+        os << rec << "\tvaporisation\tdH_298\t-\tnotEvaluable\t\t\t\t\t"
+           << "a vaporisation datum comes with its `checks`\n";
+        ++failed;
+        return;
+    }
+    for (const auto& name : cks->keys())
+    {
+        if (name == "realVapour") continue;
+        try
+        {
+            const DictPtr ck = cks->subDict(name);
+            double e = 0.0;
+            if      (name == "liquidHf298") e = c.h_formation(298.15, "liquid");
+            else if (name == "liquidS298")  e = c.s_formation(298.15, "liquid");
+            else throw std::runtime_error("no such check of a vaporisation datum (known:"
+                                          " liquidHf298, liquidS298, realVapour)");
+            const double val = ck->lookupScalar("value");
+            const double tol = ck->lookupScalar("tolerance");
+            os << rec << "\tvaporisation\t" << name << "\tdH_298\tcheckedAbs\t298.15\t"
+               << g(val) << "\t" << g(e) << "\t" << g(e - val) << "\t" << g(tol) << "\n";
+            ++checked;
+        }
+        catch (const std::exception& ex)
+        {
+            os << rec << "\tvaporisation\t" << name << "\tdH_298\tnotEvaluable\t\t\t\t\t"
+               << ex.what() << "\n";
+            ++failed;
+        }
+    }
 }
 
 } // namespace
@@ -207,6 +301,8 @@ int run(const std::string& outPath)
             ++notLoaded;
             continue;
         }
+        vaporisationChecks(rec, *c, Dictionary::fromFile((compDir / (rec + ".dat")).string()),
+                           os, checked, failed);
         for (const char* p : properties)
         {
             const recordLaws::Block* blk = c->recordLaws(p);
@@ -248,7 +344,7 @@ int run(const std::string& outPath)
                         for (int k = 0; k <= 10; ++k)
                         {
                             const double T = L.softLo + (L.softHi - L.softLo) * k / 10.0;
-                            const double v = F->evaluate(db, T);
+                            const double v = F->evaluate(db, rec, T);
                             const double e = evaluate(*c, p, L, T);
                             if (std::abs((e - v) / v) >= std::abs(worst))
                             { worst = (e - v) / v; Tw = T; vw = v; ew = e; }

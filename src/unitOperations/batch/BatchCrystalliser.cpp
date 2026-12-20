@@ -177,36 +177,24 @@ void BatchCrystalliser::initialise(const DictPtr&       unitDict,
                   << " with no seed --- B0 starts at 0 (M_T=0); add a seed for"
                   << " secondary nucleation.\n";
 
-    // ---- Heat of crystallisation, resolved ONCE through the SAME shared
-    //      resolver the steady crystalliser reads (never a second source).
-    //      T is fixed by the isothermal model, so the per-mol value is a
-    //      constant of the campaign; the source travels into every duty
-    //      record's basis.
-    //
-    //      AT SATURATION, not at the charge.  This passed the CHARGE molality
-    //      where the steady unit passes sat.m_sat, and hardcoded mixedSolvent
-    //      false where the steady unit passes sat.mixedSolvent.  Both were
-    //      invisible until a batch case declared an electrolyte package: the
-    //      first one announced "** EXTRAPOLATED: m_sat 7.600000 > fit window
-    //      6.000000 **" quoting the supersaturated charge as though it were
-    //      the saturation, and a drowning-out batch would have dropped the
-    //      mixed-solvent term without a word.
-    //
-    //      The crystal leaves a SATURATED solution -- that is what saturation
-    //      means -- so L2_bar is evaluated at m_sat, which is also what the
-    //      sibling does.  Both values come from the shared resolver above, so
-    //      there is nothing left here to disagree with it.
+    // ---- Heat of crystallisation, through the SAME shared resolver the
+    //      steady crystalliser reads (never a second source).  It depends on
+    //      the molalities the crop moves the liquor between, so each duty
+    //      segment resolves its own (closeSegment_); the line printed here is
+    //      the value for the whole crop, from the charge to saturation.
+    useElec_      = sat.useElec;
+    mixedSolvent_ = sat.mixedSolvent;
+    dHcrystConst_ = unitDict->found("operation")
+        ? unitDict->subDict("operation")->lookupScalarOrDefault("dHcryst", 0.0)
+        : 0.0;
     {
-        const scalar dHconst =
-            unitDict->found("operation")
-                ? unitDict->subDict("operation")
-                          ->lookupScalarOrDefault("dHcryst", 0.0)
-                : 0.0;
-        dHcrystPerMol_ = crystallisationHeatPerMol(
-            thermo, iSolute_, sat.useElec, sat.mixedSolvent, sat.m_sat,
-            T_, dHconst, dHcrystSource_);
-        std::cout << "  [BatchCrystalliser] dH_cryst = " << dHcrystPerMol_
-                  << " J/mol  [" << dHcrystSource_ << "]\n";
+        std::string source;
+        //  m_sat is per kg of the whole solvent; the heat reads mol per kg water.
+        const scalar mSatWater = sat.m_sat * solventMass_() / (state_.n[iSolv_] * MW_solv_);
+        const scalar dH = crystallisationHeatPerMol(thermo, iSolute_, useElec_,
+            mixedSolvent_, molality_(), mSatWater, T_, dHcrystConst_, source);
+        std::cout << "  [BatchCrystalliser] dH_cryst = " << dH
+                  << " J/mol  [" << source << "]\n";
     }
 
     //  The gaps the saturation left, in the resolver's words -- the same list
@@ -226,6 +214,7 @@ void BatchCrystalliser::noteTimeAdvanced(scalar t)
         timeSeen_    = true;
         segStart_    = t;
         segMu3Start_ = mu3_;
+        segMolalityStart_ = molality_();
     }
 }
 
@@ -245,14 +234,18 @@ void BatchCrystalliser::closeSegment_(scalar t)
     er.T_service_K = T_;   // isothermal: the coolant serves at the held T
     // Crystallisation RELEASES the dissolution endotherm: the jacket must
     // remove it to hold T, so the heat ADDED is negative for dH_soln > 0.
-    er.E_kJ    = -dHcrystPerMol_ * dnCryst;   // J/mol * kmol = kJ
+    std::string source;
+    const scalar dHcryst = crystallisationHeatPerMol(*thermo_, iSolute_, useElec_,
+        mixedSolvent_, segMolalityStart_, molality_(), T_, dHcrystConst_, source);
+    er.E_kJ    = -dHcryst * dnCryst;   // J/mol * kmol = kJ
     er.E_valid = true;
     er.basis   = "isothermal crystallisation: Q = -dH_cryst*dn_cryst,"
                  " n_cryst = V*rho_c*k_v*mu3/MW (state difference);"
-                 " dH_cryst from " + dHcrystSource_;
+                 " dH_cryst from " + source;
     energyLog_.push_back(std::move(er));
     segStart_    = t;
     segMu3Start_ = mu3_;
+    segMolalityStart_ = molality_();
 }
 
 std::vector<SimulationResult::EnergyRecord>
@@ -279,12 +272,6 @@ scalar BatchCrystalliser::vesselEnthalpy(bool& ok, std::string& why) const
     if (nCryst > 0.0)
     {
         const Component& sol = thermo_->comp(iSolute_);
-        if (!sol.hasGibbsData())
-        {
-            ok  = false;
-            why = "no formation datum for crystal '" + sol.name() + "'";
-            return 0.0;
-        }
         try
         {
             H += nCryst * PurePhase::of(sol, "solid").h(state_.T);   // kmol*J/mol
@@ -298,6 +285,11 @@ scalar BatchCrystalliser::vesselEnthalpy(bool& ok, std::string& why) const
         }
     }
     return H;
+}
+
+scalar BatchCrystalliser::molality_() const
+{
+    return 1000.0 * state_.n[iSolute_] / (state_.n[iSolv_] * MW_solv_);   // mol/kg water
 }
 
 //  The SAME solvent the resolver measured c_sat_ against: water, plus the

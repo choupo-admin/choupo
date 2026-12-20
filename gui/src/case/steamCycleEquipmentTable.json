@@ -2634,35 +2634,35 @@
    "283.15": {
     "coolant_T_K": 283.15,
     "rc": 2,
-    "message": "ERROR: phaseChanger(geometry): the geometry demands 319400 kW but the feed can give (take) at most 239208 kW as condensation to saturated liquid -- the phase this model assumes is EXHAUSTED (the film flux x area is not bounded by the latent heat).  The area that already exhausts it is 1996.38 m2 (given 2665.64 m2).  Beyond it the outlet would leave the saturated state and its temperature would be set by the coolant, which this model carries only as a film coefficient and an inlet temperature (no flow, no heat capacity).  Reduce the area (nTubes / tubeL / charLength) or raise the feed flow; to subcool the condensate use a heatExchanger with the coolant as a stream, or a heater after this condenser."
+    "message": "ERROR: phaseChanger(geometry): the geometry demands 319398 kW but the feed can give (take) at most 239208 kW as condensation to saturated liquid -- the phase this model assumes is EXHAUSTED (the film flux x area is not bounded by the latent heat).  The area that already exhausts it is 1996.39 m2 (given 2665.64 m2).  Beyond it the outlet would leave the saturated state and its temperature would be set by the coolant, which this model carries only as a film coefficient and an inlet temperature (no flow, no heat capacity).  Reduce the area (nTubes / tubeL / charLength) or raise the feed flow; to subcool the condensate use a heatExchanger with the coolant as a stream, or a heater after this condenser."
    },
    "288.15": {
     "coolant_T_K": 288.15,
     "rc": 2,
-    "message": "ERROR: phaseChanger(geometry): the geometry demands 279843 kW but the feed can give (take) at most 239208 kW as condensation to saturated liquid -- the phase this model assumes is EXHAUSTED (the film flux x area is not bounded by the latent heat).  The area that already exhausts it is 2278.57 m2 (given 2665.64 m2).  Beyond it the outlet would leave the saturated state and its temperature would be set by the coolant, which this model carries only as a film coefficient and an inlet temperature (no flow, no heat capacity).  Reduce the area (nTubes / tubeL / charLength) or raise the feed flow; to subcool the condensate use a heatExchanger with the coolant as a stream, or a heater after this condenser."
+    "message": "ERROR: phaseChanger(geometry): the geometry demands 279842 kW but the feed can give (take) at most 239208 kW as condensation to saturated liquid -- the phase this model assumes is EXHAUSTED (the film flux x area is not bounded by the latent heat).  The area that already exhausts it is 2278.58 m2 (given 2665.64 m2).  Beyond it the outlet would leave the saturated state and its temperature would be set by the coolant, which this model carries only as a film coefficient and an inlet temperature (no flow, no heat capacity).  Reduce the area (nTubes / tubeL / charLength) or raise the feed flow; to subcool the condensate use a heatExchanger with the coolant as a stream, or a heater after this condenser."
    },
    "293.15": {
     "coolant_T_K": 293.15,
     "rc": 0,
-    "Q_kW": -239201.629147,
-    "Q_UAdT_kW": 239201.629174,
+    "Q_kW": -239200.965251,
+    "Q_UAdT_kW": 239200.965278,
     "Q_capacity_kW": 239207.949612,
-    "U_overall": 3477.08787572,
-    "h_condensation": 10504.2990678,
-    "R_film": 9.51991173843e-05,
+    "U_overall": 3477.07822518,
+    "h_condensation": 10504.2109929,
+    "R_film": 9.51999156027e-05,
     "R_wall": 4.35883467862e-05,
     "R_coolant": 0.00014880952381,
     "resistance_shares": {
-     "R_film": 0.33101569683600024,
-     "R_wall": 0.15156051213288585,
-     "R_coolant": 0.5174237910311138
+     "R_film": 0.3310175535804042,
+     "R_wall": 0.15156009148156202,
+     "R_coolant": 0.5174223549380339
     },
-    "T_wall": 310.414844655,
+    "T_wall": 310.414796737,
     "Tsat": 318.957548207,
-    "dT_film": 8.54270355244,
+    "dT_film": 8.54275147046,
     "area": 2665.64136657,
     "controllingResistanceCode": 1,
-    "vf_out": 2.64225229809e-05,
+    "vf_out": 2.91979230081e-05,
     "vf_in": 1,
     "laws": {
      "mass": "HOLDS",
@@ -2675,25 +2675,25 @@
    "298.15": {
     "coolant_T_K": 298.15,
     "rc": 0,
-    "Q_kW": -197342.893185,
-    "Q_UAdT_kW": 197342.893237,
+    "Q_kW": -197342.496142,
+    "Q_UAdT_kW": 197342.496194,
     "Q_capacity_kW": 239207.949612,
-    "U_overall": 3557.94198468,
-    "h_condensation": 11278.600109,
-    "R_film": 8.86634857464e-05,
+    "U_overall": 3557.93482631,
+    "h_condensation": 11278.5281765,
+    "R_film": 8.86640512266e-05,
     "R_wall": 4.35883467862e-05,
     "R_coolant": 0.00014880952381,
     "resistance_shares": {
-     "R_film": 0.31545953844442265,
-     "R_wall": 0.15508480907303365,
-     "R_coolant": 0.5294556524825437
+     "R_film": 0.3154609156999207,
+     "R_wall": 0.1550844970514397,
+     "R_coolant": 0.5294545872486397
     },
-    "T_wall": 312.393608655,
+    "T_wall": 312.393579998,
     "Tsat": 318.957548207,
-    "dT_film": 6.56393955183,
+    "dT_film": 6.56396820914,
     "area": 2665.64136657,
     "controllingResistanceCode": 1,
-    "vf_out": 0.175015670662,
+    "vf_out": 0.175017330486,
     "vf_in": 1,
     "laws": {
      "mass": "HOLDS",
@@ -2706,25 +2706,25 @@
    "303.15": {
     "coolant_T_K": 303.15,
     "rc": 0,
-    "Q_kW": -154063.332083,
-    "Q_UAdT_kW": 154063.332202,
+    "Q_kW": -154063.126121,
+    "Q_UAdT_kW": 154063.12624,
     "Q_capacity_kW": 239207.949612,
-    "U_overall": 3656.22616799,
-    "h_condensation": 12329.2118029,
-    "R_film": 8.11081856642e-05,
+    "U_overall": 3656.2212801,
+    "h_condensation": 12329.1562222,
+    "R_film": 8.11085513055e-05,
     "R_wall": 4.35883467862e-05,
     "R_coolant": 0.00014880952381,
     "resistance_shares": {
-     "R_film": 0.2965498708627439,
-     "R_wall": 0.15936885413864602,
-     "R_coolant": 0.54408127499861
+     "R_film": 0.2965508112809539,
+     "R_wall": 0.15936864108392282,
+     "R_coolant": 0.5440805476351233
     },
-    "T_wall": 314.269821831,
+    "T_wall": 314.269806965,
     "Tsat": 318.957548207,
-    "dT_film": 4.68772637585,
+    "dT_film": 4.68774124156,
     "area": 2665.64136657,
     "controllingResistanceCode": 1,
-    "vf_out": 0.355944637645,
+    "vf_out": 0.355945498663,
     "vf_in": 1,
     "laws": {
      "mass": "HOLDS",
@@ -2737,25 +2737,25 @@
    "308.15": {
     "coolant_T_K": 308.15,
     "rc": 0,
-    "Q_kW": -109024.843806,
-    "Q_UAdT_kW": 109024.844168,
+    "Q_kW": -109024.760812,
+    "Q_UAdT_kW": 109024.761174,
     "Q_capacity_kW": 239207.949612,
-    "U_overall": 3784.39599214,
-    "h_condensation": 13918.8357031,
-    "R_film": 7.18450897282e-05,
+    "U_overall": 3784.39311131,
+    "h_condensation": 13918.7967332,
+    "R_film": 7.18452908803e-05,
     "R_wall": 4.35883467862e-05,
     "R_coolant": 0.00014880952381,
     "resistance_shares": {
-     "R_film": 0.2718902696215589,
-     "R_wall": 0.16495556488123056,
-     "R_coolant": 0.5631541654972105
+     "R_film": 0.27189082388680635,
+     "R_wall": 0.1649554393106837,
+     "R_coolant": 0.5631537368025098
     },
-    "T_wall": 316.019081021,
+    "T_wall": 316.019075031,
     "Tsat": 318.957548207,
-    "dT_film": 2.93846718619,
+    "dT_film": 2.93847317644,
     "area": 2665.64136657,
     "controllingResistanceCode": 1,
-    "vf_out": 0.544226749365,
+    "vf_out": 0.544227096318,
     "vf_in": 1,
     "laws": {
      "mass": "HOLDS",
@@ -2768,25 +2768,25 @@
    "313.15": {
     "coolant_T_K": 313.15,
     "rc": 0,
-    "Q_kW": -61562.7010287,
-    "Q_UAdT_kW": 61562.7010288,
+    "Q_kW": -61562.6823328,
+    "Q_UAdT_kW": 61562.6823329,
     "Q_capacity_kW": 239207.949612,
-    "U_overall": 3976.7026912,
-    "h_condensation": 16930.0010999,
-    "R_film": 5.90667415849e-05,
+    "U_overall": 3976.70148352,
+    "h_condensation": 16929.9792112,
+    "R_film": 5.90668179519e-05,
     "R_wall": 4.35883467862e-05,
     "R_coolant": 0.00014880952381,
     "resistance_shares": {
-     "R_film": 0.23489087022058303,
-     "R_wall": 0.17333789596926866,
-     "R_coolant": 0.5917712338101484
+     "R_film": 0.23489110257562756,
+     "R_wall": 0.17333784332849758,
+     "R_coolant": 0.5917710540958748
     },
-    "T_wall": 317.593408155,
+    "T_wall": 317.593406805,
     "Tsat": 318.957548207,
-    "dT_film": 1.3641400522,
+    "dT_film": 1.36414140161,
     "area": 2665.64136657,
     "controllingResistanceCode": 1,
-    "vf_out": 0.742640879381,
+    "vf_out": 0.742640957539,
     "vf_in": 1,
     "laws": {
      "mass": "HOLDS",
@@ -2895,8 +2895,8 @@
      "drain": 6.70637614124701e-08
     },
     "Q_kW": {
-     "condenser": -232398.575451,
-     "airCooler": -11952.7672518
+     "condenser": -229412.554387,
+     "airCooler": -11800.9149335
     },
     "laws": {
      "mass": "HOLDS",
@@ -2996,8 +2996,8 @@
      "drain": 1.3412956078952948e-07
     },
     "Q_kW": {
-     "condenser": -219708.769506,
-     "airCooler": -23905.7657114
+     "condenser": -216887.383084,
+     "airCooler": -23602.0581376
     },
     "laws": {
      "mass": "HOLDS",
@@ -3097,8 +3097,8 @@
      "drain": 2.682611595598837e-07
     },
     "Q_kW": {
-     "condenser": -194329.157616,
-     "airCooler": -47811.762631
+     "condenser": -191837.040478,
+     "airCooler": -47204.3445461
     },
     "laws": {
      "mass": "HOLDS",
@@ -3198,8 +3198,8 @@
      "drain": 5.365243571091582e-07
     },
     "Q_kW": {
-     "condenser": -143569.933835,
-     "airCooler": -95623.7564704
+     "condenser": -141736.355264,
+     "airCooler": -94408.9173631
     },
     "laws": {
      "mass": "HOLDS",
@@ -3299,8 +3299,8 @@
      "drain": 8.047875546549776e-07
     },
     "Q_kW": {
-     "condenser": -92810.710055,
-     "airCooler": -143435.750309
+     "condenser": -91635.6700511,
+     "airCooler": -141613.49018
     },
     "laws": {
      "mass": "HOLDS",
@@ -3317,30 +3317,30 @@
    "75": {
     "steam_kmol_h": 75,
     "rc": 0,
-    "T_K": 372.634257534,
-    "V_over_F": 0.00293463464571,
-    "vent_kmol_h": 3.1547725660188,
+    "T_K": 372.576767729,
+    "V_over_F": 0.0019922329572,
+    "vent_kmol_h": 2.1416778022644,
     "vent_composition": {
-     "O2": 0.00151778667386,
-     "N2": 0.00275357310962,
-     "CO2": 7.29145260747e-05,
-     "water": 0.995655725777
+     "O2": 0.00223316286712,
+     "N2": 0.00405321603349,
+     "CO2": 0.000105323579991,
+     "water": 0.993608297521
     },
     "deaerated_composition": {
-     "O2": 1.09419621256e-08,
-     "N2": 1.222464489e-08,
-     "CO2": 9.30276629509e-09,
-     "water": 0.999999967531
+     "O2": 1.61106428766e-08,
+     "N2": 1.80051228481e-08,
+     "CO2": 1.34506500691e-08,
+     "water": 0.999999952434
     },
     "residual_ug_per_kg": {
-     "O2": 19.43557235679698,
-     "N2": 19.009101719384102,
-     "CO2": 22.726324335054926
+     "O2": 28.616399656060377,
+     "N2": 27.997640033670372,
+     "CO2": 32.859455161439605
     },
     "residual_x_vent": {
-     "O2": 61.31481047609646,
-     "N2": 59.96939260897377,
-     "CO2": 71.69638453867672
+     "O2": 61.28710792411112,
+     "N2": 59.96192417590094,
+     "CO2": 70.37436571375757
     },
     "laws": {
      "mass": "HOLDS",
@@ -3353,30 +3353,30 @@
    "76": {
     "steam_kmol_h": 76,
     "rc": 0,
-    "T_K": 372.662291907,
-    "V_over_F": 0.00381044246396,
-    "vent_kmol_h": 4.100088446712,
+    "T_K": 372.629528018,
+    "V_over_F": 0.00282210909458,
+    "vent_kmol_h": 3.0366281615472,
     "vent_composition": {
-     "O2": 0.00116850488787,
-     "N2": 0.00211944619055,
-     "CO2": 5.66467442445e-05,
-     "water": 0.996655402177
+     "O2": 0.0015766840628,
+     "N2": 0.00286053234256,
+     "CO2": 7.56254619617e-05,
+     "water": 0.995487158133
     },
     "deaerated_composition": {
-     "O2": 8.42102284797e-09,
-     "N2": 9.40669122382e-09,
-     "CO2": 7.22384528725e-09,
-     "water": 0.999999974948
+     "O2": 1.13672257304e-08,
+     "N2": 1.2700113949e-08,
+     "CO2": 9.64940664899e-09,
+     "water": 0.999999966283
     },
     "residual_ug_per_kg": {
-     "O2": 14.957774306686607,
-     "N2": 14.627234826962129,
-     "CO2": 17.647595006370704
+     "O2": 20.19094339769295,
+     "N2": 19.748447485607482,
+     "CO2": 23.573154258617443
     },
     "residual_x_vent": {
-     "O2": 61.32819762337136,
-     "N2": 59.972956521370826,
-     "CO2": 72.35670039787291
+     "O2": 61.31238732963992,
+     "N2": 59.96869178163167,
+     "CO2": 71.58290407821403
     },
     "laws": {
      "mass": "HOLDS",
@@ -3389,30 +3389,30 @@
    "78": {
     "steam_kmol_h": 78,
     "rc": 0,
-    "T_K": 372.692365691,
-    "V_over_F": 0.00560421439632,
-    "vent_kmol_h": 6.041420121132,
+    "T_K": 372.678198383,
+    "V_over_F": 0.0045822258706,
+    "vent_kmol_h": 4.9397024482920004,
     "vent_composition": {
-     "O2": 0.000793500883683,
-     "N2": 0.00143892593917,
-     "CO2": 3.88471854284e-05,
-     "water": 0.997728725992
+     "O2": 0.000970199863246,
+     "N2": 0.00175954350642,
+     "CO2": 4.7276582549e-05,
+     "water": 0.997222980048
     },
     "deaerated_composition": {
-     "O2": 5.71637444522e-09,
-     "N2": 6.38437965567e-09,
-     "CO2": 4.9514639553e-09,
-     "water": 0.999999982948
+     "O2": 6.990533675e-09,
+     "N2": 7.80806651195e-09,
+     "CO2": 6.02730958859e-09,
+     "water": 0.999999979174
     },
     "residual_ug_per_kg": {
-     "O2": 10.153664341154466,
-     "N2": 9.927595036868532,
-     "CO2": 12.09624898011298
+     "O2": 12.416879430346338,
+     "N2": 12.14140234039502,
+     "CO2": 14.72450125439476
     },
     "residual_x_vent": {
-     "O2": 61.34255205387108,
-     "N2": 59.97677241018773,
-     "CO2": 73.07852197867699
+     "O2": 61.33568972222839,
+     "N2": 59.97491486654751,
+     "CO2": 72.73465489621242
     },
     "laws": {
      "mass": "HOLDS",
@@ -3425,30 +3425,30 @@
    "80": {
     "steam_kmol_h": 80,
     "rc": 0,
-    "T_K": 372.707985519,
-    "V_over_F": 0.00741744850441,
-    "vent_kmol_h": 8.0109463005,
+    "T_K": 372.700237082,
+    "V_over_F": 0.00638492515788,
+    "vent_kmol_h": 6.8958068994,
     "vent_composition": {
-     "O2": 0.000598603195847,
-     "N2": 0.0010853697024,
-     "CO2": 2.94567151558e-05,
-     "water": 0.998286570387
+     "O2": 0.000695295771075,
+     "N2": 0.00126076581003,
+     "CO2": 3.41269339777e-05,
+     "water": 0.998009811485
     },
     "deaerated_composition": {
-     "O2": 4.31150252574e-09,
-     "N2": 4.81491083863e-09,
-     "CO2": 3.75356922646e-09,
-     "water": 0.99999998712
+     "O2": 5.00841943191e-09,
+     "N2": 5.59344738334e-09,
+     "CO2": 4.349245388e-09,
+     "water": 0.999999985049
     },
     "residual_ug_per_kg": {
-     "O2": 7.658271870290264,
-     "N2": 7.487099404936698,
-     "CO2": 9.169835124462608
+     "O2": 8.896164933407508,
+     "N2": 8.697709656985078,
+     "CO2": 10.625050623718666
     },
     "residual_x_vent": {
-     "O2": 61.35000470752501,
-     "N2": 59.9787512794534,
-     "CO2": 73.4590567665087
+     "O2": 61.34623552599184,
+     "N2": 59.97772626161571,
+     "CO2": 73.26829739751345
     },
     "laws": {
      "mass": "HOLDS",
@@ -3461,30 +3461,30 @@
    "82": {
     "steam_kmol_h": 82,
     "rc": 0,
-    "T_K": 372.717487935,
-    "V_over_F": 0.00923500896069,
-    "vent_kmol_h": 9.992406584484,
+    "T_K": 372.71263192,
+    "V_over_F": 0.00819871092613,
+    "vent_kmol_h": 8.871117872364,
     "vent_composition": {
-     "O2": 0.000479993902808,
-     "N2": 0.000870246992192,
-     "CO2": 2.36943691217e-05,
-     "water": 0.998626064736
+     "O2": 0.000540610743699,
+     "N2": 0.000980184686181,
+     "CO2": 2.66434154844e-05,
+     "water": 0.998452561155
     },
     "deaerated_composition": {
-     "O2": 3.45680160225e-09,
-     "N2": 3.86020777734e-09,
-     "CO2": 3.01881116748e-09,
-     "water": 0.999999989664
+     "O2": 3.89358273021e-09,
+     "N2": 4.34808207491e-09,
+     "CO2": 3.39481504215e-09,
+     "water": 0.999999988364
     },
     "residual_ug_per_kg": {
-     "O2": 6.14011620621329,
-     "N2": 6.002553398496282,
-     "CO2": 7.3748475304539
+     "O2": 6.915945184361696,
+     "N2": 6.761189114935044,
+     "CO2": 8.29341151600502
     },
     "residual_x_vent": {
-     "O2": 61.35453760846259,
-     "N2": 59.97995410285106,
-     "CO2": 73.69247502287311
+     "O2": 61.35216492928078,
+     "N2": 59.9793055959332,
+     "CO2": 73.57183112250155
     },
     "laws": {
      "mass": "HOLDS",
@@ -3497,30 +3497,30 @@
    "85": {
     "steam_kmol_h": 85,
     "rc": 0,
-    "T_K": 372.726320497,
-    "V_over_F": 0.0119585336168,
-    "vent_kmol_h": 12.975173284463999,
+    "T_K": 372.723509353,
+    "V_over_F": 0.010921014161,
+    "vent_kmol_h": 11.849450419476,
     "vent_composition": {
-     "O2": 0.000369717288462,
-     "N2": 0.000670265651151,
-     "CO2": 1.83042103132e-05,
-     "water": 0.998941712856
+     "O2": 0.000404818059567,
+     "N2": 0.00073391644722,
+     "CO2": 2.00230858664e-05,
+     "water": 0.998841242407
     },
     "deaerated_composition": {
-     "O2": 2.6623258088e-09,
-     "N2": 2.97286851047e-09,
-     "CO2": 2.33172520946e-09,
-     "water": 0.999999992033
+     "O2": 2.91518669322e-09,
+     "N2": 3.25527663767e-09,
+     "CO2": 2.5508086772e-09,
+     "water": 0.999999991279
     },
     "residual_ug_per_kg": {
-     "O2": 4.7289349404605545,
-     "N2": 4.622756868939758,
-     "CO2": 5.696321162448263
+     "O2": 5.178077062075039,
+     "N2": 5.061896405451469,
+     "CO2": 6.2315342222260695
     },
     "residual_x_vent": {
-     "O2": 61.35875030343214,
-     "N2": 59.98107142643959,
-     "CO2": 73.91075416672561
+     "O2": 61.35736741528413,
+     "N2": 59.98069048492096,
+     "CO2": 73.84025580353574
     },
     "laws": {
      "mass": "HOLDS",
@@ -3533,30 +3533,30 @@
    "90": {
     "steam_kmol_h": 90,
     "rc": 0,
-    "T_K": 372.734532947,
-    "V_over_F": 0.0164760763032,
-    "vent_kmol_h": 17.959149551808,
+    "T_K": 372.733098947,
+    "V_over_F": 0.0154404913137,
+    "vent_kmol_h": 16.830347684256,
     "vent_composition": {
-     "O2": 0.000267158407172,
-     "N2": 0.000484304522723,
-     "CO2": 1.32628215928e-05,
-     "water": 0.999235274249
+     "O2": 0.000285068215801,
+     "N2": 0.000516777222853,
+     "CO2": 1.41450700802e-05,
+     "water": 0.999184009491
     },
     "deaerated_composition": {
-     "O2": 1.92360687191e-09,
-     "N2": 2.14788298238e-09,
-     "CO2": 1.68928294536e-09,
-     "water": 0.999999994239
+     "O2": 2.05259822639e-09,
+     "N2": 2.29193266657e-09,
+     "CO2": 1.80169815014e-09,
+     "water": 0.999999993854
     },
     "residual_ug_per_kg": {
-     "O2": 3.4167913393778235,
-     "N2": 3.3399192715597747,
-     "CO2": 4.126857732134368
+     "O2": 3.6459112010629626,
+     "N2": 3.5639139293698254,
+     "CO2": 4.401484049632908
     },
     "residual_x_vent": {
-     "O2": 61.3626666512087,
-     "N2": 59.982109688907634,
-     "CO2": 74.1148551904363
+     "O2": 61.361953139813046,
+     "N2": 59.981910548057144,
+     "CO2": 74.07850688202895
     },
     "laws": {
      "mass": "HOLDS",
@@ -3569,30 +3569,30 @@
    "100": {
     "steam_kmol_h": 100,
     "rc": 0,
-    "T_K": 372.742173273,
-    "V_over_F": 0.0254035391339,
-    "vent_kmol_h": 27.944242091964,
+    "T_K": 372.74159371,
+    "V_over_F": 0.0243755370402,
+    "vent_kmol_h": 26.813425664088,
     "vent_composition": {
-     "O2": 0.000171723196109,
-     "N2": 0.000311281303171,
-     "CO2": 8.54677300839e-06,
-     "water": 0.999508448728
+     "O2": 0.000178963228211,
+     "N2": 0.000324406741832,
+     "CO2": 8.9053463759e-06,
+     "water": 0.999487724684
     },
     "deaerated_composition": {
-     "O2": 1.23633320503e-09,
-     "N2": 1.3804193487e-09,
-     "CO2": 1.08846110336e-09,
-     "water": 0.999999996295
+     "O2": 1.28846752956e-09,
+     "N2": 1.43863446066e-09,
+     "CO2": 1.13413770055e-09,
+     "water": 0.999999996139
     },
     "residual_ug_per_kg": {
-     "O2": 2.1960269829189354,
-     "N2": 2.1465271766640925,
-     "CO2": 2.659071496025137
+     "O2": 2.288630160246636,
+     "N2": 2.2370506249298576,
+     "CO2": 2.770657786835733
     },
     "residual_x_vent": {
-     "O2": 61.366309651172024,
-     "N2": 59.98307508168138,
-     "CO2": 74.30573762476732
+     "O2": 61.36601467436298,
+     "N2": 59.982990638358345,
+     "CO2": 74.2908266079465
     },
     "laws": {
      "mass": "HOLDS",

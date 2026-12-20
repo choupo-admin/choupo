@@ -7,5 +7,5 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application   choupoSolve;
-description   "Pitzer + antisolvent: the calorimetric L_phi fit is AQUEOUS, so a mixed solvent drops it -- and the duty basis says so";
+description   "Pitzer + antisolvent: the heat of dilution is the AQUEOUS curve at mol per kg of water, in the streams and in the duty, and the run says a mixed-solvent curve is an unfitted gap";
 verbosity     3;

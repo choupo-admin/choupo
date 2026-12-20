@@ -2,7 +2,7 @@
 # units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
 # kind   name      key         expected        reltol
 diag    airWater               Lewis_last       0.907365386863   1e-4
-diag    airWater               Y_adiabatic_last 0.014672507579   1e-4
+diag    airWater               Y_adiabatic_last 0.0145221876859  1e-4
 diag    airWater               Y_sat_first      0.00377519384732 1e-4
 diag    airWater               Y_sat_last       0.152481323977   1e-4
 diag    airWater               nAdiabaticCurves 3                1e-4
@@ -12,7 +12,7 @@ diag    airWater               nTrueWetBulbCurves 3                1e-4
 diag    airWater               state_RH_pct     50               1e-4
 diag    airWater               state_T_C        30               1e-4
 diag    airWater               state_Y          0.0133156193521  1e-4
-diag    airWater               state_adiabaticSat_C 21.9774369961    1e-4
+diag    airWater               state_adiabaticSat_C 22.0082605736    1e-4
 diag    airWater               state_dewPoint_C 18.4474699364    1e-4
-diag    airWater               state_enthalpy_kJperKgDry 64.6274932191    1e-4
-diag    airWater               state_wetBulb_C  21.8298988346    1e-4
+diag    airWater               state_enthalpy_kJperKgDry 64.1020919298    1e-4
+diag    airWater               state_wetBulb_C  21.8600717708    1e-4

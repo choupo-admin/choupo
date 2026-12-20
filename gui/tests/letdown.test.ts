@@ -458,7 +458,7 @@ describe("letdown: the numbers the prose states, recomputed from the goldens", (
     const say = (v: number, d: number) => expect(body).toContain(v.toFixed(d));
     say(P1 / 1e5, 0); say((P1 - P2) / 1e5, 2); say(FL * FL, 2);
     say(venaContractaPressure(P1, P2, FL) / 1e5, 2);       // -3.44
-    say(FF, 4); say(Pv / 1e5, 3); say(FF * Pv / 1e5, 2);    // 0.9217, 2.125, 1.96
+    say(FF, 4); say(Pv / 1e5, 3); say(FF * Pv / 1e5, 2);    // 0.9217, 2.124, 1.96
     say(chokedLiquidDrop(P1, Pv, Pc, FL) / 1e5, 2);         // 14.61
     say(chokedLiquidOutletPressure(P1, Pv, Pc, FL) / 1e5, 2); // 5.39
     //  Case-insensitive since the lesson stopped shouting (DEV.md 4c C277);

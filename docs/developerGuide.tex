@@ -1473,6 +1473,11 @@ unambiguous at the source of truth.  A \code{pureSolid} or
 clear error from \code{Component::h\_formation} the first time a stream
 containing the component is evaluated.
 
+A gas-datum record may also carry the sourced heat that reaches its liquid,
+\code{vaporisation \{ dH\_298 <J/mol>; checks \{ ... \} \}} inside the same
+block; without it the liquid leg is bridged by Watson from \code{HvapTb}
+(Theory Guide, \emph{The liquid, bridged by a measured heat}).
+
 \begin{pitfall}
 \label{sec:phase-key-was-never-read}
 \textbf{This guide used to teach \code{phase gas;} here, and the parser

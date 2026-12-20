@@ -142,7 +142,8 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
       + "temperature to a width of 1e-7 K.  The humid heat is taken at the inlet humidity "
       + "\\(Y_\\mathrm{in}\\), with the heat capacities of the dry gas and of the vapour evaluated "
       + "once, at the mean of the two inlet temperatures of the tower (air and hot water); the "
-      + "{@latent-heat|latent heat} is evaluated at \\(T_\\mathrm{wb,in}\\).  Air at or below 273.65 K is outside "
+      + "{@latent-heat|latent heat} is evaluated at \\(T_\\mathrm{wb,in}\\), as the enthalpy of the vapour in gas "
+      + "saturated there less that of the pure liquid, both from the thermodynamic package.  Air at or below 273.65 K is outside "
       + "the relation and stops the run.  \\(T_\\mathrm{wb,in}\\) is a property of the entering air "
       + "alone: it depends on its dry-bulb temperature, its humidity and the total pressure, and not "
       + "on the tower.  It is the lower limit of the cold-water temperature.  A design specification "
@@ -163,7 +164,8 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
         + "mean temperature.", unit: "kJ/(kg K)" },
       { sym: "T_\\mathrm{air,in}", means: "Dry-bulb temperature of the entering air.", unit: "K" },
       { sym: "\\lambda", means: "Latent heat of vaporisation of the condensable at the temperature "
-        + "given, from its component record.", unit: "kJ/kg" },
+        + "given: its {@partial-molar-property|partial molar enthalpy} in the saturated gas less the enthalpy of the pure liquid, the two "
+        + "enthalpies the package prices the streams with, per unit mass.", unit: "kJ/kg" },
     ],
     note: "The dry-bulb temperature is not the limit.  Air that is not saturated has a wet bulb below "
       + "its dry bulb, and the water of a tower can leave colder than the air that enters it.  "
@@ -200,7 +202,7 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
         unit: "kg vapour / kg dry gas" },
       { sym: "T_0", means: "Datum temperature of the enthalpy, 273.15 K.", unit: "K" },
       { sym: "\\lambda_0", means: "Latent heat of vaporisation of the condensable at the datum "
-        + "temperature.", unit: "kJ/kg" },
+        + "temperature: the same package difference, taken at \\(T_0\\).", unit: "kJ/kg" },
       { sym: "M_v", means: "Molar mass of the condensable, from its component record.", unit: "kg/kmol" },
       { sym: "M_c", means: "Molar mass of the dry gas: the mole-fraction mean over its components.",
         unit: "kg/kmol" },
@@ -377,7 +379,8 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
       + "formulation carries both, and the Lewis factor); the engine implements Merkel's method "
       + "only, and the comparison is not available here.  The plant's energy report prices the "
       + "same four streams on the enthalpy of the thermodynamic package and reads this residual "
-      + "plus the difference between the two enthalpy surfaces.",
+      + "plus the difference between the two enthalpy surfaces.  The two share one latent heat at \\(T_0\\), "
+      + "so that difference comes from the heat capacities held constant here.",
   },
   {
     n: 9,

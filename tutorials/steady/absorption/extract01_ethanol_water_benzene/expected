@@ -14,7 +14,7 @@ kpi     extractor01            converged        1                1e-4
 kpi     extractor01            distribution_benzene 295.380144934    1e-4
 kpi     extractor01            distribution_ethanol 0.555183850838   1e-4
 kpi     extractor01            distribution_water 0.00705390428172 1e-4
-kpi     extractor01            massClosure      8.91290632208e-09 1e-4
+kpi     extractor01            massClosure      8.91290859299e-09 1e-4
 kpi     extractor01            recovery_benzene 0.997633221739   1e-4
 kpi     extractor01            recovery_ethanol 0.442046200437   1e-4
 kpi     extractor01            recovery_water   0.00996580558985 1e-4
@@ -27,7 +27,12 @@ stream  extract                T                298.15           1e-4
 stream  feed                   T                298.15           1e-4
 stream  raffinate              T                298.15           1e-4
 stream  solvent                T                298.15           1e-4
-boundary global                 H_feeds_kW       -6263.31488417   1e-4
+boundary global                 H_feeds_kW       -6258.38315492   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -6263.31476957   1e-4
-boundary global                 residual_kW      -0.000114599647532 abs:0.001
+boundary global                 H_products_kW    -6258.3830405    1e-4
+boundary global                 residual_kW      -0.000114420999125 abs:0.001
+kpi     extractor01            E_shortcut       0.523600068696   1e-4
+kpi     extractor01            Kp_feedEnd       0.294675516745   1e-4
+kpi     extractor01            Kp_raffinateEnd  0.413497433028   1e-4
+kpi     extractor01            N_shortcut       1.88462253556    1e-4
+boundary global                 noBoundary       false            exact

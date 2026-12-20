@@ -20,6 +20,32 @@ standardThermochemistry
 {
     dHf_298   -283500;        // J/mol   [ChemSep v8.3, ideal gas]
     s_298     357.8;        // J/(mol.K)  third-law absolute
+
+    //  TRANSITION datum, not a second formation datum: liquid at 1 bar to the
+    //  IDEAL gas at 1 bar, 298.15 K. 30.04 kJ/mol: Majer & Svoboda, "Enthalpies
+    //  of Vaporization of Organic Compounds" (Blackwell, Oxford 1985), as
+    //  tabulated by the NIST Chemistry WebBook (read 2026-12-19; the book
+    //  itself was not opened):
+    //  https://webbook.nist.gov/cgi/cbook.cgi?ID=C1634044&Units=SI&Mask=4&Type=HVAP
+    //  To the ideal gas and not to the real vapour: the CRC Handbook, 82nd ed.,
+    //  "Enthalpy of Vaporization", prints 29.82 at 25 C for the real vapour,
+    //  and the difference, 0.22, has the sign and size of the correction Psat
+    //  (T dB/dT - B) at 298.15 K, 0.24 kJ/mol, with B from Tsonopoulos (Poling
+    //  et al., 5th ed., Eq. 4-5.4) on this record's Tc, Pc and omega and a
+    //  dipole of 1.4 D.
+    //  Calorimetry on that page, real vapour: 29.81 (Majer et al. 1980), 30.39
+    //  +/- 0.09 (Fenwick et al. 1975), i.e. 30.05 and 30.6 to the ideal gas;
+    //  the first is taken by the compilation. UNCERTAINTY 0.6 kJ/mol, that
+    //  spread.
+    vaporisation
+    {
+        dH_298   30040;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            liquidHf298 { value -313600; tolerance 1300; }      // J/mol, Fenwick et al. 1975 (NIST)
+            liquidS298  { value 265.3;   tolerance 2.0; }       // J/(mol K), Andon & Martin 1975 (NIST); 0.6 kJ/mol over T
+        }
+    }
 }
 
 vaporPressure

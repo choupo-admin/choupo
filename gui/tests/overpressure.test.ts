@@ -343,8 +343,11 @@ describe("overpressure: the lesson text", () => {
     expect(comp).toContain("Component::Hvap_latent");
     expect(comp).toContain("closures::watsonLatent");   // the 0.38 exponent has one home, src/thermo/DerivedClosures.H
     const th = tree("src/thermo/ThermoPackage.H");
-    expect(all).toContain("H_liquid_formation in src/thermo/ThermoPackage.H");
-    expect(th).toMatch(/H_liquid_formation.*hvap/i);
+    expect(all).toContain("ThermoPackage::latentHeat (src/thermo/ThermoPackage.H)");
+    expect(th).toContain("scalar latentHeat(std::size_t i, scalar T_K, scalar P_Pa,");
+    const rv = tree("src/postProcessing/sizing/ReliefValveSize.cpp");
+    expect(rv).toContain("lambda += bp.y[i] * tp.latentHeat(i, Tb, P1, bp.y);");
+    expect(rv).toContain("lambda += bp.y[i] * ci.Hvap_latent(Tb);");
     const pp = tree("src/propertyOps/PropertyPoint.cpp");
     expect(all).toContain("src/propertyOps/PropertyPoint.cpp");
     expect(pp).toContain("Cp_ig / (Cp_ig - constant::R)");
@@ -504,7 +507,7 @@ describe("overpressure (C112 point 3): a liquid chokes at the vena contracta, as
     expect(5e5).toBeGreaterThan(Pv);
     expect(liquidRegime(P1, 5e5, Pv, 0.9)).toBe("cavitation");
   });
-  it("the flow chokes with the outlet still above the vapour pressure: 5.39 against 2.125 bar", () => {
+  it("the flow chokes with the outlet still above the vapour pressure: 5.39 against 2.124 bar", () => {
     const P2ch = chokedLiquidOutletPressure(P1, Pv, Pc, 0.9);
     expect(P2ch).toBeGreaterThan(Pv);
     //  The overpressure page names the pointer and types neither number;

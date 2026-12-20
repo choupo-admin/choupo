@@ -30,6 +30,7 @@ License
 #include "core/RegistryRefusal.H"
 #include "ChemSepCp16.H"
 #include "PolynomialCp.H"
+#include "RobieHemingwayCp.H"
 #include "RowlinsonBondi.H"
 #include "NASA7Cp.H"
 #include "NASA9Cp.H"
@@ -72,6 +73,9 @@ void HeatCapacityModel::registerBuiltins()
     recordLaws::declareForm("heatCapacity", "chemsepCp16",
         "Cp/(J/(mol K)) = A + exp(B/(T/K) + C + D (T/K) + E (T/K)^2); A in J/(mol K),"
         " B in K, C dimensionless, D in 1/K, E in 1/K^2");
+    recordLaws::declareForm("heatCapacity", "robieHemingway",
+        "Cp/(J/(mol K)) = A1 + A2 (T/K) + A3 (T/K)^-2 + A4 (T/K)^-0.5 + A5 (T/K)^2; A1..A5 in"
+        " J/(mol K), the column order of USGS Bulletin 2131");
     recordLaws::declareForm("heatCapacity", "NASA7",
         "Cp/R = a1 + a2 T + a3 T^2 + a4 T^3 + a5 T^4 (T in K), two ranges `low` and `high`"
         " joined at Tcommon; a_k in K^-(k-1)");
@@ -98,6 +102,10 @@ void HeatCapacityModel::registerBuiltins()
     registerModel("chemsepCp16",
         [](const DictPtr& d) -> std::unique_ptr<HeatCapacityModel>
         { return std::make_unique<ChemSepCp16>(d); });
+    //  The mineral tables' form, read as USGS Bulletin 2131 prints it.
+    registerModel("robieHemingway",
+        [](const DictPtr& d) -> std::unique_ptr<HeatCapacityModel>
+        { return std::make_unique<RobieHemingwayCp>(d); });
     registerModel("NASA7",
         [](const DictPtr& d) -> std::unique_ptr<HeatCapacityModel>
         { return std::make_unique<NASA7Cp>(d); });

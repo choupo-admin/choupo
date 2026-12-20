@@ -4,7 +4,7 @@ The smallest posed process problem: one `mixer` with two inlets and one
 outlet, water + ethanol.  Feed A is water, 1.0 kmol/h at 300 K; feed B is
 0.6 kmol/h ethanol + 0.4 kmol/h water at 340 K; both at 1.013 bar.  The
 golden: the outlet carries **2.0 kmol/h**<!--golden: stream outlet F *3600-->
-(0.3 ethanol, 0.7 water by mole) at **322.55 K**<!--golden: stream outlet T-->.
+(0.3 ethanol, 0.7 water by mole) at **322.57 K**<!--golden: stream outlet T-->.
 
 ## What it teaches
 
@@ -15,7 +15,7 @@ golden: the outlet carries **2.0 kmol/h**<!--golden: stream outlet F *3600-->
    component, and each element (C 1.2, H 6.4, O 2.0 kmol-atom/h in and out)
    close to 100 %: see `reports/balances/`.
 3. **The energy balance of the same boundary.**  No heat, no shaft work:
-   H_in = H_out = -156.52 kW, and the outlet temperature is the one that makes
+   H_in = H_out = -156.22 kW, and the outlet temperature is the one that makes
    it so (the log's `specifiedFlash PH` lines solve it).
 4. **The second law.**  `entropyBalance_byUnit.csv` reports S_gen = 1.36 W/K > 0
    for the mixing of two streams at different temperatures and compositions: it
@@ -37,7 +37,7 @@ golden: the outlet carries **2.0 kmol/h**<!--golden: stream outlet F *3600-->
 * The mixer merges its liquid inlets into one apparent liquid and solves no
   phase split; water + ethanol is fully miscible, so none is needed.
 * The log's ethanol vapour-pressure extrapolation warning comes from the
-  internal T-x-y diagnostic sweep, not from the operating point (322.55 K).
+  internal T-x-y diagnostic sweep, not from the operating point (322.57 K).
 
 ## What to try
 

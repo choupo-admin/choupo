@@ -120,7 +120,7 @@ describe("(c) the identities", () => {
 
 describe("(d) one quantity, one value", () => {
   it("the COP function is the column chapter's", () => {
-    expect(copValue(coilKW(), workKW())).toBeCloseTo(9.9, 1);
+    expect(copValue(coilKW(), workKW())).toBeCloseTo(10.396, 3);
     expect(cops(energy(CYCLE)).cooling).toBe(copValue(energy(CYCLE).Qe!, energy(CYCLE).W!));
   });
   it("the Carnot heating bound is the cooling bound plus one", () => {

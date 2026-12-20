@@ -497,13 +497,28 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
             //  The molar latent heat of the incipient vapour.  A component
             //  above its own Tc (a dissolved permanent gas) carries none --
             //  the package's own liquid rung prices it at its gas enthalpy.
+            //
+            //  A relief valve vents the REAL vapour: the package's own
+            //  vapour-less-liquid difference is that only where its vapour
+            //  carries the departure (an equation of state, an association, a
+            //  pure-fluid formulation).  An ideal-gas vapour at a relieving
+            //  pressure overstates it (+2 % for water at 5 bar), so there the
+            //  record's Watson correlation, fitted to the calorimetric heat of
+            //  the saturated vapour, is read instead and SAID (W1c).
             scalar lambda = 0.0;                                  // J/mol
+            std::string watsonFor;
             for (std::size_t i = 0; i < x.size(); ++i)
             {
                 if (!(bp.y[i] > 0.0)) continue;
                 const Component& ci = tp.comp(i);
                 if (ci.Tc() > 0.0 && Tb >= ci.Tc()) continue;
-                lambda += bp.y[i] * ci.Hvap_latent(Tb);
+                if (tp.latentHeatToRealVapour(i))
+                    lambda += bp.y[i] * tp.latentHeat(i, Tb, P1, bp.y);
+                else
+                {
+                    lambda += bp.y[i] * ci.Hvap_latent(Tb);
+                    watsonFor += (watsonFor.empty() ? "" : ", ") + ci.name();
+                }
             }
             if (!(lambda > 0.0))
                 throw std::runtime_error(who + ": scenario fire: the incipient"
@@ -527,7 +542,14 @@ std::vector<EquipmentSizing> ReliefValveSize::size(const std::string& unitName,
                                         + " at P1, " + fmt(Tseed) + " K"
                                       : std::string("the default seed"))
                       << "); latent heat of the incipient vapour "
-                      << fmt(lambda) << " kJ/kmol -> W = " << fmt(W_kg_h)
+                      << fmt(lambda) << " kJ/kmol ("
+                      << (watsonFor.empty()
+                              ? std::string("the package's vapour less liquid,"
+                                            " with the vapour's departure")
+                              : "APPROXIMATION: the record's Watson correlation"
+                                " for " + watsonFor + ", because this package's"
+                                " vapour is an ideal gas and carries no departure")
+                      << ") -> W = " << fmt(W_kg_h)
                       << " kg/h\n";
 
             d.set("fire_Awet",   Awet,       "m2");

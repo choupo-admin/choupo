@@ -38,13 +38,17 @@ License
 #include "thermo/electrolyte/ElectrolyteModel.H"
 #include "thermo/heatCapacity/HeatCapacityModel.H"
 
+#include <algorithm>
+#include <cmath>
+
 namespace Choupo {
 
 scalar crystallisationHeatPerMol(const ThermoPackage& thermo,
                                  std::size_t          iSolute,
                                  bool                 useElec,
                                  bool                 mixedSolvent,
-                                 scalar               m_sat,
+                                 scalar               mFrom,
+                                 scalar               mTo,
                                  scalar               T_op,
                                  scalar               dHcrystConstant,
                                  std::string&         source)
@@ -53,42 +57,65 @@ scalar crystallisationHeatPerMol(const ThermoPackage& thermo,
         && thermo.electrolyte().dissolutionEnthalpy() != 0.0)
     {
         const auto& el = thermo.electrolyte();
-        // BASE: the m->0, calorimetry-FREE heat of solution (heat of
-        // crystallisation = +dH_soln_inf), SINGLE-SOURCED from the electrolyte{}
-        // dissolutionEnthalpy -- available for EVERY aqueous salt, fitted or not,
-        // aqueous or mixed-solvent.  The salt's solid formation is the IONS minus
-        // this dH_soln (Hf_solid = sum nu*hfAq - dH_soln), a DERIVED quantity --
-        // never a stored second source (forum 2026-06-29: trees never store
-        // derivatives; arity-1 wins).
-        const scalar dHsolnInf = thermo.electrolyte().dissolutionEnthalpy();
-        scalar dH = dHsolnInf;
-        source = "dH_soln_inf (electrolyte dissolutionEnthalpy, ion-derived)";
-        // FINITE-CONCENTRATION correction L2_bar(m_sat): ONLY when the Pitzer
-        // T-slots are calorimetrically fitted AND the path is aqueous (the
-        // mixed-solvent L_phi is its own future fit).
-        //  MIXED SOLVENT: the finite-concentration correction is DROPPED, and
-        //  the basis must say so.  L_phi is fitted on the aqueous surface, and
-        //  its mixed-solvent counterpart is a named future fit -- so skipping
-        //  it here is right.  What was wrong is that `source` went on reading
-        //  "dH_soln_inf (electrolyte dissolutionEnthalpy, ion-derived)", the
-        //  same string an aqueous case with no fit at all produces.  That
-        //  string travels into every duty record's basis, so a drowning-out
-        //  campaign recorded a heat whose omitted correction was invisible in
-        //  the record that exists to explain it.
-        if (mixedSolvent && el.calorimetricFit())
-            source += "  ** L2_bar(m_sat) NOT applied: the calorimetric L_phi"
-                      " fit is aqueous and the solvent is mixed (its"
-                      " mixed-solvent counterpart is an unfitted gap) **";
-        if (!mixedSolvent && el.calorimetricFit())
+        // BASE: the salt at infinite dilution less the crystal, at T_op, both
+        // read from the doors the stream table reads (the aqueous ion
+        // reference, the pure-phase solid).  At 298.15 K it is the record's
+        // dissolutionEnthalpy; away from it the difference carries
+        // INT (Sum nu cpAq - Cp_crystal) dT, because both legs do.
+        const Component& c = thermo.comp(iSolute);
+        scalar dH = 0.0;
+        if (el.hasAqueousReference() && c.hasCpSolid()
+            && (c.hasDissolutionAnchor() || c.hasRung("pureSolid")))
         {
-            const scalar L2 = el.partialMolarRelativeEnthalpy(m_sat, T_op);
-            const scalar mMax = el.lphiValidityMax();
-            dH += L2;
-            source = "surface (dH_soln_inf + L2_bar(m_sat), calorimetric fit)";
-            if (mMax > 0.0 && m_sat > mMax)
-                source += "  ** EXTRAPOLATED: m_sat "
-                        + std::to_string(m_sat) + " > fit window "
-                        + std::to_string(mMax) + " mol/kg **";
+            dH = el.aqueousSaltEnthalpy(0.0, T_op) - PurePhase::of(c, "solid").h(T_op);
+            source = "h_aq(infinite dilution) - h_crystal at T_op, the stream"
+                     " enthalpies' own legs (dissolutionEnthalpy at 298.15 K)";
+        }
+        else
+        {
+            dH = el.dissolutionEnthalpy();
+            source = "dH_soln_inf (electrolyte dissolutionEnthalpy, ion-derived)";
+            if (std::abs(T_op - 298.15) > 1.0e-9)
+                source += "  ** at 298.15 K: the record cannot carry the crystal"
+                          " to T_op (no solidHeatCapacity {}), so the duty omits"
+                          " (Sum nu cpAq - Cp_crystal)(T_op - 298.15 K) **";
+        }
+        // FINITE-CONCENTRATION correction, when the Pitzer T-slots are
+        // calorimetrically fitted.  A MIXED SOLVENT CARRIES IT TOO: the duty is
+        // the enthalpy difference of the streams, and the enthalpy is one
+        // continuous state function.  The brine fed is pure water and salt and
+        // carries L_phi; if the mixed liquor it becomes did not, the balance
+        // would lose the whole heat of dilution at the first drop of
+        // antisolvent.  So H_liquid_formation and this duty read the same
+        // curve at the same molality.  WHAT IS NOT KNOWN: the curve is the
+        // AQUEOUS one, read at moles of salt per kg of WATER; a mixed-solvent
+        // curve is an unfitted gap.  The stream-enthalpy door raises that
+        // advisory, and the basis below repeats it.
+        if (el.calorimetricFit())
+        {
+            //  The crop leaves a liquor that goes from mFrom to mTo, so the
+            //  heat per mole of crystal is the INTEGRAL one,
+            //      [m L_phi(m)] from mTo to mFrom / (mFrom - mTo),
+            //  the mean of L2_bar = d(m L_phi)/dm over the crop, which is the
+            //  difference the stream enthalpies carry.  A crop that does not
+            //  move the molality leaves at L2_bar(mTo).
+            const bool finite = std::abs(mFrom - mTo) > 1.0e-4 * mTo;
+            dH += finite
+                ? (mFrom * el.apparentMolarEnthalpy(mFrom, T_op)
+                   - mTo * el.apparentMolarEnthalpy(mTo, T_op)) / (mFrom - mTo)
+                : el.partialMolarRelativeEnthalpy(mTo, T_op);
+            source += finite
+                ? " + mean L2_bar over the crop, " + std::to_string(mFrom) + " to "
+                  + std::to_string(mTo) + " mol/kg (calorimetric fit)"
+                : std::string(" + L2_bar(m_liquor) (calorimetric fit)");
+            if (mixedSolvent)
+                source += "  ** the aqueous L_phi curve, read at mol per kg of"
+                          " WATER: a mixed-solvent curve is an unfitted gap **";
+            const scalar mMax = el.lphiValidityMax(), mHigh = std::max(mFrom, mTo);
+            if (mMax > 0.0 && mHigh > mMax)
+                source += "  ** EXTRAPOLATED: " + std::to_string(mHigh)
+                        + " mol/kg > fit window " + std::to_string(mMax)
+                        + " mol/kg **";
         }
         return dH;
     }

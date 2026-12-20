@@ -32,6 +32,28 @@ standardThermochemistry
 {
     dHf_298   -304040;        // J/mol, ideal gas, Joback ESTIMATE (provenance.dHf_298)
     s_298     392.13;        // J/(mol K), ideal gas, DERIVED from Joback (provenance.s_298)
+
+    //  Liquid at 1 bar to the IDEAL gas at 1 bar, 298.15 K (a transition datum).
+    //  52.55 kJ/mol = 52.53 to the real vapour (Clausius-
+    //  Clapeyron on this record's vapour-pressure law, 298.15 K in its window)
+    //  + 0.02 from it to the ideal gas, Psat (T dB/dT - B), Psat 1093 Pa, B from
+    //  Tsonopoulos (Poling et al., 5th ed., Eq. 4-5.4) on Tc, Pc and omega.
+    //  Held to 3 % by the slope of measured vapour pressures near 298 K, located through the
+    //  ThermoML archive, articles not opened:
+    //  doi:10.1021/acs.jced.6b00576,
+    //  doi:10.1021/je025651k
+    //  One body of evidence, not two: this record's law was itself fitted to
+    //  measured vapour pressures located there.
+    //  Computed by bin/curate/vaporisation_data.py.
+    vaporisation
+    {
+        dH_298   52550;        // J/mol
+        checks                 // SI, absolute tolerances; read by the record gates
+        {
+            //  gas datum less the slope of the measured vapour pressures, regressed by the script
+            liquidHf298 { value -356119; tolerance 1576; }       // J/mol
+        }
+    }
 }
 
 vaporPressure
@@ -286,5 +308,17 @@ provenance
             awMax_pct   172.046369;
             Tnb_fit     389.4626;   // K, the fitted curve at 101.325 kPa
         }
+    }
+    vaporisation
+    {
+        origin        derived;
+        method        "Clausius-Clapeyron at 298.15 K on this record's own vapour-pressure law (52.53 kJ/mol, real vapour), plus the second-virial correction to the ideal gas (0.02 kJ/mol); bin/curate/vaporisation_data.py";
+        citation      "this record's vaporPressure, and its provenance";
+        uncertainty   "3 % of the heat: the band within which a second route agrees";
+        inputs        // J/mol to the ideal gas, the slope of each article's vapour pressures
+        (
+            { value 53182; unit J/mol; doi "10.1021/acs.jced.6b00576"; }
+            { value 50975; unit J/mol; doi "10.1021/je025651k"; }
+        );
     }
 }

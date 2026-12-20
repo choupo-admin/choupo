@@ -80,10 +80,12 @@ WHAT THIS GATE CHECKS.
   (g) THE LATENT-HEAT FINDING, PINNED BOTH WAYS.  At a pure end the tie
       collapses and H_vapour - h_liquid IS the state surface's own heat of
       vaporisation at the boiling point.  It does NOT equal the record's
-      declared HvapTb, because the liquid leg takes the Watson transition
-      at 298.15 K and then integrates the DECLARED liquid Cp, while HvapTb
+      declared HvapTb, because the liquid leg takes the transition at
+      298.15 K (the record's `vaporisation { dH_298; }`, or Watson where
+      it declares none) and then integrates the DECLARED liquid Cp, while HvapTb
       is an independent datum at Tb.  Ethanol: 40.68 kJ/mol against a
-      declared 38.56 (+5.50 %).  Water: 41.49 against 40.66 (+2.04 %).
+      declared 38.56 (+5.50 %).  Water: 40.89 against 40.66 (+0.56 %; it was
+      +1.97 % until its 298.15 K bridge became the CODATA datum, 2026-12-19).
       That is a finding, recorded and never tuned -- and it is pinned in
       BOTH directions so it can neither drift nor be quietly closed
       without someone saying so here.
@@ -290,6 +292,12 @@ def _coeffs(text, where):
     return [float(t) for t in m.group(1).split()]
 
 
+def _vaporisation_datum(thermo, where):
+    if not re.search(r"\bvaporisation\s*\{", thermo):
+        return None
+    return _scalar(_block(thermo, "vaporisation", where), "dH_298", where)
+
+
 def read_component(name):
     path = case_records.record_path(CASE, f"components/{name}.dat") \
         or (COMPONENT_DIR / f"{name}.dat")
@@ -301,6 +309,8 @@ def read_component(name):
         HvapTb=_scalar(text, "HvapTb", where),
         Hf=_scalar(_block(text, "standardThermochemistry", where),
                    "dHf_298", where),
+        #  The record's own vaporisation datum, None when it declares none.
+        dHvap298=_vaporisation_datum(_block(text, "standardThermochemistry", where), where),
         vp_text=path.read_text(),   # record_psat reads Antoine or Wagner from it
         cp_ig=_coeffs(_block(text, "idealGasHeatCapacity", where), where),
         cp_liq=_coeffs(_block(text, "liquidHeatCapacity", where), where),
@@ -331,11 +341,20 @@ PAIR = {}
 #  point: closing the gap is a decision somebody has to take here, in
 #  writing, not a number that quietly moves.
 LAMBDA_PIN = {
-    "ethanol": (40679.0, 40680.2),
+    #  2026-12-19 (W1e): ethanol's bridge is its record's vaporisation datum,
+    #  42460 J/mol in place of Watson's 42948.6: 40679.6 -> 40190.9, nearer the
+    #  declared 38560 (the ideal gas lies above the real vapour besides).
+    "ethanol": (40190.3, 40191.5),
     #  2026-11-16: water's Psat is the IAPWS equation, so its boiling point at the
     #  gate's pressure moved 372.45 -> 373.124 K and the surface's latent heat
     #  there from 41487.7 to 41460.0 J/mol (Watson's slope over 0.67 K).
-    "water": (41459.4, 41460.6),
+    #  2026-12-19: the bridge at 298.15 K is the record's vaporisation datum,
+    #  44004 J/mol in place of Watson's 44575.6: 41460.0 -> 40888.4.
+    #  2026-12-19: liquid water's heat capacity was refitted and continues along
+    #  its tangent (commits cd4397e228, fd89be7734): 40888.4 -> 40889.4.
+    #  By hand, 44004 + INT (cp_ig - cp_liq) dT from 298.15 to 373.124 K with the
+    #  record's two polynomials: 40889.43; with the old constant 75.5, 40888.46.
+    "water": (40888.8, 40890.0),
 }
 
 TOL_T = 1.0e-3          # K
@@ -397,6 +416,13 @@ def hvap_watson(name, T):
     return r["HvapTb"] * ((r["Tc"] - T) / (r["Tc"] - r["Tb"])) ** 0.38
 
 
+def hvap_298(name):
+    """The liquid's bridge at 298.15 K: the record's `vaporisation { dH_298; }`,
+    or the Watson estimate where the record declares none."""
+    d = REC[name]["dHvap298"]
+    return hvap_watson(name, TREF) if d is None else d
+
+
 def h_liquid(T, x1):
     """Elements datum: Hf_298 - Hvap(298.15) + INT Cp_liquid dT."""
     out = 0.0
@@ -404,7 +430,7 @@ def h_liquid(T, x1):
         if x <= 0.0:
             continue
         r = REC[name]
-        out += x * (r["Hf"] - hvap_watson(name, TREF)
+        out += x * (r["Hf"] - hvap_298(name)
                     + cp_integral(r["cp_liq"], T))
     return out
 
@@ -685,7 +711,7 @@ def main():
                 f"surface's OWN heat of vaporisation at the boiling point "
                 f"and it deliberately does not equal the record's declared "
                 f"HvapTb ({REC[name]['HvapTb']:.0f} J/mol) -- the liquid leg "
-                f"takes the Watson transition at 298.15 K and then "
+                f"takes the transition at 298.15 K and then "
                 f"integrates the declared liquid Cp.  If a slice closed that "
                 f"gap on purpose, move the window HERE and say so; if it "
                 f"moved on its own, it is a regression.")
@@ -715,7 +741,7 @@ def main():
           "sucrose) exit non-zero, name the component and the remedy, and "
           "write no table.  The pure-end heats of vaporisation are pinned "
           "both ways against the records' declared HvapTb (+5.50 % ethanol, "
-          "+2.04 % water -- a recorded finding, never tuned).  NOT covered: "
+          "+0.56 % water -- a recorded finding, never tuned).  NOT covered: "
           "any comparison with MEASURED h-x-y data (this is verification, "
           "not validation); any formulation other than gammaPhi/NRTL/ideal "
           "vapour; and the construction itself -- no difference point and no "

@@ -26,8 +26,8 @@
   HETP with ratebased05's: two published correlations, one bed, and no
   measurement to say which is right.
 
-  THE TWO HETPs, same bed, same properties, run 2026-12-15: ratebased05
-  (Billet-Schultes) 0.4659 m; this case (Onda) 0.3495 m, 25 % shorter.  Onda's
+  THE TWO HETPs, same bed, same properties, run 2026-12-19: ratebased05
+  (Billet-Schultes) 0.4658 m; this case (Onda) 0.3496 m, 25 % shorter.  Onda's
   wetted area is 0.856 of the packing's a_t here; Billet-Schultes' 0.348.
   The gap between the two published laws is the size of the model error the
   golden does NOT measure.

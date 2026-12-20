@@ -11,7 +11,7 @@ bottoms, both below the azeotrope at about 0.89) and a **`designSpec`**
 
 At the written 30 stages with the feed on stage 27 the answer is a reflux of
 **1.9205**<!--golden: kpi column R--> and a reboiler duty of
-**1165.64 kW**<!--golden: kpi column Q_reboiler_kW-->; the tray hydraulics
+**1151.71 kW**<!--golden: kpi column Q_reboiler_kW-->; the tray hydraulics
 design a tower of **0.8435 m**<!--golden: kpi column diameter--> and the
 postDict sizes and costs the shell, trays, condenser, reboiler and reflux
 drum (Turton). The purities come out at **0.85**<!--golden: kpi column x_D_LK-->
