@@ -121,6 +121,19 @@ const num = (s: string | undefined): number => {
   return Number(s);
 };
 
+const LAW_WORD: { [law: string]: string } = { secondLaw: "second law" };
+
+/** The laws the engine's own table (laws/summary.csv) says are VIOLATED, in
+ *  words.  `exergy` repeats the second law's verdict on the same units, so it
+ *  is named only when it stands alone. */
+export function violatedLaws(files: { [relPath: string]: string } | undefined): string[] {
+  const summary = find(files, "laws/summary.csv");
+  if (!summary) return [];
+  const laws = table(summary).filter((r) => r.verdict === "VIOLATES").map((r) => r.law ?? "");
+  return laws.filter((l) => l !== "" && !(l === "exergy" && laws.includes("secondLaw")))
+    .map((l) => LAW_WORD[l] ?? l);
+}
+
 const asOutcome = (s: string): SecondLawOutcome | null =>
   s === "HOLDS" || s === "VIOLATES" || s === "NOT_JUDGED" ? s : null;
 

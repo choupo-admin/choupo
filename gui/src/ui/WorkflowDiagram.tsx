@@ -511,7 +511,8 @@ function DiagramInner({ model }: { model: WorkflowModel }) {
           </Group>
         </Panel>
         <CanvasKeyHint legibility={legibility}
-          keys="F: fit view  ·  Esc: deselect  ·  ↑↓: steps  ·  ]: fold card  ·  Enter or double-click: open the step" />
+          keys="F: fit view  ·  Esc: deselect  ·  ↑↓: steps  ·  ]: fold card  ·  Enter or double-click: open the step"
+          touchKeys="Pinch: zoom  ·  tap: details" />
         {selected && (
           <SelectionCard label={selectionWord(model, selected)} onClose={() => select("")} top={12}>
             <Suspense fallback={<Text size="xs" p="md" c="dimmed">Loading…</Text>}><PropertyPanel workflow={model} /></Suspense>

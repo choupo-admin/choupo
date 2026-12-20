@@ -260,6 +260,17 @@ export const PANELS = {
     collapsedKey: "choupo.panel.selectionCard.collapsed",
   }),
 
+  /** The flowsheet's run summary above the canvas, and the canvas panels
+   *  (SHOW, the colour legend, WIRES).  Fold only, no size.  Until the reader
+   *  answers, they are open on a wide screen and folded on a narrow one
+   *  (`useFold`, ui/FoldButton.tsx). */
+  runSummary: panel("runSummary", {
+    collapsedKey: "choupo.panel.runSummary.collapsed",
+  }),
+  canvasPanels: panel("canvasPanels", {
+    collapsedKey: "choupo.panel.canvasPanels.collapsed",
+  }),
+
   /** The bottom window — today the docked assistant console.  Height is the
    *  reader's; the shell fits it to the viewport at render time.  `min` is the
    *  console's own floor (a terminal below ~140 px shows nothing usable); `max`

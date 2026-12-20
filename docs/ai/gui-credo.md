@@ -172,6 +172,14 @@ second doing little.  The layout of a flowsheet case is:
   the diagram replaced it (Vitor: "E o 'view' nao esta la a fazer nada!!!
   Devia ficar em 'reports'!!!").
 
+**WHAT LIES OVER OR ABOVE THE FLOWSHEET CAN BE HIDDEN (2026-12-20).**  The run
+summary and the canvas panels (SHOW, legend, WIRES) each carry one small hide /
+show button; the reader's choice is kept.  Until there is one they are open on a
+wide screen and folded on a narrow one: here the default IS the breakpoint, not
+the measured fit of the panel contract, because they take height from the drawing,
+not width from a row.  Hidden never means silent: the verdict, a run that did not
+converge, a violated law and a failure stay on screen.
+
 **A FULL-VIEWPORT HEIGHT IS THE DYNAMIC VIEWPORT (2026-09-22).**  The shell
 is a full-viewport box with `overflow: hidden`, which is right for an
 application chrome and wrong the moment it is written `height: 100vh`.

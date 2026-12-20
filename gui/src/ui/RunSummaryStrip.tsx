@@ -29,6 +29,11 @@
                    with doors to Streams, Reports and the Log
     failed         that the drawn result is from an earlier run
 
+  ONE BUTTON HIDES IT (FoldButton; folded by default on a narrow screen).
+  Hidden, one line stays: the sentence, in red when the run did not converge,
+  and a red badge for each law the engine says is violated.  A FAILED run is
+  never hidden: its reason stays, so there is nothing to fold and no button.
+
   It is a STATUS REGION (role=status, aria-live=polite): the sentence that
   changes when a run ends is announced to a screen reader once, without
   stealing focus (WCAG 4.1.3).
@@ -39,7 +44,9 @@ import { Anchor, Badge, Box, Group, Text, Tooltip } from "@mantine/core";
 
 import { declaredProductNames, engineFailureLine, runSummary, runSummarySentence, type RunSummary } from "../case/runSummary.js";
 import type { RunResult } from "../adapters/SolverAdapter.js";
+import { PANELS } from "../state/prefs.js";
 import { useStore, type WorkspaceKey } from "../state/store.js";
+import { useCoarsePointer, useNarrowViewport } from "./methods/methodsChrome.js";
 import {
   dutyLabel, flowBasis, formatDuty, formatFlow, formatPressure, formatSig, formatTemperature, pressureLabel, temperatureLabel,
 } from "../state/displayUnits.js";
@@ -102,30 +109,54 @@ function Products({ s, noStreamStates, declared }: {
 }
 
 import { RunReplay } from "./RunReplay.js";
+import { FoldButton, useFold } from "./FoldButton.js";
+
+/** The room the hide / show button needs on a touch screen, its gap included
+ *  (69 px wide, measured; 61 with a mouse). */
+const FOLD_W = 80;
 
 export function RunSummaryStrip() {
   const runResult: RunResult | null | undefined = useStore((s) => s.runResult);
   const runStatus = useStore((s) => s.runStatus);
   const duty = useStore((s) => s.displayPrefs.duty);
   const flowsheet = useStore((st) => st.caseFiles?.flowsheet);
+  const touch = useCoarsePointer();
+  const narrow = useNarrowViewport();
   const s = runResult && runResult.status === "done" ? runSummary(runResult) : null;
   const phase = runStatus === "running" ? "running" : runStatus === "error" ? "error" : s ? "done" : "idle";
   const sentence = runSummarySentence(s, phase);
+  const [open, toggle] = useFold(PANELS.runSummary);
+  const foldable = phase === "done" || phase === "idle";
 
   return (
     <Box data-run-summary={phase} style={{
-      flex: "0 0 auto", padding: "4px 16px",
+      flex: "0 0 auto", paddingBlock: 4, paddingLeft: 16,
       borderBottom: "1px solid light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-5))",
       background: "light-dark(var(--mantine-color-white), var(--mantine-color-dark-7))",
       display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap", minWidth: 0,
+      //  The button sits in the top right corner.  On a wide screen every row
+      //  stops short of it; on a narrow one only the first row does (the
+      //  sentence's own padding), so the rows below keep the whole width.
+      position: "relative", paddingRight: foldable && !narrow ? (touch ? 8 + FOLD_W : 68) : 16,
     }}>
       {/* The status region: the ONE sentence that changes when a run ends. */}
       <Text size="xs" fw={700} role="status" aria-live="polite" data-run-status=""
-        style={{ flex: "0 0 auto" }}>
+        c={!open && s?.converged === false && phase === "done"
+          ? "light-dark(var(--mantine-color-red-8), var(--mantine-color-red-4))" : undefined}
+        style={{ display: "flex", alignItems: "center",
+          minHeight: foldable && touch ? 32 : undefined,
+          flex: foldable && narrow ? "1 1 100%" : "0 1 auto",
+          paddingRight: foldable && narrow ? FOLD_W : undefined }}>
         {sentence}
       </Text>
-      {phase === "done" && <RunReplay />}
-      {phase === "idle" && (
+      {!open && phase === "done" && s?.violatedLaws.map((l) => (
+        <Badge key={l} size="sm" color="red" variant="filled" data-violated-law={l}
+          style={{ textTransform: "none" }}>
+          {l} violated
+        </Badge>
+      ))}
+      {open && phase === "done" && <RunReplay />}
+      {open && phase === "idle" && (
         <Text size="xs" c="dimmed">
           The canvas shows the case's declared inputs and, on produced streams, the seeds of
           its <code>0/</code> files -- starting values, not results.  A phase is drawn only where
@@ -142,7 +173,7 @@ export function RunSummaryStrip() {
           <Text size="xs" c="dimmed">Anything drawn is from an earlier run. <Door to="log">Log</Door></Text>
         </>
       )}
-      {s && phase === "done" && (
+      {open && s && phase === "done" && (
         <>
           <Item label="converged" title={s.inheritedFrom !== null
             ? `${s.inheritedFrom} was solved inside the plant run, and this is that run's verdict.  The engine tests convergence once per run, over every unit and tear, not per sector, and the loops that carry the plant's recycles pass THROUGH this sector rather than belong to it.  Run the sector alone for a test of its own.`
@@ -189,6 +220,11 @@ export function RunSummaryStrip() {
             <Door to="log">Log</Door>
           </Group>
         </>
+      )}
+      {foldable && (
+        <Box style={{ position: "absolute", display: "flex", top: touch ? 4 : 2, right: narrow ? 16 : 8 }}>
+          <FoldButton id="run-summary" open={open} onToggle={toggle} what="the run summary" />
+        </Box>
       )}
     </Box>
   );
