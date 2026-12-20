@@ -64,9 +64,12 @@ silently).  No case, golden or source file is changed by this gate.
 
 SELFTEST (run with the gate, and alone by --selftest).  A private copy of
 `steamDistillation01_benzene_water` has its fine scan extended from 342.8 K
-to 343.6 K: the gate must reprove the single vapour at every point from
-342.82 K up, naming the case, the temperature, the phase and tm, and must
-pass the shipped case as it is.
+to 343.6 K (40 added points).  The engine publishes some of them as a single
+vapour of the feed composition and the rest as the correct vapour over the
+water-rich liquid (which ones depends on the grid: the search is
+path-dependent).  The gate must reprove EXACTLY the single-vapour points, by
+count and by temperature, naming the case, the temperature, the phase and
+tm, reprove none of the vapour-liquid points, and pass the shipped case.
 """
 
 import concurrent.futures
@@ -335,14 +338,31 @@ def selftest(probe):
     if not (temps[0] > 342.8 and temps[-1] <= 343.6 + 1e-9):
         fails.append("selftest: the reproved points must lie in the extension (342.8, 343.6] K,"
                      " got %.2f..%.2f K" % (temps[0], temps[-1]))
+    #  EXACTLY the points the engine published as a single vapour, no more and
+    #  no fewer (measured 2026-12-20 on this grid: 12 of the 40 points of the
+    #  extension, 342.82-343.02 K and 343.60 K; the other 28 are the correct
+    #  vapour over the water-rich liquid, and none of those may be reproved).
+    scan = [x for x in json.loads(RESULT.search(txt).group(1))["phaseSplitScans"]
+            if x.get("op") == "boil_atm"][0]
+    ext = [p for p in scan["points"] if p["T"] > 342.8 + 1e-9 and p.get("solved")]
+    single = sorted(p["T"] for p in ext if list(p.get("phases") or {}) == ["V"])
+    if not single or len(single) == len(ext):
+        fails.append("selftest: the extension must publish both single vapours and vapour-liquid"
+                     " points, got %d single of %d" % (len(single), len(ext)))
+    if [round(t, 6) for t in temps] != [round(t, 6) for t in single]:
+        fails.append("selftest: the engine published %d single-vapour points in the extension (%s) and"
+                     " the gate reproved %d (%s): the two lists must be the same"
+                     % (len(single), single, len(temps), temps))
     line = bad_line(WITNESS, hit[0])
     for word in (WITNESS, "T = ", "phase V", "tm = -"):
         if word not in line:
             fails.append("selftest: the failure line must name the case, T, the phase and tm: " + line)
     sentence = ("sabotage C1002 (the witness's fine scan extended to 343.6 K in a private copy):"
-                " %d points reproved from %.2f to %.2f K, single vapour against a liquid trial,"
-                " deepest tm %.4f; the shipped witness clean on %d tests"
-                % (len(hit), temps[0], temps[-1], min(t[2] for t in hit), twin["tests"]))
+                " of its %d added points the engine publishes %d as a single vapour (%.2f to %.2f K) and"
+                " %d as vapour over liquid; the gate reproves exactly those %d (liquid trial, deepest"
+                " tm %.4f) and none of the others; the shipped witness clean on %d tests"
+                % (len(ext), len(single), temps[0], temps[-1], len(ext) - len(single), len(hit),
+                   min(t[2] for t in hit), twin["tests"]))
     return fails, sentence
 
 
