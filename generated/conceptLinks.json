@@ -118,7 +118,7 @@
       "title": "What the work buys: the coefficient of performance",
       "linkedFrom": [
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "marks": 1
         },
         {
@@ -144,7 +144,7 @@
           "marks": 1
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "marks": 1
         },
         {
@@ -864,7 +864,7 @@
           "marks": 1
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "marks": 1
         },
         {
@@ -1130,7 +1130,7 @@
           "marks": 1
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "marks": 1
         },
         {
@@ -1782,7 +1782,7 @@
           "marks": 1
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "marks": 1
         },
         {
@@ -1942,7 +1942,7 @@
           "marks": 1
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "marks": 1
         },
         {
@@ -1986,7 +1986,7 @@
           "marks": 1
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "marks": 1
         },
         {
@@ -2242,7 +2242,7 @@
           "marks": 1
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "marks": 1
         },
         {
@@ -2274,7 +2274,7 @@
           "marks": 1
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "marks": 1
         },
         {
@@ -2392,7 +2392,7 @@
           "marks": 2
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "marks": 1
         },
         {
@@ -2491,7 +2491,7 @@
           "marks": 1
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "marks": 1
         },
         {
@@ -2527,7 +2527,7 @@
           "marks": 1
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "marks": 1
         },
         {
@@ -2866,7 +2866,7 @@
           "marks": 1
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "marks": 1
         },
         {
@@ -3887,7 +3887,7 @@
           "marks": 1
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "marks": 1
         },
         {
@@ -4061,7 +4061,7 @@
       "title": "From the gradient at a wall to a transfer coefficient",
       "linkedFrom": [
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "marks": 1
         },
         {
@@ -4073,7 +4073,7 @@
           "marks": 1
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "marks": 1
         },
         {
@@ -4113,7 +4113,7 @@
           "marks": 1
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "marks": 1
         },
         {
@@ -4713,7 +4713,7 @@
           "marks": 1
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "marks": 1
         },
         {
@@ -4956,7 +4956,7 @@
           "marks": 1
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "marks": 1
         },
         {
@@ -5147,7 +5147,7 @@
           "marks": 1
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "marks": 1
         },
         {
@@ -5163,7 +5163,7 @@
           "marks": 2
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "marks": 1
         },
         {
@@ -5388,7 +5388,7 @@
           "marks": 1
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "marks": 1
         },
         {
@@ -5412,7 +5412,7 @@
           "marks": 1
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "marks": 1
         },
         {
@@ -5768,7 +5768,7 @@
           "marks": 1
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "marks": 1
         },
         {
@@ -5854,7 +5854,7 @@
           "marks": 1
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "marks": 1
         },
         {
@@ -5874,7 +5874,7 @@
           "marks": 1
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "marks": 1
         },
         {
@@ -8748,8 +8748,8 @@
       ]
     },
     {
-      "tool": "distillation-not-the-villain",
-      "label": "distillation-not-the-villain",
+      "tool": "column-exergy-heat-pump",
+      "label": "column-exergy-heat-pump",
       "homes": 0,
       "marks": [
         {
@@ -9850,8 +9850,8 @@
       ]
     },
     {
-      "tool": "which-towel-dries-first",
-      "label": "which-towel-dries-first",
+      "tool": "equilibrium-moisture",
+      "label": "equilibrium-moisture",
       "homes": 0,
       "marks": [
         {
@@ -11700,8 +11700,8 @@
       ]
     },
     {
-      "tool": "why-did-it-not-dry",
-      "label": "why-did-it-not-dry",
+      "tool": "dryer-diagnosis",
+      "label": "dryer-diagnosis",
       "homes": 0,
       "marks": [
         {

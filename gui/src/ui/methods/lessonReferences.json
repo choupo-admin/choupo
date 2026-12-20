@@ -4356,7 +4356,7 @@
         }
       ]
     },
-    "why-did-it-not-dry": {
+    "dryer-diagnosis": {
       "references": [
         {
           "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill. ISBN 0-07-065176-0.",
@@ -4516,7 +4516,7 @@
         }
       ]
     },
-    "which-towel-dries-first": {
+    "equilibrium-moisture": {
       "references": [
         {
           "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill. ISBN 0-07-065176-0.",
@@ -5975,7 +5975,7 @@
         }
       ]
     },
-    "distillation-not-the-villain": {
+    "column-exergy-heat-pump": {
       "references": [
         {
           "text": "Kiss, A. A.; Flores Landaeta, S. J.; Infante Ferreira, C. A. (2012). Towards energy efficient distillation technologies - Making the right choice. Energy 47(1), 531–542.",

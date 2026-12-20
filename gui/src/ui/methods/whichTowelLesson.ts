@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   Equilibrium moisture content, the chapter, as DATA (tool id
-  `which-towel-dries-first`, Drying family; C535,
+  `equilibrium-moisture`, Drying family; C535,
   docs/design/c535-handbook-chapter.md).
 
   THE FORM IS A HANDBOOK CHAPTER.  Each step is one SECTION, titled by the

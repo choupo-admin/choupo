@@ -136,13 +136,13 @@ describe("(c) the three defects are the case's own sentences", () => {
 });
 
 describe("(d) the wiring", () => {
-  const entry = METHOD_TOOLS.find((m) => m.id === "distillation-not-the-villain")!;
+  const entry = METHOD_TOOLS.find((m) => m.id === "column-exergy-heat-pump")!;
   const find = (n: any, id: string): any => { if (n.id === id) return n; for (const c of n.children ?? []) { const r = find(c, id); if (r) return r; } return undefined; };
   it("is registered, live, a child of Energy integration, with a seeAlso in Distillation", () => {
     expect(entry.status).toBe("live");
     expect(entry.theory).toBe("sec:not-the-villain");
-    expect(find(CURRICULUM_TREE as any, "energy-integration").children.map((c: any) => c.tool)).toContain("distillation-not-the-villain");
-    expect(find(CURRICULUM_TREE as any, "distillation").seeAlso.map((c: any) => c.tool)).toContain("distillation-not-the-villain");
+    expect(find(CURRICULUM_TREE as any, "energy-integration").children.map((c: any) => c.tool)).toContain("column-exergy-heat-pump");
+    expect(find(CURRICULUM_TREE as any, "distillation").seeAlso.map((c: any) => c.tool)).toContain("column-exergy-heat-pump");
   });
   it("its guides' labels exist", () => {
     expect(read("docs/theoryGuide.tex")).toContain("\\label{sec:not-the-villain}");

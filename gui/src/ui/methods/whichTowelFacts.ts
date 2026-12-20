@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   whichTowelFacts -- what the chapter "Equilibrium moisture content" (tool id
-  `which-towel-dries-first`, Drying family; handbook form, C535) reads from its
+  `equilibrium-moisture`, Drying family; handbook form, C535) reads from its
   two engine runs and from the bundled case, as pure functions so a test holds
   them without a browser.
 

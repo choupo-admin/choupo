@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   WhyDidItNotDryTool -- the chapter "Diagnosis of an underperforming dryer"
   (C535, the handbook form: docs/design/c535-handbook-chapter.md; the tool id
-  `why-did-it-not-dry` is kept).
+  `dryer-diagnosis` is kept).
 
   THE TASK, in one sentence: a dryer leaves its product wetter than specified;
   the reader finds, from the dryer's own numbers, whether the air, the
@@ -728,5 +728,5 @@ export function WhyDidItNotDryTool({ recorded }: { recorded?: RecordedDiagnose |
   };
   // The problem built from the recording joins the others at the foot when the recording exists.
   const shown: LessonDoc = built ? { ...doc, quiz: [...WHY_QUIZ, built] } : doc;
-  return <LessonDocument tool="why-did-it-not-dry" doc={shown} />;
+  return <LessonDocument tool="dryer-diagnosis" doc={shown} />;
 }

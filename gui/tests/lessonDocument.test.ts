@@ -70,7 +70,7 @@ describe("LessonDocument omits an empty section", () => {
         question: [{ kind: "step", n: 1 }], try: [], see: [], why: [{ kind: "step", n: 4 }],
       },
     };
-    const html = wrap(() => createElement(LessonDocument, { tool: "why-did-it-not-dry", doc }));
+    const html = wrap(() => createElement(LessonDocument, { tool: "dryer-diagnosis", doc }));
     expect(h4s(html)).toEqual(["The question", "Why it goes wrong", "Limits and sources"]);
     expect(html).not.toContain("Check yourself");
   });
@@ -82,7 +82,7 @@ describe("LessonDocument lead (the ten-minute box)", () => {
     sections: { question: [{ kind: "step", n: 1 }], try: [], see: [], why: [] },
   };
   const draw = (doc: LessonDoc): string =>
-    wrap(() => createElement(LessonDocument, { tool: "why-did-it-not-dry", doc }));
+    wrap(() => createElement(LessonDocument, { tool: "dryer-diagnosis", doc }));
   const dir = join(__dirname, "../src/ui/methods");
   const declaresLead = (f: string): boolean =>
     /^\s+lead[:,]|<LessonLead\b/m.test(readFileSync(join(dir, f), "utf8"));
@@ -145,7 +145,7 @@ describe("LessonDocument handbook form (C535 pilot, opt-in)", () => {
     ],
   };
   const draw = (d: LessonDoc): string =>
-    wrap(() => createElement(LessonDocument, { tool: "why-did-it-not-dry", doc: d }));
+    wrap(() => createElement(LessonDocument, { tool: "dryer-diagnosis", doc: d }));
   const html = draw(doc);
   const plain = draw({ ...doc, form: undefined });
   const text = (s: string): string => s.replace(/<[^>]+>/g, "")

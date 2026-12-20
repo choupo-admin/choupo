@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   whichTowelDecision -- Example 2 of the chapter "Equilibrium moisture
-  content" (tool id `which-towel-dries-first`; C535 handbook form), built from
+  content" (tool id `equilibrium-moisture`; C535 handbook form), built from
   a RECORDED engine run and from nothing typed.
 
   The recording is `twoRoomsDecisionRecorded.json`, written by

@@ -2,7 +2,7 @@
 # Copyright (C) 2026 Vítor Geraldes
 # SPDX-License-Identifier: GPL-3.0-or-later
 """c535_diagnose_decision -- record the engine runs behind the DECISION of the
-EduTool `why-did-it-not-dry` (gui/src/ui/methods/whyDidItNotDryDecision.ts).
+EduTool `dryer-diagnosis` (gui/src/ui/methods/whyDidItNotDryDecision.ts).
 
     bin/curate/c535_diagnose_decision.py
     CHOUPO_SOLVE=/path/to/choupoSolve bin/curate/c535_diagnose_decision.py
@@ -105,7 +105,7 @@ def main():
             r, commit = run(o, tmp)
             rows.append(r)
             print(r, flush=True)
-    out = {"about": "Recorded engine runs for the why-did-it-not-dry decision; written by bin/curate/c535_diagnose_decision.py; every number is a KPI copied as the engine printed it.",
+    out = {"about": "Recorded engine runs for the dryer-diagnosis decision; written by bin/curate/c535_diagnose_decision.py; every number is a KPI copied as the engine printed it.",
            "engineCommit": commit, "case": CASE_REL, "specification": SPEC, "options": rows}
     with open(OUT, "w") as fh:
         json.dump(out, fh, indent=1)

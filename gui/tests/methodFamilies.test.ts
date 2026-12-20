@@ -49,7 +49,7 @@ describe("method families", () => {
     }
   });
   it("familyOf answers", () => {
-    expect(familyOf("why-did-it-not-dry")?.id).toBe("drying");
+    expect(familyOf("dryer-diagnosis")?.id).toBe("drying");
     for (const id of ["adsorption-operation", "adsorption-isotherms", "batch-adsorption", "breakthrough", "lub-scaleup", "chromatography", "adsorbent-selection"] as const)
       expect(familyOf(id)?.id).toBe("adsorption");
     for (const id of ["flash-operating-line", "mccabe", "ponchon-savarit", "fug", "column-design", "feed-stage", "equilibrium-or-rate-based", "column-network"] as const)
@@ -118,18 +118,18 @@ describe("method families", () => {
   it("Drying opens on the solid and its balances; the chart is the gas-side branch (C535 rollout, C674)", () => {
     const fam = METHOD_FAMILIES.find((f) => f.id === "drying")!;
     const ids = fam.steps;
-    expect(ids.map((x) => x.tool)).toEqual(["drying-balance", "psychro", "which-towel-dries-first", "drying", "dryer-selection", "why-did-it-not-dry"]);
+    expect(ids.map((x) => x.tool)).toEqual(["drying-balance", "psychro", "equilibrium-moisture", "drying", "dryer-selection", "dryer-diagnosis"]);
     expect(ids.map((x) => x.label)).toEqual(["Balances", "Gas-side chart", "Equilibrium", "Curve", "Selection", "Diagnosis"]);
     // C674: the family does not open on humid gas (a dryer under vacuum needs no chart).
     expect(fam.intro.startsWith("The water a wet solid gives up")).toBe(true);
     expect(/^Humid gas/.test(fam.intro)).toBe(false);
   });
   it("the row shows the five labels with the open one current", () => {
-    setActiveMethodTool("why-did-it-not-dry");
+    setActiveMethodTool("dryer-diagnosis");
     const h = renderToStaticMarkup(createElement(MantineProvider, null, createElement(PathBar)));
     for (const l of ["Balances", "Gas-side chart", "Equilibrium", "Curve", "Selection", "Diagnosis"]) expect(h).toContain(l);
     expect(h.match(/aria-current="page"/g)?.length).toBe(1);
-    expect(h).toMatch(/data-family-chapter="why-did-it-not-dry"[^>]*aria-current="page"|aria-current="page"[^>]*data-family-chapter="why-did-it-not-dry"/);
+    expect(h).toMatch(/data-family-chapter="dryer-diagnosis"[^>]*aria-current="page"|aria-current="page"[^>]*data-family-chapter="dryer-diagnosis"/);
     goToEduToolsHome();
   });
 });

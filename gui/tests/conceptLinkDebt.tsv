@@ -40,12 +40,12 @@ sle-pair	saturation	other-sense	the saturated liquid is a liquid saturated with 
 psychro	subcooling	other-sense	the subcooled liquid is water below its freezing point in a dew-point convention, not a liquid below its boiling temperature
 psychro	saturation	other-sense	the saturation curve is the humidity of air saturated with vapour, the line of 100 % relative humidity of the chart
 merkel	saturation	other-sense	the saturation curve is the enthalpy of air saturated with vapour at the water temperature, not the line of liquid and vapour of one substance
-which-towel-dries-first	critical-point	other-sense	the critical point of a drying curve is the critical moisture content, not the end of the saturation line
+equilibrium-moisture	critical-point	other-sense	the critical point of a drying curve is the critical moisture content, not the end of the saturation line
 chromatography	hetp	other-sense	the plate height of a chromatographic column (van Deemter, from the peak moments), not the height of packing equivalent to one equilibrium stage
-distillation-not-the-villain	leadsTo:What the column itself destroys	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
-distillation-not-the-villain	leadsTo:Before and after, in energy and in exergy	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
-distillation-not-the-villain	leadsTo:The ledger of the loop	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
-distillation-not-the-villain	leadsTo:Against a membrane or any other separation	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
+column-exergy-heat-pump	leadsTo:What the column itself destroys	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
+column-exergy-heat-pump	leadsTo:Before and after, in energy and in exergy	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
+column-exergy-heat-pump	leadsTo:The ledger of the loop	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
+column-exergy-heat-pump	leadsTo:Against a membrane or any other separation	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
 heat-between-two-streams	transfer-unit	other-sense	NTU of a heat exchanger (number of transfer units of heat), not the mass-transfer height and number of the packed bed
 entu	transfer-unit	other-sense	NTU of a heat exchanger (number of transfer units of heat), not the mass-transfer height and number of the packed bed
 merkel	transfer-unit	other-sense	the Merkel number of a cooling tower is a number of transfer units of enthalpy, not the gas-phase mass-transfer unit
@@ -75,7 +75,7 @@ reaction-enthalpy	residual	other-sense	the residual (departure) enthalpy of the 
 solvent-mixture	residual	other-sense	the misclassification rate of a published rating, not the error of an equation
 standard-state	residual	other-sense	the residual (departure) enthalpy of the equation of state, not the error of an equation
 unifac-theory	residual	other-sense	the residual part of a split ln gamma = combinatorial + residual (UNIFAC), not the error of an equation
-why-did-it-not-dry	residual	other-sense	the residual moisture X_dry of a product, not the error of an equation
+dryer-diagnosis	residual	other-sense	the residual moisture X_dry of a product, not the error of an equation
 drying-balance	thermosiphon-circulation	other-sense	"circulation rate" there is the air flow through a dryer, not the flow a thermosiphon loop sustains
 utilities-heat-quality	leadsTo:Carnot factor of heat	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
 reaction-enthalpy	k-value	other-sense	"298.15 K value" is the value of a quantity at 298.15 kelvin, not the vapour-liquid ratio y/x
