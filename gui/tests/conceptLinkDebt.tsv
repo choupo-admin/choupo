@@ -96,3 +96,9 @@ product-to-investment	internal-rate-of-return	debt	C525 K2: the home of this con
 economics-errors	internal-rate-of-return	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
 product-to-investment	payback-time	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
 column-design	payback-time	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+property-data-sources	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
+electrolyte-parameter-sets	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
+residue-curves	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
+how-many-phases	pair-parameter	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
+fitted-model-limits	predictive-model	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited
+least-squares	identifiability	debt	C666 K2 (2026-12-20): the home is new in choosing-a-model; this chapter mentions the term in passing and is marked when it is next edited

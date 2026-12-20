@@ -25804,10 +25804,19 @@ because the decision of a splitter reads the second.  A parameter the data canno
 objective) is not identifiable; the diagnostics of the fit (Chapter~\ref{ch:lm}) say so.  The cost of a model is the ratio of
 instruction counts of one native run to the NRTL equation (\code{bin/curate/c666\_model\_cost.py}), never seconds.  The range of use against the
 range of the data is shown with the Davies equation beside Pitzer-HMW on the same sodium chloride solutions: one model against another, the
-second standing in for a measurement that Chapter~\ref{ch:electrolytes} holds.  Validity: the deviations are those of one pair, one
+second standing in for a measurement that Chapter~\ref{ch:electrolytes} holds.  Where a model is importantly wrong is read from the golden rows
+of \code{eosLadder01} and \code{eosLadder02}: the compressibility factor of SRK, Peng-Robinson and PC-SAFT at a low-pressure state of water (the
+ideal-gas limit, held by all three), the ratios of their liquid molar volumes (the key \code{v\_molar\_liq}; \code{v\_molar} is the vapour root,
+even at a liquid state) at one state, which need no molar mass, and the number of density roots each returns for water above its critical
+temperature and pressure, where the reference equation returns one.  The reference density is shown beside the volumes in its own unit and no
+percentage is formed between the two bases.  The two forms of UNIFAC on four isomeric butanols (\code{unifacDortmund02}) are a statement of logic.
+Two decisions are told apart by the golden rows of the exchanger with two correlations for the tube-side Nusselt number
+(\code{hxWorkflow2}, \code{hxWorkflow2b}) and of the decanter whose UNIQUAC pair is scaled in four steps (\code{vlle01}, \code{vlle13} to
+\code{vlle16}): the duty moves by a few per cent, the second liquid disappears.  Validity: the deviations are those of one pair, one
 pressure and one set of measured points; the costs are counts of one run; the Davies comparison is not a score against a measurement.
 Cases: \code{compare\_vle\_etoh\_water}, \code{cosmoSAC03\_ethanol\_water\_predictive}, \code{olefins01}, \code{olefins03}, \code{olefins04},
-\code{davies01\_band\_edge}, \code{eosLadder01}, \code{eosLadder02}.
+\code{davies01\_band\_edge}, \code{eosLadder01}, \code{eosLadder02}, \code{unifacDortmund02\_butanol\_water\_gamma\_infinity},
+\code{vlle01\_waterButanol}, \code{hxWorkflow2\_rate\_designed}.
 Chapter: \code{tool=orders-of-magnitude} of the EduTools Guide.
 
 \subsection{The tank in time: accumulation, the first-order lag and the integrator}\label{sec:tank-response}

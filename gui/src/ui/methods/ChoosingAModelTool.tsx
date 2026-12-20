@@ -32,8 +32,8 @@ import {
 } from "./choosingAModelLesson.js";
 import { CHOOSING_QUIZ, choosingProblemSolutions } from "./choosingAModelQuiz.js";
 import {
-  APPETITE_ROWS, COMPONENTS, COST_MODELS, COST_NOT_MEASURED, COST_ORDER, MODEL_TABLE, PCSAFT_COMPONENTS,
-  costRatio, pairShare, pcsaftRefusal, stepRows, wilsonRefusal, type Row,
+  APPETITE_ROWS, BUTANOLS, COMPONENTS, COST_MODELS, COST_NOT_MEASURED, COST_ORDER, MODEL_TABLE, PCSAFT_COMPONENTS,
+  costRatio, unifacGamma, pairShare, pcsaftRefusal, stepRows, wilsonRefusal, type Row,
 } from "./choosingAModelFacts.js";
 
 export const CHOOSING_THEORY_LABEL = "sec:choosing-a-model";
@@ -43,12 +43,12 @@ const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRa
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 
 const TITLES: Record<number, string> = {
-  1: "The six cells of a claim", 2: "What each family asks and what the catalogue holds",
+  1: "The six cells of a claim", 2: "Counts of records, and the engine's own stop sentences",
   3: "Four models of the liquid on one pair", 4: "The binary parameter, scored on the same held-out points",
   5: "Three equations of state against the reference equation", 6: "Where the most physical model answers with two phases",
   7: "Instructions per evaluation, as a ratio to NRTL", 8: "One law with no parameter, beside the model it stands against",
   9: "Two equipment correlations through their own readers", 10: "Two decisions, two outcomes",
-  11: "Where development pays", 12: "Seven questions, exhibits hidden until asked",
+  11: "Each line of advice with its number", 12: "Seven questions, exhibits hidden until asked",
 };
 
 function NumberCard({ n, extra }: { n: number; extra?: React.ReactNode }): JSX.Element | null {
@@ -143,6 +143,14 @@ const costExtra = (
   </Box>
 );
 
+const unifacExtra = (
+  <Box mt="xs" data-extra="unifac-forms">
+    <Text size="xs" c="dimmed">Activity coefficient at infinite dilution in water at 25 degC, two forms of UNIFAC on four isomers (golden rows of unifacDortmund02; no measured value is in the case, so no accuracy is claimed):</Text>
+    <Table withTableBorder withColumnBorders fz="xs"><Table.Thead><Table.Tr><Table.Th>isomer</Table.Th><Table.Th>original form</Table.Th><Table.Th>Dortmund form</Table.Th></Table.Tr></Table.Thead>
+      <Table.Tbody>{BUTANOLS.map((b) => <Table.Tr key={b}><Table.Td>{b}</Table.Td><Table.Td>{sig(unifacGamma(b, "unifac"))}</Table.Td><Table.Td>{sig(unifacGamma(b, "dortmund"))}</Table.Td></Table.Tr>)}</Table.Tbody></Table>
+  </Box>
+);
+
 const SIX_CELLS: readonly [string, string][] = [
   ["asks", "the parameters, counted"], ["fedBy", "the measurement that produces them"], ["holds", "how many of them the catalogue holds (generated)"],
   ["costs", "work of one evaluation, as a ratio to a named reference"], ["gives", "a deviation from a measured or reference value, with data set, property and statistic"],
@@ -207,7 +215,7 @@ function Problems(): JSX.Element {
 /** The sections of the chapter, as data; exported so a test reads the table of contents. */
 export function choosingBlocks(): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
-  const extras: Record<number, React.ReactNode> = { 1: sixCells, 2: appetiteExtra, 7: costExtra, 12: <Recall /> };
+  const extras: Record<number, React.ReactNode> = { 1: sixCells, 2: appetiteExtra, 5: unifacExtra, 7: costExtra, 12: <Recall /> };
   const steps: LessonBlock[] = CHOOSING_STEPS.map((s) => ({
     id: `step${s.n}`, title: s.title,
     pieces: [{ kind: "step", n: s.n } as Piece, bench(<NumberCard n={s.n} extra={extras[s.n]} />)],

@@ -287,6 +287,13 @@ export function stepRows(n: number): Row[] {
       pg("duty: second over first, relative difference", relDiff(exchanger("hx1").Q, exchanger("hx2").Q), "%", "page"),
       ...SCALES.map((s) => eng(`decanter, pair scaled ${s.scale}: butanol-rich stream`, butanolRichKmolH(s.id), "kmol/h", short(s.id))),
     ];
+    case 11: return [
+      cat("component records that carry PC-SAFT parameters", APPETITE_ROWS.find((a) => a.id === "pcsaft")!.perComponent, `of ${COMPONENTS}`, "data/standards"),
+      cat("pair records of the cubic equations", APPETITE_ROWS.find((a) => a.id === "cubic")!.perPair, "records", "data/standards"),
+      eng("UNIFAC, no pair parameter: bubble temperature", AAD_ROWS.find((r) => r.id === "unifac")!.dT, "K", v),
+      eng("COSMO-SAC, no pair parameter: bubble temperature, its own points", COSMO_AAD_K, "K", c3),
+      pg("powers of ten between the dearest and the cheapest model", costDecades(), "decades", "page"),
+    ];
     default: return [];
   }
 }

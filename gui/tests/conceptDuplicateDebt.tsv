@@ -1,7 +1,7 @@
 # C720 F0 rules D1 and D2 (docs/design/c720-fold-duplicate-explanations.md section 4): the failures of today, EXACT in both directions (a listed row that no longer fails is itself a failure).
 # tool	section key (chapterSlug of the title; limits/... for a limit)	concept	rule	kind	derives	reason
 # kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
-# D1 (1)
+# D1 (3)
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
 # D2 (15)
 fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
@@ -28,3 +28,5 @@ bode	the-first-order-lag-of-a-stirred-tank	time-constant	D2	restated	yes	the wit
 how-many-phases	gibbs-energy-of-mixing	fugacity	D2	other-equation	no	the molar Gibbs energy of mixing, g_mix/RT = sum x_i ln a_i with a_i = x_i gamma_i: a sum over the activities of a mixture, not the pressure scale of the chemical potential the fugacity names (C747 M2)
 phase-contact	driving-force	driving-force	D1	debt	no	C747 P7: retitle by what is local when the chapter is next edited; the section is the distance between the operating line and the equilibrium line of the contact (the form the concept takes here), not the definition, which is homed in the chapter on local balances
 economics-errors	working-capital	working-capital	D1	debt	no	C525 K2: the step is an error ABOUT the concept (three rules that disagree by a large factor), not its definition; the home is plant-cost; retitle by what is local when the chapter is next edited
+residue-curves	limits/pair-parameters	pair-parameter	D1	debt	no	C666 K2: the limit is titled after a concept now homed in choosing-a-model; retitle by what is local (the pair parameters of the ternary of this chapter) when the chapter is next edited
+fault-diagnosis	limits/identifiability	identifiability	D1	debt	no	C666 K2: the limit is titled after a concept now homed in choosing-a-model; retitle by what is local (what the residuals of a plant can tell apart) when the chapter is next edited

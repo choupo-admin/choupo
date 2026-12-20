@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 159,
+      "chapterCount": 160,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -897,6 +897,12 @@
           "label": "Fit and verdict",
           "why": "Fit, held-out test and verdict of a binary pair, run live.",
           "href": "/app/?workspace=methods&tool=sentence-to-decision"
+        },
+        {
+          "tool": "choosing-a-model",
+          "label": "Model choice",
+          "why": "What a model asks and what it gives, for one decision: counts, deviations, cost and where each is wrong.",
+          "href": "/app/?workspace=methods&tool=choosing-a-model"
         },
         {
           "tool": "linear-algebra-without-pain",
@@ -4426,7 +4432,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 15,
+      "chapterCount": 16,
       "chapters": [
         {
           "tool": "equations-to-result",
@@ -4463,6 +4469,12 @@
           "label": "Fit and verdict",
           "why": "Fit, held-out test and verdict of a binary pair, run live.",
           "href": "/app/?workspace=methods&tool=sentence-to-decision"
+        },
+        {
+          "tool": "choosing-a-model",
+          "label": "Model choice",
+          "why": "What a model asks and what it gives, for one decision: counts, deviations, cost and where each is wrong.",
+          "href": "/app/?workspace=methods&tool=choosing-a-model"
         },
         {
           "tool": "linear-algebra-without-pain",
@@ -4574,12 +4586,12 @@
         "regression-validation"
       ],
       "line": null,
-      "intro": "What a fitted parameter is worth by least squares, and the path from a request to a fitted and tested binary pair with its verdict.",
+      "intro": "What a fitted parameter is worth by least squares, the path from a request to a fitted and tested binary pair with its verdict, and the choice between models by what each asks and gives.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
         {
           "tool": "least-squares",
@@ -4592,6 +4604,12 @@
           "label": "Fit and verdict",
           "why": "Fit, held-out test and verdict of a binary pair, run live.",
           "href": "/app/?workspace=methods&tool=sentence-to-decision"
+        },
+        {
+          "tool": "choosing-a-model",
+          "label": "Model choice",
+          "why": "What a model asks and what it gives, for one decision: counts, deviations, cost and where each is wrong.",
+          "href": "/app/?workspace=methods&tool=choosing-a-model"
         }
       ],
       "toWrite": [],
@@ -4956,6 +4974,12 @@
       "id": "process-formulation",
       "home": "balances",
       "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "choosing-a-model",
+      "home": "regression-validation",
+      "family": "regression-validation",
       "referencedFrom": []
     },
     {

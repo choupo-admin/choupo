@@ -20,7 +20,7 @@
 
 import type { QuizQuestion } from "./lessonQuiz.js";
 import {
-  AAD_ROWS, costDecades, costRatio, fewestComponentRecords, firstBeyondTenPercent, kijBoughtOnPressure, kijFactorAlpha, orderBy,
+  AAD_ROWS, KIJ, costDecades, costRatio, daviesOverPitzer, fewestComponentRecords, firstBeyondTenPercent, kijBoughtOnPressure, kijFactorAlpha, orderBy,
 } from "./choosingAModelFacts.js";
 
 /** The options with the key put at a position that does not give it away. */
@@ -44,6 +44,7 @@ export function choosingQuiz(): QuizQuestion[] {
   const q4 = place(`At ${m} mol/kg, the first of the listed molalities`, ["At 0.05 mol/kg", "Never within the listed range", "Only above 6 mol/kg"], 3);
   const dec = Math.round(costDecades());
   const q5 = place(`About ${dec} powers of ten, with COSMO-SAC the dearest`, ["Less than one power of ten", "The same for all", "NRTL is the dearest"], 1);
+  const q6 = place("The exchanger: the tube-side correlation moves the duty by a few per cent", ["The decanter: its pair moves nothing", "Both are insensitive", "Both change completely"], 2);
   void costRatio;
   return [
     { id: "fewest-records", steps: [2], q: "Which of the families of the appetite table holds the fewest component records?", ...q1,
@@ -56,10 +57,34 @@ export function choosingQuiz(): QuizQuestion[] {
       feedback: "The ratio of the two laws' coefficients is page arithmetic on two golden rows at each molality." },
     { id: "cost-span", steps: [7], q: "How far apart, in powers of ten, are the cheapest and the dearest model of the cost card?", ...q5,
       feedback: "The ratios are instruction counts of one native run per model, so the span does not depend on the load of the machine." },
+    { id: "feels-the-model", steps: [10], q: "Which of two decisions, the exchanger duty with the tube-side correlation changed or the decanter with its pair weakened, feels the model?", ...q6,
+      feedback: "The exchanger duty moves a few per cent while the butanol-rich stream of the decanter falls to zero as its pair is scaled down: the decision is the model in one case and not in the other." },
   ];
 }
 export const CHOOSING_QUIZ: readonly QuizQuestion[] = choosingQuiz();
 
+const f = (x: number | null, d = 3): string => (x === null ? "n/a" : x.toFixed(d));
+export const CHOOSING_PROBLEM = { tolerance: 0.5, alpha: 1.12, brine: 4 } as const;
+
 export function choosingProblemSolutions(): Readonly<Record<number, { lines: string[]; error: string }>> {
-  return {};
+  const unifac = AAD_ROWS.find((r) => r.id === "unifac")!, nrtl = AAD_ROWS.find((r) => r.id === "nrtl")!;
+  const d0 = (KIJ.srkAbase() ?? NaN) / 100, d1 = (KIJ.srkAfit() ?? NaN) / 100, a = CHOOSING_PROBLEM.alpha;
+  const dN = (d: number): number => (Math.log(1 + d) / Math.log(a)) * 100;
+  const ratio = daviesOverPitzer(CHOOSING_PROBLEM.brine);
+  return {
+    1: { lines: [
+      `The group-contribution model lands at ${f(unifac.dT)} K on this pair and the fitted NRTL pair at ${f(nrtl.dT)} K (step three, average absolute deviation over twelve points).`,
+      `Against a tolerance of ${CHOOSING_PROBLEM.tolerance} K both are inside it on average, so the model with no pair parameter serves a first design and the measurement of the pair is not what limits it.`,
+      "A fitted pair is worth its cost where the tolerance is tighter than the group model's deviation, or where the maximum and not the average decides.",
+    ], error: "The deviation is an average over one pair at one pressure; another pair, or a stage near the azeotrope, can be far worse, and the average hides the worst point." },
+    2: { lines: [
+      `Relative change of the minimum number of stages: ln(1 + d) / ln(alpha), with alpha = ${a}.`,
+      `Parameter held at zero: d = ${f(d0, 4)}, so the minimum number of stages is wrong by ${f(dN(d0), 1)} %.`,
+      `Parameter fitted to the relative volatility: d = ${f(d1, 4)}, wrong by ${f(dN(d1), 1)} %.`,
+    ], error: "The held-out deviation is an average over twenty-seven points; the arithmetic is first order in the deviation, and the relative volatility of a real splitter at its own conditions is the one that counts." },
+    3: { lines: [
+      `At ${CHOOSING_PROBLEM.brine} mol/kg the coefficient of the parameter-free law is ${f(ratio)} times that of the reference model (step eight).`,
+      "The law was derived for dilute solutions; at this molality the Pitzer model, which is fitted to measured tables, is the one to run, and the advisory of the speciation names the band of the Davies law.",
+    ], error: "The reference model is itself a fitted model; the measured score of the Davies law is in the chapter on the electrolyte models and the ratio here is one model against another." },
+  };
 }

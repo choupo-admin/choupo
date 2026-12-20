@@ -1104,6 +1104,7 @@
         "property-trust",
         "least-squares",
         "sentence-to-decision",
+        "choosing-a-model",
         "linear-algebra-without-pain",
         "stiff-chemistry",
         "relaxation",
@@ -1139,7 +1140,8 @@
           "entry": "least-squares",
           "tools": [
             "least-squares",
-            "sentence-to-decision"
+            "sentence-to-decision",
+            "choosing-a-model"
           ]
         },
         {
@@ -2191,7 +2193,7 @@
     {
       "id": "regression-validation",
       "title": "Regression and validation",
-      "intro": "What a fitted parameter is worth by least squares, and the path from a request to a fitted and tested binary pair with its verdict.",
+      "intro": "What a fitted parameter is worth by least squares, the path from a request to a fitted and tested binary pair with its verdict, and the choice between models by what each asks and gives.",
       "href": "/app/?workspace=methods&family=regression-validation",
       "steps": [
         {
@@ -2205,6 +2207,12 @@
           "label": "Fit and verdict",
           "why": "Fit, held-out test and verdict of a binary pair, run live.",
           "href": "/app/?workspace=methods&tool=sentence-to-decision"
+        },
+        {
+          "tool": "choosing-a-model",
+          "label": "Model choice",
+          "why": "What a model asks and what it gives, for one decision: counts, deviations, cost and where each is wrong.",
+          "href": "/app/?workspace=methods&tool=choosing-a-model"
         }
       ]
     },
@@ -2287,7 +2295,7 @@
       ]
     }
   ],
-  "liveTools": 159,
+  "liveTools": 160,
   "registryTools": 161,
   "tools": [
     {
@@ -2708,6 +2716,21 @@
         "closure"
       ],
       "href": "/app/?workspace=methods&tool=process-formulation"
+    },
+    {
+      "id": "choosing-a-model",
+      "label": "Model choice",
+      "blurb": "What a model asks and what it gives, weighed for one decision.",
+      "level": "core",
+      "discipline": "Property data & parameters",
+      "teaches": "Models weighed on two pans for one decision: what each family asks (parameters of the molecule or of the pair, the measurement that produces them, how many the catalogue holds, the engine's stop sentence for a parameter that no source holds), what it gives (the average absolute deviation of four models of one pair against twelve measured points, two data sets named; what a binary parameter buys on held-out points, scored on the quantity the decision reads; whether the data can fix it), what a calculation costs (instruction counts as a ratio to NRTL, never seconds), how far a parameter-free law stretches beyond its derivation, the equipment correlations as models, where a model is importantly wrong (three equations of state against the reference equation, the roots they answer with, two forms of UNIFAC), two decisions of which one feels the model, where development pays, and seven questions to ask before choosing.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=choosing-a-model"
     },
     {
       "id": "orders-of-magnitude",

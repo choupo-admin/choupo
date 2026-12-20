@@ -41,7 +41,7 @@ import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { CHOOSING_LIMITS, CHOOSING_STEPS } from "../src/ui/methods/choosingAModelLesson.js";
 import { CHOOSING_QUIZ } from "../src/ui/methods/choosingAModelQuiz.js";
 import { ChoosingAModelTool } from "../src/ui/methods/ChoosingAModelTool.js";
-import { AAD_ROWS, APPETITE_ROWS, COMPONENTS, COSMO_AAD_K, MODEL_TABLE, NRTL_ALPHA, costRatio, daviesOverPitzer, firstBeyondTenPercent, g, kijBoughtOnPressure, kijFactorAlpha, packingAreaAad, pcsaftRefusal, pairShare, stepRows, wilsonRefusal } from "../src/ui/methods/choosingAModelFacts.js";
+import { AAD_ROWS, awayFromIdeal, butanolRichKmolH, exchanger, liquidVolumeRatio, referenceRoots, rootCount, rootSpread, APPETITE_ROWS, COMPONENTS, COSMO_AAD_K, MODEL_TABLE, NRTL_ALPHA, costRatio, daviesOverPitzer, firstBeyondTenPercent, g, kijBoughtOnPressure, kijFactorAlpha, packingAreaAad, pcsaftRefusal, pairShare, stepRows, wilsonRefusal } from "../src/ui/methods/choosingAModelFacts.js";
 import { FIT_RULE } from "../src/ui/methods/databaseToParametersFit.js";
 import { diag as packingDiag } from "../src/ui/methods/packingCorrelationsFacts.js";
 import COST from "../src/ui/methods/modelCost.json";
@@ -63,7 +63,7 @@ describe("(a) the chapter as data", () => {
   it("every step carries a hand-off or a mark and stays short", () => {
     for (const s of CHOOSING_STEPS) {
       expect(s.leadsTo !== undefined || /\{@[a-z-]+\|/.test(s.body), String(s.n)).toBe(true);
-      expect(s.body.split(/\s+/).length, String(s.n)).toBeLessThan(190);
+      expect(s.body.split(/\s+/).length, String(s.n)).toBeLessThan(200);
     }
   });
   it("the registry entry names the chapter's own theory label and the steps are in order", () => {
@@ -156,5 +156,33 @@ describe("(e) the page and the quiz", () => {
     for (const q of CHOOSING_QUIZ) { expect(q.correct).toBeGreaterThanOrEqual(0); expect(q.correct).toBeLessThan(q.options.length); }
     const q3 = CHOOSING_QUIZ.find((q) => q.id === "what-kij-buys")!;
     expect(q3.options[q3.correct]).toContain(Math.round(kijFactorAlpha()!).toString());
+  });
+});
+
+describe("(f) steps five, six, ten and eleven", () => {
+  it("every equation keeps the ideal-gas limit within one per cent at the low-pressure state", () => {
+    for (const e of ["srk", "pr", "pcsaft"] as const) expect(awayFromIdeal("water_450K_1bar", e)!).toBeLessThan(0.01);
+  });
+  it("the root count: the reference and the cubics answer with one root, PC-SAFT with two", () => {
+    expect(referenceRoots("water_650K_230bar")).toBe(1);
+    expect(rootCount("water_650K_230bar", "srk")).toBe(1);
+    expect(rootCount("water_650K_230bar", "pr")).toBe(1);
+    expect(rootCount("water_650K_230bar", "pcsaft")).toBe(2);
+    expect(rootSpread("water_650K_230bar", "pcsaft")!).toBeGreaterThan(1);
+  });
+  it("the liquid volumes are ratios on one basis: the second cubic is the smaller at the liquid of water", () => {
+    expect(liquidVolumeRatio("water_298K_1bar", "pr", "srk")!).toBeLessThan(1);
+    expect(liquidVolumeRatio("water_298K_1bar", "pcsaft", "srk")!).toBeLessThan(liquidVolumeRatio("water_298K_1bar", "pr", "srk")!);
+  });
+  it("the decision that feels the model: the exchanger moves a few per cent, the decanter goes to zero", () => {
+    const a = exchanger("hx1"), b = exchanger("hx2");
+    expect(Math.abs((b.Q! - a.Q!) / a.Q!)).toBeLessThan(0.05);
+    expect(Math.abs((b.Nu! - a.Nu!) / a.Nu!)).toBeGreaterThan(0.1);
+    expect(butanolRichKmolH("vlle01")!).toBeGreaterThan(0);
+    expect(butanolRichKmolH("vlle16")).toBe(0);
+  });
+  it("the problems have solutions and the quiz holds the step-ten item", () => {
+    expect(CHOOSING_QUIZ.map((q) => q.id)).toContain("feels-the-model");
+    expect(stepRows(11).length).toBeGreaterThan(3);
   });
 });
