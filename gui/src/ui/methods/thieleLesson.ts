@@ -71,10 +71,10 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       { sym: "\\phi", means: "generalised Thiele modulus, on the volume-to-surface length", unit: "-" },
       { sym: "L_c", means: "characteristic dimension: half-thickness of the slab, radius of the cylinder or sphere", unit: "m" },
       { sym: "\\Lambda", means: "volume-to-surface length of the pellet", unit: "m" },
-      { sym: "V_p", means: "volume of the pellet", unit: "m³" },
-      { sym: "S_p", means: "external surface of the pellet through which the reactant enters", unit: "m²" },
+      { sym: "V_p", means: "volume of the pellet", unit: "m3" },
+      { sym: "S_p", means: "external surface of the pellet through which the reactant enters", unit: "m2" },
       { sym: "k", means: "first-order rate constant per unit pellet volume, a number declared by the case", unit: "1/s" },
-      { sym: "D_\\mathrm{eff}", means: "effective diffusivity of the reactant in the pore network", unit: "m²/s" },
+      { sym: "D_\\mathrm{eff}", means: "effective diffusivity of the reactant in the pore network", unit: "m2/s" },
     ],
     note: "Small \\(\\phi\\): diffusion is fast, and the whole pellet sees the surface concentration.  Large "
       + "\\(\\phi\\): reaction consumes the reactant near the surface and the interior is supplied at a much "
@@ -102,7 +102,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\varepsilon_p", means: "void fraction (porosity) of the pellet", unit: "-" },
       { sym: "\\tau", means: "tortuosity of the pore network", unit: "-" },
-      { sym: "D_\\mathrm{mol}", means: "molecular diffusivity of the reactant in the carrier fluid", unit: "m²/s" },
+      { sym: "D_\\mathrm{mol}", means: "molecular diffusivity of the reactant in the carrier fluid", unit: "m2/s" },
     ],
   },
   {
@@ -131,7 +131,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       { sym: "u", means: "concentration of the reactant divided by its value on the external surface", unit: "-" },
       { sym: "\\xi", means: "coordinate from the centre of the pellet, divided by the characteristic dimension", unit: "-" },
       { sym: "s", means: "shape factor: 0 for the slab, 1 for the cylinder, 2 for the sphere", unit: "-" },
-      { sym: "C_s", means: "reactant concentration on the external surface of the pellet, in kmol/m3 as the engine prints it", unit: "kmol/m³" },
+      { sym: "C_s", means: "reactant concentration on the external surface of the pellet, in kmol/m3 as the engine prints it", unit: "kmol/m3" },
       { sym: "I_0", means: "modified Bessel function of the first kind, order 0", unit: "-" },
     ],
     derivation: [
@@ -206,7 +206,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
     formula: String.raw`M_W = \eta\,\phi^2 = \frac{r_\mathrm{obs}\,\Lambda^2}{D_\mathrm{eff}\,C_s}`,
     where: [
       { sym: "M_W", means: "generalised Weisz modulus, on the volume-to-surface length", unit: "-" },
-      { sym: "r_\\mathrm{obs}", means: "observed reaction rate per unit pellet volume", unit: "kmol/(m³ s)" },
+      { sym: "r_\\mathrm{obs}", means: "observed reaction rate per unit pellet volume", unit: "kmol/(m3 s)" },
     ],
   },
   {

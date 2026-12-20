@@ -165,9 +165,9 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       { sym: "\\Lambda_{kj}", means: "the Wilson parameter of the ordered "
         + "pair (k, j)" },
       { sym: "V_j", means: "the liquid molar volume of pure component j at "
-        + "25 °C", unit: "m³/mol" },
+        + "25 °C", unit: "m3/mol" },
       { sym: "V_i", means: "the liquid molar volume of pure component i at "
-        + "25 °C", unit: "m³/mol" },
+        + "25 °C", unit: "m3/mol" },
       { sym: "A_{ij}", means: "the energy constant of the ordered pair, "
         + "λ_ij − λ_ii", unit: "J/mol" },
       { sym: "R", means: "the gas constant", unit: "J/(mol K)" },

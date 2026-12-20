@@ -88,8 +88,8 @@ export const LINE_STEPS: readonly LessonStep[] = [
     ],
     where: [
       { sym: "P", means: "Absolute pressure; \\(P_1\\) and \\(P_2\\) at the two sections.", unit: "Pa" },
-      { sym: "\\rho", means: "Density of the fluid; \\(\\rho_1\\) and \\(\\rho_2\\) at the two sections.", unit: "kg/m³" },
-      { sym: "g", means: "Acceleration of gravity, 9.80665 m/s².", unit: "m/s²" },
+      { sym: "\\rho", means: "Density of the fluid; \\(\\rho_1\\) and \\(\\rho_2\\) at the two sections.", unit: "kg/m3" },
+      { sym: "g", means: "Acceleration of gravity, 9.80665 m/s².", unit: "m/s2" },
       { sym: "z_1", means: "Elevation of section 1 above a datum.", unit: "m" },
       { sym: "z_2", means: "Elevation of section 2 above the same datum.", unit: "m" },
       { sym: "v_1", means: "Mean velocity at section 1.", unit: "m/s" },
@@ -97,7 +97,7 @@ export const LINE_STEPS: readonly LessonStep[] = [
       { sym: "e_f", means: "Friction loss between the two sections.", unit: "J/kg" },
       { sym: "w_s", means: "Shaft work done on the fluid between the two sections.", unit: "J/kg" },
       { sym: "\\dot m", means: "Mass flow.", unit: "kg/s" },
-      { sym: "A", means: "Flow area of a section; \\(A_1\\) and \\(A_2\\) at the two sections.", unit: "m²" },
+      { sym: "A", means: "Flow area of a section; \\(A_1\\) and \\(A_2\\) at the two sections.", unit: "m2" },
       { sym: "D", means: "Internal diameter of the pipe.", unit: "m" },
     ],
     note: "The kinetic-energy term written with the mean velocity is exact for a flat velocity profile and "
@@ -122,10 +122,10 @@ export const LINE_STEPS: readonly LessonStep[] = [
         eq: String.raw`\Delta P_f = \rho\,e_f = f\,\frac{L}{D}\,\frac{\rho\,v^2}{2}` },
     ],
     where: [
-      { sym: "f", means: "Darcy friction factor.", unit: "dimensionless" },
+      { sym: "f", means: "Darcy friction factor.", unit: "-" },
       { sym: "L", means: "Length of the straight pipe.", unit: "m" },
       { sym: "v", means: "Mean velocity in the pipe.", unit: "m/s" },
-      { sym: "\\mathrm{Re}", means: "Reynolds number.", unit: "dimensionless" },
+      { sym: "\\mathrm{Re}", means: "Reynolds number.", unit: "-" },
       { sym: "\\mu", means: "Dynamic viscosity of the fluid.", unit: "Pa s" },
       { sym: "\\varepsilon", means: "Absolute roughness of the pipe wall.", unit: "m" },
       { sym: "\\Delta P_f", means: "Pressure drop by friction in the straight pipe.", unit: "Pa" },
@@ -166,8 +166,8 @@ export const LINE_STEPS: readonly LessonStep[] = [
         eq: String.raw`\frac{1}{\sqrt{f}} = -2\,\log_{10}\!\left(\frac{\varepsilon/D}{3.7} + \frac{2.51}{\mathrm{Re}\,\sqrt{f}}\right)` },
     ],
     where: [
-      { sym: "A", means: "Group of the Churchill expression that carries the roughness.", unit: "dimensionless" },
-      { sym: "B", means: "Group of the Churchill expression that acts in the transition range.", unit: "dimensionless" },
+      { sym: "A", means: "Group of the Churchill expression that carries the roughness.", unit: "-" },
+      { sym: "B", means: "Group of the Churchill expression that acts in the transition range.", unit: "-" },
     ],
     note: "The pipe unit accepts the Colebrook-White equation, the explicit formula of Haaland and the "
       + "smooth-pipe formula of Blasius in place of the default, by the word `model` of the unit.",
@@ -191,7 +191,7 @@ export const LINE_STEPS: readonly LessonStep[] = [
         eq: String.raw`L_e = \frac{K\,D}{f}` },
     ],
     where: [
-      { sym: "K", means: "Loss coefficient of a fitting, in velocity heads.", unit: "dimensionless" },
+      { sym: "K", means: "Loss coefficient of a fitting, in velocity heads.", unit: "-" },
       { sym: "L_e", means: "Equivalent length of a fitting.", unit: "m" },
     ],
     note: "Where the diameter changes along the line, each length of pipe and each fitting is taken with "

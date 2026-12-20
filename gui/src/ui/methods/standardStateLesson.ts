@@ -96,8 +96,8 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "P_{\\mathrm{ref}}", means: "the reference pressure along which the "
         + "enthalpy is known (1 bar in the figure)", unit: "bar" },
-      { sym: "v", means: "(derivation) molar volume", unit: "m³/mol" },
-      { sym: "R", means: "(derivation) gas constant", unit: "J/(mol·K)" },
+      { sym: "v", means: "(derivation) molar volume", unit: "m3/mol" },
+      { sym: "R", means: "(derivation) gas constant", unit: "J/(mol K)" },
       { sym: "\\alpha_P", means: "(derivation) thermal expansion coefficient "
         + "of the gas at constant pressure", unit: "1/K" },
     ],
@@ -190,7 +190,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta_r H^\\circ", means: "standard enthalpy of the reaction as "
         + "written, per mole of reaction", unit: "kJ/mol" },
       { sym: "\\nu_i", means: "{@stoichiometric-coefficient|stoichiometric coefficient} of species i, negative "
-        + "for a reactant, positive for a product", unit: "—" },
+        + "for a reactant, positive for a product", unit: "-" },
       { sym: "\\Delta_f H_i^\\circ", means: "standard enthalpy of formation of "
         + "species i", unit: "kJ/mol" },
       { sym: "c_i", means: "(derivation) a hypothetical shift of species i's enthalpy "
@@ -198,7 +198,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { sym: "c_e", means: "(derivation) a hypothetical shift of element e's enthalpy "
         + "zero", unit: "kJ/mol" },
       { sym: "n_{e,i}", means: "(derivation) number of atoms of element e in one "
-        + "molecule of species i", unit: "—" },
+        + "molecule of species i", unit: "-" },
     ],
     derivation: [
       { step: "If each species' enthalpy zero is moved by its own constant, the reaction enthalpy moves by "
@@ -269,7 +269,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     formula: String.raw`\frac{\mathrm{d}\,\Delta_r H^\circ}{\mathrm{d}T} = \Delta_r c_p^\circ, \qquad \Delta_r H^\circ(T) = \Delta_r H^\circ(T_0) + \int_{T_0}^{T} \Delta_r c_p^\circ\, \mathrm{d}T'`,
     where: [
       { sym: "\\Delta_r c_p^\\circ", means: "standard reaction heat capacity: the "
-        + "stoichiometric sum of the species' standard heat capacities", unit: "kJ/(mol·K)" },
+        + "stoichiometric sum of the species' standard heat capacities", unit: "kJ/(mol K)" },
       { sym: "T_0", means: "the temperature at which the reaction enthalpy is known "
         + "(298.15 K for a table)", unit: "K" },
       { sym: "T'", means: "the integration variable, a temperature", unit: "K" },
@@ -291,7 +291,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "U", means: "internal energy", unit: "J" },
       { sym: "H", means: "enthalpy of the system", unit: "J" },
-      { sym: "V", means: "volume of the system", unit: "m³" },
+      { sym: "V", means: "volume of the system", unit: "m3" },
       { sym: "A", means: "Helmholtz energy", unit: "J" },
       { sym: "S", means: "entropy", unit: "J/K" },
       { sym: "G", means: "Gibbs energy", unit: "J" },
@@ -344,18 +344,18 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta_r G^\\circ", means: "standard Gibbs energy of the reaction as "
         + "written", unit: "kJ/mol" },
       { sym: "K", means: "thermodynamic equilibrium constant, a product of activities "
-        + "raised to the stoichiometric coefficients", unit: "—" },
-      { sym: "R", means: "gas constant; divided by 1000 where the energies of the step are in kJ/mol", unit: "J/(mol·K)" },
+        + "raised to the stoichiometric coefficients", unit: "-" },
+      { sym: "R", means: "gas constant; divided by 1000 where the energies of the step are in kJ/mol", unit: "J/(mol K)" },
       { sym: "\\Delta_r G", means: "(derivation) Gibbs energy of reaction at the "
         + "actual composition", unit: "kJ/mol" },
       { sym: "Q", means: "(derivation) {@reaction-quotient|reaction quotient}: the activity product at the "
-        + "actual composition", unit: "—" },
-      { sym: "a_i", means: "(derivation) activity of species i", unit: "—" },
+        + "actual composition", unit: "-" },
+      { sym: "a_i", means: "(derivation) activity of species i", unit: "-" },
       { sym: "f_i", means: "(derivation) fugacity of species i in the mixture", unit: "bar" },
       { sym: "p^\\circ", means: "(derivation) the standard pressure, 1 bar", unit: "bar" },
       { sym: "\\varphi_i", means: "(derivation) fugacity coefficient of species i, "
-        + "from the equation of state", unit: "—" },
-      { sym: "y_i", means: "(derivation) mole fraction of species i in the gas", unit: "—" },
+        + "from the equation of state", unit: "-" },
+      { sym: "y_i", means: "(derivation) mole fraction of species i in the gas", unit: "-" },
     ],
     derivation: [
       { step: "The equilibrium constant is defined from the standard Gibbs energy of reaction:",

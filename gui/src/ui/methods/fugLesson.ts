@@ -82,24 +82,24 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
 \end{aligned}`,
     where: [
       { sym: "r_\\mathrm{LK}", means: "recovery of the light key in the distillate "
-        + "(recoveryLK in the case)", unit: "dimensionless" },
+        + "(recoveryLK in the case)", unit: "-" },
       { sym: "r_\\mathrm{HK}", means: "recovery of the heavy key in the distillate "
         + "(recoveryHK in the case); the fraction lost to the bottoms is its complement",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "d_i", means: "molar flow of component i in the distillate", unit: "kmol/s" },
       { sym: "b_i", means: "molar flow of component i in the bottoms", unit: "kmol/s" },
       { sym: "d_\\mathrm{LK}", means: "molar flow of the light key in the distillate", unit: "kmol/s" },
       { sym: "d_\\mathrm{HK}", means: "molar flow of the heavy key in the distillate", unit: "kmol/s" },
       { sym: "F", means: "molar flow of the feed", unit: "kmol/s" },
       { sym: "z_i", means: "mole fraction of component i in the feed, normalised by the "
-        + "engine to a sum of 1", unit: "dimensionless" },
-      { sym: "z_\\mathrm{LK}", means: "mole fraction of the light key in the feed", unit: "dimensionless" },
-      { sym: "z_\\mathrm{HK}", means: "mole fraction of the heavy key in the feed", unit: "dimensionless" },
+        + "engine to a sum of 1", unit: "-" },
+      { sym: "z_\\mathrm{LK}", means: "mole fraction of the light key in the feed", unit: "-" },
+      { sym: "z_\\mathrm{HK}", means: "mole fraction of the heavy key in the feed", unit: "-" },
       { sym: "D", means: "molar flow of the distillate; as a subscript, the distillate", unit: "kmol/s" },
       { sym: "B", means: "molar flow of the bottoms; as a subscript, the bottoms", unit: "kmol/s" },
-      { sym: "x_{D,i}", means: "mole fraction of component i in the distillate", unit: "dimensionless" },
-      { sym: "x_{B,i}", means: "mole fraction of component i in the bottoms", unit: "dimensionless" },
-      { sym: "\\sum_i", means: "sum over every component of the case", unit: "none" },
+      { sym: "x_{D,i}", means: "mole fraction of component i in the distillate", unit: "-" },
+      { sym: "x_{B,i}", means: "mole fraction of component i in the bottoms", unit: "-" },
+      { sym: "\\sum_i", means: "sum over every component of the case", unit: "-" },
     ],
     note: "In the chapter case the heavy-key recovery is tied to the light-key recovery, "
       + "\\(r_\\mathrm{HK} = 1 - r_\\mathrm{LK}\\).  On an equimolar binary feed the tie fixes "
@@ -137,17 +137,17 @@ x_{D,i} &= \frac{d_i}{D} &\qquad x_{B,i} &= \frac{b_i}{B}
 \end{aligned}`,
     where: [
       { sym: "\\alpha_i", means: "relative volatility of component i referred to the heavy key",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "K_i", means: "equilibrium ratio y_i/x_i of component i, from the case's "
-        + "thermodynamic models", unit: "dimensionless" },
+        + "thermodynamic models", unit: "-" },
       { sym: "K_\\mathrm{HK}", means: "equilibrium ratio of the heavy key at the same state",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\alpha_\\mathrm{m}", means: "mean relative volatility of the light key over the column",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\alpha_\\mathrm{top}", means: "relative volatility of the light key at the top "
-        + "(distillate) temperature", unit: "dimensionless" },
+        + "(distillate) temperature", unit: "-" },
       { sym: "\\alpha_\\mathrm{bot}", means: "relative volatility of the light key at the "
-        + "bottom (bottoms) temperature", unit: "dimensionless" },
+        + "bottom (bottoms) temperature", unit: "-" },
     ],
     note: "A constant \\(\\alpha_\\mathrm{LK}\\) stays on one side of 1 at every composition.  "
       + "At an {@azeotrope|azeotrope} the relative volatility equals 1, so an azeotropic pair of keys lies "
@@ -182,15 +182,15 @@ N_\mathrm{min} &= \frac{\ln S}{\ln \alpha_\mathrm{LK}}
 \end{aligned}`,
     where: [
       { sym: "S", means: "separation factor of the two keys between distillate and bottoms",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_\\mathrm{LK}", means: "mole fraction of the light key in the product named by "
-        + "the subscript outside the bracket", unit: "dimensionless" },
+        + "the subscript outside the bracket", unit: "-" },
       { sym: "x_\\mathrm{HK}", means: "mole fraction of the heavy key in the same product",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "N_\\mathrm{min}", means: "minimum number of equilibrium stages, at total reflux; "
         + "a real number", unit: "equilibrium stages" },
       { sym: "\\alpha_\\mathrm{LK}", means: "relative volatility of the light key referred to "
-        + "the heavy key, at the feed bubble point in the engine", unit: "dimensionless" },
+        + "the heavy key, at the feed bubble point in the engine", unit: "-" },
     ],
   },
   {
@@ -248,14 +248,14 @@ q &= 1 - v_\mathrm{f}
 \end{aligned}`,
     where: [
       { sym: "\\theta", means: "root of the first Underwood equation between the volatilities "
-        + "of the two keys", unit: "dimensionless" },
+        + "of the two keys", unit: "-" },
       { sym: "q", means: "liquid fraction of the feed as the engine takes it; in a handbook, "
         + "the heat to vaporise one mole of feed divided by the molar {@latent-heat|heat of vaporisation}, "
         + "which exceeds 1 for a subcooled feed and is negative for a superheated one",
-        unit: "dimensionless" },
-      { sym: "v_\\mathrm{f}", means: "molar vapour fraction of the feed", unit: "dimensionless" },
+        unit: "-" },
+      { sym: "v_\\mathrm{f}", means: "molar vapour fraction of the feed", unit: "-" },
       { sym: "R_\\mathrm{min}", means: "minimum reflux ratio, the reflux-to-distillate molar "
-        + "ratio at which the number of stages is infinite", unit: "dimensionless" },
+        + "ratio at which the number of stages is infinite", unit: "-" },
     ],
     note: "A non-key component whose volatility lies between those of the keys distributes "
       + "between the products and places a pole inside the interval searched.  The handbook "
@@ -292,11 +292,11 @@ N &= \frac{N_\mathrm{min} + Y}{1 - Y}
 \end{aligned}`,
     where: [
       { sym: "R", means: "operating reflux ratio, the molar flow of liquid returned to the "
-        + "top of the column per mole of distillate", unit: "dimensionless" },
+        + "top of the column per mole of distillate", unit: "-" },
       { sym: "X", means: "reduced reflux variable of the Gilliland correlation",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "Y", means: "reduced stage variable of the Gilliland correlation",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "N", means: "number of equilibrium stages at the operating reflux ratio, on the "
         + "same count as the minimum; a real number", unit: "equilibrium stages" },
     ],
@@ -327,9 +327,9 @@ N_\mathrm{S} &= \frac{N}{1 + N_\mathrm{R}/N_\mathrm{S}} &\qquad N_\mathrm{R} &= 
       { sym: "N_\\mathrm{S}", means: "number of stages below the feed (stripping section)",
         unit: "equilibrium stages" },
       { sym: "x_{B,\\mathrm{LK}}", means: "mole fraction of the light key in the bottoms",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_{D,\\mathrm{HK}}", means: "mole fraction of the heavy key in the distillate",
-        unit: "dimensionless" },
+        unit: "-" },
     ],
   },
   {

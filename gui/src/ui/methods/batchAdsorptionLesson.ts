@@ -334,12 +334,12 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "\\ln", means: "natural logarithm" },
       { sym: "\\mathrm{Sh}", means: "Sherwood number k_L d/D_AB; 2 for a sphere in a "
         + "stagnant liquid, which is a lower bound for a stirred tank" },
-      { sym: "D_{AB}", means: "molecular diffusivity of the solute in the liquid", unit: "m²/s" },
+      { sym: "D_{AB}", means: "molecular diffusivity of the solute in the liquid", unit: "m2/s" },
       { sym: "d", means: "particle diameter", unit: "m" },
       { sym: "\\rho_p", means: "particle density: the mass of a particle over its own volume, "
         + "pores included; not the density of the solid skeleton and not the bulk "
-        + "density of a packed bed", unit: "kg/m³" },
-      { sym: "d^2", means: "the square of the diameter", unit: "m²" },
+        + "density of a packed bed", unit: "kg/m3" },
+      { sym: "d^2", means: "the square of the diameter", unit: "m2" },
     ],
     note: "With Sh fixed, k_L a is proportional to 1/d², so every time computed here scales "
       + "as d² for all three isotherms: the diameter enters only through k_L a.  This is the "
@@ -383,11 +383,11 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "k_L", means: "film mass-transfer coefficient", unit: "m/s" },
       { sym: "R_p", means: "particle radius, d/2", unit: "m" },
       { sym: "D_e", means: "effective diffusivity in the pores, on the whole particle "
-        + "cross-section (a {@model-assumption|declared assumption})", unit: "m²/s" },
+        + "cross-section (a {@model-assumption|declared assumption})", unit: "m2/s" },
       { sym: "k_\\mathrm{ov}", means: "overall coefficient of film and particle in series",
         unit: "m/s" },
       { sym: "\\mathrm{Sh}", means: "Sherwood number" },
-      { sym: "D_{AB}", means: "molecular diffusivity of the solute in the liquid", unit: "m²/s" },
+      { sym: "D_{AB}", means: "molecular diffusivity of the solute in the liquid", unit: "m2/s" },
     ],
     note: "In a stirred tank Sh rises with the particle diameter, and Bi with it: larger "
       + "particles are further under internal control.",
@@ -429,7 +429,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "n_i", means: "amount of species i in the gas", unit: "mol" },
       { sym: "R_\\mathrm{g}", means: "gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "temperature of the vessel, held by the jacket", unit: "K" },
-      { sym: "V_g", means: "volume of the gas headspace", unit: "m³" },
+      { sym: "V_g", means: "volume of the gas headspace", unit: "m3" },
       { sym: "q_i", means: "loading of species i on the adsorbent", unit: "mol/kg" },
       { sym: "q_i^{*}", means: "equilibrium loading of species i at T and the partial "
         + "pressures", unit: "mol/kg" },

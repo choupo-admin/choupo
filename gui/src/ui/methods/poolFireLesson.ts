@@ -243,10 +243,10 @@ export const POOL_STEPS: readonly LessonStep[] = [
         + "catalogue record declares it (O2 is an element: zero)",
         unit: "J/mol" },
       { sym: "\\nu_{\\ce{O2}}", means: "the moles of O2 one mole of fuel "
-        + "takes", unit: "–" },
-      { sym: "a", means: "carbon atoms in the fuel molecule", unit: "–" },
-      { sym: "b", means: "hydrogen atoms in the fuel molecule", unit: "–" },
-      { sym: "c", means: "oxygen atoms in the fuel molecule", unit: "–" },
+        + "takes", unit: "-" },
+      { sym: "a", means: "carbon atoms in the fuel molecule", unit: "-" },
+      { sym: "b", means: "hydrogen atoms in the fuel molecule", unit: "-" },
+      { sym: "c", means: "oxygen atoms in the fuel molecule", unit: "-" },
       { sym: "\\Delta H_\\mathrm{v}", means: "the latent heat of "
         + "vaporisation at the temperature in brackets", unit: "J/mol" },
       { sym: "\\Delta H_\\mathrm{v,b}", means: "the latent heat at the "
@@ -306,7 +306,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { sym: "k", means: "the extinction coefficient of the flame gases; "
         + "only the product k beta is ever fitted", unit: "1/m" },
       { sym: "\\beta", means: "a mean-beam-length factor that turns the "
-        + "pool diameter into the flame's path length", unit: "–" },
+        + "pool diameter into the flame's path length", unit: "-" },
       { sym: "D", means: "the pool diameter", unit: "m" },
       { sym: "C_\\mathrm{B}", means: "the Burgess constant, 0.001",
         unit: "kg/(m2 s)" },
@@ -351,7 +351,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { sym: "\\dot{Q}", means: "the heat release rate of the fire",
         unit: "W" },
       { sym: "\\pi", means: "the circle constant: the pool is round",
-        unit: "–" },
+        unit: "-" },
     ],
   },
 
@@ -415,7 +415,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\chi_\\mathrm{r}", means: "the radiative fraction: the part "
         + "of the heat release that leaves the fire as radiation",
-        unit: "–" },
+        unit: "-" },
       { sym: "E", means: "the surface emissive power of the flame's side",
         unit: "W/m2" },
       { sym: "E_\\mathrm{max}", means: "Mudan and Croce's emissive power of "
@@ -450,7 +450,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
     formula: String.raw`q = \frac{\tau\,\chi_\mathrm{r}\,\dot{Q}}{4\pi r^2}, \qquad r^2 = x^2 + \left(\frac{L}{2} - z\right)^2`,
     where: [
       { sym: "\\tau", means: "the atmospheric transmissivity: the part of "
-        + "the radiation the air lets through (see the section on transmissivity)", unit: "–" },
+        + "the radiation the air lets through (see the section on transmissivity)", unit: "-" },
       { sym: "r", means: "the distance from the point, half way up the "
         + "flame, to the receiver", unit: "m" },
       { sym: "z", means: "the receiver's height above the ground", unit: "m" },
@@ -475,14 +475,14 @@ export const POOL_STEPS: readonly LessonStep[] = [
     formula: String.raw`q = \tau\,F\,E`,
     where: [
       { sym: "F", means: "the view factor from the flame's side to the "
-        + "receiver", unit: "–" },
+        + "receiver", unit: "-" },
       { sym: "F_\\mathrm{V}", means: "the view factor from a cylinder whose "
-        + "base is level with a vertical receiver facing it", unit: "–" },
+        + "base is level with a vertical receiver facing it", unit: "-" },
       { sym: "S", means: "the receiver's distance from the axis over the "
-        + "pool radius", unit: "–" },
+        + "pool radius", unit: "-" },
       { sym: "h", means: "the cylinder's height over the pool radius",
-        unit: "–" },
-      { sym: "A", means: "an auxiliary group of S and h", unit: "–" },
+        unit: "-" },
+      { sym: "A", means: "an auxiliary group of S and h", unit: "-" },
       { sym: "H", means: "the height of the part of the flame on one side "
         + "of the receiver's level", unit: "m" },
     ],
@@ -536,7 +536,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { sym: "q_\\mathrm{point}", means: "the point-source flux",
         unit: "W/m2" },
       { sym: "\\chi_E", means: "the radiative fraction the solid flame's "
-        + "emissive power implies", unit: "–" },
+        + "emissive power implies", unit: "-" },
     ],
     derivation: [
       { step: "At the flame's surface, half way up (each half of the "

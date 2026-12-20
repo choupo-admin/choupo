@@ -110,17 +110,17 @@ Z &= \frac{P\,v}{R\,T},\qquad A = \frac{a\,P}{(R\,T)^{2}},\qquad B = \frac{b\,P}
       { sym: "T_{c}", means: "Critical temperature of the component record.", unit: "K" },
       { sym: "P_{c}", means: "Critical pressure of the component record.", unit: "Pa" },
       { sym: "\\alpha", means: "Temperature function of the attraction parameter; one at "
-          + "the critical temperature.", unit: "dimensionless" },
+          + "the critical temperature.", unit: "-" },
       { sym: "\\kappa", means: "Slope of the temperature function, a polynomial in the "
-          + "acentric factor.", unit: "dimensionless" },
+          + "acentric factor.", unit: "-" },
       { sym: "\\omega", means: "Acentric factor of the component record.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "Z", means: "Compressibility factor: the molar volume divided by the "
-          + "ideal gas volume at the same temperature and pressure.", unit: "dimensionless" },
+          + "ideal gas volume at the same temperature and pressure.", unit: "-" },
       { sym: "A", means: "The attraction parameter made dimensionless with the pressure.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "B", means: "The co-volume made dimensionless with the pressure; a root "
-          + "of the cubic is a state of the fluid only above B.", unit: "dimensionless" },
+          + "of the cubic is a state of the fluid only above B.", unit: "-" },
     ],
     note: "The isotherm, the roots and every quantity derived from them on this page are "
       + "these relations evaluated in the browser with the engine's constants "
@@ -157,19 +157,19 @@ u &= \frac{v}{b} = \frac{Z}{B},\qquad \beta = \frac{a}{b\,R\,T} = \frac{A}{B},\q
 \end{aligned}`,
     where: [
       { sym: "u", means: "Reduced volume: the molar volume in units of the co-volume, "
-          + "always above one.", unit: "dimensionless" },
+          + "always above one.", unit: "-" },
       { sym: "\\beta", means: "Reduced attraction: it grows as the temperature falls.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "h", means: "The function of the reduced volume that the reduced "
-          + "attraction equals at a spinodal.", unit: "dimensionless" },
+          + "attraction equals at a spinodal.", unit: "-" },
       { sym: "\\varepsilon", means: "First constant of the generalised cubic; one "
-          + "minus the square root of two for Peng-Robinson.", unit: "dimensionless" },
+          + "minus the square root of two for Peng-Robinson.", unit: "-" },
       { sym: "\\sigma", means: "Second constant of the generalised cubic; one plus "
-          + "the square root of two for Peng-Robinson.", unit: "dimensionless" },
+          + "the square root of two for Peng-Robinson.", unit: "-" },
       { sym: "u_{c}", means: "Reduced volume at the critical point of the cubic: where h "
-          + "is least.", unit: "dimensionless" },
+          + "is least.", unit: "-" },
       { sym: "\\beta_{c}", means: "Reduced attraction at the critical point of the cubic: "
-          + "the least value of h.", unit: "dimensionless" },
+          + "the least value of h.", unit: "-" },
     ],
     note: "Mechanical stability is a condition on one homogeneous phase. A state that "
       + "meets it can still have a higher {@gibbs-energy|Gibbs energy} than a second phase at the same "
@@ -206,11 +206,11 @@ P^{\mathrm{sat}}\,(v_{V} - v_{L}) = \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v
 \end{aligned}`,
     where: [
       { sym: "\\varphi", means: "Fugacity coefficient of the pure fluid on a root: "
-          + "its fugacity divided by the pressure.", unit: "dimensionless" },
+          + "its fugacity divided by the pressure.", unit: "-" },
       { sym: "\\varphi_{L}", means: "The fugacity coefficient on the liquid root.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\varphi_{V}", means: "The fugacity coefficient on the vapour root.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "P^{\\mathrm{sat}}", means: "The saturation (vapour) pressure the "
           + "equation of state predicts at this temperature.", unit: "Pa" },
       { sym: "v_{L}", means: "Molar volume of the {@saturation|saturated liquid}: the smallest "
@@ -298,16 +298,16 @@ P^{\mathrm{sat}}\,(v_{V} - v_{L}) = \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v
   = \frac{P\,b\,u_{s}}{R\,T},\qquad \beta = h(u_{s})
 \end{aligned}`,
     where: [
-      { sym: "Z_{L}", means: "The root returned under the liquid label.", unit: "dimensionless" },
-      { sym: "Z_{V}", means: "The root returned under the vapour label.", unit: "dimensionless" },
+      { sym: "Z_{L}", means: "The root returned under the liquid label.", unit: "-" },
+      { sym: "Z_{V}", means: "The root returned under the vapour label.", unit: "-" },
       { sym: "Z_k", means: "One of the real roots of the cubic at the given "
-          + "temperature and pressure.", unit: "dimensionless" },
+          + "temperature and pressure.", unit: "-" },
       { sym: "Z_{\\mathrm{pseudo}}", means: "The value returned for a named phase "
           + "past its spinodal: an extrapolation, flagged, and a state of neither phase.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "u_{s}", means: "The reduced volume of the named phase's spinodal at "
           + "this temperature: the smaller solution for a liquid, the larger for a "
-          + "vapour.", unit: "dimensionless" },
+          + "vapour.", unit: "-" },
     ],
     note: "Which phase is present at given conditions is decided by the caller of the "
       + "equation of state (a flash, a stability test), never by the root picker.",

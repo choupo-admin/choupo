@@ -115,9 +115,9 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
       { sym: "L/D", means: "The reflux ratio used as a handle in its own "
         + "right, in place of the reflux flow.  A ratio structure moves both flows "
         + "together, which makes the last row of the table a different arrangement "
-        + "from the first.", unit: "dimensionless" },
+        + "from the first.", unit: "-" },
       { sym: "V/B", means: "The boilup ratio, the sump-end counterpart of "
-        + "L/D.", unit: "dimensionless" },
+        + "L/D.", unit: "-" },
     ],
     note: "The cross-section of the chart draws these arrangements; changing the "
       + "structure moves the signal lines and changes no equation.  Each structure and "
@@ -158,7 +158,7 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
         unit: "K" },
       { sym: "\\leftarrow",
         means: "'Is controlled by': the quantity on the left is measured, and the flow on "
-        + "the right is the valve the controller moves to hold it.", unit: "none" },
+        + "the right is the valve the controller moves to hold it.", unit: "-" },
     ],
     note: "Choupo computes no gain matrix, at any frequency, so the chapter does not score "
       + "the structures.  The Cited heuristics view of the chart prints what published "
@@ -195,13 +195,13 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
       { sym: "n", means: "The stage index, counted down the column.  The candidates are "
         + "the trays only: stages 1 to N-1 under the default total condenser, stages 2 "
         + "to N-1 under a partial condenser; the last stage is the reboiler.",
-        unit: "dimensionless (a stage number)" },
+        unit: "- (a stage number)" },
       { sym: "n^*", means: "The stage the criterion selects: the tray that carries the "
         + "thermocouple.", unit: "stage number" },
       { sym: "\\mathrm{argmax}_n",
         means: "The value of n that maximises the expression that follows.  Which "
         + "criterion stands inside it decides the selected tray.",
-        unit: "none" },
+        unit: "-" },
       { sym: "T", means: "A stage temperature, T(n): the converged temperature on stage n "
         + "of the published profile.  Both criteria read it as the substitute for "
         + "composition.",

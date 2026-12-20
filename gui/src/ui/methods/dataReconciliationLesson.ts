@@ -172,11 +172,11 @@ export const DR_STEPS: readonly LessonStep[] = [
       { sym: "r_k", means: "the residual of balance k", unit: "t/h" },
       { sym: "m", means: "the vector of readings", unit: "t/h" },
       { sym: "\\varepsilon", means: "the vector of meter errors", unit: "t/h" },
-      { sym: "C", means: "the covariance of the meter errors: diagonal, the variances sigma_j squared", unit: "(t/h)²" },
-      { sym: "\\mathrm{Cov}", means: "the covariance of the random vector it is applied to", unit: "(t/h)²" },
+      { sym: "C", means: "the covariance of the meter errors: diagonal, the variances sigma_j squared", unit: "t2/h2" },
+      { sym: "\\mathrm{Cov}", means: "the covariance of the random vector it is applied to", unit: "t2/h2" },
       { sym: "\\mathrm{diag}", means: "the diagonal matrix with the entries shown, one per meter", unit: "-" },
       { sym: "n", means: "the number of meters", unit: "-" },
-      { sym: "(A\\,C\\,A^{T})_{kk}", means: "the variance of the residual of balance k", unit: "(t/h)²" },
+      { sym: "(A\\,C\\,A^{T})_{kk}", means: "the variance of the residual of balance k", unit: "t2/h2" },
     ],
     note: "The engine writes these three columns to the balance table "
       + "(residual, residualSigma, residualTest); nothing in the table is "
@@ -265,7 +265,7 @@ export const DR_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "x_j", means: "the true flow of stream j, uncertain", unit: "t/h" },
       { sym: "\\hat{x}_j", means: "the reconciled flow of stream j: the centre of its posterior", unit: "t/h" },
-      { sym: "\\Sigma_{jj}", means: "the posterior variance of stream j, the engine's sigmaReconciled squared (derived under the posterior covariance)", unit: "(t/h)²" },
+      { sym: "\\Sigma_{jj}", means: "the posterior variance of stream j, the engine's sigmaReconciled squared (derived under the posterior covariance)", unit: "t2/h2" },
       { sym: "\\sigma_j", means: "the standard uncertainty of meter j", unit: "t/h" },
       { sym: "\\mathrm{N}", means: "the normal (Gaussian) distribution, written with its mean and variance", unit: "-" },
     ],
@@ -410,8 +410,8 @@ export const DR_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`z_j = \frac{a_j}{\sqrt{V_{jj}}}, \qquad |z_j| > z_{1-\beta/2}, \qquad \beta = 1 - (1 - \alpha)^{1/N}`,
     where: [
-      { sym: "V", means: "the covariance of the adjustments", unit: "(t/h)²" },
-      { sym: "V_{jj}", means: "the variance of meter j's adjustment", unit: "(t/h)²" },
+      { sym: "V", means: "the covariance of the adjustments", unit: "t2/h2" },
+      { sym: "V_{jj}", means: "the variance of meter j's adjustment", unit: "t2/h2" },
       { sym: "z_j", means: "the measurement test of meter j", unit: "-" },
       { sym: "a_j", means: "meter j's adjustment", unit: "t/h" },
       { sym: "z_{1-\\beta/2}", means: "the two-sided standard-normal critical value at level beta", unit: "-" },
@@ -458,7 +458,7 @@ export const DR_STEPS: readonly LessonStep[] = [
       { sym: "\\hat{x}_m", means: "the reconciled measured flows", unit: "t/h" },
       { sym: "\\hat{x}_u", means: "the unmeasured flows read back from the balances", unit: "t/h" },
       { sym: "t_j", means: "the excluded meter's test: its reading against what the rest of the plant says", unit: "-" },
-      { sym: "\\Sigma_{jj}", means: "the posterior variance of the estimate of stream j (see the posterior covariance)", unit: "(t/h)²" },
+      { sym: "\\Sigma_{jj}", means: "the posterior variance of the estimate of stream j (see the posterior covariance)", unit: "t2/h2" },
     ],
     note: "Removing a meter costs a balance: three degrees of freedom are "
       + "left instead of four.  Removing the wrong set -- all four streams of "
@@ -531,7 +531,7 @@ export const DR_STEPS: readonly LessonStep[] = [
     formula: String.raw`\sigma_{\hat{x},j} = \sqrt{\Sigma_{jj}} = \sqrt{\sigma_j^2 - V_{jj}} \;\le\; \sigma_j`,
     where: [
       { sym: "I", means: "the identity matrix", unit: "-" },
-      { sym: "\\Sigma", means: "the posterior covariance of the reconciled flows", unit: "(t/h)²" },
+      { sym: "\\Sigma", means: "the posterior covariance of the reconciled flows", unit: "t2/h2" },
       { sym: "\\sigma_{\\hat{x},j}", means: "the standard deviation of the reconciled flow j", unit: "t/h" },
     ],
   },
@@ -622,7 +622,7 @@ export const DR_STEPS: readonly LessonStep[] = [
     formula: String.raw`s_j^2 = \Sigma^{\mathrm{y}}_{jj} + q_j^2, \qquad q_j \to \infty \;\Rightarrow\; \text{the flat prior}`,
     where: [
       { sym: "s_j", means: "the width of today's prior on flow j: the sigma the prior file declares", unit: "t/h" },
-      { sym: "\\Sigma^{\\mathrm{y}}_{jj}", means: "the variance of yesterday's posterior for flow j (the posterior covariance, written for yesterday's snapshot)", unit: "(t/h)²" },
+      { sym: "\\Sigma^{\\mathrm{y}}_{jj}", means: "the variance of yesterday's posterior for flow j (the posterior covariance, written for yesterday's snapshot)", unit: "t2/h2" },
       { sym: "q_j", means: "the process-evolution uncertainty: the standard deviation of how far flow j may have moved overnight", unit: "t/h" },
     ],
     note: "Yesterday's posterior was also correlated across flows (the posterior covariance), "

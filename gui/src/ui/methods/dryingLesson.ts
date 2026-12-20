@@ -132,22 +132,22 @@ R &= \begin{cases} R_c, & X > X_c\\ R_c\, f(\Phi), & X \le X_c \end{cases}
 \end{aligned}`,
     where: [
       { sym: "\\mathrm{d}X/\\mathrm{d}t", means: "Rate of change of the moisture content of the charge.",
-        unit: "kg/(kg·s)" },
+        unit: "kg/(kg s)" },
       { sym: "\\mathrm{d}X", means: "Change of the moisture content.", unit: "kg/kg dry solid" },
       { sym: "\\mathrm{d}t", means: "Interval of time.", unit: "s" },
       { sym: "X", means: "Moisture content on the {@dry-basis|dry basis}.  (Other chapters use the letter for a "
         + "conversion or a mole ratio.)", unit: "kg moisture / kg dry solid" },
       { sym: "t", means: "Time from the start of the run.", unit: "s" },
       { sym: "R", means: "Drying flux: mass of moisture evaporated per unit exposed area and time.  "
-        + "(Not a reflux ratio and not the gas constant.)", unit: "kg/(m²·s)" },
-      { sym: "A", means: "Exposed area of the charge, constant.", unit: "m²" },
+        + "(Not a reflux ratio and not the gas constant.)", unit: "kg/(m2 s)" },
+      { sym: "A", means: "Exposed area of the charge, constant.", unit: "m2" },
       { sym: "m_s", means: "Mass of dry solid in the charge, constant.", unit: "kg" },
-      { sym: "R_c", means: "Flux of the constant-rate period.", unit: "kg/(m²·s)" },
+      { sym: "R_c", means: "Flux of the constant-rate period.", unit: "kg/(m2 s)" },
       { sym: "X_c", means: "Critical moisture content, a declared input.", unit: "kg/kg dry solid" },
       { sym: "f", means: "Characteristic drying curve: the flux relative to the constant-rate flux, "
-        + "f = R/R_c, as a function of Φ; f(1) = 1 and f(0) = 0.", unit: "—" },
+        + "f = R/R_c, as a function of Φ; f(1) = 1 and f(0) = 0.", unit: "-" },
       { sym: "\\Phi", means: "Normalised free moisture content: 1 at the critical moisture content, 0 at "
-        + "equilibrium.", unit: "—" },
+        + "equilibrium.", unit: "-" },
       { sym: "X_\\mathrm{eq}", means: "Equilibrium moisture content of the solid in the gas.",
         unit: "kg/kg dry solid" },
     ],
@@ -222,12 +222,12 @@ Y_\mathrm{sat}(T) &= \frac{M_w}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
         + "the charge is not a state of this tray: it is carried at the value the case charged, 300.53 K "
         + "against a wet bulb of 300.5343 K, an agreement the case was authored to and the engine did "
         + "not compute.", unit: "K" },
-      { sym: "c_c", means: "Specific heat capacity of the dry carrier gas at T.", unit: "J/(kg·K)" },
+      { sym: "c_c", means: "Specific heat capacity of the dry carrier gas at T.", unit: "J/(kg K)" },
       { sym: "c_v", means: "Specific heat capacity of the moisture vapour at T; c_c + Y c_v is the humid heat.",
-        unit: "J/(kg·K)" },
+        unit: "J/(kg K)" },
       { sym: "\\lambda", means: "Latent heat of vaporisation of the moisture per unit mass.", unit: "J/kg" },
       { sym: "k_Y", means: "Gas-film mass-transfer coefficient: flux per unit difference of humidity ratio.  "
-        + "Declared data, with no default.", unit: "kg/(m²·s)" },
+        + "Declared data, with no default.", unit: "kg/(m2 s)" },
       { sym: "M_c", means: "Molar mass of the carrier gas, from its component record.", unit: "kg/kmol" },
       { sym: "P_\\mathrm{sat}", means: "Saturation pressure of the moisture, from the thermodynamic package.",
         unit: "Pa" },
@@ -288,7 +288,7 @@ n = 1:\quad \Phi &= \exp\!\left(-\frac{t - t_c}{\tau}\right)\\[4pt]
 n \ne 1:\quad \Phi &= \left[\,1 - (1 - n)\,\frac{t - t_c}{\tau}\right]^{1/(1 - n)}
 \end{aligned}`,
     where: [
-      { sym: "n", means: "Exponent of the power-law curve; n = 1 is the linear law.", unit: "—" },
+      { sym: "n", means: "Exponent of the power-law curve; n = 1 is the linear law.", unit: "-" },
       { sym: "\\tau", means: "Time scale of the falling-rate period, formed from the same R_c and A as "
         + "the constant-rate period: for n = 1, the time in which the free moisture content falls by a "
         + "factor e.", unit: "s" },
@@ -320,10 +320,10 @@ X_\mathrm{eq} &= \frac{X_m\, C\, K\, a_w}{(1 - K a_w)\,(1 - K a_w + C K a_w)}
 \end{aligned}`,
     where: [
       { sym: "p_v", means: "Partial pressure of the moisture in the gas.", unit: "Pa" },
-      { sym: "a_w", means: "Water activity of the gas: its relative humidity as a fraction.", unit: "—" },
+      { sym: "a_w", means: "Water activity of the gas: its relative humidity as a fraction.", unit: "-" },
       { sym: "X_m", means: "GAB monolayer moisture content of the solid.", unit: "kg/kg dry solid" },
-      { sym: "C", means: "GAB constant of the first sorbed layer.", unit: "—" },
-      { sym: "K", means: "GAB constant of the multilayer.", unit: "—" },
+      { sym: "C", means: "GAB constant of the first sorbed layer.", unit: "-" },
+      { sym: "K", means: "GAB constant of the multilayer.", unit: "-" },
     ],
   },
   {
@@ -352,8 +352,8 @@ n \ne 1:\quad t &= t_c + \tau\, \frac{1 - \Phi^{\,1 - n}}{1 - n}\\[4pt]
 L &= \frac{m_s}{A} \qquad t_c = \frac{L}{R_c}\,(X_0 - X_c) \qquad \tau = \frac{L}{R_c}\,(X_c - X_\mathrm{eq})
 \end{aligned}`,
     where: [
-      { sym: "\\mathrm{d}\\Phi", means: "Change of the normalised free moisture content.", unit: "—" },
-      { sym: "L", means: "Tray loading: mass of dry solid per unit exposed area.", unit: "kg/m²" },
+      { sym: "\\mathrm{d}\\Phi", means: "Change of the normalised free moisture content.", unit: "-" },
+      { sym: "L", means: "Tray loading: mass of dry solid per unit exposed area.", unit: "kg/m2" },
     ],
   },
   {

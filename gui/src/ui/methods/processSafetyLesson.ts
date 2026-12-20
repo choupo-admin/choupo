@@ -329,7 +329,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
         + "the jacket holds the reactor", unit: "K" },
       { sym: "X_\\mathrm{ac}", means: "the accumulation: the fraction "
         + "of all the limiting reactant the batch will receive that is in "
-        + "the vessel, unreacted, at t", unit: "–" },
+        + "the vessel, unreacted, at t", unit: "-" },
       { sym: "M", means: "the mass in the vessel at t (M_f in a batch)",
         unit: "kg" },
       { sym: "\\mathrm{MTSR}", means: "the maximum temperature of the "
@@ -592,7 +592,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "X_\\mathrm{H_2}^\\mathrm{pass}", means: "the fraction of "
         + "the hydrogen fed to the converter that is converted in one pass",
-        unit: "–" },
+        unit: "-" },
       { sym: "F_\\mathrm{NH_3}^\\mathrm{out}", means: "the ammonia flow "
         + "leaving the converter", unit: "kmol/h" },
       { sym: "F_\\mathrm{NH_3}^\\mathrm{in}", means: "the ammonia flow "
@@ -656,21 +656,21 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
     formula: String.raw`Q = \frac{F\, Z\, R\, T}{P}, \qquad \frac{Q_{50}}{Q_{150}} = \frac{F_{50}}{F_{150}}\,\frac{Z_{50}}{Z_{150}}\,\frac{T_{50}}{T_{150}}\,\frac{P_{150}}{P_{50}}`,
     where: [
       { sym: "Q", means: "the volumetric flow of the converter feed at its "
-        + "own temperature and pressure", unit: "m³/h" },
+        + "own temperature and pressure", unit: "m3/h" },
       { sym: "F", means: "its molar flow", unit: "kmol/h" },
       { sym: "Z", means: "its compressibility factor at that state (the "
-        + "engine's, on the loop gas's own {@equation-of-state|equation of state})", unit: "–" },
+        + "engine's, on the loop gas's own {@equation-of-state|equation of state})", unit: "-" },
       { sym: "T", means: "its temperature", unit: "K" },
       { sym: "P", means: "its pressure", unit: "Pa" },
       { sym: "Q_{50}", means: "Q of the 50 bar loop (subscripts 50 and "
-        + "150 name the loop each quantity belongs to)", unit: "m³/h" },
-      { sym: "Q_{150}", means: "Q of the 150 bar loop", unit: "m³/h" },
+        + "150 name the loop each quantity belongs to)", unit: "m3/h" },
+      { sym: "Q_{150}", means: "Q of the 150 bar loop", unit: "m3/h" },
       { sym: "F_{50}", means: "F of the 50 bar loop", unit: "kmol/h" },
       { sym: "F_{150}", means: "F of the 150 bar loop", unit: "kmol/h" },
       { sym: "Z_{50}", means: "Z of the 50 bar loop's converter feed",
-        unit: "–" },
+        unit: "-" },
       { sym: "Z_{150}", means: "Z of the 150 bar loop's converter feed",
-        unit: "–" },
+        unit: "-" },
       { sym: "T_{50}", means: "T of the 50 bar loop's converter feed",
         unit: "K" },
       { sym: "T_{150}", means: "T of the 150 bar loop's converter feed",

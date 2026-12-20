@@ -133,13 +133,13 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
 & \text{one run} \longrightarrow \text{one trajectory}
 \end{aligned}`,
     where: [
-      { sym: "V", means: "the volume of liquid in the vessel, the retentate", unit: "m³" },
+      { sym: "V", means: "the volume of liquid in the vessel, the retentate", unit: "m3" },
       { sym: "t", means: "time since the pressure was applied to the charged vessel", unit: "s" },
-      { sym: "c_i", means: "the bulk concentration of solute i in the vessel, in kmol/m³ as the engine prints it", unit: "kmol/m³" },
+      { sym: "c_i", means: "the bulk concentration of solute i in the vessel, in kmol/m³ as the engine prints it", unit: "kmol/m3" },
       { sym: "i", means: "an index over the solutes the case declares" },
       { sym: "J_w", means: "the water {@flux|flux} through the membrane, volume of permeate per unit "
         + "area and time.  The engine computes it in m/s and publishes it in L/(m²·h) "
-        + "(BatchDiafilter.cpp)", unit: "L/(m²·h)" },
+        + "(BatchDiafilter.cpp)", unit: "L/(m2 h)" },
       { sym: "R_i", means: "the {@rejection|observed rejection} of solute i, \\(1 - c_p/c_b\\), measured "
         + "against the bulk; the section on observed rejection treats its variation" },
     ],
@@ -173,24 +173,24 @@ export const BATCH_MEMBRANE_STEPS: readonly LessonStep[] = [
         means: "the rate of change of the moles of solute i held in the vessel", unit: "kmol/s" },
       { sym: "J_\\mathrm{s,i}",
         means: "the flux of solute i through the membrane, written by solution-diffusion as "
-        + "B_s,i (c_m,i − c_p,i) (SolutionDiffusion.cpp)", unit: "kmol/(m²·s)" },
-      { sym: "A", means: "the membrane area the case declares", unit: "m²" },
+        + "B_s,i (c_m,i − c_p,i) (SolutionDiffusion.cpp)", unit: "kmol/(m2 s)" },
+      { sym: "A", means: "the membrane area the case declares", unit: "m2" },
       { sym: "Q_d", means: "the diafiltrate rate, clean solvent added to the vessel; the whole "
-        + "difference between the two modes", unit: "m³/s" },
-      { sym: "Q_p", means: "the permeate rate, A J_w", unit: "m³/s" },
+        + "difference between the two modes", unit: "m3/s" },
+      { sym: "Q_p", means: "the permeate rate, A J_w", unit: "m3/s" },
       { sym: "c_\\mathrm{d,i}", means: "the concentration of solute i in the diafiltrate, in kmol/m³ as the engine prints it; the "
-        + "unit supports a clean diafiltrate only, so it is zero", unit: "kmol/m³" },
+        + "unit supports a clean diafiltrate only, so it is zero", unit: "kmol/m3" },
       { sym: "\\rho", means: "the solution mass density on which every concentration in the "
         + "vessel is closed.  The case does not declare it: the property package supplies it "
         + "at the initial holdup, and a typed value is refused by name (BatchDiafilter.cpp)",
-        unit: "kg/m³" },
+        unit: "kg/m3" },
       { sym: "B_\\mathrm{s,i}",
         means: "the membrane's solute permeability for i, read from the membrane record",
         unit: "m/s" },
       { sym: "c_\\mathrm{m,i}",
-        means: "the concentration of i at the membrane wall (the section on observed rejection), in kmol/m³ as the engine prints it", unit: "kmol/m³" },
+        means: "the concentration of i at the membrane wall (the section on observed rejection), in kmol/m³ as the engine prints it", unit: "kmol/m3" },
       { sym: "c_\\mathrm{p,i}", means: "the concentration of i in the permeate, in kmol/m³ as the engine prints it",
-        unit: "kmol/m³" },
+        unit: "kmol/m3" },
     ],
     note: "The solvent line is a closure and is written in words.  The permeate's water is the "
       + "permeate's mass less the solute mass it carries, both on the one solution density; a "
@@ -220,12 +220,12 @@ N &= \frac{\int Q_d\, \mathrm{d}t}{V_0} &\qquad& \text{the wash clock}
         means: "the volume concentration factor; 1 at the start, published as "
         + "`concentrationFactor`" },
       { sym: "V_0", means: "the volume of the initial charge, published as `V_initial_m3`",
-        unit: "m³" },
-      { sym: "V", means: "the volume in the vessel now", unit: "m³" },
+        unit: "m3" },
+      { sym: "V", means: "the volume in the vessel now", unit: "m3" },
       { sym: "N", means: "the diavolumes: vessel volumes of clean solvent passed through; 0 at "
         + "the start" },
       { sym: "Q_d", means: "the diafiltrate rate of the section on the two modes, equal to the permeate rate in "
-        + "constant-volume mode", unit: "m³/s" },
+        + "constant-volume mode", unit: "m3/s" },
       { sym: "\\mathrm{d}t",
         means: "the element of time over which the diafiltrate flow is integrated", unit: "s" },
     ],
@@ -279,21 +279,21 @@ N &= \frac{\int Q_d\, \mathrm{d}t}{V_0} &\qquad& \text{the wash clock}
     where: [
       { sym: "n", means: "moles of the solute in the vessel", unit: "kmol" },
       { sym: "n_0", means: "moles of it in the initial charge", unit: "kmol" },
-      { sym: "c", means: "its bulk concentration in the vessel, in kmol/m³ as the engine prints it", unit: "kmol/m³" },
-      { sym: "c_0", means: "its bulk concentration in the initial charge", unit: "kmol/m³" },
-      { sym: "c_p", means: "its concentration in the permeate", unit: "kmol/m³" },
+      { sym: "c", means: "its bulk concentration in the vessel, in kmol/m³ as the engine prints it", unit: "kmol/m3" },
+      { sym: "c_0", means: "its bulk concentration in the initial charge", unit: "kmol/m3" },
+      { sym: "c_p", means: "its concentration in the permeate", unit: "kmol/m3" },
       { sym: "R", means: "the rejection, held constant" },
       { sym: "N", means: "the diavolumes of the wash, counted in vessel volumes of the "
         + "retentate as it is during the wash: V_0 for a wash of the initial charge, V_0/VCF "
         + "after a concentration, since dN = Q_p dt / V divides by the current volume" },
       { sym: "\\mathrm{d}N", means: "an element of the wash clock, Q_p dt / V" },
       { sym: "\\mathrm{VCF}", means: "the volume concentration factor of the section on the clocks" },
-      { sym: "V", means: "the vessel volume", unit: "m³" },
-      { sym: "V_0", means: "the volume of the initial charge", unit: "m³" },
+      { sym: "V", means: "the vessel volume", unit: "m3" },
+      { sym: "V_0", means: "the volume of the initial charge", unit: "m3" },
       { sym: "\\mathrm{d}V/\\mathrm{d}t", means: "the rate of change of that volume",
-        unit: "m³/s" },
-      { sym: "Q_p", means: "the permeate rate", unit: "m³/s" },
-      { sym: "Q_d", means: "the diafiltrate rate", unit: "m³/s" },
+        unit: "m3/s" },
+      { sym: "Q_p", means: "the permeate rate", unit: "m3/s" },
+      { sym: "Q_d", means: "the diafiltrate rate", unit: "m3/s" },
       { sym: "\\mathrm{loss}", means: "the fraction of the solute not left in the vessel at the "
         + "end of a concentration followed by a wash" },
     ],
@@ -336,11 +336,11 @@ c_m > c_b & \text{the wall is richer than the bulk}\\[8pt]
         means: "the observed rejection the run publishes at every instant as "
         + "`R_obs_<solute>` (BatchDiafilter.cpp)" },
       { sym: "c_b", means: "the solute's concentration in the well-mixed bulk, published as "
-        + "`c_b_<solute>`", unit: "kmol/m³" },
+        + "`c_b_<solute>`", unit: "kmol/m3" },
       { sym: "c_p", means: "its concentration in the permeate, published as "
-        + "`c_p_<solute>`", unit: "kmol/m³" },
+        + "`c_p_<solute>`", unit: "kmol/m3" },
       { sym: "c_m", means: "its concentration at the membrane wall, which no sample of the "
-        + "vessel reaches", unit: "kmol/m³" },
+        + "vessel reaches", unit: "kmol/m3" },
       { sym: "R_0", means: "the observed rejection at the first instant of the run, taken by "
         + "the engine from the run itself and not from a declaration (BatchDiafilter.cpp)" },
       { sym: "n", means: "moles of the solute left in the vessel", unit: "kmol" },
@@ -379,17 +379,17 @@ c_m > c_b & \text{the wall is richer than the bulk}\\[8pt]
 \end{array}`,
     where: [
       { sym: "V_\\mathrm{permeated}",
-        means: "the cumulative permeate volume, an integrated state of the run", unit: "m³" },
+        means: "the cumulative permeate volume, an integrated state of the run", unit: "m3" },
       { sym: "A_\\mathrm{eff}",
         means: "the effective water permeance handed to the transport law",
-        unit: "m/(s·Pa)" },
+        unit: "m/(s Pa)" },
       { sym: "A_w", means: "the clean water permeance, the membrane record's datum",
-        unit: "m/(s·Pa)" },
+        unit: "m/(s Pa)" },
       { sym: "r_f", means: "the fouling resistance, in series with the membrane's own",
-        unit: "s·Pa/m" },
+        unit: "s Pa/m" },
       { sym: "v", means: "the volume filtered per unit of membrane area, the natural clock of "
         + "a fouling layer", unit: "m" },
-      { sym: "A", means: "the membrane area", unit: "m²" },
+      { sym: "A", means: "the membrane area", unit: "m2" },
       { sym: "k", means: "the blocking constant, which belongs to a rig and a material; the "
         + "case declares it and no catalogue record changes" },
     ],
@@ -433,11 +433,11 @@ V &\propto \frac{1}{c} \text{ at fixed inventory} &\Rightarrow\quad& t_\mathrm{D
         means: "the time a wash of N diavolumes takes at this volume, area and flux", unit: "s" },
       { sym: "N", means: "the diavolumes the wash must deliver, fixed by the section on constant-rejection retention from the "
         + "purity required" },
-      { sym: "V", means: "the volume being washed", unit: "m³" },
-      { sym: "A", means: "the membrane area", unit: "m²" },
+      { sym: "V", means: "the volume being washed", unit: "m3" },
+      { sym: "A", means: "the membrane area", unit: "m2" },
       { sym: "J_w", means: "the water flux at that volume", unit: "m/s" },
       { sym: "c", means: "the concentration of the retained species, in kmol/m³ as the engine prints it, the one whose inventory "
-        + "fixes how small the vessel can be", unit: "kmol/m³" },
+        + "fixes how small the vessel can be", unit: "kmol/m3" },
     ],
     note: "The classical optimum is due to Ng, Lundblad & Mitra, \"Optimization of Solute "
       + "Separation by Diafiltration\", Separation Science 11(5) (1976) 499-502 "
@@ -508,12 +508,12 @@ C_\mathrm{opt} \approx c_g/e & \text{the classical shortcut, and an approximatio
       { sym: "\\mathrm{DFOP}",
         means: "the diafiltration optimisation parameter: the product of concentration and "
         + "flux at a point on a flux curve; the quantity the section on diafiltration time writes J_w c",
-        unit: "g/(m²·h)" },
+        unit: "g/(m2 h)" },
       { sym: "C", means: "the product concentration, the retained species whose inventory "
         + "fixes how small the vessel can be", unit: "g/L" },
       { sym: "J_f", means: "the filtrate flux at that concentration, measured on the rig; "
         + "the J_w of the section on state variables read from an experiment instead of computed",
-        unit: "L/(m²·h)" },
+        unit: "L/(m2 h)" },
       { sym: "C_\\mathrm{opt,start}",
         means: "the concentration at which DFOP is largest on the curve measured in the "
         + "starting buffer", unit: "g/L" },

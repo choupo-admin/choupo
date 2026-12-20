@@ -118,7 +118,7 @@ export const RT_STEPS: readonly LessonStep[] = [
       + "points each rule that maps onto one to its case.",
     formula: String.raw`\delta = \frac{Q_s - Q_h}{Q_s} \qquad Q_a \le Q_s \le Q_b`,
     where: [
-      { sym: "\\delta", means: "relative deviation of the heuristic from the run", unit: "dimensionless" },
+      { sym: "\\delta", means: "relative deviation of the heuristic from the run", unit: "-" },
       { sym: "Q_s", means: "quantity returned by the simulation of the chosen case" },
       { sym: "Q_h", means: "quantity returned by the heuristic (centre of its range)" },
       { sym: "Q_a", means: "lower end of the range the heuristic states" },

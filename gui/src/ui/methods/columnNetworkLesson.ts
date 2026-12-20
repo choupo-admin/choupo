@@ -87,16 +87,16 @@ S_1 &= 1, \qquad S_N = \sum_{j=1}^{N-1} S_j\,S_{N-j}\\[6pt]
 S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
 \end{aligned}`,
     where: [
-      { sym: "N", means: "Number of products, ordered by volatility.", unit: "dimensionless" },
+      { sym: "N", means: "Number of products, ordered by volatility.", unit: "-" },
       { sym: "S_N", means: "Number of sequences of N - 1 simple columns that make the N "
-          + "products by sharp splits.", unit: "dimensionless" },
-      { sym: "j", means: "Number of products above the first column's cut.", unit: "dimensionless" },
+          + "products by sharp splits.", unit: "-" },
+      { sym: "j", means: "Number of products above the first column's cut.", unit: "-" },
       { sym: "S_1", means: "The count for one product, which takes no column: one.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "S_j", means: "Number of sequences for the j products above the first cut.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "S_{N-j}", means: "Number of sequences for the N - j products below the first cut.",
-        unit: "dimensionless" },
+        unit: "-" },
     ],
     note: "The page evaluates the recursion and lists the sequences it generates; the closed "
       + "form is held equal to the recursion by the page's test.",
@@ -156,11 +156,11 @@ Q_\mathrm{reb} &= \Delta H - Q_\mathrm{cond}, \qquad
       { sym: "V", means: "Vapour leaving the top stage of a column with a total condenser, "
           + "under constant molar overflow.", unit: "kmol/h" },
       { sym: "R", means: "Reflux ratio, liquid returned to the top divided by distillate.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "D", means: "Distillate rate.", unit: "kmol/h" },
       { sym: "V_\\mathrm{min}", means: "The same vapour at the minimum reflux.", unit: "kmol/h" },
       { sym: "R_\\mathrm{min}", means: "Minimum reflux ratio (Underwood, constant relative "
-          + "volatilities).", unit: "dimensionless" },
+          + "volatilities).", unit: "-" },
       { sym: "Q_\\mathrm{reb}", means: "Reboiler duty as the engine publishes it: the "
           + "column's overall first law.", unit: "kW" },
       { sym: "Q_\\mathrm{cond}", means: "Condenser duty, negative when heat is removed.",
@@ -217,11 +217,11 @@ D_\mathrm{HP} &= B_\mathrm{HP}\,\frac{x_\mathrm{B} - x_\mathrm{LP}}{x_\mathrm{LP
       { sym: "B_\\mathrm{HP}", means: "Bottoms rate of the high-pressure column (the acetone "
           + "product).", unit: "kmol/h" },
       { sym: "x_\\mathrm{B}", means: "Mole fraction of acetone in the high-pressure bottoms.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_\\mathrm{LP}", means: "Mole fraction of acetone in the low-pressure column's "
-          + "distillate, the high-pressure column's feed.", unit: "dimensionless" },
+          + "distillate, the high-pressure column's feed.", unit: "-" },
       { sym: "x_\\mathrm{HP}", means: "Mole fraction of acetone in the high-pressure column's "
-          + "distillate, the recycle.", unit: "dimensionless" },
+          + "distillate, the recycle.", unit: "-" },
     ],
     note: "When the two distillate rates sum to the fresh feed plus the make-up the first "
       + "line gives S+ = S for every S. The second line is the acetone balance of the "
@@ -293,44 +293,44 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
 \end{aligned}`,
     where: [
       { sym: "N_\\mathrm{min}", means: "Minimum number of {@equilibrium-stage|equilibrium stages}, at total reflux "
-          + "(Fenske).", unit: "dimensionless" },
+          + "(Fenske).", unit: "-" },
       { sym: "r_\\mathrm{LK}", means: "Declared fraction of the feed's light key recovered in "
-          + "the distillate.", unit: "dimensionless" },
+          + "the distillate.", unit: "-" },
       { sym: "r_\\mathrm{HK}", means: "Declared fraction of the feed's heavy key recovered in "
-          + "the distillate.", unit: "dimensionless" },
+          + "the distillate.", unit: "-" },
       { sym: "\\alpha_i", means: "Relative volatility of component i to the heavy key, K_i "
-          + "over K_HK at the feed's bubble point.", unit: "dimensionless" },
+          + "over K_HK at the feed's bubble point.", unit: "-" },
       { sym: "\\alpha_\\mathrm{LK}", means: "Relative volatility of the light key to the heavy "
-          + "key at the same state.", unit: "dimensionless" },
-      { sym: "z_i", means: "Mole fraction of component i in the feed.", unit: "dimensionless" },
+          + "key at the same state.", unit: "-" },
+      { sym: "z_i", means: "Mole fraction of component i in the feed.", unit: "-" },
       { sym: "\\theta", means: "Underwood's root, between one and the light key's "
-          + "volatility.", unit: "dimensionless" },
+          + "volatility.", unit: "-" },
       { sym: "q", means: "Liquid fraction of the feed, one minus its vapour fraction.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "R_\\mathrm{min}", means: "Minimum reflux ratio; published as zero when the sum "
-          + "gives a negative value.", unit: "dimensionless" },
+          + "gives a negative value.", unit: "-" },
       { sym: "x_{D,i}", means: "Mole fraction of component i in the distillate, from Fenske's "
-          + "distribution of the components.", unit: "dimensionless" },
+          + "distribution of the components.", unit: "-" },
       { sym: "R", means: "Reflux ratio of the column, liquid returned to the top divided by "
-          + "distillate drawn off.", unit: "dimensionless" },
+          + "distillate drawn off.", unit: "-" },
       { sym: "f", means: "The multiple of the minimum reflux the design chooses "
-          + "(refluxFactor in the case).", unit: "dimensionless" },
-      { sym: "X", means: "Gilliland's abscissa.", unit: "dimensionless" },
+          + "(refluxFactor in the case).", unit: "-" },
+      { sym: "X", means: "Gilliland's abscissa.", unit: "-" },
       { sym: "Y", means: "Gilliland's ordinate, (N - N_min)/(N + 1), in Molokanov's closed "
-          + "form.", unit: "dimensionless" },
-      { sym: "N", means: "Number of equilibrium stages at the reflux R.", unit: "dimensionless" },
+          + "form.", unit: "-" },
+      { sym: "N", means: "Number of equilibrium stages at the reflux R.", unit: "-" },
       { sym: "N_\\mathrm{R}", means: "Stages above the feed (rectifying section).",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "N_\\mathrm{S}", means: "Stages below the feed (stripping section); the engine "
-          + "publishes the feed stage N - N_S, counted from the top.", unit: "dimensionless" },
+          + "publishes the feed stage N - N_S, counted from the top.", unit: "-" },
       { sym: "z_\\mathrm{HK}", means: "Mole fraction of the heavy key in the feed.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "z_\\mathrm{LK}", means: "Mole fraction of the light key in the feed.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_{B,\\mathrm{LK}}", means: "Mole fraction of the light key in the bottoms.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_{D,\\mathrm{HK}}", means: "Mole fraction of the heavy key in the distillate.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "B", means: "Bottoms rate.", unit: "kmol/h" },
       { sym: "D", means: "Distillate rate.", unit: "kmol/h" },
     ],

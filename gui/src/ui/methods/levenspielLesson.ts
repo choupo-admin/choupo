@@ -59,11 +59,11 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "truncation of that sum and of the scheme.",
     formula: String.raw`V = F_{A0} \int_0^X \frac{\mathrm{d}X}{-r_A}`,
     where: [
-      { sym: "V", means: "volume of the plug-flow reactor", unit: "m³" },
+      { sym: "V", means: "volume of the plug-flow reactor", unit: "m3" },
       { sym: "F_{A0}", means: "molar flow of the {@limiting-reactant|limiting reactant} A at the reactor inlet", unit: "mol/s" },
       { sym: "X", means: "{@conversion|conversion of the limiting reactant}, the fraction of the inlet flow consumed", unit: "mol/mol" },
       { sym: "\\mathrm{d}X", means: "differential of the conversion", unit: "mol/mol" },
-      { sym: "r_A", means: "rate of reaction of A per unit volume; negative for a reactant, so that -r_A is the rate of consumption", unit: "mol/(m³ s)" },
+      { sym: "r_A", means: "rate of reaction of A per unit volume; negative for a reactant, so that -r_A is the rate of consumption", unit: "mol/(m3 s)" },
     ],
     note: "The axis of the figure is 1/(-r_A) in (m³ s)/mol.  A slow reaction is a tall ordinate and an "
       + "expensive reactor.",
@@ -83,9 +83,9 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "same equation in the other direction, as the volume that a conversion requires.",
     formula: String.raw`V_\mathrm{CSTR} = \frac{F_{A0}\, X_\mathrm{exit}}{(-r_A)_\mathrm{exit}}`,
     where: [
-      { sym: "V_\\mathrm{CSTR}", means: "volume of the perfectly mixed tank", unit: "m³" },
+      { sym: "V_\\mathrm{CSTR}", means: "volume of the perfectly mixed tank", unit: "m3" },
       { sym: "X_\\mathrm{exit}", means: "conversion at the outlet, equal to the conversion everywhere in the tank", unit: "mol/mol" },
-      { sym: "(-r_A)_\\mathrm{exit}", means: "rate of consumption of A at the outlet composition", unit: "mol/(m³ s)" },
+      { sym: "(-r_A)_\\mathrm{exit}", means: "rate of consumption of A at the outlet composition", unit: "mol/(m3 s)" },
     ],
   },
   {
@@ -111,16 +111,16 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "time: \\(X_\\mathrm{PFR} = 1 - e^{-\\mathrm{Da}}\\) and \\(X_\\mathrm{CSTR} = \\mathrm{Da}/(1 + \\mathrm{Da})\\).",
     formula: String.raw`r = k \prod_j C_j^{n_j} \qquad k = A \exp\!\left(-\frac{E_a}{R\,T}\right) \qquad C_j = \frac{F_j}{Q} \qquad -r_A = -\nu_A\, r`,
     where: [
-      { sym: "r", means: "rate of the reaction as written, per unit volume of reactor", unit: "mol/(m³ s)" },
+      { sym: "r", means: "rate of the reaction as written, per unit volume of reactor", unit: "mol/(m3 s)" },
       { sym: "k", means: "rate constant; its unit follows from the orders", unit: "depends on the orders" },
-      { sym: "C_j", means: "molar concentration of species j", unit: "mol/m³" },
+      { sym: "C_j", means: "molar concentration of species j", unit: "mol/m3" },
       { sym: "n_j", means: "order of the rate law in species j, as declared in the stoichiometry list" },
       { sym: "A", means: "pre-exponential factor of the Arrhenius law", unit: "1/s for a first-order law" },
       { sym: "E_a", means: "activation energy", unit: "J/mol" },
       { sym: "R", means: "gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "reactor temperature, equal to the feed temperature", unit: "K" },
       { sym: "F_j", means: "molar flow of species j", unit: "mol/s" },
-      { sym: "Q", means: "volumetric flow through the reactor", unit: "m³/s" },
+      { sym: "Q", means: "volumetric flow through the reactor", unit: "m3/s" },
       { sym: "\\nu_A", means: "{@stoichiometric-coefficient|stoichiometric coefficient} of A in the reaction as written; negative for a reactant" },
     ],
     note: "The effect of the bulk-rate assumption is stated under the limits.",
@@ -142,7 +142,7 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "plug-flow reactor.",
     formula: String.raw`\frac{1}{-r_A} \text{ increasing on } [0, X] \;\Rightarrow\; \int_0^X \frac{\mathrm{d}X}{-r_A} \le \frac{X}{(-r_A)_\mathrm{exit}} \;\Rightarrow\; V_\mathrm{PFR} \le V_\mathrm{CSTR}`,
     where: [
-      { sym: "V_\\mathrm{PFR}", means: "volume of the plug-flow reactor for the same feed and conversion", unit: "m³" },
+      { sym: "V_\\mathrm{PFR}", means: "volume of the plug-flow reactor for the same feed and conversion", unit: "m3" },
     ],
   },
   {
@@ -172,8 +172,8 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "from a declared rate law and not from a case.",
     formula: String.raw`-r_A = k\, C_A\, C_P \qquad C_P = 0 \text{ at } X = 0 \;\Rightarrow\; -r_A = 0 \;\Rightarrow\; \frac{1}{-r_A} \text{ unbounded there}`,
     where: [
-      { sym: "C_A", means: "molar concentration of A", unit: "mol/m³" },
-      { sym: "C_P", means: "molar concentration of the product P that catalyses the reaction", unit: "mol/m³" },
+      { sym: "C_A", means: "molar concentration of A", unit: "mol/m3" },
+      { sym: "C_P", means: "molar concentration of the product P that catalyses the reaction", unit: "mol/m3" },
     ],
   },
   {
@@ -192,9 +192,9 @@ export const LEVENSPIEL_STEPS: readonly LessonStep[] = [
       + "tank and a tube in series, so its volume is the sum of the two volumes of the chart.",
     formula: String.raw`\frac{V_\mathrm{total}}{F_{A0}} = \frac{X^*}{(-r_A)_{X^*}} + \int_{X^*}^{X_f} \frac{\mathrm{d}X}{-r_A} \qquad \frac{\mathrm{d}}{\mathrm{d}X^*}\!\left(\frac{V_\mathrm{total}}{F_{A0}}\right) = X^* \frac{\mathrm{d}}{\mathrm{d}X}\!\left[\frac{1}{-r_A}\right] = 0`,
     where: [
-      { sym: "V_\\mathrm{total}", means: "total volume of the tank followed by the tube", unit: "m³" },
+      { sym: "V_\\mathrm{total}", means: "total volume of the tank followed by the tube", unit: "m3" },
       { sym: "X^*", means: "conversion at the outlet of the tank, where the tube begins", unit: "mol/mol" },
-      { sym: "(-r_A)_{X^*}", means: "rate of consumption of A at the conversion X*", unit: "mol/(m³ s)" },
+      { sym: "(-r_A)_{X^*}", means: "rate of consumption of A at the conversion X*", unit: "mol/(m3 s)" },
       { sym: "X_f", means: "final conversion required of the train", unit: "mol/mol" },
     ],
   },

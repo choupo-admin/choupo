@@ -243,7 +243,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
     formula: String.raw`\varphi_\mathrm{m} = 1 - \frac{\min(Q_\mathrm{c},\, P)}{P}`,
     where: [
       { sym: "\\varphi_\\mathrm{m}", means: "the merchant share: the fraction "
-        + "of production the captive volume does not take", unit: "–" },
+        + "of production the captive volume does not take", unit: "-" },
       { sym: "Q_\\mathrm{c}", means: "the volume the captive customer takes",
         unit: "kt/yr" },
       { sym: "P", means: "the production", unit: "kt/yr" },
@@ -301,14 +301,14 @@ export const SINES_STEPS: readonly LessonStep[] = [
       { sym: "N_\\mathrm{c}", means: "the planned construction period", unit: "yr" },
       { sym: "C", means: "the capital cost, spent in equal parts at the end of "
         + "each construction year (a stated policy)", unit: "M EUR" },
-      { sym: "i", means: "the discount rate", unit: "–" },
-      { sym: "j", means: "the construction year", unit: "–" },
+      { sym: "i", means: "the discount rate", unit: "-" },
+      { sym: "j", means: "the construction year", unit: "-" },
       { sym: "N", means: "the operating life", unit: "yr" },
       { sym: "\\mathrm{CF}_k", means: "the cash flow of operating year k "
         + "(below)", unit: "M EUR" },
       { sym: "D", means: "the delay of the start-up beyond the plan; it only "
         + "shifts the operating years", unit: "yr" },
-      { sym: "k", means: "the operating year", unit: "–" },
+      { sym: "k", means: "the operating year", unit: "-" },
       { sym: "P_k", means: "the production in operating year k", unit: "kt" },
       { sym: "c_v", means: "the conversion cost beyond the raw materials "
         + "(energy, catalyst, chemicals)", unit: "US$/t" },
@@ -365,10 +365,10 @@ export const SINES_STEPS: readonly LessonStep[] = [
       { sym: "s", means: "the industry spread", unit: "US$/t" },
       { sym: "b", means: "the slope of the NPV in the spread", unit: "M EUR per US$/t" },
       { sym: "N", means: "the operating life", unit: "yr" },
-      { sym: "k", means: "the operating year", unit: "–" },
+      { sym: "k", means: "the operating year", unit: "-" },
       { sym: "P_k", means: "the production in year k", unit: "kt" },
       { sym: "X", means: "the exchange rate", unit: "US$/EUR" },
-      { sym: "i", means: "the discount rate", unit: "–" },
+      { sym: "i", means: "the discount rate", unit: "-" },
       { sym: "N_\\mathrm{c}", means: "the construction period", unit: "yr" },
       { sym: "D", means: "the delay", unit: "yr" },
     ],

@@ -73,7 +73,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       { sym: "a_{\\mathrm{SO_4^{2-}}}", means: "activity of the free sulfate ion" },
       { sym: "B_{ca}", means: "second virial coefficient of the cation-anion pair in the Pitzer expansion", unit: "kg/mol" },
       { sym: "\\beta^{(0)}, \\beta^{(1)}, \\beta^{(2)}", means: "the three fitted coefficients of the pair; \\(\\beta^{(2)}\\) is nonzero only for strongly associating pairs", unit: "kg/mol" },
-      { sym: "\\alpha_1, \\alpha_2", means: "ranges of the two terms", unit: "(kg/mol)^1/2" },
+      { sym: "\\alpha_1, \\alpha_2", means: "ranges of the two terms", unit: "kg0.5/mol0.5" },
       { sym: "e", means: "the base of the natural logarithm" },
       { sym: "g(x)", means: "the function of the Pitzer expansion that decays from 1 at x = 0 to 0 for large x" },
       { sym: "I", means: "{@ionic-strength|ionic strength}", unit: "mol/kg" },

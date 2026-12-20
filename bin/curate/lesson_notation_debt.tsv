@@ -5,4 +5,8 @@
 # only with `--write --grow "<reason>"`.  Rules: docs/design/c722-notation-per-branch.md section 6.
 # module<TAB>rule<TAB>symbol<TAB>unit<TAB>reason
 dryerSelectionLesson	G6	Q	kJ/h	slice C; then D1 (unit kJ/h stays until the dryer facts function returns kW)
+thermoExperimentsLesson	G12	N	–	slice Z: file under edit 2026-12-20
+thermoExperimentsLesson	G12	\varepsilon	–	slice Z: file under edit 2026-12-20
+thermoExperimentsLesson	G12	k	–	slice Z: file under edit 2026-12-20
+thermoExperimentsLesson	G12	x	–	slice Z: file under edit 2026-12-20
 thieleLesson	G3	\Delta H_{\mathrm{rxn}}	J/kmol	D2: J/kmol is the engine key unit (ThielePellet.cpp:377); closed by a facts function that divides by 1000 in one page function, if a value is ever displayed

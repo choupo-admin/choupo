@@ -81,9 +81,9 @@ export const PUMP_STEPS: readonly LessonStep[] = [
       { sym: "\\rho", means: "Liquid density.  Both units take it from the engine's liquid-property "
         + "methods, each at its own inlet temperature and pressure; for pure water the method is the "
         + "IAPWS-95 reference equation.  It is constant through a unit (incompressible liquid).",
-        unit: "kg/m³" },
-      { sym: "g", means: "Standard acceleration of gravity, 9.80665.", unit: "m/s²" },
-      { sym: "Q", means: "Volumetric flow of liquid.", unit: "m³/s" },
+        unit: "kg/m3" },
+      { sym: "g", means: "Standard acceleration of gravity, 9.80665.", unit: "m/s2" },
+      { sym: "Q", means: "Volumetric flow of liquid.", unit: "m3/s" },
       { sym: "F", means: "Molar flow of the feed, the variable the sweep imposes.", unit: "kmol/s" },
       { sym: "M", means: "Molar mass of the liquid (mole-fraction average for a mixture).",
         unit: "kg/kmol" },
@@ -111,14 +111,14 @@ v &= \frac{Q}{A}
     where: [
       { sym: "\\Delta p_\\mathrm{sys}", means: "Pressure drop from the inlet to the outlet of the line "
         + "(the pipe unit's deltaP).", unit: "Pa" },
-      { sym: "f", means: "Darcy {@friction-factor|friction factor} (four times the Fanning factor).", unit: "dimensionless" },
+      { sym: "f", means: "Darcy {@friction-factor|friction factor} (four times the Fanning factor).", unit: "-" },
       { sym: "L", means: "Length of straight pipe.", unit: "m" },
       { sym: "D", means: "Internal diameter.", unit: "m" },
       { sym: "v", means: "Mean velocity in the pipe.", unit: "m/s" },
       { sym: "\\sum K", means: "Sum of the loss coefficients of the declared fittings, each multiplied "
-        + "by its count.", unit: "dimensionless" },
+        + "by its count.", unit: "-" },
       { sym: "\\Delta z", means: "Elevation of the outlet above the inlet.", unit: "m" },
-      { sym: "A", means: "Internal cross-section of the pipe, πD²/4.", unit: "m²" },
+      { sym: "A", means: "Internal cross-section of the pipe, πD²/4.", unit: "m2" },
     ],
     note: "The engine differs from the general textbook form in three respects.  (1) The textbook static "
       + "term is \\(\\rho g\\,\\Delta z + (p_2 - p_1)\\), with \\(p_1\\) and \\(p_2\\) the pressures of the "
@@ -140,8 +140,8 @@ v &= \frac{Q}{A}
       + "dictionary; a pipe without a liquid viscosity is refused, because the Reynolds number needs it.",
     formula: String.raw`\mathrm{Re} = \frac{\rho\, v\, D}{\mu}`,
     where: [
-      { sym: "\\mathrm{Re}", means: "Reynolds number of the pipe flow.", unit: "dimensionless" },
-      { sym: "\\mu", means: "Dynamic viscosity of the liquid at the pipe inlet state.", unit: "Pa·s" },
+      { sym: "\\mathrm{Re}", means: "Reynolds number of the pipe flow.", unit: "-" },
+      { sym: "\\mu", means: "Dynamic viscosity of the liquid at the pipe inlet state.", unit: "Pa s" },
     ],
     note: "The engine classifies the flow as laminar below Re = 2300 and turbulent from 4000.  Between "
       + "the two the regime is not set by the Reynolds number, and the run announces that the friction "
@@ -174,7 +174,7 @@ P_h &= \Delta p_\mathrm{pump}\, Q, \qquad \eta = \frac{P_h}{W}\\[4pt]
       { sym: "\\Delta p_\\mathrm{pump}", means: "Pressure rise across the pump (the pump unit's dP).",
         unit: "Pa" },
       { sym: "\\eta", means: "Pump efficiency.  A declared constant on the typed path; read off the "
-        + "record on a declared curve.", unit: "dimensionless" },
+        + "record on a declared curve.", unit: "-" },
       { sym: "W", means: "Shaft power.  Declared (W_shaft) or a result, according to the specification.",
         unit: "W" },
     ],
@@ -202,7 +202,7 @@ P_h &= \Delta p_\mathrm{pump}\, Q, \qquad \eta = \frac{P_h}{W}\\[4pt]
     formula: String.raw`\Delta p_\mathrm{pump}(Q^*) = \Delta p_\mathrm{sys}(Q^*)`,
     where: [
       { sym: "Q^*", means: "Volumetric flow at the operating point.  The figure reports the "
-        + "corresponding molar flow \\(F^*\\) in kmol/h.", unit: "m³/s" },
+        + "corresponding molar flow \\(F^*\\) in kmol/h.", unit: "m3/s" },
     ],
     note: "The engine does not solve this equation in the case of the figure.  The flowsheet is a feed of "
       + "declared flow, the pump and the pipe in sequence; at each flow the pump adds its rise and the "
@@ -245,7 +245,7 @@ p_v &= \sum_i x_i\, p^\mathrm{sat}_i(T_\mathrm{in})\\[4pt]
         + "case declares none.", unit: "m/s" },
       { sym: "H_{v,s}", means: "Head lost in the suction line (lineLoss).  A declared number; zero "
         + "when the case declares none.", unit: "m" },
-      { sym: "x_i", means: "Mole fraction of component i in the liquid.", unit: "dimensionless" },
+      { sym: "x_i", means: "Mole fraction of component i in the liquid.", unit: "-" },
       { sym: "p^\\mathrm{sat}_i", means: "{@saturation|Saturation pressure} of pure component i.", unit: "Pa" },
       { sym: "T_\\mathrm{in}", means: "Temperature of the inlet stream.", unit: "K" },
       { sym: "\\mathrm{NPSH}_3", means: "Net positive suction head at which the head has fallen by 3 % "
@@ -276,7 +276,7 @@ p_v &= \sum_i x_i\, p^\mathrm{sat}_i(T_\mathrm{in})\\[4pt]
 \end{aligned}`,
     where: [
       { sym: "\\Delta p_v", means: "Pressure drop across the throttling valve.", unit: "Pa" },
-      { sym: "K_v", means: "Loss coefficient of the valve at its opening.", unit: "dimensionless" },
+      { sym: "K_v", means: "Loss coefficient of the valve at its opening.", unit: "-" },
       { sym: "P_v", means: "Power dissipated in the valve.", unit: "W" },
       { sym: "N", means: "Rotational speed; subscripts 1 and 2 denote two speeds of the same pump.",
         unit: "1/s" },

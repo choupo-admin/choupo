@@ -112,7 +112,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
       { sym: "f_1^\\mathrm{S}", means: "The fugacity of the pure crystal at T.", unit: "Pa" },
       { sym: "f_1^\\mathrm{L}", means: "The fugacity of the pure solute as a liquid at the same T (hypothetical below the melting point).", unit: "Pa" },
       { sym: "\\Delta G_\\mathrm{fus}", means: "The Gibbs energy of melting one mole of the crystal at T: positive below the melting point, zero at it.", unit: "J/mol" },
-      { sym: "R", means: "The gas constant, 8.314462618 J/(mol·K).", unit: "J/(mol·K)" },
+      { sym: "R", means: "The gas constant, 8.314462618 J/(mol·K).", unit: "J/(mol K)" },
       { sym: "T", means: "The temperature of the saturated solution.", unit: "K" },
       { sym: "\\mu_1^\\mathrm{S}", means: "The chemical potential of the pure crystal.", unit: "J/mol" },
       { sym: "\\mu_1^\\mathrm{L}", means: "The chemical potential of the pure solute as a subcooled liquid.", unit: "J/mol" },
@@ -140,9 +140,9 @@ export const SLE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\Delta H_\\mathrm{fus}", means: "The molar enthalpy of fusion of the crystal, measured at its melting point.", unit: "J/mol" },
       { sym: "T_\\mathrm{fus}", means: "The melting temperature of the crystal (taken equal to its {@triple-point|triple point}; the difference is a few millikelvin).", unit: "K" },
-      { sym: "\\Delta C_p", means: "The molar heat capacity of the liquid minus that of the crystal, at the melting point, taken constant below it.", unit: "J/(mol·K)" },
+      { sym: "\\Delta C_p", means: "The molar heat capacity of the liquid minus that of the crystal, at the melting point, taken constant below it.", unit: "J/(mol K)" },
       { sym: "\\Delta H", means: "The enthalpy of melting at T (liquid minus crystal), along the path of the derivation.", unit: "J/mol" },
-      { sym: "\\Delta S", means: "The entropy of melting at T, along the same path.", unit: "J/(mol·K)" },
+      { sym: "\\Delta S", means: "The entropy of melting at T, along the same path.", unit: "J/(mol K)" },
     ],
     derivation: [
       { step: "Along the path crystal at T, crystal at the melting point, liquid there, liquid back at T, with the heat capacities constant:",

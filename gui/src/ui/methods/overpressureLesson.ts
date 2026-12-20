@@ -187,7 +187,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
         + "device is sized for: that of the governing scenario", unit: "mm2" },
       { sym: "A_s", means: "the area cause s needs to pass its own flow at "
         + "its own relieving state", unit: "mm2" },
-      { sym: "s", means: "one credible cause (a scenario)", unit: "–" },
+      { sym: "s", means: "one credible cause (a scenario)", unit: "-" },
       { sym: "W_s", means: "the rate that one credible cause s would push "
         + "through the device", unit: "kg/h" },
       { sym: "P_{1,s}", means: "the relieving pressure of cause s, absolute "
@@ -258,7 +258,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
         + "Btu/h with A in ft2 (43 190 or 70 960 in W with A in m2)",
         unit: "W/m to the power 1.64" },
       { sym: "F", means: "the environment factor: 1 for a bare vessel",
-        unit: "–" },
+        unit: "-" },
       { sym: "A_\\mathrm{wet}", means: "the wetted surface the fire can "
         + "reach", unit: "m2" },
       { sym: "\\lambda", means: "the {@latent-heat|latent heat} of the liquid at the "
@@ -378,7 +378,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "P_1", means: "the relieving pressure, absolute", unit: "Pa" },
       { sym: "a", means: "the allowed accumulation: 0.10 one device, 0.16 "
-        + "several, 0.21 fire", unit: "–" },
+        + "several, 0.21 fire", unit: "-" },
       { sym: "\\mathrm{MAWP}", means: "the maximum allowable working "
         + "pressure of the built vessel, gauge -- assumed in this chapter, "
         + "never derived from the rule of thumb", unit: "Pa g" },
@@ -421,7 +421,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
     formula: String.raw`K_\mathrm{c} = 0.9 \;\; \text{(disc + valve, not certified together)}`,
     where: [
       { sym: "K_\\mathrm{c}", means: "the combination factor: 1 for a valve "
-        + "alone", unit: "–" },
+        + "alone", unit: "-" },
     ],
   },
   // ---- Part 3: sizing ----------------------------------------------------
@@ -462,18 +462,18 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "A", means: "the effective discharge area the valve needs",
         unit: "mm2" },
       { sym: "C", means: "the critical-flow coefficient, a function of k",
-        unit: "–" },
+        unit: "-" },
       { sym: "K_\\mathrm{d}", means: "the effective discharge coefficient: "
         + "0.975 for preliminary sizing of a gas valve, 0.62 for a rupture "
-        + "disc alone", unit: "–" },
+        + "disc alone", unit: "-" },
       { sym: "K_\\mathrm{b}", means: "the back-pressure correction "
-        + "(1 for a conventional valve within its limit)", unit: "–" },
+        + "(1 for a conventional valve within its limit)", unit: "-" },
       { sym: "T", means: "the relieving temperature", unit: "K" },
       { sym: "Z", means: "the compressibility factor at relieving "
-        + "conditions", unit: "–" },
+        + "conditions", unit: "-" },
       { sym: "M", means: "the molar mass of the gas", unit: "kg/kmol" },
       { sym: "k", means: "the ratio of specific heats Cp/Cv (ideal gas)",
-        unit: "–" },
+        unit: "-" },
       { sym: "P_\\mathrm{cf}", means: "the critical flow pressure at the "
         + "throat", unit: "kPa" },
       { sym: "\\dot{m}_\\mathrm{t}", means: "the choked mass flux at the throat of the ideal nozzle",
@@ -507,8 +507,8 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
     formula: String.raw`A = \frac{17.9\, W}{F_2\, K_\mathrm{d}\, K_\mathrm{c}} \sqrt{\frac{T\, Z}{M\, P_1 (P_1 - P_2)}}, \qquad F_2 = \sqrt{\frac{k}{k-1}\, r^{2/k} \frac{1 - r^{(k-1)/k}}{1 - r}}`,
     where: [
       { sym: "P_2", means: "the back pressure, absolute", unit: "kPa" },
-      { sym: "F_2", means: "the subcritical flow coefficient", unit: "–" },
-      { sym: "r", means: "the ratio P2/P1", unit: "–" },
+      { sym: "F_2", means: "the subcritical flow coefficient", unit: "-" },
+      { sym: "r", means: "the ratio P2/P1", unit: "-" },
     ],
   },
   {
@@ -563,10 +563,10 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "Q_\\mathrm{L}", means: "the liquid flow to relieve",
         unit: "L/min" },
       { sym: "K_\\mathrm{w}", means: "the back-pressure correction of a "
-        + "balanced valve in liquid service", unit: "–" },
-      { sym: "K_\\mathrm{v}", means: "the viscosity correction", unit: "–" },
+        + "balanced valve in liquid service", unit: "-" },
+      { sym: "K_\\mathrm{v}", means: "the viscosity correction", unit: "-" },
       { sym: "G", means: "the specific gravity: liquid density over that of "
-        + "water", unit: "–" },
+        + "water", unit: "-" },
       { sym: "p_1", means: "the relieving pressure, gauge", unit: "kPa g" },
       { sym: "p_2", means: "the back pressure, gauge", unit: "kPa g" },
     ],
@@ -645,7 +645,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       { sym: "W_\\mathrm{disposal}", means: "the rate the knock-out drum, "
         + "flare or scrubber can take", unit: "kg/h" },
       { sym: "v", means: "each relief device that one cause opens at the "
-        + "same time into the same disposal system", unit: "–" },
+        + "same time into the same disposal system", unit: "-" },
       { sym: "W_v", means: "the rate device v passes in that cause", unit: "kg/h" },
     ],
   },
@@ -702,7 +702,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
         + "relieving temperature while the vent holds the pressure -- a "
         + "rate, set by the kinetics there", unit: "W" },
       { sym: "x", means: "the mass fraction of vapour in what the vent "
-        + "passes, taken constant", unit: "–" },
+        + "passes, taken constant", unit: "-" },
     ],
     note: "The formula is a restricted estimate of latent-heat removal, "
       + "not a sizing method: under its hypotheses (constant power, no "
@@ -747,7 +747,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
         unit: "J" },
       { sym: "X_\\mathrm{ac}", means: "the accumulation: the fraction of all "
         + "the {@limiting-reactant|limiting reactant} the batch will receive that is in the "
-        + "vessel, unreacted, when the cooling fails (the process-safety chapter's accumulation)", unit: "–" },
+        + "vessel, unreacted, when the cooling fails (the process-safety chapter's accumulation)", unit: "-" },
       { sym: "n_\\mathrm{A}", means: "the moles of the limiting reactant the "
         + "whole batch receives", unit: "mol" },
       { sym: "\\Delta H_\\mathrm{r}", means: "the heat of reaction per mole "

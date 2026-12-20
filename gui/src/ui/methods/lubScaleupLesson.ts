@@ -92,24 +92,24 @@ f(t) &= \frac{c_\mathrm{out}(t)}{c_\mathrm{in}} \qquad f(t_b) = f_b
     where: [
       { sym: "\\varepsilon", means: "interparticle void fraction of the bed" },
       { sym: "c", means: "gas-phase concentration of the adsorbing species at "
-        + "axial position z", unit: "mol/m³" },
+        + "axial position z", unit: "mol/m3" },
       { sym: "t", means: "time since the feed was admitted to the bed", unit: "s" },
       { sym: "\\rho_b", means: "bulk density of the packing, mass of adsorbent per "
         + "volume of bed, voids included; the adsorbent record's rho_bulk",
-        unit: "kg/m³" },
+        unit: "kg/m3" },
       { sym: "q", means: "loading of the solid at position z", unit: "mol/kg" },
       { sym: "u", means: "superficial velocity, volumetric flow over the empty "
         + "cross-section; a declared constant of the engine's model", unit: "m/s" },
       { sym: "z", means: "axial position from the inlet", unit: "m" },
       { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the "
-        + "superficial basis, declared in the case", unit: "m²/s" },
+        + "superficial basis, declared in the case", unit: "m2/s" },
       { sym: "k_\\mathrm{LDF}", means: "linear-driving-force coefficient, declared in the case "
         + "as sample data", unit: "1/s" },
       { sym: "q^*", means: "loading in equilibrium with the local gas, from the "
         + "adsorbent's isotherm record", unit: "mol/kg" },
       { sym: "f", means: "outlet concentration as a fraction of the feed" },
-      { sym: "c_\\mathrm{out}", means: "concentration leaving the bed", unit: "mol/m³" },
-      { sym: "c_\\mathrm{in}", means: "feed concentration", unit: "mol/m³" },
+      { sym: "c_\\mathrm{out}", means: "concentration leaving the bed", unit: "mol/m3" },
+      { sym: "c_\\mathrm{in}", means: "feed concentration", unit: "mol/m3" },
       { sym: "t_b", means: "breakthrough time", unit: "s" },
       { sym: "f_b", means: "breakthrough criterion, the value of f at which the "
         + "bed is taken off stream; a specification" },
@@ -297,7 +297,7 @@ m_\mathrm{ads} &= \rho_b \frac{\pi D^2}{4} L_\mathrm{full}
         + "plant bed's capacity used at the end of the service time" },
       { sym: "D", means: "diameter of the plant bed", unit: "m" },
       { sym: "Q", means: "design volumetric feed flow at the conditions of the "
-        + "bed", unit: "m³/s" },
+        + "bed", unit: "m3/s" },
       { sym: "\\pi", means: "ratio of a circle's circumference to its diameter" },
       { sym: "m_\\mathrm{ads}", means: "mass of adsorbent in the plant bed",
         unit: "kg" },

@@ -82,7 +82,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       { sym: "T_i", means: "the bubble temperature at measurement i, as the model computes it or as the laboratory reported it", unit: "K" },
       { sym: "i", means: "the index over the measurements handed to the fit, from 1 to N" },
       { sym: "N", means: "the number of measurements handed to the fit; the withheld ones are not counted" },
-      { sym: "\\chi", means: "the sum of squared residuals, the single number the search minimises", unit: "K² here" },
+      { sym: "\\chi", means: "the sum of squared residuals, the single number the search minimises", unit: "K2 here" },
     ],
     note: "The engine prints this sum as chi2 without a factor.  The Theory Guide writes the "
       + "objective with a factor of one half; the minimiser is the same and the printed number "
@@ -115,7 +115,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\chi^2_w(p) = \sum_{i=1}^{N} \left(\frac{r_i(p)}{\sigma_i}\right)^2`,
     where: [
-      { sym: "\\chi_{w}", means: "the weighted sum of squares, each residual measured in units of its own point's standard uncertainty", unit: "dimensionless" },
+      { sym: "\\chi_{w}", means: "the weighted sum of squares, each residual measured in units of its own point's standard uncertainty", unit: "-" },
       { sym: "\\sigma_i", means: "the standard uncertainty of measurement i.  The engine reads the stated expanded uncertainty instead, under `weighting uncertainty`", unit: "K" },
       { sym: "L", means: "the likelihood of the measurements for the coefficients p" },
     ],
@@ -220,8 +220,8 @@ export const LS_STEPS: readonly LessonStep[] = [
 \qquad \lambda > 10^{12} \Rightarrow \text{stop}`,
     where: [
       { sym: "\\lambda", means: "the damping, carried from one iteration to the next; the declared lambda0 is its starting value" },
-      { sym: "\\chi_{\\mathrm{old}}", means: "the sum of squares before the accepted step", unit: "K² here" },
-      { sym: "\\chi_{\\mathrm{new}}", means: "the sum of squares after the accepted step", unit: "K² here" },
+      { sym: "\\chi_{\\mathrm{old}}", means: "the sum of squares before the accepted step", unit: "K2 here" },
+      { sym: "\\chi_{\\mathrm{new}}", means: "the sum of squares after the accepted step", unit: "K2 here" },
       { sym: "\\mathrm{tol}", means: "the tolerance the operation declares on the relative fall of the sum of squares" },
     ],
     note: "In the engine: src/propertyOps/FitParameters.cpp (the iteration loop).",
@@ -293,11 +293,11 @@ export const LS_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`s^2 = \frac{\chi^2_{\mathrm{in}}}{N - m}`,
     where: [
-      { sym: "\\chi_{\\mathrm{in}}", means: "the in-sample sum of squares, over the fitted points only", unit: "K² here" },
+      { sym: "\\chi_{\\mathrm{in}}", means: "the in-sample sum of squares, over the fitted points only", unit: "K2 here" },
       { sym: "\\mathrm{rms}", means: "the root-mean-square residual over the fitted points", unit: "K" },
       { sym: "\\nu", means: "the degrees of freedom left after the fit" },
       { sym: "m", means: "the number of fitted parameters" },
-      { sym: "s", means: "the in-sample estimate of the variance of one measurement, the engine's chi2_reduced", unit: "K² here" },
+      { sym: "s", means: "the in-sample estimate of the variance of one measurement, the engine's chi2_reduced", unit: "K2 here" },
     ],
     note: "In the engine: src/propertyOps/FitParameters.cpp (the statistics after the search).",
   },
@@ -377,7 +377,7 @@ export const LS_STEPS: readonly LessonStep[] = [
     formula: String.raw`\frac{\Delta(1/T)}{1/\bar T} = \frac{T_{\max} - T_{\min}}{\bar T}`,
     where: [
       { sym: "\\tau", means: "the NRTL interaction term of one ordered pair of components" },
-      { sym: "a", means: "the constant part of the interaction term", unit: "dimensionless" },
+      { sym: "a", means: "the constant part of the interaction term", unit: "-" },
       { sym: "b", means: "the temperature part of the interaction term", unit: "K" },
       { sym: "T", means: "the temperature", unit: "K" },
       { sym: "\\bar T", means: "the mean temperature of the data", unit: "K" },

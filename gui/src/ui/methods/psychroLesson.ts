@@ -148,7 +148,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
 \end{aligned}`,
     where: [
       { sym: "\\varphi", means: "Relative humidity, a fraction; the controls and the engine's "
-        + "report give it in per cent.", unit: "dimensionless" },
+        + "report give it in per cent.", unit: "-" },
       { sym: "P_\\mathrm{sat}", means: "Saturation (vapour) pressure of the pure condensable at T.  "
         + "A property of the condensable alone: it does not depend on the total pressure.",
         unit: "Pa" },
@@ -211,12 +211,12 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       { sym: "T_\\mathrm{as}", means: "Adiabatic-saturation temperature of the state; also the "
         + "anchor temperature that labels each dashed line.", unit: "°C" },
       { sym: "c_s", means: "Humid heat: the heat capacity of one kg of dry carrier gas and the "
-        + "vapour it carries.", unit: "J/(kg dry gas·K)" },
+        + "vapour it carries.", unit: "J/(kg dry gas K)" },
       { sym: "c_\\mathrm{p,carrier}", means: "Ideal-gas heat capacity of the dry carrier, from its "
         + "component record, at the temperature named (a point value, not a mean).",
-        unit: "J/(kg·K)" },
+        unit: "J/(kg K)" },
       { sym: "c_\\mathrm{p,vapour}", means: "Ideal-gas heat capacity of the vapour, from the "
-        + "condensable's component record, at the temperature named.", unit: "J/(kg·K)" },
+        + "condensable's component record, at the temperature named.", unit: "J/(kg K)" },
       { sym: "\\lambda", means: "Latent heat of vaporisation of the condensable at the temperature "
         + "named, from Watson's relation anchored at the heat of vaporisation at the normal "
         + "boiling point of the component record.", unit: "J/kg" },
@@ -255,17 +255,17 @@ Y_\mathrm{sat}(T) &= Y(1, T)
 \end{aligned}`,
     where: [
       { sym: "h_c", means: "Heat-transfer coefficient from the gas to the wetted surface.",
-        unit: "W/(m²·K)" },
+        unit: "W/(m2 K)" },
       { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature.", unit: "°C" },
       { sym: "k_Y", means: "{@mass-transfer-coefficient|Mass-transfer coefficient} on a humidity-ratio {@driving-force|driving force}.",
-        unit: "kg dry gas/(m²·s)" },
+        unit: "kg dry gas/(m2 s)" },
       { sym: "\\mathrm{Le}", means: "Lewis number: {@thermal-diffusivity|thermal diffusivity} of the gas over the "
-        + "diffusivity of the vapour in it.", unit: "dimensionless" },
-      { sym: "\\alpha", means: "Thermal diffusivity of the dry carrier gas.", unit: "m²/s" },
-      { sym: "D_\\mathrm{AB}", means: "Diffusivity of the vapour in the carrier gas.", unit: "m²/s" },
-      { sym: "k", means: "Thermal conductivity of the dry carrier gas.", unit: "W/(m·K)" },
+        + "diffusivity of the vapour in it.", unit: "-" },
+      { sym: "\\alpha", means: "Thermal diffusivity of the dry carrier gas.", unit: "m2/s" },
+      { sym: "D_\\mathrm{AB}", means: "Diffusivity of the vapour in the carrier gas.", unit: "m2/s" },
+      { sym: "k", means: "Thermal conductivity of the dry carrier gas.", unit: "W/(m K)" },
       { sym: "\\rho", means: "Density of the dry carrier as an ideal gas at P and the temperature "
-        + "of the evaluation.", unit: "kg/m³" },
+        + "of the evaluation.", unit: "kg/m3" },
     ],
     note: "For air and water \\(\\mathrm{Le}\\) is below one and near enough to it that printed "
       + "air-water charts carry a single family for both temperatures.  That is a property of "

@@ -196,7 +196,7 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
       { sym: "X_\\mathrm{eq}", means: "equilibrium conversion, or a monotone measure of it such as the "
         + "equilibrium mole fraction of the product", unit: "mol/mol" },
       { sym: "K", means: "{@equilibrium-constant|equilibrium constant} of the reaction whose thermicity is in question; a Gibbs reactor "
-        + "forms none, and the van 't Hoff equation serves for the sign alone", unit: "activity based, dimensionless" },
+        + "forms none, and the van 't Hoff equation serves for the sign alone", unit: "- (activity based)" },
       { sym: "R", means: "gas constant", unit: "J/(mol K)" },
     ],
     derivation: [
