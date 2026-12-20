@@ -276,6 +276,11 @@ ENTRIES = [
        [PY, "bin/curate/c633_water_saturation.py", "--check"], "build",
        note="C633 criterion 6 (A2, A4): recorded native runs of the steam tables' saturation line the chapters "
             "fault-diagnosis and utilities-heat-quality read at the position of a control; needs the built engine"),
+    _e("bjerrumDaviesRecorded", ["gui/src/ui/methods/bjerrumDaviesRecorded.json"],
+       [PY, "bin/curate/c633_davies_rows.py"],
+       [PY, "bin/curate/c633_davies_rows.py", "--check"], "build",
+       note="C633 criterion 6 (A7, D3): one recorded native run of bjerrum01_carbonate_pH with the chloride of four "
+            "acid beakers changed; the activity coefficients Example 7 of the chapter bjerrum reads; needs the built engine"),
     _e("twoRoomsDecisionRecorded", ["gui/src/ui/methods/twoRoomsDecisionRecorded.json"],
        [PY, "bin/curate/c535_two_rooms_decision.py"],
        [PY, "bin/curate/c535_two_rooms_decision.py", "--check"], "build",

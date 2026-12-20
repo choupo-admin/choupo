@@ -226,7 +226,8 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
     note: "The case holds no background-electrolyte control: a second control for the ionic strength at fixed "
       + "exponents would separate the two mechanisms, and the curated chemistry has no ion-pair record for a "
       + "background cation that would leave the three-form closure unchanged.  The background-electrolyte knob is "
-      + "not built; the ionic-strength effect is evaluated from Davies' relation in Example 7.",
+      + "not built; the ionic-strength effect is read in Example 7 from the engine's own activity coefficients in "
+      + "a strong acid at four ionic strengths (a recorded run of the case).",
   },
 ];
 
@@ -281,8 +282,8 @@ export const BJERRUM_LIMITS: readonly LessonLimit[] = [
     title: "Background electrolyte",
     body: "The ionic-strength control is outside the chapter's controls (the knob is not built).  A measured run "
       + "recorded in the case's variables block, 0.5 mol/kg of potassium nitrate, moved the first crossing from "
-      + "pH 6.341 to 6.177 with the KHCO3(aq) pair in the chemistry; the chapter reports the effect of Davies' "
-      + "relation alone in Example 7.",
+      + "pH 6.341 to 6.177 with the KHCO3(aq) pair in the chemistry; the chapter reports the effect of the "
+      + "activity coefficients alone in Example 7, on the engine's rows.",
   },
 ];
 
