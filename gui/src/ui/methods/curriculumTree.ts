@@ -579,8 +579,7 @@ export const CURRICULUM_TREE: TreeNode =
         },
         {
           id: "economics", title: "Costs and risk",
-          intro: "Ten chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand and patent life of a drug product, intellectual property, and the appraisal of a built plant.",
-          intro: "Ten chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+          intro: "Eleven chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand, the cost curve of an industry and the price it sets, the patent life of a drug product, intellectual property, and the appraisal of a built plant.",
           children: [
             { tool: "economics-from-zero", label: "Books from zero", why: "The income statement, cash-flow statement and balance sheet of one plant, one change at a time." },
             { tool: "front-end-loading", label: "Stages and estimate classes", why: "Estimate classes, stage gates and when two cost bands separate options." },
