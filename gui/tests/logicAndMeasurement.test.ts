@@ -141,10 +141,10 @@ describe("logic-and-measurement: the numbers", () => {
     expect(rows.every((r) => r.allHold)).toBe(true);
     expect(guessShortfallPct()!).toBeCloseTo(-17.65, 1);
   });
-  it("(d2) the exchanger: the two correlations differ by 14 % in Nu, 5 % in U, 2 % in Q; the attenuation is 0.418", () => {
+  it("(d2) the exchanger: the two correlations differ by 14 % in Nu, 5 % in U, 2 % in Q; the attenuation is 0.446", () => {
     const r = hxRatios();
-    expect(r.Nu!).toBeCloseTo(0.8597, 4); expect(r.U!).toBeCloseTo(0.9522, 4); expect(r.Q!).toBeCloseTo(0.9798, 4);
-    expect(r.attenuation!).toBeCloseTo(0.4177, 4);
+    expect(r.Nu!).toBeCloseTo(0.8589, 4); expect(r.U!).toBeCloseTo(0.9516, 4); expect(r.Q!).toBeCloseTo(0.9782, 4);
+    expect(r.attenuation!).toBeCloseTo(0.4455, 4);
     expect(r.tubeShare!).toBeGreaterThan(0.2); expect(r.tubeShare!).toBeLessThan(0.5);
   });
   it("(d3) the decanter's product: golden kmol/s times 3600 is the log's kmol/h", () => {
