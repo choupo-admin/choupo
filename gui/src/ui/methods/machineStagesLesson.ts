@@ -142,6 +142,13 @@ export const MACHINE_LIMITS: readonly { id: string; title: string; body: string 
       + "machine has a different ratio and efficiency in each row.",
   },
   {
+    id: "machine-size",
+    title: "A large machine's efficiency",
+    body: "The three cases carry 100 kg/s of air, the flow of an industrial gas turbine, and the stage efficiency "
+      + "0.85 is that of a large machine; it is the case's input.  A small machine has a lower one, and the "
+      + "engine uses the value the case gives it.",
+  },
+  {
     id: "no-blade-model",
     title: "No blade model",
     body: "The runs carry no velocity triangles, no tip speed and no surge or choke line.  Why a compressor stage is "

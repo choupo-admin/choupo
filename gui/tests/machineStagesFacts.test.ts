@@ -153,7 +153,16 @@ describe("what the chapter asserts, on engine rows", () => {
     expect(near(w(2), w(8), 1e-6)).toBe(true);
     expect(w(4)).toBeLessThan(w(3));
     expect(w(4)).toBeLessThan(w(5));
-    expect(Math.abs(w(4) - 9.907)).toBeLessThan(1e-3);
+    // 9.907 kW was the work per 1 mol/s (hand value of the first record); the cases carry 100 kg/s since the
+    // industrial-scale slice, so the same intensive number times the molar flow 100 kg/s / M of the same run.
+    const mol_per_s = 100 / recordedRun("compressorIntercooled", 4)!.molar_mass_kg_per_mol;
+    expect(Math.abs(w(4) / mol_per_s - 9.907)).toBeLessThan(1e-3);
+  });
+  it("the industrial scale changed no efficiency: N = 4 overall efficiencies 0.8063 and 0.8830 to the fourth digit", () => {
+    const c = recordedRun("compressor", 4)!, t = recordedRun("turbine", 4)!;
+    expect(c.chain.W_shaft_kW).toBeGreaterThan(4e4);   // MW scale: 100 kg/s of air
+    expect(Number((c.whole.W_shaft_kW / c.chain.W_shaft_kW).toFixed(4))).toBe(0.8063);
+    expect(Number((Math.abs(t.chain.W_shaft_kW) / Math.abs(t.whole.W_shaft_kW)).toFixed(4))).toBe(0.883);
   });
   it("the station rows in kJ/kg run from the feed, whose enthalpy is the datum's", () => {
     const r = recordedRun("compressor", 4)!;
