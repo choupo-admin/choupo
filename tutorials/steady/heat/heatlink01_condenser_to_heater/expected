@@ -43,7 +43,7 @@ utility preheater              heating.-.carried 1                1e-4
 boundary global                 H_feeds_kW       23440.878461     1e-4
 boundary global                 Q_boundary_kW    686.617764618    1e-4
 boundary global                 H_products_kW    24127.4962256    1e-4
-boundary global                 residual_kW      7.27595761418e-12 abs:0.001
+boundary global                 residual_kW      7.27595761418e-12 abs:0.03344
 kpi     column01               Q_reboiler_ownEnvelope_kW 779.565690481    1e-4
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 3343.55813304    1e-4

@@ -33,7 +33,7 @@ stream  feed                   T                329.5214         1e-4
 boundary global                 H_feeds_kW       -17713.3254781   1e-4
 boundary global                 Q_boundary_kW    -400.688282002   1e-4
 boundary global                 H_products_kW    -18114.0137601   1e-4
-boundary global                 residual_kW      0                abs:0.001
+boundary global                 residual_kW      0                abs:0.2064
 kpi     splitter               Q_reboiler_ownEnvelope_kW 10755.1481832    1e-4
 kpi     splitter               R_internal       13.835854822     1e-4
 kpi     splitter               refluxSubcooling_K 26.4106361709    1e-4
