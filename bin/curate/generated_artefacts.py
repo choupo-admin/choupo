@@ -292,6 +292,12 @@ ENTRIES = [
        [PY, "bin/curate/c1004_stage_runs.py", "--check"], "build",
        note="C1004 S1b: recorded native runs of the three stages0N cases (N stages, stage efficiency sweep, "
             "intercooling sweep) the chapter machine-stages reads; needs the built engine"),
+    _e("steamCycleEquipmentTable", ["gui/src/case/steamCycleEquipmentTable.json"],
+       [PY, "bin/curate/c1005_steam_equipment_runs.py"],
+       [PY, "bin/curate/c1005_steam_equipment_runs.py", "--check"], "build",
+       note="C1005 S1c: recorded native runs of boiler01_three_sections (gas flow sweep from the measured floor, "
+            "a crossed exhibit, rankine05's feedwater state), condenser02 (coolant sweep), condenser03 (air fraction "
+            "sweep) and deaerator01 (steam sweep) the chapter steam-cycle-equipment reads; needs the built engine"),
     _e("bjerrumDaviesRecorded", ["gui/src/ui/methods/bjerrumDaviesRecorded.json"],
        [PY, "bin/curate/c633_davies_rows.py"],
        [PY, "bin/curate/c633_davies_rows.py", "--check"], "build",

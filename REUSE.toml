@@ -71,6 +71,7 @@ path = [
   "gui/src/case/waterSaturationCurve.json",
   "gui/src/case/stagesToHardwareTable.json",
   "gui/src/case/machineStagesTable.json",
+  "gui/src/case/steamCycleEquipmentTable.json",
   "gui/src/case/pcSaftRecorded.json",
   "gui/tests/fixtures/*.json",
   "gui/tests/fixtures/*.csv",
