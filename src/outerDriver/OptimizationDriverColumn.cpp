@@ -79,6 +79,7 @@ Description
 #include "result/ResultEmitter.H"
 #include "solver/ip/DampedBFGS.H"
 #include "solver/ip/InteriorPoint.H"
+#include "solver/ip/RowSecant.H"
 #include "io/InternalStateIO.H"
 #include "streams/StreamOverrides.H"
 #include "unitOperations/analytic/ChainJacobian.H"
@@ -151,10 +152,12 @@ class ColumnNLP : public solver::NLPProblem
 public:
     using Fn = std::function<Eval(const sVector&)>;
     ColumnNLP(Fn f, sVector x0, sVector lo, sVector hi, sVector cL, sVector cU,
-              std::vector<std::string> varNames, std::vector<std::string> rowNames)
-      : f_(std::move(f)), x0_(std::move(x0)), lo_(std::move(lo)), hi_(std::move(hi)),
+              std::vector<std::string> varNames, std::vector<std::string> rowNames,
+              bool rowSecant = false)
+      : rowSecant_(rowSecant), f_(std::move(f)), x0_(std::move(x0)), lo_(std::move(lo)), hi_(std::move(hi)),
         cL_(std::move(cL)), cU_(std::move(cU)),
-        varNames_(std::move(varNames)), rowNames_(std::move(rowNames)), bfgs_(x0_.size()) {}
+        varNames_(std::move(varNames)), rowNames_(std::move(rowNames)), bfgs_(x0_.size()),
+        secant_(x0_.size()) {}
 
     std::string name() const override { return "relaxed column design"; }
     std::size_t numVariables() const override { return x0_.size(); }
@@ -179,13 +182,17 @@ public:
         const Eval e = at(xc);
         if (!e.ok) return false;
         iterates_.push_back({xc, e});
-        W = bfgs_.update(xc, e.gradF, e.J, sigma, lambda);
+        if (rowSecant_) W = secant_.update(xc, e.gradF, e.J, sigma, lambda);
+        else W = bfgs_.update(xc, e.gradF, e.J, sigma, lambda);
         return true;
     }
     bool hasExactHessian() const override { return true; }
     std::string hessianKind() const override
-    { return "damped BFGS approximation (Powell 1978) from the analytic view's gradients;"
-             " zero in the restoration phase"; }
+    { return rowSecant_
+          ? "sum of multiplier x one SR1 secant per row (solver/ip/RowSecant.H) from the analytic"
+            " view's gradients; zero in the restoration phase"
+          : "damped BFGS approximation (Powell 1978) from the analytic view's gradients;"
+            " zero in the restoration phase"; }
     std::string variableName(std::size_t i) const override { return varNames_[i]; }
     std::string constraintName(std::size_t j) const override { return rowNames_[j]; }
 
@@ -200,6 +207,8 @@ public:
     struct Iterate { sVector x; Eval e; };
     const std::vector<Iterate>& iterates() const { return iterates_; }
     const solver::DampedBFGS& bfgs() const { return bfgs_; }
+    const solver::RowSecant& secant() const { return secant_; }
+    bool rowSecant() const { return rowSecant_; }
 
 private:
     sVector clip(const sVector& x) const
@@ -208,12 +217,14 @@ private:
         for (std::size_t i = 0; i < c.size(); ++i) c[i] = std::min(hi_[i], std::max(lo_[i], c[i]));
         return c;
     }
+    bool rowSecant_ = false;
     Fn f_;
     sVector x0_, lo_, hi_, cL_, cU_;
     std::vector<std::string> varNames_, rowNames_;
     mutable std::deque<std::pair<sVector, Eval>> cache_;
     mutable std::vector<Iterate> iterates_;
     mutable solver::DampedBFGS bfgs_;
+    mutable solver::RowSecant secant_;
 };
 
 //  FNV-1a over the bytes of every double of the column's answer: its outlets (the view's
@@ -839,7 +850,7 @@ int OptimizationDriver::runColumnRelaxation()
     {
         std::cout << "\n---- " << word << " ----\n";
         const std::size_t solvesBefore = static_cast<std::size_t>(ledger_.total);
-        ColumnNLP nlp(evaluate, xs, lo, hi, cL, cU, varNames, rowNames);
+        ColumnNLP nlp(evaluate, xs, lo, hi, cL, cU, varNames, rowNames, relaxRowSecant_);
         solver::IPOptions ipo;
         ipo.par.tol = ipTol_;
         ipo.par.maxIterations = static_cast<std::size_t>(std::max(1, maxIter_));
@@ -868,8 +879,23 @@ int OptimizationDriver::runColumnRelaxation()
         if (fin.ok) row(its.size(), R.x, fin, R.kktError);
         std::cout << "  " << word << ": " << solver::statusName(R.status) << " (" << R.message << "); "
                   << R.iterations << " iterations, " << (static_cast<std::size_t>(ledger_.total) - solvesBefore)
-                  << " column solves; BFGS " << nlp.bfgs().updates() << " updates, "
-                  << nlp.bfgs().damped() << " damped, " << nlp.bfgs().skipped() << " skipped\n";
+                  << " column solves; ";
+        if (nlp.rowSecant())
+            std::cout << "row secants " << nlp.secant().updates() << " updates, " << nlp.secant().skipped()
+                      << " skipped, " << nlp.secant().curvedRows() << " curved function(s)\n";
+        else
+            std::cout << "BFGS " << nlp.bfgs().updates() << " updates, "
+                      << nlp.bfgs().damped() << " damped, " << nlp.bfgs().skipped() << " skipped\n";
+        if (!R.trace.rows.empty())
+        {
+            //  The barrier path: a mu that never moves says no barrier subproblem was solved.
+            std::size_t drops = 0;
+            for (std::size_t k = 1; k < R.trace.rows.size(); ++k)
+                if (R.trace.rows[k].mu < R.trace.rows[k - 1].mu) ++drops;
+            std::cout << "  barrier parameter: mu " << std::scientific << std::setprecision(1)
+                      << R.trace.rows.front().mu << " -> " << R.trace.rows.back().mu << ", lowered "
+                      << drops << " time(s)\n";
+        }
         return R;
     };
 
@@ -1161,7 +1187,7 @@ int OptimizationDriver::runColumnRelaxation()
             auto& S = nb.st[a];
             setStart(a);
             const std::size_t before = static_cast<std::size_t>(ledger_.total);
-            ColumnNLP nlp(evaluate, xStartRD, lo, hi, cL, cU, varNames, rowNames);
+            ColumnNLP nlp(evaluate, xStartRD, lo, hi, cL, cU, varNames, rowNames, relaxRowSecant_);
             solver::IPOptions ipo;
             ipo.par.tol = ipTol_;
             ipo.par.maxIterations = static_cast<std::size_t>(std::max(1, maxIter_));
