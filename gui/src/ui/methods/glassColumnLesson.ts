@@ -43,7 +43,7 @@ export const GLASS_STEPS: readonly LessonStep[] = [
       + "plate through the downcomers.  At the top a {@total-condenser|total condenser} turns the vapour to liquid; part of it leaves "
       + "as distillate and the rest, the reflux, returns to the top plate.  The liquid at the foot leaves as "
       + "bottoms.  Each plate is coloured by the mole fraction of the more volatile component in its liquid, on "
-      + "the ramp of the legend.  Arrow widths are proportional to the molar flows the engine solves for.  The "
+      + "the ramp of the legend.  In the schematic mode, arrow widths are proportional to the molar flows of the stages.  The "
       + "wheel scrolls the page, Ctrl and the wheel zoom the view, a drag turns it (two fingers on a phone), and a "
       + "click on a plate opens its card.",
   },
@@ -53,13 +53,13 @@ export const GLASS_STEPS: readonly LessonStep[] = [
     body: "The card of a plate gives the temperature \\(T\\) of the stage, the mole fractions \\(x\\) of its liquid "
       + "and \\(y\\) of its vapour for each component, and the ratio \\(K = y/x\\) the page computes from them.  "
       + "\\(T\\), \\(x\\) and \\(y\\) are the engine's profile.  The molar flows of liquid \\(L\\) and "
-      + "vapour \\(V\\) leaving the plate appear on the card only where the engine publishes them in its profile; "
-      + "where it does not, the card shows no flow, and the arrow widths of the 3D view then come from the page's "
-      + "balance on the engine's compositions and product flows, which the view marks.  Down the column \\(T\\) rises and "
+      + "vapour \\(V\\) leaving the plate are the engine's where its profile publishes them; elsewhere the card "
+      + "of the 3D view and the arrow widths of the schematic take them from the page's balance on the engine's "
+      + "compositions and product flows, and every row of the card names its origin, engine or page.  Down the column \\(T\\) rises and "
       + "\\(x\\) of the more volatile component falls, since the liquid grows richer in the less volatile "
       + "component as it descends.  Where the case declares a hydraulic rating, the card also lists the flood "
-      + "approach, the pressure drop and the downcomer backup of the plate, and the figure draws the froth and the "
-      + "liquid in the downcomer from them.  The last stage is the reboiler: it carries no tray and no rating, "
+      + "approach, the pressure drop and the downcomer backup of the plate; the flood approach sets how high the "
+      + "illustrative froth is drawn and the backup sets the level of the liquid in the downcomer.  The last stage is the reboiler: it carries no tray and no rating, "
       + "and the figure numbers it on the reboiler.  Where the page derives the flows, it cuts the "
       + "column between plate \\(j\\) and plate \\(j+1\\) above the feed and balances the more volatile "
       + "component over the part above the cut, which gives the liquid leaving plate \\(j\\); the vapour "
@@ -77,20 +77,22 @@ export const GLASS_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "The three modes",
     body: "Real glass draws the column as laboratory glassware, with the bubbling and the film of liquid in the "
-      + "downcomers.  Augmented keeps the glass and adds the quantities the engine computed: the arrows of the "
-      + "flows and the colour of the plates.  Schematic draws the same column as a process diagram, in flat "
-      + "shapes.  The three show one set of numbers; only the drawing changes.  A button on the toolbar "
+      + "downcomers.  Augmented keeps the glass and adds the colour of each plate, the engine's composition "
+      + "on the ramp of the legend.  Schematic draws the same column as a process diagram, in flat "
+      + "shapes, with the arrows of the flows and the labels of the stages, duties and products.  The three show one set of numbers; only the drawing changes.  A button on the toolbar "
       + "turns the sound on; it is off until pressed.",
   },
   {
     n: 4,
     title: "What the engine computed and what is illustrative",
     body: "Computed by the engine: the temperature, liquid and vapour composition of every stage, the product and "
-      + "reflux flows, the condenser and reboiler duties, the flood approach, the weir crest and the downcomer "
-      + "backup of the rated plates (they set the drawn froth and downcomer liquid).  Computed by the page from engine numbers, and marked so on the card: the "
-      + "stage flows \\(L\\) and \\(V\\) where the engine does not publish them (the card says page).  Illustrative, drawn for the eye "
-      + "and carrying no measurement: the froth and its height, the size and rise of the bubbles, the motion "
-      + "of the liquid, and the timbre of the sound.  The sound follows engine numbers in its rate and loudness: "
+      + "reflux flows, the condenser and reboiler duties, the flood approach, the pressure drop and the downcomer "
+      + "backup of the rated plates.  Declared by the case: the weir height, at which the liquid of a plate is drawn, the plate "
+      + "spacing and the bore.  Computed by the page from engine numbers, and marked so on the card: the "
+      + "stage flows \\(L\\) and \\(V\\) where the profile carries none (the card says page).  Illustrative, drawn for the eye "
+      + "and carrying no measurement: the froth and its height, the size and rise of the bubbles, the film and the motion "
+      + "of the liquid, the thickness of the reflux and distillate streams, the liquid level in the flask, the condenser coil, "
+      + "the picture of a flooded plate, the drawing scale of the industrial column, and the timbre of the sound.  The sound follows engine numbers in its rate and loudness: "
       + "bubbling follows the vapour flow of each plate, relative to the largest; a flooded plate sounds lower "
       + "and at full level; boiling follows the reboiler duty; dripping follows the reflux flow.  Which sound is "
       + "made, its pitch and its envelope, are choices of the page.",

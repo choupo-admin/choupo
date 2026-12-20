@@ -12,7 +12,7 @@
  *  spacing, carried over as the same fraction of the drawn spacing.  The
  *  pilot case itself (column36) is slice G2.
  */
-import type { ColumnScene3d, Plate3d } from "../../../case/glassColumn.js";
+import { flowText, type ColumnScene3d, type Plate3d } from "../../../case/glassColumn.js";
 
 export const DRAW = {
   /** inner radius of the column, m (0.18 m bore) */
@@ -73,6 +73,8 @@ export function arrowWidth(flow: number | null, maxFlow: number, maxWidth: numbe
 /** Strongly typed numeric state of the scene (the kit tweens a flat numeric record). */
 export interface ColumnGlobals {
   QR: number; QC: number; TTop: number; TBot: number; reflux: number; boilup: number; D: number; B: number; Lmax: number; Vmax: number;
+  /** the run's reflux ratio (engine KPI) and the feed flow (ColumnScene3d.feed_kmolh, with its origin there) */
+  R: number; F: number;
 }
 export type ColumnState = Record<string, number> & ColumnGlobals;
 
@@ -90,6 +92,7 @@ export function stateFromScene(scene: ColumnScene3d): ColumnState {
   const s = {
     QR: scene.reboiler.duty_kW, QC: scene.condenser.duty_kW, TTop: scene.condenser.T_top, TBot: scene.reboiler.T_bottom,
     reflux: scene.reflux_kmolh, boilup: scene.boilup_kmolh, D: scene.distillate_kmolh, B: scene.bottoms_kmolh,
+    R: scene.refluxRatio, F: scene.feed_kmolh,
     Lmax: maxOf(scene.plates.map((p) => p.downcomerFlow_kmolh)), Vmax: maxOf(scene.plates.map((p) => p.vapourFlow_kmolh)),
   } as ColumnState;
   for (const p of scene.plates) {
@@ -115,17 +118,46 @@ export function pickCard(scene: ColumnScene3d, stage: number): PickCard | null {
   const p: Plate3d | undefined = scene.plates.find((q) => q.stage === stage);
   if (!p) return null;
   const k = scene.lightKey, origin = scene.trafficOrigin ?? "page";
-  const fl = (v: number | null) => (v === null ? "no traffic (pinch or not derivable)" : `${v.toFixed(2)} kmol/h`);
+  const fl = (v: number | null) => (v === null ? "no traffic (pinch or not derivable)" : `${Math.abs(v) >= 1 ? v.toFixed(2) : flowText(v)} kmol/h`);
+  const rows: PickCard["rows"] = [
+    { label: "T", value: `${p.T.toFixed(2)} K`, origin: "engine" },
+    { label: `x ${k}`, value: p.xLight.toFixed(4), origin: "engine" },
+    { label: `y ${k}`, value: p.yLight.toFixed(4), origin: "engine" },
+    { label: "L leaving", value: fl(p.downcomerFlow_kmolh), origin },
+    { label: "V leaving", value: fl(p.vapourFlow_kmolh), origin },
+  ];
+  // the rating that triggers the drawn froth and sets the downcomer level: the reader sees the engine's numbers
+  if (p.floodApproach !== null) rows.push({ label: "flood approach", value: p.floodApproach.toFixed(3), origin: "engine" });
+  if (p.dP_Pa !== null) rows.push({ label: "pressure drop", value: `${p.dP_Pa.toFixed(0)} Pa`, origin: "engine" });
+  if (p.downcomerBackup_mm !== null) rows.push({ label: "downcomer backup", value: `${p.downcomerBackup_mm.toFixed(1)} mm`, origin: "engine" });
+  const notes: string[] = [];
+  if (origin === "page") notes.push("L and V: balance on the engine's x, y, D, B (page).");
+  if (p.clearLiquid_mm !== null)
+    notes.push(p.crestPublished
+      ? `Clear liquid ${p.clearLiquid_mm.toFixed(1)} mm: declared weir plus the engine's crest.`
+      : `Liquid drawn at the declared weir, ${p.clearLiquid_mm.toFixed(0)} mm; the weir crest is outside the published profile.`);
+  if (p.floodApproach !== null) notes.push("Froth height: illustrative, drawn from the flood approach.");
   return {
     title: p.isReboiler ? `Stage ${p.stage}: reboiler` : `Stage ${p.stage}${p.isFeed ? " (feed)" : ""}`,
-    rows: [
-      { label: "T", value: `${p.T.toFixed(2)} K`, origin: "engine" },
-      { label: `x ${k}`, value: p.xLight.toFixed(4), origin: "engine" },
-      { label: `y ${k}`, value: p.yLight.toFixed(4), origin: "engine" },
-      { label: "L leaving", value: fl(p.downcomerFlow_kmolh), origin },
-      { label: "V leaving", value: fl(p.vapourFlow_kmolh), origin },
-    ],
-    note: origin === "page" ? "L and V: balance on the engine's x, y, D, B (page)" : undefined,
+    rows,
+    ...(notes.length ? { note: notes.join(" ") } : {}),
+  };
+}
+
+/** The stages whose flood approach is at or above 1 (the engine's rating), for the flood note of the view. */
+export function floodedStages(scene: ColumnScene3d): number[] {
+  return scene.plates.filter((p) => p.flooded === true).map((p) => p.stage);
+}
+
+/** The schematic's labels of the flows: ONE format (flowText), the reflux ratio the engine's KPI, the feed
+ *  the engine's stream or the page's D + B, said in the label. */
+export function flowLabels(scene: ColumnScene3d, s: ColumnGlobals): { R: string; D: string; B: string; F: string } {
+  const feedStage = scene.plates.findIndex((p) => p.isFeed) + 1;
+  return {
+    R: `R  ${s.R.toFixed(2)}`,
+    D: `D  ${flowText(s.D)} kmol/h`,
+    B: `B  ${flowText(s.B)} kmol/h`,
+    F: `F  ${flowText(s.F)} kmol/h${scene.feedOrigin === "page" ? " = D + B (page)" : ""}  (stage ${feedStage})`,
   };
 }
 

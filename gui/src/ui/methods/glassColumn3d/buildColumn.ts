@@ -12,7 +12,8 @@
  *  products, floodApproach, the downcomer backup.  ILLUSTRATIVE (drawn, not
  *  computed): bubble and froth size and motion, the froth height (floodApproach
  *  times the free spacing), the film thickness, the ripples, the coil, the
- *  cooling water, the drawing scale, the stream thickness of the reflux.
+ *  cooling water, the drawing scale, the stream thickness of the reflux, the
+ *  liquid level in the flask.  The legend of GlassColumn3D.tsx says so on screen.
  */
 import type * as T from "three";
 import type { Kit, KitScene } from "../../glassLab/mountGlassLab.js";
@@ -20,7 +21,7 @@ import type { RoomOptions } from "../../glassLab/room.js";
 import type { ColumnScene3d } from "../../../case/glassColumn.js";
 import { rampPosition } from "../../../case/glassColumn.js";
 import {
-  at, clamp01, columnLayout, DRAW, K, plateLabel,
+  at, clamp01, columnLayout, DRAW, flowLabels, K, plateLabel,
   type ColumnLayout, type ColumnState,
 } from "./sceneParams.js";
 import { arc, fan, rect, stroke, type Pt } from "./schematicShapes.js";
@@ -432,7 +433,7 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
     const y = p.isReboiler ? cy : yP[p.stage - 1]!;
     return label(plateLabel(p), -0.4, y, 0.11);
   });
-  const lC = label("", 0.12, yCond + 0.09, 0.11, "left"), lR = label("", 0.34, cy + 0.07, 0.11, "left");
+  const lC = label("", 0.12, yCond - 0.06, 0.11, "left"), lR = label("", 0.34, cy + 0.07, 0.11, "left");
   const lRef = label("", -0.27, (yRef + yCone + 0.04) / 2, 0.11, "right"), lD = label("", 0.33, yCone + 0.08, 0.11, "left"), lB = label("", 0.33, cy - 0.1, 0.11, "left");
   const lFeed = label("", 0.3, yP[Math.max(0, scene.plates.findIndex((p) => p.isFeed))]! + 0.12, 0.11, "left");
 
@@ -450,16 +451,14 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
       g.setAttribute("position", new T3.Float32BufferAttribute(arr, 3));
       // arrows: width proportional to the flow, one scale
       const fi = Math.max(0, scene.plates.findIndex((p) => p.isFeed));
-      flowArrows(layout, s, fi + 1, s.D + s.B, yCone).forEach((a, i) => { const m = arrowMeshes[i]!; m.material = arrowMat(a.kind); setTris(m, a.tris); });
+      flowArrows(layout, s, fi + 1, s.F, yCone).forEach((a, i) => { const m = arrowMeshes[i]!; m.material = arrowMat(a.kind); setTris(m, a.tris); });
       stageLabels.forEach((set, i) => {
         const p = scene.plates[i]!; set(`${p.stage}   ${(at(s, K.T(p.stage)) ?? p.T).toFixed(1)} K   x ${(at(s, K.x(p.stage)) ?? p.xLight).toFixed(3)}`);
       });
       lC(`Q_C  ${s.QC.toFixed(1)} kW   T_top ${s.TTop.toFixed(1)} K`);
       lR(`Q_R  ${s.QR.toFixed(1)} kW   T_bot ${s.TBot.toFixed(1)} K`);
-      lRef(`R  ${(s.reflux / Math.max(1e-9, s.D)).toFixed(2)}`);
-      lD(`D  ${s.D.toFixed(1)} kmol/h`);
-      lB(`B  ${s.B.toFixed(1)} kmol/h`);
-      lFeed(`F  ${(s.D + s.B).toFixed(1)} kmol/h  (stage ${scene.plates.findIndex((p) => p.isFeed) + 1})`);
+      const fl = flowLabels(scene, s);
+      lRef(fl.R); lD(fl.D); lB(fl.B); lFeed(fl.F);
     },
     dispose() { objs.forEach((o) => kit.scene.remove(o)); },
   };
