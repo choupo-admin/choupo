@@ -26,6 +26,8 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+import { psatRecorded } from "../../case/waterSaturation.js";
+
 /*---------------------------------------------------------------------------*\
   faultDiagnosisMath -- every computation of the `fault-diagnosis` EduTool
   ("How a plant tells you something is wrong"; DEV.md 4c C464) that is not a
@@ -37,10 +39,12 @@ License
   number the page prints.
 
   WHAT IS HELD TO WHAT.
-    * Saturation pressure of water is the Wagner form of IAPWS SR1-86 with the
-      six coefficients of data/standards/components/water.dat, so the story's
-      absolute humidities are the ones Choupo's own water record gives; the
-      test reads that record and compares the numbers it carries.
+    * Saturation pressure of water is the ENGINE's: the recorded rows of the
+      steam tables (gui/src/case/waterSaturation.ts), one per 0.1 K over the
+      room temperatures, so the story's absolute humidities stand on engine
+      numbers; tests/waterSaturation.test.ts holds the rows within 0.02 % of
+      the Wagner form of data/standards/components/water.dat (the engine's
+      other formulation), whose constants stay below as the record's.
     * The chi-square and normal probabilities are checked against exact
       identities (two degrees of freedom is an exponential; one is the error
       function) and against the three normal probabilities Seborg prints
@@ -108,7 +112,10 @@ export function linearFit(x: readonly number[], y: readonly number[]):
 // ---- humidity: the opening story ------------------------------------------
 
 /** The Wagner constants of IAPWS SR1-86, as in data/standards/components/
- *  water.dat (vaporPressure): reducing T and P, exponents, coefficients. */
+ *  water.dat (vaporPressure): reducing T and P, exponents, coefficients.
+ *  Kept as the record's constants (the critical point of the utilities
+ *  chapter reads Tc and Pc here); the equation itself is evaluated by the
+ *  engine, and `psatWater` below reads the engine's recorded rows. */
 export const WAGNER = {
   Tc: 647.096,
   Pc: 22.064e6,
@@ -120,13 +127,11 @@ export const WAGNER = {
 export const M_WATER = 0.018015;
 export const R_GAS = 8.314462618;
 
-/** Saturation pressure of water, Pa, at T in degrees C. */
+/** Saturation pressure of water, Pa, at T in degrees C: the ENGINE's recorded
+ *  row (steamTables, IAPWS-IF97; gui/src/case/waterSaturation.ts), one row per
+ *  0.1 K over the room temperatures; between two rows, that module's `between`. */
 export function psatWater(Tc: number): number {
-  const T = Tc + 273.15;
-  const u = 1 - T / WAGNER.Tc;
-  let s = 0;
-  for (let i = 0; i < 6; i++) s += WAGNER.coefficients[i]! * Math.pow(u, WAGNER.exponents[i]!);
-  return WAGNER.Pc * Math.exp((WAGNER.Tc / T) * s);
+  return psatRecorded(Tc + 273.15);
 }
 
 /** Absolute humidity, g of water per m3 of air: the vapour's own density,

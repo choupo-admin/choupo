@@ -1550,7 +1550,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "fault-diagnosis", level: "core", blurb: "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
     label: "Fault detection and diagnosis",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
-    origins: ["page", "reference", "assumption"],
+    origins: ["engine", "page", "reference", "assumption"],
     teaches: "Fault detection and diagnosis as a handbook chapter: limits and alarms, balance residuals, absolute humidity as a conserved comparison, redundant sensors and voting, data reconciliation with the global chi-square and measurement tests, exchanger conductance (fouling against a shifted thermometer), a pump against its catalogue curve, time signatures, control charts and average run length, a dehumidifier case history, and seeded exercises with a hidden fault. Every plant is a toy computed in the chapter; no engine is run.",
     //  The Theory Guide has no fault-diagnosis or reconciliation chapter yet;
     //  the nearest real destination is the dynamic tank's mass balance, which

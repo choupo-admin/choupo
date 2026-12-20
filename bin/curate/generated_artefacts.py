@@ -271,6 +271,11 @@ ENTRIES = [
        [PY, "bin/curate/c665_curves.py"],
        [PY, "bin/curate/c665_curves.py", "--check"], "build",
        note="C665 K3: recorded native runs (pipe flow sweeps, stirred-tank volume sweep) the chapter orders-of-magnitude draws; needs the built engine"),
+    _e("waterSaturationCurve", ["gui/src/case/waterSaturationCurve.json"],
+       [PY, "bin/curate/c633_water_saturation.py"],
+       [PY, "bin/curate/c633_water_saturation.py", "--check"], "build",
+       note="C633 criterion 6 (A2, A4): recorded native runs of the steam tables' saturation line the chapters "
+            "fault-diagnosis and utilities-heat-quality read at the position of a control; needs the built engine"),
     _e("twoRoomsDecisionRecorded", ["gui/src/ui/methods/twoRoomsDecisionRecorded.json"],
        [PY, "bin/curate/c535_two_rooms_decision.py"],
        [PY, "bin/curate/c535_two_rooms_decision.py", "--check"], "build",

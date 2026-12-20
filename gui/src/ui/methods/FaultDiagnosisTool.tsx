@@ -53,6 +53,7 @@ import {
 import {
   diagnose, EVIDENCE, FAULT_LABEL, grade, makeChallenge, type Challenge, type FaultKind,
 } from "./faultChallenge.js";
+import { SATURATION_WITNESS } from "../../case/waterSaturation.js";
 import {
   absoluteHumidity, arl, chi2Quantile, HX_TOY, hxOutlets, lmtd, mean, psatWater, pumpPoint,
   pumpResidual, reconcile, shewhartExceed, SPLITTER_A, STORY_SENSORS, STORY_TANK, tankStops,
@@ -118,7 +119,9 @@ function ExampleAbsolute(): JSX.Element {
   const arithmetic = `rho_v = phi p_sat(T) / (R_s (T + 273.15));  p_sat(${a.T} C) = ${fx(psatWater(a.T), 1)} Pa, p_sat(${b.T} C) = ${fx(psatWater(b.T), 1)} Pa`;
   return (
     <Example n={2} title="Two sensors at different temperatures, compared as absolute humidity">
-      <OriginMark of={["page", "assumption"]} arithmetic={arithmetic} />
+      <OriginMark of={["engine", "page", "assumption"]} arithmetic={arithmetic}
+        run={{ mode: "recorded", case: SATURATION_WITNESS, commit: "recorded rows" }}
+        note="p_sat at each sensor's temperature is the engine's recorded row (steam tables); the vapour density from it, as an ideal gas, is the page's" />
       <Text size="sm" data-example-arithmetic="">
         Sensor A reads {a.T} C and {a.rhPct} %, sensor B {b.T} C and {b.rhPct} %: {a.rhPct - b.rhPct} points apart. The
         absolute humidities are <b>{fx(ahA, 2)}</b> and <b>{fx(ahB, 2)} g/m3</b>, a difference of {fx(Math.abs(ahA - ahB), 2)} g/m3.
@@ -355,7 +358,7 @@ export function FaultDiagnosisTool(): JSX.Element {
       bench(<Fig note={NOTE_TOY + " (tank, load and pump rate chosen to give 4.5 h and 20 min)"}><SeparateFigure /></Fig>),
       bench(<ExampleStops />)),
     section("controller-sensing-itself", 3,
-      bench(<Fig note={NOTE_TOY + "; saturation pressure of water from the Wagner equation of the Choupo water record"}><HumidistatFigure /></Fig>)),
+      bench(<Fig note={NOTE_TOY + "; saturation pressure of water from the engine's recorded saturation line (steam tables)"}><HumidistatFigure /></Fig>)),
     section("principles", 5),
     { id: "exercises", title: "Diagnosis exercises", pieces: [bench(<ChallengeSection />)] },
   ];

@@ -2655,7 +2655,7 @@ answer, and every number carries its origin mark.
 \noindent\textit{\small Tool:} \code{tool=utilities-heat-quality}.
 The utilities of a process plant and the choice of one by the temperature of the duty, written as a handbook chapter.  The page's own
 numbers are its closed forms (\file{gui/src/ui/methods/utilitiesHeatMath.ts}), saturation temperatures of water
-from the Wagner equation of the engine's water record, and values transcribed from tracked records, each with its file.  The opening
+read from the engine's recorded saturation line (steam tables; \file{gui/src/case/waterSaturation.ts}), and values transcribed from tracked records, each with its file.  The opening
 paragraph is the summary: a duty at $T$ is served only by a level at least $\Delta T_\mathrm{min}$ hotter or colder, heat at $T$ is worth
 the Carnot factor $1-T_0/T$, and cold costs at least $(T_\mathrm{cond}-T_\mathrm{evap})/T_\mathrm{evap}$ of work per unit of heat removed.
 The figure follows at once: the nine heating and cooling records of \file{data/standards/utilities/} on a temperature axis, from supply
