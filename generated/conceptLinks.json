@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 240,
-  "linkCount": 1416,
-  "chapterCount": 156,
+  "conceptCount": 276,
+  "linkCount": 1503,
+  "chapterCount": 163,
   "concepts": [
     {
       "id": "exact-differential",
@@ -247,6 +247,300 @@
       "linkedFrom": []
     },
     {
+      "id": "entropy-generation",
+      "name": "Entropy generation",
+      "terms": [
+        "entropy generation",
+        "entropy generated",
+        "generation of entropy",
+        "entropy production"
+      ],
+      "not": [],
+      "tool": "what-is-entropy",
+      "toolLabel": "Entropy",
+      "key": "entropy-balance",
+      "title": "Entropy balance",
+      "linkedFrom": [
+        {
+          "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "rankine-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
+        {
+          "tool": "what-is-exergy",
+          "marks": 1
+        },
+        {
+          "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
+          "tool": "compression",
+          "marks": 1
+        },
+        {
+          "tool": "letdown",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "entropy",
+      "name": "Entropy",
+      "terms": [
+        "entropy"
+      ],
+      "not": [],
+      "tool": "what-is-entropy",
+      "toolLabel": "Entropy",
+      "key": "definition-and-third-law-datum",
+      "title": "Definition and third-law datum",
+      "linkedFrom": [
+        {
+          "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "rankine-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
+        {
+          "tool": "what-is-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "what-is-exergy",
+          "marks": 1
+        },
+        {
+          "tool": "property-origins",
+          "marks": 1
+        },
+        {
+          "tool": "open-molecular-tools",
+          "marks": 1
+        },
+        {
+          "tool": "local-composition",
+          "marks": 1
+        },
+        {
+          "tool": "claus-gibbs",
+          "marks": 1
+        },
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "gibbs-chemical-potential",
+          "marks": 1
+        },
+        {
+          "tool": "pure-fluid-states",
+          "marks": 1
+        },
+        {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
+          "tool": "reaction-equilibrium",
+          "marks": 1
+        },
+        {
+          "tool": "sle-pair",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "marks": 1
+        },
+        {
+          "tool": "compression",
+          "marks": 1
+        },
+        {
+          "tool": "compressor-choice",
+          "marks": 1
+        },
+        {
+          "tool": "letdown",
+          "marks": 1
+        },
+        {
+          "tool": "standard-state",
+          "marks": 1
+        },
+        {
+          "tool": "equilibrium-landscapes",
+          "marks": 1
+        },
+        {
+          "tool": "route-screening",
+          "marks": 1
+        },
+        {
+          "tool": "laval-nozzle",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "exergy",
+      "name": "Exergy",
+      "terms": [
+        "exergy"
+      ],
+      "not": [],
+      "tool": "what-is-exergy",
+      "toolLabel": "Exergy",
+      "key": "physical-exergy-of-a-stream",
+      "title": "Physical exergy of a stream",
+      "linkedFrom": [
+        {
+          "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "cold-from-heat",
+          "marks": 1
+        },
+        {
+          "tool": "what-is-entropy",
+          "marks": 1
+        },
+        {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
+          "tool": "column-exergy-heat-pump",
+          "marks": 1
+        },
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        },
+        {
+          "tool": "letdown",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "exergy-destruction",
+      "name": "Exergy destruction",
+      "terms": [
+        "exergy destruction",
+        "exergy destroyed",
+        "exergy is destroyed",
+        "destroyed exergy",
+        "lost work"
+      ],
+      "not": [],
+      "tool": "what-is-exergy",
+      "toolLabel": "Exergy",
+      "key": "exergy-destruction",
+      "title": "Exergy destruction",
+      "linkedFrom": [
+        {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "entu",
+          "marks": 1
+        },
+        {
+          "tool": "letdown",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "compressibility-factor",
+      "name": "Compressibility factor",
+      "terms": [
+        "compressibility factor",
+        "compressibility factors"
+      ],
+      "not": [],
+      "tool": "thermometer-trust",
+      "toolLabel": "Thermometer validation",
+      "key": "gas-thermometer-and-compressibility-factor",
+      "title": "Gas thermometer and compressibility factor",
+      "linkedFrom": [
+        {
+          "tool": "thermo-experiments",
+          "marks": 1
+        },
+        {
+          "tool": "pcsaft-theory",
+          "marks": 1
+        },
+        {
+          "tool": "choosing-a-model",
+          "marks": 1
+        },
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "compression",
+          "marks": 1
+        },
+        {
+          "tool": "compressor-choice",
+          "marks": 1
+        },
+        {
+          "tool": "process-safety",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
+          "marks": 1
+        },
+        {
+          "tool": "gas-line",
+          "marks": 1
+        },
+        {
+          "tool": "two-roots",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "antoine-equation",
       "name": "Antoine equation",
       "terms": [
@@ -445,6 +739,10 @@
       "key": "the-activity-coefficient-and-the-excess-gibbs-energy",
       "title": "The activity coefficient and the excess Gibbs energy",
       "linkedFrom": [
+        {
+          "tool": "what-is-entropy",
+          "marks": 1
+        },
         {
           "tool": "open-molecular-tools",
           "marks": 1
@@ -936,6 +1234,61 @@
       ]
     },
     {
+      "id": "design-heuristic",
+      "name": "Design heuristic",
+      "terms": [
+        "design heuristic",
+        "design heuristics",
+        "heuristic",
+        "heuristics",
+        "rule of thumb",
+        "rules of thumb"
+      ],
+      "not": [],
+      "tool": "rules-of-thumb",
+      "toolLabel": "Design heuristics (choosing equipment before simulating)",
+      "key": "design-heuristic",
+      "title": "Design heuristic",
+      "linkedFrom": [
+        {
+          "tool": "chemical-competition",
+          "marks": 1
+        },
+        {
+          "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "logic-and-measurement",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        },
+        {
+          "tool": "column-network",
+          "marks": 1
+        },
+        {
+          "tool": "column-control",
+          "marks": 1
+        },
+        {
+          "tool": "overpressure",
+          "marks": 1
+        },
+        {
+          "tool": "materials",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "flash-line",
       "name": "Operating line of a flash",
       "terms": [
@@ -949,6 +1302,33 @@
       "linkedFrom": [
         {
           "tool": "thermo-experiments",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "rachford-rice-equation",
+      "name": "Rachford-Rice equation",
+      "terms": [
+        "Rachford-Rice",
+        "Rachford and Rice"
+      ],
+      "not": [],
+      "tool": "flash-operating-line",
+      "toolLabel": "Equilibrium flash",
+      "key": "rachford-rice-equation",
+      "title": "Rachford-Rice equation",
+      "linkedFrom": [
+        {
+          "tool": "relaxation",
+          "marks": 1
+        },
+        {
+          "tool": "run-log",
+          "marks": 1
+        },
+        {
+          "tool": "how-many-phases",
           "marks": 1
         }
       ]
@@ -5880,6 +6260,56 @@
       ]
     },
     {
+      "id": "solubility-product",
+      "name": "Solubility product",
+      "terms": [
+        "solubility product",
+        "solubility products"
+      ],
+      "not": [],
+      "tool": "salt-mixing",
+      "toolLabel": "Salt mixtures: Pitzer mixing parameters from ternary solubility",
+      "key": "solubility-product",
+      "title": "Solubility product",
+      "linkedFrom": []
+    },
+    {
+      "id": "debye-huckel-limiting-law",
+      "name": "Debye-Hückel limiting law",
+      "terms": [
+        "Debye-Hückel",
+        "Debye-Hueckel",
+        "Debye and Hückel"
+      ],
+      "not": [],
+      "tool": "electrolyte-models",
+      "toolLabel": "Activity models for aqueous electrolytes",
+      "key": "debye-huckel-limiting-law",
+      "title": "Debye-Hückel limiting law",
+      "linkedFrom": [
+        {
+          "tool": "bjerrum",
+          "marks": 1
+        },
+        {
+          "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-engineering",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-parameter-sets",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "pitzer-equations",
       "name": "Pitzer equations",
       "terms": [
@@ -5929,6 +6359,29 @@
         },
         {
           "tool": "electrolyte-parameter-sets",
+          "marks": 1
+        },
+        {
+          "tool": "membrane-separation",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "osmotic-coefficient",
+      "name": "Osmotic coefficient",
+      "terms": [
+        "osmotic coefficient",
+        "osmotic coefficients"
+      ],
+      "not": [],
+      "tool": "electrolyte-models",
+      "toolLabel": "Activity models for aqueous electrolytes",
+      "key": "comparison-with-measured-tables",
+      "title": "Comparison with measured tables",
+      "linkedFrom": [
+        {
+          "tool": "electrolyte-engineering",
           "marks": 1
         },
         {
@@ -6892,6 +7345,27 @@
       ]
     },
     {
+      "id": "relative-gain-array",
+      "name": "Relative gain array",
+      "terms": [
+        "relative gain array",
+        "relative gain",
+        "relative gains",
+        "RGA"
+      ],
+      "not": [],
+      "tool": "loop-placement",
+      "toolLabel": "Where to put a control loop",
+      "key": "relative-gain-array",
+      "title": "Relative gain array",
+      "linkedFrom": [
+        {
+          "tool": "column-control",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "kinematic-viscosity",
       "name": "Kinematic viscosity",
       "terms": [
@@ -7388,6 +7862,33 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "ignition-delay",
+      "name": "Ignition delay",
+      "terms": [
+        "ignition delay",
+        "ignition delays"
+      ],
+      "not": [],
+      "tool": "methane-assembly",
+      "toolLabel": "Assembly of a methane combustion mechanism",
+      "key": "ignition-delay",
+      "title": "Ignition delay",
+      "linkedFrom": []
+    },
+    {
+      "id": "chain-branching",
+      "name": "Chain branching",
+      "terms": [
+        "chain branching"
+      ],
+      "not": [],
+      "tool": "methane-assembly",
+      "toolLabel": "Assembly of a methane combustion mechanism",
+      "key": "chain-branching-of-the-methyl-radical",
+      "title": "Chain branching of the methyl radical",
+      "linkedFrom": []
     },
     {
       "id": "lewis-factor",
@@ -8094,6 +8595,28 @@
       ]
     },
     {
+      "id": "frequency-response",
+      "name": "Frequency response",
+      "terms": [
+        "frequency response"
+      ],
+      "not": [],
+      "tool": "bode",
+      "toolLabel": "Frequency response (Bode diagram)",
+      "key": "frequency-response-of-a-linear-system",
+      "title": "Frequency response of a linear system",
+      "linkedFrom": [
+        {
+          "tool": "tank-response",
+          "marks": 1
+        },
+        {
+          "tool": "control-valve",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "first-order-frequency-response",
       "name": "Frequency response of a first-order lag",
       "terms": [
@@ -8110,6 +8633,64 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "corner-frequency",
+      "name": "Corner frequency",
+      "terms": [
+        "corner frequency"
+      ],
+      "not": [],
+      "tool": "bode",
+      "toolLabel": "Frequency response (Bode diagram)",
+      "key": "corner-frequency-and-asymptotes",
+      "title": "Corner frequency and asymptotes",
+      "linkedFrom": []
+    },
+    {
+      "id": "phase-margin",
+      "name": "Phase margin",
+      "terms": [
+        "phase margin"
+      ],
+      "not": [],
+      "tool": "bode",
+      "toolLabel": "Frequency response (Bode diagram)",
+      "key": "the-open-loop-and-the-two-crossover-frequencies",
+      "title": "The open loop, and the two crossover frequencies",
+      "linkedFrom": []
+    },
+    {
+      "id": "gain-margin",
+      "name": "Gain margin",
+      "terms": [
+        "gain margin"
+      ],
+      "not": [],
+      "tool": "bode",
+      "toolLabel": "Frequency response (Bode diagram)",
+      "key": "the-open-loop-and-the-two-crossover-frequencies",
+      "title": "The open loop, and the two crossover frequencies",
+      "linkedFrom": [
+        {
+          "tool": "control-valve",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "alarm-flood",
+      "name": "Alarm flood",
+      "terms": [
+        "alarm flood",
+        "alarm floods"
+      ],
+      "not": [],
+      "tool": "operator-panels",
+      "toolLabel": "Operator panels and alarms",
+      "key": "alarm-rate",
+      "title": "Alarm rate",
+      "linkedFrom": []
     },
     {
       "id": "tear-stream",
@@ -8417,6 +8998,27 @@
       "linkedFrom": []
     },
     {
+      "id": "estimate-class",
+      "name": "Estimate class",
+      "terms": [
+        "estimate class",
+        "estimate classes",
+        "class of estimate",
+        "classes of estimate"
+      ],
+      "not": [],
+      "tool": "front-end-loading",
+      "toolLabel": "Front-end loading and estimate classes",
+      "key": "estimate-classes",
+      "title": "Estimate classes",
+      "linkedFrom": [
+        {
+          "tool": "plant-cost",
+          "marks": 1
+        }
+      ]
+    },
+    {
       "id": "protective-layer",
       "name": "Protective layer",
       "terms": [
@@ -8483,6 +9085,194 @@
       "key": "the-five-criticality-classes",
       "title": "The five criticality classes",
       "linkedFrom": []
+    },
+    {
+      "id": "set-pressure",
+      "name": "Set pressure",
+      "terms": [
+        "set pressure"
+      ],
+      "not": [],
+      "tool": "overpressure",
+      "toolLabel": "Designing for overpressure: scenarios, devices and relief sizing",
+      "key": "operating-design-set-and-relieving-pressure",
+      "title": "Operating, design, set and relieving pressure",
+      "linkedFrom": []
+    },
+    {
+      "id": "back-pressure",
+      "name": "Back pressure",
+      "terms": [
+        "back pressure"
+      ],
+      "not": [],
+      "tool": "overpressure",
+      "toolLabel": "Designing for overpressure: scenarios, devices and relief sizing",
+      "key": "relief-devices-and-back-pressure",
+      "title": "Relief devices and back pressure",
+      "linkedFrom": []
+    },
+    {
+      "id": "view-factor",
+      "name": "View factor",
+      "terms": [
+        "view factor",
+        "view factors"
+      ],
+      "not": [],
+      "tool": "pool-fire",
+      "toolLabel": "Pool-fire radiation and the distance it sets",
+      "key": "solid-flame-model-and-the-view-factor",
+      "title": "Solid-flame model and the view factor",
+      "linkedFrom": []
+    },
+    {
+      "id": "secondary-containment",
+      "name": "Secondary containment",
+      "terms": [
+        "secondary containment"
+      ],
+      "not": [],
+      "tool": "bund",
+      "toolLabel": "Secondary containment: designing a bund",
+      "key": "primary-secondary-and-tertiary-containment",
+      "title": "Primary, secondary and tertiary containment",
+      "linkedFrom": []
+    },
+    {
+      "id": "bund-net-volume",
+      "name": "Net volume of a bund",
+      "terms": [
+        "net volume"
+      ],
+      "not": [],
+      "tool": "bund",
+      "toolLabel": "Secondary containment: designing a bund",
+      "key": "net-volume-and-useful-capacity",
+      "title": "Net volume and useful capacity",
+      "linkedFrom": [
+        {
+          "tool": "plant-layout",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "freeboard",
+      "name": "Freeboard",
+      "terms": [
+        "freeboard"
+      ],
+      "not": [],
+      "tool": "bund",
+      "toolLabel": "Secondary containment: designing a bund",
+      "key": "freeboard-rain-and-fire-water",
+      "title": "Freeboard, rain and fire water",
+      "linkedFrom": []
+    },
+    {
+      "id": "ductile-brittle-transition",
+      "name": "Ductile-brittle transition",
+      "terms": [
+        "ductile-brittle transition"
+      ],
+      "not": [],
+      "tool": "materials",
+      "toolLabel": "Materials of construction, seals and gaskets",
+      "key": "the-ductile-brittle-transition",
+      "title": "The ductile-brittle transition",
+      "linkedFrom": []
+    },
+    {
+      "id": "creep",
+      "name": "Creep",
+      "terms": [
+        "creep"
+      ],
+      "not": [],
+      "tool": "materials",
+      "toolLabel": "Materials of construction, seals and gaskets",
+      "key": "creep-and-the-homologous-temperature",
+      "title": "Creep and the homologous temperature",
+      "linkedFrom": []
+    },
+    {
+      "id": "sensitisation",
+      "name": "Sensitisation",
+      "terms": [
+        "sensitisation",
+        "sensitised"
+      ],
+      "not": [],
+      "tool": "materials",
+      "toolLabel": "Materials of construction, seals and gaskets",
+      "key": "sensitisation-the-l-grades-and-loss-of-passivity",
+      "title": "Sensitisation, the L grades and loss of passivity",
+      "linkedFrom": []
+    },
+    {
+      "id": "corrosion-allowance",
+      "name": "Corrosion allowance",
+      "terms": [
+        "corrosion allowance",
+        "corrosion allowances"
+      ],
+      "not": [],
+      "tool": "materials",
+      "toolLabel": "Materials of construction, seals and gaskets",
+      "key": "shell-wall-and-corrosion-allowance",
+      "title": "Shell wall and corrosion allowance",
+      "linkedFrom": [
+        {
+          "tool": "column-design",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "gross-margin",
+      "name": "Stoichiometric gross margin",
+      "terms": [
+        "gross margin",
+        "gross margins"
+      ],
+      "not": [],
+      "tool": "route-screening",
+      "toolLabel": "Screening routes to a product (methanol)",
+      "key": "stoichiometric-gross-margin",
+      "title": "Stoichiometric gross margin",
+      "linkedFrom": [
+        {
+          "tool": "product-to-investment",
+          "marks": 1
+        },
+        {
+          "tool": "process-safety",
+          "marks": 1
+        },
+        {
+          "tool": "plant-running-cost",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "atom-economy",
+      "name": "Atom economy",
+      "terms": [
+        "atom economy"
+      ],
+      "not": [],
+      "tool": "route-screening",
+      "toolLabel": "Screening routes to a product (methanol)",
+      "key": "atom-economy",
+      "title": "Atom economy",
+      "linkedFrom": [
+        {
+          "tool": "syngas",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "capital-cost",
@@ -8886,6 +9676,47 @@
       ]
     },
     {
+      "id": "production-lot",
+      "name": "Lot",
+      "terms": [
+        "lot size",
+        "lot sizes"
+      ],
+      "not": [],
+      "tool": "campaign-plan",
+      "toolLabel": "Batch plant organisation: lots, campaigns and the Gantt chart",
+      "key": "lot-size-and-number-of-lots",
+      "title": "Lot size and number of lots",
+      "linkedFrom": []
+    },
+    {
+      "id": "limiting-cycle-time",
+      "name": "Limiting cycle time",
+      "terms": [
+        "limiting cycle time"
+      ],
+      "not": [],
+      "tool": "campaign-plan",
+      "toolLabel": "Batch plant organisation: lots, campaigns and the Gantt chart",
+      "key": "cycle-time-limiting-cycle-time-and-utilisation",
+      "title": "Cycle time, limiting cycle time and utilisation",
+      "linkedFrom": []
+    },
+    {
+      "id": "changeover",
+      "name": "Changeover",
+      "terms": [
+        "changeover",
+        "changeovers"
+      ],
+      "not": [],
+      "tool": "campaign-plan",
+      "toolLabel": "Batch plant organisation: lots, campaigns and the Gantt chart",
+      "key": "campaign-span-changeover-and-occupancy",
+      "title": "Campaign span, changeover and occupancy",
+      "linkedFrom": []
+    },
+    {
       "id": "hansen-distance",
       "name": "Hansen distance",
       "terms": [
@@ -8939,6 +9770,35 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "nominal-pipe-size",
+      "name": "Nominal pipe size",
+      "terms": [
+        "nominal pipe size",
+        "nominal size",
+        "nominal sizes"
+      ],
+      "not": [],
+      "tool": "calculated-to-bought",
+      "toolLabel": "From the calculated to the bought",
+      "key": "pipe-the-next-nominal-size",
+      "title": "Pipe: the next nominal size",
+      "linkedFrom": []
+    },
+    {
+      "id": "ruth-law",
+      "name": "Ruth's law",
+      "terms": [
+        "Ruth's law",
+        "Ruth law"
+      ],
+      "not": [],
+      "tool": "filter-press-cycle",
+      "toolLabel": "Cake filtration: the filter-press cycle",
+      "key": "constant-pressure-cake-filtration",
+      "title": "Constant-pressure cake filtration",
+      "linkedFrom": []
     },
     {
       "id": "friction-factor",
@@ -9053,6 +9913,14 @@
         {
           "tool": "thermo-experiments",
           "marks": 2
+        },
+        {
+          "tool": "what-is-entropy",
+          "marks": 1
+        },
+        {
+          "tool": "what-is-exergy",
+          "marks": 1
         },
         {
           "tool": "thermometer-trust",
@@ -9184,8 +10052,16 @@
       "homes": 2,
       "marks": [
         {
+          "concept": "entropy",
+          "in": "System and boundary"
+        },
+        {
           "concept": "vapour-compression-cycle",
           "in": "System and boundary"
+        },
+        {
+          "concept": "entropy-generation",
+          "in": "Mass, energy and entropy balances"
         },
         {
           "concept": "saturation",
@@ -9198,6 +10074,10 @@
         {
           "concept": "triple-point",
           "in": "Energy balance of a steady flow device: enthalpy"
+        },
+        {
+          "concept": "exergy",
+          "in": "Entropy balance of a steady flow device: entropy generation"
         },
         {
           "concept": "equation-of-state",
@@ -9236,6 +10116,14 @@
         },
         {
           "concept": "steady-state",
+          "in": "Why heat must be rejected"
+        },
+        {
+          "concept": "entropy",
+          "in": "Why heat must be rejected"
+        },
+        {
+          "concept": "entropy-generation",
           "in": "Why heat must be rejected"
         },
         {
@@ -9286,12 +10174,24 @@
           "in": "Energy in, energy out"
         },
         {
+          "concept": "entropy",
+          "in": "The cycle on the T-s diagram"
+        },
+        {
           "concept": "superheat",
           "in": "The cycle on the T-s diagram"
         },
         {
           "concept": "subcooling",
           "in": "The cycle on the T-s diagram"
+        },
+        {
+          "concept": "exergy",
+          "in": "Where the work goes: the exergy ledger"
+        },
+        {
+          "concept": "exergy-destruction",
+          "in": "Where the work goes: the exergy ledger"
         },
         {
           "concept": "superheat",
@@ -9329,6 +10229,10 @@
           "in": "What the heat costs: the heat ratio"
         },
         {
+          "concept": "exergy",
+          "in": "What the heat costs: the heat ratio"
+        },
+        {
           "concept": "order-of-magnitude",
           "in": "The steam jet: an ejector for a compressor"
         },
@@ -9351,6 +10255,14 @@
       "label": "thermo-experiments",
       "homes": 0,
       "marks": [
+        {
+          "concept": "entropy",
+          "in": "The piston and its two balances"
+        },
+        {
+          "concept": "entropy-generation",
+          "in": "The piston and its two balances"
+        },
         {
           "concept": "residual",
           "in": "No weights at all: free expansion"
@@ -9408,6 +10320,10 @@
           "in": "Gas model of the piston"
         },
         {
+          "concept": "compressibility-factor",
+          "in": "Gas model of the piston"
+        },
+        {
           "concept": "raoult-law",
           "in": "Equilibrium at every instant"
         }
@@ -9427,6 +10343,10 @@
           "in": "Thermal contact and equilibrium"
         },
         {
+          "concept": "entropy",
+          "in": "Thermodynamic definition"
+        },
+        {
           "concept": "saturation",
           "in": "Temperature in the engine"
         },
@@ -9441,9 +10361,47 @@
       ]
     },
     {
+      "tool": "what-is-entropy",
+      "label": "Entropy",
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "exergy",
+          "in": "Mixing and the work of separation"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "Gas routes of the ledger"
+        },
+        {
+          "concept": "activity-coefficient",
+          "in": "Liquids, wet steam and stream tables"
+        }
+      ]
+    },
+    {
+      "tool": "what-is-exergy",
+      "label": "Exergy",
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "entropy",
+          "in": "Physical exergy of a stream"
+        },
+        {
+          "concept": "equation-of-state",
+          "in": "Physical exergy of a stream"
+        },
+        {
+          "concept": "entropy-generation",
+          "in": "Exergy destruction"
+        }
+      ]
+    },
+    {
       "tool": "thermometer-trust",
-      "label": "thermometer-trust",
-      "homes": 0,
+      "label": "Thermometer validation",
+      "homes": 1,
       "marks": [
         {
           "concept": "equation-of-state",
@@ -9466,6 +10424,10 @@
       "marks": [
         {
           "concept": "latent-heat",
+          "in": "Measured, correlated and estimated values"
+        },
+        {
+          "concept": "entropy",
           "in": "Measured, correlated and estimated values"
         },
         {
@@ -9526,6 +10488,10 @@
       "label": "open-molecular-tools",
       "homes": 0,
       "marks": [
+        {
+          "concept": "entropy",
+          "in": "Ideal-gas entropy from molecular structure"
+        },
         {
           "concept": "cosmo-sac",
           "in": "Activity coefficients from the sigma-profile: COSMO-SAC"
@@ -9947,6 +10913,10 @@
           "in": "Activity coefficient and excess Gibbs energy"
         },
         {
+          "concept": "entropy",
+          "in": "Local composition"
+        },
+        {
           "concept": "unifac",
           "in": "UNIQUAC equation"
         },
@@ -10035,6 +11005,10 @@
         {
           "concept": "convergence-criterion",
           "in": "Association"
+        },
+        {
+          "concept": "compressibility-factor",
+          "in": "Pressure, density roots and fugacity coefficient"
         },
         {
           "concept": "chemical-potential",
@@ -10179,6 +11153,10 @@
           "in": "Element potentials"
         },
         {
+          "concept": "entropy",
+          "in": "Standard-state Gibbs energy of a species"
+        },
+        {
           "concept": "equilibrium-constant",
           "in": "Standard-state Gibbs energy of a species"
         },
@@ -10269,8 +11247,8 @@
     },
     {
       "tool": "rules-of-thumb",
-      "label": "rules-of-thumb",
-      "homes": 0,
+      "label": "Design heuristics (choosing equipment before simulating)",
+      "homes": 1,
       "marks": [
         {
           "concept": "order-of-magnitude",
@@ -10285,7 +11263,7 @@
     {
       "tool": "flash-operating-line",
       "label": "Equilibrium flash",
-      "homes": 1,
+      "homes": 2,
       "marks": [
         {
           "concept": "bubble-point",
@@ -10442,6 +11420,10 @@
           "in": "What decides the cost: feedstock, then scale"
         },
         {
+          "concept": "design-heuristic",
+          "in": "What decides the cost: feedstock, then scale"
+        },
+        {
           "concept": "six-tenths-rule",
           "in": "Cost terms are the appraisal's"
         }
@@ -10491,6 +11473,10 @@
         {
           "concept": "relative-volatility",
           "in": "What one parameter buys, and whether the data can fix it"
+        },
+        {
+          "concept": "compressibility-factor",
+          "in": "Importantly wrong: the half of the sentence that is forgotten"
         },
         {
           "concept": "unifac",
@@ -10560,6 +11546,10 @@
       "homes": 4,
       "marks": [
         {
+          "concept": "design-heuristic",
+          "in": "Estimate, then compute"
+        },
+        {
           "concept": "kinematic-viscosity",
           "in": "Water and a gas at ambient conditions"
         },
@@ -10588,6 +11578,10 @@
           "in": "One ruler for three transports"
         },
         {
+          "concept": "compressibility-factor",
+          "in": "The volume of a gas, a head of water, the unit of energy"
+        },
+        {
           "concept": "equation-of-state",
           "in": "The volume of a gas, a head of water, the unit of energy"
         },
@@ -10597,6 +11591,10 @@
         },
         {
           "concept": "saturation",
+          "in": "Heating water and boiling it"
+        },
+        {
+          "concept": "entropy",
           "in": "Heating water and boiling it"
         },
         {
@@ -10663,6 +11661,14 @@
       "homes": 6,
       "marks": [
         {
+          "concept": "entropy",
+          "in": "A potential at fixed temperature and pressure"
+        },
+        {
+          "concept": "entropy-generation",
+          "in": "A potential at fixed temperature and pressure"
+        },
+        {
           "concept": "path-quantity",
           "in": "A potential at fixed temperature and pressure"
         },
@@ -10700,6 +11706,10 @@
         {
           "concept": "order-of-magnitude",
           "in": "The surface of one substance and its views"
+        },
+        {
+          "concept": "entropy",
+          "in": "The saturation line: vapour pressure against temperature"
         },
         {
           "concept": "latent-heat",
@@ -10778,6 +11788,10 @@
         {
           "concept": "steady-state",
           "in": "Integrator or self-regulating: the outlet law decides"
+        },
+        {
+          "concept": "frequency-response",
+          "in": "Linear, at one operating point"
         }
       ]
     },
@@ -10826,6 +11840,10 @@
           "in": "One run, five verdicts"
         },
         {
+          "concept": "exergy",
+          "in": "One run, five verdicts"
+        },
+        {
           "concept": "system-boundary",
           "in": "Mass and elements: what goes in comes out"
         },
@@ -10836,6 +11854,18 @@
         {
           "concept": "balance-closure",
           "in": "Mass and elements: what goes in comes out"
+        },
+        {
+          "concept": "entropy",
+          "in": "Energy and the second law, unit by unit"
+        },
+        {
+          "concept": "entropy-generation",
+          "in": "Energy and the second law, unit by unit"
+        },
+        {
+          "concept": "design-heuristic",
+          "in": "An assumed efficiency"
         },
         {
           "concept": "nusselt-number",
@@ -10996,6 +12026,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "exergy",
+          "in": "What the column itself destroys"
+        },
+        {
           "concept": "heat-pump",
           "in": "The drop the ledger does not see"
         },
@@ -11139,6 +12173,10 @@
         {
           "concept": "chemical-potential",
           "in": "The Gibbs energy along the extent"
+        },
+        {
+          "concept": "entropy",
+          "in": "The equilibrium constant from the chemical potentials"
         },
         {
           "concept": "partial-pressure",
@@ -11326,6 +12364,10 @@
         {
           "concept": "basis-of-calculation",
           "in": "The product, the capacity and the time on stream"
+        },
+        {
+          "concept": "gross-margin",
+          "in": "Input-output structure and the economic potential"
         },
         {
           "concept": "capital-cost",
@@ -11608,6 +12650,10 @@
         {
           "concept": "ionic-strength",
           "in": "Temperature and ionic strength"
+        },
+        {
+          "concept": "debye-huckel-limiting-law",
+          "in": "Temperature and ionic strength"
         }
       ]
     },
@@ -11634,6 +12680,10 @@
         },
         {
           "concept": "triple-point",
+          "in": "Gibbs energy of fusion"
+        },
+        {
+          "concept": "entropy",
           "in": "Gibbs energy of fusion"
         },
         {
@@ -11664,8 +12714,8 @@
     },
     {
       "tool": "salt-mixing",
-      "label": "salt-mixing",
-      "homes": 0,
+      "label": "Salt mixtures: Pitzer mixing parameters from ternary solubility",
+      "homes": 1,
       "marks": [
         {
           "concept": "chemical-potential",
@@ -11688,6 +12738,10 @@
           "in": "Pitzer mixing terms"
         },
         {
+          "concept": "debye-huckel-limiting-law",
+          "in": "Pitzer mixing terms"
+        },
+        {
           "concept": "vant-hoff-equation",
           "in": "Origin of the solubility product"
         },
@@ -11704,7 +12758,7 @@
     {
       "tool": "electrolyte-models",
       "label": "Activity models for aqueous electrolytes",
-      "homes": 1,
+      "homes": 3,
       "marks": [
         {
           "concept": "molality",
@@ -11750,6 +12804,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "debye-huckel-limiting-law",
+          "in": "One parameter per salt"
+        },
+        {
           "concept": "ionic-strength",
           "in": "One parameter per salt"
         },
@@ -11770,8 +12828,16 @@
           "in": "Comparison with measured tables at 25 °C"
         },
         {
+          "concept": "osmotic-coefficient",
+          "in": "Self-tests of the run"
+        },
+        {
           "concept": "gibbs-duhem",
           "in": "Self-tests of the run"
+        },
+        {
+          "concept": "entropy",
+          "in": "No enthalpy from Meissner"
         }
       ]
     },
@@ -11790,6 +12856,10 @@
         },
         {
           "concept": "pitzer-equations",
+          "in": "Temperature from an excess enthalpy"
+        },
+        {
+          "concept": "debye-huckel-limiting-law",
           "in": "Temperature from an excess enthalpy"
         },
         {
@@ -11849,6 +12919,10 @@
         {
           "concept": "ionic-strength",
           "in": "Two ways to write one attraction"
+        },
+        {
+          "concept": "debye-huckel-limiting-law",
+          "in": "Gypsum in NaCl"
         },
         {
           "concept": "pair-parameter",
@@ -12531,6 +13605,10 @@
       "homes": 0,
       "marks": [
         {
+          "concept": "exergy",
+          "in": "Carnot factor of heat"
+        },
+        {
           "concept": "latent-heat",
           "in": "Steam"
         },
@@ -12696,6 +13774,10 @@
       "homes": 2,
       "marks": [
         {
+          "concept": "exergy-destruction",
+          "in": "Maximum duty and effectiveness"
+        },
+        {
           "concept": "overall-heat-transfer-coefficient",
           "in": "Number of transfer units"
         },
@@ -12754,8 +13836,20 @@
           "in": "Compression path"
         },
         {
+          "concept": "entropy",
+          "in": "Isentropic work and head"
+        },
+        {
+          "concept": "entropy-generation",
+          "in": "Isentropic efficiency and the discharge of an adiabatic pass"
+        },
+        {
           "concept": "dew-point",
           "in": "Isentropic efficiency and the discharge of an adiabatic pass"
+        },
+        {
+          "concept": "compressibility-factor",
+          "in": "Polytropic head and polytropic efficiency"
         },
         {
           "concept": "equation-of-state",
@@ -12779,6 +13873,10 @@
         {
           "concept": "wet-bulb-temperature",
           "in": "Heat-sensitive materials"
+        },
+        {
+          "concept": "design-heuristic",
+          "in": "Scale and mode of operation"
         },
         {
           "concept": "triple-point",
@@ -12851,8 +13949,8 @@
     },
     {
       "tool": "loop-placement",
-      "label": "loop-placement",
-      "homes": 0,
+      "label": "Where to put a control loop",
+      "homes": 1,
       "marks": [
         {
           "concept": "degrees-of-freedom",
@@ -12874,6 +13972,14 @@
           "in": "Duty: inlet volume flow, pressure ratio and head"
         },
         {
+          "concept": "entropy",
+          "in": "Duty: inlet volume flow, pressure ratio and head"
+        },
+        {
+          "concept": "compressibility-factor",
+          "in": "Duty: inlet volume flow, pressure ratio and head"
+        },
+        {
           "concept": "throttling",
           "in": "Surge margin and the anti-surge recycle"
         }
@@ -12891,6 +13997,14 @@
         {
           "concept": "reynolds-number",
           "in": "Installed flow characteristic"
+        },
+        {
+          "concept": "gain-margin",
+          "in": "Valve gain and loop gain"
+        },
+        {
+          "concept": "frequency-response",
+          "in": "Valve gain and loop gain"
         },
         {
           "concept": "vapour-pressure",
@@ -13103,8 +14217,8 @@
     },
     {
       "tool": "methane-assembly",
-      "label": "methane-assembly",
-      "homes": 0,
+      "label": "Assembly of a methane combustion mechanism",
+      "homes": 2,
       "marks": [
         {
           "concept": "initial-estimate",
@@ -13136,6 +14250,22 @@
         {
           "concept": "vapour-pressure",
           "in": "Letdown case and pressure profile"
+        },
+        {
+          "concept": "exergy",
+          "in": "Isenthalpic expansion"
+        },
+        {
+          "concept": "entropy-generation",
+          "in": "Isenthalpic expansion"
+        },
+        {
+          "concept": "exergy-destruction",
+          "in": "Isenthalpic expansion"
+        },
+        {
+          "concept": "entropy",
+          "in": "Isenthalpic expansion"
         },
         {
           "concept": "residual",
@@ -13465,6 +14595,10 @@
           "in": "Trays or packing"
         },
         {
+          "concept": "corrosion-allowance",
+          "in": "Equipment sizing and installed cost"
+        },
+        {
           "concept": "payback-time",
           "in": "Annual cost and the optimum reflux"
         },
@@ -13475,6 +14609,10 @@
         {
           "concept": "hetp",
           "in": "Sieve trays"
+        },
+        {
+          "concept": "design-heuristic",
+          "in": "Textbook range of the optimum reflux"
         }
       ]
     },
@@ -13568,6 +14706,10 @@
         },
         {
           "concept": "purity",
+          "in": "Sequencing heuristics"
+        },
+        {
+          "concept": "design-heuristic",
           "in": "Sequencing heuristics"
         },
         {
@@ -13877,6 +15019,10 @@
           "in": "Zero of enthalpy"
         },
         {
+          "concept": "entropy",
+          "in": "Enthalpy datum of the engine"
+        },
+        {
           "concept": "gibbs-energy",
           "in": "Enthalpy datum of the engine"
         },
@@ -13886,6 +15032,10 @@
         },
         {
           "concept": "gibbs-energy",
+          "in": "Gibbs energy and equilibrium"
+        },
+        {
+          "concept": "entropy-generation",
           "in": "Gibbs energy and equilibrium"
         },
         {
@@ -13992,6 +15142,10 @@
         },
         {
           "concept": "stoichiometric-coefficient",
+          "in": "Standard Gibbs energy of three routes to ammonia"
+        },
+        {
+          "concept": "entropy",
           "in": "Standard Gibbs energy of three routes to ammonia"
         },
         {
@@ -14103,6 +15257,10 @@
         {
           "concept": "recovery",
           "in": "Hydrogen purity, recovery and purge"
+        },
+        {
+          "concept": "atom-economy",
+          "in": "Reverse water-gas shift: carbon dioxide and electrolytic hydrogen"
         },
         {
           "concept": "limiting-reactant",
@@ -14638,6 +15796,10 @@
           "in": "Concentration polarisation: the wall is not the bulk"
         },
         {
+          "concept": "osmotic-coefficient",
+          "in": "Osmotic pressure by the van 't Hoff relation"
+        },
+        {
           "concept": "pitzer-equations",
           "in": "Osmotic pressure by the van 't Hoff relation"
         }
@@ -14837,6 +15999,14 @@
           "in": "Interaction of the composition loops"
         },
         {
+          "concept": "relative-gain-array",
+          "in": "Interaction of the composition loops"
+        },
+        {
+          "concept": "design-heuristic",
+          "in": "Interaction of the composition loops"
+        },
+        {
           "concept": "equilibrium-stage",
           "in": "Interaction of the composition loops"
         },
@@ -14861,7 +16031,7 @@
     {
       "tool": "bode",
       "label": "Frequency response (Bode diagram)",
-      "homes": 1,
+      "homes": 5,
       "marks": [
         {
           "concept": "residual",
@@ -14880,6 +16050,12 @@
           "in": "Gain, integrator and dead time"
         }
       ]
+    },
+    {
+      "tool": "operator-panels",
+      "label": "Operator panels and alarms",
+      "homes": 1,
+      "marks": []
     },
     {
       "tool": "data-reconciliation",
@@ -14978,6 +16154,10 @@
         {
           "concept": "residual",
           "in": "Newton's method and the line search"
+        },
+        {
+          "concept": "rachford-rice-equation",
+          "in": "Segregated solvers and the fixed factor"
         },
         {
           "concept": "convergence-criterion",
@@ -15267,6 +16447,10 @@
           "in": "Newton trace of a unit"
         },
         {
+          "concept": "rachford-rice-equation",
+          "in": "Newton trace of a unit"
+        },
+        {
           "concept": "newton-method",
           "in": "Newton trace of a unit"
         },
@@ -15302,8 +16486,8 @@
     },
     {
       "tool": "front-end-loading",
-      "label": "front-end-loading",
-      "homes": 0,
+      "label": "Front-end loading and estimate classes",
+      "homes": 1,
       "marks": [
         {
           "concept": "capital-cost",
@@ -15349,6 +16533,14 @@
           "in": "Attenuation by pressure: the two ammonia loops"
         },
         {
+          "concept": "gross-margin",
+          "in": "Attenuation by pressure: the two ammonia loops"
+        },
+        {
+          "concept": "compressibility-factor",
+          "in": "Inventory and volumetric flow of the loop gas"
+        },
+        {
           "concept": "equation-of-state",
           "in": "Inventory and volumetric flow of the loop gas"
         }
@@ -15356,15 +16548,23 @@
     },
     {
       "tool": "overpressure",
-      "label": "overpressure",
-      "homes": 0,
+      "label": "Designing for overpressure: scenarios, devices and relief sizing",
+      "homes": 2,
       "marks": [
         {
           "concept": "latent-heat",
           "in": "External fire"
         },
         {
+          "concept": "design-heuristic",
+          "in": "Operating, design, set and relieving pressure"
+        },
+        {
           "concept": "flux",
+          "in": "Gas or vapour valve: critical flow"
+        },
+        {
+          "concept": "compressibility-factor",
           "in": "Gas or vapour valve: critical flow"
         },
         {
@@ -15391,8 +16591,8 @@
     },
     {
       "tool": "pool-fire",
-      "label": "pool-fire",
-      "homes": 0,
+      "label": "Pool-fire radiation and the distance it sets",
+      "homes": 1,
       "marks": [
         {
           "concept": "flux",
@@ -15405,10 +16605,31 @@
       ]
     },
     {
-      "tool": "materials",
-      "label": "materials",
+      "tool": "bund",
+      "label": "Secondary containment: designing a bund",
+      "homes": 3,
+      "marks": []
+    },
+    {
+      "tool": "plant-layout",
+      "label": "plant-layout",
       "homes": 0,
       "marks": [
+        {
+          "concept": "bund-net-volume",
+          "in": "Bund drainage"
+        }
+      ]
+    },
+    {
+      "tool": "materials",
+      "label": "Materials of construction, seals and gaskets",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "design-heuristic",
+          "in": "Creep and the homologous temperature"
+        },
         {
           "concept": "partial-pressure",
           "in": "High temperature hydrogen attack"
@@ -15417,8 +16638,8 @@
     },
     {
       "tool": "route-screening",
-      "label": "route-screening",
-      "homes": 0,
+      "label": "Screening routes to a product (methanol)",
+      "homes": 2,
       "marks": [
         {
           "concept": "stoichiometric-coefficient",
@@ -15454,6 +16675,10 @@
         },
         {
           "concept": "fugacity",
+          "in": "Equilibrium conversion"
+        },
+        {
+          "concept": "entropy",
           "in": "Equilibrium conversion"
         },
         {
@@ -15676,6 +16901,10 @@
         {
           "concept": "cash-flow",
           "in": "Interest during construction and the loan schedule"
+        },
+        {
+          "concept": "estimate-class",
+          "in": "Estimate class"
         }
       ]
     },
@@ -15691,6 +16920,10 @@
         {
           "concept": "working-capital",
           "in": "Cash flow, net present value, internal rate of return and payback"
+        },
+        {
+          "concept": "gross-margin",
+          "in": "Price levels, currency and market arithmetic"
         }
       ]
     },
@@ -15704,6 +16937,12 @@
           "in": "Process mass intensity, E-factor and yield"
         }
       ]
+    },
+    {
+      "tool": "campaign-plan",
+      "label": "Batch plant organisation: lots, campaigns and the Gantt chart",
+      "homes": 3,
+      "marks": []
     },
     {
       "tool": "solvent-mixture",
@@ -15753,8 +16992,8 @@
     },
     {
       "tool": "calculated-to-bought",
-      "label": "calculated-to-bought",
-      "homes": 0,
+      "label": "From the calculated to the bought",
+      "homes": 1,
       "marks": [
         {
           "concept": "log-mean-difference",
@@ -15771,12 +17010,22 @@
       ]
     },
     {
+      "tool": "filter-press-cycle",
+      "label": "Cake filtration: the filter-press cycle",
+      "homes": 1,
+      "marks": []
+    },
+    {
       "tool": "gas-line",
       "label": "gas-line",
       "homes": 0,
       "marks": [
         {
           "concept": "flux",
+          "in": "Isothermal flow"
+        },
+        {
+          "concept": "compressibility-factor",
           "in": "Isothermal flow"
         },
         {
@@ -15823,6 +17072,10 @@
       "marks": [
         {
           "concept": "flux",
+          "in": "Sound: the Mach number"
+        },
+        {
+          "concept": "entropy",
           "in": "Sound: the Mach number"
         },
         {
@@ -15889,6 +17142,10 @@
           "in": "One feed judged three ways"
         },
         {
+          "concept": "rachford-rice-equation",
+          "in": "Liquid-liquid flash from the stability test"
+        },
+        {
           "concept": "pair-parameter",
           "in": "What a certificate proves"
         },
@@ -15903,6 +17160,10 @@
       "label": "Roots of a cubic equation of state",
       "homes": 1,
       "marks": [
+        {
+          "concept": "compressibility-factor",
+          "in": "Isotherm of a cubic equation of state"
+        },
         {
           "concept": "residual",
           "in": "Isotherm of a cubic equation of state"

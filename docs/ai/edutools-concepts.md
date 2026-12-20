@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 240 concepts, each with one home section, and 1416 links to them from the prose of 156 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 276 concepts, each with one home section, and 1503 links to them from the prose of 163 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -16,13 +16,18 @@ There are 240 concepts, each with one home section, and 1416 links to them from 
 | Absorption refrigeration (`absorption-refrigeration`) | absorption chiller, absorption machine | `cold-from-heat`: Absorption: dissolve, pump, boil out (`step=absorption-dissolve-pump-boil-out`) | 1 chapters |
 | Heat ratio (`heat-ratio`) | thermal coefficient of performance | `cold-from-heat`: What the heat costs: the heat ratio (`step=what-the-heat-costs-the-heat-ratio`) | 0 chapters |
 | Steam-jet refrigeration (`steam-jet-refrigeration`) | steam jet refrigeration, steam jet machine | `cold-from-heat`: The steam jet: an ejector for a compressor (`step=the-steam-jet-an-ejector-for-a-compressor`) | 0 chapters |
+| Entropy generation (`entropy-generation`) | entropy generated, generation of entropy, entropy production | `what-is-entropy`: Entropy balance (`step=entropy-balance`) | 9 chapters |
+| Entropy (`entropy`) | - | `what-is-entropy`: Definition and third-law datum (`step=definition-and-third-law-datum`) | 24 chapters |
+| Exergy (`exergy`) | - | `what-is-exergy`: Physical exergy of a stream (`step=physical-exergy-of-a-stream`) | 8 chapters |
+| Exergy destruction (`exergy-destruction`) | exergy destroyed, exergy is destroyed, destroyed exergy, lost work | `what-is-exergy`: Exergy destruction (`step=exergy-destruction`) | 3 chapters |
+| Compressibility factor (`compressibility-factor`) | compressibility factors | `thermometer-trust`: Gas thermometer and compressibility factor (`step=gas-thermometer-and-compressibility-factor`) | 10 chapters |
 | Antoine equation (`antoine-equation`) | Antoine | `property-origins`: Correlated values: vapour pressure and the acentric factor (`step=correlated-values-vapour-pressure-and-the-acentric-factor`) | 4 chapters |
 | Activity coefficient from measured equilibrium (`activity-coefficient-from-data`) | activity coefficients from measured equilibrium | `property-trust`: Activity coefficients from measured equilibrium (`step=activity-coefficients-from-measured-equilibrium`) | 1 chapters |
 | Herington's area test (`herington-area-test`) | area test of Herington, area test | `property-trust`: Area test of Herington (`step=area-test-of-herington`) | 2 chapters |
 | Residual of a fitted point (`fit-residual`) | residual of point k | `database-to-parameters`: Objective function (`step=objective-function`) | 1 chapters |
 | Poynting factor (`poynting-factor`) | Poynting correction, Poynting | `mixture-equilibrium`: Two ways to write the fugacity of the liquid (`step=two-ways-to-write-the-fugacity-of-the-liquid`) | 6 chapters |
 | Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 10 chapters |
-| Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 20 chapters |
+| Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 21 chapters |
 | Azeotrope (`azeotrope`) | azeotropes, azeotropic | `mixture-equilibrium`: Deviations, azeotropes and two liquids (`step=deviations-azeotropes-and-two-liquids`) | 18 chapters |
 | Average absolute deviation (`average-absolute-deviation`) | - | `four-ways-mixture`: Average absolute deviation (`step=average-absolute-deviation`) | 4 chapters |
 | COSMO-SAC (`cosmo-sac`) | - | `cosmo-sac-theory`: Activity coefficient from surface contacts (`step=activity-coefficient-from-surface-contacts`) | 6 chapters |
@@ -31,7 +36,9 @@ There are 240 concepts, each with one home section, and 1416 links to them from 
 | UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 8 chapters |
 | UNIFAC (`unifac`) | - | `unifac-theory`: Activity coefficient by group contributions (`step=activity-coefficient-by-group-contributions`) | 9 chapters |
 | Activity coefficient at infinite dilution (`infinite-dilution-activity-coefficient`) | activity coefficients at infinite dilution, infinite-dilution activity coefficient, infinite-dilution activity coefficients | `unifac-theory`: Activity coefficient at infinite dilution (`step=activity-coefficient-at-infinite-dilution`) | 4 chapters |
+| Design heuristic (`design-heuristic`) | design heuristics, heuristic, heuristics, rule of thumb, rules of thumb | `rules-of-thumb`: Design heuristic (`step=design-heuristic`) | 9 chapters |
 | Operating line of a flash (`flash-line`) | operating line of the flash | `flash-operating-line`: Flash balance and operating line (`step=flash-balance-and-operating-line`) | 1 chapters |
+| Rachford-Rice equation (`rachford-rice-equation`) | Rachford-Rice, Rachford and Rice | `flash-operating-line`: Rachford-Rice equation (`step=rachford-rice-equation`) | 3 chapters |
 | System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 5 chapters |
 | Stream specification (`stream-specification`) | stream specifications | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 1 chapters |
 | Basis of calculation (`basis-of-calculation`) | calculation basis | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 1 chapters |
@@ -145,7 +152,10 @@ There are 240 concepts, each with one home section, and 1416 links to them from 
 | Partial condenser (`partial-condenser`) | partial condensers | `column-system`: Reflux and the condenser (`step=reflux-and-the-condenser`) | 6 chapters |
 | Energy balance of a column (`column-energy-balance`) | energy balance of the column | `column-system`: Energy balance of the column (`step=energy-balance-of-the-column`) | 1 chapters |
 | Validity range (`validity-range`) | - | `fitted-model-limits`: Fitted parameters and their data (`step=fitted-parameters-and-their-data`) | 2 chapters |
+| Solubility product (`solubility-product`) | solubility products | `salt-mixing`: Solubility product (`step=solubility-product`) | 0 chapters |
+| Debye-Hückel limiting law (`debye-huckel-limiting-law`) | Debye-Hückel, Debye-Hueckel, Debye and Hückel | `electrolyte-models`: Debye-Hückel limiting law (`step=debye-huckel-limiting-law`) | 5 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 11 chapters |
+| Osmotic coefficient (`osmotic-coefficient`) | osmotic coefficients | `electrolyte-models`: Comparison with measured tables (`step=comparison-with-measured-tables`) | 2 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 15 chapters |
 | Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 8 chapters |
 | Composition pinch (`composition-pinch`) | pinch | `fug`: Minimum reflux ratio: the Underwood equations (`step=minimum-reflux-ratio-the-underwood-equations`) | 7 chapters |
@@ -172,6 +182,7 @@ There are 240 concepts, each with one home section, and 1416 links to them from 
 | Number of transfer units (NTU) of an exchanger (`number-of-transfer-units`) | NTU | `entu`: Number of transfer units (`step=number-of-transfer-units`) | 1 chapters |
 | Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 7 chapters |
 | Isentropic temperature exponent (`isentropic-temperature-exponent`) | - | `compression`: Isentropic work and head (`step=isentropic-work-and-head`) | 1 chapters |
+| Relative gain array (`relative-gain-array`) | relative gain, relative gains, RGA | `loop-placement`: Relative gain array (`step=relative-gain-array`) | 1 chapters |
 | Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
 | Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
 | Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 11 chapters |
@@ -188,6 +199,8 @@ There are 240 concepts, each with one home section, and 1416 links to them from 
 | Pi theorem (`pi-theorem`) | Buckingham | `correlation-simplicity`: Number of dimensionless groups: the Pi theorem (`step=number-of-dimensionless-groups-the-pi-theorem`) | 1 chapters |
 | Arrhenius law (`arrhenius-law`) | Arrhenius | `how-do-we-know-k`: Temperature dependence: the modified Arrhenius law (`step=temperature-dependence-the-modified-arrhenius-law`) | 7 chapters |
 | Fall-off of a rate constant (`fall-off`) | fall-off, Lindemann, Troe | `how-do-we-know-k`: Pressure dependence: Lindemann and Troe fall-off (`step=pressure-dependence-lindemann-and-troe-fall-off`) | 1 chapters |
+| Ignition delay (`ignition-delay`) | ignition delays | `methane-assembly`: Ignition delay (`step=ignition-delay`) | 0 chapters |
+| Chain branching (`chain-branching`) | - | `methane-assembly`: Chain branching of the methyl radical (`step=chain-branching-of-the-methyl-radical`) | 0 chapters |
 | Lewis factor (`lewis-factor`) | - | `merkel`: Lewis factor (`step=limits/lewis-factor`) | 1 chapters |
 | Immiscible liquids (`immiscible-liquids`) | two immiscible liquids | `steam-distillation`: Two liquids that stay apart each keep their own vapour pressure (`step=two-liquids-that-stay-apart-each-keep-their-own-vapour-pressure`) | 0 chapters |
 | Steam distillation (`steam-distillation`) | steam-distilled | `steam-distillation`: The vapour and the steam it costs (`step=the-vapour-and-the-steam-it-costs`) | 0 chapters |
@@ -214,7 +227,12 @@ There are 240 concepts, each with one home section, and 1416 links to them from 
 | Concentration polarisation (`concentration-polarisation`) | concentration polarization | `membrane-separation`: Concentration polarisation: the wall is not the bulk (`step=concentration-polarisation-the-wall-is-not-the-bulk`) | 0 chapters |
 | Thiele modulus (`thiele-modulus`) | Thiele moduli | `thiele`: Thiele modulus (`step=thiele-modulus`) | 3 chapters |
 | Weisz modulus (`weisz-modulus`) | Weisz-Prater | `thiele`: Weisz modulus (`step=weisz-modulus`) | 1 chapters |
+| Frequency response (`frequency-response`) | - | `bode`: Frequency response of a linear system (`step=frequency-response-of-a-linear-system`) | 2 chapters |
 | Frequency response of a first-order lag (`first-order-frequency-response`) | - | `bode`: The first-order lag of a stirred tank (`step=the-first-order-lag-of-a-stirred-tank`) | 1 chapters |
+| Corner frequency (`corner-frequency`) | - | `bode`: Corner frequency and asymptotes (`step=corner-frequency-and-asymptotes`) | 0 chapters |
+| Phase margin (`phase-margin`) | - | `bode`: The open loop, and the two crossover frequencies (`step=the-open-loop-and-the-two-crossover-frequencies`) | 0 chapters |
+| Gain margin (`gain-margin`) | - | `bode`: The open loop, and the two crossover frequencies (`step=the-open-loop-and-the-two-crossover-frequencies`) | 1 chapters |
+| Alarm flood (`alarm-flood`) | alarm floods | `operator-panels`: Alarm rate (`step=alarm-rate`) | 0 chapters |
 | Tear stream (`tear-stream`) | tear streams | `tear-streams`: Tear stream and the fixed-point problem (`step=tear-stream-and-the-fixed-point-problem`) | 6 chapters |
 | Jacobian (`jacobian`) | Jacobians | `linear-algebra-without-pain`: Newton step and the Jacobian system (`step=newton-step-and-the-jacobian-system`) | 16 chapters |
 | Loop gain of a recycle (`loop-gain`) | loop gain | `relaxation`: Direct substitution and the loop gain (`step=direct-substitution-and-the-loop-gain`) | 1 chapters |
@@ -224,10 +242,23 @@ There are 240 concepts, each with one home section, and 1416 links to them from 
 | Held-out deviation (`held-out-deviation`) | held-out deviations | `least-squares`: Held-out deviation and acceptance band (`step=held-out-deviation-and-acceptance-band`) | 2 chapters |
 | Case folder (`case-folder`) | case folders | `case-assembly`: Layout of a case (`step=layout-of-a-case`) | 1 chapters |
 | Precedence of records (`record-precedence`) | record precedence | `case-assembly`: Precedence of records (`step=precedence-of-records`) | 0 chapters |
+| Estimate class (`estimate-class`) | estimate classes, class of estimate, classes of estimate | `front-end-loading`: Estimate classes (`step=estimate-classes`) | 1 chapters |
 | Protective layer (`protective-layer`) | protective layers, layers of protection | `process-safety`: Failure of protective layers: Gall and Kletz (`step=failure-of-protective-layers-gall-and-kletz`) | 0 chapters |
 | Inherently safer design (`inherently-safer-design`) | inherently safer, inherent safety | `process-safety`: The inherently safer principles (`step=the-inherently-safer-principles`) | 1 chapters |
 | MTSR (`mtsr`) | maximum temperature of the synthesis reaction | `process-safety`: Cooling failure, accumulation and the MTSR (`step=cooling-failure-accumulation-and-the-mtsr`) | 1 chapters |
 | Criticality class (`criticality-class`) | criticality classes | `process-safety`: The five criticality classes (`step=the-five-criticality-classes`) | 0 chapters |
+| Set pressure (`set-pressure`) | - | `overpressure`: Operating, design, set and relieving pressure (`step=operating-design-set-and-relieving-pressure`) | 0 chapters |
+| Back pressure (`back-pressure`) | - | `overpressure`: Relief devices and back pressure (`step=relief-devices-and-back-pressure`) | 0 chapters |
+| View factor (`view-factor`) | view factors | `pool-fire`: Solid-flame model and the view factor (`step=solid-flame-model-and-the-view-factor`) | 0 chapters |
+| Secondary containment (`secondary-containment`) | - | `bund`: Primary, secondary and tertiary containment (`step=primary-secondary-and-tertiary-containment`) | 0 chapters |
+| Net volume of a bund (`bund-net-volume`) | net volume | `bund`: Net volume and useful capacity (`step=net-volume-and-useful-capacity`) | 1 chapters |
+| Freeboard (`freeboard`) | - | `bund`: Freeboard, rain and fire water (`step=freeboard-rain-and-fire-water`) | 0 chapters |
+| Ductile-brittle transition (`ductile-brittle-transition`) | - | `materials`: The ductile-brittle transition (`step=the-ductile-brittle-transition`) | 0 chapters |
+| Creep (`creep`) | - | `materials`: Creep and the homologous temperature (`step=creep-and-the-homologous-temperature`) | 0 chapters |
+| Sensitisation (`sensitisation`) | sensitised | `materials`: Sensitisation, the L grades and loss of passivity (`step=sensitisation-the-l-grades-and-loss-of-passivity`) | 0 chapters |
+| Corrosion allowance (`corrosion-allowance`) | corrosion allowances | `materials`: Shell wall and corrosion allowance (`step=shell-wall-and-corrosion-allowance`) | 1 chapters |
+| Stoichiometric gross margin (`gross-margin`) | gross margin, gross margins | `route-screening`: Stoichiometric gross margin (`step=stoichiometric-gross-margin`) | 3 chapters |
+| Atom economy (`atom-economy`) | - | `route-screening`: Atom economy (`step=atom-economy`) | 1 chapters |
 | Capital cost (`capital-cost`) | total capital investment | `plant-cost`: Fixed capital, working capital and the estimate class (`step=fixed-capital-working-capital-and-the-estimate-class`) | 7 chapters |
 | Six-tenths rule (`six-tenths-rule`) | - | `plant-cost`: Purchased cost as a function of size (`step=purchased-cost-as-a-function-of-size`) | 1 chapters |
 | Working capital (`working-capital`) | - | `plant-cost`: Working capital (`step=working-capital`) | 6 chapters |
@@ -239,10 +270,15 @@ There are 240 concepts, each with one home section, and 1416 links to them from 
 | Internal rate of return (`internal-rate-of-return`) | IRR | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 3 chapters |
 | Payback time (`payback-time`) | payback | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 3 chapters |
 | Break-even (`break-even`) | break even | `plant-running-cost`: Break-even: the operating, NPV and price answers (`step=break-even-the-operating-npv-and-price-answers`) | 5 chapters |
+| Lot (`production-lot`) | lot size, lot sizes | `campaign-plan`: Lot size and number of lots (`step=lot-size-and-number-of-lots`) | 0 chapters |
+| Limiting cycle time (`limiting-cycle-time`) | - | `campaign-plan`: Cycle time, limiting cycle time and utilisation (`step=cycle-time-limiting-cycle-time-and-utilisation`) | 0 chapters |
+| Changeover (`changeover`) | changeovers | `campaign-plan`: Campaign span, changeover and occupancy (`step=campaign-span-changeover-and-occupancy`) | 0 chapters |
 | Hansen distance (`hansen-distance`) | distance of Hansen | `solvent-mixture`: Hansen distance and relative energy difference (`step=hansen-distance-and-relative-energy-difference`) | 1 chapters |
 | Relative energy difference (`relative-energy-difference`) | - | `solvent-mixture`: Hansen distance and relative energy difference (`step=hansen-distance-and-relative-energy-difference`) | 1 chapters |
 | Volume-fraction average of the Hansen parameters (`hansen-blend-average`) | volume-fraction average | `solvent-mixture`: Mixture of solvents (`step=mixture-of-solvents`) | 1 chapters |
+| Nominal pipe size (`nominal-pipe-size`) | nominal size, nominal sizes | `calculated-to-bought`: Pipe: the next nominal size (`step=pipe-the-next-nominal-size`) | 0 chapters |
+| Ruth's law (`ruth-law`) | Ruth law | `filter-press-cycle`: Constant-pressure cake filtration (`step=constant-pressure-cake-filtration`) | 0 chapters |
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 6 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 4 chapters |
-| Equation of state (`equation-of-state`) | equations of state | `two-roots`: Isotherm of a cubic equation of state (`step=isotherm-of-a-cubic-equation-of-state`) | 32 chapters |
+| Equation of state (`equation-of-state`) | equations of state | `two-roots`: Isotherm of a cubic equation of state (`step=isotherm-of-a-cubic-equation-of-state`) | 34 chapters |
