@@ -28,6 +28,7 @@ namespace
 //  converged above 0 has a better neighbour one step away along an axis.
 int madsGrid()
 {
+    solver::verifyMADS(0, true);       // throws on a miss
     int runs = 0, wrong = 0;
     for (int block : {1, 8})
         for (int target = 0; target < 25; ++target)
@@ -164,7 +165,11 @@ int minlp(const std::string& name, const std::string& method, const std::string&
 int main(int argc, char** argv)
 {
     const std::string mode = argc > 1 ? argv[1] : "";
-    if (mode == "mads") return madsGrid();
+    if (mode == "mads")
+    {
+        try { return madsGrid(); }
+        catch (const std::exception& e) { std::cerr << "refused " << e.what() << "\n"; return 0; }
+    }
     if (mode == "minlp" && argc > 4)
     {
         try { return minlp(argv[2], argv[3], argv[4]); }

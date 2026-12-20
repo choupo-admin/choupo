@@ -257,7 +257,8 @@ scalar tCrit95(int dof)
 }
 
 // Solve  (J^T J + lambda*diag(J^T J)) * dp = -J^T r   by Gauss-Jordan.
-// Returns dp in-place; throws if singular.
+// Returns dp in-place; throws if singular.  The columns are scaled to unit norm
+// first, so what counts as singular does not depend on the parameters' units.
 sVector solveDamped(const std::vector<sVector>& J,
                     const sVector& r,
                     scalar lambda)
@@ -277,13 +278,27 @@ sVector solveDamped(const std::vector<sVector>& J,
         for (std::size_t k = 0; k < N; ++k)
             b[i] -= J[k][i] * r[k];
     }
-    for (std::size_t i = 0; i < P; ++i) A[i][i] *= (1.0 + lambda);
+    sVector d(P, 1.0);
+    for (std::size_t i = 0; i < P; ++i)
+    {
+        if (!(A[i][i] > 0.0))
+            throw std::runtime_error("FitParameters: singular normal matrix --- the"
+                " residuals do not depend on parameter " + std::to_string(i + 1)
+                + " of the fit");
+        d[i] = std::sqrt(A[i][i]);
+    }
+    for (std::size_t i = 0; i < P; ++i)
+    {
+        b[i] /= d[i];
+        for (std::size_t j = 0; j < P; ++j) A[i][j] /= d[i] * d[j];
+        A[i][i] *= (1.0 + lambda);
+    }
 
     // Gauss-Jordan elimination
     for (std::size_t i = 0; i < P; ++i)
     {
         scalar piv = A[i][i];
-        if (std::abs(piv) < 1.0e-18)
+        if (std::abs(piv) < 1.0e-14)
             throw std::runtime_error("FitParameters: singular normal matrix "
                 "--- check that parameters are independent");
         for (std::size_t j = 0; j < P; ++j) A[i][j] /= piv;
@@ -296,6 +311,7 @@ sVector solveDamped(const std::vector<sVector>& J,
             b[r2] -= f * b[i];
         }
     }
+    for (std::size_t i = 0; i < P; ++i) b[i] /= d[i];
     return b;
 }
 

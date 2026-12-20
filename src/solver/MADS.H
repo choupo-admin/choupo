@@ -229,6 +229,8 @@ MADSResult mads(const MADSEvaluator& eval,
 //  block evaluator equals the one-point path, and block 4 evaluated by
 //  parallelFor at 1 and at 4 threads gives the identical history.  Returns the worst |f - f*|; throws
 //  std::runtime_error on a miss (a merge-blocking gate, as verifySQP).
-scalar verifyMADS(int verbosity = 0);
+//  `contracts`: also the block, speculative and quadratic searches (30 s; run by
+//  bin/curate/check_optimisation_answers.py, not at the start of every run).
+scalar verifyMADS(int verbosity = 0, bool contracts = false);
 
 } // namespace Choupo::solver

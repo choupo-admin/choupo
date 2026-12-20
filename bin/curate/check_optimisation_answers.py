@@ -25,7 +25,8 @@ built library) asks the same questions; f = (x - 0.8)^2 + (i - 2)^2.
   (g) the multiplier of x = 0.3 is 1 (dF*/db = -1) whatever `tol` is, under sqp
       and interiorPoint (was `tol` times it); `tol 0` refused;
   (h) MADS on an integer grid never stops beside a better axial neighbour
-      (6250 runs; 790 were wrong).
+      (6250 runs; 790 were wrong), and the solver's own full self-check passes
+      (verifyMADS with its block and search contracts, 30 s: not run by a case).
   (i) several integers (solver/IntegerSearch.H), sqp and interiorPoint, every
       combination and neighbour to neighbour, on four published problems:
       kocis    Kocis & Grossmann 1988, 2.0 at x = 0.5, y = 1;

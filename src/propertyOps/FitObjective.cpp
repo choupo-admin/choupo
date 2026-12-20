@@ -260,7 +260,14 @@ Outcome minimise(const std::function<scalar(const sVector&)>& f, const sVector& 
     Outcome out;
     out.ran = true;
     int evals = 0;
-    auto eval = [&](const sVector& x) { ++evals; return f(x); };
+    //  The budget holds for every call, the simplex set-up, the expansion and the
+    //  shrink included: past it a point answers +inf and the best one stands.
+    auto eval = [&](const sVector& x)
+    {
+        if (evals >= maxEvaluations) return std::numeric_limits<scalar>::infinity();
+        ++evals;
+        return f(x);
+    };
 
     sVector best = clampTo(x0, lo, hi);
     scalar  fBest = eval(best);
