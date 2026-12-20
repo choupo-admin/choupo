@@ -133,7 +133,7 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
   //  a band of diagonal dark stripes round the glass over the whole flooded spacing, shown only where the engine's
   //  rating says floodApproach >= 1.  (A striped disc on the deck was edge-on, and unreadable, in the whole-column view.)
   const hatchCv = document.createElement("canvas"); hatchCv.width = 64; hatchCv.height = 64;
-  { const g = hatchCv.getContext("2d"); if (g) { g.clearRect(0, 0, 64, 64); g.strokeStyle = "rgba(150,14,18,0.95)"; g.lineWidth = 6;
+  { const g = hatchCv.getContext("2d"); if (g) { g.clearRect(0, 0, 64, 64); g.globalAlpha = 0.95; g.strokeStyle = css(T3, 0x960e12); g.lineWidth = 6;
       for (let q = -64; q <= 128; q += 16) { g.beginPath(); g.moveTo(q, 64); g.lineTo(q + 64, 0); g.stroke(); } } }
   const hatchTex = keep(new T3.CanvasTexture(hatchCv)); hatchTex.wrapS = hatchTex.wrapT = T3.RepeatWrapping; hatchTex.repeat.set(8, 2);
   //  front faces only: the two sides of the band would cross into a grid and hide the froth behind it (seen on a render)
