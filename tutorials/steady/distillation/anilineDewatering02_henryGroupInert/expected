@@ -50,8 +50,8 @@ kpi     dewater                V_boilup_kmol_h  78.8113805681    1e-4
 kpi     dewater                boilupRatio      0.595272060429   1e-4
 kpi     dewater                decanterCondensate_kmol_h 44.3962824035    1e-4
 kpi     dewater                decanterDraw_kmol_h 41.17            1e-4
-kpi     dewater                decanterLLclosure 4.46948034138e-13 abs:1e-9
-kpi     dewater                decanterLeverResidual 6.93889390391e-18 abs:1e-9
+kpi     dewater                decanterLLclosure 4.46948034138e-13 abs:1e-10
+kpi     dewater                decanterLeverResidual 6.93889390391e-18 abs:1e-10
 kpi     dewater                decanterOrganicFraction 0.0726701027395  1e-4
 kpi     dewater                decanterRefluxRatio 0.0783648871391  1e-4
 kpi     dewater                decanterReflux_kmol_h 3.22628240352    1e-4
