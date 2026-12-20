@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 206 concepts, each with one home section, and 1326 links to them from the prose of 154 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 215 concepts, each with one home section, and 1332 links to them from the prose of 154 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -36,11 +36,20 @@ There are 206 concepts, each with one home section, and 1326 links to them from 
 | Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `process-formulation`: Unknowns, equations and specifications (`step=unknowns-equations-and-specifications`) | 8 chapters |
 | Balance closure (`balance-closure`) | closure of the balance, closure of the balances, closure of a balance | `process-formulation`: Closure of a solved problem (`step=closure-of-a-solved-problem`) | 6 chapters |
 | Commodity chemical (`commodity-chemical`) | commodity chemicals | `chemical-competition`: The same product, eight producers (`step=the-same-product-eight-producers`) | 0 chapters |
-| Cash cost (`cash-cost`) | cash costs | `chemical-competition`: Three costs of one producer (`step=three-costs-of-one-producer`) | 0 chapters |
+| Cash cost (`cash-cost`) | cash costs | `chemical-competition`: Three costs of one producer (`step=three-costs-of-one-producer`) | 1 chapters |
 | Cost curve (`cost-curve`) | supply curve, cost curves | `chemical-competition`: The cost curve and who sets the price (`step=the-cost-curve-and-who-sets-the-price`) | 0 chapters |
 | Marginal producer (`marginal-producer`) | marginal producers | `chemical-competition`: The cost curve and who sets the price (`step=the-cost-curve-and-who-sets-the-price`) | 0 chapters |
 | Operating rate (`operating-rate`) | industry operating rate | `chemical-competition`: Capacity arrives in lumps (`step=capacity-arrives-in-lumps`) | 0 chapters |
 | Capacity cycle (`capacity-cycle`) | capacity cycles | `chemical-competition`: Capacity arrives in lumps (`step=capacity-arrives-in-lumps`) | 0 chapters |
+| Specialty chemical (`specialty-chemical`) | specialty chemicals, specialty product | `chemical-competition`: Commodity against specialty (`step=commodity-against-specialty`) | 0 chapters |
+| Vertical integration (`vertical-integration`) | backward integration, forward integration, integrated producer | `chemical-competition`: Integration (`step=integration`) | 0 chapters |
+| Take-or-pay (`take-or-pay`) | take or pay | `chemical-competition`: Contracts: who carries which risk (`step=contracts-who-carries-which-risk`) | 0 chapters |
+| Formula pricing (`formula-pricing`) | formula price, indexed price | `chemical-competition`: Contracts: who carries which risk (`step=contracts-who-carries-which-risk`) | 1 chapters |
+| Delivered cost (`delivered-cost`) | delivered costs, duty-paid cost | `chemical-competition`: Which market a plant serves (`step=which-market-a-plant-serves`) | 0 chapters |
+| Import parity (`import-parity`) | import price parity | `chemical-competition`: Which market a plant serves (`step=which-market-a-plant-serves`) | 1 chapters |
+| Netback (`netback`) | export parity | `chemical-competition`: Which market a plant serves (`step=which-market-a-plant-serves`) | 0 chapters |
+| Barrier to entry (`barrier-to-entry`) | barriers to entry, entry barrier | `chemical-competition`: Barriers to entry (`step=barriers-to-entry`) | 0 chapters |
+| Experience curve (`experience-curve`) | learning curve | `chemical-competition`: Barriers to entry (`step=barriers-to-entry`) | 0 chapters |
 | Model parameter (`model-parameter`) | model parameters | `choosing-a-model`: Two pans: what a model asks and what it gives (`step=two-pans-what-a-model-asks-and-what-it-gives`) | 0 chapters |
 | Pair parameter (`pair-parameter`) | pair parameters, binary interaction parameter | `choosing-a-model`: What each family asks, and what the catalogue holds (`step=what-each-family-asks-and-what-the-catalogue-holds`) | 1 chapters |
 | Predictive model (`predictive-model`) | predictive models | `choosing-a-model`: What each family asks, and what the catalogue holds (`step=what-each-family-asks-and-what-the-catalogue-holds`) | 1 chapters |
@@ -201,7 +210,7 @@ There are 206 concepts, each with one home section, and 1326 links to them from 
 | Six-tenths rule (`six-tenths-rule`) | - | `plant-cost`: Purchased cost as a function of size (`step=purchased-cost-as-a-function-of-size`) | 1 chapters |
 | Working capital (`working-capital`) | - | `plant-cost`: Working capital (`step=working-capital`) | 6 chapters |
 | Operating cost (`operating-cost`) | cost of manufacture | `plant-running-cost`: Cost of manufacture: the itemised sum and the three-term form (`step=cost-of-manufacture-the-itemised-sum-and-the-three-term-form`) | 8 chapters |
-| Depreciation (`depreciation`) | depreciable life | `plant-running-cost`: Depreciation: straight line and asset classes (`step=depreciation-straight-line-and-asset-classes`) | 5 chapters |
+| Depreciation (`depreciation`) | depreciable life | `plant-running-cost`: Depreciation: straight line and asset classes (`step=depreciation-straight-line-and-asset-classes`) | 6 chapters |
 | Cash flow (`cash-flow`) | - | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 9 chapters |
 | Net present value (`net-present-value`) | NPV | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 6 chapters |
 | Discount rate (`discount-rate`) | - | `plant-running-cost`: Cash flow, net present value, internal rate of return and payback (`step=cash-flow-net-present-value-internal-rate-of-return-and-payback`) | 6 chapters |

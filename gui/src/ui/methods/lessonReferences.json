@@ -6386,6 +6386,152 @@
             "evidence": "api.crossref.org/works/10.2307/2555532: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K1)",
             "date": "2026-12-20"
           }
+        },
+        {
+          "text": "Haldi, J.; Whitcomb, D. (1967). Economies of Scale in Industrial Plants. Journal of Political Economy 75(4, Part 1), 373–385.",
+          "doi": "10.1086/259293",
+          "note": "Capital against capacity measured over industrial plants (step 7).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1086/259293: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Lieberman, M. B. (1987). Market Growth, Economies of Scale, and Plant Size in the Chemical Processing Industries. The Journal of Industrial Economics 36(2), 175–191.",
+          "doi": "10.2307/2098411",
+          "note": "The growth of a market against the size of the plants built (step 7).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2098411: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Porter, M. E. (1998 printing). Competitive Strategy: Techniques for Analyzing Industries and Competitors. New York: The Free Press. ISBN 0-684-84148-7.",
+          "note": "Cost leadership and differentiation as generic strategies (step 8); chapter 2 'Generic Competitive Strategies'.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "bibliographic record of the 1998 printing (ISBN 0-684-84148-7) as given by the design (docs/design/c779, section 7), the first-edition record not found; the table of contents was seen through a secondary copy; text not read (C779 K2)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Williamson, O. E. (1999). The Vertical Integration of Production: Market Failure Considerations, in Firms, Markets, and Hierarchies, Oxford University Press, 17–31.",
+          "doi": "10.1093/oso/9780195119510.003.0002",
+          "note": "The boundary of the firm and the cost of a market transaction (step 9); the reprint record, the 1971 journal record not verified and not cited.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1093/oso/9780195119510.003.0002: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Lieberman, M. B. (1991). Determinants of Vertical Integration: An Empirical Test. The Journal of Industrial Economics 39(5), 451–466.",
+          "doi": "10.2307/2098455",
+          "note": "Determinants of integration tested on chemical products (step 9).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2098455: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Masten, S. E.; Crocker, K. J. (1985). Efficient Adaptation in Long-Term Contracts: Take-or-Pay Provisions for Natural Gas. The American Economic Review 75(5), 1083–1093.",
+          "note": "The mechanism of a take-or-pay clause, for a gas buyer and producer (step 10); cited for the mechanism, not for ammonia.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "EconPapers record of the journal (AER 75(5) 1083-1093) and the OSTI abstract, checked 2026-12-19/20 by the designer and the reviewer (docs/design/c779, section 7); text not read",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Joskow, P. L. (1987). Contract Duration and Relationship-Specific Investments: Empirical Evidence from Coal Markets. The American Economic Review 77(1), 168–185.",
+          "note": "Contract duration where investments are specific (step 10).",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "IDEAS and EconPapers records of the journal (AER 77(1) 168-185), checked 2026-12-19 by the designer (docs/design/c779, section 7); text not read",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Arora, A. (1997). Patents, licensing, and market structure in the chemical industry. Research Policy 26(4–5), 391–403.",
+          "doi": "10.1016/S0048-7333(97)00014-0",
+          "note": "Licensing of chemical processes and market structure (step 12).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/S0048-7333(97)00014-0: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Arora, A.; Fosfuri, A. (2003). Licensing the market for technology. Journal of Economic Behavior & Organization 52(2), 277–295.",
+          "doi": "10.1016/S0167-2681(03)00002-7",
+          "note": "The market for technology and the licensor's incentives (step 12).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/S0167-2681(03)00002-7: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Lieberman, M. B. (1984). The Learning Curve and Pricing in the Chemical Processing Industries. The RAND Journal of Economics 15(2), 213–228.",
+          "doi": "10.2307/2555676",
+          "note": "Unit cost and cumulative output in chemical products (step 13).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2555676: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Lieberman, M. B. (1987). Excess Capacity as a Barrier to Entry: An Empirical Appraisal. The Journal of Industrial Economics 35(4), 607–627.",
+          "doi": "10.2307/2098590",
+          "note": "Excess capacity as a barrier to entry, tested on chemical products (step 13).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2098590: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Spence, A. M. (1977). Entry, Capacity, Investment and Oligopolistic Pricing. The Bell Journal of Economics 8(2), 534–544.",
+          "doi": "10.2307/3003302",
+          "note": "Capacity installed ahead of entry and what an entrant expects (step 13).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/3003302: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Dixit, A. (1980). The Role of Investment in Entry-Deterrence. The Economic Journal 90(357), 95–106.",
+          "doi": "10.2307/2231658",
+          "note": "Investment as a commitment against entry (step 13).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2231658: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Ghemawat, P. (1984). Capacity Expansion in the Titanium Dioxide Industry. The Journal of Industrial Economics 33(2), 145–163.",
+          "doi": "10.2307/2098506",
+          "note": "Capacity expansion in one chemical industry (step 13).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.2307/2098506: title, authors, container, volume, issue and first page matched; text not read for this page (C779 K2/K3)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "Porter, M. E. (1979). How Competitive Forces Shape Strategy. Harvard Business Review 57(2), 137–145.",
+          "note": "The five forces as a checklist of an industry's structure (step 13).",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "publisher's reprint index of Harvard Business Review 57(2) 137-145 (no DOI), checked 2026-12-19 by the designer (docs/design/c779, section 7); text not read",
+            "date": "2026-12-20"
+          }
         }
       ]
     },

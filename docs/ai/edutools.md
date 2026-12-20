@@ -170,7 +170,7 @@ From the product and the capacity to the route, the integration and the investme
 - Errors in the economics of a plant (`economics-errors`, C): Eight recurring economics errors against the engine's cash flow of a plant.
 - Where to build it, what to make, and what it sells for (`site-process-price`, C): Site ranking, patent mass basis and the margin chain to shelf price.
 - Demand forecast for a drug product (`demand-forecast`, C): Three demand forecasts on one history, set beside two engine runs.
-- Competition (`chemical-competition`, C): Cost curve, marginal producer and the price it sets.
+- Competition (`chemical-competition`, C): Cost curve, marginal producer, capacity cycle, contracts and barriers to entry.
 - Patent expiry and generic entry (`patent-expiry`, I): Price erosion, generic volume and the economics of an expiring patent.
 - Intellectual property as competitive strategy (`ip-strategy`, I): Patent, trade secret and filing timing: criteria, cases and legal limits.
 - Economic appraisal and project risk: lessons from the Sines PTA plant (`sines-pta`, C): Appraisal of a commodity plant: spread, offtake, NPV and break-even.

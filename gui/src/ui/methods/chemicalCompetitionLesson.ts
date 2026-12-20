@@ -16,7 +16,7 @@
   The chapter "How chemical companies compete", as DATA (tool id
   `chemical-competition`; BACKLOG C779, design
   docs/design/c779-how-chemical-companies-compete.md, slice K1: steps 1-6;
-  K2 adds steps 7-10 and K3 steps 11-13).
+  slice K2 steps 7-11 (the geography step is 11), slice K3 steps 12-14).
 
   NO RESULT NUMBER IS TYPED HERE: every cost, capacity and price on the page
   is a row of a run recorded in chemicalCompetitionTable.json (or a live run)
@@ -64,7 +64,7 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
     body: "One plant has three costs per kilogram, and each answers a different question.  The direct cost of the raw materials, utilities "
       + "and waste is the page's quotient of three rows of the engine by the annual production; below it every kilogram sold loses money "
       + "and the plant is better closed, so it is the short-run floor.  The cash cost is the engine's {@operating-cost|cost of "
-      + "manufacture} without depreciation per kilogram, its row `productionCostPerKg`; it adds the fixed cost of running the plant and "
+      + "manufacture} without {@depreciation|depreciation} per kilogram, its row `productionCostPerKg`; it adds the fixed cost of running the plant and "
       + "the general expenses that the costing method applies as a factor on the direct cost, and below it the plant loses cash every "
       + "year, although it may run for a time.  The price that covers the cash cost of the last plant needed is the medium-term price of "
       + "this chapter.  The full cost is the price at which the plant's {@net-present-value|net present value} is zero, the engine's price "
@@ -199,6 +199,227 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
       body: "That chapter forecasts the demand that this chapter draws as a line, and defines a capacity factor of one plant.",
     },
   },
+  {
+    n: 7,
+    title: "What decides the cost: feedstock, then scale",
+    body: "Two things set the cost of a plant before any market does: what its feedstock costs and how large it is.  In this flowsheet the feedstock is the "
+      + "hydrogen bought at the fence.  The cash cost follows the hydrogen price along a straight line, whose slope is the hydrogen bought per kilogram of "
+      + "product times the factor the costing method puts on the raw-material bill (both engine rows), and the hydrogen price at which the plant's "
+      + "{@net-present-value|net present value} reaches zero stays where it is when the hydrogen price moves.  The knob below runs producer C at each "
+      + "hydrogen price of the recorded grid; the card prints the live run and the recorded row side by side.  The scale of a plant moves its capital by an exponent: "
+      + "the page forms it from the fixed capital of two engine runs, and beside the {@six-tenths-rule|six-tenths rule} of thumb the exponent that the costing "
+      + "method gives is larger.  Two reasons are on the card.  The engine announces, run by run, the cost correlations it evaluates outside their fitted "
+      + "sizes, and each scale carries its own list; the exponent over two scales is read through those lists, never as a property of plants.  And the plant of this "
+      + "chapter is the synthesis loop: the capital of the plant that makes the hydrogen is inside the price paid for it, so the capital of the loop is the small "
+      + "part of the cost and the scale is second order for this battery limit only.  Whole plants have been measured by economists, who report capital against "
+      + "capacity over many plants and products (Haldi and Whitcomb 1967), and the growth of a market has been related to the size of the plants built in the "
+      + "chemical processing industries (Lieberman 1987c).  The labour line of the appraisal does not move with the scale: the costing method counts the pieces "
+      + "of equipment and not their size, which is a property of the method and says nothing about operators in a real plant.",
+    formula: String.raw`n_{ab} = \frac{\ln\left(I_b / I_a\right)}{\ln\left(s_b / s_a\right)}, \qquad \frac{\mathrm{d}c}{\mathrm{d}h} = \phi \, \frac{\mathrm{d}C_{\mathrm{RM}}/\mathrm{d}h}{Q}`,
+    where: [
+      { sym: "n_{ab}", means: "Capital exponent between two scales: the fixed capital grows as the scale to this power." },
+      { sym: "I_a", means: "Fixed capital of the plant at the first scale, an engine row.", unit: "M EUR" },
+      { sym: "I_b", means: "Fixed capital of the plant at the second scale, an engine row.", unit: "M EUR" },
+      { sym: "s_a", means: "First scale of the plant relative to the shipped case, applied to the feeds, the shaft powers and the tear seed together." },
+      { sym: "s_b", means: "Second scale of the plant relative to the shipped case." },
+      { sym: "c", means: "Cash cost per kilogram of product, the engine's row.", unit: "EUR/kg" },
+      { sym: "h", means: "Price of the hydrogen bought at the fence.", unit: "EUR/kg" },
+      { sym: "\\phi", means: "Factor the costing method puts on the raw-material bill (its general expenses)." },
+      { sym: "C_{\\mathrm{RM}}", means: "Yearly raw-material bill, an engine row.", unit: "EUR/yr" },
+      { sym: "Q", means: "Annual production of the plant.", unit: "kt/yr" },
+    ],
+    leadsTo: {
+      tool: "plant-cost",
+      toolLabel: "Plant cost",
+      stepTitle: "Purchased cost as a function of size",
+      body: "That chapter derives the rule of thumb that this step sets beside the exponent of the costing method.",
+    },
+  },
+  {
+    n: 8,
+    title: "Commodity against specialty",
+    defines: [
+      { id: "specialty-chemical", name: "Specialty chemical",
+        terms: ["specialty chemical", "specialty chemicals", "specialty product"],
+        not: ["a commodity bought on specification from any producer"] },
+    ],
+    body: "A specialty chemical is bought for what it does in the customer's process and is qualified by that customer, so its price rests on that performance and on the "
+      + "cost of changing supplier more than on the cash cost of the cheapest producer.  Where the cost sits is the engine's own answer: the variable share of the "
+      + "yearly cost, the quotient of two rows of the same costing method, is large for the commodity of this chapter, where the feedstock decides, and "
+      + "small for the tablets of two plant cases, where the fixed cost decides.  The two cost structures call for two strategies, which the literature names cost leadership "
+      + "and differentiation (Porter 1980): the first is won on feedstock, scale and the cost curve of the earlier steps, the second on performance, qualification "
+      + "and the service the customer values.  The tablets' prices are the plant cases' own declarations and stand for no market.  What the table leaves unpriced is the "
+      + "qualification of a supplier and the value in use; the chapter names them with the reference and writes no number for them.  A shared line that serves "
+      + "several products by campaigns is the subject of a chapter of its own.",
+    formula: String.raw`\sigma = \frac{V}{V + F}`,
+    where: [
+      { sym: "\\sigma", means: "Variable share of the yearly cost of the appraisal." },
+      { sym: "V", means: "Variable part of the yearly cost in the break-even appraisal of the engine (raw materials, utilities and the general expenses the method applies to them).", unit: "EUR/yr" },
+      { sym: "F", means: "Fixed part of the yearly cost in the same appraisal (it holds depreciation).", unit: "EUR/yr" },
+    ],
+    leadsTo: {
+      tool: "campaign-plan",
+      toolLabel: "Campaign plan",
+      stepTitle: "Several products: campaign order and directional cleans",
+      body: "That chapter plans the products that share one batch line, the plant form a specialty producer often runs.",
+    },
+  },
+  {
+    n: 9,
+    title: "Integration",
+    defines: [
+      { id: "vertical-integration", name: "Vertical integration",
+        terms: ["vertical integration", "backward integration", "forward integration", "integrated producer"],
+        not: ["a shared site of several plants served by common utilities"] },
+    ],
+    body: "Vertical integration is backward when a producer makes what it would otherwise buy, and forward when it makes what its customers would otherwise make; the "
+      + "boundary of the firm is drawn where making costs less than buying once the cost of a market transaction is counted (Williamson 1999), and the "
+      + "determinants of integration have been tested empirically on chemical products (Lieberman 1991).  The engineer's form of the question is make or "
+      + "buy for the feedstock.  The plant of this chapter buys hydrogen at the fence, so the capital and the risk of the hydrogen plant sit with the seller and "
+      + "come back to the buyer inside the price.  The break-even hydrogen price of the plant is the highest price at which the plant, at the declared product "
+      + "price, still repays its capital; a producer whose hydrogen costs more than that is paying for a feedstock the plant cannot afford, and making the "
+      + "hydrogen inside the fence is worth its capital only below it.  The table sets each producer's hydrogen cost beside that price (a page difference of two "
+      + "engine rows).  A site where several plants share utilities and feedstocks is a different object, the economics of a chemical network, which is on the "
+      + "roadmap of the project, a chapter still to come.",
+    leadsTo: {
+      tool: "plant-running-cost",
+      toolLabel: "Operating cost and cash flow",
+      stepTitle: "Break-even: the operating, NPV and price answers",
+      body: "That chapter derives the three break-evens, among them the break-even price of a feedstock that this step reads.",
+    },
+  },
+  {
+    n: 10,
+    title: "Contracts: who carries which risk",
+    defines: [
+      { id: "take-or-pay", name: "Take-or-pay",
+        terms: ["take-or-pay", "take or pay"],
+        not: ["the volume exposure of a seller whose plant runs below its capacity"] },
+      { id: "formula-pricing", name: "Formula pricing",
+        terms: ["formula pricing", "formula price", "indexed price"] },
+    ],
+    body: "A contract reallocates a risk and removes none.  Two risks reach a plant: the volume it sells and the price of what it buys or sells.  The first family of runs "
+      + "moves the operating rate of the plant, the engine's stream factor, at two product prices: the spread of the net present value over the rates is the "
+      + "volume exposure of the seller, the risk a clause would reallocate.  A take-or-pay clause obliges a buyer to pay for a minimum quantity whether or not it "
+      + "takes it.  In this case the natural place for it is the feed side: the hydrogen and the nitrogen are supplied over the fence, and there the clause moves the "
+      + "volume risk to the ammonia plant, which pays for gas it does not take.  The card forms that cost on the engine's raw-material bill at each operating rate "
+      + "(a page arithmetic, shown in EUR per year and per kilogram); the engine itself runs no clause.  The mechanism is documented for a gas buyer and a producer "
+      + "(Masten and Crocker 1985) and for coal contracts (Joskow 1987); the chapter cites them for the mechanism and not for ammonia.  The second family "
+      + "uses formula pricing: a formula price quotes the product from the cost of its feedstock, a base price plus a share of the hydrogen cost per kilogram of product times the rise of the hydrogen "
+      + "price, the page computing that price and the engine running it.  A share of one covers the hydrogen alone.  A share above one is not a commercial term: the costing method applies a "
+      + "factor of general expenses to the raw-material bill, an allocation of the estimate, so the net present value that stays flat at that share shows how the method "
+      + "allocates and shows no cost carried by a seller.",
+    formula: String.raw`p(h) = p_0 + s \, \gamma \, (h - h_0), \qquad P_{\mathrm{paid}} = \max\left(C_{\mathrm{RM}}(u),\; m \, C_{\mathrm{RM}}(u_0)\right)`,
+    where: [
+      { sym: "p(h)", means: "Product price quoted by the formula at a hydrogen price.", unit: "EUR/kg" },
+      { sym: "p_0", means: "Base product price at the base hydrogen price h_0, the highest monthly import unit value of the case.", unit: "EUR/kg" },
+      { sym: "s", means: "Share of the hydrogen cost passed through to the price: one covers the hydrogen alone." },
+      { sym: "\\gamma", means: "Hydrogen bought per kilogram of product, an engine ratio.", unit: "kg/kg" },
+      { sym: "h", means: "Hydrogen price at the fence.", unit: "EUR/kg" },
+      { sym: "h_0", means: "Base hydrogen price of the family.", unit: "EUR/kg" },
+      { sym: "P_{\\mathrm{paid}}", means: "Yearly feed bill under a take-or-pay clause.", unit: "EUR/yr" },
+      { sym: "C_{\\mathrm{RM}}(u)", means: "Yearly raw-material bill of the engine at the operating rate u.", unit: "EUR/yr" },
+      { sym: "u", means: "Operating rate of the plant, the engine's stream factor." },
+      { sym: "u_0", means: "Operating rate declared in the case, the one the clause refers to." },
+      { sym: "m", means: "Minimum share of the feed bill at the declared rate that the clause makes the plant pay." },
+    ],
+  },
+  {
+    n: 11,
+    title: "Which market a plant serves",
+    defines: [
+      { id: "delivered-cost", name: "Delivered cost",
+        terms: ["delivered cost", "delivered costs", "duty-paid cost"],
+        not: ["the CIF price of customs data, a declared uplift on a FOB value"] },
+      { id: "import-parity", name: "Import parity",
+        terms: ["import parity", "import price parity"] },
+      { id: "netback", name: "Netback",
+        terms: ["netback", "export parity"] },
+    ],
+    body: "A cost curve is drawn for one market, and a product crosses a border when it is cheaper there than what is made there.  The cost of a producer in a market "
+      + "other than its own is its cash cost at the gate, from the engine, plus what it costs to bring the product: freight per tonne and one ad valorem duty on the "
+      + "customs value, both declared inputs of the page and assumptions, because the engine holds neither.  The duty is a teaching round number whose range includes "
+      + "zero: a real duty depends on the product, the origin and the date.  The page splits the eight producers between two regions, a construction declared for "
+      + "the chapter: the four with the cheapest hydrogen in region 1, the four dearest in region 2.  Freight per tonne is the first model because it is what "
+      + "makes a product regional: when freight is large against the price, the prices of two regions can stay far apart, and when it is small they cannot.  With "
+      + "two regions, one freight and demands that do not react to price, the equilibrium is a transport problem, and two separate cost-curve lookups would be "
+      + "wrong whenever trade flows.  The page function moves product from the exporter to the importer one kilotonne at a time while the delivered cost of the next unit "
+      + "is below the cost of the local unit it displaces.  The price of the importing region is then the larger of its own marginal cost and the import parity, the delivered "
+      + "cost of the marginal exporter; the price at the exporter's gate is the netback of that price.  The regional price gap stays within freight and duty "
+      + "(equal to them when imports set the price), and it can exceed them when the exporter's capacity is used up.  A public customs value is a CIF figure "
+      + "and its freight is not read from the gap between two prices of different origins.",
+    formula: String.raw`d_k = (c_k + \tau)(1 + \delta), \qquad p_\mathrm{net} = \frac{P}{1 + \delta} - \tau`,
+    where: [
+      { sym: "d_k", means: "Duty-paid delivered cost of producer k in the other region.", unit: "EUR/kg" },
+      { sym: "c_k", means: "Cash cost of producer k at the gate, an engine row.", unit: "EUR/kg" },
+      { sym: "\\tau", means: "Freight per kilogram, the knob in EUR per tonne divided by one thousand.", unit: "EUR/kg" },
+      { sym: "\\delta", means: "Ad valorem duty on the customs value (cash cost plus freight), an assumption of the page." },
+      { sym: "p_\\mathrm{net}", means: "Netback: what an exporter keeps at its gate from a duty-paid price in the importing region.", unit: "EUR/kg" },
+      { sym: "P", means: "Duty-paid price in the importing region.", unit: "EUR/kg" },
+    ],
+    leadsTo: {
+      tool: "plant-running-cost",
+      toolLabel: "Operating cost and cash flow",
+      stepTitle: "Price levels, currency and market arithmetic",
+      body: "That chapter holds the FOB and CIF relation of customs data, in which freight is a fraction of the FOB value; this step uses freight per tonne.",
+    },
+  },
+  {
+    n: 12,
+    title: "Licensing, patents and generics",
+    body: "A licence turns a process into a payment: the owner of the technology is paid by the producer that runs it, and a technology that is licensed "
+      + "widely lowers the barrier to entry of its own market.  The chemical industry is the standard case of a patent that is licensed, and the licensing of "
+      + "its processes has been studied on its market structure (Arora 1997) and in the economics of the market for technology (Arora and Fosfuri 2003).  One "
+      + "row of the engine shows a licence as a cost: a plant case that declares a royalty as a share of sales for a window of years, after which nothing is paid.  "
+      + "That row is a royalty line the appraisal adds on its own.  The costing method of the chapter's flowsheet carries a general allowance for patents and "
+      + "royalties inside its factor, so a case that declares a royalty holds both unless the engine is told that the declared line replaces the allowance; "
+      + "the page names the possible double count and asks the engine's owners to settle it.  The royalty of the card belongs to a powder plant, and no royalty of ammonia is "
+      + "implied.  What happens to a price when the exclusivity ends is the subject of the chapter on patent expiry.",
+    leadsTo: {
+      tool: "patent-expiry",
+      toolLabel: "Patent expiry",
+      stepTitle: "Generic price ratio",
+      body: "That chapter follows the price and the volume after a patent ends and generic producers enter.",
+    },
+  },
+  {
+    n: 13,
+    title: "Barriers to entry",
+    defines: [
+      { id: "barrier-to-entry", name: "Barrier to entry",
+        terms: ["barrier to entry", "barriers to entry", "entry barrier"] },
+      { id: "experience-curve", name: "Experience curve",
+        terms: ["experience curve", "learning curve"],
+        not: ["the capital exponent of a plant scale"] },
+    ],
+    body: "A barrier to entry is anything that makes a new producer carry a higher cost or a higher risk than the producers already in the market.  The "
+      + "chapter has met four.  Capital: the fixed capital of the plant is an engine row, and the lump of step 6 asks for several times the capital of the shipped "
+      + "plant.  Scale: the cost per kilogram falls with the scale, a little in this flowsheet.  Access to the feedstock: the whole cost curve is a price of "
+      + "hydrogen.  Experience: an experience curve is the fall of unit cost with cumulative output, an effect measured on the chemical processing industries (Lieberman 1984).  A fifth, "
+      + "capacity built ahead of demand, is a decision of the incumbent: capacity installed before it is needed changes what an entrant expects the price to be "
+      + "once it enters (Spence 1977, Dixit 1980); it has been tested on chemical products (Lieberman 1987a) and followed in the capacity expansion of one "
+      + "titanium dioxide industry (Ghemawat 1984).  The five forces that bear on an industry, of which the threat of entry is one, are a checklist that holds all of these "
+      + "(Porter 1979).  The engine puts one number on the barrier: the band between the price at which an incumbent keeps running, its cash cost, and the price at which "
+      + "an entrant builds, its full cost, a page difference of two engine rows.",
+    formula: String.raw`g_k = f_k - c_k`,
+    where: [
+      { sym: "g_k", means: "Entry band of producer k: the price rise an entrant at its scale needs over an incumbent's running price.", unit: "EUR/kg" },
+      { sym: "f_k", means: "Full cost of the entrant, the engine's price break-even.", unit: "EUR/kg" },
+      { sym: "c_k", means: "Cash cost of an incumbent of the same plant, an engine row.", unit: "EUR/kg" },
+    ],
+  },
+  {
+    n: 14,
+    title: "Questions an engineer asks of a strategy",
+    body: "A strategy is read by the questions it answers.  The table pairs each of ten questions with the step that treats it and the row of the page that answers "
+      + "it, or declares it open.  The seven questions of the case study of a commodity plant are linked, not repeated.",
+    leadsTo: {
+      tool: "sines-pta",
+      toolLabel: "Case study",
+      stepTitle: "Conclusion: questions to ask before signing",
+      body: "That chapter lists the seven questions a buyer puts to the appraisal of one commodity plant.",
+    },
+  },
 ];
 
 export const COMPETITION_LIMITS: readonly { id: string; title: string; body: string }[] = [
@@ -233,7 +454,32 @@ export const COMPETITION_LIMITS: readonly { id: string; title: string; body: str
   },
   {
     id: "references",
-    title: "What the two sources support",
-    body: "The two references of step 6 are cited for what their titles and abstracts state; no page of either was read for the chapter.",
+    title: "What the sources support",
+    body: "Every reference of the chapter is cited for what its title and abstract state; the bibliographic records were checked and no page of any was read for the chapter.  "
+      + "The mechanism of a clause is taken from the studies of gas and coal contracts and is not a statement about ammonia.",
+  },
+  {
+    id: "scale",
+    title: "Scale is read through the costing method",
+    body: "The capital exponent is the one the engine's cost correlations give for this flowsheet, some of them evaluated outside their fitted sizes at every scale run (the card names "
+      + "them from the engine's own announcements); the plant is the synthesis loop, so the whole-plant exponents of the literature are another quantity.",
+  },
+  {
+    id: "contracts",
+    title: "Contracts are shown as risks",
+    body: "The operating-rate family shows the volume exposure of the seller.  The feed-side take-or-pay cost is the page's arithmetic on the engine's raw-material bill, and the "
+      + "formula price is an input the page computes, never a result.  A share of the hydrogen cost above one is an allocation of the costing method and a commercial term of no seller.",
+  },
+  {
+    id: "geography",
+    title: "The regions are a construction",
+    body: "The split of the eight producers between two regions, the freight and the duty are declared inputs of the page, and the demands do not react to price.  The equilibrium "
+      + "holds the exporter's merit order as fungible: the units it ships are its marginal units.  Insurance, terminal and inland costs and the export duty are not in the delivered cost, "
+      + "and a customs value is not read as a freight.  Whether a given product travels is a fact of the product and its market, not of this model.",
+  },
+  {
+    id: "licence",
+    title: "A royalty row is a line of one appraisal",
+    body: "The royalty of the card belongs to a powder plant of another case, and the possible double count with the costing method's own allowance is open until the engine settles it.",
   },
 ];
