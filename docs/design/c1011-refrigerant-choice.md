@@ -735,3 +735,55 @@ the first prohibitions for small heat pumps apply on 1 January 2027.
 * A fixed-duty run per fluid: section 3.1.
 * GWP values from an assessment report directly: the regulation's annexes are
   what binds, and they mix two reports on purpose.
+
+## 10. Architect's decisions on the review (2026-12-20)
+
+Review: `docs/reviews/2026-12-20-c1011-design-review.md`.  Every S1 and S2
+finding is accepted; these decisions replace what they contradict.
+
+* **R1 (S1-1).** The law is read from the CONSOLIDATED text with its
+  corrigenda; Annex IV 7(d) is quoted as corrected (OJ L 2025/90271, point
+  14: GWP of 750 or more, chillers above 12 kW).  The law JSON records, per
+  row, the consolidated version read and the corrigenda list; the misprint
+  remark is removed.
+* **R2 (S1-2).** The product standard is IEC 60335-2-40 edition 8.0
+  (2024-12); only what its free preview states is used (scope: groups A1,
+  A2L, A2, A3; ammonia outside it).
+* **R3 (S1-3).** No charge-limit figure ships without the primary Annex GG
+  in hand; the news figure and the law-firm PFAS note are removed.  Reading
+  Annex GG needs a bought or library copy: asked of Vítor, not blocking.
+* **R4 (S1-4).** Three landing slices, each closing §3 (Theory Guide label,
+  link, EduTools Guide, catalogue, docs/ai, PDFs): L1 the law, L2 the cases
+  and recorder, L3 the energy group.
+* **R5 (S1-5).** `check_dated_readings` is a file-only PRE gate (every law
+  row has locator, quote, source, read-on date, consolidated version; the
+  screen string carries the date, read from the lesson module, not a
+  snapshot); `check_law_currency` is a NIGHTLY network warning that runs the
+  query which found the corrigendum and reports any new consolidated
+  version or corrigendum after the read-on date.
+* **R6 (S2-1).** Art. 13(19) and Art. 11(1) last subparagraph join the
+  "what may be sold" rows; P1 and the quiz item are re-keyed on them.
+* **R7 (S2-2).** E1 is restated: the ledger and the laws summary already
+  say VIOLATES; the defect is that the process exits 0 and the valve and
+  phase changer hold two saturation temperatures; the home is the equation
+  of state's own dome.  The transcritical run's `postDict` edit is written.
+* **R8 (S2-3).** The recorder RUNS the cases and refuses a row when the
+  valve's outlet temperature, the phase changer's `Tsat` and the companion
+  saturation run differ beyond 1e-3 K, or a ledger row is negative, or an
+  advisory names the saturation branch.
+* **R9 (S2-4).** One home each: the Theory Guide law table is generated from
+  the JSON; the volumetric heating capacity is formed once, in the
+  recorder; per kg and per 1 kg/s are said once; one pressure per state;
+  the ammonia reference row and the cubic row carry their model name.
+* **R10 (S2-5).** The sentence is scoped to the fluids in the table.
+* **R11 (S2-6).** No safety-class column until a free primary is read (the
+  refrigerant designation standard's public summary or the CLP Annex VI
+  hazard entries as a separate, named column); the recalled class list is
+  deleted from this design.
+* **R12 (S2-7).** Every reference URL is https.
+* **R13 (S2-8).** The law half ships first (L1), with every S1 closed, no
+  half-empty F10, and a sentence that the energy comparison follows when the
+  engine's saturation defect is fixed.
+* **R14 (S3).** Notes taken into the L1/L2 briefs as written (quote 7(b) as
+  printed; Art. 13(3)/(5) details; the Portuguese corrigendum noted; the
+  third-party library string in `R1234yf.dat` never reaches the screen).
