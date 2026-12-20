@@ -191,7 +191,7 @@ V_{n+1}\,h_{V,n+1} &= L_n\,h_{L,n} + D\,h_D + \lvert Q_C\rvert
       + "position \\(h_F\\) on the diagram; the feed of this chapter is a saturated liquid, on the liquid "
       + "curve at \\(z_F\\).",
     derivation: [
-      { step: "Balances over the whole column.",
+      { step: "Balances over the whole column; the third is the {@column-energy-balance|energy balance of the column}.",
         eq: String.raw`F = D + B \qquad F\,z_F = D\,x_D + B\,x_B \qquad F\,h_F + Q_R = D\,h_D + B\,h_B + \lvert Q_C\rvert` },
       { step: "With the two difference points the energy balance has the form of the component balance.",
         eq: String.raw`F\,h_F = D\,\Delta_D + B\,\Delta_B` },

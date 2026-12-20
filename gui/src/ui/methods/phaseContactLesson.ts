@@ -55,13 +55,16 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "The system and the solute balance",
+    defines: [
+      { id: "mole-ratio", name: "Mole ratio", terms: ["mole ratios", "solute mole ratio"] },
+    ],
     body: "Two phases enter the equipment at opposite ends.  The feed phase carries the solute to be removed; "
       + "the solvent phase takes it up.  In absorption the feed phase is a gas and the solvent a liquid; in "
       + "stripping, or desorption, the feed phase is a liquid and the solvent a gas; in liquid-liquid "
       + "extraction both are liquids, the feed and the extraction solvent.  The phases are taken to be "
       + "immiscible: the carrier of the feed phase does not enter the solvent phase, and the solvent does not "
       + "enter the feed phase.  The flow of each phase freed of solute is then the same at both ends, and the "
-      + "solute is the only quantity that changes.  Composition is therefore written as a ratio, moles of "
+      + "solute is the only quantity that changes.  Composition is therefore written as a solute mole ratio, moles of "
       + "solute per mole of solute-free phase, \\(Y\\) in the feed phase and \\(X\\) in the solvent phase; a "
       + "mole fraction would refer to a total flow that changes along the equipment.  The balance on the "
       + "whole equipment, between its two ends, states that the solute lost by the feed phase is the solute "

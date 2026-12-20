@@ -83,7 +83,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       { sym: "z", means: "distance from the inlet", unit: "m" },
       { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the superficial "
         + "basis, declared in the case", unit: "m2/s" },
-      { sym: "k_\\mathrm{LDF}", means: "linear-driving-force constant of the uptake (the engine's kLDF), "
+      { sym: "k_\\mathrm{LDF}", means: "{@linear-driving-force|linear-driving-force} constant of the uptake (the engine's kLDF), "
         + "declared per solute", unit: "1/s" },
       { sym: "q^*", means: "loading at equilibrium with the local mobile phase", unit: "mol/kg" },
       { sym: "H", means: "Henry constant of the isotherm, per bar of partial pressure",

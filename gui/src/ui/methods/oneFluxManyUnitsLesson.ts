@@ -567,7 +567,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "c_p", means: "solute concentration in the permeate", unit: "mol/m3" },
       { sym: "q", means: "loading of the adsorbent" },
       { sym: "t", means: "time", unit: "s" },
-      { sym: "k_\\mathrm{LDF}", means: "linear-driving-force constant", unit: "1/s" },
+      { sym: "k_\\mathrm{LDF}", means: "{@linear-driving-force|linear-driving-force} constant", unit: "1/s" },
       { sym: "q^{*}", means: "loading in equilibrium with the local fluid" },
       { sym: "K_p", means: "dimensionless equilibrium slope of the particle (the engine's K)" },
       { sym: "R_p", means: "particle radius", unit: "m" },

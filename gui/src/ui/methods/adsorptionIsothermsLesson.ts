@@ -74,7 +74,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
       + "or mmol/g, and prints every parameter in the units of the points.  The loading is not "
       + "measured directly.  A known mass of adsorbent is contacted with a known volume of "
       + "solution until the concentration no longer changes, and the solute lost by the liquid "
-      + "is assigned to the solid by a balance.  One flask gives one equilibrium point (c, q).",
+      + "is assigned to the solid by the {@batch-solute-balance|batch solute balance}.  One flask gives one equilibrium point (c, q).",
     derivation: [
       { step: "Solute balance on one flask, between the start (concentration c_0, adsorbent "
           + "loading q_0) and equilibrium (concentration c, loading q):",
@@ -103,7 +103,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Isotherm and its shape",
     body: "At a fixed temperature each concentration has one equilibrium loading, and the curve "
-      + "of q against c is the isotherm.  A series of flasks at one temperature, with different "
+      + "of q against c is the {@adsorption-isotherm|isotherm}.  A series of flasks at one temperature, with different "
       + "initial concentrations or different doses of adsorbent, gives its points.  The "
       + "curvature classifies it.  A favourable isotherm is concave to the concentration axis "
       + "(the second derivative of q is negative): the loading rises steeply at low "

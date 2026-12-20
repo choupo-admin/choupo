@@ -221,7 +221,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
     n: 6,
     title: "Balances along the dryer, as the engine solves them",
     body: "Three balances run along the length of the dryer (the {@driving-force|driving force}, the critical "
-      + "moisture X_c and the characteristic drying curve are defined in the chapter on the "
+      + "moisture X_c and the {@characteristic-drying-curve|characteristic drying curve} are defined in the chapter on the "
       + "drying curve).  "
       + "The water balance equates the water lost by the solid "
       + "to the water gained by the gas.  In the heat balance the gas cools as it gives up the "

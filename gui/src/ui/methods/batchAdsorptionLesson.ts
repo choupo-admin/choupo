@@ -68,6 +68,9 @@ export const BATCH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Material balance and operating line",
+    defines: [
+      { id: "batch-solute-balance", name: "Solute balance of a batch contact", terms: ["batch solute balance"] },
+    ],
     body: "The loading \\(q\\) is the mass of solute held per unit mass of adsorbent (mg/g).  "
       + "The isotherm \\(q^{*}(c)\\) is the loading in equilibrium with a liquid of "
       + "concentration \\(c\\) at one temperature; this chapter takes it as known, in one of "
@@ -75,7 +78,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "Freundlich, \\(q^{*} = K_F c^{n}\\).  A tank holds a volume \\(V\\) of solution at "
       + "\\(c_0\\); a mass \\(M\\) of adsorbent carrying the loading \\(q_0\\) (zero when "
       + "fresh) is added and the tank is stirred to equilibrium.  The solute lost by the liquid "
-      + "is gained by the solid.  In the plane of \\(c\\) and \\(q\\) this balance is a straight "
+      + "is gained by the solid: the batch solute balance.  In the plane of \\(c\\) and \\(q\\) this balance is a straight "
       + "line, the {@operating-line|operating line}, through the initial state \\((c_0, q_0)\\) with slope "
       + "\\(-V/M\\).  The final state lies on the operating line and on the isotherm, at their "
       + "intersection.  The intersection has a closed form for the linear isotherm and for the "
@@ -395,6 +398,9 @@ export const BATCH_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Solid-phase linear driving force: the engine's batch adsorber",
+    defines: [
+      { id: "linear-driving-force", name: "Linear driving force", terms: ["linear driving force"] },
+    ],
     body: "Choupo's engine has a batch adsorber, the unit `batchAdsorber` "
       + "(src/unitOperations/batch/BatchAdsorber.H), and it differs from the tank of this "
       + "chapter in phase, in isotherm and in rate law.  It is a closed, isothermal vessel in "

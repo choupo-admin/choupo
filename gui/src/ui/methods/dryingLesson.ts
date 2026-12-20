@@ -260,6 +260,9 @@ Y_\mathrm{sat}(T) &= \frac{M_w}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
   {
     n: 5,
     title: "Falling-rate period",
+    defines: [
+      { id: "characteristic-drying-curve", name: "Characteristic drying curve", terms: ["characteristic drying curve"] },
+    ],
     body: "Below \\(X_c\\) the moisture must travel from inside the solid to a surface that is partly "
       + "dry or receding, and that transport, not the gas film, limits the flux, which falls to zero "
       + "at \\(X_\\mathrm{eq}\\).  The engine represents the period by a characteristic drying curve "
@@ -386,6 +389,9 @@ L &= \frac{m_s}{A} \qquad t_c = \frac{L}{R_c}\,(X_0 - X_c) \qquad \tau = \frac{L
   {
     n: 9,
     title: "Residence time in a spray chamber",
+    defines: [
+      { id: "spray-residence-time", name: "Residence time of a spray droplet", terms: ["residence time of the droplet"] },
+    ],
     body: "In a spray dryer the same two periods act on a falling droplet, and the time available is "
       + "the residence time of the droplet in the chamber.  The engine's spray dryer gives the spray "
       + "a single droplet size and a residence time fixed by the chamber height and the speed at "

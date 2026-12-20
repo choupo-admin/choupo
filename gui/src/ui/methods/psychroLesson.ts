@@ -117,7 +117,7 @@ p_v &= \frac{Y\, P}{M_v / M_c + Y}
 \end{aligned}`,
     where: [
       { sym: "Y", means: "Humidity ratio: mass of condensable vapour per unit mass of dry carrier "
-        + "gas.  (The absorption chapters use the same letter for a solute mole ratio.)",
+        + "gas.  (The absorption chapters use the same letter for a {@mole-ratio|solute mole ratio}.)",
         unit: "kg vapour / kg dry gas" },
       { sym: "M_v", means: "Molar mass of the condensable, from its component record.", unit: "g/mol" },
       { sym: "M_c", means: "Molar mass of the carrier gas, from its component record.", unit: "g/mol" },

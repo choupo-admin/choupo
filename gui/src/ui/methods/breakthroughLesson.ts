@@ -140,7 +140,7 @@ export const BREAKTHROUGH_STEPS: readonly LessonStep[] = [
       { sym: "z", means: "distance along the bed from the inlet", unit: "m" },
       { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the bed basis "
         + "(per unit of total cross-section)", unit: "m2/s" },
-      { sym: "k_{\\mathrm{LDF},i}", means: "linear-driving-force coefficient of component i, on the solid "
+      { sym: "k_{\\mathrm{LDF},i}", means: "{@linear-driving-force|linear-driving-force} coefficient of component i, on the solid "
         + "loading", unit: "1/s" },
       { sym: "\\mathrm{Pe}", means: "Péclet number of the bed: convection over axial "
         + "dispersion" },
