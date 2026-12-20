@@ -232,7 +232,10 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       { sym: "T", means: "local temperature in the pellet", unit: "K" },
       { sym: "T_s", means: "temperature on the external surface, prescribed by the case", unit: "K" },
       { sym: "\\beta", means: "Prater number: relative temperature excursion between surface and centre at \\(u = 0\\)", unit: "-" },
-      { sym: "\\Delta H_\\mathrm{rxn}", means: "heat of reaction per unit amount of reactant, negative for an exothermic reaction", unit: "J/kmol" },
+      { sym: "\\Delta H_\\mathrm{rxn}", means: "heat of reaction per mole of reactant, negative for an exothermic reaction.  The case's key "
+        + "heatOfReaction holds it per kilomole, in J/kmol; the page's one conversion (heatOfReactionKJPerMol of its facts "
+        + "module) divides that by a million.  With \\(C_s\\) in kmol/m3 the product of the two in \\(\\beta\\) is in MJ/m3",
+        unit: "kJ/mol" },
       { sym: "k_\\mathrm{eff}", means: "effective thermal conductivity of the pellet", unit: "W/(m K)" },
     ],
   },

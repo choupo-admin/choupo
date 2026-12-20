@@ -4,4 +4,3 @@
 # (never a line).  A row nothing matches any more FAILS the gate ("paid: delete the row").  Rows grow
 # only with `--write --grow "<reason>"`.  Rules: docs/design/c722-notation-per-branch.md section 6.
 # module<TAB>rule<TAB>symbol<TAB>unit<TAB>reason
-thieleLesson	G3	\Delta H_{\mathrm{rxn}}	J/kmol	D2: J/kmol is the engine key unit (ThielePellet.cpp:377); closed by a facts function that divides by 1000 in one page function, if a value is ever displayed
