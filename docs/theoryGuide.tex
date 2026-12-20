@@ -23526,7 +23526,7 @@ is a mixed-integer nonlinear program,
 \begin{equation}
   \min_{x,\,y}\; f(x, y)\quad\text{subject to}\quad g(x, y)\le 0,\qquad
   x_{\mathrm{lo}}\le x\le x_{\mathrm{hi}},\qquad y\in\mathbb{Z}^{p},
-  \label{eq:minlp}
+  \label{eq:minlp-class}
 \end{equation}
 with $x$ the continuous decisions (a reflux ratio, a distillate rate) and $y$
 the $p$ integer ones.  An integer of a column is a count of equations: a
@@ -23540,21 +23540,29 @@ model: it solves a larger, different problem, the share superstructure of
 Section~\ref{sec:column-relaxation}, whose integer vertices are the ordinary
 columns \cite{Kraemer2009}.
 
-\paragraph{How the engine searches.}  Four routes, each with its own end:
+\paragraph{How the engine searches.}  Five routes, each with its own end:
 \begin{itemize}
 \item \emph{Exhaustive enumeration.}  A variable declared \code{integer;}
   under \code{sqp}, \code{interiorPoint} or \code{nelderMead} is enumerated:
   one whole inner optimisation per value, each on a unit built again from the
-  case, the full table printed.  One integer variable is taken; the engine
-  stops by name on a second (\code{OptimizationDriver.cpp}, the routine
-  \code{runIntegerEnumeration}).  With $p$ variables of $v$ values the product
-  would cost $v^{p}$ inner optimisations.
+  case, the full table printed.  Two or more such variables are searched
+  together (Section~\ref{sec:integer-search}): every combination with
+  \code{integerSearch exhaustive}, or with \code{auto} when the box holds at
+  most \code{enumerateUpTo} combinations.  With $p$ variables of $v$ values
+  that costs $v^{p}$ inner optimisations.
+\item \emph{A neighbourhood of combinations.}  With \code{integerSearch
+  neighbourhood} (\code{auto} on a larger box) the same methods move from a
+  combination to its best neighbour, each one a whole inner optimisation, and
+  end when none that differs by one in one or two integers is better
+  (Section~\ref{sec:integer-search}).
 \item \emph{A neighbourhood on the integer lattice.}  \code{method mads}
   takes any number of integer variables beside continuous ones; the mesh and
   the frame of an integer have a floor of one (Section~\ref{sec:mads-int}).
   On an all-integer problem the run stops when one poll at that floor fails.
   A poll is a set of directions and not the list of the $3^{p}-1$ lattice
-  neighbours, so the stop states that this poll failed.
+  neighbours, so before it stops the engine also tries one unit up and down
+  along each integer.  A better point may still stand where two integers
+  change together.
 \item \emph{Relaxation, then rounding to neighbours.}  \code{method
   columnRelaxation} solves the relaxed problem and then the ordinary columns
   of the neighbourhood of
@@ -23575,10 +23583,12 @@ with the combined penalty function and outer-approximation method of
 strength.  (i) A \emph{global} optimum needs the integer space exhausted with
 each continuous subproblem solved to its own global optimum, or a bounding
 method on a convex problem; the MESH equations are nonconvex, so the
-enumeration states the best of the local optima the inner method found, one
-per value, all on the table.  (ii) A \emph{local} optimum within a declared
-integer neighbourhood: the stop of MADS at its floor, or the best row of the
-columns the relaxation ran.  (iii) A \emph{feasible} design, its balances
+enumeration and the exhaustive integer search state the best of the local
+optima the inner method found, one per combination, all on the table.
+(ii) A \emph{local} optimum within a declared integer neighbourhood: the end of the neighbourhood search, the stop of MADS
+at its floor, or the best row of the columns the relaxation ran.  The integer
+search prints which of the two it proved, every combination or only the
+neighbours.  (iii) A \emph{feasible} design, its balances
 closed and its replay identical to its table row, which every run checks,
 pass or fail.  The relaxed value is a lower bound on the integer optimum only
 if the relaxed problem was solved to its global optimum; the run prints that
@@ -23599,10 +23609,14 @@ positions for each feed, $N=3,\dots,39$, so the posed problem holds
 \end{equation}
 ordinary columns, against $2+38+37+37=114$ continuous variables of the
 relaxation.  A fractional relaxed count gives a neighbourhood of
-$4\times 3\times 3=36$ columns, 72 continuous optimisations.  When the best
-of them has the lowest stage count visited, as in that case, the search has
-ended on the edge of what it tried, and nothing in the run speaks for the
-counts below.  A stage count written with a fraction in a case
+$4\times 3\times 3=36$ columns, two starts each.  In that case the counts are
+24 to 27.  None of the nine 25-stage columns meets the purities within the
+bound on the reflux ratio, so the nine 24-stage columns are skipped, 27 columns are run
+and the best has 26 stages.  That the skipped columns are infeasible is the
+assumption of paragraph~\ref{sec:column-relaxation-neighbourhood}, not a
+result; nothing in the run speaks for the counts above 27.
+
+A stage count written with a fraction in a case
 (\code{nStages 12.5}) is read by its whole part by the engine of this tree,
 in silence; the EduTool \code{optimizers} shows the recorded run.
 
@@ -24202,8 +24216,11 @@ simulation failed has an \emph{unknown} value, not a bad one, and the run counts
 those beside its claim.
 
 \emph{Measured.}  On the column of \code{optim17} (stages 10 to 34, feed stage 3
-to 24, reflux), the neighbourhood search solved 68 of the 550 combinations and
-ended at 18 stages with the feed on 9, the design found by solving all 550.  On a
+to 24, reflux), the neighbourhood search tried 68 of the 550 combinations and
+ended at 18 stages with the feed on 9, the design found by trying all 550.  Of
+the 550, 284 were solved, 89 ended infeasible and 177 gave no state; 120 of
+these put the feed on the last stage or below it, where a column cannot be
+built, and the value of the other 57 is unknown.  On a
 pressure vessel with two plate thicknesses in sixteenths of an inch (9801
 combinations) it reached the global optimum, proved to be 6059.7143
 \cite{YangPressureVessel2013}, in 71 subproblems (\code{check\_optimisation\_answers}).  MADS needs fewer simulations there (369

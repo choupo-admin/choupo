@@ -4,27 +4,37 @@
 """c1001_minlp_runs -- writes gui/src/ui/methods/optimizersMinlpTable.json (BACKLOG C1001).
 
     bin/curate/c1001_minlp_runs.py           read the goldens, run the recorded copies, write the table
-    bin/curate/c1001_minlp_runs.py --check   do it again and fail when the table on disk differs
+                                             (two long runs, about half an hour on a busy laptop)
+    bin/curate/c1001_minlp_runs.py --check   do it again and fail when the table on disk differs; the two long
+                                             runs are NOT made again (see below)
 
 What the MINLP section of the chapter `optimizers` reads, in ONE file:
 
-  * GOLDEN ROWS of five shipped cases (optim06, optim07, optim13, optim14, optim15), copied from their
-    `expected` files as recorded; nothing is recomputed here.
+  * GOLDEN ROWS of six shipped cases (optim06, optim07, optim13, optim14, optim15, optim17), copied from
+    their `expected` files as recorded; nothing is recomputed here.
   * WHAT THE CASES DECLARE (their dictionaries, read as text): the integer box of optim06's stage count,
     the candidate lists of optim14's superstructure (stage count, reflux candidates, the candidates of each
-    feed), the two declared variables with their start, the component count of each case, and the two
-    purities and feed fractions of optim14.
-  * COUNTS from those lists by the ENGINE's own admissibility rule
-    (src/outerDriver/OptimizationDriverColumn.cpp:1058-1082: an ordinary column of N stages inside the
+    feed), the two declared variables with their start, the component count of each case, the two
+    purities and feed fractions of optim14, and the three boxes and two weights of optim17.
+  * COUNTS from those lists by the ENGINE's own admissibility rule (the refusals `nb.inadmissible` of
+    src/outerDriver/OptimizationDriverColumn.cpp: an ordinary column of N stages inside the
     superstructure needs N >= 3, its reflux on a declared candidate, each feed on stage 2..N and on a
     declared candidate): the number of ordinary columns of the posed problem, by enumeration.
-  * TWO RECORDED RUNS of scratch copies (the tracked tree is not touched):
+  * RECORDED RUNS of scratch copies (the tracked tree is not touched):
       - `optim06_integer_stages` without its outerDict and with `nStages 12.5;`: the exit code, the
         stage count and feed stage of the result JSON, and how many output lines name the count;
-      - the head of `optim14_column_relaxation_mt1`: the engine's own listing of the relaxation's
-        variables (the run is stopped once the listing is read; the whole run takes minutes).
-  * THREE SENTENCES OF THE ENGINE, read from the source lines that print them (the refusal of a second
-    integer variable, the two statements about the relaxed optimum).
+      - `optim14_column_relaxation_mt1` whole: the listing of the relaxation's variables, the end line of
+        each relaxed step, the relaxed answer, every row of the neighbourhood of ordinary columns, the best
+        row, the gap and the replay.  LONG: `--check` stops the run when the neighbourhood starts
+        and keeps the rows on disk, after holding the best one to the golden rows (the suite runs the
+        same case whole);
+      - the PAPER'S DESIGN in the model of optim14: an ordinary column of 30 active stages with the feeds
+        on stages 12 and 19 from the bottom, R and D optimised for the least R under the same two purities;
+      - `optim17_integer_search_column` as shipped (the neighbourhood search: every row, in the order of the
+        run) and with `integerSearch exhaustive;` (every combination): what each solved, its answer and the
+        sentence it ends with.  The exhaustive run is LONG: `--check` keeps its rows on disk, after holding
+        its best to the golden rows of the shipped case.
+  * TWO SENTENCES OF THE ENGINE on the relaxed optimum, read from the source lines that print them.
 
 Needs the built engine of this tree (CHOUPO_SOLVE=<path>/choupoSolve for another build).
 """
@@ -43,7 +53,10 @@ CASES = {
     "optim13": ("optim13_column_relaxation_biegler", ["nStages", "feedStage", "R"]),
     "optim14": ("optim14_column_relaxation_mt1", ["nStages", "feedStage", "R", "D", "B", "x_D_benzene", "x_B_benzene"]),
     "optim15": ("optim15_column_relaxation_optim06_twin", ["nStages", "feedStage", "R", "Q_reboiler_kW"]),
+    "optim17": ("optim17_integer_search_column", ["nStages", "feedStage", "R", "V_strip", "x_D_LK"]),
 }
+#  Viswanathan and Grossmann 1993, Table XV: the paper's design of MT1 (30 trays, the feeds from the bottom).
+PAPER_STAGES, PAPER_FEEDS_FROM_BOTTOM = 30, {"feed1": 12, "feed2": 19}
 
 
 def golden(case, kind, name, key):
@@ -99,7 +112,15 @@ def declared():
     purity = {k: float(v) for k, v in re.findall(r"kpi\s+(distillate|bottoms)\.x_benzene;\s*at(?:Least|Most)\s+([0-9.eE+-]+);", o14)}
     if set(purity) != {"distillate", "bottoms"}:
         sys.exit("optim14: the two purity limits were not read from outerDict")
+    o17 = strip_comments((T / CASES["optim17"][0] / "system/outerDict").read_text())
+    box17 = {m.group(1): {"integer": bool(m.group(2)), "min": float(m.group(3)), "max": float(m.group(4)), "initial": float(m.group(5))}
+             for m in re.finditer(r"operation\.(\w+);\s*(integer\s+true;)?\s*min\s+([0-9.]+);\s*max\s+([0-9.]+);\s*initial\s+([0-9.]+);", o17)}
+    if sorted(k for k, v in box17.items() if v["integer"]) != ["feedStage", "nStages"] or len(box17) != 3:
+        sys.exit("optim17: two integer variables and one continuous one expected")
+    weights = {k: float(v) for k, v in re.findall(r"kpi column01\.(\w+);\s*weight\s+([0-9.]+);", o17)}
     return {
+        "optim17": {"variables": box17, "weights": weights,
+                    "purity": float(one(r"kpi column01\.x_D_LK;\s*atLeast\s+([0-9.]+);", o17, "optim17 purity").group(1))},
         "optim06": {"nStagesMin": int(box.group(1)), "nStagesMax": int(box.group(2)),
                     "refluxMin": float(rbox.group(1)), "refluxMax": float(rbox.group(2)),
                     "feedFlows_kmol_h": feed_flows(CASES["optim06"][0])},
@@ -111,7 +132,7 @@ def declared():
 
 def admissible_columns(n_sup, reflux, feeds):
     """Ordinary columns of the posed problem, by the engine's three refusals
-    (OptimizationDriverColumn.cpp:1058-1082), enumerated: N stages, each feed b from the bottom."""
+    (OptimizationDriverColumn.cpp, nb.inadmissible), enumerated: N stages, each feed b from the bottom."""
     total, per_count = 0, {}
     names = sorted(feeds)
     for n in range(1, n_sup + 1):
@@ -155,40 +176,160 @@ def run_half_tray():
             "linesNamingTheCount": len(naming)}
 
 
-def run_mt1_head():
-    case = T / CASES["optim14"][0]
-    tmp = Path(tempfile.mkdtemp(prefix="c1001_"))
-    dst = tmp / case.name
+def scratch(case, edits=()):
+    """A copy of a case in a scratch directory, with text edits [(file, pattern, replacement)], each found once."""
+    dst = Path(tempfile.mkdtemp(prefix="c1001_")) / case.name
     shutil.copytree(case, dst)
+    for rel, pat, rep in edits:
+        f = dst / rel
+        s, n = re.subn(pat, rep, f.read_text(), flags=re.S)
+        if n != 1:
+            sys.exit(f"{case.name}: {pat!r} found {n} times in {rel}")
+        f.write_text(s)
+    return dst
+
+
+NUM = r"[-+]?[0-9.]+(?:e[-+]?[0-9]+)?"
+
+
+def run_mt1(whole):
+    """The run of optim14, read line by line; stopped at the first neighbour unless `whole`."""
+    dst = scratch(T / CASES["optim14"][0])
     #  A pseudo-terminal, so that the engine writes line by line (into a pipe it writes in large blocks).
     master, slave = pty.openpty()
     proc = subprocess.Popen([str(BIN)], cwd=dst, env=ENV, stdout=slave, stderr=subprocess.DEVNULL)
     os.close(slave)
-    variables, shares, pending = [], {}, ""
-    while len(shares) < 3:
+    lines, pending = [], ""
+    while True:
         try:
             chunk = os.read(master, 65536).decode("utf-8", "replace")
         except OSError:
             break
         if not chunk:
             break
-        pending += chunk
-        *lines, pending = pending.split("\n")
-        for ln in lines:
-            m = re.match(r"\s*variable:\s+(\S+)\s+\[([0-9.eE+-]+), ([0-9.eE+-]+)\]\s+start ([0-9.eE+-]+)", ln)
-            if m:
-                variables.append({"path": m.group(1), "lower": float(m.group(2)), "upper": float(m.group(3)), "start": float(m.group(4))})
-            m = re.match(r"\s*(reflux shares|feed '(\w+)' shares):(.*)", ln)
-            if m:
-                stages = [int(x) for x in re.findall(r"stage (\d+) \(", m.group(3))]
-                shares["reflux" if m.group(2) is None else m.group(2)] = {"first": stages[0], "last": stages[-1], "count": len(stages)}
-    proc.terminate()   # this generator's own child: the whole run takes minutes and nothing later is read
-    proc.wait()
+        pending += chunk.replace("\r", "")
+        *new, pending = pending.split("\n")
+        lines += new
+        if not whole and any("order of evaluation" in ln for ln in new):
+            proc.terminate()   # this generator's own child
+            break
+    code = proc.wait()
     os.close(master)
-    shutil.rmtree(tmp, ignore_errors=True)
+    shutil.rmtree(dst.parent, ignore_errors=True)
+    if whole and code != 0:
+        sys.exit(f"optim14: the run ended with exit code {code}")
+    text = "\n".join(lines)
+
+    variables = [{"path": m[0], "lower": float(m[1]), "upper": float(m[2]), "start": float(m[3])}
+                 for m in re.findall(rf"^\s*variable:\s+(\S+)\s+\[({NUM}), ({NUM})\]\s+start ({NUM})", text, flags=re.M)]
+    shares = {}
+    for m in re.finditer(r"^\s*(reflux shares|feed '(\w+)' shares):(.*)$", text, flags=re.M):
+        stages = [int(x) for x in re.findall(r"stage (\d+) \(", m.group(3))]
+        shares["reflux" if m.group(2) is None else m.group(2)] = {"first": stages[0], "last": stages[-1], "count": len(stages)}
     if len(variables) != 2 or len(shares) != 3:
         sys.exit("optim14: the run's listing of the relaxation's variables was not read")
-    return {"case": case.name, "stoppedAfter": "the listing of the relaxation's variables", "variables": variables, "shares": shares}
+
+    def step(name):
+        return next((x.strip() for x in lines if x.startswith("  " + name + ":") and "column solves" in x), None) or sys.exit(f"optim14: no end line of {name}")
+
+    head = {"case": dst.name, "variables": variables, "shares": shares,
+            "looseLine": step("LOOSE"), "tightLine": step("TIGHT"),
+            "tightConverged": ": converged (" in step("TIGHT"),
+            "relaxed": relaxed_answer(text)}
+    if not whole:
+        return head, None
+
+    rows = []
+    for m in re.finditer(rf"^\s+(\d+)  ((?:\d+ \[\d+\],?)+)\s+([AB])(\*?)\s+({NUM})\s+({NUM})\s+({NUM})\s+(.*?)(yes|NO)\s+(\d+)\s+(\d+)\s+[0-9a-f]{{16}}$", text, flags=re.M):
+        rows.append({"stages": int(m[1]), "feeds": [int(x) for x in re.findall(r"\[(\d+)\]", m[2])], "start": m[3], "won": m[4] == "*",
+                     "objective": float(m[5]), "R": float(m[6]), "feasible": m[9] == "yes", "solves": int(m[11])})
+    skipped = re.findall(r"^\s+(\d+)  (?:\d+ \[\d+\],?)+\s+--\s+SKIPPED, not run", text, flags=re.M)
+    by = {}
+    for q in rows:
+        c = by.setdefault(q["stages"], {"stages": q["stages"], "columns": set(), "feasible": set(), "solves": 0, "leastR": None})
+        c["columns"].add(tuple(q["feeds"])); c["solves"] += q["solves"]
+        if q["feasible"]:
+            c["feasible"].add(tuple(q["feeds"]))
+            c["leastR"] = q["R"] if c["leastR"] is None else min(c["leastR"], q["R"])
+    counts = [dict(c, columns=len(c["columns"]), feasible=len(c["feasible"]), skipped=0) for c in by.values()]
+    counts += [{"stages": int(n), "columns": 0, "feasible": 0, "skipped": skipped.count(n), "solves": 0, "leastR": None} for n in sorted(set(skipped))]
+    counts.sort(key=lambda c: c["stages"])
+    b = one(rf"BEST ORDINARY COLUMN: (\d+) stages, feed ([^\n]*?), start ([AB]); objective ({NUM})", text, "optim14 best column")
+    gap = one(rf"GAP: relaxed \((\w+)\) objective - best enumerated = ({NUM})", text, "optim14 gap")
+    nb = {"order": [int(x) for x in one(r"order of evaluation[^:]*:([ \d]+)", text, "optim14 order").group(1).split()],
+          "counts": counts,
+          "columnSolves": int(one(r"neighbourhood column solves (\d+)", text, "optim14 neighbourhood solves").group(1)),
+          "best": {"stages": int(b[1]), "feedsFromBottom": [int(x) for x in re.findall(r"\((\d+) from the bottom\)", b[2])],
+                   "start": b[3], "objective": float(b[4])},
+          "gap": float(gap[2]),
+          "replayIdentical": "IDENTICAL (bit for bit)" in text}
+    if sum(c["columns"] + c["skipped"] for c in counts) != 9 * len(counts):
+        sys.exit("optim14: the rows of the neighbourhood were not all read")
+    return head, nb
+
+
+def relaxed_answer(text):
+    """The relaxed answer, as the run prints it before the neighbourhood."""
+    tail = text[text.index("=  Relaxed answer  ="):]
+    m = one(rf"objective ({NUM});  nStagesActive ({NUM})", tail, "optim14 relaxed objective and count")
+    return {"objective": float(m[1]), "nActive": float(m[2]),
+            "largestFractionalShare": float(one(rf"largest fractional share ({NUM})", tail, "optim14 fractional share").group(1)),
+            "columnSolves": int(one(r"column solves (\d+)", tail, "optim14 relaxed solves").group(1))}
+
+
+def run_paper_design():
+    """The paper's design in the model of optim14: the least R of an ordinary column with its stages and feeds."""
+    n = PAPER_STAGES
+    feeds = " ".join("{ stream %s; stage %d; }" % (k, n - b + 1) for k, b in PAPER_FEEDS_FROM_BOTTOM.items())
+    dst = scratch(T / CASES["optim14"][0], [
+        ("system/flowsheetDict", r"nStages\s+39;.*?(?=refluxRatio\s+1\.8;)", f"nStages {n};\n            feeds ( {feeds} );\n            "),
+        ("system/outerDict", r"method\s+columnRelaxation;", "method  interiorPoint;"),
+        ("system/outerDict", r"\{ kpi column01\.nStagesActive;[^}]*\}", ""),
+        ("system/outerDict", r"options\s*\{[^}]*\}", "options { maxIter 200; }")])
+    p = subprocess.run([str(BIN)], cwd=dst, env=ENV, capture_output=True, text=True)
+    if p.returncode != 0:
+        sys.exit("optim14, the paper's design: exit code %d" % p.returncode)
+    block = one(r'"column01": (\{[^}]*"R":[^}]*\})', p.stdout, "the paper's design: the kpis").group(1)
+    g = lambda k: float(one(r'"' + k + rf'": ({NUM})', block, "paper's design " + k).group(1))
+    shutil.rmtree(dst.parent, ignore_errors=True)
+    return {"stages": n, "feedsFromBottom": list(PAPER_FEEDS_FROM_BOTTOM.values()), "R": round(g("R"), 6),
+            "D_kmol_h": round(3600 * g("D"), 4),
+            "edit": "an ordinary column: nStages 30, feed1 on stage 19 and feed2 on stage 12 (12 and 19 from the bottom); method interiorPoint on R and D, the objective R"}
+
+
+def run_integer_search(exhaustive):
+    edits = [("system/outerDict", r"options\s*\{ integerSearch neighbourhood; \}", "options { integerSearch exhaustive; maxSubproblems 550; }")] if exhaustive else []
+    dst = scratch(T / CASES["optim17"][0], edits)
+    p = subprocess.run([str(BIN)], cwd=dst, env=ENV, capture_output=True, text=True)
+    if p.returncode != 0:
+        sys.exit("optim17: exit code %d" % p.returncode)
+    out = p.stdout
+    m = one(r"Integer search: (\d+) subproblem\(s\) of (\d+) combination\(s\), (\d+) simulation", out, "optim17 summary")
+    best = one(rf"Best: objective ({NUM}) at\s+\S+nStages = (\d+)\s+\S+feedStage = (\d+)\s+\S+refluxRatio = ({NUM})", out, "optim17 best")
+    unknown = re.search(r"^  (\d+) of the combinations this rests on gave no state", out, flags=re.M)
+    seen = {}                 # a combination tried again (exhaustive) has a second line: the last one is its answer
+    for ln in (dst / "integer_search.csv").read_text().splitlines()[1:]:
+        N, f, R, obj, status, _v = ln.split(",")
+        seen[int(N), int(f)] = {"stages": int(N), "feed": int(f), "status": status, "objective": None if status == "failed" else round(float(obj), 4)}
+    rows = list(seen.values())
+    if len(rows) != int(m[1]):
+        sys.exit(f"optim17: {len(rows)} combinations in the table, {m[1]} subproblems on the log")
+    shutil.rmtree(dst.parent, ignore_errors=True)
+    r = {"subproblems": int(m[1]), "combinations": int(m[2]), "simulations": int(m[3]),
+         "best": {"objective": float(best[1]), "stages": int(best[2]), "feed": int(best[3]), "R": float(best[4])},
+         "unknown": int(unknown.group(1)) if unknown else 0,
+         "claim": next(x.strip() for x in out.splitlines() if x.startswith(("  Every combination was tried", "  No combination that differs"))),
+         "byStatus": {s: sum(q["status"] == s for q in rows) for s in ("solved", "infeasible", "failed")}}
+    if not exhaustive:
+        r["starts"] = len(re.findall(r"^  -- start \d+", out, flags=re.M))
+        r["rows"] = rows
+    else:
+        N0, f0 = r["best"]["stages"], r["best"]["feed"]
+        r["around"] = [q for q in rows if abs(q["stages"] - N0) <= 1 and abs(q["feed"] - f0) <= 1]
+        r["leastByStages"] = [min((q for q in rows if q["stages"] == n and q["status"] == "solved"), key=lambda q: q["objective"], default=None)
+                              for n in sorted({q["stages"] for q in rows})]
+        r["leastByStages"] = [q for q in r["leastByStages"] if q]
+    return r
 
 
 def source_sentence(rel, needle, lines=1):
@@ -206,28 +347,46 @@ def source_sentence(rel, needle, lines=1):
     sys.exit(f"{rel}: no line with {needle!r}")
 
 
-def build():
+def build(check):
     d = declared()
     o14 = d["optim14"]
     total, per_count = admissible_columns(o14["nSuperstructure"], o14["refluxCandidates"], o14["feedCandidates"])
     gold = {k: {key: golden(c, "kpi", "column01", key) for key in keys} for k, (c, keys) in CASES.items()}
+    gold["optim17"].update({"search_" + k: golden(CASES["optim17"][0], "kpi", "integerSearch", k)
+                            for k in ("subproblems", "combinations", "exhaustive", "neighbourhood_done", "unknown")})
     gold["optim14"]["feed1_F"] = golden(CASES["optim14"][0], "stream", "feed1", "F")
     gold["optim14"]["feed2_F"] = golden(CASES["optim14"][0], "stream", "feed2", "F")
-    drv, col = "src/outerDriver/OptimizationDriver.cpp", "src/outerDriver/OptimizationDriverColumn.cpp"
+    col = "src/outerDriver/OptimizationDriverColumn.cpp"
+    head, nb = run_mt1(whole=not check)
+    near = run_integer_search(False)
+    if check:
+        disk = json.loads(OUT.read_text())
+        nb, whole = disk["mt1Neighbourhood"], disk["integerSearch"]["exhaustive"]
+    else:
+        whole = run_integer_search(True)
+    g14, g17 = gold["optim14"], gold["optim17"]
+    for name, q in (("neighbourhood", near), ("exhaustive", whole)):
+        if (q["best"]["stages"], q["best"]["feed"]) != (g17["nStages"], g17["feedStage"]) or abs(q["best"]["R"] - g17["R"]) > 1e-3:
+            sys.exit(f"optim17: the best design of the {name} run is not the golden one")
+    if nb["best"]["stages"] != g14["nStages"] or abs(nb["best"]["objective"] - g14["R"] - g14["nStages"]) > 2e-4:
+        sys.exit("optim14: the best column of the recorded neighbourhood is not the golden one; run the generator without --check")
     data = {
-        "_comment": "Written by bin/curate/c1001_minlp_runs.py (C1001): golden rows of five optimisation cases, what "
-                    "their dictionaries declare, counts by the engine's admissibility rule, two RECORDED native runs "
-                    "of scratch copies and three sentences read from the source; --check does it again.",
+        "_comment": "Written by bin/curate/c1001_minlp_runs.py (C1001): golden rows of six optimisation cases, what "
+                    "their dictionaries declare, counts by the engine's admissibility rule, the RECORDED native runs "
+                    "of scratch copies and two sentences read from the source; --check does it again, the rows of "
+                    "optim14's neighbourhood and the exhaustive run of optim17 excepted (held to the golden rows).",
         "cases": {k: c for k, (c, _) in CASES.items()},
         "golden": gold,
         "declared": d,
-        "space": {"rule": col + ":1058-1082", "columns": total,
+        "space": {"rule": col + ", nb.inadmissible", "columns": total,
                   "stageCountMin": min(per_count), "stageCountMax": max(per_count),
                   "tuplesAtLargestCount": per_count[max(per_count)]},
         "halfTray": run_half_tray(),
-        "mt1Head": run_mt1_head(),
+        "mt1Head": head,
+        "mt1Neighbourhood": nb,
+        "mt1PaperDesign": run_paper_design(),
+        "integerSearch": {"neighbourhood": near, "exhaustive": whole},
         "sentences": {
-            "secondInteger": source_sentence(drv, "more than one", 5),
             "relaxedLocal": source_sentence(col, "The relaxed optimum is a local one; nothing here proves it global."),
             "boundsNothing": source_sentence(col, "The relaxed value bounds nothing unless", 2),
         },
@@ -236,7 +395,7 @@ def build():
 
 
 if __name__ == "__main__":
-    new = build()
+    new = build("--check" in sys.argv)
     if "--check" in sys.argv:
         ok = OUT.exists() and OUT.read_text() == new
         if not ok:

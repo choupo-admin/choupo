@@ -23,7 +23,8 @@
   to the generator's and to the closed sum of squares.  (4) Steps 18 and 24
   show the same objective, from one function.  (5) The quiz keys are the
   computed values.  (6) The new citations hold their source lines.  (7) The
-  two slots are drawn, named, and carry no number of lote 44.
+  recorded runs (optim14 whole, the paper's design, optim17 by both searches)
+  agree with the golden rows and are drawn.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -34,7 +35,7 @@ import {
   OPT_MINLP_STEPS,
 } from "../src/ui/methods/optimizersLesson.js";
 import {
-  MINLP_TABLE as T, MT1_PAPER, P2_INPUT, enumerationAgainstMads, f3, halfTray, integerCosts, mt1Counts, mt1Facts, mt1Split, mt1Start,
+  MINLP_TABLE as T, MT1_PAPER, P2_INPUT, enumerationAgainstMads, f3, halfTray, integerCosts, integerSearchFacts, mt1Counts, mt1Facts, mt1Split, mt1Start,
   mt1Visited, neighbourhood, optim06BoxValues, problemSplit, stageBlock, thousands,
 } from "../src/ui/methods/optimizersMinlpFacts.js";
 
@@ -57,7 +58,8 @@ describe("the generated table is the cases' golden rows", () => {
       const c = (T.cases as Record<string, string>)[id]!;
       for (const [key, v] of Object.entries(rows as Record<string, number>)) {
         const m = /^(feed\d)_F$/.exec(key);
-        expect(v, `${id} ${key}`).toBe(m ? expectedRow(c, "stream", m[1]!, "F") : expectedRow(c, "kpi", "column01", key));
+        const k = /^search_(.+)$/.exec(key);
+        expect(v, `${id} ${key}`).toBe(m ? expectedRow(c, "stream", m[1]!, "F") : k ? expectedRow(c, "kpi", "integerSearch", k[1]!) : expectedRow(c, "kpi", "column01", key));
         n += 1;
       }
     }
@@ -66,15 +68,15 @@ describe("the generated table is the cases' golden rows", () => {
 });
 
 describe("hand checks H1 to H8", () => {
-  const m = mt1Facts(), c = mt1Counts(), v = mt1Visited(MT1_LOG.relaxed.nActive), s = mt1Split();
+  const m = mt1Facts(), c = mt1Counts(), v = mt1Visited(), s = mt1Split();
 
   it("H1: the objective of the best column in both forms, against the paper", () => {
-    expect(m.objectiveEngine).toBeCloseTo(T.golden.optim14.R + 36, 12);
-    expect(f3(m.objectiveEngine)).toBe("37.324");
-    expect(f3(m.objectivePaperForm)).toBe("36.324");
-    expect(m.ratioToPaper).toBeCloseTo(1.1853, 4);
-    expect(m.percentAbovePaper.toFixed(1)).toBe("18.5");
-    //  the recorded log of 2026-12-08 printed the same objective
+    expect(m.objectiveEngine).toBeCloseTo(T.golden.optim14.R + 26, 12);
+    expect(f3(m.objectiveEngine)).toBe("27.908");
+    expect(f3(m.objectivePaperForm)).toBe("26.908");
+    expect(m.ratioToPaper).toBeCloseTo(0.8780, 4);
+    expect(m.percentBelowPaper.toFixed(1)).toBe("12.2");
+    //  the recorded run printed the same objective
     expect(m.objectiveEngine).toBeCloseTo(MT1_LOG.best.objective, 7);
   });
 
@@ -87,8 +89,10 @@ describe("hand checks H1 to H8", () => {
     expect(s.byBalance.D.toFixed(2)).toBe(MT1_PAPER.distillate_kmol_h.toFixed(2));
   });
 
-  it("H3: the feed stage in the bottom numbering", () => {
-    expect(m.feedFromBottom).toBe(13);
+  it("H3: the feed stages in the bottom numbering", () => {
+    expect(m.feedFromBottom).toBe(11);
+    expect(m.feedsFromBottom).toEqual([11, 15]);
+    expect(m.feedsFromTop[0]).toBe(m.feedStageTop);
   });
 
   it("H4: the columns of the posed problem, enumerated here by the engine's three refusals", () => {
@@ -119,12 +123,20 @@ describe("hand checks H1 to H8", () => {
   });
 
   it("H5: the neighbourhood of a fractional and of an integral relaxed count", () => {
-    expect(v.counts).toEqual([36, 37, 38, 39]);
+    expect(v.counts).toEqual([24, 25, 26, 27]);
     expect(v.tuples).toBe(36);
-    expect(v.optimisations).toBe(72);
-    expect(v.percentOfSpace.toFixed(2)).toBe("0.20");
-    expect(v.bestOnLowerEdge).toBe(true);
-    expect(v.countsBelowToPaper).toBe(6);
+    //  the recorded run: every row of the rule is run or skipped, and the best is the least feasible count
+    expect(v.rows.map((r) => r.stages)).toEqual(v.counts);
+    expect(v.ran + v.skipped).toBe(v.tuples);
+    expect(v.ran).toBe(27);
+    expect(v.optimisationsRun).toBe(54);
+    expect(v.percentOfSpace.toFixed(2)).toBe("0.15");
+    expect(v.skippedCounts).toEqual([24]);
+    expect(v.infeasibleCounts).toEqual([25]);
+    expect(v.feasibleCounts).toEqual([26, 27]);
+    expect(m.nStages).toBe(Math.min(...v.feasibleCounts));
+    expect(v.rows.find((r) => r.stages === m.nStages)!.leastR).toBeCloseTo(m.R, 6);
+    expect(v.countsAboveToPaper).toBe(3);
     //  the Theory Guide's Biegler variant: an integral count, one moving feed, 18 runs
     const b = neighbourhood(8, 1);
     expect(b.counts).toEqual([7, 8, 9]);
@@ -149,6 +161,40 @@ describe("hand checks H1 to H8", () => {
     expect(st.activeStages).toBe(20.5);
     expect(st.objective).toBeCloseTo(22.3, 12);
     expect(st.refluxStart).toBe(T.declared.optim14.refluxStart);
+  });
+
+  it("the paper's design in the case's model costs more than the best column, and nearly the paper's reflux ratio", () => {
+    expect(m.paperDesign.stages).toBe(MT1_PAPER.stages);
+    expect(T.mt1PaperDesign.feedsFromBottom).toEqual([...MT1_PAPER.feedsFromBottom]);
+    expect(m.paperDesign.R.toFixed(4)).toBe("1.6272");
+    expect(f3(m.paperDesign.objectiveEngine)).toBe("31.627");
+    expect(m.paperDesign.objectiveEngine).toBeGreaterThan(m.objectiveEngine);
+    expect(m.paperDesign.D_kmol_h).toBeCloseTo(s.byBalance.D, 3);
+  });
+
+  it("optim17: the neighbourhood and the exhaustive search end on the golden design", () => {
+    const q = integerSearchFacts(), g = T.golden.optim17;
+    expect(q.combinations).toBe((q.stages.max - q.stages.min + 1) * (q.feeds.max - q.feeds.min + 1));
+    expect(q.combinations).toBe(550);
+    expect(q.near.subproblems).toBe(g.search_subproblems);
+    expect(q.all.subproblems).toBe(q.combinations);
+    expect(q.sameDesign).toBe(true);
+    for (const r of [q.near, q.all]) {
+      expect([r.best.stages, r.best.feed]).toEqual([g.nStages, g.feedStage]);
+      expect(r.best.objective).toBeCloseTo(g.nStages + q.weightVstrip * g.V_strip, 4);
+      expect(r.byStatus.solved + r.byStatus.infeasible + r.byStatus.failed).toBe(r.subproblems);
+    }
+    expect(q.near.claim).toMatch(/^No combination that differs by one .* LOCAL optimum/);
+    expect(q.all.claim).toMatch(/^Every combination was tried/);
+    //  tried is not solved: the combinations with no state are counted, and the feed outside the column explains a part
+    expect(q.all.unknown).toBe(q.all.byStatus.failed);
+    let outside = 0;
+    for (let N = q.stages.min; N <= q.stages.max; N += 1) for (let f = q.feeds.min; f <= q.feeds.max; f += 1) if (f >= N) outside += 1;
+    expect(q.feedOutside).toBe(outside);
+    expect(q.all.unknown).toBeGreaterThanOrEqual(outside);
+    for (const r of T.integerSearch.neighbourhood.rows) if (r.feed >= r.stages) expect(r.status).toBe("failed");
+    //  no row beside the best is better
+    expect(q.secondBest.objective!).toBeGreaterThan(q.all.best.objective);
   });
 
   it("the stage blocks and the recorded run of a count with a fraction", () => {
@@ -188,16 +234,17 @@ describe("quiz, recall, problems, families", () => {
     expect(q("q-minlp-product").options[q("q-minlp-product").correct]).toBe(String(integerCosts(2, optim06BoxValues()).product));
     expect(new Set(q("q-minlp-product").options).size).toBe(4);
     expect(q("q-minlp-bound").q).toContain(f3(MT1_LOG.relaxed.objective));
-    expect(MT1_LOG.relaxed.objective).toBeGreaterThan(mt1Facts().objectiveEngine);       // the wrong sign for a bound
+    expect(MT1_LOG.relaxed.objective).toBeLessThan(mt1Facts().objectiveEngine);          // the right sign, and no proof
     expect(q("q-minlp-split").options[q("q-minlp-split").correct]).toContain(mt1Split().byBalance.D.toFixed(2));
     expect(q("q-minlp-whole-box").feedback).toContain(enumerationAgainstMads().vMads.toFixed(7));
-    expect(q("q-minlp-edge").q).toContain("36 to 39");
+    expect(q("q-minlp-edge").q).toContain("24 to 27");
+    expect(q("q-minlp-edge").options[q("q-minlp-edge").correct]).toContain("assumption");
     for (const x of OPT_MINLP_QUIZ) for (const n of x.steps) expect(OPT_MINLP_STEPS.some((s) => s.n === n)).toBe(true);
   });
 
   it("P1 and P2 are solved by the facts functions", () => {
     expect(MINLP_PROBLEMS).toHaveLength(2);
-    expect(MINLP_PROBLEMS[0]!.solution[0]).toContain("= 488");
+    expect(MINLP_PROBLEMS[0]!.solution[0]).toContain("= 651");
     const p = problemSplit();
     expect(p.lightFed).toBe(32);
     expect(p.D).toBeCloseTo(100 * (0.32 - P2_INPUT.xB) / (P2_INPUT.xD - P2_INPUT.xB), 12);
@@ -206,8 +253,8 @@ describe("quiz, recall, problems, families", () => {
     expect(MINLP_RECALL).toHaveLength(4);
   });
 
-  it("five families; every engine row cites lines that hold; the literature row cites none", () => {
-    expect(INTEGER_FAMILIES).toHaveLength(5);
+  it("six families; every engine row cites lines that hold; the literature row cites none", () => {
+    expect(INTEGER_FAMILIES).toHaveLength(6);
     for (const f of INTEGER_FAMILIES) {
       if (f.origin === "reference") expect(f.cites).toHaveLength(0);
       else expect(f.cites.length).toBeGreaterThan(0);
@@ -216,26 +263,27 @@ describe("quiz, recall, problems, families", () => {
   });
 
   it("the new citations hold their source lines", () => {
-    for (const id of ["secondInteger", "madsFloor", "madsIntStop", "bayesRound", "relaxCounts", "relaxAdmissible", "relaxBounds", "stageCountRead"]) {
+    for (const id of ["severalIntegers", "searchUpTo", "searchEvery", "searchNeighbours", "searchUnknown", "optim17", "relaxSkip", "madsAxial", "madsFloor", "madsIntStop", "bayesRound", "relaxCounts", "relaxAdmissible", "relaxBounds", "stageCountRead"]) {
       const c = CITATIONS.find((x) => x.id === id)!;
       expect(text(c.file).split("\n")[c.line - 1], `${c.file}:${c.line}`).toContain(c.contains);
     }
-    for (const s of Object.values(T.sentences)) expect(text(s.file).split("\n")[s.line - 1]).toContain(s.text.slice(0, 20).replace("OptimizationDriver: ", ""));
+    for (const s of Object.values(T.sentences)) expect(text(s.file).split("\n")[s.line - 1]).toContain(s.text.slice(0, 20));
   });
 });
 
-describe("structure and the slots", () => {
+describe("structure", () => {
   it("steps 20 to 26, seven homes, three limits", () => {
     expect(OPT_MINLP_STEPS.map((s) => s.n)).toEqual([20, 21, 22, 23, 24, 25, 26]);
     const homes = OPT_MINLP_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id));
     expect(homes).toEqual(["mixed-integer-program", "integer-variable", "continuous-relaxation", "integer-enumeration",
       "integer-neighbourhood", "global-optimum", "local-optimum"]);
-    expect(OPT_MINLP_LIMITS.map((l) => l.id)).toEqual(["minlp-local", "minlp-truncation", "minlp-lote44"]);
+    expect(OPT_MINLP_LIMITS.map((l) => l.id)).toEqual(["minlp-local", "minlp-truncation", "minlp-unknown"]);
   });
 
-  it("the two slots are named in the cards and carry no result of lote 44", () => {
+  it("no slot is left, and the recorded runs are drawn", () => {
     const src = text("gui/src/ui/methods/OptimizersMinlpCards.tsx");
-    for (const id of ["S-L44a", "S-L44b"]) expect(src).toContain(`<Slot id="${id}"`);
-    expect(src).not.toMatch(/optim17[^.]*\d+\.\d+/);
+    expect(src).not.toContain("S-L44");
+    for (const a of ["data-minlp-searches", "data-minlp-around", "data-minlp-counts", "data-minlp-paper-design"]) expect(src).toContain(a);
+    expect(text("gui/src/ui/methods/OptimizersTool.tsx")).toContain("<IntegerSearchCard />");
   });
 });
