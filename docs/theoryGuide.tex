@@ -23334,6 +23334,27 @@ error of the Lagrangian gradient, and $\varepsilon_L/s_d$ with $s_d$ the dual sc
 KKT error $E_0$ (Wächter and Biegler 2006, eq.~5): the part of $E_0$ the gradients cannot
 certify.  The tolerance \code{ipTol} is set above it.
 
+\paragraph{The row secant (opt-in).}\label{sec:column-relaxation-row-secant}
+\code{options \{ hessian rowSecant; \}} replaces the damped BFGS on $\nabla_x\mathcal L$ by one
+symmetric rank-one (SR1) secant for the objective and one for each constraint row, each built
+from that function's own gradient differences, and assembles the Hessian of the Lagrangian with
+the current multipliers:
+\begin{equation}\label{eq:row-secant}
+  W=\sigma H_f+\sum_k\lambda_k H_k ,\qquad
+  H_k\leftarrow H_k+\frac{v_k v_k^{\mathsf T}}{s^{\mathsf T}v_k},\quad
+  v_k=\nabla c_k(x^+)-\nabla c_k(x)-H_k s,\quad s=x^+-x ,
+\end{equation}
+$\sigma$ the weight of the objective.  An update is skipped when
+$|s^{\mathsf T}v_k|<10^{-8}\,\|s\|\,\|v_k\|$ (\cite{NocedalWright}, eq.~6.26).  A function
+whose gradient does not change beyond round-off ($\|v_k\|\le10^{-12}\max|\nabla c_k|$) keeps no
+matrix, so linear rows cost nothing and the log counts the curved functions it found.  The $H_k$
+do not depend on the multipliers, so a change of $\lambda$ between iterations does not enter the
+secant, as it does for one BFGS on $\nabla_x\mathcal L$.  $W$ may be indefinite; the inertia
+correction of the interior-point method handles it.  The default stays \code{bfgs}.  Measured
+on the two small witnesses below with \code{rowSecant}: the same column in both;
+\code{optim13} 22 iterations against 33, \code{optim15} 16 and 11 (loose, tight) against 15
+and 13.  It is not the default because it has been measured on three cases only.
+
 \paragraph{Measured (benzene/toluene, Biegler, Grossmann and Westerberg 1997, Table 17.4).}\cite{BieglerGrossmannWesterberg1997}
 Eight stages, feed 70/30 kmol/h at its bubble point at 1.12~bar over stages 2--7, maximise
 $P_1 - 50R$ with $x_{D,\text{benzene}}\ge 0.95$: $R=0.92870$, $D=59.356$~kmol/h, objective
@@ -23384,6 +23405,16 @@ replay's fingerprint must equal its row's (pass/fail).  Then the signed gap, rel
 minus best enumerated, is printed and not attributed: the relaxed value bounds nothing unless
 the relaxation found its global optimum, which nothing here proves.  Neighbours are evaluated
 serially (one analytic view is recorded per process; a pool is refused).
+
+The stage counts are evaluated outward from the relaxed count, nearest first.  When every
+admissible feed position of a count $N$ has been run and none is feasible, the counts below $N$
+are not run; the log says so and the table lists their rows as skipped.  This is an assumption,
+not a proof.  The feeds are kept in bottom numbering, so a neighbour of $N-1$ stages is a
+neighbour of $N$ with one stage removed above the upper feed, and the assumption is that
+removing a rectifying stage does not make an infeasible position feasible.  The skipped
+positions are not shown infeasible.  The reason for the rule is cost: an infeasible neighbour
+ends in the restoration phase after hundreds to thousands of column solves, a feasible one
+takes a few tens.
 
 \paragraph{Measured neighbourhoods.}  Biegler's problem (above): the stage count is the case's
 (no reflux shares), so the 7- and 9-stage rows are listed and not run; of the three feed
@@ -23450,28 +23481,52 @@ same superstructure stage.
 Res.\ 32 (1993) 2942--2949, problem MT1: Table~VIII p.~2946, Table~XV p.~2948, Table~XVI
 p.~2949).  Benzene/toluene/o-xylene, ideal, at most 40 trays, two feeds, every tray a candidate:
 a 39-stage superstructure, 38 reflux and $2\times37$ feed shares, one pressure (1.2~bar).  The
-objective $R+N_\text{active}$ is the paper's $r+$trays plus one (the reboiler).
+objective $R+N_\text{active}$ is the paper's $r+$trays plus one (the reboiler).  The case runs
+with \code{hessian rowSecant} and \code{maxIter 500}.
 \begin{center}\small
 \begin{tabular}{lccc}
 \hline
- & paper & Choupo, maxIter 100 & maxIter 300\\
+ & paper & Choupo & paper's design in Choupo's model\\
 \hline
-relaxed NLP & 18.647, fractional & 39.071 (limit), fractional, $N^*=37.08$ & 39.652 (no step accepted), $N^*=37.66$\\
-best design, active stages & 30 & 36 & 36\\
-feeds (from the bottom) & 12, 19 & 13, 19 & 13, 20\\
-$r$ & 1.646 & 1.3238 & 1.3135 \\
-objective (paper's form) & 30.646 & 36.324 & 36.314\\
+relaxed NLP (paper's form) & 18.647, fractional & 26.643, fractional, $N^*=25.64$ & --\\
+active stages & 30 & 26 & 30 (fixed)\\
+feeds (from the bottom) & 12, 19 & 11, 15 & 12, 19 (fixed)\\
+$r$ & 1.646 & 1.9076 & 1.6272\\
+objective (paper's form) & 30.646 & 26.908 & 30.627\\
 distillate [kmol/h] & 34.97 & 34.970 & 34.970\\
 \hline
 \end{tabular}
 \end{center}
-The relaxed steps stop at their iteration limit (KKT error 65 and 114 at 100 iterations,
-$\text{cond}(J_s)\approx10^8$, $R$ at its bound), the relaxed answer stays fractional, and every
-neighbour run is feasible with the objective falling by about one per stage removed: the best sits
-on the neighbourhood's lower edge, six stages above the paper's design.  The distillate equals the
-paper's, as the two purities and the feeds force it (a consistency check that holds).  This
-witness shows the method's limit: a neighbourhood of $\pm1$ around an unconverged relaxation
-cannot walk to a distant integer optimum.
+The loose step stops with ``step too small'' at a KKT error of $1.5\cdot10^{-4}$ after 140
+iterations, above the tolerance.  The tight step converges ($E_0=9.6\cdot10^{-6}$, 193
+iterations, 205 column solves, $\mu$ from $10^{-1}$ to $1.8\cdot10^{-6}$); its answer is
+fractional (largest fractional share 0.36), so the integrality Kraemer reports for the tight
+step is not observed here.  With the damped BFGS neither step converged in 100 or in 300
+iterations and the best neighbour was a 36-stage column; that was a failure of the Hessian
+approximation on this problem, not a property of the relaxation.  The neighbourhood is
+evaluated in the order 26, 25, 27, 24: the nine feed positions at 26 and at 27 stages are
+feasible, the nine at 25 stages are infeasible ($r$ at its bound 2), and the 24-stage rows are
+skipped under the assumption of the neighbourhood paragraph.  The run makes 13718 simulator
+passes, 12227 of them in the nine infeasible 25-stage rows and 1113 in the eighteen feasible
+ones; with the 24-stage rows run as well it made 55867.  The best column has 26 stages,
+feeds 11 and 15 from the bottom, $R=1.9076$; the gap to the relaxed value is $-0.265$.  The
+distillate equals the paper's, as the two purities and the feeds force it.
+
+The 26 stages against the paper's 30 are an answer to OUR model's problem, not a better answer
+to the paper's.  Our model has one pressure, 1.2~bar, where the paper has four (1.05 to
+1.25~bar), and the feed temperatures that the catalogue's vapour pressures give at the declared
+vapour fractions are 12 and 18~K below the paper's.  To size that difference, the paper's
+design (30 active stages, feeds 12 and 19 from the bottom) was run in our model as an ordinary
+column with $R$ and $D$ re-optimised: $R=1.6272$ against the paper's 1.646, a difference of
+0.019.  So at the paper's design the two models nearly agree, and inside our model that design
+costs 30.627 against 26.908.  With the feeds at 11 and 15 the least $R$ in our model is 1.6528,
+1.6895, 1.7402, 1.8104, 1.9076 for 30, 29, 28, 27, 26 stages: each stage removed costs less
+than 0.1 in $R$ and saves 1, so the objective falls until the bound $r\le2$ stops it at 26.
+The model difference therefore does not explain the four stages inside our model.  Whether a
+column of fewer than 30 trays with $r\le2$ is feasible in the paper's model is not determined:
+the four pressures are not represented, and the margin at 26 stages (0.09 under the bound) is
+small.  The 26-stage column is the best of the rows that were run; it is not shown to be the
+global optimum of our model either.
 
 \paragraph{What is and is not shown.}  Shown: the relaxed optimum is a KKT point of the
 relaxation to \code{ipTol}, with gradients audited against whole solves; the best ordinary

@@ -13,8 +13,8 @@
   reflux return is spread over 38 candidate stages and each feed over 37 by
   continuous shares (115 variables with R and D), then the ordinary columns
   around the relaxed answer are re-solved and the best one is replayed.  It
-  is the method's largest witness, and the one where it does NOT reach the
-  published answer: read it as that.
+  is the method's largest witness.  It runs with `options { hessian
+  rowSecant; maxIter 500; }` (system/outerDict).
 
   SOURCE: Viswanathan & Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949,
   problem MT1: data Table VIII (p. 2946); paths Table XV (p. 2948); design
@@ -41,21 +41,41 @@
   (v 0.1) and 372.324 K (v 0); the paper prints 411.459 and 390.387 K, which
   the catalogue's vapour pressures do not reproduce at those fractions.
 
-  WHAT THE RUN GIVES (2026-12-07, maxIter 100): the relaxed LOOSE and TIGHT
-  steps stop at the ITERATION LIMIT with fractional shares; the neighbourhood
-  of the relaxed answer (a few stage counts x 3 x 3 feed positions) is all
-  feasible, none with two steady states, and its best column sits on the
-  neighbourhood's LOWER EDGE, well above the paper's objective (the relaxed
-  value is no bound here).  The distillate rate equals the paper's 34.97
-  kmol/h (Table XVIb): the consistency check (both purities and the feeds
-  force the split) HOLDS.  The relaxed and neighbour numbers of the scratch
-  runs (maxIter 100 and 300) are not rows of `expected` and are not quoted.
-  The paper's 30-tray column lies outside the neighbourhood the relaxation
-  reaches; Kraemer's integrality of the tight step is NOT observed here.
+  WHAT THE RUN GIVES (2026-12-20, hessian rowSecant, maxIter 500): the LOOSE
+  step stops with "step too small" at a KKT error of 1.5e-4 after 140
+  iterations (not converged); the TIGHT step converges (E_0 9.6e-6, 193
+  iterations) to 27.6425 with 25.64 active stages and fractional shares
+  (largest 0.36): Kraemer's integrality of the tight step is NOT observed.
+  The neighbourhood is evaluated in the order 26, 25, 27, 24 stages: all nine
+  feed positions at 26 and at 27 stages are feasible, all nine at 25 stages
+  are infeasible (r at its bound 2), and the 24-stage rows are SKIPPED under
+  the assumption the log prints (they are not shown infeasible).  No row has
+  two steady states.  The best column: 26 stages, feed1 11 and feed2 15 from
+  the bottom (stages 16 and 12), R 1.9076, objective 27.9076 (26.9076 in the
+  paper's form); the gap to the relaxed value is -0.265.  The distillate rate
+  equals the paper's 34.97 kmol/h (Table XVIb): both purities and the feeds
+  force the split, a consistency check that HOLDS.  With the default Hessian
+  (damped BFGS) the relaxed steps did not converge in 100 or 300 iterations
+  and the best neighbour had 36 stages.
+
+  26 STAGES AGAINST THE PAPER'S 30: this is the answer on OUR model, not a
+  better answer to the paper's problem.  Our model has one pressure, 1.2 bar,
+  where the paper has four, and feed temperatures 12 and 18 K below the
+  paper's.  The paper's design (30 stages, feeds 12 and 19 from the bottom)
+  run in our model as an ordinary column with R and D re-optimised gives
+  R 1.6272 (paper 1.646): the models differ by 0.019 in R there, and inside
+  our model that design costs 31.627 against 27.908.  With the feeds at 11
+  and 15, the least R in our model is 1.6528, 1.6895, 1.7402, 1.8104, 1.9076
+  at 30, 29, 28, 27, 26 stages, so the objective falls until r <= 2 stops it.
+  The model difference does not explain the four stages inside our model.
+  Whether fewer than 30 trays are feasible in the paper's model is NOT
+  determined (its four pressures are not represented).  The 26-stage column
+  is the best of the rows that were run, not a proved global optimum.
 
   WHAT IS A CHECK (pass/fail): the replay equals its table row bit for bit.
   Everything else is a COMPARISON and the golden pins it UNCHANGED.  The run
-  takes several minutes (about 3000 column solves).
+  takes about ten minutes (about 13700 column solves, most of them in the
+  nine infeasible 25-stage rows).
 \*---------------------------------------------------------------------------*/
 
 units

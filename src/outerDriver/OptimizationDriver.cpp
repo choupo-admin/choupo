@@ -536,6 +536,17 @@ OptimizationDriver::OptimizationDriver(const DictPtr& d,
                     " `method columnRelaxation;` only");
             relaxAudit_ = op->lookupWordOrDefault("gradientAudit", "false") == "true";
         }
+        if (op->found("hessian"))
+        {
+            if (method_ != Method::ColumnRelaxation)
+                throw std::runtime_error("OptimizationDriver: options.hessian serves"
+                    " `method columnRelaxation;` only");
+            const std::string h = op->lookupWord("hessian");
+            if (h == "rowSecant") relaxRowSecant_ = true;
+            else if (h == "bfgs") relaxRowSecant_ = false;
+            else throw std::runtime_error("OptimizationDriver: options.hessian must be"
+                " 'rowSecant' or 'bfgs' (got '" + h + "')");
+        }
         bool anyIntVar = false;
         for (const auto& v : vars_) anyIntVar = anyIntVar || v.isInt;
         if (madsPool_ && fdAuto_ && !anyIntVar && method_ != Method::Mads)

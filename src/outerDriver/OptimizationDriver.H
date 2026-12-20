@@ -317,6 +317,7 @@ private:
     int runInteriorPoint();   // method interiorPoint (OptimizationDriverIP.cpp)
     int runColumnRelaxation();   // method columnRelaxation (OptimizationDriverColumn.cpp, C587 S-B4a)
     bool                    relaxAudit_ = false;   // options.gradientAudit (columnRelaxation)
+    bool                    relaxRowSecant_ = false;   // options.hessian rowSecant (columnRelaxation)
 
     //  One simulator pass -> objective and constraints (SQP sign convention),
     //  shared by runSqp and runInteriorPoint.
