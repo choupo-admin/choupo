@@ -540,6 +540,9 @@ const ReactionEquilibriumTool = lazy(() =>
 const EquationsToResultTool = lazy(() =>
   import("./methods/EquationsToResultTool.js")
     .then((m) => ({ default: m.EquationsToResultTool })));
+const EconomicsFromZeroTool = lazy(() =>
+  import("./methods/EconomicsFromZeroTool.js")
+    .then((m) => ({ default: m.EconomicsFromZeroTool })));
 const IonicSolutionsTool = lazy(() =>
   import("./methods/IonicSolutionsTool.js")
     .then((m) => ({ default: m.IonicSolutionsTool })));
@@ -864,6 +867,7 @@ export function MethodsWorkspace() {
               : tool === "unit-operation-principle" ? <UnitOperationPrincipleTool />
               : tool === "reaction-equilibrium" ? <ReactionEquilibriumTool />
               : tool === "ionic-solutions" ? <IonicSolutionsTool />
+              : tool === "economics-from-zero" ? <EconomicsFromZeroTool />
               : tool === "local-balance" ? <LocalBalanceTool />
               : tool === "product-to-investment" ? <ProductToInvestmentTool />
               : tool === "equations-to-result" ? <EquationsToResultTool />

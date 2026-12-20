@@ -80,3 +80,19 @@ drying-balance	thermosiphon-circulation	other-sense	"circulation rate" there is 
 utilities-heat-quality	leadsTo:Carnot factor of heat	debt	the hand-off names a section of what-is-exergy, which is not a handbook chapter, so its sections carry no chapter key a pointer can resolve to (C759); resolves when that page becomes a chapter.
 reaction-enthalpy	k-value	other-sense	"298.15 K value" is the value of a quantity at 298.15 kelvin, not the vapour-liquid ratio y/x
 fitted-model-limits	fenske-equation	other-sense	Fenske is the author of the 1937 tie-line data (Varteressian and Fenske), not the minimum-stages equation
+sines-pta	ebitda	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+economics-errors	taxable-income	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+plant-running-cost	taxable-income	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+product-to-investment	working-capital	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+sines-pta	working-capital	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+patent-expiry	working-capital	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+economics-errors	working-capital	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+plant-running-cost	working-capital	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+product-to-investment	depreciation	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+sines-pta	depreciation	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+economics-errors	depreciation	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+plant-cost	depreciation	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+product-to-investment	internal-rate-of-return	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+economics-errors	internal-rate-of-return	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+product-to-investment	payback-time	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it
+column-design	payback-time	debt	C525 K2: the home of this concept is new (economics-from-zero or a `defines` added in a neighbour); the mention should link and the next edit of the chapter marks it

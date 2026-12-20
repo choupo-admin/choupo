@@ -60,6 +60,9 @@ License
   in a question needed an origin.  That is the pedagogy, and it is Vitor's.
 \*---------------------------------------------------------------------------*/
 
+import { EFZ_QUIZ } from "../src/ui/methods/economicsFromZeroQuiz.js";
+import { EFZ_STEPS } from "../src/ui/methods/economicsFromZeroLesson.js";
+import { EconomicsFromZeroTool } from "../src/ui/methods/EconomicsFromZeroTool.js";
 import { ORDERS_QUIZ } from "../src/ui/methods/ordersOfMagnitudeQuiz.js";
 import { ORDERS_STEPS } from "../src/ui/methods/ordersOfMagnitudeLesson.js";
 import { OrdersOfMagnitudeTool } from "../src/ui/methods/OrdersOfMagnitudeTool.js";
@@ -552,6 +555,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   bjerrum: {
     quiz: BJERRUM_QUIZ, quizName: "BJERRUM_QUIZ", lesson: BJERRUM_STEPS, lessonName: "BJERRUM_STEPS",
     file: "src/ui/methods/BjerrumTool.tsx", tool: BjerrumTool,
+  },
+  "economics-from-zero": {
+    quiz: EFZ_QUIZ, quizName: "EFZ_QUIZ", lesson: EFZ_STEPS, lessonName: "EFZ_STEPS",
+    file: "src/ui/methods/EconomicsFromZeroTool.tsx", tool: EconomicsFromZeroTool,
   },
   "orders-of-magnitude": {
     quiz: ORDERS_QUIZ, quizName: "ORDERS_QUIZ", lesson: ORDERS_STEPS, lessonName: "ORDERS_STEPS",

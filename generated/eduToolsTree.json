@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 158,
+      "chapterCount": 159,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -729,6 +729,12 @@
           "label": "Batch plant",
           "why": "Lots, limiting cycle time, campaigns and yearly hours of a batch plant.",
           "href": "/app/?workspace=methods&tool=campaign-plan"
+        },
+        {
+          "tool": "economics-from-zero",
+          "label": "Books from zero",
+          "why": "The income statement, cash-flow statement and balance sheet of one plant, one change at a time.",
+          "href": "/app/?workspace=methods&tool=economics-from-zero"
         },
         {
           "tool": "front-end-loading",
@@ -3549,7 +3555,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 19,
+      "chapterCount": 20,
       "chapters": [
         {
           "tool": "product-to-investment",
@@ -3610,6 +3616,12 @@
           "label": "Batch plant",
           "why": "Lots, limiting cycle time, campaigns and yearly hours of a batch plant.",
           "href": "/app/?workspace=methods&tool=campaign-plan"
+        },
+        {
+          "tool": "economics-from-zero",
+          "label": "Books from zero",
+          "why": "The income statement, cash-flow statement and balance sheet of one plant, one change at a time.",
+          "href": "/app/?workspace=methods&tool=economics-from-zero"
         },
         {
           "tool": "front-end-loading",
@@ -3897,13 +3909,19 @@
         "economics"
       ],
       "line": null,
-      "intro": "Nine chapters from the stages and estimate classes of a project to its capital and running cost, the errors an estimate hides, the site and price, the demand and patent life of a drug product, intellectual property, and the appraisal of a built plant.",
+      "intro": "Ten chapters: the books of one plant read from zero, then the stages and estimate classes of a project, its capital and running cost, the errors an estimate hides, the site and price, the demand and patent life of a drug product, intellectual property, and the appraisal of a built plant.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
+        {
+          "tool": "economics-from-zero",
+          "label": "Books from zero",
+          "why": "The income statement, cash-flow statement and balance sheet of one plant, one change at a time.",
+          "href": "/app/?workspace=methods&tool=economics-from-zero"
+        },
         {
           "tool": "front-end-loading",
           "label": "Stages and estimate classes",
@@ -5010,6 +5028,12 @@
       "id": "ionic-solutions",
       "home": "electrolyte-solutions",
       "family": "electrolyte-solutions",
+      "referencedFrom": []
+    },
+    {
+      "id": "economics-from-zero",
+      "home": "economics",
+      "family": "economics",
       "referencedFrom": []
     },
     {
