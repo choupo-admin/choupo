@@ -53,22 +53,22 @@
    },
    "annualKg": 388857365.2169811,
    "capacity_kt": 388.8573652169811,
-   "variable": 0.4043983636520635,
-   "variableTurton": 0.4974099872946252,
-   "cash": 0.524688684928,
-   "full": 0.54961381052,
-   "FCI": 42028905.8397,
-   "NPV": -45352181.0638,
+   "variable": 0.4053118244260463,
+   "variableTurton": 0.4985335440459708,
+   "cash": 0.525840149388,
+   "full": 0.550815422515,
+   "FCI": 42089195.383,
+   "NPV": -48130617.4479,
    "run": {
-    "productionCostPerKg": 0.524688684928,
-    "breakEven_price_ProductNH3": 0.54961381052,
-    "breakEven_price_H2Feed": 1.61287693274,
-    "breakEven_operating_variable": 193421537.092,
-    "breakEven_operating_fixed": 15277400.9153,
+    "productionCostPerKg": 0.525840149388,
+    "breakEven_price_ProductNH3": 0.550815422515,
+    "breakEven_price_H2Feed": 1.60753946287,
+    "breakEven_operating_variable": 193858440.41,
+    "breakEven_operating_fixed": 15294951.8712,
     "C_RM": 124840121.435,
-    "C_UT": 32413160.7528,
-    "FCI": 42028905.8397,
-    "NPV": -45352181.0638,
+    "C_UT": 32768366.7026,
+    "FCI": 42089195.383,
+    "NPV": -48130617.4479,
     "C_WT": 0.0,
     "revenue": 206094403.565,
     "IRR": null,
@@ -76,7 +76,7 @@
     "costExtrapolations": [
      {
       "locus": "shellTubeHX 'Chiller'",
-      "message": "size A = 1180 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+      "message": "size A = 1225 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
      },
      {
       "locus": "vessel 'LetdownHP'",
@@ -96,22 +96,22 @@
    },
    "annualKg": 1555429460.8660376,
    "capacity_kt": 1555.4294608660375,
-   "variable": 0.45847462500931657,
-   "variableTurton": 0.5639237887616072,
-   "cash": 0.580691118379,
-   "full": 0.602633542729,
-   "FCI": 127989327.939,
-   "NPV": -671789824.387,
+   "variable": 0.45938808578381474,
+   "variableTurton": 0.5650473455135971,
+   "cash": 0.581841288432,
+   "full": 0.603832782476,
+   "FCI": 128219300.789,
+   "NPV": -682881628.921,
    "run": {
-    "productionCostPerKg": 0.580691118379,
-    "breakEven_price_ProductNH3": 0.602633542729,
-    "breakEven_price_H2Feed": 1.67736728044,
-    "breakEven_operating_variable": 877143674.723,
-    "breakEven_operating_fixed": 40301434.9041,
+    "productionCostPerKg": 0.581841288432,
+    "breakEven_price_ProductNH3": 0.603832782476,
+    "breakEven_price_H2Feed": 1.67204034793,
+    "breakEven_operating_variable": 878891287.996,
+    "breakEven_operating_fixed": 40368382.5562,
     "C_RM": 583472295.79,
-    "C_UT": 129652643.009,
-    "FCI": 127989327.939,
-    "NPV": -671789824.387,
+    "C_UT": 131073466.809,
+    "FCI": 128219300.789,
+    "NPV": -682881628.921,
     "C_WT": 0.0,
     "revenue": 824377614.259,
     "IRR": null,
@@ -119,7 +119,7 @@
     "costExtrapolations": [
      {
       "locus": "shellTubeHX 'Chiller'",
-      "message": "size A = 4721 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+      "message": "size A = 4899 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
      },
      {
       "locus": "shellTubeHX 'EffluentCooler'",
@@ -131,7 +131,7 @@
      },
      {
       "locus": "shellTubeHX 'WaterCooler'",
-      "message": "size A = 2641 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+      "message": "size A = 2723 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
      }
     ]
    }
@@ -147,22 +147,22 @@
    },
    "annualKg": 388857365.2169811,
    "capacity_kt": 388.8573652169811,
-   "variable": 0.4584746250088889,
-   "variableTurton": 0.563923788761566,
-   "cash": 0.591202486397,
-   "full": 0.61715210251,
-   "FCI": 42028905.8397,
-   "NPV": -201518105.272,
+   "variable": 0.4593880857828717,
+   "variableTurton": 0.5650473455154833,
+   "cash": 0.592353950857,
+   "full": 0.618353714505,
+   "FCI": 42089195.383,
+   "NPV": -204296541.656,
    "run": {
-    "productionCostPerKg": 0.591202486397,
-    "breakEven_price_ProductNH3": 0.61715210251,
-    "breakEven_price_H2Feed": 1.61287693274,
-    "breakEven_operating_variable": 219285918.681,
-    "breakEven_operating_fixed": 15277400.9153,
+    "productionCostPerKg": 0.592353950857,
+    "breakEven_price_ProductNH3": 0.618353714505,
+    "breakEven_price_H2Feed": 1.60753946287,
+    "breakEven_operating_variable": 219722822,
+    "breakEven_operating_fixed": 15294951.8712,
     "C_RM": 145868073.947,
-    "C_UT": 32413160.7528,
-    "FCI": 42028905.8397,
-    "NPV": -201518105.272,
+    "C_UT": 32768366.7026,
+    "FCI": 42089195.383,
+    "NPV": -204296541.656,
     "C_WT": 0.0,
     "revenue": 206094403.565,
     "IRR": null,
@@ -170,7 +170,7 @@
     "costExtrapolations": [
      {
       "locus": "shellTubeHX 'Chiller'",
-      "message": "size A = 1180 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+      "message": "size A = 1225 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
      },
      {
       "locus": "vessel 'LetdownHP'",
@@ -190,22 +190,22 @@
    },
    "annualKg": 97214341.30396226,
    "capacity_kt": 97.21434130396226,
-   "variable": 0.45847462500909225,
-   "variableTurton": 0.5639237887606362,
-   "cash": 0.623382112572,
-   "full": 0.657145280903,
-   "FCI": 15210457.4822,
-   "NPV": -73498158.2884,
+   "variable": 0.4593880857831805,
+   "variableTurton": 0.5650473455130137,
+   "cash": 0.624540937842,
+   "full": 0.658360382998,
+   "FCI": 15229505.2919,
+   "NPV": -74200565.5309,
    "run": {
-    "productionCostPerKg": 0.623382112572,
-    "breakEven_price_ProductNH3": 0.657145280903,
-    "breakEven_price_H2Feed": 1.43523025017,
-    "breakEven_operating_variable": 54821479.67,
-    "breakEven_operating_fixed": 7470252.61569,
+    "productionCostPerKg": 0.624540937842,
+    "breakEven_price_ProductNH3": 0.658360382998,
+    "breakEven_price_H2Feed": 1.4298328583,
+    "breakEven_operating_variable": 54930705.4996,
+    "breakEven_operating_fixed": 7475797.64472,
     "C_RM": 36467018.4869,
-    "C_UT": 8103290.18794,
-    "FCI": 15210457.4822,
-    "NPV": -73498158.2884,
+    "C_UT": 8192091.6754,
+    "FCI": 15229505.2919,
+    "NPV": -74200565.5309,
     "C_WT": 0.0,
     "revenue": 51523600.8911,
     "IRR": null,
@@ -233,22 +233,22 @@
    },
    "annualKg": 388857365.2169811,
    "capacity_kt": 388.8573652169811,
-   "variable": 0.6026779886270902,
-   "variableTurton": 0.7412939260135994,
-   "cash": 0.768572623647,
-   "full": 0.797254214482,
-   "FCI": 42028905.8397,
-   "NPV": -617960569.826,
+   "variable": 0.603591449401073,
+   "variableTurton": 0.742417482764945,
+   "cash": 0.769724088108,
+   "full": 0.798455826478,
+   "FCI": 42089195.383,
+   "NPV": -620739006.21,
    "run": {
-    "productionCostPerKg": 0.768572623647,
-    "breakEven_price_ProductNH3": 0.797254214482,
-    "breakEven_price_H2Feed": 1.61287693274,
-    "breakEven_operating_variable": 288257602.921,
-    "breakEven_operating_fixed": 15277400.9153,
+    "productionCostPerKg": 0.769724088108,
+    "breakEven_price_ProductNH3": 0.798455826478,
+    "breakEven_price_H2Feed": 1.60753946287,
+    "breakEven_operating_variable": 288694506.239,
+    "breakEven_operating_fixed": 15294951.8712,
     "C_RM": 201942613.979,
-    "C_UT": 32413160.7528,
-    "FCI": 42028905.8397,
-    "NPV": -617960569.826,
+    "C_UT": 32768366.7026,
+    "FCI": 42089195.383,
+    "NPV": -620739006.21,
     "C_WT": 0.0,
     "revenue": 206094403.565,
     "IRR": null,
@@ -256,7 +256,7 @@
     "costExtrapolations": [
      {
       "locus": "shellTubeHX 'Chiller'",
-      "message": "size A = 1180 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+      "message": "size A = 1225 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
      },
      {
       "locus": "vessel 'LetdownHP'",
@@ -276,22 +276,22 @@
    },
    "annualKg": 388857365.2169811,
    "capacity_kt": 388.8573652169811,
-   "variable": 0.8009576136021168,
-   "variableTurton": 0.9851778647325736,
-   "cash": 1.01245656237,
-   "full": 1.04489461845,
-   "FCI": 42028905.8397,
-   "NPV": -1190568958.59,
+   "variable": 0.8018710743760996,
+   "variableTurton": 0.9863014214839193,
+   "cash": 1.01360802683,
+   "full": 1.04609623044,
+   "FCI": 42089195.383,
+   "NPV": -1193347394.97,
    "run": {
-    "productionCostPerKg": 1.01245656237,
-    "breakEven_price_ProductNH3": 1.04489461845,
-    "breakEven_price_H2Feed": 1.61287693274,
-    "breakEven_operating_variable": 383093668.75,
-    "breakEven_operating_fixed": 15277400.9153,
+    "productionCostPerKg": 1.01360802683,
+    "breakEven_price_ProductNH3": 1.04609623044,
+    "breakEven_price_H2Feed": 1.60753946287,
+    "breakEven_operating_variable": 383530572.068,
+    "breakEven_operating_fixed": 15294951.8712,
     "C_RM": 279045106.523,
-    "C_UT": 32413160.7528,
-    "FCI": 42028905.8397,
-    "NPV": -1190568958.59,
+    "C_UT": 32768366.7026,
+    "FCI": 42089195.383,
+    "NPV": -1193347394.97,
     "C_WT": 0.0,
     "revenue": 206094403.565,
     "IRR": null,
@@ -299,7 +299,7 @@
     "costExtrapolations": [
      {
       "locus": "shellTubeHX 'Chiller'",
-      "message": "size A = 1180 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+      "message": "size A = 1225 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
      },
      {
       "locus": "vessel 'LetdownHP'",
@@ -319,22 +319,22 @@
    },
    "annualKg": 388857365.2169811,
    "capacity_kt": 388.8573652169811,
-   "variable": 0.9902245283510059,
-   "variableTurton": 1.2179761698732958,
-   "cash": 1.24525486751,
-   "full": 1.28127864041,
-   "FCI": 42028905.8397,
-   "NPV": -1737149693.32,
+   "variable": 0.9911379891249887,
+   "variableTurton": 1.2190997266246415,
+   "cash": 1.24640633197,
+   "full": 1.2824802524,
+   "FCI": 42089195.383,
+   "NPV": -1739928129.7,
    "run": {
-    "productionCostPerKg": 1.24525486751,
-    "breakEven_price_ProductNH3": 1.28127864041,
-    "breakEven_price_H2Feed": 1.61287693274,
-    "breakEven_operating_variable": 473619004.314,
-    "breakEven_operating_fixed": 15277400.9153,
+    "productionCostPerKg": 1.24640633197,
+    "breakEven_price_ProductNH3": 1.2824802524,
+    "breakEven_price_H2Feed": 1.60753946287,
+    "breakEven_operating_variable": 474055907.632,
+    "breakEven_operating_fixed": 15294951.8712,
     "C_RM": 352642940.315,
-    "C_UT": 32413160.7528,
-    "FCI": 42028905.8397,
-    "NPV": -1737149693.32,
+    "C_UT": 32768366.7026,
+    "FCI": 42089195.383,
+    "NPV": -1739928129.7,
     "C_WT": 0.0,
     "revenue": 206094403.565,
     "IRR": null,
@@ -342,7 +342,7 @@
     "costExtrapolations": [
      {
       "locus": "shellTubeHX 'Chiller'",
-      "message": "size A = 1180 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+      "message": "size A = 1225 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
      },
      {
       "locus": "vessel 'LetdownHP'",
@@ -362,22 +362,22 @@
    },
    "annualKg": 388857365.2169811,
    "capacity_kt": 388.8573652169811,
-   "variable": 1.5399998521453981,
-   "variableTurton": 1.8941998181389579,
-   "cash": 1.92147851578,
-   "full": 1.96791794231,
-   "FCI": 42028905.8397,
-   "NPV": -3324836589.43,
+   "variable": 1.540913312919381,
+   "variableTurton": 1.895323374892875,
+   "cash": 1.92262998024,
+   "full": 1.9691195543,
+   "FCI": 42089195.383,
+   "NPV": -3327615025.81,
    "run": {
-    "productionCostPerKg": 1.92147851578,
-    "breakEven_price_ProductNH3": 1.96791794231,
-    "breakEven_price_H2Feed": 1.61287693274,
-    "breakEven_operating_variable": 736573550.476,
-    "breakEven_operating_fixed": 15277400.9153,
+    "productionCostPerKg": 1.92262998024,
+    "breakEven_price_ProductNH3": 1.9691195543,
+    "breakEven_price_H2Feed": 1.60753946287,
+    "breakEven_operating_variable": 737010453.795,
+    "breakEven_operating_fixed": 15294951.8712,
     "C_RM": 566427124.187,
-    "C_UT": 32413160.7528,
-    "FCI": 42028905.8397,
-    "NPV": -3324836589.43,
+    "C_UT": 32768366.7026,
+    "FCI": 42089195.383,
+    "NPV": -3327615025.81,
     "C_WT": 0.0,
     "revenue": 206094403.565,
     "IRR": null,
@@ -385,7 +385,7 @@
     "costExtrapolations": [
      {
       "locus": "shellTubeHX 'Chiller'",
-      "message": "size A = 1180 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+      "message": "size A = 1225 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
      },
      {
       "locus": "vessel 'LetdownHP'",
@@ -398,83 +398,83 @@
  "priceRunsC": [
   {
    "price": 0.38,
-   "NPV": -548356734.752,
+   "NPV": -551135171.136,
    "IRR": null
   },
   {
-   "price": 0.5247,
-   "NPV": -213773070.18,
+   "price": 0.5258,
+   "NPV": -214008023.281,
    "IRR": null
   },
   {
    "price": 0.53,
-   "NPV": -201518105.272,
+   "NPV": -204296541.656,
    "IRR": null
   },
   {
-   "price": 0.5807,
-   "NPV": -84286648.5074,
+   "price": 0.5818,
+   "NPV": -84521601.6086,
    "IRR": null
   },
   {
-   "price": 0.5912,
-   "NPV": -60007944.4437,
+   "price": 0.5924,
+   "NPV": -60011671.792,
    "IRR": null
   },
   {
-   "price": 0.6234,
-   "NPV": 14446748.018,
-   "IRR": 0.129924278259
+   "price": 0.6245,
+   "NPV": 14211794.9168,
+   "IRR": 0.129387702942
   },
   {
    "price": 0.692,
-   "NPV": 173067614.567,
-   "IRR": 0.416917686462
+   "NPV": 170289178.183,
+   "IRR": 0.411648521423
   },
   {
-   "price": 0.7686,
-   "NPV": 350186541.355,
-   "IRR": 0.704204216003
+   "price": 0.7697,
+   "NPV": 349951588.254,
+   "IRR": 0.702747459412
   },
   {
-   "price": 1.0125,
-   "NPV": 914146152.89,
-   "IRR": 1.5066753006
+   "price": 1.0136,
+   "NPV": 913911199.788,
+   "IRR": 1.5040328598
   },
   {
-   "price": 1.2453,
-   "NPV": 1452439705.84,
-   "IRR": 2.14829128265
+   "price": 1.2464,
+   "NPV": 1452204752.74,
+   "IRR": 2.14488658905
   },
   {
-   "price": 1.9215,
-   "NPV": 3015988247.54,
-   "IRR": 3.54358158112
+   "price": 1.9226,
+   "NPV": 3015753294.44,
+   "IRR": 3.53909496307
   }
  ],
  "golden": {
   "C_RM": 145868073.947,
-  "C_UT": 32413160.7528,
-  "FCI": 42028905.8397,
-  "NPV": -201518105.272,
-  "productionCostPerKg": 0.591202486397,
-  "sens_price_ProductNH3_NPV_high": 173067614.567,
-  "sens_price_ProductNH3_NPV_low": -548356734.752,
+  "C_UT": 32768366.7026,
+  "FCI": 42089195.383,
+  "NPV": -204296541.656,
+  "productionCostPerKg": 0.592353950857,
+  "sens_price_ProductNH3_NPV_high": 170289178.183,
+  "sens_price_ProductNH3_NPV_low": -551135171.136,
   "sens_price_ProductNH3_value_high": 0.692,
   "sens_price_ProductNH3_value_low": 0.38,
-  "breakEven_operating_fixed": 15277400.9153,
-  "breakEven_operating_variable": 219285918.681,
-  "breakEven_price_H2Feed": 1.61287693274,
-  "breakEven_price_ProductNH3": 0.61715210251,
-  "sens_price_ProductNH3_IRR_high": 0.416917686462,
-  "sens_price_ProductNH3_payback_high": 2.86927422067
+  "breakEven_operating_fixed": 15294951.8712,
+  "breakEven_operating_variable": 219722822.0,
+  "breakEven_price_H2Feed": 1.60753946287,
+  "breakEven_price_ProductNH3": 0.618353714505,
+  "sens_price_ProductNH3_IRR_high": 0.411648521423,
+  "sens_price_ProductNH3_payback_high": 2.9092503589
  },
  "scaleRuns": [
   {
    "scale": 0.25,
-   "FCI": 15210457.4822,
-   "cash": 0.623382112572,
-   "full": 0.657145280903,
+   "FCI": 15229505.2919,
+   "cash": 0.624540937842,
+   "full": 0.658360382998,
    "costExtrapolations": [
     {
      "locus": "vessel 'LetdownHP'",
@@ -488,9 +488,9 @@
   },
   {
    "scale": 0.5,
-   "FCI": 24957374.0952,
-   "cash": 0.602676542079,
-   "full": 0.631853124505,
+   "FCI": 24990601.8579,
+   "cash": 0.603830860739,
+   "full": 0.633059967371,
    "costExtrapolations": [
     {
      "locus": "vessel 'LetdownHP'",
@@ -504,13 +504,13 @@
   },
   {
    "scale": 1.0,
-   "FCI": 42028905.8397,
-   "cash": 0.591202486397,
-   "full": 0.61715210251,
+   "FCI": 42089195.383,
+   "cash": 0.592353950857,
+   "full": 0.618353714505,
    "costExtrapolations": [
     {
      "locus": "shellTubeHX 'Chiller'",
-     "message": "size A = 1180 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+     "message": "size A = 1225 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
     },
     {
      "locus": "vessel 'LetdownHP'",
@@ -520,13 +520,13 @@
   },
   {
    "scale": 2.0,
-   "FCI": 71920234.335,
-   "cash": 0.584481405832,
-   "full": 0.60799812557,
+   "FCI": 72034932.8432,
+   "cash": 0.585631509248,
+   "full": 0.60919724319,
    "costExtrapolations": [
     {
      "locus": "shellTubeHX 'Chiller'",
-     "message": "size A = 2361 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+     "message": "size A = 2449 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
     },
     {
      "locus": "shellTubeHX 'EffluentCooler'",
@@ -538,19 +538,19 @@
     },
     {
      "locus": "shellTubeHX 'WaterCooler'",
-     "message": "size A = 1321 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+     "message": "size A = 1361 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
     }
    ]
   },
   {
    "scale": 4.0,
-   "FCI": 127989327.939,
-   "cash": 0.580691118379,
-   "full": 0.602633542729,
+   "FCI": 128219300.789,
+   "cash": 0.581841288432,
+   "full": 0.603832782476,
    "costExtrapolations": [
     {
      "locus": "shellTubeHX 'Chiller'",
-     "message": "size A = 4721 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+     "message": "size A = 4899 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
     },
     {
      "locus": "shellTubeHX 'EffluentCooler'",
@@ -562,7 +562,7 @@
     },
     {
      "locus": "shellTubeHX 'WaterCooler'",
-     "message": "size A = 2641 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
+     "message": "size A = 2723 m2 is OUTSIDE the correlation's fitted range [10, 1000] m2: the purchased cost is EXTRAPOLATED"
     }
    ]
   }
@@ -570,147 +570,147 @@
  "hydrogenRuns": [
   {
    "hydrogen": 1.5,
-   "cash": 0.480346150615,
-   "full": 0.504588282527,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 0.481497615076,
+   "full": 0.505789894522,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 110821486.427,
-   "NPV": 58758435.0748
+   "NPV": 55979998.6907
   },
   {
    "hydrogen": 2.0,
-   "cash": 0.591202486397,
-   "full": 0.61715210251,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 0.592353950857,
+   "full": 0.618353714505,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 145868073.947,
-   "NPV": -201518105.272
+   "NPV": -204296541.656
   },
   {
    "hydrogen": 2.5,
-   "cash": 0.702058822179,
-   "full": 0.729715922493,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 0.703210286639,
+   "full": 0.730917534488,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 180914661.467,
-   "NPV": -461794645.618
+   "NPV": -464573082.002
   },
   {
    "hydrogen": 3.0,
-   "cash": 0.81291515796,
-   "full": 0.842279742476,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 0.81406662242,
+   "full": 0.843481354471,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 215961248.987,
-   "NPV": -722071185.964
+   "NPV": -724849622.349
   },
   {
    "hydrogen": 3.5,
-   "cash": 0.923771493742,
-   "full": 0.954843562459,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 0.924922958202,
+   "full": 0.956045174454,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 251007836.507,
-   "NPV": -982347726.311
+   "NPV": -985126162.695
   },
   {
    "hydrogen": 4.0,
-   "cash": 1.03462782952,
-   "full": 1.06740738244,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 1.03577929398,
+   "full": 1.06860899444,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 286054424.027,
-   "NPV": -1242624266.66
+   "NPV": -1245402703.04
   },
   {
    "hydrogen": 4.5,
-   "cash": 1.1454841653,
-   "full": 1.17997120242,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 1.14663562976,
+   "full": 1.18117281442,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 321101011.547,
-   "NPV": -1502900807
+   "NPV": -1505679243.39
   },
   {
    "hydrogen": 5.0,
-   "cash": 1.25634050109,
-   "full": 1.29253502241,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 1.25749196555,
+   "full": 1.2937366344,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 356147599.067,
-   "NPV": -1763177347.35
+   "NPV": -1765955783.73
   },
   {
    "hydrogen": 5.5,
-   "cash": 1.36719683687,
-   "full": 1.40509884239,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 1.36834830133,
+   "full": 1.40630045439,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 391194186.587,
-   "NPV": -2023453887.7
+   "NPV": -2026232324.08
   },
   {
    "hydrogen": 6.0,
-   "cash": 1.47805317265,
-   "full": 1.51766266237,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 1.47920463711,
+   "full": 1.51886427437,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 426240774.107,
-   "NPV": -2283730428.04
+   "NPV": -2286508864.43
   },
   {
    "hydrogen": 6.5,
-   "cash": 1.58890950843,
-   "full": 1.63022648236,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 1.59006097289,
+   "full": 1.63142809435,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 461287361.627,
-   "NPV": -2544006968.39
+   "NPV": -2546785404.77
   },
   {
    "hydrogen": 7.0,
-   "cash": 1.69976584421,
-   "full": 1.74279030234,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 1.70091730867,
+   "full": 1.74399191434,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 496333949.147,
-   "NPV": -2804283508.74
+   "NPV": -2807061945.12
   },
   {
    "hydrogen": 7.5,
-   "cash": 1.81062217999,
-   "full": 1.85535412232,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 1.81177364445,
+   "full": 1.85655573432,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 531380536.667,
-   "NPV": -3064560049.08
+   "NPV": -3067338485.47
   },
   {
    "hydrogen": 8.0,
-   "cash": 1.92147851578,
-   "full": 1.96791794231,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 1.92262998024,
+   "full": 1.9691195543,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 566427124.187,
-   "NPV": -3324836589.43
+   "NPV": -3327615025.81
   },
   {
    "hydrogen": 8.5,
-   "cash": 2.03233485156,
-   "full": 2.08048176229,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 2.03348631602,
+   "full": 2.08168337428,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 601473711.707,
-   "NPV": -3585113129.78
+   "NPV": -3587891566.16
   },
   {
    "hydrogen": 9.0,
-   "cash": 2.14319118734,
-   "full": 2.19304558227,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 2.1443426518,
+   "full": 2.19424719427,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 636520299.227,
-   "NPV": -3845389670.12
+   "NPV": -3848168106.51
   },
   {
    "hydrogen": 9.5,
-   "cash": 2.25404752312,
-   "full": 2.30560940225,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 2.25519898758,
+   "full": 2.30681101425,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 671566886.747,
-   "NPV": -4105666210.47
+   "NPV": -4108444646.85
   },
   {
    "hydrogen": 10.0,
-   "cash": 2.3649038589,
-   "full": 2.41817322224,
-   "breakEven_price_H2Feed": 1.61287693274,
+   "cash": 2.36605532336,
+   "full": 2.41937483423,
+   "breakEven_price_H2Feed": 1.60753946287,
    "C_RM": 706613474.267,
-   "NPV": -4365942750.81
+   "NPV": -4368721187.2
   }
  ],
  "h2PerKgProduct": 0.1802542045227515,
@@ -718,242 +718,242 @@
   {
    "rate": 0.5,
    "price": 0.53,
-   "cash": 0.546511643036,
-   "full": 0.58812302072,
+   "cash": 0.547685433662,
+   "full": 0.589373230742,
    "C_RM": 69355623.0197,
-   "C_UT": 18007311.5293,
-   "NPV": -74664106.8439,
+   "C_UT": 18204648.1681,
+   "NPV": -76270111.0304,
    "revenue": 114496890.869,
-   "breakEven_operating_variable": 107456409.495,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 107699133.561,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.5,
    "price": 0.692,
-   "cash": 0.546511643036,
-   "full": 0.58812302072,
+   "cash": 0.547685433662,
+   "full": 0.589373230742,
    "C_RM": 69355623.0197,
-   "C_UT": 18007311.5293,
-   "NPV": 133439070.844,
+   "C_UT": 18204648.1681,
+   "NPV": 131833066.658,
    "revenue": 149494053.739,
-   "breakEven_operating_variable": 107456409.495,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 107699133.561,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.55,
    "price": 0.53,
-   "cash": 0.54204785615,
-   "full": 0.580222901548,
+   "cash": 0.543217080061,
+   "full": 0.581463147293,
    "C_RM": 76291185.3217,
-   "C_UT": 19808042.6822,
-   "NPV": -70967283.6128,
+   "C_UT": 20025112.9849,
+   "NPV": -72719808.2344,
    "revenue": 125946579.956,
-   "breakEven_operating_variable": 118202050.445,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 118469046.917,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.55,
    "price": 0.692,
-   "cash": 0.54204785615,
-   "full": 0.580222901548,
+   "cash": 0.543217080061,
+   "full": 0.581463147293,
    "C_RM": 76291185.3217,
-   "C_UT": 19808042.6822,
-   "NPV": 157946211.844,
+   "C_UT": 20025112.9849,
+   "NPV": 156193687.223,
    "revenue": 164443459.113,
-   "breakEven_operating_variable": 118202050.445,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 118469046.917,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.6,
    "price": 0.53,
-   "cash": 0.538328033745,
-   "full": 0.573648597045,
+   "cash": 0.539493452059,
+   "full": 0.574880548565,
    "C_RM": 83226747.6237,
-   "C_UT": 21608773.8352,
-   "NPV": -67284531.4568,
+   "C_UT": 21845577.8017,
+   "NPV": -69183590.909,
    "revenue": 137396269.043,
-   "breakEven_operating_variable": 128947691.394,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 129238960.273,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.6,
    "price": 0.692,
-   "cash": 0.538328033745,
-   "full": 0.573648597045,
+   "cash": 0.539493452059,
+   "full": 0.574880548565,
    "C_RM": 83226747.6237,
-   "C_UT": 21608773.8352,
-   "NPV": 182439281.769,
+   "C_UT": 21845577.8017,
+   "NPV": 180540222.317,
    "revenue": 179392864.487,
-   "breakEven_operating_variable": 128947691.394,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 129238960.273,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.65,
    "price": 0.53,
-   "cash": 0.535180491711,
-   "full": 0.568092205524,
+   "cash": 0.536342689905,
+   "full": 0.569317145485,
    "C_RM": 90162309.9256,
-   "C_UT": 23409504.9881,
-   "NPV": -63612603.2047,
+   "C_UT": 23666042.6185,
+   "NPV": -65658208.5611,
    "revenue": 148845958.13,
-   "breakEven_operating_variable": 139693332.344,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 140008873.629,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.65,
    "price": 0.692,
-   "cash": 0.535180491711,
-   "full": 0.568092205524,
+   "cash": 0.536342689905,
+   "full": 0.569317145485,
    "C_RM": 90162309.9256,
-   "C_UT": 23409504.9881,
-   "NPV": 206921527.79,
+   "C_UT": 23666042.6185,
+   "NPV": 204875922.433,
    "revenue": 194342269.861,
-   "breakEven_operating_variable": 139693332.344,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 140008873.629,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.7,
    "price": 0.53,
-   "cash": 0.532482598538,
-   "full": 0.563334313085,
+   "cash": 0.533642036629,
+   "full": 0.564553247975,
    "C_RM": 97097872.2276,
-   "C_UT": 25210236.141,
-   "NPV": -59949179.4486,
+   "C_UT": 25486507.4354,
+   "NPV": -62141339.4097,
    "revenue": 160295647.217,
-   "breakEven_operating_variable": 150438973.293,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 150778786.985,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.7,
    "price": 0.692,
-   "cash": 0.532482598538,
-   "full": 0.563334313085,
+   "cash": 0.533642036629,
+   "full": 0.564553247975,
    "C_RM": 97097872.2276,
-   "C_UT": 25210236.141,
-   "NPV": 231395269.315,
+   "C_UT": 25486507.4354,
+   "NPV": 229203109.354,
    "revenue": 209291675.234,
-   "breakEven_operating_variable": 150438973.293,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 150778786.985,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.75,
    "price": 0.53,
-   "cash": 0.530144424455,
-   "full": 0.55921433719,
+   "cash": 0.531301470457,
+   "full": 0.560428071298,
    "C_RM": 104033434.53,
-   "C_UT": 27010967.294,
-   "NPV": -56292559.2892,
+   "C_UT": 27306972.2522,
+   "NPV": -58631280.8156,
    "revenue": 171745336.304,
-   "breakEven_operating_variable": 161184614.243,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 161548700.342,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.75,
    "price": 0.692,
-   "cash": 0.530144424455,
-   "full": 0.55921433719,
+   "cash": 0.531301470457,
+   "full": 0.560428071298,
    "C_RM": 104033434.53,
-   "C_UT": 27010967.294,
-   "NPV": 255862207.243,
+   "C_UT": 27306972.2522,
+   "NPV": 253523485.717,
    "revenue": 224241080.608,
-   "breakEven_operating_variable": 161184614.243,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 161548700.342,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.8,
    "price": 0.53,
-   "cash": 0.528098522132,
-   "full": 0.555612047823,
+   "cash": 0.529253475056,
+   "full": 0.556821233999,
    "C_RM": 110968996.832,
-   "C_UT": 28811698.4469,
-   "NPV": -52641467.0523,
+   "C_UT": 29127437.069,
+   "NPV": -55126755.7992,
    "revenue": 183195025.391,
-   "breakEven_operating_variable": 171930255.192,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 172318613.698,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.8,
    "price": 0.692,
-   "cash": 0.528098522132,
-   "full": 0.555612047823,
+   "cash": 0.529253475056,
+   "full": 0.556821233999,
    "C_RM": 110968996.832,
-   "C_UT": 28811698.4469,
-   "NPV": 280323617.249,
+   "C_UT": 29127437.069,
+   "NPV": 277838328.502,
    "revenue": 239190485.982,
-   "breakEven_operating_variable": 171930255.192,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 172318613.698,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.85,
    "price": 0.53,
-   "cash": 0.526293314201,
-   "full": 0.552435641832,
+   "cash": 0.527446420291,
+   "full": 0.553640817259,
    "C_RM": 117904559.134,
-   "C_UT": 30612429.5998,
-   "NPV": -48994927.2219,
+   "C_UT": 30947901.8858,
+   "NPV": -51626787.8469,
    "revenue": 194644714.478,
-   "breakEven_operating_variable": 182675896.142,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 183088527.054,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.85,
    "price": 0.692,
-   "cash": 0.526293314201,
-   "full": 0.552435641832,
+   "cash": 0.527446420291,
+   "full": 0.553640817259,
    "C_RM": 117904559.134,
-   "C_UT": 30612429.5998,
-   "NPV": 304780474.848,
+   "C_UT": 30947901.8858,
+   "NPV": 302148614.223,
    "revenue": 254139891.356,
-   "breakEven_operating_variable": 182675896.142,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 183088527.054,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.9,
    "price": 0.53,
-   "cash": 0.524688684928,
-   "full": 0.54961381052,
+   "cash": 0.525840149388,
+   "full": 0.550815422515,
    "C_RM": 124840121.435,
-   "C_UT": 32413160.7528,
-   "NPV": -45352181.0638,
+   "C_UT": 32768366.7026,
+   "NPV": -48130617.4479,
    "revenue": 206094403.565,
-   "breakEven_operating_variable": 193421537.092,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 193858440.41,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.9,
    "price": 0.692,
-   "cash": 0.524688684928,
-   "full": 0.54961381052,
+   "cash": 0.525840149388,
+   "full": 0.550815422515,
    "C_RM": 124840121.435,
-   "C_UT": 32413160.7528,
-   "NPV": 329233538.775,
+   "C_UT": 32768366.7026,
+   "NPV": 326455102.391,
    "revenue": 269089296.73,
-   "breakEven_operating_variable": 193421537.092,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 193858440.41,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.95,
    "price": 0.53,
-   "cash": 0.523252964,
-   "full": 0.547090322989,
+   "cash": 0.524402959633,
+   "full": 0.54828874799,
    "C_RM": 131775683.737,
-   "C_UT": 34213891.9057,
-   "NPV": -41712629.577,
+   "C_UT": 34588831.5194,
+   "NPV": -44637644.9886,
    "revenue": 217544092.652,
-   "breakEven_operating_variable": 204167178.041,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 204628353.766,
+   "breakEven_operating_fixed": 15294951.8712
   },
   {
    "rate": 0.95,
    "price": 0.692,
-   "cash": 0.523252964,
-   "full": 0.547090322989,
+   "cash": 0.524402959633,
+   "full": 0.54828874799,
    "C_RM": 131775683.737,
-   "C_UT": 34213891.9057,
-   "NPV": 353683408.03,
+   "C_UT": 34588831.5194,
+   "NPV": 350758392.619,
    "revenue": 284038702.104,
-   "breakEven_operating_variable": 204167178.041,
-   "breakEven_operating_fixed": 15277400.9153
+   "breakEven_operating_variable": 204628353.766,
+   "breakEven_operating_fixed": 15294951.8712
   }
  ],
  "indexedRuns": [
@@ -961,181 +961,181 @@
    "hydrogen": 1.7,
    "share": 0.0,
    "price": 0.692,
-   "NPV": 329233538.775
+   "NPV": 326455102.391
   },
   {
    "hydrogen": 1.7,
    "share": 0.25,
    "price": 0.692,
-   "NPV": 329233538.775
+   "NPV": 326455102.391
   },
   {
    "hydrogen": 1.7,
    "share": 0.5,
    "price": 0.692,
-   "NPV": 329233538.775
+   "NPV": 326455102.391
   },
   {
    "hydrogen": 1.7,
    "share": 0.75,
    "price": 0.692,
-   "NPV": 329233538.775
+   "NPV": 326455102.391
   },
   {
    "hydrogen": 1.7,
    "share": 1.0,
    "price": 0.692,
-   "NPV": 329233538.775
+   "NPV": 326455102.391
   },
   {
    "hydrogen": 1.7,
    "share": 1.23,
    "price": 0.692,
-   "NPV": 329233538.775
+   "NPV": 326455102.391
   },
   {
    "hydrogen": 2.0,
    "share": 0.0,
    "price": 0.692,
-   "NPV": 173067614.567
+   "NPV": 170289178.183
   },
   {
    "hydrogen": 2.0,
    "share": 0.25,
    "price": 0.7055,
-   "NPV": 204283091.22
+   "NPV": 201504654.836
   },
   {
    "hydrogen": 2.0,
    "share": 0.5,
    "price": 0.719,
-   "NPV": 235498567.873
+   "NPV": 232720131.489
   },
   {
    "hydrogen": 2.0,
    "share": 0.75,
    "price": 0.7326,
-   "NPV": 266945270.28
+   "NPV": 264166833.895
   },
   {
    "hydrogen": 2.0,
    "share": 1.0,
    "price": 0.7461,
-   "NPV": 298160746.933
+   "NPV": 295382310.549
   },
   {
    "hydrogen": 2.0,
    "share": 1.23,
    "price": 0.7585,
-   "NPV": 326832740.303
+   "NPV": 324054303.919
   },
   {
    "hydrogen": 2.8,
    "share": 0.0,
    "price": 0.692,
-   "NPV": -243374849.987
+   "NPV": -246153286.371
   },
   {
    "hydrogen": 2.8,
    "share": 0.25,
    "price": 0.7416,
-   "NPV": -128686876.506
+   "NPV": -131465312.89
   },
   {
    "hydrogen": 2.8,
    "share": 0.5,
    "price": 0.7911,
-   "NPV": -14230128.7775
+   "NPV": -17008565.1615
   },
   {
    "hydrogen": 2.8,
    "share": 0.75,
    "price": 0.8407,
-   "NPV": 100457844.704
+   "NPV": 97679408.3199
   },
   {
    "hydrogen": 2.8,
    "share": 1.0,
    "price": 0.8903,
-   "NPV": 215145818.185
+   "NPV": 212367381.801
   },
   {
    "hydrogen": 2.8,
    "share": 1.23,
    "price": 0.9359,
-   "NPV": 320584761.547
+   "NPV": 317806325.163
   },
   {
    "hydrogen": 3.9,
    "share": 0.0,
    "price": 0.692,
-   "NPV": -815983238.749
+   "NPV": -818761675.134
   },
   {
    "hydrogen": 3.9,
    "share": 0.25,
    "price": 0.7911,
-   "NPV": -586838517.54
+   "NPV": -589616953.924
   },
   {
    "hydrogen": 3.9,
    "share": 0.5,
    "price": 0.8903,
-   "NPV": -357462570.577
+   "NPV": -360241006.961
   },
   {
    "hydrogen": 3.9,
    "share": 0.75,
    "price": 0.9894,
-   "NPV": -128317849.367
+   "NPV": -131096285.751
   },
   {
    "hydrogen": 3.9,
    "share": 1.0,
    "price": 1.0886,
-   "NPV": 101058097.596
+   "NPV": 98279661.212
   },
   {
    "hydrogen": 3.9,
    "share": 1.23,
    "price": 1.1798,
-   "NPV": 311935984.32
+   "NPV": 309157547.936
   },
   {
    "hydrogen": 8.0,
    "share": 0.0,
    "price": 0.692,
-   "NPV": -2950250869.59
+   "NPV": -2953029305.97
   },
   {
    "hydrogen": 8.0,
    "share": 0.25,
    "price": 0.9759,
-   "NPV": -2293800956.86
+   "NPV": -2296579393.24
   },
   {
    "hydrogen": 8.0,
    "share": 0.5,
    "price": 1.2598,
-   "NPV": -1637351044.13
+   "NPV": -1640129480.52
   },
   {
    "hydrogen": 8.0,
    "share": 0.75,
    "price": 1.5437,
-   "NPV": -980901131.402
+   "NPV": -983679567.786
   },
   {
    "hydrogen": 8.0,
    "share": 1.0,
    "price": 1.8276,
-   "NPV": -324451218.672
+   "NPV": -327229655.056
   },
   {
    "hydrogen": 8.0,
    "share": 1.23,
    "price": 2.0888,
-   "NPV": 279510448.129
+   "NPV": 276732011.745
   }
  ],
  "indexedBase": {
@@ -1147,20 +1147,20 @@
    "case": "apalutamide01_tablets",
    "path": "tutorials/batch/plant/apalutamide01_tablets",
    "rows": {
-    "productionCostPerKg": 2352.26279923,
-    "breakEven_operating_fixed": 18843838.5818,
-    "breakEven_operating_fraction": 0.396406188719,
-    "breakEven_operating_variable": 8461461.60263
+    "productionCostPerKg": 2352.28791976,
+    "breakEven_operating_fixed": 18844274.626,
+    "breakEven_operating_fraction": 0.396415461745,
+    "breakEven_operating_variable": 8461473.62251
    }
   },
   {
    "case": "donepezil01_tablets",
    "path": "tutorials/batch/plant/donepezil01_tablets",
    "rows": {
-    "productionCostPerKg": 342.613188506,
-    "breakEven_operating_fixed": 16677074.9863,
-    "breakEven_operating_fraction": 1.20351775141,
-    "breakEven_operating_variable": 1143042.82413
+    "productionCostPerKg": 342.612593041,
+    "breakEven_operating_fixed": 16677074.627,
+    "breakEven_operating_fraction": 1.20351549134,
+    "breakEven_operating_variable": 1143017.10084
    }
   }
  ],
@@ -1171,9 +1171,9 @@
   "source": "author-set teaching assumption: a licence of the process at 3 % of sales",
   "case": "steady/economics/economics04_building_royalty_breakeven",
   "rows": {
-   "COM_d": 4034218.2593,
+   "COM_d": 4034247.61937,
    "C_RM": 1182632.2861,
-   "royalty_total": 1153484.39826,
+   "royalty_total": 1152886.15833,
    "royalty_years": 6.0
   }
  }

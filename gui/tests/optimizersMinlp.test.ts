@@ -170,7 +170,7 @@ describe("one quantity, one value", () => {
       expect(body).toContain(f3(m.objectivePaperForm));
     }
     expect(s18).toContain("114 variables");
-    expect(MT1_RECORD.rows.find((r) => r.what.startsWith("objective"))!.at100).toBe(f3(m.objectivePaperForm));
+    expect(MT1_RECORD.rows.find((r) => r.what.startsWith("objective"))!.choupo).toBe(f3(m.objectivePaperForm));
     expect(MT1_RECORD.rows.find((r) => r.what.startsWith("objective"))!.paper).toBe(String(MT1_PAPER.objective));
     expect(MT1_RECORD.rows.find((r) => r.what.startsWith("best design"))!.paper).toBe(String(MT1_PAPER.stages));
     expect(MT1_RECORD.rows.find((r) => r.what.startsWith("feeds"))!.paper).toBe(MT1_PAPER.feedsFromBottom.join(", "));
