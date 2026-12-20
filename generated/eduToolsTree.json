@@ -617,10 +617,10 @@
           "href": "/app/?workspace=methods&tool=psychro"
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "label": "Equilibrium",
           "why": "The moisture content a solid dries toward in a given gas, and what sets it.",
-          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
+          "href": "/app/?workspace=methods&tool=equilibrium-moisture"
         },
         {
           "tool": "drying",
@@ -635,10 +635,10 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
-          "href": "/app/?workspace=methods&tool=why-did-it-not-dry"
+          "href": "/app/?workspace=methods&tool=dryer-diagnosis"
         },
         {
           "tool": "membrane-separation",
@@ -695,10 +695,10 @@
           "href": "/app/?workspace=methods&tool=pinch-composite"
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
-          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
+          "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         },
         {
           "tool": "calculated-to-bought",
@@ -2626,10 +2626,10 @@
           "href": "/app/?workspace=methods&tool=psychro"
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "label": "Equilibrium",
           "why": "The moisture content a solid dries toward in a given gas, and what sets it.",
-          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
+          "href": "/app/?workspace=methods&tool=equilibrium-moisture"
         },
         {
           "tool": "drying",
@@ -2644,10 +2644,10 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
-          "href": "/app/?workspace=methods&tool=why-did-it-not-dry"
+          "href": "/app/?workspace=methods&tool=dryer-diagnosis"
         },
         {
           "tool": "membrane-separation",
@@ -3029,10 +3029,10 @@
           "href": "/app/?workspace=methods&tool=psychro"
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "label": "Equilibrium",
           "why": "The moisture content a solid dries toward in a given gas, and what sets it.",
-          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
+          "href": "/app/?workspace=methods&tool=equilibrium-moisture"
         },
         {
           "tool": "drying",
@@ -3047,10 +3047,10 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
-          "href": "/app/?workspace=methods&tool=why-did-it-not-dry"
+          "href": "/app/?workspace=methods&tool=dryer-diagnosis"
         },
         {
           "tool": "membrane-separation",
@@ -3195,7 +3195,7 @@
           "why": "Control structures of a two-product column and its temperature-sensing tray."
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "why": "The measured splitter with a heat pump: its exergy before and after, and where the steam's exergy goes."
         }
       ]
@@ -3361,10 +3361,10 @@
           "href": "/app/?workspace=methods&tool=psychro"
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "label": "Equilibrium",
           "why": "The moisture content a solid dries toward in a given gas, and what sets it.",
-          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
+          "href": "/app/?workspace=methods&tool=equilibrium-moisture"
         },
         {
           "tool": "drying",
@@ -3379,10 +3379,10 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
-          "href": "/app/?workspace=methods&tool=why-did-it-not-dry"
+          "href": "/app/?workspace=methods&tool=dryer-diagnosis"
         }
       ],
       "toWrite": [],
@@ -3582,10 +3582,10 @@
           "href": "/app/?workspace=methods&tool=pinch-composite"
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
-          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
+          "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         },
         {
           "tool": "calculated-to-bought",
@@ -3767,10 +3767,10 @@
           "href": "/app/?workspace=methods&tool=pinch-composite"
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
-          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
+          "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         }
       ],
       "toWrite": [],
@@ -4995,7 +4995,7 @@
       "referencedFrom": []
     },
     {
-      "id": "distillation-not-the-villain",
+      "id": "column-exergy-heat-pump",
       "home": "energy-integration",
       "family": "energy-integration",
       "referencedFrom": [
@@ -5161,7 +5161,7 @@
       "referencedFrom": []
     },
     {
-      "id": "which-towel-dries-first",
+      "id": "equilibrium-moisture",
       "home": "drying",
       "family": "drying",
       "referencedFrom": []
@@ -5442,7 +5442,7 @@
       ]
     },
     {
-      "id": "why-did-it-not-dry",
+      "id": "dryer-diagnosis",
       "home": "drying",
       "family": "drying",
       "referencedFrom": []

@@ -6,7 +6,7 @@
     bin/curate/c759_not_villain_table.py          write the module
     bin/curate/c759_not_villain_table.py --check  fail when the module on disk differs
 
-WHY.  The chapter "Distillation is not the villain" (distillation-not-the-villain)
+WHY.  The chapter "Distillation is not the villain" (column-exergy-heat-pump)
 sets column14 (the measured C4 splitter) beside column44 (the same column with a
 mechanical-vapour-recompression heat pump).  column44 runs the 13 s column, so the
 page reads a table written ONCE from the tracked files:

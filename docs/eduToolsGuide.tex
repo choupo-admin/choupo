@@ -2443,7 +2443,7 @@ with its worked solution folded apart, and five multiple-choice questions.  The 
 Section~\ref{sec:column-case-study}.
 \declaredanchor{sec:column-case-study}
 
-\subsection*{Distillation is not the villain \quad(\code{tool=distillation-not-the-villain})}\label{sec:edu-not-the-villain}
+\subsection*{Distillation is not the villain \quad(\code{tool=column-exergy-heat-pump})}\label{sec:edu-not-the-villain}
 A handbook chapter of the Energy integration node, with a see-also in Distillation: the measured i-butane/n-butane splitter beside its twin with a
 mechanical-vapour-recompression heat pump, read through the engine's second-law ledger.  Nine sections: what the column itself destroys (about a tenth
 of the reboiler heat, as exergy); the drop of the steam into the reboiler, which the per-unit ledger does not see and which is larger than the column's
@@ -2625,7 +2625,7 @@ simulated value.  The figure is the index of the Process Design Heuristics guide
 chapter.  The engine computes nothing of this subject; the worked examples are arithmetic on counts and cost ratios.
 
 \subsection*{The Drying family \quad(\code{family=drying})}
-Drying is read as one family of six chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Drying): \emph{Moisture and heat balances of a dryer} (\code{drying-balance}), \emph{Psychrometrics} (\code{psychro}), \emph{Equilibrium moisture content} (\code{which-towel-dries-first}), \emph{Drying curve (batch dryer)} (\code{drying}), \emph{Selection of dryers} (\code{dryer-selection}) and \emph{Dryer diagnosis} (\code{why-did-it-not-dry}); the order is a suggestion, not a lock.  The family opens on the wet solid and its balances (C674,
+Drying is read as one family of six chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Drying): \emph{Moisture and heat balances of a dryer} (\code{drying-balance}), \emph{Psychrometrics} (\code{psychro}), \emph{Equilibrium moisture content} (\code{equilibrium-moisture}), \emph{Drying curve (batch dryer)} (\code{drying}), \emph{Selection of dryers} (\code{dryer-selection}) and \emph{Dryer diagnosis} (\code{dryer-diagnosis}); the order is a suggestion, not a lock.  The family opens on the wet solid and its balances (C674,
 2026-12-10): the chart serves drying into a carrier gas, one of three vapour destinations, and a dryer under vacuum needs none.
 Since 2026-12-06 all are handbook chapters with a live engine (\file{docs/design/c535-handbook-chapter.md}): the opening
 paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
@@ -2681,7 +2681,7 @@ inlet state and per outlet state.  (3) \emph{The Explorer}, for a gas and a vapo
 components is (\code{psychroSeed.ts}) and one address convention (\code{?carrier=\&condensable=\&P=\&T=\&Y=}, and \code{T2}, \code{Y2} for the end of a path).
 \declaredanchor{ch:drying}
 
-\subsection*{Equilibrium moisture content \quad(\code{tool=which-towel-dries-first})}\label{sec:edu-which-towel-dries-first}
+\subsection*{Equilibrium moisture content \quad(\code{tool=equilibrium-moisture})}\label{sec:edu-equilibrium-moisture}
 The moisture content a wet solid dries toward in a gas of fixed state, written as a handbook chapter with a live engine.  The opening
 paragraph is the summary: the equilibrium moisture content $X_\mathrm{eq}$ is the sorption isotherm of the solid read at the water activity
 of the gas, $a_w = p_v/P_\mathrm{sat}(T)$; the transfer coefficient, the area and the time fix how fast it is approached and none of them
@@ -2696,7 +2696,7 @@ one target, a recorded run) is stated as unrecorded until its case exists.  Five
 Section~\ref{sec:drying-two-rooms}.
 \declaredanchor{sec:drying-two-rooms}
 
-\subsection*{Diagnosis of an underperforming dryer \quad(\code{tool=why-did-it-not-dry})}\label{sec:edu-why-did-it-not-dry}
+\subsection*{Diagnosis of an underperforming dryer \quad(\code{tool=dryer-diagnosis})}\label{sec:edu-dryer-diagnosis}
 The \emph{Diagnosis} chapter of the Drying family, written as a handbook chapter with a live engine.  Its opening paragraph is the
 chapter's summary: a dryer whose product leaves wetter than specified is limited by the capacity and the heat of its gas, by the residence
 time of the solid, or by the equilibrium between the solid and the gas, and the diagnosis identifies which from the dryer's own numbers

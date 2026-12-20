@@ -755,10 +755,10 @@
         "adsorbent-selection",
         "drying-balance",
         "psychro",
-        "which-towel-dries-first",
+        "equilibrium-moisture",
         "drying",
         "dryer-selection",
-        "why-did-it-not-dry",
+        "dryer-diagnosis",
         "membrane-separation",
         "uf-virtual-lab",
         "batch-membrane",
@@ -855,10 +855,10 @@
           "tools": [
             "drying-balance",
             "psychro",
-            "which-towel-dries-first",
+            "equilibrium-moisture",
             "drying",
             "dryer-selection",
-            "why-did-it-not-dry"
+            "dryer-diagnosis"
           ]
         },
         {
@@ -900,7 +900,7 @@
         "route-screening",
         "utilities-heat-quality",
         "pinch-composite",
-        "distillation-not-the-villain",
+        "column-exergy-heat-pump",
         "calculated-to-bought",
         "materials",
         "plant-layout",
@@ -941,7 +941,7 @@
           "tools": [
             "utilities-heat-quality",
             "pinch-composite",
-            "distillation-not-the-villain"
+            "column-exergy-heat-pump"
           ]
         },
         {
@@ -1925,10 +1925,10 @@
           "href": "/app/?workspace=methods&tool=psychro"
         },
         {
-          "tool": "which-towel-dries-first",
+          "tool": "equilibrium-moisture",
           "label": "Equilibrium",
           "why": "The moisture content a solid dries toward in a given gas, and what sets it.",
-          "href": "/app/?workspace=methods&tool=which-towel-dries-first"
+          "href": "/app/?workspace=methods&tool=equilibrium-moisture"
         },
         {
           "tool": "drying",
@@ -1943,10 +1943,10 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
-          "tool": "why-did-it-not-dry",
+          "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
-          "href": "/app/?workspace=methods&tool=why-did-it-not-dry"
+          "href": "/app/?workspace=methods&tool=dryer-diagnosis"
         }
       ]
     },
@@ -1995,10 +1995,10 @@
           "href": "/app/?workspace=methods&tool=pinch-composite"
         },
         {
-          "tool": "distillation-not-the-villain",
+          "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
           "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
-          "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
+          "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         }
       ]
     },
@@ -2799,7 +2799,7 @@
       "href": "/app/?workspace=methods&tool=column-case-study"
     },
     {
-      "id": "distillation-not-the-villain",
+      "id": "column-exergy-heat-pump",
       "label": "Not the villain",
       "blurb": "Where a column's exergy goes, and what a heat pump saves.",
       "level": "core",
@@ -2811,7 +2811,7 @@
         "assumption"
       ],
       "alt": [],
-      "href": "/app/?workspace=methods&tool=distillation-not-the-villain"
+      "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
     },
     {
       "id": "reboiler-condenser-choice",
@@ -3202,7 +3202,7 @@
       "href": "/app/?workspace=methods&tool=drying-balance"
     },
     {
-      "id": "which-towel-dries-first",
+      "id": "equilibrium-moisture",
       "label": "Equilibrium moisture content",
       "blurb": "The moisture a solid dries toward in a gas of given state.",
       "level": "core",
@@ -3214,7 +3214,7 @@
         "assumption"
       ],
       "alt": [],
-      "href": "/app/?workspace=methods&tool=which-towel-dries-first"
+      "href": "/app/?workspace=methods&tool=equilibrium-moisture"
     },
     {
       "id": "psychro",
@@ -3834,7 +3834,7 @@
       "href": "/app/?workspace=methods&tool=vanheerden"
     },
     {
-      "id": "why-did-it-not-dry",
+      "id": "dryer-diagnosis",
       "label": "Dryer diagnosis",
       "blurb": "Find whether air, residence time or equilibrium limits a dryer.",
       "level": "core",
@@ -3846,7 +3846,7 @@
         "assumption"
       ],
       "alt": [],
-      "href": "/app/?workspace=methods&tool=why-did-it-not-dry"
+      "href": "/app/?workspace=methods&tool=dryer-diagnosis"
     },
     {
       "id": "drying",

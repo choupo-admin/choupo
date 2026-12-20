@@ -861,7 +861,7 @@ export function MethodsWorkspace() {
               : tool === "pure-fluid-states" ? <PureFluidStatesTool />
               : tool === "phases-in-contact" ? <PhasesInContactTool />
               : tool === "column-case-study" ? <ColumnCaseStudyTool />
-              : tool === "distillation-not-the-villain" ? <NotVillainTool />
+              : tool === "column-exergy-heat-pump" ? <NotVillainTool />
               : tool === "reboiler-condenser-choice" ? <ReboilerCondenserChoiceTool />
               : tool === "packing-correlations" ? <PackingCorrelationsTool />
               : tool === "unit-operation-principle" ? <UnitOperationPrincipleTool />
@@ -886,8 +886,8 @@ export function MethodsWorkspace() {
               : tool === "heat-pump-cycle" ? <HeatPumpCycleTool />
               : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />
               : tool === "thermo-experiments" ? <ThermoExperimentsTool />
-              : tool === "which-towel-dries-first" ? <WhichTowelTool />
-              : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />
+              : tool === "equilibrium-moisture" ? <WhichTowelTool />
+              : tool === "dryer-diagnosis" ? <WhyDidItNotDryTool />
               : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />
               : tool === "filter-press-cycle" ? <FilterPressTool />
               : tool === "gas-line" ? <GasLineTool />

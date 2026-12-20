@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   NotVillainTool -- the chapter "Distillation is not the villain" (tool id
-  `distillation-not-the-villain`; BACKLOG C759), in the handbook form
+  `column-exergy-heat-pump`; BACKLOG C759), in the handbook form
   (lessonDocument.tsx).
 
   WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The page runs nothing: column44
@@ -107,7 +107,7 @@ export function NotVillainTool(): JSX.Element {
     limits: NOT_VILLAIN_LIMITS,
     blocks: notVillainBlocks(),
   };
-  return <LessonDocument tool="distillation-not-the-villain" doc={doc} />;
+  return <LessonDocument tool="column-exergy-heat-pump" doc={doc} />;
 }
 
 export default NotVillainTool;

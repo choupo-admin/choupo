@@ -213,7 +213,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "wet-bulb-is-a-balance-not-another-thermometer-reading": "wet-bulb-temperature",
     "what-the-chart-is-made-of": "saturation-and-relative-humidity",
   },
-  "which-towel-dries-first": {
+  "equilibrium-moisture": {
     // 2026-12-06 (C535 rollout): the two-towels page became the chapter on equilibrium
     "example-2-two-rooms-and-one-target-moisture-content": "example-2-two-gas-states-and-one-target-moisture-content",
     // moisture content, the two trays its worked example.
@@ -228,7 +228,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-the-air-carried-away": "gas-humidity-and-the-constant-drying-rate",
     "what-the-chart-chapter-adds": "the-limit-set-by-the-gas-state",
   },
-  "why-did-it-not-dry": {
+  "dryer-diagnosis": {
     // 2026-12-06 (C535 rollout): the three ceilings, the runs and the decision became
     "remedies-and-what-each-one-moves": "remedies-by-limit",
     "example-4-one-tray-in-five-airs-of-rising-humidity": "example-4-one-tray-at-five-air-humidities",

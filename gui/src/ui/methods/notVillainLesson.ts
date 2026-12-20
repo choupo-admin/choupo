@@ -13,7 +13,7 @@
 
 /*---------------------------------------------------------------------------*\
   The chapter "Distillation is not the villain", as DATA (tool id
-  `distillation-not-the-villain`; BACKLOG C759).
+  `column-exergy-heat-pump`; BACKLOG C759).
 
   THE TASK, in one sentence: show what the distillation itself destroys of the
   exergy it is given, where the rest of it goes, what a heat pump takes out of

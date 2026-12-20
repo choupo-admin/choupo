@@ -357,12 +357,12 @@ interface QuizEntry {
 const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   //  C535 handbook form: no `tool` here; tests/whichTowel.test.ts renders the chapter and
   //  finds every problem under "Problems" (check (d) there).
-  "which-towel-dries-first": {
+  "equilibrium-moisture": {
     quiz: TOWEL_QUIZ, quizName: "TOWEL_QUIZ",
     lesson: TOWEL_STEPS, lessonName: "TOWEL_STEPS",
     file: "src/ui/methods/WhichTowelTool.tsx",
   },
-  "why-did-it-not-dry": {
+  "dryer-diagnosis": {
     quiz: WHY_QUIZ, quizName: "WHY_QUIZ",
     lesson: WHY_STEPS, lessonName: "WHY_STEPS",
     file: "src/ui/methods/WhyDidItNotDryTool.tsx", tool: WhyDidItNotDryTool,
@@ -895,7 +895,7 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: CASE_STUDY_QUIZ, quizName: "CASE_STUDY_QUIZ", lesson: CASE_STUDY_STEPS, lessonName: "CASE_STUDY_STEPS",
     file: "src/ui/methods/ColumnCaseStudyTool.tsx",
   },
-  "distillation-not-the-villain": {
+  "column-exergy-heat-pump": {
     quiz: NOT_VILLAIN_QUIZ, quizName: "NOT_VILLAIN_QUIZ", lesson: NOT_VILLAIN_STEPS, lessonName: "NOT_VILLAIN_STEPS",
     file: "src/ui/methods/NotVillainTool.tsx",
   },

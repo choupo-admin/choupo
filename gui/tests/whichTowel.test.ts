@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   whichTowel -- the chapter "Equilibrium moisture content" of the Drying
-  family (tool id `which-towel-dries-first`; handbook form, C535,
+  family (tool id `equilibrium-moisture`; handbook form, C535,
   docs/design/c535-handbook-chapter.md).  Defects each group would have caught:
     * a section that states a relation the engine does not run (every
       TOWEL_CITES fragment must still be inside the engine function);
@@ -232,7 +232,7 @@ describe("the page: a handbook chapter with the figure first and nothing locked"
   const at = (s: string): number => html.indexOf(s);
 
   it("is drawn by the one renderer, in its handbook form, with no gate and no lead", () => {
-    expect(SRC).toContain('<LessonDocument tool="which-towel-dries-first"');
+    expect(SRC).toContain('<LessonDocument tool="equilibrium-moisture"');
     expect(SRC).toMatch(/^\s+form: "handbook",/m);
     expect(SRC).toMatch(/quiz:\s*TOWEL_QUIZ\b/);
     for (const gone of ["usePredictionCommit", "gate(", "lead:", "TOWEL_PREDICTIONS", "data-waits-for-prediction",
@@ -429,11 +429,11 @@ describe("registry", () => {
   it("is a live tool of the Drying family, on psychro's shelf, with its theory label", () => {
     //  The entry's label, blurb, level and the family step's label are the architect's to change
     //  at integration (the builders do not edit registry.ts); what is held here does not move.
-    const t = METHOD_TOOLS.find((m) => m.id === "which-towel-dries-first")!;
+    const t = METHOD_TOOLS.find((m) => m.id === "equilibrium-moisture")!;
     expect(t.status).toBe("live");
     expect(t.theory).toBe("sec:drying-two-rooms");
     expect(t.origins).toEqual(["engine", "page", "assumption"]);
     expect(t.discipline).toBe(METHOD_TOOLS.find((m) => m.id === "psychro")!.discipline);
-    expect(familyOf("which-towel-dries-first")?.id).toBe(familyOf("psychro")?.id);
+    expect(familyOf("equilibrium-moisture")?.id).toBe(familyOf("psychro")?.id);
   });
 });

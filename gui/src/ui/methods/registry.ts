@@ -65,7 +65,7 @@ export type MethodToolId =
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
   | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
@@ -971,7 +971,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  column44 (the same column with a mechanical-vapour-recompression heat pump), read from their goldens and the
   //  twin's README ledger; the three engine limits of the twin stated on the page.
   {
-    id: "distillation-not-the-villain", level: "core",
+    id: "column-exergy-heat-pump", level: "core",
     blurb: "Where a column's exergy goes, and what a heat pump saves.",
     label: "Not the villain",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
@@ -1334,7 +1334,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:drying-balance",
   },
   {
-    id: "which-towel-dries-first", level: "core",
+    id: "equilibrium-moisture", level: "core",
     blurb: "The moisture a solid dries toward in a gas of given state.",
     label: "Equilibrium moisture content",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
@@ -1898,7 +1898,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  converts bases (dryingBalance.ts).  The tray page `drying` and the
   //  selection page `dryer-selection` keep their ids and links.
   {
-    id: "why-did-it-not-dry", level: "core", blurb: "Find whether air, residence time or equilibrium limits a dryer.",
+    id: "dryer-diagnosis", level: "core", blurb: "Find whether air, residence time or equilibrium limits a dryer.",
     label: "Dryer diagnosis",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -2868,6 +2868,25 @@ export { ORIGIN_KINDS, ORIGIN_MEANING } from "./originKinds.js";
 export const theoryUrl = (dest: string): string =>
   guideUrl("theoryGuide", dest);
 
+/** OLD TOOL ADDRESSES (C535).  A tool renamed by the quantity or decision it
+ *  teaches keeps its old id here, so a bookmark, a citation or a printed link
+ *  `?tool=<old id>` still opens the tool.  old id -> current id; an old id
+ *  never shadows a live one (tests/toolAliases.test.ts). */
+export const TOOL_ALIASES: Readonly<Record<string, string>> = {
+  "which-towel-dries-first": "equilibrium-moisture",
+  "why-did-it-not-dry": "dryer-diagnosis",
+  "distillation-not-the-villain": "column-exergy-heat-pump",
+};
+
+/** The current id for an address's tool id (itself when it is not an alias). */
+export function resolveToolId(
+  id: string | null,
+  aliases: Readonly<Record<string, string>> = TOOL_ALIASES,
+): string | null {
+  if (id === null) return null;
+  return Object.prototype.hasOwnProperty.call(aliases, id) ? aliases[id]! : id;
+}
+
 /** Boot tool from the URL: `?workspace=methods&tool=<id>` (the contract), or
  *  the legacy Explorer deep-link `?explore=mccabe` WITHOUT a `&key=` stash
  *  (with a key it is the analyzer pop-out tab, which AppShell routes first). */
@@ -2875,7 +2894,7 @@ export function bootTool(): MethodToolId | null {
   if (typeof window !== "undefined") {
     const q = new URLSearchParams(window.location.search);
     if (q.get("explore") === "mccabe" && !q.has("key")) return "mccabe";
-    const t = q.get("tool");
+    const t = resolveToolId(q.get("tool"));
     if (METHOD_TOOLS.some((m) => m.id === t && m.status === "live"))
       return t as MethodToolId;
     // `&path=<id>` without a tool opens that sequence's first step.
@@ -2898,7 +2917,7 @@ export function bootChapter(): string | null {
   if (typeof window === "undefined") return null;
   const q = new URLSearchParams(window.location.search);
   const step = q.get("step");
-  return step && q.get("tool") === bootTool() ? step : null;
+  return step && resolveToolId(q.get("tool")) === bootTool() ? step : null;
 }
 
 // ---- The selection (one home, two readers) ---------------------------------

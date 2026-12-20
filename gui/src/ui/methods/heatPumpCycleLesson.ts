@@ -286,7 +286,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "shown in two chapters has one value.  The comparison with the cooling cycle of this chapter is the lift: the splitter "
       + "moves heat across a few kelvin, the ammonia machine across tens.  The exergy and the primary energy of the splitter "
       + "belong to the chapter on the column, which this step does not repeat.",
-    leadsTo: { tool: "distillation-not-the-villain", toolLabel: "Heat pump on a column", stepTitle: "The heat pump: what the loop moves",
+    leadsTo: { tool: "column-exergy-heat-pump", toolLabel: "Heat pump on a column", stepTitle: "The heat pump: what the loop moves",
       body: "That chapter gives the duty, the work, the exergy and the primary energy of the loop on the butane splitter." },
     note: "The coil duty and the compressor work are golden rows of the case; the coefficient of performance is the page's ratio.",
   },

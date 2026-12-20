@@ -137,10 +137,10 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Selection of an adsorbent (`adsorbent-selection`, C): Classes, selectivity, working capacity and regeneration of eight industrial adsorbents.
 - Moisture and heat balances of a dryer (`drying-balance`, C): Water to remove, heat required, heat supply and vapour destination of dryers.
 - Psychrometrics (`psychro`, C): Humid-gas properties and the psychrometric chart, computed at the pressure set.
-- Equilibrium moisture content (`which-towel-dries-first`, C): The moisture a solid dries toward in a gas of given state.
+- Equilibrium moisture content (`equilibrium-moisture`, C): The moisture a solid dries toward in a gas of given state.
 - Drying curve (batch dryer) (`drying`, C): Batch drying: the drying curve, its two periods and the drying time.
 - Selection of dryers (`dryer-selection`, C): Dryer types by feed form, heat sensitivity, scale, mode and heat supply.
-- Dryer diagnosis (`why-did-it-not-dry`, C): Find whether air, residence time or equilibrium limits a dryer.
+- Dryer diagnosis (`dryer-diagnosis`, C): Find whether air, residence time or equilibrium limits a dryer.
 - The membrane as a separator (`membrane-separation`, C): Balances, recovery, rejection, flux and wall concentration of any membrane process.
 - Ultrafiltration bench: PEG and salt on a plate-and-frame module (`uf-virtual-lab`, C): Ultrafiltration bench: tables, plateau and optimum concentration.
 - Batch membrane filtration (UF/NF) (`batch-membrane`, C): Concentration and diafiltration of a UF/NF batch: closed forms and engine.
@@ -155,7 +155,7 @@ From the product and the capacity to the route, the integration and the investme
 - Screening routes to a product (methanol) (`route-screening`, C): Screening routes to a product, cheapest filter first.
 - Heating and cooling utilities (`utilities-heat-quality`, C): Utility levels, the level each duty takes, and the work of cold.
 - Pinch analysis (`pinch-composite`, C): Composite curves, the problem table and the minimum hot and cold utility.
-- Not the villain (`distillation-not-the-villain`, C): Where a column's exergy goes, and what a heat pump saves.
+- Not the villain (`column-exergy-heat-pump`, C): Where a column's exergy goes, and what a heat pump saves.
 - From the calculated to the bought (`calculated-to-bought`, C): Margin and stock between a calculated size and a bought one.
 - Materials of construction, seals and gaskets (`materials`, C): Materials of construction, seals and gaskets: wall and cost in each material.
 - Plant layout: where each item stands, and why (`plant-layout`, C): Separation, wind and zone checks and pipe lengths of a plot plan.
@@ -240,9 +240,9 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Distillation (`distillation`): `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `reboiler-condenser-choice`, `feed-stage`, `rayleigh`, `equilibrium-or-rate-based`, `residue-curves`, `column-network`, `column-case-study`.
 - Absorption and extraction (`absorption-extraction`): `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `packing-correlations`, `hunter-nash`.
 - Adsorption (`adsorption`): `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `glass-adsorber`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
-- Drying (`drying`): `drying-balance`, `psychro`, `which-towel-dries-first`, `drying`, `dryer-selection`, `why-did-it-not-dry`.
+- Drying (`drying`): `drying-balance`, `psychro`, `equilibrium-moisture`, `drying`, `dryer-selection`, `dryer-diagnosis`.
 - Membranes (`membranes`): `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
-- Energy integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`, `distillation-not-the-villain`.
+- Energy integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`, `column-exergy-heat-pump`.
 - Layout and materials (`layout-materials`): `materials`, `plant-layout`, `gmp-layout`.
 - Costs and risk (`economics`): `economics-from-zero`, `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `patent-expiry`, `ip-strategy`, `sines-pta`.
 - Loops (`control-loops`): `loop-placement`, `column-control`.

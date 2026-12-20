@@ -425,7 +425,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "sour-water", why: "Speciation of H2S, CO2 and NH3 on each stage of a stripper." },
                 { tool: "laval-nozzle", why: "Area-velocity relation, the Laval nozzle at a back pressure, the steam ejector." },
                 { tool: "column-control", why: "Control structures of a two-product column and its temperature-sensing tray." },
-                { tool: "distillation-not-the-villain", why: "The measured splitter with a heat pump: its exergy before and after, and where the steam's exergy goes." },
+                { tool: "column-exergy-heat-pump", why: "The measured splitter with a heat pump: its exergy before and after, and where the steam's exergy goes." },
               ],
             },
             {
@@ -466,10 +466,10 @@ export const CURRICULUM_TREE: TreeNode =
               children: [
                 { tool: "drying-balance", label: "Balances", why: "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination." },
                 { tool: "psychro", label: "Gas-side chart", why: "For drying into a carrier gas: humid-gas properties and the psychrometric chart." },
-                { tool: "which-towel-dries-first", label: "Equilibrium", why: "The moisture content a solid dries toward in a given gas, and what sets it." },
+                { tool: "equilibrium-moisture", label: "Equilibrium", why: "The moisture content a solid dries toward in a given gas, and what sets it." },
                 { tool: "drying", label: "Curve", why: "The drying curve of a batch: two periods, and the drying time." },
                 { tool: "dryer-selection", label: "Selection", why: "Dryer types for a feed, by the handbooks' rules." },
-                { tool: "why-did-it-not-dry", label: "Diagnosis", why: "Which limit holds a dryer above its specification." },
+                { tool: "dryer-diagnosis", label: "Diagnosis", why: "Which limit holds a dryer above its specification." },
               ],
               seeAlso: [
                 { tool: "filter-press-cycle", why: "Best volume per cycle of a filter press and its flat maximum." },
@@ -541,7 +541,7 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             { tool: "utilities-heat-quality", label: "Utilities", why: "The heating and cooling levels, the one a duty takes, and the work each costs." },
             { tool: "pinch-composite", label: "Pinch", why: "Composite curves, the problem table and the least hot and cold utility a network can use." },
-            { tool: "distillation-not-the-villain", label: "Heat pump on a column", why: "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out." },
+            { tool: "column-exergy-heat-pump", label: "Heat pump on a column", why: "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out." },
           ],
           seeAlso: [
             { tool: "heat-pump-cycle", why: "The machine behind a heat pump on a column: the cycle, its coefficient of performance and its Carnot bound, on ammonia." },
