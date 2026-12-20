@@ -48,7 +48,7 @@ import { fileURLToPath } from "node:url";
 
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import {
-  TANK_CONTINUATION_T, TANK_FILLS, TANK_FULL_RHO, TANK_FULL_T, TANK_T_START, fillOfEqualLevel, heatSince, joinOf,
+  TANK_CONTINUATION_T, TANK_FILLS, TANK_FULL_RHO, TANK_T_START, fillOfEqualLevel, heatSince, joinOf,
   levelCurve, qualityAt, readTankRun, readableT, satAt, tankStateAt, twoPhaseAt, type TankData,
 } from "../src/ui/methods/experiments/tankModel.js";
 import { tankBalanceLines, tankPrediction } from "../src/ui/methods/experiments/TankBench.js";
