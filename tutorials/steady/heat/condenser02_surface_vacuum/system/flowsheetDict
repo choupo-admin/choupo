@@ -1,0 +1,68 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  condenser02_surface_vacuum
+  ==========================
+
+  A surface condenser at vacuum that condenses almost all of its steam.
+  Pure steam at 0.1 bar (saturation 318.96 K) enters a bundle of horizontal
+  tubes cooled by water at 293.15 K.  The `phaseChanger` runs in
+  `model geometry;`: a Nusselt (1916) laminar film on the tube, the tube wall
+  and the cooling-water film are three resistances in series, the wall
+  temperature is solved from q_cond == q_cool, and the duty is a RESULT.
+
+      steam (saturated vapour, 0.1 bar, declared `phase gas;`)
+        -> condenser (model geometry)
+        -> condensate (saturated; a small vapour fraction is what is left)
+
+  The tube count (84) sits just under the area at which the engine says the
+  feed is exhausted at this coolant (the area named by the sentence of its refusal), so almost all of
+  the latent heat is removed.  condenser01_film_nusselt is the same unit at
+  1 bar with an undersized bundle.  The pressure is an INPUT: the coolant of
+  the geometry mode has one temperature and no flow, so the case does not
+  compute the pressure a cooling-water flow would hold.  The coolant is
+  treated as isothermal at its inlet temperature.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        condenser;
+        type        condenser;            // alias of phaseChanger
+        model       geometry;
+        in          steam;
+        outputs     ( condensate );
+
+        operation
+        {
+            geometry
+            {
+                orientation   horizontalTube;
+                tubeOD        0.025 m;
+                tubeID        0.021 m;
+                tubeL         2.0   m;
+                nTubes        84;               // one tube more and the engine refuses: the feed is exhausted (README, Limits)
+                wall          carbonSteel;
+            }
+
+            condensation
+            {
+                model  NusseltFilm;
+            }
+
+            coolant
+            {
+                T_in   293.15 K;
+                h      8000.0 W/m2/K;
+            }
+        }
+    }
+);

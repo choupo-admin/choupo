@@ -141,6 +141,51 @@ The thermodynamics is PREDICTIVE UNIFAC with H2 authorised outside the activity 
 \end{tutgolden}
 
 \clearpage
+\tutentry{deaerator01\_single\_stage}{tutorials/steady/absorption/deaerator01\_single\_stage}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mix) at (0.0,-0.0) {\textbf{mix}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dea) at (2.9,-0.0) {\textbf{dea}\\[-1pt]{\tiny adiabaticFlash}};
+  \draw[->] ($(mix.west)+(-1.05,-0.17)$) -- ($(mix.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feedwater};
+  \draw[->] ($(mix.west)+(-1.05,0.17)$) -- ($(mix.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {steam};
+  \draw[->] (mix) -- (dea) node[midway, above, font=\tiny] {mixed};
+  \draw[->] ($(dea.east)+(0,-0.17)$) -- ($(dea.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {deaerated};
+  \draw[->] ($(dea.east)+(0,0.17)$) -- ($(dea.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vent};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Single-stage deaerator: feedwater and saturated steam, one equilibrium contact at 1 bar, a named vent}
+\begin{tutnarrative}
+Feedwater with dissolved gases is heated by saturated steam in a mixer and the mixed stream is flashed adiabatically at 1 bar into a deaerated liquid and a named vent. One equilibrium contact: the dissolved gases leave with the vent in proportion to their Henry constants at the converged temperature.
+
+feedwater (1000 kmol/h, 333.15 K) + steam (saturated vapour, 1 bar) $\to$ mix $\to$ dea (adiabaticFlash, 1 bar) $\to$ deaerated + vent
+
+The steam is fixed by its pressure and , never by a temperature typed beside the pressure.
+
+\end{tutnarrative}
+\tutreadme{Feedwater, 1000 kmol/h at 333.15 K and 1 bar, carries dissolved gases (mole: O2 4.8e-6, N2 8.7e-6, CO2 2.4e-7; the O2 value is the order of an air-saturated water, about 8.5 mg/kg). Saturated steam, 85 kmol/h, is fixed by its PRESSURE (1 bar) and vaporFraction 1, not by a temperature typed beside a pressure. A mixer joins them and an adiabaticFlash at 1 bar splits the mixed stream into the deaerated water and a named vent. The package is the dilute-solution one (water on the pure-liquid rung, the three gases on Henry's law in water). Every figure below is a row of the case's expected file.}
+\tutreadme{$\ast$ The mixed stream settles at 372.73 K (inside the 273-373 K window of the oxygen record, so every K-value comes from the fitted law and not from an extrapolation of it), with a vapour fraction of 0.01196. $\ast$ The vent carries 12.975 kmol/h of vapour (1.2 \% of the mixed stream), almost all steam (water 0.99894 by mole); the deaerated water is 1072.04 kmol/h. $\ast$ Residual oxygen, left by ONE equilibrium contact at this vent: a mole fraction of 2.662e-9 in the deaerated water, quoted from the row stream deaerated O2 (2.662 x 1e-9). In mass terms (hand check: x times 31.998 / 18.015 g/mol, the records' molar masses) that is about 4.7 ug/kg, against 8.5 mg/kg in the feedwater: 99.94 \% of the oxygen leaves with the vent. The vent's oxygen mole fraction is 3.697 x 1e-4. $\ast$ The Henry quotient (hand check, two rows of one run): H = y P / x = 3.697e-4 x 1e5 Pa / 2.662e-9 = 1.389e10 Pa, 3.2 times the reference value of the record at 298.15 K (4.4e9 Pa); a one-stage deaerator obeys x = y P / H. $\ast$ What one contact says: the gases leave in proportion to the vent, so more steam means a larger vent and a lower residual. Only this one run is shipped; no figure of the residual is a guarantee.}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, second law held (2 units), exergy ledger held. The energy verdict is NOT\_JUDGED by construction: neither the mixer nor the flash declares a duty (the flash is adiabatic), so there is no per-unit duty to judge, and the log says so. The first law is carried by the global energy boundary instead: feeds -84471.58 kW, products -84471.58 kW, boundary heat 0 kW, no residual.}
+\tutreadme{$\ast$ One equilibrium contact, not trays or a spray. A real unit is limited by mass transfer into falling water; the flash is the thermodynamic limit of one contact at this vent. No guarantee figure is claimed. $\ast$ Inside the window, and the log's Henry advisory. The converged temperature is inside the oxygen record's window (273 to 373 K). The log nevertheless prints a Henry advisory ("evaluated at T = 406 K, ABOVE the fitted Trange"): it names an iterate of the solver's enthalpy search, not the answer. Read the temperature of the stream table. Above 373 K the van't Hoff law with a constant heat of solution is an extrapolation, and the measured Henry constant of oxygen passes through a maximum near the normal boiling point; a deaerator at higher pressure is outside this record. $\ast$ CO2 is a molecular Henry solute here. In real feedwater most of it is bicarbonate, which a deaerator does not strip; the reactive package is the tool for that, not used. $\ast$ Heating alone starts the degassing. Water saturated with air at 298 K and heated to 333 K is already supersaturated; offered to the stripper this feedwater is refused as "not a liquid". $\ast$ Counter-current staging is not built. A two-stage chain (a heater section over a stripping section) does not run: the mixer's enthalpy flash stops on a near-pure-water plateau, and adiabaticFlash takes one feed only.}
+\tutreadme{Change the steam in 0/steam (read the vent and the residual oxygen move) or the feedwater temperature and oxygen in 0/feedwater. Keep the pressure in 0/steam, the mixer and the flash equal, and the steam's temperature at the saturation temperature of that pressure.}
+\begin{tutgolden}
+\goldrow{stream}{deaerated}{F}{0.297788490754}
+\goldrow{stream}{deaerated}{T}{372.726320497}
+\goldrow{stream}{feedwater}{F}{0.277781594444}
+\goldrow{stream}{feedwater}{T}{333.15}
+\goldrow{stream}{mixed}{F}{0.301392705556}
+\goldrow{stream}{mixed}{T}{372.726320497}
+\goldrow{stream}{steam}{F}{0.0236111111111}
+\goldrow{stream}{steam}{T}{372.756}
+\goldrow{stream}{vent}{F}{0.00360421480124}
+\goldrow{stream}{vent}{T}{372.726320497}
+\goldrow{kpi}{dea}{F\_in}{0.301392705556}
+\goldrow{kpi}{dea}{F\_liquid}{0.297788490754}
+\goldrow{kpi}{dea}{F\_vapor}{0.00360421480124}
+\goldrow{kpi}{dea}{H\_residual}{0}
+\goldmore{18}
+\end{tutgolden}
+
+\clearpage
 \tutentry{extract01\_ethanol\_water\_benzene}{tutorials/steady/absorption/extract01\_ethanol\_water\_benzene}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -12055,6 +12100,98 @@ All film/saturation properties are IAPWS-IF97 water. The case carries its own co
 \goldrow{kpi}{condenser}{T\_out}{372.755918611}
 \goldrow{kpi}{condenser}{T\_wall}{347.360656523}
 \goldmore{22}
+\end{tutgolden}
+
+\clearpage
+\tutentry{condenser02\_surface\_vacuum}{tutorials/steady/heat/condenser02\_surface\_vacuum}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (0.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny condenser}};
+  \draw[->] ($(condenser.west)+(-1.05,0.00)$) -- ($(condenser.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {steam};
+  \draw[->] ($(condenser.east)+(0,0.00)$) -- ($(condenser.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {condensate};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Surface condenser at 0.1 bar: Nusselt film, wall and coolant film $\to$ duty, almost fully condensing}
+\begin{tutnarrative}
+A surface condenser at vacuum that condenses almost all of its steam. Pure steam at 0.1 bar (saturation 318.96 K) enters a bundle of horizontal tubes cooled by water at 293.15 K. The `phaseChanger` runs in `model geometry;`: a Nusselt (1916) laminar film on the tube, the tube wall and the cooling-water film are three resistances in series, the wall temperature is solved from q\_cond == q\_cool, and the duty is a RESULT.
+
+steam (saturated vapour, 0.1 bar, declared `phase gas;`) $\to$ condenser (model geometry) $\to$ condensate (saturated; a small vapour fraction is what is left)
+
+The tube count (84) sits just under the area at which the engine says the feed is exhausted at this coolant (the area named by the sentence of its refusal), so almost all of the latent heat is removed. condenser01\_film\_nusselt is the same unit at 1 bar with an undersized bundle. The pressure is an INPUT: the coolant of the geometry mode has one temperature and no flow, so the case does not compute the pressure a cooling-water flow would hold. The coolant is treated as isothermal at its inlet temperature.
+
+\end{tutnarrative}
+\tutreadme{Pure steam, 100 kmol/h at 0.1 bar (saturation 318.96 K), enters a bundle of 84 horizontal tubes (25 mm outside, 21 mm inside, 2 m long, carbon steel) cooled by water at 293.15 K. The phaseChanger runs in model geometry;: a Nusselt laminar film on the tube, the tube wall and the cooling-water film (8000 W/m2/K) are three resistances in series, and the duty is a RESULT. The tube count is the largest whole number of tubes below the area at which the engine says the steam is exhausted (13.34 m2 at this coolant; the bundle has 13.19 m2), so almost all of the steam condenses. Every figure below is a row of the case's expected file.}
+\tutreadme{The three resistances, in 1e-4 m2 K/W: coolant film 1.488, condensing film 0.952, tube wall 0.436. At these inputs the COOLANT side controls (the engine's controllingResistanceCode is 1, "coolant-side"): the condensing film, the part a condenser lesson usually dwells on, is the second. That is what this run says; with another coolant coefficient it can change.}
+\tutreadme{$\ast$ U is the reciprocal of the sum of the three resistances: 1 / 2.876e-4 = 3477 W/m2/K. $\ast$ The duty is U x A x (Tsat - T\_coolant): 3477.1 x 13.19 m2 x 25.81 K = 1184 kW, the engine's own cross-check Q\_UAdT\_kW is 1184.03 kW. $\ast$ Fraction of the steam's latent heat removed: 1184.03 / 1197.04 = 98.9 \%; the rest of the vapour fraction, 0.0109, is what remains uncondensed.}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy per unit held, second law held, exergy ledger held. The global energy boundary: feeds 1293.02 kW, products 109.00 kW, boundary heat -1184.03 kW.}
+\tutreadme{$\ast$ The pressure is an input. The coolant of the geometry mode has one temperature and no flow, so the case does not compute the pressure a cooling-water flow would hold, and no cooling-water temperature rise. A real condenser has margin in its area and its pressure floats. $\ast$ Beyond the exhausting area the engine refuses. Make the bundle larger than 13.34 m2 (85 tubes or more) and the run stops with the sentence naming that area; the model carries no coolant flow to subcool the condensate. The shipped bundle is deliberately just under it. $\ast$ No air. model geometry; with a non-condensable in the feed is refused (no liquid density for the mixture); see condenser03\_air\_in\_steam for the air in the flowsheet. $\ast$ No mist. A wet feed (quality below 1) is not measured here: the geometry mode books a vapour feed.}
+\tutreadme{Change nTubes in system/flowsheetDict (84 down to 24 returns the undersized bundle of condenser01\_film\_nusselt, at this pressure), the coolant T\_in and h, or the pressure in 0/steam (with the saturation temperature that goes with it).}
+\begin{tutgolden}
+\goldrow{stream}{condensate}{F}{0.0277777777778}
+\goldrow{stream}{condensate}{T}{318.957548207}
+\goldrow{stream}{steam}{F}{0.0277777777778}
+\goldrow{stream}{steam}{T}{318.96}
+\goldrow{kpi}{condenser}{F}{0.0277777777778}
+\goldrow{kpi}{condenser}{P}{10000}
+\goldrow{kpi}{condenser}{Q}{-1184026.92094}
+\goldrow{kpi}{condenser}{Q\_UAdT\_kW}{1184.02692107}
+\goldrow{kpi}{condenser}{Q\_capacity\_kW}{1197.03640057}
+\goldrow{kpi}{condenser}{Q\_kW}{-1184.02692094}
+\goldrow{kpi}{condenser}{R\_coolant}{0.00014880952381}
+\goldrow{kpi}{condenser}{R\_film}{9.51991173843e-05}
+\goldrow{kpi}{condenser}{R\_wall}{4.35883467862e-05}
+\goldrow{kpi}{condenser}{Re\_film}{5.85454514664}
+\goldmore{24}
+\end{tutgolden}
+
+\clearpage
+\tutentry{condenser03\_air\_in\_steam}{tutorials/steady/heat/condenser03\_air\_in\_steam}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (0.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hotwellDrum) at (2.9,-0.0) {\textbf{hotwellDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (airCooler) at (5.8,-0.0) {\textbf{airCooler}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (airZoneDrum) at (8.7,-0.0) {\textbf{airZoneDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(condenser.west)+(-1.05,0.00)$) -- ($(condenser.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {exhaust};
+  \draw[->] (condenser) -- (hotwellDrum) node[midway, above, font=\tiny] {out};
+  \draw[->] (hotwellDrum) -- (airCooler) node[midway, above, font=\tiny] {airVent};
+  \draw[->] (airCooler) -- (airZoneDrum) node[midway, above, font=\tiny] {ventCold};
+  \draw[->] ($(hotwellDrum.east)+(0,0.00)$) -- ($(hotwellDrum.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {hotwell};
+  \draw[->] ($(airZoneDrum.east)+(0,-0.17)$) -- ($(airZoneDrum.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {drain};
+  \draw[->] ($(airZoneDrum.east)+(0,0.17)$) -- ($(airZoneDrum.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {ventOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Surface condenser with air in the steam: main zone, air-cooling zone and hotwell at 0.1 bar}
+\begin{tutnarrative}
+Steam with 1 \% of air (exaggerated for teaching) at 0.1 bar, condensed in two zones, on the dilute-solution (Henry) package.
+
+exhaust $\to$ condenser (outlet 318 K) $\to$ hotwellDrum (flash at 318 K) $\to$ hotwell (liquid) $\to$ airVent (vapour, air + steam) airVent $\to$ airCooler (outlet 303 K) $\to$ airZoneDrum (flash at 303 K) $\to$ drain (liquid) $\to$ ventOut (air and the steam that is left)
+
+The main zone condenses the steam; the vent, which carries all the air, crosses a second, colder zone alone, so the hotwell stays near the steam temperature. The oxygen that returns to the water leaves through the hotwell and through the drain of the air zone, two named streams.
+
+\end{tutnarrative}
+\tutreadme{Exhaust steam with air in it, 3.6 kmol/h (1 mol/s) at 0.1 bar and 330 K: water 99 \%, air 1 \% by mole (O2 21 \%, N2 79 \% of the air). 1 \% is exaggerated on purpose, to make the vent visible; a tight condenser leaks far less. The package is the dilute-solution one: water on the pure-liquid rung, O2, N2 and CO2 on Henry's law in water, an ideal-gas vapour. The flowsheet has four units:}
+\tutreadme{1. condenser (main zone, outletT 318 K) and hotwellDrum (an isothermalFlash at 318 K and 0.1 bar): the liquid is the hotwell, the vapour is the airVent. 2. airCooler (air-cooling zone, outletT 303 K) and airZoneDrum (an isothermalFlash at 303 K): the vent alone crosses this second, colder zone, as it does in the equipment (a shrouded part of the bundle). Its liquid is the drain, its vapour the ventOut.}
+\tutreadme{The hotwell therefore stays near the steam temperature, and the cold zone sees only the vent. Every figure below is a row of the case's expected file.}
+\tutreadme{$\ast$ The air leaves with steam: all 0.0360 kmol/h of air goes out through the vent, and the vent leaving the cold zone is 42.1 \% steam by mole, 58 \% air. The main zone alone would send 0.7165 kmol/h of steam out with the air (the airVent row); the cold zone returns 0.6903 kmol/h of it as the drain, and 0.0262 kmol/h (0.73 \% of the steam fed) is lost with the vent. Steam per mole of air in the vent: 0.7165 / 0.0360 = 19.9 after the main zone, 0.0262 / 0.0360 = 0.73 after the cold zone (both at the temperature beside them: 318 K and 303 K; the quotient moves fast with the kelvin below saturation). $\ast$ Duties: main zone 35.01 kW, air-cooling zone 8.613 kW. The vapour fraction leaving the main zone is 0.2090, leaving the cold zone's flash 0.0826. $\ast$ Where the dissolved oxygen leaves: the hotwell carries 4.54e-8 kmol/h of O2 (its fraction times its flow, hand check), the drain of the air zone 1.74e-7 kmol/h, together 2.2e-7 kmol/h, against 7.56e-3 kmol/h of O2 that leaves in the vent. The cold drain is richer in oxygen per mole than the hotwell (oxygen is more soluble in water at the lower temperature) but is a much smaller stream; it is a NAMED outlet so that its oxygen can be read, not lost in an average.}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy per unit held (4 units), second law held, exergy ledger held. The global energy boundary: feeds -238.33 kW, products -281.96 kW, boundary heat -43.62 kW (the two duties above; the streams sit on the elements datum).}
+\tutreadme{$\ast$ No film coefficient with air. model geometry; with a non-condensable in the feed is refused (no liquid density for the mixture), so the two zones are specified by an outlet temperature, not by area; the duty is a result of the outlet temperature, not of the tubes. $\ast$ The pressure is an input. Both flashes sit at 0.1 bar; nothing makes the condenser pressure follow the cooling water or the air leak, and no ejector is modelled. $\ast$ A two-zone flowsheet, not a bundle. The air-cooling zone is a second condenser and flash chosen at 303 K, a declared temperature; the case does not say how much of a real bundle that is. $\ast$ Henry's law and an ideal-gas vapour. Oxygen is a dilute solute; the numbers are read at 0.1 bar and 303-318 K, inside the window of the oxygen record (273 to 373 K). The log carries one advisory, the vapour pressure of water asked at 647 K by a solver iterate (a transit, not the answer); no Henry advisory fires, every converged temperature is inside the window. $\ast$ 1 \% air is a teaching exaggeration. No leak figure is claimed.}
+\begin{tutgolden}
+\goldrow{stream}{airVent}{F}{0.000209015554146}
+\goldrow{stream}{airVent}{T}{318}
+\goldrow{stream}{drain}{F}{0.000191743269461}
+\goldrow{stream}{drain}{T}{303}
+\goldrow{stream}{exhaust}{F}{0.001}
+\goldrow{stream}{exhaust}{T}{330}
+\goldrow{stream}{hotwell}{F}{0.000790984445854}
+\goldrow{stream}{hotwell}{T}{318}
+\goldrow{stream}{out}{F}{0.001}
+\goldrow{stream}{out}{T}{318}
+\goldrow{stream}{ventCold}{F}{0.000209015554146}
+\goldrow{stream}{ventCold}{T}{303}
+\goldrow{stream}{ventOut}{F}{1.72722846856e-05}
+\goldrow{stream}{ventOut}{T}{303}
+\goldmore{67}
 \end{tutgolden}
 
 \clearpage

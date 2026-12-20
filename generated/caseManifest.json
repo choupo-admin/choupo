@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2173,
+  "cases": 2176,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 52
@@ -27435,6 +27435,18 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/absorption/deaerator01_single_stage": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "adiabaticFlash",
+    "mixer"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/absorption/extract01_ethanol_water_benzene": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -32062,6 +32074,36 @@
     "activityModels": [
      "ideal"
     ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/heat/condenser02_surface_vacuum": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "condenser"
+   ],
+   "unitModels": [
+    "NusseltFilm",
+    "geometry"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/heat/condenser03_air_in_steam": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "condenser",
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "diluteSolution"
    },
    "roles": [],
    "hasGolden": true
@@ -37232,6 +37274,7 @@
     "tutorials/steady/absorption/absorber01_NH3_water",
     "tutorials/steady/absorption/absorption01_CO2_water",
     "tutorials/steady/absorption/acetone05_luyben_absorber",
+    "tutorials/steady/absorption/deaerator01_single_stage",
     "tutorials/steady/absorption/extract01_ethanol_water_benzene",
     "tutorials/steady/absorption/extract02_declared_interior",
     "tutorials/steady/absorption/extract03_acetic_acid_mibk_perry",
@@ -37526,6 +37569,8 @@
     "tutorials/steady/gibbs/gibbs13_adiabatic_approach_direction",
     "tutorials/steady/gibbs/gibbs14_interior_point",
     "tutorials/steady/heat/condenser01_film_nusselt",
+    "tutorials/steady/heat/condenser02_surface_vacuum",
+    "tutorials/steady/heat/condenser03_air_in_steam",
     "tutorials/steady/heat/coolingTower01_merkel",
     "tutorials/steady/heat/heatExchanger01_water_water",
     "tutorials/steady/heat/heatExchanger02_geometry_U",
@@ -37787,6 +37832,7 @@
     "tutorials/steady/absorption/acetone05_luyben_absorber"
    ],
    "adiabaticFlash": [
+    "tutorials/steady/absorption/deaerator01_single_stage",
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
     "tutorials/steady/flash/adiabaticFlash01_benzene_toluene",
@@ -37944,6 +37990,8 @@
    ],
    "condenser": [
     "tutorials/steady/heat/condenser01_film_nusselt",
+    "tutorials/steady/heat/condenser02_surface_vacuum",
+    "tutorials/steady/heat/condenser03_air_in_steam",
     "tutorials/steady/heat/phasechange01_partial_condenser",
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine05_condensing_cycle"
@@ -38435,6 +38483,7 @@
     "tutorials/steady/flowsheets/process04_research_workflow",
     "tutorials/steady/flowsheets/proxy01_gas_loop",
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
+    "tutorials/steady/heat/condenser03_air_in_steam",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
     "tutorials/steady/optimisation/optim02_process_cost",
     "tutorials/steady/optimisation/optim05_reactor_npv",
@@ -38472,6 +38521,7 @@
     "tutorials/plant/polycaprolactonePlant",
     "tutorials/plant/swro01_campoDalias",
     "tutorials/plant/tartaricAcid",
+    "tutorials/steady/absorption/deaerator01_single_stage",
     "tutorials/steady/distillation/column12_stage_is_a_flash",
     "tutorials/steady/distillation/column13_sour_water_stage_identity",
     "tutorials/steady/distillation/column23_extractive_ethanol_water_glycol",
@@ -41566,6 +41616,7 @@
     "tutorials/steady/gibbs/gibbs12_element_potential_newton",
     "tutorials/steady/gibbs/gibbs13_adiabatic_approach_direction",
     "tutorials/steady/heat/condenser01_film_nusselt",
+    "tutorials/steady/heat/condenser02_surface_vacuum",
     "tutorials/steady/heat/coolingTower01_merkel",
     "tutorials/steady/heat/heatExchanger01_water_water",
     "tutorials/steady/heat/heatExchanger02_geometry_U",
