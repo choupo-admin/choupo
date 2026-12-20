@@ -80,7 +80,7 @@ export const STEAMDIST_STEPS: readonly LessonStep[] = [
       + "bisection of its own and agrees with the bracket to a few hundredths of a kelvin.  The hand rule finds its own "
       + "temperature by interpolating the sum of the two vapour pressures to the pressure of the still.  The two answers "
       + "differ by a fraction of a kelvin, because the engine multiplies each vapour pressure by the activity of its liquid, "
-      + "which is slightly below one when a little of the other liquid is dissolved in it.  The table sets both beside the "
+      + "its mole fraction times its {@activity-coefficient|activity coefficient}, which is slightly below one when a little of the other liquid is dissolved in it.  The table sets both beside the "
       + "boiling temperatures of the two pure liquids at the same pressure, and beside the one measured boiling point the "
       + "pair record of the case quotes.",
     formula: String.raw`P = x_\mathrm{W}\gamma_\mathrm{W} P^\mathrm{sat}_\mathrm{W} + x_\mathrm{A}\gamma_\mathrm{A} P^\mathrm{sat}_\mathrm{A}, \qquad x_i\gamma_i \to 1`,
@@ -100,7 +100,7 @@ export const STEAMDIST_STEPS: readonly LessonStep[] = [
     ],
     body: "Steam distillation is the boiling of an organic liquid together with water, the two as separate liquids.  The "
       + "vapour that leaves the pot holds the two components in the ratio of their partial pressures, and for an "
-      + "{@ideal-gas|ideal gas} that is the ratio of the moles.  By the hand rule the mole fraction of the organic in the "
+      + "ideal gas that is the ratio of the moles.  By the hand rule the mole fraction of the organic in the "
       + "vapour is its vapour pressure over the pressure of the still, a number that depends on the temperature alone and "
       + "is the same whatever the amounts of the two liquids in the pot.  Each mole weighs its molar mass, so the mass of "
       + "water that travels with each kilogram of organic is the ratio of the two partial pressures times the ratio of the "
@@ -114,7 +114,7 @@ export const STEAMDIST_STEPS: readonly LessonStep[] = [
       { sym: "m_\\mathrm{W}/m_\\mathrm{A}", means: "Mass of steam that leaves the pot with each unit mass of organic.", unit: "kg/kg" },
       { sym: "M_\\mathrm{W}, M_\\mathrm{A}", means: "Molar mass of water and of the organic, from the component records.", unit: "kg/kmol" },
     ],
-    note: "The ratio counts only the steam that leaves with the organic as vapour.  Steam that condenses to heat the charge and to supply the latent heat of the organic comes on top of it.",
+    note: "The ratio counts only the steam that leaves with the organic as vapour.  Steam that condenses to heat the charge and to vaporise the organic comes on top of it.",
   },
   {
     n: 4,
@@ -141,7 +141,7 @@ export const STEAMDIST_STEPS: readonly LessonStep[] = [
       + "it.  The second scan of the case repeats the heating at half an atmosphere, roughly, and the hand rule is repeated "
       + "on the same two vapour-pressure laws.  The boiling temperature falls, and the vapour changes as well: the two "
       + "vapour pressures fall at different rates with temperature, so their ratio, and with it the steam spent per "
-      + "kilogram of organic, moves.  Steam distillation under {@vacuum|vacuum} is the combination used for the most "
+      + "kilogram of organic, moves.  Steam distillation under vacuum is the combination used for the most "
       + "heat-sensitive products.",
     note: "The table repeats, at the lower pressure, each row of the two examples before.",
   },
@@ -177,7 +177,7 @@ export const STEAMDIST_LIMITS: readonly { id: string; title: string; body: strin
     id: "pair",
     title: "One pair, fitted to mutual solubilities",
     body: "The liquid activities come from the catalogue pair of benzene and water, fitted to measured mutual solubilities "
-      + "and tie lines.  The boiling point the pair record quotes from the literature was judged against the model and was "
+      + "and {@tie-line|tie lines}.  The boiling point the pair record quotes from the literature was judged against the model and was "
       + "kept out of the fit, so the comparison of the second example is a test of the model at one pressure, and the "
       + "lower pressure of the fifth step stands uncompared.",
   },
@@ -191,7 +191,7 @@ export const STEAMDIST_LIMITS: readonly { id: string; title: string; body: strin
   {
     id: "equilibrium-floor",
     title: "Equilibrium, with no account of heat",
-    body: "Every row is an equilibrium state.  The steam that heats the charge, the heat of vaporisation of the organic "
+    body: "Every row is an equilibrium state.  The steam that heats the charge, the {@latent-heat|heat of vaporisation} of the organic "
       + "and the efficiency of vaporisation of a real still with open steam are outside the case; they add to the steam "
       + "ratio of the page and never subtract from it.",
   },

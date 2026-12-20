@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2168,
+  "cases": 2169,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 52
@@ -27027,6 +27027,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/thermo/steamDistillation01_benzene_water": {
+   "application": "choupoProps",
+   "ops": [
+    "phaseSplitScan",
+    "propertyScan1D"
+   ],
+   "thermo": {
+    "formulation": "gammaGamma",
+    "activityModels": [
+     "NRTL"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/props/thermo/steamLevels01_utility_ladder_supercritical": {
    "application": "choupoProps",
    "ops": [
@@ -37097,6 +37112,7 @@
     "tutorials/props/thermo/stability02_water_ethanol_benzene",
     "tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP",
     "tutorials/props/thermo/stateFunction01_two_paths_ideal_gas",
+    "tutorials/props/thermo/steamDistillation01_benzene_water",
     "tutorials/props/thermo/steamLevels01_utility_ladder_supercritical",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/thermo/temperature02_engineers_ladder",
@@ -39689,6 +39705,7 @@
     "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
     "tutorials/props/thermo/stability01_ethanol_water",
     "tutorials/props/thermo/stability02_water_ethanol_benzene",
+    "tutorials/props/thermo/steamDistillation01_benzene_water",
     "tutorials/props/transport/liquidDiffusivity02_kooijmanTaylor_ternary",
     "tutorials/steady/absorption/extraction01_waterButanol",
     "tutorials/steady/distillation/column03_azeotrope_mesh",
@@ -43083,7 +43100,8 @@
     "data/curation/pairs/ethanol-water-benzene",
     "data/curation/pairs/ethanol-water-benzene-hot",
     "tutorials/props/scan/nrtl_ternary_ethanol_water_benzene",
-    "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol"
+    "tutorials/props/thermo/phaseSplit01_freeze_water_ethanol",
+    "tutorials/props/thermo/steamDistillation01_benzene_water"
    ],
    "pitzerActivity": [
     "tutorials/props/electrolyte/archer01_nacl_cold_to_hot",
@@ -44063,6 +44081,7 @@
     "tutorials/props/steam/steam02_water_transport",
     "tutorials/props/thermo/headNumbers03_boiling_and_vapour_pressure",
     "tutorials/props/thermo/heavyWater01_isotope_effect",
+    "tutorials/props/thermo/steamDistillation01_benzene_water",
     "tutorials/props/thermo/temperature01_gas_thermometer",
     "tutorials/props/transport/measured01_methanol_glycol_viscosity_grid",
     "tutorials/props/transport/measured02_ethanol_water_surface_tension_grid",
