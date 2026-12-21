@@ -67,13 +67,13 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       + "and a sensible part.  The gas gives the heat through three heater units on heat wires, in the order superheater, "
       + "evaporator, economiser.  The duty of the evaporator section is larger than its latent heat by the few kelvin of "
       + "sensible heating the economiser's approach leaves to it: the latent heat is the row Q_latent_kW, not the row Q_kW.",
-    formula: String.raw`\dot Q_k = \dot n\,(h_{k,\mathrm{out}} - h_{k,\mathrm{in}}), \qquad \dot Q_\mathrm{ev} = \dot Q_\mathrm{lat} + \dot Q_\mathrm{sens}`,
+    formula: String.raw`Q_k = \dot n\,(h_{k,\mathrm{out}} - h_{k,\mathrm{in}}), \qquad Q_\mathrm{ev} = Q_\mathrm{lat} + Q_\mathrm{sens}`,
     where: [
-      { sym: "\\dot Q_k", means: "Duty of water section k (economiser, evaporator, superheater).", unit: "kW" },
+      { sym: "Q_k", means: "Duty of water section k (economiser, evaporator, superheater).", unit: "kW" },
       { sym: "\\dot n", means: "Molar flow of the water through the sections, the same in all three.", unit: "kmol/s" },
-      { sym: "h_{k,\\mathrm{out}}, h_{k,\\mathrm{in}}", means: "Molar enthalpy of the water leaving and entering section k, on the steam tables' own datum.", unit: "kJ/kmol" },
-      { sym: "\\dot Q_\\mathrm{ev}", means: "Duty of the evaporator section.", unit: "kW" },
-      { sym: "\\dot Q_\\mathrm{lat}, \\dot Q_\\mathrm{sens}", means: "Latent and sensible parts of the evaporator's duty, two rows the engine prints.", unit: "kW" },
+      { sym: "h_{k,\\mathrm{out}}, h_{k,\\mathrm{in}}", means: "Molar enthalpy of the water leaving and entering section k, on the steam tables' own datum.", unit: "J/mol" },
+      { sym: "Q_\\mathrm{ev}", means: "Duty of the evaporator section.", unit: "kW" },
+      { sym: "Q_\\mathrm{lat}, Q_\\mathrm{sens}", means: "Latent and sensible parts of the evaporator's duty, two rows the engine prints.", unit: "kW" },
     ],
     note: "The gas flow is the knob: the water side is fixed by the case (its pressure, its feedwater temperature and its steam "
       + "temperature), so the three water duties do not move when the gas flow does; the gas temperatures do.",
@@ -87,10 +87,10 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       + "the total, the gap between the gas leaving the evaporator section and the saturation temperature of the drum, and the "
       + "stack temperature.  The shares do not depend on the gas flow, because the water side is fixed.  The gap and the stack "
       + "temperature rise with the gas flow: more gas carries more heat than the water takes, and leaves hotter.",
-    formula: String.raw`s_k = \frac{\dot Q_k}{\sum_j \dot Q_j}, \qquad \Delta T_\mathrm{b} = T_\mathrm{gas,ev} - T_\mathrm{sat}`,
+    formula: String.raw`s_k = \frac{Q_k}{\sum_j Q_j}, \qquad \Delta T_\mathrm{b} = T_\mathrm{gas,ev} - T_\mathrm{sat}`,
     where: [
       { sym: "s_k", means: "Share of water section k in the total duty of the three.", unit: "-" },
-      { sym: "\\dot Q_k, \\dot Q_j", means: "Duty of a water section, a unit row of the run.", unit: "kW" },
+      { sym: "Q_k, Q_j", means: "Duty of a water section, a unit row of the run.", unit: "kW" },
       { sym: "\\Delta T_\\mathrm{b}", means: "Gap at the start of boiling: the gas leaving the evaporator section against the saturation temperature of the drum.", unit: "K" },
       { sym: "T_\\mathrm{gas,ev}", means: "Temperature of the gas leaving the evaporator section.", unit: "K" },
       { sym: "T_\\mathrm{sat}", means: "Saturation temperature of the water at the drum pressure.", unit: "K" },
@@ -130,14 +130,14 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       + "carries.  The three bars show which resistance is the largest, and the engine prints its own code for the controlling "
       + "one: at the shipped coolant coefficient the coolant side controls, the condensing film is the second and the wall the "
       + "third, the opposite of what a lesson on condensation usually dwells on.",
-    formula: String.raw`U = \frac{1}{R_\mathrm{film} + R_\mathrm{wall} + R_\mathrm{cool}}, \qquad \dot Q = U\,A\,(T_\mathrm{sat} - T_\mathrm{c})`,
+    formula: String.raw`U = \frac{1}{R_\mathrm{film} + R_\mathrm{wall} + R_\mathrm{cool}}, \qquad Q = U\,A\,(T_\mathrm{sat} - T_\mathrm{c})`,
     where: [
-      { sym: "U", means: "Overall heat-transfer coefficient, referred to the outside area of the tubes.", unit: "W/(m^2 K)" },
-      { sym: "R_\\mathrm{film}", means: "Resistance of the condensing film, the reciprocal of the film coefficient.", unit: "m^2 K/W" },
-      { sym: "R_\\mathrm{wall}", means: "Resistance of the tube wall.", unit: "m^2 K/W" },
-      { sym: "R_\\mathrm{cool}", means: "Resistance of the cooling-water film.", unit: "m^2 K/W" },
-      { sym: "\\dot Q", means: "Duty of the condenser, the engine's cross-check row computed from the product.", unit: "W" },
-      { sym: "A", means: "Outside area of the bundle, the engine's row.", unit: "m^2" },
+      { sym: "U", means: "Overall heat-transfer coefficient, referred to the outside area of the tubes.", unit: "W/(m2 K)" },
+      { sym: "R_\\mathrm{film}", means: "Resistance of the condensing film, the reciprocal of the film coefficient.", unit: "m2 K/W" },
+      { sym: "R_\\mathrm{wall}", means: "Resistance of the tube wall.", unit: "m2 K/W" },
+      { sym: "R_\\mathrm{cool}", means: "Resistance of the cooling-water film.", unit: "m2 K/W" },
+      { sym: "Q", means: "Duty of the condenser, the engine's cross-check row computed from the product.", unit: "W" },
+      { sym: "A", means: "Outside area of the bundle, the engine's row.", unit: "m2" },
       { sym: "T_\\mathrm{sat}", means: "Saturation temperature of the steam at the condenser pressure.", unit: "K" },
       { sym: "T_\\mathrm{c}", means: "Inlet temperature of the cooling water, the case's input.", unit: "K" },
     ],
@@ -154,11 +154,11 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       + "feedback is outside the chapter.  Colder water than the shipped one is a stop: the geometry would then demand more "
       + "heat than the feed holds, and the engine says so in a sentence that names the area that already exhausts the steam.  "
       + "The page prints the sentence as the engine wrote it.",
-    formula: String.raw`\varphi = \frac{|\dot Q|}{\dot Q_\mathrm{cap}}`,
+    formula: String.raw`\varphi = \frac{|Q|}{Q_\mathrm{cap}}`,
     where: [
       { sym: "\\varphi", means: "Share of the feed's latent capacity that the bundle removes; one means all of the feed condensed.", unit: "-" },
-      { sym: "\\dot Q", means: "Duty of the condenser, a unit row of the run.", unit: "kW" },
-      { sym: "\\dot Q_\\mathrm{cap}", means: "Duty that condensing the whole feed to saturated liquid would take, the engine's capacity row.", unit: "kW" },
+      { sym: "Q", means: "Duty of the condenser, a unit row of the run.", unit: "kW" },
+      { sym: "Q_\\mathrm{cap}", means: "Duty that condensing the whole feed to saturated liquid would take, the engine's capacity row.", unit: "kW" },
     ],
   },
   {
