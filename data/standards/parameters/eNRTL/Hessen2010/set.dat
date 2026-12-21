@@ -82,6 +82,9 @@ windows
         Trange              ( 298.15 393.15 );   // K, Fig. 3 (25, 40, 100, 120 C)
         amineMassPercent    ( 30.0 60.0 );       // wt %, Figs. 3-4
         loading             ( 0.0 1.0 );         // mol CO2 / mol MEA, axis of Figs. 3, 11
+        // the loading is counted on these species (this set's names): carbon carriers per amine carriers
+        loadingOf           ( CO2aq HCO3 CO3 MEACOO );
+        loadingPer          ( MEA HMEA MEACOO );
     }
     solventPhaseEquilibriaFitted  yes;           // H2O-MEA regressed to binary VLE, h^E and freezing points (p. 3642)
 }

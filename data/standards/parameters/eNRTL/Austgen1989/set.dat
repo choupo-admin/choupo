@@ -88,6 +88,9 @@ windows
         amineConcentrationMolar ( 1.0 5.0 );     // M, as printed (1.0, 2.5, 3.75, 5.0 M)
         amineMassPercent    ( 15.2 30.0 );       // wt %, Table III (15.2, 15.3, 30.0 wt %)
         loading             ( 0.04 2.00 );       // mol CO2 / mol amine, union of the five rows (Lee et al. 1976a 0.09-2.00 sets the upper end)
+        // the loading is counted on these species (this set's names): carbon carriers per amine carriers
+        loadingOf           ( CO2aq HCO3 CO3 MEACOO );
+        loadingPer          ( MEA HMEA MEACOO );
     }
     // the ternaries were fitted on acid-gas equilibria only; "solvent-phase
     // equilibria were neglected" (p. 1065): water and MEA partial pressures over
