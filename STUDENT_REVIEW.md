@@ -26,8 +26,8 @@ headers and citations — and in one **too-much-data** bug already fixed.
 - **#1 boilerplate headers -> the physical WHY** (~50 gammaPhi cases) —
   mechanical but a matter of judgement; the 6 electrolyte ones were left as
   the pattern.  Recommend one wave per family.
-- **#5 renames** `radfrac` / `radfracLite` (unit names, column04/08) and the
-  `column08_radfrac` folder — they touch KPI keys in the goldens.
+- **#5 renames** competitor-named unit names in column04/08 and the
+  column08 folder — they touch KPI keys in the goldens.
 - **recycle_autoinit_tear**: the description says "no authored tear guess" but
   the case has `0/recycle` — check whether that is init0-materialised or a
   contradiction.
@@ -73,7 +73,7 @@ source — while `cstr07` / `batch08` write `// 1/s`, `// J/mol` meticulously.
 The first cases a student meets are the least annotated.
 
 ### #5 [MED, POLICY] commercial-simulator block names on user-facing surfaces
-`radfrac` (unit name in column04/08 plus the folder), one exchanger block name
+a competitor-named unit (column04/08 plus the folder), one exchanger block name
 in mheatx01.  This violates the "never name competitors in manuals / on
 user-facing surfaces" policy.  **Renaming touches goldens (unit names appear in
 KPI keys) — your call.**
