@@ -156,8 +156,8 @@ export const WHY_STEPS: readonly LessonStep[] = [
       + "as \\(w\\) approaches 1.  Equal steps of \\(w\\) are therefore unequal quantities of water.  The "
       + "conversion is algebra on the two definitions, not a model.  Every dryer of the engine reports "
       + "the product moisture as \\(X\\) (kpi X_final) and as a wet-basis percentage (kpi "
-      + "moisture_pct_wb), the second computed from the first by the relation below.",
-    formula: String.raw`w = \frac{X}{1+X} \qquad X = \frac{w}{1-w} \qquad \dot m_w = \dot m_s\,(X_\mathrm{in} - X_\mathrm{out})`,
+      + "moisture_pct_wb), the second computed from the first by the conversion between the two bases.",
+    formula: String.raw`\dot m_w = \dot m_s\,(X_\mathrm{in} - X_\mathrm{out})`,
     where: [
       { sym: "w", means: "Moisture on the wet basis; between 0 and 1.", unit: "kg water / kg wet solid" },
       { sym: "X", means: "Moisture on the dry basis; it can exceed 1.", unit: "kg water / kg dry solid" },
@@ -312,12 +312,12 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
       + "the solid along a declared gas-solid contact area: the local rate is the constant rate "
       + "\\(R_c\\), a gas-{@mass-transfer-coefficient|film coefficient} times the difference between the saturation humidity at the "
       + "local wet bulb and the local humidity, multiplied by the {@characteristic-drying-curve|characteristic drying curve} "
-      + "\\(f(\\Phi)\\) of the material, with \\(f = 1\\) above the critical moisture.  The gas cools "
+      + "\\(f(\\Phi)\\) of the material (its argument \\(\\Phi\\), the normalised free moisture, and the rate law \\(R = R_c f(\\Phi)\\) are defined there), with \\(f = 1\\) above the critical moisture.  The gas cools "
       + "and humidifies along the area, so \\(T_\\mathrm{wb}\\), \\(Y\\) and \\(X_\\mathrm{eq}\\) are local.  "
       + "In co-current flow the driest solid meets the most used gas, and the falling-rate factor and "
       + "the humidity difference decline together; in counter-current flow the driest solid meets the "
       + "fresh gas.",
-    formula: String.raw`\dot m_s\, \frac{\mathrm{d}X}{\mathrm{d}\xi} = -R\, A \qquad R = R_c\, f(\Phi) \qquad R_c = k_Y\,\bigl(Y_\mathrm{sat}(T_\mathrm{wb}) - Y\bigr) \qquad \Phi = \frac{X - X_\mathrm{eq}}{X_c - X_\mathrm{eq}}`,
+    formula: String.raw`\dot m_s\, \frac{\mathrm{d}X}{\mathrm{d}\xi} = -R\, A \qquad R_c = k_Y\,\bigl(Y_\mathrm{sat}(T_\mathrm{wb}) - Y\bigr)`,
     where: [
       { sym: "\\xi", means: "Fraction of the contact area passed by the solid.", unit: "-" },
       { sym: "R", means: "Local drying rate per unit contact area.", unit: "kg/(m2 s)" },

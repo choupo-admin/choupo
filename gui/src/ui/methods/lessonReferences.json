@@ -1283,7 +1283,7 @@
           }
         },
         {
-          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill. ISBN 978-0-07-183408-7.",
+          "text": "Perry's Chemical Engineers' Handbook, 9th ed. (2018). McGraw-Hill. ISBN 978-0-07-183408-7.",
           "note": "Section 12, psychrometry, pp. 12-5 to 12-14.",
           "verified": {
             "method": "pdf",
@@ -1335,7 +1335,7 @@
           }
         },
         {
-          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill. ISBN 978-0-07-183408-7.",
+          "text": "Perry's Chemical Engineers' Handbook, 9th ed. (2018). McGraw-Hill. ISBN 978-0-07-183408-7.",
           "note": "Section 12, solids drying, pp. 12-23 and 12-24.",
           "verified": {
             "method": "pdf",
@@ -1367,7 +1367,7 @@
           }
         },
         {
-          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill. ISBN 978-0-07-183408-7.",
+          "text": "Perry's Chemical Engineers' Handbook, 9th ed. (2018). McGraw-Hill. ISBN 978-0-07-183408-7.",
           "note": "Section 12, cooling tower theory and the Merkel equation, p. 12-15.",
           "verified": {
             "method": "pdf",
@@ -1493,7 +1493,7 @@
           }
         },
         {
-          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill. ISBN 978-0-07-183408-7.",
+          "text": "Perry's Chemical Engineers' Handbook, 9th ed. (2018). McGraw-Hill. ISBN 978-0-07-183408-7.",
           "note": "Section 10: NPSH available and required (p. 10-24) and the affinity laws (Table 10-13, p. 10-31).",
           "verified": {
             "method": "pdf",
@@ -3531,7 +3531,7 @@
     "adsorbent-selection": {
       "references": [
         {
-          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill, Section 16, Adsorption and Ion Exchange, pp. 16-5 to 16-9, 16-38 to 16-43 and 16-49.",
+          "text": "Perry's Chemical Engineers' Handbook, 9th ed. (2018). McGraw-Hill, Section 16, Adsorption and Ion Exchange, pp. 16-5 to 16-9, 16-38 to 16-43 and 16-49.",
           "note": "Tables 16-1, 16-3 and 16-5 and the process-cycle applications behind most of the matrix.",
           "verified": {
             "method": "pdf",
@@ -3580,7 +3580,7 @@
           }
         },
         {
-          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill Education.",
+          "text": "Perry's Chemical Engineers' Handbook, 9th ed. (2018). McGraw-Hill Education.",
           "note": "Section 12, Solids drying: the classification of commercial dryers by the feed materials handled (Table 12-11, pp. 12-33 and 12-34), direct and indirect dryers (p. 12-35), flow patterns and the selection considerations and procedure (pp. 12-36 to 12-38), batch tray dryers and their air recirculation (pp. 12-38 and 12-39), rotary and fluidised-bed dryers (pp. 12-62 and 12-63), products that have been spray-dried (Table 12-41, p. 12-72), the heat of vaporisation of water in Example 12-19 (p. 12-71) and the drum dryer operating information (Table 12-46, p. 12-81).",
           "verified": {
             "method": "pdf",
@@ -4368,7 +4368,7 @@
           }
         },
         {
-          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill. ISBN 978-0-07-183408-7.",
+          "text": "Perry's Chemical Engineers' Handbook, 9th ed. (2018). McGraw-Hill. ISBN 978-0-07-183408-7.",
           "note": "Section 12, solids drying, pp. 12-23 and 12-24.",
           "verified": {
             "method": "pdf",
@@ -4446,7 +4446,7 @@
     "drying-balance": {
       "references": [
         {
-          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill Education.",
+          "text": "Perry's Chemical Engineers' Handbook, 9th ed. (2018). McGraw-Hill Education.",
           "note": "Section 12, Solids drying: direct and indirect dryers (p. 12-35) and the classification of commercial dryers by the feed materials handled (Table 12-11, pp. 12-33 and 12-34).",
           "verified": {
             "method": "pdf",
@@ -4528,7 +4528,7 @@
           }
         },
         {
-          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill. ISBN 978-0-07-183408-7.",
+          "text": "Perry's Chemical Engineers' Handbook, 9th ed. (2018). McGraw-Hill. ISBN 978-0-07-183408-7.",
           "note": "Section 12, solids drying, pp. 12-23 and 12-24.",
           "verified": {
             "method": "pdf",
@@ -4708,6 +4708,24 @@
             "method": "catalogue",
             "evidence": "Open Library ISBN 9780070506183 (openlibrary.org/isbn/9780070506183.json, fetched 2026-12-12, C673): title \"Steam jet ejectors for the process industries\", by-statement \"Robert B. Power.\", publisher McGraw-Hill, 1994, 498 pages.  The record is of the work; no chapter or page is claimed",
             "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Perry's Chemical Engineers' Handbook, 9th ed. (2018). McGraw-Hill Education. ISBN 978-0-07-183408-7.",
+          "note": "The general handbook where compressible flow in nozzles and the sizing of steam-jet ejectors are tabulated.  Not read for this page: no chapter or page is cited and no number of the book is reproduced.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780071834087 (openlibrary.org/isbn/9780071834087.json, fetched 2026-12-21, C673): title \"Perry's Chemical Engineers' Handbook, 9th Edition\", publisher McGraw-Hill Education, Aug 29, 2018, 2272 pages.  The catalogue record names no editors; none is stated here.  The record is of the work; no chapter or page is claimed",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Heat Exchange Institute. Standards for Steam Jet Vacuum Systems, 4th ed. (December 1988). Heat Exchange Institute, Cleveland, Ohio. ISBN 978-9992329290 as catalogued.",
+          "note": "The industry standard for the rating, testing and terms of steam-jet vacuum systems.  Not read for this page; only the 4th edition of 1988 is catalogued, and a later edition may be in force: the edition in use is to be taken from the Institute.  No clause or number of the standard is cited.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library search (openlibrary.org/search.json, fetched 2026-12-21, C673) and record ISBN 9789992329290: title \"Standards for Steam Jet Vacuum Systems\", publisher Heat Exchange Inst, December 1988, edition name 4th edition.  Crossref holds no record of the standard.  The record is of the work; no clause or page is claimed, and the place of publication is not in the record",
+            "date": "2026-12-21"
           }
         }
       ]
