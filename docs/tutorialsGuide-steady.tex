@@ -4370,6 +4370,61 @@ Each duty is one more term in the energy balance of ITS stage. The vapour flow s
 \end{tutgolden}
 
 \clearpage
+\tutentry{column46\_jakobsson\_dehexaniser}{tutorials/steady/distillation/column46\_jakobsson\_dehexaniser}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dehexaniser) at (0.0,-0.0) {\textbf{dehexaniser}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(dehexaniser.west)+(-1.05,0.00)$) -- ($(dehexaniser.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(dehexaniser.east)+(0,-0.17)$) -- ($(dehexaniser.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(dehexaniser.east)+(0,0.17)$) -- ($(dehexaniser.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Industrial dehexaniser (Jakobsson et al. 2002): 40 real two-pass trays and 25 components at the plant's rates, one Murphree efficiency fitted, products and tray temperatures against the plant}
+\begin{tutnarrative}
+an INDUSTRIAL dehexaniser: 40 real two-pass NYE valve trays, about 3.7 m in diameter, near 200 kPa, 25 components from C4 to C11, run at the plant's own rates.
+
+SOURCE, the only one for a measured number here: Jakobsson, K.; Aittamaa, J.; Keskinen, K. I.; Ilme, J. Plate efficiencies of industrial scale dehexaniser. Distillation and Absorption 2002, paper 32-4. https://skoge.folk.ntnu.no/prost/proceedings/distillation02/ dokument/32-4.pdf Table 1 gives the trays, Table 2 the reconciled compositions, Figure 1 the flows, temperatures and pressures. All of them are printed numbers. The comparison with the plant is in README.md and in the views of postDict.
+
+1. THE PUBLISHED BALANCE CLOSES. Feed = distillate + bottoms to the kg/h. Every component closes within the rounding of the table (README).
+
+2. STAGES. The paper counts trays from the bottom (tray 1) to the top (tray 40). Choupo counts from the top: stage = 41 - tray, and stage 41 is the reboiler. So tray 20 (feed) is stage 21, trays 34, 31 and 4 are stages 7, 10 and 37. The condenser is total and is not a stage.
+
+3. THE FEED STATE, ASSUMPTION A1. The paper prints the feed temperature, 120.4 C, and no feed pressure and no phase. Two limits are possible: (a) the feed was measured as a liquid in the line, under pressure, and flashes on entering the column; (b) the feed was already at the tray pressure, and then part of it is vapour at 120.4 C (README). The case takes (a). It is NOT a free choice: under (b) no efficiency between 0.75 and 1 reproduces the plant (README, section "The feed state"). The line pressure is written as 310 kPa, just above the bubble pressure of the feed at 120.4 C on this equation of state (README). Any higher pressure gives the same column: the enthalpy of a liquid hardly depends on it.
+
+4. RATES. The distillate is 69768 kg/h; the engine takes moles, and the mean molar mass of the measured distillate (README) gives 887.6774 kmol/h. The condenser is total, so the molar reflux ratio is the mass ratio, 95409 / 69768 = 1.367518. The bottoms follow by balance.
+
+5. EFFICIENCY. One Murphree vapour efficiency for every tray and every component, fitted to ONE number: the separation factor of n-hexane against 2-methylhexane, ln[(d/b)\_nC6 / (d/b)\_2MH] = 4.786 in Table 2. n-hexane is the heaviest C6 alkane, which must go overhead; 2-methylhexane is the first C7, which must not. Nothing else is fitted. The reboiler is an equilibrium stage.
+
+6. PRESSURE. Linear between the two measured values, 188.4 kPa at the top tray and 216.2 kPa at the bottom.
+
+7. NOT DECLARED HERE: the tray geometry. The engine refuses a hydraulic rating and a computed efficiency beside a pressure profile. README.md gives the efficiency the AIChE correlation predicts from Table 1.
+
+\end{tutnarrative}
+\tutreadme{An oil-refinery column run at the plant's own rates: 40 real two-pass valve trays of the NYE type, 3.672 m in diameter, near 200 kPa, total condenser, 25 hydrocarbons from C4 to C11. Full MESH, SRK for both phases, the two measured pressures, the reflux at its measured 35 C. One number is fitted, the Murphree efficiency. The rest is predicted and set against the plant.}
+\tutreadme{K. Jakobsson, J. Aittamaa, K. I. Keskinen, J. Ilme, "Plate efficiencies of industrial scale dehexaniser", Distillation and Absorption 2002, paper 32-4, <https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/32-4.pdf>.}
+\tutreadme{$\ast$ Printed numbers: Table 1 (trays), Table 2 (compositions), Figure 1 (flows, temperatures, pressures, written in the drawing). They are in constant/reference/. All the data of this case are printed numbers. $\ast$ The measured 74.9 C in the tables is the overhead vapour; the runs give the top tray's liquid, which is colder (see "What agrees"). $\ast$ Read from a plot, and used only as a comparison below: the paper's own calculated compositions in Figures 3 to 5, to about 0.1 wt \% in the distillate. In Figure 3 the two axes are exchanged: the points sit at the measured value on the axis labelled "calculated" (n-hexane 15.6 there, 15.602 in Table 2). $\ast$ Not printed: the feed pressure and phase, the two duties, the uncertainty of any value, the interaction parameters of the paper's SRK.}
+\tutreadme{The plant data were reconciled by the authors, and they close.}
+\tutreadme{$\ast$ Total: 283839 = 69768 + 214071 kg/h, exactly. $\ast$ The weight columns add up to 100.004 (feed), 100.002 and 100.002. Each is normalised to its printed flow. $\ast$ All 25 components close within the rounding of the table (2.8 kg/h). The largest gap is toluene, 2.1 kg/h in 17 380. Isobutane shows 6.5 \%, but that is 0.55 kg/h of 8.5.}
+\tutreadme{All 25 have a record in the catalogue, so nothing was added and nothing was lumped. (The paper lumped three pairs and ran 22 components.) The paper's 2-methylpentane is the record isohexane, CAS 107-83-5. The critical constants and vapour pressures come from the records' own sources (CoolProp 7.2.0 or ChemSep v8.3, named in each file). Most of the records are marked interim: imported and not yet checked against a primary. The run announces it.}
+\begin{tutgolden}
+\goldrow{stream}{bottoms}{F}{0.548830758611}
+\goldrow{stream}{bottoms}{T}{412.761403531}
+\goldrow{stream}{distillate}{F}{0.246577055556}
+\goldrow{stream}{distillate}{T}{308.15}
+\goldrow{stream}{feed}{F}{0.795407814167}
+\goldrow{stream}{feed}{T}{393.55}
+\goldrow{kpi}{dehexaniser}{B}{0.548830758611}
+\goldrow{kpi}{dehexaniser}{D}{0.246577055556}
+\goldrow{kpi}{dehexaniser}{P\_bottom\_bar}{2.162}
+\goldrow{kpi}{dehexaniser}{P\_top\_bar}{1.884}
+\goldrow{kpi}{dehexaniser}{Q\_condenserCondensing\_kW}{-16176.5996324}
+\goldrow{kpi}{dehexaniser}{Q\_condenserSubcooling\_kW}{-3122.21960695}
+\goldrow{kpi}{dehexaniser}{Q\_condenser\_kW}{-19298.8192393}
+\goldrow{kpi}{dehexaniser}{Q\_reboiler\_kW}{18047.4763184}
+\goldmore{76}
+\end{tutgolden}
+
+\clearpage
 \tutentry{packing01\_schulz\_0p10bar}{tutorials/steady/distillation/packing01\_schulz\_0p10bar}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
