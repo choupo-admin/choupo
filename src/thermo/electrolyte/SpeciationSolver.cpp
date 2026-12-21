@@ -134,6 +134,52 @@ void readSolventBlock(const Dictionary& e, const std::string& where,
         " the solvent and its ions only from that record (C1015)." + remedy);
 }
 
+//  C1015: THE ONE READER of the `solvent` block, over the records of one
+//  network as (where, record).  Every record that states the block must
+//  agree with the others and describe its own reaction; a network where none
+//  states it is refused, naming its autoprotolysis record when one is
+//  recognisable (a tree record: the solvent its only reactant, every master
+//  consumed; a set row: one species on the left of its reaction).
+SolventIdentity readSolventIdentity(
+    const std::vector<std::pair<std::string, DictPtr>>& recs)
+{
+    SolventIdentity s;
+    std::string from, autoprotolysis;
+    for (const auto& [where, e] : recs)
+    {
+        readSolventBlock(*e, where, s, from);
+        if (e->found("species"))                        // a tree (molal) record
+        {
+            const auto ms = readMasters(e);
+            if (e->found("solvent")
+             && (e->lookupWord("species") != s.lyate
+              || ms.size() != 1 || ms.front().first != s.lyonium))
+                throw std::runtime_error("speciation: " + where + " states the solvent's"
+                    " ions as lyonium " + s.lyonium + ", lyate " + s.lyate
+                    + ", but its own reaction forms '" + e->lookupWord("species")
+                    + "' from other masters -- the block must describe the record it sits"
+                      " in (C1015).");
+            if (e->lookupScalarOrDefault("nuWater", 0.0) > 0.0 && !ms.empty()
+             && std::all_of(ms.begin(), ms.end(), [](const auto& m) { return m.second < 0.0; }))
+                autoprotolysis = where;
+        }
+        else if (e->found("reaction"))                  // a set row
+        {
+            std::string r = e->lookupWord("reaction");
+            const auto colon = r.find(':');
+            if (colon != std::string::npos) r = r.substr(colon + 1);
+            std::istringstream is(r.substr(0, r.find('=')));
+            std::string tok;
+            int named = 0;
+            while (is >> tok)
+                if (tok != "+" && !std::isdigit(static_cast<unsigned char>(tok[0]))) ++named;
+            if (named == 1) autoprotolysis = where;
+        }
+    }
+    if (from.empty()) refuseNoSolventBlock(autoprotolysis);
+    return s;
+}
+
 /*---------------------------------------------------------------------------*\
   CHARGE CONSERVATION of a curated reaction -- ASSERTED, never assumed.
 
@@ -356,8 +402,6 @@ struct SetNetwork
     std::vector<std::string>        admits;
     std::vector<std::string>        serves;
     std::string                     convention;
-    SolventIdentity                 solvent;    // C1015: the set's autoprotolysis block
-    std::string                     solventFrom;
 };
 
 double speciesCharge(const std::string& sp, const SolventIdentity& sv)
@@ -370,7 +414,8 @@ double speciesCharge(const std::string& sp, const SolventIdentity& sv)
 }
 
 SetNetwork loadSetNetwork(const std::string& set,
-                          std::function<double(const std::string&, double)> lnGammaInf)
+                          std::function<double(const std::string&, double)> lnGammaInf,
+                          const SolventIdentity& sv)
 {
     SetNetwork net;
     const std::string dir = "parameters/eNRTL/" + set;
@@ -390,35 +435,12 @@ SetNetwork loadSetNetwork(const std::string& set,
                  std::vector<double> C, Tr; std::string source;
                  std::vector<std::string> infDil; };
     std::vector<Row> rows;
-    //  C1015: the set's own autoprotolysis record states the solvent's
-    //  identity; it is read before any row, because a row's H3O+ is the
-    //  solvent's lyonium plus one solvent molecule.
+    //  C1015: the solvent's identity `sv` (SolventIdentity::load, called by
+    //  the solver before this) names a row's H3O+ as the lyonium plus one
+    //  solvent molecule.
     std::vector<std::pair<fs::path, DictPtr>> files;
     for (const auto& f : records::scanRecordDir(dir))
         files.emplace_back(f, Dictionary::fromFile(f.string()));
-    for (const auto& [f, e] : files)
-        if (e->lookupWordOrDefault("recordType", "") == "aqueousSpeciation")
-            readSolventBlock(*e, f.string(), net.solvent, net.solventFrom);
-    if (net.solventFrom.empty())
-    {
-        //  the autoprotolysis row: its left side names one species only
-        for (const auto& [f, e] : files)
-        {
-            if (e->lookupWordOrDefault("recordType", "") != "aqueousSpeciation"
-             || !e->found("reaction")) continue;
-            std::string r = e->lookupWord("reaction");
-            const auto colon = r.find(':');
-            if (colon != std::string::npos) r = r.substr(colon + 1);
-            std::istringstream is(r.substr(0, r.find('=')));
-            std::string tok;
-            int named = 0;
-            while (is >> tok)
-                if (tok != "+" && !std::isdigit(static_cast<unsigned char>(tok[0]))) ++named;
-            if (named == 1) refuseNoSolventBlock(f.string());
-        }
-        refuseNoSolventBlock("");
-    }
-    const SolventIdentity& sv = net.solvent;
     for (const auto& [f, e] : files)
     {
         //  R-A3: every record the set loader reads carries the set's convention,
@@ -579,6 +601,42 @@ bool isStandardsFile(const fs::path& f, const std::string& sub)
 
 } // namespace
 
+//  C1015: THE ONE LOADER of the solvent's identity.  It resolves the records
+//  the network will be built from -- the set's own aqueousSpeciation records
+//  plus the tree records its set.dat admits, or the tree's chemistry/ -- and
+//  hands them to the block's one reader.  Callable before any solver exists
+//  (the package builder), and called by the solver itself.
+SolventIdentity SolventIdentity::load(const std::string& set)
+{
+    std::vector<std::pair<std::string, DictPtr>> recs;
+    auto speciation = [](const DictPtr& e)
+    { return e->lookupWordOrDefault("recordType", "") == "aqueousSpeciation"; };
+    std::vector<std::string> admits;
+    if (!set.empty())
+    {
+        const std::string dir = "parameters/eNRTL/" + set;
+        const fs::path sp = records::resolveRecord(dir + "/set.dat");
+        if (sp.empty() || !fs::exists(sp))
+            throw std::runtime_error("speciation: set '" + set + "' -- " + dir
+                                     + "/set.dat not found.");
+        admits = Dictionary::fromFile(sp.string())->lookupWordList("admitsTreeRecords");
+        for (const auto& f : records::scanRecordDir(dir))
+        {
+            auto e = Dictionary::fromFile(f.string());
+            if (speciation(e)) recs.emplace_back(f.string(), e);
+        }
+    }
+    for (const auto& f : Choupo::records::scanRecordDir("chemistry"))
+    {
+        if (!set.empty()
+         && std::find(admits.begin(), admits.end(), f.stem().string()) == admits.end())
+            continue;
+        auto e = Dictionary::fromFile(f.string());
+        if (speciation(e)) recs.emplace_back(f.string(), e);
+    }
+    return readSolventIdentity(recs);
+}
+
 SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                                    const std::string& set,
                                    const std::string& setReason)
@@ -642,6 +700,9 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                 " for the activity model '" + activityModel + "'.");
         }
     }
+    //  C1015: the solvent's identity, from its one loader, before the
+    //  activity model and the network (the set loader names H3O+ with it).
+    solvent_ = SolventIdentity::load(set_);
     if (pitzerSet_)
         activity_ = std::make_unique<PitzerHMW>(pitzerSet_);
     else
@@ -679,7 +740,7 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
         if (auto ea = std::dynamic_pointer_cast<ENRTLActivity>(activity_))
             lnInf = [ea](const std::string& lab, double T)
                     { return ea->lnGammaInfiniteDilution(lab, T); };
-        setNet = loadSetNetwork(set_, lnInf);
+        setNet = loadSetNetwork(set_, lnInf, solvent_);
         for (const auto& r : setNet.reactions) setSpecies.insert(r.species);
     }
     //  Whether a TREE record enters this network.  Tree path (no set): every
@@ -821,32 +882,6 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                           " catalogue record instead of duplicating it).");
             }
         }
-        //  C1015: the solvent's identity, from the network's autoprotolysis
-        //  record (the set's own, or the tree's); read once, here.
-        std::string solventFrom = setNet.solventFrom, autoprotolysis;
-        solvent_ = setNet.solvent;
-        for (std::size_t ri = 0; ri < records.size(); ++ri)
-        {
-            const std::string where = ri < recordSource.size()
-                                    ? recordSource[ri] : std::string("(unknown)");
-            readSolventBlock(*records[ri], where, solvent_, solventFrom);
-            if (records[ri]->found("solvent")
-             && (records[ri]->lookupWord("species") != solvent_.lyate
-              || readMasters(records[ri]).size() != 1
-              || readMasters(records[ri]).front().first != solvent_.lyonium))
-                throw std::runtime_error("speciation: " + where + " states the solvent's"
-                    " ions as lyonium " + solvent_.lyonium + ", lyate " + solvent_.lyate
-                    + ", but its own reaction forms '" + records[ri]->lookupWord("species")
-                    + "' from other masters -- the block must describe the record it sits"
-                      " in (C1015).");
-            //  an autoprotolysis record: the solvent is its only reactant
-            //  (nuWater > 0, every master consumed)
-            const auto ms = readMasters(records[ri]);
-            if (records[ri]->lookupScalarOrDefault("nuWater", 0.0) > 0.0 && !ms.empty()
-             && std::all_of(ms.begin(), ms.end(), [](const auto& m) { return m.second < 0.0; }))
-                autoprotolysis = where;
-        }
-        if (solventFrom.empty()) refuseNoSolventBlock(autoprotolysis);
         for (std::size_t ri = 0; ri < records.size(); ++ri)
         {
             const auto& e = records[ri];
