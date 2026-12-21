@@ -36,8 +36,7 @@ tutorials/batch/electrodialysis/edbatch02_constant_voltage	17
 tutorials/batch/electrodialysis/edbatch03_multiionic_split	15
 tutorials/batch/membrane/diafilter01_nf_desalting	4
 tutorials/batch/membrane/diafilter02_fouling_decline	4
-tutorials/batch/reactor/batch01_first_order	6
-tutorials/batch/reactor/batch01b_first_order_eulersi	1
+tutorials/batch/reactor/batch01_first_order	5
 tutorials/batch/reactor/batch02_adiabatic	7
 tutorials/batch/reactor/batch03_consecutive	2
 tutorials/batch/reactor/batch04_transient_dirs	8
@@ -195,7 +194,6 @@ tutorials/steady/flash/vlle05_produced_feed	4
 tutorials/steady/flowsheets/acetone03_luyben_reaction_section	5
 tutorials/steady/flowsheets/ammonia01_synthesis_loop	13
 tutorials/steady/flowsheets/cavett01_recycle_train	11
-tutorials/steady/flowsheets/process02_reactor_hx_flash	1
 tutorials/steady/flowsheets/process02_with_design	1
 tutorials/steady/flowsheets/process05_isomerization_recycle	3
 tutorials/steady/flowsheets/recycle02_dominant_eigenvalue	3

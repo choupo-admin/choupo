@@ -9,9 +9,9 @@
 /*---------------------------------------------------------------------------*\
   Three-unit flowsheet — physically realistic operation:
 
-       feed (350 K)                       hotStream (~359 K, 0.9 % vap)
+       feed (350 K)                       hotStream (~364 K, 5.0 % vap)
            │              reactorOut          │
-           ▼     CSTR     350 K, X=52%        ▼      flash
+           ▼     CSTR     350 K, X=51%        ▼      flash
        [reactor] ────► [heater] ────► [separator] ──┬─► vapProd
                                                     └─► liqProd
 

@@ -21,7 +21,7 @@
   Since the acetic-acid correction (docs/design/acetic-acid-latent-heat-closure.md)
   this LIQUID esterification is nearly thermoneutral (dH_rxn about -3.0 kJ/mol
   at 298 K, NBS-consistent; the engine used to print about -25.7 kJ/mol), so the
-  adiabatic rise is a few K (T_out 356.1 K from the 350 K feed) and the energy
+  adiabatic rise is a few K (T_out 357.6 K from the 350 K feed) and the energy
   balance has ONE steady state: the scan finds one.  A non-isothermal CSTR CAN
   have up to three steady states, but that needs a strongly exothermic reaction;
   this one does not.  `T_guess` is kept (it is the declared aid that selects the
