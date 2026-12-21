@@ -32,6 +32,7 @@ License
 #include "thermo/electrolyte/ExchangeInput.H"        // electrolyte::readExchange
 #include "thermo/electrolyte/SaltFromCatalogue.H"     // findIon, ionMW
 #include "thermo/electrolyte/SpeciationSolver.H"
+#include "thermo/Database.H"
 #include "thermo/ThermoPackage.H"
 
 #include <cmath>
@@ -46,10 +47,13 @@ namespace Choupo {
 namespace {
 
 // CaCO3-equivalent hardness [mg/L as CaCO3] from Ca + Mg molalities (mol/kg ~
-// mol/L at rho ~ 1).  Shared definition with the Exchange beaker op.
-scalar hardnessAsCaCO3(scalar m_Ca, scalar m_Mg)
+// mol/L at rho ~ 1).  Shared definition with the Exchange beaker op.  The
+// reporting basis is CaCO3 by definition ("as CaCO3"); its molar mass
+// [g/mol] is the CaCO3 component record's (components/CaCO3.dat, MW),
+// never a typed constant.
+scalar hardnessAsCaCO3(scalar m_Ca, scalar m_Mg, scalar MW_CaCO3)
 {
-    return (m_Ca + m_Mg) * 100.09 * 1000.0;       // mg/L as CaCO3
+    return (m_Ca + m_Mg) * MW_CaCO3 * 1000.0;     // mg/L as CaCO3
 }
 
 } // anonymous namespace
@@ -365,8 +369,10 @@ int IonExchanger::solve(const DictPtr& dict,
 
     // ---- KPIs ----------------------------------------------------------
     //  (kpis_ already holds the resin equivalents written above)
-    const scalar hIn  = hardnessAsCaCO3(aqIn("Ca"),  aqIn("Mg"));
-    const scalar hOut = hardnessAsCaCO3(aqOut("Ca"), aqOut("Mg"));
+    const scalar MW_CaCO3 =                               // g/mol, the record's
+        Database(Database::currentRoot()).loadComponent("CaCO3").MW();
+    const scalar hIn  = hardnessAsCaCO3(aqIn("Ca"),  aqIn("Mg"),  MW_CaCO3);
+    const scalar hOut = hardnessAsCaCO3(aqOut("Ca"), aqOut("Mg"), MW_CaCO3);
     kpis_["hardness_in_mgL_CaCO3"]  = hIn;
     kpis_["hardness_out_mgL_CaCO3"] = hOut;
     kpis_["hardness_removal_pct"]   = hIn > 0.0 ? 100.0 * (hIn - hOut) / hIn : 0.0;
