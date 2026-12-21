@@ -29105,8 +29105,9 @@ find no step whose error estimate passes, and stop at $V = 0$;
 sequence of linearly implicit Euler sweeps, marches the bed to its
 outlet.  The choice was measured, not assumed.  \code{pfr06} itself
 now declares \code{integrator RK4;}: its purpose is to witness the
-refusal of an unreachable enthalpy, and only the fixed-step march
-reaches one.
+unit's report when an enthalpy inversion is refused.  The refusal comes
+from the coarse march (one of its 100 steps overshoots to an enthalpy
+the package cannot invert); with 400 steps the same bed converges.
 
 The reactor outlet $\Fv(V_R)$ feeds whatever is downstream in
 \code{flowsheetDict}, exactly like a CSTR outlet --- the unit-op
@@ -47183,15 +47184,13 @@ a multiple of it that the first table shows.
 The whole plant re-solved with the recovery column at a multiple of the
 shortcut's minimum reflux near $1.2$ and the feed stage swept, with one row at
 an intermediate reflux.  The rigorous plant is the judge of the shortcut's
-design: at the procedure's own point (reflux 0.5, feed stage 5) the run stops
-without converging, and every converged run at that reflux or below cuts the
-recovery reboiler by about a third and leaves between $2.8\times10^{-3}$ and
-$7.8\times10^{-3}$ of water in the recycled glycol, which the extractive column
+design: the procedure's own point (reflux 0.5, feed stage 5) and every other run at
+that reflux or below cut the
+recovery reboiler by about a third and leave between $4.1\times10^{-3}$ and
+$9.3\times10^{-3}$ of water in the recycled glycol, which the extractive column
 pays for in product purity.  At reflux 1.0 the reboiler falls by a quarter with
 the recycle nearly as dry as shipped.  The shortcut sizes one column to its own
-key recoveries; the recycle carries what that column lets through.  A failed
-point is a limit of the solve from the case's starting profile, with converged
-runs on both sides of its feed stage:
+key recoveries; the recycle carries what that column lets through:
 
 \columnNetworkTableRecovery
 
@@ -47199,8 +47198,7 @@ runs on both sides of its feed stage:
 the pair goes off specification as the pressure falls; with the recycle re-set by
 Eq.~\eqref{eq:column-network-lever} (two substitutions from the previous run's
 printed compositions) both columns' duties fall as the pressure rises, and the
-price is the temperature of the high-pressure reboiler (runs recorded before the
-sourced latent heats of 2026-12; the shipped point now gives $2912 + 1471$~kW):
+price is the temperature of the high-pressure reboiler:
 
 \columnNetworkTablePressure
 
@@ -47214,7 +47212,7 @@ extractive plant and the pressure-swing pair both run the full MESH model (each
 reboiler duty equals its own envelope on the stage traffic).  One variable is
 moved at a time and no annual cost is computed: the recovery column at the
 intermediate reflux is better than the shipped one, not optimal, and the
-shortcut's own design point is not a converged run.  No sequencing study of alternative column orders is
+shortcut's own design point loses product purity.  No sequencing study of alternative column orders is
 run, and the pressure-swing pair is not heat-integrated.  The optimisation of the
 number of trays and of the feed tray as a mixed-integer nonlinear programme is
 the subject of Viswanathan and Grossmann~\cite{ViswanathanGrossmann1990,

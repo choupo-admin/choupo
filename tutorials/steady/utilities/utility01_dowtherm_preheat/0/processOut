@@ -12,9 +12,8 @@
 
 componentMolarFlows
 {
-    nHexane    20 kmol/h;
-    C8H18     20 kmol/h;
+    nOctadecane    40 kmol/h;
 }
 
-T               623.1493054 K;
+T               558.53232 K;
 P               500000 Pa;

@@ -105,7 +105,7 @@
 
 variables
 {
-    V_R        4.0;          // manipulated: reactor volume   [m^3], inside [0.3, 520]
+    V_R        8.0;          // manipulated: reactor volume   [m^3]; the START of the search (README: why not 4)
 }
 
 // stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only

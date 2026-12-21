@@ -11,6 +11,6 @@
 \*---------------------------------------------------------------------------*/
 
 application   choupoSolve;
-description   "REFUSAL WITNESS: an adiabatic PFR whose outlet-temperature inversion is refused by the shared enthalpy home reports Converged: NO with its reason";
+description   "REFUSAL WITNESS: an adiabatic PFR on a coarse fixed-step march: one step overshoots, the enthalpy inversion refuses it, and the unit reports Converged: NO with the reason";
 
 verbosity     3;
