@@ -2219,37 +2219,32 @@
     "check_optimisation_answers": {
       "exit": 0,
       "claim": "check_optimisation_answers: OK -- the drivers solve the problem declared (bound kept with `method` omitted and through the integer enumeration, zero free variables, all-failed runs refused, a replay at another state refused, equality multipliers independent of `tol`, MADS tries every axial neighbour: 6250 runs; four published mixed-integer optima reached).  NOT CHECKED: a real flowsheet, pooled runs, global optimality.",
-      "seconds": 23.5
+      "seconds": 20.2
     },
     "check_package_inputs": {
       "exit": 0,
       "claim": "check_package_inputs: OK -- shortcutColumn closes the first law on a feed at its own equilibrium (6 feeds), a component without Tc or Pc is refused by Chung and Eucken at any fraction, a pair declared twice or of one component is refused (3 equations of state, NRTL), and a pair by name keeps the origin, span and warning of its record (NRTL, Wilson, UNIQUAC).  NOT CHECKED: whether the data are right, other transport models.",
-      "seconds": 2.8
+      "seconds": 2.3
     },
     "check_flash_gibbs_hull": {
       "exit": 0,
       "claim": "check_flash_gibbs_hull: OK -- 162508 binary flashes (1958 catalogued pairs) lie on the convex hull of the Gibbs energy and 2688 ternary ones have no composition below their tangent plane; none refused; 1 mixture(s) with an associating vapour not asked.  NOT checked: non-ideal vapours, phi-phi, Henry, electrolytes, phaseSet LL, more than three components.",
-      "seconds": 64.5
+      "seconds": 45.2
     },
     "check_heat_wire_crossing": {
       "exit": 0,
       "claim": "check_heat_wire_crossing: OK -- a heat wire whose giver is colder than its taker VIOLATES the second law at an end (also while the pair's entropy is positive) or inside where the water starts to boil; an uncrossed boiler HOLDS on its three wires; co-current is judged when declared and said when not; half a duty is NOT_JUDGED by name; the exit code stays 0; an unknown arrangement is refused.  NOT CHECKED: finite area, the inside of a mixture that changes phase.",
-      "seconds": 2.0
+      "seconds": 0.3
     },
     "check_lesson_notation": {
       "exit": 0,
       "claim": "check_lesson_notation: OK  166 modules, 6586 entries, 0 debt rows, 13 allowed rows; G12 (unit spelling, held since slice Z) fires on 0 entries in 0 modules (all pinned)",
-      "seconds": 3.1
+      "seconds": 0.4
     },
     "check_lesson_notation_selftest": {
       "exit": 0,
       "claim": "check_lesson_notation_selftest: OK",
-      "seconds": 0.4
-    },
-    "check_column_stage_heat": {
-      "exit": 0,
-      "claim": "check_column_stage_heat: OK -- the tear twin agrees to dx 8.9e-11, dT 3.0e-09 K, dQ 1.0e-08 kW; one stage higher it departs by dx 1.3e-02; every stage took its declared heat to 4e-07 kW (4 columns); first law to 1e-08 kW, reboiler envelope to 6e-07 kW; 27 refusals by name, and a dried stage",
-      "seconds": 3.1
+      "seconds": 0.0
     }
   }
 }
