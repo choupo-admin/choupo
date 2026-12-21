@@ -47,6 +47,7 @@ import {
   gapAtBoiling, isBoiler, largestResistance, latentFraction, problemRows, productSpread, rankineCheck, stoppedCoolants,
   sectionShares, stackMarginK, uaDtKW, waterDutyKW, zoneReduction, ventOverSteam, type Section,
 } from "./steamCycleEquipmentChapterFacts.js";
+import { BoilerGlass, CondenserAGlass, CondenserBGlass } from "./SteamEquipGlass.js";
 import { residualVentProduct } from "./steamCycleEquipmentFacts.js";
 import type { BoilerRow } from "./steamCycleEquipmentFacts.js";
 
@@ -175,6 +176,7 @@ function SectionsCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.El
       {engineMark(CASES.boiler, "duty, latent and sensible parts and the temperatures: unit rows of the recorded run")}
       {pageMark("share = Q_k / sum of the three water duties; the sum is the page's")}
       <GasKnob k={k} set={set} />
+      <BoilerGlass k={k} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="sections">
           <Table.Thead><Table.Tr>
@@ -307,6 +309,7 @@ function ResistanceCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.
       {engineMark(CASES.condenser, "R_film, R_wall, R_coolant, U, the wall temperature and the controlling code: unit rows of the recorded run")}
       {pageMark("shares of the resistances; U A (Tsat - T coolant); duty over capacity")}
       <CoolantKnob k={k} set={set} />
+      <CondenserAGlass k={k} />
       <ResistanceBars shares={c.resistance_shares} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="resistances">
@@ -357,6 +360,7 @@ function AirCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element
       {engineMark(CASES.air, "temperature, flow and composition of each named stream; the duties of the two zones")}
       {pageMark("steam per mole of air = water over air in the vent; the factor between the two zones is a quotient of two such rows")}
       <AirKnob k={k} set={set} />
+      <CondenserBGlass k={k} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="air-streams">
           <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>T, K</Table.Th><Table.Th>vapour fraction</Table.Th><Table.Th>flow, kmol/s</Table.Th><Table.Th>air mole fraction (page: O2 + N2)</Table.Th></Table.Tr></Table.Thead>
