@@ -16,7 +16,7 @@ import type { Kit, KitScene } from "../../../glassLab/mountGlassLab.js";
 import type { RoomOptions } from "../../../glassLab/room.js";
 import type { ViewMode } from "../../../glassLab/modes.js";
 import type { TierName } from "../../../glassLab/quality.js";
-import { buildDial, buildThermometer, makeParts } from "../glass3dParts.js";
+import { buildDial, buildLabel, buildThermometer, makeParts } from "../glass3dParts.js";
 import { rampRgb } from "../sceneKit.js";
 import { SceneLayout } from "../SceneLayout.js";
 import { Text } from "@mantine/core";
@@ -29,7 +29,6 @@ const SILENT = (): Record<string, never> => ({});
 export const HP_ROOM: RoomOptions = { benchY: 0, height: 2.2 };
 export const HP_CAMERA = { position: [0.08, 0.5, 1.95] as [number, number, number], target: [0.08, 0.47, 0] as [number, number, number], fov: 38, far: 30 };
 export const HP_LIGHT = { position: [-1.0, 1.6, 1.8] as [number, number, number], target: [0, 0.4, 0] as [number, number, number], extent: 1.3 };
-const css = (T3: typeof import("three"), n: number) => new T3.Color(n).getStyle();
 
 interface Layer { set(s: HpSceneState, t: number): void; dispose(): void }
 
@@ -37,7 +36,8 @@ function makeLayer(kit: Kit): Layer {
   const { THREE: T3, materials: M } = kit;
   const tracked: T.Object3D[] = [];
   const wrapped: Kit = { ...kit, see: (o, order) => { tracked.push(o); return kit.see(o, order); } };
-  const P = makeParts(wrapped);
+  //  overlay: the thermometers, dials, valve, caps and arrows stay drawn in the schematic view (they were painted over by its backdrop)
+  const P = makeParts(wrapped, { overlay: true });
   const steel = M.steel();
   const liquidMats: { m: T.MeshPhysicalMaterial; of: (s: HpSceneState) => number }[] = [];
   const vapourMats: { m: T.MeshStandardMaterial; of: (s: HpSceneState) => number }[] = [];
@@ -81,6 +81,7 @@ function makeLayer(kit: Kit): Layer {
     const cores: { v: T.Mesh; l: T.Mesh }[] = [];
     for (let i = 0; i + 1 < path.length; i++) {
       const sk = along(path[i]!, path[i + 1]!, D.pipeR * 1.35, M.glassSkin("tube"), 10); sk.castShadow = false;
+      kit.schematicTwin(sk, { fill: 0xb8c4cc, alpha: 1, order: 25 });  //  the pipe stays drawn (flat grey, outlined) in the schematic view
       cores.push({ v: along(path[i]!, path[i + 1]!, D.pipeR, vm, 3), l: along(path[i]!, path[i + 1]!, D.pipeR, lm, 3) });
     }
     return { n, path, cores };
@@ -100,10 +101,10 @@ function makeLayer(kit: Kit): Layer {
   });
   for (const sx of [-1, 1]) { const cap = P.mesh(new T3.CylinderGeometry(cc.r + 0.006, cc.r + 0.006, 0.014, 40), steel, cc.x + sx * cc.len / 2, cc.y, 0); cap.rotation.z = Math.PI / 2; P.addOpaque(cap); }
   const shaft = P.mesh(new T3.CylinderGeometry(0.012, 0.012, cc.len + 0.2, 16), steel, cc.x + 0.1, cc.y, 0); shaft.rotation.z = Math.PI / 2; P.addOpaque(shaft);
-  const rotor = new T3.Group(); rotor.position.set(cc.x, cc.y, 0); kit.scene.add(rotor); P.objs.push(rotor);
+  const rotor = new T3.Group(); rotor.position.set(cc.x, cc.y, 0);
   const vane = P.keep(new T3.BoxGeometry(0.012, cc.r * 1.5, 0.014));
   for (let i = 0; i < 8; i++) { const v = new T3.Mesh(vane, steel); v.rotation.x = (i / 8) * Math.PI * 2; v.position.set(((i % 4) - 1.5) * 0.04, 0, 0); v.castShadow = true; rotor.add(v); }
-  const hub = new T3.Mesh(P.keep(new T3.CylinderGeometry(0.02, 0.02, cc.len * 0.9, 20)), steel); hub.rotation.z = Math.PI / 2; rotor.add(hub);
+  const hub = new T3.Mesh(P.keep(new T3.CylinderGeometry(0.02, 0.02, cc.len * 0.9, 20)), steel); hub.rotation.z = Math.PI / 2; rotor.add(hub); P.addOpaque(rotor);
 
   //  beads and mist
   const bead = P.keep(new T3.IcosahedronGeometry(1, kit.tier.bubbleDetail));
@@ -121,20 +122,7 @@ function makeLayer(kit: Kit): Layer {
   const mark = P.mesh(markGeo, P.keep(new T3.MeshBasicMaterial({ color: 0x0b7285, toneMapped: false })), 0.5, 0.7, -0.03, false); P.addOpaque(mark);
 
   //  labels: a canvas plane that redraws only when its text changes
-  const label = (x: number, y: number, w: number) => {
-    const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * 0.17);
-    const tex = P.keep(new T3.CanvasTexture(cv)); tex.colorSpace = T3.SRGBColorSpace;
-    const m = P.keep(new T3.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true }));
-    const pl = P.mesh(new T3.PlaneGeometry(w, w * 0.17), m, x, y, 0.03, false); P.addOpaque(pl);
-    let last = "";
-    return { plane: pl, set(text: string) {
-      if (text === last) return; last = text;
-      const g = cv.getContext("2d")!; g.clearRect(0, 0, cv.width, cv.height);
-      g.fillStyle = css(T3, 0xf4f2ec); g.globalAlpha = 0.85; g.fillRect(0, 0, cv.width, cv.height); g.globalAlpha = 1;
-      g.fillStyle = css(T3, 0x1b2430); g.font = "700 40px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, cv.width / 2, cv.height / 2);
-      tex.needsUpdate = true;
-    } };
-  };
+  const label = (x: number, y: number, w: number) => buildLabel(wrapped, P, x, y, w);
   const stateLab = [label(-0.5, 0.92, 0.3), label(-0.37, 0.41, 0.26), label(0.37, 0.41, 0.26), label(0.5, 0.92, 0.3)];
   const isenLab = label(0.76, 0.8, 0.3);
   const arrowQe = label(0.0, 0.03, 0.3), arrowQc = label(-0.25, 0.96, 0.3), arrowW = label(0.86, 0.55, 0.3);
@@ -142,9 +130,10 @@ function makeLayer(kit: Kit): Layer {
   //  energy arrows: a shaft and a head of unit size, scaled to the width of ONE scale
   const arrow = (rot: number, x: number, y: number, color: number) => {
     const m = P.keep(new T3.MeshBasicMaterial({ color, toneMapped: false }));
-    const g = new T3.Group(); g.position.set(x, y, 0.02); g.rotation.z = rot; kit.scene.add(g); P.objs.push(g);
+    const g = new T3.Group(); g.position.set(x, y, 0.02); g.rotation.z = rot;
     const sh = new T3.Mesh(P.keep(new T3.BoxGeometry(1, 0.1, 0.4)), m); sh.position.y = 0.05; g.add(sh);
     const hd = new T3.Mesh(P.keep(new T3.ConeGeometry(1.0, 0.05, 4)), m); hd.position.y = 0.125; g.add(hd);
+    P.addOpaque(g);
     return (w: number) => { sh.scale.x = w; hd.scale.set(w * 1.8, 1, w * 0.8); sh.scale.z = w; };
   };
   const arrQe = arrow(0, -0.25, 0.04, 0x2b6cb0), arrQc = arrow(0, -0.25, D.cond.y + D.cond.r + 0.02, 0xc0392b), arrWk = arrow(Math.PI / 2, 0.95, D.comp.y, 0x1b2430);

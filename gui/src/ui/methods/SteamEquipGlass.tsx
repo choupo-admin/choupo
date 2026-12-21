@@ -1,16 +1,17 @@
 // Copyright (C) 2026 Vítor Geraldes
 // SPDX-License-Identifier: GPL-3.0-or-later
-/*  The glass views of the chapter `steam-cycle-equipment` (C1005 S3): the boiler,
- *  the surface condenser on pure steam and the condenser with air in the steam.
+/*  The glass views of the chapter `steam-cycle-equipment` (C1005 S3, S4): the boiler,
+ *  the surface condenser on pure steam, the condenser with air in the steam and the deaerator.
  *  Each takes the chapter's knobs, reads a row of the recorded table through
  *  experiments/steamEquip3d/steamEquipScene.ts and mounts the lazy scene.  The
- *  crossed boiler row is reached only through an explicit switch, labelled.
+ *  crossed boiler row is reached only through an explicit switch, labelled.  S4 adds
+ *  the deaerator (the steam-flow knob picks a recorded run of deaerator01_single_stage).
  */
 import { lazy, Suspense, useState } from "react";
 import { Box, SegmentedControl, Text } from "@mantine/core";
 import type { Knobs } from "./SteamCycleEquipmentTool.js";
 import {
-  boilerCard, boilerState, boilerView, condenserACard, condenserARow, condenserAState, condenserBCard, condenserBRow, condenserBState,
+  boilerCard, boilerState, boilerView, condenserACard, condenserARow, condenserAState, condenserBCard, condenserBRow, condenserBState, deaeratorCard, deaeratorRowFor, deaeratorState,
 } from "./experiments/steamEquip3d/steamEquipScene.js";
 
 const SteamEquip3D = lazy(() => import("./experiments/steamEquip3d/SteamEquip3D.js"));
@@ -46,6 +47,16 @@ export function CondenserBGlass({ k, frozenTime }: { k: Knobs; frozenTime?: numb
     <Box data-glass="condenserB"><Suspense fallback={null}>
       <SteamEquip3D kind="condenserB" state={condenserBState(r)} card={condenserBCard(r)} title="Condenser with air in the steam" frozenTime={frozenTime}
         fallback={<Text size="xs">The glass view needs WebGL2; the table carries the same rows.</Text>} />
+    </Suspense></Box>
+  );
+}
+export function DeaeratorGlass({ k, frozenTime }: { k: Knobs; frozenTime?: number }): JSX.Element | null {
+  const r = deaeratorRowFor(k.steam);
+  if (!r) return <Text size="sm" data-glass="none">The engine stops at this steam flow; the deaerator's table holds its rows.</Text>;
+  return (
+    <Box data-glass="deaerator"><Suspense fallback={null}>
+      <SteamEquip3D kind="deaerator" state={deaeratorState(r)} card={deaeratorCard(r)} title="Deaerator, recorded run" frozenTime={frozenTime}
+        fallback={<Text size="xs">The glass view needs WebGL2; the table above carries the same rows.</Text>} />
     </Suspense></Box>
   );
 }

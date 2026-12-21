@@ -35,11 +35,15 @@ export interface SceneLayoutProps<S extends NumRecord> {
   frozenTime?: number;
   /** more content in the card (a badge, a table) */
   cardExtra?: ReactNode;
+  /** extra attributes on the layout element (a `data-kind` the tests read) */
+  attrs?: Record<string, string>;
+  /** card width in px (default 260) */
+  cardWidth?: number;
 }
 
 export function SceneLayout<S extends NumRecord>(p: SceneLayoutProps<S>): JSX.Element {
   const card = (
-    <Paper p="xs" withBorder shadow="xs" style={{ flex: "0 0 260px", maxWidth: "100%", alignSelf: "flex-start", background: "var(--mantine-color-body)" }} data-testid={`${p.id}-card`}>
+    <Paper p="xs" withBorder shadow="xs" style={{ flex: `0 0 ${p.cardWidth ?? 260}px`, maxWidth: "100%", alignSelf: "flex-start", background: "var(--mantine-color-body)" }} data-testid={`${p.id}-card`}>
       <Text size="sm" fw={600}>{p.title}</Text>
       {p.rows.map((r) => <Text size="xs" key={r.label}>{r.label}: {r.value}</Text>)}
       {p.cardExtra}
@@ -48,7 +52,7 @@ export function SceneLayout<S extends NumRecord>(p: SceneLayoutProps<S>): JSX.El
   );
   //  the card is a SIBLING of the scene, never inside its overlay: beside it on a wide screen, below it on a phone
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start", padding: "0 16px" }} data-testid={`${p.id}-layout`}>
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start", padding: "0 16px" }} data-testid={`${p.id}-layout`} {...p.attrs}>
       <div style={{ flex: "1 1 520px", minWidth: 0 }} data-testid={`${p.id}-scene`}>
         <GlassLabView build={p.build} state={p.state} room={p.room} soundMap={p.soundMap} camera={p.camera} light={p.light}
           fallback={p.fallback} height={p.height ?? 480} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} onPick={p.onPick}

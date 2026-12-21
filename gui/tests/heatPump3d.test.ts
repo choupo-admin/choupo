@@ -215,3 +215,33 @@ describe("one quantity, one value; engine and drawing are named", () => {
     expect(html).toContain("same run as a drawing");
   });
 });
+
+describe("schematic view keeps the instruments, arrows and pipes (2026-12-21)", () => {
+  it("makeParts({overlay}) marks every mesh it adds transparent at a render order after the schematic backdrop (-1)", async () => {
+    const THREE = await import("three");
+    const { makeParts, OVERLAY_ORDER } = await import("../src/ui/methods/experiments/glass3dParts.js");
+    const scene = new THREE.Scene();
+    const kit = { THREE, scene } as never;
+    const P = makeParts(kit, { overlay: true });
+    const g = new THREE.Group();
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xff0000 })));
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x00ff00 })));
+    P.addOpaque(g);
+    P.addOpaque(P.mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial()));
+    const meshes: import("three").Mesh[] = [];
+    scene.traverse((o) => { if ((o as import("three").Mesh).isMesh) meshes.push(o as import("three").Mesh); });
+    expect(meshes.length).toBe(3);
+    for (const m of meshes) { expect(m.renderOrder).toBeGreaterThanOrEqual(OVERLAY_ORDER); expect((m.material as import("three").Material).transparent).toBe(true); }
+    expect(OVERLAY_ORDER).toBeGreaterThan(-1);
+    //  without the option a plain opaque part stays opaque (other scenes are unchanged)
+    const scene2 = new THREE.Scene(), P2 = makeParts({ THREE, scene: scene2 } as never);
+    P2.addOpaque(P2.mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial()));
+    scene2.traverse((o) => { const m = o as import("three").Mesh; if (m.isMesh) expect((m.material as import("three").Material).transparent).toBe(false); });
+  });
+  it("the heat-pump scene adds every non-glass object through the parts kit (no direct scene.add) and gives the pipes a schematic twin", () => {
+    const src = readFileSync(join(HERE, "../src/ui/methods/experiments/heatPump3d/HeatPump3D.tsx"), "utf8");
+    expect(src).toContain("makeParts(wrapped, { overlay: true })");
+    expect(src).not.toMatch(/kit\.scene\.add\(/);
+    expect(src).toMatch(/kit\.schematicTwin\(sk/);
+  });
+});
