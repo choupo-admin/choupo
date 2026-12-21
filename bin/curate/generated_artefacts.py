@@ -329,6 +329,11 @@ ENTRIES = [
        [PY, "bin/curate/c633_davies_rows.py", "--check"], "build",
        note="C633 criterion 6 (A7, D3): one recorded native run of bjerrum01_carbonate_pH with the chloride of four "
             "acid beakers changed; the activity coefficients Example 7 of the chapter bjerrum reads; needs the built engine"),
+    _e("gasLineRecorded", ["gui/src/ui/methods/gasLineRecorded.json"],
+       [PY, "bin/curate/c633_gasline_rows.py"],
+       [PY, "bin/curate/c633_gasline_rows.py", "--check"], "build",
+       note="C633 criterion 6 (A5): recorded native runs of pipe09_isothermal_gas_line at four flows and five lengths "
+            "each; the outlet pressures and choking lengths the page's profile is held to; needs the built engine"),
     _e("heatPumpFixtures", ["gui/tests/fixtures/c776_heatpump_base.json", "gui/tests/fixtures/c776_heatpump_runs.json",
                             "gui/tests/fixtures/c776_heatpump_corners.json", "gui/tests/fixtures/c776_coldfromheat_water.json"],
        [PY, "bin/curate/c776_heatpump_fixtures.py"],
