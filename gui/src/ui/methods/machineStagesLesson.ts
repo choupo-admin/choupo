@@ -26,7 +26,7 @@
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Every value the page shows is
   a row of machineStagesTable.json (read through machineStagesFacts.ts and
   machineStagesChapterFacts.ts); sums and quotients are page arithmetic.
-  NOT LIVE: status `planned` until the glass scene (slice S3b).  Quiz: machineStagesQuiz.ts;
+  Live since 2026-12-21.  Quiz: machineStagesQuiz.ts;
   problems: MachineStagesTool.tsx, rows from machineStagesChapterFacts.ts (slice S2b).
 \*---------------------------------------------------------------------------*/
 

@@ -27,7 +27,7 @@
   the same instance (origin: page, a generated table).  The engine certifies
   each run it converges as a KKT point and prints no bound.  The chapter
   never lets the word of an engine row carry a claim about the whole problem.
-  NOT LIVE: status `planned` until the architect has seen the page.
+  Live since 2026-12-21.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";

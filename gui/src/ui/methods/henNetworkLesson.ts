@@ -24,7 +24,7 @@
 
   EVERY NUMBER is a golden row of hen01_four_stream_mer or hen02_cross_pinch
   (henNetworkFacts.ts); the counts, the CP rule and the crossing heat are the
-  page's arithmetic on them.  NOT LIVE: status `planned`.
+  page's arithmetic on them.  Live since 2026-12-21.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
