@@ -38,9 +38,9 @@
   that leaves is the 0.5 kmol/h in the water product (3.1 mol %).
 
   EXTRACTIVE COLUMN.  40 stages, R = 1.5, 1.01325 bar, `model fullMESH`
-  (two feeds: solvent on stage 3, mixture on stage 28).  Condenser -2358 kW,
-  reboiler 2850 kW.  RECOVERY COLUMN: 20 stages, feed stage 10, R = 2.0;
-  condenser -570 kW, reboiler 780 kW; the bottoms are 100 % EG at 470.5 K.
+  (two feeds: solvent on stage 3, mixture on stage 28).  Condenser -2320 kW,
+  reboiler 2817 kW.  RECOVERY COLUMN: 20 stages, feed stage 10, R = 2.0;
+  condenser -570 kW, reboiler 779 kW; the bottoms are 100 % EG at 470.5 K.
   SOLVENT COOLER: a `phaseChanger` with `outletT 360 K` (the duty, -676 kW, is
   the result; Choupo's heater takes a duty, so the temperature specification
   is the phaseChanger's, as the acetone plant's vaporiser does).
@@ -51,8 +51,8 @@
   the announcement is the engine's convergence aid, never silent.  Recycle:
   converged in 3 Wegstein iterations.  Closures printed by the run: mass
   100.000 %, worst element 0.0000 %, plant-boundary first law residual
-  at round-off.  Both columns are the full MESH: the reboiler duty (2850.48 and
-  780.35 kW) equals the reboiler's own envelope on the stage traffic (the run
+  at round-off.  Both columns are the full MESH: the reboiler duty (2816.80 and
+  779.21 kW) equals the reboiler's own envelope on the stage traffic (the run
   prints it as VERIFIED by a second route).  On the records before 2026-12-19
   the CMO model gave 2878.28 kW for the extractive reboiler against the
   MESH's 2878.78 (right to 0.02 %), but its envelope on CMO traffic
@@ -62,7 +62,7 @@
   WHAT IT DOES NOT CLAIM.  The glycol/ethanol and glycol/water pairs are
   Choupo's auto-promoted regressed NRTL records (reviewStatus autoPromoted,
   no human review; water/EG grade SEVERE (max bubble-T deviation 2.49 K), ethanol/EG grade
-  `warning` (1.43 K max, rms 0.38 K), both in-sample bubble-T fits, so the
+  `warning` (its figures are in the README), both in-sample bubble-T fits, so the
   solvent ratio is INDICATIVE; the EG vapour-pressure
   Antoine window is 433-647 K and the case evaluates it down to 298 K
   (announced by the run as extrapolated; EG is non-volatile there).  The

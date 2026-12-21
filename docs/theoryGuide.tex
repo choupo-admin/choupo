@@ -34169,9 +34169,9 @@ cold reflux to its temperature.
 
 \paragraph{Not all of column14's 1.21 is subcooling.}  It is tempting to read
 $L_1/(R\,D) = 1.2108$ as the cold reflux alone.  It is not.  The same ratio
-is already $0.980499$ on a column whose reflux returns at its bubble point,
+is already $0.981747$ on a column whose reflux returns at its bubble point,
 that is, at \emph{zero} subcooling (\file{column34\_subcooled\_reflux\_limit},
-$T_{\text{bub}} - T_R = 4\times10^{-10}$~K).  The reason is that the latent
+$T_{\text{bub}} - T_R = 1\times10^{-10}$~K).  The reason is that the latent
 heat of the mixture is not the same on every tray, so the vapour that
 condenses on one tray is not exactly replaced by the vapour that boils on the
 next: the molar flows $L_j$ and $V_j$ drift from stage to stage.  That drift
@@ -34182,7 +34182,7 @@ $\varphi$ carries the subcooling only).  So on column14 the full MESH's
 $1.2108$ is the sum of two effects, the subcooling and this variation of the
 latent heat, and only the first is removed by returning the reflux at its
 bubble point.  Compare the numbers: Wang--Henke $1.20918$, full MESH $1.21078$
-(subcooled by 26.40~K), full MESH $0.980499$ (not subcooled, other column).
+(subcooled by 26.40~K), full MESH $0.981747$ (not subcooled, other column).
 The ratio $1$ would be constant molal overflow with a saturated reflux; the
 distance of the last number from $1$ is the latent-heat effect alone.
 
