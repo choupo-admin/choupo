@@ -100,6 +100,10 @@ export const CASE_FILES = import.meta.glob(
     // The interior a case DECLARES is NOT excluded, and that is the point: it
     // lives in `0/internalStates/<SECTOR>/<unit>`, it is tracked, it is a case INPUT,
     // and the browser must read it exactly as the native run does.
+    // postProcessing/ is RUN OUTPUT (the views a run writes, with their
+    // views.index): gitignored, never a case input.  A gate or a test that runs
+    // a case in the tree leaves it there, and it must not reach the bundle.
+    "!../../../tutorials/**/postProcessing/**",
     "!../../../tutorials/**/.build/**",
     "!../../../tutorials/**/log.*",
     // Solver-generated CSVs, by the SAME rule `.gitignore` uses for them:
