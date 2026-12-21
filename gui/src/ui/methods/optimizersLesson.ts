@@ -1119,9 +1119,9 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
     n: 20,
     title: "What a mixed-integer nonlinear program is",
     defines: [
-      { id: "mixed-integer-program", name: "mixed-integer nonlinear program",
+      { id: "mixed-integer-program", name: "Mixed-integer nonlinear program",
         terms: ["mixed-integer nonlinear program", "mixed-integer nonlinear programme", "mixed-integer program", "MINLP"] },
-      { id: "integer-variable", name: "integer variable",
+      { id: "integer-variable", name: "Integer variable",
         terms: ["integer variable", "integer variables", "integer decision", "integer decisions"] },
     ],
     body: "A mixed-integer nonlinear program (MINLP) is an optimisation whose decision vector holds two kinds of entries, continuous variables and integer variables, tied by nonlinear equations.  "
@@ -1168,8 +1168,8 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
     n: 22,
     title: "A continuous stand-in: the relaxation",
     defines: [
-      { id: "continuous-relaxation", name: "continuous relaxation",
-        terms: ["continuous relaxation", "relaxed problem", "relaxed optimum"] },
+      { id: "continuous-relaxation", name: "Continuous relaxation",
+        terms: ["continuous relaxation", "relaxed problem"] },
     ],
     body: "A continuous relaxation replaces the integer by continuous variables of a larger, different problem whose integer corners are the real columns.  "
       + "It never simulates a fractional column of the original model: it simulates a superstructure with split streams, each of which could be built.  "
@@ -1185,12 +1185,12 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
     n: 23,
     title: "Searching several integer variables",
     defines: [
-      { id: "integer-enumeration", name: "exhaustive enumeration", terms: ["exhaustive enumeration", "integer enumeration"] },
-      { id: "integer-neighbourhood", name: "integer neighbourhood",
+      { id: "integer-enumeration", name: "Exhaustive enumeration", terms: ["exhaustive enumeration", "integer enumeration"] },
+      { id: "integer-neighbourhood", name: "Integer neighbourhood",
         terms: ["integer neighbourhood", "integer neighbourhoods", "neighbourhood of ordinary columns"] },
     ],
     body: "Exhaustive enumeration and the search of an integer neighbourhood are the two ends of the choice: the first solves the continuous problem once for every combination of the integers, the second only for the combinations next to a point already in hand.  "
-      + "Between them stand a relaxation followed by rounding to neighbours and a surrogate that rounds before each simulation; branch and bound and outer approximation are the two families of the literature that carry bounds.  "
+      + "Between them stand a relaxation followed by rounding to neighbours and a surrogate that rounds before each simulation; {@branch-and-bound|branch and bound} and outer approximation are the two families of the literature that carry bounds.  "
       + "The table under this step gives, for each family, what it evaluates, what it costs in simulations, what its end states and where the engine runs it.  "
       + `The cost separates them.  With p integer variables of ${BOX6} values each, the exhaustive product costs ${BOX6} to the power p inner optimisations: ${[1, 2, 3].map((p) => integerCosts(p, BOX6).product).join(", ")} for one, two and three variables.  `
       + `A neighbourhood of radius one on the integer lattice has 3 to the power p, less one, neighbours: ${[1, 2, 3].map((p) => integerCosts(p, BOX6).neighbours).join(", ")}.  `
@@ -1238,8 +1238,8 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
     n: 25,
     title: "What the end of a run certifies",
     defines: [
-      { id: "global-optimum", name: "global optimum", terms: ["global optimum", "global minimum", "globally optimal"] },
-      { id: "local-optimum", name: "local optimum", terms: ["local optimum", "local minimum", "local optima"] },
+      { id: "global-optimum", name: "Global optimum", terms: ["global optimum", "global minimum", "globally optimal"] },
+      { id: "local-optimum", name: "Local optimum", terms: ["local optimum", "local minimum", "local optima"] },
     ],
     body: "A global optimum and a local optimum are different statements, and the end of a run makes one of three, in order of strength.  "
       + "The first, a global optimum, needs the whole integer space exhausted with each continuous subproblem solved to its own global optimum, or a bounding method on a convex problem.  A column's equations are nonconvex, "

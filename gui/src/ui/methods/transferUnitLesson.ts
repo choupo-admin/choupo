@@ -75,7 +75,7 @@ export const TRANSFER_UNIT_STEPS: readonly LessonStep[] = [
     title: "Differential balance and the transfer unit",
     defines: [
       { id: "transfer-unit", name: "Transfer unit",
-        terms: ["transfer unit", "transfer units", "H_OG", "N_OG"] },
+        terms: ["transfer unit", "transfer units", "H_OG", "N_OG"], not: ["heat transfer units"] },
     ],
     body: "In a slice \\(\\mathrm{d}z\\) of packing the gas loses solute to the liquid at "
       + "the overall rate \\(K_y a\\,(y - y^*)\\) per unit volume of bed, with the driving "

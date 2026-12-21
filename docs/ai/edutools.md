@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 165 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 171 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -35,6 +35,8 @@ State, laws and properties; the equations of state, phase and chemical equilibri
 - Gibbs energy and chemical potential (`gibbs-chemical-potential`, C): Gibbs energy as the potential at fixed T and P; chemical potential.
 - States of a pure fluid (`pure-fluid-states`, C): Saturation line, quality, lever rule and latent heat of water.
 - Electricity from heat: the steam cycle (`rankine-cycle`, I): Boiler, turbine, condenser and pump: the steam cycle on the T-s diagram.
+- Stages (`machine-stages`, C): Compressor and turbine split into stages, with and without cooling.
+- Boiler, condenser, deaerator (`steam-cycle-equipment`, C): Boiler, condenser and deaerator read as flowsheets of recorded runs.
 - How a heat pump works (`heat-pump-cycle`, I): Why a change of pressure moves heat uphill, and what it costs.
 - Cold from heat (`cold-from-heat`, I): Steam can make cold: absorption, the steam jet, and their costs.
 - Roots of a cubic equation of state (`two-roots`, C): Roots of a cubic equation of state: spinodals, saturation, the engine's root.
@@ -122,6 +124,7 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Batch distillation (Rayleigh) (`rayleigh`, C): Rayleigh equation for a batch still, graphical and rectified.
 - Steam distillation (`steam-distillation`, C): Two immiscible liquids boil where their vapour pressures add up.
 - Equilibrium-stage and rate-based column models (`equilibrium-or-rate-based`, A): Tray efficiency, HETP and the rate-based model of a column.
+- Hardware (`stages-to-hardware`, C): The decisions that turn a stage model into a real column.
 - Residue curve maps (azeotropic and extractive distillation) (`residue-curves`, A): Map where a boiling ternary goes and which products a column reaches.
 - A network of columns (`column-network`, A): Column sequences and plants with a recycle, on two recorded plants.
 - Case study (`column-case-study`, C): One measured butane splitter, from the feed to the money.
@@ -159,6 +162,8 @@ From the product and the capacity to the route, the integration and the investme
 - Screening routes to a product (methanol) (`route-screening`, C): Screening routes to a product, cheapest filter first.
 - Heating and cooling utilities (`utilities-heat-quality`, C): Utility levels, the level each duty takes, and the work of cold.
 - Pinch analysis (`pinch-composite`, C): Composite curves, the problem table and the minimum hot and cold utility.
+- From targets to a network (`heat-exchanger-network`, A): From pinch targets to a network that meets them.
+- Fresh water and reuse (`water-network`, A): Least fresh water of operations with a fixed load.
 - Not the villain (`column-exergy-heat-pump`, C): Where a column's exergy goes, and what a heat pump saves.
 - From the calculated to the bought (`calculated-to-bought`, C): Margin and stock between a calculated size and a bought one.
 - Materials of construction, seals and gaskets (`materials`, C): Materials of construction, seals and gaskets: wall and cost in each material.
@@ -218,6 +223,7 @@ From equations and measurements to a verifiable result: property data, regressio
 - Quadratic programming with constraints (active set) (`active-set-qp`, A): The working set of a constrained quadratic programme, and its multipliers.
 - Quasi-Newton methods: DFP and BFGS (`quasi-newton`, A): How an optimiser learns curvature from its steps: DFP and BFGS.
 - Optimisation of a flowsheet (`optimizers`, A): Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices.
+- Local optima and a bound (`global-optimisation`, A): Local optima of a blend, and the bound that closes the gap.
 - Interior-point method: barrier, filter and restoration (`interior-point`, A): Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.
 
 ### Reference shelf
@@ -232,7 +238,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 
 - How Choupo works (`how-choupo-works`): `case-assembly`, `run-log`, `logic-and-measurement`.
 - State, laws and properties (`thermodynamics`): `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`, `gibbs-chemical-potential`.
-- Pure substances and cycles (`pure-fluids-cycles`): `pure-fluid-states`, `rankine-cycle`, `heat-pump-cycle`, `cold-from-heat`.
+- Pure substances and cycles (`pure-fluids-cycles`): `pure-fluid-states`, `rankine-cycle`, `machine-stages`, `steam-cycle-equipment`, `heat-pump-cycle`, `cold-from-heat`.
 - Equations of state (`equations-of-state`): `two-roots`, `pcsaft-theory`.
 - Phase equilibrium (`phase-equilibrium`): `phases-in-contact`, `how-many-phases`, `sle-pair`.
 - Liquid-mixture models (`mixtures`): `mixture-equilibrium`, `four-ways-mixture`, `local-composition`, `unifac-theory`, `cosmo-sac-theory`, `solvent-mixture`, `solvent-screen`, `database-to-parameters`, `fitted-model-limits`.
@@ -243,12 +249,12 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - 4. Reaction engineering (`reactors`): `reactor-balances`, `how-do-we-know-k`, `levenspiel`, `reactor-ladder`, `approach-to-equilibrium`, `limiting-reactant`, `vanheerden`, `thiele`, `methane-assembly`.
 - Fluid movement (`pressure-and-flow`): `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.
 - Heating and cooling (`heat`): `heat-between-two-streams`, `entu`, `merkel`.
-- Distillation (`distillation`): `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `reboiler-condenser-choice`, `feed-stage`, `rayleigh`, `steam-distillation`, `equilibrium-or-rate-based`, `residue-curves`, `column-network`, `column-case-study`.
+- Distillation (`distillation`): `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `reboiler-condenser-choice`, `feed-stage`, `rayleigh`, `steam-distillation`, `equilibrium-or-rate-based`, `stages-to-hardware`, `residue-curves`, `column-network`, `column-case-study`.
 - Absorption and extraction (`absorption-extraction`): `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `packing-correlations`, `hunter-nash`.
 - Adsorption (`adsorption`): `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `glass-adsorber`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
 - Drying (`drying`): `drying-balance`, `psychro`, `equilibrium-moisture`, `drying`, `dryer-selection`, `dryer-diagnosis`.
 - Membranes (`membranes`): `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
-- Energy integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`, `column-exergy-heat-pump`.
+- Energy and water integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`, `heat-exchanger-network`, `water-network`, `column-exergy-heat-pump`.
 - Layout and materials (`layout-materials`): `materials`, `plant-layout`, `gmp-layout`.
 - Costs and risk (`economics`): `economics-from-zero`, `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `chemical-competition`, `patent-expiry`, `ip-strategy`, `sines-pta`.
 - Loops (`control-loops`): `loop-placement`, `column-control`.
@@ -258,4 +264,4 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Regression and validation (`regression-validation`): `least-squares`, `sentence-to-decision`, `choosing-a-model`.
 - Algebraic and differential equations (`equations`): `linear-algebra-without-pain`, `stiff-chemistry`.
 - Flowsheets (`flowsheets`): `relaxation`, `wegstein`, `tear-streams`.
-- Optimisation (`optimisation`): `active-set-qp`, `quasi-newton`, `optimizers`, `interior-point`.
+- Optimisation (`optimisation`): `active-set-qp`, `quasi-newton`, `optimizers`, `global-optimisation`, `interior-point`.

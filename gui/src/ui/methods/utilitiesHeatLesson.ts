@@ -402,7 +402,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "product.  The neutral pH is therefore half of pK_w, and pK_w falls as the temperature rises, so the pH of "
       + "pure water is 7 at 25 °C only.  Water open to air takes up carbon dioxide and oxygen, and the engine's "
       + "{@speciation|speciation} of air-saturated water at 25 °C gives the pH that carbonic acid alone sets and the dissolved-oxygen "
-      + "molality that a deaerator removes.  Example 12 prints the rows.  The values are the engine's own and claim "
+      + "molality that a {@deaerator|deaerator} removes.  Example 12 prints the rows.  The values are the engine's own and claim "
       + "no measured anchor; limits on cation conductivity, oxygen and silica in boiler water belong to a boiler-water "
       + "standard and are not given here.",
     formula: String.raw`\mathrm{pH}_\mathrm{neutral} = \tfrac{1}{2}\,\mathrm{p}K_\mathrm{w}`,

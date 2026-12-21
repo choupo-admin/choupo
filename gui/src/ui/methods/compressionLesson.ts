@@ -104,7 +104,7 @@ export const COMPRESSION_STEPS: readonly LessonStep[] = [
       + "efficiency of 0.75; only its two end states are computed, and the line between them is drawn "
       + "straight.  The solid line is the staged design: each rising branch is a polytropic section "
       + "between the two states the design sheet prints, drawn as \\(T = T_1 (P/P_1)^{(n-1)/n}\\) with that "
-      + "section's exponent; each falling branch is an intercooler, which returns the gas to the suction "
+      + "section's exponent; each falling branch is an {@intercooling|intercooler}, which returns the gas to the suction "
       + "temperature and loses a little pressure.  The horizontal line is the limit on the discharge "
       + "temperature of a section.  The three controls set the suction temperature, the discharge pressure "
       + "and that limit; each change is written into the case and the engine solves it again.  The gas is "

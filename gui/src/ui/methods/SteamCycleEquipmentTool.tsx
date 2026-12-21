@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   SteamCycleEquipmentTool -- the chapter "Inside the boiler, the condensers and
   the deaerator" (tool id `steam-cycle-equipment`; BACKLOG C1005, slice S2: no 3D
-  scene, status planned), in the handbook form (lessonDocument.tsx).
+  scene, status live since 2026-12-21), in the handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: read three machines of the steam cycle as the
   flowsheets of units the engine already solves, and see what their duties,

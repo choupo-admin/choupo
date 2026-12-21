@@ -90,9 +90,9 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
     n: 28,
     title: "Complementarity read on a run",
     defines: [
-      { id: "complementary-slackness", name: "complementary slackness",
+      { id: "complementary-slackness", name: "Complementary slackness",
         terms: ["complementary slackness", "complementarity condition", "complementarity conditions"] },
-      { id: "active-constraint", name: "active constraint",
+      { id: "active-constraint", name: "Active constraint",
         terms: ["active constraint", "active constraints"] },
     ],
     body: `Complementary slackness, the complementarity condition, pairs each inequality with its multiplier: either the row is slack and its multiplier is zero, or the multiplier is positive and the row holds with equality.  `
@@ -111,7 +111,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
     n: 29,
     title: "Stationarity as a vector sum",
     defines: [
-      { id: "stationarity-condition", name: "stationarity condition",
+      { id: "stationarity-condition", name: "Stationarity condition",
         terms: ["stationarity condition", "stationarity conditions"] },
     ],
     body: `The stationarity condition is a balance of forces: the gradient of the objective is cancelled by the gradients of the active rows, each weighted by its multiplier.  `

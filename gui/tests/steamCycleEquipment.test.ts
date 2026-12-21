@@ -25,7 +25,7 @@
     (c) the quiz keys equal the rows and the predictions agree with them;
     (d) the page renders, every repeated number is the same row, the banner of the
         drawings is on the page;
-    (e) the wiring: the registry entry exists and is not live.
+    (e) the wiring: the registry entry exists and is live.
 \*---------------------------------------------------------------------------*/
 
 import { createElement } from "react";
@@ -208,10 +208,10 @@ describe("(d) one quantity, one value, and the page renders", () => {
 });
 
 describe("(e) the wiring", () => {
-  it("the registry entry exists and is not live", () => {
+  it("the registry entry exists and is live", () => {
     const e = METHOD_TOOLS.find((m) => m.id === "steam-cycle-equipment");
     expect(e).toBeDefined();
-    expect(e?.status).toBe("planned");
+    expect(e?.status).toBe("live");
     expect(e?.theory).toBe("sec:steam-cycle-equipment");
   });
 });

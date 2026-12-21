@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   GlobalOptimisationTool -- the chapter "Several local optima, and a bound that
   closes the gap" (tool id `global-optimisation`; BACKLOG C1012, slice S4;
-  status planned), in the handbook form (lessonDocument.tsx).
+  status live since 2026-12-21), in the handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: see two certified engine answers of one blend, the
   engine's own sentence for the starts that stop, and the bound the page

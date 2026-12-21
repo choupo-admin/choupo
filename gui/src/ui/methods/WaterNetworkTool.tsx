@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   WaterNetworkTool -- the chapter "How little fresh water" (tool id
-  `water-network`; BACKLOG C1012, slice S6; status planned), handbook form.
+  `water-network`; BACKLOG C1012, slice S6; status live since 2026-12-21), handbook form.
 
   THE TASK, in one sentence: see the least fresh water of three operations
   with a fixed contaminant load, and the network the engine finds against it.

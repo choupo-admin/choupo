@@ -21,8 +21,8 @@
   engine request R9 asks (absorption factor, equivalent height, liquid-film
   share: not in src); the two heuristic tables of the design note are in
   stagesToHardwareHeuristics.ts, from the pages read in
-  docs/reviews/2026-12-21-c755-s0-sources.md; the tool stays `planned` until
-  the owner's screen.
+  docs/reviews/2026-12-21-c755-s0-sources.md; the tool is `live` since
+  2026-12-21.
 
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Prose carries no figure of
   a run: the tables of the tool read gui/src/case/stagesToHardwareTable.json
@@ -77,8 +77,8 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "{@stream-specification|stream specification}.  The block of the case is shown below as the case file holds it.  "
       + "It names no diameter, no tray, no weir and no packing, and the column runs without any of them: the stage "
       + "model is a model of equilibrium and balances, and the iron is a second model that reads its results.  The "
-      + "second table shows the same column with the two blocks that describe hardware removed: it is solved at ideal "
-      + "stages, with an efficiency of one, and the engine prints no diameter because none was asked.",
+      + "second table shows the same column with the two blocks that describe hardware removed: it is solved at "
+      + "{@equilibrium-stage|ideal stages}, with an efficiency of one, and the engine prints no diameter because none was asked.",
     note: "What the model never asks is as important as what it does.  The designer who is not thinking of a tray can "
       + "still obtain the duties and the profile; what the hardware adds is the next four steps.",
     leadsTo: {
@@ -96,7 +96,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "reflux at which the separation is possible at all, with its {@composition-pinch|pinch} at the feed, and "
       + "a correlation of the two gives a count at the operating reflux.  The engine's shortcut column does this on "
       + "the products of the stage-by-stage column.  The table puts its three numbers beside the stages and the reflux "
-      + "of the rigorous column, and shows what the rigorous solve at ideal stages adds: the actual purity of the "
+      + "of the rigorous column, and shows what the rigorous solve at {@equilibrium-stage|ideal stages} adds: the actual {@purity|purity} of the "
       + "product at the stages and the reflux that were declared, and the duties.  The estimate sizes the problem; it "
       + "does not replace the solve, and where the two disagree the solve is the answer.",
     note: "The estimate is made on two key components.  A feed with more than two components that matter needs the "
@@ -171,7 +171,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "integrate the rate of transfer.  The result is not a number of trays but a height: the table shows a bed "
       + "of the engine's rate-based model and a packed absorber, with the block of each case as the file holds it, "
       + "the number of {@hetp|HETP} (the height that does the work of one theoretical stage) and the number of "
-      + "theoretical stages the bed provides, and for the absorber the transfer units and their height.  The bed of "
+      + "theoretical stages the bed provides, and for the absorber the {@transfer-unit|transfer units} and their height.  The bed of "
       + "the column is at total reflux, so its stages are not those of the splitter of Step 2, and the page does "
       + "not set the two side by side as one separation.",
     note: "A packed bed is rated like a tray column: the diameter and the height are declared, and the engine "
@@ -190,7 +190,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
     body: "A purity is a result, and a specification is a number the designer fixes; when the designer wants a "
       + "purity the column must be re-solved for the reflux that gives it.  The engine does this with an outer "
       + "driver of the type design specification: the case declares the numbers the engine may vary, each within "
-      + "bounds, and the targets it must reach, each with a tolerance, and the engine solves for the first so that "
+      + "bounds, and the targets it must reach, each with a {@convergence-criterion|tolerance}, and the engine solves for the first so that "
       + "the second hold.  The table shows the driver of the ethanol and water column of the design chapter, as "
       + "its file holds it, and the answer: the reflux ratio and the distillate rate that put both products on "
       + "specification, with the number of stages the case declares.  Releasing a declared number is the last "
@@ -232,7 +232,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
     title: "Fast reaction or slow: area or liquid volume",
     body: "When a gas reacts with the liquid inside the film that carries it, the {@hatta-number|Hatta number} says whether "
       + "the reaction is fast enough to be finished in the film.  The table shows the carbon dioxide and sodium hydroxide "
-      + "absorber: the engine reports the smallest and the largest Hatta number along the bed and the enhancement factor "
+      + "absorber: the engine reports the smallest and the largest Hatta number along the bed and the {@enhancement-factor|enhancement factor} "
       + "it applies at the same two places, and the page forms their quotient.  When the quotient is near one, the "
       + "enhancement is the film-limited value and what the device must buy is interfacial area.  The case beside it asks "
       + "for the slow regime, where the bulk liquid reacts and the volume of liquid counts; that case ends in the engine's "
@@ -252,7 +252,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       { id: "physical-and-chemical-absorption", name: "Physical and chemical absorption",
         terms: ["physical solvent", "chemical solvent", "physical absorption", "chemical absorption"] },
     ],
-    body: "Absorption is physical when the solvent only dissolves the gas, so that the recovery follows the solubility "
+    body: "Absorption is physical when the solvent only dissolves the gas, so that the {@recovery|recovery} follows the solubility "
       + "at the pressure of the gas (a physical solvent), and chemical when the solvent reacts with it, so that the "
       + "reaction in the film adds to the rate (a chemical solvent).  Three absorbers of the shipped cases show what the choice of solvent and device changes in the numbers the engine "
       + "returns.  Carbon dioxide in water under pressure in a structured bed gives a recovery that rests on the physical "
@@ -267,7 +267,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       tool: "kremser",
       toolLabel: "Stagewise absorption and stripping",
       stepTitle: "Absorption factor and stripping factor",
-      body: "That chapter gives the stage count of a stage absorber from the absorption factor.",
+      body: "That chapter gives the stage count of a stage absorber from the {@absorption-factor|absorption factor}.",
     },
   },
   {
@@ -276,7 +276,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
     body: "A packing is sold with a height that does the work of one theoretical stage, and the number is tempting: "
       + "multiply the stage count by it and the bed is designed.  The height of a transfer unit is a property of the "
       + "packing, the flows and the solute; the height of a stage is that height times a factor that depends on how "
-      + "the equilibrium line lies against the operating line, so it is equal to the height of a transfer unit only "
+      + "the equilibrium line lies against the {@operating-line|operating line}, so it is equal to the height of a transfer unit only "
       + "when the two lines have the same slope.  The table shows two shipped beds of the same packing, carbon dioxide "
       + "and ammonia in water at two liquid loads: the engine reports the height of a transfer unit, the number of "
       + "transfer units and the liquid-to-gas ratio, and the page forms their product, which is the bed height.  The "
@@ -362,7 +362,7 @@ export const STAGES_LIMITS: readonly { id: string; title: string; body: string }
     body: "The rules of Steps 8 and 10 are paraphrases of pages read on 2026-12-21.  The pages of Kister are from a scan "
       + "read by character recognition; the edition of the older section on gas absorption of Perry is inferred, "
       + "the copy read being that section alone; the pages of Levenspiel are those of a later reprint; Danckwerts was not obtainable "
-      + "and is not cited for any rule.  They are rules of thumb of those books, not results of the engine.",
+      + "and is not cited for any rule.  They are {@design-heuristic|rules of thumb} of those books, not results of the engine.",
   },
   {
     id: "page-arithmetic",

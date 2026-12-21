@@ -239,10 +239,10 @@ describe("(e3) the two heuristic tables: three fields a row", () => {
 });
 
 describe("(f) the wiring", () => {
-  it("the registry entry exists and is not live (go-live waits for the owner's screen)", () => {
+  it("the registry entry exists and is live", () => {
     const e = METHOD_TOOLS.find((m) => m.id === "stages-to-hardware");
     expect(e).toBeDefined();
-    expect(e?.status).toBe("planned");
+    expect(e?.status).toBe("live");
     expect(e?.theory).toBe("sec:stages-to-hardware");
   });
 });

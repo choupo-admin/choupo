@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   HeatExchangerNetworkTool -- the chapter "From targets to a network" (tool id
-  `heat-exchanger-network`; BACKLOG C1012, slice S5; status planned), in the
+  `heat-exchanger-network`; BACKLOG C1012, slice S5; status live since 2026-12-21), in the
   handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: read the pinch pass on a network that meets its
