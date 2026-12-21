@@ -22,7 +22,7 @@ propertyManifest
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "components/methanol.dat"  "a839408190a55d25f799bbf24bbe6f98b7fadbe390570d3223b2771b81b2ef4a";
-        "components/methylAcetate.dat"  "a8a7fae5eed65a96ac068487f120bbcc0046cdfda1baba5e0a94ce56b2f620d3";
+        "components/methylAcetate.dat"  "dcc8c7d515870eaeaa57636c3c264f2e41c6668723e73dc1ec15682986215700";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/NRTL/methanol-methylAcetate.dat"  "fc35c6eaad568944c12e56346f17f5342e21f4555e54efc2d86cff5214371ab3";
         "parameters/UNIFAC/groups.dat"  "0eba26d4d340d6207cb1cdef2c1c0e9ea7350d4e3052244185a991ad2bf0df76";
