@@ -571,19 +571,19 @@ DECLARED CHOICES (each inside Ullmann's window, p. 468): capacity 0.0373 kmol/s 
 \tutreadme{$\ast$ Steam at 11 bar, the steamMP header, not the 2.5 bar steamLP the first draft named, and not "4 bar". Ullmann says the heat of reaction raises "high pressure steam". The catalogue's steamHP (41 bar) boils at 252 C, above the effluent's 160 C outlet and above where the effluent would be when the water starts to boil, so it is infeasible. At 11 bar the feed water's preheat (105 $\to$ 184 C) is 13.9 \% of the duty. The effluent is a gas with no condensation above 160 C, so treating its heat as linear in T puts it at about 196.6 C where the water begins to boil: a pinch of about 12.5 K over the 184.06 C saturation. This is a hand estimate: no exchanger profile is modelled on the heat wire. steamMP is therefore the highest catalogue level the declared 160 C outlet allows. The boiler feed (3073 kmol/h, 105 C, 11 bar) was sized so that the steam left saturated (vf 0.9997) with the earlier water record. With water's liquid enthalpy on the CODATA datum and the IAPWS-95 heat capacity the same flow on the same duty leaves superheated, at 196.5 C against 184.06 C; the declared flow was not changed. $\ast$ Degasser at 40 C, 1 atm (after the separator, before the preheater). A degasser at the column's 379 K vented 1.06 kmol/h, 90 \% of it water and 0.065 kmol/h aniline. The cold one vents 0.030 kmol/h, 93 \% H2. The H2 still dissolved (0.0137 kmol/h) goes overhead in the column and leaves in the decanter's water draw: the decanter has no vent (C732). $\ast$ Recycle compressor 600 kW (was 540). At 540 kW the bed's outlet (2.896 bar then) was below the 2.9 bar separator, so the separator raised the pressure. $\ast$ Loop seeds. The dewatering column runs on every trial of the loop's Newton, and the stand-alone init0 seeds gave it a feed it could not converge on, so the run was refused. The 0/ states of the loop's streams are therefore the converged state of a loop-only run (the same flowsheet up to the degasser), taken again when the separator became one three-phase flash. From those seeds the plant is converged at the first pass.}
 \tutreadme{$\ast$ No feed-effluent exchange: the gas is preheated to 300 C by a utility (38.6 MW of dowthermA) while the effluent exports 37.5 MW as steam. Ullmann says the heat of hydrogenation is used "for steam production and for heating up the recycle gas stream". The heat-integrated loop is the next slice. $\ast$ The aniline in the waste water (1.6 \% of the production) is not recovered. A real plant strips it. $\ast$ Nitrobenzene pairs are IDEAL (no primary pair in hand). The 0.7 ppm figure is a comparison, not a prediction. $\ast$ The aniline-water pair is fit-consistency only. It has no independent anchor until Griswold et al. 1940 is read. $\ast$ Aniline's Antoine line is fitted only from 420.7 K. The 40 C separator, the degasser and the decanter use the CONTINUED vapour pressure, announced in every run. $\ast$ The H2 solubility rests on one measurement (Srebniak et al. 2017). Its mixture data lie below both pure-solvent constants, which no mixing rule reproduces (C729). $\ast$ The dewatering column's summary prints the overhead vapour as the "distillate", and its bubble point does not converge on the H2-bearing vapour (a numerics warning). The stream drawn is the decanter water at 313.15 K (C726).}
 \begin{tutgolden}
-\goldrow{stream}{anilineDry}{F}{0.0367789578022}
-\goldrow{stream}{anilineDry}{T}{455.48182255}
+\goldrow{stream}{anilineDry}{F}{0.0367789583058}
+\goldrow{stream}{anilineDry}{T}{455.481811427}
 \goldrow{stream}{anilineProduct}{F}{0.0366388888889}
-\goldrow{stream}{anilineProduct}{T}{422.705455425}
+\goldrow{stream}{anilineProduct}{T}{422.705440246}
 \goldrow{stream}{bfw}{F}{0.853611111111}
 \goldrow{stream}{bfw}{T}{378.15}
 \goldrow{stream}{columnAqueous}{F}{0.0114583333333}
 \goldrow{stream}{columnAqueous}{T}{313.15}
-\goldrow{stream}{degassedOrganic}{F}{0.0482372911356}
+\goldrow{stream}{degassedOrganic}{F}{0.0482372916391}
 \goldrow{stream}{degassedOrganic}{T}{313.15}
-\goldrow{stream}{effluent}{F}{4.58912780956}
-\goldrow{stream}{effluent}{T}{695.983521202}
-\goldrow{stream}{effluent160}{F}{4.58912780956}
+\goldrow{stream}{effluent}{F}{4.58924718857}
+\goldrow{stream}{effluent}{T}{695.980494764}
+\goldrow{stream}{effluent160}{F}{4.58924718857}
 \goldrow{stream}{effluent160}{T}{433.15}
 \goldmore{339}
 \end{tutgolden}
