@@ -213,14 +213,16 @@ const pct = (v: number | null | undefined): string => (typeof v === "number" && 
 
 // ---- the knob panel -----------------------------------------------------------------------------
 
-function KnobPanel({ knobs, onCommit, onReset, busy, err, log }: {
+function KnobPanel({ knobs, onCommit, onReset, busy, err, log, heading = true }: {
   knobs: KnobValues; onCommit: (id: KnobSpec["id"], v: number) => void; onReset: () => void;
   busy: boolean; err: string | null; log: string | null;
+  /** false for the second copy under the glass scene: one heading per page (chapterOrder R2). */
+  heading?: boolean;
 }): JSX.Element {
   const [draft, setDraft] = useState<Partial<KnobValues>>({});
   return (
     <Box p="xs" style={CARD} data-card="knob-panel">
-      <Title order={5}>The five knobs of the cycle</Title>
+      {heading ? <Title order={5}>The five knobs of the cycle</Title> : <Text fw={600} size="sm">The five knobs of the cycle</Text>}
       <OriginMark of="engine" run={live(HEATPUMP_WITNESS, busy, `knobs:${JSON.stringify(knobs)}`)}
         note="every release of a slider writes the two temperatures into the properties case, takes its two saturation pressures into the cycle case and solves the cycle again" />
       <OriginMark of="assumption" assumed={<>the range of each knob: the largest box whose thirty-two corners all solve inside the validity of the ammonia equation</>}
@@ -547,10 +549,11 @@ export function HeatPumpCycleTool({ runs }: { runs?: HeatPumpRuns } = {}): JSX.E
   const c = cops(energy(run.cycle)), b = carnot(run.cycle);
   const preds = heatPumpPredictions(r);
 
-  const panel = (
-    <KnobPanel knobs={knobs} busy={busy} err={err} log={given ? null : liveRuns.log}
+  const knobPanel = (heading: boolean): JSX.Element => (
+    <KnobPanel knobs={knobs} busy={busy} err={err} log={given ? null : liveRuns.log} heading={heading}
       onCommit={(id, v) => setKnobs((k) => ({ ...k, [id]: v }))} onReset={() => setKnobs(declaredKnobs())} />
   );
+  const panel = knobPanel(true);
   const doc: LessonDoc = {
     form: "handbook",
     title: "How a heat pump works",
@@ -571,7 +574,7 @@ export function HeatPumpCycleTool({ runs }: { runs?: HeatPumpRuns } = {}): JSX.E
       mechanism: <Stack gap="xs">{panel}
         <Text size="xs" c="dimmed" data-knob-scope="">The tables and figures of the chapter follow the knobs; the predictions, the utility, the fluid and the problems use fixed runs.</Text>
         <Box style={{ opacity: stale ? 0.5 : 1 }}><MechanismCard r={run} busy={busy} /></Box></Stack>,
-      devices: <Stack gap="xs"><HeatPumpGlass cycle={run.cycle} dome={run.dome} knobs={panel} busy={busy} schematic={<HeatPumpSchematic run={run.cycle} />} /><HeatPumpSchematic run={run.cycle} /><DevicesCard r={run} busy={busy} /></Stack>,
+      devices: <Stack gap="xs"><HeatPumpGlass cycle={run.cycle} dome={run.dome} knobs={knobPanel(false)} busy={busy} schematic={<HeatPumpSchematic run={run.cycle} />} /><HeatPumpSchematic run={run.cycle} /><DevicesCard r={run} busy={busy} /></Stack>,
       energy: <EnergyCard r={run} busy={busy} />,
       cop: <CopCard r={run} busy={busy} />,
       carnot: <Stack gap="xs"><CarnotCard r={run} busy={busy} /><LiftCard runs={r} busy={busy} /></Stack>,
