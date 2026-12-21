@@ -30,8 +30,9 @@ import { Box, Table, Text, Title } from "@mantine/core";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
+import { CompositeFigure, NetworkFigure } from "./waterNetworkFigures.js";
 import { WATER_LIMITS, WATER_OPENING, WATER_QUIZ, WATER_STEPS } from "./waterNetworkLesson.js";
-import { CASE, TARGET, engineFresh, g4, g6, intervals, networkBalance, pinchInterval } from "./waterNetworkFacts.js";
+import { CASE, TARGET, closes, engineFresh, g4, g6, intervals, networkBalance, pinchInterval } from "./waterNetworkFacts.js";
 
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
@@ -77,6 +78,7 @@ function IntervalsCard(): JSX.Element {
         </Table>
       </Box>
       <Text size="sm">The pinch is the boundary at {pin.hiPpm} ppm; the target is {g6(TARGET.targetFresh)} kmol/h.</Text>
+      <CompositeFigure />
     </Box>
   );
 }
@@ -91,13 +93,14 @@ function NetworkCard(): JSX.Element {
     <Box p="xs" style={CARD} data-card="network">
       <Title order={5}>Example 3. The network the engine finds</Title>
       {engineMark("golden rows of the converged run")}
+      <NetworkFigure />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="network">
           <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>role</Table.Th><Table.Th>flow, kmol/h</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{rows.map(([n, v, r]) => <Table.Tr key={n} data-row={n}><Table.Td>{n}</Table.Td><Table.Td>{r}</Table.Td><Table.Td>{g6(v ?? NaN)}</Table.Td></Table.Tr>)}</Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm">Fresh water {g6(engineFresh())} kmol/h (page sum of WA and WB) against the target {g6(TARGET.targetFresh)}.  In {g6(b.inflow)}, out {g6(b.outflow)}, residual {b.residual.toExponential(2)} kmol/h (page sum of golden rows).</Text>
+      <Text size="sm">Fresh water {g6(engineFresh())} kmol/h (page sum of WA and WB) against the target {g6(TARGET.targetFresh)}.  In {g6(b.inflow)}, out {g6(b.outflow)}, residual {closes(b.residual) ? "0 (closes: below 10⁻⁶ kmol/h, round-off)" : `${g4(b.residual)} kmol/h`} (page sum of golden rows).</Text>
     </Box>
   );
 }

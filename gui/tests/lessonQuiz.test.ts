@@ -1158,3 +1158,18 @@ describe("recovery and decision (C535 S2)", () => {
     expect(both).toContain("Y_s beats Y_air.");
   });
 });
+
+describe("no question of any chapter repeats an option (every exported quiz, whether or not the table holds it)", () => {
+  const modules = (import.meta as unknown as { glob: (p: string, o: { eager: boolean }) => Record<string, Record<string, unknown>> })
+    .glob("../src/ui/methods/*{Lesson,Quiz}.ts", { eager: true });
+  const quizzes = Object.entries(modules).flatMap(([file, m]) => Object.entries(m)
+    .filter(([name, v]) => /QUIZ$/.test(name) && Array.isArray(v))
+    .map(([name, v]) => ({ file, name, questions: v as { id: string; options?: readonly string[] }[] })));
+  it("finds the quizzes", () => { expect(quizzes.length).toBeGreaterThan(50); });
+  it("has distinct option texts in every question", () => {
+    const repeated = quizzes.flatMap((z) => z.questions
+      .filter((q) => q.options && new Set(q.options.map((o) => o.trim())).size !== q.options.length)
+      .map((q) => `${z.file} ${q.id}: ${q.options!.join(" | ")}`));
+    expect(repeated).toEqual([]);
+  });
+});

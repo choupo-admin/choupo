@@ -35,7 +35,21 @@ export const CASE = "optim20_water_network_reuse";
 export const GENERATOR = "bin/curate/c1012_water_target.py";
 
 export const g4 = (x: number): string => x.toPrecision(4);
-export const g6 = (x: number): string => x.toPrecision(6);
+/** `page`: a flow as shown: three decimals for flows of tens, otherwise at most four significant figures. */
+export const g6 = (x: number): string => (Math.abs(x) >= 10 && Math.abs(x) < 100 ? x.toFixed(3) : String(Number(x.toPrecision(4))));
+/** `page`: a balance that closes to round-off (below `CLOSES_TOL`) is shown as zero. */
+export const CLOSES_TOL = 1e-6;
+export const closes = (x: number): boolean => Math.abs(x) < CLOSES_TOL;
+
+/** `page`: the concentration, ppm, of a supply of `flow` kmol/h of water that has picked up `load` kmol/h. */
+export const supplyPpm = (load: number, flow: number): number => (load / flow) * 1e6;
+/** `page`: the limiting composite curve: running load against the upper concentration of each interval, from zero. */
+export const limitingComposite = (): [number, number][] => [[0, 0], ...intervals().map((r) => [r.cumulative, r.hiPpm] as [number, number])];
+/** `page`: the reuse flows of the network, kmol/h, from the splitter's outlet balances. */
+export const reuseFlows = (): { toB: number; toC: number } => {
+  const f = TARGET.goldenFlows;
+  return { toB: f.oB! - f.LB! - f.WB!, toC: f.oC! - f.LC! };
+};
 
 export interface Interval { loPpm: number; hiPpm: number; load: number; cumulative: number; freshNeeded: number; loadByOp: number[] }
 export const intervals = (): readonly Interval[] => TARGET.intervals as Interval[];

@@ -44,7 +44,11 @@ export const CASE_TWO = runs.cases.start2;
 export const DECL = runs.declared;
 
 export const sig = (n: number) => (v: number): string => (Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—");
-export const g3 = sig(3), g4 = sig(4), g6 = sig(6);
+export const g3 = sig(3), g4 = sig(4);
+/** `page`: a number as shown: three decimals for tens, otherwise at most four significant figures. */
+export const g6 = (v: number): string => (!Number.isFinite(v) ? "—" : Math.abs(v) >= 10 && Math.abs(v) < 100 ? v.toFixed(3) : g4(v));
+/** `page`: a flow that closes to round-off (below 1e-6 kmol/h) is shown as zero. */
+export const flowText = (v: number): string => (Math.abs(v) < 1e-6 ? "0 (closes)" : g6(v));
 export const sci = (v: number, d = 2): string => v.toExponential(d);
 
 export type StartId = "start1" | "start2";
