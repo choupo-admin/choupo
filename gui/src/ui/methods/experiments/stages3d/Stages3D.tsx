@@ -12,9 +12,8 @@
  *  consumer's fallback (the SVG strip) is shown instead.
  */
 import { useMemo, type ReactNode } from "react";
-import { Paper, Text } from "@mantine/core";
 import type * as T from "three";
-import { GlassLabView } from "../../../glassLab/GlassLabView.js";
+import { SceneLayout } from "../SceneLayout.js";
 import type { Kit, KitScene } from "../../../glassLab/mountGlassLab.js";
 import type { RoomOptions } from "../../../glassLab/room.js";
 import type { ViewMode } from "../../../glassLab/modes.js";
@@ -172,23 +171,10 @@ export interface Stages3DProps {
 
 export default function Stages3D(p: Stages3DProps) {
   const build = useMemo(() => buildStages, []);
-  const card = (
-    <Paper p="xs" withBorder shadow="xs" style={{ flex: "0 0 260px", maxWidth: "100%", alignSelf: "flex-start", background: "var(--mantine-color-body)" }} data-testid="stages-card">
-      <Text size="sm" fw={600}>{p.title}</Text>
-      {p.card.map((r) => <Text size="xs" key={r.label}>{r.label}: {r.value}</Text>)}
-      <Text size="xs" c="dimmed">click a gas segment to pick its stage</Text>
-    </Paper>
-  );
   const onPick = (id: string) => { const m = /^stage-(\d+)$/.exec(id); if (m && p.onPick) p.onPick(Number(m[1])); };
-  //  the card is a SIBLING of the scene, never inside its overlay: beside it on a wide screen, below it on a phone
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start", padding: "0 16px" }} data-testid="stages-layout">
-      <div style={{ flex: "1 1 520px", minWidth: 0 }} data-testid="stages-scene">
-        <GlassLabView build={build} state={p.state} room={STAGES_ROOM} soundMap={SILENT} camera={STAGES_CAMERA} light={STAGES_LIGHT}
-          fallback={p.fallback} height={p.height ?? 480} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} onPick={onPick}
-          banner={<Text size="xs" c="dimmed" data-testid="stages-banner">{bannerFor(p.state.tLo!, p.state.tHi!)}</Text>} />
-      </div>
-      {card}
-    </div>
+    <SceneLayout id="stages" build={build} state={p.state} room={STAGES_ROOM} camera={STAGES_CAMERA} light={STAGES_LIGHT} soundMap={SILENT}
+      title={p.title} rows={p.card} hint="click a gas segment to pick its stage" banner={bannerFor(p.state.tLo!, p.state.tHi!)}
+      onPick={onPick} fallback={p.fallback} height={p.height} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} />
   );
 }

@@ -13,11 +13,11 @@
  *  ILLUSTRATIVE: the scales and the tint ramp, the taper of the casing, the
  *  number, the shape and the speed of the blades, the width given to a stage.
  */
-import { rampPosition } from "../../../../case/glassColumn.js";
+import { RAMP_STOPS, clamp01, lightness, rampRgb, rangeBanner, tintPosition } from "../sceneKit.js";
 import { chooseView } from "../../../glassLab/webglProbe.js";
 import type { RunRow, Station } from "../../machineStagesFacts.js";
 
-export { chooseView };
+export { chooseView, RAMP_STOPS, lightness, rampRgb, tintPosition };
 
 export type SceneMachine = "compressor" | "turbine";
 
@@ -36,23 +36,8 @@ export const STAGES_DRAW = {
 export const BANNER =
   "States computed by the engine (a recorded run of the case).  The blades, their number, their shape, the taper of the casing and the speed of rotation are a drawing, not to scale.  Each gas segment is tinted by the temperature at the outlet of its stage.";
 /** The banner with the range the tint is scaled to (the run shown; the thermometers keep the fixed scale). */
-export const bannerFor = (lo: number, hi: number): string => `${BANNER}  Tint scaled to this run's range, ${Number(lo.toPrecision(4))} K to ${Number(hi.toPrecision(4))} K.`;
+export const bannerFor = (lo: number, hi: number): string => rangeBanner(BANNER, lo, hi);
 
-/** The tint ramp, dark to light (a perceptually ordered sequential ramp): ONE table of sRGB stops. */
-export const RAMP_STOPS: readonly (readonly [number, number, number])[] = [
-  [68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 231, 37],
-];
-/** The ramp colour at x in [0, 1], sRGB 0..255 (linear between the stops). */
-export function rampRgb(x: number): [number, number, number] {
-  const u = Math.min(1, Math.max(0, Number.isFinite(x) ? x : 0)) * (RAMP_STOPS.length - 1), i = Math.min(RAMP_STOPS.length - 2, Math.floor(u)), f = u - i;
-  const a = RAMP_STOPS[i]!, b = RAMP_STOPS[i + 1]!;
-  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
-}
-/** Relative luminance of an sRGB colour (the lightness the ramp must raise at every step). */
-export function lightness(c: readonly [number, number, number]): number {
-  const l = c.map((v) => { const t = v / 255; return t <= 0.04045 ? t / 12.92 : Math.pow((t + 0.055) / 1.055, 2.4); });
-  return 0.2126 * l[0]! + 0.7152 * l[1]! + 0.0722 * l[2]!;
-}
 /** The lowest and highest temperature of a run's stages (the tint's range). */
 export function runRange(run: RunRow): { lo: number; hi: number } {
   const T = run.stages.flatMap((s) => [s.T_in, s.T_out]);
@@ -63,11 +48,8 @@ export function runRange(run: RunRow): { lo: number; hi: number } {
 export type StagesSceneState = Record<string, number>;
 export const slotKey = (name: "Ti" | "To" | "Pi" | "Po", k: number): string => `${name}${k}`;
 
-const clamp01 = (x: number): number => (Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : 0);
 export const gaugeAngle = (bar: number): number => GAUGE_ARC.from + (GAUGE_ARC.to - GAUGE_ARC.from) * clamp01(bar / P_MAX_BAR);
 export const thermoFraction = (T: number): number => clamp01((T - T_SCALE.lo) / (T_SCALE.hi - T_SCALE.lo));
-/** The ramp position of a temperature over the range of the run shown. */
-export const tintPosition = (T: number, lo: number, hi: number): number => rampPosition(T, lo, hi);
 
 /** The scene state of a recorded run: the machine kind, the stage count, the cooler flag, the picked stage and each stage's rows. */
 export function sceneState(run: RunRow, machine: SceneMachine, sel: number): StagesSceneState {
