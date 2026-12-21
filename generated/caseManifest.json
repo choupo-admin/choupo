@@ -6,10 +6,10 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2181,
+  "cases": 2186,
   "witnesses": 16,
   "validationOp": 12,
-  "anchored": 52
+  "anchored": 53
  },
  "cases": {
   "data/curation/batches/henry_sander": {
@@ -28423,7 +28423,7 @@
    "roles": [],
    "hasGolden": true
   },
-  "tutorials/steady/distillation/column08_radfrac_multidraw": {
+  "tutorials/steady/distillation/column08_rigorous_multidraw": {
    "application": "choupoSolve",
    "unitTypes": [
     "distillationColumn"
@@ -29128,6 +29128,40 @@
     ]
    },
    "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column45_side_reboiler_intercooler": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/distillation/column46_jakobsson_dehexaniser": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn"
+   ],
+   "unitModels": [
+    "fullMESH",
+    "linear"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [
+    "anchored"
+   ],
    "hasGolden": true
   },
   "tutorials/steady/distillation/packing01_schulz_0p10bar": {
@@ -33906,6 +33940,42 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/reactors/ammoniaConverter01_industrial": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "pfr",
+    "phaseChanger"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/reactors/ammoniaConverter02_activity": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "pfr",
+    "phaseChanger"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/reactors/ammoniaConverter03_equilibrium": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "gibbsReactor",
+    "phaseChanger"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/reactors/ammoniaReactor01_fixedConversion": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37405,7 +37475,7 @@
     "tutorials/steady/distillation/column05_reactive_methylacetate",
     "tutorials/steady/distillation/column06_fullMESH",
     "tutorials/steady/distillation/column07_naphtaliSandholm",
-    "tutorials/steady/distillation/column08_radfrac_multidraw",
+    "tutorials/steady/distillation/column08_rigorous_multidraw",
     "tutorials/steady/distillation/column09_tray_hydraulics",
     "tutorials/steady/distillation/column10_flooding",
     "tutorials/steady/distillation/column11_murphree",
@@ -37446,6 +37516,8 @@
     "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/column43_valve_turndown",
     "tutorials/steady/distillation/column44_klemola_mvr",
+    "tutorials/steady/distillation/column45_side_reboiler_intercooler",
+    "tutorials/steady/distillation/column46_jakobsson_dehexaniser",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -37751,6 +37823,9 @@
     "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
     "tutorials/steady/reactors/ammonia03_quench_converter",
+    "tutorials/steady/reactors/ammoniaConverter01_industrial",
+    "tutorials/steady/reactors/ammoniaConverter02_activity",
+    "tutorials/steady/reactors/ammoniaConverter03_equilibrium",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
     "tutorials/steady/reactors/ammoniaReactor03_equilibriumApproach",
@@ -38179,7 +38254,7 @@
     "tutorials/steady/distillation/column05_reactive_methylacetate",
     "tutorials/steady/distillation/column06_fullMESH",
     "tutorials/steady/distillation/column07_naphtaliSandholm",
-    "tutorials/steady/distillation/column08_radfrac_multidraw",
+    "tutorials/steady/distillation/column08_rigorous_multidraw",
     "tutorials/steady/distillation/column09_tray_hydraulics",
     "tutorials/steady/distillation/column10_flooding",
     "tutorials/steady/distillation/column11_murphree",
@@ -38220,6 +38295,8 @@
     "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/column43_valve_turndown",
     "tutorials/steady/distillation/column44_klemola_mvr",
+    "tutorials/steady/distillation/column45_side_reboiler_intercooler",
+    "tutorials/steady/distillation/column46_jakobsson_dehexaniser",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",
@@ -38415,6 +38492,7 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/ammonia03_quench_converter",
+    "tutorials/steady/reactors/ammoniaConverter03_equilibrium",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
     "tutorials/steady/reactors/ammoniaReactor03_equilibriumApproach",
     "tutorials/steady/reactors/equil02_methanol_declared_pathways",
@@ -38672,6 +38750,8 @@
    "pfr": [
     "tutorials/plant/aniline01_gas_phase",
     "tutorials/plant/polycaprolactonePlant",
+    "tutorials/steady/reactors/ammoniaConverter01_industrial",
+    "tutorials/steady/reactors/ammoniaConverter02_activity",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing",
     "tutorials/steady/reactors/anilineRate01_amon_klemm",
     "tutorials/steady/reactors/anilineReactor01_adiabatic_pd",
@@ -38715,6 +38795,9 @@
     "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/rankine04_wet_condenser",
+    "tutorials/steady/reactors/ammoniaConverter01_industrial",
+    "tutorials/steady/reactors/ammoniaConverter02_activity",
+    "tutorials/steady/reactors/ammoniaConverter03_equilibrium",
     "tutorials/steady/reactors/ammoniaReactor04_kineticSizing",
     "tutorials/steady/rotating/stages02_air_compressor_intercooled"
    ],
@@ -41577,6 +41660,7 @@
     "tutorials/steady/distillation/column40_pressure_profile_hand",
     "tutorials/steady/distillation/column42_pressure_profile_linear",
     "tutorials/steady/distillation/column43_valve_turndown",
+    "tutorials/steady/distillation/column45_side_reboiler_intercooler",
     "tutorials/steady/distillation/packing01_schulz_0p10bar",
     "tutorials/steady/distillation/packing02_schulz_0p02bar",
     "tutorials/steady/distillation/packing03_schulz_delft_0p10bar",

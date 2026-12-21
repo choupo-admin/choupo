@@ -166,8 +166,10 @@ public:
     //  empty (then the restricted instance is the twin's network on the
     //  reference state, nothing held).  Throws when a held record is not in
     //  the master's network or a step does not balance on masters.
+    //  `solventMW` [kg/mol] is the solvent component's molar mass, read by the
+    //  unit from its record (thermo.comp(solvent).MW()); the film holds none.
     FilmSpeciation(const electrolyte::SpeciationSolver& master,
-                   std::vector<KineticStep> steps);
+                   std::vector<KineticStep> steps, scalar solventMW);
     ~FilmSpeciation();
 
     //  ---- the twin (the master's network, film-owned) --------------------
@@ -227,8 +229,8 @@ public:
                   scalar kf, scalar kgwPerM3,
                   const std::vector<scalar>& kExtra = {}) const;
     //  The species' concentration at a node, mol/m3 (H2O: kgwPerM3 / M_w).
-    static scalar concentration(const electrolyte::SpeciationResult& node,
-                                const std::string& species, scalar kgwPerM3);
+    scalar concentration(const electrolyte::SpeciationResult& node,
+                         const std::string& species, scalar kgwPerM3) const;
 
 private:
     std::string                                  model_;
@@ -237,6 +239,7 @@ private:
     std::vector<std::string>                     masterRecords_; // when restricted
     std::string                                  masterReason_;
     std::vector<KineticStep>                     steps_;
+    scalar                                       solventMW_;   // kg/mol, the solvent record's
     std::unique_ptr<electrolyte::SpeciationSolver> twin_;
     std::unique_ptr<electrolyte::SpeciationSolver> restricted_;
     std::vector<std::string>                     admitted_;

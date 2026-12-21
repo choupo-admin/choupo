@@ -1,0 +1,59 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- the case REFERENCES the catalogue
+  (DEV.md 4c C413; context: case root).  Written by
+  bin/choupo-import --pin from an OBSERVED run: one line per catalogue
+  record the run CONSUMED, keyed by its data/standards/ path, valued by
+  the COMPUTATIONAL hash of the record (comments, whitespace and unit
+  spellings are cosmetic) -- and, per scanned registry directory, ONE
+  `"<dir>/"  "relevant:<hash>"` line: the hash of the sorted names that
+  EXIST there and are relevant to the case (a Henry or solution pair among
+  its components), so a relevant pair that arrives or leaves is a drift
+  and an unrelated edit is not.  A registry parses a whole directory;
+  only the names the case selects are pinned.  A run hashes every pin at start and compares what it consumed
+  with the pins at the end: `pinned` | `drifted` in the result's seal
+  block; strict (CHOUPO_PINS=refuse, runCase --strict) refuses a drift.
+  Follow a changed record with `bin/choupo-import --repin <record>`.
+  `held` (transitional): a local copy kept IN FORCE, read alone, verified
+  against its own hash -- debt that only shrinks (check_case_records).
+\*----------------------------------------------------------*/
+propertyManifest
+{
+    pins
+    {
+        "components/22Dimethylbutane.dat"  "f32d644b36af7fb391845f704e58d758091d079266b801332e27c6eb6674ea5e";
+        "components/23Dimethylbutane.dat"  "ad6e3864500888d696e7bd5d96fdd5c76ef96eb920d557795815e1c290856b35";
+        "components/2Methylheptane.dat"  "0f6122e412d36135f0d7ead80ce580fded7438498212ac45fc0b630757260383";
+        "components/2Methylhexane.dat"  "0c3797f0e0c2d1ca2a7f0b152eba76075846d0c52ea7ac1a6888738666a235db";
+        "components/3Methylhexane.dat"  "725970097a1604449e2e0c60085beec1ee3a10307ebb1b642c3bc89648f8bdc1";
+        "components/3Methylpentane.dat"  "28b476fb58be5498f316afa9672cab2a2ecce1e7115bf8727bf0c9b4e97370a6";
+        "components/benzene.dat"  "c46b9e974d712db002f14c9625d4a0d82cc26eb8f0c999e1a34ed2ddb45921fa";
+        "components/cyclohexane.dat"  "7a26717af5ef5ade2a9de898592861755dc8ee9390fd602b8deeeeaea22a7387";
+        "components/isoButane.dat"  "8759b9cd02071fdcce8238edc7726bceda4d0bec14be048063e401029977e214";
+        "components/isohexane.dat"  "24d75b1a391b2fc2d605a48398a090055020d2639b43e248a92e1f93db4a2f15";
+        "components/isopentane.dat"  "36377e4287254682d082d4cca4918bbc36d575e4bc7de33ca0ff59683b629706";
+        "components/mXylene.dat"  "8dc8ad33dd72524d5b383e7651a0414ffb55f0fb7d87c4c0e1f103e2caf7f06c";
+        "components/methylcyclohexane.dat"  "ad1671a5b9265966122cfbbbbc18fdb379ce7b942b467c5bdcefef384ffb961e";
+        "components/methylcyclopentane.dat"  "a7681d64afebac564f1d518d760661ed90e4109eb159c3f37dcd506742fc1b71";
+        "components/nButane.dat"  "0d9e8835b7ae54290092ef37a26169e8f7186155072230cb1ee8b297e6df2231";
+        "components/nDecane.dat"  "21caacc3fa27adb2e06f03f6b12f7547d0cd7030dc5fa68957423681258fe0a9";
+        "components/nHeptane.dat"  "b768c94ff005a85f10431433827124115522dcb0a35e7acb4b6aa305f6079f0e";
+        "components/nHexane.dat"  "a7493dcfc5eb1a27774c6629473feec15b20ed9705d9522da55999cd58ad3925";
+        "components/nNonane.dat"  "933783248b6f7c09e0061b96c61f085db73e942d70839831d4c384b57786347d";
+        "components/nOctane.dat"  "606ff0d3f9a41b3a15819206a7b5cd6ac121c56fd044550be807f4ad39b1ddfc";
+        "components/nPentane.dat"  "e4416f8465ee439e271ee80740cfa1f5411b17220dcd64920882851e63eb345b";
+        "components/nPropylcyclopentane.dat"  "27e9bca3a0fa21941e1f3a7c1b01035c8291ca5593e5edcab6ed44a018b73828";
+        "components/nUndecane.dat"  "1e397cc6a6c2796ebf1148f4af7221aed94ddf54b297594f033e67e618ac5d41";
+        "components/toluene.dat"  "d3e56f4744cf3aeedf575cd333e5c3dce6e892762192d07d38355b4a7330dc1c";
+        "components/trans12Dimethylcyclopentane.dat"  "2245b5771db3675d4091742508ddc597753dde70c78f55ae2d380eda86a34993";
+        "parameters/Henry/"  "relevant:f4bb4f3de5c86b765f77ff0f13a7de2ab41114f24de564342d901e6b17dc0ba7";
+        "parameters/Henry/isoButane-benzene.dat"  "199ed1224249f0453a19af94e1be177a603fedf29074d5e4c3e635ec69906742";
+        "parameters/Henry/isoButane-mXylene.dat"  "30f3201ece3aa9eb9a5741f8c19f5de7a8fb8a2eac118db830213643ab24005f";
+        "parameters/Henry/isoButane-toluene.dat"  "007971452b24016f90edd87858272ff9f358eb77a2eb0978418504bb88dd81fe";
+        "parameters/Henry/nButane-benzene.dat"  "4e410636eb30efb6e9b535084f8c7c92321d680582b4b41b273f618b652afafe";
+        "parameters/Henry/nButane-mXylene.dat"  "4c50b00a0dd1a0678f305046e6389fce9e31199af22136a1491878985548a471";
+        "parameters/Henry/nButane-toluene.dat"  "67bacb0f30eafb1b24e2541be778160304f78a91f096583cc5975872f4f6550d";
+        "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+        "utilities/coolingWater.dat"  "1a102e5d6af04d64dad773826b58c3ceb20d872d98c2cfb39be5641d0aa0f153";
+        "utilities/steamMP.dat"  "397d022f731fcbebdf25283c0f0ff4025eb098bc0c5bf484fb88c59e44d8ed6d";
+    }
+}

@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*  AN INITIAL STATE, NOT AN INPUT: the column computes the distillate.  Seeded
+    with the reconciled composition of Table 2 at 69768 kg/h.  Components printed
+    0.000 are seeded at 1e-9 kmol/h.  */
+
+componentMolarFlows
+{
+    isoButane                       0.156045 kmol/h;      //  0.013 wt % /  58.1222
+    nButane                        18.725101 kmol/h;      //  1.560 wt % /  58.1230
+    isopentane                    181.193123 kmol/h;      // 18.738 wt % /  72.1488
+    nPentane                      235.411814 kmol/h;      // 24.345 wt % /  72.1488
+    22Dimethylbutane                3.440752 kmol/h;      //  0.425 wt % /  86.1754
+    23Dimethylbutane               37.516344 kmol/h;      //  4.634 wt % /  86.1754
+    isohexane                      98.454046 kmol/h;      // 12.161 wt % /  86.1754
+    3Methylpentane                 55.254434 kmol/h;      //  6.825 wt % /  86.1754
+    nHexane                       126.308172 kmol/h;      // 15.602 wt % /  86.1780
+    methylcyclopentane             68.821997 kmol/h;      //  8.302 wt % /  84.1595
+    benzene                        26.445825 kmol/h;      //  2.961 wt % /  78.1140
+    cyclohexane                    31.675354 kmol/h;      //  3.821 wt % /  84.1595
+    2Methylhexane                   1.775462 kmol/h;      //  0.255 wt % / 100.2020
+    trans12Dimethylcyclopentane     1.094255 kmol/h;      //  0.154 wt % /  98.1861
+    3Methylhexane                   0.612708 kmol/h;      //  0.088 wt % / 100.2020
+    nHeptane                        0.201915 kmol/h;      //  0.029 wt % / 100.2020
+    methylcyclohexane               0.206061 kmol/h;      //  0.029 wt % /  98.1861
+    toluene                         0.083289 kmol/h;      //  0.011 wt % /  92.1410
+    2Methylheptane                  0.067184 kmol/h;      //  0.011 wt % / 114.2285
+    nOctane                         0.048860 kmol/h;      //  0.008 wt % / 114.2310
+    nPropylcyclopentane             0.080826 kmol/h;      //  0.013 wt % / 112.2126
+    mXylene                         0.065715 kmol/h;      //  0.010 wt % / 106.1650
+    nNonane                         0.038078 kmol/h;      //  0.007 wt % / 128.2551
+    nDecane                             1e-9 kmol/h;      //  0.000 wt % / 142.2817
+    nUndecane                           1e-9 kmol/h;      //  0.000 wt % / 156.3083
+}                          // total 887.677361 kmol/h = 69768 kg/h
+
+T               35 degC;
+P               188.4 kPa;
+phase           liquid;

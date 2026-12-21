@@ -71,7 +71,6 @@ namespace {
 //  anonymous namespace the day the second caller arrives.)
 using edCell::ChannelState;
 using edCell::IEMSpec;
-using edCell::MW_WATER_KG;
 
 } // namespace
 

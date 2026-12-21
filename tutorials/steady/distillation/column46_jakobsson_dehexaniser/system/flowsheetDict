@@ -1,0 +1,87 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|       \|/    U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  column46_jakobsson_dehexaniser -- an INDUSTRIAL dehexaniser: 40 real two-pass
+  NYE valve trays, about 3.7 m in diameter, near 200 kPa, 25 components from C4 to
+  C11, run at the plant's own rates.
+
+  SOURCE, the only one for a measured number here:
+      Jakobsson, K.; Aittamaa, J.; Keskinen, K. I.; Ilme, J.  Plate efficiencies
+      of industrial scale dehexaniser.  Distillation and Absorption 2002,
+      paper 32-4.  https://skoge.folk.ntnu.no/prost/proceedings/distillation02/
+      dokument/32-4.pdf
+  Table 1 gives the trays, Table 2 the reconciled compositions, Figure 1 the
+  flows, temperatures and pressures.  All of them are printed numbers.  The
+  comparison with the plant is in README.md and in the views of postDict.
+
+  1.  THE PUBLISHED BALANCE CLOSES.  Feed = distillate + bottoms to the kg/h.
+      Every component closes within the rounding of the table (README).
+
+  2.  STAGES.  The paper counts trays from the bottom (tray 1) to the top
+      (tray 40).  Choupo counts from the top: stage = 41 - tray, and stage 41 is
+      the reboiler.  So tray 20 (feed) is stage 21, trays 34, 31 and 4 are
+      stages 7, 10 and 37.  The condenser is total and is not a stage.
+
+  3.  THE FEED STATE, ASSUMPTION A1.  The paper prints the feed temperature,
+      120.4 C, and no feed pressure and no phase.  Two limits are possible:
+        (a) the feed was measured as a liquid in the line, under pressure, and
+            flashes on entering the column;
+        (b) the feed was already at the tray pressure, and then part of it is
+            vapour at 120.4 C (README).
+      The case takes (a).  It is NOT a free choice: under (b) no efficiency
+      between 0.75 and 1 reproduces the plant (README, section "The feed
+      state").  The line pressure is written as 310 kPa, just above the bubble
+      pressure of the feed at 120.4 C on this equation of state (README).  Any higher pressure gives the same column:
+      the enthalpy of a liquid hardly depends on it.
+
+  4.  RATES.  The distillate is 69768 kg/h; the engine takes moles, and the mean
+      molar mass of the measured distillate (README) gives
+      887.6774 kmol/h.  The condenser is total, so the molar reflux ratio is the
+      mass ratio, 95409 / 69768 = 1.367518.  The bottoms follow by balance.
+
+  5.  EFFICIENCY.  One Murphree vapour efficiency for every tray and every
+      component, fitted to ONE number: the separation factor of n-hexane against
+      2-methylhexane, ln[(d/b)_nC6 / (d/b)_2MH] = 4.786 in Table 2.  n-hexane is the
+      heaviest C6 alkane, which must go overhead; 2-methylhexane is the first C7,
+      which must not.  Nothing else is fitted.  The reboiler is an equilibrium stage.
+
+  6.  PRESSURE.  Linear between the two measured values, 188.4 kPa at the top tray
+      and 216.2 kPa at the bottom.
+
+  7.  NOT DECLARED HERE: the tray geometry.  The engine refuses a hydraulic
+      rating and a computed efficiency beside a pressure profile.  README.md
+      gives the efficiency the AIChE correlation predicts from Table 1.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        dehexaniser;
+        type        distillationColumn;
+        model       fullMESH;
+        in          feed;
+        outputs     ( distillate  bottoms );
+
+        operation
+        {
+            lightKey nHexane;  heavyKey 2Methylhexane;
+            nStages        41;                  // 40 real trays + reboiler (2)
+            feedStage      21;                  // tray 20 from the bottom (2)
+            P              188.4 kPa;           // Figure 1, top
+            pressureProfile { model linear; bottom 216.2 kPa; }
+            distillateRate 887.6774 kmol/h;     // 69768 kg/h (4)
+            refluxRatio    1.367518;            // 95409 / 69768 (4)
+            refluxTemperature 35 degC;          // Figure 1: subcooled
+            murphreeEfficiency 0.767;           // FITTED, the only one (5)
+        }
+
+        compositionTol  1e-7;
+        maxOuterIter    2000;
+    }
+);

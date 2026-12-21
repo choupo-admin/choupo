@@ -875,7 +875,10 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
           `overflow: hidden` so a ghost mid-measurement can never paint or
           widen the header even for the frame it exists. */}
       <Box component="nav" aria-label="Case views"
-        style={{ position: "relative", height: "100%", minWidth: 0, overflow: "hidden",
+        style={{ position: "relative", height: "100%", minWidth: 0,
+          //  A collapsed row still wider than its box scrolls sideways; its
+          //  words are never cut (the buttons below do not shrink).
+          overflow: collapsed ? "auto hidden" : "hidden", scrollbarWidth: "none",
           //  The EXPANDED row was measured to fit (fitsRow), so it must not
           //  be squeezed by the case name beside it: the name's own ellipsis
           //  gives way first.  Only the collapsed chooser may shrink (its
@@ -1058,7 +1061,7 @@ function TopMenu({
               fontWeight: active ? 600 : 400,
               fontSize: 13,
               height: 24,
-              ...(shrink ? { minWidth: 0, flex: "0 1 auto" } : {}),
+              ...(shrink ? { minWidth: 0, flex: "0 1 auto" } : { flexShrink: 0 }),
             },
             ...(shrink ? { label: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", display: "block" } } : {}),
             section: { marginInlineStart: 4 },

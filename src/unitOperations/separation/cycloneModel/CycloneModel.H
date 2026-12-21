@@ -86,6 +86,13 @@ struct CycloneContext
     scalar h  = 0.0;           // cylinder (barrel) height [m]           (1.5 Dc)
     scalar H  = 0.0;           // total cyclone height [m]               (4.0 Dc)
     scalar B  = 0.0;           // dust-outlet (cone bottom) diameter [m] (0.375 Dc)
+
+    // What the CASE declared (the unit sets these): the inlet (a, b, De) fixes
+    // the inlet area and the velocity heads N_H; all seven lengths fix the
+    // Leith-Licht C.  Undeclared, the Lapple standard design is ASSUMED and
+    // the run announces it (advisory "default").
+    bool inletDeclared    = false;
+    bool geometryDeclared = false;
 };
 
 class CycloneModel
@@ -108,17 +115,24 @@ public:
     // gradeEfficiency; models with a closed-form d50 override this.
     virtual scalar cutDiameter(const CycloneContext& c) const;
 
-    // Pressure drop [Pa].  Default: Shepherd-Lapple (ΔP = N_H ρ_g v_i²/2,
-    // N_H = 8 velocity heads for the Lapple standard geometry); models with
-    // their own ΔP correlation (Barth) override this.
+    // Pressure drop [Pa].  Default: Shepherd-Lapple, ΔP = N_H ρ_g v_i²/2 with
+    // N_H = velocityHeads(c); a model with its own ΔP correlation overrides it.
     virtual scalar pressureDrop(const CycloneContext& c) const;
+
+    // Shepherd & Lapple (1939): N_H = K a b / De², K = 16 (tangential inlet),
+    // from the declared inlet; 8 (the Lapple standard design) when undeclared.
+    static scalar velocityHeads(const CycloneContext& c);
 
     // Name of the ΔP correlation actually in use, for the run log (the log
     // states what WAS used, never "unless the model overrides").  A model
     // that overrides pressureDrop() MUST override this too.
-    virtual std::string pressureDropName() const
+    virtual std::string pressureDropName(const CycloneContext& c) const;
+
+    // Model constants taken from the Lapple standard design because the case
+    // declared no geometry ("" = none); the unit announces them.
+    virtual std::string assumedDesignConstants(const CycloneContext& /*c*/) const
     {
-        return "Shepherd-Lapple N_H = 8";
+        return "";
     }
 
     // ---- Factory ----

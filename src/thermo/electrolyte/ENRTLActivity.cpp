@@ -41,6 +41,7 @@ License
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/electrolyte/SolventProperties.H"
 
+#include <algorithm>
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -179,6 +180,17 @@ ENRTLActivity::ENRTLActivity(const std::string& set)
         const auto L  = r->lookupList("loading");
         if (Tr.size() == 2) { TloReg_ = Tr[0]; ThiReg_ = Tr[1]; }
         if (L.size() == 2)  { loadLo_ = L[0]; loadHi_ = L[1]; }
+        // The species the loading is counted on are the SET's (its record
+        // names them); the code holds no species name of its own.
+        if (loadHi_ > 0.0)
+        {
+            if (!r->found("loadingOf") || !r->found("loadingPer"))
+                throw std::runtime_error("eNRTL set '" + set + "': windows.regressed gives a"
+                    " `loading` window but not `loadingOf` and `loadingPer` (the species"
+                    " counted in the numerator and in the denominator of the loading).");
+            loadingOf_  = r->lookupWordList("loadingOf");
+            loadingPer_ = r->lookupWordList("loadingPer");
+        }
     }
     DictPtr p = setRecord(set, "pairs.dat");
     if (p->lookupWordOrDefault("convention", "") != s->lookupWord("convention"))
@@ -461,9 +473,8 @@ std::string ENRTLActivity::domainNote(const IonState& st) const
     {
         const std::string& s = st.name[k];
         const double m = st.molality[k];
-        if (s == "MEA" || s == "HMEA") amine += m;
-        if (s == "MEACOO") { amine += m; carbon += m; }
-        if (s == "CO2aq" || s == "HCO3" || s == "CO3") carbon += m;
+        if (std::find(loadingPer_.begin(), loadingPer_.end(), s) != loadingPer_.end()) amine += m;
+        if (std::find(loadingOf_.begin(),  loadingOf_.end(),  s) != loadingOf_.end())  carbon += m;
     }
     std::ostringstream os;
     if (ThiReg_ > 0.0 && (st.T < TloReg_ || st.T > ThiReg_))

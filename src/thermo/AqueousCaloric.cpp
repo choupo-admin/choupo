@@ -175,7 +175,7 @@ public:
         const auto it = memo_.find(sp);
         if (it != memo_.end()) return it->second;
         StdState st;
-        if (sp != "H")
+        if (sp != solver_.solventIdentity().lyonium)
         {
             const electrolyte::SpeciationReaction* rx = nullptr;
             for (const auto& r : solver_.reactions())

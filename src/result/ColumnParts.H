@@ -48,13 +48,18 @@ namespace Choupo
 
 struct ColumnPart
 {
-    std::string kind;       // shell | condenser | refluxDrum | decanter | reboiler
+    std::string kind;       // shell | condenser | refluxDrum | decanter | reboiler | stageExchanger
     std::string tag;        // == EquipmentSizing::equipmentTag of the item
     std::string variant;    // condenser: total | partial | decanter; else ""
     //  Names in ColumnParts::streams, or `product:<role>` for a flowsheet
     //  product (never copied here).
     std::vector<std::string> in, out;
     std::string dutyKpi;    // "Q_condenser_kW", "Q_reboiler_kW", or ""
+    //  C1016: A DUTY THE CASE NAMED.  Set only on a part whose duty the static table of
+    //  EnergyItems.H cannot know (`Q_<name>_kW`): the KPI of the temperature the heat crosses
+    //  at.  Non-empty is what makes the part a named duty (`reporting::namedHeatDuties`).
+    std::string tempKpi;
+    int         stage = 0;  // the stage it sits on (1 = top); 0 = not a stage's
 };
 
 //  The decanter's return heater: the two returned layers leave at two

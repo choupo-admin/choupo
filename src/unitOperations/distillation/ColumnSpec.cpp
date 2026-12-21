@@ -283,7 +283,7 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     }
 
     // ---- per-stage feed / side-draw maps -------------------------------
-    //  General RadFrac-style staircase: any stage may receive a feed and/or
+    //  General Rigorous-column staircase: any stage may receive a feed and/or
     //  bleed a liquid (U) or vapour (W) side draw.  The single `feed{}` block
     //  is feed #1 (backward compatible); extra `feeds(...)` and `sideDraws(...)`
     //  lists add more.  Feeds on the same stage are merged (mole-weighted z, q).
@@ -613,6 +613,8 @@ ColumnSpec readColumnSpec(const DictPtr& dict, const ThermoPackage& thermo, int 
     s.Udraw = Udraw;  s.Wdraw = Wdraw;  s.feedComp = feedComp;
     s.feedRecords = std::move(feedRecords);
     s.Tf = Tf;  s.NF = NF;  s.z = z;  s.nDraws = nDraws;
+    s.exchange = columnStageExchange::read(dict, dict->lookupWordOrDefault(
+        "model", operDict->lookupWordOrDefault("method", "WangHenke")));   // C1016
     return s;
 }
 

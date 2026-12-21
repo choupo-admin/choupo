@@ -441,7 +441,7 @@ K_eq defaults to 1 and the reverse rate is wrong (without warning).
 Default `osmotic { model vanHoff; }` is fine for seawater RO at low
 recovery.  For a high-recovery design / brine concentrator / a wall
 at high c, `vanHoff` over-predicts Δπ → under-predicts flux.  Switch
-to `osmotic { model Pitzer; }`.
+to `osmotic { model Pitzer; ... }` with the salt's `beta0`, `beta1`, `Cphi` (required; no default).
 
 ### `k_film` too small / too large
 `k_film` controls the concentration polarisation

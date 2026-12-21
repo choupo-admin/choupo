@@ -11,12 +11,14 @@ says, in its own README, what that cannot do; the rate law closes those
 seams.  Until 2026-10-12 the law was compiled into the engine
 (`DysonSimon1968`, with `verify()` anchors).  Since DEV.md 4c C67 (Vitor's
 ruling: the kinetics live in the case) it is WRITTEN in each case that uses
-it, as `kinetics { type expression; }` in constant/reactions -- three
+it, as `kinetics { type expression; }` in constant/reactions -- five
 copies:
 
     tutorials/props/kinetics/ammoniaRate01_dyson_simon      (+ Eq 39 / Table I)
     tutorials/steady/reactors/ammoniaReactor04_kineticSizing
     tutorials/plant/ammoniaPEQ03_basicDesign
+    tutorials/steady/reactors/ammoniaConverter01_industrial (+ Eq 39 / Table I)
+    tutorials/steady/reactors/ammoniaConverter02_activity   (+ Eq 39 / Table I)
 
 A law with three homes is held together HERE, and the anchors that used to
 live in the engine live HERE now -- one home for the numbers is the case;
@@ -27,10 +29,11 @@ WHAT THIS GATE CHECKS:
   (a) THE BENCH RUNS and publishes the rate, eta, xi and Eq 40 at the locus
       and at the declared states.
 
-  (b) THE THREE COPIES ARE ONE LAW: every parameter and definition the three
+  (b) THE COPIES ARE ONE LAW: every parameter and definition they all
       share (k0_18, k0_19, E, R_DS, the unit references, Eq 2's Ka, Eqs 6-8's
       gammas, the activities, Eq 19's two terms, the Arrhenius factors) is
-      textually identical across the three files.
+      textually identical across the files; the copies that
+      carry Eq 39 share its definitions and Table I with the bench the same way.
 
   (c) INDEPENDENT RECOMPUTATION.  This gate re-implements Eqs 2, 6-8, 19 and
       39 from the paper's coefficients and reproduces the bench's published
@@ -130,7 +133,14 @@ LAWS = {
         ROOT / "tutorials/steady/reactors/ammoniaReactor04_kineticSizing/constant/reactions",
     "ammoniaPEQ03_basicDesign":
         ROOT / "tutorials/plant/ammoniaPEQ03_basicDesign/constant/reactions",
+    "ammoniaConverter01_industrial":
+        ROOT / "tutorials/steady/reactors/ammoniaConverter01_industrial/constant/reactions",
+    "ammoniaConverter02_activity":
+        ROOT / "tutorials/steady/reactors/ammoniaConverter02_activity/constant/reactions",
 }
+#  Eq 39's own names, and the copies that carry it beside the bench.
+WITH_EQ39 = ("bench", "ammoniaConverter01_industrial", "ammoniaConverter02_activity")
+SHARED_EQ39 = ("refInert", "dp", "Pfloor", "refN2", "eta", "Pxi", "xi")
 SHARED = ("k0_19", "k0_18", "E", "R_DS", "Kelvin", "atmosphere",
           "TK", "Patm", "Ka", "gH2", "gN2", "gNH3", "aN2", "aH2", "aNH3",
           "fwd", "rev", "k18", "k19")
@@ -215,7 +225,8 @@ def diagnostics(js, opname):
 def declared(text):
     """name -> normalised declaration, for every parameter and definition."""
     out = {}
-    for name in SHARED:
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)      # a header's prose is not a declaration
+    for name in SHARED + SHARED_EQ39:
         m = re.search(r"^\s*" + name + r'\s+("[^"]*"|[^;"]+);', text, re.M)
         if m:
             out[name] = re.sub(r"\s+", " ", m.group(1).strip())
@@ -291,10 +302,17 @@ def main() -> int:
                          + ", ".join(k for k, v in vals.items() if v is None))
         elif len(set(vals.values())) != 1:
             fails.append(f"(b) `{name}` differs between the copies: {vals}")
+    for name in SHARED_EQ39:
+        vals = {k: decl[k].get(name) for k in WITH_EQ39}
+        if None in vals.values() or len(set(vals.values())) != 1:
+            fails.append(f"(b) `{name}` (Eq 39) is missing or differs between the copies: {vals}")
+    tables = {k: re.search(r"TableI\s*\{[^}]*\}", texts[k]) for k in WITH_EQ39}
+    if None in tables.values() or len({" ".join(m.group(0).split()) for m in tables.values()}) != 1:
+        fails.append("(b) Table I is missing or differs between the copies that carry Eq 39")
     for k, t in texts.items():
         if "type     expression;" not in t:
             fails.append(f"(b) {k}'s ammoniaSynthesis is not a `type expression` law")
-    notes.append(f"the three declared copies share {len(SHARED)} parameters and "
+    notes.append(f"the {len(texts)} declared copies share {len(SHARED)} parameters and "
                  "definitions verbatim")
 
     # ---- (c) independent recomputation ----------------------------------
@@ -375,8 +393,8 @@ def main() -> int:
                 elif abs(d3["Teq_forward"] - d3["Teq_reverse"]) > 1e-9 * abs(d3["Teq_forward"]):
                     fails.append(f"(d) A2 theory on {k}: at T* = {Teq} K forward "
                                  f"{d3['Teq_forward']!r} != reverse {d3['Teq_reverse']!r}")
-    notes.append("anchors A1/A3 on all three declared laws, A4/A5 on the bench's "
-                 "Eq 39, A2 on the two reactor laws (theory = identity; arithmetic = "
+    notes.append("anchors A1/A3 on every declared law, A4/A5 on the bench's "
+                 "Eq 39, A2 on the reactor laws (theory = identity; arithmetic = "
                  "a transcription, never a physics; nothing measured by Choupo)")
 
     # ---- (e) the refusals the law declares -------------------------------

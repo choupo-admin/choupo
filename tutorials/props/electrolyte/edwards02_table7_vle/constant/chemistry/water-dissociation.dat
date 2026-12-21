@@ -11,5 +11,10 @@
 recordType aqueousSpeciation;
 schemaVersion 1;
 
+// The solvent this autoprotolysis belongs to: its component record
+// (components/), the name it carries in speciation states, and its own two
+// ions (lyonium, lyate).  Read once by the speciation loader (C1015).
+solvent { component water; species H2O; lyonium H; lyate OH; }
+
 species OH; masters ( { ion H; nu -1; } ); nuWater 1;
       logK25 -13.9983; analytic ( 61.205990 0 -5839.48017 -22.47730 ); Trange ( 0 225 ); source "Edwards, Maurer, Newman & Prausnitz, AIChE J. 24(6):966-976 (1978), Table 1 (H2O row); primary reviewed 2026-08-24 (delegated review, docs/design/interim-review-2026-08-24.md)";

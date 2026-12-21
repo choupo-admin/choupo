@@ -14,7 +14,7 @@
 units
 (
     {
-        name        radfrac;
+        name        column;
         type        distillationColumn;
         model       fullMESH;
         inputs      ( feed1  feed2 );

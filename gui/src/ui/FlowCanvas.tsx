@@ -91,6 +91,8 @@ import { ColumnPartNode } from "./ColumnPartNode.js";
 import { columnTopView, topWirePhase } from "../case/columnPartsView.js";
 import { StreamTerminal } from "./StreamTerminal.js";
 import { RunSummaryStrip } from "./RunSummaryStrip.js";
+import { FoldButton, useFold } from "./FoldButton.js";
+import { useMeasuredBoxHeight, useNarrowViewport } from "./methods/methodsChrome.js";
 import { TearEdge } from "./TearEdge.js";
 import { WaypointEdge } from "./WaypointEdge.js";
 import { UnitNode } from "./UnitNode.js";
@@ -103,7 +105,7 @@ import { automaticStubOffsets, dockStubs, isStubId, resolveArrangement,
 import { DUTY_TIER_COLOUR } from "../case/dutySign.js";
 import { isReturnWire } from "../case/flowsheetLayout.js";
 import { runControl } from "../case/runControl.js";
-import { readFlag, writeFlag, NODE_DETAILS_KEY } from "../state/prefs.js";
+import { PANELS, readFlag, writeFlag, NODE_DETAILS_KEY } from "../state/prefs.js";
 import { operationScratch } from "../case/scratch.js";
 import { buildDrillSeed, feedsKeyFor, inheritKeyFor } from "../case/drillSeed.js";
 import { dutyStubFromRun, type DutyAllocationFacts } from "../case/dutyUtility.js";
@@ -125,6 +127,10 @@ import { notifications } from "@mantine/notifications";
 // Storage-key separator for per-handle overrides: a null char never appears
 // in a unit id or stream name, so the split is unambiguous.
 const HKEY = "\u0000";
+
+/** The fit's top margin while the canvas panels are folded: one row floats
+ *  above the drawing (the legend button, the run badge, Reset). */
+const FOLDED_FIT_TOP_PX = 56;
 import type { StreamResult } from "../adapters/SolverAdapter.js";
 
 import { PHASE_SCHEMES } from "../theme/tokens.generated";
@@ -344,9 +350,14 @@ function CanvasInner({ flowsheet, scrubInstant }: {
   //  shrink, or the fit has no room and falls to the minimum zoom
   //  (flowsheetViewport.ts FIT_MARGIN_SHARE, C168 slice 2).
   const paneH = useFlowStore((s) => s.height);
-  const fitOptions = useMemo(() => flowsheetFitFor(paneH), [paneH]);
+  //  THE CANVAS PANELS (SHOW, the colour legend, WIRES) fold to one button;
+  //  folded, the fit's top margin only clears the row that button is on.
+  const narrow = useNarrowViewport();
+  const [panelsOpen, togglePanels] = useFold(PANELS.canvasPanels);
+  const fitTop = panelsOpen ? undefined : FOLDED_FIT_TOP_PX;
+  const fitOptions = useMemo(() => flowsheetFitFor(paneH, false, fitTop), [paneH, fitTop]);
   const fitAnimated = useRef(FLOWSHEET_FIT_ANIMATED);
-  fitAnimated.current = flowsheetFitFor(paneH, true);
+  fitAnimated.current = flowsheetFitFor(paneH, true, fitTop);
 
   // Visualisation filters (view-only, not case data): show/hide stream
   // classes so a busy plant declutters.  Process material is always on;
@@ -1458,15 +1469,11 @@ function CanvasInner({ flowsheet, scrubInstant }: {
       cc.follow, phasesPresent, colorScheme, unitColours, cc.unitKpi, cc.unitThreshold, graph, uiScheme]);
 
   //  The SHOW bar's measured height: the legend column sits under it.
-  const showBarRef = useRef<HTMLDivElement>(null);
-  const [showBarH, setShowBarH] = useState(34);
-  useEffect(() => {
-    const el = showBarRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    const ro = new ResizeObserver(() => setShowBarH(el.offsetHeight || 34));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
+  const { ref: showBarRef, height: showBarMeasured } = useMeasuredBoxHeight<HTMLDivElement>();
+  const showBarH = showBarMeasured || 34;
+  //  On a narrow screen the open bar is as wide as the canvas: it starts
+  //  under the run badge and Reset (top-right) instead of over them.
+  const panelsTop = narrow && panelsOpen && (rc.badge || runResult) ? 52 : 12;
 
   //  THE PROBE: every field a hovered stream publishes (C114 item 6).
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -1691,7 +1698,8 @@ function CanvasInner({ flowsheet, scrubInstant }: {
         {/* Keyboard-shortcut legend in the bottom-right corner (shared with
             the workflow diagram, ui/canvasChrome.tsx). */}
         <CanvasKeyHint legibility={legibility}
-          keys="F: fit view  ·  Esc: deselect  ·  ]: fold card  ·  double-click: drill in" />
+          keys="F: fit view  ·  Esc: deselect  ·  ]: fold card  ·  double-click: drill in"
+          touchKeys="Pinch: zoom  ·  tap: details" />
         {/* Visualisation filters (top-left): show/hide stream classes so a
             busy plant declutters.  Process material is always shown. */}
         <Box
@@ -1699,16 +1707,18 @@ function CanvasInner({ flowsheet, scrubInstant }: {
           style={{
             position: "absolute",
             left: 12,
-            top: 12,
+            top: panelsTop,
             zIndex: 6,
-            padding: "5px 9px",
+            maxWidth: "calc(100% - 24px)",
+            padding: panelsOpen ? "5px 9px" : 0,
             borderRadius: 4,
-            background: "light-dark(rgba(255,255,255,0.9), rgba(0,0,0,0.55))",
+            background: panelsOpen ? "light-dark(rgba(255,255,255,0.9), rgba(0,0,0,0.55))" : undefined,
             display: "flex",
             gap: 8,
             alignItems: "center",
           }}
         >
+          {panelsOpen && <>
           <Text size="11px" c="dimmed" ff="monospace" tt="uppercase" style={{ letterSpacing: 0.4 }}>
             show
           </Text>
@@ -1783,6 +1793,9 @@ function CanvasInner({ flowsheet, scrubInstant }: {
               </Popover.Dropdown>
             </Popover>
           </Group>
+          </>}
+          <FoldButton id="canvas-panels" open={panelsOpen} onToggle={togglePanels}
+            what="the legend and the show filters" closedLabel="legend" />
         </Box>
         {/* THE LEGENDS, top-left under the filters, stacked in ONE column so
             a taller colour bar never runs into the wires legend.  The colour
@@ -1800,7 +1813,7 @@ function CanvasInner({ flowsheet, scrubInstant }: {
             left: 12,
             //  UNDER THE SHOW BAR, at its MEASURED height: on a phone the bar
             //  wraps to two rows and a fixed `top: 52` put the legend under it.
-            top: 12 + showBarH + 6,
+            top: panelsTop + showBarH + 6,
             zIndex: 5,
             display: "flex",
             flexDirection: "column",
@@ -1822,8 +1835,8 @@ function CanvasInner({ flowsheet, scrubInstant }: {
               </Button>
             </Group>
           )}
-          {legends.map((lg) => <LegendBox key={lg.title} legend={lg} />)}
-          {dashesPresent.length > 0 && (
+          {panelsOpen && legends.map((lg) => <LegendBox key={lg.title} legend={lg} />)}
+          {panelsOpen && dashesPresent.length > 0 && (
             //  the WIRES legend, shared with the workflow diagram
             //  (ui/canvasChrome.tsx)
             <WireLegend items={dashesPresent.map((d) => ({

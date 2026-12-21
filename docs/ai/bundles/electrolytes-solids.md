@@ -402,7 +402,7 @@ The stream carries the SALT (`componentMolarFlows { water ...; NaCl ...; }`); th
 - The boiling-point rise and the dilution heat come out of the package (a calorimetrically fitted salt prints `heat of dilution`); beyond a record's `lphiValidityMax` the run announces `EXTRAPOLATED`. NaOH: `evaporator10_naoh_triple_effect`, `evaporator11_naoh_olsson_50wt`. Same salt with eNRTL: `evaporator07_nacl_enrtl`; sucrose in brine: `evaporator09_nacl_sucrose_brine`.
 - `pureFluids { water { method IF97; } }` cannot be combined with a dissolved salt.
 - Crystallisers on the same package: `crystalliser05_nacl_pitzer` (cooling/evaporative), `crystalliser06_nacl_antisolvent`, `crystalliser12_nacl_pitzer_antisolvent` (more: pack `solids`).
-- Membranes on a brine: `osmotic { model Pitzer; }` (pack `membranes`).
+- Membranes on a brine: `osmotic { model Pitzer; ... }` with the salt's `beta0`, `beta1`, `Cphi` (required) (pack `membranes`).
 
 ### 4. Pitfalls
 

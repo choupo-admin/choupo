@@ -208,7 +208,7 @@ try
 
     // ---- the twin, nothing held ---------------------------------------
     {
-        packed::FilmSpeciation f0(master, {});
+        packed::FilmSpeciation f0(master, {}, pkg.comp(idx(pkg, "water")).MW() * 1.0e-3);
         const SpeciationResult tw = f0.solveTwin(f0.collapse(eq), T, nullptr, f0.apparentOxygen(eq));
         double dev = 0.0;
         for (const auto& r : eq.rows)
@@ -220,7 +220,8 @@ try
 
     // ---- the film's speciation ------------------------------------------
     packed::FilmSpeciation film(master, { packed::KineticStep::co2Carbamate(),
-                                          packed::KineticStep::carbamateReversion() });
+                                          packed::KineticStep::carbamateReversion() },
+                                pkg.comp(idx(pkg, "water")).MW() * 1.0e-3);
     film.restrictOn(eq);
     const auto& tb = film.tableau();
     std::cout << "  transported:";

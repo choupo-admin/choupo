@@ -82,7 +82,7 @@ export function RunReplay() {
       <Slider size="xs" w={140} min={0} max={n - 1} step={1} value={cursor ?? 0}
         label={null} aria-label="Replay position"
         onChange={(v) => { setPlaying(false); setCursor(v); }} />
-      <SegmentedControl size="xs" value={speed} data={["1x", "2x", "4x"]}
+      <SegmentedControl size="xs" style={{ flexShrink: 0 }} value={speed} data={["1x", "2x", "4x"]}
         onChange={(v) => setSpeed(v as keyof typeof HOLD_MS)} />
       <Text size="xs" ff="monospace" data-replay-readout="" truncate>
         {e

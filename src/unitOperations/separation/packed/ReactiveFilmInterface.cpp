@@ -391,7 +391,8 @@ ReactiveFilmInterface::ReactiveFilmInterface(const ThermoPackage& thermo, std::s
         throw std::runtime_error(who + "`interface reactiveFilm;` holds the gas solute's step kinetic on"
             " CO2aq; the solute '" + thermo.comp(solute).name() + "' dissolves as '" + dissolved_
             + "', not CO2aq.");
-    film_ = std::make_unique<FilmSpeciation>(thermo.reactiveEngine()->speciation(), std::move(steps));
+    film_ = std::make_unique<FilmSpeciation>(thermo.reactiveEngine()->speciation(), std::move(steps),
+                                             thermo.comp(solvent).MW() * 1.0e-3);   // kg/mol, the record's
 }
 
 std::vector<std::string> ReactiveFilmInterface::heldSpecies() const

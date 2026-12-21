@@ -1552,6 +1552,9 @@ refused.  Witness: `column14_klemola_c4_splitter` (a measured plant: reboiler
 8.09 MW on saturated reflux, 9.77 MW with the plant's 18.5 C, 10.24 MW
 measured).
 `column38_klemola_computed_efficiency` is the same plant with `efficiency { model AIChE; }` (the E_MV computed, mean 1.41 against the measured 1.191); it publishes the dry N_tG, N_tL, N_tOG, E_OG (profile columns, KPI means, per-width variants) and compares them with Klemola's Table 4; the per-width reading puts N_tG within 8 % of Klemola, the per-path default is 2.2 times larger (a comparison, default unchanged).
+`column46_jakobsson_dehexaniser` is a second measured plant (40 NYE valve trays, 25
+hydrocarbons, SRK, `pressureProfile`, reflux at 35 C): one fitted E_MV = 0.767, tray
+temperatures within 0.7 K.
 
 Under `model fullMESH;` (C603; Theory Guide `sec:fullmesh-subcooled-reflux`) there is
 no phi loop: stage 1's energy row prices the reflux `R D` at `hL(y_D, T_R)` and the
@@ -1658,6 +1661,24 @@ Wang-Henke / totalReflux / rateBased, with `reaction {}`, beside `efficiency {}`
 `model hydraulic;` (not built), on the sensible-datum surface, for a stream feed below its stage's pressure, and
 by the sizer when `pressureDesign` (gauge) is below P_N.  Published only when declared: profile column `P` [kPa],
 KPIs `P_top_bar`, `P_bottom_bar`.  `trayDrop 0` prints what a single pressure prints.
+
+**Heat on a stage** (side reboiler, side condenser, interheater, intercooler; C1016 S1; Theory Guide
+`sec:column-stage-heat`; witness `column45_side_reboiler_intercooler`).  `model fullMESH;` only:
+```
+operation { nStages 15; feedStage 8; refluxRatio 2.0; distillateRate 50 kmol/h; P 1.01325 bar;
+    stageHeat ( { name intercooler;  stage 4;  duty -150 kW; utility coolingWater; }     // negative cools
+                { name sideReboiler; stage 12; duty  300 kW; utility steamLP; } );        // positive heats
+}
+```
+`name`, `stage`, `duty` required, `utility` optional (inside the entry; else picked by the stage's temperature).
+Stages 2 to nStages-1.  Several entries on one stage add up.  The term is in that stage's energy row only;
+`Q_reboiler_kW = dH - Q_condenser_kW - sum of the stage duties`, checked against the reboiler's own envelope.
+Publishes `Q_<name>_kW`, `T_<name>`, a `columnParts` entry (kind `stageExchanger`), and the profile columns
+`V_kmol_h`, `L_kmol_h`, `Q_stage_kW` (the heat each interior stage took, read back).  In the energy balance, the
+second-law ledger (at the stage's T) and the utility allocation.  REFUSED by name: every other model; stage 1 under
+every condenser; the reboiler stage; a repeated name or one the column uses (`reboiler`, `condenser`, `top`,
+`bottom`, ...); an unknown key; `from <column>.<name>;` heat wires (not built).  The exchanger is not sized (said by
+the sizer).  A duty too large ends not converged and names the stage that ran dry and the nearest duty.
 
 **Murphree tray efficiency** (optional `operation { murphreeEfficiency <E>; }`, E > 0,
 every model: `WangHenke`, `simultaneous`, `fullMESH`).
@@ -2248,7 +2269,7 @@ operation
     }
     pressureDrop  { model SchockMiquel; }   // in-block default SchockMiquel; omit the
                                             // block for the constant dP_feed_total
-    osmotic       { model Pitzer; }         // or `vanHoff` (default)
+    osmotic       { model Pitzer; beta0 0.0765; beta1 0.2664; Cphi 0.00127; }  // the salt's coefficients are REQUIRED (these: NaCl, 25 C); or `vanHoff` (default)
     transport     solutionDiffusion;        // default | DSPM-DE | SDEM | gelPolarisation | constantRejection (below)
 
     // The FILM'S POLICY -- one block whichever way k arrives (a correlation

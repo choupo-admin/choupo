@@ -197,6 +197,7 @@ SplitState splitAt(const ThermoPackage& thermo,
     in.pH      = pH;
     in.T       = T;
     bool sawComponent = false;
+    const electrolyte::SolventIdentity& sv = thermo.speciator().solventIdentity();
     for (const auto& b : bulk)
     {
         if (!(b.second > 0.0)) continue;
@@ -208,10 +209,11 @@ SplitState splitAt(const ThermoPackage& thermo,
                 " `dissociatesTo`) -- the package cannot speciate what it cannot"
                 " map to species, and no name-identity fallback is applied.");
         for (const auto& st : it->second)
-            //  H and OH are the proton MEDIATORS of every family, never a
-            //  conserved total (a titrant NaOH bridges onto Na + OH): the
-            //  speciation closes them by electroneutrality (C661 C1).
-            if (st.species.key != "H" && st.species.key != "OH")
+            //  The solvent's own ions (water: H and OH) are the MEDIATORS of
+            //  every family, never a conserved total (a titrant NaOH bridges
+            //  onto Na + OH): the speciation closes them by electroneutrality
+            //  (C661 C1).  Their names are the chemistry's (C1015).
+            if (st.species.key != sv.lyonium && st.species.key != sv.lyate)
                 in.totals[st.species] += st.nu * b.second * 1.0e3 / water;
         if (nm == spec.component)
         {

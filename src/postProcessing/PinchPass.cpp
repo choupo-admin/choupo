@@ -238,7 +238,8 @@ int PinchPass::run(SimulationResult& result)
         if (ku == result.kpis.end()) continue;
         auto q0 = ku->second.find("Q");
         if (q0 != ku->second.end()) maxDutyW = std::max(maxDutyW, std::abs(q0->second));
-        for (const auto& d : reporting::unitHeatDuties(ku->second, u.name))
+        for (const auto& d : reporting::unitHeatDuties(ku->second, u.name,
+                     reporting::partsOf(result.columnParts, u.name)))
             maxDutyW = std::max(maxDutyW, std::abs(d.W));
     }
     const scalar noiseW = std::max(1.0e-6, 1.0e-9 * maxDutyW);
@@ -331,7 +332,8 @@ int PinchPass::run(SimulationResult& result)
             }
         }
         if (exchanger) continue;        // recovered heat, never a boundary duty
-        for (const auto& d : reporting::unitHeatDuties(kp, u.name))
+        for (const auto& d : reporting::unitHeatDuties(kp, u.name,
+                     reporting::partsOf(result.columnParts, u.name)))
         {
             if (std::abs(d.W) < noiseW) continue;
             if (tookGeneric && d.port.empty()) continue;   // the Q_kW twin

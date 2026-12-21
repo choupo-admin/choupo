@@ -30,6 +30,7 @@ License
 #include "cycloneModel/CycloneModel.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/SolidMixture.H"
+#include "core/Advisory.H"
 
 #include <cmath>
 #include <iomanip>
@@ -135,16 +136,19 @@ int Cyclone::solve(const DictPtr& dict,
 
     // ---- Model context + cut diameter ----------------------------------
     const scalar Q   = F * R * T / P;          // volumetric gas flow [m^3/s]
-    const scalar A   = Dc * Dc / 8.0;          // inlet area (Lapple standard)
-    const scalar vi  = Q / A;                  // inlet velocity [m/s]
     const scalar gasMass = F * MWg;            // kg/s of gas
     CycloneContext ctx;
-    ctx.Dc = Dc; ctx.Ne = Ne; ctx.Q = Q; ctx.vi = vi;
+    ctx.Dc = Dc; ctx.Ne = Ne; ctx.Q = Q;
     ctx.mu = mu; ctx.rho_g = rho_g; ctx.rho_p = rho_p; ctx.T = T;
     ctx.loading = (gasMass > 0.0) ? sMassTot / gasMass : 0.0;   // kg solid/kg gas
     // Full standard-cyclone geometry for the flow-pattern models (Iozia-Leith);
     // each dimension defaults to its Stairmand HE ratio x Dc (a Dc-only case runs).
     auto geom = oper->found("geometry") ? oper->subDict("geometry") : oper;
+    ctx.inletDeclared = geom->found("inletHeight") && geom->found("inletWidth")
+                     && geom->found("exitDiameter");
+    ctx.geometryDeclared = ctx.inletDeclared && geom->found("vortexLength")
+                     && geom->found("cylinderHeight") && geom->found("totalHeight")
+                     && geom->found("dustOutlet");
     ctx.a  = geom->lookupScalarOrDefault("inletHeight",    0.5   * Dc, Dims::length);
     ctx.b  = geom->lookupScalarOrDefault("inletWidth",     0.2   * Dc, Dims::length);
     ctx.De = geom->lookupScalarOrDefault("exitDiameter",   0.5   * Dc, Dims::length);
@@ -152,6 +156,26 @@ int Cyclone::solve(const DictPtr& dict,
     ctx.h  = geom->lookupScalarOrDefault("cylinderHeight", 1.5   * Dc, Dims::length);
     ctx.H  = geom->lookupScalarOrDefault("totalHeight",    4.0   * Dc, Dims::length);
     ctx.B  = geom->lookupScalarOrDefault("dustOutlet",     0.375 * Dc, Dims::length);
+    // Inlet area: the declared a b; undeclared, the Lapple standard Dc^2/8.
+    const scalar A   = ctx.inletDeclared ? ctx.a * ctx.b : Dc * Dc / 8.0;
+    const scalar vi  = Q / A;                  // inlet velocity [m/s]
+    ctx.vi = vi;
+    {
+        const std::string who = "cyclone '"
+            + (dict->name().empty() ? std::string("cyclone") : dict->name()) + "'";
+        const std::string extra = model->assumedDesignConstants(ctx);
+        std::string m;
+        if (!ctx.inletDeclared)
+            m = "cyclone: no inlet geometry declared (inletHeight, inletWidth,"
+                " exitDiameter) -- assumed the Lapple standard design (a = Dc/2,"
+                " b = Dc/4, De = Dc/2): inlet area Dc^2/8, N_H = 8 velocity heads"
+                + (extra.empty() ? std::string() : "; " + extra);
+        else if (!extra.empty())
+            m = "cyclone: body geometry not fully declared (vortexLength,"
+                " cylinderHeight, totalHeight, dustOutlet) -- assumed the Lapple"
+                " standard design's " + extra;
+        if (!m.empty()) AdvisoryLog::instance().add("default", "info", who, m);
+    }
     const scalar d50 = model->cutDiameter(ctx);
     const scalar dP  = model->pressureDrop(ctx);
 
@@ -261,7 +285,7 @@ int Cyclone::solve(const DictPtr& dict,
                   << "  Pressure drop dP = " << std::setprecision(0) << dP
                   << " Pa  (Eu = " << std::setprecision(1)
                   << (rho_g > 0 && vi > 0 ? dP/(0.5*rho_g*vi*vi) : 0.0)
-                  << " velocity heads; " << model->pressureDropName() << ")"
+                  << " velocity heads; " << model->pressureDropName(ctx) << ")"
                   << ",  inlet loading = " << std::scientific << std::setprecision(3)
                   << ctx.loading << " kg/kg\n" << std::fixed
                   << "  ------  grade efficiency by size  ------\n";

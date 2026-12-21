@@ -1,0 +1,23 @@
+/*---------------------------------------------------------------------------*\
+  The synthesis gas fed to the converter (Shamiri and Aliabadi 2021, Table 2).
+  F       300 000 Nm3/h at 22.414 m3/kmol (0 C, 1 atm) = 13 384.5 kmol/h.
+          The paper does not state the normal basis; this one is assumed.
+  P       8600 kPa gauge + 101.325 kPa.
+  T       234 C, the temperature at which the feed reaches the second
+          interchanger (section 4.2).
+  y       N2 0.2391, H2 0.623, NH3 0.0413, CH4 0.0172, Ar 0.0793.  Table 2
+          PRINTS the first two under the other's name.  README section 3
+          proves the swap.  The five sum to 0.9999 and are not rescaled.
+\*---------------------------------------------------------------------------*/
+
+componentMolarFlows
+{
+    N2   3200.23 kmol/h;
+    H2   8338.54 kmol/h;
+    NH3  552.78 kmol/h;
+    CH4  230.21 kmol/h;
+    Ar   1061.39 kmol/h;
+}
+
+T               234 degC;
+P               8701.325 kPa;

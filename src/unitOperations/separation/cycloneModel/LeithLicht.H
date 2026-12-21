@@ -36,11 +36,12 @@ Description
         ψ    = ρ_p d^2 Q / (18 μ D_c^3)            (inertia / Stokes number)
         n    = 1 − (1 − 0.67 D_c^0.14)(T/283)^0.3  (vortex exponent)
 
-    C is a geometric-configuration constant (dimensionless): Leith & Licht
-    tabulate it per cyclone family.  It is the empirical knob --- default
-    402.88 ("general-purpose" Lapple/Stairmand-like geometry), overridable
-    with `C <value>;` and exactly what a FitParameters calibration to data
-    would tune.  d50 is found by bisection on η = 0.5 (base default).
+    C is the geometric-configuration constant (dimensionless).  `C <value>;`
+    in the operation sets it (what a FitParameters calibration tunes);
+    otherwise it is COMPUTED from the declared geometry (all seven lengths,
+    `designConstant`); with no geometry declared the Lapple standard design's
+    402.9 is used and the run announces it.  d50 is found by bisection on
+    η = 0.5 (base default).
 \*---------------------------------------------------------------------------*/
 
 #pragma once
@@ -55,9 +56,17 @@ public:
     const std::string& type() const override { return type_; }
     void   readParameters(const DictPtr& oper) override;
     scalar gradeEfficiency(scalar d, const CycloneContext& c) const override;
+    std::string assumedDesignConstants(const CycloneContext& c) const override;
+
+    // Leith & Licht (1972) C from the cyclone's seven lengths.
+    static scalar designConstant(const CycloneContext& c);
 private:
+    scalar constantFor(const CycloneContext& c) const;
+
     inline static const std::string type_ = "LeithLicht";
-    scalar C_ = 402.88;          // geometric configuration constant
+    static constexpr scalar C_lapple_ = 402.88;   // Lapple standard design
+    bool   C_given_ = false;     // `C` declared in the operation
+    scalar C_ = C_lapple_;       // geometric configuration constant
 };
 
 } // namespace Choupo

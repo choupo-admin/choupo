@@ -218,7 +218,7 @@ Nine entries left `check_energy_closure`'s `KNOWN_OPEN`.  The gate now reports
 ## 6. What was NOT fixed, and it is named rather than implied
 
 * **`column04_multifeed_sidedraw` (−78.693876 kW)** and
-  **`column08_radfrac_multidraw` (−891.980060 kW)** are **undiagnosed**.  D2+D3
+  **`column08_rigorous_multidraw` (−891.980060 kW)** are **undiagnosed**.  D2+D3
   account for 1.645 kW and 2.145 kW of them; the rest is something else.  Both
   are multi-feed with side draws.  They stay pinned in `KNOWN_OPEN_KW`.
 * **The `simultaneous` MULTI-feed branch** reads each feed's *declared* `vf` and

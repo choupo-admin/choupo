@@ -961,10 +961,11 @@ std::map<std::string, scalar> BatchElectrodialysis::kpis() const
                 k["t_transfer_final_" + s.chD.ion[kk].key] = s.split.t[kk];
     }
 
+    const scalar MW_water_kg = thermo_->comp(iWater_).MW() * 1.0e-3;   // the record's, kg/mol
     k["m_dil_final"]  = (state_.n[iWater_] > 0.0)
-        ? nD / (state_.n[iWater_] * edCell::MW_WATER_KG) : 0.0;
+        ? nD / (state_.n[iWater_] * MW_water_kg) : 0.0;
     k["m_conc_final"] = (nConc_[iWater_] > 0.0)
-        ? nC / (nConc_[iWater_] * edCell::MW_WATER_KG) : 0.0;
+        ? nC / (nConc_[iWater_] * MW_water_kg) : 0.0;
     k["concentrationFactor"] = (n0C_[iCation_] > 0.0)
                              ? nC / n0C_[iCation_] : 0.0;
 

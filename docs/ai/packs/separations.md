@@ -85,6 +85,8 @@ operation { nStages 15; refluxRatio 2.0; distillateRate 50 kmol/h; P 1.01325 bar
 ```
 Stages above the topmost share are DRY; a feed there is refused.  Witness column33_reflux_return_cmo; KPI `nStagesActive`; Theory Guide `sec:column-reflux-return`.
 
+Stage heat (fullMESH): `stageHeat ( { name sideReboiler; stage 12; duty 300 kW; } );` `unit-ops.md`.
+
 Models: `WangHenke` = bubble-point sweep, cheap per pass, hundreds of passes, can fail near azeotropes; `simultaneous` = Newton on the whole column, ~6 iterations, stable through azeotropes; both assume constant molar overflow (CMO: no stage energy balance, so the reboiler duty is a remainder and does not close its own envelope). `fullMESH` carries the stage energy balances: it IS the rigorous MESH (reactive columns and `murphreeEfficiency` run on it). CMO suits similar molar latent heats; else `fullMESH` (column30). CMO to `fullMESH`: copy `converged/internalStates/<unit>` to `0/internalStates/<unit>`; see `azeotropic-column.md` §6 and `stream-state.md` §7. How-to: User Guide `sec:column-practice`.
 
 DOF: feed, P, nStages, feedStage fixed; `refluxRatio` + (`distillateRate` or `distillateRecovery`) = exactly specified. Both → refused. `distillateRecovery` is the fraction of that component's feed flow reaching the distillate; the engine searches the rate (for recycles).

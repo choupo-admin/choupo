@@ -2461,7 +2461,7 @@ operation
     massTransfer  { model SchockMiquel;  channelHeight 0.7 mm; }
     // viscosity, density and the solute's diffusivity come from
     // constant/thermoPhysPropDict (a membrane block refuses them)
-    osmotic       { model Pitzer; }
+    osmotic       { model Pitzer; beta0 0.0765; beta1 0.2664; Cphi 0.00127; }  // the SALT's coefficients are required (here NaCl, 25 C, Pitzer & Mayorga 1973)
 }
 \end{lstlisting}
 

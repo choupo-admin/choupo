@@ -60,8 +60,8 @@ propertyManifest
         "chemistry/water-dissociation.dat"
         {
             type          imported;
-            sha256        "e5e166abb5a1f1482bd50c50caf65cfaa46d725422cc78f6ab04786c8891f58f";
-            computationalSha256 "a4bf1f8f902f95e740a3100399b149894b8d380a82c9dfb17c6e81362ff91c89";
+            sha256        "3695e0aec05e8cb319da0b316f4f3e4c3d05e7fcdb3223800b73f6b0858895f0";
+            computationalSha256 "5db4aeeb4d77a2f3e6d159e5af8c229c0702aa81ed65c30507ed0c3536fbeedd";
             origin        "data/standards/chemistry/water-dissociation.dat";
             originSha256  "b2ae1698798cd472c4e75d1c4b186e1ac762852b40512a998ba247a22a0b9a80";
             release       Choupo-2608;

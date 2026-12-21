@@ -11,6 +11,11 @@ convention  Hessen2010-x;
 basis       moleFraction;
 set         Hessen2010;
 reaction    "1: 2 H2O = H3O+ + OH-";
+
+// The solvent this autoprotolysis belongs to: its component record
+// (components/), the name it carries in speciation states, and its own two
+// ions (lyonium, lyate).  Read once by the speciation loader (C1015).
+solvent { component water; species H2O; lyonium H; lyate OH; }
 // Table 1 row (1): a b c d
 lnK         ( 132.899 -13445.9 -22.4773 0.0 );
 // The paper prints no temperature range; the window is the set's own (set.dat,

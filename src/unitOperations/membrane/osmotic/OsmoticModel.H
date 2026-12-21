@@ -43,9 +43,10 @@ Description
                      π = φ(I) · ν R T c, with
                        φ = 1 − A_φ √I/(1+b√I) + m B^φ + m² C^φ,
                        B^φ = β⁰ + β¹ exp(−α√I),  I ≈ m ≈ c (1:1, dilute
-                       molality).  Defaults are NaCl at 25 °C (β⁰ 0.0765,
-                       β¹ 0.2664, C^φ 0.00127, A_φ 0.391, b 1.2, α 2.0);
-                       calibratable.  For seawater NaCl φ ≈ 0.92 < 1, so
+                       molality).  β⁰, β¹, C^φ are the SALT's and are
+                       REQUIRED (refused when absent); A_φ (0.391, water
+                       at 25 °C), b (1.2) and α (2.0) default and the
+                       default is announced.  For seawater NaCl φ ≈ 0.92 < 1, so
                        van't Hoff OVER-estimates π --- Pitzer relaxes it,
                        giving a higher flux/recovery.
 
@@ -81,6 +82,12 @@ public:
     virtual ~OsmoticModel() = default;
 
     virtual const std::string& type() const = 0;
+
+    //  The unit that owns this model ("membrane 'RO1'"), set by the caller
+    //  BEFORE readParameters so a refusal or an announced default names it.
+    void setLocus(const std::string& locus) { locus_ = locus; }
+    const std::string& locus() const { return locus_; }
+
     virtual void readParameters(const DictPtr& /*osmoticDict*/) {}
 
     // Osmotic pressure [Pa] of a solution at concentration c.
@@ -110,6 +117,8 @@ public:
     static void registerBuiltins();
 
 protected:
+    std::string locus_;
+
     // Gas constant in Pa·m³/(kmol·K) --- c [kmol/m³] · R · T → Pa.
     static constexpr scalar R_Pa_kmol = 8314.462618;
 

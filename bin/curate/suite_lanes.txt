@@ -342,6 +342,7 @@ PRE  | PAR    | bin/curate/check_pseudo_transient.py               | C538 P1: bu
 PRE  | PAR    | bin/curate/check_column_two_liquid.py                | C538 P3a: builds test/column_stage_split_check.cpp in a mkdtemp and runs column29b (both models) and three stable columns from scratch copies, writes nothing in the tree
 PRE  | PAR    | bin/curate/check_column_invariants.py                | C566 S2a: runs about twelve column cases from scratch copies (column20, 27, 02, 03, 07, 26), writes nothing in the tree
 PRE  | PAR    | bin/curate/check_column_analytic_jacobian.py         | analytic MESH Jacobian of the two-liquid and decanter columns: runs nine small column solves on private copies of shipped cases, writes nothing in the tree
+PRE  | PAR    | bin/curate/check_column_stage_heat.py                | C1016 S1 heat on a stage: runs about forty small column solves on private copies of column45 and column06, writes nothing in the tree
 PRE  | PAR    | bin/curate/check_murphree_mesh.py                    | C538 Murphree: runs about thirty small column solves on private copies of shipped cases, writes nothing in the tree
 PRE  | PAR    | bin/curate/check_activity_derivatives.py           | C545: builds test/nrtl_derivatives_check.cpp against libchoupo in a mkdtemp and runs it from the repository root, writes nothing in the tree
 PRE  | PAR    | bin/curate/check_phi_derivatives.py                | C545: builds bin/curate/_phiDerivativeProbe.cpp against libchoupo in a mkdtemp and runs it from the repository root, writes nothing in the tree

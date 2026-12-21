@@ -532,10 +532,10 @@ export function TopBar({ onMinWidth, menu, siteLinkHere = true }: {
         {/* The lockup doubles as "home": click -> the welcome screen.  (Back /
             forward is the browser's OWN -- the store mirrors navigation into
             history so Firefox's arrows navigate the app.) */}
-        <Group ref={brandRef} gap={7} align="center" wrap="nowrap" style={{ cursor: "pointer" }}
+        <Group ref={brandRef} gap={7} align="center" wrap="nowrap" style={{ cursor: "pointer", flexShrink: 0 }}
           onClick={goHome} title="Home (welcome)">
           <img src={`${import.meta.env.BASE_URL}logo2-mark.png`} alt="" height={26} style={{ display: "block", width: "auto", marginBottom: 1 }} />
-          <Text fw={700} size="md" data-logotype="" style={{ letterSpacing: 0.3, lineHeight: 1 }}>
+          <Text fw={700} size="md" data-logotype="" style={{ letterSpacing: 0.3, lineHeight: 1, flexShrink: 0, whiteSpace: "nowrap" }}>
             <span style={{ color: "light-dark(var(--mantine-color-accent-7), var(--mantine-color-accent-4))" }}>C</span>HOUPO<sup style={{ fontSize: "0.55em", fontWeight: 600, verticalAlign: "super", letterSpacing: 0 }}>®</sup>
           </Text>
         </Group>
