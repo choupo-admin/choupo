@@ -154,8 +154,8 @@ propertyManifest
         "parameters/eNRTL/Austgen1989/set.dat"
         {
             type          imported;
-            sha256        "423807313b9c5172e5eec213171dca626b78adcea023a286ff7dd86978ddaf22";
-            computationalSha256 "e79fe490aa7e5210a195d8f1931dd1d754524473652b67eb8741fb1b9f06fd6d";
+            sha256        "dc3486879b41a269ea5801ac9821a058e954aeb5b7ec7afad13de08004162f19";
+            computationalSha256 "b17aed4b4d0e73a2b6dae0bee017669d3819cc81f053947370e1c887093e94e5";
             origin        "data/standards/parameters/eNRTL/Austgen1989/set.dat";
             originSha256  "77c365da26e6bcb2be4c1b6c6946f87e0bc5194cc984ae8ed6686e2b5372f4b5";
             release       Choupo-2608;

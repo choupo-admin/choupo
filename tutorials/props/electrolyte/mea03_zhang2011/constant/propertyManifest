@@ -154,8 +154,8 @@ propertyManifest
         "parameters/eNRTL/Zhang2011/set.dat"
         {
             type          imported;
-            sha256        "b7c0e3825b8116f053fafb4fc3a5e0c15ef0c9e172dc150d8e028dd0e17d02f9";
-            computationalSha256 "eb8fe659de5437067aa202f4fbb1c1996adb966352a2a1da9a727930499f34e6";
+            sha256        "d89b8e2e8df0ff607738d0bdff1cbb97dfe5fceae0405d812a2afd69e60a317d";
+            computationalSha256 "2691d0521a0da223aa4341885f888cee3b9dc8197e57a55dd8b682df52b14711";
             origin        "data/standards/parameters/eNRTL/Zhang2011/set.dat";
             originSha256  "700394f7c910800a9277f6699e233c5b7757ba3c199ee8331588628e06adef48";
             release       Choupo-2608;
