@@ -1372,6 +1372,10 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
     //  masters") were it checking whether a human had retyped correctly a
     //  list it could compute.  So the field is REFUSED, not merely ignored:
     //  no dual reader, no fallback.
+    //  C1015: the solvent's identity, from its one loader on the chemistry
+    //  this package resolves; obtained ONCE here and handed down by value.
+    const electrolyte::SolventIdentity solvent =
+        electrolyte::SolventIdentity::load(actSet);
     std::vector<std::string> masters;
     {
         if (aq->found("speciation")
@@ -1386,7 +1390,8 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
         for (std::size_t i = 0; i < names.size(); ++i)
             if (comps[i].hasAqueousMapping())
                 for (const auto& ms : comps[i].aqueousMapping())
-                    if (ms.species.key != "H" && ms.species.key != "OH")
+                    if (ms.species.key != solvent.lyonium
+                     && ms.species.key != solvent.lyate)
                         u.insert(ms.species.key);
         masters.assign(u.begin(), u.end());
         if (thermoAnnounce())
@@ -2209,6 +2214,7 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
     }
     out.adoptReactiveEngine(
         std::make_unique<electrolyte::ReactiveVLE>(std::move(cfg)));
+    out.setSolventIdentity(solvent);
     return out;
 }
 
