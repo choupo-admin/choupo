@@ -3,6 +3,11 @@ variationReason "design-driver case: its own value differs from the catalogue re
 recordType aqueousSpeciation;
 schemaVersion 1;
 
+// The solvent this autoprotolysis belongs to: its component record
+// (components/), the name it carries in speciation states, and its own two
+// ions (lyonium, lyate).  Read once by the speciation loader (C1015).
+solvent { component water; species H2O; lyonium H; lyate OH; }
+
 species OH; masters ( { ion H; nu -1; } ); nuWater 1;
       logK25 -14; dH 56400; analytic ( 293.29227 0.1360833 -10576.913 -123.73158 0 -6.996455e-05 ); source "USGS PHREEQC phreeqc.dat (public domain)";
 

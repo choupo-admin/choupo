@@ -1402,7 +1402,8 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                     //  H and OH are the proton MEDIATORS of every family, never a
                     //  conserved total (a titrant NaOH bridges onto Na + OH): the
                     //  speciation closes them by electroneutrality (C661 C1).
-                    if (st.species.key != "H" && st.species.key != "OH")
+                    if (st.species.key != specSolver->solventIdentity().lyonium
+                     && st.species.key != specSolver->solventIdentity().lyate)
                         in.totals[st.species] += st.nu * (c_b[s] * 1.0e3 / rho);  // kmol/m3 -> mol/kg water
         const auto feedRes = specSolver->solve(in, verbosity);
 
@@ -1706,7 +1707,8 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
             if (conc[s] > 1.0e-30)
                 for (const auto& st : masterOfSolute[s])
                     //  H and OH: the proton mediators, never a conserved total (C661 C1).
-                    if (st.species.key != "H" && st.species.key != "OH")
+                    if (st.species.key != specSolver->solventIdentity().lyonium
+                     && st.species.key != specSolver->solventIdentity().lyate)
                         in.totals[st.species]
                         += st.nu * (conc[s] * 1.0e3 / rho);  // kmol/m3 -> mol/kg w
         return specSolver->solve(in, 0);        // advisories still log

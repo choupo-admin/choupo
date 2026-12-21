@@ -243,7 +243,7 @@ SpeciesForm FilmSpeciation::form(const std::string& species, scalar T_K) const
         scalar T;
         SpeciesForm operator()(const std::string& sp, int depth) const
         {
-            if (sp == "H2O") { SpeciesForm w; w.nuWater = 1.0; return w; }
+            if (sp == net.solventIdentity().species) { SpeciesForm w; w.nuWater = 1.0; return w; }
             if (depth > maxDepth)
                 throw std::runtime_error("FilmSpeciation: the formation"
                     " chain of '" + sp + "' is deeper than "
@@ -292,7 +292,7 @@ SpeciationResult FilmSpeciation::solveTwin(
     in.announceClosure = false;
     in.seed = seed;
     for (const auto& [m, v] : totals)
-        if (m != "H") in.totals[SpeciesId(m)] = v;
+        if (m != twin_->solventIdentity().lyonium) in.totals[SpeciesId(m)] = v;
     return twin_->solve(in, 0);
 }
 
@@ -302,10 +302,10 @@ FilmSpeciation::collapse(const SpeciationResult& s) const
     std::map<std::string, scalar> t;
     for (const auto& r : s.rows)
     {
-        if (r.name == "H") continue;
+        if (r.name == twin_->solventIdentity().lyonium) continue;
         const SpeciesForm f = form(r.name, Tref);
         for (const auto& [m, nu] : f.masters)
-            if (m != "H") t[m] += nu * r.molality;
+            if (m != twin_->solventIdentity().lyonium) t[m] += nu * r.molality;
     }
     return t;
 }
@@ -351,7 +351,7 @@ void FilmSpeciation::restrictOn(const SpeciationResult& reference)
         tableau_.transported.push_back(m);
         tableau_.charge.push_back(twin_->chargeOf(m));
     }
-    tableau_.transported.push_back("H");
+    tableau_.transported.push_back(twin_->solventIdentity().lyonium);
     tableau_.charge.push_back(1.0);
 
     const std::size_t n = tableau_.transported.size();
@@ -408,7 +408,7 @@ FilmNodeTotals FilmSpeciation::split(const SpeciationResult& eq) const
         const scalar m = r ? r->molality : 0.0;
         n.held.push_back(m);
         for (const auto& [mm, v] : form(s.heldSpecies, Tref).masters)
-            if (mm != "H") n.masters[mm] -= v * m;
+            if (mm != twin_->solventIdentity().lyonium) n.masters[mm] -= v * m;
     }
     const scalar aO = apparentOxygen(eq);
     if (std::isfinite(aO))
@@ -434,7 +434,7 @@ SpeciationResult FilmSpeciation::solveNode(const FilmNodeTotals& node,
     in.announceClosure = false;
     in.seed = seed;
     for (const auto& [m, v] : node.masters)
-        if (m != "H") in.totals[SpeciesId(m)] = v;
+        if (m != twin_->solventIdentity().lyonium) in.totals[SpeciesId(m)] = v;
     for (std::size_t k = 0; k < steps_.size(); ++k)
         in.totals[SpeciesId(steps_[k].heldSpecies)] = node.held.at(k);
     //  A true-water set: the node's apparent O = the water basis's (a film
@@ -443,7 +443,7 @@ SpeciationResult FilmSpeciation::solveNode(const FilmNodeTotals& node,
     {
         scalar o = node.waterO;
         for (const auto& [m, v] : node.masters)
-            if (m != "H") o += v * SpeciationSolver::oxygenOfSpecies(m);
+            if (m != twin_->solventIdentity().lyonium) o += v * SpeciationSolver::oxygenOfSpecies(m);
         for (std::size_t k = 0; k < steps_.size(); ++k)
             o += node.held.at(k) * SpeciationSolver::oxygenOfSpecies(steps_[k].heldSpecies);
         in.apparentOxygen = o;
@@ -460,7 +460,7 @@ scalar FilmSpeciation::omega(std::size_t k, const SpeciationResult& node,
     auto term = [&](const std::string& sp, scalar nu)
     {
         const SpeciesRow* r = row(node, sp);
-        const scalar a = (sp == "H2O") ? node.aw : (r ? r->activity : 0.0);
+        const scalar a = (sp == twin_->solventIdentity().species) ? node.aw : (r ? r->activity : 0.0);
         if (a <= 0.0) (nu > 0.0 ? zeroProduct : zeroReactant) = true;
         else logQ += nu * std::log10(a);
         const SpeciesForm f = form(sp, T_K);
@@ -479,7 +479,7 @@ scalar FilmSpeciation::concentration(const SpeciationResult& node,
                                      const std::string& species,
                                      scalar kgwPerM3) const
 {
-    if (species == "H2O") return kgwPerM3 / solventMW_;
+    if (species == twin_->solventIdentity().species) return kgwPerM3 / solventMW_;
     const SpeciesRow* r = row(node, species);
     return (r ? r->molality : 0.0) * kgwPerM3;
 }

@@ -82,8 +82,8 @@ propertyManifest
         "parameters/eNRTL/Austgen1989/1a-water-autoprotolysis.dat"
         {
             type          imported;
-            sha256        "49fbf0081f116f52f37ded1551346ed336dd41b6d2a0306e2c04e9095177ba39";
-            computationalSha256 "827d56779ced64f1ea5f3a3a13f62b1201e6bcce50d3369a3896389dd3b994ff";
+            sha256        "19399b4e496d3e8c8f5213895b39c4528a74371d4b6b7ae539dc87b1f0523283";
+            computationalSha256 "b6108f5f467df1f5d3125ea81fff6ce53040f792151d2f4a78e2772d61448f85";
             origin        "data/standards/parameters/eNRTL/Austgen1989/1a-water-autoprotolysis.dat";
             originSha256  "8d63272f210dcadda95d4076ebd4baf004cde40a39ec38f51a1399597c78c904";
             release       Choupo-2608;

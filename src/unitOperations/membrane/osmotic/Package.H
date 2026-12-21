@@ -149,7 +149,8 @@ public:
                     //  H and OH are the proton MEDIATORS of every family, never a
                     //  conserved total (a titrant NaOH bridges onto Na + OH): the
                     //  speciation closes them by electroneutrality (C661 C1).
-                    if (st.species.key != "H" && st.species.key != "OH")
+                    if (st.species.key != spec_->solventIdentity().lyonium
+                     && st.species.key != spec_->solventIdentity().lyate)
                         in.totals[st.species] += st.nu * c[s] * 1.0e3 / kgWater;
                     any = true;
                 }
