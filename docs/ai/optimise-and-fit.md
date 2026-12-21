@@ -67,6 +67,16 @@ The order, one stop after each (the user reads and decides):
    far the optimum is from the region the plant data cover, and what was NOT
    validated.  Ask the user whether the change is operable.
 
+A NON-CONVEX problem (a pooling blend: the quality of a pool times the flow
+it sends on is a bilinear term) has several KKT points; `method sqp;` certifies
+whichever one a start reaches and nothing about the others.  Keep a named
+carrier stream on a blender whose product can be empty, run from more than one
+start (`optim18_pooling_two_optima`, `optim19_pooling_two_optima_start2`:
+266.69 and 40.04 money per hour, both CONVERGED), report each start's status,
+and take "the best of N" over CONVERGED runs only: a stopped run prints a
+`best objective` for an infeasible iterate.  The objective and multipliers are
+printed lines, not result-JSON rows (C1012 request E3).
+
 `method sqp;` updates its Lagrangian Hessian by damped BFGS; `options {
 hessianUpdate dfp; }` swaps in the DFP update (C649, for teaching: same
 Powell damping, announced; `optim16_sqp_dfp_vs_bfgs`, Theory Guide

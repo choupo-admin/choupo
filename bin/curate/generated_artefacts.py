@@ -174,6 +174,12 @@ ENTRIES = [
             "calcite limit moved (multipliers, the five certificate numbers, the status, the response of the "
             "constraint) and plain runs at fixed module counts around a whole element; needs the built engine "
             "(CHOUPO_BIN or CHOUPO_SOLVE in a worktree)"),
+    _e("poolingRuns", ["gui/src/case/poolingRuns.json"],
+       [PY, "bin/curate/c1012_pooling_runs.py"],
+       [PY, "bin/curate/c1012_pooling_runs.py", "--check"], "build",
+       note="C1012 S3: native SQP runs of scratch copies of optim18/optim19 (the pooling problem from two starts, "
+            "the carrier stream at three sizes, two starts that end in the QP's refusal; a stopped run keeps no "
+            "objective); needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE in a worktree)"),
     _e("uf-synthetic-bench-datasets", ["tutorials/steady/membranes/membrane30_uf_bench_fit/constant/experimental/synthetic_*.dat"],
        [PY, "bin/curate/c1009_synthetic_bench.py"],
        [PY, "bin/curate/c1009_synthetic_bench.py", "--check"], "build",

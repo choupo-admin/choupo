@@ -1,0 +1,46 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Pooling problem on two real hydrocarbons.  Benzene is the carrier and
+  TOLUENE plays the part of the quality that is limited (the part sulfur
+  plays in a refinery blend): its mole fraction in each product is capped.
+  This is an analogy, no species here is sulfur.
+
+      A (4 % toluene) --\
+                         [pool] --[splitP]--> pX --\
+      B (1 % toluene) --/                           [blendX] --> X
+                                    \--> pY --\     /
+      C (2.5 %)  bypass --[splitC]--> cX ------------+
+                                    \--> cY --[blendY] --> Y
+      KX, KY: a named carrier stream of pure benzene on each blender.
+
+  The carriers keep every product stream non-empty at every iterate, so a
+  product's composition is always defined; their flow is an input of the
+  case (0/KX, 0/KY), not an optimisation variable, and it is part of the
+  products X and Y that the profit prices.
+\*---------------------------------------------------------------------------*/
+
+variables
+{
+    sPX   0.5;     // share of the pool sent to X
+    sPY   0.5;     // share of the pool sent to Y
+    sCX   0.5;     // share of the bypass sent to X
+    sCY   0.5;     // share of the bypass sent to Y
+}
+
+units
+(
+    { name pool;    type mixer;    inputs ( A B );        outputs ( P ); }
+    { name splitP;  type splitter; in P; outputs ( pX pY );
+      operation { fractions ( $sPX $sPY ); } }
+    { name splitC;  type splitter; in C; outputs ( cX cY );
+      operation { fractions ( $sCX $sCY ); } }
+    { name blendX;  type mixer;    inputs ( pX cX KX );   outputs ( X ); }
+    { name blendY;  type mixer;    inputs ( pY cY KY );   outputs ( Y ); }
+);

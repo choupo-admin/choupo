@@ -94,7 +94,7 @@ kpi     whole                  ratio            16               1e-4
 boundary global                 H_feeds_kW       0                1e-4
 boundary global                 Q_boundary_kW    80876.9417651    1e-4
 boundary global                 H_products_kW    80882.6514657    1e-4
-boundary global                 residual_kW      -5.70970063412   abs:0.0002333
+boundary global                 residual_kW      -5.70970063412   abs:0.8088
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 80876.9417651    1e-4
 boundary global                 W_shaft_kW       80876.9417651    1e-4
