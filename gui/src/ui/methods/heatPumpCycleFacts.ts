@@ -65,6 +65,12 @@ export const STATES = [
   { n: 4, stream: "vapourHP", role: "hot vapour leaving the compressor" },
 ] as const;
 
+/** Number formats of the chapter's cards and of the glass scene: ONE home, so a label is the card's text. */
+const sig = (n: number) => (v: number | null | undefined): string =>
+  typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
+export const g3 = sig(3), g4 = sig(4), g5 = sig(5);
+export const bar = (pa: number | null): number | null => (pa === null ? null : pa / 1e5);
+
 const fin = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const all = (...v: (number | null)[]): boolean => v.every((x) => x !== null);
 
@@ -364,4 +370,38 @@ export function runRow(cycle: RunResult | null | undefined, props: RunResult | n
     Tout: kpi(cycle, COMPRESSOR.unit, "T_out"), Pe: saturationFull(props, EVAP_ROW).psat,
     rhoV: saturationFull(props, EVAP_ROW).rhoV, capacity: volumetricCapacity(props, cycle),
   };
+}
+
+// ---- the glass scene's page functions (C1010) -----------------------------------------------
+
+/** PAGE (ammonia, the condenser): the sensible duty of the condenser split into the desuperheating and the subcooling.
+ *  The engine prints ONE `Q_sensible_kW` (the phase changer's kpis); with subcooling the split is the page's:
+ *  subcooling = m (hL_sat - h_outlet) from the saturation row of the properties run, desuperheating = the rest.
+ *  kW, magnitudes (the heat leaves the fluid).  desup + sub = the engine's |Q_sensible_kW| by construction. */
+export function condenserZones(r: RunResult | null | undefined, dome: RunResult | null | undefined):
+  { desup: number; latent: number; sub: number; total: number } | null {
+  const Qs = kpi(r, CONDENSER.unit, "Q_sensible_kW"), Ql = kpi(r, CONDENSER.unit, "Q_latent_kW"), Q = kpi(r, CONDENSER.unit, "Q_kW");
+  const Tsat = kpi(r, CONDENSER.unit, "Tsat"), Tout = kpi(r, CONDENSER.unit, "T_out");
+  const s1 = state(r, CONDENSER.outlet), hL = saturationRow(dome, COND_ROW).hL;
+  if (!all(Qs, Ql, Q, Tsat, Tout) || Q! >= 0) return null;
+  const sens = -Qs!;
+  const subcooled = Tsat! - Tout! > 1e-3;
+  if (subcooled && !all(s1.h, s1.m, hL)) return null;
+  const sub = subcooled ? Math.min(sens, Math.max(0, s1.m! * (hL! - s1.h!))) : 0;
+  return { desup: sens - sub, latent: -Ql!, sub, total: -Q! };
+}
+
+/** PAGE (the evaporator): the share of its duty that superheats the vapour, Q_sensible / Q (0 when it prints none). */
+export function evaporatorSuperheatShare(r: RunResult | null | undefined): number | null {
+  const Qs = kpi(r, EVAPORATOR.unit, "Q_sensible_kW"), Q = kpi(r, EVAPORATOR.unit, "Q_kW");
+  if (!all(Qs, Q) || Q! <= 0) return null;
+  const x = Qs! / Q!;
+  return x > 1e-9 ? x : 0;
+}
+
+/** PAGE: the liquid's share of the volume after the valve, (1 - x) rho_out / rho_L_out of the valve's own rows
+ *  (homogeneous, no slip: the valve's own volume relation). */
+export function liquidVolumeShare(r: RunResult | null | undefined): number | null {
+  const x = kpi(r, VALVE.unit, "x_mass_out"), rho = kpi(r, VALVE.unit, "rho_out"), rhoL = kpi(r, VALVE.unit, "rho_L_out");
+  return all(x, rho, rhoL) && rhoL! > 0 ? (1 - x!) * rho! / rhoL! : null;
 }

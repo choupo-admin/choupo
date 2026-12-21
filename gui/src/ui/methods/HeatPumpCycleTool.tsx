@@ -43,21 +43,18 @@ import {
 import { GwpCard, LawStamp, MarketFinder, MovingCard, QuotaCard, SafetyCard } from "./RefrigerantLawCards.js";
 import {
   COMPRESSOR, COND_ROW, DOME_WITNESS, EVAP_ROW, HEATPUMP_WITNESS, KNOBS, NAMED, NAMED_IDS, NH3_RECORD_FRACTION, STATES, VALVE,
-  boundaryResidual, carnot, carnotFraction, cops, cycleOverrides, declaredKnobs, energy, exergyFraction, exergyLedger, exergyResidual,
+  bar, g3, g4, g5, boundaryResidual, carnot, carnotFraction, cops, cycleOverrides, declaredKnobs, energy, exergyFraction, exergyLedger, exergyResidual,
   kpi, ledgerSurroundings, leverRule, loopSum, namedKnobs, propsOverrides, runRow,
   saturationPressures, saturationRow, saturationTemperatures, specificEnergies, state, type KnobSpec, type KnobValues,
 } from "./heatPumpCycleFacts.js";
 import { carnotCooling, copValue } from "./copArithmetic.js";
 import { UTILITY_LEVELS } from "./utilitiesHeatMath.js";
 import { coilKW, liftK, workKW } from "./notVillainFacts.js";
+import { HeatPumpGlass } from "./HeatPumpGlass.js";
 import { ExergyBar, HeatPumpSchematic, PhDiagram, TsDiagram } from "./heatPumpFigures.js";
 
 export const HEATPUMP_THEORY_LABEL = "sec:heat-pump-cycle";
 
-const sig = (n: number) => (v: number | null | undefined): string =>
-  typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
-const g3 = sig(3), g4 = sig(4), g5 = sig(5);
-const bar = (pa: number | null): number | null => (pa === null ? null : pa / 1e5);
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 const NO_OVERRIDES: readonly never[] = [];
@@ -574,7 +571,7 @@ export function HeatPumpCycleTool({ runs }: { runs?: HeatPumpRuns } = {}): JSX.E
       mechanism: <Stack gap="xs">{panel}
         <Text size="xs" c="dimmed" data-knob-scope="">The tables and figures of the chapter follow the knobs; the predictions, the utility, the fluid and the problems use fixed runs.</Text>
         <Box style={{ opacity: stale ? 0.5 : 1 }}><MechanismCard r={run} busy={busy} /></Box></Stack>,
-      devices: <Stack gap="xs"><HeatPumpSchematic run={run.cycle} /><DevicesCard r={run} busy={busy} /></Stack>,
+      devices: <Stack gap="xs"><HeatPumpGlass cycle={run.cycle} dome={run.dome} knobs={panel} busy={busy} schematic={<HeatPumpSchematic run={run.cycle} />} /><HeatPumpSchematic run={run.cycle} /><DevicesCard r={run} busy={busy} /></Stack>,
       energy: <EnergyCard r={run} busy={busy} />,
       cop: <CopCard r={run} busy={busy} />,
       carnot: <Stack gap="xs"><CarnotCard r={run} busy={busy} /><LiftCard runs={r} busy={busy} /></Stack>,
