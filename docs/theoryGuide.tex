@@ -21739,11 +21739,11 @@ feasibility being split into its equality and its inequality part:
 \begin{align}
   \bigl\lVert\nabla f+\textstyle\sum_j\lambda_j\nabla h_j+\sum_i\mu_i\nabla g_i
      +\sum_k\nu_k\,\mathbf e_k\bigr\rVert_\infty &\le \varepsilon_{\mathrm{stat}}
-     &&\text{stationarity},\label{eq:kkt-stat}\\
+     &&\text{stationarity},\label{eq:kkt-res-stat}\\
   \max|h_j|\le\varepsilon_h,\qquad \max_i g_i^{+}&\le\varepsilon_g
-     &&\text{primal feasibility},\label{eq:kkt-feas}\\
-  \max_i\max(0,-\mu_i)&=0 &&\text{dual feasibility},\label{eq:kkt-dual}\\
-  \max_i|\mu_i\,g_i|&\le\varepsilon_c &&\text{complementarity}.\label{eq:kkt-compl}
+     &&\text{primal feasibility},\label{eq:kkt-res-feas}\\
+  \max_i\max(0,-\mu_i)&=0 &&\text{dual feasibility},\label{eq:kkt-res-dual}\\
+  \max_i|\mu_i\,g_i|&\le\varepsilon_c &&\text{complementarity}.\label{eq:kkt-res-compl}
 \end{align}
 Here $\nu_k$ is the multiplier of an active bound on variable $k$.  The
 engine writes every inequality as $g\le 0$ (an upper limit is
@@ -21754,9 +21754,9 @@ unit (\code{OptimizationDriver.cpp:1552--1555}).  The multipliers are
 printed under the word \code{lambda}, the inequality ones marked
 \code{ACTIVE} above $10^{-8}$; on this page $\lambda$ stands for an
 equality row and $\mu$ for an inequality row.  The residuals of
-Eq.~\ref{eq:kkt-stat}--\ref{eq:kkt-compl} are computed at
+Eq.~\ref{eq:kkt-res-stat}--\ref{eq:kkt-res-compl} are computed at
 \code{SQP.cpp:1247--1266} with the \emph{new} QP multipliers.  The
-multiplier of an active bound enters Eq.~\ref{eq:kkt-stat} (\code{SQP.cpp:1249--1256})
+multiplier of an active bound enters Eq.~\ref{eq:kkt-res-stat} (\code{SQP.cpp:1249--1256})
 and is dropped from the multipliers the solver returns
 (\code{SQP.cpp:1108--1110}), so the printed rows alone do not add up the
 balance.
@@ -42929,7 +42929,7 @@ they can disagree by $\sim$3$\times$ in $d_{50}$ (\file{cyclone05\_dirgo\_leith\
         $\psi=\rho_p d^2 Q/(18\mu D^3)$ is the inertia parameter, $C$ the
         geometric constant --- \code{C} if declared, else computed from the
         seven declared lengths, $C = 8K_c/(K_aK_b)^2$ with
-        $K_c=(2V_s+V_{nl})/(2D^3)$ (Leith \& Licht 1972; Lapple standard
+        $K_c=(2V_s+V_{nl})/(2D^3)$ (Leith \& Licht 1972 \cite{LeithLicht1972}; Lapple standard
         402.9, Stairmand high-efficiency 551.3), else the Lapple 402.88,
         announced --- and $n=1-(1-0.67\,D^{0.14})(T/283)^{0.3}$ the vortex
         exponent (weaker spin in a hotter, wider cyclone).
@@ -54281,6 +54281,12 @@ checked against the paper.
 \emph{Powder Technol.}\ \textbf{7}(5) (1973) 285--292,
 doi:10.1016/0032-5910(73)80037-3.  The powder groups of
 Section~\ref{sec:fluidised-bed}; not yet checked against the paper.
+
+\bibitem{LeithLicht1972} Leith, D., \& Licht, W., ``The collection
+efficiency of cyclone type particle collectors --- a new theoretical
+approach,'' \emph{AIChE Symposium Series} 68(126), 196--206, 1972.  The
+back-mixing cyclone efficiency and its geometric constant $C$; Choupo's
+\code{LeithLicht} cyclone model.
 
 \bibitem{IoziaLeith1989} Iozia, D. L. \& Leith, D., \emph{Aerosol Sci.
 Technol.}\ \textbf{10}, 491, 1989.  The flow-pattern cut-size model,
