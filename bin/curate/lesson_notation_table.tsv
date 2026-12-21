@@ -58,3 +58,4 @@ unit-operations/separations/distillation	N1	duty_symbol	reboiler Q_reb
 @globalOptimisationLesson	place	domain	optimisation
 @steamCycleEquipmentLesson	place	domain	unit-operations
 @henNetworkLesson	place	domain	unit-operations/heat
+@waterNetworkLesson	place	domain	optimisation

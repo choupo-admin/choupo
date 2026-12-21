@@ -21,10 +21,10 @@
     "engines": 5
   },
   "tutorials": {
-    "runnableCases": 919,
-    "regressionChecks": 869,
+    "runnableCases": 920,
+    "regressionChecks": 870,
     "byTier": {
-      "witness": 812,
+      "witness": 813,
       "tutorial": 89,
       "showcase": 18
     }

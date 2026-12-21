@@ -1,0 +1,39 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Water network of three operations (A, B, C).  The contaminant is phenol and
+  the water is the carrier.  Each operation is a MIXER of its water inlet with
+  a NAMED load stream (LA, LB, LC: pure phenol, the mass the operation puts
+  into the water, fixed by the case); the mixer outlet is the operation's
+  outlet.  Reuse is a splitter on the outlet of A, whose two branches enter
+  the inlets of B and of C.  The outlets of B and C are the discharges.
+
+      WA ---[opA]--> oA --[spA]--> aB --[inB]--> iB --[opB]--> oB (discharge)
+       LA ---^                \      WB ---^        LB ---^
+                               \--> aC --[opC]--> oC (discharge)
+                                       LC ---^
+
+  Fresh water enters through WA and WB only; C is fed by the outlet of A.
+\*---------------------------------------------------------------------------*/
+
+variables
+{
+    rAB   1.0;     // weight of the branch oA -> aB (the optimisation variable)
+    rAC   1.0;     // weight of the branch oA -> aC, a declared constant: only the ratio rAB / rAC matters
+}
+
+units
+(
+    { name opA;  type mixer;    inputs ( WA LA );   outputs ( oA ); }
+    { name spA;  type splitter; in oA; outputs ( aB aC );
+      operation { fractions ( $rAB $rAC ); } }
+    { name inB;  type mixer;    inputs ( WB aB );   outputs ( iB ); }
+    { name opB;  type mixer;    inputs ( iB LB );   outputs ( oB ); }
+    { name opC;  type mixer;    inputs ( aC LC );   outputs ( oC ); }
+);

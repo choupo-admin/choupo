@@ -21882,6 +21882,50 @@ equivalence the page asserts, not one the engine proves.  Source: McCormick
 \cite{McCormick1976} for the inequalities; Haverly \cite{Haverly1978} for the
 problem class.
 
+\subsection{Water-using operations with a fixed contaminant load: the least fresh water}\label{sec:water-network}
+
+The EduTool \emph{How little fresh water} (C1012; tool id
+\code{water-network}) follows the shipped case
+\code{optim20\_water\_network\_reuse}.  Three operations $j$ each add a fixed
+contaminant load $m_j$ (kmol/h) to a water stream and tolerate the mole
+fraction $C_j^{\mathrm{in}}$ at the inlet and $C_j^{\mathrm{out}}$ at the
+outlet (parts per million).  In the case each operation is a mixer of its water
+inlet with a named load stream of pure phenol, so the mass an operation adds is
+a stream and the mole balance of the network closes by the golden rows.  The
+operation needs at least
+\begin{equation}
+  F_j^{\min}=\frac{m_j}{C_j^{\mathrm{out}}-C_j^{\mathrm{in}}}\label{eq:water-limiting-flow}
+\end{equation}
+of water (limiting flow); with every operation at its limiting flow the fresh
+water is $\sum_j F_j^{\min}$.
+
+\paragraph{The target, as arithmetic.}  Cut the concentration axis at every
+limit and let each operation spread its load uniformly between its limits (the
+limiting composite curve of Wang and Smith \cite{WangSmith1994}).  The running
+load $M(C)$ below $C$ must be carried by the fresh water $F$ entering at zero
+concentration, which carries at most $F\,C$ by the time it reaches $C$, so
+\begin{equation}
+  F_{\min}=\max_k \frac{M(C_k)}{C_k}\label{eq:water-target}
+\end{equation}
+over the interval boundaries $C_k$; the boundary that attains the maximum is the
+pinch.  Concentrations are mole fractions, so no molar mass enters.  This is
+ARITHMETIC OF THE TARGET, NOT AN ENGINE RUN (contract RELAXATION ARITHMETIC):
+the engine prints no water target; \file{bin/curate/c1012\_water\_target.py}
+computes the table from the case's declared numbers in exact rational
+arithmetic, and the test of the page recomputes the maximum by a dense grid of
+$M(C)/C$.  Validity: one contaminant, fixed loads, fresh water at zero
+concentration, no regeneration, an operation spreading its load uniformly.
+
+\paragraph{The network, as an engine run.}  The case minimises the two fresh
+flows with the outlet limits and the inlet limit of the second operation as
+constraints (\code{method sqp}); the outlet of the first operation is split
+between the second and third.  The engine's mole fraction is the load over the
+whole stream (flow plus load) whereas \eqref{eq:water-target} divides by the
+water flow, so the engine's fresh water is below the target by the load's share
+of the stream.  The balance at a mixer fed by streams of unknown flow and
+unknown concentration is bilinear (Section~\ref{sec:pooling-bilinear}), so the
+certificate is local.  Regeneration is not built (request E10 of C1012).
+
 \subsection{From KKT to a quadratic program}
 
 Newton's method on the nonlinear KKT system
@@ -53550,6 +53594,11 @@ factorable nonconvex programs: Part I --- Convex underestimating problems,
 \emph{Mathematical Programming} \textbf{10} (1976) 147--175,
 doi:10.1007/BF01580665. Source of the four inequalities that enclose a product of two
 bounded variables (Sec.~\ref{sec:pooling-bilinear}).
+
+\bibitem{WangSmith1994} Wang, Y. P. and Smith, R., Wastewater minimisation, \emph{Chemical
+Engineering Science} 49 (1994) 981--1006. Cited for the limiting composite curve of a
+fixed-load water network; the citation was taken from the design record and the paper's text
+was not read for this section (Sec.~\ref{sec:water-network}).
 
 \bibitem{Davidon1959} Davidon, W. C., ``Variable metric method for minimization'', SIAM J. Optim. 1 (1991) 1--17; the Argonne National Laboratory Research and Development Report ANL-5990 of May 1959 (revised November 1959), published with a belated preface (p.~1). Read for sec:sqp-dfp-bfgs: title page and preface (pp.~1--2), for the history only.
 
