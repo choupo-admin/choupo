@@ -57,7 +57,9 @@ export const networkCase = (id: typeof CASE_ONE | typeof CASE_TWO): NetworkCase 
 };
 
 export const sig = (n: number) => (v: number): string => (Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—");
-export const g3 = sig(3), g4 = sig(4), g5 = sig(5);
+export const g3 = sig(3), g4 = sig(4);
+/** `page`: a number as shown: three decimals for tens, otherwise at most four significant figures. */
+export const g5 = (v: number): string => (Math.abs(v) >= 10 && Math.abs(v) < 100 ? String(Number(v.toFixed(3))) : g4(v));
 export const celsius = (k: number): string => g4(k - 273.15);
 
 /** `page`: the heat-capacity flow rates of an exchanger's two sides, kW/K, from its duty and its terminal temperatures. */

@@ -33,16 +33,16 @@ import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./
 import type { Prediction } from "./lessonPredict.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
+import { McCormickFigure, ProfitFigure } from "./poolingFigures.js";
 import { GLOBAL_LIMITS, GLOBAL_OPENING, GLOBAL_QUIZ, GLOBAL_STEPS, POOL_BOX } from "./globalOptimisationLesson.js";
 import {
   CARRIER_SIZES, CASE_ONE, CASE_TWO, DECL, RELAX, bestRunIn, carrierRuns, convergedStarts, envelopeAt,
-  envelopeRows, g3, g4, g6, incumbent, intervalText, mccormick, nodeBound, nodes, poolQuality, profitByBalance, rootGap, rootNode, sci,
+  envelopeRows, flowText, g3, g4, g6, incumbent, intervalText, mccormick, nodeBound, nodes, poolQuality, profitByBalance, rootGap, rootNode, sci,
   startRun, stoppedRuns, unitPerKmolh, type PoolRun,
 } from "./globalOptimisationFacts.js";
 
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
-const INK = "currentColor";
 const pc = (x: number): string => `${g4(x * 100)} %`;
 
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "recorded table" });
@@ -85,8 +85,8 @@ function OptimaCard(): JSX.Element {
     ["status", (r) => `${r.status}, ${r.reason}`],
     ["objective, money per hour (engine)", (r) => g6(r.objective)],
     ["profit by the balance (page)", (r) => g6(profitByBalance(r))],
-    ["feeds A, B, C, kmol/h", (r) => ["A", "B", "C"].map((n) => g4(r.streams[n]!.F_kmolh)).join(", ")],
-    ["products X, Y, kmol/h", (r) => ["X", "Y"].map((n) => g4(r.streams[n]!.F_kmolh)).join(", ")],
+    ["feeds A, B, C, kmol/h", (r) => ["A", "B", "C"].map((n) => flowText(r.streams[n]!.F_kmolh)).join(", ")],
+    ["products X, Y, kmol/h", (r) => ["X", "Y"].map((n) => flowText(r.streams[n]!.F_kmolh)).join(", ")],
     ["pool quality", (r) => pc(poolQuality(r))],
     ["active rows", (r) => r.multipliers.filter((m) => m.active).map((m) => m.path).join(", ")],
     ["multipliers of the active rows, money per kmol/h (Y.F, X.F) or per unit fraction", (r) => r.multipliers.filter((m) => m.active).map((m) => m.path.endsWith(".F") ? g4(unitPerKmolh(m.lambda)) : g4(m.lambda)).join(", ")],
@@ -106,6 +106,7 @@ function OptimaCard(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
+      <Text size="sm">"0 (closes)" is a flow below 10⁻⁶ kmol/h, the round-off of a closed balance.</Text>
       <Text size="sm">Each certificate is a statement about its own point.  The two profits differ by a factor of {g3(ONE.objective / TWO.objective)} (page).</Text>
     </Box>
   );
@@ -156,31 +157,6 @@ function CarrierCard(): JSX.Element {
 
 // ---- step 5: the envelope --------------------------------------------------------------------------------------------
 
-export function EnvelopeFigure(): JSX.Element {
-  const b = POOL_BOX, u = b.uHi / 2, W = 560, H = 230, L = 54, R = 12, T = 12, B = 34;
-  const N = 40, qs = Array.from({ length: N + 1 }, (_, i) => b.qLo + ((b.qHi - b.qLo) * i) / N);
-  const lo = qs.map((q) => envelopeAt(b, q, u).lower), up = qs.map((q) => envelopeAt(b, q, u).upper), pr = qs.map((q) => q * u);
-  const y0 = Math.min(...lo), y1 = Math.max(...up);
-  const X = (q: number) => L + ((q - b.qLo) / (b.qHi - b.qLo)) * (W - L - R), Y = (v: number) => H - B - ((v - y0) / (y1 - y0)) * (H - B - T);
-  const path = (ys: number[]) => qs.map((q, i) => `${i ? "L" : "M"}${X(q).toFixed(1)},${Y(ys[i]!).toFixed(1)}`).join(" ");
-  const t = { fontSize: 11, fill: INK } as const;
-  return (
-    <Box data-figure="envelope" style={SCROLL}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ minWidth: 420 }} role="img" aria-label="The product q u between its McCormick lower and upper bounds, at the middle flow">
-        <path d={path(up)} fill="none" stroke={INK} strokeWidth={1.4} strokeDasharray="5 3" />
-        <path d={path(lo)} fill="none" stroke={INK} strokeWidth={1.4} strokeDasharray="5 3" />
-        <path d={path(pr)} fill="none" stroke={INK} strokeWidth={2.2} />
-        <text x={L} y={H - B + 16} {...t}>{pc(b.qLo)}</text><text x={W - R} y={H - B + 16} textAnchor="end" {...t}>{pc(b.qHi)}</text>
-        <text x={(L + W - R) / 2} y={H - 6} textAnchor="middle" {...t}>pool quality q, at the flow u = {g4(u)} kmol/h</text>
-        <text x={L - 4} y={H - B} textAnchor="end" {...t}>{g3(y0)}</text><text x={L - 4} y={T + 8} textAnchor="end" {...t}>{g3(y1)}</text>
-        <text x={W - R - 4} y={Y(up[N]!) - 4} textAnchor="end" {...t}>upper bound</text>
-        <text x={W - R - 4} y={Y(lo[N]!) + 14} textAnchor="end" {...t}>lower bound</text>
-        <text x={L + 6} y={Y(pr[0]!) - 6} {...t}>w = q u (solid)</text>
-      </svg>
-    </Box>
-  );
-}
-
 function EnvelopeCard(): JSX.Element {
   const rows = envelopeRows();
   const b = POOL_BOX;
@@ -189,7 +165,7 @@ function EnvelopeCard(): JSX.Element {
       <Title order={5}>Example 5. The envelope of one product on the declared box</Title>
       {relaxMark()}
       <Text size="sm">The box: pool quality {pc(b.qLo)} to {pc(b.qHi)}, flow of one product from the pool 0 to {g6(b.uHi)} kmol/h (declared demand less the carrier).</Text>
-      <EnvelopeFigure />
+      <McCormickFigure />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="envelope">
           <Table.Thead><Table.Tr><Table.Th>interval of q</Table.Th><Table.Th>product q u at the centre</Table.Th><Table.Th>lower bound</Table.Th><Table.Th>upper bound</Table.Th><Table.Th>width</Table.Th></Table.Tr></Table.Thead>
@@ -212,7 +188,7 @@ function RelaxationCard(): JSX.Element {
     ["best converged engine run, money per hour (lower bound)", g6(INC.objective)],
     ["gap, absolute and relative to the run", `${g6(gap.absolute)}, ${g4(gap.relative * 100)} %`],
     ["pool quality of the relaxed optimum", pc(ROOT.qAtBound as number)],
-    ["feeds A, B, C of the relaxed optimum, kmol/h", `${g4(pt.a!)}, ${g4(pt.b!)}, ${g4(pt.c!)}`],
+    ["feeds A, B, C of the relaxed optimum, kmol/h", `${flowText(pt.a!)}, ${flowText(pt.b!)}, ${flowText(pt.c!)}`],
     ["credit in X, w less q u, kmol/h", g4(ROOT.gapX as number)],
     ["credit in Y, w less q u, kmol/h", g4(ROOT.gapY as number)],
   ];
@@ -236,6 +212,7 @@ function TreeCard(): JSX.Element {
     <Box p="xs" style={CARD} data-card="tree">
       <Title order={5}>Example 7. The tree of the pool quality</Title>
       {relaxMark()}{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "the engine run inside each interval")}
+      <ProfitFigure />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="tree">
           <Table.Thead><Table.Tr><Table.Th>node</Table.Th><Table.Th>interval of q</Table.Th><Table.Th>relaxed bound (page)</Table.Th><Table.Th>best engine run inside (engine)</Table.Th><Table.Th>verdict</Table.Th></Table.Tr></Table.Thead>

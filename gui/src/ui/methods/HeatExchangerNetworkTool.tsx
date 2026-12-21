@@ -31,6 +31,7 @@ import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./
 import type { Prediction } from "./lessonPredict.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
+import { GridDiagram } from "./henNetworkFigures.js";
 import { HEN_LIMITS, HEN_OPENING, HEN_QUIZ, HEN_STEPS, ONE, TWO } from "./henNetworkLesson.js";
 import {
   CASE_ONE, CASE_TWO, atPinch, celsius, cpCold, cpHot, cpRuleHolds, crossingHeat, excessCooling, excessHeating, g3, g4, g5,
@@ -72,6 +73,7 @@ function MatchesCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
     <Box p="xs" style={CARD} data-card={id}>
       <Title order={5}>{id === "matches" ? "Example 2. The matches of the first case against the pinch" : "Example 4. The matches of the second case"}</Title>
       {engineMark(c.id, "duty, terminal temperatures and area of each exchanger, golden rows")}{pageMark("CP = duty / temperature change; region and rule checks")}
+      <GridDiagram c={c} id={`grid-${id}`} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
           <Table.Thead><Table.Tr><Table.Th>exchanger</Table.Th><Table.Th>pair</Table.Th><Table.Th>duty, kW</Table.Th><Table.Th>hot side, °C</Table.Th><Table.Th>cold side, °C</Table.Th><Table.Th>area, m²</Table.Th><Table.Th>CP hot, kW/K</Table.Th><Table.Th>CP cold, kW/K</Table.Th><Table.Th>region</Table.Th><Table.Th>at the pinch</Table.Th><Table.Th>CP rule</Table.Th></Table.Tr></Table.Thead>
@@ -83,7 +85,7 @@ function MatchesCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
                   <Table.Td>{x.name}</Table.Td><Table.Td>{pairOf(x)}</Table.Td><Table.Td>{g4(x.Q_kW)}</Table.Td>
                   <Table.Td>{celsius(x.T_hot_in)} to {celsius(x.T_hot_out)}</Table.Td><Table.Td>{celsius(x.T_cold_in)} to {celsius(x.T_cold_out)}</Table.Td>
                   <Table.Td>{g3(x.area)}</Table.Td><Table.Td>{g3(cpHot(x))}</Table.Td><Table.Td>{g3(cpCold(x))}</Table.Td>
-                  <Table.Td>{r}</Table.Td><Table.Td>{atPinch(x, c.pinch) ? "yes" : "no"}</Table.Td><Table.Td>{rule === null ? "not bound" : rule ? "holds" : "violated"}</Table.Td>
+                  <Table.Td>{r}</Table.Td><Table.Td>{atPinch(x, c.pinch) ? "yes" : "no"}</Table.Td><Table.Td>{rule === null ? "not bound" : !atPinch(x, c.pinch) ? "not at the pinch" : rule ? "holds" : "violated"}</Table.Td>
                 </Table.Tr>
               );
             })}
