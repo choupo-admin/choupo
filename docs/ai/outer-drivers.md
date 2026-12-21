@@ -496,10 +496,10 @@ options { maxIter 60; ipTol 1e-5; gradientAudit true; }
 * TUTORIALS (C587 S-B4c), comparisons except the replay identity: `optim13_column_relaxation_biegler`
   (Biegler 1997 Table 17.4; band at 1.05/1.12/1.20 bar 13.835/12.944/11.968 vs the book's 13.144;
   feed tray 4 at all three), `optim15_column_relaxation_optim06_twin` (optim06's question on the
-  full MESH with Q_reboiler: same column as the enumeration, N 14, R 3.157104, 72 passes vs 129),
+  full MESH with Q_reboiler: same column as the enumeration, N 14, R 3.123023, 72 passes vs 129),
   `optim14_column_relaxation_mt1` (Viswanathan & Grossmann 1993 MT1, 39-stage superstructure: with
   `options { hessian rowSecant; maxIter 500; }` the tight step converges, N* 25.64, fractional; best
-  neighbour 26 stages, feeds 11/15 from the bottom, R 1.9076, vs the paper's 30 -- on a one-pressure
+  neighbour 26 stages, feeds 11/15 from the bottom, R 1.8902, vs the paper's 30 -- on a one-pressure
   model, so not a better answer to the paper's problem; the paper's design in this model has R 1.627).
 * `options { hessian rowSecant; }` (columnRelaxation only, default `bfgs`): one SR1 secant per curved
   function (objective and each row), W = sigma H_f + sum lambda_k H_k (`src/solver/ip/RowSecant.H`,

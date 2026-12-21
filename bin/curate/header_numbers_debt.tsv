@@ -225,11 +225,10 @@ tutorials/steady/heat/heatExchanger03_pure_water_plateau	2
 tutorials/steady/heat/heatExchanger04_bell_delaware_rating	1
 tutorials/steady/heat/heatExchanger05_bell_delaware_auto	2
 tutorials/steady/heat/heatlink01_condenser_to_heater	1
-tutorials/steady/heat/heatlink02_condenser_feed_preheat	1
 tutorials/steady/heat/hx01_heater	2
 tutorials/steady/heat/hx02_condensing_steam	1
 tutorials/steady/heat/mheatx01_two_hot_one_cold	2
-tutorials/steady/heat/phasechange01_partial_condenser	4
+tutorials/steady/heat/phasechange01_partial_condenser	3
 tutorials/steady/heat/phasechange02_saturated_mixture	3
 tutorials/steady/heat/pinch01_four_stream_classic	10
 tutorials/steady/heat/pinch02_two_pinches_mer	2

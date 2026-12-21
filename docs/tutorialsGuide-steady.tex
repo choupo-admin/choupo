@@ -1377,7 +1377,7 @@ Components live case-local in constant/components/; the eNRTL ion/tau records re
 \goldrow{stream}{ethanol}{F}{0.0166666666667}
 \goldrow{stream}{motherLiquor}{F}{0.0421344836262}
 \goldrow{kpi}{cryst}{Ksp\_activity}{31.135192385}
-\goldrow{kpi}{cryst}{Q\_removed}{83082.1555445}
+\goldrow{kpi}{cryst}{Q\_removed}{81803.2756647}
 \goldrow{kpi}{cryst}{T\_op}{278.15}
 \goldrow{kpi}{cryst}{antisolvent\_xfrac}{0.399920015997}
 \goldrow{kpi}{cryst}{c\_sat}{0.0402012446425}
@@ -1473,14 +1473,14 @@ Basis (per kg water): 55.5 water, 3.0 KCl (below the 5 C saturation \textasciiti
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{KCl\_cake}{F}{0.00140643877812}
+\goldrow{stream}{KCl\_cake}{F}{0.00140647454893}
 \goldrow{stream}{KHT\_cake}{F}{5.38404641059e-05}
 \goldrow{stream}{feed}{F}{0.0277777777792}
-\goldrow{stream}{finalLiquor}{F}{0.0540952763122}
+\goldrow{stream}{finalLiquor}{F}{0.0540952405439}
 \goldrow{stream}{freshEthanol}{F}{0.00416666666667}
 \goldrow{stream}{liquor1}{F}{0.0277239373151}
 \goldrow{stream}{recoveredEthanol}{F}{0.0236111111111}
-\goldrow{stream}{stillage}{F}{0.0304841652011}
+\goldrow{stream}{stillage}{F}{0.0304841294328}
 \goldrow{kpi}{cryst1}{Q\_kW}{-92.8951570545}
 \goldrow{kpi}{cryst1}{Q\_removed}{92895.1570545}
 \goldrow{kpi}{cryst1}{T\_op}{278.15}
@@ -2042,22 +2042,22 @@ THREE UNITS ON THREE IDENTICAL FEEDS (c3splitter01 has two): `fug` (the shortcut
 Benzene/toluene distillation --- classical textbook problem with Raoult, no azeotrope, easy convergence. Used to validate the column code.
 
 \end{tutnarrative}
-\tutreadme{The same equimolar benzene/toluene feed (100 kmol/h, now at 370 K) in a rigorous column: 15 stages (reboiler counted), feed on stage 8, R = 2, distillate 50 kmol/h, Raoult VLE, solved by the Wang--Henke bubble-point method. At 370 K and 1 atm the feed resolves to about 70 \% vapour (q = 0.30), so the reboiler does far less than the condenser. The golden: x\_D = 0.9510 benzene, x\_B = 0.9510 toluene, T\_top 355.69 K, T\_bottom 381.51 K, condenser -1328 kW, reboiler 687 kW.}
-\tutreadme{1. The specification is the column, not the split. Compare with shortcut01: there you declared the recoveries and got N; here you declare N, the feed stage, R and D --- and the purity is the $\ast$answer$\ast$. Both cases separate the same feed; only the question differs. 2. Watch it converge. The Log tab prints Pass max balance/F T\_top T\_bottom for the 41 bubble-point passes. The step and the balance fall by the same factor, about 0.65, every pass: that is what linear convergence looks like. The column stops on the balance, not the step --- when every stage balance and the balance over its ports close to 1e-9 of the feed (here 7.4e-10, with a last step of 2.3e-9). A small step alone is not a closed balance: a column that contracts slowly takes small steps while still far from its answer. column02\_simultaneous solves the identical column by a Newton on all the MESH equations in a handful of iterations --- run both and count. 3. The profile is printed stage by stage. T and x for every tray, the feed tray marked, the reboiler last: 355.69 K and 88.3 \% benzene in the liquid on tray 1 (the vapour leaving it, the distillate, is 95.1 \%), 381.51 K and 95.1 \% toluene in the reboiler. That table is the McCabe--Thiele diagram in numbers. 4. Two duties, two utilities, priced from the catalogue. The reboiler is served by low-pressure steam (0.314 kg/s, 29.66 ?/h at the catalogue price) and the condenser by cooling water (31.78 kg/s, 1.91 ?/h) --- the same picker every steady report uses, and the ?/h is a catalogue number, not a market one. 5. Read the caveats. Both Antoine fits are asked slightly outside their declared windows on the way to the answer (benzene at 370 K, toluene at 380.7 K), announced and still returned.}
+\tutreadme{The same equimolar benzene/toluene feed (100 kmol/h, now at 370 K) in a rigorous column: 15 stages (reboiler counted), feed on stage 8, R = 2, distillate 50 kmol/h, Raoult VLE, solved by the Wang--Henke bubble-point method. At 370 K and 1 atm the feed resolves to about 70 \% vapour (q = 0.30), so the reboiler does far less than the condenser. The golden: x\_D = 0.9510 benzene, x\_B = 0.9510 toluene, T\_top 355.69 K, T\_bottom 381.51 K, condenser -1312 kW, reboiler 684 kW.}
+\tutreadme{1. The specification is the column, not the split. Compare with shortcut01: there you declared the recoveries and got N; here you declare N, the feed stage, R and D --- and the purity is the $\ast$answer$\ast$. Both cases separate the same feed; only the question differs. 2. Watch it converge. The Log tab prints Pass max balance/F T\_top T\_bottom for the 41 bubble-point passes. The step and the balance fall by the same factor, about 0.65, every pass: that is what linear convergence looks like. The column stops on the balance, not the step --- when every stage balance and the balance over its ports close to 1e-9 of the feed (here 7.4e-10, with a last step of 2.3e-9). A small step alone is not a closed balance: a column that contracts slowly takes small steps while still far from its answer. column02\_simultaneous solves the identical column by a Newton on all the MESH equations in a handful of iterations --- run both and count. 3. The profile is printed stage by stage. T and x for every tray, the feed tray marked, the reboiler last: 355.69 K and 88.3 \% benzene in the liquid on tray 1 (the vapour leaving it, the distillate, is 95.1 \%), 381.51 K and 95.1 \% toluene in the reboiler. That table is the McCabe--Thiele diagram in numbers. 4. Two duties, two utilities, priced from the catalogue. The reboiler is served by low-pressure steam (0.313 kg/s, 29.55 ?/h at the catalogue price) and the condenser by cooling water (31.38 kg/s, 1.89 ?/h) --- the same picker every steady report uses, and the ?/h is a catalogue number, not a market one. 5. Read the caveats. Both Antoine fits are asked slightly outside their declared windows on the way to the answer (benzene at 370 K, toluene at 380.7 K), announced and still returned.}
 \tutreadme{Raise refluxRatio to 3: purities climb, both duties climb with them --- the trade-off every column design turns on. Then try feedStage 4: the same reflux buys less separation when the feed lands in the wrong place.}
 \begin{tutgolden}
 \goldrow{kpi}{column01}{T\_top}{355.689111449}
 \goldrow{kpi}{column01}{T\_bottom}{381.514100302}
 \goldrow{kpi}{column01}{x\_D\_LK}{0.951017314267}
 \goldrow{kpi}{column01}{x\_B\_HK}{0.951017315752}
-\goldrow{utility}{column01}{heating.steamLP.duty\_kW}{686.617764618}
+\goldrow{utility}{column01}{heating.steamLP.duty\_kW}{683.969927082}
 \goldrow{utility}{column01}{heating.steamLP.T}{381.514100302}
-\goldrow{utility}{column01}{heating.steamLP.kg\_s}{0.314097788023}
-\goldrow{utility}{column01}{heating.steamLP.eur\_h}{29.6618874315}
-\goldrow{utility}{column01}{cooling.coolingWater.duty\_kW}{-1328.47018421}
+\goldrow{utility}{column01}{heating.steamLP.kg\_s}{0.312886517421}
+\goldrow{utility}{column01}{heating.steamLP.eur\_h}{29.5475008499}
+\goldrow{utility}{column01}{cooling.coolingWater.duty\_kW}{-1311.577642}
 \goldrow{utility}{column01}{cooling.coolingWater.T}{355.689111449}
-\goldrow{utility}{column01}{cooling.coolingWater.kg\_s}{31.7815833544}
-\goldrow{utility}{column01}{cooling.coolingWater.eur\_h}{1.91299706527}
+\goldrow{utility}{column01}{cooling.coolingWater.kg\_s}{31.3774555503}
+\goldrow{utility}{column01}{cooling.coolingWater.eur\_h}{1.88867180448}
 \goldrow{stream}{bottoms}{F}{0.0138888888889}
 \goldrow{stream}{bottoms}{T}{381.514100302}
 \goldmore{28}
@@ -2122,8 +2122,8 @@ NOTE: asking for a distillate ABOVE the azeotrope (x\_eth > 0.894) is physically
 
 \end{tutnarrative}
 \tutreadme{A 100 kmol/h ethanol/water feed, 30/70, into a 16-stage column with the feed on stage 8, R = 2.5, distillate 25 kmol/h, at 1.01325 bar, under the same NRTL parameters compare\_activity\_etoh\_water plotted and flash02\_ethanol\_water used. Everything about that specification is ordinary. The one line that is not is in the unit's third slot: model simultaneous;.}
-\tutreadme{The golden: x\_D = 0.8211 ethanol, x\_B = 0.8737 water, T\_top 351.42 K, T\_bottom 358.98 K, reboiler 989.31 kW, condenser -983.93 kW, and the plant-boundary first law closing at a residual of 0 kW. The feed is a saturated liquid at 354.42 K, declared as one in 0/feed (phase liquid; at its own bubble point).}
-\tutreadme{1. type, then model, then operation --- and here model is the numerical method. distillationColumn accepts WangHenke (the default, and what solved column01) or simultaneous, the rigorous MESH Newton that solves every stage equation at once. The operation block is unchanged in kind from column01: the same four specifications, the same grammar. Only the machine behind them was chosen differently, and this case exists because on this mixture that choice decides whether there is an answer at all. The case's own flowsheetDict header records that the sequential bubble-point method does not converge here. 2. The azeotrope is a ceiling, and the answer sits under it. Ethanol and water form an azeotrope the case names at roughly x\_eth 0.894 at 1 atm; the distillate comes out at 0.8211340537 ethanol. A distillate specified above the azeotrope is not a hard convergence problem --- it does not exist, and the header is explicit that no method reaches it. A solver that $\ast$did$\ast$ return such a number would be reporting something physically impossible. 3. The temperature span is the azeotrope showing itself. Sixteen stages buy only 7.56 K from top to bottom here (351.42 K to 358.98 K). column01 separates benzene from toluene over 25.83 K on fifteen stages. Same kind of equipment, same kind of specification; the mixture is what collapsed the driving force, and the duties tell the same story --- 989.31 kW of reboiler heat for a 25 kmol/h distillate. 4. The case asks for the profile, and the profile is where a column is read. controlDict declares reports \{ streamTable massBalance profiles spreadsheet \}. The profiles report prints T, x and y stage by stage; read it tray by tray and you can see how much of the column is actually separating and how much of it is barely moving. A column is specified in four numbers and understood in that table.}
+\tutreadme{The golden: x\_D = 0.8211 ethanol, x\_B = 0.8737 water, T\_top 351.42 K, T\_bottom 358.98 K, reboiler 976.28 kW, condenser -971.01 kW, and the plant-boundary first law closing at a residual of 0 kW. The feed is a saturated liquid at 354.42 K, declared as one in 0/feed (phase liquid; at its own bubble point).}
+\tutreadme{1. type, then model, then operation --- and here model is the numerical method. distillationColumn accepts WangHenke (the default, and what solved column01) or simultaneous, the rigorous MESH Newton that solves every stage equation at once. The operation block is unchanged in kind from column01: the same four specifications, the same grammar. Only the machine behind them was chosen differently, and this case exists because on this mixture that choice decides whether there is an answer at all. The case's own flowsheetDict header records that the sequential bubble-point method does not converge here. 2. The azeotrope is a ceiling, and the answer sits under it. Ethanol and water form an azeotrope the case names at roughly x\_eth 0.894 at 1 atm; the distillate comes out at 0.8211346855 ethanol. A distillate specified above the azeotrope is not a hard convergence problem --- it does not exist, and the header is explicit that no method reaches it. A solver that $\ast$did$\ast$ return such a number would be reporting something physically impossible. 3. The temperature span is the azeotrope showing itself. Sixteen stages buy only 7.56 K from top to bottom here (351.42 K to 358.98 K). column01 separates benzene from toluene over 25.83 K on fifteen stages. Same kind of equipment, same kind of specification; the mixture is what collapsed the driving force, and the duties tell the same story --- 976.28 kW of reboiler heat for a 25 kmol/h distillate. 4. The case asks for the profile, and the profile is where a column is read. controlDict declares reports \{ streamTable massBalance profiles spreadsheet \}. The profiles report prints T, x and y stage by stage; read it tray by tray and you can see how much of the column is actually separating and how much of it is barely moving. A column is specified in four numbers and understood in that table.}
 \tutreadme{5. A feed's state is said once, by the stream. Until 2026-10-05 this case said two things: 0/feed put the feed at 363 K, and the column said feedQuality 1.0 (a saturated liquid). At 363 K and 1 atm this mixture is all vapour under the case's own NRTL (it boils at 354.42 K, and the engine's own flash at 363 K finds V/F = 1), so the column priced a liquid while the energy report priced the vapour the stream is, and the plant boundary carried a 1149.69 kW residual -- the latent heat of the whole feed. The engine now reads a feed by what it MEANS and refuses the contradiction; the case was corrected to declare the saturated liquid it was designed around, and the first law closes. Two things to take from that: a quantity with two homes will one day disagree with itself, and a vapour feed is not a drop-in alternative here -- try deleting phase liquid; and setting T 363 K; in 0/feed: with q = 0 this specification leaves the stripping section without vapour, and the MESH says so by name.}
 \tutreadme{Change the unit's model to WangHenke and run it. Watch the Log tab: the outer iterations march and max does not fall. That is the whole claim of this case, reproduced in front of you --- and it is why "which solver" belongs in the model, not in a footnote. Then open cstr01\_first\_order, where composition changes for a reason that has nothing to do with phase equilibrium.}
 \begin{tutgolden}
@@ -2133,14 +2133,14 @@ NOTE: asking for a distillate ABOVE the azeotrope (x\_eth > 0.894) is physically
 \goldrow{kpi}{column}{B}{0.0208333333333}
 \goldrow{kpi}{column}{D}{0.00694444444444}
 \goldrow{kpi}{column}{R}{2.5}
-\goldrow{kpi}{column}{T\_bottom}{358.977679192}
-\goldrow{kpi}{column}{T\_top}{351.422304423}
+\goldrow{kpi}{column}{T\_bottom}{358.977688415}
+\goldrow{kpi}{column}{T\_top}{351.422302065}
 \goldrow{kpi}{column}{feedStage}{8}
 \goldrow{kpi}{column}{nStages}{16}
-\goldrow{kpi}{column}{x\_B\_HK}{0.873711351228}
-\goldrow{kpi}{column}{x\_D\_LK}{0.821134053683}
-\goldrow{utility}{column}{heating.steamLP.duty\_kW}{989.314720647}
-\goldrow{utility}{column}{heating.steamLP.T}{358.977679192}
+\goldrow{kpi}{column}{x\_B\_HK}{0.873711561845}
+\goldrow{kpi}{column}{x\_D\_LK}{0.821134685535}
+\goldrow{utility}{column}{heating.steamLP.duty\_kW}{976.2789706}
+\goldrow{utility}{column}{heating.steamLP.T}{358.977688415}
 \goldmore{39}
 \end{tutgolden}
 
@@ -2174,11 +2174,11 @@ Multiple feeds as FLOWSHEET STREAMS (`inputs ( feed feed2 )`) + a liquid side dr
 \goldrow{stream}{intermediateCut}{F}{0.00416666666667}
 \goldrow{kpi}{column}{B}{0.0286111111111}
 \goldrow{kpi}{column}{D}{0.0116666666667}
-\goldrow{kpi}{column}{Q\_condenser\_kW}{-1483.3404699}
-\goldrow{kpi}{column}{Q\_reboiler\_kW}{1562.07835823}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-1464.67784073}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{1549.83145243}
 \goldrow{kpi}{column}{R}{3}
-\goldrow{kpi}{column}{T\_bottom}{395.938128965}
-\goldrow{kpi}{column}{T\_top}{354.958971774}
+\goldrow{kpi}{column}{T\_bottom}{395.939409689}
+\goldrow{kpi}{column}{T\_top}{354.956704033}
 \goldrow{kpi}{column}{feedStage}{5}
 \goldrow{kpi}{column}{nFeeds}{2}
 \goldrow{kpi}{column}{nSideDraws}{1}
@@ -2213,8 +2213,8 @@ Both feeds are FLOWSHEET STREAMS (`inputs ( feed acidFeed )`) -- so the plant-bo
 \goldrow{stream}{feed}{F}{8.94444444444e-06}
 \goldrow{kpi}{rdColumn}{B}{9.13888888889e-06}
 \goldrow{kpi}{rdColumn}{D}{8.36111111111e-06}
-\goldrow{kpi}{rdColumn}{Q\_condenser\_kW}{-0.808676933428}
-\goldrow{kpi}{rdColumn}{Q\_reboiler\_kW}{0.866341963804}
+\goldrow{kpi}{rdColumn}{Q\_condenser\_kW}{-0.804385568815}
+\goldrow{kpi}{rdColumn}{Q\_reboiler\_kW}{0.863434916135}
 \goldrow{kpi}{rdColumn}{R}{2.1}
 \goldrow{kpi}{rdColumn}{T\_bottom}{364.067807849}
 \goldrow{kpi}{rdColumn}{T\_top}{330.016635499}
@@ -2375,8 +2375,8 @@ Read the printed table. The feed enters two-phase (370 K, 1 atm, 70 \% vapour), 
 \goldrow{kpi}{column09}{D}{0.0138888888889}
 \goldrow{kpi}{column09}{L\_rect}{0.0277777777778}
 \goldrow{kpi}{column09}{L\_strip}{0.0361877251337}
-\goldrow{kpi}{column09}{Q\_condenser\_kW}{-1328.47018421}
-\goldrow{kpi}{column09}{Q\_reboiler\_kW}{686.617764618}
+\goldrow{kpi}{column09}{Q\_condenser\_kW}{-1311.577642}
+\goldrow{kpi}{column09}{Q\_reboiler\_kW}{683.969927082}
 \goldrow{kpi}{column09}{R}{2}
 \goldrow{kpi}{column09}{T\_bottom}{381.514100302}
 \goldrow{kpi}{column09}{T\_top}{355.689111449}
@@ -2418,8 +2418,8 @@ Note the downcomer, too: the backup reaches 253.8 mm against a 275 mm limit. Nar
 \goldrow{kpi}{column10}{D}{0.0138888888889}
 \goldrow{kpi}{column10}{L\_rect}{0.0277777777778}
 \goldrow{kpi}{column10}{L\_strip}{0.0361877251337}
-\goldrow{kpi}{column10}{Q\_condenser\_kW}{-1328.47018421}
-\goldrow{kpi}{column10}{Q\_reboiler\_kW}{686.617764618}
+\goldrow{kpi}{column10}{Q\_condenser\_kW}{-1311.577642}
+\goldrow{kpi}{column10}{Q\_reboiler\_kW}{683.969927082}
 \goldrow{kpi}{column10}{R}{2}
 \goldrow{kpi}{column10}{T\_bottom}{381.514100302}
 \goldrow{kpi}{column10}{T\_top}{355.689111449}
@@ -2473,8 +2473,8 @@ NOTE: the efficiency is folded into an effective K, with the vapour from the tra
 \goldrow{kpi}{column11}{D}{0.0138888888889}
 \goldrow{kpi}{column11}{L\_rect}{0.0277777777778}
 \goldrow{kpi}{column11}{L\_strip}{0.0361877251337}
-\goldrow{kpi}{column11}{Q\_condenser\_kW}{-1333.34428782}
-\goldrow{kpi}{column11}{Q\_reboiler\_kW}{689.394957484}
+\goldrow{kpi}{column11}{Q\_condenser\_kW}{-1315.91440722}
+\goldrow{kpi}{column11}{Q\_reboiler\_kW}{685.773600593}
 \goldrow{kpi}{column11}{R}{2}
 \goldrow{kpi}{column11}{T\_bottom}{380.054233824}
 \goldrow{kpi}{column11}{T\_top}{356.362521365}
@@ -2540,7 +2540,7 @@ WHY THE DRAWS ARE ON ONE STAGE AND NOT TWO. Both draws come off stage 5. A liqui
 \goldrow{stream}{stageVapour}{F}{0.00277777777778}
 \goldrow{kpi}{recombine}{F\_out}{0.00555555555556}
 \goldrow{kpi}{recombine}{P\_out}{101325}
-\goldrow{kpi}{recombine}{T\_out}{371.883883034}
+\goldrow{kpi}{recombine}{T\_out}{371.883878659}
 \goldrow{kpi}{recombine}{n\_in}{2}
 \goldrow{kpi}{recombine}{vf}{0.5}
 \goldrow{kpi}{restage}{F\_in}{0.00555555555556}
@@ -2996,8 +2996,8 @@ WHAT THE STUDENT SHOULD DO WITH IT. Run the case and read the `iterations` KPI; 
 \goldrow{kpi}{column16}{D}{0.0138888888889}
 \goldrow{kpi}{column16}{L\_rect}{0.0277777777778}
 \goldrow{kpi}{column16}{L\_strip}{0.0361877251337}
-\goldrow{kpi}{column16}{Q\_condenser\_kW}{-1328.47018369}
-\goldrow{kpi}{column16}{Q\_reboiler\_kW}{686.617765324}
+\goldrow{kpi}{column16}{Q\_condenser\_kW}{-1311.57764151}
+\goldrow{kpi}{column16}{Q\_reboiler\_kW}{683.969927793}
 \goldrow{kpi}{column16}{R}{2}
 \goldrow{kpi}{column16}{T\_bottom}{381.514100264}
 \goldmore{28}
@@ -3080,8 +3080,8 @@ THE STAGE COUNT. `nStages` counts EQUILIBRIUM stages, top to bottom, the reboile
 \goldrow{kpi}{column18}{D}{0.0138888888889}
 \goldrow{kpi}{column18}{L\_rect}{0.0277777777778}
 \goldrow{kpi}{column18}{L\_strip}{0.0361877251337}
-\goldrow{kpi}{column18}{Q\_condenser\_kW}{-897.321843642}
-\goldrow{kpi}{column18}{Q\_reboiler\_kW}{698.292818785}
+\goldrow{kpi}{column18}{Q\_condenser\_kW}{-885.306886992}
+\goldrow{kpi}{column18}{Q\_reboiler\_kW}{694.891719405}
 \goldrow{kpi}{column18}{R}{2}
 \goldrow{kpi}{column18}{T\_bottom}{381.514100302}
 \goldmore{28}
@@ -3205,7 +3205,7 @@ Feed: 100 kmol/h, 30/70 ethanol/water, 1 atm, saturated liquid -- the stream of 
 
 \end{tutnarrative}
 \tutreadme{The feed is that of column03\_azeotrope\_mesh: 100 kmol/h of ethanol/water, 30/70, a saturated liquid at 1 atm, NRTL liquid and ideal vapour, on model simultaneous. What changes is the question. column03 fixes the reflux ratio and the distillate rate and reads the purities; here the specification is fixed (ethanol 0.85 in the distillate, water 0.99 in the bottoms, both below the azeotrope at about 0.89) and a designSpec (system/outerDict) finds the reflux ratio \$R and the distillate rate \$D (the case's variables) that put the column exactly on it.}
-\tutreadme{At the written 30 stages with the feed on stage 27 the answer is a reflux of 1.9205 and a reboiler duty of 1151.71 kW; the tray hydraulics design a tower of 0.8435 m and the postDict sizes and costs the shell, trays, condenser, reboiler and reflux drum (Turton). The purities come out at 0.85 and 0.99 by construction.}
+\tutreadme{At the written 30 stages with the feed on stage 27 the answer is a reflux of 1.9205 and a reboiler duty of 1135.74 kW; the tray hydraulics design a tower of 0.8435 m and the postDict sizes and costs the shell, trays, condenser, reboiler and reflux drum (Turton). The purities come out at 0.85 and 0.99 by construction.}
 \tutreadme{1. A design is a point on a curve. Change nStages (and feedStage, at about nine tenths of the column here) and run again: every integer stage count has its own reflux ratio, all of them on the same specification. Plotted, those points are R(N), with the minimum reflux as the floor at many stages and the minimum stages as the wall at a large reflux. 2. Two unknowns, two targets. The designSpec is a 2 x 2 Newton on the case's \$variables; the targets are the unit's own x\_D\_LK and x\_B\_HK. Compare tutorials/steady/optimisation/designSpec01\_triple\_equal\_areas. 3. The whole curve is recorded, not re-run here. The script bin/curate/c501\_column\_design\_table.py runs this case's procedure at every stage count (and on the ideal benzene/toluene control, and the shortcut column on both) and writes the table the EduTool column-design reads. This case is its row for N = 30.}
 \tutreadme{The column is the simultaneous one with constant molar overflow and an ideal-gas vapour; the exchanger areas come from declared U and LMTD; the feed placement is a fixed fraction of the column, not an optimum. Nothing is validated against a measurement.}
 \begin{tutgolden}
@@ -3217,11 +3217,11 @@ Feed: 100 kmol/h, 30/70 ethanol/water, 1 atm, saturated liquid -- the stream of 
 \goldrow{stream}{feed}{T}{354.42}
 \goldrow{kpi}{column}{B}{0.0181878306878}
 \goldrow{kpi}{column}{D}{0.00958994708995}
-\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00159878168289}
-\goldrow{kpi}{column}{Q\_condenser\_kW}{-1132.47139242}
-\goldrow{kpi}{column}{Q\_reboiler\_kW}{1151.70782424}
-\goldrow{kpi}{column}{Q\_reboiler\_ownEnvelope\_kW}{1172.26998845}
-\goldrow{kpi}{column}{R}{1.92046618841}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{0.00159878038222}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-1117.09437167}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{1135.74419527}
+\goldrow{kpi}{column}{Q\_reboiler\_ownEnvelope\_kW}{1169.77644372}
+\goldrow{kpi}{column}{R}{1.9204638125}
 \goldrow{kpi}{column}{T\_bottom}{370.607770697}
 \goldmore{114}
 \end{tutgolden}
@@ -3256,9 +3256,9 @@ Expected: T\_top \textasciitilde{} 383.8 K, T\_bottom \textasciitilde{} 559.7 K 
 \goldrow{stream}{feed}{T}{300}
 \goldrow{kpi}{column22}{B}{0.0138888888889}
 \goldrow{kpi}{column22}{D}{0.0138888888889}
-\goldrow{kpi}{column22}{Q\_condenser\_kW}{-1942.82169205}
-\goldrow{kpi}{column22}{Q\_reboiler\_kW}{4284.35949195}
-\goldrow{kpi}{column22}{Q\_reboiler\_ownEnvelope\_kW}{3633.7277782}
+\goldrow{kpi}{column22}{Q\_condenser\_kW}{-1879.14906931}
+\goldrow{kpi}{column22}{Q\_reboiler\_kW}{4236.59327482}
+\goldrow{kpi}{column22}{Q\_reboiler\_ownEnvelope\_kW}{3656.48991169}
 \goldrow{kpi}{column22}{R}{3}
 \goldrow{kpi}{column22}{T\_bottom}{559.653342122}
 \goldrow{kpi}{column22}{T\_top}{383.773093822}
@@ -3701,7 +3701,7 @@ The column22 toluene / n-hexadecane split (20 stages, feed on 10, R = 3, 1 atm, 
 
 Pedagogical point: THE FULL MESH IS ONLY AS GOOD AS ITS SEED, AND ITS SEED IS THE CMO PHASE'S ANSWER. Under `model fullMESH;` the constant-molal overflow (CMO) column is solved first and the full MESH starts from it. Before C557 that CMO phase had no retry ladder: it stopped at its first attempt (80 iterations, |F| = 0.057, the D < 50 shape, far off on stages 2-17) and the full MESH started from that unconverged iterate, where Levenberg-Marquardt stalled (|F| = 0.16). The CMO phase now runs the SAME announced ladder as a `simultaneous` column (default seed, thermodynamic profile, pseudo-transient rungs 2 and 3), then hands its converged profile to the full MESH, which converges in 5 iterations. Read the `[solver]` lines: they name each rung.
 
-Expected: x\_D(toluene) 0.9804, T\_top 438.7 K, T\_bottom 559.7 K, Q\_reboiler 4793.8 kW, verified against the reboiler's own envelope on the solver's stage traffic (the gap is printed in the energy report). The full MESH's own flows follow the real latent heats, so the CMO duty (column22) is no longer the number to read.
+Expected: x\_D(toluene) 0.9804, T\_top 438.7 K, T\_bottom 559.7 K, Q\_reboiler 4745.2 kW, verified against the reboiler's own envelope on the solver's stage traffic (the gap is printed in the energy report). The full MESH's own flows follow the real latent heats, so the CMO duty (column22) is no longer the number to read.
 
 \end{tutnarrative}
 \tutreadme{column22 (toluene / n-hexadecane, 20 stages) with D = 51 kmol/h on model fullMESH.}
@@ -3718,9 +3718,9 @@ Expected: x\_D(toluene) 0.9804, T\_top 438.7 K, T\_bottom 559.7 K, Q\_reboiler 4
 \goldrow{stream}{feed}{T}{300}
 \goldrow{kpi}{column30}{B}{0.0136111111111}
 \goldrow{kpi}{column30}{D}{0.0141666666667}
-\goldrow{kpi}{column30}{Q\_condenser\_kW}{-2481.45932949}
-\goldrow{kpi}{column30}{Q\_reboiler\_kW}{4793.75481673}
-\goldrow{kpi}{column30}{Q\_reboiler\_ownEnvelope\_kW}{4793.75481731}
+\goldrow{kpi}{column30}{Q\_condenser\_kW}{-2416.72005085}
+\goldrow{kpi}{column30}{Q\_reboiler\_kW}{4745.18860768}
+\goldrow{kpi}{column30}{Q\_reboiler\_ownEnvelope\_kW}{4745.18860836}
 \goldrow{kpi}{column30}{R}{3}
 \goldrow{kpi}{column30}{T\_bottom}{559.653342123}
 \goldrow{kpi}{column30}{T\_top}{438.742214712}
@@ -4315,7 +4315,7 @@ What is NOT claimed: the closing point is held to Klein's transition only. Brahe
 \goldrow{kpi}{column40}{L\_rect}{0.00555555555556}
 \goldrow{kpi}{column40}{L\_strip}{0.00723754502674}
 \goldrow{kpi}{column40}{Q\_condensate\_m3\_s}{0.000807596727285}
-\goldrow{kpi}{column40}{Q\_condenser\_kW}{-265.694036843}
+\goldrow{kpi}{column40}{Q\_condenser\_kW}{-262.3155284}
 \goldmore{112}
 \end{tutgolden}
 
@@ -8384,8 +8384,8 @@ the SAME 40/60 benzene/toluene isothermal flash as flash01 (100 kmol/h, 1 bar, R
 \goldrow{kpi}{flash01}{K\_benzene}{1.74456473693}
 \goldrow{kpi}{flash01}{K\_toluene}{0.716223951412}
 \goldrow{kpi}{flash01}{P}{100000}
-\goldrow{kpi}{flash01}{Q}{286665.818554}
-\goldrow{kpi}{flash01}{Q\_kW}{286.665818554}
+\goldrow{kpi}{flash01}{Q}{280959.084924}
+\goldrow{kpi}{flash01}{Q\_kW}{280.959084924}
 \goldrow{kpi}{flash01}{T}{372}
 \goldrow{kpi}{flash01}{V\_over\_F}{0.603722294402}
 \goldrow{kpi}{flash01}{phaseSet}{0}
@@ -8995,8 +8995,8 @@ A CAVEAT THIS CASE ANNOUNCES AND DOES NOT HIDE: the energy report tries to re-re
 \goldrow{kpi}{freezer01}{F\_beta}{0}
 \goldrow{kpi}{freezer01}{F\_in}{0.0277777777778}
 \goldrow{kpi}{freezer01}{P}{101325}
-\goldrow{kpi}{freezer01}{Q}{-139878.331832}
-\goldrow{kpi}{freezer01}{Q\_kW}{-139.878331832}
+\goldrow{kpi}{freezer01}{Q}{-139114.116832}
+\goldrow{kpi}{freezer01}{Q\_kW}{-139.114116832}
 \goldrow{kpi}{freezer01}{T}{258.15}
 \goldrow{kpi}{freezer01}{V\_over\_F}{0}
 \goldrow{kpi}{freezer01}{aEq\_water}{0.863992499849}
@@ -9319,8 +9319,8 @@ The flash splits the feed into vapour + liquid (the pseudo-component participate
 \goldrow{kpi}{cooler01}{Q\_kW}{-30}
 \goldrow{kpi}{cooler01}{Q\_per\_mol}{-3952.79768226}
 \goldrow{kpi}{cooler01}{T\_in}{420}
-\goldrow{kpi}{cooler01}{T\_out}{405.894884539}
-\goldrow{kpi}{cooler01}{dT}{-14.1051154607}
+\goldrow{kpi}{cooler01}{T\_out}{406.376431727}
+\goldrow{kpi}{cooler01}{dT}{-13.6235682729}
 \goldrow{kpi}{cooler01}{vf\_out}{0}
 \goldrow{kpi}{flash01}{F\_alpha}{0.00758956122005}
 \goldmore{16}
@@ -9643,7 +9643,7 @@ HISTORICAL NOTE: an earlier version of this case carried only a DECHEMA VLE-fit 
 \goldrow{stream}{butanolRich}{T}{320}
 \goldrow{stream}{feed}{T}{320}
 \goldrow{stream}{waterRich}{T}{320}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8111.79515428}
 \goldmore{3}
 \end{tutgolden}
 
@@ -10044,7 +10044,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0.46148668041}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8111.79515428}
 \goldmore{3}
 \end{tutgolden}
 
@@ -10083,7 +10083,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0.546067313975}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8111.79515428}
 \goldmore{3}
 \end{tutgolden}
 
@@ -10122,7 +10122,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0.787451681207}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8111.79515428}
 \goldmore{3}
 \end{tutgolden}
 
@@ -10161,7 +10161,7 @@ The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: t
 \goldrow{kpi}{decanter01}{T}{320}
 \goldrow{kpi}{decanter01}{betaFraction}{0}
 \goldrow{kpi}{decanter01}{phaseSet}{1}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8111.79515428}
 \goldmore{3}
 \end{tutgolden}
 
@@ -10344,8 +10344,8 @@ Two flashes in series, each a GENUINE vapour/liquid split. flash1 (370 K) splits
 
 \end{tutnarrative}
 \tutreadme{A 100 kmol/h equimolar benzene/toluene feed at 365 K and 1 bar into flash1 (370 K, 1 bar); flash1's liquid goes on into flash2 (373 K, 1 bar). Raoult's law throughout --- the same ideal thermodynamics as flash01\_benzene\_toluene. What is new is the shape of the case: the root flowsheetDict holds no units at all, only sectors ( flash1 flash2 ); and a connections \{\} block. Each child is a folder with its own system/flowsheetDict.}
-\tutreadme{The golden: flash1 splits V/F = 0.7638 (76.38 kmol/h vapour, 23.62 kmol/h liquid) taking 693.34 kW; flash2 splits that liquid V/F = 0.4359 into 10.30 kmol/h of vapour and 13.33 kmol/h of bottoms, taking 98.25 kW.}
-\tutreadme{1. A composite node is a flowsheet of flowsheets. sectors names the children; connections wires them, each endpoint being either a bare name (this node's own boundary) or a child and one of its ports. The engine flattens the whole tree into ONE flat solver problem with namespaced names --- the hierarchy is authoring and namespace, never a solver running inside a solver. A child is a leaf here, but the same grammar nests as deep as a plant needs. 2. The stream between them is a file, like every other stream. liquid1 is produced by flash1 and consumed by flash2, which is the only thing that makes it internal; its state lives in 0/liquid1 beside 0/feed and 0/bottoms. Nothing about being an intermediate gives a stream a different kind of home. 3. flash1's K-values are flash01's K-values, to the last digit. K\_benzene 1.65136809583 and K\_toluene 0.673501829388 --- the same two numbers that case pins, because T, P, the components and the model are the same. Yet flash01 splits at V/F = 0.3040 and this one at 0.7638. For an isothermal flash the K's come from the thermodynamics and V/F comes from Rachford-Rice on those K's and the feed composition: 40/60 there, 50/50 here. Two different answers from one identical equilibrium --- worth sitting with, because it is the difference between a property and a balance. 4. The feed's state does not move the split, but it pays for the duty. flash01's feed is already at 370 K and reports Q\_kW = 0; this feed arrives at 365 K and flash1 charges 693.34 kW to get it there. Same K's, same V/F logic, different heat bill. 5. The boundary closes over both boxes at once. The plant-level Q\_boundary\_kW is 791.5854559, which is exactly flash1's 693.3383459 plus flash2's 98.24710992; add it to H\_feeds\_kW 1145.729108 and you get H\_products\_kW 1937.314564. The first law is drawn across the composite, not per box --- check that sum by hand, it is two additions.}
+\tutreadme{The golden: flash1 splits V/F = 0.7638 (76.38 kmol/h vapour, 23.62 kmol/h liquid) taking 681.24 kW; flash2 splits that liquid V/F = 0.4359 into 10.30 kmol/h of vapour and 13.33 kmol/h of bottoms, taking 96.38 kW.}
+\tutreadme{1. A composite node is a flowsheet of flowsheets. sectors names the children; connections wires them, each endpoint being either a bare name (this node's own boundary) or a child and one of its ports. The engine flattens the whole tree into ONE flat solver problem with namespaced names --- the hierarchy is authoring and namespace, never a solver running inside a solver. A child is a leaf here, but the same grammar nests as deep as a plant needs. 2. The stream between them is a file, like every other stream. liquid1 is produced by flash1 and consumed by flash2, which is the only thing that makes it internal; its state lives in 0/liquid1 beside 0/feed and 0/bottoms. Nothing about being an intermediate gives a stream a different kind of home. 3. flash1's K-values are flash01's K-values, to the last digit. K\_benzene 1.65136809583 and K\_toluene 0.673501829388 --- the same two numbers that case pins, because T, P, the components and the model are the same. Yet flash01 splits at V/F = 0.3040 and this one at 0.7638. For an isothermal flash the K's come from the thermodynamics and V/F comes from Rachford-Rice on those K's and the feed composition: 40/60 there, 50/50 here. Two different answers from one identical equilibrium --- worth sitting with, because it is the difference between a property and a balance. 4. The feed's state does not move the split, but it pays for the duty. flash01's feed is already at 370 K and reports Q\_kW = 0; this feed arrives at 365 K and flash1 charges 681.24 kW to get it there. Same K's, same V/F logic, different heat bill. 5. The boundary closes over both boxes at once. The plant-level Q\_boundary\_kW is 777.6195462, which is exactly flash1's 681.2381532 plus flash2's 96.38139298; add it to H\_feeds\_kW 1162.777233 and you get H\_products\_kW 1940.396779. The first law is drawn across the composite, not per box --- check that sum by hand, it is two additions.}
 \tutreadme{Raise flash2's temperature in flash2/system/flowsheetDict and watch bottoms shrink while vapor2 grows; push it far enough and the second drum stops being a separator at all. Then open ammonia01\_synthesis\_loop, where one stream runs backwards and the units can no longer be solved in order.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.00370154472079}
@@ -10601,14 +10601,14 @@ A FACTORY whose children are SECTORS that are themselves composite (each a flows
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{vaporA}{F}{0.0212163063101}
 \goldrow{stream}{vaporB}{F}{0.0065614714677}
-\goldrow{utility}{secA.fa}{heating.steamLP.duty\_kW}{693.338345944}
+\goldrow{utility}{secA.fa}{heating.steamLP.duty\_kW}{681.23815317}
 \goldrow{utility}{secA.fa}{heating.steamLP.T}{370}
-\goldrow{utility}{secA.fa}{heating.steamLP.kg\_s}{0.317172161914}
-\goldrow{utility}{secA.fa}{heating.steamLP.eur\_h}{29.9522165448}
-\goldrow{utility}{secB.fb}{heating.steamLP.duty\_kW}{228.771954799}
+\goldrow{utility}{secA.fa}{heating.steamLP.kg\_s}{0.311636849575}
+\goldrow{utility}{secA.fa}{heating.steamLP.eur\_h}{29.429488217}
+\goldrow{utility}{secB.fb}{heating.steamLP.duty\_kW}{223.824022947}
 \goldrow{utility}{secB.fb}{heating.steamLP.T}{378}
-\goldrow{utility}{secB.fb}{heating.steamLP.kg\_s}{0.104653227264}
-\goldrow{utility}{secB.fb}{heating.steamLP.eur\_h}{9.88294844733}
+\goldrow{utility}{secB.fb}{heating.steamLP.kg\_s}{0.102389763471}
+\goldrow{utility}{secB.fb}{heating.steamLP.eur\_h}{9.6691977913}
 \goldrow{stream}{bottoms}{T}{378}
 \goldrow{stream}{feed}{T}{365}
 \goldmore{27}
@@ -11106,7 +11106,7 @@ feedA          [ tank ]     outlet feedB
 Two feeds in, one outlet out: this is the smallest posed process problem. Feeds are fixed by their component flows and two variables (T, P); the outlet's 0/ file is the initial state the solver overwrites (the engine refuses a case whose 0/outlet is absent).
 
 \end{tutnarrative}
-\tutreadme{The smallest posed process problem: one mixer with two inlets and one outlet, water + ethanol. Feed A is water, 1.0 kmol/h at 300 K; feed B is 0.6 kmol/h ethanol + 0.4 kmol/h water at 340 K; both at 1.013 bar. The golden: the outlet carries 2.0 kmol/h (0.3 ethanol, 0.7 water by mole) at 322.57 K.}
+\tutreadme{The smallest posed process problem: one mixer with two inlets and one outlet, water + ethanol. Feed A is water, 1.0 kmol/h at 300 K; feed B is 0.6 kmol/h ethanol + 0.4 kmol/h water at 340 K; both at 1.013 bar. The golden: the outlet carries 2.0 kmol/h (0.3 ethanol, 0.7 water by mole) at 323.45 K.}
 \tutreadme{1. A boundary and its streams. The tank is the boundary; feedA, feedB and outlet are the streams that cross it. A stream is its component flows plus two variables (here T and P). 2. Balances at steady state. Total mass (52.86 kg/h in and out), each component, and each element (C 1.2, H 6.4, O 2.0 kmol-atom/h in and out) close to 100 \%: see reports/balances/. 3. The energy balance of the same boundary. No heat, no shaft work: H\_in = H\_out = -156.22 kW, and the outlet temperature is the one that makes it so (the log's specifiedFlash PH lines solve it). 4. The second law. entropyBalance\_byUnit.csv reports S\_gen = 1.36 W/K > 0 for the mixing of two streams at different temperatures and compositions: it holds. 5. What a posed problem needs. The engine refuses the case when 0/outlet is absent (the 0/ completeness check), and every feed must be fixed by its component flows and two variables.}
 \tutreadme{$\ast$ The liquid is ideal (activityModel ideal;, constant/thermoPhysPropDict): water and ethanol in fact release heat when they mix, and this run does NOT carry it. H\_in = H\_out fixes the outlet temperature with the heat of mixing H\textasciicircum{}E = 0, so the real outlet is warmer. Choosing NRTL would not add it: the engine includes H\textasciicircum{}E only when every pair of the activity model carries calorimetricFit true; and no NRTL, UNIQUAC or Wilson pair of the standards does. The log says so once: "H\textasciicircum{}E: omitted, 0 ... the heat of mixing is an announced omission". $\ast$ The mixer merges its liquid inlets into one apparent liquid and solves no phase split; water + ethanol is fully miscible, so none is needed. $\ast$ The log's ethanol vapour-pressure extrapolation warning comes from the internal T-x-y diagnostic sweep, not from the operating point (322.57 K).}
 \tutreadme{Move feed B to 300 K: the outlet temperature follows the flow-weighted enthalpy. Delete 0/outlet: the run is refused before the solve. The dynamic twin of this tank is ctrl24\_tank\_two\_feeds\_step.}
@@ -11116,15 +11116,15 @@ Two feeds in, one outlet out: this is the smallest posed process problem. Feeds 
 \goldrow{stream}{feedB}{F}{0.000277777777778}
 \goldrow{stream}{feedB}{T}{340}
 \goldrow{stream}{outlet}{F}{0.000555555555556}
-\goldrow{stream}{outlet}{T}{322.572324847}
+\goldrow{stream}{outlet}{T}{323.453267699}
 \goldrow{kpi}{tank}{F\_out}{0.000555555555556}
 \goldrow{kpi}{tank}{P\_out}{101325}
-\goldrow{kpi}{tank}{T\_out}{322.572324847}
+\goldrow{kpi}{tank}{T\_out}{323.453267699}
 \goldrow{kpi}{tank}{n\_in}{2}
 \goldrow{kpi}{tank}{vf}{0}
-\goldrow{boundary}{global}{H\_feeds\_kW}{-156.217784748}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-156.153364543}
 \goldrow{boundary}{global}{Q\_boundary\_kW}{0}
-\goldrow{boundary}{global}{H\_products\_kW}{-156.217784748}
+\goldrow{boundary}{global}{H\_products\_kW}{-156.153364543}
 \goldmore{1}
 \end{tutgolden}
 
@@ -12690,8 +12690,8 @@ The preheater is heated by the column's rejected condenser duty (\textasciitilde
 \goldrow{kpi}{column01}{D}{0.0138888888889}
 \goldrow{kpi}{column01}{L\_rect}{0.0277777777778}
 \goldrow{kpi}{column01}{L\_strip}{0.0361877251337}
-\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1328.47018421}
-\goldrow{kpi}{column01}{Q\_reboiler\_kW}{686.617764618}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1311.577642}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{683.969927082}
 \goldrow{kpi}{column01}{R}{2}
 \goldrow{kpi}{column01}{T\_bottom}{381.514100302}
 \goldrow{kpi}{column01}{T\_top}{355.689111449}
@@ -12727,12 +12727,12 @@ The preheater (UPSTREAM of the column) is heated by the column's CONDENSER duty 
 \goldrow{kpi}{column01}{B}{0.263888888889}
 \goldrow{kpi}{column01}{D}{0.0138888888889}
 \goldrow{kpi}{column01}{L\_rect}{0.0208333333333}
-\goldrow{kpi}{column01}{L\_strip}{0.320240354236}
-\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1101.0604792}
-\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1845.07956697}
+\goldrow{kpi}{column01}{L\_strip}{0.325777170567}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1087.16715493}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{2003.90451163}
 \goldrow{kpi}{column01}{R}{1.5}
-\goldrow{kpi}{column01}{T\_bottom}{366.003192828}
-\goldrow{kpi}{column01}{T\_top}{354.390481683}
+\goldrow{kpi}{column01}{T\_bottom}{366.004374624}
+\goldrow{kpi}{column01}{T\_top}{354.352661622}
 \goldrow{kpi}{column01}{V\_rect}{0.0347222222222}
 \goldmore{37}
 \end{tutgolden}
@@ -12761,7 +12761,7 @@ NOTE (duty reduced 160 $\to$ 100 kW). At 160 kW the outlet reached \textasciitil
 If you instead need a specific T\_out (say "I want exactly 338 K"), wrap the heater in a DesignSpec outerDict that manipulates \$Q with a target on `heater01.T\_out`. The unit op itself never specifies its outlet state -- that is the credo we adopted in v0.33.
 
 \end{tutnarrative}
-\tutreadme{50/50 ethanol/water (100 kmol/h) at 300 K enters a heater that delivers 100 kW. The dict says how much heat; the energy balance says how hot: T\_out = 338.38 K, a 38.4 K rise, and the stream stays liquid (vf\_out = 0).}
+\tutreadme{50/50 ethanol/water (100 kmol/h) at 300 K enters a heater that delivers 100 kW. The dict says how much heat; the energy balance says how hot: T\_out = 336.65 K, a 36.7 K rise, and the stream stays liquid (vf\_out = 0).}
 \tutreadme{1. Hardware is declared, results are solved. operation \{ Q 100.0 kW; \} is the only number the unit takes. T\_out is $\ast$found$\ast$ --- the Log tab shows a Newton on the outlet temperature closing the enthalpy balance H\_out = H\_in + Q. 2. 3600 J/mol is the whole story in one number. Q per mole of feed (Q\_per\_mol) divided by the mixture's liquid Cp gives the rise; read the Cp's the run used in the Props tab and check 38 K by hand. 3. Somebody has to supply those 100 kW. The run's result records which catalogue utility was picked to serve the duty at the outlet temperature: low-pressure steam, 0.0457 kg/s, at the catalogue's price 4.32 ?/h. That choice is the same rule every steady report uses (pickForDuty); the price is a catalogue number, not a market one, and data/standards/utilities/ is where it lives. 4. Where the stream came from matters. The feed is a subcooled liquid; heat it far enough and it starts to boil --- the heater will say so with a vapour fraction, not by refusing.}
 \tutreadme{Raise Q until vf\_out leaves zero: the outlet temperature stops climbing as fast, because the heat is now going into vaporisation. phasechange01\_partial\_condenser is the same balance run in reverse.}
 \begin{tutgolden}
@@ -12773,10 +12773,10 @@ If you instead need a specific T\_out (say "I want exactly 338 K"), wrap the hea
 \goldrow{kpi}{heater01}{Q\_kW}{100}
 \goldrow{kpi}{heater01}{Q\_per\_mol}{3600}
 \goldrow{kpi}{heater01}{T\_in}{300}
-\goldrow{kpi}{heater01}{T\_out}{338.376886353}
-\goldrow{kpi}{heater01}{dT}{38.3768863527}
+\goldrow{kpi}{heater01}{T\_out}{336.654982014}
+\goldrow{kpi}{heater01}{dT}{36.6549820141}
 \goldrow{utility}{heater01}{heating.steamLP.duty\_kW}{100}
-\goldrow{utility}{heater01}{heating.steamLP.T}{338.376886353}
+\goldrow{utility}{heater01}{heating.steamLP.T}{336.654982014}
 \goldrow{utility}{heater01}{heating.steamLP.kg\_s}{0.0457456541629}
 \goldrow{utility}{heater01}{heating.steamLP.eur\_h}{4.32}
 \goldmore{8}
@@ -13069,14 +13069,14 @@ A NOTE THIS CASE EARNED THE HARD WAY (2026-09-12). The line above has said "feed
 \begin{tutgolden}
 \goldrow{kpi}{condenser}{vf\_out}{0.399999998746}
 \goldrow{kpi}{condenser}{T\_out}{367.494289759}
-\goldrow{kpi}{condenser}{Q\_kW}{-635.695186253}
+\goldrow{kpi}{condenser}{Q\_kW}{-624.169998788}
 \goldrow{kpi}{condenser}{Tsat}{352.826063711}
 \goldrow{stream}{wetOut}{F}{0.0277777777778}
 \goldrow{stream}{wetOut}{vf}{0.399999998746}
-\goldrow{utility}{condenser}{cooling.coolingWater.duty\_kW}{-635.695186253}
+\goldrow{utility}{condenser}{cooling.coolingWater.duty\_kW}{-624.169998788}
 \goldrow{utility}{condenser}{cooling.coolingWater.T}{367.494289759}
-\goldrow{utility}{condenser}{cooling.coolingWater.kg\_s}{15.2080188099}
-\goldrow{utility}{condenser}{cooling.coolingWater.eur\_h}{0.915401068204}
+\goldrow{utility}{condenser}{cooling.coolingWater.kg\_s}{14.9322966217}
+\goldrow{utility}{condenser}{cooling.coolingWater.eur\_h}{0.898804798255}
 \goldrow{stream}{feedVapour}{F}{0.0277777777778}
 \goldrow{stream}{feedVapour}{T}{390}
 \goldrow{stream}{wetOut}{T}{367.494289759}
@@ -15698,8 +15698,8 @@ sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical 
 \goldrow{kpi}{column01}{D}{0.0138888888889}
 \goldrow{kpi}{column01}{L\_rect}{0.040268923615}
 \goldrow{kpi}{column01}{L\_strip}{0.0486788709709}
-\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1716.53528292}
-\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1076.67230882}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1695.16778007}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1069.96696311}
 \goldrow{kpi}{column01}{R}{2.89936250028}
 \goldrow{kpi}{column01}{T\_bottom}{382.835751971}
 \goldrow{kpi}{column01}{T\_top}{354.273376618}
@@ -15734,9 +15734,9 @@ sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical 
 \goldrow{kpi}{column01}{D}{0.0138888888889}
 \goldrow{kpi}{column01}{L\_rect}{0.0402994791667}
 \goldrow{kpi}{column01}{L\_strip}{0.0487094265226}
-\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1717.49067322}
-\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1077.63029356}
-\goldrow{kpi}{column01}{Q\_reboiler\_ownEnvelope\_kW}{1217.98230174}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1696.11184377}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1070.91416796}
+\goldrow{kpi}{column01}{Q\_reboiler\_ownEnvelope\_kW}{1180.38014006}
 \goldrow{kpi}{column01}{R}{2.9015625}
 \goldmore{22}
 \end{tutgolden}
@@ -15975,9 +15975,9 @@ sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical 
 \goldrow{kpi}{column01}{D}{0.0138888888889}
 \goldrow{kpi}{column01}{L\_rect}{0.0402701822917}
 \goldrow{kpi}{column01}{L\_strip}{0.0486801296476}
-\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1716.57463782}
-\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1076.71177075}
-\goldrow{kpi}{column01}{Q\_reboiler\_ownEnvelope\_kW}{1216.95743854}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1695.20666842}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1070.00598105}
+\goldrow{kpi}{column01}{Q\_reboiler\_ownEnvelope\_kW}{1179.39071068}
 \goldrow{kpi}{column01}{R}{2.899453125}
 \goldmore{32}
 \end{tutgolden}
@@ -16008,20 +16008,20 @@ A variant run (not shipped; reflux returned over stages 1..3 by shares and a sta
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{bottoms}{F}{0.0112884994674}
-\goldrow{stream}{bottoms}{T}{373.908695663}
-\goldrow{stream}{distillate}{F}{0.0164892783104}
-\goldrow{stream}{distillate}{T}{357.571736078}
+\goldrow{stream}{bottoms}{F}{0.0112744452209}
+\goldrow{stream}{bottoms}{T}{373.934686683}
+\goldrow{stream}{distillate}{F}{0.0165033325569}
+\goldrow{stream}{distillate}{T}{357.571736077}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{363.291129564}
-\goldrow{stream}{boilup}{F}{0.0300097472923}
-\goldrow{stream}{boilup}{T}{373.908695663}
-\goldrow{stream}{condensate}{F}{0.0317972104572}
-\goldrow{stream}{condensate}{T}{357.571736078}
-\goldrow{stream}{overhead}{F}{0.0317972104572}
-\goldrow{stream}{overhead}{T}{359.033319187}
-\goldrow{stream}{reflux}{F}{0.0153079321469}
-\goldrow{stream}{reflux}{T}{357.571736078}
+\goldrow{stream}{boilup}{F}{0.030194324688}
+\goldrow{stream}{boilup}{T}{373.934686683}
+\goldrow{stream}{condensate}{F}{0.0317904590411}
+\goldrow{stream}{condensate}{T}{357.571736077}
+\goldrow{stream}{overhead}{F}{0.0317904590411}
+\goldrow{stream}{overhead}{T}{359.033319186}
+\goldrow{stream}{reflux}{F}{0.0152871264843}
+\goldrow{stream}{reflux}{T}{357.571736077}
 \goldmore{30}
 \end{tutgolden}
 
@@ -16044,7 +16044,7 @@ SOURCE: Viswanathan \& Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949, prob
 
 MAPPING: nStages 39 (the 40 trays less the condenser; stage 39 the reboiler); paper tray t = stage 40 - t. Reflux candidates trays 2..39 = stages 38..1; feed candidates the same less stage 1 (refused as a feed stage, ColumnCommon.cpp:64-73). nStagesActive counts the reboiler, so Choupo's objective R + nStagesActive = the paper's + 1 (the paper's value is 31.646 in Choupo's form). The bottoms purity is written as x\_benzene <= 0.001 (the same row for a three-component bottoms). One pressure, 1.2 bar (the feeds'); the paper's four are not represented. The feeds are declared at their vapour fraction by the ENGINE's own PVF flash at 1.2 bar: 399.497 K (v 0.1) and 372.324 K (v 0); the paper prints 411.459 and 390.387 K, which the catalogue's vapour pressures do not reproduce at those fractions.
 
-WHAT THE RUN GIVES (hessian rowSecant). The loose relaxed step stops just above its tolerance; the tight step converges, with fractional shares. The ordinary columns around it are then solved: with 26<!--golden: kpi column01 nStages-$\to$ stages every feed position is feasible, with one stage fewer none is (r at its bound), and shorter columns are skipped under an assumption the log prints. The best column has feed 1 on stage 16 and feed 2 on stage 12 from the top and R = 1.9076<!--golden: kpi column01 R-$\to$. The distillate rate equals the paper's: both purities and the feeds force the split. With the damped BFGS Hessian (the default) the relaxed steps do not converge. Numbers: Theory Guide, sec:column-relaxation-witnesses.
+WHAT THE RUN GIVES (hessian rowSecant). The loose relaxed step stops just above its tolerance; the tight step converges, with fractional shares. The ordinary columns around it are then solved: with 26<!--golden: kpi column01 nStages-$\to$ stages every feed position is feasible, with one stage fewer none is (r at its bound), and shorter columns are skipped under an assumption the log prints. The best column has feed 1 on stage 16 and feed 2 on stage 12 from the top and R = 1.8902<!--golden: kpi column01 R-$\to$. The distillate rate equals the paper's: both purities and the feeds force the split. With the damped BFGS Hessian (the default) the relaxed steps do not converge. Numbers: Theory Guide, sec:column-relaxation-witnesses.
 
 26 STAGES AGAINST THE PAPER'S 30 is the answer on this case's model, which has one pressure where the paper has four. The paper's design solved in this model needs nearly the paper's reflux ratio, so the models are close there. Whether fewer than 30 trays are feasible in the paper's own model is NOT determined, and no global optimum is proved.
 
@@ -16052,20 +16052,20 @@ WHAT IS A CHECK (pass/fail): the replay equals its table row bit for bit. Everyt
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{stream}{bottoms}{F}{0.018063905501}
-\goldrow{stream}{bottoms}{T}{407.325373759}
-\goldrow{stream}{distillate}{F}{0.00971387227675}
-\goldrow{stream}{distillate}{T}{358.869124489}
+\goldrow{stream}{bottoms}{F}{0.0180639055167}
+\goldrow{stream}{bottoms}{T}{407.32537282}
+\goldrow{stream}{distillate}{F}{0.00971387226106}
+\goldrow{stream}{distillate}{T}{358.869124939}
 \goldrow{stream}{feed1}{F}{0.0138888888889}
 \goldrow{stream}{feed1}{T}{399.49665391}
 \goldrow{stream}{feed2}{F}{0.0138888888889}
 \goldrow{stream}{feed2}{T}{372.324015164}
-\goldrow{stream}{boilup}{F}{0.0233735894212}
-\goldrow{stream}{boilup}{T}{407.325373759}
-\goldrow{stream}{condensate}{F}{0.0282441457269}
-\goldrow{stream}{condensate}{T}{358.869124489}
-\goldrow{stream}{overhead}{F}{0.0282441457269}
-\goldrow{stream}{overhead}{T}{358.900758445}
+\goldrow{stream}{boilup}{F}{0.0235785813381}
+\goldrow{stream}{boilup}{T}{407.32537282}
+\goldrow{stream}{condensate}{F}{0.028075509173}
+\goldrow{stream}{condensate}{T}{358.869124939}
+\goldrow{stream}{overhead}{F}{0.028075509173}
+\goldrow{stream}{overhead}{T}{358.900759753}
 \goldmore{36}
 \end{tutgolden}
 
@@ -16085,27 +16085,27 @@ WHAT THIS CASE IS: the column question of optim06\_integer\_stages (how many sta
 
 TWO DIFFERENCES FROM optim06, both forced and both declared: (1) the model is the full MESH (`model fullMESH;`): the relaxation runs on it only (OptimizationDriverColumn.cpp:248-258); (2) the objective is the reboiler duty Q\_reboiler\_kW, not V\_strip: the relaxed problem differentiates only R, Q\_condenser\_kW, Q\_reboiler\_kW, nStagesActive and the products' F and x\_ (OptimizationDriverColumn.cpp: 373-375), and the full MESH does not publish V\_strip. The comparison is therefore made against optim06's ENUMERATION run on the same model and objective (a scratch copy of optim06 with `model fullMESH;` and `path column01.Q\_reboiler\_kW;`; re-run 2026-12-19):
 
-N = 8-11 R <= 6 cannot reach 0.98 (both methods) N = 12, 13 the enumeration's rows and the relaxation's 13-stage neighbour (feed 7 from top) were read in that scratch run; they are not rows of this case's `expected`, so they are not quoted here N = 14 both methods: 1190.132 kW at R 3.157104 BEST relaxed (tight): 1190.132 kW, 14 active stages, shares integral (8e-8); simulator passes: enumeration 129, relaxation 72
+N = 8-11 R <= 6 cannot reach 0.98 (both methods) N = 12, 13 the enumeration's rows and the relaxation's 13-stage neighbour (feed 7 from top) were read in that scratch run; they are not rows of this case's `expected`, so they are not quoted here N = 14 both methods: 1167.199 kW at R 3.123023 BEST relaxed (tight): 1167.199 kW, 14 active stages, shares integral (8e-8); simulator passes: enumeration 129, relaxation 72
 
-The two methods give the same column (N = 14, R 3.157104, Q\_reboiler 1190.132 kW). This is a SAME-MODEL COMPARISON, not an identity: the enumeration's 13-stage row keeps the feed 8 stages from the TOP, the relaxation's neighbour keeps it on the same superstructure stage (7 from the bottom), so those two 13-stage columns are different columns. The optimum rides the top of the stage range: the 15-stage neighbour is listed INADMISSIBLE (no declared reflux candidate above stage 1), as optim06 has no N = 15.
+The two methods give the same column (N = 14, R 3.123023, Q\_reboiler 1167.199 kW). This is a SAME-MODEL COMPARISON, not an identity: the enumeration's 13-stage row keeps the feed 8 stages from the TOP, the relaxation's neighbour keeps it on the same superstructure stage (7 from the bottom), so those two 13-stage columns are different columns. The optimum rides the top of the stage range: the 15-stage neighbour is listed INADMISSIBLE (no declared reflux candidate above stage 1), as optim06 has no N = 15.
 
 WHAT IS A CHECK (pass/fail, the run throws otherwise): the replay of the best ordinary column equals its table row bit for bit (printed: "REPLAY fingerprint ..., its table row ...: IDENTICAL"). The golden pins the rest as UNCHANGED, not right. Feed and stream states are optim06's (benzene/toluene 50/50, 100 kmol/h, 370 K, 1 atm), so the two cases stay side by side.
 
 \end{tutnarrative}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0138888888889}
-\goldrow{stream}{bottoms}{T}{382.83578698}
+\goldrow{stream}{bottoms}{T}{382.835786981}
 \goldrow{stream}{distillate}{F}{0.0138888888889}
 \goldrow{stream}{distillate}{T}{353.655272743}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{370}
-\goldrow{stream}{boilup}{F}{0.0340243304478}
-\goldrow{stream}{boilup}{T}{382.83578698}
-\goldrow{stream}{condensate}{F}{0.0577375572569}
+\goldrow{stream}{boilup}{F}{0.0344315749246}
+\goldrow{stream}{boilup}{T}{382.835786981}
+\goldrow{stream}{condensate}{F}{0.0572642142251}
 \goldrow{stream}{condensate}{T}{353.655272743}
-\goldrow{stream}{overhead}{F}{0.0577375572569}
-\goldrow{stream}{overhead}{T}{354.273338676}
-\goldrow{stream}{reflux}{F}{0.043848668368}
+\goldrow{stream}{overhead}{F}{0.0572642142251}
+\goldrow{stream}{overhead}{T}{354.273338675}
+\goldrow{stream}{reflux}{F}{0.0433753253362}
 \goldrow{stream}{reflux}{T}{353.655272743}
 \goldmore{30}
 \end{tutgolden}
@@ -16181,9 +16181,9 @@ Two design variables, written through \$references so the SQP can drive them and
 \goldrow{kpi}{column01}{D}{0.0138888888889}
 \goldrow{kpi}{column01}{L\_rect}{0.0309503491346}
 \goldrow{kpi}{column01}{L\_strip}{0.0393602964905}
-\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1421.18225255}
-\goldrow{kpi}{column01}{Q\_reboiler\_kW}{781.319332307}
-\goldrow{kpi}{column01}{Q\_reboiler\_ownEnvelope\_kW}{890.966112023}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1403.49132627}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{778.290574519}
+\goldrow{kpi}{column01}{Q\_reboiler\_ownEnvelope\_kW}{863.464218132}
 \goldrow{kpi}{column01}{R}{2.22842513769}
 \goldmore{27}
 \end{tutgolden}
@@ -16380,8 +16380,8 @@ sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical 
 \goldrow{kpi}{column01}{D}{0.0138888888889}
 \goldrow{kpi}{column01}{L\_rect}{0.0618441582454}
 \goldrow{kpi}{column01}{L\_strip}{0.0702541056013}
-\goldrow{kpi}{column01}{Q\_condenser\_kW}{-2393.28005867}
-\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1754.4313009}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-2363.78841653}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1739.81599551}
 \goldrow{kpi}{column01}{R}{4.45277939367}
 \goldrow{kpi}{column01}{T\_bottom}{383.4896836}
 \goldrow{kpi}{column01}{T\_top}{353.562993958}
@@ -16413,8 +16413,8 @@ the column01 benzene/toluene column (classical Raoult textbook problem, no azeot
 \goldrow{kpi}{column01}{D}{0.0138888888889}
 \goldrow{kpi}{column01}{L\_rect}{0.0424382716049}
 \goldrow{kpi}{column01}{L\_strip}{0.0508482189609}
-\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1782.68060085}
-\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1143.318505}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1760.60161928}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1136.00733956}
 \goldrow{kpi}{column01}{R}{3.05555555556}
 \goldrow{kpi}{column01}{T\_bottom}{383.160243609}
 \goldrow{kpi}{column01}{T\_top}{353.921741304}
@@ -16446,8 +16446,8 @@ the column01 benzene/toluene column (classical Raoult textbook problem, no azeot
 \goldrow{kpi}{column01}{D}{0.0138888888889}
 \goldrow{kpi}{column01}{L\_rect}{0.0424382716049}
 \goldrow{kpi}{column01}{L\_strip}{0.0508482189609}
-\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1782.68060085}
-\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1143.318505}
+\goldrow{kpi}{column01}{Q\_condenser\_kW}{-1760.60161928}
+\goldrow{kpi}{column01}{Q\_reboiler\_kW}{1136.00733956}
 \goldrow{kpi}{column01}{R}{3.05555555556}
 \goldrow{kpi}{column01}{T\_bottom}{383.160243609}
 \goldrow{kpi}{column01}{T\_top}{353.921741304}
@@ -18155,15 +18155,15 @@ The original teaching point (multiplicity, ignition and extinction, a start-up p
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1}
-\goldrow{kpi}{reactor}{Q\_kW}{-1.97530880541e-12}
-\goldrow{kpi}{reactor}{T}{300.045264164}
+\goldrow{kpi}{reactor}{Q\_kW}{-4.6753712013e-12}
+\goldrow{kpi}{reactor}{T}{300.045160535}
 \goldrow{kpi}{reactor}{T\_guess}{380}
-\goldrow{kpi}{reactor}{T\_out}{300.045264164}
+\goldrow{kpi}{reactor}{T\_out}{300.045160535}
 \goldrow{kpi}{reactor}{V\_R}{0.005}
-\goldrow{kpi}{reactor}{dT\_rise}{0.0452641640101}
-\goldrow{kpi}{reactor}{k\_esterification\_etac}{1.17095758364e-05}
+\goldrow{kpi}{reactor}{dT\_rise}{0.0451605348636}
+\goldrow{kpi}{reactor}{k\_esterification\_etac}{1.17094137254e-05}
 \goldrow{kpi}{reactor}{nReactions}{1}
-\goldrow{kpi}{reactor}{newtonResidual}{4.64613156975e-15}
+\goldrow{kpi}{reactor}{newtonResidual}{1.29930788351e-15}
 \goldrow{kpi}{reactor}{steadyStates}{1}
 \goldmore{9}
 \end{tutgolden}
@@ -18185,9 +18185,9 @@ The energy balance gains one term, and only one:
 
 H\_out(T) = H\_in + UA (T\_coolant - T\_out)
 
-There is still NO dH\_rxn source: on the elements datum the heat of reaction is already inside H. What the jacket does is remove heat, so the outlet settles at 338.9 K -- BELOW the 350 K feed, because the reaction (dH\_rxn about -3.0 kJ/mol after the acetic-acid correction, docs/design/acetic-acid-latent-heat-closure.md) releases far less heat than the 25 W/K jacket takes from a stream 30 K above the coolant. (Before the correction the reaction heated the contents to 394 K against a 454 K adiabatic limit; that was the wrong exotherm.)
+There is still NO dH\_rxn source: on the elements datum the heat of reaction is already inside H. What the jacket does is remove heat, so the outlet settles at 339.9 K -- BELOW the 350 K feed, because the reaction (dH\_rxn about -3.0 kJ/mol after the acetic-acid correction, docs/design/acetic-acid-latent-heat-closure.md) releases far less heat than the 25 W/K jacket takes from a stream 30 K above the coolant. (Before the correction the reaction heated the contents to 394 K against a 454 K adiabatic limit; that was the wrong exotherm.)
 
-Check it by hand from the printed KPIs: Q\_kW should equal UA (T\_c - T\_out), and it is NEGATIVE -- heat leaves the reactor (-0.473 kW). The scan finds ONE steady state. Nothing here is switched on by a flag; it is the same one equation in T, with one more term.
+Check it by hand from the printed KPIs: Q\_kW should equal UA (T\_c - T\_out), and it is NEGATIVE -- heat leaves the reactor (-0.497 kW). The scan finds ONE steady state. Nothing here is switched on by a flag; it is the same one equation in T, with one more term.
 
 The original teaching point of this case (a jacket pulling a hot, ignited reactor down the generation curve, and extinction when it cools too hard) needs a genuinely exothermic reaction; a replacement case on such a reaction is planned. No parameter was changed. The feed pressure (15 bar) is a leftover of the old design; the outlet is liquid at 1 atm as well.
 
@@ -18197,15 +18197,15 @@ The original teaching point of this case (a jacket pulling a hot, ignited reacto
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1}
-\goldrow{kpi}{reactor}{Q\_kW}{-0.473441605956}
-\goldrow{kpi}{reactor}{T}{338.937664238}
+\goldrow{kpi}{reactor}{Q\_kW}{-0.497024302705}
+\goldrow{kpi}{reactor}{T}{339.880972108}
 \goldrow{kpi}{reactor}{T\_guess}{400}
-\goldrow{kpi}{reactor}{T\_out}{338.937664238}
+\goldrow{kpi}{reactor}{T\_out}{339.880972108}
 \goldrow{kpi}{reactor}{V\_R}{0.005}
-\goldrow{kpi}{reactor}{dT\_rise}{-11.0623357622}
-\goldrow{kpi}{reactor}{k\_esterification\_etac}{0.00163047099022}
+\goldrow{kpi}{reactor}{dT\_rise}{-10.1190278924}
+\goldrow{kpi}{reactor}{k\_esterification\_etac}{0.00174684066293}
 \goldrow{kpi}{reactor}{nReactions}{1}
-\goldrow{kpi}{reactor}{newtonResidual}{6.93889390391e-18}
+\goldrow{kpi}{reactor}{newtonResidual}{0}
 \goldrow{kpi}{reactor}{steadyStates}{1}
 \goldmore{14}
 \end{tutgolden}
@@ -18239,7 +18239,7 @@ The plateau is not asserted anywhere in the dict. It is where k1 a'\_HOAc a'\_Me
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
 \goldrow{kpi}{reactor}{F\_in\_kmol\_h}{1}
 \goldrow{kpi}{reactor}{F\_out\_kmol\_h}{1}
-\goldrow{kpi}{reactor}{Q\_kW}{-0.252503359874}
+\goldrow{kpi}{reactor}{Q\_kW}{-0.239613722719}
 \goldrow{kpi}{reactor}{T}{333.15}
 \goldrow{kpi}{reactor}{T\_out}{333.15}
 \goldrow{kpi}{reactor}{V\_R}{0.005}
@@ -20014,7 +20014,7 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \tutreadme{Move the feed temperature a few kelvin: every case in the band that used to fail now runs. Compare with turbine03\_wet\_expansion\_gammaphi.}
 \begin{tutgolden}
 \goldrow{stream}{expanded}{F}{0.0138888888889}
-\goldrow{stream}{expanded}{T}{417.539164392}
+\goldrow{stream}{expanded}{T}{417.545206203}
 \goldrow{stream}{feed}{F}{0.0138888888889}
 \goldrow{stream}{feed}{T}{420}
 \goldrow{stream}{liquid}{F}{0.0107767235545}
@@ -20057,7 +20057,7 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \tutreadme{Move the feed temperature a few kelvin: every case in the band that used to fail now runs. Compare with turbine03\_wet\_expansion\_gammaphi.}
 \begin{tutgolden}
 \goldrow{stream}{expanded}{F}{0.0138888888889}
-\goldrow{stream}{expanded}{T}{366.445112569}
+\goldrow{stream}{expanded}{T}{366.445749183}
 \goldrow{stream}{feed}{F}{0.0138888888889}
 \goldrow{stream}{feed}{T}{369}
 \goldrow{stream}{liquid}{F}{0.0107767235545}
@@ -21001,14 +21001,14 @@ The flowsheet of every liquid-density demonstration: feed (1 kg/s) $\to$ pump P1
 \goldrow{stream}{feed}{F}{0.0399534705298}
 \goldrow{stream}{feed}{T}{298.15}
 \goldrow{stream}{product}{F}{0.0399534705298}
-\goldrow{stream}{product}{T}{298.196524678}
+\goldrow{stream}{product}{T}{298.196548245}
 \goldrow{stream}{pumped}{F}{0.0399534705298}
-\goldrow{stream}{pumped}{T}{298.196524678}
+\goldrow{stream}{pumped}{T}{298.196548245}
 \goldrow{kpi}{P1}{F}{0.0399534705298}
 \goldrow{kpi}{P1}{P\_in}{100000}
 \goldrow{kpi}{P1}{P\_out}{300000}
 \goldrow{kpi}{P1}{T\_in}{298.15}
-\goldrow{kpi}{P1}{T\_out}{298.196524678}
+\goldrow{kpi}{P1}{T\_out}{298.196548245}
 \goldrow{kpi}{P1}{W\_hydraulic}{225.15500557}
 \goldrow{kpi}{P1}{W\_shaft}{321.650007958}
 \goldrow{kpi}{P1}{W\_shaft\_kW}{0.321650007958}
@@ -21151,8 +21151,8 @@ Pedagogical caveat: the stream that crosses from the turbine (SRK) into the flas
 \goldrow{kpi}{flash}{K\_ethanol}{1.41953774485}
 \goldrow{kpi}{flash}{K\_water}{0.64685868428}
 \goldrow{kpi}{flash}{P}{100000}
-\goldrow{kpi}{flash}{Q}{-499478.812471}
-\goldrow{kpi}{flash}{Q\_kW}{-499.478812471}
+\goldrow{kpi}{flash}{Q}{-496077.338332}
+\goldrow{kpi}{flash}{Q\_kW}{-496.077338332}
 \goldrow{kpi}{flash}{T}{353}
 \goldrow{kpi}{flash}{V\_over\_F}{0.224075904077}
 \goldmore{37}
@@ -21549,15 +21549,15 @@ Why ever write the C++ one, if the formula is shorter? Because some laws are not
 \goldrow{stream}{brineSupply}{F}{0.416666666667}
 \goldrow{stream}{ethanolOut}{F}{0.00555555555556}
 \goldrow{stream}{ethanolVapour}{F}{0.00555555555556}
-\goldrow{kpi}{condChiller}{C\_cold}{57599.6888818}
-\goldrow{kpi}{condChiller}{C\_hot}{623.888888889}
-\goldrow{kpi}{condChiller}{C\_r}{0.0108314628256}
-\goldrow{kpi}{condChiller}{LMTD}{12.480327276}
-\goldrow{kpi}{condChiller}{NTU}{4.48797862867}
-\goldrow{kpi}{condChiller}{Q}{35053.9207703}
-\goldrow{kpi}{condChiller}{Q\_kW}{35.0539207703}
+\goldrow{kpi}{condChiller}{C\_cold}{57601.2634151}
+\goldrow{kpi}{condChiller}{C\_hot}{631.791398119}
+\goldrow{kpi}{condChiller}{C\_r}{0.0109683600786}
+\goldrow{kpi}{condChiller}{LMTD}{13.5169863935}
+\goldrow{kpi}{condChiller}{NTU}{4.43184254856}
+\goldrow{kpi}{condChiller}{Q}{35473.7730422}
+\goldrow{kpi}{condChiller}{Q\_kW}{35.4737730422}
 \goldrow{kpi}{condChiller}{T\_cold\_in}{273.15}
-\goldrow{kpi}{condChiller}{T\_cold\_out}{273.758578301}
+\goldrow{kpi}{condChiller}{T\_cold\_out}{273.765850607}
 \goldrow{kpi}{condChiller}{T\_hot\_in}{330}
 \goldmore{10}
 \end{tutgolden}

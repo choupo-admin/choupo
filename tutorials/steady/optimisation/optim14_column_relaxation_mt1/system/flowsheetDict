@@ -47,7 +47,7 @@
   position is feasible, with one stage fewer none is (r at its bound), and
   shorter columns are skipped under an assumption the log prints.  The best
   column has feed 1 on stage 16 and feed 2 on stage 12 from the top and
-  R = 1.9076<!--golden: kpi column01 R-->.  The distillate rate equals the paper's: both purities and
+  R = 1.8902<!--golden: kpi column01 R-->.  The distillate rate equals the paper's: both purities and
   the feeds force the split.  With the damped BFGS Hessian (the default) the
   relaxed steps do not converge.  Numbers: Theory Guide,
   sec:column-relaxation-witnesses.
