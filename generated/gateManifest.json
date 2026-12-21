@@ -2260,6 +2260,11 @@
       "exit": 0,
       "claim": "check_law_currency: OK -- the Publications Office lists 10 act(s) of 32024R0573/02024R0573; all are in the record of the reading of 2026-12-20.  NOT checked: amending acts that do not carry the CELEX base; the text of any new act.",
       "seconds": 8.3
+    },
+    "check_column_stage_heat": {
+      "exit": 0,
+      "claim": "check_column_stage_heat: OK -- the tear twin agrees to dx 8.9e-11, dT 3.0e-09 K, dQ 1.0e-08 kW; one stage higher it departs by dx 1.3e-02; every stage took its declared heat to 4e-07 kW (4 columns); first law to 1e-08 kW, reboiler envelope to 6e-07 kW; 27 refusals by name, and a dried stage",
+      "seconds": 2.1
     }
   }
 }
