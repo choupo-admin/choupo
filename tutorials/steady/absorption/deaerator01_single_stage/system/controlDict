@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  rankine05_condensing_cycle  --  meta-control
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Single-stage deaerator: feedwater and saturated steam, one equilibrium contact at 1 bar, a named vent";
+
+verbosity     3;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+    energyBalance  { }
+}

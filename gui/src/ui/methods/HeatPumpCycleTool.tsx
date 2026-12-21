@@ -38,8 +38,9 @@ import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import type { Prediction } from "./lessonPredict.js";
 import {
-  HEATPUMP_LIMITS, HEATPUMP_OPENING, HEATPUMP_PREDICT, HEATPUMP_PROBLEMS, HEATPUMP_QUIZ, HEATPUMP_STEPS,
+  HEATPUMP_LAW_PROBLEMS, HEATPUMP_LIMITS, HEATPUMP_OPENING, HEATPUMP_PREDICT, HEATPUMP_PROBLEMS, HEATPUMP_QUIZ, HEATPUMP_STEPS,
 } from "./heatPumpCycleLesson.js";
+import { GwpCard, LawStamp, MarketFinder, MovingCard, QuotaCard, SafetyCard } from "./RefrigerantLawCards.js";
 import {
   COMPRESSOR, COND_ROW, DOME_WITNESS, EVAP_ROW, HEATPUMP_WITNESS, KNOBS, NAMED, NAMED_IDS, NH3_RECORD_FRACTION, STATES, VALVE,
   boundaryResidual, carnot, carnotFraction, cops, cycleOverrides, declaredKnobs, energy, exergyFraction, exergyLedger, exergyResidual,
@@ -427,9 +428,9 @@ export function problemSolutions(runs: HeatPumpRuns): Record<number, { lines: st
   return {
     1: {
       lines: [
-        `Coefficient of performance of heating: ${g4(cDom.heating)} (the heat delivered ${g4(eDom.Qc === null ? null : -eDom.Qc)} kW over the work ${g4(eDom.W)} kW).`,
+        `Coefficient of performance of heating: ${g4(cDom.heating)} (the heat delivered ${g4(eDom.Qc === null ? null : -eDom.Qc)} kW over the work ${g4(eDom.W)} kW, for the 1 kg/s the case circulates).`,
         `Carnot value of cooling between the two temperatures the run printed: ${g4(carnot(dom?.cycle).cooling)}; the run reaches ${pct(fDom)} of it.`,
-        `Electric power for 10 kW of heat: 10 kW divided by ${g4(cDom.heating)} = ${g4(wDom)} kW.`,
+        `Shaft power of the compressor for 10 kW of heat: 10 kW divided by ${g4(cDom.heating)} = ${g4(wDom)} kW.`,
       ],
       error: "Using the coefficient of cooling for a heating duty: the heat delivered is the work plus the heat picked up, so the coefficient of heating is the larger by one.",
     },
@@ -452,7 +453,7 @@ export function problemSolutions(runs: HeatPumpRuns): Record<number, { lines: st
     4: {
       lines: [
         `Coefficient of performance of cooling of the base case: ${g4(cB.cooling)}.`,
-        `Electric power: 1000 kW divided by ${g4(cB.cooling)} = ${g4(wMW)} kW.`,
+        `Shaft power of the compressor: 1000 kW divided by ${g4(cB.cooling)} = ${g4(wMW)} kW.`,
         `Heat rejected to the cooling water: 1000 kW + ${g4(wMW)} kW = ${g4(wMW === null ? null : 1000 + wMW)} kW.`,
       ],
       error: "Rejecting only the cold that was removed: the cooling water also receives the work of the compressor, because the heat delivered is the sum of the two.",
@@ -468,7 +469,7 @@ function Problems({ runs, busy, err }: { runs: HeatPumpRuns; busy: boolean; err:
       {err && <Text size="xs" c="red" ff="monospace">{err}</Text>}
       <OriginMark of="engine" run={live(HEATPUMP_WITNESS, busy, `problems:${NAMED_IDS.map((i) => (runs.named[i]?.cycle ? 1 : 0)).join("")}`)}
         note="every coefficient, power and temperature of the worked solutions is a row of a run of the cycle case with the knob values the statement gives" />
-      {pageMark("coefficient = heat / work; electric power = heat / coefficient")}
+      {pageMark("coefficient = heat / work; shaft power = heat / coefficient")}
       {HEATPUMP_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
           <Title order={5}>Problem {p.n}. {p.title}</Title>
@@ -488,7 +489,29 @@ function Problems({ runs, busy, err }: { runs: HeatPumpRuns; busy: boolean; err:
 
 // ---- the chapter ---------------------------------------------------------------------------
 
-export type HeatPumpParts = Record<"mechanism" | "devices" | "energy" | "cop" | "carnot" | "ts" | "ph" | "exergy" | "utility" | "fluid" | "splitter" | "problems", React.ReactNode>;
+export type HeatPumpParts = Record<"mechanism" | "devices" | "energy" | "cop" | "carnot" | "ts" | "ph" | "exergy" | "utility" | "fluid" | "splitter" | "lawIntro" | "lawGwp" | "lawMarket" | "lawSafety" | "lawMoving" | "problems", React.ReactNode>;
+
+/** The law problems of the chapter (worked solutions read from the dated reading, see heatPumpCycleLesson). */
+function LawProblems(): JSX.Element {
+  return (
+    <Stack gap="sm" data-law-problems="">
+      <OriginMark of={["reference", "page"]} note="the rows of Annex IV are quoted; the date is the page's arithmetic on a row's date" />
+      {HEATPUMP_LAW_PROBLEMS.map((p) => (
+        <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
+          <Title order={5}>Problem {p.n}. {p.title}</Title>
+          <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
+          <details data-problem-solution="" style={{ marginTop: 6 }}>
+            <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }}>Worked solution</summary>
+            <Stack gap={2} mt={4}>
+              {p.solution().map((l) => <Text key={l} size="sm">{l}</Text>)}
+              <Text size="sm" c="dimmed">Frequent error. {p.error}</Text>
+            </Stack>
+          </details>
+        </Box>
+      ))}
+    </Stack>
+  );
+}
 
 export function heatPumpBlocks(parts: HeatPumpParts, predict?: { a: Prediction; b: Prediction }): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
@@ -505,6 +528,8 @@ export function heatPumpBlocks(parts: HeatPumpParts, predict?: { a: Prediction; 
     section("cop", 4, copPiece), section("carnot", 5, carnotPiece),
     section("ts-diagram", 6, bench(parts.ts)), section("ph-diagram", 7, bench(parts.ph)), section("exergy", 8, bench(parts.exergy)),
     section("utility", 9, bench(parts.utility)), section("fluid", 10, bench(parts.fluid)), section("splitter", 11, bench(parts.splitter)),
+    section("law-intro", 12, bench(parts.lawIntro)), section("law-gwp", 13, bench(parts.lawGwp)), section("law-market", 14, bench(parts.lawMarket)),
+    section("law-safety", 15, bench(parts.lawSafety)), section("law-moving", 16, bench(parts.lawMoving)),
     { id: "problems", title: "Open problems", pieces: [bench(parts.problems)] },
   ];
 }
@@ -559,7 +584,12 @@ export function HeatPumpCycleTool({ runs }: { runs?: HeatPumpRuns } = {}): JSX.E
       utility: <UtilityCard u={r.named["utility"] ?? { cycle: null, props: null }} props={run.dome} busy={busy} />,
       fluid: <FluidCard runs={r} busy={busy} />,
       splitter: <SplitterCard />,
-      problems: <Problems runs={r} busy={busy} err={err} />,
+      lawIntro: <LawStamp />,
+      lawGwp: <Stack gap="xs"><GwpCard /><QuotaCard /></Stack>,
+      lawMarket: <MarketFinder />,
+      lawSafety: <SafetyCard />,
+      lawMoving: <MovingCard />,
+      problems: <Stack gap="sm"><Problems runs={r} busy={busy} err={err} /><LawProblems /></Stack>,
     }, { a: preds[0]!, b: preds[1]! }),
   };
   return <LessonDocument tool="heat-pump-cycle" doc={doc} />;

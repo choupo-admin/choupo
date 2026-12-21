@@ -469,7 +469,7 @@ int DistillationColumn::solveModel(const DictPtr& dict,
     const std::string method = dict->lookupWordOrDefault(
         "model", operDict->lookupWordOrDefault("method", "WangHenke"));
     refusePressureProfile(dict, method);   // C765 S1b: before any solver reads the block
-    (void)columnStageExchange::read(dict, method);   // C1011: refused by name on a model with no stage energy balance
+    (void)columnStageExchange::read(dict, method);   // C1016: refused by name on a model with no stage energy balance
 
     //  A BLOCK ONLY `totalReflux` READS IS REFUSED ELSEWHERE (RB-03, 2026-11-12).
     //  `efficiency { model AIChE|ChanFair|SyedaChuang; }` and `packing { ... }`
@@ -1471,7 +1471,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         lnKaAt, rateAt };
     ev.refluxShare = refluxShare;                  // C587 S-B3a1 (nullptr: stage 1)
     ev.refluxT = spec.hasRefluxT ? &spec.Treflux : nullptr;   // C603 S1 (nullptr: bubble point)
-    ev.exchange = spec.exchange.empty() ? nullptr : &spec.exchange;   // C1011 (nullptr: no stage duty)
+    ev.exchange = spec.exchange.empty() ? nullptr : &spec.exchange;   // C1016 (nullptr: no stage duty)
     auto requireFractions = [&](const sVector& xj) { columnResidual::requireFractions(ev, xj); };
     auto stageKOnTrial = [&](std::size_t j, scalar Tj, const sVector& xj) -> sVector
     { return columnResidual::stageKOnTrial(ev, j, Tj, xj); };
@@ -2606,7 +2606,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
     //  when a Newton below has returned NOT converged; it reads the residual,
     //  the best iterate and what the run raised, writes its verdict to the log
     //  and the advisory list, and moves no number (ColumnDiagnosis.H).
-    std::string driedStageNote;        // C1011: the stage a declared duty dried, from the stage-duty rung
+    std::string driedStageNote;        // C1016: the stage a declared duty dried, from the stage-duty rung
     auto diagnoseFailure = [&](const std::function<sVector(const sVector&)>& Fn, const solver::NDResult& r,
                                bool full, bool distillateUnknown, bool seedFailed)
     {
@@ -2626,7 +2626,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         fa.trialRefusals = r.trialRefusals;  fa.boundedSteps = r.boundedSteps;
         fa.seedFailed = seedFailed;
         fa.retryTried = retryNote;
-        if (full) fa.driedStage = driedStageNote;        // C1011
+        if (full) fa.driedStage = driedStageNote;        // C1016
         {
             std::lock_guard<std::mutex> lk(trialRefusalLock);
             fa.trialRefusal = evidenceFrozen ? firstTrialRefusal : trialRefusal;
@@ -3847,7 +3847,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
             resF.x = w0;  resF.converged = false;  resF.iterations = 0;
             resF.residual = std::numeric_limits<scalar>::quiet_NaN();
         }
-        //  THE STAGE-DUTY RUNG (C1011 S1).  The run above carried the declared duties from its first
+        //  THE STAGE-DUTY RUNG (C1016 S1).  The run above carried the declared duties from its first
         //  Newton.  Only when it did NOT converge: the same column with no stage duty, then the duties
         //  raised from 0 to the declared value, the full step first and a failed step halved.  If the
         //  declared value is not reached, the last fraction that solved is read for a stage that ran dry,
@@ -3913,7 +3913,7 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  gave, only when the run from the CMO seed returned NOT converged.
         //  The same residual, the same box, the same verdict rule: the final
         //  answer is the full MESH's own, never another model's.
-        //  (Not after a stage the declared duties dried, C1011: another start finds no other column.)
+        //  (Not after a stage the declared duties dried, C1016: another start finds no other column.)
         if (!handPadded && !resF.converged && retryWithThermoSeed && driedStageNote.empty())
         {
             announceTrialRefusals();   // the CMO-seeded run's own announcement, before the retry resets it
@@ -4597,7 +4597,7 @@ int DistillationColumn::solve(const DictPtr& dict,
             : ct == CondenserType::decanter ? "decanter" : "total",
             parts_.atTotalReflux);
         g.atTotalReflux = parts_.atTotalReflux;
-        for (auto& p : parts_.parts) g.parts.push_back(std::move(p));   // C1011: the stage exchangers, if any
+        for (auto& p : parts_.parts) g.parts.push_back(std::move(p));   // C1016: the stage exchangers, if any
         g.reboilerEnvelope_kW = parts_.reboilerEnvelope_kW;
         g.streams = std::move(parts_.streams);
         g.returnHeater = parts_.returnHeater;

@@ -141,7 +141,7 @@ describe("logic-and-measurement: the numbers", () => {
     expect(rows.every((r) => r.allHold)).toBe(true);
     expect(guessShortfallPct()!).toBeCloseTo(-17.65, 1);
   });
-  it("(d2) the exchanger: the two correlations differ by 14 % in Nu, 5 % in U, 2 % in Q; the attenuation is 0.446", () => {
+  it("(d2) the exchanger: the two correlations differ by 14 % in Nu, 5 % in U, 2 % in Q; the attenuation is 0.445", () => {
     const r = hxRatios();
     expect(r.Nu!).toBeCloseTo(0.8589, 4); expect(r.U!).toBeCloseTo(0.9516, 4); expect(r.Q!).toBeCloseTo(0.9782, 4);
     expect(r.attenuation!).toBeCloseTo(0.4455, 4);

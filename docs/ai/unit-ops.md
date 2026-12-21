@@ -1662,7 +1662,7 @@ Wang-Henke / totalReflux / rateBased, with `reaction {}`, beside `efficiency {}`
 by the sizer when `pressureDesign` (gauge) is below P_N.  Published only when declared: profile column `P` [kPa],
 KPIs `P_top_bar`, `P_bottom_bar`.  `trayDrop 0` prints what a single pressure prints.
 
-**Heat on a stage** (side reboiler, side condenser, interheater, intercooler; C1011 S1; Theory Guide
+**Heat on a stage** (side reboiler, side condenser, interheater, intercooler; C1016 S1; Theory Guide
 `sec:column-stage-heat`; witness `column45_side_reboiler_intercooler`).  `model fullMESH;` only:
 ```
 operation { nStages 15; feedStage 8; refluxRatio 2.0; distillateRate 50 kmol/h; P 1.01325 bar;

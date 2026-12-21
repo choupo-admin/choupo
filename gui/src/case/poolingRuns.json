@@ -1,0 +1,801 @@
+{
+ "_comment": "Written by bin/curate/c1012_pooling_runs.py (C1012 S3): native SQP runs of scratch copies of optim18_pooling_two_optima and optim19_pooling_two_optima_start2, parsed from what the engine prints; a stopped run carries no objective and no point; --check does it again.",
+ "carrier": [
+  {
+   "carrier_kmolh": 0.01,
+   "certificate": {
+    "complementarity": 3.081e-10,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 7.126e-15,
+    "stationarity": 2.74e-11,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "exitCode": 0,
+   "id": "start1_carrier0.01",
+   "iterations": 5,
+   "multipliers": [
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "X.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 53334.0,
+     "path": "Y.x_toluene"
+    },
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "X.F"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 6000.0,
+     "path": "Y.F"
+    }
+   ],
+   "objective": 266.92,
+   "profitByBalance": 266.9200000016947,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 103,
+   "start": "start1",
+   "status": "CONVERGED",
+   "streams": {
+    "A": {
+     "F_kmolh": 3.549314340612e-13,
+     "x_toluene": 0.04
+    },
+    "B": {
+     "F_kmolh": 106.64999999999999,
+     "x_toluene": 0.01
+    },
+    "C": {
+     "F_kmolh": 53.34000000012,
+     "x_toluene": 0.025
+    },
+    "KX": {
+     "F_kmolh": 0.010000000000008,
+     "x_toluene": 0.0
+    },
+    "KY": {
+     "F_kmolh": 0.010000000000008,
+     "x_toluene": 0.0
+    },
+    "P": {
+     "F_kmolh": 106.64999999999999,
+     "x_toluene": 0.01
+    },
+    "X": {
+     "F_kmolh": 0.009999999997056001,
+     "x_toluene": -2.95166880905e-12
+    },
+    "Y": {
+     "F_kmolh": 160.0000000002,
+     "x_toluene": 0.015
+    }
+   },
+   "variables": {
+    "streams.A.F": 0.0,
+    "streams.B.F": 0.029625,
+    "streams.C.F": 0.014817,
+    "variables.sCX": 0.0,
+    "variables.sCY": 1.0,
+    "variables.sPX": -0.0,
+    "variables.sPY": 1.0
+   }
+  },
+  {
+   "carrier_kmolh": 0.01,
+   "certificate": {
+    "complementarity": 4.51e-08,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 3.579e-09,
+    "stationarity": 4.854e-07,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "exitCode": 0,
+   "id": "start2_carrier0.01",
+   "iterations": 6,
+   "multipliers": [
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 32000.0,
+     "path": "X.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 12.6,
+     "path": "Y.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 1200.0,
+     "path": "X.F"
+    },
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "Y.F"
+    }
+   ],
+   "objective": 40.37167,
+   "profitByBalance": 40.371666710121524,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 101,
+   "start": "start2",
+   "status": "CONVERGED",
+   "streams": {
+    "A": {
+     "F_kmolh": 40.01666666652,
+     "x_toluene": 0.04
+    },
+    "B": {
+     "F_kmolh": 0.0,
+     "x_toluene": 0.0
+    },
+    "C": {
+     "F_kmolh": 79.9883333424,
+     "x_toluene": 0.025
+    },
+    "KX": {
+     "F_kmolh": 0.010000000000008,
+     "x_toluene": 0.0
+    },
+    "KY": {
+     "F_kmolh": 0.010000000000008,
+     "x_toluene": 0.0
+    },
+    "P": {
+     "F_kmolh": 40.01666666652,
+     "x_toluene": 0.04
+    },
+    "X": {
+     "F_kmolh": 119.99999999987999,
+     "x_toluene": 0.03
+    },
+    "Y": {
+     "F_kmolh": 0.025000008948684,
+     "x_toluene": 0.0150000035794
+    }
+   },
+   "variables": {
+    "streams.A.F": 0.011116,
+    "streams.B.F": 0.0,
+    "streams.C.F": 0.022219,
+    "variables.sCX": 1.0,
+    "variables.sCY": 0.000188,
+    "variables.sPX": 1.0,
+    "variables.sPY": -0.0
+   }
+  },
+  {
+   "carrier_kmolh": 0.001,
+   "certificate": {
+    "complementarity": 4.733e-10,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 8.875e-15,
+    "stationarity": 1.535e-12,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "exitCode": 0,
+   "id": "start1_carrier0.001",
+   "iterations": 6,
+   "multipliers": [
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "X.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 53334.0,
+     "path": "Y.x_toluene"
+    },
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "X.F"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 6000.0,
+     "path": "Y.F"
+    }
+   ],
+   "objective": 266.692,
+   "profitByBalance": 266.6920000010706,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 136,
+   "start": "start1",
+   "status": "CONVERGED",
+   "streams": {
+    "A": {
+     "F_kmolh": 4.780646159112001e-13,
+     "x_toluene": 0.04
+    },
+    "B": {
+     "F_kmolh": 106.66499999976,
+     "x_toluene": 0.01
+    },
+    "C": {
+     "F_kmolh": 53.334,
+     "x_toluene": 0.025
+    },
+    "KX": {
+     "F_kmolh": 0.0010000000000008,
+     "x_toluene": 0.0
+    },
+    "KY": {
+     "F_kmolh": 0.0010000000000008,
+     "x_toluene": 0.0
+    },
+    "P": {
+     "F_kmolh": 106.66499999976,
+     "x_toluene": 0.01
+    },
+    "X": {
+     "F_kmolh": 0.0009999999940896,
+     "x_toluene": -5.91021994938e-11
+    },
+    "Y": {
+     "F_kmolh": 159.99999999984,
+     "x_toluene": 0.015
+    }
+   },
+   "variables": {
+    "streams.A.F": 0.0,
+    "streams.B.F": 0.029629,
+    "streams.C.F": 0.014815,
+    "variables.sCX": 0.0,
+    "variables.sCY": 1.0,
+    "variables.sPX": -0.0,
+    "variables.sPY": 1.0
+   }
+  },
+  {
+   "carrier_kmolh": 0.001,
+   "certificate": {
+    "complementarity": 5.666e-07,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 0.0,
+    "stationarity": 1.107e-06,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "exitCode": 0,
+   "id": "start2_carrier0.001",
+   "iterations": 7,
+   "multipliers": [
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 32000.0,
+     "path": "X.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 1.3499,
+     "path": "Y.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 1200.0,
+     "path": "X.F"
+    },
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "Y.F"
+    }
+   ],
+   "objective": 40.03717,
+   "profitByBalance": 40.03716609737464,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 118,
+   "start": "start2",
+   "status": "CONVERGED",
+   "streams": {
+    "A": {
+     "F_kmolh": 40.001666666759995,
+     "x_toluene": 0.04
+    },
+    "B": {
+     "F_kmolh": 0.0,
+     "x_toluene": 0.0
+    },
+    "C": {
+     "F_kmolh": 79.9988332284,
+     "x_toluene": 0.025
+    },
+    "KX": {
+     "F_kmolh": 0.0010000000000008,
+     "x_toluene": 0.0
+    },
+    "KY": {
+     "F_kmolh": 0.0010000000000008,
+     "x_toluene": 0.0
+    },
+    "P": {
+     "F_kmolh": 40.001666666759995,
+     "x_toluene": 0.04
+    },
+    "X": {
+     "F_kmolh": 119.99999999447999,
+     "x_toluene": 0.0299999999996
+    },
+    "Y": {
+     "F_kmolh": 0.0024998950667664,
+     "x_toluene": 0.0149995802482
+    }
+   },
+   "variables": {
+    "streams.A.F": 0.011112,
+    "streams.B.F": 0.0,
+    "streams.C.F": 0.022222,
+    "variables.sCX": 1.0,
+    "variables.sCY": 1.9e-05,
+    "variables.sPX": 1.0,
+    "variables.sPY": -0.0
+   }
+  },
+  {
+   "carrier_kmolh": 0.0001,
+   "certificate": {
+    "complementarity": 4.505e-10,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 8.493e-15,
+    "stationarity": 3.339e-09,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "exitCode": 0,
+   "id": "start1_carrier0.0001",
+   "iterations": 5,
+   "multipliers": [
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "X.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 53334.0,
+     "path": "Y.x_toluene"
+    },
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "X.F"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 6000.0,
+     "path": "Y.F"
+    }
+   ],
+   "objective": 266.6692,
+   "profitByBalance": 266.6692000005183,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 103,
+   "start": "start1",
+   "status": "CONVERGED",
+   "streams": {
+    "A": {
+     "F_kmolh": 3.5380483997796e-13,
+     "x_toluene": 0.04
+    },
+    "B": {
+     "F_kmolh": 106.66650000023999,
+     "x_toluene": 0.01
+    },
+    "C": {
+     "F_kmolh": 53.33339999988,
+     "x_toluene": 0.025
+    },
+    "KX": {
+     "F_kmolh": 0.00010000000000007999,
+     "x_toluene": 0.0
+    },
+    "KY": {
+     "F_kmolh": 0.00010000000000007999,
+     "x_toluene": 0.0
+    },
+    "P": {
+     "F_kmolh": 106.66650000023999,
+     "x_toluene": 0.01
+    },
+    "X": {
+     "F_kmolh": 0.00010000000000007999,
+     "x_toluene": -5.99961570592e-15
+    },
+    "Y": {
+     "F_kmolh": 160.0000000002,
+     "x_toluene": 0.015
+    }
+   },
+   "variables": {
+    "streams.A.F": 0.0,
+    "streams.B.F": 0.02963,
+    "streams.C.F": 0.014815,
+    "variables.sCX": 0.0,
+    "variables.sCY": 1.0,
+    "variables.sPX": -0.0,
+    "variables.sPY": 1.0
+   }
+  },
+  {
+   "carrier_kmolh": 0.0001,
+   "certificate": {
+    "complementarity": 3.604e-07,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 5.536e-07,
+    "stationarity": 2.372e-07,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "exitCode": 0,
+   "id": "start2_carrier0.0001",
+   "iterations": 6,
+   "multipliers": [
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 32000.0,
+     "path": "X.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 0.22502,
+     "path": "Y.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 1200.0,
+     "path": "X.F"
+    },
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "Y.F"
+    }
+   ],
+   "objective": 40.00372,
+   "profitByBalance": 40.00371714206575,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 105,
+   "start": "start2",
+   "status": "CONVERGED",
+   "streams": {
+    "A": {
+     "F_kmolh": 40.00016680164,
+     "x_toluene": 0.04
+    },
+    "B": {
+     "F_kmolh": -7.138571358528e-12,
+     "x_toluene": 0.0
+    },
+    "C": {
+     "F_kmolh": 79.99988334696,
+     "x_toluene": 0.025
+    },
+    "KX": {
+     "F_kmolh": 0.00010000000000007999,
+     "x_toluene": 0.0
+    },
+    "KY": {
+     "F_kmolh": 0.00010000000000007999,
+     "x_toluene": 0.0
+    },
+    "P": {
+     "F_kmolh": 40.00016680164,
+     "x_toluene": 0.04
+    },
+    "X": {
+     "F_kmolh": 120.00000013488001,
+     "x_toluene": 0.0300000000113
+    },
+    "Y": {
+     "F_kmolh": 0.00025001384041259996,
+     "x_toluene": 0.0150005535886
+    }
+   },
+   "variables": {
+    "streams.A.F": 0.011111,
+    "streams.B.F": -0.0,
+    "streams.C.F": 0.022222,
+    "variables.sCX": 1.0,
+    "variables.sCY": 2e-06,
+    "variables.sPX": 1.0,
+    "variables.sPY": 0.0
+   }
+  }
+ ],
+ "cases": {
+  "start1": "optim18_pooling_two_optima",
+  "start2": "optim19_pooling_two_optima_start2"
+ },
+ "declared": {
+  "carrier_kmolh": {
+   "KX": 0.001,
+   "KY": 0.001
+  },
+  "feedQuality": {
+   "A": 0.04,
+   "B": 0.01,
+   "C": 0.025
+  },
+  "limits": {
+   "X.F": 120.0,
+   "X.x_toluene": 0.03,
+   "Y.F": 160.0,
+   "Y.x_toluene": 0.015
+  },
+  "prices_per_kmol": {
+   "A": -5.0,
+   "B": -14.0,
+   "C": -9.0,
+   "X": 8.0,
+   "Y": 14.0
+  }
+ },
+ "starts": [
+  {
+   "certificate": {
+    "complementarity": 4.733e-10,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 8.875e-15,
+    "stationarity": 1.535e-12,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "exitCode": 0,
+   "id": "start1",
+   "iterations": 6,
+   "multipliers": [
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "X.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 53334.0,
+     "path": "Y.x_toluene"
+    },
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "X.F"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 6000.0,
+     "path": "Y.F"
+    }
+   ],
+   "objective": 266.692,
+   "profitByBalance": 266.6920000010706,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 136,
+   "status": "CONVERGED",
+   "streams": {
+    "A": {
+     "F_kmolh": 4.780646159112001e-13,
+     "x_toluene": 0.04
+    },
+    "B": {
+     "F_kmolh": 106.66499999976,
+     "x_toluene": 0.01
+    },
+    "C": {
+     "F_kmolh": 53.334,
+     "x_toluene": 0.025
+    },
+    "KX": {
+     "F_kmolh": 0.0010000000000008,
+     "x_toluene": 0.0
+    },
+    "KY": {
+     "F_kmolh": 0.0010000000000008,
+     "x_toluene": 0.0
+    },
+    "P": {
+     "F_kmolh": 106.66499999976,
+     "x_toluene": 0.01
+    },
+    "X": {
+     "F_kmolh": 0.0009999999940896,
+     "x_toluene": -5.91021994938e-11
+    },
+    "Y": {
+     "F_kmolh": 159.99999999984,
+     "x_toluene": 0.015
+    }
+   },
+   "variables": {
+    "streams.A.F": 0.0,
+    "streams.B.F": 0.029629,
+    "streams.C.F": 0.014815,
+    "variables.sCX": 0.0,
+    "variables.sCY": 1.0,
+    "variables.sPX": -0.0,
+    "variables.sPY": 1.0
+   }
+  },
+  {
+   "certificate": {
+    "complementarity": 5.666e-07,
+    "complementarityTol": 1e-06,
+    "dualFeas": 0.0,
+    "feasEq": 0.0,
+    "feasIneq": 0.0,
+    "stationarity": 1.107e-06,
+    "stationarityTol": 1e-05
+   },
+   "certified": true,
+   "exitCode": 0,
+   "id": "start2",
+   "iterations": 7,
+   "multipliers": [
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 32000.0,
+     "path": "X.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 1.3499,
+     "path": "Y.x_toluene"
+    },
+    {
+     "active": true,
+     "kind": "inequality",
+     "lambda": 1200.0,
+     "path": "X.F"
+    },
+    {
+     "active": false,
+     "kind": "inequality",
+     "lambda": 0.0,
+     "path": "Y.F"
+    }
+   ],
+   "objective": 40.03717,
+   "profitByBalance": 40.03716609737464,
+   "reason": "KKT conditions satisfied",
+   "simulatorRuns": 118,
+   "status": "CONVERGED",
+   "streams": {
+    "A": {
+     "F_kmolh": 40.001666666759995,
+     "x_toluene": 0.04
+    },
+    "B": {
+     "F_kmolh": 0.0,
+     "x_toluene": 0.0
+    },
+    "C": {
+     "F_kmolh": 79.9988332284,
+     "x_toluene": 0.025
+    },
+    "KX": {
+     "F_kmolh": 0.0010000000000008,
+     "x_toluene": 0.0
+    },
+    "KY": {
+     "F_kmolh": 0.0010000000000008,
+     "x_toluene": 0.0
+    },
+    "P": {
+     "F_kmolh": 40.001666666759995,
+     "x_toluene": 0.04
+    },
+    "X": {
+     "F_kmolh": 119.99999999447999,
+     "x_toluene": 0.0299999999996
+    },
+    "Y": {
+     "F_kmolh": 0.0024998950667664,
+     "x_toluene": 0.0149995802482
+    }
+   },
+   "variables": {
+    "streams.A.F": 0.011112,
+    "streams.B.F": 0.0,
+    "streams.C.F": 0.022222,
+    "variables.sCX": 1.0,
+    "variables.sCY": 1.9e-05,
+    "variables.sPX": 1.0,
+    "variables.sPY": -0.0
+   }
+  }
+ ],
+ "stopped": [
+  {
+   "certified": false,
+   "exitCode": 1,
+   "id": "xSide95",
+   "iterations": 1,
+   "noCertificateLine": true,
+   "reason": "QP subproblem failed: activeSetQP: active-set did not settle within 200 working-set changes (possible cycling or ill-conditioned QP).",
+   "returnedPoint": "INFEASIBLE",
+   "simulatorRuns": 25,
+   "start": {
+    "A": 40,
+    "B": 0,
+    "C": 80,
+    "sCX": 0.95,
+    "sCY": 0.05,
+    "sPX": 0.95,
+    "sPY": 0.05
+   },
+   "status": "STOPPED"
+  },
+  {
+   "certified": false,
+   "exitCode": 1,
+   "id": "xSide90",
+   "iterations": 1,
+   "noCertificateLine": true,
+   "reason": "QP subproblem failed: activeSetQP: active-set did not settle within 200 working-set changes (possible cycling or ill-conditioned QP).",
+   "returnedPoint": "INFEASIBLE",
+   "simulatorRuns": 25,
+   "start": {
+    "A": 60,
+    "B": 0,
+    "C": 60,
+    "sCX": 0.9,
+    "sCY": 0.1,
+    "sPX": 0.9,
+    "sPY": 0.1
+   },
+   "status": "STOPPED"
+  }
+ ]
+}

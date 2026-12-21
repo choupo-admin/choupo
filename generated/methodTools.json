@@ -2344,7 +2344,7 @@
     }
   ],
   "liveTools": 165,
-  "registryTools": 166,
+  "registryTools": 169,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2388,10 +2388,11 @@
       "blurb": "Why a change of pressure moves heat uphill, and what it costs.",
       "level": "intro",
       "discipline": "Thermodynamics",
-      "teaches": "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, the Carnot bound with the fraction a real machine reaches, the cycle on the T-s and log P-h diagrams, where the work goes in the exergy ledger, the cold utility's declared fraction against the run's, the working fluid, and the butane splitter's heat pump; five knobs, a typed prediction before two readings, a quiz of four and four problems with worked solutions.",
+      "teaches": "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, the Carnot bound with the fraction a real machine reaches, the cycle on the T-s and log P-h diagrams, where the work goes in the exergy ledger, the cold utility's declared fraction against the run's, the working fluid, and the butane splitter's heat pump; which fluid the law of the European Union admits, as a dated reading of the regulation on fluorinated gases (global warming potentials, the phase-down quota, the prohibitions of Annex IV with a finder, flammable fluids and the product standard, what is still moving); five knobs, a typed prediction before two readings, a quiz of eight and five problems with worked solutions.",
       "origins": [
         "engine",
         "page",
+        "reference",
         "assumption"
       ],
       "alt": [],

@@ -764,7 +764,7 @@
     "stageHeat": {
       "type": "array",
       "title": "Heat on a stage",
-      "description": "`( { name <word>; stage <k>; duty <kW>; utility <word>; } ... )`: heat added to (positive) or removed from (negative) a stage: side reboiler, interheater, intercooler, side condenser. `model fullMESH;` only, the one model with a stage energy balance; every other model refuses the key. Stages 2 to nStages-1: stage 1 and the reboiler are refused under every condenser type. Several entries on one stage add up. The name is unique, is not a word the column already uses (`reboiler`, `condenser`, `top`, ...) and gives the results `Q_<name>_kW` and `T_<name>`; the duty is in the energy balance, the second-law ledger and the utility allocation (`utility` optional, else picked by temperature). Not wired to other units and not sized yet (C1011 S1, Theory Guide sec:column-stage-heat).",
+      "description": "`( { name <word>; stage <k>; duty <kW>; utility <word>; } ... )`: heat added to (positive) or removed from (negative) a stage: side reboiler, interheater, intercooler, side condenser. `model fullMESH;` only, the one model with a stage energy balance; every other model refuses the key. Stages 2 to nStages-1: stage 1 and the reboiler are refused under every condenser type. Several entries on one stage add up. The name is unique, is not a word the column already uses (`reboiler`, `condenser`, `top`, ...) and gives the results `Q_<name>_kW` and `T_<name>`; the duty is in the energy balance, the second-law ledger and the utility allocation (`utility` optional, else picked by temperature). Not wired to other units and not sized yet (C1016 S1, Theory Guide sec:column-stage-heat).",
       "minItems": 1,
       "items": {
         "type": "object",

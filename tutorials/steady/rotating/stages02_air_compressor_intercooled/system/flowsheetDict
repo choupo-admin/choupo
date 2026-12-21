@@ -1,0 +1,38 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  stages02_air_compressor_intercooled
+  ===================================
+
+  One air compressor drawn as four stages: four `compressor` units in
+  series, with a `phaseChanger` intercooler between stages that returns the gas to 298.15 K (duty a RESULT), on 1 mol/s of air (ideal-gas vapour), 1 bar and 298.15 K in, 16 bar
+  out, an equal pressure ratio in every stage, isentropic efficiency 0.85 in
+  every stage.  Each stage is fixed by its outlet pressure P_out; its work and
+  outlet temperature are RESULTS.
+
+  `whole` is the REFERENCE machine: one compressor over the same overall
+  pressure ratio at eta 1, fed by `feedTwin` (the same state as `feed`).  Its
+  isentropic work is the denominator of the overall efficiency, so that
+  efficiency is a quotient of two rows of THIS run.
+
+  The stage-by-stage numbers, the sum of the stage works and the overall
+  efficiency are in the README, marked to the golden rows.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    { name stage1; type compressor; in feed; outputs ( s1 ); operation { P_out 200000 Pa; eta 0.85; } }
+    { name cooler1; type phaseChanger; in s1; outputs ( c1 ); operation { outletT 298.15 K; } }
+    { name stage2; type compressor; in c1; outputs ( s2 ); operation { P_out 400000 Pa; eta 0.85; } }
+    { name cooler2; type phaseChanger; in s2; outputs ( c2 ); operation { outletT 298.15 K; } }
+    { name stage3; type compressor; in c2; outputs ( s3 ); operation { P_out 800000 Pa; eta 0.85; } }
+    { name cooler3; type phaseChanger; in s3; outputs ( c3 ); operation { outletT 298.15 K; } }
+    { name stage4; type compressor; in c3; outputs ( s4 ); operation { P_out 1600000 Pa; eta 0.85; } }
+    { name whole; type compressor; in feedTwin; outputs ( wholeOut ); operation { P_out 1600000 Pa; eta 1.0; } }
+);

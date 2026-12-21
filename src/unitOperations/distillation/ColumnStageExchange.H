@@ -29,7 +29,7 @@ Namespace
     Choupo::columnStageExchange
 
 Description
-    WHAT A STAGE OF THE COLUMN EXCHANGES BESIDE ITS TRAFFIC (C1011).
+    WHAT A STAGE OF THE COLUMN EXCHANGES BESIDE ITS TRAFFIC (C1016).
 
     Two objects, kept apart on purpose:
 

@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  rankine05_condensing_cycle  --  meta-control
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Condensing IF97 Rankine cycle: the turbine specified by its condenser pressure P_out (W_shaft is the result)";
+
+verbosity     3;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+    energyBalance  { }
+}

@@ -1973,6 +1973,30 @@ block goes through `PropertyOperation::resultBlock()`.  Gate
 `check_phase_split_scan`; record
 `docs/design/a-phase-split-scan-along-t-or-p.md`.
 
+**A PUBLISHED PHASE IS ASKED WHETHER IT IS STABLE (2026-12-20, BACKLOG
+C1003).**  The scan of water + benzene published one vapour of the feed
+composition just above the three-phase temperature (C1002) and every gate
+passed it, because none asked whether a published phase is stable.  Gate
+`check_phase_stability` (nightly tier) reads the result block of every case
+with a `phaseSplitScan` or a flash unit, and asks the engine's own Michelsen
+test (`solver::michelsenTPD`, threshold `solver::tmRefusalThreshold`) about
+each published vapour and liquid at its T, P and composition, against a
+liquid and a vapour trial, through the probe
+`bin/curate/_phaseStabilityProbe.cpp` (the equation of state on a phi-phi
+package, the K door on a gamma-phi one, the unit's own `thermo <variant>;`).
+The props operation `stabilityCertificate` is a liquid-against-liquid proof
+and cannot be asked about a vapour, hence the probe.  A pass is a search over
+the test's starts, not a proof.  Not read: column stages, decanters, sector
+flowsheets, solid phases, reactive and electrolyte packages.  A case it
+reproves is pinned BY NAME in the gate's `KNOWN_OPEN` with its measured tm;
+the gate changes no case.  Its selftest has two arms: a SYNTHETIC one (a
+single vapour of the feed composition written over a correct vapour-liquid
+point of the witness's result text must be reproved, that phase only), which
+depends on no engine defect, and an informative ENGINE one (the witness's
+scan extended into the C1002 window in a private copy: every single vapour
+the engine publishes there is reproved and no vapour-liquid point is; their
+number is printed, not asserted).
+
 ### A RELIEF VALVE IS A SIZED ITEM OF THE UNIT IT PROTECTS (2026-10-11, DEV.md 4c C62, on a stated default)
 
 **A RELIEF VALVE IS A SIZED ITEM OF THE UNIT IT PROTECTS (2026-10-11, DEV.md
@@ -3961,3 +3985,36 @@ their own: the decision they copy is already pinned where it is taken (the
 closure KPIs, the alarm, the exit code), and a second pin would only make one
 quantity move in two places.  A gate that wants the verdict reads the file.  The
 quantity is still ONE value: the row's `value` is the number the report printed.
+
+### A page that quotes a law quotes a DATED reading of it (settled 2026-12-20, C1011 L1, do NOT relitigate)
+Every legal date, threshold, global warming potential, quota and quoted sentence of the
+chapter "How a heat pump works" is a row of `gui/src/case/refrigerantLaw.json`, typed from the
+primary texts on its `readOn` date (the Official Journal act, its consolidated version and its
+corrigenda; a product standard only as far as its free preview says).  A row carries `locator`
+(article or annex point), `quote` as printed, an https `url` and a primary `source`; a source
+carries its `readOn`, `versionRead` and the list of corrigenda and amending acts found that day;
+a row a corrigendum touched says `correctedBy`.  The screen prints `lawScreenLine()` (date and
+version) on every law card; no legal number of a row is typed in a lesson module or a `.tsx`
+(`check_dated_readings`, PRE, file-only); the Theory Guide table is generated from the file;
+`check_law_currency` (NIGHTLY, network) WARNS when the Publications Office lists a newer
+corrigendum or consolidated version, and never fails a suite.  No charge-limit figure and no
+safety-class column ship without the primary in hand (design R3, R11).  Record:
+[`docs/design/c1011-refrigerant-choice.md`](../design/c1011-refrigerant-choice.md) section 10.
+
+### RELAXATION ARITHMETIC: when a page may print a bound the engine does not compute (settled 2026-12-21, C1012 S4, decision R10, do NOT relitigate)
+The engine solves no linear programme and prints no bound.  A chapter may still show a LOWER or UPPER
+bound of an engine problem (a McCormick relaxation, a branch-and-bound tree, a targeting table) as
+page arithmetic, and only under all six conditions: (1) its inputs are numbers the case DECLARES
+(prices, limits, bounds, feed compositions, carriers) read from the case's own files, or rows of an
+engine run; (2) it uses no property, correlation, physical constant or equation of state; (3) the
+engine prints no such quantity (else the engine's row is the number and the page reads it); (4) it
+is ONE named build-stage module with a `--check` (for the pooling chapter `bin/curate/c1012_pooling_relaxation.py`
+-> `gui/src/case/poolingRelaxation.json`), labelled on the page "ARITHMETIC OF THE RELAXATION, NOT AN
+ENGINE RUN"; (5) it is computed TWICE by independent routes (the generator's exact simplex, the
+test's vertex enumeration written from the declared numbers) and the two agree to 1e-6; (6) its
+relation to every engine number it sits beside is ASSERTED in the test (a bound of a maximisation
+is at least every converged run inside its box; the incumbent is a recorded engine row and equals
+the profit by the balance of the golden streams).  The engine's runs are the other bound and are
+never relabelled: a stopped run has no objective, and "the best of N" is taken over CONVERGED runs.
+The word "global" is never said of an engine row.  Record:
+[`docs/design/c1012-optimisation-kkt-global-networks.md`](../design/c1012-optimisation-kkt-global-networks.md) section 10.

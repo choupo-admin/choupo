@@ -5,7 +5,7 @@
 
     bin/curate/check_column_stage_heat.py
 
-WHY THIS EXISTS (C1011 S1).  `stageHeat ( { name intercooler; stage 4; duty
+WHY THIS EXISTS (C1016 S1).  `stageHeat ( { name intercooler; stage 4; duty
 -150 kW; } )` is one term in one row of the full MESH.  The reboiler closes the
 column's first law, so a term that is missing, has the wrong sign or sits on
 the wrong stage still gives a column whose overall balance closes.  Nothing

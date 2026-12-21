@@ -686,7 +686,7 @@ def check_column(case, name, block, d, info, log=""):
         else:
             terms = [L[j - 1] * hL[j - 2], V[j + 1] * hV[j],
                      -(L[j] + U[j]) * hL[j - 1], -(V[j] + W[j]) * hV[j - 1]]
-            #  C1011: the heat the case declares on this stage (`stageHeat`), from the
+            #  C1016: the heat the case declares on this stage (`stageHeat`), from the
             #  dictionary's own text and never from the run.
             terms += [q for st, q in stageHeat if st == j]
         r = sum(terms)

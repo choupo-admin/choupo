@@ -27,7 +27,7 @@ License
 -------------------------------------------------------------------------------
 \*---------------------------------------------------------------------------*/
 
-//  C1011 S1: heat on a stage of the rigorous column.  Contract in the header.
+//  C1016 S1: heat on a stage of the rigorous column.  Contract in the header.
 
 #include "unitOperations/distillation/ColumnStageExchange.H"
 

@@ -141,6 +141,51 @@ The thermodynamics is PREDICTIVE UNIFAC with H2 authorised outside the activity 
 \end{tutgolden}
 
 \clearpage
+\tutentry{deaerator01\_single\_stage}{tutorials/steady/absorption/deaerator01\_single\_stage}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mix) at (0.0,-0.0) {\textbf{mix}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dea) at (2.9,-0.0) {\textbf{dea}\\[-1pt]{\tiny adiabaticFlash}};
+  \draw[->] ($(mix.west)+(-1.05,-0.17)$) -- ($(mix.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feedwater};
+  \draw[->] ($(mix.west)+(-1.05,0.17)$) -- ($(mix.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {steam};
+  \draw[->] (mix) -- (dea) node[midway, above, font=\tiny] {mixed};
+  \draw[->] ($(dea.east)+(0,-0.17)$) -- ($(dea.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {deaerated};
+  \draw[->] ($(dea.east)+(0,0.17)$) -- ($(dea.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vent};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Single-stage deaerator: feedwater and saturated steam, one equilibrium contact at 1 bar, a named vent}
+\begin{tutnarrative}
+Feedwater with dissolved gases is heated by saturated steam in a mixer and the mixed stream is flashed adiabatically at 1 bar into a deaerated liquid and a named vent. One equilibrium contact: the dissolved gases leave with the vent in proportion to their Henry constants at the converged temperature.
+
+feedwater (1000 kmol/h, 333.15 K) + steam (saturated vapour, 1 bar) $\to$ mix $\to$ dea (adiabaticFlash, 1 bar) $\to$ deaerated + vent
+
+The steam is fixed by its pressure and , never by a temperature typed beside the pressure.
+
+\end{tutnarrative}
+\tutreadme{Feedwater, 1000 kmol/h at 333.15 K and 1 bar, carries dissolved gases (mole: O2 4.8e-6, N2 8.7e-6, CO2 2.4e-7; the O2 value is the order of an air-saturated water, about 8.5 mg/kg). Saturated steam, 85 kmol/h, is fixed by its PRESSURE (1 bar) and vaporFraction 1, not by a temperature typed beside a pressure. A mixer joins them and an adiabaticFlash at 1 bar splits the mixed stream into the deaerated water and a named vent. The package is the dilute-solution one (water on the pure-liquid rung, the three gases on Henry's law in water). Every figure below is a row of the case's expected file.}
+\tutreadme{$\ast$ The mixed stream settles at 372.72 K (inside the 273-373 K window of the oxygen record, so every K-value comes from the fitted law and not from an extrapolation of it), with a vapour fraction of 0.01092. $\ast$ The vent carries 11.849 kmol/h of vapour (1.2 \% of the mixed stream), almost all steam (water 0.99884 by mole); the deaerated water is 1073.16 kmol/h. $\ast$ Residual oxygen, left by ONE equilibrium contact at this vent: a mole fraction of 2.915e-9 in the deaerated water, quoted from the row stream deaerated O2 (2.915 x 1e-9). In mass terms (hand check: x times 31.998 / 18.015 g/mol, the records' molar masses) that is about 5.2 ug/kg, against 8.5 mg/kg in the feedwater: 99.94 \% of the oxygen leaves with the vent. The vent's oxygen mole fraction is 4.048 x 1e-4. $\ast$ The Henry quotient (hand check, two rows of one run): H = y P / x = 4.048e-4 x 1e5 Pa / 2.915e-9 = 1.389e10 Pa, 3.2 times the reference value of the record at 298.15 K (4.4e9 Pa); a one-stage deaerator obeys x = y P / H. $\ast$ What one contact says: the gases leave in proportion to the vent, so more steam means a larger vent and a lower residual. Only this one run is shipped; no figure of the residual is a guarantee.}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, second law held (2 units), exergy ledger held. The energy verdict is NOT\_JUDGED by construction: neither the mixer nor the flash declares a duty (the flash is adiabatic), so there is no per-unit duty to judge, and the log says so. The first law is carried by the global energy boundary instead: feeds -84314.56 kW, products -84314.56 kW, boundary heat 0 kW, no residual.}
+\tutreadme{$\ast$ One equilibrium contact, not trays or a spray. A real unit is limited by mass transfer into falling water; the flash is the thermodynamic limit of one contact at this vent. No guarantee figure is claimed. $\ast$ Inside the window, and the log's Henry advisory. The converged temperature is inside the oxygen record's window (273 to 373 K). The log nevertheless prints a Henry advisory ("evaluated at T = 406 K, ABOVE the fitted Trange"): it names an iterate of the solver's enthalpy search, not the answer. Read the temperature of the stream table. Above 373 K the van't Hoff law with a constant heat of solution is an extrapolation, and the measured Henry constant of oxygen passes through a maximum near the normal boiling point; a deaerator at higher pressure is outside this record. $\ast$ CO2 is a molecular Henry solute here. In real feedwater most of it is bicarbonate, which a deaerator does not strip; the reactive package is the tool for that, not used. $\ast$ Heating alone starts the degassing. Water saturated with air at 298 K and heated to 333 K is already supersaturated; offered to the stripper this feedwater is refused as "not a liquid". $\ast$ Counter-current staging is not built. A two-stage chain (a heater section over a stripping section) does not run: the mixer's enthalpy flash stops on a near-pure-water plateau, and adiabaticFlash takes one feed only.}
+\tutreadme{Change the steam in 0/steam (read the vent and the residual oxygen move) or the feedwater temperature and oxygen in 0/feedwater. Keep the pressure in 0/steam, the mixer and the flash equal, and the steam's temperature at the saturation temperature of that pressure.}
+\begin{tutgolden}
+\goldrow{stream}{deaerated}{F}{0.29810119155}
+\goldrow{stream}{deaerated}{T}{372.723509353}
+\goldrow{stream}{feedwater}{F}{0.277781594444}
+\goldrow{stream}{feedwater}{T}{333.15}
+\goldrow{stream}{mixed}{F}{0.301392705556}
+\goldrow{stream}{mixed}{T}{372.723509353}
+\goldrow{stream}{steam}{F}{0.0236111111111}
+\goldrow{stream}{steam}{T}{372.756}
+\goldrow{stream}{vent}{F}{0.00329151400541}
+\goldrow{stream}{vent}{T}{372.723509353}
+\goldrow{kpi}{dea}{F\_in}{0.301392705556}
+\goldrow{kpi}{dea}{F\_liquid}{0.29810119155}
+\goldrow{kpi}{dea}{F\_vapor}{0.00329151400541}
+\goldrow{kpi}{dea}{H\_residual}{2.56113708019e-09}
+\goldmore{18}
+\end{tutgolden}
+
+\clearpage
 \tutentry{extract01\_ethanol\_water\_benzene}{tutorials/steady/absorption/extract01\_ethanol\_water\_benzene}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -12196,6 +12241,98 @@ All film/saturation properties are IAPWS-IF97 water. The case carries its own co
 \end{tutgolden}
 
 \clearpage
+\tutentry{condenser02\_surface\_vacuum}{tutorials/steady/heat/condenser02\_surface\_vacuum}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (0.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny condenser}};
+  \draw[->] ($(condenser.west)+(-1.05,0.00)$) -- ($(condenser.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {steam};
+  \draw[->] ($(condenser.east)+(0,0.00)$) -- ($(condenser.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {condensate};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Surface condenser at 0.1 bar: Nusselt film, wall and coolant film $\to$ duty, almost fully condensing}
+\begin{tutnarrative}
+A surface condenser at vacuum that condenses almost all of its steam. Pure steam at 0.1 bar (saturation 318.96 K) enters a bundle of horizontal tubes cooled by water at 293.15 K. The `phaseChanger` runs in `model geometry;`: a Nusselt (1916) laminar film on the tube, the tube wall and the cooling-water film are three resistances in series, the wall temperature is solved from q\_cond == q\_cool, and the duty is a RESULT.
+
+steam (saturated vapour, 0.1 bar, declared `phase gas;`) $\to$ condenser (model geometry) $\to$ condensate (saturated; a small vapour fraction is what is left)
+
+The tube count (16970, 100 kg/s of steam) sits just under the area at which the engine says the feed is exhausted at this coolant (the area named by the sentence of its refusal), so almost all of the latent heat is removed. condenser01\_film\_nusselt is the same unit at 1 bar with an undersized bundle. The pressure is an INPUT: the coolant of the geometry mode has one temperature and no flow, so the case does not compute the pressure a cooling-water flow would hold. The coolant is treated as isothermal at its inlet temperature.
+
+\end{tutnarrative}
+\tutreadme{Pure steam, 19983 kmol/h (5550.93 mol/s, 100 kg/s, the exhaust of a utility turbine of about 360 t/h) at 0.1 bar (saturation 318.96 K), enters a bundle of 16970 horizontal tubes (25 mm outside, 21 mm inside, 2 m long, carbon steel) cooled by water at 293.15 K. The phaseChanger runs in model geometry;: a Nusselt laminar film on the tube, the tube wall and the cooling-water film (8000 W/m2/K) are three resistances in series, and the duty is a RESULT. The tube count is the largest whole number of tubes below the area at which the engine says the steam is exhausted (2665.7 m2 at this coolant; the bundle has 2665.6 m2), so almost all of the steam condenses. Every figure below is a row of the case's expected file.}
+\tutreadme{Scale. Until 20-12 the case was one bundle of bench size (100 kmol/h, 84 tubes, 13 m2); it now carries 100 kg/s through 16970 tubes of the same geometry, 2666 m2, the area rule unchanged (one tube more and the engine refuses). U, the three resistances, the wall temperature and the film difference are the bench case's, to the digit: the geometry scales with the flow.}
+\tutreadme{The three resistances, in 1e-4 m2 K/W: coolant film 1.488, condensing film 0.952, tube wall 0.436. At these inputs the COOLANT side controls (the engine's controllingResistanceCode is 1, "coolant-side"): the condensing film, the part a condenser lesson usually dwells on, is the second. That is what this run says; with another coolant coefficient it can change.}
+\tutreadme{$\ast$ U is the reciprocal of the sum of the three resistances: 1 / 2.876e-4 = 3477 W/m2/K. $\ast$ The duty is U x A x (Tsat - T\_coolant): 3477.1 x 2665.6 m2 x 25.81 K = 239.2 MW, the engine's own cross-check Q\_UAdT\_kW is 239.20 MW. $\ast$ Fraction of the steam's latent heat removed: 239.20 / 239.21 = 99.997 \%; the rest of the vapour fraction, 2.6e-5, is what remains uncondensed.}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy per unit held, second law held, exergy ledger held. The global energy boundary: feeds 258.39 MW, products 19.19 MW, boundary heat -239.20 MW.}
+\tutreadme{$\ast$ The pressure is an input. The coolant of the geometry mode has one temperature and no flow, so the case does not compute the pressure a cooling-water flow would hold, and no cooling-water temperature rise. A real condenser has margin in its area and its pressure floats. $\ast$ Beyond the exhausting area the engine refuses. Make the bundle larger than 2665.7 m2 (16971 tubes or more) and the run stops with the sentence naming that area; the model carries no coolant flow to subcool the condensate. The shipped bundle is deliberately just under it. $\ast$ No air. model geometry; with a non-condensable in the feed is refused (no liquid density for the mixture); see condenser03\_air\_in\_steam for the air in the flowsheet. $\ast$ No mist. A wet feed (quality below 1) is not measured here: the geometry mode books a vapour feed.}
+\begin{tutgolden}
+\goldrow{stream}{condensate}{F}{5.55093}
+\goldrow{stream}{condensate}{T}{318.957548207}
+\goldrow{stream}{steam}{F}{5.55093}
+\goldrow{stream}{steam}{T}{318.96}
+\goldrow{kpi}{condenser}{F}{5.55093}
+\goldrow{kpi}{condenser}{P}{10000}
+\goldrow{kpi}{condenser}{Q}{-239200965.251}
+\goldrow{kpi}{condenser}{Q\_UAdT\_kW}{239200.965278}
+\goldrow{kpi}{condenser}{Q\_capacity\_kW}{239207.949612}
+\goldrow{kpi}{condenser}{Q\_kW}{-239200.965251}
+\goldrow{kpi}{condenser}{R\_coolant}{0.00014880952381}
+\goldrow{kpi}{condenser}{R\_film}{9.51999156027e-05}
+\goldrow{kpi}{condenser}{R\_wall}{4.35883467862e-05}
+\goldrow{kpi}{condenser}{Re\_film}{5.85468649211}
+\goldmore{24}
+\end{tutgolden}
+
+\clearpage
+\tutentry{condenser03\_air\_in\_steam}{tutorials/steady/heat/condenser03\_air\_in\_steam}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (0.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hotwellDrum) at (2.9,-0.0) {\textbf{hotwellDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (airCooler) at (5.8,-0.0) {\textbf{airCooler}\\[-1pt]{\tiny condenser}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (airZoneDrum) at (8.7,-0.0) {\textbf{airZoneDrum}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(condenser.west)+(-1.05,0.00)$) -- ($(condenser.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {exhaust};
+  \draw[->] (condenser) -- (hotwellDrum) node[midway, above, font=\tiny] {out};
+  \draw[->] (hotwellDrum) -- (airCooler) node[midway, above, font=\tiny] {airVent};
+  \draw[->] (airCooler) -- (airZoneDrum) node[midway, above, font=\tiny] {ventCold};
+  \draw[->] ($(hotwellDrum.east)+(0,0.00)$) -- ($(hotwellDrum.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {hotwell};
+  \draw[->] ($(airZoneDrum.east)+(0,-0.17)$) -- ($(airZoneDrum.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {drain};
+  \draw[->] ($(airZoneDrum.east)+(0,0.17)$) -- ($(airZoneDrum.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {ventOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Surface condenser with air in the steam: main zone, air-cooling zone and hotwell at 0.1 bar}
+\begin{tutnarrative}
+Steam with 1 \% of air (exaggerated for teaching) at 0.1 bar, condensed in two zones, on the dilute-solution (Henry) package.
+
+exhaust $\to$ condenser (outlet 318 K) $\to$ hotwellDrum (flash at 318 K) $\to$ hotwell (liquid) $\to$ airVent (vapour, air + steam) airVent $\to$ airCooler (outlet 303 K) $\to$ airZoneDrum (flash at 303 K) $\to$ drain (liquid) $\to$ ventOut (air and the steam that is left)
+
+The main zone condenses the steam; the vent, which carries all the air, crosses a second, colder zone alone, so the hotwell stays near the steam temperature. The oxygen that returns to the water leaves through the hotwell and through the drain of the air zone, two named streams.
+
+\end{tutnarrative}
+\tutreadme{Exhaust steam with air in it, 19983 kmol/h (5550.93 mol/s, 100 kg/s, the exhaust of the steam turbine of a utility boiler of about 360 t/h; the case ran at 1 mol/s until 20-12 and every composition, temperature and vapour fraction is unchanged by the scale) at 0.1 bar and 330 K: water 99 \%, air 1 \% by mole (O2 21 \%, N2 79 \% of the air). 1 \% is exaggerated on purpose, to make the vent visible; a tight condenser leaks far less. The package is the dilute-solution one: water on the pure-liquid rung, O2, N2 and CO2 on Henry's law in water, an ideal-gas vapour. The flowsheet has four units:}
+\tutreadme{1. condenser (main zone, outletT 318 K) and hotwellDrum (an isothermalFlash at 318 K and 0.1 bar): the liquid is the hotwell, the vapour is the airVent. 2. airCooler (air-cooling zone, outletT 303 K) and airZoneDrum (an isothermalFlash at 303 K): the vent alone crosses this second, colder zone, as it does in the equipment (a shrouded part of the bundle). Its liquid is the drain, its vapour the ventOut.}
+\tutreadme{The hotwell therefore stays near the steam temperature, and the cold zone sees only the vent. Every figure below is a row of the case's expected file.}
+\tutreadme{$\ast$ The air leaves with steam: all 199.83 kmol/h of air goes out through the vent, and the vent leaving the cold zone is 42.1 \% steam by mole, 58 \% air. The main zone alone would send 3977.0 kmol/h of steam out with the air (the airVent row); the cold zone returns 3831.7 kmol/h of it as the drain, and 145.33 kmol/h (0.73 \% of the steam fed) is lost with the vent. Steam per mole of air in the vent: 3977.0 / 199.83 = 19.9 after the main zone, 145.33 / 199.83 = 0.73 after the cold zone (both at the temperature beside them: 318 K and 303 K; the quotient moves fast with the kelvin below saturation). $\ast$ Duties: main zone 191.84 MW, air-cooling zone 47.20 MW. The vapour fraction leaving the main zone is 0.2090, leaving the cold zone's flash 0.0826. $\ast$ Where the dissolved oxygen leaves: the hotwell carries 2.52e-4 kmol/h of O2 (its fraction times its flow, hand check), the drain of the air zone 9.66e-4 kmol/h, together 1.22e-3 kmol/h, against 41.96 kmol/h of O2 that leaves in the vent. The cold drain is richer in oxygen per mole than the hotwell (oxygen is more soluble in water at the lower temperature) but is a much smaller stream; it is a NAMED outlet so that its oxygen can be read, not lost in an average.}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy per unit held (4 units), second law held, exergy ledger held. The global energy boundary: feeds -1322.97 MW, products -1562.01 MW, boundary heat -239.04 MW (the two duties above; the streams sit on the elements datum).}
+\tutreadme{$\ast$ No film coefficient with air. model geometry; with a non-condensable in the feed is refused (no liquid density for the mixture), so the two zones are specified by an outlet temperature, not by area; the duty is a result of the outlet temperature, not of the tubes. $\ast$ The pressure is an input. Both flashes sit at 0.1 bar; nothing makes the condenser pressure follow the cooling water or the air leak, and no ejector is modelled. $\ast$ A two-zone flowsheet, not a bundle. The air-cooling zone is a second condenser and flash chosen at 303 K, a declared temperature; the case does not say how much of a real bundle that is. $\ast$ Henry's law and an ideal-gas vapour. Oxygen is a dilute solute; the numbers are read at 0.1 bar and 303-318 K, inside the window of the oxygen record (273 to 373 K). The log carries one advisory, the vapour pressure of water asked at 647 K by a solver iterate (a transit, not the answer); no Henry advisory fires, every converged temperature is inside the window. $\ast$ 1 \% air is a teaching exaggeration. No leak figure is claimed.}
+\begin{tutgolden}
+\goldrow{stream}{airVent}{F}{1.16023070998}
+\goldrow{stream}{airVent}{T}{318}
+\goldrow{stream}{drain}{F}{1.06435346675}
+\goldrow{stream}{drain}{T}{303}
+\goldrow{stream}{exhaust}{F}{5.55093}
+\goldrow{stream}{exhaust}{T}{330}
+\goldrow{stream}{hotwell}{F}{4.39069929002}
+\goldrow{stream}{hotwell}{T}{318}
+\goldrow{stream}{out}{F}{5.55093}
+\goldrow{stream}{out}{T}{318}
+\goldrow{stream}{ventCold}{F}{1.16023070998}
+\goldrow{stream}{ventCold}{T}{303}
+\goldrow{stream}{ventOut}{F}{0.09587724323}
+\goldrow{stream}{ventOut}{T}{303}
+\goldmore{67}
+\end{tutgolden}
+
+\clearpage
 \tutentry{coolingTower01\_merkel}{tutorials/steady/heat/coolingTower01\_merkel}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -15126,6 +15263,51 @@ ONE seawater RO stage on the ION basis: a high-pressure pump and a bank of TM820
 \goldmore{175}
 \end{tutgolden}
 
+\clearpage
+\tutentry{membrane30\_uf\_bench\_fit}{tutorials/steady/membranes/membrane30\_uf\_bench\_fit}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{fit\_Aw\_exact}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{fit\_Aw\_synthetic}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{fit\_Aw\_groupB}\\[-1pt]{\tiny fitParameters}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{score\_NaCl\_declared}\\[-1pt]{\tiny fitParameters}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Ultrafiltration bench fit: water permeability from generated and measured pure-water points, NaCl rejection declared}
+\begin{tutnarrative}
+PROPERTIES \& DATA MODE of membrane30\_uf\_bench\_fit (choupoProps). Four operations, one membrane record (constant/assets/UF10\_labstak.dat, the declared reference rig of membrane29\_labstak\_m20\_peg\_nacl):
+
+fit\_Aw\_exact the noise-free points of the rig: the fit returns the declared A\_w (a witness of the machinery); fit\_Aw\_synthetic generated noisy points, TMP 1-3 bar fitted, 4-6 bar held out, a band declared before the fit; fit\_Aw\_groupB the three MEASURED pure-water fluxes of one group; score\_NaCl\_declared the rig's DECLARED NaCl rejection, scored (no free parameter) on the nine measured rejections of that group.
+
+THE FEED OF A PURE-WATER ROW is NaCl at a trace (0.001 mol/m3): the fit grammar needs a solute (a feed of water alone leaves the law no solute, the flux is 0 and the normal matrix singular). The trace's osmotic pressure is about 5 Pa, 5e-5 of the lowest TMP.
+
+WHAT THE GEL LAW'S FIT WAITS FOR: `model gelPolarisation` is not a law this fit evaluates (FitParametersMembrane.cpp); the generated PEG designs in constant/experimental/ (synthetic\_design$\ast$.dat) are written for that fit and are read by no operation here. The group-A table has no pure-water point and two pressure columns the report does not tell apart; it is kept as printed and read by nothing.
+
+\end{tutnarrative}
+\tutreadme{Step one of the ultrafiltration laboratory's path from the bench to a fitted model (C1009). The student measures the flux of pure water against the transmembrane pressure and fits the water permeability A\_w of the membrane. This case does it on three kinds of points and says what each is.}
+\tutreadme{The reference rig. UF10\_labstak is the declared membrane of membrane29\_labstak\_m20\_peg\_nacl: A\_w = 6.9444e-11 m/s/Pa = 25.0 L/(m2 h bar) (constant/assets/UF10\_labstak.dat), a through-origin slope of one group's three points, declared and not a datasheet value.}
+\tutreadme{Four operations (system/propsDict), each a membrane fit of solutionDiffusion on rows of a transmembrane pressure dP and a measured flux Jv\_measured:}
+\tutreadme{In L/(m2 h bar) the values are 25.0003 (exact), 25.47 +- 0.75 (generated), 27.28 +- 12.56 (measured, group B); the declared one is 25.0.}
+\tutreadme{A feed of water alone leaves the solution-diffusion law no solute: every modelled flux is 0, chi2 equals the number of points (4 for 4) and the normal matrix is singular ("check that parameters are independent"). The datasets therefore declare NaCl at 0.001 mol/m3; its osmotic pressure is about 5 Pa. The dP column is written in Pa.}
+\tutreadme{$\ast$ Fitted: A\_w only. $\ast$ Declared, not fitted: the NaCl rejection. The gel law's observed rejection is (1 - S)/(1 - S + S e) with S = 0.99: 2e-3 at 20 L/(m2 h) and below 4e-5 at 68 L/(m2 h), never negative. A conductivity reading with any noise cannot tell that from zero, and the measured sets print -4 \% to -22 \% (group B) and +6 \% to -7 \% (group A), which the law cannot produce; the data files record the calibration (made in water without PEG) as the only supported reason. The case scores the declared rejection on group B's nine values and does not repair them. $\ast$ The generated datasets (constant/experimental/synthetic\_$\ast$.dat, source synthetic) come from bin/curate/c1009\_synthetic\_bench.py: the engine's exact flux of the reference rig at declared points times a seeded Gaussian (seed 1009, flux sigma 3 \%, rejection sigma 0.02, each in the file's header). The fit announces them as GENERATED: a verdict on them is a statement about the machinery, never about physics. Two further designs are written for the gel-law fit and read by nothing yet: PEG 5, 20, 40 g/L (the range the groups measured) and PEG 20 to 150 g/L (brackets c\_gel/e). $\ast$ The measured tables m20\_group\{A,B\}\_$\ast$.dat are copies of those of membrane29, as printed. Group B's three water points and nine rejections are converted column by column in m20\_groupB\_water\_fit.dat and m20\_groupB\_nacl\_rejection.dat (their headers say how). Group A is NOT read: it has no pure-water point and two pressure columns the report does not tell apart, and choosing one would repair a number the file forbids repairing.}
+\begin{tutgolden}
+\goldrow{diag}{fit\_Aw\_exact}{chi2}{1.206946633e-09}
+\goldrow{diag}{fit\_Aw\_exact}{chi2\_reduced}{2.41389326599e-10}
+\goldrow{diag}{fit\_Aw\_exact}{cond\_scaled}{1}
+\goldrow{diag}{fit\_Aw\_exact}{converged}{1}
+\goldrow{diag}{fit\_Aw\_exact}{dof}{5}
+\goldrow{diag}{fit\_Aw\_exact}{feedC\_mean\_molm3}{0.001}
+\goldrow{diag}{fit\_Aw\_exact}{identifiable}{1}
+\goldrow{diag}{fit\_Aw\_exact}{inSample\_AAD\_pct}{0.00112648777081}
+\goldrow{diag}{fit\_Aw\_exact}{iter}{5}
+\goldrow{diag}{fit\_Aw\_exact}{maxAbsCorr}{0}
+\goldrow{diag}{fit\_Aw\_exact}{n\_fit}{6}
+\goldrow{diag}{fit\_Aw\_exact}{n\_heldOut}{0}
+\goldrow{diag}{fit\_Aw\_exact}{n\_params}{1}
+\goldrow{diag}{fit\_Aw\_exact}{n\_points}{6}
+\goldmore{55}
+\end{tutgolden}
+
 \subsection{optimisation}
 \grouptheory{optimisation}
 \clearpage
@@ -16007,6 +16189,175 @@ Two design variables, written through \$references so the SQP can drive them and
 \end{tutgolden}
 
 \clearpage
+\tutentry{optim18\_pooling\_two\_optima}{tutorials/steady/optimisation/optim18\_pooling\_two\_optima}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (pool) at (0.0,-0.0) {\textbf{pool}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitP) at (2.9,-0.0) {\textbf{splitP}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitC) at (0.0,-1.7) {\textbf{splitC}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (blendX) at (5.8,-0.0) {\textbf{blendX}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (blendY) at (5.8,-1.7) {\textbf{blendY}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(pool.west)+(-1.05,-0.17)$) -- ($(pool.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {A};
+  \draw[->] ($(pool.west)+(-1.05,0.17)$) -- ($(pool.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {B};
+  \draw[->] (pool) -- (splitP) node[midway, above, font=\tiny] {P};
+  \draw[->] ($(splitC.west)+(-1.05,0.00)$) -- ($(splitC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {C};
+  \draw[->] (splitP) -- (blendX) node[midway, above, font=\tiny] {pX};
+  \draw[->] (splitC) -- (blendX) node[midway, above, font=\tiny] {cX};
+  \draw[->] ($(blendX.west)+(-1.05,0.00)$) -- ($(blendX.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {KX};
+  \draw[->] (splitP) -- (blendY) node[midway, above, font=\tiny] {pY};
+  \draw[->] (splitC) -- (blendY) node[midway, above, font=\tiny] {cY};
+  \draw[->] ($(blendY.west)+(-1.05,0.00)$) -- ($(blendY.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {KY};
+  \draw[->] ($(blendX.east)+(0,0.00)$) -- ($(blendX.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {X};
+  \draw[->] ($(blendY.east)+(0,0.00)$) -- ($(blendY.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {Y};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Pooling problem, two optima}
+\begin{tutnarrative}
+A pooling problem on two real hydrocarbons. Three feeds, one pool, two blended products with a quality limit each, a bypass. The problem is not convex: the quality of the pool times the flow sent on is the product of two unknowns. The optimiser (method sqp;, the engine's own KKT certificate) reaches DIFFERENT answers from different starts, and each one is certified. This case is the first start; optim19\_pooling\_two\_optima\_start2 is the same problem from the second.
+
+
+\textbf{The plant}
+
+Benzene is the carrier and TOLUENE plays the part of the quality that is limited (the part sulfur plays in a refinery blend: the limit is on the mole fraction of the tracked component). The analogy is only that: no species of this case is sulfur, and a limit in mole per cent of toluene is not a limit in weight per cent of sulfur.
+
+
+{\footnotesize\noindent\begin{tabular}{@{}ll@{}}
+item & value \\
+\hline
+feed quality A, B, C (mole fraction toluene) & 0.04, 0.01, 0.025 \\
+price of a kmol, feeds A, B, C & 5, 14, 9 \\
+price of a kmol, products X, Y & 8, 14 \\
+limit on toluene in X, Y & 0.03, 0.015 \\
+demand (upper bound) X, Y & 120, 160 kmol/h \\
+\end{tabular}}
+
+The profit is the revenue of X and Y less the cost of A, B and C, each a price times a flow in kmol/h (weightedSum, sense maximise). Seven variables: the three feed flows (0 to 300 kmol/h) and four split shares (0 to 1).
+
+
+\textbf{The carrier stream}
+
+Each blender has one more inlet, KX and KY: a NAMED carrier of pure benzene, 0.001 kmol/h each. Without it a product that receives nothing is an empty stream: its composition is undefined and the mixer refuses a zero inlet. With it no product is ever empty, so the mole fraction of a product is always defined and the optimiser can walk through the corner where one product receives only a carrier. The carrier is an input of the case (0/KX, 0/KY) and is priced as part of the products it leaves in: it moves the profit by well under a tenth of a per cent (measured below).
+
+
+\textbf{The first start: feeds at 50 kmol/h, every share one half}
+
+CONVERGED, KKT certificate satisfied. The feeds end at A = 0.0000 kmol/h, B = 106.6650 kmol/h and C = 53.3340 kmol/h; Y receives everything (160.0000 kmol/h) and X only its carrier (0.0010 kmol/h). The pool is pure B, so its quality is that of B. Y sits on both of its limits (toluene 0.015 and demand 160), which are the two active constraints.
+
+By the balance (the page's arithmetic, recomputed from the flows above): toluene in Y = 106.665 x 0.01 + 53.334 x 0.025 = 2.40 kmol/h = 0.015 x 160. Profit = 14 x 160.000 + 8 x 0.001 - 14 x 106.665 - 9 x 53.334 = 266.69 money per hour, equal to the engine's best objective (266.692, the sum of price x flow in bin/curate/c1012\_pooling\_runs.py agrees to 1e-6).
+
+The two multipliers read as prices, and can be checked by hand:
+
+\begin{itemize}
+\item Y.F <= 160: 6000 per kmol/s = 1.667 per kmol/h. One more kmol/h of Y sells at 14 and is made of two thirds B and one third C at 14 and 9: 14 - (2/3 x 14 + 1/3 x 9) = 1.667.
+\item Y.x\_toluene <= 0.015: 53 334 per unit mole fraction. Allowing more toluene lets 10 667 kmol/h per unit of limit move from B (1 \%) to C (2.5 \%) at a saving of 14 - 9 = 5 each: 5 x 160 / 0.015 = 53 333.
+\end{itemize}
+
+\textbf{What a golden pins here, and what it cannot}
+
+The golden (expected) pins the streams of the answer and the closures of every blender. The engine's result file carries no optimisation block today, so the objective, the multipliers and the five certificate numbers are NOT golden rows: they are the printed lines of the run and the recorded file gui/src/case/poolingRuns.json (generator bin/curate/c1012\_pooling\_runs.py, --check in the build stage). Request E3 of C1012 (an optimisation block in the result JSON) would make them rows. Streams that are zero at the optimum carry an absolute band (abs:1e-9) in expected, because a relative band on round-off is not a claim.
+
+
+\textbf{Measured before the case was fixed (S0, C1012)}
+
+The carrier size, from the recorded runs (both starts, CONVERGED each time, KKT certificate each time; objective in money per hour):
+
+
+{\footnotesize\noindent\begin{tabular}{@{}lll@{}}
+carrier per blender, kmol/h & first start & second start \\
+\hline
+1e-2 & 266.920 & 40.372 \\
+1e-3 (shipped) & 266.692 & 40.037 \\
+1e-4 & 266.669 & 40.004 \\
+\end{tabular}}
+
+All three certify both optima; the shipped size is the middle one. The profit of the pure problem (no carrier) is 266.667 = 800/3 and 40.000 by hand; the carrier adds its own revenue and nothing else.
+
+Starts that end in the active-set QP's refusal. From the second start's neighbourhood with a sliver sent to Y (shares 0.95/0.05 on A 40, B 0, C 80, and 0.90/0.10 on A 60, B 0, C 60) the run ends stopped (QP subproblem failed: activeSetQP: active-set did not settle within 200 working-set changes (possible cycling or ill-conditioned QP)), after the first trace row, with 25 simulator runs, returned point is INFEASIBLE. The engine prints no working-set history, only that sentence and the one iteration row before it, so the sequence of working sets is NOT recorded here: it needs an engine print (request E12). A stopped run is recorded as stopped, with no objective and no point: its best objective line is an iterate that violates a constraint (request E9), and "the best of N starts" is taken over CONVERGED runs only.
+
+
+\textbf{What to do}
+
+1. Run this case (runCase optim18\_pooling\_two\_optima) and read the multipliers, then check them by hand as above. 2. Run optim19\_pooling\_two\_optima\_start2: a different point, a different profit, also certified. 3. Edit the initial values of either case (for example the shares 0.95/0.05 above) and see what the active-set QP does. The engine certifies each run it converges and says nothing about the points it did not visit.
+
+
+\textbf{Source}
+
+The problem CLASS (pooling: a pool of blended feeds whose quality is a variable, so the quality limits of the products are bilinear) is due to Haverly, C. A., "Studies of the behavior of recursion for the pooling problem", ACM SIGMAP Bulletin 25 (1978) 19-28. The instance here is Choupo's own (its own feeds, prices and limits); no number of Haverly's instance is used.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{A}{F}{1.32795726642e-16}
+\goldrow{stream}{A}{T}{300}
+\goldrow{stream}{B}{F}{0.0296291666666}
+\goldrow{stream}{B}{T}{300}
+\goldrow{stream}{C}{F}{0.014815}
+\goldrow{stream}{C}{T}{300}
+\goldrow{stream}{KX}{F}{2.77777777778e-07}
+\goldrow{stream}{KX}{T}{300}
+\goldrow{stream}{KY}{F}{2.77777777778e-07}
+\goldrow{stream}{KY}{T}{300}
+\goldrow{stream}{P}{F}{0.0296291666666}
+\goldrow{stream}{P}{T}{300}
+\goldrow{stream}{X}{F}{2.77777776136e-07}
+\goldrow{stream}{X}{T}{299.999999995}
+\goldmore{25}
+\end{tutgolden}
+
+\clearpage
+\tutentry{optim19\_pooling\_two\_optima\_start2}{tutorials/steady/optimisation/optim19\_pooling\_two\_optima\_start2}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (pool) at (0.0,-0.0) {\textbf{pool}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitP) at (2.9,-0.0) {\textbf{splitP}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitC) at (0.0,-1.7) {\textbf{splitC}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (blendX) at (5.8,-0.0) {\textbf{blendX}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (blendY) at (5.8,-1.7) {\textbf{blendY}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(pool.west)+(-1.05,-0.17)$) -- ($(pool.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {A};
+  \draw[->] ($(pool.west)+(-1.05,0.17)$) -- ($(pool.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {B};
+  \draw[->] (pool) -- (splitP) node[midway, above, font=\tiny] {P};
+  \draw[->] ($(splitC.west)+(-1.05,0.00)$) -- ($(splitC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {C};
+  \draw[->] (splitP) -- (blendX) node[midway, above, font=\tiny] {pX};
+  \draw[->] (splitC) -- (blendX) node[midway, above, font=\tiny] {cX};
+  \draw[->] ($(blendX.west)+(-1.05,0.00)$) -- ($(blendX.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {KX};
+  \draw[->] (splitP) -- (blendY) node[midway, above, font=\tiny] {pY};
+  \draw[->] (splitC) -- (blendY) node[midway, above, font=\tiny] {cY};
+  \draw[->] ($(blendY.west)+(-1.05,0.00)$) -- ($(blendY.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {KY};
+  \draw[->] ($(blendX.east)+(0,0.00)$) -- ($(blendX.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {X};
+  \draw[->] ($(blendY.east)+(0,0.00)$) -- ($(blendY.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {Y};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Pooling problem, two optima}
+\begin{tutnarrative}
+The problem, the prices, the limits and the carrier streams are those of optim18\_pooling\_two\_optima (read its README first). Only the initial values differ: A 40, B 0, C 80 kmol/h and every share to product X.
+
+CONVERGED, KKT certificate satisfied, at a DIFFERENT point. The blend now goes to X: A = 40.0017 kmol/h and C = 79.9988 kmol/h, X = 120.0000 kmol/h (the demand limit), B = 0.0000 kmol/h; Y receives only a carrier and a sliver of the bypass (0.0025 kmol/h).
+
+By the balance: toluene in X = 40.0017 x 0.04 + 79.9988 x 0.025 = 3.60 kmol/h = 0.03 x 120. Profit = 8 x 120.000 + 14 x 0.0025 - 5 x 40.0017 - 9 x 79.9988 = 40.04 money per hour, against 266.69 of the first start: the engine certified both and ranks neither; the better one is known here only because two runs were made. The active constraints are the toluene limit of X (32 000 per unit mole fraction) and the demand limit of X (1200 per kmol/s = 0.333 per kmol/h: 8 less the mean cost 5 x 1/3 + 9 x 2/3 = 7.667). The limit on Y is also active with a multiplier of 1.35, because Y holds only the carrier and a sliver of the bypass.
+
+The objective, the multipliers and the certificate numbers are in the run's printed lines and in gui/src/case/poolingRuns.json, not in expected (see the README of the first case); the streams and the closures are.
+
+Source of the problem class: Haverly (1978), see the first case.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{A}{F}{0.0111115740741}
+\goldrow{stream}{A}{T}{300}
+\goldrow{stream}{B}{F}{0}
+\goldrow{stream}{B}{T}{300}
+\goldrow{stream}{C}{F}{0.022221898119}
+\goldrow{stream}{C}{T}{300}
+\goldrow{stream}{KX}{F}{2.77777777778e-07}
+\goldrow{stream}{KX}{T}{300}
+\goldrow{stream}{KY}{F}{2.77777777778e-07}
+\goldrow{stream}{KY}{T}{300}
+\goldrow{stream}{P}{F}{0.0111115740741}
+\goldrow{stream}{P}{T}{300}
+\goldrow{stream}{X}{F}{0.0333333333318}
+\goldrow{stream}{X}{T}{300}
+\goldmore{25}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pareto01\_purity\_energy}{tutorials/steady/optimisation/pareto01\_purity\_energy}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -16174,6 +16525,63 @@ the column01 benzene/toluene column (as in sensitivity03), swept over an explici
 \subsection{power}
 \grouptheory{power}
 \clearpage
+\tutentry{boiler01\_three\_sections}{tutorials/steady/power/boiler01\_three\_sections}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (economiser) at (0.0,-0.0) {\textbf{economiser}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (2.9,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (superheater) at (5.8,-0.0) {\textbf{superheater}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (gasSuperheater) at (0.0,-1.7) {\textbf{gasSuperheater}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (gasEvaporator) at (2.9,-1.7) {\textbf{gasEvaporator}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (gasEconomiser) at (5.8,-1.7) {\textbf{gasEconomiser}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(economiser.west)+(-1.05,0.00)$) -- ($(economiser.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedwater};
+  \draw[->] (economiser) -- (evaporator) node[midway, above, font=\tiny] {ecoOut};
+  \draw[->] (evaporator) -- (superheater) node[midway, above, font=\tiny] {satSteam};
+  \draw[->] ($(gasSuperheater.west)+(-1.05,0.00)$) -- ($(gasSuperheater.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {flueHot};
+  \draw[->] (gasSuperheater) -- (gasEvaporator) node[midway, above, font=\tiny] {flueAfterSH};
+  \draw[->] (gasEvaporator) -- (gasEconomiser) node[midway, above, font=\tiny] {flueAfterEvap};
+  \draw[->] ($(superheater.east)+(0,0.00)$) -- ($(superheater.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {superheatedSteam};
+  \draw[->] ($(gasEconomiser.east)+(0,0.00)$) -- ($(gasEconomiser.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {stack};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Condensing IF97 Rankine cycle: the turbine specified by its condenser pressure P\_out (W\_shaft is the result)}
+\begin{tutnarrative}
+A HEAT-RECOVERY steam generator on a DECLARED dry gas. There is no furnace and no fuel: the gas (N2 0.87, CO2 0.10, O2 0.03 by mole, no water) ENTERS at 1500 K and 1 atm, 8326.395 mol/s (1.5 mol of gas per mol of water). Water, 5550.93 mol/s (100 kg/s, a utility boiler) at 80 bar from 378.15 K, passes three sections:
+
+economiser (phaseChanger, subcool 5 K) heats to 5 K below saturation evaporator (phaseChanger, outletState saturatedVapour) boils it all superheater (phaseChanger, outletT 773.15 K) heats the steam to 500 C
+
+The gas gives its heat to the three water sections through three `heater` units in the order superheater, evaporator, economiser, each on the HEAT WIRE of its water section (energyOutputs `duty` of the water unit, energyInputs `Q` of the gas unit). Duties and every gas temperature are RESULTS.
+
+NAMED workaround (leaves with C1007): the economiser stops 5 K below saturation (`subcool 5 K`): a phase changer fed with a pure saturated liquid made by another phase changer is priced on the vapour branch and books Q = 0. No drum and no blowdown: see the README limits.
+
+The numbers are in the README, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{A HEAT-RECOVERY steam generator on a DECLARED dry gas: there is no furnace and no fuel in the case, and nothing in it says how much fuel a boiler saves. The gas (N2 0.87, CO2 0.10, O2 0.03 by mole, no water) ENTERS at 1500 K and 1 atm, 8326.4 mol/s (1.5 mol of gas per mol of water). Water, 5550.93 mol/s, that is 100 kg/s of steam, a utility boiler of about 360 t/h, at 80 bar from 378.15 K (steam-table property method on the record of water), passes three phaseChanger units: the economiser (subcool 5 K), the evaporator (outletState saturatedVapour) and the superheater (outletT 773.15 K). The gas gives its heat through three heater units, in the order superheater, evaporator, economiser, each on the heat wire of its water section. The duties and every gas temperature are RESULTS. Every figure below is a row of the case's expected file.}
+\tutreadme{$\ast$ Stack temperature: 461.07 K (a first-law result: the heat the gas has left after the three sections). $\ast$ The evaporator's duty is not its latent heat: the 2.770 MW of difference is the 5 K of sensible heating inside the evaporator that the economiser's subcool 5 K leaves to it. Read Q\_latent\_kW, not Q\_kW, for the latent heat. $\ast$ Shares of the total 295.333 MW (hand check, quotients of the rows above): superheater 21.7 \%, evaporator 49.7 \%, economiser 28.6 \%. $\ast$ Hand check of the latent heat: h\_fg of steam at 80 bar is 1441.4 kJ/kg, times 100 kg/s = 144.14 MW; the engine's 144.153 MW is its row (the water flow is 100.0000 kg/s at 18.015 g/mol). $\ast$ The gas at the evaporator's outlet is 776.73 K, the saturation temperature 568.16 K : a difference of 208.6 K (hand check, two rows of one run).}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy per unit held, second law held (6 units), exergy ledger held. The global energy boundary: feeds 53.511 MW, products 53.512 MW, residual -0.0002 \% of the 590.7 MW exchanged. The water streams sit on the steam tables' own datum and the gas streams on the elements datum in the same case; they never mix, so no step is booked.}
+\tutreadme{$\ast$ Declared gas, no combustion. A flue gas of a fired boiler holds 10 to 20 \% water; the energy balance is refused when a pure-water stream on the steam tables sits beside a mixture holding water. So the gas is dry and declared. $\ast$ subcool 5 K is a workaround (C1007). A phase changer fed a pure saturated liquid made by another phase changer is priced on the vapour branch and books a duty of zero; the economiser therefore stops 5 K below saturation. The 5 K is a real design variable (the economiser approach), but nothing here reads it as physics. $\ast$ No drum, no blowdown. The drum of a boiler (evaporator at quality 0.98 followed by an adiabaticFlash with a blowdown outlet) runs on a water-only component set but not on this one: the superheater prices the drum's vapour outlet as saturated liquid and books 36.8 kW instead of 11.3 kW per mol/s of water (measured at the earlier size of the case), and the heater then refuses. The same family as C1007; reported to the engine session. $\ast$ Duties, not areas. The sections carry wired duties; no area, no U, no pinch rating. No circulation, no level, no dynamics. $\ast$ A crossed heat wire is reported, not refused. Lower the gas flow far enough and the gas leaves the economiser colder than the water enters it; the run still exits 0, and since lote 45 the second-law line of the heat wire reads VIOLATES (C1008). Keep the gas flow at or above the shipped 1.5 mol of gas per mol of water.}
+\tutreadme{The case ran at 1 mol/s of water (a bench-top 18 g/s) until 20-12 and now runs at 100 kg/s; the gas flow was scaled by the SAME factor (5550.93), so every temperature, share and pinch is the one of the small case (stack 461.07 K, gas after the superheater 1282.2 K, to the sixth digit) and every duty is 5550.93 times larger.}
+\tutreadme{Change the gas flow in 0/flueHot (its three flows together, in the case's fractions; and read the stack temperature fall), the drum pressure in 0/feedwater and the superheater's outletT.}
+\begin{tutgolden}
+\goldrow{stream}{ecoOut}{F}{5.55093}
+\goldrow{stream}{ecoOut}{T}{563.159121229}
+\goldrow{stream}{feedwater}{F}{5.55093}
+\goldrow{stream}{feedwater}{T}{378.15}
+\goldrow{stream}{flueAfterEvap}{F}{8.326395}
+\goldrow{stream}{flueAfterEvap}{T}{776.732369582}
+\goldrow{stream}{flueAfterSH}{F}{8.326395}
+\goldrow{stream}{flueAfterSH}{T}{1282.23535609}
+\goldrow{stream}{flueHot}{F}{8.326395}
+\goldrow{stream}{flueHot}{T}{1500}
+\goldrow{stream}{satSteam}{F}{5.55093}
+\goldrow{stream}{satSteam}{T}{568.159121229}
+\goldrow{stream}{stack}{F}{8.326395}
+\goldrow{stream}{stack}{T}{461.07236577}
+\goldmore{74}
+\end{tutgolden}
+
+\clearpage
 \tutentry{brayton01\_gas\_turbine}{tutorials/steady/power/brayton01\_gas\_turbine}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
@@ -16320,22 +16728,22 @@ Ammonia on its reference equation (Gao et al. 2023, validity range of the record
 The loop is slaved (the liquid state is fixed by the condensing pressure), so the tear is the liquid with Wegstein at q = 0, as in rankine05.
 
 \end{tutnarrative}
-\tutreadme{Ammonia (pure, on its reference equation, Gao et al. 2023, valid 195.49 to 725 K) round a closed loop of four units: an expansion valve (isenthalpic, no work, no heat), an evaporator (a phaseChanger to saturated vapour), an adiabatic compressor (P\_out, isentropic efficiency 0.75) and a condenser (a phaseChanger to saturated liquid). 3.6 kmol/h = 0.01703 kg/s. The two pressures are the specification, the saturation pressures of the evaporating (263.15 K) and condensing (308.15 K) temperatures, read from the companion properties case props/thermo/refEoS03\_ammonia\_dome (2.906396 and 13.499922 bar). The work and both duties are RESULTS. The liquid is the tear (Wegstein, q = 0): the loop is slaved.}
+\tutreadme{Ammonia (pure, on its reference equation, Gao et al. 2023, valid 195.49 to 725 K) round a closed loop of four units: an expansion valve (isenthalpic, no work, no heat), an evaporator (a phaseChanger to saturated vapour), an adiabatic compressor (P\_out, isentropic efficiency 0.75) and a condenser (a phaseChanger to saturated liquid). The loop circulates 1 kg/s (the feed is componentMassFlows, 3600 kg/h). The two pressures are the specification, the saturation pressures of the evaporating (263.15 K) and condensing (308.15 K) temperatures, read from the companion properties case props/thermo/refEoS03\_ammonia\_dome (2.906396 and 13.499922 bar). The work and both duties are RESULTS. The liquid is the tear (Wegstein, q = 0): the loop is slaved.}
 \tutreadme{Read by the EduTool chapter heat-pump-cycle (C776, "How a heat pump works", live): it runs this case with five knobs (each an override of one dictionary line; the two pressures come from the properties case below) and draws the T-s and log P-h diagrams on the dome of refEoS03\_ammonia\_dome. The valve P, the compressor P\_out and eta, and the two outletState lines each stand alone on a line of system/flowsheetDict, so that the page's overrides find them.}
-\tutreadme{$\ast$ compressor shaft work 5.064 kW $\ast$ evaporator duty +18.467 kW (heat picked up at 263.15 K) $\ast$ condenser duty -23.531 kW (heat rejected at 308.15 K) $\ast$ first law of the loop: W + Q\_evaporator + Q\_condenser = 0, the engine's residual 1.0e-12 kW (globalEnergyBoundary); "more heat out than work in" is this line: the heat delivered is the work PLUS the heat picked up. $\ast$ compressor outlet 402.88 K (isentropic 373.51 K) $\ast$ vapour fraction after the valve 0.1634; the valve keeps the enthalpy (8.7118 kW on both sides) and the temperature falls 45 K because part of the liquid flashes $\ast$ COP, cooling = Q\_e/W = 3.647 and heating = -Q\_c/W = 4.647 (page arithmetic, one function in the chapter; the engine prints no COP); Carnot between the run's own temperatures 5.85 and 6.85 $\ast$ second law (reports/balances/exergyBalance\_byUnit.csv, T0 298.15 K): exergy destroyed in the valve 0.348, evaporator 0.000, compressor 0.973, condenser 0.524 kW (sum 1.844); exergy of the cold 2.456 and of the rejected heat 0.764 kW; 2.456 + 0.764 + 1.844 = 5.064 kW, the shaft work. The ledger's PLANT "efficiency" counts both heats as product; a refrigerator sells only the first, a heat pump only the second.}
-\tutreadme{Evaporator duty from the properties case: m (h\_V(263.15 K) - h\_L(308.15 K)) = 0.01703 kg/s (1 595 949.5 - 511 555.5 J/kg) = 18.4672 kW; the engine prints 18.4672 kW, equal to 1e-6 relative (an anchor row of expected). Both pressures are psat of that case, the same number in both. The property surface itself is held by the record's own check values (the run prints checkValues 100, checksReproduced 100). No experimental anchor is claimed for the cycle (MinMax: the model family's anchor is the reference equation's publication).}
-\tutreadme{(The design note of C776 quotes W 5.0621 kW and Q\_e 18.4675 kW: those were measured with the pressures typed to four digits, 2.908 and 13.50 bar, which put the evaporator at 263.164 K and break the identity above. Taking the pressures from the properties case gives 5.0641 and 18.4672 kW.)}
-\tutreadme{The chapter's five knobs are overrides of this case: evaporating temperature (240 to 283.15 K), condensing temperature (298.15 to 343.15 K), compressor isentropic efficiency (0.60 to 1.00), superheat at the evaporator exit (0 to 10 K, superheat <dT> K in place of outletState saturatedVapour) and subcooling at the condenser exit (0 to 10 K, subcool <dT> K). The saturation pressures come from the properties case (evapMin evapMax condMin condMax rows). The domain is the largest box, tried on the two ends of each knob, whose 32 corners all exit 0 and converge, whose compressor outlet stays at or below 725 K (the top of Gao2023's window) and whose log carries NO "EXTRAPOLATED" line. The smallest lift of the domain is 15 K (283.15 to 298.15 K); the evaporating temperature starts at ammonia's normal boiling point 239.82 K, rounded up to 240 K, so there is no vacuum evaporator.}
+\tutreadme{$\ast$ compressor shaft work 297.36 kW $\ast$ evaporator duty +1084.39 kW (heat picked up at 263.15 K) $\ast$ condenser duty -1381.76 kW (heat rejected at 308.15 K) $\ast$ first law of the loop: W + Q\_evaporator + Q\_condenser = 0, the engine's boundary heat 5.8e-11 kW (globalEnergyBoundary, round-off); "more heat out than work in" is this line: the heat delivered is the work PLUS the heat picked up. $\ast$ compressor outlet 402.88 K (isentropic 373.51 K) $\ast$ vapour fraction after the valve 0.1634; the valve keeps the enthalpy (511.56 kW on both sides, reports/streams/streamTable.csv) and the temperature falls 45 K because part of the liquid flashes $\ast$ COP, cooling = Q\_e/W = 3.647 and heating = -Q\_c/W = 4.647 (page arithmetic, one function in the chapter; the engine prints no COP); Carnot between the run's own temperatures 5.85 and 6.85 $\ast$ second law (reports/balances/exergyBalance\_byUnit.csv, T0 298.15 K): exergy destroyed in the valve 20.41, evaporator 0.000, compressor 57.13, condenser 30.75 kW (sum 108.29); exergy of the cold 144.23 and of the rejected heat 44.84 kW; 144.23 + 44.84 + 108.29 = 297.36 kW, the shaft work. The entropy made by the compressor is read from the entropy ledger (reports/balances/entropyBalance\_byUnit.csv, 191.62 W/K) and nowhere else: the unit's own dS\_gen is per mole (J/(mol K)) and is not a view column. The ledger's PLANT "efficiency" counts both heats as product; a refrigerator sells only the first, a heat pump only the second.}
+\tutreadme{Evaporator duty from the properties case: m (h\_V(263.15 K) - h\_L(308.15 K)) = 1 kg/s (1 595 949.5 - 511 555.5 J/kg) = 1084.394 kW; the engine prints 1084.394 kW, equal to 1e-6 relative (an anchor row of expected). Both pressures are psat of that case, the same number in both. The property surface itself is held by the record's own check values (the run prints checkValues 100, checksReproduced 100). No experimental anchor is claimed for the cycle (MinMax: the model family's anchor is the reference equation's publication).}
+\tutreadme{(The design note of C776 typed the pressures to four digits, 2.908 and 13.50 bar, which put the evaporator at 263.164 K and break the identity above. Taking the pressures from the properties case closes it.)}
+\tutreadme{The case first circulated 1 mol/s (0.01703 kg/s). The feeds are now componentMassFlows 3600 kg/h, one number for the mass whatever the molar mass. Every golden row of expected falls in one of three sets, held by gui/tests/heatPumpScaleGoldens.test.ts against the rows as they were (gui/tests/fixtures/c1010\_heatpump\_goldens\_before.json):}
 \begin{tutgolden}
-\goldrow{stream}{liquidHP}{F}{0.001}
+\goldrow{stream}{liquidHP}{F}{0.0587199060482}
 \goldrow{stream}{liquidHP}{T}{308.150001014}
-\goldrow{stream}{twoPhaseLP}{F}{0.001}
+\goldrow{stream}{twoPhaseLP}{F}{0.0587199060482}
 \goldrow{stream}{twoPhaseLP}{T}{263.14999874}
-\goldrow{stream}{vapourHP}{F}{0.001}
+\goldrow{stream}{vapourHP}{F}{0.0587199060482}
 \goldrow{stream}{vapourHP}{T}{402.87992242}
-\goldrow{stream}{vapourLP}{F}{0.001}
+\goldrow{stream}{vapourLP}{F}{0.0587199060482}
 \goldrow{stream}{vapourLP}{T}{263.14999874}
-\goldrow{kpi}{compressor}{F}{0.001}
+\goldrow{kpi}{compressor}{F}{0.0587199060482}
 \goldrow{kpi}{compressor}{P\_in}{290639.6}
 \goldrow{kpi}{compressor}{P\_out}{1349992.2}
 \goldrow{kpi}{compressor}{T\_in}{263.14999874}
@@ -16381,28 +16789,28 @@ The motive boiler is a third separate line: the liquid at the condensing tempera
 The loop is slaved (the liquid state is fixed by the condensing pressure), so the tear is the liquid with Wegstein at q = 0, as in rankine05.
 
 \end{tutnarrative}
-\tutreadme{The four devices of heatPump01\_ammonia\_cycle with water on IAPWS-IF97 (pureFluids \{ water \{ method IF97; \} \}) between 5 degC (278.15 K) and 40 degC (313.15 K): an expansion valve, an evaporator (a phaseChanger to saturated vapour), an adiabatic compressor (P\_out, isentropic efficiency 0.75) and a condenser (a phaseChanger to saturated liquid), 3.6 kmol/h = 0.018 kg/s, the liquid as the tear (Wegstein, q = 0). The evaporator runs under vacuum: the two pressures, 872.5748611 Pa and 7384.427487 Pa, are the saturation pressures of the two temperatures, taken from a steamTables saturation operation (IAPWS-IF97, release R7-97(2012)) and typed with their printed digits. The work and both duties are RESULTS.}
+\tutreadme{The four devices of heatPump01\_ammonia\_cycle with water on IAPWS-IF97 (pureFluids \{ water \{ method IF97; \} \}) between 5 degC (278.15 K) and 40 degC (313.15 K): an expansion valve, an evaporator (a phaseChanger to saturated vapour), an adiabatic compressor (P\_out, isentropic efficiency 0.75) and a condenser (a phaseChanger to saturated liquid), the loop circulating 1 kg/s (the feeds are componentMassFlows, 3600 kg/h), the liquid as the tear (Wegstein, q = 0). The evaporator runs under vacuum: the two pressures, 872.5748611 Pa and 7384.427487 Pa, are the saturation pressures of the two temperatures, taken from a steamTables saturation operation (IAPWS-IF97, release R7-97(2012)) and typed with their printed digits. The work and both duties are RESULTS.}
 \tutreadme{Two separate lines stand beside the loop and take no part in it:}
 \tutreadme{$\ast$ liquidPump, an open pump (type pump, P\_out the condensing pressure, eta 0.75) on the SAME mass of liquid water (feed coldLiquid, 278 K, at the evaporating pressure). It is the engine's price of lifting a LIQUID across the two pressures the compressor lifts a VAPOUR across, the fact behind absorption cooling. The feed is 0.15 K below the saturation temperature of its pressure, so that it is a liquid by declaration and not on the saturation curve. $\ast$ motiveBoiler, a phaseChanger on liquid at the condensing temperature (feed boilerFeed, 8 bar) to steam at 8 bar and 453.15 K (superheat over the saturation temperature of 8 bar). The state is the motive steam of the steam ejector of the Laval chapter (laval-nozzle, step "The steam ejector"); the duty per kilogram is the heat a steam jet spends per kilogram of motive steam.}
 \tutreadme{Read by the EduTool chapter cold-from-heat (C776 slice B1, "Cold from heat", live): it runs this case once, reads the cold, the compressor, the pump and the boiler from its rows, and sets the compressor against the pump. The valve P, the compressor P\_out and the pump P\_out each stand alone on a line of system/flowsheetDict.}
-\tutreadme{$\ast$ cold picked up in the evaporator +42.201 kW at 278.15 K $\ast$ compressor shaft work 8.6513 kW, outlet 529.62 K (isentropic 468.27 K) $\ast$ condenser duty -50.852 kW at 313.15 K $\ast$ first law of the loop: W + Q\_evaporator + Q\_condenser = 0, the engine's residual 2.6e-12 kW (globalEnergyBoundary) $\ast$ vapour fraction after the valve 0.058866 (the enthalpy is kept; 6 \% of the liquid flashes) $\ast$ the pump: 0.15643 W for the same 0.018 kg/s across the same two pressures: the compressor's work is 55 310 times that (page arithmetic, the ratio of two engine powers) $\ast$ the motive boiler: 47.275 kW for 0.018 kg/s of steam at 8 bar and 453.15 K (2 624 kJ/kg of motive steam, page arithmetic) $\ast$ COP of cooling (page arithmetic, one function, the engine prints no COP): 42.201 / 8.6513 = 4.878, against the Carnot value 278.15 / 35 = 7.947 between the two saturation temperatures}
+\tutreadme{$\ast$ cold picked up in the evaporator +2342.5 kW at 278.15 K $\ast$ compressor shaft work 480.23 kW, outlet 529.62 K (isentropic 468.27 K) $\ast$ condenser duty -2822.8 kW at 313.15 K $\ast$ first law of the loop: W + Q\_evaporator + Q\_condenser = 0, zero to the printed digits (the engine's globalEnergyBoundary residual is 1.4e-10 kW against 8270 kW exchanged) $\ast$ vapour fraction after the valve 0.058866 (the enthalpy is kept; 6 \% of the liquid flashes) $\ast$ the pump: 8.683 W for the same 1 kg/s across the same two pressures: the compressor's work is 55 310 times that, unchanged by the rescale (page arithmetic, the ratio of two engine powers) $\ast$ the motive boiler: 2624.2 kW for 1 kg/s of steam at 8 bar and 453.15 K (2 624 kJ/kg of motive steam, page arithmetic) $\ast$ COP of cooling (page arithmetic, one function, the engine prints no COP): 2342.5 / 480.23 = 4.878, against the Carnot value 278.15 / 35 = 7.947 between the two saturation temperatures}
 \tutreadme{The mass balance of the loop reads NOT\_APPLICABLE, reason CLOSED\_CYCLE (as rankine05); the second law holds in every unit.}
 \begin{tutgolden}
-\goldrow{stream}{boilerFeed}{F}{0.001}
+\goldrow{stream}{boilerFeed}{F}{0.0555092978074}
 \goldrow{stream}{boilerFeed}{T}{313.15}
-\goldrow{stream}{coldLiquid}{F}{0.001}
+\goldrow{stream}{coldLiquid}{F}{0.0555092978074}
 \goldrow{stream}{coldLiquid}{T}{278}
-\goldrow{stream}{liquidHP}{F}{0.001}
+\goldrow{stream}{liquidHP}{F}{0.0555092978074}
 \goldrow{stream}{liquidHP}{T}{313.15}
-\goldrow{stream}{motiveSteam}{F}{0.001}
+\goldrow{stream}{motiveSteam}{F}{0.0555092978074}
 \goldrow{stream}{motiveSteam}{T}{453.150010814}
-\goldrow{stream}{pumpedLiquid}{F}{0.001}
+\goldrow{stream}{pumpedLiquid}{F}{0.0555092978074}
 \goldrow{stream}{pumpedLiquid}{T}{278.000522042}
-\goldrow{stream}{twoPhaseLP}{F}{0.001}
+\goldrow{stream}{twoPhaseLP}{F}{0.0555092978074}
 \goldrow{stream}{twoPhaseLP}{T}{278.15}
-\goldrow{stream}{vapourHP}{F}{0.001}
+\goldrow{stream}{vapourHP}{F}{0.0555092978074}
 \goldrow{stream}{vapourHP}{T}{529.624890549}
-\goldmore{105}
+\goldmore{109}
 \end{tutgolden}
 
 \clearpage
@@ -19241,6 +19649,159 @@ Not applied: speed and impeller-trim corrections, and the correction of the curv
 \goldrow{kpi}{pump04}{dP}{635588.249099}
 \goldrow{kpi}{pump04}{dT}{0.0681555777702}
 \goldmore{20}
+\end{tutgolden}
+
+\clearpage
+\tutentry{stages01\_air\_compressor\_chain}{tutorials/steady/rotating/stages01\_air\_compressor\_chain}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage2) at (2.9,-0.0) {\textbf{stage2}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage3) at (5.8,-0.0) {\textbf{stage3}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage4) at (8.7,-0.0) {\textbf{stage4}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (whole) at (0.0,-1.7) {\textbf{whole}\\[-1pt]{\tiny compressor}};
+  \draw[->] ($(stage1.west)+(-1.05,0.00)$) -- ($(stage1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] (stage1) -- (stage2) node[midway, above, font=\tiny] {s1};
+  \draw[->] (stage2) -- (stage3) node[midway, above, font=\tiny] {s2};
+  \draw[->] (stage3) -- (stage4) node[midway, above, font=\tiny] {s3};
+  \draw[->] ($(whole.west)+(-1.05,0.00)$) -- ($(whole.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedTwin};
+  \draw[->] ($(stage4.east)+(0,0.00)$) -- ($(stage4.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {s4};
+  \draw[->] ($(whole.east)+(0,0.00)$) -- ($(whole.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {wholeOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Air compressor as four stages, 1 to 16 bar, eta 0.85 per stage, with a whole-machine reference unit}
+\begin{tutnarrative}
+One air compressor drawn as four stages: four `compressor` units in series on 1 mol/s of air (ideal-gas vapour), 1 bar and 298.15 K in, 16 bar out, an equal pressure ratio in every stage, isentropic efficiency 0.85 in every stage. Each stage is fixed by its outlet pressure P\_out; its work and outlet temperature are RESULTS.
+
+`whole` is the REFERENCE machine: one compressor over the same overall pressure ratio at eta 1, fed by `feedTwin` (the same state as `feed`). Its isentropic work is the denominator of the overall efficiency, so that efficiency is a quotient of two rows of THIS run.
+
+The stage-by-stage numbers, the sum of the stage works and the overall efficiency are in the README, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{Air (100 kg/s of air, ideal-gas vapour; 3.466 kmol/s, the feed declared as component mass flows of N2 and O2 in the 0.79 / 0.21 mole ratio) from 1 bar and 298.15 K to 16 bar through four compressor units of equal pressure ratio 2 and isentropic efficiency 0.85 each. Each stage is fixed by its outlet pressure; work and outlet temperature are results. whole is the reference machine: one compressor over the same 1 to 16 bar at eta 1, fed by the named twin stream feedTwin. Every figure is a row of the case's expected file.}
+\tutreadme{$\ast$ Total work of the four stages: 44.78 MW, equal to the work of the plant boundary less that of whole (the boundary row W\_shaft of the case counts both machines: 80.88 MW). $\ast$ Every later stage costs more than the one before for the same pressure ratio: it compresses a hotter gas. $\ast$ Overall isentropic efficiency of the machine (hand check, quotient of two rows): 36.10 / 44.78 = 0.8063, below the stage's 0.85: the heat each stage rejects into the gas is compressed again by the next. $\ast$ Sum of the stage isentropic works 38.06 MW over the whole machine's 36.10 MW = 1.0542 (the preheat factor; hand check).}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy boundary residual -5.71 kW (0.007 \% of the energy exchanged). That residual is the temperature-from-enthalpy tolerance of the compressor outlet (about 1 J/mol per stage), not a missing term; the per-unit rows of energyBalance\_byUnit.csv show it on stages 1 to 3.}
+\tutreadme{Change eta of one stage; move one P\_out; add feedTwin-style references of your own. Next: stages02\_air\_compressor\_intercooled (the same with coolers) and stages03\_air\_turbine\_chain (the expansion).}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{3.46619732769}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{feedTwin}{F}{3.46619732769}
+\goldrow{stream}{feedTwin}{T}{298.15}
+\goldrow{stream}{s1}{F}{3.46619732769}
+\goldrow{stream}{s1}{T}{374.453087902}
+\goldrow{stream}{s2}{F}{3.46619732769}
+\goldrow{stream}{s2}{T}{469.342644045}
+\goldrow{stream}{s3}{F}{3.46619732769}
+\goldrow{stream}{s3}{T}{585.982180975}
+\goldrow{stream}{s4}{F}{3.46619732769}
+\goldrow{stream}{s4}{T}{727.233370833}
+\goldrow{stream}{wholeOut}{F}{3.46619732769}
+\goldrow{stream}{wholeOut}{T}{646.845166309}
+\goldmore{102}
+\end{tutgolden}
+
+\clearpage
+\tutentry{stages02\_air\_compressor\_intercooled}{tutorials/steady/rotating/stages02\_air\_compressor\_intercooled}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (cooler1) at (2.9,-0.0) {\textbf{cooler1}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage2) at (5.8,-0.0) {\textbf{stage2}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (cooler2) at (8.7,-0.0) {\textbf{cooler2}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage3) at (11.6,-0.0) {\textbf{stage3}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (cooler3) at (14.5,-0.0) {\textbf{cooler3}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage4) at (17.4,-0.0) {\textbf{stage4}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (whole) at (0.0,-1.7) {\textbf{whole}\\[-1pt]{\tiny compressor}};
+  \draw[->] ($(stage1.west)+(-1.05,0.00)$) -- ($(stage1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] (stage1) -- (cooler1) node[midway, above, font=\tiny] {s1};
+  \draw[->] (cooler1) -- (stage2) node[midway, above, font=\tiny] {c1};
+  \draw[->] (stage2) -- (cooler2) node[midway, above, font=\tiny] {s2};
+  \draw[->] (cooler2) -- (stage3) node[midway, above, font=\tiny] {c2};
+  \draw[->] (stage3) -- (cooler3) node[midway, above, font=\tiny] {s3};
+  \draw[->] (cooler3) -- (stage4) node[midway, above, font=\tiny] {c3};
+  \draw[->] ($(whole.west)+(-1.05,0.00)$) -- ($(whole.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedTwin};
+  \draw[->] ($(stage4.east)+(0,0.00)$) -- ($(stage4.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {s4};
+  \draw[->] ($(whole.east)+(0,0.00)$) -- ($(whole.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {wholeOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Air compressor as four stages with three intercoolers to 298.15 K, with a whole-machine reference unit}
+\begin{tutnarrative}
+One air compressor drawn as four stages: four `compressor` units in series, with a `phaseChanger` intercooler between stages that returns the gas to 298.15 K (duty a RESULT), on 1 mol/s of air (ideal-gas vapour), 1 bar and 298.15 K in, 16 bar out, an equal pressure ratio in every stage, isentropic efficiency 0.85 in every stage. Each stage is fixed by its outlet pressure P\_out; its work and outlet temperature are RESULTS.
+
+`whole` is the REFERENCE machine: one compressor over the same overall pressure ratio at eta 1, fed by `feedTwin` (the same state as `feed`). Its isentropic work is the denominator of the overall efficiency, so that efficiency is a quotient of two rows of THIS run.
+
+The stage-by-stage numbers, the sum of the stage works and the overall efficiency are in the README, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{The compressor of stages01\_air\_compressor\_chain with a phaseChanger between stages that returns the gas to 298.15 K (outletT; the duty is a result). Equal ratio 2 per stage, eta 0.85, 100 kg/s of air (3.466 kmol/s), 1 to 16 bar. whole is the same reference machine (one compressor, eta 1, 1 to 16 bar) on the twin stream feedTwin. Every figure is a row of expected.}
+\tutreadme{$\ast$ Every stage takes the same gas (298.15 K, ratio 2) and so does the same work: 7.745 MW, outlet 374.45 K, in all four stages. $\ast$ Total work of the four stages: 30.98 MW, against 44.78 MW without intercooling (stages01, its own rows), and 36.10 MW for the isentropic single machine. The saving is 30.8\% (hand check). $\ast$ Each of the three coolers removes 7.746 MW, as much as one stage's work: the heat of compression taken out between stages. The plant boundary heat is 23.24 MW (three coolers). $\ast$ Total work below the isentropic single machine's is not an efficiency above one: the stages compress cooled gas, which is a different path.}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy boundary residual -2.60 kW (0.003 \% of the energy exchanged), the same outlet-temperature tolerance as in stages01.}
+\tutreadme{Change an outletT; remove one cooler; compare with compressor03\_staged\_design, which sizes the same idea as a design sheet.}
+\begin{tutgolden}
+\goldrow{stream}{c1}{F}{3.46619732769}
+\goldrow{stream}{c1}{T}{298.15}
+\goldrow{stream}{c2}{F}{3.46619732769}
+\goldrow{stream}{c2}{T}{298.15}
+\goldrow{stream}{c3}{F}{3.46619732769}
+\goldrow{stream}{c3}{T}{298.15}
+\goldrow{stream}{feed}{F}{3.46619732769}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{feedTwin}{F}{3.46619732769}
+\goldrow{stream}{feedTwin}{T}{298.15}
+\goldrow{stream}{s1}{F}{3.46619732769}
+\goldrow{stream}{s1}{T}{374.453087902}
+\goldrow{stream}{s2}{F}{3.46619732769}
+\goldrow{stream}{s2}{T}{374.453087902}
+\goldmore{150}
+\end{tutgolden}
+
+\clearpage
+\tutentry{stages03\_air\_turbine\_chain}{tutorials/steady/rotating/stages03\_air\_turbine\_chain}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage1) at (0.0,-0.0) {\textbf{stage1}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage2) at (2.9,-0.0) {\textbf{stage2}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage3) at (5.8,-0.0) {\textbf{stage3}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (stage4) at (8.7,-0.0) {\textbf{stage4}\\[-1pt]{\tiny turbine}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (whole) at (0.0,-1.7) {\textbf{whole}\\[-1pt]{\tiny turbine}};
+  \draw[->] ($(stage1.west)+(-1.05,0.00)$) -- ($(stage1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] (stage1) -- (stage2) node[midway, above, font=\tiny] {s1};
+  \draw[->] (stage2) -- (stage3) node[midway, above, font=\tiny] {s2};
+  \draw[->] (stage3) -- (stage4) node[midway, above, font=\tiny] {s3};
+  \draw[->] ($(whole.west)+(-1.05,0.00)$) -- ($(whole.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feedTwin};
+  \draw[->] ($(stage4.east)+(0,0.00)$) -- ($(stage4.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {s4};
+  \draw[->] ($(whole.east)+(0,0.00)$) -- ($(whole.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {wholeOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Air turbine as four stages, 16 to 1 bar from 1200 K, eta 0.85 per stage, with a whole-machine reference unit}
+\begin{tutnarrative}
+One gas turbine drawn as four stages: four `turbine` units in series on 1 mol/s of air (ideal-gas vapour), 1200 K and 16 bar in, 1 bar out, an equal pressure ratio in every stage, isentropic efficiency 0.85 in every stage. Each stage is fixed by its outlet pressure P\_out; its work and outlet temperature are RESULTS.
+
+`whole` is the REFERENCE machine: one turbine over the same overall pressure ratio at eta 1, fed by `feedTwin` (the same state as `feed`). Its isentropic work is the denominator of the overall efficiency, so that efficiency is a quotient of two rows of THIS run.
+
+The stage-by-stage numbers, the sum of the stage works and the overall efficiency are in the README, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{Air (100 kg/s of air, ideal-gas vapour; 3.466 kmol/s, declared as component mass flows of N2 and O2 in the 0.79 / 0.21 mole ratio) from 1200 K and 16 bar to 1 bar through four turbine units of equal expansion ratio 2 and isentropic efficiency 0.85 each. Each stage is fixed by its outlet pressure; work and outlet temperature are results. whole is the reference machine: one turbine over the same 16 to 1 bar at eta 1, on the twin stream feedTwin. Every figure is a row of expected.}
+\tutreadme{$\ast$ Total work of the four stages: 60.85 MW. $\ast$ Every later stage generates less work for the same expansion ratio: it expands a colder gas. $\ast$ Overall isentropic efficiency (hand check, quotient of two rows): 60.85 / 68.91 = 0.8830, ABOVE the stage's 0.85: the heat each stage loses to friction is partly recovered by the next, which expands a hotter gas than the isentropic path would give. $\ast$ Sum of the stage isentropic works (each stage's work over 0.85, hand check) 71.58 MW over the whole machine's 68.91 MW = 1.0388 (the reheat factor). $\ast$ The turbine publishes no isentropic-work row; the stage's isentropic work is its work over eta\_isen (request E2 of the design asks for the row).}
+\tutreadme{Mass 100 \%, element balance 0.0000 \% off, energy boundary residual 0.0000 kW.}
+\tutreadme{Change eta of one stage; lower the inlet temperature; compare with turbine01\_air.}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{3.46619732769}
+\goldrow{stream}{feed}{T}{1200}
+\goldrow{stream}{feedTwin}{F}{3.46619732769}
+\goldrow{stream}{feedTwin}{T}{1200}
+\goldrow{stream}{s1}{F}{3.46619732769}
+\goldrow{stream}{s1}{T}{1038.890708}
+\goldrow{stream}{s2}{F}{3.46619732769}
+\goldrow{stream}{s2}{T}{897.349394349}
+\goldrow{stream}{s3}{F}{3.46619732769}
+\goldrow{stream}{s3}{T}{772.316303316}
+\goldrow{stream}{s4}{F}{3.46619732769}
+\goldrow{stream}{s4}{T}{662.119342163}
+\goldrow{stream}{wholeOut}{F}{3.46619732769}
+\goldrow{stream}{wholeOut}{T}{586.36553664}
+\goldmore{81}
 \end{tutgolden}
 
 \clearpage

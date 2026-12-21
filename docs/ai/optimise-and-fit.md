@@ -57,7 +57,7 @@ The order, one stop after each (the user reads and decides):
    exactly (as many knobs as targets); `optimization` for a best value, with
    `method sqp;` as soon as a constraint exists (an INTEGER knob
    such as a feed stage or the stage count: `integer true;` on the variable, with `method sqp;` or `method mads;`, snippets in
-   `outer-drivers.md`, which also has the opt-in `evaluationBlock`/`threads` keys for an expensive evaluation; without `integer true;` sqp treats the knob as a real number) (an integer answer is the best of what the method VISITED: `integer true;` on one variable under sqp enumerates every value; on two or more sqp SEARCHES the combinations, all of them or by neighbourhood (`integerSearch`, `outer-drivers.md`), and the run prints which it proved; mads and `columnRelaxation` visit a neighbourhood, so a best row on the edge of the visited values asks for a wider box; write a stage count as a whole number, a fraction is read by its whole part; Theory Guide `sec:minlp-what-is-certified` and `sec:integer-search`, EduTool `optimizers` steps 20-26) (it prints the shadow price of
+   `outer-drivers.md`, which also has the opt-in `evaluationBlock`/`threads` keys for an expensive evaluation; without `integer true;` sqp treats the knob as a real number) (an integer answer is the best of what the method VISITED: `integer true;` on one variable under sqp enumerates every value; on two or more sqp SEARCHES the combinations, all of them or by neighbourhood (`integerSearch`, `outer-drivers.md`), and the run prints which it proved; mads and `columnRelaxation` visit a neighbourhood, so a best row on the edge of the visited values asks for a wider box; write a stage count as a whole number, a fraction is read by its whole part; Theory Guide `sec:minlp-what-is-certified` and `sec:integer-search`, EduTool `optimizers` steps 20-26; the certificate and the multipliers read as a price, steps 27-32, Theory Guide `sec:kkt-certificate`) (it prints the shadow price of
    each active constraint: report them, they are the answer to "what does the
    limit cost?"); `paretoSweep` when two objectives pull apart.  Without a
    constraint a minimum usually sits on a bound: that is a missing constraint.
@@ -66,6 +66,19 @@ The order, one stop after each (the user reads and decides):
    optimum and the plant), the active constraints and their shadow prices, how
    far the optimum is from the region the plant data cover, and what was NOT
    validated.  Ask the user whether the change is operable.
+
+A NON-CONVEX problem (a pooling blend: the quality of a pool times the flow
+it sends on is a bilinear term) has several KKT points; `method sqp;` certifies
+whichever one a start reaches and nothing about the others.  Keep a named
+carrier stream on a blender whose product can be empty, run from more than one
+start (`optim18_pooling_two_optima`, `optim19_pooling_two_optima_start2`:
+266.69 and 40.04 money per hour, both CONVERGED), report each start's status,
+and take "the best of N" over CONVERGED runs only: a stopped run prints a
+`best objective` for an infeasible iterate.  The objective and multipliers are
+printed lines, not result-JSON rows (C1012 request E3).  A bound over the whole range is not an
+engine number: the chapter `global-optimisation` shows a McCormick relaxation and branch and
+bound as the page's arithmetic on the declared numbers (contract RELAXATION ARITHMETIC), the
+engine's runs being the lower bounds.
 
 `method sqp;` updates its Lagrangian Hessian by damped BFGS; `options {
 hessianUpdate dfp; }` swaps in the DFP update (C649, for teaching: same

@@ -1017,7 +1017,7 @@ std::vector<EnergyWire> resolveEnergyInputs(const DictPtr&                      
             continue;
         }
 
-        //  C1011: a stage duty of the column is not a heat port yet; said by name.
+        //  C1016: a stage duty of the column is not a heat port yet; said by name.
         if (srcType == "distillationColumn" && srcDict->found("operation")
             && srcDict->subDict("operation")->hasDictList("stageHeat"))
             for (const auto& e : srcDict->subDict("operation")->lookupDictList("stageHeat"))

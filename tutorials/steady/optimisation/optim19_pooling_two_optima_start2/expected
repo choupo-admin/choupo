@@ -1,0 +1,43 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.10GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  A                      F                0.0111115740741    1e-4
+stream  A                      T                300                1e-4
+stream  B                      F                0                  1e-4
+stream  B                      T                300                1e-4
+stream  C                      F                0.022221898119     1e-4
+stream  C                      T                300                1e-4
+stream  KX                     F                2.77777777778e-07  1e-4
+stream  KX                     T                300                1e-4
+stream  KY                     F                2.77777777778e-07  1e-4
+stream  KY                     T                300                1e-4
+stream  P                      F                0.0111115740741    1e-4
+stream  P                      T                300                1e-4
+stream  X                      F                0.0333333333318    1e-4
+stream  X                      T                300                1e-4
+stream  Y                      F                6.94415296324e-07  1e-4
+stream  Y                      T                300                1e-4
+stream  cX                     F                0.0222214814815    1e-4
+stream  cX                     T                300                1e-4
+stream  cY                     F                4.16637518602e-07  1e-4
+stream  cY                     T                300                1e-4
+stream  pX                     F                0.0111115740726    1e-4
+stream  pX                     T                300                1e-4
+stream  pY                     F                -5.56275465226e-17 abs:1e-9
+stream  pY                     T                300                1e-4
+kpi     blendX                 F_out            0.0333333333318    1e-4
+kpi     blendX                 P_out            101325             1e-4
+kpi     blendX                 T_out            300                1e-4
+kpi     blendX                 n_in             3                  1e-4
+kpi     blendX                 vf               0                  1e-4
+kpi     blendY                 F_out            6.94415296324e-07  1e-4
+kpi     blendY                 P_out            101325             1e-4
+kpi     blendY                 T_out            300                1e-4
+kpi     blendY                 n_in             3                  1e-4
+kpi     blendY                 vf               0                  1e-4
+kpi     pool                   F_out            0.0111115740741    1e-4
+kpi     pool                   P_out            101325             1e-4
+kpi     pool                   T_out            300                1e-4
+kpi     pool                   n_in             2                  1e-4
+kpi     pool                   vf               0                  1e-4

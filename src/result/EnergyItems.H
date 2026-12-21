@@ -98,7 +98,7 @@ inline const std::map<std::string, EnergyItemKind>& energyItemKpis()
     return items;
 }
 
-//  THE DUTIES A CASE NAMES (C1011).  `stageHeat ( { name intercooler; ... } )`
+//  THE DUTIES A CASE NAMES (C1016).  `stageHeat ( { name intercooler; ... } )`
 //  publishes `Q_intercooler_kW`: no static table can hold that name, so the
 //  UNIT states it, through its parts (`ColumnPart::tempKpi` non-empty), and
 //  this is the one reader of that statement.
@@ -325,7 +325,7 @@ unitHeatDuties(const std::map<std::string, scalar>& kpis, const std::string& uni
         d.T = tp ? *tp : unitT();
         out.push_back(std::move(d));
     }
-    //  C1011: then the duties the case named, in the order it named them.
+    //  C1016: then the duties the case named, in the order it named them.
     for (const ColumnPart* p : namedHeatDuties(parts))
         if (const scalar* kW = find(p->dutyKpi))
         {

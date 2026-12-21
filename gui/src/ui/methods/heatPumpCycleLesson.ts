@@ -40,6 +40,7 @@
 
 import type { LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
+import { LAW_READ_ON, dateWords, gwpOf, passesRow, plusDays, prohibitionsFor, quotaKgPerTonne, row } from "./refrigerantLawFacts.js";
 export type { LessonStep };
 
 export const HEATPUMP_OPENING = "A heat pump or a refrigerator moves heat from a cold place to a hot one, against the "
@@ -290,6 +291,99 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       body: "That chapter gives the duty, the work, the exergy and the primary energy of the loop on the butane splitter." },
     note: "The coil duty and the compressor work are golden rows of the case; the coefficient of performance is the page's ratio.",
   },
+  {
+    n: 12,
+    title: "Which fluid may be used: three questions",
+    defines: [
+      { id: "refrigerant", name: "Refrigerant", terms: ["refrigerant", "working fluid of a heat pump"] },
+      { id: "natural-refrigerant", name: "Natural refrigerant", terms: ["natural refrigerant", "natural alternative"] },
+    ],
+    body: "A {@vapour-compression-cycle|vapour-compression} machine runs on a refrigerant, and choosing one asks three "
+      + "questions: does the fluid move heat well on the declared cycle, may it be sold and used where the machine stands, and "
+      + "is it safe in the place where it can leak.  The law answers the second through the molecule's effect on the climate, "
+      + "and the safety standards answer the third through flammability and toxicity.  The group of steps that follows reads "
+      + "the second and the third from the texts, with the article or annex point of every row and the date of the reading on "
+      + "the screen.  The energy comparison of fluids, the first question, follows in this chapter when the engine's "
+      + "saturation defect for a pure fluid on a cubic {@equation-of-state|equation of state} is fixed: until then the cycle runs on ammonia on its "
+      + "reference equation, and nothing here ranks fluids by coefficient of performance.  The regulation names the "
+      + "natural alternatives to fluorinated gases itself: air, carbon dioxide, ammonia, hydrocarbons and water.",
+    note: "The recital that names the natural alternatives is a row of the reading, quoted in the next steps' source list.",
+  },
+  {
+    n: 13,
+    title: "Why the law looks at the molecule: global warming potential",
+    defines: [
+      { id: "global-warming-potential", name: "Global warming potential", terms: ["global warming potential", "GWP"] },
+      { id: "co2-equivalent", name: "CO2 equivalent", terms: ["CO2 equivalent", "tonnes of CO2 equivalent"] },
+      { id: "fluorinated-greenhouse-gas", name: "Fluorinated greenhouse gas", terms: ["fluorinated greenhouse gas", "F-gas", "hydrofluorocarbon"] },
+      { id: "hfc-phase-down", name: "Hydrofluorocarbon phase-down", terms: ["phase-down", "HFC quota"] },
+    ],
+    body: "The regulation on fluorinated greenhouse gases regulates the molecule through one number, its global "       + "warming potential over 100 years: the warming of one kilogram of the gas relative to one kilogram of carbon dioxide.  "
+      + "A mass of gas times its potential is a mass of CO2 equivalent, the unit in which the European quota "
+      + "for hydrofluorocarbons is counted, so one tonne of quota buys fewer kilograms of a gas the higher its potential.  The annexes "
+      + "print the potentials of the fluorinated gases and of the non-fluorinated substances that enter a mixture; the "
+      + "hydrofluorocarbons of Annex I use the Fourth Assessment Report of the IPCC for the 100-year value, and the other "
+      + "fluorinated gases and the non-fluorinated substances use the Sixth, with the exceptions the annexes mark in their "
+      + "footnotes.  The potential of a mixture is the mass-weighted mean of its components, with the annex's own worked "
+      + "example.  The table reads every value from the dated reading of the annexes; the columns that follow compare each "
+      + "fluid with the thresholds of the prohibitions of the next step, and the last states what a tonne of quota buys.  "
+      + "The phase-down of the hydrofluorocarbons in the Union is a ceiling in tonnes of CO2 equivalent that falls "
+      + "by period; the second table reads it from Annex VII and divides each period by the base value of 2015.  The Commission "
+      + "may amend the potentials by delegated act when a new assessment report appears, so the values are dated too.",
+    formula: String.raw`m_\mathrm{fluid} = \frac{m_{\mathrm{CO_2e}}}{\mathrm{GWP}}, \qquad \mathrm{GWP}_\mathrm{mix} = \sum_i w_i\,\mathrm{GWP}_i`,
+    where: [
+      { sym: "m_\\mathrm{fluid}", means: "Mass of the fluid that a quota expressed in CO2 equivalent buys.", unit: "kg" },
+      { sym: "m_{\\mathrm{CO_2e}}", means: "Quota expressed in mass of CO2 equivalent (the table uses one tonne).", unit: "kg" },
+      { sym: "\\mathrm{GWP}", means: "Global warming potential of the fluid over 100 years, relative to carbon dioxide.", unit: "-" },
+      { sym: "\\mathrm{GWP}_\\mathrm{mix}", means: "Potential of a mixture by Annex VI.", unit: "-" },
+      { sym: "w_i", means: "Mass fraction of component i in the mixture.", unit: "-" },
+      { sym: "\\mathrm{GWP}_i", means: "Potential of component i, from its annex row.", unit: "-" },
+    ],
+    note: "Water is not a row of any annex; Annex VI gives a default value for a substance it does not list, and carbon dioxide is the reference of the definition.",
+  },
+  {
+    n: 14,
+    title: "What may be placed on the market, and from when",
+    body: "Annex IV lists, by type of equipment and by rated capacity, the date from which a product with a fluorinated gas above a "
+      + "threshold of potential may not be placed on the market, and Article 11 makes the prohibition the law.  Heat pumps and "
+      + "air conditioners sit in points 8 and 9 (self-contained and split), chillers in point 7.  Most rows end with an exception "
+      + "for the case where safety requirements at the site of operation call for a fluorinated gas; the equipment is then labelled "
+      + "for that use, and the putting into operation after the date needs the operator's evidence of the safety requirement or of "
+      + "the earlier placing on the market.  The finder takes the type of equipment, the rated capacity and a date of placing on the "
+      + "market and lists the rows that name the equipment, each with its date, its state on the date of the reading, its locator, "
+      + "the quoted words and a verdict for the fluid chosen from the table.  Three more rules complete the picture: the "
+      + "repair of existing equipment, the one-year rule on the subsequent supply of equipment placed before a date, and the "
+      + "prohibition of high-potential gas for the servicing of air-conditioning equipment and heat pumps.",
+    note: "A row's verdict is the page's arithmetic on the annex values: a fluid passes a row when its potential is below the row's threshold; a non-fluorinated fluid is outside every row.",
+  },
+  {
+    n: 15,
+    title: "Flammable and toxic fluids",
+    body: "The fluids that pass the thresholds of the previous step include the natural refrigerants, and several of them are "
+      + "flammable or toxic: the regulation says so in its own words when it asks Member States to train and certify the "
+      + "people who install and service machines based on such technology.  What the regulation does is bound to its scope: its "
+      + "prohibitions are written for the fluorinated gases of its Annexes I to III, and the exception for safety requirements at "
+      + "the site refers to requirements set in Union or national law or in a technical standard that has to be applied at the "
+      + "location.  The product safety standard for heat pumps and air conditioners is where the charge of a flammable refrigerant "
+      + "is limited: its seventh edition added coverage of the refrigerant groups A2 and A3 and new charge limits, and the "
+      + "regulation asks Member States to bring national safety standards and building codes in line with it.  The eighth edition, "
+      + "the current one, states its own scope.  The charge limits themselves are in an annex of the standard, outside the public "
+      + "preview that this reading used, so the page quotes no figure for them.",
+    note: "The classes of the refrigerant designation standard are outside this reading; the quoted sentences are the whole of what the law and the product standard are read to say here.",
+  },
+  {
+    n: 16,
+    title: "What is still moving",
+    body: "A reading of the law is a photograph.  The Official Journal act is the text that binds, the consolidated text is a reading aid "
+      + "that says so of itself, and corrigenda correct the act after publication: the list below is every corrigendum the "
+      + "Publications Office listed on the date of the reading, and the one that changed a row of Annex IV is read in full and "
+      + "applied.  Three provisions of the regulation itself keep the table open: the Commission's report on the effects of the "
+      + "regulation, which evaluates whether alternatives exist for the prohibitions not yet applicable, the delegated power to "
+      + "amend the potentials of the annexes, and the Commission's power to authorise an exemption for a limited time on a Member "
+      + "State's request.  The product standard has had editions of its own.  A student who needs a date for a real machine checks "
+      + "the consolidated text on the day.",
+    note: "The nightly check of the project asks the Publications Office for acts that correct or amend the regulation after the date of the reading and warns when it finds one.",
+  },
 ];
 
 export const HEATPUMP_LIMITS: readonly { id: string; title: string; body: string }[] = [
@@ -347,8 +441,8 @@ export const HEATPUMP_PROBLEMS: readonly HeatPumpProblem[] = [
     n: 1, title: "A domestic heat pump", run: "domestic",
     statement: "A house is heated by a heat pump that takes heat from the ground at 5 °C (evaporating at 278.15 K) and delivers it to "
       + "water at 60 °C (condensing at 333.15 K), with the compressor at the efficiency of the base case.  Calculate the "
-      + "coefficient of performance of heating, the fraction of the Carnot value it reaches, and the electric power for "
-      + "10 kW of heat delivered.",
+      + "coefficient of performance of heating, the fraction of the Carnot value it reaches, and the shaft power of the "
+      + "compressor for 10 kW of heat delivered (the case circulates 1 kg/s of fluid; the coefficient does not depend on it).",
   },
   {
     n: 2, title: "A freezer cabinet", run: "freezer",
@@ -360,13 +454,13 @@ export const HEATPUMP_PROBLEMS: readonly HeatPumpProblem[] = [
   {
     n: 3, title: "Subcooling the liquid", run: "subcooled",
     statement: "The liquid leaving the condenser of the base case is cooled a further 5 K before the valve.  Calculate the "
-      + "change in the heat picked up in the evaporator, in the work, and in the coefficient of performance of cooling, "
+      + "change in the heat picked up in the evaporator, in the work (for the 1 kg/s the case circulates), and in the coefficient of performance of cooling, "
       + "and say why subcooling buys cold for no work.",
   },
   {
     n: 4, title: "A megawatt of cold", run: "base",
     statement: "A cold store needs 1 MW of cold at -10 °C (evaporating at 263.15 K), rejecting at 35 °C (condensing at 308.15 K) "
-      + "through the compressor of the base case.  Calculate the electric power of the compressor and the heat rejected "
+      + "through the compressor of the base case.  Calculate the shaft power of the compressor (the drive's own loss is not in the case) and the heat rejected "
       + "to the cooling water.",
   },
 ];
@@ -377,7 +471,7 @@ export const HEATPUMP_PREDICT = {
   perfect: { run: "perfect" },
 } as const;
 
-export const HEATPUMP_QUIZ: readonly QuizQuestion[] = [
+const HEATPUMP_BASE_QUIZ: readonly QuizQuestion[] = [
   {
     id: "hp-cop-difference",
     q: "A vapour-compression machine moves heat between the same two temperatures.  How does its coefficient of performance of heating compare with that of cooling?",
@@ -417,3 +511,67 @@ export const HEATPUMP_QUIZ: readonly QuizQuestion[] = [
     steps: [4],
   },
 ];
+
+// ---- the law quiz and problem: every number and every key is computed from the dated reading --------------------------
+
+const fix = (v: number): string => String(Number(v.toPrecision(3)));
+const R32 = row("gwp-hfc-32"), R134 = row("gwp-hfc-134a"), P8B = row("iv-8b"), P9B = row("iv-9b");
+
+export const HEATPUMP_LAW_QUIZ: readonly QuizQuestion[] = (() => {
+  const passes = passesRow("hfc-32", P8B);
+  const kg = quotaKgPerTonne("hfc-134a");
+  const opts = [fix(kg), fix(gwpOf("hfc-134a")), fix(kg * 2), fix(gwpOf("hfc-134a") / 1000)];
+  return [
+    {
+      id: "hp-law-gwp-threshold",
+      q: `R-32 has a 100-year global warming potential of ${R32.gwp100Printed} in Annex I.  Placed on the market after ${dateWords(P8B.date!)} in a self-contained heat pump of 10 kW, `
+        + "with no safety requirement at the site, does it pass the limit of Annex IV, point 8(b)?",
+      options: ["It does not pass: the potential is at or above the limit of the point", "It passes: the potential is below the limit of the point",
+        "It passes: only R-134a and R-125 are listed", "The point does not apply to a heat pump of this size"],
+      correct: passes ? 1 : 0,
+      feedback: `The limit of point 8(b) is a potential of ${P8B.limit!.gwp} or more; the value of R-32 is ${R32.gwp100Printed}, which is ${passes ? "below" : "at or above"} it.  `
+        + `The point's own exception for safety requirements at the site raises the limit to ${P8B.safetyGwp}, and then the fluid passes.`,
+      steps: [13, 14],
+    },
+    {
+      id: "hp-law-quota",
+      q: "One tonne of CO2-equivalent quota is spent on R-134a.  How many kilograms of the gas does it buy?",
+      options: opts, correct: 0,
+      feedback: `A tonne is 1000 kg of CO2 equivalent, and one kilogram of R-134a counts as ${R134.gwp100Printed} kg of it: 1000 / ${R134.gwp100Printed} = ${fix(kg)} kg.`,
+      steps: [13],
+    },
+    {
+      id: "hp-law-operation",
+      q: "Does the date of placing on the market alone decide whether an operator may put a machine under one of the safety-exception points into operation after the prohibition date?",
+      options: ["No: the operator also needs evidence of the site's safety requirement or of the earlier placing on the market", "Yes: the date of placing is the only test",
+        "Yes: operators are exempt from Annex IV", "No: operation is never allowed"],
+      correct: 0,
+      feedback: "Article 13(19) prohibits the putting into operation after the date unless the operator can show that the safety requirements at the site "
+        + "do not permit the lower potential, or that the equipment was placed on the market before the date; Article 11(1), last subparagraph, asks for the same kind of evidence for the later supply of earlier equipment.",
+      steps: [14],
+    },
+  ];
+})();
+
+export interface HeatPumpLawProblem { n: number; title: string; statement: string; solution: () => string[]; error: string }
+
+export const HEATPUMP_LAW_PROBLEMS: readonly HeatPumpLawProblem[] = (() => {
+  const when = plusDays(P9B.date!, 31);
+  const q = { family: "split" as const, circuit: "airToWater" as const, kW: 6 };
+  const rows = prohibitionsFor(q).filter((r) => r.date! <= when);
+  return [{
+    n: 5, title: "A split air-to-water heat pump after the first date",
+    statement: `A split air-to-water heat pump of 6 kW is placed on the market on ${dateWords(when)}, filled with R-32.  Which rows of Annex IV apply to it on that date `
+      + "and what are the consequences?  Answer for the case with no safety requirement at the site and for the case with one.",
+    solution: () => [
+      `Rows that name the machine (split, air-to-water, up to and including 12 kW) and whose date has passed on ${dateWords(when)}: ${rows.map((r) => `point ${r.locator.replace("Annex IV, point ", "")} (from ${dateWords(r.date!)})`).join(", ")}.`,
+      `R-32 has a potential of ${R32.gwp100Printed}; the limit of point ${P9B.locator.replace("Annex IV, point ", "")} is ${P9B.limit!.gwp} or more, so without a safety requirement at the site the machine is not allowed on the market.`,
+      "With a safety requirement at the site the exception applies; the machine is then labelled for that use (Article 12(15)), and its putting into operation after the date needs the operator's evidence (Article 13(19)).",
+      `Reading date: ${dateWords(LAW_READ_ON)}; check the consolidated text before relying on a date.`,
+    ],
+    error: "Reading the exception as a general permission: it applies only where a safety requirement at the site of operation, named on the label, calls for the fluid.",
+  }];
+})();
+
+/** The quiz of the chapter: the engine questions, then the questions on the dated reading of the law. */
+export const HEATPUMP_QUIZ: readonly QuizQuestion[] = [...HEATPUMP_BASE_QUIZ, ...HEATPUMP_LAW_QUIZ];

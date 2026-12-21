@@ -191,7 +191,7 @@ allocateUtilities(const SimulationResult& result, const DictPtr& flowsheet, scal
                 if (pd && pd->found("utility"))
                     declaredUtility[uname + "/" + port] = pd->lookupWord("utility");
             }
-        //  C1011: a stage duty carries its utility INSIDE its own entry; its port is its name.
+        //  C1016: a stage duty carries its utility INSIDE its own entry; its port is its name.
         if (op && op->hasDictList("stageHeat"))
             for (const auto& e : op->lookupDictList("stageHeat"))
                 if (e->found("utility"))

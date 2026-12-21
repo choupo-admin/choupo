@@ -281,7 +281,7 @@ export const SHADOW_CHECK = {
 export const DECISION_ROWS: readonly { id: string; problem: string; method: string; gives: string; check: string }[] = [
   { id: "smooth", problem: "Smooth and differentiable, with constraints (a design with a purity limit and a duty budget)",
     method: "SQP (method sqp; in the engine)",
-    gives: "The answer, the active constraints and a Lagrange multiplier on each: a shadow price. A KKT certificate with four numbers.",
+    gives: "The answer, the active constraints and a Lagrange multiplier on each: a shadow price. A KKT certificate with five numbers.",
     check: "The self-check line, the KKT block, and that the objective does not depend on a table or an integer the gradient cannot see." },
   { id: "integer", problem: "An integer decision (stages, a number of units) beside continuous ones",
     method: "Enumerate the integer, optimise the rest inside (integer true; in the engine)",
@@ -448,7 +448,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
       + "differences, builds a quadratic model of the cost (the Hessian of the Lagrangian, learnt by damped BFGS) and "
       + "a straight-line model of the limit, and solves that quadratic program for a step; the quadratic program is "
       + "the inner problem of the active-set QP chapter.  A merit function and a backtracking line search decide how "
-      + "far to go.  At the answer the limit is active and carries a Lagrange multiplier.  The multiplier is the "
+      + "far to go.  At the answer the limit is active and carries a Lagrange multiplier, and the optimum satisfies the {@kkt-conditions|KKT conditions} that step 27 states and the run's certificate checks.  The multiplier is the "
       + "rate at which the optimal cost rises as the limit is tightened, so that relaxing the limit by one unit gains "
       + "that much: a shadow price.  On the stepped landscape a finite-difference slope across a plateau is zero, the "
       + "quadratic program sees no reason to move the stage count, and the method reports a converged answer at the "
@@ -704,7 +704,7 @@ export const OPT_LIMITS: readonly LessonLimit[] = [
   { id: "multiplier", title: "Local meaning of a multiplier",
     defines: [
       { id: "lagrange-multiplier", name: "Lagrange multiplier",
-        terms: ["Lagrange multiplier", "Lagrange multipliers", "KKT multiplier", "KKT multipliers"] },
+        terms: ["Lagrange multiplier", "Lagrange multipliers", "KKT multiplier", "KKT multipliers", "shadow price", "shadow prices"] },
     ],
     body: "The Lagrange multiplier, the shadow price, is the slope of the optimal cost against the limit at the optimum found, for a small "
       + "move: when the limit moves a lot, the active set or the curvature changes and the price with it.  It is "

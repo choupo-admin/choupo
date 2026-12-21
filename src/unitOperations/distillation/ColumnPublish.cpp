@@ -744,7 +744,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
         if (decant && decRes.split)
             columnDecanter::announceRefluxBoundary(dict->name(), thermo, decSpec, Ptop / 1.0e5, T[0], decRes.xReflux, verbosity);
         //  THE REBOILER CLOSES THE COLUMN: one expression, read by the KPI and by the closure below.
-        //  C1011: the heat declared on the stages is not the reboiler's; its sum has one home
+        //  C1016: the heat declared on the stages is not the reboiler's; its sum has one home
         //  (columnStageExchange::otherDuties_kW).  Nothing declared: the same double as before.
         scalar Q_reb = decant && decSpec.hasReturnT ? dH - Q_cond - Q_refluxHeater : dH - Q_cond;
         if (in.exchange) Q_reb -= columnStageExchange::otherDuties_kW(*in.exchange);
@@ -959,7 +959,7 @@ int DistillationColumn::publishSimultaneous(const DictPtr& dict, const ThermoPac
                     const sVector yp = normalisedY(yPub[j+1]);
                     const scalar a = L[j-1] * hLsp(j-1), b = V[j+1] * hs.hVat(yp, T[j+1], Pstage[j+1]);
                     const scalar d = (L[j] + Udraw[j]) * hLsp(j), e = (V[j] + Wdraw[j]) * hs.hVat(yj, T[j], Pstage[j]);
-                    const scalar q = exchanged.empty() ? 0.0 : exchanged[j].Q;      // C1011
+                    const scalar q = exchanged.empty() ? 0.0 : exchanged[j].Q;      // C1016
                     worst = std::max(worst, std::abs(q == 0.0 ? a + b + hf - d - e : a + b + hf + q - d - e));
                     terms = std::max(terms, std::abs(a) + std::abs(b) + std::abs(hf) + std::abs(d) + std::abs(e));
                 }

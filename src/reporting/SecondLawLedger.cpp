@@ -208,7 +208,7 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
                 if (isInternalMediumDutyKpi(k) || u.internalExchanger) continue;
                 anyHeat = true;
                 r.Q  += v;
-                //  C1011: a duty the case named crosses at its own stage's temperature.
+                //  C1016: a duty the case named crosses at its own stage's temperature.
                 const scalar Tn = namedDutyT(k, partsOf(ctx.result.columnParts, u.name), it->second);
                 if (Tn > 0.0) { r.SQ += v / Tn;  ++nNamed; }
                 else r.SQ += v > 0.0 ? v / Tmax : v / Tmin;

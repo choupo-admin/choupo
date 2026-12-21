@@ -192,6 +192,8 @@ describe("the flowsheet canvas zooms out to the whole flowsheet (C102)", () => {
       //  the 50-bar ammonia loop copied as the parallel-MADS witness (C587 S-A3b)
       "steady/optimisation/optim11_mads_parallel_recycle",
       "steady/power/combined01_brayton_rankine",
+      //  the intercooled air compressor scaled to 100 kg/s of air (C1004)
+      "steady/rotating/stages02_air_compressor_intercooled",
     ]);
   });
 

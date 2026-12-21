@@ -1,0 +1,117 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  PROPERTIES & DATA MODE of membrane30_uf_bench_fit (choupoProps).  Four
+  operations, one membrane record (constant/assets/UF10_labstak.dat, the
+  declared reference rig of membrane29_labstak_m20_peg_nacl):
+
+    fit_Aw_exact        the noise-free points of the rig: the fit returns the
+                        declared A_w (a witness of the machinery);
+    fit_Aw_synthetic    generated noisy points, TMP 1-3 bar fitted, 4-6 bar
+                        held out, a band declared before the fit;
+    fit_Aw_groupB       the three MEASURED pure-water fluxes of one group;
+    score_NaCl_declared the rig's DECLARED NaCl rejection, scored (no free
+                        parameter) on the nine measured rejections of that group.
+
+  THE FEED OF A PURE-WATER ROW is NaCl at a trace (0.001 mol/m3): the fit
+  grammar needs a solute (a feed of water alone leaves the law no solute, the
+  flux is 0 and the normal matrix singular).  The trace's osmotic pressure
+  is about 5 Pa, 5e-5 of the lowest TMP.
+
+  WHAT THE GEL LAW'S FIT WAITS FOR: `model gelPolarisation` is not a law
+  this fit evaluates (FitParametersMembrane.cpp); the generated PEG designs
+  in constant/experimental/ (synthetic_design*.dat) are written for that fit
+  and are read by no operation here.  The group-A table has no pure-water
+  point and two pressure columns the report does not tell apart; it is kept
+  as printed and read by nothing.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        // THE WITNESS: the noise-free points of the declared rig return the declared A_w
+        name      fit_Aw_exact;
+        type      fitParameters;
+        parameters ( { path A_w; initial 1.0e-10; min 1.0e-12; max 1.0e-8; } );
+        evidence ( { dataset "constant/experimental/synthetic_water_exact.dat"; role fit; } );
+        residual
+        {
+            kind        membrane;
+            model       solutionDiffusion;
+            membrane    UF10_labstak;
+            rejection   observed;
+            weighting   absolute;
+            k_film      10;
+        }
+        options { maxIter 60; tolerance 1.0e-12; fdStep 1.0e-4; lambda0 1.0e-2; }
+    }
+    {
+        // THE BENCH: noisy points, TMP 1-3 bar fitted, TMP 4-6 bar held out
+        name      fit_Aw_synthetic;
+        type      fitParameters;
+        parameters ( { path A_w; initial 1.0e-10; min 1.0e-12; max 1.0e-8; } );
+        evidence
+        (
+            { dataset "constant/experimental/synthetic_water_fit.dat";     role fit; }
+            { dataset "constant/experimental/synthetic_water_heldout.dat"; role validation; }
+        );
+        acceptance
+        {
+            maxAAD  10 percent;
+            origin  "declared before the fit, by this case: three held-out fluxes at higher pressures within 10 percent of the measured flux on average, about three times the 3 percent reading sigma of the timed cylinder -- an engineering criterion for a pedagogical characterisation";
+        }
+        residual
+        {
+            kind        membrane;
+            model       solutionDiffusion;
+            membrane    UF10_labstak;
+            rejection   observed;
+            weighting   absolute;
+            k_film      10;
+        }
+        options { maxIter 60; tolerance 1.0e-12; fdStep 1.0e-4; lambda0 1.0e-2; }
+    }
+    {
+        // WHAT THE ENGINE SAYS OF THE MEASURED POINTS: group B's three pure-water fluxes
+        name      fit_Aw_groupB;
+        type      fitParameters;
+        parameters ( { path A_w; initial 1.0e-10; min 1.0e-12; max 1.0e-8; } );
+        evidence ( { dataset "constant/experimental/m20_groupB_water_fit.dat"; role fit; } );
+        residual
+        {
+            kind        membrane;
+            model       solutionDiffusion;
+            membrane    UF10_labstak;
+            rejection   observed;
+            weighting   absolute;
+            k_film      10;
+        }
+        options { maxIter 60; tolerance 1.0e-12; fdStep 1.0e-4; lambda0 1.0e-2; }
+    }
+    {
+        // THE DECLARED NaCl REJECTION, scored (not fitted) on group B's nine measured rejections
+        name      score_NaCl_declared;
+        type      fitParameters;
+        parameters ();
+        evidence ( { dataset "constant/experimental/m20_groupB_nacl_rejection.dat"; role fit; } );
+        residual
+        {
+            kind        membrane;
+            model       constantRejection;
+            membrane    UF10_labstak;
+            rejection   observed;
+            weighting   absolute;
+            transportParameters
+            {
+                rejection { NaCl 0.01; }
+                source    "the reference rig's declared NaCl sieving of 0.99 in membrane29_labstak_m20_peg_nacl (a passage c_p/c_m of 0.99 is an intrinsic rejection of 0.01): declared by that case, not fitted -- the gel law bounds the observed rejection at zero from below and no conductivity reading with noise tells it from zero";
+            }
+            k_film      3.3889e-6;
+        }
+    }
+);

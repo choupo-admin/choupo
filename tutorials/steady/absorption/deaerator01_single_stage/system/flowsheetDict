@@ -1,0 +1,22 @@
+/*---------------------------------------------------------------------------*  deaerator01_single_stage
+  ========================
+
+  Feedwater with dissolved gases is heated by saturated steam in a mixer and
+  the mixed stream is flashed adiabatically at 1 bar into a deaerated liquid
+  and a named vent.  One equilibrium contact: the dissolved gases leave with
+  the vent in proportion to their Henry constants at the converged temperature.
+
+      feedwater (1000 kmol/h, 333.15 K) + steam (saturated vapour, 1 bar)
+        -> mix -> dea (adiabaticFlash, 1 bar) -> deaerated + vent
+
+  The steam is fixed by its pressure and , never by a
+  temperature typed beside the pressure.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    { name mix; type mixer;          inputs ( feedwater steam ); outputs ( mixed );            operation { P 1 bar; } }
+    { name dea; type adiabaticFlash; in mixed;                   outputs ( deaerated vent );  operation { P 1 bar; } }
+);

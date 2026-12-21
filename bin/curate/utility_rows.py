@@ -34,7 +34,7 @@ it is restated here, not reinvented:
     `<tier>.<norm(port) or "-">.<carried|unserved>`, value 1, the kind read
     off the typed `carried` field and never off the prose;
   * a second entry of one unit on one tier and one utility (a column's
-    reboiler and side reboiler both on steamLP, C1011) names its port:
+    reboiler and side reboiler both on steamLP, C1016) names its port:
     `<tier>.<norm(utility)>@<norm(port)>.<field>`; the first keeps the plain
     key (`rows_of`);
   * whitespace in a name is `_` (a golden row is whitespace-delimited);

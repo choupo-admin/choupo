@@ -187,7 +187,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "section 11.2.2; Nocedal and Wright, chapter 19).  "
       + "Example 1 is HS21 of the Hock-Schittkowski collection: minimise \\(0.01\\,x_1^2 + x_2^2 - 100\\) with "
       + "\\(x_1 \\ge 2\\) and \\(10 x_1 - x_2 \\ge 10\\), whose answer \\(x = (2, 0)\\) lies on the bound "
-      + "\\(x_1 = 2\\).  On the line \\(x_2 = 0\\) the barrier stationarity condition is "
+      + "\\(x_1 = 2\\).  On the line \\(x_2 = 0\\) the barrier {@stationarity-condition|stationarity condition} is "
       + "\\(0.02\\,x_1 = \\mu / (x_1 - 2)\\), that is \\(s^2 + 2 s - 50 \\mu = 0\\) for \\(s = x_1 - 2\\), with the "
       + "root \\(s = \\sqrt{1 + 50 \\mu} - 1 \\approx 25 \\mu\\) for small \\(\\mu\\).  At the answer the multiplier "
       + "is the slope of f, \\(z = 0.02 \\cdot 2 = 0.04\\), and \\(s = \\mu / z = 25 \\mu\\) is the same statement.",
@@ -397,7 +397,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
     body: "The engine's optimiser is checked against the Hock-Schittkowski collection of test problems "
       + "(test/interior_point_hs.cpp), each of which lists a known optimum.  The listed value of HS116 is "
       + "97.5884089805; the engine ends at 97.5875096, which is lower, and the listed point lies strictly inside "
-      + "every active constraint by about two parts in ten million, so it is feasible but not the minimum of the "
+      + "every {@active-constraint|active constraint} by about two parts in ten million, so it is feasible but not the minimum of the "
       + "problem as stated.  A tabulated optimum is a claim about a problem as transcribed, and a method is held to the "
       + "constraints and the tolerance of the problem as written; Theory Guide section sec:ip-hs-own-rules records "
       + "how the transcription was checked line by line.  Example 7 sets the recorded value of the engine beside the "

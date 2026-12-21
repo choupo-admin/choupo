@@ -146,7 +146,7 @@ public:
     {
         std::map<std::string, std::string> u{ {"Q_reboiler_kW", "kW"}, {"Q_condenser_kW", "kW"},
                  {"Q_reboiler_ownEnvelope_kW", "kW"}, {"Q_refluxHeater_kW", "kW"} };
-        for (const auto& p : parts_.parts)                  // C1011: the duties the case named
+        for (const auto& p : parts_.parts)                  // C1016: the duties the case named
             if (!p.tempKpi.empty()) { u[p.dutyKpi] = "kW";  u[p.tempKpi] = "K"; }
         return u;
     }

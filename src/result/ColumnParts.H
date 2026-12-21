@@ -55,7 +55,7 @@ struct ColumnPart
     //  product (never copied here).
     std::vector<std::string> in, out;
     std::string dutyKpi;    // "Q_condenser_kW", "Q_reboiler_kW", or ""
-    //  C1011: A DUTY THE CASE NAMED.  Set only on a part whose duty the static table of
+    //  C1016: A DUTY THE CASE NAMED.  Set only on a part whose duty the static table of
     //  EnergyItems.H cannot know (`Q_<name>_kW`): the KPI of the temperature the heat crosses
     //  at.  Non-empty is what makes the part a named duty (`reporting::namedHeatDuties`).
     std::string tempKpi;

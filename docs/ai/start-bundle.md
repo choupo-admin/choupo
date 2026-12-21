@@ -630,6 +630,12 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Cooling tower (evaporative water cooling, Merkel number, approach to the ...)
 - Pumps, compressors, pipes (pressure drop, hydraulics)
 - Turbine on its outlet pressure (a condensing Rankine cycle; steam ...)
+- A machine as a chain of stages (four compressor or ...)
+- A boiler as three sections against a gas (heat recovery ...)
+- A surface condenser that condenses almost all of its steam ...
+- Air in the steam of a condenser (non-condensable, air-cooling zone ...)
+- A deaerator as one equilibrium contact (feedwater heated by saturated ...)
+- The boiler, the surface condenser and the deaerator read as ...
 - Choosing a centrifugal pump (specific speed, expected efficiency, NPSH required ...)
 - Which compressor, and how far can I turn it down ...
 - A calculated size turned into a bought one (a declared ...)
@@ -646,6 +652,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Analytic derivatives of ln phi (d ln phi/dx, dT, dP ...)
 - Is this symmetric matrix indefinite, and how many positive, negative ...
 - Can Choupo solve a nonlinear program (smooth objective, nonlinear equalities ...)
+- Several local optima of a blend with quality limits (a ...)
 - Fault detection and diagnosis (what is wrong with the plant ...)
 - Why chemistry is stiff and how a solver goes fast ...
 - evaluationBlock, threads, evaluationCpuLimit in options of method mads; (C587 S-A3a) ...
@@ -792,6 +799,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Solid-liquid separation of a slurry (cake filtration, rotary vacuum drum ...)
 - Membranes (RO, NF, UF, diafiltration)
 - Characterising a membrane from a laboratory record (an uncharged solute ...)
+- Water permeability of an ultrafiltration membrane from pure-water fluxes (generated ...)
 - Electrodialysis (ED stack, limiting current)
 - Adsorption, PSA, ion exchange (fixed-bed breakthrough, numerical dispersion, convection scheme)
 - Fixed-bed transport correlations (axial dispersion, film coefficient, LDF constant from ...)

@@ -42,41 +42,50 @@ import {
 } from "../src/ui/methods/heatPumpCycleFacts.js";
 import { HEATPUMP_LIMITS, HEATPUMP_OPENING, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
-import { CYCLE, DOME, RECORDED_RUNS } from "./heatPumpFixtures.js";
+import { AMMONIA_CASE, CYCLE, DOME, RECORDED_RUNS, golden, sameTo } from "./heatPumpFixtures.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { coilKW, workKW } from "../src/ui/methods/notVillainFacts.js";
 
 describe("(a) the chapter as data", () => {
-  it("eleven steps, the mechanism first, with limits and an opening, and no digit of a run in the prose", () => {
-    expect(HEATPUMP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  it("sixteen steps (eleven of the cycle, five of the law), the mechanism first, with limits and an opening, and no digit of a run in the prose", () => {
+    expect(HEATPUMP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
     expect(HEATPUMP_STEPS[0]!.title).toMatch(/boils cold and condenses hot/);
     expect(HEATPUMP_LIMITS.length).toBeGreaterThan(2);
     expect(HEATPUMP_OPENING.length).toBeGreaterThan(200);
-    const prose = HEATPUMP_STEPS.map((s) => s.body + (s.note ?? "")).join(" ") + HEATPUMP_OPENING;
+    const prose = HEATPUMP_STEPS.filter((s) => s.n <= 11).map((s) => s.body + (s.note ?? "")).join(" ") + HEATPUMP_OPENING;
     expect(prose).not.toMatch(/\d/);
     expect(prose).not.toMatch(/\b(you|your)\b/i);
   });
-  it("the five homes are declared by the steps that decided them", () => {
+  it("the homes are declared by the steps that decided them: five of the cycle, six of the law", () => {
     const ids = HEATPUMP_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id)).sort();
-    expect(ids).toEqual(["coefficient-of-performance", "heat-pump", "temperature-lift", "throttling", "vapour-compression-cycle"]);
+    expect(ids).toEqual(["co2-equivalent", "coefficient-of-performance", "fluorinated-greenhouse-gas", "global-warming-potential", "heat-pump", "hfc-phase-down",
+      "natural-refrigerant", "refrigerant", "temperature-lift", "throttling", "vapour-compression-cycle"]);
+  });
+  it("the law steps carry no pronoun of address", () => {
+    const prose = HEATPUMP_STEPS.filter((s) => s.n >= 12).map((s) => s.body + (s.note ?? "")).join(" ");
+    expect(prose).not.toMatch(/\b(you|your)\b/i);
   });
   it("the blocks follow the steps", () => {
-    const parts = Object.fromEntries(["mechanism", "devices", "energy", "cop", "carnot", "ts", "ph", "exergy", "utility", "fluid", "splitter", "problems"].map((k) => [k, k])) as never;
+    const parts = Object.fromEntries(["mechanism", "devices", "energy", "cop", "carnot", "ts", "ph", "exergy", "utility", "fluid", "splitter", "lawIntro", "lawGwp", "lawMarket", "lawSafety", "lawMoving", "problems"].map((k) => [k, k])) as never;
     const b = heatPumpBlocks(parts);
-    expect(b.slice(0, 11).map((x) => x.title)).toEqual(HEATPUMP_STEPS.map((s) => s.title));
-    expect(b[11]!.title).toBe("Open problems");
+    expect(b.slice(0, 16).map((x) => x.title)).toEqual(HEATPUMP_STEPS.map((s) => s.title));
+    expect(b[16]!.title).toBe("Open problems");
   });
 });
 
 describe("(b) the table of the case README, from the recorded run", () => {
   const e = energy(CYCLE);
   it("work and duties", () => {
-    expect(e.W!).toBeCloseTo(5.064, 3);
-    expect(e.Qe!).toBeCloseTo(18.467, 3);
-    expect(e.Qc!).toBeCloseTo(-23.531, 3);
-    expect(kpi(CYCLE, "compressor", "T_out")!).toBeCloseTo(402.88, 2);
-    expect(kpi(CYCLE, "compressor", "T_out_isen")!).toBeCloseTo(373.51, 2);
-    expect(kpi(CYCLE, VALVE.unit, "vf")!).toBeCloseTo(0.1634, 4);
+    //  the golden rows of the case (1 kg/s), not retyped numbers: the fixture is the same run
+    const g = (kind: string, name: string, key: string): number => golden(AMMONIA_CASE, kind, name, key);
+    expect(sameTo(e.W!, g("kpi", "compressor", "W_shaft_kW"))).toBe(true);
+    expect(sameTo(e.Qe!, g("kpi", "evaporator", "Q_kW"))).toBe(true);
+    expect(sameTo(e.Qc!, g("kpi", "condenser", "Q_kW"))).toBe(true);
+    expect(sameTo(kpi(CYCLE, "compressor", "T_out")!, g("kpi", "compressor", "T_out"))).toBe(true);
+    expect(sameTo(kpi(CYCLE, "compressor", "T_out_isen")!, g("kpi", "compressor", "T_out_isen"))).toBe(true);
+    expect(sameTo(kpi(CYCLE, VALVE.unit, "vf")!, g("kpi", "expansionValve", "vf"))).toBe(true);
+    expect(sameTo(state(CYCLE, VALVE.inlet).m!, g("kpi", "expansionValve", "massFlow"))).toBe(true);
+    expect(state(CYCLE, VALVE.inlet).m!).toBe(1);
   });
   it("COP and Carnot", () => {
     const c = cops(e), b = carnot(CYCLE);
