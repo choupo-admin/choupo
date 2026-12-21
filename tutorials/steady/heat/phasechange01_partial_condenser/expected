@@ -25,6 +25,6 @@ kpi     condenser              vf_in            1                1e-4
 boundary global                 H_feeds_kW       2128.54189855    1e-4
 boundary global                 Q_boundary_kW    -624.169998788   1e-4
 boundary global                 H_products_kW    1504.37189976    1e-4
-boundary global                 residual_kW      2.27373675443e-13 abs:0.006305
+boundary global                 residual_kW      2.27373675443e-13 abs:0.006242
 boundary global                 noBoundary       false            exact
 boundary global                 residual_denom_kW 624.169998788    1e-4

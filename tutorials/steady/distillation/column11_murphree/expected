@@ -41,7 +41,7 @@ stream  feed                   T                370              1e-4
 boundary global                 H_feeds_kW       1783.25430017    1e-4
 boundary global                 Q_boundary_kW    -630.14080663    1e-4
 boundary global                 H_products_kW    1153.11349354    1e-4
-boundary global                 residual_kW      0                abs:0.02023
+boundary global                 residual_kW      0                abs:0.02002
 kpi     column11               Q_condensate_m3_s 0.00406661248453 1e-4
 kpi     column11               diameter_rectifying 1.2199366417     1e-4
 kpi     column11               diameter_stripping 0.963652534061   1e-4
