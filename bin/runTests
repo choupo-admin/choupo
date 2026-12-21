@@ -6141,6 +6141,31 @@ PYEOF
     fi
     rm -f /tmp/pkgin.$$
 
+    # heat wire crossing gate (2026-12-20, C1008): a heat wire whose giver is
+    # colder than its taker violates the second law, and the run says so.
+    if gate_exec "$ROOT/bin/curate/check_heat_wire_crossing.py" > /tmp/hwire.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "heat-wire-crossing-gate" "$(gate_claim check_heat_wire_crossing /tmp/hwire.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_heat_wire_crossing.py)\n" "heat-wire-crossing-gate"
+        cat /tmp/hwire.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/hwire.$$
+
+    # flash Gibbs hull gate (2026-12-20, C1002): every catalogued binary and a
+    # sample of ternaries, flashed and held to the least Gibbs energy computed
+    # without the flash (a convex hull on a grid).  About 75 s.
+    if gate_exec "$ROOT/bin/curate/check_flash_gibbs_hull.py" > /tmp/fhull.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "flash-gibbs-hull-gate" "$(gate_claim check_flash_gibbs_hull /tmp/fhull.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_flash_gibbs_hull.py)\n" "flash-gibbs-hull-gate"
+        cat /tmp/fhull.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/fhull.$$
+
     # newton-globalisation gate (2026-11-08, DEV.md 4c C245 slice 1).  The
     # multivariate Newton has a declared globalisation contract (typX, bounds,
     # maxStep, Armijo + Levenberg-Marquardt) whose defaults leave every

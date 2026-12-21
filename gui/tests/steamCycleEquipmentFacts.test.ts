@@ -158,7 +158,7 @@ describe("the gas-flow floor (R4)", () => {
     expect(near(o[0]!.value, 1.74 * W, 1e-9)).toBe(true);
     expect(near(o.reduce((s, x) => s + x.value, 0), 2 * W, 1e-9)).toBe(true);
   });
-  it("the crossed exhibit is the one recorded row below the feedwater, labelled, and the engine says nothing", () => {
+  it("the crossed exhibit is the one recorded row below the feedwater, labelled, and the engine's second-law line reports it", () => {
     const c = crossedExhibit();
     expect(c.label).toMatch(/CROSSED/);
     expect(c.label).toMatch(/C1008/);
@@ -166,7 +166,7 @@ describe("the gas-flow floor (R4)", () => {
     expect(c.row.rc).toBe(0);
     expect(c.row.stack_above_feedwater).toBe(false);
     expect(c.row.stack_T_K).toBeLessThan(FEEDWATER_T_K);
-    expect(c.row.laws.secondLaw).toBe("HOLDS");
+    expect(c.row.laws.secondLaw).toBe("VIOLATES");
     expect(c.row.laws.energy).toBe("HOLDS");
     expect(GAS_GRID_PER_WATER).not.toContain(c.row.gas_per_water);
   });

@@ -13,7 +13,7 @@ stream  hotShell               T                330              1e-4
 kpi     hx                     C_cold           167171.080792    1e-4
 kpi     hx                     C_hot            125439.402417    1e-4
 kpi     hx                     C_r              0.750365444927   1e-4
-kpi     hx                     H_closure_gap_kW -1.59388946486e-10 abs:1.847e-05
+kpi     hx                     H_closure_gap_kW -1.59388946486e-10 abs:1.844e-05
 kpi     hx                     LMTD             17.064071202     1e-4
 kpi     hx                     NTU              0.958192906115   1e-4
 kpi     hx                     Nu_shell         195.17471154     1e-4

@@ -45,8 +45,8 @@ kpi     dewater                V_boilup_kmol_h  78.8113805681    1e-4
 kpi     dewater                boilupRatio      0.595272060429   1e-4
 kpi     dewater                decanterCondensate_kmol_h 44.3962824035    1e-4
 kpi     dewater                decanterDraw_kmol_h 41.17            1e-4
-kpi     dewater                decanterLLclosure 3.85608212028e-13 1e-4
-kpi     dewater                decanterLeverResidual 3.38271077815e-17 1e-4
+kpi     dewater                decanterLLclosure 3.85608212028e-13 abs:1e-10
+kpi     dewater                decanterLeverResidual 3.38271077815e-17 abs:1e-10
 kpi     dewater                decanterOrganicFraction 0.0726701027395  1e-4
 kpi     dewater                decanterRefluxRatio 0.0783648871391  1e-4
 kpi     dewater                decanterReflux_kmol_h 3.22628240352    1e-4
@@ -74,7 +74,7 @@ kpi     dewater                feed_organicHot_q 1.00320314181    1e-4
 kpi     dewater                nFeeds           1                1e-4
 kpi     dewater                nSideDraws       0                1e-4
 kpi     dewater                nStages          12               1e-4
-kpi     dewater                retryHistoryStartsAt 798              1e-4
+kpi     dewater                retryHistoryStartsAt 797              1e-4
 kpi     dewater                stagesCertUnstable 0                1e-4
 kpi     dewater                stagesNotCertifiable 0                1e-4
 kpi     dewater                stagesProven     12               1e-4

@@ -88,12 +88,14 @@ describe("(b) the arithmetic", () => {
     expect(hi.stack_T_K).toBeGreaterThan(lo.stack_T_K);
     expect(gapAtBoiling(hi)).toBeGreaterThan(gapAtBoiling(lo));
   });
-  it("a crossed row is not a boiler; every offered row is; the engine's laws hold on both", () => {
+  it("a crossed row is not a boiler; every offered row is; the engine's second-law line reports the crossed one", () => {
     for (const g of GAS_VALUES) expect(isBoiler(boilerRow(g)!)).toBe(true);
     const x = crossedRow();
     expect(isBoiler(x)).toBe(false);
     expect(stackMarginK(x)).toBeLessThan(0);
-    expect(Object.values(x.laws).every((v) => v === "HOLDS")).toBe(true);
+    expect(x.laws.secondLaw).toBe("VIOLATES");
+    expect(x.laws.mass).toBe("HOLDS"); expect(x.laws.energy).toBe("HOLDS");
+    for (const g of GAS_VALUES) expect(Object.values(boilerRow(g)!.laws).every((v) => v === "HOLDS")).toBe(true);
     expect(CROSSED_SENTENCE).toContain("not a boiler");
   });
   it("the chain at rankine05's feedwater equals that case's golden boiler duty (R9)", () => {
@@ -159,7 +161,7 @@ describe("(c) the quiz and the predictions", () => {
     expect(by["se-latent-row"]).toBe("the row Q_latent_kW");
     expect(by["se-water-duties"]).toBe("they stay the same");
     expect(by["se-stack"]).toBe("it rises");
-    expect(by["se-crossed"]).toBe("every law holds although the gas leaves colder than the water enters");
+    expect(by["se-crossed"]).toBe("the second-law line of the heat wire reads VIOLATES and the run exits 0");
     expect(by["se-controlling"]).toBe("coolant side");
     expect(by["se-warm-coolant"]).toBe("more of the feed is left uncondensed");
     expect(by["se-air-zone"]).toBe(`about ${Math.round(zoneReduction(condenser03Row(SHIPPED_AIR)!))} times`);

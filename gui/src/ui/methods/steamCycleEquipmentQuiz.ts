@@ -48,9 +48,9 @@ export function steamEquipmentQuiz(): QuizQuestion[] {
   const q4 = { options: ["it rises", "it stays the same", "it falls"], correct: hi.stack_T_K > lo.stack_T_K + 1e-9 ? 0 : hi.stack_T_K < lo.stack_T_K - 1e-9 ? 2 : 1 };
 
   const cr = crossedRow();
-  const allHold = Object.values(cr.laws).every((v) => v === "HOLDS");
-  const q5 = place(allHold && !isBoiler(cr) ? "every law holds although the gas leaves colder than the water enters" : "a law reports the crossing",
-    ["the second law is reported as violated", "the run stops with a message that names the crossing"], 2);
+  const reported = cr.laws.secondLaw === "VIOLATES" && !isBoiler(cr);
+  const q5 = place(reported ? "the second-law line of the heat wire reads VIOLATES and the run exits 0" : "every law holds although the gas leaves colder than the water enters",
+    ["every law holds and the run says nothing", "the run stops with a message that names the crossing"], 2);
 
   const c = condenser02Row(SHIPPED_COOLANT_K)!;
   const q6 = { options: (["R_film", "R_wall", "R_coolant"] as const).map((k) => RESISTANCE_WORDS[k]), correct: (["R_film", "R_wall", "R_coolant"] as const).indexOf(controllingOf(c)) };
@@ -90,7 +90,7 @@ export function steamEquipmentQuiz(): QuizQuestion[] {
     { id: "se-stack", steps: [3], q: "Over the same change of the gas flow, what does the stack temperature do?", ...q4,
       feedback: "The gas gives the same heat to the water at every flow, so a larger flow leaves the economiser hotter: the stack temperature is a first-law result of the run." },
     { id: "se-crossed", steps: [4, 11], q: "At the recorded gas flow below the floor the stack is colder than the feedwater.  What does the engine report?", ...q5,
-      feedback: "Mass, elements, energy and the second-law ledger each judge a unit alone and hold; no row compares the two ends of a heat wire.  The page's sentence comes from comparing two engine temperatures." },
+      feedback: "Mass, elements, energy and exergy hold; the second-law line of the heat wire, judged at the temperatures of its two ends, reads VIOLATES, and the run still exits 0.  The page's own sentence comes from comparing the same two engine temperatures." },
     { id: "se-controlling", steps: [5], q: "At the shipped coolant coefficient and temperature, which resistance of the surface condenser is the largest?", ...q6,
       feedback: "The three resistances are rows of the run; the engine's own code for the controlling one agrees with the largest row." },
     { id: "se-warm-coolant", steps: [6], q: "The cooling water is warmed from the shipped temperature to the warmest recorded one at the same bundle and pressure.  What happens to the steam leaving the bundle?", ...q7,

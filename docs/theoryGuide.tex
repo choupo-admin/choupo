@@ -7018,6 +7018,53 @@ that a unit converged to $10^{-6}$ leaves in a difference of entropy
 flows.  A sector or plant row sums its members; it is not judged while
 one of its members is not.
 
+\paragraph{A heat wire is judged on temperatures.}
+\label{sec:heat-wire-crossing}
+A heat wire carries a duty $\dot Q$ from one unit (the giver, $h$) to
+another (the taker, $c$).  The balance above judges each end alone, so it
+cannot see a giver colder than its taker.  Each wire therefore has its own
+row, judged at the two ends of a counter-current exchange:
+\begin{align}
+  T_{h,\mathrm{in}} - T_{c,\mathrm{out}} \ge 0, \qquad
+  T_{h,\mathrm{out}} - T_{c,\mathrm{in}} \ge 0
+  \label{eq:heat-wire-ends}
+\end{align}
+(within 0.01~K).  Both are necessary in \emph{every} arrangement: no
+giver can be cooled below the coldest point of its taker, and no taker can be
+heated above the hottest point of its giver.  A wire that breaks one
+VIOLATES the law whether or not an arrangement is declared.  When the ends
+hold but the giver leaves colder than the taker leaves
+($T_{h,\mathrm{out}} < T_{c,\mathrm{out}}$), the exchange is possible
+counter-current only: the row holds and says so.  A wire that declares
+\code{arrangement coCurrent;} is judged on
+$T_{h,\mathrm{in}} \ge T_{c,\mathrm{in}}$ and
+$T_{h,\mathrm{out}} \ge T_{c,\mathrm{out}}$.
+
+In that counter-current case the temperatures can also cross \emph{between}
+the ends, first where a pure fluid starts to boil or to condense.  The ledger
+then follows both temperatures along the duty, from the package's enthalpy at
+constant pressure, and the smallest difference must not be negative.  It does so where
+each side is a pure fluid or keeps one phase; for a mixture that changes
+phase the row says that the inside was not checked.
+
+The entropy made by the pair,
+$\Delta\dot S_h + \Delta\dot S_c$, is printed beside and is \emph{not} the
+test: it is a sum over the whole exchange, and a wide difference at one end
+pays for a crossing at the other.  With 1.39~mol/s of flue gas against
+1~mol/s of water at 80~bar, the gas leaves the economiser at 369.3~K, below
+the 378.15~K at which the water enters, and the pair still makes
+$+3.58$~W/K.
+
+A column's condenser gives heat between the top-tray temperature and the
+distillate's; its reboiler takes heat at the bottom temperature; a
+\code{cstr} exchanges at its one temperature.  A unit that does not publish
+where its heat is exchanged, a wire that is not the whole duty of its unit,
+and a unit whose pressure changes by more than 5\,\% are NOT\_JUDGED by name,
+unless the known temperatures already decide.  The test says that the exchange
+is possible, not that an exchanger of a given area can do it.  Source:
+\code{src/reporting/HeatWireLedger.cpp}; numbers:
+\code{reports/balances/heatWires.csv}.
+
 \paragraph{The mass, element and energy rows are copied, never re-judged.}
 Each binary takes its own conservation decision, with its own band and
 scope, and stamps it when it takes it; one writer
@@ -15468,22 +15515,24 @@ fit-consistency only).  Hydrogen is a mixed-solvent Henry solute over aniline,
 water and nitrobenzene (Section~\ref{sec:henry-mixed}).  Its records H$_2$--aniline
 and H$_2$--nitrobenzene come from Srebniak et al.~\cite{Srebniak2017}, and
 H$_2$--water from the Sander compilation.  This is what puts the dissolved hydrogen
-where it goes: 0.045~kmol\,h$^{-1}$ in the organic layer at 2.9\,bar, of which
-the degasser vents 0.032.  The rest (0.014) rides the dewatering column overhead
+where it goes: 0.041~kmol\,h$^{-1}$ in the organic layer at 2.9\,bar, of which
+the degasser vents 0.028.  The rest (0.014) rides the dewatering column overhead
 and leaves in the decanter's water draw, since the decanter has no vent.  The
-separator is a VL drum and an LL boot at the same $T$ and $P$.  The one-step
-VLLE flash on a 95\,\% hydrogen feed did not verify, and the run announces it.
+separator is one three-phase flash.  On a 95\,\% hydrogen feed the general
+search finds no state, so the flash starts from the vapour--liquid answer,
+splits its liquid and brings the three phases to equal fugacities
+(Section~\ref{sec:flash-gibbs-descent}); the run announces it.
 The dewatering column's draw is set by the water balance.  The finishing
 column, at 0.4\,bar the lowest pressure whose whole profile lies inside
 aniline's fitted Antoine window, sends the aniline overhead and the
 nitrobenzene to a 0.5~kmol\,h$^{-1}$ bottoms.
 
 \paragraph{What the plant prints, and what rests on no measurement.}
-The product is 131.61~kmol\,h$^{-1}$ at 99.958\,\% aniline, with 423~ppm water
+The product is 131.61~kmol\,h$^{-1}$ at 99.958\,\% aniline, with 421~ppm water
 and 0.7~ppm nitrobenzene by mass, against the specification's 99.9\,\%,
 500~ppm and 2~ppm.  The run also prints the H$_2$ make-up (418.56~kmol\,h$^{-1}$),
 the aniline lost to the waste water (1.60\,\% of the make, not recovered) and
-the closures: elements exact, and energy $-0.07$~kW on 151\,836~kW exchanged.
+the closures: elements exact, and energy $-0.30$~kW on 151\,275~kW exchanged.
 Several inputs are announced rather than measured:
 (i)~the nitrobenzene pairs are IDEAL (no primary pair in hand), so the 2~ppm
 comparison is not a prediction;
@@ -23616,7 +23665,7 @@ is a mixed-integer nonlinear program,
 \begin{equation}
   \min_{x,\,y}\; f(x, y)\quad\text{subject to}\quad g(x, y)\le 0,\qquad
   x_{\mathrm{lo}}\le x\le x_{\mathrm{hi}},\qquad y\in\mathbb{Z}^{p},
-  \label{eq:minlp}
+  \label{eq:minlp-class}
 \end{equation}
 with $x$ the continuous decisions (a reflux ratio, a distillate rate) and $y$
 the $p$ integer ones.  An integer of a column is a count of equations: a
@@ -23630,21 +23679,29 @@ model: it solves a larger, different problem, the share superstructure of
 Section~\ref{sec:column-relaxation}, whose integer vertices are the ordinary
 columns \cite{Kraemer2009}.
 
-\paragraph{How the engine searches.}  Four routes, each with its own end:
+\paragraph{How the engine searches.}  Five routes, each with its own end:
 \begin{itemize}
 \item \emph{Exhaustive enumeration.}  A variable declared \code{integer;}
   under \code{sqp}, \code{interiorPoint} or \code{nelderMead} is enumerated:
   one whole inner optimisation per value, each on a unit built again from the
-  case, the full table printed.  One integer variable is taken; the engine
-  stops by name on a second (\code{OptimizationDriver.cpp}, the routine
-  \code{runIntegerEnumeration}).  With $p$ variables of $v$ values the product
-  would cost $v^{p}$ inner optimisations.
+  case, the full table printed.  Two or more such variables are searched
+  together (Section~\ref{sec:integer-search}): every combination with
+  \code{integerSearch exhaustive}, or with \code{auto} when the box holds at
+  most \code{enumerateUpTo} combinations.  With $p$ variables of $v$ values
+  that costs $v^{p}$ inner optimisations.
+\item \emph{A neighbourhood of combinations.}  With \code{integerSearch
+  neighbourhood} (\code{auto} on a larger box) the same methods move from a
+  combination to its best neighbour, each one a whole inner optimisation, and
+  end when none that differs by one in one or two integers is better
+  (Section~\ref{sec:integer-search}).
 \item \emph{A neighbourhood on the integer lattice.}  \code{method mads}
   takes any number of integer variables beside continuous ones; the mesh and
   the frame of an integer have a floor of one (Section~\ref{sec:mads-int}).
   On an all-integer problem the run stops when one poll at that floor fails.
   A poll is a set of directions and not the list of the $3^{p}-1$ lattice
-  neighbours, so the stop states that this poll failed.
+  neighbours, so before it stops the engine also tries one unit up and down
+  along each integer.  A better point may still stand where two integers
+  change together.
 \item \emph{Relaxation, then rounding to neighbours.}  \code{method
   columnRelaxation} solves the relaxed problem and then the ordinary columns
   of the neighbourhood of
@@ -23665,10 +23722,12 @@ with the combined penalty function and outer-approximation method of
 strength.  (i) A \emph{global} optimum needs the integer space exhausted with
 each continuous subproblem solved to its own global optimum, or a bounding
 method on a convex problem; the MESH equations are nonconvex, so the
-enumeration states the best of the local optima the inner method found, one
-per value, all on the table.  (ii) A \emph{local} optimum within a declared
-integer neighbourhood: the stop of MADS at its floor, or the best row of the
-columns the relaxation ran.  (iii) A \emph{feasible} design, its balances
+enumeration and the exhaustive integer search state the best of the local
+optima the inner method found, one per combination, all on the table.
+(ii) A \emph{local} optimum within a declared integer neighbourhood: the end of the neighbourhood search, the stop of MADS
+at its floor, or the best row of the columns the relaxation ran.  The integer
+search prints which of the two it proved, every combination or only the
+neighbours.  (iii) A \emph{feasible} design, its balances
 closed and its replay identical to its table row, which every run checks,
 pass or fail.  The relaxed value is a lower bound on the integer optimum only
 if the relaxed problem was solved to its global optimum; the run prints that
@@ -23689,12 +23748,14 @@ positions for each feed, $N=3,\dots,39$, so the posed problem holds
 \end{equation}
 ordinary columns, against $2+38+37+37=114$ continuous variables of the
 relaxation.  A fractional relaxed count gives a neighbourhood of
-$4\times 3\times 3=36$ columns, 72 continuous optimisations.  When the best
-of them has the lowest stage count visited, the search has ended on the edge
-of what it tried, and nothing in the run speaks for the counts below; in that
-case the best column has 26 stages with the counts 24 to 27 visited, so its
-best lies inside the visited counts and the statement is about those counts
-only.  A stage count written with a fraction in a case
+$4\times 3\times 3=36$ columns, two starts each.  In that case the counts are
+24 to 27.  None of the nine 25-stage columns meets the purities within the
+bound on the reflux ratio, so the nine 24-stage columns are skipped, 27 columns are run
+and the best has 26 stages.  That the skipped columns are infeasible is the
+assumption of paragraph~\ref{sec:column-relaxation-neighbourhood}, not a
+result; nothing in the run speaks for the counts above 27.
+
+A stage count written with a fraction in a case
 (\code{nStages 12.5}) is read by its whole part by the engine of this tree,
 in silence; the EduTool \code{optimizers} shows the recorded run.
 
@@ -24294,8 +24355,11 @@ simulation failed has an \emph{unknown} value, not a bad one, and the run counts
 those beside its claim.
 
 \emph{Measured.}  On the column of \code{optim17} (stages 10 to 34, feed stage 3
-to 24, reflux), the neighbourhood search solved 68 of the 550 combinations and
-ended at 18 stages with the feed on 9, the design found by solving all 550.  On a
+to 24, reflux), the neighbourhood search tried 68 of the 550 combinations and
+ended at 18 stages with the feed on 9, the design found by trying all 550.  Of
+the 550, 284 were solved, 89 ended infeasible and 177 gave no state; 120 of
+these put the feed on the last stage or below it, where a column cannot be
+built, and the value of the other 57 is unknown.  On a
 pressure vessel with two plate thicknesses in sixteenths of an inch (9801
 combinations) it reached the global optimum, proved to be 6059.7143
 \cite{YangPressureVessel2013}, in 71 subproblems (\code{check\_optimisation\_answers}).  MADS needs fewer simulations there (369
@@ -27270,6 +27334,45 @@ Stability is the tangent-plane test's question
 ed.\ (2007), ch.~10 (successive substitution, its rate near the critical
 point, second-order finish); Whitson \& Michelsen, \emph{Fluid Phase
 Equilib.}\ 53 (1989) 51 (the negative flash).
+
+\subsection{The state of lowest Gibbs energy}
+\label{sec:flash-gibbs-descent}
+
+Equal fugacities hold at every stationary point of the Gibbs energy, and a
+strongly non-ideal liquid has several.  Water and benzene at 101\,325~Pa and
+343~K have the right state (vapour over a water-rich liquid) and a $K$-value
+iteration that can cross the miscibility gap, collapse to one phase and stop
+there, all balances closed.  Over an ideal-gas vapour, with $l_i$ the liquid
+amounts per mole of feed and $v_i = z_i - l_i$,
+\begin{equation}
+  \frac{G}{RT} = \sum_i l_i\left(\ln x_i + \ln K_i(\vec{x})\right) + \sum_i v_i \ln y_i ,
+  \qquad
+  \frac{\partial (G/RT)}{\partial l_i} = \ln x_i + \ln K_i - \ln y_i ,
+\end{equation}
+referred to the pure ideal gases at $(T,P)$; the Gibbs--Duhem equation removes
+the derivatives of $\ln\gamma$ from the gradient.  At $K$ frozen, the
+Rachford--Rice state minimises a convex function that has this same gradient at
+the current point.  The step towards it therefore lowers $G$, and is halved until
+it does: the iteration cannot end higher than it began~\cite{Michelsen}.  Two
+liquids are the same problem with $K_i = \gamma_i(\vec{x}^\alpha)/\gamma_i(\vec{x}^\beta)$.
+
+The flash runs the descent from a liquid nearly pure in each component and keeps
+the lowest state found, one phase included.  A unit's final answer is replaced,
+with an announcement, when the descent holds a lower one; a search that found
+nothing takes the descent's state.  A vapour--liquid answer whose liquid would
+split in two is published with a warning: \code{phaseSet VL} looks for one
+liquid.  The starts are finite in number, so this is a search and not a proof.  A
+three-phase search that finds nothing is asked through its narrower questions:
+vapour and one liquid, the split of that liquid, then successive substitution on
+the two sets of $K$ with the fractions from the two-variable Rachford--Rice
+problem, a convex minimisation; both liquids must pass the stability test.
+It is asked only of an ideal-gas vapour without association and of components
+with a vapour-pressure curve.
+
+The check \code{check\_flash\_gibbs\_hull.py} compares the published states with a
+minimum found without iterating: the lower convex hull of $G(x)$ on a fixed grid
+for every catalogued binary, and the tangent plane on a triangular grid for
+ternaries.
 
 \subsection{The verdict of a bubble or dew point}
 \label{sec:saturation-equation-residual}
@@ -40647,11 +40750,13 @@ temperature (a first-law result), and compares the last with the feedwater,
   T_\mathrm{stack}\ge T_\mathrm{fw},
   \label{eq:steam-equip-stack}
 \end{equation}
-because the engine's second-law ledger judges each unit alone, on the
-declared duty at the unit's stream temperature
-(\file{src/reporting/SecondLawLedger.cpp}, lines 215--217), and a heat wire
-carries no test of its two end temperatures: a gas that leaves colder than the
-water enters passes every law.  The page therefore shows the one recorded crossed
+because a gas that leaves colder than the water enters is heat carried from cold
+to hot.  Since the landing of lote~45 the engine's second-law ledger has a line
+for each heat wire, judged at the temperatures of its two ends and, inside, at
+the point where the water starts to boil; it reads VIOLATES when the gas is
+colder than the water in any arrangement, and the run still exits 0.  (Before
+that line, a crossed wire passed every law, because each unit was judged alone.)
+The page shows the one recorded crossed
 row as a labelled exhibit, writes its own sentence from two engine temperatures,
 and stops its gas-flow knob at the lowest recorded value that keeps the stack at
 or above the feedwater.  The chain is also held to a single-boiler case: at the
@@ -40717,7 +40822,7 @@ O$_2$ at 1500~K) takes 295.3~MW in three sections of 21.7, 49.7 and 28.6~\% of t
 146.9~MW of which 144.2~MW is latent; the gas leaves at 461.07~K and, leaving the
 evaporator section at 776.7~K, is 208.6~K above the drum's 568.16~K.  Below
 1.4 mol of gas per mol of water the stack falls under the feedwater: the recorded row
-at 1.3 leaves at 281.3~K and every law still holds.  The surface condenser at 0.1~bar (saturation
+at 1.3 leaves at 281.3~K and the second-law line of the heat wire reads VIOLATES.  The surface condenser at 0.1~bar (saturation
 318.96~K) and a coolant at 293.15~K has $U=3477$~W/(m$^2$\,K), the coolant side
 controlling ($R_\mathrm{cool}=1.488\times10^{-4}$ against $R_\mathrm{film}=0.952\times10^{-4}$
 and $R_\mathrm{wall}=0.436\times10^{-4}$~m$^2$\,K/W), a duty of 239.2~MW and a vapour fraction

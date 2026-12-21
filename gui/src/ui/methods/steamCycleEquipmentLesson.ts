@@ -100,12 +100,14 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "A diagram the engine cannot yet call wrong",
+    title: "A diagram the engine calls wrong",
     body: "Lower the gas flow far enough and the gas leaves the economiser colder than the water that the economiser heats "
-      + "enters.  The heat has then crossed from a cold gas to a warmer water.  Mass, elements and energy hold, the second-law "
-      + "ledger holds, and the run exits clean, because each unit is judged alone and a heat wire carries no temperature "
-      + "test.  The recorded crossed row below is shown for that reason, as an exhibit labelled by the page.  The page makes the "
-      + "test itself, on two engine temperatures: a stack below the feedwater is not a boiler, and the knob stops at the "
+      + "enters.  The heat has then crossed from a cold gas to a warmer water.  Mass, elements and energy hold and the run "
+      + "exits with code zero, but the engine's second-law line for the heat wire reads VIOLATES: it judges the wire at the temperatures of its "
+      + "two ends and, inside, at the point where the water starts to boil, and it violates when the gas is colder than the water in "
+      + "any arrangement.  (Before the engine had that line, every law held and the run said nothing; the recorded row was then "
+      + "the page's exhibit of what the checks missed.)  The page keeps the row as an exhibit, labelled, and makes the same "
+      + "test on two engine temperatures: a stack below the feedwater is not a boiler, and the knob stops at the "
       + "lowest recorded gas flow that keeps the stack at or above the feedwater.  The same page also holds the chain to a "
       + "published single-boiler case: at the feedwater temperature of the steam-cycle case the three water duties add up to that "
       + "case's own boiler duty.",
@@ -115,7 +117,7 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       { sym: "T_\\mathrm{fw}", means: "Temperature of the feedwater entering the economiser, the case's input.", unit: "K" },
     ],
     note: "The condition is the page's comparison of two rows, a necessary condition for a boiler and not a rating; the engine's "
-      + "own test on the temperatures of a heat wire is an open engine request (E2).",
+      + "second-law line of a heat wire (once the open engine request E2) reports the same crossing.",
   },
   {
     n: 5,
@@ -256,8 +258,8 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       + "ledger.  The table lists the verdict of each law on each case from the recorded run.  Three cases hold every "
       + "law.  The deaerator's energy verdict is NOT_JUDGED by construction: neither the mixer nor the adiabatic flash declares "
       + "a duty, so the engine forms its energy verdict from the global energy boundary alone and prints NOT_JUDGED for the units.  "
-      + "The crossed boiler row holds every law as well, which is the point of step four: the checks the engine has are not "
-      + "the check a boiler needs.",
+      + "The crossed boiler row holds mass, elements, energy and exergy but its second-law line reads VIOLATES, which is the "
+      + "line of the heat wire the engine gained after this chapter was designed (step four).",
     note: "NOT_JUDGED is the engine's word for a verdict it cannot form; it is not a pass.",
   },
 ];
@@ -300,11 +302,12 @@ export const STEAM_EQUIPMENT_LIMITS: readonly { id: string; title: string; body:
   },
   {
     id: "crossing",
-    title: "A crossed heat wire is judged by the page, not by the engine",
-    body: "The engine's second-law ledger judges each unit alone, so a gas that leaves colder than the water it heats passes "
-      + "every law (open engine request E2).  The page's sentence comes from a comparison of two engine temperatures, the knob "
-      + "stops at the lowest recorded gas flow that keeps the stack at or above the feedwater, and the one crossed row is "
-      + "an exhibit.",
+    title: "A crossed heat wire: the engine and the page agree",
+    body: "The engine's second-law ledger has a line for each heat wire, judged at the temperatures of its ends and where the water "
+      + "starts to boil, so a gas that leaves colder than the water it heats is reported VIOLATES (once an open engine request, E2).  Still open: "
+      + "two consumers on one output each receive the whole duty.  The page's sentence still comes from a comparison of "
+      + "two engine temperatures, the knob stops at the lowest recorded gas flow that keeps the stack at or above the feedwater, "
+      + "and the one crossed row is an exhibit.",
   },
   {
     id: "condenser-pressure",

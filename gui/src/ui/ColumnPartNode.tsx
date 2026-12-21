@@ -9,12 +9,13 @@
  * engine published in `columnParts`: the condenser zones as consecutive
  * exchangers when there are several, the phase of the overhead and condensate
  * (two liquids drawn as one liquid colour, named, never a colour the solver did
- * not give).  The reboiler's streams are not published yet, so it shows its
- * utility and no stream: nothing is invented.
+ * not give).  The reboiler names the phases of its sump liquid and boil-up where
+ * the run publishes them, else its utility only: nothing is invented.
  */
 import { Handle, Position, type NodeProps } from "@xyflow/react";
 import { useComputedColorScheme } from "@mantine/core";
 import { useStore } from "../state/store.js";
+import { ColumnPartLink } from "./ColumnPartLink.js";
 import { columnTopView } from "../case/columnPartsView.js";
 import { PHASE_LABEL, phaseColor as phaseColorFor } from "./plotting/palette.js";
 
@@ -39,7 +40,9 @@ export function ColumnPartNode({ data, selected }: NodeProps) {
       background: "var(--mantine-color-body)",
     }}>
       <div style={{ padding: "2px 6px", fontWeight: 700 }}>
-        {part}{part === "condenser" && zones[0]?.variant ? ` · ${zones[0].variant}` : ""}
+        <ColumnPartLink unit={ownerUnit} part={part}>
+          {part}{part === "condenser" && zones[0]?.variant ? ` · ${zones[0].variant}` : ""}
+        </ColumnPartLink>
       </div>
       {part === "condenser" && zones.length > 1 && zones.map((z, i) => (
         <div key={z.tag + i} data-testid={`zone-${i}`}
@@ -52,7 +55,8 @@ export function ColumnPartNode({ data, selected }: NodeProps) {
       )}
       {part === "reboiler" && (
         <div style={{ padding: "1px 6px", borderTop: `1px solid ${colour}` }}>
-          {view?.reboiler ? "streams not published" : "utility only"}
+          {view?.phases["sumpLiquid"] && view.phases["boilup"]
+            ? `${label(view.phases["sumpLiquid"])} in → ${label(view.phases["boilup"])} out` : "utility only"}
         </div>
       )}
       <Handle id="duty" type="target" position={Position.Left} isConnectable={false} style={h} />

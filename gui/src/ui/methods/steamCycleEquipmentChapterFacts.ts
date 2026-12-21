@@ -85,7 +85,7 @@ export function stackMarginK(row: BoilerRow): number {
 export function isBoiler(row: BoilerRow): boolean {
   return stackMarginK(row) >= 0;
 }
-/** The page's own sentence for a crossed row (decision R4); the engine says nothing, every law holds. */
+/** The page's own sentence for a crossed row (decision R4); the engine's second-law line of a heat wire reports it (lote 45). */
 export const CROSSED_SENTENCE = "the gas leaves colder than the water enters: not a boiler";
 export function crossedRow(): BoilerRow { return crossedExhibit().row; }
 

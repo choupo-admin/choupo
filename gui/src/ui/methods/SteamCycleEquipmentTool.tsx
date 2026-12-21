@@ -261,7 +261,7 @@ function CrossedCard({ k }: { k: Knobs }): JSX.Element {
             {[{ id: "knob", row: r }, { id: "crossed", row: x }].map(({ id, row }) => (
               <Table.Tr key={id} data-row={id}>
                 <Table.Td>{id === "knob" ? "the knob's row" : "crossed exhibit"}</Table.Td><Table.Td>{row.gas_per_water}</Table.Td><Table.Td>{g4(row.stack_T_K)}</Table.Td><Table.Td>{g4(row.feedwater_T_K)}</Table.Td><Table.Td>{g4(stackMarginK(row))}</Table.Td>
-                <Table.Td>{Object.values(row.laws).every((v) => v === "HOLDS") ? "every law HOLDS" : "a law differs"}</Table.Td>
+                <Table.Td>{Object.values(row.laws).every((v) => v === "HOLDS") ? "every law HOLDS" : "a law VIOLATES"}</Table.Td>
                 <Table.Td data-verdict={id}>{isBoiler(row) ? "a boiler" : CROSSED_SENTENCE}</Table.Td>
               </Table.Tr>))}
           </Table.Tbody>

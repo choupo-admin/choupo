@@ -62,7 +62,7 @@
   "boiler.tq": "T-Q points, cold end first: Q is the running sum of the section duties (economiser Q_kW; + evaporator Q_sensible_kW to the drum temperature; + the evaporator Q_kW to saturated vapour; + superheater Q_kW); T are the sections' T_in/T_out/Tsat and the gas heaters' T_in/T_out rows; the gas line has a point at each section boundary only",
   "boiler.floor_gas_per_water": "bisection on the engine's own stack temperature at 0/flueHot scaled in the case's fractions (moles of gas per mole of water, the water at WATER_MOL_S = 100 kg/s): smallest ratio with stack T >= feedwater T",
   "boiler.knob_floor_gas_per_water": "the first grid step (0.1 mol of gas per mol of water) at or above floor_gas_per_water; no row below it is offered as a knob value (R4)",
-  "boiler.crossedExhibit": "ONE row below the floor, recorded as the engine ran it (exit 0, laws as printed): the exhibit of what the engine does not yet catch (C1008)",
+  "boiler.crossedExhibit": "ONE row below the floor, recorded as the engine ran it (exit 0, laws as printed): the exhibit of what the engine now catches (C1008, lote 45: the second-law line of a heat wire)",
   "boiler.rankine05": "the same chain at the feedwater temperature of rankine05's golden (kpi boiler T_in) and 80 bar, gas 1.5 mol per mol of water; water_Q_kW / water_mol_s (per mol/s of water) equals rankine05's golden boiler Q_kW, which runs 1 mol/s (a test); both workarounds (subcool 5 K, saturatedVapour evaporator) leave with C1007",
   "condenser02.rows": "unit KPIs of `condenser` (Q_kW, Q_UAdT_kW, Q_capacity_kW, U_overall, h_condensation, R_film, R_wall, R_coolant, T_wall, Tsat, dT_film, area, controllingResistanceCode); resistance_shares = R_i / (R_film + R_wall + R_coolant) of the same run; a refused run keeps rc and the engine's sentence",
   "condenser03.rows": "stream rows F and composition (flows = F x mole fraction, kmol/s); steam_per_mole_air = water flow / (O2 + N2 + CO2 flow) of the SAME stream; O2_ug_per_kg = x_O2 x MW_O2 / (F_mass / F) x 1e9 (R10: divided here, live runs show mole fractions)",
@@ -2356,7 +2356,7 @@
    }
   },
   "crossedExhibit": {
-   "label": "CROSSED: the stack leaves below the feedwater; the engine exits 0 and says nothing (C1008, R3/R4)",
+   "label": "CROSSED: the stack leaves below the feedwater; the engine exits 0 and its second-law line for the heat wire VIOLATES (C1008, lote 45)",
    "row": {
     "gas_per_water": 1.3,
     "feedwater_T_K": 378.15,
@@ -2484,7 +2484,7 @@
      "mass": "HOLDS",
      "elements": "HOLDS",
      "energy": "HOLDS",
-     "secondLaw": "HOLDS",
+     "secondLaw": "VIOLATES",
      "exergy": "HOLDS"
     },
     "engine_energy_residual_kW": -0.001477,

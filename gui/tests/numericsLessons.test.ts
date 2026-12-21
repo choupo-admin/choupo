@@ -299,7 +299,7 @@ describe("the three tools are registered and shelved", () => {
       [...ids.filter((i) => i !== "least-squares"), "element-potential",
         "linear-algebra-without-pain",
         "relaxation", "stiff-chemistry", "optimizers", "quasi-newton", "interior-point",
-        "equations-to-result"].sort());
+        "equations-to-result", "global-optimisation"].sort());   //  `global-optimisation` (C1012 S4, 2026-12-21)
   });
 
   it("each names a REAL label in the Theory Guide", () => {
@@ -396,38 +396,38 @@ describe("every file:line these pages cite into the engine resolves", () => {
     ["src/solver/Wegstein.H", 74, "qMin = -5.0"],
     ["src/solver/Wegstein.H", 98, "per-component q values"],
     // --- Wegstein: how the flowsheet drives it
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3792, "Wegstein"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3802, "Wegstein"],
     //  the relaxation lesson (C246): the knob, the update, the Newton contract
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3632, "recycleRelaxation"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3960, "recRelax"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4209, "Globalisation::armijo"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4211, "recycleMaxStep"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3642, "recycleRelaxation"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3970, "recRelax"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4219, "Globalisation::armijo"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4221, "recycleMaxStep"],
     ["src/solver/NewtonND.cpp", 632, "armijo"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3800, "recycleWegsteinQmin"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3801, "recycleWegsteinQmax"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3919, "normL2(gx, x)"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2015, "v.push_back(s.F)"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2077, "z /= zsum"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4062, "s.F * (i < s.z.size()"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4124, "latent under-convergence"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4197, "/ scale[i]"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2129, "mixes flows and"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3810, "recycleWegsteinQmin"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3811, "recycleWegsteinQmax"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3929, "normL2(gx, x)"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2025, "v.push_back(s.F)"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2087, "z /= zsum"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4072, "s.F * (i < s.z.size()"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4134, "latent under-convergence"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4207, "/ scale[i]"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2139, "mixes flows and"],
     //  C259 (2026-11-09): the pressure is a tear variable in both branches
     //  (DEV.md 4c C186 (5)), and the pages had kept the pre-C186 counts.
     //  These hold the lines the corrected counts rest on.  The Wegstein page's
     //  step-2 and step-8 citations used to be bare ":NNNN" forms, which the
     //  regex above does not read, so five of them had drifted unseen; they
     //  now carry the file name and are held here.
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2018, "PRESSURE IS A TEAR VARIABLE"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2023, "v.push_back(s.P / 1.0e5)"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2083, "s.P = v[off] * 1.0e5"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2114, "scalar normL2("],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4064, "pressure is a tear variable"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4138, "// P"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4582, "the phase proxy"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3798, "γ-info"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3945, "|dQ/Q|"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3513, "FAILED solve"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2028, "PRESSURE IS A TEAR VARIABLE"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2033, "v.push_back(s.P / 1.0e5)"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2093, "s.P = v[off] * 1.0e5"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2124, "scalar normL2("],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4074, "pressure is a tear variable"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4148, "// P"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 4592, "the phase proxy"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3808, "γ-info"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3955, "|dQ/Q|"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 3523, "FAILED solve"],
     ["src/solver/NewtonND.cpp", 196, "central finite differences"],
     //  291, not 290: the engine gained a comment line above it and the
     //  anchor was left behind.  The lesson's own citation is the RANGE
@@ -437,18 +437,18 @@ describe("every file:line these pages cite into the engine resolves", () => {
     ["src/applications/choupoSolve/main.cpp", 340, "Mass balance (global)"],
     ["src/streams/ProcessStream.H", 96, "kmol/s"],
     // --- tear streams: the plan contract
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5810, "Flowsheet::validateSequentialPlan"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5901, "MISSING TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5909, "INVALID ORDER"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5937, "INLET TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5944, "UNCONSUMED TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5955, "FORWARD TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 6011, "OFF-CYCLE TEAR"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 6068, "[plan] material recycle"],
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5952, "c <= p->second"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5820, "Flowsheet::validateSequentialPlan"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5911, "MISSING TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5919, "INVALID ORDER"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5947, "INLET TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5954, "UNCONSUMED TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5965, "FORWARD TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 6021, "OFF-CYCLE TEAR"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 6078, "[plan] material recycle"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 5962, "c <= p->second"],
     //  C259: the plan is validated AFTER 0/ is read and seeded and before any
     //  unit solves (tearLesson step 7, caseAssemblyLesson step 3).
-    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2855, "validateSequentialPlan(tears"],
+    ["src/unitOperations/flowsheet/Flowsheet.cpp", 2865, "validateSequentialPlan(tears"],
     // --- the QP
     ["src/solver/ActiveSetQP.cpp", 154, "N&W Algorithm 16.3"],
     ["src/solver/ActiveSetQP.cpp", 420, "N&W eq. 16.41"],

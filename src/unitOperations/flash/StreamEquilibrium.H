@@ -1516,7 +1516,20 @@ inline std::optional<scalar> declaredInletEnthalpy(const DictPtr&       streamDi
     if (const auto q = pinnedPureQuality(streamDict, T, P, z, thermo, locus))
         return thermo.H_stream_formation(T, P, *q, z);
     if (streamDict->lookupScalarOrDefault("phasePinned", 0.0) < 0.5)
-        return std::nullopt;
+    {
+        //  C1007: a PRODUCED pure stream on its saturation curve, saturated
+        //  liquid or saturated vapour.  Its producer's phase is the state: a
+        //  flash at (T, P) names one side by the last digits of P, and an
+        //  evaporator fed with saturated liquid published Q = 0.
+        if (streamDict->lookupScalarOrDefault("authoredInlet", 1.0) > 0.5
+            || !soleComponent(z)) return std::nullopt;
+        const scalar vf = streamDict->lookupScalarOrDefault("vf", 0.0);
+        if (vf > 1.0e-9 && vf < 1.0 - 1.0e-9) return std::nullopt;
+        const auto sp = pureSaturationProximity(T, P, z, thermo);
+        if (!sp || std::fabs(sp->lnK) > sp->band) return std::nullopt;
+        const auto legs = pureSaturationLegs(T, P, z, thermo);
+        return vf > 0.5 ? legs.hVapour : legs.hLiquid;
+    }
     //  `resolveStreamThermalState` is the one reading of a pinned dict: a
     //  pure two-phase pin comes back as its quality with no split, a pinned
     //  single phase as its carried vf, a pinned two-phase mixture as its

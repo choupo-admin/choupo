@@ -163,9 +163,10 @@ ENTRIES = [
     _e("optimizersMinlpTable", ["gui/src/ui/methods/optimizersMinlpTable.json"],
        [PY, "bin/curate/c1001_minlp_runs.py"],
        [PY, "bin/curate/c1001_minlp_runs.py", "--check"], "build",
-       note="C1001: the MINLP group of the optimizers chapter: golden rows of optim06, 07, 13, 14 and 15, the "
+       note="C1001: the MINLP group of the optimizers chapter: golden rows of optim06, 07, 13, 14, 15 and 17, the "
             "cases' own candidate lists, the count of ordinary columns of optim14 by the engine's admissibility "
-            "rule, and two recorded native runs of scratch copies (a stage count of 12.5; the head of optim14); "
+            "rule, and the recorded native runs of scratch copies (a stage count of 12.5; optim14 whole; the paper's "
+            "design in its model; optim17 by both integer searches); --check skips the two long ones; "
             "needs the built engine (CHOUPO_SOLVE in a worktree)"),
     _e("optimizersKktTable", ["gui/src/ui/methods/optimizersKktTable.json"],
        [PY, "bin/curate/c1012_kkt_runs.py"],

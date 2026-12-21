@@ -1,3 +1,12 @@
+/*--------------------------------*- Choupo -*----------------------------------*\
+  0/internalStates/dryRoom -- the initial HOLDUP of 'dryRoom', the SINGLE
+  source of truth (an inline initial{} block in flowsheetDict is refused).
+  The `holdup {}` block is the vessel's starting state: T, P, V and the
+  inventory (totalMoles + molarComposition, or per species as
+  holdupMolar).  Every <t>/internalStates/dryRoom a run writes carries the
+  same kind, so a time directory renamed 0/ starts the case from t.
+\*-----------------------------------------------------------------------------*/
+
 recordType  internalState;
 
 unit        "dryRoom";

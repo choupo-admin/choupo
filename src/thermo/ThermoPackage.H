@@ -305,6 +305,8 @@ public:
     //  per run that the association is not priced.  A package with no such
     //  component is byte-identical.
     bool   vapourAssociationPriced() const;                    // .cpp
+    //  false: a package of condensed phases only, where `eos()` has nothing to return.
+    bool   hasVapourModel() const { return static_cast<bool>(eos_); }
     std::size_t associatingComponent() const;                  // n() when none
     scalar PsatLiquidReference(std::size_t i, scalar T_K) const;
 

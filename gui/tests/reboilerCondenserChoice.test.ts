@@ -181,7 +181,8 @@ describe("(e) the sentences and the prose", () => {
     const src = [read("gui/src/ui/methods/reboilerCondenserChoiceLesson.ts"), read("gui/src/ui/methods/ReboilerCondenserChoiceTool.tsx")].join("\n");
     expect(src).not.toContain("Nothing was substituted");
     const prose = [RC_OPENING, ...RC_STEPS.map((s) => s.body), ...RC_LIMITS.map((l) => l.body)].join(" ");
-    for (const n of ["45.14", "64.58", "679.4", "1315", "18.78", "807.6", "906.6", "1384", "1962", "0.0809", "22.25", "7.78", "603.2"]) expect(prose, n).not.toContain(n);
+    for (const n of ["45.14", "64.58", "679.4", "1315", "18.78", "807.6", "906.6", "1384", "1962", "0.0809", "22.25", "7.78", "603.2",
+      "45.92", "65.37", "686.6", "1328", "808.9", "905.3", "1388", "1956", "607.9"]) expect(prose, n).not.toContain(n);
   });
   it("defines exactly the four homes of the chapter", () => {
     expect(RC_STEPS.flatMap((s) => s.defines ?? []).map((d) => d.id)).toEqual(["nucleate-boiling", "critical-heat-flux", "thermosiphon-circulation", "film-condensation"]);

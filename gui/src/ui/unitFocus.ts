@@ -43,7 +43,9 @@ License
   page header).
 \*---------------------------------------------------------------------------*/
 
-import type { RunResult, StreamResult, UnitProfile } from "../adapters/SolverAdapter.js";
+import type {
+  ColumnPartsRecord, RunResult, StreamResult, UnitProfile, UtilityAllocationRow,
+} from "../adapters/SolverAdapter.js";
 import type { CaseFiles } from "../case/types.js";
 import { frozenStreamStateText } from "../case/resultSlice.js";
 
@@ -61,6 +63,13 @@ export interface UnitClone {
   profile: UnitProfile | null;
   inStreams: StreamResult[];
   outStreams: StreamResult[];
+  /** What the column page draws (case/columnPage.ts), as the run published it:
+   *  each port's stream under the name the DICT gives it, the column's parts,
+   *  this unit's utility rows and the molar masses.  Empty / absent pre-run. */
+  ports: { [declaredName: string]: StreamResult };
+  columnParts?: ColumnPartsRecord;
+  utilities: UtilityAllocationRow[];
+  componentMolarMass?: { [c: string]: number };
   reactions: CaseFiles["reactions"] | null;
   /** The self-contained 1-unit case: the unit ($vars resolved) + its inlets
    *  as feeds frozen from the parent run.  Runnable as-is by the WASM
@@ -181,6 +190,13 @@ export function synthesizeUnitClone(
     profile,
     inStreams,
     outStreams,
+    ports: Object.fromEntries(cloneStreams.flatMap((nm) => {
+      const s = findS(nm);
+      return s ? [[nm, s]] : [];
+    })),
+    ...(runResult?.columnParts?.[name] ? { columnParts: runResult.columnParts[name] } : {}),
+    utilities: (runResult?.utilityAllocation ?? []).filter((r) => r.unit === name),
+    ...(runResult?.componentMolarMass ? { componentMolarMass: runResult.componentMolarMass } : {}),
     reactions: caseFiles.reactions ?? null,
     files,
   };
@@ -209,7 +225,7 @@ function writeStashes(clone: UnitClone): void {
 
 /** Double-click on a unit (main flowsheet): open its INTERNALS page -- the
  *  unit surface (tables + plots + the What-if tab). */
-export function popOutUnitInternals(name: string): void {
+export function popOutUnitInternals(name: string, part?: string): void {
   void import("../state/store.js").then(({ useStore }) => {
     const st = useStore.getState();
     const clone = synthesizeUnitClone(st.caseFiles, st.runResult, name);
@@ -220,7 +236,8 @@ export function popOutUnitInternals(name: string): void {
     if (!clone) return;
     try {
       writeStashes(clone);
-      window.open(`${window.location.pathname}?internals=${encodeURIComponent(internalsKey(name))}`,
+      window.open(`${window.location.pathname}?internals=${encodeURIComponent(internalsKey(name))}`
+        + (part ? `&part=${encodeURIComponent(part)}` : ""),
         "_blank", "noopener");
     } catch { /* localStorage / popup blocked -- nothing to do */ }
   });

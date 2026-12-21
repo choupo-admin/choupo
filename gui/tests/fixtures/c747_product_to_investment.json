@@ -1,5 +1,5 @@
 {
- "_comment": "REAL ENGINE OUTPUT of tutorials/steady/economics/economics01_esterification_dcf run with choupoSolve (primary build, 2026-12-19, C747 P9 product-to-investment): the three stream rows the appraisal prices (feed, vapProd, liqProd), the kpis.economics row, the economics object of the result without the books, and the Economic Appraisal block of the run log, unedited.",
+ "_comment": "REAL ENGINE OUTPUT of tutorials/steady/economics/economics01_esterification_dcf run with choupoSolve (build of lote 45, 2026-12-20; first recorded 2026-12-19, C747 P9 product-to-investment): the three stream rows the appraisal prices (feed, vapProd, liqProd), the kpis.economics row, the economics object of the result without the books, and the Economic Appraisal block of the run log, unedited.",
  "streams": {
   "feed": {
    "F": 0.138888888889,
@@ -65,6 +65,45 @@
    "revenue": 17617074.5787,
    "taxCreditOnLoss": 427632960.783,
    "taxCreditOnLoss_NPV": 262764053.704
+  },
+  "heater": {
+   "F": 0.138888888889,
+   "P": 101325,
+   "Q": 300000,
+   "Q_kW": 300,
+   "Q_per_mol": 2160,
+   "T_in": 350,
+   "T_out": 362.585777276,
+   "dT": 12.5857772763,
+   "vf_out": 0.0173518366748
+  },
+  "separator": {
+   "F_alpha": 0.129543212424,
+   "F_beta": 0.00934567646502,
+   "F_in": 0.138888888889,
+   "K_aceticAcid": 0.223416063474,
+   "K_ethanol": 1.54081732076,
+   "K_ethylAcetate": 1.48492754049,
+   "K_water": 0.681744488992,
+   "P": 100000,
+   "Q": 252757.457252,
+   "Q_kW": 252.757457252,
+   "T": 362.585777276,
+   "V_over_F": 0.0672888705481,
+   "phaseSet": 0
+  },
+  "reactor": {
+   "Da_kTau": 2.0609929024,
+   "F_in_kmol_h": 500,
+   "F_out_kmol_h": 500,
+   "Q_kW": -113.138232945,
+   "T": 350,
+   "V_R": 5,
+   "X_limiting": 0.673308618516,
+   "k": 0.00357499942014,
+   "minus_r_ethanol": 9.35150859051,
+   "tau_s": 576.501604669,
+   "xi_mol_per_s": 46.7575429525
   }
  },
  "economics": {

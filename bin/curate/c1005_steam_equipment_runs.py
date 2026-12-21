@@ -20,7 +20,7 @@ tracked cases are not touched):
              Q_latent_kW and Q_sensible_kW (R9), the gas temperatures between sections,
              the T-Q diagram points, the second-law ledger;
              ONE crossed exhibit (stack below the feedwater: what the engine does not
-             yet catch, C1008, R3/R4), labelled as such;
+             yet catch, C1008, R3/R4; since lote 45 the engine's second-law line of a heat wire reports it), labelled as such;
              ONE row at rankine05's feedwater state (R9), read with its golden boiler duty
              (rankine05 runs 1 mol/s of water: the comparison is per mol/s of water).
   condenser02  tutorials/steady/heat/condenser02_surface_vacuum
@@ -250,7 +250,7 @@ def boiler_block():
     assert r05["rc"] == 0 and r05["stack_above_feedwater"], "rankine05 row crosses"
     return {"feedwater_T_K": t_feed, "floor_gas_per_water": floor, "knob_floor_gas_per_water": grid[0], "grid_gas_per_water": grid,
             "rows": rows,
-            "crossedExhibit": {"label": "CROSSED: the stack leaves below the feedwater; the engine exits 0 and says nothing (C1008, R3/R4)",
+            "crossedExhibit": {"label": "CROSSED: the stack leaves below the feedwater; the engine exits 0 and its second-law line for the heat wire VIOLATES (C1008, lote 45)",
                                "row": crossed},
             "rankine05": {"feedwater_T_K": t_r, "golden_boiler_Q_kW": golden_value("rankine05", "boiler", "Q_kW"), "row": r05}}
 
@@ -348,7 +348,7 @@ def build():
                          "T are the sections' T_in/T_out/Tsat and the gas heaters' T_in/T_out rows; the gas line has a point at each section boundary only",
             "boiler.floor_gas_per_water": "bisection on the engine's own stack temperature at 0/flueHot scaled in the case's fractions (moles of gas per mole of water, the water at WATER_MOL_S = 100 kg/s): smallest ratio with stack T >= feedwater T",
             "boiler.knob_floor_gas_per_water": "the first grid step (0.1 mol of gas per mol of water) at or above floor_gas_per_water; no row below it is offered as a knob value (R4)",
-            "boiler.crossedExhibit": "ONE row below the floor, recorded as the engine ran it (exit 0, laws as printed): the exhibit of what the engine does not yet catch (C1008)",
+            "boiler.crossedExhibit": "ONE row below the floor, recorded as the engine ran it (exit 0, laws as printed): the exhibit of what the engine now catches (C1008, lote 45: the second-law line of a heat wire)",
             "boiler.rankine05": "the same chain at the feedwater temperature of rankine05's golden (kpi boiler T_in) and 80 bar, gas 1.5 mol per mol of water; "
                                 "water_Q_kW / water_mol_s (per mol/s of water) equals rankine05's golden boiler Q_kW, which runs 1 mol/s (a test); both workarounds (subcool 5 K, saturatedVapour evaporator) leave with C1007",
             "condenser02.rows": "unit KPIs of `condenser` (Q_kW, Q_UAdT_kW, Q_capacity_kW, U_overall, h_condensation, R_film, R_wall, R_coolant, T_wall, Tsat, dT_film, area, controllingResistanceCode); "

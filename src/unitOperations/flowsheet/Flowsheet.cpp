@@ -947,6 +947,14 @@ std::vector<EnergyWire> resolveEnergyInputs(const DictPtr&                      
         const std::string from   = ein->lookupWord("from");
         const std::string target = ein->lookupWord("target");
         const std::string kind   = ein->lookupWordOrDefault("kind", "work");
+        //  C1008: how the two ends of a HEAT wire run past each other.  Read
+        //  by the second-law ledger only (reporting/HeatWireLedger.H).
+        const std::string arrangement = ein->lookupWordOrDefault("arrangement", "");
+        if (!arrangement.empty()
+            && (kind != "heat" || (arrangement != "counterCurrent" && arrangement != "coCurrent")))
+            throw std::runtime_error("Flowsheet: energyInput '" + from + "' on unit '"
+                + consumerName + "': `arrangement " + arrangement
+                + "` --- write counterCurrent or coCurrent, on a `kind heat` wire");
 
         const auto dot = from.find('.');
         if (dot == std::string::npos)
@@ -1004,6 +1012,7 @@ std::vector<EnergyWire> resolveEnergyInputs(const DictPtr&                      
             w.fromUnit = srcUnit;  w.fromPort = srcPort;
             w.toUnit   = consumerName;  w.toTarget = target;
             w.kind     = "heat";  w.value = value;
+            w.arrangement = arrangement;
             resolved.push_back(std::move(w));
             continue;
         }
@@ -1073,6 +1082,7 @@ std::vector<EnergyWire> resolveEnergyInputs(const DictPtr&                      
         w.toTarget = target;
         w.kind     = kind;
         w.value    = value;
+        w.arrangement = arrangement;
         resolved.push_back(std::move(w));
     }
     //  The direction the wires carry, told to the consumer every pass (any-of

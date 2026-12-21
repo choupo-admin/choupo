@@ -4,9 +4,9 @@
 
 componentMolarFlows
 {
-    water    3180 kmol/h;
+    water    3073 kmol/h;
 }
 
-T               457.2117704 K;
+T               469.6562882 K;
 P               1100000 Pa;
-vaporFraction   0.960867563;
+phase           gas;

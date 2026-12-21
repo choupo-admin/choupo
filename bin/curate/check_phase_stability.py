@@ -104,12 +104,7 @@ PROBE_BLOCK = re.compile(r"<<<PROBE\n(.*?)PROBE>>>", re.S)
 #  case (relative path) -> (unstable tests, deepest tm, reason).  MEASURED by
 #  this gate's own run of 2026-12-20; the fix of each is the engine's.
 KNOWN_OPEN = {
-    "tutorials/plant/aniline01_gas_phase":
-        (4, -0.193379,
-         "a three-phase state priced as two declared two-phase units: `separator` (phaseSet VL, 313.15 K,"
-         " 2.9 bar) publishes ONE condensate that splits into an aniline and a water liquid (liquid trial"
-         " tm -0.193, on the condensate and on the gas in equilibrium with it); `settler` (phaseSet LL)"
-         " then splits it and its two liquids release a hydrogen-rich vapour (vapour trial tm -0.097)"),
+    #  empty since lote 45 (C1006): `aniline01_gas_phase` is one three-phase separator now and is judged clean.
 }
 
 

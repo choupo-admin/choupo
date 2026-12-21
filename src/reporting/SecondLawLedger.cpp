@@ -29,6 +29,7 @@ License
 
 #include "SecondLawLedger.H"
 #include "BalanceMath.H"
+#include "HeatWireLedger.H"
 #include "LawVerdicts.H"
 #include "core/Banner.H"
 #include "result/EnergyItems.H"
@@ -246,6 +247,20 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
         else if (r.outcome == "VIOLATES") ++n.violates;
         else ++n.notJudged;
     }
+
+    //  C1008: one row per heat wire.  The rows above judge each end alone.
+    std::vector<HeatWireRow> wires;
+    {
+        std::map<std::string, scalar> dS;
+        for (std::size_t i = 0; i < units.size(); ++i)
+            if (rows[i].priced) dS[units[i].name] = rows[i].Sout - rows[i].Sin;
+        wires = judgeHeatWires(ctx, units, dS);
+        writeHeatWires(balancesDir / "heatWires.csv", wires);
+    }
+    SecondLawCounts nw;
+    for (const HeatWireRow& w : wires)
+        ++(w.outcome == "HOLDS" ? nw.holds
+           : w.outcome == "VIOLATES" ? nw.violates : nw.notJudged);
 
     //  Groups: each declared sector, then the plant.  S_gen is the SUM of the
     //  members' rows; S_in / S_out are the streams that cross the group's
@@ -560,6 +575,14 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
                 f << ",W/K,,";
             f << r.outcome << "," << r.reason << "," << clean(r.detail) << "\n";
         }
+        //  A heat wire's value is a temperature difference, not an entropy.
+        for (const HeatWireRow& w : wires)
+        {
+            f << w.label << ",heatWire,";
+            if (!std::isnan(w.approach)) f << num(w.approach);
+            f << ",K," << num(kHeatWireTolK) << "," << w.outcome << ","
+              << w.reason << "," << clean(w.detail) << "\n";
+        }
         std::ofstream s(lawsDir / "summary.csv");
         const std::string verdict = n.violates > 0 ? "VIOLATES"
                                   : n.notJudged > 0 ? "NOT_JUDGED" : "HOLDS";
@@ -574,11 +597,28 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
         //  reports acted on by reporting::writeLawVerdicts, called by the
         //  driver after the chain (LawVerdicts.H).
         const std::string blank = ",laws/summary.csv#";
+        //  The heat wires are second-law rows: counted with the units here,
+        //  and named when they are what decides the verdict.
+        std::string verdict2 = verdict, why2 = why;
+        if (nw.violates > 0)
+        {
+            verdict2 = "VIOLATES";
+            why2 = ",HEAT_WIRE_CROSSED," + std::to_string(nw.violates)
+                 + " heat wire(s) carry heat from cold to hot; each in balances/heatWires.csv";
+        }
+        else if (nw.notJudged > 0 && n.violates == 0)
+        {
+            verdict2 = "NOT_JUDGED";
+            why2 = std::string(n.notJudged > 0 ? ",UNITS_NOT_JUDGED," : ",HEAT_WIRES_NOT_JUDGED,")
+                 + std::to_string(n.notJudged) + " unit(s) and " + std::to_string(nw.notJudged)
+                 + " heat wire(s) not judged; each reason by name in laws/units.csv";
+        }
         s << lawSummaryHeader()
-          << "secondLaw,ALARM," << n.holds << "," << n.violates << ","
-          << n.notJudged << "," << verdict
-          << ",balances/entropyBalance_byUnit.csv" << why
-          << ",,second-law ledger tolerance,per unit" << blank << "secondLaw\n"
+          << "secondLaw,ALARM," << n.holds + nw.holds << "," << n.violates + nw.violates << ","
+          << n.notJudged + nw.notJudged << "," << verdict2
+          << ",balances/entropyBalance_byUnit.csv" << why2
+          << ",,second-law ledger tolerance,"
+          << (wires.empty() ? "per unit" : "per unit and heat wire") << blank << "secondLaw\n"
           << "exergy,ALARM," << n.holds << "," << n.violates << ","
           << n.notJudged << "," << verdict
           << ",balances/exergyBalance_byUnit.csv" << why
@@ -602,13 +642,39 @@ SecondLawCounts writeSecondLaw(const ReportContext& ctx,
             }
         std::cout << ".  The run's exit code is unchanged (an alarm).\n";
     }
+    for (const HeatWireRow& w : wires)
+    {
+        if (w.outcome != "VIOLATES" && ctx.verbosity < 2) continue;
+        const auto T = [](scalar v)
+        {
+            std::ostringstream o;
+            if (std::isnan(v)) o << "?";
+            else o << std::fixed << std::setprecision(2) << v;
+            return o.str();
+        };
+        std::cout << "  [laws] "
+                  << (w.outcome == "VIOLATES" ? "SECOND LAW ALARM: heat wire " : "heat wire ")
+                  << w.label << ": " << w.outcome
+                  << (w.reason.empty() ? "" : " " + w.reason) << "; " << T(w.Q) << " kW from "
+                  << w.giver << " (" << T(w.hotIn) << " -> " << T(w.hotOut) << " K) to "
+                  << w.taker << " (" << T(w.coldIn) << " -> " << T(w.coldOut) << " K), "
+                  << w.arrangement << (w.declared ? "" : " by default")
+                  << "; entropy made by the pair " << T(1.0e3 * w.Sgen) << " W/K (not judged).  "
+                  << w.detail
+                  << (w.outcome == "VIOLATES" ? ".  The run's exit code is unchanged (an alarm).\n" : "\n");
+    }
     if (ctx.verbosity >= 2)
     {
         std::ostringstream t0;
         t0 << std::fixed << std::setprecision(2) << T0;
         std::cout << "  [laws] second law (alarm): " << n.holds << " hold, "
                   << n.violates << " violate, " << n.notJudged
-                  << " not judged (each with its reason); T0 = " << t0.str()
+                  << " not judged (each with its reason)"
+                  << (wires.empty() ? std::string()
+                      : "; heat wires: " + std::to_string(nw.holds) + " hold, "
+                        + std::to_string(nw.violates) + " violate, "
+                        + std::to_string(nw.notJudged) + " not judged")
+                  << "; T0 = " << t0.str()
                   << " K -> reports/laws/summary.csv\n";
     }
     return n;

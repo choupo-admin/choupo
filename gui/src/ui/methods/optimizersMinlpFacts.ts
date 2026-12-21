@@ -19,9 +19,11 @@
 
   ONE SOURCE.  optimizersMinlpTable.json, written by
   bin/curate/c1001_minlp_runs.py: golden rows of optim06, optim07, optim13,
-  optim14 and optim15, what their dictionaries declare, the number of ordinary
-  columns of optim14 by the engine's admissibility rule, two recorded runs of
-  scratch copies and three sentences read from the source.  NO PHYSICS HERE:
+  optim14, optim15 and optim17, what their dictionaries declare, the number of
+  ordinary columns of optim14 by the engine's admissibility rule, the recorded
+  runs of scratch copies (the whole run of optim14, the paper's design in its
+  model, optim17 by both searches, a stage count of 12.5) and two sentences
+  read from the source.  NO PHYSICS HERE:
   every sum, ratio, product and difference below is the PAGE's arithmetic on
   those rows (origin: page) and each lives in one function; the paper's
   numbers are origin `reference` and are declared once, in MT1_PAPER.
@@ -32,6 +34,8 @@ import { neighbourCounts } from "./optimizersMath.js";
 
 export const MINLP_TABLE = table;
 export const MINLP_GENERATOR = "bin/curate/c1001_minlp_runs.py";
+/** The engine build whose native runs the generator recorded (the recorded runs of the table). */
+export const MINLP_RECORD_COMMIT = "3c0454138f";
 export const MINLP_CASE_DIR = "tutorials/steady/optimisation/";
 
 /** Problem MT1 as its paper prints it: Viswanathan and Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949,
@@ -48,16 +52,28 @@ const sum = (xs: readonly number[]): number => xs.reduce((a, b) => a + b, 0);
 export function mt1Facts(): {
   nStages: number; R: number; feedStageTop: number; feedFromBottom: number;
   objectiveEngine: number; objectivePaperForm: number; paperObjectiveEngineForm: number;
-  ratioToPaper: number; percentAbovePaper: number; stagesAbovePaper: number;
+  ratioToPaper: number; percentBelowPaper: number; stagesBelowPaper: number;
+  feedsFromBottom: number[]; feedsFromTop: number[]; refluxMax: number;
+  relaxed: { objective: number; nActive: number; R: number; largestFractionalShare: number; columnSolves: number };
+  relaxedPaperForm: number; relaxedBelowBest: number;
+  paperDesign: { stages: number; R: number; D_kmol_h: number; objectiveEngine: number; objectivePaperForm: number; refluxBelowPaper: number };
 } {
   const g = table.golden.optim14;
   const objectiveEngine = g.R + g.nStages;
   const objectivePaperForm = objectiveEngine - 1;
   const ratioToPaper = objectivePaperForm / MT1_PAPER.objective;
+  const best = table.mt1Neighbourhood.best, head = table.mt1Head, p = table.mt1PaperDesign;
   return {
     nStages: g.nStages, R: g.R, feedStageTop: g.feedStage, feedFromBottom: g.nStages - g.feedStage + 1,
     objectiveEngine, objectivePaperForm, paperObjectiveEngineForm: MT1_PAPER.objective + 1,
-    ratioToPaper, percentAbovePaper: 100 * (ratioToPaper - 1), stagesAbovePaper: g.nStages - MT1_PAPER.stages,
+    ratioToPaper, percentBelowPaper: 100 * (1 - ratioToPaper), stagesBelowPaper: MT1_PAPER.stages - g.nStages,
+    feedsFromBottom: best.feedsFromBottom, feedsFromTop: best.feedsFromBottom.map((b) => g.nStages - b + 1),
+    refluxMax: head.variables[0]!.upper,
+    //  The relaxed objective is R + nActive, so the relaxed reflux ratio is their difference.
+    relaxed: { ...head.relaxed, R: head.relaxed.objective - head.relaxed.nActive },
+    relaxedPaperForm: head.relaxed.objective - 1, relaxedBelowBest: objectiveEngine - head.relaxed.objective,
+    paperDesign: { stages: p.stages, R: p.R, D_kmol_h: p.D_kmol_h, objectiveEngine: p.R + p.stages, objectivePaperForm: p.R + p.stages - 1,
+      refluxBelowPaper: MT1_PAPER.reflux - p.R },
   };
 }
 
@@ -116,16 +132,45 @@ export function neighbourhood(nStar: number, movingFeeds: number): {
   return { counts, tuples, optimisations: 2 * tuples, lowest: counts[0]!, highest: counts[counts.length - 1]! };
 }
 
-/** H5 on optim14, for a relaxed count read from the recorded log. */
-export function mt1Visited(nStar: number): ReturnType<typeof neighbourhood> & {
-  percentOfSpace: number; timesTheNeighbourhood: number; bestOnLowerEdge: boolean; countsBelowToPaper: number;
+/** One stage count of the recorded neighbourhood of optim14: how many feed positions ran, how many were feasible,
+ *  the least reflux ratio among the feasible ones, how many were skipped. */
+export interface Mt1Count { stages: number; columns: number; feasible: number; skipped: number; solves: number; leastR: number | null }
+/** H5 on optim14: the neighbourhood the rule builds around the recorded relaxed count, and what the run did with it. */
+export function mt1Visited(): ReturnType<typeof neighbourhood> & {
+  rows: Mt1Count[]; ran: number; feasible: number; skipped: number; optimisationsRun: number; percentOfSpace: number; timesTheNeighbourhood: number;
+  feasibleCounts: number[]; infeasibleCounts: number[]; skippedCounts: number[]; columnSolves: number; infeasibleSolves: number; countsAboveToPaper: number;
 } {
-  const nb = neighbourhood(nStar, mt1Counts().feedCandidates.length);
-  const c = mt1Counts();
-  return { ...nb, percentOfSpace: 100 * nb.tuples / c.columns, timesTheNeighbourhood: c.columns / nb.tuples,
-    bestOnLowerEdge: table.golden.optim14.nStages === nb.lowest, countsBelowToPaper: nb.lowest - MT1_PAPER.stages };
+  const c = mt1Counts(), nb = neighbourhood(table.mt1Head.relaxed.nActive, c.feedCandidates.length);
+  const rows = table.mt1Neighbourhood.counts as Mt1Count[];
+  const ran = sum(rows.map((r) => r.columns));
+  const infeasible = rows.filter((r) => r.columns > 0 && r.feasible === 0);
+  return { ...nb, rows, ran, feasible: sum(rows.map((r) => r.feasible)), skipped: sum(rows.map((r) => r.skipped)), optimisationsRun: 2 * ran,
+    percentOfSpace: 100 * ran / c.columns, timesTheNeighbourhood: c.columns / ran,
+    feasibleCounts: rows.filter((r) => r.feasible > 0).map((r) => r.stages), infeasibleCounts: infeasible.map((r) => r.stages),
+    skippedCounts: rows.filter((r) => r.skipped > 0).map((r) => r.stages),
+    columnSolves: table.mt1Neighbourhood.columnSolves, infeasibleSolves: sum(infeasible.map((r) => r.solves)),
+    countsAboveToPaper: MT1_PAPER.stages - nb.highest };
 }
 
+/** optim17 by the engine's two integer searches (recorded runs), and the block of combinations around the answer. */
+export interface SearchRow { stages: number; feed: number; status: string; objective: number | null }
+export function integerSearchFacts(): {
+  near: typeof table.integerSearch.neighbourhood; all: typeof table.integerSearch.exhaustive;
+  stages: { min: number; max: number }; feeds: { min: number; max: number }; purity: number; weightVstrip: number;
+  combinations: number; feedOutside: number; sameDesign: boolean; around: SearchRow[]; secondBest: SearchRow; stagesValues: number; feedValues: number;
+} {
+  const s = table.integerSearch, d = table.declared.optim17, v = d.variables;
+  const around = s.exhaustive.around as SearchRow[];
+  const others = around.filter((q) => q.objective !== null && !(q.stages === s.exhaustive.best.stages && q.feed === s.exhaustive.best.feed));
+  return {
+    near: s.neighbourhood, all: s.exhaustive, stages: v.nStages, feeds: v.feedStage, purity: d.purity, weightVstrip: d.weights.V_strip,
+    combinations: s.neighbourhood.combinations, //  The feed must enter above the last stage: the combinations of the box with the feed on stage N or below are no column.
+    feedOutside: sum(Array.from({ length: v.nStages.max - v.nStages.min + 1 }, (_, i) => Math.max(0, v.feedStage.max - (v.nStages.min + i) + 1))),
+    sameDesign: s.neighbourhood.best.stages === s.exhaustive.best.stages && s.neighbourhood.best.feed === s.exhaustive.best.feed,
+    around, secondBest: others.reduce((a, b) => (b.objective! < a.objective! ? b : a)),
+    stagesValues: v.nStages.max - v.nStages.min + 1, feedValues: v.feedStage.max - v.feedStage.min + 1,
+  };
+}
 /** H6: the enumeration (optim06) against one MADS run (optim07) on the same one-integer problem. */
 export function enumerationAgainstMads(): { vEnumeration: number; vMads: number; ratio: number; percentAbove: number; sameStages: boolean } {
   const a = table.golden.optim06, b = table.golden.optim07;

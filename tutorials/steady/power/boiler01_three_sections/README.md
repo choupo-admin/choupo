@@ -37,7 +37,7 @@ Mass 100 %, element balance 0.0000 % off, energy per unit held, second law held
 * **`subcool 5 K` is a workaround (C1007).**  A phase changer fed a pure saturated liquid made by another phase changer is priced on the vapour branch and books a duty of zero; the economiser therefore stops 5 K below saturation.  The 5 K is a real design variable (the economiser approach), but nothing here reads it as physics.
 * **No drum, no blowdown.**  The drum of a boiler (evaporator at quality 0.98 followed by an `adiabaticFlash` with a `blowdown` outlet) runs on a water-only component set but not on this one: the superheater prices the drum's vapour outlet as saturated liquid and books 36.8 kW instead of 11.3 kW per mol/s of water (measured at the earlier size of the case), and the heater then refuses.  The same family as C1007; reported to the engine session.
 * **Duties, not areas.**  The sections carry wired duties; no area, no U, no pinch rating.  No circulation, no level, no dynamics.
-* **No second-law crossing check on a heat wire.**  Lower the gas flow far enough and the gas leaves the economiser colder than the water enters it; the run still exits 0 with all laws holding (request C1008).  Keep the gas flow at or above the shipped 1.5 mol of gas per mol of water.
+* **A crossed heat wire is reported, not refused.**  Lower the gas flow far enough and the gas leaves the economiser colder than the water enters it; the run still exits 0, and since lote 45 the second-law line of the heat wire reads VIOLATES (C1008).  Keep the gas flow at or above the shipped 1.5 mol of gas per mol of water.
 
 ## Scale
 

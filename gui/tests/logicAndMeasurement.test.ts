@@ -143,8 +143,8 @@ describe("logic-and-measurement: the numbers", () => {
   });
   it("(d2) the exchanger: the two correlations differ by 14 % in Nu, 5 % in U, 2 % in Q; the attenuation is 0.445", () => {
     const r = hxRatios();
-    expect(r.Nu!).toBeCloseTo(0.859, 3); expect(r.U!).toBeCloseTo(0.952, 3); expect(r.Q!).toBeCloseTo(0.978, 3);
-    expect(r.attenuation!).toBeCloseTo(0.445, 3);
+    expect(r.Nu!).toBeCloseTo(0.8589, 4); expect(r.U!).toBeCloseTo(0.9516, 4); expect(r.Q!).toBeCloseTo(0.9782, 4);
+    expect(r.attenuation!).toBeCloseTo(0.4455, 4);
     expect(r.tubeShare!).toBeGreaterThan(0.2); expect(r.tubeShare!).toBeLessThan(0.5);
   });
   it("(d3) the decanter's product: golden kmol/s times 3600 is the log's kmol/h", () => {

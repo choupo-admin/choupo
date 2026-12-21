@@ -18,10 +18,9 @@
   docs/design/c1001-minlp-section.md).
 
   Every number drawn here is read through optimizersMinlpFacts.ts: golden rows
-  of five shipped cases and two recorded runs (origin: engine), sums, ratios
-  and counts of them (origin: page), the column of the 1993 paper (origin:
-  reference).  Two boxes are SLOTS, named and empty: the engine's product over
-  several integer variables and MT1 after its repair; both wait for lote 44.
+  of six shipped cases and the recorded runs of the generator (origin:
+  engine), sums, ratios and counts of them (origin: page), the column of the
+  1993 paper (origin: reference).
 \*---------------------------------------------------------------------------*/
 
 import { Box, Stack, Table, Text, Title } from "@mantine/core";
@@ -29,22 +28,19 @@ import { Box, Stack, Table, Text, Title } from "@mantine/core";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./origin.js";
 import { Cites } from "./OptimizersRelaxationFigures.js";
-import { INTEGER_FAMILIES, MINLP_PROBLEMS, MINLP_RECALL, MT1_LOG } from "./optimizersLesson.js";
+import { INTEGER_FAMILIES, MINLP_PROBLEMS, MINLP_RECALL } from "./optimizersLesson.js";
 import {
-  MINLP_CASE_DIR, MINLP_GENERATOR, MINLP_TABLE as T, MT1_PAPER, enumerationAgainstMads, f3, halfTray, integerCosts, mt1Counts,
+  MINLP_CASE_DIR, MINLP_GENERATOR, MINLP_RECORD_COMMIT, MINLP_TABLE as T, MT1_PAPER, enumerationAgainstMads, f3, halfTray, integerCosts, integerSearchFacts, mt1Counts,
   mt1Facts, mt1Split, mt1Start, mt1Visited, optim06BoxValues, stageBlock, thousands,
 } from "./optimizersMinlpFacts.js";
 
 const BORDER = "1px solid var(--mantine-color-default-border)";
 const CARD = { border: BORDER, borderRadius: 6 } as const;
-const SLOT = { border: "1px dashed var(--mantine-color-default-border)", borderRadius: 6 } as const;
 const ACCENT = "var(--mantine-color-teal-6)";
 const WARN = "var(--mantine-color-orange-6)";
 const TEXT = "var(--mantine-color-text)";
 const INK = "var(--mantine-color-dimmed)";
 
-/** The engine build whose native runs the generator recorded (the two scratch runs of the table). */
-export const MINLP_RECORD_COMMIT = "8d8511ff83";
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: "steady/optimisation/" + c, commit: MINLP_RECORD_COMMIT });
 const golden = (names: string): string => `golden rows of ${names} (${MINLP_CASE_DIR}<case>/expected), read by ${MINLP_GENERATOR}`;
 
@@ -57,20 +53,10 @@ function Frame({ id, title, children }: { id: string; title: string; children: R
   );
 }
 
-/** A named, empty slot: what will stand here and what it waits for. */
-function Slot({ id, title, children }: { id: string; title: string; children: React.ReactNode }): JSX.Element {
-  return (
-    <Box p="xs" style={SLOT} data-minlp-slot={id}>
-      <Text size="sm" fw={700}>{title}</Text>
-      <Text size="sm" c="dimmed">{children}</Text>
-    </Box>
-  );
-}
-
-// ---- step 20: three cases, split into their two kinds of decision ------------------------------------------
+// ---- step 20: four cases, split into their two kinds of decision ------------------------------------------
 
 export function MinlpCasesCard(): JSX.Element {
-  const c = mt1Counts(), g = T.golden, d6 = T.declared.optim06, m = mt1Facts();
+  const c = mt1Counts(), g = T.golden, d6 = T.declared.optim06, m = mt1Facts(), q = integerSearchFacts(), r17 = T.declared.optim17.variables.refluxRatio;
   const rows = [
     { id: "optim06", method: "sqp, the integer enumerated", integer: `stage count in ${d6.nStagesMin}..${d6.nStagesMax}`, continuous: `reflux ratio in [${d6.refluxMin}, ${d6.refluxMax}]`,
       result: `${g.optim06.nStages} stages, R ${g.optim06.R.toFixed(4)}` },
@@ -78,10 +64,12 @@ export function MinlpCasesCard(): JSX.Element {
       result: `${g.optim07.nStages} stages, R ${g.optim07.R.toFixed(4)}` },
     { id: "optim14", method: "columnRelaxation", integer: `stage count in ${c.stageCountMin}..${c.stageCountMax} and the stage of each of ${c.feedCandidates.length} feeds`,
       continuous: "reflux ratio and distillate rate", result: `${m.nStages} stages, feed on stage ${m.feedStageTop} from the top, R ${m.R.toFixed(4)}` },
+    { id: "optim17", method: "sqp, the integers searched", integer: `stage count in ${q.stages.min}..${q.stages.max} and feed stage in ${q.feeds.min}..${q.feeds.max}`,
+      continuous: `reflux ratio in [${r17.min}, ${r17.max}]`, result: `${g.optim17.nStages} stages, feed on stage ${g.optim17.feedStage} from the top, R ${g.optim17.R.toFixed(4)}` },
   ];
   return (
-    <Frame id="cases" title="Three shipped cases as mixed-integer programs">
-      <OriginMark of={["engine", "page"]} note={golden("optim06, optim07 and optim14") + "; the boxes are the cases' own outerDict and flowsheetDict lists; the count of columns is the page's enumeration by the engine's rule"} />
+    <Frame id="cases" title="Four shipped cases as mixed-integer programs">
+      <OriginMark of={["engine", "page"]} note={golden("optim06, optim07, optim14 and optim17") + "; the boxes are the cases' own outerDict and flowsheetDict lists; the count of columns is the page's enumeration by the engine's rule"} />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-cases="">
           <Table.Thead><Table.Tr><Table.Th>case</Table.Th><Table.Th>integer decisions y</Table.Th><Table.Th>continuous decisions x</Table.Th><Table.Th>method declared</Table.Th><Table.Th>golden result</Table.Th></Table.Tr></Table.Thead>
@@ -96,7 +84,7 @@ export function MinlpCasesCard(): JSX.Element {
         {" "}(closed form {c.stageCountMax - 2} x {c.stageCountMax - 1} x {2 * (c.stageCountMax - 2) + 1} / 6 = {thousands(c.byFormula)}).
         The relaxation exchanges them for {c.relaxationVariables} continuous variables: {c.declaredVariables} declared, {c.refluxCandidates} reflux shares and {c.feedCandidates.join(" + ")} feed shares, as the run lists them.
       </Text>
-      <Cites ids={["optim07", "optim14", "relaxAdmissible"]} />
+      <Cites ids={["optim07", "optim14", "optim17", "relaxAdmissible"]} />
     </Frame>
   );
 }
@@ -136,7 +124,7 @@ export function HalfTrayCard(): JSX.Element {
 // ---- step 22: a fractional count by hand, and the corners ----------------------------------------------------
 
 export function RelaxationStartCard(): JSX.Element {
-  const s = mt1Start(), c = mt1Counts(), g = T.golden;
+  const s = mt1Start(), c = mt1Counts(), g = T.golden, m = mt1Facts();
   return (
     <Frame id="relaxation-start" title="A fractional stage count computed by hand">
       <OriginMark of={["engine", "page"]} note={`the start listed by the recorded head of the run of ${T.mt1Head.case} (reflux shares on stages ${T.mt1Head.shares.reflux.first} to ${T.mt1Head.shares.reflux.last}, reflux ratio ${s.refluxStart}); the mean and the sum are the page's`} />
@@ -144,14 +132,14 @@ export function RelaxationStartCard(): JSX.Element {
         Equal reflux shares on stages 1 to {c.refluxCandidates} of {c.nSuperstructure}: the relaxed count is the mean of N - k + 1, ({c.nSuperstructure} + {c.nSuperstructure - c.refluxCandidates + 1}) / 2 = {s.activeStages.toFixed(1)} active stages.
         With the reflux ratio at its start, {s.refluxStart}, the objective (reflux ratio plus active stages) is {s.objective.toFixed(1)}.
       </Text>
-      <OriginMark of="engine" note={golden("optim13, optim14 and optim15") + "; the relaxed count of optim14 is the line of its recorded log of 2026-12-08"} />
+      <OriginMark of="engine" note={golden("optim13, optim14 and optim15") + "; the relaxed count of optim14 is read from its recorded run"} />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-corners="">
           <Table.Thead><Table.Tr><Table.Th>case</Table.Th><Table.Th>relaxed answer</Table.Th><Table.Th>golden column</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr><Table.Td>{T.cases.optim15}</Table.Td><Table.Td>integral shares: an ordinary column</Table.Td><Table.Td>{g.optim15.nStages} stages, feed stage {g.optim15.feedStage}, R {g.optim15.R.toFixed(4)}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>{T.cases.optim13}</Table.Td><Table.Td>integral shares: an ordinary column</Table.Td><Table.Td>{g.optim13.nStages} stages, feed stage {g.optim13.feedStage}, R {g.optim13.R.toFixed(4)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>{T.cases.optim14}</Table.Td><Table.Td>fractional: {MT1_LOG.relaxed.nActive} active stages at the tight step's convergence</Table.Td><Table.Td>{g.optim14.nStages} stages, the best of the neighbourhood</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>{T.cases.optim14}</Table.Td><Table.Td>fractional: {m.relaxed.nActive} active stages at a converged tight step</Table.Td><Table.Td>{g.optim14.nStages} stages, the best of the neighbourhood</Table.Td></Table.Tr>
           </Table.Tbody>
         </Table>
       </Box>
@@ -165,7 +153,7 @@ export function RelaxationStartCard(): JSX.Element {
 export function IntegerFamiliesCard(): JSX.Element {
   const v = optim06BoxValues(), em = enumerationAgainstMads();
   return (
-    <Frame id="families" title="Five families of search over integer variables">
+    <Frame id="families" title="Six families of search over integer variables">
       <OriginMark of={["engine", "reference"]} note="the engine column quotes what the cited lines of the source do; the last row is literature (Biegler, Grossmann and Westerberg 1997; Viswanathan and Grossmann 1990, 1993)" />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-families="">
@@ -175,11 +163,6 @@ export function IntegerFamiliesCard(): JSX.Element {
           ))}</Table.Tbody>
         </Table>
       </Box>
-      <Slot id="S-L44a" title="Slot S-L44a, after lote 44: several integer variables under sqp and interiorPoint">
-        The engine's row for a product over several integer variables (backlog item C654) stands here once it is in the tree: its stop rule and its printed table.
-        Today the engine answers a second `integer;` variable with this sentence, read from its source ({T.sentences.secondInteger.file}:{T.sentences.secondInteger.line}):
-        {" "}<Text span ff="monospace" size="xs" data-minlp-second-integer="">{T.sentences.secondInteger.text}</Text>
-      </Slot>
       <OriginMark of="page" note={`powers of the ${v} values of optim06's integer box; the ratio of two golden rows`} />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-costs="">
@@ -193,7 +176,56 @@ export function IntegerFamiliesCard(): JSX.Element {
         One integer, both ends in the goldens: the enumeration (optim06) ends at V_strip {em.vEnumeration.toFixed(7)} kmol/s and one MADS run (optim07) at {em.vMads.toFixed(7)},
         a ratio of {em.ratio.toFixed(5)}, on the same stage count.
       </Text>
-      <Cites ids={["integer", "secondInteger", "madsFloor", "madsIntStop", "relaxCounts", "bayesRound"]} />
+      <Cites ids={["integer", "severalIntegers", "searchUpTo", "madsFloor", "madsAxial", "madsIntStop", "relaxCounts", "bayesRound"]} />
+    </Frame>
+  );
+}
+
+// ---- step 23: optim17 by both searches -------------------------------------------------------------------------------
+
+export function IntegerSearchCard(): JSX.Element {
+  const q = integerSearchFacts();
+  const runs = [{ id: "neighbourhood", word: "neighbourhood (as shipped)", r: q.near }, { id: "exhaustive", word: "exhaustive", r: q.all }];
+  const Ns = [...new Set(q.around.map((p) => p.stages))].sort((a, b) => a - b), fs = [...new Set(q.around.map((p) => p.feed))].sort((a, b) => a - b);
+  const at = (N: number, f: number): string => {
+    const p = q.around.find((x) => x.stages === N && x.feed === f);
+    return p === undefined ? "-" : p.objective === null ? "no state" : p.status === "solved" ? p.objective.toFixed(4) : p.status;
+  };
+  return (
+    <Frame id="integer-search" title="optim17: two integers, searched by neighbourhood and exhaustively">
+      <OriginMark of="engine" run={recorded(T.cases.optim17)} note={`recorded native runs of optim17 as shipped and of a scratch copy with integerSearch exhaustive, by ${MINLP_GENERATOR}; the design is held to the case's golden rows`} />
+      <Text size="sm">
+        Objective: the stage count plus {q.weightVstrip} times the stripping vapour in kmol/s, with at least {q.purity} of the light component in the distillate.
+        The {q.stagesValues} stage counts and {q.feedValues} feed stages make {q.combinations} combinations.
+      </Text>
+      <Box data-pan-x="" style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-searches="">
+          <Table.Thead><Table.Tr><Table.Th>integerSearch</Table.Th><Table.Th>combinations tried</Table.Th><Table.Th>simulations</Table.Th><Table.Th>solved</Table.Th><Table.Th>infeasible</Table.Th><Table.Th>no state</Table.Th><Table.Th>best design</Table.Th><Table.Th>objective</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>{runs.map(({ id, word, r }) => (
+            <Table.Tr key={id}><Table.Td>{word}</Table.Td><Table.Td>{r.subproblems} of {r.combinations}</Table.Td><Table.Td>{thousands(r.simulations)}</Table.Td><Table.Td>{r.byStatus.solved}</Table.Td><Table.Td>{r.byStatus.infeasible}</Table.Td><Table.Td>{r.byStatus.failed}</Table.Td>
+              <Table.Td>{r.best.stages} stages, feed on stage {r.best.feed}, R {r.best.R.toFixed(4)}</Table.Td><Table.Td>{r.best.objective.toFixed(4)}</Table.Td></Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm">How each run ends, as printed:</Text>
+      {runs.map(({ id, r }) => <Text key={id} size="xs" ff="monospace" data-minlp-claim={id}>{r.claim}</Text>)}
+      <Text size="sm" data-minlp-unknown="">
+        The exhaustive run also prints that {q.all.unknown} combinations gave no state, so their value is unknown and not worse.
+        Of these, {q.feedOutside} put the feed on the last stage or below it, where a column cannot be built.
+      </Text>
+      <Text size="sm">The objective at the best design and at the combinations beside it (exhaustive run; rows: stages, columns: feed stage):</Text>
+      <Box data-pan-x="" style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-around="">
+          <Table.Thead><Table.Tr><Table.Th>stages</Table.Th>{fs.map((f) => <Table.Th key={f}>feed {f}</Table.Th>)}</Table.Tr></Table.Thead>
+          <Table.Tbody>{Ns.map((N) => (
+            <Table.Tr key={N}><Table.Td>{N}</Table.Td>{fs.map((f) => <Table.Td key={f} fw={N === q.all.best.stages && f === q.all.best.feed ? 700 : undefined}>{at(N, f)}</Table.Td>)}</Table.Tr>
+          ))}</Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm">
+        The next best of these is {q.secondBest.stages} stages with the feed on stage {q.secondBest.feed}, at {q.secondBest.objective!.toFixed(4)}.
+      </Text>
+      <Cites ids={["severalIntegers", "searchEvery", "searchNeighbours", "searchUnknown", "optim17"]} />
     </Frame>
   );
 }
@@ -201,23 +233,23 @@ export function IntegerFamiliesCard(): JSX.Element {
 // ---- step 24: the strip of the stage count ------------------------------------------------------------------------
 
 export function Mt1StripCard(): JSX.Element {
-  const c = mt1Counts(), m = mt1Facts(), v = mt1Visited(MT1_LOG.relaxed.nActive), s = mt1Split();
-  const W = 760, H = 120, x0 = 24, x1 = W - 24, y = 62;
+  const c = mt1Counts(), m = mt1Facts(), v = mt1Visited(), s = mt1Split(), p = m.paperDesign;
+  const W = 760, H = 126, x0 = 24, x1 = W - 24, y = 62;
   const X = (n: number): number => x0 + (x1 - x0) * (n - c.stageCountMin) / (c.stageCountMax - c.stageCountMin);
   const all = Array.from({ length: c.stageCountMax - c.stageCountMin + 1 }, (_, i) => c.stageCountMin + i);
   return (
-    <Frame id="mt1-strip" title="MT1: the stage counts posed, visited and published">
-      <OriginMark of={["engine", "page", "reference"]} note={golden("optim14") + `; the visited counts are the engine's rule applied to the relaxed count of the recorded log (${MT1_LOG.relaxed.nActive}); the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI`} />
+    <Frame id="mt1-strip" title="MT1: the stage counts posed, run, skipped and published">
+      <OriginMark of={["engine", "page", "reference"]} note={golden("optim14") + `; the counts run and skipped are those of its recorded run (${MINLP_GENERATOR}), around the relaxed count ${m.relaxed.nActive}; the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI`} />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W, display: "block" }} role="img" data-minlp-strip=""
-          aria-label={`Stage counts ${c.stageCountMin} to ${c.stageCountMax}: visited ${v.counts.join(", ")}; best found ${m.nStages}; paper ${MT1_PAPER.stages}`}>
+          aria-label={`Stage counts ${c.stageCountMin} to ${c.stageCountMax}: run ${[...v.infeasibleCounts, ...v.feasibleCounts].join(", ")}; skipped ${v.skippedCounts.join(", ")}; best found ${m.nStages}; paper ${MT1_PAPER.stages}`}>
           <line x1={x0} y1={y} x2={x1} y2={y} stroke={INK} strokeWidth={1} />
           {all.map((n) => {
-            const visited = v.counts.includes(n);
+            const skipped = v.skippedCounts.includes(n), visited = v.counts.includes(n) && !skipped;
             return (
               <g key={n}>
-                <rect x={X(n) - 7} y={y - 7} width={14} height={14} rx={2} fill={visited ? ACCENT : "none"} stroke={visited ? ACCENT : INK} strokeWidth={1} />
-                {(n % 3 === 0 || visited) && <text x={X(n)} y={y + 24} fontSize={10} textAnchor="middle" fill={TEXT}>{n}</text>}
+                <rect x={X(n) - 7} y={y - 7} width={14} height={14} rx={2} fill={visited ? ACCENT : "none"} stroke={visited || skipped ? ACCENT : INK} strokeWidth={1} strokeDasharray={skipped ? "3 2" : undefined} />
+                {(n % 3 === 0 || visited || skipped) && <text x={X(n)} y={y + 24} fontSize={10} textAnchor="middle" fill={TEXT}>{n}</text>}
               </g>
             );
           })}
@@ -225,8 +257,8 @@ export function Mt1StripCard(): JSX.Element {
           <text x={X(MT1_PAPER.stages)} y={y - 16} fontSize={11} textAnchor="middle" fill={TEXT}>paper: {MT1_PAPER.stages}</text>
           <rect x={X(m.nStages) - 9} y={y - 9} width={18} height={18} rx={2} fill="none" stroke={TEXT} strokeWidth={2} />
           <text x={X(m.nStages)} y={y - 16} fontSize={11} textAnchor="end" fill={TEXT}>best found: {m.nStages}</text>
-          <text x={X(v.highest)} y={y + 40} fontSize={11} textAnchor="end" fill={TEXT}>visited: {v.lowest} to {v.highest} (filled)</text>
-          <text x={x0} y={y + 40} fontSize={11} textAnchor="start" fill={TEXT}>stage count, {c.stageCountMin} to {c.stageCountMax}; empty squares were not tried</text>
+          <text x={x0} y={y + 55} fontSize={11} textAnchor="start" fill={TEXT}>run: {[...v.infeasibleCounts, ...v.feasibleCounts].join(", ")} (filled); skipped: {v.skippedCounts.join(", ")} (dashed)</text>
+          <text x={x0} y={y + 40} fontSize={11} textAnchor="start" fill={TEXT}>stage count, {c.stageCountMin} to {c.stageCountMax}; empty squares are outside the neighbourhood</text>
         </svg>
       </Box>
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
@@ -237,17 +269,29 @@ export function Mt1StripCard(): JSX.Element {
             <Table.Tr><Table.Td>objective, the paper's form</Table.Td><Table.Td>one less (the reboiler); paper {MT1_PAPER.objective}</Table.Td><Table.Td>{f3(m.objectivePaperForm)}, ratio {m.ratioToPaper.toFixed(4)}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>distillate by the balance</Table.Td><Table.Td>{s.byBalance.F.toFixed(0)} x ({s.byBalance.z.toFixed(2)} - {s.xB}) / ({s.xD} - {s.xB})</Table.Td><Table.Td>{f3(s.byBalance.D)} kmol/h; golden {s.goldenD.toFixed(4)}; paper {MT1_PAPER.distillate_kmol_h}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>distillate plus bottoms</Table.Td><Table.Td>golden D + golden B, in kmol/h</Table.Td><Table.Td>{s.goldenSum.toFixed(4)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>feed stage from the bottom</Table.Td><Table.Td>{m.nStages} - {m.feedStageTop} + 1</Table.Td><Table.Td>{m.feedFromBottom}; paper {MT1_PAPER.feedsFromBottom.join(" and ")}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>neighbourhood</Table.Td><Table.Td>{v.counts.length} counts x 3 x 3 feed positions, two starts each</Table.Td><Table.Td>{v.tuples} columns, {v.optimisations} optimisations</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>share of the posed space</Table.Td><Table.Td>{v.tuples} / {thousands(c.columns)}</Table.Td><Table.Td>{v.percentOfSpace.toFixed(2)} %</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>feed stages from the bottom</Table.Td><Table.Td>{m.feedsFromTop.map((f) => `${m.nStages} - ${f} + 1`).join("; ")}</Table.Td><Table.Td>{m.feedsFromBottom.join(" and ")}; paper {MT1_PAPER.feedsFromBottom.join(" and ")}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>neighbourhood</Table.Td><Table.Td>{v.counts.length} counts x 3 x 3 feed positions, two starts each; {v.skipped} skipped</Table.Td><Table.Td>{v.tuples} columns, {v.ran} run, {v.optimisationsRun} optimisations</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>share of the posed space</Table.Td><Table.Td>{v.ran} / {thousands(c.columns)}</Table.Td><Table.Td>{v.percentOfSpace.toFixed(2)} %</Table.Td></Table.Tr>
           </Table.Tbody>
         </Table>
       </Box>
-      <Slot id="S-L44b" title="Slot S-L44b: after the repair (lote 44)">
-        The same strip for the repaired search of backlog item C654 on MT1 and the run of the new case optim17 stand here once their golden rows exist.
-        The strip above stays as the record of the run of 2026-12-07.
-      </Slot>
-      <Cites ids={["relaxCounts", "relaxAdmissible", "relaxMaxIter"]} />
+      <Box data-pan-x="" style={{ overflowX: "auto" }}>
+        <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-counts="">
+          <Table.Thead><Table.Tr><Table.Th>stages</Table.Th><Table.Th>columns run</Table.Th><Table.Th>meet the purities</Table.Th><Table.Th>least R</Table.Th><Table.Th>least objective, engine form</Table.Th><Table.Th>column solves</Table.Th></Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {v.rows.map((r) => (
+              <Table.Tr key={r.stages}><Table.Td>{r.stages}</Table.Td><Table.Td>{r.columns > 0 ? r.columns : `none; ${r.skipped} skipped`}</Table.Td><Table.Td>{r.columns > 0 ? r.feasible : "not known"}</Table.Td>
+                <Table.Td>{r.leastR === null ? "-" : r.leastR.toFixed(4)}</Table.Td><Table.Td>{r.leastR === null ? "-" : f3(r.leastR + r.stages)}</Table.Td><Table.Td>{thousands(r.solves)}</Table.Td></Table.Tr>
+            ))}
+            <Table.Tr data-minlp-paper-design=""><Table.Td>{p.stages} (the paper's design)</Table.Td><Table.Td>1, a run of its own</Table.Td><Table.Td>1</Table.Td><Table.Td>{p.R.toFixed(4)}</Table.Td><Table.Td>{f3(p.objectiveEngine)}</Table.Td><Table.Td>-</Table.Td></Table.Tr>
+          </Table.Tbody>
+        </Table>
+      </Box>
+      <Text size="sm">
+        The last row is the paper's design, {MT1_PAPER.stages} stages with the feeds {MT1_PAPER.feedsFromBottom.join(" and ")} from the bottom, solved in the case's model, which has one pressure where the paper has four.
+        The paper prints R = {MT1_PAPER.reflux}.  Whether fewer than {MT1_PAPER.stages} trays are feasible in the paper's own model is not determined.
+      </Text>
+      <Cites ids={["relaxCounts", "relaxAdmissible", "relaxSkip"]} />
     </Frame>
   );
 }
@@ -258,7 +302,7 @@ export function CertifiesCard(): JSX.Element {
   const m = mt1Facts();
   const rows = [
     { what: "global optimum", needs: "the whole integer space, each continuous subproblem at its own global optimum; or bounds on a convex problem", who: "outer approximation and branch and bound on a convex problem (reference)" },
-    { what: "local optimum in a declared integer neighbourhood", needs: "every listed neighbour run, or a failed poll at the mesh floor", who: "the enumeration of optim06 (the whole box, local inside each count); MADS; the neighbourhood of the relaxation" },
+    { what: "local optimum in a declared integer neighbourhood", needs: "every listed neighbour run, or a failed poll at the mesh floor", who: "the enumeration of optim06 and an exhaustive integer search (the whole box, local inside each combination); the neighbourhood search of optim17 as shipped; MADS; the neighbourhood of the relaxation, its skipped columns excepted" },
     { what: "feasible design, closed and replayed", needs: "the balances closed and the replay identical to the table row", who: "every run of the engine, pass or fail" },
   ];
   return (
@@ -276,20 +320,20 @@ export function CertifiesCard(): JSX.Element {
         ))}
       </Box>
       <Box data-minlp-gap="">
-        <OriginMark of={["engine", "page"]} note={"the relaxed objective is the line of the recorded log of optim14 (2026-12-08); the best column's objective is the page's sum of two golden rows"} />
+        <OriginMark of={["engine", "page"]} note={"the relaxed objective is read from the recorded run of optim14; the best column's objective is the page's sum of two golden rows"} />
         <Text size="sm">
-          MT1: relaxed objective {f3(MT1_LOG.relaxed.objective)}, best ordinary column {f3(m.objectiveEngine)}; the difference is {f3(MT1_LOG.relaxed.objective - m.objectiveEngine)}, the sign of a lower bound.
+          MT1: relaxed objective {f3(m.relaxed.objective)}, best ordinary column {f3(m.objectiveEngine)}.  The relaxed value lies {f3(m.relaxedBelowBest)} below, the right sign for a lower bound.  It is a local optimum of the relaxed problem, so it proves no bound.
         </Text>
       </Box>
       <Box p="xs" style={CARD} data-minlp-mads-floor="">
-        <OriginMark of="assumption" note="a reading of the engine's poll: its directions are a Householder matrix of a Halton vector, a set of directions and not the list of the 3^p - 1 lattice neighbours" />
+        <OriginMark of="engine" note="the cited lines of src/solver/MADS.cpp; the count of lattice neighbours is the page's" />
         <Text size="sm" fw={700}>MADS at the floor</Text>
         <Text size="sm">
-          The stop of MADS on an all-integer problem means that one poll at the mesh floor failed.  A poll is a set of directions and not the full list of lattice neighbours,
-          so a better neighbour may stand beside the point returned.  The wording of this box is to be read again against the engine of lotes 43 and 44, which repair a stop beside a better neighbour (backlog item C781).
+          A poll is a set of directions and not the list of the 3 to the power p, less one, lattice neighbours.  Before the engine lets MADS stop it also tries one unit up and one unit down along each integer.
+          So no better point stands one unit away in a single integer; a better one may stand where two integers change together.
         </Text>
       </Box>
-      <Cites ids={["relaxLocal", "relaxBounds", "relaxReplay", "closure", "madsIntStop", "madsDirections"]} />
+      <Cites ids={["relaxLocal", "relaxBounds", "relaxReplay", "closure", "madsAxial", "madsIntStop", "madsDirections"]} />
     </Frame>
   );
 }
