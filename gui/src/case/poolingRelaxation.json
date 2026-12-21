@@ -1,0 +1,238 @@
+{
+ "_comment": "Written by bin/curate/c1012_pooling_relaxation.py (C1012 S4): ARITHMETIC OF THE RELAXATION, NOT AN ENGINE RUN. Exact simplex (rational numbers) on the numbers the pooling case declares; branch and bound on the pool quality; recomputed by a second route (vertex enumeration) in gui/tests/globalOptimisation.test.ts. --check does it again.",
+ "declared": {
+  "costA": 5.0,
+  "costB": 14.0,
+  "costC": 9.0,
+  "demX": 120.0,
+  "demY": 160.0,
+  "k": 0.001,
+  "limX": 0.03,
+  "limY": 0.015,
+  "priceX": 8.0,
+  "priceY": 14.0,
+  "zA": 0.04,
+  "zB": 0.01,
+  "zC": 0.025
+ },
+ "engineRuns": [
+  {
+   "case": "optim18_pooling_two_optima",
+   "id": "start1",
+   "objective": 266.692,
+   "poolQuality": 0.01
+  },
+  {
+   "case": "optim19_pooling_two_optima_start2",
+   "id": "start2",
+   "objective": 40.03717,
+   "poolQuality": 0.04
+  }
+ ],
+ "envelope": [
+  {
+   "lower": 0.799995,
+   "product": 1.9999875,
+   "qCentre": 0.025,
+   "qHi": 0.04,
+   "qLo": 0.01,
+   "uCentre": 79.9995,
+   "uHi": 159.999,
+   "upper": 3.19998,
+   "width": 2.399985
+  },
+  {
+   "lower": 0.799995,
+   "product": 1.39999125,
+   "qCentre": 0.0175,
+   "qHi": 0.025,
+   "qLo": 0.01,
+   "uCentre": 79.9995,
+   "uHi": 159.999,
+   "upper": 1.9999875,
+   "width": 1.1999925
+  },
+  {
+   "lower": 0.799995,
+   "product": 1.099993125,
+   "qCentre": 0.01375,
+   "qHi": 0.0175,
+   "qLo": 0.01,
+   "uCentre": 79.9995,
+   "uHi": 159.999,
+   "upper": 1.39999125,
+   "width": 0.59999625
+  },
+  {
+   "lower": 0.799995,
+   "product": 0.9499940625,
+   "qCentre": 0.011875,
+   "qHi": 0.01375,
+   "qLo": 0.01,
+   "uCentre": 79.9995,
+   "uHi": 159.999,
+   "upper": 1.099993125,
+   "width": 0.299998125
+  },
+  {
+   "lower": 0.799995,
+   "product": 0.87499453125,
+   "qCentre": 0.0109375,
+   "qHi": 0.011875,
+   "qLo": 0.01,
+   "uCentre": 79.9995,
+   "uHi": 159.999,
+   "upper": 0.9499940625,
+   "width": 0.1499990625
+  },
+  {
+   "lower": 0.799995,
+   "product": 0.837494765625,
+   "qCentre": 0.01046875,
+   "qHi": 0.0109375,
+   "qLo": 0.01,
+   "uCentre": 79.9995,
+   "uHi": 159.999,
+   "upper": 0.87499453125,
+   "width": 0.07499953125
+  },
+  {
+   "lower": 0.799995,
+   "product": 0.8187448828125,
+   "qCentre": 0.010234375,
+   "qHi": 0.01046875,
+   "qLo": 0.01,
+   "uCentre": 79.9995,
+   "uHi": 159.999,
+   "upper": 0.837494765625,
+   "width": 0.037499765625
+  },
+  {
+   "lower": 0.799995,
+   "product": 0.80936994140625,
+   "qCentre": 0.0101171875,
+   "qHi": 0.010234375,
+   "qLo": 0.01,
+   "uCentre": 79.9995,
+   "uHi": 159.999,
+   "upper": 0.8187448828125,
+   "width": 0.0187498828125
+  }
+ ],
+ "final": {
+  "gapAbsolute": 0.0,
+  "gapRelative": 0.0,
+  "upperBound": 266.692
+ },
+ "incumbent": {
+  "id": "start1",
+  "objective": 266.692,
+  "poolQuality": 0.01
+ },
+ "nodes": [
+  {
+   "bound": 306.69841666510416,
+   "children": [
+    1,
+    2
+   ],
+   "depth": 0,
+   "engineRuns": [
+    "start1",
+    "start2"
+   ],
+   "gapX": 0.8000008331770827,
+   "gapY": -1.0666699998124989,
+   "id": 0,
+   "parent": null,
+   "point": {
+    "a": 40.000416665104154,
+    "b": 106.665,
+    "c": 133.3288333302083,
+    "cX": 79.99483333020831,
+    "cY": 53.334,
+    "uX": 40.000416665104154,
+    "uY": 106.665,
+    "wX": 1.6000166666041662,
+    "wY": 1.06665
+   },
+   "qAtBound": 0.02000018750117188,
+   "qHi": 0.04,
+   "qLo": 0.01,
+   "split": 0.025,
+   "status": "feasible",
+   "verdict": "branched"
+  },
+  {
+   "bound": 266.692,
+   "depth": 1,
+   "engineRuns": [
+    "start1"
+   ],
+   "gapX": 0.0,
+   "gapY": 0.0,
+   "id": 1,
+   "parent": 0,
+   "point": {
+    "a": 0.0,
+    "b": 106.665,
+    "c": 53.334,
+    "cX": 0.0,
+    "cY": 53.334,
+    "uX": 0.0,
+    "uY": 106.665,
+    "wX": 0.0,
+    "wY": 1.06665
+   },
+   "qAtBound": 0.01,
+   "qHi": 0.025,
+   "qLo": 0.01,
+   "status": "feasible",
+   "verdict": "closed: bound within the tolerance of the incumbent"
+  },
+  {
+   "bound": 40.037166666666664,
+   "depth": 1,
+   "engineRuns": [
+    "start2"
+   ],
+   "gapX": 0.4000066661666625,
+   "gapY": 0.0,
+   "id": 2,
+   "parent": 0,
+   "point": {
+    "a": 40.001666666666665,
+    "b": 0.0,
+    "c": 79.99883333333334,
+    "cX": 79.99733333333333,
+    "cY": 0.0015,
+    "uX": 40.001666666666665,
+    "uY": 0.0,
+    "wX": 1.6000666666666667,
+    "wY": 0.0
+   },
+   "qAtBound": 0.03000025000208335,
+   "qHi": 0.04,
+   "qLo": 0.025,
+   "status": "feasible",
+   "verdict": "closed: bound within the tolerance of the incumbent"
+  }
+ ],
+ "poolFeeds": [
+  "A",
+  "B"
+ ],
+ "qRange": [
+  0.01,
+  0.04
+ ],
+ "sense": "maximise",
+ "tolerance": {
+  "absolute": 0.266692,
+  "relative": 0.001
+ },
+ "uMax": {
+  "X": 119.999,
+  "Y": 159.999
+ }
+}

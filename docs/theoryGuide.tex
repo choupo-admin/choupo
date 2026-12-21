@@ -21740,6 +21740,84 @@ witness the curvature; a second-order check on the null space of the
 active gradients is a request to the engine.  Section~\ref{sec:minlp-what-is-certified}
 states what the end of a run certifies when integers are present.
 
+\subsection{A pooling problem: bilinear limits, local optima and a relaxation bound}\label{sec:pooling-bilinear}
+
+The EduTool \emph{Several local optima, and a bound that closes the gap}
+(C1012; tool id \code{global-optimisation}) follows the two shipped cases
+\code{optim18\_pooling\_two\_optima} and \code{optim19\_pooling\_two\_optima\_start2}.
+The class of problem, a pool of blended feeds whose quality limits the
+products, is due to Haverly \cite{Haverly1978}; the instance is Choupo's own
+(toluene in benzene stands for the limited quality, as sulfur does in a
+refinery blend) and uses none of Haverly's numbers.  Symbols: $a$, $b$ the
+two pool feeds and $c$ the bypass feed (kmol/h); $u_s$, $c_s$ the flows from
+the pool and from the bypass to product $s\in\{X,Y\}$; $k$ the declared flow
+of the named carrier stream of each blender; $z_A,z_B,z_C$ the declared mole
+fractions of the limited component in the feeds; $\ell_s$ the limit on product
+$s$; $p_s$, $\kappa_f$ the declared price of product $s$ and cost of feed $f$;
+$q$ the mole fraction of the limited component in the pool.
+
+\paragraph{The problem as the case states it.}  The flowsheet is two mixers, two
+splitters and two blenders (\code{system/flowsheetDict}); the optimiser
+(\code{method sqp}) maximises
+$\sum_s p_s F_s-\sum_f\kappa_f F_f$ by seven decisions, the three feed flows and
+four split shares, under $x_{\mathrm{tol},s}\le\ell_s$ on each product and a
+demand limit on each product flow (\code{system/outerDict}).  A quality limit
+on a stream is read from the stream's published mole fraction
+(\code{ResponseExtractor.cpp:128--135}).  In flows the pool balance and the
+product limits are
+\begin{align}
+  q\,(u_X+u_Y) &= z_A\,a+z_B\,b, \label{eq:pool-balance}\\
+  q\,u_s + z_C\,c_s &\le \ell_s\,(u_s+c_s+k), \quad s\in\{X,Y\}, \label{eq:pool-limit}
+\end{align}
+and the products $q\,u_s$ of two unknowns make the problem non-convex.  With
+$q$ fixed both are linear and the problem is a linear programme.
+
+\paragraph{What the engine states.}  The sequential quadratic programme
+converges from different starts to different points and prints for each the
+certificate of Section~\ref{sec:kkt-certificate}, a statement about that point
+alone.  The two recorded optima are $266.692$ and $40.037$ money per hour, each
+with a certificate (\code{gui/src/case/poolingRuns.json}, recorded by
+\file{bin/curate/c1012\_pooling\_runs.py}).  Two further starts end in the
+active-set programme's refusal, \code{ActiveSetQP.cpp:451}; a run that stopped
+keeps no objective.  The carrier keeps every product defined: a mixer whose
+inlets are all zero is refused (\code{Mixer.cpp:399}), and a splitter whose
+fractions do not sum to one normalises them with a warning
+(\code{Splitter.cpp:104--110}).
+
+\paragraph{The envelope of one product.}  On a box $q_L\le q\le q_U$,
+$u_L\le u\le u_U$ the product $w=q\,u$ satisfies the four inequalities of
+McCormick \cite{McCormick1976}, each the expansion of a product of two
+non-negative distances to the box:
+\begin{align}
+  w &\ge q_L u+u_L q-q_L u_L, & w &\ge q_U u+u_U q-q_U u_U, \label{eq:mc-lower}\\
+  w &\le q_U u+u_L q-q_U u_L, & w &\le q_L u+u_U q-q_L u_U. \label{eq:mc-upper}
+\end{align}
+At the centre of the box the two upper rows and the two lower rows agree
+pairwise, and the envelope has the width $(q_U-q_L)(u_U-u_L)/2$, so
+halving the interval of $q$ halves it.  The rows are exact on the faces of the box.
+
+\paragraph{The relaxation and the tree.}  Replacing $q\,u_X$ and $q\,u_Y$ by
+$w_X$, $w_Y$ inside their envelopes, with $w_X+w_Y=z_Aa+z_Bb$ for the pool
+balance, gives a linear programme over the case's own balances, limits and
+bounds.  The case maximises, so its optimum $\bar\pi$ is an upper bound of the
+profit and every converged engine run is a feasible blend and a lower bound
+$\underline\pi$.  Branch and bound bisects the interval of $q$ and closes a
+node whose bound is at most $\underline\pi(1+\varepsilon)$, with
+$\varepsilon=10^{-3}$.  On the shipped instance the root bound is $306.698$,
+the two halves close at $266.692$ and $40.037$, and the final gap to the best
+run is zero to the printed digits
+(\code{gui/src/case/poolingRelaxation.json}).
+
+\paragraph{Validity and origin.}  The linear programmes are solved exactly in
+rational numbers by \file{bin/curate/c1012\_pooling\_relaxation.py} from the
+numbers the case declares and recomputed in the test of the page by vertex
+enumeration; this is the ARITHMETIC OF THE RELAXATION, not an engine run, under the
+six conditions of the settled contract of the same name.  The relaxed model is a
+restatement of the case's balances: it is exact for the instance and an
+equivalence the page asserts, not one the engine proves.  Source: McCormick
+\cite{McCormick1976} for the inequalities; Haverly \cite{Haverly1978} for the
+problem class.
+
 \subsection{From KKT to a quadratic program}
 
 Newton's method on the nonlinear KKT system
@@ -53150,6 +53228,17 @@ Springer, 1978. Source of the \emph{damped}-BFGS modification (the
 $\theta$ blend toward $\Bv\mathbf s$) that keeps the SQP Hessian
 approximation positive definite even when the Lagrangian curvature is
 indefinite.
+
+\bibitem{Haverly1978} Haverly, C. A., Studies of the behavior of recursion for the
+pooling problem, \emph{ACM SIGMAP Bulletin} (1978) 19--28,
+doi:10.1145/1111237.1111238. Cited for the class of the pooling problem only; none of
+its numbers is used (Sec.~\ref{sec:pooling-bilinear}).
+
+\bibitem{McCormick1976} McCormick, G. P., Computability of global solutions to
+factorable nonconvex programs: Part I --- Convex underestimating problems,
+\emph{Mathematical Programming} \textbf{10} (1976) 147--175,
+doi:10.1007/BF01580665. Source of the four inequalities that enclose a product of two
+bounded variables (Sec.~\ref{sec:pooling-bilinear}).
 
 \bibitem{Davidon1959} Davidon, W. C., ``Variable metric method for minimization'', SIAM J. Optim. 1 (1991) 1--17; the Argonne National Laboratory Research and Development Report ANL-5990 of May 1959 (revised November 1959), published with a belated preface (p.~1). Read for sec:sqp-dfp-bfgs: title page and preface (pp.~1--2), for the history only.
 

@@ -4000,3 +4000,21 @@ version) on every law card; no legal number of a row is typed in a lesson module
 corrigendum or consolidated version, and never fails a suite.  No charge-limit figure and no
 safety-class column ship without the primary in hand (design R3, R11).  Record:
 [`docs/design/c1011-refrigerant-choice.md`](../design/c1011-refrigerant-choice.md) section 10.
+
+### RELAXATION ARITHMETIC: when a page may print a bound the engine does not compute (settled 2026-12-21, C1012 S4, decision R10, do NOT relitigate)
+The engine solves no linear programme and prints no bound.  A chapter may still show a LOWER or UPPER
+bound of an engine problem (a McCormick relaxation, a branch-and-bound tree, a targeting table) as
+page arithmetic, and only under all six conditions: (1) its inputs are numbers the case DECLARES
+(prices, limits, bounds, feed compositions, carriers) read from the case's own files, or rows of an
+engine run; (2) it uses no property, correlation, physical constant or equation of state; (3) the
+engine prints no such quantity (else the engine's row is the number and the page reads it); (4) it
+is ONE named build-stage module with a `--check` (for the pooling chapter `bin/curate/c1012_pooling_relaxation.py`
+-> `gui/src/case/poolingRelaxation.json`), labelled on the page "ARITHMETIC OF THE RELAXATION, NOT AN
+ENGINE RUN"; (5) it is computed TWICE by independent routes (the generator's exact simplex, the
+test's vertex enumeration written from the declared numbers) and the two agree to 1e-6; (6) its
+relation to every engine number it sits beside is ASSERTED in the test (a bound of a maximisation
+is at least every converged run inside its box; the incumbent is a recorded engine row and equals
+the profit by the balance of the golden streams).  The engine's runs are the other bound and are
+never relabelled: a stopped run has no objective, and "the best of N" is taken over CONVERGED runs.
+The word "global" is never said of an engine row.  Record:
+[`docs/design/c1012-optimisation-kkt-global-networks.md`](../design/c1012-optimisation-kkt-global-networks.md) section 10.

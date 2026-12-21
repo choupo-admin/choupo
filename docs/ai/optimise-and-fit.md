@@ -75,7 +75,10 @@ start (`optim18_pooling_two_optima`, `optim19_pooling_two_optima_start2`:
 266.69 and 40.04 money per hour, both CONVERGED), report each start's status,
 and take "the best of N" over CONVERGED runs only: a stopped run prints a
 `best objective` for an infeasible iterate.  The objective and multipliers are
-printed lines, not result-JSON rows (C1012 request E3).
+printed lines, not result-JSON rows (C1012 request E3).  A bound over the whole range is not an
+engine number: the chapter `global-optimisation` shows a McCormick relaxation and branch and
+bound as the page's arithmetic on the declared numbers (contract RELAXATION ARITHMETIC), the
+engine's runs being the lower bounds.
 
 `method sqp;` updates its Lagrangian Hessian by damped BFGS; `options {
 hessianUpdate dfp; }` swaps in the DFP update (C649, for teaching: same
