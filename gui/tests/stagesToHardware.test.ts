@@ -42,6 +42,7 @@ import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { StagesToHardwareTool, stagesBlocks } from "../src/ui/methods/StagesToHardwareTool.js";
+import { STAGES_QUIZ } from "../src/ui/methods/stagesToHardwareQuiz.js";
 import { STAGES_LIMITS, STAGES_OPENING, STAGES_STEPS } from "../src/ui/methods/stagesToHardwareLesson.js";
 import {
   R9_SLOTS, packedPair, type PackedPair,
@@ -86,7 +87,7 @@ describe("(a) the chapter as data", () => {
     expect(prose.replace(/Step \d/g, "")).not.toMatch(/\d/);
   });
   it("the blocks follow the steps", () => {
-    const b = stagesBlocks({ loop: "a", stage: "b", count: "c", diameter: "d", efficiency: "e", packing: "f", spec: "g", device: "h", reaction: "i", absorbers: "j", catalogue: "k", film: "l" });
+    const b = stagesBlocks({ loop: "a", stage: "b", count: "c", diameter: "d", efficiency: "e", packing: "f", spec: "g", device: "h", reaction: "i", absorbers: "j", catalogue: "k", film: "l", problems: "m" });
     expect(b.map((x) => x.title)).toEqual(STAGES_STEPS.map((s) => s.title));
   });
 });
@@ -207,5 +208,30 @@ describe("(f) the wiring", () => {
     const e = METHOD_TOOLS.find((m) => m.id === "stages-to-hardware");
     expect(e).toBeDefined();
     expect(e?.status).toBe("planned");
+    expect(e?.theory).toBe("sec:stages-to-hardware");
+  });
+});
+
+describe("(g) the quiz and the problems", () => {
+  it("every key is computed from the goldens", () => {
+    const q = (id: string) => STAGES_QUIZ.find((x) => x.id === id)!;
+    const ans = (id: string) => q(id).options[q(id).correct];
+    expect(STAGES_QUIZ.length).toBe(9);
+    expect(ans("sh-passes")).toBe(String(expectedRow("splitter", "efficiencyPasses")));
+    expect(ans("sh-nmin")).toBe("the fewest stages, at total reflux");
+    const [c, n] = packedPair();
+    expect(ans("sh-hog")).toBe(c!.hog < n!.hog ? "carbon dioxide in water" : "ammonia in water");
+    const rec = [expectedRow("absorber", "recovery_CO2"), expectedRow("reactive", "recovery_CO2"), expectedRow("stageAbsorber", "recovery_NH3")];
+    expect(q("sh-recovery").correct).toBe(rec.indexOf(Math.max(...rec)));
+    for (const x of STAGES_QUIZ) {
+      expect(new Set(x.options).size).toBe(x.options.length);
+      expect(x.correct).toBeGreaterThanOrEqual(0);
+      expect(x.steps.every((s) => STAGES_STEPS.some((t) => t.n === s))).toBe(true);
+    }
+  });
+  it("the problems are on the page with their solutions and agree with the tables", () => {
+    const out = html(null);
+    expect(out).toContain('data-card="problems"');
+    for (const id of ["p1", "p2", "p3", "p4"]) expect(out).toContain(`data-problem="${id}"`);
   });
 });

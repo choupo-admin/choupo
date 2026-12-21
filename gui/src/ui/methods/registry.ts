@@ -960,10 +960,10 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Hardware",
     discipline: "Process design & economics", kind: "construction", status: "planned",
     origins: ["engine", "page"],
-    teaches: "One cyclohexane and n-heptane splitter followed through the decisions of a design: the flowsheet loop and the all-stage column solve, what the stage model is given and never asked, a stage count before any stage is solved, a diameter before an efficiency, one declared efficiency against one computed for every tray, a bed's height and diameter in place of trays, and the engine varying one declared number to meet a target.",
-    theory: "sec:tray-efficiency-mesh",
+    teaches: "One cyclohexane and n-heptane splitter followed through the decisions of a design: the flowsheet loop and the all-stage column solve, what the stage model is given and never asked, a stage count before any stage is solved, a diameter before an efficiency, one declared efficiency against one computed for every tray, a bed's height and diameter in place of trays, and the engine varying one declared number to meet a target, then trays against packing, fast and slow reaction, three absorbers and their solvents, and which film holds the resistance.",
+    theory: "sec:stages-to-hardware",
     fedBy: "gui/src/case/stagesToHardwareTable.json (bin/curate/c755_stages_table.py, golden rows of shortcut03, column37, column21, "
-      + "ratebased05 and packedAbsorber03) and live copies of column37 and process05",
+      + "ratebased05, packing01, trayEfficiency01 and packedAbsorber01-05) and live copies of column37 and process05",
   },
   //  C1000 (2026-12-20), slice K1: how chemical companies compete; branch 6, node `economics`, after the demand.
   {

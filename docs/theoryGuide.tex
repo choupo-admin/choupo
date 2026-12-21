@@ -40991,6 +40991,99 @@ properties follow IAPWS R7-97 \cite{IAPWS_R797}; surface condensers as heat exch
 by Kern \cite{Kern1950} and by Serth and Lestina \cite{SerthLestina2014}; none of the chapter's numbers
 is taken from either book.
 
+\subsection{From ideal stages to hardware: the order of a column's decisions}\label{sec:stages-to-hardware}
+
+The EduTool \emph{From ideal stages to hardware} (C755; tool id
+\code{stages-to-hardware}) follows one column, the cyclohexane and $n$-heptane
+splitter of \code{column37\_yanagi\_efficiency\_fullMESH} at 34~kPa, through the
+decisions that turn an equilibrium model into equipment, and shows which numbers
+each decision asks for.  Every engine number is a golden row of a shipped case,
+written into \file{gui/src/case/stagesToHardwareTable.json} by
+\file{bin/curate/c755\_stages\_table.py}; the page forms only differences,
+quotients and products of two rows of one run.  Symbols: $N$ the number of
+stages, with $N_\mathrm{min}$ at total reflux and $N_\mathrm{op}$ at the operating
+reflux; $R$ the reflux ratio; $D$ the diameter (m); $E_\mathrm{MV}$ the Murphree
+vapour efficiency of a tray; $Z$ the packed height (m); $H_\mathrm{OG}$ and
+$N_\mathrm{OG}$ the height and the number of overall gas-phase transfer units;
+$\mathrm{Ha}$ the Hatta number and $E$ the enhancement factor; $\Delta P_\mathrm{s}$
+the pressure drop per theoretical stage (mbar).
+
+\paragraph{As implemented: the order.}  The stage model asks for the number of
+stages, the feed stage, the pressure and two specifications and runs without a
+diameter or a tray; the hydraulics and the efficiency are blocks that read its
+results.  The estimate of the stage count is the shortcut column
+(Fenske--Underwood--Gilliland, Section~\ref{sec:fug-vs-mesh} compares it with a
+rigorous column) on the products of the stage-by-stage column.  The diameter is
+asked in one of two directions of the same calculation: in design mode a fraction
+of flooding is given and the diameter is the result, in rating mode the diameter is
+given and the approach to flooding is the result; the engine prints the diameter a
+design would give beside the one rated, so that the margin
+\begin{equation}
+  \Delta D = D_\mathrm{built} - \max\bigl(D_\mathrm{rect},\,D_\mathrm{strip}\bigr)
+  \label{eq:stages-margin}
+\end{equation}
+is the page's difference of three rows.  The Murphree efficiency is declared (one
+number for the column) or computed (a value for every tray, from the tray geometry
+and the traffic, Section~\ref{sec:tray-efficiency-mesh}); the two are exclusive
+and the refusal is printed as the engine writes it.  A packed bed is rated like a
+tray column, with $Z$ and the diameter declared, and its height is the product
+\begin{equation}
+  Z = H_\mathrm{OG}\,N_\mathrm{OG},
+  \label{eq:stages-bed-height}
+\end{equation}
+which the page forms from two golden rows and which agrees with the case's height
+row (Section~\ref{sec:packedAbsorber}).  The three devices are compared by the
+pressure drop per theoretical stage, each the product or quotient of two rows of
+ONE run at total reflux,
+\begin{equation}
+  \Delta P_\mathrm{s}=\frac{\Delta P_\mathrm{column}}{N_\mathrm{trays}}
+  \ \text{(trays)},\qquad
+  \Delta P_\mathrm{s}=\Bigl(\frac{\Delta P}{Z}\Bigr)\mathrm{HETP}
+  \ \text{(beds)}.
+  \label{eq:stages-dp-stage}
+\end{equation}
+The Hatta number against the enhancement factor, $E/\mathrm{Ha}$ near one, marks
+the film regime of a reactive absorber; the slow regime is refused by the engine
+by name and the page quotes the case's own description.  Absorption is physical
+when the recovery follows the solubility at the pressure of the gas and chemical
+when a reaction in the film adds to the rate; the page prints, for water under
+pressure, a caustic solution at atmospheric pressure and a stage absorber, the
+recoveries the cases declare.  The height equivalent to a theoretical stage is
+not a constant of the packing
+(\cite{SeaderHR2016}; Section~\ref{sec:packedAbsorber}): it is the height of a
+transfer unit times a factor of the absorption factor, and the page shows the
+heights of a transfer unit of two solutes on one packing and leaves the absorption
+factor, the equivalent height and the liquid-film share as named empty rows until
+the engine prints them.
+
+\paragraph{Numbers of the cases.}  The splitter at 11 stages and a reflux of 5
+returns a light-key purity of 0.8954 in the distillate with computed efficiencies
+from 0.7069 to 0.9107 (mean 0.7988) in 8 passes of the outer loop; the shortcut
+column on the same products gives $N_\mathrm{min}=6.809$, $R_\mathrm{min}=1.590$
+and $N_\mathrm{op}=8.883$.  Rated at 1.2~m, the sections would need 1.071 and
+1.133~m, a margin of 0.067~m, with a largest approach to flooding of 0.7135.
+The pressure drop per theoretical stage is 5.899~mbar for the sieve trays of
+\code{trayEfficiency01\_yanagi14} (3.805~kPa over 6.449 stages), 0.850~mbar for the
+random packing of \code{ratebased05\_billetSchultes\_pall25\_c6c7} and 0.220~mbar
+for the structured packing of \code{packing01\_schulz\_0p10bar}.  The caustic
+absorber \code{packedAbsorber05\_CO2\_NaOH\_reactive} has $\mathrm{Ha}$ from 11.59
+to 12.24 and $E$ from 11.52 to 12.20, the quotient 0.994 to 0.997.  The recoveries
+are 0.936 (water at 30~bar, \code{packedAbsorber03}), 0.448 (caustic in 3~m) and
+0.677 (ammonia in a stage absorber).  On one packing, carbon dioxide in water has
+$H_\mathrm{OG}=0.9429$~m with $N_\mathrm{OG}=8.485$ (8.000~m) and ammonia in
+water $0.3760$~m with 10.64 (4.000~m): a ratio of the two heights of 2.508,
+which is not read as a film share.  All are rows of the table named above.
+
+\paragraph{Validity and source.}  The splitter is a witness of the chain, not a
+validation: the trays and the viscosity are those of a laboratory paper at total
+reflux \cite{YanagiSakata1982}, and the feed, the reflux and the distillate are
+assumptions of the case.  The hydraulics rate sieve trays with one pass; the
+beds of the device comparison are at total reflux and are not the splitter's
+separation; the choice of device by service and of absorber by solvent is not
+tabulated, because no page of a handbook was read for it
+(request S0 of the design note); the absorption factor, the equivalent height
+and the film share wait for engine request R9.
+
 \subsection{Why a nested Newton (compressor / turbine)}
 
 The catch: $P_{\text{out}}$ is unknown --- it is what we furnished work
@@ -54325,6 +54418,11 @@ Secs.~9.5.2 (Chen's correlation and the fits of its two figures), 9.5.6
 (Eq.~9.84) and 10.5 (vertical thermosiphon design), with Examples~9.7 and
 10.4, are Sec.~\ref{sec:thermosiphon-reboiler}.
 
+\bibitem{YanagiSakata1982} Yanagi, T.\ and Sakata, M., ``Performance of a
+commercial scale 14\,\% hole area sieve tray'', \emph{Ind.\ Eng.\ Chem.\
+Process Des.\ Dev.}\ \textbf{21} (1982) 712--717.  FRI 1.2~m column; Table~III
+tabulated runs, the 8\,\% tray in Figs.~12--13.
+
 \bibitem{Weisbach1845} Weisbach, J., \emph{Lehrbuch der Ingenieur- und
 Maschinen-Mechanik}, Vol.~1, Braunschweig, 1845; and Darcy, H.,
 \emph{Recherches exp\'erimentales relatives au mouvement de l'eau dans
@@ -54730,11 +54828,6 @@ diameter.
 
 \bibitem{Kister1992} Kister, H.~Z., \emph{Distillation Design}, McGraw-Hill, New York,
 1992, Ch.~6 (Example~6.1, pp.~337--352: a two-pass sieve depropanizer).
-
-\bibitem{YanagiSakata1982} Yanagi, T.\ and Sakata, M., ``Performance of a
-commercial scale 14\,\% hole area sieve tray'', \emph{Ind.\ Eng.\ Chem.\
-Process Des.\ Dev.}\ \textbf{21} (1982) 712--717.  FRI 1.2~m column; Table~III
-tabulated runs, the 8\,\% tray in Figs.~12--13.
 
 \bibitem{ChanFair1984} Chan, H.\ and Fair, J.~R., ``Prediction of point
 efficiencies on sieve trays.\ 1.\ Binary systems'', \emph{Ind.\ Eng.\ Chem.\
