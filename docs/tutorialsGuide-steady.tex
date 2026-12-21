@@ -17250,6 +17250,626 @@ Hand anchor: IAPWS-IF97 / the steam tables (Wagner \& Kruse 1998; IAPWS R7-97(20
 \goldmore{65}
 \end{tutgolden}
 
+\clearpage
+\tutentry{refrigerant01\_ammonia\_cubic}{tutorials/steady/power/refrigerant01\_ammonia\_cubic}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of ammonia (R-717) on Peng-Robinson between saturation at 263.15 K and 308.15 K, the flowsheet of heatPump01: one of the working fluids the heat-pump chapter compares.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on ammonia (R-717).
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the condenser (to saturated liquid), 1 kg/s circulating.
+
+The two pressures are the specification of the cycle: they are the pressures at which the phase changers of this package report the two declared saturation temperatures (263.15 K and 308.15 K), found by a secant search on those reported values.
+
+\end{tutnarrative}
+\tutreadme{Cycle of ammonia (R-717) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 303.9 kW $\ast$ evaporator duty 1104 kW $\ast$ condenser duty -1408 kW $\ast$ compressor outlet 411.17 K $\ast$ vapour fraction after the valve 0.165}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.0587199060482}
+\goldrow{stream}{liquidHP}{T}{308.150005296}
+\goldrow{stream}{twoPhaseLP}{F}{0.0587199060482}
+\goldrow{stream}{twoPhaseLP}{T}{263.150003369}
+\goldrow{stream}{vapourHP}{F}{0.0587199060482}
+\goldrow{stream}{vapourHP}{T}{411.171728467}
+\goldrow{stream}{vapourLP}{F}{0.0587199060482}
+\goldrow{stream}{vapourLP}{T}{263.150003369}
+\goldrow{kpi}{compressor}{F}{0.0587199060482}
+\goldrow{kpi}{compressor}{P\_in}{292952.985}
+\goldrow{kpi}{compressor}{P\_out}{1361521.15}
+\goldrow{kpi}{compressor}{T\_in}{263.150003369}
+\goldrow{kpi}{compressor}{T\_out}{411.171728467}
+\goldrow{kpi}{compressor}{T\_out\_isen}{379.574418962}
+\goldmore{67}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant02\_propane}{tutorials/steady/power/refrigerant02\_propane}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of propane (R-290) on Peng-Robinson between saturation at 263.15 K and 308.15 K, the flowsheet of heatPump01: one of the working fluids the heat-pump chapter compares.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on propane (R-290).
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the condenser (to saturated liquid), 1 kg/s circulating.
+
+The two pressures are the specification of the cycle: they are the pressures at which the phase changers of this package report the two declared saturation temperatures (263.15 K and 308.15 K), found by a secant search on those reported values.
+
+\end{tutnarrative}
+\tutreadme{Cycle of propane (R-290) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 78.94 kW $\ast$ evaporator duty 270.4 kW $\ast$ condenser duty -349.3 kW $\ast$ compressor outlet 323.49 K $\ast$ vapour fraction after the valve 0.306}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.0226777939042}
+\goldrow{stream}{liquidHP}{T}{308.150000142}
+\goldrow{stream}{twoPhaseLP}{F}{0.0226777939042}
+\goldrow{stream}{twoPhaseLP}{T}{263.149996574}
+\goldrow{stream}{vapourHP}{F}{0.0226777939042}
+\goldrow{stream}{vapourHP}{T}{323.491991637}
+\goldrow{stream}{vapourLP}{F}{0.0226777939042}
+\goldrow{stream}{vapourLP}{T}{263.149996574}
+\goldrow{kpi}{compressor}{F}{0.0226777939042}
+\goldrow{kpi}{compressor}{P\_in}{344773.089}
+\goldrow{kpi}{compressor}{P\_out}{1219802.32}
+\goldrow{kpi}{compressor}{T\_in}{263.149996574}
+\goldrow{kpi}{compressor}{T\_out}{323.491991637}
+\goldrow{kpi}{compressor}{T\_out\_isen}{313.632736557}
+\goldmore{67}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant03\_propene}{tutorials/steady/power/refrigerant03\_propene}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of propene (R-1270) on Peng-Robinson between saturation at 263.15 K and 308.15 K, the flowsheet of heatPump01: one of the working fluids the heat-pump chapter compares.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on propene (R-1270).
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the condenser (to saturated liquid), 1 kg/s circulating.
+
+The two pressures are the specification of the cycle: they are the pressures at which the phase changers of this package report the two declared saturation temperatures (263.15 K and 308.15 K), found by a secant search on those reported values.
+
+\end{tutnarrative}
+\tutreadme{Cycle of propene (R-1270) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 81.32 kW $\ast$ evaporator duty 279.5 kW $\ast$ condenser duty -360.8 kW $\ast$ compressor outlet 330.9 K $\ast$ vapour fraction after the valve 0.292}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.0237636938286}
+\goldrow{stream}{liquidHP}{T}{308.150006605}
+\goldrow{stream}{twoPhaseLP}{F}{0.0237636938286}
+\goldrow{stream}{twoPhaseLP}{T}{263.149999246}
+\goldrow{stream}{vapourHP}{F}{0.0237636938286}
+\goldrow{stream}{vapourHP}{T}{330.897955271}
+\goldrow{stream}{vapourLP}{F}{0.0237636938286}
+\goldrow{stream}{vapourLP}{T}{263.149999246}
+\goldrow{kpi}{compressor}{F}{0.0237636938286}
+\goldrow{kpi}{compressor}{P\_in}{427327.075}
+\goldrow{kpi}{compressor}{P\_out}{1472361.07}
+\goldrow{kpi}{compressor}{T\_in}{263.149999246}
+\goldrow{kpi}{compressor}{T\_out}{330.897955271}
+\goldrow{kpi}{compressor}{T\_out\_isen}{319.98678789}
+\goldmore{68}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant04\_isobutane}{tutorials/steady/power/refrigerant04\_isobutane}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of isobutane (R-600a) on Peng-Robinson between saturation at 263.15 K and 308.15 K, the flowsheet of heatPump01: one of the working fluids the heat-pump chapter compares.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on isobutane (R-600a).
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the condenser (to saturated liquid), 1 kg/s circulating.
+
+The two pressures are the specification of the cycle: they are the pressures at which the phase changers of this package report the two declared saturation temperatures (263.15 K and 308.15 K), found by a secant search on those reported values.
+
+\end{tutnarrative}
+\tutreadme{Cycle of isobutane (R-600a) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 72.39 kW $\ast$ evaporator duty 256.7 kW $\ast$ condenser duty -329.1 kW $\ast$ compressor outlet 313.38 K $\ast$ vapour fraction after the valve 0.291}
+\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.0172051298815}
+\goldrow{stream}{liquidHP}{T}{308.150001289}
+\goldrow{stream}{twoPhaseLP}{F}{0.0172051298815}
+\goldrow{stream}{twoPhaseLP}{T}{263.15000055}
+\goldrow{stream}{vapourHP}{F}{0.0172051298815}
+\goldrow{stream}{vapourHP}{T}{313.377963023}
+\goldrow{stream}{vapourLP}{F}{0.0172051298815}
+\goldrow{stream}{vapourLP}{T}{263.15000055}
+\goldrow{kpi}{compressor}{F}{0.0172051298815}
+\goldrow{kpi}{compressor}{P\_in}{108655.544}
+\goldrow{kpi}{compressor}{P\_out}{462938.531}
+\goldrow{kpi}{compressor}{T\_in}{263.15000055}
+\goldrow{kpi}{compressor}{T\_out}{313.377963023}
+\goldrow{kpi}{compressor}{T\_out\_isen}{303.413086056}
+\goldmore{67}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant05\_butane}{tutorials/steady/power/refrigerant05\_butane}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of butane (R-600) on Peng-Robinson between saturation at 263.15 K and 308.15 K, the flowsheet of heatPump01: one of the working fluids the heat-pump chapter compares.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on butane (R-600).
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the condenser (to saturated liquid), 1 kg/s circulating.
+
+The two pressures are the specification of the cycle: they are the pressures at which the phase changers of this package report the two declared saturation temperatures (263.15 K and 308.15 K), found by a secant search on those reported values.
+
+\end{tutnarrative}
+\tutreadme{Cycle of butane (R-600) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 79.21 kW $\ast$ evaporator duty 288.1 kW $\ast$ condenser duty -367.3 kW $\ast$ compressor outlet 315.61 K $\ast$ vapour fraction after the valve 0.267}
+\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.0172048930716}
+\goldrow{stream}{liquidHP}{T}{308.150000115}
+\goldrow{stream}{twoPhaseLP}{F}{0.0172048930716}
+\goldrow{stream}{twoPhaseLP}{T}{263.150000271}
+\goldrow{stream}{vapourHP}{F}{0.0172048930716}
+\goldrow{stream}{vapourHP}{T}{315.6080546}
+\goldrow{stream}{vapourLP}{F}{0.0172048930716}
+\goldrow{stream}{vapourLP}{T}{263.150000271}
+\goldrow{kpi}{compressor}{F}{0.0172048930716}
+\goldrow{kpi}{compressor}{P\_in}{69794.8705}
+\goldrow{kpi}{compressor}{P\_out}{327852.02}
+\goldrow{kpi}{compressor}{T\_in}{263.150000271}
+\goldrow{kpi}{compressor}{T\_out}{315.6080546}
+\goldrow{kpi}{compressor}{T\_out\_isen}{304.620181576}
+\goldmore{67}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant06\_dimethylEther}{tutorials/steady/power/refrigerant06\_dimethylEther}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of dimethyl ether (RE170) on Peng-Robinson between saturation at 263.15 K and 308.15 K, the flowsheet of heatPump01: one of the working fluids the heat-pump chapter compares.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on dimethyl ether (RE170).
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the condenser (to saturated liquid), 1 kg/s circulating.
+
+The two pressures are the specification of the cycle: they are the pressures at which the phase changers of this package report the two declared saturation temperatures (263.15 K and 308.15 K), found by a secant search on those reported values.
+
+\end{tutnarrative}
+\tutreadme{Cycle of dimethyl ether (RE170) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 93.24 kW $\ast$ evaporator duty 344.2 kW $\ast$ condenser duty -437.4 kW $\ast$ compressor outlet 335.63 K $\ast$ vapour fraction after the valve 0.235}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.0217068532877}
+\goldrow{stream}{liquidHP}{T}{308.150000391}
+\goldrow{stream}{twoPhaseLP}{F}{0.0217068532877}
+\goldrow{stream}{twoPhaseLP}{T}{263.149999954}
+\goldrow{stream}{vapourHP}{F}{0.0217068532877}
+\goldrow{stream}{vapourHP}{T}{335.628563604}
+\goldrow{stream}{vapourLP}{F}{0.0217068532877}
+\goldrow{stream}{vapourLP}{T}{263.149999954}
+\goldrow{kpi}{compressor}{F}{0.0217068532877}
+\goldrow{kpi}{compressor}{P\_in}{184981.291}
+\goldrow{kpi}{compressor}{P\_out}{777954.854}
+\goldrow{kpi}{compressor}{T\_in}{263.149999954}
+\goldrow{kpi}{compressor}{T\_out}{335.628563604}
+\goldrow{kpi}{compressor}{T\_out\_isen}{321.312362519}
+\goldmore{67}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant07\_R134a}{tutorials/steady/power/refrigerant07\_R134a}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of R-134a on Peng-Robinson between saturation at 263.15 K and 308.15 K, the flowsheet of heatPump01: one of the working fluids the heat-pump chapter compares.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on R-134a.
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the condenser (to saturated liquid), 1 kg/s circulating.
+
+The two pressures are the specification of the cycle: they are the pressures at which the phase changers of this package report the two declared saturation temperatures (263.15 K and 308.15 K), found by a secant search on those reported values.
+
+\end{tutnarrative}
+\tutreadme{Cycle of 1,1,1,2-tetrafluoroethane (R-134a) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 41.74 kW $\ast$ evaporator duty 145.4 kW $\ast$ condenser duty -187.1 kW $\ast$ compressor outlet 323.93 K $\ast$ vapour fraction after the valve 0.302}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.00980084679316}
+\goldrow{stream}{liquidHP}{T}{308.150000152}
+\goldrow{stream}{twoPhaseLP}{F}{0.00980084679316}
+\goldrow{stream}{twoPhaseLP}{T}{263.150000026}
+\goldrow{stream}{vapourHP}{F}{0.00980084679316}
+\goldrow{stream}{vapourHP}{T}{323.927021908}
+\goldrow{stream}{vapourLP}{F}{0.00980084679316}
+\goldrow{stream}{vapourLP}{T}{263.150000026}
+\goldrow{kpi}{compressor}{F}{0.00980084679316}
+\goldrow{kpi}{compressor}{P\_in}{200003.536}
+\goldrow{kpi}{compressor}{P\_out}{886519.072}
+\goldrow{kpi}{compressor}{T\_in}{263.150000026}
+\goldrow{kpi}{compressor}{T\_out}{323.927021908}
+\goldrow{kpi}{compressor}{T\_out\_isen}{312.939994005}
+\goldmore{67}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant08\_R32}{tutorials/steady/power/refrigerant08\_R32}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of R-32 on Peng-Robinson between saturation at 263.15 K and 308.15 K, the flowsheet of heatPump01: one of the working fluids the heat-pump chapter compares.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on R-32.
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the condenser (to saturated liquid), 1 kg/s circulating.
+
+The two pressures are the specification of the cycle: they are the pressures at which the phase changers of this package report the two declared saturation temperatures (263.15 K and 308.15 K), found by a secant search on those reported values.
+
+\end{tutnarrative}
+\tutreadme{Cycle of difluoromethane (R-32) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 75.59 kW $\ast$ evaporator duty 251.7 kW $\ast$ condenser duty -327.3 kW $\ast$ compressor outlet 367.64 K $\ast$ vapour fraction after the valve 0.268}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.0192218975857}
+\goldrow{stream}{liquidHP}{T}{308.150000104}
+\goldrow{stream}{twoPhaseLP}{F}{0.0192218975857}
+\goldrow{stream}{twoPhaseLP}{T}{263.149998884}
+\goldrow{stream}{vapourHP}{F}{0.0192218975857}
+\goldrow{stream}{vapourHP}{T}{367.636978394}
+\goldrow{stream}{vapourLP}{F}{0.0192218975857}
+\goldrow{stream}{vapourLP}{T}{263.149998884}
+\goldrow{kpi}{compressor}{F}{0.0192218975857}
+\goldrow{kpi}{compressor}{P\_in}{583312.83}
+\goldrow{kpi}{compressor}{P\_out}{2210755.23}
+\goldrow{kpi}{compressor}{T\_in}{263.149998884}
+\goldrow{kpi}{compressor}{T\_out}{367.636978394}
+\goldrow{kpi}{compressor}{T\_out\_isen}{350.441308835}
+\goldmore{67}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant09\_R1234yf}{tutorials/steady/power/refrigerant09\_R1234yf}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of R-1234yf on Peng-Robinson between saturation at 263.15 K and 308.15 K, the flowsheet of heatPump01: one of the working fluids the heat-pump chapter compares.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on R-1234yf.
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the condenser (to saturated liquid), 1 kg/s circulating.
+
+The two pressures are the specification of the cycle: they are the pressures at which the phase changers of this package report the two declared saturation temperatures (263.15 K and 308.15 K), found by a secant search on those reported values.
+
+\end{tutnarrative}
+\tutreadme{Cycle of 2,3,3,3-tetrafluoropropene (R-1234yf) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 33.55 kW $\ast$ evaporator duty 109.9 kW $\ast$ condenser duty -143.5 kW $\ast$ compressor outlet 312.42 K $\ast$ vapour fraction after the valve 0.359}
+\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.0087687300073}
+\goldrow{stream}{liquidHP}{T}{308.150000013}
+\goldrow{stream}{twoPhaseLP}{F}{0.0087687300073}
+\goldrow{stream}{twoPhaseLP}{T}{263.150000171}
+\goldrow{stream}{vapourHP}{F}{0.0087687300073}
+\goldrow{stream}{vapourHP}{T}{312.424991013}
+\goldrow{stream}{vapourLP}{F}{0.0087687300073}
+\goldrow{stream}{vapourLP}{T}{263.150000171}
+\goldrow{kpi}{compressor}{F}{0.0087687300073}
+\goldrow{kpi}{compressor}{P\_in}{220969.422}
+\goldrow{kpi}{compressor}{P\_out}{896644.289}
+\goldrow{kpi}{compressor}{T\_in}{263.150000171}
+\goldrow{kpi}{compressor}{T\_out}{312.424991013}
+\goldrow{kpi}{compressor}{T\_out\_isen}{304.14230032}
+\goldmore{68}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant10\_R1234zeE}{tutorials/steady/power/refrigerant10\_R1234zeE}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of R-1234ze(E) on Peng-Robinson between saturation at 263.15 K and 308.15 K, the flowsheet of heatPump01: one of the working fluids the heat-pump chapter compares.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on R-1234ze(E).
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the condenser (to saturated liquid), 1 kg/s circulating.
+
+The two pressures are the specification of the cycle: they are the pressures at which the phase changers of this package report the two declared saturation temperatures (263.15 K and 308.15 K), found by a secant search on those reported values.
+
+\end{tutnarrative}
+\tutreadme{Cycle of trans-1,3,3,3-tetrafluoropropene (R-1234ze(E)) on Peng-Robinson: saturation at 263.15 K and 308.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 37.79 kW $\ast$ evaporator duty 130.3 kW $\ast$ condenser duty -168.1 kW $\ast$ compressor outlet 315.29 K $\ast$ vapour fraction after the valve 0.318}
+\tutreadme{The isentropic outlet lies below the condensing temperature (inside the dome); the run prices it on the vapour branch.}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.0087687300073}
+\goldrow{stream}{liquidHP}{T}{308.150000398}
+\goldrow{stream}{twoPhaseLP}{F}{0.0087687300073}
+\goldrow{stream}{twoPhaseLP}{T}{263.149999939}
+\goldrow{stream}{vapourHP}{F}{0.0087687300073}
+\goldrow{stream}{vapourHP}{T}{315.294801992}
+\goldrow{stream}{vapourLP}{F}{0.0087687300073}
+\goldrow{stream}{vapourLP}{T}{263.149999939}
+\goldrow{kpi}{compressor}{F}{0.0087687300073}
+\goldrow{kpi}{compressor}{P\_in}{147046.545}
+\goldrow{kpi}{compressor}{P\_out}{666575.818}
+\goldrow{kpi}{compressor}{T\_in}{263.149999939}
+\goldrow{kpi}{compressor}{T\_out}{315.294801992}
+\goldrow{kpi}{compressor}{T\_out\_isen}{305.461867883}
+\goldmore{67}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant11\_co2\_subcritical}{tutorials/steady/power/refrigerant11\_co2\_subcritical}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (58.0,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of carbon dioxide on the Span-Wagner equation below its critical temperature, saturation at 263.15 K and 298.15 K, the flowsheet of heatPump01.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on carbon dioxide (R-744).
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the condenser (to saturated liquid), 1 kg/s circulating.
+
+The two pressures are the specification of the cycle: they are the pressures at which the phase changers of this package report the two declared saturation temperatures (263.15 K and 298.15 K), found by a secant search on those reported values.
+
+\end{tutnarrative}
+\tutreadme{Cycle of carbon dioxide (R-744) on Span-Wagner reference equation: saturation at 263.15 K and 298.15 K. The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, condenser), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 48.44 kW $\ast$ evaporator duty 160.4 kW $\ast$ condenser duty -208.8 kW $\ast$ compressor outlet 336.63 K $\ast$ vapour fraction after the valve 0.38}
+\begin{tutgolden}
+\goldrow{stream}{liquidHP}{F}{0.0227221086117}
+\goldrow{stream}{liquidHP}{T}{298.150000002}
+\goldrow{stream}{twoPhaseLP}{F}{0.0227221086117}
+\goldrow{stream}{twoPhaseLP}{T}{263.149999936}
+\goldrow{stream}{vapourHP}{F}{0.0227221086117}
+\goldrow{stream}{vapourHP}{T}{336.629831858}
+\goldrow{stream}{vapourLP}{F}{0.0227221086117}
+\goldrow{stream}{vapourLP}{T}{263.149999936}
+\goldrow{kpi}{compressor}{F}{0.0227221086117}
+\goldrow{kpi}{compressor}{P\_in}{2648677.25}
+\goldrow{kpi}{compressor}{P\_out}{6434245.67}
+\goldrow{kpi}{compressor}{T\_in}{263.149999936}
+\goldrow{kpi}{compressor}{T\_out}{336.629831858}
+\goldrow{kpi}{compressor}{T\_out\_isen}{328.622639611}
+\goldmore{67}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant12\_co2\_transcritical\_80bar}{tutorials/steady/power/refrigerant12\_co2\_transcritical\_80bar}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (gasCooler) at (58.0,-0.0) {\textbf{gasCooler}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (gasCooler.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {cooledHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (gasCooler) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Transcritical carbon dioxide cycle on Span-Wagner: evaporation at 263.15 K, gas cooler at 80 bar to 308.15 K, the flowsheet of heatPump01 with the condenser replaced by a cooler.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on carbon dioxide (R-744).
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the gas cooler (outlet temperature declared), 1 kg/s circulating.
+
+The heat sink of the other cases (308.15 K) is above the critical temperature of carbon dioxide : no condensing pressure exists there. The high pressure (80 bar, above the critical pressure) is a free design choice; the gas cooler cools the fluid to 308.15 K without a phase change. The low pressure is that of refrigerant11 (saturation at 263.15 K).
+
+\end{tutnarrative}
+\tutreadme{Transcritical cycle of carbon dioxide: the gas cooler replaces the condenser (outlet 308.15 K, 80 bar). The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, gas cooler), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 61.86 kW $\ast$ evaporator duty 82.84 kW $\ast$ gas cooler duty -144.7 kW $\ast$ compressor outlet 356.72 K $\ast$ vapour fraction after the valve 0.68}
+\begin{tutgolden}
+\goldrow{stream}{cooledHP}{F}{0.0227221086117}
+\goldrow{stream}{cooledHP}{T}{308.15}
+\goldrow{stream}{twoPhaseLP}{F}{0.0227221086117}
+\goldrow{stream}{twoPhaseLP}{T}{263.149999936}
+\goldrow{stream}{vapourHP}{F}{0.0227221086117}
+\goldrow{stream}{vapourHP}{T}{356.724259624}
+\goldrow{stream}{vapourLP}{F}{0.0227221086117}
+\goldrow{stream}{vapourLP}{T}{263.149999936}
+\goldrow{kpi}{compressor}{F}{0.0227221086117}
+\goldrow{kpi}{compressor}{P\_in}{2648677.25}
+\goldrow{kpi}{compressor}{P\_out}{8000000}
+\goldrow{kpi}{compressor}{T\_in}{263.149999936}
+\goldrow{kpi}{compressor}{T\_out}{356.724259624}
+\goldrow{kpi}{compressor}{T\_out\_isen}{346.592544971}
+\goldmore{66}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant13\_co2\_transcritical\_90bar}{tutorials/steady/power/refrigerant13\_co2\_transcritical\_90bar}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (gasCooler) at (58.0,-0.0) {\textbf{gasCooler}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (gasCooler.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {cooledHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (gasCooler) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Transcritical carbon dioxide cycle on Span-Wagner: evaporation at 263.15 K, gas cooler at 90 bar to 308.15 K, the flowsheet of heatPump01 with the condenser replaced by a cooler.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on carbon dioxide (R-744).
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the gas cooler (outlet temperature declared), 1 kg/s circulating.
+
+The heat sink of the other cases (308.15 K) is above the critical temperature of carbon dioxide : no condensing pressure exists there. The high pressure (90 bar, above the critical pressure) is a free design choice; the gas cooler cools the fluid to 308.15 K without a phase change. The low pressure is that of refrigerant11 (saturation at 263.15 K).
+
+\end{tutnarrative}
+\tutreadme{Transcritical cycle of carbon dioxide: the gas cooler replaces the condenser (outlet 308.15 K, 90 bar). The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, gas cooler), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 69.42 kW $\ast$ evaporator duty 136.1 kW $\ast$ gas cooler duty -205.5 kW $\ast$ compressor outlet 367.9 K $\ast$ vapour fraction after the valve 0.474}
+\begin{tutgolden}
+\goldrow{stream}{cooledHP}{F}{0.0227221086117}
+\goldrow{stream}{cooledHP}{T}{308.15}
+\goldrow{stream}{twoPhaseLP}{F}{0.0227221086117}
+\goldrow{stream}{twoPhaseLP}{T}{263.149999936}
+\goldrow{stream}{vapourHP}{F}{0.0227221086117}
+\goldrow{stream}{vapourHP}{T}{367.902398966}
+\goldrow{stream}{vapourLP}{F}{0.0227221086117}
+\goldrow{stream}{vapourLP}{T}{263.149999936}
+\goldrow{kpi}{compressor}{F}{0.0227221086117}
+\goldrow{kpi}{compressor}{P\_in}{2648677.25}
+\goldrow{kpi}{compressor}{P\_out}{9000000}
+\goldrow{kpi}{compressor}{T\_in}{263.149999936}
+\goldrow{kpi}{compressor}{T\_out}{367.902398966}
+\goldrow{kpi}{compressor}{T\_out\_isen}{356.582931778}
+\goldmore{66}
+\end{tutgolden}
+
+\clearpage
+\tutentry{refrigerant14\_co2\_transcritical\_100bar}{tutorials/steady/power/refrigerant14\_co2\_transcritical\_100bar}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (49.3,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (52.2,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (55.1,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (gasCooler) at (58.0,-0.0) {\textbf{gasCooler}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (gasCooler.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {cooledHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (gasCooler) node[midway, above, font=\tiny] {vapourHP};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Transcritical carbon dioxide cycle on Span-Wagner: evaporation at 263.15 K, gas cooler at 100 bar to 308.15 K, the flowsheet of heatPump01 with the condenser replaced by a cooler.}
+\begin{tutnarrative}
+the four-unit cycle of heatPump01 on carbon dioxide (R-744).
+
+Only the fluid and its property surface differ from heatPump01\_ammonia\_cycle: the valve, the evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the gas cooler (outlet temperature declared), 1 kg/s circulating.
+
+The heat sink of the other cases (308.15 K) is above the critical temperature of carbon dioxide : no condensing pressure exists there. The high pressure (100 bar, above the critical pressure) is a free design choice; the gas cooler cools the fluid to 308.15 K without a phase change. The low pressure is that of refrigerant11 (saturation at 263.15 K).
+
+\end{tutnarrative}
+\tutreadme{Transcritical cycle of carbon dioxide: the gas cooler replaces the condenser (outlet 308.15 K, 100 bar). The flowsheet is heatPump01\_ammonia\_cycle's (valve, evaporator, adiabatic compressor at isentropic efficiency 0.75, gas cooler), 1 kg/s; only the fluid and its property surface differ.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C1011), through bin/curate/c1011\_fluid\_runs.py.}
+\tutreadme{$\ast$ compressor shaft work 76.39 kW $\ast$ evaporator duty 145.6 kW $\ast$ gas cooler duty -222 kW $\ast$ compressor outlet 378.08 K $\ast$ vapour fraction after the valve 0.437}
+\begin{tutgolden}
+\goldrow{stream}{cooledHP}{F}{0.0227221086117}
+\goldrow{stream}{cooledHP}{T}{308.15}
+\goldrow{stream}{twoPhaseLP}{F}{0.0227221086117}
+\goldrow{stream}{twoPhaseLP}{T}{263.149999936}
+\goldrow{stream}{vapourHP}{F}{0.0227221086117}
+\goldrow{stream}{vapourHP}{T}{378.081243581}
+\goldrow{stream}{vapourLP}{F}{0.0227221086117}
+\goldrow{stream}{vapourLP}{T}{263.149999936}
+\goldrow{kpi}{compressor}{F}{0.0227221086117}
+\goldrow{kpi}{compressor}{P\_in}{2648677.25}
+\goldrow{kpi}{compressor}{P\_out}{10000000}
+\goldrow{kpi}{compressor}{T\_in}{263.149999936}
+\goldrow{kpi}{compressor}{T\_out}{378.081243581}
+\goldrow{kpi}{compressor}{T\_out\_isen}{365.668303419}
+\goldmore{66}
+\end{tutgolden}
+
 \subsection{reactors}
 \grouptheory{reactors}
 \clearpage

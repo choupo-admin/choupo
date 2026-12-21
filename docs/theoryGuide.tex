@@ -28623,6 +28623,15 @@ designation standard are outside the free previews the reading used.  Sources: t
 (\texttt{https://data.europa.eu/eli/reg/2024/573/oj}), and the publisher's free previews of IEC~60335-2-40 editions~7.0 and~8.0.
 Chapter: \code{tool=heat-pump-cycle} of the EduTools Guide.
 
+\subsection{The choice of working fluid: what the energy says}\label{sec:refrigerant-energy}
+The cycle of Section~\ref{sec:heat-pump-cycle} is run once per fluid with the evaporating temperature, the temperature at which the heat is delivered and the compressor's isentropic efficiency held, so that only the fluid and its equation of state change.  The coefficient of performance of heating is $\mathrm{COP}_\mathrm{h} = Q_\mathrm{h}/W$ and its share of the reversible value is $\mathrm{COP}_\mathrm{h}/\bigl[T_\mathrm{h}/(T_\mathrm{h}-T_\mathrm{c})\bigr]$, formed only where the heat leaves at one temperature.  The volumetric heating capacity is
+\begin{equation}
+  q_\mathrm{v} = \frac{\dot Q_\mathrm{h}\,\rho_\mathrm{V}}{\dot m}, \qquad \dot V = \frac{\dot Q_\mathrm{h}}{q_\mathrm{v}}, \label{eq:refrigerant-vhc}
+\end{equation}
+with $\rho_\mathrm{V}$ the density of the saturated vapour at the compressor inlet (the valve's \code{rho\_V\_out}) and $\dot m$ the circulating mass flow.  The valve's toll is the exergy destroyed in the throttle over the shaft work, read against $T_\mathrm{h}/T_\mathrm{crit}$.  Above the critical temperature of carbon dioxide there is no saturation line, so the hot side is a gas cooler at a freely chosen pressure and the duty is all sensible.
+
+\paragraph{Validity.}  Peng--Robinson with no binary parameter for a pure fluid; ammonia is run on the cubic and on its reference equation, and the difference of the two rows measures the bias of the cubic for that one fluid.  Carbon dioxide is on the Span--Wagner reference equation.  Several component records are interim (constants not yet checked against primaries), which the table shows.  The isentropic outlet of some fluids lies inside the two-phase region and the compressor prices it on the vapour branch.  No pressure drop, no approach temperature, no superheat; one declared efficiency for every fluid.  The rows compare fluids' thermodynamics and rank no machine.
+
 \subsection{Cold from heat: the reversible bound, the pump against the compressor and the steam jet}\label{sec:cold-from-heat}
 The EduTool \emph{Cold from heat} (C776, slice B1, reduced form) answers whether spare steam can make cold, with the case
 \code{steady/power/heatPump02\_water\_vacuum\_cycle}: water on IAPWS-IF97 round \code{expansionValve} $\to$ \code{evaporator} $\to$ \code{compressor} $\to$

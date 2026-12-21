@@ -642,6 +642,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - A calculated size turned into a bought one (a declared ...)
 - From the calculated to the bought, as a lesson (margin ...)
 - Why utilities far from ambient cost more, why hot heat ...
+- Which working fluid a heat pump should use: coefficient of ...
 
 ## Solvers, optimisation, dynamics, control and diagnosis
 

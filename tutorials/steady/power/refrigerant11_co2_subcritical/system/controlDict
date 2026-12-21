@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  refrigerant11_co2_subcritical  --  meta-control
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Vapour-compression cycle of carbon dioxide on the Span-Wagner equation below its critical temperature, saturation at 263.15 K and 298.15 K, the flowsheet of heatPump01.";
+
+verbosity     3;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+    energyBalance  { }
+}
