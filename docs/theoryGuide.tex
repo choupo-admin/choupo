@@ -40516,6 +40516,155 @@ stage efficiencies included, is derived by Lugo-M\'endez et
 al.\ \cite{LugoMendez2021}; the chapter's numbers are the engine's runs and none is
 taken from either source.
 
+\subsection{The steam cycle's equipment as flowsheets}\label{sec:steam-cycle-equipment}
+
+The EduTool \emph{Inside the boiler, the condensers and the deaerator} (C1005;
+tool id \code{steam-cycle-equipment}) reads three machines of the steam cycle as
+short flowsheets of units the engine already solves.  The engine has no unit
+called boiler, surface condenser or deaerator, and the chapter does not ask for
+one: each machine is a few visible units, and every number on the page is a row
+of a native run of one of four shipped cases, recorded by
+\file{bin/curate/c1005\_steam\_equipment\_runs.py} into
+\file{gui/src/case/steamCycleEquipmentTable.json}.  Symbols:
+$\dot n$ the molar flow of water (kmol/s); $h_{k,\mathrm{in}}$, $h_{k,\mathrm{out}}$
+the molar enthalpy of the water entering and leaving section $k$ (kJ/kmol);
+$\dot Q_k$ the duty of water section $k$ (kW), split into
+$\dot Q_\mathrm{lat}$ and $\dot Q_\mathrm{sens}$; $T_\mathrm{sat}$ the saturation
+temperature at the drum (K); $T_\mathrm{gas,ev}$ the gas leaving the evaporator
+section (K); $T_\mathrm{stack}$, $T_\mathrm{fw}$ the stack and the feedwater
+temperature (K); $R_\mathrm{film}$, $R_\mathrm{wall}$, $R_\mathrm{cool}$ the three
+resistances (m$^2$\,K/W); $U$ the overall coefficient (W/(m$^2$\,K)); $A$ the
+bundle area (m$^2$); $T_\mathrm{c}$ the cooling-water inlet temperature (K);
+$\dot Q_\mathrm{cap}$ the duty that condenses the whole feed (kW); $x_i$, $y_i$ the mole
+fraction of gas $i$ in the water and in the gas phase of a flash; $P$ the pressure
+of the flash (Pa); $H_i(T)$ the Henry constant (Pa).
+
+\paragraph{As implemented: the boiler.}  The three sections are three
+\code{phaseChanger} units on the steam tables (IAPWS-IF97, \cite{IAPWS_R797}),
+each with EXACTLY ONE outlet coordinate
+(\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}, line 256): a
+\code{subcool} approach for the economiser, \code{outletState saturatedVapour}
+for the evaporator section, \code{outletT} for the superheater.  The duty of a
+section is a result,
+\begin{equation}
+  \dot Q_k=\dot n\,(h_{k,\mathrm{out}}-h_{k,\mathrm{in}}),\qquad
+  \dot Q_\mathrm{ev}=\dot Q_\mathrm{lat}+\dot Q_\mathrm{sens},
+  \label{eq:steam-equip-duty}
+\end{equation}
+and the engine prints the two parts as \code{Q\_latent\_kW} and
+\code{Q\_sensible\_kW} (lines 808 and 809 of the same file).  The latent heat of
+the evaporator section is the first row, not the duty: the few kelvin of the
+economiser's approach are heated inside the evaporator section.  The gas gives its
+heat through three \code{heater} units, in the order superheater, evaporator,
+economiser, each on the heat wire of its water section (a unit's published duty
+read as the \code{Q} of the receiving unit; the matching of
+\code{energyOutputs} to \code{energyInputs} is
+\file{src/reporting/EnergyStreamsReport.H}, lines 36 and 37).  The water side is
+fixed by the case, so the three water duties do not move with the gas flow; the
+gas temperatures do.  The page reads three quantities of one run, the share
+$s_k=\dot Q_k/\sum_j\dot Q_j$, the gap at the start of boiling
+$\Delta T_\mathrm{b}=T_\mathrm{gas,ev}-T_\mathrm{sat}$ and the stack
+temperature (a first-law result), and compares the last with the feedwater,
+\begin{equation}
+  T_\mathrm{stack}\ge T_\mathrm{fw},
+  \label{eq:steam-equip-stack}
+\end{equation}
+because the engine's second-law ledger judges each unit alone, on the
+declared duty at the unit's stream temperature
+(\file{src/reporting/SecondLawLedger.cpp}, lines 215--217), and a heat wire
+carries no test of its two end temperatures: a gas that leaves colder than the
+water enters passes every law.  The page therefore shows the one recorded crossed
+row as a labelled exhibit, writes its own sentence from two engine temperatures,
+and stops its gas-flow knob at the lowest recorded value that keeps the stack at
+or above the feedwater.  The chain is also held to a single-boiler case: at the
+feedwater temperature of \code{rankine05\_condensing\_cycle} the three water
+duties of the chain add up to that case's own boiler duty, multiplied by the
+ratio of the two water flows.
+
+\paragraph{As implemented: the surface condenser.}  The \code{phaseChanger} on
+\code{model geometry;} solves the condensing film on a horizontal tube
+(Nusselt \cite{Nusselt1916}), the tube wall and the cooling-water film as three
+resistances in series
+(\file{src/unitOperations/heatTransfer/PhaseChanger.cpp}, line 1145 for the film,
+lines 1244--1250 for the controlling resistance and the overall coefficient):
+\begin{equation}
+  U=\frac{1}{R_\mathrm{film}+R_\mathrm{wall}+R_\mathrm{cool}},\qquad
+  \dot Q=U\,A\,(T_\mathrm{sat}-T_\mathrm{c}),\qquad
+  \varphi=\frac{|\dot Q|}{\dot Q_\mathrm{cap}}.
+  \label{eq:steam-equip-condenser}
+\end{equation}
+The engine prints the code of the controlling resistance (0 condensing film,
+1 coolant side, 2 wall; line 1331) and the page checks that it names the largest of
+the three rows; the product $UA(T_\mathrm{sat}-T_\mathrm{c})$ is the engine's own
+cross-check row \code{Q\_UAdT\_kW}.  An area that would condense more than the feed
+carries stops the run by name, with the area that already exhausts the steam
+(lines 866 to 882; Section~\ref{sec:phasechanger-exhaustion}), and the page prints
+that sentence as written.  The coolant is one temperature with no flow, so the
+condenser pressure is an input.  With air in the steam, \code{model geometry;}
+stops, and the case is a flowsheet of two zones: a \code{phaseChanger} on
+\code{outletT} and an \code{isothermalFlash} at that temperature make the hotwell
+and the vent, and a second pair at a colder temperature, crossed by the vent alone,
+makes the drain and the vent that leaves.  The vent holds water and air only, so
+\begin{equation}
+  \frac{n_\mathrm{steam}}{n_\mathrm{air}}=\frac{y_\mathrm{w}}{1-y_\mathrm{w}},
+  \label{eq:steam-equip-vent}
+\end{equation}
+a quotient of two composition rows of one stream; the page prints it with the
+temperature of the zone beside it.
+
+\paragraph{As implemented: the deaerator.}  A \code{mixer} joins feedwater and
+saturated steam (fixed by its pressure and \code{vaporFraction 1}) and an
+\code{adiabaticFlash} at the same pressure splits the mixture into the deaerated
+water and a named vent.  The three gases are dilute solutes on Henry's law in
+water, the K-value of Section~\ref{sec:henry} (the dilute-solution package; the
+caloric rung of a Henry solute is
+\file{src/thermo/ThermoPackage.cpp}, line 2567), with the catalogue records of oxygen,
+nitrogen and carbon dioxide from Sander's compilation (Atmos.\ Chem.\ Phys.\
+\textbf{15}, 2015):
+\begin{equation}
+  K_i=\frac{y_i}{x_i}=\frac{H_i(T)}{P},\qquad x_{i}\,\dot n_\mathrm{vent}\approx\text{const}.
+  \label{eq:steam-equip-henry}
+\end{equation}
+The first is the distribution ratio the page prints for each gas as a quotient of
+the vent's and the water's composition rows; the second is what the recorded sweep
+of the steam flow shows, the product of the residual and the vent flow constant
+to a fraction of a per cent, because the vent is almost all steam.  Mass fractions
+in micrograms per kilogram are the generator's division of stream rows by the
+molar masses of the records, once, in the table.
+
+\paragraph{Numbers of the cases.}  The boiler at 1.5 mol of gas per mol of water
+(100~kg/s of steam at 80~bar, feedwater 378.15~K, steam 773.15~K, a dry gas of N$_2$, CO$_2$ and
+O$_2$ at 1500~K) takes 295.3~MW in three sections of 21.7, 49.7 and 28.6~\% of the total
+(superheater, evaporator section, economiser); the evaporator section's duty is
+146.9~MW of which 144.2~MW is latent; the gas leaves at 461.07~K and, leaving the
+evaporator section at 776.7~K, is 208.6~K above the drum's 568.16~K.  Below
+1.4 mol of gas per mol of water the stack falls under the feedwater: the recorded row
+at 1.3 leaves at 281.3~K and every law still holds.  The surface condenser at 0.1~bar (saturation
+318.96~K) and a coolant at 293.15~K has $U=3477$~W/(m$^2$\,K), the coolant side
+controlling ($R_\mathrm{cool}=1.488\times10^{-4}$ against $R_\mathrm{film}=0.952\times10^{-4}$
+and $R_\mathrm{wall}=0.436\times10^{-4}$~m$^2$\,K/W), a duty of 239.2~MW and a vapour fraction
+of $2.9\times10^{-5}$ left; at 313.15~K the duty is 61.6~MW.  With one per cent of air the steam lost per
+mole of air is 19.9 after the main zone (318~K) and 0.73 after the air-cooling zone (303~K), and the
+hotwell holds 28~$\mu$g/kg of oxygen against 448~$\mu$g/kg in the cold drain.  The deaerator at
+1~bar and 85~kmol/h of steam settles at 372.72~K with a vent of 11.85~kmol/h and leaves
+5.18~$\mu$g/kg of oxygen.  All are rows of
+\file{gui/src/case/steamCycleEquipmentTable.json}.
+
+\paragraph{Validity and source.}  The boiler is a heat-recovery generator on a
+declared dry gas: the engine's energy balance stops when a pure-water stream on the
+steam tables sits beside a mixture holding water, so a fired boiler with a wet flue
+gas waits for that request, and a drum with blowdown waits for the saturated-outlet request
+(the economiser's approach stands in for it).  The sections are wired duties, not rated areas.  The condenser pressure
+and the cooling-water rise are not computed; the film coefficient with a non-condensable is
+not solved; one per cent of air is a teaching exaggeration.  The deaerator is one equilibrium contact,
+not trays or a spray, with no guarantee figure; its energy verdict is NOT\_JUDGED (no unit
+declares a duty) and its first law is held by the global energy boundary; the converged temperature lies
+inside the oxygen record's window while the log's advisory names an iterate above it, and carbon
+dioxide is a molecular solute here, whereas most of it in real feedwater is bicarbonate.  The steam
+properties follow IAPWS R7-97 \cite{IAPWS_R797}; surface condensers as heat exchangers are treated
+by Kern \cite{Kern1950} and by Serth and Lestina \cite{SerthLestina2014}; none of the chapter's numbers
+is taken from either book.
+
 \subsection{Why a nested Newton (compressor / turbine)}
 
 The catch: $P_{\text{out}}$ is unknown --- it is what we furnished work
@@ -53712,6 +53861,21 @@ Torres-Gonz\'alez, E.~V., Sales-Cruz, M., \& Lugo-Leyte, R., ``Interstage
 Pressures of a Multistage Compressor with Intercooling'', \emph{Entropy} 23(3),
 2021, 351.  doi:10.3390/e23030351.
 
+\bibitem{Kern1950} Kern, D. Q., \emph{Process Heat Transfer}, 1950.
+The shell-side bundle correlation $Nu = 0.36\,Re_s^{0.55}Pr^{1/3}$ on an
+equivalent diameter, and the shell pressure drop over the baffles;
+Choupo's \code{Kern} model, a $\pm 25\,\%$ method by its own account.
+
+\bibitem{SerthLestina2014} Serth, R. W. \& Lestina, T. G., \emph{Process
+Heat Transfer: Principles, Applications and Rules of Thumb}, 2nd ed.,
+Academic Press, 2014.  Secs.~9.2--9.3 (nucleate boiling correlations, mixture
+and bundle effects, critical heat flux) and 10.3.5 (kettle shell diameter)
+are the equations of Sec.~\ref{sec:kettle-boiling} as implemented; Example~9.1
+is the \code{verify()} anchor of \code{Mostinski} and \code{Cooper}.
+Secs.~9.5.2 (Chen's correlation and the fits of its two figures), 9.5.6
+(Eq.~9.84) and 10.5 (vertical thermosiphon design), with Examples~9.7 and
+10.4, are Sec.~\ref{sec:thermosiphon-reboiler}.
+
 \bibitem{Weisbach1845} Weisbach, J., \emph{Lehrbuch der Ingenieur- und
 Maschinen-Mechanik}, Vol.~1, Braunschweig, 1845; and Darcy, H.,
 \emph{Recherches exp\'erimentales relatives au mouvement de l'eau dans
@@ -53939,27 +54103,12 @@ Chemical Engineering Progress Monograph Series No.\ 2, AIChE, 1954.
 The rotary-wheel and nozzle atomiser correlations behind the spray-dryer
 droplet size.
 
-\bibitem{SerthLestina2014} Serth, R. W. \& Lestina, T. G., \emph{Process
-Heat Transfer: Principles, Applications and Rules of Thumb}, 2nd ed.,
-Academic Press, 2014.  Secs.~9.2--9.3 (nucleate boiling correlations, mixture
-and bundle effects, critical heat flux) and 10.3.5 (kettle shell diameter)
-are the equations of Sec.~\ref{sec:kettle-boiling} as implemented; Example~9.1
-is the \code{verify()} anchor of \code{Mostinski} and \code{Cooper}.
-Secs.~9.5.2 (Chen's correlation and the fits of its two figures), 9.5.6
-(Eq.~9.84) and 10.5 (vertical thermosiphon design), with Examples~9.7 and
-10.4, are Sec.~\ref{sec:thermosiphon-reboiler}.
-
 \bibitem{Gnielinski1976} Gnielinski, V., 1976.  The lower-scatter
 turbulent in-tube correlation on Petukhov's smooth-tube friction factor;
 Choupo's \code{Gnielinski} model and the default tube-side film.  As
 with \cite{DittusBoelter1930}, the route is Incropera \& DeWitt
 \cite{IncroperaDeWitt} eq.~8.62 and no fuller reference to the original
 is recorded in this repository.
-
-\bibitem{Kern1950} Kern, D. Q., \emph{Process Heat Transfer}, 1950.
-The shell-side bundle correlation $Nu = 0.36\,Re_s^{0.55}Pr^{1/3}$ on an
-equivalent diameter, and the shell pressure drop over the baffles;
-Choupo's \code{Kern} model, a $\pm 25\,\%$ method by its own account.
 
 \bibitem{Blasius1913} Blasius, H., \emph{Forschungsheft des Vereins
 deutscher Ingenieure} \textbf{131}, 1--41, 1913.  The smooth-tube

@@ -66,7 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -507,6 +507,19 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "One compressor and one turbine split into stages of equal pressure ratio: the pressure and temperature at every station on a schematic strip, the path of the gas on the enthalpy-entropy plane, the overall efficiency of the machine against the efficiency of its stage at several stage counts and stage efficiencies, the work of each stage with and without cooling between the stages, and the interstage pressure of least work, each read from a recorded engine run after a prediction; a quiz of seven and three problems with worked solutions.",
     theory: "sec:machine-stages",
     fedBy: "gui/src/case/machineStagesTable.json (bin/curate/c1004_stage_runs.py, native runs of stages01_air_compressor_chain, stages02_air_compressor_intercooled and stages03_air_turbine_chain)",
+  },
+  //  C1005 S2 (2026-12-21): the boiler, the surface condenser and the deaerator as flowsheets of the engine's own units,
+  //  on recorded runs, no 3D scene.  NOT LIVE until the glass scenes (S3, S4); then status "live" and the tool enters
+  //  the tree beside the machine-stages chapter.
+  {
+    id: "steam-cycle-equipment", level: "core",
+    blurb: "Boiler, condenser and deaerator read as flowsheets of recorded runs.",
+    label: "Boiler, condenser, deaerator",
+    discipline: "Thermodynamics", kind: "construction", status: "planned",
+    origins: ["engine", "page"],
+    teaches: "Three machines of the steam cycle read as short flowsheets of units the engine already solves: the heat-recovery boiler as economiser, evaporator section and superheater on heat wires against a declared dry gas (duties, latent and sensible parts, gas temperatures, shares, the gap at the start of boiling, the stack, and a recorded crossed row the engine does not flag); the surface condenser as three resistances in series on a Nusselt film, the coolant sweep and the engine's own stop; the same condenser with air in the steam and an air-cooling zone, the vent, the steam lost per mole of air and the dissolved oxygen of the hotwell and the drain; and the deaerator as one equilibrium contact of feedwater with steam on Henry's law, the vent against the residual oxygen.",
+    theory: "sec:steam-cycle-equipment",
+    fedBy: "gui/src/case/steamCycleEquipmentTable.json (bin/curate/c1005_steam_equipment_runs.py, native runs of boiler01_three_sections, condenser02_surface_vacuum, condenser03_air_in_steam and deaerator01_single_stage)",
   },
   //  C776 A1-A3 (2026-12-19; docs/design/c776-heat-pumps-and-cold-from-steam.md): "How a heat pump works",
   //  live: five knobs over two chained runs (the properties case at the two temperatures, then the cycle),

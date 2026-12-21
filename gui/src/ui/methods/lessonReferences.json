@@ -6659,6 +6659,48 @@
           }
         }
       ]
+    },
+    "steam-cycle-equipment": {
+      "references": [
+        {
+          "text": "IAPWS (2012). R7-97(2012): Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam. International Association for the Properties of Water and Steam.",
+          "url": "https://iapws.org/technical-guidance/release/IF97-Rev",
+          "note": "The release the engine's steam equations cite: the saturation line and the stated range of validity behind the boiler's drum temperature and the condenser's saturation temperature; this page's use: C1005 S2, the release itself was not opened.",
+          "verified": {
+            "method": "official",
+            "evidence": "iapws.org/technical-guidance/release/IF97-Rev read (canonical page of the release): designation R7-97(2012), title, filename IF97-Rev.pdf and the description of the range of validity matched; the PDF itself was not opened (C675 R4)",
+            "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "Sander, R. (2015). Compilation of Henry's law constants (version 4.0) for water as solvent. Atmos. Chem. Phys. 15, 4399–4981.",
+          "doi": "10.5194/acp-15-4399-2015",
+          "note": "The compilation the Henry records of oxygen, nitrogen and carbon dioxide in water cite; the deaerator chapter's numbers are engine runs on those records, none taken from the compilation (this page's use: C1005 S2, no page re-read for it).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Handbooks-DataCompilations/sander2015-henrys-law-constants-compilation-v4.pdf: journal, volume, pages, year and the DOI read on the first page; PDF pp. 1-5, 10 and 12 read (pages 4399-4403, 4408, 4410) (one-flux-many-units, C401)",
+            "date": "2026-11-14"
+          }
+        },
+        {
+          "text": "Serth, R. W.; Lestina, T. G. (2014). Process Heat Transfer: Principles, Applications and Rules of Thumb, 2nd ed. Academic Press/Elsevier. ISBN 978-0-12-397195-1.",
+          "note": "Condenser and boiler heat-transfer practice as the context of the chapter's surface condenser and boiler sections; none of the chapter's numbers is taken from the book (this page's use: C1005 S2, the section read for the earlier chapter, not re-read for this one).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/serth-process-heat-transfer-2ed.pdf, sec. 3.10, printed pp. 92-94 read (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Kern, D. Q. (1950). Process Heat Transfer. McGraw-Hill.",
+          "note": "Surface condensers as heat exchangers: the context of the chapter's three resistances in series; none of the chapter's numbers is taken from the book (this page's use: C1005 S2, the chapter read for the earlier page, not re-read for this one).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/kern-process-heat-transfer.pdf, ch. 7 printed pp. 147-148 read; Open Library lists the 1950 first publication (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
     }
   }
 }
