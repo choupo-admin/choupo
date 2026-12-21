@@ -100,8 +100,14 @@ idealGasHeatCapacity
 liquidHeatCapacity
 {
     model         polynomial;
-    coefficients  (140.0);
-    Trange        (290  360);
+    // Cp [J/(mol K)] = a0 + a1 T + a2 T^2, Zabransky RECOMMENDED (provenance.liquidHeatCapacity)
+    // Supplement I (2001), Table 45.3.3 (parameters of regression polynomial), p. 1557,
+    // type C (Cp and Csat one set), 176.7-313.1 K (uncertainty IV): C/R = sum_j A(j+1) (T/100)^j
+    // with A1 = 2.08435+1, A2 = -4.78198, A3 = 1.18059, R = 8.31451 J/(mol K);
+    // a_j = R A(j+1) / 100^j, exact.  Tb (330.09 K) lies 17 K past the window: the review
+    // prints no recommended value above 313.1 K, and the engine announces the extrapolation.
+    coefficients  (173.303489185  -0.397598205298  0.00098160273609);
+    Trange        (176.7  313.1);
 }
 
 groups
@@ -149,5 +155,21 @@ cosmo
                0.243096     0.000000     0.000000     0.000000     0.000000     0.000000
                0.000000     0.000000     0.000000
         );
+    }
+}
+
+provenance
+{
+    liquidHeatCapacity
+    {
+        origin        literature;
+        method        "Zabransky et al. recommended heat capacity (type C: isobaric and saturation one set), regression polynomial 176.7-313.1 K (their Eq. 19, C/R = sum_j A(j+1) (T/100)^j with R = 8.31451 J/(mol K)): A1 = 2.08435e1, A2 = -4.78198, A3 = 1.18059, converted to the record's polynomial in T (a_j = R A(j+1) / 100^j); Tb lies 17 K above the window (DEV.md 4c C536)";
+        source        "Zabransky, M.; Ruzicka, V., Jr.; Domalski, E.S. Heat Capacity of Liquids: Critical Review and Recommended Values. Supplement I. J. Phys. Chem. Ref. Data 30 (2001) 1199, Table 45.3.3 (parameters of regression polynomial), p. 1557";
+        doi           "10.1063/1.1407866";
+        uncertainty   "level IV (below 1 %), the evaluators' assignment over 176.7-313.1 K; none stated above it";
+        transcribedBy "hand-transcribed from the PDF and read back against the page image (C536, 2026-12-21)";
+        reviewStatus  interim;
+        review        { by none; }
+        reviewReason  "transcribed by a model from the review's parameter table and read back once against the page image; not yet read back by a human";
     }
 }
