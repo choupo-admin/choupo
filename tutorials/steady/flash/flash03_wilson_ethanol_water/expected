@@ -17,7 +17,7 @@ kpi     flash03                K_ethanol        2.02169806401    1e-4
 kpi     flash03                K_water          0.593071305996   1e-4
 kpi     flash03                Q                -1.26116598646e-07 1e-4
 kpi     flash03                Q_kW             -1.26116598646e-10 abs:0.0001
-boundary global                 H_feeds_kW       -6838.10527404   1e-4
+boundary global                 H_feeds_kW       -6836.56658128   1e-4
 boundary global                 Q_boundary_kW    -1.26116598646e-10 abs:0.0001
-boundary global                 H_products_kW    -6838.10527404   1e-4
+boundary global                 H_products_kW    -6836.56658128   1e-4
 boundary global                 noBoundary       false            exact
