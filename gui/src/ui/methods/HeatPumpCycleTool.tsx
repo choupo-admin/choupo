@@ -38,7 +38,7 @@ import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import type { Prediction } from "./lessonPredict.js";
 import {
-  HEATPUMP_LAW_PROBLEMS, HEATPUMP_LIMITS, HEATPUMP_OPENING, HEATPUMP_PREDICT, HEATPUMP_PROBLEMS, HEATPUMP_QUIZ, HEATPUMP_STEPS,
+  HEATPUMP_FLUID_PROBLEMS, HEATPUMP_LAW_PROBLEMS, HEATPUMP_LIMITS, HEATPUMP_OPENING, HEATPUMP_PREDICT, HEATPUMP_PROBLEMS, HEATPUMP_QUIZ, HEATPUMP_STEPS,
 } from "./heatPumpCycleLesson.js";
 import { GwpCard, LawStamp, MarketFinder, MovingCard, QuotaCard, SafetyCard } from "./RefrigerantLawCards.js";
 import {
@@ -47,6 +47,7 @@ import {
   kpi, ledgerSurroundings, leverRule, loopSum, namedKnobs, propsOverrides, runRow,
   saturationPressures, saturationRow, saturationTemperatures, specificEnergies, state, type KnobSpec, type KnobValues,
 } from "./heatPumpCycleFacts.js";
+import { CarbonDioxideCard, DischargeCard, FluidsCard, SizeCard, TradeoffCard, ValveCard } from "./RefrigerantCycleCards.js";
 import { carnotCooling, copValue } from "./copArithmetic.js";
 import { UTILITY_LEVELS } from "./utilitiesHeatMath.js";
 import { coilKW, liftK, workKW } from "./notVillainFacts.js";
@@ -381,7 +382,7 @@ function SplitterCard(): JSX.Element {
   const g = (what: string, value: number, unit: string, by: "engine" | "page"): JSX.Element =>
     <Row what={what} value={by === "page" ? g4(value) : g5(value)} unit={unit} by={by} />;
   return (
-    <Frame id="splitter" title="Example 11. The butane splitter's loop"
+    <Frame id="splitter" title="Example 17. The butane splitter's loop"
       marks={<><OriginMark of="engine" run={{ mode: "recorded", case: c44, commit: "the goldens of column44" }} note="golden rows of the case: the coil duty, the compressor work and its temperature lift" />
         {pageMark("the coefficient of performance, by the same function as the cycle above")}</>}>
       {g("reboiler coil duty", coilKW(), "kW", "engine")}
@@ -488,14 +489,14 @@ function Problems({ runs, busy, err }: { runs: HeatPumpRuns; busy: boolean; err:
 
 // ---- the chapter ---------------------------------------------------------------------------
 
-export type HeatPumpParts = Record<"mechanism" | "devices" | "energy" | "cop" | "carnot" | "ts" | "ph" | "exergy" | "utility" | "fluid" | "splitter" | "lawIntro" | "lawGwp" | "lawMarket" | "lawSafety" | "lawMoving" | "problems", React.ReactNode>;
+export type HeatPumpParts = Record<"mechanism" | "devices" | "energy" | "cop" | "carnot" | "ts" | "ph" | "exergy" | "utility" | "fluid" | "splitter" | "lawIntro" | "lawGwp" | "lawMarket" | "lawSafety" | "lawMoving" | "fluidCycles" | "fluidSize" | "fluidValve" | "fluidDischarge" | "fluidCo2" | "fluidTradeoff" | "problems", React.ReactNode>;
 
 /** The law problems of the chapter (worked solutions read from the dated reading, see heatPumpCycleLesson). */
 function LawProblems(): JSX.Element {
   return (
     <Stack gap="sm" data-law-problems="">
       <OriginMark of={["reference", "page"]} note="the rows of Annex IV are quoted; the date is the page's arithmetic on a row's date" />
-      {HEATPUMP_LAW_PROBLEMS.map((p) => (
+      {[...HEATPUMP_FLUID_PROBLEMS, ...HEATPUMP_LAW_PROBLEMS].map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
           <Title order={5}>Problem {p.n}. {p.title}</Title>
           <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
@@ -527,9 +528,12 @@ export function heatPumpBlocks(parts: HeatPumpParts, predict?: { a: Prediction; 
     section("cop", 4, copPiece), section("carnot", 5, carnotPiece),
     section("ts-diagram", 6, bench(parts.ts)), section("ph-diagram", 7, bench(parts.ph)), section("exergy", 8, bench(parts.exergy)),
     section("utility", 9, bench(parts.utility)), section("fluid", 10, bench(parts.fluid)),
-    section("law-intro", 11, bench(parts.lawIntro)), section("law-gwp", 12, bench(parts.lawGwp)), section("law-market", 13, bench(parts.lawMarket)),
-    section("law-safety", 14, bench(parts.lawSafety)), section("law-moving", 15, bench(parts.lawMoving)),
-    section("splitter", 16, bench(parts.splitter)),
+    section("law-intro", 11, bench(parts.lawIntro)),
+    section("fluid-cycles", 12, bench(parts.fluidCycles)), section("fluid-size", 13, bench(parts.fluidSize)), section("fluid-valve", 14, bench(parts.fluidValve)),
+    section("fluid-discharge", 15, bench(parts.fluidDischarge)), section("fluid-co2", 16, bench(parts.fluidCo2)),
+    section("law-gwp", 17, bench(parts.lawGwp)), section("law-market", 18, bench(parts.lawMarket)), section("law-safety", 19, bench(parts.lawSafety)),
+    section("fluid-tradeoff", 20, bench(parts.fluidTradeoff)), section("law-moving", 21, bench(parts.lawMoving)),
+    section("splitter", 22, bench(parts.splitter)),
     { id: "problems", title: "Open problems", pieces: [bench(parts.problems)] },
   ];
 }
@@ -585,6 +589,8 @@ export function HeatPumpCycleTool({ runs }: { runs?: HeatPumpRuns } = {}): JSX.E
       utility: <UtilityCard u={r.named["utility"] ?? { cycle: null, props: null }} props={run.dome} busy={busy} />,
       fluid: <FluidCard runs={r} busy={busy} />,
       splitter: <SplitterCard />,
+      fluidCycles: <FluidsCard />, fluidSize: <SizeCard />, fluidValve: <ValveCard />, fluidDischarge: <DischargeCard />,
+      fluidCo2: <CarbonDioxideCard />, fluidTradeoff: <TradeoffCard />,
       lawIntro: <LawStamp />,
       lawGwp: <Stack gap="xs"><GwpCard /><QuotaCard /></Stack>,
       lawMarket: <MarketFinder />,

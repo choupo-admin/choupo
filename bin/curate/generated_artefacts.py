@@ -346,6 +346,11 @@ ENTRIES = [
        [PY, "bin/curate/c633_gasline_rows.py", "--check"], "build",
        note="C633 criterion 6 (A5): recorded native runs of pipe09_isothermal_gas_line at four flows and five lengths "
             "each; the outlet pressures and choking lengths the page's profile is held to; needs the built engine"),
+    _e("refrigerantCyclesTable", ["gui/src/ui/methods/refrigerantCyclesTable.json"],
+       [PY, "bin/curate/c1011_fluid_runs.py"],
+       [PY, "bin/curate/c1011_fluid_runs.py", "--check"], "build",
+       note="C1011 L2/L3: recorded native runs of the working-fluid cycle cases (refrigerantNN_*) and heatPump01; "
+            "needs the built engine"),
     _e("exchangerRatingRecorded", ["gui/src/ui/methods/exchangerRatingRecorded.json"],
        [PY, "bin/curate/c633_exchanger_rows.py"],
        [PY, "bin/curate/c633_exchanger_rows.py", "--check"], "build",

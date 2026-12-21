@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  refrigerant13_co2_transcritical_90bar  --  meta-control
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Transcritical carbon dioxide cycle on Span-Wagner: evaporation at 263.15 K, gas cooler at 90 bar to 308.15 K, the flowsheet of heatPump01 with the condenser replaced by a cooler.";
+
+verbosity     3;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+    energyBalance  { }
+}
