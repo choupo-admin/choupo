@@ -103,9 +103,18 @@ describe("the McCabe figure: worked example, regime banners, accessible sliders"
     const h = draw(createElement(McCabePlot, { csv: CSV, compA: "a", compB: "b", P: 101325, workedExample: { multiple: 1.3 } }));
     expect(h).toContain('data-worked-example="current"');
     expect(h).toContain("Worked example");
-    expect(h).toContain("R / R_min");
+    expect(h).toContain("R / R<sub>min</sub>");
     expect(h).toContain("1.30");
     expect(h).not.toContain("reset-worked-example");
+  });
+
+  it("in a page the figure keeps a height of its own, so the controls cannot be drawn over it", () => {
+    //  Seen 2026-12-21: a page box of 520 px held the figure AND the controls; the sliders lay over the
+    //  axis title and the legend.  The page box has no fixed height and the figure does not shrink.
+    const h = draw(createElement(McCabePlot, { csv: CSV, compA: "a", compB: "b", P: 101325, allowWide: true }));
+    const fig = h.match(/<div[^>]*data-mccabe-figure=""[^>]*>/)![0];
+    expect(fig).toMatch(/flex:0 0 auto/);
+    expect(fig).toMatch(/height:\d+px/);
   });
   it("without a worked example the old opening (R = 2.00) is unchanged", () => {
     const h = draw(createElement(McCabePlot, { csv: CSV, compA: "a", compB: "b", P: 101325 }));

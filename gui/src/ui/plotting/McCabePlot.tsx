@@ -47,12 +47,12 @@ License
 \*---------------------------------------------------------------------------*/
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ActionIcon, Alert, Badge, Box, Group, SegmentedControl, Slider, Stack, Switch, Text, Tooltip } from "@mantine/core";
+import { ActionIcon, Alert, Badge, Box, Group, SegmentedControl, SimpleGrid, Slider, Stack, Switch, Text, Tooltip, useComputedColorScheme } from "@mantine/core";
 import { IconExternalLink, IconRestore } from "@tabler/icons-react";
 
 import { useStore } from "../../state/store.js";
 import { paToDisplay, pressureLabel } from "../../state/displayUnits.js";
-import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "./plotly.js";
+import { Plot, PLOT_COLORS, chromeText, PLOT_CONFIG, darkLayout } from "./plotly.js";
 import {
   buildMccabe, defaultSpec, eqCurveFromTxyCsv, sweepReflux, type MccabeResult, type MccabeSpec,
 } from "../../case/mccabeThiele.js";
@@ -65,12 +65,12 @@ import { REGIME_INFEASIBLE, REGIME_LIMITING, regimeSentence } from "../../case/r
 const WIDE_BREAKPOINT = 720;
 
 const Q_DETENTS = [
-  { value: 1, label: "1 sat-liq" },
-  { value: 0, label: "0 sat-vap" },
+  { value: 1, label: "1, liquid" },
+  { value: 0, label: "0, vapour" },
 ];
 
 export function McCabePlot(
-  { csv, compA, compB, P, onPopOut, allowWide = false, workedExample }:
+  { csv, compA, compB, P, onPopOut, allowWide = false, fill = false, workedExample }:
   { csv: string; compA: string; compB: string; P: number; onPopOut?: () => void;
     /** The page's WORKED EXAMPLE (the reference specification at `multiple` x R_min): the figure opens on it,
      *  says so while the state equals it, and offers a one-click reset once the reader has moved a control
@@ -79,7 +79,12 @@ export function McCabePlot(
     /** Permit the two-column wide layout (the popped-out full-window form).  The
      *  inline Explorer leaves this false so it stays single-column — zero
      *  regression — even when its VIEW region is itself wide. */
-    allowWide?: boolean },
+    allowWide?: boolean;
+    /** The figure fills a viewport of its own (the full-window tab).  Everywhere
+     *  else it is part of a page and takes the height its content needs: inside a
+     *  box of fixed height the controls were drawn over the legend (Vítor,
+     *  2026-12-21). */
+    fill?: boolean },
 ) {
   // Read the engine's equilibrium curve y*(x) out of the T-x-y CSV.  This is
   // the ONLY bridge from physics — everything below is pure geometry.
@@ -100,6 +105,7 @@ export function McCabePlot(
     return () => ro.disconnect();
   }, [allowWide]);
   const wide = allowWide && measuredWide;
+  const filled = fill && wide;
 
   // SET values (the problem statement): a sharp split by default.
   const [xD, setXD] = useState(0.95);
@@ -142,7 +148,7 @@ export function McCabePlot(
   // Wide: it takes the left ~60% and the square fills it; inline: it sits above
   // the controls at flex:1.
   const plotPane = (
-    <Stack gap="sm" style={{ flex: wide ? "1 1 60%" : "1 1 auto", minWidth: 0, minHeight: 0, height: "100%" }}>
+    <Stack gap="sm" style={{ flex: wide ? "1 1 60%" : "0 0 auto", minWidth: 0, ...(filled ? { minHeight: 0, height: "100%" } : {}) }}>
       {/* THE banners — never a silent failure; the geometry of why is announced. */}
       {res.azeotrope && (
         <Alert color="orange" variant="light" title="Azeotrope: the staircase does not cross y = x" py={6}>
@@ -178,9 +184,9 @@ export function McCabePlot(
         </Alert>
       )}
 
-      <Box style={{ flex: 1, minHeight: 360, position: "relative" }}>
+      <Box data-mccabe-figure="" style={{ position: "relative", ...(filled ? { flex: 1, minHeight: 360 } : { flex: "0 0 auto", height: wide ? 560 : 570 }) }}>
         {tab === "construction"
-          ? <ConstructionPlot curve={curve} res={res} spec={spec} compA={compA} compB={compB} P={P} />
+          ? <ConstructionPlot curve={curve} res={res} spec={spec} compA={compA} compB={compB} P={P} wide={wide} />
           : <SensitivityPlot curve={curve} spec={spec} effectiveR={effectiveR} />}
       </Box>
     </Stack>
@@ -191,20 +197,20 @@ export function McCabePlot(
   // scroll so the minWidth:280 slider boxes finally breathe; inline: stacked
   // below the plot exactly as before.
   const controlsPane = (
-    <Stack gap={6} style={wide ? { flex: "0 0 38%", minWidth: 280, overflow: "auto", paddingLeft: 4 } : undefined}>
+    <Stack gap="md" data-mccabe-controls="" style={wide ? { flex: "0 0 36%", minWidth: 280, paddingLeft: 4, ...(filled ? { overflow: "auto" } : {}) } : undefined}>
       {/* KNOBS — exactly the two whose consequence you feel, plus the binding. */}
-      <Group gap="lg" align="center" wrap="wrap">
-        <Box style={{ minWidth: 280, flex: 1 }}>
-          <Group justify="space-between" gap={4}>
+      <SimpleGrid cols={wide ? 1 : { base: 1, sm: 2 }} spacing="lg" verticalSpacing="md">
+        <Box style={{ minWidth: 0 }}>
+          <Group justify="space-between" gap={4} mb={6}>
             <Text size="xs" fw={600}>
-              {useFactor ? "R / R_min" : "Reflux ratio  R"} = {(useFactor ? R : effectiveR).toFixed(2)}
+              Reflux ratio, {useFactor ? <>R / R<sub>min</sub></> : "R"} = {(useFactor ? R : effectiveR).toFixed(2)}
             </Text>
             <Tooltip label="Sets the reflux as a multiple of R_min instead of as the absolute ratio R; design practice specifies the reflux as a multiple of the minimum, such as 1.3 R_min." multiline w={260} withArrow>
-              <Switch size="xs" checked={useFactor} label="× R_min" onChange={(e) => setUseFactor(e.currentTarget.checked)}
+              <Switch size="xs" checked={useFactor} label={<>as a multiple of R<sub>min</sub></>} onChange={(e) => setUseFactor(e.currentTarget.checked)}
                 styles={{ label: { fontSize: 11 } }} />
             </Tooltip>
           </Group>
-          <Slider
+          <Slider mx={12} mb={20}
             value={R}
             min={useFactor ? 1.0 : 0.1}
             max={useFactor ? 5 : Math.max(8, res.rMin * 4)}
@@ -212,19 +218,19 @@ export function McCabePlot(
             onChange={setR}
             color={approach > 0.85 ? "red" : "accent"}
             // the red R_min tick — you SEE how close to the cliff you are
-            marks={useFactor ? [{ value: 1, label: "R_min" }] : [{ value: res.rMin, label: "R_min" }]}
+            marks={[{ value: useFactor ? 1 : res.rMin, label: <>R<sub>min</sub></> }]}
             label={(v) => (useFactor ? `${v.toFixed(2)}×` : v.toFixed(2))}
             thumbLabel={useFactor ? "Reflux ratio as a multiple of the minimum, R divided by R_min (dimensionless)"
               : "Reflux ratio R, mol of reflux per mol of distillate (mol/mol)"}
           />
         </Box>
-        <Box style={{ minWidth: 220, flex: 1 }}>
-          <Text size="xs" fw={600}>Feed quality  q = {q.toFixed(2)} ({qRegime(q)})</Text>
-          <Slider value={q} min={-0.5} max={1.5} step={0.05} onChange={setQ} color="accent"
+        <Box style={{ minWidth: 0 }}>
+          <Text size="xs" fw={600} mb={6}>Feed condition, q = {q.toFixed(2)} ({qRegime(q)})</Text>
+          <Slider mx={12} mb={20} value={q} min={-0.5} max={1.5} step={0.05} onChange={setQ} color="accent"
             marks={Q_DETENTS} label={(v) => v.toFixed(2)}
             thumbLabel="Feed quality q, moles of saturated liquid formed per mole of feed (mol/mol)" />
         </Box>
-      </Group>
+      </SimpleGrid>
 
       {workedExample && (() => {
         const d = defaultSpec();
@@ -238,7 +244,7 @@ export function McCabePlot(
             </Badge>
             <Text size="xs" c="dimmed">
               {same
-                ? `x_F = ${d.xF}, x_D = ${d.xD}, x_B = ${d.xW}, q = ${d.q}, R = ${workedExample.multiple} R_min: the numbers of the examples below.`
+                ? <>x<sub>F</sub> = {d.xF}, x<sub>D</sub> = {d.xD}, x<sub>B</sub> = {d.xW}, q = {d.q}, R = {workedExample.multiple} R<sub>min</sub>: the numbers of the examples below.</>
                 : "The examples below are solved for the worked example, not for these values."}
             </Text>
             {!same && (
@@ -255,7 +261,7 @@ export function McCabePlot(
 
       {/* approach-to-pinch bar: fills and reddens as R → R_min */}
       <Group gap="xs" align="center">
-        <Text size="xs" c="dimmed" w={120}>approach to pinch</Text>
+        <Text size="xs" c="dimmed">Closeness to the pinch</Text>
         <Box style={{ flex: 1, height: 8, borderRadius: 4, background: "rgba(128,128,128,0.18)", overflow: "hidden" }}>
           <Box style={{ width: `${(approach * 100).toFixed(0)}%`, height: "100%",
             background: approach > 0.85 ? "var(--choupo-error)" : approach > 0.6 ? "var(--choupo-warning)" : PLOT_COLORS.accent,
@@ -264,28 +270,27 @@ export function McCabePlot(
       </Group>
 
       {/* SET values — the problem statement (compact, not knobs) */}
-      <Group gap="lg" wrap="wrap">
-        <SetField thumbLabel={`Distillate composition x_D, mole fraction of ${compA} (mol/mol)`} label={`x_D (${compA})`} value={xD} onChange={(v) => setXD(clamp(v, xF + 0.01, 0.999))} />
-        <SetField thumbLabel={`Bottoms composition x_B, mole fraction of ${compA} (mol/mol)`} label={`x_W (${compA})`} value={xW} onChange={(v) => setXW(clamp(v, 0.001, xF - 0.01))} />
-        <SetField thumbLabel={`Feed composition x_F, mole fraction of ${compA} (mol/mol)`} label={`x_F (${compA})`} value={xF} onChange={(v) => setXF(clamp(v, xW + 0.01, xD - 0.01))} />
+      <SimpleGrid cols={2} spacing="lg" verticalSpacing="sm">
+        <SetField thumbLabel={`Distillate composition x_D, mole fraction of ${compA} (mol/mol)`} label={<>Distillate, x<sub>D</sub></>} value={xD} onChange={(v) => setXD(clamp(v, xF + 0.01, 0.999))} />
+        <SetField thumbLabel={`Bottoms composition x_B, mole fraction of ${compA} (mol/mol)`} label={<>Bottoms, x<sub>B</sub></>} value={xW} onChange={(v) => setXW(clamp(v, 0.001, xF - 0.01))} />
+        <SetField thumbLabel={`Feed composition x_F, mole fraction of ${compA} (mol/mol)`} label={<>Feed, x<sub>F</sub></>} value={xF} onChange={(v) => setXF(clamp(v, xW + 0.01, xD - 0.01))} />
         <Tooltip label="Murphree tray efficiency E_MV: each tray reaches only this fraction of the way to equilibrium, so the staircase steps to a pseudo-curve (dashed) and more trays are needed. E_MV = 1 gives equilibrium stages. The O'Connell correlation gives the overall column efficiency, E_o ≈ 0.49·(α·μ_L)^-0.245, commonly about 0.5." multiline w={300} withArrow>
-          <span style={{ display: "inline-block" }}>
-            <SetField thumbLabel="Murphree tray efficiency E_MV (dimensionless, 0 to 1)" label="E_MV (tray eff.)" value={eff} onChange={(v) => setEff(clamp(v, 0.1, 1))} />
+          <span style={{ display: "block", minWidth: 0 }}>
+            <SetField thumbLabel="Murphree tray efficiency E_MV (dimensionless, 0 to 1)" label={<>Murphree, E<sub>MV</sub></>} value={eff} onChange={(v) => setEff(clamp(v, 0.1, 1))} />
           </span>
         </Tooltip>
+      </SimpleGrid>
+      <Group gap="xs">
         <Tooltip label="total condenser: the distillate is liquid of composition x_D and the condenser is not a stage.  partial condenser: the distillate is vapour of composition x_D and the condenser is an equilibrium stage, the first step of the staircase.  The staircase and N do not change; one fewer of the steps is a tray." multiline w={280} withArrow>
-          <Switch size="xs" checked={!totalCondenser} label="partial condenser (one stage is the condenser)"
+          <Switch size="xs" checked={!totalCondenser} label="Partial condenser (one stage is the condenser)"
             onChange={(e) => setTotalCondenser(!e.currentTarget.checked)} styles={{ label: { fontSize: 11 } }} />
         </Tooltip>
       </Group>
 
       {/* GLASS-BOX honesty caption — the single assumption, made visible. */}
       <Text size="xs" c="dimmed">
-        The operating lines are straight because constant molar overflow (equal molar latent heats) is
-        assumed; the equilibrium curve y*(x) is the activity or equation-of-state model's curve at this
-        pressure, not a constant relative volatility. The engine's <code>distillationColumn</code> with
-        <code>model fullMESH</code> solves an energy balance on every stage; the Fenske and Underwood
-        relations of <code>shortcutColumn</code> give N_min and R_min in closed form.
+        The operating lines are straight because constant molar overflow (equal molar latent heats)
+        is assumed. The equilibrium curve comes from the chosen model at this pressure.
         {eff < 0.999 && (
           <> {" "}With a Murphree efficiency E_MV = {eff.toFixed(2)} the tray steps go to the dashed
           pseudo-curve, so N counts real trays (the partial reboiler, an equilibrium stage, steps to the
@@ -297,11 +302,11 @@ export function McCabePlot(
   );
 
   return (
-    <Stack ref={wrapRef} gap="sm" style={{ height: "100%" }}>
-      <Group justify="space-between" align="flex-start" wrap="nowrap">
+    <Stack ref={wrapRef} gap="sm" style={fill ? { height: "100%", overflow: filled ? undefined : "auto" } : undefined}>
+      <Group justify="space-between" align="flex-start" wrap="wrap">
         <SegmentedControl size="xs" value={tab} onChange={(v) => setTab(v as "construction" | "sensitivity")}
           data={[{ label: "Construction", value: "construction" }, { label: "Sensitivity N(R)", value: "sensitivity" }]} />
-        <Group gap={6} wrap="nowrap" justify="flex-end" style={{ flex: 1, minWidth: 0 }}>
+        <Group gap={6} wrap="nowrap" justify="flex-end" style={{ flex: "1 1 320px", minWidth: 0 }}>
           <ReadoutStrip res={res} effectiveR={effectiveR} />
           {onPopOut && (
             <Tooltip label="Open full-window in a new tab" withArrow>
@@ -314,7 +319,7 @@ export function McCabePlot(
       </Group>
 
       {wide ? (
-        <Group align="stretch" gap="md" wrap="nowrap" style={{ flex: 1, minHeight: 0 }}>
+        <Group align={filled ? "stretch" : "flex-start"} gap="lg" wrap="nowrap" style={filled ? { flex: 1, minHeight: 0 } : undefined}>
           {plotPane}
           {controlsPane}
         </Group>
@@ -332,10 +337,12 @@ export function McCabePlot(
   The x-y construction: y*(x) + 45° + ROL + q-line + SOL + staircase.
 \*---------------------------------------------------------------------------*/
 function ConstructionPlot(
-  { curve, res, spec, compA, compB, P }:
-  { curve: ReturnType<typeof eqCurveFromTxyCsv>; res: MccabeResult; spec: MccabeSpec; compA: string; compB: string; P: number },
+  { curve, res, spec, compA, compB, P, wide }:
+  { curve: ReturnType<typeof eqCurveFromTxyCsv>; res: MccabeResult; spec: MccabeSpec; compA: string; compB: string; P: number; wide: boolean },
 ) {
   const pUnit = useStore((s) => s.displayPrefs.pressure);   // C640: the title follows the preference
+  //  The staircase is the answer of the construction: solid, in the ink of the text.
+  const stairInk = chromeText(useComputedColorScheme("light"));
   const cx = curve!.pts.map((p) => p.x);
   const cy = curve!.pts.map((p) => p.y);
   const { xD, xW, xF } = spec;
@@ -345,7 +352,7 @@ function ConstructionPlot(
     { type: "scatter", mode: "lines", name: "y = x", x: [0, 1], y: [0, 1],
       line: { color: PLOT_COLORS.axis, width: 1, dash: "dash" }, hoverinfo: "skip" },
     // the REAL equilibrium curve y*(x)
-    { type: "scatter", mode: "lines", name: `y*(x), equilibrium (engine's model)`, x: cx, y: cy,
+    { type: "scatter", mode: "lines", name: "equilibrium, y*(x)", x: cx, y: cy,
       line: { color: PLOT_COLORS.accent, width: 2.5 },
       hovertemplate: `x: %{x:.4f}<br>y*: %{y:.4f}<extra></extra>` },
   ];
@@ -356,7 +363,7 @@ function ConstructionPlot(
     data.push({
       type: "scatter", mode: "lines", name: "rectifying line",
       x: [Math.max(0, fi.x), xD], y: [res.rol.m * Math.max(0, fi.x) + res.rol.b, xD],
-      line: { color: PLOT_COLORS.warm, width: 2 }, hoverinfo: "skip",
+      line: { color: PLOT_COLORS.warm, width: 2, dash: "dashdot" }, hoverinfo: "skip",
     });
     // q-line: from (xF,xF) to the feed intersection (vertical when q=1)
     data.push({
@@ -368,7 +375,7 @@ function ConstructionPlot(
     data.push({
       type: "scatter", mode: "lines", name: "stripping line",
       x: [xW, fi.x], y: [xW, fi.y],
-      line: { color: PLOT_COLORS.warm2, width: 2 }, hoverinfo: "skip",
+      line: { color: PLOT_COLORS.warm2, width: 2, dash: "longdash" }, hoverinfo: "skip",
     });
     // Murphree pseudo-equilibrium curve (drawn only when E_MV < 1): the staircase
     // steps to THIS curve, not the real y*(x), so more (shorter) trays appear.
@@ -382,9 +389,9 @@ function ConstructionPlot(
     }
     // the staircase
     data.push({
-      type: "scatter", mode: "lines", name: res.regime === "finite" ? `staircase — N = ${fmtN(res.nStages)}` : `steps drawn (${res.stepsDrawn}) — N undetermined`,
+      type: "scatter", mode: "lines+markers", name: res.regime === "finite" ? `stages, N = ${fmtN(res.nStages)}` : `steps drawn (${res.stepsDrawn}), N undetermined`,
       x: res.staircase.map((p) => p.x), y: res.staircase.map((p) => p.y),
-      line: { color: PLOT_COLORS.text, width: 1.4 },
+      line: { color: stairInk, width: 1.8 }, marker: { color: stairInk, size: 3.5, symbol: "circle" },
       hovertemplate: `x: %{x:.4f}<br>y: %{y:.4f}<extra>stage</extra>`,
     });
     // the feed stage corner (distinct marker)
@@ -399,7 +406,7 @@ function ConstructionPlot(
     }
     // the spec points
     data.push({
-      type: "scatter", mode: "markers", name: "x_D, x_F, x_W",
+      type: "scatter", mode: "markers", name: "x<sub>D</sub>, x<sub>F</sub>, x<sub>B</sub>",
       x: [xD, xF, xW], y: [xD, xF, xW],
       marker: { color: PLOT_COLORS.warm, size: 7, symbol: "circle-open", line: { width: 2 } },
       hoverinfo: "skip",
@@ -424,8 +431,8 @@ function ConstructionPlot(
           font: { ...darkLayout.font, size: 14 } },
         xaxis: { ...darkLayout.xaxis, title: { text: `liquid mole fraction x (${compA})` }, range: [0, 1], autorange: false },
         yaxis: { ...darkLayout.yaxis, title: { text: `vapour mole fraction y (${compA})` }, range: [0, 1], autorange: false },
-        legend: { ...darkLayout.legend, orientation: "h", y: -0.18, x: 0.5, xanchor: "center" },
-        margin: { ...darkLayout.margin, t: 44, b: 70 },
+        legend: { ...darkLayout.legend, orientation: "h", y: wide ? -0.16 : -0.28, yanchor: "top", x: 0.5, xanchor: "center" },
+        margin: { ...darkLayout.margin, t: 40, b: wide ? 150 : 255 },
       }}
       config={PLOT_CONFIG}
       style={{ width: "100%", height: "100%" }}
@@ -480,13 +487,13 @@ function SensitivityPlot(
           font: { ...darkLayout.font, size: 14 } },
         xaxis: { ...darkLayout.xaxis, title: { text: "reflux ratio R" } },
         yaxis: { ...darkLayout.yaxis, title: { text: "equilibrium stages N" }, range: [0, yTop], autorange: false },
-        legend: { ...darkLayout.legend, orientation: "h", y: -0.2, x: 0.5, xanchor: "center" },
+        legend: { ...darkLayout.legend, orientation: "h", y: -0.2, yanchor: "top", x: 0.5, xanchor: "center" },
         annotations: [
           { x: sweep.rMin, y: yTop * 0.92, text: "R_min — N → ∞", showarrow: false,
             font: { color: "#ff5252", size: 11 }, xanchor: "left" },
         ],
         shapes,
-        margin: { ...darkLayout.margin, t: 44, b: 60 },
+        margin: { ...darkLayout.margin, t: 44, b: 90 },
       }}
       config={PLOT_CONFIG}
       style={{ width: "100%", height: "100%" }}
@@ -501,7 +508,7 @@ function SensitivityPlot(
 function ReadoutStrip({ res, effectiveR }: { res: MccabeResult; effectiveR: number }) {
   const ratio = res.rMin > 1e-9 ? effectiveR / res.rMin : Infinity;
   return (
-    <Group gap={6} wrap="wrap" justify="flex-end">
+    <Group gap={6} wrap="wrap" justify="flex-start" style={{ flex: 1, minWidth: 0 }}>
       <Badge size="sm" variant="light" tt="none" data-regime-badge={res.regime}
         color={res.regime === "finite" ? "teal" : res.regime === "interrupted" ? "orange" : "red"}>
         {res.regime === "finite" ? `N = ${res.nStagesFractional.toFixed(1)} → ${res.nStages}`
@@ -516,20 +523,20 @@ function ReadoutStrip({ res, effectiveR }: { res: MccabeResult; effectiveR: numb
       {res.regime === "finite" && (
         <Badge size="sm" variant="light" tt="none" color="grape">feed stage {res.feedStage}</Badge>
       )}
-      <Badge size="sm" variant="light" tt="none" color="orange">N_min = {Number.isFinite(res.nMin) ? res.nMin : "∞ (azeotrope)"}</Badge>
-      <Badge size="sm" variant="light" tt="none" color="red">R_min = {res.rMin.toFixed(3)}</Badge>
+      <Badge size="sm" variant="light" tt="none" color="orange">N<sub>min</sub> = {Number.isFinite(res.nMin) ? res.nMin : "∞ (azeotrope)"}</Badge>
+      <Badge size="sm" variant="light" tt="none" color="red">R<sub>min</sub> = {res.rMin.toFixed(3)}</Badge>
       {Number.isFinite(ratio) && (
-        <Badge size="sm" variant="light" tt="none" color={ratio < 1.05 ? "red" : "blue"}>R/R_min = {ratio.toFixed(2)}</Badge>
+        <Badge size="sm" variant="light" tt="none" color={ratio < 1.05 ? "red" : "blue"}>R/R<sub>min</sub> = {ratio.toFixed(2)}</Badge>
       )}
     </Group>
   );
 }
 
-function SetField({ label, value, onChange, thumbLabel }: { label: string; value: number; onChange: (v: number) => void; thumbLabel: string }) {
+function SetField({ label, value, onChange, thumbLabel }: { label: React.ReactNode; value: number; onChange: (v: number) => void; thumbLabel: string }) {
   return (
-    <Box style={{ minWidth: 130 }}>
-      <Text size="xs" c="dimmed">{label} = {value.toFixed(3)}</Text>
-      <Slider size="xs" value={value} min={0.001} max={0.999} step={0.005} onChange={onChange} color="gray"
+    <Box style={{ minWidth: 0 }}>
+      <Text size="xs" mb={4}>{label} = {value.toFixed(3)}</Text>
+      <Slider size="xs" mx={6} value={value} min={0.001} max={0.999} step={0.005} onChange={onChange} color="gray"
         label={(v) => v.toFixed(3)} thumbLabel={thumbLabel} />
     </Box>
   );

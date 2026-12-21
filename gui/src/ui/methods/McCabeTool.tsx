@@ -303,12 +303,12 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
 
   // ---- the figure and its controls, on the first screen --------------------------
   const plotPane = (
-    <Box style={{ minWidth: 0, height: 520, position: "relative" }}>
+    <Box style={{ minWidth: 0, position: "relative" }}>
       {mccabeCsv ? (
         <McCabePlot csv={mccabeCsv} compA={vA} compB={vB} P={P} allowWide
           workedExample={{ multiple: MCCABE_REFERENCE_MULTIPLE }} />
       ) : (
-        <Box style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Box style={{ height: 420, display: "flex", alignItems: "center", justifyContent: "center" }}>
           {busy
             ? <Group gap={8}><Loader size="sm" /><Text size="sm" c="dimmed">computing the equilibrium curve…</Text></Group>
             : <Text size="sm" c="dimmed" ta="center" maw={460}>
@@ -349,6 +349,7 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
       )}
       {mccabeCsv && (
         <Button variant="light" size="compact-xs" color="accent"
+          style={{ gridColumn: "1 / -1", justifySelf: "start" }}
           leftSection={<IconExternalLink size={14} />}
           aria-label="pop out McCabe analyzer"
           onClick={() => popOutExploreMccabe({
@@ -362,23 +363,27 @@ export function McCabeTool({ catalogue, localUnifac, componentFiles }: {
 
   const benchCard = (
     <Box data-mccabe-bench="" p="xs" style={CARD}>
-      <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "minmax(210px, 250px) 1fr" }}>
-        <Stack gap={8}>
+      {/*  The setup stands ABOVE the figure as one wrapping row, so the figure and its own controls have
+          the full width of the column (Vítor, 2026-12-21: the controls were drawn over the diagram). */}
+      <Stack gap="sm">
+        <Stack gap={8} data-mccabe-setup="">
           <OriginMark of="assumption" note="the pair, the models and the pressure set here; R, q, the compositions and the tray efficiency set on the diagram" />
-          {setupRail}
+          <Box style={{ display: "grid", gap: 10, alignItems: "end", gridTemplateColumns: "repeat(auto-fit, minmax(135px, 1fr))" }}>
+            {setupRail}
+          </Box>
         </Stack>
         <Box style={{ minWidth: 0 }}>
           <OriginMark of={["engine", "page"]}
             note="y*(x) is a choupoProps run in this browser; the operating lines, the staircase and the stage counts are the page's geometry on that curve" />
           {plotPane}
         </Box>
-      </Box>
+      </Stack>
       <Text size="xs" c="dimmed" mt={4} data-mccabe-caption="">
         Abscissa: liquid mole fraction x of the more volatile component. Ordinate: vapour mole
         fraction y of the same component. Total pressure: {fmt(paToDisplay(P, Pu), 3)} {pressureLabel(Pu)},
         the same at every point of the curve. Curve: y*(x) from the engine. Lines: rectifying,
         stripping and q-line, for the reflux ratio R, the feed condition q and the compositions
-        x_D, x_F and x_W (bottoms) set under the diagram. Read-out: N as the fractional and the
+        x_D, x_F and x_B (bottoms) set beside the diagram. Read-out: N as the fractional and the
         whole count of equilibrium stages, the trays, the feed stage, N_min, R_min and R/R_min.
       </Text>
     </Box>

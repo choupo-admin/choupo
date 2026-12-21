@@ -87,7 +87,7 @@ export function ExploreMccabeTab() {
           To change P or the model, return to the McCabe-Thiele tool in EduTools and pop out again.
         </Text>
         <Box style={{ flex: 1, minHeight: 0 }}>
-          <McCabePlot csv={stash.csv} compA={stash.compA} compB={stash.compB} P={stash.P} allowWide />
+          <McCabePlot csv={stash.csv} compA={stash.compA} compB={stash.compB} P={stash.P} allowWide fill />
         </Box>
       </Stack>
     </Box>
