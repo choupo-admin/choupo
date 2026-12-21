@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   MachineStagesTool -- the chapter "Turbine and compressor, stage by stage"
-  (tool id `machine-stages`; BACKLOG C1004, slices S2a and S2b: no 3D scene, status
+  (tool id `machine-stages`; BACKLOG C1004, slices S2a, S2b and S3: the glass scene above the strip, status
   planned; S2b adds the quiz, the problems and the homes), in the handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: split a compressor and a turbine into stages of
@@ -31,7 +31,7 @@
   runs, not live.
 \*---------------------------------------------------------------------------*/
 
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Box, SegmentedControl, Switch, Table, Text, Title, Group, Stack } from "@mantine/core";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
@@ -47,6 +47,7 @@ import {
   sweepOptimumBar, workShares, type Machine,
 } from "./machineStagesChapterFacts.js";
 import type { RunRow } from "./machineStagesFacts.js";
+import { sceneState, stageCard } from "./experiments/stages3d/stagesScene.js";
 
 const sig = (n: number) => (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
@@ -56,6 +57,8 @@ const mw = (kW: number | null | undefined): string => (typeof kW === "number" ? 
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 const INK = "currentColor";
+
+const Stages3D = lazy(() => import("./experiments/stages3d/Stages3D.js"));
 
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "recorded table" });
 const engineMark = (c: string, note: string): JSX.Element => <OriginMark of="engine" run={recorded(c)} note={note} />;
@@ -144,12 +147,20 @@ export function StageStrip({ run, machine }: { run: RunRow; machine: Machine }):
 
 function StripCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element {
   const run = runOf(k);
+  const [picked, setPicked] = useState(1);
+  const sel = run ? Math.min(picked, run.stages.length) : 1;
   const cooled = k.machine === "compressor" && k.intercooled;
   return (
     <Box p="xs" style={CARD} data-card="strip">
       <Title order={5}>Example 1. The stages of one machine, with pressure and temperature at each station</Title>
       {engineMark(caseOf(k.machine, cooled), "P and T of every station are stream rows of a recorded run of the case; a recorded run, not a live one")}
       <KnobBar k={k} set={set} />
+      {run && (
+        <Suspense fallback={null}>
+          <Stages3D state={sceneState(run, k.machine, sel)} card={stageCard(run, sel)} title={`Stage ${sel} of ${run.stages.length}`}
+            onPick={setPicked} fallback={null} />
+        </Suspense>
+      )}
       {run ? <StageStrip run={run} machine={k.machine} /> : <Text size="sm">no recorded run at this position of the knobs</Text>}
       {run && (
         <Box style={SCROLL}>
