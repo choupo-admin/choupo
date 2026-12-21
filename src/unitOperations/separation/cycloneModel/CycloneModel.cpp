@@ -34,6 +34,8 @@ License
 #include "Muschelknautz.H"
 
 #include <cmath>
+#include <iomanip>
+#include <sstream>
 #include <map>
 #include <memory>
 #include <stdexcept>
@@ -86,13 +88,29 @@ scalar CycloneModel::cutDiameter(const CycloneContext& c) const
     return std::sqrt(lo * hi);
 }
 
-// Default pressure drop: Shepherd-Lapple.  ΔP = N_H · ρ_g · v_i² / 2 with
-// N_H = 8 velocity heads for the Lapple standard geometry (N_H = K a b / De²,
-// K = 16, a = Dc/2, b = Dc/4, De = Dc/2).
+// Shepherd & Lapple (1939), Ind. Eng. Chem. 31, 972: N_H = K a b / De², K = 16
+// for a tangential inlet.  Checked against the standard-design table rows:
+// Lapple (a 0.5, b 0.25, De 0.5 x Dc) -> 8.0; Stairmand high-efficiency
+// (0.5, 0.2, 0.5) -> 6.4.  Undeclared inlet: the Lapple value 8.
+scalar CycloneModel::velocityHeads(const CycloneContext& c)
+{
+    if (!c.inletDeclared) return 8.0;
+    return 16.0 * c.a * c.b / (c.De * c.De);
+}
+
+// Default pressure drop: Shepherd-Lapple.  ΔP = N_H · ρ_g · v_i² / 2.
 scalar CycloneModel::pressureDrop(const CycloneContext& c) const
 {
-    constexpr scalar N_H = 8.0;
-    return N_H * c.rho_g * c.vi * c.vi / 2.0;
+    return velocityHeads(c) * c.rho_g * c.vi * c.vi / 2.0;
+}
+
+std::string CycloneModel::pressureDropName(const CycloneContext& c) const
+{
+    if (!c.inletDeclared) return "Shepherd-Lapple N_H = 8";
+    std::ostringstream o;
+    o << "Shepherd-Lapple N_H = 16 a b/De^2 = " << std::setprecision(4)
+      << velocityHeads(c);
+    return o.str();
 }
 
 void CycloneModel::registerBuiltins()

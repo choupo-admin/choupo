@@ -42475,7 +42475,11 @@ name} (component, unit, the key to declare and where) --- no density is
 assumed, since a density is a material datum that needs a source.
 The collection efficiency follows by integrating $\eta(d)$ over the
 feed PSD.  The pressure drop is a few velocity heads, $\Delta P = N_H
-\rho_g v_i^2/2$ (Shepherd--Lapple).
+\rho_g v_i^2/2$ (Shepherd--Lapple), with $N_H = 16\,a\,b/D_e^2$ from the
+declared inlet (\code{inletHeight} $a$, \code{inletWidth} $b$,
+\code{exitDiameter} $D_e$; $v_i = Q/(ab)$).  A case that declares no inlet
+runs the Lapple standard design ($a = D_c/2$, $b = D_c/4$, $D_e = D_c/2$:
+inlet area $D_c^2/8$, $N_H = 8$) and the run \emph{announces} it.
 
 The cut is a \emph{selectable sub-model} (the same explicit-factory pattern
 as the EoS and activity models --- ``all models are wrong, some useful''),
@@ -42493,8 +42497,12 @@ they can disagree by $\sim$3$\times$ in $d_{50}$ (\file{cyclone05\_dirgo\_leith\
         re-mixes uncollected dust across each plane, giving a closed-form
         efficiency
         $\eta(d)=1-\exp\!\big[-2\,(C\psi)^{1/(2n+2)}\big]$, where
-        $\psi=\rho_p d^2 Q/(\dots)$ is the inertia parameter, $C$ a geometric
-        constant, and $n=1-(1-0.67\,D^{0.14})(T/283)^{0.3}$ the vortex
+        $\psi=\rho_p d^2 Q/(18\mu D^3)$ is the inertia parameter, $C$ the
+        geometric constant --- \code{C} if declared, else computed from the
+        seven declared lengths, $C = 8K_c/(K_aK_b)^2$ with
+        $K_c=(2V_s+V_{nl})/(2D^3)$ (Leith \& Licht 1972; Lapple standard
+        402.9, Stairmand high-efficiency 551.3), else the Lapple 402.88,
+        announced --- and $n=1-(1-0.67\,D^{0.14})(T/283)^{0.3}$ the vortex
         exponent (weaker spin in a hotter, wider cyclone).
   \item \textbf{Iozia--Leith} (1989)\cite{IoziaLeith1989} --- \emph{flow
         pattern}: $d_{50}$ from the
