@@ -42,8 +42,8 @@ export const UF_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Flux, pressure and the plateau",
-    body: "Below the knee the membrane alone decides the flux, which is proportional to the transmembrane pressure "
-      + "\\(\\Delta p\\) through the permeance \\(L_p\\) of the clean membrane (the line through the origin of "
+    body: "Below the knee the membrane alone decides the {@flux|flux}, which is proportional to the transmembrane pressure "
+      + "\\(\\Delta p\\) through the {@permeance|permeance} \\(L_p\\) of the clean membrane (the line through the origin of "
       + "Table 3).  Above the knee the retained solute has reached the gel concentration \\(c_g\\) at the wall; "
       + "the film model then fixes the flux whatever the pressure, through the {@mass-transfer-coefficient|mass-transfer coefficient} \\(k\\) "
       + "and the bulk concentration \\(C\\).  The knee pressure is where the two laws meet.  A more concentrated "
@@ -51,7 +51,7 @@ export const UF_STEPS: readonly LessonStep[] = [
     formula: String.raw`J_v = \min\!\left(L_p\,\Delta p,\; k \ln\frac{c_g}{C}\right)`,
     derivation: [
       { step: "Below the knee the flux is the clean-membrane law.", eq: String.raw`J_v = L_p\,\Delta p` },
-      { step: "At the wall the retained solute is at \\(c_g\\); the film model of the boundary layer, with the "
+      { step: "At the wall the retained solute is at \\(c_g\\); the film model of the {@boundary-layer|boundary layer}, with the "
           + "retained solute carried back by diffusion, gives the plateau.",
         eq: String.raw`J_v = k \ln\frac{c_g}{C}` },
       { step: "The two laws are equal at the knee pressure.", eq: String.raw`\Delta p_\mathrm{knee} = \frac{k}{L_p}\ln\frac{c_g}{C}` },
@@ -70,7 +70,7 @@ export const UF_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Rejection of the salt",
-    body: "The salt passes the membrane almost freely; the polymer does not.  The observed rejection of the salt "
+    body: "The salt passes the membrane almost freely; the polymer does not.  The {@rejection|observed rejection} of the salt "
       + "compares the concentration in the permeate sample with that of the tank.  The protocol assumes that the "
       + "polymer is fully retained and that the salt rejection is constant over the nine points.",
     formula: String.raw`R_s = 1 - \frac{c_p}{c_t}`,

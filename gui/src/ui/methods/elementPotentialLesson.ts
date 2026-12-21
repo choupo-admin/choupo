@@ -100,7 +100,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "and \\(\\ln N\\), never the amounts: the water-gas shift reactor of the figure carries four species over "
       + "three elements (C, H, O) and has four unknowns, \\(\\pi_C\\), \\(\\pi_H\\), \\(\\pi_O\\) and \\(\\ln N\\); the steam "
       + "reformer of Example 1 carries six species and still has four.  The number of unknowns is set by the "
-      + "elements, never by the species list.  The closed form is built into the residual, so the stationarity "
+      + "elements, never by the species list.  The closed form is built into the {@residual|residual}, so the stationarity "
       + "condition of every species holds at every iterate, whatever the Newton is doing; what the Newton "
       + "has still to achieve is that the atoms balance and that \\(N\\) is the true total.",
     derivation: [
@@ -132,7 +132,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       { sym: "b_k", means: "the feed's atoms of element k", unit: "mol/s" },
       { sym: "g^\\circ_i", means: "the standard-state molar Gibbs energy of species i at T, on the elements datum "
         + "(`g_pure_ig` in the engine)", unit: "J/mol" },
-      { sym: "R", means: "the gas constant", unit: "J/(mol·K)" },
+      { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "the reactor temperature", unit: "K" },
       { sym: "P", means: "the reactor pressure", unit: "Pa" },
       { sym: "P^\\circ", means: "the standard pressure of the formation data, 1 bar", unit: "Pa" },
@@ -198,7 +198,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       { sym: "\\partial", means: "the partial derivative" },
     ],
     note: "In the engine: the loop is solver/NewtonND.cpp (finite-difference Jacobian, Gauss elimination, "
-      + "backtracking); the tolerance and the 80 iterations are set in GibbsMethod.cpp, which also forms the "
+      + "backtracking); the {@convergence-criterion|tolerance} and the 80 iterations are set in GibbsMethod.cpp, which also forms the "
       + "least-squares seed.  The textbook method forms the analytic matrix above; the engine differences it.",
   },
   {
@@ -219,7 +219,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "convergence the identity also holds, with \\(y_i = n_i/N\\), but \\(N\\) is then not the sum of the "
       + "amounts, so that \\(y\\) is the composition of no real mixture.",
     derivation: [
-      { step: "Each stationarity condition of species i is multiplied by the stoichiometric coefficient of the species "
+      { step: "Each stationarity condition of species i is multiplied by the {@stoichiometric-coefficient|stoichiometric coefficient} of the species "
           + "in a reaction and the products are added.",
         eq: String.raw`\sum_i \nu_i \frac{\mu_i}{RT} = \sum_k \pi_k \sum_i \nu_i A_{ki}` },
       { step: "A reaction conserves every element, so the inner sum is zero for every k and the left side is the "
@@ -266,7 +266,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       { sym: "a_s", means: "the activity of the pure solid s that the gas implies: above one, depositing s lowers G" },
       { sym: "A_{ks}", means: "the atoms of element k in the solid s (for graphite, one carbon)",
         unit: "atoms per formula unit" },
-      { sym: "g^\\circ_s", means: "the standard Gibbs energy of the pure solid at T, on the solid rung", unit: "J/mol" },
+      { sym: "g^\\circ_s", means: "the molar standard Gibbs energy of the pure solid at T, on the solid rung", unit: "J/mol" },
       { sym: "s", means: "the index of the pure solid" },
       { sym: "c", means: "the index of the condensing species" },
     ],

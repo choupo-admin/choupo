@@ -74,7 +74,7 @@ export const COLUMN_DESIGN_STEPS: readonly LessonStep[] = [
       + "({@relative-volatility|relative volatility} of one), so a further stage changes nothing: at fixed pressure "
       + "the distillate of a minimum-boiling azeotropic pair is bounded by the azeotrope for "
       + "any number of stages and any reflux. A zeotropic pair is free of that bound, and "
-      + "every purity is reachable at a price in stages and reflux. The figure draws the "
+      + "every {@purity|purity} is reachable at a price in stages and reflux. The figure draws the "
       + "engine's bubble curve (the temperature at which a liquid of composition x starts "
       + "to boil) and dew curve (the temperature at which a vapour of composition y starts "
       + "to condense) at one atmosphere; the azeotrope is where the two curves touch, and "
@@ -89,11 +89,11 @@ F\,z &= D\,x_D + B\,x_B\\
       { sym: "D", means: "Molar flow of the distillate, the top product.", unit: "kmol/h" },
       { sym: "B", means: "Molar flow of the bottoms, the bottom product.", unit: "kmol/h" },
       { sym: "z", means: "Mole fraction of the light key (the first-listed, more volatile "
-          + "component) in the feed.", unit: "dimensionless" },
+          + "component) in the feed.", unit: "-" },
       { sym: "x_D", means: "Mole fraction of the light key in the distillate.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_B", means: "Mole fraction of the light key in the bottoms.",
-        unit: "dimensionless" },
+        unit: "-" },
     ],
     note: "Validity: {@steady-state|steady state}, one feed, two products, two components. For three "
       + "components the same balance is drawn on a triangle and the regions are bounded by "
@@ -110,7 +110,7 @@ F\,z &= D\,x_D + B\,x_B\\
   {
     n: 2,
     title: "Reflux ratio and number of stages",
-    body: "An equilibrium stage is a tray from which vapour and liquid leave in equilibrium; "
+    body: "An {@equilibrium-stage|equilibrium stage} is a tray from which vapour and liquid leave in equilibrium; "
       + "the reflux ratio is the liquid returned to the top divided by the distillate drawn "
       + "off. With both key purities fixed, each integer stage count N has one reflux ratio "
       + "R at which the column meets them. Two quantities are unknown (R and the distillate "
@@ -135,21 +135,21 @@ g(R, D;\, N) &= \begin{pmatrix} x_D(R, D;\, N) - x_D^{*} \\ x_B(R, D;\, N) - x_B
 R(N) &\longrightarrow R_\mathrm{min} \quad (N \to \infty), \qquad R(N) \longrightarrow \infty \quad (N \to N_\mathrm{min})
 \end{aligned}`,
     where: [
-      { sym: "g", means: "The pair of specification residuals (a vector of two numbers); the "
-          + "designSpec drives both to zero.", unit: "dimensionless" },
+      { sym: "g", means: "The pair of specification {@residual|residuals} (a vector of two numbers); the "
+          + "designSpec drives both to zero.", unit: "-" },
       { sym: "R", means: "Reflux ratio: liquid returned to the top divided by distillate "
-          + "taken off, L/D.", unit: "dimensionless" },
+          + "taken off, L/D.", unit: "-" },
       { sym: "N", means: "The number of equilibrium stages of the rigorous column "
-          + "(the reboiler is the last stage; the total condenser is outside the count).",
+          + "(the reboiler is the last stage; the {@total-condenser|total condenser} is outside the count).",
         unit: "stages" },
       { sym: "x_D^{*}", means: "The specified light-key mole fraction of the distillate.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "x_B^{*}", means: "The specified light-key mole fraction of the bottoms "
           + "(fixed here through the heavy key's purity there).",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "R_\\mathrm{min}", means: "Minimum reflux ratio, the limit of R(N) as N grows "
           + "without bound. The record gives the engine's R at its largest N, "
-          + "which is an upper bound of it.", unit: "dimensionless" },
+          + "which is an upper bound of it.", unit: "-" },
       { sym: "N_\\mathrm{min}", means: "Minimum number of stages, reached as R grows without "
           + "bound. The record gives the smallest N for which the designSpec found a "
           + "reflux below its ceiling.", unit: "stages" },
@@ -189,37 +189,37 @@ Y = \frac{N - N_\mathrm{min}^{\mathrm{FUG}}}{N + 1} = 1 - \exp\!\left[\frac{1 + 
 \end{aligned}`,
     where: [
       { sym: "\\alpha", means: "Relative volatility of the light key to the heavy key, the "
-          + "ratio of their K-values at the bubble point of the feed.", unit: "dimensionless" },
+          + "ratio of their K-values at the bubble point of the feed.", unit: "-" },
       { sym: "\\alpha_i", means: "Relative volatility of component i to the heavy key, at the "
-          + "same temperature.", unit: "dimensionless" },
+          + "same temperature.", unit: "-" },
       { sym: "r_\\mathrm{LK}", means: "Fraction of the light key in the feed that is recovered "
-          + "in the distillate.", unit: "dimensionless" },
+          + "in the distillate.", unit: "-" },
       { sym: "r_\\mathrm{HK}", means: "Fraction of the heavy key in the feed that goes to the "
-          + "distillate.", unit: "dimensionless" },
-      { sym: "z_i", means: "Mole fraction of component i in the feed.", unit: "dimensionless" },
+          + "distillate.", unit: "-" },
+      { sym: "z_i", means: "Mole fraction of component i in the feed.", unit: "-" },
       { sym: "x_{D,i}", means: "Mole fraction of component i in the distillate.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\theta", means: "Underwood's root, between one and the light key's volatility.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "q", means: "Liquid fraction of the feed (one for a {@saturation|saturated liquid}).",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "X", means: "Gilliland's abscissa, the excess of reflux over the minimum.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "Y", means: "Gilliland's ordinate, the excess of stages over the minimum.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\rho_R", means: "The rigorous reflux at the largest recorded stage count divided "
           + "by the shortcut's minimum reflux; close to one where the shortcut holds.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\rho_N", means: "The rigorous minimum stage count divided by Fenske's.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "R^{\\mathrm{rig}}", means: "Reflux ratio of the rigorous column at the stage "
           + "count named in the bracket, from the recorded designSpec.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "N_\\mathrm{big}", means: "The largest stage count recorded, where the rigorous "
           + "column is close to its minimum reflux.", unit: "stages" },
       { sym: "R_\\mathrm{min}^{\\mathrm{FUG}}", means: "Underwood's minimum reflux from the "
           + "shortcut column the engine ran on the same mixture and the same products.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "N_\\mathrm{min}^{\\mathrm{rig}}", means: "The smallest stage count for which "
           + "the rigorous designSpec found a reflux.", unit: "stages" },
       { sym: "N_\\mathrm{min}^{\\mathrm{FUG}}", means: "Fenske's minimum stages from the "
@@ -246,14 +246,16 @@ Y = \frac{N - N_\mathrm{min}^{\mathrm{FUG}}}{N + 1} = 1 - \exp\!\left[\frac{1 + 
       + "the record, and the stage solution takes it as given. The link to the coolant is "
       + "made at sizing: the area of "
       + "each exchanger is its duty divided by a declared overall coefficient and a "
-      + "declared mean temperature difference (ColumnSize.cpp), and the utility that "
+      + "declared mean temperature difference (ColumnSize.cpp); the coefficient of a reboiler rests on its boiling film, the "
+      + "{@nucleate-boiling|nucleate boiling} of a kettle's pool or the flow of a {@thermosiphon-circulation|thermosiphon}, and that of a condenser on its "
+      + "{@film-condensation|condensate film}.  The utility that "
       + "serves each duty is priced from its record. The designer therefore verifies the "
       + "declared temperature difference against the top and bottom temperatures the run "
       + "prints.",
     formula: String.raw`\begin{aligned}
 T_\mathrm{bub}(x_D, P) &\ge T_\mathrm{c,out} + \Delta T_\mathrm{min}\\[4pt]
-A_\mathrm{c} &= \frac{Q_\mathrm{c}}{U_\mathrm{c}\,\Delta T_\mathrm{lm,c}}, \qquad
-A_\mathrm{r} = \frac{Q_\mathrm{r}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
+A_\mathrm{c} &= \frac{Q_\mathrm{cond}}{U_\mathrm{c}\,\Delta T_\mathrm{lm,c}}, \qquad
+A_\mathrm{r} = \frac{Q_\mathrm{reb}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
 \end{aligned}`,
     where: [
       { sym: "T_\\mathrm{bub}", means: "Bubble temperature of a liquid at the pressure named.",
@@ -264,8 +266,8 @@ A_\mathrm{r} = \frac{Q_\mathrm{r}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
           + "condenser.", unit: "K" },
       { sym: "A_\\mathrm{c}", means: "Heat-transfer area of the condenser.", unit: "m2" },
       { sym: "A_\\mathrm{r}", means: "Heat-transfer area of the reboiler.", unit: "m2" },
-      { sym: "Q_\\mathrm{c}", means: "Condenser duty the column publishes.", unit: "W" },
-      { sym: "Q_\\mathrm{r}", means: "Reboiler duty the column publishes.", unit: "W" },
+      { sym: "Q_\\mathrm{cond}", means: "Condenser duty the column publishes.", unit: "W" },
+      { sym: "Q_\\mathrm{reb}", means: "Reboiler duty the column publishes.", unit: "W" },
       { sym: "U_\\mathrm{c}", means: "{@overall-heat-transfer-coefficient|Overall heat-transfer coefficient} of the condenser, "
           + "declared in the case.", unit: "W/(m2 K)" },
       { sym: "U_\\mathrm{r}", means: "Overall heat-transfer coefficient of the reboiler, "
@@ -334,7 +336,7 @@ D_\mathrm{c} = \sqrt{\frac{4\,A_\mathrm{t}}{\pi}}
       { sym: "\\sigma", means: "Surface tension of the tray liquid.", unit: "dyn/cm (mN/m)" },
       { sym: "\\rho_L", means: "Mass density of the tray liquid.", unit: "kg/m3" },
       { sym: "\\rho_V", means: "Mass density of the tray vapour.", unit: "kg/m3" },
-      { sym: "F_{LV}", means: "Flow parameter of the tray.", unit: "dimensionless" },
+      { sym: "F_{LV}", means: "Flow parameter of the tray.", unit: "-" },
       { sym: "L_m", means: "Mass flow of liquid leaving the tray.", unit: "kg/s" },
       { sym: "V_m", means: "Mass flow of vapour leaving the tray.", unit: "kg/s" },
       { sym: "s_\\mathrm{mm}", means: "Tray spacing, in millimetres in this fit.", unit: "mm" },
@@ -342,13 +344,13 @@ D_\mathrm{c} = \sqrt{\frac{4\,A_\mathrm{t}}{\pi}}
         unit: "m2" },
       { sym: "Q_V", means: "Volumetric flow of vapour through the tray.", unit: "m3/s" },
       { sym: "f", means: "Design fraction of flooding, declared in the case.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "A_\\mathrm{t}", means: "Tower cross-section.", unit: "m2" },
       { sym: "\\varphi_\\mathrm{d}", means: "Downcomer area as a fraction of the tower "
-          + "cross-section, declared.", unit: "dimensionless" },
+          + "cross-section, declared.", unit: "-" },
       { sym: "D_\\mathrm{c}", means: "Tower diameter; the largest over the trays.", unit: "m" },
       { sym: "\\pi", means: "The ratio of a circle's circumference to its diameter.",
-        unit: "dimensionless" },
+        unit: "-" },
     ],
     note: "Validity: sieve trays; the capacity fit is a representation of a chart for "
       + "non-foaming systems. The same pass computes tray pressure drop, downcomer backup "
@@ -381,16 +383,16 @@ N_\mathrm{t} \approx \frac{N - 1}{E_\mathrm{o}} \quad (\text{textbook})
 \end{aligned}`,
     where: [
       { sym: "E_\\mathrm{MV}", means: "Murphree vapour efficiency of a tray.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "y_n", means: "Vapour mole fraction leaving tray n (trays numbered from the top).",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "y_{n+1}", means: "Vapour mole fraction entering tray n from the tray below.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "y_n^{*}", means: "Vapour mole fraction in equilibrium with the liquid leaving "
-          + "tray n.", unit: "dimensionless" },
+          + "tray n.", unit: "-" },
       { sym: "N_\\mathrm{t}", means: "Number of trays in the tower.", unit: "trays" },
       { sym: "E_\\mathrm{o}", means: "Overall column efficiency: equilibrium stages divided by "
-          + "real trays.", unit: "dimensionless" },
+          + "real trays.", unit: "-" },
     ],
     note: "Validity of the record: equilibrium trays. A declared efficiency below one makes "
       + "every stage of the case a real tray, and the curve R(N) is then a curve in real "
@@ -426,7 +428,7 @@ N_\mathrm{t} \approx \frac{N - 1}{E_\mathrm{o}} \quad (\text{textbook})
       + "stack, the condenser, the reboiler and the reflux drum. The engine sizes each from "
       + "the converged column (ColumnSize.cpp). The shell is a vertical vessel of the "
       + "diameter and height above, with a wall from the thin-wall pressure-vessel formula "
-      + "at the declared design pressure, corrosion allowance and joint efficiency. The "
+      + "at the declared design pressure, {@corrosion-allowance|corrosion allowance} and joint efficiency. The "
       + "trays are counted and have the tower's cross-section. Each exchanger has the area "
       + "that its duty, declared coefficient and declared temperature difference give. The "
       + "drum holds the condensate for a declared residence time. The costs follow Turton's "
@@ -455,26 +457,26 @@ C_\mathrm{inst} = \sum_{\text{five items}} C_\mathrm{TM}
       { sym: "S", means: "Size parameter of the correlation: volume of a vessel, area of an "
           + "exchanger, cross-section of one tray.", unit: "m3 or m2" },
       { sym: "K_1", means: "First coefficient of the purchased-cost correlation of the "
-          + "equipment type.", unit: "dimensionless" },
-      { sym: "K_2", means: "Second coefficient of the same correlation.", unit: "dimensionless" },
-      { sym: "K_3", means: "Third coefficient of the same correlation.", unit: "dimensionless" },
+          + "equipment type.", unit: "-" },
+      { sym: "K_2", means: "Second coefficient of the same correlation.", unit: "-" },
+      { sym: "K_3", means: "Third coefficient of the same correlation.", unit: "-" },
       { sym: "C_\\mathrm{BM}", means: "Bare-module cost: the item installed, with its direct "
           + "and indirect costs.", unit: "currency of the case" },
       { sym: "B_1", means: "First bare-module coefficient of the equipment type.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "B_2", means: "Second bare-module coefficient of the equipment type.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "F_M", means: "Material factor of the construction material's record.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "F_P", means: "Pressure factor; for a vessel it follows from the wall thickness "
-          + "the design pressure needs.", unit: "dimensionless" },
+          + "the design pressure needs.", unit: "-" },
       { sym: "I", means: "Cost index of the target year, declared in the case.",
-        unit: "dimensionless" },
-      { sym: "I_0", means: "Cost index of the correlation's base year.", unit: "dimensionless" },
+        unit: "-" },
+      { sym: "I_0", means: "Cost index of the correlation's base year.", unit: "-" },
       { sym: "F_\\mathrm{BM}", means: "Bare-module factor of a tray, by its material class.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "F_q", means: "Quantity factor of a tray stack; one for twenty trays or more.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "C_\\mathrm{TM}", means: "Total module cost: bare module with contingency and "
           + "fee.", unit: "currency of the case" },
       { sym: "C_\\mathrm{inst}", means: "Installed cost of the column as the record carries "
@@ -511,7 +513,7 @@ C_\mathrm{inst} = \sum_{\text{five items}} C_\mathrm{TM}
       + "the tower is carbon steel at atmospheric pressure, the module cost stops at "
       + "contingency and fee, and the capital charge is a capital-recovery factor alone. "
       + "Each of these moves the optimum towards more stages. A tray efficiency below one, "
-      + "an alloy, a charge that includes maintenance and a short payback, or cheaper heat "
+      + "an alloy, a charge that includes maintenance and a short {@payback-time|payback}, or cheaper heat "
       + "move it back towards the textbook range; the two controls show the last two. The "
       + "textbook range also carries a margin for the uncertainty of the equilibrium data "
       + "and for control, which a cost minimum on exact stages leaves out.",
@@ -616,7 +618,7 @@ export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: s
       + "the optimum reflux as 1.05 to 1.5 times the minimum, the low end for a "
       + "difficult separation and the high end for an easy one; Towler and Sinnott "
       + "(2008) give 1.2 to 1.5 in their design chapter and 1.05 to 1.25 as a "
-      + "starting guess for a shortcut model. These are rules of thumb, and the "
+      + "starting guess for a shortcut model. These are {@design-heuristic|rules of thumb}, and the "
       + "optimum is flat, so columns are often built above it. The optimum of this "
       + "chapter comes from the cost model of its last section, searched on a grid of "
       + "stage counts, and at the default prices lies at or below the low end of that "

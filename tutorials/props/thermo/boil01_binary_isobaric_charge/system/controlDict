@@ -1,0 +1,4 @@
+application  choupoProps;
+tier         witness;
+description   "A closed charge of benzene and toluene boiled under a piston at 1 atm: the bubble and dew lines of the T-x-y lens for nine charges, three intermediate vapour fractions and a state below and one above the boiling range for three charges, the numbers behind the boiling experiment of the chapter thermo-experiments";
+verbosity     2;

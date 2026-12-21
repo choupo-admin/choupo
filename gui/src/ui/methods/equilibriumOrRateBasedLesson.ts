@@ -81,7 +81,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "j+1 with mole fraction \\(y_{i,j+1}\\) of component i and leaves with \\(y_{i,j}\\); "
       + "\\(y^{*}_{i,j} = K_{i,j}x_{i,j}\\) is the vapour in equilibrium with the liquid "
       + "leaving the tray. The Murphree vapour efficiency is the ratio of the change achieved "
-      + "to the change an equilibrium stage would give. It is defined per component and per "
+      + "to the change an {@equilibrium-stage|equilibrium stage} would give. It is defined per component and per "
       + "tray. In a binary the two components have the same value, because \\(y\\) and "
       + "\\(y^{*}\\) both sum to one; with three or more components the values differ and "
       + "may lie outside 0 to 1. Because \\(y^{*}\\) refers to the outlet liquid, a "
@@ -89,7 +89,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "\\(E_{\\mathrm{MV}} > 1\\): the vapour meets liquid richer than the liquid leaving. "
       + "As the engine evaluates it (DistillationColumn.cpp). The key `murphreeEfficiency` "
       + "is one declared number applied to every component on every tray; the default is 1. "
-      + "The reboiler and a partial condenser are equilibrium stages. With an efficiency "
+      + "The reboiler and a {@partial-condenser|partial condenser} are equilibrium stages. With an efficiency "
       + "declared, `nStages` counts the real trays plus the reboiler. A value of zero or "
       + "less stops the run with an error; a value above 1 is accepted and announced in the "
       + "run log. The Wang-Henke method (`model WangHenke;`, {@bubble-point|bubble-point}, constant molar "
@@ -197,7 +197,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "liquid travel, a choice TrayEfficiency.H records with its sources; "
       + "weeping is outside all three models; the hole area enters the AIChE result only "
       + "through the hydraulics.",
-    formula: String.raw`\begin{aligned} \frac{1}{N_{OG}} &= \frac{1}{N_G} + \frac{\lambda}{N_L} \\ E_{OG} &= 1 - \exp\left(-N_{OG}\right) \\ \mathrm{Pe} &= \frac{Z^2}{D_E\,\theta_L}, \qquad \eta = \frac{\mathrm{Pe}}{2}\left[\left(1 + \frac{4\,\lambda\,E_{OG}}{\mathrm{Pe}}\right)^{1/2} - 1\right] \\ \frac{E_{\mathrm{MV}}}{E_{OG}} &= \frac{1 - \exp\left[-(\eta + \mathrm{Pe})\right]}{(\eta + \mathrm{Pe})\left[1 + (\eta + \mathrm{Pe})/\eta\right]} + \frac{\exp\eta - 1}{\eta\left[1 + \eta/(\eta + \mathrm{Pe})\right]} \\ E_a &= \frac{E_{\mathrm{MV}}}{1 + E_{\mathrm{MV}}\,\psi/(1 - \psi)} \\ F_s &= u_V\,\sqrt{\rho_V} \end{aligned}`,
+    formula: String.raw`\begin{aligned} \frac{1}{N_{OG}} &= \frac{1}{N_G} + \frac{\lambda}{N_L} \\ E_{OG} &= 1 - \exp\left(-N_{OG}\right) \\ \mathrm{Pe} &= \frac{Z^2}{D_E\,t_L}, \qquad \eta = \frac{\mathrm{Pe}}{2}\left[\left(1 + \frac{4\,\lambda\,E_{OG}}{\mathrm{Pe}}\right)^{1/2} - 1\right] \\ \frac{E_{\mathrm{MV}}}{E_{OG}} &= \frac{1 - \exp\left[-(\eta + \mathrm{Pe})\right]}{(\eta + \mathrm{Pe})\left[1 + (\eta + \mathrm{Pe})/\eta\right]} + \frac{\exp\eta - 1}{\eta\left[1 + \eta/(\eta + \mathrm{Pe})\right]} \\ E_a &= \frac{E_{\mathrm{MV}}}{1 + E_{\mathrm{MV}}\,\psi/(1 - \psi)} \\ F_s &= u_V\,\sqrt{\rho_V} \end{aligned}`,
     where: [
       { sym: "N_{OG}", means: "overall gas-phase transfer units of the vapour's passage through the tray" },
       { sym: "N_G", means: "gas-film transfer units on the tray" },
@@ -205,14 +205,14 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "E_{OG}", means: "point efficiency" },
       { sym: "\\mathrm{Pe}", means: "Peclet number of the liquid crossing the tray" },
       { sym: "Z", means: "length of liquid travel between the weirs", unit: "m" },
-      { sym: "D_E", means: "eddy diffusivity of the liquid on the tray", unit: "m²/s" },
-      { sym: "\\theta_L", means: "residence time of the liquid on the tray", unit: "s" },
+      { sym: "D_E", means: "eddy diffusivity of the liquid on the tray", unit: "m2/s" },
+      { sym: "t_L", means: "residence time of the liquid on the tray", unit: "s" },
       { sym: "\\eta", means: "auxiliary group of the eddy-diffusion solution" },
       { sym: "E_a", means: "Murphree efficiency corrected for entrainment" },
       { sym: "\\psi", means: "fractional entrainment" },
-      { sym: "F_s", means: "F-factor, the vapour load of the tray", unit: "(m/s)(kg/m³)^0.5" },
+      { sym: "F_s", means: "F-factor, the vapour load of the tray", unit: "m/s kg0.5/m1.5" },
       { sym: "u_V", means: "vapour velocity on the tower's cross-sectional area", unit: "m/s" },
-      { sym: "\\rho_V", means: "vapour density", unit: "kg/m³" },
+      { sym: "\\rho_V", means: "vapour density", unit: "kg/m3" },
     ],
     note: "Validity: a binary. With three or more components the film resistances are "
       + "coupled through a matrix of diffusivities, and the engine stops a run that asks "
@@ -292,7 +292,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "relation per phase (the first two relations below, each with a convective term "
       + "proportional to the total transfer rate), the energy balances of the two bulk "
       + "phases and the continuity of energy at the interface. Both phases are in plug "
-      + "flow, discretised by the box scheme: the film driving forces use the averages of "
+      + "flow, discretised by the box scheme: the film {@driving-force|driving forces} use the averages of "
       + "a segment's inlet and outlet. The film conductances come from the packing "
       + "model's coefficients and effective area; the film heat-transfer coefficients "
       + "come from the same coefficients by the analogy of heat and mass transfer. The "
@@ -302,7 +302,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "relations, the slope \\(m\\) and the liquid-film share of the resistance, "
       + "\\(\\lambda H_L/H_{OG}\\). Differences from the textbook two-film model: the "
       + "interface compositions are solved, so the addition of resistances is a reported "
-      + "quantity and plays no part in the solution; the split of the two fluxes is "
+      + "quantity and plays no part in the solution; the split of the two {@flux|fluxes} is "
       + "fixed by the interface energy balance, so equimolar counter-diffusion is a "
       + "result to be compared (the KPIs `fluxRatio_min` and `fluxRatio_max`) where the "
       + "textbook assumes it; the interface has its own temperature.",
@@ -326,10 +326,10 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       { sym: "e_V", means: "energy arriving at the interface from the vapour side: conduction through the film plus the enthalpy carried by the transfer rates" },
       { sym: "e_L", means: "energy leaving the interface on the liquid side, the same two terms" },
       { sym: "\\beta", means: "film conductance of either phase" },
-      { sym: "c", means: "molar density of the phase", unit: "kmol/m³" },
+      { sym: "c", means: "molar density of the phase, in kmol/m³ as the engine prints it", unit: "kmol/m3" },
       { sym: "k", means: "film mass-transfer coefficient of the phase, from the packing model", unit: "m/s" },
-      { sym: "a_e", means: "{@effective-interfacial-area|effective interfacial area} per volume of bed, from the packing model", unit: "m²/m³" },
-      { sym: "A", means: "cross-sectional area of the tower", unit: "m²" },
+      { sym: "a_e", means: "{@effective-interfacial-area|effective interfacial area} per volume of bed, from the packing model", unit: "m2/m3" },
+      { sym: "A", means: "cross-sectional area of the tower", unit: "m2" },
       { sym: "\\Delta z", means: "height of a segment", unit: "m" },
       { sym: "V_{\\mathrm{ref}}", means: "reference boil-up that scales the flows and rates", unit: "kmol/s" },
       { sym: "v", means: "vapour flow of the segment divided by the reference boil-up" },

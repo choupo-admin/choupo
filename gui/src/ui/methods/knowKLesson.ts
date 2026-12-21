@@ -68,9 +68,9 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       + "constants.  The signal is the engine's answer to a measurement, so the comparison of a "
       + "recovered \\(k\\) with the engine's own \\(k\\) tests the method of reading a decay, not the "
       + "record against a real gas.",
-    formula: String.raw`c_i = \frac{x_i\,P}{R\,T}`,
+    formula: String.raw`C_i = \frac{x_i\,P}{R\,T}`,
     where: [
-      { sym: "c_i", means: "concentration of species i", unit: "mol/cm3" },
+      { sym: "C_i", means: "concentration of species i, in mol/cm3, the unit of the kinetic tables read here", unit: "mol/cm3" },
       { sym: "x_i", means: "mole fraction of species i in the cell", unit: "mol/mol" },
       { sym: "P", means: "pressure of the cell", unit: "Pa" },
       { sym: "R", means: "universal gas constant, 8.314462618", unit: "J/(mol K)" },
@@ -86,11 +86,11 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
     title: "Pseudo-first-order decay",
     body: "The reaction under study is OH + H2 = H2O + H, declared reversible in the record.  Its forward "
       + "rate in the engine is the rate constant times the concentration of each reactant raised to its "
-      + "declared order (BatchReactor.cpp, the loop over the reaction's components), here \\(k\\,c_\\mathrm{OH}"
-      + "\\,c_{\\mathrm{H}_2}\\).  Two concentrations change at once.  When H2 is in large excess and "
+      + "declared order (BatchReactor.cpp, the loop over the reaction's components), here \\(k\\,C_\\mathrm{OH}"
+      + "\\,C_{\\mathrm{H}_2}\\).  Two concentrations change at once.  When H2 is in large excess and "
       + "OH is a trace, the H2 consumed is at most the OH produced, a negligible fraction of the H2 present, "
-      + "so \\(c_{\\mathrm{H}_2}\\) remains at its initial value, the rate law has one changing "
-      + "concentration, the decay is exponential and \\(\\ln c_\\mathrm{OH}\\) is a straight line in time "
+      + "so \\(C_{\\mathrm{H}_2}\\) remains at its initial value, the rate law has one changing "
+      + "concentration, the decay is exponential and \\(\\ln C_\\mathrm{OH}\\) is a straight line in time "
       + "with slope \\(-k'\\).  The fit is a least-squares line through the logarithm of the signal over "
       + "the first three lifetimes of the decay, \\(t \\le 3/k'\\), a window found by pilot runs of the "
       + "engine that lengthen or shorten the observation until it contains the fall.  The straightness "
@@ -99,22 +99,22 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       + "seeded and synthetic, and is applied to the engine's amounts after the run.",
     derivation: [
       { step: "The forward rate of the reaction, with H2 and OH the reactants of order one:",
-        eq: String.raw`-\frac{\mathrm{d}c_\mathrm{OH}}{\mathrm{d}t} = k\,c_\mathrm{OH}\,c_{\mathrm{H}_2}` },
+        eq: String.raw`-\frac{\mathrm{d}C_\mathrm{OH}}{\mathrm{d}t} = k\,C_\mathrm{OH}\,C_{\mathrm{H}_2}` },
       { step: "The H2 consumed is at most the OH produced; for a trace of OH the H2 concentration is its initial value:",
-        eq: String.raw`c_{\mathrm{H}_2} = c_{\mathrm{H}_2,0} - \left(c_{\mathrm{OH},0} - c_\mathrm{OH}\right) \approx c_{\mathrm{H}_2,0} \quad (c_{\mathrm{OH},0} \ll c_{\mathrm{H}_2,0})` },
+        eq: String.raw`C_{\mathrm{H}_2} = C_{\mathrm{H}_2,0} - \left(C_{\mathrm{OH},0} - C_\mathrm{OH}\right) \approx C_{\mathrm{H}_2,0} \quad (C_{\mathrm{OH},0} \ll C_{\mathrm{H}_2,0})` },
       { step: "With the excess constant the rate law is first order in OH; integration gives the line:",
-        eq: String.raw`\ln c_\mathrm{OH} = \ln c_{\mathrm{OH},0} - k'\,t \qquad k' = k\,c_{\mathrm{H}_2,0}` },
+        eq: String.raw`\ln C_\mathrm{OH} = \ln C_{\mathrm{OH},0} - k'\,t \qquad k' = k\,C_{\mathrm{H}_2,0}` },
     ],
-    formula: String.raw`\ln c_\mathrm{OH} = \ln c_{\mathrm{OH},0} - k'\,t, \qquad k' = k\,c_{\mathrm{H}_2,0}`,
+    formula: String.raw`\ln C_\mathrm{OH} = \ln C_{\mathrm{OH},0} - k'\,t, \qquad k' = k\,C_{\mathrm{H}_2,0}`,
     where: [
-      { sym: "c_\\mathrm{OH}", means: "concentration of the radical, to which the signal is proportional", unit: "mol/cm3" },
-      { sym: "c_{\\mathrm{OH},0}", means: "its concentration at t = 0, produced by the flash", unit: "mol/cm3" },
-      { sym: "c_{\\mathrm{H}_2}", means: "concentration of the partner, in excess", unit: "mol/cm3" },
-      { sym: "c_{\\mathrm{H}_2,0}", means: "its concentration at t = 0", unit: "mol/cm3" },
+      { sym: "C_\\mathrm{OH}", means: "concentration of the radical, to which the signal is proportional", unit: "mol/cm3" },
+      { sym: "C_{\\mathrm{OH},0}", means: "its concentration at t = 0, produced by the flash", unit: "mol/cm3" },
+      { sym: "C_{\\mathrm{H}_2}", means: "concentration of the partner, in excess", unit: "mol/cm3" },
+      { sym: "C_{\\mathrm{H}_2,0}", means: "its concentration at t = 0", unit: "mol/cm3" },
       { sym: "k", means: "rate constant of OH + H2 = H2O + H", unit: "cm3/(mol s)" },
-      { sym: "k'", means: "pseudo-first-order constant, minus the slope of ln c_OH against time", unit: "1/s" },
+      { sym: "k'", means: "pseudo-first-order constant, minus the slope of ln C_OH against time", unit: "1/s" },
       { sym: "t", means: "time after the flash", unit: "s" },
-      { sym: "\\mathrm{d}c_\\mathrm{OH}", means: "differential of the OH concentration", unit: "mol/cm3" },
+      { sym: "\\mathrm{d}C_\\mathrm{OH}", means: "differential of the OH concentration", unit: "mol/cm3" },
       { sym: "\\mathrm{d}t", means: "differential of time", unit: "s" },
       { sym: "\\ln", means: "the natural logarithm" },
     ],
@@ -123,19 +123,19 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Bimolecular rate constant from the excess series",
     body: "One decay gives one \\(k'\\).  The decay is repeated at several concentrations of H2, and \\(k'\\) "
-      + "is plotted against \\(c_{\\mathrm{H}_2,0}\\): the points lie on a line whose slope is \\(k\\).  The "
-      + "slope is used, not a single ratio \\(k'/c_{\\mathrm{H}_2,0}\\), because the intercept \\(k'_0\\) "
+      + "is plotted against \\(C_{\\mathrm{H}_2,0}\\): the points lie on a line whose slope is \\(k\\).  The "
+      + "slope is used, not a single ratio \\(k'/C_{\\mathrm{H}_2,0}\\), because the intercept \\(k'_0\\) "
       + "is the first-order loss of the radical that does not involve H2: in a laboratory, diffusion out of "
       + "the observed volume and reaction with the precursor; in the engine's cell, the other reactions of "
       + "the mechanism that remove OH.  A line with a free intercept gives \\(k\\) and displays this "
       + "loss in the same plot.  The standard error of the slope is that of ordinary least squares on "
       + "the \\(k'\\) values.  The recovered slope is compared with \\(k\\) evaluated from the law the "
       + "engine announced when it loaded the reaction (step 4).",
-    formula: String.raw`k' = k\,c_{\mathrm{H}_2,0} + k'_0`,
+    formula: String.raw`k' = k\,C_{\mathrm{H}_2,0} + k'_0`,
     where: [
       { sym: "k'", means: "pseudo-first-order constant of one decay", unit: "1/s" },
       { sym: "k", means: "slope of the line: the bimolecular rate constant", unit: "cm3/(mol s)" },
-      { sym: "c_{\\mathrm{H}_2,0}", means: "initial concentration of the partner, the quantity varied", unit: "mol/cm3" },
+      { sym: "C_{\\mathrm{H}_2,0}", means: "initial concentration of the partner, the quantity varied", unit: "mol/cm3" },
       { sym: "k'_0", means: "intercept: first-order loss of OH independent of H2", unit: "1/s" },
     ],
   },
@@ -170,7 +170,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
     formula: String.raw`k = A\,T^{b}\,\exp\!\left(-\frac{E_a}{R\,T}\right), \qquad E_\mathrm{app} = E_a + b\,R\,T`,
     where: [
       { sym: "k", means: "rate constant at T", unit: "cm3/(mol s)" },
-      { sym: "A", means: "pre-exponential factor of the record", unit: "cm3/(mol s K^b)" },
+      { sym: "A", means: "pre-exponential factor of the record", unit: "cm3/(mol s Kb)" },
       { sym: "T", means: "temperature of the cell", unit: "K" },
       { sym: "b", means: "temperature exponent of the record (dimensionless)" },
       { sym: "E_a", means: "activation energy of the record", unit: "J/mol" },
@@ -241,7 +241,7 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
     n: 6,
     title: "Validity of the pseudo-first-order method",
     body: "Two effects bend the line of step 2.  The first is a small excess: the H2 consumed is no longer "
-      + "negligible, \\(c_{\\mathrm{H}_2}\\) falls during the decay, the logarithmic plot bends and a "
+      + "negligible, \\(C_{\\mathrm{H}_2}\\) falls during the decay, the logarithmic plot bends and a "
       + "straight line fitted to it still returns a number, wrong by an amount that grows with \\(\\delta\\), "
       + "the ratio of OH to H2 at \\(t = 0\\).  The second is secondary reactions: OH is removed by "
       + "reactions other than the one under study and is also formed.  The products of OH + H2 are H "
@@ -251,11 +251,11 @@ export const KNOW_K_STEPS: readonly LessonStep[] = [
       + "from the run.  A laboratory lacks such a print: it reduces the radical concentration until "
       + "the second-order channels are negligible, increases the excess, and checks that \\(k'\\) is "
       + "proportional to the concentration of the partner (the intercept of step 3).",
-    formula: String.raw`\delta = \frac{c_{\mathrm{OH},0}}{c_{\mathrm{H}_2,0}}`,
+    formula: String.raw`\delta = \frac{C_{\mathrm{OH},0}}{C_{\mathrm{H}_2,0}}`,
     where: [
       { sym: "\\delta", means: "ratio of the radical to the partner at t = 0: the fraction of the H2 that all the OH could consume (dimensionless)" },
-      { sym: "c_{\\mathrm{OH},0}", means: "OH concentration produced by the flash", unit: "mol/cm3" },
-      { sym: "c_{\\mathrm{H}_2,0}", means: "initial H2 concentration", unit: "mol/cm3" },
+      { sym: "C_{\\mathrm{OH},0}", means: "OH concentration produced by the flash", unit: "mol/cm3" },
+      { sym: "C_{\\mathrm{H}_2,0}", means: "initial H2 concentration", unit: "mol/cm3" },
     ],
   },
 ];

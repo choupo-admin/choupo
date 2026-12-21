@@ -54,7 +54,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     title: "Two-film model of the interfacial flux",
     body: "The two-film model places the whole resistance to transfer between a gas and a liquid in two "
       + "stagnant films, one on each side of the interface, and takes the two phases to be in equilibrium at "
-      + "the interface. At {@steady-state|steady state} the flux of the solute A through the gas film equals its flux through "
+      + "the interface. At {@steady-state|steady state} the {@flux|flux} of the solute A through the gas film equals its flux through "
       + "the liquid film, N_A = k_y (y_b − y_i) = k_x (x_i − x_b) (Treybal, Eqs. 5.1-5.9, pp. 108-110). On "
       + "the x-y diagram the bulk compositions are one point, (x_b, y_b), and the interface is a point of the "
       + "equilibrium curve. Dividing the two expressions of the flux gives (y_b − y_i)/(x_b − x_i) = "
@@ -68,11 +68,11 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "value.",
     formula: String.raw`N_\mathrm{A} = k_y\,(y_b - y_i) = k_x\,(x_i - x_b), \qquad y_i = y^\mathrm{eq}(x_i), \qquad \frac{y_b - y_i}{x_b - x_i} = -\frac{k_x}{k_y}`,
     where: [
-      { sym: "N_\\mathrm{A}", means: "molar flux of the solute A across the interface", unit: "mol/(m² s)" },
-      { sym: "k_y", means: "gas film coefficient per mole-fraction difference", unit: "mol/(m² s)" },
+      { sym: "N_\\mathrm{A}", means: "molar flux of the solute A across the interface", unit: "mol/(m2 s)" },
+      { sym: "k_y", means: "gas film coefficient per mole-fraction difference", unit: "mol/(m2 s)" },
       { sym: "y_b", means: "mole fraction of A in the bulk gas" },
       { sym: "y_i", means: "mole fraction of A in the gas at the interface" },
-      { sym: "k_x", means: "liquid film coefficient per mole-fraction difference", unit: "mol/(m² s)" },
+      { sym: "k_x", means: "liquid film coefficient per mole-fraction difference", unit: "mol/(m2 s)" },
       { sym: "x_i", means: "mole fraction of A in the liquid at the interface" },
       { sym: "x_b", means: "mole fraction of A in the bulk liquid" },
       { sym: "y^\\mathrm{eq}", means: "equilibrium gas mole fraction over a liquid of given composition: the equilibrium curve" },
@@ -92,7 +92,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
         terms: ["mass-transfer coefficient", "mass-transfer coefficients", "film coefficient", "film coefficients"] },
     ],
     body: "The flux N_A, in moles per unit interfacial area and per unit time, is one quantity. A film "
-      + "coefficient is that flux divided by a driving force, and the driving force is written as a "
+      + "coefficient is that flux divided by a {@driving-force|driving force}, and the driving force is written as a "
       + "difference of mole fractions, of molar concentrations or of {@partial-pressure|partial pressures}. In the gas, N_A = k_y "
       + "Δy = k_c Δc = k_p Δp; in the liquid, N_A = k_x Δx = k_L Δc (Seader et al., Eqs. 3-180, 3-181, 3-193 "
       + "and Table 3.12, pp. 76-78; Treybal, Eqs. 3.3-3.6, p. 48). The coefficients are related by the factor "
@@ -119,24 +119,24 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\begin{aligned} N_\mathrm{A} &= k_y\,\Delta y = k_c\,\Delta c = k_p\,\Delta p && \text{gas} \\ N_\mathrm{A} &= k_x\,\Delta x = k_L\,\Delta c && \text{liquid} \end{aligned}`,
     where: [
-      { sym: "N_\\mathrm{A}", means: "molar flux of the solute A across the interface", unit: "mol/(m² s)" },
-      { sym: "k_y", means: "gas film coefficient per mole-fraction difference", unit: "mol/(m² s)" },
+      { sym: "N_\\mathrm{A}", means: "molar flux of the solute A across the interface", unit: "mol/(m2 s)" },
+      { sym: "k_y", means: "gas film coefficient per mole-fraction difference", unit: "mol/(m2 s)" },
       { sym: "k_c", means: "gas film coefficient per molar-concentration difference (a velocity)", unit: "m/s" },
-      { sym: "k_p", means: "gas film coefficient per partial-pressure difference", unit: "mol/(m² s Pa)" },
-      { sym: "k_x", means: "liquid film coefficient per mole-fraction difference", unit: "mol/(m² s)" },
+      { sym: "k_p", means: "gas film coefficient per partial-pressure difference", unit: "mol/(m2 s Pa)" },
+      { sym: "k_x", means: "liquid film coefficient per mole-fraction difference", unit: "mol/(m2 s)" },
       { sym: "k_L", means: "liquid film coefficient per molar-concentration difference (a velocity)", unit: "m/s" },
       { sym: "\\Delta y", means: "difference of the gas mole fraction of A across the gas film" },
-      { sym: "\\Delta c", means: "difference of the molar concentration of A across the film", unit: "mol/m³" },
+      { sym: "\\Delta c", means: "difference of the molar concentration of A across the film", unit: "mol/m3" },
       { sym: "\\Delta p", means: "difference of the partial pressure of A across the gas film", unit: "Pa" },
       { sym: "\\Delta x", means: "difference of the liquid mole fraction of A across the liquid film" },
-      { sym: "c_G", means: "molar density of the gas, P/(R T)", unit: "mol/m³" },
+      { sym: "c_G", means: "molar density of the gas, P/(R T)", unit: "mol/m3" },
       { sym: "P", means: "total pressure", unit: "Pa" },
       { sym: "R", means: "molar gas constant, 8.314462618", unit: "J/(mol K)" },
       { sym: "T", means: "temperature", unit: "K" },
-      { sym: "c", means: "total molar concentration of the liquid", unit: "mol/m³" },
-      { sym: "\\rho_L", means: "liquid density", unit: "kg/m³" },
+      { sym: "c", means: "total molar concentration of the liquid", unit: "mol/m3" },
+      { sym: "\\rho_L", means: "liquid density", unit: "kg/m3" },
       { sym: "M_L", means: "molar mass of the liquid", unit: "kg/mol" },
-      { sym: "a", means: "interfacial area per unit volume of contactor", unit: "m²/m³" },
+      { sym: "a", means: "interfacial area per unit volume of contactor", unit: "m2/m3" },
     ],
     note: "Notation differs between sources and within one source. Seader writes k_c for the liquid coefficient "
       + "per concentration (Eq. 3-181) and k_c again for the gas one (Eq. 3-201); Treybal calls the liquid "
@@ -172,16 +172,16 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`k_y^\mathrm{s} = \frac{k_y}{y_\mathrm{B,LM}}, \qquad k_x^\mathrm{s} = \frac{k_x}{x_\mathrm{B,LM}}`,
     where: [
-      { sym: "J_\\mathrm{A}", means: "diffusion flux of A, relative to the molar-average velocity", unit: "mol/(m² s)" },
+      { sym: "J_\\mathrm{A}", means: "diffusion flux of A, relative to the molar-average velocity", unit: "mol/(m2 s)" },
       { sym: "y_\\mathrm{A}", means: "mole fraction of A in the gas" },
-      { sym: "N_t", means: "total molar flux, the sum over the components", unit: "mol/(m² s)" },
-      { sym: "c_t", means: "total molar density of the phase the film is in (c_G in the gas film)", unit: "mol/m³" },
+      { sym: "N_t", means: "total molar flux, the sum over the components", unit: "mol/(m2 s)" },
+      { sym: "c_t", means: "total molar density of the phase the film is in (c_G in the gas film)", unit: "mol/m3" },
       { sym: "k", means: "low-flux film coefficient as a velocity (Taylor and Kooijman's k)", unit: "m/s" },
       { sym: "y_{\\mathrm{A},b}", means: "mole fraction of A in the bulk gas" },
       { sym: "y_{\\mathrm{A},i}", means: "mole fraction of A in the gas at the interface" },
       { sym: "y_\\mathrm{B,LM}", means: "log mean of the mole fraction of B, 1 − y_A, across the gas film: the drift factor" },
-      { sym: "k_y^\\mathrm{s}", means: "gas coefficient for A through stagnant B (Seader's k′_y; Treybal's k_y)", unit: "mol/(m² s)" },
-      { sym: "k_x^\\mathrm{s}", means: "liquid coefficient for A through stagnant B", unit: "mol/(m² s)" },
+      { sym: "k_y^\\mathrm{s}", means: "gas coefficient for A through stagnant B (Seader's k′_y; Treybal's k_y)", unit: "mol/(m2 s)" },
+      { sym: "k_x^\\mathrm{s}", means: "liquid coefficient for A through stagnant B", unit: "mol/(m2 s)" },
       { sym: "x_\\mathrm{B,LM}", means: "log mean of the mole fraction of B across the liquid film" },
     ],
     note: "The engine differs from the textbook form here. Its rate-based segment "
@@ -234,20 +234,20 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`m = \frac{K_\mathrm{H}^{px}}{P} = \frac{\rho_w}{M_w\,H^{cp}\,P}`,
     where: [
-      { sym: "H^{cp}", means: "Henry solubility, aqueous concentration over partial pressure (Sander's H^cp)", unit: "mol/(m³ Pa)" },
+      { sym: "H^{cp}", means: "Henry solubility, aqueous concentration over partial pressure (Sander's H^cp)", unit: "mol/(m3 Pa)" },
       { sym: "H^{cc}", means: "dimensionless Henry solubility, aqueous over gas concentration" },
       { sym: "H^{xp}", means: "Henry solubility, aqueous mole fraction over partial pressure", unit: "1/Pa" },
       { sym: "H^{bp}", means: "Henry solubility, molality over partial pressure", unit: "mol/(kg Pa)" },
-      { sym: "K_\\mathrm{H}^{pc}", means: "Henry volatility, partial pressure over aqueous concentration", unit: "Pa m³/mol" },
+      { sym: "K_\\mathrm{H}^{pc}", means: "Henry volatility, partial pressure over aqueous concentration", unit: "Pa m3/mol" },
       { sym: "K_\\mathrm{H}^{px}", means: "Henry volatility, partial pressure over aqueous mole fraction (what the engine's records store)", unit: "Pa" },
       { sym: "K_\\mathrm{H}^{cc}", means: "dimensionless Henry volatility, gas over aqueous concentration" },
-      { sym: "c_a", means: "concentration of the gas in the aqueous phase", unit: "mol/m³" },
-      { sym: "c_g", means: "concentration of the gas in the gas phase", unit: "mol/m³" },
+      { sym: "c_a", means: "concentration of the gas in the aqueous phase", unit: "mol/m3" },
+      { sym: "c_g", means: "concentration of the gas in the gas phase", unit: "mol/m3" },
       { sym: "p", means: "partial pressure of the gas", unit: "Pa" },
       { sym: "x", means: "mole fraction of the gas in the liquid" },
       { sym: "y", means: "mole fraction of the gas in the gas phase" },
       { sym: "M_w", means: "molar mass of water", unit: "kg/mol" },
-      { sym: "\\rho_w", means: "density of water", unit: "kg/m³" },
+      { sym: "\\rho_w", means: "density of water", unit: "kg/m3" },
       { sym: "m", means: "slope of the equilibrium line y = m x (the K-value)" },
       { sym: "K_\\mathrm{ref}", means: "the stored volatility at the reference temperature (the record's H_ref)", unit: "Pa" },
       { sym: "\\Delta H_\\mathrm{sol}", means: "molar enthalpy of dissolution (negative when dissolving releases heat)", unit: "J/mol" },
@@ -305,15 +305,15 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\frac{1/k_y}{1/K_y} + \frac{m/k_x}{1/K_y} = 1`,
     where: [
-      { sym: "K_y", means: "overall coefficient on the gas side, per mole fraction", unit: "mol/(m² s)" },
+      { sym: "K_y", means: "overall coefficient on the gas side, per mole fraction", unit: "mol/(m2 s)" },
       { sym: "y^{*}", means: "gas mole fraction in equilibrium with the bulk liquid (fictitious)" },
-      { sym: "K_x", means: "overall coefficient on the liquid side, per mole fraction", unit: "mol/(m² s)" },
-      { sym: "K_G", means: "overall coefficient per partial pressure (Seader's K_G)", unit: "mol/(m² s Pa)" },
+      { sym: "K_x", means: "overall coefficient on the liquid side, per mole fraction", unit: "mol/(m2 s)" },
+      { sym: "K_G", means: "overall coefficient per partial pressure (Seader's K_G)", unit: "mol/(m2 s Pa)" },
       { sym: "K_L", means: "overall coefficient per liquid concentration (Seader's K_L)", unit: "m/s" },
       { sym: "K_\\mathrm{OV}", means: "overall vapour-side coefficient in velocity units (Taylor and Kooijman)", unit: "m/s" },
       { sym: "k_V", means: "vapour film coefficient in velocity units (Taylor and Kooijman's k_V; this chapter's k_c)", unit: "m/s" },
-      { sym: "c_t^{V}", means: "total molar density of the vapour (c_t^V; the superscript names the phase)", unit: "mol/m³" },
-      { sym: "c_t^{L}", means: "total molar density of the liquid", unit: "mol/m³" },
+      { sym: "c_t^{V}", means: "total molar density of the vapour (c_t^V; the superscript names the phase)", unit: "mol/m3" },
+      { sym: "c_t^{L}", means: "total molar density of the liquid", unit: "mol/m3" },
     ],
     note: "\"Controlling\" in this chapter means a film with 90 % or more of the resistance; the threshold is the "
       + "chapter's own, and the sources state none. Treybal's caution on the films themselves (p. 113): the "
@@ -399,16 +399,16 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{Ha}", means: "Hatta number" },
       { sym: "\\delta_L", means: "thickness of the liquid film (a model length, never measured)", unit: "m" },
       { sym: "k_1", means: "first-order (or pseudo-first-order, k_2 c_B) rate constant", unit: "1/s" },
-      { sym: "D_\\mathrm{A}", means: "diffusivity of A in the liquid", unit: "m²/s" },
-      { sym: "c_{\\mathrm{A}i}", means: "concentration of A in the liquid at the interface", unit: "mol/m³" },
+      { sym: "D_\\mathrm{A}", means: "diffusivity of A in the liquid", unit: "m2/s" },
+      { sym: "c_{\\mathrm{A}i}", means: "concentration of A in the liquid at the interface", unit: "mol/m3" },
       { sym: "E", means: "enhancement factor: the flux with reaction over the physical flux k_L c_Ai" },
       { sym: "p_\\mathrm{A}", means: "partial pressure of A in the bulk gas", unit: "Pa" },
-      { sym: "k_{\\mathrm{A}g}", means: "gas film coefficient per partial pressure (Missen's k_Ag; this chapter's k_p)", unit: "mol/(m² s Pa)" },
-      { sym: "H_\\mathrm{A}", means: "Henry volatility p/c (Missen's H_A; Sander's K_H^pc)", unit: "Pa m³/mol" },
-      { sym: "k_2", means: "second-order rate constant", unit: "m³/(mol s)" },
-      { sym: "c_\\mathrm{B}", means: "concentration of the reagent B in the bulk liquid", unit: "mol/m³" },
+      { sym: "k_{\\mathrm{A}g}", means: "gas film coefficient per partial pressure (Missen's k_Ag; this chapter's k_p)", unit: "mol/(m2 s Pa)" },
+      { sym: "H_\\mathrm{A}", means: "Henry volatility p/c (Missen's H_A; Sander's K_H^pc)", unit: "Pa m3/mol" },
+      { sym: "k_2", means: "second-order rate constant", unit: "m3/(mol s)" },
+      { sym: "c_\\mathrm{B}", means: "concentration of the reagent B in the bulk liquid", unit: "mol/m3" },
       { sym: "E_i", means: "enhancement factor of an instantaneous reaction" },
-      { sym: "D_\\mathrm{B}", means: "diffusivity of B in the liquid", unit: "m²/s" },
+      { sym: "D_\\mathrm{B}", means: "diffusivity of B in the liquid", unit: "m2/s" },
       { sym: "b", means: "moles of B consumed per mole of A" },
       { sym: "\\psi", means: "van Krevelen and Hoftijzer's modified Hatta number" },
     ],
@@ -425,20 +425,20 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "The reacting film with a finite bulk concentration",
     body: "The enhancement factor of the previous section holds for a liquid whose bulk carries none of the solute. "
-      + "When the bulk holds the solute at a concentration C_b, the same film, with a first-order reaction at rate k′C, "
+      + "When the bulk holds the solute at a concentration c_b, the same film, with a first-order reaction at rate k′c, "
       + "has a general solution with two numbers, a = Ha coth Ha and b = Ha/sinh Ha, both functions of the "
       + "{@hatta-number|Hatta number} alone. The film of thickness δ = D_A/k_L, on the {@two-film-model|two-film model}, is "
-      + "bounded by the interface concentration C_I on one side and by C_b on the other; the flux J_0 enters at the "
+      + "bounded by the interface concentration c_I on one side and by c_b on the other; the flux J_0 enters at the "
       + "interface and the flux J_δ leaves at the bulk edge, both counted positive towards the bulk. With a gas film in "
-      + "series, C_I is itself an unknown, fixed by the equality of J_0 and the gas-film flux. The engine solves this "
+      + "series, c_I is itself an unknown, fixed by the equality of J_0 and the gas-film flux. The engine solves this "
       + "closed form in src/unitOperations/separation/packed/LinearReactiveFilm.cpp and prints it through the properties "
       + "operation reactiveFilm (src/propertyOps/ReactiveFilmBench.cpp); the Theory Guide section \"The linear reactive "
-      + "liquid film\" writes it as implemented. With C_b = 0 the flux J_0 is k_L a C_I, which is the "
-      + "E = Ha/tanh Ha of the previous section. With C_b > 0 the two fluxes differ: J_0 − J_δ = k_L (a − b)(C_I + C_b) "
-      + "is the solute consumed in the film, and it grows with both concentrations. J_δ changes sign where b C_I = a C_b, "
-      + "that is where C_b = C_I/cosh Ha, because b/a = 1/cosh Ha. Beyond that point the film consumes solute entering "
+      + "liquid film\" writes it as implemented. With c_b = 0 the flux J_0 is k_L a c_I, which is the "
+      + "E = Ha/tanh Ha of the previous section. With c_b > 0 the two fluxes differ: J_0 − J_δ = k_L (a − b)(c_I + c_b) "
+      + "is the solute consumed in the film, and it grows with both concentrations. J_δ changes sign where b c_I = a c_b, "
+      + "that is where c_b = c_I/cosh Ha, because b/a = 1/cosh Ha. Beyond that point the film consumes solute entering "
       + "from the bulk as well as from the interface, and J_δ is negative. At large Ha the ratio 1/cosh Ha is "
-      + "small, so a bulk concentration that is a small fraction of C_I is enough to reverse it. The bench below runs the "
+      + "small, so a bulk concentration that is a small fraction of c_I is enough to reverse it. The bench below runs the "
       + "engine's own case, reactiveFilm01_testB, in the browser: its table is the operation's output, its figures are "
       + "the sweep file the case writes, and the single control is the rate constant k′. At the case as shipped the "
       + "table is the case's test B, whose values the engine's golden file pins. The engine prints the two end "
@@ -447,36 +447,36 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "The balance on a slice of the film, with ζ = z/δ and the two boundary values (Missen's Eq. 9.2-39 with a "
           + "nonzero far edge; the Theory Guide section gives it with the engine's names):",
-        eq: String.raw`D_\mathrm{A}\,\frac{\mathrm{d}^2 C}{\mathrm{d}z^2} = k'\,C \;\Rightarrow\; \frac{\mathrm{d}^2 C}{\mathrm{d}\zeta^2} = \mathrm{Ha}^2\,C, \qquad C(0)=C_I,\; C(1)=C_b, \qquad \mathrm{Ha}=\frac{\sqrt{k'\,D_\mathrm{A}}}{k_L}` },
-      { step: "Its solution; for C_b = 0 it is the profile of the previous section:",
-        eq: String.raw`C(\zeta) = \frac{C_I\,\sinh\left[\mathrm{Ha}\,(1-\zeta)\right] + C_b\,\sinh\left(\mathrm{Ha}\,\zeta\right)}{\sinh \mathrm{Ha}}` },
+        eq: String.raw`D_\mathrm{A}\,\frac{\mathrm{d}^2 c}{\mathrm{d}z^2} = k'\,c \;\Rightarrow\; \frac{\mathrm{d}^2 c}{\mathrm{d}\zeta^2} = \mathrm{Ha}^2\,c, \qquad c(0)=c_I,\; c(1)=c_b, \qquad \mathrm{Ha}=\frac{\sqrt{k'\,D_\mathrm{A}}}{k_L}` },
+      { step: "Its solution; for c_b = 0 it is the profile of the previous section:",
+        eq: String.raw`c(\zeta) = \frac{c_I\,\sinh\left[\mathrm{Ha}\,(1-\zeta)\right] + c_b\,\sinh\left(\mathrm{Ha}\,\zeta\right)}{\sinh \mathrm{Ha}}` },
       { step: "The fluxes are the gradients at the two edges, J = −D_A dC/dz, positive towards the bulk (the engine's lines "
           + "J0 = kL (a CI − b Cb) and Jdelta = kL (b CI − a Cb)):",
-        eq: String.raw`J_0 = k_L\,(a\,C_I - b\,C_b), \qquad J_\delta = k_L\,(b\,C_I - a\,C_b), \qquad a=\frac{\mathrm{Ha}}{\tanh\mathrm{Ha}}, \quad b=\frac{\mathrm{Ha}}{\sinh\mathrm{Ha}}` },
-      { step: "The gas film in series fixes the interface: k_G (C_G,b − m_c C_I) = J_0, with m_c = C_G^I/C_I:",
-        eq: String.raw`C_I = \frac{k_G\,C_{G,b} + k_L\,b\,C_b}{k_G\,m_c + k_L\,a}` },
+        eq: String.raw`J_0 = k_L\,(a\,c_I - b\,c_b), \qquad J_\delta = k_L\,(b\,c_I - a\,c_b), \qquad a=\frac{\mathrm{Ha}}{\tanh\mathrm{Ha}}, \quad b=\frac{\mathrm{Ha}}{\sinh\mathrm{Ha}}` },
+      { step: "The gas film in series fixes the interface: k_G (c_G,b − m_c c_I) = J_0, with m_c = c_G^I/c_I:",
+        eq: String.raw`c_I = \frac{k_G\,c_{G,b} + k_L\,b\,c_b}{k_G\,m_c + k_L\,a}` },
       { step: "The flux at the bulk edge vanishes where the film neither gives nor takes solute there; since b/a = 1/cosh Ha:",
-        eq: String.raw`J_\delta = 0 \;\Leftrightarrow\; C_b = \frac{b}{a}\,C_I = \frac{C_I}{\cosh \mathrm{Ha}}, \qquad J_\delta < 0 \;\Leftrightarrow\; C_b > \frac{C_I}{\cosh \mathrm{Ha}}` },
+        eq: String.raw`J_\delta = 0 \;\Leftrightarrow\; c_b = \frac{b}{a}\,c_I = \frac{c_I}{\cosh \mathrm{Ha}}, \qquad J_\delta < 0 \;\Leftrightarrow\; c_b > \frac{c_I}{\cosh \mathrm{Ha}}` },
     ],
-    formula: String.raw`J_0 - J_\delta = k_L\,(a-b)\,(C_I + C_b), \qquad a - b = \mathrm{Ha}\,\tanh\frac{\mathrm{Ha}}{2}`,
+    formula: String.raw`J_0 - J_\delta = k_L\,(a-b)\,(c_I + c_b), \qquad a - b = \mathrm{Ha}\,\tanh\frac{\mathrm{Ha}}{2}`,
     where: [
-      { sym: "C", means: "concentration of the solute in the film", unit: "mol/m³" },
+      { sym: "c", means: "concentration of the solute in the film", unit: "mol/m3" },
       { sym: "\\zeta", means: "distance from the interface over the film thickness" },
-      { sym: "C_I", means: "concentration in the liquid at the interface, solved with the gas film", unit: "mol/m³" },
-      { sym: "C_b", means: "concentration in the bulk liquid, at the far edge of the film", unit: "mol/m³" },
+      { sym: "c_I", means: "concentration in the liquid at the interface, solved with the gas film", unit: "mol/m3" },
+      { sym: "c_b", means: "concentration in the bulk liquid, at the far edge of the film", unit: "mol/m3" },
       { sym: "k'", means: "pseudo-first-order rate constant", unit: "1/s" },
       { sym: "a", means: "Ha coth Ha, the film number of the interface gradient" },
       { sym: "b", means: "Ha/sinh Ha, the film number that carries the far edge to the interface" },
-      { sym: "J_0", means: "flux into the film at the interface, positive towards the bulk", unit: "mol/(m² s)" },
-      { sym: "J_\\delta", means: "flux out of the film at its bulk edge, positive towards the bulk", unit: "mol/(m² s)" },
+      { sym: "J_0", means: "flux into the film at the interface, positive towards the bulk", unit: "mol/(m2 s)" },
+      { sym: "J_\\delta", means: "flux out of the film at its bulk edge, positive towards the bulk", unit: "mol/(m2 s)" },
       { sym: "k_G", means: "gas film coefficient", unit: "m/s" },
-      { sym: "m_c", means: "distribution ratio C_G/C_L at the interface" },
-      { sym: "C_{G,b}", means: "concentration in the bulk gas", unit: "mol/m³" },
+      { sym: "m_c", means: "distribution ratio c_G/c_L at the interface" },
+      { sym: "c_{G,b}", means: "concentration in the bulk gas", unit: "mol/m3" },
     ],
     note: "The film has a constant thickness, one reacting solute, a uniform pseudo-first-order rate constant, steady "
       + "state and an irreversible reaction, as in the previous section. The first sweep value at which J_δ is negative "
-      + "is a grid point of 41 values of Ha for each C_b, not the exact crossing; the crossing satisfies "
-      + "C_b = C_I/cosh Ha, in which C_I itself depends on Ha through the gas film. The knobs of the case are declared "
+      + "is a grid point of 41 values of Ha for each c_b, not the exact crossing; the crossing satisfies "
+      + "c_b = c_I/cosh Ha, in which c_I itself depends on Ha through the gas film. The knobs of the case are declared "
       + "bench values and not the properties of any liquid.",
   },
   {
@@ -497,8 +497,8 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "films with the interface as an unknown, in equilibrium at the K-values of the interface, so its "
       + "solution needs no overall coefficient and is not restricted to a straight equilibrium line; only its "
       + "limit mode linearises the interface about the bulk liquid with one slope. It has no reaction in the "
-      + "film: the rate-based segment is a binary at total reflux, and the engine's absorbers are equilibrium "
-      + "stages with Henry's law. The other units of the table keep the structure and change the driving "
+      + "film: the rate-based segment is a binary at total reflux, and the engine's absorbers are {@equilibrium-stage|equilibrium "
+      + "stages} with Henry's law. The other units of the table keep the structure and change the driving "
       + "force: numbers of transfer units on a tray, an enthalpy difference in the cooling tower, a pressure "
       + "difference less the osmotic pressure difference across a membrane, a difference of loading in an "
       + "adsorbent particle. The Theory Guide section on the rate-based segment writes its film equations in "
@@ -534,8 +534,8 @@ export const OFMU_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\beta_V", means: "vapour-film coefficient of a segment, k_y a times the segment's volume over V_ref" },
       { sym: "k_G", means: "gas film coefficient of the packing correlation, a velocity (this chapter's k_c)", unit: "m/s" },
-      { sym: "a_e", means: "{@effective-interfacial-area|effective interfacial area} per volume of packing", unit: "m²/m³" },
-      { sym: "A_T", means: "cross-section of the column", unit: "m²" },
+      { sym: "a_e", means: "{@effective-interfacial-area|effective interfacial area} per volume of packing", unit: "m2/m3" },
+      { sym: "A_T", means: "cross-section of the column", unit: "m2" },
       { sym: "\\Delta z", means: "height of a segment", unit: "m" },
       { sym: "V_\\mathrm{ref}", means: "reference boil-up that makes the segment's rates dimensionless", unit: "kmol/s" },
       { sym: "w", means: "transfer rate of the light key from the liquid to the vapour in a segment, over V_ref" },
@@ -548,34 +548,34 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       { sym: "N_L", means: "number of liquid-film transfer units" },
       { sym: "E_\\mathrm{OG}", means: "point efficiency of a tray" },
       { sym: "\\mathrm{Me}", means: "Merkel number of a cooling tower" },
-      { sym: "K_h", means: "mass-transfer coefficient of the tower on the humidity difference (the K of the engine's KaV/L)", unit: "kg/(m² s)" },
-      { sym: "V_p", means: "volume of the tower packing", unit: "m³" },
+      { sym: "K_h", means: "mass-transfer coefficient of the tower on the humidity difference (the K of the engine's KaV/L)", unit: "kg/(m2 s)" },
+      { sym: "V_p", means: "volume of the tower packing", unit: "m3" },
       { sym: "L_w", means: "mass flow of water through the tower", unit: "kg/s" },
       { sym: "c_{pL}", means: "specific heat capacity of liquid water", unit: "J/(kg K)" },
       { sym: "T_\\mathrm{out}", means: "temperature of the water leaving the tower", unit: "K" },
       { sym: "T_\\mathrm{in}", means: "temperature of the water entering the tower", unit: "K" },
       { sym: "T_w", means: "water temperature along the tower", unit: "K" },
-      { sym: "h^{*}", means: "enthalpy of saturated air at the water temperature", unit: "J/kg dry air" },
-      { sym: "h", means: "enthalpy of the bulk air on the operating line", unit: "J/kg dry air" },
+      { sym: "h^{*}", means: "specific enthalpy of saturated air at the water temperature, per kilogram of dry air", unit: "J/kg dry air" },
+      { sym: "h", means: "specific enthalpy of the bulk air on the operating line, per kilogram of dry air", unit: "J/kg dry air" },
       { sym: "J_w", means: "volumetric water flux through the membrane", unit: "m/s" },
       { sym: "A_w", means: "water permeability of the membrane", unit: "m/(s Pa)" },
       { sym: "\\Delta P", means: "pressure difference across the membrane", unit: "Pa" },
       { sym: "\\Delta\\pi", means: "osmotic pressure difference between the membrane wall and the permeate", unit: "Pa" },
-      { sym: "J_s", means: "molar flux of a solute through the membrane", unit: "mol/(m² s)" },
+      { sym: "J_s", means: "molar flux of a solute through the membrane", unit: "mol/(m2 s)" },
       { sym: "B_s", means: "solute permeability of the membrane", unit: "m/s" },
-      { sym: "c_m", means: "solute concentration at the membrane wall, feed side", unit: "mol/m³" },
-      { sym: "c_p", means: "solute concentration in the permeate", unit: "mol/m³" },
+      { sym: "c_m", means: "solute concentration at the membrane wall, feed side", unit: "mol/m3" },
+      { sym: "c_p", means: "solute concentration in the permeate", unit: "mol/m3" },
       { sym: "q", means: "loading of the adsorbent" },
       { sym: "t", means: "time", unit: "s" },
-      { sym: "k_\\mathrm{LDF}", means: "linear-driving-force constant", unit: "1/s" },
+      { sym: "k_\\mathrm{LDF}", means: "{@linear-driving-force|linear-driving-force} constant", unit: "1/s" },
       { sym: "q^{*}", means: "loading in equilibrium with the local fluid" },
       { sym: "K_p", means: "dimensionless equilibrium slope of the particle (the engine's K)" },
       { sym: "R_p", means: "particle radius", unit: "m" },
       { sym: "k_f", means: "external film coefficient of the particle", unit: "m/s" },
       { sym: "\\varepsilon_p", means: "particle (macropore) porosity" },
-      { sym: "D_p", means: "pore diffusivity (the engine's Dp)", unit: "m²/s" },
+      { sym: "D_p", means: "pore diffusivity (the engine's Dp)", unit: "m2/s" },
       { sym: "r_c", means: "crystal (micropore) radius", unit: "m" },
-      { sym: "D_c", means: "micropore diffusivity; the engine takes the group D_c/r_c² in 1/s", unit: "m²/s" },
+      { sym: "D_c", means: "micropore diffusivity; the engine takes the group D_c/r_c² in 1/s", unit: "m2/s" },
     ],
     leadsTo: {
       tool: "equilibrium-or-rate-based", toolLabel: "Equilibrium-stage and rate-based column models",
@@ -796,7 +796,7 @@ export const OFMU_QUIZ: readonly QuizQuestion[] = [
       "The interface is at equilibrium with the bulk gas",
     ],
     correct: 0,
-    feedback: "J_δ is counted positive towards the bulk. A negative value means the bulk concentration exceeds C_I/cosh Ha, so the film's own consumption draws solute from the bulk edge too; the solute consumed in the film is J_0 − J_δ, which is then larger than J_0 alone.",
+    feedback: "J_δ is counted positive towards the bulk. A negative value means the bulk concentration exceeds c_I/cosh Ha, so the film's own consumption draws solute from the bulk edge too; the solute consumed in the film is J_0 − J_δ, which is then larger than J_0 alone.",
   },
 
 ];

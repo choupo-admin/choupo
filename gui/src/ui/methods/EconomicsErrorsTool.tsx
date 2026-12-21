@@ -582,8 +582,8 @@ export function EconomicsErrorsTool(): JSX.Element {
       {eco && lg.wcFciFrac !== null && lg.wcSalesFrac !== null && (
         <>
           <CheckTable>
-            <CheckRow label={`method A: ${f(lg.wcFciFrac, 2)} x fixed capital, EUR`} engine={lg.wcFraction} relation={lg.wcFciFrac * eco.FCI} />
-            <CheckRow label={`method B: ${f(lg.wcSalesFrac, 2)} x annual sales, EUR`} engine={lg.wcSales} relation={lg.wcSalesFrac * eco.revenue} />
+            <CheckRow label={`rule F: ${f(lg.wcFciFrac, 2)} x fixed capital, EUR`} engine={lg.wcFraction} relation={lg.wcFciFrac * eco.FCI} />
+            <CheckRow label={`rule S: ${f(lg.wcSalesFrac, 2)} x annual sales, EUR`} engine={lg.wcSales} relation={lg.wcSalesFrac * eco.revenue} />
             <CheckRow label="used in the appraisal, EUR (the fraction of the fixed capital declared)" engine={lg.wcUsed} relation={eco.WC} />
           </CheckTable>
           <Text size="sm" data-ee-wc="">
@@ -601,12 +601,12 @@ export function EconomicsErrorsTool(): JSX.Element {
     <Example n={10} title="Three working capitals of an illustrative plant">
       <OriginMark of={["page", "assumption"]} note="the fractions and the days are illustrations; the author cites their own" />
       <Group gap="md" align="flex-end" wrap="wrap">
-        <Num label="Fixed capital I" unit="M EUR" value={wc.fci} onChange={(v) => setWc({ ...wc, fci: v })} />
+        <Num label="Fixed capital F" unit="M EUR" value={wc.fci} onChange={(v) => setWc({ ...wc, fci: v })} />
         <Num label="Sales S" unit="M EUR / yr" value={wc.sales} onChange={(v) => setWc({ ...wc, sales: v })} />
         <Num label="Cost of manufacture K" unit="M EUR / yr" value={wc.com} onChange={(v) => setWc({ ...wc, com: v })} />
         <Num label="Raw materials M" unit="M EUR / yr" value={wc.rawMaterials} onChange={(v) => setWc({ ...wc, rawMaterials: v })} />
-        <Num label="alpha (of I)" value={wc.fracFci} step={0.01} onChange={(v) => setWc({ ...wc, fracFci: v })} />
-        <Num label="beta (of S)" value={wc.fracSales} step={0.01} onChange={(v) => setWc({ ...wc, fracSales: v })} />
+        <Num label="beta (of F)" value={wc.fracFci} step={0.01} onChange={(v) => setWc({ ...wc, fracFci: v })} />
+        <Num label="alpha (of S)" value={wc.fracSales} step={0.01} onChange={(v) => setWc({ ...wc, fracSales: v })} />
         <Num label="Stock days" unit="raw material" value={wc.daysStock} onChange={(v) => setWc({ ...wc, daysStock: v })} />
         <Num label="Receivable days" value={wc.daysReceivables} onChange={(v) => setWc({ ...wc, daysReceivables: v })} />
         <Num label="Payable days" value={wc.daysPayables} onChange={(v) => setWc({ ...wc, daysPayables: v })} />
@@ -615,12 +615,12 @@ export function EconomicsErrorsTool(): JSX.Element {
       <PanTable>
         <Table.Thead><Table.Tr>
           <Table.Th>method</Table.Th><Table.Th>working capital (M EUR)</Table.Th>
-          <Table.Th>as % of I</Table.Th><Table.Th>cost to the NPV (M EUR)</Table.Th>
+          <Table.Th>as % of F</Table.Th><Table.Th>cost to the NPV (M EUR)</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>
-          {([["A  fraction of the fixed capital", wr.a, wr.npvCost.a],
-             ["B  fraction of annual sales", wr.b, wr.npvCost.b],
-             ["C  build-up from days (the engine's block)", wr.c, wr.npvCost.c]] as const).map(([lab, v, c], k) => (
+          {([["F  fraction of the fixed capital", wr.a, wr.npvCost.a],
+             ["S  fraction of annual sales", wr.b, wr.npvCost.b],
+             ["i  build-up from days (the engine's block)", wr.c, wr.npvCost.c]] as const).map(([lab, v, c], k) => (
             <Table.Tr key={k} data-wc-method={"ABC"[k]}>
               <Table.Td>{lab}</Table.Td><Table.Td>{f(v, 2)}</Table.Td>
               <Table.Td>{f(100 * v / wc.fci, 1)}</Table.Td><Table.Td>{f(c, 2)}</Table.Td>
@@ -629,7 +629,7 @@ export function EconomicsErrorsTool(): JSX.Element {
         </Table.Tbody>
       </PanTable>
       <Text size="sm" data-wc-spread="">
-        Largest over smallest: <b>{f(wr.spread, 1)} x</b>. Method C lines (M EUR): stock {f(wr.cLines.stock, 2)},
+        Largest over smallest: <b>{f(wr.spread, 1)} x</b>. Itemised lines (M EUR): stock {f(wr.cLines.stock, 2)},
         receivables {f(wr.cLines.receivables, 2)}, cash {f(wr.cLines.cash, 2)}, less payables {f(wr.cLines.payables, 2)}.
         The cost to the NPV is the time value only, because the capital is recovered at the end of year {wc.L}.
       </Text>

@@ -159,6 +159,10 @@ export const BUND_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Primary, secondary and tertiary containment",
+    defines: [
+      { id: "secondary-containment", name: "Secondary containment",
+        terms: ["secondary containment"] },
+    ],
     body: "A chemical plant must be designed not only to work correctly but "
       + "also to limit the consequences when something goes wrong.  The tank "
       + "and its pipes are the primary containment: they hold the liquid as "
@@ -290,6 +294,10 @@ export const BUND_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Net volume and useful capacity",
+    defines: [
+      { id: "bund-net-volume", name: "Net volume of a bund",
+        terms: ["net volume"] },
+    ],
     body: "The net volume is the geometric capacity less every tank's displaced "
       + "volume at the wall top -- what Choupo's "
       + "layout check publishes (src/postProcessing/layout/PlantLayout.cpp, the line b.netVolume = b.grossVolume - b.displacedVolume) "
@@ -332,6 +340,10 @@ export const BUND_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Freeboard, rain and fire water",
+    defines: [
+      { id: "freeboard", name: "Freeboard",
+        terms: ["freeboard"] },
+    ],
     body: "A bund in the open collects rain, and rain does not leave by "
       + "itself: until it is pumped out or drained under control, it takes "
       + "capacity the spill will need.  Choupo's layout check counts a "

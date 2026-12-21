@@ -96,8 +96,8 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "P_{\\mathrm{ref}}", means: "the reference pressure along which the "
         + "enthalpy is known (1 bar in the figure)", unit: "bar" },
-      { sym: "v", means: "(derivation) molar volume", unit: "m³/mol" },
-      { sym: "R", means: "(derivation) gas constant", unit: "J/(mol·K)" },
+      { sym: "v", means: "(derivation) molar volume", unit: "m3/mol" },
+      { sym: "R", means: "(derivation) gas constant", unit: "J/(mol K)" },
       { sym: "\\alpha_P", means: "(derivation) thermal expansion coefficient "
         + "of the gas at constant pressure", unit: "1/K" },
     ],
@@ -189,8 +189,8 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\Delta_r H^\\circ", means: "standard enthalpy of the reaction as "
         + "written, per mole of reaction", unit: "kJ/mol" },
-      { sym: "\\nu_i", means: "stoichiometric coefficient of species i, negative "
-        + "for a reactant, positive for a product", unit: "—" },
+      { sym: "\\nu_i", means: "{@stoichiometric-coefficient|stoichiometric coefficient} of species i, negative "
+        + "for a reactant, positive for a product", unit: "-" },
       { sym: "\\Delta_f H_i^\\circ", means: "standard enthalpy of formation of "
         + "species i", unit: "kJ/mol" },
       { sym: "c_i", means: "(derivation) a hypothetical shift of species i's enthalpy "
@@ -198,7 +198,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { sym: "c_e", means: "(derivation) a hypothetical shift of element e's enthalpy "
         + "zero", unit: "kJ/mol" },
       { sym: "n_{e,i}", means: "(derivation) number of atoms of element e in one "
-        + "molecule of species i", unit: "—" },
+        + "molecule of species i", unit: "-" },
     ],
     derivation: [
       { step: "If each species' enthalpy zero is moved by its own constant, the reaction enthalpy moves by "
@@ -247,7 +247,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "the reference by construction.  A datum tabulated for the real gas at 1 bar would need its own "
       + "residual, h^R(298.15 K, 1 bar), taken off; for methane on SRK that term is small and not zero, and a "
       + "program that mixes the two conventions is wrong by it.  The ideal-gas term is independent of pressure, "
-      + "so whether a table's standard pressure is 1 bar or 1 atm moves an entropy or a {@gibbs-energy|Gibbs energy} and "
+      + "so whether a table's standard pressure is 1 bar or 1 atm moves an {@entropy|entropy} or a {@gibbs-energy|Gibbs energy} and "
       + "leaves an enthalpy unchanged.  With every species on the one datum, a reactor's energy balance on "
       + "these enthalpies requires no reaction enthalpy: the heat of reaction is contained in the formation "
       + "terms, as the chapter on reaction enthalpy shows for the ammonia converter.",
@@ -259,7 +259,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "states and corrections.  The first takes the standard reaction enthalpy at 298.15 K and adds the "
       + "sensible terms that bring reactants and products between 298.15 K and their real temperatures.  The "
       + "second evaluates the reaction enthalpy at the reactor temperature by {@kirchhoff-relation|Kirchhoff's relation} and arranges "
-      + "the sensible terms accordingly.  The 298.15 {@k-value|K value} is correct with its sensible terms and "
+      + "the sensible terms accordingly.  The value at 298.15 K is correct with its sensible terms and "
       + "under- or over-states the heat of reaction when used alone as the value at the reactor temperature.  "
       + "The size of that error is specific to the balance (feed and product temperatures, steam raising) and "
       + "is worked on the reaction enthalpy chapter for ammonia synthesis.  The basis is the reaction as "
@@ -269,7 +269,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     formula: String.raw`\frac{\mathrm{d}\,\Delta_r H^\circ}{\mathrm{d}T} = \Delta_r c_p^\circ, \qquad \Delta_r H^\circ(T) = \Delta_r H^\circ(T_0) + \int_{T_0}^{T} \Delta_r c_p^\circ\, \mathrm{d}T'`,
     where: [
       { sym: "\\Delta_r c_p^\\circ", means: "standard reaction heat capacity: the "
-        + "stoichiometric sum of the species' standard heat capacities", unit: "kJ/(mol·K)" },
+        + "stoichiometric sum of the species' standard heat capacities", unit: "kJ/(mol K)" },
       { sym: "T_0", means: "the temperature at which the reaction enthalpy is known "
         + "(298.15 K for a table)", unit: "K" },
       { sym: "T'", means: "the integration variable, a temperature", unit: "K" },
@@ -280,49 +280,29 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     title: "Gibbs energy and equilibrium",
     body: "Four energies are in use.  The internal energy U is conserved by the first law.  The enthalpy adds "
       + "the pressure-volume term, so that heat at constant pressure is a difference of H.  The Helmholtz "
-      + "energy subtracts T·S from U; the Gibbs energy subtracts T·S from H.  None is minimised because of a "
-      + "principle that nature minimises energy.  The second law states that the entropy of a system and its "
-      + "surroundings together does not decrease in a spontaneous process.  For a closed system at a "
-      + "temperature and a pressure imposed by reservoirs, with expansion work only, the total entropy change "
-      + "is minus the system's Gibbs energy change divided by the temperature.  At fixed T and P a spontaneous "
-      + "change therefore lowers G, and the stable equilibrium is the minimum of G compatible with the "
-      + "constraints.  The value of G at the minimum depends on the datum and is not zero in general.",
+      + "energy subtracts T·S from U; the {@gibbs-energy|Gibbs energy} subtracts T·S from H.  None is minimised "
+      + "because of a principle that nature minimises energy.  The minimum is the second law, written for a "
+      + "closed system held at a temperature and a pressure by reservoirs, with expansion work only; the "
+      + "home of the Gibbs energy derives the inequality from the {@entropy-generation|entropy generated}.  At fixed T and P a "
+      + "spontaneous change therefore lowers G, and the stable equilibrium is the minimum of G compatible with "
+      + "the constraints.  The value of G at the minimum depends on the datum and is not zero in general.",
     formula: String.raw`H = U + P V, \qquad A = U - T S, \qquad G = H - T S`,
     where: [
-      { sym: "U", means: "internal energy", unit: "kJ/mol" },
-      { sym: "H", means: "enthalpy (an amount per mole of the system in the "
-        + "table; the whole system's total is this times its moles)", unit: "kJ/mol" },
-      { sym: "V", means: "volume (per mole in the table)", unit: "m³/mol" },
-      { sym: "A", means: "Helmholtz energy", unit: "kJ/mol" },
-      { sym: "S", means: "entropy", unit: "kJ/(mol·K)" },
-      { sym: "G", means: "Gibbs energy", unit: "kJ/mol" },
-      { sym: "\\Delta S_{\\mathrm{total}}", means: "(derivation) entropy change of system "
-        + "and surroundings together", unit: "kJ/(mol·K)" },
-      { sym: "\\Delta S", means: "(derivation) entropy change of the system", unit: "kJ/(mol·K)" },
-      { sym: "\\Delta S_{\\mathrm{surr}}", means: "(derivation) entropy change of the "
-        + "surroundings, a reservoir at T", unit: "kJ/(mol·K)" },
-      { sym: "\\Delta H", means: "(derivation) enthalpy change of the system, the heat it "
-        + "takes in at constant P with expansion work only", unit: "kJ/mol" },
-      { sym: "\\Delta G", means: "(derivation) Gibbs energy change of the system", unit: "kJ/mol" },
+      { sym: "U", means: "internal energy", unit: "J" },
+      { sym: "H", means: "enthalpy of the system", unit: "J" },
+      { sym: "V", means: "volume of the system", unit: "m3" },
+      { sym: "A", means: "Helmholtz energy", unit: "J" },
+      { sym: "S", means: "entropy", unit: "J/K" },
+      { sym: "G", means: "Gibbs energy", unit: "J" },
     ],
-    derivation: [
-      { step: "Second law for system plus surroundings:",
-        eq: String.raw`\Delta S_{\mathrm{total}} = \Delta S + \Delta S_{\mathrm{surr}} \ge 0` },
-      { step: "The surroundings are a reservoir at T; the heat they receive is "
-          + "minus the heat the system receives, and at constant pressure with "
-          + "expansion work only that heat is the system's enthalpy change:",
-        eq: String.raw`\Delta S_{\mathrm{surr}} = -\frac{\Delta H}{T}` },
-      { step: "Substitution and multiplication by −T (negative, so that the inequality reverses) give:",
-        eq: String.raw`\Delta S_{\mathrm{total}} = \Delta S - \frac{\Delta H}{T} = -\frac{\Delta G}{T} \;\Rightarrow\; \Delta G \le 0` },
-      { step: "Equality is equilibrium: no further change at fixed T and P lowers G.  What vanishes, "
-          + "for a reaction whose species are all present and that can run either way, is the first-order "
-          + "change \\(\\Delta_r G = 0\\).  At a boundary, with a species or a phase absent, a displacement can "
-          + "go one way only, and the minimum requires only that G not fall along it: "
-          + "\\(\\Delta_r G \\ge 0\\) for forming the absent one, with either the amount zero or "
-          + "\\(\\Delta_r G = 0\\).  That condition is a stability test and an inequality; solid carbon on the "
-          + "Declared pathways page is an instance, with graphite forming only where the gas has a carbon "
-          + "activity above one." },
-    ],
+    note: "Equality is equilibrium: no further change at fixed T and P lowers G.  What vanishes, "
+      + "for a reaction whose species are all present and that can run either way, is the first-order "
+      + "change \\(\\Delta_r G = 0\\).  At a boundary, with a species or a phase absent, a displacement can "
+      + "go one way only, and the minimum requires only that G not fall along it: "
+      + "\\(\\Delta_r G \\ge 0\\) for forming the absent one, with either the amount zero or "
+      + "\\(\\Delta_r G = 0\\).  That condition is a stability test and an inequality; solid carbon on the "
+      + "Declared pathways page is an instance, with graphite forming only where the gas has a carbon "
+      + "activity above one.",
   },
   {
     n: 10,
@@ -330,13 +310,11 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "vant-hoff-equation", name: "van 't Hoff equation",
         terms: ["van 't Hoff", "van't Hoff"] },
-      { id: "equilibrium-constant", name: "Equilibrium constant",
-        terms: ["equilibrium constant", "equilibrium constants"] },
     ],
     body: "Three derivatives with respect to temperature belong to three different quantities.  {@kirchhoff-relation|Kirchhoff's "
       + "relation} gives the change of the standard reaction enthalpy.  The Gibbs–Helmholtz relation gives the "
-      + "change of the standard reaction Gibbs energy divided by T, which is minus the reaction enthalpy over "
-      + "\\(T^2\\).  The van 't Hoff relation gives the change of the thermodynamic equilibrium constant and is "
+      + "change of the standard {@reaction-gibbs-energy|reaction Gibbs energy} divided by T, which is minus the reaction enthalpy over "
+      + "\\(T^2\\).  The van 't Hoff relation gives the change of the thermodynamic {@equilibrium-constant|equilibrium constant} and is "
       + "the Gibbs–Helmholtz relation read through the definition of K; the \\(1/T^2\\) is the same.  K is "
       + "dimensionless and defined through activities.  For a real gas the activity is the {@fugacity|fugacity} over the "
       + "standard pressure, so a K computed from standard properties does not require the real mixture to be "
@@ -347,18 +325,18 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta_r G^\\circ", means: "standard Gibbs energy of the reaction as "
         + "written", unit: "kJ/mol" },
       { sym: "K", means: "thermodynamic equilibrium constant, a product of activities "
-        + "raised to the stoichiometric coefficients", unit: "—" },
-      { sym: "R", means: "gas constant", unit: "kJ/(mol·K)" },
+        + "raised to the stoichiometric coefficients", unit: "-" },
+      { sym: "R", means: "gas constant; divided by 1000 where the energies of the step are in kJ/mol", unit: "J/(mol K)" },
       { sym: "\\Delta_r G", means: "(derivation) Gibbs energy of reaction at the "
         + "actual composition", unit: "kJ/mol" },
-      { sym: "Q", means: "(derivation) reaction quotient: the activity product at the "
-        + "actual composition", unit: "—" },
-      { sym: "a_i", means: "(derivation) activity of species i", unit: "—" },
+      { sym: "Q", means: "(derivation) {@reaction-quotient|reaction quotient}: the activity product at the "
+        + "actual composition", unit: "-" },
+      { sym: "a_i", means: "(derivation) activity of species i", unit: "-" },
       { sym: "f_i", means: "(derivation) fugacity of species i in the mixture", unit: "bar" },
       { sym: "p^\\circ", means: "(derivation) the standard pressure, 1 bar", unit: "bar" },
       { sym: "\\varphi_i", means: "(derivation) fugacity coefficient of species i, "
-        + "from the equation of state", unit: "—" },
-      { sym: "y_i", means: "(derivation) mole fraction of species i in the gas", unit: "—" },
+        + "from the equation of state", unit: "-" },
+      { sym: "y_i", means: "(derivation) mole fraction of species i in the gas", unit: "-" },
     ],
     derivation: [
       { step: "The equilibrium constant is defined from the standard Gibbs energy of reaction:",

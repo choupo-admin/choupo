@@ -1,0 +1,40 @@
+{
+ "_comment": "RECORDED native run by bin/curate/c633_davies_rows.py; --check re-runs. Do not edit.",
+ "case": "props/electrolyte/bjerrum01_carbonate_pH",
+ "what": "the chloride total of four acid beakers set to the ionic strengths of Example 7 on a scratch copy; gamma_z1 is the engine's gamma_HCO3, gamma_z2 its gamma_CO3",
+ "T_K": 298.15,
+ "rows": [
+  {
+   "beaker": "acid_1p5",
+   "Cl_molkg": 0.001,
+   "I": 0.00100015434923,
+   "gamma_z1": 0.964980649946,
+   "gamma_z2": 0.867110448396,
+   "pH": 3.01541436732
+  },
+  {
+   "beaker": "acid_2p0",
+   "Cl_molkg": 0.01,
+   "I": 0.00997200015367,
+   "gamma_z1": 0.902030321519,
+   "gamma_z2": 0.662040481614,
+   "pH": 2.04599658699
+  },
+  {
+   "beaker": "acid_3p0",
+   "Cl_molkg": 0.1,
+   "I": 0.0979631771133,
+   "gamma_z1": 0.782374299314,
+   "gamma_z2": 0.374678094134,
+   "pH": 1.11552256279
+  },
+  {
+   "beaker": "acid_5p0",
+   "Cl_molkg": 0.5,
+   "I": 0.460621833208,
+   "gamma_z1": 0.731616073456,
+   "gamma_z2": 0.28650549315,
+   "pH": 0.472372242307
+  }
+ ]
+}

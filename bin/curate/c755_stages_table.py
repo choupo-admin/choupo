@@ -36,10 +36,18 @@ KEYS = {
         "R", "D", "x_D_LK", "x_B_HK", "nStages", "feedStage", "diameter", "diameterDesigned",
         "floodApproach_max", "Q_reboiler_kW"]},
     "distillation/ratebased05_billetSchultes_pall25_c6c7": {"column": [
-        "HETP", "theoreticalStages_bed", "uV_over_uVFl_max", "dP_bed_mbar_per_m", "segments"]},
+        "HETP", "theoreticalStages_bed", "uV_over_uVFl_max", "dP_bed_mbar_per_m", "segments", "holdup_mean", "uL_mean_m3_m2h"]},
     "absorption/packedAbsorber03_CO2_water_mellapak250Y": {"scrubber": [
         "height_m", "diameter_m", "segments", "recovery_CO2", "H_OG_CO2_m", "N_OG_CO2",
-        "floodFraction_max", "dP_bed_Pa", "L_over_V"]},
+        "floodFraction_max", "dP_bed_Pa", "L_over_V", "P_gasIn_Pa"]},
+    # A2a (steps 8-10): the device witnesses at total reflux, the fast reaction, the absorbers
+    "distillation/trayEfficiency01_yanagi14": {"column": [
+        "dP_column_kPa", "theoreticalStages_trays", "floodApproach_max"]},
+    "distillation/packing01_schulz_0p10bar": {"column": [
+        "HETP", "theoreticalStages_bed", "dP_bed_mbar_per_m", "dP_over_dPflood_max", "holdup_mean", "uL_mean_m3_m2h"]},
+    "absorption/packedAbsorber05_CO2_NaOH_reactive": {"scrubber": [
+        "height_m", "diameter_m", "recovery_CO2", "dP_bed_Pa", "Ha_min", "Ha_max", "E_min", "E_max"]},
+    "absorption/absorber01_NH3_water": {"scrubber": ["recovery_NH3"]},
 }
 
 
@@ -91,6 +99,12 @@ def build():
     op = block(c37, "operation")
     stage_lines = [l for l in dedent(op).splitlines()]
     cut = next(i for i, l in enumerate(stage_lines) if l.strip().startswith("efficiency"))
+    slow = read(os.path.join(STEADY, "absorption/packedAbsorber95_refusal_reactive_film_slow_regime",
+                             "packedAbsorber95_refusal_reactive_film_slow_regime.cho"))
+    d = re.search(r'^description\s+"([^"]+)"', slow, re.M)
+    if not d:
+        sys.exit("c755_stages_table: no description in packedAbsorber95")
+    rec["cases"]["packedAbsorber95_refusal_reactive_film_slow_regime"] = {"description": d.group(1)}
     rec["cases"]["column37_yanagi_efficiency_fullMESH"]["stageModelText"] = "\n".join(stage_lines[:cut]).rstrip() + "\n}"
     rec["cases"]["column37_yanagi_efficiency_fullMESH"]["efficiencyText"] = dedent(block(op, "efficiency"))
     rb = read(os.path.join(STEADY, "distillation/ratebased05_billetSchultes_pall25_c6c7/system/flowsheetDict"))

@@ -19,8 +19,9 @@
 
     What the twin buys over psychro01: Y_sat(60 C) = 0.1534 against the
     ~0.152 a printed air chart reads (N2 gives 0.1586 -- the 3.4 % MW
-    error the registry note predicted), and Lewis = 0.851, the handbook
-    air/water value the Le^(2/3) wet-bulb family exists to teach.
+    error the registry note predicted), and the Lewis number of the pair,
+    the quantity the Le^(2/3) wet-bulb family exists to teach (README: the
+    golden row `Lewis_last`).
 */
 
 operations

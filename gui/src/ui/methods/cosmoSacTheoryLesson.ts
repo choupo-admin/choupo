@@ -193,7 +193,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Activity coefficient at infinite dilution and in the pure liquid",
-    body: "The infinite-dilution value \\(\\gamma_i^{\\infty}\\) is the model's value at \\(x_i = 0\\): the "
+    body: "The {@infinite-dilution-activity-coefficient|infinite-dilution value} \\(\\gamma_i^{\\infty}\\) is the model's value at \\(x_i = 0\\): the "
       + "mixture profile is then that of the solvent, the residual part is the cost of placing one molecule "
       + "of \\(i\\) in it, and the combinatorial part is finite.  It is the quantity the model is "
       + "usually judged on.  At \\(x_i = 1\\) the residual part vanishes, as step 5 states, and the "

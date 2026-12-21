@@ -205,6 +205,7 @@ describe("the engine half, run natively", () => {
     expect(down.diag.toFixed(1)).toBe("1.8");
     expect(lim).toContain("1.9 to about 2.0");
     expect(lim).toContain("about 1.8");
+    expect(LOOP_PLACEMENT_QUIZ.find((q) => q.id === "closed-gain")!.feedback).toContain("1/1.9");
     expect(up.swapped).toBeLessThan(0);
     expect(down.swapped).toBeLessThan(0);
   });

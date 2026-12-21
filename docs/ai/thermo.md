@@ -343,7 +343,7 @@ group solute.  One solvent and an ideal liquid: use `diluteSolution`.
 
 Witnesses: `tutorials/steady/flash/vlle12_h2_aniline_water_separator` (H2 over aniline-water, two liquids, closures hold) and `tutorials/props/compare/henry_mixed02_h2_aniline_nitrobenzene` (`choupoProps`; H_mix 897-1096 MPa against Srebniak Fig. 9, which cannot discriminate rules: its mixtures lie below both pure constants); records H2-aniline, H2-nitrobenzene (Srebniak 2017); no independent anchor yet.
 
-Plant: `tutorials/plant/aniline01_gas_phase` (Theory `sec:aniline-hydrogenation`) carries the H2 group through a recycle loop, a 40 C degasser and a decanter column: product 99.958 % aniline / 423 ppm water / 0.7 ppm NB, H2 make-up 418.56 kmol/h, dissolved-H2 loss 0.055 kmol/h (vent + waste water), aniline in waste water 1.60 %; elements exact, energy -0.07 kW on 151 836 kW.
+Plant: `tutorials/plant/aniline01_gas_phase` (Theory `sec:aniline-hydrogenation`) carries the H2 group through a recycle loop, a 40 C degasser and a decanter column: product 99.958 % aniline / 421 ppm water / 0.7 ppm NB, H2 make-up 418.56 kmol/h, dissolved-H2 loss 0.050 kmol/h (vent + waste water), aniline in waste water 1.60 %; elements exact, energy -0.07 kW on 151 836 kW.
 
 Caloric rung (C707): a Henry solute's stream enthalpy and entropy are the
 infinite-dilution ones, `h_inf = h_ig + dHdiss`, `s_inf = s_ig(P0) - R ln(H/P0) + dHdiss/T`

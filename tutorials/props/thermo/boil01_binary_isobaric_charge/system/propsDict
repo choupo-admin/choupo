@@ -1,0 +1,233 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  boil01_binary_isobaric_charge -- A MIXTURE BOILS OVER A RANGE OF TEMPERATURE.
+
+  One mole of benzene and toluene under a piston at 101 325 Pa (ideal
+  gamma-phi, Raoult's law declared, the package of flash01) is heated.  The
+  charge is closed, so the overall composition z never changes; the first
+  bubble is richer in benzene than the liquid, and the last drop is poorer
+  than the charge.
+
+  bubNN, dewNN   flashSpec pair PVF at vapour fraction 0 and 1 for the
+                 charge z = NN / 100 benzene, NN = 10 ... 90: the two lines of
+                 the T-x-y lens (the bubble line is T against z, the dew line
+                 T against z, and the first bubble's y and the last drop's x
+                 are the tie-line ends).
+  vfNN_FF        the same at vapour fraction FF / 100 = 0.25, 0.5, 0.75 for the
+                 charges 0.3, 0.5 and 0.7: T, x, y and the molar enthalpy H of
+                 the whole charge.
+  subNN, supNN   flashSpec pair PH with the enthalpy of the charge typed 6 000
+                 J/mol below the first bubble and above the last drop of that
+                 charge (the heat "added" to the closed charge is the change
+                 of H at constant pressure, with the piston's work inside H).
+  The lever rule z = (1 - V/F) x + (V/F) y is the page's arithmetic on these
+  rows.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        bub10;
+        type        flashSpec;
+        composition { benzene 0.1; toluene 0.9; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0; }
+    }
+    {
+        name        dew10;
+        type        flashSpec;
+        composition { benzene 0.1; toluene 0.9; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 1; }
+    }
+    {
+        name        bub20;
+        type        flashSpec;
+        composition { benzene 0.2; toluene 0.8; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0; }
+    }
+    {
+        name        dew20;
+        type        flashSpec;
+        composition { benzene 0.2; toluene 0.8; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 1; }
+    }
+    {
+        name        bub30;
+        type        flashSpec;
+        composition { benzene 0.3; toluene 0.7; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0; }
+    }
+    {
+        name        dew30;
+        type        flashSpec;
+        composition { benzene 0.3; toluene 0.7; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 1; }
+    }
+    {
+        name        bub40;
+        type        flashSpec;
+        composition { benzene 0.4; toluene 0.6; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0; }
+    }
+    {
+        name        dew40;
+        type        flashSpec;
+        composition { benzene 0.4; toluene 0.6; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 1; }
+    }
+    {
+        name        bub50;
+        type        flashSpec;
+        composition { benzene 0.5; toluene 0.5; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0; }
+    }
+    {
+        name        dew50;
+        type        flashSpec;
+        composition { benzene 0.5; toluene 0.5; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 1; }
+    }
+    {
+        name        bub60;
+        type        flashSpec;
+        composition { benzene 0.6; toluene 0.4; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0; }
+    }
+    {
+        name        dew60;
+        type        flashSpec;
+        composition { benzene 0.6; toluene 0.4; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 1; }
+    }
+    {
+        name        bub70;
+        type        flashSpec;
+        composition { benzene 0.7; toluene 0.3; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0; }
+    }
+    {
+        name        dew70;
+        type        flashSpec;
+        composition { benzene 0.7; toluene 0.3; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 1; }
+    }
+    {
+        name        bub80;
+        type        flashSpec;
+        composition { benzene 0.8; toluene 0.2; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0; }
+    }
+    {
+        name        dew80;
+        type        flashSpec;
+        composition { benzene 0.8; toluene 0.2; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 1; }
+    }
+    {
+        name        bub90;
+        type        flashSpec;
+        composition { benzene 0.9; toluene 0.1; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0; }
+    }
+    {
+        name        dew90;
+        type        flashSpec;
+        composition { benzene 0.9; toluene 0.1; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 1; }
+    }
+    {
+        name        vf30_25;
+        type        flashSpec;
+        composition { benzene 0.3; toluene 0.7; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0.25; }
+    }
+    {
+        name        vf30_50;
+        type        flashSpec;
+        composition { benzene 0.3; toluene 0.7; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0.5; }
+    }
+    {
+        name        vf30_75;
+        type        flashSpec;
+        composition { benzene 0.3; toluene 0.7; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0.75; }
+    }
+    {
+        name        vf50_25;
+        type        flashSpec;
+        composition { benzene 0.5; toluene 0.5; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0.25; }
+    }
+    {
+        name        vf50_50;
+        type        flashSpec;
+        composition { benzene 0.5; toluene 0.5; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0.5; }
+    }
+    {
+        name        vf50_75;
+        type        flashSpec;
+        composition { benzene 0.5; toluene 0.5; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0.75; }
+    }
+    {
+        name        vf70_25;
+        type        flashSpec;
+        composition { benzene 0.7; toluene 0.3; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0.25; }
+    }
+    {
+        name        vf70_50;
+        type        flashSpec;
+        composition { benzene 0.7; toluene 0.3; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0.5; }
+    }
+    {
+        name        vf70_75;
+        type        flashSpec;
+        composition { benzene 0.7; toluene 0.3; }
+        spec        { pair PVF; P 101325 Pa; vaporFraction 0.75; }
+    }
+    {
+        name        sub30;
+        type        flashSpec;
+        composition { benzene 0.3; toluene 0.7; }
+        spec        { pair PH; P 101325 Pa; H 28510.3 J/mol; }
+    }
+    {
+        name        sup30;
+        type        flashSpec;
+        composition { benzene 0.3; toluene 0.7; }
+        spec        { pair PH; P 101325 Pa; H 74862.5 J/mol; }
+    }
+    {
+        name        sub50;
+        type        flashSpec;
+        composition { benzene 0.5; toluene 0.5; }
+        spec        { pair PH; P 101325 Pa; H 34666.5 J/mol; }
+    }
+    {
+        name        sup50;
+        type        flashSpec;
+        composition { benzene 0.5; toluene 0.5; }
+        spec        { pair PH; P 101325 Pa; H 80437.0 J/mol; }
+    }
+    {
+        name        sub70;
+        type        flashSpec;
+        composition { benzene 0.7; toluene 0.3; }
+        spec        { pair PH; P 101325 Pa; H 41018.1 J/mol; }
+    }
+    {
+        name        sup70;
+        type        flashSpec;
+        composition { benzene 0.7; toluene 0.3; }
+        spec        { pair PH; P 101325 Pa; H 85961.8 J/mol; }
+    }
+);

@@ -40,11 +40,14 @@ import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./origin.js";
 import { setActiveMethodTool } from "./registry.js";
 import {
-  CITATIONS, DECISION_ROWS, MT1_PARAS, OPT_OPENING, OPTIM06, PARALLEL_PARAS, RELAX_PARAS, RUN_ROWS, SEARCH_PARAS, SHADOW_CHECK,
+  CITATIONS, DECISION_ROWS, MINLP_GROUP_TITLE, MT1_PARAS, OPT_OPENING, OPTIM06, PARALLEL_PARAS, RELAX_PARAS, RUN_ROWS, SEARCH_PARAS, SHADOW_CHECK,
 } from "./optimizersLesson.js";
 import {
   Mt1Card, ParallelCard, PollBlocksFigure, RelaxationCard, RelaxationFigure, SearchCard, SearchFigure, TrickCards,
 } from "./OptimizersRelaxationFigures.js";
+import {
+  CertifiesCard, HalfTrayCard, IntegerFamiliesCard, IntegerSearchCard, MinlpCasesCard, MinlpProblemsCard, MinlpRecallCard, Mt1StripCard, RelaxationStartCard,
+} from "./OptimizersMinlpCards.js";
 import {
   OPT_LIMITS_ALL, OPT_QUIZ_ALL, OPT_STEPS_ALL,
 } from "./bayesOpt/optimizersWithBayes.js";
@@ -763,6 +766,16 @@ export function OptimizersTool(): JSX.Element {
       pieces: [...MT1_PARAS.map(para), { kind: "step", n: 18 }, group("optim14, the MT1 problem of 1993", <Mt1Card />)] },
     { id: "group-tricks", title: titleOf(19),
       pieces: [{ kind: "step", n: 19 }, bench(<TrickCards />)] },
+    //  C1001: the group on integer decisions, after the tricks of the relaxation.
+    { id: "minlp-what", title: titleOf(20),
+      pieces: [{ kind: "heading", title: MINLP_GROUP_TITLE }, { kind: "step", n: 20 }, bench(<MinlpCasesCard />)] },
+    section("minlp-half-tray", 21, bench(<HalfTrayCard />)),
+    section("minlp-relaxation", 22, bench(<RelaxationStartCard />)),
+    section("minlp-search", 23, bench(<IntegerFamiliesCard />), bench(<IntegerSearchCard />)),
+    section("minlp-mt1", 24, bench(<Mt1StripCard />)),
+    section("minlp-certifies", 25, bench(<CertifiesCard />),
+      { kind: "check", ids: ["q-minlp-product", "q-minlp-edge", "q-minlp-bound", "q-minlp-split", "q-minlp-share", "q-minlp-whole-box"] }),
+    section("minlp-recall", 26, bench(<MinlpRecallCard />), bench(<MinlpProblemsCard />)),
     section("selection", 7,
       bench(<Example n={7} title="Selection by the shape of the problem"><SelectionExample /></Example>),
       bench(<RelatedChapters />)),

@@ -56,17 +56,17 @@ export const EE_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "One parameter per salt",
     body: "Bromley (1973) writes the mean activity coefficient of a single salt as the "
-      + "Debye-Hückel term in a closest-approach form, plus a term in the {@ionic-strength|ionic strength} "
+      + "{@debye-huckel-limiting-law|Debye-Hückel} term in a closest-approach form, plus a term in the {@ionic-strength|ionic strength} "
       + "with a coefficient that depends on the single parameter \\(B\\), plus a term "
       + "linear in \\(I\\). The parameter is fitted to the activity data of the salt "
       + "at 25 °C, so inside the data the equation is a smooth fit with one adjustable "
       + "number. When the salt is absent from the paper's table of salt values, the paper builds \\(B\\) "
       + "from two ion contributions and a product of two correction terms; the engine "
       + "states which of the two it used, in a note under the figure.",
-    formula: String.raw`\log_{10}\gamma_\pm = -\frac{A\,z_+z_-\sqrt{I}}{1+\sqrt{I}} + \frac{(0.06+0.6B)\,z_+z_-\,I}{\left(1+\frac{1.5}{z_+z_-}\,I\right)^{2}} + B\,I`,
+    formula: String.raw`\log_{10}\gamma_\pm = -\frac{A\,\lvert z_+z_-\rvert\sqrt{I}}{1+\sqrt{I}} + \frac{(0.06+0.6B)\,\lvert z_+z_-\rvert\,I}{\left(1+\frac{1.5}{\lvert z_+z_-\rvert}\,I\right)^{2}} + B\,I`,
     where: [
       { sym: "\\gamma_\\pm", means: "{@mean-ionic-activity-coefficient|mean ionic activity coefficient} of the salt on the {@molality|molality} scale" },
-      { sym: "A", means: "Debye-Hückel slope of water at 25 °C on the log10 scale, 0.511 in the engine", unit: "(kg/mol)^1/2" },
+      { sym: "A", means: "Debye-Hückel slope of water at 25 °C on the log10 scale, 0.511 in the engine", unit: "kg0.5/mol0.5" },
       { sym: "z_+z_-", means: "product of the magnitudes of the charge numbers of cation and anion (1 for NaCl, 2 for CaCl2 and for Na2SO4)" },
       { sym: "I", means: "ionic strength, half the sum of molality times charge squared over the ions", unit: "mol/kg" },
       { sym: "B", means: "Bromley's parameter of the salt, from its pair record or built from the two ions", unit: "kg/mol" },
@@ -87,7 +87,7 @@ export const EE_STEPS: readonly LessonStep[] = [
       + "an analytic family of curves in which one number, \\(q\\), selects the "
       + "curve of the salt; for a salt absent from the records the engine estimates q and "
       + "says so.",
-    formula: String.raw`\Gamma = \gamma_\pm^{1/(z_+z_-)}, \qquad \log\Gamma = -\frac{A\sqrt{I}}{1+C\sqrt{I}} + \log\left[1 + B_q\left((1+0.1\,I)^{q}-1\right)\right], \qquad B_q = 0.75-0.065\,q, \quad C = 1+0.055\,q\,\exp\left(-0.023\,I^{3}\right)`,
+    formula: String.raw`\Gamma = \gamma_\pm^{1/(\lvert z_+z_-\rvert)}, \qquad \log\Gamma = -\frac{A\sqrt{I}}{1+C\sqrt{I}} + \log\left[1 + B_q\left((1+0.1\,I)^{q}-1\right)\right], \qquad B_q = 0.75-0.065\,q, \quad C = 1+0.055\,q\,\exp\left(-0.023\,I^{3}\right)`,
     where: [
       { sym: "\\Gamma", means: "reduced activity coefficient of the salt" },
       { sym: "q", means: "Meissner's parameter of the salt: selects the curve, from the pair record or estimated" },
@@ -129,7 +129,7 @@ export const EE_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "Self-tests of the run",
     body: "Each run of Bromley and Meissner prints deviations that the engine measures on "
-      + "itself, always on the same three salts at fixed ionic strengths, whatever salt the run is about: the mean activity coefficient against Bromley's equation (4), the osmotic coefficient against his equation (5), the "
+      + "itself, always on the same three salts at fixed ionic strengths, whatever salt the run is about: the mean activity coefficient against Bromley's equation (4), the {@osmotic-coefficient|osmotic coefficient} against his equation (5), the "
       + "{@gibbs-duhem|Gibbs-Duhem} relation between activity coefficient and osmotic coefficient by finite "
       + "difference, and for Meissner the split of the per-ion coefficients against the "
       + "reduced curve. They prove that the code evaluates the equations it states and that "
@@ -168,7 +168,7 @@ export const EE_LIMITS: readonly LessonLimit[] = [
     title: "No enthalpy from Meissner",
     body: "Meissner supplies the activity coefficients and the osmotic coefficient from two "
       + "separate correlations, so the engine rejects it, by name, as the source of an enthalpy "
-      + "or an entropy.",
+      + "or an {@entropy|entropy}.",
   },
 ];
 

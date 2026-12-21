@@ -58,6 +58,10 @@ export const RT_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Design heuristic",
+    defines: [
+      { id: "design-heuristic", name: "Design heuristic",
+        terms: ["design heuristic", "design heuristics", "heuristic", "heuristics", "rule of thumb", "rules of thumb"] },
+    ],
     body: "A heuristic has three parts: the class of problem to which it applies, the choice or range it "
       + "returns, and the reason for it.  The guide states each rule as a range with its reason, and "
       + "describes a rule as a starting bet that supplies most of an answer at a small part of the effort of a "
@@ -118,7 +122,7 @@ export const RT_STEPS: readonly LessonStep[] = [
       + "points each rule that maps onto one to its case.",
     formula: String.raw`\delta = \frac{Q_s - Q_h}{Q_s} \qquad Q_a \le Q_s \le Q_b`,
     where: [
-      { sym: "\\delta", means: "relative deviation of the heuristic from the run", unit: "dimensionless" },
+      { sym: "\\delta", means: "relative deviation of the heuristic from the run", unit: "-" },
       { sym: "Q_s", means: "quantity returned by the simulation of the chosen case" },
       { sym: "Q_h", means: "quantity returned by the heuristic (centre of its range)" },
       { sym: "Q_a", means: "lower end of the range the heuristic states" },

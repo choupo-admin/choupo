@@ -1,0 +1,153 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Post-processing chain of economics05b_books_with_loan -- the same plant as economics05_books_working_capital plus a LOAN (rung 2 of the ladder of C525).
+  Differs from economics05_books_working_capital by ONE block: `financing { ... }`.
+  Chain: sizing -> costing -> economics, the
+  spray dryer's sizing being sprayDryer07_design's.  The four blocks at the
+  end of `economics {}` (buildings, breakEven, royalty, workingCapitalMethods)
+  are the case's subject; each is OPT-IN and carries its own source and
+  reason, and none of its numbers is a datum of the engine.
+\*---------------------------------------------------------------------------*/
+
+sizing
+{
+    units
+    (
+        {
+            unitName    dryer;
+            type        sprayDryer;
+            material    SS304;
+            designRules
+            {
+                pressureDesign 1.0;   // bar -- atmospheric chamber
+                design
+                {
+                    targetSize       40;      // um -- target powder Sauter mean d32
+                    residenceFactor  3.0;     // chamber residence >= 3 x drying time
+                }
+            }
+        }
+    );
+}
+
+costing
+{
+    method      Turton;
+    year        2026;
+    cepci       820;
+    cepci2001   397;
+    usdToEur    0.92;
+}
+
+economics
+{
+    method              discountedCashFlow;
+
+    projectLife         10;
+    constructionPeriod  1;
+    discountRate        0.10;
+    taxRate             0.21;
+    depreciation        straightLine;
+    depreciableLife     9;
+    salvageFraction     0.0;
+    streamFactor        0.90;
+    siteFactor          0.50;
+    contingencyFee      1.18;
+    langFactor          3.63;
+    N_np                1;
+    estimateClass       4;
+
+    refuseOnMissingPrice 1;
+
+    //  E4 -- the building, from the GMP interior's rooms (system/layoutDict).
+    //  A clean room does not cost what a warehouse costs: grade D rooms are
+    //  priced apart, every other grade at `price`.
+    buildings
+    {
+        price       1800;             // EUR per m2 of room area -- grade CNC, and any grade not listed
+        gradePrice
+        {
+            D       2800;             // EUR per m2 -- grade D (clean, HVAC-classified)
+        }
+        source      "author-set teaching assumption (round numbers); replace with a quote or a local construction-cost index";
+        reason      "the group's own building is a controlled-environment block, so its grade D rooms cost more than its unclassified ones";
+    }
+
+    //  E5a -- the break-evens, with the cost classification printed, and
+    //  (3) the price of the powder at which the NPV is zero: the minimum
+    //  selling price, every other price held.
+    breakEven
+    {
+        price ( powder );
+    }
+
+    //  E5b -- a royalty on sales, for a patent window of the first six
+    //  operating years of the ten.
+    royalty
+    {
+        rate        0.03;
+        basis       sales;
+        expiry      6;
+        source      "author-set teaching assumption: a licence of the process at 3 % of sales";
+        reason      "the process is licensed while its patent runs; the patent is taken to expire at the end of operating year 6, after which nothing is paid";
+    }
+
+    //  E5c -- the other two ways a project report takes its working capital,
+    //  beside the 0.15 x FCI above that the appraisal uses.
+    workingCapitalMethods
+    {
+        fractionOfSales         0.10;
+        fractionOfFixedCapital  0.20;
+        source      "author-set teaching assumptions (round numbers); replace with the group's own";
+        reason      "to show the spread between three accepted methods on one plant";
+    }
+
+    //  THE WORKING CAPITAL, ITEMISED (replaces the single `workingCapital
+    //  0.15;` fraction of economics04): four accounts, each in days of the
+    //  flow it follows.  The payables are the first LIABILITY of the books.
+    //  Every number is an AUTHOR-SET TEACHING ASSUMPTION (round days).
+    workingCapital
+    {
+        rawMaterialStock  30 day;    // days of raw-material purchases held in stock
+        receivables       30 day;    // days of sales customers owe
+        payables          30 day;    // days of raw-material purchases owed to suppliers
+        minimumCash       15 day;    // days of cash operating cost held as cash
+    }
+
+    //  THE LOAN (rung 2 of the ladder): half the fixed capital lent by a
+    //  bank.  The PROJECT figures do not move with it (the project's merit
+    //  does not depend on how it is financed); the loan adds the OWNERS'
+    //  view, `equity_NPV` and `equity_IRR`, and a liability to the books.
+    //  Every term is an AUTHOR-SET TEACHING ASSUMPTION, not a quoted offer.
+    financing
+    {
+        debtFraction        0.5;            // half the FCI is lent
+        basis               fixedCapital;   // the FCI only; the working capital is the owners'
+        rate                0.06;           // 6 %/yr on the balance
+        graceYears          0;              // repayment from operating year 1
+        termYears           8;              // repaid in operating years 1-8
+        repayment           annuity;        // a level payment
+        equityDiscountRate  0.12;           // the owners ask more than the project
+        source              "author-set teaching assumption: half the fixed capital borrowed at a round rate; not a quoted bank offer";
+        reason              "one loan, one block added to the working-capital case, so that the books gain a liability and the owners' return separates from the project's";
+    }
+
+    //  THE SEVEN INPUTS of the sensitivity bars: each moved alone, no re-solve.
+    sensitivity
+    {
+        FCI             { relative accuracyBand; }
+        price.powder    { relative ( -0.20 0.20 ); }
+        price.feed      { relative ( -0.20 0.20 ); }
+        discountRate    { absolute ( 0.08 0.12 ); }
+        taxRate         { absolute ( 0.15 0.30 ); }
+        streamFactor    { absolute ( 0.80 0.95 ); }
+        labourRate      { relative ( -0.20 0.20 ); }
+    }
+}

@@ -301,10 +301,10 @@ describe("the chapter Ponchon-Savarit method (handbook form)", () => {
     for (const w of ["H_liquid_formation", "H_stream_formation", "elements at 298.15 K", "excess_enthalpy_included 0"])
       expect(text(2)).toContain(w);
     expect(text(3)).toContain("BubblePoint::compute");
-    //  heat removed in the condenser is positive: Delta_D = h_D + Q_C/D (the Theory Guide's convention)
+    //  heat removed in the condenser is positive: Delta_D = h_D + |Q_C|/D (the Theory Guide's convention)
     const d = PONCHON_STEPS.find((s) => s.n === 4)!;
-    expect(d.derivation!.map((x) => x.eq).join(" ")).toContain(String.raw`\Delta_D \equiv h_D + \frac{Q_C}{D}`);
-    expect(d.formula).toContain(String.raw`\Delta_D = h_D + (R+1)\,(H_1 - h_D)`);
+    expect(d.derivation!.map((x) => x.eq).join(" ")).toContain(String.raw`\Delta_D \equiv h_D + \frac{\lvert Q_C\rvert}{D}`);
+    expect(d.formula).toContain(String.raw`\Delta_D = h_D + (R+1)\,(h_{V,1} - h_D)`);
   });
 
   it("is written in a handbook's voice", () => {

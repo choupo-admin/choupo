@@ -114,7 +114,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "condition for the temperature \\(T_\\mathrm{b}\\) with a bracketed {@newton-method|Newton iteration} between 200 K "
       + "and 700 K (BubblePoint::compute in src/unitOperations/saturation/BubblePoint.cpp), and then sets "
       + "\\(y_i^{*} = K_i x_i\\).  The {@k-value|K-value} is the {@activity-coefficient|activity-coefficient} form of the package used here, an "
-      + "{@nrtl|NRTL} liquid with an ideal-gas vapour: \\(\\gamma_i\\) from the catalogue's NRTL pair parameters, "
+      + "{@nrtl|NRTL} liquid with an ideal-gas vapour: \\(\\gamma_i\\) from the catalogue's NRTL {@pair-parameter|pair parameters}, "
       + "\\(P_i^\\mathrm{sat}\\) from the component's {@vapour-pressure|vapour-pressure} correlation (ThermoPackage::Kvec, "
       + "ThermoPackage::liquidReferenceFugacity in src/thermo/ThermoPackage.cpp; the liquid reference "
       + "carries a saturation {@fugacity|fugacity} coefficient and a {@poynting-factor|Poynting factor} only where the package declares "
@@ -363,7 +363,7 @@ export const RCM_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "pairs",
-    title: "Pair parameters",
+    title: "Pair parameters of this ternary",
     body: "Each preset uses the catalogue's NRTL pairs, many of them regressions to one laboratory's "
       + "data over a narrow temperature range, used here outside it.  The engine reports each pair it "
       + "extrapolates, and the chapter prints those sentences.  An azeotrope that appears or "

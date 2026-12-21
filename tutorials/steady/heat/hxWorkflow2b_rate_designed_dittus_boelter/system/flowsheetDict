@@ -1,0 +1,72 @@
+/*---------------------------------------------------------------------------*\
+  hxWorkflow2b_rate_designed_dittus_boelter -- hxWorkflow2_rate_designed with
+  the tube-side law changed, and nothing else.
+
+  The geometry designed in hxWorkflow1_design_from_duty is a FIXED given
+  (`model geometry;`) and is RATED, as in hxWorkflow2_rate_designed; the one
+  edit is the tube-side Nusselt law (Gnielinski -> DittusBoelter).  The
+  streams, the bundle and the shell law (Kern) are unchanged, so the area is
+  equal in both cases and every difference of U, duty and outlet temperatures
+  is the law's alone.  The target outlet of part 1 is not claimed here: what
+  this rating delivers is in README.md, marked to the golden rows.
+\*---------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  hxWorkflow2b_rate_designed_dittus_boelter -- hxWorkflow2 with the tube-side law changed
+  ==========================================================================
+  THE HEAT-EXCHANGER DESIGN WORKFLOW (the standard design sequence), part 2.
+
+  Part 1 (hxWorkflow1_design_from_duty) gave the engine a DUTY TARGET (cool
+  the hot shell 330 -> 315 K) and it SIZED the bundle: 105 tubes, shell ID 0.306 m (Kern/Sinnott, 2-pass U-tube).  That is the detailed-design step.
+
+  Part 2 -- THIS case -- is the detailed-rating / checking step: take the
+  DESIGNED geometry as a FIXED given (`model geometry;`) and RATE it -- confirm
+  it delivers the target outlet, and read the honest pressure drop.  This is
+  the verification a real project always does after sizing: the design loop
+  used a bundle correlation for the shell diameter and rounded the tube count
+  UP, so the rated exchanger is slightly OVER-surfaced -- the outlet comes out
+  a touch below 315 K (good: margin), and that is what you check here.
+
+
+  Numbers are RESULTS pinned by --record.  Same clean water-water service, same
+  Dittus-Boelter (tube) + Kern (shell) correlations, single-phase, 2-pass U-tube (1-2 eps-NTU).
+
+  THIS SIBLING of hxWorkflow2_rate_designed changes ONE word, the tube-side law
+  (Gnielinski -> DittusBoelter).  The geometry, the streams and the shell law are
+  the same files' content, so the exchanger's area is equal in both cases and the
+  difference in Nu, U, Q and the outlets is the law's alone.
+\*---------------------------------------------------------------------------*/
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+units
+(
+    {
+        name        hx;
+        type        heatExchanger;
+        model       geometry;
+        inputs      ( hotShell  coldTube );
+        outputs     ( hotOut  coldOut );
+
+        operation
+        {
+            flow        counter;
+            tubeStream  coldTube;
+
+            // the geometry DESIGNED in Part 1 (105 tubes, 0.306 m shell) --
+            // here a FIXED given, to be rated.
+            geometry
+            {
+                tubeID         0.016 m;
+                tubeOD         0.019 m;
+                tubeLength     4.88  m;
+                nTubes         105;
+                passes         2;
+                shellID        0.306 m;
+                baffleSpacing  0.305 m;
+                tubePitch      0.025 m;
+                tubePattern    triangular;   // (square = cleanable lanes, lower dP)
+                wallMaterial   carbonSteel;
+            }
+            tubeSide  { model DittusBoelter; }
+            shellSide { model Kern;       }
+        }
+    }
+);

@@ -55,13 +55,16 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "The system and the solute balance",
+    defines: [
+      { id: "mole-ratio", name: "Mole ratio", terms: ["mole ratios", "solute mole ratio"] },
+    ],
     body: "Two phases enter the equipment at opposite ends.  The feed phase carries the solute to be removed; "
       + "the solvent phase takes it up.  In absorption the feed phase is a gas and the solvent a liquid; in "
       + "stripping, or desorption, the feed phase is a liquid and the solvent a gas; in liquid-liquid "
       + "extraction both are liquids, the feed and the extraction solvent.  The phases are taken to be "
       + "immiscible: the carrier of the feed phase does not enter the solvent phase, and the solvent does not "
       + "enter the feed phase.  The flow of each phase freed of solute is then the same at both ends, and the "
-      + "solute is the only quantity that changes.  Composition is therefore written as a ratio, moles of "
+      + "solute is the only quantity that changes.  Composition is therefore written as a solute mole ratio, moles of "
       + "solute per mole of solute-free phase, \\(Y\\) in the feed phase and \\(X\\) in the solvent phase; a "
       + "mole fraction would refer to a total flow that changes along the equipment.  The balance on the "
       + "whole equipment, between its two ends, states that the solute lost by the feed phase is the solute "
@@ -87,7 +90,7 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
       { sym: "X_\\mathrm{in}", means: "Solute ratio of the solvent phase entering.", unit: "kmol/kmol" },
       { sym: "X_\\mathrm{out}", means: "Solute ratio of the solvent phase leaving.", unit: "kmol/kmol" },
     ],
-    note: "The recovery of the solute is \\(1 - Y_\\mathrm{out}/Y_\\mathrm{in}\\).  Mass ratios serve in place of "
+    note: "The {@recovery|recovery} of the solute is \\(1 - Y_\\mathrm{out}/Y_\\mathrm{in}\\).  Mass ratios serve in place of "
       + "mole ratios where the flows are in mass, as in extraction; the relations are unchanged.  Where the "
       + "carrier dissolves appreciably in the solvent, or the solvent evaporates into the gas, the "
       + "solute-free flows are not constant along the equipment and the ratios no longer give a straight "
@@ -142,7 +145,7 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
       + "operating line.  A smaller flow gives a smaller slope and a richer solvent leaving; the line cannot "
       + "go beyond the point at which the solvent leaving is in equilibrium with the feed entering, "
       + "\\(X^{*}_\\mathrm{out}\\).  At that flow the operating line touches the equilibrium line, the "
-      + "driving force vanishes there and the equipment would have to be of infinite height or have an "
+      + "{@driving-force|driving force} vanishes there and the equipment would have to be of infinite height or have an "
       + "infinite number of stages.  This flow is the minimum.  Where the equilibrium line is straight, or "
       + "bends away from the operating line, the contact is at the end where the feed phase enters; where it "
       + "bends toward the operating line, the line touches it at an interior point, and the minimum is found "
@@ -199,7 +202,7 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
       toolLabel: "Stages",
       stepTitle: "Absorption factor and stripping factor",
       body: "The chapter Stages takes the lines of this chapter for a straight equilibrium line and "
-        + "counts the ideal stages of the absorber and stripper with the Kremser equation.",
+        + "counts the {@equilibrium-stage|ideal stages} of the absorber and stripper with the Kremser equation.",
     },
   },
   {

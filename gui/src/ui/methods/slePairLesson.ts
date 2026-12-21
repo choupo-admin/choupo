@@ -112,7 +112,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
       { sym: "f_1^\\mathrm{S}", means: "The fugacity of the pure crystal at T.", unit: "Pa" },
       { sym: "f_1^\\mathrm{L}", means: "The fugacity of the pure solute as a liquid at the same T (hypothetical below the melting point).", unit: "Pa" },
       { sym: "\\Delta G_\\mathrm{fus}", means: "The Gibbs energy of melting one mole of the crystal at T: positive below the melting point, zero at it.", unit: "J/mol" },
-      { sym: "R", means: "The gas constant, 8.314462618 J/(mol·K).", unit: "J/(mol·K)" },
+      { sym: "R", means: "The gas constant, 8.314462618 J/(mol·K).", unit: "J/(mol K)" },
       { sym: "T", means: "The temperature of the saturated solution.", unit: "K" },
       { sym: "\\mu_1^\\mathrm{S}", means: "The chemical potential of the pure crystal.", unit: "J/mol" },
       { sym: "\\mu_1^\\mathrm{L}", means: "The chemical potential of the pure solute as a subcooled liquid.", unit: "J/mol" },
@@ -140,9 +140,9 @@ export const SLE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\Delta H_\\mathrm{fus}", means: "The molar enthalpy of fusion of the crystal, measured at its melting point.", unit: "J/mol" },
       { sym: "T_\\mathrm{fus}", means: "The melting temperature of the crystal (taken equal to its {@triple-point|triple point}; the difference is a few millikelvin).", unit: "K" },
-      { sym: "\\Delta C_p", means: "The molar heat capacity of the liquid minus that of the crystal, at the melting point, taken constant below it.", unit: "J/(mol·K)" },
+      { sym: "\\Delta C_p", means: "The molar heat capacity of the liquid minus that of the crystal, at the melting point, taken constant below it.", unit: "J/(mol K)" },
       { sym: "\\Delta H", means: "The enthalpy of melting at T (liquid minus crystal), along the path of the derivation.", unit: "J/mol" },
-      { sym: "\\Delta S", means: "The entropy of melting at T, along the same path.", unit: "J/(mol·K)" },
+      { sym: "\\Delta S", means: "The {@entropy|entropy} of melting at T, along the same path.", unit: "J/(mol K)" },
     ],
     derivation: [
       { step: "Along the path crystal at T, crystal at the melting point, liquid there, liquid back at T, with the heat capacities constant:",
@@ -180,8 +180,8 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + sig3(dCpTerm(Math.max(...CYCLO.points.map((p) => p.T)), cpW)) + " at "
       + Math.max(...CYCLO.points.map((p) => p.T)) + " K, the warmest measurement.  The relations of this chapter "
       + "neglect it; the engine's crystallising solid does too for any crystal but ice, whose law "
-      + "(Murphy and Koop 2005) carries it, so for water the dHfus relation differs from the engine's saturation value by "
-      + "0.0139 in ln a_w at 253.15 K.  The consequence is exact: every "
+      + "(Murphy and Koop 2005) carries it, so for water the dHfus relation differs from the engine's saturation value in "
+      + "ln a_w, by the difference the ice rows of the figure show at each temperature.  The consequence is exact: every "
       + "\\(\\gamma_1\\) extracted without the term is the true one divided by the exponential of "
       + "the term, and a fitted pair absorbs that.  Such a pair is correct when used again with "
       + "the same neglect, inside a model that omits \\(\\Delta C_p\\), and is wrong by up to that "
@@ -221,7 +221,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + "\\(\\ln\\gamma_1\\).  The minimisation is Levenberg-Marquardt with a central-difference "
       + "{@jacobian|Jacobian}, started from a grid of 49 pairs of b between −600 and 1800 K; the lowest sum "
       + "of squares is kept.  Every fourth measurement is held out of the fit and only predicted "
-      + "afterwards.  The residual on the points the fit saw is in-sample; the residual on the "
+      + "afterwards.  The {@residual|residual} on the points the fit saw is in-sample; the residual on the "
       + "points it did not see is held-out, and only the second could contradict the pair.",
     formula: String.raw`\begin{aligned}
 \ln\gamma_1 &= x_2^2\left[\tau_{21}\left(\frac{G_{21}}{x_1+x_2G_{21}}\right)^2 + \frac{\tau_{12}\,G_{12}}{(x_2+x_1G_{12})^2}\right]\\
@@ -257,8 +257,8 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + "refined by bisection.  More than one sign change means that the pair predicts two "
       + "saturated liquids at that temperature (a liquid-liquid split).  The temperature of "
       + "saturation of a given composition is found in the same way, solving in T.  The "
-      + "melting point enters only through the ideal solubility: a solid that melts higher is "
-      + "less soluble in the same solvent with the same pair.",
+      + "melting point enters only through the ideal solubility: a solid that melts higher, with the same "
+      + "enthalpy of fusion, is less soluble in the same solvent with the same pair.",
     formula: String.raw`\ln x_1 + \ln\gamma_1(x_1,T) = \ln x_1^\mathrm{id}(T)`,
     where: [],
   },
@@ -273,13 +273,13 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + " K.  No point measures \\(\\gamma_2\\), the solvent's coefficient, or the acid-rich end.  Two pairs "
       + "that agree on every measurement can differ there by {@order-of-magnitude|orders of magnitude}: the pair fitted to "
       + "the cold half of the acetone data reproduces that half, and predicts \\(\\gamma_2^\\infty\\) at "
-      + "320 K about 190 000 times larger than the pair fitted to the training points (the held-out "
+      + "320 K far larger than the pair fitted to the training points (the table of this step gives both; the held-out "
       + "ones excluded).  A pair obtained from solubility alone describes the solvent-rich side it was "
       + "measured on and extrapolates to the other end.",
     formula: String.raw`\gamma_2^\infty = \lim_{x_1 \to 1} \gamma_2`,
     where: [
       { sym: "\\gamma_2", means: "The activity coefficient of the solvent in the solution." },
-      { sym: "\\gamma_2^\\infty", means: "The solvent's activity coefficient at infinite dilution in the molten solid: the acid-rich end." },
+      { sym: "\\gamma_2^\\infty", means: "The solvent's {@infinite-dilution-activity-coefficient|activity coefficient at infinite dilution} in the molten solid: the acid-rich end." },
     ],
   },
 ];

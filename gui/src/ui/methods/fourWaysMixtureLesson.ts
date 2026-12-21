@@ -92,7 +92,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "(src/propertyOps/VleConsistency.cpp) takes γ_i = y_i P/(x_i "
       + "P_i^sat(T)) at every measured point with 0 < x_1 < 1 (ideal-gas "
       + "vapour, the vapour pressures of the component records), and "
-      + "applies Herington's area test in the form below.  Three features "
+      + "applies {@herington-area-test|Herington's area test} in the form below.  Three features "
       + "of the evaluation differ from the usual statement of the test.  "
       + "The integrals are trapezoid sums over the interior measured points "
       + "only, so they span the measured composition range and stop short "
@@ -103,7 +103,9 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "those interior points, where the test as usually stated takes the "
       + "largest boiling-point difference of the system; and the set is "
       + "accepted when |D − J| < 10, where the usual statement is "
-      + "D − J < 10.  The operation also reports the pointwise residual "
+      + "D − J < 10; the absolute value also rejects a set with J − D ≥ 10, which "
+      + "the usual test accepts, so a failure here is read against D − J "
+      + "before the data are called inconsistent.  The operation also reports the pointwise {@residual|residual} "
       + "x_1 dlnγ_1/dx_1 + x_2 dlnγ_2/dx_1 by central differences, in the "
       + "isothermal form of the Gibbs-Duhem equation; on isobaric data the "
       + "heat-of-mixing term it omits makes that residual indicative only.",
@@ -163,9 +165,9 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       { sym: "\\Lambda_{kj}", means: "the Wilson parameter of the ordered "
         + "pair (k, j)" },
       { sym: "V_j", means: "the liquid molar volume of pure component j at "
-        + "25 °C", unit: "m³/mol" },
+        + "25 °C", unit: "m3/mol" },
       { sym: "V_i", means: "the liquid molar volume of pure component i at "
-        + "25 °C", unit: "m³/mol" },
+        + "25 °C", unit: "m3/mol" },
       { sym: "A_{ij}", means: "the energy constant of the ordered pair, "
         + "λ_ij − λ_ii", unit: "J/mol" },
       { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
@@ -311,7 +313,12 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "Average absolute deviation",
-    body: "The engine compares each model curve with the measured points "
+    defines: [
+      { id: "average-absolute-deviation", name: "Average absolute deviation",
+        terms: ["average absolute deviation"] },
+    ],
+    body: "The average absolute deviation of a model is the mean distance between its curve and the measured points.  "
+      + "The engine compares each model curve with the measured points "
       + "(src/applications/choupoProps/AadCompare.cpp).  The model curve is "
       + "interpolated linearly onto the abscissa of each measured point, "
       + "never the reverse; a measured point outside the scanned range of "
@@ -325,8 +332,8 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "choices that precede it: one data set (twelve T-x-y points at "
       + "101.325 kPa), two properties (bubble temperature and vapour mole "
       + "fraction of ethanol) and one statistic.  Another data set, "
-      + "another property (an excess enthalpy, an activity coefficient at "
-      + "infinite dilution) or another statistic (the maximum deviation) "
+      + "another property (an excess enthalpy, an "
+      + "{@infinite-dilution-activity-coefficient|activity coefficient at infinite dilution}) or another statistic (the maximum deviation) "
       + "can order the models differently.",
     formula: String.raw`\mathrm{AAD} = \frac{1}{N}\sum_{k=1}^{N}
       \left| f^{\mathrm{model}}(x_k) - f^{\mathrm{meas}}_k \right|`,

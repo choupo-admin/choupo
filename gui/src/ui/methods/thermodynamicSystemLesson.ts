@@ -49,7 +49,8 @@ export const SYSTEM_OPENING = "A thermodynamic calculation begins with a boundar
   + "system: mass is conserved, energy is conserved, and entropy is generated and never destroyed.  The "
   + "state of what is inside, or of what flows, is fixed by a small number of variables, and every other "
   + "property follows from them.  The chapter writes the three balances once, applies them to a turbine "
-  + "and to a condenser on engine runs, and ends where the subject divides.";
+  + "and to a condenser on engine runs, and ends where the subject divides.  "
+  + "The caveat line above this page is the engine's note on the runs behind it: the saturation law of water asked at the turbine inlet temperature, above the critical point of water, where the engine continues the curve from the edge of its window, and the vapour pressure of nitrogen, oxygen and argon evaluated for air above their critical temperatures.  The inlet of the turbine is superheated steam, a single-phase state whose enthalpy and entropy are read from the stream table, and the air of the gas chapters is a single-phase gas.";
 
 export const SYSTEM_STEPS: readonly LessonStep[] = [
   {
@@ -58,7 +59,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     body: "The system is the matter or the region chosen for the calculation, and the boundary is the "
       + "closed surface that separates it from the surroundings.  The boundary is a choice: around one "
       + "machine, around a section of a plant, or around the plant with its utilities.  Three things cross "
-      + "it.  Matter crosses as streams, each carrying its own energy and entropy.  Heat crosses where the "
+      + "it.  Matter crosses as streams, each carrying its own energy and {@entropy|entropy}.  Heat crosses where the "
       + "boundary is at a temperature different from that of the surroundings.  Work crosses at a shaft, "
       + "at a moving wall or as electrical power.  The figure draws the general case.  Three switches "
       + "reduce it to the systems of practice.  A closed system exchanges no matter: a sealed vessel, a batch "
@@ -67,7 +68,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "reactor or column in continuous operation, and any plant built from them.  An adiabatic system "
       + "exchanges no heat: an insulated machine or vessel.  An isolated system is closed and exchanges "
       + "neither heat nor work.  A tank being filled or emptied is open and unsteady, with all terms "
-      + "present.  A power or refrigeration cycle is a closed system made of steady flow devices, the "
+      + "present.  A power or {@vapour-compression-cycle|refrigeration cycle} is a closed system made of steady flow devices, the "
       + "outlet of each being the inlet of the next.",
     note: "Heat and work are positive when they enter the system.  The engine reports with the same "
       + "signs: a duty added to a unit is printed positive and a duty removed negative, and the shaft "
@@ -108,7 +109,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       { sym: "\\dot Q_k", means: "Heat flow \\(k\\), crossing where the boundary is at \\(T_{b,k}\\).", unit: "kW" },
       { sym: "T_{b,k}", means: "Absolute temperature of the boundary where heat \\(k\\) crosses.", unit: "K" },
       { sym: "s_j", means: "Specific entropy of stream \\(j\\).", unit: "kJ/(kg K)" },
-      { sym: "\\dot S_\\mathrm{gen}", means: "Entropy generated inside the boundary per unit time.", unit: "kW/K" },
+      { sym: "\\dot S_\\mathrm{gen}", means: "{@entropy-generation|Entropy generated} inside the boundary per unit time.", unit: "kW/K" },
     ],
     note: "The energy of a stream is taken as its enthalpy.  Its kinetic and potential energy are left "
       + "out, here and in the energy balance the engine reports for a steady run, which is written on "
@@ -133,9 +134,9 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "state for the pairs named PH, PS, TVF and PVF.",
     formula: String.raw`F = C - \pi + 2`,
     where: [
-      { sym: "F", means: "Number of intensive variables that may be set independently (the {@phase-rule|degrees of freedom} of the phase rule).", unit: "–" },
-      { sym: "C", means: "Number of components.", unit: "–" },
-      { sym: "\\pi", means: "Number of phases in equilibrium.", unit: "–" },
+      { sym: "F", means: "Number of intensive variables that may be set independently (the {@phase-rule|degrees of freedom} of the phase rule).", unit: "-" },
+      { sym: "C", means: "Number of components.", unit: "-" },
+      { sym: "\\pi", means: "Number of phases in equilibrium.", unit: "-" },
     ],
     note: "The relation as written holds without chemical reaction; each independent reaction at "
       + "equilibrium removes one of the free variables.",
@@ -192,9 +193,9 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
         eq: String.raw`\mathrm{d}S = \frac{\delta Q}{T_b} + \delta S_\mathrm{gen}` },
     ],
     where: [
-      { sym: "\\mathrm{d}", means: "Small change of a state function (an exact differential).", unit: "–" },
-      { sym: "\\delta", means: "Small amount of a path quantity (an inexact differential): heat, work or entropy generated.", unit: "–" },
-      { sym: "\\oint", means: "Sum around a closed path that returns to its starting state.", unit: "–" },
+      { sym: "\\mathrm{d}", means: "Small change of a state function (an exact differential).", unit: "-" },
+      { sym: "\\delta", means: "Small amount of a path quantity (an inexact differential): heat, work or entropy generated.", unit: "-" },
+      { sym: "\\oint", means: "Sum around a closed path that returns to its starting state.", unit: "-" },
       { sym: "Q", means: "Heat crossing the boundary during a process, positive into the system.", unit: "J" },
       { sym: "W", means: "Work crossing the boundary during a process, positive into the system.", unit: "J" },
       { sym: "U", means: "Internal energy of the system.", unit: "J" },
@@ -209,11 +210,11 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       { sym: "Q_c", means: "Heat received from the cold reservoir in a Carnot cycle, negative: it is rejected.", unit: "J" },
       { sym: "T_h", means: "Temperature of the hot reservoir.", unit: "K" },
       { sym: "T_c", means: "Temperature of the cold reservoir.", unit: "K" },
-      { sym: "a", means: "Coefficient of \\(\\mathrm{d}x\\) in a differential of two variables.", unit: "–" },
-      { sym: "b", means: "Coefficient of \\(\\mathrm{d}y\\) in a differential of two variables.", unit: "–" },
-      { sym: "N", means: "Number of molecules.", unit: "–" },
-      { sym: "x", means: "First variable of a differential of two variables.", unit: "–" },
-      { sym: "y", means: "Second variable of a differential of two variables.", unit: "–" },
+      { sym: "a", means: "Coefficient of \\(\\mathrm{d}x\\) in a differential of two variables.", unit: "-" },
+      { sym: "b", means: "Coefficient of \\(\\mathrm{d}y\\) in a differential of two variables.", unit: "-" },
+      { sym: "N", means: "Number of molecules.", unit: "-" },
+      { sym: "x", means: "First variable of a differential of two variables.", unit: "-" },
+      { sym: "y", means: "Second variable of a differential of two variables.", unit: "-" },
       { sym: "C_v", means: "Molar heat capacity at constant volume of the ideal gas.", unit: "J/(mol K)" },
       { sym: "R", means: "Gas constant.", unit: "J/(mol K)" },
       { sym: "V", means: "Volume of the system.", unit: "m3" },
@@ -221,9 +222,9 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       { sym: "V_1", means: "Volume of the first state of an expansion.", unit: "m3" },
       { sym: "V_2", means: "Volume of the second state of an expansion.", unit: "m3" },
       { sym: "k", means: "Boltzmann constant, the gas constant per molecule.", unit: "J/K" },
-      { sym: "\\Omega", means: "Number of arrangements of the molecules compatible with the state.", unit: "–" },
-      { sym: "\\Omega_1", means: "Number of arrangements in the first state.", unit: "–" },
-      { sym: "\\Omega_2", means: "Number of arrangements in the second state.", unit: "–" },
+      { sym: "\\Omega", means: "Number of arrangements of the molecules compatible with the state.", unit: "-" },
+      { sym: "\\Omega_1", means: "Number of arrangements in the first state.", unit: "-" },
+      { sym: "\\Omega_2", means: "Number of arrangements in the second state.", unit: "-" },
       { sym: "N_A", means: "Avogadro constant.", unit: "1/mol" },
       { sym: "n", means: "Amount of gas.", unit: "mol" },
     ],
@@ -256,7 +257,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       { sym: "h", means: "Specific enthalpy.", unit: "kJ/kg" },
       { sym: "u", means: "Specific internal energy.", unit: "kJ/kg" },
       { sym: "P", means: "Pressure.", unit: "kPa" },
-      { sym: "v", means: "Specific volume.", unit: "m³/kg" },
+      { sym: "v", means: "Specific volume.", unit: "m3/kg" },
     ],
     note: "Enthalpy and entropy enter the balances as differences between states of the same matter, so "
       + "their zero does not affect a device without reaction.  The engine prices pure water from the "
@@ -282,13 +283,13 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "s_\\mathrm{in}", means: "Specific entropy of the inlet stream.", unit: "kJ/(kg K)" },
       { sym: "s_\\mathrm{out}", means: "Specific entropy of the outlet stream.", unit: "kJ/(kg K)" },
-      { sym: "\\eta_s", means: "Isentropic efficiency of a turbine.", unit: "–" },
+      { sym: "\\eta_s", means: "Isentropic efficiency of a turbine.", unit: "-" },
       { sym: "h_{\\mathrm{out},s}", means: "Specific enthalpy of the isentropic outlet state: the outlet pressure and the inlet entropy.", unit: "kJ/kg" },
       { sym: "T_b", means: "Absolute temperature of the boundary where a heat crosses.", unit: "K" },
     ],
     note: "For a compressor or a pump the efficiency is the inverse ratio, the isentropic work over the "
       + "work supplied.  The entropy generated, multiplied by the temperature of the environment, is the "
-      + "work lost; the chapters Entropy and Exergy take the subject from here.",
+      + "work lost; the chapters on entropy and {@exergy|exergy} take the subject from here.",
   },
   {
     n: 7,

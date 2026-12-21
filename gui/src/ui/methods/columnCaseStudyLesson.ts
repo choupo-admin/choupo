@@ -80,7 +80,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "What the plant fixed and what is left to choose",
     body: "A column has more knobs than equations: the stages, the feed stage, the pressure, the distillate rate, the "
-      + "reflux and the reflux temperature are all choices, and the purities and the duties are what follows.  The "
+      + "reflux and the reflux temperature are all choices, and the {@purity|purities} and the duties are what follows.  The "
       + "plant's study published the {@stream-specification|specification} it ran at, and the case transcribes it: the "
       + "card lists each declared number and the result that follows from it.  Two of them are the distillate rate "
       + "and the reflux; with those fixed the two purities are answers, which is why they can be compared with the "
@@ -150,11 +150,11 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Trays or packing, and how real a stage is",
-    body: "Every stage so far is an equilibrium stage; a real tray is not one.  The plant measured the "
+    body: "Every stage so far is an {@equilibrium-stage|equilibrium stage}; a real tray is not one.  The plant measured the "
       + "Murphree efficiency of its trays and the case takes it as an input, above one, as a tray whose "
       + "liquid is not mixed can show; the engine does not compute it.  The card puts the column at the measured "
       + "efficiency beside the same column at an efficiency of one: at this reflux the products and the duty hardly "
-      + "move, because the column is far from its minimum reflux and the stages are not what limits it.  Packing would "
+      + "move: the plant's reflux is a little above the shortcut's minimum (first row below), with many stages, close to a {@composition-pinch|pinch}, where added or removed stages change the compositions little.  Packing would "
       + "replace the trays by a height from the {@hetp|HETP}.  The full choice between trays and packing is a later "
       + "chapter of this family; this one keeps the plant's trays.",
     leadsTo: {
@@ -187,8 +187,10 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       + "the condenser duty is two parts, the heat of condensing the vapour and the heat of "
       + "{@subcooling|subcooling} the reflux below its bubble point.  The two duties and the products' enthalpies "
       + "close the boundary, and the card shows the sum of the duties beside the heat the engine reports crossing it.  "
+      + "The area behind each duty's cost follows from the way the reboiler boils the bottoms, by {@nucleate-boiling|nucleate boiling} in a kettle or by "
+      + "{@thermosiphon-circulation|thermosiphon} flow, and from the {@film-condensation|condensate film} of the condenser.  "
       + "The steam and the cooling water are the utilities the case names, and the plant's own boiler duty is a "
-      + "comparison.  A heat pump that lifts the overhead heat to the reboiler is another way to supply the same "
+      + "comparison.  A {@heat-pump|heat pump} that lifts the overhead heat to the reboiler is another way to supply the same "
       + "duties, and it is the subject of its own case, not of this step.",
     leadsTo: {
       tool: "utilities-heat-quality",
@@ -236,7 +238,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       + "measured case live: a feed on a stage beyond the last tray, a feed on the top stage, where the reflux "
       + "returns, and a distillate larger than the feed.  Each stops in a fraction of a second with the sentence on "
       + "the card, printed as the engine wrote it.  A run that passes the check and then fails to converge is a "
-      + "different problem, and the chapters named here diagnose it from the residuals.  The variants of the column "
+      + "different problem, and the chapters named here diagnose it from the {@residual|residuals}.  The variants of the column "
       + "in other plants are in the last step of the system chapter.",
     leadsTo: {
       tool: "fault-diagnosis",
@@ -264,9 +266,9 @@ export const CASE_STUDY_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "The specification is checked before the solve, so an impossible request ends at once with its own sentence; the run ends with that sentence in place of an approximate answer." },
   { id: "efficiency-effect", q: "At the plant's reflux, setting the tray efficiency to one changes the two key purities by a small fraction of a per cent.  What does that say?", steps: [5, 7],
-    options: ["The column works far from its minimum reflux, so the stage efficiency is not what limits the separation", "The efficiency is not used by the engine", "The plant's efficiency measurement is wrong", "The shortcut column is exact for this feed"],
+    options: ["The column works close to its minimum reflux with many stages, near a pinch, so the effective number of stages is not what limits the separation", "The efficiency is not used by the engine", "The plant's efficiency measurement is wrong", "The shortcut column is exact for this feed"],
     correct: 0,
-    feedback: "A large reflux ratio buys separation with energy, not with stages; the same change of efficiency would matter much more near the minimum reflux." },
+    feedback: "Near the minimum reflux the operating line approaches the equilibrium curve and many stages change the compositions little, so a change of the effective number of stages through the efficiency moves the products little; the ratio of reflux to its minimum is a row of the step's table." },
   { id: "subcooling-coolant", q: "The reflux leaves the condenser colder than the cooling water that is supplied.  Which statement holds?", steps: [2, 9],
     options: ["The subcooling part of the duty needs a coolant colder than the reflux, and the engine does not yet check it against the utility", "The engine raises the reflux temperature to the water's", "The subcooling duty is zero when the water is warmer", "The condenser duty is then split equally"],
     correct: 0,
@@ -303,7 +305,7 @@ export const CASE_STUDY_LIMITS: readonly { id: string; title: string; body: stri
   {
     id: "shortcut-witness",
     title: "The shortcut's witness is a different feed",
-    body: "The shortcut answers only after the butenes are removed from the feed list, and its recoveries are the rigorous "
+    body: "The shortcut answers only after the butenes are removed from the feed list, and its {@recovery|recoveries} are the rigorous "
       + "column's, so it is a consistency check and not an independent design.  Near the minimum reflux the stage count "
       + "of Gilliland's correlation is unreliable, and this reflux is near it.",
   },

@@ -1,0 +1,75 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- property-record OWNERSHIP registry
+  (context: case root).  Written by bin/choupo-import from the Choupo-2608 catalogue
+  release; the manifest is the authority on which files under
+  constant/ the importer owns.  A file it does NOT claim is
+  authored and untouchable; a claimed file it verifies by sha256.
+  `sealed true;` FORBIDS the runtime every catalogue fallback --
+  the case runs exclusively from its own constant/ records.
+  claim types:  imported = installed + hash-verified copy;
+                adopted  = authored record explicitly adopted at
+                           import time (never installed, never
+                           hash-enforced, never removed);
+                merged   = standards base with a partial by-name
+                           overlay applied top-level, materialised
+                           at import time (base + overlay hashes
+                           both recorded; durable like adopted).
+\*----------------------------------------------------------*/
+
+propertyManifest
+{
+    sealed             true;
+    sealSchema         computational;
+    catalogueRelease   Choupo-2608;
+    importedAt         "2026-12-20";
+    importerVersion    "3";
+    records
+    {
+        "components/N2.dat"
+        {
+            type          imported;
+            sha256        "e964096d6e202bf02ce787e59b5575fe61c0df3a7845fead949e5d269213bdea";
+            computationalSha256 "89834e7bdadc120e039062b0c02040531c9f6c65176c2091faa380e13db810ab";
+            origin        "data/standards/components/N2.dat";
+            originSha256  "9d572ad998ea68d1d67b220a3aa1c9a9ab14007dc4509b4d524ee5af5167ab9d";
+            release       Choupo-2608;
+        }
+        "components/sucrose.dat"
+        {
+            type          merged;
+            sha256        "85e09a5b8bd87312940a4bb916caddec196ccb933df78264d1eae02296865b3f";
+            computationalSha256 "b66d2116a93f98919b9686eb4de9526b12981ef0eb8e836479d1c76ab57aac0c";
+            origin        "data/standards/components/sucrose.dat";
+            originSha256  "3c0482ab066fa74f99b6e1fa8172e5df615da90e2ddc32e02302458b02cb766a";
+            overlaySha256 "27173fd01548f9333d2ae80d0c8dd003f56c951a377b10b09e62d13ae4d5d27e";
+            release       Choupo-2607;
+        }
+        "components/water.dat"
+        {
+            type          imported;
+            sha256        "879b157559a58da58ab70bc5752049558f407eec9919d5a6d39afa0b2ff34898";
+            computationalSha256 "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
+            origin        "data/standards/components/water.dat";
+            originSha256  "481cbbf43313c6634ad9d6a3d14137c72c48cf6e7f07d34db6a94e0c880a7c8e";
+            release       Choupo-2608;
+        }
+        "parameters/Helmholtz/IAPWS95.dat"
+        {
+            type          imported;
+            sha256        "0bc0d23a31da5d1451c0fdfda180cf7b1bf82d81e8c940e727d5c46d6fd3f1cb";
+            computationalSha256 "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
+            origin        "data/standards/parameters/Helmholtz/IAPWS95.dat";
+            originSha256  "e4a617a0e62d30562b500a830601fd0b96db0d510931f45d361bb3c5dc4eb207";
+            release       Choupo-2608;
+        }
+        "parameters/Helmholtz/Span2000.dat"
+        {
+            type          imported;
+            sha256        "ed79b1fb118c19a369e616cf6ec9e859f5a7f8ab6f4de9dcaf074ef0c7e6c076";
+            computationalSha256 "ff57a1c162fb3e3d2b93332832d5472106b988a43db93d6537f5a1e8751dd032";
+            origin        "data/standards/parameters/Helmholtz/Span2000.dat";
+            originSha256  "d7c7e5479e5cc9dd0b5923cb2ab96a581cc49ebaed571f140054892688015fa5";
+            release       Choupo-2608;
+        }
+    }
+}

@@ -63,7 +63,7 @@ import {
   BJERRUM_LIMITS, BJERRUM_OPENING, BJERRUM_QUIZ, BJERRUM_RECORDED, BJERRUM_STEPS,
 } from "./bjerrumLesson.js";
 import {
-  apparentPK, baseRatio, closure, crossing, daviesGamma, fractions, logActivityRatio,
+  apparentPK, baseRatio, BJERRUM_DAVIES, BJERRUM_DAVIES_RECORDER, closure, crossing, fractions, logActivityRatio,
   logGammaRatioAt, nearestRatio, pkSpread, readBeakers, type Beaker, type Spread,
 } from "./bjerrumBench.js";
 
@@ -621,24 +621,26 @@ export function BjerrumTool(): JSX.Element {
   // ---- Example 7: ionic strength (Davies) --------------------------------------------------------
   const base298 = sweepReady ? sweepBs[BJERRUM_SWEEP_T.indexOf(298.15)] : null;
   const pk298 = base298 ? [pkSpread(base298, 0)?.mean ?? null, pkSpread(base298, 1)?.mean ?? null] : [null, null];
-  const IS = [0.001, 0.01, 0.1, 0.5] as const;
   const example7 = (
     <Example n={7} title="Effect of the ionic strength on the crossings (Davies)">
-      <OriginMark of="page" arithmetic="log10 γ_z = −A z² (√I/(1+√I) − 0.3 I) with A = 0.51 at 298.15 K (SpeciationSolver::daviesA); first crossing = pK1 + log10 γ1; second crossing = pK2 + log10(γ2/γ1); the ion pairs are left out" />
+      <OriginMark of={["engine", "page"]} run={{ mode: "recorded", case: BJERRUM_WITNESS, commit: "recorded rows" }}
+        arithmetic="first crossing = pK1 + log10 γ1; second crossing = pK2 + log10(γ2/γ1); the ion pairs are left out"
+        note={`I, γ of the univalent ion (bicarbonate) and γ of the divalent ion (carbonate) are the engine's rows at ${BJERRUM_DAVIES.T_K} K: the witness with the chloride of four acid beakers set to ${BJERRUM_DAVIES.rows.map((r) => r.Cl_molkg).join(", ")} mol/kg (${BJERRUM_DAVIES_RECORDER}); Davies' law, log10 γ_z = −A z² (√I/(1+√I) − 0.3 I), with the engine's A at that temperature (SpeciationSolver::daviesA)`} />
       <OriginMark of="engine" run={liveS} set={["total carbonate"]} note="pK1 and pK2 at 298.15 K from the sweep of Example 6" />
       {pk298[0] !== null && pk298[1] !== null ? (
         <Table.ScrollContainer minWidth={560}>
           <Table withTableBorder withColumnBorders fz="xs" data-example-davies="">
             <Table.Thead><Table.Tr>
-              <Table.Th>I, mol/kg</Table.Th><Table.Th>γ (z = 1)</Table.Th><Table.Th>γ (z = 2)</Table.Th>
+              <Table.Th>chloride set, mol/kg</Table.Th><Table.Th>I, mol/kg</Table.Th><Table.Th>γ (z = 1)</Table.Th><Table.Th>γ (z = 2)</Table.Th>
               <Table.Th>first crossing</Table.Th><Table.Th>second crossing</Table.Th>
             </Table.Tr></Table.Thead>
             <Table.Tbody>
-              {IS.map((I) => {
-                const g1 = daviesGamma(1, I), g2 = daviesGamma(2, I);
+              {BJERRUM_DAVIES.rows.map((r) => {
+                const g1 = r.gamma_z1, g2 = r.gamma_z2;
                 return (
-                  <Table.Tr key={I}>
-                    <Table.Td>{I}</Table.Td><Table.Td>{g1.toFixed(3)}</Table.Td><Table.Td>{g2.toFixed(3)}</Table.Td>
+                  <Table.Tr key={r.beaker}>
+                    <Table.Td>{r.Cl_molkg}</Table.Td><Table.Td>{r.I.toPrecision(3)}</Table.Td>
+                    <Table.Td>{g1.toFixed(3)}</Table.Td><Table.Td>{g2.toFixed(3)}</Table.Td>
                     <Table.Td>{(pk298[0]! + Math.log10(g1)).toFixed(2)}</Table.Td>
                     <Table.Td>{(pk298[1]! + Math.log10(g2 / g1)).toFixed(2)}</Table.Td>
                   </Table.Tr>
@@ -651,8 +653,10 @@ export function BjerrumTool(): JSX.Element {
       <Text size="sm">
         At one ionic strength the coefficient of a univalent ion is the fourth root of that of a divalent ion, so the
         divalent carbonate falls fastest as the ionic strength rises and the second crossing moves furthest.  The
-        table is the effect of the activity coefficients alone, at 298.15 K; the engine's own values at the
-        ionic strengths of the witness are those of Example 4.
+        table is the effect of the activity coefficients alone, at {BJERRUM_DAVIES.T_K} K: the two coefficients and
+        the ionic strength of each row are the engine's, in a strong acid that sets the ionic strength (the
+        ionic strength the engine prints is its own sum over the species present, a little under the chloride set).
+        The values at the ionic strengths of the witness itself are those of Example 4.
       </Text>
     </Example>
   );

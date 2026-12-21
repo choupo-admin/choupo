@@ -489,15 +489,33 @@ const GlassAdsorberTool = lazy(() =>
 const GlassColumnTool = lazy(() =>
   import("./methods/GlassColumnTool.js")
     .then((m) => ({ default: m.GlassColumnTool })));
+const LogicAndMeasurementTool = lazy(() =>
+  import("./methods/LogicAndMeasurementTool.js")
+    .then((m) => ({ default: m.LogicAndMeasurementTool })));
+const RecycleAndPurgeTool = lazy(() =>
+  import("./methods/RecycleAndPurgeTool.js")
+    .then((m) => ({ default: m.RecycleAndPurgeTool })));
 const TankResponseTool = lazy(() =>
   import("./methods/TankResponseTool.js")
     .then((m) => ({ default: m.TankResponseTool })));
+const ChemicalCompetitionTool = lazy(() =>
+  import("./methods/ChemicalCompetitionTool.js")
+    .then((m) => ({ default: m.ChemicalCompetitionTool })));
+const ChoosingAModelTool = lazy(() =>
+  import("./methods/ChoosingAModelTool.js")
+    .then((m) => ({ default: m.ChoosingAModelTool })));
 const OrdersOfMagnitudeTool = lazy(() =>
   import("./methods/OrdersOfMagnitudeTool.js")
     .then((m) => ({ default: m.OrdersOfMagnitudeTool })));
 const HeatPumpCycleTool = lazy(() =>
   import("./methods/HeatPumpCycleTool.js")
     .then((m) => ({ default: m.HeatPumpCycleTool })));
+const SteamDistillationTool = lazy(() =>
+  import("./methods/SteamDistillationTool.js")
+    .then((m) => ({ default: m.SteamDistillationTool })));
+const ColdFromHeatTool = lazy(() =>
+  import("./methods/ColdFromHeatTool.js")
+    .then((m) => ({ default: m.ColdFromHeatTool })));
 const StagesToHardwareTool = lazy(() =>
   import("./methods/StagesToHardwareTool.js")
     .then((m) => ({ default: m.StagesToHardwareTool })));
@@ -516,12 +534,33 @@ const PhasesInContactTool = lazy(() =>
 const NotVillainTool = lazy(() =>
   import("./methods/NotVillainTool.js")
     .then((m) => ({ default: m.NotVillainTool })));
+const ReboilerCondenserChoiceTool = lazy(() =>
+  import("./methods/ReboilerCondenserChoiceTool.js")
+    .then((m) => ({ default: m.ReboilerCondenserChoiceTool })));
 const PackingCorrelationsTool = lazy(() =>
   import("./methods/PackingCorrelationsTool.js")
     .then((m) => ({ default: m.PackingCorrelationsTool })));
 const ColumnCaseStudyTool = lazy(() =>
   import("./methods/ColumnCaseStudyTool.js")
     .then((m) => ({ default: m.ColumnCaseStudyTool })));
+const UnitOperationPrincipleTool = lazy(() =>
+  import("./methods/UnitOperationPrincipleTool.js")
+    .then((m) => ({ default: m.UnitOperationPrincipleTool })));
+const LocalBalanceTool = lazy(() =>
+  import("./methods/LocalBalanceTool.js")
+    .then((m) => ({ default: m.LocalBalanceTool })));
+const ProductToInvestmentTool = lazy(() =>
+  import("./methods/ProductToInvestmentTool.js")
+    .then((m) => ({ default: m.ProductToInvestmentTool })));
+const ReactionEquilibriumTool = lazy(() =>
+  import("./methods/ReactionEquilibriumTool.js")
+    .then((m) => ({ default: m.ReactionEquilibriumTool })));
+const EquationsToResultTool = lazy(() =>
+  import("./methods/EquationsToResultTool.js")
+    .then((m) => ({ default: m.EquationsToResultTool })));
+const EconomicsFromZeroTool = lazy(() =>
+  import("./methods/EconomicsFromZeroTool.js")
+    .then((m) => ({ default: m.EconomicsFromZeroTool })));
 const IonicSolutionsTool = lazy(() =>
   import("./methods/IonicSolutionsTool.js")
     .then((m) => ({ default: m.IonicSolutionsTool })));
@@ -832,17 +871,28 @@ export function MethodsWorkspace() {
               : tool === "active-set-qp" ? <ActiveSetQpTool />
               : tool === "optimizers" ? <OptimizersTool />
               : tool === "quasi-newton" ? <QuasiNewtonTool />
+              : tool === "recycle-and-purge" ? <RecycleAndPurgeTool />
               : tool === "tank-response" ? <TankResponseTool />
+              : tool === "logic-and-measurement" ? <LogicAndMeasurementTool />
               : tool === "process-formulation" ? <ProcessFormulationTool />
               : tool === "stages-to-hardware" ? <StagesToHardwareTool />
+              : tool === "chemical-competition" ? <ChemicalCompetitionTool />
+              : tool === "choosing-a-model" ? <ChoosingAModelTool />
               : tool === "orders-of-magnitude" ? <OrdersOfMagnitudeTool />
               : tool === "gibbs-chemical-potential" ? <GibbsChemicalPotentialTool />
               : tool === "pure-fluid-states" ? <PureFluidStatesTool />
               : tool === "phases-in-contact" ? <PhasesInContactTool />
               : tool === "column-case-study" ? <ColumnCaseStudyTool />
-              : tool === "distillation-not-the-villain" ? <NotVillainTool />
+              : tool === "column-exergy-heat-pump" ? <NotVillainTool />
+              : tool === "reboiler-condenser-choice" ? <ReboilerCondenserChoiceTool />
               : tool === "packing-correlations" ? <PackingCorrelationsTool />
+              : tool === "unit-operation-principle" ? <UnitOperationPrincipleTool />
+              : tool === "reaction-equilibrium" ? <ReactionEquilibriumTool />
               : tool === "ionic-solutions" ? <IonicSolutionsTool />
+              : tool === "economics-from-zero" ? <EconomicsFromZeroTool />
+              : tool === "local-balance" ? <LocalBalanceTool />
+              : tool === "product-to-investment" ? <ProductToInvestmentTool />
+              : tool === "equations-to-result" ? <EquationsToResultTool />
               : tool === "column-system" ? <ColumnSystemTool />
               : tool === "glass-column" ? <GlassColumnTool />
               : tool === "glass-adsorber" ? <GlassAdsorberTool />
@@ -856,10 +906,12 @@ export function MethodsWorkspace() {
               : tool === "thermodynamic-system" ? <ThermodynamicSystemTool />
               : tool === "rankine-cycle" ? <RankineCycleTool />
               : tool === "heat-pump-cycle" ? <HeatPumpCycleTool />
+              : tool === "cold-from-heat" ? <ColdFromHeatTool />
+              : tool === "steam-distillation" ? <SteamDistillationTool />
               : tool === "dimensionless-groups" ? <DimensionlessGroupsTool />
               : tool === "thermo-experiments" ? <ThermoExperimentsTool />
-              : tool === "which-towel-dries-first" ? <WhichTowelTool />
-              : tool === "why-did-it-not-dry" ? <WhyDidItNotDryTool />
+              : tool === "equilibrium-moisture" ? <WhichTowelTool />
+              : tool === "dryer-diagnosis" ? <WhyDidItNotDryTool />
               : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />
               : tool === "filter-press-cycle" ? <FilterPressTool />
               : tool === "gas-line" ? <GasLineTool />

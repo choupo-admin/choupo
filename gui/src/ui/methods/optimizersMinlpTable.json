@@ -1,0 +1,1030 @@
+{
+ "_comment": "Written by bin/curate/c1001_minlp_runs.py (C1001): golden rows of six optimisation cases, what their dictionaries declare, counts by the engine's admissibility rule, the RECORDED native runs of scratch copies and two sentences read from the source; --check does it again, the rows of optim14's neighbourhood and the exhaustive run of optim17 excepted (held to the golden rows).",
+ "cases": {
+  "optim06": "optim06_integer_stages",
+  "optim07": "optim07_mads_mixed_column",
+  "optim13": "optim13_column_relaxation_biegler",
+  "optim14": "optim14_column_relaxation_mt1",
+  "optim15": "optim15_column_relaxation_optim06_twin",
+  "optim17": "optim17_integer_search_column"
+ },
+ "declared": {
+  "optim06": {
+   "feedFlows_kmol_h": {
+    "feed": {
+     "benzene": 50.0,
+     "toluene": 50.0
+    }
+   },
+   "nStagesMax": 14,
+   "nStagesMin": 8,
+   "refluxMax": 6.0,
+   "refluxMin": 1.5
+  },
+  "optim14": {
+   "declaredVariables": [
+    "units[0].operation.refluxRatio",
+    "units[0].operation.distillateRate"
+   ],
+   "feedCandidates": {
+    "feed1": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ],
+    "feed2": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38
+    ]
+   },
+   "feedFlows_kmol_h": {
+    "feed1": {
+     "benzene": 7.5,
+     "oXylene": 30.0,
+     "toluene": 12.5
+    },
+    "feed2": {
+     "benzene": 27.5,
+     "oXylene": 10.0,
+     "toluene": 12.5
+    }
+   },
+   "nSuperstructure": 39,
+   "purity": {
+    "bottoms": 0.001,
+    "distillate": 0.999
+   },
+   "refluxCandidates": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "refluxStart": 1.8
+  },
+  "optim17": {
+   "purity": 0.98,
+   "variables": {
+    "feedStage": {
+     "initial": 7.0,
+     "integer": true,
+     "max": 24.0,
+     "min": 3.0
+    },
+    "nStages": {
+     "initial": 12.0,
+     "integer": true,
+     "max": 34.0,
+     "min": 10.0
+    },
+    "refluxRatio": {
+     "initial": 3.0,
+     "integer": false,
+     "max": 6.0,
+     "min": 1.5
+    }
+   },
+   "weights": {
+    "V_strip": 1000.0,
+    "nStages": 1.0
+   }
+  }
+ },
+ "golden": {
+  "optim06": {
+   "R": 2.89936250028,
+   "V_strip": 0.034789982082,
+   "feedStage": 8.0,
+   "nStages": 14.0
+  },
+  "optim07": {
+   "R": 2.9015625,
+   "V_strip": 0.0348205376337,
+   "feedStage": 8.0,
+   "nStages": 14.0
+  },
+  "optim13": {
+   "R": 0.928356709053,
+   "feedStage": 5.0,
+   "nStages": 8.0
+  },
+  "optim14": {
+   "B": 0.018063905501,
+   "D": 0.00971387227675,
+   "R": 1.90760935253,
+   "feed1_F": 0.0138888888889,
+   "feed2_F": 0.0138888888889,
+   "feedStage": 16.0,
+   "nStages": 26.0,
+   "x_B_benzene": 0.00099997933173,
+   "x_D_benzene": 0.999000029401
+  },
+  "optim15": {
+   "Q_reboiler_kW": 1190.13230978,
+   "R": 3.1571041225,
+   "feedStage": 8.0,
+   "nStages": 14.0
+  },
+  "optim17": {
+   "R": 2.22842513769,
+   "V_strip": 0.0254714076016,
+   "feedStage": 9.0,
+   "nStages": 18.0,
+   "search_combinations": 550.0,
+   "search_exhaustive": 0.0,
+   "search_neighbourhood_done": 1.0,
+   "search_subproblems": 68.0,
+   "search_unknown": 0.0,
+   "x_D_LK": 0.98000000001
+  }
+ },
+ "halfTray": {
+  "case": "optim06_integer_stages",
+  "edit": "system/outerDict removed; flowsheetDict `nStages 12.5;`",
+  "exitCode": 0,
+  "feedStage": 8.0,
+  "linesNamingTheCount": 0,
+  "nStages": 12.0,
+  "written": 12.5
+ },
+ "integerSearch": {
+  "exhaustive": {
+   "around": [
+    {
+     "feed": 8,
+     "objective": 43.9583,
+     "stages": 17,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 43.8349,
+     "stages": 17,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 44.8642,
+     "stages": 17,
+     "status": "solved"
+    },
+    {
+     "feed": 8,
+     "objective": 43.984,
+     "stages": 18,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 43.4714,
+     "stages": 18,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 43.8747,
+     "stages": 18,
+     "status": "solved"
+    },
+    {
+     "feed": 8,
+     "objective": 44.3478,
+     "stages": 19,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 43.5766,
+     "stages": 19,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 43.5875,
+     "stages": 19,
+     "status": "solved"
+    }
+   ],
+   "best": {
+    "R": 2.228425,
+    "feed": 9,
+    "objective": 43.47141,
+    "stages": 18
+   },
+   "byStatus": {
+    "failed": 177,
+    "infeasible": 89,
+    "solved": 284
+   },
+   "claim": "Every combination was tried: no other one is better, as each subproblem was solved (its method is local).",
+   "combinations": 550,
+   "leastByStages": [
+    {
+     "feed": 6,
+     "objective": 73.5176,
+     "stages": 11,
+     "status": "solved"
+    },
+    {
+     "feed": 6,
+     "objective": 59.4263,
+     "stages": 12,
+     "status": "solved"
+    },
+    {
+     "feed": 7,
+     "objective": 52.1195,
+     "stages": 13,
+     "status": "solved"
+    },
+    {
+     "feed": 7,
+     "objective": 48.1635,
+     "stages": 14,
+     "status": "solved"
+    },
+    {
+     "feed": 8,
+     "objective": 45.8518,
+     "stages": 15,
+     "status": "solved"
+    },
+    {
+     "feed": 8,
+     "objective": 44.4657,
+     "stages": 16,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 43.8349,
+     "stages": 17,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 43.4714,
+     "stages": 18,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 43.5766,
+     "stages": 19,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 43.7354,
+     "stages": 20,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 44.1647,
+     "stages": 21,
+     "status": "solved"
+    },
+    {
+     "feed": 11,
+     "objective": 44.6738,
+     "stages": 22,
+     "status": "solved"
+    },
+    {
+     "feed": 11,
+     "objective": 45.2958,
+     "stages": 23,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 46.005,
+     "stages": 24,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 46.7498,
+     "stages": 25,
+     "status": "solved"
+    },
+    {
+     "feed": 13,
+     "objective": 47.5765,
+     "stages": 26,
+     "status": "solved"
+    },
+    {
+     "feed": 13,
+     "objective": 48.4031,
+     "stages": 27,
+     "status": "solved"
+    },
+    {
+     "feed": 13,
+     "objective": 49.2856,
+     "stages": 28,
+     "status": "solved"
+    },
+    {
+     "feed": 14,
+     "objective": 50.1816,
+     "stages": 29,
+     "status": "solved"
+    },
+    {
+     "feed": 14,
+     "objective": 51.1018,
+     "stages": 30,
+     "status": "solved"
+    },
+    {
+     "feed": 15,
+     "objective": 52.0397,
+     "stages": 31,
+     "status": "solved"
+    },
+    {
+     "feed": 15,
+     "objective": 52.9857,
+     "stages": 32,
+     "status": "solved"
+    },
+    {
+     "feed": 16,
+     "objective": 53.9488,
+     "stages": 33,
+     "status": "solved"
+    },
+    {
+     "feed": 16,
+     "objective": 54.9123,
+     "stages": 34,
+     "status": "solved"
+    }
+   ],
+   "simulations": 16023,
+   "subproblems": 550,
+   "unknown": 177
+  },
+  "neighbourhood": {
+   "best": {
+    "R": 2.228425,
+    "feed": 9,
+    "objective": 43.47141,
+    "stages": 18
+   },
+   "byStatus": {
+    "failed": 10,
+    "infeasible": 1,
+    "solved": 57
+   },
+   "claim": "No combination that differs by one in one or two integers is better, as each subproblem was solved.  This is a LOCAL optimum, not a global one.",
+   "combinations": 550,
+   "rows": [
+    {
+     "feed": 7,
+     "objective": 60.3659,
+     "stages": 12,
+     "status": "solved"
+    },
+    {
+     "feed": 7,
+     "objective": 45.6525,
+     "stages": 18,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": null,
+     "stages": 12,
+     "status": "failed"
+    },
+    {
+     "feed": 7,
+     "objective": 50.5057,
+     "stages": 24,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 47.8715,
+     "stages": 18,
+     "status": "solved"
+    },
+    {
+     "feed": 7,
+     "objective": 47.7322,
+     "stages": 21,
+     "status": "solved"
+    },
+    {
+     "feed": 7,
+     "objective": 46.2651,
+     "stages": 15,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 43.4714,
+     "stages": 18,
+     "status": "solved"
+    },
+    {
+     "feed": 5,
+     "objective": 56.132,
+     "stages": 18,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 44.5877,
+     "stages": 21,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 47.4045,
+     "stages": 15,
+     "status": "solved"
+    },
+    {
+     "feed": 11,
+     "objective": 45.2293,
+     "stages": 18,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 43.5766,
+     "stages": 19,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 43.8349,
+     "stages": 17,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 43.8747,
+     "stages": 18,
+     "status": "solved"
+    },
+    {
+     "feed": 8,
+     "objective": 43.984,
+     "stages": 18,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 43.5875,
+     "stages": 19,
+     "status": "solved"
+    },
+    {
+     "feed": 8,
+     "objective": 44.3478,
+     "stages": 19,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 44.8642,
+     "stages": 17,
+     "status": "solved"
+    },
+    {
+     "feed": 8,
+     "objective": 43.9583,
+     "stages": 17,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": null,
+     "stages": 22,
+     "status": "failed"
+    },
+    {
+     "feed": 10,
+     "objective": null,
+     "stages": 28,
+     "status": "failed"
+    },
+    {
+     "feed": 10,
+     "objective": 47.0604,
+     "stages": 16,
+     "status": "solved"
+    },
+    {
+     "feed": 15,
+     "objective": 48.4666,
+     "stages": 22,
+     "status": "solved"
+    },
+    {
+     "feed": 5,
+     "objective": 59.7325,
+     "stages": 22,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": null,
+     "stages": 10,
+     "status": "failed"
+    },
+    {
+     "feed": 15,
+     "objective": 93.8544,
+     "stages": 16,
+     "status": "infeasible"
+    },
+    {
+     "feed": 5,
+     "objective": 55.1073,
+     "stages": 16,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 81.3903,
+     "stages": 13,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 60.4267,
+     "stages": 16,
+     "status": "solved"
+    },
+    {
+     "feed": 8,
+     "objective": 44.4657,
+     "stages": 16,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 45.8634,
+     "stages": 19,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 43.7354,
+     "stages": 20,
+     "status": "solved"
+    },
+    {
+     "feed": 11,
+     "objective": 44.3098,
+     "stages": 19,
+     "status": "solved"
+    },
+    {
+     "feed": 9,
+     "objective": 43.9829,
+     "stages": 20,
+     "status": "solved"
+    },
+    {
+     "feed": 17,
+     "objective": null,
+     "stages": 16,
+     "status": "failed"
+    },
+    {
+     "feed": 17,
+     "objective": 56.3582,
+     "stages": 22,
+     "status": "solved"
+    },
+    {
+     "feed": 17,
+     "objective": null,
+     "stages": 10,
+     "status": "failed"
+    },
+    {
+     "feed": 22,
+     "objective": null,
+     "stages": 16,
+     "status": "failed"
+    },
+    {
+     "feed": 17,
+     "objective": 49.9861,
+     "stages": 28,
+     "status": "solved"
+    },
+    {
+     "feed": 22,
+     "objective": null,
+     "stages": 22,
+     "status": "failed"
+    },
+    {
+     "feed": 12,
+     "objective": null,
+     "stages": 22,
+     "status": "failed"
+    },
+    {
+     "feed": 17,
+     "objective": 54.9269,
+     "stages": 34,
+     "status": "solved"
+    },
+    {
+     "feed": 22,
+     "objective": null,
+     "stages": 28,
+     "status": "failed"
+    },
+    {
+     "feed": 12,
+     "objective": 49.3813,
+     "stages": 28,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 55.237,
+     "stages": 34,
+     "status": "solved"
+    },
+    {
+     "feed": 7,
+     "objective": 54.446,
+     "stages": 28,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 52.2698,
+     "stages": 31,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 46.7498,
+     "stages": 25,
+     "status": "solved"
+    },
+    {
+     "feed": 14,
+     "objective": 49.2996,
+     "stages": 28,
+     "status": "solved"
+    },
+    {
+     "feed": 14,
+     "objective": 47.1031,
+     "stages": 25,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 47.2348,
+     "stages": 25,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 47.5768,
+     "stages": 26,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 46.005,
+     "stages": 24,
+     "status": "solved"
+    },
+    {
+     "feed": 13,
+     "objective": 46.8317,
+     "stages": 25,
+     "status": "solved"
+    },
+    {
+     "feed": 11,
+     "objective": 46.8672,
+     "stages": 25,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 45.3805,
+     "stages": 23,
+     "status": "solved"
+    },
+    {
+     "feed": 13,
+     "objective": 46.2062,
+     "stages": 24,
+     "status": "solved"
+    },
+    {
+     "feed": 11,
+     "objective": 46.0399,
+     "stages": 24,
+     "status": "solved"
+    },
+    {
+     "feed": 13,
+     "objective": 45.7564,
+     "stages": 23,
+     "status": "solved"
+    },
+    {
+     "feed": 11,
+     "objective": 45.2958,
+     "stages": 23,
+     "status": "solved"
+    },
+    {
+     "feed": 11,
+     "objective": 44.6738,
+     "stages": 22,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 45.523,
+     "stages": 23,
+     "status": "solved"
+    },
+    {
+     "feed": 11,
+     "objective": 44.2326,
+     "stages": 21,
+     "status": "solved"
+    },
+    {
+     "feed": 11,
+     "objective": 44.0623,
+     "stages": 20,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 44.7519,
+     "stages": 21,
+     "status": "solved"
+    },
+    {
+     "feed": 10,
+     "objective": 44.1647,
+     "stages": 21,
+     "status": "solved"
+    },
+    {
+     "feed": 12,
+     "objective": 44.9791,
+     "stages": 20,
+     "status": "solved"
+    }
+   ],
+   "simulations": 933,
+   "starts": 3,
+   "subproblems": 68,
+   "unknown": 0
+  }
+ },
+ "mt1Head": {
+  "case": "optim14_column_relaxation_mt1",
+  "looseLine": "LOOSE: the purity as declared (Kraemer sec. 5.5, p. 6755): step too small (the steps fell to the round-off level at the smallest mu with E_0 = 1.521e-04); 140 iterations, 168 column solves; row secants 278 updates, 135 skipped, 2 curved function(s)",
+  "relaxed": {
+   "columnSolves": 377,
+   "largestFractionalShare": 0.3575,
+   "nActive": 25.6425,
+   "objective": 27.64253536
+  },
+  "shares": {
+   "feed1": {
+    "count": 37,
+    "first": 2,
+    "last": 38
+   },
+   "feed2": {
+    "count": 37,
+    "first": 2,
+    "last": 38
+   },
+   "reflux": {
+    "count": 38,
+    "first": 1,
+    "last": 38
+   }
+  },
+  "tightConverged": true,
+  "tightLine": "TIGHT: eq. 17: converged (E_0 = 9.626e-06 <= tol 1.000e-05); 193 iterations, 205 column solves; row secants 424 updates, 0 skipped, 3 curved function(s)",
+  "variables": [
+   {
+    "lower": 0.5,
+    "path": "units[0].operation.refluxRatio",
+    "start": 1.8,
+    "upper": 2.0
+   },
+   {
+    "lower": 0.00833333,
+    "path": "units[0].operation.distillateRate",
+    "start": 0.00972222,
+    "upper": 0.0111111
+   }
+  ]
+ },
+ "mt1Neighbourhood": {
+  "best": {
+   "feedsFromBottom": [
+    11,
+    15
+   ],
+   "objective": 27.90760935,
+   "stages": 26,
+   "start": "A"
+  },
+  "columnSolves": 13340,
+  "counts": [
+   {
+    "columns": 0,
+    "feasible": 0,
+    "leastR": null,
+    "skipped": 9,
+    "solves": 0,
+    "stages": 24
+   },
+   {
+    "columns": 9,
+    "feasible": 0,
+    "leastR": null,
+    "skipped": 0,
+    "solves": 12227,
+    "stages": 25
+   },
+   {
+    "columns": 9,
+    "feasible": 9,
+    "leastR": 1.9076094,
+    "skipped": 0,
+    "solves": 517,
+    "stages": 26
+   },
+   {
+    "columns": 9,
+    "feasible": 9,
+    "leastR": 1.7997788,
+    "skipped": 0,
+    "solves": 596,
+    "stages": 27
+   }
+  ],
+  "gap": -0.2650739887,
+  "order": [
+   26,
+   25,
+   27,
+   24
+  ],
+  "replayIdentical": true
+ },
+ "mt1PaperDesign": {
+  "D_kmol_h": 34.9699,
+  "R": 1.627163,
+  "edit": "an ordinary column: nStages 30, feed1 on stage 19 and feed2 on stage 12 (12 and 19 from the bottom); method interiorPoint on R and D, the objective R",
+  "feedsFromBottom": [
+   12,
+   19
+  ],
+  "stages": 30
+ },
+ "sentences": {
+  "boundsNothing": {
+   "file": "src/outerDriver/OptimizationDriverColumn.cpp",
+   "line": 1364,
+   "text": "The relaxed value bounds nothing unless the relaxation found its global minimum, which nothing here proves; the gap is printed, not attributed."
+  },
+  "relaxedLocal": {
+   "file": "src/outerDriver/OptimizationDriverColumn.cpp",
+   "line": 951,
+   "text": "The relaxed optimum is a local one; nothing here proves it global."
+  }
+ },
+ "space": {
+  "columns": 17575,
+  "rule": "src/outerDriver/OptimizationDriverColumn.cpp, nb.inadmissible",
+  "stageCountMax": 39,
+  "stageCountMin": 3,
+  "tuplesAtLargestCount": 1369
+ }
+}

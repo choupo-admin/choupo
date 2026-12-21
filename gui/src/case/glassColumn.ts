@@ -359,6 +359,8 @@ export interface Plate3d {
   frothHeightFraction: number | null;
   /** Engine: floodApproach of the plate (null without a rating). */
   floodApproach: number | null;
+  /** Engine: pressure drop of the plate dP_Pa (null without a rating). */
+  dP_Pa: number | null;
   /** Engine: downcomer backup h_backup_mm; as a fraction of the spacing (true scale) when the spacing is declared. */
   downcomerBackup_mm: number | null;
   downcomerBackupFraction: number | null;
@@ -382,8 +384,15 @@ export interface ColumnScene3d {
   condenser: { duty_kW: number; T_top: number };
   reboiler: { duty_kW: number; T_bottom: number };
   reflux_kmolh: number; boilup_kmolh: number; distillate_kmolh: number; bottoms_kmolh: number;
+  /** Engine: the reflux ratio of the run (KPI `R`). */
+  refluxRatio: number;
+  /** Feed flow [kmol/h] and its origin: "engine" = the run's one feed stream; "page" = D + B (several feeds,
+   *  or a run that publishes no feed stream). */
+  feed_kmolh: number; feedOrigin: "engine" | "page";
   /** Column pressure [Pa] (engine overhead stream); null if not published. */
   P_Pa: number | null;
+  /** Engine KPI `weepingStages`: the number of trays the weep check flags; null where the run publishes none. */
+  weepingStages: number | null;
 }
 
 const R_GAS = 8.314462618;
@@ -419,6 +428,7 @@ export function columnScene3d(col: GlassColumn, hyd?: DeclaredHydraulics): Colum
       frothIntensity: hasHyd && Vj !== null && Vmax > 0 ? Vj / Vmax : null,
       frothHeightFraction: hasHyd ? clamp01(r!.floodApproach) : null,
       floodApproach: r ? r.floodApproach : null,
+      dP_Pa: r ? r.dP_Pa : null,
       downcomerBackup_mm: r ? r.h_backup_mm : null,
       downcomerBackupFraction: r && spacing !== null ? clamp01(r.h_backup_mm / (spacing * 1000)) : null,
       flooded,
@@ -439,7 +449,26 @@ export function columnScene3d(col: GlassColumn, hyd?: DeclaredHydraulics): Colum
     reflux_kmolh: col.parts["reflux"]?.F_kmolh ?? col.R * col.D,
     boilup_kmolh: col.parts["boilup"]?.F_kmolh ?? col.V_boilup_kmolh,
     distillate_kmolh: col.D, bottoms_kmolh: col.B, P_Pa: P,
+    refluxRatio: col.R, ...feedFlow(col),
+    weepingStages: col.rating?.weepingStages ?? null,
   };
+}
+
+/** The feed flow the figures show: the engine's feed stream where the run has ONE feed and publishes it,
+ *  else the page's D + B (marked so by the caller). */
+export function feedFlow(col: GlassColumn): { feed_kmolh: number; feedOrigin: "engine" | "page" } {
+  const f = col.feed.stream?.F_kmolh;
+  return col.nFeeds === 1 && typeof f === "number" && Number.isFinite(f)
+    ? { feed_kmolh: f, feedOrigin: "engine" } : { feed_kmolh: col.F, feedOrigin: "page" };
+}
+
+/** A flow in kmol/h with three significant digits, so a pilot's 0.05 kmol/h is not drawn as 0
+ *  (review 2026-12-18, 3.1).  ONE format for the SVG figure, the 3D labels and the 3D card. */
+export function flowText(v: number): string {
+  if (!Number.isFinite(v)) return "-";
+  if (v === 0) return "0";
+  const a = Math.abs(v);
+  return a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : Number(v.toPrecision(3)).toString();
 }
 
 // ---- the drawing geometry -----------------------------------------------------------
@@ -528,7 +557,7 @@ export function glassGeometry(col: GlassColumn, opt: GlassOptions): GlassGeometr
   const pos = (v: number) => rampPosition(v, legend.min, legend.max);
   const lk = col.lightKey;
 
-  const maxFlow = Math.max(col.F, col.D, col.B, col.parts["reflux"]?.F_kmolh ?? 0, col.parts["boilup"]?.F_kmolh ?? 0, 1e-9);
+  const maxFlow = Math.max(col.F, feedFlow(col).feed_kmolh, col.D, col.B, col.parts["reflux"]?.F_kmolh ?? 0, col.parts["boilup"]?.F_kmolh ?? 0, 1e-9);
   const kmolhPerPx = maxFlow / 14;
   const barKmolh = Math.pow(10, Math.floor(Math.log10(maxFlow / 2)));
   const barPx = barKmolh / kmolhPerPx;
@@ -559,8 +588,9 @@ export function glassGeometry(col: GlassColumn, opt: GlassOptions): GlassGeometr
   const reflux = col.parts["reflux"]?.F_kmolh ?? col.R * col.D;
   const boil = col.parts["boilup"]?.F_kmolh ?? col.V_boilup_kmolh;
   const feedY = trays[col.feedStage - 1]!.cy;
+  const feed = feedFlow(col);
   const arrows: GlassArrow[] = [
-    { kind: "feed", widthPx: w(col.F), flow_kmolh: col.F, x1: 24, y1: feedY, x2: shellX + 4, y2: feedY },
+    { kind: "feed", widthPx: w(feed.feed_kmolh), flow_kmolh: feed.feed_kmolh, x1: 24, y1: feedY, x2: shellX + 4, y2: feedY },
     { kind: "reflux", widthPx: w(reflux), flow_kmolh: reflux, x1: cx + 30, y1: 104, x2: cx + 30, y2: firstY - 24 },
     { kind: "distillate", widthPx: w(col.D), flow_kmolh: col.D, x1: 486, y1: 30, x2: 618, y2: 30 },
     { kind: "boilup", widthPx: w(boil), flow_kmolh: boil, x1: 440, y1: lastY - 6, x2: shellX + shellW + 4, y2: lastY - 6 },

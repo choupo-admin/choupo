@@ -1,0 +1,303 @@
+{
+ "_comment": "Recorded native run (choupoProps, 2026-12-20) of props/thermo/boil01_binary_isobaric_charge: the diagnostics of each operation the page reads. Regenerate by running the case and copying them.",
+ "exit": 0,
+ "ops": {
+  "bub10": {
+   "H": 28299.2762725,
+   "T": 379.287084883,
+   "vaporFraction": 0,
+   "x_benzene": 0.1,
+   "x_toluene": 0.9,
+   "y_benzene": 0.209107588695,
+   "y_toluene": 0.790892411305
+  },
+  "dew10": {
+   "H": 63258.4725285,
+   "T": 381.696309879,
+   "vaporFraction": 1,
+   "x_benzene": 0.0449314226568,
+   "x_toluene": 0.955068577343,
+   "y_benzene": 0.1,
+   "y_toluene": 0.9
+  },
+  "bub20": {
+   "H": 31208.7311713,
+   "T": 375.255592446,
+   "vaporFraction": 0,
+   "x_benzene": 0.2,
+   "x_toluene": 0.8,
+   "y_benzene": 0.375992277766,
+   "y_toluene": 0.624007722234
+  },
+  "dew20": {
+   "H": 66063.3068784,
+   "T": 379.494452912,
+   "vaporFraction": 1,
+   "x_benzene": 0.0951291518949,
+   "x_toluene": 0.904870848105,
+   "y_benzene": 0.2,
+   "y_toluene": 0.8
+  },
+  "bub30": {
+   "H": 34193.6172754,
+   "T": 371.610533697,
+   "vaporFraction": 0,
+   "x_benzene": 0.3,
+   "x_toluene": 0.7,
+   "y_benzene": 0.511060313498,
+   "y_toluene": 0.488939686502
+  },
+  "dew30": {
+   "H": 68862.4715118,
+   "T": 377.148716175,
+   "vaporFraction": 1,
+   "x_benzene": 0.1517485225,
+   "x_toluene": 0.8482514775,
+   "y_benzene": 0.3,
+   "y_toluene": 0.7
+  },
+  "bub40": {
+   "H": 37243.1653455,
+   "T": 368.29601461,
+   "vaporFraction": 0,
+   "x_benzene": 0.4,
+   "x_toluene": 0.6,
+   "y_benzene": 0.621776381005,
+   "y_toluene": 0.378223618995
+  },
+  "dew40": {
+   "H": 71654.3809724,
+   "T": 374.635433302,
+   "vaporFraction": 1,
+   "x_benzene": 0.21633364007,
+   "x_toluene": 0.78366635993,
+   "y_benzene": 0.4,
+   "y_toluene": 0.6
+  },
+  "bub50": {
+   "H": 40348.5286759,
+   "T": 365.26602489,
+   "vaporFraction": 0,
+   "x_benzene": 0.5,
+   "x_toluene": 0.5,
+   "y_benzene": 0.713580207796,
+   "y_toluene": 0.286419792204
+  },
+  "dew50": {
+   "H": 74436.9562692,
+   "T": 371.924182094,
+   "vaporFraction": 1,
+   "x_benzene": 0.291003317895,
+   "x_toluene": 0.708996682105,
+   "y_benzene": 0.5,
+   "y_toluene": 0.5
+  },
+  "bub60": {
+   "H": 43502.4014814,
+   "T": 362.482522761,
+   "vaporFraction": 0,
+   "x_benzene": 0.6,
+   "x_toluene": 0.4,
+   "y_benzene": 0.790496722287,
+   "y_toluene": 0.209503277713
+  },
+  "dew60": {
+   "H": 77207.4024747,
+   "T": 368.974837371,
+   "vaporFraction": 1,
+   "x_benzene": 0.378758724883,
+   "x_toluene": 0.621241275117,
+   "y_benzene": 0.6,
+   "y_toluene": 0.4
+  },
+  "bub70": {
+   "H": 46698.7137714,
+   "T": 359.913884606,
+   "vaporFraction": 0,
+   "x_benzene": 0.7,
+   "x_toluene": 0.3,
+   "y_benzene": 0.855547448043,
+   "y_toluene": 0.144452551957
+  },
+  "dew70": {
+   "H": 79961.8442268,
+   "T": 365.732770159,
+   "vaporFraction": 1,
+   "x_benzene": 0.484019876819,
+   "x_toluene": 0.515980123181,
+   "y_benzene": 0.7,
+   "y_toluene": 0.3
+  },
+  "bub80": {
+   "H": 49932.3897256,
+   "T": 357.533666408,
+   "vaporFraction": 0,
+   "x_benzene": 0.8,
+   "x_toluene": 0.2,
+   "y_benzene": 0.911031750823,
+   "y_toluene": 0.0889682491773
+  },
+  "dew80": {
+   "H": 82694.6924689,
+   "T": 362.120555137,
+   "vaporFraction": 1,
+   "x_benzene": 0.61362445968,
+   "x_toluene": 0.38637554032,
+   "y_benzene": 0.8,
+   "y_toluene": 0.2
+  },
+  "bub90": {
+   "H": 53199.1570136,
+   "T": 355.319619953,
+   "vaporFraction": 0,
+   "x_benzene": 0.9,
+   "x_toluene": 0.1,
+   "y_benzene": 0.958721857567,
+   "y_toluene": 0.0412781424329
+  },
+  "dew90": {
+   "H": 85397.4583746,
+   "T": 358.022523103,
+   "vaporFraction": 1,
+   "x_benzene": 0.778850442504,
+   "x_toluene": 0.221149557496,
+   "y_benzene": 0.9,
+   "y_toluene": 0.1
+  },
+  "vf30_25": {
+   "H": 42782.1553379,
+   "T": 373.363212165,
+   "vaporFraction": 0.25,
+   "x_benzene": 0.250694680962,
+   "x_toluene": 0.749305319038,
+   "y_benzene": 0.447915957115,
+   "y_toluene": 0.552084042885
+  },
+  "vf30_50": {
+   "H": 51439.5270077,
+   "T": 374.886829294,
+   "vaporFraction": 0.5,
+   "x_benzene": 0.20968017426,
+   "x_toluene": 0.79031982574,
+   "y_benzene": 0.39031982574,
+   "y_toluene": 0.60968017426
+  },
+  "vf30_75": {
+   "H": 60139.2589488,
+   "T": 376.141184516,
+   "vaporFraction": 0.75,
+   "x_benzene": 0.177132068138,
+   "x_toluene": 0.822867931862,
+   "y_benzene": 0.340955977287,
+   "y_toluene": 0.659044022713
+  },
+  "vf50_25": {
+   "H": 48725.4762327,
+   "T": 366.900992604,
+   "vaporFraction": 0.25,
+   "x_benzene": 0.444959132404,
+   "x_toluene": 0.555040867596,
+   "y_benzene": 0.665122602787,
+   "y_toluene": 0.334877397213
+  },
+  "vf50_50": {
+   "H": 57208.348713,
+   "T": 368.639739126,
+   "vaporFraction": 0.5,
+   "x_benzene": 0.38919352329,
+   "x_toluene": 0.61080647671,
+   "y_benzene": 0.61080647671,
+   "y_toluene": 0.38919352329
+  },
+  "vf50_75": {
+   "H": 65786.6008238,
+   "T": 370.35294479,
+   "vaporFraction": 0.75,
+   "x_benzene": 0.336860846589,
+   "x_toluene": 0.663139153411,
+   "y_benzene": 0.554379717804,
+   "y_toluene": 0.445620282196
+  },
+  "vf70_25": {
+   "H": 54860.2337783,
+   "T": 360.992946773,
+   "vaporFraction": 0.25,
+   "x_benzene": 0.657036134824,
+   "x_toluene": 0.342963865176,
+   "y_benzene": 0.828891595529,
+   "y_toluene": 0.171108404471
+  },
+  "vf70_50": {
+   "H": 63111.298916,
+   "T": 362.333720594,
+   "vaporFraction": 0.5,
+   "x_benzene": 0.605582948991,
+   "x_toluene": 0.394417051009,
+   "y_benzene": 0.794417051009,
+   "y_toluene": 0.205582948991
+  },
+  "vf70_75": {
+   "H": 71474.9947716,
+   "T": 363.938759828,
+   "vaporFraction": 0.749999999999,
+   "x_benzene": 0.546655247075,
+   "x_toluene": 0.453344752925,
+   "y_benzene": 0.751114917642,
+   "y_toluene": 0.248885082358
+  },
+  "sub30": {
+   "H": 28510.3,
+   "T": 333.854172166,
+   "vaporFraction": 0,
+   "x_benzene": 0.3,
+   "x_toluene": 0.7,
+   "y_benzene": 0,
+   "y_toluene": 0
+  },
+  "sup30": {
+   "H": 74862.5,
+   "T": 422.660615075,
+   "vaporFraction": 1,
+   "x_benzene": 0,
+   "x_toluene": 0,
+   "y_benzene": 0.3,
+   "y_toluene": 0.7
+  },
+  "sub50": {
+   "H": 34666.5,
+   "T": 326.40344837,
+   "vaporFraction": 0,
+   "x_benzene": 0.5,
+   "x_toluene": 0.5,
+   "y_benzene": 0,
+   "y_toluene": 0
+  },
+  "sup50": {
+   "H": 80437,
+   "T": 419.717039681,
+   "vaporFraction": 1,
+   "x_benzene": 0,
+   "x_toluene": 0,
+   "y_benzene": 0.5,
+   "y_toluene": 0.5
+  },
+  "sub70": {
+   "H": 41018.1,
+   "T": 319.876392961,
+   "vaporFraction": 0,
+   "x_benzene": 0.7,
+   "x_toluene": 0.3,
+   "y_benzene": 0,
+   "y_toluene": 0
+  },
+  "sup70": {
+   "H": 85961.8,
+   "T": 416.113818856,
+   "vaporFraction": 1,
+   "x_benzene": 0,
+   "x_toluene": 0,
+   "y_benzene": 0.7,
+   "y_toluene": 0.3
+  }
+ }
+}

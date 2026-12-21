@@ -97,6 +97,27 @@ describe("the page's fixed inputs are the case's own", () => {
   });
 });
 
+describe("off the defaults: the flow control is held to recorded engine runs (C633 criterion 6, A5)", () => {
+  //  bin/curate/c665_curves.py runs pipe09 with the feed flow multiplied (0.02 to 1.1) and records the Reynolds
+  //  number and the friction factor the pipe unit prints.  The page's copy of Churchill's correlation moves with
+  //  the flow control; this holds it to the engine's row at every recorded flow, not only at the case's own.
+  const gas = JSON.parse(read("gui/src/case/ordersOfMagnitudeCurves.json")).moody.gas as
+    { case: string; relativeRoughness: number; points: { Re: number; f: number; multiplier: number }[] };
+  it("the recorded curve is this case's, at this roughness", () => {
+    expect(CASE.endsWith(gas.case)).toBe(true);
+    expect(PIPE09.eps / PIPE09.D).toBeCloseTo(gas.relativeRoughness, 12);
+    expect(gas.points.length).toBeGreaterThanOrEqual(8);
+  });
+  it("Re and f of the page equal the engine's at every recorded flow, within 1e-6", () => {
+    for (const pt of gas.points) {
+      const s = gasState(PIPE09, PIPE09_FLOW_KMOLH * pt.multiplier);
+      expect(rel(s.Re, pt.Re)).toBeLessThan(1e-6);
+      expect(rel(s.f, pt.f)).toBeLessThan(1e-6);
+      expect(rel(churchill(pt.Re, gas.relativeRoughness), pt.f)).toBeLessThan(1e-9);
+    }
+  });
+});
+
 describe("the page equals the engine's recorded run of pipe09 (golden)", () => {
   const line = gasLine(PIPE09, PIPE09_FLOW_KMOLH, PIPE09_L_M);
   const checks: [string, number, string][] = [

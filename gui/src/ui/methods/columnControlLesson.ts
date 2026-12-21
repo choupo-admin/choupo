@@ -58,7 +58,7 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Degrees of freedom of a two-product column",
-    body: "Around a two-product column with a total condenser there are five "
+    body: "Around a two-product column with a {@total-condenser|total condenser} there are five "
       + "manipulable flows, and in that configuration no more (a feed preheater, a side draw "
       + "or a vapour distillate each adds one): the condenser duty (the coolant valve), the "
       + "distillate D, the reflux L, the boilup V (the reboiler heat valve) and the bottoms B.  "
@@ -115,9 +115,9 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
       { sym: "L/D", means: "The reflux ratio used as a handle in its own "
         + "right, in place of the reflux flow.  A ratio structure moves both flows "
         + "together, which makes the last row of the table a different arrangement "
-        + "from the first.", unit: "dimensionless" },
+        + "from the first.", unit: "-" },
       { sym: "V/B", means: "The boilup ratio, the sump-end counterpart of "
-        + "L/D.", unit: "dimensionless" },
+        + "L/D.", unit: "-" },
     ],
     note: "The cross-section of the chart draws these arrangements; changing the "
       + "structure moves the signal lines and changes no equation.  Each structure and "
@@ -133,7 +133,7 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
       + "hard to tune once both loops are closed.  The structures differ in the kind of "
       + "handle each loop uses: in LV both composition loops drive internal flows, in DV "
       + "the top loop drives a material-balance stream directly.  Whether that helps a given "
-      + "column is a quantitative question, normally settled by a relative-gain analysis.",
+      + "column is a quantitative question, normally settled by a {@relative-gain-array|relative-gain} analysis.",
     formula: String.raw`\begin{array}{llll}
 \text{LV} & T_\mathrm{top} \leftarrow L & T_\mathrm{bot} \leftarrow V & \text{both handles are internal flows}\\
 \text{DV} & T_\mathrm{top} \leftarrow D & T_\mathrm{bot} \leftarrow V & \text{the top loop is on a product}\\
@@ -154,14 +154,14 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
         means: "The controlled temperature standing in for the bottom composition: a tray "
         + "temperature in the stripping section, under the same proxy conditions.  The "
         + "engine's KPI is spelt `T_bottom` and is stage N, the partial reboiler, which is "
-        + "an equilibrium stage and not a tray.",
+        + "an {@equilibrium-stage|equilibrium stage} and not a tray.",
         unit: "K" },
       { sym: "\\leftarrow",
         means: "'Is controlled by': the quantity on the left is measured, and the flow on "
-        + "the right is the valve the controller moves to hold it.", unit: "none" },
+        + "the right is the valve the controller moves to hold it.", unit: "-" },
     ],
     note: "Choupo computes no gain matrix, at any frequency, so the chapter does not score "
-      + "the structures.  The Cited heuristics view of the chart prints what published "
+      + "the structures.  The Cited {@design-heuristic|heuristics} view of the chart prints what published "
       + "authorities assert, including where two of them disagree, with the conditions of "
       + "each assertion beside the claim; the disagreements concern the question each "
       + "authority was answering.",
@@ -177,7 +177,7 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
       + "that belongs to the column, its settings and the handle.  The two criteria can "
       + "select different trays.  The engine numbers its equilibrium stages from the top "
       + "and the condenser type decides what stage 1 is: the default total condenser is "
-      + "not a stage, so stage 1 is the top tray; with a partial condenser stage 1 is the "
+      + "not a stage, so stage 1 is the top tray; with a {@partial-condenser|partial condenser} stage 1 is the "
       + "condenser.  The last stage is the reboiler in both cases.  The candidates are "
       + "therefore stages 1 to N-1 under a total condenser and 2 to N-1 under a partial "
       + "one.  The engine's column is specified by the reflux ratio R = L/D and the "
@@ -195,13 +195,13 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
       { sym: "n", means: "The stage index, counted down the column.  The candidates are "
         + "the trays only: stages 1 to N-1 under the default total condenser, stages 2 "
         + "to N-1 under a partial condenser; the last stage is the reboiler.",
-        unit: "dimensionless (a stage number)" },
+        unit: "- (a stage number)" },
       { sym: "n^*", means: "The stage the criterion selects: the tray that carries the "
         + "thermocouple.", unit: "stage number" },
       { sym: "\\mathrm{argmax}_n",
         means: "The value of n that maximises the expression that follows.  Which "
         + "criterion stands inside it decides the selected tray.",
-        unit: "none" },
+        unit: "-" },
       { sym: "T", means: "A stage temperature, T(n): the converged temperature on stage n "
         + "of the published profile.  Both criteria read it as the substitute for "
         + "composition.",

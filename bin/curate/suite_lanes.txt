@@ -95,6 +95,7 @@ NIGHTLY | - | bin/curate/check_regressed_pairs.py     | re-runs every regressed 
 NIGHTLY | - | bin/curate/check_exported_case_runs_alone.py | exports one case per tutorial family and runs it with the catalogue hidden (about 80 seal-and-run pairs, many minutes); a record home the closure forgot changes with the engine, not with a case
 NIGHTLY | - | bin/curate/check_proofs.py              | the six proofs of nine (feeds x2, component order, unit writing, closures recomputed outside, admissibility, no-op restart) over every steady and plant case, held to a ledger that only shrinks; one engine run per case per proof, about 9 minutes on three processes (measured 2026-11-25)
 NIGHTLY | - | bin/curate/check_gate_selftest.py       | tests the gates by sabotage (a gate that tests gates); minutes of builds
+NIGHTLY | - | bin/curate/check_lesson_notation_selftest.py | the gate of the notation gate (C722): eight synthetic entries each firing exactly its rule, their twins quiet, three ratchet arms; seconds, but a gate that tests a gate
 NIGHTLY | - | bin/curate/check_gates_judge_tracked.py | re-proves that the gates read the tracked tree, not the disk; the claim does not move with a case or a record
 NIGHTLY | - | bin/curate/check_tutorial_bundle_probes.py | plants one file per negative pattern of the tutorial glob under tutorials/ and requires the vitest bundle and Vite's glob to drop it (writes under tutorials/, so never in the day path; the default arm of the same test holds the pattern list by hash)
 
@@ -111,6 +112,7 @@ PRE  | PAR    | bin/curate/check_fastset.py                        | traced: wri
 PRE  | SERIAL | bin/curate/check_method_tools.py                   | runs node
 PRE  | PAR    | bin/curate/check_edutool_form.py                   | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_lesson_symbols.py                 | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
+PRE  | PAR    | bin/curate/check_lesson_notation.py                | C722 slice G: reads the lesson modules, generated/eduToolsTree.json and its own two debt/allowed .tsv; writes nothing (--write is by hand); no make, no node, no nested walk, no pool
 PRE  | PAR    | bin/curate/check_lesson_references.py              | traced 2026-11-09 (strace -f, alone): no write-open, create, unlink, rename or mkdir at all; one execve (itself); no make, no node, no pool
 PRE  | PAR    | bin/curate/check_tree_gate.py                      | traced: writes only unique /tmp names; no make, no node, no nested walk, no pool
 PRE  | ISO    | bin/curate/check_lithium_routes.py                 | ISO (private slot tree; measured: writes tutorials/plant/lithiumBrinePlant/converged (+89 more))
@@ -458,6 +460,8 @@ PRE  | ISO    | bin/curate/check_solids_announcements.py             | C470 (202
 PRE  | ISO    | bin/curate/check_solver_failures.py                  | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_optimisation_answers.py           | 2026-12-20: writes only its own temporary directory; compiles one probe there
 PRE  | ISO    | bin/curate/check_package_inputs.py                 | 2026-12-20: writes only its own temporary directory; compiles one probe there
+PRE  | ISO    | bin/curate/check_heat_wire_crossing.py             | 2026-12-20: writes only its own temporary directory; runs nine small cases there, one at a time
+PRE  | ISO    | bin/curate/check_flash_gibbs_hull.py               | 2026-12-20: writes only its own temporary directory; compiles one probe there, four processes
 PRE  | ISO    | bin/curate/check_table_laws.py                       | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_thermo_tables.py                    | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier
 PRE  | ISO    | bin/curate/check_third_body_rate.py                  | C470 (2026-11-22: run alone and pooled at -j 3, identical output and exit code, no gate-isolation-leak); was unlisted, so SERIAL and a barrier

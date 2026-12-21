@@ -72,6 +72,9 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Flash balance and operating line",
+    defines: [
+      { id: "flash-line", name: "Operating line of a flash", terms: ["operating line of the flash"] },
+    ],
     body: "At {@steady-state|steady state} the feed equals the sum of the two products, in total and for each component.  "
       + "Divided by the feed flow, the {@component-balance|component balance} is linear in \\(x\\) and \\(y\\): on the x-y "
       + "diagram it is a straight line, the operating line of the flash.  It passes through \\((z, z)\\) "
@@ -153,6 +156,10 @@ export const FLASH_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Rachford-Rice equation",
+    defines: [
+      { id: "rachford-rice-equation", name: "Rachford-Rice equation",
+        terms: ["Rachford-Rice", "Rachford and Rice"] },
+    ],
     body: "Substituting \\(y_i = K_i x_i\\) in the component balance gives "
       + "\\(x_i = z_i/(1 + \\psi\\,(K_i - 1))\\).  The condition \\(\\sum_i (y_i - x_i) = 0\\) is then one "
       + "equation in \\(\\psi\\), due to Rachford and Rice (1952).  At fixed K-values \\(g\\) decreases "
@@ -164,7 +171,7 @@ export const FLASH_STEPS: readonly LessonStep[] = [
       + "{@superheat|superheated} vapor, \\(\\psi = 1\\)).  Between the two it solves \\(g(\\psi) = 0\\) by {@newton-method|Newton's "
       + "method} bracketed in \\([0, 1]\\), starting at 0.5, to \\(|g| < 10^{-8}\\) in at most 50 "
       + "iterations.  Where the Newton step \\(|g/g'|\\) at the accepted root exceeds \\(10^{-10}\\), the "
-      + "function is nearly flat and the residual alone leaves \\(\\psi\\) loose; the engine then locates "
+      + "function is nearly flat and the {@residual|residual} alone leaves \\(\\psi\\) loose; the engine then locates "
       + "the root by bisection of \\(g\\) on \\([0, 1]\\).  It forms \\(x_i\\) and \\(y_i = K_i x_i\\), "
       + "re-evaluates the K-values at those compositions, and repeats; the outer iteration is accelerated "
       + "by Wegstein's method except for an ideal package.  With a composition-dependent model a "

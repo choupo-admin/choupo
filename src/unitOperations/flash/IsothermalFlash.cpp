@@ -42,7 +42,7 @@ License
 #include "solver/StabilityCertificate.H"
 #include "unitOperations/flash/LiquidCertificate.H"
 #include "unitOperations/flash/LiquidLiquidSplit.H"
-#include "unitOperations/flash/IncipientPhase.H"
+#include "unitOperations/flash/GibbsDescent.H"
 #include "solver/Wegstein.H"
 
 #include <cstdlib>
@@ -2545,6 +2545,7 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
             {
                 FlashOptions sub = opts; sub.certifyLiquids = false;
                 sub.phaseSet  = tpdUnstable ? PhaseSet::LL : PhaseSet::VL;
+                sub.stableLiquidVL = !tpdUnstable;
                 sub.verbosity = 0;
                 FlashSolution s2 = solveCore(in, thermo, sub);
                 bool holds = s2.converged;
@@ -2780,6 +2781,7 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
 
             FlashOptions sub = opts; sub.certifyLiquids = false;
             sub.phaseSet  = dropVapour ? PhaseSet::LL : PhaseSet::VL;
+            sub.stableLiquidVL = !dropVapour;
             sub.verbosity = 0;
             FlashSolution s2 = solveCore(in, thermo, sub);
             bool holds = false;
@@ -2822,6 +2824,7 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
                         {
                             FlashOptions sv = opts; sv.certifyLiquids = false;
                             sv.phaseSet  = PhaseSet::VL;
+                            sv.stableLiquidVL = true;
                             sv.verbosity = 0;
                             FlashSolution s3 = solveCore(in, thermo, sv);
                             if (s3.converged && (s3.V_over_F > 1.0 - 1.0e-12
@@ -3102,6 +3105,8 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
     // orphaned from the rows it labels.
     bool outerHeaderPrinted = false;
 
+    int phaseTests = 0;                     // overturned single-phase verdicts
+    constexpr int maxPhaseTests = 3;
     for (outerIt = 0; outerIt < opts.maxOuterIter; ++outerIt)
     {
         sol.K = computeK(x, y);
@@ -3241,9 +3246,17 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
         //  curve, which the single-phase verdict already describes.
         bool liquidVerdict = (g_at_0 <= 0.0);
         bool vapourVerdict = (!liquidVerdict && g_at_1 >= 0.0);
-        if (outerIt == 0 && opts.phaseSet == PhaseSet::VL && !isIdeal
+        //  C1002: the test runs on WHATEVER pass collapses to one phase, not on
+        //  the first one alone.  A first pass that read "two-phase" and a later
+        //  one whose trial liquid crossed the miscibility gap gave g(V=1) >= 0 at
+        //  a composition that is no equilibrium, and one vapour of the feed's
+        //  composition was published untested (water + benzene, 0.4 K above the
+        //  three-phase temperature).  `maxPhaseTests` bounds the restarts; a feed
+        //  that still collapses while its incipient phase says S > 1 is refused.
+        if (opts.phaseSet == PhaseSet::VL && !isIdeal
             && (liquidVerdict || vapourVerdict))
         {
+            const bool saidVapour = vapourVerdict;
             //  The seed is the package's IDEAL K (Psat/P, or H/P for a Henry
             //  solute), never the x = y = z one; in a phi-phi world the
             //  Wilson estimate the trivial-K seed above uses.  A component
@@ -3294,8 +3307,8 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
             }
             if (vapourVerdict)
             {
-                const auto r = incipientPhase::liquid(thermo, in.T, in.P,
-                                                      in.z, K0);
+                const auto r = incipientPhase::liquidFromEveryCorner(
+                    thermo, in.T, in.P, in.z, K0);
                 if (opts.verbosity >= 3)
                     std::cout << "  incipient liquid iterated to its own"
                                  " composition: sum z / K = "
@@ -3315,8 +3328,26 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
                     vapourVerdict = false;
                 }
             }
+            if ((splitL || splitV) && ++phaseTests > maxPhaseTests)
+            {
+                sol.regime = std::string("the iteration fell to one ")
+                    + (saidVapour ? "vapour" : "liquid") + " "
+                    + std::to_string(phaseTests) + " times, and that phase is"
+                    " unstable (its incipient phase lowers the Gibbs energy):"
+                    " the split exists and was not found";
+                sol.converged = false;
+                sol.V_over_F  = saidVapour ? 1.0 : 0.0;
+                sol.x = in.z; sol.y = in.z;
+                AdvisoryLog::instance().add("solver", "warning",
+                    "flash single phase refused", "flash: " + sol.regime);
+                if (opts.verbosity >= 1)
+                    std::cout << "\n  [flash] " << sol.regime << " (T = " << in.T
+                              << " K, P = " << in.P << " Pa).\n";
+                return sol;
+            }
             if (splitL || splitV)
             {
+                if (outerIt > 0) accel = solver::Wegstein(n, opts.wegsteinQmin, opts.wegsteinQmax);
                 if (splitL && splitV) sol.K = computeK(xTrial, yTrial);
                 else                  sol.K = splitL ? KL : KV;
                 x = xTrial;
@@ -3604,7 +3635,26 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
                 scalar  Vn = sol.V_over_F, rn = eqResidual;
                 //  One substitution step is already paid for: start at Kchk.
                 newtonStateValid = false;
-                const bool met = newtonOnLnK(Kchk, sol.V_over_F, Kn, Vn, xn, yn, rn);
+                bool met = newtonOnLnK(Kchk, sol.V_over_F, Kn, Vn, xn, yn, rn);
+                //  C1002: a substitution that wanders inside a miscibility gap
+                //  leaves Newton no useful start.  The incipient liquids of the
+                //  feed's vapour, one per component, are tried in turn.
+                if (!met && opts.phaseSet == PhaseSet::VL)
+                {
+                    const std::string why = newtonWhy;
+                    for (const auto& c : incipientPhase::liquidCorners(
+                             thermo, in.T, in.P, in.z))
+                    {
+                        if (!(c.S > 1.0)) continue;
+                        sVector Kc, xc, yc;
+                        scalar  Vc = 0.5, rc = eqResidual;
+                        if (!newtonOnLnK(c.K, 0.5, Kc, Vc, xc, yc, rc)) continue;
+                        met = true;
+                        Kn = Kc; Vn = Vc; xn = xc; yn = yc; rn = rc;
+                        break;
+                    }
+                    if (!met) newtonWhy = why;
+                }
                 if (!met && newtonStateValid
                     && rn < resolutionBand * opts.fugacityTol && rn < eqResidual)
                     resolutionLimited = true;
@@ -3876,6 +3926,7 @@ FlashOptions IsothermalFlash::readOptions(const DictPtr&       dict,
         opts.llAlphaRichComp = thermo.indexOf(operDict->lookupWord("alphaRich"));
     if (operDict->found("betaRich"))
         opts.llBetaRichComp  = thermo.indexOf(operDict->lookupWord("betaRich"));
+    opts.stableLiquidVL = opts.phaseSet == PhaseSet::VL;             // C1002
     //  C550 S3v3: the unit's declared `model tpdNewton;` is part of the
     //  unit's recipe, so it is read HERE, in the one place every solve made
     //  on behalf of the unit takes its options from: the unit's own solve,
@@ -4835,6 +4886,196 @@ UnitAcceptance IsothermalFlash::acceptance() const
 }
 
 
+//  C1002: THE ANSWER HELD AGAINST THE GIBBS DESCENT (GibbsDescent.H).  A search
+//  that found nothing takes the descent's lowest state; one that answered keeps its
+//  answer unless the descent holds a LOWER one by more than `margin` (dG/RT per mole
+//  of feed).  VLLE: the state must have a stable liquid, or it is no rival.
+static FlashSolution againstDescent(FlashSolution sol, const FlashInput& in,
+                                    const ThermoPackage& thermo,
+                                    const FlashOptions& opts)
+{
+    if (!gibbsDescent::applies(thermo, in.z) || !sol.solidFlows.empty()) return sol;
+    constexpr scalar margin = 1.0e-9;
+    const bool vl = opts.phaseSet == PhaseSet::VL;
+    const auto& liquid = thermo.phase(thermo.phasesOfType("liquid")[0]);
+    scalar  tm = 0.0;
+    sVector trialY;
+    auto stable = [&](const sVector& x) -> bool
+    {
+        solver::StabilityStarts more;
+        more.binaryMidpoints = true;
+        const auto st = solver::michelsenTPD(liquid, in.T, in.P, x,
+                                             solver::tmRefusalThreshold, 100, 1.0e-6, more);
+        tm = st.tmMin;
+        trialY = st.trialY;
+        return !st.unstable;
+    };
+
+    scalar G = std::numeric_limits<scalar>::infinity();
+    if (sol.converged)
+    {
+        auto amounts = [&](const VllePhase& f) {
+            sVector a(thermo.n(), 0.0);
+            if (f.beta > 0.0) for (std::size_t i = 0; i < a.size(); ++i) a[i] = f.beta * f.z[i];
+            return a;
+        };
+        VllePorts q;
+        if (vl)
+        {
+            q.vapour = {sol.V_over_F, sol.y, 1.0};
+            q.alpha  = {1.0 - sol.V_over_F, sol.x, 0.0};
+        }
+        else q = vllePorts(sol, thermo.n());
+        G = 0.0;
+        if (q.vapour.beta > 0.0) G += gibbsDescent::mixing(amounts(q.vapour));
+        if (q.alpha.beta  > 0.0) G += gibbsDescent::liquidG(thermo, in.T, in.P, amounts(q.alpha));
+        if (q.beta.beta   > 0.0) G += gibbsDescent::liquidG(thermo, in.T, in.P, amounts(q.beta));
+    }
+
+    //  Every two-phase and one-phase state found, lowest first.
+    auto all = gibbsDescent::states(thermo, in.T, in.P, in.z, opts.fugacityTol);
+    if (!vl)
+    {
+        auto pairs = gibbsDescent::liquidPairs(thermo, in.T, in.P, in.z, opts.fugacityTol);
+        //  A trial the stability test finds under the best pair is one more start.
+        for (int round = 0; round < 2 && !pairs.empty() && !stable(pairs.front().x); ++round)
+        {
+            auto more = gibbsDescent::liquidPairs(thermo, in.T, in.P, in.z,
+                                                  opts.fugacityTol, {trialY});
+            if (more.empty() || !(more.front().G < pairs.front().G)) break;
+            pairs = std::move(more);
+        }
+        all.insert(all.end(), pairs.begin(), pairs.end());
+        std::stable_sort(all.begin(), all.end(),
+                         [](const gibbsDescent::State& p, const gibbsDescent::State& q)
+                         { return p.G < q.G; });
+    }
+    if (all.empty()) return sol;
+    gibbsDescent::State s = all.front();
+    if (s.G < G - margin)
+    {
+        //  Is the lowest state an equilibrium?  Its liquid must not split, and no
+        //  vapour may form over two liquids.  If it is not, three phases lie lower:
+        //  the search's own answer stands unless it is proved higher than this one
+        //  (1e-6: what the three-phase search's tolerance leaves in G).
+        bool holds = vl || (!s.liquidLiquid && s.V >= 1.0) || stable(s.x);
+        if (holds && s.liquidLiquid)
+            holds = incipientPhase::vapour(thermo, in.T, in.P, s.x,
+                        thermo.Kvec(in.T, in.P, s.x, s.x)).S <= 1.0 + 1.0e-8;
+        if (!holds)
+        {
+            if (sol.converged && s.G < G - 1.0e-6)
+            {
+                sol.converged = false;
+                sol.regime = "VLLE flash: the state found is not the one of lowest Gibbs"
+                             " energy, and the lower one was not found -- no answer is"
+                             " published as one (" + sol.regime + ")";
+            }
+            return sol;
+        }
+        if (s.liquidLiquid)
+        {
+            const std::size_t none = static_cast<std::size_t>(-1);
+            llSplit::labelByHints(opts.llAlphaRichComp == none ? 0 : opts.llAlphaRichComp,
+                                  opts.llBetaRichComp == none ? thermo.n() - 1 : opts.llBetaRichComp,
+                                  s.V, s.x, s.y);
+            s.K.assign(thermo.n(), 1.0);
+            for (std::size_t i = 0; i < thermo.n(); ++i)
+                if (s.x[i] > 0.0) s.K[i] = s.y[i] / s.x[i];
+        }
+        const bool had = sol.converged;
+        FlashSolution r;
+        r.V_over_F = s.V; r.x = s.x; r.y = s.y; r.K = s.K;
+        r.liquidLiquid = s.liquidLiquid;
+        r.iterations = sol.iterations + s.iterations;
+        r.equilibriumResidual = s.residual;
+        r.residual  = (s.V > 0.0 && s.V < 1.0) ? std::abs(RR(in.z, s.K, s.V)) : 0.0;
+        r.converged = true;
+        r.regime = std::string(s.liquidLiquid ? "two-phase liquid (LL)"
+                             : s.V <= 0.0 ? "subcooled liquid"
+                             : s.V >= 1.0 ? "superheated vapor" : "two-phase")
+                 + (had ? " -- of lower Gibbs energy than the state the iteration found (announced)"
+                        : " -- by descent on the Gibbs energy; the iteration found no state (announced)");
+        AdvisoryLog::instance().add("solver", "info", "isothermalFlash",
+            had ? "the flash's iteration ended on a state that is not the one of lowest"
+                  " Gibbs energy; the published one comes from a descent on it."
+                : "the flash's iteration found no state; the published one comes from a"
+                  " descent on the Gibbs energy.");
+        if (opts.verbosity >= 2)
+        {
+            std::cout << "  [flash] " << r.regime << ": fraction " << std::fixed
+                      << std::setprecision(6) << r.V_over_F;
+            if (had) std::cout << " (dG/RT = " << std::scientific << std::setprecision(3)
+                               << s.G - G << " per mole of feed)";
+            std::cout << std::defaultfloat << "\n";
+        }
+        sol = std::move(r);
+    }
+
+    if (vl && opts.stableLiquidVL && sol.converged && sol.V_over_F < 1.0 - 1.0e-12
+        && !stable(sol.x))
+    {
+        const bool isNew = AdvisoryLog::instance().add("solver", "warning",
+            "flash liquid unstable",
+            "flash: the liquid of a vapour-liquid answer is not stable: it would form"
+            " two liquids, which `phaseSet VL` does not look for.  Ask for `phaseSet"
+            " VLLE;` with two liquid phases in the package");
+        if (isNew && opts.verbosity >= 1)
+            std::cout << "\n  [flash] the liquid at T = " << in.T << " K, P = " << in.P
+                      << " Pa is not stable (tm = " << std::scientific
+                      << std::setprecision(3) << tm << std::defaultfloat
+                      << "): it would form two liquids, which `phaseSet VL` does not"
+                         " look for; `phaseSet VLLE;` does.\n";
+    }
+    return sol;
+}
+
+//  C1006: a VLLE search that found nothing, asked through its narrower questions.
+static FlashSolution fromNarrower(FlashSolution sol, const FlashInput& in,
+                                  const ThermoPackage& thermo, const FlashOptions& opts)
+{
+    if (sol.converged || thermo.hasReactiveEquilibrium() || thermo.vleWorld() == "phiPhi"
+        || !thermo.hasVapourModel() || !thermo.phasesOfType("solid").empty()) return sol;
+    const auto liquids = thermo.phasesOfType("liquid");
+    if (liquids.size() < 2) return sol;
+    FlashOptions o = opts;
+    o.verbosity = 0; o.certifyLiquids = false; o.stableLiquidVL = false;
+    o.phaseSet = PhaseSet::VL;
+    const FlashSolution vl = IsothermalFlash::solveCore(in, thermo, o);
+    if (!vl.converged || !(vl.V_over_F > 0.0 && vl.V_over_F < 1.0)) return sol;
+    FlashInput drum = in;
+    drum.z = vl.x;
+    o.phaseSet = PhaseSet::LL;
+    const FlashSolution ll = IsothermalFlash::solveCore(drum, thermo, o);
+    if (!ll.converged || !ll.liquidLiquid) return sol;
+    const auto r = gibbsDescent::threePhases(thermo, in.T, in.P, in.z, vl.y, ll.x, ll.y,
+                                             opts.fugacityTol);
+    if (!r.converged) return sol;
+    for (const auto& x : {r.xA, r.xB})
+        if (solver::michelsenTPD(thermo.phase(liquids[0]), in.T, in.P, x).unstable) return sol;
+    FlashSolution s;
+    s.threePhase = true;
+    s.V_over_F   = r.betaA;                      // the packing of a three-phase answer
+    s.betaVapor  = r.betaV;
+    s.x = r.xA; s.y = r.xB; s.xVapor = r.y;
+    s.K.assign(thermo.n(), 1.0);
+    for (std::size_t i = 0; i < thermo.n(); ++i) if (s.x[i] > 0.0) s.K[i] = s.y[i] / s.x[i];
+    s.iterations = sol.iterations + vl.iterations + ll.iterations + r.iterations;
+    s.equilibriumResidual = s.residual = r.residual;
+    s.converged  = true;
+    s.regime     = "three-phase (V + L\u03b1 + L\u03b2, from the vapour-liquid answer and its"
+                   " liquid's split; the search found no state, announced)";
+    AdvisoryLog::instance().add("solver", "info", "isothermalFlash VLLE",
+        "the three-phase search found no state; the published one starts from the"
+        " vapour-liquid answer and the split of its liquid, all three phases at equal"
+        " fugacities, both liquids passing the stability test.");
+    if (opts.verbosity >= 2)
+        std::cout << "  [flash] " << s.regime << ": max |d ln f| = " << std::scientific
+                  << std::setprecision(2) << r.residual << std::defaultfloat << " after "
+                  << r.iterations << " passes.\n";
+    return s;
+}
+
 //  C655: the search, then the liquid stability certificate (see
 //  LiquidCertificate.H).  Sub-solves of the search clear the flag.
 FlashSolution
@@ -4843,6 +5084,11 @@ IsothermalFlash::solveCore(const FlashInput&    in,
                            const FlashOptions&  opts)
 {
     FlashSolution sol = solveSearch(in, thermo, opts);
+    if (opts.phaseSet == PhaseSet::VL)
+        return opts.stableLiquidVL || !sol.converged
+            ? againstDescent(std::move(sol), in, thermo, opts) : sol;
+    if (opts.phaseSet == PhaseSet::VLLE)
+        sol = fromNarrower(againstDescent(std::move(sol), in, thermo, opts), in, thermo, opts);
     if (!(opts.certifyLiquids && opts.phaseSet != PhaseSet::VL)) return sol;
     //  C655 slice 1b: an UNSTABLE verdict restarts the search from the
     //  certificate's point, at most twice, then re-certifies.

@@ -115,7 +115,7 @@ export const IONIC_STEPS: readonly LessonStep[] = [
       body: "That chapter shows what happens to a speciation diagram when the pH is fixed from outside: the charge equation is dropped, and the diagram describes a solution only if something unwritten carries the charge.",
     },
     note: "The charge numbers are the page's declaration, held to the species records of the case by a test; "
-      + "the engine's own residual of the charge balance is in the table beside the page's sums.",
+      + "the engine's own {@residual|residual} of the charge balance is in the table beside the page's sums.",
   },
   {
     n: 4,

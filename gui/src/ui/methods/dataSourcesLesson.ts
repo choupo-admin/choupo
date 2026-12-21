@@ -556,15 +556,16 @@ export const DS_STEPS: readonly LessonStep[] = [
       + "measurement behind it.  A record declares which of the three applies, and the engine reads the word.  "
       + "Example 2 reads the declaration of one measured series.",
     note: "In the engine: the origin words are the enumeration of src/core/Origin.H; the review status of a "
-      + "pair record is announced at run time by src/thermo/PairAudit.H.  Some newer records also carry a fit "
+      + "pair record is announced at run time by src/thermo/PairAudit.H.  Some newer {@nrtl|NRTL} records also carry a fit "
       + "grade, for example data/standards/parameters/NRTL/124Trimethylbenzene-2Pentanol.dat.",
   },
   {
     n: 5,
     title: "Uncertainty and the held-out deviation",
     body: "A pair is fitted to one part of a measured series and judged on the part the fit never saw.  The "
-      + "figure of merit is the average absolute deviation of the model's {@bubble-point|bubble temperature} from the held-out "
-      + "measurements, as a percentage of the measured temperature.  The fit is accepted when the deviation "
+      + "figure of merit is the {@held-out-deviation|held-out deviation}, here the percentage variant of the {@average-absolute-deviation|average absolute deviation}: the "
+      + "mean of the distances of the model's {@bubble-point|bubble temperature} from the held-out "
+      + "measurements, each divided by the measured temperature.  The fit is accepted when the deviation "
       + "does not exceed a band that is declared before the fit and derived from the uncertainty of the "
       + "measurements; a band chosen after the fit proves nothing.  The derivation of the band follows the "
       + "rule of the catalogue's curation, and Examples 3 to 5 evaluate it for one series.",
@@ -585,9 +586,9 @@ export const DS_STEPS: readonly LessonStep[] = [
       { sym: "b_{\\mathrm{raw}}", means: "the band before rounding", unit: "%" },
     ],
     derivation: [
-      { step: "A calculated temperature within the stated uncertainty of a held-out measurement cannot be told from it by the measurement.",
+      { step: "A calculated temperature within the {@measurement-uncertainty|stated uncertainty} of a held-out measurement cannot be told from it by the measurement.",
         eq: String.raw`\lvert T_{\mathrm{calc},k} - T_{\mathrm{meas},k}\rvert \le U_k` },
-      { step: "Near the pure endpoints of the series the model also carries the error of the pure-component vapour-pressure correlation, which no pair parameter can reduce.  The allowance in kelvin is the largest uncertainty of the held-out set plus the two endpoint errors.",
+      { step: "Near the pure endpoints of the series the model also carries the error of the pure-component vapour-pressure correlation, which no {@pair-parameter|pair parameter} can reduce.  The allowance in kelvin is the largest uncertainty of the held-out set plus the two endpoint errors.",
         eq: String.raw`\Delta_{\max} = U_{\max} + \delta_1 + \delta_2` },
       { step: "Divided by the mean held-out temperature and expressed in per cent, the allowance is the raw band.",
         eq: String.raw`b_{\mathrm{raw}} = 100\,\frac{\Delta_{\max}}{\overline{T}}` },

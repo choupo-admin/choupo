@@ -16,7 +16,7 @@ kpi     turbine                W_gen_kW         4.2              1e-4
 kpi     turbine                W_generated      4200             1e-4
 kpi     turbine                W_shaft          -4200            1e-4
 kpi     turbine                W_shaft_kW       -4.2             1e-4
-kpi     turbine                dS_gen           1.25055521494e-12 1e-4
+kpi     turbine                dS_gen           1.25055521494e-12 abs:1e-10
 kpi     turbine                dT               -71.2616448357   1e-4
 kpi     turbine                dT_isen          -71.2616448357   1e-4
 kpi     turbine                eta_isen         1                1e-4

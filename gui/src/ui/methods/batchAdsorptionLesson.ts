@@ -68,6 +68,9 @@ export const BATCH_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Material balance and operating line",
+    defines: [
+      { id: "batch-solute-balance", name: "Solute balance of a batch contact", terms: ["batch solute balance"] },
+    ],
     body: "The loading \\(q\\) is the mass of solute held per unit mass of adsorbent (mg/g).  "
       + "The isotherm \\(q^{*}(c)\\) is the loading in equilibrium with a liquid of "
       + "concentration \\(c\\) at one temperature; this chapter takes it as known, in one of "
@@ -75,12 +78,12 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "Freundlich, \\(q^{*} = K_F c^{n}\\).  A tank holds a volume \\(V\\) of solution at "
       + "\\(c_0\\); a mass \\(M\\) of adsorbent carrying the loading \\(q_0\\) (zero when "
       + "fresh) is added and the tank is stirred to equilibrium.  The solute lost by the liquid "
-      + "is gained by the solid.  In the plane of \\(c\\) and \\(q\\) this balance is a straight "
+      + "is gained by the solid: the batch solute balance.  In the plane of \\(c\\) and \\(q\\) this balance is a straight "
       + "line, the {@operating-line|operating line}, through the initial state \\((c_0, q_0)\\) with slope "
       + "\\(-V/M\\).  The final state lies on the operating line and on the isotherm, at their "
       + "intersection.  The intersection has a closed form for the linear isotherm and for the "
       + "Langmuir isotherm (a quadratic with one positive root); the Freundlich isotherm has "
-      + "none.  The page finds it in the same way for all three, by bisection on the residual "
+      + "none.  The page finds it in the same way for all three, by bisection on the {@residual|residual} "
       + "\\(f(c)\\) of the balance (gui/src/case/batchAdsorption.ts): \\(f\\) falls monotonically "
       + "with \\(c\\) on a rising isotherm, is positive at \\(c = 0\\) and negative at "
       + "\\(c = c_0 + M q_0/V\\), so the root is bracketed; the bracket is halved until its width "
@@ -105,11 +108,11 @@ export const BATCH_STEPS: readonly LessonStep[] = [
     formula: String.raw`\begin{aligned} f(c) &= V\,(c_0 - c) + M\,\left(q_0 - q^{*}(c)\right) = 0 \\ R &= 100\,\frac{c_0 - c}{c_0} \end{aligned}`,
     where: [
       { sym: "V", means: "volume of solution in the tank", unit: "L" },
-      { sym: "c_0", means: "concentration before the adsorbent is added", unit: "mg/L" },
+      { sym: "c_0", means: "mass concentration before the adsorbent is added", unit: "mg/L" },
       { sym: "M", means: "mass of adsorbent added", unit: "g" },
-      { sym: "q_0", means: "loading the adsorbent carries when it is added (zero when fresh)",
+      { sym: "q_0", means: "loading the adsorbent carries when it is added (zero when fresh); divided by the molar mass in g/mol it is the loading in mol/kg, the engine's unit",
         unit: "mg/g" },
-      { sym: "c", means: "concentration in the liquid at equilibrium", unit: "mg/L" },
+      { sym: "c", means: "mass concentration in the liquid at equilibrium", unit: "mg/L" },
       { sym: "q", means: "loading on the adsorbent at equilibrium", unit: "mg/g" },
       { sym: "q^{*}", means: "the isotherm: the loading in equilibrium with a concentration",
         unit: "mg/g" },
@@ -238,8 +241,8 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "countercurrent removes more than cross-current, and both more than one stage.  The "
       + "most the solid can carry is \\(q^{*}(c_0)\\), equilibrium with the feed, reached only "
       + "with an unlimited number of stages at the least dose; with a larger dose the balance, "
-      + "not the isotherm, sets \\(q_1\\).  In a laboratory or a small plant countercurrent "
-      + "contact of batches is a sequence of tanks in which the solid is carried back one tank "
+      + "not the isotherm, sets \\(q_1\\).  In a laboratory or a small plant {@countercurrent-contact|countercurrent "
+      + "contact} of batches is a sequence of tanks in which the solid is carried back one tank "
       + "after each contact.  The stages here use fresh adsorbent.",
     derivation: [
       { step: "A balance on stage k, with one solid stream of mass M entering fresh at stage N "
@@ -334,12 +337,12 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "\\ln", means: "natural logarithm" },
       { sym: "\\mathrm{Sh}", means: "Sherwood number k_L d/D_AB; 2 for a sphere in a "
         + "stagnant liquid, which is a lower bound for a stirred tank" },
-      { sym: "D_{AB}", means: "molecular diffusivity of the solute in the liquid", unit: "m²/s" },
+      { sym: "D_{AB}", means: "molecular diffusivity of the solute in the liquid", unit: "m2/s" },
       { sym: "d", means: "particle diameter", unit: "m" },
       { sym: "\\rho_p", means: "particle density: the mass of a particle over its own volume, "
         + "pores included; not the density of the solid skeleton and not the bulk "
-        + "density of a packed bed", unit: "kg/m³" },
-      { sym: "d^2", means: "the square of the diameter", unit: "m²" },
+        + "density of a packed bed", unit: "kg/m3" },
+      { sym: "d^2", means: "the square of the diameter", unit: "m2" },
     ],
     note: "With Sh fixed, k_L a is proportional to 1/d², so every time computed here scales "
       + "as d² for all three isotherms: the diameter enters only through k_L a.  This is the "
@@ -354,7 +357,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "film model sets to zero.  The mass-transfer {@biot-number|Biot number} "
       + "\\(\\mathrm{Bi} = k_L R_p/D_e\\) compares the two, with \\(R_p\\) the particle radius "
       + "and \\(D_e\\) the effective diffusivity of the solute in the pores, on the whole "
-      + "cross-section of the particle.  Glueckauf's linear-driving-force approximation "
+      + "cross-section of the particle.  Glueckauf's linear-{@driving-force|driving-force} approximation "
       + "replaces the diffusion in a sphere by a second film of coefficient \\(5 D_e/R_p\\), so "
       + "the ratio of the internal resistance to the film's is \\(\\mathrm{Bi}/5\\).  The page "
       + "evaluates Bi and Bi/5 and marks the film model as unreliable when Bi/5 exceeds 0.1, "
@@ -383,11 +386,11 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "k_L", means: "film mass-transfer coefficient", unit: "m/s" },
       { sym: "R_p", means: "particle radius, d/2", unit: "m" },
       { sym: "D_e", means: "effective diffusivity in the pores, on the whole particle "
-        + "cross-section (a declared assumption)", unit: "m²/s" },
+        + "cross-section (a {@model-assumption|declared assumption})", unit: "m2/s" },
       { sym: "k_\\mathrm{ov}", means: "overall coefficient of film and particle in series",
         unit: "m/s" },
       { sym: "\\mathrm{Sh}", means: "Sherwood number" },
-      { sym: "D_{AB}", means: "molecular diffusivity of the solute in the liquid", unit: "m²/s" },
+      { sym: "D_{AB}", means: "molecular diffusivity of the solute in the liquid", unit: "m2/s" },
     ],
     note: "In a stirred tank Sh rises with the particle diameter, and Bi with it: larger "
       + "particles are further under internal control.",
@@ -395,6 +398,9 @@ export const BATCH_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Solid-phase linear driving force: the engine's batch adsorber",
+    defines: [
+      { id: "linear-driving-force", name: "Linear driving force", terms: ["linear driving force"] },
+    ],
     body: "Choupo's engine has a batch adsorber, the unit `batchAdsorber` "
       + "(src/unitOperations/batch/BatchAdsorber.H), and it differs from the tank of this "
       + "chapter in phase, in isotherm and in rate law.  It is a closed, isothermal vessel in "
@@ -402,41 +408,41 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "{@partial-pressure|partial pressure} of each species follows from the ideal-gas law; the equilibrium "
       + "loading \\(q_i^{*}(T, p)\\) is read from the adsorbent's isotherm records, of the "
       + "types `henry` and `langmuir` (src/thermo/adsorbent/IsothermModel.cpp), competitive "
-      + "between species; and the rate is a linear driving force written in the solid, "
-      + "\\(\\mathrm{d}q_i/\\mathrm{d}t = k_i (q_i^{*} - q_i)\\).  The state integrated is the "
+      + "between species; and the rate is a linear {@driving-force|driving force} written in the solid, "
+      + "\\(\\mathrm{d}q_i/\\mathrm{d}t = k_{\\mathrm{LDF},i} (q_i^{*} - q_i)\\).  The state integrated is the "
       + "loading; the gas inventory is reconstructed at every evaluation from the constant "
       + "total of each species, so the {@component-balance|species balance} closes by construction.  The rate "
-      + "constant \\(k_i\\) is not computed from a diffusivity or a film coefficient: it is "
+      + "constant \\(k_{\\mathrm{LDF},i}\\) is not computed from a diffusivity or a film coefficient: it is "
       + "declared in the case (`operation.kLDF`) with its basis, scope and source, and a "
       + "species with an isotherm must carry a declared rate constant for the run to start.  The "
       + "engine's adsorption is gas-phase only, with Henry and Langmuir isotherms, which is why this "
       + "chapter's numbers are the page's.  The page's film model writes the driving force in the "
       + "fluid, \\(c - c^{*}(q)\\), integrates the concentration and takes the loading from "
       + "the balance.  For a linear isotherm the two rate laws are the same equation: the "
-      + "film model is a linear driving force in the solid with \\(k = \\alpha\\, k_L a\\).  For a "
+      + "film model is a linear driving force in the solid with \\(k_\\mathrm{LDF} = \\alpha\\, k_L a\\).  For a "
       + "curved isotherm they differ, because \\(c - c^{*}(q)\\) and \\(q^{*}(c) - q\\) are no "
       + "longer proportional.",
     derivation: [
       { step: "The engine's vessel: partial pressure, rate and closure for species i:",
-        eq: String.raw`p_i = \frac{n_i R_g T}{V_g}, \qquad \frac{\mathrm{d}q_i}{\mathrm{d}t} = k_i\,\left(q_i^{*} - q_i\right), \qquad n_i + m\, q_i = n_{\mathrm{tot},i}` },
+        eq: String.raw`p_i = \frac{n_i R_\mathrm{g} T}{V_g}, \qquad \frac{\mathrm{d}q_i}{\mathrm{d}t} = k_{\mathrm{LDF},i}\,\left(q_i^{*} - q_i\right), \qquad n_i + m\, q_i = n_{\mathrm{tot},i}` },
       { step: "The page's film model, with the balance −V dc = M dq and a linear isotherm "
           + "c* = q/K:",
         eq: String.raw`M\,\frac{\mathrm{d}q}{\mathrm{d}t} = V\, k_L a\left(c - \frac{q}{K}\right) = \frac{V\, k_L a}{K}\,\left(K c - q\right)` },
     ],
-    formula: String.raw`\frac{\mathrm{d}q}{\mathrm{d}t} = k\,\left(q^{*} - q\right), \qquad k = \alpha\, k_L a = \frac{V}{M K}\, k_L a`,
+    formula: String.raw`\frac{\mathrm{d}q}{\mathrm{d}t} = k_\mathrm{LDF}\,\left(q^{*} - q\right), \qquad k_\mathrm{LDF} = \alpha\, k_L a = \frac{V}{M K}\, k_L a`,
     where: [
       { sym: "p_i", means: "partial pressure of species i in the headspace", unit: "Pa" },
       { sym: "n_i", means: "amount of species i in the gas", unit: "mol" },
-      { sym: "R_g", means: "gas constant", unit: "J/(mol K)" },
+      { sym: "R_\\mathrm{g}", means: "gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "temperature of the vessel, held by the jacket", unit: "K" },
-      { sym: "V_g", means: "volume of the gas headspace", unit: "m³" },
+      { sym: "V_g", means: "volume of the gas headspace", unit: "m3" },
       { sym: "q_i", means: "loading of species i on the adsorbent", unit: "mol/kg" },
       { sym: "q_i^{*}", means: "equilibrium loading of species i at T and the partial "
         + "pressures", unit: "mol/kg" },
       { sym: "\\mathrm{d}q_i/\\mathrm{d}t", means: "rate of change of that loading",
         unit: "mol/(kg s)" },
       { sym: "\\mathrm{d}q_i", means: "change of the loading of species i", unit: "mol/kg" },
-      { sym: "k_i", means: "linear-driving-force rate constant of species i, declared in the "
+      { sym: "k_{\\mathrm{LDF},i}", means: "linear-driving-force rate constant of species i, declared in the "
         + "case", unit: "1/s" },
       { sym: "m", means: "mass of adsorbent in the vessel", unit: "kg" },
       { sym: "n_{\\mathrm{tot},i}", means: "total amount of species i, gas and adsorbed, "
@@ -444,7 +450,7 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{d}q/\\mathrm{d}t", means: "rate of change of the loading in the liquid "
         + "tank of this chapter", unit: "mg/(g s)" },
       { sym: "\\mathrm{d}q", means: "change of the loading", unit: "mg/g" },
-      { sym: "k", means: "solid-phase rate constant equivalent to the film model, linear "
+      { sym: "k_\\mathrm{LDF}", means: "solid-phase rate constant equivalent to the film model, linear "
         + "isotherm only", unit: "1/s" },
       { sym: "q^{*}", means: "the isotherm at the bulk concentration, K c", unit: "mg/g" },
     ],

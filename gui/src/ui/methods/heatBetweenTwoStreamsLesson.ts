@@ -79,7 +79,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
         eq: String.raw`Q = m\,\lambda` },
     ],
     where: [
-      { sym: "Q", means: "Duty: heat transferred from the hot stream to the cold stream.", unit: "kW" },
+      { sym: "Q", means: "Duty: heat transferred from the hot stream to the cold stream; positive: heat added to the cold stream, removed from the hot one.", unit: "kW" },
       { sym: "H_{h,\\mathrm{in}}", means: "Enthalpy flow of the hot stream at its inlet.", unit: "kW" },
       { sym: "H_{h,\\mathrm{out}}", means: "Enthalpy flow of the hot stream at its outlet.", unit: "kW" },
       { sym: "H_{c,\\mathrm{in}}", means: "Enthalpy flow of the cold stream at its inlet.", unit: "kW" },
@@ -107,17 +107,17 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       + "element per unit time is proportional to the area and to the temperature difference between the "
       + "two fluids there.  The relation defines the overall heat-transfer coefficient \\(U\\).  It is "
       + "local: \\(T_h\\), \\(T_c\\) and, in general, \\(U\\) change from one element to the next.  The "
-      + "driving force is the difference between the bulk temperatures of the two fluids at the same "
+      + "{@driving-force|driving force} is the difference between the bulk temperatures of the two fluids at the same "
       + "element of wall, not between an inlet and an outlet of one stream.  The figure shows the "
       + "element and the temperature across it: the temperature falls through the film of the hot fluid, "
       + "through the deposits and the wall, and through the film of the cold fluid.",
     formula: String.raw`dQ = U\,(T_h - T_c)\,dA`,
     where: [
       { sym: "dQ", means: "Heat crossing the element of wall per unit time.", unit: "W" },
-      { sym: "U", means: "Overall heat-transfer coefficient, referred to the area dA.", unit: "W/(m² K)" },
+      { sym: "U", means: "Overall heat-transfer coefficient, referred to the area dA.", unit: "W/(m2 K)" },
       { sym: "T_h", means: "Bulk temperature of the hot fluid at the element.", unit: "K" },
       { sym: "T_c", means: "Bulk temperature of the cold fluid at the element.", unit: "K" },
-      { sym: "dA", means: "Area of the element of wall.", unit: "m²" },
+      { sym: "dA", means: "Area of the element of wall.", unit: "m2" },
     ],
     note: "The area of a plane wall is the same on both faces.  A tube has a larger outer than inner "
       + "surface, and \\(U\\) is quoted with the surface it refers to; the product of \\(U\\) and that "
@@ -130,13 +130,13 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       { id: "overall-heat-transfer-coefficient", name: "Overall heat-transfer coefficient",
         terms: ["overall heat-transfer coefficient", "overall heat-transfer coefficients"] },
     ],
-    body: "The same heat flux crosses each layer between the two fluids, and each layer takes a share of "
+    body: "The same heat {@flux|flux} crosses each layer between the two fluids, and each layer takes a share of "
       + "the temperature difference in proportion to its resistance.  A fluid film transfers heat by "
       + "convection with a film coefficient \\(h\\); its resistance is \\(1/h\\).  A plane wall of "
       + "thickness \\(\\delta\\) and thermal conductivity \\(k\\) has the conduction resistance "
       + "\\(\\delta/k\\).  A deposit that builds up in service on a face of the wall adds a fouling "
       + "resistance \\(R_f\\), a design allowance taken from experience with the service.  The "
-      + "resistances add, and the overall heat-transfer coefficient \\(U\\) is the reciprocal of the sum of the resistances.  It follows that \\(U\\) is lower "
+      + "resistances add, and the overall heat-transfer coefficient \\(U\\) is the reciprocal of the sum of the resistances.  It follows that, for a plane wall or with every resistance referred to one surface, \\(U\\) is lower "
       + "than the lowest film coefficient, and that the largest resistance controls: raising the film "
       + "coefficient of the other side changes \\(U\\) little.  The film coefficients of gases are one to "
       + "two {@order-of-magnitude|orders of magnitude} below those of liquids in turbulent flow, and those of condensing steam "
@@ -159,23 +159,23 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
         eq: String.raw`q = U\,(T_h - T_c) = h_h\,(T_h - T_{w,h}), \qquad \frac{T_h - T_{w,h}}{T_h - T_c} = \frac{U}{h_h}` },
     ],
     where: [
-      { sym: "h_h", means: "Film coefficient of the hot fluid.", unit: "W/(m² K)" },
-      { sym: "h_c", means: "Film coefficient of the cold fluid.", unit: "W/(m² K)" },
-      { sym: "R_{f,h}", means: "Fouling resistance on the hot face of the wall.", unit: "m² K/W" },
-      { sym: "R_{f,c}", means: "Fouling resistance on the cold face of the wall.", unit: "m² K/W" },
+      { sym: "h_h", means: "Film coefficient of the hot fluid.", unit: "W/(m2 K)" },
+      { sym: "h_c", means: "Film coefficient of the cold fluid.", unit: "W/(m2 K)" },
+      { sym: "R_{f,h}", means: "Fouling resistance on the hot face of the wall.", unit: "m2 K/W" },
+      { sym: "R_{f,c}", means: "Fouling resistance on the cold face of the wall.", unit: "m2 K/W" },
       { sym: "\\delta", means: "Thickness of a plane wall.", unit: "m" },
       { sym: "k", means: "Thermal conductivity of the wall.", unit: "W/(m K)" },
-      { sym: "U_o", means: "Overall coefficient referred to the outer surface of the tube.", unit: "W/(m² K)" },
-      { sym: "U_i", means: "Overall coefficient referred to the inner surface of the tube.", unit: "W/(m² K)" },
-      { sym: "h_o", means: "Film coefficient of the fluid outside the tube.", unit: "W/(m² K)" },
-      { sym: "h_i", means: "Film coefficient of the fluid inside the tube.", unit: "W/(m² K)" },
-      { sym: "R_{f,o}", means: "Fouling resistance on the outer surface of the tube.", unit: "m² K/W" },
-      { sym: "R_{f,i}", means: "Fouling resistance on the inner surface of the tube.", unit: "m² K/W" },
+      { sym: "U_o", means: "Overall coefficient referred to the outer surface of the tube.", unit: "W/(m2 K)" },
+      { sym: "U_i", means: "Overall coefficient referred to the inner surface of the tube.", unit: "W/(m2 K)" },
+      { sym: "h_o", means: "Film coefficient of the fluid outside the tube.", unit: "W/(m2 K)" },
+      { sym: "h_i", means: "Film coefficient of the fluid inside the tube.", unit: "W/(m2 K)" },
+      { sym: "R_{f,o}", means: "Fouling resistance on the outer surface of the tube.", unit: "m2 K/W" },
+      { sym: "R_{f,i}", means: "Fouling resistance on the inner surface of the tube.", unit: "m2 K/W" },
       { sym: "r_o", means: "Outer radius of the tube.", unit: "m" },
       { sym: "r_i", means: "Inner radius of the tube.", unit: "m" },
-      { sym: "A_o", means: "Outer surface of the tubes.", unit: "m²" },
-      { sym: "A_i", means: "Inner surface of the tubes.", unit: "m²" },
-      { sym: "q", means: "Heat flux at the element of wall.", unit: "W/m²" },
+      { sym: "A_o", means: "Outer surface of the tubes.", unit: "m2" },
+      { sym: "A_i", means: "Inner surface of the tubes.", unit: "m2" },
+      { sym: "q", means: "Heat flux at the element of wall.", unit: "W/m2" },
       { sym: "T_{w,h}", means: "Temperature of the hot face of the wall (or of the deposit on it).", unit: "K" },
     ],
     note: "A clean exchanger transfers more than its design duty; the fouling allowance is the margin "
@@ -213,7 +213,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
     ],
     where: [
       { sym: "\\Delta T", means: "Local temperature difference between the hot and the cold fluid.", unit: "K" },
-      { sym: "A", means: "Heat-transfer area, measured from the end at which the hot stream enters.", unit: "m²" },
+      { sym: "A", means: "Heat-transfer area, measured from the end at which the hot stream enters.", unit: "m2" },
       { sym: "dT_h", means: "Change of the hot-stream temperature across the element.", unit: "K" },
       { sym: "dT_c", means: "Change of the cold-stream temperature across the element.", unit: "K" },
       { sym: "\\Delta T_1", means: "Temperature difference at the end at which the hot stream enters.", unit: "K" },
@@ -231,7 +231,7 @@ export const TWO_STREAMS_STEPS: readonly LessonStep[] = [
       + "counter-current flow is multiplied by a correction factor \\(F\\) below one.  When the area "
       + "is given and the outlets are unknown (rating), the same integral is written without the "
       + "outlet temperatures: the effectiveness, the duty as a fraction of the duty of an exchanger of "
-      + "infinite area, is a function of the number of transfer units and of the ratio of the heat "
+      + "infinite area, is a function of the {@number-of-transfer-units|number of transfer units} and of the ratio of the heat "
       + "capacity rates.  The two forms contain the same three relations and give the same answer.  "
       + "Where \\(U\\) or a heat capacity varies strongly along the exchanger, as when a stream "
       + "changes phase over part of the area, neither form applies to the whole: the exchanger is "

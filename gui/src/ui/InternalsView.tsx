@@ -31,6 +31,9 @@ License
   "entrails", opened in a new tab by double-clicking the unit on the parent
   flowsheet.  TYPE-AWARE tabs (one drill, then switch freely -- no pre-click
   menu):
+    Column     -- (columns, first) the whole column system as one drawing:
+                  condenser, drum or decanter, reboiler, utilities and every
+                  stream between them, with their table (C589)
     Profiles   -- the stage / axial profile (column T, x_i/y_i, L/V vs stage)
     Reactions  -- (reactors) the reaction(s): equation, stoichiometry, kinetics,
                   + what the run achieved (k, conversion, extent, Damköhler)
@@ -58,6 +61,8 @@ import { ProfilePlot } from "./plotting/ProfilePlot.js";
 import { ExpiredTabPanel } from "./ExpiredTabPanel.js";
 import { formatSig } from "../state/displayUnits.js";
 import { SortTh, useSortable } from "./SortableTable.js";
+import { ColumnPage } from "./ColumnPage.js";
+import { hasColumnPage, type ColumnPageInput } from "../case/columnPage.js";
 import { UnitStreamsTable } from "./UnitStreamsTable.js";
 import { WhatIfTab } from "./WhatIfTab.js";
 import { focusKey } from "./unitFocus.js";
@@ -69,7 +74,7 @@ interface ReactionDef {
   kinetics?: { type?: string; A?: number; Ea?: number; [k: string]: unknown };
 }
 
-interface Stash {
+interface Stash extends Pick<ColumnPageInput, "ports" | "columnParts" | "utilities" | "componentMolarMass"> {
   name: string; type: string; model: string;
   unit: Record<string, unknown>;
   operation: Record<string, unknown>;
@@ -115,7 +120,8 @@ export function InternalsView() {
   const hasProfile = !!s.profile;
   const reactions = s.reactions && Object.keys(s.reactions).length > 0 ? s.reactions : null;
   const isReactor = REACTOR_TYPES.has(s.type) && !!reactions;
-  const def = hasProfile ? "profiles" : isReactor ? "reactions" : "streams";
+  const isColumn = hasColumnPage(s.type);
+  const def = isColumn ? "column" : hasProfile ? "profiles" : isReactor ? "reactions" : "streams";
   const model = modelSection(s.type);
   const theory = theoryLink(s.type);
   const accepts = acceptanceOf(s.type);
@@ -147,6 +153,7 @@ export function InternalsView() {
 
       <Tabs defaultValue={def} keepMounted={false} style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column" }}>
         <Tabs.List px="md">
+          {isColumn && <Tabs.Tab value="column">Column</Tabs.Tab>}
           {hasProfile && <Tabs.Tab value="profiles">Profiles</Tabs.Tab>}
           {isReactor && <Tabs.Tab value="reactions">Reactions</Tabs.Tab>}
           <Tabs.Tab value="streams">Streams</Tabs.Tab>
@@ -155,6 +162,12 @@ export function InternalsView() {
           {(model || theory) && <Tabs.Tab value="model">Model</Tabs.Tab>}
           <Tabs.Tab value="whatif">What-if</Tabs.Tab>
         </Tabs.List>
+
+        {isColumn && (
+          <Tabs.Panel value="column" style={{ flex: 1, minHeight: 0 }}>
+            <ColumnPage input={s} part={new URLSearchParams(window.location.search).get("part")} />
+          </Tabs.Panel>
+        )}
 
         {hasProfile && (
           <Tabs.Panel value="profiles" style={{ flex: 1, minHeight: 0 }}>

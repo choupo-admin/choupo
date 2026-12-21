@@ -64,7 +64,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
     body: "The normal boiling point \\(T_{\\mathrm{b}}\\) of a pure liquid is the temperature at which its "
       + "{@vapour-pressure|vapour pressure} equals the standard atmosphere \\(P_{\\mathrm{atm}} = 101\\,325\\ \\mathrm{Pa}\\).  "
       + "A record that declares \\(T_{\\mathrm{b}}\\) and also a correlation \\(P_{\\mathrm{sat}}(T)\\) states "
-      + "one fact twice, and the two statements agree when the residual \\(r\\) vanishes.  The identity is the "
+      + "one fact twice, and the two statements agree when the {@residual|residual} \\(r\\) vanishes.  The identity is the "
       + "definition of \\(T_{\\mathrm{b}}\\), so no second database and no measurement enters; the record is "
       + "examined against itself.  A non-zero \\(r\\) shows that one of the two statements is wrong and does not "
       + "show which.  The table marks a rung in bold when \\(|r|\\) exceeds 2 per cent, a convention of this "
@@ -99,7 +99,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta H_{\\mathrm{vap}}", means: "molar {@latent-heat|enthalpy of vaporisation}", unit: "J/mol" },
       { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
       { sym: "\\delta T", means: "declared T_b minus the temperature at which the correlation gives P_atm", unit: "K" },
-      { sym: "\\Delta V", means: "molar volume of the {@saturation|saturated vapour} minus that of the saturated liquid", unit: "m³/mol" },
+      { sym: "\\Delta V", means: "molar volume of the {@saturation|saturated vapour} minus that of the saturated liquid", unit: "m3/mol" },
     ],
     derivation: [
       { step: "Clapeyron equation for the saturated pure liquid, with the molar volume change of vaporisation",
@@ -143,11 +143,14 @@ export const TRUST_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Activity coefficients from measured equilibrium",
+    defines: [
+      { id: "activity-coefficient-from-data", name: "Activity coefficient from measured equilibrium", terms: ["activity coefficient from measured equilibrium", "activity coefficients from measured equilibrium"] },
+    ],
     body: "For a binary at constant pressure \\(P\\), a measured set gives, at each point, the liquid mole fraction "
       + "\\(x_1\\), the vapour mole fraction \\(y_1\\) and the temperature \\(T\\).  With the vapour taken as an "
       + "ideal gas and the {@poynting-factor|Poynting factor} and the {@fugacity|fugacity} coefficients of the textbook equation of "
       + "equilibrium set to 1 (modified {@raoult-law|Raoult's law}), each {@activity-coefficient|activity coefficient} follows directly from the data "
-      + "without a model of the liquid.  The textbook relation retains the fugacity coefficients of the "
+      + "without a model of the liquid: an activity coefficient from measured equilibrium.  The textbook relation retains the fugacity coefficients of the "
       + "vapour and of the saturated liquid and a Poynting correction; the engine's leg omits them, and the "
       + "approximation is the better the lower the pressure.  The vapour pressure \\(P_i^{\\mathrm{sat}}(T)\\) is "
       + "the record's own correlation at the measured temperature of the point, so an error of the "
@@ -168,7 +171,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
   },
   {
     n: 5,
-    title: "Gibbs-Duhem equation",
+    title: "Gibbs-Duhem constraint on measured activity coefficients",
     body: "The activity coefficients of the two components of a liquid are {@partial-molar-property|partial molar quantities} of one "
       + "function, \\(g^E\\), and cannot vary independently.  The relation between their changes is the "
       + "{@gibbs-duhem|Gibbs-Duhem} equation; at constant temperature and pressure it reduces to a single constraint on the "
@@ -185,7 +188,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
       { sym: "g^{E}", means: "molar excess Gibbs energy of the liquid", unit: "J/mol" },
       { sym: "\\gamma_1", means: "activity coefficient of component 1 in the liquid", unit: "-" },
       { sym: "\\gamma_2", means: "activity coefficient of component 2 in the liquid", unit: "-" },
-      { sym: "V^{E}", means: "molar excess volume of the liquid", unit: "m³/mol" },
+      { sym: "V^{E}", means: "molar excess volume of the liquid", unit: "m3/mol" },
       { sym: "H^{E}", means: "molar excess enthalpy of the liquid", unit: "J/mol" },
       { sym: "\\varepsilon", means: "Gibbs-Duhem residual at constant T and P; zero for consistent data", unit: "-" },
       { sym: "x_1", means: "liquid mole fraction of component 1", unit: "mol/mol" },
@@ -206,6 +209,9 @@ export const TRUST_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Area test of Herington",
+    defines: [
+      { id: "herington-area-test", name: "Herington's area test", terms: ["Herington's area test", "area test of Herington", "area test"] },
+    ],
     body: "Integrating the result of section 5 over the whole composition range, with \\(g^E = 0\\) at both "
       + "pure ends, gives the area test: \\(\\int_0^1 \\ln(\\gamma_1/\\gamma_2)\\,\\mathrm{d}x_1 = 0\\), so the "
       + "area of \\(\\ln(\\gamma_1/\\gamma_2)\\) above zero and below zero are equal for an isothermal set.  "

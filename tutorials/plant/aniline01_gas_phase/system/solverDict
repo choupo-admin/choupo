@@ -13,5 +13,5 @@
 \*---------------------------------------------------------------------------*/
 tearStreams        ( recycleGas );
 recycleSolver       Newton;
-recycleTol          1e-7;
+recycleTol          1e-10;
 recycleMaxIter      100;

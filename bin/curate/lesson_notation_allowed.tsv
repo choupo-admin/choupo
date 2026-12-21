@@ -1,0 +1,16 @@
+# lesson_notation_allowed.tsv -- violations of the notation rules that are DECISIONS, not debt (C722).
+# Hand-written (never rewritten by --write).  A row that matches nothing any more FAILS the gate.
+# module<TAB>rule<TAB>symbol<TAB>reason
+cosmoSacTheoryLesson	G1	R	source unit: R in kcal/(mol K), the unit of the fitted COSMO-SAC constants (design N3; the gloss names whose unit it is)
+knowKLesson	G8	C_{\mathrm{OH},0} [unit]	source unit: mol/cm3, the unit of the kinetic tables the chapter reads (design N4)
+knowKLesson	G8	C_{\mathrm{H}_2,0} [unit]	source unit: mol/cm3, the unit of the kinetic tables the chapter reads (design N4)
+knowKLesson	G8	C_{\mathrm{H}_2} [unit]	source unit: mol/cm3, the unit of the kinetic tables the chapter reads (design N4)
+knowKLesson	G8	C_{\mathrm{OH}} [unit]	source unit: mol/cm3, the unit of the kinetic tables the chapter reads (design N4)
+knowKLesson	G8	C_{i} [unit]	source unit: mol/cm3, the unit of the kinetic tables the chapter reads (design N4)
+linearAlgebraLesson	PARSE	1 entries	LA_GLOSSARY is built by a helper from the steps' own glossaries at load time; its entries are the steps' entries, read there
+methaneAssemblyLesson	G1	R	source unit: cal/(mol K), the unit of the mechanism file's E_a in cal/mol (design N3)
+openMolecularToolsLesson	G5	S	the statistical-mechanics source's letter for the molar entropy (S, S_t, S_r, S_v in J/(mol K); design N2, Reference shelf)
+stagesToHardwareLesson	PLACE	-	its tool stages-to-hardware has registry status "planned" (being finished 2026-12-19); the table places the module by hand in unit-operations/separations/distillation; delete this row when the tool joins the tree
+utilitiesHeatLesson	G4	h_{\mathrm{L}}	source basis: the specific enthalpy the reference equation of water prints, per kilogram (steam tables are on a mass basis; design N2 exception of the steam chapters)
+utilitiesHeatLesson	G4	h_{\mathrm{V}}	source basis: the specific enthalpy the reference equation of water prints, per kilogram (steam tables are on a mass basis; design N2 exception of the steam chapters)
+utilitiesHeatLesson	G4	\Delta h_{\mathrm{vap}}	source basis: the specific latent heat from the reference equation of water, per kilogram (steam tables are on a mass basis; design N2 exception of the steam chapters)

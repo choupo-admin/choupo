@@ -231,6 +231,13 @@ struct FlashOptions
     // tests are what they were, byte for byte.
     std::vector<sVector> extraLiquidTrials;
 
+    // VL (C1002): the FINAL answer of a unit is held against a descent on the Gibbs
+    // energy (GibbsDescent.H): a lower state replaces it, announced, and a liquid
+    // that would split in two is warned about (`phaseSet VLLE;` looks for it).
+    // False in the struct, so the inner flashes of a loop run the descent only when
+    // their own iteration finds no state; `readOptions` sets it for VL.
+    bool             stableLiquidVL = false;
+
     // Optional sink for the per-iteration composition residual |Δx|.
     // The unit-op layer wires this to UnitOperation::recordResidual so
     // the GUI's convergence plot can show the outer-loop history.

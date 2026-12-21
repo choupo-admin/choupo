@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   heatPumpCycle -- the chapter "How a heat pump works" (tool id `heat-pump-cycle`,
-  C776 slice A1).  Defects caught:
+  C776 slices A1-A3).  Defects caught:
     (a) a result number typed in the prose; the steps out of order or the mechanism
         not first (decision 8);
     (b) the facts reading anything but the recorded native runs: the work, the duties,
@@ -29,48 +29,26 @@
     (e) the wiring: the entry exists, is planned and mounted.
 \*---------------------------------------------------------------------------*/
 
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { createElement, type FC } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
-import { extractStructured } from "../src/adapters/WasmAdapter.js";
-import type { RunResult } from "../src/adapters/SolverAdapter.js";
-import type { CaseFiles } from "../src/case/types.js";
 import { carnotCooling, carnotHeating, copValue } from "../src/ui/methods/copArithmetic.js";
-import { HeatPumpCycleTool, heatPumpBlocks } from "../src/ui/methods/HeatPumpCycleTool.js";
+import { HeatPumpCycleTool, heatPumpBlocks, type HeatPumpRuns } from "../src/ui/methods/HeatPumpCycleTool.js";
 import {
   COND_ROW, EVAP_ROW, VALVE, boundaryResidual, carnot, carnotFraction, cops, energy, evaporatorFromProperties, kpi,
   leverRule, loopSum, saturationRow, state,
 } from "../src/ui/methods/heatPumpCycleFacts.js";
 import { HEATPUMP_LIMITS, HEATPUMP_OPENING, HEATPUMP_STEPS } from "../src/ui/methods/heatPumpCycleLesson.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
+import { CYCLE, DOME, RECORDED_RUNS } from "./heatPumpFixtures.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { coilKW, workKW } from "../src/ui/methods/notVillainFacts.js";
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-type Fixture = { exit: number; result?: unknown; files: Record<string, string> };
-
-function run(name: string): RunResult {
-  const fx = JSON.parse(readFileSync(join(HERE, "fixtures", name), "utf-8")) as Fixture;
-  expect(fx.exit).toBe(0);
-  const log = `<<<Choupo:result-begin>>>\n${JSON.stringify(fx.result)}\n<<<Choupo:result-end>>>`;
-  const ex = extractStructured(log, { thermoPackage: {}, controlDict: {}, flowsheet: { units: [
-    { in: "liquidHP", outputs: ["twoPhaseLP"] }, { in: "twoPhaseLP", outputs: ["vapourLP"] },
-    { in: "vapourLP", outputs: ["vapourHP"] }, { in: "vapourHP", outputs: ["liquidHP"] }] } } as unknown as CaseFiles);
-  const reportFiles: Record<string, string> = {}, csvFiles: Record<string, string> = {};
-  for (const [k, v] of Object.entries(fx.files)) (k.startsWith("reports/") ? reportFiles : csvFiles)[k] = v;
-  return { status: "done", log: "", ...ex, reportFiles, csvFiles } as unknown as RunResult;
-}
-const CYCLE = run("c776_heatpump_base.json");
-const DOME = run("c776_heatpump_dome.json");
-
 describe("(a) the chapter as data", () => {
-  it("five steps, the mechanism first, with limits and an opening, and no digit of a run in the prose", () => {
-    expect(HEATPUMP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5]);
+  it("eleven steps, the mechanism first, with limits and an opening, and no digit of a run in the prose", () => {
+    expect(HEATPUMP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     expect(HEATPUMP_STEPS[0]!.title).toMatch(/boils cold and condenses hot/);
     expect(HEATPUMP_LIMITS.length).toBeGreaterThan(2);
     expect(HEATPUMP_OPENING.length).toBeGreaterThan(200);
@@ -83,8 +61,10 @@ describe("(a) the chapter as data", () => {
     expect(ids).toEqual(["coefficient-of-performance", "heat-pump", "temperature-lift", "throttling", "vapour-compression-cycle"]);
   });
   it("the blocks follow the steps", () => {
-    const b = heatPumpBlocks({ mechanism: "a", devices: "b", energy: "c", cop: "d", carnot: "e" });
-    expect(b.map((x) => x.title)).toEqual(HEATPUMP_STEPS.map((s) => s.title));
+    const parts = Object.fromEntries(["mechanism", "devices", "energy", "cop", "carnot", "ts", "ph", "exergy", "utility", "fluid", "splitter", "problems"].map((k) => [k, k])) as never;
+    const b = heatPumpBlocks(parts);
+    expect(b.slice(0, 11).map((x) => x.title)).toEqual(HEATPUMP_STEPS.map((s) => s.title));
+    expect(b[11]!.title).toBe("Open problems");
   });
 });
 
@@ -148,7 +128,7 @@ describe("(d) one quantity, one value", () => {
   });
   const html = renderToStaticMarkup(
     createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" },
-      createElement(HeatPumpCycleTool as FC<{ result?: RunResult | null; dome?: RunResult | null }>, { result: CYCLE, dome: DOME }))));
+      createElement(HeatPumpCycleTool as FC<{ runs?: HeatPumpRuns }>, { runs: RECORDED_RUNS }))));
   it("the opening and the cards show the same COP text", () => {
     const text = (n: number) => String(Number(n.toPrecision(4)));
     const c = cops(energy(CYCLE));
@@ -159,9 +139,9 @@ describe("(d) one quantity, one value", () => {
 });
 
 describe("(e) the wiring", () => {
-  it("the entry exists, is planned, and the tool carries the Theory section it names", () => {
+  it("the entry is live and the tool carries the Theory section it names", () => {
     const t = METHOD_TOOLS.find((m) => m.id === "heat-pump-cycle");
-    expect(t?.status).toBe("planned");
+    expect(t?.status).toBe("live");
     expect(t?.theory).toBe("sec:heat-pump-cycle");
   });
 });

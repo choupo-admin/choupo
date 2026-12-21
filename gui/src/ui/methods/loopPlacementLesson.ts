@@ -128,7 +128,7 @@ export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{d}h/\\mathrm{d}t", means: "the rate of change of the level", unit: "m/s" },
       { sym: "\\mathrm{d}h", means: "a small change of the level", unit: "m" },
       { sym: "\\mathrm{d}t", means: "a small interval of time", unit: "s" },
-      { sym: "v", means: "the liquid's molar volume (a mean for the mixture)",
+      { sym: "v", means: "the volume of one kmol of the liquid (a mean for the mixture), because the flows are in kmol/s; per mole it is a thousandth of this number",
         unit: "m3/kmol" },
       { sym: "F_\\mathrm{in}", means: "the molar feed rate", unit: "kmol/s" },
       { sym: "F_\\mathrm{out}", means: "the molar outflow", unit: "kmol/s" },
@@ -181,6 +181,10 @@ export const LOOP_PLACEMENT_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Relative gain array",
+    defines: [
+      { id: "relative-gain-array", name: "Relative gain array",
+        terms: ["relative gain array", "relative gain", "relative gains", "RGA"] },
+    ],
     body: "Bristol's array compares each gain with the gain the same pairing "
       + "has once the other loop is closed, and needs only the gain matrix. "
       + "Pairings are chosen with positive relative gains as close to one as "

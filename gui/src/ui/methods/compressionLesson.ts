@@ -124,20 +124,23 @@ export const COMPRESSION_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Isentropic work and head",
-    body: "The reference path of an uncooled compressor is adiabatic and reversible: the entropy of the "
+    defines: [
+      { id: "isentropic-temperature-exponent", name: "Isentropic temperature exponent", terms: ["isentropic temperature exponent"] },
+    ],
+    body: "The reference path of an uncooled compressor is adiabatic and reversible: the {@entropy|entropy} of the "
       + "gas is constant from the suction state to the discharge pressure.  Its end temperature "
       + "\\(T_{2s}\\) is defined by the first relation below and its work by the second.  The flowsheet "
       + "unit evaluates both on the property package: the entropy \\(s_1\\) and enthalpy \\(h_1\\) of the "
       + "suction are those of the vapour root at the overall composition, \\(T_{2s}\\) is found by a "
       + "one-dimensional solve of \\(s(T, P_2) = s_1\\), and \\(w_s\\) is an enthalpy difference.  "
       + "The unit works per mole, in J/mol; divided by the molar mass the same quantity is the isentropic "
-      + "head in J/kg.  No heat-capacity ratio enters: the exponent of an ideal-gas isentrope with "
+      + "head in J/kg.  The third relation defines the isentropic temperature exponent \\(a\\).  No heat-capacity ratio enters: the exponent of an ideal-gas isentrope with "
       + "\\(k\\) = 1.3 is used only as the starting guess of the solve.",
     formula: String.raw`s(T_{2s}, P_2) = s(T_1, P_1) = s_1,\qquad
 w_s = h(T_{2s}, P_2) - h_1,\qquad
 a = \frac{\ln(T_{2s}/T_1)}{\ln r},\qquad r = \frac{P_2}{P_1}`,
     where: [
-      { sym: "s", means: "The specific entropy of the gas as the property package evaluates it "
+      { sym: "s", means: "The molar entropy of the gas as the property package evaluates it "
         + "(ideal-gas part plus the departure of the vapour model).", unit: "J/(mol K)" },
       { sym: "T_{2s}", means: "The isentropic discharge temperature: the temperature at the discharge "
         + "pressure of a gas that kept the entropy of the suction state.  KPI T_out_isen of the unit.",
@@ -145,12 +148,12 @@ a = \frac{\ln(T_{2s}/T_1)}{\ln r},\qquad r = \frac{P_2}{P_1}`,
       { sym: "P_2", means: "The absolute pressure at the discharge.", unit: "Pa" },
       { sym: "T_1", means: "The absolute temperature at the suction.", unit: "K" },
       { sym: "P_1", means: "The absolute pressure at the suction.", unit: "Pa" },
-      { sym: "s_1", means: "The specific entropy of the suction state.", unit: "J/(mol K)" },
+      { sym: "s_1", means: "The molar entropy of the suction state.", unit: "J/(mol K)" },
       { sym: "w_s", means: "The isentropic work per mole of gas; over the molar mass, the isentropic "
         + "head.  KPI W_isen of the unit is this work times the molar flow.", unit: "J/mol" },
-      { sym: "h", means: "The specific enthalpy of the gas as the property package evaluates it.",
+      { sym: "h", means: "The molar enthalpy of the gas as the property package evaluates it.",
         unit: "J/mol" },
-      { sym: "h_1", means: "The specific enthalpy of the suction state.", unit: "J/mol" },
+      { sym: "h_1", means: "The molar enthalpy of the suction state.", unit: "J/mol" },
       { sym: "a", means: "The temperature exponent of the isentropic path between the two pressures, "
         + "defined by its end temperatures (Brown 2005, Eq 2.76, p.38).  For an ideal gas of constant "
         + "heat-capacity ratio it equals (k - 1)/k." },
@@ -159,8 +162,7 @@ a = \frac{\ln(T_{2s}/T_1)}{\ln r},\qquad r = \frac{P_2}{P_1}`,
         + "pressure and at constant volume, taken as constant." },
       { sym: "H_\\mathrm{a}", means: "The isentropic (adiabatic) head: the work per kilogram of the "
         + "reversible adiabatic path between the two pressures.", unit: "J/kg" },
-      { sym: "R_s", means: "The specific gas constant: the universal constant, 8314.462618 J/(kmol K) "
-        + "in the engine, over the molar mass of the gas.", unit: "J/(kg K)" },
+      { sym: "R_s", means: "The specific gas constant: the gas constant over the molar mass of the gas.", unit: "J/(kg K)" },
       { sym: "k_\\mathrm{eff}", means: "The constant heat-capacity ratio that would give the exponent "
         + "a; a comparison with tabulated values, used in no relation of the engine." },
     ],
@@ -189,7 +191,7 @@ H_\mathrm{a} = R_s T_1\,\frac{k}{k-1}\left(r^{(k-1)/k} - 1\right)` },
       + "by the efficiency; the machine is adiabatic, so all of that work is the enthalpy rise of the "
       + "gas, and the discharge temperature is the temperature at which the package's enthalpy at "
       + "\\(P_2\\) equals \\(h_2\\).  With the shaft power declared instead, the same three relations "
-      + "are solved for the discharge pressure.  The unit also reports the entropy generated, "
+      + "are solved for the discharge pressure.  The unit also reports the {@entropy-generation|entropy generated}, "
       + "\\(s(T_2, P_2) - s_1\\), which is zero only at \\(\\eta_s = 1\\).",
     formula: String.raw`\eta_s = \frac{w_s}{w},\qquad
 h_2 = h_1 + \frac{w_s}{\eta_s},\qquad
@@ -199,7 +201,7 @@ W = \dot n\,(h_2 - h_1)`,
       { sym: "\\eta_s", means: "The isentropic (adiabatic) efficiency: the isentropic work over the "
         + "actual work between the same pressures.  The unit's declared eta; between 0 and 1." },
       { sym: "w", means: "The work actually delivered to the gas, per mole.", unit: "J/mol" },
-      { sym: "h_2", means: "The specific enthalpy of the gas at the discharge.", unit: "J/mol" },
+      { sym: "h_2", means: "The molar enthalpy of the gas at the discharge.", unit: "J/mol" },
       { sym: "T_2", means: "The discharge temperature, before any cooling.", unit: "K" },
       { sym: "W", means: "The shaft power of the unit (KPI W_shaft).  The unit adds no mechanical "
         + "loss: the declared efficiency is the only loss it carries.", unit: "W" },
@@ -241,7 +243,7 @@ W_\mathrm{shaft} = W_\mathrm{gas}\,(1+f_\mathrm{m})`,
       { sym: "H_\\mathrm{p}", means: "The polytropic head: the work the gas receives per kilogram "
         + "along a path of constant polytropic efficiency.  The sheet prints it as stageN_head.",
         unit: "J/kg" },
-      { sym: "Z", means: "The compressibility factor of the gas, P v = Z R_s T; in the head, its mean "
+      { sym: "Z", means: "The {@compressibility-factor|compressibility factor} of the gas, P v = Z R_s T; in the head, its mean "
         + "over the section (the section on real-gas effects).  Sheet key stageN_Zavg." },
       { sym: "n", means: "The polytropic exponent of the path.  Sheet key stageN_n; 1.6090244 for "
         + "each section of the reference service." },
@@ -344,7 +346,7 @@ r_\mathrm{max}=\left(\frac{T_\mathrm{lim}}{T_1}\right)^{n/(n-1)},
       + "stageN_dhCheck.  The two are equal for an ideal gas of constant heat capacity; their difference "
       + "measures what the closed form loses to the variation of the heat capacity and of \\(Z\\) along "
       + "the path.  When it exceeds 5 % in the first section the run prints a warning.",
-    formula: String.raw`Z = \frac{P\,M}{\rho\,R_\mathrm{u}\,T},\qquad
+    formula: String.raw`Z = \frac{P\,M}{\rho\,R_\mathrm{g}\,T},\qquad
 Z = \frac{Z_1 + Z_2}{2}\ \text{in}\ H_\mathrm{p},\qquad
 \delta_h = \frac{W_\mathrm{gas} - \dot n\,\left[h(T_2,P_2) - h_1\right]}{\dot n\,\left[h(T_2,P_2) - h_1\right]}`,
     where: [
@@ -353,8 +355,8 @@ Z = \frac{Z_1 + Z_2}{2}\ \text{in}\ H_\mathrm{p},\qquad
       { sym: "M", means: "The molar mass of the gas mixture.", unit: "kg/kmol" },
       { sym: "\\rho", means: "The mass density of the vapour from the property package at that "
         + "state.", unit: "kg/m3" },
-      { sym: "R_\\mathrm{u}", means: "The universal gas constant, 8314.462618 J/(kmol K).",
-        unit: "J/(kmol K)" },
+      { sym: "R_\\mathrm{g}", means: "The gas constant, 8.314462618 J/(mol K); with the molar mass in kg/kmol the engine uses it as 8314.462618 J/(kmol K).",
+        unit: "J/(mol K)" },
       { sym: "T", means: "The absolute temperature of that state.", unit: "K" },
       { sym: "Z_1", means: "The compressibility at the suction state of the section." },
       { sym: "Z_2", means: "The compressibility at the discharge pressure and the polytropic "
@@ -368,6 +370,13 @@ Z = \frac{Z_1 + Z_2}{2}\ \text{in}\ H_\mathrm{p},\qquad
       + "degrade near the {@critical-point|critical point}.  The intercoolers are single-phase coolers in this design: a "
       + "gas that condenses between sections needs a separator at each cooler, which the sheet states "
       + "it has not tested.",
+    leadsTo: {
+      tool: "thermo-experiments",
+      toolLabel: "Experiments in thermodynamics",
+      stepTitle: "The piston and its two balances",
+      body: "The experiment compresses one mole of gas under a piston suddenly, in lots or reversibly, and reads the "
+        + "temperature, the work and the entropy generated of each path on the engine.",
+    },
   },
   {
     n: 8,

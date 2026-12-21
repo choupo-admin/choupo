@@ -117,7 +117,7 @@ p_v &= \frac{Y\, P}{M_v / M_c + Y}
 \end{aligned}`,
     where: [
       { sym: "Y", means: "Humidity ratio: mass of condensable vapour per unit mass of dry carrier "
-        + "gas.  (The absorption chapters use the same letter for a solute mole ratio.)",
+        + "gas.  (The absorption chapters use the same letter for a {@mole-ratio|solute mole ratio}.)",
         unit: "kg vapour / kg dry gas" },
       { sym: "M_v", means: "Molar mass of the condensable, from its component record.", unit: "g/mol" },
       { sym: "M_c", means: "Molar mass of the carrier gas, from its component record.", unit: "g/mol" },
@@ -148,7 +148,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
 \end{aligned}`,
     where: [
       { sym: "\\varphi", means: "Relative humidity, a fraction; the controls and the engine's "
-        + "report give it in per cent.", unit: "dimensionless" },
+        + "report give it in per cent.", unit: "-" },
       { sym: "P_\\mathrm{sat}", means: "Saturation (vapour) pressure of the pure condensable at T.  "
         + "A property of the condensable alone: it does not depend on the total pressure.",
         unit: "Pa" },
@@ -194,9 +194,10 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "relation found by bisection between the dew point and the dry-bulb temperature, with the "
       + "latent heat \\(\\lambda\\) and both heat capacities evaluated at \\(T_\\mathrm{as}\\), and with "
       + "the humid heat \\(c_s\\) taken at the saturated end, \\(Y_\\mathrm{sat}(T_\\mathrm{as})\\).  The "
-      + "textbook balance takes the humid heat of the entering gas, at \\(Y\\).  The engine's "
-      + "\\(c_s\\) is the larger of the two by \\((Y_\\mathrm{sat}(T_\\mathrm{as}) - Y)\\,c_\\mathrm{p,vapour}\\), "
-      + "so its \\(T_\\mathrm{as}\\) is the higher; the difference vanishes as the state approaches "
+      + "textbook form, with the humid heat of the entering gas, at \\(Y\\), is the energy balance itself (the gas cooled at "
+      + "constant \\(Y\\) to \\(T_\\mathrm{as}\\), then the vapour added at \\(T_\\mathrm{as}\\)); the engine's "
+      + "\\(c_s\\) is larger by \\((Y_\\mathrm{sat}(T_\\mathrm{as}) - Y)\\,c_\\mathrm{p,vapour}\\), "
+      + "so its \\(T_\\mathrm{as}\\) is biased high, by an amount that vanishes as the state approaches "
       + "saturation.  The dashed lines of the chart are the same balance drawn from each anchor "
       + "\\(T_\\mathrm{as}\\) toward higher \\(T\\), there with \\(c_s\\) re-evaluated once at the line's "
       + "own \\(Y\\); a state whose reported \\(T_\\mathrm{as}\\) equals an anchor temperature therefore "
@@ -210,12 +211,12 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       { sym: "T_\\mathrm{as}", means: "Adiabatic-saturation temperature of the state; also the "
         + "anchor temperature that labels each dashed line.", unit: "°C" },
       { sym: "c_s", means: "Humid heat: the heat capacity of one kg of dry carrier gas and the "
-        + "vapour it carries.", unit: "J/(kg dry gas·K)" },
+        + "vapour it carries.", unit: "J/(kg dry gas K)" },
       { sym: "c_\\mathrm{p,carrier}", means: "Ideal-gas heat capacity of the dry carrier, from its "
         + "component record, at the temperature named (a point value, not a mean).",
-        unit: "J/(kg·K)" },
+        unit: "J/(kg K)" },
       { sym: "c_\\mathrm{p,vapour}", means: "Ideal-gas heat capacity of the vapour, from the "
-        + "condensable's component record, at the temperature named.", unit: "J/(kg·K)" },
+        + "condensable's component record, at the temperature named.", unit: "J/(kg K)" },
       { sym: "\\lambda", means: "Latent heat of vaporisation of the condensable at the temperature "
         + "named: the enthalpy of its vapour less that of its liquid, both as the property "
         + "package prices them in a stream.", unit: "J/kg" },
@@ -254,17 +255,17 @@ Y_\mathrm{sat}(T) &= Y(1, T)
 \end{aligned}`,
     where: [
       { sym: "h_c", means: "Heat-transfer coefficient from the gas to the wetted surface.",
-        unit: "W/(m²·K)" },
+        unit: "W/(m2 K)" },
       { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature.", unit: "°C" },
-      { sym: "k_Y", means: "{@mass-transfer-coefficient|Mass-transfer coefficient} on a humidity-ratio driving force.",
-        unit: "kg dry gas/(m²·s)" },
+      { sym: "k_Y", means: "{@mass-transfer-coefficient|Mass-transfer coefficient} on a humidity-ratio {@driving-force|driving force}.",
+        unit: "kg dry gas/(m2 s)" },
       { sym: "\\mathrm{Le}", means: "Lewis number: {@thermal-diffusivity|thermal diffusivity} of the gas over the "
-        + "diffusivity of the vapour in it.", unit: "dimensionless" },
-      { sym: "\\alpha", means: "Thermal diffusivity of the dry carrier gas.", unit: "m²/s" },
-      { sym: "D_\\mathrm{AB}", means: "Diffusivity of the vapour in the carrier gas.", unit: "m²/s" },
-      { sym: "k", means: "Thermal conductivity of the dry carrier gas.", unit: "W/(m·K)" },
+        + "diffusivity of the vapour in it.", unit: "-" },
+      { sym: "\\alpha", means: "Thermal diffusivity of the dry carrier gas.", unit: "m2/s" },
+      { sym: "D_\\mathrm{AB}", means: "Diffusivity of the vapour in the carrier gas.", unit: "m2/s" },
+      { sym: "k", means: "Thermal conductivity of the dry carrier gas.", unit: "W/(m K)" },
       { sym: "\\rho", means: "Density of the dry carrier as an ideal gas at P and the temperature "
-        + "of the evaluation.", unit: "kg/m³" },
+        + "of the evaluation.", unit: "kg/m3" },
     ],
     note: "For air and water \\(\\mathrm{Le}\\) is below one and near enough to it that printed "
       + "air-water charts carry a single family for both temperatures.  That is a property of "
@@ -288,7 +289,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
       + "the datum.",
     formula: String.raw`h = c_\mathrm{p,carrier}(T)\, t + Y \left[ \lambda_0 + c_\mathrm{p,vapour}(T)\, t \right] \qquad [\text{J / kg dry gas; reported in kJ / kg dry gas}]`,
     where: [
-      { sym: "h", means: "Enthalpy of the humid gas per unit mass of dry carrier gas.",
+      { sym: "h", means: "Specific enthalpy of the humid gas, per kilogram of dry carrier gas.",
         unit: "J/kg dry gas" },
       { sym: "t", means: "Dry-bulb temperature in °C, t = T − 273.15 K; the latent heat with "
         + "subscript 0 is the latent heat at t = 0.", unit: "°C" },
@@ -331,7 +332,7 @@ Y_\mathrm{sat}(T) &= Y(1, T)
         + "saturation in the bulk.", unit: "°C" },
       { sym: "Y_m", means: "Humidity ratio of the mixed stream; exact, because dry gas and vapour "
         + "are both conserved.", unit: "kg vapour / kg dry gas" },
-      { sym: "h_m", means: "Enthalpy of the mixed stream per unit mass of dry gas.",
+      { sym: "h_m", means: "Specific enthalpy of the mixed stream, per kilogram of dry gas.",
         unit: "J/kg dry gas" },
       { sym: "G", means: "Mass flow of dry carrier gas in a stream.", unit: "kg dry gas/s" },
     ],

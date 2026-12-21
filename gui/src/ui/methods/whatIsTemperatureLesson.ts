@@ -103,19 +103,20 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
       { sym: "T_1", means: "Temperature of body 1 at the time considered.", unit: "°C or K" },
       { sym: "T_2", means: "Temperature of body 2 at the time considered.", unit: "°C or K" },
       { sym: "\\tau", means: "{@time-constant|Time constant} of the approach to equilibrium.", unit: "s" },
-      { sym: "\\theta", means: "Time in units of the time constant.", unit: "dimensionless" },
+      { sym: "\\theta", means: "Time in units of the time constant.", unit: "-" },
       { sym: "t", means: "Time since the contact was made.", unit: "s" },
-      { sym: "\\mathrm{e}", means: "Base of the natural logarithm.", unit: "dimensionless" },
+      { sym: "\\mathrm{e}", means: "Base of the natural logarithm.", unit: "-" },
     ],
-    note: "The temperature difference decays as e^(−θ) whatever the capacities; only the temperature "
-      + "of the body of smaller heat capacity moves appreciably.",
+    note: "The temperature difference decays as e^(−θ) whatever the capacities; when one heat capacity "
+      + "is much larger than the other, only the temperature of the smaller body moves appreciably: each body moves "
+      + "by its share \\(C_\\mathrm{other}/(C_1+C_2)\\) of the initial difference.",
   },
   {
     n: 2,
     title: "Thermodynamic definition",
     body: "For a simple system in equilibrium, one substance at fixed volume \\(V\\) and amount "
       + "\\(N\\) with no other way of doing work, the temperature \\(T\\) is defined by the rate at "
-      + "which the entropy \\(S\\) rises with the internal energy \\(U\\), as in the first relation below.  "
+      + "which the {@entropy|entropy} \\(S\\) rises with the internal energy \\(U\\), as in the first relation below.  "
       + "Two such systems in contact, isolated from everything else, share a fixed total energy.  The "
       + "entropy of the pair is the sum of the two, and a small transfer of energy \\(\\mathrm{d}U_1\\) "
       + "into system 1 changes it as in the second relation.  The second law requires the entropy of "
@@ -130,7 +131,7 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
       { sym: "T", means: "Thermodynamic temperature of the system.", unit: "K" },
       { sym: "S", means: "Entropy of the system.", unit: "J/K" },
       { sym: "U", means: "Internal energy of the system.", unit: "J" },
-      { sym: "V", means: "Volume, held fixed.", unit: "m³" },
+      { sym: "V", means: "Volume, held fixed.", unit: "m3" },
       { sym: "N", means: "Amount of substance, held fixed.", unit: "mol" },
       { sym: "U_1", means: "Internal energy of system 1; the energy of system 2 changes by the opposite amount.", unit: "J" },
       { sym: "T_1", means: "Temperature of system 1 (of body 1 in the previous section).", unit: "K" },
@@ -178,7 +179,7 @@ T_2(\theta) = T_\mathrm{f} - \frac{C_1}{C_1 + C_2}\,(T_{1,0} - T_{2,0})\,\mathrm
       + "one temperature: it applies no correction between \\(T\\) and \\(T_{90}\\).  The one place the engine names "
       + "ITS-90 is the diagnostic of an over-specified stream.  A pure stream declared wet, with a "
       + "vapour fraction between zero and one, is checked against the {@saturation|saturation curve} of the "
-      + "package in use, and the engine stops on a temperature outside the tolerance of that curve and "
+      + "package in use, and the engine stops on a temperature outside the {@convergence-criterion|tolerance} of that curve and "
       + "states both temperatures.  For water at 101 325 Pa the message adds that 100 °C, 373.15 K, is "
       + "not the boiling point of water at 1 atm on ITS-90, which is 99.97 °C.  The value "
       + "100 °C is the round number of the former definition of the Celsius scale; the engine's "
@@ -206,7 +207,7 @@ t = \frac{-A + \sqrt{A^2 - 4B\,(1 - R/R_0)}}{2B}`,
       { sym: "R", means: "Electrical resistance of the sensing element.", unit: "Ω" },
       { sym: "R_0", means: "Resistance at 0 °C; 100 Ω for a Pt100.", unit: "Ω" },
       { sym: "A", means: "Linear coefficient of IEC 60751, 3.9083e−3.", unit: "1/°C" },
-      { sym: "B", means: "Quadratic coefficient of IEC 60751, −5.775e−7.", unit: "1/°C²" },
+      { sym: "B", means: "Quadratic coefficient of IEC 60751, −5.775e−7.", unit: "1/°C2" },
       { sym: "t", means: "Celsius temperature of the sensing element.", unit: "°C" },
     ],
   },
@@ -266,10 +267,10 @@ t = \frac{-A + \sqrt{A^2 - 4B\,(1 - R/R_0)}}{2B}`,
       { sym: "\\Delta T", means: "Error of the inferred temperature.", unit: "K" },
       { sym: "T", means: "Temperature of the surface.", unit: "K" },
       { sym: "\\lambda", means: "Effective wavelength of the narrow-band thermometer.", unit: "µm" },
-      { sym: "c_2", means: "Second radiation constant, taken as 14388 µm·K.", unit: "µm·K" },
-      { sym: "\\Delta\\varepsilon", means: "Error of the assumed emissivity.", unit: "dimensionless" },
-      { sym: "L", means: "Spectral radiance observed by the thermometer at wavelength λ.", unit: "W/(m²·sr·µm)" },
-      { sym: "\\varepsilon", means: "Assumed emissivity of the surface.", unit: "dimensionless" },
+      { sym: "c_2", means: "Second radiation constant, taken as 14388 µm·K.", unit: "µm K" },
+      { sym: "\\Delta\\varepsilon", means: "Error of the assumed emissivity.", unit: "-" },
+      { sym: "L", means: "Spectral radiance observed by the thermometer at wavelength λ.", unit: "W/(m2 sr µm)" },
+      { sym: "\\varepsilon", means: "Assumed emissivity of the surface.", unit: "-" },
     ],
     derivation: [
       { step: "In Wien's approximation the observed radiance, at fixed wavelength, varies as follows.",
@@ -298,7 +299,8 @@ export const TEMPERATURE_LIMITS: readonly { id: string; title: string; body: str
     title: "Lumped bodies",
     body: "The thermal-contact figure treats each body as uniform in temperature, with constant "
       + "heat capacity and a constant conductance of the contact, and takes the specific heat "
-      + "capacity of liquid water as 4.18 kJ/(kg·K).  A body with internal gradients approaches "
+      + "capacity of liquid water as the constant 4.18 kJ/(kg·K), an approximation declared by the page: the "
+      + "true value varies by less than one percent between 10 and 90 °C.  A body with internal gradients approaches "
       + "equilibrium more slowly than the exponential.",
   },
   {

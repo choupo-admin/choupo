@@ -28,6 +28,7 @@
   c535_curve_decision.py.
 \*---------------------------------------------------------------------------*/
 
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { createElement, type FC } from "react";
@@ -116,7 +117,7 @@ describe("the predict gate", () => {
     expect(at("data-opening-number")).toBeLessThan(at("data-curve-bench"));
     //  the figure stands before its own text, and before every other section
     expect(at("data-curve-bench")).toBeLessThan(at('data-handbook-section="moisture-content"'));
-    expect(DRYING_OPENING).toMatch(/^A drying curve is the moisture content/);
+    expect(stripConceptMarks(DRYING_OPENING)).toMatch(/^A drying curve is the moisture content/);
     expect(DRYING_OPENING).toMatch(/constant drying conditions/);
   });
 });

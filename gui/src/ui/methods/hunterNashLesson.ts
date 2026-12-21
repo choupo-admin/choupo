@@ -111,13 +111,13 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
         + "superscript: the two liquids α and β of the equilibrium, or the extract E and the "
         + "raffinate R once they are named", unit: "mol/mol" },
       { sym: "\\gamma_i^{\\alpha}", means: "{@activity-coefficient|activity coefficient} of component i in that liquid, here "
-        + "from {@unifac|UNIFAC} at the temperature of the diagram", unit: "dimensionless" },
+        + "from {@unifac|UNIFAC} at the temperature of the diagram", unit: "-" },
       { sym: "z_i", means: "overall mole fraction of component i in the mixture that separates",
         unit: "mol/mol" },
       { sym: "\\beta", means: "fraction of the mixture, in moles, that forms liquid β",
         unit: "mol/mol" },
       { sym: "K_{D,i}", means: "distribution ratio of component i between the two liquids of one "
-        + "tie line, extract over raffinate, in mole fractions", unit: "dimensionless" },
+        + "tie line, extract over raffinate, in mole fractions", unit: "-" },
     ],
     note: "The engine solves the two-liquid equilibrium by minimising the Gibbs energy of mixing "
       + "of the two liquids, per mole of mixture and divided by RT, "
@@ -125,7 +125,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       + "search from several starting points, and then finishes with a {@newton-method|Newton iteration} on the "
       + "equal-activity equations above, accepted only when it converges, the two liquids stay "
       + "distinct and the {@gibbs-energy|Gibbs energy} is not raised (IsothermalFlash.cpp, LiquidLiquidSplit.H).  "
-      + "A direct minimisation is used because successive substitution on the equal-activity "
+      + "A direct minimisation is used because {@fixed-point-iteration|successive substitution} on the equal-activity "
       + "equations can converge to the trivial root in which both liquids equal the feed.  The "
       + "map of the diagram is the ternary scan (PropertyScanTernary.cpp): this flash at every "
       + "interior node of a triangular grid, each node classified as one liquid or two, and the "
@@ -156,10 +156,10 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Single equilibrium stage",
-    body: "In one equilibrium stage the feed and the solvent are mixed and the mixture, if it "
+    body: "In one {@equilibrium-stage|equilibrium stage} the feed and the solvent are mixed and the mixture, if it "
       + "lies inside the two-liquid region, settles into the extract \\(E\\) and the raffinate "
       + "\\(R\\) at the two ends of the tie line through \\(M\\).  The split of the flows follows "
-      + "from the lever rule on that tie line.  The recovery \\(\\eta_i\\) is the fraction of a "
+      + "from the lever rule on that tie line.  The {@recovery|recovery} \\(\\eta_i\\) is the fraction of a "
       + "component that leaves in the extract.",
     formula: String.raw`M = E + R \qquad \frac{E}{R} = \frac{\overline{RM}}{\overline{ME}} \qquad \eta_i = \frac{E\,x_{i,E}}{F\,x_{i,F} + S\,x_{i,S}}`,
     where: [
@@ -186,8 +186,8 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
-    title: "Countercurrent cascade",
-    body: "In a countercurrent cascade of \\(N\\) equilibrium stages the feed enters stage 1 and "
+    title: "Cascade of extraction stages",
+    body: "In a {@countercurrent-contact|countercurrent cascade} of \\(N\\) equilibrium stages the feed enters stage 1 and "
       + "the solvent stage \\(N\\); the raffinate passes from stage 1 to stage \\(N\\) and the "
       + "extract from stage \\(N\\) to stage 1.  The products are the final extract \\(E_1\\), which "
       + "leaves the stage the feed enters, and the final raffinate \\(R_N\\), which leaves the stage "
@@ -202,7 +202,7 @@ export const HUNTER_NASH_STEPS: readonly LessonStep[] = [
       { sym: "E_{j+1}", means: "extract arriving at stage j from stage j + 1", unit: "mol/s" },
       { sym: "E_{N+1}", means: "the stream arriving at stage N from the solvent end: the solvent "
         + "stream", unit: "mol/s" },
-      { sym: "N", means: "number of equilibrium stages of the cascade", unit: "dimensionless" },
+      { sym: "N", means: "number of equilibrium stages of the cascade", unit: "-" },
     ],
     note: "The engine rates a cascade: the number of stages, the two inlet streams and the "
       + "temperature are given, and \\(E_1\\) and \\(R_N\\) are results.  The textbook design "

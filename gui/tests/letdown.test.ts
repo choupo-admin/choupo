@@ -71,6 +71,7 @@ import {
 import {
   LETDOWN_CITES, LETDOWN_LIMITS, LETDOWN_OPENING, LETDOWN_QUIZ, LETDOWN_SOURCES, LETDOWN_STEPS,
 } from "../src/ui/methods/letdownLesson.js";
+import { EXPERIMENTS_STEPS } from "../src/ui/methods/thermoExperimentsLesson.js";
 import { OVERPRESSURE_STEPS } from "../src/ui/methods/overpressureLesson.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
@@ -260,11 +261,16 @@ describe("letdown: the shelf, the kind and the links", () => {
     expect(t?.status).toBe("live");
   });
   it("its last step leads to a step the overpressure page has", () => {
-    const lt = LETDOWN_STEPS.find((s) => s.leadsTo)!.leadsTo!;
+    const lt = [...LETDOWN_STEPS].reverse().find((s) => s.leadsTo)!.leadsTo!;
     expect(lt.tool).toBe("overpressure");
     expect(METHOD_TOOLS.find((m) => m.id === "overpressure")?.label.toLowerCase())
       .toContain(lt.toolLabel.toLowerCase());
     expect(OVERPRESSURE_STEPS.map((s) => s.title)).toContain(lt.stepTitle);
+  });
+  it("the Joule-Thomson step leads to the valve experiment's step (C679)", () => {
+    const lt = LETDOWN_STEPS.find((s) => s.title.startsWith("Joule-Thomson"))!.leadsTo!;
+    expect(lt.tool).toBe("thermo-experiments");
+    expect(EXPERIMENTS_STEPS.map((s) => s.title)).toContain(lt.stepTitle);
   });
   it("the overpressure page's critical-flow step leads back to a step this page has", () => {
     const back = OVERPRESSURE_STEPS.filter((s) => s.leadsTo?.tool === "letdown");

@@ -1,0 +1,342 @@
+/*---------------------------------------------------------------------------*\
+  throttle01_gas_inversion -- A VALVE DOES NO WORK AND EXCHANGES NO HEAT, SO
+  THE ENTHALPY IS KEPT; WHAT THE TEMPERATURE DOES IS A PROPERTY OF THE GAS.
+
+  Nitrogen, hydrogen and carbon dioxide at 300 K pass through an insulated
+  valve to 1 bar.  The valve is flashSpec pair PH with targetFrom the upstream
+  state (the enthalpy is read from that state, nothing is typed).  Beside it,
+  the same gas between the same two pressures through a reversible piston
+  (pair PS, 10 bar to 1 bar; 5 bar for carbon dioxide, whose reversible expansion from 10 bar ends two-phase in the package).  The upstream state of every valve is a
+  propertyPoint, whose S_real gives the entropy generated s_out - s_in.
+
+  inv_*       hydrogen and nitrogen throttled from 100 bar at several upstream
+              temperatures: where the outlet crosses the inlet temperature the
+              sign of the effect changes (the inversion).
+  ref*        the reference equations the engine carries (Span 2000 for
+              nitrogen, Span and Wagner 1996 for carbon dioxide): the
+              enthalpy of the upstream state and the enthalpy of the 1 bar
+              isobar on a short temperature grid, so the page finds the
+              temperature at which the reference equation returns the same
+              enthalpy.  The SRK package of the valve and the reference
+              equation are two independent routes.
+  An ideal gas does not change temperature across a valve (its enthalpy has
+  no pressure term): a statement of the page, not a run.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name   up_N2_10;
+        type   propertyPoint;
+        state  { T 300 K; P 10 bar; composition { N2 1; } }
+    }
+    {
+        name   valve_N2_10;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 10 bar; } }
+    }
+    {
+        name   up_N2_20;
+        type   propertyPoint;
+        state  { T 300 K; P 20 bar; composition { N2 1; } }
+    }
+    {
+        name   valve_N2_20;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 20 bar; } }
+    }
+    {
+        name   up_N2_50;
+        type   propertyPoint;
+        state  { T 300 K; P 50 bar; composition { N2 1; } }
+    }
+    {
+        name   valve_N2_50;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 50 bar; } }
+    }
+    {
+        name   up_N2_100;
+        type   propertyPoint;
+        state  { T 300 K; P 100 bar; composition { N2 1; } }
+    }
+    {
+        name   valve_N2_100;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 100 bar; } }
+    }
+    {
+        name   up_N2_200;
+        type   propertyPoint;
+        state  { T 300 K; P 200 bar; composition { N2 1; } }
+    }
+    {
+        name   valve_N2_200;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 200 bar; } }
+    }
+    {
+        name   piston_N2_10;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PS; P 1 bar; targetFrom { T 300 K; P 10 bar; } }
+    }
+    {
+        name   up_H2_10;
+        type   propertyPoint;
+        state  { T 300 K; P 10 bar; composition { H2 1; } }
+    }
+    {
+        name   valve_H2_10;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 10 bar; } }
+    }
+    {
+        name   up_H2_20;
+        type   propertyPoint;
+        state  { T 300 K; P 20 bar; composition { H2 1; } }
+    }
+    {
+        name   valve_H2_20;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 20 bar; } }
+    }
+    {
+        name   up_H2_50;
+        type   propertyPoint;
+        state  { T 300 K; P 50 bar; composition { H2 1; } }
+    }
+    {
+        name   valve_H2_50;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 50 bar; } }
+    }
+    {
+        name   up_H2_100;
+        type   propertyPoint;
+        state  { T 300 K; P 100 bar; composition { H2 1; } }
+    }
+    {
+        name   valve_H2_100;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 100 bar; } }
+    }
+    {
+        name   up_H2_200;
+        type   propertyPoint;
+        state  { T 300 K; P 200 bar; composition { H2 1; } }
+    }
+    {
+        name   valve_H2_200;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 200 bar; } }
+    }
+    {
+        name   piston_H2_10;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PS; P 1 bar; targetFrom { T 300 K; P 10 bar; } }
+    }
+    {
+        name   up_CO2_5;
+        type   propertyPoint;
+        state  { T 300 K; P 5 bar; composition { CO2 1; } }
+    }
+    {
+        name   valve_CO2_5;
+        type   flashSpec;
+        composition { CO2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 5 bar; } }
+    }
+    {
+        name   up_CO2_10;
+        type   propertyPoint;
+        state  { T 300 K; P 10 bar; composition { CO2 1; } }
+    }
+    {
+        name   valve_CO2_10;
+        type   flashSpec;
+        composition { CO2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 10 bar; } }
+    }
+    {
+        name   up_CO2_20;
+        type   propertyPoint;
+        state  { T 300 K; P 20 bar; composition { CO2 1; } }
+    }
+    {
+        name   valve_CO2_20;
+        type   flashSpec;
+        composition { CO2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 20 bar; } }
+    }
+    {
+        name   up_CO2_30;
+        type   propertyPoint;
+        state  { T 300 K; P 30 bar; composition { CO2 1; } }
+    }
+    {
+        name   valve_CO2_30;
+        type   flashSpec;
+        composition { CO2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 30 bar; } }
+    }
+    {
+        name   up_CO2_40;
+        type   propertyPoint;
+        state  { T 300 K; P 40 bar; composition { CO2 1; } }
+    }
+    {
+        name   valve_CO2_40;
+        type   flashSpec;
+        composition { CO2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 40 bar; } }
+    }
+    {
+        name   piston_CO2_5;
+        type   flashSpec;
+        composition { CO2 1; }
+        spec   { pair PS; P 1 bar; targetFrom { T 300 K; P 5 bar; } }
+    }
+    {
+        name   inv_H2_100;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 100 K; P 100 bar; } }
+    }
+    {
+        name   inv_H2_150;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 150 K; P 100 bar; } }
+    }
+    {
+        name   inv_H2_200;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 200 K; P 100 bar; } }
+    }
+    {
+        name   inv_H2_250;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 250 K; P 100 bar; } }
+    }
+    {
+        name   inv_H2_300;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 100 bar; } }
+    }
+    {
+        name   inv_H2_400;
+        type   flashSpec;
+        composition { H2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 400 K; P 100 bar; } }
+    }
+    {
+        name   inv_N2_300;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 300 K; P 100 bar; } }
+    }
+    {
+        name   inv_N2_400;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 400 K; P 100 bar; } }
+    }
+    {
+        name   inv_N2_500;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 500 K; P 100 bar; } }
+    }
+    {
+        name   inv_N2_600;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 600 K; P 100 bar; } }
+    }
+    {
+        name   inv_N2_700;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 700 K; P 100 bar; } }
+    }
+    {
+        name   inv_N2_800;
+        type   flashSpec;
+        composition { N2 1; }
+        spec   { pair PH; P 1 bar; targetFrom { T 800 K; P 100 bar; } }
+    }
+    {
+        name   refN2_1bar_266;
+        type   referenceEoS;
+        equation Span2000;
+        state  { T 266 K; p 1 bar; }
+    }
+    {
+        name   refN2_1bar_268;
+        type   referenceEoS;
+        equation Span2000;
+        state  { T 268 K; p 1 bar; }
+    }
+    {
+        name   refN2_1bar_270;
+        type   referenceEoS;
+        equation Span2000;
+        state  { T 270 K; p 1 bar; }
+    }
+    {
+        name   refN2_1bar_272;
+        type   referenceEoS;
+        equation Span2000;
+        state  { T 272 K; p 1 bar; }
+    }
+    {
+        name   refN2_up_200;
+        type   referenceEoS;
+        equation Span2000;
+        state  { T 300 K; p 200 bar; }
+    }
+    {
+        name   refCO2_1bar_276;
+        type   referenceEoS;
+        equation SpanWagner1996;
+        state  { T 276 K; p 1 bar; }
+    }
+    {
+        name   refCO2_1bar_277;
+        type   referenceEoS;
+        equation SpanWagner1996;
+        state  { T 277 K; p 1 bar; }
+    }
+    {
+        name   refCO2_1bar_278;
+        type   referenceEoS;
+        equation SpanWagner1996;
+        state  { T 278 K; p 1 bar; }
+    }
+    {
+        name   refCO2_1bar_279;
+        type   referenceEoS;
+        equation SpanWagner1996;
+        state  { T 279 K; p 1 bar; }
+    }
+    {
+        name   refCO2_up_20;
+        type   referenceEoS;
+        equation SpanWagner1996;
+        state  { T 300 K; p 20 bar; }
+    }
+);

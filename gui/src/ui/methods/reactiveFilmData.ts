@@ -72,9 +72,9 @@ export const FILM_INPUTS: readonly { key: string; sym: string; unit: string; mea
   { key: "kL", sym: "k_L", unit: "m/s", means: "liquid film coefficient" },
   { key: "kG", sym: "k_G", unit: "m/s", means: "gas film coefficient" },
   { key: "kprime", sym: "k′", unit: "1/s", means: "pseudo-first-order rate constant" },
-  { key: "mc", sym: "m_c", unit: "-", means: "interface distribution C_G/C_L" },
-  { key: "CGb", sym: "C_G,b", unit: "mol/m³", means: "solute in the bulk gas" },
-  { key: "Cb", sym: "C_b", unit: "mol/m³", means: "solute in the bulk liquid" },
+  { key: "mc", sym: "m_c", unit: "-", means: "interface distribution c_G/c_L" },
+  { key: "CGb", sym: "c_G,b", unit: "mol/m³", means: "solute in the bulk gas" },
+  { key: "Cb", sym: "c_b", unit: "mol/m³", means: "solute in the bulk liquid" },
 ];
 
 /** The text of the first operation block of the witness's propsDict (the block of `testB`). */

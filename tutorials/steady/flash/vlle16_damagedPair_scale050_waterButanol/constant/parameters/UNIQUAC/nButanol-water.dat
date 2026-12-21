@@ -1,0 +1,33 @@
+/*---------------------------------------------------------------------------*\
+  UNIQUAC binary interaction parameters --- nButanol + water, the CASE'S OWN record,
+  DAMAGED ON PURPOSE (every coefficient of the cited pair scaled; see provenance)
+  (C433: a pair is found by name; an exception to the catalogue is a record
+  in the case's own folder, declared).
+\*---------------------------------------------------------------------------*/
+
+recordType binaryInteractionParameters;
+schemaVersion 1;
+
+components  ( nButanol  water );
+model       UNIQUAC;
+
+pair { i nButanol; j water; }
+
+parameters
+{
+    i          nButanol;
+    j          water;
+    a_ij       77.655;
+    b_ij       0.5411;
+    c_ij       -0.00218555;
+    a_ji       -289.68;
+    b_ji       1.37585;
+    c_ji       -0.0003385;
+}
+
+provenance
+{
+    origin        assumed;
+    method        "The Winkelman et al. (2009) Table 2 pair for 1-butanol/water with EVERY coefficient (a_ij b_ij c_ij a_ji b_ji c_ji) multiplied by 0.5: damaged on purpose, for a teaching exhibit of what a pair too weak to split does to a decanter.  The unscaled pair is the record of vlle01_waterButanol.";
+    curation      "case-local only; NOT catalogue data";
+}

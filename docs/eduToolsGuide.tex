@@ -333,14 +333,23 @@ The second chapter of the Distillation family, written as a handbook chapter, an
 (\file{gui/src/ui/glassLab/}), a small three-dimensional room with a camera, three view modes, a quality tier, optional sound and a
 fallback.  The page runs the engine's full MESH solution of a pilot glass sieve-plate column of benzene and toluene (case
 \code{steady/distillation/column36\_glass\_pilot}, ten stages, a declared 0.18~m bore) live in the browser, or the industrial column of the
-same mixture (\code{column35\_glass\_column}, fifteen stages), chosen by a selector, and draws it: each plate coloured by the mole fraction
-of the more volatile component in its liquid, arrow widths proportional to the molar flows, a click on a plate opening its card with $T$, $x$,
-$y$, $L$ and $V$.  The three modes (\emph{Real glass}, \emph{Augmented}, \emph{Schematic}) change the drawing and not the numbers.  Without
+same mixture (\code{column35\_glass\_column}, fifteen stages), chosen by a selector, and draws it, with three knobs (reflux ratio, number of stages, feed stage) each of which rewrites one scalar of the case's dictionary and re-runs the engine, the previous steady state staying on screen under a banner until the new one arrives: each plate coloured by the mole fraction
+of the more volatile component in its liquid, the arrow widths of the schematic proportional to the molar flows, a click on a plate opening
+its card with $T$, $x$, $y$, $L$, $V$ and the plate's rating, every row naming its origin (engine or page).  The three modes (\emph{Real glass}, \emph{Augmented}, \emph{Schematic}) change the drawing and not the numbers.  Without
 WebGL2 the page draws the two-and-a-half-dimensional figure of the same model.
 \emph{What is the engine's:} the temperature and liquid and vapour compositions of every stage, the product and reflux flows, the duties, and
-the tray rating (flood approach, weir crest, downcomer backup).  \emph{What is the page's arithmetic on engine numbers:} the stage flows $L$
-and $V$ where the engine does not publish them, marked on the card.  \emph{What is illustrative:} the froth, the size and rise of the
-bubbles, the motion of the liquid and the timbre of the sound.  The motion animates a steady state; it is not a start-up or a response.
+the tray rating (flood approach, pressure drop, downcomer backup), the reflux ratio and the feed flow of the schematic's labels.
+\emph{What the case declares:} the weir height, at which the liquid of a plate is drawn (the weir crest is outside the published profile and
+the card says so), the plate spacing and the bore.  \emph{What is the page's arithmetic on engine numbers:} the stage flows $L$
+and $V$ where the profile carries none, marked on the card.  \emph{What is illustrative, and listed so under the picture:} the froth and
+its height (a drawing law on the flood approach: the froth takes that share of the free height above the liquid, touches the plate above
+at 1, and above 1 drops are carried through that plate), the size and rise of the bubbles, the film and the motion of the liquid, the
+condensate film on the condenser coil (its thickness and the number and speed of its drops grow linearly with the condenser duty, against
+the case's reference duty; a drawing scale), the thickness of the
+reflux and distillate streams, the liquid level in the flask, the condenser coil, the picture of a flooded plate (a hatched band over its
+spacing, the word in the schematic's label, and a note that says that
+$x$, $y$ and $T$ are still those of an ideal stage), the drawing scale of the industrial column (its 1.35~m bore drawn as 0.18~m glass,
+said above the picture) and the timbre of the sound.  The motion animates a steady state; it is not a start-up or a response.
 \emph{Sound} is off until the reader turns it on.  Its rates and levels follow engine numbers through the mappings of
 \file{gui/src/ui/glassLab/soundMap.ts}: the bubbling of plate $j$ follows $V_j/V_\mathrm{max}$ (rate up to 40 events per second, level the
 square of that ratio), a flooded plate sounds at full level and an octave lower, boiling follows the reboiler duty $Q_R$ against a reference
@@ -518,6 +527,18 @@ a component of a mixture is not printed.  Three open problems close the chapter,
 multiple-choice questions.  Theory: Section~\ref{sec:phases-in-contact}.
 \declaredanchor{sec:phases-in-contact}
 
+\subsection*{The principle of a unit operation \quad(\code{tool=unit-operation-principle})}\label{sec:edu-unit-operation-principle}
+The entry chapter of the branch \emph{Unit operations}, written as a handbook chapter.  It founds what every separation does to a feed and what is asked of it: the
+\emph{purity} and the \emph{recovery} of a product, the \emph{separation factor} that one stage makes, the \emph{separating agent} (energy or a material), the
+\emph{equilibrium stage} and \emph{countercurrent contact}.  One feed (50 and 50~kmol/h of benzene and toluene at 370~K and 101\,325~Pa, the feed of the rigorous
+column's case) is taken to three live runs: the flash \code{flash01\_benzene\_toluene} and the shortcut design \code{shortcut01\_benzene\_toluene} with their feed
+overridden by the page to the declared one, and the rigorous column \code{column01\_benzene\_toluene} as shipped.  The flows, compositions, K-values, stage numbers, duties and
+boundary heat are the engine's; the purity is a composition it prints, and the recovery, the separation factor and the logarithm that returns the engine's minimum stage count
+are the page's declared arithmetic, held to the engine's numbers by a test.  The limits say that the mixture is ideal, that the feed is partly vapour, that the shortcut's energy
+report is not read, and that the recovery is a division on the page.  Three open problems close the chapter, each with its worked solution folded apart; it has no multiple-choice
+questions.  Theory: Section~\ref{sec:unit-operation-principle}.
+\declaredanchor{sec:unit-operation-principle}
+
 \subsection*{Ionic solutions \quad(\code{tool=ionic-solutions})}\label{sec:edu-ionic-solutions}
 The entry chapter of the sub-branch \emph{Electrolyte solutions} of \emph{Thermodynamics}, written as a handbook chapter.  It founds what an
 ion adds to a balance and to a scale of composition: the balance of each master total written over species, \emph{electroneutrality} as the
@@ -531,6 +552,72 @@ The models of the coefficient are linked from the chapter on the electrolyte mod
 purpose, that it is one salt at one temperature, and that single-ion coefficients are a convention.  Three open problems close the chapter,
 each with its worked solution folded apart; it has no multiple-choice questions.  Theory: Section~\ref{sec:ionic-solutions}.
 \declaredanchor{sec:ionic-solutions}
+
+\subsection*{Local balances and fluxes \quad(\code{tool=local-balance})}\label{sec:edu-local-balance}
+The entry chapter of the branch \emph{Transport phenomena}, written as a handbook chapter.  It founds the \emph{flux} and the balance on a
+differential volume, the three molecular flux laws (\emph{Newton's law of viscosity}, \emph{Fourier's law} and \emph{Fick's law}) with their
+coefficients at one state, the \emph{boundary conditions} of a balance, and the \emph{driving force} and the \emph{boundary layer} of a flux at a wall.
+Three sources stand under it: the golden rows of the property case \code{headNumbers01\_water\_nitrogen\_20C} (the same rows the chapter on orders of
+magnitude reads), and two live runs of a catalyst sphere, \code{thiele01\_sphere\_first\_order} and \code{thiele02\_prater\_temperature}, whose species
+and heat balances the engine solves, with the concentration field drawn against its closed form.  The effective coefficient, the modulus, the concentration
+at the centre, the temperature rise, the flux at the surface, the conductance and the layer thickness are the page's declared arithmetic and are held to the engine's own
+numbers by a test.  The limits say that momentum is stated and not run, that the flux is read at the surface, and that the pellet is a teaching case.  Three open problems close the
+chapter, each with its worked solution folded apart.  Theory: Section~\ref{sec:local-balance}.
+\declaredanchor{sec:local-balance}
+\subsection*{The books of a plant, from zero \quad(\code{tool=economics-from-zero})}\label{sec:edu-economics-from-zero}
+The first chapter of the node \emph{Costs and risk}, written as a handbook chapter for a reader with no experience of accounts.  One spray-drying plant is read
+for ten years through the three statements the engine publishes, the \emph{income statement}, the \emph{cash-flow statement} and the \emph{balance sheet}, every
+account drawn from the engine's own row with its label and its one-sentence definition, and one number is changed at a time.  The plant is a ladder of three runs,
+each a block more than the one before (\code{economics04}, the working capital itemised in \code{economics05}, a loan in \code{economics05b}), and the page names the
+rung of each step.  The steps are a year of operation, the capital paid once, the sixteen accounts of the income statement, depreciation (knob: the depreciable life),
+tax (knob: the tax rate), the cash-flow statement, the balance sheet with a stacked chart of what the plant owns beside what funds it, the money in time (knob: the
+discount rate; no row of any statement moves), the internal rate of return and the payback (the discount rate set to the engine's own internal rate), the break-even price
+(the price set to the engine's break-even: a profit and a net present value of zero), the itemised working capital (knob: the days customers take to pay), the sensitivity
+bars with the engine's caveat, and a loan (knobs: its rate and the share lent; the project's numbers stay and the owners' move).  A closing section answers the questions of
+an experienced engineer, thirteen of them, each by a row of a run or declared open; six quiz questions and four problems with folded solutions follow.  The depreciation notice
+and the engine's sentence for a loan of zero are quoted from recorded runs.  The differences between runs, the discounted flow of a year and the stacks of the chart are the
+page's arithmetic and are held to the recorded runs by a test.  Theory: Section~\ref{sec:economics-from-zero}.
+\declaredanchor{sec:economics-from-zero}
+
+\subsection*{From product to investment \quad(\code{tool=product-to-investment})}\label{sec:edu-product-to-investment}
+The entry chapter of the branch \emph{Synthesis, design and economics of processes}, written as a handbook chapter.  It states the order in
+which the decisions of a process are taken and the one quantity each fixes: the product, its \emph{production capacity} and the hours on
+stream; the \emph{economic potential} of the input-output structure, the value of the products less the cost of the raw materials, a verdict
+on the route made before any equipment exists; the \emph{hierarchy of decisions} (route, recycle structure, separation, energy integration) with
+the annual money at each level of the plant read here, from the largest down, and a map from each decision to the chapter that treats it; what
+is bought once against what is paid every year, linked to the chapters that are the homes of the capital cost and of the operating cost; and the
+investment decision in time, linked to the net present value, the cash flow, the discount rate and the break-even.  One live run stands under it:
+\code{economics01\_esterification\_dcf}, an ethyl-acetate plant taken from sizing through costing to the appraisal, whose economic potential
+is negative, so that the route loses money on raw materials before any capital is spent.  The stream factor, the annual quantities, the bill
+formed again from flow, price and hours, the two ratios of the potential, the annualised capital, the multiple of the capital and the net present
+value without the credit on the loss years are the page's declared arithmetic and are held to the engine's own numbers and to the case's golden rows
+by a test; no cost is estimated and no cash flow is evaluated by the page.  The limits say that the plant is a teaching size, that the prices are the
+case's, that one stream is priced, that a loss year earns a tax credit by default, and that the estimate is of class 4.  Three open problems close the
+chapter, each with its worked solution folded apart; it has no multiple-choice questions.  Theory: Section~\ref{sec:product-to-investment}.
+\declaredanchor{sec:product-to-investment}
+\subsection*{Reaction equilibrium \quad(\code{tool=reaction-equilibrium})}\label{sec:edu-reaction-equilibrium}
+The entry chapter of the node \emph{Chemical equilibrium} of \emph{Thermodynamics}, written as a handbook chapter.  It founds how far a reaction
+goes at fixed temperature and pressure: the \emph{extent} that replaces the amounts of all species, the \emph{reaction Gibbs energy} as the slope of $G$
+along it, the \emph{equilibrium constant} from the standard Gibbs energy, the \emph{reaction quotient} and the direction of change with
+\emph{Le Chatelier's principle}, and the element balances that count the independent reactions.  Two live runs stand under it: the Gibbs reactor of
+the water-gas shift (\code{gibbs01\_water\_gas\_shift}: the composition and the element potentials) and the same reaction priced from the formation data
+(\code{reactionEquilibrium01\_water\_gas\_shift\_K}: $\Delta H^{\circ}$, $\Delta S^{\circ}$, $\Delta G^{\circ}$ and $\ln K$ at seven temperatures).  At
+800~K the quotient of the reactor's equilibrium amounts equals the $K$ of the other route; the page shows both and their ratio.  The extent of each species,
+the chemical potentials, the slope, $K$, the quotient and the rank of the matrix of atoms are the page's declared arithmetic, held to the engine's numbers by a test.
+The curve of $G$ against the extent is not drawn.  The extent of reaction keeps its home in the chapter on reactor balances.  Three open problems close the chapter,
+each with its worked solution folded apart; it has no multiple-choice questions.  Theory: Section~\ref{sec:reaction-equilibrium-k}.
+\declaredanchor{sec:reaction-equilibrium-k}
+\subsection*{From equations to a result \quad(\code{tool=equations-to-result})}\label{sec:edu-equations-to-result}
+The entry chapter of the branch \emph{Computational methods and data}, written as a handbook chapter.  It founds what a numerical answer is: a point where
+a \emph{residual} is small, reached by iteration from an \emph{initial estimate}, at an \emph{order of convergence} that the printed values give, stopped by a
+\emph{convergence criterion}, and judged against a \emph{measurement uncertainty}.  Five live runs stand under it: the bubble-point iteration of
+\code{bubbleT01\_ethanol\_water} (one unknown), the recycle loop of \code{process03\_recycle} under Newton, under Wegstein and under direct substitution,
+and a copy whose iteration limit is one; one recorded row of \code{borate01\_felmyWeare} carries the comparison with a published value.  The tables are read
+under the headers the engine prints; the ratios, orders and differences are the page's declared arithmetic.  \emph{Newton's method}, scalar and vector, is homed in the third step (moved from the
+chapter on relaxation, which keeps the line search and marks the concept).  The limits say that the two tables are of two kinds, that an order from three points is rough, that a
+residual depends on its scale and that a published value may be the output of a fit.  Three open problems close the chapter, each with its worked solution folded apart; it has no
+multiple-choice questions.  Theory: Section~\ref{sec:equations-to-result}.
+\declaredanchor{sec:equations-to-result}
 
 \subsection*{Process formulation \quad(\code{tool=process-formulation})}\label{sec:edu-process-formulation}
 The entry chapter of the branch \emph{Process formulation and balances}, written as a handbook chapter.  It starts before any equation, at
@@ -547,6 +634,20 @@ component) close the chapter, each with its worked solution folded apart; it has
 Section~\ref{sec:process-formulation}.
 \declaredanchor{sec:process-formulation}
 
+\subsection*{Recycle and purge \quad(\code{tool=recycle-and-purge})}\label{sec:edu-recycle-and-purge}
+The first chapter of the node \emph{Recycle, purge and bypass} of the branch \emph{Process formulation and balances}, written as a handbook
+chapter of five sections.  A flowsheet with a stream that returns has two boundaries: the outer one balances the fresh feed against the products,
+the one around the mixer adds the recycle and gives what the reactor is fed.  Sections: the two boundaries and the recycle ratio, on the golden rows
+of the esterification loop \code{process03\_recycle} (both balances shown with their residuals); the conversion per pass, which the reactor reports,
+beside the overall conversion, the same extent over the ethanol of the fresh feed; an inert that leaves only by the purge, on the ammonia loop
+\code{ammonia01\_synthesis\_loop} (the argon fraction at the converter against that of the make-up, the purge fraction, and the bound the make-up
+argon over the purge flow gives); the mole count of that loop, where the moles lost between make-up and exits equal the contraction of the
+converter; and the bypass as the same splitter joined downstream, stated as the balance of the final mixer with no engine number.  Every engine
+number is a golden row; the feed compositions are the cases' stream files, marked as inputs; flows per hour, ratios, sums and differences are page
+arithmetic and marked so.  The page runs no case.  Four concept homes: \code{recycle-ratio}, \code{single-pass-conversion},
+\code{overall-conversion}, \code{purge-fraction}.  Six quiz questions and six limits close it.  Theory: Section~\ref{sec:conv-recycle}.
+\declaredanchor{sec:conv-recycle}
+
 \subsection*{Orders of magnitude \quad(\code{tool=orders-of-magnitude})}\label{sec:edu-orders-of-magnitude}
 The numbers an engineer carries, as a handbook chapter of twelve steps, the last of the node \emph{Dimensional analysis and scales}.
 Each step asks for an estimate before the engine's value appears and then shows the ratio and the distance in powers of ten.  Steps: the method;
@@ -560,8 +661,38 @@ what a logarithmic axis hides; and a recall step that hides the engine's values 
 problems with worked solutions.
 Every value is a golden row of \code{headNumbers01} to \code{headNumbers03}, \code{rate02\_arrhenius\_ten\_kelvin}, three exchangers or two lines, except the
 three vapour-pressure curves, a recorded run (\code{gui/src/case/ordersOfMagnitudeScans.json}); the head number is
-the engine value rounded to two significant figures by one rule; the quotients are page arithmetic and marked so.  Theory: Section~\ref{sec:orders-of-magnitude}.
+the engine value rounded to two significant figures by one rule; the quotients are page arithmetic and marked so.  Two curves are recorded engine runs (\texttt{bin/curate/c665\_curves.py}): the friction factor against the Reynolds number from the pipe unit with the flow multiplied, and the purchased cost of a stirred tank against its volume with the cost year and index the engine prints, the golden points of the lines lying on the first.  Theory: Section~\ref{sec:orders-of-magnitude}.
 \declaredanchor{sec:orders-of-magnitude}
+
+\subsection*{How chemical companies compete \quad(\code{tool=chemical-competition})}\label{sec:edu-chemical-competition}
+A handbook chapter of fourteen steps in the node \emph{Costs and risk} (branch 6), after the demand: one ammonia flowsheet run as eight producers
+(a declared teaching construction: one plant model, eight cited hydrogen costs and scales), their three costs (direct variable, cash and full), the cost
+curve with the demand as a knob (chart of steps whose width is the production and whose height is the cash cost, with the variable and full costs
+as outlines), the marginal producer and the medium-term price it sets, who earns and who closes at that price with a live run of producer C at it,
+the case's public price drawn on the curve with the finding that nobody on the curve earns the cost of capital at it, and the lump of capacity
+(a toggle starting producer B) with the marginal producer, the price and the industry operating rate before and after, a second chart of price and margin
+against the operating rate, and live runs of producer C at each price.  Steps 7 to 14 follow: the hydrogen price as a live knob (18 recorded runs) and the
+capital exponent from two fixed-capital rows with the cost correlations the engine extrapolates named at each scale; the variable share of the yearly cost of the ammonia case beside two tablet plants;
+each producer's hydrogen against its break-even hydrogen price; three families of runs on contracts (the operating rate as the seller's volume exposure, take-or-pay on the feed bill as page arithmetic,
+a formula price with a share of the hydrogen cost passed through, run live); two regions with a freight per tonne and one ad valorem duty (declared inputs, origin assumption), the transport equilibrium with import parity,
+netback and who serves which market, and a chart of the cash and delivered costs; a licence as the royalty row of another case; the entry band; ten questions each answered by a row and four problems with worked solutions.
+Every cost is a row of a recorded native run
+(\code{gui/src/ui/methods/chemicalCompetitionTable.json}, written by \code{bin/curate/c779\_cost\_curve.py}); the live net present values are
+the engine's, shown as the value if the price held for the plant's life.  A quiz of eleven questions and nine limits close it.
+Theory: Section~\ref{sec:chemical-competition}.
+\declaredanchor{sec:chemical-competition}
+\subsection*{Choosing a model \quad(\code{tool=choosing-a-model})}\label{sec:edu-choosing-a-model}
+Which model to choose, and which is worth developing, weighed on two pans for one decision: what a model asks and what it gives.  A handbook
+chapter in the node \emph{Regression and validation}.  Steps: the six cells of a claim; what each family asks of a molecule and of a pair against
+what the catalogue holds (a table of counts, a bar chart on a logarithmic axis, and the engine's two stop sentences for a component without
+segment parameters and a Wilson pair that no level of the cascade holds); four models of the liquid on one pair against twelve measured points
+(the surface-charge model on its own eleven, said in the row); what one binary parameter buys on held-out points, fitted to the pressure and to the
+relative volatility, against the parameter held at zero, and whether the data can fix it; the cost of calculation as instruction counts in a
+ratio to NRTL (a bar chart on a logarithmic axis); one parameter-free law beside the model it stands against; two equipment correlations through
+the neighbouring chapters' readers; where a model is importantly wrong (three equations of state against the reference equation of the fluid: the low-pressure limit, the ratios of the liquid volumes, the roots they answer with; two forms of UNIFAC on four isomers); the exchanger and the decanter, two decisions of which one feels the model; where development pays; and seven questions to ask before choosing, the exhibits hidden until asked.  A quiz of six and three open problems with worked solutions close the chapter.
+Every value is a golden row of sixteen cases, a count of the catalogue or a ratio of instruction counts; the rows say which, and the page's own
+arithmetic is marked.  Theory: Section~\ref{sec:choosing-a-model}.
+\declaredanchor{sec:choosing-a-model}
 
 \subsection*{The tank in time \quad(\code{tool=tank-response})}\label{sec:edu-tank-response}
 The entry chapter of the branch \emph{Dynamics, instrumentation and control}, written as a handbook chapter and reached from the step on steady
@@ -573,6 +704,19 @@ $-45^\circ$, the gap being the zero-order hold); and the same step with a valve 
 number is a column of a run; the sums, slopes, covered fractions and the continuous law are page arithmetic and marked so; the Bode point of an
 integrator is a statement of the page.  Four quiz questions and five limits close it.  Theory: Section~\ref{sec:tank-response}.
 \declaredanchor{sec:tank-response}
+
+\subsection*{What a run proves and what it assumes \quad(\code{tool=logic-and-measurement})}\label{sec:edu-logic-and-measurement}
+The third chapter of the node \emph{How Choupo works}, written as a handbook chapter: where logic reaches, the hammer need not.  It sorts the
+sentences of a run into those true for any input and those that depend on a declared assumption, and tags every exhibit \emph{proves}, \emph{assumes},
+\emph{hand check} or \emph{measures}.  Sections: the laws file of a steam cycle as the engine wrote it, five verdicts with value, band and reason;
+the mass and element closures of a decanter; the entropy made per unit; the turbine's efficiency as the knob of the steam-cycle chapter, run live,
+beside a recorded ladder and the engine's own refusal of an efficiency above one; one exchanger on two tube-side correlations (a change in the
+Nusselt number, in the overall coefficient and in the duty, with the attenuation read from the two runs); the verdicts that are not HOLDS;
+a decanter whose interaction pair is scaled down on purpose (every mass balance closes, the second liquid disappears and the certificate proves the
+single liquid stable for the parameters as stored); three equations of state near and far from the critical point; a simple activity law for a brine outside its range, against Pitzer--HMW; the anchor rows, a hand calculation beside a plant's measurement; four questions for any run, a quiz of five and three open problems with worked solutions.
+Every number is a golden row or a recorded native run; the ratios, shortfalls and the attenuation are page arithmetic and marked so.  Three concept
+homes: \code{law-verdict}, \code{model-assumption}, \code{validation-anchor}.  Theory: Section~\ref{sec:logic-and-measurement}.
+\declaredanchor{sec:logic-and-measurement}
 
 \subsection*{Two phases in counter-current contact \quad(\code{tool=phase-contact})}\label{sec:edu-phase-contact}
 The first chapter of the Absorption and extraction family, written as a handbook chapter.  It starts at the system, before any method: two
@@ -724,6 +868,16 @@ folded apart, and five multiple-choice questions close the chapter.  The deviati
 runs, written to tables by \code{bin/curate/c733\_packing\_table.py} and \code{c733\_packing\_runs.py} and held equal to them by a test.  The stripping-factor reading of the HETP, the height of an overall transfer unit
 and the liquid-film share of the engine's worked example is a slider in the HETP section of the equilibrium-or-rate-based chapter.  Theory: Section~\ref{sec:packing-correlations-chapter}.
 \declaredanchor{sec:packing-correlations-chapter}
+
+\subsection*{Choose the reboiler and the condenser \quad(\code{tool=reboiler-condenser-choice})}\label{sec:edu-reboiler-condenser-choice}
+A handbook chapter of the Distillation node, after the column-design chapter, on one column and one duty with the reboiler designed two ways by the engine: a kettle (a pool around a bundle)
+and a vertical thermosiphon (a loop driven by a density difference).  Nine sections: what the column hands over (two duties and four temperatures, with the engine's note that the reboiler duty is the remainder of the column's energy balance);
+the level of the utility and the temperature difference; the kettle (nucleate boiling, the bundle and mixture factors, the critical heat flux, the two shell diameters, and the sentences the engine prints for Cooper's law until its two companion words are changed);
+the thermosiphon (the six pressure terms and their sum, the circulation, the exit vapour fraction as a result, the sensible zone, Chen's two terms and the two limits); the two routes side by side, with the engine's sentence on what the cost reads;
+the same duty under more and less temperature difference, with a live card that runs both cases in the browser with the heating utility and the column pressure (the pressure inside the range where no tray weeps) and prints the sentence of any reboiler the engine does not size;
+the two routes under vacuum; the condenser (total against partial, the orientation of the tubes, a colder coolant, the engine's warnings and its stop for condensation inside horizontal tubes); and the decision tables, whose rows are engine numbers or the engine's own sentences, with the types the engine leaves to the designer named.  Three open problems with worked solutions and five multiple-choice questions close the chapter.  The numbers are golden rows of the cases and recorded native runs, written to tables by \code{bin/curate/c588\_reboiler\_table.py} and \code{c588\_reboiler\_runs.py}
+and held equal to them by a test.  Theory: Section~\ref{sec:reboiler-condenser-choice}.
+\declaredanchor{sec:reboiler-condenser-choice}
 
 \subsection*{Liquid-liquid extraction on the triangular diagram \quad(\code{tool=hunter-nash})}
 Liquid-liquid extraction of a solute from a carrier by a partly miscible solvent, on the ternary diagram, written as a handbook chapter
@@ -1036,16 +1190,32 @@ Theory: Section~\ref{sec:rankine-cycle}.
 \declaredanchor{sec:rankine-cycle}
 
 \subsection*{How a heat pump works \quad(\code{tool=heat-pump-cycle})}\label{sec:edu-heat-pump-cycle}
-A handbook chapter on the vapour-compression machine (C776, slice A1), planned until its live knobs and diagrams land (slices A2 and A3).  It starts with the one
-idea that answers how it works: a liquid boils cold at low pressure and condenses hot at high pressure, so the machine's job is to change the pressure; the first
-example reads the two pressures from \code{props/thermo/refEoS03\_ammonia\_dome} and from the streams of \code{steady/power/heatPump01\_ammonia\_cycle}.  Then the four
-devices with the four states and the expansion valve, whose vapour fraction is the engine's and, a second time, the lever rule on enthalpy; the first law of the closed
-loop (the three energy flows and the engine's plant-boundary residual); the coefficient of performance of cooling and of heating, one function of the page, with the heating
-value exceeding the cooling one by one; and the Carnot bound between the two saturation temperatures the engine printed, with the fraction of it the run reaches.  Rows
-are marked engine or page.  The chapter has no multiple-choice questions yet.  The T-s and log P-h diagrams, the exergy ledger, the cold utility, the working fluid and the
-butane splitter are the later slices.
+A handbook chapter on the vapour-compression machine (C776, slices A1 to A3), live.  It starts with the one
+idea that answers how it works: a liquid boils cold at low pressure and condenses hot at high pressure, so the machine's job is to change the pressure.  Five knobs (the evaporating and
+the condensing temperature, the compressor efficiency, superheat and subcooling) run two chained engine runs: the properties case \code{props/thermo/refEoS03\_ammonia\_dome} at the two
+temperatures gives the two saturation pressures, and \code{steady/power/heatPump01\_ammonia\_cycle} takes them; the range of each knob is the measured box whose thirty-two corners solve
+inside the validity of the ammonia equation, held by a test on recorded native runs.  Then the four devices with the four states and the expansion valve, whose vapour fraction is
+the engine's and, a second time, the lever rule on enthalpy; the first law of the closed loop and the engine's plant-boundary residual; the coefficient of performance of cooling and of heating,
+one function of the page shared with the chapter on the butane splitter, the heating value exceeding the cooling one by one; the Carnot bound between the two saturation temperatures the engine printed,
+the fraction of it the run reaches, and a table of measured runs against the temperature lift.  The cycle is drawn on the T-s diagram and on the log P-h diagram over the dome of the properties case;
+the three lengths of the second are the heat picked up, the work and the heat delivered per kilogram.  The exergy ledger shows where the work goes (the exergy of the cold, of the rejected heat and the exergy
+destroyed in each device, adding to the work), the cold utility step sets the utility record's declared second-law fraction beside the run's, the working-fluid step gives the volumetric cooling capacity
+at five operating points, and the last step reads the butane splitter's coil duty and compressor work from its golden rows and divides them with the same function.  Two typed predictions (the condensing
+temperature raised; a perfect compressor against the Carnot value) gate the cards that follow them, a quiz of four, and four problems with worked solutions that re-run the cycle at the knob values of the statement.  Rows
+are marked engine, page or record.  The live path runs on the WebAssembly engine; the tests read recorded native runs.
 Theory: Section~\ref{sec:heat-pump-cycle}.
 \declaredanchor{sec:heat-pump-cycle}
+
+\subsection*{Cold from heat \quad(\code{tool=cold-from-heat})}\label{sec:edu-cold-from-heat}
+A handbook chapter (C776, slice B1, reduced form), live: whether spare steam can make cold.  It opens with the answer, yes, in two ways (an absorption machine and a steam jet),
+and the reversible bound of a heat-driven refrigerator from three temperatures (the steam supply and the cooling-water return from the utility records, the cold level from the run).  One
+engine run of \code{steady/power/heatPump02\_water\_vacuum\_cycle} (water as the refrigerant between 5 and 40 degrees Celsius, under vacuum) gives the cold, the compressor's kilowatts, and,
+on a separate line, the watts a pump takes to lift the same mass of liquid across the same two pressures: the idea absorption is built on.  The absorption machine is a drawing with a box that quotes the two catalogue records of its working
+pairs (lithium bromide as a 25~$^\circ$C Pitzer pair, ammonia as a dilute Henry constant) and says why the page shows no number of one; a test holds that no heat ratio of an absorption machine appears without a reference id.  The steam jet reads the Laval chapter's own ejector function at its motive
+steam; the heat ratio built on it is marked mixed origin and carries the dry-perfect-gas bias.  A table sets the three machines side by side, a quiz of four and three problems with worked solutions close the page.
+Rows are marked engine, page, reference or assumption.  The live path runs on the WebAssembly engine; the tests read a recorded native run.
+Theory: Section~\ref{sec:cold-from-heat}.
+\declaredanchor{sec:cold-from-heat}
 
 \subsection*{Experiments in thermodynamics \quad(\code{tool=thermo-experiments})}\label{sec:edu-thermo-experiments}
 The last chapter of the Thermodynamics family (C679), written as a handbook chapter.  Each experiment is one apparatus with the same six
@@ -1061,7 +1231,16 @@ temperature--entropy sketch.  Every state is a live run of \code{props/thermo/pi
 page.  Two open problems on new states close the chapter, with the worked solution folded apart from the statement: two lots of
 weights with a constant-heat-capacity solution beside the engine's, and a sudden compression followed by a sudden release, with the heat
 to be removed afterwards and the entropy that leaves with it.  The chapter has no multiple-choice questions.  Later experiments of the
-same layout are added to the same page.  Theory: Section~\ref{sec:thermo-experiments}.
+same layout are added to the same page.  The second experiment is the sealed tank of water: a rigid tank of water and its vapour
+heated at constant volume, drawn in laboratory glass (a tube on a steel plate, the liquid and the vapour tinted by temperature, a dial
+gauge and a liquid-in-glass thermometer) and as a drawing of the level in the sight glass against temperature.  The two controls are the
+fill (the mean density of the contents: below, at, or above the critical density) and the temperature, which steps through the rows of
+the engine; the prediction asks at what temperature only one phase is left (or, for the critical fill, the level near 640 K).  The
+pressure and the saturation volumes are the rows of the case \code{props/steam/steam05\_rigid\_tank\_isochore} (the saturation line of
+IAPWS-IF97 and the single-phase states of IAPWS-95); the quality, the level, the heat added and the join are marked as the page's
+arithmetic, and the saturation pressure of the two formulations is printed side by side at one temperature.  The balance strip strikes
+the work (the wall is rigid) and the flows (the tank is sealed).  Two more open problems close the chapter: a liquid-full vessel, and
+the fill whose level is the same at two temperatures.  The third experiment is the valve beside the piston: nitrogen, hydrogen or carbon dioxide at 300~K passes through an insulated valve to 1~bar, drawn with the outlet temperature against the upstream pressure and the ideal-gas line for comparison.  The controls are the gas and the upstream pressure; the prediction asks for the outlet temperature.  The rows are the case \code{props/thermo/throttle01\_gas\_inversion}: the valve, the reversible piston between the same pressures, the valve from 100~bar at several upstream temperatures (the inversion of hydrogen and of nitrogen, found between two rows) and, for nitrogen and carbon dioxide, the temperature at which a reference equation returns the same enthalpy.  The mean Joule--Thomson coefficient is marked as the page's finite difference of two engine rows.  The fourth experiment is a charge of benzene and toluene boiled under a piston at 1~atm, drawn as a cylinder and as the bubble and dew lines; the controls are the charge and the heat added, and the prediction asks for the first-bubble temperature.  The rows are the case \code{props/thermo/boil01\_binary\_isobaric\_charge}; the lever-rule residual, the boiling range and the heats are marked as the page's arithmetic.  Four more open problems close the chapter.  The valve and the charge each have a laboratory-glass scene on the shared kit (an insulated tube with a needle valve, a thermometer and a dial gauge on each side and the reversible piston beside it; a glass cylinder under a weighted piston on a hot plate, the piston rising with the vapour fraction, bubbles while both phases are present, the phases tinted by their benzene fraction) with the SVG drawing beside it as the fallback where WebGL2 is absent; the heights of the charge and the size of the piston are schematic and the page says so.  Theory: Section~\ref{sec:thermo-experiments}.
 \declaredanchor{sec:thermo-experiments}
 
 \subsection*{Temperature \quad(\code{tool=what-is-temperature})}\label{sec:edu-what-is-temperature}
@@ -1966,6 +2145,14 @@ references.
 The chapter closes with the engine's MADS in blocks of poll points on a pool of processes (the same history at any thread count), its
 speculative and quadratic search step, and column design by relaxation (\code{optim13}, \code{optim15}), and the
 1993 problem MT1 (\code{optim14}); every device the engine adds is listed with the log line that announces it.
+A group on integer decisions (steps 20 to 26) follows: what a mixed-integer nonlinear program is, on four shipped cases split into
+their integer and continuous decisions; why a stage count is a count of equations, with the recorded run of a count written with a
+fraction; the relaxation as a larger problem whose corners are ordinary columns; six families of search over several integer
+variables with their cost and with where the engine runs each; the two integers of \code{optim17}, searched by neighbourhood and
+exhaustively, as recorded runs; the stage counts of \code{optim14} posed, run, skipped and published, with hand checks on its golden
+rows and the paper's design solved in the case's model; and the three statements a run can make at its end (global, local in a declared neighbourhood,
+feasible and replayed).  Six questions, four recall questions and two problems with worked solutions close the group
+(Theory Guide, \code{sec:minlp-what-is-certified} and \code{sec:integer-search}).
 \declaredanchor{ch:sqp}
 \subsection*{Element potentials: how a Gibbs reactor solves \quad(\code{tool=element-potential})}\label{sec:edu-element-potential}
 A handbook chapter on the solution method of the Gibbs reactor: the stationarity condition derived from the Lagrangian, the change of
@@ -2350,7 +2537,7 @@ with its worked solution folded apart, and five multiple-choice questions.  The 
 Section~\ref{sec:column-case-study}.
 \declaredanchor{sec:column-case-study}
 
-\subsection*{Distillation is not the villain \quad(\code{tool=distillation-not-the-villain})}\label{sec:edu-not-the-villain}
+\subsection*{Distillation is not the villain \quad(\code{tool=column-exergy-heat-pump})}\label{sec:edu-not-the-villain}
 A handbook chapter of the Energy integration node, with a see-also in Distillation: the measured i-butane/n-butane splitter beside its twin with a
 mechanical-vapour-recompression heat pump, read through the engine's second-law ledger.  Nine sections: what the column itself destroys (about a tenth
 of the reboiler heat, as exergy); the drop of the steam into the reboiler, which the per-unit ledger does not see and which is larger than the column's
@@ -2384,8 +2571,10 @@ extractive plant is the tear's seed, which the iteration leaves where it was typ
 defined: the count and the list of sequences for up to eight products (the page's arithmetic), the vapour load and both reboiler duties of
 the extractive plant, the two network balances with the lever rule, the distillate compositions against pressure, the shortcut on the
 recovery column, the feed-stage sweeps, the solvent and reflux sweeps, the pressure sweep, the two tear histories, and the shipped
-designs against the changed ones.  Seven problems, optional, come last, before the limits and the references.  The record of the
-extractive plant was made with the simultaneous model at constant molar overflow; the heuristics are rules and a reference, and no study
+designs against the changed ones.  Seven problems, optional, come last, before the limits and the references.  Both plants are recorded
+on the full MESH model, so the extractive reboiler's duty and its own envelope are one number; the last example shows the recovery
+column at the shortcut's reflux judged by the rigorous plant (the procedure's own point is recorded as failed, its converged neighbours
+leave water in the recycled glycol, and an intermediate reflux keeps the product); the heuristics are rules and a reference, and no study
 of alternative sequences is run; thermally coupled and divided-wall arrangements are outside the chapter.  Theory:
 Section~\ref{ch:column-network}.
 \declaredanchor{ch:column-network}
@@ -2490,9 +2679,9 @@ answer, and every number carries its origin mark.
 \subsection{Heating and cooling utilities}\label{sec:edu-utilities-heat-quality}
 
 \noindent\textit{\small Tool:} \code{tool=utilities-heat-quality}.
-The utilities of a process plant and the choice of one by the temperature of the duty, written as a handbook chapter.  The page runs no
-engine case: its numbers are the page's closed forms (\file{gui/src/ui/methods/utilitiesHeatMath.ts}), saturation temperatures of water
-from the Wagner equation of the engine's water record, and values transcribed from tracked records, each with its file.  The opening
+The utilities of a process plant and the choice of one by the temperature of the duty, written as a handbook chapter.  The page's own
+numbers are its closed forms (\file{gui/src/ui/methods/utilitiesHeatMath.ts}), saturation temperatures of water
+read from the engine's recorded saturation line (steam tables; \file{gui/src/case/waterSaturation.ts}), and values transcribed from tracked records, each with its file.  The opening
 paragraph is the summary: a duty at $T$ is served only by a level at least $\Delta T_\mathrm{min}$ hotter or colder, heat at $T$ is worth
 the Carnot factor $1-T_0/T$, and cold costs at least $(T_\mathrm{cond}-T_\mathrm{evap})/T_\mathrm{evap}$ of work per unit of heat removed.
 The figure follows at once: the nine heating and cooling records of \file{data/standards/utilities/} on a temperature axis, from supply
@@ -2503,10 +2692,10 @@ temperature is tested, the return temperature being read by nothing in the alloc
 per medium or quantity: the Carnot factor of heat; steam, with the page's saturation temperature beside the typed temperatures of the
 three steam records; hot oil, molten salt and fired heat; cooling water and air; refrigeration, with the work per unit of cold from the
 Carnot COP between evaporator and condenser and a fraction of it that is an input (the ammonia record's own arithmetic, 3.5097, 0.50,
-1.7549, is quoted); the working range of seven refrigerants (ammonia, propane, propylene, ethane, ethylene, methane, nitrogen) from the
+1.7549, is quoted); the heat pump section marks the coefficient of performance and the temperature lift and hands the cycle over to the chapter \code{heat-pump-cycle}; the working range of seven refrigerants (ammonia, propane, propylene, ethane, ethylene, methane, nitrogen) from the
 normal boiling point and the critical temperature of their component records, and the cascade; heat pumps, with heat raised from
 20\,\textdegree C to 80\,\textdegree C; heat recovery between two streams before the cold utility, area against utility as the minimum
-temperature difference falls; steam generation up to supercritical pressure and its feedwater, as text.  Nine worked examples stand
+temperature difference falls; steam generation up to supercritical pressure and its feedwater; then, from the engine's golden rows, water at the three steam levels beside the records' typed pressures and latent heats (Example 10), near the critical point and on a subcritical and a supercritical isobar (Example 11), and the pH of pure water at 25, 100 and 250\,\textdegree C beside air-saturated water (Example 12).  Twelve worked examples stand
 where their quantity is defined.  Five problems, optional, come last, before the limits and the references.  Nothing waits for an
 answer, every number carries its origin mark, and no price is shown: worth is work per unit of heat or of cold.  The transcribed tables
 are held to their records, number by number, in \file{gui/tests/utilitiesHeatQuality.test.ts}.  References: Kemp 2007, R.~Smith 2016,
@@ -2532,7 +2721,7 @@ simulated value.  The figure is the index of the Process Design Heuristics guide
 chapter.  The engine computes nothing of this subject; the worked examples are arithmetic on counts and cost ratios.
 
 \subsection*{The Drying family \quad(\code{family=drying})}
-Drying is read as one family of six chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Drying): \emph{Moisture and heat balances of a dryer} (\code{drying-balance}), \emph{Psychrometrics} (\code{psychro}), \emph{Equilibrium moisture content} (\code{which-towel-dries-first}), \emph{Drying curve (batch dryer)} (\code{drying}), \emph{Selection of dryers} (\code{dryer-selection}) and \emph{Dryer diagnosis} (\code{why-did-it-not-dry}); the order is a suggestion, not a lock.  The family opens on the wet solid and its balances (C674,
+Drying is read as one family of six chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Drying): \emph{Moisture and heat balances of a dryer} (\code{drying-balance}), \emph{Psychrometrics} (\code{psychro}), \emph{Equilibrium moisture content} (\code{equilibrium-moisture}), \emph{Drying curve (batch dryer)} (\code{drying}), \emph{Selection of dryers} (\code{dryer-selection}) and \emph{Dryer diagnosis} (\code{dryer-diagnosis}); the order is a suggestion, not a lock.  The family opens on the wet solid and its balances (C674,
 2026-12-10): the chart serves drying into a carrier gas, one of three vapour destinations, and a dryer under vacuum needs none.
 Since 2026-12-06 all are handbook chapters with a live engine (\file{docs/design/c535-handbook-chapter.md}): the opening
 paragraph is the summary, the figure and its controls follow at once, one section per quantity or method titled by it, worked
@@ -2577,9 +2766,18 @@ state point, its wet bulb with the Lewis number of the pair, and two intakes hea
 \code{psychro02\_air\_water} (the script \code{c535\_chart\_decision.py}).  Four problems, optional, each with a hint and a second try,
 come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.  The default
 carrier is air.
+
+The chart opens from the places a student is already looking at humid gas, always the same engine operation, in a new tab, at the pressure of the
+stream.  (1) \emph{A stream.}  The Streams panel of a stream whose fluid is a permanent gas with its condensable (one pair, both present, the stream gas)
+offers \emph{See on the psychrometric chart}: the chart opens with the stream's temperature and humidity ratio, as the run printed them, marked as the
+state point; the read-out beside it (dew point, relative humidity, wet bulb, enthalpy) is the engine's.  (2) \emph{A unit.}  In the Plots tab, the row of
+each unit that has humid-gas streams (a dryer, a cooling tower) carries a chart icon: a menu with the \emph{air path} from the inlet to the outlet
+(drawn as a segment on the chart, the outlet read out by the engine as well) when the unit has one humid inlet and one humid outlet, and one link per
+inlet state and per outlet state.  (3) \emph{The Explorer}, for a gas and a vapour selected, as before.  The three share one rule for what a pair of
+components is (\code{psychroSeed.ts}) and one address convention (\code{?carrier=\&condensable=\&P=\&T=\&Y=}, and \code{T2}, \code{Y2} for the end of a path).
 \declaredanchor{ch:drying}
 
-\subsection*{Equilibrium moisture content \quad(\code{tool=which-towel-dries-first})}\label{sec:edu-which-towel-dries-first}
+\subsection*{Equilibrium moisture content \quad(\code{tool=equilibrium-moisture})}\label{sec:edu-equilibrium-moisture}
 The moisture content a wet solid dries toward in a gas of fixed state, written as a handbook chapter with a live engine.  The opening
 paragraph is the summary: the equilibrium moisture content $X_\mathrm{eq}$ is the sorption isotherm of the solid read at the water activity
 of the gas, $a_w = p_v/P_\mathrm{sat}(T)$; the transfer coefficient, the area and the time fix how fast it is approached and none of them
@@ -2594,7 +2792,7 @@ one target, a recorded run) is stated as unrecorded until its case exists.  Five
 Section~\ref{sec:drying-two-rooms}.
 \declaredanchor{sec:drying-two-rooms}
 
-\subsection*{Diagnosis of an underperforming dryer \quad(\code{tool=why-did-it-not-dry})}\label{sec:edu-why-did-it-not-dry}
+\subsection*{Diagnosis of an underperforming dryer \quad(\code{tool=dryer-diagnosis})}\label{sec:edu-dryer-diagnosis}
 The \emph{Diagnosis} chapter of the Drying family, written as a handbook chapter with a live engine.  Its opening paragraph is the
 chapter's summary: a dryer whose product leaves wetter than specified is limited by the capacity and the heat of its gas, by the residence
 time of the solid, or by the equilibrium between the solid and the gas, and the diagnosis identifies which from the dryer's own numbers
@@ -2982,6 +3180,16 @@ Nothing waits for an answer, and every number carries its origin mark.
 \subsection*{Batch distillation: the Rayleigh equation \quad(\code{tool=rayleigh})}\label{sec:edu-rayleigh}
 A handbook chapter with a live engine on the batch still.  The opening paragraph is the summary: a simple still has no feed, the pot composition changes as it is consumed, and the balance over an instant gives $\ln(W_0/W) = \int_{x_W}^{x_0}\mathrm{d}x/(y^{*}-x)$.  The figure follows at once: the area under $1/(y^{*}-x)$ on the engine's equilibrium curve beside the logarithm of the holdup ratio of the engine's own time integration (case \code{batch/still/still01\_benzene\_toluene}), with the pot trajectory and controls for the charge, temperature, pressure, offtake and end time.  Six sections, each titled by its quantity: simple batch distillation, the Rayleigh equation with its derivation, the graphical evaluation, the closed form for a constant relative volatility, batch rectification (the McCabe-Thiele staircase of \code{still04\_rectifier\_benzene\_toluene} moving through the run) and the two reflux policies.  Three worked examples are computed live: the graphical area against the engine's holdup ratio, the closed form with the relative volatility read off the engine's curve, and the integral of $\mathrm{d}x/(x_D-x)$ over the rectifier's written instants.  Four problems, optional, come last, before the limits and the references.  Nothing waits for an answer, and every number carries its origin mark.
 \declaredanchor{ch:rayleigh}
+
+\subsection*{Steam distillation \quad(\code{tool=steam-distillation})}\label{sec:edu-steam-distillation}
+A handbook chapter (C674) of the Distillation family, after the batch still: the still with a second liquid.  Water and an organic liquid that stay apart each keep their own vapour pressure, so the pot boils where the two
+vapour pressures added reach the pressure, below the boiling point of either liquid alone.  Every engine number is a golden row of \code{props/thermo/steamDistillation01\_benzene\_water}, read through a generated table:
+the two vapour-pressure laws against temperature with their sum (a chart and a table), the two grid temperatures between which the engine's three-phase flash of an equimolar charge first shows a vapour, the flat
+three-phase line of the composition scan, the boiling points of the two pure liquids, and the same at 50~kPa.  Beside them stand the hand rule (one linear interpolation of the sum to the pressure), the one measured boiling point the pair
+record quotes, the vapour and the mass of steam per kilogram of benzene from the molar masses of the component records, the plateau with the lever rule that says which liquid goes first, and the rows above the plateau up to the dew point of the charge.
+Six sections, a quiz of five and two problems with worked solutions (the still at the lower pressure; a charge of benzene to be carried over).  Rows are marked engine, page or reference.  The page reads recorded rows; nothing runs live.
+Theory: Section~\ref{sec:steam-distillation}.
+\declaredanchor{sec:steam-distillation}
 
 \subsection*{Sour-water stripping: speciation and the reactive column \quad(\code{tool=sour-water})}\label{sec:edu-sour-water}
 Weak-electrolyte equilibria and the reactive stage of a stripper, written as a handbook chapter with a live engine on the eight-stage column \code{steady/distillation/stripper02\_sour\_water\_h2s} (ammonia, carbon dioxide and hydrogen sulfide in water, Davies activity coefficients, ideal-gas vapour). The opening paragraph is the summary; the figure, the pH of every stage, and its control, the reflux ratio (0.3 to 1.0), come next, each change re-running the engine. Sections, each titled by its quantity: the dissociation of $\mathrm{H_2S(aq)}$ with $K_1(T)$ from the record by van't Hoff's relation; the speciation equations (mass action, master balances, electroneutrality) solved by Newton inside every stage; the effective K-value of a reactive stage, $K_i = y_i/x_i$ or $p_i^{\mathrm{eq}}/(P x_i)$; the pH profile, $\mathrm{pH} = -\log_{10}(\gamma_\mathrm{H} m_\mathrm{H})$; and the anchors of the numbers (the chemistry reproduces Edwards et al., AIChE J. 24(6):966--976, 1978, Tables 7 and 8, as verification of a transcription and not validation against measurements). Five worked examples: the apparent dissociation exponent against the record's, the charge balance, the effective ratios, the profile with the stored result of the case beside it, and the reflux sweep. The limits state the declared volatile list (H2S is not volatile in the case), the equilibrium stages and the declared feed state. Every number carries its origin mark.
@@ -3423,6 +3631,36 @@ a seventh tool section:
         substitute for a derivation, and a section that has to reach for
         it is flagging a gap in the Theory Guide rather than filling one.
 \end{itemize}
+
+\subsection*{The notation gate}
+
+A symbol may change its meaning between two domains of the curriculum and
+never inside one: \(R\) is the reflux ratio in distillation, the rejection
+in membranes and the drying rate in drying, and the gas constant on one
+basis in every domain.  The standard of each branch is written once, as a
+table, in \code{docs/design/c722-notation-per-branch.md}; the gate
+\code{check\_lesson\_notation} reads it as data
+(\code{bin/curate/lesson\_notation\_table.tsv}) and holds every glossary
+entry of every lesson against it: the gas constant as \(R\) or
+\(R_\mathrm{g}\) in J/(mol~K), a lower-case \(h\), \(s\) or \(g\) glossed
+\emph{molar} or \emph{specific} with a unit that agrees, a capital \(H\),
+\(S\) or \(G\) extensive, a heat rate written with the symbol its domain
+uses and the sign said once in the domain's home chapter, one case of
+concentration per domain, adsorbed loading as \(q\) in mol/kg with its
+capacity as \(q_\mathrm{max}\), the activation energy \(E_a\), the
+linear-driving-force coefficient \(k_\mathrm{LDF}\), and the dimensionless
+groups upright.  A module the curriculum tree places in no domain fails the
+gate.
+
+The violations present when the gate was written are pinned, one row per
+line, in \code{bin/curate/lesson\_notation\_debt.tsv}; a new violation
+fails, a row that nothing matches any more fails too (delete it), and the
+file only grows through \code{--write --grow "<reason>"}.  Decisions that
+are not debt (a unit published by a cited source, the excess properties)
+live in \code{lesson\_notation\_allowed.tsv}.  The spelling of unit strings
+is specified and switched off until its one mechanical pass has run.  What
+the gate does not read: a symbol in running prose or in an SVG label, and
+whether a displayed number is in the unit its gloss names.
 
 \subsection*{When a tool changes}
 

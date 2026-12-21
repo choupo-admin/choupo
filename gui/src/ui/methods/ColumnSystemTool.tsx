@@ -211,7 +211,7 @@ function CondenserCard({ f, busy }: { f: SystemFacts | null; busy: boolean }): J
       <Row what="reflux stream" value={g4(f?.reflux.engine)} unit="kmol/h" by="engine" />
       <Row what="R D" value={g4(f?.reflux.page)} unit="kmol/h" by="page" />
       <Row what="temperature of the vapour leaving the top stage" value={g4(f?.T_top)} unit="K" by="engine" />
-      <Row what="heat removed in the condenser, Q_C (the engine prints it negative)" value={g4(f ? -f.Q_C : null)} unit="kW" by="engine" />
+      <Row what="heat removed in the condenser, |Q_C| (the engine prints Q_C negative)" value={g4(f ? -f.Q_C : null)} unit="kW" by="engine" />
     </Frame>
   );
 }
@@ -234,14 +234,14 @@ function ReboilerCard({ f, busy }: { f: SystemFacts | null; busy: boolean }): JS
 function EnergyCard({ f, busy }: { f: SystemFacts | null; busy: boolean }): JSX.Element {
   return (
     <Frame id="energy" title="Example 4. The energy balance of the pilot column (engine run)" busy={busy}
-      runKey={`${f?.Q_R ?? "-"}`} arithmetic="H_F + Q_R + Q_C − H_D − H_B, with Q_C as printed (negative); Q_R − Q_C in the sign of the formula">
+      runKey={`${f?.Q_R ?? "-"}`} arithmetic="H_F + Q_R + Q_C − H_D − H_B, with Q_C as printed (negative); Q_R − |Q_C| in the sign of the formula">
       <Row what="enthalpy flow of the feed, F h_F" value={g4(f?.H_F)} unit="kW" by="engine" />
       <Row what="heat supplied, Q_R" value={g4(f?.Q_R)} unit="kW" by="engine" />
       <Row what="enthalpy flow of the distillate, D h_D" value={g4(f?.H_D)} unit="kW" by="engine" />
       <Row what="enthalpy flow of the bottoms, B h_B" value={g4(f?.H_B)} unit="kW" by="engine" />
-      <Row what="heat removed, Q_C" value={g4(f ? -f.Q_C : null)} unit="kW" by="engine" />
+      <Row what="heat removed, |Q_C|" value={g4(f ? -f.Q_C : null)} unit="kW" by="engine" />
       <Row what="inflow less outflow" value={g3(f?.energyResidual)} unit="kW" by="page" />
-      <Row what="Q_R − Q_C" value={g4(f ? f.Q_R + f.Q_C : null)} unit="kW" by="page" />
+      <Row what="Q_R − |Q_C|" value={g4(f ? f.Q_R + f.Q_C : null)} unit="kW" by="page" />
       <Row what="temperature of the feed" value={g4(f?.feedT)} unit="K" by="engine" />
       <Row what="bubble-point temperature of the feed" value={g4(f?.col.feed.T_bubble)} unit="K" by="engine" />
       <Row what="thermal state of the feed, q (liquid fraction)" value={g4(f?.feedQ)} unit="-" by="engine" />
@@ -351,17 +351,17 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
       lines: [
         `D = ${f1(a.D)} kmol/h from Problem 1.  Reflux L_0 = R D = ${Q.R} × ${f1(a.D)} = ${f1(c.L0)} kmol/h.`,
         `V_1 = (R + 1) D = ${Q.R + 1} × ${f1(a.D)} = ${f1(c.V1)} kmol/h.`,
-        `Q_C = V_1 λ = ${f1(c.V1)} × ${Q.lambda} / 3.6 = ${f0(c.Qc)} kW (kmol/h × MJ/kmol = MJ/h; 1 kW = 3.6 MJ/h).`,
+        `|Q_C| = V_1 λ = ${f1(c.V1)} × ${Q.lambda} / 3.6 = ${f0(c.Qc)} kW (kmol/h × MJ/kmol = MJ/h; 1 kW = 3.6 MJ/h).`,
       ],
       error: `Taking the duty on the distillate alone, D λ = ${f0(c.wrong)} kW, forgets that the reflux is `
         + "condensed too: the condenser handles all of the vapour, not the part that leaves.",
     },
     3: {
       lines: [
-        `Saturated liquid feed: the feed adds to the liquid and not to the vapour, so V' = V_1 = ${f1(r.Vliquid)} kmol/h and Q_R = V' λ = ${f0(r.QRliquid)} kW, equal to Q_C = ${f0(r.Qc)} kW.`,
+        `Saturated liquid feed: the feed adds to the liquid and not to the vapour, so V' = V_1 = ${f1(r.Vliquid)} kmol/h and Q_R = V' λ = ${f0(r.QRliquid)} kW, equal to |Q_C| = ${f0(r.Qc)} kW.`,
         `Saturated vapour feed: the feed brings its own vapour, so V' = V_1 − F = ${f1(c.V1)} − ${Q.F} = ${f1(r.Vvapour)} kmol/h.`,
         `New reboiler duty Q_R = ${f1(r.Vvapour)} × ${Q.lambda} / 3.6 = ${f0(r.QRvapour)} kW; it falls by F λ = ${f0(r.overall)} kW.`,
-        `The condenser sees the same vapour V_1 = (R + 1) D, so Q_C stays ${f0(r.Qc)} kW; check by the energy balance: Q_R − Q_C = ${f0(r.QRvapour - r.Qc)} kW, which is the old difference of 0 less F λ.`,
+        `The condenser sees the same vapour V_1 = (R + 1) D, so |Q_C| stays ${f0(r.Qc)} kW; check by the energy balance: Q_R − |Q_C| = ${f0(r.QRvapour - r.Qc)} kW, which is the old difference of 0 less F λ.`,
       ],
       error: "Changing the feed state changes the reboiler and leaves the condenser alone, because the reflux "
         + "and the distillate are the same; lowering both duties, or neither, are the usual slips.",

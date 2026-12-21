@@ -60,17 +60,18 @@ export { CURRICULUM_TREE };
 
 export type MethodToolId =
   | "mccabe" | "fug" | "psychro" | "kremser" | "pinch-composite" | "entu"
-  | "pump-system" | "breakthrough" | "merkel" | "rayleigh" | "levenspiel"
+  | "pump-system" | "breakthrough" | "merkel" | "rayleigh" | "steam-distillation" | "levenspiel"
   | "vanheerden" | "drying" | "hunter-nash" | "column-control" | "thiele"
   | "what-is-temperature" | "flash-operating-line" | "bjerrum" | "salt-mixing"
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
-  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "why-did-it-not-dry" | "which-towel-dries-first" | "drying-balance" | "column-system" | "process-formulation" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "distillation-not-the-villain" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude"
+  | "sentence-to-decision" | "optimizers" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
   | "sle-pair"
+  | "product-to-investment"
   | "sour-water" | "rules-of-thumb" | "bode"
   | "tear-streams" | "relaxation" | "wegstein" | "active-set-qp" | "lub-scaleup"
   | "linear-algebra-without-pain"
@@ -494,32 +495,41 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "The four devices of a steam power plant and the working fluid between them, with the engine's state on each line; the energy balance of each device and of the cycle, the thermal efficiency and the back-work ratio; why heat must be rejected, by the entropy account of the second-law ledger, and the Carnot efficiencies of the extreme temperatures and of the mean temperature of heat addition against the engine's cycle; the cycle on the temperature-entropy and the enthalpy-entropy diagrams drawn on the saturation dome of the same steam equations, with the isentropic exhaust beside the real one; four open problems with worked solutions on engine runs.",
     theory: "sec:rankine-cycle",
   },
-  //  C776 A1 (2026-12-19; docs/design/c776-heat-pumps-and-cold-from-steam.md): "How a heat pump works",
-  //  steps 1-5 of the design's twelve (mechanism, four devices, first law, COP, Carnot bound).  NOT LIVE
-  //  until slices A2 (live knobs) and A3 (diagrams, the rest): then status becomes "live" and the tool
-  //  enters the tree after "rankine-cycle" in "pure-fluids-cycles".  Its homes (`defines`) enter the
-  //  concept index at that point.
+  //  C776 A1-A3 (2026-12-19; docs/design/c776-heat-pumps-and-cold-from-steam.md): "How a heat pump works",
+  //  live: five knobs over two chained runs (the properties case at the two temperatures, then the cycle),
+  //  the T-s and log P-h diagrams, the exergy ledger, the cold utility, the working fluid and the butane splitter.
   {
     id: "heat-pump-cycle", level: "intro",
     blurb: "Why a change of pressure moves heat uphill, and what it costs.",
     label: "How a heat pump works",
-    discipline: "Thermodynamics", kind: "construction", status: "planned",
-    origins: ["engine", "page"],
-    teaches: "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, and the Carnot bound between the same two temperatures with the fraction a real machine reaches.",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, the Carnot bound with the fraction a real machine reaches, the cycle on the T-s and log P-h diagrams, where the work goes in the exergy ledger, the cold utility's declared fraction against the run's, the working fluid, and the butane splitter's heat pump; five knobs, a typed prediction before two readings, a quiz of four and four problems with worked solutions.",
     theory: "sec:heat-pump-cycle",
-    fedBy: "steady/power/heatPump01_ammonia_cycle (unit kpis, stream rows) and props/thermo/refEoS03_ammonia_dome (saturation rows), live runs; "
-      + "gui/src/ui/methods/heatPumpCycleFacts.ts and copArithmetic.ts",
+  },
+  //  C776 B1 (2026-12-20; docs/design/c776-heat-pumps-and-cold-from-steam.md, chapter B, reduced form):
+  //  "Cold from heat", live: the bound of a heat-driven refrigerator, the water half of the machine on the engine
+  //  (the compressor against the pump), absorption drawn with the box that says why it carries no number, and the
+  //  steam jet through the Laval chapter's own ejector function.
+  {
+    id: "cold-from-heat", level: "intro",
+    blurb: "Steam can make cold: absorption, the steam jet, and their costs.",
+    label: "Cold from heat",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Whether spare steam can chill water: yes, by an absorption machine or a steam jet; the reversible bound of a heat-driven refrigerator from three temperatures; water as the refrigerant at vacuum on the engine, with the compressor's kilowatts against the watts of a pump lifting the same mass of liquid; the absorption machine drawn without a number and the records that explain why; the steam jet priced through the ejector model of the Laval chapter with its stated bias; which machine suits which site; a quiz of four and three problems with worked solutions.",
+    theory: "sec:cold-from-heat",
   },
   {
     //  C679 (2026-12-12, slice L1; docs/design/c679-thermo-virtual-labs.md): the experiments of the
     //  Thermodynamics family.  One page; each experiment is the same six parts (apparatus, predict,
     //  move, read, the line of the balance, problems).  L1 builds the shared pieces and the piston.
     id: "thermo-experiments", level: "intro",
-    blurb: "Predict, then read the engine: the adiabatic piston, reversible against sudden.",
+    blurb: "Predict, then read the engine: piston, tank, valve and a boiling mixture.",
     label: "Experiments in thermodynamics",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "An adiabatic change of a closed gas is isentropic only when it is reversible: the same gas compressed to the same pressure in one sudden step against a constant external pressure, in 2, 4 or 8 lots of equal pressure ratio, or reversibly, ends at different temperatures with different work and entropy generated; the enthalpy target of a sudden step, h2 = h1 + (P2 - P1) v1, taken from the first law of the closed system and run on the engine's flash by pressure and enthalpy; free expansion into a vacuum; a typed prediction before every reading, the state read from the engine and the balance line that explains the difference; two open problems on new states with their worked solutions.",
+    teaches: "An adiabatic change of a closed gas is isentropic only when it is reversible: the same gas compressed to the same pressure in one sudden step against a constant external pressure, in 2, 4 or 8 lots of equal pressure ratio, or reversibly, ends at different temperatures with different work and entropy generated; the enthalpy target of a sudden step, h2 = h1 + (P2 - P1) v1, taken from the first law of the closed system and run on the engine's flash by pressure and enthalpy; free expansion into a vacuum; a typed prediction before every reading, the state read from the engine and the balance line that explains the difference; two open problems on new states with their worked solutions; a sealed tank of water heated at constant volume (Experiment 2): the level in the sight glass rises to a liquid-full tank or falls to a dry one according to the mean density against the critical density, the pressure is the saturation pressure of the temperature while two phases remain, and the state after the last phase is gone is read from the reference equation; a valve beside the piston (Experiment 3): the valve keeps the enthalpy, an ideal gas keeps its temperature, nitrogen and carbon dioxide cool, hydrogen at room temperature warms, the sign changes at an inversion temperature read between two engine rows, the mean Joule-Thomson coefficient is the page's finite difference, and the reference equations of nitrogen and carbon dioxide give a second outlet temperature; a closed binary charge boiled under a piston at constant pressure (Experiment 4): the first bubble is richer in the volatile component, the last drop poorer, the boiling range and the heat across it are differences of engine rows, and the lever rule divides the charge.",
     theory: "sec:thermo-experiments",
   },
   {
@@ -891,6 +901,29 @@ export const METHOD_TOOLS: MethodTool[] = [
     fedBy: "gui/src/case/stagesToHardwareTable.json (bin/curate/c755_stages_table.py, golden rows of shortcut03, column37, column21, "
       + "ratebased05 and packedAbsorber03) and live copies of column37 and process05",
   },
+  //  C1000 (2026-12-20), slice K1: how chemical companies compete; branch 6, node `economics`, after the demand.
+  {
+    id: "chemical-competition", level: "core",
+    blurb: "Cost curve, marginal producer, capacity cycle, contracts and barriers to entry.",
+    label: "Competition",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "One ammonia flowsheet run as eight producers that differ in the cost of the hydrogen they buy and in scale (a declared teaching construction), each with its direct variable cost, cash cost and full cost; the producers sorted by cash cost into a cost curve with the demand as a knob, the marginal producer and the price it sets, who earns and who closes at that price, the public price drawn on the curve, the lump of capacity that moves the demand line to a cheaper step, and live runs of one producer at each price; then what decides the cost (the hydrogen price and the capital exponent that the costing method gives, with the correlations the engine extrapolates named), commodity against specialty on the variable share of the yearly cost, integration read as the hydrogen the plant can afford, contracts as three families of runs (the operating rate, take-or-pay on the bought feed, a formula price that follows the hydrogen cost), two regions with a freight per tonne and one ad valorem duty solved as a transport problem with import parity and netback, a licence as the royalty row of another case, barriers to entry as the band between cash and full cost, ten questions each answered by a row, a quiz and four problems with worked solutions.",
+    theory: "sec:chemical-competition",
+  },
+  //  C666 (2026-12-20), slices K1-K2: which model to choose and which is worth developing, on two pans (what a model
+  //  asks, what it gives), every weight an engine run or a count of the catalogue.  Branch 9, node
+  //  `regression-validation`, third child after `sentence-to-decision`.
+  {
+    id: "choosing-a-model", level: "core",
+    blurb: "What a model asks and what it gives, weighed for one decision.",
+    label: "Model choice",
+    discipline: "Property data & parameters", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Models weighed on two pans for one decision: what each family asks (parameters of the molecule or of the pair, the measurement that produces them, how many the catalogue holds, the engine's stop sentence for a parameter that no source holds), what it gives (the average absolute deviation of four models of one pair against twelve measured points, two data sets named; what a binary parameter buys on held-out points, scored on the quantity the decision reads; whether the data can fix it), what a calculation costs (instruction counts as a ratio to NRTL, never seconds), how far a parameter-free law stretches beyond its derivation, the equipment correlations as models, where a model is importantly wrong (three equations of state against the reference equation, the roots they answer with, two forms of UNIFAC), two decisions of which one feels the model, where development pays, and seven questions to ask before choosing.",
+    theory: "sec:choosing-a-model",
+    fedBy: "gui/src/ui/methods/choosingAModelTable.json (bin/curate/c666_choosing_table.py, golden rows of sixteen cases), modelAppetite.json and modelCost.json",
+  },
   //  C665 (2026-12-19), slices K1-K2: the numbers an engineer carries; LAST in the node `modelling`.
   {
     id: "orders-of-magnitude", level: "core",
@@ -957,6 +990,29 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "The tank of the steady balances with its accumulation term kept: the moles held ramp when a pump imposes the outlet flow, a tracer at constant volume follows a first-order lag of time constant N/F (63 per cent after one), the same tank driven sinusoidally gives the Bode point at omega tau = 1, and a valve outlet makes the level settle where a pump lets it integrate.",
     theory: "sec:tank-response",
   },
+  //  C747 (2026-12-20): the first chapter of the sub-node `recycle-purge-bypass`; golden rows of two shipped loops.
+  {
+    id: "recycle-and-purge", level: "core",
+    blurb: "Two boundaries of a loop: recycle ratio, conversion per pass, purge.",
+    label: "Recycle and purge",
+    discipline: "Modelling & scale-up", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "A flowsheet with a stream that returns has two boundaries: the outer one balances the fresh feed against the products, the mixer's adds the recycle and gives what the reactor is fed.  The conversion per pass divides the extent by the reactant entering the reactor, the overall conversion by the fresh reactant only; an inert leaves a loop only by its purge and rises until the purge carries out what the make-up brings; total moles are counted with a generation term; a bypass is the same splitter joined downstream.",
+    theory: "sec:conv-recycle",
+  },
+  //  C656 (2026-12-20): what a run proves and what it assumes; THIRD child of the node `how-choupo-works`.
+  //  The laws file, the closures, entropy per unit, an assumed efficiency on the steam-cycle knob, a correlation,
+  //  the three values of a verdict, a damaged pair, the critical point, an electrolyte outside its range, the
+  //  anchor rows, the four questions; LIVE since slice L2 (quiz of five, three problems).
+  {
+    id: "logic-and-measurement", level: "core",
+    blurb: "What a run proves for any input, what only a measurement gives.",
+    label: "Proof and assumption",
+    discipline: "Modelling & scale-up", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "The two kinds of sentence a run says: the verdicts of the laws (mass, elements, energy, second law, exergy), true for any input and read from the file the engine writes, and the declared assumptions (an efficiency, a correlation, a pair of parameters) that only a measurement supplies; how far an assumed efficiency and a correlation move an answer (two numbers from two runs), a decanter whose every balance closes while the second liquid is lost, three equations of state near the critical point, a simple activity law outside its range, and the anchor rows, a hand check against a measurement; a quiz of five and three open problems with worked solutions.",
+    theory: "sec:logic-and-measurement",
+  },
   //  C754 K1 (2026-12-18): the case-study chapter of the Distillation branch, steps 1-6 (the separation and its
   //  balances, the model and the pressure, what the plant fixed, the shortcut's refusal and estimate, the
   //  rigorous column against the plant, the utilities and the bare-module costs), read from the five Klemola
@@ -974,13 +1030,26 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  column44 (the same column with a mechanical-vapour-recompression heat pump), read from their goldens and the
   //  twin's README ledger; the three engine limits of the twin stated on the page.
   {
-    id: "distillation-not-the-villain", level: "core",
+    id: "column-exergy-heat-pump", level: "core",
     blurb: "Where a column's exergy goes, and what a heat pump saves.",
     label: "Not the villain",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "The second-law ledger of one measured industrial butane splitter before and after a mechanical-vapour-recompression heat pump: the exergy the column itself destroys against the exergy the purchased steam loses in the drop to the reboiler, the duties, the compressor work and the COP, why a close-boiling split suits a heat pump, the COP against the published ones, primary energy and exergy bought and the second-law efficiency before and after, the heat-pump loop's own ledger, the three engine defects of the case stated as they are, and what a fair comparison with a membrane or another separation would need.",
     theory: "sec:not-the-villain",
+  },
+  //  C588 (2026-12-19): the reboiler-condenser-choice chapter, after "column-design" in the Distillation node
+  //  once slice K2 lands (status "planned" until then).  One column, two reboiler routes the engine designs
+  //  (a kettle and a vertical thermosiphon) and the condenser variants (live since slice K2), on goldens of column32 / column32b /
+  //  column17 and recorded native runs with one key changed.
+  {
+    id: "reboiler-condenser-choice", level: "core",
+    blurb: "A kettle and a thermosiphon on one duty, and the condenser.",
+    label: "Reboiler and condenser",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "One column and one duty, the reboiler designed two ways by the engine: a kettle (a pool around a bundle) and a vertical thermosiphon (a loop driven by a density difference), with the coefficients, the critical flux and the circulation read from the engine's rows, the areas side by side, the effect of a hotter or colder steam and of the column pressure, the condenser variants (total or partial, the orientation of the tubes, the coolant) and the sentences the engine prints where it does not size an item; the engine rows of the decision tables; three open problems with worked solutions.",
+    theory: "sec:reboiler-condenser-choice",
   },
   //  C733 (2026-12-19): the packing-correlations chapter, a child of Absorption and extraction (seeAlso in
   //  Distillation): what a packed bed asks of a correlation, the packing as a record, two models on one bed, the
@@ -997,6 +1066,20 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:packing-correlations-chapter",
   },
   //  C747 P6 (2026-12-19): the entry chapter of the sub-branch "Electrolyte solutions" of Thermodynamics.
+  //  C747 P5 (2026-12-19): the entry chapter of the node "Chemical equilibrium" of Thermodynamics.
+  //  How far a reaction goes at fixed temperature and pressure: the extent, the slope of the Gibbs
+  //  energy along it, the equilibrium constant, the quotient and the direction, the element
+  //  balances; read on the water-gas shift reaction by two routes of the engine
+  //  (steady/gibbs/gibbs01_water_gas_shift and props/gibbs/reactionEquilibrium01_water_gas_shift_K).
+  {
+    id: "reaction-equilibrium", level: "core",
+    blurb: "Extent of reaction, Gibbs energy slope, equilibrium constant, quotient.",
+    label: "Reaction equilibrium",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "How far a reaction goes at fixed temperature and pressure: the extent that replaces the amounts of all species, the slope of the Gibbs energy along it as the sum of the stoichiometric coefficient times the chemical potential, the equilibrium constant from the standard Gibbs energy, the reaction quotient and the direction of change with Le Chatelier's principle, and the element balances that count the independent reactions; read on the water-gas shift reaction solved by two independent routes of the engine that meet at one number; three open problems with worked solutions.",
+    theory: "sec:reaction-equilibrium-k",
+  },
   //  What an ion adds to a balance and to a scale of composition: the charge balance, the molality, the
   //  ionic strength, the mean activity coefficient and the pH, read on a dilute sodium chloride solution
   //  (props/electrolyte/composition02_nacl_dilute).  The models of the coefficient are the chapter on the
@@ -1009,6 +1092,69 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "What an ion adds to a balance and to a scale of composition: the species of a sodium chloride solution and the balance of each total, the charge balance that closes the system and fixes the pH, the molality and the activity of an ion, the ionic strength and the mean ionic activity coefficient, and the pH as an activity, read on one dilute run of the engine; three open problems with worked solutions.",
     theory: "sec:ionic-solutions",
+  },
+  //  C525 (2026-12-19): "The books of a plant, from zero", the first chapter of the node "Costs and risk".  The three
+  //  statements of one spray-drying plant on a ladder of three runs (economics04, 05, 05b), thirteen steps, one knob per step.
+  {
+    id: "economics-from-zero", level: "core",
+    blurb: "The three statements of one plant, one change at a time.",
+    label: "Books from zero",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "The money of one spray-drying plant read year by year from the engine's three statements: the income statement from revenue to profit after tax, the cash-flow statement from profit to closing cash and the balance sheet that ties the two to the plant and its owners, with one number changed at a time (depreciable life, tax rate, discount rate, days of credit, the loan's rate and share) to see which rows move and which stay, then the internal rate of return, the payback, the break-even price, the itemised working capital, the sensitivity bars and a loan.",
+    theory: "sec:economics-from-zero",
+  },
+  //  C747 P8 (2026-12-19): the entry chapter of the branch "Unit operations".  What every separation does to
+  //  a feed and what is asked of it: the purity and the recovery, the separation factor of one stage, the
+  //  separating agent, the equilibrium stage and countercurrent contact, read on ONE feed taken to a flash,
+  //  a shortcut design and a rigorous column (flash01, shortcut01 and column01 of the tutorial set).
+  {
+    id: "unit-operation-principle", level: "core",
+    blurb: "Purity, recovery, separation factor, agent, stage, countercurrent.",
+    label: "The principle of a unit operation",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "What every separation does to a feed and what is asked of it: the purity and the recovery of a product, the separation factor that one equilibrium stage makes, energy or a material as the separating agent, the equilibrium stage and its departure, and countercurrent contact as the stage repeated against a flow, read on one benzene and toluene feed taken to a flash, a shortcut design and a rigorous column.",
+    theory: "sec:unit-operation-principle",
+  },
+  //  C747 P7: the entry chapter of the branch "Transport phenomena".  The balance on a differential volume,
+  //  the three flux laws with their coefficients, and the species and heat balances of one catalyst pellet
+  //  (props/reactor/thiele01_sphere_first_order, thiele02_prater_temperature), with the boundary conditions
+  //  and the flux at the surface.  The groups, nu and alpha stay in the chapter on dimensionless groups.
+  {
+    id: "local-balance", level: "core",
+    blurb: "Balance on a small volume, three flux laws, boundary conditions, wall flux.",
+    label: "Local balances and fluxes",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The balance on a differential volume, the three molecular flux laws of momentum, heat and a species with their coefficients at one state, the species and heat balances of a catalyst sphere as the engine solves them, the boundary conditions, and the flux at a surface read as a transfer coefficient and a layer thickness; three open problems with worked solutions.",
+    theory: "sec:local-balance",
+  },
+  //  C747 P9 (2026-12-19): the entry chapter of branch 6 "Synthesis, design and economics of processes".
+  //  The order in which the decisions of a process are taken and the one quantity each fixes: the product and
+  //  its capacity, the economic potential, the hierarchy of decisions, read on one appraised plant
+  //  (steady/economics/economics01_esterification_dcf); the capital, the operating cost and the cash flow are
+  //  linked to the chapters that are their homes.
+  {
+    id: "product-to-investment", level: "core",
+    blurb: "Capacity, economic potential and the order of design decisions.",
+    label: "From product to investment",
+    discipline: "Process design & economics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "The order in which the decisions of a process are taken and the quantity each fixes: the product, its capacity and the hours on stream, the economic potential of the input-output structure before any equipment, the hierarchy of the design decisions (route, recycle, separation, energy) with the annual money at each level, what is bought once against what is paid every year, and the investment decision in time, read on one appraised plant and sent to the chapter that treats each line.",
+    theory: "sec:product-to-investment",
+  },
+  //  C747 P11 (2026-12-19): the entry chapter of the branch "Equations, measurements and numerical results": the
+  //  residual, the iteration and its order, the tolerance and the initial estimate, and a result against a
+  //  measurement, read on the engine's own tables (bubbleT01_ethanol_water; process03_recycle under three solvers).
+  {
+    id: "equations-to-result", level: "core",
+    blurb: "Residual, iteration, order, tolerance and measurement uncertainty.",
+    label: "From equations to a result",
+    discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "What a numerical answer is: a point where a residual is small, reached by iteration from an initial estimate; the scalar Newton table of a bubble point and the tear loop of a recycle under Newton, Wegstein and direct substitution, read as printed; the order of convergence from three successive values; the tolerance and what converged says, checked against the closure of the balance; a failed run; and a result judged against the uncertainty of a measurement; three open problems with worked solutions.",
+    theory: "sec:equations-to-result",
   },
   //  C674 (2026-12-13): the DOOR of the Distillation family.  The chapter starts at the column as
   //  a system (feed, two products, reflux, two duties), writes the balances that hold for every
@@ -1247,7 +1393,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:drying-balance",
   },
   {
-    id: "which-towel-dries-first", level: "core",
+    id: "equilibrium-moisture", level: "core",
     blurb: "The moisture a solid dries toward in a gas of given state.",
     label: "Equilibrium moisture content",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
@@ -1329,7 +1475,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   {
     id: "utilities-heat-quality", level: "core", blurb: "Utility levels, the level each duty takes, and the work of cold.", label: "Heating and cooling utilities",
     discipline: "Heat transfer & energy", kind: "notes", status: "live",
-    origins: ["page", "assumption"],
+    origins: ["engine", "page", "assumption"],
     teaches: "The heating and cooling levels of the engine's utility catalogue (steam at three pressures, hot oil, molten salt, cooling water, chilled water, brine, evaporating ammonia) and the rule by which the engine assigns one to a duty: supply temperature at least dTmin from the duty, the closest level taken, no price compared.  The Carnot factor 1 - T0/T of heat; the saturation temperature of steam from the engine's water vapour-pressure equation; the work per unit of cold from the Carnot COP between evaporator and condenser and a fraction of it that is an input; the working range of seven refrigerants from their boiling point and critical temperature; the heat pump; the trade of exchanger area against utility as the minimum temperature difference falls; steam generation up to supercritical and its feedwater, as text.  Work per unit of heat, never money.",
     theory: "ch:pinch",
   },
@@ -1414,7 +1560,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "fault-diagnosis", level: "core", blurb: "Limits, residuals, redundancy, reconciliation and control charts for plant faults.",
     label: "Fault detection and diagnosis",
     discipline: "Hydraulics & control", kind: "construction", status: "live",
-    origins: ["page", "reference", "assumption"],
+    origins: ["engine", "page", "reference", "assumption"],
     teaches: "Fault detection and diagnosis as a handbook chapter: limits and alarms, balance residuals, absolute humidity as a conserved comparison, redundant sensors and voting, data reconciliation with the global chi-square and measurement tests, exchanger conductance (fouling against a shifted thermometer), a pump against its catalogue curve, time signatures, control charts and average run length, a dehumidifier case history, and seeded exercises with a hidden fault. Every plant is a toy computed in the chapter; no engine is run.",
     //  The Theory Guide has no fault-diagnosis or reconciliation chapter yet;
     //  the nearest real destination is the dynamic tank's mass balance, which
@@ -1589,6 +1735,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "The Rayleigh equation for a binary batch still as the engine evaluates it: the area under 1/(y*-x) against the engine's holdup ratio, the closed form for a constant relative volatility, batch rectification with a moving staircase, and the two reflux policies.",
     theory: "ch:rayleigh",
+  },
+  //  C674 (2026-12-20): the Distillation family's gap "steam distillation".  Golden rows of
+  //  props/thermo/steamDistillation01_benzene_water (three-phase flash scans of water + benzene, the two
+  //  vapour-pressure laws) through a generated table; the hand rule, the steam ratio and the lever rule are the page's.
+  {
+    id: "steam-distillation", level: "core", blurb: "Two immiscible liquids boil where their vapour pressures add up.",
+    label: "Steam distillation",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "Why water and an organic liquid that stay apart boil together below the boiling point of either: the sum of the two vapour pressures against the pressure of the still, the three-phase boiling temperature read from the engine's flash of water and benzene beside the hand rule and one measured boiling point, the vapour and the mass of steam per kilogram of organic from the molar masses, the plateau and the lever rule that says which liquid goes first, the same still at a lower pressure, and when the method is the choice; a quiz of five and two problems with worked solutions.",
+    theory: "sec:steam-distillation",
   },
   //  The ternary sequel of the batch still (residue curve maps): the
   //  ENGINE supplies T_bubble and y* at every composition of a triangular
@@ -1811,7 +1968,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  converts bases (dryingBalance.ts).  The tray page `drying` and the
   //  selection page `dryer-selection` keep their ids and links.
   {
-    id: "why-did-it-not-dry", level: "core", blurb: "Find whether air, residence time or equilibrium limits a dryer.",
+    id: "dryer-diagnosis", level: "core", blurb: "Find whether air, residence time or equilibrium limits a dryer.",
     label: "Dryer diagnosis",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
@@ -2158,7 +2315,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Optimisation of a flowsheet",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Optimisation of a flowsheet by three methods and the selection among them. A cost, a purity limit and two variables (stage count, reflux ratio) form one test problem, smooth and stepped. The closed-form optimum and the Lagrange multiplier as a shadow price are derived. Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes. The shipped integer case optim06 shows the enumeration, with the multiplier checked against the engine. The selection by the shape of the problem and the no free lunch theorem follow. Bayesian optimisation with a Gaussian process and expected improvement follows, with the engine's measured comparison against sqp. A closing group reads the engine's MADS in parallel blocks, its quadratic search step, and column design by relaxation, with optim14 (MT1), the comparison the method does not reach.",
+    teaches: "Optimisation of a flowsheet by three methods and the selection among them. A cost, a purity limit and two variables (stage count, reflux ratio) form one test problem, smooth and stepped. The closed-form optimum and the Lagrange multiplier as a shadow price are derived. Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes. The shipped integer case optim06 shows the enumeration, with the multiplier checked against the engine. The selection by the shape of the problem and the no free lunch theorem follow. Bayesian optimisation with a Gaussian process and expected improvement follows, with the engine's measured comparison against sqp. A closing group reads the engine's MADS in parallel blocks, its quadratic search step, and column design by relaxation, with optim14, the column problem of 1993, and integer decisions, with optim17, whose two integers are searched by neighbourhood and exhaustively.",
     theory: "ch:sqp",
   },
   //  COMMISSIONED 2026-12-07 (DEV.md 4c C641), the owner: "esse e um algoritmo importante ... Eu quero entender
@@ -2781,6 +2938,25 @@ export { ORIGIN_KINDS, ORIGIN_MEANING } from "./originKinds.js";
 export const theoryUrl = (dest: string): string =>
   guideUrl("theoryGuide", dest);
 
+/** OLD TOOL ADDRESSES (C535).  A tool renamed by the quantity or decision it
+ *  teaches keeps its old id here, so a bookmark, a citation or a printed link
+ *  `?tool=<old id>` still opens the tool.  old id -> current id; an old id
+ *  never shadows a live one (tests/toolAliases.test.ts). */
+export const TOOL_ALIASES: Readonly<Record<string, string>> = {
+  "which-towel-dries-first": "equilibrium-moisture",
+  "why-did-it-not-dry": "dryer-diagnosis",
+  "distillation-not-the-villain": "column-exergy-heat-pump",
+};
+
+/** The current id for an address's tool id (itself when it is not an alias). */
+export function resolveToolId(
+  id: string | null,
+  aliases: Readonly<Record<string, string>> = TOOL_ALIASES,
+): string | null {
+  if (id === null) return null;
+  return Object.prototype.hasOwnProperty.call(aliases, id) ? aliases[id]! : id;
+}
+
 /** Boot tool from the URL: `?workspace=methods&tool=<id>` (the contract), or
  *  the legacy Explorer deep-link `?explore=mccabe` WITHOUT a `&key=` stash
  *  (with a key it is the analyzer pop-out tab, which AppShell routes first). */
@@ -2788,7 +2964,7 @@ export function bootTool(): MethodToolId | null {
   if (typeof window !== "undefined") {
     const q = new URLSearchParams(window.location.search);
     if (q.get("explore") === "mccabe" && !q.has("key")) return "mccabe";
-    const t = q.get("tool");
+    const t = resolveToolId(q.get("tool"));
     if (METHOD_TOOLS.some((m) => m.id === t && m.status === "live"))
       return t as MethodToolId;
     // `&path=<id>` without a tool opens that sequence's first step.
@@ -2811,7 +2987,7 @@ export function bootChapter(): string | null {
   if (typeof window === "undefined") return null;
   const q = new URLSearchParams(window.location.search);
   const step = q.get("step");
-  return step && q.get("tool") === bootTool() ? step : null;
+  return step && resolveToolId(q.get("tool")) === bootTool() ? step : null;
 }
 
 // ---- The selection (one home, two readers) ---------------------------------

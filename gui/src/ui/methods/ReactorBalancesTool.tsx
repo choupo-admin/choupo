@@ -341,8 +341,8 @@ function IsothermalCard({ kind, f, dH, busy, err }: {
           : "the molar flows are stream rows (total flow times mole fraction); the conversion, the space time, the Damköhler number, the heat of reaction and the duty are kpis of the unit"} />
       <OriginMark of="page"
         arithmetic={tank
-          ? "generation = ν_j ξ with the engine's ξ; residual = F_j0 − F_j + ν_j ξ; X from streams = (F_A0 − F_A)/F_A0; closed form X = Da/(1 + Da); (−r_A) V; ξ ΔH_r"
-          : "ξ = F_A0 − F_A; generation = ν_j ξ; residual = F_j0 − F_j + ν_j ξ; X from streams = (F_A0 − F_A)/F_A0; k = Da/τ; closed form X = 1 − exp(−Da); ξ ΔH_r"}
+          ? "generation = ν_j ξ with the engine's ξ; residual = F_j0 − F_j + ν_j ξ; X from streams = (F_A0 − F_A)/F_A0; closed form X = Da/(1 + Da); (−r_A) V; ξ ΔH_rxn"
+          : "ξ = F_A0 − F_A; generation = ν_j ξ; residual = F_j0 − F_j + ν_j ξ; X from streams = (F_A0 − F_A)/F_A0; k = Da/τ; closed form X = 1 − exp(−Da); ξ ΔH_rxn"}
         note={tank
           ? "the stoichiometric coefficients are those of the case's reaction; the heat of reaction is the kpi of Run 2, which the tank does not publish"
           : "the tube publishes no extent: the page takes it from the balance of ethanol, so that row closes by construction and the other three rows are the check"} />
@@ -362,9 +362,9 @@ function IsothermalCard({ kind, f, dH, busy, err }: {
             <Row what="extent of reaction, ξ" value={g5(f.xi)} unit="mol/s" by={f.xiFrom ?? "page"} />
             {tank && <Row what="rate of consumption of ethanol at the outlet state, −r_A" value={g5(f.rate_kpi)} unit="mol/(m³ s)" by="engine" />}
             {tank && <Row what="generation term, (−r_A) V" value={g5(f.rateTimesV)} unit="mol/s" by="page" />}
-            <Row what="duty, Q (negative: heat removed)" value={g4(f.Q_kW)} unit="kW" by="engine" />
-            <Row what={tank ? "heat of reaction, ΔH_r (kpi of Run 2)" : "heat of reaction, ΔH_r"} value={g4(tank ? dH : f.dHrxn_kJmol)} unit="kJ/mol" by="engine" />
-            <Row what="extent times heat of reaction, ξ ΔH_r" value={g4(f.Q_fromExtent)} unit="kW" by="page" />
+            <Row what="duty, Q̇ (negative: heat removed)" value={g4(f.Q_kW)} unit="kW" by="engine" />
+            <Row what={tank ? "heat of reaction, ΔH_rxn (kpi of Run 2)" : "heat of reaction, ΔH_rxn"} value={g4(tank ? dH : f.dHrxn_kJmol)} unit="kJ/mol" by="engine" />
+            <Row what="extent times heat of reaction, ξ ΔH_rxn" value={g4(f.Q_fromExtent)} unit="kW" by="page" />
           </Table.Tbody>
         </Table>
       </Box>
@@ -414,7 +414,7 @@ function AdiabaticCard({ f, dH, busy, err }: { f: ReactorFacts; dH: number | nul
         note="the feed and outlet temperatures, the temperature rise and the duty are kpis and stream rows; the molar flows are stream rows" />
       <OriginMark of={["page", "assumption"]}
         assumed="a heat of reaction and a heat capacity of the mixture that do not vary between the feed and the outlet temperature"
-        arithmetic="X = (F_A0 − F_A)/F_A0; ΔT_ad = ΔT / X; mean heat capacity = (−ΔH_r) y_A0 / ΔT_ad, with ΔH_r the kpi of Run 2"
+        arithmetic="X = (F_A0 − F_A)/F_A0; ΔT_ad = ΔT / X; mean heat capacity = (−ΔH_rxn) y_A0 / ΔT_ad, with ΔH_rxn the kpi of Run 2"
         note="this unit publishes no conversion: the page reads it from the streams; the mean heat capacity is the value the engine's rise implies, not a property the engine reports" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-adiabatic-table="">
@@ -423,12 +423,12 @@ function AdiabaticCard({ f, dH, busy, err }: { f: ReactorFacts; dH: number | nul
             <Row what="feed temperature, T_0" value={g5(f.T_in)} unit="K" by="engine" />
             <Row what="outlet temperature, T" value={g5(f.T_out)} unit="K" by="engine" />
             <Row what="temperature rise, T − T_0" value={g4(a.dT)} unit="K" by="engine" />
-            <Row what="duty, Q" value={ex(f.Q_kW)} unit="kW" by="engine" />
+            <Row what="duty, Q̇" value={ex(f.Q_kW)} unit="kW" by="engine" />
             <Row what="conversion of ethanol from the streams, X" value={g5(a.X)} unit="—" by="page" />
             <Row what="largest residual of the four species balances" value={ex(f.worstResidual)} unit="mol/s" by="page" />
             <Row what="adiabatic temperature rise at complete conversion, ΔT / X" value={g4(a.perUnitConversion)} unit="K" by="page" />
             <Row what="mole fraction of ethanol in the feed, y_A0" value={g4(f.yA0)} unit="—" by="engine" />
-            <Row what="mean molar heat capacity implied, (−ΔH_r) y_A0 X / ΔT" value={g4(a.cpImplied)} unit="J/(mol K)" by="page" />
+            <Row what="mean molar heat capacity implied, (−ΔH_rxn) y_A0 X / ΔT" value={g4(a.cpImplied)} unit="J/(mol K)" by="page" />
           </Table.Tbody>
         </Table>
       </Box>
@@ -578,9 +578,9 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
     },
     4: {
       lines: [
-        `ΔT_ad = (−ΔH_r) C_A0 / (ρ c_p) = ${-B.dH}×10³ kJ/kmol × ${B.CA0.toFixed(1)} kmol/m³ / (${B.rho} × ${B.cp} kJ/(m³ K)) = ${f1(h.dTad)} K.`,
+        `ΔT_ad = (−ΔH_rxn) C_A0 / (ρ c_p) = ${-B.dH}×10³ kJ/kmol × ${B.CA0.toFixed(1)} kmol/m³ / (${B.rho} × ${B.cp} kJ/(m³ K)) = ${f1(h.dTad)} K.`,
         `At X = ${B.X.toFixed(2)}: T = ${B.T0} + ${f1(h.dTad)} × ${B.X.toFixed(2)} = ${f1(h.Tout)} °C, a rise of ${f1(h.dT)} K.`,
-        `Isothermal duty: Q = F_A0 X ΔH_r = ${f1(solveTank().FA0)} mol/s × ${B.X.toFixed(2)} × (${B.dH} kJ/mol) = ${f1(h.Q)} kW: ${f1(-h.Q)} kW are removed.`,
+        `Isothermal duty: Q̇ = F_A0 X ΔH_rxn = ${f1(solveTank().FA0)} mol/s × ${B.X.toFixed(2)} × (${B.dH} kJ/mol) = ${f1(h.Q)} kW: ${f1(-h.Q)} kW are removed.`,
         `The volume of Problem 3 holds only for the isothermal reactor: in the adiabatic one the rate constant rises with the temperature along the tube.`,
       ],
       error: "Mixing kJ per mol with kmol per m³ loses a factor of 1000 in the rise.  The adiabatic temperature "

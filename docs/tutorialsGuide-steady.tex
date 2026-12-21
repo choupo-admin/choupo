@@ -6214,6 +6214,98 @@ The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 \end{tutgolden}
 
 \clearpage
+\tutentry{economics05\_books\_working\_capital}{tutorials/steady/economics/economics05\_books\_working\_capital}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dryer) at (0.0,-0.0) {\textbf{dryer}\\[-1pt]{\tiny sprayDryer}};
+  \draw[->] ($(dryer.west)+(-1.05,-0.17)$) -- ($(dryer.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feed};
+  \draw[->] ($(dryer.west)+(-1.05,0.17)$) -- ($(dryer.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {dryingAir};
+  \draw[->] ($(dryer.east)+(0,-0.17)$) -- ($(dryer.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {powder};
+  \draw[->] ($(dryer.east)+(0,0.17)$) -- ($(dryer.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {exhaustAir};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Economic extensions: a building priced by room grade, the two break-evens, a royalty with a patent window, three working-capital methods}
+\begin{tutnarrative}
+sprayDryer07\_design -- spray dryer: DESIGN mode -- targets in, the sizing pass inverts to geometry.
+
+feed: 100 kg/h of a 40 wt\% sucrose solution at 25 $^\circ$C. 40 kg/h sucrose and 60 kg/h water, converted to kmol/h in 0/feed
+
+dryingAir: 50 kmol/h of hot air (real air (N2/O2/Ar)) at 200 $^\circ$C, 1 bar. Dry air (no inlet humidity) for a clean wet-bulb demo.
+
+The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
+
+\end{tutnarrative}
+\tutreadme{The plant of economics04\_building\_royalty\_breakeven (one sized spray dryer in a 17-room oral-solid-dose block) with ONE block changed: the single working-capital fraction workingCapital 0.15; becomes an itemised workingCapital \{ ... \} block. Every income-statement row and the fixed capital are the same as in economics04; the books and the appraisal gain the four accounts the block names. It is the first rung above economics04 of the ladder of "the books of one plant, one change at a time" (item C525); the second rung is economics05b\_books\_with\_loan.}
+\tutreadme{The block declares, in days of the flow each account follows (author-set teaching round numbers): raw-material stock 30 days, receivables 30 days, payables 30 days, minimum cash 15 days. The run prints what the plant holds and what it owes:}
+\tutreadme{$\ast$ receivables 526432 EUR (30 days of sales); $\ast$ raw-material stock 97203 EUR; $\ast$ minimum cash 165791 EUR; $\ast$ payables, owed to suppliers and so the FIRST LIABILITY of the books, 97203 EUR.}
+\tutreadme{The working capital is the assets less the payables: 692223 EUR, against 612600 EUR that the 0.15 fraction of the fixed capital gave in economics04. The total capital invested is 4776223 EUR (the fixed capital 4084000 EUR and the working capital). In the balance sheet of year 0 the assets are 4873426 EUR against a share capital of 4776223 EUR: the payables make up the difference, and the books balance in every year (assets = liabilities + equity, the balanceError row, gated absolutely at 1e-9).}
+\tutreadme{The appraisal moves with the capital and with nothing else: NPV 6886093 EUR at 10 \%, IRR 0.3693, discounted payback 3.21 years, minimum selling price of the powder 15.43 EUR/kg.}
+\tutreadme{A sensitivity \{\} block holds the seven inputs of the tornado (powder price, fixed capital over its estimate-class band, stream factor, labour rate, feed price, discount rate, tax rate); each is moved alone, with no re-solve, and no end flips the sign of the NPV. The table is a sensitivity, not an uncertainty analysis.}
+\begin{tutgolden}
+\goldrow{stream}{dryingAir}{F}{0.0138888888889}
+\goldrow{stream}{dryingAir}{T}{473.15}
+\goldrow{stream}{exhaustAir}{F}{0.0148045297784}
+\goldrow{stream}{exhaustAir}{T}{367.432248267}
+\goldrow{stream}{feed}{F}{0.000957611111111}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{powder}{F}{4.19702215987e-05}
+\goldrow{stream}{powder}{T}{367.432248267}
+\goldrow{kpi}{books}{balanceError}{1.92348306506e-16}
+\goldrow{kpi}{books}{cashTieError}{1.20217691566e-17}
+\goldrow{kpi}{books}{closingCash}{19367419.2725}
+\goldrow{kpi}{books}{netProfitTotal}{14591196.2747}
+\goldrow{kpi}{books}{shareCapitalPaidIn}{4776222.99779}
+\goldrow{kpi}{books}{totalAssets\_y0}{4873425.65144}
+\goldmore{409}
+\end{tutgolden}
+
+\clearpage
+\tutentry{economics05b\_books\_with\_loan}{tutorials/steady/economics/economics05b\_books\_with\_loan}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (dryer) at (0.0,-0.0) {\textbf{dryer}\\[-1pt]{\tiny sprayDryer}};
+  \draw[->] ($(dryer.west)+(-1.05,-0.17)$) -- ($(dryer.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feed};
+  \draw[->] ($(dryer.west)+(-1.05,0.17)$) -- ($(dryer.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {dryingAir};
+  \draw[->] ($(dryer.east)+(0,-0.17)$) -- ($(dryer.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {powder};
+  \draw[->] ($(dryer.east)+(0,0.17)$) -- ($(dryer.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {exhaustAir};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Economic extensions: a building priced by room grade, the two break-evens, a royalty with a patent window, three working-capital methods}
+\begin{tutnarrative}
+sprayDryer07\_design -- spray dryer: DESIGN mode -- targets in, the sizing pass inverts to geometry.
+
+feed: 100 kg/h of a 40 wt\% sucrose solution at 25 $^\circ$C. 40 kg/h sucrose and 60 kg/h water, converted to kmol/h in 0/feed
+
+dryingAir: 50 kmol/h of hot air (real air (N2/O2/Ar)) at 200 $^\circ$C, 1 bar. Dry air (no inlet humidity) for a clean wet-bulb demo.
+
+The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
+
+\end{tutnarrative}
+\tutreadme{The plant of economics05\_books\_working\_capital (the spray dryer with the working capital itemised) with ONE block added: a bank financing \{ ... \} loan. It is the second rung of the ladder of "the books of one plant, one change at a time" (item C525). The loan is half the fixed capital at 6 \% a year, repaid by a level annuity over operating years 1 to 8 with no grace period; the owners discount their own cash flow at 12 \%. The terms are author-set teaching assumptions, not a bank's offer.}
+\tutreadme{$\ast$ the bank pays 2042000 EUR of the fixed capital, so the owners pay in a share capital of 2734223 EUR instead of the whole capital; $\ast$ the balance sheet gains a liability (the loan balance) and the income statement an interest line, so the tax falls and the profit falls by less than the interest; the interest paid over the loan's life is 588683 EUR; $\ast$ the owners' view separates from the project's: equity NPV 6406472 EUR at 12 \%, equity IRR 0.5517, equity discounted payback 2.17 years.}
+\tutreadme{What the loan does NOT move is the project: NPV 6886093 EUR, IRR 0.3693 and discounted payback 3.21 years are those of economics05\_books\_working\_capital to the last digit, because a project's merit does not depend on how it is financed. reports/economics/financing.csv prints the loan year by year (draw, interest, principal, balance, tax, equity cash flow, discount factor) and the summary above.}
+\tutreadme{The books close in every year: assets = liabilities + equity (the balanceError row, gated absolutely at 1e-9), and the closing cash of year 10 is 16860360 EUR.}
+\tutreadme{The sensitivity \{\} block holds the seven inputs of the tornado; with a loan declared the table gains the owners' NPV beside the project's.}
+\tutreadme{Every price, rate, term and fraction is an author-set teaching assumption, not a datum.}
+\begin{tutgolden}
+\goldrow{stream}{dryingAir}{F}{0.0138888888889}
+\goldrow{stream}{dryingAir}{T}{473.15}
+\goldrow{stream}{exhaustAir}{F}{0.0148045297784}
+\goldrow{stream}{exhaustAir}{T}{367.432248267}
+\goldrow{stream}{feed}{F}{0.000957611111111}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{powder}{F}{4.19702215987e-05}
+\goldrow{stream}{powder}{T}{367.432248267}
+\goldrow{kpi}{books}{balanceError}{1.10474817474e-16}
+\goldrow{kpi}{books}{cashTieError}{1.38093521842e-17}
+\goldrow{kpi}{books}{closingCash}{16860359.5989}
+\goldrow{kpi}{books}{netProfitTotal}{14126136.5831}
+\goldrow{kpi}{books}{shareCapitalPaidIn}{2734223.0158}
+\goldrow{kpi}{books}{totalAssets\_y0}{4873425.65144}
+\goldmore{431}
+\end{tutgolden}
+
+\clearpage
 \tutentry{sugarPlantEconomicsSweep}{tutorials/steady/economics/sugarPlantEconomicsSweep}
 \tutwhat{Sugar plant ECONOMICS SWEEP -- IRR / payback / NPV vs RawJuice sucrose content (Phase-2 SweepDriver post-chain differentiator)}
 \begin{tutnarrative}
@@ -9776,6 +9868,162 @@ one isothermal VLLE drum. WHAT IT IS. The cold separator after the nitrobenzene 
 \goldmore{20}
 \end{tutgolden}
 
+\clearpage
+\tutentry{vlle13\_damagedPair\_scale090\_waterButanol}{tutorials/steady/flash/vlle13\_damagedPair\_scale090\_waterButanol}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {butanolRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Decanter of water + 1-butanol with the UNIQUAC pair damaged on purpose (every coefficient of the cited pair scaled by one factor, case-local synthetic record, not catalogue data); see README.}
+\begin{tutnarrative}
+The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: the six coefficients of the cited Winkelman et al. pair are scaled by one factor, in the case-local record constant/parameters/UNIQUAC/nButanol-water.dat (synthetic, not catalogue data). Feed, temperature, pressure and the flash are those of vlle01\_waterButanol; only the pair differs. What the run gives is in README.md, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{This record is DAMAGED on purpose. constant/parameters/UNIQUAC/nButanol-water.dat is the cited pair of vlle01\_waterButanol (Winkelman, Kraai and Heeres, Fluid Phase Equilibria 284 (2009) 71-79, Table 2) with all six coefficients (a\_ij b\_ij c\_ij a\_ji b\_ji c\_ji) multiplied by 0.9. It is a synthetic teaching record: the origin word assumed, with a method line saying how it was scaled, and curation "case-local only; NOT catalogue data". It never goes under data/standards/. What the cited pair gives is vlle01\_waterButanol, run on the same feed at the same T and P.}
+\tutreadme{runCase tutorials/steady/flash/vlle13\_damagedPair\_scale090\_waterButanol; fast. The feed, the temperature (320 K), the pressure (1.013 bar), the flash and the topology are those of vlle01\_waterButanol; the one change is the scale of the pair.}
+\tutreadme{The feed splits in two liquids. The fraction of the feed that lands in the butanol-rich phase is 0.4615 (the undamaged pair, vlle01\_waterButanol: 0.4123), the butanol-rich stream carries 46.15 kmol/h and the water-rich stream 53.85 kmol/h, out of 100.00 kmol/h fed (mass, element and energy closures are gated like every shipped case).}
+\tutreadme{The stability test of the run prints tm\_min = -2.4618e-02 (the run log, not a golden row; scale 1.0 prints -4.0006e-02). The more negative, the stronger the push to split; as the pair is weakened the minimum approaches zero and the two liquids approach each other in composition. The butanol-rich fraction of the feed rises with the weakening (the lever rule: the butanol-rich phase gets poorer in butanol, so more of it is needed to carry the same butanol).}
+\tutreadme{$\ast$ The pair is scaled coefficient by coefficient; the temperature dependence A(T) = a + bT + cT\textasciicircum{}2 and the structural r, q of the catalogue are unchanged. $\ast$ Isothermal two-liquid flash by direct Gibbs minimisation (the phase set LL), as in vlle01\_waterButanol. $\ast$ A damaged record says how a result moves with a parameter; it says nothing about water and butanol.}
+\tutreadme{The scales 0.9, 0.8, 0.7 and 0.5 are vlle13 to vlle16; the cited pair (scale 1) is vlle01\_waterButanol.}
+\begin{tutgolden}
+\goldrow{stream}{butanolRich}{F}{0.0128190744558}
+\goldrow{stream}{butanolRich}{T}{320}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{stream}{waterRich}{F}{0.0149587033219}
+\goldrow{stream}{waterRich}{T}{320}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.0149587033219}
+\goldrow{kpi}{decanter01}{F\_beta}{0.0128190744558}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{P}{101300}
+\goldrow{kpi}{decanter01}{T}{320}
+\goldrow{kpi}{decanter01}{betaFraction}{0.46148668041}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
+\goldmore{3}
+\end{tutgolden}
+
+\clearpage
+\tutentry{vlle14\_damagedPair\_scale080\_waterButanol}{tutorials/steady/flash/vlle14\_damagedPair\_scale080\_waterButanol}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {butanolRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Decanter of water + 1-butanol with the UNIQUAC pair damaged on purpose (every coefficient of the cited pair scaled by one factor, case-local synthetic record, not catalogue data); see README.}
+\begin{tutnarrative}
+The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: the six coefficients of the cited Winkelman et al. pair are scaled by one factor, in the case-local record constant/parameters/UNIQUAC/nButanol-water.dat (synthetic, not catalogue data). Feed, temperature, pressure and the flash are those of vlle01\_waterButanol; only the pair differs. What the run gives is in README.md, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{This record is DAMAGED on purpose. constant/parameters/UNIQUAC/nButanol-water.dat is the cited pair of vlle01\_waterButanol (Winkelman, Kraai and Heeres, Fluid Phase Equilibria 284 (2009) 71-79, Table 2) with all six coefficients (a\_ij b\_ij c\_ij a\_ji b\_ji c\_ji) multiplied by 0.8. It is a synthetic teaching record: the origin word assumed, with a method line saying how it was scaled, and curation "case-local only; NOT catalogue data". It never goes under data/standards/. What the cited pair gives is vlle01\_waterButanol, run on the same feed at the same T and P.}
+\tutreadme{runCase tutorials/steady/flash/vlle14\_damagedPair\_scale080\_waterButanol; fast. The feed, the temperature (320 K), the pressure (1.013 bar), the flash and the topology are those of vlle01\_waterButanol; the one change is the scale of the pair.}
+\tutreadme{The feed splits in two liquids. The fraction of the feed that lands in the butanol-rich phase is 0.5461 (the undamaged pair, vlle01\_waterButanol: 0.4123), the butanol-rich stream carries 54.61 kmol/h and the water-rich stream 45.39 kmol/h, out of 100.00 kmol/h fed (mass, element and energy closures are gated like every shipped case).}
+\tutreadme{The stability test of the run prints tm\_min = -1.1245e-02 (the run log, not a golden row; scale 1.0 prints -4.0006e-02). The more negative, the stronger the push to split; as the pair is weakened the minimum approaches zero and the two liquids approach each other in composition. The butanol-rich fraction of the feed rises with the weakening (the lever rule: the butanol-rich phase gets poorer in butanol, so more of it is needed to carry the same butanol).}
+\tutreadme{$\ast$ The pair is scaled coefficient by coefficient; the temperature dependence A(T) = a + bT + cT\textasciicircum{}2 and the structural r, q of the catalogue are unchanged. $\ast$ Isothermal two-liquid flash by direct Gibbs minimisation (the phase set LL), as in vlle01\_waterButanol. $\ast$ A damaged record says how a result moves with a parameter; it says nothing about water and butanol.}
+\tutreadme{The scales 0.9, 0.8, 0.7 and 0.5 are vlle13 to vlle16; the cited pair (scale 1) is vlle01\_waterButanol.}
+\begin{tutgolden}
+\goldrow{stream}{butanolRich}{F}{0.0151685364993}
+\goldrow{stream}{butanolRich}{T}{320}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{stream}{waterRich}{F}{0.0126092412785}
+\goldrow{stream}{waterRich}{T}{320}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.0126092412785}
+\goldrow{kpi}{decanter01}{F\_beta}{0.0151685364993}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{P}{101300}
+\goldrow{kpi}{decanter01}{T}{320}
+\goldrow{kpi}{decanter01}{betaFraction}{0.546067313975}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
+\goldmore{3}
+\end{tutgolden}
+
+\clearpage
+\tutentry{vlle15\_damagedPair\_scale070\_waterButanol}{tutorials/steady/flash/vlle15\_damagedPair\_scale070\_waterButanol}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {butanolRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Decanter of water + 1-butanol with the UNIQUAC pair damaged on purpose (every coefficient of the cited pair scaled by one factor, case-local synthetic record, not catalogue data); see README.}
+\begin{tutnarrative}
+The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: the six coefficients of the cited Winkelman et al. pair are scaled by one factor, in the case-local record constant/parameters/UNIQUAC/nButanol-water.dat (synthetic, not catalogue data). Feed, temperature, pressure and the flash are those of vlle01\_waterButanol; only the pair differs. What the run gives is in README.md, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{This record is DAMAGED on purpose. constant/parameters/UNIQUAC/nButanol-water.dat is the cited pair of vlle01\_waterButanol (Winkelman, Kraai and Heeres, Fluid Phase Equilibria 284 (2009) 71-79, Table 2) with all six coefficients (a\_ij b\_ij c\_ij a\_ji b\_ji c\_ji) multiplied by 0.7. It is a synthetic teaching record: the origin word assumed, with a method line saying how it was scaled, and curation "case-local only; NOT catalogue data". It never goes under data/standards/. What the cited pair gives is vlle01\_waterButanol, run on the same feed at the same T and P.}
+\tutreadme{runCase tutorials/steady/flash/vlle15\_damagedPair\_scale070\_waterButanol; fast. The feed, the temperature (320 K), the pressure (1.013 bar), the flash and the topology are those of vlle01\_waterButanol; the one change is the scale of the pair.}
+\tutreadme{The feed splits in two liquids. The fraction of the feed that lands in the butanol-rich phase is 0.7875 (the undamaged pair, vlle01\_waterButanol: 0.4123), the butanol-rich stream carries 78.75 kmol/h and the water-rich stream 21.25 kmol/h, out of 100.00 kmol/h fed (mass, element and energy closures are gated like every shipped case).}
+\tutreadme{The stability test of the run prints tm\_min = -1.3467e-03 (the run log, not a golden row; scale 1.0 prints -4.0006e-02). The more negative, the stronger the push to split; as the pair is weakened the minimum approaches zero and the two liquids approach each other in composition. The butanol-rich fraction of the feed rises with the weakening (the lever rule: the butanol-rich phase gets poorer in butanol, so more of it is needed to carry the same butanol).}
+\tutreadme{$\ast$ The pair is scaled coefficient by coefficient; the temperature dependence A(T) = a + bT + cT\textasciicircum{}2 and the structural r, q of the catalogue are unchanged. $\ast$ Isothermal two-liquid flash by direct Gibbs minimisation (the phase set LL), as in vlle01\_waterButanol. $\ast$ A damaged record says how a result moves with a parameter; it says nothing about water and butanol.}
+\tutreadme{The scales 0.9, 0.8, 0.7 and 0.5 are vlle13 to vlle16; the cited pair (scale 1) is vlle01\_waterButanol.}
+\begin{tutgolden}
+\goldrow{stream}{butanolRich}{F}{0.0218736578113}
+\goldrow{stream}{butanolRich}{T}{320}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{stream}{waterRich}{F}{0.00590411996648}
+\goldrow{stream}{waterRich}{T}{320}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.00590411996648}
+\goldrow{kpi}{decanter01}{F\_beta}{0.0218736578113}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{P}{101300}
+\goldrow{kpi}{decanter01}{T}{320}
+\goldrow{kpi}{decanter01}{betaFraction}{0.787451681207}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
+\goldmore{3}
+\end{tutgolden}
+
+\clearpage
+\tutentry{vlle16\_damagedPair\_scale050\_waterButanol}{tutorials/steady/flash/vlle16\_damagedPair\_scale050\_waterButanol}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (decanter01) at (0.0,-0.0) {\textbf{decanter01}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(decanter01.west)+(-1.05,0.00)$) -- ($(decanter01.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(decanter01.east)+(0,-0.17)$) -- ($(decanter01.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {waterRich};
+  \draw[->] ($(decanter01.east)+(0,0.17)$) -- ($(decanter01.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {butanolRich};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Decanter of water + 1-butanol with the UNIQUAC pair damaged on purpose (every coefficient of the cited pair scaled by one factor, case-local synthetic record, not catalogue data); see README.}
+\begin{tutnarrative}
+The decanter of vlle01\_waterButanol with its UNIQUAC pair DAMAGED on purpose: the six coefficients of the cited Winkelman et al. pair are scaled by one factor, in the case-local record constant/parameters/UNIQUAC/nButanol-water.dat (synthetic, not catalogue data). Feed, temperature, pressure and the flash are those of vlle01\_waterButanol; only the pair differs. What the run gives is in README.md, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{This record is DAMAGED on purpose. constant/parameters/UNIQUAC/nButanol-water.dat is the cited pair of vlle01\_waterButanol (Winkelman, Kraai and Heeres, Fluid Phase Equilibria 284 (2009) 71-79, Table 2) with all six coefficients (a\_ij b\_ij c\_ij a\_ji b\_ji c\_ji) multiplied by 0.5. It is a synthetic teaching record: the origin word assumed, with a method line saying how it was scaled, and curation "case-local only; NOT catalogue data". It never goes under data/standards/. What the cited pair gives is vlle01\_waterButanol, run on the same feed at the same T and P.}
+\tutreadme{runCase tutorials/steady/flash/vlle16\_damagedPair\_scale050\_waterButanol; fast. The feed, the temperature (320 K), the pressure (1.013 bar), the flash and the topology are those of vlle01\_waterButanol; the one change is the scale of the pair.}
+\tutreadme{The feed does NOT split: the run prints tm\_min = 1.4055e-12 (the run log, not a golden row; scale 1.0 prints -4.0006e-02), unstable = no, and proves the liquid stable. The whole feed leaves in ONE liquid: the water-rich slot carries 100.00 kmol/h of the 100.00 kmol/h fed, the butanol-rich slot 0.00 kmol/h, and the split fraction is 0.0.}
+\tutreadme{Read the stream names for what they are here: the slot called waterRich holds the single liquid, the 80/20 mixture, not a water-rich phase (a report line of the run that describes it by the weight fraction of butanol is describing that one liquid). The exhibit: a pair too weak to carry a miscibility gap gives a decanter with nothing to separate; nothing in the run is an error: the closure holds, the exit code is 0, and the stability certificate says so.}
+\tutreadme{$\ast$ The pair is scaled coefficient by coefficient; the temperature dependence A(T) = a + bT + cT\textasciicircum{}2 and the structural r, q of the catalogue are unchanged. $\ast$ Isothermal two-liquid flash by direct Gibbs minimisation (the phase set LL), as in vlle01\_waterButanol. $\ast$ A damaged record says how a result moves with a parameter; it says nothing about water and butanol.}
+\tutreadme{The scales 0.9, 0.8, 0.7 and 0.5 are vlle13 to vlle16; the cited pair (scale 1) is vlle01\_waterButanol.}
+\begin{tutgolden}
+\goldrow{stream}{butanolRich}{F}{0}
+\goldrow{stream}{butanolRich}{T}{320}
+\goldrow{stream}{feed}{F}{0.0277777777778}
+\goldrow{stream}{feed}{T}{320}
+\goldrow{stream}{waterRich}{F}{0.0277777777778}
+\goldrow{stream}{waterRich}{T}{320}
+\goldrow{kpi}{decanter01}{F\_alpha}{0.0277777777778}
+\goldrow{kpi}{decanter01}{F\_beta}{0}
+\goldrow{kpi}{decanter01}{F\_in}{0.0277777777778}
+\goldrow{kpi}{decanter01}{P}{101300}
+\goldrow{kpi}{decanter01}{T}{320}
+\goldrow{kpi}{decanter01}{betaFraction}{0}
+\goldrow{kpi}{decanter01}{phaseSet}{1}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-8112.77647513}
+\goldmore{3}
+\end{tutgolden}
+
 \subsection{flowsheets}
 \grouptheory{flowsheets}
 \clearpage
@@ -10398,7 +10646,7 @@ The flash inherits T from its input stream (no explicit operation.T) --- propaga
   \draw[->] ($(split01.east)+(0,0.00)$) -- ($(split01.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {liqProd};
 \end{tikzpicture}
 \end{tutscheme}
-\tutwhat{Recycle loop: the tear stream is solved by Newton (2 iterations, |r|2 3.9e-6)}
+\tutwhat{Recycle loop: the tear stream is solved by Newton (two iterations)}
 \begin{tutnarrative}
 the classic Reactor-Separator-Recycle architecture
 
@@ -12476,6 +12724,46 @@ Numbers are RESULTS pinned by --record. Same clean water-water service, same Gni
 \goldrow{kpi}{hx}{Pr\_shell}{3.15877224506}
 \goldrow{kpi}{hx}{Pr\_tube}{5.85675381464}
 \goldrow{kpi}{hx}{Q}{1885219.36354}
+\goldmore{39}
+\end{tutgolden}
+
+\clearpage
+\tutentry{hxWorkflow2b\_rate\_designed\_dittus\_boelter}{tutorials/steady/heat/hxWorkflow2b\_rate\_designed\_dittus\_boelter}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (hx) at (0.0,-0.0) {\textbf{hx}\\[-1pt]{\tiny heatExchanger}};
+  \draw[->] ($(hx.west)+(-1.05,-0.17)$) -- ($(hx.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {hotShell};
+  \draw[->] ($(hx.west)+(-1.05,0.17)$) -- ($(hx.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {coldTube};
+  \draw[->] ($(hx.east)+(0,-0.17)$) -- ($(hx.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {hotOut};
+  \draw[->] ($(hx.east)+(0,0.17)$) -- ($(hx.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {coldOut};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The exchanger of hxWorkflow2\_rate\_designed rated again with the tube-side film on Dittus-Boelter instead of Gnielinski: same geometry, same streams, same shell law (Kern); only the tube-side Nusselt law changes. Sibling for the comparison of the two laws on one fixed bundle. See README.}
+\begin{tutnarrative}
+hxWorkflow2\_rate\_designed with the tube-side law changed, and nothing else.
+
+The geometry designed in hxWorkflow1\_design\_from\_duty is a FIXED given (`model geometry;`) and is RATED, as in hxWorkflow2\_rate\_designed; the one edit is the tube-side Nusselt law (Gnielinski $\to$ DittusBoelter). The streams, the bundle and the shell law (Kern) are unchanged, so the area is equal in both cases and every difference of U, duty and outlet temperatures is the law's alone. The target outlet of part 1 is not claimed here: what this rating delivers is in README.md, marked to the golden rows.
+
+\end{tutnarrative}
+\tutreadme{hxWorkflow2\_rate\_designed rates a fixed 105-tube, 2-pass bundle with the tube-side film on Gnielinski. This sibling changes ONE word, tubeSide \{ model DittusBoelter; \}; the geometry, the streams, the shell law (Kern) and the flow arrangement are the same. The difference between the two runs is the law's alone.}
+\tutreadme{runCase tutorials/steady/heat/hxWorkflow2b\_rate\_designed\_dittus\_boelter; fast.}
+\tutreadme{The Reynolds number and the area are equal in the two cases (same bundle, same flow): the area is a property of the geometry, never of the film law. The left column is the golden of this case; the right column is read from the golden of hxWorkflow2\_rate\_designed. The Nusselt number changes by itself; U, Q and the outlets follow from it through the resistances, the shell side being unchanged.}
+\tutreadme{$\ast$ The geometry is a fixed given (model geometry;), the bundle designed in hxWorkflow1\_design\_from\_duty; the case rates it, it does not size it. $\ast$ Single-phase clean service; both films are correlations, each with its own validity window.}
+\begin{tutgolden}
+\goldrow{stream}{coldOut}{F}{2.22027777778}
+\goldrow{stream}{coldOut}{T}{311.031890449}
+\goldrow{stream}{coldTube}{F}{2.22027777778}
+\goldrow{stream}{coldTube}{T}{300}
+\goldrow{stream}{hotOut}{F}{1.66527777778}
+\goldrow{stream}{hotOut}{T}{315.29192672}
+\goldrow{stream}{hotShell}{F}{1.66527777778}
+\goldrow{stream}{hotShell}{T}{330}
+\goldrow{kpi}{hx}{C\_cold}{167171.080792}
+\goldrow{kpi}{hx}{C\_hot}{125439.402417}
+\goldrow{kpi}{hx}{C\_r}{0.750365444927}
+\goldrow{kpi}{hx}{H\_closure\_gap\_kW}{-1.59388946486e-10}
+\goldrow{kpi}{hx}{LMTD}{17.064071202}
+\goldrow{kpi}{hx}{NTU}{0.958192906115}
 \goldmore{39}
 \end{tutgolden}
 
@@ -15472,7 +15760,7 @@ A variant run (not shipped; reflux returned over stages 1..3 by shares and a sta
 \end{tutscheme}
 \tutwhat{Trays, two feed trays and reflux of a benzene/toluene/o-xylene column by relaxation with the row-secant Hessian (Viswanathan \& Grossmann 1993, MT1): 26 stages on a one-pressure model against the paper's 30, a comparison}
 \begin{tutnarrative}
-WHAT THIS CASE IS: the number of trays, the two feed trays and the reflux of a benzene/toluene/o-xylene column, all chosen by RELAXATION (`method columnRelaxation`, system/outerDict): the reflux return is spread over 38 candidate stages and each feed over 37 by continuous shares (115 variables with R and D), then the ordinary columns around the relaxed answer are re-solved and the best one is replayed. It is the method's largest witness. It runs with `options \{ hessian rowSecant; maxIter 500; \}` (system/outerDict).
+WHAT THIS CASE IS: the number of trays, the two feed trays and the reflux of a benzene/toluene/o-xylene column, all chosen by RELAXATION (`method columnRelaxation`, system/outerDict): the reflux return is spread over 38 candidate stages and each feed over 37 by continuous shares (114 variables with R and D), then the ordinary columns around the relaxed answer are re-solved and the best one is replayed. It is the method's largest witness. It runs with `options \{ hessian rowSecant; maxIter 500; \}` (system/outerDict).
 
 SOURCE: Viswanathan \& Grossmann, Ind. Eng. Chem. Res. 32 (1993) 2942-2949, problem MT1: data Table VIII (p. 2946); paths Table XV (p. 2948); design Table XVI (p. 2949). Ideal liquid and vapour, "Reid et al. (1987)"; total condenser, kettle reboiler; at most 40 trays; feed 1: 50 kmol/h, z (0.15, 0.25, 0.60), vapour fraction 0.1 at 1.2 bar; feed 2: 50 kmol/h, z (0.55, 0.25, 0.20), vapour fraction 0 at 1.2 bar; the paper's Table VIII pressures p\_reb 1.25, p\_bot 1.20, p\_top 1.10, p\_con 1.05 bar; x\_benzene(top) >= 0.999; x\_tol + x\_xyl (bottoms) >= 0.999; r <= 2; minimise r + (number of trays). Candidates: every tray (p. 2946 text). The paper's Table XV gives r 1.646, feeds on trays 12 and 19, reflux on tray 30 (bottom-up, reboiler tray 1), objective 30.646 = 1.646 + 29; the first relaxed NLP 18.647 with fractional binaries (Table XVa-b); products 34.97 / 65.03 kmol/h (Table XVIb).
 
@@ -15937,7 +16225,7 @@ The loop is slaved (the liquid state is fixed by the condensing pressure), so th
 
 \end{tutnarrative}
 \tutreadme{Ammonia (pure, on its reference equation, Gao et al. 2023, valid 195.49 to 725 K) round a closed loop of four units: an expansion valve (isenthalpic, no work, no heat), an evaporator (a phaseChanger to saturated vapour), an adiabatic compressor (P\_out, isentropic efficiency 0.75) and a condenser (a phaseChanger to saturated liquid). 3.6 kmol/h = 0.01703 kg/s. The two pressures are the specification, the saturation pressures of the evaporating (263.15 K) and condensing (308.15 K) temperatures, read from the companion properties case props/thermo/refEoS03\_ammonia\_dome (2.906396 and 13.499922 bar). The work and both duties are RESULTS. The liquid is the tear (Wegstein, q = 0): the loop is slaved.}
-\tutreadme{Read by the EduTool chapter heat-pump-cycle (C776, "Heat uphill: the heat pump and the refrigerator", to be built), which runs this case live with five knobs and draws its T-s and log P-h diagrams on the dome of refEoS03\_ammonia\_dome.}
+\tutreadme{Read by the EduTool chapter heat-pump-cycle (C776, "How a heat pump works", live): it runs this case with five knobs (each an override of one dictionary line; the two pressures come from the properties case below) and draws the T-s and log P-h diagrams on the dome of refEoS03\_ammonia\_dome. The valve P, the compressor P\_out and eta, and the two outletState lines each stand alone on a line of system/flowsheetDict, so that the page's overrides find them.}
 \tutreadme{$\ast$ compressor shaft work 5.064 kW $\ast$ evaporator duty +18.467 kW (heat picked up at 263.15 K) $\ast$ condenser duty -23.531 kW (heat rejected at 308.15 K) $\ast$ first law of the loop: W + Q\_evaporator + Q\_condenser = 0, the engine's residual 1.0e-12 kW (globalEnergyBoundary); "more heat out than work in" is this line: the heat delivered is the work PLUS the heat picked up. $\ast$ compressor outlet 402.88 K (isentropic 373.51 K) $\ast$ vapour fraction after the valve 0.1634; the valve keeps the enthalpy (8.7118 kW on both sides) and the temperature falls 45 K because part of the liquid flashes $\ast$ COP, cooling = Q\_e/W = 3.647 and heating = -Q\_c/W = 4.647 (page arithmetic, one function in the chapter; the engine prints no COP); Carnot between the run's own temperatures 5.85 and 6.85 $\ast$ second law (reports/balances/exergyBalance\_byUnit.csv, T0 298.15 K): exergy destroyed in the valve 0.348, evaporator 0.000, compressor 0.973, condenser 0.524 kW (sum 1.844); exergy of the cold 2.456 and of the rejected heat 0.764 kW; 2.456 + 0.764 + 1.844 = 5.064 kW, the shaft work. The ledger's PLANT "efficiency" counts both heats as product; a refrigerator sells only the first, a heat pump only the second.}
 \tutreadme{Evaporator duty from the properties case: m (h\_V(263.15 K) - h\_L(308.15 K)) = 0.01703 kg/s (1 595 949.5 - 511 555.5 J/kg) = 18.4672 kW; the engine prints 18.4672 kW, equal to 1e-6 relative (an anchor row of expected). Both pressures are psat of that case, the same number in both. The property surface itself is held by the record's own check values (the run prints checkValues 100, checksReproduced 100). No experimental anchor is claimed for the cycle (MinMax: the model family's anchor is the reference equation's publication).}
 \tutreadme{(The design note of C776 quotes W 5.0621 kW and Q\_e 18.4675 kW: those were measured with the pressures typed to four digits, 2.908 and 13.50 bar, which put the evaporator at 263.164 K and break the identity above. Taking the pressures from the properties case gives 5.0641 and 18.4672 kW.)}
@@ -15958,6 +16246,67 @@ The loop is slaved (the liquid state is fixed by the condensing pressure), so th
 \goldrow{kpi}{compressor}{T\_out}{402.87992242}
 \goldrow{kpi}{compressor}{T\_out\_isen}{373.507250339}
 \goldmore{68}
+\end{tutgolden}
+
+\clearpage
+\tutentry{heatPump02\_water\_vacuum\_cycle}{tutorials/steady/power/heatPump02\_water\_vacuum\_cycle}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (expansionValve) at (72.5,-0.0) {\textbf{expansionValve}\\[-1pt]{\tiny valve}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (evaporator) at (75.4,-0.0) {\textbf{evaporator}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (compressor) at (78.3,-0.0) {\textbf{compressor}\\[-1pt]{\tiny compressor}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (condenser) at (81.2,-0.0) {\textbf{condenser}\\[-1pt]{\tiny phaseChanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (liquidPump) at (0.0,-0.0) {\textbf{liquidPump}\\[-1pt]{\tiny pump}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (motiveBoiler) at (0.0,-1.7) {\textbf{motiveBoiler}\\[-1pt]{\tiny phaseChanger}};
+  \draw[->, dashed] (condenser.south) .. controls +(0,-1.0) and +(0,-1.0) .. (expansionValve.south) node[midway, below, font=\tiny] {liquidHP};
+  \draw[->] (expansionValve) -- (evaporator) node[midway, above, font=\tiny] {twoPhaseLP};
+  \draw[->] (evaporator) -- (compressor) node[midway, above, font=\tiny] {vapourLP};
+  \draw[->] (compressor) -- (condenser) node[midway, above, font=\tiny] {vapourHP};
+  \draw[->] ($(liquidPump.west)+(-1.05,0.00)$) -- ($(liquidPump.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {coldLiquid};
+  \draw[->] ($(motiveBoiler.west)+(-1.05,0.00)$) -- ($(motiveBoiler.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {boilerFeed};
+  \draw[->] ($(liquidPump.east)+(0,0.00)$) -- ($(liquidPump.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {pumpedLiquid};
+  \draw[->] ($(motiveBoiler.east)+(0,0.00)$) -- ($(motiveBoiler.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {motiveSteam};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Vapour-compression cycle of WATER as the refrigerant (IAPWS-IF97) between 5 and 40 degC, evaporating under vacuum, plus the same mass of liquid pumped across the same two pressures: the compressor costs kilowatts, the pump watts (the idea behind absorption cooling).}
+\begin{tutnarrative}
+the same four devices with WATER as the refrigerant, and the pump beside them
+
++-$\to$ [evaporator] -$\to$ vapourLP -$\to$ [compressor] -$\to$ vapourHP --+ | | twoPhaseLP [condenser] \textasciicircum{} | +------------------ [expansionValve] <------- liquidHP <-------+
+
+coldLiquid -$\to$ [liquidPump] -$\to$ pumpedLiquid (a separate line)
+
+Water on IAPWS-IF97. The two PRESSURES are the specification of the cycle: the saturation pressures of 5 degC and 40 degC from the steamTables operations of the companion run (IF97, release R7-97(2012)), typed with their printed digits: psat(278.15 K) = 872.5748611 Pa psat(313.15 K) = 7384.427487 Pa The valve is isenthalpic; the evaporator delivers saturated vapour, the condenser saturated liquid; the compressor is adiabatic with isentropic efficiency 0.75. The shaft work and both duties are RESULTS.
+
+The pump takes the SAME mass of liquid water at the evaporating pressure to the condensing pressure. It is not part of the loop: it is the engine's price of lifting a LIQUID across the pressures the compressor lifts a VAPOUR across (the idea that absorption cooling uses).
+
+The motive boiler is a third separate line: the liquid at the condensing temperature raised to steam at 8 bar and 453.15 K, the motive state of the steam ejector of the chapter laval-nozzle. Its duty per kg is the price of the heat that drives a steam jet; it takes no part in the loop.
+
+The loop is slaved (the liquid state is fixed by the condensing pressure), so the tear is the liquid with Wegstein at q = 0, as in rankine05.
+
+\end{tutnarrative}
+\tutreadme{The four devices of heatPump01\_ammonia\_cycle with water on IAPWS-IF97 (pureFluids \{ water \{ method IF97; \} \}) between 5 degC (278.15 K) and 40 degC (313.15 K): an expansion valve, an evaporator (a phaseChanger to saturated vapour), an adiabatic compressor (P\_out, isentropic efficiency 0.75) and a condenser (a phaseChanger to saturated liquid), 3.6 kmol/h = 0.018 kg/s, the liquid as the tear (Wegstein, q = 0). The evaporator runs under vacuum: the two pressures, 872.5748611 Pa and 7384.427487 Pa, are the saturation pressures of the two temperatures, taken from a steamTables saturation operation (IAPWS-IF97, release R7-97(2012)) and typed with their printed digits. The work and both duties are RESULTS.}
+\tutreadme{Two separate lines stand beside the loop and take no part in it:}
+\tutreadme{$\ast$ liquidPump, an open pump (type pump, P\_out the condensing pressure, eta 0.75) on the SAME mass of liquid water (feed coldLiquid, 278 K, at the evaporating pressure). It is the engine's price of lifting a LIQUID across the two pressures the compressor lifts a VAPOUR across, the fact behind absorption cooling. The feed is 0.15 K below the saturation temperature of its pressure, so that it is a liquid by declaration and not on the saturation curve. $\ast$ motiveBoiler, a phaseChanger on liquid at the condensing temperature (feed boilerFeed, 8 bar) to steam at 8 bar and 453.15 K (superheat over the saturation temperature of 8 bar). The state is the motive steam of the steam ejector of the Laval chapter (laval-nozzle, step "The steam ejector"); the duty per kilogram is the heat a steam jet spends per kilogram of motive steam.}
+\tutreadme{Read by the EduTool chapter cold-from-heat (C776 slice B1, "Cold from heat", live): it runs this case once, reads the cold, the compressor, the pump and the boiler from its rows, and sets the compressor against the pump. The valve P, the compressor P\_out and the pump P\_out each stand alone on a line of system/flowsheetDict.}
+\tutreadme{$\ast$ cold picked up in the evaporator +42.201 kW at 278.15 K $\ast$ compressor shaft work 8.6513 kW, outlet 529.62 K (isentropic 468.27 K) $\ast$ condenser duty -50.852 kW at 313.15 K $\ast$ first law of the loop: W + Q\_evaporator + Q\_condenser = 0, the engine's residual 2.6e-12 kW (globalEnergyBoundary) $\ast$ vapour fraction after the valve 0.058866 (the enthalpy is kept; 6 \% of the liquid flashes) $\ast$ the pump: 0.15643 W for the same 0.018 kg/s across the same two pressures: the compressor's work is 55 310 times that (page arithmetic, the ratio of two engine powers) $\ast$ the motive boiler: 47.275 kW for 0.018 kg/s of steam at 8 bar and 453.15 K (2 624 kJ/kg of motive steam, page arithmetic) $\ast$ COP of cooling (page arithmetic, one function, the engine prints no COP): 42.201 / 8.6513 = 4.878, against the Carnot value 278.15 / 35 = 7.947 between the two saturation temperatures}
+\tutreadme{The mass balance of the loop reads NOT\_APPLICABLE, reason CLOSED\_CYCLE (as rankine05); the second law holds in every unit.}
+\begin{tutgolden}
+\goldrow{stream}{boilerFeed}{F}{0.001}
+\goldrow{stream}{boilerFeed}{T}{313.15}
+\goldrow{stream}{coldLiquid}{F}{0.001}
+\goldrow{stream}{coldLiquid}{T}{278}
+\goldrow{stream}{liquidHP}{F}{0.001}
+\goldrow{stream}{liquidHP}{T}{313.15}
+\goldrow{stream}{motiveSteam}{F}{0.001}
+\goldrow{stream}{motiveSteam}{T}{453.150010814}
+\goldrow{stream}{pumpedLiquid}{F}{0.001}
+\goldrow{stream}{pumpedLiquid}{T}{278.000522042}
+\goldrow{stream}{twoPhaseLP}{F}{0.001}
+\goldrow{stream}{twoPhaseLP}{T}{278.15}
+\goldrow{stream}{vapourHP}{F}{0.001}
+\goldrow{stream}{vapourHP}{T}{529.624890549}
+\goldmore{105}
 \end{tutgolden}
 
 \clearpage

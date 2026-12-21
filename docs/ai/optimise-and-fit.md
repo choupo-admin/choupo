@@ -55,9 +55,9 @@ The order, one stop after each (the user reads and decides):
    finding).  A knob the objective does not depend on is dropped.
 4. **Then the driver** (`drivers` pack): `designSpec` when a target must be met
    exactly (as many knobs as targets); `optimization` for a best value, with
-   `method sqp;` as soon as a constraint exists and ALL variables are continuous (an INTEGER knob
-   such as a feed stage or the stage count: `method mads;` with `integer true;`, snippet in
-   `outer-drivers.md`, which also has the opt-in `evaluationBlock`/`threads` keys for an expensive evaluation; sqp would float it) (it prints the shadow price of
+   `method sqp;` as soon as a constraint exists (an INTEGER knob
+   such as a feed stage or the stage count: `integer true;` on the variable, with `method sqp;` or `method mads;`, snippets in
+   `outer-drivers.md`, which also has the opt-in `evaluationBlock`/`threads` keys for an expensive evaluation; without `integer true;` sqp treats the knob as a real number) (an integer answer is the best of what the method VISITED: `integer true;` on one variable under sqp enumerates every value; on two or more sqp SEARCHES the combinations, all of them or by neighbourhood (`integerSearch`, `outer-drivers.md`), and the run prints which it proved; mads and `columnRelaxation` visit a neighbourhood, so a best row on the edge of the visited values asks for a wider box; write a stage count as a whole number, a fraction is read by its whole part; Theory Guide `sec:minlp-what-is-certified` and `sec:integer-search`, EduTool `optimizers` steps 20-26) (it prints the shadow price of
    each active constraint: report them, they are the answer to "what does the
    limit cost?"); `paretoSweep` when two objectives pull apart.  Without a
    constraint a minimum usually sits on a bound: that is a missing constraint.

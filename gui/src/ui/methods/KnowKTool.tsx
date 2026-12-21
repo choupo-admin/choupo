@@ -573,7 +573,7 @@ export function KnowKTool(): JSX.Element {
                 <Table.Td ff="monospace">{fmt(m.decay.kPrime, 4)} ± {fmt(m.decay.seKPrime, 2)} 1/s  ({m.decay.points} points)</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>k = k' / c</Table.Td>
                 <Table.Td ff="monospace">{kApp !== null ? fmt(kApp, 4) : "—"} cm3/(mol s)</Table.Td></Table.Tr>
-              <Table.Tr><Table.Td>k of the engine's law at {T} K (Reaction.cpp, modifiedArrheniusRate)</Table.Td>
+              <Table.Tr><Table.Td>k of the engine's law at {T} K, evaluated on the page from the A and Ea the log announces and the record's b (the form of Reaction.cpp, modifiedArrheniusRate)</Table.Td>
                 <Table.Td ff="monospace">{kEng !== null ? fmt(kEng, 4) : "—"} cm3/(mol s)</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>recovered / engine</Table.Td>
                 <Table.Td ff="monospace">{kApp !== null && kEng !== null ? fmt(kApp / kEng, 4) : "—"}</Table.Td></Table.Tr>

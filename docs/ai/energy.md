@@ -189,6 +189,26 @@ then read `(carried: heat-link …)` in `utilityAllocation`, and only the
 un-integrated duty (e.g. the reboiler) draws a utility — so the report shows
 the **saving**.  Tutorial: `heatlink01_condenser_to_heater`.
 
+**The temperatures are judged, not only the kilowatts.**  Every heat wire has
+a row in `reports/balances/heatWires.csv` (and `law = heatWire` in
+`reports/laws/units.csv`): the giver's and the taker's end temperatures, the
+smallest difference, the entropy the pair makes.  A giver that leaves colder
+than the taker enters, or enters colder than the taker leaves, `VIOLATES`
+(`HEAT_WIRE_CROSSED`) whatever the arrangement; a crossing between the ends
+(where a pure fluid starts to boil) is `HEAT_WIRE_CROSSED_INSIDE`.  An ALARM:
+the exit code does not move.  The default is counter-current; a wire that
+would cross co-current says so.  To have the co-current ends judged, declare
+it on the wire:
+
+```
+energyInputs ( { from evaporator.duty;  kind heat;  target Q;  arrangement coCurrent; } );
+```
+
+Judged: `heater`, `phaseChanger` (one stream in, one out), `cstr`, a column's
+`condenser`, and its `reboiler` at the bottom temperature.  Any other unit, or
+a wire that is not the whole duty of its unit, is `NOT_JUDGED` with the reason
+unless its temperatures already decide.
+
 **Forward vs feedback.**  A *forward* link runs in one pass (the producer
 column solves before its heat consumer).  A *feedback* link — the condenser
 preheating the column's OWN feed — is circular: an **energy tear**.  The

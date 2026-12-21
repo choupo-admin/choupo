@@ -28,7 +28,7 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 export type { LessonStep, SymbolGloss };
 
 export const PACKING_OPENING = "A packed bed is sized by the coefficients of a few correlations, and the correlations were fitted "
-  + "on beds and liquids other than the one being designed.  The chapter asks what a bed needs from them, how a packing is written down for the "
+  + "on other beds and other liquids.  The chapter asks what a bed needs from them, how a packing is written down for the "
   + "engine, and then puts each law beside the points that were measured: the effective area against two laboratories, the "
   + "liquid film, the gas film, and the pressure drop, the holdup and the flood point.  The deviations are printed with their "
   + "signs and some are large.  The last two steps read what the choice of law does to the height of one bed and which law is "
@@ -45,10 +45,11 @@ export const PACKING_STEPS: readonly LessonStep[] = [
     body: "A packed absorber is a stack of cells, and each cell needs five numbers before its balance can be written: "
       + "the area the liquid really exposes to the gas, the two film coefficients of the {@two-film-model|two-film model}, "
       + "the liquid held on the packing and the pressure drop of the gas.  Definition. The effective interfacial area per "
-      + "volume of bed, \\(a_e\\), is the part of the packing's surface on which gas and liquid are in contact; it is smaller "
-      + "than the packing's geometric area \\(a_p\\) when the liquid does not wet all of it, and it depends on the liquid "
+      + "volume of bed, \\(a_e\\), is the part of the packing's surface on which gas and liquid are in contact; it is usually "
+      + "smaller than the packing's geometric area \\(a_p\\), when the liquid does not wet all of it, and can exceed it at high "
+      + "liquid loads, where drops and ripples add surface; it depends on the liquid "
       + "flow, the surface tension and the packing.  It multiplies every {@mass-transfer-coefficient|film coefficient} in "
-      + "the flux, so an error in \\(a_e\\) is an error in the height of the bed.  The card reads one live-case bed: its "
+      + "the {@flux|flux}, so an error in \\(a_e\\) is an error in the height of the bed.  The card reads one live-case bed: its "
       + "packing, its height and cell count, the height and number of {@transfer-unit|transfer units} it returns and the pressure drop and "
       + "flood fraction of the same run.",
     leadsTo: {
@@ -62,7 +63,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
       { sym: "Z", means: "Height of packing.", unit: "m" },
       { sym: "H_{OG}", means: "Height of an overall gas-phase transfer unit.", unit: "m" },
       { sym: "N_{OG}", means: "Number of overall gas-phase transfer units.", unit: "-" },
-      { sym: "a_e", means: "Effective interfacial area per volume of bed.", unit: "m²/m³" },
+      { sym: "a_e", means: "Effective interfacial area per volume of bed.", unit: "m2/m3" },
       { sym: "K_G", means: "Overall gas-phase mass-transfer coefficient.", unit: "m/s" },
       { sym: "m", means: "Slope of the equilibrium line in the units of the two coefficients.", unit: "-" },
       { sym: "k_G, k_L", means: "Gas-film and liquid-film mass-transfer coefficients.", unit: "m/s" },
@@ -106,7 +107,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
       + "properties.  The law of Rocha, Bravo and Fair is low at every point of both sets; the law of Tsai and co-workers "
       + "is within a few per cent of both.  Billet and Schultes's law, on the two ring packings of the second laboratory, is low "
       + "too.  The deviation is the engine's value minus the measured, over the measured, with its sign; the table lists "
-      + "the points of the first laboratory one by one, the average absolute deviation (AAD) of each set, and the mean "
+      + "the points of the first laboratory one by one, the {@average-absolute-deviation|average absolute deviation} (AAD) of each set, and the mean "
       + "signed deviation.  Where the sign never changes the model is biased, not noisy.",
     leadsTo: {
       tool: "one-flux-many-units",
@@ -180,7 +181,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "What the choice of law costs in bed height",
     body: "The bed of the first step is run four times, under the two area laws and the two film laws, with nothing else "
-      + "changed.  Each run reports the height of a transfer unit, the number of units and the recovery of the solute.  "
+      + "changed.  Each run reports the height of a transfer unit, the number of units and the {@recovery|recovery} of the solute.  "
       + "The page divides each height by the shipped run's.  The number of units is the separation the bed does; the "
       + "height of a unit is what the coefficients cost.  A law that overstates the area, or the films, builds a "
       + "shorter bed that then misses its recovery; a law that understates builds a taller one.",

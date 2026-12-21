@@ -52,8 +52,8 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Three diffusivities with one unit",
     body: "Momentum, energy and a dissolved species are spread through a fluid by molecular motion, and the three "
-      + "laws of that spreading share one shape: a flux equals a diffusivity times the gradient of the quantity "
-      + "per unit volume.  Newton's law of viscosity, Fourier's law of conduction and Fick's law of diffusion "
+      + "laws of that spreading share one shape: a {@flux|flux} equals a diffusivity times the gradient of the quantity "
+      + "per unit volume.  {@newtons-law-of-viscosity|Newton's law of viscosity}, {@fouriers-law|Fourier's law of conduction} and {@ficks-law|Fick's law of diffusion} "
       + "are the three cases; they are stated here and not derived, because the derivation belongs with the local "
       + "balance and the molecular fluxes.  "
       + "The kinematic viscosity is the dynamic viscosity divided by the mass density, and it is the diffusivity "
@@ -67,12 +67,12 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       + "counts how many groups a problem has; this chapter says what the common ones mean.",
     formula: String.raw`\nu = \frac{\mu}{\rho}, \qquad \alpha = \frac{k}{\rho\,c_p}`,
     where: [
-      { sym: "\\nu", means: "kinematic viscosity, the diffusivity of momentum", unit: "m²/s" },
-      { sym: "\\mu", means: "dynamic viscosity of the fluid", unit: "Pa·s" },
-      { sym: "\\rho", means: "mass density of the fluid", unit: "kg/m³" },
-      { sym: "\\alpha", means: "thermal diffusivity, the diffusivity of energy", unit: "m²/s" },
-      { sym: "k", means: "thermal conductivity of the fluid", unit: "W/(m·K)" },
-      { sym: "c_p", means: "specific heat capacity at constant pressure, per unit mass", unit: "J/(kg·K)" },
+      { sym: "\\nu", means: "kinematic viscosity, the diffusivity of momentum", unit: "m2/s" },
+      { sym: "\\mu", means: "dynamic viscosity of the fluid", unit: "Pa s" },
+      { sym: "\\rho", means: "mass density of the fluid", unit: "kg/m3" },
+      { sym: "\\alpha", means: "thermal diffusivity, the diffusivity of energy", unit: "m2/s" },
+      { sym: "k", means: "thermal conductivity of the fluid", unit: "W/(m K)" },
+      { sym: "c_p", means: "specific heat capacity at constant pressure, per unit mass", unit: "J/(kg K)" },
     ],
     defines: [
       { id: "kinematic-viscosity", name: "Kinematic viscosity",
@@ -103,9 +103,9 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{Re}", means: "Reynolds number", unit: "-" },
       { sym: "U", means: "characteristic velocity of the flow, chosen by the equipment", unit: "m/s" },
       { sym: "L", means: "characteristic length, chosen by the equipment", unit: "m" },
-      { sym: "\\nu", means: "kinematic viscosity of the fluid", unit: "m²/s" },
-      { sym: "\\rho", means: "mass density of the fluid", unit: "kg/m³" },
-      { sym: "\\mu", means: "dynamic viscosity of the fluid", unit: "Pa·s" },
+      { sym: "\\nu", means: "kinematic viscosity of the fluid", unit: "m2/s" },
+      { sym: "\\rho", means: "mass density of the fluid", unit: "kg/m3" },
+      { sym: "\\mu", means: "dynamic viscosity of the fluid", unit: "Pa s" },
     ],
     defines: [
       { id: "reynolds-number", name: "Reynolds number",
@@ -137,9 +137,9 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{Pr}", means: "Prandtl number", unit: "-" },
       { sym: "\\mathrm{Sc}", means: "Schmidt number", unit: "-" },
       { sym: "\\mathrm{Le}", means: "Lewis number", unit: "-" },
-      { sym: "\\nu", means: "kinematic viscosity of the fluid", unit: "m²/s" },
-      { sym: "\\alpha", means: "thermal diffusivity of the fluid", unit: "m²/s" },
-      { sym: "D", means: "diffusion coefficient of the species in the fluid", unit: "m²/s" },
+      { sym: "\\nu", means: "kinematic viscosity of the fluid", unit: "m2/s" },
+      { sym: "\\alpha", means: "thermal diffusivity of the fluid", unit: "m2/s" },
+      { sym: "D", means: "diffusion coefficient of the species in the fluid", unit: "m2/s" },
     ],
     defines: [
       { id: "prandtl-number", name: "Prandtl number", terms: ["Prandtl number"] },
@@ -170,8 +170,8 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{Pe}_m", means: "Péclet number for mass", unit: "-" },
       { sym: "U", means: "characteristic velocity of the flow", unit: "m/s" },
       { sym: "L", means: "characteristic length, chosen by the equipment", unit: "m" },
-      { sym: "\\alpha", means: "thermal diffusivity of the fluid", unit: "m²/s" },
-      { sym: "D", means: "diffusion coefficient of the species in the fluid", unit: "m²/s" },
+      { sym: "\\alpha", means: "thermal diffusivity of the fluid", unit: "m2/s" },
+      { sym: "D", means: "diffusion coefficient of the species in the fluid", unit: "m2/s" },
       { sym: "\\mathrm{Re}", means: "Reynolds number built on the same velocity and length", unit: "-" },
       { sym: "\\mathrm{Pr}", means: "Prandtl number", unit: "-" },
       { sym: "\\mathrm{Sc}", means: "Schmidt number", unit: "-" },
@@ -189,8 +189,8 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
     body: "A film coefficient of heat or mass has a unit, and a correlation needs a number without one.  The "
       + "Nusselt number is the heat-transfer coefficient times a length divided by the thermal conductivity of "
       + "the fluid: it compares the heat that convection moves through the film with the heat that conduction "
-      + "alone would move through a layer of fluid of that thickness, so a value of one means that the "
-      + "fluid is effectively at rest.  The Sherwood number does the same for mass: the {@mass-transfer-coefficient|mass-transfer "
+      + "alone would move through a layer of thickness L, so a value of order one means conduction alone across "
+      + "that length; the exact conduction value depends on the geometry and on the length chosen (\\(2\\) for a sphere on its diameter).  The Sherwood number does the same for mass: the {@mass-transfer-coefficient|mass-transfer "
       + "coefficient} times a length divided by the diffusion coefficient.  Both use the property of the "
       + "fluid and not of the wall, which separates them from the Biot number of a later step.  "
       + "The Stanton number is the Nusselt number divided by the product of the Reynolds and Prandtl "
@@ -204,11 +204,11 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{Nu}", means: "Nusselt number", unit: "-" },
       { sym: "\\mathrm{Sh}", means: "Sherwood number", unit: "-" },
       { sym: "\\mathrm{St}", means: "Stanton number", unit: "-" },
-      { sym: "h", means: "heat-transfer coefficient of the film", unit: "W/(m²·K)" },
+      { sym: "h", means: "heat-transfer coefficient of the film", unit: "W/(m2 K)" },
       { sym: "k_c", means: "mass-transfer coefficient of the film", unit: "m/s" },
       { sym: "L", means: "characteristic length, chosen by the equipment", unit: "m" },
-      { sym: "k", means: "thermal conductivity of the fluid", unit: "W/(m·K)" },
-      { sym: "D", means: "diffusion coefficient of the species in the fluid", unit: "m²/s" },
+      { sym: "k", means: "thermal conductivity of the fluid", unit: "W/(m K)" },
+      { sym: "D", means: "diffusion coefficient of the species in the fluid", unit: "m2/s" },
       { sym: "\\mathrm{Re}", means: "Reynolds number", unit: "-" },
       { sym: "\\mathrm{Pr}", means: "Prandtl number", unit: "-" },
     ],
@@ -253,7 +253,7 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
         terms: ["Chilton-Colburn analogy", "Chilton-Colburn", "j-factor", "j factor"],
         not: ["Colburn's equation", "Colburn's closed form"] },
     ],
-    note: "The exponent one third is the one of the laminar boundary layer; the chapter on dimensional analysis "
+    note: "The exponent one third is the one of the laminar {@boundary-layer|boundary layer}; the chapter on dimensional analysis "
       + "shows where it comes from and how far it can be trusted.",
   },
   {
@@ -273,11 +273,11 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\mathrm{Bi}_h", means: "Biot number for heat", unit: "-" },
       { sym: "\\mathrm{Bi}_m", means: "Biot number for mass", unit: "-" },
-      { sym: "h", means: "heat-transfer coefficient of the film outside the body", unit: "W/(m²·K)" },
+      { sym: "h", means: "heat-transfer coefficient of the film outside the body", unit: "W/(m2 K)" },
       { sym: "k_c", means: "mass-transfer coefficient of the film outside the body", unit: "m/s" },
       { sym: "L", means: "characteristic length of the body, volume over surface or radius", unit: "m" },
-      { sym: "k_s", means: "thermal conductivity of the solid", unit: "W/(m·K)" },
-      { sym: "D_\\mathrm{eff}", means: "effective diffusion coefficient inside the body", unit: "m²/s" },
+      { sym: "k_s", means: "thermal conductivity of the solid", unit: "W/(m K)" },
+      { sym: "D_\\mathrm{eff}", means: "effective diffusion coefficient inside the body", unit: "m2/s" },
     ],
     defines: [
       { id: "biot-number", name: "Biot number", terms: ["Biot number"] },

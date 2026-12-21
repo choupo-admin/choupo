@@ -92,6 +92,14 @@ M = "gui/src/ui/methods/"
 
 #  file, needle, what is claimed absent, probes
 CLAIMS = [
+    #  C525 K2 (2026-12-19): the chapter "The books of a plant, from zero" quotes two engine sentences VERBATIM from
+    #  recorded runs (tests/fixtures/c525_economics_from_zero.json holds them equal); each is a sentence the engine prints.
+    (M + "EconomicsFromZeroTool.tsx", "debtFractionZero:",
+     "the engine's sentence for a loan share of zero, quoted from a recorded run",
+     [("present", "src/postProcessing/EconomicsPass.cpp", r"strictly between 0 and 1 -- the share of the financed capital")]),
+    (M + "EconomicsFromZeroTool.tsx", "depreciationNotice:",
+     "the engine's notice for a depreciation word other than straightLine, quoted from a recorded run",
+     [("present", "src/postProcessing/EconomicsPass.cpp", r"not implemented \(only straightLine\)")]),
     #  C674 (2026-12-12): the entry chapter of Drying computes its contact route under vacuum on the
     #  page and says the engine has neither unit.  C664 registers the unit; when it lands these two
     #  probes fail and the sentences (and the page's Route 2) are rewritten to run it.

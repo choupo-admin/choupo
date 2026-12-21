@@ -99,7 +99,7 @@ export const SBS_STEPS: readonly LessonStep[] = [
       + "pressure, and both families fit the water activity of the chlorides closely. The "
       + "published twins of one reverse-osmosis stage on six ions differ in one word of the "
       + "thermodynamic dictionary, the family. The table reads their published recorded "
-      + "values, the cumulative recovery after three of the seven elements: a flowsheet run is "
+      + "values, the cumulative {@recovery|recovery} after three of the seven elements: a flowsheet run is "
       + "not repeated by the page. A difference of several per cent in the activity coefficient "
       + "of the dominant pair moves the recovery of the vessel by less than a tenth of a "
       + "percentage point. The disagreement of the models was large in the quantity "

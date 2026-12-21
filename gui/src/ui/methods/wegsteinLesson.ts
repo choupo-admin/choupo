@@ -138,8 +138,8 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
       + "state x, solves the units once in order and obtains the stream G(x) that returns to the cut.  "
       + "G has no formula: it is a reactor, a flash and a splitter run in order.  The plant is "
       + "consistent when the returned state equals the assumed one, x = G(x), which is the same as a "
-      + "zero of the tear residual r(x) = G(x) - x (derived in the {@tear-stream|tear-stream chapter}).  The fixed-point form is the one that direct "
-      + "substitution and Wegstein's method use; the residual form is the one {@newton-method|Newton's method} uses "
+      + "zero of the tear {@residual|residual} r(x) = G(x) - x (derived in the {@tear-stream|tear-stream chapter}).  The fixed-point form is the one that {@fixed-point-iteration|direct "
+      + "substitution} and Wegstein's method use; the residual form is the one {@newton-method|Newton's method} uses "
       + "(Westerberg, Hutchison, Motard and Winter 1979, Process Flowsheeting).",
     formula: String.raw`x = G(x) \qquad \text{equivalently} \qquad r(x) = G(x) - x = 0`,
     where: [
@@ -185,41 +185,32 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
       { sym: "P", means: "pressure of the torn stream (bar in the Wegstein vector; the Newton vector packs it in pascals)", unit: "bar" },
       { sym: "N_c", means: "number of components in the flowsheet" },
     ],
-    note: "In the engine: src/unitOperations/flowsheet/Flowsheet.cpp:2009-2042 (the Wegstein packing, "
-      + "the pressure in bar at Flowsheet.cpp:2023, the renormalisation at Flowsheet.cpp:2077); Flowsheet.cpp:4057-4066 (the Newton packing, "
-      + "the pressure in pascals at Flowsheet.cpp:4064).  A vector mixes a flow of order 1e-4 kmol/s, fractions "
+    note: "In the engine: src/unitOperations/flowsheet/Flowsheet.cpp:2019-2052 (the Wegstein packing, "
+      + "the pressure in bar at Flowsheet.cpp:2033, the renormalisation at Flowsheet.cpp:2087); Flowsheet.cpp:4067-4076 (the Newton packing, "
+      + "the pressure in pascals at Flowsheet.cpp:4074).  A vector mixes a flow of order 1e-4 kmol/s, fractions "
       + "of order 1, a temperature near 360 K and a pressure of a few bar.",
   },
   {
     n: 3,
-    title: "Direct substitution and the loop gain",
-    body: "Direct substitution accepts the returned stream as the next assumption.  Close to the "
-      + "fixed point G is replaced by its tangent, G(x* + u) = x* + a u, where a = G'(x*) is the loop "
-      + "gain and u = x - x* the error; the error is multiplied by a at every pass.  The iteration "
-      + "converges if and only if |a| < 1, and the number of passes for a given accuracy grows without "
-      + "bound as |a| approaches 1: a loop that recycles most of what it makes needs hundreds of "
-      + "passes, each of which re-solves every flash, reactor and column of the plant.  The criterion "
-      + "is the contraction condition of successive substitution (Burden and Faires, Numerical "
-      + "Analysis, section on fixed-point iteration).",
+    title: "Wegstein's acceleration of the loop",
+    body: "Direct substitution accepts the returned stream as the next assumption, so the error is "
+      + "multiplied by the {@loop-gain|loop gain} a at every pass and the iteration converges for |a| < 1.  "
+      + "The number of passes for a given accuracy grows without bound as |a| approaches 1: a loop that "
+      + "recycles most of what it makes needs hundreds of passes, each of which re-solves every flash, "
+      + "reactor and column of the plant.  The passes needed to reduce the error by a factor epsilon follow "
+      + "from the geometric error by taking logarithms.",
     derivation: [
-      { step: "Accept the consequence as the next assumption.",
-        eq: String.raw`x_\mathrm{next} = G(x)`},
-      { step: "Write the error against the answer and linearise G about it; the next error is the "
-          + "current one multiplied by the slope.",
-        eq: String.raw`e_\mathrm{next} = a\, e, \qquad a = G'(x^{*})`},
-      { step: "The error is geometric.",
+      { step: "Each sweep multiplies the error by the loop gain, so the error is geometric.",
         eq: String.raw`e_k = a^k e_0`},
       { step: "The passes needed to reduce the error by a factor epsilon follow by taking "
           + "logarithms.",
         eq: String.raw`k = \frac{\ln \varepsilon}{\ln a}`},
     ],
-    formula: String.raw`x_\mathrm{next} = G(x) \qquad e_k = a^k e_0 \qquad k = \frac{\ln \varepsilon}{\ln a}`,
+    formula: String.raw`e_k = a^k e_0 \qquad k = \frac{\ln \varepsilon}{\ln a}`,
     where: [
-      { sym: "e \\,/\\, e_k \\,/\\, e_\\mathrm{next} \\,/\\, e_0", means: "the error: the distance of the assumption from the fixed point, at sweep k, one sweep on, and at the first guess" },
+      { sym: "e_k \\,/\\, e_0", means: "the error: the distance of the assumption from the fixed point, at sweep k and at the first guess" },
       { sym: "a", means: "the loop gain: the slope of G at the fixed point; the loop contracts for |a| < 1" },
       { sym: "k", means: "the sweep counter: each k is one complete pass through every unit of the plant" },
-      { sym: "x_\\mathrm{next}", means: "the assumption handed to the next sweep" },
-      { sym: "x^{*}", means: "the fixed point of the plant" },
       { sym: "\\varepsilon", means: "the factor by which the error is to be reduced" },
     ],
     note: "A sweep re-solves every unit of the plant, so the sweep count is the cost of a recycle.",
@@ -250,6 +241,7 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "s", means: "the secant slope through the last two passes: the estimate of the loop gain, dimensionless" },
       { sym: "q", means: "the Wegstein coefficient: the weight kept on the current assumption; q = 0 is direct substitution, q = -1 a step twice as long" },
+      { sym: "x_\\mathrm{next}", means: "the assumption handed to the next sweep" },
       { sym: "x_\\mathrm{prev}", means: "the assumption used on the previous pass: the second point of the secant" },
       { sym: "x_k", means: "the assumption used on the current pass" },
     ],
@@ -300,7 +292,7 @@ x_{i,\mathrm{next}} &= q_i\, x_{i,k} + (1 - q_i)\, g_i(x_k)
       + "moved and keeps q = 0).  The threshold is the one place where the unit enters: a step of "
       + "5e-15 in one unit system is 1.8e-11 in a unit 3600 times larger, and only the second forms a "
       + "secant.  The engine packs the Wegstein tear always in kmol/s, K and bar "
-      + "(Flowsheet.cpp:2019-2024); the unit selector of the figure is a question about the "
+      + "(Flowsheet.cpp:2029-2034); the unit selector of the figure is a question about the "
       + "method, and the comparison below runs the iteration in the selected units as a separate "
       + "computation.",
   },
@@ -337,7 +329,7 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
       { sym: "q_\\mathrm{max}", means: "the largest coefficient allowed; zero refuses every positive coefficient" },
     ],
     note: "In the engine: the Wegstein class defaults to [-5, 0] (src/solver/Wegstein.H:74-75); the "
-      + "recycle loop constructs it with [-1, 0] (src/unitOperations/flowsheet/Flowsheet.cpp:3800-3801), "
+      + "recycle loop constructs it with [-1, 0] (src/unitOperations/flowsheet/Flowsheet.cpp:3810-3811), "
       + "so a recycle that declares nothing runs at the gentler clamp.  The two guards of the "
       + "degenerate cases are at src/solver/Wegstein.cpp:74-80 and the positivity guard at Wegstein.cpp:88-92.  "
       + "A cut is announced: at verbosity 1 the run prints \"q clamped to [q_min, q_max] in N of M "
@@ -401,14 +393,14 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
 \text{Newton test}\quad & \lVert r \rVert < \mathrm{recycleTol}, \qquad r_i = \frac{g_i(x) - x_i}{\mathrm{scale}_i}
 \end{aligned}`,
     where: [
-      { sym: "\\mathrm{recycleTol}", means: "the convergence tolerance the case declares for the recycle, in system/solverDict" },
+      { sym: "\\mathrm{recycleTol}", means: "the {@convergence-criterion|convergence tolerance} the case declares for the recycle, in system/solverDict" },
       { sym: "\\mathrm{scale}_i", means: "the characteristic size of variable i, which makes each residual entry dimensionless before the entries are compared" },
       { sym: "r_i", means: "entry i of the tear residual after division by its scale" },
     ],
-    note: "In the engine: Flowsheet.cpp:3915 (the Wegstein test), the norm at Flowsheet.cpp:2113-2122, the pressure "
-      + "in bar at Flowsheet.cpp:2018-2023; the Newton scales at Flowsheet.cpp:4121-4140, applied at Flowsheet.cpp:4197, with the engine's own "
-      + "comment on the latent under-convergence of the unscaled test at Flowsheet.cpp:4123-4124; the physical "
-      + "residuals at Flowsheet.cpp:2129-2134.",
+    note: "In the engine: Flowsheet.cpp:3915 (the Wegstein test), the norm at Flowsheet.cpp:2123-2132, the pressure "
+      + "in bar at Flowsheet.cpp:2028-2033; the Newton scales at Flowsheet.cpp:4131-4150, applied at Flowsheet.cpp:4207, with the engine's own "
+      + "comment on the latent under-convergence of the unscaled test at Flowsheet.cpp:4133-4134; the physical "
+      + "residuals at Flowsheet.cpp:2139-2144.",
   },
   {
     n: 9,
@@ -459,10 +451,10 @@ export const WEGSTEIN_LIMITS: readonly LessonLimit[] = [
     id: "state-not-torn",
     title: "Quantities carried by the tear",
     body: "The packing carries a flow, a composition, a temperature and a pressure and leaves the phase "
-      + "split out (src/unitOperations/flowsheet/Flowsheet.cpp:2009-2042 and src/unitOperations/flowsheet/Flowsheet.cpp:2051-2113).  The pressure "
+      + "split out (src/unitOperations/flowsheet/Flowsheet.cpp:2019-2052 and src/unitOperations/flowsheet/Flowsheet.cpp:2061-2123).  The pressure "
       + "has been a tear variable since DEV.md 4c C186 (5).  The vapour fraction of a torn stream is "
       + "whatever the previous sweep left on it, which the engine's Newton side calls the phase proxy "
-      + "(Flowsheet.cpp:4581-4582); only at convergence is the state one the whole plant agrees on.",
+      + "(Flowsheet.cpp:4591-4592); only at convergence is the state one the whole plant agrees on.",
   },
   {
     id: "not-selection",

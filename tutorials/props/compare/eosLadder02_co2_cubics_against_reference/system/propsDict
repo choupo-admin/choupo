@@ -1,0 +1,80 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  eosLadder02 --- SRK and Peng-Robinson against the Span-Wagner reference
+  equation of CO2 at three states: a dilute gas, a dense gas near the
+  critical region, and a compressed liquid.  `v_molar` is the vapour (or
+  single) root, `v_molar_liq` the liquid root.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name        co2_310K_10bar_srk;
+        type        propertyPoint;
+        state       { T 310 K;  P 10 bar;  composition { CO2 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name        co2_310K_10bar_pr;
+        type        propertyPoint;
+        state       { T 310 K;  P 10 bar;  composition { CO2 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name     co2_310K_10bar_ref;
+        type     referenceEoS;
+        equation SpanWagner1996;
+        state    { T 310 K; p 10 bar; }
+        output   { file co2_310K_10bar_ref.csv; }
+    }
+    {
+        name        co2_310K_80bar_srk;
+        type        propertyPoint;
+        state       { T 310 K;  P 80 bar;  composition { CO2 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name        co2_310K_80bar_pr;
+        type        propertyPoint;
+        state       { T 310 K;  P 80 bar;  composition { CO2 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } } }
+        properties  ( Z v_molar );
+    }
+    {
+        name     co2_310K_80bar_ref;
+        type     referenceEoS;
+        equation SpanWagner1996;
+        state    { T 310 K; p 80 bar; }
+        output   { file co2_310K_80bar_ref.csv; }
+    }
+    {
+        name        co2_280K_60bar_srk;
+        type        propertyPoint;
+        state       { T 280 K;  P 60 bar;  composition { CO2 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model SRK; } } }
+        properties  ( Z v_molar v_molar_liq );
+    }
+    {
+        name        co2_280K_60bar_pr;
+        type        propertyPoint;
+        state       { T 280 K;  P 60 bar;  composition { CO2 1.0; } }
+        thermo      { equilibrium { formulation phiPhi; equationOfState { model PengRobinson; } } }
+        properties  ( Z v_molar v_molar_liq );
+    }
+    {
+        name     co2_280K_60bar_ref;
+        type     referenceEoS;
+        equation SpanWagner1996;
+        state    { T 280 K; p 60 bar; }
+        output   { file co2_280K_60bar_ref.csv; }
+    }
+);

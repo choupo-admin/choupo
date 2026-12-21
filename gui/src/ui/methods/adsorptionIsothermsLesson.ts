@@ -74,7 +74,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
       + "or mmol/g, and prints every parameter in the units of the points.  The loading is not "
       + "measured directly.  A known mass of adsorbent is contacted with a known volume of "
       + "solution until the concentration no longer changes, and the solute lost by the liquid "
-      + "is assigned to the solid by a balance.  One flask gives one equilibrium point (c, q).",
+      + "is assigned to the solid by the {@batch-solute-balance|batch solute balance}.  One flask gives one equilibrium point (c, q).",
     derivation: [
       { step: "Solute balance on one flask, between the start (concentration c_0, adsorbent "
           + "loading q_0) and equilibrium (concentration c, loading q):",
@@ -88,7 +88,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
       { sym: "c_0", means: "concentration of the solute before the adsorbent is added",
         unit: "mg/L, g/L or mmol/L" },
       { sym: "M", means: "mass of adsorbent in the flask", unit: "g" },
-      { sym: "q_0", means: "loading of the adsorbent as added (zero when fresh)",
+      { sym: "q_0", means: "loading of the adsorbent as added (zero when fresh); divided by the molar mass it is the loading in mol/kg, the engine's unit",
         unit: "mg/g, kg/kg or mmol/g" },
       { sym: "c", means: "concentration of the liquid at equilibrium",
         unit: "mg/L, g/L or mmol/L" },
@@ -103,7 +103,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Isotherm and its shape",
     body: "At a fixed temperature each concentration has one equilibrium loading, and the curve "
-      + "of q against c is the isotherm.  A series of flasks at one temperature, with different "
+      + "of q against c is the {@adsorption-isotherm|isotherm}.  A series of flasks at one temperature, with different "
       + "initial concentrations or different doses of adsorbent, gives its points.  The "
       + "curvature classifies it.  A favourable isotherm is concave to the concentration axis "
       + "(the second derivative of q is negative): the loading rises steeply at low "
@@ -231,7 +231,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
     formula: String.raw`q = K_F\, c^{n}`,
     where: [
       { sym: "K_F", means: "the Freundlich factor: the loading at c = 1 in the units chosen",
-        unit: "(units of q)·(units of c)^(−n)" },
+        unit: "(units of q) (units of c)-n" },
       { sym: "n", means: "the Freundlich exponent, written n here (some texts write it 1/n; "
         + "Limits: conventions)" },
       { sym: "\\mathrm{d}q/\\mathrm{d}c", means: "the slope of the isotherm",
@@ -279,7 +279,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Fitting by direct least squares",
-    body: "The direct fit minimises the weighted sum of squared residuals in q, the quantity "
+    body: "The direct fit minimises the weighted sum of squared {@residual|residuals} in q, the quantity "
       + "measured.  With unit weights the residuals are absolute, which assumes every loading "
       + "carries the same error in the units of q; with weights 1/q_i they are relative, which "
       + "assumes the same percentage error.  The linear isotherm is linear in K and has a "

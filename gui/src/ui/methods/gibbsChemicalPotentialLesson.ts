@@ -65,13 +65,13 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
         not: ["excess Gibbs energy", "Gibbs energy of mixing", "mixing Gibbs energy", "standard Gibbs energy",
           "Gibbs energy of formation", "Gibbs energy of reaction", "Gibbs energy of activation"] },
     ],
-    body: "The second law says that an isolated system never loses entropy, and that a system that exchanges heat "
+    body: "The second law says that an isolated system never loses {@entropy|entropy}, and that a system that exchanges heat "
       + "with its surroundings produces entropy whenever it changes spontaneously.  A change at the temperature "
       + "\\(T\\) of a bath and the pressure \\(P\\) of the atmosphere is the common case in a laboratory and in "
       + "a tank, and for it the second law can be written on the system alone.  The Gibbs energy of the system "
       + "is its enthalpy less the product of the temperature and the entropy.  At constant \\(T\\) and "
       + "\\(P\\), with no work other than the work of expansion, the change of the Gibbs energy equals "
-      + "\\(-T\\) times the entropy generated, and the entropy generated cannot be negative; so the Gibbs energy "
+      + "\\(-T\\) times the {@entropy-generation|entropy generated}, and the entropy generated cannot be negative; so the Gibbs energy "
       + "of a system under these constraints can only decrease, and it stops decreasing when no spontaneous "
       + "change is left.  That state is the equilibrium state of the system at that \\(T\\) and \\(P\\).",
     formula: String.raw`G = H - T S, \qquad (\mathrm{d}G)_{T,P} = -T\,\delta S_\mathrm{gen} \le 0`,
@@ -175,7 +175,9 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
     ],
     note: "A partial molar property of a component is not the property of the pure component: the volume of a "
       + "mole of ethanol dissolved in water is not the molar volume of the pure liquid.  The two coincide for the "
-      + "pure fluid and for an ideal mixture of the same molecular size.",
+      + "pure fluid; in an ideal mixture the partial molar volume and enthalpy equal the pure-component values "
+      + "whatever the molecular size, while the partial molar entropy and Gibbs energy differ from them by "
+      + "\\(-R\\ln x_i\\) and \\(RT\\ln x_i\\).",
   },
   {
     n: 4,
@@ -230,7 +232,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "only if the two chemical potentials are equal.  The criterion of equilibrium of phases is therefore "
       + "that every component has the same chemical potential in every phase that contains it.  In the second, a "
       + "reaction advances by an amount \\(\\mathrm{d}\\xi\\): the change of \\(G\\) is the sum of the "
-      + "chemical potentials weighted by the stoichiometric numbers \\(\\nu_i\\) (negative for a reactant), "
+      + "chemical potentials weighted by the {@stoichiometric-coefficient|stoichiometric numbers} \\(\\nu_i\\) (negative for a reactant), "
       + "and its vanishing is the criterion of chemical equilibrium.  The examples below read both on the "
       + "engine, in the order of this paragraph.  Water on its {@saturation|saturation line} has two states at the same \\(T\\) and \\(P\\), a liquid and a "
       + "vapour, and their Gibbs energies per unit mass are equal.  The reacting gas of the water-gas shift "

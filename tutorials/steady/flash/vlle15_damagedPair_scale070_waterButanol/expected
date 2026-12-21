@@ -1,0 +1,21 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.10GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  butanolRich            F                0.0218736578113  1e-4
+stream  butanolRich            T                320              1e-4
+stream  feed                   F                0.0277777777778  1e-4
+stream  feed                   T                320              1e-4
+stream  waterRich              F                0.00590411996648 1e-4
+stream  waterRich              T                320              1e-4
+kpi     decanter01             F_alpha          0.00590411996648 1e-4
+kpi     decanter01             F_beta           0.0218736578113  1e-4
+kpi     decanter01             F_in             0.0277777777778  1e-4
+kpi     decanter01             P                101300           1e-4
+kpi     decanter01             T                320              1e-4
+kpi     decanter01             betaFraction     0.787451681207   1e-4
+kpi     decanter01             phaseSet         1                1e-4
+boundary global                 H_feeds_kW       -8112.77647513   1e-4
+boundary global                 Q_boundary_kW    0                1e-4
+boundary global                 H_products_kW    -8112.77647513   1e-4
+boundary global                 noBoundary       false            exact

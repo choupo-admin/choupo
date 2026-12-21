@@ -1,5 +1,5 @@
 {
- "about": "Recorded engine runs for the why-did-it-not-dry decision; written by bin/curate/c535_diagnose_decision.py; every number is a KPI copied as the engine printed it.",
+ "about": "Recorded engine runs for the dryer-diagnosis decision; written by bin/curate/c535_diagnose_decision.py; every number is a KPI copied as the engine printed it.",
  "engineCommit": "6c679874a6",
  "case": "tutorials/steady/drying/convDryer01_sugar_curve",
  "specification": 0.008,

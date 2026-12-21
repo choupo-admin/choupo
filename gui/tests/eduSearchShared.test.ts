@@ -225,12 +225,12 @@ describe("the catalogue opens with the branches and, under each, its families", 
       });
     });
   });
-  it("the Distillation family: column-system at the door, twelve more behind it", async () => {
+  it("the Distillation family: column-system at the door, fourteen more behind it", async () => {
     const { els } = await catalogue();
     const f = els.edutoolsGrid!.innerHTML.split('<section class="edutool-family">')
       .find((x) => x.includes('<h3 class="edutool-family-title">Distillation<'))!;
     expect(f.split('<details class="edutool-more">')[0]).toContain("tool=column-system\"");
-    expect(f).toContain("12 more chapters");
+    expect(f).toContain("14 more chapters");
   });
   it("'How Choupo works' is a reference line at the top, not a shelf", async () => {
     const { els } = await catalogue();

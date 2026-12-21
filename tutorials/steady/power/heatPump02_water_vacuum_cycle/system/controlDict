@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  heatPump02_water_vacuum_cycle  --  meta-control
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Vapour-compression cycle of WATER as the refrigerant (IAPWS-IF97) between 5 and 40 degC, evaporating under vacuum, plus the same mass of liquid pumped across the same two pressures: the compressor costs kilowatts, the pump watts (the idea behind absorption cooling).";
+
+verbosity     3;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+    energyBalance  { }
+}

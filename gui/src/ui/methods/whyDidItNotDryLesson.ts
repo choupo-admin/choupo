@@ -94,14 +94,14 @@ export const WHY_STEPS: readonly LessonStep[] = [
       + "solid dryer with ample air; the same dryer with one eighth of the air; a non-hygroscopic crystal "
       + "carrying free water in an evaporative dryer short of gas; and a coarse spray in a short chamber.  "
       + "A fifth row is the first dryer at the air flow set in the control beside the table.  Columns: the "
-      + "moisture of the feed and of the product on the dry basis, in kg of water per kg of dry solid; the "
+      + "moisture of the feed and of the product on the {@dry-basis|dry basis}, in kg of water per kg of dry solid; the "
       + "equilibrium moisture \\(X_\\mathrm{eq}\\) the unit reports; the water activity of the exhaust "
       + "\\(a_{w,\\mathrm{out}}\\) (its relative humidity as a fraction); the difference between the outlet "
       + "temperature and the {@wet-bulb-temperature|wet-bulb temperature} of the gas, in K; the residence time, in s.  A cell reads "
       + "\"no isotherm\", \"not published\" or \"none\" where the unit's model lacks the quantity.  "
       + "The last column, the limit, is not an output of the engine.  The page assigns it by comparing the "
       + "numbers of the row, in the order of the relations below, and the first that holds is taken: "
-      + "(1) equilibrium-limited, the product is within the relative tolerance \\(\\epsilon_\\mathrm{iso}\\) "
+      + "(1) equilibrium-limited, the product is within the relative {@convergence-criterion|tolerance} \\(\\epsilon_\\mathrm{iso}\\) "
       + "of \\(X_\\mathrm{eq}\\); (2) air-limited, the product is above \\(X_\\mathrm{eq}\\) (for a unit "
       + "without an isotherm, above a residual \\(X_\\mathrm{dry}\\)) and either the exhaust is saturated "
       + "within \\(\\epsilon_\\mathrm{sat}\\) or the outlet is within \\(\\delta_T\\) of the wet bulb; "
@@ -121,7 +121,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
         + "isotherm (the engine's kpi X_equilibrium).", unit: "kg water / kg dry solid" },
       { sym: "a_{w,\\mathrm{out}}", means: "Water activity of the exhaust: the {@partial-pressure|partial pressure} of water "
         + "vapour over the {@saturation|saturation pressure} at the outlet temperature (the engine's kpi "
-        + "exhaust_humidity); 1 for saturated gas.", unit: "dimensionless" },
+        + "exhaust_humidity); 1 for saturated gas.", unit: "-" },
       { sym: "T_\\mathrm{out}", means: "Outlet temperature of the gas (and, in the solid and evaporative "
         + "dryers, of the solid).", unit: "K" },
       { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature of the inlet gas (the engine's kpi T_wetbulb).",
@@ -129,9 +129,9 @@ export const WHY_STEPS: readonly LessonStep[] = [
       { sym: "t_\\mathrm{res}", means: "Residence time of the solid in the dryer (the engine's kpi "
         + "residenceTime; published by the spray dryer only).", unit: "s" },
       { sym: "\\epsilon_\\mathrm{iso}", means: "Relative tolerance on the equilibrium moisture.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\epsilon_\\mathrm{sat}", means: "Tolerance on the saturation of the exhaust.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "\\delta_T", means: "Tolerance on the approach to the wet bulb.", unit: "K" },
       { sym: "X_\\mathrm{dry}", means: "Residual moisture below which a solid without an isotherm counts "
         + "as dry.", unit: "kg water / kg dry solid" },
@@ -145,8 +145,8 @@ export const WHY_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Moisture specifications and their basis",
-    body: "A moisture content is stated on one of two bases.  On the wet basis, \\(w\\) is the mass of "
-      + "water per unit mass of wet product; on the dry basis, \\(X\\) is the mass of water per unit mass "
+    body: "A {@moisture-content|moisture content} is stated on one of two bases.  On the wet basis, \\(w\\) is the mass of "
+      + "water per unit mass of wet product; on the {@dry-basis|dry basis}, \\(X\\) is the mass of water per unit mass "
       + "of bone-dry solid.  A specification of \"ten per cent moisture\" is incomplete until the basis is "
       + "named; plant practice usually means the wet basis, and drying calculations use the dry basis.  "
       + "The dry solid is conserved through the dryer, so the water removed is the flow of dry solid "
@@ -221,7 +221,7 @@ Y_\mathrm{out} &\le Y_\mathrm{sat}(T_\mathrm{out}) \qquad T_\mathrm{out} \ge T_\
       + "leaves above its equilibrium moisture because the solid left before the drying was complete.  "
       + "The balance of the previous section holds as an inequality only; the outlet moisture is set by "
       + "the drying rate integrated over the residence time.  Of the units on this page only the spray "
-      + "dryer carries a residence time, and it is a result of the hardware, not an input: the height of "
+      + "dryer carries a {@spray-residence-time|residence time}, and it is a result of the hardware, not an input: the height of "
       + "the chamber over the velocity of the particle.  In co-current flow the particle moves at the "
       + "superficial velocity of the gas plus its terminal velocity; the gas velocity is the volume "
       + "flow of the gas, at the mean of its inlet and exhaust temperatures, over the cross-section of "
@@ -283,10 +283,10 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
       { sym: "X_m", means: "Monolayer moisture of the GAB isotherm, from the solid's sorption record.",
         unit: "kg water / kg dry solid" },
       { sym: "C", means: "GAB energy constant of the monolayer, from the sorption record.",
-        unit: "dimensionless" },
-      { sym: "K", means: "GAB multilayer constant, from the sorption record.", unit: "dimensionless" },
+        unit: "-" },
+      { sym: "K", means: "GAB multilayer constant, from the sorption record.", unit: "-" },
       { sym: "a_w", means: "Water activity of the gas: its relative humidity as a fraction.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "p_v", means: "Partial pressure of water vapour in the gas.", unit: "Pa" },
       { sym: "P_\\mathrm{sat}", means: "Saturation pressure of water at the temperature in brackets.",
         unit: "Pa" },
@@ -304,14 +304,14 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
       + "the heat available, lowers the humidity of the exhaust, and leaves the \\(X_\\mathrm{eq}\\) of "
       + "the inlet gas where it was.  Hotter gas raises the heat available and lowers the inlet water "
       + "activity, hence \\(X_\\mathrm{eq}\\); it is bounded by what the product tolerates.  A drier "
-      + "intake lowers \\(X_\\mathrm{eq}\\) and raises the driving force by the same difference of "
+      + "intake lowers \\(X_\\mathrm{eq}\\) and raises the {@driving-force|driving force} by the same difference of "
       + "humidity everywhere.  More contact area or residence time acts only where a rate governs.  A "
       + "change of flow arrangement redistributes the driving force along the dryer at the same gas, "
       + "area and solid.  Where a rate governs, the effect of each remedy follows from the rate "
       + "equation.  The convective dryer of the engine, used in Example 5, integrates the moisture of "
       + "the solid along a declared gas-solid contact area: the local rate is the constant rate "
       + "\\(R_c\\), a gas-{@mass-transfer-coefficient|film coefficient} times the difference between the saturation humidity at the "
-      + "local wet bulb and the local humidity, multiplied by the characteristic drying curve "
+      + "local wet bulb and the local humidity, multiplied by the {@characteristic-drying-curve|characteristic drying curve} "
       + "\\(f(\\Phi)\\) of the material, with \\(f = 1\\) above the critical moisture.  The gas cools "
       + "and humidifies along the area, so \\(T_\\mathrm{wb}\\), \\(Y\\) and \\(X_\\mathrm{eq}\\) are local.  "
       + "In co-current flow the driest solid meets the most used gas, and the falling-rate factor and "
@@ -319,14 +319,14 @@ a_w &= \frac{p_v}{P_\mathrm{sat}(T)} \qquad p_v = \frac{P\, Y}{Y + M_v/M_c}
       + "fresh gas.",
     formula: String.raw`\dot m_s\, \frac{\mathrm{d}X}{\mathrm{d}\xi} = -R\, A \qquad R = R_c\, f(\Phi) \qquad R_c = k_Y\,\bigl(Y_\mathrm{sat}(T_\mathrm{wb}) - Y\bigr) \qquad \Phi = \frac{X - X_\mathrm{eq}}{X_c - X_\mathrm{eq}}`,
     where: [
-      { sym: "\\xi", means: "Fraction of the contact area passed by the solid.", unit: "dimensionless" },
+      { sym: "\\xi", means: "Fraction of the contact area passed by the solid.", unit: "-" },
       { sym: "R", means: "Local drying rate per unit contact area.", unit: "kg/(m2 s)" },
       { sym: "A", means: "Gas-solid contact area (operation key area).", unit: "m2" },
       { sym: "R_c", means: "Constant drying rate at the local gas state.", unit: "kg/(m2 s)" },
       { sym: "f", means: "Characteristic drying curve of the material: the ratio of the rate to the "
-        + "constant rate, a function of the argument in brackets.", unit: "dimensionless" },
+        + "constant rate, a function of the argument in brackets.", unit: "-" },
       { sym: "\\Phi", means: "Characteristic moisture: 1 at the critical moisture, 0 at equilibrium.",
-        unit: "dimensionless" },
+        unit: "-" },
       { sym: "k_Y", means: "Gas-film mass-transfer coefficient on a humidity driving force (operation "
         + "key k_Y).", unit: "kg/(m2 s)" },
       { sym: "X_c", means: "Critical moisture of the material (operation key criticalMoisture).",

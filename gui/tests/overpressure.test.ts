@@ -510,10 +510,9 @@ describe("overpressure (C112 point 3): a liquid chokes at the vena contracta, as
   it("the flow chokes with the outlet still above the vapour pressure: 5.39 against 2.124 bar", () => {
     const P2ch = chokedLiquidOutletPressure(P1, Pv, Pc, 0.9);
     expect(P2ch).toBeGreaterThan(Pv);
-    const t = stepText(10);
-    expect(t).toContain(`${(P2ch / 1e5).toFixed(2)} bar`);
-    expect(t).toContain(`${(Pv / 1e5).toFixed(3)} bar`);
-    //  ... and the letdown page states the same two numbers.
+    //  The overpressure page names the pointer and types neither number;
+    //  the letdown page states them.
+    expect(stepText(10)).not.toContain(`${(P2ch / 1e5).toFixed(2)} bar`);
     const ld = prose(LETDOWN_STEPS.find((s) => s.n === 10)!.body);
     expect(ld).toContain((P2ch / 1e5).toFixed(2));
     expect(ld).toContain((Pv / 1e5).toFixed(3));
@@ -574,7 +573,7 @@ describe("overpressure (C112 point 4): an accumulated ENERGY is not a released P
   });
   it("steps 13 and 14 say so, and drop the proportionality", () => {
     expect(step(14).formula).not.toMatch(/\\propto/);
-    expect(step(14).formula).toMatch(/E_\\mathrm\{ac\}.*\\int Q_\\mathrm\{r\}/);
+    expect(step(14).formula).toMatch(/E_\\mathrm\{ac\}.*\\int \\dot Q_\\mathrm\{r\}/);
     const t14 = stepText(14);
     expect(t14).toMatch(/energy, in joules/i);
     expect(t14).toMatch(/power, in watts/i);
@@ -583,7 +582,7 @@ describe("overpressure (C112 point 4): an accumulated ENERGY is not a released P
     expect(t13).toMatch(/not DIERS sizing/);
     expect(t13).toMatch(/enthalpy out/i);
     expect(t13).toMatch(/flashes/i);
-    expect(step(13).where!.find((w) => w.sym === "Q_\\mathrm{r}")!.means).toMatch(/power/i);
+    expect(step(13).where!.find((w) => w.sym === "\\dot Q_\\mathrm{r}")!.means).toMatch(/power/i);
   });
   it("the accumulation means what the Process-safety page says it means", () => {
     const ours = step(14).where!.find((w) => w.sym === "X_\\mathrm{ac}")!.means;

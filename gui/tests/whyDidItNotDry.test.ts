@@ -267,12 +267,12 @@ describe("the pages", () => {
     renderToStaticMarkup(createElement(MantineProvider, null, createElement(c)));
 
   it("page A is registered on the Separations shelf and routes to its own tool", () => {
-    const t = METHOD_TOOLS.find((x) => x.id === "why-did-it-not-dry")!;
+    const t = METHOD_TOOLS.find((x) => x.id === "dryer-diagnosis")!;
     //  The registry's label and blurb are the architect's (one edit for the whole family); the id,
     //  the shelf and the route are this page's.
     expect(t.discipline).toBe("Separations & phase equilibria");
     expect(t.status).toBe("live");
-    expect(read("gui/src/ui/MethodsWorkspace.tsx")).toContain('tool === "why-did-it-not-dry"');
+    expect(read("gui/src/ui/MethodsWorkspace.tsx")).toContain('tool === "dryer-diagnosis"');
     expect(read("docs/theoryGuide.tex")).toContain(`\\label{${t.theory}}`);
   });
   it("the ids and the theory links of the two old pages stay", () => {

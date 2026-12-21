@@ -49,9 +49,16 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Direct substitution and the loop gain",
+    defines: [
+      { id: "loop-gain", name: "Loop gain of a recycle",
+        terms: ["loop gain of a recycle", "loop gain"],
+        not: ["valve gain and loop gain", "the loop gain can be multiplied", "contribution to the loop gain",
+          "give the loop gain", "proportionally higher loop gain", "the loop gain may grow",
+          "the loop gain should not vary", "a loop gain K Kp", "other loop gains", "closed-loop gain", "open-loop gain"] },
+    ],
     body: "A recycle has no first unit, so a sequential simulator cuts one stream (the tear), assigns a "
       + "guess x, solves the units once in order and obtains the stream G(x) that returns to the cut.  "
-      + "The converged state x* satisfies x* = G(x*).  Direct substitution takes G(x) as the next guess.  "
+      + "The converged state x* satisfies x* = G(x*).  {@fixed-point-iteration|Direct substitution} takes G(x) as the next guess.  "
       + "Close to x*, G is replaced by its tangent, G(x* + u) = x* + a u, where the slope a = G'(x*) is "
       + "the loop gain; the error u = x - x* is then multiplied by a at every pass.  The iteration "
       + "converges if and only if |a| < 1.  A positive gain approaches x* from one side, a negative gain "
@@ -81,7 +88,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       { sym: "k", means: "the pass number" },
     ],
     note: "In the engine: the tear vector, the packing of G(x) and the convergence test "
-      + "|G(x) - x|_2 < recycleTol are in src/unitOperations/flowsheet/Flowsheet.cpp:3919 "
+      + "|G(x) - x|_2 < recycleTol are in src/unitOperations/flowsheet/Flowsheet.cpp:3929 "
       + "(the change of the whole vector, flows and temperature together; see Limits).",
   },
   {
@@ -196,21 +203,16 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Newton's method and the line search",
-    defines: [
-      { id: "newton-method", name: "Newton's method",
-        terms: ["Newton's method", "Newton method", "Newton-Raphson", "Newton iteration", "Newton step"],
-        not: ["Gauss-Newton", "quasi-Newton"] },
-    ],
-    body: "Newton's method uses the whole slope of the residual r(x) = G(x) - x, which is a - 1 on the "
+    body: "{@newton-method|Newton's method} uses the whole slope of the {@residual|residual} r(x) = G(x) - x, which is a - 1 on the "
       + "linear loop, and lands on x* in one pass for any a other than 1.  On a nonlinear residual the "
       + "slope is a local model and the full step can overshoot.  A fixed factor would shorten every "
       + "step, including those that need no shortening; the line search tries the full step and shortens "
       + "it only when the residual does not fall enough (the sufficient-decrease condition of Armijo, "
       + "Nocedal and Wright, Numerical Optimization, section 3.1).  The engine's tear Newton takes this "
       + "contract (src/solver/NewtonND.cpp:632, enabled at "
-      + "src/unitOperations/flowsheet/Flowsheet.cpp:4209).  The adjustable quantity is a cap on the "
+      + "src/unitOperations/flowsheet/Flowsheet.cpp:4219).  The adjustable quantity is a cap on the "
       + "step: no tear unknown moves more than a stated multiple of its scale in one step, "
-      + "`recycleMaxStep` (src/unitOperations/flowsheet/Flowsheet.cpp:4211-4229).",
+      + "`recycleMaxStep` (src/unitOperations/flowsheet/Flowsheet.cpp:4221-4239).",
     derivation: [
       { step: "Newton's step for the residual r(x) = G(x) - x, whose slope is a - 1.",
         eq: String.raw`u_{k+1} = u_{k} - \frac{r(u_{k})}{a - 1} = 0`},
@@ -236,7 +238,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "appear in the steady incompressible example of the OpenFOAM user guide, section 4.6.6.  A "
       + "sequential-modular tear loop is the same kind of problem, which is why the engine offers "
       + "`recycleRelaxation` on the tear.  A unit's own equations are solved coupled by Newton with a line "
-      + "search in the main (a few units use another solver, such as Rachford-Rice or the Wang-Henke "
+      + "search in the main (a few units use another solver, such as {@rachford-rice-equation|Rachford-Rice} or the Wang-Henke "
       + "column), so a fixed factor on them would only lengthen the iteration.",
     note: "The three rungs of the tear loop: a factor set by the case (relaxation), a factor estimated "
       + "per variable (Wegstein), the whole slope with a line search (Newton).",
@@ -246,7 +248,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
     title: "Inexact inner solves",
     body: "Where one solve sits inside another, the inner solve needs the precision the outer iteration "
       + "can use at that point.  Early in the outer iteration the guess is far from its answer, so full "
-      + "inner precision is work the next outer step discards.  The remedy ties the inner tolerance to "
+      + "inner precision is work the next outer step discards.  The remedy ties the inner {@convergence-criterion|tolerance} to "
       + "the outer residual and solves to full tolerance only on the last pass.  In Newton's method this "
       + "is the inexact-Newton idea: each linear system is solved until its residual is a fraction eta, "
       + "the forcing term, of the outer residual (Dembo, Eisenstat and Steihaug 1982; Eisenstat and "
@@ -309,7 +311,7 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
     note: "In the engine: RateBasedSegment.cpp:669 (factor 1e-3), RateBasedSegment.cpp:670 (cap 1e-6), "
       + "RateBasedSegment.cpp:744 (the tolerance), RateBasedSegment.cpp:745 (the full-tolerance flag), "
       + "RateBasedSegment.cpp:796 (the loop ends on such a pass); NewtonND.cpp:169 (the step h), "
-      + "called at NewtonND.cpp:688, for the tear at Flowsheet.cpp:4601.  The toy of the example "
+      + "called at NewtonND.cpp:688, for the tear at Flowsheet.cpp:4611.  The toy of the example "
       + "gains one decade of inner accuracy per inner iteration, an assumption of the toy.",
   },
   {
@@ -321,11 +323,11 @@ export const RELAXATION_STEPS: readonly LessonStep[] = [
       + "Newton;` takes an optional `recycleMaxStep`.  A declared value is announced in the run log.  "
       + "The engine stops on the key by name when a value lies outside its range, when "
       + "`recycleWegsteinQmin` exceeds `recycleWegsteinQmax` "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3791-3802), or when a relaxation factor is "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3801-3812), or when a relaxation factor is "
       + "declared beside another solver "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3631-3649).  The relaxed update is applied to the "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3641-3659).  The relaxed update is applied to the "
       + "whole tear vector with one factor "
-      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3955-3960).  The tutorial recycle "
+      + "(src/unitOperations/flowsheet/Flowsheet.cpp:3965-3970).  The tutorial recycle "
       + "process03_recycle, run under direct substitution at w = 0.3, 0.6 and 1, gives the same fixed "
       + "point by three paths; the iteration counts and decay ratios below are read from the engine's "
       + "own log.",

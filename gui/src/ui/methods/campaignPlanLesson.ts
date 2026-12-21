@@ -58,6 +58,10 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "Lot size and number of lots",
+    defines: [
+      { id: "production-lot", name: "Lot",
+        terms: ["lot size", "lot sizes"] },
+    ],
     body: "The lot is the mass of product released as one unit, \\(B\\).  Each batch stage handles a fixed "
       + "mass per kilogram of product, \\(f_j\\), read from the flowsheet, so a lot sends \\(f_jB\\) "
       + "through stage \\(j\\).  The vessel is the volume that this mass occupies at the bulk density, "
@@ -94,6 +98,10 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Cycle time, limiting cycle time and utilisation",
+    defines: [
+      { id: "limiting-cycle-time", name: "Limiting cycle time",
+        terms: ["limiting cycle time"] },
+    ],
     body: "The cycle of a stage is the time one lot occupies one unit of it: charging, processing, "
       + "discharging and cleaning.  Lots enter the train at a common interval, and a stage with "
       + "\\(N_\\mathrm{op}\\) units out of phase can accept a lot every \\(t_j/N_\\mathrm{op}\\) at best, "
@@ -153,6 +161,10 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Campaign span, changeover and occupancy",
+    defines: [
+      { id: "changeover", name: "Changeover",
+        terms: ["changeover", "changeovers"] },
+    ],
     body: "Lots of one product are made in campaigns of at most \\(n_\\mathrm{c}\\) lots, and a clean, "
       + "the changeover, separates two campaigns.  A campaign of \\(n\\) lots takes the time for the first "
       + "lot to pass through every stage plus one limiting cycle for each lot after it.  The start "

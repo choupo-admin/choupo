@@ -105,6 +105,8 @@ describe("(b) one quantity, one value", () => {
   });
   it("the column destroys a tenth of the reboiler heat, and less than the steam's drop", () => {
     expect(columnShareOfHeatPct()).toBeGreaterThan(11); expect(columnShareOfHeatPct()).toBeLessThan(12);
+    //  the quiz answer "about a tenth" stands on this band
+    expect(NOT_VILLAIN_QUIZ.map((q) => q.options.join(" ")).join(" ")).toContain("About a tenth");
     expect(r.steamDrop_kW[0]).toBeGreaterThan(r.destroyed_kW.column);
     expect(r.destroyed_kW.coil).toBeLessThan(0);
     const rows = stepRows(1).concat(stepRows(2), stepRows(7)).filter((x) => /column|Column/.test(x.what) && x.unit === "kW" && /destroyed|^Column$/.test(x.what));
@@ -134,13 +136,13 @@ describe("(c) the three defects are the case's own sentences", () => {
 });
 
 describe("(d) the wiring", () => {
-  const entry = METHOD_TOOLS.find((m) => m.id === "distillation-not-the-villain")!;
+  const entry = METHOD_TOOLS.find((m) => m.id === "column-exergy-heat-pump")!;
   const find = (n: any, id: string): any => { if (n.id === id) return n; for (const c of n.children ?? []) { const r = find(c, id); if (r) return r; } return undefined; };
   it("is registered, live, a child of Energy integration, with a seeAlso in Distillation", () => {
     expect(entry.status).toBe("live");
     expect(entry.theory).toBe("sec:not-the-villain");
-    expect(find(CURRICULUM_TREE as any, "energy-integration").children.map((c: any) => c.tool)).toContain("distillation-not-the-villain");
-    expect(find(CURRICULUM_TREE as any, "distillation").seeAlso.map((c: any) => c.tool)).toContain("distillation-not-the-villain");
+    expect(find(CURRICULUM_TREE as any, "energy-integration").children.map((c: any) => c.tool)).toContain("column-exergy-heat-pump");
+    expect(find(CURRICULUM_TREE as any, "distillation").seeAlso.map((c: any) => c.tool)).toContain("column-exergy-heat-pump");
   });
   it("its guides' labels exist", () => {
     expect(read("docs/theoryGuide.tex")).toContain("\\label{sec:not-the-villain}");

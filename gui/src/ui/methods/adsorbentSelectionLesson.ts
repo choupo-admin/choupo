@@ -58,7 +58,7 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 export const ADS_SEL_OPENING: string =
   "An adsorbent is a porous solid that holds molecules on its inner surface. Its selection "
   + "for a separation rests on three things: the basis of the selectivity (equilibrium, rate "
-  + "of diffusion into the pores, or exclusion by the pore opening), the working capacity "
+  + "of diffusion into the pores, or exclusion by the pore opening), the {@working-capacity|working capacity} "
   + "(the loading it gives back between the adsorption and the regeneration condition), and "
   + "the regeneration itself, by raising the temperature (temperature swing adsorption, TSA) "
   + "or lowering the pressure (pressure swing adsorption, PSA). The chapter covers eight "
@@ -140,7 +140,7 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
       { sym: "p_j", means: "partial pressure of species j", unit: "bar" },
       { sym: "b_0", means: "pre-exponential factor of the affinity", unit: "1/bar" },
     ],
-    note: "The pair records are marked teachingOnly: order-of-magnitude fits at 298 K, to be "
+    note: "The pair records are marked teachingOnly: {@order-of-magnitude|order-of-magnitude} fits at 298 K, to be "
       + "fitted again from their primary sources before any design use.",
   },
   {
@@ -170,7 +170,7 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
     body: "Regeneration removes the adsorbate so that the bed can be used again. A temperature "
       + "swing heats the bed to a temperature at which the affinity is small; a pressure swing "
       + "lowers the partial pressure of the adsorbate. The "
-      + "working capacity is defined here as the difference between the equilibrium loadings "
+      + "{@working-capacity|working capacity} is defined here as the difference between the equilibrium loadings "
       + "at the two ends of the cycle. It is an upper bound: a real cycle stops short of "
       + "equilibrium at both ends, and a pressure swing is not isothermal. Multiplied by the "
       + "packed bulk density it is the amount cycled per volume of bed. A strongly held "
@@ -210,10 +210,10 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Per kilogram of gas, a mass fraction y of adsorbate is taken up and "
           + "releases y times the heat of adsorption per kilogram of adsorbate:",
-        eq: String.raw`Q = y\,\lvert\Delta H_{\mathrm{ads}}\rvert` },
+        eq: String.raw`q_\mathrm{heat} = y\,\lvert\Delta H_{\mathrm{ads}}\rvert` },
       { step: "That heat warms the gas, whose heat capacity per kilogram is C_{p,f}, "
           + "so the largest rise, with nothing lost to the wall or the solid, is:",
-        eq: String.raw`Q = C_{p,f}\,\Delta T_{\max}` },
+        eq: String.raw`q_\mathrm{heat} = C_{p,f}\,\Delta T_{\max}` },
     ],
     formula: String.raw`\Delta T_{\max} = \frac{y\,\lvert\Delta H_{\mathrm{ads}}\rvert}{C_{p,f}}`,
     where: [
@@ -223,7 +223,7 @@ export const ADS_SEL_STEPS: readonly LessonStep[] = [
       { sym: "\\lvert\\Delta H_{\\mathrm{ads}}\\rvert",
         means: "heat of adsorption, as a magnitude, per kg of adsorbate", unit: "kJ/kg" },
       { sym: "C_{p,f}", means: "heat capacity of the feed gas, per kg of gas", unit: "kJ/(kg K)" },
-      { sym: "Q", means: "heat released per kg of gas passing", unit: "kJ/kg" },
+      { sym: "q_\\mathrm{heat}", means: "heat released per kg of gas passing (a heat per amount; the subscript keeps it apart from the capacity q_max)", unit: "kJ/kg" },
     ],
     note: "Wankat (2007), Eq. (17-25), p. 640. The relation is the source's; the engine's "
       + "adsorbent files hold the heat per pair and take no part in this sum.",

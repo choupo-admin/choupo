@@ -112,8 +112,8 @@ export function SecondLawPlot({ surface, duty }: { surface: SecondLawSurface; du
     : plant?.wSepMinReason
       ? `<br>Least work of separation not drawn (engine): ${plant.wSepMinReason}.` : "";
   const verdict = surface.violates > 0
-    ? `✗ ${surface.violates} unit(s) VIOLATE the second law (S_gen < 0)`
-    : `second law holds in ${surface.holds} unit(s)`
+    ? `✗ ${surface.violates} VIOLATE the second law (${surface.runReason || "S_gen < 0"})`
+    : `second law holds in ${surface.holds} row(s)`
       + (surface.notJudged > 0 ? `, ${surface.notJudged} not judged` : "");
   const plantSgen = plant && Number.isFinite(plant.sGenWperK)
     ? `  ·  plant S_gen ${formatSig(plant.sGenWperK, 4)} W/K${plant.outcome === "NOT_JUDGED" ? " (judged units only)" : ""}` : "";

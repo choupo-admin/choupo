@@ -183,8 +183,8 @@ export const FAST_SLOW_STEPS: readonly LessonStep[] = [
       { sym: "P_0", means: "the pool at t = 0, the charge", unit: "kmol" },
       { sym: "\\mathrm{d}P", means: "a small change of the pool", unit: "kmol" },
       { sym: "\\lambda", means: "rate at which the fast pair approaches equilibrium", unit: "1/s" },
-      { sym: "r", means: "reduced rate of making C per reactor volume", unit: "kmol/(m³ s)" },
-      { sym: "c_P", means: "concentration of the pool, P over the vessel volume", unit: "kmol/m³" },
+      { sym: "r", means: "reduced rate of making C per reactor volume", unit: "kmol/(m3 s)" },
+      { sym: "c_P", means: "concentration of the pool, P over the vessel volume, in kmol/m³ as the engine prints it", unit: "kmol/m3" },
       { sym: "d_\\mathrm{max}", means: "largest gap, in fraction of the charge" },
     ],
     note: "In the engine: the reduced case writes the pool law as an `expression` rate law with the parameters k and K "
@@ -222,8 +222,8 @@ export const FAST_SLOW_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{d}n_P", means: "a small change of the amount of P", unit: "kmol" },
       { sym: "k_1", means: "rate constant of A to I (slow)", unit: "1/s" },
       { sym: "k_2", means: "rate constant of I to P (fast)", unit: "1/s" },
-      { sym: "r", means: "reduced rate of making P per reactor volume", unit: "kmol/(m³ s)" },
-      { sym: "c_A", means: "concentration of A", unit: "kmol/m³" },
+      { sym: "r", means: "reduced rate of making P per reactor volume", unit: "kmol/(m3 s)" },
+      { sym: "c_A", means: "concentration of A, in kmol/m³ as the engine prints it", unit: "kmol/m3" },
       { sym: "s", means: "dimensionless time, k_1 t" },
       { sym: "d_\\mathrm{max}", means: "largest gap, in fraction of the charge" },
     ],
@@ -236,7 +236,7 @@ export const FAST_SLOW_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "Validity window at a stated tolerance",
     body: "A reduced law is used inside the range of \\(\\varepsilon\\) where its error stays under the "
-      + "tolerance of the calculation.  For the linear cases the largest error is known as a function of "
+      + "{@convergence-criterion|tolerance} of the calculation.  For the linear cases the largest error is known as a function of "
       + "\\(\\varepsilon\\), so the relation can be inverted: the window is \\(\\varepsilon \\le "
       + "\\varepsilon_\\mathrm{max}(\\mathrm{tol})\\).  Because \\(\\varepsilon^{1/(1-\\varepsilon)}\\) is "
       + "slightly smaller than \\(\\varepsilon\\), \\(\\varepsilon_\\mathrm{max}\\) is slightly larger than "

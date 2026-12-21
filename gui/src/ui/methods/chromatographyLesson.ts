@@ -60,38 +60,38 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "is admitted for a time \\(t_\\mathrm{inj}\\) and followed by pure carrier.  The "
       + "engine holds no separate chromatography unit: the column is its fixed-bed adsorber "
       + "(`fixedBedAdsorber`, src/unitOperations/batch/FixedBedAdsorber.H), an isothermal "
-      + "gas-phase bed with axial dispersion and a linear-driving-force uptake, run by "
+      + "gas-phase bed with axial dispersion and a linear-{@driving-force|driving-force} uptake, run by "
       + "choupoBatch on a case written by this page.  The injection is the feed composition "
       + "of the bed, set to zero for both solutes at \\(t_\\mathrm{inj}\\) by two recipe "
       + "entries.  Each solute has a linear (Henry) isotherm on a sorbent defined in the "
       + "case, \\(q^* = H\\,p\\), with \\(p\\) the {@partial-pressure|partial pressure} in bar.  Per solute the "
       + "engine integrates a balance over the bed, written on the superficial basis, and an "
       + "uptake equation; the bed is discretised in finite volumes (200 cells here) and the "
-      + "inlet face carries the flux \\(u\\,c_\\mathrm{in}\\) exactly, the outlet face no "
+      + "inlet face carries the {@flux|flux} \\(u\\,c_\\mathrm{in}\\) exactly, the outlet face no "
       + "dispersive flux (closed, Danckwerts, boundaries).",
-    formula: String.raw`\varepsilon\,\frac{\partial c}{\partial t} + \rho_b\,\frac{\partial q}{\partial t} = -u\,\frac{\partial c}{\partial z} + D_\mathrm{ax}\,\frac{\partial^2 c}{\partial z^2}, \qquad \frac{\partial q}{\partial t} = k\,(q^* - q), \qquad q^* = H\,p = K_c\,c, \quad K_c = \frac{H\,R\,T}{10^5}`,
+    formula: String.raw`\varepsilon\,\frac{\partial c}{\partial t} + \rho_b\,\frac{\partial q}{\partial t} = -u\,\frac{\partial c}{\partial z} + D_\mathrm{ax}\,\frac{\partial^2 c}{\partial z^2}, \qquad \frac{\partial q}{\partial t} = k_\mathrm{LDF}\,(q^* - q), \qquad q^* = H\,p = K_c\,c, \quad K_c = \frac{H\,R\,T}{10^5}`,
     where: [
       { sym: "\\varepsilon", means: "void fraction between the particles (interparticle "
         + "porosity).  The pores of the particles are counted with the solid" },
-      { sym: "c", means: "concentration of the solute in the mobile phase", unit: "mol/m³" },
+      { sym: "c", means: "concentration of the solute in the mobile phase", unit: "mol/m3" },
       { sym: "t", means: "time from the start of the injection", unit: "s" },
       { sym: "\\rho_b", means: "bulk density of the packing, per volume of bed; read from "
-        + "the sorbent record", unit: "kg/m³" },
+        + "the sorbent record", unit: "kg/m3" },
       { sym: "q", means: "loading of the adsorbent", unit: "mol/kg" },
       { sym: "u", means: "superficial velocity: volumetric flow over the empty "
         + "cross-section, held constant along the bed", unit: "m/s" },
       { sym: "z", means: "distance from the inlet", unit: "m" },
       { sym: "D_\\mathrm{ax}", means: "axial dispersion coefficient on the superficial "
-        + "basis, declared in the case", unit: "m²/s" },
-      { sym: "k", means: "linear-driving-force constant of the uptake (the engine's kLDF), "
+        + "basis, declared in the case", unit: "m2/s" },
+      { sym: "k_\\mathrm{LDF}", means: "{@linear-driving-force|linear-driving-force} constant of the uptake (the engine's kLDF), "
         + "declared per solute", unit: "1/s" },
       { sym: "q^*", means: "loading at equilibrium with the local mobile phase", unit: "mol/kg" },
       { sym: "H", means: "Henry constant of the isotherm, per bar of partial pressure",
-        unit: "mol/(kg·bar)" },
+        unit: "mol/(kg bar)" },
       { sym: "p", means: "partial pressure of the solute, c R T/10⁵", unit: "bar" },
       { sym: "K_c", means: "slope of the isotherm on the concentration basis, dq*/dc",
-        unit: "m³/kg" },
-      { sym: "R", means: "gas constant, 8.314462618", unit: "J/(mol·K)" },
+        unit: "m3/kg" },
+      { sym: "R", means: "gas constant, 8.314462618", unit: "J/(mol K)" },
       { sym: "T", means: "temperature of the bed", unit: "K" },
     ],
     note: "Textbooks write the same balance per volume of mobile phase, with the "
@@ -120,7 +120,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "locates the centre (the first moment) of the peak, not its maximum.  Before a run "
       + "the engine prints for each solute a retention factor on the bed-volume basis, "
       + "\\(R_f = \\varepsilon + \\rho_b\\,q^*(c_\\mathrm{in})/c_\\mathrm{in}\\), and the "
-      + "stoichiometric time \\(t_\\mathrm{st} = (L/u)\\,R_f\\), published as the KPI "
+      + "{@stoichiometric-time|stoichiometric time} \\(t_\\mathrm{st} = (L/u)\\,R_f\\), published as the KPI "
       + "`t_stoichiometric_<solute>`.  On a linear isotherm \\(R_f = \\varepsilon(1+k')\\) "
       + "and \\(t_\\mathrm{st} = t_R\\); on a curved isotherm \\(R_f\\) is evaluated on the "
       + "chord of the isotherm at the feed concentration, and \\(t_\\mathrm{st}\\) is the "
@@ -159,7 +159,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "the finite uptake rate, and the length of the injection.  The engine publishes no "
       + "moments; the page integrates the engine's sampled outlet history by the "
       + "trapezoidal rule and compares the result with the closed forms below, which are "
-      + "written for the boundary conditions of the engine's bed.",
+      + "written for the {@boundary-condition|boundary conditions} of the engine's bed.",
     derivation: [
       { step: "Definitions, applied to the sampled outlet history:",
         eq: String.raw`m_0 = \int_0^\infty c\,\mathrm{d}t, \qquad \mu_1 = \frac{1}{m_0}\int_0^\infty t\,c\,\mathrm{d}t, \qquad \sigma_t^2 = \frac{1}{m_0}\int_0^\infty (t-\mu_1)^2\,c\,\mathrm{d}t` },
@@ -167,9 +167,9 @@ export const CHROM_STEPS: readonly LessonStep[] = [
           + "the injection enters the bed at t_inj/2:",
         eq: String.raw`\mu_1 = t_R + \frac{t_\mathrm{inj}}{2}` },
     ],
-    formula: String.raw`\sigma_t^2 = \left[\frac{2}{\mathrm{Pe}} - \frac{2\,(1-e^{-\mathrm{Pe}})}{\mathrm{Pe}^2}\right] t_R^2 \;+\; \frac{2\,k'\,t_0}{k} \;+\; \frac{t_\mathrm{inj}^2}{12}, \qquad \mathrm{Pe} = \frac{v\,L}{D_L} = \frac{u\,L}{D_\mathrm{ax}}`,
+    formula: String.raw`\sigma_t^2 = \left[\frac{2}{\mathrm{Pe}} - \frac{2\,(1-e^{-\mathrm{Pe}})}{\mathrm{Pe}^2}\right] t_R^2 \;+\; \frac{2\,k'\,t_0}{k_\mathrm{LDF}} \;+\; \frac{t_\mathrm{inj}^2}{12}, \qquad \mathrm{Pe} = \frac{v\,L}{D_L} = \frac{u\,L}{D_\mathrm{ax}}`,
     where: [
-      { sym: "m_0", means: "zeroth moment: area of the peak", unit: "mol·s/m³" },
+      { sym: "m_0", means: "zeroth moment: area of the peak", unit: "mol s/m3" },
       { sym: "\\mu_1", means: "first moment: mean time of elution", unit: "s" },
       { sym: "\\sigma_t", means: "standard deviation of the peak in time; its square is "
         + "the second central moment", unit: "s" },
@@ -178,7 +178,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
         + "u L/D_ax as the KPI `Pe`" },
       { sym: "e", means: "base of the natural logarithm" },
       { sym: "D_L", means: "axial dispersion coefficient on the interstitial basis, "
-        + "D_ax/ε", unit: "m²/s" },
+        + "D_ax/ε", unit: "m2/s" },
     ],
     note: "Three points differ from the usual textbook statement.  (1) Boundary "
       + "conditions: Ruthven (Eqs. 8.37 and 8.40) and Nicoud (Table 2.4) print the "
@@ -191,9 +191,9 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "The engine announces it and publishes it as the KPI `D_numerical`.  The comparison "
       + "with the engine's peaks is made with \\(D_L + D_\\mathrm{num}\\) in the Péclet "
       + "number.  The unit's default scheme (van Leer, second order) carries no such "
-      + "first-order term.  (3) The uptake term \\(2k't_0/k\\) is that of the "
+      + "first-order term.  (3) The uptake term \\(2k't_0/k_\\mathrm{LDF}\\) is that of the "
       + "linear-driving-force model; film and intraparticle diffusion enter only through "
-      + "\\(k\\).",
+      + "\\(k_\\mathrm{LDF}\\).",
   },
   {
     n: 4,
@@ -243,31 +243,31 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "time and gives a term inversely proportional to the velocity.  The resistance to "
       + "mass transfer between the phases gives a term proportional to the velocity.  The "
       + "sum has a minimum at an optimum velocity.  The engine's bed carries two "
-      + "parameters, a constant \\(D_\\mathrm{ax}\\) and the constant \\(k\\); it evaluates "
+      + "parameters, a constant \\(D_\\mathrm{ax}\\) and the constant \\(k_\\mathrm{LDF}\\); it evaluates "
       + "no van Deemter equation.  For a long column (\\(\\mathrm{Pe} \\gg 1\\)) the "
-      + "moments of the preceding section give \\(H = 2D_L/v + 2k'v/(k(1+k')^2)\\).  The "
+      + "moments of the preceding section give \\(H = 2D_L/v + 2k'v/(k_\\mathrm{LDF}(1+k')^2)\\).  The "
       + "page obtains the three terms by computing the declared dispersion coefficient "
       + "from a molecular part and a flow part, \\(D_L = \\gamma D_m + \\lambda d_p v\\), "
       + "at the velocity of the run, and declares \\(D_\\mathrm{ax} = \\varepsilon D_L\\).",
     derivation: [
       { step: "Plate height of a long column from the moments, with the dispersion "
           + "coefficient split into its two parts:",
-        eq: String.raw`H = \frac{2 D_L}{v} + \frac{2 k'}{k\,(1+k')^2}\, v, \qquad D_L = \gamma\, D_m + \lambda\, d_p\, v` },
+        eq: String.raw`H = \frac{2 D_L}{v} + \frac{2 k'}{k_\mathrm{LDF}\,(1+k')^2}\, v, \qquad D_L = \gamma\, D_m + \lambda\, d_p\, v` },
       { step: "The three coefficients in terms of the parameters of the bed:",
-        eq: String.raw`A = 2\lambda d_p, \qquad B = 2\gamma D_m, \qquad C = \frac{2k'}{k\,(1+k')^2}` },
+        eq: String.raw`A = 2\lambda d_p, \qquad B = 2\gamma D_m, \qquad C = \frac{2k'}{k_\mathrm{LDF}\,(1+k')^2}` },
     ],
     formula: String.raw`H = A + \frac{B}{v} + C\,v, \qquad v_\mathrm{opt} = \sqrt{\frac{B}{C}}, \qquad H_\mathrm{min} = A + 2\sqrt{BC}`,
     where: [
       { sym: "\\gamma", means: "obstruction factor of the packing for axial diffusion; "
         + "0.7 on this page, inside the published range 0.5 to 1" },
       { sym: "D_m", means: "molecular diffusivity of the solute in the mobile phase",
-        unit: "m²/s" },
+        unit: "m2/s" },
       { sym: "\\lambda", means: "eddy-dispersion factor; 0.5 on this page (a particle "
         + "Péclet number v d_p/D_L of 2 at high velocity), on the low side of the "
         + "published values for packed columns" },
       { sym: "d_p", means: "particle diameter", unit: "m" },
       { sym: "A", means: "eddy-dispersion term", unit: "m" },
-      { sym: "B", means: "axial-diffusion coefficient", unit: "m²/s" },
+      { sym: "B", means: "axial-diffusion coefficient", unit: "m2/s" },
       { sym: "C", means: "{@mass-transfer-coefficient|mass-transfer coefficient}", unit: "s" },
       { sym: "v_\\mathrm{opt}", means: "interstitial velocity of the minimum plate height",
         unit: "m/s" },
@@ -276,7 +276,7 @@ export const CHROM_STEPS: readonly LessonStep[] = [
     note: "In the equation of van Deemter, Zuiderweg and Klinkenberg the coefficient "
       + "\\(C\\) is built from the film and the intraparticle diffusion resistances; here "
       + "it is the linear-driving-force form, in which those resistances are lumped into "
-      + "\\(k\\).  The coefficient depends on the solute through \\(k'\\) and is largest at "
+      + "\\(k_\\mathrm{LDF}\\).  The coefficient depends on the solute through \\(k'\\) and is largest at "
       + "\\(k' = 1\\).  At a finite Péclet number the closed-end bracket of the variance "
       + "makes the plate height of the column slightly smaller than the long-column sum.",
   },
@@ -321,8 +321,8 @@ export const CHROM_STEPS: readonly LessonStep[] = [
     title: "Purity and recovery of a fraction",
     body: "Two products are collected by dividing the outlet in time.  With one cut at "
       + "\\(t_c\\), the first fraction is what leaves before the cut and the second what "
-      + "leaves after.  The purity of a fraction is the amount of its product over the "
-      + "total amount of solutes in it; the recovery is the amount of its product in the "
+      + "leaves after.  The {@purity|purity} of a fraction is the amount of its product over the "
+      + "total amount of solutes in it; the {@recovery|recovery} is the amount of its product in the "
       + "fraction over the amount injected.  For Gaussian peaks the amounts are error "
       + "functions of the cut time; for a sampled outlet history the page integrates by "
       + "the trapezoidal rule.",
@@ -363,18 +363,18 @@ export const CHROM_STEPS: readonly LessonStep[] = [
       + "velocity.  This integration is the page's own, not a run of the engine.  The load "
       + "is measured by \\(b_2\\,c_\\mathrm{inj}\\): about 0.01 is analytical; near 1 the "
       + "isotherm is far from linear.",
-    formula: String.raw`q^*_i = \frac{q_s\, b_i\, c_i}{1 + \sum_j b_j c_j}, \qquad b_i = \frac{K_{c,i}}{q_s}, \qquad \left.\frac{\mathrm{d}q^*_i}{\mathrm{d}c_i}\right|_{c \to 0} = K_{c,i}`,
+    formula: String.raw`q^*_i = \frac{q_\mathrm{max}\, b_i\, c_i}{1 + \sum_j b_j c_j}, \qquad b_i = \frac{K_{c,i}}{q_\mathrm{max}}, \qquad \left.\frac{\mathrm{d}q^*_i}{\mathrm{d}c_i}\right|_{c \to 0} = K_{c,i}`,
     where: [
       { sym: "q^*_i", means: "loading of solute i at equilibrium", unit: "mol/kg" },
-      { sym: "q_s", means: "saturation capacity of the adsorbent, the same for both "
+      { sym: "q_\\mathrm{max}", means: "saturation capacity of the adsorbent, the same for both "
         + "solutes (the condition of thermodynamic consistency of the competitive Langmuir "
         + "model)", unit: "mol/kg" },
-      { sym: "b_i", means: "Langmuir affinity of solute i", unit: "m³/mol" },
-      { sym: "c_i", means: "concentration of solute i in the mobile phase", unit: "mol/m³" },
-      { sym: "b_j", means: "affinity of each solute j competing for the sites", unit: "m³/mol" },
-      { sym: "c_j", means: "concentration of each solute j", unit: "mol/m³" },
+      { sym: "b_i", means: "Langmuir affinity of solute i", unit: "m3/mol" },
+      { sym: "c_i", means: "concentration of solute i in the mobile phase", unit: "mol/m3" },
+      { sym: "b_j", means: "affinity of each solute j competing for the sites", unit: "m3/mol" },
+      { sym: "c_j", means: "concentration of each solute j", unit: "mol/m3" },
       { sym: "K_{c,i}", means: "slope of the isotherm of solute i at zero concentration, "
-        + "the K_c of the linear sections", unit: "m³/kg" },
+        + "the K_c of the linear sections", unit: "m3/kg" },
     ],
     note: "The engine's fixed bed evaluates the competitive Langmuir isotherm of a "
       + "catalogued adsorbent on partial pressures, for a gas.  The integration on this "
@@ -447,7 +447,7 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
   {
     id: "lumped-rates",
     title: "One rate constant and one dispersion coefficient",
-    body: "The uptake is a linear driving force with one k per solute, and "
+    body: "The uptake is a linear driving force with one k_LDF per solute, and "
       + "the dispersion one coefficient computed from d_p and D_m with fixed "
       + "factors (γ = 0.7, λ = 0.5).  Film and intraparticle diffusion are "
       + "not resolved separately.  γ lies in the published range; λ = 0.5 is "
@@ -495,7 +495,7 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
       + "engine's peaks are compared with the theory on the same basis; its own "
       + "integrator uses a second-order scheme whose share is much smaller.  "
       + "The particle-level terms of the original van Deemter paper (film "
-      + "and intraparticle diffusion) are lumped into k, as the engine lumps "
+      + "and intraparticle diffusion) are lumped into k_LDF, as the engine lumps "
       + "them.  The page's integration of the overloaded column uses the "
       + "same two bed equations as the engine, with the Langmuir q* in "
       + "place of the straight line, on a second-order finite-volume grid; "

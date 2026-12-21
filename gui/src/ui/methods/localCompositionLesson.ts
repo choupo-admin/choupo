@@ -80,7 +80,7 @@ export const LC_STEPS: readonly LessonStep[] = [
       + "\\(j\\)-\\(i\\) contact and the energy \\(g_{ii}\\) of an \\(i\\)-\\(i\\) contact.  Only differences of "
       + "energy enter; an absolute contact energy is never needed.  The three models differ in the quantity "
       + "that is weighted and in the excess function built on it.  Wilson weights volume fractions and inserts "
-      + "them in the Flory-Huggins entropy of mixing.  NRTL weights mole fractions, multiplies the energy "
+      + "them in the Flory-Huggins {@entropy|entropy} of mixing.  NRTL weights mole fractions, multiplies the energy "
       + "difference by a non-randomness parameter \\(\\alpha\\), and sums the energies of two kinds of cell.  "
       + "UNIQUAC weights area fractions and adds the result to a combinatorial term for molecular size and "
       + "shape.  The relation assumes that one average neighbourhood represents each species and that the "
@@ -124,8 +124,8 @@ export const LC_STEPS: readonly LessonStep[] = [
       { sym: "R", means: "gas constant, 8.314462618 in the engine", unit: "J/(mol K)" },
       { sym: "\\gamma_i", means: "activity coefficient of component i, pure-liquid standard state" },
       { sym: "\\Lambda_{ij}", means: "Wilson coefficient of the ordered pair i, j; 1 for i = j" },
-      { sym: "V_i", means: "molar volume of pure liquid i at 25 °C (the record's Vliq)", unit: "m³/mol" },
-      { sym: "V_j", means: "molar volume of pure liquid j at 25 °C", unit: "m³/mol" },
+      { sym: "V_i", means: "molar volume of pure liquid i at 25 °C (the record's Vliq)", unit: "m3/mol" },
+      { sym: "V_j", means: "molar volume of pure liquid j at 25 °C", unit: "m3/mol" },
       { sym: "A_{ij}", means: "energy parameter of the ordered pair, constant in temperature", unit: "J/mol" },
       { sym: "x_k", means: "mole fraction of component k in the liquid", unit: "mol/mol" },
       { sym: "\\Lambda_{ki}", means: "Wilson coefficient of the ordered pair k, i" },

@@ -1,0 +1,233 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  CURATION DOSSIER -- a scientific work record, NOT runtime property data.
+
+  NOTHING IN THIS FILE IS VISIBLE TO THE SOLVER.  Record resolution looks only
+  in <case>/constant/, data/standards/ and data/local/, so a file here is out
+  of its reach BY CONSTRUCTION -- not by convention.
+
+  Nothing here has been promoted.  Curation state belongs to the evidence
+  process; runtime trust belongs to the numerical record actually admitted
+  to data/standards/, and only an explicit human promotion moves one there
+  (bin/curate/promote-from-dossier).
+
+  MATURITY IS PER PROPERTY, not per component: the properties below may hold
+  different verdicts, and any whole-component summary is DERIVED from them
+  rather than stored beside them.
+
+  Regenerated on every run.  Hand edits are lost.
+\*-----------------------------------------------------------------------------*/
+
+component      propylene;
+reviewStatus   unreviewed;
+
+properties
+(
+{
+    property       binaryVLE.P_bubble;
+    operation      base_srk_P;   // type fitParameters
+    model          "binary pair, relative bubble-P residual at fixed T";
+    verdict        heldOutPerformed;
+
+    fittedParameters
+    {
+        equilibrium.equationOfState.binaryInteractions.propane-propylene.kij  0.00000;   // +/- 0.00062 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "372bdf8d9fdf64e6";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/experiments/propane-propene-laurance1972-all.dat";
+            sha256    "604276ffa5904a88de50eb252f48c98117ec25fe4d7cbfff0e853299d222056b";
+            provenance measured;
+            system    "propylene + propane";
+        }
+        {
+            role      validation;
+            dataset   "constant/experiments/propane-propene-laurance1972-all.dat";
+            sha256    "604276ffa5904a88de50eb252f48c98117ec25fe4d7cbfff0e853299d222056b";
+            provenance measured;
+            system    "propylene + propane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.1; max 0.9; n 36; }
+            validation  { min 0.1; max 0.9; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.37205;
+        //  No acceptance band was declared, so the residuals above are
+        //  reported and NO verdict is claimed on them.  Whether they are
+        //  small enough is a judgement, and the engine does not make it.
+    }
+}
+
+{
+    property       binaryVLE.P_bubble;
+    operation      base_srk_alpha;   // type fitParameters
+    model          "binary pair, relative bubble-P residual at fixed T";
+    verdict        heldOutPerformed;
+
+    fittedParameters
+    {
+        equilibrium.equationOfState.binaryInteractions.propane-propylene.kij  0.0000;   // +/- 0.0016 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "372bdf8d9fdf64e6";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/experiments/propane-propene-laurance1972-all.dat";
+            sha256    "604276ffa5904a88de50eb252f48c98117ec25fe4d7cbfff0e853299d222056b";
+            provenance measured;
+            system    "propylene + propane";
+        }
+        {
+            role      validation;
+            dataset   "constant/experiments/propane-propene-laurance1972-all.dat";
+            sha256    "604276ffa5904a88de50eb252f48c98117ec25fe4d7cbfff0e853299d222056b";
+            provenance measured;
+            system    "propylene + propane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.1; max 0.9; n 36; }
+            validation  { min 0.1; max 0.9; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     1.8103;
+        //  No acceptance band was declared, so the residuals above are
+        //  reported and NO verdict is claimed on them.  Whether they are
+        //  small enough is a judgement, and the engine does not make it.
+    }
+}
+
+{
+    property       binaryVLE.P_bubble;
+    operation      base_pr_P;   // type fitParameters
+    model          "binary pair, relative bubble-P residual at fixed T";
+    verdict        heldOutPerformed;
+
+    fittedParameters
+    {
+        equilibrium.equationOfState.binaryInteractions.propane-propylene.kij  0.0000;   // +/- 0.0010 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "372bdf8d9fdf64e6";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/experiments/propane-propene-laurance1972-all.dat";
+            sha256    "604276ffa5904a88de50eb252f48c98117ec25fe4d7cbfff0e853299d222056b";
+            provenance measured;
+            system    "propylene + propane";
+        }
+        {
+            role      validation;
+            dataset   "constant/experiments/propane-propene-laurance1972-all.dat";
+            sha256    "604276ffa5904a88de50eb252f48c98117ec25fe4d7cbfff0e853299d222056b";
+            provenance measured;
+            system    "propylene + propane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.1; max 0.9; n 36; }
+            validation  { min 0.1; max 0.9; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     0.76161;
+        //  No acceptance band was declared, so the residuals above are
+        //  reported and NO verdict is claimed on them.  Whether they are
+        //  small enough is a judgement, and the engine does not make it.
+    }
+}
+
+{
+    property       binaryVLE.P_bubble;
+    operation      base_pr_alpha;   // type fitParameters
+    model          "binary pair, relative bubble-P residual at fixed T";
+    verdict        heldOutPerformed;
+
+    fittedParameters
+    {
+        equilibrium.equationOfState.binaryInteractions.propane-propylene.kij  0.0000;   // +/- 0.0015 (1 sigma, from the fit)
+    }
+
+    evidence
+    {
+        partitionFingerprint  "372bdf8d9fdf64e6";   // frozen before the fit
+
+        datasets
+        (
+        {
+            role      fit;
+            dataset   "constant/experiments/propane-propene-laurance1972-all.dat";
+            sha256    "604276ffa5904a88de50eb252f48c98117ec25fe4d7cbfff0e853299d222056b";
+            provenance measured;
+            system    "propylene + propane";
+        }
+        {
+            role      validation;
+            dataset   "constant/experiments/propane-propene-laurance1972-all.dat";
+            sha256    "604276ffa5904a88de50eb252f48c98117ec25fe4d7cbfff0e853299d222056b";
+            provenance measured;
+            system    "propylene + propane";
+        }
+        );
+
+        domain
+        {
+            coordinate  x1;
+            fit         { min 0.1; max 0.9; n 36; }
+            validation  { min 0.1; max 0.9; n 27; }
+        }
+    }
+
+    metrics
+    {
+        //  r2InSample: not computed by this operation (it reports chi-square).
+        //  rmsHeldOut: not computed by this operation (see aadHeldOutPct).
+        aadHeldOutPct     1.7929;
+        //  No acceptance band was declared, so the residuals above are
+        //  reported and NO verdict is claimed on them.  Whether they are
+        //  small enough is a judgement, and the engine does not make it.
+    }
+}
+
+);

@@ -52,12 +52,17 @@ export const BALANCE_OPENING = "Drying removes a liquid, usually water, from a w
   + "reaches the solid: from a hot gas, through a heated wall, or by radiation.  The second is where the "
   + "vapour goes: into a carrier gas, into a condenser under vacuum, or into superheated steam.  The mass "
   + "balance of the vapour is written differently for each destination, and only the first of the three "
-  + "uses the humidity of a gas and its chart.";
+  + "uses the humidity of a gas and its chart.  "
+  + "The caveat line above this page is the engine's note on the run of the sugar dryer: the vapour pressure of nitrogen, oxygen and argon evaluated above their critical temperatures, a value the engine calls a numerical surface and a different thing from a vapour pressure, and heat-capacity integrals of water and sucrose that run a little past their declared temperature ranges.  The quantities of this page are moisture contents, flows and the humidity ratio, each formed from the declared flows and the stream compositions, and a sum of enthalpy flows that is a closure with both sides evaluated by the same enthalpy function.";
 
 export const BALANCE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Moisture content and the water to remove",
+    defines: [
+      { id: "moisture-content", name: "Moisture content", terms: ["moisture content", "moisture contents"] },
+      { id: "dry-basis", name: "Dry basis", terms: ["dry basis", "dry-basis"] },
+    ],
     body: "The moisture of a solid is quoted on two bases.  The wet basis \\(w\\) is the mass of water per "
       + "unit mass of wet solid, the number a moisture analyser prints as a percentage.  The dry basis "
       + "\\(X\\) is the mass of water per unit mass of dry solid.  The dry solid passes through the dryer "
@@ -164,15 +169,15 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
       { sym: "G", means: "Flow of dry carrier gas.", unit: "kg dry gas/s" },
       { sym: "Y_\\mathrm{in}", means: "Humidity ratio of the gas entering the dryer.", unit: "kg vapour / kg dry gas" },
       { sym: "Y_\\mathrm{out}", means: "Humidity ratio of the gas leaving the dryer.", unit: "kg vapour / kg dry gas" },
-      { sym: "Q_h", means: "Duty of the gas heater.", unit: "kW" },
+      { sym: "Q_h", means: "Duty of the gas heater, positive: heat added.", unit: "kW" },
       { sym: "c_H", means: "Humid heat of the gas.", unit: "kJ/(kg dry gas K)" },
       { sym: "c_g", means: "Specific heat capacity of the dry gas; 1.005 kJ/(kg K) for air.", unit: "kJ/(kg K)" },
       { sym: "c_v", means: "Specific heat capacity of water vapour; 1.88 kJ/(kg K) near ambient temperature.",
         unit: "kJ/(kg K)" },
       { sym: "T_\\mathrm{in}", means: "Temperature of the gas entering the dryer.", unit: "K" },
       { sym: "T_0", means: "Ambient temperature, at which the gas reaches the heater.", unit: "K" },
-      { sym: "h_\\mathrm{in}", means: "Enthalpy of the humid gas entering.", unit: "kJ/kg dry gas" },
-      { sym: "h_\\mathrm{out}", means: "Enthalpy of the humid gas leaving.", unit: "kJ/kg dry gas" },
+      { sym: "h_\\mathrm{in}", means: "Specific enthalpy of the humid gas entering, per kilogram of dry gas.", unit: "kJ/kg dry gas" },
+      { sym: "h_\\mathrm{out}", means: "Specific enthalpy of the humid gas leaving, per kilogram of dry gas.", unit: "kJ/kg dry gas" },
       { sym: "i_\\mathrm{in}", means: "Enthalpy of the wet solid entering.", unit: "kJ/kg dry solid" },
       { sym: "i_\\mathrm{out}", means: "Enthalpy of the wet solid leaving.", unit: "kJ/kg dry solid" },
     ],
@@ -182,7 +187,10 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
       stepTitle: "Humidity ratio",
       body: "The chapter Gas-side chart defines the humidity ratio, the saturation humidity, the wet-bulb "
         + "temperature and the enthalpy of humid gas, and draws them on the chart of any carrier gas at a "
-        + "set total pressure.  It serves this destination of the vapour and no other.",
+        + "set total pressure.  It serves this destination of the vapour and no other.  The chart of a "
+        + "dryer's own air at another pressure is drawn there: the link \"See on the psychrometric chart\" "
+        + "of an air stream in the Streams panel, and the air-path link of a dryer's Plots row, open it at "
+        + "that stream's pressure with its state marked.",
     },
   },
   {
@@ -200,10 +208,10 @@ export const BALANCE_STEPS: readonly LessonStep[] = [
       + "the gas that does not condense: the air that leaks in and the vapour that saturates it at the "
       + "condenser temperature.  Below the {@triple-point|triple-point} pressure of water, 0.61 kPa, the moisture is ice "
       + "and sublimes: the freeze dryer, with the heat of sublimation in place of \\(\\lambda\\).",
-    formula: String.raw`m_c = m_s\,(X_\mathrm{in} - X_\mathrm{out}), \qquad Q_c = m_c\,\lambda(T_e), \qquad T_e = T_\mathrm{sat}(P)`,
+    formula: String.raw`m_c = m_s\,(X_\mathrm{in} - X_\mathrm{out}), \qquad \lvert Q_c\rvert = m_c\,\lambda(T_e), \qquad T_e = T_\mathrm{sat}(P)`,
     where: [
       { sym: "m_c", means: "Condensate leaving the condenser.", unit: "kg/s" },
-      { sym: "Q_c", means: "Duty of the condenser, for saturated vapour condensed to saturated liquid.", unit: "kW" },
+      { sym: "\\lvert Q_c\\rvert", means: "Magnitude of the condenser duty, heat removed (the engine prints a duty negative when heat is removed), for saturated vapour condensed to saturated liquid.", unit: "kW" },
       { sym: "T_\\mathrm{sat}", means: "Saturation temperature of water at the chamber pressure.", unit: "K" },
       { sym: "P", means: "Absolute pressure of the chamber.", unit: "kPa" },
     ],

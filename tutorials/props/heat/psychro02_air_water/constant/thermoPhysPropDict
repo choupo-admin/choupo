@@ -32,12 +32,15 @@ equilibrium
 //  conductivity, the Lewis number could not be formed, and this chart emitted
 //  ZERO `wetbulb:` rows for the whole of its life while the paragraph above
 //  said it computed them.  The builder refuses that now.
+//  The gas conductivity is the MODIFIED Eucken (since 2026-12-19, C745): air
+//  then has one Prandtl and one Lewis number across the psychrometric chart
+//  and the dimensionless-groups chapter (README).
 transport
 {
     vapour
     {
         viscosity           { model Chung;  }
-        thermalConductivity { model Eucken; }
+        thermalConductivity { model modifiedEucken; }
         diffusivity         { model Fuller; }
     }
 }

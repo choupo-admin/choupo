@@ -119,9 +119,9 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
       + "of each chemical element instead of the molecules: with \\(a_{ie}\\) atoms of element \\(e\\) in one "
       + "molecule of \\(i\\), the atoms of \\(e\\) in equal the atoms of \\(e\\) out.  It holds with or without a "
       + "reaction, because a reaction rearranges atoms and does not create them; the component balance holds "
-      + "without a reaction only.  An inert component, one that enters and leaves unchanged, has a balance of its "
-      + "own that is satisfied by the other balances only if its flows agree; it adds one equation and one "
-      + "unknown, so it changes nothing in the count of Step 5.",
+      + "without a reaction only.  An inert component, one that enters and leaves unchanged, is one of the "
+      + "\\(N_c\\) components and has its own balance like the others; with no reaction every component is in "
+      + "that position.",
     formula: String.raw`\sum_{s\in\mathrm{in}} \dot n_{i,s} = \sum_{s\in\mathrm{out}} \dot n_{i,s}, \qquad \sum_{s\in\mathrm{in}} \sum_i a_{ie}\,\dot n_{i,s} = \sum_{s\in\mathrm{out}} \sum_i a_{ie}\,\dot n_{i,s}`,
     derivation: [
       { step: "The balance of any extensive quantity on the boundary: in, less out, plus generation, equals accumulation.",
@@ -157,7 +157,7 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
     formula: String.raw`\sum_{s\in\mathrm{in}} \dot H_s + \dot Q = \sum_{s\in\mathrm{out}} \dot H_s`,
     where: [
       { sym: "\\dot H_s", means: "Enthalpy flow of stream \\(s\\).", unit: "kW" },
-      { sym: "\\dot Q", means: "Heat supplied across the boundary, zero for an adiabatic tank.", unit: "kW" },
+      { sym: "\\dot Q", means: "Heat supplied across the boundary, positive into the system; zero for an adiabatic tank.", unit: "kW" },
     ],
     leadsTo: {
       tool: "thermodynamic-system",
@@ -214,7 +214,7 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
       + "an error in a composition leaves the total flow unchanged; every component and every element is therefore "
       + "checked on its own, and the check of the total alone is not enough.  The engine writes three reports for "
       + "every steady run, the mass balance, the element balance and the energy balance, and reads the closure of "
-      + "each; a run whose closure is outside the tolerance is not reported as converged.",
+      + "each; a run whose closure is outside the {@convergence-criterion|tolerance} is not reported as converged.",
     formula: String.raw`\text{closure} = 100\,\frac{\text{out}}{\text{in}}\;\%`,
     note: "A closure far from 100 % is a defect of the data or of the model, never of the arithmetic: the "
       + "composition of a stream was mistyped, a stream was left out of the boundary, or a unit created or "
@@ -242,7 +242,7 @@ export interface FormulationVariant {
 export const FORMULATION_VARIANTS: readonly FormulationVariant[] = [
   { id: "accumulation", variant: "Accumulation: a tank that fills, empties or changes with time",
     changes: "The accumulation of Step 3 is not zero; each balance becomes a differential equation in time.",
-    chapters: [], where: "Not yet written: the chapter on the response of a tank." },
+    chapters: ["tank-response"], where: "" },
   { id: "reaction", variant: "Reaction",
     changes: "A generation term, the stoichiometric coefficient times an extent, enters each component balance; "
       + "the element balance is unchanged.",

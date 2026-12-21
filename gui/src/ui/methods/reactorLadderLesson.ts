@@ -72,7 +72,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
       + "model is given is listed in the second column of the table: the conversion reactor the stoichiometry and "
       + "\\(X\\); the equilibrium reactor the stoichiometry alone; the equilibrium reactor with an approach the "
       + "same and a magnitude \\(\\Delta T\\); the Gibbs reactor the elements and four species and no reaction; the "
-      + "plug-flow reactor the stoichiometry, the orders, a rate constant and a bed volume.  The data are of "
+      + "{@plug-flow-reactor|plug-flow reactor} the stoichiometry, the orders, a rate constant and a bed volume.  The data are of "
       + "different cost.  A conversion is supplied by a plant, a patent or a vendor.  The formation data of the "
       + "equilibrium and Gibbs reactors are in the catalogue.  A rate law is measured on one catalyst over one "
       + "range of conditions, and is the costliest of the five.  A design proceeds as far along the list as the "
@@ -98,10 +98,10 @@ export const LADDER_STEPS: readonly LessonStep[] = [
       { sym: "\\xi", means: "extent of reaction", unit: "kmol/h" },
       { sym: "X", means: "declared {@conversion|conversion of the limiting reactant}, CO here: an input of the model", unit: "mol/mol" },
       { sym: "n_{\\mathrm{CO},0}", means: "CO fed to the unit", unit: "kmol/h" },
-      { sym: "\\nu_{\\mathrm{CO}}", means: "stoichiometric coefficient of CO, equal to −1", unit: "–" },
+      { sym: "\\nu_{\\mathrm{CO}}", means: "{@stoichiometric-coefficient|stoichiometric coefficient} of CO, equal to −1", unit: "-" },
       { sym: "n_i", means: "outlet flow of species i", unit: "kmol/h" },
       { sym: "n_{i,0}", means: "inlet flow of species i", unit: "kmol/h" },
-      { sym: "\\nu_i", means: "stoichiometric coefficient of species i, negative for a reactant", unit: "–" },
+      { sym: "\\nu_i", means: "stoichiometric coefficient of species i, negative for a reactant", unit: "-" },
     ],
   },
   {
@@ -110,7 +110,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
     body: "The equilibrium reactor is given the same reaction and no conversion.  It computes the equilibrium "
       + "constant from the standard Gibbs energies of the species as ideal gases at the reactor temperature "
       + "(Reaction::equilibrium, from the formation data of the catalogue), with the standard pressure "
-      + "\\(P_0 = 1\\) bar, and solves for the extents at which the reaction quotient equals \\(K\\).  The {@newton-method|Newton "
+      + "\\(P_0 = 1\\) bar, and solves for the extents at which the {@reaction-quotient|reaction quotient} equals \\(K\\).  The {@newton-method|Newton "
       + "iteration} is carried on the logarithm of the amounts, and its iteration count is published.  For an "
       + "ideal-gas package the quotient is \\(\\prod_i (y_i P/P_0)^{\\nu_i}\\); for a real-gas package the {@fugacity|fugacity} "
       + "coefficients of the outlet composition enter the quotient as well, which the textbook ideal-gas form "
@@ -124,15 +124,15 @@ export const LADDER_STEPS: readonly LessonStep[] = [
     formula: String.raw`K(T) = \exp\!\left(-\frac{\Delta G^\circ(T)}{R\,T}\right) = \prod_i \left(\frac{y_i\,P}{P_0}\right)^{\nu_i}
 \qquad \Delta G^\circ = \sum_i \nu_i\,g^\circ_i(T)`,
     where: [
-      { sym: "K", means: "equilibrium constant of the reaction at the reactor temperature", unit: "–" },
+      { sym: "K", means: "equilibrium constant of the reaction at the reactor temperature", unit: "-" },
       { sym: "T", means: "reactor temperature", unit: "K" },
-      { sym: "\\Delta G^\\circ", means: "standard Gibbs energy of reaction", unit: "J/mol" },
+      { sym: "\\Delta G^\\circ", means: "standard {@reaction-gibbs-energy|Gibbs energy of reaction}", unit: "J/mol" },
       { sym: "R", means: "gas constant", unit: "J/(mol K)" },
       { sym: "y_i", means: "outlet mole fraction of species i", unit: "mol/mol" },
       { sym: "P", means: "reactor pressure", unit: "Pa" },
       { sym: "P_0", means: "standard pressure, 1 bar", unit: "Pa" },
-      { sym: "\\nu_i", means: "stoichiometric coefficient of species i", unit: "–" },
-      { sym: "g^\\circ_i", means: "standard Gibbs energy of species i as an ideal gas, from the formation data", unit: "J/mol" },
+      { sym: "\\nu_i", means: "stoichiometric coefficient of species i", unit: "-" },
+      { sym: "g^\\circ_i", means: "molar standard Gibbs energy of species i as an ideal gas, from the formation data", unit: "J/mol" },
       { sym: "y_{\\mathrm{CO_2}}", means: "outlet mole fraction of CO₂", unit: "mol/mol" },
       { sym: "y_{\\mathrm{H_2}}", means: "outlet mole fraction of H₂", unit: "mol/mol" },
       { sym: "y_{\\mathrm{CO}}", means: "outlet mole fraction of CO", unit: "mol/mol" },
@@ -176,8 +176,8 @@ export const LADDER_STEPS: readonly LessonStep[] = [
       { sym: "n", means: "vector of outlet molar flows of the listed species, the unknown", unit: "mol/s" },
       { sym: "A", means: "atom matrix: one row per element, one column per species", unit: "atoms per molecule" },
       { sym: "b", means: "atom inventory of the feed, equal to A applied to the feed flows", unit: "mol/s of atoms" },
-      { sym: "N_\\mathrm{rxn}", means: "number of independent reactions the species list permits", unit: "–" },
-      { sym: "N_\\mathrm{sp}", means: "number of listed species", unit: "–" },
+      { sym: "N_\\mathrm{rxn}", means: "number of independent reactions the species list permits", unit: "-" },
+      { sym: "N_\\mathrm{sp}", means: "number of listed species", unit: "-" },
     ],
   },
   {
@@ -203,10 +203,10 @@ export const LADDER_STEPS: readonly LessonStep[] = [
     formula: String.raw`K_\mathrm{design} = K\!\left(T + s\,\Delta T\right)
 \qquad s = \begin{cases} +1 & \text{exothermic as it runs} \\ -1 & \text{endothermic as it runs} \end{cases}`,
     where: [
-      { sym: "K_\\mathrm{design}", means: "equilibrium constant against which the outlet is solved", unit: "–" },
-      { sym: "K", means: "equilibrium constant as a function of temperature, as in the previous section", unit: "–" },
+      { sym: "K_\\mathrm{design}", means: "equilibrium constant against which the outlet is solved", unit: "-" },
+      { sym: "K", means: "equilibrium constant as a function of temperature, as in the previous section", unit: "-" },
       { sym: "T", means: "physical reactor temperature, which the outlet keeps", unit: "K" },
-      { sym: "s", means: "sign assigned by the engine from the direction and the enthalpy change of the reaction", unit: "–" },
+      { sym: "s", means: "sign assigned by the engine from the direction and the enthalpy change of the reaction", unit: "-" },
       { sym: "\\Delta T", means: "declared approach, a magnitude", unit: "K" },
       { sym: "T_\\mathrm{eq}", means: "temperature at which the measured outlet composition would be the equilibrium composition", unit: "K" },
       { sym: "\\Delta T_\\mathrm{plant}", means: "approach as defined on plant data, T_eq − T", unit: "K" },
@@ -218,7 +218,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
-    title: "Plug-flow reactor",
+    title: "Plug-flow reactor with a reversible rate law",
     body: "The plug-flow reactor integrates the rate along the bed volume.  The single-reaction path of the engine "
       + "(PFR.cpp, solve) holds the temperature and the pressure of the feed along the bed, takes the forward rate "
       + "from the orders declared in the reaction and an {@arrhenius-law|Arrhenius} constant, and marches the molar flows of the "
@@ -245,21 +245,21 @@ r = k_f\left(C_{\mathrm{CO}}\,C_{\mathrm{H_2O}} - \frac{C_{\mathrm{CO_2}}\,C_{\m
 \qquad k_f = A\,\exp\!\left(-\frac{E_a}{R\,T}\right) \qquad C_i = \frac{F_i}{Q}`,
     where: [
       { sym: "F_i", means: "molar flow of species i at a point of the bed", unit: "mol/s" },
-      { sym: "V", means: "bed volume from the inlet to that point", unit: "m³" },
-      { sym: "\\nu_i", means: "stoichiometric coefficient of species i", unit: "–" },
-      { sym: "r", means: "net rate of the reaction per unit bed volume", unit: "mol/(m³ s)" },
-      { sym: "k_f", means: "forward rate constant", unit: "m³/(mol s)" },
-      { sym: "C_{\\mathrm{CO}}", means: "CO concentration", unit: "mol/m³" },
-      { sym: "C_{\\mathrm{H_2O}}", means: "water concentration", unit: "mol/m³" },
-      { sym: "C_{\\mathrm{CO_2}}", means: "CO₂ concentration", unit: "mol/m³" },
-      { sym: "C_{\\mathrm{H_2}}", means: "H₂ concentration", unit: "mol/m³" },
-      { sym: "K_c", means: "equilibrium constant on the concentration basis; equal to K of the equilibrium reactor when Δν = 0", unit: "–" },
-      { sym: "A", means: "pre-exponential factor of the forward constant", unit: "m³/(mol s)" },
+      { sym: "V", means: "bed volume from the inlet to that point", unit: "m3" },
+      { sym: "\\nu_i", means: "stoichiometric coefficient of species i", unit: "-" },
+      { sym: "r", means: "net rate of the reaction per unit bed volume", unit: "mol/(m3 s)" },
+      { sym: "k_f", means: "forward rate constant", unit: "m3/(mol s)" },
+      { sym: "C_{\\mathrm{CO}}", means: "CO concentration", unit: "mol/m3" },
+      { sym: "C_{\\mathrm{H_2O}}", means: "water concentration", unit: "mol/m3" },
+      { sym: "C_{\\mathrm{CO_2}}", means: "CO₂ concentration", unit: "mol/m3" },
+      { sym: "C_{\\mathrm{H_2}}", means: "H₂ concentration", unit: "mol/m3" },
+      { sym: "K_c", means: "equilibrium constant on the concentration basis; equal to K of the equilibrium reactor when Δν = 0", unit: "-" },
+      { sym: "A", means: "pre-exponential factor of the forward constant", unit: "m3/(mol s)" },
       { sym: "E_a", means: "activation energy", unit: "J/mol" },
       { sym: "R", means: "gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "bed temperature, constant along the bed", unit: "K" },
-      { sym: "C_i", means: "concentration of species i", unit: "mol/m³" },
-      { sym: "Q", means: "local volumetric flow at that point of the bed", unit: "m³/s" },
+      { sym: "C_i", means: "concentration of species i", unit: "mol/m3" },
+      { sym: "Q", means: "local volumetric flow at that point of the bed", unit: "m3/s" },
     ],
   },
   {

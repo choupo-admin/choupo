@@ -13,7 +13,7 @@
 
 /*---------------------------------------------------------------------------*\
   The chapter "Distillation is not the villain", as DATA (tool id
-  `distillation-not-the-villain`; BACKLOG C759).
+  `column-exergy-heat-pump`; BACKLOG C759).
 
   THE TASK, in one sentence: show what the distillation itself destroys of the
   exergy it is given, where the rest of it goes, what a heat pump takes out of
@@ -40,10 +40,10 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "What the column itself destroys",
-    body: "The second-law ledger charges each unit with the exergy it destroys.  For the conventional column the card gives the "
+    body: "The second-law ledger charges each unit with the {@exergy|exergy} it destroys.  For the conventional column the card gives the "
       + "reboiler and condenser duties, the exergy the column destroys, that destruction as a share of the reboiler heat, the "
-      + "ledger efficiency, and the least work the engine says the separation needs.  The column destroys about a tenth of "
-      + "the heat it is given, counted as exergy: it is a small destroyer next to what the card shows in step 2.",
+      + "ledger efficiency, and the least work the engine says the separation needs.  Counted as exergy, the column "
+      + "is a small destroyer next to what the card shows in step 2.",
     leadsTo: { tool: "what-is-exergy", toolLabel: "Exergy", stepTitle: "Exergy destruction",
       body: "That chapter defines the exergy of a heat and of a stream, what an irreversibility destroys and the second-law efficiency used here." },
   },
@@ -52,7 +52,7 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
     title: "The drop the ledger does not see",
     body: "The steam that heats the reboiler condenses at one temperature and the reboiler boils at a lower one.  Heat falling "
       + "across that gap destroys exergy, but the steam is a utility and not a unit, so the engine's per-unit ledger does not "
-      + "charge it.  The card gives the loss by hand from the two temperatures, before and after the heat pump: it is larger "
+      + "charge it.  The card gives the loss by hand from the two temperatures, before and after the {@heat-pump|heat pump}: it is larger "
       + "than the whole column's.  This is where the purchase of grade is wasted.",
     leadsTo: { tool: "utilities-heat-quality", toolLabel: "Utilities", stepTitle: "Carnot factor of heat",
       body: "That chapter gives the exergy of a heat at each temperature, which is what the steam gives up in the drop." },
@@ -73,10 +73,10 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
     title: "Why a close-boiling split suits a heat pump",
     body: "A heat pump lifts heat from the temperature of the overhead to that of the bottoms; its work grows with the lift.  A "
       + "separation of two {@relative-volatility|close-boiling} isomers has top and bottom only a few kelvin apart, so the "
-      + "lift is small, the pressure ratio is modest and the heat moved per unit of work (the coefficient of performance, "
+      + "lift is small, the pressure ratio is modest and the heat moved per unit of work (the {@coefficient-of-performance|coefficient of performance}, "
       + "COP) is high.  The card gives the two temperatures, their difference, the lift the compressor makes, the ratio and the COP.",
-    leadsTo: { tool: "utilities-heat-quality", toolLabel: "Utilities", stepTitle: "Heat pumps",
-      body: "That chapter gives the work a heat pump needs for a given lift and the COP it implies." },
+    leadsTo: { tool: "heat-pump-cycle", toolLabel: "How a heat pump works", stepTitle: "The best a machine could do: the Carnot bound",
+      body: "That chapter gives the work a heat pump needs for a given lift and the coefficient of performance it implies." },
     formula: String.raw`\mathrm{COP} = \frac{Q_\mathrm{coil}}{W_\mathrm{shaft}}`,
     where: [
       { sym: "\\mathrm{COP}", means: "Heat delivered in the reboiler coil per unit of compressor shaft work; the page's ratio of two engine numbers.", unit: "-" },
@@ -129,7 +129,7 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
     title: "Against a membrane or any other separation",
     body: "Any separation of this feed into these two products needs at least the least work of separation the engine "
       + "reports, whatever the device.  A membrane or an adsorption unit would be judged on the same two lines: the exergy it "
-      + "buys (heat, work, or both) against that floor, and the exergy it destroys in its own driving force.  The "
+      + "buys (heat, work, or both) against that floor, and the exergy it destroys in its own {@driving-force|driving force}.  The "
       + "page does not compute them: no such case is run here, and a number typed for it would be invented.  What the "
       + "comparison needs is the same ledger on a flowsheet of the alternative with its purchases at their own exergy.",
     leadsTo: { tool: "what-is-exergy", toolLabel: "Exergy", stepTitle: "Second-law efficiency",
@@ -145,7 +145,7 @@ export const NOT_VILLAIN_QUIZ: readonly QuizQuestion[] = [
   { id: "unseen-loss", q: "Why does the engine's per-unit ledger not show the loss of the steam in the reboiler?", steps: [2, 8],
     options: ["The steam is a utility, not a unit, so no unit is charged with it", "The loss is zero", "The reboiler is reversible", "The steam is at the reboiler's temperature"],
     correct: 0,
-    feedback: "The ledger sums over units; a utility belongs to no unit, so its temperature gap is computed by hand on the page." },
+    feedback: "The ledger sums over units; a utility is not a unit, so its temperature gap is computed by hand on the page." },
   { id: "small-lift", q: "Why does a close-boiling split give a high COP?", steps: [4],
     options: ["Top and bottom are close in temperature, so the lift and the work are small", "The compressor is more efficient", "The reflux is larger", "The feed is colder"],
     correct: 0,

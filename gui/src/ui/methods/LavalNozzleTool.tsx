@@ -47,7 +47,7 @@ import {
   parseCpCsv, pumpPower, recordedCp, soundSpeed, stagedEjectors, tRatio,
   type CpTable, type EjectorInput, type GasId, type Regime,
 } from "./lavalNozzle.js";
-import { LAVAL_LIMITS, LAVAL_OPENING, LAVAL_STEPS } from "./lavalNozzleLesson.js";
+import { JET_SCHEMATIC, LAVAL_LIMITS, LAVAL_OPENING, LAVAL_STEPS, type JetKind } from "./lavalNozzleLesson.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 
@@ -94,6 +94,8 @@ export const POWER_PRICE_KNOB = { id: "powerPrice", label: "price of electricity
 /** Assumed by the page: motive and suction temperatures, the pump's efficiency, the hours. */
 export const MOTIVE_T_K = 453.15;      // near saturation at 10 bar; held for every motive pressure
 export const SUCTION_T_K = 313.15;
+/** Motive pressure of the chapter's worked ejector problem (problem 5), Pa; chapters that run the same ejector read it here. */
+export const JET_MOTIVE_P = 8e5;
 export const PUMP_ETA = 0.5;
 export const HOURS_PER_YEAR = 8000;
 export const P_ATM = 101325;
@@ -225,15 +227,46 @@ const SoundFigure = (): JSX.Element => {
   );
 };
 
+/** The jet outside the exit plane, SCHEMATIC: the kind of wave follows the regime; positions and angles are drawn by hand. */
+function JetSchematic({ kind, x0, yc, h }: { kind: JetKind; x0: number; yc: number; h: number }): JSX.Element | null {
+  if (kind === "none") return null;
+  const W = 150;                                    // drawn length of the jet, px
+  const wave = (a: [number, number], b: [number, number], c: string): JSX.Element =>
+    <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={c} strokeWidth={1.5} />;
+  const edge = (sign: 1 | -1, k: number[]): string =>
+    k.map((m, i) => `${i ? "L" : "M"}${(x0 + (W * i) / (k.length - 1)).toFixed(1)} ${(yc + sign * h * m).toFixed(1)}`).join(" ");
+  const shape = kind === "obliqueShocks" ? [1, 0.82, 0.9, 0.75, 0.8] : kind === "expansionFans" ? [1, 1.35, 1.15, 1.3, 1.2] : [1, 1, 1, 1, 1];
+  const xm = x0 + 0.37 * W, xe = x0 + 0.74 * W;
+  return (
+    <g data-jet-schematic={kind}>
+      <path d={edge(-1, shape)} fill="none" stroke={GREY} strokeDasharray="5 3" strokeWidth={1.5} />
+      <path d={edge(1, shape)} fill="none" stroke={GREY} strokeDasharray="5 3" strokeWidth={1.5} />
+      {kind === "obliqueShocks" && <>
+        {wave([x0, yc - h], [xm, yc], RED)}{wave([x0, yc + h], [xm, yc], RED)}
+        {wave([xm, yc], [xe, yc - 0.85 * h], RED)}{wave([xm, yc], [xe, yc + 0.85 * h], RED)}
+        <T x={x0 + W / 2} y={yc - h - 14} size={11} fill={RED} weight={700}>oblique shocks</T>
+      </>}
+      {kind === "expansionFans" && <>
+        {[0.2, 0.5, 0.8].map((f) => <g key={f}>
+          {wave([x0, yc - h], [x0 + f * 0.8 * W, yc + 0.6 * h * (1 - f)], BLUE)}
+          {wave([x0, yc + h], [x0 + f * 0.8 * W, yc - 0.6 * h * (1 - f)], BLUE)}
+        </g>)}
+        <T x={x0 + W / 2} y={yc - 1.35 * h - 14} size={11} fill={BLUE} weight={700}>expansion fans</T>
+      </>}
+      <T x={x0 + W / 2} y={yc + 1.4 * h + 16} size={10} fill={DIM}>schematic: waves drawn by hand</T>
+    </g>
+  );
+}
+
 // ---- the nozzle, drawn at the state of the controls --------------------------------------
 
-function NozzleFigure({ exitRatio, shockX, regime }: { exitRatio: number; shockX: number | null; regime: Regime }): JSX.Element {
+export function NozzleFigure({ exitRatio, shockX, regime }: { exitRatio: number; shockX: number | null; regime: Regime }): JSX.Element {
   const X = (x: number): number => 110 + ((x - NOZZLE_X_IN) / (1 - NOZZLE_X_IN)) * 400;
   const r = (x: number): number => 26 * Math.sqrt(nozzleArea(x, exitRatio));
   const xs = Array.from({ length: 61 }, (_, i) => NOZZLE_X_IN + ((1 - NOZZLE_X_IN) * i) / 60);
   const wall = (sign: 1 | -1): string => xs.map((x, i) => `${i ? "L" : "M"}${X(x).toFixed(1)} ${(105 + sign * r(x)).toFixed(1)}`).join(" ");
   return (
-    <svg viewBox="0 0 640 210" width="100%" role="img" data-nozzle-regime={regime}
+    <svg viewBox="0 0 700 210" width="100%" role="img" data-nozzle-regime={regime} data-jet={JET_SCHEMATIC[regime].kind}
       aria-label="Converging-diverging nozzle between a vessel and a discharge space, with the throat, the exit and the shock position">
       <path d={wall(-1)} fill="none" stroke={INK} strokeWidth={2} />
       <path d={wall(1)} fill="none" stroke={INK} strokeWidth={2} />
@@ -247,8 +280,9 @@ function NozzleFigure({ exitRatio, shockX, regime }: { exitRatio: number; shockX
       <T x={X(-0.25)} y={198} size={11} fill={DIM}>converging part</T>
       <T x={X(0.5)} y={198} size={11} fill={DIM}>diverging part</T>
       <T x={X(1) - 4} y={22} size={11} fill={DIM} anchor="end">exit: area A_e</T>
-      <T x={575} y={100} weight={700}>discharge</T>
-      <T x={575} y={116} size={11}>back pressure p_b</T>
+      <T x={650} y={176} size={11} weight={700}>discharge</T>
+      <T x={650} y={190} size={11}>back pressure p_b</T>
+      <JetSchematic kind={JET_SCHEMATIC[regime].kind} x0={X(1)} yc={105} h={r(1)} />
       <Arrow x1={X(-0.4)} y1={105} x2={X(-0.15)} y2={105} color={BLUE} />
       {shockX !== null && (
         <g data-shock="">
@@ -472,7 +506,7 @@ export function LavalNozzleTool(): JSX.Element {
   const kF = kOf("flue", 1000), mwF = ENGINE_GAS.flue.MW, maF = machFromPressure(1 / 5, kF), tF = 1000 / tRatio(maF, kF);
   const kS = kOf("steam", 500), shS = normalShock(1.8, kS);
   const kN = kOf("air", 300), limN = backLimits(2.5, kN), stN = nozzleState(2.5, kN, 0.5);
-  const ejP: EjectorInput = { k: kOf("steam", MOTIVE_T_K), MW: ENGINE_GAS.steam.MW, Pm: 8e5, Tm: MOTIVE_T_K, Ps: 6000, Ts: SUCTION_T_K, ...EJECTOR_ETA };
+  const ejP: EjectorInput = { k: kOf("steam", MOTIVE_T_K), MW: ENGINE_GAS.steam.MW, Pm: JET_MOTIVE_P, Tm: MOTIVE_T_K, Ps: 6000, Ts: SUCTION_T_K, ...EJECTOR_ETA };
   const wP = ejectorEntrainment(ejP, 3), steamP = wP ? 50 / wP : NaN;
   const problems = (
     <Stack gap="sm" data-problems="">
@@ -524,6 +558,7 @@ export function LavalNozzleTool(): JSX.Element {
         <Box style={{ flex: "2 1 380px", minWidth: 280 }}>
           <NozzleFigure exitRatio={exitRatio} shockX={st.shockX} regime={st.regime} />
           <Text size="sm" fw={600} data-regime={st.regime}>At p_b/p_0 = {g4(back)}: {REGIME_TEXT[st.regime]}.</Text>
+          <Text size="sm" data-jet-sentence={JET_SCHEMATIC[st.regime].kind}>{JET_SCHEMATIC[st.regime].sentence}</Text>
           <Box data-chart="pressure" mt={6}>
             <DryChart
               series={[

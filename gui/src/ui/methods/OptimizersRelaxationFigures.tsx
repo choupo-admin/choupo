@@ -38,6 +38,7 @@ import type { EngineRun } from "./origin.js";
 import {
   CITATIONS, MT1_LOG, MT1_RECORD, PARALLEL_RECORD, SEARCH_RECORD, TRICKS, type Trick,
 } from "./optimizersLesson.js";
+import { MINLP_RECORD_COMMIT, mt1Facts } from "./optimizersMinlpFacts.js";
 import {
   SEARCH_EXAMPLE, activeStages, parseMadsSearchLog, parseRelaxationLog, pollBlockExample, quadraticThrough,
 } from "./optimizersMath.js";
@@ -220,7 +221,6 @@ export function Cites({ ids }: { ids: readonly string[] }): JSX.Element {
 }
 
 const run = (c: string, busy: boolean): EngineRun => ({ mode: "live", case: c, busy, responds: [] });
-const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "e0b45f65ac" });
 const OPTIM14_CASE = "steady/optimisation/optim14_column_relaxation_mt1";
 
 // ---- optim11: the pool, as the case header records it -------------------------------------------------------
@@ -397,10 +397,11 @@ export function RelaxationCard(): JSX.Element {
 // ---- optim14: the MT1 problem, as recorded -------------------------------------------------------------
 
 export function Mt1Card(): JSX.Element {
+  const m = mt1Facts();
   return (
     <Box data-orf-card="mt1" p="xs" style={CARD}>
       <Stack gap={6}>
-        <OriginMark of="reference" note="the table of the Theory Guide (sec:column-relaxation-witnesses) for optim14_column_relaxation_mt1, run of 2026-12-20 with hessian rowSecant; the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI.  Not run in the page: about 13700 column solves, ten minutes natively" />
+        <OriginMark of={["engine", "reference"]} note="the Choupo columns are golden rows and recorded runs of optim14_column_relaxation_mt1 with hessian rowSecant (bin/curate/c1001_minlp_runs.py), as in the Theory Guide, sec:column-relaxation-witnesses; the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI.  Not run in the page: over ten minutes natively" />
         <Box data-pan-x="" style={{ overflowX: "auto" }}>
           <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-orf-mt1="">
             <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>paper</Table.Th><Table.Th>Choupo</Table.Th><Table.Th>paper's design in the case's model</Table.Th></Table.Tr></Table.Thead>
@@ -410,7 +411,7 @@ export function Mt1Card(): JSX.Element {
           </Table>
         </Box>
         <Box data-orf-mt1-log="">
-          <OriginMark of="engine" run={recorded(OPTIM14_CASE)} note="the lines of the log of the run of 2026-12-20 on this tree (native, about ten minutes), quoted as printed" />
+          <OriginMark of="engine" run={{ mode: "recorded", case: OPTIM14_CASE, commit: MINLP_RECORD_COMMIT }} note="the lines of the log of the recorded run (native, over ten minutes), quoted as printed" />
           <Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{MT1_LOG.looseLine}</Text>
           <Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{MT1_LOG.tightLine}</Text>
           <Text size="sm" mt={4}>
@@ -419,8 +420,8 @@ export function Mt1Card(): JSX.Element {
           </Text>
         </Box>
         <Text size="sm">
-          The engine counts the reboiler, so its objective is the paper's plus one: 31.646 for the paper's design, 27.908 for the best column found.  The distillate rate equals the paper's, which the two purities and the feeds force.
-          The case has one pressure where the paper has four.  The last column of the table solves the paper's design in the case's model: the reflux ratio differs by 0.019, so the models nearly agree there.  Whether fewer than 30 trays are feasible in the paper's own model is not determined.
+          The engine counts the reboiler, so its objective is the paper's plus one: {m.paperObjectiveEngineForm.toFixed(3)} for the paper's design, {m.objectiveEngine.toFixed(3)} for the best column found.  The distillate rate equals the paper's, which the two purities and the feeds force.
+          The case has one pressure where the paper has four.  The last column of the table solves the paper's design in the case's model: the reflux ratio differs by {m.paperDesign.refluxBelowPaper.toFixed(3)}, so the models nearly agree there.  Whether fewer than 30 trays are feasible in the paper's own model is not determined.
         </Text>
         <Cites ids={["optim14", "relaxMaxIter", "ipLimit", "relaxLocal"]} />
       </Stack>

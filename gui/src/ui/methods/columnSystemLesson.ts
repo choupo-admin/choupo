@@ -60,8 +60,8 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "balance and one balance per component.  Written on the feed \\(F\\), the distillate \\(D\\) and the "
       + "bottoms \\(B\\), the {@component-balance|component balances} fix the split of the feed between the two products once "
       + "their compositions are known, and they do so before any equation of the stages is considered.  A "
-      + "specification on the purity of both products is a specification on the flows: the column cannot "
-      + "return a distillate of any flow with the purity chosen for it.  The recovery of a component in the "
+      + "specification on the {@purity|purity} of both products is a specification on the flows: the column cannot "
+      + "return a distillate of any flow with the purity chosen for it.  The {@recovery|recovery} of a component in the "
       + "distillate is the fraction of its feed flow that leaves there.",
     formula: String.raw`F = D + B, \qquad F\,z_i = D\,x_{D,i} + B\,x_{B,i}`,
     derivation: [
@@ -86,39 +86,46 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     note: "With a second feed, a side draw or a vapour product the same statement holds with one term more for "
       + "each stream that crosses the boundary.  In a column with a chemical reaction a term \\(\\nu_i\\,\\dot\\xi\\) "
       + "is added to the balance of each component, and the total moles are conserved only when the "
-      + "stoichiometric coefficients sum to zero; the balance of mass in kg/h always closes.",
+      + "{@stoichiometric-coefficient|stoichiometric coefficients} sum to zero; the balance of mass in kg/h always closes.",
   },
   {
     n: 2,
     title: "Reflux and the condenser",
     body: "The vapour that leaves the top stage is condensed in the condenser.  Part of the condensate leaves "
       + "as the distillate; the rest, the reflux \\(L_0\\), returns to the top stage.  The reflux is the "
-      + "liquid that the stages above the feed need: below the feed the liquid comes from the feed itself, "
-      + "above it the only source is condensed overhead.  The ratio of the reflux to the distillate is the "
+      + "liquid that the stages above the feed need: below the feed the feed adds its liquid to it, "
+      + "above it the only source is condensed overhead.  A total condenser condenses all the vapour that "
+      + "leaves the top stage; a partial condenser condenses only the reflux and leaves the distillate as a "
+      + "vapour.  The ratio of the reflux to the distillate is the "
       + "reflux ratio \\(R\\).  For a total condenser, in which all the vapour is condensed, the vapour "
       + "leaving the top stage is the sum of the two outflows, and the heat removed is the enthalpy the "
       + "vapour loses in becoming a liquid at the temperature of the condensate.  That temperature is the "
       + "{@bubble-point|bubble point} of the distillate, or lower where the condensate is {@subcooling|subcooled}.",
-    formula: String.raw`L_0 = R\,D, \qquad V_1 = (R + 1)\,D, \qquad Q_C = V_1\,h_{V,1} - (L_0 + D)\,h_{L,D}`,
+    formula: String.raw`L_0 = R\,D, \qquad V_1 = (R + 1)\,D, \qquad \lvert Q_C\rvert = V_1\,h_{V,1} - (L_0 + D)\,h_{L,D}`,
     where: [
       { sym: "L_0", means: "Molar flow of reflux returned to the top stage.", unit: "kmol/h" },
       { sym: "R", means: "Reflux ratio, the reflux over the distillate.", unit: "-" },
       { sym: "V_1", means: "Molar flow of vapour leaving the top stage.", unit: "kmol/h" },
-      { sym: "Q_C", means: "Heat removed in the condenser, taken positive.", unit: "kW" },
-      { sym: "h_{V,1}", means: "Molar enthalpy of the vapour leaving the top stage.", unit: "kJ/kmol" },
-      { sym: "h_{L,D}", means: "Molar enthalpy of the condensate, which has the composition of the distillate.", unit: "kJ/kmol" },
+      { sym: "\\lvert Q_C\\rvert", means: "Magnitude of the condenser duty; the engine prints Q_C negative, heat removed.", unit: "kW" },
+      { sym: "h_{V,1}", means: "Molar enthalpy of the vapour leaving the top stage.", unit: "J/mol" },
+      { sym: "h_{L,D}", means: "Molar enthalpy of the condensate, which has the composition of the distillate.", unit: "J/mol" },
     ],
     note: "A partial condenser returns the reflux as a liquid and leaves the distillate as a vapour; then "
       + "\\(V_1 = L_0 + D\\) still holds but \\(x_D\\) is the composition of the vapour product, not of the "
       + "reflux.  The engine reports the duty of the condenser as a negative number, heat leaving the "
-      + "system; the formula above is the heat removed, positive.",
+      + "system; the formula above is its magnitude, the heat removed, positive.  The engine sizes the condenser on the "
+      + "{@film-condensation|condensate film} that forms on its tubes.",
+    defines: [
+      { id: "total-condenser", name: "Total condenser", terms: ["total condenser", "total condensers"] },
+      { id: "partial-condenser", name: "Partial condenser", terms: ["partial condenser", "partial condensers"] },
+    ],
   },
   {
     n: 3,
     title: "Boil-up and the reboiler",
     body: "The liquid that leaves the last tray enters the reboiler.  Part of it is vaporised and returns to "
       + "the column as the boil-up \\(V_N\\); the rest leaves as the bottoms.  The reboiler is itself an "
-      + "equilibrium stage, the last of the count, and the numbering of the engine puts it at stage "
+      + "{@equilibrium-stage|equilibrium stage}, the last of the count, and the numbering of the engine puts it at stage "
       + "\\(N\\).  The boil-up ratio is the boil-up divided by the bottoms.  The duty of the reboiler is "
       + "the enthalpy gained by the liquid as it is split into a vapour and a liquid at the temperature of "
       + "the bottom stage.",
@@ -126,20 +133,23 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "L_{N-1}", means: "Molar flow of liquid from the last tray to the reboiler.", unit: "kmol/h" },
       { sym: "V_N", means: "Molar flow of the boil-up, the vapour leaving the reboiler.", unit: "kmol/h" },
-      { sym: "Q_R", means: "Heat supplied in the reboiler.", unit: "kW" },
-      { sym: "h_{V,N}", means: "Molar enthalpy of the boil-up.", unit: "kJ/kmol" },
-      { sym: "h_{L,B}", means: "Molar enthalpy of the bottoms.", unit: "kJ/kmol" },
-      { sym: "h_{L,N-1}", means: "Molar enthalpy of the liquid from the last tray.", unit: "kJ/kmol" },
+      { sym: "Q_R", means: "Heat supplied in the reboiler, positive: heat added.", unit: "kW" },
+      { sym: "h_{V,N}", means: "Molar enthalpy of the boil-up.", unit: "J/mol" },
+      { sym: "h_{L,B}", means: "Molar enthalpy of the bottoms.", unit: "J/mol" },
+      { sym: "h_{L,N-1}", means: "Molar enthalpy of the liquid from the last tray.", unit: "J/mol" },
     ],
-    note: "A thermosiphon, a kettle and a forced-circulation reboiler differ in how the boil-up is produced "
+    note: "A {@thermosiphon-circulation|thermosiphon}, a kettle (its pool boils by {@nucleate-boiling|nucleate boiling}) and a forced-circulation reboiler differ in how the boil-up is produced "
       + "and in the equipment, not in this balance.  Where the heat is delivered by direct steam, the "
       + "steam enters as one more feed.",
   },
   {
     n: 4,
     title: "Energy balance of the column",
+    defines: [
+      { id: "column-energy-balance", name: "Energy balance of a column", terms: ["energy balance of the column"] },
+    ],
     body: "Drawn round the whole column, the boundary is crossed by the feed, the two products and the two "
-      + "duties, and by nothing else if the shell loses no heat.  The first law at steady state relates "
+      + "duties, and by nothing else if the shell loses no heat.  The first law at steady state, written as the energy balance of the column, relates "
       + "them.  The two duties are not independent: once the products, their enthalpies and the feed state "
       + "are known, one fixes the other.  The state of the feed decides how they differ.  A feed that "
       + "enters partly vaporised brings part of the boil-up with it, so the reboiler supplies less than the "
@@ -147,18 +157,18 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "have nearly equal molar latent heats, a feed that is a {@saturation|saturated liquid} leaves the two duties "
       + "nearly equal, and a feed that is a saturated vapour lowers the reboiler duty by the feed flow "
       + "times the {@latent-heat|latent heat}.",
-    formula: String.raw`F\,h_F + Q_R = D\,h_D + B\,h_B + Q_C`,
+    formula: String.raw`F\,h_F + Q_R = D\,h_D + B\,h_B + \lvert Q_C\rvert`,
     derivation: [
       { step: "Energy in with the feed and the reboiler equals energy out with the products and the condenser.",
-        eq: String.raw`F\,h_F + Q_R = D\,h_D + B\,h_B + Q_C` },
+        eq: String.raw`F\,h_F + Q_R = D\,h_D + B\,h_B + \lvert Q_C\rvert` },
       { step: "Eliminating the products' flows through the balances of step 1 expresses the difference of the "
         + "two duties through the feed and the product enthalpies.",
-        eq: String.raw`Q_R - Q_C = D\,h_D + B\,h_B - F\,h_F` },
+        eq: String.raw`Q_R - \lvert Q_C\rvert = D\,h_D + B\,h_B - F\,h_F` },
     ],
     where: [
-      { sym: "h_F", means: "Molar enthalpy of the feed.", unit: "kJ/kmol" },
-      { sym: "h_D", means: "Molar enthalpy of the distillate.", unit: "kJ/kmol" },
-      { sym: "h_B", means: "Molar enthalpy of the bottoms.", unit: "kJ/kmol" },
+      { sym: "h_F", means: "Molar enthalpy of the feed.", unit: "J/mol" },
+      { sym: "h_D", means: "Molar enthalpy of the distillate.", unit: "J/mol" },
+      { sym: "h_B", means: "Molar enthalpy of the bottoms.", unit: "J/mol" },
     ],
     note: "Only differences of enthalpy enter the balance, so the datum of the enthalpies cancels.  A "
       + "column that exchanges heat with the surroundings through its shell adds that heat to the right-hand "
@@ -198,7 +208,9 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     ],
     note: "The line is a balance and holds for any column.  Its use in a graphical construction, with the "
       + "equilibrium curve, is the subject of the chapter McCabe-Thiele.  Where a cut finds \\(y_{j+1} = x_j\\) "
-      + "the section does nothing there, a {@composition-pinch|pinch}, and the flows cannot be recovered from the balance.",
+      + "the passing streams have one composition, on the diagonal, and \\(L_j/D = (x_D - y_{j+1})/(y_{j+1} - x_j)\\) cannot be "
+      + "recovered from the balance.  A {@composition-pinch|pinch} is a different condition: two successive stages with the same "
+      + "composition, where the operating line meets the equilibrium curve.",
     leadsTo: {
       tool: "mccabe",
       toolLabel: "McCabe-Thiele",
@@ -267,6 +279,10 @@ export const COLUMN_VARIANTS: readonly ColumnVariant[] = [
     changes: "The charge in the still falls in amount and in light component with time; the balances are "
       + "written as differential balances on the still, with no steady feed.",
     chapters: ["rayleigh"], where: "" },
+  { id: "steam", variant: "Steam distillation",
+    changes: "Water is boiled with an organic liquid it stays apart from; the still holds two liquids, and the "
+      + "boiling temperature is set by the sum of the two vapour pressures in place of a bubble point of one liquid.",
+    chapters: ["steam-distillation"], where: "" },
   { id: "reactive", variant: "Reactive distillation",
     changes: "A reaction term is added to the component balance of each stage and its heat to the energy "
       + "balance; the total moles are not conserved unless the stoichiometric coefficients sum to zero.",

@@ -64,9 +64,8 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
     body: "A table gives the standard reaction enthalpy of ammonia synthesis as a single number per mole of "
       + "ammonia, and the degree sign invites the reading \"at 25 °C\".  The degree sign fixes the standard "
       + "state: the standard pressure, 1 bar, and each species in its reference phase (here the ideal gas).  "
-      + "It fixes nothing about temperature.  In the words IUPAC's 1982 notation recommendations are "
-      + "summarised by, \"strictly speaking, temperature is not part of the definition of a standard state\" "
-      + "(Wikipedia, \"Standard state\", citing Pure Appl. Chem. 54 (1982) 1239, read 2026-10-02).  Tables are "
+      + "It fixes nothing about temperature.  The IUPAC recommendations of 1982 leave temperature out of the "
+      + "definition of a standard state (Pure Appl. Chem. 54 (1982) 1239).  Tables are "
       + "printed at 298.15 K because a table is printed at one temperature.  A standard reaction enthalpy "
       + "exists at every temperature, and the tabulated one is the value at 298.15 K.  The coefficient "
       + "\\(\\nu_i\\) refers to the reaction as written: N\\(_2\\) + 3 H\\(_2\\) \\(\\to\\) 2 NH\\(_3\\) has "
@@ -80,13 +79,13 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
         unit: "J per mole of reaction" },
       { sym: "T", means: "the temperature it is evaluated at, any "
         + "temperature and not only 298.15 K", unit: "K" },
-      { sym: "\\nu_i", means: "the stoichiometric coefficient of species i, "
-        + "negative for a reactant and positive for a product", unit: "—" },
+      { sym: "\\nu_i", means: "the {@stoichiometric-coefficient|stoichiometric coefficient} of species i, "
+        + "negative for a reactant and positive for a product", unit: "-" },
       { sym: "h_i^\\circ", means: "the molar enthalpy of species i in its "
         + "standard state, on the elements datum: its formation enthalpy at "
         + "298.15 K plus the heat needed to bring it from 298.15 K to T",
         unit: "J/mol" },
-      { sym: "i", means: "the species index", unit: "—" },
+      { sym: "i", means: "the species index", unit: "-" },
     ],
   },
   {
@@ -112,13 +111,13 @@ export const ENTHALPY_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\Delta_r c_p^\\circ", means: "the reaction heat capacity: the sum "
         + "of the species' standard molar heat capacities weighted by their "
-        + "stoichiometric coefficients", unit: "J/(K·mol of reaction)" },
+        + "stoichiometric coefficients", unit: "J/(K mol of reaction)" },
       { sym: "T_0", means: "the temperature of the table, 298.15 K", unit: "K" },
       { sym: "\\Delta_f H_i^\\circ", means: "the standard formation enthalpy of "
         + "species i at the table temperature: the number the table prints",
         unit: "J/mol" },
       { sym: "c_{p,i}^\\circ", means: "the standard molar heat capacity of "
-        + "species i", unit: "J/(mol·K)" },
+        + "species i", unit: "J/(mol K)" },
     ],
     derivation: [
       { step: "Each species' standard enthalpy is its formation enthalpy at "
@@ -171,10 +170,10 @@ K(T)`,
 \Delta_r H^\circ(T) = \sum_i \nu_i\,\Delta_f H_i^\circ(T_0) + \sum_i \nu_i \int_{T_0}^{T} c_{p,i}^\circ\,\mathrm{d}T`,
     where: [
       { sym: "a_i", means: "the constant coefficient of the heat-capacity polynomial of species i, from its "
-        + "catalogue record (the idealGasHeatCapacity block)", unit: "J/(mol·K)" },
-      { sym: "b_i", means: "the coefficient of T in that polynomial", unit: "J/(mol·K²)" },
-      { sym: "c_i", means: "the coefficient of T² in that polynomial", unit: "J/(mol·K³)" },
-      { sym: "d_i", means: "the coefficient of T³ in that polynomial", unit: "J/(mol·K⁴)" },
+        + "catalogue record (the idealGasHeatCapacity block)", unit: "J/(mol K)" },
+      { sym: "b_i", means: "the coefficient of T in that polynomial", unit: "J/(mol K2)" },
+      { sym: "c_i", means: "the coefficient of T² in that polynomial", unit: "J/(mol K3)" },
+      { sym: "d_i", means: "the coefficient of T³ in that polynomial", unit: "J/(mol K4)" },
     ],
     note: "The witness is tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff, operation haberT; its "
       + "diagnostics are named haberBosch_T<temperature, integer kelvin>K_dH_kJ_mol, so that 773.15 K is read "
@@ -190,18 +189,19 @@ K(T)`,
       + "with \\(\\Delta_r H^\\circ(T_0)\\), and the product is heated to T.  Path 2 reacts at the reactor "
       + "temperature with \\(\\Delta_r H^\\circ(T)\\).  Both give the same duty, because Kirchhoff's relation "
       + "is the statement that the sensible terms of path 1 add up to "
-      + "\\(\\Delta_r H^\\circ(T) - \\Delta_r H^\\circ(T_0)\\).  The 298.15 {@k-value|K value} is therefore correct "
-      + "when its sensible terms accompany it, and under-states the heat removal when it is used alone as the "
-      + "heat released at T in a balance whose feed and product are both at T.  That error belongs to this "
+      + "\\(\\Delta_r H^\\circ(T) - \\Delta_r H^\\circ(T_0)\\).  The value at 298.15 K is therefore correct "
+      + "when its sensible terms accompany it and, used alone as the heat released at T in a balance whose feed "
+      + "and product are both at T, under-states the heat removal of ammonia synthesis, whose "
+      + "\\(\\Delta_r c_p^\\circ\\) is negative; for a reaction with a positive \\(\\Delta_r c_p^\\circ\\) it over-states it.  That error belongs to this "
       + "balance; a balance with a different feed temperature or with steam raising has its own.",
-    formula: String.raw`Q = \Delta_r H^\circ(T_0) - q_\mathrm{R} + q_\mathrm{P} = \Delta_r H^\circ(T)`,
+    formula: String.raw`q = \Delta_r H^\circ(T_0) - q_\mathrm{R} + q_\mathrm{P} = \Delta_r H^\circ(T)`,
     where: [
-      { sym: "Q", means: "the heat of the isothermal balance per mole of ammonia made, negative when released",
-        unit: "J per mole of NH₃" },
+      { sym: "q", means: "the heat of the isothermal balance per mole of ammonia made, negative when released",
+        unit: "J/mol" },
       { sym: "q_\\mathrm{R}", means: "the sensible heat taking the reactants from 298.15 K to T, per mole of "
-        + "ammonia made", unit: "J per mole of NH₃" },
+        + "ammonia made", unit: "J/mol" },
       { sym: "q_\\mathrm{P}", means: "the sensible heat taking the product from 298.15 K to T, per mole of "
-        + "ammonia made", unit: "J per mole of NH₃" },
+        + "ammonia made", unit: "J/mol" },
     ],
   },
   {
@@ -227,7 +227,7 @@ K(T)`,
       { sym: "\\dot{F}", means: "the total molar flow leaving the bed", unit:
         "mol/s" },
       { sym: "\\bar{c}_p", means: "the mean molar heat capacity of the "
-        + "outlet mixture between T_in and T_out", unit: "J/(mol·K)" },
+        + "outlet mixture between T_in and T_out", unit: "J/(mol K)" },
     ],
   },
   {

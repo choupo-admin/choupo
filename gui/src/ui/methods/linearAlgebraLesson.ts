@@ -141,7 +141,7 @@ export const LA_STEPS: readonly LessonStep[] = [
     formula: String.raw`J\,\Delta x = -F \qquad x_{\mathrm{new}} = x + \Delta x`,
     where: [
       { sym: "x", means: "the unknowns of the problem, one number per unknown (stream flows, temperatures, extents)" },
-      { sym: "F", means: "the residuals: one number per equation, the amount by which that equation fails at x" },
+      { sym: "F", means: "the {@residual|residuals}: one number per equation, the amount by which that equation fails at x" },
       { sym: "J", means: "the Jacobian: entry in row i, column j is the derivative of equation i with respect to unknown j" },
       { sym: "\\Delta x", means: "the Newton step: the move at which the linear model vanishes" },
       { sym: "x_{\\mathrm{new}}", means: "the next iterate" },
@@ -379,7 +379,7 @@ export const LA_STEPS: readonly LessonStep[] = [
       + "(Cholesky takes the square root of each pivot). For the 3 × 3 table of Figure 8 (diagonal 2, 3, 4, "
       + "coupling c between neighbours) the determinant is 24 - 6c², so the smallest eigenvalue vanishes "
       + "at c = 2 and is negative beyond. In floating point a pivot of order 1e-17 is zero for this "
-      + "purpose, so the test carries a tolerance. A mixture is locally stable when the matrix of second "
+      + "purpose, so the test carries a {@convergence-criterion|tolerance}. A mixture is locally stable when the matrix of second "
       + "derivatives of its {@gibbs-energy|Gibbs energy} with respect to composition is positive definite: a negative "
       + "eigenvalue marks a composition direction along which an infinitesimal split lowers the energy. "
       + "The global question, whether any other composition lies below the tangent plane drawn at the feed, "
@@ -627,7 +627,7 @@ export const LA_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "(100 − 1)/(100 + 1) = 0.980: 2% of the error is removed per step, so reducing it by 1e-6 may "
-      + "take about 680 steps. For κ = 10 the factor is 0.818. Conjugate gradient, at the same "
+      + "take about 690 steps. For κ = 10 the factor is 0.818. Conjugate gradient, at the same "
       + "κ, finishes an n-unknown problem in n steps in exact arithmetic.",
     steps: [8],
   },

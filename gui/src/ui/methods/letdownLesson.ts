@@ -195,9 +195,9 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
       + "balance between an inlet and an outlet section then reads, per unit mass, enthalpy plus "
       + "kinetic energy conserved; with inlet and outlet lines sized for moderate velocities the "
       + "kinetic term is small and the enthalpy is unchanged.  Energy is conserved.  What the "
-      + "pressure drop destroys is availability (exergy), the capacity of the stream to do work, "
-      + "through the entropy generated in the dissipation; the lost work is the ambient "
-      + "temperature times the entropy generated.  The outlet pressure is the only specification; "
+      + "pressure drop destroys is availability ({@exergy|exergy}), the capacity of the stream to do work, "
+      + "through the {@entropy-generation|entropy generated} in the dissipation; the {@exergy-destruction|lost work} is the ambient "
+      + "temperature times the {@entropy|entropy} generated.  The outlet pressure is the only specification; "
       + "the outlet temperature and vapour fraction are results.  Textbook special cases: an "
       + "ideal gas, whose enthalpy is independent of pressure, leaves at the inlet temperature; "
       + "an incompressible liquid that does not flash warms by at most \\(v\\,\\Delta P / c_p\\).  "
@@ -205,7 +205,7 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
       + "the enthalpy surface of the thermodynamic package, departure functions included and in "
       + "the phase state the inlet stream actually has (single phase or its own equilibrium "
       + "split), and then solves a pressure-enthalpy flash for the state at \\(P_2\\) with that "
-      + "enthalpy, to a residual of 1e-6 J/mol.  A pure fluid throttled into its saturation "
+      + "enthalpy, to a {@residual|residual} of 1e-6 J/mol.  A pure fluid throttled into its saturation "
       + "plateau is answered in closed form: the {@saturation|saturation temperature} at \\(P_2\\) and the "
       + "vapour fraction from the {@lever-rule|lever rule} on the saturated enthalpies.  The unit carries no "
       + "kinetic-energy term and no velocity; it returns one outlet stream of unchanged overall "
@@ -250,7 +250,7 @@ export const LETDOWN_STEPS: readonly LessonStep[] = [
     formula: String.raw`x_\mathrm{fl} \approx \frac{c_{p,L}\,(T_1 - T_2)}{\lambda}`,
     where: [
       { sym: "x_\\mathrm{fl}", means: "the molar fraction of the liquid "
-        + "that flashes to vapour", unit: "–" },
+        + "that flashes to vapour", unit: "-" },
       { sym: "c_{p,L}", means: "the molar heat capacity of the liquid", unit:
         "J/(mol K)" },
       { sym: "\\lambda", means: "the molar latent heat of vaporisation",
@@ -282,15 +282,15 @@ u &= \frac{4\,Q}{\pi D^2}
 \end{aligned}`,
     where: [
       { sym: "Q", means: "the volumetric flow, liquid and vapour together "
-        + "and moving together (no slip)", unit: "m³/s" },
+        + "and moving together (no slip)", unit: "m3/s" },
       { sym: "m_L", means: "the mass flow of the liquid", unit: "kg/s" },
       { sym: "m_V", means: "the mass flow of the vapour", unit: "kg/s" },
-      { sym: "\\rho_L", means: "the liquid density", unit: "kg/m³" },
-      { sym: "\\rho_V", means: "the vapour density", unit: "kg/m³" },
+      { sym: "\\rho_L", means: "the liquid density", unit: "kg/m3" },
+      { sym: "\\rho_V", means: "the vapour density", unit: "kg/m3" },
       { sym: "u", means: "the mean velocity in the line", unit: "m/s" },
       { sym: "D", means: "the bore of the line", unit: "m" },
       { sym: "\\pi", means: "the ratio of a circle's circumference to its "
-        + "diameter, 3.14159...", unit: "–" },
+        + "diameter, 3.14159...", unit: "-" },
     ],
     note: "Engine: src/unitOperations/valve/Valve.cpp builds Q at each end.  The liquid density "
       + "is the record's molar volume at 25 °C carried in temperature by the Rackett equation; "
@@ -319,8 +319,7 @@ u &= \frac{4\,Q}{\pi D^2}
     where: [
       { sym: "P^*", means: "the pressure in the throat when the flow is "
         + "choked", unit: "Pa" },
-      { sym: "k", means: "the ratio of specific heats Cp/Cv of the gas", unit:
-        "–" },
+      { sym: "k", means: "the ratio of specific heats Cp/Cv of the gas", unit: "-" },
     ],
     note: "k is the engine's: the propertyPoint operation's gamma = Cp_ig/(Cp_ig - R) "
       + "(src/propertyOps/PropertyPoint.cpp), evaluated for the purge composition at its inlet "
@@ -351,18 +350,16 @@ x &= \frac{P_1 - P_2}{P_1}, \qquad F_\gamma = \frac{k}{1.4}, \qquad x_\mathrm{ef
 Y &= 1 - \frac{x_\mathrm{eff}}{3\,F_\gamma\, x_T}, \qquad W \propto Y \sqrt{x_\mathrm{eff}}
 \end{aligned}`,
     where: [
-      { sym: "x", means: "the pressure-drop ratio across the valve", unit:
-        "–" },
-      { sym: "F_\\gamma", means: "the specific heat ratio factor", unit:
-        "–" },
+      { sym: "x", means: "the pressure-drop ratio across the valve", unit: "-" },
+      { sym: "F_\\gamma", means: "the specific heat ratio factor", unit: "-" },
       { sym: "x_\\mathrm{eff}", means: "the pressure-drop ratio the valve "
         + "can use: x up to the choke at F_gamma x_T, held at that cap beyond "
-        + "it", unit: "–" },
+        + "it", unit: "-" },
       { sym: "x_T", means: "the pressure-differential ratio factor of the valve "
         + "at choked flow, measured by its maker: a control of this page",
-        unit: "–" },
+        unit: "-" },
       { sym: "Y", means: "the expansion factor, 1 at no drop and 2/3 at and "
-        + "beyond the choke", unit: "–" },
+        + "beyond the choke", unit: "-" },
       { sym: "W", means: "the mass flow through the valve at a fixed "
         + "opening and inlet state", unit: "kg/s" },
     ],
@@ -400,17 +397,23 @@ Y &= 1 - \frac{x_\mathrm{eff}}{3\,F_\gamma\, x_T}, \qquad W \propto Y \sqrt{x_\m
       { sym: "P", means: "the pressure", unit: "Pa" },
       { sym: "h", means: "the molar enthalpy, held constant in the derivative", unit: "J/mol" },
       { sym: "c_p", means: "the molar heat capacity at constant pressure", unit: "J/(mol K)" },
-      { sym: "v", means: "the molar volume", unit: "m³/mol" },
-      { sym: "Q_1", means: "the volumetric flow entering the valve", unit:
-        "m³/s" },
-      { sym: "Q_2", means: "the volumetric flow leaving it", unit: "m³/s" },
-      { sym: "\\rho_1", means: "the density entering", unit: "kg/m³" },
-      { sym: "\\rho_2", means: "the density leaving", unit: "kg/m³" },
+      { sym: "v", means: "the molar volume", unit: "m3/mol" },
+      { sym: "Q_1", means: "the volumetric flow entering the valve", unit: "m3/s" },
+      { sym: "Q_2", means: "the volumetric flow leaving it", unit: "m3/s" },
+      { sym: "\\rho_1", means: "the density entering", unit: "kg/m3" },
+      { sym: "\\rho_2", means: "the density leaving", unit: "kg/m3" },
     ],
     note: "Engine: both ends of the valve are priced by flashState::priceState "
       + "(src/unitOperations/flash/StreamEquilibrium.H); the volume ratio is the valve's own "
       + "result, the outlet volumetric flow divided by the inlet one "
       + "(src/unitOperations/valve/Valve.cpp).",
+    leadsTo: {
+      tool: "thermo-experiments",
+      toolLabel: "Experiments in thermodynamics",
+      stepTitle: "The valve beside the piston: the enthalpy is kept",
+      body: "The experiment sets this valve beside a piston on the same gas and between the same pressures, for "
+        + "nitrogen, hydrogen and carbon dioxide, and finds where the sign of the temperature change reverses.",
+    },
   },
 
   // ---- liquid ----------------------------------------------------------------------
@@ -434,7 +437,7 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
 \end{aligned}`,
     where: [
       { sym: "F_L", means: "the liquid pressure recovery factor of the "
-        + "valve: a control of this page", unit: "–" },
+        + "valve: a control of this page", unit: "-" },
       { sym: "P_\\mathrm{vc}", means: "the pressure at the vena contracta",
         unit: "Pa" },
     ],
@@ -462,7 +465,7 @@ F_L^2 &= \frac{P_1 - P_2}{P_1 - P_\mathrm{vc}}\\
     formula: String.raw`\sigma = \frac{P_1 - P_v}{P_1 - P_2}`,
     where: [
       { sym: "\\sigma", means: "the cavitation index: larger is safer",
-        unit: "–" },
+        unit: "-" },
       { sym: "P_v", means: "the vapour pressure of the liquid at the inlet "
         + "temperature", unit: "Pa" },
     ],
@@ -524,7 +527,7 @@ P_{2,\mathrm{ch}} &= P_1 - \Delta P_\mathrm{max}
       { sym: "\\Delta P_\\mathrm{max}", means: "the largest pressure drop "
         + "that still raises the flow", unit: "Pa" },
       { sym: "F_F", means: "the liquid critical pressure ratio factor",
-        unit: "–" },
+        unit: "-" },
       { sym: "P_c", means: "the critical pressure of the liquid: from the "
         + "NH3 record", unit: "Pa" },
       { sym: "P_{2,\\mathrm{ch}}", means: "the outlet pressure below which "
@@ -554,8 +557,8 @@ P_{2,\mathrm{ch}} &= P_1 - \Delta P_\mathrm{max}
     formula: String.raw`P_i = P_1 \left(\frac{P_2}{P_1}\right)^{i/n}, \qquad i = 1, \dots, n`,
     where: [
       { sym: "P_i", means: "the pressure after stage i", unit: "Pa" },
-      { sym: "i", means: "the stage number", unit: "–" },
-      { sym: "n", means: "the number of stages", unit: "–" },
+      { sym: "i", means: "the stage number", unit: "-" },
+      { sym: "n", means: "the number of stages", unit: "-" },
     ],
   },
   {
@@ -617,7 +620,7 @@ P_{2,\mathrm{ch}} &= P_1 - \Delta P_\mathrm{max}
       { sym: "\\dot{W}_\\mathrm{liq}", means: "the shaft power a liquid "
         + "turbine delivers", unit: "W" },
       { sym: "\\eta", means: "the efficiency of the turbine: a control of this page",
-        unit: "–" },
+        unit: "-" },
       { sym: "\\dot{W}_\\mathrm{gas}", means: "the shaft power of an ideal "
         + "isentropic gas expansion", unit: "W" },
       { sym: "\\dot{n}", means: "the molar flow of the gas", unit: "mol/s" },

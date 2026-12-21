@@ -57,7 +57,7 @@ const draw = (): string => renderToStaticMarkup(createElement(MantineProvider, n
 describe("(a) the chapter as data", () => {
   it("has twelve steps, each a decision with a hand-off", () => {
     expect(CASE_STUDY_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-    for (const s of CASE_STUDY_STEPS) { expect(s.leadsTo, String(s.n)).toBeDefined(); expect(s.body.split(/\s+/).length, String(s.n)).toBeLessThan(140); }
+    for (const s of CASE_STUDY_STEPS) { expect(s.leadsTo, String(s.n)).toBeDefined(); expect(s.body.split(/\s+/).length, String(s.n)).toBeLessThan(160); }  // 160: the concept marks of C588 lengthened step 9 to 154 words
     expect(caseStudyBlocks().map((b) => b.title)).toEqual([...CASE_STUDY_STEPS.map((s) => s.title), "Open problems with worked solutions"]);
     expect(CASE_STUDY_OPENING.trim().endsWith("?")).toBe(false);
   });
@@ -143,6 +143,12 @@ describe("(d) the numbers of the steps", () => {
     expect(x).toBeGreaterThan(1);
     expect(x).toBeLessThan(1.3);
     expect(gold("shortcut", "kpi", "column", "N_theoretical")!).toBeGreaterThan(gold("measured", "kpi", "splitter", "nStages")!);
+  });
+  it("step 7 shows the reflux over its minimum, and neither its prose nor the quiz key says 'far from the minimum reflux' (C633 F3: the ratio is a little above one, the old sentence said the opposite)", () => {
+    const row = stepRows(7).find((r) => r.what === "reflux over the shortcut's minimum");
+    expect(row?.value).toBe(rOverRmin());
+    const text = JSON.stringify(CASE_STUDY_STEPS) + JSON.stringify(CASE_STUDY_QUIZ);
+    expect(text).not.toMatch(/far from its minimum reflux/);
   });
   it("the shortcut's N_min is below the stages the column has, and the key volatility is above one", () => {
     expect(gold("shortcut", "kpi", "column", "N_min")!).toBeLessThan(gold("measured", "kpi", "splitter", "nStages")!);

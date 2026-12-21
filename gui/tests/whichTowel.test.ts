@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   whichTowel -- the chapter "Equilibrium moisture content" of the Drying
-  family (tool id `which-towel-dries-first`; handbook form, C535,
+  family (tool id `equilibrium-moisture`; handbook form, C535,
   docs/design/c535-handbook-chapter.md).  Defects each group would have caught:
     * a section that states a relation the engine does not run (every
       TOWEL_CITES fragment must still be inside the engine function);
@@ -192,8 +192,8 @@ describe("the chapter as data: one section per quantity", () => {
     expect(b).toContain("`operation.air.Y`");
     expect(b).toContain("Example 2 is a recorded run of a second case, dryer04_two_rooms");
     expect(b).toContain("where the recording is absent the example is not drawn");
-    //  the case it names as absent is absent; when it lands this sentence and Example 2 change together
-    expect(tutorialByName("batch/drying/dryer04_two_rooms")).toBeFalsy();
+    //  the recorded case is bundled (landed 2026-12-20)
+    expect(tutorialByName("batch/drying/dryer04_two_rooms")).toBeTruthy();
     //  the carrier the chapter calls nitrogen is the case's
     expect(tutorialByName(TOWEL_WITNESS)!.files.rawFiles!["system/flowsheetDict"]).toMatch(/carrier\s+N2;/);
   });
@@ -232,7 +232,7 @@ describe("the page: a handbook chapter with the figure first and nothing locked"
   const at = (s: string): number => html.indexOf(s);
 
   it("is drawn by the one renderer, in its handbook form, with no gate and no lead", () => {
-    expect(SRC).toContain('<LessonDocument tool="which-towel-dries-first"');
+    expect(SRC).toContain('<LessonDocument tool="equilibrium-moisture"');
     expect(SRC).toMatch(/^\s+form: "handbook",/m);
     expect(SRC).toMatch(/quiz:\s*TOWEL_QUIZ\b/);
     for (const gone of ["usePredictionCommit", "gate(", "lead:", "TOWEL_PREDICTIONS", "data-waits-for-prediction",
@@ -244,7 +244,9 @@ describe("the page: a handbook chapter with the figure first and nothing locked"
 
   it("draws the title, the opening with its one number, then the figure and its control, with no commit", () => {
     expect(html).toContain(">Equilibrium moisture content</h3>");
-    expect(html).toContain("dries toward the moisture content at which");
+    //  the concept mark splits the phrase in the markup: each side is pinned apart
+    expect(html).toContain("dries toward the");
+    expect(html).toContain("at which the vapour pressure of its moisture equals the partial pressure of");
     for (const none of ["Commit my prediction", "data-waits-for-prediction", "This part draws once",
       "data-lesson-lead", "In ten minutes", "Short of time?", "data-lesson-anchor", "Predict first"])
       expect(html, none).not.toContain(none);
@@ -372,9 +374,28 @@ describe("the orderings read engine numbers only", () => {
 });
 
 describe("Example 2, from a recording", () => {
-  it("is stated as unrecorded, in one paragraph, while the recording does not exist", () => {
-    expect(loadRecordedDecision()).toBeNull();
+  it("is the recorded run of dryer04_two_rooms: the file exists, names the case and agrees with the case's dictionary", () => {
+    const rec = loadRecordedDecision()!;
+    expect(rec).not.toBeNull();
+    expect(rec.case).toBe("batch/drying/dryer04_two_rooms");
+    expect(rec.rooms.map((r) => r.id)).toEqual(["dryRoom", "humidRoom"]);
+    const fs = readFileSync(join(REPO, "tutorials", rec.case, "system/flowsheetDict"), "utf-8");
+    for (const r of rec.rooms) {
+      const blk = fs.slice(fs.indexOf(`name        ${r.id};`));
+      expect(Number(/\bk_Y\s+\[[^\]]*\]\s+([0-9.eE+-]+)/.exec(blk)![1]), r.id).toBe(r.k_Y);
+      expect(Number(/\bY\s+([0-9.eE+-]+);/.exec(blk)![1]), r.id).toBe(r.Y);
+      expect(r.t.length).toBe(r.X.length);
+    }
+    const ex = buildRoomsExample(rec)!;
+    expect(ex).not.toBeNull();
+    expect(ex.winner).toBe(fasterRoom(rec));
     const h = draw();
+    expect(h).toContain("stored result of case");
+    expect(h).toContain("data-two-rooms-table");
+    expect(h).not.toContain("data-example-unrecorded");
+  });
+  it("is stated as unrecorded, in one paragraph, when the recording is absent", () => {
+    const h = draw(null);
     expect(h).toContain("data-example-unrecorded");
     expect(h).toContain("The recording of that run is absent");
     expect(h).not.toContain("stored result of case");
@@ -429,11 +450,11 @@ describe("registry", () => {
   it("is a live tool of the Drying family, on psychro's shelf, with its theory label", () => {
     //  The entry's label, blurb, level and the family step's label are the architect's to change
     //  at integration (the builders do not edit registry.ts); what is held here does not move.
-    const t = METHOD_TOOLS.find((m) => m.id === "which-towel-dries-first")!;
+    const t = METHOD_TOOLS.find((m) => m.id === "equilibrium-moisture")!;
     expect(t.status).toBe("live");
     expect(t.theory).toBe("sec:drying-two-rooms");
     expect(t.origins).toEqual(["engine", "page", "assumption"]);
     expect(t.discipline).toBe(METHOD_TOOLS.find((m) => m.id === "psychro")!.discipline);
-    expect(familyOf("which-towel-dries-first")?.id).toBe(familyOf("psychro")?.id);
+    expect(familyOf("equilibrium-moisture")?.id).toBe(familyOf("psychro")?.id);
   });
 });

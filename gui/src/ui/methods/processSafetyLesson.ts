@@ -144,6 +144,9 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Failure of protective layers: Gall and Kletz",
+    defines: [
+      { id: "protective-layer", name: "Protective layer", terms: ["protective layer", "protective layers", "layers of protection"] },
+    ],
     body: "John Gall was a paediatrician who wrote Systemantics (first "
       + "published 1975; its third edition is The Systems Bible, 2002), a "
       + "short book of laws about how systems behave, set in his own "
@@ -246,6 +249,9 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "The inherently safer principles",
+    defines: [
+      { id: "inherently-safer-design", name: "Inherently safer design", terms: ["inherently safer design", "inherently safer", "inherent safety"] },
+    ],
     body: "Kletz and Amyotte organise inherently safer design under five "
       + "headings, in this order (Process Plants: A Handbook for Inherently "
       + "Safer Design, 2nd ed., 2010; the definitions here are ours).  "
@@ -274,6 +280,9 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Cooling failure, accumulation and the MTSR",
+    defines: [
+      { id: "mtsr", name: "MTSR", terms: ["MTSR", "maximum temperature of the synthesis reaction"] },
+    ],
     body: "An exothermic reaction runs at a process temperature T_p, held "
       + "there by a jacket that removes the heat as fast as the reaction "
       + "makes it.  The thermal-safety methodology of the chemical industry "
@@ -296,7 +305,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "read).  For a batch, whose mass does not change, M(t) = M_f and it "
       + "reduces to the familiar MTSR = T_p + X_ac ΔT_ad, the accumulation "
       + "taken at the failure instant.",
-    formula: String.raw`\Delta T_\mathrm{ad} = \frac{(-\Delta H_\mathrm{r})\, n_\mathrm{A}}{M_\mathrm{f}\, c_p}, \qquad T_\mathrm{cf}(t) = T_\mathrm{p} + X_\mathrm{ac}(t)\, \Delta T_\mathrm{ad}\, \frac{M_\mathrm{f}}{M(t)}, \qquad \mathrm{MTSR} = \max_t T_\mathrm{cf}(t)`,
+    formula: String.raw`\Delta T_\mathrm{ad} = \frac{(-\Delta H_\mathrm{r})\, n_\mathrm{B}}{M_\mathrm{f}\, c_p}, \qquad T_\mathrm{cf}(t) = T_\mathrm{p} + X_\mathrm{ac}(t)\, \Delta T_\mathrm{ad}\, \frac{M_\mathrm{f}}{M(t)}, \qquad \mathrm{MTSR} = \max_t T_\mathrm{cf}(t)`,
     where: [
       { sym: "\\Delta T_\\mathrm{ad}", means: "the adiabatic temperature "
         + "rise of the whole charge reacting from T_p, on the final mass",
@@ -304,7 +313,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta H_\\mathrm{r}", means: "the heat of reaction per "
         + "mole of the {@limiting-reactant|limiting reactant} (negative: exothermic)",
         unit: "J/mol" },
-      { sym: "n_\\mathrm{A}", means: "the moles of the limiting reactant "
+      { sym: "n_\\mathrm{B}", means: "the moles of the limiting reactant "
         + "the whole batch receives (reactant B in this chapter)", unit: "mol" },
       { sym: "M_\\mathrm{f}", means: "the final mass of the reaction mass: "
         + "everything the batch is given", unit: "kg" },
@@ -320,7 +329,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
         + "the jacket holds the reactor", unit: "K" },
       { sym: "X_\\mathrm{ac}", means: "the accumulation: the fraction "
         + "of all the limiting reactant the batch will receive that is in "
-        + "the vessel, unreacted, at t", unit: "–" },
+        + "the vessel, unreacted, at t", unit: "-" },
       { sym: "M", means: "the mass in the vessel at t (M_f in a batch)",
         unit: "kg" },
       { sym: "\\mathrm{MTSR}", means: "the maximum temperature of the "
@@ -368,7 +377,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "boiling point among the components is offered beside it as a cruder "
       + "proxy: a number of the right size, not the boiling point of the "
       + "reaction mass.  T_D24 is an assumed input (step 8).",
-    formula: String.raw`\mathrm{TMR}_\mathrm{ad} \approx \frac{c_p\, R\, T_0^2}{q_0\, E}`,
+    formula: String.raw`\mathrm{TMR}_\mathrm{ad} \approx \frac{c_p\, R\, T_0^2}{q_0\, E_a}`,
     where: [
       { sym: "\\mathrm{TMR}_\\mathrm{ad}", means: "the adiabatic time to "
         + "maximum rate of the secondary decomposition, started at T_0",
@@ -378,7 +387,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
         + "from", unit: "K" },
       { sym: "q_0", means: "the decomposition's heat-release rate per kg "
         + "at T_0", unit: "W/kg" },
-      { sym: "E", means: "its apparent activation energy", unit: "J/mol" },
+      { sym: "E_a", means: "its apparent activation energy", unit: "J/mol" },
     ],
     note: "T_D24 is the T_0 at which TMR_ad = 24 h.  The approximation is "
       + "the one Sheng et al. write in their section 3.3; what they then "
@@ -391,8 +400,11 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "The five criticality classes",
+    defines: [
+      { id: "criticality-class", name: "Criticality class", terms: ["criticality class", "criticality classes"] },
+    ],
     body: "Stoessel orders the four temperatures T_p, MTSR, MTT and T_D24 "
-      + "and reads off one of five classes.  The table below is the one an "
+      + "and reads off one of five criticality classes.  The table below is the one an "
       + "open-access 2025 paper prints citing his book (Molecules 30 (2025) "
       + "2939, Table 11); the book itself was not read.  The last column is "
       + "our reading of what each ordering implies, not a quotation, and not "
@@ -570,17 +582,17 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "150 bar and 733 K in one, at 50 bar and 673 K in the other, each "
       + "5 K short of equilibrium at its outlet.  The lower temperature "
       + "favours ammonia at equilibrium and the lower pressure works "
-      + "against it; the per-pass conversion the engine reports is the net "
+      + "against it; the {@single-pass-conversion|per-pass conversion} the engine reports is the net "
       + "of both through the cases' approach-to-equilibrium model, not the "
       + "effect of pressure alone.  It is lower at 50 bar, so to make the "
       + "same product the loop circulates more gas, and the economics pass "
-      + "reports the gross margin after raw materials and utilities for "
+      + "reports the {@gross-margin|gross margin} after raw materials and utilities for "
       + "both.",
     formula: String.raw`X_\mathrm{H_2}^\mathrm{pass} = \frac{3}{2}\,\frac{F_\mathrm{NH_3}^\mathrm{out} - F_\mathrm{NH_3}^\mathrm{in}}{F_\mathrm{H_2}^\mathrm{in}}`,
     where: [
       { sym: "X_\\mathrm{H_2}^\\mathrm{pass}", means: "the fraction of "
         + "the hydrogen fed to the converter that is converted in one pass",
-        unit: "–" },
+        unit: "-" },
       { sym: "F_\\mathrm{NH_3}^\\mathrm{out}", means: "the ammonia flow "
         + "leaving the converter", unit: "kmol/h" },
       { sym: "F_\\mathrm{NH_3}^\\mathrm{in}", means: "the ammonia flow "
@@ -606,7 +618,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "concrete piece of that and a partial inventory beside it.  First "
       + "the volumetric flow of the converter feed, Q = F Z R T / P, from "
       + "each loop's molar flow, temperature and pressure and the engine's "
-      + "own compressibility factor Z at that state.  The ratio of the two "
+      + "own {@compressibility-factor|compressibility factor} Z at that state.  The ratio of the two "
       + "is a product of four factors (more moles, a lower temperature, a "
       + "third of the pressure, a Z nearer 1), multiplied out in the table: "
       + "the 50 bar converter must pass about four times the volume of gas "
@@ -619,7 +631,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "partial inventory (the held fractions are the cases' own "
       + "assumptions: 40 % of the converter volume as gas, a quarter of the "
       + "separator as liquid and three quarters as gas).  The converter "
-      + "gas is 193 kg at 150 bar and 115 kg at 50 bar: 1.6 times the "
+      + "gas is 193 kg at 150 bar and 115 kg at 50 bar: a larger "
       + "volume at a third of the density holds less.  The separator's "
       + "liquid ammonia is 4.3 t at 150 bar and 23.4 t at 50 bar, because a "
       + "drum sized on vapour residence at a third of the pressure is a much "
@@ -644,21 +656,21 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
     formula: String.raw`Q = \frac{F\, Z\, R\, T}{P}, \qquad \frac{Q_{50}}{Q_{150}} = \frac{F_{50}}{F_{150}}\,\frac{Z_{50}}{Z_{150}}\,\frac{T_{50}}{T_{150}}\,\frac{P_{150}}{P_{50}}`,
     where: [
       { sym: "Q", means: "the volumetric flow of the converter feed at its "
-        + "own temperature and pressure", unit: "m³/h" },
+        + "own temperature and pressure", unit: "m3/h" },
       { sym: "F", means: "its molar flow", unit: "kmol/h" },
       { sym: "Z", means: "its compressibility factor at that state (the "
-        + "engine's, on the loop gas's own {@equation-of-state|equation of state})", unit: "–" },
+        + "engine's, on the loop gas's own {@equation-of-state|equation of state})", unit: "-" },
       { sym: "T", means: "its temperature", unit: "K" },
       { sym: "P", means: "its pressure", unit: "Pa" },
       { sym: "Q_{50}", means: "Q of the 50 bar loop (subscripts 50 and "
-        + "150 name the loop each quantity belongs to)", unit: "m³/h" },
-      { sym: "Q_{150}", means: "Q of the 150 bar loop", unit: "m³/h" },
+        + "150 name the loop each quantity belongs to)", unit: "m3/h" },
+      { sym: "Q_{150}", means: "Q of the 150 bar loop", unit: "m3/h" },
       { sym: "F_{50}", means: "F of the 50 bar loop", unit: "kmol/h" },
       { sym: "F_{150}", means: "F of the 150 bar loop", unit: "kmol/h" },
       { sym: "Z_{50}", means: "Z of the 50 bar loop's converter feed",
-        unit: "–" },
+        unit: "-" },
       { sym: "Z_{150}", means: "Z of the 150 bar loop's converter feed",
-        unit: "–" },
+        unit: "-" },
       { sym: "T_{50}", means: "T of the 50 bar loop's converter feed",
         unit: "K" },
       { sym: "T_{150}", means: "T of the 150 bar loop's converter feed",

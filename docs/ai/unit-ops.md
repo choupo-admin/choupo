@@ -4301,7 +4301,7 @@ and a dryer classified by heat supply and vapour destination. Its convective rou
 `T_out`, `T_wetbulb`); its contact route under vacuum is a balance of the page, because the engine
 has no contact or vacuum dryer (C664).
 
-The EduTool `which-towel-dries-first` (the Drying family's Equilibrium chapter, Theory Guide
+The EduTool `equilibrium-moisture` (the Drying family's Equilibrium chapter, Theory Guide
 `sec:drying-two-rooms`) runs this unit twice, the air's `Y` moved, and reads `R_constant`
 (`R_c = k_Y (Y_sat(T_wb) − Y)`), `X_equilibrium` (the floor at the air's water activity) and
 `t_critical`.

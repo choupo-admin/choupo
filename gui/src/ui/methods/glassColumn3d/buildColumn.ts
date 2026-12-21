@@ -10,9 +10,13 @@
  *
  *  ENGINE / PAGE numbers (sceneParams.ts): T, x, y, L_j, V_j, the duties, the
  *  products, floodApproach, the downcomer backup.  ILLUSTRATIVE (drawn, not
- *  computed): bubble and froth size and motion, the froth height (floodApproach
- *  times the free spacing), the film thickness, the ripples, the coil, the
- *  cooling water, the drawing scale, the stream thickness of the reflux.
+ *  computed): bubble and froth size and motion, the froth height (frothLaw of
+ *  sceneParams.ts: the flood approach as the share of the free height, touching
+ *  the plate above at 1, drops carried through it above 1), the look of the
+ *  condensate film on the coil (condensateFilm: thickness, beads and speed
+ *  linear in the engine's Q_C), the film over a weir, the ripples, the coil, the
+ *  cooling water, the drawing scale, the stream thickness of the reflux, the
+ *  liquid level in the flask.  The legend of GlassColumn3D.tsx says so on screen.
  */
 import type * as T from "three";
 import type { Kit, KitScene } from "../../glassLab/mountGlassLab.js";
@@ -20,7 +24,7 @@ import type { RoomOptions } from "../../glassLab/room.js";
 import type { ColumnScene3d } from "../../../case/glassColumn.js";
 import { rampPosition } from "../../../case/glassColumn.js";
 import {
-  at, clamp01, columnLayout, DRAW, K, plateLabel,
+  at, clamp01, columnLayout, condensateFilm, DRAW, FILM, flowLabels, FROTH_LAW, frothLaw, frothTop, K, plateLabel,
   type ColumnLayout, type ColumnState,
 } from "./sceneParams.js";
 import { arc, fan, rect, stroke, type Pt } from "./schematicShapes.js";
@@ -63,12 +67,13 @@ export const COLUMN_LIGHT = (layout: ColumnLayout) => ({
   extent: layout.y[0]! * 0.62 + 0.6,
 });
 
-export function makeBuildColumn(scene0: ColumnScene3d, onFirst?: () => void) {
+/** `filmRef_kW`: the condenser duty drawn as a full condensate film (illustrative scale, sceneParams.condensateFilm). */
+export function makeBuildColumn(scene0: ColumnScene3d, onFirst?: () => void, filmRef_kW = 1000) {
   const layout = columnLayout(scene0);
-  return (kit: Kit): KitScene<ColumnState> => buildColumn(kit, scene0, layout, onFirst);
+  return (kit: Kit): KitScene<ColumnState> => buildColumn(kit, scene0, layout, onFirst, filmRef_kW);
 }
 
-function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFirst?: () => void): KitScene<ColumnState> {
+function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFirst: (() => void) | undefined, filmRef_kW: number): KitScene<ColumnState> {
   const { THREE: T3, materials: M } = kit;
   const n = layout.nPlates, yP = layout.y, side = layout.side, c = layout.chord, weir = layout.weir;
   const rng = kit.rng;
@@ -124,6 +129,22 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
   menGeo.rotateZ(a0); menGeo.rotateX(-Math.PI / 2); menGeo.scale(1, 0.5, 1);
   const bandGeo = keep(new T3.TorusGeometry(RO + 0.0078, 0.0012, 10, 96));
   const bandMats: T.MeshBasicMaterial[] = [];
+  //  A flooded plate is marked by SHAPE as well as colour (design 3.2: "shape and a hatched band, not colour alone"):
+  //  a band of diagonal dark stripes round the glass over the whole flooded spacing, shown only where the engine's
+  //  rating says floodApproach >= 1.  (A striped disc on the deck was edge-on, and unreadable, in the whole-column view.)
+  const hatchCv = document.createElement("canvas"); hatchCv.width = 64; hatchCv.height = 64;
+  { const g = hatchCv.getContext("2d"); if (g) { g.clearRect(0, 0, 64, 64); g.globalAlpha = 0.95; g.strokeStyle = css(T3, 0x960e12); g.lineWidth = 6;
+      for (let q = -64; q <= 128; q += 16) { g.beginPath(); g.moveTo(q, 64); g.lineTo(q + 64, 0); g.stroke(); } } }
+  const hatchTex = keep(new T3.CanvasTexture(hatchCv)); hatchTex.wrapS = hatchTex.wrapT = T3.RepeatWrapping; hatchTex.repeat.set(8, 2);
+  //  front faces only: the two sides of the band would cross into a grid and hide the froth behind it (seen on a render)
+  const hatchMat = keep(new T3.MeshBasicMaterial({ map: hatchTex, transparent: true, opacity: 0.9, depthWrite: false, side: T3.FrontSide, toneMapped: false }));
+  const hatchGeo = keep(new T3.CylinderGeometry(RO + 0.0015, RO + 0.0015, 1, 64, 1, true));
+  const hatches: T.Mesh[] = [];
+  //  The froth as a BODY: a pale haze from the liquid to the froth's top, so the height reads from across the room
+  //  (seen on a headless render: the glassy cells alone vanish in the whole-column view).  ILLUSTRATIVE, as the cells.
+  const HAZE = 0.13, HAZE_LAYERS = [1, 0.62, 0.3];
+  const hazeMat = keep(new T3.MeshBasicMaterial({ color: 0xeef3f5, transparent: true, opacity: HAZE, depthWrite: false, side: T3.DoubleSide }));
+  const hazes: T.Mesh[] = [];
   for (let j = 1; j <= n; j++) {
     const s = side[j - 1]!;
     const plate = new T3.Mesh(plateGeo, plateSkin);
@@ -148,6 +169,11 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
     const band = new T3.Mesh(bandGeo, bm); band.rotation.x = Math.PI / 2; band.position.y = yP[j - 1]! - 0.004; kit.scene.add(band); sceneObjs.push(band);
     band.layers.set(1); band.renderOrder = 20;
     bands.push(band);
+    const hatchH = (j === 1 ? 0.2 : layout.spacing) - 0.07;
+    const hatch = new T3.Mesh(hatchGeo, hatchMat); hatch.scale.y = hatchH; hatch.position.y = yP[j - 1]! + 0.035 + hatchH / 2;
+    hatch.visible = false; hatch.renderOrder = 21; kit.scene.add(hatch); sceneObjs.push(hatch); hatch.layers.set(1); hatches.push(hatch);
+    //  three bodies of the froth's height, 0.62 and 0.3 of it: denser at the liquid, thinning to the top
+    for (let q = 0; q < HAZE_LAYERS.length; q++) { const haze = new T3.Mesh(deckGeo, hazeMat); haze.scale.set(s, 1e-4, 1); haze.visible = false; kit.see(haze, 5); hazes.push(haze); }
   }
 
   // ------------------------------------------------------------ the reboiler: flask, liquid, mantle, jack
@@ -194,7 +220,9 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
     constructor(private r: number, private y0: number, private y1: number, private turns: number) { super(); }
     override getPoint(t: number, out = new T3.Vector3()) { const a = t * this.turns * 2 * Math.PI; return out.set(this.r * Math.cos(a), this.y0 + (this.y1 - this.y0) * t, this.r * Math.sin(a)); }
   }
-  const coil = kit.see(new T3.Mesh(keep(new T3.TubeGeometry(new Helix(0.029, yCone + 0.06, yCond - 0.05, 7), 420, 0.0042, 8)), M.glassSkin("tube")), 4);
+  const COIL = { r: 0.029, y0: yCone + 0.06, y1: yCond - 0.05, turns: 7, tube: 0.0042 };
+  const helix = new Helix(COIL.r, COIL.y0, COIL.y1, COIL.turns);
+  const coil = kit.see(new T3.Mesh(keep(new T3.TubeGeometry(helix, 420, COIL.tube, 8)), M.glassSkin("tube")), 4);
   const stubs = [[yCond - 0.05, 1], [yCone + 0.06, -1]] as const;
   for (const [y, sgn] of stubs) {
     const st = new T3.Mesh(keep(new T3.CylinderGeometry(0.006, 0.006, 0.09, 16)), tubeSkin);
@@ -228,6 +256,18 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
   const refluxLiq = pathTube(refluxPts, 0.003, M.liquid({ tint: tint0.clone() }), 3);
   liqMats.push(refluxLiq.mesh.material as T.MeshPhysicalMaterial);
   const distLiq = pathTube(distPts, 0.003, refluxLiq.mesh.material as T.Material, 3);
+  //  The condensate on the coil (design 3.2): a liquid sleeve round the coil, beads running down it and drops
+  //  falling from its lower end into the dividing funnel.  How much is drawn follows the engine's Q_C
+  //  (sceneParams.condensateFilm); the look is ILLUSTRATIVE.  It carries the colour of the reflux line (y of stage 1).
+  const condMat = refluxLiq.mesh.material as T.Material;
+  const filmSleeve = new T3.Mesh(new T3.TubeGeometry(helix, 280, COIL.tube + FILM.min, 8), condMat); kit.see(filmSleeve, 3);
+  filmSleeve.visible = false;
+  disposables.push({ dispose: () => filmSleeve.geometry.dispose() });
+  const beadGeo = keep(new T3.IcosahedronGeometry(1, 1));
+  const beads = kit.pool(beadGeo, condMat, FILM.beads + FILM.drips); kit.see(beads.mesh, 3);
+  const beadSeeds = Array.from({ length: FILM.beads + FILM.drips }, () => ({ ph: rng(), k: rng() }));
+  const hp = new T3.Vector3();
+  let lastFilm = -1;
   // PTFE valve on the distillate line, a receiver on the bench, a second one at the bottoms outlet
   const valve = new T3.Mesh(keep(new T3.CylinderGeometry(0.014, 0.014, 0.05, 20)), ptfe); valve.position.set(0.26, yDist + 0.14, 0); valve.castShadow = true; addOpaque(valve);
   const lever = new T3.Mesh(keep(new T3.BoxGeometry(0.05, 0.008, 0.008)), ptfe); lever.position.set(0.285, yDist + 0.14, 0); addOpaque(lever);
@@ -269,6 +309,7 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
       const bandOn = w.augmented > 0.01 && w.schematic < 0.01;
       const Vmax = Math.max(1e-9, s.Vmax);
       drawDisp(s.QR);
+      hazeMat.opacity = HAZE * (1 - w.schematic);
       const lq = weir ?? 0;
       let nb = 0, nf = 0;
       for (let j = 1; j <= n; j++) {
@@ -278,6 +319,7 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
         // a coloured band of the liquid, not a light tube: dimmed and half transparent
         (bandMats[i]!.color as T.Color).copy(at(s, K.flood(j)) > 0.5 ? kit.ramp(1).setRGB(0.84, 0.15, 0.16, T3.SRGBColorSpace) : kit.ramp(rampPosition(x, 0, 1)).multiplyScalar(0.7));
         bands[i]!.visible = bandOn;
+        hatches[i]!.visible = bandOn && at(s, K.flood(j)) > 0.5;
         liqMeshes[i]!.scale.set(sd, Math.max(1e-4, lq - 0.0015), 1);
         surfMeshes[i]!.position.y = yP[i]! + lq - 0.0015; surfMeshes[i]!.scale.set(sd, 0.0015, 1); surfMeshes[i]!.visible = lq > 0;
         menisci[i]!.position.y = yP[i]! + lq; menisci[i]!.scale.set(sd, 1, 1); menisci[i]!.visible = lq > 0;
@@ -301,15 +343,29 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
           bubbles.set(idx, sd * p.x + 0.0012 * fr * Math.sin(p.w + 19 * t), yP[i]! + 0.001 + fr * (lq - 0.001), p.z + 0.0012 * fr * Math.cos(p.w + 17 * t), r, r * (1 - 0.25 * fr), r);
           nb++;
         }
-        // froth above the liquid: its height is ILLUSTRATIVE (floodApproach of the free spacing)
-        const fh = at(s, K.flood(j)) > 0.5 ? 1 : clamp01(at(s, K.frothH(j)));
-        const free = Math.max(0.01, layout.spacing - lq - 0.05), top = lq + fh * free * 0.5;
-        const fa = Math.round(capF * fi);
+        //  Froth above the liquid: its height is ILLUSTRATIVE, the declared law of sceneParams.frothLaw on the
+        //  engine's flood approach: the share of the free height, touching the plate above at 1; above 1 a share
+        //  of the cells rises as drops through the plate above (carry-over).  The top plate's ceiling is the head.
+        const approach = at(s, K.approach(j));
+        const ceiling = j === 1 ? yTop - yP[0]! - 0.012 : layout.spacing - DRAW.plateT;
+        const top = frothTop(approach, lq, ceiling), carry = FROTH_LAW.entrainShare * frothLaw(approach).entrain;
+        const rise = j === 1 ? 0.07 : 0.55 * layout.spacing, squeeze = j === 1 ? 0.45 : 1;
+        const fa = Math.round(capF * fi), grow = 1 + 0.8 * frothLaw(approach).fill;
+        HAZE_LAYERS.forEach((share, q) => {
+          const hz = hazes[i * HAZE_LAYERS.length + q]!; hz.visible = lq > 0 && fi > 0 && top - lq > 0.002 && w.schematic < 0.99;
+          hz.position.y = yP[i]! + lq; hz.scale.set(sd * 0.985, Math.max(1e-4, (top - lq) * share), 0.985);
+        });
         for (let q = 0; q < capF; q++) {
           const p = fro[i * capF + q]!, idx = i * capF + q;
           if (q >= fa || lq <= 0) { froth.set(idx, 0, 0, 0, 0, 0, 0); continue; }
-          const y = yP[i]! + lq - 0.004 + p.u * (top - lq + 0.004) + 0.0014 * Math.sin(p.w + p.f * t);
-          froth.set(idx, sd * p.x + 0.0008 * Math.sin(p.w * 3 + p.f * t), y, p.z + 0.0008 * Math.cos(p.w * 5 + p.f * t), p.r, p.r, p.r);
+          if (p.k < carry) {
+            const fr = (p.u + t * (0.16 + 0.12 * p.k / Math.max(1e-9, carry))) % 1, r = p.r * (0.75 - 0.35 * fr);
+            froth.set(idx, squeeze * (sd * p.x) + 0.002 * Math.sin(p.w + p.f * t), yP[i]! + ceiling + fr * rise, squeeze * p.z + 0.002 * Math.cos(p.w + p.f * t), r, r * 1.25, r);
+            nf++; continue;
+          }
+          //  cells crowd at the liquid and thin towards the top (p.u is biased low); the highest ones stop under the ceiling
+          const y = Math.min(yP[i]! + ceiling - p.r, yP[i]! + lq - 0.004 + p.u * (top - lq + 0.004) + 0.0014 * Math.sin(p.w + p.f * t));
+          froth.set(idx, sd * p.x + 0.0008 * Math.sin(p.w * 3 + p.f * t), y, p.z + 0.0008 * Math.cos(p.w * 5 + p.f * t), p.r * grow, p.r * grow, p.r * grow);
           nf++;
         }
       }
@@ -335,6 +391,27 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
       (refluxLiq.mesh.material.userData.tint as T.Color).copy(kit.ramp(rampPosition(at(s, K.y(1)), 0, 1)));
       thread.scale.set(rr * 1.6, Math.max(1e-4, yRef - (yP[0]! + lq)), rr * 1.6);
       thread.position.set(-RO + 0.012, (yRef + yP[0]! + lq) / 2, 0);
+      //  the condensate film on the coil: sleeve thickness, beads and drips follow the engine's Q_C (ILLUSTRATIVE scale)
+      const cf = condensateFilm(s.QC, filmRef_kW);
+      filmSleeve.visible = cf.u > 0;
+      if (cf.u > 0 && Math.abs(cf.thickness - lastFilm) > 2e-5) {
+        filmSleeve.geometry.dispose(); filmSleeve.geometry = new T3.TubeGeometry(helix, 280, COIL.tube + cf.thickness, 8); lastFilm = cf.thickness;
+      }
+      const hang = COIL.tube + cf.thickness * 0.6;
+      for (let q = 0; q < FILM.beads; q++) {
+        const b = beadSeeds[q]!;
+        if (q >= cf.beads) { beads.set(q, 0, 0, 0, 0, 0, 0); continue; }
+        helix.getPoint(1 - ((b.ph + t * cf.speed * (0.7 + 0.6 * b.k)) % 1), hp);
+        const r = 0.0019 + 0.0014 * b.k + 0.6 * cf.thickness;
+        beads.set(q, hp.x, hp.y - hang, hp.z, r, r * 1.3, r);
+      }
+      for (let q = 0; q < FILM.drips; q++) {
+        const b = beadSeeds[FILM.beads + q]!, idx = FILM.beads + q;
+        if (q >= cf.drips) { beads.set(idx, 0, 0, 0, 0, 0, 0); continue; }
+        const fr = (b.ph + t * (0.9 + 1.6 * cf.u)) % 1, r = 0.0018 + 0.0012 * b.k;
+        beads.set(idx, COIL.r - 0.012 * fr, COIL.y0 - COIL.tube - fr * fr * 0.045, 0.004 * (b.k - 0.5), r, r * 1.5, r);
+      }
+      beads.flush();
       sch.update(s);
     },
     dispose() {
@@ -397,6 +474,27 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
   // mantle
   flat(stroke(arc(0, cy, R0 + 0.02, Math.PI * 1.05, Math.PI * 1.95, 48), INK * 1.8), ink, 24);
 
+  //  A flooded plate in the schematic: diagonal strokes over its spacing and the word in its label (shape and
+  //  text, not colour alone).  Rebuilt when the set of flooded plates changes.
+  const floodInk = M.schematicFill(0xa3161c, 1);
+  const floodMesh = flat(new Array(9).fill(0), floodInk, 25);
+  let floodKey = "";
+  const floodHatch = (s: ColumnState) => {
+    const on: number[] = [];
+    for (let j = 1; j <= n; j++) if (at(s, K.flood(j)) > 0.5) on.push(j);
+    const key = on.join(","); if (key === floodKey) return; floodKey = key;
+    const tris: number[] = [];
+    for (const j of on) {
+      const y0 = yP[j - 1]! + weir, y1 = j === 1 ? yTop - 0.01 : yP[j - 2]! - 0.008;
+      for (let k = -ri - (y1 - y0); k < ri; k += 0.045) {
+        // the 45 degree line x = k + (y - y0), cut to the box [-ri, ri] x [y0, y1]
+        const ya = Math.max(y0, y0 + (-ri - k)), yb = Math.min(y1, y0 + (ri - k));
+        if (yb - ya > 0.004) tris.push(...stroke([[k + (ya - y0), ya], [k + (yb - y0), yb]], INK * 1.1));
+      }
+    }
+    const g = floodMesh.geometry; g.setAttribute("position", new T3.Float32BufferAttribute(tris.length ? tris : new Array(9).fill(0), 3)); g.computeBoundingSphere();
+  };
+
   // arrows: vapour up the centre line, liquid down each plate's own downcomer, the feed from the right (arrows.ts)
   const mk = (m: T.Material) => flat(new Array(27).fill(0), m, 26);
   const arrowMeshes: T.Mesh[] = [];
@@ -412,14 +510,18 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
   const label = (text: string, x: number, y: number, h: number, align: "left" | "right" | "center" = "right") => {
     const cv = document.createElement("canvas"), g = cv.getContext("2d")!;
     const tex = keep(new T3.CanvasTexture(cv)); tex.colorSpace = T3.SRGBColorSpace;
-    const mat = keep(new T3.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false }));
+    //  Read on a headless render at 900 px: mip-mapped 56 px glyphs came out pale grey.  One filter level, a
+    //  stroked glyph and no tone mapping keep the ink dark at the size the whole-column view draws it.
+    tex.generateMipmaps = false; tex.minFilter = T3.LinearFilter;
+    const mat = keep(new T3.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, toneMapped: false }));
     const sp = new T3.Sprite(mat); sp.position.set(x, y, SCHEM_Z + 0.01); sp.renderOrder = 30;
     let cur = "";
     const set = (t: string) => {
       if (t === cur) return; cur = t;
       const px = 56; g.font = `600 ${px}px system-ui, sans-serif`;
       const wd = Math.ceil(g.measureText(t).width) + 16; cv.width = wd; cv.height = px + 16;
-      g.font = `600 ${px}px system-ui, sans-serif`; g.fillStyle = css(T3, 0x1b2430); g.textBaseline = "middle"; g.textAlign = "left"; g.fillText(t, 8, (px + 16) / 2);
+      g.font = `600 ${px}px system-ui, sans-serif`; g.fillStyle = css(T3, 0x10161e); g.strokeStyle = css(T3, 0x10161e); g.lineWidth = 3; g.lineJoin = "round";
+      g.textBaseline = "middle"; g.textAlign = "left"; g.strokeText(t, 8, (px + 16) / 2); g.fillText(t, 8, (px + 16) / 2);
       tex.needsUpdate = true;
       const wm = h * wd / (px + 16); sp.scale.set(wm, h, 1);
       sp.center.set(align === "right" ? 1 : align === "left" ? 0 : 0.5, 0.5);
@@ -428,11 +530,14 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
     kit.scene.add(sp); kit.schematicOnly(sp, (w) => { mat.opacity = w; }); objs.push(sp);
     labels.push({ set, sprite: sp }); return set;
   };
+  //  Legible at 900 px on a tall column (review G7 row 27): the letter height grows with the height the whole-column
+  //  view must frame (about 28 mm of letter per metre of frame, 0.11 m on a short one), and the text stands to the left of the glass.
+  const stageLabelH = Math.max(0.11, 0.028 * (n * DRAW.spacing + 1.4));
   const stageLabels = scene.plates.map((p) => {
     const y = p.isReboiler ? cy : yP[p.stage - 1]!;
-    return label(plateLabel(p), -0.4, y, 0.11);
+    return label(plateLabel(p), -0.14, y, stageLabelH, "right");
   });
-  const lC = label("", 0.12, yCond + 0.09, 0.11, "left"), lR = label("", 0.34, cy + 0.07, 0.11, "left");
+  const lC = label("", 0.12, yCond - 0.06, 0.11, "left"), lR = label("", 0.34, cy + 0.07, 0.11, "left");
   const lRef = label("", -0.27, (yRef + yCone + 0.04) / 2, 0.11, "right"), lD = label("", 0.33, yCone + 0.08, 0.11, "left"), lB = label("", 0.33, cy - 0.1, 0.11, "left");
   const lFeed = label("", 0.3, yP[Math.max(0, scene.plates.findIndex((p) => p.isFeed))]! + 0.12, 0.11, "left");
 
@@ -450,16 +555,16 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
       g.setAttribute("position", new T3.Float32BufferAttribute(arr, 3));
       // arrows: width proportional to the flow, one scale
       const fi = Math.max(0, scene.plates.findIndex((p) => p.isFeed));
-      flowArrows(layout, s, fi + 1, s.D + s.B, yCone).forEach((a, i) => { const m = arrowMeshes[i]!; m.material = arrowMat(a.kind); setTris(m, a.tris); });
+      flowArrows(layout, s, fi + 1, s.F, yCone).forEach((a, i) => { const m = arrowMeshes[i]!; m.material = arrowMat(a.kind); setTris(m, a.tris); });
       stageLabels.forEach((set, i) => {
-        const p = scene.plates[i]!; set(`${p.stage}   ${(at(s, K.T(p.stage)) ?? p.T).toFixed(1)} K   x ${(at(s, K.x(p.stage)) ?? p.xLight).toFixed(3)}`);
+        const p = scene.plates[i]!;
+        set(`${at(s, K.flood(p.stage)) > 0.5 ? "flooded   " : ""}${p.stage}   ${(at(s, K.T(p.stage)) ?? p.T).toFixed(1)} K   x ${(at(s, K.x(p.stage)) ?? p.xLight).toFixed(3)}`);
       });
+      floodHatch(s);
       lC(`Q_C  ${s.QC.toFixed(1)} kW   T_top ${s.TTop.toFixed(1)} K`);
       lR(`Q_R  ${s.QR.toFixed(1)} kW   T_bot ${s.TBot.toFixed(1)} K`);
-      lRef(`R  ${(s.reflux / Math.max(1e-9, s.D)).toFixed(2)}`);
-      lD(`D  ${s.D.toFixed(1)} kmol/h`);
-      lB(`B  ${s.B.toFixed(1)} kmol/h`);
-      lFeed(`F  ${(s.D + s.B).toFixed(1)} kmol/h  (stage ${scene.plates.findIndex((p) => p.isFeed) + 1})`);
+      const fl = flowLabels(scene, s);
+      lRef(fl.R); lD(fl.D); lB(fl.B); lFeed(fl.F);
     },
     dispose() { objs.forEach((o) => kit.scene.remove(o)); },
   };

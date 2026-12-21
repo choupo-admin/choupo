@@ -50,8 +50,21 @@ units
             P_out       1     bar;     // outlet pressure
             nCells      30;            // axial mesh DECLARED (Ergun at 100 cells costs 46 s)
 
-            feed    { molarComposition { CO2 0.15; N2 0.85; } }
-            initial { molarComposition { N2  1.0; } }   // clean bed: q = 0
+            feed
+            {
+                molarComposition
+                {
+                    CO2 0.15;
+                    N2  0.85;
+                }
+            }
+            initial     // clean bed: q = 0
+            {
+                molarComposition
+                {
+                    N2  1.0;
+                }
+            }
 
             transportCorrelations
             {

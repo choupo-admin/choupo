@@ -78,12 +78,12 @@ export const LIMITING_STEPS: readonly LessonStep[] = [
 r_\mathrm{in} = \frac{F_B^\mathrm{in}}{F_A^\mathrm{in}}`,
     where: [
       { sym: "A", means: "the limiting reactant: the one whose conversion is "
-        + "quoted, and which runs out first", unit: "—" },
-      { sym: "B", means: "the reactant fed in excess", unit: "—" },
+        + "quoted, and which runs out first", unit: "-" },
+      { sym: "B", means: "the reactant fed in excess", unit: "-" },
       { sym: "r_\\mathrm{f}", means: "the molar ratio of B to A in the fresh "
-        + "feed, the material that crosses the plant boundary", unit: "—" },
+        + "feed, the material that crosses the plant boundary", unit: "-" },
       { sym: "r_\\mathrm{in}", means: "the molar ratio of B to A at the "
-        + "reactor inlet, after the recycle has been mixed in", unit: "—" },
+        + "reactor inlet, after the recycle has been mixed in", unit: "-" },
       { sym: "F_B^\\mathrm{f}", means: "the fresh feed of B", unit: "mol/s" },
       { sym: "F_A^\\mathrm{f}", means: "the fresh feed of A", unit: "mol/s" },
       { sym: "F_B^\\mathrm{in}", means: "the flow of B entering the reactor",
@@ -115,7 +115,7 @@ r_\mathrm{f} &= \frac{\nu\,\xi + L_B}{\xi + L_A}
         + "mole of A consumed: the moles of A that react per second", unit:
         "mol/s" },
       { sym: "\\nu", means: "the stoichiometric ratio, moles of B consumed per "
-        + "mole of A (3 for N₂ + 3 H₂ → 2 NH₃, with A = N₂)", unit: "—" },
+        + "mole of A (3 for N₂ + 3 H₂ → 2 NH₃, with A = N₂)", unit: "-" },
       { sym: "L_A", means: "the A that leaves the plant unreacted, summed "
         + "over every loss stream", unit: "mol/s" },
       { sym: "L_B", means: "the B that leaves the plant unreacted", unit:
@@ -147,14 +147,13 @@ r_\mathrm{in} &= \nu \left( 1 + \varepsilon\,\frac{D}{p} \right),
     where: [
       { sym: "\\varepsilon", means: "the relative {@percent-excess|excess of B} in the fresh "
         + "feed over the stoichiometric ratio; 0 is a fresh feed exactly in "
-        + "the proportion the reaction consumes", unit: "—" },
-      { sym: "X", means: "the per-pass {@conversion|conversion of A} in the reactor", unit:
-        "—" },
+        + "the proportion the reaction consumes", unit: "-" },
+      { sym: "X", means: "the per-pass {@conversion|conversion of A} in the reactor", unit: "-" },
       { sym: "p", means: "the fraction of the unreacted gas discarded in "
-        + "the purge, taken from A and B in the same proportion", unit: "—" },
+        + "the purge, taken from A and B in the same proportion", unit: "-" },
       { sym: "D", means: "the fraction of the A entering the reactor "
         + "that leaves the loop per pass, reacted or purged; it is "
-        + "also the fresh feed of A divided by the A entering the reactor", unit: "—" },
+        + "also the fresh feed of A divided by the A entering the reactor", unit: "-" },
     ],
     derivation: [
       { step: "A balance at the mixing point: the inlet is the fresh feed plus "
@@ -214,8 +213,8 @@ r_\mathrm{in} &= \nu \left( 1 + \varepsilon\,\frac{D}{p} \right),
       + "benzene/ethylene ratio \"generally between 2 and 2.5\" with aluminium chloride and up to \"between 8 and "
       + "16\" with zeolites in the gas phase (EP 0 873 291 B1, 2002); the excess starves the side reaction of the "
       + "reagent it needs.  Cost: the limiting reactant is the one that is expensive or hard to recover and "
-      + "recycle, so that little of it travels round the loop.  Equilibrium: an excess of one reactant raises the "
-      + "equilibrium conversion of the other.  Treating the inlet excess as a design decision of the recycle "
+      + "recycle, so that little of it travels round the loop.  Equilibrium: an excess of one reactant usually raises the "
+      + "equilibrium conversion of the other; at fixed pressure a gas reaction that changes the number of moles can be pushed back by an added reactant (nitrogen above half of an ammonia mixture).  Treating the inlet excess as a design decision of the recycle "
       + "structure, taken after the structure is fixed and before the separations are designed, is J. M. Douglas's "
       + "hierarchy (Conceptual Design of Chemical Processes, McGraw-Hill, 1988); its text was not read back online "
       + "for this chapter, and nothing here is quoted from it.  The two quotations were read on 2026-10-02 from "
@@ -232,13 +231,13 @@ r_\mathrm{in} &= \nu \left( 1 + \varepsilon\,\frac{D}{p} \right),
       + "costs: every mole of excess travels round the loop through the compressor, the exchangers and the "
       + "separation on every pass.  The recirculation ratio of the {@percent-excess|excess reactant} measures that cost: the moles "
       + "of B that leave the reactor unreacted per mole of B consumed.  The excess is the variable to sweep, with "
-      + "everything else held, against the operating cost.",
+      + "everything else held, against the {@operating-cost|operating cost}.",
     formula: String.raw`\rho_B = \frac{F_B^\mathrm{in} - \nu\,X\,F_A^\mathrm{in}}{\nu\,X\,F_A^\mathrm{in}}
 = \frac{r_\mathrm{in}}{\nu X} - 1`,
     where: [
       { sym: "\\rho_B", means: "the moles of B recirculated per mole of B "
         + "consumed: the B that leaves the reactor unreacted, divided by the B "
-        + "the reaction uses", unit: "—" },
+        + "the reaction uses", unit: "-" },
     ],
   },
 ];

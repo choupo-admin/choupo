@@ -609,13 +609,13 @@ export function BatchAdsorptionTool(): JSX.Element {
     const tHalf = Math.log(2) / (kin.coef.kLa * beta);
     return (
           <Example n={7} title="Solid-phase rate constant equivalent to the film model" origin={["page", "assumption"]}
-            originNote="k = α k_L a with the film rate constant of Example 5, by this page; the tank and the particles are set in the controls and in Example 5">
+            originNote="k_LDF = α k_L a with the film rate constant of Example 5, by this page; the tank and the particles are set in the controls and in Example 5">
             <Text size="sm">
               {iso.model === "linear"
                 ? `Linear isotherm of the controls, K = ${fmt(linIso.params[0]!)} L/g.`
                 : `The ${MODEL_LABEL[iso.model]} isotherm of the controls is not linear, and no single rate constant makes the two rate laws equal; the linear example isotherm, K = ${fmt(linIso.params[0]!)} L/g, is used here on the same tank and particles.`}
               {" "}α = V/(M K) = {fmt(alpha)}, k_L a = {fmt(kin.coef.kLa, 3)} 1/s, so
-              k = α k_L a = <b>{fmt(k, 3)} 1/s</b>.  Both forms approach equilibrium as
+              k_LDF = α k_L a = <b>{fmt(k, 3)} 1/s</b>.  Both forms approach equilibrium as
               exp(−k_L a β t) with β = 1 + α = {fmt(beta)}: the distance to equilibrium halves
               every ln 2/(k_L a β) = {fmtTime(tHalf)}.
             </Text>

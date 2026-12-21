@@ -45,7 +45,11 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Cost of manufacture: the itemised sum and the three-term form",
-    body: "The cost of manufacture is what is paid to make the product for a year, before the plant itself is paid for. It is grouped as direct costs "
+    defines: [
+      { id: "operating-cost", name: "Operating cost",
+        terms: ["operating cost", "cost of manufacture"] },
+    ],
+    body: "The operating cost of a plant, its cost of manufacture, is what is paid to make the product for a year, before the plant itself is paid for. It is grouped as direct costs "
       + "(raw materials, which follow from the mass balance and the price and never from a percentage; labour; supervision; utilities; maintenance; operating "
       + "supplies; royalties; catalysts and solvents; laboratory), indirect costs (the plant overhead), fixed costs (depreciation, local taxes, insurance, rent) "
       + "and general expenses (administration, distribution and selling, research); the cost of borrowing is added at the end. Every line outside the mass balance "
@@ -100,8 +104,11 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Depreciation: straight line and asset classes",
+    defines: [
+      { id: "depreciation", name: "Depreciation", terms: ["depreciation", "depreciable life"] },
+    ],
     body: "Depreciation is not a payment. It is the part of the cost of the plant that the tax rules allow to be charged to each year; charged to the year it "
-      + "lowers the taxable income, and the cash flow takes the depreciation back because it was never paid. Different assets are written off over different "
+      + "lowers the {@taxable-income|taxable income}, and the cash flow takes the depreciation back because it was never paid. Different assets are written off over different "
       + "lives (engineering and start-up in a few years, equipment in about ten, buildings in decades, the last two possibly with a residual value), set by the "
       + "tax rules of a country and a year. Writing the whole plant off over one life changes when the tax is saved and not the total: the sooner the shield, "
       + "the larger its present value at a positive discount rate. As the engine evaluates it, depreciation is the fixed capital over one depreciable life, "
@@ -123,8 +130,15 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Cash flow, net present value, internal rate of return and payback",
-    body: "In each operating year the revenue less the cost of manufacture and the depreciation is the taxable income; tax is charged on it; the depreciation, "
-      + "which was not paid, is added back. The capital goes out before the first year and the working capital at start-up; the working capital, and the "
+    defines: [
+      { id: "cash-flow", name: "Cash flow", terms: ["cash flow"] },
+      { id: "net-present-value", name: "Net present value", terms: ["net present value", "NPV"] },
+      { id: "discount-rate", name: "Discount rate", terms: ["discount rate"] },
+      { id: "internal-rate-of-return", name: "Internal rate of return", terms: ["internal rate of return", "IRR"] },
+      { id: "payback-time", name: "Payback time", terms: ["payback", "payback time"] },
+    ],
+    body: "In each operating year the cash flow is the revenue less the cost of manufacture and the depreciation, taxed, with the depreciation, "
+      + "which was not paid, added back. The capital goes out before the first year and the {@working-capital|working capital} at start-up; the working capital, and the "
       + "salvage after tax, return in the last year. Discounting every flow to the start-up instant and summing gives the NPV; the rate at which it is zero is "
       + "the IRR; the discounted payback is the year in which the running sum of the discounted flows turns positive. The discount rate is declared: it can be "
       + "built from components (a risk-free rate and a premium) that multiply and do not add, and in current prices inflation is a further factor. "
@@ -161,6 +175,9 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Break-even: the operating, NPV and price answers",
+    defines: [
+      { id: "break-even", name: "Break-even", terms: ["break-even", "break even"] },
+    ],
     body: "Some costs do not move with the quantity made (the crew, maintenance, depreciation, taxes); others do (raw materials, utilities, catalysts, a royalty on "
       + "sales). Sales and total cost drawn against the fraction of the capacity sold cross at the operating break-even, the fraction below which the plant loses "
       + "money. Three break-evens exist and they differ: the operating one on the total cost, the one at which the NPV is zero for the fraction of the "
@@ -220,7 +237,7 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       + "in the year of the quotation (for equipment, a plant-cost index declared with its source). A figure in another currency is multiplied by a declared, dated "
       + "rate. The market a plant can supply is first estimated from the apparent consumption, production plus imports minus exports; customs data are often "
       + "FOB (free on board, at the exporter's port) and the buyer pays CIF (cost, insurance, freight), so a declared uplift for freight and insurance is added "
-      + "before a comparison with a delivered price. The unit gross margin, the price less the raw-material cost per unit, is the first check that a product "
+      + "before a comparison with a delivered price. The unit {@gross-margin|gross margin}, the price less the raw-material cost per unit, is the first check that a product "
       + "is worth making. The volume forecast is the subject of the demand-forecast chapter.",
     formula: String.raw`P_{now}=P_{x}\,\frac{J_{now}}{J_{x}}\qquad A=Q+M-X\qquad P_{CIF}=P_{FOB}\,(1+\phi+\nu)\qquad g=p-\frac{C_{RM}}{N}`,
     where: [

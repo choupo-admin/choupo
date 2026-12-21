@@ -12,6 +12,6 @@
 
 tier          tutorial;
 application   choupoSolve;
-description   "Recycle loop: the tear stream is solved by Newton (2 iterations, |r|2 3.9e-6)";
+description   "Recycle loop: the tear stream is solved by Newton (two iterations)";
 
 verbosity     3;

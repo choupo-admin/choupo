@@ -209,7 +209,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
       { step: "Defining the multiplier of bound i as \\(z_i = \\mu / s_i\\) turns it into the stationarity condition of the Lagrangian, and gives the perturbed complementarity", eq: String.raw`\nabla f(x) - \sum_{i} z_i\,\nabla g_i(x) = 0, \qquad s_i\, z_i = \mu` },
       { step: "On the HS21 line x2 = 0 the single bound has \\(\\nabla g = 1\\), \\(f' = 0.02\\,x_1\\), and \\(x_1 = 2 + s\\)", eq: String.raw`0.02\,(2 + s)\,s = \mu \;\Rightarrow\; s = \sqrt{1 + 50\mu} - 1` },
     ],
-    note: "In the engine: the barrier objective is the column phi_mu of the trace (IPTrace.H in src/solver/ip/), the multiplier of the bound is printed as z, and the run's tolerance is tol = 1e-8 (IPParameters.H).",
+    note: "In the engine: the barrier objective is the column phi_mu of the trace (IPTrace.H in src/solver/ip/), the multiplier of the bound is printed as z, and the run's {@convergence-criterion|tolerance} is tol = 1e-8 (IPParameters.H).",
   },
   {
     n: 2,
@@ -261,7 +261,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
       { sym: "\\theta_{c}", means: "the constraint violation of the stored corner" },
       { sym: "\\varphi_{c}", means: "the barrier objective of the stored corner" },
       { sym: "\\gamma_{\\theta}", means: "the margin on the violation, 1e-5" },
-      { sym: "\\theta_{k}", means: "the constraint violation of the current iterate, the one-norm of the equality residuals" },
+      { sym: "\\theta_{k}", means: "the constraint violation of the current iterate, the one-norm of the equality {@residual|residuals}" },
       { sym: "\\gamma_{\\varphi}", means: "the margin on the barrier objective, 1e-5" },
       { sym: "\\varphi_{k}", means: "the barrier objective of the current iterate" },
     ],

@@ -109,9 +109,10 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "per component.  The free variables are the unknowns less the equations.  Water with a liquid and a vapour present "
       + "has one free variable: choose the temperature and the pressure is the saturation pressure of the page on pure "
       + "fluids.  Benzene and toluene with a liquid and a vapour have two: with the pressure chosen, one more number "
-      + "(the temperature, or the vapour fraction, or the composition of the liquid) fixes the rest.  The rule counts "
+      + "(the temperature, or the composition of either phase) fixes the rest.  The rule counts "
       + "intensive variables only, those that do not depend on how much of the system there is; the vapour fraction and "
-      + "the flows of a problem are not among them, and the count of the specifications of a problem statement, taken "
+      + "the flows of a problem are not among them (for a feed of known composition the vapour fraction can stand in "
+      + "for the temperature, as section 5 does), and the count of the specifications of a problem statement, taken "
       + "in the chapter on process formulation, is a different count of the same kind of thing: "
       + "the {@degrees-of-freedom|degrees of freedom} of a problem that has flows as well as intensive variables.",
     formula: String.raw`F = C - \Pi + 2`,
@@ -234,7 +235,7 @@ export const PHASES_VARIANTS: readonly PhasesVariant[] = [
     chapters: ["pure-fluid-states"], where: "" },
   { id: "reaction", question: "A reaction between the components",
     answer: "The equalities are joined by the condition of chemical equilibrium and the count of free variables loses one per reaction.",
-    chapters: [], where: "Not yet written: the entry chapter on reaction equilibrium." },
+    chapters: ["reaction-equilibrium"], where: "" },
 ];
 
 export const PHASES_LIMITS: readonly { id: string; title: string; body: string }[] = [

@@ -10,9 +10,10 @@ condensing (308.15 K) temperatures, read from the companion properties case
 `props/thermo/refEoS03_ammonia_dome` (2.906396 and 13.499922 bar).  The work and both
 duties are RESULTS.  The liquid is the tear (Wegstein, q = 0): the loop is slaved.
 
-**Read by** the EduTool chapter `heat-pump-cycle` (C776, "Heat uphill: the heat pump and
-the refrigerator", to be built), which runs this case live with five knobs and draws its
-T-s and log P-h diagrams on the dome of `refEoS03_ammonia_dome`.
+**Read by** the EduTool chapter `heat-pump-cycle` (C776, "How a heat pump works", live): it runs this case with five knobs
+(each an override of one dictionary line; the two pressures come from the properties case below) and draws the T-s and log P-h
+diagrams on the dome of `refEoS03_ammonia_dome`.  The valve `P`, the compressor `P_out` and `eta`, and the two `outletState` lines each stand
+alone on a line of `system/flowsheetDict`, so that the page's overrides find them.
 
 ## What the run gives
 

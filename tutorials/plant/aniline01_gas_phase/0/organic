@@ -4,10 +4,10 @@
 
 componentMolarFlows
 {
-    nitrobenzene    0.00918192668 kmol/h;
-    H2    0.04531949681 kmol/h;
-    aniline    132.436821 kmol/h;
-    water    41.19923233 kmol/h;
+    nitrobenzene    0.008238486692 kmol/h;
+    H2    0.0412227849 kmol/h;
+    aniline    132.4369829 kmol/h;
+    water    41.1974674 kmol/h;
 }
 
 T               313.15 K;

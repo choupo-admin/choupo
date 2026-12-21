@@ -27,6 +27,7 @@
   person, numbered steps); a prose number that no longer matches the table.
 \*---------------------------------------------------------------------------*/
 
+import { SATURATION_RANGE } from "../src/case/waterSaturation.js";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -82,12 +83,14 @@ describe("chapter 1 and 2: Carnot and the ideal refrigerator", () => {
   });
 });
 
-describe("chapter 3: steam saturation from the water record's equation", () => {
-  it("reproduces SR1-86's 101325 Pa at 373.1243 K to a few mK", () => {
+describe("chapter 3: steam saturation from the engine's recorded saturation line", () => {
+  it("gives 373.1243 K at 101325 Pa to a few mK", () => {
     expect(Math.abs((tsatWater(101325) as number) - 373.1243)).toBeLessThan(5e-3);
   });
-  it("returns the critical temperature at the critical pressure and refuses above it", () => {
-    expect(Math.abs((tsatWater(WATER_CRITICAL.P) as number) - WATER_CRITICAL.T)).toBeLessThan(1e-3);
+  it("answers up to the last recorded row and is null beyond it, above the critical pressure and below the first row", () => {
+    expect(tsatWater(SATURATION_RANGE.Pmax)).toBeCloseTo(SATURATION_RANGE.Tmax, 9);
+    expect(WATER_CRITICAL.T - SATURATION_RANGE.Tmax).toBeLessThan(0.1);
+    expect(tsatWater(WATER_CRITICAL.P)).toBeNull();
     expect(tsatWater(WATER_CRITICAL.P * 1.01)).toBeNull();
     expect(tsatWater(1)).toBeNull(); // below the triple point
   });
@@ -125,13 +128,14 @@ describe("chapter 4: the recovery exchanger", () => {
 });
 
 describe("the chapter as data", () => {
-  it("has ten sections titled by their subject, every equation parses, the problems point at real sections", () => {
-    expect(UTILITIES_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  it("has twelve sections titled by their subject, every equation parses, the problems point at real sections", () => {
+    expect(UTILITIES_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     expect(UTILITIES_STEPS.map((s) => s.title)).toEqual([
       "Utility levels and the choice by temperature", "Carnot factor of heat", "Steam",
       "Hot oil, molten salt and fired heat", "Cooling water and air", "Refrigeration: work per unit of cold",
       "Refrigerants and their temperature ranges", "Heat pumps", "Heat recovery before the cold utility",
       "Steam generation: critical pressure and feedwater",
+      "Boiling and its absence: water below and above the critical pressure", "The pH of pure water",
     ]);
     for (const s of UTILITIES_STEPS) {
       if (s.formula) expect(texParses(s.formula), `section ${s.n}`).toBe(true);
@@ -141,7 +145,7 @@ describe("the chapter as data", () => {
     }
     //  The ids other files may name are kept.
     expect(UTILITIES_QUIZ.map((q) => q.id)).toEqual(["carnot-ranks", "cold-costs-work", "area-vs-utility",
-      "steam-temperature-from-pressure", "why-pure-water"]);
+      "steam-temperature-from-pressure", "why-pure-water", "supercritical-isobar", "neutral-ph-moves"]);
     expect(UTILITIES_LIMITS.some((l) => l.id === "chemistry-is-text")).toBe(true);
   });
   it("is written as a handbook: no coaching, no second person, no price", () => {

@@ -192,10 +192,10 @@ export const CC_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "Q", means: "the actual inlet volume flow of the duty", unit: "cfm" },
       { sym: "Q_{\\min}, Q_{\\max}", means: "the two flow edges of a region", unit: "cfm" },
-      { sym: "r", means: "the overall pressure ratio of the duty, discharge over suction, absolute pressures", unit: "–" },
-      { sym: "r_{\\min}", means: "the lower ratio edge of a region", unit: "–" },
-      { sym: "r_L, r_R", means: "the upper ratio edge at the region's left and right flow edge, from the sheet", unit: "–" },
-      { sym: "r_{\\max}", means: "the upper ratio edge at the flow Q: a straight line on the log-log axes between the two corners", unit: "–" },
+      { sym: "r", means: "the overall pressure ratio of the duty, discharge over suction, absolute pressures", unit: "-" },
+      { sym: "r_{\\min}", means: "the lower ratio edge of a region", unit: "-" },
+      { sym: "r_L, r_R", means: "the upper ratio edge at the region's left and right flow edge, from the sheet", unit: "-" },
+      { sym: "r_{\\max}", means: "the upper ratio edge at the flow Q: a straight line on the log-log axes between the two corners", unit: "-" },
     ],
     note: "Validity. The edges were measured on a figure and are good to about 3 % of an edge; a duty near an edge is not decided by the chart. The chart is a "
       + "convention of one book, not a law: a maker's envelope for a frame will not follow these boxes. Implemented in src/postProcessing/sizing/CompressorDesign.cpp "
@@ -209,8 +209,8 @@ export const CC_STEPS: readonly LessonStep[] = [
       + "times volume flow shows that the specific gas constant, and with it the molar mass, cancels from the power: two gases at the same \\(Q\\), \\(r\\) and suction "
       + "state need nearly the same power, the mass flow being proportional to the molar mass and the head inversely proportional to it. The head is the quantity a "
       + "dynamic machine is limited by (an impeller gives a head fixed by its tip speed), and the volume flow the quantity every type is sized by. "
-      + "As the engine evaluates it: the isentropic exponent of a stage is not taken from a ratio of heat capacities but from the thermodynamic package, "
-      + "\\(a=\\ln(T_{2s}/T_1)/\\ln r\\) with \\(T_{2s}\\) the temperature at the discharge pressure and the suction entropy; the path exponent is \\(m=a/\\eta_p\\) "
+      + "As the engine evaluates it: the {@isentropic-temperature-exponent|isentropic temperature exponent} of a stage is not taken from a ratio of heat capacities but from the thermodynamic package, "
+      + "\\(a=\\ln(T_{2s}/T_1)/\\ln r\\) with \\(T_{2s}\\) the temperature at the discharge pressure and the suction {@entropy|entropy}; the path exponent is \\(m=a/\\eta_p\\) "
       + "(so that \\(n=1/(1-m)\\)); \\(Z\\) is the arithmetic mean of the compressibility at the suction and at the discharge of the stage, each from the package's "
       + "density. The textbook form for an ideal gas of constant heat capacities, \\(a=(k-1)/k\\) with \\(k=c_p/c_v\\) and \\(Z=1\\), is the limit of these.",
     derivation: [
@@ -228,18 +228,18 @@ export const CC_STEPS: readonly LessonStep[] = [
       { sym: "H", means: "the polytropic head of one section: the work per kilogram along the path from suction to discharge pressure", unit: "J/kg" },
       { sym: "W", means: "the gas power of one compression section", unit: "W" },
       { sym: "\\dot m", means: "the mass flow through the section", unit: "kg/s" },
-      { sym: "Z", means: "the mean compressibility factor, suction and discharge averaged", unit: "–" },
-      { sym: "R_s", means: "the specific gas constant, 8314.46 J/(kmol K) over the molar mass", unit: "J/(kg K)" },
+      { sym: "Z", means: "the mean {@compressibility-factor|compressibility factor}, suction and discharge averaged", unit: "-" },
+      { sym: "R_s", means: "the specific gas constant: the gas constant over the molar mass", unit: "J/(kg K)" },
       { sym: "T_1", means: "the suction temperature", unit: "K" },
       { sym: "T_{2s}", means: "the temperature at the discharge pressure and the suction entropy, from the package", unit: "K" },
-      { sym: "\\rho", means: "the gas density at the suction", unit: "kg/m³" },
+      { sym: "\\rho", means: "the gas density at the suction", unit: "kg/m3" },
       { sym: "P_1", means: "the suction pressure", unit: "Pa" },
-      { sym: "Q", means: "the actual volume flow at the suction", unit: "m³/s" },
-      { sym: "a", means: "the isentropic temperature exponent of the stage", unit: "–" },
-      { sym: "m", means: "the path exponent of the compression, (n−1)/n", unit: "–" },
-      { sym: "n", means: "the polytropic exponent, printed per stage in the sheet", unit: "–" },
-      { sym: "\\eta_p", means: "the polytropic efficiency of the section", unit: "–" },
-      { sym: "r", means: "the pressure ratio of the section", unit: "–" },
+      { sym: "Q", means: "the actual volume flow at the suction", unit: "m3/s" },
+      { sym: "a", means: "the isentropic temperature exponent of the stage", unit: "-" },
+      { sym: "m", means: "the path exponent of the compression, (n−1)/n", unit: "-" },
+      { sym: "n", means: "the polytropic exponent, printed per stage in the sheet", unit: "-" },
+      { sym: "\\eta_p", means: "the polytropic efficiency of the section", unit: "-" },
+      { sym: "r", means: "the pressure ratio of the section", unit: "-" },
     ],
     note: "The shaft power adds the mechanical loss as a fraction of the gas power, \\(W_s=(1+\\mu)W\\); Brown's Eq 2.78 adds a loss without giving its basis, and the engine "
       + "takes the 1 % of p.199 as that fraction. An adiabatic efficiency declared or defaulted for a type is converted to the polytropic one that gives the same "
@@ -275,12 +275,12 @@ export const CC_STEPS: readonly LessonStep[] = [
       + "the chart's regions. The engine holds no shaft speed and evaluates no specific speed; the example computes it for the engine's duty at stated speeds.",
     formula: String.raw`z=\frac{H}{H_i},\qquad N_s=\frac{\omega\,Q^{1/2}}{H_i^{3/4}}`,
     where: [
-      { sym: "z", means: "the number of impellers (or blade rows) of a section, before rounding", unit: "–" },
+      { sym: "z", means: "the number of impellers (or blade rows) of a section, before rounding", unit: "-" },
       { sym: "H", means: "the polytropic head of the section", unit: "J/kg" },
       { sym: "H_i", means: "the head of one element: per impeller from the molar-mass rule; per axial row, ψu²", unit: "J/kg" },
-      { sym: "N_s", means: "the specific speed of one element, dimensionless form", unit: "–" },
+      { sym: "N_s", means: "the specific speed of one element, dimensionless form", unit: "-" },
       { sym: "\\omega", means: "the angular speed of the shaft, 2π/60 times the speed in revolutions per minute", unit: "rad/s" },
-      { sym: "Q", means: "the actual volume flow entering the element", unit: "m³/s" },
+      { sym: "Q", means: "the actual volume flow entering the element", unit: "m3/s" },
     ],
     note: "Validity. The head-per-impeller rule is an estimate for molar masses of about 2 to 70; the engine stops where it gives a non-positive head. Specific "
       + "speed is quoted in several unit systems whose numbers differ by constant factors; the form above is the one free of units. No band of specific speed per "
@@ -301,8 +301,8 @@ export const CC_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "T_2", means: "the discharge temperature of a section", unit: "K" },
       { sym: "T_1", means: "the temperature at which the section takes the gas in", unit: "K" },
-      { sym: "r_i", means: "the pressure ratio of one section", unit: "–" },
-      { sym: "m", means: "the path exponent of the section, a/η_p", unit: "–" },
+      { sym: "r_i", means: "the pressure ratio of one section", unit: "-" },
+      { sym: "m", means: "the path exponent of the section, a/η_p", unit: "-" },
       { sym: "T_{\\max}", means: "the discharge-temperature limit of the type, or the declared one", unit: "K" },
     ],
     note: "Validity. The gas is treated as a vapour at every section and intercooler outlet: condensation between sections is not tested. The flowsheet's own "
@@ -332,8 +332,8 @@ export const CC_STEPS: readonly LessonStep[] = [
       { sym: "F_t", means: "the gas load on the rod in tension (crank end at discharge pressure)", unit: "N" },
       { sym: "P_d", means: "the discharge pressure of the cylinder", unit: "Pa" },
       { sym: "P_s", means: "the suction pressure of the cylinder", unit: "Pa" },
-      { sym: "A_h", means: "the piston area on the head end", unit: "m²" },
-      { sym: "A_r", means: "the cross-section of the piston rod", unit: "m²" },
+      { sym: "A_h", means: "the piston area on the head end", unit: "m2" },
+      { sym: "A_r", means: "the cross-section of the piston rod", unit: "m2" },
     ],
     note: "The two rod-load expressions are a static force balance on the piston (gas forces only; the inertia of the reciprocating masses, which a maker adds, "
       + "is left out). They are stated as a definition; no rating and no bore was read from a source, so the page computes no rod load.",
@@ -351,19 +351,19 @@ export const CC_STEPS: readonly LessonStep[] = [
     formula: String.raw`W_d=\frac{(1+\mu)\,\dot m\,Z\,R_s\,T_1}{m\,\eta_p}\sum_{i=1}^{N}\left(r_i^{m}-1\right),\qquad r_s=r\left[\frac{\left(1+k\left(r_1^{m}-1\right)\right)^{1/m}}{r_1}\right]^{N}`,
     where: [
       { sym: "W_d", means: "the driver rating, from the engine's sheet; the ratio at which the sum equals it is the highest the driver can push", unit: "W" },
-      { sym: "\\mu", means: "the mechanical loss as a fraction of the gas power, from the sheet", unit: "–" },
+      { sym: "\\mu", means: "the mechanical loss as a fraction of the gas power, from the sheet", unit: "-" },
       { sym: "\\dot m", means: "the mass flow, from the engine's sheet", unit: "kg/s" },
-      { sym: "Z", means: "the mean compressibility of stage 1, from the sheet", unit: "–" },
-      { sym: "R_s", means: "the specific gas constant of the gas", unit: "J/(kg K)" },
+      { sym: "Z", means: "the mean compressibility of stage 1, from the sheet", unit: "-" },
+      { sym: "R_s", means: "the specific gas constant of the gas: the gas constant over the molar mass", unit: "J/(kg K)" },
       { sym: "T_1", means: "the temperature at which each section takes the gas in (the intercoolers return it to the inlet's)", unit: "K" },
-      { sym: "m", means: "the path exponent of the compression, from the engine's stage 1", unit: "–" },
-      { sym: "\\eta_p", means: "the polytropic efficiency, held at the design value", unit: "–" },
-      { sym: "N", means: "the number of sections, from the engine's design", unit: "–" },
-      { sym: "r_i", means: "the pressure ratio of section i, the engine's equal division", unit: "–" },
-      { sym: "r_s", means: "the overall ratio at the shut-off head of a centrifugal machine", unit: "–" },
-      { sym: "r", means: "the design overall pressure ratio", unit: "–" },
-      { sym: "r_1", means: "the design ratio of one section", unit: "–" },
-      { sym: "k", means: "the shut-off head over the design head, set by the reader; a maker's map gives it", unit: "–" },
+      { sym: "m", means: "the path exponent of the compression, from the engine's stage 1", unit: "-" },
+      { sym: "\\eta_p", means: "the polytropic efficiency, held at the design value", unit: "-" },
+      { sym: "N", means: "the number of sections, from the engine's design", unit: "-" },
+      { sym: "r_i", means: "the pressure ratio of section i, the engine's equal division", unit: "-" },
+      { sym: "r_s", means: "the overall ratio at the shut-off head of a centrifugal machine", unit: "-" },
+      { sym: "r", means: "the design overall pressure ratio", unit: "-" },
+      { sym: "r_1", means: "the design ratio of one section", unit: "-" },
+      { sym: "k", means: "the shut-off head over the design head, set by the reader; a maker's map gives it", unit: "-" },
     ],
     note: "Validity. The sum is solved by bisection with the engine's own staging. The efficiency is held at its design value, the casing and rod-load limits "
       + "that stop a real machine earlier are left out, and a centrifugal machine's suction conditions are held fixed at shut-off: the printed pressure is an "
@@ -385,19 +385,19 @@ export const CC_STEPS: readonly LessonStep[] = [
       + "run of the engine takes the suction temperature to the mixed value, and the discharge temperature follows it.",
     formula: String.raw`Q_t=\max\left(Q_d,\; f_s\,(1+\mu_s)\,Q_{\mathrm{des}}\right),\qquad \varphi=\frac{Q_t-Q_d}{Q_t},\qquad T_{\mathrm{mix}}=(1-\varphi)\,T_f+\varphi\,T_{\mathrm{out}}`,
     where: [
-      { sym: "Q_t", means: "the flow the machine passes, the total", unit: "m³/h" },
-      { sym: "Q_d", means: "the flow the plant takes, the demand", unit: "m³/h" },
-      { sym: "f_s", means: "the surge flow as a fraction of the design flow, set by the reader", unit: "–" },
-      { sym: "\\mu_s", means: "the margin kept above the surge flow, set by the reader", unit: "–" },
-      { sym: "Q_{\\mathrm{des}}", means: "the design flow", unit: "m³/h" },
-      { sym: "\\varphi", means: "the share of the machine's flow that passes the recycle valve", unit: "–" },
+      { sym: "Q_t", means: "the flow the machine passes, the total", unit: "m3/h" },
+      { sym: "Q_d", means: "the flow the plant takes, the demand", unit: "m3/h" },
+      { sym: "f_s", means: "the surge flow as a fraction of the design flow, set by the reader", unit: "-" },
+      { sym: "\\mu_s", means: "the margin kept above the surge flow, set by the reader", unit: "-" },
+      { sym: "Q_{\\mathrm{des}}", means: "the design flow", unit: "m3/h" },
+      { sym: "\\varphi", means: "the share of the machine's flow that passes the recycle valve", unit: "-" },
       { sym: "T_{\\mathrm{mix}}", means: "the suction temperature when the recycle returns uncooled", unit: "K" },
       { sym: "T_f", means: "the temperature of the fresh gas", unit: "K" },
       { sym: "T_{\\mathrm{out}}", means: "the discharge temperature of the machine, from the engine's cooled-recycle run", unit: "K" },
     ],
     note: "Validity. The engine's run is its single adiabatic pass at the isentropic efficiency the case declares, at the flow it is given: the fall of "
       + "efficiency away from the design point is outside it. The mixing uses a constant heat capacity and one step of the iteration; the example prints the "
-      + "discharge temperature the hot run itself gave, so the distance from a converged value is on screen. Speed control and suction throttling need the "
+      + "discharge temperature the hot run itself gave, so the distance from a converged value is on screen. Speed control and suction {@throttling|throttling} need the "
       + "characteristic map; the unloading of a reciprocating machine needs a source that was not read. None of the three is evaluated.",
   },
   {
@@ -412,13 +412,13 @@ export const CC_STEPS: readonly LessonStep[] = [
     formula: String.raw`W_d=f_d\sum_{i=1}^{N}W_{s,i},\qquad W_{s,i}=(1+\mu)\,\frac{\dot m\,H_i}{\eta_p}`,
     where: [
       { sym: "W_d", means: "the driver rating (`driverRating`)", unit: "W" },
-      { sym: "f_d", means: "the driver margin (`driverMargin`)", unit: "–" },
-      { sym: "N", means: "the number of sections (`nStages`)", unit: "–" },
+      { sym: "f_d", means: "the driver margin (`driverMargin`)", unit: "-" },
+      { sym: "N", means: "the number of sections (`nStages`)", unit: "-" },
       { sym: "W_{s,i}", means: "the shaft power of section i (`stageN_power`); their sum is `powerShaft`", unit: "W" },
-      { sym: "\\mu", means: "the mechanical loss as a fraction of the gas power", unit: "–" },
+      { sym: "\\mu", means: "the mechanical loss as a fraction of the gas power", unit: "-" },
       { sym: "\\dot m", means: "the mass flow", unit: "kg/s" },
       { sym: "H_i", means: "here, the polytropic head of section i (`stageN_head`)", unit: "J/kg" },
-      { sym: "\\eta_p", means: "the polytropic efficiency of the section (`stageN_etaPoly`)", unit: "–" },
+      { sym: "\\eta_p", means: "the polytropic efficiency of the section (`stageN_etaPoly`)", unit: "-" },
     ],
     note: "The intercoolers are listed in the sheet with their duties; they are not placed as exchangers of the flowsheet. The sheet is an estimate to "
       + "open an enquiry with, in the manner of the source; the maker's datasheet replaces it.",

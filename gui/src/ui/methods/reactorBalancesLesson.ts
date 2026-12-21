@@ -51,7 +51,8 @@ export const REACTOR_OPENING = "A chemical reactor is a volume in which species 
   + "balance is written on the same volume: it gives the duty of an isothermal reactor and the temperature "
   + "rise of an adiabatic one.  Industrial reactors (stirred vessels, tubes, fixed and fluidised beds of "
   + "catalyst, gas-liquid contactors, semibatch vessels) are combinations of these balances with a rate law "
-  + "and a description of the contact between phases.";
+  + "and a description of the contact between phases.  "
+  + "The caveat line above this page is the engine's note on the runs behind it: heat-capacity integrals of acetic acid, ethanol and ethyl acetate that run a few kelvin past their declared ranges, the vapour pressure of toluene, benzene, hydrogen and methane asked above their critical temperatures at the reactor temperature of the hydrodealkylation case, and the provenance note of the synthetic stand-in substances of the selectivity cases.  In the isothermal cases conversion, yield and selectivity follow from the rate laws and the stoichiometry; the adiabatic tube is the case in which a temperature rise, and through it the conversion, reads those heat capacities.";
 
 export const REACTOR_STEPS: readonly LessonStep[] = [
   {
@@ -76,8 +77,8 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "F_{j0}", means: "Molar flow of species j entering the volume.", unit: "mol/s" },
       { sym: "F_j", means: "Molar flow of species j leaving the volume.", unit: "mol/s" },
-      { sym: "r_j", means: "Rate of formation of species j per unit volume; negative for a reactant.", unit: "mol/(m³ s)" },
-      { sym: "V", means: "Reacting volume: the fluid for a homogeneous reaction, the bed for a catalytic one.", unit: "m³" },
+      { sym: "r_j", means: "Rate of formation of species j per unit volume; negative for a reactant.", unit: "mol/(m3 s)" },
+      { sym: "V", means: "Reacting volume: the fluid for a homogeneous reaction, the bed for a catalytic one.", unit: "m3" },
       { sym: "N_j", means: "Amount of species j held in the volume.", unit: "mol" },
       { sym: "t", means: "Time.", unit: "s" },
       { sym: "G_j", means: "Generation of species j in the whole volume.", unit: "mol/s" },
@@ -96,7 +97,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
         not: ["conversion of energy", "conversion of units", "conversion of heat"] },
     ],
     body: "A single reaction changes the amounts of all its species in fixed proportion.  With the "
-      + "stoichiometric coefficient \\(\\nu_j\\) negative for a reactant and positive for a product, one "
+      + "{@stoichiometric-coefficient|stoichiometric coefficient} \\(\\nu_j\\) negative for a reactant and positive for a product, one "
       + "rate of reaction \\(r\\) gives the rate of formation of every species, and one number, the extent "
       + "of reaction \\(\\xi\\), gives every outlet flow of a steady reactor.  The conversion \\(X\\) is the fraction of "
       + "the limiting reactant A that has reacted.  It is the usual measure of progress for one reaction; "
@@ -114,13 +115,13 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
         eq: String.raw`F_{A0}\,X = -\nu_A\,\xi` },
     ],
     where: [
-      { sym: "\\nu_j", means: "Stoichiometric coefficient of species j: negative for a reactant, positive for a product.", unit: "dimensionless" },
+      { sym: "\\nu_j", means: "Stoichiometric coefficient of species j: negative for a reactant, positive for a product.", unit: "-" },
       { sym: "\\xi", means: "Extent of reaction per unit time in a steady reactor.", unit: "mol/s" },
-      { sym: "X", means: "Conversion of the limiting reactant A.", unit: "dimensionless, 0 to 1" },
+      { sym: "X", means: "Conversion of the limiting reactant A.", unit: "- (0 to 1)" },
       { sym: "F_{A0}", means: "Molar flow of the limiting reactant entering.", unit: "mol/s" },
       { sym: "F_A", means: "Molar flow of the limiting reactant leaving.", unit: "mol/s" },
-      { sym: "r", means: "Rate of reaction, the same for every species of the reaction.", unit: "mol/(m³ s)" },
-      { sym: "\\nu_A", means: "Stoichiometric coefficient of the limiting reactant.", unit: "dimensionless" },
+      { sym: "r", means: "Rate of reaction, the same for every species of the reaction.", unit: "mol/(m3 s)" },
+      { sym: "\\nu_A", means: "Stoichiometric coefficient of the limiting reactant.", unit: "-" },
     ],
     note: "In a closed vessel the same relations hold with amounts in place of flows: "
       + "\\(N_j = N_{j0} + \\nu_j\\,\\xi\\) with \\(\\xi\\) in mol, and \\(X = (N_{A0} - N_A)/N_{A0}\\).",
@@ -176,23 +177,23 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "F_{B0}", means: "Molar flow of the second reactant B in the feed.", unit: "mol/s" },
       { sym: "F_{B}^{\\mathrm{st}}", means: "Flow of B that the feed of A would consume completely.", unit: "mol/s" },
-      { sym: "\\mathrm{Exc}_B", means: "Excess of B over the stoichiometric amount, as a fraction (percent excess is 100 times it).", unit: "dimensionless" },
-      { sym: "X_B", means: "Conversion of the excess reactant B.", unit: "dimensionless, 0 to 1" },
+      { sym: "\\mathrm{Exc}_B", means: "Excess of B over the stoichiometric amount, as a fraction (percent excess is 100 times it).", unit: "-" },
+      { sym: "X_B", means: "Conversion of the excess reactant B.", unit: "- (0 to 1)" },
       { sym: "F_D", means: "Molar flow of the desired product D leaving.", unit: "mol/s" },
       { sym: "F_{D0}", means: "Molar flow of D entering.", unit: "mol/s" },
       { sym: "F_U", means: "Molar flow of the undesired product U leaving.", unit: "mol/s" },
       { sym: "F_{U0}", means: "Molar flow of U entering.", unit: "mol/s" },
-      { sym: "Y_D", means: "Yield of D on the A fed: D formed over the maximum D from all the A fed.", unit: "dimensionless, 0 to 1" },
-      { sym: "S_{D/A}", means: "Selectivity of D on A reacted: D formed over the maximum D from the A that reacted.", unit: "dimensionless, 0 to 1" },
-      { sym: "S_{D/U}", means: "Overall selectivity: moles of D formed per mole of U formed.", unit: "dimensionless" },
-      { sym: "\\nu_B", means: "Stoichiometric coefficient of the second reactant B in the reaction.", unit: "dimensionless" },
-      { sym: "\\nu_U", means: "Stoichiometric coefficient of the undesired product U in the reaction that makes it.", unit: "dimensionless" },
+      { sym: "Y_D", means: "Yield of D on the A fed: D formed over the maximum D from all the A fed.", unit: "- (0 to 1)" },
+      { sym: "S_{D/A}", means: "Selectivity of D on A reacted: D formed over the maximum D from the A that reacted.", unit: "- (0 to 1)" },
+      { sym: "S_{D/U}", means: "Overall selectivity: moles of D formed per mole of U formed.", unit: "-" },
+      { sym: "\\nu_B", means: "Stoichiometric coefficient of the second reactant B in the reaction.", unit: "-" },
+      { sym: "\\nu_U", means: "Stoichiometric coefficient of the undesired product U in the reaction that makes it.", unit: "-" },
       { sym: "\\xi_U", means: "Extent of the reaction that makes U.", unit: "mol/s" },
-      { sym: "\\nu_D", means: "Stoichiometric coefficient of D in the reaction that makes it from A.", unit: "dimensionless" },
+      { sym: "\\nu_D", means: "Stoichiometric coefficient of D in the reaction that makes it from A.", unit: "-" },
       { sym: "\\xi_D", means: "Extent of the reaction that makes D.", unit: "mol/s" },
-      { sym: "r_D", means: "Rate of formation of D at a point.", unit: "mol/(m³ s)" },
-      { sym: "r_U", means: "Rate of formation of U at a point.", unit: "mol/(m³ s)" },
-      { sym: "s_{D/U}", means: "Instantaneous selectivity: ratio of the two rates at a point.", unit: "dimensionless" },
+      { sym: "r_D", means: "Rate of formation of D at a point.", unit: "mol/(m3 s)" },
+      { sym: "r_U", means: "Rate of formation of U at a point.", unit: "mol/(m3 s)" },
+      { sym: "s_{D/U}", means: "Instantaneous selectivity: ratio of the two rates at a point.", unit: "-" },
     ],
     note: "The yield and the selectivity of a crystalliser, a membrane or an adsorbent are other "
       + "quantities with the same names and are defined in their own chapters.  With a stoichiometric "
@@ -220,11 +221,11 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
     ],
     where: [
       { sym: "N_{A0}", means: "Amount of the limiting reactant charged.", unit: "mol" },
-      { sym: "r_A", means: "Rate of formation of A; \\(-r_A\\) is its rate of consumption.", unit: "mol/(m³ s)" },
+      { sym: "r_A", means: "Rate of formation of A; \\(-r_A\\) is its rate of consumption.", unit: "mol/(m3 s)" },
       { sym: "N_A", means: "Amount of A in the vessel at time t.", unit: "mol" },
       { sym: "k", means: "First-order rate constant at the reactor temperature.", unit: "1/s" },
-      { sym: "C_A", means: "Concentration of A.", unit: "mol/m³" },
-      { sym: "C_{A0}", means: "Concentration of A in the charge or in the feed.", unit: "mol/m³" },
+      { sym: "C_A", means: "Concentration of A.", unit: "mol/m3" },
+      { sym: "C_{A0}", means: "Concentration of A in the charge or in the feed.", unit: "mol/m3" },
     ],
     note: "A semibatch reactor is a batch reactor into which one reactant is fed over time, or from which a "
       + "product is removed: the inlet term of the balance is kept, the outlet term is zero, and the "
@@ -250,10 +251,10 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
         eq: String.raw`X = \frac{\mathrm{Da}}{1 + \mathrm{Da}}, \qquad \mathrm{Da} = k\,\tau, \qquad \tau = \frac{V}{v_0}` },
     ],
     where: [
-      { sym: "(-r_A)_\\mathrm{out}", means: "Rate of consumption of A at the outlet composition and temperature.", unit: "mol/(m³ s)" },
-      { sym: "v_0", means: "Volumetric flow of the feed.", unit: "m³/s" },
+      { sym: "(-r_A)_\\mathrm{out}", means: "Rate of consumption of A at the outlet composition and temperature.", unit: "mol/(m3 s)" },
+      { sym: "v_0", means: "Volumetric flow of the feed.", unit: "m3/s" },
       { sym: "\\tau", means: "Space time: reactor volume per unit volumetric flow of feed.", unit: "s" },
-      { sym: "\\mathrm{Da}", means: "Damköhler number of a first-order reaction: rate constant times space time.", unit: "dimensionless" },
+      { sym: "\\mathrm{Da}", means: "Damköhler number of a first-order reaction: rate constant times space time.", unit: "-" },
     ],
     note: "\\(N\\) equal tanks in series, each with the space time \\(\\tau\\) of one tank, give "
       + "\\(1 - X = (1 + k\\,\\tau)^{-N}\\) for a first-order reaction; as \\(N\\) grows at constant total "
@@ -262,6 +263,9 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Plug-flow reactor",
+    defines: [
+      { id: "plug-flow-reactor", name: "Plug-flow reactor", terms: ["plug-flow reactor", "plug flow reactor"] },
+    ],
     body: "In a plug-flow reactor (PFR) the fluid moves through a tube or a packed bed as a front, with no "
       + "mixing along the direction of flow and uniform conditions across each section.  Composition "
       + "changes with position, so the balance is written on a slice of volume \\(\\mathrm{d}V\\) in which "
@@ -307,33 +311,33 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       + "slope is the adiabatic temperature rise \\(\\Delta T_\\mathrm{ad}\\), the rise at complete "
       + "conversion.  The adiabatic temperature rise is the first number of a thermal design: a small "
       + "value allows a simple adiabatic bed, a value of hundreds of kelvin requires cooling inside the "
-      + "reactor, cold feed between beds, dilution, or a limit on the conversion per pass.  The mole "
+      + "reactor, cold feed between beds, dilution, or a limit on the {@single-pass-conversion|conversion per pass}.  The mole "
       + "balance and the energy balance are coupled through the rate constant, which rises steeply with "
       + "temperature.",
-    formula: String.raw`T = T_0 + \Delta T_\mathrm{ad}\,X, \qquad \Delta T_\mathrm{ad} = \frac{(-\Delta H_r)\,y_{A0}}{\bar{c}_p}`,
+    formula: String.raw`T = T_0 + \Delta T_\mathrm{ad}\,X, \qquad \Delta T_\mathrm{ad} = \frac{(-\Delta H_\mathrm{rxn})\,y_{A0}}{\bar{c}_p}`,
     derivation: [
       { step: "Steady energy balance of the reacting volume, with no shaft work.",
-        eq: String.raw`Q = \sum_j F_j\,H_j(T) - \sum_j F_{j0}\,H_j(T_0)` },
+        eq: String.raw`\dot Q = \sum_j F_j\,h_j(T) - \sum_j F_{j0}\,h_j(T_0)` },
       { step: "Isothermal reactor, \\(T = T_0\\): the flows differ by \\(\\nu_j\\,\\xi\\), and "
-        + "\\(\\Delta H_r = \\sum_j \\nu_j H_j\\).",
-        eq: String.raw`Q = \xi\,\Delta H_r(T)` },
-      { step: "Adiabatic reactor, \\(Q = 0\\), with a constant molar heat capacity of the mixture and "
+        + "\\(\\Delta H_\mathrm{rxn} = \\sum_j \\nu_j h_j\\).",
+        eq: String.raw`\dot Q = \xi\,\Delta H_\mathrm{rxn}(T)` },
+      { step: "Adiabatic reactor, \\(\\dot Q = 0\\), with a constant molar heat capacity of the mixture and "
         + "\\(\\xi = F_{A0}X\\) for a coefficient of \\(-1\\) on A.",
-        eq: String.raw`F_0\,\bar{c}_p\,(T - T_0) = F_{A0}\,X\,(-\Delta H_r)` },
+        eq: String.raw`F_0\,\bar{c}_p\,(T - T_0) = F_{A0}\,X\,(-\Delta H_\mathrm{rxn})` },
     ],
     where: [
       { sym: "T", means: "Temperature of the reactor outlet.", unit: "K" },
       { sym: "T_0", means: "Temperature of the feed.", unit: "K" },
       { sym: "\\Delta T_\\mathrm{ad}", means: "Adiabatic temperature rise at complete conversion of A.", unit: "K" },
-      { sym: "\\Delta H_r", means: "Enthalpy of reaction per mole of A reacted; negative for an exothermic reaction.", unit: "J/mol" },
-      { sym: "y_{A0}", means: "Mole fraction of A in the feed.", unit: "dimensionless" },
+      { sym: "\\Delta H_\mathrm{rxn}", means: "Enthalpy of reaction per mole of A reacted; negative for an exothermic reaction.", unit: "J/mol" },
+      { sym: "y_{A0}", means: "Mole fraction of A in the feed.", unit: "-" },
       { sym: "\\bar{c}_p", means: "Mean molar heat capacity of the reacting mixture, per mole of feed.", unit: "J/(mol K)" },
-      { sym: "Q", means: "Heat added to the reactor through its wall; negative when heat is removed.", unit: "W" },
-      { sym: "H_j", means: "Molar enthalpy of species j, counted from the elements.", unit: "J/mol" },
+      { sym: "\\dot Q", means: "Heat added to the reactor through its wall, positive into the reactor; negative when heat is removed.", unit: "W" },
+      { sym: "h_j", means: "Molar enthalpy of species j, counted from the elements.", unit: "J/mol" },
       { sym: "F_0", means: "Total molar flow of the feed.", unit: "mol/s" },
     ],
     note: "For a liquid the same rise is written with the concentration of the feed and the volumetric "
-      + "heat capacity: \\(\\Delta T_\\mathrm{ad} = (-\\Delta H_r)\\,C_{A0}/(\\rho\\,c_p)\\), with \\(\\rho\\) "
+      + "heat capacity: \\(\\Delta T_\\mathrm{ad} = (-\\Delta H_\mathrm{rxn})\\,C_{A0}/(\\rho\\,c_p)\\), with \\(\\rho\\) "
       + "the density in kg/m³ and \\(c_p\\) the specific heat capacity in J/(kg K).  A cooled reactor lies "
       + "between the two limits: its balance keeps a term \\(U A (T_c - T)\\) for the heat exchanged with a "
       + "coolant at \\(T_c\\).",

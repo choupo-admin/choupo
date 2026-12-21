@@ -66,8 +66,9 @@ const RECORD = readFileSync(new URL(
   import.meta.url), "utf-8");
 const ADSORBENT = readFileSync(new URL(
   CASE + "constant/adsorbents/zeolite13X.dat", import.meta.url), "utf-8");
+import { stripConceptMarks } from "../src/ui/methods/lessonTex.js";
 
-const prose = (s: string): string => s.replace(/\s+/g, " ");
+const prose = (s: string): string => stripConceptMarks(s).replace(/\s+/g, " ");
 const step = (n: number) => BREAKTHROUGH_STEPS.find((s) => s.n === n)!;
 
 /** One golden KPI of the `bed` unit, by key. */
@@ -197,7 +198,7 @@ describe("each relation as the engine evaluates it", () => {
     const s = step(2);
     expect(s.formula).toContain(String.raw`\rho_b \frac{\partial q_i}{\partial t}`);
     expect(s.formula).toContain(String.raw`D_\mathrm{ax} \frac{\partial^2 c_i}{\partial z^2}`);
-    expect(s.formula).toContain(String.raw`\frac{\partial q_i}{\partial t} &= k_i \left( q^*_i - q_i \right)`);
+    expect(s.formula).toContain(String.raw`\frac{\partial q_i}{\partial t} &= k_{\mathrm{LDF},i} \left( q^*_i - q_i \right)`);
     expect(prose(s.body)).toContain("linear driving force");
     expect(prose(s.body)).toContain("Danckwerts");
     expect(s.derivation![0]!.eq).toContain(String.raw`\frac{1-\varepsilon}{\varepsilon}\, \rho_p`);
@@ -212,7 +213,7 @@ describe("each relation as the engine evaluates it", () => {
 
   it("prints the isotherm the engine uses: competitive Langmuir, van't Hoff, declared basis", () => {
     const s = step(3);
-    expect(s.formula).toContain(String.raw`q^*_i &= \frac{q_\mathrm{sat,i}\, b_i(T)\, p_i}{1 + \sum_j b_j(T)\, p_j}`);
+    expect(s.formula).toContain(String.raw`q^*_i &= \frac{q_{\mathrm{max},i}\, b_i(T)\, p_i}{1 + \sum_j b_j(T)\, p_j}`);
     expect(s.formula).toContain(String.raw`b(T) &= b(T_\mathrm{ref}) \exp\!\left[ -\frac{\Delta H_\mathrm{ads}}{R} \left( \frac{1}{T} - \frac{1}{T_\mathrm{ref}} \right) \right]`);
     //  the record's numbers the section states
     expect(Number(/q_max\s+([0-9.]+)/.exec(RECORD)![1])).toBe(5);
@@ -271,7 +272,7 @@ describe("each relation as the engine evaluates it", () => {
     //  k (1-r) (t2 - t1) = r ln(X2/X1) + ln((1-X1)/(1-X2)), checked by quadrature of
     //  dX/dt = k (1-r) X (1-X) / (r + (1-r) X) between the 0.05 and 0.95 levels.
     const s = step(6);
-    expect(s.formula).toContain(String.raw`k\,(1-r)\,(t_2 - t_1) &= r \ln\frac{X_2}{X_1} + \ln\frac{1-X_1}{1-X_2}`);
+    expect(s.formula).toContain(String.raw`k_\mathrm{LDF}\,(1-r)\,(t_2 - t_1) &= r \ln\frac{X_2}{X_1} + \ln\frac{1-X_1}{1-X_2}`);
     const k = CHAPTER_CASE.kLdf;
     const r = 1 / (1 + 9 * 0.15);
     const n = 200000;
@@ -282,7 +283,7 @@ describe("each relation as the engine evaluates it", () => {
     }
     const closed = (1 + r) * Math.log(19) / (k * (1 - r));
     expect(t).toBeCloseTo(closed, 4);
-    expect(prose(s.derivation![3]!.step)).toContain("(1+r)\\ln 19 / [k\\,(1-r)]");
+    expect(prose(s.derivation![3]!.step)).toContain("(1+r)\\ln 19 / [k_\\mathrm{LDF}\\,(1-r)]");
     //  the engine's zone is wider than this limit: dispersion and the mesh are in it
     expect(kpi("t_breakthrough_95pct_CO2") - kpi("t_breakthrough_5pct_CO2"))
       .toBeGreaterThan(closed);

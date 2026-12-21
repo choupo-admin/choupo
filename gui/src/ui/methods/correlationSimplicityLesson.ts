@@ -172,10 +172,10 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
       { sym: "\\Delta p", means: "the pressure drop over the length L", unit: "Pa" },
       { sym: "L", means: "the length of pipe", unit: "m" },
       { sym: "D", means: "the pipe diameter", unit: "m" },
-      { sym: "\\rho", means: "the fluid density", unit: "kg/m³" },
+      { sym: "\\rho", means: "the fluid density", unit: "kg/m3" },
       { sym: "u", means: "the mean velocity", unit: "m/s" },
       { sym: "\\mathrm{Re}", means: "the Reynolds number", unit: "-" },
-      { sym: "\\mu", means: "the dynamic viscosity", unit: "Pa·s" },
+      { sym: "\\mu", means: "the dynamic viscosity", unit: "Pa s" },
     ],
   },
 
@@ -377,7 +377,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
   {
     n: 11,
     title: "The boundary layer slaved to the outer flow",
-    body: "Prandtl's boundary layer (On fluid motion with very small friction) is the "
+    body: "Prandtl's {@boundary-layer|boundary layer} (On fluid motion with very small friction) is the "
       + "same idea in a flow.  Along a flat plate at zero pressure gradient the thin "
       + "layer next to the wall has no freedom of its own: its thickness and profile "
       + "are set, point by point, by the slow outer flow.  Balancing inertia against "
@@ -403,16 +403,16 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\mathrm{Nu}_x", means: "the local Nusselt number at distance x from the leading edge", unit: "-" },
       { sym: "x", means: "here, the distance from the plate's leading edge", unit: "m" },
-      { sym: "h", means: "the local film heat-transfer coefficient", unit: "W/(m²·K)" },
-      { sym: "k", means: "the fluid thermal conductivity", unit: "W/(m·K)" },
+      { sym: "h", means: "the local film heat-transfer coefficient", unit: "W/(m2 K)" },
+      { sym: "k", means: "the fluid thermal conductivity", unit: "W/(m K)" },
       { sym: "\\mathrm{Re}_x", means: "the Reynolds number on the distance from the leading edge, U x/nu", unit: "-" },
       { sym: "\\mathrm{Pr}", means: "the Prandtl number, c_p mu/k", unit: "-" },
       { sym: "\\mathrm{Nu}", means: "the Nusselt number of a pipe, h D/k", unit: "-" },
       { sym: "U", means: "the outer-flow velocity", unit: "m/s" },
-      { sym: "\\nu", means: "the {@kinematic-viscosity|kinematic viscosity}, mu/rho", unit: "m²/s" },
+      { sym: "\\nu", means: "the {@kinematic-viscosity|kinematic viscosity}, mu/rho", unit: "m2/s" },
       { sym: "\\delta", means: "the velocity boundary-layer thickness", unit: "m" },
       { sym: "\\delta_T", means: "the thermal boundary-layer thickness", unit: "m" },
-      { sym: "\\alpha", means: "the {@thermal-diffusivity|thermal diffusivity}, k/(rho c_p)", unit: "m²/s" },
+      { sym: "\\alpha", means: "the {@thermal-diffusivity|thermal diffusivity}, k/(rho c_p)", unit: "m2/s" },
     ],
     derivation: [
       { step: "Inertia against viscosity across a layer of thickness delta:",
@@ -421,7 +421,7 @@ export const SIMPLICITY_STEPS: readonly LessonStep[] = [
           + "velocity layer, where the velocity is about U delta_T/delta; "
           + "convection against conduction there:",
         eq: String.raw`\frac{U\,\delta_T/\delta}{x} \sim \frac{\alpha}{\delta_T^2} \;\Rightarrow\; \left(\frac{\delta_T}{\delta}\right)^3 \sim \frac{\alpha}{\nu}\,\frac{\nu x}{U\delta^2} \sim \mathrm{Pr}^{-1}` },
-      { step: "The wall flux is k Delta T/delta_T, so:",
+      { step: "The wall {@flux|flux} is k Delta T/delta_T, so:",
         eq: String.raw`\mathrm{Nu}_x \sim \frac{x}{\delta_T} \sim \mathrm{Re}_x^{1/2}\,\mathrm{Pr}^{1/3}` },
     ],
     note: "In the engine: the tube-side Nusselt correlations are DittusBoelter.H "

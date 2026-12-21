@@ -126,15 +126,15 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "(CPI-2019 pp. 303, 312).  The question follows: which calculation ties "
       + "the capacity, the capital, the customer and the margin into one "
       + "result, and what does it show when each of them is moved?  That "
-      + "calculation is a discounted cash flow, and the figure below is this "
+      + "calculation is a discounted {@cash-flow|cash flow}, and the figure below is this "
       + "chapter's own, on two documented inputs and labelled assumptions.  "
       + "Four terms carry it.  The spread is the price of the product less the "
       + "cost of the raw materials in a tonne of it.  The merchant share is the "
       + "fraction of the output that no contract places and that is sold on the "
-      + "open market.  The net present value (NPV) is the sum of all the cash "
+      + "open market.  The {@net-present-value|net present value} (NPV) is the sum of all the cash "
       + "flows of the project, each brought back to the date of the decision.  "
-      + "The break-even spread is the spread at which the NPV is zero.  The "
-      + "next five sections build them in that order, with the capital cost "
+      + "The {@break-even|break-even} spread is the spread at which the NPV is zero.  The "
+      + "next five sections build them in that order, with the {@capital-cost|capital cost} "
       + "between the spread and the merchant share; two more move them (a "
       + "tornado with downside cases, and the market behind the spread); three "
       + "read the record (the risks written down in 2008, the chronology, the "
@@ -214,8 +214,8 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + " The investment assumed contracts for the purchase of the whole "
       + "output by LSB for its PET plants (CPI-2019 p. 288).  The "
       + "project-finance terms of November 2008 included a purchase contract "
-      + "by LSB at a price allowing a minimum EBITDA, the earnings before "
-      + "interest, tax, depreciation and amortisation (CPI-2019 p. 311).  The "
+      + "by LSB at a price allowing a minimum {@ebitda|EBITDA}, the earnings before "
+      + "interest, tax, {@depreciation|depreciation} and amortisation (CPI-2019 p. 311).  The "
       + "contract signed in 2010 obliges LSB to buy, and the plant company to "
       + "sell, an annual quantity of PTA negotiated by written offer, which "
       + "\"puede ascender hasta 450.000 toneladas anuales\" (may reach up to "
@@ -233,7 +233,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "contract's maximum even with "
       + "LSB buying all of it -- and that share is not the whole commercial "
       + "risk: the volume inside the maximum was set year by year, at a "
-      + "market-indexed price, by a customer whose own credit was a risk "
+      + "{@formula-pricing|market-indexed price}, by a customer whose own credit was a risk "
       + "(section on risks recorded).  LSB's four PET plants, 560 000 t/yr nominal, needed "
       + "470 000 t of PTA a year (LSB-2012 p. 37), which is the 0.85 ratio of "
       + "the section on the spread at work: 0.85 × 560 = 476.  The appraisal "
@@ -243,7 +243,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
     formula: String.raw`\varphi_\mathrm{m} = 1 - \frac{\min(Q_\mathrm{c},\, P)}{P}`,
     where: [
       { sym: "\\varphi_\\mathrm{m}", means: "the merchant share: the fraction "
-        + "of production the captive volume does not take", unit: "–" },
+        + "of production the captive volume does not take", unit: "-" },
       { sym: "Q_\\mathrm{c}", means: "the volume the captive customer takes",
         unit: "kt/yr" },
       { sym: "P", means: "the production", unit: "kt/yr" },
@@ -266,7 +266,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
     body: "The net present value joins the three preceding sections into one "
       + "number, in M EUR at the date of the decision: a positive value means "
       + "that the project returns more than the capital put into it at the "
-      + "discount rate chosen, a negative one that it returns less.  Money "
+      + "{@discount-rate|discount rate} chosen, a negative one that it returns less.  Money "
       + "received later is worth less than money in hand, so the cash flow of a "
       + "later year is multiplied by a discount factor smaller than one, which "
       + "falls with the discount rate \\(i\\) and with the number of years.  The "
@@ -288,8 +288,8 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "al., the chapters on engineering economic analysis and on "
       + "profitability analysis; Towler and Sinnott, the chapter on the "
       + "economic evaluation of projects).  The engine's own cash flow adds "
-      + "tax, depreciation and working capital to this skeleton (the "
-      + "operating cost, cash flow and break-even chapter).  The NPV at the "
+      + "tax, depreciation and {@working-capital|working capital} to this skeleton (the "
+      + "{@operating-cost|operating cost}, cash flow and break-even chapter).  The NPV at the "
       + "spread as set is one point; the next section finds the spread at "
       + "which it changes sign.",
     formula: String.raw`\mathrm{NPV} = -\sum_{j=1}^{N_\mathrm{c}}\frac{C/N_\mathrm{c}}{(1+i)^{j}} + \sum_{k=1}^{N}\frac{\mathrm{CF}_k}{(1+i)^{N_\mathrm{c}+D+k}}`,
@@ -301,14 +301,14 @@ export const SINES_STEPS: readonly LessonStep[] = [
       { sym: "N_\\mathrm{c}", means: "the planned construction period", unit: "yr" },
       { sym: "C", means: "the capital cost, spent in equal parts at the end of "
         + "each construction year (a stated policy)", unit: "M EUR" },
-      { sym: "i", means: "the discount rate", unit: "–" },
-      { sym: "j", means: "the construction year", unit: "–" },
+      { sym: "i", means: "the discount rate", unit: "-" },
+      { sym: "j", means: "the construction year", unit: "-" },
       { sym: "N", means: "the operating life", unit: "yr" },
       { sym: "\\mathrm{CF}_k", means: "the cash flow of operating year k "
         + "(below)", unit: "M EUR" },
       { sym: "D", means: "the delay of the start-up beyond the plan; it only "
         + "shifts the operating years", unit: "yr" },
-      { sym: "k", means: "the operating year", unit: "–" },
+      { sym: "k", means: "the operating year", unit: "-" },
       { sym: "P_k", means: "the production in operating year k", unit: "kt" },
       { sym: "c_v", means: "the conversion cost beyond the raw materials "
         + "(energy, catalyst, chemicals)", unit: "US$/t" },
@@ -365,10 +365,10 @@ export const SINES_STEPS: readonly LessonStep[] = [
       { sym: "s", means: "the industry spread", unit: "US$/t" },
       { sym: "b", means: "the slope of the NPV in the spread", unit: "M EUR per US$/t" },
       { sym: "N", means: "the operating life", unit: "yr" },
-      { sym: "k", means: "the operating year", unit: "–" },
+      { sym: "k", means: "the operating year", unit: "-" },
       { sym: "P_k", means: "the production in year k", unit: "kt" },
       { sym: "X", means: "the exchange rate", unit: "US$/EUR" },
-      { sym: "i", means: "the discount rate", unit: "–" },
+      { sym: "i", means: "the discount rate", unit: "-" },
       { sym: "N_\\mathrm{c}", means: "the construction period", unit: "yr" },
       { sym: "D", means: "the delay", unit: "yr" },
     ],
@@ -424,7 +424,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "\"below the cash cost of the large majority of the industry\" "
       + "(IVL-AR2013 p. 14), and Western spreads staying higher because "
       + "producers there could \"demand fixed cost plus margins\" with "
-      + "\"import price parity protection\" (IVL-AR2014 PDF p. 21).  IVL's "
+      + "\"{@import-parity|import price parity} protection\" (IVL-AR2014 PDF p. 21).  IVL's "
       + "published West spread was more than twice the Asian one in every "
       + "year from 2014 to 2017 -- but it is a 50:50 North America : Europe "
       + "index, not the Sines plant's realised spread, and it was published "

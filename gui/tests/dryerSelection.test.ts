@@ -81,7 +81,7 @@ import {
 import {
   DRYER_SELECTION_LIMITS, DRYER_SELECTION_OPENING, DRYER_SELECTION_QUIZ, DRYER_SELECTION_STEPS,
 } from "../src/ui/methods/dryerSelectionLesson.js";
-import { texParses } from "../src/ui/methods/lessonTex.js";
+import { stripConceptMarks, texParses } from "../src/ui/methods/lessonTex.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { DryerSelectionTool } from "../src/ui/methods/DryerSelectionTool.js";
 import { chapterSlug } from "../src/ui/methods/chapters.js";
@@ -310,6 +310,8 @@ describe("(c) the lesson prints the data's numbers", () => {
     expect(efficiency(4500)).toBeCloseTo(0.5016, 4);
     expect(efficiency(11500)).toBeCloseTo(0.1963, 4);
     expect(dutyKW(3600, 5000)).toBeCloseTo(5000, 9);
+    // C722 D1: the gloss of Q names kW; the product in kJ/h over 3600 s/h is the same number.
+    expect(dutyKW(1000, 4500) * 3600).toBeCloseTo(1000 * 4500, 6);
     expect(waterEvaporated(1000, 1.5, 0.05)).toBeCloseTo(1450, 9);
     expect(waterEvaporated(1000, 0.05, 0.5)).toBe(0);
   });
@@ -1094,8 +1096,8 @@ describe("Selection of dryers: a handbook chapter, the tree first, nothing locke
     }
   });
   it("steps 6 and 9 name the chapters where their quantities are defined (the page may be opened alone)", () => {
-    expect(DRYER_SELECTION_STEPS.find((s) => s.n === 9)!.body).toContain("chapter on equilibrium moisture content");
-    expect(DRYER_SELECTION_STEPS.find((s) => s.n === 6)!.body).toContain("chapter on the drying curve");
+    expect(stripConceptMarks(DRYER_SELECTION_STEPS.find((s) => s.n === 9)!.body)).toContain("chapter on equilibrium moisture content");
+    expect(stripConceptMarks(DRYER_SELECTION_STEPS.find((s) => s.n === 6)!.body)).toContain("chapter on the drying curve");
   });
   it("step 6 says where the engine is not the textbook: the solid's temperature in the falling-rate period", () => {
     const note = DRYER_SELECTION_STEPS.find((s) => s.n === 6)!.note!;

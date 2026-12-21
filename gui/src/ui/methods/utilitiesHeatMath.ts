@@ -25,16 +25,18 @@
     * Carnot factor of heat at T against an ambient T0;
     * ideal refrigeration work per unit of cold, and the same divided by a
       STUDENT-SUPPLIED fraction of the ideal (never a fact);
-    * the saturation temperature of steam at a chosen pressure, by inverting
-      the Wagner form of IAPWS SR1-86 that data/standards/components/water.dat
-      carries (the coefficients are faultDiagnosisMath.WAGNER, one home);
+    * the saturation temperature of steam at a chosen pressure is the
+      ENGINE's: `tsatWater` reads the recorded saturation rows of the
+      steam tables (gui/src/case/waterSaturation.ts), and only the critical
+      constants are read from faultDiagnosisMath.WAGNER (the water record);
     * the one counter-current exchanger of chapter 4: heat recovered,
       the heat left for cooling water, the area from Q = U A LMTD.
 
   Temperatures in this file are in kelvin unless a name says degrees C.
 \*---------------------------------------------------------------------------*/
 
-import { WAGNER, psatWater } from "./faultDiagnosisMath.js";
+import { tsatRecorded } from "../../case/waterSaturation.js";
+import { WAGNER } from "./faultDiagnosisMath.js";
 
 export const KELVIN = 273.15;
 /** Critical point of water, IAPWS (Wagner & Pruss 2002): K and Pa. */
@@ -147,20 +149,12 @@ export function canCondenseAt(r: Refrigerant, tReject: number): boolean {
   return tReject < r.tc;
 }
 
-/** Saturation temperature (K) of water at P (Pa), by bisection on the Wagner
- *  vapour pressure; null outside the equation's range, 273.16 K to critical. */
+/** Boiling temperature (K) of water at P (Pa): read between the two adjacent
+ *  rows of the engine's recorded saturation line (steamTables, IAPWS-IF97;
+ *  gui/src/case/waterSaturation.ts); null outside the recorded stretch
+ *  (0.1 to 373.9 degC). */
 export function tsatWater(P: number): number | null {
-  const lo0 = 273.16;
-  const hi0: number = WAGNER.Tc;
-  const p = (T: number): number => psatWater(T - KELVIN);
-  if (!(P >= p(lo0)) || P > WAGNER.Pc) return null;
-  let lo: number = lo0;
-  let hi: number = hi0;
-  for (let i = 0; i < 80; i++) {
-    const mid = 0.5 * (lo + hi);
-    if (p(mid) < P) lo = mid; else hi = mid;
-  }
-  return 0.5 * (lo + hi);
+  return tsatRecorded(P);
 }
 
 export interface ExchangerInput {

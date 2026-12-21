@@ -375,6 +375,9 @@ and a heat rejected at its coldest: `S_gen` is a lower bound.  A violation is
 an ALARM (one `[laws] SECOND LAW ALARM` line; exit code unchanged).  A
 specification that forces it (an isothermal drum colder than its feed with no
 duty, a split that unmixes for free) is the case's to declare.
+Each HEAT WIRE has its own row, judged on the end temperatures of the two
+units (`heatWires.csv`, `law = heatWire`; `docs/ai/energy.md` section 5): a
+boiler whose stack is colder than its feedwater is `HEAT_WIRE_CROSSED`.
 `exergyBalance_byUnit.csv` is the same balance at `T0` (298.15 K; set `T0`
 in the `energyBalance` report).  `summary.csv` (13 columns, `value,band,scope,ref` last) has its `mass`,
 `elements` and `energy` rows COPIED from the decisions each binary acted on
