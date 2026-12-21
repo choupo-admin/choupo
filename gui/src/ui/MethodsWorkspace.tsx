@@ -519,6 +519,9 @@ const ColdFromHeatTool = lazy(() =>
 const MachineStagesTool = lazy(() =>
   import("./methods/MachineStagesTool.js")
     .then((m) => ({ default: m.MachineStagesTool })));
+const WaterNetworkTool = lazy(() =>
+  import("./methods/WaterNetworkTool.js")
+    .then((m) => ({ default: m.WaterNetworkTool })));
 const GlobalOptimisationTool = lazy(() =>
   import("./methods/GlobalOptimisationTool.js")
     .then((m) => ({ default: m.GlobalOptimisationTool })));
@@ -886,6 +889,7 @@ export function MethodsWorkspace() {
               : tool === "process-formulation" ? <ProcessFormulationTool />
               : tool === "machine-stages" ? <MachineStagesTool />
               : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
+              : tool === "water-network" ? <WaterNetworkTool />
               : tool === "global-optimisation" ? <GlobalOptimisationTool />
               : tool === "stages-to-hardware" ? <StagesToHardwareTool />
               : tool === "chemical-competition" ? <ChemicalCompetitionTool />

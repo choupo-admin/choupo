@@ -66,7 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "water-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -520,6 +520,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "Three machines of the steam cycle read as short flowsheets of units the engine already solves: the heat-recovery boiler as economiser, evaporator section and superheater on heat wires against a declared dry gas (duties, latent and sensible parts, gas temperatures, shares, the gap at the start of boiling, the stack, and a recorded crossed row the engine does not flag); the surface condenser as three resistances in series on a Nusselt film, the coolant sweep and the engine's own stop; the same condenser with air in the steam and an air-cooling zone, the vent, the steam lost per mole of air and the dissolved oxygen of the hotwell and the drain; and the deaerator as one equilibrium contact of feedwater with steam on Henry's law, the vent against the residual oxygen.",
     theory: "sec:steam-cycle-equipment",
     fedBy: "gui/src/case/steamCycleEquipmentTable.json (bin/curate/c1005_steam_equipment_runs.py, native runs of boiler01_three_sections, condenser02_surface_vacuum, condenser03_air_in_steam and deaerator01_single_stage)",
+  },
+  //  C1012 S6 (2026-12-21; design section 3.4): the least fresh water of operations with a fixed contaminant load, as arithmetic
+  //  of the declared numbers, and the network the engine finds.  NOT LIVE until the architect has seen the page.
+  {
+    id: "water-network", level: "advanced",
+    blurb: "Least fresh water of operations with a fixed load.",
+    label: "Fresh water and reuse",
+    discipline: "Flowsheeting & numerics", kind: "construction", status: "planned",
+    origins: ["engine", "page"],
+    teaches: "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimiser finds with its mass closure gated, against that target, reuse only (regeneration waits for request E10); a quiz of three.",
+    theory: "sec:water-network",
+    fedBy: "gui/src/case/waterTarget.json (bin/curate/c1012_water_target.py: arithmetic of the target on the declared numbers of optim20_water_network_reuse, and its golden rows)",
   },
   //  C1012 S4 (2026-12-21; docs/design/c1012-optimisation-kkt-global-networks.md section 2): several local optima of a blend with
   //  bilinear quality limits, two certified engine runs, and a bound computed on the page by branch and bound.  NOT LIVE

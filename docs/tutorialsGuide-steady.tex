@@ -16358,6 +16358,89 @@ Source of the problem class: Haverly (1978), see the first case.
 \end{tutgolden}
 
 \clearpage
+\tutentry{optim20\_water\_network\_reuse}{tutorials/steady/optimisation/optim20\_water\_network\_reuse}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opA) at (0.0,-0.0) {\textbf{opA}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (spA) at (2.9,-0.0) {\textbf{spA}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (inB) at (5.8,-0.0) {\textbf{inB}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opB) at (8.7,-0.0) {\textbf{opB}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (opC) at (5.8,-1.7) {\textbf{opC}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(opA.west)+(-1.05,-0.17)$) -- ($(opA.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {WA};
+  \draw[->] ($(opA.west)+(-1.05,0.17)$) -- ($(opA.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {LA};
+  \draw[->] (opA) -- (spA) node[midway, above, font=\tiny] {oA};
+  \draw[->] ($(inB.west)+(-1.05,0.00)$) -- ($(inB.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {WB};
+  \draw[->] (spA) -- (inB) node[midway, above, font=\tiny] {aB};
+  \draw[->] (inB) -- (opB) node[midway, above, font=\tiny] {iB};
+  \draw[->] ($(opB.west)+(-1.05,0.00)$) -- ($(opB.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {LB};
+  \draw[->] (spA) -- (opC) node[midway, above, font=\tiny] {aC};
+  \draw[->] ($(opC.west)+(-1.05,0.00)$) -- ($(opC.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {LC};
+  \draw[->] ($(opB.east)+(0,0.00)$) -- ($(opB.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {oB};
+  \draw[->] ($(opC.east)+(0,0.00)$) -- ($(opC.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {oC};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Water network: three operations with a fixed contaminant load, reuse by a splitter, minimum fresh water by SQP}
+\begin{tutnarrative}
+A water network with a FIXED CONTAMINANT LOAD. Three operations (A, B, C) each take water in, add a fixed amount of one contaminant (phenol, dissolved in water) and send the water out; each has a limit on the mole fraction of contaminant at its outlet and, for B, at its inlet. Fresh water is clean. The outlet of one operation can be reused as the inlet water of another, so less fresh water is needed. The optimiser (method sqp;) finds the least fresh water; the chapter water-network compares it with the target that the page computes from the same declared numbers.
+
+
+\textbf{The network}
+
+Each operation is a mixer of its water inlet with a NAMED load stream (0/LA, 0/LB, 0/LC: pure phenol, kmol/h, the contaminant the operation puts into the water). The load is a declared input of the case, so the mass the operation adds is a named stream and not an assumption hidden in a unit.
+
+
+{\footnotesize\noindent\begin{tabular}{@{}llll@{}}
+operation & inlet limit (mole ppm) & outlet limit (mole ppm) & load, kmol/h \\
+\hline
+A & 0 (fresh water) & 100 & 0.0020 \\
+B & 50 & 150 & 0.0030 \\
+C & 100 (a branch of the outlet of A) & 400 & 0.0030 \\
+\end{tabular}}
+
+Contaminant, limits and loads are the case's own (a teaching exhibit; no published instance is used). Water is the carrier; concentrations are mole fractions of phenol, in parts per million.
+
+
+\textbf{The answer}
+
+CONVERGED, KKT certificate satisfied (three active outlet limits). Fresh water to A is 19.9980 kmol/h and to B 16.6623 kmol/h. The outlets of B and C are the discharges (26.6693 and 9.9990 kmol/h).
+
+Mass closure by the named streams (the page's sum of the golden rows): water and phenol in, 19.998 + 16.662 + 0.0020 + 0.0030 + 0.0030, equals the two discharges, 26.669 + 9.999 (the golden mass balance closes at 100 \%). The no-reuse flow, every operation at its own limiting flow, is 60 kmol/h (page arithmetic of bin/curate/c1012\_water\_target.py).
+
+
+\textbf{What a golden pins here, and what it cannot}
+
+The golden pins the streams of the answer and the closures. The engine's result file carries no optimisation block (request E3), so the objective and the multipliers are printed lines of the run, not golden rows. The splitter fraction is a ratio of two weights (fractions ( \$rAB \$rAC ), rAC a declared constant), a parametrisation that keeps every share inside the bounds.
+
+
+\textbf{Not built here}
+
+Regeneration (a unit that removes a declared fraction of the contaminant, so that cleaned water is reused) is not part of this case: no shipped unit states a declared recovery on a liquid stream without a physical model (design request E10 of C1012). The chapter says so and shows no regeneration number.
+
+
+\textbf{What to do}
+
+1. Run the case and read the three active constraints. 2. Change a limit in system/outerDict and see which operation sets the pinch. 3. Add fresh water to C in flowsheetDict and see what the optimiser does.
+
+\end{tutnarrative}
+\begin{tutgolden}
+\goldrow{stream}{LA}{F}{5.55555555556e-07}
+\goldrow{stream}{LA}{T}{300}
+\goldrow{stream}{LB}{F}{8.33333333333e-07}
+\goldrow{stream}{LB}{T}{300}
+\goldrow{stream}{LC}{F}{8.33333333333e-07}
+\goldrow{stream}{LC}{T}{300}
+\goldrow{stream}{WA}{F}{0.00555499997222}
+\goldrow{stream}{WA}{T}{300}
+\goldrow{stream}{WB}{F}{0.00462842592137}
+\goldrow{stream}{WB}{T}{300}
+\goldrow{stream}{aB}{F}{0.002778888875}
+\goldrow{stream}{aB}{T}{300}
+\goldrow{stream}{aC}{F}{0.00277666665277}
+\goldrow{stream}{aC}{T}{300}
+\goldmore{28}
+\end{tutgolden}
+
+\clearpage
 \tutentry{pareto01\_purity\_energy}{tutorials/steady/optimisation/pareto01\_purity\_energy}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

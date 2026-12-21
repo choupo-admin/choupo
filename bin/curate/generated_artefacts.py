@@ -187,6 +187,12 @@ ENTRIES = [
        note="C1012 S4: ARITHMETIC OF THE RELAXATION, not an engine run: exact simplex and branch and bound on the "
             "pool quality of optim18/optim19, from the numbers the case declares and the rows of poolingRuns.json "
             "(the incumbent); no engine needed (settled-contracts: RELAXATION ARITHMETIC)"),
+    _e("waterTarget", ["gui/src/case/waterTarget.json"],
+       [PY, "bin/curate/c1012_water_target.py"],
+       [PY, "bin/curate/c1012_water_target.py", "--check"], "build",
+       note="C1012 S6: ARITHMETIC OF THE TARGET, not an engine run: concentration intervals and the least fresh water of "
+            "the three operations of optim20_water_network_reuse, from the numbers the case declares, plus the golden "
+            "flows of its `expected` (settled-contracts: RELAXATION ARITHMETIC); no engine needed"),
     _e("uf-synthetic-bench-datasets", ["tutorials/steady/membranes/membrane30_uf_bench_fit/constant/experimental/synthetic_*.dat"],
        [PY, "bin/curate/c1009_synthetic_bench.py"],
        [PY, "bin/curate/c1009_synthetic_bench.py", "--check"], "build",
