@@ -6130,6 +6130,78 @@
             "evidence": "api.crossref.org/works/10.1021/i200019a029: authors, title, container, volume, pages and year matched; text not read for this page (C755 A1)",
             "date": "2026-12-19"
           }
+        },
+        {
+          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill.",
+          "note": "Sections 14 and 17: trays against packings, absorber contactors and solvents.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: text layer of the copy; printed folios 14-7, 14-8, 14-10, 14-77, 14-78, 14-86, 14-99, 14-112, 17-41",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Kister, H. Z. (1992). Distillation Design. McGraw-Hill. ISBN 0-07-034909-6.",
+          "note": "Chapter 8, Section 8.3: comparing trays and packings.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: a scan without a text layer, read by character recognition, pp. 517-521; title and cataloguing pages read the same way",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill.",
+          "note": "Tray towers against packed towers; spray, sparged and venturi contactors; choice of solvent.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: text layer of the copy (from optical recognition); pp. 140, 186-187, 210-211, 281",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2016). Separation Process Principles, 4th ed. Wiley.",
+          "note": "Chapter 6: trays against packing, operating pressure of absorbers and strippers.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: text layer of the copy; pp. 138, 140, 143, 144",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Levenspiel, O. (2021). Chemical Reaction Engineering, 3rd ed., Wiley India reprint. ISBN 978-93-5424-541-1.",
+          "note": "Chapter 23, Table 23.1: fluid-fluid contactors.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: EPUB of the reprint; page numbers are the print markers embedded in it, not checkable against a page image",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Perry's Chemical Engineers' Handbook, Section 14, Gas Absorption and Gas-Liquid System Design (older edition).",
+          "note": "Absorption with chemical reaction and gas-in-liquid dispersions.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: a copy of Section 14 only, without title or copyright page; the edition (most likely the 7th, 1997) is inferred; pp. 14-8, 14-17, 14-18, 14-78",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "van Elk, E. P. (2001). Gas-liquid reactions: influence of liquid bulk and mass transfer on process performance. PhD thesis, Universiteit Twente. ISBN 90-365-16498.",
+          "note": "Regimes by the Hatta number.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: text layer of the copy; pp. 42 and 61",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Perry, R. H.; Pigford, R. L. (1953). Kinetics of gas-liquid reactions: simultaneous absorption and chemical reaction. Ind. Eng. Chem. 45(6), 1247-1253.",
+          "note": "Irreversible against reversible reaction in absorption.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: a scan with an optical text layer; pp. 1247-1248",
+            "date": "2026-12-21"
+          }
         }
       ]
     },

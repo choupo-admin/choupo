@@ -41056,6 +41056,58 @@ heights of a transfer unit of two solutes on one packing and leaves the absorpti
 factor, the equivalent height and the liquid-film share as named empty rows until
 the engine prints them.
 
+\paragraph{Two tables of rules of thumb.}\label{par:stages-heuristics}
+The chapter's Steps~8 and~10 carry two tables, one rule per criterion with the
+book, section and page and the engine's number where a run of the chapter supplies
+one.  The rules are paraphrases of pages of \cite{Perry9} (Sections~14 and~17),
+\cite{Kister1992} (Chapter~8, pp.~517--521), \cite{Treybal1980},
+\cite{SeaderHR2016} (Chapter~6), \cite{Levenspiel1999} (Table~23.1 of the 2021
+Wiley India reprint), \cite{PerryOld14} (edition inferred), \cite{vanElk2001}
+and \cite{PerryPigford1953}.  They are rules of thumb of those books, not results
+of the engine.
+
+\medskip\noindent\emph{Trays, random packing or structured packing.}
+\begin{itemize}
+  \item Vacuum and pressure drop: packing, structured lowest
+  (\cite{Perry9}, p.~14-77; \cite{Kister1992}, p.~518).
+  \item Low liquid rate: trays; high liquid rate: trays over structured packing
+  (\cite{Perry9}, pp.~14-77 and~14-78; \cite{Kister1992}, pp.~520--521).
+  \item Small diameter: packing; large diameter: maldistribution penalises packing
+  (\cite{Perry9}, p.~14-77; \cite{Kister1992}, pp.~519--520).
+  \item Solids: trays (\cite{Perry9}, p.~14-77); \cite{Treybal1980}, p.~211, holds
+  that neither is very satisfactory.
+  \item Corrosion: packing in ceramic or plastic (\cite{Treybal1980}, p.~211;
+  \cite{SeaderHR2016}, p.~143).
+  \item Foam: packing (\cite{Perry9}, p.~14-77); \cite{Kister1992}, p.~519, holds
+  the advantage to be small.
+  \item Low holdup: packing; residence time: trays (\cite{Perry9}, p.~14-77).
+  \item Side draws, several feeds, interstage cooling: trays
+  (\cite{Kister1992}, p.~520).
+  \item Revamp for capacity: structured packing (\cite{SeaderHR2016}, p.~143).
+\end{itemize}
+
+\noindent\emph{Contactor and solvent of an absorber.}
+\begin{itemize}
+  \item Packed tower where the gas pressure drop controls (\cite{Perry9},
+  p.~14-77); tray tower for cooling, side draws and holdup with reaction
+  (\cite{Perry9}, p.~14-77; \cite{Treybal1980}, p.~211).  The books differ on
+  large liquid rates and on solids.
+  \item Spray tower: at most about one equilibrium stage (\cite{Perry9},
+  p.~14-86); \cite{Perry9} finds it effective where the liquid limits,
+  \cite{Levenspiel1999} reserves it for very soluble gases.
+  \item Bubble column: slow reaction in the bulk liquid, supported only in parts
+  (\cite{vanElk2001}, p.~61; \cite{PerryOld14}, pp.~14-18 and~14-78;
+  \cite{Levenspiel1999}, Table~23.1).
+  \item Venturi: particulate with the gas; the books differ on its pressure drop
+  (\cite{Treybal1980}, pp.~186--187; \cite{Perry9}, p.~17-41).
+  \item Water (physical solvent) under pressure (\cite{Perry9}, p.~14-7);
+  caustic where the reaction is irreversible and complete removal is wanted
+  (\cite{PerryPigford1953}, pp.~1247--1248; \cite{PerryOld14}, pp.~14-17 to~14-18);
+  amine where the reaction is reversible and the solute is at low partial pressure
+  (\cite{Perry9}, pp.~14-7 and~14-8).
+\end{itemize}
+Danckwerts (1970) could not be obtained and is cited for no rule.
+
 \paragraph{Numbers of the cases.}  The splitter at 11 stages and a reflux of 5
 returns a light-key purity of 0.8954 in the distillate with computed efficiencies
 from 0.7069 to 0.9107 (mean 0.7988) in 8 passes of the outer loop; the shortcut
@@ -54418,6 +54470,22 @@ Secs.~9.5.2 (Chen's correlation and the fits of its two figures), 9.5.6
 (Eq.~9.84) and 10.5 (vertical thermosiphon design), with Examples~9.7 and
 10.4, are Sec.~\ref{sec:thermosiphon-reboiler}.
 
+\bibitem{Kister1992} Kister, H.~Z., \emph{Distillation Design}, McGraw-Hill, New York,
+1992, ISBN 0-07-034909-6.  Ch.~6 (Example~6.1, pp.~337--352: a two-pass sieve depropanizer);
+Ch.~8, Sec.~8.3, pp.~517--521: trays against packings.
+
+\bibitem{PerryOld14} \emph{Perry's Chemical Engineers' Handbook}, Section~14,
+``Gas Absorption and Gas--Liquid System Design'', older edition (most likely the
+7th, 1997; inferred, the copy read has no title page), pp.~14-8, 14-17, 14-18, 14-78.
+
+\bibitem{vanElk2001} van Elk, E.~P., \emph{Gas--liquid reactions: influence of
+liquid bulk and mass transfer on process performance}, PhD thesis, Universiteit
+Twente, 2001, ISBN 90-365-16498.
+
+\bibitem{PerryPigford1953} Perry, R.~H.\ and Pigford, R.~L., ``Kinetics of
+gas--liquid reactions: simultaneous absorption and chemical reaction'',
+\emph{Ind.\ Eng.\ Chem.} \textbf{45}(6) (1953) 1247--1253.
+
 \bibitem{YanagiSakata1982} Yanagi, T.\ and Sakata, M., ``Performance of a
 commercial scale 14\,\% hole area sieve tray'', \emph{Ind.\ Eng.\ Chem.\
 Process Des.\ Dev.}\ \textbf{21} (1982) 712--717.  FRI 1.2~m column; Table~III
@@ -54825,9 +54893,6 @@ head, downcomer backup, and the weep point.
 \emph{Petroleum Refiner} \textbf{36} (1957).  The sieve-tray discharge
 coefficient $C_o$, charted against $A_h/A_p$ and plate thickness over hole
 diameter.
-
-\bibitem{Kister1992} Kister, H.~Z., \emph{Distillation Design}, McGraw-Hill, New York,
-1992, Ch.~6 (Example~6.1, pp.~337--352: a two-pass sieve depropanizer).
 
 \bibitem{ChanFair1984} Chan, H.\ and Fair, J.~R., ``Prediction of point
 efficiencies on sieve trays.\ 1.\ Binary systems'', \emph{Ind.\ Eng.\ Chem.\

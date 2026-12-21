@@ -42,6 +42,7 @@ import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { StagesToHardwareTool, stagesBlocks } from "../src/ui/methods/StagesToHardwareTool.js";
+import { ABSORBER_ROWS, COLUMN_TYPE_ROWS } from "../src/ui/methods/stagesToHardwareHeuristics.js";
 import { STAGES_QUIZ } from "../src/ui/methods/stagesToHardwareQuiz.js";
 import { STAGES_LIMITS, STAGES_OPENING, STAGES_STEPS } from "../src/ui/methods/stagesToHardwareLesson.js";
 import {
@@ -200,6 +201,40 @@ describe("(e2) steps 11 and 12: goldens and named slots", () => {
     expect(out).toContain('data-card="catalogue"');
     expect(out).toContain('data-card="film"');
     expect(out.split('data-slot="').length - 1).toBe(3);
+  });
+});
+
+describe("(e3) the two heuristic tables: three fields a row", () => {
+  const rows = [...COLUMN_TYPE_ROWS, ...ABSORBER_ROWS];
+  it("nine rows of the column table and eight of the absorber table, each with rules and a page", () => {
+    expect(COLUMN_TYPE_ROWS.length).toBe(9);
+    expect(ABSORBER_ROWS.length).toBe(8);
+    for (const r of rows) {
+      expect(r.claims.length).toBeGreaterThan(0);
+      for (const c of r.claims) expect(c.source).toMatch(/pp?\. \d|pages? \d/);
+    }
+  });
+  it("no rule is credited to the book that could not be read; the struck ones are listed as struck", () => {
+    for (const r of rows) for (const c of r.claims) expect(c.source + c.rule).not.toMatch(/Danckwerts/);
+    expect(rows.flatMap((r) => r.struck ?? []).some((x) => /Danckwerts/.test(x.what + x.why))).toBe(true);
+  });
+  it("an engine number is a golden row or the page's arithmetic on golden rows, else none", () => {
+    for (const r of rows) for (const n of r.engine()) expect(Number.isFinite(n.value)).toBe(true);
+    const w = ABSORBER_ROWS.find((r) => r.id === "water")!.engine();
+    expect(w[0]!.value).toBe(expectedRow("absorber", "recovery_CO2"));
+    const c = ABSORBER_ROWS.find((r) => r.id === "caustic")!.engine();
+    expect(c[0]!.value).toBe(expectedRow("reactive", "recovery_CO2"));
+    for (const id of ["spray-tower", "bubble-column", "venturi", "amine"]) {
+      expect(ABSORBER_ROWS.find((r) => r.id === id)!.engine()).toEqual([]);
+    }
+  });
+  it("both tables are on the page, with the disagreements and the struck rows", () => {
+    const out = html(null);
+    expect(out).toContain('data-card="column-type"');
+    expect(out).toContain('data-card="absorber-choice"');
+    expect(out.split('data-rule="').length - 1).toBe(17);
+    expect(out).toContain('data-differ=""');
+    expect(out).toContain('data-struck=""');
   });
 });
 

@@ -43,6 +43,7 @@ import {
   CASE_NAMES, LOOP_WITNESS, SPLITTER_WITNESS, caseText, deviceRows, diameterMargin, efficiencySpread, fastReaction, golden,
   loopFacts, packedPair, R9_SLOTS, purityChange, splitterCopy, splitterRun, type CopyKind, type LoopFacts, type SplitterRun,
 } from "./stagesToHardwareFacts.js";
+import { ABSORBER_ROWS, COLUMN_TYPE_ROWS, type HeuristicRow } from "./stagesToHardwareHeuristics.js";
 
 //  the chapter's own Theory Guide section.
 export const STAGES_THEORY_LABEL = "sec:stages-to-hardware";
@@ -375,6 +376,53 @@ function FilmCard(): JSX.Element {
   );
 }
 
+// ---- the two heuristic tables ----------------------------------------------------------------
+
+function HeuristicTable({ id, title, rows, runs }: {
+  id: string; title: string; rows: readonly HeuristicRow[]; runs: readonly string[];
+}): JSX.Element {
+  return (
+    <Box p="xs" style={CARD} data-card={id}>
+      <Title order={5}>{title}</Title>
+      {runs.map((c) => <OriginMark key={c} of="engine" run={GOLDEN(c)} />)}
+      {pageMark("pressure drop per stage, where a row has it: the product or the quotient of two numbers of one run")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>service or choice</Table.Th><Table.Th>rule, and where it was read</Table.Th><Table.Th>engine number</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {rows.map((r) => {
+              const nums = r.engine();
+              return (
+                <Table.Tr key={r.id} data-rule={r.id}>
+                  <Table.Td>{r.criterion}</Table.Td>
+                  <Table.Td>
+                    {r.claims.map((c) => (
+                      <Text key={c.source + c.rule} size="xs" mb={4}>{c.rule} <Text span size="xs" c="dimmed" data-source="">({c.source})</Text></Text>
+                    ))}
+                    {r.differ ? <Text size="xs" mb={4} data-differ=""><b>The books differ.</b> {r.differ}</Text> : null}
+                    {(r.struck ?? []).map((x) => (
+                      <Text key={x.what} size="xs" data-struck=""><b>Struck:</b> <s>{x.what}</s> ({x.why}).</Text>
+                    ))}
+                  </Table.Td>
+                  <Table.Td>
+                    {nums.length === 0 ? <Text size="xs" data-engine="none">none</Text> : nums.map((n) => (
+                      <Text key={n.what} size="xs" mb={4} data-engine={n.by}>
+                        {n.what}: {g4(n.value)}{n.unit ? ` ${n.unit}` : ""} ({n.by})
+                      </Text>
+                    ))}
+                  </Table.Td>
+                </Table.Tr>
+              );
+            })}
+          </Table.Tbody>
+        </Table>
+      </Box>
+    </Box>
+  );
+}
+
 // ---- the problems ---------------------------------------------------------------------------
 
 function Problems(): JSX.Element {
@@ -450,7 +498,11 @@ export function StagesToHardwareTool({ result }: { result?: RunResult | null } =
     blocks: stagesBlocks({
       loop: <LoopCard f={f} busy={busy} />, stage: <StageModelCard c={copies} />, count: <CountCard c={copies} />,
       diameter: <DiameterCard />, efficiency: <EfficiencyCard c={copies} />, packing: <PackingCard />, spec: <SpecCard />,
-      device: <DeviceCard />, reaction: <ReactionCard />, absorbers: <AbsorberCard />,
+      device: <><DeviceCard /><HeuristicTable id="column-type" title="Table 1. Trays, random or structured packing: which service favours which"
+        rows={COLUMN_TYPE_ROWS} runs={[CASE_NAMES.tray, CASE_NAMES.bed, CASE_NAMES.structured]} /></>,
+      reaction: <ReactionCard />,
+      absorbers: <><AbsorberCard /><HeuristicTable id="absorber-choice" title="Table 2. Contactor and solvent of an absorber"
+        rows={ABSORBER_ROWS} runs={[CASE_NAMES.absorber, CASE_NAMES.reactive, CASE_NAMES.stageAbsorber]} /></>,
       catalogue: <CatalogueCard />, film: <FilmCard />, problems: <Problems />,
     }),
   };

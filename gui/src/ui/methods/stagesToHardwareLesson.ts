@@ -19,8 +19,10 @@
   THIS FILE HOLDS SLICES A1, A2a, A2b and A3: steps 1-12, the quiz (stagesToHardwareQuiz.ts) and the problems (StagesToHardwareTool.tsx).  Steps 11 and 12 (the
   catalogue height of a stage, the controlling film) carry NAMED SLOTS for what
   engine request R9 asks (absorption factor, equivalent height, liquid-film
-  share: not in src); the two heuristic tables of the design note wait for
-  sources (S0); the tool stays `planned` until the owner's screen.
+  share: not in src); the two heuristic tables of the design note are in
+  stagesToHardwareHeuristics.ts, from the pages read in
+  docs/reviews/2026-12-21-c755-s0-sources.md; the tool stays `planned` until
+  the owner's screen.
 
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Prose carries no figure of
   a run: the tables of the tool read gui/src/case/stagesToHardwareTable.json
@@ -215,8 +217,9 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "reports it: the approach to flooding of the trays, the approach of the structured bed to its flood pressure drop, "
       + "and the liquid load and the holdup of the two beds.  The three columns separate different mixtures at different "
       + "pressures, so the page compares the way each device answers, not one against another as a verdict.",
-    note: "A table of the service each device suits, with the page of the book that says so, is not on this page: a row "
-      + "without a read page is not written.",
+    note: "The table below the run's numbers sets, for each service, what the books read say, with section and page, "
+      + "and the engine's number where one of these runs supplies it.  Where the books differ the table says so and "
+      + "chooses no side; what no page read supports is shown struck.",
     leadsTo: {
       tool: "packing-correlations",
       toolLabel: "Packings",
@@ -257,9 +260,9 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "recovery that rests on the reaction in the film, in a shorter bed, with a pressure drop of the packing alone; "
       + "ammonia in water in a stage absorber gives a recovery that the stage model alone supplies.  The table prints, for "
       + "each, the recovery, the height or stage count the case declares and the gas pressure or the pressure drop the "
-      + "case reports.  The choice among packed, tray, spray, bubble-column and venturi devices, and among water, caustic "
-      + "and amine solvents, waits for the sourced table of the design note: the page writes no row that has neither an "
-      + "engine number nor a read page.",
+      + "case reports.  The table that follows sets out the choice among packed, tray, spray, bubble-column and venturi "
+      + "devices, and among water, caustic and amine solvents, with the page of the book for every rule; only some rows "
+      + "have an engine number, because spray, bubble-column and venturi contactors are not units of these cases.",
     leadsTo: {
       tool: "kremser",
       toolLabel: "Stagewise absorption and stripping",
@@ -349,10 +352,17 @@ export const STAGES_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "waiting",
-    title: "What waits for the engine and for sources",
+    title: "What waits for the engine",
     body: "Steps 11 and 12 show an empty, named row for the absorption factor, the equivalent height and the liquid-film "
-      + "share: the engine does not print them beside the transfer coefficients (engine request R9).  The two tables of the design note, device against service and "
-      + "absorber against solvent, wait for read pages (slice S0).  The chapter stays planned until those exist.",
+      + "share: the engine does not print them beside the transfer coefficients (engine request R9).",
+  },
+  {
+    id: "table-sources",
+    title: "What the two tables of rules rest on",
+    body: "The rules of Steps 8 and 10 are paraphrases of pages read on 2026-12-21.  The pages of Kister are from a scan "
+      + "read by character recognition; the edition of the older section on gas absorption of Perry is inferred, "
+      + "the copy read being that section alone; the pages of Levenspiel are those of a later reprint; Danckwerts was not obtainable "
+      + "and is not cited for any rule.  They are rules of thumb of those books, not results of the engine.",
   },
   {
     id: "page-arithmetic",
