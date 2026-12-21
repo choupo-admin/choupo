@@ -2269,7 +2269,7 @@ operation
     }
     pressureDrop  { model SchockMiquel; }   // in-block default SchockMiquel; omit the
                                             // block for the constant dP_feed_total
-    osmotic       { model Pitzer; }         // or `vanHoff` (default)
+    osmotic       { model Pitzer; beta0 0.0765; beta1 0.2664; Cphi 0.00127; }  // the salt's coefficients are REQUIRED (these: NaCl, 25 C); or `vanHoff` (default)
     transport     solutionDiffusion;        // default | DSPM-DE | SDEM | gelPolarisation | constantRejection (below)
 
     // The FILM'S POLICY -- one block whichever way k arrives (a correlation
