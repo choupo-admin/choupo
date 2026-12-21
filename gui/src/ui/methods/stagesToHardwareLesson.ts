@@ -16,11 +16,11 @@
   DATA (tool id `stages-to-hardware`; BACKLOG C755, design
   docs/design/c733-c755-column-design-chapters.md sections 4 and 10).
 
-  THIS FILE HOLDS SLICES A1 and A2a: steps 1-10 (parts 1 and 2, the steps on the stage
-  model and on the first hardware decisions).  Steps 8-12 (the device, the
-  catalogue HETP, the controlling film, the fast reaction and the absorber's
-  solvent) are slice A2 and wait for engine request R9 and for the sourced
-  tables; the tool stays `planned` until they exist.
+  THIS FILE HOLDS SLICES A1, A2a and A2b: steps 1-12.  Steps 11 and 12 (the
+  catalogue height of a stage, the controlling film) carry NAMED SLOTS for what
+  engine request R9 asks (absorption factor, equivalent height, liquid-film
+  share: not in src); the two heuristic tables of the design note wait for
+  sources (S0); the tool stays `planned` until the owner's screen.
 
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Prose carries no figure of
   a run: the tables of the tool read gui/src/case/stagesToHardwareTable.json
@@ -258,6 +258,48 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       body: "That chapter gives the stage count of a stage absorber from the absorption factor.",
     },
   },
+  {
+    n: 11,
+    title: "Why a catalogue height of a stage is not a constant",
+    body: "A packing is sold with a height that does the work of one theoretical stage, and the number is tempting: "
+      + "multiply the stage count by it and the bed is designed.  The height of a transfer unit is a property of the "
+      + "packing, the flows and the solute; the height of a stage is that height times a factor that depends on how "
+      + "the equilibrium line lies against the operating line, so it is equal to the height of a transfer unit only "
+      + "when the two lines have the same slope.  The table shows two shipped beds of the same packing, carbon dioxide "
+      + "and ammonia in water at two liquid loads: the engine reports the height of a transfer unit, the number of "
+      + "transfer units and the liquid-to-gas ratio, and the page forms their product, which is the bed height.  The "
+      + "absorption factor and the equivalent stage height of each bed are not printed by the engine yet; the rows "
+      + "stay empty and are named, and the page forms neither.  The caustic absorber of Step 9 shows the other "
+      + "limit: with the reaction in the film no count of ideal stages describes the bed.",
+    note: "A named slot: the open engine request asks for the absorption factor and the equivalent height beside the "
+      + "transfer coefficients.  Until it is built the page shows no number for them.",
+    leadsTo: {
+      tool: "transfer-unit",
+      toolLabel: "Transfer units",
+      stepTitle: "HETP and its relation to the height of a transfer unit",
+      body: "That chapter derives the relation between the two heights.",
+    },
+  },
+  {
+    n: 12,
+    title: "Which film holds the resistance",
+    body: "In the {@two-film-model|two-film model} the resistance to transfer is the sum of that of the gas film and "
+      + "that of the liquid film, each weighted by the slope of the equilibrium line.  When one film holds most of it, "
+      + "the contactor is chosen to renew that film: a very soluble gas is controlled by the gas film and asks for a "
+      + "device with much gas-side turbulence, a sparingly soluble gas by the liquid film and asks for liquid "
+      + "surface and holdup.  The table sets the two beds of the previous step side by side: the same packing gives "
+      + "a height of a transfer unit that differs by a factor between the solutes, which is the footprint of the "
+      + "controlling film.  The share of the liquid film is not printed by the engine yet and is a named slot; the "
+      + "page does not infer it from the heights, because the height of a transfer unit also moves with the flows.",
+    note: "A named slot (the open engine request): the liquid-film share of the resistance.  The ratio of the two heights "
+      + "is shown as the page's, with the liquid-to-gas ratios beside it, and is not read as a film share.",
+    leadsTo: {
+      tool: "one-flux-many-units",
+      toolLabel: "Mass-transfer coefficients",
+      stepTitle: "Overall coefficients",
+      body: "That chapter derives the overall coefficient from the two films.",
+    },
+  },
 ];
 
 export const STAGES_LIMITS: readonly { id: string; title: string; body: string }[] = [
@@ -299,9 +341,8 @@ export const STAGES_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "waiting",
     title: "What waits for the engine and for sources",
-    body: "The step on the catalogue height of a packed bed against the absorption factor and the step on the controlling "
-      + "film wait for the engine to print the absorption factor, the equivalent height and the liquid-film share beside "
-      + "the transfer coefficients (engine request R9).  The two tables of the design note, device against service and "
+    body: "Steps 11 and 12 show an empty, named row for the absorption factor, the equivalent height and the liquid-film "
+      + "share: the engine does not print them beside the transfer coefficients (engine request R9).  The two tables of the design note, device against service and "
       + "absorber against solvent, wait for read pages (slice S0).  The chapter stays planned until those exist.",
   },
   {

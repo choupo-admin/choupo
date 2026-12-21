@@ -44,6 +44,7 @@ import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { StagesToHardwareTool, stagesBlocks } from "../src/ui/methods/StagesToHardwareTool.js";
 import { STAGES_LIMITS, STAGES_OPENING, STAGES_STEPS } from "../src/ui/methods/stagesToHardwareLesson.js";
 import {
+  R9_SLOTS, packedPair, type PackedPair,
   CASE_NAMES, caseText, deviceRows, diameterMargin, fastReaction, efficiencySpread, findBlock, golden, loopFacts, removeBlock, splitterCopy,
 } from "../src/ui/methods/stagesToHardwareFacts.js";
 
@@ -53,10 +54,12 @@ const STEADY = join(REPO, "tutorials", "steady");
 const FOLDER: Record<keyof typeof CASE_NAMES, string> = {
   splitter: "distillation", shortcut: "distillation", design: "distillation", bed: "distillation", absorber: "absorption",
   tray: "distillation", structured: "distillation", reactive: "absorption", stageAbsorber: "absorption", slowRegime: "absorption",
+  co2Water: "absorption", nh3Water: "absorption",
 };
 const UNIT: Record<keyof typeof CASE_NAMES, string> = {
   splitter: "column37", shortcut: "column", design: "column", bed: "column", absorber: "scrubber",
   tray: "column", structured: "column", reactive: "scrubber", stageAbsorber: "scrubber", slowRegime: "none",
+  co2Water: "scrubber", nh3Water: "scrubber",
 };
 const LOG = readFileSync(join(HERE, "fixtures", "stagesToHardware_process05.log.txt"), "utf8");
 const SPLITTER_DICT = readFileSync(join(STEADY, "distillation", CASE_NAMES.splitter, "system", "flowsheetDict"), "utf8");
@@ -75,15 +78,15 @@ const html = (res: RunResult | null): string => renderToStaticMarkup(
     createElement(StagesToHardwareTool as FC<{ result?: RunResult | null }>, { result: res }))));
 
 describe("(a) the chapter as data", () => {
-  it("ten steps in order, with limits and an opening, and no digit of a run in the prose", () => {
-    expect(STAGES_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  it("twelve steps in order, with limits and an opening, and no digit of a run in the prose", () => {
+    expect(STAGES_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     expect(STAGES_LIMITS.length).toBeGreaterThan(3);
     expect(STAGES_OPENING.length).toBeGreaterThan(200);
     const prose = STAGES_STEPS.map((s) => s.body + (s.note ?? "")).join(" ") + STAGES_OPENING;
     expect(prose.replace(/Step \d/g, "")).not.toMatch(/\d/);
   });
   it("the blocks follow the steps", () => {
-    const b = stagesBlocks({ loop: "a", stage: "b", count: "c", diameter: "d", efficiency: "e", packing: "f", spec: "g", device: "h", reaction: "i", absorbers: "j" });
+    const b = stagesBlocks({ loop: "a", stage: "b", count: "c", diameter: "d", efficiency: "e", packing: "f", spec: "g", device: "h", reaction: "i", absorbers: "j", catalogue: "k", film: "l" });
     expect(b.map((x) => x.title)).toEqual(STAGES_STEPS.map((s) => s.title));
   });
 });
@@ -178,8 +181,29 @@ describe("(e) one quantity, one value, and the page renders", () => {
   });
 });
 
+describe("(e2) steps 11 and 12: goldens and named slots", () => {
+  it("every row is the case's golden and the bed height equals the product the page forms", () => {
+    const [c, n] = packedPair() as [PackedPair, PackedPair];
+    expect(c.hog).toBe(expectedRow("co2Water", "H_OG_CO2_m"));
+    expect(n.hog).toBe(expectedRow("nh3Water", "H_OG_NH3_m"));
+    expect(c.lOverV).toBe(expectedRow("co2Water", "L_over_V"));
+    for (const r of [c, n]) expect(Math.abs(r.hog * r.nog - r.height) / r.height).toBeLessThan(1e-4);
+  });
+  it("the engine prints no absorption factor, equivalent height or film share: the slots stay empty", () => {
+    const src = readFileSync(join(REPO, "src/unitOperations/separation/packed/PackedAbsorber.cpp"), "utf8");
+    expect(src).not.toMatch(/HETP_equivalent|"lambda_|absorptionFactor|liquidFilmShare|resistanceShare/);
+    expect(R9_SLOTS.map((x) => x.id)).toEqual(["lambda", "hetp", "liquid-share"]);
+  });
+  it("the page shows the slots as slots, with no number", () => {
+    const out = html(null);
+    expect(out).toContain('data-card="catalogue"');
+    expect(out).toContain('data-card="film"');
+    expect(out.split('data-slot="').length - 1).toBe(3);
+  });
+});
+
 describe("(f) the wiring", () => {
-  it("the registry entry exists and is not live until steps 8-12 exist", () => {
+  it("the registry entry exists and is not live (go-live waits for the owner's screen)", () => {
     const e = METHOD_TOOLS.find((m) => m.id === "stages-to-hardware");
     expect(e).toBeDefined();
     expect(e?.status).toBe("planned");

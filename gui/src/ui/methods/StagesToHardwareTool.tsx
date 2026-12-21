@@ -40,7 +40,7 @@ import type { EngineRun } from "./originKinds.js";
 import { STAGES_LIMITS, STAGES_OPENING, STAGES_STEPS } from "./stagesToHardwareLesson.js";
 import {
   CASE_NAMES, LOOP_WITNESS, SPLITTER_WITNESS, caseText, deviceRows, diameterMargin, efficiencySpread, fastReaction, golden,
-  loopFacts, purityChange, splitterCopy, splitterRun, type CopyKind, type LoopFacts, type SplitterRun,
+  loopFacts, packedPair, R9_SLOTS, purityChange, splitterCopy, splitterRun, type CopyKind, type LoopFacts, type SplitterRun,
 } from "./stagesToHardwareFacts.js";
 
 //  the chapter's own Theory Guide section is written with slice A2; until then the link opens the
@@ -323,9 +323,61 @@ function AbsorberCard(): JSX.Element {
   );
 }
 
+function SlotRows(ids: readonly string[]): JSX.Element[] {
+  return R9_SLOTS.filter((x) => ids.includes(x.id)).map((x) => (
+    <Table.Tr key={x.id} data-number-of="slot" data-slot={x.id}>
+      <Table.Td>{x.label}</Table.Td><Table.Td style={{ textAlign: "right" }}>not printed by the engine yet</Table.Td>
+      <Table.Td></Table.Td><Table.Td>slot</Table.Td>
+    </Table.Tr>
+  ));
+}
+
+function CatalogueCard(): JSX.Element {
+  const rows = packedPair();
+  return (
+    <Box p="xs" style={CARD} data-card="catalogue">
+      <Title order={5}>Example 11. One packing, two solutes: heights of a transfer unit</Title>
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.co2Water)} /><OriginMark of="engine" run={GOLDEN(CASE_NAMES.nh3Water)} />
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.reactive)} note="the enhancement factors of the caustic absorber" />
+      {pageMark("the height of a transfer unit times the number of transfer units")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="catalogue">{HEAD}<Table.Tbody>
+          {rows.map((r) => <Row key={r.solute + "h"} what={`${r.label}: bed height`} value={g4(r.height)} unit="m" by="golden" />)}
+          {rows.map((r) => <Row key={r.solute + "g"} what={`${r.label}: height of a transfer unit`} value={g4(r.hog)} unit="m" by="golden" />)}
+          {rows.map((r) => <Row key={r.solute + "n"} what={`${r.label}: transfer units`} value={g4(r.nog)} unit="" by="golden" />)}
+          {rows.map((r) => <Row key={r.solute + "p"} what={`${r.label}: transfer units times their height`} value={g4(r.hog * r.nog)} unit="m" by="page" />)}
+          {rows.map((r) => <Row key={r.solute + "l"} what={`${r.label}: liquid-to-gas molar ratio`} value={g4(r.lOverV)} unit="" by="golden" />)}
+          <Row what="caustic absorber: enhancement factor, smallest" value={g4(golden("reactive", "E_min"))} unit="" by="golden" />
+          <Row what="caustic absorber: enhancement factor, largest" value={g4(golden("reactive", "E_max"))} unit="" by="golden" />
+          {SlotRows(["lambda", "hetp"])}
+        </Table.Tbody></Table>
+      </Box>
+    </Box>
+  );
+}
+
+function FilmCard(): JSX.Element {
+  const rows = packedPair();
+  return (
+    <Box p="xs" style={CARD} data-card="film">
+      <Title order={5}>Example 12. Which film controls: the same bed, two solutes</Title>
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.co2Water)} /><OriginMark of="engine" run={GOLDEN(CASE_NAMES.nh3Water)} />
+      {pageMark("the ratio of the two heights of a transfer unit")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="film">{HEAD}<Table.Tbody>
+          {rows.map((r) => <Row key={r.solute} what={`${r.label}: height of a transfer unit`} value={g4(r.hog)} unit="m" by="golden" />)}
+          <Row what="ratio of the two heights" value={g4(rows.length === 2 ? rows[0]!.hog / rows[1]!.hog : null)} unit="" by="page" />
+          {rows.map((r) => <Row key={r.solute + "r"} what={`${r.label}: recovery`} value={g4(r.recovery)} unit="" by="golden" />)}
+          {SlotRows(["liquid-share"])}
+        </Table.Tbody></Table>
+      </Box>
+    </Box>
+  );
+}
+
 // ---- the chapter ---------------------------------------------------------------------------
 
-export function stagesBlocks(parts: Record<"loop" | "stage" | "count" | "diameter" | "efficiency" | "packing" | "spec" | "device" | "reaction" | "absorbers", React.ReactNode>): LessonBlock[] {
+export function stagesBlocks(parts: Record<"loop" | "stage" | "count" | "diameter" | "efficiency" | "packing" | "spec" | "device" | "reaction" | "absorbers" | "catalogue" | "film", React.ReactNode>): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, node: React.ReactNode): LessonBlock =>
     ({ id, title: STAGES_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, bench(node)] });
@@ -334,6 +386,7 @@ export function stagesBlocks(parts: Record<"loop" | "stage" | "count" | "diamete
     section("diameter", 4, parts.diameter), section("efficiency", 5, parts.efficiency),
     section("packing", 6, parts.packing), section("spec", 7, parts.spec),
     section("device", 8, parts.device), section("reaction", 9, parts.reaction), section("absorbers", 10, parts.absorbers),
+    section("catalogue", 11, parts.catalogue), section("film", 12, parts.film),
   ];
 }
 
@@ -364,6 +417,7 @@ export function StagesToHardwareTool({ result }: { result?: RunResult | null } =
       loop: <LoopCard f={f} busy={busy} />, stage: <StageModelCard c={copies} />, count: <CountCard c={copies} />,
       diameter: <DiameterCard />, efficiency: <EfficiencyCard c={copies} />, packing: <PackingCard />, spec: <SpecCard />,
       device: <DeviceCard />, reaction: <ReactionCard />, absorbers: <AbsorberCard />,
+      catalogue: <CatalogueCard />, film: <FilmCard />,
     }),
   };
   return <LessonDocument tool="stages-to-hardware" doc={doc} />;

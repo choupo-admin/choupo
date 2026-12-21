@@ -60,6 +60,7 @@ path = [
   "gui/src/ui/methods/notVillainTable.json",
   "gui/src/ui/methods/utilitiesHeatTable.json",
   "gui/src/ui/methods/bjerrumDaviesRecorded.json",
+  "gui/src/ui/methods/gasLineRecorded.json",
   "gui/src/ui/methods/steamDistillationTable.json",
   "gui/src/ui/methods/packingCorrelationsTable.json",
   "gui/src/ui/methods/packingCorrelationsRuns.json",
