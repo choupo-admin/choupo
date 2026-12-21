@@ -338,7 +338,7 @@ export const SYSTEM_LIMITS: readonly { id: string; title: string; body: string }
     id: "equilibrium-states",
     title: "Equilibrium states",
     body: "Each stream is in an equilibrium state.  The wet exhaust of the turbine is equilibrium wet "
-      + "steam; the loss of stage efficiency with moisture and the supersaturation of a real expansion "
+      + "steam; the loss of {@stage-efficiency|stage efficiency} with moisture and the supersaturation of a real expansion "
       + "are not in the run.",
   },
   {

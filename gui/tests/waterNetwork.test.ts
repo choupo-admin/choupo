@@ -84,12 +84,12 @@ describe("the engine rows beside the target", () => {
 
 describe("the chapter", () => {
   const tool = METHOD_TOOLS.find((t) => t.id === "water-network")!;
-  it("is planned and its theory label is declared", () => {
-    expect(tool.status).toBe("planned");
+  it("is live and its theory label is declared", () => {
+    expect(tool.status).toBe("live");
     expect(tool.theory).toBe("sec:water-network");
   });
   it("quiz keys follow the rows", () => {
-    expect(WATER_QUIZ.length).toBe(3);
+    expect(WATER_QUIZ.length).toBe(4);
     expect(WATER_QUIZ[0]!.options[WATER_QUIZ[0]!.correct]).toBe("30 kmol/h");
     const op = TARGET.operations[1]!;
     expect(op.limitingFlow).toBeCloseTo(30, 9);

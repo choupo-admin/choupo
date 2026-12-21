@@ -47,7 +47,7 @@ export const MACHINE_STEPS: readonly LessonStep[] = [
     title: "A chain of stages at an equal pressure ratio",
     defines: [
       { id: "stage-pressure-ratio", name: "Pressure ratio of a stage",
-        terms: ["pressure ratio of a stage", "stage pressure ratio", "equal pressure ratio"] },
+        terms: ["pressure ratio of a stage", "stage pressure ratio"] },
     ],
     body: "The pressure ratio of a stage is its outlet pressure over its inlet pressure, and a machine split into stages of "
       + "equal pressure ratio gives every stage the same one: the outlet pressure of a "
@@ -69,7 +69,7 @@ export const MACHINE_STEPS: readonly LessonStep[] = [
   {
     n: 2,
     title: "The path of the gas on the enthalpy-entropy plane",
-    body: "Every station has a specific enthalpy and a specific entropy, both rows of the run in kilojoules per kilogram "
+    body: "Every station has a specific enthalpy and a specific {@entropy|entropy}, both rows of the run in kilojoules per kilogram "
       + "(the enthalpy datum is the elements').  Joining the stations gives the path of the gas.  A compressor "
       + "stage raises the entropy a little: the line leans to the right as it climbs, and the "
       + "{@entropy-generation|entropy generated} is the engine's own second-law row.  In a turbine the entropy rises along each stage too, while the enthalpy falls.  With more stages the steps are "
@@ -82,9 +82,9 @@ export const MACHINE_STEPS: readonly LessonStep[] = [
     title: "The machine against its stage",
     defines: [
       { id: "stage-efficiency", name: "Stage efficiency",
-        terms: ["stage efficiency", "efficiency of a stage"] },
+        terms: ["isentropic stage efficiency", "stage isentropic efficiency"] },
       { id: "overall-machine-efficiency", name: "Overall efficiency of a machine",
-        terms: ["overall efficiency", "overall isentropic efficiency"] },
+        terms: ["overall isentropic efficiency", "overall efficiency of a machine", "overall efficiency of a compressor", "overall efficiency of a turbine"] },
     ],
     body: "The stage efficiency is the isentropic efficiency of one stage: the work of the ideal stage over the work of the "
       + "real one for a compressor, and the real work over the ideal for a turbine; the case declares it and every stage of "
@@ -126,7 +126,7 @@ export const MACHINE_STEPS: readonly LessonStep[] = [
       { sym: "\\dot W_\\mathrm{chain}", means: "Shaft work of the whole chain.", unit: "kW" },
       { sym: "\\dot W_k", means: "Shaft work of stage k, a unit row of the run.", unit: "kW" },
     ],
-    note: "The total of the chain is the page's sum of the stage rows; the engine's own energy residual of the case "
+    note: "The total of the chain is the page's sum of the stage rows; the engine's own energy {@residual|residual} of the case "
       + "is shown beside it and is not a second value of the total.",
   },
   {

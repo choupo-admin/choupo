@@ -310,7 +310,7 @@ A_\mathrm{r} = \frac{Q_\mathrm{reb}}{U_\mathrm{r}\,\Delta T_\mathrm{lm,r}}
       + "parameter, which Fair published as a chart against the flow parameter and the tray "
       + "spacing; the engine evaluates the algebraic fit of that chart by Lygeros and "
       + "Magoulas (TrayHydraulics.H). The velocity is referred to the net area, the tower "
-      + "cross-section less one downcomer. In design mode (the case declares no diameter) "
+      + "cross-section less one downcomer. In {@design-and-rating|design mode} (the case declares no diameter) "
       + "each tray is given the net area that puts it at the declared fraction of its "
       + "flooding velocity, and the widest tray sets the tower, which is built straight. "
       + "The hydraulics are a rating of the converged profile: the stage equations are "

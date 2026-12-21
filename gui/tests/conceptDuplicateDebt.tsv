@@ -3,7 +3,7 @@
 # kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
 # D1 (8)
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
-# D2 (48)
+# D2 (49)
 fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
 four-ways-mixture	nrtl-record-of-the-pair	nrtl	D2	restated	no	the chapter evaluates four models on one record with the home's tau, G and ln gamma; marked
 four-ways-mixture	unifac-on-the-pair	unifac	D2	restated	no	one line, ln gamma = combinatorial + residual, the chapter compares four models with it; marked
@@ -56,3 +56,4 @@ solvent-screen	distance-and-relative-energy-difference	hansen-distance	D2	restat
 solvent-screen	distance-and-relative-energy-difference	relative-energy-difference	D2	restated	no	RED is the ranking variable of every table of the screen; marked (C720 8.9)
 solvent-screen	blends-of-two-and-three-solvents	hansen-blend-average	D2	restated	no	the average is the relation the engine's blend scan applies on its grid of volume fractions; the derivation stays in the home; marked (C720 8.9)
 kremser	operating-line-of-the-absorber	mole-ratio	D2	restated	yes	the definitions stand beside the textbook operating line in mole ratios, which the section sets against the engine's total-flow form (L_over_V 150/100 against 150/90); held by the chapter's own test; marked (C720 8.9)
+stages-to-hardware	packing-instead-of-trays-a-height-and-a-diameter	effective-interfacial-area	D2	other-equation	no	Z = H_OG N_OG is the height of a bed from transfer units; the packing home prints it beside the two-film sum, and it is not the effective area

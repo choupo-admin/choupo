@@ -167,9 +167,9 @@ describe("(f) the quiz and the problems (S2b)", () => {
 });
 
 describe("(e) the wiring", () => {
-  it("the registry entry exists and is not live", () => {
+  it("the registry entry exists and is live", () => {
     const e = METHOD_TOOLS.find((m) => m.id === "machine-stages");
     expect(e).toBeDefined();
-    expect(e?.status).toBe("planned");
+    expect(e?.status).toBe("live");
   });
 });

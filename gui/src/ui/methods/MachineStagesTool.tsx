@@ -15,7 +15,7 @@
 /*---------------------------------------------------------------------------*\
   MachineStagesTool -- the chapter "Turbine and compressor, stage by stage"
   (tool id `machine-stages`; BACKLOG C1004, slices S2a, S2b and S3: the glass scene above the strip, status
-  planned; S2b adds the quiz, the problems and the homes), in the handbook form (lessonDocument.tsx).
+  live since 2026-12-21; S2b adds the quiz, the problems and the homes), in the handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: split a compressor and a turbine into stages of
   equal ratio and read what the stages do to the efficiency of the whole, to

@@ -62,18 +62,18 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
     ],
     body: "A steam generator heats water in three stages.  The economiser warms the feedwater up to a few kelvin below boiling, "
       + "the evaporator section boils it at the pressure of the drum, and the superheater heats the dry steam above its "
-      + "saturation temperature.  Each is one phaseChanger unit of the engine with one outlet condition (an approach to "
+      + "{@saturation|saturation temperature}.  Each is one phaseChanger unit of the engine with one outlet condition (an approach to "
       + "saturation, the saturated vapour, a steam temperature), and its duty is a RESULT, split by the engine into a latent "
       + "and a sensible part.  The gas gives the heat through three heater units on heat wires, in the order superheater, "
-      + "evaporator, economiser.  The duty of the evaporator section is larger than its latent heat by the few kelvin of "
+      + "evaporator, economiser.  The duty of the evaporator section is larger than its {@latent-heat|latent heat} by the few kelvin of "
       + "sensible heating the economiser's approach leaves to it: the latent heat is the row Q_latent_kW, not the row Q_kW.",
-    formula: String.raw`Q_k = \dot n\,(h_{k,\mathrm{out}} - h_{k,\mathrm{in}}), \qquad Q_\mathrm{ev} = Q_\mathrm{lat} + Q_\mathrm{sens}`,
+    formula: String.raw`\dot Q_k = \dot n\,(h_{k,\mathrm{out}} - h_{k,\mathrm{in}}), \qquad \dot Q_\mathrm{ev} = \dot Q_\mathrm{lat} + \dot Q_\mathrm{sens}`,
     where: [
-      { sym: "Q_k", means: "Duty of water section k (economiser, evaporator, superheater).", unit: "kW" },
+      { sym: "\\dot Q_k", means: "Duty of water section k (economiser, evaporator, superheater).", unit: "kW" },
       { sym: "\\dot n", means: "Molar flow of the water through the sections, the same in all three.", unit: "kmol/s" },
       { sym: "h_{k,\\mathrm{out}}, h_{k,\\mathrm{in}}", means: "Molar enthalpy of the water leaving and entering section k, on the steam tables' own datum.", unit: "J/mol" },
-      { sym: "Q_\\mathrm{ev}", means: "Duty of the evaporator section.", unit: "kW" },
-      { sym: "Q_\\mathrm{lat}, Q_\\mathrm{sens}", means: "Latent and sensible parts of the evaporator's duty, two rows the engine prints.", unit: "kW" },
+      { sym: "\\dot Q_\\mathrm{ev}", means: "Duty of the evaporator section.", unit: "kW" },
+      { sym: "\\dot Q_\\mathrm{lat}, \\dot Q_\\mathrm{sens}", means: "Latent and sensible parts of the evaporator's duty, two rows the engine prints.", unit: "kW" },
     ],
     note: "The gas flow is the knob: the water side is fixed by the case (its pressure, its feedwater temperature and its steam "
       + "temperature), so the three water duties do not move when the gas flow does; the gas temperatures do.",
@@ -87,10 +87,10 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       + "the total, the gap between the gas leaving the evaporator section and the saturation temperature of the drum, and the "
       + "stack temperature.  The shares do not depend on the gas flow, because the water side is fixed.  The gap and the stack "
       + "temperature rise with the gas flow: more gas carries more heat than the water takes, and leaves hotter.",
-    formula: String.raw`s_k = \frac{Q_k}{\sum_j Q_j}, \qquad \Delta T_\mathrm{b} = T_\mathrm{gas,ev} - T_\mathrm{sat}`,
+    formula: String.raw`s_k = \frac{\dot Q_k}{\sum_j \dot Q_j}, \qquad \Delta T_\mathrm{b} = T_\mathrm{gas,ev} - T_\mathrm{sat}`,
     where: [
       { sym: "s_k", means: "Share of water section k in the total duty of the three.", unit: "-" },
-      { sym: "Q_k, Q_j", means: "Duty of a water section, a unit row of the run.", unit: "kW" },
+      { sym: "\\dot Q_k, \\dot Q_j", means: "Duty of a water section, a unit row of the run.", unit: "kW" },
       { sym: "\\Delta T_\\mathrm{b}", means: "Gap at the start of boiling: the gas leaving the evaporator section against the saturation temperature of the drum.", unit: "K" },
       { sym: "T_\\mathrm{gas,ev}", means: "Temperature of the gas leaving the evaporator section.", unit: "K" },
       { sym: "T_\\mathrm{sat}", means: "Saturation temperature of the water at the drum pressure.", unit: "K" },
@@ -132,13 +132,13 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       + "carries.  The three bars show which resistance is the largest, and the engine prints its own code for the controlling "
       + "one: at the shipped coolant coefficient the coolant side controls, the condensing film is the second and the wall the "
       + "third, the opposite of what a lesson on condensation usually dwells on.",
-    formula: String.raw`U = \frac{1}{R_\mathrm{film} + R_\mathrm{wall} + R_\mathrm{cool}}, \qquad Q = U\,A\,(T_\mathrm{sat} - T_\mathrm{c})`,
+    formula: String.raw`U = \frac{1}{R_\mathrm{film} + R_\mathrm{wall} + R_\mathrm{cool}}, \qquad \dot Q = U\,A\,(T_\mathrm{sat} - T_\mathrm{c})`,
     where: [
-      { sym: "U", means: "Overall heat-transfer coefficient, referred to the outside area of the tubes.", unit: "W/(m2 K)" },
+      { sym: "U", means: "{@overall-heat-transfer-coefficient|Overall heat-transfer coefficient}, referred to the outside area of the tubes.", unit: "W/(m2 K)" },
       { sym: "R_\\mathrm{film}", means: "Resistance of the condensing film, the reciprocal of the film coefficient.", unit: "m2 K/W" },
       { sym: "R_\\mathrm{wall}", means: "Resistance of the tube wall.", unit: "m2 K/W" },
       { sym: "R_\\mathrm{cool}", means: "Resistance of the cooling-water film.", unit: "m2 K/W" },
-      { sym: "Q", means: "Duty of the condenser, the engine's cross-check row computed from the product.", unit: "W" },
+      { sym: "\\dot Q", means: "Duty of the condenser, the engine's cross-check row computed from the product.", unit: "W" },
       { sym: "A", means: "Outside area of the bundle, the engine's row.", unit: "m2" },
       { sym: "T_\\mathrm{sat}", means: "Saturation temperature of the steam at the condenser pressure.", unit: "K" },
       { sym: "T_\\mathrm{c}", means: "Inlet temperature of the cooling water, the case's input.", unit: "K" },
@@ -156,20 +156,20 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       + "feedback is outside the chapter.  Colder water than the shipped one is a stop: the geometry would then demand more "
       + "heat than the feed holds, and the engine says so in a sentence that names the area that already exhausts the steam.  "
       + "The page prints the sentence as the engine wrote it.",
-    formula: String.raw`\varphi = \frac{|Q|}{Q_\mathrm{cap}}`,
+    formula: String.raw`\varphi = \frac{|\dot Q|}{\dot Q_\mathrm{cap}}`,
     where: [
       { sym: "\\varphi", means: "Share of the feed's latent capacity that the bundle removes; one means all of the feed condensed.", unit: "-" },
-      { sym: "Q", means: "Duty of the condenser, a unit row of the run.", unit: "kW" },
-      { sym: "Q_\\mathrm{cap}", means: "Duty that condensing the whole feed to saturated liquid would take, the engine's capacity row.", unit: "kW" },
+      { sym: "\\dot Q", means: "Duty of the condenser, a unit row of the run.", unit: "kW" },
+      { sym: "\\dot Q_\\mathrm{cap}", means: "Duty that condensing the whole feed to saturated liquid would take, the engine's capacity row.", unit: "kW" },
     ],
   },
   {
     n: 7,
     title: "Air in the steam and the air-cooling zone",
     defines: [
-      { id: "air-blanketing", name: "Air blanketing", terms: ["air blanketing", "non-condensable gas", "non-condensable"] },
+      { id: "air-blanketing", name: "Air blanketing", terms: ["air blanketing"] },
     ],
-    body: "Air that leaks into the vacuum does not condense.  It collects in front of the tubes, where it dilutes the steam and "
+    body: "Air that leaks into the vacuum does not condense.  Air blanketing is the covering of the condenser tubes by that air, which stands between the steam and the cold surface.  It collects in front of the tubes, where it dilutes the steam and "
       + "blankets the surface, and it can leave only with steam.  The engine's flowsheet of the case has two zones: a main "
       + "zone on an outlet temperature and a flash that makes the hotwell and the vent, then a colder air-cooling zone that only the "
       + "vent crosses, with its own flash that makes the drain and the vent that leaves.  The vent carries all of the air.  What "
@@ -203,7 +203,7 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       { sym: "x_i", means: "Mole fraction of gas i dissolved in the water, a composition row of the run.", unit: "-" },
       { sym: "y_i", means: "Mole fraction of gas i in the gas phase of the same flash, a composition row of the run.", unit: "-" },
       { sym: "P", means: "Pressure of the flash.", unit: "Pa" },
-      { sym: "H_i(T)", means: "Henry constant of gas i in water at the temperature of the flash, the catalogue record's van 't Hoff law.", unit: "Pa" },
+      { sym: "H_i(T)", means: "{@henry-law|Henry constant} of gas i in water at the temperature of the flash, the catalogue record's {@vant-hoff-equation|van 't Hoff} law.", unit: "Pa" },
     ],
     note: "A flow of dissolved oxygen is a stream row; the micrograms per kilogram are the generator's division and appear "
       + "on recorded rows only.",
@@ -237,7 +237,7 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "deaerator-vent", name: "Deaerator vent", terms: ["deaerator vent"] },
     ],
-    body: "The vent is the gas that leaves the flash with the steam that did not condense.  More steam into the mixer means a "
+    body: "The deaerator vent is the gas that leaves the flash with the steam that did not condense.  More steam into the mixer means a "
       + "larger vent, and the gases leave in proportion to it, so the residual oxygen of the water falls as the vent grows.  "
       + "The recorded steam flows show the lesson the engine proves: the product of the residual and the vent flow is the "
       + "same along the rows to a fraction of a per cent, so halving the residual costs about twice the vent.  The residual is "
@@ -254,7 +254,7 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
   {
     n: 11,
     title: "What the engine held on each of the four cases",
-    body: "Each case is a flowsheet whose closures the engine reports: mass, elements, energy, the second law and the exergy "
+    body: "Each case is a flowsheet whose closures the engine reports: mass, elements, energy, the second law and the {@exergy|exergy} "
       + "ledger.  The table lists the verdict of each law on each case from the recorded run.  Three cases hold every "
       + "law.  The deaerator's energy verdict is NOT_JUDGED by construction: neither the mixer nor the adiabatic flash declares "
       + "a duty, so the engine forms its energy verdict from the global energy boundary alone and prints NOT_JUDGED for the units.  "

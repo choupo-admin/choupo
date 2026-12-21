@@ -285,7 +285,7 @@ function ReactionCard(): JSX.Element {
   const f = fastReaction();
   return (
     <Box p="xs" style={CARD} data-card="reaction">
-      <Title order={5}>Example 9. Hatta number and enhancement in a caustic absorber</Title>
+      <Title order={5}>Example 9. Film reaction and enhancement in a caustic absorber</Title>
       <OriginMark of="engine" run={GOLDEN(CASE_NAMES.reactive)} />
       {pageMark("enhancement factor over Hatta number at the same place of the bed")}
       <Box style={SCROLL}>

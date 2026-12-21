@@ -184,7 +184,7 @@ export const CONTACT_STEPS: readonly LessonStep[] = [
     title: "Variants and the chapters that treat them",
     body: "The balances of the sections above do not depend on the variant.  What changes is the equilibrium "
       + "line, the way the contact is made and the computation that turns the lines into a size.  In "
-      + "physical absorption the solute dissolves and the equilibrium is Henry's law.  In chemical absorption "
+      + "{@physical-and-chemical-absorption|physical absorption} the solute dissolves and the equilibrium is Henry's law.  In chemical absorption "
       + "the solute reacts in the liquid, the dissolved solute is held as a product, the equilibrium line "
       + "lies far below that of physical dissolution, and the rate is raised by an {@enhancement-factor|enhancement factor}.  "
       + "Stripping is the same system with the transfer reversed.  Liquid-liquid extraction replaces the "

@@ -22,8 +22,8 @@
 
   EVERY NUMBER is read through waterNetworkFacts.ts: golden rows of
   optim20_water_network_reuse (origin: engine) and the ARITHMETIC OF THE
-  TARGET of the same declared numbers (origin: page).  NOT LIVE: status
-  `planned` until the architect has seen the page.
+  TARGET of the same declared numbers (origin: page).  Status
+  `live` since 2026-12-21.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
@@ -42,10 +42,10 @@ export const WATER_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "A water-using operation with a fixed load",
     defines: [
-      { id: "fixed-load-operation", name: "fixed-load operation",
+      { id: "fixed-load-operation", name: "Fixed-load operation",
         terms: ["fixed-load operation", "fixed-load operations", "fixed contaminant load"] },
     ],
-    body: "A water-using operation takes water in, adds a contaminant of fixed mass flow and sends the water out.  "
+    body: "A fixed-load operation is a water-using operation that picks up a contaminant at a fixed mass flow.  A water-using operation takes water in, adds a contaminant of fixed mass flow and sends the water out.  "
       + `In the case ${CASE} each of the three operations is a mixer of its water inlet with a NAMED load stream of pure phenol, so the contaminant it adds is a stream with a golden flow and the mass balance of the whole network closes without an assumption hidden in a unit.  `
       + "With a limit on the contaminant at the inlet and at the outlet, the operation needs at least its load divided by the span between the two limits: its limiting water flow.  "
       + `The three limiting flows are ${TARGET.operations.map((o) => `${o.name} ${g4(o.limitingFlow)}`).join(", ")} kmol/h, ${g4(TARGET.noReuseFresh)} kmol/h of fresh water in all when no operation reuses another's outlet.`,
@@ -61,7 +61,7 @@ export const WATER_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "The least fresh water: concentration intervals and the pinch",
     defines: [
-      { id: "water-pinch", name: "water pinch",
+      { id: "water-pinch", name: "Water pinch",
         terms: ["water pinch", "freshwater target", "fresh-water target", "limiting composite"] },
     ],
     body: "Cut the concentration axis at every limit.  In each interval the operations that span it share their load in proportion to its width (the limiting composite curve), and the running total of the load below a concentration C is the load that fresh water, entering clean, must have carried away by the time it reaches C.  "
@@ -80,9 +80,9 @@ export const WATER_STEPS: readonly LessonStep[] = [
     title: "A network that reaches the target",
     body: `The engine's sequential quadratic programme minimises the two fresh flows of the network of ${CASE} with the outlet limits and the inlet limit of B as constraints, and converges with its KKT certificate.  `
       + `The golden fresh water is ${g6(engineFresh())} kmol/h, ${g4(Math.abs(engineVersusTarget()) * 100)} % ${engineVersusTarget() < 0 ? "below" : "above"} the target: the engine's mole fraction is the load over flow plus load, the target's over the flow, and the difference is the load's share of the stream.  `
-      + "The outlet of A is split between B and C, the outlet limits of A, B and C are the active constraints, and the inlet limit of B is slack.  "
+      + "The outlet of A is split between B and C, the outlet limits of A, B and C are the {@active-constraint|active constraints}, and the inlet limit of B is slack.  "
       + `The mole balance by the golden rows closes: ${g6(networkBalance().inflow)} kmol/h in, ${g6(networkBalance().outflow)} kmol/h out.`,
-    note: "The balance at a mixer fed by streams of unknown flow and unknown concentration is bilinear, the same term as in the {@bilinear-term|bilinear term} of the pooling problem; the engine's answer is a local one.",
+    note: "The balance at a mixer fed by streams of unknown flow and unknown concentration is bilinear, the same term as in the {@bilinear-term|bilinear term} of the {@pooling-problem|pooling problem}; the engine's answer is a local one.",
   },
   {
     n: 4,
@@ -97,7 +97,7 @@ export const WATER_LIMITS: readonly LessonLimit[] = [
   { id: "target-is-page-arithmetic", title: "The target is the page's arithmetic",
     body: `The interval table is mathematics on the numbers the case declares, computed by ${GENERATOR} and recomputed by a second route in the test.  The engine prints no water target.` },
   { id: "reuse-only", title: "Reuse only",
-    body: "The case and the chapter carry reuse between operations; a regeneration unit with a declared recovery on a liquid stream is request E10 of C1012." },
+    body: "The case and the chapter carry reuse between operations; a regeneration unit with a declared {@recovery|recovery} on a liquid stream is request E10 of C1012." },
   { id: "one-contaminant", title: "One contaminant, fixed loads",
     body: "Three operations, one contaminant, loads independent of the concentration, fresh water at zero, one instance of Choupo's own; no published instance is used." },
   { id: "local-answer", title: "A local answer",
@@ -111,6 +111,15 @@ export const WATER_QUIZ: readonly QuizQuestion[] = [
     options: ["10 kmol/h", "30 kmol/h", "20 kmol/h", "45 kmol/h"],
     correct: 1,
     feedback: "The load over the span of the limits: 0.0030 / 100e-6 = 30 kmol/h.",
+    steps: [1],
+    origins: ["page"],
+  },
+  {
+    id: "q-water-noreuse",
+    q: "Each operation takes its limiting flow from the fresh-water supply and no outlet is reused.  How much fresh water does the network take?",
+    options: [`${g4(TARGET.targetFresh)} kmol/h`, `${g4(savedAgainstNoReuse())} kmol/h`, `${g4(TARGET.noReuseFresh)} kmol/h`, `${g4(TARGET.noReuseFresh + TARGET.targetFresh)} kmol/h`],
+    correct: 2,
+    feedback: `Without reuse the fresh water is the sum of the limiting flows of the operations, ${g4(TARGET.noReuseFresh)} kmol/h.`,
     steps: [1],
     origins: ["page"],
   },
