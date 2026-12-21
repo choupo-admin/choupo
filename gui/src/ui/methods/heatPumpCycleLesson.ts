@@ -307,11 +307,11 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "temperatures measures how close the run comes to the bound.  Ammonia appears twice, on its reference equation and on the "
       + "cubic equation used for every other fluid: the difference of those two rows is the measured size of the bias of the cubic, "
       + "and a difference between fluids smaller than that bias is read as equal.",
-    formula: String.raw`\mathrm{COP}_\mathrm{h} = \frac{Q_\mathrm{h}}{W}, \qquad \phi = \frac{\mathrm{COP}_\mathrm{h}}{T_\mathrm{h}/(T_\mathrm{h}-T_\mathrm{c})}`,
+    formula: String.raw`\mathrm{COP}_\mathrm{h} = \frac{\dot Q_\mathrm{h}}{\dot W}, \qquad \phi = \frac{\mathrm{COP}_\mathrm{h}}{T_\mathrm{h}/(T_\mathrm{h}-T_\mathrm{c})}`,
     where: [
       { sym: "\\mathrm{COP}_\\mathrm{h}", means: "Coefficient of performance of heating.", unit: "-" },
-      { sym: "Q_\\mathrm{h}", means: "Heat delivered by the fluid at the hot end.", unit: "kW" },
-      { sym: "W", means: "Shaft work of the compressor.", unit: "kW" },
+      { sym: "\\dot Q_\\mathrm{h}", means: "Heat delivered by the fluid at the hot end.", unit: "kW" },
+      { sym: "\\dot W", means: "Shaft work of the compressor.", unit: "kW" },
       { sym: "\\phi", means: "Share of the Carnot value reached.", unit: "-" },
       { sym: "T_\\mathrm{h}", means: "Temperature at which the heat is delivered.", unit: "K" },
       { sym: "T_\\mathrm{c}", means: "Temperature of evaporation.", unit: "K" },
