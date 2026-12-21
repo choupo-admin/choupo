@@ -93,9 +93,10 @@ namespace electrolyte { class AqueousActivity; }
 
 namespace edCell {
 
-//- kg/mol.  The molality closure both units use (and the one IonExchanger
-//  uses): a channel's molality is n_ion / (n_water * MW_WATER_KG).
-constexpr scalar MW_WATER_KG = 0.0180153;
+//  The molality closure both units use (and the one IonExchanger uses): a
+//  channel's molality is n_ion / (n_water * M_w), M_w [kg/mol] the water
+//  component's own record (thermo.comp(iWater).MW() * 1e-3), never a typed
+//  constant.
 
 //- The liquid density of a channel's solution [kg/m3], asked of the one door
 //  (DEV.md 4c C421) at (T, P, the mole fractions z, every component).  A

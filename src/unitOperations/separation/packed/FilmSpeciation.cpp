@@ -119,12 +119,14 @@ scalar FilmTableau::chargeOfSource(std::size_t step) const
 }
 
 FilmSpeciation::FilmSpeciation(const SpeciationSolver& master,
-                               std::vector<KineticStep> steps)
+                               std::vector<KineticStep> steps,
+                               scalar solventMW)
 :
     model_(master.activity().modelName()),
     set_(master.set()),
     density_(master.solventDensities()),
-    steps_(std::move(steps))
+    steps_(std::move(steps)),
+    solventMW_(solventMW)
 {
     if (master.restricted())
     {
@@ -475,9 +477,9 @@ scalar FilmSpeciation::omega(std::size_t k, const SpeciationResult& node,
 
 scalar FilmSpeciation::concentration(const SpeciationResult& node,
                                      const std::string& species,
-                                     scalar kgwPerM3)
+                                     scalar kgwPerM3) const
 {
-    if (species == "H2O") return kgwPerM3 / 18.01528e-3;
+    if (species == "H2O") return kgwPerM3 / solventMW_;
     const SpeciesRow* r = row(node, species);
     return (r ? r->molality : 0.0) * kgwPerM3;
 }

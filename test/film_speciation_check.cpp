@@ -215,7 +215,7 @@ try
             repo / "tutorials/steady/flash/flash09_nh3_water_reactive");
         const auto* eng = p.reactiveEngine();
         if (!eng) throw std::runtime_error("flash09: no reactive engine");
-        packed::FilmSpeciation film(eng->speciation(), {});
+        packed::FilmSpeciation film(eng->speciation(), {}, p.comp(idx(p, "water")).MW() * 1.0e-3);
         for (double mNH3 : { 0.01, 0.5, 2.0 })
         {
             sVector n(p.components().size(), 0.0);
@@ -234,7 +234,7 @@ try
 
         //  nothing held: the twin
         {
-            packed::FilmSpeciation film(eng->speciation(), {});
+            packed::FilmSpeciation film(eng->speciation(), {}, p.comp(idx(p, "water")).MW() * 1.0e-3);
             for (double m : { 0.1, 1.0 })
                 for (double f : { 0.05, 0.45 })
                 {
@@ -251,7 +251,8 @@ try
 
         //  CO2aq-formation held
         packed::FilmSpeciation film(eng->speciation(),
-                                    { packed::KineticStep::co2Hydroxide() });
+                                    { packed::KineticStep::co2Hydroxide() },
+                                    p.comp(idx(p, "water")).MW() * 1.0e-3);
         bool tableauDone = false;
         for (double m : { 0.1, 1.0 })
             for (double f : { 0.05, 0.45 })
@@ -328,7 +329,8 @@ try
             packed::KineticStep bad = packed::KineticStep::co2Hydroxide();
             bad.heldRecord = "MEACOO-formation";
             packed::FilmSpeciation f2(eng->speciation(),
-                { packed::KineticStep::co2Hydroxide(), bad });
+                { packed::KineticStep::co2Hydroxide(), bad },
+                p.comp(idx(p, "water")).MW() * 1.0e-3);
         }
         catch (const std::exception& e)
         {

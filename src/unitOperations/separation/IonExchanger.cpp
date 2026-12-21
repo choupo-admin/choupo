@@ -45,8 +45,6 @@ namespace Choupo {
 
 namespace {
 
-constexpr scalar MW_WATER_KG = 0.0180153;     // kg/mol (for the molality closure)
-
 // CaCO3-equivalent hardness [mg/L as CaCO3] from Ca + Mg molalities (mol/kg ~
 // mol/L at rho ~ 1).  Shared definition with the Exchange beaker op.
 scalar hardnessAsCaCO3(scalar m_Ca, scalar m_Mg)
@@ -123,6 +121,9 @@ int IonExchanger::solve(const DictPtr& dict,
     //  The aqueous carrier from its ONE home (the contract made sure it is fed).
     const std::size_t iWater = thermo.aqueousSolventIndex();
     const scalar z_water = z_in[iWater];
+    //  The solvent's molar mass [kg/mol] for the molality closure, read from
+    //  its component record (the unit holds no substance constant).
+    const scalar MW_water_kg = thermo.comp(iWater).MW() * 1.0e-3;
 
     // ---- operation{} : HARDWARE in -------------------------------------
     auto opDict = dict->subDict("operation");
@@ -156,7 +157,7 @@ int IonExchanger::solve(const DictPtr& dict,
     // totals [mol/kg water] from the inlet mole fractions: for component i,
     //   m_i = (z_i / z_water) / MW_water[kg/mol].
     electrolyte::SpeciationInput in;
-    const scalar molesWaterPerKg = 1.0 / MW_WATER_KG;          // mol H2O / kg
+    const scalar molesWaterPerKg = 1.0 / MW_water_kg;          // mol H2O / kg
     for (std::size_t i = 0; i < Ncomp; ++i)
     {
         if (i == iWater) continue;
@@ -315,7 +316,7 @@ int IonExchanger::solve(const DictPtr& dict,
     //  Equivalent for equivalent: sum z_i n_i is held equal on the two
     //  streams (the charge balance of the exchange), refused above 1e-6.
     {
-        const scalar kgWater_s = F_in * z_water * (MW_WATER_KG * 1.0e3);   // kg/s
+        const scalar kgWater_s = F_in * z_water * (MW_water_kg * 1.0e3);   // kg/s
         sVector nTaken(Ncomp, 0.0), nReleased(Ncomp, 0.0);
         scalar eqTaken = 0.0, eqReleased = 0.0;
         for (std::size_t i = 0; i < Ncomp; ++i)

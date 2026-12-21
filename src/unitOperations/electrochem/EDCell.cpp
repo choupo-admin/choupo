@@ -165,7 +165,7 @@ ChannelState buildChannel(const std::string& who,
     if (z_water <= 0.0)
         throw std::runtime_error(who + ": a channel feed has no "
             "water -- electrodialysis needs an aqueous carrier (water component)");
-    const scalar molesWaterPerKg = 1.0 / MW_WATER_KG;
+    const scalar molesWaterPerKg = 1.0 / (thermo.comp(iWater).MW() * 1.0e-3);   // the record's M_w
 
     ChannelState ch;
     for (std::size_t i = 0; i < thermo.n(); ++i)
