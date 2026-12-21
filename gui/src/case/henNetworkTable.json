@@ -1,0 +1,297 @@
+{
+  "cases": {
+    "hen01_four_stream_mer": {
+      "energyClosure": "HOLDS",
+      "exchangers": [
+        {
+          "Q_kW": 124.989960014,
+          "T_cold_in": 293.15,
+          "T_cold_out": 343.149999998,
+          "T_hot_in": 363.15,
+          "T_hot_out": 333.150000001,
+          "U": 500.0,
+          "area": 8.66251407107,
+          "dT_min_segments": 20.0000000019,
+          "in": [
+            "h2b",
+            "c1In"
+          ],
+          "name": "recH2C1",
+          "out": [
+            "h2bOut",
+            "c1a"
+          ],
+          "type": "heatExchanger"
+        },
+        {
+          "Q_kW": 119.983365446,
+          "T_cold_in": 343.149999998,
+          "T_cold_out": 391.148833638,
+          "T_hot_in": 423.15,
+          "T_hot_out": 363.149999999,
+          "U": 500.0,
+          "area": 9.39591524233,
+          "dT_min_segments": 20.0000000005,
+          "in": [
+            "h1In",
+            "c1a"
+          ],
+          "name": "recH1C1",
+          "out": [
+            "h1a",
+            "c1b"
+          ],
+          "type": "heatExchanger"
+        },
+        {
+          "Q_kW": 19.9978681761,
+          "T_cold_in": 298.15,
+          "T_cold_out": 304.816428285,
+          "T_hot_in": 363.149999999,
+          "T_hot_out": 353.149999999,
+          "U": 500.0,
+          "area": 0.70599962126,
+          "dT_min_segments": 54.9999999988,
+          "in": [
+            "h1a",
+            "c2In"
+          ],
+          "name": "recH1C2",
+          "out": [
+            "h1b",
+            "c2a"
+          ],
+          "type": "heatExchanger"
+        },
+        {
+          "Q_kW": 114.986194653,
+          "T_cold_in": 304.816428285,
+          "T_cold_out": 343.148363972,
+          "T_hot_in": 363.15,
+          "T_hot_out": 333.15,
+          "U": 500.0,
+          "area": 9.6104376396,
+          "dT_min_segments": 20.0016360281,
+          "in": [
+            "h2a",
+            "c2a"
+          ],
+          "name": "recH2C2",
+          "out": [
+            "h2aOut",
+            "c2b"
+          ],
+          "type": "heatExchanger"
+        }
+      ],
+      "pinch": {
+        "Q_C_min_kW": 39.990980651,
+        "Q_H_min_kW": 107.490935476,
+        "Q_cool_current_kW": 39.9958882132,
+        "Q_heat_current_kW": 107.495843038,
+        "T_pinch_K": 353.15,
+        "T_pinch_cold_K": 343.15,
+        "T_pinch_hot_K": 363.15
+      },
+      "utilities": [
+        {
+          "F": 0.025,
+          "Q_kW": 17.5005458655,
+          "T_in": 391.148833638,
+          "T_out": 398.149999999,
+          "in": [
+            "c1b"
+          ],
+          "name": "heaterC1",
+          "out": [
+            "c1Out"
+          ],
+          "type": "heater"
+        },
+        {
+          "F": 0.03,
+          "Q_kW": 89.9952971727,
+          "T_in": 343.148363972,
+          "T_out": 373.15,
+          "in": [
+            "c2b"
+          ],
+          "name": "heaterC2",
+          "out": [
+            "c2Out"
+          ],
+          "type": "heater"
+        },
+        {
+          "F": 0.02,
+          "Q_kW": -39.9958882132,
+          "T_in": 353.149999999,
+          "T_out": 333.149999998,
+          "in": [
+            "h1b"
+          ],
+          "name": "coolerH1",
+          "out": [
+            "h1Out"
+          ],
+          "type": "heater"
+        }
+      ]
+    },
+    "hen02_cross_pinch": {
+      "energyClosure": "HOLDS",
+      "exchangers": [
+        {
+          "Q_kW": 29.99784882,
+          "T_cold_in": 298.15,
+          "T_cold_out": 308.15,
+          "T_hot_in": 423.15,
+          "T_hot_out": 408.148639926,
+          "U": 500.0,
+          "area": 0.533378637752,
+          "dT_min_segments": 109.998639926,
+          "in": [
+            "h1In",
+            "c2In"
+          ],
+          "name": "recH1C2cross",
+          "out": [
+            "h1x",
+            "c2a"
+          ],
+          "type": "heatExchanger"
+        },
+        {
+          "Q_kW": 124.989960019,
+          "T_cold_in": 293.15,
+          "T_cold_out": 343.15,
+          "T_hot_in": 363.15,
+          "T_hot_out": 334.399495853,
+          "U": 500.0,
+          "area": 8.51498226613,
+          "dT_min_segments": 20.0,
+          "in": [
+            "h2b",
+            "c1In"
+          ],
+          "name": "recH2C1",
+          "out": [
+            "h2bOut",
+            "c1a"
+          ],
+          "type": "heatExchanger"
+        },
+        {
+          "Q_kW": 89.9855166231,
+          "T_cold_in": 343.15,
+          "T_cold_out": 379.148138282,
+          "T_hot_in": 408.148639926,
+          "T_hot_out": 363.15,
+          "U": 500.0,
+          "area": 7.42844757734,
+          "dT_min_segments": 20.0,
+          "in": [
+            "h1x",
+            "c1a"
+          ],
+          "name": "recH1C1",
+          "out": [
+            "h1a",
+            "c1b"
+          ],
+          "type": "heatExchanger"
+        },
+        {
+          "Q_kW": 104.991121624,
+          "T_cold_in": 308.15,
+          "T_cold_out": 343.15,
+          "T_hot_in": 363.15,
+          "T_hot_out": 334.399495853,
+          "U": 500.0,
+          "area": 9.13512486994,
+          "dT_min_segments": 20.0,
+          "in": [
+            "h2a",
+            "c2a"
+          ],
+          "name": "recH2C2",
+          "out": [
+            "h2aOut",
+            "c2b"
+          ],
+          "type": "heatExchanger"
+        }
+      ],
+      "pinch": {
+        "Q_C_min_kW": 39.9912588535,
+        "Q_H_min_kW": 107.491301611,
+        "Q_cool_current_kW": 69.9891076736,
+        "Q_heat_current_kW": 137.489150432,
+        "T_pinch_K": 353.15,
+        "T_pinch_cold_K": 343.15,
+        "T_pinch_hot_K": 363.15
+      },
+      "utilities": [
+        {
+          "F": 0.08,
+          "Q_kW": -9.99506900577,
+          "T_in": 334.399495853,
+          "T_out": 333.15,
+          "in": [
+            "h2Mix"
+          ],
+          "name": "coolerH2",
+          "out": [
+            "h2Out"
+          ],
+          "type": "heater"
+        },
+        {
+          "F": 0.025,
+          "Q_kW": 47.4987608734,
+          "T_in": 379.148138282,
+          "T_out": 398.15,
+          "in": [
+            "c1b"
+          ],
+          "name": "heaterC1",
+          "out": [
+            "c1Out"
+          ],
+          "type": "heater"
+        },
+        {
+          "F": 0.03,
+          "Q_kW": 89.9903895581,
+          "T_in": 343.15,
+          "T_out": 373.15,
+          "in": [
+            "c2b"
+          ],
+          "name": "heaterC2",
+          "out": [
+            "c2Out"
+          ],
+          "type": "heater"
+        },
+        {
+          "F": 0.02,
+          "Q_kW": -59.9940386678,
+          "T_in": 363.15,
+          "T_out": 333.15,
+          "in": [
+            "h1a"
+          ],
+          "name": "coolerH1",
+          "out": [
+            "h1Out"
+          ],
+          "type": "heater"
+        }
+      ]
+    }
+  },
+  "dTmin_K": 20.0,
+  "generator": "bin/curate/c1012_hen_table.py",
+  "origin": "ENGINE goldens (`expected` of each case, written by bin/runTests --record); no engine is run here"
+}

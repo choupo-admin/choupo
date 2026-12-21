@@ -1,0 +1,121 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  hen01_four_stream_mer -- the network, unit by unit
+
+  Streams (CP = F cp, the synthetic hxFluid of pinch01, cp 100 J/mol K):
+
+    H1 hot   150 C -> 60 C   CP 2.0 kW/K      C1 cold  20 C -> 125 C   CP 2.5
+    H2 hot    90 C -> 60 C   CP 8.0 kW/K      C2 cold  25 C -> 100 C   CP 3.0
+
+  Design at the pinch (hot 90 C / cold 70 C at dTmin 20 K), each side alone:
+
+    above the pinch  H1 (CP 2.0) meets C1 (2.5): the CP rule holds
+                     (hot CP <= cold CP), recH1C1 ticks off H1's whole
+                     above-pinch load; the heaters finish C1 and C2.
+    below the pinch  both cold streams reach the pinch; only H2 (CP 8.0)
+                     satisfies hot CP >= cold CP, so H2 is SPLIT, one branch
+                     per cold stream (recH2C1, recH2C2); C2's first part is
+                     served by H1 away from the pinch (recH1C2) and H1's
+                     last part goes to the cooler.
+
+  Seven heat-transfer units (four exchangers, two heaters, one cooler), one
+  splitter and one mixer; the unit order is acyclic (no tear stream).
+
+  The unknowns of the design are SOLVED, not typed (system/outerDict, a
+  designSpec): the four areas and the three utility duties from the
+  terminal temperatures of the hand design, the split of H2 from the
+  temperature where recH2C1's cold stream meets the pinch.  What the run
+  must reproduce is stated as its goldens: the branches of H2 leave at the
+  target temperature without being asked to, and the heat the two utility
+  kinds carry is read by the pinch pass against its targets.  The values
+  of the variables below are the start, taken from the previous solve.
+\*---------------------------------------------------------------------------*/
+
+variables
+{
+    U_hx    500 W/m2/K;      // overall coefficient of every exchanger (the case's input)
+    A_E1    9.4 m2;          // SOLVED by system/outerDict (the start is a hand LMTD estimate)
+    A_E2    0.7 m2;
+    A_E3    9.6 m2;
+    A_E4    8.7 m2;
+    Q_hC1   17.5 kW;         // SOLVED: heater of C1 (to 125 C)
+    Q_hC2   90 kW;           // SOLVED: heater of C2 (to 100 C)
+    Q_cH1   -40 kW;          // SOLVED: cooler of H1 (to 60 C)
+    f_a     0.479167;        // SOLVED: share of H2 sent to C2 (recH2C2)
+    f_b     0.520833;        // = 1 - f_a, written by the driver beside it
+}
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        splitH2;
+        type        splitter;
+        in          h2In;
+        outputs     ( h2a  h2b );
+        operation   { fractions ( $f_a  $f_b ); }
+    }
+    {
+        name        recH2C1;
+        type        heatExchanger;
+        inputs      ( h2b  c1In );
+        outputs     ( h2bOut  c1a );
+        operation   { area  $A_E4;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        recH1C1;
+        type        heatExchanger;
+        inputs      ( h1In  c1a );
+        outputs     ( h1a  c1b );
+        operation   { area  $A_E1;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        recH1C2;
+        type        heatExchanger;
+        inputs      ( h1a  c2In );
+        outputs     ( h1b  c2a );
+        operation   { area  $A_E2;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        recH2C2;
+        type        heatExchanger;
+        inputs      ( h2a  c2a );
+        outputs     ( h2aOut  c2b );
+        operation   { area  $A_E3;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        mixH2;
+        type        mixer;
+        inputs      ( h2aOut  h2bOut );
+        outputs     ( h2Out );
+    }
+    {
+        name        heaterC1;
+        type        heater;
+        in          c1b;
+        outputs     ( c1Out );
+        operation   { Q  $Q_hC1; }
+    }
+    {
+        name        heaterC2;
+        type        heater;
+        in          c2b;
+        outputs     ( c2Out );
+        operation   { Q  $Q_hC2; }
+    }
+    {
+        name        coolerH1;
+        type        heater;
+        in          h1b;
+        outputs     ( h1Out );
+        operation   { Q  $Q_cH1; }
+    }
+);

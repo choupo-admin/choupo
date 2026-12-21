@@ -522,6 +522,9 @@ const MachineStagesTool = lazy(() =>
 const GlobalOptimisationTool = lazy(() =>
   import("./methods/GlobalOptimisationTool.js")
     .then((m) => ({ default: m.GlobalOptimisationTool })));
+const HeatExchangerNetworkTool = lazy(() =>
+  import("./methods/HeatExchangerNetworkTool.js")
+    .then((m) => ({ default: m.HeatExchangerNetworkTool })));
 const SteamCycleEquipmentTool = lazy(() =>
   import("./methods/SteamCycleEquipmentTool.js")
     .then((m) => ({ default: m.SteamCycleEquipmentTool })));
@@ -887,6 +890,7 @@ export function MethodsWorkspace() {
               : tool === "machine-stages" ? <MachineStagesTool />
               : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
               : tool === "global-optimisation" ? <GlobalOptimisationTool />
+              : tool === "heat-exchanger-network" ? <HeatExchangerNetworkTool />
               : tool === "stages-to-hardware" ? <StagesToHardwareTool />
               : tool === "chemical-competition" ? <ChemicalCompetitionTool />
               : tool === "choosing-a-model" ? <ChoosingAModelTool />

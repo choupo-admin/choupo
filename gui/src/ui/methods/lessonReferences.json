@@ -6725,6 +6725,20 @@
           }
         }
       ]
+    },
+    "heat-exchanger-network": {
+      "references": [
+        {
+          "text": "Linnhoff, B.; Hindmarsh, E. (1983). The pinch design method for heat exchanger networks. Chem. Eng. Sci. 38(5), 745–763.",
+          "doi": "10.1016/0009-2509(83)80185-7",
+          "note": "Cited for the design rules of steps 2 and 5 (the CP rule at the pinch, a split of a stream, no heat across the pinch); the streams, the network and every number of the page are Choupo's own.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(83)80185-7: authors, title, container, volume, pages and year matched; the paper's text was not read for this page",
+            "date": "2026-12-21"
+          }
+        }
+      ]
     }
   }
 }

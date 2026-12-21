@@ -45988,6 +45988,85 @@ $\tfrac12\mathrm{p}K_\mathrm{w}$, solved by the engine from electroneutrality, a
 constant of water and on the Davies convention for the activity coefficient of the ions; the neutral value claims no measured anchor
 here.
 
+\subsection{From targets to a network: the sequential strategy on two cases}\label{sec:hen-sequential}
+
+The EduTool \emph{From targets to a network} (C1012, slice S5; tool id
+\code{heat-exchanger-network}) reads two shipped cases,
+\code{hen01\_four\_stream\_mer} and \code{hen02\_cross\_pinch}, built on the
+four streams of \code{pinch01\_four\_stream\_classic}.  The design method is
+that of Linnhoff and Hindmarsh \cite{Linnhoff1983}; the streams are the
+synthetic constant-$C_p$ fluid of the pinch cases, so every
+$CP=F\,c_p$ is exact.  Symbols: $CP$ the heat-capacity flow rate (kW/K) of a
+stream; $\Delta T_{\min}$ the declared approach (20\,K);
+$T^{\mathrm{p}}_{\mathrm{h}}$, $T^{\mathrm{p}}_{\mathrm{c}}$ the pinch
+temperature on the hot and on the cold side; $Q_{\mathrm{H,min}}$,
+$Q_{\mathrm{C,min}}$ the utility targets; $N$ the number of streams of a
+region, utilities included; $U_{\min}$ the smallest number of heat-transfer
+units.
+
+\paragraph{The three numbers a network is judged against.}  The pinch pass
+(Section~\ref{ch:pinch}) prints $Q_{\mathrm{H,min}}$, $Q_{\mathrm{C,min}}$ and
+the pinch.  The third number is a count of the design and is the page's
+arithmetic, not the engine's: a region with $N$ streams (utilities included)
+needs at least $N-1$ units, counted above and below the pinch separately,
+\begin{equation}
+  U_{\min} \;=\; \bigl(N_{\mathrm{above}}-1\bigr)+\bigl(N_{\mathrm{below}}-1\bigr).
+  \label{eq:hen-umin}
+\end{equation}
+
+\paragraph{Design at the pinch.}  Above the pinch the hot utility is the only
+unknown, below it the cold utility, and no heat crosses.  A match at the
+pinch itself must satisfy the CP rule, $CP_{\mathrm{hot}}\le CP_{\mathrm{cold}}$
+above and $CP_{\mathrm{hot}}\ge CP_{\mathrm{cold}}$ below, because the
+approach at the pinch end is $\Delta T_{\min}$ and moving away from it must
+not shrink it.  When no hot stream satisfies the rule against every cold
+stream at the pinch, the hot stream is split, one branch per cold stream
+(mass balance of a split, $F=F_1+F_2$, equal temperatures).  A match away
+from the pinch need not satisfy the rule.  The matches are placed by the
+tick-off rule: the exchanger takes the smaller of the two remaining loads, so
+that one stream is finished.
+
+\paragraph{The network as a case.}  \code{hen01\_four\_stream\_mer} wires the
+design as units the engine already solves: four \code{heatExchanger} units
+rated from $U$ and area, two heaters, one cooler, a splitter and a mixer for
+the branches of the second hot stream.  The unit order is acyclic, so no tear
+stream is needed.  The unknowns are not typed: a \code{designSpec} solves the
+four areas, the three utility duties and the split of the hot stream for the
+terminal temperatures of the hand design,
+\begin{equation}
+  A_i \;\text{ such that }\; T_{\mathrm{out},i}=T^{\mathrm{target}}_{i},
+  \qquad
+  Q_{\mathrm{u},j}\;\text{ such that }\; T_{\mathrm{out},j}=T^{\mathrm{target}}_{j}.
+  \label{eq:hen-spec}
+\end{equation}
+The exchanger model is $\varepsilon$-NTU in counter-current flow, which for
+constant $CP$ is the log-mean form $Q=U\,A\,\Delta T_{\mathrm{lm}}$.  The
+pinch pass counts an exchanger between two process streams as heat already
+recovered (\code{PinchPass.H}); what is left is the utility.  The check the
+case makes is the one the pass prints, current against target:
+\begin{equation}
+  Q_{\mathrm{H,current}}-Q_{\mathrm{H,min}} \;=\; Q_{\mathrm{C,current}}-Q_{\mathrm{C,min}}
+  \;=\; Q_{\mathrm{cross}},
+  \label{eq:hen-cross}
+\end{equation}
+the first-law identity of the pass, with $Q_{\mathrm{cross}}$ the heat that
+crosses the pinch through process exchangers.  A network that meets its
+targets has $Q_{\mathrm{cross}}=0$.
+
+\paragraph{A network that crosses the pinch.}  \code{hen02\_cross\_pinch}
+moves one match: an exchanger puts heat from the hot stream above the pinch
+into the cold end of a cold stream below it.  The heat it moves crosses the
+pinch, so by Eq.~\eqref{eq:hen-cross} both utilities grow by that amount: the
+network uses $Q_{\mathrm{cross}}$ more of each utility than the target.  The excess is read from the pass; the crossing heat is the
+duty of the exchanger, and the two agree to the band of the golden.
+
+\paragraph{What the cases do not do.}  The pass is not asked to design, rank
+or cost a network.  The areas follow from the hand design and the declared
+$U$; no area or cost target is computed, and the optimum of the trade-off
+between area and utility is not searched (\code{PinchPass.H}: area and cost
+targets unauthorised).  The simultaneous formulation of the whole network
+(matches, stages, splits) is a mixed-integer nonconvex programme that the
+engine does not solve.
 \section{Shortcut distillation: Fenske--Underwood--Gilliland}\label{ch:fug}
 
 \begin{figure}[ht]
@@ -54499,6 +54578,11 @@ was not seen, the law was read in ISC3 (below).
 \bibitem{CFR51100} US EPA, \emph{Code of Federal Regulations}, Title 40,
 \S\,51.100(ii), ``Good engineering practice (GEP) stack height'' (eCFR
 text, read): the greater of 65\,m and $H+1.5\,L$.
+
+\bibitem{Linnhoff1983} Linnhoff, B. and Hindmarsh, E., The pinch design method for heat
+exchanger networks, \emph{Chem. Eng. Sci.} \textbf{38} (1983) 745--763,
+doi:10.1016/0009-2509(83)80185-7. The design rules of Section~\ref{sec:hen-sequential}
+(CP rule, tick-off, splitting at the pinch); the case's numbers are Choupo's own.
 
 \bibitem{Fenske1932} Fenske, M. R., \emph{Ind. Eng. Chem.}\ \textbf{24},
 482, 1932.  The minimum stage count at total reflux,
