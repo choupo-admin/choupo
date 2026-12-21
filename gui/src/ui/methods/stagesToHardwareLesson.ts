@@ -16,7 +16,7 @@
   DATA (tool id `stages-to-hardware`; BACKLOG C755, design
   docs/design/c733-c755-column-design-chapters.md sections 4 and 10).
 
-  THIS FILE HOLDS SLICES A1, A2a and A2b: steps 1-12.  Steps 11 and 12 (the
+  THIS FILE HOLDS SLICES A1, A2a, A2b and A3: steps 1-12, the quiz (stagesToHardwareQuiz.ts) and the problems (StagesToHardwareTool.tsx).  Steps 11 and 12 (the
   catalogue height of a stage, the controlling film) carry NAMED SLOTS for what
   engine request R9 asks (absorption factor, equivalent height, liquid-film
   share: not in src); the two heuristic tables of the design note wait for
@@ -25,9 +25,8 @@
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Prose carries no figure of
   a run: the tables of the tool read gui/src/case/stagesToHardwareTable.json
   (written from the goldens by bin/curate/c755_stages_table.py) and three
-  live runs.  `design-and-rating` is homed in the chapter on column design
-  (its step "Column diameter from flooding"); this chapter uses the words in
-  plain text until that home exists.
+  live runs.  `design-and-rating` is homed in Step 4 of this chapter and
+  `physical-and-chemical-absorption` in Step 10.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep, SymbolGloss } from "./lessonStep.js";
@@ -110,11 +109,15 @@ export const STAGES_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "A diameter before an efficiency",
-    body: "The next hardware decision is the diameter, and it comes before the efficiency because the efficiency of "
-      + "a tray is computed from the vapour and liquid velocities on it, which need the area they flow through.  There "
-      + "are two ways to ask for it.  In design mode the engine is given a fraction of flooding and returns the "
-      + "diameter that holds the busiest stage at that fraction; in rating mode the diameter is a number the "
-      + "designer declares and the engine returns how close to flooding that diameter runs.  The same column appears "
+    defines: [
+      { id: "design-and-rating", name: "Design mode and rating mode", terms: ["design mode", "rating mode"] },
+    ],
+    body: "Design mode and rating mode are the two directions of one hardware calculation: in design mode the engine is "
+      + "given a fraction of flooding and returns the diameter that holds the busiest stage at that fraction; in "
+      + "rating mode the diameter is a number the designer declares and the engine returns how close to flooding "
+      + "that diameter runs.  The diameter is the next hardware decision, and it comes before the efficiency because "
+      + "the efficiency of a tray is computed from the vapour and liquid velocities on it, which need the area they "
+      + "flow through.  The same column appears "
       + "in both: the cyclohexane splitter is rated at the diameter built, and the diameter its busiest section would "
       + "need is printed beside it; the ethanol column of the design chapter is designed, and its busiest stage "
       + "runs exactly at the fraction asked.  The two modes are one calculation read in two directions.",
@@ -242,7 +245,13 @@ export const STAGES_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "The absorber and its solvent",
-    body: "Three absorbers of the shipped cases show what the choice of solvent and device changes in the numbers the engine "
+    defines: [
+      { id: "physical-and-chemical-absorption", name: "Physical and chemical absorption",
+        terms: ["physical solvent", "chemical solvent", "physical absorption", "chemical absorption"] },
+    ],
+    body: "Absorption is physical when the solvent only dissolves the gas, so that the recovery follows the solubility "
+      + "at the pressure of the gas (a physical solvent), and chemical when the solvent reacts with it, so that the "
+      + "reaction in the film adds to the rate (a chemical solvent).  Three absorbers of the shipped cases show what the choice of solvent and device changes in the numbers the engine "
       + "returns.  Carbon dioxide in water under pressure in a structured bed gives a recovery that rests on the physical "
       + "solubility at the declared gas pressure; carbon dioxide in a caustic solution at atmospheric pressure gives a "
       + "recovery that rests on the reaction in the film, in a shorter bed, with a pressure drop of the packing alone; "
