@@ -27,13 +27,14 @@ import { Box, Stack, Table, Text, Title } from "@mantine/core";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
+import { DotRows, PointChart } from "./recordedCharts.js";
 import {
   CHOOSING_LIMITS, CHOOSING_OPENING, CHOOSING_PROBLEMS, CHOOSING_STEPS,
 } from "./choosingAModelLesson.js";
 import { CHOOSING_QUIZ, choosingProblemSolutions } from "./choosingAModelQuiz.js";
 import {
-  APPETITE_ROWS, BUTANOLS, COMPONENTS, COST_MODELS, COST_NOT_MEASURED, COST_ORDER, MODEL_TABLE, PCSAFT_COMPONENTS,
-  costRatio, unifacGamma, pairShare, pcsaftRefusal, stepRows, wilsonRefusal, type Row,
+  AAD_ROWS, APPETITE_ROWS, BUTANOLS, COMPONENTS, COST_MODELS, COST_NOT_MEASURED, COST_ORDER, COSMO_AAD_K, CO2_STATES, DAVIES_MOLALITIES, MODEL_TABLE, PCSAFT_COMPONENTS, STATES,
+  costRatio, daviesGamma, liquidVolumeRatio, pitzerGamma, unifacGamma, pairShare, pcsaftRefusal, stepRows, wilsonRefusal, type Row,
 } from "./choosingAModelFacts.js";
 
 export const CHOOSING_THEORY_LABEL = "sec:choosing-a-model";
@@ -143,6 +144,48 @@ const costExtra = (
   </Box>
 );
 
+
+/** Chart C2 (step 3): the deviation of the bubble temperature against the number of parameters the model asks of the pair; the same twelve points for four models, COSMO-SAC on its own eleven. */
+const aadChart = (
+  <Box mt="xs" data-extra="aad-chart">
+    <OriginMark of="engine" run={{ mode: "recorded", case: "tutorials/props/compare/compare_vle_etoh_water", commit: "the golden rows of the table above" }} note="every point is a row of the table above; the chart adds no number" />
+    <PointChart id="aad-vs-parameters" yLog xLabel="parameters asked of the pair" yLabel="AAD of the bubble temperature, K" xTicks={[0, 2]}
+      ariaLabel="Average absolute deviation of the bubble temperature of ethanol and water against the number of parameters the model asks of the pair, on a logarithmic axis"
+      series={[
+        { id: "twelve", label: "the twelve measured points", marker: "circle", points: AAD_ROWS.map((r) => ({ x: r.asked, y: r.dT, label: r.label, dy: r.id === "nrtl" ? 8 : r.id === "wilson" ? -4 : 0 })) },
+        { id: "cosmo", label: "COSMO-SAC, its own eleven points (a different data set: not comparable)", marker: "diamond", points: [{ x: 0, y: COSMO_AAD_K, label: "COSMO-SAC", open: true }] },
+      ]} />
+  </Box>
+);
+
+/** Chart C3 (step 5): the liquid molar volume of the two other equations over SRK's, one row per state (the page's ratios of two engine rows; the reference density needs a molar mass the engine does not print: request N1). */
+const LIQUID_STATES: readonly { id: string; label: string }[] = [
+  ...(["water_298K_1bar", "water_600K_150bar", "ch4_120K_10bar"] as const).map((id) => ({ id, label: STATES.find((s) => s.id === id)!.label })),
+  { id: "co2_280K_60bar", label: CO2_STATES.find((s) => s.id === "co2_280K_60bar")!.label },
+];
+const volumeChart = (
+  <Box mt="xs" data-extra="volume-chart">
+    <OriginMark of="page" arithmetic="the liquid molar volume of Peng-Robinson and of PC-SAFT divided by that of SRK at the same state, two engine rows each" note="the ratios of the table above; NOT a deviation from the reference density" />
+    <DotRows id="liquid-volume-ratios" xLabel="liquid molar volume over SRK's" refX={{ x: 1, label: "SRK" }} absentWord="no parameters"
+      ariaLabel="Liquid molar volume of Peng-Robinson and of PC-SAFT divided by the liquid molar volume of SRK at four states"
+      seriesLabels={[{ id: "pr", label: "Peng-Robinson / SRK", marker: "circle" }, { id: "pcsaft", label: "PC-SAFT / SRK", marker: "square" }]}
+      rows={LIQUID_STATES.map((s) => ({ id: s.id, label: s.label, values: [{ series: "pr", value: liquidVolumeRatio(s.id, "pr", "srk") }, { series: "pcsaft", value: liquidVolumeRatio(s.id, "pcsaft", "srk") }] }))} />
+  </Box>
+);
+
+/** Chart C5 (step 8): the sodium activity coefficient of the parameter-free law and of the reference model against molality, on a logarithmic axis. */
+const daviesChart = (
+  <Box mt="xs" data-extra="davies-chart">
+    <OriginMark of="engine" run={{ mode: "recorded", case: "tutorials/props/electrolyte/davies01_band_edge", commit: "the golden rows of the table above" }} note="every point is a row of the table above" />
+    <PointChart id="davies-vs-pitzer" xLog xLabel="molality, mol/kg" yLabel="gamma of Na+" xTicks={[0.05, 0.1, 0.5, 1, 2, 4, 6]}
+      ariaLabel="Activity coefficient of the sodium ion from the parameter-free law and from the Pitzer model against molality, on a logarithmic axis"
+      series={[
+        { id: "davies", label: "Davies (no parameter)", marker: "circle", line: true, points: DAVIES_MOLALITIES.map((m) => ({ x: m, y: daviesGamma(m) })) },
+        { id: "pitzer", label: "Pitzer-HMW (the reference, not a measurement)", marker: "square", line: true, points: DAVIES_MOLALITIES.map((m) => ({ x: m, y: pitzerGamma(m) })) },
+      ]} />
+  </Box>
+);
+
 const unifacExtra = (
   <Box mt="xs" data-extra="unifac-forms">
     <Text size="xs" c="dimmed">Activity coefficient at infinite dilution in water at 25 degC, two forms of UNIFAC on four isomers (golden rows of unifacDortmund02; no measured value is in the case, so no accuracy is claimed):</Text>
@@ -215,7 +258,7 @@ function Problems(): JSX.Element {
 /** The sections of the chapter, as data; exported so a test reads the table of contents. */
 export function choosingBlocks(): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
-  const extras: Record<number, React.ReactNode> = { 1: sixCells, 2: appetiteExtra, 5: unifacExtra, 7: costExtra, 12: <Recall /> };
+  const extras: Record<number, React.ReactNode> = { 1: sixCells, 2: appetiteExtra, 3: aadChart, 5: <>{volumeChart}{unifacExtra}</>, 7: costExtra, 8: daviesChart, 12: <Recall /> };
   const steps: LessonBlock[] = CHOOSING_STEPS.map((s) => ({
     id: `step${s.n}`, title: s.title,
     pieces: [{ kind: "step", n: s.n } as Piece, bench(<NumberCard n={s.n} extra={extras[s.n]} />)],

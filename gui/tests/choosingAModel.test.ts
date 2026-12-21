@@ -41,7 +41,7 @@ import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { CHOOSING_LIMITS, CHOOSING_STEPS } from "../src/ui/methods/choosingAModelLesson.js";
 import { CHOOSING_QUIZ } from "../src/ui/methods/choosingAModelQuiz.js";
 import { ChoosingAModelTool } from "../src/ui/methods/ChoosingAModelTool.js";
-import { AAD_ROWS, awayFromIdeal, butanolRichKmolH, exchanger, liquidVolumeRatio, referenceRoots, rootCount, rootSpread, APPETITE_ROWS, COMPONENTS, COSMO_AAD_K, MODEL_TABLE, NRTL_ALPHA, costRatio, daviesOverPitzer, firstBeyondTenPercent, g, kijBoughtOnPressure, kijFactorAlpha, packingAreaAad, pcsaftRefusal, pairShare, stepRows, wilsonRefusal } from "../src/ui/methods/choosingAModelFacts.js";
+import { AAD_ROWS, DAVIES_MOLALITIES, awayFromIdeal, butanolRichKmolH, exchanger, liquidVolumeRatio, referenceRoots, rootCount, rootSpread, APPETITE_ROWS, COMPONENTS, COSMO_AAD_K, MODEL_TABLE, NRTL_ALPHA, costRatio, daviesOverPitzer, firstBeyondTenPercent, g, kijBoughtOnPressure, kijFactorAlpha, packingAreaAad, pcsaftRefusal, pairShare, stepRows, wilsonRefusal } from "../src/ui/methods/choosingAModelFacts.js";
 import { FIT_RULE } from "../src/ui/methods/databaseToParametersFit.js";
 import { diag as packingDiag } from "../src/ui/methods/packingCorrelationsFacts.js";
 import COST from "../src/ui/methods/modelCost.json";
@@ -151,6 +151,17 @@ describe("(e) the page and the quiz", () => {
     for (const s of CHOOSING_STEPS) if (stepRows(s.n).length > 0) expect(html, String(s.n)).toContain(`data-card="step${s.n}"`);
     expect(html).toContain("data-sentence=\"pcsaft\"");
     expect(html).toContain("data-logbars");
+  });
+  it("the three charts C2, C3 and C5 draw one marker per row the table above them shows, from the same facts", () => {
+    const html = draw();
+    for (const c of ["aad-vs-parameters", "liquid-volume-ratios", "davies-vs-pitzer"]) expect(html, c).toContain(`data-chart="${c}"`);
+    // C2: four models plus the COSMO-SAC point
+    expect(html.match(/data-point="(twelve|cosmo)-/g)!.length).toBe(AAD_ROWS.length + 1);
+    // C3: the CO2 row has no PC-SAFT marker (the record carries no parameters) and says so
+    expect(html).toContain('data-absent="co2_280K_60bar-pcsaft"');
+    expect(html.match(/data-dot="/g)!.length).toBe(7);
+    // C5: two series over the listed molalities
+    expect(html.match(/data-point="(davies|pitzer)-/g)!.length).toBe(2 * DAVIES_MOLALITIES.length);
   });
   it("each quiz item has a key inside its options, computed from the facts", () => {
     for (const q of CHOOSING_QUIZ) { expect(q.correct).toBeGreaterThanOrEqual(0); expect(q.correct).toBeLessThan(q.options.length); }

@@ -33,6 +33,7 @@ import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { KnobSlider, type PanelKnob } from "./knobPanel.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
+import { PointChart } from "./recordedCharts.js";
 import { RC_LIMITS, RC_OPENING, RC_PROBLEMS, RC_QUIZ, RC_STEPS } from "./reboilerCondenserChoiceLesson.js";
 import {
   HEATING_WORDS, KNOB_DEFAULTS, RC, caseName, condenserDecisionRows, condenserStopSentence, condenserWarnings, extrapolatedCost, kettleBasisSentence,
@@ -110,6 +111,15 @@ function ScanTable(): JSX.Element {
           ))}
         </Table.Tbody>
       </Table>
+      <Box mt="xs" data-extra="area-chart">
+        <PointChart id="area-vs-lmtd" xLog yLog gapWord="not sized" xLabel="log-mean temperature difference, K" yLabel="reboiler area, m²"
+          ariaLabel="Reboiler area against the log-mean temperature difference for the kettle and the thermosiphon, on logarithmic axes; a reboiler the engine did not size is an open marker on the bottom axis"
+          series={[
+            { id: "kettle", label: "kettle", marker: "circle", line: true, points: rows.filter((r) => r.LMTD !== null).map((r) => ({ x: r.LMTD!, y: r.kSentence ? null : r.kA })) },
+            { id: "thermosiphon", label: "thermosiphon", marker: "square", line: true, points: rows.filter((r) => r.LMTD !== null).map((r) => ({ x: r.LMTD!, y: r.tSentence ? null : r.tA })) },
+          ]} />
+        <Text size="xs" c="dimmed">The points of the table above, one per run; the engine's sentence for each open marker follows.</Text>
+      </Box>
       {rows.filter((r) => r.tSentence || r.kSentence).map((r) => (
         <Box key={r.id} mt={4} data-stop={r.id}>
           <Text size="xs" c="dimmed">{r.label}: the engine's sentence for the reboiler it did not size:</Text>
