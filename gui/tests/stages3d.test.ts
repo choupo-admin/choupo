@@ -11,9 +11,13 @@ import { describe, expect, it } from "vitest";
 import { ETA_SWEEP } from "../src/ui/methods/machineStagesChapterFacts.js";
 import { STAGE_COUNTS, etaSweepRun, recordedRun, type MachineKey, type RunRow } from "../src/ui/methods/machineStagesFacts.js";
 import {
-  BANNER, GAUGE_ARC, MAX_STAGES, P_MAX_BAR, STAGES_DRAW, T_SCALE, casingRadius, chooseView, gaugeAngle, layout, outletStation, sceneState,
+  BANNER, RAMP_STOPS, bannerFor, casingSections, exchangerPlacement, lightness, rampRgb, runRange, GAUGE_ARC, MAX_STAGES, P_MAX_BAR, STAGES_DRAW, T_SCALE, casingRadius, chooseView, gaugeAngle, layout, outletStation, sceneState,
   slotKey, stageCard, stationOf, stationsShown, thermoFraction, tintPosition,
 } from "../src/ui/methods/experiments/stages3d/stagesScene.js";
+import { renderToString } from "react-dom/server";
+import { createElement } from "react";
+import { MantineProvider } from "@mantine/core";
+import Stages3D from "../src/ui/methods/experiments/stages3d/Stages3D.js";
 import { probeWebGL2 } from "../src/ui/glassLab/webglProbe.js";
 
 const KEYS: MachineKey[] = ["compressor", "compressorIntercooled", "turbine"];
@@ -58,7 +62,7 @@ describe("the scene state is the table's", () => {
   it("tint, thermometer and needle are monotone in the engine number and stop at the ends", () => {
     const Ts = [250, 300, 500, 900, 1200];
     for (let i = 1; i < Ts.length; i++) {
-      expect(tintPosition(Ts[i]!)).toBeGreaterThan(tintPosition(Ts[i - 1]!));
+      expect(tintPosition(Ts[i]!, 250, 1250)).toBeGreaterThan(tintPosition(Ts[i - 1]!, 250, 1250));
       expect(thermoFraction(Ts[i]!)).toBeGreaterThan(thermoFraction(Ts[i - 1]!));
       expect(gaugeAngle(Ts[i]! / 100)).toBeGreaterThan(gaugeAngle(Ts[i - 1]! / 100));
     }
@@ -70,8 +74,8 @@ describe("the scene state is the table's", () => {
   });
   it("the machine that heats the gas draws a hotter tint at its discharge; the one that expands it, a colder one", () => {
     const c = sceneState(recordedRun("compressor", 4)!, "compressor", 1), t = sceneState(recordedRun("turbine", 4)!, "turbine", 1);
-    expect(tintPosition(stationOf(c, 4).T)).toBeGreaterThan(tintPosition(stationOf(c, 0).T));
-    expect(tintPosition(stationOf(t, 4).T)).toBeLessThan(tintPosition(stationOf(t, 0).T));
+    expect(tintPosition(stationOf(c, 4).T, c.tLo!, c.tHi!)).toBeGreaterThan(tintPosition(stationOf(c, 0).T, c.tLo!, c.tHi!));
+    expect(tintPosition(stationOf(t, 4).T, t.tLo!, t.tHi!)).toBeLessThan(tintPosition(stationOf(t, 0).T, t.tLo!, t.tHi!));
   });
   it("an intercooled stage's inlet is the cooler's outlet (the tint of the cooler gap)", () => {
     const run = recordedRun("compressorIntercooled", 4)!, s = sceneState(run, "compressor", 1);
@@ -122,8 +126,65 @@ describe("the stage card prints rows of the run", () => {
   });
 });
 
+describe("the tint ramp is scaled to the run shown", () => {
+  it("lightness rises strictly along the ramp, so a hotter gas is always a lighter tint", () => {
+    expect(RAMP_STOPS.length).toBeGreaterThanOrEqual(4);
+    let prev = -1;
+    for (let i = 0; i <= 100; i++) { const l = lightness(rampRgb(i / 100)); expect(l).toBeGreaterThan(prev); prev = l; }
+  });
+  it("in every recorded run the tint is strictly monotone in T over the run's own range, and the range is the run's min and max", () => {
+    for (const { run } of allRuns()) {
+      const s = sceneState(run, "compressor", 1), { lo, hi } = runRange(run);
+      expect([s.tLo, s.tHi]).toEqual([lo, hi]);
+      expect(tintPosition(lo, lo, hi)).toBe(0);
+      expect(tintPosition(hi, lo, hi)).toBe(1);
+      if (hi > lo) {
+        let prev = -1;
+        for (let i = 0; i <= 20; i++) { const l = lightness(rampRgb(tintPosition(lo + ((hi - lo) * i) / 20, lo, hi))); expect(l).toBeGreaterThan(prev); prev = l; }
+      }
+    }
+  });
+});
+
+describe("the intercooler is outside the machine", () => {
+  it("with coolers the casing has coolers + 1 sections; without, one", () => {
+    for (const n of STAGE_COUNTS) {
+      expect(casingSections(n, true)).toHaveLength(layout(n, true).coolers.length + 1);
+      expect(casingSections(n, false)).toHaveLength(1);
+    }
+  });
+  it("no exchanger shares the rotor axis (it stands off in z) and its x lies in the gap between two sections", () => {
+    for (const n of STAGE_COUNTS.filter((k) => k > 1)) {
+      const { coolers } = layout(n, true), secs = casingSections(n, true);
+      coolers.forEach(([a, b], k) => {
+        const ex = exchangerPlacement(a, b);
+        expect(Math.abs(ex.z)).toBeGreaterThan(ex.r + STAGES_DRAW.rLarge);
+        expect(ex.x).toBeGreaterThan(secs[k]![1] - 1e-9);
+        expect(ex.x).toBeLessThan(secs[k + 1]![0] + 1e-9);
+      });
+    }
+  });
+});
+
+describe("the card is not drawn over the scene", () => {
+  it("the card is a sibling of the scene wrapper, not inside it (no overlay)", () => {
+    const run = recordedRun("compressor", 4)!, state = sceneState(run, "compressor", 2);
+    const html = renderToString(createElement(MantineProvider, null, createElement(Stages3D, { state, card: stageCard(run, 2), title: "Stage 2 of 4", fallback: null })));
+    const sceneStart = html.indexOf('data-testid="stages-scene"'), cardAt = html.indexOf('data-testid="stages-card"');
+    expect(sceneStart).toBeGreaterThan(-1);
+    expect(cardAt).toBeGreaterThan(-1);
+    //  walk the scene wrapper's div nesting: the card must come after it closes
+    let depth = 0, i = html.lastIndexOf("<div", sceneStart), end = -1;
+    for (const m of html.slice(i).matchAll(/<div\b|<\/div>/g)) { depth += m[0] === "</div>" ? -1 : 1; if (depth === 0) { end = i + m.index! + 6; break; } }
+    expect(end).toBeGreaterThan(sceneStart);
+    expect(cardAt).toBeGreaterThan(end);
+
+  });
+});
+
 describe("the banner and the fallback", () => {
   it("the banner says the states are the engine's and what is a drawing", () => {
+    expect(bannerFor(298.15, 727.23)).toBe(`${BANNER}  Tint scaled to this run's range, 298.1 K to 727.2 K.`);
     expect(BANNER).toBe(
       "States computed by the engine (a recorded run of the case).  The blades, their number, their shape, the taper of the casing and the speed of rotation are a drawing, not to scale.  Each gas segment is tinted by the temperature at the outlet of its stage.");
   });

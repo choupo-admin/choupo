@@ -21,14 +21,14 @@ import type { ViewMode } from "../../../glassLab/modes.js";
 import type { TierName } from "../../../glassLab/quality.js";
 import { buildDial, buildThermometer, makeParts } from "../glass3dParts.js";
 import {
-  BANNER, MAX_STAGES, P_MAX_BAR, STAGES_DRAW as D, T_SCALE, casingRadius, gaugeAngle, layout, slotKey, stationOf, stationsShown,
-  thermoFraction, tintPosition, type CardRow, type StagesSceneState,
+  BANNER, MAX_STAGES, P_MAX_BAR, STAGES_DRAW as D, T_SCALE, bannerFor, casingRadius, casingSections, exchangerPlacement, gaugeAngle, layout, rampRgb,
+  slotKey, stationOf, stationsShown, thermoFraction, tintPosition, type CardRow, type StagesSceneState,
 } from "./stagesScene.js";
 
-export { BANNER };
+export { BANNER, bannerFor };
 const SILENT = (): Record<string, never> => ({});
 export const STAGES_ROOM: RoomOptions = { benchY: 0, height: 2.0 };
-export const STAGES_CAMERA = { position: [0.1, 1.0, 1.5] as [number, number, number], target: [0, 0.2, 0] as [number, number, number], fov: 26, far: 30 };
+export const STAGES_CAMERA = { position: [0.0, 0.85, 1.6] as [number, number, number], target: [0, 0.2, 0] as [number, number, number], fov: 40, far: 30 };
 export const STAGES_LIGHT = { position: [-1.0, 1.4, 1.7] as [number, number, number], target: [0, 0.15, 0] as [number, number, number], extent: 1.1 };
 
 interface Layer { set(s: StagesSceneState, t: number): void; dispose(): void }
@@ -42,16 +42,17 @@ function makeLayer(kit: Kit, n: number, down: boolean, cooled: boolean, stations
   const steel = M.steel();
   const AX = D.axisY, v2 = (r: number, y: number) => new T3.Vector2(r, y);
   const { stages, coolers } = layout(n, cooled);
-  const x0 = -D.len / 2, x1 = D.len / 2;
+  const x0 = -D.len / 2;
   const R = (x: number) => casingRadius(x, down);
   const pickId = (k: number) => `stage-${k}`;
 
-  //  glass casing, upper half cut away: the profile follows the taper, one point per stage edge
-  const xs = [x0, ...stages.flatMap(([a, b]) => [a, b]), x1].sort((a, b) => a - b);
-  const outer = xs.map((x) => v2(R(x) + D.wall, x)), inner = xs.map((x) => v2(R(x), x)).reverse();
-  const wallGeo = P.keep(new T3.LatheGeometry([...outer, ...inner, outer[0]!], 64, 0, Math.PI));
-  const wall = kit.see(new T3.Mesh(wallGeo, M.glassSkin("wall")), 10);
-  wall.rotation.z = -Math.PI / 2; wall.position.y = AX; wall.castShadow = false; tracked.push(wall); kit.pickable(wall, "casing");
+  //  glass casing, upper half cut away, one section per stretch between coolers: an intercooler is OUTSIDE the machine
+  for (const [sa, sb] of casingSections(n, cooled)) {
+    const xs = [sa, ...stages.flatMap(([a, b]) => [a, b]).filter((x) => x > sa && x < sb), sb];
+    const outer = xs.map((x) => v2(R(x) + D.wall, x)), inner = xs.map((x) => v2(R(x), x)).reverse();
+    const wall = kit.see(new T3.Mesh(P.keep(new T3.LatheGeometry([...outer, ...inner, outer[0]!], 64, 0, Math.PI)), M.glassSkin("wall")), 10);
+    wall.rotation.z = -Math.PI / 2; wall.position.y = AX; wall.castShadow = false; tracked.push(wall); kit.pickable(wall, "casing");
+  }
 
   //  rotor drum, shaft stubs, bearing pedestals
   const alongX = (g: T.BufferGeometry, m: T.Material, x: number) => { const o = P.mesh(g, m, x, AX, 0); o.rotation.z = Math.PI / 2; return P.addOpaque(o); };
@@ -73,11 +74,26 @@ function makeLayer(kit: Kit, n: number, down: boolean, cooled: boolean, stations
     return mats.length - 1;
   };
   const stageMat = stages.map(([a, b], i) => gasBody(a, b, pickId(i + 1)));
-  const coolMat = coolers.map(([a, b]) => gasBody(a, b, null));
-  const finMat = P.keep(new T3.MeshStandardMaterial({ color: 0x8aa1b4, roughness: 0.4, metalness: 0.6 }));
-  for (const [a, b] of coolers) {
-    for (let f = 1; f <= 5; f++) alongX(new T3.CylinderGeometry(R((a + b) / 2) + 0.016, R((a + b) / 2) + 0.016, 0.004, 40), finMat, a + (f * (b - a)) / 6);
-  }
+  //  the exchanger of each cooler stands beside the machine; two pipes leave section k and re-enter section k+1
+  const pipeMat = () => P.keep(new T3.MeshStandardMaterial({ color: 0x888888, roughness: 0.35, metalness: 0.3 }));
+  const pipes: { m: T.MeshStandardMaterial; at: "out" | "in"; k: number }[] = [];
+  const exMat: { m: T.MeshPhysicalMaterial; k: number }[] = [];
+  coolers.forEach(([a, b], k) => {
+    const ex = exchangerPlacement(a, b), yp = AX - 0.05;
+    const shell = kit.see(new T3.Mesh(P.keep(new T3.CylinderGeometry(ex.r, ex.r, ex.len, 32)), M.glassSkin("wall")), 10);
+    shell.rotation.z = Math.PI / 2; shell.position.set(ex.x, ex.y, ex.z); shell.castShadow = false; tracked.push(shell);
+    const gm = M.liquid({ tint: kit.ramp(0.1) }); mats.push(gm); exMat.push({ m: gm, k });
+    const body = new T3.Mesh(P.keep(new T3.CylinderGeometry(ex.r - 0.003, ex.r - 0.003, ex.len - 0.01, 32)), gm);
+    body.rotation.z = Math.PI / 2; body.position.set(ex.x, ex.y, ex.z); kit.see(body, 3); tracked.push(body);
+    for (const sx of [-1, 1]) {
+      const cap = P.mesh(new T3.CylinderGeometry(ex.r + 0.004, ex.r + 0.004, 0.008, 32), steel, ex.x + sx * ex.len / 2, ex.y, ex.z); cap.rotation.z = Math.PI / 2; P.addOpaque(cap);
+    }
+    for (const [at, x] of [["out", a - 0.008], ["in", b + 0.008]] as const) {
+      const m = pipeMat(); pipes.push({ m, at, k: k + 1 });
+      const len = ex.z - 0.0, pipe = P.mesh(new T3.CylinderGeometry(0.006, 0.006, len, 16), m, x, yp, len / 2); pipe.rotation.x = Math.PI / 2; P.addOpaque(pipe);
+      const riser = P.mesh(new T3.CylinderGeometry(0.006, 0.006, Math.abs(yp - ex.y) + 0.006, 16), m, x, (yp + ex.y) / 2, ex.z); P.addOpaque(riser);
+    }
+  });
 
   //  blade rows: a stator (fixed, darker) and a rotor (turning) in every stage
   const bladeGeo = P.keep(new T3.BoxGeometry(D.rowThick, 1, 0.014));
@@ -107,11 +123,14 @@ function makeLayer(kit: Kit, n: number, down: boolean, cooled: boolean, stations
     return { i, t, p };
   });
 
-  const tint = (m: T.MeshPhysicalMaterial, Tk: number) => { (m.userData.tint as T.Color).copy(kit.ramp(tintPosition(Tk))); m.emissive.copy(kit.ramp(tintPosition(Tk))).multiplyScalar(0.12); };
+  const ramp = (x: number) => { const [r, g, b] = rampRgb(x); return new T3.Color().setRGB(r / 255, g / 255, b / 255, T3.SRGBColorSpace); };
+  const tint = (m: T.MeshPhysicalMaterial, Tk: number, s: StagesSceneState) => { const c = ramp(tintPosition(Tk, s.tLo!, s.tHi!)); (m.userData.tint as T.Color).copy(c); m.emissive.copy(c).multiplyScalar(0.12); };
   return {
     set(s, t) {
-      stages.forEach((_, k) => tint(mats[stageMat[k]!]!, s[slotKey("To", k + 1)]!));
-      coolers.forEach((_, k) => tint(mats[coolMat[k]!]!, s[slotKey("Ti", k + 2)]!));
+      stages.forEach((_, k) => tint(mats[stageMat[k]!]!, s[slotKey("To", k + 1)]!, s));
+      exMat.forEach(({ m, k }) => tint(m, s[slotKey("Ti", k + 2)]!, s));
+      //  pipe out: the outlet of stage k; pipe in: the cooler's outlet, the inlet of stage k + 1
+      for (const { m, at, k } of pipes) m.color.copy(ramp(tintPosition(s[slotKey(at === "out" ? "To" : "Ti", at === "out" ? k : k + 1)]!, s.tLo!, s.tHi!)));
       M.setWeights(M.weights());
       for (const { i, t: th, p } of setters) { const st = stationOf(s, i); th(thermoFraction(st.T)); p(st.P / 1e5); }
       rotor.rotation.x = t * 1.2;  //  ILLUSTRATIVE speed
@@ -154,16 +173,22 @@ export interface Stages3DProps {
 export default function Stages3D(p: Stages3DProps) {
   const build = useMemo(() => buildStages, []);
   const card = (
-    <Paper p="xs" withBorder shadow="xs" style={{ maxWidth: 270 }} data-testid="stages-card">
+    <Paper p="xs" withBorder shadow="xs" style={{ flex: "0 0 260px", maxWidth: "100%", alignSelf: "flex-start", background: "var(--mantine-color-body)" }} data-testid="stages-card">
       <Text size="sm" fw={600}>{p.title}</Text>
       {p.card.map((r) => <Text size="xs" key={r.label}>{r.label}: {r.value}</Text>)}
       <Text size="xs" c="dimmed">click a gas segment to pick its stage</Text>
     </Paper>
   );
   const onPick = (id: string) => { const m = /^stage-(\d+)$/.exec(id); if (m && p.onPick) p.onPick(Number(m[1])); };
+  //  the card is a SIBLING of the scene, never inside its overlay: beside it on a wide screen, below it on a phone
   return (
-    <GlassLabView build={build} state={p.state} room={STAGES_ROOM} soundMap={SILENT} camera={STAGES_CAMERA} light={STAGES_LIGHT}
-      fallback={p.fallback} height={p.height ?? 480} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} onPick={onPick}
-      legend={card} banner={<Text size="xs" c="dimmed" data-testid="stages-banner">{BANNER}</Text>} />
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start", padding: "0 16px" }} data-testid="stages-layout">
+      <div style={{ flex: "1 1 520px", minWidth: 0 }} data-testid="stages-scene">
+        <GlassLabView build={build} state={p.state} room={STAGES_ROOM} soundMap={SILENT} camera={STAGES_CAMERA} light={STAGES_LIGHT}
+          fallback={p.fallback} height={p.height ?? 480} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} onPick={onPick}
+          banner={<Text size="xs" c="dimmed" data-testid="stages-banner">{bannerFor(p.state.tLo!, p.state.tHi!)}</Text>} />
+      </div>
+      {card}
+    </div>
   );
 }
