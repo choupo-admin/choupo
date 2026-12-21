@@ -586,6 +586,7 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     {
         auto os = opDict->subDict("osmotic");
         osmModel = OsmoticModel::New(os->lookupWordOrDefault("model", "vanHoff"));
+        osmModel->setLocus("spiralWoundModule '" + unitLabel + "'");
         osmModel->readParameters(os);
     }
     else

@@ -107,6 +107,7 @@ void BatchDiafilter::initialise(const DictPtr&       unitDict,
         auto os  = op->subDict("osmotic");
         osmotic_ = OsmoticModel::New(
                        os->lookupWordOrDefault("model", "vanHoff"));
+        osmotic_->setLocus("batchDiafilter '" + name() + "'");
         osmotic_->readParameters(os);
     }
     else
