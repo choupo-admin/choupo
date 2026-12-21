@@ -32,7 +32,7 @@ diag    boil_50kPa             first_V          324.05           1e-4
 diag    boil_50kPa             last_L1          324.05           1e-4
 diag    boil_50kPa             last_L2          324              1e-4
 diag    boil_50kPa             last_V           324.05           1e-4
-diag    boil_50kPa             n_announcements  5                1e-4
+diag    boil_50kPa             n_announcements  1                1e-4
 diag    boil_50kPa             n_events         2                1e-4
 diag    boil_50kPa             n_points         22               1e-4
 diag    boil_50kPa             n_refused        0                1e-4

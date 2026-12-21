@@ -75,12 +75,12 @@ export function curveFigure(ind: readonly Placed[], demand: number, showPublic: 
   const x = ind.map((p) => (p.from + p.to) / 2), w = ind.map((p) => p.capacity_kt);
   const runs = (p: Placed): boolean => p.from < demand;
   const outline = (name: string, y: number[], color: string, dash?: string) => ({
-    x, y, width: w, type: "bar" as const, name, marker: { color: "rgba(0,0,0,0)", line: { color, width: 1.5 } },
+    x, y, width: w, type: "bar" as const, name, marker: { color: "transparent", line: { color, width: 1.5 } },
     hovertemplate: `%{text}: ${name} %{y:.4f} EUR/kg<extra></extra>`, text: ind.map((p) => p.id), ...(dash ? {} : {}),
   });
   const data = [
     { x, y: ind.map((p) => p.cash), width: w, type: "bar" as const, name: "cash cost", text: ind.map((p) => p.id), textposition: "outside" as const,
-      marker: { color: ind.map((p) => (runs(p) ? PLOT_COLORS.accent : "#6b7280")) },
+      marker: { color: ind.map((p) => (runs(p) ? PLOT_COLORS.accent : PLOT_COLORS.axis)) },
       hovertemplate: "%{text}: cash cost %{y:.4f} EUR/kg<extra></extra>" },
     outline("direct variable cost (short-run floor)", ind.map((p) => p.variable), PLOT_COLORS.accent2),
     outline("full cost", ind.map((p) => p.full), PLOT_COLORS.warm),

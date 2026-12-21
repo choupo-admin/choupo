@@ -21,11 +21,13 @@ Rows that moved (old -> new, golden rows of `expected`):
 | row | before | after |
 |---|---|---|
 | `Lewis_last` | 0.850543 | 0.907365 |
-| `state_wetBulb_C` | 21.7337 | 21.8299 |
+| `state_wetBulb_C` | 21.7634 | 21.8601 |
 
 Every other row (humidity ratios, dew point, adiabatic-saturation temperature,
 enthalpy) is unchanged: they do not read the conductivity.  The wet bulb moves
 because the true wet-bulb line uses Le^(2/3).
+(Both wet-bulb values are on the water record of 2026-12-19, with the CODATA heat of
+vaporisation; on the record before it they were 21.7337 and 21.8299.)
 
 Readers re-recorded from the run, never typed:
 `gui/src/ui/methods/chartDecisionRecorded.json` (the four wet bulbs of the
