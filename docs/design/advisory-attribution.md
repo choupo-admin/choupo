@@ -305,7 +305,7 @@ The worst offender was never column13:
 | `stripper01_sour_water` | 120 | 7 | 114 |
 | `column13_sour_water_stage_identity` | 107 | 12 | 95 |
 | `flash13_acetic_ethanol_vacuum_flash` | 29 | 5 | 24 |
-| `column08_radfrac_multidraw` | 16 | 8 | 8 |
+| `column08_rigorous_multidraw` | 16 | 8 | 8 |
 | `basis01_two_unit_chain` | 15 | 9 | 6 |
 
 Every remaining case in the changed set moves by single digits.

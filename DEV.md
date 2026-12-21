@@ -2744,7 +2744,7 @@ accepts today, and that is a policy call.
 > CANNOT BE SIMULATED TODAY -- A MOLE-CHANGING REACTION IN A REACTIVE
 > COLUMN.**  His case, a backup file `MTBE_Intensified_30 pratos.bkp` kept under his
 > course folder (outside the repository): ONE rigorous reactive column `T901`
-> (`RADFRAC`, `NSTAGE = 15` -- the file name says 30 trays and the file has
+> (`NSTAGE = 15` -- the file name says 30 trays and the file has
 > 15 stages --, partial-vapour condenser, reactive stages 6 to 10, reaction
 > set `R-1`), methanol + a C4 cut -> MTBE.  A previous session left two Choupo
 > cases beside it (a direct translation and a reactor-plus-column approximation, both outside the repository) and a

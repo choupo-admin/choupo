@@ -2103,12 +2103,12 @@ NOTE: asking for a distillate ABOVE the azeotrope (x\_eth > 0.894) is physically
 \tutentry{column04\_multifeed\_sidedraw}{tutorials/steady/distillation/column04\_multifeed\_sidedraw}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (radfracLite) at (0.0,-0.0) {\textbf{radfracLite}\\[-1pt]{\tiny distillationColumn}};
-  \draw[->] ($(radfracLite.west)+(-1.05,-0.17)$) -- ($(radfracLite.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feed};
-  \draw[->] ($(radfracLite.west)+(-1.05,0.17)$) -- ($(radfracLite.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {feed2};
-  \draw[->] ($(radfracLite.east)+(0,-0.34)$) -- ($(radfracLite.east)+(1.05,-0.34)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
-  \draw[->] ($(radfracLite.east)+(0,0.00)$) -- ($(radfracLite.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
-  \draw[->] ($(radfracLite.east)+(0,0.34)$) -- ($(radfracLite.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {intermediateCut};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column.west)+(-1.05,-0.17)$) -- ($(column.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feed};
+  \draw[->] ($(column.west)+(-1.05,0.17)$) -- ($(column.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {feed2};
+  \draw[->] ($(column.east)+(0,-0.34)$) -- ($(column.east)+(1.05,-0.34)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column.east)+(0,0.00)$) -- ($(column.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {bottoms};
+  \draw[->] ($(column.east)+(0,0.34)$) -- ($(column.east)+(1.05,0.34)$) node[at end, above, font=\tiny, anchor=south east] {intermediateCut};
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{Simultaneous MESH column: two feeds + a liquid side draw (rigorous MESH)}
@@ -2127,16 +2127,16 @@ Multiple feeds as FLOWSHEET STREAMS (`inputs ( feed feed2 )`) + a liquid side dr
 \goldrow{stream}{distillate}{F}{0.0116666666667}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{intermediateCut}{F}{0.00416666666667}
-\goldrow{kpi}{radfracLite}{B}{0.0286111111111}
-\goldrow{kpi}{radfracLite}{D}{0.0116666666667}
-\goldrow{kpi}{radfracLite}{Q\_condenser\_kW}{-1483.3404699}
-\goldrow{kpi}{radfracLite}{Q\_reboiler\_kW}{1562.07835823}
-\goldrow{kpi}{radfracLite}{R}{3}
-\goldrow{kpi}{radfracLite}{T\_bottom}{395.938128965}
-\goldrow{kpi}{radfracLite}{T\_top}{354.958971774}
-\goldrow{kpi}{radfracLite}{feedStage}{5}
-\goldrow{kpi}{radfracLite}{nFeeds}{2}
-\goldrow{kpi}{radfracLite}{nSideDraws}{1}
+\goldrow{kpi}{column}{B}{0.0286111111111}
+\goldrow{kpi}{column}{D}{0.0116666666667}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-1483.3404699}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{1562.07835823}
+\goldrow{kpi}{column}{R}{3}
+\goldrow{kpi}{column}{T\_bottom}{395.938128965}
+\goldrow{kpi}{column}{T\_top}{354.958971774}
+\goldrow{kpi}{column}{feedStage}{5}
+\goldrow{kpi}{column}{nFeeds}{2}
+\goldrow{kpi}{column}{nSideDraws}{1}
 \goldmore{40}
 \end{tutgolden}
 
@@ -2259,16 +2259,16 @@ Expected --- close to, but NOT equal to, column02 (the gap IS the energy-balance
 \end{tutgolden}
 
 \clearpage
-\tutentry{column08\_radfrac\_multidraw}{tutorials/steady/distillation/column08\_radfrac\_multidraw}
+\tutentry{column08\_rigorous\_multidraw}{tutorials/steady/distillation/column08\_rigorous\_multidraw}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
-  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (radfrac) at (0.0,-0.0) {\textbf{radfrac}\\[-1pt]{\tiny distillationColumn}};
-  \draw[->] ($(radfrac.west)+(-1.05,-0.17)$) -- ($(radfrac.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feed1};
-  \draw[->] ($(radfrac.west)+(-1.05,0.17)$) -- ($(radfrac.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {feed2};
-  \draw[->] ($(radfrac.east)+(0,-0.51)$) -- ($(radfrac.east)+(1.05,-0.51)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
-  \draw[->] ($(radfrac.east)+(0,-0.17)$) -- ($(radfrac.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {bottoms};
-  \draw[->] ($(radfrac.east)+(0,0.17)$) -- ($(radfrac.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {drawC4};
-  \draw[->] ($(radfrac.east)+(0,0.51)$) -- ($(radfrac.east)+(1.05,0.51)$) node[at end, above, font=\tiny, anchor=south east] {drawC5};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny distillationColumn}};
+  \draw[->] ($(column.west)+(-1.05,-0.17)$) -- ($(column.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {feed1};
+  \draw[->] ($(column.west)+(-1.05,0.17)$) -- ($(column.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {feed2};
+  \draw[->] ($(column.east)+(0,-0.51)$) -- ($(column.east)+(1.05,-0.51)$) node[at end, below, font=\tiny, anchor=north east] {distillate};
+  \draw[->] ($(column.east)+(0,-0.17)$) -- ($(column.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {bottoms};
+  \draw[->] ($(column.east)+(0,0.17)$) -- ($(column.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {drawC4};
+  \draw[->] ($(column.east)+(0,0.51)$) -- ($(column.east)+(1.05,0.51)$) node[at end, above, font=\tiny, anchor=south east] {drawC5};
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{rigorous column: multi-feed + multi-side-draw distillation (C3/C4/C5/C6), full-MESH}
@@ -2284,14 +2284,14 @@ Expected --- close to, but NOT equal to, column02 (the gap IS the energy-balance
 \goldrow{stream}{drawC5}{F}{0.0152777777778}
 \goldrow{stream}{feed1}{F}{0.0277777777778}
 \goldrow{stream}{feed2}{F}{0.0277777777778}
-\goldrow{kpi}{radfrac}{B}{0.0125}
-\goldrow{kpi}{radfrac}{D}{0.0125}
-\goldrow{kpi}{radfrac}{Q\_condenser\_kW}{-850.501210504}
-\goldrow{kpi}{radfrac}{Q\_reboiler\_kW}{1831.8346548}
-\goldrow{kpi}{radfrac}{R}{4}
-\goldrow{kpi}{radfrac}{T\_bottom}{450.046937595}
-\goldrow{kpi}{radfrac}{T\_top}{326.384554449}
-\goldrow{kpi}{radfrac}{feedStage}{10}
+\goldrow{kpi}{column}{B}{0.0125}
+\goldrow{kpi}{column}{D}{0.0125}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-850.501210504}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{1831.8346548}
+\goldrow{kpi}{column}{R}{4}
+\goldrow{kpi}{column}{T\_bottom}{450.046937595}
+\goldrow{kpi}{column}{T\_top}{326.384554449}
+\goldrow{kpi}{column}{feedStage}{10}
 \goldmore{42}
 \end{tutgolden}
 

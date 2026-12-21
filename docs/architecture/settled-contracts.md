@@ -940,7 +940,7 @@ below that envelope on 28 of 31 columns (record:
 [`docs/design/no-closure-by-construction.md`](docs/design/no-closure-by-construction.md))
 -- the last two,
 `column04_multifeed_sidedraw` (-78.693876 kW) and
-`column08_radfrac_multidraw` (-891.980060 kW), both multi-feed, were not a
+`column08_rigorous_multidraw` (-891.980060 kW), both multi-feed, were not a
 column defect: each residual was exactly -(Q_reboiler + Q_condenser), because
 the energy report filed a unit with >= 2 process inlets and >= 2 outlets as an
 internal exchanger and dropped its duties from the plant boundary.  CLOSED

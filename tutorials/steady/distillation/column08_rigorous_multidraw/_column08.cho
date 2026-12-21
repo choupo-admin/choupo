@@ -9,7 +9,7 @@
       "x": -89.99999999999997,
       "y": 374.09090909090907
     },
-    "unit:radfrac": {
+    "unit:column": {
       "x": 261.81818181818176,
       "y": 272.72727272727275
     },
@@ -29,11 +29,11 @@
       "x": 705.4545454545454,
       "y": 505
     },
-    "duty:radfrac:reboiler": {
+    "duty:column:reboiler": {
       "x": 355,
       "y": 475
     },
-    "duty:radfrac:condenser": {
+    "duty:column:condenser": {
       "x": 355,
       "y": 150
     }

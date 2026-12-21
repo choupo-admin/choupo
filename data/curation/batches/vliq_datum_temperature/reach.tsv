@@ -203,8 +203,8 @@ sucrose	tutorials/steady/crystallisation/crystalliser02_msmpr	293.15		NO-TC
 sucrose	tutorials/steady/crystallisation/crystalliser03_pbe_size_independent	293.15		NO-TC
 sucrose	tutorials/steady/crystallisation/crystalliser04_size_dependent_growth	293.15		NO-TC
 nButane	tutorials/steady/distillation/column07_naphtaliSandholm	272.04	425.12	LIQUID-CANDIDATE
-nButane	tutorials/steady/distillation/column08_radfrac_multidraw	290.00	425.12	LIQUID-CANDIDATE
-propane	tutorials/steady/distillation/column08_radfrac_multidraw	290.00	369.83	LIQUID-CANDIDATE
+nButane	tutorials/steady/distillation/column08_rigorous_multidraw	290.00	425.12	LIQUID-CANDIDATE
+propane	tutorials/steady/distillation/column08_rigorous_multidraw	290.00	369.83	LIQUID-CANDIDATE
 CO2	tutorials/steady/distillation/column13_sour_water_stage_identity	350.00	304.13	GAS-ONLY
 nButane	tutorials/steady/distillation/column14_klemola_c4_splitter	314.20	425.12	LIQUID-CANDIDATE
 propane	tutorials/steady/distillation/column14_klemola_c4_splitter	314.20	369.83	LIQUID-CANDIDATE

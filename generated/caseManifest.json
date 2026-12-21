@@ -28411,7 +28411,7 @@
    "roles": [],
    "hasGolden": true
   },
-  "tutorials/steady/distillation/column08_radfrac_multidraw": {
+  "tutorials/steady/distillation/column08_rigorous_multidraw": {
    "application": "choupoSolve",
    "unitTypes": [
     "distillationColumn"
@@ -37329,7 +37329,7 @@
     "tutorials/steady/distillation/column05_reactive_methylacetate",
     "tutorials/steady/distillation/column06_fullMESH",
     "tutorials/steady/distillation/column07_naphtaliSandholm",
-    "tutorials/steady/distillation/column08_radfrac_multidraw",
+    "tutorials/steady/distillation/column08_rigorous_multidraw",
     "tutorials/steady/distillation/column09_tray_hydraulics",
     "tutorials/steady/distillation/column10_flooding",
     "tutorials/steady/distillation/column11_murphree",
@@ -38095,7 +38095,7 @@
     "tutorials/steady/distillation/column05_reactive_methylacetate",
     "tutorials/steady/distillation/column06_fullMESH",
     "tutorials/steady/distillation/column07_naphtaliSandholm",
-    "tutorials/steady/distillation/column08_radfrac_multidraw",
+    "tutorials/steady/distillation/column08_rigorous_multidraw",
     "tutorials/steady/distillation/column09_tray_hydraulics",
     "tutorials/steady/distillation/column10_flooding",
     "tutorials/steady/distillation/column11_murphree",
