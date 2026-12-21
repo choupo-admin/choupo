@@ -267,7 +267,6 @@ ED03 = ROOT / "tutorials/steady/electrodialysis/ed03_stack_record"
 ED04 = ROOT / "tutorials/steady/electrodialysis/ed04_limiting_current_multiionic"
 ED05 = ROOT / "tutorials/steady/electrodialysis/ed05_industrial_stack"
 ED09 = ROOT / "tutorials/steady/electrodialysis/ed09_wine_multiionic"
-MW_WATER = 0.0180153          # kg/mol, the unit's own molality closure
 FARADAY = 96485.33212
 
 #  THE TABLE: a second transcription of Geraldes & Afonso (2010), in SI.
@@ -558,7 +557,7 @@ def declared_op(case, unit, key):
 
 # ------------------------------------------- the Nernst term (C36)
 R_GAS = 8.314462618           # J/(mol K), core/Constants.H
-MW_WATER_KG = 0.0180153       # kg/mol, edCell's own molality closure
+MW_WATER_KG = water_record_mw_kg_per_kmol() * 1e-3   # kg/mol: the water record's own MW, which edCell's molality closure reads (C1015)
 
 
 def debye_huckel_factor(T):
