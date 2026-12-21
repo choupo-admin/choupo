@@ -27,6 +27,9 @@ import { Box } from "@mantine/core";
 import { useMeasuredWidth } from "./recordedCharts.js";
 import { T_TOL, celsius, crossingHeat, g4, processStreams, region, type NetworkCase } from "./henNetworkFacts.js";
 
+/** A duty on the diagram, to 0.1 kW: the runs close to 0.01 kW, so 59.99 is read as 60. */
+const kw = (v: number): string => String(Number(v.toFixed(1)));
+
 export type Row = "H1" | "H2" | "H2a" | "H2b" | "C1" | "C2";
 /** `page`: the row a stream name sits on: its stream, and the branch of a split. */
 export const rowOfStream = (name: string): Row => {
@@ -119,7 +122,7 @@ export function GridDiagram({ c, id }: { c: NetworkCase; id: string }): JSX.Elem
   );
   // a utility's duty sits above its circle, an exchanger's below, so neighbours on one row do not run together
   const duty = (x: number, row: Row, u: GridUnit): JSX.Element => (
-    <text x={x} y={y[row] + (row === "H2a" || u.kind !== "exchanger" ? -12 : 20)} textAnchor="middle" {...t} data-duty={u.name} data-value={u.duty}>{g4(u.duty)}</text>
+    <text x={x} y={y[row] + (row === "H2a" || u.kind !== "exchanger" ? -12 : 20)} textAnchor="middle" {...t} data-duty={u.name} data-value={u.duty}>{kw(u.duty)}</text>
   );
   const label = `Grid diagram of the network of ${c.id}: hot streams run left to right, cold streams right to left, the pinch at ${celsius(p.T_pinch_hot_K)} over ${celsius(p.T_pinch_cold_K)} degrees Celsius; duties in kW`;
   const across = units.filter((u) => u.across);
@@ -157,7 +160,7 @@ export function GridDiagram({ c, id }: { c: NetworkCase; id: string }): JSX.Elem
                 {circle(xh, h, u.across ? CROSS : "currentColor", null, `${u.name}-hot`)}
                 {circle(xc, k, u.across ? CROSS : "currentColor", null, `${u.name}-cold`)}
                 {u.across
-                  ? <text x={(xh + xc) / 2} y={(y[h] + y[k]) / 2} textAnchor="middle" {...t} fontWeight={700} fill={CROSS} stroke="var(--mantine-color-body)" strokeWidth={4} paintOrder="stroke" data-duty={u.name} data-value={u.duty}>{g4(u.duty)} across</text>
+                  ? <text x={(xh + xc) / 2} y={(y[h] + y[k]) / 2} textAnchor="middle" {...t} fontWeight={700} fill={CROSS} stroke="var(--mantine-color-body)" strokeWidth={4} paintOrder="stroke" data-duty={u.name} data-value={u.duty}>{kw(u.duty)} across</text>
                   : duty(xc, k, u)}
               </g>
             );

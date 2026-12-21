@@ -262,14 +262,14 @@ export function ExergyBar({ run }: { run: RunResult | null }): JSX.Element {
               <g key={p.id} data-exergy-part={p.id}>
                 <text x={ML - 6} y={y + 13} textAnchor="end" fontSize={11} fill={INK}>{p.label}</text>
                 <rect x={x} y={y} width={w} height={16} fill={p.fill} fillOpacity={p.fill === FAINT ? 0.55 : 0.85} stroke={INK} strokeWidth={0.6} />
-                <text x={x + w + 4} y={y + 13} fontSize={11} fill={INK}>{g3(p.v)} kW</text>
+                <text x={x + w + 4} y={y + 13} fontSize={11} fill={INK}>{p.v!.toFixed(1)} kW</text>
               </g>
             );
           })}
         </svg>
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
-        Each bar starts where the one above ends, so the six add to the work: blue, the exergy of the cold delivered; red, the
+        Each bar starts where the one above ends, so they add to the work: blue, the exergy of the cold delivered; red, the
         exergy of the heat given to the hot place; grey, the exergy destroyed in each device.{zero.length > 0 ? ` Zero to the balance and not drawn: ${zero.map((p) => p.label.replace("destroyed in ", "the ")).join(", ")}.` : ""}
       </Text>
     </Box>
