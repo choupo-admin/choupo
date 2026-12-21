@@ -1389,6 +1389,21 @@ concentrations in mol/m\textsuperscript{3} (\file{CSTR.cpp:701}) or
 kmol/m\textsuperscript{3} (\file{BatchReactor.cpp:450}); a lesson that shows
 such a number gives the unit the run printed.
 
+\paragraph{Reference states.}
+A molar enthalpy, entropy or Gibbs energy printed by the engine is counted
+from the elements-formation datum of the species at 298.15~K and
+1~bar, the ideal gas, so a heat of reaction is always a difference of two numbers on
+that one datum. A pure condensed phase is anchored to it by one law of the
+component's record: the vaporisation of the liquid to the ideal gas, the
+fusion of a solid to its liquid, the dissolution to the aqueous species
+(contract \code{One reference state per component} in
+\file{docs/architecture/settled-contracts.md}). A lesson that quotes such a
+number says which phase it belongs to; two numbers on different datums are
+never subtracted on a page. The values of the table above are held against
+this section by the gate \file{bin/curate/check\_lesson\_notation.py}
+(the unit of $R$, of a concentration and of an adsorbed loading, and the
+heat-rate symbol of each branch).
+
 \subsection{Vectors and components}
 
 For a mixture with $N_c$ components labelled $i = 1, \dots, N_c$:

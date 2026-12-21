@@ -372,7 +372,7 @@ export const PLANT_COST_QUIZ: readonly QuizQuestion[] = [
 export const PLANT_COST_LIMITS: readonly LessonLimit[] = [
   {
     id: "estimate-class",
-    title: "Estimate class",
+    title: "Spread between the early routes",
     body: "The routes of this chapter belong to the early {@estimate-class|classes of estimate}. The spread between them is a measure of the disagreement of methods, "
       + "not a confidence interval; a risk analysis of the project is another calculation. A factor stands in for the quotation of a vendor until "
       + "one exists, and the first price replaces the factor.",

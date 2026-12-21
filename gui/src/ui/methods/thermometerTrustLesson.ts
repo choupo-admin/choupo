@@ -76,7 +76,7 @@ export const THERMOMETER_STEPS: readonly LessonStep[] = [
     body: "A constant-volume gas thermometer determines temperature from the pressure of a fixed "
       + "amount of gas.  Its simplest, idealised form reads the temperature from the gas law, "
       + "\\(T = P v/R\\), which is exact only in the limit \\(P \\to 0\\).  At a finite pressure "
-      + "\\(P v = Z R T\\), so an idealised thermometer that evaluated \\(P v/R\\) directly would read "
+      + "\\(P v = Z R T\\), with \\(Z\\) the compressibility factor, so an idealised thermometer that evaluated \\(P v/R\\) directly would read "
       + "\\(Z T\\) and err by \\((Z - 1)\\,T\\).  The error is signed: it is positive where \\(Z > 1\\) and "
       + "negative where \\(Z < 1\\).  A real gas thermometer is not this idealised one; it works from "
       + "pressure ratios against a reference state, with corrections for the dead volume, the thermal "

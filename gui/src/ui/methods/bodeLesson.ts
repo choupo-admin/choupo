@@ -55,8 +55,8 @@ export const BODE_STEPS: readonly LessonStep[] = [
       { id: "frequency-response", name: "Frequency response",
         terms: ["frequency response"] },
     ],
-    body: "A linear, time-invariant and stable system driven by a sinusoid answers, once the "
-      + "start-up transient has decayed, with a sinusoid of the same frequency.  Linearity "
+    body: "The frequency response of a linear, time-invariant and stable system driven by a sinusoid is its answer, once the "
+      + "start-up transient has decayed: a sinusoid of the same frequency.  Linearity "
       + "preserves the frequency and the shape, time invariance makes the answer the same from "
       + "one cycle to the next, and stability makes the transient decay; an unstable system has "
       + "no steady sinusoidal response.  The output differs from the input in two quantities "

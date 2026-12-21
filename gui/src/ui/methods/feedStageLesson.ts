@@ -66,7 +66,7 @@ export const FEED_STAGE_STEPS: readonly LessonStep[] = [
       + "bottoms. Under constant molar overflow the liquid and vapour flows are constant within "
       + "each section, so the compositions of the streams passing between two stages, the liquid "
       + "\\(x_j\\) leaving stage \\(j\\) and the vapour \\(y_{j+1}\\) rising to it, lie on a "
-      + "straight {@operating-line|operating line}: the rectifying line above the feed and the stripping line below "
+      + "straight {@operating-line|operating line}: the {@rectifying-line|rectifying line} above the feed and the stripping line below "
       + "it. The streams leaving one stage, \\(x_j\\) and \\(y_j\\), lie on the equilibrium curve. "
       + "A column is the staircase between the curve and the lines. The two lines meet at one "
       + "point, of abscissa \\(x_I\\). A step taken on the rectifying line past that point, or on "

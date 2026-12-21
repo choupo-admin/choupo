@@ -266,7 +266,7 @@ export const COLUMN_CONTROL_LIMITS: readonly {
   },
   {
     id: "no-relative-gain",
-    title: "Relative gain",
+    title: "Gains quoted, not computed",
     body: "The published arguments about these structures are largely arguments about "
       + "relative gains, and the engine publishes no gain matrix.  The heuristic cards "
       + "quote those numbers as their authors' numbers, none of them checked by this "
