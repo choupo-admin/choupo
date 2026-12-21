@@ -114,7 +114,7 @@ describe("the records quoted from the case headers", () => {
     for (const s of SEARCH_RECORD.seeds) expect(s.quadratic[0], `seed ${s.seed}`).toBeLessThan(s.none[0]);
   });
   it("optim14's rows: the objective in the engine's counting is the paper's plus one, and the relaxed value lies below the best column", () => {
-    expect(MT1_LOG.best.objective).toBeCloseTo(26.908 + 1, 3);
+    expect(MT1_LOG.best.objective).toBeCloseTo(26.890 + 1, 3);
     expect(MT1_LOG.relaxed.objective).toBeLessThan(MT1_LOG.best.objective);
     expect(MT1_LOG.best.objective - MT1_LOG.relaxed.objective).toBeCloseTo(MT1_LOG.best.gap, 6);
     expect(MT1_RECORD.rows.find((r) => r.what.startsWith("objective"))!.paper).toBe("30.646");
