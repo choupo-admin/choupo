@@ -278,21 +278,6 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
   },
   {
     n: 11,
-    title: "A real heat pump: the butane splitter",
-    body: "Compressing the vapour that a column already has is the heat pump of distillation: the working fluid is the process "
-      + "fluid itself, the lift is the small temperature difference between the top and the bottom of the column plus an "
-      + "approach, and the coefficient of performance is high because the lift is small.  The measured butane splitter of the "
-      + "tree runs this loop; its compressor work and the duty of its reboiler coil are two rows of its case.  The table "
-      + "reads them and divides them with the same function as the ammonia machine above, so a coefficient of performance "
-      + "shown in two chapters has one value.  The comparison with the cooling cycle of this chapter is the lift: the splitter "
-      + "moves heat across a few kelvin, the ammonia machine across tens.  The exergy and the primary energy of the splitter "
-      + "belong to the chapter on the column, which this step does not repeat.",
-    leadsTo: { tool: "column-exergy-heat-pump", toolLabel: "Heat pump on a column", stepTitle: "The heat pump: what the loop moves",
-      body: "That chapter gives the duty, the work, the exergy and the primary energy of the loop on the butane splitter." },
-    note: "The coil duty and the compressor work are golden rows of the case; the coefficient of performance is the page's ratio.",
-  },
-  {
-    n: 12,
     title: "Which fluid may be used: three questions",
     defines: [
       { id: "refrigerant", name: "Refrigerant", terms: ["refrigerant", "working fluid of a heat pump"] },
@@ -310,7 +295,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
     note: "The recital that names the natural alternatives is a row of the reading, quoted in the next steps' source list.",
   },
   {
-    n: 13,
+    n: 12,
     title: "Why the law looks at the molecule: global warming potential",
     defines: [
       { id: "global-warming-potential", name: "Global warming potential", terms: ["global warming potential", "GWP"] },
@@ -342,7 +327,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
     note: "Water is not a row of any annex; Annex VI gives a default value for a substance it does not list, and carbon dioxide is the reference of the definition.",
   },
   {
-    n: 14,
+    n: 13,
     title: "What may be placed on the market, and from when",
     body: "Annex IV lists, by type of equipment and by rated capacity, the date from which a product with a fluorinated gas above a "
       + "threshold of potential may not be placed on the market, and Article 11 makes the prohibition the law.  Heat pumps and "
@@ -357,7 +342,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
     note: "A row's verdict is the page's arithmetic on the annex values: a fluid passes a row when its potential is below the row's threshold; a non-fluorinated fluid is outside every row.",
   },
   {
-    n: 15,
+    n: 14,
     title: "Flammable and toxic fluids",
     body: "The fluids that pass the thresholds of the previous step include the natural refrigerants, and several of them are "
       + "flammable or toxic: the regulation says so in its own words when it asks Member States to train and certify the "
@@ -372,7 +357,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
     note: "The classes of the refrigerant designation standard are outside this reading; the quoted sentences are the whole of what the law and the product standard are read to say here.",
   },
   {
-    n: 16,
+    n: 15,
     title: "What is still moving",
     body: "A reading of the law is a photograph.  The Official Journal act is the text that binds, the consolidated text is a reading aid "
       + "that says so of itself, and corrigenda correct the act after publication: the list below is every corrigendum the "
@@ -383,6 +368,21 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "State's request.  The product standard has had editions of its own.  A student who needs a date for a real machine checks "
       + "the consolidated text on the day.",
     note: "The nightly check of the project asks the Publications Office for acts that correct or amend the regulation after the date of the reading and warns when it finds one.",
+  },
+  {
+    n: 16,
+    title: "A real heat pump: the butane splitter",
+    body: "Compressing the vapour that a column already has is the heat pump of distillation: the working fluid is the process "
+      + "fluid itself, the lift is the small temperature difference between the top and the bottom of the column plus an "
+      + "approach, and the coefficient of performance is high because the lift is small.  The measured butane splitter of the "
+      + "tree runs this loop; its compressor work and the duty of its reboiler coil are two rows of its case.  The table "
+      + "reads them and divides them with the same function as the ammonia machine above, so a coefficient of performance "
+      + "shown in two chapters has one value.  The comparison with the cooling cycle of this chapter is the lift: the splitter "
+      + "moves heat across a few kelvin, the ammonia machine across tens.  The exergy and the primary energy of the splitter "
+      + "belong to the chapter on the column, which this step does not repeat.",
+    leadsTo: { tool: "column-exergy-heat-pump", toolLabel: "Heat pump on a column", stepTitle: "The heat pump: what the loop moves",
+      body: "That chapter gives the duty, the work, the exergy and the primary energy of the loop on the butane splitter." },
+    note: "The coil duty and the compressor work are golden rows of the case; the coefficient of performance is the page's ratio.",
   },
 ];
 
@@ -531,14 +531,14 @@ export const HEATPUMP_LAW_QUIZ: readonly QuizQuestion[] = (() => {
       correct: passes ? 1 : 0,
       feedback: `The limit of point 8(b) is a potential of ${P8B.limit!.gwp} or more; the value of R-32 is ${R32.gwp100Printed}, which is ${passes ? "below" : "at or above"} it.  `
         + `The point's own exception for safety requirements at the site raises the limit to ${P8B.safetyGwp}, and then the fluid passes.`,
-      steps: [13, 14],
+      steps: [12, 13],
     },
     {
       id: "hp-law-quota",
       q: "One tonne of CO2-equivalent quota is spent on R-134a.  How many kilograms of the gas does it buy?",
       options: opts, correct: 0,
       feedback: `A tonne is 1000 kg of CO2 equivalent, and one kilogram of R-134a counts as ${R134.gwp100Printed} kg of it: 1000 / ${R134.gwp100Printed} = ${fix(kg)} kg.`,
-      steps: [13],
+      steps: [12],
     },
     {
       id: "hp-law-operation",
@@ -548,7 +548,7 @@ export const HEATPUMP_LAW_QUIZ: readonly QuizQuestion[] = (() => {
       correct: 0,
       feedback: "Article 13(19) prohibits the putting into operation after the date unless the operator can show that the safety requirements at the site "
         + "do not permit the lower potential, or that the equipment was placed on the market before the date; Article 11(1), last subparagraph, asks for the same kind of evidence for the later supply of earlier equipment.",
-      steps: [14],
+      steps: [13],
     },
   ];
 })();

@@ -526,9 +526,10 @@ export function heatPumpBlocks(parts: HeatPumpParts, predict?: { a: Prediction; 
     section("mechanism", 1, bench(parts.mechanism)), section("devices", 2, bench(parts.devices)), section("energy", 3, bench(parts.energy)),
     section("cop", 4, copPiece), section("carnot", 5, carnotPiece),
     section("ts-diagram", 6, bench(parts.ts)), section("ph-diagram", 7, bench(parts.ph)), section("exergy", 8, bench(parts.exergy)),
-    section("utility", 9, bench(parts.utility)), section("fluid", 10, bench(parts.fluid)), section("splitter", 11, bench(parts.splitter)),
-    section("law-intro", 12, bench(parts.lawIntro)), section("law-gwp", 13, bench(parts.lawGwp)), section("law-market", 14, bench(parts.lawMarket)),
-    section("law-safety", 15, bench(parts.lawSafety)), section("law-moving", 16, bench(parts.lawMoving)),
+    section("utility", 9, bench(parts.utility)), section("fluid", 10, bench(parts.fluid)),
+    section("law-intro", 11, bench(parts.lawIntro)), section("law-gwp", 12, bench(parts.lawGwp)), section("law-market", 13, bench(parts.lawMarket)),
+    section("law-safety", 14, bench(parts.lawSafety)), section("law-moving", 15, bench(parts.lawMoving)),
+    section("splitter", 16, bench(parts.splitter)),
     { id: "problems", title: "Open problems", pieces: [bench(parts.problems)] },
   ];
 }
