@@ -1104,9 +1104,10 @@ export function TeachesLine({ tool, pageRef }: {
   //  family and the chapter's one-line `why` instead; `teaches` still serves
   //  the catalogue, the home and Find.
   const fam = familyOf(tool.id);
-  const pilotWhy = fam && originWordsMode(fam.id) === "words"
-    ? fam.steps.find((s) => s.tool === tool.id)?.why : undefined;
-  const caption = pilotWhy !== undefined ? `${fam!.title}: ${pilotWhy}` : tool.teaches;
+  //  2026-12-21: every family, not the pilot alone.  `teaches` is a catalogue
+  //  paragraph; on a page it was cut by the ellipsis after a dozen words.
+  const why = fam?.steps.find((s) => s.tool === tool.id)?.why;
+  const caption = why !== undefined ? `${fam!.title}: ${why}` : tool.teaches;
   return (
     <Group gap={6} wrap="nowrap" align={narrow ? "flex-start" : "center"} px={12} py={4}
       style={{ flexShrink: 0 }}>
