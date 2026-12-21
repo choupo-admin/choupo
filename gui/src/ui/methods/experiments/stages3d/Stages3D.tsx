@@ -37,7 +37,7 @@ function makeLayer(kit: Kit, n: number, down: boolean, cooled: boolean, stations
   const { THREE: T3, materials: M } = kit;
   const tracked: T.Object3D[] = [];
   const wrapped: Kit = { ...kit, see: (o, order) => { tracked.push(o); return kit.see(o, order); } };
-  const P = makeParts(wrapped);
+  const P = makeParts(wrapped, { overlay: true });
   const steel = M.steel();
   const AX = D.axisY, v2 = (r: number, y: number) => new T3.Vector2(r, y);
   const { stages, coolers } = layout(n, cooled);

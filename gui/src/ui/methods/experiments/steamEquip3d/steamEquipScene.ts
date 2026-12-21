@@ -15,25 +15,24 @@
  *  THE CROSSED BOILER ROW is an EXHIBIT of what the engine does not yet catch
  *  (stack below the feedwater); it carries a flag, a label and a plate, and is
  *  never drawn as a state of the machine.
- *  The ramp and the lightness are those of the stages scene (imported, not copied).
+ *  The ramp, the clamp, the tint position and the range banner are the shared kit's (../sceneKit.ts, imported, not copied).
  */
-import { rampPosition } from "../../../../case/glassColumn.js";
 import { chooseView } from "../../../glassLab/webglProbe.js";
-import { CROSSED_SENTENCE, RESISTANCES, SECTIONS, airMoleFraction, controllingOf, crossedRow, isBoiler, type Section } from "../../steamCycleEquipmentChapterFacts.js";
+import { CROSSED_SENTENCE, RESISTANCES, SECTIONS, airMoleFraction, controllingOf, crossedRow, distribution, isBoiler, ventOverSteam, type Section } from "../../steamCycleEquipmentChapterFacts.js";
 import {
-  airFractionsOffered, boilerRow, condenser02Row, condenser03Row, coolantOffered, GAS_GRID_PER_WATER,
-  type BoilerRow, type Condenser02Row, type Condenser03Row,
+  airFractionsOffered, boilerRow, condenser02Row, condenser03Row, coolantOffered, deaeratorRow, deaeratorRows, GAS_GRID_PER_WATER,
+  type BoilerRow, type Condenser02Row, type Condenser03Row, type DeaeratorRow,
 } from "../../steamCycleEquipmentFacts.js";
-import { rampRgb } from "../stages3d/stagesScene.js";
+import { clamp01, rampRgb, rangeBanner, tintPosition } from "../sceneKit.js";
 
-export { chooseView, rampRgb, rampPosition };
+export { chooseView, rampRgb, tintPosition };
 
-export type EquipKind = "boiler" | "condenserA" | "condenserB";
+export type EquipKind = "boiler" | "condenserA" | "condenserB" | "deaerator";
 export type EquipState = Record<string, number>;
 export type Origin = "engine" | "page";
 export interface CardRow { label: string; value: string; origin: Origin }
 /** What an instrument reads: its id, its value in the unit the scale uses, and the row of the table it comes from. */
-export interface Instrument { id: string; kind: "thermometer" | "dial"; value: number; unit: "K" | "MW"; from: string; origin: Origin }
+export interface Instrument { id: string; kind: "thermometer" | "dial" | "bar"; value: number; unit: "K" | "MW" | "kmol/h" | "ug/kg" | "y/x"; from: string; origin: Origin }
 
 /** Drawing scales: thermometers (K) per bench, duty dials (MW). */
 export const T_SCALE_BOILER = { lo: 250, hi: 1600 } as const;
@@ -49,12 +48,10 @@ export const BANNER =
 export const EXHIBIT_BANNER =
   "EXHIBIT, NOT A STATE OF THE MACHINE: the stack leaves colder than the feedwater enters; the engine exits 0 and its second-law line for the heat wire VIOLATES.  " + CROSSED_SENTENCE + ".";
 export const bannerFor = (lo: number, hi: number, exhibit = false): string =>
-  `${exhibit ? EXHIBIT_BANNER + "  " : ""}${BANNER.replace("Tint scaled to this run's range.", "")}Tint scaled to this run's range, ${Number(lo.toPrecision(4))} K to ${Number(hi.toPrecision(4))} K.`;
+  rangeBanner(`${exhibit ? EXHIBIT_BANNER + "  " : ""}${BANNER.replace("  Tint scaled to this run's range.", "")}`, lo, hi);
 
-const clamp01 = (x: number): number => (Number.isFinite(x) ? Math.min(1, Math.max(0, x)) : 0);
 export const gaugeAngle = (v: number, max: number): number => GAUGE_ARC.from + (GAUGE_ARC.to - GAUGE_ARC.from) * clamp01(v / max);
 export const thermoFraction = (T: number, s: { lo: number; hi: number }): number => clamp01((T - s.lo) / (s.hi - s.lo));
-export const tintPosition = (T: number, lo: number, hi: number): number => rampPosition(T, lo, hi);
 /** `page`: a duty in MW from kW. */
 export const mw = (kW: number): number => Math.abs(kW) / 1000;
 
@@ -209,3 +206,72 @@ export function ctrlBar(code: number): number {
 }
 /** The phase of a stream as a number the kit can tween (0 liquid, 1 two-phase, 2 vapour). */
 export const phaseCode = (vf: number): number => (phaseOf(vf) === "liquid" ? 0 : phaseOf(vf) === "two-phase" ? 1 : 2);
+
+// ---- deaerator (C1005 S4): a tank under a spray dome; the vent and the deaerated water of one recorded run ---------------------
+
+export const GASES = ["O2", "N2", "CO2"] as const;
+export type Gas = (typeof GASES)[number];
+/** The mixed temperature's thermometer (K); a drawing scale, wide enough for every row. */
+export const T_SCALE_DEA = { lo: 360, hi: 380 } as const;
+const dRows = (): DeaeratorRow[] => deaeratorRows();
+/** The vent dial's full scale, kmol/h: the largest recorded vent rounded up to a multiple of 5 (a drawing scale). */
+export const VENT_MAX_KMOL_H: number = Math.ceil(Math.max(...dRows().map((r) => r.vent_kmol_h)) / 5) * 5;
+/** The range of the residual oxygen over the recorded runs, ug/kg: the log tint of the deaerated water runs from its low end to its high end. */
+export const DO_RANGE = { lo: Math.min(...dRows().map((r) => r.residual_ug_per_kg.O2)), hi: Math.max(...dRows().map((r) => r.residual_ug_per_kg.O2)) } as const;
+/** The range of the oxygen mole fraction of the vent over the recorded runs: the log tint of the plume. */
+export const VENT_O2_RANGE = { lo: Math.min(...dRows().map((r) => r.vent_composition.O2!)), hi: Math.max(...dRows().map((r) => r.vent_composition.O2!)) } as const;
+/** The decades the y-over-x bars span (the decade below the smallest and above the largest ratio of any recorded row, any gas). */
+export const YX_DECADES = ((): { lo: number; hi: number } => {
+  const v = dRows().flatMap((r) => GASES.map((g) => distribution(r, g)));
+  return { lo: Math.floor(Math.log10(Math.min(...v))), hi: Math.ceil(Math.log10(Math.max(...v))) };
+})();
+/** Position of x on a logarithmic scale between lo and hi, in [0, 1] (a drawing: where the tint and the bars sit). */
+export const logFraction = (x: number, lo: number, hi: number): number => clamp01((Math.log10(x) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)));
+/** The verdict words of the laws as the table prints them, with the number the scene tweens. */
+export const LAW_WORDS = ["HOLDS", "NOT_JUDGED", "VIOLATES"] as const;
+export const lawCode = (word: string): number => { const i = (LAW_WORDS as readonly string[]).indexOf(word); return i < 0 ? 3 : i; };
+export const lawWord = (code: number): string => LAW_WORDS[code] ?? "OTHER";
+
+export const DEA_BANNER =
+  "States computed by the engine (a recorded run of deaerator01_single_stage): the temperature, the vent flow, the mole fractions of the three gases and, by the generator's division, the residual in ug/kg.  The dome, the trays, the droplets, the sizes, the water level and the plume are a drawing, not to scale; the engine solves ONE equilibrium stage.";
+export function deaeratorBanner(): string {
+  return `${DEA_BANNER}  Tints are logarithmic over the recorded runs: the water, from ${Number(DO_RANGE.lo.toPrecision(3))} to ${Number(DO_RANGE.hi.toPrecision(3))} ug/kg of oxygen; the plume, from ${Number(VENT_O2_RANGE.lo.toPrecision(3))} to ${Number(VENT_O2_RANGE.hi.toPrecision(3))} of oxygen by mole.`;
+}
+
+export function deaeratorRowFor(steam: number): DeaeratorRow | null {
+  const r = deaeratorRow(steam);
+  return r && r.rc === 0 ? r : null;
+}
+export function deaeratorState(r: DeaeratorRow): EquipState {
+  return {
+    kind: 3, exhibit: 0, tLo: DO_RANGE.lo, tHi: DO_RANGE.hi, steam: r.steam_kmol_h, tMix: r.T_K, vOverF: r.V_over_F, vent: r.vent_kmol_h,
+    doO2: r.residual_ug_per_kg.O2, doN2: r.residual_ug_per_kg.N2, doCO2: r.residual_ug_per_kg.CO2, ventO2: r.vent_composition.O2!,
+    yxO2: distribution(r, "O2"), yxN2: distribution(r, "N2"), yxCO2: distribution(r, "CO2"), energy: lawCode(r.laws.energy ?? ""),
+  };
+}
+export function deaeratorInstruments(r: DeaeratorRow): Instrument[] {
+  const out: Instrument[] = [
+    { id: "thermometer-mix", kind: "thermometer", value: r.T_K, unit: "K", from: "T_K", origin: "engine" },
+    { id: "dial-vent", kind: "dial", value: r.vent_kmol_h, unit: "kmol/h", from: "vent_kmol_h", origin: "engine" },
+    { id: "bar-residual", kind: "bar", value: r.residual_ug_per_kg.O2, unit: "ug/kg", from: "residual_ug_per_kg.O2", origin: "page" },
+  ];
+  for (const g of GASES) out.push({ id: `bar-yx-${g}`, kind: "bar", value: distribution(r, g), unit: "y/x", from: `vent_composition.${g}`, origin: "page" });
+  return out;
+}
+export function deaeratorCard(r: DeaeratorRow): CardRow[] {
+  const rows: CardRow[] = [
+    row("steam fed (the run's input)", `${fmt(r.steam_kmol_h)} kmol/h`),
+    row("mixture", `${fmt(r.T_K, 6)} K, vapour fraction ${fmt(r.V_over_F)}`),
+    row("vent", `${fmt(r.vent_kmol_h)} kmol/h; ${fmt(ventOverSteam(r), 3)} of the steam fed (page: vent over steam)`),
+  ];
+  for (const g of GASES) {
+    rows.push(row(`${g}: vent, water (mole fraction)`, `${fmt(r.vent_composition[g]!, 4)}, ${fmt(r.deaerated_composition[g]!, 4)}`));
+    rows.push(row(`${g}: y over x (page), residual`, `${fmt(distribution(r, g), 4)}, ${fmt(r.residual_ug_per_kg[g], 4)} ug/kg (generator's division)`, "page"));
+  }
+  rows.push(row("residual x vent, O2, N2, CO2", GASES.map((g) => fmt(r.residual_x_vent[g], 4)).join(", "), "page"));
+  rows.push(row("laws", Object.entries(r.laws).map(([k, x]) => `${k} ${x}`).join(", ")));
+  if (r.laws.energy === "NOT_JUDGED") rows.push(row("energy", "NOT_JUDGED: the case declares no duty, so the engine does not judge the energy balance", "page"));
+  rows.push(row("trays and droplets", "one equilibrium stage in the engine; the trays and the spray are a drawing", "page"));
+  rows.push(row("Henry advisory", "the engine's log may print advisories for iterates above the oxygen record's window (request E7); the scene does not show them", "page"));
+  return rows;
+}

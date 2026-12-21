@@ -47,7 +47,7 @@ import {
   gapAtBoiling, isBoiler, largestResistance, latentFraction, problemRows, productSpread, rankineCheck, stoppedCoolants,
   sectionShares, stackMarginK, uaDtKW, waterDutyKW, zoneReduction, ventOverSteam, type Section,
 } from "./steamCycleEquipmentChapterFacts.js";
-import { BoilerGlass, CondenserAGlass, CondenserBGlass } from "./SteamEquipGlass.js";
+import { BoilerGlass, CondenserAGlass, CondenserBGlass, DeaeratorGlass } from "./SteamEquipGlass.js";
 import { residualVentProduct } from "./steamCycleEquipmentFacts.js";
 import type { BoilerRow } from "./steamCycleEquipmentFacts.js";
 
@@ -422,6 +422,7 @@ function HenryCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Eleme
           </Table.Tbody>
         </Table>
       </Box>
+      <DeaeratorGlass k={k} />
       <Text size="sm" data-deaerator-state="">The mixture settles at {g4(d.T_K)} K with a vapour fraction of {g4(d.V_over_F)}; the vent is {g4(d.vent_kmol_h)} kmol/h, {g3(ventOverSteam(d))} of the steam fed (page: vent over steam).</Text>
     </Box>
   );
