@@ -1,0 +1,64 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  hen01_four_stream_mer -- design specification
+
+  Eight unknowns, eight terminal temperatures (the hand design of the
+  flowsheetDict header):
+
+    A_E1  recH1C1 area      -> H1 leaves recH1C1 at 90 C (the pinch)
+    A_E2  recH1C2 area      -> H1 leaves recH1C2 at 80 C
+    A_E4  recH2C1 area      -> H2's branch leaves at 60 C
+    A_E3  recH2C2 area      -> H2's other branch leaves at 60 C
+    f_a   the split of H2   -> C1 leaves recH2C1 at 70 C (the pinch)
+    Q_cH1 cooler of H1      -> H1 leaves at 60 C
+    Q_hC1 heater of C1      -> C1 leaves at 125 C
+    Q_hC2 heater of C2      -> C2 leaves at 100 C
+
+  Not asked: the temperature where C2 meets the pinch (it follows), the
+  temperature of C1 after recH1C1, and any utility total.
+\*---------------------------------------------------------------------------*/
+
+type         designSpec;
+
+manipulate
+(
+    { variable A_E1;   min 0.1 m2;   max 500 m2; }
+    { variable A_E2;   min 0.1 m2;   max 500 m2; }
+    { variable A_E3;   min 0.1 m2;   max 500 m2; }
+    { variable A_E4;   min 0.1 m2;   max 500 m2; }
+    { variable f_a;    complement f_b;   min 0.2;  max 0.8; }
+    { variable Q_cH1;  min -200 kW;  max 0 kW; }
+    { variable Q_hC1;  min 0 kW;     max 300 kW; }
+    { variable Q_hC2;  min 0 kW;     max 300 kW; }
+);
+
+targets
+(
+    { path  h1a.T;      value 363.15 K;  tol 1e-4 K; }
+    { path  h1b.T;      value 353.15 K;  tol 1e-4 K; }
+    { path  h2aOut.T;   value 333.15 K;  tol 1e-4 K; }
+    { path  h2bOut.T;   value 333.15 K;  tol 1e-4 K; }
+    { path  c1a.T;      value 343.15 K;  tol 1e-4 K; }
+    { path  h1Out.T;    value 333.15 K;  tol 1e-4 K; }
+    { path  c1Out.T;    value 398.15 K;  tol 1e-4 K; }
+    { path  c2Out.T;    value 373.15 K;  tol 1e-4 K; }
+);
+
+options
+{
+    maxIter      60;
+    tolF         1.0e-3;
+    fdStep       1.0e-4;
+}
+
+report
+{
+    file         designspec_history.csv;
+}

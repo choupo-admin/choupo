@@ -187,6 +187,12 @@ ENTRIES = [
        note="C1012 S4: ARITHMETIC OF THE RELAXATION, not an engine run: exact simplex and branch and bound on the "
             "pool quality of optim18/optim19, from the numbers the case declares and the rows of poolingRuns.json "
             "(the incumbent); no engine needed (settled-contracts: RELAXATION ARITHMETIC)"),
+    _e("henNetworkTable", ["gui/src/case/henNetworkTable.json"],
+       [PY, "bin/curate/c1012_hen_table.py"],
+       [PY, "bin/curate/c1012_hen_table.py", "--check"], "pre",
+       note="C1012 S5: rows of the `expected` goldens of hen01_four_stream_mer and hen02_cross_pinch (duties, terminal "
+            "temperatures and areas the design specification solved, the pinch pass's own KPIs); no engine is run, the "
+            "goldens are what a run printed"),
     _e("uf-synthetic-bench-datasets", ["tutorials/steady/membranes/membrane30_uf_bench_fit/constant/experimental/synthetic_*.dat"],
        [PY, "bin/curate/c1009_synthetic_bench.py"],
        [PY, "bin/curate/c1009_synthetic_bench.py", "--check"], "build",

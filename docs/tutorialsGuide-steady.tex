@@ -12738,6 +12738,145 @@ The preheater (UPSTREAM of the column) is heated by the column's CONDENSER duty 
 \end{tutgolden}
 
 \clearpage
+\tutentry{hen01\_four\_stream\_mer}{tutorials/steady/heat/hen01\_four\_stream\_mer}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitH2) at (0.0,-0.0) {\textbf{splitH2}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH2C1) at (2.9,-0.0) {\textbf{recH2C1}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH1C1) at (5.8,-0.0) {\textbf{recH1C1}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH1C2) at (8.7,-0.0) {\textbf{recH1C2}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH2C2) at (11.6,-0.0) {\textbf{recH2C2}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mixH2) at (14.5,-0.0) {\textbf{mixH2}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (heaterC1) at (8.7,-1.7) {\textbf{heaterC1}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (heaterC2) at (14.5,-1.7) {\textbf{heaterC2}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (coolerH1) at (11.6,-1.7) {\textbf{coolerH1}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(splitH2.west)+(-1.05,0.00)$) -- ($(splitH2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {h2In};
+  \draw[->] (splitH2) -- (recH2C1) node[midway, above, font=\tiny] {h2b};
+  \draw[->] ($(recH2C1.west)+(-1.05,0.00)$) -- ($(recH2C1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {c1In};
+  \draw[->] ($(recH1C1.west)+(-1.05,0.00)$) -- ($(recH1C1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {h1In};
+  \draw[->] (recH2C1) -- (recH1C1) node[midway, above, font=\tiny] {c1a};
+  \draw[->] (recH1C1) -- (recH1C2) node[midway, above, font=\tiny] {h1a};
+  \draw[->] ($(recH1C2.west)+(-1.05,0.00)$) -- ($(recH1C2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {c2In};
+  \draw[->] (splitH2) -- (recH2C2) node[midway, above, font=\tiny] {h2a};
+  \draw[->] (recH1C2) -- (recH2C2) node[midway, above, font=\tiny] {c2a};
+  \draw[->] (recH2C2) -- (mixH2) node[midway, above, font=\tiny] {h2aOut};
+  \draw[->] (recH2C1) -- (mixH2) node[midway, above, font=\tiny] {h2bOut};
+  \draw[->] (recH1C1) -- (heaterC1) node[midway, above, font=\tiny] {c1b};
+  \draw[->] (recH2C2) -- (heaterC2) node[midway, above, font=\tiny] {c2b};
+  \draw[->] (recH1C2) -- (coolerH1) node[midway, above, font=\tiny] {h1b};
+  \draw[->] ($(mixH2.east)+(0,0.00)$) -- ($(mixH2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {h2Out};
+  \draw[->] ($(heaterC1.east)+(0,0.00)$) -- ($(heaterC1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {c1Out};
+  \draw[->] ($(heaterC2.east)+(0,0.00)$) -- ($(heaterC2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {c2Out};
+  \draw[->] ($(coolerH1.east)+(0,0.00)$) -- ($(coolerH1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {h1Out};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Sequential HEN design: the four-stream problem wired as the maximum-energy-recovery network (dTmin 20 K)}
+\begin{tutnarrative}
+the network, unit by unit
+
+Streams (CP = F cp, the synthetic hxFluid of pinch01, cp 100 J/mol K):
+
+H1 hot 150 C $\to$ 60 C CP 2.0 kW/K C1 cold 20 C $\to$ 125 C CP 2.5 H2 hot 90 C $\to$ 60 C CP 8.0 kW/K C2 cold 25 C $\to$ 100 C CP 3.0
+
+Design at the pinch (hot 90 C / cold 70 C at dTmin 20 K), each side alone:
+
+above the pinch H1 (CP 2.0) meets C1 (2.5): the CP rule holds (hot CP <= cold CP), recH1C1 ticks off H1's whole above-pinch load; the heaters finish C1 and C2. below the pinch both cold streams reach the pinch; only H2 (CP 8.0) satisfies hot CP >= cold CP, so H2 is SPLIT, one branch per cold stream (recH2C1, recH2C2); C2's first part is served by H1 away from the pinch (recH1C2) and H1's last part goes to the cooler.
+
+Seven heat-transfer units (four exchangers, two heaters, one cooler), one splitter and one mixer; the unit order is acyclic (no tear stream).
+
+The unknowns of the design are SOLVED, not typed (system/outerDict, a designSpec): the four areas and the three utility duties from the terminal temperatures of the hand design, the split of H2 from the temperature where recH2C1's cold stream meets the pinch. What the run must reproduce is stated as its goldens: the branches of H2 leave at the target temperature without being asked to, and the heat the two utility kinds carry is read by the pinch pass against its targets. The values of the variables below are the start, taken from the previous solve.
+
+\end{tutnarrative}
+\tutreadme{The four streams of pinch01\_four\_stream\_classic (H1 150 $\to$ 60 $^\circ$C at CP 2 kW/K, H2 90 $\to$ 60 $^\circ$C at CP 8, C1 20 $\to$ 125 $^\circ$C at CP 2.5, C2 25 $\to$ 100 $^\circ$C at CP 3; the synthetic constant-cp fluid, $\Delta$T\_min = 20 K) wired as a network: four counter-current heatExchanger units (one declared U), two heaters, one cooler, a splitter and a mixer. Above the pinch H1 meets C1 (CP rule: 2 $\le$ 2.5); below it both cold streams reach the pinch and only H2 (CP 8) satisfies the rule against both, so H2 is split, one branch per cold stream; C2's first part is served by H1 away from the pinch and H1's last part goes to the cooler.}
+\tutreadme{The areas, the three utility duties and the split are solved, not typed: system/outerDict is a designSpec with eight unknowns and eight terminal temperatures of the hand design. The values in system/flowsheetDict are the start (a poor start can land the Newton step on another solution: this is why they are the previous solve).}
+\tutreadme{$\ast$ The pinch pass reads the exchangers as heat already recovered, so what it compares with the targets is the utility units. Current heating 107.5 kW against a target of 107.5 kW; current cooling 40 kW against 40 kW. The pass reports the same pinch as on the unintegrated problem, hot 363.15 K / cold 343.15 K. The two differ in the fifth digit because the case's enthalpy datum is synthetic (the heater's liquid enthalpy is not exactly linear in T). $\ast$ Energy closure is gated: the case-local fluid carries a declared (synthetic) formation datum so that the energy balance of every unit closes; the laws line says energy=HOLDS. $\ast$ The heat recovered by the four exchangers is 380 kW; the unintegrated problem bought 487.5 kW of heating. $\ast$ Seven heat-transfer units: the smallest number for this problem (N - 1 above the pinch, N - 1 below: 3 + 4).}
+\tutreadme{Open reports/pinch/candidateMatches.csv: the candidate table of the pass lists the pairs the network chose; the class line of the pass counts the pinch several times (the network's segments break at the same temperature) --- the targets are those of one pinch. Then see hen02\_cross\_pinch, where one match is moved.}
+\begin{tutgolden}
+\goldrow{stream}{c1In}{F}{0.025}
+\goldrow{stream}{c1In}{T}{293.15}
+\goldrow{stream}{c1Out}{F}{0.025}
+\goldrow{stream}{c1Out}{T}{398.149999999}
+\goldrow{stream}{c1a}{F}{0.025}
+\goldrow{stream}{c1a}{T}{343.149999998}
+\goldrow{stream}{c1b}{F}{0.025}
+\goldrow{stream}{c1b}{T}{391.148833638}
+\goldrow{stream}{c2In}{F}{0.03}
+\goldrow{stream}{c2In}{T}{298.15}
+\goldrow{stream}{c2Out}{F}{0.03}
+\goldrow{stream}{c2Out}{T}{373.15}
+\goldrow{stream}{c2a}{F}{0.03}
+\goldrow{stream}{c2a}{T}{304.816428285}
+\goldmore{178}
+\end{tutgolden}
+
+\clearpage
+\tutentry{hen02\_cross\_pinch}{tutorials/steady/heat/hen02\_cross\_pinch}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH1C2cross) at (0.0,-0.0) {\textbf{recH1C2cross}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (splitH2) at (0.0,-1.7) {\textbf{splitH2}\\[-1pt]{\tiny splitter}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH2C1) at (2.9,-0.0) {\textbf{recH2C1}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH1C1) at (5.8,-0.0) {\textbf{recH1C1}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (recH2C2) at (2.9,-1.7) {\textbf{recH2C2}\\[-1pt]{\tiny heatExchanger}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (mixH2) at (5.8,-1.7) {\textbf{mixH2}\\[-1pt]{\tiny mixer}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (coolerH2) at (8.7,-0.0) {\textbf{coolerH2}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (heaterC1) at (8.7,-1.7) {\textbf{heaterC1}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (heaterC2) at (5.8,-3.4) {\textbf{heaterC2}\\[-1pt]{\tiny heater}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (coolerH1) at (8.7,-3.4) {\textbf{coolerH1}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(recH1C2cross.west)+(-1.05,-0.17)$) -- ($(recH1C2cross.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {h1In};
+  \draw[->] ($(recH1C2cross.west)+(-1.05,0.17)$) -- ($(recH1C2cross.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {c2In};
+  \draw[->] ($(splitH2.west)+(-1.05,0.00)$) -- ($(splitH2.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {h2In};
+  \draw[->] (splitH2) -- (recH2C1) node[midway, above, font=\tiny] {h2b};
+  \draw[->] ($(recH2C1.west)+(-1.05,0.00)$) -- ($(recH2C1.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {c1In};
+  \draw[->] (recH1C2cross) -- (recH1C1) node[midway, above, font=\tiny] {h1x};
+  \draw[->] (recH2C1) -- (recH1C1) node[midway, above, font=\tiny] {c1a};
+  \draw[->] (splitH2) -- (recH2C2) node[midway, above, font=\tiny] {h2a};
+  \draw[->] (recH1C2cross) -- (recH2C2) node[midway, above, font=\tiny] {c2a};
+  \draw[->] (recH2C2) -- (mixH2) node[midway, above, font=\tiny] {h2aOut};
+  \draw[->] (recH2C1) -- (mixH2) node[midway, above, font=\tiny] {h2bOut};
+  \draw[->] (mixH2) -- (coolerH2) node[midway, above, font=\tiny] {h2Mix};
+  \draw[->] (recH1C1) -- (heaterC1) node[midway, above, font=\tiny] {c1b};
+  \draw[->] (recH2C2) -- (heaterC2) node[midway, above, font=\tiny] {c2b};
+  \draw[->] (recH1C1) -- (coolerH1) node[midway, above, font=\tiny] {h1a};
+  \draw[->] ($(coolerH2.east)+(0,0.00)$) -- ($(coolerH2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {h2Out};
+  \draw[->] ($(heaterC1.east)+(0,0.00)$) -- ($(heaterC1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {c1Out};
+  \draw[->] ($(heaterC2.east)+(0,0.00)$) -- ($(heaterC2.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {c2Out};
+  \draw[->] ($(coolerH1.east)+(0,0.00)$) -- ($(coolerH1.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {h1Out};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Sequential HEN design: one match moved across the pinch (dTmin 20 K)}
+\begin{tutnarrative}
+the network of hen01 with one match moved
+
+Same four streams as hen01\_four\_stream\_mer. The exchanger recH1C2 of hen01 (H1 below the pinch to the cold end of C2) is replaced by recH1C2cross, placed FIRST on H1: H1 enters it at 150 C, above the pinch (hot 90 C), and C2 leaves it at 35 C, below the pinch (cold 70 C). The heat it moves, a declared design input (C2 leaves at 35 C), crosses the pinch. Everything downstream is re-solved:
+
+recH1C1 H1 from the cross exchanger's outlet to 90 C, against C1 recH2C1 H2's branch against C1, as in hen01, to the pinch recH2C2 H2's other branch against C2, from 35 C to the pinch heaters C1 and C2 to their targets coolerH1 H1 from 90 C to 60 C coolerH2 H2's mixed branches to 60 C (a cooler H2 did not need)
+
+The two H2 branches leave at the SAME temperature (a target of the design specification, as the two branches of a split of one stream do when one cooler follows the mixer).
+
+\end{tutnarrative}
+\tutreadme{The network of hen01\_four\_stream\_mer with one match moved: the first exchanger on H1 puts heat into the cold end of C2. Its hot side (150 $\to$ 135 $^\circ$C) lies above the pinch (hot side 90 $^\circ$C) and its cold side (25 $\to$ 35 $^\circ$C) below the cold pinch (70 $^\circ$C), so the heat it moves crosses the pinch: 30 kW.}
+\tutreadme{Nine unknowns (four areas, four utility duties, the split of H2) are solved by a designSpec for nine terminal temperatures; the two H2 branches leave at the same temperature, and a cooler follows their mixer (the network needs it now).}
+\tutreadme{$\ast$ The targets are those of the same four streams: 107.5 kW of heating and 40 kW of cooling. $\ast$ The network uses 137.5 kW of heating and 70 kW of cooling: both exceed their targets by the heat that crossed (the first-law identity the pass already prints: excess heating = excess cooling = the crossing heat). $\ast$ Energy closure is gated (declared synthetic formation datum; energy=HOLDS). $\ast$ Eight units where seven are the least: the cross match costs a unit and a cooler.}
+\begin{tutgolden}
+\goldrow{stream}{c1In}{F}{0.025}
+\goldrow{stream}{c1In}{T}{293.15}
+\goldrow{stream}{c1Out}{F}{0.025}
+\goldrow{stream}{c1Out}{T}{398.15}
+\goldrow{stream}{c1a}{F}{0.025}
+\goldrow{stream}{c1a}{T}{343.15}
+\goldrow{stream}{c1b}{F}{0.025}
+\goldrow{stream}{c1b}{T}{379.148138282}
+\goldrow{stream}{c2In}{F}{0.03}
+\goldrow{stream}{c2In}{T}{298.15}
+\goldrow{stream}{c2Out}{F}{0.03}
+\goldrow{stream}{c2Out}{T}{373.15}
+\goldrow{stream}{c2a}{F}{0.03}
+\goldrow{stream}{c2a}{T}{308.15}
+\goldmore{193}
+\end{tutgolden}
+
+\clearpage
 \tutentry{hx01\_heater}{tutorials/steady/heat/hx01\_heater}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

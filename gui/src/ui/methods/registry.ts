@@ -66,7 +66,7 @@ export type MethodToolId =
   | "thermometer-trust" | "property-trust" | "property-data-sources"
   | "database-to-parameters" | "open-molecular-tools" | "stiff-chemistry" | "interior-point"
   | "sentence-to-decision" | "optimizers" | "quasi-newton" | "dryer-diagnosis" | "equilibrium-moisture" | "drying-balance" | "column-system" | "process-formulation" | "recycle-and-purge" | "economics-from-zero" | "stages-to-hardware" | "gibbs-chemical-potential" | "pure-fluid-states" | "phases-in-contact" | "column-case-study" | "column-exergy-heat-pump" | "glass-column" | "glass-adsorber" | "heat-between-two-streams" | "reactor-balances" | "phase-contact" | "adsorption-operation" | "packing-correlations" | "tank-response" | "ionic-solutions" | "unit-operation-principle" | "local-balance" | "reaction-equilibrium" | "equations-to-result"
-  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
+  | "what-is-entropy" | "thermodynamic-system" | "thermo-experiments" | "rankine-cycle" | "machine-stages" | "steam-cycle-equipment" | "global-optimisation" | "heat-exchanger-network" | "heat-pump-cycle" | "orders-of-magnitude" | "reboiler-condenser-choice" | "why-did-it-not-dry" | "which-towel-dries-first" | "distillation-not-the-villain" | "chemical-competition" | "logic-and-measurement" | "choosing-a-model" | "cold-from-heat"
   | "what-is-exergy" | "utilities-heat-quality" | "property-origins" | "mixture-equilibrium" | "four-ways-mixture"
   | "cosmo-sac-theory" | "local-composition" | "unifac-theory"
   | "pcsaft-theory" | "ponchon-savarit" | "claus-gibbs"
@@ -533,6 +533,19 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "A pooling problem on two real hydrocarbons whose quality limits are products of two unknowns: why it has several local optima, the two answers the engine certifies as KKT points from two starts side by side (each certificate local), the starts that end in the active-set programme's own sentence and the best of the converged runs, the carrier stream that keeps every product defined and its measured effect, the McCormick envelope of one product on a box, the relaxation of the whole instance as an upper bound of the profit, branch and bound on the pool quality until the bound meets the better engine run, and what each author (the engine, the page's arithmetic of the relaxation) does and does not state; a quiz of six and three problems with worked solutions.",
     theory: "sec:pooling-bilinear",
     fedBy: "gui/src/case/poolingRuns.json (bin/curate/c1012_pooling_runs.py, native runs of optim18_pooling_two_optima and optim19_pooling_two_optima_start2) and gui/src/case/poolingRelaxation.json (bin/curate/c1012_pooling_relaxation.py, exact arithmetic of the relaxation on the case's declared numbers)",
+  },
+  //  C1012 S5 (2026-12-21; docs/design/c1012-optimisation-kkt-global-networks.md section 3.3): the four-stream pinch
+  //  problem wired as a network, the pinch pass's current against target on it, one match across the pinch.  NOT LIVE
+  //  until the architect has seen the page; then status "live" and the tool enters the tree beside `pinch-composite`.
+  {
+    id: "heat-exchanger-network", level: "advanced",
+    blurb: "From pinch targets to a network that meets them.",
+    label: "From targets to a network",
+    discipline: "Heat transfer & energy", kind: "construction", status: "planned",
+    origins: ["engine", "page"],
+    teaches: "The four-stream pinch problem wired as a network of exchangers, heaters and a cooler that the engine solves: the three numbers a network is judged against (minimum heating and cooling, the pinch, the smallest number of units as a page count), design above and below the pinch with the CP rule and a split of the second hot stream, the network as a case whose areas and utility duties a design specification solves, the pinch pass's current utilities equal to its targets, and a second network with one match across the pinch whose excess utility equals the heat that crossed; a quiz of five and two problems with worked solutions.",
+    theory: "sec:hen-sequential",
+    fedBy: "gui/src/case/henNetworkTable.json (bin/curate/c1012_hen_table.py, the goldens of hen01_four_stream_mer and hen02_cross_pinch)",
   },
   //  C776 A1-A3 (2026-12-19; docs/design/c776-heat-pumps-and-cold-from-steam.md): "How a heat pump works",
   //  live: five knobs over two chained runs (the properties case at the two temperatures, then the cycle),

@@ -38,6 +38,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - A nozzle or an ejector (converging-diverging / Laval nozzle, supersonic ...)
 - A non-Newtonian liquid in a pipe (laminar pressure drop of ...)
 - Agitation power of a stirred vessel (impeller power, power number ...)
+- A heat-exchanger network that meets the pinch targets, and one ...
 - Heat exchange (heater, cooler, exchanger, condenser, pinch)
 - Cooling tower (evaporative water cooling, Merkel number, approach to the ...)
 - Pumps, compressors, pipes (pressure drop, hydraulics)

@@ -1,0 +1,119 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  hen02_cross_pinch -- the network of hen01 with one match moved
+
+  Same four streams as hen01_four_stream_mer.  The exchanger recH1C2 of
+  hen01 (H1 below the pinch to the cold end of C2) is replaced by
+  recH1C2cross, placed FIRST on H1: H1 enters it at 150 C, above the pinch
+  (hot 90 C), and C2 leaves it at 35 C, below the pinch (cold 70 C).  The
+  heat it moves, a declared design input (C2 leaves at 35 C), crosses the
+  pinch.  Everything downstream is re-solved:
+
+    recH1C1       H1 from the cross exchanger's outlet to 90 C, against C1
+    recH2C1       H2's branch against C1, as in hen01, to the pinch
+    recH2C2       H2's other branch against C2, from 35 C to the pinch
+    heaters       C1 and C2 to their targets
+    coolerH1      H1 from 90 C to 60 C
+    coolerH2      H2's mixed branches to 60 C (a cooler H2 did not need)
+
+  The two H2 branches leave at the SAME temperature (a target of the
+  design specification, as the two branches of a split of one stream do
+  when one cooler follows the mixer).
+\*---------------------------------------------------------------------------*/
+
+variables
+{
+    U_hx    500 W/m2/K;      // overall coefficient of every exchanger (the case's input)
+    A_E1    7.43 m2;          // SOLVED by system/outerDict
+    A_E3    9.14 m2;
+    A_E4    8.51 m2;
+    A_E5    0.53 m2;
+    Q_hC1   47.5 kW;         // SOLVED
+    Q_hC2   90 kW;
+    Q_cH1   -60 kW;
+    Q_cH2   -10 kW;
+    f_a     0.456522;        // SOLVED: share of H2 sent to C2
+    f_b     0.543478;        // = 1 - f_a
+}
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    {
+        name        recH1C2cross;
+        type        heatExchanger;
+        inputs      ( h1In  c2In );
+        outputs     ( h1x  c2a );
+        operation   { area  $A_E5;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        splitH2;
+        type        splitter;
+        in          h2In;
+        outputs     ( h2a  h2b );
+        operation   { fractions ( $f_a  $f_b ); }
+    }
+    {
+        name        recH2C1;
+        type        heatExchanger;
+        inputs      ( h2b  c1In );
+        outputs     ( h2bOut  c1a );
+        operation   { area  $A_E4;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        recH1C1;
+        type        heatExchanger;
+        inputs      ( h1x  c1a );
+        outputs     ( h1a  c1b );
+        operation   { area  $A_E1;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        recH2C2;
+        type        heatExchanger;
+        inputs      ( h2a  c2a );
+        outputs     ( h2aOut  c2b );
+        operation   { area  $A_E3;  U  $U_hx;  flow  counter; }
+    }
+    {
+        name        mixH2;
+        type        mixer;
+        inputs      ( h2aOut  h2bOut );
+        outputs     ( h2Mix );
+    }
+    {
+        name        coolerH2;
+        type        heater;
+        in          h2Mix;
+        outputs     ( h2Out );
+        operation   { Q  $Q_cH2; }
+    }
+    {
+        name        heaterC1;
+        type        heater;
+        in          c1b;
+        outputs     ( c1Out );
+        operation   { Q  $Q_hC1; }
+    }
+    {
+        name        heaterC2;
+        type        heater;
+        in          c2b;
+        outputs     ( c2Out );
+        operation   { Q  $Q_hC2; }
+    }
+    {
+        name        coolerH1;
+        type        heater;
+        in          h1a;
+        outputs     ( h1Out );
+        operation   { Q  $Q_cH1; }
+    }
+);
