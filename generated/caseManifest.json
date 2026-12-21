@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2179,
+  "cases": 2181,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 52
@@ -33562,6 +33562,36 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/optimisation/optim18_pooling_two_optima": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/optimisation/optim19_pooling_two_optima_start2": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/optimisation/pareto01_purity_energy": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37700,6 +37730,8 @@
     "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
     "tutorials/steady/optimisation/optim16_sqp_dfp_vs_bfgs",
     "tutorials/steady/optimisation/optim17_integer_search_column",
+    "tutorials/steady/optimisation/optim18_pooling_two_optima",
+    "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -38588,6 +38620,8 @@
     "tutorials/steady/gibbs/claus01_thermal_stage",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
+    "tutorials/steady/optimisation/optim18_pooling_two_optima",
+    "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
@@ -38849,6 +38883,8 @@
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
+    "tutorials/steady/optimisation/optim18_pooling_two_optima",
+    "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
@@ -41746,6 +41782,8 @@
     "tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin",
     "tutorials/steady/optimisation/optim16_sqp_dfp_vs_bfgs",
     "tutorials/steady/optimisation/optim17_integer_search_column",
+    "tutorials/steady/optimisation/optim18_pooling_two_optima",
+    "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
