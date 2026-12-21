@@ -64,10 +64,11 @@ namespace Choupo {
 namespace {
 
 // CaCO3-equivalent hardness [mg/L as CaCO3] from Ca + Mg molalities (mol/kg ~
-// mol/L at rho ~ 1): hardness = (m_Ca + m_Mg) * 100.09 g/mol(CaCO3) * 1000.
-double hardnessAsCaCO3(double m_Ca, double m_Mg)
+// mol/L at rho ~ 1): hardness = (m_Ca + m_Mg) * MW(CaCO3) * 1000, the molar
+// mass read from the CaCO3 record (the same door the ionExchanger unit uses).
+double hardnessAsCaCO3(double m_Ca, double m_Mg, double MW_CaCO3)
 {
-    return (m_Ca + m_Mg) * 100.09 * 1000.0;   // mg/L as CaCO3
+    return (m_Ca + m_Mg) * MW_CaCO3 * 1000.0;   // mg/L as CaCO3
 }
 
 } // anonymous namespace
@@ -161,8 +162,10 @@ int Exchange::run(const DictPtr& dict, const ThermoPackage& /*thermo*/, int verb
     auto aqOut = [&](const std::string& ion) {
         return res.aqAfter.count(ion)  ? res.aqAfter.at(ion)  : 0.0; };
 
-    const double hIn  = hardnessAsCaCO3(aqIn("Ca"),  aqIn("Mg"));
-    const double hOut = hardnessAsCaCO3(aqOut("Ca"), aqOut("Mg"));
+    const double MW_CaCO3 =
+        Database(Database::currentRoot()).loadComponent("CaCO3").MW();
+    const double hIn  = hardnessAsCaCO3(aqIn("Ca"),  aqIn("Mg"),  MW_CaCO3);
+    const double hOut = hardnessAsCaCO3(aqOut("Ca"), aqOut("Mg"), MW_CaCO3);
     diag_["hardness_in_mgL_CaCO3"]  = hIn;
     diag_["hardness_out_mgL_CaCO3"] = hOut;
     diag_["hardness_removal_pct"]   = hIn > 0.0 ? 100.0 * (hIn - hOut) / hIn : 0.0;
