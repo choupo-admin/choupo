@@ -141,6 +141,7 @@ Description
 #pragma once
 
 #include "core/Identifiers.H"
+#include "thermo/electrolyte/SolventIdentity.H"
 #include <array>
 #include <limits>
 #include <functional>
@@ -202,21 +203,8 @@ struct KTcorrection
 //  it; ColdChem.dat prints it).  Defined beside setAnalyticK.
 void toner32ToAnalytic(const std::vector<double>& a, KTcorrection& kt, double& logK25);
 
-//  THE SOLVENT'S IDENTITY (C1015).  A fact of the solvent's autoprotolysis
-//  record, never of the code: the record states, in one block,
-//      solvent { component water; species H2O; lyonium H; lyate OH; }
-//  -- the component record (components/<component>.dat), the name the solvent
-//  carries in speciation states, and its own two ions.  Read ONCE, where the
-//  network is loaded (SpeciationSolver's constructor); every comparison that
-//  means "the solvent", "its cation" or "its anion" asks this value.  A unit
-//  with no solver receives it from its caller and never loads it again.
-struct SolventIdentity
-{
-    std::string component;                            // components/<component>.dat
-    std::string species;                              // its name in a speciation state
-    std::string lyonium;                              // its own cation (water: H)
-    std::string lyate;                                // its own anion  (water: OH)
-};
+//  THE SOLVENT'S IDENTITY (C1015): SolventIdentity.H, its one loader
+//  SolventIdentity::load (defined in SpeciationSolver.cpp).
 
 struct SpeciationReaction
 {
@@ -592,8 +580,8 @@ public:
     // >= 3 prints the Newton iteration trace (the pedagogical default).
     SpeciationResult solve(const SpeciationInput& in, int verbosity) const;
 
-    //  The solvent's identity, read from the loaded network's autoprotolysis
-    //  record (C1015, one home).  Never empty on a constructed solver.
+    //  The solvent's identity, from SolventIdentity::load on the network's
+    //  set, called once in the constructor (C1015).  Never empty on a constructed solver.
     const SolventIdentity& solventIdentity() const { return solvent_; }
     const std::vector<SpeciationReaction>& reactions() const { return reactions_; }
     //  The aqueous activity model this solver equilibrates with (C661 A1b): the
@@ -683,7 +671,7 @@ public:
 private:
     std::vector<SpeciationReaction> reactions_;
     std::vector<MineralEntry>       minerals_;
-    SolventIdentity                 solvent_;   // C1015: from the autoprotolysis record
+    SolventIdentity                 solvent_;   // C1015: SolventIdentity::load(set_)
     std::vector<GasEntry>           gases_;     // optional `gases` section
     //  C697: network records NOT activated because the activity model's
     //  parameter set carries that association in its virial coefficients

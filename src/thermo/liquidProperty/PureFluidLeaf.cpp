@@ -17,6 +17,7 @@
 #include "core/Advisory.H"
 #include "core/PropertySourceLog.H"
 #include "thermo/PropertyDomainError.H"
+#include "thermo/PureSaturation.H"
 #include "thermo/RecordResolver.H"
 #include "thermo/ThermoPackage.H"
 #include "thermo/equationOfState/ReferenceFluid.H"
@@ -129,7 +130,10 @@ scalar PureFluidLeaf::volumeAt(scalar T, scalar P, bool asSet) const
         //  hand-back A).  A reference equation taken BY THE FACT is a density
         //  method, not the stream's equation of state: between its own line
         //  p_ref and the package's line p_pkg for the component (its
-        //  saturation curve, ThermoPackage::Psat), where the package holds a
+        //  saturation relation, pureSaturationPressure: the equation of
+        //  state's own ln phi_L = ln phi_V on phiPhi, the record's curve on
+        //  gamma-phi; never the bare curve on a cubic, which put CO2 at
+        //  298 K at 24.7 bar against 64.1 bar), where the package holds a
         //  liquid and the formulation would call it a vapour, the request is
         //  the formulation's SATURATED LIQUID at T, announced with both
         //  pressures.  Below both lines the package too says vapour: refused.
@@ -137,7 +141,7 @@ scalar PureFluidLeaf::volumeAt(scalar T, scalar P, bool asSet) const
         scalar pPkg = std::numeric_limits<scalar>::quiet_NaN();
         if (asSet && kind_ == Kind::referenceEquation)
         {
-            try { pPkg = thermo_->Psat(i_, T); } catch (const std::exception&) { rethrowHardRefusal(); }
+            try { pPkg = saturationPressureOrCurve(*thermo_, i_, T); } catch (const std::exception&) { rethrowHardRefusal(); }
             if (pPkg == pPkg && P >= pPkg * (1.0 - pureFluidSaturationBand))
             {
                 std::string type, unit;
@@ -194,7 +198,7 @@ scalar PureFluidLeaf::volumeAt(scalar T, scalar P, bool asSet) const
     else if (asSet && kind_ == Kind::referenceEquation)
     {
         scalar pPkg = std::numeric_limits<scalar>::quiet_NaN();
-        try { pPkg = thermo_->Psat(i_, T); } catch (const std::exception&) { rethrowHardRefusal(); }
+        try { pPkg = saturationPressureOrCurve(*thermo_, i_, T); } catch (const std::exception&) { rethrowHardRefusal(); }
         if (pPkg == pPkg && P < pPkg * (1.0 - pureFluidSaturationBand))
         {
             std::string type, unit;

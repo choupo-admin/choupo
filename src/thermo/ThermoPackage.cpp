@@ -2341,7 +2341,7 @@ bool ThermoPackage::onAqueousSpeciesLeg(std::size_t i) const
         return false;
     if (c.aqueousMapping().size() != 1) return false;
     const auto& st = c.aqueousMapping().front();
-    if (st.nu != 1.0 || st.species.key == "H") return false;
+    if (st.nu != 1.0 || st.species.key == solvent_.lyonium) return false;
     if (hasElectrolyte() && i == electrolyte().solventIndex()) return false;
     double hf = 0.0, cp = 0.0;
     if (!electrolyte::ionAqReference({ { st.species.key, 1.0 } }, hf, cp))
