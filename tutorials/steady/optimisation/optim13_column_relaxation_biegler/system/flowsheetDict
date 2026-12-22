@@ -46,7 +46,9 @@
   integer outcome is a check only when its margin exceeds the band).  The
   scratch numbers are not rows of `expected` and are not quoted here.  The book
   says its answer was "found in the first step in the relaxed NLP" (p. 590);
-  here too the relaxed shares come out integral on the feed stage.
+  here too the relaxed shares come out integral on the feed stage, although the
+  loose step stops just above its tolerance (it prints "restoration failed");
+  the ordinary columns around that point converge.
 
   WHAT IS A CHECK (pass/fail, the run throws otherwise): the replay of the
   best ordinary column equals its table row bit for bit (printed:
