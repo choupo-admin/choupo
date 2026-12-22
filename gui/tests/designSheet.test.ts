@@ -86,7 +86,7 @@ outlets
     {
         global      "hotStream";
         bc          interior;
-        T           361.94625 K;
+        T           361.2861 K;
         P           101325 Pa;
         F           0.00027777778 kmol/s;
         mdot        0.014739028 kg/s;
@@ -127,10 +127,10 @@ inlets
     {
         global      "FERMENTATION.Mixed";
         bc          interior;
-        T           314.94242 K;
+        T           315.01903 K;
         P           100000 Pa;
-        F           0.073972409 kmol/s;
-        mdot        1.9640754 kg/s;
+        F           0.073974603 kmol/s;
+        mdot        1.9641196 kg/s;
         vapourFraction 0;
     }
 }
@@ -143,9 +143,9 @@ outlets
         bc          interior;
         T           310 K;
         P           100000 Pa;
-        F           0.078908592 kmol/s;
-        mdot        1.9640787 kg/s;
-        vapourFraction 0.045189014;
+        F           0.078910781 kmol/s;
+        mdot        1.9641229 kg/s;
+        vapourFraction 0.045188009;
     }
 }
 

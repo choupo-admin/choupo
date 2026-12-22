@@ -211,12 +211,16 @@ def near(a, b, tol=1.0e-4):
 
 def make_heated_vapour_fixture(case: Path) -> None:
     """perUnitThermo01 with its turbine replaced by a HEATER (Q 50 kW, same
-    SRK variant) and its feed moved to 450 K, 30 bar, UNPINNED (C559 S2: the
+    SRK variant) and its feed moved to 470 K, 30 bar, UNPINNED (C559 S2: the
     former fixture declared `phase gas;` at 380 K, where the package says
     entirely liquid, and the engine now refuses that by name; in the announced
     tier -- a two-phase state pinned gas -- the heater prices the label
     consistently and NO imbalance arises, measured 11-30, so it cannot serve
-    as a subject).  See A5."""
+    as a subject).  470 K since 2026-12-22 (it was 450 K): with the C536 liquid
+    heat capacities 50 kW no longer reach the first bubble from 450 K, the
+    outlet is all liquid and the SRK vapour prices nothing (step 0).  Measured
+    at 470 K: heater step +296.17 kW credited, flash raw +123.80 kW against a
+    step of -294.01 kW, `unconfirmed`, ENERGY alarm.  See A5."""
     fsd = case / "system" / "flowsheetDict"
     txt = fsd.read_text()
     new = re.sub(r"name(\s+)turbine;", r"name\1heater;", txt)
@@ -229,10 +233,10 @@ def make_heated_vapour_fixture(case: Path) -> None:
     fsd.write_text(new)
     feed = case / "0" / "feed"
     txt = feed.read_text()
-    new = re.sub(r"^T\s+430 K;", "T               450 K;", txt, flags=re.M)
+    new = re.sub(r"^T\s+430 K;", "T               470 K;", txt, flags=re.M)
     new = re.sub(r"^P\s+600000 Pa;", "P               3000000 Pa;", new,
                  flags=re.M)
-    if new == txt or "3000000" not in new or "450 K" not in new:
+    if new == txt or "3000000" not in new or "470 K" not in new:
         failures.append("A5/A4: the fixture drifted -- the feed no longer"
                         " declares 'T 430 K;' and 'P 600000 Pa;'")
     feed.write_text(new)       # UNPINNED: C559 S2 -- no declared phase
