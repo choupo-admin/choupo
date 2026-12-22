@@ -190,7 +190,7 @@ export function HeatExchangerNetworkTool(): JSX.Element {
     openingNumber: (
       <Text size="sm" data-opening-number="">
         The first network uses {g5(ONE.pinch.Q_heat_current_kW)} kW of heating against a target of {g5(ONE.pinch.Q_H_min_kW)} kW; the second uses {g5(TWO.pinch.Q_heat_current_kW)} kW.
-        {" "}{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "the pinch pass's current and target heating")}
+        {" "}{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "current and target heating from pinch analysis")}
       </Text>
     ),
     steps: HEN_STEPS,

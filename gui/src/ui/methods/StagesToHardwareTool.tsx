@@ -142,7 +142,7 @@ function StageModelCard({ c }: { c: Copies }): JSX.Element {
           <Row what={"stages of the original column, feed stage"} value={`${g3(golden("splitter", "nStages"))}, ${g3(golden("splitter", "feedStage"))}`} unit="" by="golden" />
           <Row what="the copy with no efficiency and no hydraulics block: purity of the light key in the distillate" value={g4(c.ideal?.xD)} unit="mole fraction" by="live" />
           <Row what="the same copy: reboiler duty" value={g4(c.ideal?.QReb)} unit="kW" by="live" />
-          <Row what="the same copy: converged" value={c.ideal?.converged === null || !c.ideal ? "—" : String(c.ideal.converged)} unit="" by="live" />
+          <Row what="the same copy: converged" value={c.ideal?.converged === null || !c.ideal ? "—" : c.ideal.converged ? "yes" : "no"} unit="" by="live" />
         </Table.Tbody></Table>
       </Box>
       <OriginMark of="engine" run={live(SPLITTER_WITNESS, c.busy, "copy:ideal")} note={"the original case with the two hardware blocks removed"} />

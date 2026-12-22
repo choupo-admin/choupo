@@ -94,9 +94,9 @@ export const HEN_STEPS: readonly LessonStep[] = [
     formula: String.raw`Q_{\mathrm{H,current}} - Q_{\mathrm{H,min}} = Q_{\mathrm{C,current}} - Q_{\mathrm{C,min}} = Q_{\mathrm{cross}}`,
     where: [
       { sym: "Q_{\\mathrm{H,current}}", means: "heating the utility units supply in the network", unit: "kW" },
-      { sym: "Q_{\\mathrm{H,min}}", means: "least heating of the streams at the declared approach, the pass's target", unit: "kW" },
+      { sym: "Q_{\\mathrm{H,min}}", means: "least heating of the streams at the declared approach, the target of pinch analysis", unit: "kW" },
       { sym: "Q_{\\mathrm{C,current}}", means: "cooling the utility units remove in the network", unit: "kW" },
-      { sym: "Q_{\\mathrm{C,min}}", means: "least cooling of the streams at the declared approach, the pass's target", unit: "kW" },
+      { sym: "Q_{\\mathrm{C,min}}", means: "least cooling of the streams at the declared approach, the target of pinch analysis", unit: "kW" },
       { sym: "Q_{\\mathrm{cross}}", means: "heat that process exchangers put across the pinch", unit: "kW" },
     ],
     note: "Heating minus cooling is fixed by the inlet and outlet temperatures of the streams, by the first "
@@ -161,7 +161,7 @@ export const HEN_QUIZ: readonly QuizQuestion[] = (() => {
   return [
     { id: "q-hen-umin", q: "How many heat-transfer units is the smallest network of the first case, utility units included?",
       ...q1, feedback: "Above the pinch the streams are counted with the hot utility, below it with the cold utility, and each region needs one unit fewer than its number of streams.", steps: [1], origins: ["page"] },
-    { id: "q-hen-meet", q: "What does the pass print for a network whose utilities meet the targets?",
+    { id: "q-hen-meet", q: "What does pinch analysis report for a network whose utilities meet the targets?",
       options: ["Current heating and cooling equal to the targets", "A current heating equal to the cold total", "A current cooling of zero", "A pinch at the supply temperature of the hot utility"], correct: 0,
       feedback: "Exchangers between process streams recover heat, so only the utility units are compared with the "
         + "targets.", steps: [4], origins: ["engine"] },
