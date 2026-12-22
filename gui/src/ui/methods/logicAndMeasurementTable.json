@@ -1328,7 +1328,7 @@
     "boundary",
     "global",
     "H_feeds_kW",
-    -8112.77647513,
+    -8111.79515428,
     ""
    ],
    [
@@ -1342,7 +1342,7 @@
     "boundary",
     "global",
     "H_products_kW",
-    -8112.77647513,
+    -8111.79515428,
     ""
    ]
   ],
@@ -1442,7 +1442,7 @@
     "boundary",
     "global",
     "H_feeds_kW",
-    -8112.77647513,
+    -8111.79515428,
     ""
    ],
    [
@@ -1456,7 +1456,7 @@
     "boundary",
     "global",
     "H_products_kW",
-    -8112.77647513,
+    -8111.79515428,
     ""
    ]
   ],
@@ -1556,7 +1556,7 @@
     "boundary",
     "global",
     "H_feeds_kW",
-    -8112.77647513,
+    -8111.79515428,
     ""
    ],
    [
@@ -1570,7 +1570,7 @@
     "boundary",
     "global",
     "H_products_kW",
-    -8112.77647513,
+    -8111.79515428,
     ""
    ]
   ],
@@ -1670,7 +1670,7 @@
     "boundary",
     "global",
     "H_feeds_kW",
-    -8112.77647513,
+    -8111.79515428,
     ""
    ],
    [
@@ -1684,7 +1684,7 @@
     "boundary",
     "global",
     "H_products_kW",
-    -8112.77647513,
+    -8111.79515428,
     ""
    ]
   ],
@@ -1784,7 +1784,7 @@
     "boundary",
     "global",
     "H_feeds_kW",
-    -8112.77647513,
+    -8111.79515428,
     ""
    ],
    [
@@ -1798,7 +1798,7 @@
     "boundary",
     "global",
     "H_products_kW",
-    -8112.77647513,
+    -8111.79515428,
     ""
    ]
   ],
@@ -6473,7 +6473,7 @@
    ]
   ]
  },
- "anchorCases": 52,
+ "anchorCases": 53,
  "runs": {
   "turbineEta": {
    "0.60": {
@@ -7275,7 +7275,7 @@
       "law": "secondLaw",
       "value": "6.229859e+00",
       "units": "W/K",
-      "tolerance": "6.505453e-02",
+      "tolerance": "6.511729e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7350,7 +7350,7 @@
       "law": "secondLaw",
       "value": "3.293161e+00",
       "units": "W/K",
-      "tolerance": "6.516302e-02",
+      "tolerance": "6.522577e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7425,7 +7425,7 @@
       "law": "secondLaw",
       "value": "1.116382e+00",
       "units": "W/K",
-      "tolerance": "6.528383e-02",
+      "tolerance": "6.534659e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7500,7 +7500,7 @@
       "law": "secondLaw",
       "value": "4.290712e-02",
       "units": "W/K",
-      "tolerance": "6.542044e-02",
+      "tolerance": "6.548320e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7575,7 +7575,7 @@
       "law": "secondLaw",
       "value": "0.000000e+00",
       "units": "W/K",
-      "tolerance": "6.572905e-02",
+      "tolerance": "6.579181e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7652,7 +7652,7 @@
       "law": "secondLaw",
       "value": "4.310241e+00",
       "units": "W/K",
-      "tolerance": "6.483973e-02",
+      "tolerance": "6.490248e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7727,7 +7727,7 @@
       "law": "secondLaw",
       "value": "4.914908e+00",
       "units": "W/K",
-      "tolerance": "6.498684e-02",
+      "tolerance": "6.504960e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""
@@ -7802,7 +7802,7 @@
       "law": "secondLaw",
       "value": "0.000000e+00",
       "units": "W/K",
-      "tolerance": "6.684915e-02",
+      "tolerance": "6.691190e-02",
       "outcome": "HOLDS",
       "reason": "",
       "detail": ""

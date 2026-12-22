@@ -141,6 +141,8 @@ struct In
     scalar resResidual;
     const std::string& murphreeJacobianRan;   // C603 S4: the Jacobian the Murphree Newton used, for the printed line
     bool   pressureProfile = false;           // C765 S1b: an `operation.pressureProfile {}` is declared (publishes P per stage)
+    const columnStageExchange::Declarations* exchange = nullptr;   // C1016: the declared stage duties (nullptr = none)
+    const std::vector<scalar>* refluxShare = nullptr;              // C587: the reflux shares (read by the stage envelopes)
 };
 
 }   // namespace Choupo::columnPublish

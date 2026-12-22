@@ -993,11 +993,11 @@ export const RUNS: readonly RunWitness[] = [
   { id: "flash", case: CASE_ASSEMBLY_WITNESS, exit: 0,
     label: "flash01 · one flash",
     shows: "a whole run of the first case: header, one unit's Newton "
-      + "iterations, its verdict, the balances, and three advisories",
+      + "iterations, its verdict, the balances, and two advisories",
     prints: ["banner", "v2GammaPhi", "stateSeeded", "unitBanner", "unitThermo",
       "flashModel", "rrNewton", "compositionLoop", "flashResult", "reportMass",
       "reportElement", "reportEnergyBoundary", "convergedWritten",
-      "divergenceNone", "caveatsBlock", "psat", "cp", "unmarked"] },
+      "divergenceNone", "caveatsBlock", "psat", "unmarked"] },
   { id: "bubble", case: "steady/flash/bubbleT01_ethanol_water", exit: 0,
     label: "bubbleT01 · a bubble point",
     shows: "the bubble-T Newton and its result, the NRTL pair found by name "
@@ -1019,7 +1019,7 @@ export const RUNS: readonly RunWitness[] = [
     exit: 0, label: "flash13 · a verdict in numbers",
     shows: "the five numbers and the criterion behind a \"converged\"",
     prints: ["convergenceControls", "fiveNumbers", "v2Reactive", "resolver",
-      "davies", "phase"] },
+      "davies", "phase", "cp"] },
   { id: "divergence", case: "steady/distillation/shortcut01_benzene_toluene",
     exit: 0, label: "shortcut01 · a divergence",
     shows: "an answer to a different question, and the block that says so "

@@ -181,7 +181,8 @@ Bench bench(const ThermoPackage& p, const std::string& model, double m, double f
     b.eq = p.speciateReactivePlain(T, n);
     b.film = std::make_unique<packed::FilmSpeciation>(
         p.reactiveEngine()->speciation(),
-        std::vector<packed::KineticStep>{ packed::KineticStep::co2Hydroxide() });
+        std::vector<packed::KineticStep>{ packed::KineticStep::co2Hydroxide() },
+        p.comp(idx(p, "water")).MW() * 1.0e-3);
     b.film->restrictOn(b.eq);
     b.pb.film = b.film.get();
     b.pb.T = T;

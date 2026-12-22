@@ -21,8 +21,8 @@ propertyManifest
     pins
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
-        "components/benzene.dat"  "c46b9e974d712db002f14c9625d4a0d82cc26eb8f0c999e1a34ed2ddb45921fa";
-        "components/ethanol.dat"  "e3adfecf528053990bf24e712bbcdefa56a713312821369e8bda0f25ce314cda";
+        "components/benzene.dat"  "59710bb156811a2846a5378f0626b3479e6508cb83d3971eeb83823ff89b0e4a";
+        "components/ethanol.dat"  "613f3a5538c12e23e38e697cf8e27222f8e922f9642546f107d7f39713c724fe";
         "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Henry/"  "relevant:078220408f9e4f5635ac648c86c88914a0f20b7d0b809723d548dee47bc017de";

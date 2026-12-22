@@ -37,7 +37,7 @@ const SOURCE = readFileSync(join(HERE, "..", "src", "cases", "tutorials.ts"), "u
 const PROBES_ON = process.env.CHOUPO_BUNDLE_PROBES === "1";
 /** sha256 (first 16 hex) of the negative patterns of tutorials.ts, in order,
  *  joined by "\n".  Changes with ANY edit of the list. */
-const NEGATIVES_HASH = "9136cddd73a2b5d8";
+const NEGATIVES_HASH = "f2b7db72ccd5fecd";
 const PROBE = "zzS11probe";
 const P = `steady/${PROBE}`;
 
@@ -48,6 +48,7 @@ const NEGATIVE_PROBES: Record<string, string> = {
   "!../../../tutorials/props/curation/fixtures/**": `props/curation/fixtures/${PROBE}.xml`,
   "!../../../tutorials/**/converged/**": `${P}/converged/a.txt`,
   "!../../../tutorials/**/archiveExtracts/**": `${P}/archiveExtracts/a.txt`,
+  "!../../../tutorials/**/postProcessing/**": `${P}/postProcessing/a.json`,
   "!../../../tutorials/**/.build/**": `${P}/.build/a.txt`,
   "!../../../tutorials/**/log.*": `${P}/log.choupo`,
   "!../../../tutorials/**/!(experimental|reference)/*.csv": `${P}/out/txy.csv`,

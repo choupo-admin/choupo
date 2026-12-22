@@ -89,8 +89,5 @@ vanheerden	ignition-delay	other-sense	the time a stirred reactor takes to jump t
 what-is-entropy	residual	other-sense	the residual entropy of a crystal at 0 K and of a real gas against the ideal gas, not the residual of an equation being solved
 what-is-exergy	residual	other-sense	the residual (departure) property of an equation of state, not the residual of an equation being solved
 what-is-exergy	ph	other-sense	the subscript ph of the physical exergy b_ph, not the acidity of a solution
-what-is-entropy	firstSentence:entropy-generation	debt	the section states the generation as the third term of the entropy balance ("The generation is the entropy created inside by irreversibilities") and never writes the two words together; the paragraphs were moved word for word from the page (C747), so no sentence was rewritten
-thermometer-trust	firstSentence:compressibility-factor	debt	the definition is the glossary line of Z (P v/(R T), equal to 1 for the ideal gas); the body writes P v = Z R T and names the factor only in the title
-bode	firstSentence:frequency-response	debt	the body describes the response of a linear system to a sinusoid (same frequency, another amplitude, shifted phase) and names it only in the title and the opening
-front-end-loading	firstSentence:estimate-class	debt	the body states what a class carries ("A class carries an end usage, a typical estimating method and an expected accuracy range") and writes the two words together only in the title
 unit-operation-principle	mole-ratio	other-sense	the ratio of the mole ratios of two components between two products (the separation factor), not the solute-free composition variable X, Y of phase contact
+utilities-heat-quality	refrigerant	debt	the first mention is the gloss of a symbol of the cooling-work formula (T_evap, T_cond), where a mark is not drawn; the step that treats refrigerants links it (C1011 L1)

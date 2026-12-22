@@ -353,7 +353,7 @@ bool ReactiveVLE::carriesBridgedComponent(const sVector& nApp) const
 scalar ReactiveVLE::speciesFormationHeat(const std::string& species,
                                          scalar T_K) const
 {
-    if (species == "H") return 0.0;
+    if (species == spec_->solventIdentity().lyonium) return 0.0;
     for (const auto& r : spec_->reactions())
         if (r.species == species)
         {
@@ -390,7 +390,7 @@ ReactiveVLE::saltFreeExcess(scalar T_K, const sVector& nApp) const
 {
     if (!carriesExcessEnthalpy()) return { 0.0, 0.0 };
     const auto& model = dynamic_cast<const ENRTLActivity&>(spec_->activity());
-    std::vector<std::string> species{ "H2O" };
+    std::vector<std::string> species{ spec_->solventIdentity().species };
     std::vector<int> charge{ 0 };
     std::vector<double> n{ (cfg_.solventIdx < nApp.size())
                            ? std::max(nApp[cfg_.solventIdx], 0.0) : 0.0 };
@@ -525,7 +525,7 @@ ReactiveVLE::aqueousHeat(scalar T_K, const sVector& nApp) const
         st.waterRatio = res.waterRatio;
         for (const auto& row : res.rows)
         {
-            if (row.name == "H2O") continue;
+            if (row.name == spec_->solventIdentity().species) continue;
             st.name.push_back(row.name);
             st.charge.push_back(row.z);
             st.molality.push_back(std::max(row.molality, 0.0));
@@ -553,7 +553,7 @@ ReactiveVLE::aqueousHeat(scalar T_K, const sVector& nApp) const
         const auto& solvents = sit->second;
         auto lnA = [&](const std::string& sp) -> scalar
         {
-            if (sp == "H2O") return std::log(res.aw);
+            if (sp == spec_->solventIdentity().species) return std::log(res.aw);
             for (const auto& row : res.rows)
                 if (row.name == sp)
                 {
@@ -686,7 +686,7 @@ std::vector<ReactiveVLE::ReactionHeat> ReactiveVLE::reactionHeats(scalar T_K) co
         h.dH_Jmol = SpeciationSolver::dH_T(r.hasDH, r.dH, r.kt, T_K);
         //  Positive terms first, as the records read: "H2O - H = OH".
         std::vector<std::pair<std::string, scalar>> terms;
-        if (r.nuWater != 0.0) terms.emplace_back("H2O", r.nuWater);
+        if (r.nuWater != 0.0) terms.emplace_back(spec_->solventIdentity().species, r.nuWater);
         for (const auto& [m, nu] : r.masters) terms.emplace_back(m, nu);
         std::stable_sort(terms.begin(), terms.end(),
                          [](const auto& a, const auto& b)
@@ -719,7 +719,7 @@ std::string ReactiveVLE::neutralSpeciesForBridge(
         std::map<std::string, scalar> m;
         for (const auto& [sp, nu] : v)
         {
-            if (sp == "H") { m["H"] += nu; continue; }
+            if (sp == spec_->solventIdentity().lyonium) { m[sp] += nu; continue; }
             for (const auto& [mm, k] : masterComposition(sp))
                 m[mm] += nu * k;
         }
@@ -755,7 +755,7 @@ std::string ReactiveVLE::neutralSpeciesForBridge(
     //  the search found nothing, so no bridge that matched before moves.
     if (out.empty() && want.size() == 1
         && std::abs(want.begin()->second - 1.0) < 1.0e-12
-        && want.begin()->first != "H")
+        && want.begin()->first != spec_->solventIdentity().lyonium)
     {
         const std::string& m = want.begin()->first;
         bool formed = false;

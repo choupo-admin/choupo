@@ -459,6 +459,10 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
                 " did not converge on this MESH trial");
         hRShare = hL(yD, Treflux);
     }
+    //  C1016: this trial's exchange record, a LOCAL (residuals run on several threads).
+    std::vector<columnStageExchange::StageExchange> exchanged;
+    if (ev.exchange)
+        exchanged = columnStageExchange::record(*ev.exchange, ev.cont.stageHeatScale, N);
     for (std::size_t j = 0; j < N; ++j) {
         const scalar xij = xiOf(j);
         for (std::size_t i = 0; i + 1 < n; ++i) {        // component balances
@@ -563,6 +567,10 @@ sVector residualFullWith(const columnState::FullEval& fe, const sVector& w,
                 + stageFeedEnthalpy[j]
                 - (Ls[j]+Udraw[j])*hLs(j) - (Vs[j]+Wdraw[j])*hVs(j));
         }
+        //  C1016: the heat declared on the stage, in the energy row's own sense (IN minus OUT).
+        //  One site for both interior variants above; stages 1 and N are refused at read time.
+        if (!exchanged.empty() && j > 0 && j + 1 < N)
+            g[j*mv + n+1] += energyScale * exchanged[j].Q;
     }
     //  Rows beyond the stage blocks.
     //  (1) the distillate, closed by stage 1's total balance:

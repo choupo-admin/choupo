@@ -257,7 +257,7 @@ void ThermoPackage::resolveIonDerivedLegs()
                             + st.species.key + " " + o.str();
             std::vector<std::pair<std::string, scalar>> masters;
             scalar nuW = 0.0, dH = 0.0;
-            if (st.species.key != "H"
+            if (st.species.key != reactive_->speciation().solventIdentity().lyonium
              && reactive_->derivedSpeciesFormation(st.species.key, 298.15,
                                                    masters, nuW, dH))
             {
@@ -280,7 +280,7 @@ void ThermoPackage::resolveIonDerivedLegs()
         //  slice's.
         bool acidOrBase = !leg.derived.empty();
         for (const auto& st : c.aqueousMapping())
-            if (st.species.key == "H") acidOrBase = true;
+            if (st.species.key == reactive_->speciation().solventIdentity().lyonium) acidOrBase = true;
         if (!acidOrBase) continue;
         std::string missing;
         if (!electrolyte::ionAqReference(plain, leg.hfSum, leg.cpSum, &missing))
@@ -463,7 +463,7 @@ std::string ThermoPackage::reactionHeatsReport() const
             scalar sum = 0.0;
             auto hf = [&](const std::string& sp, scalar& v)
             {
-                if (sp == "H") { v = 0.0; return true; }
+                if (sp == reactive_->speciation().solventIdentity().lyonium) { v = 0.0; return true; }
                 const auto f = records::resolveRecord("species/" + sp + ".dat");
                 if (f.empty() || readlog::state().paths.count(f.string()) == 0)
                     return false;
@@ -2341,7 +2341,7 @@ bool ThermoPackage::onAqueousSpeciesLeg(std::size_t i) const
         return false;
     if (c.aqueousMapping().size() != 1) return false;
     const auto& st = c.aqueousMapping().front();
-    if (st.nu != 1.0 || st.species.key == "H") return false;
+    if (st.nu != 1.0 || st.species.key == solvent_.lyonium) return false;
     if (hasElectrolyte() && i == electrolyte().solventIndex()) return false;
     double hf = 0.0, cp = 0.0;
     if (!electrolyte::ionAqReference({ { st.species.key, 1.0 } }, hf, cp))

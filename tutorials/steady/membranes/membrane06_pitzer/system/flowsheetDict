@@ -69,10 +69,12 @@ units
             osmotic
             {
                 model   Pitzer;
-                beta0   0.0765;     // NaCl Pitzer coefficients (25 °C)
+                // NaCl at 25 °C: Pitzer & Mayorga (1973), J. Phys. Chem.
+                // 77, 2300, Table I.  REQUIRED -- the unit holds no salt.
+                beta0   0.0765;
                 beta1   0.2664;
                 Cphi    0.00127;
-                // A_phi 0.391;  b 1.2;  alpha 2.0;   // defaults
+                // A_phi 0.391;  b 1.2;  alpha 2.0;   // defaults, announced
             }
         }
     }

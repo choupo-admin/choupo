@@ -460,3 +460,22 @@ describe("the page", () => {
     expect(LENGTH_KNOB.def).toBe(PIPE09_L_M);
   });
 });
+
+// ---- C633 A5: the pressure profile off the defaults is held to recorded engine rows -----------------
+import recordedLine from "../src/ui/methods/gasLineRecorded.json";
+
+describe("the page's outlet pressure and choking length are the engine's, at other flows and lengths", () => {
+  const rows = recordedLine.rows as { flow_kmolh: number; L_m: number; L_max_m: number; P_out: number; P_out_meanDensity: number }[];
+  it("the recorded rows cover four flows and five lengths each", () => {
+    expect(rows.length).toBe(20);
+  });
+  it("P_out (exact form) and P_out_meanDensity agree with the engine to 1e-5, L_max to 1e-5", () => {
+    for (const r of rows) {
+      const g = gasLine(PIPE09, r.flow_kmolh, r.L_m);
+      expect(g.verdict).toBe("ok");
+      expect(Math.abs(g.P2 - r.P_out) / r.P_out).toBeLessThan(1e-5);
+      expect(Math.abs(g.P2mean - r.P_out_meanDensity) / r.P_out_meanDensity).toBeLessThan(1e-5);
+      expect(Math.abs(g.Lmax - r.L_max_m) / r.L_max_m).toBeLessThan(1e-5);
+    }
+  });
+});

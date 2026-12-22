@@ -245,3 +245,22 @@ publish carries whatever licence you give it.
 ## A seawater plant on an ion basis (C661 swro01)
 
 `tutorials/plant/swro01_campoDalias` runs the plant's water analysis as ion components (eleven ions, boric and silicic acid) on Pitzer-HMW: the pH is solved (`pH solve;` in the split, section `sec:aqueous-split-ph`), boron is split at each module's solved pH, a `reagentDoser` takes the first-pass permeate to pH 10, the module flux reads `osmotic { model package; }` (`sec:osmotic-package`), `constantRejection ( sameAs <solute> )` ties ions to one rejection (`sec:constant-rejection-sameas`), and the pressure exchanger carries a declared installed rotor count and an adiabatic energy balance (`sec:px-energy`).  Numbers (README of the case): 2.646 kWh/m3 of product, W_sep_min 1.025 kWh/m3, eta_II 0.387, product boron 0.445 mg/L.  The modules are isothermal by hypothesis; a flowsheet pass costs about 47 s.
+
+## 6. Ultrafiltration bench: the water permeability (membrane30_uf_bench_fit)
+
+`tutorials/steady/membranes/membrane30_uf_bench_fit` fits `A_w` of a
+flat-sheet ultrafiltration membrane from pure-water fluxes: rows `dP` (Pa)
+and `Jv_measured` (m/s), `model solutionDiffusion`, free path `A_w`.  Two
+rules of the grammar the case measured:
+
+* the feed of a row holds a SOLUTE.  A feed of water alone leaves the law no
+  solute: every modelled flux is 0, chi2 equals the number of points and the
+  normal matrix is singular.  The case writes NaCl at 0.001 mol/m3 (osmotic
+  pressure about 5 Pa) and says so;
+* the gel-polarisation law is refused by name; a NaCl rejection of the gel
+  law is the declared sieving, scored with `model constantRejection` and no
+  free parameter (a prediction), never fitted.
+
+Generated datasets (`source synthetic`, `bin/curate/c1009_synthetic_bench.py`,
+seed and sigmas in each header) are announced by the fit as GENERATED; a
+verdict on them is about the machinery, not about physics.

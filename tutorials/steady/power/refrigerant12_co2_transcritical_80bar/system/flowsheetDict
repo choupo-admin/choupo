@@ -1,0 +1,70 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  refrigerant12_co2_transcritical_80bar
+
+  refrigerant12_co2_transcritical_80bar -- the four-unit cycle of heatPump01 on carbon dioxide (R-744).
+  
+  Only the fluid and its property surface differ from heatPump01_ammonia_cycle: the valve, the
+  evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the
+  gas cooler (outlet temperature declared), 1 kg/s circulating.
+  
+  The heat sink of the other cases (308.15 K) is above the critical temperature of carbon dioxide
+ : no condensing pressure exists there.  The high pressure (80 bar, above the critical
+  pressure) is a free design choice; the gas cooler cools the fluid to 308.15 K without a phase
+  change.  The low pressure is that of refrigerant11 (saturation at 263.15 K).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        expansionValve;
+        type        valve;
+        in          cooledHP;
+        outputs     ( twoPhaseLP );
+        operation
+        {
+            P 26.4867725 bar;
+        }
+    }
+
+    {
+        name        evaporator;
+        type        phaseChanger;
+        in          twoPhaseLP;
+        outputs     ( vapourLP );
+        operation
+        {
+            outletState saturatedVapour;
+        }
+    }
+
+    {
+        name        compressor;
+        type        compressor;
+        in          vapourLP;
+        outputs     ( vapourHP );
+        operation
+        {
+            P_out 80 bar;
+            eta   0.75;
+        }
+    }
+
+    {
+        name        gasCooler;
+        type        phaseChanger;
+        in          vapourHP;
+        outputs     ( cooledHP );
+        operation
+        {
+            outletT 308.15 K;
+        }
+    }
+);

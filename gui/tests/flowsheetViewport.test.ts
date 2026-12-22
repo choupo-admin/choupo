@@ -192,6 +192,12 @@ describe("the flowsheet canvas zooms out to the whole flowsheet (C102)", () => {
       //  the 50-bar ammonia loop copied as the parallel-MADS witness (C587 S-A3b)
       "steady/optimisation/optim11_mads_parallel_recycle",
       "steady/power/combined01_brayton_rankine",
+      //  the three ammonia-converter witnesses: three beds with their quenches (C1018)
+      "steady/reactors/ammoniaConverter01_industrial",
+      "steady/reactors/ammoniaConverter02_activity",
+      "steady/reactors/ammoniaConverter03_equilibrium",
+      //  the intercooled air compressor scaled to 100 kg/s of air (C1004)
+      "steady/rotating/stages02_air_compressor_intercooled",
     ]);
   });
 

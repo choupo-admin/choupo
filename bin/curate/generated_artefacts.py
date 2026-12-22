@@ -168,6 +168,43 @@ ENTRIES = [
             "rule, and the recorded native runs of scratch copies (a stage count of 12.5; optim14 whole; the paper's "
             "design in its model; optim17 by both integer searches); --check skips the two long ones; "
             "needs the built engine (CHOUPO_SOLVE in a worktree)"),
+    _e("optimizersKktTable", ["gui/src/ui/methods/optimizersKktTable.json"],
+       [PY, "bin/curate/c1012_kkt_runs.py"],
+       [PY, "bin/curate/c1012_kkt_runs.py", "--check"], "build",
+       note="C1012: the KKT group of the optimizers chapter: native SQP runs of scratch copies of optim04 with the "
+            "calcite limit moved (multipliers, the five certificate numbers, the status, the response of the "
+            "constraint) and plain runs at fixed module counts around a whole element; needs the built engine "
+            "(CHOUPO_BIN or CHOUPO_SOLVE in a worktree)"),
+    _e("poolingRuns", ["gui/src/case/poolingRuns.json"],
+       [PY, "bin/curate/c1012_pooling_runs.py"],
+       [PY, "bin/curate/c1012_pooling_runs.py", "--check"], "build",
+       note="C1012 S3: native SQP runs of scratch copies of optim18/optim19 (the pooling problem from two starts, "
+            "the carrier stream at three sizes, two starts that end in the QP's refusal; a stopped run keeps no "
+            "objective); needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE in a worktree)"),
+    _e("poolingRelaxation", ["gui/src/case/poolingRelaxation.json"],
+       [PY, "bin/curate/c1012_pooling_relaxation.py"],
+       [PY, "bin/curate/c1012_pooling_relaxation.py", "--check"], "build",
+       note="C1012 S4: ARITHMETIC OF THE RELAXATION, not an engine run: exact simplex and branch and bound on the "
+            "pool quality of optim18/optim19, from the numbers the case declares and the rows of poolingRuns.json "
+            "(the incumbent); no engine needed (settled-contracts: RELAXATION ARITHMETIC)"),
+    _e("henNetworkTable", ["gui/src/case/henNetworkTable.json"],
+       [PY, "bin/curate/c1012_hen_table.py"],
+       [PY, "bin/curate/c1012_hen_table.py", "--check"], "pre",
+       note="C1012 S5: rows of the `expected` goldens of hen01_four_stream_mer and hen02_cross_pinch (duties, terminal "
+            "temperatures and areas the design specification solved, the pinch pass's own KPIs); no engine is run, the "
+            "goldens are what a run printed"),
+    _e("waterTarget", ["gui/src/case/waterTarget.json"],
+       [PY, "bin/curate/c1012_water_target.py"],
+       [PY, "bin/curate/c1012_water_target.py", "--check"], "build",
+       note="C1012 S6: ARITHMETIC OF THE TARGET, not an engine run: concentration intervals and the least fresh water of "
+            "the three operations of optim20_water_network_reuse, from the numbers the case declares, plus the golden "
+            "flows of its `expected` (settled-contracts: RELAXATION ARITHMETIC); no engine needed"),
+    _e("uf-synthetic-bench-datasets", ["tutorials/steady/membranes/membrane30_uf_bench_fit/constant/experimental/synthetic_*.dat"],
+       [PY, "bin/curate/c1009_synthetic_bench.py"],
+       [PY, "bin/curate/c1009_synthetic_bench.py", "--check"], "build",
+       note="C1009 S1: the NAMED SYNTHETIC bench datasets of membrane30_uf_bench_fit (source synthetic): the engine's "
+            "exact flux of the declared reference rig (membrane29) at the points of three designs, times a seeded "
+            "declared noise; needs the built engine (CHOUPO_BIN or choupoSolve of this tree)"),
     _e("columnCaseStudyTable", ["gui/src/ui/methods/columnCaseStudyTable.json"],
        [PY, "bin/curate/c754_case_study_table.py"],
        [PY, "bin/curate/c754_case_study_table.py", "--check"], "pre",
@@ -288,11 +325,44 @@ ENTRIES = [
        [PY, "bin/curate/c633_water_saturation.py", "--check"], "build",
        note="C633 criterion 6 (A2, A4): recorded native runs of the steam tables' saturation line the chapters "
             "fault-diagnosis and utilities-heat-quality read at the position of a control; needs the built engine"),
+    _e("machineStagesTable", ["gui/src/case/machineStagesTable.json"],
+       [PY, "bin/curate/c1004_stage_runs.py"],
+       [PY, "bin/curate/c1004_stage_runs.py", "--check"], "build",
+       note="C1004 S1b: recorded native runs of the three stages0N cases (N stages, stage efficiency sweep, "
+            "intercooling sweep) the chapter machine-stages reads; needs the built engine"),
+    _e("steamCycleEquipmentTable", ["gui/src/case/steamCycleEquipmentTable.json"],
+       [PY, "bin/curate/c1005_steam_equipment_runs.py"],
+       [PY, "bin/curate/c1005_steam_equipment_runs.py", "--check"], "build",
+       note="C1005 S1c: recorded native runs of boiler01_three_sections (gas flow sweep from the measured floor, "
+            "a crossed exhibit, rankine05's feedwater state), condenser02 (coolant sweep), condenser03 (air fraction "
+            "sweep) and deaerator01 (steam sweep) the chapter steam-cycle-equipment reads; needs the built engine"),
     _e("bjerrumDaviesRecorded", ["gui/src/ui/methods/bjerrumDaviesRecorded.json"],
        [PY, "bin/curate/c633_davies_rows.py"],
        [PY, "bin/curate/c633_davies_rows.py", "--check"], "build",
        note="C633 criterion 6 (A7, D3): one recorded native run of bjerrum01_carbonate_pH with the chloride of four "
             "acid beakers changed; the activity coefficients Example 7 of the chapter bjerrum reads; needs the built engine"),
+    _e("gasLineRecorded", ["gui/src/ui/methods/gasLineRecorded.json"],
+       [PY, "bin/curate/c633_gasline_rows.py"],
+       [PY, "bin/curate/c633_gasline_rows.py", "--check"], "build",
+       note="C633 criterion 6 (A5): recorded native runs of pipe09_isothermal_gas_line at four flows and five lengths "
+            "each; the outlet pressures and choking lengths the page's profile is held to; needs the built engine"),
+    _e("refrigerantCyclesTable", ["gui/src/ui/methods/refrigerantCyclesTable.json"],
+       [PY, "bin/curate/c1011_fluid_runs.py"],
+       [PY, "bin/curate/c1011_fluid_runs.py", "--check"], "build",
+       note="C1011 L2/L3: recorded native runs of the working-fluid cycle cases (refrigerantNN_*) and heatPump01; "
+            "needs the built engine"),
+    _e("exchangerRatingRecorded", ["gui/src/ui/methods/exchangerRatingRecorded.json"],
+       [PY, "bin/curate/c633_exchanger_rows.py"],
+       [PY, "bin/curate/c633_exchanger_rows.py", "--check"], "build",
+       note="C633 criterion 6 (A3): recorded native runs of heatExchanger01_water_water at eight declared areas; "
+            "the outlets, duty and smallest temperature difference Example 8 of utilities-heat-quality reads; needs the built engine"),
+    _e("heatPumpFixtures", ["gui/tests/fixtures/c776_heatpump_base.json", "gui/tests/fixtures/c776_heatpump_runs.json",
+                            "gui/tests/fixtures/c776_heatpump_corners.json", "gui/tests/fixtures/c776_coldfromheat_water.json"],
+       [PY, "bin/curate/c776_heatpump_fixtures.py"],
+       [PY, "bin/curate/c776_heatpump_fixtures.py", "--check"], "build",
+       note="C1010 S1a-2: the four recorded-run fixtures of the chapters heat-pump-cycle and cold-from-heat (base run, "
+            "eight named runs, 32 corners, the water cycle) written from native runs of the 1 kg/s cases, and the corner "
+            "table of the heatPump01 README; needs the built engine"),
     _e("twoRoomsDecisionRecorded", ["gui/src/ui/methods/twoRoomsDecisionRecorded.json"],
        [PY, "bin/curate/c535_two_rooms_decision.py"],
        [PY, "bin/curate/c535_two_rooms_decision.py", "--check"], "build",
@@ -326,6 +396,12 @@ ENTRIES = [
        note="C560: the five tables of the Theory Guide chapter ch:column-network, "
             "from gui/src/case/columnNetworkRecorded.json; a re-record of the "
             "engine runs cannot leave the guide on the old numbers"),
+    _e("refrigerantLawTex", ["docs/theoryGuide-refrigerantLawTables.tex"],
+       [PY, "bin/curate/c1011_law_tex.py"],
+       [PY, "bin/curate/c1011_law_tex.py", "--check"], "pre",
+       note="C1011 L1: the law tables of the Theory Guide subsection sec:refrigerant-law, "
+            "from the dated reading gui/src/case/refrigerantLaw.json; an amendment of the "
+            "file cannot leave the guide on the old dates"),
     _e("unitAcceptanceTex", ["docs/theoryGuide-unitAcceptanceTable.tex"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py"],
        [PY, "bin/curate/gen_unit_acceptance_docs.py", "--check"], "build",

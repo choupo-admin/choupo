@@ -84,6 +84,104 @@ std::vector<std::pair<std::string, double>> readMasters(const DictPtr& e)
     return v;
 }
 
+//  C1015: the `solvent { component; species; lyonium; lyate; }` block of an
+//  autoprotolysis record, read into `out` (the one SolventIdentity of the
+//  network).  `from` names the record that gave it; a second record with a
+//  DIFFERENT block is two identities for one solvent, refused naming both.
+void readSolventBlock(const Dictionary& e, const std::string& where,
+                      SolventIdentity& out, std::string& from)
+{
+    if (!e.found("solvent")) return;
+    const DictPtr b = e.subDict("solvent");
+    SolventIdentity s;
+    s.component = b->lookupWord("component");
+    s.species   = b->lookupWord("species");
+    s.lyonium   = b->lookupWord("lyonium");
+    s.lyate     = b->lookupWord("lyate");
+    if (!from.empty())
+    {
+        if (s.component == out.component && s.species == out.species
+         && s.lyonium == out.lyonium && s.lyate == out.lyate)
+            return;
+        throw std::runtime_error("speciation: two records state the solvent's"
+            " identity differently:\n    " + from + "\n    " + where
+            + "\nA network has one solvent; keep one `solvent { ... }` block"
+              " (on its autoprotolysis record) or make the two agree.");
+    }
+    out = s;
+    from = where;
+}
+
+//  C1015: the refusal when the network's autoprotolysis record carries no
+//  `solvent` block -- the identity the engine needs is not stated anywhere.
+[[noreturn]] void refuseNoSolventBlock(const std::string& candidate)
+{
+    const std::string remedy =
+        "  Add to that record, beside its reaction, the block that states the"
+        " solvent it belongs to:\n"
+        "    solvent { component water; species H2O; lyonium H; lyate OH; }\n"
+        "(the component record in components/, the name the solvent carries in"
+        " speciation states, and its own two ions; the catalogue's"
+        " chemistry/water-dissociation.dat carries it).  A sealed case re-claims"
+        " its edited copy with bin/curate/reclaim_sealed_record.py.";
+    if (!candidate.empty())
+        throw std::runtime_error("speciation: " + candidate + " is the network's"
+            " autoprotolysis record (the solvent is its only reactant) and states"
+            " no `solvent { ... }` block -- the engine knows the solvent and its"
+            " ions only from that record (C1015)." + remedy);
+    throw std::runtime_error("speciation: no record of the loaded chemistry is an"
+        " autoprotolysis record with a `solvent { ... }` block -- the engine knows"
+        " the solvent and its ions only from that record (C1015)." + remedy);
+}
+
+//  C1015: THE ONE READER of the `solvent` block, over the records of one
+//  network as (where, record).  Every record that states the block must
+//  agree with the others and describe its own reaction; a network where none
+//  states it is refused, naming its autoprotolysis record when one is
+//  recognisable (a tree record: the solvent its only reactant, every master
+//  consumed; a set row: one species on the left of its reaction).
+SolventIdentity readSolventIdentity(
+    const std::vector<std::pair<std::string, DictPtr>>& recs)
+{
+    SolventIdentity s;
+    std::string from, autoprotolysis;
+    for (const auto& [where, e] : recs)
+    {
+        readSolventBlock(*e, where, s, from);
+        if (e->found("species"))                        // a tree (molal) record
+        {
+            //  (a record with no `masters` is refused by name by the loader that reads it)
+            const auto ms = e->found("masters") ? readMasters(e)
+                                               : std::vector<std::pair<std::string, double>>{};
+            if (e->found("solvent")
+             && (e->lookupWord("species") != s.lyate
+              || ms.size() != 1 || ms.front().first != s.lyonium))
+                throw std::runtime_error("speciation: " + where + " states the solvent's"
+                    " ions as lyonium " + s.lyonium + ", lyate " + s.lyate
+                    + ", but its own reaction forms '" + e->lookupWord("species")
+                    + "' from other masters -- the block must describe the record it sits"
+                      " in (C1015).");
+            if (e->lookupScalarOrDefault("nuWater", 0.0) > 0.0 && !ms.empty()
+             && std::all_of(ms.begin(), ms.end(), [](const auto& m) { return m.second < 0.0; }))
+                autoprotolysis = where;
+        }
+        else if (e->found("reaction"))                  // a set row
+        {
+            std::string r = e->lookupWord("reaction");
+            const auto colon = r.find(':');
+            if (colon != std::string::npos) r = r.substr(colon + 1);
+            std::istringstream is(r.substr(0, r.find('=')));
+            std::string tok;
+            int named = 0;
+            while (is >> tok)
+                if (tok != "+" && !std::isdigit(static_cast<unsigned char>(tok[0]))) ++named;
+            if (named == 1) autoprotolysis = where;
+        }
+    }
+    if (from.empty()) refuseNoSolventBlock(autoprotolysis);
+    return s;
+}
+
 /*---------------------------------------------------------------------------*\
   CHARGE CONSERVATION of a curated reaction -- ASSERTED, never assumed.
 
@@ -263,7 +361,8 @@ namespace {
 
 //  "6a: MEAH+ + H2O = MEA + H3O+" -> species -> net nu (products +).
 //  H3O+ is the engine's bare H plus one H2O (design 2.2).
-std::map<std::string, double> parseSetReaction(const std::string& text)
+std::map<std::string, double> parseSetReaction(const std::string& text,
+                                               const std::string& solventSpecies)
 {
     std::string r = text;
     const auto colon = r.find(':');
@@ -287,7 +386,7 @@ std::map<std::string, double> parseSetReaction(const std::string& text)
                 bare.pop_back();
             const std::string sp = setLabelSpecies(tok);
             nu[sp] += sign * coef;
-            if (bare == "H3O") nu["H2O"] += sign * coef;
+            if (bare == "H3O") nu[solventSpecies] += sign * coef;
             coef = 1.0;
         }
     };
@@ -307,17 +406,18 @@ struct SetNetwork
     std::string                     convention;
 };
 
-double speciesCharge(const std::string& sp)
+double speciesCharge(const std::string& sp, const SolventIdentity& sv)
 {
-    if (sp == "H") return 1.0;
-    if (sp == "H2O") return 0.0;
+    if (sp == sv.lyonium) return 1.0;
+    if (sp == sv.species) return 0.0;
     DictPtr r = rawSpeciesRecord(sp);
     if (!r) throw std::runtime_error("set network: species '" + sp + "' owns no species record");
     return r->lookupScalar("charge");
 }
 
 SetNetwork loadSetNetwork(const std::string& set,
-                          std::function<double(const std::string&, double)> lnGammaInf)
+                          std::function<double(const std::string&, double)> lnGammaInf,
+                          const SolventIdentity& sv)
 {
     SetNetwork net;
     const std::string dir = "parameters/eNRTL/" + set;
@@ -337,9 +437,14 @@ SetNetwork loadSetNetwork(const std::string& set,
                  std::vector<double> C, Tr; std::string source;
                  std::vector<std::string> infDil; };
     std::vector<Row> rows;
+    //  C1015: the solvent's identity `sv` (SolventIdentity::load, called by
+    //  the solver before this) names a row's H3O+ as the lyonium plus one
+    //  solvent molecule.
+    std::vector<std::pair<fs::path, DictPtr>> files;
     for (const auto& f : records::scanRecordDir(dir))
+        files.emplace_back(f, Dictionary::fromFile(f.string()));
+    for (const auto& [f, e] : files)
     {
-        DictPtr e = Dictionary::fromFile(f.string());
         //  R-A3: every record the set loader reads carries the set's convention,
         //  a case-local file shadowing a set file by name included.
         const std::string conv = e->lookupWordOrDefault("convention", "");
@@ -358,7 +463,7 @@ SetNetwork loadSetNetwork(const std::string& set,
             Row r;
             r.stem = stem;
             r.text = e->lookupWord("reaction");
-            r.nu = parseSetReaction(r.text);
+            r.nu = parseSetReaction(r.text, sv.species);
             r.C = e->lookupList("lnK");
             if (e->found("Trange")) r.Tr = e->lookupList("Trange");
             if (e->found("infiniteDilutionReference"))
@@ -396,7 +501,7 @@ SetNetwork loadSetNetwork(const std::string& set,
         for (const auto& [s, v] : r.nu)
         {
             (void)v;
-            if (s == "H2O" || s == "H" || seen[s] != 1) continue;
+            if (s == sv.species || s == sv.lyonium || seen[s] != 1) continue;
             if (!formed.empty())
                 throw std::runtime_error("set " + set + ": row '" + r.text + "' forms two species ("
                                          + formed + ", " + s + ")");
@@ -409,16 +514,16 @@ SetNetwork loadSetNetwork(const std::string& set,
         x.species = formed;
         x.record  = r.stem;
         x.source  = r.source;
-        x.z = speciesCharge(formed);
+        x.z = speciesCharge(formed, sv);
         double dnu = unsym(formed) ? 1.0 : 0.0, zSum = 0.0;
         for (const auto& [s, v] : r.nu)
         {
             if (s == formed) continue;
             const double nuF = -v / cf;
-            if (s == "H2O") { x.nuWater = nuF; continue; }
+            if (s == sv.species) { x.nuWater = nuF; continue; }
             x.masters.emplace_back(s, nuF);
             if (unsym(s)) dnu -= nuF;
-            zSum += nuF * speciesCharge(s);
+            zSum += nuF * speciesCharge(s, sv);
         }
         if (std::fabs(zSum - x.z) > 1e-12)
             throw std::runtime_error("set " + set + ": row '" + r.text + "' is not charge-balanced");
@@ -498,6 +603,42 @@ bool isStandardsFile(const fs::path& f, const std::string& sub)
 
 } // namespace
 
+//  C1015: THE ONE LOADER of the solvent's identity.  It resolves the records
+//  the network will be built from -- the set's own aqueousSpeciation records
+//  plus the tree records its set.dat admits, or the tree's chemistry/ -- and
+//  hands them to the block's one reader.  Callable before any solver exists
+//  (the package builder), and called by the solver itself.
+SolventIdentity SolventIdentity::load(const std::string& set)
+{
+    std::vector<std::pair<std::string, DictPtr>> recs;
+    auto speciation = [](const DictPtr& e)
+    { return e->lookupWordOrDefault("recordType", "") == "aqueousSpeciation"; };
+    std::vector<std::string> admits;
+    if (!set.empty())
+    {
+        const std::string dir = "parameters/eNRTL/" + set;
+        const fs::path sp = records::resolveRecord(dir + "/set.dat");
+        if (sp.empty() || !fs::exists(sp))
+            throw std::runtime_error("speciation: set '" + set + "' -- " + dir
+                                     + "/set.dat not found.");
+        admits = Dictionary::fromFile(sp.string())->lookupWordList("admitsTreeRecords");
+        for (const auto& f : records::scanRecordDir(dir))
+        {
+            auto e = Dictionary::fromFile(f.string());
+            if (speciation(e)) recs.emplace_back(f.string(), e);
+        }
+    }
+    for (const auto& f : Choupo::records::scanRecordDir("chemistry"))
+    {
+        if (!set.empty()
+         && std::find(admits.begin(), admits.end(), f.stem().string()) == admits.end())
+            continue;
+        auto e = Dictionary::fromFile(f.string());
+        if (speciation(e)) recs.emplace_back(f.string(), e);
+    }
+    return readSolventIdentity(recs);
+}
+
 SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                                    const std::string& set,
                                    const std::string& setReason)
@@ -561,6 +702,9 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
                 " for the activity model '" + activityModel + "'.");
         }
     }
+    //  C1015: the solvent's identity, from its one loader, before the
+    //  activity model and the network (the set loader names H3O+ with it).
+    solvent_ = SolventIdentity::load(set_);
     if (pitzerSet_)
         activity_ = std::make_unique<PitzerHMW>(pitzerSet_);
     else
@@ -598,7 +742,7 @@ SpeciationSolver::SpeciationSolver(const std::string& activityModel,
         if (auto ea = std::dynamic_pointer_cast<ENRTLActivity>(activity_))
             lnInf = [ea](const std::string& lab, double T)
                     { return ea->lnGammaInfiniteDilution(lab, T); };
-        setNet = loadSetNetwork(set_, lnInf);
+        setNet = loadSetNetwork(set_, lnInf, solvent_);
         for (const auto& r : setNet.reactions) setSpecies.insert(r.species);
     }
     //  Whether a TREE record enters this network.  Tree path (no set): every
@@ -1357,7 +1501,7 @@ double SpeciationSolver::mineralMW(const std::string& mineral) const
     double mw = me->nuWater * 18.015;
     for (const auto& [ion, nu] : me->masters)
     {
-        if (ion == "H") { mw += nu * 1.008; continue; }
+        if (ion == solvent_.lyonium) { mw += nu * 1.008; continue; }
         // A master is an aqueous species, charged or not (H4SiO4 is neutral):
         // weigh it through the generic lookup, never the ion-only one.
         const double m = aqueousSpeciesMW(ion);
@@ -1678,7 +1822,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                     for (const auto& [ion, nu] : r.masters)
                     {
                         (void)nu;
-                        if (ion != "H" && masterIndex(ion) >= 0)
+                        if (ion != solvent_.lyonium && masterIndex(ion) >= 0)
                             j = masterIndex(ion);
                     }
                     break;
@@ -1809,7 +1953,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         std::string need, missing;
         for (const auto& [ion, nu] : r.masters)
         {
-            if (ion == "H") { a.nuH += nu; continue; }
+            if (ion == solvent_.lyonium) { a.nuH += nu; continue; }
             const int j = masterIndex(ion);
             if (j < 0) { ok = false; missing = ion; break; } // master absent: off
             need += (need.empty() ? "" : " + ") + ion;
@@ -1927,7 +2071,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         {
             bool here = true;
             for (const auto& m : vc.masters)
-                if (m != "H" && masterIndex(m) < 0) { here = false; break; }
+                if (m != solvent_.lyonium && masterIndex(m) < 0) { here = false; break; }
             if (here)
                 off += (off.empty() ? "" : ", ") + vc.species
                      + " (" + vc.pair + ")";
@@ -1949,7 +2093,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                     std::cout << (i ? ", " : "the complexes it names: ")
                               << pitzerSet_->complexes[i];
             std::cout << "; trace ions admitted with zero terms:";
-            for (const auto& t : {"H", "OH"})
+            for (const std::string& t : { solvent_.lyonium, solvent_.lyate })
                 if (pitzerSet_->admitsIon(t)) std::cout << " " << t;
             std::cout << "\n";
             if (!setDroppedComplexes_.empty())
@@ -2081,7 +2225,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     //    case's job (verifyGlobal).  Run ONCE per solver (static-free: cheap,
     //    a handful of pairs).  REFUSE on failure -- never loosen.
     std::set<std::string> stateIons(mast.begin(), mast.end());
-    stateIons.insert("H"); stateIons.insert("OH");
+    stateIons.insert(solvent_.lyonium); stateIons.insert(solvent_.lyate);
     for (const auto& a : act)
         stateIons.insert(a.isExch ? a.exchName : a.rxn->species);
     //  ONCE per solver AND per ion set (C695): the check is a pure function of
@@ -2181,7 +2325,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                     if (r.species == pin.gas->species)
                     {
                         for (const auto& [ion, nu] : r.masters)
-                        { (void)nu; if (ion != "H")
+                        { (void)nu; if (ion != solvent_.lyonium)
                               viaMasters += (viaMasters.empty()?"":" + ") + ion; }
                         break;
                     }
@@ -2292,7 +2436,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             al.impossible = false;
             for (const auto& [ion, nu] : me->masters)
             {
-                if (ion == "H") continue;
+                if (ion == solvent_.lyonium) continue;
                 (void)nu;
                 const int j = masterIndex(ion);
                 const bool noRoute = (j < 0 && !activeForSpecies(ion));
@@ -2308,7 +2452,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             // distribute each formation leg onto the master balances
             auto addLeg = [&](const std::string& ion, double nu)
             {
-                if (ion == "H") { al.nuH += nu; if (nu < 0.0) al.hasHleg = true; return; }
+                if (ion == solvent_.lyonium) { al.nuH += nu; if (nu < 0.0) al.hasHleg = true; return; }
                 const int j = masterIndex(ion);
                 if (j >= 0) { al.nuPj[std::size_t(j)] += nu; return; }
                 // not a master: chain through the species that forms it
@@ -2568,7 +2712,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                 xs[j] = std::log(r->molality);
             else whole = false;
         }
-        const SpeciesRow* rH = in.seed->find("H");
+        const SpeciesRow* rH = in.seed->find(solvent_.lyonium);
         if (solveH && !(rH && std::isfinite(rH->molality) && rH->molality > 0.0))
             whole = false;
         if (whole)
@@ -2643,7 +2787,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             st.molality.push_back(masterM(j));
             st.charge.push_back(mz[j]);
         }
-        st.name.push_back("H"); st.molality.push_back(m_H); st.charge.push_back(1.0);
+        st.name.push_back(solvent_.lyonium); st.molality.push_back(m_H); st.charge.push_back(1.0);
         for (const auto& a : act)
             if (!a.isExch)                              // bound exchanger: not aqueous
             {
@@ -2681,7 +2825,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     auto speciesActivity = [&](const std::string& nm, const std::vector<double>& gMx,
                                double awx) -> double
     {
-        if (nm == "H")                                  // the H+ activity
+        if (nm == solvent_.lyonium)                                  // the H+ activity
             return solveH ? gMx[iH] * m_H : a_H;         // gMx[iH] is the frozen gamma_H
         const int j = masterIndex(nm);
         if (j >= 0) return gMx[std::size_t(j)] * std::exp(x[std::size_t(j)]);
@@ -2751,7 +2895,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
             // aqueous complexes: model gamma; bound exchange species: gamma = 1
             // (the equivalent-fraction convention, NOT an aqueous ion).
             for (auto& a : act) a.gamma = a.isExch ? 1.0 : gNamed(ar, a.species(), a.z());
-            const double gH = gNamed(ar, "H", 1.0);
+            const double gH = gNamed(ar, solvent_.lyonium, 1.0);
             if (solveH) gM[iH] = gH;               // H+ is unknown number iH
             else        m_H   = a_H / gH;
             if (doExchange) gM[iX] = 1.0;          // beta_X = m_X/CEC (CEC folded)
@@ -2859,7 +3003,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                 // (masters direct; computed species chain through mass action).
                 auto lnActIter = [&](const std::string& nm) -> double
                 {
-                    if (nm == "H")
+                    if (nm == solvent_.lyonium)
                         return solveH ? std::log(gM[iH]) + xa[iH] : std::log(a_H);
                     const int j = masterIndex(nm);
                     if (j >= 0)
@@ -3296,7 +3440,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         IonState st; st.I = I; st.T = T;
         for (std::size_t j = 0; j < n; ++j)
         { st.name.push_back(mast[j]); st.molality.push_back(std::exp(x[j])); st.charge.push_back(mz[j]); }
-        st.name.push_back("H"); st.molality.push_back(m_H); st.charge.push_back(1.0);
+        st.name.push_back(solvent_.lyonium); st.molality.push_back(m_H); st.charge.push_back(1.0);
         for (const auto& a : act)
             if (!a.isExch)
             { st.name.push_back(a.species()); st.molality.push_back(a.m); st.charge.push_back(a.z()); }
@@ -3310,7 +3454,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
         {
             const ActivityResult ar =
                 freezeActivity([&](std::size_t j){ return std::exp(x[j]); });
-            out.pHbefore = solveH ? -std::log10(gNamed(ar, "H", 1.0) * m_H) : in.pH;
+            out.pHbefore = solveH ? -std::log10(gNamed(ar, solvent_.lyonium, 1.0) * m_H) : in.pH;
         }
         //  The DISSOLVED total of master j, summed from the state itself:
         //  m_j + sum_s nu_sj m_s.  For a master whose balance the solve
@@ -3339,7 +3483,7 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
                 freezeActivity([&](std::size_t j){ return std::exp(x[j]); });
             std::vector<double> gM(nUnk, 1.0);
             for (std::size_t j = 0; j < n; ++j) gM[j] = gNamed(ar, mast[j], mz[j]);
-            if (solveH) gM[iH] = gNamed(ar, "H", 1.0);
+            if (solveH) gM[iH] = gNamed(ar, solvent_.lyonium, 1.0);
             for (auto& a : act) a.gamma = a.isExch ? 1.0 : gNamed(ar, a.species(), a.z());
             const Allowed& al = allowed[std::size_t(ai)];
             double logIAP = al.min->nuWater * std::log10(aw);
@@ -3548,8 +3692,8 @@ SpeciationResult SpeciationSolver::solve(const SpeciationInput& in, int verbosit
     }
     {
         SpeciesRow r;                                  // H+: fixed (given) or solved
-        r.name = "H"; r.z = 1.0;
-        r.gamma    = gNamed(arOut, "H", 1.0);
+        r.name = solvent_.lyonium; r.z = 1.0;
+        r.gamma    = gNamed(arOut, solvent_.lyonium, 1.0);
         r.molality = solveH ? m_H : a_H / r.gamma;
         r.activity = solveH ? r.gamma * r.molality : a_H;  // given mode: exact echo
         r.isMaster = true;

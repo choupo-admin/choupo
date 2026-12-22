@@ -153,6 +153,7 @@ private:
     std::vector<IonPair> ionPairs_;
     std::map<std::string, std::function<double(double)>> density_;
     double TloReg_ = 0.0, ThiReg_ = 0.0, loadLo_ = 0.0, loadHi_ = 0.0;
+    std::vector<std::string> loadingOf_, loadingPer_;   // from the set record
 
     //  The kernel for one species list (cached by the joined names).
     mutable std::string kernelKey_;

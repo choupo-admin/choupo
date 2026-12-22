@@ -40,6 +40,10 @@
 
 import type { LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
+import {
+  COMPARED_IDS, best, compared, copHeating, cycleRow, heatPerKg, suctionPerMW, transcriticalRows, valveShare,
+} from "./refrigerantCyclesFacts.js";
+import { LAW_READ_ON, dateWords, gwpOf, passesRow, plusDays, prohibitionsFor, quotaKgPerTonne, row } from "./refrigerantLawFacts.js";
 export type { LessonStep };
 
 export const HEATPUMP_OPENING = "A heat pump or a refrigerator moves heat from a cold place to a hot one, against the "
@@ -264,8 +268,8 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "vapour at the compressor inlet should be dense, so that the compressor is small.  The last is measured by the heat "
       + "picked up per cubic metre of suction vapour, the volumetric cooling capacity.  The table gives, for each of the "
       + "chapter's measured runs, the evaporating temperature, the saturation pressure, the vapour density, the capacity per cubic "
-      + "metre of suction vapour and the temperature at the compressor outlet.  Other fluids run on the same cycle when their "
-      + "records are reviewed; this chapter runs ammonia, whose record is the reference equation of the catalogue.",
+      + "metre of suction vapour and the temperature at the compressor outlet.  The live runs of this chapter use ammonia, whose record is the reference equation of the catalogue; the group "
+      + "of steps after the next one runs other fluids through the same four devices.",
     formula: String.raw`q_\mathrm{vol} = \rho_\mathrm{V}\,(h_\mathrm{V} - h_\mathrm{L})`,
     where: [
       { sym: "q_\\mathrm{vol}", means: "Volumetric cooling capacity: heat picked up per cubic metre of suction vapour.", unit: "kJ/m3" },
@@ -277,6 +281,197 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
   },
   {
     n: 11,
+    title: "Which fluid may be used: three questions",
+    defines: [
+      { id: "refrigerant", name: "Refrigerant", terms: ["refrigerant", "working fluid of a heat pump"] },
+      { id: "natural-refrigerant", name: "Natural refrigerant", terms: ["natural refrigerant", "natural alternative"] },
+    ],
+    body: "A {@vapour-compression-cycle|vapour-compression} machine runs on a refrigerant, and choosing one asks three "
+      + "questions: does the fluid move heat well on the declared cycle, may it be sold and used where the machine stands, and "
+      + "is it safe in the place where it can leak.  The law answers the second through the molecule's effect on the climate, "
+      + "and the safety standards answer the third through flammability and toxicity.  The group of steps that follows reads "
+      + "the second and the third from the texts, with the article or annex point of every row and the date of the reading on "
+      + "the screen.  The energy comparison of the fluids, the first question, comes first: one run of the cycle per fluid, "
+      + "recorded from the engine.  The regulation names the natural alternatives to fluorinated gases itself: air, carbon "
+      + "dioxide, ammonia, hydrocarbons and water.",
+    note: "The recital that names the natural alternatives is a row of the reading, quoted in the next steps' source list.",
+  },
+  {
+    n: 12,
+    title: "The same machine, other fluids",
+    body: "The first question is answered by running the machine again with another fluid in it.  Each run keeps the four "
+      + "devices, the circulating mass flow, the temperature of evaporation, the temperature at which the heat is delivered and the "
+      + "compressor's declared isentropic efficiency; only the fluid and its {@equation-of-state|equation of state} change.  The two "
+      + "pressures are then whatever the fluid's saturation line puts at those two temperatures.  The coefficient of performance of "
+      + "heating is the heat delivered over the shaft work, and its share of the reversible value between the same two "
+      + "temperatures measures how close the run comes to the bound.  Ammonia appears twice, on its reference equation and on the "
+      + "cubic equation used for every other fluid: the difference of those two rows is the measured size of the bias of the cubic, "
+      + "and a difference between fluids smaller than that bias is read as equal.",
+    formula: String.raw`\mathrm{COP}_\mathrm{h} = \frac{\dot Q_\mathrm{h}}{\dot W}, \qquad \phi = \frac{\mathrm{COP}_\mathrm{h}}{T_\mathrm{h}/(T_\mathrm{h}-T_\mathrm{c})}`,
+    where: [
+      { sym: "\\mathrm{COP}_\\mathrm{h}", means: "Coefficient of performance of heating.", unit: "-" },
+      { sym: "\\dot Q_\\mathrm{h}", means: "Heat delivered by the fluid at the hot end.", unit: "kW" },
+      { sym: "\\dot W", means: "Shaft work of the compressor.", unit: "kW" },
+      { sym: "\\phi", means: "Share of the Carnot value reached.", unit: "-" },
+      { sym: "T_\\mathrm{h}", means: "Temperature at which the heat is delivered.", unit: "K" },
+      { sym: "T_\\mathrm{c}", means: "Temperature of evaporation.", unit: "K" },
+    ],
+    note: "The efficiency of a real compressor depends on the fluid and on the pressure ratio; the runs declare one value for all, so the table compares the fluids' thermodynamics and nothing about real machines.  Each record's review state is shown: a fluid marked interim has property constants that are not yet checked against primary sources.",
+  },
+  {
+    n: 13,
+    title: "Size: heat per cubic metre of suction vapour",
+    defines: [
+      { id: "volumetric-heating-capacity", name: "Volumetric heating capacity",
+        terms: ["volumetric heating capacity"] },
+    ],
+    body: "A compressor swallows a volume of vapour, and its size follows that volume.  The volumetric heating "
+      + "capacity is the heat delivered per cubic metre of vapour drawn at the compressor inlet: heat per kilogram times the "
+      + "density of the suction vapour.  A fluid of light molecules carries much heat per kilogram and little mass per cubic "
+      + "metre, so the two partly cancel; counted per kilomole, the fluids are far closer to each other than counted per kilogram.  "
+      + "The last column gives the suction volume flow that one megawatt of heat asks, which is what the size and cost of the "
+      + "compressor follow.",
+    formula: String.raw`q_\mathrm{v} = q_\mathrm{h}\,\rho_\mathrm{V}, \qquad \dot V = \frac{\dot Q_\mathrm{h}}{q_\mathrm{v}}`,
+    where: [
+      { sym: "q_\\mathrm{v}", means: "Volumetric heating capacity.", unit: "kJ/m3" },
+      { sym: "q_\\mathrm{h}", means: "Heat delivered per kilogram of fluid.", unit: "kJ/kg" },
+      { sym: "\\rho_\\mathrm{V}", means: "Density of the saturated vapour at the compressor inlet.", unit: "kg/m3" },
+      { sym: "\\dot V", means: "Volume flow of vapour at the compressor inlet.", unit: "m3/s" },
+      { sym: "\\dot Q_\\mathrm{h}", means: "Heat delivered per unit time.", unit: "kW" },
+    ],
+    note: "The suction vapour is saturated in these runs; a superheated suction changes its density and the capacity with it.",
+  },
+  {
+    n: 14,
+    title: "The valve's toll",
+    body: "The valve drops the pressure and part of the liquid flashes.  The vapour made there has not evaporated in the cold "
+      + "place, so it carries no heat, and the {@entropy|entropy} made by the throttle is work lost.  The nearer the rejection "
+      + "temperature stands to the {@critical-point|critical temperature} of the fluid, the smaller the latent heat of the liquid before "
+      + "the valve and the larger the flash.  The table gives the critical temperature of each record, the ratio of the rejection "
+      + "temperature to it, the vapour fraction after the valve and the {@exergy|exergy} the valve destroys, as a share of the shaft work; "
+      + "the chart sets the last against the ratio.",
+    formula: String.raw`\delta_\mathrm{v} = \frac{\dot E_\mathrm{d,valve}}{W}, \qquad \theta = \frac{T_\mathrm{h}}{T_\mathrm{crit}}`,
+    where: [
+      { sym: "\\delta_\\mathrm{v}", means: "Share of the shaft work destroyed in the valve.", unit: "-" },
+      { sym: "\\dot E_\\mathrm{d,valve}", means: "Exergy destroyed in the valve, from the run's exergy ledger.", unit: "kW" },
+      { sym: "W", means: "Shaft work of the compressor.", unit: "kW" },
+      { sym: "\\theta", means: "Rejection temperature over the critical temperature.", unit: "-" },
+      { sym: "T_\\mathrm{h}", means: "Temperature at which the heat is delivered.", unit: "K" },
+      { sym: "T_\\mathrm{crit}", means: "Critical temperature of the fluid, a constant of its record.", unit: "K" },
+    ],
+    note: "The order of the points is close to the order of the coefficients; a fluid with a hot outlet loses work in the condenser too.",
+  },
+  {
+    n: 15,
+    title: "Hot discharges and wet isentropes",
+    body: "The shape of the saturated vapour line decides where the compressor ends.  A fluid whose isentrope from the "
+      + "saturated vapour climbs steeply above the condensing temperature leaves very hot: the oil and the materials limit it, "
+      + "and the condenser must first cool the gas.  A fluid whose isentrope stays near the saturation line, or enters the "
+      + "two-phase region, would compress wet, and such machines run with a {@superheat|superheat} at the suction.  The table sets "
+      + "the isentropic outlet beside the real outlet and marks the rows whose isentropic end lies below the condensing "
+      + "temperature.",
+    note: "A marked row is a reading to keep with care: the isentropic end is inside the dome and the run prices it on the vapour branch.",
+  },
+  {
+    n: 16,
+    title: "Carbon dioxide does not condense above its critical temperature",
+    defines: [
+      { id: "transcritical-cycle", name: "Transcritical cycle", terms: ["transcritical cycle"] },
+    ],
+    body: "Carbon dioxide has a critical temperature below the sink of the other runs, so at that sink no condensing pressure "
+      + "exists, and the engine answers a request for one with the sentence shown with the table.  Below the critical temperature the fluid condenses as any other "
+      + "does.  Above it the machine works as a transcritical cycle: evaporation below, and above a "
+      + "gas cooler that cools a dense fluid through a glide of temperature, with no latent heat.  The high "
+      + "pressure is then a free choice, not fixed by the sink, and the coefficient of performance has a best value among the "
+      + "recorded pressures: too low a pressure leaves little enthalpy difference in the cooler, too high a pressure costs work.",
+    note: "The engine also announces that its saturation-curve helper is continued numerically above the critical temperature while the transcritical runs are solved; the rows shown are solved on the reference equation itself.  The share of Carnot is formed only where the heat leaves at one temperature.",
+  },
+  {
+    n: 17,
+    title: "Why the law looks at the molecule: global warming potential",
+    defines: [
+      { id: "global-warming-potential", name: "Global warming potential", terms: ["global warming potential", "GWP"] },
+      { id: "co2-equivalent", name: "CO2 equivalent", terms: ["CO2 equivalent", "tonnes of CO2 equivalent"] },
+      { id: "fluorinated-greenhouse-gas", name: "Fluorinated greenhouse gas", terms: ["fluorinated greenhouse gas", "F-gas", "hydrofluorocarbon"] },
+      { id: "hfc-phase-down", name: "Hydrofluorocarbon phase-down", terms: ["phase-down", "HFC quota"] },
+    ],
+    body: "The regulation on fluorinated greenhouse gases regulates the molecule through one number, its global "       + "warming potential over 100 years: the warming of one kilogram of the gas relative to one kilogram of carbon dioxide.  "
+      + "A mass of gas times its potential is a mass of CO2 equivalent, the unit in which the European quota "
+      + "for hydrofluorocarbons is counted, so one tonne of quota buys fewer kilograms of a gas the higher its potential.  The annexes "
+      + "print the potentials of the fluorinated gases and of the non-fluorinated substances that enter a mixture; the "
+      + "hydrofluorocarbons of Annex I use the Fourth Assessment Report of the IPCC for the 100-year value, and the other "
+      + "fluorinated gases and the non-fluorinated substances use the Sixth, with the exceptions the annexes mark in their "
+      + "footnotes.  The potential of a mixture is the mass-weighted mean of its components, with the annex's own worked "
+      + "example.  The table reads every value from the dated reading of the annexes; the columns that follow compare each "
+      + "fluid with the thresholds of the prohibitions of the next step, and the last states what a tonne of quota buys.  "
+      + "The phase-down of the hydrofluorocarbons in the Union is a ceiling in tonnes of CO2 equivalent that falls "
+      + "by period; the second table reads it from Annex VII and divides each period by the base value of 2015.  The Commission "
+      + "may amend the potentials by delegated act when a new assessment report appears, so the values are dated too.",
+    formula: String.raw`m_\mathrm{fluid} = \frac{m_{\mathrm{CO_2e}}}{\mathrm{GWP}}, \qquad \mathrm{GWP}_\mathrm{mix} = \sum_i w_i\,\mathrm{GWP}_i`,
+    where: [
+      { sym: "m_\\mathrm{fluid}", means: "Mass of the fluid that a quota expressed in CO2 equivalent buys.", unit: "kg" },
+      { sym: "m_{\\mathrm{CO_2e}}", means: "Quota expressed in mass of CO2 equivalent (the table uses one tonne).", unit: "kg" },
+      { sym: "\\mathrm{GWP}", means: "Global warming potential of the fluid over 100 years, relative to carbon dioxide.", unit: "-" },
+      { sym: "\\mathrm{GWP}_\\mathrm{mix}", means: "Potential of a mixture by Annex VI.", unit: "-" },
+      { sym: "w_i", means: "Mass fraction of component i in the mixture.", unit: "-" },
+      { sym: "\\mathrm{GWP}_i", means: "Potential of component i, from its annex row.", unit: "-" },
+    ],
+    note: "Water is not a row of any annex; Annex VI gives a default value for a substance it does not list, and carbon dioxide is the reference of the definition.",
+  },
+  {
+    n: 18,
+    title: "What may be placed on the market, and from when",
+    body: "Annex IV lists, by type of equipment and by rated capacity, the date from which a product with a fluorinated gas above a "
+      + "threshold of potential may not be placed on the market, and Article 11 makes the prohibition the law.  Heat pumps and "
+      + "air conditioners sit in points 8 and 9 (self-contained and split), chillers in point 7.  Most rows end with an exception "
+      + "for the case where safety requirements at the site of operation call for a fluorinated gas; the equipment is then labelled "
+      + "for that use, and the putting into operation after the date needs the operator's evidence of the safety requirement or of "
+      + "the earlier placing on the market.  The finder takes the type of equipment, the rated capacity and a date of placing on the "
+      + "market and lists the rows that name the equipment, each with its date, its state on the date of the reading, its locator, "
+      + "the quoted words and a verdict for the fluid chosen from the table.  Three more rules complete the picture: the "
+      + "repair of existing equipment, the one-year rule on the subsequent supply of equipment placed before a date, and the "
+      + "prohibition of high-potential gas for the servicing of air-conditioning equipment and heat pumps.",
+    note: "A row's verdict is the page's arithmetic on the annex values: a fluid passes a row when its potential is below the row's threshold; a non-fluorinated fluid is outside every row.",
+  },
+  {
+    n: 19,
+    title: "Flammable and toxic fluids",
+    body: "The fluids that pass the thresholds of the previous step include the natural refrigerants, and several of them are "
+      + "flammable or toxic: the regulation says so in its own words when it asks Member States to train and certify the "
+      + "people who install and service machines based on such technology.  What the regulation does is bound to its scope: its "
+      + "prohibitions are written for the fluorinated gases of its Annexes I to III, and the exception for safety requirements at "
+      + "the site refers to requirements set in Union or national law or in a technical standard that has to be applied at the "
+      + "location.  The product safety standard for heat pumps and air conditioners is where the charge of a flammable refrigerant "
+      + "is limited: its seventh edition added coverage of the refrigerant groups A2 and A3 and new charge limits, and the "
+      + "regulation asks Member States to bring national safety standards and building codes in line with it.  The eighth edition, "
+      + "the current one, states its own scope.  The charge limits themselves are in an annex of the standard, outside the public "
+      + "preview that this reading used, so the page quotes no figure for them.",
+    note: "The classes of the refrigerant designation standard are outside this reading; the quoted sentences are the whole of what the law and the product standard are read to say here.",
+  },
+  {
+    n: 20,
+    title: "Energy beside the law",
+    body: "The two readings meet in one table.  Each fluid carries its coefficient of performance, its volumetric capacity, its "
+      + "high pressure and its outlet temperature from the recorded runs, and beside them the global warming potential of the "
+      + "dated reading and whether it stands under the two limits that the heat pump's point of Annex IV prints.  The table is read "
+      + "across, without a ranking column, on purpose: a fluid that leads in one column trails in another.",
+    note: "Flammability and toxicity are read in the step on flammable and toxic fluids; the safety classes of the designation standard are outside this reading.",
+  },
+  {
+    n: 21,
+    title: "What is still moving",
+    body: "A reading of the law is a photograph.  The Official Journal act is the text that binds, the consolidated text is a reading aid "
+      + "that says so of itself, and corrigenda correct the act after publication: the list below is every corrigendum the "
+      + "Publications Office listed on the date of the reading, and the one that changed a row of Annex IV is read in full and "
+      + "applied.  Three provisions of the regulation itself keep the table open: the Commission's report on the effects of the "
+      + "regulation, which evaluates whether alternatives exist for the prohibitions not yet applicable, the delegated power to "
+      + "amend the potentials of the annexes, and the Commission's power to authorise an exemption for a limited time on a Member "
+      + "State's request.  The product standard has had editions of its own.  A student who needs a date for a real machine checks "
+      + "the consolidated text on the day.",
+    note: "The nightly check of the project asks the Publications Office for acts that correct or amend the regulation after the date of the reading and warns when it finds one.",
+  },
+  {
+    n: 22,
     title: "A real heat pump: the butane splitter",
     body: "Compressing the vapour that a column already has is the heat pump of distillation: the working fluid is the process "
       + "fluid itself, the lift is the small temperature difference between the top and the bottom of the column plus an "
@@ -308,12 +503,12 @@ export const HEATPUMP_LIMITS: readonly { id: string; title: string; body: string
   },
   {
     id: "one-fluid",
-    title: "One fluid, one reference equation, a range cut to its validity",
+    title: "Live knobs on ammonia, a range cut to its validity",
     body: "The chapter runs ammonia on its reference equation, whose validity ends at a stated temperature.  The knobs cover "
       + "the largest box whose corners all solve and whose compressor outlet stays inside that validity: every corner of it "
       + "is a recorded run whose log carries no extrapolation line, and a point outside the box is outside the equation.  "
       + "Evaporating starts at the boiling point of the fluid at atmospheric pressure, rounded up, so the evaporator is never "
-      + "under vacuum.  Other refrigerants wait for reviewed records.",
+      + "under vacuum.  The comparison of fluids runs other fluids as recorded runs of a cubic equation of state, some of whose records are still interim.",
   },
   {
     id: "saturated-exits",
@@ -347,8 +542,8 @@ export const HEATPUMP_PROBLEMS: readonly HeatPumpProblem[] = [
     n: 1, title: "A domestic heat pump", run: "domestic",
     statement: "A house is heated by a heat pump that takes heat from the ground at 5 °C (evaporating at 278.15 K) and delivers it to "
       + "water at 60 °C (condensing at 333.15 K), with the compressor at the efficiency of the base case.  Calculate the "
-      + "coefficient of performance of heating, the fraction of the Carnot value it reaches, and the electric power for "
-      + "10 kW of heat delivered.",
+      + "coefficient of performance of heating, the fraction of the Carnot value it reaches, and the shaft power of the "
+      + "compressor for 10 kW of heat delivered (the case circulates 1 kg/s of fluid; the coefficient does not depend on it).",
   },
   {
     n: 2, title: "A freezer cabinet", run: "freezer",
@@ -360,13 +555,13 @@ export const HEATPUMP_PROBLEMS: readonly HeatPumpProblem[] = [
   {
     n: 3, title: "Subcooling the liquid", run: "subcooled",
     statement: "The liquid leaving the condenser of the base case is cooled a further 5 K before the valve.  Calculate the "
-      + "change in the heat picked up in the evaporator, in the work, and in the coefficient of performance of cooling, "
+      + "change in the heat picked up in the evaporator, in the work (for the 1 kg/s the case circulates), and in the coefficient of performance of cooling, "
       + "and say why subcooling buys cold for no work.",
   },
   {
     n: 4, title: "A megawatt of cold", run: "base",
     statement: "A cold store needs 1 MW of cold at -10 °C (evaporating at 263.15 K), rejecting at 35 °C (condensing at 308.15 K) "
-      + "through the compressor of the base case.  Calculate the electric power of the compressor and the heat rejected "
+      + "through the compressor of the base case.  Calculate the shaft power of the compressor (the drive's own loss is not in the case) and the heat rejected "
       + "to the cooling water.",
   },
 ];
@@ -377,7 +572,7 @@ export const HEATPUMP_PREDICT = {
   perfect: { run: "perfect" },
 } as const;
 
-export const HEATPUMP_QUIZ: readonly QuizQuestion[] = [
+const HEATPUMP_BASE_QUIZ: readonly QuizQuestion[] = [
   {
     id: "hp-cop-difference",
     q: "A vapour-compression machine moves heat between the same two temperatures.  How does its coefficient of performance of heating compare with that of cooling?",
@@ -398,22 +593,128 @@ export const HEATPUMP_QUIZ: readonly QuizQuestion[] = [
     hint: "Read the four destruction rows of the ledger.",
     hintStep: 8,
   },
+];
+
+// ---- the law quiz and problem: every number and every key is computed from the dated reading --------------------------
+
+const fix = (v: number): string => String(Number(v.toPrecision(3)));
+const R32 = row("gwp-hfc-32"), R134 = row("gwp-hfc-134a"), P8B = row("iv-8b"), P9B = row("iv-9b");
+
+export const HEATPUMP_LAW_QUIZ: readonly QuizQuestion[] = (() => {
+  const passes = passesRow("hfc-32", P8B);
+  const kg = quotaKgPerTonne("hfc-134a");
+  const opts = [fix(kg), fix(gwpOf("hfc-134a")), fix(kg * 2), fix(gwpOf("hfc-134a") / 1000)];
+  return [
+    {
+      id: "hp-law-gwp-threshold",
+      q: `R-32 has a 100-year global warming potential of ${R32.gwp100Printed} in Annex I.  Placed on the market after ${dateWords(P8B.date!)} in a self-contained heat pump of 10 kW, `
+        + "with no safety requirement at the site, does it pass the limit of Annex IV, point 8(b)?",
+      options: ["It does not pass: the potential is at or above the limit of the point", "It passes: the potential is below the limit of the point",
+        "It passes: only R-134a and R-125 are listed", "The point does not apply to a heat pump of this size"],
+      correct: passes ? 1 : 0,
+      feedback: `The limit of point 8(b) is a potential of ${P8B.limit!.gwp} or more; the value of R-32 is ${R32.gwp100Printed}, which is ${passes ? "below" : "at or above"} it.  `
+        + `The point's own exception for safety requirements at the site raises the limit to ${P8B.safetyGwp}, and then the fluid passes.`,
+      steps: [17, 18],
+    },
+    {
+      id: "hp-law-quota",
+      q: "One tonne of CO2-equivalent quota is spent on R-134a.  How many kilograms of the gas does it buy?",
+      options: opts, correct: 0,
+      feedback: `A tonne is 1000 kg of CO2 equivalent, and one kilogram of R-134a counts as ${R134.gwp100Printed} kg of it: 1000 / ${R134.gwp100Printed} = ${fix(kg)} kg.`,
+      steps: [17],
+    },
+    {
+      id: "hp-law-operation",
+      q: "Does the date of placing on the market alone decide whether an operator may put a machine under one of the safety-exception points into operation after the prohibition date?",
+      options: ["No: the operator also needs evidence of the site's safety requirement or of the earlier placing on the market", "Yes: the date of placing is the only test",
+        "Yes: operators are exempt from Annex IV", "No: operation is never allowed"],
+      correct: 0,
+      feedback: "Article 13(19) prohibits the putting into operation after the date unless the operator can show that the safety requirements at the site "
+        + "do not permit the lower potential, or that the equipment was placed on the market before the date; Article 11(1), last subparagraph, asks for the same kind of evidence for the later supply of earlier equipment.",
+      steps: [18],
+    },
+  ];
+})();
+
+export interface HeatPumpLawProblem { n: number; title: string; statement: string; solution: () => string[]; error: string }
+
+export const HEATPUMP_LAW_PROBLEMS: readonly HeatPumpLawProblem[] = (() => {
+  const when = plusDays(P9B.date!, 31);
+  const q = { family: "split" as const, circuit: "airToWater" as const, kW: 6 };
+  const rows = prohibitionsFor(q).filter((r) => r.date! <= when);
+  return [{
+    n: 5, title: "A split air-to-water heat pump after the first date",
+    statement: `A split air-to-water heat pump of 6 kW is placed on the market on ${dateWords(when)}, filled with R-32.  Which rows of Annex IV apply to it on that date `
+      + "and what are the consequences?  Answer for the case with no safety requirement at the site and for the case with one.",
+    solution: () => [
+      `Rows that name the machine (split, air-to-water, up to and including 12 kW) and whose date has passed on ${dateWords(when)}: ${rows.map((r) => `point ${r.locator.replace("Annex IV, point ", "")} (from ${dateWords(r.date!)})`).join(", ")}.`,
+      `R-32 has a potential of ${R32.gwp100Printed}; the limit of point ${P9B.locator.replace("Annex IV, point ", "")} is ${P9B.limit!.gwp} or more, so without a safety requirement at the site the machine is not allowed on the market.`,
+      "With a safety requirement at the site the exception applies; the machine is then labelled for that use (Article 12(15)), and its putting into operation after the date needs the operator's evidence (Article 13(19)).",
+      `Reading date: ${dateWords(LAW_READ_ON)}; check the consolidated text before relying on a date.`,
+    ],
+    error: "Reading the exception as a general permission: it applies only where a safety requirement at the site of operation, named on the label, calls for the fluid.",
+  }];
+})();
+
+// ---- the fluid-comparison quiz and problems: every key is computed from the recorded runs ----------------------
+
+const g3f = (v: number): string => String(Number(v.toPrecision(3)));
+
+export const HEATPUMP_FLUID_QUIZ: readonly QuizQuestion[] = (() => {
+  const three = [cycleRow("propane"), cycleRow("isobutane"), cycleRow("r32")];
+  const largest = best(three, suctionPerMW);
+  const trans = transcriticalRows();
+  const bestP = best(trans, copHeating);
+  const names = (r: { name: string }): string => r.name;
+  return [
+    {
+      id: "hp-fluid-size", q: "Three fluids deliver the same heat between the same two temperatures.  Which needs the largest swept volume of compressor?",
+      options: three.map(names), correct: three.indexOf(largest),
+      feedback: "The swept volume follows the heat delivered per cubic metre of suction vapour: the smallest value of that column needs the largest compressor.  "
+        + `The suction volume for one megawatt is ${three.map((r) => `${g3f(suctionPerMW(r))} m3/s for ${r.name}`).join(", ")}.`,
+      steps: [13],
+    },
+    {
+      id: "hp-fluid-co2", q: "Why does carbon dioxide not condense when it gives its heat at the sink of the other runs?",
+      options: ["The sink is above its critical temperature: no condensing pressure exists", "Carbon dioxide cannot be compressed", "The compressor's efficiency is too low", "The pressure would be below atmospheric"],
+      correct: 0,
+      feedback: `The saturation line ends at the critical temperature, and the sink lies above it.  The high pressure becomes a free choice, and among the recorded pressures the coefficient is highest at ${g3f(bestP.P_high_Pa / 1e5)} bar.`,
+      steps: [16],
+    },
+  ];
+})();
+
+/** Problems on the recorded rows: the worked lines are formed from the rows the step tables show. */
+export const HEATPUMP_FLUID_PROBLEMS: readonly HeatPumpLawProblem[] = [
   {
-    id: "hp-condenser-sign",
-    q: "The engine prints the duty of the condenser as a negative number.  What does the sign say?",
-    options: ["Heat leaves the fluid", "The condenser is broken", "Heat enters the fluid", "The condenser makes work"],
-    correct: 0,
-    feedback: "The engine prints every duty as a flow into the fluid, so a heat given to the hot place is negative.  The three flows of "
-      + "the loop, the work and the two duties, add to zero with the signs the engine prints.",
-    steps: [3],
+    n: 6, title: "The compressor of a 100 kW heat pump",
+    statement: "A heat pump must deliver 100 kW of heat between the two temperatures of the comparison.  Calculate the suction volume flow for ammonia, propane and isobutane, "
+      + "and say which compressor is the smallest.",
+    solution: () => {
+      const rows = ["ammonia", "propane", "isobutane"].map(cycleRow);
+      return [
+        "The suction volume flow is the heat delivered over the volumetric heating capacity of the row.",
+        ...rows.map((r) => `${r.name}: 100 kW / ${g3f(r.vhc_kJ_m3)} kJ/m3 = ${g3f(100 / r.vhc_kJ_m3)} m3/s.`),
+        `The smallest is ${best(rows, suctionPerMW, false).name}; the mass of fluid circulated is another quantity, ${rows.map((r) => `${g3f(100 / heatPerKg(r))} kg/s of ${r.name}`).join(", ")}.`,
+      ];
+    },
+    error: "Judging the compressor by the heat per kilogram: a compressor swallows volume, and the capacity per cubic metre is the number to read.",
   },
   {
-    id: "hp-resistor",
-    q: "An electric resistor turns all its electric work into heat.  What is its coefficient of performance of heating?",
-    options: ["One", "Larger than the heat pump's", "Zero", "The Carnot value"],
-    correct: 0,
-    feedback: "A resistor moves no heat from a cold place: the heat delivered is the work paid for, so the ratio is one.  A heat pump "
-      + "delivers the work plus the heat it picked up, so its coefficient exceeds one.",
-    steps: [4],
+    n: 7, title: "Reading the order of the coefficients",
+    statement: "Among the fluids of the comparison, name the one with the highest coefficient of performance of heating and the one with the lowest, and explain the difference from one column of the tables.",
+    solution: () => {
+      const rows = compared();
+      const hi = best(rows, copHeating), lo = best(rows, copHeating, false);
+      return [
+        `Highest: ${hi.name}, ${g3f(copHeating(hi))}; lowest: ${lo.name}, ${g3f(copHeating(lo))} (${COMPARED_IDS.length} fluids, one declared compressor efficiency).`,
+        `The valve column explains much of it: the shares are ${g3f(valveShare(hi))} and ${g3f(valveShare(lo))} of the work.`,
+        `The difference between the two ammonia rows, on the reference and on the cubic equation, is ${g3f(Math.abs(copHeating(cycleRow("ammonia")) - copHeating(cycleRow("ammonia-reference"))))}; a difference of that size between fluids is read as equal.`,
+      ];
+    },
+    error: "Ranking real machines from the table: the runs have one declared efficiency, no pressure drop and no approach temperature.",
   },
 ];
+
+/** The quiz of the chapter: the engine questions, then the questions on the dated reading of the law. */
+export const HEATPUMP_QUIZ: readonly QuizQuestion[] = [...HEATPUMP_BASE_QUIZ, ...HEATPUMP_FLUID_QUIZ, ...HEATPUMP_LAW_QUIZ];

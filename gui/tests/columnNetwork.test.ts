@@ -220,20 +220,21 @@ describe("what the sweeps show", () => {
     for (let i = 1; i < sc.length; ++i)
       expect(sc[i]!.N_theoretical!, "Gilliland falls with R").toBeLessThan(sc[i - 1]!.N_theoretical!);
   });
-  it("recovery column: the procedure's point (R 0.5, feed stage 5) does not converge under fullMESH; the neighbouring feed stage cuts the reboiler and loses purity", () => {
+  it("recovery column: the procedure's point (R 0.5, feed stage 5) and its neighbour on stage 10 cut the reboiler and lose purity", () => {
     const rmin = shortcutRows()[0]!.R_min!;
     const proc = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === 5)!;
-    expect(didConverge(proc), "recorded as failed, never dropped").toBe(false);
-    expect(proc.failed).toBeTruthy();
+    expect(didConverge(proc)).toBe(true);
     const near10 = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === 10)!;
     expect(didConverge(near10)).toBe(true);
     const mult = near10.R2! / rmin;
     expect(mult).toBeGreaterThan(1.1);
     expect(mult).toBeLessThan(1.4);
     const ship = shippedRecovery();
-    expect(near10.Qreb_recovery_kW!).toBeLessThan(0.8 * ship.Qreb_recovery_kW!);
-    expect(near10.xD_ethanol!).toBeLessThan(ship.xD_ethanol!);
-    expect(near10.water_in_recycle!).toBeGreaterThan(ship.water_in_recycle!);
+    for (const r of [proc, near10]) {
+      expect(r.Qreb_recovery_kW!, r.tag).toBeLessThan(0.8 * ship.Qreb_recovery_kW!);
+      expect(r.xD_ethanol!, r.tag).toBeLessThan(ship.xD_ethanol!);
+      expect(r.water_in_recycle!, r.tag).toBeGreaterThan(ship.water_in_recycle!);
+    }
   });
   it("recovery column: a feed stage too low costs the plant its purity", () => {
     const low = recoveryRows().find((r) => r.R2 === 0.5 && r.N2 === 20 && r.feedStage2 === 15);
@@ -360,7 +361,11 @@ describe("the lesson", () => {
     expect(Math.abs(mid.xD_ethanol! - ship.xD_ethanol!)).toBeLessThan(1e-5);
     expect(mid.water_in_recycle!).toBeLessThan(1e-5);
     const body = COLUMN_NETWORK_STEPS.find((s) => s.title === "Shipped designs and the procedure")!.body;
-    expect(body).toContain("stops without converging");
+    expect(body).toContain("The procedure's own point and every neighbour");
+    expect(body).not.toContain("without converging");
+    //  the limitation names a point the record still carries as failed
+    expect(COLUMN_NETWORK_LIMITS.find((l) => l.id === "convergence")!.body).toContain("stage 6 of the extractive column");
+    expect(didConverge(RECORD.column23.solventStage.find((r) => r.solventStage === 6)!)).toBe(false);
     expect(body).not.toContain("purity unchanged");
   });
   it("holds the lesson's two engine claims to the tree", () => {
@@ -422,10 +427,10 @@ describe("the page prints the record's numbers", () => {
     expect(out).toContain("data-column-network-heuristics");
     expect(out).toContain("data-lesson-quiz");
   });
-  it("Example 11 draws the procedure's point as failed, its converged neighbour and the intermediate reflux", () => {
-    for (const row of ["procedureFailed", "procedureNeighbour", "intermediateReflux"])
+  it("Example 11 draws the procedure's point, its neighbour and the intermediate reflux", () => {
+    for (const row of ["procedurePoint", "procedureNeighbour", "intermediateReflux"])
       expect(out, row).toContain(`data-column-network-row="${row}"`);
-    expect(out).toContain("the run stopped without converging");
+    expect(out).not.toContain("the run stopped without converging");
     expect(out).not.toContain("differs from the duty");
   });
   it("is a handbook chapter: the opening paragraph, the figure before the first section, no lead, no anchor tag, no gate", () => {

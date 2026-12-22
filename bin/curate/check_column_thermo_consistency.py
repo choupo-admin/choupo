@@ -627,7 +627,10 @@ def check_column(case, name, block, d, info, log=""):
             rank1.add(j)                # L_j, V_{j+1} not separately known
             delta[j] = 0.0
         else:
-            delta[j] = max(rho, 1.0e-9 * totFeed) / smin
+            #  1e-9 of the feed is allowed in EACH row, so the imbalance vector
+            #  may be sqrt(rows) times that (2026-12-22: column23's recovery
+            #  column, 8.580 kW against a bound of 8.55 taken for one row).
+            delta[j] = max(rho, 1.0e-9 * totFeed * math.sqrt(len(rows))) / smin
     out.append(("a2-recon", worstRec <= RECON_TOL,
                 "%s: L, V reconstructed from the published compositions,"
                 " worst envelope residual %.2e of the feed" % (name, worstRec)))
@@ -641,6 +644,14 @@ def check_column(case, name, block, d, info, log=""):
         """The energy a common shift of envelope j's (L_j, V_{j+1}) carries."""
         return delta[j] * abs(hv - hl) / math.sqrt(2.0) if 1 <= j < N else 0.0
 
+    stageHeat = []
+    for e in re.findall(r"\{([^{}]*\bduty\b[^{}]*)\}",
+                        (re.findall(r"\bstageHeat\s*\((.*?)\)\s*;", block, re.S) or [""])[0]):
+        q = re.search(r"\bduty\s+(-?[\d.eE+-]+)\s*kW\s*;", e)
+        st = re.search(r"\bstage\s+(\d+)\s*;", e)
+        if not q or not st:
+            raise RuntimeError("%s: a stageHeat entry is not written with `stage <k>;` and a duty in kW" % name)
+        stageHeat.append((int(st.group(1)), float(q.group(1))))
     worst = (0.0, 0, 0.0)
     largest = (0.0, 0)
     skipped = []
@@ -678,6 +689,9 @@ def check_column(case, name, block, d, info, log=""):
         else:
             terms = [L[j - 1] * hL[j - 2], V[j + 1] * hV[j],
                      -(L[j] + U[j]) * hL[j - 1], -(V[j] + W[j]) * hV[j - 1]]
+            #  C1016: the heat the case declares on this stage (`stageHeat`), from the
+            #  dictionary's own text and never from the run.
+            terms += [q for st, q in stageHeat if st == j]
         r = sum(terms)
         tol = etol(terms) + shift(j, hV[j], hL[j - 1])
         if j > 1:

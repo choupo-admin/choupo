@@ -402,6 +402,37 @@ def sign_home_missing(entries, module):
     return True
 
 
+GUIDE = ROOT / "docs" / "theoryGuide.tex"
+
+
+def tex_unit(u):
+    """The table's ASCII unit as the guide spells it (N9 on the page side)."""
+    return u.replace("m3", "m\\textsuperscript{3}").replace("J/(mol K)", "J/(mol\\,K)")
+
+
+def check_guide(tab, text=None):
+    """The guide's notation subsection states what the table decides (slice T).
+
+    A table value changed without the page, or a rule row dropped from the
+    page, fails here.  -> list of problems."""
+    if text is None:
+        text = GUIDE.read_text(encoding="utf-8")
+    m = re.search(r"\\label\{sec:edutools-notation\}(.*?)(?=\\subsection\{|\\section\{|\Z)", text, re.S)
+    if not m:
+        return ["theory guide: the subsection with \\label{sec:edutools-notation} is missing"]
+    body = m.group(1)
+    bad = []
+    for n in range(1, 10):
+        if not re.search(r"^N%d\b" % n, body, re.M):
+            bad.append("theory guide: the notation table has no row N%d" % n)
+    for _dom, _rule, key, val in tab:
+        if key in ("gas_constant_unit", "concentration_unit", "loading_unit") and tex_unit(val) not in body:
+            bad.append("theory guide: unit %s of %s (table) is not written in the notation subsection" % (val, key))
+    if not re.search(r"Reference states", body):
+        bad.append("theory guide: the notation subsection has no paragraph on reference states")
+    return bad
+
+
 def collect(tab):
     """-> (violations: dict key -> info, stats, structural problems)"""
     files = lg.lesson_files()
@@ -586,6 +617,18 @@ def selftest():
     ok = any("allowed row" in b for b in bad)
     print("selftest %-34s %s" % ("an allowed row matching nothing", "caught" if ok else "NOT CAUGHT"))
     fails += 0 if ok else 1
+    # the guide against the table (slice T)
+    text = GUIDE.read_text(encoding="utf-8")
+    ok = check_guide(tab, text) == []
+    print("selftest %-34s %s" % ("the guide states the table", "held" if ok else "NOT HELD"))
+    fails += 0 if ok else 1
+    altered = [r if r[2] != "loading_unit" else (r[0], r[1], r[2], "kmol/kg") for r in tab]
+    ok = any("loading_unit" in b for b in check_guide(altered, text))
+    print("selftest %-34s %s" % ("a table unit the guide lacks", "caught" if ok else "NOT CAUGHT"))
+    fails += 0 if ok else 1
+    ok = any("no row N3" in b for b in check_guide(tab, text.replace("N3 gas constant", "N3x gas constant")))
+    print("selftest %-34s %s" % ("a rule row dropped", "caught" if ok else "NOT CAUGHT"))
+    fails += 0 if ok else 1
     return 1 if fails else 0
 
 
@@ -622,6 +665,7 @@ def main(argv=None):
         return write_debt(viol, allowed, grow)
     debt = read_rows(DEBT, 5)
     bad = list(problems)
+    bad += check_guide(tab)
     bad += ratchet(viol, debt, allowed)
     if bad:
         for b in bad:

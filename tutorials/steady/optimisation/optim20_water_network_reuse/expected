@@ -1,0 +1,46 @@
+# platform cpu=Intel(R) Xeon(R) Processor @ 2.30GHz; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; simd=sse4_1,avx,avx2,fma,avx512f
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  LA                     F                5.55555555556e-07 1e-4
+stream  LA                     T                300              1e-4
+stream  LB                     F                8.33333333333e-07 1e-4
+stream  LB                     T                300              1e-4
+stream  LC                     F                8.33333333333e-07 1e-4
+stream  LC                     T                300              1e-4
+stream  WA                     F                0.00555499997222 1e-4
+stream  WA                     T                300              1e-4
+stream  WB                     F                0.00462842592137 1e-4
+stream  WB                     T                300              1e-4
+stream  aB                     F                0.002778888875   1e-4
+stream  aB                     T                300              1e-4
+stream  aC                     F                0.00277666665277 1e-4
+stream  aC                     T                300              1e-4
+stream  iB                     F                0.00740731479638 1e-4
+stream  iB                     T                300              1e-4
+stream  oA                     F                0.00555555552778 1e-4
+stream  oA                     T                300              1e-4
+stream  oB                     F                0.00740814812971 1e-4
+stream  oB                     T                300              1e-4
+stream  oC                     F                0.00277749998611 1e-4
+stream  oC                     T                300              1e-4
+kpi     inB                    F_out            0.00740731479638 1e-4
+kpi     inB                    P_out            101325           1e-4
+kpi     inB                    T_out            300              1e-4
+kpi     inB                    n_in             2                1e-4
+kpi     inB                    vf               0                1e-4
+kpi     opA                    F_out            0.00555555552778 1e-4
+kpi     opA                    P_out            101325           1e-4
+kpi     opA                    T_out            300              1e-4
+kpi     opA                    n_in             2                1e-4
+kpi     opA                    vf               0                1e-4
+kpi     opB                    F_out            0.00740814812971 1e-4
+kpi     opB                    P_out            101325           1e-4
+kpi     opB                    T_out            300              1e-4
+kpi     opB                    n_in             2                1e-4
+kpi     opB                    vf               0                1e-4
+kpi     opC                    F_out            0.00277749998611 1e-4
+kpi     opC                    P_out            101325           1e-4
+kpi     opC                    T_out            300              1e-4
+kpi     opC                    n_in             2                1e-4
+kpi     opC                    vf               0                1e-4

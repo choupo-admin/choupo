@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+tier          tutorial;
+application  choupoSolve;
+description  "INDUSTRIAL VALIDATION, ONE FITTED NUMBER. The converter of ammoniaConverter01_industrial with one catalyst activity on all three beds, fitted to one measurement: the ammonia in the outlet gas. The three measured bed outlet temperatures are not fitted, and they do not agree: one activity does not describe this converter.";
+verbosity    3;

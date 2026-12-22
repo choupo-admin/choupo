@@ -586,6 +586,7 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
     {
         auto os = opDict->subDict("osmotic");
         osmModel = OsmoticModel::New(os->lookupWordOrDefault("model", "vanHoff"));
+        osmModel->setLocus("spiralWoundModule '" + unitLabel + "'");
         osmModel->readParameters(os);
     }
     else
@@ -1401,7 +1402,8 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
                     //  H and OH are the proton MEDIATORS of every family, never a
                     //  conserved total (a titrant NaOH bridges onto Na + OH): the
                     //  speciation closes them by electroneutrality (C661 C1).
-                    if (st.species.key != "H" && st.species.key != "OH")
+                    if (st.species.key != specSolver->solventIdentity().lyonium
+                     && st.species.key != specSolver->solventIdentity().lyate)
                         in.totals[st.species] += st.nu * (c_b[s] * 1.0e3 / rho);  // kmol/m3 -> mol/kg water
         const auto feedRes = specSolver->solve(in, verbosity);
 
@@ -1476,11 +1478,32 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
         for (const auto& m : scaleMinerals) if (m == "calcite") tracksCalcite = true;
         if (tracksCalcite)
         {
+            //  The two ions the indices read are the mineral's OWN record:
+            //  the released legs (nu > 0) of its dissolution reaction,
+            //  CaCO3(s) + H+ = Ca2+ + HCO3- (the same HCO3-basis logK_cc the
+            //  indices use), the cation and the anion told apart by charge.
+            //  A solute is that ion when its declared bridge maps it onto
+            //  that single master -- never by the component's name.
+            std::string cationKey, anionKey;
+            for (const auto& me : specSolver->minerals())
+            {
+                if (me.mineral != "calcite") continue;
+                for (const auto& [sp, nu] : me.masters)
+                {
+                    if (!(nu > 0.0)) continue;
+                    const int z = electrolyte::ionCharge(SpeciesId(sp));
+                    if (z > 0) cationKey = sp;
+                    if (z < 0) anionKey  = sp;
+                }
+                break;
+            }
             for (std::size_t s = 0; s < Ns; ++s)
             {
-                const std::string nm = thermo.comp(soluteIdx[s]).name();
-                if (nm == "Ca")   idxCa   = static_cast<int>(s);
-                if (nm == "HCO3") idxHCO3 = static_cast<int>(s);
+                const auto& ms = masterOfSolute[s];
+                if (ms.size() != 1) continue;
+                const std::string& key = ms.front().species.key;
+                if (!cationKey.empty() && key == cationKey) idxCa   = static_cast<int>(s);
+                if (!anionKey.empty()  && key == anionKey)  idxHCO3 = static_cast<int>(s);
             }
             if (idxCa >= 0 && idxHCO3 >= 0)
             {
@@ -1684,7 +1707,8 @@ scalar h_ch = 0.7e-3, eps = 0.9, mu_feed = 0.0;
             if (conc[s] > 1.0e-30)
                 for (const auto& st : masterOfSolute[s])
                     //  H and OH: the proton mediators, never a conserved total (C661 C1).
-                    if (st.species.key != "H" && st.species.key != "OH")
+                    if (st.species.key != specSolver->solventIdentity().lyonium
+                     && st.species.key != specSolver->solventIdentity().lyate)
                         in.totals[st.species]
                         += st.nu * (conc[s] * 1.0e3 / rho);  // kmol/m3 -> mol/kg w
         return specSolver->solve(in, 0);        // advisories still log

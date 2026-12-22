@@ -1,0 +1,44 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  boiler01_three_sections
+  =======================
+
+  A HEAT-RECOVERY steam generator on a DECLARED dry gas.  There is no
+  furnace and no fuel: the gas (N2 0.87, CO2 0.10, O2 0.03 by mole, no water)
+  ENTERS at 1500 K and 1 atm, 8326.395 mol/s (1.5 mol of gas per mol of water).
+  Water, 5550.93 mol/s (100 kg/s, a utility boiler) at 80 bar from
+  378.15 K, passes three sections:
+
+      economiser   (phaseChanger, subcool 5 K)               heats to 5 K below saturation
+      evaporator   (phaseChanger, outletState saturatedVapour) boils it all
+      superheater  (phaseChanger, outletT 773.15 K)           heats the steam to 500 C
+
+  The gas gives its heat to the three water sections through three `heater`
+  units in the order superheater, evaporator, economiser, each on the HEAT WIRE
+  of its water section (energyOutputs `duty` of the water unit, energyInputs
+  `Q` of the gas unit).  Duties and every gas temperature are RESULTS.
+
+  NAMED workaround (leaves with C1007): the economiser stops 5 K below
+  saturation (`subcool 5 K`): a phase changer fed with a pure saturated liquid
+  made by another phase changer is priced on the vapour branch and books
+  Q = 0.  No drum and no blowdown: see the README limits.
+
+  The numbers are in the README, marked to the golden rows.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    { name economiser; type phaseChanger; in feedwater; outputs ( ecoOut ); operation { subcool 5 K; } energyOutputs ( { name duty; kind heat; expression "-Q"; unit W; } ); }
+    { name evaporator; type phaseChanger; in ecoOut; outputs ( satSteam ); operation { outletState saturatedVapour; } energyOutputs ( { name duty; kind heat; expression "-Q"; unit W; } ); }
+    { name superheater; type phaseChanger; in satSteam; outputs ( superheatedSteam ); operation { outletT 773.15 K; } energyOutputs ( { name duty; kind heat; expression "-Q"; unit W; } ); }
+    { name gasSuperheater; type heater; in flueHot; outputs ( flueAfterSH ); operation { } energyInputs ( { from superheater.duty; kind heat; target Q; } ); }
+    { name gasEvaporator; type heater; in flueAfterSH; outputs ( flueAfterEvap ); operation { } energyInputs ( { from evaporator.duty; kind heat; target Q; } ); }
+    { name gasEconomiser; type heater; in flueAfterEvap; outputs ( stack ); operation { } energyInputs ( { from economiser.duty; kind heat; target Q; } ); }
+);

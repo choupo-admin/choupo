@@ -37,7 +37,7 @@ variables
     {
         path     streams.feed.T;       // the feed INLET temperature (channel target, as optim04)
         min      348.0 K;
-        initial  350.0 K;
+        initial  351.0 K;       // with V_R = 8 m3: a start whose flash makes vapour (README)
         max      352.5 K;        // kept below the ~353 K cliff where the flash boils the bottoms dry
     }
 );

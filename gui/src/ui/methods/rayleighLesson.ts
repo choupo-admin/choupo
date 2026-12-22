@@ -161,7 +161,7 @@ export const RAYLEIGH_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Batch rectification",
-    body: "A rectifying column on the pot adds stages above the vapour.  The construction is the "
+    body: "A rectifying column on the pot adds stages above the vapour; its {@rectifying-line|rectifying line} is the operating line of that section.  The construction is the "
       + "McCabe-Thiele walk of a continuous column with one {@operating-line|operating line} anchored on the diagonal at the "
       + "distillate composition \\(x_D\\); there is no stripping section, the pot being the reboiler.  The pot is an "
       + "{@equilibrium-stage|equilibrium stage}, so the walk from \\(x_D\\) down to the pot takes the number of trays plus one "

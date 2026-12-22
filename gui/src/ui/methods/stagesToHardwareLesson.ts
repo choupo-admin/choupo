@@ -16,18 +16,19 @@
   DATA (tool id `stages-to-hardware`; BACKLOG C755, design
   docs/design/c733-c755-column-design-chapters.md sections 4 and 10).
 
-  THIS FILE HOLDS SLICES A1 and A2a: steps 1-10 (parts 1 and 2, the steps on the stage
-  model and on the first hardware decisions).  Steps 8-12 (the device, the
-  catalogue HETP, the controlling film, the fast reaction and the absorber's
-  solvent) are slice A2 and wait for engine request R9 and for the sourced
-  tables; the tool stays `planned` until they exist.
+  THIS FILE HOLDS SLICES A1, A2a, A2b and A3: steps 1-12, the quiz (stagesToHardwareQuiz.ts) and the problems (StagesToHardwareTool.tsx).  Steps 11 and 12 (the
+  catalogue height of a stage, the controlling film) carry NAMED SLOTS for what
+  engine request R9 asks (absorption factor, equivalent height, liquid-film
+  share: not in src); the two heuristic tables of the design note are in
+  stagesToHardwareHeuristics.ts, from the pages read in
+  docs/reviews/2026-12-21-c755-s0-sources.md; the tool stays `planned` until
+  the owner's screen.
 
   NO RESULT NUMBER OF THE ENGINE IS TYPED HERE.  Prose carries no figure of
   a run: the tables of the tool read gui/src/case/stagesToHardwareTable.json
   (written from the goldens by bin/curate/c755_stages_table.py) and three
-  live runs.  `design-and-rating` is homed in the chapter on column design
-  (its step "Column diameter from flooding"); this chapter uses the words in
-  plain text until that home exists.
+  live runs.  `design-and-rating` is homed in Step 4 of this chapter and
+  `physical-and-chemical-absorption` in Step 10.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonStep, SymbolGloss } from "./lessonStep.js";
@@ -110,11 +111,15 @@ export const STAGES_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "A diameter before an efficiency",
-    body: "The next hardware decision is the diameter, and it comes before the efficiency because the efficiency of "
-      + "a tray is computed from the vapour and liquid velocities on it, which need the area they flow through.  There "
-      + "are two ways to ask for it.  In design mode the engine is given a fraction of flooding and returns the "
-      + "diameter that holds the busiest stage at that fraction; in rating mode the diameter is a number the "
-      + "designer declares and the engine returns how close to flooding that diameter runs.  The same column appears "
+    defines: [
+      { id: "design-and-rating", name: "Design mode and rating mode", terms: ["design mode", "rating mode"] },
+    ],
+    body: "Design mode and rating mode are the two directions of one hardware calculation: in design mode the engine is "
+      + "given a fraction of flooding and returns the diameter that holds the busiest stage at that fraction; in "
+      + "rating mode the diameter is a number the designer declares and the engine returns how close to flooding "
+      + "that diameter runs.  The diameter is the next hardware decision, and it comes before the efficiency because "
+      + "the efficiency of a tray is computed from the vapour and liquid velocities on it, which need the area they "
+      + "flow through.  The same column appears "
       + "in both: the cyclohexane splitter is rated at the diameter built, and the diameter its busiest section would "
       + "need is printed beside it; the ethanol column of the design chapter is designed, and its busiest stage "
       + "runs exactly at the fraction asked.  The two modes are one calculation read in two directions.",
@@ -212,8 +217,9 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "reports it: the approach to flooding of the trays, the approach of the structured bed to its flood pressure drop, "
       + "and the liquid load and the holdup of the two beds.  The three columns separate different mixtures at different "
       + "pressures, so the page compares the way each device answers, not one against another as a verdict.",
-    note: "A table of the service each device suits, with the page of the book that says so, is not on this page: a row "
-      + "without a read page is not written.",
+    note: "The table below the run's numbers sets, for each service, what the books read say, with section and page, "
+      + "and the engine's number where one of these runs supplies it.  Where the books differ the table says so and "
+      + "chooses no side; what no page read supports is shown struck.",
     leadsTo: {
       tool: "packing-correlations",
       toolLabel: "Packings",
@@ -242,20 +248,68 @@ export const STAGES_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "The absorber and its solvent",
-    body: "Three absorbers of the shipped cases show what the choice of solvent and device changes in the numbers the engine "
+    defines: [
+      { id: "physical-and-chemical-absorption", name: "Physical and chemical absorption",
+        terms: ["physical solvent", "chemical solvent", "physical absorption", "chemical absorption"] },
+    ],
+    body: "Absorption is physical when the solvent only dissolves the gas, so that the recovery follows the solubility "
+      + "at the pressure of the gas (a physical solvent), and chemical when the solvent reacts with it, so that the "
+      + "reaction in the film adds to the rate (a chemical solvent).  Three absorbers of the shipped cases show what the choice of solvent and device changes in the numbers the engine "
       + "returns.  Carbon dioxide in water under pressure in a structured bed gives a recovery that rests on the physical "
       + "solubility at the declared gas pressure; carbon dioxide in a caustic solution at atmospheric pressure gives a "
       + "recovery that rests on the reaction in the film, in a shorter bed, with a pressure drop of the packing alone; "
       + "ammonia in water in a stage absorber gives a recovery that the stage model alone supplies.  The table prints, for "
       + "each, the recovery, the height or stage count the case declares and the gas pressure or the pressure drop the "
-      + "case reports.  The choice among packed, tray, spray, bubble-column and venturi devices, and among water, caustic "
-      + "and amine solvents, waits for the sourced table of the design note: the page writes no row that has neither an "
-      + "engine number nor a read page.",
+      + "case reports.  The table that follows sets out the choice among packed, tray, spray, bubble-column and venturi "
+      + "devices, and among water, caustic and amine solvents, with the page of the book for every rule; only some rows "
+      + "have an engine number, because spray, bubble-column and venturi contactors are not units of these cases.",
     leadsTo: {
       tool: "kremser",
       toolLabel: "Stagewise absorption and stripping",
       stepTitle: "Absorption factor and stripping factor",
       body: "That chapter gives the stage count of a stage absorber from the absorption factor.",
+    },
+  },
+  {
+    n: 11,
+    title: "Why a catalogue height of a stage is not a constant",
+    body: "A packing is sold with a height that does the work of one theoretical stage, and the number is tempting: "
+      + "multiply the stage count by it and the bed is designed.  The height of a transfer unit is a property of the "
+      + "packing, the flows and the solute; the height of a stage is that height times a factor that depends on how "
+      + "the equilibrium line lies against the operating line, so it is equal to the height of a transfer unit only "
+      + "when the two lines have the same slope.  The table shows two shipped beds of the same packing, carbon dioxide "
+      + "and ammonia in water at two liquid loads: the engine reports the height of a transfer unit, the number of "
+      + "transfer units and the liquid-to-gas ratio, and the page forms their product, which is the bed height.  The "
+      + "absorption factor and the equivalent stage height of each bed are not printed by the engine yet; the rows "
+      + "stay empty and are named, and the page forms neither.  The caustic absorber of Step 9 shows the other "
+      + "limit: with the reaction in the film no count of ideal stages describes the bed.",
+    note: "A named slot: the open engine request asks for the absorption factor and the equivalent height beside the "
+      + "transfer coefficients.  Until it is built the page shows no number for them.",
+    leadsTo: {
+      tool: "transfer-unit",
+      toolLabel: "Transfer units",
+      stepTitle: "HETP and its relation to the height of a transfer unit",
+      body: "That chapter derives the relation between the two heights.",
+    },
+  },
+  {
+    n: 12,
+    title: "Which film holds the resistance",
+    body: "In the {@two-film-model|two-film model} the resistance to transfer is the sum of that of the gas film and "
+      + "that of the liquid film, each weighted by the slope of the equilibrium line.  When one film holds most of it, "
+      + "the contactor is chosen to renew that film: a very soluble gas is controlled by the gas film and asks for a "
+      + "device with much gas-side turbulence, a sparingly soluble gas by the liquid film and asks for liquid "
+      + "surface and holdup.  The table sets the two beds of the previous step side by side: the same packing gives "
+      + "a height of a transfer unit that differs by a factor between the solutes, which is the footprint of the "
+      + "controlling film.  The share of the liquid film is not printed by the engine yet and is a named slot; the "
+      + "page does not infer it from the heights, because the height of a transfer unit also moves with the flows.",
+    note: "A named slot (the open engine request): the liquid-film share of the resistance.  The ratio of the two heights "
+      + "is shown as the page's, with the liquid-to-gas ratios beside it, and is not read as a film share.",
+    leadsTo: {
+      tool: "one-flux-many-units",
+      toolLabel: "Mass-transfer coefficients",
+      stepTitle: "Overall coefficients",
+      body: "That chapter derives the overall coefficient from the two films.",
     },
   },
 ];
@@ -298,11 +352,17 @@ export const STAGES_LIMITS: readonly { id: string; title: string; body: string }
   },
   {
     id: "waiting",
-    title: "What waits for the engine and for sources",
-    body: "The step on the catalogue height of a packed bed against the absorption factor and the step on the controlling "
-      + "film wait for the engine to print the absorption factor, the equivalent height and the liquid-film share beside "
-      + "the transfer coefficients (engine request R9).  The two tables of the design note, device against service and "
-      + "absorber against solvent, wait for read pages (slice S0).  The chapter stays planned until those exist.",
+    title: "What waits for the engine",
+    body: "Steps 11 and 12 show an empty, named row for the absorption factor, the equivalent height and the liquid-film "
+      + "share: the engine does not print them beside the transfer coefficients (engine request R9).",
+  },
+  {
+    id: "table-sources",
+    title: "What the two tables of rules rest on",
+    body: "The rules of Steps 8 and 10 are paraphrases of pages read on 2026-12-21.  The pages of Kister are from a scan "
+      + "read by character recognition; the edition of the older section on gas absorption of Perry is inferred, "
+      + "the copy read being that section alone; the pages of Levenspiel are those of a later reprint; Danckwerts was not obtainable "
+      + "and is not cited for any rule.  They are rules of thumb of those books, not results of the engine.",
   },
   {
     id: "page-arithmetic",

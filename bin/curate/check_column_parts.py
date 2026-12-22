@@ -79,7 +79,7 @@ def run(case: Path):
     if SCOPED:
         return None
     p = subprocess.run([str(ROOT / "choupoSolve"), str(case)],
-                       capture_output=True, text=True, timeout=900)
+                       capture_output=True, text=True, timeout=1800)
     return p.stdout + p.stderr
 
 

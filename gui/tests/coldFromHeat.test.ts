@@ -52,6 +52,7 @@ import { EJECTOR_ETA, ejectorEntrainment } from "../src/ui/methods/lavalNozzle.j
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { carnotFactor } from "../src/ui/methods/utilitiesHeatMath.js";
+import { WATER_CASE, golden, sameTo } from "./heatPumpFixtures.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..", "..");
@@ -103,9 +104,11 @@ describe("(b) the water half reproduces the README of heatPump02", () => {
   });
   it("the cold, the compressor and the pump are the README's rows", () => {
     const e = energy(RUN);
-    expect(e.Qe!).toBeCloseTo(42.2, 1);
-    expect(e.W!).toBeCloseTo(8.651, 2);
-    expect(pumpWork_W(RUN)!).toBeCloseTo(0.1564, 3);
+    //  the golden rows of heatPump02 (1 kg/s), not retyped numbers
+    const g = (kind: string, name: string, key: string): number => golden(WATER_CASE, kind, name, key);
+    expect(sameTo(e.Qe!, g("kpi", "evaporator", "Q_kW"))).toBe(true);
+    expect(sameTo(e.W!, g("kpi", "compressor", "W_shaft_kW"))).toBe(true);
+    expect(sameTo(pumpWork_W(RUN)!, g("kpi", "liquidPump", "W_shaft"))).toBe(true);
     expect(kpi(RUN, PUMP.unit, "W_shaft_kW")! * 1000).toBeCloseTo(pumpWork_W(RUN)!, 9);
   });
   it("one quantity, one value: the ratios are the one function of the page", () => {

@@ -98,7 +98,8 @@
 #  = `<model>.<property>.<statistic>`), `closure` (inside the top-level
 #  `"energyClosures"` model-boundary ledger, `name` = the unit), `utility`
 #  (inside the top-level `"utilityAllocation"` array, `name` = the unit and
-#  `key` = `<tier>.<utility>.<field>`, or `<tier>.<port>.unserved` for a duty
+#  `key` = `<tier>.<utility>.<field>` (`<utility>@<port>` for a second duty of
+#  the unit on one utility), or `<tier>.<port>.unserved` for a duty
 #  no catalogue utility can meet), `ledger` (inside the top-level
 #  `"transfers"` or `"energyLedger"` array -- the two choupoBatch CAMPAIGN
 #  ledgers; `name` = the material ledger's EDGE `<from>-><to>` or the energy
@@ -1080,6 +1081,11 @@ get_closure() {
 #     `name` is the unit, `key` is `<tier>.<utility>.<field>`,
 #     `<tier>.<port>.unserved` or `<tier>.<port>.carried` (port `-` when the
 #     entry declares none).
+#
+#     TWO DUTIES OF ONE UNIT ON ONE UTILITY (C1016): a column with a reboiler
+#     and a side reboiler both on steamLP has two entries under one key.  The
+#     first keeps the plain key; a later one names its port,
+#     `<tier>.<utility>@<port>.<field>`.
 get_utility() {
     local out="$1" unit="$2" key="$3"
     local tier util field
@@ -1087,6 +1093,7 @@ get_utility() {
     util=${key#*.}; util=${util%.*}
     awk -v u="$unit" -v t="$tier" -v w="$util" -v f="$field" '
         function norm(s) { gsub(/[ \t]+/, "_", s); return s }
+        BEGIN { if ((at = index(w, "@")) > 0) { wp = substr(w, at+1); w = substr(w, 1, at-1) } }
         /"utilityAllocation":/ {
             n = split($0, rec, /\}, *\{/)
             for (i = 1; i <= n; i++) {
@@ -1108,6 +1115,7 @@ get_utility() {
                 if (!alloc) continue
                 if (!match(rec[i], /"utility": "[^"]*"/)) continue
                 if (norm(substr(rec[i], RSTART+12, RLENGTH-13)) != w) continue
+                if (wp != "" && index(rec[i], "\"port\": \"" wp "\"") == 0) continue
                 if (match(rec[i], "\"" f "\": *-?[0-9][0-9.eE+-]*")) {
                     v = substr(rec[i], RSTART, RLENGTH); sub(/^"[^"]*": */, "", v)
                     print v; exit
@@ -2842,6 +2850,8 @@ auto_generate_raw() {
                     }
                     if (!match(rec[i], /"utility": "[^"]*"/)) continue
                     w = norm(substr(rec[i], RSTART+12, RLENGTH-13))
+                    if (taken[u, t, w]++ && match(rec[i], /"port": "[^"]+"/))
+                        w = w "@" norm(substr(rec[i], RSTART+9, RLENGTH-10))
                     split("duty_kW T kg_s eur_h", f, " ")
                     for (j = 1; j <= 4; j++) {
                         if (!match(rec[i], "\"" f[j] "\": *-?[0-9][0-9.eE+-]*")) continue
@@ -3486,6 +3496,22 @@ if [ "$#" -eq 0 ]; then
         fail=$((fail+1))
     fi
     rm -f /tmp/lac.$$
+
+    #  Dated-readings gate (BACKLOG C1011 L1, decision R5): a page that quotes a law quotes a DATED reading of it --
+    #  every row of gui/src/case/refrigerantLaw.json has locator, quote, https address and a primary source; a row a
+    #  corrigendum touched says it is quoted as corrected; the screen prints the read-on date; no legal number of a row
+    #  is typed again in a lesson file.  File reading; its --selftest and check_law_currency (the network half, a
+    #  warning) are the nightly tier.
+    gate_exec "$ROOT/bin/curate/check_dated_readings.py" > /tmp/ddr.$$ 2>&1
+    if [ $? = 0 ]; then
+        printf "PASS  %-40s  (%s)\n" "dated-readings-gate" "$(grep -m1 '^check_dated_readings: OK' /tmp/ddr.$$ | cut -c1-160)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_dated_readings.py)\n" "dated-readings-gate"
+        cat /tmp/ddr.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/ddr.$$
 
     #  Lesson typed-numbers gate (DEV.md 4c C455 class 4): a number a lesson
     #  types from a case equals the case's golden row to half a unit of its
@@ -7730,6 +7756,25 @@ PYEOF
     fi
     rm -f /tmp/lnotself.$$
 
+    # THE LAW READING'S CURRENCY (C1011 L1, decision R5; nightly tier): the Publications Office is asked for corrigenda and
+    # consolidated versions after the reading's date -- a WARNING line, never a red -- and the dated-readings gate's own
+    # sabotage arms run beside it (a gate that tests a gate).  Real defect: Annex IV point 7(d) quoted from the text as
+    # first published, 21 months after a corrigendum changed it.
+    if nightly_defer check_law_currency; then
+        :
+    else
+        gate_exec "$ROOT/bin/curate/check_law_currency.py" > /tmp/lawcur.$$ 2>&1
+        if python3 "$ROOT/bin/curate/check_dated_readings.py" --selftest >> /tmp/lawcur.$$ 2>&1; then
+            printf "PASS  %-40s  (%s)\n" "law-currency" "$(head -1 /tmp/lawcur.$$ | cut -c1-160)"
+            pass=$((pass+1))
+        else
+            printf "FAIL  %-40s  (run bin/curate/check_dated_readings.py --selftest)\n" "law-currency"
+            cat /tmp/lawcur.$$
+            fail=$((fail+1))
+        fi
+        rm -f /tmp/lawcur.$$
+    fi
+
     # THE CASE A STUDENT TAKES AWAY RUNS ALONE (contract K4, design 7b): one
     # case per tutorial family exported through the tool's own path, run with
     # the catalogue hidden, compared with the in-tree run.  Real defect: a case
@@ -9336,6 +9381,18 @@ PYEOF
         fail=$((fail+1))
     fi
     rm -f /tmp/cajgate.$$
+
+    # Heat on a stage (C1016 S1): the declared duty is on its own stage, once, in every ledger.  The judge is
+    # the same column with the liquid drawn, heated outside and returned through the flowsheet's recycle.
+    if gate_exec "$ROOT/bin/curate/check_column_stage_heat.py" > /tmp/cshgate.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "column-stage-heat-gate" "$(head -1 /tmp/cshgate.$$ | cut -c1-200)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_column_stage_heat.py)\n" "column-stage-heat-gate"
+        cat /tmp/cshgate.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/cshgate.$$
 
     # Murphree efficiency in the MESH rows (C538): simultaneous equals Wang-Henke at E = 0.7 as closely as at
     # E = 1 (total and partial condenser), E = 1 written out is the ideal stage, purity rises with E, the
@@ -10998,6 +11055,28 @@ if [ "$#" -eq 0 ]; then
         fail=$((fail+1))
     fi
     rm -f /tmp/energyclos.$$
+
+    #  A PUBLISHED PHASE IS A STABLE PHASE (2026-12-20, BACKLOG C1003; the
+    #  defect is C1002: `phaseSplitScan` published ONE vapour of the feed
+    #  composition 0.4 K above the three-phase temperature of water + benzene,
+    #  the water at 50.7 kPa where its vapour pressure is 31 kPa, and every
+    #  gate passed it).  Reads the result blocks this walk printed (every
+    #  solved phaseSplitScan point, every single-phase flash outlet) and asks
+    #  the engine's own Michelsen test about each phase against liquid and
+    #  vapour trials.  Proves itself on a synthetic single vapour written
+    #  over a correct point of the witness (no engine defect needed).
+    #  Nightly tier: 170 s standalone on four workers.
+    if nightly_defer check_phase_stability; then
+        :
+    elif gate_exec "$ROOT/bin/curate/check_phase_stability.py" > /tmp/phstab.$$ 2>&1; then
+        printf "PASS  %-40s  (%s)\n" "phase-stability-gate" "$(gate_claim check_phase_stability /tmp/phstab.$$)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_phase_stability.py)\n" "phase-stability-gate"
+        cat /tmp/phstab.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/phstab.$$
 
     #  THE THIRD CONSERVATION LAW, corpus-wide (2026-09-24).  The coverage map
     #  in docs/design/what-a-passing-suite-does-not-say.md put two rows side by

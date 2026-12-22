@@ -32,6 +32,7 @@ License
 #include "thermo/electrolyte/ExchangeInput.H"        // electrolyte::readExchange
 #include "thermo/electrolyte/SaltFromCatalogue.H"     // findIon, ionMW
 #include "thermo/electrolyte/SpeciationSolver.H"
+#include "thermo/Database.H"
 #include "thermo/ThermoPackage.H"
 
 #include <cmath>
@@ -45,13 +46,14 @@ namespace Choupo {
 
 namespace {
 
-constexpr scalar MW_WATER_KG = 0.0180153;     // kg/mol (for the molality closure)
-
 // CaCO3-equivalent hardness [mg/L as CaCO3] from Ca + Mg molalities (mol/kg ~
-// mol/L at rho ~ 1).  Shared definition with the Exchange beaker op.
-scalar hardnessAsCaCO3(scalar m_Ca, scalar m_Mg)
+// mol/L at rho ~ 1).  Shared definition with the Exchange beaker op.  The
+// reporting basis is CaCO3 by definition ("as CaCO3"); its molar mass
+// [g/mol] is the CaCO3 component record's (components/CaCO3.dat, MW),
+// never a typed constant.
+scalar hardnessAsCaCO3(scalar m_Ca, scalar m_Mg, scalar MW_CaCO3)
 {
-    return (m_Ca + m_Mg) * 100.09 * 1000.0;       // mg/L as CaCO3
+    return (m_Ca + m_Mg) * MW_CaCO3 * 1000.0;     // mg/L as CaCO3
 }
 
 } // anonymous namespace
@@ -123,6 +125,9 @@ int IonExchanger::solve(const DictPtr& dict,
     //  The aqueous carrier from its ONE home (the contract made sure it is fed).
     const std::size_t iWater = thermo.aqueousSolventIndex();
     const scalar z_water = z_in[iWater];
+    //  The solvent's molar mass [kg/mol] for the molality closure, read from
+    //  its component record (the unit holds no substance constant).
+    const scalar MW_water_kg = thermo.comp(iWater).MW() * 1.0e-3;
 
     // ---- operation{} : HARDWARE in -------------------------------------
     auto opDict = dict->subDict("operation");
@@ -156,7 +161,7 @@ int IonExchanger::solve(const DictPtr& dict,
     // totals [mol/kg water] from the inlet mole fractions: for component i,
     //   m_i = (z_i / z_water) / MW_water[kg/mol].
     electrolyte::SpeciationInput in;
-    const scalar molesWaterPerKg = 1.0 / MW_WATER_KG;          // mol H2O / kg
+    const scalar molesWaterPerKg = 1.0 / MW_water_kg;          // mol H2O / kg
     for (std::size_t i = 0; i < Ncomp; ++i)
     {
         if (i == iWater) continue;
@@ -315,7 +320,7 @@ int IonExchanger::solve(const DictPtr& dict,
     //  Equivalent for equivalent: sum z_i n_i is held equal on the two
     //  streams (the charge balance of the exchange), refused above 1e-6.
     {
-        const scalar kgWater_s = F_in * z_water * (MW_WATER_KG * 1.0e3);   // kg/s
+        const scalar kgWater_s = F_in * z_water * (MW_water_kg * 1.0e3);   // kg/s
         sVector nTaken(Ncomp, 0.0), nReleased(Ncomp, 0.0);
         scalar eqTaken = 0.0, eqReleased = 0.0;
         for (std::size_t i = 0; i < Ncomp; ++i)
@@ -364,8 +369,10 @@ int IonExchanger::solve(const DictPtr& dict,
 
     // ---- KPIs ----------------------------------------------------------
     //  (kpis_ already holds the resin equivalents written above)
-    const scalar hIn  = hardnessAsCaCO3(aqIn("Ca"),  aqIn("Mg"));
-    const scalar hOut = hardnessAsCaCO3(aqOut("Ca"), aqOut("Mg"));
+    const scalar MW_CaCO3 =                               // g/mol, the record's
+        Database(Database::currentRoot()).loadComponent("CaCO3").MW();
+    const scalar hIn  = hardnessAsCaCO3(aqIn("Ca"),  aqIn("Mg"),  MW_CaCO3);
+    const scalar hOut = hardnessAsCaCO3(aqOut("Ca"), aqOut("Mg"), MW_CaCO3);
     kpis_["hardness_in_mgL_CaCO3"]  = hIn;
     kpis_["hardness_out_mgL_CaCO3"] = hOut;
     kpis_["hardness_removal_pct"]   = hIn > 0.0 ? 100.0 * (hIn - hOut) / hIn : 0.0;

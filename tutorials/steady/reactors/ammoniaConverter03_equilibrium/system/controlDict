@@ -1,0 +1,12 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+tier          tutorial;
+application  choupoSolve;
+description  "INDUSTRIAL VALIDATION, THE UPPER BOUND. The converter of ammoniaConverter01_industrial with each bed at chemical equilibrium (adiabatic Gibbs reactors, no rate law). It tells how much of each measured bed outlet is equilibrium and how much is catalyst.";
+verbosity    3;

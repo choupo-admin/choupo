@@ -63,7 +63,7 @@ export const WHAT_IS_ENTROPY_STEPS: readonly LessonStep[] = [
     ],
     body: "The entropy balance of a system has three terms.  The variation is the change of the system’s "
       + "entropy.  The transfer is the entropy that crosses the boundary, carried by heat or by matter "
-      + "and never by work.  The generation is the entropy created inside by irreversibilities (mixing, "
+      + "and never by work.  The generation, or entropy generation, is the entropy created inside by irreversibilities (mixing, "
       + "friction, heat crossing a finite temperature difference); it is zero only in the reversible "
       + "limit and never negative.  For a closed system whose boundary is at temperature \\(T_b\\) where "
       + "the heat \\(\\delta Q\\) crosses:\n\nwith \\(\\Delta S\\) the variation (J/K), the integral the "

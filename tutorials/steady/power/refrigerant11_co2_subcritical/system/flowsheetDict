@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  refrigerant11_co2_subcritical
+
+  refrigerant11_co2_subcritical -- the four-unit cycle of heatPump01 on carbon dioxide (R-744).
+  
+  Only the fluid and its property surface differ from heatPump01_ammonia_cycle: the valve, the
+  evaporator (to saturated vapour), the adiabatic compressor (isentropic efficiency 0.75) and the
+  condenser (to saturated liquid), 1 kg/s circulating.
+  
+  The two pressures are the specification of the cycle: they are the pressures at which the phase
+  changers of this package report the two declared saturation temperatures (263.15 K and 298.15 K),
+  found by a secant search on those reported values.
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        expansionValve;
+        type        valve;
+        in          liquidHP;
+        outputs     ( twoPhaseLP );
+        operation
+        {
+            P 26.4867725 bar;
+        }
+    }
+
+    {
+        name        evaporator;
+        type        phaseChanger;
+        in          twoPhaseLP;
+        outputs     ( vapourLP );
+        operation
+        {
+            outletState saturatedVapour;
+        }
+    }
+
+    {
+        name        compressor;
+        type        compressor;
+        in          vapourLP;
+        outputs     ( vapourHP );
+        operation
+        {
+            P_out 64.3424567 bar;
+            eta   0.75;
+        }
+    }
+
+    {
+        name        condenser;
+        type        phaseChanger;
+        in          vapourHP;
+        outputs     ( liquidHP );
+        operation
+        {
+            outletState saturatedLiquid;
+        }
+    }
+);

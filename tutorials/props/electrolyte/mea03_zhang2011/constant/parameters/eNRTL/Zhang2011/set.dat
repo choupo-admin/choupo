@@ -86,6 +86,9 @@ windows
         Trange              ( 273.15 443.15 );
         amineMassPercent    ( 18.0 40.0 );
         loading             ( 0.002 1.33 );
+        // the loading is counted on these species (this set's names): carbon carriers per amine carriers
+        loadingOf           ( CO2aq HCO3 CO3 MEACOO );
+        loadingPer          ( MEA HMEA MEACOO );
     }
     solventPhaseEquilibriaFitted  yes;           // MEA-H2O regressed to binary VLE, h^E, Cp (Table 7, p. 70)
 }

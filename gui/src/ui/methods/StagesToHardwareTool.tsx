@@ -38,14 +38,15 @@ import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import { STAGES_LIMITS, STAGES_OPENING, STAGES_STEPS } from "./stagesToHardwareLesson.js";
+import { STAGES_QUIZ } from "./stagesToHardwareQuiz.js";
 import {
   CASE_NAMES, LOOP_WITNESS, SPLITTER_WITNESS, caseText, deviceRows, diameterMargin, efficiencySpread, fastReaction, golden,
-  loopFacts, purityChange, splitterCopy, splitterRun, type CopyKind, type LoopFacts, type SplitterRun,
+  loopFacts, packedPair, R9_SLOTS, purityChange, splitterCopy, splitterRun, type CopyKind, type LoopFacts, type SplitterRun,
 } from "./stagesToHardwareFacts.js";
+import { ABSORBER_ROWS, COLUMN_TYPE_ROWS, type HeuristicRow } from "./stagesToHardwareHeuristics.js";
 
-//  the chapter's own Theory Guide section is written with slice A2; until then the link opens the
-//  computed-efficiency section the chapter's Step 5 leans on.
-export const STAGES_THEORY_LABEL = "sec:tray-efficiency-mesh";
+//  the chapter's own Theory Guide section.
+export const STAGES_THEORY_LABEL = "sec:stages-to-hardware";
 
 const sig = (n: number) => (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
@@ -323,17 +324,151 @@ function AbsorberCard(): JSX.Element {
   );
 }
 
+function SlotRows(ids: readonly string[]): JSX.Element[] {
+  return R9_SLOTS.filter((x) => ids.includes(x.id)).map((x) => (
+    <Table.Tr key={x.id} data-number-of="slot" data-slot={x.id}>
+      <Table.Td>{x.label}</Table.Td><Table.Td style={{ textAlign: "right" }}>not printed by the engine yet</Table.Td>
+      <Table.Td></Table.Td><Table.Td>slot</Table.Td>
+    </Table.Tr>
+  ));
+}
+
+function CatalogueCard(): JSX.Element {
+  const rows = packedPair();
+  return (
+    <Box p="xs" style={CARD} data-card="catalogue">
+      <Title order={5}>Example 11. One packing, two solutes: heights of a transfer unit</Title>
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.co2Water)} /><OriginMark of="engine" run={GOLDEN(CASE_NAMES.nh3Water)} />
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.reactive)} note="the enhancement factors of the caustic absorber" />
+      {pageMark("the height of a transfer unit times the number of transfer units")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="catalogue">{HEAD}<Table.Tbody>
+          {rows.map((r) => <Row key={r.solute + "h"} what={`${r.label}: bed height`} value={g4(r.height)} unit="m" by="golden" />)}
+          {rows.map((r) => <Row key={r.solute + "g"} what={`${r.label}: height of a transfer unit`} value={g4(r.hog)} unit="m" by="golden" />)}
+          {rows.map((r) => <Row key={r.solute + "n"} what={`${r.label}: transfer units`} value={g4(r.nog)} unit="" by="golden" />)}
+          {rows.map((r) => <Row key={r.solute + "p"} what={`${r.label}: transfer units times their height`} value={g4(r.hog * r.nog)} unit="m" by="page" />)}
+          {rows.map((r) => <Row key={r.solute + "l"} what={`${r.label}: liquid-to-gas molar ratio`} value={g4(r.lOverV)} unit="" by="golden" />)}
+          <Row what="caustic absorber: enhancement factor, smallest" value={g4(golden("reactive", "E_min"))} unit="" by="golden" />
+          <Row what="caustic absorber: enhancement factor, largest" value={g4(golden("reactive", "E_max"))} unit="" by="golden" />
+          {SlotRows(["lambda", "hetp"])}
+        </Table.Tbody></Table>
+      </Box>
+    </Box>
+  );
+}
+
+function FilmCard(): JSX.Element {
+  const rows = packedPair();
+  return (
+    <Box p="xs" style={CARD} data-card="film">
+      <Title order={5}>Example 12. Which film controls: the same bed, two solutes</Title>
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.co2Water)} /><OriginMark of="engine" run={GOLDEN(CASE_NAMES.nh3Water)} />
+      {pageMark("the ratio of the two heights of a transfer unit")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table="film">{HEAD}<Table.Tbody>
+          {rows.map((r) => <Row key={r.solute} what={`${r.label}: height of a transfer unit`} value={g4(r.hog)} unit="m" by="golden" />)}
+          <Row what="ratio of the two heights" value={g4(rows.length === 2 ? rows[0]!.hog / rows[1]!.hog : null)} unit="" by="page" />
+          {rows.map((r) => <Row key={r.solute + "r"} what={`${r.label}: recovery`} value={g4(r.recovery)} unit="" by="golden" />)}
+          {SlotRows(["liquid-share"])}
+        </Table.Tbody></Table>
+      </Box>
+    </Box>
+  );
+}
+
+// ---- the two heuristic tables ----------------------------------------------------------------
+
+function HeuristicTable({ id, title, rows, runs }: {
+  id: string; title: string; rows: readonly HeuristicRow[]; runs: readonly string[];
+}): JSX.Element {
+  return (
+    <Box p="xs" style={CARD} data-card={id}>
+      <Title order={5}>{title}</Title>
+      {runs.map((c) => <OriginMark of="engine" key={c} run={GOLDEN(c)} />)}
+      {pageMark("pressure drop per stage, where a row has it: the product or the quotient of two numbers of one run")}
+      <Box style={SCROLL}>
+        <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
+          <Table.Thead><Table.Tr>
+            <Table.Th>service or choice</Table.Th><Table.Th>rule, and where it was read</Table.Th><Table.Th>engine number</Table.Th>
+          </Table.Tr></Table.Thead>
+          <Table.Tbody>
+            {rows.map((r) => {
+              const nums = r.engine();
+              return (
+                <Table.Tr key={r.id} data-rule={r.id}>
+                  <Table.Td>{r.criterion}</Table.Td>
+                  <Table.Td>
+                    {r.claims.map((c) => (
+                      <Text key={c.source + c.rule} size="xs" mb={4}>{c.rule} <Text span size="xs" c="dimmed" data-source="">({c.source})</Text></Text>
+                    ))}
+                    {r.differ ? <Text size="xs" mb={4} data-differ=""><b>The books differ.</b> {r.differ}</Text> : null}
+                    {(r.struck ?? []).map((x) => (
+                      <Text key={x.what} size="xs" data-struck=""><b>Struck:</b> <s>{x.what}</s> ({x.why}).</Text>
+                    ))}
+                  </Table.Td>
+                  <Table.Td>
+                    {nums.length === 0 ? <Text size="xs" data-engine="none">none</Text> : nums.map((n) => (
+                      <Text key={n.what} size="xs" mb={4} data-engine={n.by}>
+                        {n.what}: {g4(n.value)}{n.unit ? ` ${n.unit}` : ""} ({n.by})
+                      </Text>
+                    ))}
+                  </Table.Td>
+                </Table.Tr>
+              );
+            })}
+          </Table.Tbody>
+        </Table>
+      </Box>
+    </Box>
+  );
+}
+
+// ---- the problems ---------------------------------------------------------------------------
+
+function Problems(): JSX.Element {
+  const rows = deviceRows(), [co2, nh3] = packedPair() as [ReturnType<typeof packedPair>[0], ReturnType<typeof packedPair>[0]];
+  const fr = fastReaction();
+  const need = Math.max(golden("splitter", "diameter_rectifying"), golden("splitter", "diameter_stripping"));
+  const P: { id: string; statement: string; solution: JSX.Element }[] = [
+    { id: "p1",
+      statement: "The splitter is rated at the diameter built.  Read the built diameter, the diameters the rectifying and stripping sections would need and the largest approach to flooding, and say how much margin the built diameter leaves.",
+      solution: <>The built diameter is {g4(golden("splitter", "diameter"))} m and the sections would need {g4(golden("splitter", "diameter_rectifying"))} m and {g4(golden("splitter", "diameter_stripping"))} m (engine).  The larger required diameter is {g4(need)} m, so the margin is {g4(diameterMargin())} m (page: a difference of two rows).  The largest approach to flooding is {g4(golden("splitter", "floodApproach_max"))} (engine): a rated column below the design fraction is a column with margin.</> },
+    { id: "p2",
+      statement: "For the three devices of the device table, form the pressure drop per theoretical stage from the two rows of each run, and say which device pays the most and which the least.",
+      solution: <>{rows.map((r, i) => <span key={r.id}>{i > 0 ? "; " : ""}{r.label}: {g4(r.dPperStage_mbar)} mbar per stage over {g4(r.stages)} stages</span>)} (page: {rows.map((r) => r.of).join("; ")}).  The largest is {rows.reduce((a, b) => (b.dPperStage_mbar > a.dPperStage_mbar ? b : a)).label} and the smallest {rows.reduce((a, b) => (b.dPperStage_mbar < a.dPperStage_mbar ? b : a)).label}.  The three runs are at total reflux with different mixtures at different pressures, so the order is that of the three runs.</> },
+    { id: "p3",
+      statement: "For the carbon dioxide and ammonia beds of the same packing, multiply the height of a transfer unit by the number of transfer units and compare with the bed height; then say what the ratio of the two heights does and does not show.",
+      solution: <>Carbon dioxide: {g4(co2.hog)} m times {g4(co2.nog)} gives {g4(co2.hog * co2.nog)} m against a bed of {g4(co2.height)} m; ammonia: {g4(nh3.hog)} m times {g4(nh3.nog)} gives {g4(nh3.hog * nh3.nog)} m against {g4(nh3.height)} m (page: products of rows; engine: the bed heights).  The ratio of the two heights is {g4(co2.hog / nh3.hog)} (page).  It is the footprint of the controlling film, and it is not the liquid share of the resistance, which the engine does not print yet: the liquid-to-gas ratios are {g4(co2.lOverV)} and {g4(nh3.lOverV)}, and the height of a transfer unit moves with the flows as well.</> },
+    { id: "p4",
+      statement: "In the caustic absorber the engine reports the smallest and largest Hatta number and the enhancement factor at the same two places.  Form the quotients and decide which regime the bed is in.",
+      solution: <>The Hatta number runs from {g4(fr.haMin)} to {g4(fr.haMax)} and the enhancement factor from {g4(fr.eMin)} to {g4(fr.eMax)} (engine); the quotients are {g4(fr.ratioMin)} and {g4(fr.ratioMax)} (page).  Near one, the enhancement is the film-limited value: the reaction is finished in the film and the device must buy interfacial area.</> },
+  ];
+  return (
+    <Box p="xs" style={CARD} data-card="problems">
+      <Title order={5}>Open problems, with worked solutions</Title>
+      {pageMark("differences, quotients and products of golden rows; the working of each problem is in the solution")}
+      {P.map((p) => (
+        <Box key={p.id} mt="xs" data-problem={p.id}>
+          <Text size="sm">{p.statement}</Text>
+          <details><summary style={{ cursor: "pointer" }}>Worked solution</summary><Text size="sm" mt={4}>{p.solution}</Text></details>
+        </Box>
+      ))}
+    </Box>
+  );
+}
+
 // ---- the chapter ---------------------------------------------------------------------------
 
-export function stagesBlocks(parts: Record<"loop" | "stage" | "count" | "diameter" | "efficiency" | "packing" | "spec" | "device" | "reaction" | "absorbers", React.ReactNode>): LessonBlock[] {
+export function stagesBlocks(parts: Record<"loop" | "stage" | "count" | "diameter" | "efficiency" | "packing" | "spec" | "device" | "reaction" | "absorbers" | "catalogue" | "film" | "problems", React.ReactNode>): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
-  const section = (id: string, n: number, node: React.ReactNode): LessonBlock =>
-    ({ id, title: STAGES_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, bench(node)] });
+  const section = (id: string, n: number, node: React.ReactNode, ...after: Piece[]): LessonBlock =>
+    ({ id, title: STAGES_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, bench(node), ...after] });
   return [
     section("loop", 1, parts.loop), section("stage-model", 2, parts.stage), section("count", 3, parts.count),
     section("diameter", 4, parts.diameter), section("efficiency", 5, parts.efficiency),
     section("packing", 6, parts.packing), section("spec", 7, parts.spec),
     section("device", 8, parts.device), section("reaction", 9, parts.reaction), section("absorbers", 10, parts.absorbers),
+    section("catalogue", 11, parts.catalogue), section("film", 12, parts.film, bench(parts.problems)),
   ];
 }
 
@@ -358,12 +493,17 @@ export function StagesToHardwareTool({ result }: { result?: RunResult | null } =
       </Group>
     ),
     steps: STAGES_STEPS,
-    quiz: [],
+    quiz: STAGES_QUIZ,
     limits: STAGES_LIMITS,
     blocks: stagesBlocks({
       loop: <LoopCard f={f} busy={busy} />, stage: <StageModelCard c={copies} />, count: <CountCard c={copies} />,
       diameter: <DiameterCard />, efficiency: <EfficiencyCard c={copies} />, packing: <PackingCard />, spec: <SpecCard />,
-      device: <DeviceCard />, reaction: <ReactionCard />, absorbers: <AbsorberCard />,
+      device: <><DeviceCard /><HeuristicTable id="column-type" title="Table 1. Trays, random or structured packing: which service favours which"
+        rows={COLUMN_TYPE_ROWS} runs={[CASE_NAMES.tray, CASE_NAMES.bed, CASE_NAMES.structured]} /></>,
+      reaction: <ReactionCard />,
+      absorbers: <><AbsorberCard /><HeuristicTable id="absorber-choice" title="Table 2. Contactor and solvent of an absorber"
+        rows={ABSORBER_ROWS} runs={[CASE_NAMES.absorber, CASE_NAMES.reactive, CASE_NAMES.stageAbsorber]} /></>,
+      catalogue: <CatalogueCard />, film: <FilmCard />, problems: <Problems />,
     }),
   };
   return <LessonDocument tool="stages-to-hardware" doc={doc} />;

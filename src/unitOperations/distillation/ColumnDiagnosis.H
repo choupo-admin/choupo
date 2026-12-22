@@ -122,6 +122,9 @@ struct Facts
     //- A retry from the thermodynamic profile was tried and did not rescue the
     //  column (DEV.md 4c C184 slice 2): what it did, one sentence; empty = none.
     std::string retryTried;
+    //- C1016: the stage a declared `stageHeat` duty dries, one sentence read from the last
+    //  fraction of the duties that solved (never from the unconverged iterate); empty = none.
+    std::string driedStage;
 };
 
 struct Verdict

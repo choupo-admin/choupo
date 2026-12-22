@@ -35,15 +35,24 @@ Description
         B^phi = beta0 + beta1 exp(-alpha sqrt(I)),
         I ~ m ~ c  (1:1 salt, dilute-molality approximation),
 
-    and the osmotic pressure  pi = phi(I) * nu R T c.  Defaults are NaCl at
-    25 C; all coefficients are calibratable.
+    and the osmotic pressure  pi = phi(I) * nu R T c.
+
+    beta0, beta1 and Cphi belong to the SALT and are REQUIRED: a unit
+    operation holds no chemistry, so a case that omits one is refused by
+    name (it used to receive NaCl's numbers in silence).  A_phi (the
+    Debye-Hueckel slope of water at 25 C), b and alpha (Pitzer's constants
+    for 1:1 salts) may be omitted; the value used is then ANNOUNCED through
+    the advisory log ("default").
 \*---------------------------------------------------------------------------*/
 
 #pragma once
 
 #include "OsmoticModel.H"
+#include "core/Advisory.H"
 
 #include <cmath>
+#include <sstream>
+#include <stdexcept>
 
 namespace Choupo {
 
@@ -54,12 +63,26 @@ public:
 
     void readParameters(const DictPtr& d) override
     {
-        A_phi_ = d->lookupScalarOrDefault("A_phi", 0.391);
-        b_     = d->lookupScalarOrDefault("b",     1.2);
-        alpha_ = d->lookupScalarOrDefault("alpha", 2.0);
-        beta0_ = d->lookupScalarOrDefault("beta0", 0.0765);
-        beta1_ = d->lookupScalarOrDefault("beta1", 0.2664);
-        Cphi_  = d->lookupScalarOrDefault("Cphi",  0.00127);
+        const std::string who = locus_.empty() ? std::string("unit") : locus_;
+        for (const char* k : { "beta0", "beta1", "Cphi" })
+            if (!d->found(k))
+                throw std::runtime_error(who + ": `osmotic { model Pitzer; }`"
+                    " declares no `" + k + "`.  beta0, beta1 and Cphi are the"
+                    " SALT's Pitzer coefficients and are REQUIRED -- the unit"
+                    " holds no chemistry and will not assume one.  Declare all"
+                    " three in the `osmotic {}` block with their source (for"
+                    " NaCl at 25 C, Pitzer & Mayorga 1973: beta0 0.0765;"
+                    " beta1 0.2664; Cphi 0.00127;).");
+        beta0_ = d->lookupScalar("beta0");
+        beta1_ = d->lookupScalar("beta1");
+        Cphi_  = d->lookupScalar("Cphi");
+
+        A_phi_ = readOrAnnounce(d, "A_phi", 0.391, who,
+            "the Debye-Hueckel osmotic slope of water at 25 C");
+        b_     = readOrAnnounce(d, "b",     1.2,   who,
+            "Pitzer's constant b for all salts");
+        alpha_ = readOrAnnounce(d, "alpha", 2.0,   who,
+            "Pitzer's alpha for 1:1 salts");
     }
 
     scalar osmoticPressure(const OsmoticContext& c) const override
@@ -76,9 +99,21 @@ public:
     }
 
 private:
+    static scalar readOrAnnounce(const DictPtr& d, const char* key,
+                                 scalar def, const std::string& who,
+                                 const char* what)
+    {
+        if (d->found(key)) return d->lookupScalar(key);
+        std::ostringstream m;
+        m << "osmotic Pitzer: no `" << key << "` declared -- used " << def
+          << " (" << what << ")";
+        AdvisoryLog::instance().add("default", "info", who, m.str());
+        return def;
+    }
+
     inline static const std::string type_ = "Pitzer";
-    scalar A_phi_ = 0.391, b_ = 1.2, alpha_ = 2.0;
-    scalar beta0_ = 0.0765, beta1_ = 0.2664, Cphi_ = 0.00127;
+    scalar A_phi_ = 0.0, b_ = 0.0, alpha_ = 0.0;
+    scalar beta0_ = 0.0, beta1_ = 0.0, Cphi_ = 0.0;
 };
 
 } // namespace Choupo

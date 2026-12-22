@@ -141,6 +141,7 @@ Description
 #pragma once
 
 #include "core/Identifiers.H"
+#include "thermo/electrolyte/SolventIdentity.H"
 #include <array>
 #include <limits>
 #include <functional>
@@ -201,6 +202,9 @@ struct KTcorrection
 //  logK25 at Tr (the anchored form logK25 + ana(T) - ana(Tr) does not read
 //  it; ColdChem.dat prints it).  Defined beside setAnalyticK.
 void toner32ToAnalytic(const std::vector<double>& a, KTcorrection& kt, double& logK25);
+
+//  THE SOLVENT'S IDENTITY (C1015): SolventIdentity.H, its one loader
+//  SolventIdentity::load (defined in SpeciationSolver.cpp).
 
 struct SpeciationReaction
 {
@@ -576,6 +580,9 @@ public:
     // >= 3 prints the Newton iteration trace (the pedagogical default).
     SpeciationResult solve(const SpeciationInput& in, int verbosity) const;
 
+    //  The solvent's identity, from SolventIdentity::load on the network's
+    //  set, called once in the constructor (C1015).  Never empty on a constructed solver.
+    const SolventIdentity& solventIdentity() const { return solvent_; }
     const std::vector<SpeciationReaction>& reactions() const { return reactions_; }
     //  The aqueous activity model this solver equilibrates with (C661 A1b): the
     //  aqueous caloric door reads ln gamma and phi from the SAME object, so
@@ -664,6 +671,7 @@ public:
 private:
     std::vector<SpeciationReaction> reactions_;
     std::vector<MineralEntry>       minerals_;
+    SolventIdentity                 solvent_;   // C1015: SolventIdentity::load(set_)
     std::vector<GasEntry>           gases_;     // optional `gases` section
     //  C697: network records NOT activated because the activity model's
     //  parameter set carries that association in its virial coefficients

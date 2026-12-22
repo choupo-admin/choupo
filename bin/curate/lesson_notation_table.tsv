@@ -53,4 +53,9 @@ unit-operations/separations/distillation	N1	duty_symbol	reboiler Q_reb
 *	N3	Rs_modules	compressorChoiceLesson
 *	N3	Rs_modules	faultDiagnosisLesson
 @heatPumpCycleLesson	place	domain	thermo/pure-fluids-cycles
+@machineStagesLesson	place	domain	thermo/pure-fluids-cycles
 @stagesToHardwareLesson	place	domain	unit-operations/separations/distillation
+@globalOptimisationLesson	place	domain	optimisation
+@steamCycleEquipmentLesson	place	domain	unit-operations
+@henNetworkLesson	place	domain	unit-operations/heat
+@waterNetworkLesson	place	domain	optimisation

@@ -82,8 +82,8 @@ propertyManifest
         "parameters/eNRTL/Zhang2011/1-water-autoprotolysis.dat"
         {
             type          imported;
-            sha256        "92714d14807fb6e19ea4e91196133e663ca226bade81d145bbe59017b0e39e1d";
-            computationalSha256 "431a2b9bd8a6efecf854308d4d1226756aceea4a1633ed5d3de2a7163649ee61";
+            sha256        "b02ac72061ca4f876c635763e2b59e8e44d70be97e8eafeac90d2cd9737d6877";
+            computationalSha256 "ea2b4f3f845569624b0ea31b49cd4126fc4c8375e253a3bd21a678e2d9ff208c";
             origin        "data/standards/parameters/eNRTL/Zhang2011/1-water-autoprotolysis.dat";
             originSha256  "d2bd40a355b8117c6d28220b9210f1189c75770773f5528ad4bd9e866264917c";
             release       Choupo-2608;
@@ -154,8 +154,8 @@ propertyManifest
         "parameters/eNRTL/Zhang2011/set.dat"
         {
             type          imported;
-            sha256        "b7c0e3825b8116f053fafb4fc3a5e0c15ef0c9e172dc150d8e028dd0e17d02f9";
-            computationalSha256 "eb8fe659de5437067aa202f4fbb1c1996adb966352a2a1da9a727930499f34e6";
+            sha256        "d89b8e2e8df0ff607738d0bdff1cbb97dfe5fceae0405d812a2afd69e60a317d";
+            computationalSha256 "2691d0521a0da223aa4341885f888cee3b9dc8197e57a55dd8b682df52b14711";
             origin        "data/standards/parameters/eNRTL/Zhang2011/set.dat";
             originSha256  "700394f7c910800a9277f6699e233c5b7757ba3c199ee8331588628e06adef48";
             release       Choupo-2608;

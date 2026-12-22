@@ -1,0 +1,53 @@
+/*--------------------------------------------------------------------------*\
+  GROUP B, NaCl REJECTION in the three PEG solutions: nine points.
+
+  CONVERSION of the MEASURED table `m20_groupB_water_peg_nacl.dat` (report B of
+  the IST ultrafiltration laboratory; the original stays in this folder, as
+  printed) into the grammar a membrane fit reads.  Every choice is written:
+    dP     = TMP_bar x 1e5 Pa;
+    c_NaCl = 1 g/L / 58.44 g/mol = 17.11 mol/m3, the nominal tank of the protocol
+             (the report prints no tank conductivity);
+    R_NaCl = R_printed_pct / 100, the group's own rejection relative to a nominal
+             1000 ppm, NEGATIVE in every row;
+    PEG    : the PEG concentration of each row is NOT carried (the law that reads
+             this file, constantRejection, has no PEG term): the nine rows are one
+             NaCl feed.  The rows of the original with a printed flux are not used
+             here; the 2240 uS/cm repeated at the three pressures of the 80 g/L
+             solution is kept as printed.
+  The measured values are not corrected or smoothed.  The role this dataset plays
+  is declared by the operation that reads it, never here.
+\*--------------------------------------------------------------------------*/
+
+property     membrane.rejection;
+membrane     UF10_labstak;
+
+provenance
+{
+    source       measured;
+    reviewStatus transcribedAsPrinted;
+    citation     "measured by a student group, IST ultrafiltration laboratory, report B (printed pages 5 and 13), converted column by column as the header states";
+    identity     "one session of one group; independent of report A";
+    licence      "student coursework data released by the course owner for teaching use";
+}
+
+T            298.15 K;      // not stated in the report; the bench's own value
+feed         { NaCl 17.1116 mol/m3; }
+
+columns
+(
+    { name dP;      unit Pa; }
+    { name R_NaCl; unit -; }
+);
+
+data
+(
+  100000  -0.0538
+  300000  -0.0505
+  500000  -0.0427
+  100000  -0.1151
+  300000  -0.1262
+  500000  -0.1095
+  100000  -0.2209
+  300000  -0.2209
+  500000  -0.2209
+);

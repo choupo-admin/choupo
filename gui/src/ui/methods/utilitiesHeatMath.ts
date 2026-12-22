@@ -29,8 +29,9 @@
       ENGINE's: `tsatWater` reads the recorded saturation rows of the
       steam tables (gui/src/case/waterSaturation.ts), and only the critical
       constants are read from faultDiagnosisMath.WAGNER (the water record);
-    * the one counter-current exchanger of chapter 4: heat recovered,
-      the heat left for cooling water, the area from Q = U A LMTD.
+    (the one counter-current exchanger of chapter 4 is no longer here: Example 8
+    reads the engine's RATING of a declared area, exchangerRatingRecorded.json,
+    C633 A3.)
 
   Temperatures in this file are in kelvin unless a name says degrees C.
 \*---------------------------------------------------------------------------*/
@@ -155,57 +156,6 @@ export function canCondenseAt(r: Refrigerant, tReject: number): boolean {
  *  (0.1 to 373.9 degC). */
 export function tsatWater(P: number): number | null {
   return tsatRecorded(P);
-}
-
-export interface ExchangerInput {
-  /** hot stream: inlet and target temperature, K; heat-capacity flow, kW/K */
-  thIn: number; thTarget: number; cph: number;
-  /** cold process stream: inlet temperature, K; heat-capacity flow, kW/K */
-  tcIn: number; cpc: number;
-  dtMin: number;
-  /** overall coefficient, kW/(m2 K) */
-  u: number;
-}
-
-export interface ExchangerResult {
-  qRecovered: number;   // kW
-  qCooling: number;     // kW left to cooling water or air
-  thOut: number; tcOut: number;   // K
-  lmtd: number;         // K
-  area: number;         // m2
-  feasible: boolean;
-}
-
-/** Log-mean temperature difference of two end differences (the limit
- *  dT1 = dT2 is the arithmetic value). */
-export function lmtd(dt1: number, dt2: number): number {
-  if (!(dt1 > 0) || !(dt2 > 0)) return NaN;
-  return Math.abs(dt1 - dt2) < 1e-9 * Math.max(dt1, dt2)
-    ? dt1 : (dt1 - dt2) / Math.log(dt1 / dt2);
-}
-
-/** One counter-current exchanger between a hot stream and a cold process
- *  stream, run until the closer end reaches dtMin: the heat is that of the
- *  stream with the smaller heat-capacity flow, Q = CPmin (Th,in - Tc,in -
- *  dTmin).  The hot stream is never taken below its target (any heat past it
- *  is not recovered), so the remainder to cooling water is
- *  CPh (Th,out - Th,target). */
-export function exchanger(i: ExchangerInput): ExchangerResult {
-  const span = i.thIn - i.tcIn - i.dtMin;
-  if (!(span > 0)) {
-    return { qRecovered: 0, qCooling: i.cph * Math.max(0, i.thIn - i.thTarget),
-      thOut: i.thIn, tcOut: i.tcIn, lmtd: NaN, area: 0, feasible: false };
-  }
-  const qPinch = Math.min(i.cph, i.cpc) * span;
-  const qToTarget = i.cph * Math.max(0, i.thIn - i.thTarget);
-  const q = Math.min(qPinch, qToTarget);
-  const thOut = i.thIn - q / i.cph;
-  const tcOut = i.tcIn + q / i.cpc;
-  const l = lmtd(i.thIn - tcOut, thOut - i.tcIn);
-  return {
-    qRecovered: q, qCooling: i.cph * Math.max(0, thOut - i.thTarget),
-    thOut, tcOut, lmtd: l, area: q / (i.u * l), feasible: true,
-  };
 }
 
 // ---- the catalogue's levels and the engine's choice ---------------------------

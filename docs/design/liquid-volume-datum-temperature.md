@@ -173,7 +173,7 @@ volume CAN be asked for.
 Where the component is actually a LIQUID constituent (read by hand from the case, not the screen):
 
 * **nButane and propane** (LPG components, liquid in the columns): `column07_naphtaliSandholm`
-  (nButane), `column08_radfrac_multidraw`, `column14_klemola_c4_splitter`, `column15_klemola_ideal_trays`,
+  (nButane), `column08_rigorous_multidraw`, `column14_klemola_c4_splitter`, `column15_klemola_ideal_trays`,
   `column19_mtbe_reactive_mesh`, `column20_mtbe_kinetic_mesh`, `flowsheets/cavett01_recycle_train`
   (both), and `flash10_ch4propane_pcsaft` (propane).  nButane's stored value is 4.3 % low against
   Poling at 25 C, propane's has no origin (unresolved): these are the cases a corrected value MOVES,

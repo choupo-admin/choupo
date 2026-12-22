@@ -516,6 +516,21 @@ const SteamDistillationTool = lazy(() =>
 const ColdFromHeatTool = lazy(() =>
   import("./methods/ColdFromHeatTool.js")
     .then((m) => ({ default: m.ColdFromHeatTool })));
+const MachineStagesTool = lazy(() =>
+  import("./methods/MachineStagesTool.js")
+    .then((m) => ({ default: m.MachineStagesTool })));
+const WaterNetworkTool = lazy(() =>
+  import("./methods/WaterNetworkTool.js")
+    .then((m) => ({ default: m.WaterNetworkTool })));
+const GlobalOptimisationTool = lazy(() =>
+  import("./methods/GlobalOptimisationTool.js")
+    .then((m) => ({ default: m.GlobalOptimisationTool })));
+const HeatExchangerNetworkTool = lazy(() =>
+  import("./methods/HeatExchangerNetworkTool.js")
+    .then((m) => ({ default: m.HeatExchangerNetworkTool })));
+const SteamCycleEquipmentTool = lazy(() =>
+  import("./methods/SteamCycleEquipmentTool.js")
+    .then((m) => ({ default: m.SteamCycleEquipmentTool })));
 const StagesToHardwareTool = lazy(() =>
   import("./methods/StagesToHardwareTool.js")
     .then((m) => ({ default: m.StagesToHardwareTool })));
@@ -875,6 +890,11 @@ export function MethodsWorkspace() {
               : tool === "tank-response" ? <TankResponseTool />
               : tool === "logic-and-measurement" ? <LogicAndMeasurementTool />
               : tool === "process-formulation" ? <ProcessFormulationTool />
+              : tool === "machine-stages" ? <MachineStagesTool />
+              : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
+              : tool === "water-network" ? <WaterNetworkTool />
+              : tool === "global-optimisation" ? <GlobalOptimisationTool />
+              : tool === "heat-exchanger-network" ? <HeatExchangerNetworkTool />
               : tool === "stages-to-hardware" ? <StagesToHardwareTool />
               : tool === "chemical-competition" ? <ChemicalCompetitionTool />
               : tool === "choosing-a-model" ? <ChoosingAModelTool />

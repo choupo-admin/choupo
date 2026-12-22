@@ -10,7 +10,12 @@ knowKLesson	G8	C_{i} [unit]	source unit: mol/cm3, the unit of the kinetic tables
 linearAlgebraLesson	PARSE	1 entries	LA_GLOSSARY is built by a helper from the steps' own glossaries at load time; its entries are the steps' entries, read there
 methaneAssemblyLesson	G1	R	source unit: cal/(mol K), the unit of the mechanism file's E_a in cal/mol (design N3)
 openMolecularToolsLesson	G5	S	the statistical-mechanics source's letter for the molar entropy (S, S_t, S_r, S_v in J/(mol K); design N2, Reference shelf)
+machineStagesLesson	PLACE	-	its tool machine-stages has registry status "planned" (slice S2a, 2026-12-20); the table places the module by hand in thermo/pure-fluids-cycles; delete this row when the tool joins the tree
 stagesToHardwareLesson	PLACE	-	its tool stages-to-hardware has registry status "planned" (being finished 2026-12-19); the table places the module by hand in unit-operations/separations/distillation; delete this row when the tool joins the tree
 utilitiesHeatLesson	G4	h_{\mathrm{L}}	source basis: the specific enthalpy the reference equation of water prints, per kilogram (steam tables are on a mass basis; design N2 exception of the steam chapters)
 utilitiesHeatLesson	G4	h_{\mathrm{V}}	source basis: the specific enthalpy the reference equation of water prints, per kilogram (steam tables are on a mass basis; design N2 exception of the steam chapters)
 utilitiesHeatLesson	G4	\Delta h_{\mathrm{vap}}	source basis: the specific latent heat from the reference equation of water, per kilogram (steam tables are on a mass basis; design N2 exception of the steam chapters)
+globalOptimisationLesson	PLACE	-	its tool global-optimisation has registry status "planned" (C1012 S4, 2026-12-21); the table places the module by hand in optimisation; delete this row when the tool joins the tree
+steamCycleEquipmentLesson	PLACE	-	its tool steam-cycle-equipment has registry status "planned" (C1005 S2, 2026-12-21); the table places the module by hand in unit-operations (the equipment, priced per mole by the engine); delete this row when the tool joins the tree
+henNetworkLesson	PLACE	-	its tool heat-exchanger-network has registry status "planned" (C1012 S5, 2026-12-21); the table places the module by hand in heat; delete this row when the tool joins the tree
+waterNetworkLesson	PLACE	-	its tool water-network has registry status "planned" (C1012 S6, 2026-12-21); the table places the module by hand in optimisation; delete this row when the tool joins the tree

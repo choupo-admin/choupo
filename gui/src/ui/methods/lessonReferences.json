@@ -4709,6 +4709,24 @@
             "evidence": "Open Library ISBN 9780070506183 (openlibrary.org/isbn/9780070506183.json, fetched 2026-12-12, C673): title \"Steam jet ejectors for the process industries\", by-statement \"Robert B. Power.\", publisher McGraw-Hill, 1994, 498 pages.  The record is of the work; no chapter or page is claimed",
             "date": "2026-12-12"
           }
+        },
+        {
+          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill Education. ISBN 978-0-07-183408-7.",
+          "note": "The general handbook where compressible flow in nozzles and the sizing of steam-jet ejectors are tabulated.  Not read for this page: no chapter or page is cited and no number of the book is reproduced.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780071834087 (openlibrary.org/isbn/9780071834087.json, fetched 2026-12-21, C673): title \"Perry's Chemical Engineers' Handbook, 9th Edition\", publisher McGraw-Hill Education, Aug 29, 2018, 2272 pages.  The catalogue record names no editors; none is stated here.  The record is of the work; no chapter or page is claimed",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Heat Exchange Institute. Standards for Steam Jet Vacuum Systems, 4th ed. (December 1988). Heat Exchange Institute, Cleveland, Ohio. ISBN 978-9992329290 as catalogued.",
+          "note": "The industry standard for the rating, testing and terms of steam-jet vacuum systems.  Not read for this page; only the 4th edition of 1988 is catalogued, and a later edition may be in force: the edition in use is to be taken from the Institute.  No clause or number of the standard is cited.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library search (openlibrary.org/search.json, fetched 2026-12-21, C673) and record ISBN 9789992329290: title \"Standards for Steam Jet Vacuum Systems\", publisher Heat Exchange Inst, December 1988, edition name 4th edition.  Crossref holds no record of the standard.  The record is of the work; no clause or page is claimed, and the place of publication is not in the record",
+            "date": "2026-12-21"
+          }
         }
       ]
     },
@@ -6112,6 +6130,78 @@
             "evidence": "api.crossref.org/works/10.1021/i200019a029: authors, title, container, volume, pages and year matched; text not read for this page (C755 A1)",
             "date": "2026-12-19"
           }
+        },
+        {
+          "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill.",
+          "note": "Sections 14 and 17: trays against packings, absorber contactors and solvents.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: text layer of the copy; printed folios 14-7, 14-8, 14-10, 14-77, 14-78, 14-86, 14-99, 14-112, 17-41",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Kister, H. Z. (1992). Distillation Design. McGraw-Hill. ISBN 0-07-034909-6.",
+          "note": "Chapter 8, Section 8.3: comparing trays and packings.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: a scan without a text layer, read by character recognition, pp. 517-521; title and cataloguing pages read the same way",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Treybal, R. E. (1980). Mass-Transfer Operations, 3rd ed. McGraw-Hill.",
+          "note": "Tray towers against packed towers; spray, sparged and venturi contactors; choice of solvent.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: text layer of the copy (from optical recognition); pp. 140, 186-187, 210-211, 281",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2016). Separation Process Principles, 4th ed. Wiley.",
+          "note": "Chapter 6: trays against packing, operating pressure of absorbers and strippers.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: text layer of the copy; pp. 138, 140, 143, 144",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Levenspiel, O. (2021). Chemical Reaction Engineering, 3rd ed., Wiley India reprint. ISBN 978-93-5424-541-1.",
+          "note": "Chapter 23, Table 23.1: fluid-fluid contactors.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: EPUB of the reprint; page numbers are the print markers embedded in it, not checkable against a page image",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Perry's Chemical Engineers' Handbook, Section 14, Gas Absorption and Gas-Liquid System Design (older edition).",
+          "note": "Absorption with chemical reaction and gas-in-liquid dispersions.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: a copy of Section 14 only, without title or copyright page; the edition (most likely the 7th, 1997) is inferred; pp. 14-8, 14-17, 14-18, 14-78",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "van Elk, E. P. (2001). Gas-liquid reactions: influence of liquid bulk and mass transfer on process performance. PhD thesis, Universiteit Twente. ISBN 90-365-16498.",
+          "note": "Regimes by the Hatta number.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: text layer of the copy; pp. 42 and 61",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Perry, R. H.; Pigford, R. L. (1953). Kinetics of gas-liquid reactions: simultaneous absorption and chemical reaction. Ind. Eng. Chem. 45(6), 1247-1253.",
+          "note": "Irreversible against reversible reaction in absorption.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "docs/reviews/2026-12-21-c755-s0-sources.md, the rows read by the coordinating session: a scan with an optical text layer; pp. 1247-1248",
+            "date": "2026-12-21"
+          }
         }
       ]
     },
@@ -6249,6 +6339,26 @@
     "heat-pump-cycle": {
       "references": [
         {
+          "text": "European Parliament and Council (2024). Regulation (EU) 2024/573 of 7 February 2024 on fluorinated greenhouse gases, amending Directive (EU) 2019/1937 and repealing Regulation (EU) No 517/2014. Official Journal of the European Union L, 2024/573, 20.2.2024; with the corrigendum of 24.3.2025 (OJ L, 2025/90271).",
+          "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+          "note": "The law the steps on the choice of fluid quote: the potentials of the annexes, the quota of Annex VII and the prohibitions of Annex IV; every row of the dated reading carries its article or annex point.",
+          "verified": {
+            "method": "official",
+            "evidence": "Publications Office XHTML of the Official Journal act (CELEX 32024R0573) and the consolidated text 02024R0573-20240220 version 000.005 read in full, and the corrigendum 32024R0573R(05) read in full; every quoted row compared with the text (C1011 L1)",
+            "date": "2026-12-20"
+          }
+        },
+        {
+          "text": "International Electrotechnical Commission (2024). IEC 60335-2-40:2024 (Edition 8.0, corrected version 2026-11), Household and similar electrical appliances - Safety - Part 2-40: Particular requirements for electrical heat pumps, air-conditioners and dehumidifiers.",
+          "url": "https://assets.vde-verlag.de/iec-normen/preview-pdf/info_iec60335-2-40%7Bed8.0%7Db.pdf",
+          "note": "The product safety standard for heat pumps; only the foreword and the scope of the publisher's free preview are quoted.",
+          "verified": {
+            "method": "official",
+            "evidence": "the publisher's free preview of edition 8.0 fetched and read: foreword and scope sentence quoted in the dated reading; the edition 7.0 preview read for its list of technical changes (C1011 L1)",
+            "date": "2026-12-20"
+          }
+        },
+        {
           "text": "Gao, K.; Wu, J.; Bell, I. H.; Harvey, A. H.; Lemmon, E. W. (2023). A Reference Equation of State with an Associating Term for the Thermodynamic Properties of Ammonia. Journal of Physical and Chemical Reference Data 52, 013102.",
           "doi": "10.1063/5.0128269",
           "note": "The reference equation of state of ammonia the cycle runs on; cited as the source of the fluid's properties, not of the cycle relations.",
@@ -6271,6 +6381,16 @@
     },
     "cold-from-heat": {
       "references": [
+        {
+          "text": "European Parliament and Council (2024). Regulation (EU) 2024/573 of 7 February 2024 on fluorinated greenhouse gases. Official Journal of the European Union L, 2024/573, 20.2.2024; with the corrigendum of 24.3.2025.",
+          "url": "https://data.europa.eu/eli/reg/2024/573/oj",
+          "note": "The rules on the global warming potential of fluorinated gases, read in the heat-pump chapter as a dated reading; water and the absorption pairs are not among its fluorinated gases.",
+          "verified": {
+            "method": "official",
+            "evidence": "Publications Office XHTML of the act and the consolidated text read in full (C1011 L1, record carried to cold-from-heat)",
+            "date": "2026-12-20"
+          }
+        },
         {
           "text": "IAPWS (2012). R7-97(2012): Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam. International Association for the Properties of Water and Steam.",
           "url": "https://iapws.org/technical-guidance/release/IF97-Rev",
@@ -6603,6 +6723,123 @@
             "method": "catalogue",
             "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to steam-distillation, C674, 2026-12-20: the record is what was checked; the text was not re-read for this chapter)",
             "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "machine-stages": {
+      "references": [
+        {
+          "text": "Brown, R. N. (2005). Compressors: Selection and Sizing, 3rd ed. Gulf Professional Publishing (Elsevier). ISBN 0-7506-7545-4.",
+          "note": "Compressor stages and intercooling as machine practice, the context of the chapter's compressor chain; the chapter's numbers are engine runs, none taken from the book (this page's use: C1004 S2a, text not re-read for this page).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/brown-compressors-selection-sizing-3ed.pdf: authors, title, edition, publisher, copyright 2005 and ISBN 0-7506-7545-4 read in the text layer; PDF pp. 57-61, 85-86 and 217-221 read in the text layer (printed page = PDF page - 21) (compression, C442)",
+            "date": "2026-11-19"
+          }
+        },
+        {
+          "text": "Lugo-Méndez, H.; Lopez-Arenas, T.; Torres-Aldaco, A.; Torres-González, E. V.; Sales-Cruz, M.; Lugo-Leyte, R. (2021). Interstage Pressures of a Multistage Compressor with Intercooling. Entropy 23(3), 351.",
+          "doi": "10.3390/e23030351",
+          "note": "Derives the interstage pressure of least compression work with the gas properties, the cooler pressure drops and the stage efficiencies included: the general form of the geometric-mean rule the chapter reads on a recorded sweep; none of the chapter's numbers is taken from the paper (S2b: Crossref record and abstract read, full text not read).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "Crossref works/10.3390/e23030351 on 2026-12-20: title, six authors, Entropy 23(3), published 2021-03-15, MDPI; the abstract (minimum-work criterion, interstage pressure with gas properties, cooler pressure drops, suction temperatures and stage isentropic efficiencies; number of stages) read in the record",
+            "date": "2026-12-20"
+          }
+        }
+      ]
+    },
+    "steam-cycle-equipment": {
+      "references": [
+        {
+          "text": "IAPWS (2012). R7-97(2012): Revised Release on the IAPWS Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam. International Association for the Properties of Water and Steam.",
+          "url": "https://iapws.org/technical-guidance/release/IF97-Rev",
+          "note": "The release the engine's steam equations cite: the saturation line and the stated range of validity behind the boiler's drum temperature and the condenser's saturation temperature; this page's use: C1005 S2, the release itself was not opened.",
+          "verified": {
+            "method": "official",
+            "evidence": "iapws.org/technical-guidance/release/IF97-Rev read (canonical page of the release): designation R7-97(2012), title, filename IF97-Rev.pdf and the description of the range of validity matched; the PDF itself was not opened (C675 R4)",
+            "date": "2026-12-14"
+          }
+        },
+        {
+          "text": "Sander, R. (2015). Compilation of Henry's law constants (version 4.0) for water as solvent. Atmos. Chem. Phys. 15, 4399–4981.",
+          "doi": "10.5194/acp-15-4399-2015",
+          "note": "The compilation the Henry records of oxygen, nitrogen and carbon dioxide in water cite; the deaerator chapter's numbers are engine runs on those records, none taken from the compilation (this page's use: C1005 S2, no page re-read for it).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Handbooks-DataCompilations/sander2015-henrys-law-constants-compilation-v4.pdf: journal, volume, pages, year and the DOI read on the first page; PDF pp. 1-5, 10 and 12 read (pages 4399-4403, 4408, 4410) (one-flux-many-units, C401)",
+            "date": "2026-11-14"
+          }
+        },
+        {
+          "text": "Serth, R. W.; Lestina, T. G. (2014). Process Heat Transfer: Principles, Applications and Rules of Thumb, 2nd ed. Academic Press/Elsevier. ISBN 978-0-12-397195-1.",
+          "note": "Condenser and boiler heat-transfer practice as the context of the chapter's surface condenser and boiler sections; none of the chapter's numbers is taken from the book (this page's use: C1005 S2, the section read for the earlier chapter, not re-read for this one).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/serth-process-heat-transfer-2ed.pdf, sec. 3.10, printed pp. 92-94 read (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Kern, D. Q. (1950). Process Heat Transfer. McGraw-Hill.",
+          "note": "Surface condensers as heat exchangers: the context of the chapter's three resistances in series; none of the chapter's numbers is taken from the book (this page's use: C1005 S2, the chapter read for the earlier page, not re-read for this one).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/kern-process-heat-transfer.pdf, ch. 7 printed pp. 147-148 read; Open Library lists the 1950 first publication (C259 separations/heat/control audit)",
+            "date": "2026-11-09"
+          }
+        }
+      ]
+    },
+    "global-optimisation": {
+      "references": [
+        {
+          "text": "McCormick, G. P. (1976). Computability of global solutions to factorable nonconvex programs: Part I — Convex underestimating problems. Mathematical Programming 10, 147–175.",
+          "doi": "10.1007/BF01580665",
+          "note": "The four inequalities of step 5 and the idea of bounding a nonconvex problem by a convex one; the page derives the inequalities from the product of two distances to the box and uses none of the paper's numbers.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/BF01580665: author, title, container, volume, pages and year matched; the paper's text was not read for this page",
+            "date": "2026-12-21"
+          }
+        },
+        {
+          "text": "Haverly, C. A. (1978). Studies of the behavior of recursion for the pooling problem. ACM SIGMAP Bulletin, 19–28.",
+          "doi": "10.1145/1111237.1111238",
+          "note": "Cited for the class of problem only (a pool of blended feeds whose quality limits the products); the instance of the page is Choupo's own and none of Haverly's numbers is used.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1145/1111237.1111238: author, title, container, pages and year matched (the record carries no volume or issue, so none is printed); the paper's text was not read for this page",
+            "date": "2026-12-21"
+          }
+        }
+      ]
+    },
+    "heat-exchanger-network": {
+      "references": [
+        {
+          "text": "Linnhoff, B.; Hindmarsh, E. (1983). The pinch design method for heat exchanger networks. Chem. Eng. Sci. 38(5), 745–763.",
+          "doi": "10.1016/0009-2509(83)80185-7",
+          "note": "Cited for the design rules of steps 2 and 5 (the CP rule at the pinch, a split of a stream, no heat across the pinch); the streams, the network and every number of the page are Choupo's own.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(83)80185-7: authors, title, container, volume, pages and year matched; the paper's text was not read for this page",
+            "date": "2026-12-21"
+          }
+        }
+      ]
+    },
+    "water-network": {
+      "references": [
+        {
+          "text": "Wang, Y. P.; Smith, R. (1994). Wastewater minimisation. Chem. Eng. Sci. 49(7), 981–1006.",
+          "doi": "10.1016/0009-2509(94)80006-5",
+          "note": "Cited for the method of steps 1-2 (limiting water flow of a fixed-load operation, concentration intervals, the water pinch); the operations, their loads and limits and every number of the page are Choupo's own.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(94)80006-5: authors, title, container, volume, issue, pages and year matched; the paper's text was not read for this page",
+            "date": "2026-12-21"
           }
         }
       ]

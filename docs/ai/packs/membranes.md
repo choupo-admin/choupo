@@ -43,7 +43,7 @@ operation
 - `module <name>;` takes area, channel height, porosity and leaf length from the record (`NF270-4040`, `SW30HR-380`, the flat cell `SEPA_CF`, and `Generic-2540/4040/8040/16040` which need a `membrane` beside them). Typing `area`, `length`, `channelHeight` or `spacerPorosity` beside `module` is REFUSED (one home). Values the sheet does not state are announced `[estimate]`; limits are announced `[limit]`, never refused.
 - `elements m;` in series per vessel, `vessels n;` in parallel per stage, `interElementDP`.
 - Liquid properties are NOT typed in the unit: a `viscosity`, `rho_feed` or `diffusivity` key is refused by name. The case declares them in `constant/thermoPhysPropDict` (`transport { liquid { viscosity ...; diffusivity ...; } }` and `approximations { massWithoutVolume {...} }`); copy that block from the witness.
-- `osmotic { model Pitzer; }` instead of the default van't Hoff: `tutorials/steady/membranes/membrane06_pitzer`.
+- `osmotic { model Pitzer; ... }` with the salt's `beta0`, `beta1`, `Cphi` (required, no default) instead of the default van't Hoff: `tutorials/steady/membranes/membrane06_pitzer`.
 - Concentration polarisation: `k_film` (constant) or a `massTransfer` model; the film policy is a `polarisation {}` block, never inside `massTransfer`.
 
 ## 4. Transport laws: `transport <word>;`

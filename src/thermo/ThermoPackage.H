@@ -82,6 +82,7 @@ Description
 #include <string>
 #include <vector>
 
+#include "thermo/electrolyte/SolventIdentity.H"   // C1015
 #include "thermo/AqueousCaloric.H"   // C661 A1: S_liquid_formation's aqueous door
 
 namespace Choupo {
@@ -936,6 +937,12 @@ public:
     //  door reads the solved speciation, the network and the activity model
     //  through it).  Null when the package is not reactive.
     const electrolyte::ReactiveVLE* reactiveEngine() const { return reactive_.get(); }
+    //  C1015: the solvent's identity, handed down BY VALUE by the builder
+    //  that resolved the package's chemistry (SolventIdentity::load, once);
+    //  empty on a package built with no chemistry -- there no species is the
+    //  solvent's ion.  Never re-loaded here.
+    void setSolventIdentity(electrolyte::SolventIdentity s) { solvent_ = std::move(s); }
+    const electrolyte::SolventIdentity& solventIdentity() const { return solvent_; }
     //  The gas-liquid K(T) of a declared volatile, read-only (C715 E0a; see
     //  ReactiveVLE::volatileEquilibrium).  Empty when not reactive or appIdx
     //  is not a declared volatile.
@@ -1485,6 +1492,7 @@ private:
     // Reactive coupled speciation+VLE engine (null for every non-reactive
     // package; the flash delegates to it when present).
     std::unique_ptr<electrolyte::ReactiveVLE> reactive_;
+    electrolyte::SolventIdentity solvent_;      // C1015: from the builder
     //  C631 S3a: the ion-derived leg of each apparent electrolyte, resolved
     //  ONCE when the reactive engine is adopted (records are read there, not
     //  in the enthalpy call).  `plain` species are masters and H+; `derived`

@@ -3,9 +3,9 @@
 `process01` with a loop: reactor → flash → **splitter**, and 60 % of the
 flash liquid is sent *back* to a mixer ahead of the reactor.  The reactor
 is four times larger (20 litres).  The golden: the reactor now sees
-**1.823 kmol/h**<!--golden: kpi reactor F_in_kmol_h--> (1.0 fresh + 0.823 recycle<!--golden: stream recycle F *3600-->), converts **78.2 %**<!--golden: kpi reactor X_limiting *100--> per
-pass at **τ = 658 s**<!--golden: kpi reactor tau_s-->, and the loop closes with the recycle stream at
-**0.8231 kmol/h**<!--golden: stream recycle F *3600-->, **364 K**<!--golden: stream recycle T-->.
+**1.829 kmol/h**<!--golden: kpi reactor F_in_kmol_h--> (1.0 fresh + 0.829 recycle<!--golden: stream recycle F *3600-->), converts **77.8 %**<!--golden: kpi reactor X_limiting *100--> per
+pass at **τ = 656 s**<!--golden: kpi reactor tau_s-->, and the loop closes with the recycle stream at
+**0.8289 kmol/h**<!--golden: stream recycle F *3600-->, **364 K**<!--golden: stream recycle T-->.
 
 ## The lesson
 

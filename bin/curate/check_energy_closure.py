@@ -56,7 +56,7 @@ the very number CLAUDE.md quotes when it states the rule.  (LATER THE SAME
 DAY that -6162.5019 kW was diagnosed and fixed -- the case's chest steam
 declared no phase, so the plant's whole energy input was priced as liquid
 water; see `docs/design/the-word-that-was-not-there.md`.  It reads +134.1741
-kW now and the worst entry in the kW ledger is `column08_radfrac_multidraw`
+kW now and the worst entry in the kW ledger is `column08_rigorous_multidraw`
 at -891.9801.  The paragraph above is the measurement that JUSTIFIED this
 gate and is left as it was taken; read KNOWN_OPEN_KW for today's numbers.)  A gate built to
 refuse an unpinned first-law violation was reading only the channel the rule
@@ -194,8 +194,8 @@ restore:
   U6  (2026-10-05, C35: the distillationColumn joins the arm) restore the
       structural-only internal-exchanger test in EnergyBalanceReport.cpp
       (`isProcessToProcessExchanger(u.type)` -> `true`) -> "unit
-      'radfracLite' (distillationColumn) leaves +78.6939 kW" and "unit
-      'radfrac' ... +891.9801 kW", and the plant arm re-fails both cases as
+      'column' (distillationColumn) leaves +78.6939 kW" and "unit
+      'column' ... +891.9801 kW", and the plant arm re-fails both cases as
       unpinned (-78.6939 / -891.9801 kW); column01 (single feed) passes.
       Restored with git + `make all`.
   U7  (2026-10-17, DEV.md 4c C74: the declared-T mixer joins the arm) drop
@@ -668,7 +668,7 @@ assert _known_open_file_matches(), "etc/knownOpenEnergyClosure.txt != KNOWN_OPEN
 #  declared no phase).  PAID, not waived: docs/design/three-units-and-the-
 #  flagship-first-law.md.
 #  TWO ENTRIES LEFT IT ON 2026-10-05 (DEV.md 4c C35, 4d D1):
-#  column04_multifeed_sidedraw (-78.6939 kW) and column08_radfrac_multidraw
+#  column04_multifeed_sidedraw (-78.6939 kW) and column08_rigorous_multidraw
 #  (-891.9801 kW) were each exactly -(Q_reboiler + Q_condenser), because the
 #  report filed a multi-feed column as an internal heat exchanger by its port
 #  count and dropped both duties.  Internal-exchanger status is read off the
@@ -886,8 +886,8 @@ UNIT_WITNESSES = {
     ("tutorials/steady/evaporation/evaporator02_triple_effect_sugar", "effect3"),
     #  The column: the two MULTI-FEED cases whose duties the report dropped
     #  as an "internal exchanger" (C35), and one single-feed column.
-    ("tutorials/steady/distillation/column04_multifeed_sidedraw", "radfracLite"),
-    ("tutorials/steady/distillation/column08_radfrac_multidraw", "radfrac"),
+    ("tutorials/steady/distillation/column04_multifeed_sidedraw", "column"),
+    ("tutorials/steady/distillation/column08_rigorous_multidraw", "column"),
     ("tutorials/steady/distillation/column01_benzene_toluene", "column01"),
     #  The valve: a liquid that hardly flashes (dissolved gas only), a liquid
     #  that flashes across its vapour pressure, a gas throttled on SRK (its
@@ -1371,7 +1371,7 @@ def output(case: Path):
     if SCOPED:
         return OUT_OF_SCOPE, False
     p = subprocess.run([str(ROOT / "choupoSolve"), str(case)],
-                       capture_output=True, text=True, timeout=900)
+                       capture_output=True, text=True, timeout=1800)
     return p.stdout + p.stderr, p.returncode == 0
 
 

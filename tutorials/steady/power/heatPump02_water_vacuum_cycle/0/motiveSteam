@@ -7,12 +7,12 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*--- Choupo stream state.  Every DIMENSIONAL value carries its unit; the parser converts to SI.
-     componentMolarFlows is the OVERALL material (all phases); a phases{} block, when present,
+     componentMassFlows is the OVERALL material (all phases); a phases{} block, when present,
      is a decomposition that sums back to it exactly. ---*/
 
-componentMolarFlows
+componentMassFlows
 {
-    water     3.6 kmol/h;
+    water      3600 kg/h;
 }
 
 T               453.15 K;

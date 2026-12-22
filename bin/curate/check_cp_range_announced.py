@@ -101,7 +101,7 @@ PROPS = ROOT / "build" / "linux64Gcc" / "choupoProps"
 #  control -- it was an unexamined one, and the day the integral learned to
 #  speak, the gate's own negative told the truth about it.
 #
-#  bubbleT01_ethanol_water replaces it: ethanol (280 351), water (273 369),
+#  bubbleT01_ethanol_water replaces it: ethanol (290 378.2), water (273 369),
 #  bubble temperatures around 350 K, and the whole integration path from the
 #  298.15 K datum stays inside both windows.  Its silence is checked to be a
 #  property of the TEMPERATURE by the narrowed-window arm below.
@@ -110,7 +110,7 @@ SILENT = "tutorials/steady/flash/bubbleT01_ethanol_water"
 #  it replaces.  Kept beside the case so a record edit that changes the
 #  spelling breaks the arm loudly instead of quietly making it a no-op.
 SILENT_RECORD = "constant/components/ethanol.dat"
-SILENT_WINDOW = "Trange        (280  351);"
+SILENT_WINDOW = "Trange        (290  378.2);"
 #  THE LOUD WITNESS MOVED 2026-10-03.  It was solidDryer01_sugar, whose old
 #  energy balance evaluated a POINT Cp at the hot air's 375 K (sucrose's
 #  window is (280 330)).  The D-ET2 slice (docs/design/three-units-and-the-
@@ -120,9 +120,9 @@ SILENT_WINDOW = "Trange        (280  351);"
 #  below, which asks for the point's, went red for a reason that is not
 #  silence: the engine still announces, in the other of the two sentences.
 #  A witness that lost the property is replaced, never the arm weakened.
-#  utility01_dowtherm_preheat evaluates a point Cp for nHexane at 623.15 K
-#  against (280 340) AND integrates across the same window, so both arms
-#  (b) and (c) have a sentence to read on one choupoSolve case.
+#  utility01_dowtherm_preheat evaluates a point Cp for dowthermA at 320 K
+#  against (373 673), so arm (b) has its sentence to read (arm (c) has its
+#  own witness, below).
 LOUD = "tutorials/steady/utilities/utility01_dowtherm_preheat"
 #  THE SPAN WITNESS MOVED 2026-10-05 (DEV.md 4c C35, the flash's `z_i = 0`
 #  guard).  utility01's 619 K heater outlet carries ZERO dowthermA (K = 0),

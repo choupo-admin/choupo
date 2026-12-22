@@ -39,14 +39,15 @@ import { describe, expect, it } from "vitest";
 
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import {
-  KELVIN, WATER_CRITICAL, carnotFactor, exchanger, idealCop, idealWorkPerCold,
-  lmtd, realWorkPerCold, tsatWater, coldPrice, cycleCarnotCop, heatPumpPrice,
+  KELVIN, WATER_CRITICAL, carnotFactor, idealCop, idealWorkPerCold,
+  realWorkPerCold, tsatWater, coldPrice, cycleCarnotCop, heatPumpPrice,
   REFRIGERANTS, canCondenseAt, coldestEvaporator,
   ENGINE_DTMIN_DEFAULT, UTILITY_LEVELS, canServe, levelMargin, pickForDuty,
 } from "../src/ui/methods/utilitiesHeatMath.js";
 import {
   UTILITIES_CITES, UTILITIES_LIMITS, UTILITIES_OPENING, UTILITIES_QUIZ, UTILITIES_STEPS,
 } from "../src/ui/methods/utilitiesHeatLesson.js";
+import { RATING_ROWS, dTminFallsWithArea, dutyRisesWithArea, lastGainShare, ratingAreas } from "../src/ui/methods/utilitiesHeatFacts.js";
 import { texParses } from "../src/ui/methods/lessonTex.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { EXAMPLE_COLD_DUTY_K, UtilitiesHeatQualityTool } from "../src/ui/methods/UtilitiesHeatQualityTool.js";
@@ -99,31 +100,38 @@ describe("chapter 3: steam saturation from the engine's recorded saturation line
   });
 });
 
-describe("chapter 4: the recovery exchanger", () => {
-  const base = { thIn: 453.15, thTarget: 313.15, cph: 10, tcIn: 333.15, cpc: 10, u: 0.5 };
-  it("balanced streams: both ends sit at dTmin, LMTD = dTmin, A = Q/(U dTmin)", () => {
-    const r = exchanger({ ...base, dtMin: 20 });
-    expect(r.qRecovered).toBeCloseTo(10 * (453.15 - 333.15 - 20), 9);
-    expect(r.lmtd).toBeCloseTo(20, 9);
-    expect(r.area).toBeCloseTo(r.qRecovered / (0.5 * 20), 9);
-    expect(r.qCooling).toBeCloseTo(10 * (r.thOut - 313.15), 9);
+describe("chapter 4: Example 8 rates a declared area (recorded engine rows)", () => {
+  const golden = (key: string): number => {
+    const line = readFileSync(join(REPO, "tutorials/steady/heat/heatExchanger01_water_water/expected"), "utf-8").split("\n")
+      .find((l) => l.trim().split(/\s+/).slice(0, 3).join(" ") === `kpi hx ${key}`)!;
+    return Number(line.trim().split(/\s+/)[3]);
+  };
+  const at10 = RATING_ROWS.find((r) => r.area === 10)!;
+  it("the recorded row at the case's own area is the case's golden row", () => {
+    for (const [k, g] of [["Q_kW", "Q_kW"], ["T_hot_out", "T_hot_out"], ["T_cold_out", "T_cold_out"], ["LMTD", "LMTD"], ["effectiveness", "effectiveness"], ["dT_min_segments", "dT_min_segments"]] as const)
+      expect((at10 as unknown as Record<string, number>)[k]).toBeCloseTo(golden(g), 6);
   });
-  it("a smaller minimum approach recovers more heat and needs more area", () => {
-    const a = exchanger({ ...base, dtMin: 30 });
-    const b = exchanger({ ...base, dtMin: 5 });
-    expect(b.qRecovered).toBeGreaterThan(a.qRecovered);
-    expect(b.area).toBeGreaterThan(a.area);
-    expect(b.qCooling).toBeLessThan(a.qCooling);
+  it("the areas increase, the smallest difference falls and the duty rises at every step, and the duty flattens", () => {
+    const a = ratingAreas();
+    expect([...a].sort((x, y) => x - y)).toEqual(a);
+    expect(dTminFallsWithArea()).toBe(true);
+    expect(dutyRisesWithArea()).toBe(true);
+    expect(lastGainShare()).toBeLessThan(0.01);
   });
-  it("closes the heat balance on both streams and refuses an impossible approach", () => {
-    const r = exchanger({ ...base, cpc: 25, dtMin: 10 });
-    expect(r.qRecovered).toBeCloseTo(10 * (453.15 - r.thOut), 9);
-    expect(r.qRecovered).toBeCloseTo(25 * (r.tcOut - 333.15), 9);
-    expect(exchanger({ ...base, dtMin: 200 }).feasible).toBe(false);
+  it("each row closes the first law on the two streams (C_hot and C_cold are the engine's) and the hot stream has the smaller heat-capacity flow", () => {
+    for (const r of RATING_ROWS) {
+      // C is the engine's printed heat-capacity flow at the unit's own state: the heat balance holds to its 1e-4 band, not to the digit
+      expect(Math.abs(r.C_hot * (r.T_hot_in - r.T_hot_out) / (r.Q_kW * 1000) - 1)).toBeLessThan(1e-3);
+      expect(Math.abs(r.C_cold * (r.T_cold_out - r.T_cold_in) / (r.Q_kW * 1000) - 1)).toBeLessThan(1e-3);
+      expect(r.C_hot).toBeLessThan(r.C_cold);
+    }
   });
-  it("the log mean tends to the common difference", () => {
-    expect(lmtd(20, 20.0000001)).toBeCloseTo(20, 6);
-    expect(lmtd(10, 40)).toBeCloseTo(30 / Math.log(4), 12);
+  it("the example draws the table, the chart and the reading from those rows", () => {
+    const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" }, createElement(UtilitiesHeatQualityTool))));
+    expect(html).toContain('data-chart="dtmin-vs-area"');
+    expect(html.match(/data-rating-row=/g)!.length).toBe(RATING_ROWS.length);
+    expect(html.match(/data-point="dtmin-/g)!.length).toBe(RATING_ROWS.length);
+    expect(html).toContain("data-rating-claim");
   });
 });
 

@@ -1,0 +1,60 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Maximise the profit of the two products: revenue of X and Y less the cost
+  of the three feeds, each a price times a flow in kmol/h.  The quality of
+  each product is limited as a mole fraction of toluene.  The pool's quality
+  times the flow it sends on is the product of two unknowns (a bilinear
+  term): the problem is not convex.  The start written here (all three feeds at
+  50 kmol/h, every split at one half) leads to one optimum; the case
+  optim19_pooling_two_optima_start2 is this same problem from a second start.
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  sqp;
+
+variables
+(
+    { path streams.A.F;  min 0 kmol/h; max 300 kmol/h; initial 50 kmol/h; }
+    { path streams.B.F;  min 0 kmol/h; max 300 kmol/h; initial 50 kmol/h; }
+    { path streams.C.F;  min 0 kmol/h; max 300 kmol/h; initial 50 kmol/h; }
+    { path variables.sPX; min 0; max 1; initial 0.5; }
+    { path variables.sPY; min 0; max 1; initial 0.5; }
+    { path variables.sCX; min 0; max 1; initial 0.5; }
+    { path variables.sCY; min 0; max 1; initial 0.5; }
+);
+
+objective
+{
+    kind   weightedSum;
+    terms  ( { kpi X.F; weight 8 h/kmol; }
+             { kpi Y.F; weight 14 h/kmol; }
+             { kpi A.F; weight -5 h/kmol; }
+             { kpi B.F; weight -14 h/kmol; }
+             { kpi C.F; weight -9 h/kmol; } );
+    sense  maximise;
+}
+
+constraints
+(
+    { kpi X.x_toluene; atMost 0.03; }
+    { kpi Y.x_toluene; atMost 0.015; }
+    { kpi X.F; atMost 120 kmol/h; }
+    { kpi Y.F; atMost 160 kmol/h; }
+);
+
+options
+{
+    maxIter   80;
+}
+
+report
+{
+    file        optimization_history.csv;
+}

@@ -164,6 +164,13 @@ export function fitsRow(naturalWidthPx: number, availableWidthPx: number): boole
   return availableWidthPx >= naturalWidthPx;
 }
 
+/** What a row has left beside a neighbour that must keep `keepPx`.  0 only
+ *  while the host is unmeasured; a measured host with no room answers 1, which
+ *  `fitsRow` reads as "does not fit" and not as "not measured". */
+export function widthBeside(hostPx: number, keepPx: number): number {
+  return hostPx > 0 ? Math.max(1, hostPx - keepPx) : 0;
+}
+
 /** The live INNER width of a box, measured (ResizeObserver + one layout-effect
  *  reading so the first paint already has it).  This is the "available" half
  *  of `fitsRow` wherever a real container can be asked. */

@@ -10,3 +10,12 @@ gui/tests/patentExpiry.test.ts	2035-12-03	date arithmetic test input
 gui/tests/patentExpiry.test.ts	2036-01-31	date arithmetic test input
 gui/tests/patentExpiry.test.ts	2036-02-29	date arithmetic test expectation
 gui/tests/patentExpiry.test.ts	2036-07-03	date arithmetic test expectation
+gui/src/case/refrigerantLaw.json	2027-01-01	a deadline set by Regulation (EU) 2024/573, quoted from the dated reading
+gui/src/case/refrigerantLaw.json	2029-01-01	a deadline set by Regulation (EU) 2024/573, quoted from the dated reading
+gui/src/case/refrigerantLaw.json	2030-01-01	a deadline set by Regulation (EU) 2024/573, quoted from the dated reading
+gui/src/case/refrigerantLaw.json	2032-01-01	a deadline set by Regulation (EU) 2024/573, quoted from the dated reading
+gui/src/case/refrigerantLaw.json	2033-01-01	a deadline set by Regulation (EU) 2024/573, quoted from the dated reading
+gui/src/case/refrigerantLaw.json	2035-01-01	a deadline set by Regulation (EU) 2024/573, quoted from the dated reading
+gui/src/ui/methods/refrigerantLawFacts.ts	2027-01-01	a deadline set by Regulation (EU) 2024/573, quoted from the dated reading
+gui/tests/refrigerantLawFacts.test.ts	2027-01-01	expectation of the refrigerant-law facts test (a deadline of Regulation (EU) 2024/573)
+gui/tests/refrigerantLawFacts.test.ts	2027-02-01	expectation of the refrigerant-law facts test (a deadline of Regulation (EU) 2024/573)

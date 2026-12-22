@@ -1,0 +1,28 @@
+/*---------------------------------------------------------------------------*  condenser03_air_in_steam
+  ========================
+
+  Steam with 1 % of air (exaggerated for teaching) at 0.1 bar, condensed in
+  two zones, on the dilute-solution (Henry) package.
+
+      exhaust -> condenser (outlet 318 K) -> hotwellDrum (flash at 318 K)
+                                                -> hotwell (liquid)
+                                                -> airVent (vapour, air + steam)
+      airVent -> airCooler (outlet 303 K) -> airZoneDrum (flash at 303 K)
+                                                -> drain (liquid)
+                                                -> ventOut (air and the steam that is left)
+
+  The main zone condenses the steam; the vent, which carries all the air,
+  crosses a second, colder zone alone, so the hotwell stays near the steam
+  temperature.  The oxygen that returns to the water leaves through the hotwell
+  and through the drain of the air zone, two named streams.
+\*---------------------------------------------------------------------------*/
+
+// stream state lives on disk in 0/ (per-stream files); flowsheetDict is TOPOLOGY only
+
+units
+(
+    { name condenser;    type condenser;       in exhaust;  outputs ( out );             operation { outletT 318 K; } }
+    { name hotwellDrum;  type isothermalFlash; in out;      outputs ( hotwell airVent ); operation { T 318 K; P 0.1 bar; } }
+    { name airCooler;    type condenser;       in airVent;  outputs ( ventCold );        operation { outletT 303 K; } }
+    { name airZoneDrum;  type isothermalFlash; in ventCold; outputs ( drain ventOut );   operation { T 303 K; P 0.1 bar; } }
+);

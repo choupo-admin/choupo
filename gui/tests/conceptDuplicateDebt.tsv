@@ -1,10 +1,8 @@
 # C720 F0 rules D1 and D2 (docs/design/c720-fold-duplicate-explanations.md section 4): the failures of today, EXACT in both directions (a listed row that no longer fails is itself a failure).
 # tool	section key (chapterSlug of the title; limits/... for a limit)	concept	rule	kind	derives	reason
 # kind: restated = D2, permanent: the section computes with the home's equation; needs {@concept} in a prose field of the step.  other-equation = D2, permanent: an equation of the same form that is not the concept.  other-sense = D1, permanent: the title names another sense of the word.  debt = a slice of C720 (F1a-F4) retitles, folds or marks it, and the row leaves with it.
-# D1 (10)
+# D1 (8)
 heat-between-two-streams	limits/film-coefficients	mass-transfer-coefficient	D1	other-sense	no	film coefficients of HEAT transfer, not of mass transfer (the same word, another quantity)
-plant-cost	limits/estimate-class	estimate-class	D1	debt	no	the limit is titled after the concept homed in front-end-loading (C747 leftovers); a slice of C720 retitles it by what is local (the class of this chapter's routes)
-column-control	limits/relative-gain	relative-gain-array	D1	debt	no	the limit is titled after a term of the concept homed in loop-placement (C747 leftovers); a slice of C720 retitles it by what is local
 # D2 (48)
 fitted-model-limits	thermodynamic-consistency-of-measured-data	activity-coefficient	D2	restated	no	the consistency test integrates the binary Gibbs-Duhem equation of the home; marked
 four-ways-mixture	nrtl-record-of-the-pair	nrtl	D2	restated	no	the chapter evaluates four models on one record with the home's tau, G and ln gamma; marked
@@ -40,8 +38,6 @@ phase-contact	driving-force	driving-force	D1	debt	no	C747 P7: retitle by what is
 drying	moisture-content	moisture-content	D1	debt	no	C747 X1: retitle by what is local when the chapter is next edited; the section is the moisture variable X of the drying curve (the dry basis, the wet basis and their conversion), the explanation that drying-balance step 1 now homes; C720 folds it
 breakthrough	adsorption-isotherm	adsorption-isotherm	D1	debt	no	C747 X1: retitle by what is local when the chapter is next edited; the section is the isotherm record and the competitive form the bed integrator uses, the concept adsorption-operation step 2 now homes
 lub-scaleup	stoichiometric-time	stoichiometric-time	D1	debt	no	C747 X1: retitle by what is local when the chapter is next edited; the section evaluates t_st on sampled curves (area above the curve), the concept adsorption-operation step 6 now homes
-dryer-diagnosis	moisture-specifications-and-their-basis	moisture-content	D2	restated	no	the section restates the conversion between the wet basis w and the dry basis X (w = 0.5 is X = 1) to show why a specification without its basis is incomplete; marked (C747 X1)
-dryer-diagnosis	moisture-specifications-and-their-basis	dry-basis	D2	restated	no	the section computes the water removed from the dry-basis variable X of the home; marked (C747 X1)
 levenspiel	reactor-volume-as-an-area	plug-flow-reactor	D2	restated	no	the formula V = F_A0 integral dX/(-r_A) stays: the chapter's area IS that integral (the home derives it, step 5 of reactor-balances); the slice balance and the definition of conversion are deleted and the body marks the home (C720 F5d)
 adsorption-operation	the-system-and-the-solute-balance	mole-ratio	D1	other-sense	yes	the title equals the title of the home SECTION (phase-contact step 1), not the concept's name: the section writes the balance of a fluid and a solid in c and q and uses no mole ratio (C720 8.9)
 four-ways-mixture	thermodynamic-consistency-of-the-measured-data	herington-area-test	D2	restated	no	the section states the area test as the engine's vleConsistency evaluates it (trapezoid over interior points, |D - J|) and the page's D and J are read against it; marked (C720 8.9)
@@ -53,7 +49,6 @@ heat-between-two-streams	integrated-forms-log-mean-difference-and-effectiveness	
 compressor-choice	duty-inlet-volume-flow-pressure-ratio-and-head	isentropic-temperature-exponent	D2	restated	yes	a is the first of the two exponents of the head the sheet prints per stage (m = a/eta_p); marked (C720 8.9)
 equilibrium-moisture	free-moisture	characteristic-drying-curve	D2	restated	no	the n = 1 solution X(t) of the falling rate is the curve the chapter's witness run is read against; marked (C720 8.9)
 dryer-diagnosis	time-limited-operation	spray-residence-time	D2	restated	no	t_res = H/v_p opens the particle-velocity relations (v_p, Stokes) the time-limited diagnosis evaluates; marked (C720 8.9)
-dryer-diagnosis	remedies-by-limit	characteristic-drying-curve	D2	restated	no	the step writes the rate law R = R_c f(Phi) of the home as the local rate of the dryer march it explains; marked (C720 8.9)
 adsorption-isotherms	concentration-and-loading	batch-solute-balance	D2	restated	yes	the flask balance gives each laboratory point q from c, the quantity the page's regression takes; marked (C720 8.9)
 one-flux-many-units	flux-laws-of-the-engine-s-unit-operations	linear-driving-force	D2	restated	yes	one row of the table of the engine's flux laws, with the three-resistance constant of the fixed bed; marked in the glossary (C720 8.9)
 tank-response	the-same-experiment-in-frequency	first-order-frequency-response	D2	restated	no	the amplitude ratio and phase at omega tau = 1 are the numbers the recorded engine run of the step is compared with; marked (C720 8.9)

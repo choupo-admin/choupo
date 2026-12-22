@@ -16,9 +16,9 @@ kpi     decanter01             P                300000           1e-4
 kpi     decanter01             T                340              1e-4
 kpi     decanter01             betaFraction     0.482555132153   1e-4
 kpi     decanter01             phaseSet         2                1e-4
-boundary global                 H_feeds_kW       -5622.99309743   1e-4
+boundary global                 H_feeds_kW       -5618.37631609   1e-4
 boundary global                 Q_boundary_kW    0                1e-4
-boundary global                 H_products_kW    -5622.99309743   1e-4
+boundary global                 H_products_kW    -5618.37631609   1e-4
 boundary global                 residual_kW      0                abs:0.001
 kpi     decanter01             F_vapor          0                1e-4
 boundary global                 noBoundary       false            exact

@@ -344,7 +344,9 @@ LAMBDA_PIN = {
     #  2026-12-19 (W1e): ethanol's bridge is its record's vaporisation datum,
     #  42460 J/mol in place of Watson's 42948.6: 40679.6 -> 40190.9, nearer the
     #  declared 38560 (the ideal gas lies above the real vapour besides).
-    "ethanol": (40190.3, 40191.5),
+    #  2026-12-22 (C536): the liquid Cp is Zabransky's correlation, so the leg
+    #  from 298.15 K to Tb moved: 40190.9 -> 39541.6, nearer 38560 again.
+    "ethanol": (39541.0, 39542.2),
     #  2026-11-16: water's Psat is the IAPWS equation, so its boiling point at the
     #  gate's pressure moved 372.45 -> 373.124 K and the surface's latent heat
     #  there from 41487.7 to 41460.0 J/mol (Watson's slope over 0.67 K).

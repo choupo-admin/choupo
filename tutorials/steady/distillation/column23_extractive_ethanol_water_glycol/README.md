@@ -36,7 +36,7 @@ pair would move the solvent flow the purity needs, not the qualitative lesson.
 **Which energy model the columns use.** Both columns run `model fullMESH`, the
 rigorous Naphtali-Sandholm MESH: a stage energy balance is solved, so the
 vapour and liquid traffic are energy-consistent and the reboiler duty
-(2850.48 kW; recovery column 780.35 kW) equals the reboiler's own envelope on
+(2816.80<!--golden: kpi extractiveColumn Q_reboiler_kW--> kW; recovery column 779.21<!--golden: kpi recoveryColumn Q_reboiler_kW--> kW) equals the reboiler's own envelope on
 the solver's stage traffic to 2e-10 kW. The constant-molar-overflow (CMO)
 model, which this case used before, gave 2878.28 kW on the water and ethanol records of that day, on which the MESH gave 2878.78 kW: right to 0.02 %, because
 its plug is the column's overall first law minus the condenser duty. What CMO
@@ -50,6 +50,12 @@ this system (|F| = 2.4), so the run takes the announced thermodynamic-profile
 retry under `fullMESH` too (Theory Guide, `sec:column-thermo-seed`), and the
 CMO phase converges in 6-7 iterations, the full MESH in 4. A full MESH that
 does stall now stops in seconds, naming the stage and the equation kind.
+
+**The trace of ethanol in the recovered glycol.** The recovery column strips
+ethanol to a mole fraction of about 5e-16. That number is zero for every
+purpose (one molecule in 2e15) and follows the last digits of the stage
+traffic, so its reference row carries an absolute band, 1e-12, instead of a
+relative one: the row still fails if ethanol really appears in the glycol.
 
 ## The ternary map (`system/postDict`, C542)
 

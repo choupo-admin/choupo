@@ -16,14 +16,14 @@
 
   There is still NO dH_rxn source: on the elements datum the heat of reaction is
   already inside H.  What the jacket does is remove heat, so the outlet settles
-  at 338.9 K -- BELOW the 350 K feed, because the reaction (dH_rxn about
+  at 339.9 K -- BELOW the 350 K feed, because the reaction (dH_rxn about
   -3.0 kJ/mol after the acetic-acid correction, docs/design/acetic-acid-latent-heat-closure.md)
   releases far less heat than the 25 W/K jacket takes from a stream 30 K above
   the coolant.  (Before the correction the reaction heated the contents to
   394 K against a 454 K adiabatic limit; that was the wrong exotherm.)
 
   Check it by hand from the printed KPIs:  Q_kW should equal UA (T_c - T_out),
-  and it is NEGATIVE -- heat leaves the reactor (-0.473 kW).  The scan finds
+  and it is NEGATIVE -- heat leaves the reactor (-0.497 kW).  The scan finds
   ONE steady state.  Nothing here is switched on by a flag; it is the same one
   equation in T, with one more term.
 

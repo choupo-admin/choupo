@@ -21,11 +21,29 @@ export interface Parts {
   mesh(g: T.BufferGeometry, m: T.Material, x?: number, y?: number, z?: number, shadow?: boolean): T.Mesh;
 }
 
-export function makeParts(kit: Kit): Parts {
+/** The render order of an object that must stay drawn in the schematic view: above the backdrop (-1) and the glass (3-15). */
+export const OVERLAY_ORDER = 20;
+
+/**
+ *  `overlay: true` keeps what `addOpaque` adds VISIBLE in the schematic view.  The schematic backdrop is a transparent quad
+ *  drawn with no depth test after every opaque object, so an opaque mesh (a thermometer, a dial, an arrow, a pipe) is painted
+ *  over and "fades away" (heat pump, 2026-12-21).  With `overlay` every mesh added is marked transparent at opacity 1 and
+ *  given a render order after the backdrop: the same pixels in the other views, drawn on top of the paper in the schematic.
+ */
+export function makeParts(kit: Kit, opts: { overlay?: boolean } = {}): Parts {
   const { THREE: T3 } = kit;
   const objs: T.Object3D[] = [], disposables: Array<{ dispose(): void }> = [];
   const keep = <X extends { dispose(): void }>(x: X) => (disposables.push(x), x);
-  const addOpaque = <O extends T.Object3D>(o: O): O => { kit.scene.add(o); objs.push(o); return o; };
+  const addOpaque = <O extends T.Object3D>(o: O): O => {
+    kit.scene.add(o); objs.push(o);
+    if (opts.overlay) o.traverse((c) => {
+      const m = c as T.Mesh;
+      if (!m.isMesh) return;
+      m.renderOrder = Math.max(m.renderOrder, OVERLAY_ORDER);
+      for (const mat of Array.isArray(m.material) ? m.material : [m.material]) { mat.transparent = true; mat.needsUpdate = true; }
+    });
+    return o;
+  };
   const mesh = (g: T.BufferGeometry, m: T.Material, x = 0, y = 0, z = 0, shadow = true) => {
     const o = new T3.Mesh(keep(g), m); o.position.set(x, y, z); o.castShadow = shadow; o.receiveShadow = true; return o;
   };
@@ -117,4 +135,21 @@ export function buildThermometer(kit: Kit, P: Parts, s: ThermoSpec): (frac: numb
     const hf = 0.012 + Math.min(1, Math.max(0, frac)) * s.len;
     column.scale.set(1, hf, 1); column.position.y = s.bulbY + hf / 2;
   };
+}
+
+/** A label plane facing +z that redraws its canvas only when its text changes (the setter returns the plane). */
+export function buildLabel(kit: Kit, P: Parts, x: number, y: number, w: number, z = 0.03): { plane: T.Mesh; set(text: string): void } {
+  const { THREE: T3 } = kit;
+  const cv = document.createElement("canvas"); cv.width = 512; cv.height = Math.round(512 * 0.17);
+  const tex = P.keep(new T3.CanvasTexture(cv)); tex.colorSpace = T3.SRGBColorSpace;
+  const m = P.keep(new T3.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true }));
+  const plane = P.mesh(new T3.PlaneGeometry(w, w * 0.17), m, x, y, z, false); P.addOpaque(plane);
+  let last = "";
+  return { plane, set(text: string) {
+    if (text === last) return; last = text;
+    const g = cv.getContext("2d")!; g.clearRect(0, 0, cv.width, cv.height);
+    g.fillStyle = css(T3, 0xf4f2ec); g.globalAlpha = 0.85; g.fillRect(0, 0, cv.width, cv.height); g.globalAlpha = 1;
+    g.fillStyle = css(T3, 0x1b2430); g.font = "700 40px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, cv.width / 2, cv.height / 2);
+    tex.needsUpdate = true;
+  } };
 }

@@ -47,7 +47,7 @@ import { applyDictOverride, methodCase } from "../src/case/methodRun.js";
 import { RC_LIMITS, RC_OPENING, RC_PROBLEMS, RC_QUIZ, RC_STEPS } from "../src/ui/methods/reboilerCondenserChoiceLesson.js";
 import { REBOILER_KNOBS, ReboilerCondenserChoiceTool, liveOverrides, reboilerBlocks } from "../src/ui/methods/ReboilerCondenserChoiceTool.js";
 import {
-  DP_TERMS, HEATING_WORDS, REBOILER_RUNS, SHARED_CONDENSER, SHARED_KPIS, caseName, cornerFor, gc, gk, gv,
+  DP_TERMS, scanRows, HEATING_WORDS, REBOILER_RUNS, SHARED_CONDENSER, SHARED_KPIS, caseName, cornerFor, gc, gk, gv,
   kettleBasisSentence, noWeepPressureRange, pressureBalance, problemSolutions, reboilerDecisionRows, condenserDecisionRows, condenserWarnings, condenserStopSentence, readLive, stopSentence, rv, run, sizingRow, stepRows, extrapolatedCost,
 } from "../src/ui/methods/reboilerCondenserChoiceFacts.js";
 
@@ -234,6 +234,11 @@ describe("(g) the wiring and the rendered page", () => {
     expect(html).toContain('data-card="live"');
     expect(html).toContain("data-scan");
     expect(html).toContain('data-extrapolated');
+    // the chart of area against the log-mean difference: one marker per recorded run and route, the refused ones open on the axis
+    expect(html).toContain('data-chart="area-vs-lmtd"');
+    const rows = scanRows();
+    expect(html.match(/data-point="(kettle|thermosiphon)-/g)!.length).toBe(rows.filter((r) => !r.kSentence).length + rows.filter((r) => !r.tSentence).length);
+    expect(html.match(/data-gap="(kettle|thermosiphon)-/g)!.length).toBe(rows.filter((r) => r.kSentence).length + rows.filter((r) => r.tSentence).length);
     expect(h).toContain("the reboiler it did not size");
     expect(html).toContain('data-decision="reboiler"'); expect(html).toContain('data-decision="condenser"');
     expect(html.split("data-problem-solution").length - 1).toBe(3);

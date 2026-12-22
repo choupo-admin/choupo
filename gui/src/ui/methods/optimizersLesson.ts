@@ -215,7 +215,7 @@ export const CITATIONS: readonly Citation[] = [
     says: "an ordinary column of the posed problem: its reflux and each feed on a declared candidate stage" },
   { id: "relaxBounds", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1364, contains: "The relaxed value bounds nothing unless",
     says: "the run prints that the gap is no bound unless the relaxation found its global minimum" },
-  { id: "stageCountRead", file: "src/unitOperations/distillation/DistillationColumn.cpp", line: 613, contains: 'static_cast<int>(operDict->lookupScalar("nStages"))',
+  { id: "stageCountRead", file: "src/unitOperations/distillation/DistillationColumn.cpp", line: 614, contains: 'static_cast<int>(operDict->lookupScalar("nStages"))',
     says: "the stage count is read as a number and its whole part kept" },
   { id: "optim11", file: "tutorials/steady/optimisation/optim11_mads_parallel_recycle/system/outerDict", line: 109, contains: "evaluationBlock  4;",
     says: "optim11 polls its ammonia loop in blocks of four, on four processes" },
@@ -281,7 +281,7 @@ export const SHADOW_CHECK = {
 export const DECISION_ROWS: readonly { id: string; problem: string; method: string; gives: string; check: string }[] = [
   { id: "smooth", problem: "Smooth and differentiable, with constraints (a design with a purity limit and a duty budget)",
     method: "SQP (method sqp; in the engine)",
-    gives: "The answer, the active constraints and a Lagrange multiplier on each: a shadow price. A KKT certificate with four numbers.",
+    gives: "The answer, the active constraints and a Lagrange multiplier on each: a shadow price. A KKT certificate with five numbers.",
     check: "The self-check line, the KKT block, and that the objective does not depend on a table or an integer the gradient cannot see." },
   { id: "integer", problem: "An integer decision (stages, a number of units) beside continuous ones",
     method: "Enumerate the integer, optimise the rest inside (integer true; in the engine)",
@@ -448,7 +448,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
       + "differences, builds a quadratic model of the cost (the Hessian of the Lagrangian, learnt by damped BFGS) and "
       + "a straight-line model of the limit, and solves that quadratic program for a step; the quadratic program is "
       + "the inner problem of the active-set QP chapter.  A merit function and a backtracking line search decide how "
-      + "far to go.  At the answer the limit is active and carries a Lagrange multiplier.  The multiplier is the "
+      + "far to go.  At the answer the limit is active and carries a Lagrange multiplier, and the optimum satisfies the {@kkt-conditions|KKT conditions} that step 27 states and the run's certificate checks.  The multiplier is the "
       + "rate at which the optimal cost rises as the limit is tightened, so that relaxing the limit by one unit gains "
       + "that much: a shadow price.  On the stepped landscape a finite-difference slope across a plateau is zero, the "
       + "quadratic program sees no reason to move the stage count, and the method reports a converged answer at the "
@@ -704,7 +704,7 @@ export const OPT_LIMITS: readonly LessonLimit[] = [
   { id: "multiplier", title: "Local meaning of a multiplier",
     defines: [
       { id: "lagrange-multiplier", name: "Lagrange multiplier",
-        terms: ["Lagrange multiplier", "Lagrange multipliers", "KKT multiplier", "KKT multipliers"] },
+        terms: ["Lagrange multiplier", "Lagrange multipliers", "KKT multiplier", "KKT multipliers", "shadow price", "shadow prices"] },
     ],
     body: "The Lagrange multiplier, the shadow price, is the slope of the optimal cost against the limit at the optimum found, for a small "
       + "move: when the limit moves a lot, the active set or the curvature changes and the price with it.  It is "
@@ -1067,7 +1067,7 @@ export const TRICKS: readonly Trick[] = [
   { n: 10, group: "relaxation", name: "Loose, then tight",
     plain: "The relaxed problem is solved twice: first with the purity as declared, then with the purity written on the vapour of the candidate stages weighted by the shares.",
     why: "On a fractional reflux distribution the declared purity is a weak bound: liquid returned below stage 1 lets the upper stages carry the distillate.  The tight row coincides with the loose one where the shares are integral.",
-    hides: "The tight step starts from the loose answer, so it inherits that answer's region.  On MT1 the loose step stopped above its tolerance and the tight step converged from the point it left.",
+    hides: "The tight step starts from the loose answer, so it inherits that answer's region.  On MT1 the loose step converged to a fractional answer and the tight step, started there, converged to another fractional one.",
     log: "The headers \"---- LOOSE: the purity as declared ----\" and \"---- TIGHT: eq. 17 ----\", and for each step a line \"converged (E_0 = ... <= tol ...)\" with the iteration count.",
     cites: ["relaxLoose", "relaxTight"] },
   { n: 11, group: "relaxation", name: "Shares renormalised",
@@ -1079,7 +1079,7 @@ export const TRICKS: readonly Trick[] = [
   { n: 12, group: "relaxation", name: "What converged means for the interior point",
     plain: "A step is converged when its scaled KKT error E_0 is at most ipTol, and it stops after maxIter iterations whether converged or not.",
     why: "It is the test of Choupo-IP, the interior-point driver, used here unchanged.",
-    hides: "A step that ends without that line is not a solution: on MT1 the loose step ends with \"step too small\", above its tolerance, and the tight step converges.  How the scaling inside E_0 is chosen is not explained simply on this page.",
+    hides: "A step that ends without that line is not a solution: in the native run of optim13 the loose step ends with \"restoration failed\", just above its tolerance, and it is the ordinary columns around it that converge; on MT1 both steps converge.  How the scaling inside E_0 is chosen is not explained simply on this page.",
     log: "\"converged (E_0 = ... <= tol ...); n iterations\" per step, or \"iteration limit (iteration limit 100 reached with E_0 = ...)\" when the step stopped on maxIter; then the count of curvature updates, \"BFGS n updates, k damped, s skipped\" or \"row secants n updates, s skipped\".",
     cites: ["relaxTol", "relaxMaxIter", "ipLimit"] },
   { n: 13, group: "relaxation", name: "Ordinary columns around the answer, from two starts",

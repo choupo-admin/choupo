@@ -133,7 +133,7 @@ def published(case: Path):
     if not allocs:
         return set(), None
     keys = set()
-    for e in allocs:
+    for e, values in utility_rows.rows_of(allocs):
         #  THE GENERATOR'S RULES, from their ONE Python home
         #  (bin/curate/utility_rows.py, 2026-10-05) -- a gate that derives
         #  its keys differently from the writer measures the difference
@@ -149,7 +149,7 @@ def published(case: Path):
         unit = e.get("unit")
         if not unit:
             continue
-        for k in utility_rows.row_values(e):
+        for k in values:
             parts = k.split(".")
             keys.add((unit, parts[0], ".".join(parts[1:-1]), parts[-1]))
     return keys, None

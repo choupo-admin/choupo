@@ -101,7 +101,10 @@ export const COLD_STEPS: readonly LessonStep[] = [
       + "pressure, which takes heat.  The comparison is of equal masses; a real absorption machine pumps a solution of "
       + "several times the mass of the refrigerant, so the saving the table shows is the upper end of what the idea offers.  "
       + "The run's {@vapour-compression-cycle|vapour-compression} loop is that of the heat-pump chapter, on water, and "
-      + "its first law closes in the same way.",
+      + "its first law closes in the same way.  Water is the {@refrigerant|refrigerant} of this machine, a "
+      + "{@natural-refrigerant|natural refrigerant} that is not a fluorinated gas, so the European rules on the "
+      + "{@global-warming-potential|global warming potential} of fluorinated gases do not restrict it; the absorption pairs of the next step "
+      + "use fluids of the same kind.  The dated reading of those rules is in the steps \"Which fluid may be used\" of the heat-pump chapter.",
     formula: String.raw`\dot W_\mathrm{pump} = \dot V\,\Delta P / \eta, \qquad \dot W_\mathrm{comp} = \dot m\,(h_\mathrm{out} - h_\mathrm{in})`,
     where: [
       { sym: "\\dot W_\\mathrm{pump}", means: "Shaft power of the liquid pump (engine kpi of the pump).", unit: "W" },
@@ -112,6 +115,8 @@ export const COLD_STEPS: readonly LessonStep[] = [
       { sym: "\\dot m", means: "Mass flow of the refrigerant.", unit: "kg/s" },
       { sym: "h_\\mathrm{in}, h_\\mathrm{out}", means: "Specific enthalpy of the vapour entering and leaving the compressor.", unit: "kJ/kg" },
     ],
+    leadsTo: { tool: "heat-pump-cycle", toolLabel: "How a heat pump works", stepTitle: "Why the law looks at the molecule: global warming potential",
+      body: "That chapter reads the law on working fluids as a dated reading: the potentials, the quota, the prohibitions by type of equipment, flammable fluids and what is still moving." },
     note: "The two rows come from one run: the loop and the open pump line share the case, the mass flow and the two pressures.",
   },
   {

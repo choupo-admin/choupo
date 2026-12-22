@@ -67,9 +67,21 @@ idealGasHeatCapacity
 
 liquidHeatCapacity
 {
-    model         polynomial;
-    coefficients  (177.0);          // ~177 J/(mol·K) average near 25 °C
-    Trange        (280  390);
+    model         NASA7;
+    // Cp/R = a1 + a2 T + a3 T^2 + a4 T^3, Zabransky RECOMMENDED (provenance.liquidHeatCapacity)
+    // Supplement II (2010), "Parameters of cubic spline polynomials (42.13.3)", p. 013103-213, type p:
+    //   188.2-310.0 K (II):  A1 = 1.450 02+1, A2 = 2.954 83,    A3 = -2.45761,  A4 = 7.480 81-1
+    //   310.0-390.0 K (III): A1 = 1.839 00+2, A2 = -1.609 80+2, A3 = 5.042 46+1, A4 = -4.938 18
+    // The third segment, 390.0-466.6 K (V), is not carried: Tb (390.81 K) lies 0.81 K past
+    // the second, which the engine announces as an extrapolation of a C2-continuous spline.
+    // NASA7 holds two cubic segments of the spline in Cp/R; a_k = A_k / 100^(k-1), exact, a5 = 0.
+    // The engine multiplies by its R (8.314462618), the review's is 8.31451: 6 ppm, far
+    // inside the uncertainty level, so the printed A's are kept unscaled.
+    low      ( 14.5002   0.0295483  -2.45761e-4    7.48081e-7   0 );
+    high     ( 183.900  -1.60980     5.04246e-3   -4.93818e-6   0 );
+    Tlow     188.2;
+    Tcommon  310.0;
+    Thigh    390.0;
 }
 
 uniquac
@@ -154,6 +166,18 @@ hansen
 
 provenance
 {
+    liquidHeatCapacity
+    {
+        origin        literature;
+        method        "Zabransky et al. recommended isobaric heat capacity, two segments of their cubic spline (Eq. 19, C/R = sum_j A(j+1) (T/100)^j): 188.2-310.0 K A1 = 1.45002e1, A2 = 2.95483, A3 = -2.45761, A4 = 7.48081e-1; 310.0-390.0 K A1 = 1.83900e2, A2 = -1.60980e2, A3 = 5.04246e1, A4 = -4.93818; held as the engine's NASA7 form in Cp/R with a_k = A_k / 100^(k-1); the third segment (390.0-466.6 K, level V) is not carried, Tb lies 0.81 K beyond 390.0 K (DEV.md 4c C536)";
+        source        "Zabransky, M.; Ruzicka, V.; Domalski, E.S.; et al. Heat Capacity of Liquids: Critical Review and Recommended Values. Supplement II. J. Phys. Chem. Ref. Data 39 (2010) 013103, Table 42.13.3 (parameters of cubic spline polynomials, type p), p. 013103-213";
+        doi           "10.1063/1.3182831";
+        uncertainty   "level II (below 0.3 %) over 188.2-310.0 K and III (below 0.5 %) over 310.0-390.0 K, the evaluators' assignment";
+        transcribedBy "hand-transcribed from the PDF and read back against the page image (C536, 2026-12-21)";
+        reviewStatus  interim;
+        review        { by none; }
+        reviewReason  "transcribed by a model from the review's parameter table and read back once against the page image; not yet read back by a human";
+    }
     hansen
     {
         origin        literature;

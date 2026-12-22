@@ -21,7 +21,8 @@
     cycle_states   the four states of the cycle: T, P, vapour fraction
     cycle_devices  what each device did: the two saturation temperatures,
                    the compressor outlet real and isentropic, the vapour
-                   fraction after the valve, the entropy generated
+                   fraction after the valve (the entropy made by the
+                   compressor is read from the second-law ledger only)
 
   The specific enthalpy and entropy of the four states and the exergy
   destroyed per device are NOT view sources (a stream publishes T, P, F and
@@ -90,7 +91,6 @@ views
             { name T_out;           label "compressor outlet";         unit "K"; }
             { name T_out_isen;      label "isentropic outlet";         unit "K"; }
             { name vf_valve;        label "vapour fraction after the valve"; unit "-"; }
-            { name dS_gen;          label "entropy generated in the compressor"; unit "W/K"; }
         );
         rows
         (
@@ -104,7 +104,6 @@ views
                     T_out         { unitOp compressor;     key T_out; }
                     T_out_isen    { unitOp compressor;     key T_out_isen; }
                     vf_valve      { unitOp expansionValve; key vf; }
-                    dS_gen        { unitOp compressor;     key dS_gen; }
                 }
             }
         );

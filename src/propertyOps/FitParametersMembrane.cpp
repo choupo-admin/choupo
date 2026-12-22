@@ -656,6 +656,7 @@ int FitParameters::runMembraneFit(const DictPtr& dict, const ThermoPackage& ther
     {
         auto os = res->subDict("osmotic");
         osm = OsmoticModel::New(os->lookupWordOrDefault("model", "vanHoff"));
+        osm->setLocus(site);
         osm->readParameters(os);
     }
     else
