@@ -23824,24 +23824,30 @@ do not depend on the multipliers, so a change of $\lambda$ between iterations do
 secant, as it does for one BFGS on $\nabla_x\mathcal L$.  $W$ may be indefinite; the inertia
 correction of the interior-point method handles it.  The default stays \code{bfgs}.  Measured
 on the two small witnesses below with \code{rowSecant}: the same column in both;
-\code{optim13} 22 iterations against 33, \code{optim15} 16 and 11 (loose, tight) against 15
-and 13.  It is not the default because it has been measured on three cases only.
+\code{optim13} converges in 19 iterations where the damped BFGS stops short of the tolerance after
+37, \code{optim15} takes 15 and 11 (loose, tight) against 15 and 13.  It is not the default because it has been measured on three cases only.
 
 \paragraph{Measured (benzene/toluene, Biegler, Grossmann and Westerberg 1997, Table 17.4).}\cite{BieglerGrossmannWesterberg1997}
 Eight stages, feed 70/30 kmol/h at its bubble point at 1.12~bar over stages 2--7, maximise
-$P_1 - 50R$ with $x_{D,\text{benzene}}\ge 0.95$: $R=0.92870$, $D=59.356$~kmol/h, objective
-$12.9205$, the feed on stage 5 (book tray 4), integral to $2\cdot10^{-6}$, in 32 iterations and
-33 column solves, none failed; the book prints $r=0.925$, $P_1=59.396$, $13.144$ (a comparison,
-not a test: an ideal package with its own vapour pressures and one pressure).  The audit:
-$\varepsilon_L/s_d = 2.1\cdot10^{-7}$ ($s_d=1$, $\lambda_{x}=793$); the first Richardson level
-alone gave $2.5\cdot10^{-4}$, the reference's own truncation, which the second level removes.
+$P_1 - 50R$ with $x_{D,\text{benzene}}\ge 0.95$: $R=0.92631$, $D=59.412$~kmol/h, objective
+$13.0967$, the feed on stage 5 (book tray 4), integral to $2\cdot10^{-6}$; the book prints
+$r=0.925$, $P_1=59.396$, $13.144$ (a comparison, not a test: an ideal package with its own vapour
+pressures and one pressure).  With the damped BFGS, the case as shipped, the loose step does NOT
+reach \code{ipTol}: after 37 iterations and 96 column solves, none failed, the line search finds no
+acceptable step at a feasible point and the run prints ``restoration failed''; the smallest $E_0$ it
+printed is $1.3\cdot10^{-5}$, the last $1.8\cdot10^{-4}$.  With \code{rowSecant} the step
+converges to the same feed stage and an objective $6\cdot10^{-6}$ lower ($E_0=1.8\cdot10^{-6}$, 19
+iterations, 20 column solves).  The audit at the point where the shipped step stopped:
+$\varepsilon_L/s_d = 3.6\cdot10^{-7}$ ($s_d=1$, $\lambda_{x}=792$); the reference's own error
+estimate, the first Richardson level against the second, is $6.3\cdot10^{-5}$ in the same sum.
 With the reflux over stages 1--3 and a cost of 10 per active stage, the loose answer is
-fractional ($c=(0.408, 0.592, 0)$, $N_{\text{active}}=7.408$, objective $-65.251$) and the tight
-one integral ($c$ on stage 2, the feed on stage 6, $N_{\text{active}}=7$, objective $-66.799$);
-$\varepsilon_L/s_d$ was $7\cdot10^{-8}$ to $10^{-6}$ over the variants, so \code{ipTol}
-$=10^{-5}$ is kept.  Identity (pass/fail): the eight-stage column at the integer vertex (reflux
+fractional ($c=(0.399, 0.601, 0)$, $N_{\text{active}}=7.399$, objective $-65.039$) and the tight
+one integral ($c$ on stage 2, the feed on stage 6, $N_{\text{active}}=7$, objective $-66.594$);
+both converge.  $\varepsilon_L/s_d$ is $2.1\cdot10^{-7}$ (loose) and $3.1\cdot10^{-7}$ (tight), so
+\code{ipTol} $=10^{-5}$ is kept.  Identity (pass/fail): the eight-stage column at the integer vertex (reflux
 on stage 2, feed on stage 6) equals the ordinary seven-stage column with the feed on stage 5 to
-the twelve printed digits in flows, $T$, $H$ and duties, $10^{-12}$ in the mole fractions; the
+the twelve printed digits in flows and $T$, to one unit of the twelfth in $H$ and duties, and to
+$2\cdot10^{-12}$ in the mole fractions (at the case's own $R=0.9$, $D=55$~kmol/h); the
 view's objective equals the run's publication.
 
 \paragraph{The neighbourhood of ordinary columns.}\label{sec:column-relaxation-neighbourhood}
@@ -23890,13 +23896,14 @@ takes a few tens.
 
 \paragraph{Measured neighbourhoods.}  Biegler's problem (above): the stage count is the case's
 (no reflux shares), so the 7- and 9-stage rows are listed and not run; of the three feed
-positions at 8 stages the best is the relaxed one, stage 5 ($b=4$), objective $12.920519$ from
-both starts, against the relaxed $12.920514$: gap $-5.2\cdot10^{-6}$, inside \code{ipTol}.
-Feed on stage 4: $12.371$; on stage 6: $8.097$.  With the reflux over stages 1--3 and a cost
-of 10 per active stage: counts 6, 7, 8 each with three feed positions, 18 runs and 534 column
+positions at 8 stages the best is the relaxed one, stage 5 ($b=4$), objective $13.096726$ from
+both starts, each converged, against $13.096721$ at the point where the relaxed step stopped: gap
+$-5.2\cdot10^{-6}$.
+Feed on stage 4: $12.608$; on stage 6: $8.286$.  With the reflux over stages 1--3 and a cost
+of 10 per active stage: counts 6, 7, 8 each with three feed positions, 18 runs and 538 column
 solves; every 6-stage column is infeasible (the IP stops locally infeasible at $R=0.95$, the
-bound), the best is 7 stages with the feed on stage 5 ($b=3$), objective $-66.798867$, against
-the relaxed $-66.798886$: gap $-1.8\cdot10^{-5}$; next 8 stages feed on stage 5, $-67.079$.  No
+bound), the best is 7 stages with the feed on stage 5 ($b=3$), objective $-66.593929$, against
+the relaxed $-66.593948$: gap $-1.8\cdot10^{-5}$; next 8 stages feed on stage 5, $-66.903$.  No
 row showed two steady states.  Replay: fingerprint equal to its row in both; for the 7-stage
 winner (start B) a plain case written by hand with the row's $R$ and $D$ to every printed digit
 gives a \code{converged/} identical file by file (md5) to the replay's.
@@ -23909,22 +23916,23 @@ goldens pin ``unchanged'', not ``right''.
 \emph{\code{optim13\_column\_relaxation\_biegler}} (Biegler, Grossmann and Westerberg 1997,
 Table~17.4, data p.~589, results p.~590).  The book runs four tray pressures (1.05--1.20~bar)
 and its own vapour pressures; the case one declared pressure on the catalogue's Antoine fits.
-The size of that difference is the same case at the two ends of the book's pressure range:
+The size of that difference is the same case at the two ends of the book's pressure range, only the
+column pressure changed and the feed kept at its declared state (the best ordinary column of each run):
 \begin{center}\small
 \begin{tabular}{lcccc}
 \hline
  & book & 1.05 bar & 1.12 bar & 1.20 bar\\
 \hline
-objective $P_1-50r$ & 13.144 & 13.8351 & 12.9436 & 11.9676\\
-$r$ & 0.925 & 0.91601 & 0.92836 & 0.94186\\
-$P_1$ [kmol/h] & 59.396 & 59.636 & 59.361 & 59.060\\
+objective $P_1-50r$ & 13.144 & 13.9522 & 13.0967 & 12.1621\\
+$r$ & 0.925 & 0.91468 & 0.92631 & 0.93898\\
+$P_1$ [kmol/h] & 59.396 & 59.686 & 59.412 & 59.111\\
 feed (book tray) & 4 & 4 & 4 & 4\\
-feed on stage 4 / stage 6 & -- & 13.720 / 8.993 & 12.404 / 8.121 & 10.687 / 7.170\\
+feed on stage 4 / stage 6 & -- & 13.838 / 9.129 & 12.608 / 8.286 & 11.037 / 7.366\\
 \hline
 \end{tabular}
 \end{center}
 The book's objective lies inside the band; the feed tray agrees at every pressure, but its margin
-over the next candidate (0.12 at 1.05~bar) is smaller than the band (1.87), so it is reported as a
+over the next candidate (0.11 at 1.05~bar) is smaller than the band (1.79), so it is reported as a
 comparison, not a check.
 
 \emph{\code{optim15\_column\_relaxation\_optim06\_twin}}: \code{optim06}'s question (how many
@@ -23938,10 +23946,10 @@ enumeration of \code{optim06} run on the same model and objective:
 $N$ & enumeration (SQP per $N$) & relaxation and neighbourhood\\
 \hline
 8--11 & $R\le6$ cannot reach 0.98 & --\\
-12 & 1908.90 kW, $R=4.789898$ & --\\
-13 & 1431.45 kW, $R=3.705303$ (feed 8 from the top) & 1332.30 kW, $R=3.48007$ (feed 7 from the top)\\
-14 & 1190.132 kW, $R=3.157104$, best & 1190.132 kW, $R=3.157104$, best\\
-simulator passes & 129 & 72\\
+12 & 1868.22 kW, $R=4.735580$ & --\\
+13 & 1402.44 kW, $R=3.664137$ (feed 8 from the top) & 1307.37 kW, $R=3.44545$ (feed 7 from the top)\\
+14 & 1167.199 kW, $R=3.123023$, best & 1167.199 kW, $R=3.123023$, best\\
+simulator passes & 128 & 72\\
 \hline
 \end{tabular}
 \end{center}
@@ -23960,28 +23968,28 @@ with \code{hessian rowSecant} and \code{maxIter 500}.
 \hline
  & paper & Choupo & paper's design in Choupo's model\\
 \hline
-relaxed NLP (paper's form) & 18.647, fractional & 26.643, fractional, $N^*=25.64$ & --\\
+relaxed NLP (paper's form) & 18.647, fractional & 26.540, fractional, $N^*=25.54$ & --\\
 active stages & 30 & 26 & 30 (fixed)\\
 feeds (from the bottom) & 12, 19 & 11, 15 & 12, 19 (fixed)\\
-$r$ & 1.646 & 1.9076 & 1.6272\\
-objective (paper's form) & 30.646 & 26.908 & 30.627\\
+$r$ & 1.646 & 1.8902 & 1.6204\\
+objective (paper's form) & 30.646 & 26.890 & 30.620\\
 distillate [kmol/h] & 34.97 & 34.970 & 34.970\\
 \hline
 \end{tabular}
 \end{center}
-The loose step stops with ``step too small'' at a KKT error of $1.5\cdot10^{-4}$ after 140
-iterations, above the tolerance.  The tight step converges ($E_0=9.6\cdot10^{-6}$, 193
-iterations, 205 column solves, $\mu$ from $10^{-1}$ to $1.8\cdot10^{-6}$); its answer is
-fractional (largest fractional share 0.36), so the integrality Kraemer reports for the tight
-step is not observed here.  With the damped BFGS neither step converged in 100 or in 300
-iterations and the best neighbour was a 36-stage column; that was a failure of the Hessian
+Both steps converge: the loose one with $E_0=4.3\cdot10^{-6}$ (182 iterations, 216 column solves),
+the tight one with $E_0=2.2\cdot10^{-6}$ (92 iterations, 110 column solves, $\mu$ from $10^{-1}$ to
+$1.8\cdot10^{-6}$).  The tight answer is
+fractional (largest fractional share 0.46), so the integrality Kraemer reports for the tight
+step is not observed here.  With the damped BFGS neither step converges, with \code{maxIter} 100 or 300, and
+the best neighbour is a 36-stage or a 35-stage column respectively; that is a failure of the Hessian
 approximation on this problem, not a property of the relaxation.  The neighbourhood is
 evaluated in the order 26, 25, 27, 24: the nine feed positions at 26 and at 27 stages are
 feasible, the nine at 25 stages are infeasible ($r$ at its bound 2), and the 24-stage rows are
-skipped under the assumption of the neighbourhood paragraph.  The run makes 13718 simulator
-passes, 12227 of them in the nine infeasible 25-stage rows and 1113 in the eighteen feasible
-ones; with the 24-stage rows run as well it made 55867.  The best column has 26 stages,
-feeds 11 and 15 from the bottom, $R=1.9076$; the gap to the relaxed value is $-0.265$.  The
+skipped under the assumption of the neighbourhood paragraph.  The run makes 24289 simulator
+passes, 22791 of them at the nine infeasible 25-stage positions and 1166 at the eighteen feasible
+ones.  The best column has 26 stages,
+feeds 11 and 15 from the bottom, $R=1.8902$; the gap to the relaxed value is $-0.350$.  The
 distillate equals the paper's, as the two purities and the feeds force it.
 
 The 26 stages against the paper's 30 are an answer to OUR model's problem, not a better answer
@@ -23989,19 +23997,20 @@ to the paper's.  Our model has one pressure, 1.2~bar, where the paper has four (
 1.25~bar), and the feed temperatures that the catalogue's vapour pressures give at the declared
 vapour fractions are 12 and 18~K below the paper's.  To size that difference, the paper's
 design (30 active stages, feeds 12 and 19 from the bottom) was run in our model as an ordinary
-column with $R$ and $D$ re-optimised: $R=1.6272$ against the paper's 1.646, a difference of
-0.019.  So at the paper's design the two models nearly agree, and inside our model that design
-costs 30.627 against 26.908.  With the feeds at 11 and 15 the least $R$ in our model is 1.6528,
-1.6895, 1.7402, 1.8104, 1.9076 for 30, 29, 28, 27, 26 stages: each stage removed costs less
+column with $R$ and $D$ re-optimised: $R=1.6204$ against the paper's 1.646, a difference of
+0.026.  So at the paper's design the two models nearly agree, and inside our model that design
+costs 30.620 against 26.890.  With the feeds at 11 and 15 the least $R$ in our model is 1.6312,
+1.6689, 1.7208, 1.7920, 1.8902 for 30, 29, 28, 27, 26 stages: each stage removed costs less
 than 0.1 in $R$ and saves 1, so the objective falls until the bound $r\le2$ stops it at 26.
 The model difference therefore does not explain the four stages inside our model.  Whether a
 column of fewer than 30 trays with $r\le2$ is feasible in the paper's model is not determined:
-the four pressures are not represented, and the margin at 26 stages (0.09 under the bound) is
+the four pressures are not represented, and the margin at 26 stages (0.11 under the bound) is
 small.  The 26-stage column is the best of the rows that were run; it is not shown to be the
 global optimum of our model either.
 
-\paragraph{What is and is not shown.}  Shown: the relaxed optimum is a KKT point of the
-relaxation to \code{ipTol}, with gradients audited against whole solves; the best ordinary
+\paragraph{What is and is not shown.}  Shown: where a step prints ``converged'', the relaxed optimum
+is a KKT point of the relaxation to \code{ipTol}, with gradients audited against whole solves (a step
+that prints another end, as \code{optim13}'s does, shows no such thing); the best ordinary
 column in the declared neighbourhood, from two starts.  Not shown: that the relaxed optimum is
 global, or that the best neighbour is the best integer design beyond the neighbourhood.  Refused by name: more than
 one unit, another column model, a postDict, side draws, an evaluation pool, integer variables,

@@ -41,8 +41,8 @@
   (v 0.1) and 372.324 K (v 0); the paper prints 411.459 and 390.387 K, which
   the catalogue's vapour pressures do not reproduce at those fractions.
 
-  WHAT THE RUN GIVES (hessian rowSecant).  The loose relaxed step stops just
-  above its tolerance; the tight step converges, with fractional shares.  The
+  WHAT THE RUN GIVES (hessian rowSecant).  The loose and the tight
+  relaxed step both converge, with fractional shares.  The
   ordinary columns around it are then solved: with 26<!--golden: kpi column01 nStages--> stages every feed
   position is feasible, with one stage fewer none is (r at its bound), and
   shorter columns are skipped under an assumption the log prints.  The best
@@ -60,7 +60,7 @@
 
   WHAT IS A CHECK (pass/fail): the replay equals its table row bit for bit.
   Everything else is a COMPARISON and the golden pins it UNCHANGED.  The run
-  takes about ten minutes (about 13700 column solves, most of them in the
+  takes ten to twenty minutes (about 24300 column solves, most of them in the
   nine infeasible 25-stage rows).
 \*---------------------------------------------------------------------------*/
 

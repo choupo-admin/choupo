@@ -467,8 +467,8 @@ options { maxIter 60; ipTol 1e-5; gradientAudit true; }
   that fails is a FAILED evaluation, printed.
 * `gradientAudit true`: at each optimum, every gradient entry against whole solves (forward
   differences at h, h/2, h/4, two Richardson levels); prints eps_L and eps_L / s_d (the IP's dual
-  scaling).  MEASURED (w2, Biegler 1997 Table 17.4): eps_L / s_d = 2.1e-7 loose; 7e-8 to 1e-6 on
-  the reflux-share variants; `ipTol 1e-5` kept (10x above the largest).
+  scaling).  MEASURED (w2, Biegler 1997 Table 17.4): eps_L / s_d = 3.6e-7 loose; 2.1e-7 and
+  3.1e-7 (loose, tight) with the reflux over 1..3; `ipTol 1e-5` kept (well above the largest).
 * Prints per iterate objective, E_0, nStagesActive, largest fractional share, cond(J_s), the
   constraint responses and the share strips; then the relaxed answer.  No global optimum is
   claimed.
@@ -488,19 +488,20 @@ options { maxIter 60; ipTol 1e-5; gradientAudit true; }
   enumerated" signed, never attributed.  Serial (no pool).  `reports/` csv gains `neighbour`,
   `best`, `gap` rows.
 * MEASURED (scratch): w2: 7/9-stage rows inadmissible (no reflux shares), best 8 stages feed
-  stage 5, 12.920519, gap -5.2e-6; reflux over 1..3 with a stage cost of 10: 18 runs, 534
-  solves, 6-stage columns infeasible, best 7 stages feed stage 5, -66.798867, gap -1.8e-5; no
+  stage 5, 13.096726, gap -5.2e-6; reflux over 1..3 with a stage cost of 10: 18 runs, 538
+  solves, 6-stage columns infeasible, best 7 stages feed stage 5, -66.593929, gap -1.8e-5; no
   two steady states; replay = row (fingerprint), and a hand-written plain case of the start-B
   winner gives `converged/` md5-identical to the replay's.
 * Theory Guide `sec:column-relaxation` (neighbourhood: `sec:column-relaxation-neighbourhood`; witnesses: `sec:column-relaxation-witnesses`).
 * TUTORIALS (C587 S-B4c), comparisons except the replay identity: `optim13_column_relaxation_biegler`
-  (Biegler 1997 Table 17.4; band at 1.05/1.12/1.20 bar 13.835/12.944/11.968 vs the book's 13.144;
-  feed tray 4 at all three), `optim15_column_relaxation_optim06_twin` (optim06's question on the
-  full MESH with Q_reboiler: same column as the enumeration, N 14, R 3.123023, 72 passes vs 129),
+  (Biegler 1997 Table 17.4; band at 1.05/1.12/1.20 bar, feed state kept, 13.952/13.097/12.162 vs the
+  book's 13.144; feed tray 4 at all three; the loose step prints `restoration failed` just above `ipTol`,
+  the ordinary columns converge), `optim15_column_relaxation_optim06_twin` (optim06's question on the
+  full MESH with Q_reboiler: same column as the enumeration, N 14, R 3.123023, 72 passes vs 128),
   `optim14_column_relaxation_mt1` (Viswanathan & Grossmann 1993 MT1, 39-stage superstructure: with
-  `options { hessian rowSecant; maxIter 500; }` the tight step converges, N* 25.64, fractional; best
+  `options { hessian rowSecant; maxIter 500; }` both steps converge, N* 25.54, fractional; best
   neighbour 26 stages, feeds 11/15 from the bottom, R 1.8902, vs the paper's 30 -- on a one-pressure
-  model, so not a better answer to the paper's problem; the paper's design in this model has R 1.627).
+  model, so not a better answer to the paper's problem; the paper's design in this model has R 1.620).
 * `options { hessian rowSecant; }` (columnRelaxation only, default `bfgs`): one SR1 secant per curved
   function (objective and each row), W = sigma H_f + sum lambda_k H_k (`src/solver/ip/RowSecant.H`,
   Theory Guide `sec:column-relaxation-row-secant`).
