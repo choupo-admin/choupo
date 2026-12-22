@@ -16,18 +16,17 @@ import type { Kit, KitScene } from "../../../glassLab/mountGlassLab.js";
 import type { RoomOptions } from "../../../glassLab/room.js";
 import type { ViewMode } from "../../../glassLab/modes.js";
 import type { TierName } from "../../../glassLab/quality.js";
-import { buildDial, buildLabel, buildThermometer, makeParts } from "../glass3dParts.js";
+import { buildDial, buildTag, buildThermometer, buildTintBody, declutterTags, makeParts } from "../glass3dParts.js";
 import { rampRgb } from "../sceneKit.js";
 import { SceneLayout } from "../SceneLayout.js";
-import { Text } from "@mantine/core";
 import {
-  HP_DRAW as D, HP_PIPES, HP_SCALES, arrowLabel, arrowWidth, bannerFor, beadCount, beadSpeed, condenserSlices, evaporatorSlices, gaugeAngle, instruments,
+  HP_DRAW as D, HP_PIPES, HP_SCALES, arrowLabel, arrowWidth, HP_BANNER, scaleFor, beadCount, beadSpeed, condenserSlices, evaporatorSlices, gaugeAngle, instruments,
   isentropicMark, mistCount, pathPoint, phaseOf, tintOf, type CardRow, type HpSceneState, type Organ,
 } from "./heatPumpScene.js";
 
 const SILENT = (): Record<string, never> => ({});
-export const HP_ROOM: RoomOptions = { benchY: 0, height: 2.2 };
-export const HP_CAMERA = { position: [0.08, 0.5, 1.95] as [number, number, number], target: [0.08, 0.47, 0] as [number, number, number], fov: 38, far: 30 };
+export const HP_ROOM: RoomOptions = { benchY: 0, height: 2.2, bench: "light" };
+export const HP_CAMERA = { position: [0.14, 0.62, 1.56] as [number, number, number], target: [0.14, 0.51, 0] as [number, number, number], fov: 38, far: 30, minAspect: 1.75 };
 export const HP_LIGHT = { position: [-1.0, 1.6, 1.8] as [number, number, number], target: [0, 0.4, 0] as [number, number, number], extent: 1.3 };
 
 interface Layer { set(s: HpSceneState, t: number): void; dispose(): void }
@@ -39,12 +38,9 @@ function makeLayer(kit: Kit): Layer {
   //  overlay: the thermometers, dials, valve, caps and arrows stay drawn in the schematic view (they were painted over by its backdrop)
   const P = makeParts(wrapped, { overlay: true });
   const steel = M.steel();
-  const liquidMats: { m: T.MeshPhysicalMaterial; of: (s: HpSceneState) => number }[] = [];
-  const vapourMats: { m: T.MeshStandardMaterial; of: (s: HpSceneState) => number }[] = [];
-  const liquidMat = (of: (s: HpSceneState) => number) => { const m = M.liquid({ tint: kit.ramp(0.1) }); liquidMats.push({ m, of }); return m; };
-  const vapourMat = (of: (s: HpSceneState) => number) => {
-    const m = P.keep(new T3.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false, roughness: 0.4 })); vapourMats.push({ m, of }); return m;
-  };
+  const tints: { body: ReturnType<typeof buildTintBody>; of: (s: HpSceneState) => number }[] = [];
+  const tintMat = (opacity: number) => (of: (s: HpSceneState) => number) => { const body = buildTintBody(kit, P, opacity); tints.push({ body, of }); return body.material; };
+  const liquidMat = tintMat(0.92), vapourMat = tintMat(0.38);
   const along = (a: readonly [number, number], b: readonly [number, number], r: number, mat: T.Material, see?: number): T.Mesh => {
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     const o = new T3.Mesh(P.keep(new T3.CylinderGeometry(r, r, len, 20)), mat);
@@ -121,11 +117,13 @@ function makeLayer(kit: Kit): Layer {
   const markGeo = P.keep(new T3.BoxGeometry(0.06, 0.004, 0.004));
   const mark = P.mesh(markGeo, P.keep(new T3.MeshBasicMaterial({ color: 0x0b7285, toneMapped: false })), 0.5, 0.7, -0.03, false); P.addOpaque(mark);
 
-  //  labels: a canvas plane that redraws only when its text changes
-  const label = (x: number, y: number, w: number) => buildLabel(wrapped, P, x, y, w);
-  const stateLab = [label(-0.5, 0.92, 0.3), label(-0.37, 0.41, 0.26), label(0.37, 0.41, 0.26), label(0.5, 0.92, 0.3)];
-  const isenLab = label(0.76, 0.8, 0.3);
-  const arrowQe = label(0.0, 0.03, 0.3), arrowQc = label(-0.25, 0.96, 0.3), arrowW = label(0.86, 0.55, 0.3);
+  //  labels of fixed screen size: the state at each thermometer, the dials, the energy arrows
+  const tag = (x: number, y: number) => buildTag(wrapped, P, { x, y, z: 0.03, fov: HP_CAMERA.fov });
+  const stateLab = [tag(-0.5, 0.93), tag(-0.37, 0.41), tag(0.37, 0.41), tag(0.5, 0.93)];
+  const isenLab = tag(0.68, 0.8);
+  const dialLab = [tag(0.05, 0.36), tag(0.25, 0.83)];
+  const arrowQe = tag(-0.05, 0.07), arrowQc = tag(-0.06, 0.93), arrowW = tag(0.86, 0.34);
+  const twoLines = (text: string): string => text.replace(/ (?=[\d.]+ (kW|K|bar)$)/, "\n");
 
   //  energy arrows: a shaft and a head of unit size, scaled to the width of ONE scale
   const arrow = (rot: number, x: number, y: number, color: number) => {
@@ -139,15 +137,12 @@ function makeLayer(kit: Kit): Layer {
   const arrQe = arrow(0, -0.25, 0.04, 0x2b6cb0), arrQc = arrow(0, -0.25, D.cond.y + D.cond.r + 0.02, 0xc0392b), arrWk = arrow(Math.PI / 2, 0.95, D.comp.y, 0x1b2430);
 
   const ramp = (x: number) => { const [r, g, b] = rampRgb(x); return new T3.Color().setRGB(r / 255, g / 255, b / 255, T3.SRGBColorSpace); };
-  const white = new T3.Color(1, 1, 1), tmp = new T3.Color();
   const { slices: N } = D;
   return {
     set(s, t) {
       evapNow = evaporatorSlices(s, N); condNow = condenserSlices(s, N);
       evap.update(evapNow); cond.update(condNow);
-      const aug = M.weights().augmented;
-      for (const { m, of } of liquidMats) { const c = ramp(of(s)); (m.userData.tint as T.Color).copy(c); m.emissive.copy(c).multiplyScalar(0.12); }
-      for (const { m, of } of vapourMats) { tmp.copy(white).lerp(ramp(of(s)), aug); m.color.copy(tmp); }
+      for (const { body, of } of tints) body.set(ramp(of(s)));
       M.setWeights(M.weights());
       //  the phase of each pipe from the engine's vapour fraction of its state
       for (const pc of pipeCores) {
@@ -166,18 +161,19 @@ function makeLayer(kit: Kit): Layer {
       mist.setCount(nm); mist.flush();
       rotor.rotation.x = t * 3.0;  //  ILLUSTRATIVE speed
       const ins = instruments(s);
-      ins.slice(0, 4).forEach((i, n) => { th[n]!(i.fraction); stateLab[n]!.set(`${n + 1}: ${phaseOf(s[`vf${n + 1}`]!)}, ${i.label}`); });
+      ins.slice(0, 4).forEach((i, n) => { th[n]!(i.fraction); stateLab[n]!.set(`${n + 1}: ${phaseOf(s[`vf${n + 1}`]!)}\n${i.label}`); });
       dialLow(ins[4]!.value); dialHigh(ins[5]!.value);
-      const im = isentropicMark(s); mark.position.y = 0.7 + 0.01 + im.fraction * D.thermoLen; isenLab.plane.position.y = mark.position.y; isenLab.set(im.label);
+      dialLab[0]!.set(`low side\n${ins[4]!.label}`); dialLab[1]!.set(`high side\n${ins[5]!.label}`);
+      const im = isentropicMark(s); mark.position.y = 0.7 + 0.01 + im.fraction * D.thermoLen; isenLab.sprite.position.y = mark.position.y; isenLab.set(twoLines(im.label));
       arrQe(arrowWidth(s.aQe!)); arrQc(arrowWidth(s.aQc!)); arrWk(arrowWidth(s.aW!));
-      arrowQe.set(arrowLabel("Qe", s)); arrowQc.set(arrowLabel("Qc", s)); arrowW.set(arrowLabel("W", s));
+      arrowQe.set(twoLines(arrowLabel("Qe", s))); arrowQc.set(twoLines(arrowLabel("Qc", s))); arrowW.set(twoLines(arrowLabel("W", s)));
+      declutterTags(kit, P);
     },
     dispose() {
       tracked.forEach((o) => kit.scene.remove(o));
       P.objs.forEach((o) => kit.scene.remove(o));
       beads.dispose(); mist.dispose();
       P.disposables.forEach((d) => d.dispose());
-      liquidMats.forEach(({ m }) => m.dispose());
     },
   };
 }
@@ -208,9 +204,9 @@ export default function HeatPump3D(p: HeatPump3DProps) {
   const onPick = (id: string) => { const o = ORGAN_IDS[id]; if (o && p.onPick) p.onPick(o); };
   return (
     <SceneLayout id="hp" build={build} state={p.state} room={HP_ROOM} camera={HP_CAMERA} light={HP_LIGHT} soundMap={SILENT}
-      title={p.title} rows={p.card.map((r) => ({ label: `${r.label} (${r.origin})`, value: r.value }))}
-      hint="click an organ to pick its card" banner={bannerFor(p.state)} onPick={onPick} fallback={p.fallback}
-      height={p.height} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
-      cardExtra={p.cardExtra ?? <Text size="xs" c="dimmed">tint: temperature, scaled to this run</Text>} />
+      title={p.title} rows={p.card} below
+      hint="click an organ to pick its card" banner={HP_BANNER} scales={[scaleFor(p.state)]} onPick={onPick} fallback={p.fallback}
+      height={p.height ?? 500} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
+      cardExtra={p.cardExtra} />
   );
 }

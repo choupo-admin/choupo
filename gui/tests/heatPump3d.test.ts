@@ -23,7 +23,7 @@ import {
   COMPRESSOR, CONDENSER, EVAPORATOR, STATES, VALVE, condenserZones, energy, evaporatorSuperheatShare, g4, g5, kpi, liquidVolumeShare, state,
 } from "../src/ui/methods/heatPumpCycleFacts.js";
 import {
-  HP_BANNER, HP_DRAW, HP_PIPES, HP_SCALES, arrowLabel, arrowWidth, badgeRows, bannerFor, beadCount, beadSpeed, condenserSlices, evaporatorSlices, gaugeAngle,
+  HP_BANNER, HP_DRAW, HP_PIPES, HP_SCALES, arrowLabel, arrowWidth, badgeRows, scaleFor, beadCount, beadSpeed, condenserSlices, evaporatorSlices, gaugeAngle,
   instruments, isentropicMark, mistCount, organCard, pathPoint, phaseOf, sceneState, thermoFraction, tintOf, ORGANS,
 } from "../src/ui/methods/experiments/heatPump3d/heatPumpScene.js";
 import HeatPump3D from "../src/ui/methods/experiments/heatPump3d/HeatPump3D.js";
@@ -196,12 +196,13 @@ describe("one quantity, one value; engine and drawing are named", () => {
     expect(organCard(CYCLE, DOME, "condenser").find((r) => r.label.startsWith("desuperheating"))!.origin).toBe("page");
     expect(organCard(CYCLE, DOME, "evaporator").find((r) => r.label === "duty")!.value).toBe(`${g4(energy(CYCLE).Qe)} kW`);
   });
-  it("the banner says what the engine computed and what is a drawing, with the run's tint range", () => {
+  it("the banner says what the engine computed and what is a drawing; the colour bar carries the run's tint range", () => {
     expect(HP_BANNER).toMatch(/computed by the engine/);
     expect(HP_BANNER).toMatch(/are a drawing, not to scale/);
     for (const w of ["tint", "phase", "vapour fraction", "duties", "pipes", "compressor's mechanism", "beads", "1 kg/s"]) expect(HP_BANNER).toContain(w);
-    const s = scene({ cycle: CYCLE, dome: DOME }), b = bannerFor(s);
-    expect(b).toContain(HP_BANNER); expect(b).toContain(`${Number(s.tLo!.toPrecision(4))} K to ${Number(s.tHi!.toPrecision(4))} K`);
+    const s = scene({ cycle: CYCLE, dome: DOME }), b = scaleFor(s);
+    expect(HP_BANNER.split(/\.\s+/).length).toBe(2);
+    expect([b.lo, b.hi]).toEqual([`${Number(s.tLo!.toPrecision(4))} K`, `${Number(s.tHi!.toPrecision(4))} K`]);
     expect(JSON.stringify(Object.values(HP_SCALES))).toBeTruthy();
   });
   it("the card is a sibling BESIDE the scene; no WebGL2 gives the consumer's fallback", () => {

@@ -13,7 +13,7 @@
  *  ILLUSTRATIVE: the scales and the tint ramp, the taper of the casing, the
  *  number, the shape and the speed of the blades, the width given to a stage.
  */
-import { RAMP_STOPS, clamp01, lightness, rampRgb, rangeBanner, tintPosition } from "../sceneKit.js";
+import { RAMP_STOPS, clamp01, lightness, rampRgb, tintPosition } from "../sceneKit.js";
 import { chooseView } from "../../../glassLab/webglProbe.js";
 import type { RunRow, Station } from "../../machineStagesFacts.js";
 
@@ -29,15 +29,12 @@ export const P_MAX_BAR = 20;
 export const GAUGE_ARC = { from: -0.75 * Math.PI, to: 0.75 * Math.PI } as const;
 /** Geometry, metres, bench at y = 0: the machine lies along x at height axisY, over a length `len`. */
 export const STAGES_DRAW = {
-  axisY: 0.12, len: 1.0, hubR: 0.03, rSmall: 0.06, rLarge: 0.11, wall: 0.006, gap: 0.1, blades: 18,
-  rowThick: 0.004, dialLift: 0.36, dialR: 0.055, thermoLen: 0.16,
+  axisY: 0.3, len: 1.0, hubR: 0.04, rSmall: 0.09, rLarge: 0.17, wall: 0.006, gap: 0.1, blades: 18,
+  rowThick: 0.006, dialLift: 0.3, dialR: 0.055, thermoLen: 0.16,
 } as const;
 
 export const BANNER =
-  "States computed by the engine (a recorded run of the case).  The blades, their number, their shape, the taper of the casing and the speed of rotation are a drawing, not to scale.  Each gas segment is tinted by the temperature at the outlet of its stage.";
-/** The banner with the range the tint is scaled to (the run shown; the thermometers keep the fixed scale). */
-export const bannerFor = (lo: number, hi: number): string => rangeBanner(BANNER, lo, hi);
-
+  "States computed by the engine (a recorded run of the case), each gas segment tinted by the temperature at the outlet of its stage.  The blades, the casing, the sizes and the speed of rotation are a drawing, not to scale.";
 /** The lowest and highest temperature of a run's stages (the tint's range). */
 export function runRange(run: RunRow): { lo: number; hi: number } {
   const T = run.stages.flatMap((s) => [s.T_in, s.T_out]);
@@ -94,7 +91,7 @@ export function casingSections(n: number, cooled: boolean): [number, number][] {
 }
 /** Where the exchanger of the cooler between x = a and b stands: beside the machine (off the rotor axis), its pipes leave section k at a and re-enter section k+1 at b. */
 export function exchangerPlacement(a: number, b: number): { x: number; y: number; z: number; len: number; r: number } {
-  return { x: (a + b) / 2, y: 0.04, z: 0.26, len: b - a + 0.02, r: Math.min(0.04, 0.6 * (b - a)) };
+  return { x: (a + b) / 2, y: 0.09, z: 0.23, len: b - a + 0.02, r: Math.min(0.04, 0.6 * (b - a)) };
 }
 /** The casing's inner radius at x: it narrows along a compressor and widens along a turbine (a drawing, not to scale). */
 export function casingRadius(x: number, down: boolean): number {
@@ -109,6 +106,14 @@ const fmt = (n: number, d = 4): string => (Number.isFinite(n) ? String(Number(n.
 export function outletStation(run: RunRow, k: number): Station | null {
   return run.stations.find((s) => s.stream === `s${k}`) ?? null;
 }
+/** The label of station i of a scene state: its pressure and temperature, as the strip prints them. */
+export function stationTag(s: StagesSceneState, i: number): string {
+  const st = stationOf(s, i);
+  return `${fmt(st.P / 1e5, 3)} bar\n${fmt(st.T)} K`;
+}
+/** The engine's second-law word said in words. */
+export const secondLawWords = (word: string): string =>
+  word === "HOLDS" ? "second law holds" : word === "VIOLATES" ? "second law violated" : "second law not judged";
 /** The card of stage k (1-based): every line a row of the run; the cooler after it when there is one. */
 export function stageCard(run: RunRow, k: number): CardRow[] {
   const st = run.stages[k - 1];
@@ -118,9 +123,8 @@ export function stageCard(run: RunRow, k: number): CardRow[] {
     { label: "P in, P out", value: `${fmt(st.P_in / 1e5)} bar, ${fmt(st.P_out / 1e5)} bar`, origin: "engine" },
     { label: "T in, T out", value: `${fmt(st.T_in, 5)} K, ${fmt(st.T_out, 5)} K`, origin: "engine" },
     { label: "T out, isentropic", value: `${fmt(st.T_out_isen, 5)} K`, origin: "engine" },
-    { label: "shaft work", value: `${fmt(st.W_shaft_kW)} kW`, origin: "engine" },
-    { label: "isentropic work", value: `${fmt(st.W_isen_kW)} kW`, origin: "engine" },
-    { label: "entropy made", value: `${fmt(st.S_gen_W_per_K)} W/K (${st.second_law})`, origin: "engine" },
+    { label: "shaft work, isentropic", value: `${fmt(st.W_shaft_kW)} kW, ${fmt(st.W_isen_kW)} kW`, origin: "engine" },
+    { label: "entropy made", value: `${fmt(st.S_gen_W_per_K / 1000, 3)} kW/K (${secondLawWords(st.second_law)})`, origin: "engine" },
   ];
   if (out) rows.push({ label: "outlet vapour fraction, h", value: `${fmt(out.vf)}, ${fmt(out.h_kJ_per_kg)} kJ/kg`, origin: "engine" });
   const c = run.coolers.find((x) => x.cooler === k);

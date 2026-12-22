@@ -33,7 +33,7 @@ export function HeatPumpGlass({ cycle, dome, knobs, schematic, busy }: {
     <Stack gap="xs" data-glass-heatpump="">
       <Box ref={host}>
         <OriginMark of={["engine", "page"]} run={{ mode: "live", case: HEATPUMP_WITNESS, busy, runKey: "cycle" }}
-          note="the states, duties and work are the cycle run's rows; the zone split of the condenser, the liquid share after the valve and both coefficients of performance are the page's arithmetic on them; the organs, pipes, beads and speeds are a drawing" />
+          note="the cycle run's rows; the condenser's zone split, the liquid share after the valve and both coefficients of performance are the page's arithmetic on them" />
         {s && seen ? (
           <Suspense fallback={<Text size="xs" c="dimmed">loading the glass view</Text>}>
             <HeatPump3D state={s} title={`Picked: ${organ}`} card={[...badgeRows(cycle), ...organCard(cycle, dome, organ)]} onPick={setOrgan} fallback={schematic} />

@@ -18,6 +18,8 @@ export interface Parts {
   disposables: Array<{ dispose(): void }>;
   addOpaque<O extends T.Object3D>(o: O): O;
   keep<X extends { dispose(): void }>(x: X): X;
+  /** the labels of fixed screen size, for `declutterTags` */
+  tags: Tag[];
   mesh(g: T.BufferGeometry, m: T.Material, x?: number, y?: number, z?: number, shadow?: boolean): T.Mesh;
 }
 
@@ -47,7 +49,7 @@ export function makeParts(kit: Kit, opts: { overlay?: boolean } = {}): Parts {
   const mesh = (g: T.BufferGeometry, m: T.Material, x = 0, y = 0, z = 0, shadow = true) => {
     const o = new T3.Mesh(keep(g), m); o.position.set(x, y, z); o.castShadow = shadow; o.receiveShadow = true; return o;
   };
-  return { objs, disposables, addOpaque, keep, mesh };
+  return { objs, disposables, addOpaque, keep, mesh, tags: [] };
 }
 
 export interface DialSpec {
@@ -135,6 +137,80 @@ export function buildThermometer(kit: Kit, P: Parts, s: ThermoSpec): (frac: numb
     const hf = 0.012 + Math.min(1, Math.max(0, frac)) * s.len;
     column.scale.set(1, hf, 1); column.position.y = s.bulbY + hf / 2;
   };
+}
+
+/** The tint of a fluid volume: an unlit, see-through material that shows the ramp colour in every tier and view (the colour bar
+ *  beside the scene reads it); in the real-glass view it is nearly colourless.  `set` is called every frame. */
+export function buildTintBody(kit: Kit, P: Parts, opacity = 0.85): { material: T.MeshBasicMaterial; set(c: T.Color): void } {
+  const { THREE: T3 } = kit;
+  const material = P.keep(new T3.MeshBasicMaterial({ transparent: true, opacity, depthWrite: false, toneMapped: false }));
+  const clear = new T3.Color(0xe4eef2);
+  return { material, set(c) {
+    const w = kit.materials.weights(), k = Math.min(1, w.augmented + w.schematic);
+    material.color.copy(clear).lerp(c, k); material.opacity = 0.18 + (opacity - 0.18) * k;
+  } };
+}
+
+/** A tinted solid (a tube, a pipe): the colour mostly emitted, so that it matches the colour bar and still shows its shape. */
+export function paintSolid(m: T.MeshStandardMaterial, c: T.Color): void {
+  m.color.copy(c).multiplyScalar(0.3); m.emissive.copy(c).multiplyScalar(0.6);
+}
+
+/** A placed label: its sprite, its size on screen (px) and its rank (a reading outranks the name of a part). */
+export interface Tag { sprite: T.Sprite; size(): [number, number]; rank: number }
+
+export interface ScreenBox { x: number; y: number; w: number; h: number; rank: number }
+/** Which labels to show: taken by rank then order, a label that would cover one already shown, or leave the picture, is left out. */
+export function visibleBoxes(boxes: readonly ScreenBox[], width: number, height: number): boolean[] {
+  const shown: ScreenBox[] = [], out = boxes.map(() => false);
+  for (const i of boxes.map((_, k) => k).sort((a, b) => boxes[b]!.rank - boxes[a]!.rank || a - b)) {
+    const b = boxes[i]!;
+    if (b.x - b.w / 2 < 0 || b.x + b.w / 2 > width || b.y - b.h / 2 < 0 || b.y + b.h / 2 > height) continue;
+    if (shown.some((s) => Math.abs(s.x - b.x) * 2 < s.w + b.w && Math.abs(s.y - b.y) * 2 < s.h + b.h)) continue;
+    shown.push(b); out[i] = true;
+  }
+  return out;
+}
+/** Hide the labels that would overlap or be cut (a narrow picture keeps the readings it can show whole; the card and the tables carry all). */
+export function declutterTags(kit: Kit, P: Parts): void {
+  const { clientWidth: W, clientHeight: H } = kit.renderer.domElement;
+  if (!W || !H) return;
+  kit.camera.updateMatrixWorld();
+  const boxes = P.tags.map((t) => {
+    const v = t.sprite.position.clone().project(kit.camera), [w, h] = t.size();
+    return { x: ((v.x + 1) / 2) * W, y: ((1 - v.y) / 2) * H, w, h, rank: t.rank };
+  });
+  visibleBoxes(boxes, W, H).forEach((on, i) => { P.tags[i]!.sprite.visible = on; });
+}
+
+export interface TagSpec { x: number; y: number; z?: number; rank?: number; /** vertical field of view of the scene camera, degrees */ fov: number; /** text height on screen, px */ px?: number; bg?: number; fg?: number }
+
+/** A label of FIXED SCREEN SIZE (one or two lines, split at "\n"): the text is `px` high whatever the size the scene is drawn at.
+ *  The setter is called every frame; it redraws only when the text changes. */
+export function buildTag(kit: Kit, P: Parts, d: TagSpec): { sprite: T.Sprite; set(text: string): void } {
+  const { THREE: T3 } = kit;
+  const px = d.px ?? 12, R = 4, font = `600 ${px * R}px system-ui, sans-serif`;
+  const cv = document.createElement("canvas");
+  const material = P.keep(new T3.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false, toneMapped: false }));
+  const sprite = new T3.Sprite(material); sprite.position.set(d.x, d.y, d.z ?? 0); kit.see(sprite, 30);
+  let last = "", w = 1, h = 1;
+  P.tags.push({ sprite, size: () => [w, h], rank: d.rank ?? 1 });
+  return { sprite, set(text: string) {
+    if (text !== last) {
+      last = text;
+      const lines = text.split("\n"), g = cv.getContext("2d")!;
+      g.font = font;
+      cv.width = Math.ceil(Math.max(...lines.map((l) => g.measureText(l).width))) + 8 * R; cv.height = Math.ceil(px * R * (1.2 * lines.length + 0.3));
+      g.fillStyle = css(T3, d.bg ?? 0xffffff); g.globalAlpha = 0.9; g.fillRect(0, 0, cv.width, cv.height); g.globalAlpha = 1;
+      g.fillStyle = css(T3, d.fg ?? 0x1b2430); g.font = font; g.textAlign = "center"; g.textBaseline = "middle";
+      lines.forEach((l, i) => g.fillText(l, cv.width / 2, px * R * (0.75 + 1.2 * i)));
+      w = cv.width / R; h = cv.height / R;
+      material.map?.dispose();
+      const tex = P.keep(new T3.CanvasTexture(cv)); tex.colorSpace = T3.SRGBColorSpace; material.map = tex; material.needsUpdate = true;
+    }
+    const s = (2 * Math.tan((d.fov * Math.PI) / 360)) / Math.max(1, kit.renderer.domElement.clientHeight);
+    sprite.scale.set(w * s, h * s, 1);
+  } };
 }
 
 /** A label plane facing +z that redraws its canvas only when its text changes (the setter returns the plane). */

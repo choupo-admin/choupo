@@ -21,7 +21,7 @@ export interface GlassLabViewProps<S extends NumRecord> {
   build(kit: Kit): KitScene<S>;
   state: S;
   room: RoomOptions;
-  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number; far?: number };
+  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number; far?: number; minAspect?: number };
   light?: { position: [number, number, number]; target: [number, number, number]; extent: number };
   fallback: ReactNode;
   legend?: ReactNode;

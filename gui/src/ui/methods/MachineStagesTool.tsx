@@ -32,6 +32,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { lazy, Suspense, useState } from "react";
+import { useElementSize } from "@mantine/hooks";
 import { Box, SegmentedControl, Switch, Table, Text, Title, Group, Stack } from "@mantine/core";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
@@ -108,19 +109,21 @@ function KnobBar({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element
 /** A schematic strip: one box per stage (and per cooler), one column of labels per station. */
 export function StageStrip({ run, machine }: { run: RunRow; machine: Machine }): JSX.Element {
   const st = stationsOf(run);
-  const colW = 74, W = 40 + colW * st.length, H = 190, y0 = 60, h0 = 56;
+  //  drawn at one pixel per unit (text never scales): the columns take the width there is, and a long chain scrolls
+  const { ref, width } = useElementSize();
+  const colW = Math.max(56, Math.min(110, Math.floor(((width || 560) - 40) / st.length))), W = 40 + colW * st.length, H = 124, y0 = 8, h0 = 56;
   const x = (i: number): number => 30 + i * colW + colW / 2;
-  const t = { fontSize: 10.5, fill: INK } as const;
+  const t = { fontSize: 12, fill: INK } as const;
   const segs = st.slice(1).map((s, i) => ({ cooler: s.stream.startsWith("c"), i }));
   let stage = 0;
   return (
-    <Box data-figure="strip" style={SCROLL}>
-      <svg viewBox={`0 0 ${W} ${H}`} style={{ minWidth: Math.min(W, 640), width: "100%" }} role="img"
+    <Box data-figure="strip" ref={ref} style={SCROLL}>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img"
         aria-label="Schematic strip of the stages, with pressure and temperature at each station">
         {segs.map(({ cooler, i }) => {
           const xa = x(i), xb = x(i + 1);
           if (cooler) {
-            return (<g key={`c${i}`}><rect x={xa + 8} y={y0 + 10} width={xb - xa - 16} height={h0 - 20} fill="none" stroke="var(--mantine-color-blue-6)" strokeWidth={1.4} strokeDasharray="4 3" />
+            return (<g key={`c${i}`}><rect x={xa + 8} y={y0 + 10} width={xb - xa - 16} height={h0 - 20} fill="none" stroke="var(--mantine-color-blue-6)" strokeWidth={1.2} strokeDasharray="4 3" />
               <text x={(xa + xb) / 2} y={y0 + h0 / 2 + 4} textAnchor="middle" {...t}>cooler</text></g>);
           }
           stage += 1;
@@ -129,7 +132,7 @@ export function StageStrip({ run, machine }: { run: RunRow; machine: Machine }):
           const ha = h0 * (1 + grow * 0.35 * (stage - 1) / n), hb = h0 * (1 + grow * 0.35 * stage / n);
           return (<g key={`s${i}`}>
             <polygon points={`${xa},${y0 + (h0 - ha) / 2} ${xb},${y0 + (h0 - hb) / 2} ${xb},${y0 + (h0 + hb) / 2} ${xa},${y0 + (h0 + ha) / 2}`}
-              fill="none" stroke={INK} strokeWidth={1.6} />
+              fill="none" stroke={INK} strokeWidth={1.2} />
             <text x={(xa + xb) / 2} y={y0 + h0 / 2 + 4} textAnchor="middle" {...t}>stage {stage}</text></g>);
         })}
         {st.map((s, i) => (
@@ -139,8 +142,8 @@ export function StageStrip({ run, machine }: { run: RunRow; machine: Machine }):
             <text x={x(i)} y={y0 + h0 + 42} textAnchor="middle" {...t}>{g4(s.T)} K</text>
           </g>
         ))}
-        <text x={8} y={14} {...t}>schematic: the states are the engine's; the blades are not drawn</text>
       </svg>
+      <Text size="xs" c="dimmed">schematic: the states are the engine's; the blades are not drawn</Text>
     </Box>
   );
 }
@@ -185,20 +188,22 @@ function StripCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Eleme
 /** The path of the gas: stations on the plane of entropy (x) and enthalpy (y), both in the table's mass units. */
 export function HsFigure({ run }: { run: RunRow }): JSX.Element {
   const st = stationsOf(run);
-  const W = 560, H = 280, L = 62, R = 16, T = 14, B = 40;
+  //  drawn at one pixel per unit, so the text keeps the page's small size at any width
+  const { ref, width } = useElementSize();
+  const W = Math.max(280, Math.min(600, Math.round(width) || 560)), H = 280, L = 62, R = 16, T = 14, B = 40;
   const sMin = Math.min(...st.map((p) => p.s_kJ_per_kgK)), sMax = Math.max(...st.map((p) => p.s_kJ_per_kgK));
   const hMin = Math.min(...st.map((p) => p.h_kJ_per_kg)), hMax = Math.max(...st.map((p) => p.h_kJ_per_kg));
   const x = (s: number): number => L + (sMax === sMin ? 0.5 : (s - sMin) / (sMax - sMin)) * (W - L - R);
   const y = (h: number): number => H - B - (hMax === hMin ? 0.5 : (h - hMin) / (hMax - hMin)) * (H - T - B);
-  const t = { fontSize: 11, fill: INK } as const;
+  const t = { fontSize: 12, fill: INK } as const;
   const pts = st.map((p) => `${x(p.s_kJ_per_kgK).toFixed(1)},${y(p.h_kJ_per_kg).toFixed(1)}`).join(" ");
   return (
-    <Box data-figure="hs" style={SCROLL}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Path of the gas on the plane of specific enthalpy and specific entropy">
+    <Box data-figure="hs" ref={ref} style={SCROLL}>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label="Path of the gas on the plane of specific enthalpy and specific entropy">
         <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={INK} /><line x1={L} y1={T} x2={L} y2={H - B} stroke={INK} />
-        <polyline points={pts} fill="none" stroke={INK} strokeWidth={1.8} />
+        <polyline points={pts} fill="none" stroke={INK} strokeWidth={1.4} />
         {st.map((p) => <circle key={p.stream} cx={x(p.s_kJ_per_kgK)} cy={y(p.h_kJ_per_kg)} r={3} fill={INK} />)}
-        <text x={x(st[0]!.s_kJ_per_kgK) + 6} y={y(st[0]!.h_kJ_per_kg) - 6} {...t}>feed</text>
+        <text x={x(st[0]!.s_kJ_per_kgK) + 6} y={y(st[0]!.h_kJ_per_kg) - 16} {...t}>feed</text>
         <text x={L} y={H - B + 14} {...t}>{g4(sMin)}</text><text x={W - R} y={H - B + 14} textAnchor="end" {...t}>{g4(sMax)}</text>
         <text x={L - 4} y={H - B} textAnchor="end" {...t}>{g4(hMin)}</text><text x={L - 4} y={T + 8} textAnchor="end" {...t}>{g4(hMax)}</text>
         <text x={(L + W - R) / 2} y={H - 8} textAnchor="middle" {...t}>specific entropy, kJ/(kg K)</text>
