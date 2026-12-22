@@ -98,6 +98,33 @@ export function caveatsOf(results: readonly (RunResult | null | undefined)[]):
   return out;
 }
 
+/** A caveat said by several runs at different temperatures, once. */
+export interface FoldedCaveat extends EngineCaveat {
+  /** the temperatures it was raised at, in K, ascending, when there is more than one */
+  at: number[];
+}
+
+const AT = /asked at T = ([0-9.]+) K/;
+
+/** The same sentence about the same subject at several temperatures is ONE caveat for a reader: a page
+ *  that runs its case at the corners of its knobs printed six copies of each (seen 2026-12-22).  The
+ *  first copy keeps its words; the other temperatures are listed. */
+export function foldCaveats(list: readonly EngineCaveat[]): FoldedCaveat[] {
+  const out = new Map<string, FoldedCaveat>();
+  const temps = new Map<string, Set<number>>();
+  for (const c of list) {
+    const k = `${c.category}\u0000${c.locus}\u0000${c.message.replace(AT, "asked at T")}`;
+    if (!out.has(k)) { out.set(k, { ...c, at: [] }); temps.set(k, new Set()); }
+    const m = AT.exec(c.message);
+    if (m) temps.get(k)!.add(Number(m[1]));
+  }
+  for (const [k, c] of out) {
+    const t = [...temps.get(k)!].sort((x, y) => x - y);
+    if (t.length > 1) c.at = t;
+  }
+  return [...out.values()];
+}
+
 /** Publish the caveats of this hook instance's current runs; withdrawn on
  *  unmount.  Called by every EduTools run hook with its finished results. */
 export function usePublishCaveats(

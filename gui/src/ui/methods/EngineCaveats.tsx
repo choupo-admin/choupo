@@ -42,10 +42,10 @@ License
 import { useState } from "react";
 import { Box, Group, Stack, Text, UnstyledButton } from "@mantine/core";
 
-import { useEngineCaveats } from "../../case/engineCaveats.js";
+import { foldCaveats, useEngineCaveats } from "../../case/engineCaveats.js";
 
 export function EngineCaveats(): JSX.Element | null {
-  const caveats = useEngineCaveats();
+  const caveats = foldCaveats(useEngineCaveats());
   const [open, setOpen] = useState(false);
   if (caveats.length === 0) return null;
   const validity = caveats.filter((c) => c.category === "validity").length;
@@ -80,6 +80,7 @@ export function EngineCaveats(): JSX.Element | null {
             <Text key={`${c.category}|${c.locus}|${c.message}`} size="xs"
               style={{ whiteSpace: "normal", overflowWrap: "anywhere", lineHeight: 1.3 }}>
               <Text span fw={600}>[{c.category}] {c.locus}:</Text> {c.message}
+              {c.at.length > 1 && ` (raised at ${c.at.length} temperatures: ${c.at.map((t) => t.toFixed(1)).join(", ")} K)`}
             </Text>
           ))}
         </Stack>
