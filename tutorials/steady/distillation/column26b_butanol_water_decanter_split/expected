@@ -75,3 +75,7 @@ kpi     column26b              decanterXdraw_nButanol 0.0174378607309  1e-4
 kpi     column26b              decanterXdraw_water 0.982562139269   1e-4
 kpi     column26b              decanterXreflux_nButanol 0.335198758658   1e-4
 kpi     column26b              decanterXreflux_water 0.664801241342   1e-4
+utility column26b              heating.steamLP@refluxHeater.duty_kW 10.3020896012    1e-4
+utility column26b              heating.steamLP@refluxHeater.T 353.15           1e-4
+utility column26b              heating.steamLP@refluxHeater.kg_s 0.00471275828051 1e-4
+utility column26b              heating.steamLP@refluxHeater.eur_h 0.445050270772   1e-4
