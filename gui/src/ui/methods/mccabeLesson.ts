@@ -135,7 +135,7 @@ export const MCCABE_STEPS: readonly LessonStep[] = [
       + "from stage \\(n+1\\), stages counted from the top.  The section above the feed is the "
       + "rectifying section and the section below it the stripping section; the feed changes "
       + "both internal flows, so each section has its own line.  The reflux ratio "
-      + "\\(R = L/D\\) fixes the slope of the rectifying line.  The construction evaluates the "
+      + "\\(R = L/D\\) fixes the slope of the {@rectifying-line|rectifying line}.  The construction evaluates the "
       + "rectifying line from \\(R\\) and \\(x_D\\) (rectifyingLine) and takes the stripping "
       + "line as the straight line through \\((x_B, x_B)\\) and the point where the rectifying "
       + "line meets the q-line (feedIntersection, strippingLine, in "

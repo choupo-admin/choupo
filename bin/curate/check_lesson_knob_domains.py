@@ -213,9 +213,6 @@ DOMAINS = [
     (M + "UtilitiesHeatQualityTool.tsx", "tcC", -273.15, None,
      "the ideal refrigerator needs Tc above absolute zero (the knob runs -100 to 30 degrees C and the page "
      "holds it one kelvin under the ambient it is paired with)", False),
-    (M + "UtilitiesHeatQualityTool.tsx", "dt", 0.0, None,
-     "a minimum approach temperature is positive (the knob runs 2 to 60 K, the page's own choice; the "
-     "exchanger refuses an approach that leaves no driving force)", False),
     (M + "PsychroTool.tsx", "stRH", 0.0, 100.0,
      "relative humidity of the state-point knob is a percentage of saturation, 0 to 100 (the box runs 1 to 99, "
      "so the point never sits on the saturation line the engine reports as fog)", False),

@@ -1389,6 +1389,21 @@ concentrations in mol/m\textsuperscript{3} (\file{CSTR.cpp:701}) or
 kmol/m\textsuperscript{3} (\file{BatchReactor.cpp:450}); a lesson that shows
 such a number gives the unit the run printed.
 
+\paragraph{Reference states.}
+A molar enthalpy, entropy or Gibbs energy printed by the engine is counted
+from the elements-formation datum of the species at 298.15~K and
+1~bar, the ideal gas, so a heat of reaction is always a difference of two numbers on
+that one datum. A pure condensed phase is anchored to it by one law of the
+component's record: the vaporisation of the liquid to the ideal gas, the
+fusion of a solid to its liquid, the dissolution to the aqueous species
+(contract \code{One reference state per component} in
+\file{docs/architecture/settled-contracts.md}). A lesson that quotes such a
+number says which phase it belongs to; two numbers on different datums are
+never subtracted on a page. The values of the table above are held against
+this section by the gate \file{bin/curate/check\_lesson\_notation.py}
+(the unit of $R$, of a concentration and of an adsorbed loading, and the
+heat-rate symbol of each branch).
+
 \subsection{Vectors and components}
 
 For a mixture with $N_c$ components labelled $i = 1, \dots, N_c$:
@@ -21867,6 +21882,50 @@ equivalence the page asserts, not one the engine proves.  Source: McCormick
 \cite{McCormick1976} for the inequalities; Haverly \cite{Haverly1978} for the
 problem class.
 
+\subsection{Water-using operations with a fixed contaminant load: the least fresh water}\label{sec:water-network}
+
+The EduTool \emph{How little fresh water} (C1012; tool id
+\code{water-network}) follows the shipped case
+\code{optim20\_water\_network\_reuse}.  Three operations $j$ each add a fixed
+contaminant load $m_j$ (kmol/h) to a water stream and tolerate the mole
+fraction $C_j^{\mathrm{in}}$ at the inlet and $C_j^{\mathrm{out}}$ at the
+outlet (parts per million).  In the case each operation is a mixer of its water
+inlet with a named load stream of pure phenol, so the mass an operation adds is
+a stream and the mole balance of the network closes by the golden rows.  The
+operation needs at least
+\begin{equation}
+  F_j^{\min}=\frac{m_j}{C_j^{\mathrm{out}}-C_j^{\mathrm{in}}}\label{eq:water-limiting-flow}
+\end{equation}
+of water (limiting flow); with every operation at its limiting flow the fresh
+water is $\sum_j F_j^{\min}$.
+
+\paragraph{The target, as arithmetic.}  Cut the concentration axis at every
+limit and let each operation spread its load uniformly between its limits (the
+limiting composite curve of Wang and Smith \cite{WangSmith1994}).  The running
+load $M(C)$ below $C$ must be carried by the fresh water $F$ entering at zero
+concentration, which carries at most $F\,C$ by the time it reaches $C$, so
+\begin{equation}
+  F_{\min}=\max_k \frac{M(C_k)}{C_k}\label{eq:water-target}
+\end{equation}
+over the interval boundaries $C_k$; the boundary that attains the maximum is the
+pinch.  Concentrations are mole fractions, so no molar mass enters.  This is
+ARITHMETIC OF THE TARGET, NOT AN ENGINE RUN (contract RELAXATION ARITHMETIC):
+the engine prints no water target; \file{bin/curate/c1012\_water\_target.py}
+computes the table from the case's declared numbers in exact rational
+arithmetic, and the test of the page recomputes the maximum by a dense grid of
+$M(C)/C$.  Validity: one contaminant, fixed loads, fresh water at zero
+concentration, no regeneration, an operation spreading its load uniformly.
+
+\paragraph{The network, as an engine run.}  The case minimises the two fresh
+flows with the outlet limits and the inlet limit of the second operation as
+constraints (\code{method sqp}); the outlet of the first operation is split
+between the second and third.  The engine's mole fraction is the load over the
+whole stream (flow plus load) whereas \eqref{eq:water-target} divides by the
+water flow, so the engine's fresh water is below the target by the load's share
+of the stream.  The balance at a mixer fed by streams of unknown flow and
+unknown concentration is bilinear (Section~\ref{sec:pooling-bilinear}), so the
+certificate is local.  Regeneration is not built (request E10 of C1012).
+
 \subsection{From KKT to a quadratic program}
 
 Newton's method on the nonlinear KKT system
@@ -28572,6 +28631,15 @@ decide when it applies.  No charge limit and no safety class is quoted: the anne
 designation standard are outside the free previews the reading used.  Sources: the Official Journal act and corrigendum at the addresses of Table~\ref{tab:law-corrigenda}'s source
 (\texttt{https://data.europa.eu/eli/reg/2024/573/oj}), and the publisher's free previews of IEC~60335-2-40 editions~7.0 and~8.0.
 Chapter: \code{tool=heat-pump-cycle} of the EduTools Guide.
+
+\subsection{The choice of working fluid: what the energy says}\label{sec:refrigerant-energy}
+The cycle of Section~\ref{sec:heat-pump-cycle} is run once per fluid with the evaporating temperature, the temperature at which the heat is delivered and the compressor's isentropic efficiency held, so that only the fluid and its equation of state change.  The coefficient of performance of heating is $\mathrm{COP}_\mathrm{h} = Q_\mathrm{h}/W$ and its share of the reversible value is $\mathrm{COP}_\mathrm{h}/\bigl[T_\mathrm{h}/(T_\mathrm{h}-T_\mathrm{c})\bigr]$, formed only where the heat leaves at one temperature.  The volumetric heating capacity is
+\begin{equation}
+  q_\mathrm{v} = \frac{\dot Q_\mathrm{h}\,\rho_\mathrm{V}}{\dot m}, \qquad \dot V = \frac{\dot Q_\mathrm{h}}{q_\mathrm{v}}, \label{eq:refrigerant-vhc}
+\end{equation}
+with $\rho_\mathrm{V}$ the density of the saturated vapour at the compressor inlet (the valve's \code{rho\_V\_out}) and $\dot m$ the circulating mass flow.  The valve's toll is the exergy destroyed in the throttle over the shaft work, read against $T_\mathrm{h}/T_\mathrm{crit}$.  Above the critical temperature of carbon dioxide there is no saturation line, so the hot side is a gas cooler at a freely chosen pressure and the duty is all sensible.
+
+\paragraph{Validity.}  Peng--Robinson with no binary parameter for a pure fluid; ammonia is run on the cubic and on its reference equation, and the difference of the two rows measures the bias of the cubic for that one fluid.  Carbon dioxide is on the Span--Wagner reference equation.  Several component records are interim (constants not yet checked against primaries), which the table shows.  The isentropic outlet of some fluids lies inside the two-phase region and the compressor prices it on the vapour branch.  No pressure drop, no approach temperature, no superheat; one declared efficiency for every fluid.  The rows compare fluids' thermodynamics and rank no machine.
 
 \subsection{Cold from heat: the reversible bound, the pump against the compressor and the steam jet}\label{sec:cold-from-heat}
 The EduTool \emph{Cold from heat} (C776, slice B1, reduced form) answers whether spare steam can make cold, with the case
@@ -40942,6 +41010,151 @@ properties follow IAPWS R7-97 \cite{IAPWS_R797}; surface condensers as heat exch
 by Kern \cite{Kern1950} and by Serth and Lestina \cite{SerthLestina2014}; none of the chapter's numbers
 is taken from either book.
 
+\subsection{From ideal stages to hardware: the order of a column's decisions}\label{sec:stages-to-hardware}
+
+The EduTool \emph{From ideal stages to hardware} (C755; tool id
+\code{stages-to-hardware}) follows one column, the cyclohexane and $n$-heptane
+splitter of \code{column37\_yanagi\_efficiency\_fullMESH} at 34~kPa, through the
+decisions that turn an equilibrium model into equipment, and shows which numbers
+each decision asks for.  Every engine number is a golden row of a shipped case,
+written into \file{gui/src/case/stagesToHardwareTable.json} by
+\file{bin/curate/c755\_stages\_table.py}; the page forms only differences,
+quotients and products of two rows of one run.  Symbols: $N$ the number of
+stages, with $N_\mathrm{min}$ at total reflux and $N_\mathrm{op}$ at the operating
+reflux; $R$ the reflux ratio; $D$ the diameter (m); $E_\mathrm{MV}$ the Murphree
+vapour efficiency of a tray; $Z$ the packed height (m); $H_\mathrm{OG}$ and
+$N_\mathrm{OG}$ the height and the number of overall gas-phase transfer units;
+$\mathrm{Ha}$ the Hatta number and $E$ the enhancement factor; $\Delta P_\mathrm{s}$
+the pressure drop per theoretical stage (mbar).
+
+\paragraph{As implemented: the order.}  The stage model asks for the number of
+stages, the feed stage, the pressure and two specifications and runs without a
+diameter or a tray; the hydraulics and the efficiency are blocks that read its
+results.  The estimate of the stage count is the shortcut column
+(Fenske--Underwood--Gilliland, Section~\ref{sec:fug-vs-mesh} compares it with a
+rigorous column) on the products of the stage-by-stage column.  The diameter is
+asked in one of two directions of the same calculation: in design mode a fraction
+of flooding is given and the diameter is the result, in rating mode the diameter is
+given and the approach to flooding is the result; the engine prints the diameter a
+design would give beside the one rated, so that the margin
+\begin{equation}
+  \Delta D = D_\mathrm{built} - \max\bigl(D_\mathrm{rect},\,D_\mathrm{strip}\bigr)
+  \label{eq:stages-margin}
+\end{equation}
+is the page's difference of three rows.  The Murphree efficiency is declared (one
+number for the column) or computed (a value for every tray, from the tray geometry
+and the traffic, Section~\ref{sec:tray-efficiency-mesh}); the two are exclusive
+and the refusal is printed as the engine writes it.  A packed bed is rated like a
+tray column, with $Z$ and the diameter declared, and its height is the product
+\begin{equation}
+  Z = H_\mathrm{OG}\,N_\mathrm{OG},
+  \label{eq:stages-bed-height}
+\end{equation}
+which the page forms from two golden rows and which agrees with the case's height
+row (Section~\ref{sec:packedAbsorber}).  The three devices are compared by the
+pressure drop per theoretical stage, each the product or quotient of two rows of
+ONE run at total reflux,
+\begin{equation}
+  \Delta P_\mathrm{s}=\frac{\Delta P_\mathrm{column}}{N_\mathrm{trays}}
+  \ \text{(trays)},\qquad
+  \Delta P_\mathrm{s}=\Bigl(\frac{\Delta P}{Z}\Bigr)\mathrm{HETP}
+  \ \text{(beds)}.
+  \label{eq:stages-dp-stage}
+\end{equation}
+The Hatta number against the enhancement factor, $E/\mathrm{Ha}$ near one, marks
+the film regime of a reactive absorber; the slow regime is refused by the engine
+by name and the page quotes the case's own description.  Absorption is physical
+when the recovery follows the solubility at the pressure of the gas and chemical
+when a reaction in the film adds to the rate; the page prints, for water under
+pressure, a caustic solution at atmospheric pressure and a stage absorber, the
+recoveries the cases declare.  The height equivalent to a theoretical stage is
+not a constant of the packing
+(\cite{SeaderHR2016}; Section~\ref{sec:packedAbsorber}): it is the height of a
+transfer unit times a factor of the absorption factor, and the page shows the
+heights of a transfer unit of two solutes on one packing and leaves the absorption
+factor, the equivalent height and the liquid-film share as named empty rows until
+the engine prints them.
+
+\paragraph{Two tables of rules of thumb.}\label{par:stages-heuristics}
+The chapter's Steps~8 and~10 carry two tables, one rule per criterion with the
+book, section and page and the engine's number where a run of the chapter supplies
+one.  The rules are paraphrases of pages of \cite{Perry9} (Sections~14 and~17),
+\cite{Kister1992} (Chapter~8, pp.~517--521), \cite{Treybal1980},
+\cite{SeaderHR2016} (Chapter~6), \cite{Levenspiel1999} (Table~23.1 of the 2021
+Wiley India reprint), \cite{PerryOld14} (edition inferred), \cite{vanElk2001}
+and \cite{PerryPigford1953}.  They are rules of thumb of those books, not results
+of the engine.
+
+\medskip\noindent\emph{Trays, random packing or structured packing.}
+\begin{itemize}
+  \item Vacuum and pressure drop: packing, structured lowest
+  (\cite{Perry9}, p.~14-77; \cite{Kister1992}, p.~518).
+  \item Low liquid rate: trays; high liquid rate: trays over structured packing
+  (\cite{Perry9}, pp.~14-77 and~14-78; \cite{Kister1992}, pp.~520--521).
+  \item Small diameter: packing; large diameter: maldistribution penalises packing
+  (\cite{Perry9}, p.~14-77; \cite{Kister1992}, pp.~519--520).
+  \item Solids: trays (\cite{Perry9}, p.~14-77); \cite{Treybal1980}, p.~211, holds
+  that neither is very satisfactory.
+  \item Corrosion: packing in ceramic or plastic (\cite{Treybal1980}, p.~211;
+  \cite{SeaderHR2016}, p.~143).
+  \item Foam: packing (\cite{Perry9}, p.~14-77); \cite{Kister1992}, p.~519, holds
+  the advantage to be small.
+  \item Low holdup: packing; residence time: trays (\cite{Perry9}, p.~14-77).
+  \item Side draws, several feeds, interstage cooling: trays
+  (\cite{Kister1992}, p.~520).
+  \item Revamp for capacity: structured packing (\cite{SeaderHR2016}, p.~143).
+\end{itemize}
+
+\noindent\emph{Contactor and solvent of an absorber.}
+\begin{itemize}
+  \item Packed tower where the gas pressure drop controls (\cite{Perry9},
+  p.~14-77); tray tower for cooling, side draws and holdup with reaction
+  (\cite{Perry9}, p.~14-77; \cite{Treybal1980}, p.~211).  The books differ on
+  large liquid rates and on solids.
+  \item Spray tower: at most about one equilibrium stage (\cite{Perry9},
+  p.~14-86); \cite{Perry9} finds it effective where the liquid limits,
+  \cite{Levenspiel1999} reserves it for very soluble gases.
+  \item Bubble column: slow reaction in the bulk liquid, supported only in parts
+  (\cite{vanElk2001}, p.~61; \cite{PerryOld14}, pp.~14-18 and~14-78;
+  \cite{Levenspiel1999}, Table~23.1).
+  \item Venturi: particulate with the gas; the books differ on its pressure drop
+  (\cite{Treybal1980}, pp.~186--187; \cite{Perry9}, p.~17-41).
+  \item Water (physical solvent) under pressure (\cite{Perry9}, p.~14-7);
+  caustic where the reaction is irreversible and complete removal is wanted
+  (\cite{PerryPigford1953}, pp.~1247--1248; \cite{PerryOld14}, pp.~14-17 to~14-18);
+  amine where the reaction is reversible and the solute is at low partial pressure
+  (\cite{Perry9}, pp.~14-7 and~14-8).
+\end{itemize}
+Danckwerts (1970) could not be obtained and is cited for no rule.
+
+\paragraph{Numbers of the cases.}  The splitter at 11 stages and a reflux of 5
+returns a light-key purity of 0.8954 in the distillate with computed efficiencies
+from 0.7069 to 0.9107 (mean 0.7988) in 8 passes of the outer loop; the shortcut
+column on the same products gives $N_\mathrm{min}=6.809$, $R_\mathrm{min}=1.590$
+and $N_\mathrm{op}=8.883$.  Rated at 1.2~m, the sections would need 1.071 and
+1.133~m, a margin of 0.067~m, with a largest approach to flooding of 0.7135.
+The pressure drop per theoretical stage is 5.899~mbar for the sieve trays of
+\code{trayEfficiency01\_yanagi14} (3.805~kPa over 6.449 stages), 0.850~mbar for the
+random packing of \code{ratebased05\_billetSchultes\_pall25\_c6c7} and 0.220~mbar
+for the structured packing of \code{packing01\_schulz\_0p10bar}.  The caustic
+absorber \code{packedAbsorber05\_CO2\_NaOH\_reactive} has $\mathrm{Ha}$ from 11.59
+to 12.24 and $E$ from 11.52 to 12.20, the quotient 0.994 to 0.997.  The recoveries
+are 0.936 (water at 30~bar, \code{packedAbsorber03}), 0.448 (caustic in 3~m) and
+0.677 (ammonia in a stage absorber).  On one packing, carbon dioxide in water has
+$H_\mathrm{OG}=0.9429$~m with $N_\mathrm{OG}=8.485$ (8.000~m) and ammonia in
+water $0.3760$~m with 10.64 (4.000~m): a ratio of the two heights of 2.508,
+which is not read as a film share.  All are rows of the table named above.
+
+\paragraph{Validity and source.}  The splitter is a witness of the chain, not a
+validation: the trays and the viscosity are those of a laboratory paper at total
+reflux \cite{YanagiSakata1982}, and the feed, the reflux and the distillate are
+assumptions of the case.  The hydraulics rate sieve trays with one pass; the
+beds of the device comparison are at total reflux and are not the splitter's
+separation; the choice of device by service and of absorber by solvent is not
+tabulated, because no page of a handbook was read for it
+(request S0 of the design note); the absorption factor, the equivalent height
+and the film share wait for engine request R9.
+
 \subsection{Why a nested Newton (compressor / turbine)}
 
 The catch: $P_{\text{out}}$ is unknown --- it is what we furnished work
@@ -45998,6 +46211,85 @@ $\tfrac12\mathrm{p}K_\mathrm{w}$, solved by the engine from electroneutrality, a
 constant of water and on the Davies convention for the activity coefficient of the ions; the neutral value claims no measured anchor
 here.
 
+\subsection{From targets to a network: the sequential strategy on two cases}\label{sec:hen-sequential}
+
+The EduTool \emph{From targets to a network} (C1012, slice S5; tool id
+\code{heat-exchanger-network}) reads two shipped cases,
+\code{hen01\_four\_stream\_mer} and \code{hen02\_cross\_pinch}, built on the
+four streams of \code{pinch01\_four\_stream\_classic}.  The design method is
+that of Linnhoff and Hindmarsh \cite{Linnhoff1983}; the streams are the
+synthetic constant-$C_p$ fluid of the pinch cases, so every
+$CP=F\,c_p$ is exact.  Symbols: $CP$ the heat-capacity flow rate (kW/K) of a
+stream; $\Delta T_{\min}$ the declared approach (20\,K);
+$T^{\mathrm{p}}_{\mathrm{h}}$, $T^{\mathrm{p}}_{\mathrm{c}}$ the pinch
+temperature on the hot and on the cold side; $Q_{\mathrm{H,min}}$,
+$Q_{\mathrm{C,min}}$ the utility targets; $N$ the number of streams of a
+region, utilities included; $U_{\min}$ the smallest number of heat-transfer
+units.
+
+\paragraph{The three numbers a network is judged against.}  The pinch pass
+(Section~\ref{ch:pinch}) prints $Q_{\mathrm{H,min}}$, $Q_{\mathrm{C,min}}$ and
+the pinch.  The third number is a count of the design and is the page's
+arithmetic, not the engine's: a region with $N$ streams (utilities included)
+needs at least $N-1$ units, counted above and below the pinch separately,
+\begin{equation}
+  U_{\min} \;=\; \bigl(N_{\mathrm{above}}-1\bigr)+\bigl(N_{\mathrm{below}}-1\bigr).
+  \label{eq:hen-umin}
+\end{equation}
+
+\paragraph{Design at the pinch.}  Above the pinch the hot utility is the only
+unknown, below it the cold utility, and no heat crosses.  A match at the
+pinch itself must satisfy the CP rule, $CP_{\mathrm{hot}}\le CP_{\mathrm{cold}}$
+above and $CP_{\mathrm{hot}}\ge CP_{\mathrm{cold}}$ below, because the
+approach at the pinch end is $\Delta T_{\min}$ and moving away from it must
+not shrink it.  When no hot stream satisfies the rule against every cold
+stream at the pinch, the hot stream is split, one branch per cold stream
+(mass balance of a split, $F=F_1+F_2$, equal temperatures).  A match away
+from the pinch need not satisfy the rule.  The matches are placed by the
+tick-off rule: the exchanger takes the smaller of the two remaining loads, so
+that one stream is finished.
+
+\paragraph{The network as a case.}  \code{hen01\_four\_stream\_mer} wires the
+design as units the engine already solves: four \code{heatExchanger} units
+rated from $U$ and area, two heaters, one cooler, a splitter and a mixer for
+the branches of the second hot stream.  The unit order is acyclic, so no tear
+stream is needed.  The unknowns are not typed: a \code{designSpec} solves the
+four areas, the three utility duties and the split of the hot stream for the
+terminal temperatures of the hand design,
+\begin{equation}
+  A_i \;\text{ such that }\; T_{\mathrm{out},i}=T^{\mathrm{target}}_{i},
+  \qquad
+  Q_{\mathrm{u},j}\;\text{ such that }\; T_{\mathrm{out},j}=T^{\mathrm{target}}_{j}.
+  \label{eq:hen-spec}
+\end{equation}
+The exchanger model is $\varepsilon$-NTU in counter-current flow, which for
+constant $CP$ is the log-mean form $Q=U\,A\,\Delta T_{\mathrm{lm}}$.  The
+pinch pass counts an exchanger between two process streams as heat already
+recovered (\code{PinchPass.H}); what is left is the utility.  The check the
+case makes is the one the pass prints, current against target:
+\begin{equation}
+  Q_{\mathrm{H,current}}-Q_{\mathrm{H,min}} \;=\; Q_{\mathrm{C,current}}-Q_{\mathrm{C,min}}
+  \;=\; Q_{\mathrm{cross}},
+  \label{eq:hen-cross}
+\end{equation}
+the first-law identity of the pass, with $Q_{\mathrm{cross}}$ the heat that
+crosses the pinch through process exchangers.  A network that meets its
+targets has $Q_{\mathrm{cross}}=0$.
+
+\paragraph{A network that crosses the pinch.}  \code{hen02\_cross\_pinch}
+moves one match: an exchanger puts heat from the hot stream above the pinch
+into the cold end of a cold stream below it.  The heat it moves crosses the
+pinch, so by Eq.~\eqref{eq:hen-cross} both utilities grow by that amount: the
+network uses $Q_{\mathrm{cross}}$ more of each utility than the target.  The excess is read from the pass; the crossing heat is the
+duty of the exchanger, and the two agree to the band of the golden.
+
+\paragraph{What the cases do not do.}  The pass is not asked to design, rank
+or cost a network.  The areas follow from the hand design and the declared
+$U$; no area or cost target is computed, and the optimum of the trade-off
+between area and utility is not searched (\code{PinchPass.H}: area and cost
+targets unauthorised).  The simultaneous formulation of the whole network
+(matches, stages, splits) is a mixed-integer nonconvex programme that the
+engine does not solve.
 \section{Shortcut distillation: Fenske--Underwood--Gilliland}\label{ch:fug}
 
 \begin{figure}[ht]
@@ -53464,6 +53756,11 @@ factorable nonconvex programs: Part I --- Convex underestimating problems,
 doi:10.1007/BF01580665. Source of the four inequalities that enclose a product of two
 bounded variables (Sec.~\ref{sec:pooling-bilinear}).
 
+\bibitem{WangSmith1994} Wang, Y. P. and Smith, R., Wastewater minimisation, \emph{Chemical
+Engineering Science} 49 (1994) 981--1006. Cited for the limiting composite curve of a
+fixed-load water network; the citation was taken from the design record and the paper's text
+was not read for this section (Sec.~\ref{sec:water-network}).
+
 \bibitem{Davidon1959} Davidon, W. C., ``Variable metric method for minimization'', SIAM J. Optim. 1 (1991) 1--17; the Argonne National Laboratory Research and Development Report ANL-5990 of May 1959 (revised November 1959), published with a belated preface (p.~1). Read for sec:sqp-dfp-bfgs: title page and preface (pp.~1--2), for the history only.
 
 \bibitem{FletcherPowell1963} Fletcher, R., \& Powell, M. J. D., ``A rapidly convergent descent method for minimization'', Comput. J. 6 (1963) 163--168. Read for sec:sqp-dfp-bfgs: the iteration and the update of $\mathbf H$, eq.~(7), p.~164; positive definiteness, Section~4, p.~164; termination in $n$ steps on a quadratic, Section~5, pp.~164--165.
@@ -54189,6 +54486,27 @@ Secs.~9.5.2 (Chen's correlation and the fits of its two figures), 9.5.6
 (Eq.~9.84) and 10.5 (vertical thermosiphon design), with Examples~9.7 and
 10.4, are Sec.~\ref{sec:thermosiphon-reboiler}.
 
+\bibitem{Kister1992} Kister, H.~Z., \emph{Distillation Design}, McGraw-Hill, New York,
+1992, ISBN 0-07-034909-6.  Ch.~6 (Example~6.1, pp.~337--352: a two-pass sieve depropanizer);
+Ch.~8, Sec.~8.3, pp.~517--521: trays against packings.
+
+\bibitem{PerryOld14} \emph{Perry's Chemical Engineers' Handbook}, Section~14,
+``Gas Absorption and Gas--Liquid System Design'', older edition (most likely the
+7th, 1997; inferred, the copy read has no title page), pp.~14-8, 14-17, 14-18, 14-78.
+
+\bibitem{vanElk2001} van Elk, E.~P., \emph{Gas--liquid reactions: influence of
+liquid bulk and mass transfer on process performance}, PhD thesis, Universiteit
+Twente, 2001, ISBN 90-365-16498.
+
+\bibitem{PerryPigford1953} Perry, R.~H.\ and Pigford, R.~L., ``Kinetics of
+gas--liquid reactions: simultaneous absorption and chemical reaction'',
+\emph{Ind.\ Eng.\ Chem.} \textbf{45}(6) (1953) 1247--1253.
+
+\bibitem{YanagiSakata1982} Yanagi, T.\ and Sakata, M., ``Performance of a
+commercial scale 14\,\% hole area sieve tray'', \emph{Ind.\ Eng.\ Chem.\
+Process Des.\ Dev.}\ \textbf{21} (1982) 712--717.  FRI 1.2~m column; Table~III
+tabulated runs, the 8\,\% tray in Figs.~12--13.
+
 \bibitem{Weisbach1845} Weisbach, J., \emph{Lehrbuch der Ingenieur- und
 Maschinen-Mechanik}, Vol.~1, Braunschweig, 1845; and Darcy, H.,
 \emph{Recherches exp\'erimentales relatives au mouvement de l'eau dans
@@ -54513,6 +54831,11 @@ was not seen, the law was read in ISC3 (below).
 \S\,51.100(ii), ``Good engineering practice (GEP) stack height'' (eCFR
 text, read): the greater of 65\,m and $H+1.5\,L$.
 
+\bibitem{Linnhoff1983} Linnhoff, B. and Hindmarsh, E., The pinch design method for heat
+exchanger networks, \emph{Chem. Eng. Sci.} \textbf{38} (1983) 745--763,
+doi:10.1016/0009-2509(83)80185-7. The design rules of Section~\ref{sec:hen-sequential}
+(CP rule, tick-off, splitting at the pinch); the case's numbers are Choupo's own.
+
 \bibitem{Fenske1932} Fenske, M. R., \emph{Ind. Eng. Chem.}\ \textbf{24},
 482, 1932.  The minimum stage count at total reflux,
 $N_{\min}=\ln[(x_{LK}/x_{HK})_D(x_{HK}/x_{LK})_B]/\ln\alpha_{LK}$, and
@@ -54592,14 +54915,6 @@ head, downcomer backup, and the weep point.
 \emph{Petroleum Refiner} \textbf{36} (1957).  The sieve-tray discharge
 coefficient $C_o$, charted against $A_h/A_p$ and plate thickness over hole
 diameter.
-
-\bibitem{Kister1992} Kister, H.~Z., \emph{Distillation Design}, McGraw-Hill, New York,
-1992, Ch.~6 (Example~6.1, pp.~337--352: a two-pass sieve depropanizer).
-
-\bibitem{YanagiSakata1982} Yanagi, T.\ and Sakata, M., ``Performance of a
-commercial scale 14\,\% hole area sieve tray'', \emph{Ind.\ Eng.\ Chem.\
-Process Des.\ Dev.}\ \textbf{21} (1982) 712--717.  FRI 1.2~m column; Table~III
-tabulated runs, the 8\,\% tray in Figs.~12--13.
 
 \bibitem{ChanFair1984} Chan, H.\ and Fair, J.~R., ``Prediction of point
 efficiencies on sieve trays.\ 1.\ Binary systems'', \emph{Ind.\ Eng.\ Chem.\

@@ -1,0 +1,61 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  hen02_cross_pinch -- design specification
+
+  Nine unknowns, nine conditions: the four exchanger areas, the four
+  utility duties and the split of H2.
+
+    A_E5  cross exchanger  -> C2 leaves it at 35 C (the declared move)
+    A_E1  recH1C1 area     -> H1 leaves it at 90 C
+    A_E4  recH2C1 area     -> C1 leaves it at 70 C
+    A_E3  recH2C2 area     -> C2 leaves it at 70 C
+    f_a   split of H2      -> the two branches leave at the same T
+    Q_cH1, Q_cH2, Q_hC1, Q_hC2 -> the four terminal temperatures
+\*---------------------------------------------------------------------------*/
+
+type         designSpec;
+
+manipulate
+(
+    { variable A_E1;   min 0.1 m2;   max 500 m2; }
+    { variable A_E3;   min 0.1 m2;   max 500 m2; }
+    { variable A_E4;   min 0.1 m2;   max 500 m2; }
+    { variable A_E5;   min 0.1 m2;   max 500 m2; }
+    { variable f_a;    complement f_b;   min 0.2;  max 0.8; }
+    { variable Q_cH1;  min -200 kW;  max 0 kW; }
+    { variable Q_cH2;  min -200 kW;  max 0 kW; }
+    { variable Q_hC1;  min 0 kW;     max 300 kW; }
+    { variable Q_hC2;  min 0 kW;     max 300 kW; }
+);
+
+targets
+(
+    { path  c2a.T;      value 308.15 K;  tol 1e-4 K; }
+    { path  h1a.T;      value 363.15 K;  tol 1e-4 K; }
+    { path  c1a.T;      value 343.15 K;  tol 1e-4 K; }
+    { path  c2b.T;      value 343.15 K;  tol 1e-4 K; }
+    { lhs   h2aOut.T;   rhs   h2bOut.T;  tol 1e-4 K; }
+    { path  h1Out.T;    value 333.15 K;  tol 1e-4 K; }
+    { path  h2Out.T;    value 333.15 K;  tol 1e-4 K; }
+    { path  c1Out.T;    value 398.15 K;  tol 1e-4 K; }
+    { path  c2Out.T;    value 373.15 K;  tol 1e-4 K; }
+);
+
+options
+{
+    maxIter      60;
+    tolF         1.0e-3;
+    fdStep       1.0e-4;
+}
+
+report
+{
+    file         designspec_history.csv;
+}

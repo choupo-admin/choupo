@@ -47,6 +47,28 @@
       },
       "stageModelText": "operation\n{\n    nStages        11;          // 10 sieve trays + the reboiler\n    feedStage      6;\n    refluxRatio    5;\n    distillateRate 12.5 kmol/h;\n    P              34 kPa;\n    condenser      { type total; }\n}"
     },
+    "packedAbsorber01_CO2_N2_water_isothermal": {
+      "kpis": {
+        "scrubber": {
+          "H_OG_CO2_m": 0.942891513734,
+          "L_over_V": 60.0,
+          "N_OG_CO2": 8.4845391898,
+          "height_m": 8.0,
+          "recovery_CO2": 0.943090988664
+        }
+      }
+    },
+    "packedAbsorber02_NH3_air_water_adiabatic": {
+      "kpis": {
+        "scrubber": {
+          "H_OG_NH3_m": 0.37595211956,
+          "L_over_V": 3.0,
+          "N_OG_NH3": 10.6396527427,
+          "height_m": 4.0,
+          "recovery_NH3": 0.999705170727
+        }
+      }
+    },
     "packedAbsorber03_CO2_water_mellapak250Y": {
       "kpis": {
         "scrubber": {

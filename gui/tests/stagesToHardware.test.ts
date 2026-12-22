@@ -42,8 +42,11 @@ import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { StagesToHardwareTool, stagesBlocks } from "../src/ui/methods/StagesToHardwareTool.js";
+import { ABSORBER_ROWS, COLUMN_TYPE_ROWS } from "../src/ui/methods/stagesToHardwareHeuristics.js";
+import { STAGES_QUIZ } from "../src/ui/methods/stagesToHardwareQuiz.js";
 import { STAGES_LIMITS, STAGES_OPENING, STAGES_STEPS } from "../src/ui/methods/stagesToHardwareLesson.js";
 import {
+  R9_SLOTS, packedPair, type PackedPair,
   CASE_NAMES, caseText, deviceRows, diameterMargin, fastReaction, efficiencySpread, findBlock, golden, loopFacts, removeBlock, splitterCopy,
 } from "../src/ui/methods/stagesToHardwareFacts.js";
 
@@ -53,10 +56,12 @@ const STEADY = join(REPO, "tutorials", "steady");
 const FOLDER: Record<keyof typeof CASE_NAMES, string> = {
   splitter: "distillation", shortcut: "distillation", design: "distillation", bed: "distillation", absorber: "absorption",
   tray: "distillation", structured: "distillation", reactive: "absorption", stageAbsorber: "absorption", slowRegime: "absorption",
+  co2Water: "absorption", nh3Water: "absorption",
 };
 const UNIT: Record<keyof typeof CASE_NAMES, string> = {
   splitter: "column37", shortcut: "column", design: "column", bed: "column", absorber: "scrubber",
   tray: "column", structured: "column", reactive: "scrubber", stageAbsorber: "scrubber", slowRegime: "none",
+  co2Water: "scrubber", nh3Water: "scrubber",
 };
 const LOG = readFileSync(join(HERE, "fixtures", "stagesToHardware_process05.log.txt"), "utf8");
 const SPLITTER_DICT = readFileSync(join(STEADY, "distillation", CASE_NAMES.splitter, "system", "flowsheetDict"), "utf8");
@@ -75,15 +80,15 @@ const html = (res: RunResult | null): string => renderToStaticMarkup(
     createElement(StagesToHardwareTool as FC<{ result?: RunResult | null }>, { result: res }))));
 
 describe("(a) the chapter as data", () => {
-  it("ten steps in order, with limits and an opening, and no digit of a run in the prose", () => {
-    expect(STAGES_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  it("twelve steps in order, with limits and an opening, and no digit of a run in the prose", () => {
+    expect(STAGES_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     expect(STAGES_LIMITS.length).toBeGreaterThan(3);
     expect(STAGES_OPENING.length).toBeGreaterThan(200);
     const prose = STAGES_STEPS.map((s) => s.body + (s.note ?? "")).join(" ") + STAGES_OPENING;
     expect(prose.replace(/Step \d/g, "")).not.toMatch(/\d/);
   });
   it("the blocks follow the steps", () => {
-    const b = stagesBlocks({ loop: "a", stage: "b", count: "c", diameter: "d", efficiency: "e", packing: "f", spec: "g", device: "h", reaction: "i", absorbers: "j" });
+    const b = stagesBlocks({ loop: "a", stage: "b", count: "c", diameter: "d", efficiency: "e", packing: "f", spec: "g", device: "h", reaction: "i", absorbers: "j", catalogue: "k", film: "l", problems: "m" });
     expect(b.map((x) => x.title)).toEqual(STAGES_STEPS.map((s) => s.title));
   });
 });
@@ -178,10 +183,90 @@ describe("(e) one quantity, one value, and the page renders", () => {
   });
 });
 
+describe("(e2) steps 11 and 12: goldens and named slots", () => {
+  it("every row is the case's golden and the bed height equals the product the page forms", () => {
+    const [c, n] = packedPair() as [PackedPair, PackedPair];
+    expect(c.hog).toBe(expectedRow("co2Water", "H_OG_CO2_m"));
+    expect(n.hog).toBe(expectedRow("nh3Water", "H_OG_NH3_m"));
+    expect(c.lOverV).toBe(expectedRow("co2Water", "L_over_V"));
+    for (const r of [c, n]) expect(Math.abs(r.hog * r.nog - r.height) / r.height).toBeLessThan(1e-4);
+  });
+  it("the engine prints no absorption factor, equivalent height or film share: the slots stay empty", () => {
+    const src = readFileSync(join(REPO, "src/unitOperations/separation/packed/PackedAbsorber.cpp"), "utf8");
+    expect(src).not.toMatch(/HETP_equivalent|"lambda_|absorptionFactor|liquidFilmShare|resistanceShare/);
+    expect(R9_SLOTS.map((x) => x.id)).toEqual(["lambda", "hetp", "liquid-share"]);
+  });
+  it("the page shows the slots as slots, with no number", () => {
+    const out = html(null);
+    expect(out).toContain('data-card="catalogue"');
+    expect(out).toContain('data-card="film"');
+    expect(out.split('data-slot="').length - 1).toBe(3);
+  });
+});
+
+describe("(e3) the two heuristic tables: three fields a row", () => {
+  const rows = [...COLUMN_TYPE_ROWS, ...ABSORBER_ROWS];
+  it("nine rows of the column table and eight of the absorber table, each with rules and a page", () => {
+    expect(COLUMN_TYPE_ROWS.length).toBe(9);
+    expect(ABSORBER_ROWS.length).toBe(8);
+    for (const r of rows) {
+      expect(r.claims.length).toBeGreaterThan(0);
+      for (const c of r.claims) expect(c.source).toMatch(/pp?\. \d|pages? \d/);
+    }
+  });
+  it("no rule is credited to the book that could not be read; the struck ones are listed as struck", () => {
+    for (const r of rows) for (const c of r.claims) expect(c.source + c.rule).not.toMatch(/Danckwerts/);
+    expect(rows.flatMap((r) => r.struck ?? []).some((x) => /Danckwerts/.test(x.what + x.why))).toBe(true);
+  });
+  it("an engine number is a golden row or the page's arithmetic on golden rows, else none", () => {
+    for (const r of rows) for (const n of r.engine()) expect(Number.isFinite(n.value)).toBe(true);
+    const w = ABSORBER_ROWS.find((r) => r.id === "water")!.engine();
+    expect(w[0]!.value).toBe(expectedRow("absorber", "recovery_CO2"));
+    const c = ABSORBER_ROWS.find((r) => r.id === "caustic")!.engine();
+    expect(c[0]!.value).toBe(expectedRow("reactive", "recovery_CO2"));
+    for (const id of ["spray-tower", "bubble-column", "venturi", "amine"]) {
+      expect(ABSORBER_ROWS.find((r) => r.id === id)!.engine()).toEqual([]);
+    }
+  });
+  it("both tables are on the page, with the disagreements and the struck rows", () => {
+    const out = html(null);
+    expect(out).toContain('data-card="column-type"');
+    expect(out).toContain('data-card="absorber-choice"');
+    expect(out.split('data-rule="').length - 1).toBe(17);
+    expect(out).toContain('data-differ=""');
+    expect(out).toContain('data-struck=""');
+  });
+});
+
 describe("(f) the wiring", () => {
-  it("the registry entry exists and is not live until steps 8-12 exist", () => {
+  it("the registry entry exists and is not live (go-live waits for the owner's screen)", () => {
     const e = METHOD_TOOLS.find((m) => m.id === "stages-to-hardware");
     expect(e).toBeDefined();
     expect(e?.status).toBe("planned");
+    expect(e?.theory).toBe("sec:stages-to-hardware");
+  });
+});
+
+describe("(g) the quiz and the problems", () => {
+  it("every key is computed from the goldens", () => {
+    const q = (id: string) => STAGES_QUIZ.find((x) => x.id === id)!;
+    const ans = (id: string) => q(id).options[q(id).correct];
+    expect(STAGES_QUIZ.length).toBe(9);
+    expect(ans("sh-passes")).toBe(String(expectedRow("splitter", "efficiencyPasses")));
+    expect(ans("sh-nmin")).toBe("the fewest stages, at total reflux");
+    const [c, n] = packedPair();
+    expect(ans("sh-hog")).toBe(c!.hog < n!.hog ? "carbon dioxide in water" : "ammonia in water");
+    const rec = [expectedRow("absorber", "recovery_CO2"), expectedRow("reactive", "recovery_CO2"), expectedRow("stageAbsorber", "recovery_NH3")];
+    expect(q("sh-recovery").correct).toBe(rec.indexOf(Math.max(...rec)));
+    for (const x of STAGES_QUIZ) {
+      expect(new Set(x.options).size).toBe(x.options.length);
+      expect(x.correct).toBeGreaterThanOrEqual(0);
+      expect(x.steps.every((s) => STAGES_STEPS.some((t) => t.n === s))).toBe(true);
+    }
+  });
+  it("the problems are on the page with their solutions and agree with the tables", () => {
+    const out = html(null);
+    expect(out).toContain('data-card="problems"');
+    for (const id of ["p1", "p2", "p3", "p4"]) expect(out).toContain(`data-problem="${id}"`);
   });
 });

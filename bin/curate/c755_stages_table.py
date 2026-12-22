@@ -48,6 +48,11 @@ KEYS = {
     "absorption/packedAbsorber05_CO2_NaOH_reactive": {"scrubber": [
         "height_m", "diameter_m", "recovery_CO2", "dP_bed_Pa", "Ha_min", "Ha_max", "E_min", "E_max"]},
     "absorption/absorber01_NH3_water": {"scrubber": ["recovery_NH3"]},
+    # A2b (steps 11-12): the same packing at two liquid loads, carbon dioxide in water and ammonia in water
+    "absorption/packedAbsorber01_CO2_N2_water_isothermal": {"scrubber": [
+        "height_m", "H_OG_CO2_m", "N_OG_CO2", "L_over_V", "recovery_CO2"]},
+    "absorption/packedAbsorber02_NH3_air_water_adiabatic": {"scrubber": [
+        "height_m", "H_OG_NH3_m", "N_OG_NH3", "L_over_V", "recovery_NH3"]},
 }
 
 

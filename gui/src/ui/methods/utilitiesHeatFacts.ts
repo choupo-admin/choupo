@@ -26,11 +26,17 @@
     (N) props/electrolyte/neutralWater01_pH_against_temperature: the pH of pure
         water solved from electroneutrality at 25, 100 and 250 C.
   RECORDS: T_in, P and dutyPerKg of the three steam records.
+  (R) steady/heat/heatExchanger01_water_water RATED at eight declared areas
+    (bin/curate/c633_exchanger_rows.py into exchangerRatingRecorded.json): the
+    engine's duty, outlets, log-mean difference, effectiveness and smallest
+    temperature difference of the unit at each area; Example 8 reads them and
+    designs nothing.
   PAGE: the latent heat hV - hL, the relative gap of a record's value from the
   engine's and of its pressure, the ratio of the liquid and vapour densities.
 \*---------------------------------------------------------------------------*/
 
 import table from "./utilitiesHeatTable.json";
+import rating from "./exchangerRatingRecorded.json";
 
 export const STEAM_WITNESS = "props/thermo/steamLevels01_utility_ladder_supercritical";
 export const WATER_WITNESS = "props/electrolyte/neutralWater01_pH_against_temperature";
@@ -86,3 +92,24 @@ export const SUPERCRITICAL_OPS = {
 export const NEUTRAL_PH = [25, 100, 250].map((tC) => ({
   tC, pH: neutral[`pure${tC}`]!.pH!, mOH: neutral[`pure${tC}`]!.m_OH!,
 }));
+
+// ---- Example 8: the engine RATES a declared area -------------------------------------------------
+
+export const RATING_WITNESS = "steady/heat/heatExchanger01_water_water";
+/** ENGINE (recorded native runs): what the unit `hx` printed at one declared area (m2). */
+export interface RatingRow {
+  area: number; U: number; Q_kW: number; T_hot_in: number; T_hot_out: number; T_cold_in: number; T_cold_out: number;
+  LMTD: number; NTU: number; effectiveness: number; dT_min_segments: number; C_hot: number; C_cold: number;
+}
+export const RATING_ROWS: readonly RatingRow[] = rating.rows as RatingRow[];
+/** PAGE: the order of the recorded areas must be increasing for the claim below to be read off the rows. */
+export const ratingAreas = (): number[] => RATING_ROWS.map((r) => r.area);
+/** PAGE: does the smallest temperature difference fall at every step of increasing area?  (a comparison of two engine rows each time) */
+export const dTminFallsWithArea = (): boolean => RATING_ROWS.every((r, i) => i === 0 || r.dT_min_segments < RATING_ROWS[i - 1]!.dT_min_segments);
+/** PAGE: does the duty rise at every step of increasing area? */
+export const dutyRisesWithArea = (): boolean => RATING_ROWS.every((r, i) => i === 0 || r.Q_kW > RATING_ROWS[i - 1]!.Q_kW);
+/** PAGE: the duty gained between the two largest recorded areas as a share of the duty at the largest (the flattening). */
+export function lastGainShare(): number {
+  const a = RATING_ROWS[RATING_ROWS.length - 1]!, b = RATING_ROWS[RATING_ROWS.length - 2]!;
+  return (a.Q_kW - b.Q_kW) / a.Q_kW;
+}

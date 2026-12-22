@@ -324,14 +324,15 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "\\(\\mathrm{CP}_\\mathrm{min}\\,(T_\\mathrm{h,in} - T_\\mathrm{c,in} - \\Delta T_\\mathrm{min})\\), "
       + "and the area grows without bound as \\(\\Delta T_\\mathrm{min}\\) tends to zero, because the "
       + "{@log-mean-difference|log-mean difference} falls with it.  A small \\(\\Delta T_\\mathrm{min}\\) requires more area and saves "
-      + "utility, a large one the reverse; {@heat-pinch|pinch analysis} sets this trade-off for a whole process.  The "
-      + "page's exchanger never cools the hot stream below its target, and what remains above the "
-      + "target goes to the cold utility.  Heat that leaves the recovery exchanger below about the "
+      + "utility, a large one the reverse; {@heat-pinch|pinch analysis} sets this trade-off for a whole process.  "
+      + "The engine's exchanger works the other way round: the area is the hardware, declared, and the outlet "
+      + "temperatures and the duty are results.  Example 8 therefore reads the engine's RATING of one exchanger at eight "
+      + "declared areas, and shows the smallest temperature difference falling as the area rises while the duty "
+      + "flattens at the limit set by the smaller heat-capacity flow.  Heat that leaves a recovery exchanger below about the "
       + "cooling-water temperature plus \\(\\Delta T_\\mathrm{min}\\) can be given only to cooling water "
       + "or air.  For such low-grade heat the alternatives are the heat pump, computed above, and the "
       + "{@absorption-refrigeration|absorption chiller} and the organic Rankine cycle, which this chapter names and does not "
-      + "compute.  \\(U\\) and every stream value are inputs: the example is the arithmetic of the "
-      + "trade-off, not a design.",
+      + "compute.  \\(U\\) and the streams are the case's inputs: the example is a rating, not a design.",
     formula: String.raw`Q = U A\,\Delta T_\mathrm{lm}, \quad \Delta T_\mathrm{lm} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1/\Delta T_2)}, \quad Q_\mathrm{rec} = \mathrm{CP}_\mathrm{min}\,(T_\mathrm{h,in} - T_\mathrm{c,in} - \Delta T_\mathrm{min})`,
     where: [
       { sym: "U", means: "The {@overall-heat-transfer-coefficient|overall heat-transfer coefficient}.  An input; real values depend on the fluids and the exchanger.", unit: "kW/(m2 K)" },
@@ -447,7 +448,7 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
       "Changes nothing: the area is fixed by the duty",
     ],
     correct: 0,
-    feedback: "Q = CPmin (Th,in - Tc,in - dTmin) grows as dTmin falls, and the log-mean difference shrinks with it, so the area grows (section Heat recovery before the cold utility).",
+    feedback: "Q = CPmin (Th,in - Tc,in - dTmin) grows as dTmin falls, and the log-mean difference shrinks with it, so the area grows; the engine's rating of one exchanger at rising areas shows the same (section Heat recovery before the cold utility, Example 8).",
   },
   {
     id: "steam-temperature-from-pressure", steps: [3],

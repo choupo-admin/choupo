@@ -177,6 +177,10 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
   {
     n: 5,
     title: "Balance on a section: the operating line",
+    defines: [
+      { id: "rectifying-line", name: "Rectifying line",
+        terms: ["rectifying line", "rectifying operating line"] },
+    ],
     body: "A cut between two stages, closed by the condenser at the top or by the reboiler at the foot, "
       + "isolates a section of the column.  Above the feed the envelope includes the condenser and the "
       + "stages down to stage \\(j\\), and the feed is not inside it: the vapour rising from stage \\(j+1\\) "
@@ -186,7 +190,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "of the {@operating-line|operating line}, which relates the composition of the vapour leaving a stage to that of the "
       + "liquid arriving from above it.  Where the molar flows of a section are constant, because the "
       + "latent heats of the components are equal and the shell is adiabatic, the line is straight with "
-      + "slope \\(R/(R+1)\\) above the feed.  The flows of the engine's column are not assumed constant: "
+      + "slope \\(R/(R+1)\\) above the feed, where it is the rectifying line, and the line below the feed is the stripping line.  The flows of the engine's column are not assumed constant: "
       + "the page applies the same two balances stage by stage to the compositions the engine solved, and "
       + "the table of the worked example is the result.",
     formula: String.raw`V_{j+1}\,y_{j+1} = L_j\,x_j + D\,x_D \;\; (j < N_F), \qquad L_j\,x_j = V_{j+1}\,y_{j+1} + B\,x_B \;\; (j \ge N_F)`,

@@ -289,7 +289,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   "utilities-heat-quality": {
     // 2026-12-06 (C535 rollout, Heat): the utilities page became the chapter on heating and cooling utilities.
     "a-heat-pump-that-raises-heat": "heat-pumps",
-    "area-against-utility-as-the-minimum-approach-shrinks": "example-8-area-against-cold-utility-as-the-minimum-temperature-difference-falls",
+    "area-against-utility-as-the-minimum-approach-shrinks": "example-8-the-engine-rates-an-exchanger-the-smallest-temperature-difference-fall",
+    "example-8-area-against-cold-utility-as-the-minimum-temperature-difference-falls": "example-8-the-engine-rates-an-exchanger-the-smallest-temperature-difference-fall",
     "below-ambient-cold-is-paid-for-in-work": "refrigeration-work-per-unit-of-cold",
     "check-yourself": "problems",
     "electricity-per-kw-of-cold": "example-5-work-per-kw-of-cold-carnot-and-real-coefficient-of-performance",

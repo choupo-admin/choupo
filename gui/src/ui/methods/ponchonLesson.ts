@@ -275,7 +275,7 @@ V_{n+1}\,h_{V,n+1} &= L_n\,h_{L,n} + D\,h_D + \lvert Q_C\rvert
       + "parallel, the flows vary within a section by the {@lever-rule|lever rule} above.  The effect on the reflux and "
       + "on the number of stages is obtained by solving both methods for the same pressure, feed, "
       + "products and reflux on the same equilibrium data, which the last example does: the Ponchon-"
-      + "Savarit stages with the engine's enthalpies, the McCabe-Thiele stages with straight operating "
+      + "Savarit stages with the engine's enthalpies, the McCabe-Thiele stages with straight {@rectifying-line|rectifying} and stripping operating "
       + "lines on the engine's tie-line compositions (mccabeStages in case/ponchonSavarit.ts).",
     formula: String.raw`y_{n+1} = \frac{R}{R+1}\,x_n + \frac{x_D}{R+1} \qquad \frac{L_n}{V_{n+1}} = \frac{R}{R+1}\ \text{in the rectifying section}`,
     where: [

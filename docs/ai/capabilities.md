@@ -38,6 +38,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - A nozzle or an ejector (converging-diverging / Laval nozzle, supersonic ...)
 - A non-Newtonian liquid in a pipe (laminar pressure drop of ...)
 - Agitation power of a stirred vessel (impeller power, power number ...)
+- A heat-exchanger network that meets the pinch targets, and one ...
 - Heat exchange (heater, cooler, exchanger, condenser, pinch)
 - Cooling tower (evaporative water cooling, Merkel number, approach to the ...)
 - Pumps, compressors, pipes (pressure drop, hydraulics)
@@ -53,6 +54,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - A calculated size turned into a bought one (a declared ...)
 - From the calculated to the bought, as a lesson (margin ...)
 - Why utilities far from ambient cost more, why hot heat ...
+- Which working fluid a heat pump should use: coefficient of ...
 
 ## Solvers, optimisation, dynamics, control and diagnosis
 
@@ -65,6 +67,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Is this symmetric matrix indefinite, and how many positive, negative ...
 - Can Choupo solve a nonlinear program (smooth objective, nonlinear equalities ...)
 - Several local optima of a blend with quality limits (a ...)
+- Least fresh water of operations with a fixed contaminant load ...
 - Fault detection and diagnosis (what is wrong with the plant ...)
 - Why chemistry is stiff and how a solver goes fast ...
 - evaluationBlock, threads, evaluationCpuLimit in options of method mads; (C587 S-A3a) ...

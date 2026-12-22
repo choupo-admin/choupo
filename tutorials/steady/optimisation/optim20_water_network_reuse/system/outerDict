@@ -1,0 +1,53 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Minimise the fresh water: the two fresh flows, equal weights.  Each
+  operation's inlet and outlet concentration (mole fraction of phenol) is
+  limited; the operation's load is fixed (LA, LB, LC).  A fresh flow has a
+  declared lower bound of 0.001 kmol/h so that an inlet mixer is never empty.
+  The inlet of C is the branch of A's outlet, so its limit is A's outlet limit.
+  The concentration of a mixer outlet is a ratio of two flows: the balance at
+  a mixer fed by streams of unknown flow and unknown concentration is bilinear.
+\*---------------------------------------------------------------------------*/
+
+type    optimization;
+method  sqp;
+
+variables
+(
+    { path streams.WA.F;  min 0.001 kmol/h; max 100 kmol/h; initial 25 kmol/h; }
+    { path streams.WB.F;  min 0.001 kmol/h; max 100 kmol/h; initial 20 kmol/h; }
+    { path variables.rAB; min 0; max 50; initial 1; }
+);
+
+objective
+{
+    kind   weightedSum;
+    terms  ( { kpi WA.F; weight 1 h/kmol; }
+             { kpi WB.F; weight 1 h/kmol; } );
+    sense  minimise;
+}
+
+constraints
+(
+    { kpi oA.x_phenol; atMost 100e-6; }
+    { kpi iB.x_phenol; atMost 50e-6; }
+    { kpi oB.x_phenol; atMost 150e-6; }
+    { kpi oC.x_phenol; atMost 400e-6; }
+);
+
+options
+{
+    maxIter   120;
+}
+
+report
+{
+    file        optimization_history.csv;
+}

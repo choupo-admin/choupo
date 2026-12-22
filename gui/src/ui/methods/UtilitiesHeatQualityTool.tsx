@@ -39,15 +39,17 @@ import {
   UTILITIES_LIMITS, UTILITIES_OPENING, UTILITIES_QUIZ, UTILITIES_STEPS,
 } from "./utilitiesHeatLesson.js";
 import { OriginMark } from "./origin.js";
+import { PointChart } from "./recordedCharts.js";
 import {
   APPROACH_OPS, NEUTRAL_PH, STEAM_LEVELS, STEAM_WITNESS, SUBCRITICAL_OPS, SUPERCRITICAL_OPS, WATER_WITNESS,
+  RATING_ROWS, RATING_WITNESS, dTminFallsWithArea, dutyRisesWithArea, lastGainShare,
   latentHeat, relGap, steamRow, tsatAtRecordPressure,
 } from "./utilitiesHeatFacts.js";
 import table from "./utilitiesHeatTable.json";
 import { SATURATION_RANGE, SATURATION_WITNESS } from "../../case/waterSaturation.js";
 import {
   ENGINE_DTMIN_DEFAULT, KELVIN, REFRIGERANTS, UTILITY_LEVELS, WATER_CRITICAL, canCondenseAt, canServe,
-  carnotFactor, coldPrice, coldestEvaporator, exchanger, heatPumpPrice, levelMargin, pickForDuty, tsatWater,
+  carnotFactor, coldPrice, coldestEvaporator, heatPumpPrice, levelMargin, pickForDuty, tsatWater,
   type UtilityLevel,
 } from "./utilitiesHeatMath.js";
 
@@ -487,68 +489,55 @@ function HeatPumpCard(): JSX.Element {
 
 // ---- heat recovery -------------------------------------------------------------
 
-export const DT_MIN_SWEEP: readonly number[] = [5, 10, 20, 30, 40];
+const RATING_UNITS: readonly [string, string][] = [
+  ["area, m2", "area"], ["duty, kW", "Q_kW"], ["hot out, K", "T_hot_out"], ["cold out, K", "T_cold_out"],
+  ["ΔT_lm, K", "LMTD"], ["smallest ΔT, K", "dT_min_segments"], ["effectiveness", "effectiveness"],
+];
 
 function RecoveryCard(): JSX.Element {
-  const [thIn, setThIn] = useState(180);
-  const [thT, setThT] = useState(40);
-  const [cph, setCph] = useState(10);
-  const [tcIn, setTcIn] = useState(60);
-  const [cpc, setCpc] = useState(10);
-  const [u, setU] = useState(0.5);
-  const [cwIn, setCwIn] = useState(25);
-  const [dt, setDt] = useState(20);
-  const run = (d: number) => exchanger({
-    thIn: thIn + KELVIN, thTarget: thT + KELVIN, cph, tcIn: tcIn + KELVIN, cpc, dtMin: d, u,
-  });
-  const main = run(dt);
+  const [k, setK] = useState(2);
+  const sel = RATING_ROWS[k]!;
+  const first = RATING_ROWS[0]!, last = RATING_ROWS[RATING_ROWS.length - 1]!;
   return (
-    <Example n={8} title="Area against cold utility as the minimum temperature difference falls">
-      <OriginMark of={["page", "assumption"]}
-        arithmetic="Q = CPmin (Th,in − Tc,in − ΔTmin), not beyond the hot stream's target; outlet temperatures from the two heat balances; A = Q/(U ΔT_lm)"
-        set={["the two streams", "U", "the cooling-water inlet temperature", "ΔTmin of the last row"]} />
-      <Box style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
-        <Num id="rec-thIn" label="hot stream in, °C" value={thIn} min={80} max={500} step={10} onChange={setThIn} />
-        <Num id="rec-thT" label="hot stream target, °C" value={thT} min={20} max={100} step={5} onChange={setThT} />
-        <Num id="rec-cph" label="hot CP, kW/K" value={cph} min={1} max={100} step={1} onChange={setCph} />
-        <Num id="rec-tcIn" label="cold stream in, °C" value={tcIn} min={20} max={150} step={5} onChange={setTcIn} />
-        <Num id="rec-cpc" label="cold CP, kW/K" value={cpc} min={1} max={100} step={1} onChange={setCpc} />
-        <Num id="rec-u" label="U, kW/(m2 K)" value={u} min={0.05} max={5} step={0.05} onChange={setU} />
-        <Num id="rec-cw" label="cooling-water inlet, °C" value={cwIn} min={5} max={40} step={1} onChange={setCwIn} />
-      </Box>
-      <Box style={{ maxWidth: 420 }}>
-        <Text size="xs">minimum temperature difference, last row: ΔTmin = {dt} K</Text>
-        <Slider min={2} max={60} step={1} value={dt} onChange={setDt} label={null} data-knob="rec-dt" />
-      </Box>
+    <Example n={8} title="The engine rates an exchanger: the smallest temperature difference falls as the area rises">
+      <OriginMark of="engine" run={{ mode: "recorded", case: RATING_WITNESS, commit: "bin/curate/c633_exchanger_rows.py: eight native runs, only the declared area edited" }}
+        note="every number of the table and the chart is what the unit printed at that declared area; the page computes none of them" />
+      <Text size="sm">
+        The engine does not design an area for a chosen ΔTmin: it takes the area as hardware and prints the outlets.  The case is
+        liquid water on both sides, the hot stream entering at {first.T_hot_in} K and the cold one at {first.T_cold_in} K, U = {first.U} W/(m2 K),
+        counter-current; the same case is run at {RATING_ROWS.length} declared areas.
+      </Text>
       <Box style={SCROLL}>
-        <Table withTableBorder fz="xs" w="auto">
-          <Table.Thead><Table.Tr><Table.Th>ΔTmin, K</Table.Th><Table.Th>recovered, kW</Table.Th><Table.Th>left for cooling water, kW</Table.Th><Table.Th>ΔT_lm, K</Table.Th><Table.Th>area, m2</Table.Th></Table.Tr></Table.Thead>
+        <Table withTableBorder fz="xs" w="auto" data-rating-table="">
+          <Table.Thead><Table.Tr>{RATING_UNITS.map(([h]) => <Table.Th key={h}>{h}</Table.Th>)}</Table.Tr></Table.Thead>
           <Table.Tbody>
-            {[...DT_MIN_SWEEP, dt].map((d, i) => {
-              const r = run(d);
-              return (
-                <Table.Tr key={i}><Table.Td>{d}{i === DT_MIN_SWEEP.length ? " (slider)" : ""}</Table.Td>
-                  <Table.Td>{g3(r.qRecovered)}</Table.Td><Table.Td>{g3(r.qCooling)}</Table.Td>
-                  <Table.Td>{g3(r.lmtd)}</Table.Td><Table.Td>{r.feasible ? g3(r.area) : "no recovery"}</Table.Td></Table.Tr>
-              );
-            })}
+            {RATING_ROWS.map((r, i) => (
+              <Table.Tr key={r.area} data-rating-row={r.area} style={i === k ? { fontWeight: 700 } : undefined}>
+                {RATING_UNITS.map(([h, key]) => <Table.Td key={h}>{g4((r as unknown as Record<string, number>)[key]!)}</Table.Td>)}
+              </Table.Tr>
+            ))}
           </Table.Tbody>
         </Table>
       </Box>
-      {thT < cwIn + dt && (
-        <Alert color="yellow" variant="light" p="xs">
-          <Text size="xs">
-            The target ({thT} °C) is below the cooling-water inlet plus ΔTmin ({cwIn + dt} °C): the last part
-            of the cooling cannot be done by cooling water at this temperature difference.
-          </Text>
-        </Alert>
-      )}
-      {main.feasible && (
-        <Text size="sm">
-          At the slider's ΔTmin the hot stream leaves the recovery exchanger at {g3(main.thOut - KELVIN)} °C and the
-          cold stream at {g3(main.tcOut - KELVIN)} °C.
-        </Text>
-      )}
+      <PointChart id="dtmin-vs-area" xLog yLog xLabel="declared area, m2" yLabel="smallest ΔT, K" xTicks={[2, 5, 10, 20, 50, 100, 200, 500]}
+        ariaLabel="Smallest temperature difference found along the exchanger against the declared area, on logarithmic axes"
+        series={[{ id: "dtmin", label: "smallest temperature difference the engine found (recorded runs)", marker: "circle", line: true,
+          points: RATING_ROWS.map((r) => ({ x: r.area, y: r.dT_min_segments })) }]} />
+      <Box style={{ maxWidth: 420 }}>
+        <Text size="xs">declared area of the row read below: {sel.area} m2</Text>
+        <Slider min={0} max={RATING_ROWS.length - 1} step={1} value={k} onChange={setK} label={null} data-knob="rec-area" />
+      </Box>
+      <Text size="sm" data-rating-reading="">
+        At {sel.area} m2 the engine prints a duty of {g4(sel.Q_kW)} kW; the hot stream leaves at {g4(sel.T_hot_out)} K and the cold stream at {g4(sel.T_cold_out)} K,
+        the closest approach along the exchanger is {g3(sel.dT_min_segments)} K and the effectiveness {g3(sel.effectiveness)}.
+      </Text>
+      <Text size="sm" data-rating-claim="">
+        From {first.area} to {last.area} m2 the smallest difference {dTminFallsWithArea() ? "falls at every step" : "does not fall at every step"}, from {g3(first.dT_min_segments)} K
+        to {g3(last.dT_min_segments)} K, while the duty {dutyRisesWithArea() ? "rises at every step" : "does not rise at every step"} from {g3(first.Q_kW)} to {g3(last.Q_kW)} kW and flattens: the
+        last step gains {g3(100 * lastGainShare())} % of the duty.  The heat that can be recovered has a limit set by the stream with the smaller heat-capacity flow
+        (here the hot one, {g4(last.C_hot)} W/K against {g4(last.C_cold)} W/K), and the area spent beyond the knee buys almost nothing; that trade-off is the one {" "}
+        <b>ΔTmin</b> sets when the area is the unknown.
+      </Text>
     </Example>
   );
 }

@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  hen01_four_stream_mer -- meta-control
+
+  The four-stream problem of pinch01_four_stream_classic, WIRED: two-stream
+  exchangers, three utility units, one split and one mix, designed by the
+  sequential method of Linnhoff and Hindmarsh (Chem. Eng. Sci. 38 (1983)
+  745) at dTmin = 20 K.  The exchanger areas and the three utility duties
+  are not typed: system/outerDict solves them for the terminal temperatures
+  of the hand design.
+\*---------------------------------------------------------------------------*/
+
+tier          tutorial;
+application   choupoSolve;
+description   "Sequential HEN design: the four-stream problem wired as the maximum-energy-recovery network (dTmin 20 K)";
+
+verbosity     2;

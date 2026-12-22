@@ -1,0 +1,187 @@
+{
+ "_comment": "RECORDED native runs by bin/curate/c633_gasline_rows.py; --check re-runs. Do not edit.",
+ "case": "steady/hydraulics/pipe09_isothermal_gas_line",
+ "what": "the engine's outlet pressure at four flows and five lengths per flow (fractions of the engine's own L_max at that flow); scratch copies with the feed and the length edited as text",
+ "rows": [
+  {
+   "flow_kmolh": 20,
+   "share_of_Lmax": 0.1,
+   "L_m": 273.966,
+   "L_max_m": 2739.66154814,
+   "P_in": 800000,
+   "P_out": 759204.423932,
+   "P_out_meanDensity": 759242.987717
+  },
+  {
+   "flow_kmolh": 20,
+   "share_of_Lmax": 0.25,
+   "L_m": 684.915,
+   "L_max_m": 2739.66154814,
+   "P_in": 800000,
+   "P_out": 693516.391015,
+   "P_out_meanDensity": 693631.592412
+  },
+  {
+   "flow_kmolh": 20,
+   "share_of_Lmax": 0.5,
+   "L_m": 1369.83,
+   "L_max_m": 2739.66154814,
+   "P_in": 800000,
+   "P_out": 567331.549612,
+   "P_out_meanDensity": 567670.302186
+  },
+  {
+   "flow_kmolh": 20,
+   "share_of_Lmax": 0.75,
+   "L_m": 2054.75,
+   "L_max_m": 2739.66154814,
+   "P_in": 800000,
+   "P_out": 403245.293924,
+   "P_out_meanDensity": 404194.505356
+  },
+  {
+   "flow_kmolh": 20,
+   "share_of_Lmax": 0.9,
+   "L_m": 2465.7,
+   "L_max_m": 2739.66154814,
+   "P_in": 800000,
+   "P_out": 258425.276489,
+   "P_out_meanDensity": 260859.80486
+  },
+  {
+   "flow_kmolh": 45,
+   "share_of_Lmax": 0.1,
+   "L_m": 54.9132,
+   "L_max_m": 549.132019304,
+   "P_in": 800000,
+   "P_out": 759952.2029,
+   "P_out_meanDensity": 760143.552311
+  },
+  {
+   "flow_kmolh": 45,
+   "share_of_Lmax": 0.25,
+   "L_m": 137.283,
+   "L_max_m": 549.132019304,
+   "P_in": 800000,
+   "P_out": 695523.488859,
+   "P_out_meanDensity": 696093.061523
+  },
+  {
+   "flow_kmolh": 45,
+   "share_of_Lmax": 0.5,
+   "L_m": 274.566,
+   "L_max_m": 549.132019304,
+   "P_in": 800000,
+   "P_out": 572006.226516,
+   "P_out_meanDensity": 573664.623801
+  },
+  {
+   "flow_kmolh": 45,
+   "share_of_Lmax": 0.75,
+   "L_m": 411.849,
+   "L_max_m": 549.132019304,
+   "P_in": 800000,
+   "P_out": 412165.644196,
+   "P_out_meanDensity": 416697.313288
+  },
+  {
+   "flow_kmolh": 45,
+   "share_of_Lmax": 0.9,
+   "L_m": 494.219,
+   "L_max_m": 549.132019304,
+   "P_in": 800000,
+   "P_out": 272514.842499,
+   "P_out_meanDensity": 283485.016551
+  },
+  {
+   "flow_kmolh": 80,
+   "share_of_Lmax": 0.1,
+   "L_m": 16.8153,
+   "L_max_m": 168.153324299,
+   "P_in": 800000,
+   "P_out": 761467.682672,
+   "P_out_meanDensity": 762047.676956
+  },
+  {
+   "flow_kmolh": 80,
+   "share_of_Lmax": 0.25,
+   "L_m": 42.0383,
+   "L_max_m": 168.153324299,
+   "P_in": 800000,
+   "P_out": 699564.206806,
+   "P_out_meanDensity": 701278.460106
+  },
+  {
+   "flow_kmolh": 80,
+   "share_of_Lmax": 0.5,
+   "L_m": 84.0767,
+   "L_max_m": 168.153324299,
+   "P_in": 800000,
+   "P_out": 581261.607449,
+   "P_out_meanDensity": 586159.19737
+  },
+  {
+   "flow_kmolh": 80,
+   "share_of_Lmax": 0.75,
+   "L_m": 126.115,
+   "L_max_m": 168.153324299,
+   "P_in": 800000,
+   "P_out": 429218.525454,
+   "P_out_meanDensity": 442011.406267
+  },
+  {
+   "flow_kmolh": 80,
+   "share_of_Lmax": 0.9,
+   "L_m": 151.338,
+   "L_max_m": 168.153324299,
+   "P_in": 800000,
+   "P_out": 297940.338867,
+   "P_out_meanDensity": 326265.076164
+  },
+  {
+   "flow_kmolh": 120,
+   "share_of_Lmax": 0.1,
+   "L_m": 6.98507,
+   "L_max_m": 69.8507165459,
+   "P_in": 800000,
+   "P_out": 763612.685662,
+   "P_out_meanDensity": 764839.334315
+  },
+  {
+   "flow_kmolh": 120,
+   "share_of_Lmax": 0.25,
+   "L_m": 17.4627,
+   "L_max_m": 69.8507165459,
+   "P_in": 800000,
+   "P_out": 705244.926094,
+   "P_out_meanDensity": 708835.539013
+  },
+  {
+   "flow_kmolh": 120,
+   "share_of_Lmax": 0.5,
+   "L_m": 34.9254,
+   "L_max_m": 69.8507165459,
+   "P_in": 800000,
+   "P_out": 594060.941814,
+   "P_out_meanDensity": 604065.925819
+  },
+  {
+   "flow_kmolh": 120,
+   "share_of_Lmax": 0.75,
+   "L_m": 52.388,
+   "L_max_m": 69.8507165459,
+   "P_in": 800000,
+   "P_out": 452056.054652,
+   "P_out_meanDensity": 476806.304272
+  },
+  {
+   "flow_kmolh": 120,
+   "share_of_Lmax": 0.9,
+   "L_m": 62.8656,
+   "L_max_m": 69.8507165459,
+   "P_in": 800000,
+   "P_out": 330460.964435,
+   "P_out_meanDensity": 380543.167266
+  }
+ ]
+}

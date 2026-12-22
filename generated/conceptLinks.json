@@ -1,8 +1,8 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 292,
-  "linkCount": 1533,
+  "conceptCount": 295,
+  "linkCount": 1541,
   "chapterCount": 163,
   "concepts": [
     {
@@ -246,6 +246,32 @@
       ]
     },
     {
+      "id": "volumetric-heating-capacity",
+      "name": "Volumetric heating capacity",
+      "terms": [
+        "volumetric heating capacity"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "size-heat-per-cubic-metre-of-suction-vapour",
+      "title": "Size: heat per cubic metre of suction vapour",
+      "linkedFrom": []
+    },
+    {
+      "id": "transcritical-cycle",
+      "name": "Transcritical cycle",
+      "terms": [
+        "transcritical cycle"
+      ],
+      "not": [],
+      "tool": "heat-pump-cycle",
+      "toolLabel": "How a heat pump works",
+      "key": "carbon-dioxide-does-not-condense-above-its-critical-temperature",
+      "title": "Carbon dioxide does not condense above its critical temperature",
+      "linkedFrom": []
+    },
+    {
       "id": "global-warming-potential",
       "name": "Global warming potential",
       "terms": [
@@ -433,7 +459,7 @@
         },
         {
           "tool": "heat-pump-cycle",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "thermo-experiments",
@@ -539,7 +565,7 @@
         },
         {
           "tool": "heat-pump-cycle",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "cold-from-heat",
@@ -3237,6 +3263,10 @@
       "title": "The saturation line: vapour pressure against temperature",
       "linkedFrom": [
         {
+          "tool": "heat-pump-cycle",
+          "marks": 1
+        },
+        {
           "tool": "thermo-experiments",
           "marks": 1
         },
@@ -3546,7 +3576,7 @@
         },
         {
           "tool": "heat-pump-cycle",
-          "marks": 2
+          "marks": 3
         },
         {
           "tool": "flash-operating-line",
@@ -6373,6 +6403,37 @@
       "linkedFrom": [
         {
           "tool": "ponchon-savarit",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "rectifying-line",
+      "name": "Rectifying line",
+      "terms": [
+        "rectifying line",
+        "rectifying operating line"
+      ],
+      "not": [],
+      "tool": "column-system",
+      "toolLabel": "The column as a system",
+      "key": "balance-on-a-section-the-operating-line",
+      "title": "Balance on a section: the operating line",
+      "linkedFrom": [
+        {
+          "tool": "ponchon-savarit",
+          "marks": 1
+        },
+        {
+          "tool": "mccabe",
+          "marks": 1
+        },
+        {
+          "tool": "rayleigh",
+          "marks": 1
+        },
+        {
+          "tool": "feed-stage",
           "marks": 1
         }
       ]
@@ -10496,7 +10557,7 @@
     {
       "tool": "heat-pump-cycle",
       "label": "How a heat pump works",
-      "homes": 11,
+      "homes": 13,
       "marks": [
         {
           "concept": "vapour-pressure",
@@ -10556,7 +10617,23 @@
         },
         {
           "concept": "equation-of-state",
-          "in": "Which fluid may be used: three questions"
+          "in": "The same machine, other fluids"
+        },
+        {
+          "concept": "entropy",
+          "in": "The valve's toll"
+        },
+        {
+          "concept": "critical-point",
+          "in": "The valve's toll"
+        },
+        {
+          "concept": "exergy",
+          "in": "The valve's toll"
+        },
+        {
+          "concept": "superheat",
+          "in": "Hot discharges and wet isentropes"
         },
         {
           "concept": "superheat",
@@ -11468,6 +11545,10 @@
         },
         {
           "concept": "lever-rule",
+          "in": "Constant molar overflow"
+        },
+        {
+          "concept": "rectifying-line",
           "in": "Constant molar overflow"
         }
       ]
@@ -12822,7 +12903,7 @@
     {
       "tool": "column-system",
       "label": "The column as a system",
-      "homes": 3,
+      "homes": 4,
       "marks": [
         {
           "concept": "steady-state",
@@ -13342,6 +13423,10 @@
         },
         {
           "concept": "operating-line",
+          "in": "Rectifying and stripping operating lines"
+        },
+        {
+          "concept": "rectifying-line",
           "in": "Rectifying and stripping operating lines"
         },
         {
@@ -14763,6 +14848,10 @@
           "in": "Constant relative volatility"
         },
         {
+          "concept": "rectifying-line",
+          "in": "Batch rectification"
+        },
+        {
           "concept": "operating-line",
           "in": "Batch rectification"
         },
@@ -15024,6 +15113,10 @@
         },
         {
           "concept": "operating-line",
+          "in": "Optimum feed stage on the McCabe-Thiele diagram"
+        },
+        {
+          "concept": "rectifying-line",
           "in": "Optimum feed stage on the McCabe-Thiele diagram"
         },
         {
@@ -17377,7 +17470,7 @@
         },
         {
           "concept": "estimate-class",
-          "in": "Estimate class"
+          "in": "Spread between the early routes"
         }
       ]
     },

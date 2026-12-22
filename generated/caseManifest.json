@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2186,
+  "cases": 2203,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 53
@@ -32331,6 +32331,40 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/heat/hen01_four_stream_mer": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heatExchanger",
+    "heater",
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/heat/hen02_cross_pinch": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "heatExchanger",
+    "heater",
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/heat/hx01_heater": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33625,6 +33659,21 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/optimisation/optim20_water_network_reuse": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "mixer",
+    "splitter"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/optimisation/pareto01_purity_energy": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -33879,6 +33928,200 @@
    "roles": [
     "anchored"
    ],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant01_ammonia_cubic": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant02_propane": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant03_propene": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant04_isobutane": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant05_butane": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant06_dimethylEther": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant07_R134a": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant08_R32": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant09_R1234yf": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant10_R1234zeE": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "phiPhi"
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant11_co2_subcritical": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant12_co2_transcritical_80bar": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant13_co2_transcritical_90bar": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/power/refrigerant14_co2_transcritical_100bar": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "compressor",
+    "phaseChanger",
+    "valve"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
    "hasGolden": true
   },
   "tutorials/steady/reactors/aceticAcid01_gibbsReactor": {
@@ -37725,6 +37968,8 @@
     "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
+    "tutorials/steady/heat/hen01_four_stream_mer",
+    "tutorials/steady/heat/hen02_cross_pinch",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxBought01_margin_and_stock",
@@ -37803,6 +38048,7 @@
     "tutorials/steady/optimisation/optim17_integer_search_column",
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
+    "tutorials/steady/optimisation/optim20_water_network_reuse",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -37819,6 +38065,20 @@
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/power/rankine05_condensing_cycle",
+    "tutorials/steady/power/refrigerant01_ammonia_cubic",
+    "tutorials/steady/power/refrigerant02_propane",
+    "tutorials/steady/power/refrigerant03_propene",
+    "tutorials/steady/power/refrigerant04_isobutane",
+    "tutorials/steady/power/refrigerant05_butane",
+    "tutorials/steady/power/refrigerant06_dimethylEther",
+    "tutorials/steady/power/refrigerant07_R134a",
+    "tutorials/steady/power/refrigerant08_R32",
+    "tutorials/steady/power/refrigerant09_R1234yf",
+    "tutorials/steady/power/refrigerant10_R1234zeE",
+    "tutorials/steady/power/refrigerant11_co2_subcritical",
+    "tutorials/steady/power/refrigerant12_co2_transcritical_80bar",
+    "tutorials/steady/power/refrigerant13_co2_transcritical_90bar",
+    "tutorials/steady/power/refrigerant14_co2_transcritical_100bar",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",
@@ -38129,6 +38389,20 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
+    "tutorials/steady/power/refrigerant01_ammonia_cubic",
+    "tutorials/steady/power/refrigerant02_propane",
+    "tutorials/steady/power/refrigerant03_propene",
+    "tutorials/steady/power/refrigerant04_isobutane",
+    "tutorials/steady/power/refrigerant05_butane",
+    "tutorials/steady/power/refrigerant06_dimethylEther",
+    "tutorials/steady/power/refrigerant07_R134a",
+    "tutorials/steady/power/refrigerant08_R32",
+    "tutorials/steady/power/refrigerant09_R1234yf",
+    "tutorials/steady/power/refrigerant10_R1234zeE",
+    "tutorials/steady/power/refrigerant11_co2_subcritical",
+    "tutorials/steady/power/refrigerant12_co2_transcritical_80bar",
+    "tutorials/steady/power/refrigerant13_co2_transcritical_90bar",
+    "tutorials/steady/power/refrigerant14_co2_transcritical_100bar",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/rotating/compressor01_air",
     "tutorials/steady/rotating/compressor02_designspec_pout",
@@ -38511,6 +38785,8 @@
     "tutorials/steady/heat/heatExchanger04_bell_delaware_rating",
     "tutorials/steady/heat/heatExchanger05_bell_delaware_auto",
     "tutorials/steady/heat/heatExchanger06_gas_cooler_in_tubes",
+    "tutorials/steady/heat/hen01_four_stream_mer",
+    "tutorials/steady/heat/hen02_cross_pinch",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxWorkflow1_design_from_duty",
     "tutorials/steady/heat/hxWorkflow2_rate_designed",
@@ -38537,6 +38813,8 @@
     "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
+    "tutorials/steady/heat/hen01_four_stream_mer",
+    "tutorials/steady/heat/hen02_cross_pinch",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/pinch01_four_stream_classic",
     "tutorials/steady/heat/pinch02_two_pinches_mer",
@@ -38694,10 +38972,13 @@
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
     "tutorials/steady/flowsheets/tank01_two_feeds",
     "tutorials/steady/gibbs/claus01_thermal_stage",
+    "tutorials/steady/heat/hen01_four_stream_mer",
+    "tutorials/steady/heat/hen02_cross_pinch",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
+    "tutorials/steady/optimisation/optim20_water_network_reuse",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
@@ -38795,6 +39076,20 @@
     "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
     "tutorials/steady/power/rankine04_wet_condenser",
+    "tutorials/steady/power/refrigerant01_ammonia_cubic",
+    "tutorials/steady/power/refrigerant02_propane",
+    "tutorials/steady/power/refrigerant03_propene",
+    "tutorials/steady/power/refrigerant04_isobutane",
+    "tutorials/steady/power/refrigerant05_butane",
+    "tutorials/steady/power/refrigerant06_dimethylEther",
+    "tutorials/steady/power/refrigerant07_R134a",
+    "tutorials/steady/power/refrigerant08_R32",
+    "tutorials/steady/power/refrigerant09_R1234yf",
+    "tutorials/steady/power/refrigerant10_R1234zeE",
+    "tutorials/steady/power/refrigerant11_co2_subcritical",
+    "tutorials/steady/power/refrigerant12_co2_transcritical_80bar",
+    "tutorials/steady/power/refrigerant13_co2_transcritical_90bar",
+    "tutorials/steady/power/refrigerant14_co2_transcritical_100bar",
     "tutorials/steady/reactors/ammoniaConverter01_industrial",
     "tutorials/steady/reactors/ammoniaConverter02_activity",
     "tutorials/steady/reactors/ammoniaConverter03_equilibrium",
@@ -38962,10 +39257,13 @@
     "tutorials/steady/flowsheets/process03_recycle",
     "tutorials/steady/flowsheets/proxy01_gas_loop",
     "tutorials/steady/flowsheets/recycle_autoinit_tear",
+    "tutorials/steady/heat/hen01_four_stream_mer",
+    "tutorials/steady/heat/hen02_cross_pinch",
     "tutorials/steady/membranes/membrane18_nf_feed_and_bleed",
     "tutorials/steady/membranes/membrane27_swro_energy_recovery",
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
+    "tutorials/steady/optimisation/optim20_water_network_reuse",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
@@ -39084,7 +39382,21 @@
     "tutorials/steady/flowsheets/valve_refusal_pressure_raise",
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
-    "tutorials/steady/power/heatPump02_water_vacuum_cycle"
+    "tutorials/steady/power/heatPump02_water_vacuum_cycle",
+    "tutorials/steady/power/refrigerant01_ammonia_cubic",
+    "tutorials/steady/power/refrigerant02_propane",
+    "tutorials/steady/power/refrigerant03_propene",
+    "tutorials/steady/power/refrigerant04_isobutane",
+    "tutorials/steady/power/refrigerant05_butane",
+    "tutorials/steady/power/refrigerant06_dimethylEther",
+    "tutorials/steady/power/refrigerant07_R134a",
+    "tutorials/steady/power/refrigerant08_R32",
+    "tutorials/steady/power/refrigerant09_R1234yf",
+    "tutorials/steady/power/refrigerant10_R1234zeE",
+    "tutorials/steady/power/refrigerant11_co2_subcritical",
+    "tutorials/steady/power/refrigerant12_co2_transcritical_80bar",
+    "tutorials/steady/power/refrigerant13_co2_transcritical_90bar",
+    "tutorials/steady/power/refrigerant14_co2_transcritical_100bar"
    ],
    "williamsOttoPlant": [
     "tutorials/ctrl/ctrl12_williams_otto",
@@ -41792,6 +42104,8 @@
     "tutorials/steady/heat/heater03_wet_water_1atm_overspecified",
     "tutorials/steady/heat/heatlink01_condenser_to_heater",
     "tutorials/steady/heat/heatlink02_condenser_feed_preheat",
+    "tutorials/steady/heat/hen01_four_stream_mer",
+    "tutorials/steady/heat/hen02_cross_pinch",
     "tutorials/steady/heat/hx01_heater",
     "tutorials/steady/heat/hx02_condensing_steam",
     "tutorials/steady/heat/hxBought01_margin_and_stock",
@@ -41866,6 +42180,7 @@
     "tutorials/steady/optimisation/optim17_integer_search_column",
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
+    "tutorials/steady/optimisation/optim20_water_network_reuse",
     "tutorials/steady/optimisation/pareto01_purity_energy",
     "tutorials/steady/optimisation/sensitivity01_column_reflux",
     "tutorials/steady/optimisation/sensitivity02_feasibility_map",
@@ -41882,6 +42197,10 @@
     "tutorials/steady/power/rankine03_wet_exhaust",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/power/rankine05_condensing_cycle",
+    "tutorials/steady/power/refrigerant11_co2_subcritical",
+    "tutorials/steady/power/refrigerant12_co2_transcritical_80bar",
+    "tutorials/steady/power/refrigerant13_co2_transcritical_90bar",
+    "tutorials/steady/power/refrigerant14_co2_transcritical_100bar",
     "tutorials/steady/reactors/aceticAcid01_gibbsReactor",
     "tutorials/steady/reactors/acetone02_declared_gas_is_liquid_refusal",
     "tutorials/steady/reactors/acetone02_luyben_reactor",

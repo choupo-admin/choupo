@@ -1,0 +1,15 @@
+/*--------------------------------*- Choupo -*-----------------------*\
+  refrigerant10_R1234zeE  --  meta-control
+\*---------------------------------------------------------------------------*/
+
+application   choupoSolve;
+description   "Vapour-compression cycle of R-1234ze(E) on Peng-Robinson between saturation at 263.15 K and 308.15 K, the flowsheet of heatPump01: one of the working fluids the heat-pump chapter compares.";
+
+verbosity     3;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+    energyBalance  { }
+}

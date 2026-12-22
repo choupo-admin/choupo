@@ -47,29 +47,29 @@ import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { coilKW, workKW } from "../src/ui/methods/notVillainFacts.js";
 
 describe("(a) the chapter as data", () => {
-  it("sixteen steps (eleven of the cycle, five of the law), the mechanism first, with limits and an opening, and no digit of a run in the prose", () => {
-    expect(HEATPUMP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
+  it("twenty-two steps (the cycle, the fluid comparison and the law between the working fluid and the butane splitter), the mechanism first, with limits and an opening, and no digit of a run in the prose", () => {
+    expect(HEATPUMP_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]);
     expect(HEATPUMP_STEPS[0]!.title).toMatch(/boils cold and condenses hot/);
     expect(HEATPUMP_LIMITS.length).toBeGreaterThan(2);
     expect(HEATPUMP_OPENING.length).toBeGreaterThan(200);
-    const prose = HEATPUMP_STEPS.filter((s) => s.n <= 11).map((s) => s.body + (s.note ?? "")).join(" ") + HEATPUMP_OPENING;
+    const prose = HEATPUMP_STEPS.filter((s) => s.n <= 10 || s.n === 22).map((s) => s.body + (s.note ?? "")).join(" ") + HEATPUMP_OPENING;
     expect(prose).not.toMatch(/\d/);
     expect(prose).not.toMatch(/\b(you|your)\b/i);
   });
-  it("the homes are declared by the steps that decided them: five of the cycle, six of the law", () => {
+  it("the homes are declared by the steps that decided them: five of the cycle, six of the law, two of the fluid comparison", () => {
     const ids = HEATPUMP_STEPS.flatMap((s) => (s.defines ?? []).map((d) => d.id)).sort();
     expect(ids).toEqual(["co2-equivalent", "coefficient-of-performance", "fluorinated-greenhouse-gas", "global-warming-potential", "heat-pump", "hfc-phase-down",
-      "natural-refrigerant", "refrigerant", "temperature-lift", "throttling", "vapour-compression-cycle"]);
+      "natural-refrigerant", "refrigerant", "temperature-lift", "throttling", "transcritical-cycle", "vapour-compression-cycle", "volumetric-heating-capacity"]);
   });
   it("the law steps carry no pronoun of address", () => {
-    const prose = HEATPUMP_STEPS.filter((s) => s.n >= 12).map((s) => s.body + (s.note ?? "")).join(" ");
+    const prose = HEATPUMP_STEPS.filter((s) => s.n >= 11 && s.n <= 21).map((s) => s.body + (s.note ?? "")).join(" ");
     expect(prose).not.toMatch(/\b(you|your)\b/i);
   });
   it("the blocks follow the steps", () => {
-    const parts = Object.fromEntries(["mechanism", "devices", "energy", "cop", "carnot", "ts", "ph", "exergy", "utility", "fluid", "splitter", "lawIntro", "lawGwp", "lawMarket", "lawSafety", "lawMoving", "problems"].map((k) => [k, k])) as never;
+    const parts = Object.fromEntries(["mechanism", "devices", "energy", "cop", "carnot", "ts", "ph", "exergy", "utility", "fluid", "splitter", "lawIntro", "lawGwp", "lawMarket", "lawSafety", "lawMoving", "fluidCycles", "fluidSize", "fluidValve", "fluidDischarge", "fluidCo2", "fluidTradeoff", "problems"].map((k) => [k, k])) as never;
     const b = heatPumpBlocks(parts);
-    expect(b.slice(0, 16).map((x) => x.title)).toEqual(HEATPUMP_STEPS.map((s) => s.title));
-    expect(b[16]!.title).toBe("Open problems");
+    expect(b.slice(0, 22).map((x) => x.title)).toEqual(HEATPUMP_STEPS.map((s) => s.title));
+    expect(b[22]!.title).toBe("Open problems");
   });
 });
 

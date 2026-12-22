@@ -187,6 +187,18 @@ ENTRIES = [
        note="C1012 S4: ARITHMETIC OF THE RELAXATION, not an engine run: exact simplex and branch and bound on the "
             "pool quality of optim18/optim19, from the numbers the case declares and the rows of poolingRuns.json "
             "(the incumbent); no engine needed (settled-contracts: RELAXATION ARITHMETIC)"),
+    _e("henNetworkTable", ["gui/src/case/henNetworkTable.json"],
+       [PY, "bin/curate/c1012_hen_table.py"],
+       [PY, "bin/curate/c1012_hen_table.py", "--check"], "pre",
+       note="C1012 S5: rows of the `expected` goldens of hen01_four_stream_mer and hen02_cross_pinch (duties, terminal "
+            "temperatures and areas the design specification solved, the pinch pass's own KPIs); no engine is run, the "
+            "goldens are what a run printed"),
+    _e("waterTarget", ["gui/src/case/waterTarget.json"],
+       [PY, "bin/curate/c1012_water_target.py"],
+       [PY, "bin/curate/c1012_water_target.py", "--check"], "build",
+       note="C1012 S6: ARITHMETIC OF THE TARGET, not an engine run: concentration intervals and the least fresh water of "
+            "the three operations of optim20_water_network_reuse, from the numbers the case declares, plus the golden "
+            "flows of its `expected` (settled-contracts: RELAXATION ARITHMETIC); no engine needed"),
     _e("uf-synthetic-bench-datasets", ["tutorials/steady/membranes/membrane30_uf_bench_fit/constant/experimental/synthetic_*.dat"],
        [PY, "bin/curate/c1009_synthetic_bench.py"],
        [PY, "bin/curate/c1009_synthetic_bench.py", "--check"], "build",
@@ -329,6 +341,21 @@ ENTRIES = [
        [PY, "bin/curate/c633_davies_rows.py", "--check"], "build",
        note="C633 criterion 6 (A7, D3): one recorded native run of bjerrum01_carbonate_pH with the chloride of four "
             "acid beakers changed; the activity coefficients Example 7 of the chapter bjerrum reads; needs the built engine"),
+    _e("gasLineRecorded", ["gui/src/ui/methods/gasLineRecorded.json"],
+       [PY, "bin/curate/c633_gasline_rows.py"],
+       [PY, "bin/curate/c633_gasline_rows.py", "--check"], "build",
+       note="C633 criterion 6 (A5): recorded native runs of pipe09_isothermal_gas_line at four flows and five lengths "
+            "each; the outlet pressures and choking lengths the page's profile is held to; needs the built engine"),
+    _e("refrigerantCyclesTable", ["gui/src/ui/methods/refrigerantCyclesTable.json"],
+       [PY, "bin/curate/c1011_fluid_runs.py"],
+       [PY, "bin/curate/c1011_fluid_runs.py", "--check"], "build",
+       note="C1011 L2/L3: recorded native runs of the working-fluid cycle cases (refrigerantNN_*) and heatPump01; "
+            "needs the built engine"),
+    _e("exchangerRatingRecorded", ["gui/src/ui/methods/exchangerRatingRecorded.json"],
+       [PY, "bin/curate/c633_exchanger_rows.py"],
+       [PY, "bin/curate/c633_exchanger_rows.py", "--check"], "build",
+       note="C633 criterion 6 (A3): recorded native runs of heatExchanger01_water_water at eight declared areas; "
+            "the outlets, duty and smallest temperature difference Example 8 of utilities-heat-quality reads; needs the built engine"),
     _e("heatPumpFixtures", ["gui/tests/fixtures/c776_heatpump_base.json", "gui/tests/fixtures/c776_heatpump_runs.json",
                             "gui/tests/fixtures/c776_heatpump_corners.json", "gui/tests/fixtures/c776_coldfromheat_water.json"],
        [PY, "bin/curate/c776_heatpump_fixtures.py"],

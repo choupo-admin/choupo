@@ -38,26 +38,24 @@ import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import type { Prediction } from "./lessonPredict.js";
 import {
-  HEATPUMP_LAW_PROBLEMS, HEATPUMP_LIMITS, HEATPUMP_OPENING, HEATPUMP_PREDICT, HEATPUMP_PROBLEMS, HEATPUMP_QUIZ, HEATPUMP_STEPS,
+  HEATPUMP_FLUID_PROBLEMS, HEATPUMP_LAW_PROBLEMS, HEATPUMP_LIMITS, HEATPUMP_OPENING, HEATPUMP_PREDICT, HEATPUMP_PROBLEMS, HEATPUMP_QUIZ, HEATPUMP_STEPS,
 } from "./heatPumpCycleLesson.js";
 import { GwpCard, LawStamp, MarketFinder, MovingCard, QuotaCard, SafetyCard } from "./RefrigerantLawCards.js";
 import {
   COMPRESSOR, COND_ROW, DOME_WITNESS, EVAP_ROW, HEATPUMP_WITNESS, KNOBS, NAMED, NAMED_IDS, NH3_RECORD_FRACTION, STATES, VALVE,
-  boundaryResidual, carnot, carnotFraction, cops, cycleOverrides, declaredKnobs, energy, exergyFraction, exergyLedger, exergyResidual,
+  bar, g3, g4, g5, boundaryResidual, carnot, carnotFraction, cops, cycleOverrides, declaredKnobs, energy, exergyFraction, exergyLedger, exergyResidual,
   kpi, ledgerSurroundings, leverRule, loopSum, namedKnobs, propsOverrides, runRow,
   saturationPressures, saturationRow, saturationTemperatures, specificEnergies, state, type KnobSpec, type KnobValues,
 } from "./heatPumpCycleFacts.js";
+import { CarbonDioxideCard, DischargeCard, FluidsCard, SizeCard, TradeoffCard, ValveCard } from "./RefrigerantCycleCards.js";
 import { carnotCooling, copValue } from "./copArithmetic.js";
 import { UTILITY_LEVELS } from "./utilitiesHeatMath.js";
 import { coilKW, liftK, workKW } from "./notVillainFacts.js";
+import { HeatPumpGlass } from "./HeatPumpGlass.js";
 import { ExergyBar, HeatPumpSchematic, PhDiagram, TsDiagram } from "./heatPumpFigures.js";
 
 export const HEATPUMP_THEORY_LABEL = "sec:heat-pump-cycle";
 
-const sig = (n: number) => (v: number | null | undefined): string =>
-  typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
-const g3 = sig(3), g4 = sig(4), g5 = sig(5);
-const bar = (pa: number | null): number | null => (pa === null ? null : pa / 1e5);
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 const NO_OVERRIDES: readonly never[] = [];
@@ -216,14 +214,16 @@ const pct = (v: number | null | undefined): string => (typeof v === "number" && 
 
 // ---- the knob panel -----------------------------------------------------------------------------
 
-function KnobPanel({ knobs, onCommit, onReset, busy, err, log }: {
+function KnobPanel({ knobs, onCommit, onReset, busy, err, log, heading = true }: {
   knobs: KnobValues; onCommit: (id: KnobSpec["id"], v: number) => void; onReset: () => void;
   busy: boolean; err: string | null; log: string | null;
+  /** false for the second copy under the glass scene: one heading per page (chapterOrder R2). */
+  heading?: boolean;
 }): JSX.Element {
   const [draft, setDraft] = useState<Partial<KnobValues>>({});
   return (
     <Box p="xs" style={CARD} data-card="knob-panel">
-      <Title order={5}>The five knobs of the cycle</Title>
+      {heading ? <Title order={5}>The five knobs of the cycle</Title> : <Text fw={600} size="sm">The five knobs of the cycle</Text>}
       <OriginMark of="engine" run={live(HEATPUMP_WITNESS, busy, `knobs:${JSON.stringify(knobs)}`)}
         note="every release of a slider writes the two temperatures into the properties case, takes its two saturation pressures into the cycle case and solves the cycle again" />
       <OriginMark of="assumption" assumed={<>the range of each knob: the largest box whose thirty-two corners all solve inside the validity of the ammonia equation</>}
@@ -382,7 +382,7 @@ function SplitterCard(): JSX.Element {
   const g = (what: string, value: number, unit: string, by: "engine" | "page"): JSX.Element =>
     <Row what={what} value={by === "page" ? g4(value) : g5(value)} unit={unit} by={by} />;
   return (
-    <Frame id="splitter" title="Example 11. The butane splitter's loop"
+    <Frame id="splitter" title="Example 17. The butane splitter's loop"
       marks={<><OriginMark of="engine" run={{ mode: "recorded", case: c44, commit: "the goldens of column44" }} note="golden rows of the case: the coil duty, the compressor work and its temperature lift" />
         {pageMark("the coefficient of performance, by the same function as the cycle above")}</>}>
       {g("reboiler coil duty", coilKW(), "kW", "engine")}
@@ -489,14 +489,14 @@ function Problems({ runs, busy, err }: { runs: HeatPumpRuns; busy: boolean; err:
 
 // ---- the chapter ---------------------------------------------------------------------------
 
-export type HeatPumpParts = Record<"mechanism" | "devices" | "energy" | "cop" | "carnot" | "ts" | "ph" | "exergy" | "utility" | "fluid" | "splitter" | "lawIntro" | "lawGwp" | "lawMarket" | "lawSafety" | "lawMoving" | "problems", React.ReactNode>;
+export type HeatPumpParts = Record<"mechanism" | "devices" | "energy" | "cop" | "carnot" | "ts" | "ph" | "exergy" | "utility" | "fluid" | "splitter" | "lawIntro" | "lawGwp" | "lawMarket" | "lawSafety" | "lawMoving" | "fluidCycles" | "fluidSize" | "fluidValve" | "fluidDischarge" | "fluidCo2" | "fluidTradeoff" | "problems", React.ReactNode>;
 
 /** The law problems of the chapter (worked solutions read from the dated reading, see heatPumpCycleLesson). */
 function LawProblems(): JSX.Element {
   return (
     <Stack gap="sm" data-law-problems="">
       <OriginMark of={["reference", "page"]} note="the rows of Annex IV are quoted; the date is the page's arithmetic on a row's date" />
-      {HEATPUMP_LAW_PROBLEMS.map((p) => (
+      {[...HEATPUMP_FLUID_PROBLEMS, ...HEATPUMP_LAW_PROBLEMS].map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
           <Title order={5}>Problem {p.n}. {p.title}</Title>
           <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
@@ -527,9 +527,13 @@ export function heatPumpBlocks(parts: HeatPumpParts, predict?: { a: Prediction; 
     section("mechanism", 1, bench(parts.mechanism)), section("devices", 2, bench(parts.devices)), section("energy", 3, bench(parts.energy)),
     section("cop", 4, copPiece), section("carnot", 5, carnotPiece),
     section("ts-diagram", 6, bench(parts.ts)), section("ph-diagram", 7, bench(parts.ph)), section("exergy", 8, bench(parts.exergy)),
-    section("utility", 9, bench(parts.utility)), section("fluid", 10, bench(parts.fluid)), section("splitter", 11, bench(parts.splitter)),
-    section("law-intro", 12, bench(parts.lawIntro)), section("law-gwp", 13, bench(parts.lawGwp)), section("law-market", 14, bench(parts.lawMarket)),
-    section("law-safety", 15, bench(parts.lawSafety)), section("law-moving", 16, bench(parts.lawMoving)),
+    section("utility", 9, bench(parts.utility)), section("fluid", 10, bench(parts.fluid)),
+    section("law-intro", 11, bench(parts.lawIntro)),
+    section("fluid-cycles", 12, bench(parts.fluidCycles)), section("fluid-size", 13, bench(parts.fluidSize)), section("fluid-valve", 14, bench(parts.fluidValve)),
+    section("fluid-discharge", 15, bench(parts.fluidDischarge)), section("fluid-co2", 16, bench(parts.fluidCo2)),
+    section("law-gwp", 17, bench(parts.lawGwp)), section("law-market", 18, bench(parts.lawMarket)), section("law-safety", 19, bench(parts.lawSafety)),
+    section("fluid-tradeoff", 20, bench(parts.fluidTradeoff)), section("law-moving", 21, bench(parts.lawMoving)),
+    section("splitter", 22, bench(parts.splitter)),
     { id: "problems", title: "Open problems", pieces: [bench(parts.problems)] },
   ];
 }
@@ -550,10 +554,11 @@ export function HeatPumpCycleTool({ runs }: { runs?: HeatPumpRuns } = {}): JSX.E
   const c = cops(energy(run.cycle)), b = carnot(run.cycle);
   const preds = heatPumpPredictions(r);
 
-  const panel = (
-    <KnobPanel knobs={knobs} busy={busy} err={err} log={given ? null : liveRuns.log}
+  const knobPanel = (heading: boolean): JSX.Element => (
+    <KnobPanel knobs={knobs} busy={busy} err={err} log={given ? null : liveRuns.log} heading={heading}
       onCommit={(id, v) => setKnobs((k) => ({ ...k, [id]: v }))} onReset={() => setKnobs(declaredKnobs())} />
   );
+  const panel = knobPanel(true);
   const doc: LessonDoc = {
     form: "handbook",
     title: "How a heat pump works",
@@ -574,7 +579,7 @@ export function HeatPumpCycleTool({ runs }: { runs?: HeatPumpRuns } = {}): JSX.E
       mechanism: <Stack gap="xs">{panel}
         <Text size="xs" c="dimmed" data-knob-scope="">The tables and figures of the chapter follow the knobs; the predictions, the utility, the fluid and the problems use fixed runs.</Text>
         <Box style={{ opacity: stale ? 0.5 : 1 }}><MechanismCard r={run} busy={busy} /></Box></Stack>,
-      devices: <Stack gap="xs"><HeatPumpSchematic run={run.cycle} /><DevicesCard r={run} busy={busy} /></Stack>,
+      devices: <Stack gap="xs"><HeatPumpGlass cycle={run.cycle} dome={run.dome} knobs={knobPanel(false)} busy={busy} schematic={<HeatPumpSchematic run={run.cycle} />} /><HeatPumpSchematic run={run.cycle} /><DevicesCard r={run} busy={busy} /></Stack>,
       energy: <EnergyCard r={run} busy={busy} />,
       cop: <CopCard r={run} busy={busy} />,
       carnot: <Stack gap="xs"><CarnotCard r={run} busy={busy} /><LiftCard runs={r} busy={busy} /></Stack>,
@@ -584,6 +589,8 @@ export function HeatPumpCycleTool({ runs }: { runs?: HeatPumpRuns } = {}): JSX.E
       utility: <UtilityCard u={r.named["utility"] ?? { cycle: null, props: null }} props={run.dome} busy={busy} />,
       fluid: <FluidCard runs={r} busy={busy} />,
       splitter: <SplitterCard />,
+      fluidCycles: <FluidsCard />, fluidSize: <SizeCard />, fluidValve: <ValveCard />, fluidDischarge: <DischargeCard />,
+      fluidCo2: <CarbonDioxideCard />, fluidTradeoff: <TradeoffCard />,
       lawIntro: <LawStamp />,
       lawGwp: <Stack gap="xs"><GwpCard /><QuotaCard /></Stack>,
       lawMarket: <MarketFinder />,

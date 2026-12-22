@@ -1,0 +1,94 @@
+{
+ "_what": "ARITHMETIC OF THE TARGET, NOT AN ENGINE RUN (generator bin/curate/c1012_water_target.py)",
+ "unit": {
+  "flow": "kmol/h of water",
+  "load": "kmol/h of phenol",
+  "concentration": "ppm = mole fraction x 1e6"
+ },
+ "operations": [
+  {
+   "name": "A",
+   "cinPpm": 0.0,
+   "coutPpm": 100.0,
+   "load": 0.002,
+   "limitingFlow": 20.0
+  },
+  {
+   "name": "B",
+   "cinPpm": 50.0,
+   "coutPpm": 150.0,
+   "load": 0.003,
+   "limitingFlow": 30.0
+  },
+  {
+   "name": "C",
+   "cinPpm": 100.0,
+   "coutPpm": 400.0,
+   "load": 0.003,
+   "limitingFlow": 10.0
+  }
+ ],
+ "intervals": [
+  {
+   "loPpm": 0.0,
+   "hiPpm": 50.0,
+   "loadByOp": [
+    0.001,
+    0.0,
+    0.0
+   ],
+   "load": 0.001,
+   "cumulative": 0.001,
+   "freshNeeded": 20.0
+  },
+  {
+   "loPpm": 50.0,
+   "hiPpm": 100.0,
+   "loadByOp": [
+    0.001,
+    0.0015,
+    0.0
+   ],
+   "load": 0.0025,
+   "cumulative": 0.0035,
+   "freshNeeded": 35.0
+  },
+  {
+   "loPpm": 100.0,
+   "hiPpm": 150.0,
+   "loadByOp": [
+    0.0,
+    0.0015,
+    0.0005
+   ],
+   "load": 0.002,
+   "cumulative": 0.0055,
+   "freshNeeded": 36.666666666666664
+  },
+  {
+   "loPpm": 150.0,
+   "hiPpm": 400.0,
+   "loadByOp": [
+    0.0,
+    0.0,
+    0.0025
+   ],
+   "load": 0.0025,
+   "cumulative": 0.008,
+   "freshNeeded": 20.0
+  }
+ ],
+ "pinchPpm": 150.0,
+ "targetFresh": 36.666666666666664,
+ "noReuseFresh": 60.0,
+ "saving": 0.3888888888888889,
+ "goldenFlows": {
+  "WA": 19.997999899992003,
+  "WB": 16.662333316932,
+  "LA": 0.0020000000000016,
+  "LB": 0.0029999999999988,
+  "LC": 0.0029999999999988,
+  "oB": 26.669333266956002,
+  "oC": 9.998999949996001
+ }
+}
