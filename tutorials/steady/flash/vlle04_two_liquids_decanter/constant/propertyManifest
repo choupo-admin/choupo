@@ -22,7 +22,7 @@ propertyManifest
     {
         "chemistry/aceticAcid-dissolution.dat"  "d4ba48829ce261df83d2cfc7f7661e1cd42d3020e0c1b87a1de5a611c4e29f72";
         "components/cyclohexane.dat"  "7a26717af5ef5ade2a9de898592861755dc8ee9390fd602b8deeeeaea22a7387";
-        "components/ethanol.dat"  "e3adfecf528053990bf24e712bbcdefa56a713312821369e8bda0f25ce314cda";
+        "components/ethanol.dat"  "613f3a5538c12e23e38e697cf8e27222f8e922f9642546f107d7f39713c724fe";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }

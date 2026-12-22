@@ -16,8 +16,8 @@
 
       H(n_EtOH + n_W, T_mix)  =  H(n_EtOH, 340 K) + H(n_W, 300 K),
 
-  so heat capacity DIFFERENCES matter: ethanol carries ~112 J/(mol K)
-  against water's ~75, and the enthalpy-true T_mix (~317 K) sits ~4 K
+  so heat capacity DIFFERENCES matter: ethanol carries ~125 J/(mol K)
+  against water's ~75, and the enthalpy-true T_mix (~318 K) sits ~5 K
   above the equal-Cp molar average (313.3 K) a naive mixing rule gives.
 
   Because both species price on the elements datum, no jacket acts, and

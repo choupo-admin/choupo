@@ -77,8 +77,13 @@ idealGasHeatCapacity
 liquidHeatCapacity
 {
     model         polynomial;
-    coefficients  (112.3);
-    Trange        (280  351);
+    // Cp [J/(mol K)] = a0 + a1 T + a2 T^2 + a3 T^3, Zabransky RECOMMENDED (provenance.liquidHeatCapacity)
+    // Supplement II (2010), "Parameters of cubic spline polynomials (42.5.3)", p. 013103-204,
+    // type p, segment 290.0-378.2 K (uncertainty II): C/R = sum_j A(j+1) (T/100)^j with
+    // A1 = 3.543 40+1, A2 = -2.399 25+1, A3 = 7.09467, A4 = -5.087 05-1, R = 8.31451 J/(mol K);
+    // a_j = R A(j+1) / 100^j, exact:
+    coefficients  (294.61634734  -1.99485881175  0.00589887046617  -4.22963280955e-6);
+    Trange        (290  378.2);
 }
 
 // Liquid transport (v0.62+).  associationFactor = Wilke-Chang phi (solvent).
@@ -187,6 +192,18 @@ hansen
 
 provenance
 {
+    liquidHeatCapacity
+    {
+        origin        literature;
+        method        "Zabransky et al. recommended isobaric heat capacity, cubic spline segment 290.0-378.2 K (their Eq. 19, C/R = sum_j A(j+1) (T/100)^j with R = 8.31451 J/(mol K)): A1 = 3.54340e1, A2 = -2.39925e1, A3 = 7.09467, A4 = -5.08705e-1, converted to the record's polynomial in T (a_j = R A(j+1) / 100^j); the segment covers 298.15 K to Tb (DEV.md 4c C536)";
+        source        "Zabransky, M.; Ruzicka, V.; Domalski, E.S.; et al. Heat Capacity of Liquids: Critical Review and Recommended Values. Supplement II. J. Phys. Chem. Ref. Data 39 (2010) 013103, Table 42.5.3 (parameters of cubic spline polynomials, type p), p. 013103-204";
+        doi           "10.1063/1.3182831";
+        uncertainty   "level II (below 0.3 %), the evaluators' assignment over 290.0-378.2 K";
+        transcribedBy "hand-transcribed from the PDF and read back against the page image (C536, 2026-12-21)";
+        reviewStatus  interim;
+        review        { by none; }
+        reviewReason  "transcribed by a model from the review's parameter table and read back once against the page image; not yet read back by a human";
+    }
     hansen
     {
         origin        literature;

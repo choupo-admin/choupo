@@ -36,8 +36,7 @@ tutorials/batch/electrodialysis/edbatch02_constant_voltage	17
 tutorials/batch/electrodialysis/edbatch03_multiionic_split	15
 tutorials/batch/membrane/diafilter01_nf_desalting	4
 tutorials/batch/membrane/diafilter02_fouling_decline	4
-tutorials/batch/reactor/batch01_first_order	6
-tutorials/batch/reactor/batch01b_first_order_eulersi	1
+tutorials/batch/reactor/batch01_first_order	5
 tutorials/batch/reactor/batch02_adiabatic	7
 tutorials/batch/reactor/batch03_consecutive	2
 tutorials/batch/reactor/batch04_transient_dirs	8
@@ -120,7 +119,7 @@ tutorials/steady/distillation/column15_klemola_ideal_trays	15
 tutorials/steady/distillation/column18_partial_condenser	1
 tutorials/steady/distillation/column21_design_curve_ethanol_water	1
 tutorials/steady/distillation/column22_wide_boiling_retry	2
-tutorials/steady/distillation/column23_extractive_ethanol_water_glycol	8
+tutorials/steady/distillation/column23_extractive_ethanol_water_glycol	7
 tutorials/steady/distillation/column24_pressure_swing_acetone_methanol	1
 tutorials/steady/distillation/column26b_butanol_water_decanter_split	1
 tutorials/steady/distillation/column28_young_benzene_dehydration	2
@@ -195,7 +194,6 @@ tutorials/steady/flash/vlle05_produced_feed	4
 tutorials/steady/flowsheets/acetone03_luyben_reaction_section	5
 tutorials/steady/flowsheets/ammonia01_synthesis_loop	13
 tutorials/steady/flowsheets/cavett01_recycle_train	11
-tutorials/steady/flowsheets/process02_reactor_hx_flash	1
 tutorials/steady/flowsheets/process02_with_design	1
 tutorials/steady/flowsheets/process05_isomerization_recycle	3
 tutorials/steady/flowsheets/recycle02_dominant_eigenvalue	3
@@ -225,11 +223,10 @@ tutorials/steady/heat/heatExchanger03_pure_water_plateau	2
 tutorials/steady/heat/heatExchanger04_bell_delaware_rating	1
 tutorials/steady/heat/heatExchanger05_bell_delaware_auto	2
 tutorials/steady/heat/heatlink01_condenser_to_heater	1
-tutorials/steady/heat/heatlink02_condenser_feed_preheat	1
 tutorials/steady/heat/hx01_heater	2
 tutorials/steady/heat/hx02_condensing_steam	1
 tutorials/steady/heat/mheatx01_two_hot_one_cold	2
-tutorials/steady/heat/phasechange01_partial_condenser	4
+tutorials/steady/heat/phasechange01_partial_condenser	3
 tutorials/steady/heat/phasechange02_saturated_mixture	3
 tutorials/steady/heat/pinch01_four_stream_classic	10
 tutorials/steady/heat/pinch02_two_pinches_mer	2

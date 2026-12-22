@@ -15,9 +15,9 @@
 
       H(n_mix, T_mix) = H_hot + H_cold        (elements datum)
 
-  NOT the molar-T average.  With Cp_water ~ 75 and Cp_ethanol ~ 112
-  J/(mol K), the enthalpy-true T_mix lands ~4 K ABOVE the molar average
-  (~317 K vs 313.3 K) --- the golden pins it, and pins the campaign
+  NOT the molar-T average.  With Cp_water ~ 75 and Cp_ethanol ~ 125
+  J/(mol K), the enthalpy-true T_mix lands ~5 K ABOVE the molar average
+  (~318 K vs 313.3 K) --- the golden pins it, and pins the campaign
   energy balance AVAILABLE with closure at solver tolerance: the first
   campaign where a transfer survives inside a CLOSED balance.
 

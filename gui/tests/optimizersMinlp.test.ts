@@ -72,10 +72,10 @@ describe("hand checks H1 to H8", () => {
 
   it("H1: the objective of the best column in both forms, against the paper", () => {
     expect(m.objectiveEngine).toBeCloseTo(T.golden.optim14.R + 26, 12);
-    expect(f3(m.objectiveEngine)).toBe("27.908");
-    expect(f3(m.objectivePaperForm)).toBe("26.908");
-    expect(m.ratioToPaper).toBeCloseTo(0.8780, 4);
-    expect(m.percentBelowPaper.toFixed(1)).toBe("12.2");
+    expect(f3(m.objectiveEngine)).toBe("27.890");
+    expect(f3(m.objectivePaperForm)).toBe("26.890");
+    expect(m.ratioToPaper).toBeCloseTo(0.8774, 4);
+    expect(m.percentBelowPaper.toFixed(1)).toBe("12.3");
     //  the recorded run printed the same objective
     expect(m.objectiveEngine).toBeCloseTo(MT1_LOG.best.objective, 7);
   });
@@ -166,8 +166,8 @@ describe("hand checks H1 to H8", () => {
   it("the paper's design in the case's model costs more than the best column, and nearly the paper's reflux ratio", () => {
     expect(m.paperDesign.stages).toBe(MT1_PAPER.stages);
     expect(T.mt1PaperDesign.feedsFromBottom).toEqual([...MT1_PAPER.feedsFromBottom]);
-    expect(m.paperDesign.R.toFixed(4)).toBe("1.6272");
-    expect(f3(m.paperDesign.objectiveEngine)).toBe("31.627");
+    expect(m.paperDesign.R.toFixed(4)).toBe("1.6204");
+    expect(f3(m.paperDesign.objectiveEngine)).toBe("31.620");
     expect(m.paperDesign.objectiveEngine).toBeGreaterThan(m.objectiveEngine);
     expect(m.paperDesign.D_kmol_h).toBeCloseTo(s.byBalance.D, 3);
   });

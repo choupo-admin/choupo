@@ -4,7 +4,7 @@ The smallest posed process problem: one `mixer` with two inlets and one
 outlet, water + ethanol.  Feed A is water, 1.0 kmol/h at 300 K; feed B is
 0.6 kmol/h ethanol + 0.4 kmol/h water at 340 K; both at 1.013 bar.  The
 golden: the outlet carries **2.0 kmol/h**<!--golden: stream outlet F *3600-->
-(0.3 ethanol, 0.7 water by mole) at **322.57 K**<!--golden: stream outlet T-->.
+(0.3 ethanol, 0.7 water by mole) at **323.45 K**<!--golden: stream outlet T-->.
 
 ## What it teaches
 

@@ -18,10 +18,18 @@
       (4)  d[h_g - h_liq]/dT = Cp_g - Cp_liq            (Kirchhoff)
 
   This op checks all four by central finite difference for benzene,
-  toluene, water and ethanol at 350 K and REFUSES above 1e-6 relative
+  toluene, water and ethanol at 345 K and REFUSES above 1e-6 relative
   error -- so no future "convenient" leg (a Watson-slope liquid, a
   mixed-datum gas) can re-enter the balances unnoticed.  The golden
   pins every per-species error.
+
+  WHY 345 K AND NOT 350 K.  Toluene's liquid Cp record holds two segments of
+  a cubic spline that join at exactly 350 K.  The coefficients are printed to
+  six digits, so Cp steps there by 0.0005 J/(mol K) (2.7e-6 relative).  A
+  central difference ACROSS the join averages the two sides and differs from
+  Cp by half the step, 1.4e-6: above the limit, and not a wrong leg.  At
+  345 K every leg is differenced inside one segment, so the 1e-6 limit is
+  kept as it is.
 \*---------------------------------------------------------------------------*/
 
 operations
@@ -30,6 +38,6 @@ operations
         name        h_identity;
         type        hConsistency;
         components  ( benzene  toluene  water  ethanol );
-        temperature 350;
+        temperature 345;
     }
 );

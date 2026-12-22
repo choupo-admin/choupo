@@ -7,11 +7,17 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  REFUSAL WITNESS (C532 c): the adiabatic bed of pfr04 fed at 450 K, 15 bar.  The
-  marched enthalpy lands on a state the package cannot invert (the shared
-  flashState::specifiedFlash PH refuses); the unit prints "Converged: NO" with
-  the home's reason and the flowsheet fails by name, never an exception
-  leaving a recycle.
+  REFUSAL WITNESS (C532 c): the adiabatic bed of pfr04 fed at 465 K, 15 bar,
+  marched in 100 fixed RK4 steps.  What it shows is how the unit REPORTS a
+  refused inversion: "Converged: NO" with the reason, then the flowsheet fails
+  by name, never an exception leaving a recycle.
+
+  WHERE THE REFUSAL COMES FROM.  From the coarse march, not from the physics.
+  The feed is near its boiling range and the reaction is fast; one step
+  overshoots to a composition and enthalpy that no state of the package
+  matches, and the inversion (flashState::specifiedFlash, PH) refuses it.  The
+  same bed with nSteps 400 converges.  The case does NOT show
+  an unreachable physical state; its name is older than that finding.
 
   pfr06_refusal_unreachable_enthalpy  --  an ADIABATIC plug-flow reactor.  The temperature is a
                        RESULT, marched with the species by the same RK4:
@@ -21,8 +27,8 @@
 
   The esterification is only mildly exothermic in the liquid (dH_rxn about
   -3.0 kJ/mol after the acetic-acid correction,
-  docs/design/acetic-acid-latent-heat-closure.md), so the stream warms by only
-  a few kelvin (the hot spot is the outlet).  The Arrhenius feedback is
+  docs/design/acetic-acid-latent-heat-closure.md), so a converged bed
+  warms by only a few kelvin.  The Arrhenius feedback is
   present but weak.  T(V) is in the axial profile: plot it.
 
   The original teaching point of this case (positive feedback, a hot spot
@@ -34,9 +40,7 @@
   A non-isothermal reactor needs the heat of reaction, so every reacting species
   must carry `standardThermochemistry` -- a fictitious toy species cannot be used.
 
-  The feed is declared at 15 bar, a leftover of the old design (a much hotter
-  product had to be held liquid); at the corrected outlet temperature the outlet is liquid
-  at 1 atm too.
+  The feed is declared at 15 bar, which holds it liquid at 465 K.
 \*---------------------------------------------------------------------------*/
 
 units
@@ -50,7 +54,7 @@ units
         operation
         {
             V_R           0.005;        // m^3  (same volume as pfr01)
-            nSteps        100;
+            nSteps        100;     // coarse on purpose: 400 converges
             integrator    RK4;      // C599: the refusal needs the FIXED-STEP march; the adaptive default (seulex) marches this bed to an answer
             thermalMode   adiabatic;    // <-- T is a RESULT (a few K here)
         }

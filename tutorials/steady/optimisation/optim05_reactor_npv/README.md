@@ -51,8 +51,8 @@ would otherwise stop, so the reactor-size constraint **binds** at the optimum.
 ## What the SQP prints
 
 The project **loses money at every design** (see the flowsheetDict header);
-the optimiser drives the initial design (V_R = 4 m³, T_feed = 350 K →
-**NPV ≈ −769 M€**) to the **least-bad, certified optimum**.  T_feed is the
+the optimiser drives the initial design (V_R = 8 m³, T_feed = 351 K →
+**NPV ≈ −680 M€**) to the **least-bad, certified optimum**.  T_feed is the
 feed inlet temperature, varied as the stream channel `streams.feed.T`
 (until 2026-11-28 it was declared as `variables.T_feed`, which nothing read,
 so the optimiser moved an inert variable):
@@ -60,12 +60,27 @@ so the optimiser moved an inert variable):
 ```
 status:        CONVERGED  (KKT conditions satisfied)
 best variables:  V_R = 12.0 m³,  T_feed = 352.5 K
-best objective:  NPV ≈ −656 M€
+best objective:  NPV ≈ −657 M€
 Lagrange multipliers (shadow prices):
-  reactor.V_R    lambda = 2.37e6   ← ACTIVE   (the size cap binds)
+  reactor.V_R    lambda = 2.42e6   ← ACTIVE   (the size cap binds)
   economics.FCI  lambda = 0.0                 (SLACK — capital is not the limit)
-KKT certificate:  ||grad L|| ≈ 5e-7,  complementarity ≈ 3e-8,  feasibility 0
+KKT certificate:  ||grad L|| ≈ 1e-6,  complementarity ≈ 9e-9,  feasibility 0
 ```
+
+## The start matters: the method is local
+
+The SQP follows the slope at the point where it stands, so it finds the optimum
+of the basin it starts in. This case used to start at V_R = 4 m³ and 350 K.
+From there it now ends at the **lower bound**, V_R = 1 m³, with
+**NPV ≈ −769 M€**, and reports convergence; from 8 m³ and 351 K it ends at
+12 m³ with **NPV ≈ −657 M€**, which is 112 M€ better.
+
+The reason is the flash. At 4 m³ and 350 K the heated stream makes no vapour:
+there is no overhead to sell, more conversion earns nothing, and a smaller
+vessel is simply cheaper. At 8 m³ and 351 K the flash does make vapour, and the
+slope points to the larger, hotter reactor. A certificate says that a point is
+a local optimum and nothing about the others: try a second start before
+believing the first answer.
 
 ## How to read the shadow prices (the point of the tutorial)
 

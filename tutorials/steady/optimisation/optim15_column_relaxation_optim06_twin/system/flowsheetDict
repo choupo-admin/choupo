@@ -32,12 +32,12 @@
     N = 12, 13 the enumeration's rows and the relaxation's 13-stage neighbour
                (feed 7 from top) were read in that scratch run; they are not
                rows of this case's `expected`, so they are not quoted here
-    N = 14     both methods: 1190.132 kW at R 3.157104  BEST
-               relaxed (tight): 1190.132 kW, 14 active stages, shares integral
+    N = 14     both methods: 1167.199 kW at R 3.123023  BEST
+               relaxed (tight): 1167.199 kW, 14 active stages, shares integral
                (8e-8); simulator passes: enumeration 129, relaxation 72
 
-  The two methods give the same column (N = 14, R 3.157104, Q_reboiler
-  1190.132 kW).  This is a SAME-MODEL COMPARISON, not an identity: the
+  The two methods give the same column (N = 14, R 3.123023, Q_reboiler
+  1167.199 kW).  This is a SAME-MODEL COMPARISON, not an identity: the
   enumeration's 13-stage row keeps the feed 8 stages from the TOP, the
   relaxation's neighbour keeps it on the same superstructure stage (7 from
   the bottom), so those two 13-stage columns are different columns.  The
