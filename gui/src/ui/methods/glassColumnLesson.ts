@@ -157,7 +157,7 @@ export const GLASS_LIMITS: readonly LessonLimit[] = [
     id: "one-mixture",
     title: "One mixture and a rating",
     body: "The cases are benzene and toluene: the columns with a feed on the full MESH model, the column at total reflux "
-      + "marched plate by plate from the flask, whose composition is given because a steady model has no hold-up.  The tray rating runs after the solution "
+      + "marched plate by plate from the flask, whose composition is given because a steady model keeps no hold-up.  The tray rating runs after the solution "
       + "and its pressure drop is not fed back; its range of validity is in the Theory Guide.",
   },
 ];
