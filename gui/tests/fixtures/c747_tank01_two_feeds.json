@@ -20,8 +20,8 @@
    "T": 340,
    "P": 101325,
    "vf": 0,
-   "H": -276695.002827,
-   "H_kW": -76.8597230076,
+   "H": -276463.09009,
+   "H_kW": -76.7953028028,
    "F_mass": 0.00967983333333,
    "F_solid_mass": 0,
    "composition": {
@@ -31,11 +31,11 @@
   },
   "outlet": {
    "F": 0.000555555555556,
-   "T": 322.572324847,
+   "T": 323.453267699,
    "P": 101325,
    "vf": 0,
-   "H": -281192.012546,
-   "H_kW": -156.217784748,
+   "H": -281076.056178,
+   "H_kW": -156.153364543,
    "F_mass": 0.014684,
    "F_solid_mass": 0,
    "composition": {
@@ -52,18 +52,18 @@
   "tank": {
    "F_out": 0.000555555555556,
    "P_out": 101325,
-   "T_out": 322.572324847,
+   "T_out": 323.453267699,
    "n_in": 2,
    "vf": 0
   }
  },
  "globalEnergyBoundary": {
-  "H_feeds_kW": -156.217784748,
+  "H_feeds_kW": -156.153364543,
   "Q_boundary_kW": 0,
   "Q_heat_kW": 0,
   "W_shaft_kW": 0,
-  "H_products_kW": -156.217784748,
-  "residual_kW": -1.47792889038e-12,
+  "H_products_kW": -156.153364543,
+  "residual_kW": -1.70530256582e-13,
   "residual_pct": null,
   "residual_pct_available": false,
   "residual_denom_kW": null,

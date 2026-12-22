@@ -71,9 +71,13 @@ idealGasHeatCapacity
 liquidHeatCapacity
 {
     model         polynomial;
-    // Approximate average over 280–370 K  (individual literature value)
-    coefficients  (135.4);
-    Trange        (278  350);
+    // Cp [J/(mol K)] = a0 + a1 T + a2 T^2 + a3 T^3, Zabransky RECOMMENDED (provenance.liquidHeatCapacity)
+    // Supplement I (2001), Table 14.3.3 (parameters of cubic spline polynomials), p. 1346,
+    // type p, segment 279.0-380.0 K (uncertainty II): C/R = sum_j A(j+1) (T/100)^j with
+    // A1 = 2.18305+1, A2 = -8.42889, A3 = 2.92873, A4 = -2.41104-1, R = 8.31451 J/(mol K);
+    // a_j = R A(j+1) / 100^j, exact:
+    coefficients  (181.509910555  -0.700820901939  0.00243509548723  -2.00466161904e-6);
+    Trange        (279  380);
 }
 
 // Liquid transport (v0.62+).  associationFactor = Wilke-Chang phi (solvent).
@@ -192,6 +196,18 @@ hansen
 
 provenance
 {
+    liquidHeatCapacity
+    {
+        origin        literature;
+        method        "Zabransky et al. recommended isobaric heat capacity, cubic spline segment 279.0-380.0 K (their Eq. 19, C/R = sum_j A(j+1) (T/100)^j with R = 8.31451 J/(mol K)): A1 = 2.18305e1, A2 = -8.42889, A3 = 2.92873, A4 = -2.41104e-1, converted to the record's polynomial in T (a_j = R A(j+1) / 100^j); the segment covers 298.15 K to Tb; Supplement II (2010) lists benzene with new data only, no new parameters (DEV.md 4c C536)";
+        source        "Zabransky, M.; Ruzicka, V., Jr.; Domalski, E.S. Heat Capacity of Liquids: Critical Review and Recommended Values. Supplement I. J. Phys. Chem. Ref. Data 30 (2001) 1199, Table 14.3.3 (parameters of cubic spline polynomials, type p), p. 1346";
+        doi           "10.1063/1.1407866";
+        uncertainty   "level II (below 0.3 %), the evaluators' assignment over 279.0-380.0 K";
+        transcribedBy "hand-transcribed from the PDF and read back against the page image (C536, 2026-12-21)";
+        reviewStatus  interim;
+        review        { by none; }
+        reviewReason  "transcribed by a model from the review's parameter table and read back once against the page image; not yet read back by a human";
+    }
     hansen
     {
         origin        literature;

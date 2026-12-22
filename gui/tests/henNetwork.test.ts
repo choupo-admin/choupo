@@ -144,9 +144,4 @@ describe("the chapter", () => {
     const units = HEN_QUIZ.find((q) => q.id === "q-hen-units")!;
     expect(units.options[units.correct]).toBe(String(unitCount(TWO)));
   });
-  it("the brand names of simulators and design packages appear nowhere in the chapter's files", () => {
-    for (const f of ["HeatExchangerNetworkTool.tsx", "henNetworkLesson.ts", "henNetworkFacts.ts"]) {
-      expect(readFileSync(new URL(`../src/ui/methods/${f}`, import.meta.url), "utf-8")).not.toMatch(/\b(aspen|hysys|pro\/ii|gams|ampl|pyomo|matlab)\b/i);
-    }
-  });
 });

@@ -121,7 +121,7 @@ THE TANKS (DEV.md 4c C87). The methanol is BOUGHT and held in a feed tank before
 \goldrow{stream}{condensate}{F}{0.00606305791081}
 \goldrow{stream}{condensate}{T}{330}
 \goldrow{stream}{crudeAcid}{F}{0.0279721199787}
-\goldrow{stream}{crudeAcid}{T}{432.279078289}
+\goldrow{stream}{crudeAcid}{T}{432.270284202}
 \goldrow{stream}{freshCO}{F}{0.0291666666667}
 \goldrow{stream}{freshCO}{T}{300}
 \goldmore{776}
@@ -610,6 +610,9 @@ DECLARED CHOICES (each inside Ullmann's window, p. 468): capacity 0.0373 kmol/s 
 \end{tikzpicture}
 \end{tutscheme}
 \tutwhat{HDA plant -- toluene + H2 $\to$ benzene + CH4. A single FLAT flowsheet with two plant-level recycles (an H2 gas loop and an unreacted-toluene liquid loop); cross-sector tears are unsupported, so it has no sectors. Furnace lumped into the isothermal reactor; the plant runs on SRK (phi-phi, kij = 0) because H2 and CH4 are above their critical temperatures, where a Raoult K has no vapour pressure to read; the shortcut column alone keeps the ideal package (see the flowsheetDict).}
+\tutreadme{Toluene and hydrogen react to benzene and methane at 900 K and 35 bar. A flash at 320 K separates the gas, which is recycled with a 5 \% purge, and a shortcut column splits the liquid into benzene (top) and toluene (bottom, recycled). The layout and the choices behind it are in the header of system/flowsheetDict.}
+\tutreadme{The column works at 35 bar, so it is hot: the distillate leaves at 530.5 K and the toluene recycle at 582.3 K. The measured liquid heat capacities stop well below that: benzene's equation covers 279-380 K and toluene's 162-500 K (Zabransky et al., cited in the records). The run extrapolates both and says so (the [cp] lines and the list of advisories). At 582 K the bottoms are also above benzene's critical temperature, 562 K. Read the column's duties, -461.4 kW and 2523.4 kW, as indicative.}
+\tutreadme{The plant runs on SRK and the column on an ideal package, so the same streams have two enthalpies. The difference is written as a step at the column, -58.16 kW, which is 0.13 \% of the energy the plant exchanges. With the step counted, every unit closes to better than 1e-5 kW. The step is a difference of large terms and even its sign follows the extrapolated heat capacity of toluene at 582 K: it was +69 kW when the record held a constant heat capacity.}
 \begin{tutgolden}
 \goldrow{stream}{Benzene}{F}{0.0307933508904}
 \goldrow{stream}{Effluent}{F}{0.590273919172}
@@ -665,7 +668,7 @@ The let-down from 6 bar to the drum's 2 bar is the flash's own pressure specific
 \goldrow{stream}{liquid}{F}{0.372982886522}
 \goldrow{stream}{liquid}{T}{374}
 \goldrow{stream}{pumped}{F}{0.694444444444}
-\goldrow{stream}{pumped}{T}{298.293903783}
+\goldrow{stream}{pumped}{T}{298.294000974}
 \goldrow{stream}{vapor}{F}{0.321461557922}
 \goldrow{stream}{vapor}{T}{374}
 \goldrow{kpi}{drum}{F\_alpha}{0.372982886522}

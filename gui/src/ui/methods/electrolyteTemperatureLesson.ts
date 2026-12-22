@@ -35,8 +35,8 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 export const ET_CITATIONS: readonly { file: string; line: number; contains: string }[] = [
   { file: "src/thermo/electrolyte/PitzerSingleSalt.H", line: 72, contains: "tCorrelationForm linearSlopes" },
   { file: "src/thermo/electrolyte/PitzerHMW.cpp", line: 412, contains: '(above ? "ABOVE" : "BELOW")' },
-  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1584, contains: "log10 K(T) = log10 K(25C) + dH/(R ln10)" },
-  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1606, contains: "logK25 + (analyticLogK(kt.a, T) - analyticLogK(kt.a, 298.15))" },
+  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1586, contains: "log10 K(T) = log10 K(25C) + dH/(R ln10)" },
+  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1608, contains: "logK25 + (analyticLogK(kt.a, T) - analyticLogK(kt.a, 298.15))" },
   { file: "src/propertyOps/AqueousIonActivity.H", line: 48, contains: "validation { dataset" },
 ];
 
@@ -143,8 +143,8 @@ export const ET_STEPS: readonly LessonStep[] = [
       { sym: "T", means: "absolute temperature", unit: "K" },
       { sym: "T_0", means: "reference temperature of the constant, 298.15 K" },
     ],
-    note: "In the engine: the constant-enthalpy form is SpeciationSolver.cpp line 1442; the analytic form "
-      + "anchored on the 25 °C constant is line 1464. The Theory Guide section sec:ksp-two-layer "
+    note: "In the engine: the constant-enthalpy form is SpeciationSolver.cpp line 1586; the analytic form "
+      + "anchored on the 25 °C constant is line 1608. The Theory Guide section sec:ksp-two-layer "
       + "carries the Gibbs-Helmholtz argument, and the tutorial ksp_temperature runs the calcite, "
       + "gypsum and halite indices from 10 to 80 °C.",
   },

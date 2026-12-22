@@ -9,7 +9,7 @@
       feedwater (1000 kmol/h, 333.15 K) + steam (saturated vapour, 1 bar)
         -> mix -> dea (adiabaticFlash, 1 bar) -> deaerated + vent
 
-  The steam is fixed by its pressure and , never by a
+  The steam is fixed by its pressure and its vapour fraction, never by a
   temperature typed beside the pressure.
 \*---------------------------------------------------------------------------*/
 
@@ -17,6 +17,6 @@
 
 units
 (
-    { name mix; type mixer;          inputs ( feedwater steam ); outputs ( mixed );            operation { P 1 bar; } }
+    { name mix; type mixer;          inputs ( feedwater steam ); outputs ( mixed ); }
     { name dea; type adiabaticFlash; in mixed;                   outputs ( deaerated vent );  operation { P 1 bar; } }
 );

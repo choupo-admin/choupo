@@ -22,7 +22,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 T = ROOT / "tutorials"
 OUT = ROOT / "gui/src/case/ordersOfMagnitudeCurves.json"
-BIN = Path(os.environ.get("CHOUPO_BIN", "/home/user/choupo")) / "choupoSolve"
+def _binary():
+    """The engine of THIS tree first; CHOUPO_BIN only for a worktree without a build."""
+    cands = [ROOT / "choupoSolve", ROOT / "build" / "linux64Gcc" / "choupoSolve"]
+    if os.environ.get("CHOUPO_BIN"):
+        cands.append(Path(os.environ["CHOUPO_BIN"]) / "choupoSolve")
+    for c in cands:
+        if c.exists():
+            return c
+    sys.exit("c665_curves: no choupoSolve in this tree (build it, or set CHOUPO_BIN)")
+
+
+BIN = _binary()
 ENV = dict(os.environ, CHOUPO_HOME=str(ROOT))
 
 PIPES = {

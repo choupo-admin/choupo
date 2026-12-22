@@ -150,7 +150,9 @@ SolventIdentity readSolventIdentity(
         readSolventBlock(*e, where, s, from);
         if (e->found("species"))                        // a tree (molal) record
         {
-            const auto ms = readMasters(e);
+            //  (a record with no `masters` is refused by name by the loader that reads it)
+            const auto ms = e->found("masters") ? readMasters(e)
+                                               : std::vector<std::pair<std::string, double>>{};
             if (e->found("solvent")
              && (e->lookupWord("species") != s.lyate
               || ms.size() != 1 || ms.front().first != s.lyonium))

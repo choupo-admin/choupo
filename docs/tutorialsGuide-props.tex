@@ -7246,10 +7246,10 @@ Run-only + KPI golden; see README.md for the provenance of every number and for 
 \goldrow{diag}{hxy}{P\_Pa}{101325}
 \goldrow{diag}{hxy}{T\_bubble\_pure1\_K}{351.452745505}
 \goldrow{diag}{hxy}{T\_bubble\_pure2\_K}{373.124295805}
-\goldrow{diag}{hxy}{h\_liquid\_pure1\_J\_per\_mol}{-271424.10168}
+\goldrow{diag}{hxy}{h\_liquid\_pure1\_J\_per\_mol}{-270774.776191}
 \goldrow{diag}{hxy}{h\_liquid\_pure2\_J\_per\_mol}{-280170.412025}
-\goldrow{diag}{hxy}{lambda\_max\_J\_per\_mol}{44383.0403636}
-\goldrow{diag}{hxy}{lambda\_min\_J\_per\_mol}{40190.9215003}
+\goldrow{diag}{hxy}{lambda\_max\_J\_per\_mol}{44259.2300898}
+\goldrow{diag}{hxy}{lambda\_min\_J\_per\_mol}{39541.5960113}
 \goldrow{diag}{hxy}{n\_nodes}{82}
 \goldrow{diag}{hxy}{n\_refused}{0}
 \end{tutgolden}
@@ -7948,15 +7948,15 @@ bubNN, dewNN flashSpec pair PVF at vapour fraction 0 and 1 for the charge z = NN
 \end{tutnarrative}
 \tutreadme{choupoProps on benzene and toluene (ideal gamma-phi, Raoult declared, the package of flash01). One mole under a piston at 101 325 Pa is a CLOSED charge: its overall composition never changes.}
 \tutreadme{$\ast$ bub<NN>, dew<NN> (flashSpec pair PVF, vapour fraction 0 and 1): the first bubble and the last drop for the charges 0.1 ... 0.9 benzene (NN = 10 ... 90): the two lines of the T-x-y lens. $\ast$ vf<NN>\_<FF> (PVF, 0.25, 0.5, 0.75) for the charges 0.3, 0.5 and 0.7. $\ast$ sub<NN>, sup<NN> (flashSpec pair PH, H typed): the charge 6 000 J/mol below the first bubble and above the last drop.}
-\tutreadme{1. The 0.5 charge starts to boil at 365.27 K with a first bubble of 0.7136 benzene, and the last drop forms at 371.92 K with a liquid of 0.2910 benzene: the first bubble is richer in benzene than the charge, the last drop poorer. 2. Halfway (vapour fraction 0.5) the charge is at 368.64 K. 3. The heat from the first bubble to the last drop is the difference of the two enthalpies of the charge, 74 437 J/mol less 40 348.5 J/mol (the piston's work is inside H at constant pressure). 4. The lever rule z = (1 - V/F) x + (V/F) y is the page's arithmetic on the rows.}
+\tutreadme{1. The 0.5 charge starts to boil at 365.27 K with a first bubble of 0.7136 benzene, and the last drop forms at 371.92 K with a liquid of 0.2910 benzene: the first bubble is richer in benzene than the charge, the last drop poorer. 2. Halfway (vapour fraction 0.5) the charge is at 368.64 K. 3. The heat from the first bubble to the last drop is the difference of the two enthalpies of the charge, 74 437 J/mol less 40 984.9 J/mol (the piston's work is inside H at constant pressure). 4. The lever rule z = (1 - V/F) x + (V/F) y is the page's arithmetic on the rows.}
 \tutreadme{Read the rows of expected: T, H, x\_benzene and y\_benzene of every bub$\ast$, dew$\ast$ and vf$\ast$ row. The EduTool thermo-experiments (Experiment 4) runs this case live.}
 \tutreadme{Equilibrium at every state; both phases uniform; a nearly ideal pair (a pair with an azeotrope has a composition at which the range is zero).}
 \begin{tutgolden}
-\goldrow{diag}{bub10}{H}{28299.2762725}
-\goldrow{diag}{bub10}{H\_per\_mass}{311.877964129}
+\goldrow{diag}{bub10}{H}{29307.7391708}
+\goldrow{diag}{bub10}{H\_per\_mass}{322.991935829}
 \goldrow{diag}{bub10}{P}{101325}
-\goldrow{diag}{bub10}{S}{255.257584307}
-\goldrow{diag}{bub10}{S\_per\_mass}{2.81311843298}
+\goldrow{diag}{bub10}{S}{258.127595202}
+\goldrow{diag}{bub10}{S\_per\_mass}{2.84474797524}
 \goldrow{diag}{bub10}{T}{379.287084883}
 \goldrow{diag}{bub10}{flashes}{39}
 \goldrow{diag}{bub10}{iterations}{35}
@@ -8140,11 +8140,11 @@ THE FIRST BUBBLE AND THE LAST DROP. A liquid of 50 mol \% benzene and 50 mol \% 
 \tutreadme{A mixture of two components in two phases has two free intensive variables (the phase rule, F = C - Pi + 2 = 2): the pressure is given, and one more number names the state, here the vapour fraction. The temperature is then a consequence, and between the bubble and the dew temperature it moves while the two compositions slide along the two curves, the pair (x, y) at one temperature being the ends of a tie line. The state at 370 K of flash01\_benzene\_toluene lies between the two temperatures printed here.}
 \tutreadme{$\ast$ Ideal liquid (gamma = 1) and ideal-gas vapour: K\_i = Psat\_i / P. $\ast$ The Antoine law of benzene is extrapolated above its declared range (287.7 to 354.07 K); the run announces it, and the same extrapolation is in flash01\_benzene\_toluene.}
 \begin{tutgolden}
-\goldrow{diag}{bubble}{H}{40348.5286759}
-\goldrow{diag}{bubble}{H\_per\_mass}{473.977606248}
+\goldrow{diag}{bubble}{H}{40984.8743343}
+\goldrow{diag}{bubble}{H\_per\_mass}{481.452812948}
 \goldrow{diag}{bubble}{P}{101325}
-\goldrow{diag}{bubble}{S}{231.833856742}
-\goldrow{diag}{bubble}{S\_per\_mass}{2.72337208002}
+\goldrow{diag}{bubble}{S}{233.693906023}
+\goldrow{diag}{bubble}{S\_per\_mass}{2.7452222375}
 \goldrow{diag}{bubble}{T}{365.26602489}
 \goldrow{diag}{bubble}{onSaturationPlateau}{0}
 \goldrow{diag}{bubble}{target}{0}
@@ -8963,24 +8963,26 @@ A surface that anchors each phase leg on the 298.15 K formation datum and integr
 
 (1) dh\_liq/dT = Cp\_liquid(T) (2) dh\_gas/dT = Cp\_idealGas(T) (3) h\_g(298.15) - h\_liq(298.15) = Hvap(298.15) (the anchor) (4) d[h\_g - h\_liq]/dT = Cp\_g - Cp\_liq (Kirchhoff)
 
-This op checks all four by central finite difference for benzene, toluene, water and ethanol at 350 K and REFUSES above 1e-6 relative error -- so no future "convenient" leg (a Watson-slope liquid, a mixed-datum gas) can re-enter the balances unnoticed. The golden pins every per-species error.
+This op checks all four by central finite difference for benzene, toluene, water and ethanol at 345 K and REFUSES above 1e-6 relative error -- so no future "convenient" leg (a Watson-slope liquid, a mixed-datum gas) can re-enter the balances unnoticed. The golden pins every per-species error.
+
+WHY 345 K AND NOT 350 K. Toluene's liquid Cp record holds two segments of a cubic spline that join at exactly 350 K. The coefficients are printed to six digits, so Cp steps there by 0.0005 J/(mol K) (2.7e-6 relative). A central difference ACROSS the join averages the two sides and differs from Cp by half the step, 1.4e-6: above the limit, and not a wrong leg. At 345 K every leg is differenced inside one segment, so the 1e-6 limit is kept as it is.
 
 \end{tutnarrative}
 \begin{tutgolden}
-\goldrow{diag}{h\_identity}{benzene\_anchor298\_rel}{0.000e+00}
-\goldrow{diag}{h\_identity}{benzene\_dhgas\_vs\_cpig\_rel}{7.289e-11}
-\goldrow{diag}{h\_identity}{benzene\_dhliq\_vs\_cpliq\_rel}{4.729e-13}
-\goldrow{diag}{h\_identity}{benzene\_kirchhoff\_rel}{2.058e-10}
-\goldrow{diag}{h\_identity}{ethanol\_anchor298\_rel}{1.694e-16}
-\goldrow{diag}{h\_identity}{ethanol\_dhgas\_vs\_cpig\_rel}{3.826e-11}
-\goldrow{diag}{h\_identity}{ethanol\_dhliq\_vs\_cpliq\_rel}{1.907e-11}
-\goldrow{diag}{h\_identity}{ethanol\_kirchhoff\_rel}{1.287e-10}
-\goldrow{diag}{h\_identity}{toluene\_anchor298\_rel}{0.000e+00}
-\goldrow{diag}{h\_identity}{toluene\_dhgas\_vs\_cpig\_rel}{6.085e-11}
-\goldrow{diag}{h\_identity}{toluene\_dhliq\_vs\_cpliq\_rel}{1.854e-13}
-\goldrow{diag}{h\_identity}{toluene\_kirchhoff\_rel}{2.214e-10}
-\goldrow{diag}{h\_identity}{water\_anchor298\_rel}{6.529e-16}
-\goldrow{diag}{h\_identity}{water\_dhgas\_vs\_cpig\_rel}{3.627e-11}
+\goldrow{diag}{h\_identity}{benzene\_anchor298\_rel}{0}
+\goldrow{diag}{h\_identity}{benzene\_dhgas\_vs\_cpig\_rel}{8.02571582806e-11}
+\goldrow{diag}{h\_identity}{benzene\_dhliq\_vs\_cpliq\_rel}{7.91907359431e-11}
+\goldrow{diag}{h\_identity}{benzene\_kirchhoff\_rel}{4.04058841389e-10}
+\goldrow{diag}{h\_identity}{ethanol\_anchor298\_rel}{0}
+\goldrow{diag}{h\_identity}{ethanol\_dhgas\_vs\_cpig\_rel}{4.42934722294e-11}
+\goldrow{diag}{h\_identity}{ethanol\_dhliq\_vs\_cpliq\_rel}{3.66102927557e-10}
+\goldrow{diag}{h\_identity}{ethanol\_kirchhoff\_rel}{8.49983561247e-10}
+\goldrow{diag}{h\_identity}{toluene\_anchor298\_rel}{0}
+\goldrow{diag}{h\_identity}{toluene\_dhgas\_vs\_cpig\_rel}{5.98056894854e-11}
+\goldrow{diag}{h\_identity}{toluene\_dhliq\_vs\_cpliq\_rel}{5.53301786138e-11}
+\goldrow{diag}{h\_identity}{toluene\_kirchhoff\_rel}{3.35694819629e-10}
+\goldrow{diag}{h\_identity}{water\_anchor298\_rel}{0}
+\goldrow{diag}{h\_identity}{water\_dhgas\_vs\_cpig\_rel}{1.55078744805e-12}
 \goldmore{3}
 \end{tutgolden}
 

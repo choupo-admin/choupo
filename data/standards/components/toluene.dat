@@ -74,9 +74,19 @@ idealGasHeatCapacity
 
 liquidHeatCapacity
 {
-    model         polynomial;
-    coefficients  (157.0);
-    Trange        (280  380);
+    model         NASA7;
+    // Cp/R = a1 + a2 T + a3 T^2 + a4 T^3, Zabransky RECOMMENDED (provenance.liquidHeatCapacity)
+    // Supplement I (2001), Table 14.11.3 (parameters of cubic spline polynomials), p. 1350, type p:
+    //   162.0-350.0 K (II):  A1 = 2.16638+1, A2 = -7.51813, A3 = 2.97181, A4 = -2.55049-1
+    //   350.0-500.0 K (III): A1 = 2.78361,   A2 = 8.66490,  A3 = -1.65192, A4 = 1.85306-1
+    // NASA7 holds two cubic segments of the spline in Cp/R; a_k = A_k / 100^(k-1), exact, a5 = 0.
+    // The engine multiplies by its R (8.314462618), the review's is 8.31451: 6 ppm, far
+    // inside the uncertainty level, so the printed A's are kept unscaled.
+    low      ( 21.6638   -0.0751813   2.97181e-4   -2.55049e-7   0 );
+    high     (  2.78361   0.0866490  -1.65192e-4    1.85306e-7   0 );
+    Tlow     162.0;
+    Tcommon  350.0;
+    Thigh    500.0;
 }
 
 // Liquid transport (v0.62+).  associationFactor = Wilke-Chang phi (solvent).
@@ -186,6 +196,18 @@ hansen
 
 provenance
 {
+    liquidHeatCapacity
+    {
+        origin        literature;
+        method        "Zabransky et al. recommended isobaric heat capacity, two segments of their cubic spline (Eq. 19, C/R = sum_j A(j+1) (T/100)^j): 162.0-350.0 K A1 = 2.16638e1, A2 = -7.51813, A3 = 2.97181, A4 = -2.55049e-1; 350.0-500.0 K A1 = 2.78361, A2 = 8.66490, A3 = -1.65192, A4 = 1.85306e-1; held as the engine's NASA7 form in Cp/R with a_k = A_k / 100^(k-1); the two segments cover 298.15 K to Tb; Supplement II (2010) lists methylbenzene with new data only, no new parameters (DEV.md 4c C536)";
+        source        "Zabransky, M.; Ruzicka, V., Jr.; Domalski, E.S. Heat Capacity of Liquids: Critical Review and Recommended Values. Supplement I. J. Phys. Chem. Ref. Data 30 (2001) 1199, Table 14.11.3 (parameters of cubic spline polynomials, type p), p. 1350";
+        doi           "10.1063/1.1407866";
+        uncertainty   "level II (below 0.3 %) over 162.0-350.0 K and III (below 0.5 %) over 350.0-500.0 K, the evaluators' assignment";
+        transcribedBy "hand-transcribed from the PDF and read back against the page image (C536, 2026-12-21)";
+        reviewStatus  interim;
+        review        { by none; }
+        reviewReason  "transcribed by a model from the review's parameter table and read back once against the page image; not yet read back by a human";
+    }
     hansen
     {
         origin        literature;

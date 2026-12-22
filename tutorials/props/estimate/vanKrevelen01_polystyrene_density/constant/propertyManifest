@@ -20,7 +20,7 @@ propertyManifest
 {
     pins
     {
-        "components/benzene.dat"  "c46b9e974d712db002f14c9625d4a0d82cc26eb8f0c999e1a34ed2ddb45921fa";
+        "components/benzene.dat"  "59710bb156811a2846a5378f0626b3479e6508cb83d3971eeb83823ff89b0e4a";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
         "parameters/vanKrevelen.dat"  "a0349d24309f40cbca97882c59c97c62dd47f3c8262cedc70980229ba7d35929";

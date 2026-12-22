@@ -526,7 +526,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "water-network", level: "advanced",
     blurb: "Least fresh water of operations with a fixed load.",
     label: "Fresh water and reuse",
-    discipline: "Heat transfer & energy", kind: "construction", status: "live",
+    discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page"],
     teaches: "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimiser finds with its mass closure gated, against that target (reuse only, no regeneration); a quiz of three.",
     theory: "sec:water-network",

@@ -15,9 +15,9 @@ stream  liquid                 T                355              1e-4
 stream  vapor                  T                355              1e-4
 kpi     flash01                K_ethanol        2.16208084933    1e-4
 kpi     flash01                K_water          0.582904911265   1e-4
-kpi     flash01                Q                -1.14798442357e-07 1e-4
-kpi     flash01                Q_kW             -1.14798442357e-10 abs:0.0001
-boundary global                 H_feeds_kW       -6804.94222369   1e-4
-boundary global                 Q_boundary_kW    -1.14798442357e-10 abs:0.0001
-boundary global                 H_products_kW    -6804.94222283   1e-4
+kpi     flash01                Q                -1.15606882092e-07 1e-4
+kpi     flash01                Q_kW             -1.15606882092e-10 abs:0.0001
+boundary global                 H_feeds_kW       -6803.6751073    1e-4
+boundary global                 Q_boundary_kW    -1.15606882092e-10 abs:0.0001
+boundary global                 H_products_kW    -6803.67510644   1e-4
 boundary global                 noBoundary       false            exact

@@ -11,9 +11,9 @@
       "kpis": {
         "column": {
           "D": 0.00958994708995,
-          "Q_reboiler_kW": 1151.70782424,
-          "R": 1.92046618841,
-          "diameter": 0.843545021533,
+          "Q_reboiler_kW": 1135.74419527,
+          "R": 1.9204638125,
+          "diameter": 0.843544668493,
           "diameterDesigned": 1.0,
           "feedStage": 27.0,
           "floodApproach_max": 0.8,

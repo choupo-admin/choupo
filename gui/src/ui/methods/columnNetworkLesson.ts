@@ -437,10 +437,9 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
       + "its solvent ratio swept for purity (not for cost), and its feed stages declared "
       + "without a sweep. The procedure's design for its recovery column is a reflux at a "
       + "low multiple of the shortcut's minimum, with the feed stage found by sweep, and "
-      + "the rigorous plant is its judge. At the procedure's own point the run stops "
-      + "without converging and is listed with the engine's message. Every converged "
+      + "the rigorous plant is its judge. The procedure's own point and every "
       + "neighbour at that reflux (the feed a few stages up or down, a shorter column, a "
-      + "slightly lower reflux) cuts the recovery reboiler and leaves water in the glycol "
+      + "slightly lower reflux) cut the recovery reboiler and leave water in the glycol "
       + "that returns, and the extractive column pays for that water in product purity. "
       + "A reflux between the shortcut's and the shipped one keeps part of the saving "
       + "with the recycle nearly as dry as shipped. The shortcut sizes one column to its "
@@ -534,8 +533,8 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
       + "the engine's message and listed under its sweep; it is absent from the curves. "
       + "A failed point is a limit of the engine's robustness on that change, from the "
       + "case's own starting profile, and it leaves open whether a steady state exists "
-      + "there: the recovery column's point at the shortcut's reflux is one of them, "
-      + "with converged runs on both sides of its feed stage.",
+      + "there: the solvent fed on stage 6 of the extractive column is one of them, "
+      + "while the same column with the solvent a few stages higher converges.",
   },
 ];
 

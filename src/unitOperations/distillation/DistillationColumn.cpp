@@ -3914,7 +3914,8 @@ int DistillationColumn::solveSimultaneous(const DictPtr& dict,
         //  The same residual, the same box, the same verdict rule: the final
         //  answer is the full MESH's own, never another model's.
         //  (Not after a stage the declared duties dried, C1016: another start finds no other column.)
-        if (!handPadded && !resF.converged && retryWithThermoSeed && driedStageNote.empty())
+        if (!handPadded && !resF.converged && retryWithThermoSeed)
+        if (driedStageNote.empty())
         {
             announceTrialRefusals();   // the CMO-seeded run's own announcement, before the retry resets it
             const std::string kFullFirst = "the full MESH seeded from the constant-molal-overflow profile";

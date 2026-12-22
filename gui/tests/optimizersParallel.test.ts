@@ -114,7 +114,7 @@ describe("the records quoted from the case headers", () => {
     for (const s of SEARCH_RECORD.seeds) expect(s.quadratic[0], `seed ${s.seed}`).toBeLessThan(s.none[0]);
   });
   it("optim14's rows: the objective in the engine's counting is the paper's plus one, and the relaxed value lies below the best column", () => {
-    expect(MT1_LOG.best.objective).toBeCloseTo(26.908 + 1, 3);
+    expect(MT1_LOG.best.objective).toBeCloseTo(26.890 + 1, 3);
     expect(MT1_LOG.relaxed.objective).toBeLessThan(MT1_LOG.best.objective);
     expect(MT1_LOG.best.objective - MT1_LOG.relaxed.objective).toBeCloseTo(MT1_LOG.best.gap, 6);
     expect(MT1_RECORD.rows.find((r) => r.what.startsWith("objective"))!.paper).toBe("30.646");
@@ -155,7 +155,7 @@ describe("the engine's logs", () => {
   it("optim13: the feed tray of the book's problem, the best column on 8 stages, the replay identical", () => {
     const L = parseRelaxationLog(witnessOutput(CASES + "optim13_column_relaxation_biegler", "log.choupoSolve"));
     expect(L.best!.stages).toBe(8);
-    expect(L.best!.objective).toBeCloseTo(12.9436, 3);
+    expect(L.best!.objective).toBeCloseTo(13.0967, 3);
     expect(L.neighbours.filter((n) => n.note === "inadmissible").length).toBe(6);
     expect(L.neighbours.filter((n) => n.note === "converged").length).toBe(6);
     expect(L.replay!.identical).toBe(true);

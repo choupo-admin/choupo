@@ -64,9 +64,19 @@ idealGasHeatCapacity
 
 liquidHeatCapacity
 {
-    model         polynomial;
-    coefficients  (196.0);
-    Trange        (280  340);
+    model         NASA7;
+    // Cp/R = a1 + a2 T + a3 T^2 + a4 T^3, Zabransky RECOMMENDED (provenance.liquidHeatCapacity)
+    // Supplement II (2010), "Parameters of cubic spline polynomials (11.13.3)", p. 013103-83, type p:
+    //   250.0-330.0 K (III): A1 = 1.838 86+1, A2 = 3.722 08-1, A3 = 8.274 02-2, A4 = 1.238 01-1
+    //   330.0-463.1 K (IV):  A1 = 3.665 59+1, A2 = -1.623 45+1, A3 = 5.115 07, A4 = -3.845 15-1
+    // NASA7 holds two cubic segments of the spline in Cp/R; a_k = A_k / 100^(k-1), exact, a5 = 0.
+    // The engine multiplies by its R (8.314462618), the review's is 8.31451: 6 ppm, far
+    // inside the uncertainty level, so the printed A's are kept unscaled.
+    low      ( 18.3886   0.00372208   8.27402e-6    1.23801e-7   0 );
+    high     ( 36.6559  -0.162345     5.11507e-4   -3.84515e-7   0 );
+    Tlow     250.0;
+    Tcommon  330.0;
+    Thigh    463.1;
 }
 
 // UNIQUAC van der Waals volume r and surface area q: the sum of the
@@ -183,6 +193,18 @@ hansen
 
 provenance
 {
+    liquidHeatCapacity
+    {
+        origin        literature;
+        method        "Zabransky et al. recommended isobaric heat capacity, two segments of their cubic spline (Eq. 19, C/R = sum_j A(j+1) (T/100)^j): 250.0-330.0 K A1 = 1.83886e1, A2 = 3.72208e-1, A3 = 8.27402e-2, A4 = 1.23801e-1; 330.0-463.1 K A1 = 3.66559e1, A2 = -1.62345e1, A3 = 5.11507, A4 = -3.84515e-1; held as the engine's NASA7 form in Cp/R with a_k = A_k / 100^(k-1); the two segments cover 298.15 K to Tb (DEV.md 4c C536)";
+        source        "Zabransky, M.; Ruzicka, V.; Domalski, E.S.; et al. Heat Capacity of Liquids: Critical Review and Recommended Values. Supplement II. J. Phys. Chem. Ref. Data 39 (2010) 013103, Table 11.13.3 (parameters of cubic spline polynomials, type p), p. 013103-83";
+        doi           "10.1063/1.3182831";
+        uncertainty   "level III (below 0.5 %) over 250.0-330.0 K and IV (below 1 %) over 330.0-463.1 K, the evaluators' assignment";
+        transcribedBy "hand-transcribed from the PDF and read back against the page image (C536, 2026-12-21)";
+        reviewStatus  interim;
+        review        { by none; }
+        reviewReason  "transcribed by a model from the review's parameter table and read back once against the page image; not yet read back by a human";
+    }
     hansen
     {
         origin        literature;

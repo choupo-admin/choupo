@@ -207,24 +207,24 @@
    "nStages": 14.0
   },
   "optim13": {
-   "R": 0.928356709053,
+   "R": 0.926305425379,
    "feedStage": 5.0,
    "nStages": 8.0
   },
   "optim14": {
-   "B": 0.018063905501,
-   "D": 0.00971387227675,
-   "R": 1.90760935253,
+   "B": 0.0180639055167,
+   "D": 0.00971387226106,
+   "R": 1.89024895721,
    "feed1_F": 0.0138888888889,
    "feed2_F": 0.0138888888889,
    "feedStage": 16.0,
    "nStages": 26.0,
-   "x_B_benzene": 0.00099997933173,
-   "x_D_benzene": 0.999000029401
+   "x_B_benzene": 0.00099999177387,
+   "x_D_benzene": 0.999000007876
   },
   "optim15": {
-   "Q_reboiler_kW": 1190.13230978,
-   "R": 3.1571041225,
+   "Q_reboiler_kW": 1167.19875223,
+   "R": 3.12302342421,
    "feedStage": 8.0,
    "nStages": 14.0
   },
@@ -903,12 +903,12 @@
  },
  "mt1Head": {
   "case": "optim14_column_relaxation_mt1",
-  "looseLine": "LOOSE: the purity as declared (Kraemer sec. 5.5, p. 6755): step too small (the steps fell to the round-off level at the smallest mu with E_0 = 1.521e-04); 140 iterations, 168 column solves; row secants 278 updates, 135 skipped, 2 curved function(s)",
+  "looseLine": "LOOSE: the purity as declared (Kraemer sec. 5.5, p. 6755): converged (E_0 = 4.305e-06 <= tol 1.000e-05); 182 iterations, 216 column solves; row secants 368 updates, 175 skipped, 3 curved function(s)",
   "relaxed": {
-   "columnSolves": 377,
-   "largestFractionalShare": 0.3575,
-   "nActive": 25.6425,
-   "objective": 27.64253536
+   "columnSolves": 330,
+   "largestFractionalShare": 0.4596,
+   "nActive": 25.5405,
+   "objective": 27.54047396
   },
   "shares": {
    "feed1": {
@@ -928,7 +928,7 @@
    }
   },
   "tightConverged": true,
-  "tightLine": "TIGHT: eq. 17: converged (E_0 = 9.626e-06 <= tol 1.000e-05); 193 iterations, 205 column solves; row secants 424 updates, 0 skipped, 3 curved function(s)",
+  "tightLine": "TIGHT: eq. 17: converged (E_0 = 2.229e-06 <= tol 1.000e-05); 92 iterations, 110 column solves; row secants 202 updates, 0 skipped, 3 curved function(s)",
   "variables": [
    {
     "lower": 0.5,
@@ -950,11 +950,11 @@
     11,
     15
    ],
-   "objective": 27.90760935,
+   "objective": 27.89024896,
    "stages": 26,
    "start": "A"
   },
-  "columnSolves": 13340,
+  "columnSolves": 23958,
   "counts": [
    {
     "columns": 0,
@@ -969,27 +969,27 @@
     "feasible": 0,
     "leastR": null,
     "skipped": 0,
-    "solves": 12227,
+    "solves": 22791,
     "stages": 25
    },
    {
     "columns": 9,
     "feasible": 9,
-    "leastR": 1.9076094,
+    "leastR": 1.890249,
     "skipped": 0,
-    "solves": 517,
+    "solves": 533,
     "stages": 26
    },
    {
     "columns": 9,
     "feasible": 9,
-    "leastR": 1.7997788,
+    "leastR": 1.7848893,
     "skipped": 0,
-    "solves": 596,
+    "solves": 633,
     "stages": 27
    }
   ],
-  "gap": -0.2650739887,
+  "gap": -0.3497749982,
   "order": [
    26,
    25,
@@ -1000,7 +1000,7 @@
  },
  "mt1PaperDesign": {
   "D_kmol_h": 34.9699,
-  "R": 1.627163,
+  "R": 1.620361,
   "edit": "an ordinary column: nStages 30, feed1 on stage 19 and feed2 on stage 12 (12 and 19 from the bottom); method interiorPoint on R and D, the objective R",
   "feedsFromBottom": [
    12,

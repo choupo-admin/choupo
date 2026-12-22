@@ -10,7 +10,7 @@ efficiency.  The rest is predicted and set against the plant.
 
 K. Jakobsson, J. Aittamaa, K. I. Keskinen, J. Ilme, "Plate efficiencies of
 industrial scale dehexaniser", Distillation and Absorption 2002, paper 32-4,
-[proceedings copy](https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/32-4.pdf).
+https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/32-4.pdf.
 
 * Printed numbers: Table 1 (trays), Table 2 (compositions), Figure 1 (flows,
   temperatures, pressures, written in the drawing).  They are in
