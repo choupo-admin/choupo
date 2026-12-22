@@ -30,6 +30,7 @@ import { Box, Group, Loader, SegmentedControl, Slider, Stack, Table, Text } from
 import { OriginMark } from "../origin.js";
 import type { EngineRun } from "../originKinds.js";
 import { PISTON_KNOBS } from "../thermoExperimentsLesson.js";
+import type { GripSpec } from "../../glassLab/grips.js";
 import { ApparatusFrame, BalanceStrip, PredictField, type BalanceLine } from "./ExperimentFrame.js";
 import { PISTON_WITNESS, R_GAS, workRatio, type PistonResult, type PistonSpec, type PistonState } from "./pistonModel.js";
 import { usePistonRun } from "./usePistonRun.js";
@@ -163,6 +164,12 @@ export function pistonBalanceLines(r: PistonResult, c: ChosenPath): BalanceLine[
   ];
 }
 
+/** The outside pressure, on a rail beside the cylinder: pushed down, the pressure rises, as the piston goes. */
+const PEXT_GRIP: readonly GripSpec[] = [{
+  id: "pext", label: "outside pressure", unit: "bar", min: PISTON_KNOBS.PextMin_bar, max: PISTON_KNOBS.PextMax_bar, step: PISTON_KNOBS.PextStep_bar,
+  part: { kind: "slide", from: [0.13, 0.42, 0], to: [0.13, 0.14, 0] }, labelAt: "right",
+}];
+
 export function PistonBench({ initialPext = PISTON_KNOBS.PextDefault_bar, initialChoice = "1" as StepChoice, preset }: {
   initialPext?: number; initialChoice?: StepChoice; preset?: PistonResult;
 }): JSX.Element {
@@ -188,12 +195,12 @@ export function PistonBench({ initialPext = PISTON_KNOBS.PextDefault_bar, initia
     <Stack gap="sm" data-experiment="piston">
       <Text size="sm">
         One mole of nitrogen at {PISTON_KNOBS.T1} K and {PISTON_KNOBS.P1_bar} bar in an insulated cylinder under a piston
-        loaded with weights.  The external pressure is changed to the value of the slider, in the number of lots
+        loaded with weights.  The external pressure is set with the orange handle beside the cylinder or with the slider, and is applied in the number of lots
         chosen, or reversibly.
       </Text>
       {r && c && (
         <Suspense fallback={null}>
-          <Piston3D result={r} reversible={c.reversible} fallback={null} />
+          <Piston3D result={r} reversible={c.reversible} fallback={null} grips={preset ? undefined : { specs: PEXT_GRIP, values: { pext: Pext }, onCommit: (_id, v) => setPext(v) }} />
         </Suspense>
       )}
       {r && c && <PistonFigure r={r} c={c} choice={free ? "1" : choice} />}

@@ -7,6 +7,7 @@
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, Paper, Text } from "@mantine/core";
+import type { GripSet } from "../../glassLab/grips.js";
 import type { ColumnScene3d } from "../../../case/glassColumn.js";
 import { rampRgb } from "../../glassLab/colourRamp.js";
 import type { GlassLabHandle } from "../../glassLab/mountGlassLab.js";
@@ -32,6 +33,8 @@ export function weepNote(n: number): string {
 }
 
 export interface GlassColumn3DProps {
+  /** the parts the reader operates (C1022) */
+  grips?: GripSet;
   scene: ColumnScene3d;
   /** the drawing shown without WebGL (the SVG figure) */
   fallback: ReactNode;
@@ -137,7 +140,7 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
     <div>
     <GlassLabView
       build={build} state={state} room={room} camera={camera} light={light}
-      fallback={p.fallback} height={p.height ?? 640} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
+      grips={p.grips} fallback={p.fallback} height={p.height ?? 640} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
       legend={legend}
       soundMap={soundMap}
       handleRef={handle}
@@ -150,7 +153,8 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
       banner={<><Text size="xs" c="dimmed">{BANNER}</Text>
         {scale && <Text size="xs" c="dimmed" data-legend="scale">{scale}</Text>}
         {flooded.length > 0 && <Text size="xs" c="red" data-flood-note="">{floodNote(flooded)}</Text>}
-        {p.scene.weepingStages !== null && p.scene.weepingStages > 0 && <Text size="xs" data-weep-note="">{weepNote(p.scene.weepingStages)}</Text>}<Text size="xs" c="dimmed">The wheel scrolls the page; Ctrl + wheel zooms the view and a drag turns it (on a phone: two fingers); the lower plates and the reboiler are below this view (Whole column shows everything). Click a plate to read it.</Text></>}
+        {p.scene.weepingStages !== null && p.scene.weepingStages > 0 && <Text size="xs" data-weep-note="">{weepNote(p.scene.weepingStages)}</Text>}<Text size="xs" c="dimmed">The wheel scrolls the page; Ctrl + wheel zooms the view and a drag turns it (on a phone: two fingers); the lower plates and the reboiler are below this view (Whole column shows everything). Click a plate to read it.</Text>
+        {p.grips && <Text size="xs" c="dimmed">Turn the orange wheel to change the reflux; the orange handle of the feed slides from plate to plate (Whole column shows it).  Each release runs the engine.</Text>}</>}
       onPick={(id) => { const m = /^stage:(\d+)$/.exec(id); if (m) setPicked(Number(m[1])); }}
     />
     {below}

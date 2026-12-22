@@ -14,6 +14,7 @@
 import { useMemo, type ReactNode } from "react";
 import type * as T from "three";
 import { SceneLayout } from "../SceneLayout.js";
+import type { GripSet } from "../../../glassLab/grips.js";
 import type { Kit, KitScene } from "../../../glassLab/mountGlassLab.js";
 import type { RoomOptions } from "../../../glassLab/room.js";
 import type { ViewMode } from "../../../glassLab/modes.js";
@@ -177,6 +178,8 @@ export function buildStages(kit: Kit): KitScene<StagesSceneState> {
 }
 
 export interface Stages3DProps {
+  /** the parts the reader operates (C1022) */
+  grips?: GripSet;
   state: StagesSceneState;
   /** the card of the picked stage (rows of the run) */
   card: CardRow[];
@@ -196,6 +199,6 @@ export default function Stages3D(p: Stages3DProps) {
     <SceneLayout id="stages" build={build} state={p.state} room={STAGES_ROOM} camera={STAGES_CAMERA} light={STAGES_LIGHT} soundMap={SILENT}
       title={p.title} rows={p.card} hint="click a gas segment to pick its stage" banner={BANNER} below
       scales={[temperatureScale(p.state.tLo!, p.state.tHi!)]}
-      onPick={onPick} fallback={p.fallback} height={p.height} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} />
+      onPick={onPick} grips={p.grips} fallback={p.fallback} height={p.height} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} />
   );
 }

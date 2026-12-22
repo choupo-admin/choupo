@@ -9,6 +9,7 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { Button, Paper, Text } from "@mantine/core";
 import { useViewportSize } from "@mantine/hooks";
+import type { GripSet } from "../../glassLab/grips.js";
 import type { GlassBedRun } from "../../../case/glassBed.js";
 import type { GlassLabHandle } from "../../glassLab/mountGlassLab.js";
 import { GlassLabView } from "../../glassLab/GlassLabView.js";
@@ -21,6 +22,8 @@ import {
 } from "./sceneParams.js";
 
 export interface GlassBed3DProps {
+  /** the parts the reader operates (C1022) */
+  grips?: GripSet;
   run: GlassBedRun;
   /** shown without WebGL2 */
   fallback?: ReactNode;
@@ -68,7 +71,7 @@ export default function GlassBed3D(p: GlassBed3DProps) {
   const view = (
     <GlassLabView
       build={build} state={state} room={room} camera={camera} light={BED_LIGHT}
-      fallback={p.fallback ?? <InstrumentTable run={p.run} cursor_s={p.cursor_s} />}
+      grips={p.grips} fallback={p.fallback ?? <InstrumentTable run={p.run} cursor_s={p.cursor_s} />}
       height={p.height ?? 560} mode="real" tier={p.tier} frozenTime={p.frozenTime}
       legend={narrow ? undefined : legend} handleRef={handle}
       toolbarExtra={<>

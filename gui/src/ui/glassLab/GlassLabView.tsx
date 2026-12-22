@@ -14,6 +14,7 @@ import { chooseView, FALLBACK_LINE, probeWebGL2 } from "./webglProbe.js";
 import { MODE_LABEL, VIEW_MODES, type ViewMode } from "./modes.js";
 import type { NumRecord } from "./tween.js";
 import type { RoomOptions } from "./room.js";
+import type { GripSet } from "./grips.js";
 import type { TierName } from "./quality.js";
 import { createLabSound, type LabSound, type VoiceName, type VoiceSet } from "./labSound.js";
 
@@ -31,6 +32,8 @@ export interface GlassLabViewProps<S extends NumRecord> {
   tier?: TierName;
   frozenTime?: number;
   onPick?(id: string): void;
+  /** the parts the reader operates; keep `specs` the same array while they are the same parts */
+  grips?: GripSet;
   onMode?(mode: ViewMode): void;
   /** the mounted scene's handle, for the consumer's camera buttons */
   handleRef?: { current: GlassLabHandle<S> | null };
@@ -68,6 +71,8 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
   useEffect(() => () => { sound.current?.dispose(); sound.current = null; if (p.soundRef) p.soundRef.current = null; }, []);
   const modeRef = useRef(mode); modeRef.current = mode;
   const reduceRef = useRef(reduceMotion); reduceRef.current = reduceMotion;
+  const gripsRef = useRef(p.grips); gripsRef.current = p.grips;
+  const givenGrips = (): GripSet | undefined => gripsRef.current && { ...gripsRef.current, onCommit: (id, v) => gripsRef.current?.onCommit(id, v) };
   const choice = chooseView({ webgl2, startError, tooSlowAccepted: tooSlow });
 
   useEffect(() => {
@@ -79,6 +84,7 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
         api.current = mountGlassLab<S>({
           modules, host: host.current, build: p.build, state: p.state, room: p.room, camera: p.camera, light: p.light,
           tier: p.tier, mode: modeRef.current, reducedMotion: reduceRef.current, frozenTime: p.frozenTime,
+          grips: givenGrips(),
           onPick: p.onPick, onOfferFallback: () => setTooSlow(false),
         });
         if (p.handleRef) p.handleRef.current = api.current;
@@ -91,6 +97,7 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
   }, [choice, p.build, p.room, p.camera, p.light, p.tier, p.frozenTime]);
 
   useEffect(() => { api.current?.setState(p.state); if (soundOn) applySound(p.state); }, [p.state, soundOn]);
+  useEffect(() => { const g = givenGrips(); if (g) api.current?.setGrips(g); }, [p.grips?.values, p.grips?.specs]);
   useEffect(() => { api.current?.setMode(mode); }, [mode]);
   useEffect(() => { api.current?.setReducedMotion(!!reduceMotion); }, [reduceMotion]);
   useEffect(() => { api.current?.setPaused(paused); }, [paused]);

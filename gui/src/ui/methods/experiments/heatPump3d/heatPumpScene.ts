@@ -21,7 +21,9 @@ import type { RunResult } from "../../../../adapters/SolverAdapter.js";
 import {
   COMPRESSOR, CONDENSER, EVAPORATOR, STATES, VALVE, bar, carnot, carnotFraction, condenserZones, cops, energy, evaporatorSuperheatShare,
   exergyLedger, g3, g4, g5, kpi, liquidVolumeShare, state, type StateRow,
+  KNOBS,
 } from "../../heatPumpCycleFacts.js";
+import type { GripSpec } from "../../../glassLab/grips.js";
 import { clamp01, temperatureScale, tintPosition, type TintScale } from "../sceneKit.js";
 
 /** Drawing scales: the thermometers (K, the hottest corner prints 688.9 K) and the two dials (bar, from the measured box). */
@@ -60,6 +62,18 @@ export function pathPoint(path: readonly P3[], u: number): P3 {
   }
   return path[path.length - 1]!;
 }
+
+/** The five knobs of the chapter as parts of the plant (C1022).  The range, step and unit are the knob's own; the place is a drawing:
+ *  the valve's handwheel sets the superheat (what a thermostatic valve holds), the handle at the condenser's liquid end the subcooling,
+ *  the handles on the two exchangers their saturation temperatures, the one on the compressor its efficiency. */
+const GRIP_PLACES: Record<string, Pick<GripSpec, "part" | "labelAt"> & { label: string }> = {
+  evapT: { label: "evaporating at", part: { kind: "slide", from: [0.06, 0.12, 0.09], to: [0.38, 0.12, 0.09] }, labelAt: "below" },
+  condT: { label: "condensing at", part: { kind: "slide", from: [-0.36, 0.6, 0.09], to: [-0.04, 0.6, 0.09] }, labelAt: "below" },
+  eta: { label: "isentropic efficiency", part: { kind: "slide", from: [0.5, 0.575, 0.12], to: [0.74, 0.575, 0.12] }, labelAt: "above" },
+  superheat: { label: "superheat", part: { kind: "wheel", at: [-0.62, 0.46, 0.05], r: 0.045, turns: 1.5 }, labelAt: "above" },
+  subcool: { label: "subcooling", part: { kind: "slide", from: [-0.7, 0.62, 0.05], to: [-0.7, 0.8, 0.05] }, labelAt: "above" },
+};
+export const HP_GRIPS: readonly GripSpec[] = KNOBS.map((k) => ({ id: k.id, unit: k.unit, min: k.min, max: k.max, step: k.step, ...GRIP_PLACES[k.id]! }));
 
 export type HpSceneState = Record<string, number>;
 export type Organ = "evaporator" | "compressor" | "condenser" | "valve";

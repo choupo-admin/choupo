@@ -18,7 +18,7 @@ import type { ViewMode } from "../../../glassLab/modes.js";
 import type { TierName } from "../../../glassLab/quality.js";
 import { buildDial, buildTag, buildThermometer, buildTintBody, declutterTags, makeParts } from "../glass3dParts.js";
 import { rampRgb } from "../sceneKit.js";
-import { SceneLayout } from "../SceneLayout.js";
+import { SceneLayout, type SceneLayoutProps } from "../SceneLayout.js";
 import {
   HP_DRAW as D, HP_PIPES, HP_SCALES, arrowLabel, arrowWidth, HP_BANNER, scaleFor, beadCount, beadSpeed, condenserSlices, evaporatorSlices, gaugeAngle, instruments,
   isentropicMark, mistCount, pathPoint, phaseOf, tintOf, type CardRow, type HpSceneState, type Organ,
@@ -85,8 +85,6 @@ function makeLayer(kit: Kit): Layer {
 
   //  the expansion valve and the compressor
   const vb = P.mesh(new T3.BoxGeometry(0.06, 0.1, 0.06), steel, D.valve.x, D.valve.y, 0); P.addOpaque(vb); kit.pickable(vb, "valve");
-  P.addOpaque(P.mesh(new T3.CylinderGeometry(0.006, 0.006, 0.07, 16), steel, D.valve.x + 0.045, D.valve.y + 0.045, 0)).rotation.z = 0.6;
-  P.addOpaque(P.mesh(new T3.CylinderGeometry(0.03, 0.03, 0.008, 24), steel, D.valve.x + 0.075, D.valve.y + 0.085, 0)).rotation.z = 0.6;
   const cc = D.comp;
   const casing = kit.see(new T3.Mesh(P.keep(new T3.CylinderGeometry(cc.r, cc.r, cc.len, 40, 1, true)), M.glassSkin("wall")), 10);
   casing.rotation.z = Math.PI / 2; casing.position.set(cc.x, cc.y, 0); casing.castShadow = false; kit.pickable(casing, "compressor"); kit.schematicTwin(casing);
@@ -189,6 +187,7 @@ export interface HeatPump3DProps {
   card: CardRow[];
   title: string;
   onPick?(organ: Organ): void;
+  grips?: SceneLayoutProps<HpSceneState>["grips"];
   fallback: ReactNode;
   cardExtra?: ReactNode;
   height?: number;
@@ -205,7 +204,7 @@ export default function HeatPump3D(p: HeatPump3DProps) {
   return (
     <SceneLayout id="hp" build={build} state={p.state} room={HP_ROOM} camera={HP_CAMERA} light={HP_LIGHT} soundMap={SILENT}
       title={p.title} rows={p.card} below
-      hint="click a device to see its card" banner={HP_BANNER} scales={[scaleFor(p.state)]} onPick={onPick} fallback={p.fallback}
+      hint={p.grips ? "drag the orange parts to change the cycle; click a device to see its card" : "click a device to see its card"} banner={HP_BANNER} scales={[scaleFor(p.state)]} onPick={onPick} grips={p.grips} fallback={p.fallback}
       height={p.height ?? 500} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
       cardExtra={p.cardExtra} />
   );

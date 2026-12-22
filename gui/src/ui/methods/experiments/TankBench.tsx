@@ -32,6 +32,7 @@ import { OriginMark } from "../origin.js";
 import type { EngineRun } from "../originKinds.js";
 import { useMethodRun } from "../../../case/methodRun.js";
 import { TANK_KNOBS } from "../thermoExperimentsLesson.js";
+import { listGrip } from "../../glassLab/grips.js";
 import { ApparatusFrame, BalanceStrip, PredictField, type BalanceLine } from "./ExperimentFrame.js";
 import {
   TANK_T_START, TANK_WITNESS, heatSince, joinOf, readTankRun, readableT, satAt, tankStateAt, levelCurve,
@@ -136,6 +137,11 @@ export function TankBench({ preset, initialFill = TANK_KNOBS.defaultFill, initia
   const run: EngineRun = { mode: "live", case: TANK_WITNESS, busy: live.busy, runKey: live.runKey };
   const Ts = data ? readableT(data, fill) : [];
   const i = Math.min(index, Math.max(0, Ts.length - 1));
+  const temps = Ts.map((t) => `${g5(t)} K`).join("|");
+  const grips = useMemo(() => [
+    listGrip("temperature", "temperature", temps.split("|"), { kind: "slide", from: [-0.08, 0.012, 0.1], to: [0.08, 0.012, 0.1] }, "right"),
+    listGrip("fill", "fill, mean density", TANK_KNOBS.fills.map((f) => `${f} kg/m3${f === 322 ? " (critical)" : ""}`), { kind: "slide", from: [0.12, 0.14, 0], to: [0.12, 0.28, 0] }, "right"),
+  ], [temps]);
   const s = data && Ts.length ? tankStateAt(data, fill, Ts[i]!) : null;
   const start = data ? tankStateAt(data, fill, TANK_T_START) : null;
   const join = data ? joinOf(data.dome, fill) : null;
@@ -148,12 +154,13 @@ export function TankBench({ preset, initialFill = TANK_KNOBS.defaultFill, initia
     <Stack gap="sm" data-experiment="tank">
       <Text size="sm">
         A rigid, sealed tank holds water and its vapour, with no air, and is heated from {TANK_T_START - 273.15} °C.
-        The slider of the fill sets the mean density, which is how full the tank is; the slider of the temperature
+        The orange handles in the picture and the sliders below do the same.  The slider of the fill sets the mean density, which is how full the tank is; the slider of the temperature
         steps through the rows of the engine.
       </Text>
       {s && (
         <Suspense fallback={null}>
-          <Tank3D state={sceneState(s)} fallback={null} />
+          <Tank3D state={sceneState(s)} fallback={null} grips={{ specs: grips, values: { temperature: i, fill: TANK_KNOBS.fills.findIndex((f) => f === fill) },
+            onCommit: (id, v) => { if (id === "temperature") setIndex(v); else { setFill(TANK_KNOBS.fills[v]!); setIndex(0); } } }} />
         </Suspense>
       )}
       {s && (

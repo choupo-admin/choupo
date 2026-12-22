@@ -31,6 +31,7 @@
   runs, not live.
 \*---------------------------------------------------------------------------*/
 
+import { listGrip } from "../glassLab/grips.js";
 import { lazy, Suspense, useState } from "react";
 import { useElementSize } from "@mantine/hooks";
 import { Box, SegmentedControl, Switch, Table, Text, Title, Group, Stack } from "@mantine/core";
@@ -148,11 +149,21 @@ export function StageStrip({ run, machine }: { run: RunRow; machine: Machine }):
   );
 }
 
+/** Two rails in front of the machine; the efficiency one is there only where that sweep was computed. */
+const N_GRIP = listGrip("n", "number of stages", COUNTS.map(String), { kind: "slide", from: [-0.42, 0.02, 0.07], to: [-0.1, 0.02, 0.07] }, "below");
+const ETA_GRIP = listGrip("eta", "stage efficiency", ETA_SWEEP.map((e) => e.toFixed(2)), { kind: "slide", from: [0.1, 0.02, 0.07], to: [0.42, 0.02, 0.07] }, "below");
+const N_ONLY = [N_GRIP], N_AND_ETA = [N_GRIP, ETA_GRIP];
+
 function StripCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element {
   const run = runOf(k);
   const [picked, setPicked] = useState(1);
   const sel = run ? Math.min(picked, run.stages.length) : 1;
   const cooled = k.machine === "compressor" && k.intercooled;
+  const grips = {
+    specs: etaIsFree(k.n, cooled) ? N_AND_ETA : N_ONLY,
+    values: { n: COUNTS.indexOf(k.n), eta: ETA_SWEEP.indexOf(k.eta) },
+    onCommit: (id: string, i: number) => set(id === "n" ? { ...k, n: COUNTS[i]!, eta: BASE_ETA } : { ...k, eta: ETA_SWEEP[i]! }),
+  };
   return (
     <Box p="xs" style={CARD} data-card="strip">
       <Title order={5}>Example 1. The stages of one machine, with pressure and temperature at each station</Title>
@@ -161,7 +172,7 @@ function StripCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Eleme
       {run && (
         <Suspense fallback={null}>
           <Stages3D state={sceneState(run, k.machine, sel)} card={stageCard(run, sel)} title={`Stage ${sel} of ${run.stages.length}`}
-            onPick={setPicked} fallback={null} />
+            onPick={setPicked} grips={grips} fallback={null} />
         </Suspense>
       )}
       {run ? <StageStrip run={run} machine={k.machine} /> : <Text size="sm">no computed case for this position of the controls</Text>}

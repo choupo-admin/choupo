@@ -15,6 +15,7 @@
 import { useMemo, type ReactNode } from "react";
 import { Text } from "@mantine/core";
 import type * as T from "three";
+import type { GripSet } from "../../../glassLab/grips.js";
 import type { Kit, KitScene } from "../../../glassLab/mountGlassLab.js";
 import type { RoomOptions } from "../../../glassLab/room.js";
 import type { ViewMode } from "../../../glassLab/modes.js";
@@ -293,6 +294,8 @@ export function buildEquip(kit: Kit): KitScene<EquipState> {
 }
 
 export interface SteamEquip3DProps {
+  /** the parts the reader operates (C1022) */
+  grips?: GripSet;
   kind: EquipKind;
   state: EquipState;
   card: CardRow[];
@@ -313,6 +316,6 @@ export default function SteamEquip3D(p: SteamEquip3DProps) {
       title={p.title} rows={p.card.filter((r) => r !== exhibitRow)} below
       cardExtra={exhibitRow ? <Text size="xs" c="red">EXHIBIT: {exhibitRow.value}</Text> : undefined}
       banner={p.kind === "deaerator" ? DEA_BANNER : bannerFor(!!p.exhibit)} scales={p.kind === "deaerator" ? deaeratorScales() : [equipScale(p.state)]}
-      fallback={p.fallback} height={p.height ?? 500} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} attrs={{ "data-kind": p.kind }} />
+      grips={p.grips} fallback={p.fallback} height={p.height ?? 500} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} attrs={{ "data-kind": p.kind }} />
   );
 }

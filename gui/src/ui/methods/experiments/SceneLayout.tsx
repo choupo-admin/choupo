@@ -15,6 +15,7 @@ import type { Kit, KitScene } from "../../glassLab/mountGlassLab.js";
 import type { RoomOptions } from "../../glassLab/room.js";
 import type { ViewMode } from "../../glassLab/modes.js";
 import type { TierName } from "../../glassLab/quality.js";
+import type { GlassLabViewProps } from "../../glassLab/GlassLabView.js";
 import type { NumRecord } from "../../glassLab/tween.js";
 
 export interface SceneLayoutProps<S extends NumRecord> {
@@ -35,6 +36,8 @@ export interface SceneLayoutProps<S extends NumRecord> {
   banner: string;
   soundMap(s: S): Record<string, never>;
   onPick?(id: string): void;
+  /** the parts the reader operates in the scene (C1022) */
+  grips?: GlassLabViewProps<S>["grips"];
   fallback: ReactNode;
   height?: number;
   mode?: ViewMode;
@@ -79,7 +82,7 @@ export function SceneLayout<S extends NumRecord>(p: SceneLayoutProps<S>): JSX.El
     <div style={{ display: "flex", flexDirection: p.below ? "column" : "row", flexWrap: p.below ? "nowrap" : "wrap", gap: p.below ? 8 : 16, alignItems: "flex-start", padding: "0 16px" }} data-testid={`${p.id}-layout`} {...p.attrs}>
       <div ref={ref} style={{ ...(p.below ? { alignSelf: "stretch" } : { flex: "1 1 520px" }), minWidth: 0 }} data-testid={`${p.id}-scene`}>
         <GlassLabView build={p.build} state={p.state} room={p.room} soundMap={p.soundMap} camera={p.camera} light={p.light}
-          fallback={p.fallback} height={height} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} onPick={p.onPick}
+          fallback={p.fallback} height={height} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime} onPick={p.onPick} grips={p.grips}
           banner={<Text size="xs" c="dimmed" data-testid={`${p.id}-banner`}>{p.banner}</Text>} />
         {p.scales?.map((s) => <ScaleBar key={s.label} id={p.id} s={s} />)}
       </div>

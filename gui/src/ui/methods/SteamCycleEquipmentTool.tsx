@@ -176,7 +176,7 @@ function SectionsCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.El
       {engineMark(CASES.boiler, "duty, latent and sensible parts and temperatures of each section")}
       {pageMark("share = duty of the section / sum of the three water duties")}
       <GasKnob k={k} set={set} />
-      <BoilerGlass k={k} />
+      <BoilerGlass k={k} set={set} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="sections">
           <Table.Thead><Table.Tr>
@@ -309,7 +309,7 @@ function ResistanceCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.
       {engineMark(CASES.condenser, "the three resistances, U, the wall temperature and the controlling side")}
       {pageMark("shares of the resistances; U A (Tsat - T coolant); duty over capacity")}
       <CoolantKnob k={k} set={set} />
-      <CondenserAGlass k={k} />
+      <CondenserAGlass k={k} set={set} />
       <ResistanceBars shares={c.resistance_shares} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="resistances">
@@ -367,7 +367,7 @@ function AirCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element
       {engineMark(CASES.air, "temperature, flow and composition of each named stream; the duties of the two zones")}
       {pageMark("steam per mole of air = water over air in the vent; the factor compares the two zones")}
       <AirKnob k={k} set={set} />
-      <CondenserBGlass k={k} />
+      <CondenserBGlass k={k} set={set} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="air-streams">
           <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>T, K</Table.Th><Table.Th>vapour fraction</Table.Th><Table.Th>flow, kmol/s</Table.Th><Table.Th>air mole fraction (O2 + N2)</Table.Th></Table.Tr></Table.Thead>
@@ -431,7 +431,7 @@ function HenryCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Eleme
           </Table.Tbody>
         </Table>
       </Box>
-      <DeaeratorGlass k={k} />
+      <DeaeratorGlass k={k} set={set} />
       <Text size="sm" data-deaerator-state="">The mixture settles at {g4(d.T_K)} K with a vapour fraction of {g4(d.V_over_F)}; the vent is {g4(d.vent_kmol_h)} kmol/h, {g3(ventOverSteam(d))} of the steam fed (vent over steam).</Text>
     </Box>
   );

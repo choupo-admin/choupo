@@ -35,6 +35,8 @@ import {
 } from "../../case/glassColumn.js";
 import GlassColumn from "./GlassColumn.js";
 import GlassColumn3D from "./glassColumn3d/GlassColumn3D.js";
+import { columnLayout, type ColumnLayout } from "./glassColumn3d/sceneParams.js";
+import type { GripSpec } from "../glassLab/grips.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import type { SoundRef } from "../glassLab/soundMap.js";
 import { OriginMark } from "./origin.js";
@@ -68,16 +70,32 @@ function liveRun(witness: string, busy: boolean, key: string): EngineRun {
   return { mode: "live", case: witness, busy, runKey: key };
 }
 
+/** The reflux valve on the return line, and the feed nozzle that slides from plate to plate. */
+export function columnGrips(l: ColumnLayout): readonly GripSpec[] {
+  const spec = (id: string) => COLUMN_KNOBS.find((k) => k.id === id)!;
+  const r = spec("refluxRatio"), f = spec("feedStage");
+  return [
+    { id: "refluxRatio", label: "reflux ratio", unit: "", min: r.min, max: r.max, step: r.step, part: { kind: "wheel", at: [-0.24, l.y[0]! + 0.205, 0.03], r: 0.04, turns: 1 }, labelAt: "below" },
+    { id: "feedStage", label: "feed on", unit: "", min: f.min, max: l.nPlates, step: 1, show: (v) => `stage ${v}`,
+      part: { kind: "slide", from: [0.17, l.y[f.min - 1]! + 0.12, 0.02], to: [0.17, l.y[l.nPlates - 1]! + 0.12, 0.02] }, labelAt: "right" },
+  ];
+}
+
 /** The view: 3D where WebGL2 is available (GlassLabView decides), the SVG figure otherwise. */
-export function GlassColumnView({ model, hyd, soundRef }: { model: GlassModel; hyd: DeclaredHydraulics; soundRef?: SoundRef }): JSX.Element {
+export function GlassColumnView({ model, hyd, soundRef, operate }: {
+  model: GlassModel; hyd: DeclaredHydraulics; soundRef?: SoundRef;
+  /** the two knobs that are parts of the column: the reflux valve and the feed nozzle */
+  operate?: { values: { refluxRatio: number; feedStage: number }; onCommit(id: string, value: number): void };
+}): JSX.Element {
   const scene = useMemo(() => columnScene3d(model, hyd), [model, hyd]);
+  const specs = useMemo(() => columnGrips(columnLayout(scene)), [scene]);
   const figure = (
     <GlassColumn model={model}
       {...(hyd.traySpacing_m !== undefined ? { traySpacing_mm: hyd.traySpacing_m * 1000 } : {})}
       {...(hyd.weirHeight_m !== undefined ? { weirHeight_mm: hyd.weirHeight_m * 1000 } : {})} />
   );
   return (
-    <GlassColumn3D scene={scene} fallback={figure} height={560} {...(soundRef ? { soundRef } : {})} />
+    <GlassColumn3D scene={scene} fallback={figure} height={560} {...(operate ? { grips: { specs, ...operate } } : {})} {...(soundRef ? { soundRef } : {})} />
   );
 }
 
@@ -145,7 +163,8 @@ export function GlassColumnTool({ result, initial = "pilot" }: { result?: RunRes
         <Text size="xs" c="red" data-knob-error="">The engine did not solve this state: {run.err}</Text>
       )}
       {model
-        ? <GlassColumnView model={model} hyd={c.hyd} soundRef={COLUMN_SOUND_REF[which]} />
+        ? <GlassColumnView model={model} hyd={c.hyd} soundRef={COLUMN_SOUND_REF[which]}
+            {...(result === undefined ? { operate: { values: { refluxRatio: knobs.refluxRatio, feedStage: knobs.feedStage }, onCommit: (id: string, x: number) => setValues((st) => ({ ...st, [id]: x })) } } : {})} />
         : (run.err && !stale) || result === null
           ? <Text size="sm" c="red">The column did not run{run.err ? `: ${run.err}` : "."}</Text>
           : <Group gap="xs" data-computing={which}><Loader size="sm" />

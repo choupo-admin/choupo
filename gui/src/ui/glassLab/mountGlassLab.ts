@@ -17,6 +17,7 @@ import { rampRgb } from "./colourRamp.js";
 import { buildRoom, type Room, type RoomOptions } from "./room.js";
 import { createTween, type NumRecord } from "./tween.js";
 import { createStepDownMonitor, TIERS, tierForWidth, type Tier, type TierName } from "./quality.js";
+import { mountGrips, type Grips, type GripSet } from "./grips.js";
 import { modeProgress, modeWeights, type ModeWeights, type ViewMode } from "./modes.js";
 
 export interface Kit {
@@ -62,6 +63,7 @@ export interface MountOptions<S extends NumRecord> {
   /** render ONE frame at this clock and stop (headless pictures) */
   frozenTime?: number;
   onPick?(id: string): void;
+  grips?: GripSet;
   onTier?(tier: TierName): void;
   /** the lowest tier is still slower than 50 ms: offer the drawing */
   onOfferFallback?(): void;
@@ -71,6 +73,8 @@ export interface MountOptions<S extends NumRecord> {
 
 export interface GlassLabHandle<S extends NumRecord> {
   setState(next: S): void;
+  /** new values; the parts are built again only when `specs` is another array */
+  setGrips(g: GripSet): void;
   setMode(mode: ViewMode): void;
   setPaused(p: boolean): void;
   setReducedMotion(r: boolean): void;
@@ -259,11 +263,13 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
   // ---------------------------------------------------------------- frame loop
   const monitor = createStepDownMonitor(tierName);
   let clock = 0, last = 0, pending = false;
+  let grips: Grips | null = null;
   function frame(t: number, dt: number): void {
     modeElapsed += dt;
     const w = modeWeights(mode, modeProgress(modeElapsed, reduced), modeFrom);
     if (w.augmented !== weights.augmented || w.schematic !== weights.schematic) { weights = w; applyWeights(); }
     stepFlight(dt);
+    grips?.place(camera, width, height);
     const s = tween.step(dt) as S;
     built?.update(s, dt, t);
     aoCamera.projectionMatrix.copy(camera.projectionMatrix); aoCamera.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
@@ -321,12 +327,24 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
   };
   renderer.domElement.addEventListener("click", onClick);
 
+  let gripSpecs: GripSet["specs"] | null = null;
+  //  other parts asked for while one is in the hand are put in place when it is let go
+  let gripsWaiting: GripSet | null = null;
+  function putGrips(g: GripSet): void {
+    const focus = grips?.focused() ?? null;
+    grips?.dispose(); gripSpecs = g.specs; gripsWaiting = null;
+    grips = g.specs.length ? mountGrips({ THREE, scene, host: o.host, ...g, redraw: requestOne, released: () => { if (gripsWaiting) putGrips(gripsWaiting); } }) : null;
+    if (focus) grips?.focus(focus);
+  }
+
   resize();
   buildScene();
+  if (o.grips) putGrips(o.grips);
   startLoop();
 
   return {
     setState(next) { tween.retarget(next); requestOne(); },
+    setGrips(g) { if (g.specs === gripSpecs) { gripsWaiting = null; grips?.setValues(g.values); } else if (grips?.held()) gripsWaiting = g; else { putGrips(g); requestOne(); } },
     setMode(m) {
       if (m === mode) return;
       modeFrom = mode; mode = m; modeElapsed = 0;
@@ -351,6 +369,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
       renderer.domElement.removeEventListener("click", onClick);
       wheelHost.removeEventListener("wheel", zoomGate, { capture: true });
       controls.dispose();
+      grips?.dispose();
       disposeScene();
       room.dispose();
       composer?.dispose();
