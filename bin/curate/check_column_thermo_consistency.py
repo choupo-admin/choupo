@@ -627,7 +627,10 @@ def check_column(case, name, block, d, info, log=""):
             rank1.add(j)                # L_j, V_{j+1} not separately known
             delta[j] = 0.0
         else:
-            delta[j] = max(rho, 1.0e-9 * totFeed) / smin
+            #  1e-9 of the feed is allowed in EACH row, so the imbalance vector
+            #  may be sqrt(rows) times that (2026-12-22: column23's recovery
+            #  column, 8.580 kW against a bound of 8.55 taken for one row).
+            delta[j] = max(rho, 1.0e-9 * totFeed * math.sqrt(len(rows))) / smin
     out.append(("a2-recon", worstRec <= RECON_TOL,
                 "%s: L, V reconstructed from the published compositions,"
                 " worst envelope residual %.2e of the feed" % (name, worstRec)))

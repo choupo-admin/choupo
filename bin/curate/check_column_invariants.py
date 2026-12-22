@@ -33,7 +33,7 @@ result JSON:
       that line, and turns red when it converges so the comparison gets made.
   I4  column27 with E = 1 - 1e-6 against E = 1               tolerance 1e-5 relative;
       E = 1 - 1e-3 against E = 1 and against E = 0.70: every key KPI moves
-      monotonically along E and by a bounded (first-order) amount.
+      by a bounded amount, first order in 1 - E near E = 1.
   I5  column02, column03, column07 with `liquidPhases two;` against without.
                                                              BIT FOR BIT (the profile text)
   I6  column26 with a companion variant `thermo tieLines;` that copies the
@@ -185,18 +185,28 @@ def main():
             notes.append(f"I4 E=1-1e-6 {w:.1e} ({k})")
             if not w <= 1e-5:
                 fail(f"I4 FINDING column27: E = 1 - 1e-6 differs from E = 1 by {w:.3e} relative at {k}")
-            s1, s3, s7 = scalars(runs["1"]), scalars(runs["1m3"]), scalars(runs["07"])
-            nonmono, jump = [], 0.0
-            for k in s1.keys() & s3.keys() & s7.keys():
-                d1, d2 = s3[k] - s1[k], s7[k] - s3[k]
-                sc = max(abs(s1[k]), abs(s7[k]), 1e-12)
-                if abs(d1) / sc > 1e-9 and abs(d2) / sc > 1e-9 and d1 * d2 < 0:
-                    nonmono.append(k)
-                jump = max(jump, abs(d1) / sc)
+            #  THE APPROACH IS LINEAR.  The former rule asked every KPI to be monotone
+            #  between E = 1, 1 - 1e-3 and 0.70; nothing in the MESH says so, and with the
+            #  C536 heat capacities the boilup has a shallow minimum near E = 0.9 (nine
+            #  values of E, a smooth curve; 2026-12-22).  What the limit does say: close to
+            #  E = 1 the change is first order, so 1e-3 moves a KPI 1000 times as far as
+            #  1e-6 does.  A branch that jumps or bends at E = 1 fails that.
+            s1, s6, s3 = scalars(runs["1"]), scalars(runs["1m6"]), scalars(runs["1m3"])
+            nonlin, judged = [], 0
+            for k in s1.keys() & s6.keys() & s3.keys():
+                d6, d3 = s6[k] - s1[k], s3[k] - s1[k]
+                sc = max(abs(s1[k]), 1e-12)
+                if abs(d3) / sc < 1e-7:
+                    continue            # 1e-6 of E would move it below the printed digits
+                judged += 1
+                if abs(d3 - 1000.0 * d6) > 0.1 * abs(d3) + 1000.0 * 5e-11 * sc:
+                    nonlin.append(k)
             w3, k3, _ = compare(runs["1m3"], runs["1"])
-            notes.append(f"I4 E=1-1e-3 moves {w3:.1e} ({k3}), non-monotone {len(nonmono)}")
-            if nonmono:
-                fail("I4 FINDING column27: KPIs not monotone in E between 1, 1 - 1e-3, 0.70: " + ", ".join(sorted(nonmono)[:6]))
+            notes.append(f"I4 E=1-1e-3 moves {w3:.1e} ({k3}), first order in {judged - len(nonlin)} of {judged} KPIs")
+            if not judged:
+                fail("I4 column27: no KPI moves enough between E = 1 and 1 - 1e-3 to judge the limit")
+            if nonlin:
+                fail("I4 FINDING column27: KPIs not first order in 1 - E near E = 1: " + ", ".join(sorted(nonlin)[:6]))
             if not 0.0 < w3 < 0.05:
                 fail(f"I4 FINDING column27: E = 1 - 1e-3 moves the answer by {w3:.3e} (expected a small first-order amount, > 0 and < 5e-2)")
         # ---- I5: liquidPhases two on a stable column, bit for bit --------------------------------------
