@@ -123,7 +123,8 @@ export function stageCard(run: RunRow, k: number): CardRow[] {
     { label: "P in, P out", value: `${fmt(st.P_in / 1e5)} bar, ${fmt(st.P_out / 1e5)} bar`, origin: "engine" },
     { label: "T in, T out", value: `${fmt(st.T_in, 5)} K, ${fmt(st.T_out, 5)} K`, origin: "engine" },
     { label: "T out, isentropic", value: `${fmt(st.T_out_isen, 5)} K`, origin: "engine" },
-    { label: "shaft work, isentropic", value: `${fmt(st.W_shaft_kW)} kW, ${fmt(st.W_isen_kW)} kW`, origin: "engine" },
+    //  the engine signs the shaft work (in positive) and gives the isentropic work as a size
+    { label: "shaft work, isentropic", value: `${fmt(Math.abs(st.W_shaft_kW))} kW ${st.W_shaft_kW < 0 ? "out" : "in"}, ${fmt(Math.abs(st.W_isen_kW))} kW`, origin: "engine" },
     { label: "entropy made", value: `${fmt(st.S_gen_W_per_K / 1000, 3)} kW/K (${secondLawWords(st.second_law)})`, origin: "engine" },
   ];
   if (out) rows.push({ label: "outlet vapour fraction, h", value: `${fmt(out.vf)}, ${fmt(out.h_kJ_per_kg)} kJ/kg`, origin: "engine" });

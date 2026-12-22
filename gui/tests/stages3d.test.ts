@@ -117,7 +117,7 @@ describe("the stage card prints rows of the run", () => {
         expect(rows.every((r) => r.origin === "engine")).toBe(true);
         expect(by["P in, P out"]).toBe(`${Number((st.P_in / 1e5).toPrecision(4))} bar, ${Number((st.P_out / 1e5).toPrecision(4))} bar`);
         expect(by["T in, T out"]).toBe(`${Number(st.T_in.toPrecision(5))} K, ${Number(st.T_out.toPrecision(5))} K`);
-        expect(by["shaft work, isentropic"]).toBe(`${Number(st.W_shaft_kW.toPrecision(4))} kW, ${Number(st.W_isen_kW.toPrecision(4))} kW`);
+        expect(by["shaft work, isentropic"]).toBe(`${Number(Math.abs(st.W_shaft_kW).toPrecision(4))} kW ${st.W_shaft_kW < 0 ? "out" : "in"}, ${Number(Math.abs(st.W_isen_kW).toPrecision(4))} kW`);
         expect(by["entropy made"]).toBe(`${Number((st.S_gen_W_per_K / 1000).toPrecision(3))} kW/K (${secondLawWords(st.second_law)})`);
         expect(by["entropy made"]).not.toContain("HOLDS");
         expect(rows.length).toBeLessThanOrEqual(7);

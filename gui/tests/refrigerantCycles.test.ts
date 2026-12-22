@@ -3,6 +3,7 @@
   chapter (C1011 L2/L3): every row of the table equals the golden rows of its
   case, the page quotients are the ones the chapter shows, the quiz keys follow
   the table.
+  Copyright (C) 2026 Vítor Geraldes
   SPDX-License-Identifier: GPL-3.0-or-later
 \*---------------------------------------------------------------------------*/
 
