@@ -159,7 +159,7 @@ Feedwater with dissolved gases is heated by saturated steam in a mixer and the m
 
 feedwater (1000 kmol/h, 333.15 K) + steam (saturated vapour, 1 bar) $\to$ mix $\to$ dea (adiabaticFlash, 1 bar) $\to$ deaerated + vent
 
-The steam is fixed by its pressure and , never by a temperature typed beside the pressure.
+The steam is fixed by its pressure and its vapour fraction, never by a temperature typed beside the pressure.
 
 \end{tutnarrative}
 \tutreadme{Feedwater, 1000 kmol/h at 333.15 K and 1 bar, carries dissolved gases (mole: O2 4.8e-6, N2 8.7e-6, CO2 2.4e-7; the O2 value is the order of an air-saturated water, about 8.5 mg/kg). Saturated steam, 85 kmol/h, is fixed by its PRESSURE (1 bar) and vaporFraction 1, not by a temperature typed beside a pressure. A mixer joins them and an adiabaticFlash at 1 bar splits the mixed stream into the deaerated water and a named vent. The package is the dilute-solution one (water on the pure-liquid rung, the three gases on Henry's law in water). Every figure below is a row of the case's expected file.}
@@ -4446,7 +4446,7 @@ SOURCE, the only one for a measured number here: Jakobsson, K.; Aittamaa, J.; Ke
 
 \end{tutnarrative}
 \tutreadme{An oil-refinery column run at the plant's own rates: 40 real two-pass valve trays of the NYE type, 3.672 m in diameter, near 200 kPa, total condenser, 25 hydrocarbons from C4 to C11. Full MESH, SRK for both phases, the two measured pressures, the reflux at its measured 35 C. One number is fitted, the Murphree efficiency. The rest is predicted and set against the plant.}
-\tutreadme{K. Jakobsson, J. Aittamaa, K. I. Keskinen, J. Ilme, "Plate efficiencies of industrial scale dehexaniser", Distillation and Absorption 2002, paper 32-4, <https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/32-4.pdf>.}
+\tutreadme{K. Jakobsson, J. Aittamaa, K. I. Keskinen, J. Ilme, "Plate efficiencies of industrial scale dehexaniser", Distillation and Absorption 2002, paper 32-4, https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/32-4.pdf.}
 \tutreadme{$\ast$ Printed numbers: Table 1 (trays), Table 2 (compositions), Figure 1 (flows, temperatures, pressures, written in the drawing). They are in constant/reference/. All the data of this case are printed numbers. $\ast$ The measured 74.9 C in the tables is the overhead vapour; the runs give the top tray's liquid, which is colder (see "What agrees"). $\ast$ Read from a plot, and used only as a comparison below: the paper's own calculated compositions in Figures 3 to 5, to about 0.1 wt \% in the distillate. In Figure 3 the two axes are exchanged: the points sit at the measured value on the axis labelled "calculated" (n-hexane 15.6 there, 15.602 in Table 2). $\ast$ Not printed: the feed pressure and phase, the two duties, the uncertainty of any value, the interaction parameters of the paper's SRK.}
 \tutreadme{The plant data were reconciled by the authors, and they close.}
 \tutreadme{$\ast$ Total: 283839 = 69768 + 214071 kg/h, exactly. $\ast$ The weight columns add up to 100.004 (feed), 100.002 and 100.002. Each is normalised to its printed flow. $\ast$ All 25 components close within the rounding of the table (2.8 kg/h). The largest gap is toluene, 2.1 kg/h in 17 380. Isobutane shows 6.5 \%, but that is 0.55 kg/h of 8.5.}

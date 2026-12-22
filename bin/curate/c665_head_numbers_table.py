@@ -74,7 +74,7 @@ def record_scans():
     """RECORDED native run (needs the primary choupoProps): the three vapour-pressure scans of the case, kept only
     if the run announced NO extrapolation at any scan temperature (each scan held inside its record's window)."""
     import csv, os, shutil, subprocess, tempfile
-    exe = os.environ.get("CHOUPO_PROPS", "/home/user/choupo/choupoProps")
+    exe = os.environ.get("CHOUPO_PROPS") or str(ROOT / "choupoProps")   # this tree's engine; CHOUPO_PROPS for a worktree without a build
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "case"
         shutil.copytree(T / SCAN_CASE, work)

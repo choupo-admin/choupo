@@ -30,7 +30,7 @@
     the unit, its model and its scope     src/unitOperations/batch/
                                             BatchDiafilter.H:31-134
     the two modes, and the ONE line
-      that differs (Q_d)                  BatchDiafilter.cpp:398
+      that differs (Q_d)                  BatchDiafilter.cpp:399
     the mode words, and the refusal of
       any third                           BatchDiafilter.cpp:192-201
     the solute balance                    BatchDiafilter.cpp:442-450
