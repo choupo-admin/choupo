@@ -272,6 +272,6 @@ export function deaeratorCard(r: DeaeratorRow): CardRow[] {
   rows.push(row("laws", Object.entries(r.laws).map(([k, x]) => `${k} ${x}`).join(", ")));
   if (r.laws.energy === "NOT_JUDGED") rows.push(row("energy", "NOT_JUDGED: the case declares no duty, so the engine does not judge the energy balance", "page"));
   rows.push(row("trays and droplets", "one equilibrium stage in the engine; the trays and the spray are a drawing", "page"));
-  rows.push(row("Henry advisory", "the engine's log may print advisories for iterates above the oxygen record's window (request E7); the scene does not show them", "page"));
+  rows.push(row("Henry advisory", "the engine's log may print advisories for iterates above the temperature range of the oxygen data; the scene does not show them", "page"));
   return rows;
 }

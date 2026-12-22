@@ -380,7 +380,7 @@ describe("what the rendered page prints is the recorded run's number", () => {
   });
   it("names the recorded run and the command that reproduces it", () => {
     expect(text).toContain("Recorded run");
-    expect(text).toContain("bin/curate/c560_feed_stage_table.py");
+    expect(text).toContain("column21_design_curve_ethanol_water");
     expect(text).toContain("column21_design_curve_ethanol_water");
   });
 });

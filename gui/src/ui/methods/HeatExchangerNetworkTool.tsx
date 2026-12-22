@@ -42,7 +42,7 @@ const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "recorded table" });
 const engineMark = (c: string, note: string): JSX.Element => <OriginMark of="engine" run={recorded(c)} note={note} />;
-const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note="the page's arithmetic on golden rows" />;
+const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note={"worked out on this page from the computed values"} />;
 
 // ---- step 1: the three numbers -----------------------------------------------------------------------------------------
 
@@ -51,7 +51,7 @@ function TargetsCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="targets">
       <Title order={5}>Example 1. The targets and the count</Title>
-      {engineMark(CASE_ONE, "the pinch pass's own KPIs, golden rows")}{pageMark("a stream count and N - 1 per region")}
+      {engineMark(CASE_ONE, "targets from the pinch analysis")}{pageMark("counted streams; N - 1 units per region")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="targets">
           <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>kind</Table.Th><Table.Th>supply, °C</Table.Th><Table.Th>target, °C</Table.Th></Table.Tr></Table.Thead>
@@ -71,7 +71,7 @@ function MatchesCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card={id}>
       <Title order={5}>{id === "matches" ? "Example 2. The matches of the first case against the pinch" : "Example 4. The matches of the second case"}</Title>
-      {engineMark(c.id, "duty, terminal temperatures and area of each exchanger, golden rows")}{pageMark("CP = duty / temperature change; region and rule checks")}
+      {engineMark(c.id, "duty, end temperatures and area of each exchanger")}{pageMark("CP = duty / temperature change; region and rule checks")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
           <Table.Thead><Table.Tr><Table.Th>exchanger</Table.Th><Table.Th>pair</Table.Th><Table.Th>duty, kW</Table.Th><Table.Th>hot side, °C</Table.Th><Table.Th>cold side, °C</Table.Th><Table.Th>area, m²</Table.Th><Table.Th>CP hot, kW/K</Table.Th><Table.Th>CP cold, kW/K</Table.Th><Table.Th>region</Table.Th><Table.Th>at the pinch</Table.Th><Table.Th>CP rule</Table.Th></Table.Tr></Table.Thead>
@@ -98,7 +98,7 @@ function UtilitiesCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card={id}>
       <Title order={5}>{id === "utilities" ? "Example 3. The utility units of the first case" : "Example 5. The utility units of the second case"}</Title>
-      {engineMark(c.id, "duty and terminal temperatures of each utility unit, golden rows")}
+      {engineMark(c.id, "duty and end temperatures of each utility unit")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
           <Table.Thead><Table.Tr><Table.Th>unit</Table.Th><Table.Th>duty, kW</Table.Th><Table.Th>from, °C</Table.Th><Table.Th>to, °C</Table.Th></Table.Tr></Table.Thead>
@@ -118,7 +118,7 @@ function CurrentCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card={id}>
       <Title order={5}>{id === "current" ? "Example 6. Current against target, first case" : "Example 7. Current against target, second case"}</Title>
-      {engineMark(c.id, "the pinch pass's targets and current duties, golden rows")}{pageMark("excess = current - target; crossing heat = duty of the exchanger across the pinch")}
+      {engineMark(c.id, "targets and current utility duties from the pinch analysis")}{pageMark("excess = current - target; crossing heat = duty of the exchanger across the pinch")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
           <Table.Thead><Table.Tr><Table.Th>utility</Table.Th><Table.Th>current, kW</Table.Th><Table.Th>target, kW</Table.Th><Table.Th>excess, kW</Table.Th></Table.Tr></Table.Thead>
@@ -140,7 +140,7 @@ function Problems(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="problems">
       <Title order={5}>Open problems, with worked solutions</Title>
-      {pageMark("sums and differences of golden rows")}
+      {pageMark("sums and differences of computed values")}
       <Box mt="xs" data-problem="p1">
         <Text size="sm">The second case adds one cooler and moves one match.  By how much does each utility exceed its target, and which exchanger accounts for it?</Text>
         <details><summary style={{ cursor: "pointer" }}>Worked solution</summary>
@@ -161,9 +161,9 @@ function Problems(): JSX.Element {
 
 export const PREDICTIONS: readonly Prediction[] = [
   { id: "hen-a", q: "One match is moved across the pinch.  How does the excess heating compare with the duty of that exchanger?",
-    options: ["It is larger", "It is equal, to the band of the golden", "It is smaller"],
+    options: ["It is larger", "It is equal, to the accuracy of the solution", "It is smaller"],
     observed: (() => { const d = excessHeating(TWO) / crossingHeat(TWO); return d > 1.01 ? 0 : d < 0.99 ? 2 : 1; })(),
-    why: "The excess is the difference of two golden rows; the duty is a third (page)." },
+    why: "Excess heating is the current heating minus the target; it equals the duty of the exchanger." },
 ];
 
 export function heatExchangerNetworkBlocks(parts: Record<"targets" | "matches" | "utilities" | "current" | "cross" | "crossUtilities" | "crossCurrent" | "problems", React.ReactNode>): LessonBlock[] {

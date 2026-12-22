@@ -87,7 +87,7 @@ const PRE = { whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0 } as c
 const Case = ({ id, text }: { id: string; text: string }): JSX.Element => (
   <Text size="xs" ff="monospace" component="pre" style={PRE} data-case-text={id}>{text}</Text>
 );
-const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note="the page's arithmetic on two engine numbers" />;
+const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note={"worked out on this page from two computed numbers"} />;
 
 // ---- the live copies of the splitter ---------------------------------------------------------
 
@@ -111,16 +111,16 @@ function LoopCard({ f, busy }: { f: LoopFacts | null; busy: boolean }): JSX.Elem
   return (
     <Frame id="loop" title="Example 1. One reactor, one column and a recycle (live run)"
       marks={<OriginMark of="engine" run={live(LOOP_WITNESS, busy, `loop:${f?.tearIterations.length ?? "-"}`)}
-        note="the unit lines, the tear iterations and the column's own report are the log of the run" />}>
+        note={"the units, the recycle iterations and the column report, from the log of the run"} />}>
       <Row what="units, in the order of the first pass" value={f ? f.order.join(" → ") : "—"} unit="" by="engine" />
       {(f ? Object.entries(f.solves) : []).map(([u, n]) => (
         <Row key={u} what={`solves of ${u}`} value={String(n)} unit="" by="engine" />
       ))}
-      <Row what="iterations the log numbers on the tear" value={f ? String(f.tearIterations.length) : "—"} unit="" by="engine" />
+      <Row what={"iterations on the recycle stream"} value={f ? String(f.tearIterations.length) : "—"} unit="" by="engine" />
       {(f?.tearIterations ?? []).map((t) => (
         <Row key={t.iter} what={`residual of the tear at iteration ${t.iter}`} value={g3(t.residual)} unit="relative" by="engine" />
       ))}
-      <Row what="the engine's verdict on the loop" value={f?.tearVerdict ?? "—"} unit="" by="engine" />
+      <Row what={"did the loop converge"} value={f?.tearVerdict ?? "—"} unit="" by="engine" />
       <Row what="column, first solve: converged" value={f?.columnConverged ?? "—"} unit="" by="engine" />
       <Row what="column, first solve: its own outer iterations" value={f?.columnOuterIterations === null || !f ? "—" : String(f.columnOuterIterations)} unit="" by="engine" />
       <Row what="column, first solve: stage balance residual" value={f?.columnStageBalance ?? "—"} unit="of the feed" by="engine" />
@@ -132,17 +132,17 @@ function StageModelCard({ c }: { c: Copies }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="stage-model">
       <Title order={5}>Example 2. What the stage model of the splitter is given</Title>
-      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.splitter)} note="the lines are copied from the case file; the rows are its golden" />
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.splitter)} note={"lines of the case file, with its stored results"} />
       <Case id="stage-model" text={caseText("splitter", "stageModelText")} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="ideal-copy">{HEAD}<Table.Tbody>
-          <Row what="stages of the shipped column, feed stage" value={`${g3(golden("splitter", "nStages"))}, ${g3(golden("splitter", "feedStage"))}`} unit="" by="golden" />
+          <Row what={"stages of the original column, feed stage"} value={`${g3(golden("splitter", "nStages"))}, ${g3(golden("splitter", "feedStage"))}`} unit="" by="golden" />
           <Row what="the copy with no efficiency and no hydraulics block: purity of the light key in the distillate" value={g4(c.ideal?.xD)} unit="mole fraction" by="live" />
           <Row what="the same copy: reboiler duty" value={g4(c.ideal?.QReb)} unit="kW" by="live" />
           <Row what="the same copy: converged" value={c.ideal?.converged === null || !c.ideal ? "—" : String(c.ideal.converged)} unit="" by="live" />
         </Table.Tbody></Table>
       </Box>
-      <OriginMark of="engine" run={live(SPLITTER_WITNESS, c.busy, "copy:ideal")} note="the copy is the shipped case with two blocks removed" />
+      <OriginMark of="engine" run={live(SPLITTER_WITNESS, c.busy, "copy:ideal")} note={"the original case with the two hardware blocks removed"} />
     </Box>
   );
 }
@@ -150,7 +150,7 @@ function StageModelCard({ c }: { c: Copies }): JSX.Element {
 function CountCard({ c }: { c: Copies }): JSX.Element {
   return (
     <Frame id="count" title="Example 3. The estimate and the stage-by-stage column"
-      marks={<OriginMark of="engine" run={GOLDEN(CASE_NAMES.shortcut)} note="the shortcut's rows are its golden; the splitter's are its own" />}>
+      marks={<OriginMark of="engine" run={GOLDEN(CASE_NAMES.shortcut)} note={"results of the shortcut case and of the splitter case"} />}>
       <Row what="minimum number of stages, shortcut" value={g4(golden("shortcut", "N_min"))} unit="" by="golden" />
       <Row what="minimum reflux ratio, shortcut" value={g4(golden("shortcut", "R_min"))} unit="" by="golden" />
       <Row what="theoretical stages at the operating reflux, shortcut" value={g4(golden("shortcut", "N_theoretical"))} unit="" by="golden" />
@@ -170,12 +170,12 @@ function DiameterCard(): JSX.Element {
       marks={<><OriginMark of="engine" run={GOLDEN(CASE_NAMES.splitter)} /><OriginMark of="engine" run={GOLDEN(CASE_NAMES.design)} />
         {pageMark("the built diameter less the larger of the two required diameters")}</>}>
       <Row what="splitter: diameter declared (built)" value={g4(golden("splitter", "diameter"))} unit="m" by="golden" />
-      <Row what="splitter: designed by the engine (1 yes, 0 no)" value={g4(golden("splitter", "diameterDesigned"))} unit="" by="golden" />
+      <Row what={"splitter: designed (1 yes, 0 no)"} value={g4(golden("splitter", "diameterDesigned"))} unit="" by="golden" />
       <Row what="splitter: diameter the rectifying section would need" value={g4(golden("splitter", "diameter_rectifying"))} unit="m" by="golden" />
       <Row what="splitter: diameter the stripping section would need" value={g4(golden("splitter", "diameter_stripping"))} unit="m" by="golden" />
       <Row what="splitter: approach to flooding of the busiest stage" value={g4(golden("splitter", "floodApproach_max"))} unit="" by="golden" />
       <Row what="splitter: margin of diameter" value={g3(diameterMargin())} unit="m" by="page" />
-      <Row what="ethanol column: designed by the engine (1 yes, 0 no)" value={g4(golden("design", "diameterDesigned"))} unit="" by="golden" />
+      <Row what={"ethanol column: designed (1 yes, 0 no)"} value={g4(golden("design", "diameterDesigned"))} unit="" by="golden" />
       <Row what="ethanol column: diameter" value={g4(golden("design", "diameter"))} unit="m" by="golden" />
       <Row what="ethanol column: approach to flooding of the busiest stage" value={g4(golden("design", "floodApproach_max"))} unit="" by="golden" />
     </Frame>
@@ -187,7 +187,7 @@ function EfficiencyCard({ c }: { c: Copies }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="efficiency">
       <Title order={5}>Example 5. One efficiency, or one for every tray</Title>
-      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.splitter)} note="the computed efficiencies and the shipped purity are the golden of the case" />
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.splitter)} note={"computed efficiencies and purity, from the stored results of the case"} />
       <OriginMark of="engine" run={live(SPLITTER_WITNESS, c.busy, "copy:declared")} note="the declared and the doubly declared copies are run in this browser" />
       {pageMark("a difference of two purities; the largest less the smallest efficiency")}
       <Case id="efficiency-block" text={caseText("splitter", "efficiencyText")} />
@@ -204,9 +204,9 @@ function EfficiencyCard({ c }: { c: Copies }): JSX.Element {
           <Row what="declared less computed" value={g3(purityChange(c.declared?.xD ?? null, xC))} unit="mole fraction" by="page" />
         </Table.Tbody></Table>
       </Box>
-      <Text size="xs" mt="xs">The engine's answer to a copy that declares an efficiency and also asks for it to be computed:</Text>
+      <Text size="xs" mt="xs">The answer of Choupo to a copy that gives an efficiency and also asks for it to be computed:</Text>
       <Text size="xs" ff="monospace" data-stop-text="" style={PRE}>
-        {c.bothRefusal ?? (c.busy ? "running the copy" : "the run printed no error")}
+        {c.bothRefusal ?? (c.busy ? "running the copy" : "the run reported no error")}
       </Text>
     </Box>
   );
@@ -243,7 +243,7 @@ function SpecCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="spec">
       <Title order={5}>Example 7. The driver of the ethanol and water column, and its answer</Title>
-      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.design)} note="the lines are the case's outer driver; the rows are its golden" />
+      <OriginMark of="engine" run={GOLDEN(CASE_NAMES.design)} note={"the settings of the case's design specification, with its results"} />
       <Case id="spec-block" text={caseText("design", "specText")} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="spec">{HEAD}<Table.Tbody>
@@ -327,7 +327,7 @@ function AbsorberCard(): JSX.Element {
 function SlotRows(ids: readonly string[]): JSX.Element[] {
   return R9_SLOTS.filter((x) => ids.includes(x.id)).map((x) => (
     <Table.Tr key={x.id} data-number-of="slot" data-slot={x.id}>
-      <Table.Td>{x.label}</Table.Td><Table.Td style={{ textAlign: "right" }}>not printed by the engine yet</Table.Td>
+      <Table.Td>{x.label}</Table.Td><Table.Td style={{ textAlign: "right" }}>not computed yet</Table.Td>
       <Table.Td></Table.Td><Table.Td>slot</Table.Td>
     </Table.Tr>
   ));
@@ -385,7 +385,7 @@ function HeuristicTable({ id, title, rows, runs }: {
     <Box p="xs" style={CARD} data-card={id}>
       <Title order={5}>{title}</Title>
       {runs.map((c) => <OriginMark key={c} of="engine" run={GOLDEN(c)} />)}
-      {pageMark("pressure drop per stage, where a row has it: the product or the quotient of two numbers of one run")}
+      {pageMark("pressure drop per stage, where one exists: the product or ratio of two numbers of one run")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
           <Table.Thead><Table.Tr>
@@ -432,21 +432,21 @@ function Problems(): JSX.Element {
   const P: { id: string; statement: string; solution: JSX.Element }[] = [
     { id: "p1",
       statement: "The splitter is rated at the diameter built.  Read the built diameter, the diameters the rectifying and stripping sections would need and the largest approach to flooding, and say how much margin the built diameter leaves.",
-      solution: <>The built diameter is {g4(golden("splitter", "diameter"))} m and the sections would need {g4(golden("splitter", "diameter_rectifying"))} m and {g4(golden("splitter", "diameter_stripping"))} m (engine).  The larger required diameter is {g4(need)} m, so the margin is {g4(diameterMargin())} m (page: a difference of two rows).  The largest approach to flooding is {g4(golden("splitter", "floodApproach_max"))} (engine): a rated column below the design fraction is a column with margin.</> },
+      solution: <>The built diameter is {g4(golden("splitter", "diameter"))} m and the sections would need {g4(golden("splitter", "diameter_rectifying"))} m and {g4(golden("splitter", "diameter_stripping"))} m.  The larger required diameter is {g4(need)} m, so the margin is {g4(diameterMargin())} m. The largest approach to flooding is {g4(golden("splitter", "floodApproach_max"))}: a rated column below the design fraction is a column with margin.</> },
     { id: "p2",
-      statement: "For the three devices of the device table, form the pressure drop per theoretical stage from the two rows of each run, and say which device pays the most and which the least.",
-      solution: <>{rows.map((r, i) => <span key={r.id}>{i > 0 ? "; " : ""}{r.label}: {g4(r.dPperStage_mbar)} mbar per stage over {g4(r.stages)} stages</span>)} (page: {rows.map((r) => r.of).join("; ")}).  The largest is {rows.reduce((a, b) => (b.dPperStage_mbar > a.dPperStage_mbar ? b : a)).label} and the smallest {rows.reduce((a, b) => (b.dPperStage_mbar < a.dPperStage_mbar ? b : a)).label}.  The three runs are at total reflux with different mixtures at different pressures, so the order is that of the three runs.</> },
+      statement: "For the three devices of the device table, work out the pressure drop per theoretical stage for each, and say which device pays the most and which the least.",
+      solution: <>{rows.map((r, i) => <span key={r.id}>{i > 0 ? "; " : ""}{r.label}: {g4(r.dPperStage_mbar)} mbar per stage over {g4(r.stages)} stages</span>)} ({rows.map((r) => r.of).join("; ")}).  The largest is {rows.reduce((a, b) => (b.dPperStage_mbar > a.dPperStage_mbar ? b : a)).label} and the smallest {rows.reduce((a, b) => (b.dPperStage_mbar < a.dPperStage_mbar ? b : a)).label}.  The three runs are at total reflux with different mixtures at different pressures, so the order is that of the three runs.</> },
     { id: "p3",
       statement: "For the carbon dioxide and ammonia beds of the same packing, multiply the height of a transfer unit by the number of transfer units and compare with the bed height; then say what the ratio of the two heights does and does not show.",
-      solution: <>Carbon dioxide: {g4(co2.hog)} m times {g4(co2.nog)} gives {g4(co2.hog * co2.nog)} m against a bed of {g4(co2.height)} m; ammonia: {g4(nh3.hog)} m times {g4(nh3.nog)} gives {g4(nh3.hog * nh3.nog)} m against {g4(nh3.height)} m (page: products of rows; engine: the bed heights).  The ratio of the two heights is {g4(co2.hog / nh3.hog)} (page).  It is the footprint of the controlling film, and it is not the liquid share of the resistance, which the engine does not print yet: the liquid-to-gas ratios are {g4(co2.lOverV)} and {g4(nh3.lOverV)}, and the height of a transfer unit moves with the flows as well.</> },
+      solution: <>Carbon dioxide: {g4(co2.hog)} m times {g4(co2.nog)} gives {g4(co2.hog * co2.nog)} m against a bed of {g4(co2.height)} m; ammonia: {g4(nh3.hog)} m times {g4(nh3.nog)} gives {g4(nh3.hog * nh3.nog)} m against {g4(nh3.height)} m (from the bed heights). The ratio of the two heights is {g4(co2.hog / nh3.hog)}. It is the footprint of the controlling film, and it is not the liquid share of the resistance, which is not computed here: the liquid-to-gas ratios are {g4(co2.lOverV)} and {g4(nh3.lOverV)}, and the height of a transfer unit moves with the flows as well.</> },
     { id: "p4",
-      statement: "In the caustic absorber the engine reports the smallest and largest Hatta number and the enhancement factor at the same two places.  Form the quotients and decide which regime the bed is in.",
-      solution: <>The Hatta number runs from {g4(fr.haMin)} to {g4(fr.haMax)} and the enhancement factor from {g4(fr.eMin)} to {g4(fr.eMax)} (engine); the quotients are {g4(fr.ratioMin)} and {g4(fr.ratioMax)} (page).  Near one, the enhancement is the film-limited value: the reaction is finished in the film and the device must buy interfacial area.</> },
+      statement: "In the caustic absorber the smallest and largest Hatta number and the enhancement factor are computed at the same two places. Form the ratios and decide which regime the bed is in.",
+      solution: <>The Hatta number runs from {g4(fr.haMin)} to {g4(fr.haMax)} and the enhancement factor from {g4(fr.eMin)} to {g4(fr.eMax)}; the quotients are {g4(fr.ratioMin)} and {g4(fr.ratioMax)}.  Near one, the enhancement is the film-limited value: the reaction is finished in the film and the device must buy interfacial area.</> },
   ];
   return (
     <Box p="xs" style={CARD} data-card="problems">
       <Title order={5}>Open problems, with worked solutions</Title>
-      {pageMark("differences, quotients and products of golden rows; the working of each problem is in the solution")}
+      {pageMark("differences, ratios and products of computed values; each solution shows the working")}
       {P.map((p) => (
         <Box key={p.id} mt="xs" data-problem={p.id}>
           <Text size="sm">{p.statement}</Text>
@@ -486,8 +486,7 @@ export function StagesToHardwareTool({ result }: { result?: RunResult | null } =
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
-          The splitter at ideal stages gives {g4(copies.ideal?.xD)} of the light key in the distillate; with the tray
-          efficiencies the engine computes, {g4(golden("splitter", "x_D_LK"))}.
+          The splitter at ideal stages gives {g4(copies.ideal?.xD)} of the light key in the distillate; with the computed tray efficiencies, {g4(golden("splitter", "x_D_LK"))}.
         </Text>
         <OriginMark of="engine" run={live(SPLITTER_WITNESS, busy, "open")} />
       </Group>

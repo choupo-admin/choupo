@@ -149,7 +149,7 @@ function PlantSection({ st }: { st: PlantState }): JSX.Element {
       )}
       {step && (
         <Text size="xs" c="dimmed" data-density-step="">
-          The step between the two stages (backlog C708): the first case closes its volume on the density of the initial charge; the second prices the density of the
+          The step between the two stages: the first case closes its volume on the density of the initial charge; the second prices the density of the
           concentrate it starts from.  Engine, end of the concentration to start of the wash: V {g4(step.V_end1_L)} → {g4(step.V_start2_L)} L ({g3(step.dV_rel * 100)} %),
           C {g4(step.C_end1_gL)} → {g4(step.C_start2_gL)} g/L, J_v {g4(step.J_end1)} → {g4(step.J_start2)} L/(m² h).  One quantity, two values: shown, not hidden.
         </Text>

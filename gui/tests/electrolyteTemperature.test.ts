@@ -114,8 +114,8 @@ describe("electrolyte-temperature: the text", () => {
     expect(new Set(t).size).toBe(t.length);
     for (const s of EE_STEPS) expect(t).not.toContain(s.title);
   });
-  it("names the backlog item that explains the KCl result, and prints no measurement in its prose", () => {
-    expect(ET_STEPS[2]!.body).toContain("C711");
+  it("states what explains the KCl result, and prints no measurement in its prose", () => {
+    expect(ET_STEPS[2]!.body).toContain("no declared span");
     expect(ET_STEPS.map((s) => s.body).join(" ")).not.toMatch(/\b\d+\.\d{2,}\b/);
   });
 });

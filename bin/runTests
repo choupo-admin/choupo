@@ -3513,6 +3513,21 @@ if [ "$#" -eq 0 ]; then
     fi
     rm -f /tmp/ddr.$$
 
+    #  Lesson internal-talk gate (2026-12-21): text a student reads carries no
+    #  request code, backlog id, slice name, script path or "waits for a
+    #  source"; a legitimate hit is allowed with a written reason.  Reads the
+    #  lesson sources through node (TypeScript parser); writes nothing.
+    gate_exec "$ROOT/bin/curate/check_lesson_internal_talk.py" > /tmp/lit.$$ 2>&1
+    if [ $? = 0 ]; then
+        printf "PASS  %-40s  (%s)\n" "lesson-internal-talk-gate" "$(grep -m1 '^check_lesson_internal_talk: OK' /tmp/lit.$$ | cut -c1-120)"
+        pass=$((pass+1))
+    else
+        printf "FAIL  %-40s  (run bin/curate/check_lesson_internal_talk.py)\n" "lesson-internal-talk-gate"
+        cat /tmp/lit.$$
+        fail=$((fail+1))
+    fi
+    rm -f /tmp/lit.$$
+
     #  Lesson typed-numbers gate (DEV.md 4c C455 class 4): a number a lesson
     #  types from a case equals the case's golden row to half a unit of its
     #  last digit.  File reading.

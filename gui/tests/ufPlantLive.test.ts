@@ -205,8 +205,7 @@ describe("the mounted page", () => {
     expect(html).toContain('data-plant-status="recorded"');
     expect(html).toContain("recorded run shown");
     expect(html).toContain("data-density-step");
-    expect(html).toContain("C708");
-  });
+      });
   it("marks every quadrature column as a hand check", () => {
     expect(html).toContain("hand check (quadrature, same inputs)");
   });

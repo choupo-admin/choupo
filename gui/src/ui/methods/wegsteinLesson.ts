@@ -452,7 +452,7 @@ export const WEGSTEIN_LIMITS: readonly LessonLimit[] = [
     title: "Quantities carried by the tear",
     body: "The packing carries a flow, a composition, a temperature and a pressure and leaves the phase "
       + "split out (src/unitOperations/flowsheet/Flowsheet.cpp:2029-2062 and src/unitOperations/flowsheet/Flowsheet.cpp:2071-2133).  The pressure "
-      + "has been a tear variable since DEV.md 4c C186 (5).  The vapour fraction of a torn stream is "
+      + "is a tear variable.  The vapour fraction of a torn stream is "
       + "whatever the previous sweep left on it, which the engine's Newton side calls the phase proxy "
       + "(Flowsheet.cpp:4601-4602); only at convergence is the state one the whole plant agrees on.",
   },

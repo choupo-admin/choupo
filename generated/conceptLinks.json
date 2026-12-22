@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 319,
-  "linkCount": 1588,
+  "linkCount": 1592,
   "chapterCount": 169,
   "concepts": [
     {
@@ -225,8 +225,8 @@
       "not": [],
       "tool": "steam-cycle-equipment",
       "toolLabel": "Boiler, condenser, deaerator",
-      "key": "why-oxygen-must-leave-and-henry-s-law-on-the-deaerator-s-own-rows",
-      "title": "Why oxygen must leave, and Henry's law on the deaerator's own rows",
+      "key": "why-oxygen-must-leave-and-henry-s-law-in-the-deaerator",
+      "title": "Why oxygen must leave, and Henry's law in the deaerator",
       "linkedFrom": [
         {
           "tool": "utilities-heat-quality",
@@ -6194,10 +6194,6 @@
           "marks": 1
         },
         {
-          "tool": "machine-stages",
-          "marks": 1
-        },
-        {
           "tool": "thermo-experiments",
           "marks": 1
         },
@@ -7912,7 +7908,7 @@
       "linkedFrom": [
         {
           "tool": "heat-exchanger-network",
-          "marks": 1
+          "marks": 2
         },
         {
           "tool": "utilities-heat-quality",
@@ -7935,6 +7931,10 @@
       "linkedFrom": [
         {
           "tool": "steam-cycle-equipment",
+          "marks": 1
+        },
+        {
+          "tool": "heat-exchanger-network",
           "marks": 1
         },
         {
@@ -9734,6 +9734,10 @@
       "title": "What the end of a run certifies",
       "linkedFrom": [
         {
+          "tool": "water-network",
+          "marks": 1
+        },
+        {
           "tool": "global-optimisation",
           "marks": 1
         },
@@ -9765,6 +9769,10 @@
       "key": "the-lagrangian-and-the-four-conditions",
       "title": "The Lagrangian and the four conditions",
       "linkedFrom": [
+        {
+          "tool": "water-network",
+          "marks": 1
+        },
         {
           "tool": "global-optimisation",
           "marks": 1
@@ -9809,6 +9817,10 @@
       "linkedFrom": [
         {
           "tool": "water-network",
+          "marks": 1
+        },
+        {
+          "tool": "global-optimisation",
           "marks": 1
         },
         {
@@ -11111,10 +11123,6 @@
         {
           "concept": "entropy-generation",
           "in": "The path of the gas on the enthalpy-entropy plane"
-        },
-        {
-          "concept": "residual",
-          "in": "Where the work of the compressor goes"
         }
       ]
     },
@@ -11145,7 +11153,7 @@
         },
         {
           "concept": "exergy",
-          "in": "What the engine held on each of the four cases"
+          "in": "What is checked in each of the four cases"
         }
       ]
     },
@@ -11154,6 +11162,10 @@
       "label": "Fresh water and reuse",
       "homes": 2,
       "marks": [
+        {
+          "concept": "kkt-conditions",
+          "in": "A network that reaches the target"
+        },
         {
           "concept": "active-constraint",
           "in": "A network that reaches the target"
@@ -11165,6 +11177,10 @@
         {
           "concept": "pooling-problem",
           "in": "A network that reaches the target"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "What is proved and what is left out"
         },
         {
           "concept": "recovery",
@@ -11179,6 +11195,10 @@
       "marks": [
         {
           "concept": "kkt-conditions",
+          "in": "Two starts, two certified answers"
+        },
+        {
+          "concept": "active-constraint",
           "in": "Two starts, two certified answers"
         },
         {
@@ -11198,7 +11218,15 @@
       "marks": [
         {
           "concept": "heat-pinch",
-          "in": "The pass labels a network pinch by repeated temperatures"
+          "in": "Three numbers a network is judged against"
+        },
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "The network as a case"
+        },
+        {
+          "concept": "heat-pinch",
+          "in": "The pinch temperature appears more than once in the analysis of a network"
         }
       ]
     },

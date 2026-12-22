@@ -22,9 +22,9 @@
   computes by branch and bound until it meets the better answer.
 
   WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The runs are rows of
-  poolingRuns.json (engine); the envelope and the tree are rows of
+  poolingRuns.json; the envelope and the tree are rows of
   poolingRelaxation.json, labelled ARITHMETIC OF THE RELAXATION, NOT AN ENGINE
-  RUN (page).  No knob: every number is a recorded row.
+  RUN.  No knob: every number is a recorded row.
 \*---------------------------------------------------------------------------*/
 
 import { Box, Table, Text, Title } from "@mantine/core";
@@ -47,8 +47,8 @@ const pc = (x: number): string => `${g4(x * 100)} %`;
 
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "recorded table" });
 const engineMark = (c: string, note: string): JSX.Element => <OriginMark of="engine" run={recorded(c)} note={note} />;
-const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note="the page's arithmetic on recorded rows" />;
-const relaxMark = (): JSX.Element => <OriginMark of="page" arithmetic="exact linear programmes on the case's declared numbers" note="ARITHMETIC OF THE RELAXATION, not an engine run" />;
+const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note={"worked out on this page from the computed values"} />;
+const relaxMark = (): JSX.Element => <OriginMark of="page" arithmetic={"linear programmes solved on this page from the data of the case"} note={"the relaxation, not a simulation"} />;
 
 const ONE = startRun("start1"), TWO = startRun("start2"), INC = incumbent(), ROOT = rootNode();
 
@@ -59,7 +59,7 @@ function InstanceCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="instance">
       <Title order={5}>Example 1. The instance, as the case declares it</Title>
-      {engineMark(CASE_ONE, "the declared prices, limits, feed qualities and carrier flows of the case's dictionaries")}
+      {engineMark(CASE_ONE, "prices, limits, feed qualities and carrier flows of the case")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="instance">
           <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>role</Table.Th><Table.Th>toluene fraction</Table.Th><Table.Th>price per kmol</Table.Th><Table.Th>limit on toluene</Table.Th><Table.Th>demand, kmol/h</Table.Th></Table.Tr></Table.Thead>
@@ -83,20 +83,20 @@ function OptimaCard(): JSX.Element {
   const cert = (r: PoolRun) => `${sci(r.certificate.stationarity, 2)} (tol ${sci(r.certificate.stationarityTol, 0)})`;
   const rows: [string, (r: PoolRun) => string][] = [
     ["status", (r) => `${r.status}, ${r.reason}`],
-    ["objective, money per hour (engine)", (r) => g6(r.objective)],
-    ["profit by the balance (page)", (r) => g6(profitByBalance(r))],
+    ["objective, money per hour", (r) => g6(r.objective)],
+    ["profit by the balance", (r) => g6(profitByBalance(r))],
     ["feeds A, B, C, kmol/h", (r) => ["A", "B", "C"].map((n) => g4(r.streams[n]!.F_kmolh)).join(", ")],
     ["products X, Y, kmol/h", (r) => ["X", "Y"].map((n) => g4(r.streams[n]!.F_kmolh)).join(", ")],
     ["pool quality", (r) => pc(poolQuality(r))],
     ["active rows", (r) => r.multipliers.filter((m) => m.active).map((m) => m.path).join(", ")],
-    ["multipliers of the active rows, money per kmol/h (Y.F, X.F) or per unit fraction", (r) => r.multipliers.filter((m) => m.active).map((m) => m.path.endsWith(".F") ? g4(unitPerKmolh(m.lambda)) : g4(m.lambda)).join(", ")],
+    ["multipliers of the active constraints, money per kmol/h (Y.F, X.F) or per unit fraction", (r) => r.multipliers.filter((m) => m.active).map((m) => m.path.endsWith(".F") ? g4(unitPerKmolh(m.lambda)) : g4(m.lambda)).join(", ")],
     ["stationarity", cert],
     ["iterations, simulator runs", (r) => `${r.iterations}, ${r.simulatorRuns}`],
   ];
   return (
     <Box p="xs" style={CARD} data-card="optima">
       <Title order={5}>Example 2. The two answers side by side</Title>
-      {engineMark(`${CASE_ONE}, ${CASE_TWO}`, "status, objective, point, multipliers and certificate of the two recorded runs")}
+      {engineMark(`${CASE_ONE}, ${CASE_TWO}`, "status, objective, point, multipliers and optimality measures of the two runs")}
       {pageMark("price x flow summed over the five priced streams")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="optima">
@@ -106,7 +106,7 @@ function OptimaCard(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm">Each certificate is a statement about its own point.  The two profits differ by a factor of {g3(ONE.objective / TWO.objective)} (page).</Text>
+      <Text size="sm">Each certificate is a statement about its own point.  The two profits differ by a factor of {g3(ONE.objective / TWO.objective)}.</Text>
     </Box>
   );
 }
@@ -117,10 +117,10 @@ function StoppedCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="stopped">
       <Title order={5}>Example 3. Starts that stop</Title>
-      {engineMark(CASE_ONE, "two starts of the shipped problem, recorded as the engine ends them")}
+      {engineMark(CASE_ONE, "two starting points that do not converge")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="stopped">
-          <Table.Thead><Table.Tr><Table.Th>start</Table.Th><Table.Th>feeds A, B, C</Table.Th><Table.Th>shares to X (pool, bypass)</Table.Th><Table.Th>status</Table.Th><Table.Th>the engine's sentence</Table.Th><Table.Th>point</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>start</Table.Th><Table.Th>feeds A, B, C</Table.Th><Table.Th>shares to X (pool, bypass)</Table.Th><Table.Th>status</Table.Th><Table.Th>the message</Table.Th><Table.Th>point</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{stoppedRuns().map((r) => (
             <Table.Tr key={r.id} data-row={r.id}>
               <Table.Td>{r.id}</Table.Td><Table.Td>{r.start.A}, {r.start.B}, {r.start.C}</Table.Td><Table.Td>{r.start.sPX}, {r.start.sCX}</Table.Td>
@@ -129,7 +129,7 @@ function StoppedCard(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm">Of the {convergedStarts().length + stoppedRuns().length} starts, {convergedStarts().length} converged; the best of those is {g6(INC.objective)} money per hour (page: the largest objective over the converged rows).</Text>
+      <Text size="sm">Of the {convergedStarts().length + stoppedRuns().length} starts, {convergedStarts().length} converged; the best of those is {g6(INC.objective)} money per hour (the largest objective over the converged runs).</Text>
     </Box>
   );
 }
@@ -198,7 +198,7 @@ function EnvelopeCard(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm">Halving the interval halves the width at the centre ({g4(rows[0]!.width / rows[1]!.width)} between the first two rows, page).</Text>
+      <Text size="sm">Halving the interval halves the width at the centre ({g4(rows[0]!.width / rows[1]!.width)} between the first two widths).</Text>
     </Box>
   );
 }
@@ -209,7 +209,7 @@ function RelaxationCard(): JSX.Element {
   const gap = rootGap(INC), pt = ROOT.point as Record<string, number>;
   const rows: [string, string][] = [
     ["relaxed optimum over the whole range, money per hour (upper bound)", g6(nodeBound(ROOT))],
-    ["best converged engine run, money per hour (lower bound)", g6(INC.objective)],
+    ["best converged run, money per hour (lower bound)", g6(INC.objective)],
     ["gap, absolute and relative to the run", `${g6(gap.absolute)}, ${g4(gap.relative * 100)} %`],
     ["pool quality of the relaxed optimum", pc(ROOT.qAtBound as number)],
     ["feeds A, B, C of the relaxed optimum, kmol/h", `${g4(pt.a!)}, ${g4(pt.b!)}, ${g4(pt.c!)}`],
@@ -235,10 +235,10 @@ function TreeCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="tree">
       <Title order={5}>Example 7. The tree of the pool quality</Title>
-      {relaxMark()}{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "the engine run inside each interval")}
+      {relaxMark()}{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "the run inside each interval")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="tree">
-          <Table.Thead><Table.Tr><Table.Th>node</Table.Th><Table.Th>interval of q</Table.Th><Table.Th>relaxed bound (page)</Table.Th><Table.Th>best engine run inside (engine)</Table.Th><Table.Th>verdict</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>node</Table.Th><Table.Th>interval of q</Table.Th><Table.Th>relaxed bound</Table.Th><Table.Th>best run inside</Table.Th><Table.Th>verdict</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{nodes().map((n) => {
             const run = bestRunIn(n);
             return (
@@ -259,7 +259,7 @@ function TreeCard(): JSX.Element {
 
 function StatementsCard(): JSX.Element {
   const rows: { author: string; says: string }[] = [
-    { author: "engine", says: `each of the ${convergedStarts().length} converged runs is a KKT point: stationarity ${sci(ONE.certificate.stationarity, 1)} and ${sci(TWO.certificate.stationarity, 1)} against a tolerance of ${sci(ONE.certificate.stationarityTol, 0)}` },
+    { author: "engine", says: `each of the ${convergedStarts().length} converged runs satisfies the KKT conditions: stationarity ${sci(ONE.certificate.stationarity, 1)} and ${sci(TWO.certificate.stationarity, 1)} against a tolerance of ${sci(ONE.certificate.stationarityTol, 0)}` },
     { author: "engine", says: `the two converged objectives are ${g6(ONE.objective)} and ${g6(TWO.objective)} money per hour` },
     { author: "page (relaxation)", says: `no blend of the relaxed model exceeds ${g6(RELAX.final.upperBound)} by more than the tolerance` },
     { author: "page (relaxation)", says: `the first-run side of the tree is closed with a bound equal to the incumbent to the printed digits` },
@@ -267,7 +267,7 @@ function StatementsCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="statements">
       <Title order={5}>Example 8. Who states what</Title>
-      {engineMark(`${CASE_ONE}, ${CASE_TWO}`, "the engine's own lines")}{relaxMark()}
+      {engineMark(`${CASE_ONE}, ${CASE_TWO}`, "what Choupo reports")}{relaxMark()}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="statements">
           <Table.Thead><Table.Tr><Table.Th>author</Table.Th><Table.Th>statement</Table.Th></Table.Tr></Table.Thead>
@@ -291,23 +291,23 @@ function Problems(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="problems">
       <Title order={5}>Open problems, with worked solutions</Title>
-      {pageMark("evaluations of the four McCormick rows, differences and quotients of recorded rows")}
+      {pageMark("the four McCormick expressions, and differences and ratios of computed values")}
       <Box mt="xs" data-problem="p1">
         <Text size="sm">Write the four inequalities for the pool quality on the half {intervalText(left)} and a flow from 0 to {g6(box.uHi)} kmol/h, and evaluate the bounds on w at the centre of that box.</Text>
         <details><summary style={{ cursor: "pointer" }}>Worked solution</summary>
-          <Text size="sm" mt={4}>The box has qL = {g4(box.qLo)}, qU = {g4(box.qHi)}, uL = 0, uU = {g6(box.uHi)}.  At q = {g4(centre.q)}, u = {g6(centre.u)} the four rows give {rows.map((r) => `${r.side} ${g6(r.at(centre.q, centre.u))}`).join(", ")}.  The tightest lower bound is {g6(env.lower)} and the tightest upper bound {g6(env.upper)}, a width of {g6(env.upper - env.lower)}; the product is {g6(centre.q * centre.u)}.</Text>
+          <Text size="sm" mt={4}>The box has qL = {g4(box.qLo)}, qU = {g4(box.qHi)}, uL = 0, uU = {g6(box.uHi)}.  At q = {g4(centre.q)}, u = {g6(centre.u)} the four inequalities give {rows.map((r) => `${r.side} ${g6(r.at(centre.q, centre.u))}`).join(", ")}.  The tightest lower bound is {g6(env.lower)} and the tightest upper bound {g6(env.upper)}, a width of {g6(env.upper - env.lower)}; the product is {g6(centre.q * centre.u)}.</Text>
         </details>
       </Box>
       <Box mt="xs" data-problem="p2">
-        <Text size="sm">Split the root interval at its midpoint.  Which engine run lies in each half, and does the bound of each half exceed the incumbent by more than the tolerance?</Text>
+        <Text size="sm">Split the root interval at its midpoint.  Which run lies in each half, and does the bound of each half exceed the incumbent by more than the tolerance?</Text>
         <details><summary style={{ cursor: "pointer" }}>Worked solution</summary>
           <Text size="sm" mt={4}>The midpoint is {pc(ROOT.split as number)}.  {kids.map((k) => `The half ${intervalText(k)} holds ${bestRunIn(k)?.id ?? "no run"} and has the bound ${g6(nodeBound(k))}, ${nodeBound(k) <= INC.objective + RELAX.tolerance.absolute ? "at most" : "above"} the incumbent ${g6(INC.objective)} plus the tolerance ${g6(RELAX.tolerance.absolute)}.`).join("  ")}  Both halves close.</Text>
         </details>
       </Box>
       <Box mt="xs" data-problem="p3">
-        <Text size="sm">The relaxation over the whole range reaches {g6(nodeBound(ROOT))}.  How far is the second engine run from it, and what does that say about using the second run alone as the answer?</Text>
+        <Text size="sm">The relaxation over the whole range reaches {g6(nodeBound(ROOT))}.  How far is the second run from it, and what does that say about using the second run alone as the answer?</Text>
         <details><summary style={{ cursor: "pointer" }}>Worked solution</summary>
-          <Text size="sm" mt={4}>The second run reaches {g6(TWO.objective)}, which is {g6(second.absolute)} below the root bound, {g4(second.relative * 100)} % of the run (page).  A bound that far above says that a feasible blend much better than the run may exist, and the tree shows one does: the first run's side of the range.</Text>
+          <Text size="sm" mt={4}>The second run reaches {g6(TWO.objective)}, which is {g6(second.absolute)} below the root bound, {g4(second.relative * 100)} % of the run.  A bound that far above says that a feasible blend much better than the run may exist, and the tree shows one does: the first run's side of the range.</Text>
         </details>
       </Box>
     </Box>
@@ -320,11 +320,11 @@ export const PREDICTIONS: readonly Prediction[] = [
   { id: "go-a", q: "The interval of the pool quality is halved.  What happens to the width of the envelope at the centre of the box?",
     options: ["it doubles", "it stays the same", "it halves"],
     observed: (() => { const r = envelopeRows(); const q = r[1]!.width / r[0]!.width; return q > 1.0001 ? 0 : q < 0.9999 ? 2 : 1; })(),
-    why: "Two rows of the generated envelope table (page)." },
+    why: "From the envelope table." },
   { id: "go-b", q: "The root is split at its midpoint.  How many of the two halves are closed at once?",
     options: ["none", "one", "both"],
     observed: (ROOT.children as number[]).filter((i) => nodes()[i]!.verdict.startsWith("closed")).length,
-    why: "The verdicts of the two children in the generated tree (page)." },
+    why: "From the search tree." },
 ];
 
 export function globalOptimisationBlocks(parts: Record<"instance" | "optima" | "stopped" | "carrier" | "envelope" | "relaxation" | "tree" | "statements" | "problems", React.ReactNode>): LessonBlock[] {
@@ -350,7 +350,7 @@ export function GlobalOptimisationTool(): JSX.Element {
     question: GLOBAL_OPENING,
     openingNumber: (
       <Text size="sm" data-opening-number="">
-        Two certified engine runs reach {g6(ONE.objective)} and {g6(TWO.objective)} money per hour; the relaxation's final upper bound is {g6(RELAX.final.upperBound)}.
+        Two converged Choupo runs reach {g6(ONE.objective)} and {g6(TWO.objective)} money per hour; the relaxation's final upper bound is {g6(RELAX.final.upperBound)}.
         {" "}{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "the two converged objectives")}{relaxMark()}
       </Text>
     ),

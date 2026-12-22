@@ -401,7 +401,7 @@ export function Mt1Card(): JSX.Element {
   return (
     <Box data-orf-card="mt1" p="xs" style={CARD}>
       <Stack gap={6}>
-        <OriginMark of={["engine", "reference"]} note="the Choupo columns are golden rows and recorded runs of optim14_column_relaxation_mt1 with hessian rowSecant (bin/curate/c1001_minlp_runs.py), as in the Theory Guide, sec:column-relaxation-witnesses; the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI.  Not run in the page: over ten minutes natively" />
+        <OriginMark of={["engine", "reference"]} note="the Choupo columns are golden rows and recorded runs of optim14_column_relaxation_mt1 with hessian rowSecant, as in the Theory Guide, sec:column-relaxation-witnesses; the paper's column is Viswanathan and Grossmann 1993, Tables XV and XVI.  Not run in the page: over ten minutes natively" />
         <Box data-pan-x="" style={{ overflowX: "auto" }}>
           <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-orf-mt1="">
             <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>paper</Table.Th><Table.Th>Choupo</Table.Th><Table.Th>paper's design in the case's model</Table.Th></Table.Tr></Table.Thead>

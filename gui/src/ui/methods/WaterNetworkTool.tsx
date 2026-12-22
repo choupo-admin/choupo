@@ -20,9 +20,9 @@
   with a fixed contaminant load, and the network the engine finds against it.
 
   WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The fresh flows and the
-  balance are golden rows of optim20_water_network_reuse (engine); the
+  balance are golden rows of optim20_water_network_reuse; the
   interval table and the target are waterTarget.json, labelled ARITHMETIC OF
-  THE TARGET, NOT AN ENGINE RUN (page).  No knob: every number is a row.
+  THE TARGET, NOT AN ENGINE RUN.  No knob: every number is a row.
 \*---------------------------------------------------------------------------*/
 
 import { Box, Table, Text, Title } from "@mantine/core";
@@ -36,9 +36,9 @@ import { CASE, TARGET, engineFresh, g4, g6, intervals, networkBalance, pinchInte
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 
-const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "golden rows" });
+const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "stored results" });
 const engineMark = (note: string): JSX.Element => <OriginMark of="engine" run={recorded(CASE)} note={note} />;
-const targetMark = (): JSX.Element => <OriginMark of="page" arithmetic="exact arithmetic on the case's declared numbers" note="ARITHMETIC OF THE TARGET, not an engine run" />;
+const targetMark = (): JSX.Element => <OriginMark of="page" arithmetic={"worked out on this page from the data of the case"} note={"a calculation from the data, not a simulation"} />;
 
 function OperationsCard(): JSX.Element {
   return (
@@ -89,15 +89,15 @@ function NetworkCard(): JSX.Element {
   ];
   return (
     <Box p="xs" style={CARD} data-card="network">
-      <Title order={5}>Example 3. The network the engine finds</Title>
-      {engineMark("golden rows of the converged run")}
+      <Title order={5}>Example 3. The network Choupo finds</Title>
+      {engineMark("results of the optimised network")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="network">
           <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>role</Table.Th><Table.Th>flow, kmol/h</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{rows.map(([n, v, r]) => <Table.Tr key={n} data-row={n}><Table.Td>{n}</Table.Td><Table.Td>{r}</Table.Td><Table.Td>{g6(v ?? NaN)}</Table.Td></Table.Tr>)}</Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm">Fresh water {g6(engineFresh())} kmol/h (page sum of WA and WB) against the target {g6(TARGET.targetFresh)}.  In {g6(b.inflow)}, out {g6(b.outflow)}, residual {b.residual.toExponential(2)} kmol/h (page sum of golden rows).</Text>
+      <Text size="sm">Fresh water {g6(engineFresh())} kmol/h (WA plus WB) against the target {g6(TARGET.targetFresh)}.  In {g6(b.inflow)}, out {g6(b.outflow)}, residual {b.residual.toExponential(2)} kmol/h (added up).</Text>
     </Box>
   );
 }
@@ -121,8 +121,8 @@ export function WaterNetworkTool(): JSX.Element {
     question: WATER_OPENING,
     openingNumber: (
       <Text size="sm" data-opening-number="">
-        The target is {g6(TARGET.targetFresh)} kmol/h of fresh water; the engine's network uses {g6(engineFresh())} kmol/h.
-        {" "}{targetMark()}{engineMark("golden fresh flows")}
+        The target is {g6(TARGET.targetFresh)} kmol/h of fresh water; Choupo's network uses {g6(engineFresh())} kmol/h.
+        {" "}{targetMark()}{engineMark("fresh water flows")}
       </Text>
     ),
     steps: WATER_STEPS,
@@ -131,7 +131,7 @@ export function WaterNetworkTool(): JSX.Element {
     predictions: [],
     blocks: waterNetworkBlocks({
       operations: <OperationsCard />, intervals: <IntervalsCard />, network: <NetworkCard />,
-      limits: <Text size="sm">The target is arithmetic on declared numbers; the engine certifies its own run locally.</Text>,
+      limits: <Text size="sm">The target comes from the data alone; Choupo's answer is a local optimum.</Text>,
     }),
   };
   return <LessonDocument tool="water-network" doc={doc} />;

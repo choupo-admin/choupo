@@ -256,7 +256,7 @@ export function ElectrolyteTemperatureTool({ runs }: { runs?: EtRuns } = {}): JS
         {kclPitzerNotes.length === 0
           ? "The engine printed no validity sentence for the Pitzer K-Cl record in these runs, at any of the three temperatures."
           : `The engine printed ${kclPitzerNotes.length} validity sentence(s) for the Pitzer K-Cl record in these runs.`}
-        {" "}The record carries {counts.slopes === 0 ? "no" : "linear"} slopes in T and no declared span (backlog item C711).
+        {" "}The record carries {counts.slopes === 0 ? "no" : "linear"} slopes in T and no declared temperature range.
       </Text>
     </Panel>
   );

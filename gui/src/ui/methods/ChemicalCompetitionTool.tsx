@@ -52,7 +52,7 @@ const eur = (v: number | null | undefined): string => (typeof v === "number" ? v
 const mEur = (v: number | null | undefined): string => (typeof v === "number" ? sig(v / 1e6, 4) : "\u2014");
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
-const RECORDED = { mode: "recorded" as const, case: CC_CASE_PATH, commit: "native runs recorded by bin/curate/c779_cost_curve.py" };
+const RECORDED = { mode: "recorded" as const, case: CC_CASE_PATH, commit: "native runs, recorded" };
 
 const recMark = (note: string): JSX.Element => <OriginMark of="engine" run={RECORDED} note={note} />;
 const pageMark = (what: string): JSX.Element => (

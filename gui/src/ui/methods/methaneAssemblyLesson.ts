@@ -132,7 +132,7 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       { sym: "\\exp", means: "the exponential function" },
     ],
     note: "Each record's A, b and Ea are the printed ones, held to the table the review read from the "
-      + "page images by bin/curate/check_kinetics_library.py.  The textbook form of an "
+      + "page images; a check holds them equal.  The textbook form of an "
       + "elementary rate constant is the same law; the engine adds the unit conversion on load and "
       + "the detailed-balance reverse leg.",
   },
@@ -294,8 +294,7 @@ export const METHANE_STEPS: readonly LessonStep[] = [
       { sym: "\\exp", means: "the exponential function" },
       { sym: "\\ln", means: "the natural logarithm" },
     ],
-    note: "The points, and how each column was made, are in docs/reviews/2026-11-22-methane-lesson/ "
-      + "(points.tsv and its scripts).  The measured delays are Table 2 of the paper.",
+    note: "The points are recorded engine runs.  The measured delays are Table 2 of the paper.",
   },
 ];
 

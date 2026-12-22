@@ -426,7 +426,7 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
       + "higher temperature and takes more work (the cold card of the `utilities-heat-quality` "
       + "chapter takes the condensing temperature as an input).  In the controls of the diagram, "
       + "\"air in T\" and \"air moisture\" move the engine's wet bulb and the cold water with it.  "
-      + "The table is the recorded engine run of bin/curate/c570_merkel_hotday_table.py and does "
+      + "The table is the recorded engine run of the hot day and does "
       + "not change with the controls.",
   },
 ];

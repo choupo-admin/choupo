@@ -156,7 +156,7 @@ export const SBS_LIMITS: readonly LessonLimit[] = [
     title: "Only on Pitzer-HMW, only with Bromley values",
     body: "The comparison is printed only for a state priced by Pitzer-HMW and only when every major pair "
       + "has a Bromley value. Sulfates of calcium are not shown beside Bromley: the association of "
-      + "calcium and sulfate is counted twice on that family (backlog C710), so the comparison "
+      + "calcium and sulfate is counted twice on that family (a known fault), so the comparison "
       + "there would measure the defect.",
   },
   {
@@ -170,7 +170,7 @@ export const SBS_LIMITS: readonly LessonLimit[] = [
   {
     id: "no-window-kcl",
     title: "Potassium chloride is left out",
-    body: "The Pitzer record of K-Cl leaves its temperature span undeclared (backlog C711), so the table could not "
+    body: "The Pitzer record of K-Cl leaves its temperature span undeclared, so the table could not "
       + "mark where the record ends; the salt is left out of the reader's choice until the record states it.",
   },
 ];

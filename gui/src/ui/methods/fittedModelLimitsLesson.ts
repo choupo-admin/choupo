@@ -386,8 +386,8 @@ export const FITTED_LIMITS_LIMITS: readonly { id: string; title: string; body: s
       + "opens, on the shipped cases unchanged; until a run finishes the stored result of the same "
       + "case is shown, and the origin mark says which is on screen. The activity coefficients at a "
       + "mole fraction of 0.001 and the liquid-liquid scan on the catalogue pairs are stored runs of "
-      + "scratch copies of shipped cases with the model replaced, written by "
-      + "bin/curate/c551_fitted_model_limits_table.py with the engine commit.",
+      + "scratch copies of shipped cases with the model replaced, each with "
+      + "the engine commit.",
   },
   {
     id: "point-test-form",

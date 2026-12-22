@@ -89,11 +89,11 @@ describe("electrolyte-side-by-side: the text", () => {
     expect(new Set(t).size).toBe(t.length);
     for (const s of [...EE_STEPS, ...ET_STEPS]) expect(t).not.toContain(s.title);
   });
-  it("prints no measured number in its prose, and names the two backlog items that bound it", () => {
+  it("prints no measured number in its prose, and states the two limits that bound it", () => {
     expect(SBS_STEPS.map((s) => s.body).join(" ")).not.toMatch(/\b\d+\.\d{2,}\b/);
     const lim = SBS_LIMITS.map((l) => l.body).join(" ");
-    expect(lim).toContain("C710");
-    expect(lim).toContain("C711");
+    expect(lim).toContain("known fault");
+    expect(lim).toContain("temperature span undeclared");
   });
   it("shows no calcium sulfate beside Bromley (backlog C710): no Ca-SO4 state is run", () => {
     const data = readFileSync(join(HERE, "../src/ui/methods/electrolyteSideBySideData.ts"), "utf-8");

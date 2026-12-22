@@ -352,7 +352,7 @@ export const GIBBS_LIMITS: readonly { id: string; title: string; body: string }[
     title: "The engine does not print the fugacity of a component of a mixture",
     body: "The fugacity and the fugacity coefficient are printed here for a pure fluid, from the state of the "
       + "{@equation-of-state|equation of state}.  The report of the flash does not yet publish the fugacity of each component in "
-      + "each phase of a mixture, nor does the property point (BACKLOG C748), so the equality of fugacities "
+      + "each phase of a mixture, nor does the property point, so the equality of fugacities "
       + "of Step 5 is shown for water on its saturation line and for the equal activities of the liquid pair, "
       + "not for a vapour-liquid mixture.",
   },

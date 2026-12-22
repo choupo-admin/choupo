@@ -413,7 +413,7 @@ export const IP_STEP_IDS: Readonly<Record<number, string>> = {
 
 export const IP_LIMITS: readonly LessonLimit[] = [
   { id: "recorded", title: "Recorded runs",
-    body: "The traces are recorded from native runs by bin/curate/interior_point_edutool_table.py (the test binary is not in the browser's bundle); the level curves, the distances to the wall, the corners of the filter and the maxima are arithmetic on those numbers, and are marked so." },
+    body: "The traces are recorded from native runs of a test program (which is not in the browser's bundle); the level curves, the distances to the wall, the corners of the filter and the maxima are arithmetic on those numbers, and are marked so." },
   { id: "rejected-trials", title: "Accepted trials only",
     body: "The trace holds the accepted trial of each iteration and the number of trials the line search needed (ls); rejected trials are absent from the record, so the filter figure shows the accepted sequence and the corners it left." },
   { id: "small-problems", title: "Test problems of two and three unknowns",

@@ -109,7 +109,7 @@ describe("(a) the chapter as data", () => {
     for (const n of ["-199", "0.9394", "932", "5549", "-60095", "-294758", "0.9855", "0.5958"]) expect(prose).not.toContain(n);
   });
   it("says the fugacity of a mixture component is not printed, and the datum of the potentials", () => {
-    expect(GIBBS_LIMITS.find((l) => l.id === "no-mixture-fugacity")!.body).toContain("C748");
+    expect(GIBBS_LIMITS.find((l) => l.id === "no-mixture-fugacity")!.body).toContain("does not yet publish the fugacity");
     expect(GIBBS_LIMITS.find((l) => l.id === "element-datum")!.body).toContain("datum");
   });
 });

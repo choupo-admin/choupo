@@ -593,7 +593,7 @@ export function SlePairTool(): JSX.Element {
         <Text size="sm" mt={6} data-c300-sentence="">
           A pair obtained from solubility alone leaves the acid-rich end and the solvent's own coefficient
           γ₂ outside what was measured.  Its residuals are in-sample for the points it was fitted to and
-          held-out for the points it only predicted (DEV.md 4c C300: a grade is labelled for what it is, and
+          held-out for the points it only predicted (a grade is labelled for what it is, and
           a held-out residual is recorded beside the in-sample one, never in place of it); both are residuals
           on the solvent-rich side.
         </Text>

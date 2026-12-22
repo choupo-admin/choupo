@@ -475,7 +475,7 @@ export const OT_CARDS: readonly OtCard[] = [
       ],
       evidence: "ran with cantera 3.2.0: 4.67e-05 s for this hydrogen-oxygen-argon mixture with the h2o2.yaml mechanism shipped with Cantera.  The ignition criterion, a rise of 400 K, is the one Choupo's ignition-delay sensitivity uses.",
     },
-    meets: "Choupo's CHEMKIN-line reactors were measured against Cantera 3.2.0: the same mechanism files, constant-volume and constant-pressure, at 1, 10 and 114 atm (docs/reviews/2026-11-21-aramcomech-validation/REPORT.md).  The importer also runs on mechanisms converted by ck2yaml.",
+    meets: "Choupo's CHEMKIN-line reactors were measured against Cantera 3.2.0: the same mechanism files, constant-volume and constant-pressure, at 1, 10 and 114 atm.  The importer also runs on mechanisms converted by ck2yaml.",
     thesis: "An extension of that comparison to a quantity it did not cover (laminar flame speed or a thermal-explosion limit), or to the effect of replacing a species' NASA polynomial by one from a statistical-thermodynamics calculation (the Psi4 and PySCF cards) on the ignition delay in both programs.",
   },
 ];

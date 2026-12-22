@@ -61,7 +61,7 @@ const INK = "currentColor";
 
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "recorded table" });
 const engineMark = (c: string, note: string): JSX.Element => <OriginMark of="engine" run={recorded(c)} note={note} />;
-const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note="the page's arithmetic on rows of the table" />;
+const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note={"worked out on this page from the computed values"} />;
 
 export interface Knobs { gas: number; coolant: number; air: number; steam: number }
 export const DEFAULT_KNOBS: Knobs = { gas: OWN_GAS_PER_WATER, coolant: SHIPPED_COOLANT_K, air: SHIPPED_AIR, steam: SHIPPED_STEAM_KMOL_H };
@@ -76,7 +76,7 @@ function Knob({ label, children }: { label: string; children: React.ReactNode })
 function GasKnob({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element {
   return (
     <Group gap="md" data-knobs="gas">
-      <Knob label="gas per mole of water (recorded runs, at or above the floor)">
+      <Knob label={"gas per mole of water (computed cases)"}>
         <NativeSelect size="xs" value={String(k.gas)} data={GAS_VALUES.map((v) => ({ value: String(v), label: String(v) }))}
           onChange={(e) => set({ ...k, gas: Number(e.currentTarget.value) })} />
       </Knob>
@@ -86,7 +86,7 @@ function GasKnob({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element
 function CoolantKnob({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element {
   return (
     <Group gap="md" data-knobs="coolant">
-      <Knob label="cooling-water inlet temperature, K (recorded runs)">
+      <Knob label={"cooling-water inlet temperature, K (computed cases)"}>
         <SegmentedControl size="xs" value={String(k.coolant)} data={COOLANT_VALUES.map((v) => ({ value: String(v), label: v.toFixed(2) }))}
           onChange={(v) => set({ ...k, coolant: Number(v) })} />
       </Knob>
@@ -96,7 +96,7 @@ function CoolantKnob({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Ele
 function AirKnob({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element {
   return (
     <Group gap="md" data-knobs="air">
-      <Knob label="air in the steam, mole fraction (recorded runs)">
+      <Knob label={"air in the steam, mole fraction (computed cases)"}>
         <SegmentedControl size="xs" value={String(k.air)} data={AIR_VALUES.map((v) => ({ value: String(v), label: String(v) }))}
           onChange={(v) => set({ ...k, air: Number(v) })} />
       </Knob>
@@ -106,7 +106,7 @@ function AirKnob({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element
 function SteamKnob({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element {
   return (
     <Group gap="md" data-knobs="steam">
-      <Knob label="steam to the deaerator, kmol/h (recorded runs)">
+      <Knob label={"steam to the deaerator, kmol/h (computed cases)"}>
         <SegmentedControl size="xs" value={String(k.steam)} data={STEAM_VALUES.map((v) => ({ value: String(v), label: String(v) }))}
           onChange={(v) => set({ ...k, steam: Number(v) })} />
       </Knob>
@@ -132,7 +132,7 @@ export function RoundTripFigure(): JSX.Element {
           </g>);
         })}
         <path d={`M ${10 + 3 * (bw + gap) + bw / 2},78 L ${10 + 3 * (bw + gap) + bw / 2},104 L ${10 + bw / 2},104 L ${10 + bw / 2},80`} fill="none" stroke={INK} strokeWidth={1.4} markerEnd="url(#se-arrow)" />
-        <text x={W / 2} y={118} textAnchor="middle" {...t}>schematic: the numbers below are the engine's; the machines are not drawn to scale</text>
+        <text x={W / 2} y={118} textAnchor="middle" {...t}>sketch: the numbers below are computed; the machines are not drawn to scale</text>
       </svg>
     </Box>
   );
@@ -151,17 +151,17 @@ function RoundTripCard({ k }: { k: Knobs }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="roundtrip">
       <Title order={5}>Example 1. The four machines and the temperature each case hands on</Title>
-      {engineMark("four shipped cases", "one temperature row per line; each line names the case it comes from")}
+      {engineMark("four cases", "one temperature per line, with the case it comes from")}
       <RoundTripFigure />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="roundtrip">
-          <Table.Thead><Table.Tr><Table.Th>machine</Table.Th><Table.Th>quantity (engine)</Table.Th><Table.Th>case</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>machine</Table.Th><Table.Th>quantity</Table.Th><Table.Th>case</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{rows.map((r) => (
             <Table.Tr key={r.what}><Table.Td>{r.machine}</Table.Td><Table.Td>{r.what}</Table.Td><Table.Td>{r.caseName}</Table.Td><Table.Td>{r.value}</Table.Td><Table.Td>{r.unit}</Table.Td></Table.Tr>))}
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" data-roundtrip-note="">The deaerated water leaves at {g4(dea.T_K)} K and the boiler case takes its feedwater at {g4(FEEDWATER_T_K)} K: two rows of two runs, equal only if the knobs of the cases are set equal, and the page does not set them.</Text>
+      <Text size="sm" data-roundtrip-note="">The deaerated water leaves at {g4(dea.T_K)} K and the boiler case takes its feedwater at {g4(FEEDWATER_T_K)} K. These come from two separate calculations and agree only if their controls are set equal.</Text>
     </Box>
   );
 }
@@ -173,15 +173,15 @@ function SectionsCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.El
   return (
     <Box p="xs" style={CARD} data-card="sections">
       <Title order={5}>Example 2. The three sections: duties, water and gas temperatures</Title>
-      {engineMark(CASES.boiler, "duty, latent and sensible parts and the temperatures: unit rows of the recorded run")}
-      {pageMark("share = Q_k / sum of the three water duties; the sum is the page's")}
+      {engineMark(CASES.boiler, "duty, latent and sensible parts and temperatures of each section")}
+      {pageMark("share = duty of the section / sum of the three water duties")}
       <GasKnob k={k} set={set} />
       <BoilerGlass k={k} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="sections">
           <Table.Thead><Table.Tr>
-            <Table.Th>section</Table.Th><Table.Th>duty (engine)</Table.Th><Table.Th>latent part (engine)</Table.Th><Table.Th>sensible part (engine)</Table.Th>
-            <Table.Th>water in, K</Table.Th><Table.Th>water out, K</Table.Th><Table.Th>gas in, K</Table.Th><Table.Th>gas out, K</Table.Th><Table.Th>share (page)</Table.Th>
+            <Table.Th>section</Table.Th><Table.Th>duty</Table.Th><Table.Th>latent part</Table.Th><Table.Th>sensible part</Table.Th>
+            <Table.Th>water in, K</Table.Th><Table.Th>water out, K</Table.Th><Table.Th>gas in, K</Table.Th><Table.Th>gas out, K</Table.Th><Table.Th>share</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {SECTIONS.map((s: Section) => (
@@ -189,11 +189,11 @@ function SectionsCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.El
                 <Table.Td>{s}</Table.Td><Table.Td>{fmtPower(r.sections[s].Q_kW)}</Table.Td><Table.Td>{fmtPower(r.sections[s].Q_latent_kW)}</Table.Td><Table.Td>{fmtPower(r.sections[s].Q_sensible_kW)}</Table.Td>
                 <Table.Td>{g4(r.sections[s].T_in)}</Table.Td><Table.Td>{g4(r.sections[s].T_out)}</Table.Td><Table.Td>{g4(r.gas[s].T_in)}</Table.Td><Table.Td>{g4(r.gas[s].T_out)}</Table.Td><Table.Td>{g3(sh[s])}</Table.Td>
               </Table.Tr>))}
-            <Table.Tr data-row="total"><Table.Td>total (page: sum of the rows)</Table.Td><Table.Td>{fmtPower(waterDutyKW(r))}</Table.Td><Table.Td /><Table.Td /><Table.Td /><Table.Td /><Table.Td /><Table.Td /><Table.Td>1</Table.Td></Table.Tr>
+            <Table.Tr data-row="total"><Table.Td>total</Table.Td><Table.Td>{fmtPower(waterDutyKW(r))}</Table.Td><Table.Td /><Table.Td /><Table.Td /><Table.Td /><Table.Td /><Table.Td /><Table.Td>1</Table.Td></Table.Tr>
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" data-latent="">Latent part of the evaporator section's duty (page: its latent row over its duty row): {g4(latentFraction(r))}; the rest is the sensible heating that the economiser's approach leaves to it.</Text>
+      <Text size="sm" data-latent="">Latent part of the evaporator section's duty (latent part over total duty): {g4(latentFraction(r))}; the rest is the sensible heating that the economiser's approach leaves to it.</Text>
     </Box>
   );
 }
@@ -229,14 +229,14 @@ function TQCard({ k }: { k: Knobs }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="tq">
       <Title order={5}>Example 3. Temperature against duty, the gap at the start of boiling and the stack</Title>
-      {engineMark(CASES.boiler, "the points of both lines are cumulative unit duties and the stream temperatures of the recorded run")}
-      {pageMark("gap = gas out of the evaporator section minus the drum's saturation temperature; margin = stack minus feedwater")}
-      <Text size="xs" c="dimmed" data-knob-scope="">The diagram follows the gas flow of the knob above ({r.gas_per_water} mol of gas per mol of water).</Text>
+      {engineMark(CASES.boiler, "both lines are built from the cumulative duties and temperatures of the run")}
+      {pageMark("gap = gas out of the evaporator section minus drum saturation temperature; margin = stack minus feedwater")}
+      <Text size="xs" c="dimmed" data-knob-scope="">The diagram follows the gas flow set above ({r.gas_per_water} mol of gas per mol of water).</Text>
       <TQFigure row={r} />
-      <Text size="sm" data-gap="">Gap at the start of boiling (page): {g4(gapAtBoiling(r))} K, between {g4(r.gas.evaporator.T_out)} K (gas leaving the evaporator section) and {g4(r.sections.evaporator.Tsat)} K (drum).  Stack temperature (engine): {g4(r.stack_T_K)} K, {g4(stackMarginK(r))} K above the feedwater.</Text>
+      <Text size="sm" data-gap="">Pinch point gap: {g4(gapAtBoiling(r))} K, between {g4(r.gas.evaporator.T_out)} K (gas leaving the evaporator section) and {g4(r.sections.evaporator.Tsat)} K (drum).  Stack temperature: {g4(r.stack_T_K)} K, {g4(stackMarginK(r))} K above the feedwater.</Text>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="by-gas">
-          <Table.Thead><Table.Tr><Table.Th>gas per water</Table.Th><Table.Th>stack, K (engine)</Table.Th><Table.Th>gap at boiling, K (page)</Table.Th><Table.Th>water duty (page: sum)</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>gas per water</Table.Th><Table.Th>stack, K</Table.Th><Table.Th>gap at boiling, K</Table.Th><Table.Th>water duty (sum)</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{GAS_VALUES.map((g) => { const x = boilerRow(g)!; return (
             <Table.Tr key={g} data-row={g}><Table.Td>{g}</Table.Td><Table.Td>{g4(x.stack_T_K)}</Table.Td><Table.Td>{g4(gapAtBoiling(x))}</Table.Td><Table.Td>{fmtPower(waterDutyKW(x))}</Table.Td></Table.Tr>); })}
           </Table.Tbody>
@@ -252,25 +252,25 @@ function CrossedCard({ k }: { k: Knobs }): JSX.Element {
   const x = crossedRow(), r = gasRow(k), rk = rankineCheck();
   return (
     <Box p="xs" style={CARD} data-card="crossed">
-      <Title order={5}>Example 4. The crossed row, and the chain against a single boiler</Title>
-      {engineMark(CASES.boiler, "the one recorded gas flow below the floor: stack, feedwater and the verdict of every law")}
-      {pageMark("the sentence compares two engine temperatures; the sum of the water duties against the golden boiler duty scaled by the water flow")}
-      <Text size="sm" fw={600} data-exhibit="">Exhibit, labelled by the page: the engine exits clean on this row.</Text>
+      <Title order={5}>Example 4. Too little gas, and the chain against a single boiler</Title>
+      {engineMark(CASES.boiler, "the one case with too little gas: stack, feedwater and the result of every check")}
+      {pageMark("two temperatures compared; the sum of the water duties against the boiler duty of the steam cycle case, scaled by the water flow")}
+      <Text size="sm" fw={600} data-exhibit="">Example kept on purpose: the run finishes without a warning.</Text>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="crossed">
-          <Table.Thead><Table.Tr><Table.Th>row</Table.Th><Table.Th>gas per water</Table.Th><Table.Th>stack, K</Table.Th><Table.Th>feedwater, K</Table.Th><Table.Th>margin, K (page)</Table.Th><Table.Th>laws (engine)</Table.Th><Table.Th>page's verdict</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>row</Table.Th><Table.Th>gas per water</Table.Th><Table.Th>stack, K</Table.Th><Table.Th>feedwater, K</Table.Th><Table.Th>margin, K</Table.Th><Table.Th>laws</Table.Th><Table.Th>page's verdict</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             {[{ id: "knob", row: r }, { id: "crossed", row: x }].map(({ id, row }) => (
               <Table.Tr key={id} data-row={id}>
-                <Table.Td>{id === "knob" ? "the knob's row" : "crossed exhibit"}</Table.Td><Table.Td>{row.gas_per_water}</Table.Td><Table.Td>{g4(row.stack_T_K)}</Table.Td><Table.Td>{g4(row.feedwater_T_K)}</Table.Td><Table.Td>{g4(stackMarginK(row))}</Table.Td>
-                <Table.Td>{Object.values(row.laws).every((v) => v === "HOLDS") ? "every law HOLDS" : "a law VIOLATES"}</Table.Td>
+                <Table.Td>{id === "knob" ? "the flow set above" : "too little gas"}</Table.Td><Table.Td>{row.gas_per_water}</Table.Td><Table.Td>{g4(row.stack_T_K)}</Table.Td><Table.Td>{g4(row.feedwater_T_K)}</Table.Td><Table.Td>{g4(stackMarginK(row))}</Table.Td>
+                <Table.Td>{Object.values(row.laws).every((v) => v === "HOLDS") ? "every law holds" : "a law is violated"}</Table.Td>
                 <Table.Td data-verdict={id}>{isBoiler(row) ? "a boiler" : CROSSED_SENTENCE}</Table.Td>
               </Table.Tr>))}
           </Table.Tbody>
         </Table>
       </Box>
       <TQFigure row={x} />
-      <Text size="sm" data-rankine="">The chain at the feedwater temperature of the steam-cycle case ({g4(rk.feedwaterK)} K): the three water duties add up to {fmtPower(rk.chainKW)} (page: sum of rows); that case's own boiler duty, scaled by the water flow, is {fmtPower(rk.goldenScaledKW)} (page: golden row times the flow); relative difference {sci(rk.relative)}.</Text>
+      <Text size="sm" data-rankine="">The chain at the feedwater temperature of the steam-cycle case ({g4(rk.feedwaterK)} K): the three water duties add up to {fmtPower(rk.chainKW)} ; that case's own boiler duty, scaled by the water flow, is {fmtPower(rk.goldenScaledKW)} ; relative difference {sci(rk.relative)}.</Text>
     </Box>
   );
 }
@@ -297,23 +297,23 @@ export function ResistanceBars({ shares }: { shares: Record<"R_film" | "R_wall" 
 function ResistanceCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element {
   const c = condenser02Row(k.coolant) ?? condenser02Row(SHIPPED_COOLANT_K)!;
   const rows: [string, string][] = [
-    ["duty (engine)", fmtPower(-c.Q_kW)], ["capacity of the feed (engine)", fmtPower(c.Q_capacity_kW)], ["share condensed (page)", g4(dutyFraction(c))],
-    ["vapour fraction left (engine)", sci(c.vf_out)], ["saturation temperature, K (engine)", g4(c.Tsat)], ["wall temperature, K (engine)", g4(c.T_wall)],
-    ["film temperature difference, K (engine)", g4(c.dT_film)], ["condensing-film coefficient, W/(m2 K) (engine)", g4(c.h_condensation)],
-    ["overall coefficient U, W/(m2 K) (engine)", g4(c.U_overall)], ["area, m2 (engine)", g4(c.area)],
-    ["U A (Tsat - T coolant) (page)", fmtPower(uaDtKW(c))], ["the engine's own cross-check Q_UAdT_kW", fmtPower(c.Q_UAdT_kW)],
+    ["duty", fmtPower(-c.Q_kW)], ["capacity of the feed", fmtPower(c.Q_capacity_kW)], ["share condensed", g4(dutyFraction(c))],
+    ["vapour fraction left", sci(c.vf_out)], ["saturation temperature, K", g4(c.Tsat)], ["wall temperature, K", g4(c.T_wall)],
+    ["film temperature difference, K", g4(c.dT_film)], ["condensing-film coefficient, W/(m2 K)", g4(c.h_condensation)],
+    ["overall coefficient U, W/(m2 K)", g4(c.U_overall)], ["area, m2", g4(c.area)],
+    ["U A (Tsat - T coolant)", fmtPower(uaDtKW(c))], ["the same duty computed a second way", fmtPower(c.Q_UAdT_kW)],
   ];
   return (
     <Box p="xs" style={CARD} data-card="resistance">
       <Title order={5}>Example 5. The three resistances of the surface condenser</Title>
-      {engineMark(CASES.condenser, "R_film, R_wall, R_coolant, U, the wall temperature and the controlling code: unit rows of the recorded run")}
+      {engineMark(CASES.condenser, "the three resistances, U, the wall temperature and the controlling side")}
       {pageMark("shares of the resistances; U A (Tsat - T coolant); duty over capacity")}
       <CoolantKnob k={k} set={set} />
       <CondenserAGlass k={k} />
       <ResistanceBars shares={c.resistance_shares} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="resistances">
-          <Table.Thead><Table.Tr><Table.Th>resistance</Table.Th><Table.Th>value, m2 K/W (engine)</Table.Th><Table.Th>share (page)</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>resistance</Table.Th><Table.Th>value, m2 K/W</Table.Th><Table.Th>share</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{RESISTANCES.map((n) => (
             <Table.Tr key={n} data-row={n}><Table.Td>{RESISTANCE_WORDS[n]}</Table.Td><Table.Td>{sci(c[n])}</Table.Td><Table.Td>{g3(c.resistance_shares[n])}</Table.Td></Table.Tr>))}
           </Table.Tbody>
@@ -322,7 +322,7 @@ function ResistanceCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.
           <Table.Tbody>{rows.map(([a, b]) => (<Table.Tr key={a}><Table.Td>{a}</Table.Td><Table.Td>{b}</Table.Td></Table.Tr>))}</Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" data-controlling="">Controlling resistance (the engine's code): {RESISTANCE_WORDS[controllingOf(c)]}; the largest of the three rows (page): {RESISTANCE_WORDS[largestResistance(c)]}.</Text>
+      <Text size="sm" data-controlling="">Controlling resistance: {RESISTANCE_WORDS[controllingOf(c)]}; the largest of the three: {RESISTANCE_WORDS[largestResistance(c)]}.</Text>
     </Box>
   );
 }
@@ -331,19 +331,19 @@ function CoolantSweepCard(): JSX.Element {
   const stopped = stoppedCoolants();
   return (
     <Box p="xs" style={CARD} data-card="coolant">
-      <Title order={5}>Example 6. The coolant sweep and the engine's own stops</Title>
-      {engineMark(CASES.condenser, "one recorded run per coolant temperature; a stopped run is printed with the engine's sentence")}
-      {pageMark("share condensed = duty over capacity; the exhausting area is read from the engine's sentence")}
+      <Title order={5}>Example 6. Cooling water at different temperatures</Title>
+      {engineMark(CASES.condenser, "one case per coolant temperature; a stopped case is shown with its message")}
+      {pageMark("share condensed = duty over capacity; the exhausting area is read from the message")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="coolant-sweep">
-          <Table.Thead><Table.Tr><Table.Th>coolant, K</Table.Th><Table.Th>duty (engine)</Table.Th><Table.Th>share condensed (page)</Table.Th><Table.Th>vapour fraction left (engine)</Table.Th><Table.Th>U, W/(m2 K)</Table.Th><Table.Th>controls</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>coolant, K</Table.Th><Table.Th>duty</Table.Th><Table.Th>share condensed</Table.Th><Table.Th>vapour fraction left</Table.Th><Table.Th>U, W/(m2 K)</Table.Th><Table.Th>controls</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{COOLANT_VALUES.map((t) => { const c = condenser02Row(t)!; return (
             <Table.Tr key={t} data-row={t}><Table.Td>{t.toFixed(2)}</Table.Td><Table.Td>{fmtPower(-c.Q_kW)}</Table.Td><Table.Td>{g4(dutyFraction(c))}</Table.Td><Table.Td>{g4(c.vf_out)}</Table.Td><Table.Td>{g4(c.U_overall)}</Table.Td><Table.Td>{RESISTANCE_WORDS[controllingOf(c)]}</Table.Td></Table.Tr>); })}
           </Table.Tbody>
         </Table>
       </Box>
       {stopped.map((r) => (
-        <Text key={r.coolant_T_K} size="xs" data-stop={r.coolant_T_K}>At {r.coolant_T_K.toFixed(2)} K the engine stops: "{r.message.replace(/^ERROR:\s*/, "").split(" -- ")[0]}"; the area that already exhausts the steam is {g4(exhaustingAreaM2(r.message))} m2 (read from the engine's sentence), against the bundle's {g4(condenser02Row(SHIPPED_COOLANT_K)!.area)} m2.</Text>
+        <Text key={r.coolant_T_K} size="xs" data-stop={r.coolant_T_K}>At {r.coolant_T_K.toFixed(2)} K the calculation stops: "{r.message.replace(/^ERROR:\s*/, "").split(" -- ")[0]}"; the area that already exhausts the steam is {g4(exhaustingAreaM2(r.message))} m2 (from the message), against the bundle's {g4(condenser02Row(SHIPPED_COOLANT_K)!.area)} m2.</Text>
       ))}
     </Box>
   );
@@ -358,21 +358,21 @@ function AirCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element
     <Box p="xs" style={CARD} data-card="air">
       <Title order={5}>Example 7. Air in the steam: the main zone, the air-cooling zone and the vent</Title>
       {engineMark(CASES.air, "temperature, flow and composition of each named stream; the duties of the two zones")}
-      {pageMark("steam per mole of air = water over air in the vent; the factor between the two zones is a quotient of two such rows")}
+      {pageMark("steam per mole of air = water over air in the vent; the factor compares the two zones")}
       <AirKnob k={k} set={set} />
       <CondenserBGlass k={k} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="air-streams">
-          <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>T, K</Table.Th><Table.Th>vapour fraction</Table.Th><Table.Th>flow, kmol/s</Table.Th><Table.Th>air mole fraction (page: O2 + N2)</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>T, K</Table.Th><Table.Th>vapour fraction</Table.Th><Table.Th>flow, kmol/s</Table.Th><Table.Th>air mole fraction (O2 + N2)</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{names.map((n) => (
             <Table.Tr key={n} data-row={n}><Table.Td>{n}</Table.Td><Table.Td>{g4(a.streams[n].T)}</Table.Td><Table.Td>{g4(a.streams[n].vf)}</Table.Td><Table.Td>{g4(a.streams[n].F_kmol_s)}</Table.Td><Table.Td>{sci(airMoleFraction(a, n))}</Table.Td></Table.Tr>))}
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" data-steam-per-air="">Steam lost per mole of air (page): {g4(a.steam_per_mole_air.airVent)} after the main zone, at {g4(a.streams.airVent.T)} K; {g4(a.steam_per_mole_air.ventOut)} after the air-cooling zone, at {g4(a.streams.ventOut.T)} K; a factor of {g4(zoneReduction(a))} (page: quotient of the two).  Duties: main zone {fmtPower(-a.Q_kW.condenser)}, air-cooling zone {fmtPower(-a.Q_kW.airCooler)} (engine).</Text>
+      <Text size="sm" data-steam-per-air="">Steam lost per mole of air: {g4(a.steam_per_mole_air.airVent)} after the main zone, at {g4(a.streams.airVent.T)} K; {g4(a.steam_per_mole_air.ventOut)} after the air-cooling zone, at {g4(a.streams.ventOut.T)} K; a factor of {g4(zoneReduction(a))} (quotient of the two).  Duties: main zone {fmtPower(-a.Q_kW.condenser)}, air-cooling zone {fmtPower(-a.Q_kW.airCooler)}.</Text>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="air-sweep">
-          <Table.Thead><Table.Tr><Table.Th>air in the steam</Table.Th><Table.Th>vent out of the cold zone, kmol/s (engine)</Table.Th><Table.Th>steam per air, main zone (page)</Table.Th><Table.Th>steam per air, cold zone (page)</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>air in the steam</Table.Th><Table.Th>vent out of the cold zone, kmol/s</Table.Th><Table.Th>steam per air, main zone</Table.Th><Table.Th>steam per air, cold zone</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{AIR_VALUES.map((f) => { const r = condenser03Row(f)!; return (
             <Table.Tr key={f} data-row={f}><Table.Td>{f}</Table.Td><Table.Td>{g4(r.streams.ventOut.F_kmol_s)}</Table.Td><Table.Td>{g4(r.steam_per_mole_air.airVent)}</Table.Td><Table.Td>{g4(r.steam_per_mole_air.ventOut)}</Table.Td></Table.Tr>); })}
           </Table.Tbody>
@@ -387,19 +387,21 @@ function OxygenCard({ k }: { k: Knobs }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="oxygen">
       <Title order={5}>Example 8. The oxygen the condensate carries</Title>
-      {engineMark(CASES.air, "dissolved oxygen of the hotwell and of the drain: composition rows divided by the records' molar masses in the generator")}
-      {pageMark("drain over hotwell = a quotient of two rows")}
-      <Text size="xs" c="dimmed" data-knob-scope="">The first line follows the air fraction of the knob above ({a.air_fraction}).</Text>
+      {engineMark(CASES.air, "dissolved oxygen of the hotwell and of the drain, from their compositions")}
+      {pageMark("drain over hotwell, per kilogram")}
+      <Text size="xs" c="dimmed" data-knob-scope="">The first line follows the air fraction set above ({a.air_fraction}).</Text>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="oxygen">
-          <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>T, K</Table.Th><Table.Th>dissolved O2, ug/kg (engine)</Table.Th><Table.Th>flow of O2, kmol/s (engine)</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>T, K</Table.Th><Table.Th>dissolved O2, ug/kg</Table.Th><Table.Th>flow of O2, kmol/s</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr data-row="hotwell"><Table.Td>hotwell</Table.Td><Table.Td>{g4(a.streams.hotwell.T)}</Table.Td><Table.Td>{g4(a.O2_ug_per_kg.hotwell)}</Table.Td><Table.Td>{sci(a.O2_kmol_s.hotwell)}</Table.Td></Table.Tr>
             <Table.Tr data-row="drain"><Table.Td>drain of the air zone</Table.Td><Table.Td>{g4(a.streams.drain.T)}</Table.Td><Table.Td>{g4(a.O2_ug_per_kg.drain)}</Table.Td><Table.Td>{sci(a.O2_kmol_s.drain)}</Table.Td></Table.Tr>
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" data-drain-over="">Drain over hotwell, per kilogram (page): {g4(drainOverHotwell(a))}.  Across all recorded air fractions the hotwell's oxygen per kilogram runs from {g4(Math.min(...AIR_VALUES.map((f) => condenser03Row(f)!.O2_ug_per_kg.hotwell)))} to {g4(Math.max(...AIR_VALUES.map((f) => condenser03Row(f)!.O2_ug_per_kg.hotwell)))} ug/kg.</Text>
+      <Text size="sm" data-drain-over="">Drain over hotwell, per kilogram: {g4(drainOverHotwell(a))}.  {((v) => g4(Math.min(...v)) === g4(Math.max(...v))
+        ? `The oxygen per kilogram in the hotwell is ${g4(v[0]!)} ug/kg at every air fraction computed.`
+        : `Over the air fractions computed, the oxygen per kilogram in the hotwell runs from ${g4(Math.min(...v))} to ${g4(Math.max(...v))} ug/kg.`)(AIR_VALUES.map((f) => condenser03Row(f)!.O2_ug_per_kg.hotwell))}</Text>
     </Box>
   );
 }
@@ -411,19 +413,19 @@ function HenryCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Eleme
   return (
     <Box p="xs" style={CARD} data-card="henry">
       <Title order={5}>Example 9. The gases in the vent and in the deaerated water</Title>
-      {engineMark(CASES.deaerator, "mole fractions of the vent and of the deaerated water; residual in ug/kg by the generator's division")}
+      {engineMark(CASES.deaerator, "mole fractions of the vent and of the deaerated water; residual in micrograms per kilogram")}
       {pageMark("distribution ratio = fraction in the vent over fraction in the water")}
       <SteamKnob k={k} set={set} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="henry">
-          <Table.Thead><Table.Tr><Table.Th>gas</Table.Th><Table.Th>in the vent, mole fraction (engine)</Table.Th><Table.Th>in the deaerated water (engine)</Table.Th><Table.Th>y over x (page)</Table.Th><Table.Th>residual, ug/kg (engine)</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>gas</Table.Th><Table.Th>in the vent, mole fraction</Table.Th><Table.Th>in the deaerated water</Table.Th><Table.Th>y over x</Table.Th><Table.Th>residual, ug/kg</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{(["O2", "N2", "CO2"] as const).map((g) => (
             <Table.Tr key={g} data-row={g}><Table.Td>{g}</Table.Td><Table.Td>{sci(d.vent_composition[g])}</Table.Td><Table.Td>{sci(d.deaerated_composition[g])}</Table.Td><Table.Td>{g4(distribution(d, g))}</Table.Td><Table.Td>{g4(d.residual_ug_per_kg[g])}</Table.Td></Table.Tr>))}
           </Table.Tbody>
         </Table>
       </Box>
       <DeaeratorGlass k={k} />
-      <Text size="sm" data-deaerator-state="">The mixture settles at {g4(d.T_K)} K with a vapour fraction of {g4(d.V_over_F)}; the vent is {g4(d.vent_kmol_h)} kmol/h, {g3(ventOverSteam(d))} of the steam fed (page: vent over steam).</Text>
+      <Text size="sm" data-deaerator-state="">The mixture settles at {g4(d.T_K)} K with a vapour fraction of {g4(d.V_over_F)}; the vent is {g4(d.vent_kmol_h)} kmol/h, {g3(ventOverSteam(d))} of the steam fed (vent over steam).</Text>
     </Box>
   );
 }
@@ -455,18 +457,18 @@ function VentCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="vent">
       <Title order={5}>Example 10. What the vent buys</Title>
-      {engineMark(CASES.deaerator, "temperature, vent flow and residual per recorded steam flow")}
-      {pageMark("residual x vent = a product of two rows of one run")}
+      {engineMark(CASES.deaerator, "temperature, vent flow and residual oxygen at each steam flow")}
+      {pageMark("residual x vent = the product of the two")}
       <ResidualFigure />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="vent-sweep">
-          <Table.Thead><Table.Tr><Table.Th>steam, kmol/h</Table.Th><Table.Th>T, K (engine)</Table.Th><Table.Th>vent, kmol/h (engine)</Table.Th><Table.Th>residual O2, ug/kg (engine)</Table.Th><Table.Th>residual x vent (page)</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>steam, kmol/h</Table.Th><Table.Th>T, K</Table.Th><Table.Th>vent, kmol/h</Table.Th><Table.Th>residual O2, ug/kg</Table.Th><Table.Th>residual x vent</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{deaeratorRows().map((r) => (
             <Table.Tr key={r.steam_kmol_h} data-row={r.steam_kmol_h}><Table.Td>{r.steam_kmol_h}</Table.Td><Table.Td>{g4(r.T_K)}</Table.Td><Table.Td>{g4(r.vent_kmol_h)}</Table.Td><Table.Td>{g4(r.residual_ug_per_kg.O2)}</Table.Td><Table.Td>{g4(residualVentProduct(r))}</Table.Td></Table.Tr>))}
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" data-spread="">Spread of the product over the recorded rows (page: (largest minus smallest) over the mean): {g3(productSpread())}.</Text>
+      <Text size="sm" data-spread="">Spread of the product over the cases (largest minus smallest, over the mean): {g3(productSpread())}.</Text>
     </Box>
   );
 }
@@ -475,7 +477,7 @@ function VentCard(): JSX.Element {
 
 function ClosuresCard(): JSX.Element {
   const cases: { name: string; laws: Record<string, string> }[] = [
-    { name: CASES.boiler, laws: boilerRow(OWN_GAS_PER_WATER)!.laws }, { name: `${CASES.boiler}, crossed row`, laws: crossedRow().laws },
+    { name: CASES.boiler, laws: boilerRow(OWN_GAS_PER_WATER)!.laws }, { name: `${CASES.boiler}, too little gas`, laws: crossedRow().laws },
     { name: CASES.condenser, laws: condenser02Row(SHIPPED_COOLANT_K)!.laws }, { name: CASES.air, laws: condenser03Row(SHIPPED_AIR)!.laws },
     { name: CASES.deaerator, laws: deaeratorRow(SHIPPED_STEAM_KMOL_H)!.laws },
   ];
@@ -483,7 +485,7 @@ function ClosuresCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="closures">
       <Title order={5}>Example 11. The verdict of each law on each case</Title>
-      {engineMark("four shipped cases", "the closure verdicts of the recorded runs")}
+      {engineMark("four cases", "the result of each balance and law check")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="closures">
           <Table.Thead><Table.Tr><Table.Th>case</Table.Th>{keys.map((x) => <Table.Th key={x}>{x}</Table.Th>)}</Table.Tr></Table.Thead>
@@ -502,19 +504,19 @@ function Problems(): JSX.Element {
   const r = problemRows(), b = r.boiler, c = r.condenser, d = r.deaerator;
   const P: { id: string; statement: string; solution: JSX.Element }[] = [
     { id: "p1",
-      statement: "At the shipped gas flow, read the stack temperature, the gap at the start of boiling and the shares of the three sections.  Then say how far the gas flow can be lowered on the recorded grid before the stack touches the feedwater temperature, and what the page does below that.",
-      solution: <>The three water duties add up to {g4(b.waterMW)} MW (page: sum of rows), and the shares of economiser, evaporator section and superheater are {b.sharesPct.map((s) => g3(s)).join(", ")} per cent (page: quotients of rows).  The gas leaves the evaporator section {g4(b.gapK)} K above the drum's saturation temperature (page: two rows) and leaves the economiser at {g4(b.stackK)} K (engine).  The water side is fixed, so lowering the gas flow leaves the three duties and the shares where they are and lowers the stack: at {b.floorGas} mol of gas per mol of water, the lowest recorded row at or above the floor, the stack is at {g4(b.floorStackK)} K against a feedwater of {g4(b.feedwaterK)} K.  Below it the stack falls under the feedwater, the engine still exits clean, and the page's own comparison of the two temperatures says the diagram is not a boiler.</> },
+      statement: "At the gas flow used here, read the stack temperature, the pinch point gap and the shares of the three sections. Then say how far the gas flow can be lowered before the stack reaches the feedwater temperature, and what happens below that.",
+      solution: <>The three water duties add up to {g4(b.waterMW)} MW, and the shares of economiser, evaporator section and superheater are {b.sharesPct.map((s) => g3(s)).join(", ")} per cent. The gas leaves the evaporator section {g4(b.gapK)} K above the saturation temperature of the drum and leaves the economiser at {g4(b.stackK)} K.  The water side is fixed, so lowering the gas flow leaves the three duties and the shares where they are and lowers the stack: at {b.floorGas} mol of gas per mol of water, the lowest computed flow that is still high enough, the stack is at {g4(b.floorStackK)} K against a feedwater of {g4(b.feedwaterK)} K. Below it the stack falls under the feedwater temperature. The run still finishes, but comparing the two temperatures shows that this is not a working boiler.</> },
     { id: "p2",
-      statement: "For the surface condenser at the shipped coolant, compute U A (Tsat - T coolant) from the rows and compare it with the duty.  Then warm the coolant to the warmest recorded temperature and say what happens to the share of the feed that is condensed.",
-      solution: <>The product of the overall coefficient {g4(c.U)} W/(m2 K), the area {g4(c.area)} m2 and the difference {g4(c.dTK)} K is {g4(c.uaDtMW)} MW (page), and the engine's duty is {g4(c.engineMW)} MW: the same number, because the duty is the product.  With the coolant at {g4(c.warmCoolantK)} K the duty falls to {g4(c.warmMW)} MW and a vapour fraction of {g4(c.warmVf)} leaves the bundle; the share of the feed's latent capacity that is condensed falls from {g4(c.coldFraction)} to {g4(c.warmFraction)} (page: duty over capacity).  A plant would answer with a higher condenser pressure; the case holds the pressure fixed.</> },
+      statement: "For the surface condenser with the coolant used here, compute U A (Tsat - T coolant) and compare it with the duty. Then warm the coolant to the warmest computed temperature and say what happens to the share of the steam condensed.",
+      solution: <>The product of the overall coefficient {g4(c.U)} W/(m2 K), the area {g4(c.area)} m2 and the difference {g4(c.dTK)} K is {g4(c.uaDtMW)} MW, and the computed duty is {g4(c.engineMW)} MW: the same number, because the duty is that product. With the coolant at {g4(c.warmCoolantK)} K the duty falls to {g4(c.warmMW)} MW and a vapour fraction of {g4(c.warmVf)} leaves the bundle; the share of the feed's latent capacity that is condensed falls from {g4(c.coldFraction)} to {g4(c.warmFraction)} . A plant would answer with a higher condenser pressure; this case holds the pressure fixed.</> },
     { id: "p3",
-      statement: "In the deaerator, read the vent and the residual oxygen at two recorded steam flows and decide whether the residual falls as fast as the vent grows.",
-      solution: <>At {d.steamA} kmol/h of steam the vent is {g4(d.ventA)} kmol/h and the residual oxygen {g4(d.residualA)} ug/kg; at {d.steamB} kmol/h they are {g4(d.ventB)} kmol/h and {g4(d.residualB)} ug/kg (engine).  The vent grows by a factor of {g4(d.ventRatio)} and the residual falls by a factor of {g4(d.residualRatio)} (page: quotients of rows).  The products of residual and vent are {g4(d.productA)} and {g4(d.productB)} (page), and they differ over the whole sweep by {g3(d.spreadPct)} per cent: the residual falls as fast as the vent grows, because the gas leaves in proportion to the vent and the distribution ratio hardly moves.</> },
+      statement: "In the deaerator, read the vent flow and the residual oxygen at two steam flows and decide whether the residual falls as fast as the vent grows.",
+      solution: <>At {d.steamA} kmol/h of steam the vent is {g4(d.ventA)} kmol/h and the residual oxygen {g4(d.residualA)} ug/kg; at {d.steamB} kmol/h they are {g4(d.ventB)} kmol/h and {g4(d.residualB)} ug/kg.  The vent grows by a factor of {g4(d.ventRatio)} and the residual falls by a factor of {g4(d.residualRatio)} . The products of residual and vent are {g4(d.productA)} and {g4(d.productB)}, and they differ over the whole sweep by {g3(d.spreadPct)} per cent: the residual falls as fast as the vent grows, because the gas leaves in proportion to the vent and the distribution ratio hardly moves.</> },
   ];
   return (
     <Box p="xs" style={CARD} data-card="problems">
       <Title order={5}>Open problems, with worked solutions</Title>
-      {pageMark("quotients, sums and differences of rows of the recorded table; the working of each problem is in the solution")}
+      {pageMark("ratios, sums and differences of computed values; each solution shows the working")}
       {P.map((p) => (
         <Box key={p.id} mt="xs" data-problem={p.id}>
           <Text size="sm">{p.statement}</Text>
@@ -531,18 +533,18 @@ function Problems(): JSX.Element {
 const order = (a: number, b: number, tol = 1e-9): number => (a > b + tol ? 0 : a < b - tol ? 2 : 1);
 
 export const PREDICTIONS: readonly Prediction[] = [
-  { id: "se-a", q: "The gas flow is raised from its lowest recorded value to its highest.  What does the stack temperature do?",
+  { id: "se-a", q: "The gas flow is raised from its lowest computed value to its highest.  What does the stack temperature do?",
     options: ["it rises", "it stays the same", "it falls"],
-    observed: order(boilerRow(GAS_VALUES[GAS_VALUES.length - 1]!)!.stack_T_K, boilerRow(GAS_VALUES[0]!)!.stack_T_K), why: "Two stack rows of the recorded table." },
-  { id: "se-b", q: "At the shipped coolant, which resistance of the surface condenser is the largest?",
+    observed: order(boilerRow(GAS_VALUES[GAS_VALUES.length - 1]!)!.stack_T_K, boilerRow(GAS_VALUES[0]!)!.stack_T_K), why: "Compare the stack temperature at the two ends of the range." },
+  { id: "se-b", q: "With the coolant used here, which resistance of the surface condenser is the largest?",
     options: RESISTANCES.map((x) => RESISTANCE_WORDS[x]),
-    observed: RESISTANCES.indexOf(controllingOf(condenser02Row(SHIPPED_COOLANT_K)!)), why: "The engine's controlling code, agreeing with the largest of the three rows." },
+    observed: RESISTANCES.indexOf(controllingOf(condenser02Row(SHIPPED_COOLANT_K)!)), why: "The largest of the three resistances controls the heat transfer." },
   { id: "se-c", q: "With air in the steam, the vent is cooled below the steam temperature in an air zone.  Does the steam lost per mole of air fall or rise?",
     options: ["it falls", "it stays the same", "it rises"],
-    observed: order(condenser03Row(SHIPPED_AIR)!.steam_per_mole_air.airVent!, condenser03Row(SHIPPED_AIR)!.steam_per_mole_air.ventOut!), why: "Two quotients of rows of one run." },
-  { id: "se-d", q: "Along the recorded steam flows of the deaerator, does the product of the residual oxygen and the vent flow stay nearly constant?",
+    observed: order(condenser03Row(SHIPPED_AIR)!.steam_per_mole_air.airVent!, condenser03Row(SHIPPED_AIR)!.steam_per_mole_air.ventOut!), why: "Compare the two zones." },
+  { id: "se-d", q: "Over the steam flows computed of the deaerator, does the product of the residual oxygen and the vent flow stay nearly constant?",
     options: ["it stays nearly constant", "it rises with the steam", "it falls with the steam"],
-    observed: productSpread() < 0.01 ? 0 : 1, why: "The page's spread of the product over the rows." },
+    observed: productSpread() < 0.01 ? 0 : 1, why: "See how much the product changes over the steam flows." },
 ];
 
 export function steamEquipmentBlocks(parts: Record<"roundtrip" | "sections" | "tq" | "crossed" | "resistance" | "coolant" | "air" | "oxygen" | "henry" | "vent" | "closures" | "problems", React.ReactNode>): LessonBlock[] {
@@ -576,7 +578,7 @@ export function SteamCycleEquipmentTool({ initial }: { initial?: Partial<Knobs> 
         <Text size="sm">
           The boiler takes {fmtPower(waterDutyKW(own))} in three sections and its stack leaves at {g4(own.stack_T_K)} K; the deaerator leaves {g4(dea.residual_ug_per_kg.O2)} ug/kg of oxygen in the water.
         </Text>
-        {engineMark(`${CASES.boiler}, ${CASES.deaerator}`, "the shipped runs: total water duty, stack temperature and residual oxygen")}
+        {engineMark(`${CASES.boiler}, ${CASES.deaerator}`, "total water duty, stack temperature and residual oxygen of the cases")}
       </Group>
     ),
     steps: STEAM_EQUIPMENT_STEPS,

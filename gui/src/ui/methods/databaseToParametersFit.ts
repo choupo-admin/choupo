@@ -171,7 +171,7 @@ export function pairFitCaseFiles(
     ? `                discard  ( ${discard.join(" ")} );   // stage A's outliers, by row\n` : "";
   const controlDict = [
     "application   choupoProps;",
-    `description   "NRTL ${pair} fitted to one ThermoML block (EduTool C334)";`,
+    `description   "NRTL ${pair} fitted to one ThermoML block (EduTools)";`,
     "verbosity     2;", "",
   ].join("\n");
   const thermo = [
