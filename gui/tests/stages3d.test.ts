@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
 import { ETA_SWEEP } from "../src/ui/methods/machineStagesChapterFacts.js";
 import { STAGE_COUNTS, etaSweepRun, recordedRun, type MachineKey, type RunRow } from "../src/ui/methods/machineStagesFacts.js";
 import {
-  BANNER, RAMP_STOPS, bannerFor, casingSections, exchangerPlacement, lightness, rampRgb, runRange, GAUGE_ARC, MAX_STAGES, P_MAX_BAR, STAGES_DRAW, T_SCALE, casingRadius, chooseView, gaugeAngle, layout, outletStation, sceneState,
+  BANNER, RAMP_STOPS, secondLawWords, stationTag, casingSections, exchangerPlacement, lightness, rampRgb, runRange, GAUGE_ARC, MAX_STAGES, P_MAX_BAR, STAGES_DRAW, T_SCALE, casingRadius, chooseView, gaugeAngle, layout, outletStation, sceneState,
   slotKey, stageCard, stationOf, stationsShown, thermoFraction, tintPosition,
 } from "../src/ui/methods/experiments/stages3d/stagesScene.js";
 import { renderToString } from "react-dom/server";
@@ -19,6 +19,7 @@ import { createElement } from "react";
 import { MantineProvider } from "@mantine/core";
 import Stages3D from "../src/ui/methods/experiments/stages3d/Stages3D.js";
 import { probeWebGL2 } from "../src/ui/glassLab/webglProbe.js";
+import { visibleBoxes } from "../src/ui/methods/experiments/glass3dParts.js";
 
 const KEYS: MachineKey[] = ["compressor", "compressorIntercooled", "turbine"];
 const allRuns = (): { key: MachineKey; run: RunRow }[] => {
@@ -116,12 +117,26 @@ describe("the stage card prints rows of the run", () => {
         expect(rows.every((r) => r.origin === "engine")).toBe(true);
         expect(by["P in, P out"]).toBe(`${Number((st.P_in / 1e5).toPrecision(4))} bar, ${Number((st.P_out / 1e5).toPrecision(4))} bar`);
         expect(by["T in, T out"]).toBe(`${Number(st.T_in.toPrecision(5))} K, ${Number(st.T_out.toPrecision(5))} K`);
-        expect(by["shaft work"]).toBe(`${Number(st.W_shaft_kW.toPrecision(4))} kW`);
-        expect(by["entropy made"]).toContain(st.second_law);
+        expect(by["shaft work, isentropic"]).toBe(`${Number(st.W_shaft_kW.toPrecision(4))} kW, ${Number(st.W_isen_kW.toPrecision(4))} kW`);
+        expect(by["entropy made"]).toBe(`${Number((st.S_gen_W_per_K / 1000).toPrecision(3))} kW/K (${secondLawWords(st.second_law)})`);
+        expect(by["entropy made"]).not.toContain("HOLDS");
+        expect(rows.length).toBeLessThanOrEqual(7);
         expect("cooler after it" in by).toBe(run.coolers.some((c) => c.cooler === i + 1));
       });
       expect(stageCard(run, 0)).toEqual([]);
       expect(stageCard(run, run.stages.length + 1)).toEqual([]);
+    }
+  });
+});
+
+describe("the labels over the stations", () => {
+  it("every station label of every recorded run is that station's pressure and temperature", () => {
+    for (const { key, run } of allRuns()) {
+      const s = sceneState(run, kind(key), 1);
+      for (let i = 0; i <= run.stages.length; i++) {
+        const ref = i === 0 ? run.stations[0]! : outletStation(run, i)!;
+        expect(stationTag(s, i)).toBe(`${Number((ref.P / 1e5).toPrecision(3))} bar\n${Number(ref.T.toPrecision(4))} K`);
+      }
     }
   });
 });
@@ -182,15 +197,30 @@ describe("the card is not drawn over the scene", () => {
   });
 });
 
-describe("the banner and the fallback", () => {
-  it("the banner says the states are the engine's and what is a drawing", () => {
-    expect(bannerFor(298.15, 727.23)).toBe(`${BANNER}  Tint scaled to this run's range, 298.1 K to 727.2 K.`);
-    expect(BANNER).toBe(
-      "States computed by the engine (a recorded run of the case).  The blades, their number, their shape, the taper of the casing and the speed of rotation are a drawing, not to scale.  Each gas segment is tinted by the temperature at the outlet of its stage.");
+describe("the banner, the colour bar and the fallback", () => {
+  it("the banner says in two sentences what is the engine's and what is a drawing", () => {
+    expect(BANNER).toContain("States computed by the engine");
+    expect(BANNER).toContain("a drawing, not to scale");
+    expect(BANNER.split(/\.\s+/).length).toBe(2);
+  });
+  it("the colour bar beside the scene carries the run's range", () => {
+    const run = recordedRun("compressor", 4)!, { lo, hi } = runRange(run);
+    const html = renderToString(createElement(MantineProvider, null, createElement(Stages3D, { state: sceneState(run, "compressor", 1), card: stageCard(run, 1), title: "t", fallback: null }))).replace(/<!-- -->/g, "");
+    expect(html).toContain("stages-scale");
+    expect(html).toContain(`${Number(lo.toPrecision(4))} K`);
+    expect(html).toContain(`${Number(hi.toPrecision(4))} K`);
+    expect(html).toContain("linear-gradient");
   });
   it("the drawing is chosen without WebGL2, the glass with it", () => {
     expect(chooseView({ webgl2: probeWebGL2(() => ({ getContext: () => null })) })).toBe("fallback");
     expect(chooseView({ webgl2: probeWebGL2(() => ({ getContext: () => ({}) })) })).toBe("3d");
     expect(chooseView({ webgl2: true, startError: true })).toBe("fallback");
+  });
+});
+
+describe("labels of fixed screen size", () => {
+  it("a label that would cover a higher-ranked one, or leave the picture, is left out", () => {
+    const box = (x: number, rank: number) => ({ x, y: 50, w: 40, h: 20, rank });
+    expect(visibleBoxes([box(100, 0), box(120, 1), box(200, 1), box(10, 1)], 300, 100)).toEqual([false, true, true, false]);
   });
 });

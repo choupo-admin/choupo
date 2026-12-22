@@ -23,6 +23,8 @@ export interface Kit {
   THREE: typeof import("three");
   scene: T.Scene;
   renderer: T.WebGLRenderer;
+  /** the view camera (a scene reads it to keep its labels apart on screen) */
+  camera: T.PerspectiveCamera;
   tier: Tier;
   materials: MaterialKit;
   rng: () => number;
@@ -53,7 +55,7 @@ export interface MountOptions<S extends NumRecord> {
   room: RoomOptions;
   /** key light and its shadow box; default is the one-plate demo's */
   light?: { position: [number, number, number]; target: [number, number, number]; extent: number };
-  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number; far?: number };
+  camera?: { position: [number, number, number]; target: [number, number, number]; fov: number; far?: number; minAspect?: number };
   tier?: TierName;
   mode?: ViewMode;
   reducedMotion?: boolean;
@@ -154,7 +156,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
     materials = createMaterialKit(THREE, tier);
     const mats = materials;
     const kit: Kit = {
-      THREE, scene, renderer, tier, materials: mats, rng: makeRng(12345),
+      THREE, scene, renderer, camera, tier, materials: mats, rng: makeRng(12345),
       ramp: (x) => new THREE.Color().setRGB(...rampRgb(x), THREE.SRGBColorSpace),
       see(obj, order) {
         obj.traverse((c) => { c.layers.set(1); (c as T.Mesh).renderOrder = order; });
@@ -237,7 +239,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
     buildPipeline();
   }
   function placeCamera(): void {
-    const f = Math.max(1, 0.85 / camera.aspect);
+    const f = Math.max(1, (cam.minAspect ?? 0.85) / camera.aspect);
     camera.position.copy(target).addScaledVector(basePos.clone().sub(target), f);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
@@ -300,7 +302,7 @@ export function mountGlassLab<S extends NumRecord>(o: MountOptions<S>): GlassLab
   controls.addEventListener("change", () => {
     if (flight) { requestOne(); return; }
     // keep the flight's start where the user left the camera (undo the narrow-view standing back)
-    const f = Math.max(1, 0.85 / camera.aspect);
+    const f = Math.max(1, (cam.minAspect ?? 0.85) / camera.aspect);
     target.copy(controls.target); basePos.copy(target).addScaledVector(camera.position.clone().sub(target), 1 / f);
     requestOne();
   });

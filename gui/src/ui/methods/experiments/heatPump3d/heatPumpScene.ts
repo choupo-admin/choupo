@@ -22,7 +22,7 @@ import {
   COMPRESSOR, CONDENSER, EVAPORATOR, STATES, VALVE, bar, carnot, carnotFraction, condenserZones, cops, energy, evaporatorSuperheatShare,
   exergyLedger, g3, g4, g5, kpi, liquidVolumeShare, state, type StateRow,
 } from "../../heatPumpCycleFacts.js";
-import { clamp01, rangeBanner, tintPosition } from "../sceneKit.js";
+import { clamp01, temperatureScale, tintPosition, type TintScale } from "../sceneKit.js";
 
 /** Drawing scales: the thermometers (K, the hottest corner prints 688.9 K) and the two dials (bar, from the measured box). */
 export const HP_SCALES = { T: { lo: 230, hi: 700 }, pLow: 8, pHigh: 40 } as const;
@@ -69,7 +69,7 @@ export type Phase = "liquid" | "two-phase" | "vapour";
 export const phaseOf = (vf: number): Phase => (vf <= 1e-9 ? "liquid" : vf >= 1 - 1e-9 ? "vapour" : "two-phase");
 
 export const HP_BANNER =
-  "States, duties and work are computed by the engine (a run of the cycle case at 1 kg/s).  The tint is temperature; the phase in each section follows the engine's vapour fraction, the condenser zones follow its duties, the thermometers and dials are its stream rows.  The organs, their sizes, the pipes, the compressor's mechanism, the beads, the speed of the flow and the liquid level drawn in an exchanger slice are a drawing, not to scale.";
+  "States, duties and work are computed by the engine (a run of the cycle case at 1 kg/s): the tint is temperature, the phase follows its vapour fraction, the condenser zones its duties.  The organs, pipes, compressor's mechanism, beads, speed and liquid level are a drawing, not to scale.";
 
 /** The scene state of a cycle run (null while a run is missing). */
 export function sceneState(cycle: RunResult | null | undefined, dome: RunResult | null | undefined): HpSceneState | null {
@@ -140,7 +140,7 @@ export const arrowLabel = (kind: "Qe" | "W" | "Qc", s: HpSceneState): string =>
   `${kind === "W" ? "shaft work" : kind === "Qe" ? "heat in" : "heat out"} ${g4(s[kind]!)} kW`;
 
 export const tintOf = (s: HpSceneState, T: number): number => tintPosition(T, s.tLo!, s.tHi!);
-export const bannerFor = (s: HpSceneState): string => rangeBanner(HP_BANNER, s.tLo!, s.tHi!);
+export const scaleFor = (s: HpSceneState): TintScale => temperatureScale(s.tLo!, s.tHi!);
 
 export interface CardRow { label: string; value: string; origin: "engine" | "page" }
 const row = (label: string, value: string, origin: CardRow["origin"] = "engine"): CardRow => ({ label, value, origin });

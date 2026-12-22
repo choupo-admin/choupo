@@ -18,12 +18,12 @@
  *  The ramp, the clamp, the tint position and the range banner are the shared kit's (../sceneKit.ts, imported, not copied).
  */
 import { chooseView } from "../../../glassLab/webglProbe.js";
-import { CROSSED_SENTENCE, RESISTANCES, SECTIONS, airMoleFraction, controllingOf, crossedRow, distribution, isBoiler, ventOverSteam, type Section } from "../../steamCycleEquipmentChapterFacts.js";
+import { CROSSED_SENTENCE, RESISTANCES, SECTIONS, airMoleFraction, controllingOf, crossedRow, distribution, type Section } from "../../steamCycleEquipmentChapterFacts.js";
 import {
   airFractionsOffered, boilerRow, condenser02Row, condenser03Row, coolantOffered, deaeratorRow, deaeratorRows, GAS_GRID_PER_WATER,
   type BoilerRow, type Condenser02Row, type Condenser03Row, type DeaeratorRow,
 } from "../../steamCycleEquipmentFacts.js";
-import { clamp01, rampRgb, rangeBanner, tintPosition } from "../sceneKit.js";
+import { clamp01, rampRgb, temperatureScale, tintPosition, type TintScale } from "../sceneKit.js";
 
 export { chooseView, rampRgb, tintPosition };
 
@@ -44,12 +44,12 @@ export const GAUGE_ARC = { from: -0.75 * Math.PI, to: 0.75 * Math.PI } as const;
 export const PHASE_EPS = 1e-3;
 
 export const BANNER =
-  "States computed by the engine (a recorded run of the case): every temperature, duty and phase.  The tubes, their number and shape, the sizes, the levels, the bubbles, the haze and the tint between the two ends of a coil are a drawing, not to scale.  Tint scaled to this run's range.";
-export const EXHIBIT_BANNER =
-  "EXHIBIT, NOT A STATE OF THE MACHINE: the stack leaves colder than the feedwater enters; the engine exits 0 and its second-law line for the heat wire VIOLATES.  " + CROSSED_SENTENCE + ".";
-export const bannerFor = (lo: number, hi: number, exhibit = false): string =>
-  rangeBanner(`${exhibit ? EXHIBIT_BANNER + "  " : ""}${BANNER.replace("  Tint scaled to this run's range.", "")}`, lo, hi);
-
+  "Temperatures, duties and phases are computed by the engine (a recorded run of the case).  The tubes, sizes, levels, bubbles and haze are a drawing, not to scale.";
+export const EXHIBIT_BANNER = `EXHIBIT, not a state of the machine: ${CROSSED_SENTENCE}.`;
+export const bannerFor = (exhibit = false): string =>
+  exhibit ? `${EXHIBIT_BANNER}  Temperatures and duties are computed by the engine; the shapes and sizes are a drawing.` : BANNER;
+/** The colour bar of a bench: the tint is the temperature over the range of the run shown. */
+export const equipScale = (s: EquipState): TintScale => temperatureScale(s.tLo!, s.tHi!);
 export const gaugeAngle = (v: number, max: number): number => GAUGE_ARC.from + (GAUGE_ARC.to - GAUGE_ARC.from) * clamp01(v / max);
 export const thermoFraction = (T: number, s: { lo: number; hi: number }): number => clamp01((T - s.lo) / (s.hi - s.lo));
 /** `page`: a duty in MW from kW. */
@@ -62,6 +62,13 @@ export function phaseOf(vf: number): Phase {
 }
 const fmt = (n: number, d = 4): string => (Number.isFinite(n) ? String(Number(n.toPrecision(d))) : "—");
 const row = (label: string, value: string, origin: Origin = "engine"): CardRow => ({ label, value, origin });
+const LAW_NAMES: Record<string, string> = { mass: "mass", elements: "elements", energy: "energy", secondLaw: "second law", exergy: "exergy" };
+/** The engine's law verdicts said in words, grouped by verdict: "mass, second law hold; energy is not judged". */
+export function lawsSentence(laws: Record<string, string>): string {
+  const of = (w: string): string[] => Object.entries(laws).filter(([, v]) => v === w).map(([k]) => LAW_NAMES[k] ?? k);
+  const list = (names: string[], one: string, many: string): string[] => (names.length ? [`${names.join(", ")} ${names.length > 1 ? many : one}`] : []);
+  return [...list(of("HOLDS"), "holds", "hold"), ...list(of("VIOLATES"), "is violated", "are violated"), ...list(of("NOT_JUDGED"), "is not judged", "are not judged")].join("; ");
+}
 
 /** The largest air mole fraction the offered rows hold (the haze's scale, so the densest row is the fullest haze). */
 export const AIR_X_MAX: number = Math.max(...airFractionsOffered().map((a) => airMoleFraction(condenser03Row(a)!, "airVent")));
@@ -108,19 +115,26 @@ export function boilerInstruments(v: BoilerView): Instrument[] {
   return out;
 }
 export function boilerCard(v: BoilerView): CardRow[] {
-  const r = v.row, rows: CardRow[] = [];
-  if (v.exhibit) rows.push(row("EXHIBIT", `${CROSSED_SENTENCE}; the engine's second-law line of the heat wire VIOLATES`));
+  const r = v.row, q = (sec: Section): string => `${fmt(r.sections[sec].Q_kW / 1000)} MW`;
+  const rows: CardRow[] = [];
+  if (v.exhibit) rows.push(row("EXHIBIT", `${CROSSED_SENTENCE}; the engine finds the second law violated`));
+  rows.push(row("gas in, at the stack", `${fmt(r.gas.superheater.T_in, 5)} K, ${fmt(r.stack_T_K, 5)} K`));
+  rows.push(row("water in, steam out", `${fmt(r.feedwater_T_K, 5)} K, ${fmt(r.sections.superheater.T_out, 5)} K`));
+  rows.push(row("duty: economiser, superheater", `${q("economiser")}, ${q("superheater")}`));
+  rows.push(row("duty: evaporator", `${q("evaporator")}, latent ${fmt(r.sections.evaporator.Q_latent_kW / 1000)} MW`));
   rows.push(row("gas per water", fmt(r.gas_per_water)));
-  rows.push(row("laws", Object.entries(r.laws).map(([k, x]) => `${k} ${x}`).join(", ")));
-  rows.push(row("stack, feedwater", `${fmt(r.stack_T_K, 5)} K, ${fmt(r.feedwater_T_K, 5)} K${isBoiler(r) ? "" : " (stack below the feedwater)"}`));
-  for (const sec of SECTIONS) {
-    const x = r.sections[sec];
-    rows.push(row(`${sec}: duty (latent, sensible)`, `${fmt(x.Q_kW / 1000)} MW (${fmt(x.Q_latent_kW / 1000)}, ${fmt(x.Q_sensible_kW / 1000)})`));
-    rows.push(row(`${sec}: water in, out`, `${fmt(x.T_in, 5)} K, ${fmt(x.T_out, 5)} K${sec === "evaporator" ? ", boiling at Tsat" : ""}`));
-    rows.push(row(`${sec}: gas in, out`, `${fmt(r.gas[sec].T_in, 5)} K, ${fmt(r.gas[sec].T_out, 5)} K`));
-  }
-  rows.push(row("circulation in the drum", "not solved by the engine: drawn as a schematic", "page"));
+  if (!v.exhibit) rows.push(row("balances", lawsSentence(r.laws)));
   return rows;
+}
+/** The readings written beside the boiler's instruments: each a row of the run (MW is the page's kW / 1000). */
+export function boilerTags(s: EquipState): Record<string, string> {
+  const t = (name: string, T: number): string => `${name}\n${fmt(T)} K`;
+  const out: Record<string, string> = {
+    "thermometer-feed": t("feedwater", s.feed!), "thermometer-drum": t("boiling", s.tsat!),
+    "thermometer-steam": t("steam out", s[waterKey("superheater", "out")]!), "thermometer-stack": t("stack gas", s.stack!),
+  };
+  for (const sec of SECTIONS) out[`dial-${sec}`] = `duty\n${fmt(mw(s[dutyKey(sec)]!))} MW`;
+  return out;
 }
 
 // ---- condenser, bench A (pure steam: geometry, U and the film) --------------------------------------------------------
@@ -144,14 +158,20 @@ export function condenserAInstruments(r: Condenser02Row): Instrument[] {
 export function condenserACard(r: Condenser02Row): CardRow[] {
   return [
     row("duty", `${fmt(mw(r.Q_kW))} MW (capacity ${fmt(r.Q_capacity_kW / 1000)} MW)`),
-    row("steam in, out", `${phaseOf(r.vf_in)} (vf ${fmt(r.vf_in)}), ${phaseOf(r.vf_out)} (vf ${fmt(r.vf_out)})`),
-    row("Tsat, T wall, coolant", `${fmt(r.Tsat, 5)} K, ${fmt(r.T_wall, 5)} K, ${fmt(r.coolant_T_K, 5)} K`),
-    row("h condensation, dT film", `${fmt(r.h_condensation)} W/(m2 K), ${fmt(r.dT_film)} K`),
+    row("steam in, out", `${phaseOf(r.vf_in)}, ${phaseOf(r.vf_out)}`),
+    row("steam, wall, coolant", `${fmt(r.Tsat, 5)} K, ${fmt(r.T_wall, 5)} K, ${fmt(r.coolant_T_K, 5)} K`),
+    row("film coefficient", `${fmt(r.h_condensation)} W/(m2 K) across ${fmt(r.dT_film)} K`),
     row("U overall", `${fmt(r.U_overall)} W/(m2 K)`),
-    row("share of R: film, wall, coolant", `${fmt(r.resistance_shares.R_film, 3)}, ${fmt(r.resistance_shares.R_wall, 3)}, ${fmt(r.resistance_shares.R_coolant, 3)}`),
-    row("controlling resistance (code)", String(r.controllingResistanceCode)),
-    row("coolant", "the engine holds the coolant at one temperature; the film's thickness is a drawing", "page"),
+    row("largest resistance (orange bar)", { R_film: "condensing film", R_wall: "tube wall", R_coolant: "coolant side" }[controllingOf(r)]),
+    row("coolant", "held at one temperature in this run"),
   ];
+}
+export function condenserATags(s: EquipState): Record<string, string> {
+  const share = (name: string, x: number): string => `${name}\n${fmt(x, 3)}`;
+  return {
+    "thermometer-coolant": `coolant\n${fmt(s.tcool!)} K`, "thermometer-wall": `wall\n${fmt(s.twall!)} K`, "thermometer-sat": `steam\n${fmt(s.tsat!)} K`,
+    "dial-duty": `duty\n${fmt(mw(s.q!))} MW`, "bar-film": share("film", s.shFilm!), "bar-wall": share("wall", s.shWall!), "bar-coolant": share("coolant", s.shCool!),
+  };
 }
 
 // ---- condenser, bench B (steam with air: main zone, air-cooling zone, hotwell) ---------------------------------------------
@@ -182,18 +202,22 @@ export function condenserBInstruments(r: Condenser03Row): Instrument[] {
 export function condenserBCard(r: Condenser03Row): CardRow[] {
   const s = r.streams;
   return [
-    row("air in the steam", `${fmt(r.air_fraction)} (mole fraction)`),
+    row("air in the steam", `${fmt(r.air_fraction)} by mole, exaggerated to be visible`),
     row("exhaust", `${phaseOf(s.exhaust.vf)}, ${fmt(s.exhaust.T, 5)} K, ${fmt(s.exhaust.F_kmol_s)} kmol/s`),
-    row("main zone: hotwell", `${phaseOf(s.hotwell.vf)}, ${fmt(s.hotwell.T, 5)} K, O2 ${fmt(r.O2_ug_per_kg.hotwell)} ug/kg`),
-    row("main zone: vent", `${phaseOf(s.airVent.vf)}, ${fmt(s.airVent.T, 5)} K, ${fmt(s.airVent.F_kmol_s)} kmol/s`),
-    row("air-cooling zone: out", `${phaseOf(s.ventCold.vf)} (vf ${fmt(s.ventCold.vf, 3)}), ${fmt(s.ventCold.T, 5)} K`),
-    row("air-cooling zone: drain", `${phaseOf(s.drain.vf)}, ${fmt(s.drain.T, 5)} K, O2 ${fmt(r.O2_ug_per_kg.drain)} ug/kg`),
-    row("vent to the vacuum system", `${phaseOf(s.ventOut.vf)}, ${fmt(s.ventOut.T, 5)} K, ${fmt(s.ventOut.F_kmol_s)} kmol/s`),
-    row("duty: main zone, air zone", `${fmt(mw(r.Q_kW.condenser))} MW, ${fmt(mw(r.Q_kW.airCooler))} MW`, "page"),
-    row("air mole fraction of the main-zone vent (haze)", fmt(airMoleFraction(r, "airVent")), "page"),
-    row("steam per mole of air, main zone, vent", `${fmt(r.steam_per_mole_air.airVent ?? NaN)}, ${fmt(r.steam_per_mole_air.ventOut ?? NaN)}`),
-    row("air exaggerated", "1 % of air is chosen to be visible; a tight condenser leaks far less", "page"),
+    row("hotwell water", `${phaseOf(s.hotwell.vf)}, O2 ${fmt(r.O2_ug_per_kg.hotwell)} ug/kg`),
+    row("main-zone vent", `${phaseOf(s.airVent.vf)}, ${fmt(s.airVent.F_kmol_s)} kmol/s`),
+    row("air-cooling zone, out", `${phaseOf(s.ventCold.vf)} (vapour fraction ${fmt(s.ventCold.vf, 3)})`),
+    row("air-cooling zone, drain", `${phaseOf(s.drain.vf)}, O2 ${fmt(r.O2_ug_per_kg.drain)} ug/kg`),
+    row("to the vacuum system", `${phaseOf(s.ventOut.vf)}, ${fmt(s.ventOut.F_kmol_s)} kmol/s`),
+    row("haze: air in the main-zone vent", `${fmt(airMoleFraction(r, "airVent"))} by mole`, "page"),
   ];
+}
+export function condenserBTags(s: EquipState): Record<string, string> {
+  const t = (name: string, T: number): string => `${name}\n${fmt(T)} K`;
+  return {
+    "thermometer-exhaust": t("exhaust", s.tExh!), "thermometer-hotwell": t("hotwell", s.tHot!), "thermometer-vent": t("vent", s.tVent!), "thermometer-cold": t("cold end", s.tCold!),
+    "dial-main": `main zone\n${fmt(mw(s.qMain!))} MW`, "dial-air": `air zone\n${fmt(mw(s.qAir!))} MW`,
+  };
 }
 
 /** The knob values the glass offers (the chapter's own grids, read from the table). */
@@ -233,9 +257,22 @@ export const lawCode = (word: string): number => { const i = (LAW_WORDS as reado
 export const lawWord = (code: number): string => LAW_WORDS[code] ?? "OTHER";
 
 export const DEA_BANNER =
-  "States computed by the engine (a recorded run of deaerator01_single_stage): the temperature, the vent flow, the mole fractions of the three gases and, by the generator's division, the residual in ug/kg.  The dome, the trays, the droplets, the sizes, the water level and the plume are a drawing, not to scale; the engine solves ONE equilibrium stage.";
-export function deaeratorBanner(): string {
-  return `${DEA_BANNER}  Tints are logarithmic over the recorded runs: the water, from ${Number(DO_RANGE.lo.toPrecision(3))} to ${Number(DO_RANGE.hi.toPrecision(3))} ug/kg of oxygen; the plume, from ${Number(VENT_O2_RANGE.lo.toPrecision(3))} to ${Number(VENT_O2_RANGE.hi.toPrecision(3))} of oxygen by mole.`;
+  "The temperature, the vent and the gas contents are computed by the engine as ONE equilibrium stage (a recorded run of deaerator01_single_stage).  The dome, trays, spray, plume, levels and sizes are a drawing, not to scale.";
+/** The two log colour bars over the recorded runs: the water and the gas above it. */
+export function deaeratorScales(): TintScale[] {
+  const n = (x: number): string => String(Number(x.toPrecision(3)));
+  return [
+    { label: "water tint: dissolved O2 (log)", lo: n(DO_RANGE.lo), hi: `${n(DO_RANGE.hi)} ug/kg` },
+    { label: "dome and vent tint: O2 by mole (log)", lo: n(VENT_O2_RANGE.lo), hi: n(VENT_O2_RANGE.hi) },
+  ];
+}
+export function deaeratorTags(s: EquipState): Record<string, string> {
+  const out: Record<string, string> = {
+    "thermometer-mix": `mixture\n${fmt(s.tMix!)} K`, "dial-vent": `vent\n${fmt(s.vent!)} kmol/h`,
+    "bar-residual": `O2 left (log)\n${fmt(s.doO2!)} ug/kg`, "tag-vent-o2": `O2 in the vent\n${s.ventO2!.toExponential(2)}`,
+  };
+  for (const g of GASES) out[`bar-yx-${g}`] = `${g} y/x (log)\n${s[`yx${g}`]!.toExponential(2)}`;
+  return out;
 }
 
 export function deaeratorRowFor(steam: number): DeaeratorRow | null {
@@ -259,19 +296,14 @@ export function deaeratorInstruments(r: DeaeratorRow): Instrument[] {
   return out;
 }
 export function deaeratorCard(r: DeaeratorRow): CardRow[] {
-  const rows: CardRow[] = [
-    row("steam fed (the run's input)", `${fmt(r.steam_kmol_h)} kmol/h`),
-    row("mixture", `${fmt(r.T_K, 6)} K, vapour fraction ${fmt(r.V_over_F)}`),
-    row("vent", `${fmt(r.vent_kmol_h)} kmol/h; ${fmt(ventOverSteam(r), 3)} of the steam fed (page: vent over steam)`),
+  const left = (g: Gas): string => `${fmt(r.residual_ug_per_kg[g])} ug/kg`;
+  return [
+    row("steam fed, vent", `${fmt(r.steam_kmol_h)} kmol/h, ${fmt(r.vent_kmol_h)} kmol/h`),
+    row("water leaves at", `${fmt(r.T_K, 6)} K`),
+    row("oxygen left in the water", left("O2"), "page"),
+    row("N2, CO2 left", `${left("N2")}, ${left("CO2")}`, "page"),
+    row("y/x: gas in the vent over gas in the water", "the larger, the easier the gas leaves", "page"),
+    row("balances", lawsSentence(r.laws)),
+    ...(r.laws.energy === "NOT_JUDGED" ? [row("energy", "the case declares no heat duty")] : []),
   ];
-  for (const g of GASES) {
-    rows.push(row(`${g}: vent, water (mole fraction)`, `${fmt(r.vent_composition[g]!, 4)}, ${fmt(r.deaerated_composition[g]!, 4)}`));
-    rows.push(row(`${g}: y over x (page), residual`, `${fmt(distribution(r, g), 4)}, ${fmt(r.residual_ug_per_kg[g], 4)} ug/kg (generator's division)`, "page"));
-  }
-  rows.push(row("residual x vent, O2, N2, CO2", GASES.map((g) => fmt(r.residual_x_vent[g], 4)).join(", "), "page"));
-  rows.push(row("laws", Object.entries(r.laws).map(([k, x]) => `${k} ${x}`).join(", ")));
-  if (r.laws.energy === "NOT_JUDGED") rows.push(row("energy", "NOT_JUDGED: the case declares no duty, so the engine does not judge the energy balance", "page"));
-  rows.push(row("trays and droplets", "one equilibrium stage in the engine; the trays and the spray are a drawing", "page"));
-  rows.push(row("Henry advisory", "the engine's log may print advisories for iterates above the oxygen record's window (request E7); the scene does not show them", "page"));
-  return rows;
 }
