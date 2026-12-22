@@ -193,6 +193,10 @@ describe("the flowsheet canvas zooms out to the whole flowsheet (C102)", () => {
       "steady/optimisation/optim11_mads_parallel_recycle",
       "steady/power/combined01_brayton_rankine",
       //  the intercooled air compressor scaled to 100 kg/s of air (C1004)
+      //  the measured ammonia converter: three beds with their exchangers in one long row (2026-12, lot 46)
+      "steady/reactors/ammoniaConverter01_industrial",
+      "steady/reactors/ammoniaConverter02_activity",
+      "steady/reactors/ammoniaConverter03_equilibrium",
       "steady/rotating/stages02_air_compressor_intercooled",
     ]);
   });

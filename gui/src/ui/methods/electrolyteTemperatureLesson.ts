@@ -35,8 +35,8 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 export const ET_CITATIONS: readonly { file: string; line: number; contains: string }[] = [
   { file: "src/thermo/electrolyte/PitzerSingleSalt.H", line: 72, contains: "tCorrelationForm linearSlopes" },
   { file: "src/thermo/electrolyte/PitzerHMW.cpp", line: 412, contains: '(above ? "ABOVE" : "BELOW")' },
-  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1442, contains: "log10 K(T) = log10 K(25C) + dH/(R ln10)" },
-  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1464, contains: "logK25 + (analyticLogK(kt.a, T) - analyticLogK(kt.a, 298.15))" },
+  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1584, contains: "log10 K(T) = log10 K(25C) + dH/(R ln10)" },
+  { file: "src/thermo/electrolyte/SpeciationSolver.cpp", line: 1606, contains: "logK25 + (analyticLogK(kt.a, T) - analyticLogK(kt.a, 298.15))" },
   { file: "src/propertyOps/AqueousIonActivity.H", line: 48, contains: "validation { dataset" },
 ];
 
