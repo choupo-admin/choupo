@@ -436,7 +436,7 @@ export function FeedStageTool(): JSX.Element {
         </Table>
       </Wide>
       <Text size="xs" c="dimmed">
-        Recorded run: <code>bin/curate/c560_feed_stage_table.py</code> edits <code>nStages</code>,{" "}
+        Recorded run: a script edits <code>nStages</code>,{" "}
         <code>feedStage</code> and the two targets in copies of{" "}
         <code>tutorials/steady/distillation/column21_design_curve_ethanol_water</code> and runs{" "}
         <code>choupoSolve</code> on each; that case reproduces any row. Only the stages the engine

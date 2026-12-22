@@ -63,7 +63,7 @@ const Stages3D = lazy(() => import("./experiments/stages3d/Stages3D.js"));
 
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "recorded table" });
 const engineMark = (c: string, note: string): JSX.Element => <OriginMark of="engine" run={recorded(c)} note={note} />;
-const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note="the page's arithmetic on rows of the table" />;
+const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note={"worked out on this page from the computed values"} />;
 
 export interface Knobs { machine: Machine; n: number; eta: number; intercooled: boolean }
 export const DEFAULT_KNOBS: Knobs = { machine: "compressor", n: SWEEP_COUNT, eta: BASE_ETA, intercooled: false };
@@ -88,12 +88,12 @@ function KnobBar({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element
             onChange={(v) => set({ ...k, machine: v as Machine, intercooled: v === "turbine" ? false : k.intercooled })} />
         </Box>
         <Box>
-          <Text size="xs" c="dimmed">number of stages (recorded runs)</Text>
+          <Text size="xs" c="dimmed">number of stages (computed cases)</Text>
           <SegmentedControl size="xs" value={String(k.n)} data={COUNTS.map((n) => ({ value: String(n), label: String(n) }))}
             onChange={(v) => set({ ...k, n: Number(v), eta: BASE_ETA })} />
         </Box>
         <Box>
-          <Text size="xs" c="dimmed">stage efficiency (recorded at this count: {free ? "yes" : "base value only"})</Text>
+          <Text size="xs" c="dimmed">stage efficiency (computed at this count: {free ? "yes" : "base value only"})</Text>
           <SegmentedControl size="xs" value={String(free ? k.eta : BASE_ETA)} disabled={!free}
             data={ETA_SWEEP.map((e) => ({ value: String(e), label: e.toFixed(2) }))} onChange={(v) => set({ ...k, eta: Number(v) })} />
         </Box>
@@ -143,7 +143,7 @@ export function StageStrip({ run, machine }: { run: RunRow; machine: Machine }):
           </g>
         ))}
       </svg>
-      <Text size="xs" c="dimmed">schematic: the states are the engine's; the blades are not drawn</Text>
+      <Text size="xs" c="dimmed">Sketch: the states are computed; the blades are not drawn.</Text>
     </Box>
   );
 }
@@ -156,7 +156,7 @@ function StripCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Eleme
   return (
     <Box p="xs" style={CARD} data-card="strip">
       <Title order={5}>Example 1. The stages of one machine, with pressure and temperature at each station</Title>
-      {engineMark(caseOf(k.machine, cooled), "P and T of every station are stream rows of a recorded run of the case; a recorded run, not a live one")}
+      {engineMark(caseOf(k.machine, cooled), "pressure and temperature of each station, from one stored run of the case")}
       <KnobBar k={k} set={set} />
       {run && (
         <Suspense fallback={null}>
@@ -164,12 +164,12 @@ function StripCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Eleme
             onPick={setPicked} fallback={null} />
         </Suspense>
       )}
-      {run ? <StageStrip run={run} machine={k.machine} /> : <Text size="sm">no recorded run at this position of the knobs</Text>}
+      {run ? <StageStrip run={run} machine={k.machine} /> : <Text size="sm">no computed case for this position of the controls</Text>}
       {run && (
         <Box style={SCROLL}>
           <Table withTableBorder withColumnBorders fz="xs" data-table="stations">
             <Table.Thead><Table.Tr>
-              <Table.Th>station</Table.Th><Table.Th>P, bar (page: Pa / 1e5)</Table.Th><Table.Th>T, K (engine)</Table.Th>
+              <Table.Th>station</Table.Th><Table.Th>P, bar (Pa / 1e5)</Table.Th><Table.Th>T, K</Table.Th>
             </Table.Tr></Table.Thead>
             <Table.Tbody>
               {stationsOf(run).map((s) => (
@@ -219,12 +219,12 @@ function HsCard({ k }: { k: Knobs }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="hs">
       <Title order={5}>Example 2. The path of the gas, enthalpy against entropy</Title>
-      {engineMark(caseOf(k.machine, cooled), "h and s of every station: the stream enthalpy and the second-law ledger's entropy, per kilogram (one division, in the generator)")}
-      {run ? <HsFigure run={run} /> : <Text size="sm">no recorded run at this position of the knobs</Text>}
+      {engineMark(caseOf(k.machine, cooled), "enthalpy and entropy of each station, per kilogram")}
+      {run ? <HsFigure run={run} /> : <Text size="sm">no computed case for this position of the controls</Text>}
       {run && (
         <Box style={SCROLL}>
           <Table withTableBorder withColumnBorders fz="xs" data-table="hs">
-            <Table.Thead><Table.Tr><Table.Th>station</Table.Th><Table.Th>h, kJ/kg (engine)</Table.Th><Table.Th>s, kJ/(kg K) (engine)</Table.Th></Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>station</Table.Th><Table.Th>h, kJ/kg</Table.Th><Table.Th>s, kJ/(kg K)</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>
               {stationsOf(run).map((s) => (
                 <Table.Tr key={s.stream}><Table.Td>{s.stream}</Table.Td><Table.Td>{g4(s.h_kJ_per_kg)}</Table.Td><Table.Td>{g4(s.s_kJ_per_kgK)}</Table.Td></Table.Tr>
@@ -243,8 +243,8 @@ function CountCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="count">
       <Title order={5}>Example 4. The same machine in more stages</Title>
-      {engineMark("stages01_air_compressor_chain", "overall efficiency: a quotient of two rows of ONE recorded run (the whole-machine isentropic unit and the chain), made in the generator")}
-      <Text size="sm" data-sweep-title="">Stage efficiency {BASE_ETA.toFixed(2)}, overall ratio {CONSTANTS.overall_ratio}, against the number of stages; the last columns are the sum of the stage isentropic works over the whole machine's own (a row of the table).</Text>
+      {engineMark("stages01_air_compressor_chain", "overall efficiency: the whole-machine isentropic work compared with the work of the chain, from one run")}
+      <Text size="sm" data-sweep-title="">Stage efficiency {BASE_ETA.toFixed(2)}, overall ratio {CONSTANTS.overall_ratio}, against the number of stages; the last columns are the sum of the isentropic works of the stages over that of the whole machine.</Text>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="by-count">
           <Table.Thead><Table.Tr>
@@ -269,8 +269,8 @@ function EfficiencyCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="efficiency">
       <Title order={5}>Example 3. The efficiency of the whole machine against the efficiency of its stage</Title>
-      {engineMark("stages01_air_compressor_chain", "overall efficiency of the recorded four-stage runs: a quotient of two rows of one run")}
-      <Text size="sm">Four stages at each stage efficiency of the recorded sweep:</Text>
+      {engineMark("stages01_air_compressor_chain", "overall efficiency of the four-stage cases: isentropic machine compared with the chain")}
+      <Text size="sm">Four stages at each stage efficiency computed:</Text>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="by-eta">
           <Table.Thead><Table.Tr><Table.Th>stage efficiency</Table.Th><Table.Th>compressor: overall</Table.Th><Table.Th>turbine: overall</Table.Th></Table.Tr></Table.Thead>
@@ -295,15 +295,15 @@ function ChainTable({ run, id, title }: { run: RunRow; id: string; title: string
       <Text size="sm" fw={600}>{title}</Text>
       <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
         <Table.Thead><Table.Tr>
-          <Table.Th>stage</Table.Th><Table.Th>ratio (engine)</Table.Th><Table.Th>shaft work, MW (engine, kW / 1000)</Table.Th><Table.Th>share of the chain (page)</Table.Th>
+          <Table.Th>stage</Table.Th><Table.Th>ratio</Table.Th><Table.Th>shaft work, MW (kW / 1000)</Table.Th><Table.Th>share of the chain</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>
           {run.stages.map((s, i) => (
             <Table.Tr key={s.stage}><Table.Td>{s.stage}</Table.Td><Table.Td>{g4(s.ratio)}</Table.Td><Table.Td>{mw(s.W_shaft_kW)}</Table.Td><Table.Td>{g3(shares[i])}</Table.Td></Table.Tr>
           ))}
-          <Table.Tr data-row="total"><Table.Td>chain total (page: sum of the rows)</Table.Td><Table.Td /><Table.Td>{mw(chainWorkKW(run.stages))}</Table.Td><Table.Td /></Table.Tr>
-          <Table.Tr><Table.Td>cooler duty, MW (engine, kW / 1000)</Table.Td><Table.Td /><Table.Td>{mw(run.chain.cooler_Q_kW)}</Table.Td><Table.Td /></Table.Tr>
-          <Table.Tr><Table.Td>the engine's energy residual of the case, kW (engine)</Table.Td><Table.Td /><Table.Td>{g3(run.chain.engine_energy_residual_kW)}</Table.Td><Table.Td /></Table.Tr>
+          <Table.Tr data-row="total"><Table.Td>total of the stages</Table.Td><Table.Td /><Table.Td>{mw(chainWorkKW(run.stages))}</Table.Td><Table.Td /></Table.Tr>
+          <Table.Tr><Table.Td>cooler duty, MW (kW / 1000)</Table.Td><Table.Td /><Table.Td>{mw(run.chain.cooler_Q_kW)}</Table.Td><Table.Td /></Table.Tr>
+          <Table.Tr><Table.Td>error in the energy balance of the case, kW</Table.Td><Table.Td /><Table.Td>{g3(run.chain.engine_energy_residual_kW)}</Table.Td><Table.Td /></Table.Tr>
         </Table.Tbody>
       </Table>
     </Box>
@@ -316,13 +316,13 @@ function WorkCard({ k }: { k: Knobs }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="work">
       <Title order={5}>Example 5. Where the work of the compressor goes, with and without cooling between the stages</Title>
-      {engineMark("stages01_air_compressor_chain", "W_shaft_kW of each stage: unit rows of the recorded run")}
+      {engineMark("stages01_air_compressor_chain", "shaft work of each stage")}
       {engineMark("stages02_air_compressor_intercooled", "the same chain with a cooler after each stage but the last, to the feed temperature")}
-      {pageMark("share = W_k / sum of the stage rows; saving = 1 - W_cooled / W_plain")}
+      {pageMark("share = work of a stage / sum over the stages; saving = 1 - work with cooling / work without")}
       <Text size="xs" c="dimmed" data-knob-scope="">The tables follow the number of stages of the strip above ({n}).</Text>
       <ChainTable run={plain} id="work-plain" title="Without cooling" />
       <ChainTable run={cooled} id="work-cooled" title="With cooling between the stages" />
-      <Text size="sm" data-saving="">Work removed by the cooling at {n} stages (page): {saving === null ? "—" : g3(saving)} of the plain chain's.  Last stage over first, plain chain (page): {g3(lastOverFirst(plain))}; cooled chain (page): {g3(lastOverFirst(cooled))}.</Text>
+      <Text size="sm" data-saving="">Work removed by the cooling at {n} stages: {saving === null ? "—" : g3(saving)} of the plain chain's.  Last stage over first, plain chain: {g3(lastOverFirst(plain))}; cooled chain: {g3(lastOverFirst(cooled))}.</Text>
     </Box>
   );
 }
@@ -334,13 +334,13 @@ function OptimumCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="optimum">
       <Title order={5}>Example 6. The interstage pressure of two cooled stages</Title>
-      {engineMark("stages02_air_compressor_intercooled", "work of the two-stage chain at each interstage pressure of the recorded sweep (sum of the two stage rows)")}
+      {engineMark("stages02_air_compressor_intercooled", "work of the two-stage compressor at each interstage pressure (sum of the two stages)")}
       {pageMark("geometric mean = sqrt(P_in P_out)")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="sweep">
           <Table.Thead><Table.Tr>
-            <Table.Th>interstage pressure, bar</Table.Th><Table.Th>ratio of stage 1 (engine)</Table.Th><Table.Th>ratio of stage 2 (engine)</Table.Th>
-            <Table.Th>chain work, MW (page: sum of the two rows)</Table.Th><Table.Th>cooler duty, MW (engine, kW / 1000)</Table.Th>
+            <Table.Th>interstage pressure, bar</Table.Th><Table.Th>ratio of stage 1</Table.Th><Table.Th>ratio of stage 2</Table.Th>
+            <Table.Th>work of the two stages, MW</Table.Th><Table.Th>cooler duty, MW (kW / 1000)</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {rows.map((r) => (
@@ -352,7 +352,7 @@ function OptimumCard(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" data-optimum="">Least work in the sweep, at {sweepOptimumBar()} bar; geometric mean of the end pressures (page): {g4(geometricMeanBar())} bar.</Text>
+      <Text size="sm" data-optimum="">Least work in the sweep, at {sweepOptimumBar()} bar; geometric mean of the end pressures: {g4(geometricMeanBar())} bar.</Text>
     </Box>
   );
 }
@@ -364,18 +364,18 @@ function Problems(): JSX.Element {
   const P: { id: string; statement: string; solution: JSX.Element }[] = [
     { id: "p1",
       statement: "Two compressor stages take the gas from the feed pressure to the outlet pressure of the sweep, with the gas cooled to the feed temperature between them.  Which interstage pressure should be chosen, and by how much does the work of the chain grow at each end of the sweep?",
-      solution: <>The two stages do the same work when they take the same pressure ratio, and each ratio is then the square root of the overall one: the geometric mean of the end pressures is {g4(a.geometricBar)} bar (page).  The sweep's least row sits at {a.optimumBar} bar, at {mw(a.optimumKW)} MW, with the ratios {g4(a.ratiosAtOptimum[0])} and {g4(a.ratiosAtOptimum[1])} (engine); at {a.lowBar} bar the chain takes {g3(a.lowOverOptimum)} times that work and at {a.highBar} bar {g3(a.highOverOptimum)} times (page: quotients of two rows).  Cooled to the same inlet temperature, one stage's work grows with its ratio faster than the other's falls, so the sum is least where the two are equal; the work of the two stages {a.stageWorksEqual ? "is equal" : "differs"} in the two-stage row of the intercooled chain.</> },
+      solution: <>The two stages do the same work when they take the same pressure ratio, and each ratio is then the square root of the overall one: the geometric mean of the end pressures is {g4(a.geometricBar)} bar.  The least work computed is at {a.optimumBar} bar, at {mw(a.optimumKW)} MW, with the ratios {g4(a.ratiosAtOptimum[0])} and {g4(a.ratiosAtOptimum[1])}; at {a.lowBar} bar the chain takes {g3(a.lowOverOptimum)} times that work and at {a.highBar} bar {g3(a.highOverOptimum)} times. Cooled to the same inlet temperature, one stage's work grows with its ratio faster than the other's falls, so the sum is least where the two are equal; the work of the two stages {a.stageWorksEqual ? "is equal" : "differs"} in the two-stage row of the cooled chain.</> },
     { id: "p2",
       statement: "Four stages of one efficiency compress the gas over the overall ratio of the chapter.  How much more shaft work does the chain need than one isentropic machine, and how much less does the four-stage turbine deliver than its isentropic machine?  Relate each to the overall efficiency.",
-      solution: <>The compressor chain takes {mw(m.compressorChainKW)} MW against {mw(m.compressorWholeKW)} MW for the isentropic machine (engine rows of one run): {mw(m.compressorExcessKW)} MW more (page), and the quotient is the overall efficiency {g4(m.compressorEta)}.  The turbine chain delivers {mw(m.turbineChainKW)} MW against {mw(m.turbineWholeKW)} MW: {mw(m.turbineShortfallKW)} MW less (page), an overall efficiency of {g4(m.turbineEta)}.  The compressor needs more than the ideal and the turbine delivers less, as any real machine does; the overall efficiency of the compressor is lower than the stage's because the heat of each stage is paid for again, and that of the turbine is higher because the heat of each stage is partly recovered.</> },
+      solution: <>The compressor chain takes {mw(m.compressorChainKW)} MW against {mw(m.compressorWholeKW)} MW for the isentropic machine: {mw(m.compressorExcessKW)} MW more, and the quotient is the overall efficiency {g4(m.compressorEta)}.  The turbine chain delivers {mw(m.turbineChainKW)} MW against {mw(m.turbineWholeKW)} MW: {mw(m.turbineShortfallKW)} MW less, an overall efficiency of {g4(m.turbineEta)}.  The compressor needs more than the ideal and the turbine delivers less, as any real machine does; the overall efficiency of the compressor is lower than the stage's because the heat of each stage is paid for again, and that of the turbine is higher because the heat of each stage is partly recovered.</> },
     { id: "p3",
-      statement: "The same machine is split from four stages into the largest count recorded.  By how much does the overall efficiency of the compressor change, and by how much that of the turbine?  What does the direction say about the stage count?",
-      solution: <>Between {c.n1} and {c.n2} stages the compressor's overall efficiency goes from {g4(c.compressorEta1)} to {g4(c.compressorEta2)}, a fall of {g3(c.compressorStep)}, and the turbine's from {g4(c.turbineEta1)} to {g4(c.turbineEta2)}, a rise of {g3(c.turbineStep)} (page: differences of table rows).  More stages make the compressor worse and the turbine better at the same stage efficiency, so a count is chosen by what each stage costs and what the pressure ratio of one stage allows, not by the efficiency of the machine alone; the aerodynamic limit on one stage's ratio is outside the chapter.</> },
+      statement: "The same machine is split from four stages into the largest number computed.  By how much does the overall efficiency of the compressor change, and by how much that of the turbine?  What does the direction say about the stage count?",
+      solution: <>Between {c.n1} and {c.n2} stages the compressor's overall efficiency goes from {g4(c.compressorEta1)} to {g4(c.compressorEta2)}, a fall of {g3(c.compressorStep)}, and the turbine's from {g4(c.turbineEta1)} to {g4(c.turbineEta2)}, a rise of {g3(c.turbineStep)} (differences from the table).  More stages make the compressor worse and the turbine better at the same stage efficiency, so a count is chosen by what each stage costs and what the pressure ratio of one stage allows, not by the efficiency of the machine alone; the aerodynamic limit on one stage's ratio is outside the chapter.</> },
   ];
   return (
     <Box p="xs" style={CARD} data-card="problems">
       <Title order={5}>Open problems, with worked solutions</Title>
-      {pageMark("quotients and differences of rows of the recorded table; the working of each problem is in the solution")}
+      {pageMark("ratios and differences of the computed values; each solution shows the working")}
       {P.map((p) => (
         <Box key={p.id} mt="xs" data-problem={p.id}>
           <Text size="sm">{p.statement}</Text>
@@ -392,14 +392,14 @@ const eta0 = BASE_ETA.toFixed(2);
 export const PREDICTIONS: readonly Prediction[] = [
   { id: "ms-a", q: `Four stages, each of efficiency ${eta0}, over one overall ratio.  How do the compressor and the turbine compare with their stage?`,
     options: ["the compressor is below the stage and the turbine above", "the compressor is above the stage and the turbine below", "both are below", "both are above", "both equal the stage"],
-    observed: stageVersusMachine(), why: "Both overall efficiencies are rows of the table, each a quotient of two rows of the same run." },
+    observed: stageVersusMachine(), why: "Each overall efficiency compares the chain with one isentropic machine in the same run." },
   { id: "ms-b", q: "As the same machine is split into more stages, what does the overall efficiency of the compressor do?",
-    options: ["it falls", "it rises", "it does not move"], observed: countTrend(), why: "First against last recorded stage count." },
+    options: ["it falls", "it rises", "it does not move"], observed: countTrend(), why: "Compare the fewest and the most stages computed." },
   { id: "ms-c", q: "In the compressor without cooling, how does the work of the last stage compare with the work of the first?",
-    options: ["the last stage takes more", "the same", "the last stage takes less"], observed: plainLastStage(), why: "A quotient of two stage rows of one run." },
+    options: ["the last stage takes more", "the same", "the last stage takes less"], observed: plainLastStage(), why: "Compare the work of the last and first stages." },
   { id: "ms-d", q: "Two compressor stages with cooling between them, the interstage pressure swept: where is the work of the chain least?",
     options: ["at the low end of the sweep", "at the geometric mean of the end pressures", "at the high end of the sweep"], observed: optimumPosition(),
-    why: "The sweep's least row against the geometric mean of the end pressures." },
+    why: "Compare the least work in the table with the geometric mean of the end pressures." },
 ];
 
 export function machineBlocks(parts: Record<"strip" | "hs" | "efficiency" | "count" | "work" | "optimum" | "problems", React.ReactNode>): LessonBlock[] {
@@ -427,7 +427,7 @@ export function MachineStagesTool({ initial }: { initial?: Partial<Knobs> } = {}
           Four stages of efficiency {eta0}: the compressor as a whole reaches {g4(overallEta(recordedRun("compressor", SWEEP_COUNT)!))},
           the turbine {g4(overallEta(recordedRun("turbine", SWEEP_COUNT)!))}.
         </Text>
-        {engineMark("stages01_air_compressor_chain", "overall efficiencies of the recorded four-stage runs")}
+        {engineMark("stages01_air_compressor_chain", "overall efficiencies of the four-stage cases")}
       </Group>
     ),
     steps: MACHINE_STEPS,

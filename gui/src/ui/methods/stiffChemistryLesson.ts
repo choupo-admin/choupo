@@ -464,7 +464,7 @@ export const SC_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "Profiling and verification of a speed-up",
     body: "A speed-up is established by three measurements: a profile that locates the time before any code changes, a byte comparison of every output of every shipped case before and after each change, and a timing of like against like (integration only, then whole process). The sequence of 2026-11-22 below is the record of those steps for the 52-species mechanism.",
-    note: "In the engine: the profile was taken with callgrind; the verification compared 666 cases and 44 091 files with 0 moved (docs/reviews/2026-11-22-fair-timing).",
+    note: "In the engine: the profile was taken with callgrind; the verification compared 666 cases and 44 091 files with 0 moved.",
   },
 ];
 
@@ -620,12 +620,12 @@ export const SC_QUIZ: readonly QuizQuestion[] = [
 
 /** Each recorded table names the case it was recorded on and the record it is read from (the engine commit where the record names one). */
 export const RECORDED = {
-  nox03Fair: { case: "batch/combustion/nox03_millerbowman_large", commit: "41506dbbb, docs/reviews/2026-11-22-fair-timing" },
-  nox03Seulex: { case: "batch/combustion/nox03_millerbowman_large", commit: "docs/reviews/2026-11-22-seulex" },
-  nox03Sparse: { case: "batch/combustion/nox03_millerbowman_large", commit: "docs/reviews/2026-11-22-sparselu-speed" },
-  nox03Rhs: { case: "batch/combustion/nox03_millerbowman_large", commit: "docs/reviews/2026-11-22-rhs-speed" },
-  nox02Fair: { case: "batch/combustion/nox02_millerbowman_denox", commit: "41506dbbb, docs/reviews/2026-11-22-fair-timing" },
-  nox03Dense: { case: "batch/combustion/nox03_millerbowman_large", commit: "docs/reviews/2026-11-22-dense-output" },
+  nox03Fair: { case: "batch/combustion/nox03_millerbowman_large", commit: "41506dbbb" },
+  nox03Seulex: { case: "batch/combustion/nox03_millerbowman_large", commit: "recorded 2026-11-22" },
+  nox03Sparse: { case: "batch/combustion/nox03_millerbowman_large", commit: "recorded 2026-11-22" },
+  nox03Rhs: { case: "batch/combustion/nox03_millerbowman_large", commit: "recorded 2026-11-22" },
+  nox02Fair: { case: "batch/combustion/nox02_millerbowman_denox", commit: "41506dbbb" },
+  nox03Dense: { case: "batch/combustion/nox03_millerbowman_large", commit: "recorded 2026-11-22" },
   ignition: { case: "batch/combustion/ignition01_h2o2", commit: "recorded 2026-11-22 from the shipped ignition01 cases" },
 } as const;
 

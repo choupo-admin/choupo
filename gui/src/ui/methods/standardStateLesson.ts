@@ -433,7 +433,7 @@ export const STANDARD_STATE_LIMITS: readonly LessonLimit[] = [
   {
     id: "reference-is-an-implementation",
     title: "Reference values",
-    body: "The reference values were re-computed with CoolProp 8.0.0 (bin/curate/reference_h2_enthalpy.py) "
+    body: "The reference values were re-computed with CoolProp 8.0.0 "
       + "from the equation of Leachman et al. (2009), not read from the paper's own tables, and they carry "
       + "CoolProp's default reference state for hydrogen.  Both sets are therefore shifted to a common zero "
       + "before they are drawn, and only differences are compared.",

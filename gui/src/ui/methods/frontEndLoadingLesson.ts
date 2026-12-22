@@ -249,7 +249,7 @@ export const FEL_LIMITS: readonly LessonLimit[] = [
   {
     id: "provenance",
     title: "Provenance of the quotations",
-    body: "The passages of AACE 18R-97 are quoted from the research record docs/design/how-a-process-design-is-staged.md, which transcribes them from the "
+    body: "The passages of AACE 18R-97 are quoted from a research note of this project, which transcribes them from the "
       + "2005 and 2020 revisions; the textbook chapter cited for the classes is named by chapter, and its equations are not reproduced.",
   },
 ];

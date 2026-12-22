@@ -555,7 +555,7 @@ export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: s
     title: "Recorded run",
     body: "Each point of the design curve is a designSpec of about twenty rigorous "
       + "solves, so the chapter reads a table the engine wrote once "
-      + "(bin/curate/c501_column_design_table.py). The specification of the record is "
+      + "and the page shows it. The specification of the record is "
       + "fixed; the case column21_design_curve_ethanol_water reproduces any point.",
   },
   {

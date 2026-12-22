@@ -247,7 +247,7 @@ export const LEDGER_META = [
       + "same $(T, P)$ as the ideal-gas lines, which is what lets the lines "
       + "be added: PC-SAFT computes its residual at $(T, \\rho)$ and converts "
       + "it with $+R\\ln Z$ ($P = Z\\rho R T$), a term omitted until "
-      + "2026-10-25 (docs/design/entropy-glass-box-trace.md §6); "
+      + "2026-10-25; "
       + "check_departure_convention holds all three equations of state to "
       + "$(\\partial H^{\\mathrm{R}}/\\partial T)_P = T(\\partial s^{\\mathrm{R}}/\\partial T)_P$ and "
       + "$(\\partial G^{\\mathrm{R}}/\\partial P)_T = v - RT/P$.",
@@ -835,10 +835,6 @@ export function WhatIsEntropyTool(): JSX.Element {
           <Text size="sm" key={q} mb={4}>· <Md s={q} /></Text>
         ))}
       </Box>
-      <Text size="xs" c={INK}>
-        The engine trace behind this chapter, each claim at its file:
-        docs/design/entropy-glass-box-trace.md.
-      </Text>
     </Stack>
   );
 

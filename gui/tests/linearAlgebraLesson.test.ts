@@ -265,7 +265,7 @@ describe("the plain-words parts (C652)", () => {
     for (const id of ["jacobian-hessian-top", "jacobian-hessian-end", "jacobian-hessian-top6", "jacobian-hessian-end6", "cheating-top", "cheating-end"])
       expect(html, id).toContain(`data-four-sentences="${id}"`);
     for (const l of [...BOX_JACOBIAN_HESSIAN, ...BOX_CHEATING]) expect(html).toContain(l.replace(/&/g, "&amp;"));
-    expect(BOX_CHEATING[3]).toContain("C653");
+    expect(BOX_CHEATING[3]).toContain("does not do the last check");
   });
   it("the twelve plain figures are all placed", () => {
     for (const id of ["newton-tangent-1d", "jacobian-grid-band", "jacobian-grid-murphree", "fog-hillside", "narrow-wide-valley",

@@ -286,7 +286,7 @@ describe("(7) the page", () => {
   const page = (): string => renderToStaticMarkup(createElement(MantineProvider, null, createElement(OriginWordsProvider, { value: "words" }, createElement(GlobalOptimisationTool))));
   it("draws every table and the label of the relaxation", () => {
     for (const t of ["instance", "optima", "stopped", "carrier", "envelope", "relaxation", "tree", "statements", "problems"]) expect(page()).toContain(`data-card="${t}"`);
-    expect(page()).toMatch(/not an engine run/i);
+    expect(page()).toMatch(/worked out on this page/i);
   });
   it("is a live chapter with the Theory anchor and two origins", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "global-optimisation")!;

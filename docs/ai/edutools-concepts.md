@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 319 concepts, each with one home section, and 1588 links to them from the prose of 169 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 319 concepts, each with one home section, and 1592 links to them from the prose of 169 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -19,7 +19,7 @@ There are 319 concepts, each with one home section, and 1588 links to them from 
 | Surface condenser (`surface-condenser`) | - | `steam-cycle-equipment`: The surface condenser and its three resistances (`step=the-surface-condenser-and-its-three-resistances`) | 0 chapters |
 | Air blanketing (`air-blanketing`) | - | `steam-cycle-equipment`: Air in the steam and the air-cooling zone (`step=air-in-the-steam-and-the-air-cooling-zone`) | 0 chapters |
 | Hotwell (`hotwell`) | - | `steam-cycle-equipment`: The oxygen the condensate takes with it (`step=the-oxygen-the-condensate-takes-with-it`) | 0 chapters |
-| Deaerator (`deaerator`) | deaeration | `steam-cycle-equipment`: Why oxygen must leave, and Henry's law on the deaerator's own rows (`step=why-oxygen-must-leave-and-henry-s-law-on-the-deaerator-s-own-rows`) | 1 chapters |
+| Deaerator (`deaerator`) | deaeration | `steam-cycle-equipment`: Why oxygen must leave, and Henry's law in the deaerator (`step=why-oxygen-must-leave-and-henry-s-law-in-the-deaerator`) | 1 chapters |
 | Deaerator vent (`deaerator-vent`) | - | `steam-cycle-equipment`: The flash and the vent: what the vent buys (`step=the-flash-and-the-vent-what-the-vent-buys`) | 0 chapters |
 | Fixed-load operation (`fixed-load-operation`) | fixed-load operations, fixed contaminant load | `water-network`: A water-using operation with a fixed load (`step=a-water-using-operation-with-a-fixed-load`) | 0 chapters |
 | Water pinch (`water-pinch`) | freshwater target, fresh-water target, limiting composite | `water-network`: The least fresh water: concentration intervals and the pinch (`step=the-least-fresh-water-concentration-intervals-and-the-pinch`) | 0 chapters |
@@ -173,7 +173,7 @@ There are 319 concepts, each with one home section, and 1588 links to them from 
 | Production capacity (`production-capacity`) | - | `product-to-investment`: The product, the capacity and the time on stream (`step=the-product-the-capacity-and-the-time-on-stream`) | 1 chapters |
 | Economic potential (`economic-potential`) | - | `product-to-investment`: Input-output structure and the economic potential (`step=input-output-structure-and-the-economic-potential`) | 2 chapters |
 | Hierarchy of decisions (`decision-hierarchy`) | decision hierarchy | `product-to-investment`: The hierarchy of decisions (`step=the-hierarchy-of-decisions`) | 0 chapters |
-| Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 48 chapters |
+| Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 47 chapters |
 | Initial estimate (`initial-estimate`) | initial estimates, initial guess, starting value, first estimate | `equations-to-result`: One unknown, solved by iteration (`step=one-unknown-solved-by-iteration`) | 6 chapters |
 | Fixed-point iteration (`fixed-point-iteration`) | fixed point iteration, direct substitution, successive substitution | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 7 chapters |
 | Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 28 chapters |
@@ -211,7 +211,7 @@ There are 319 concepts, each with one home section, and 1588 links to them from 
 | Hatta number (`hatta-number`) | Hatta | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 3 chapters |
 | Enhancement factor (`enhancement-factor`) | - | `one-flux-many-units`: Reaction in the liquid film (`step=reaction-in-the-liquid-film`) | 2 chapters |
 | Pinch (heat integration) (`heat-pinch`) | pinch analysis, pinch temperature, heat pinch | `pinch-composite`: The pinch (`step=the-pinch`) | 2 chapters |
-| Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 12 chapters |
+| Overall heat-transfer coefficient (`overall-heat-transfer-coefficient`) | overall heat-transfer coefficients | `heat-between-two-streams`: Overall coefficient: resistances in series (`step=overall-coefficient-resistances-in-series`) | 13 chapters |
 | Number of transfer units (NTU) of an exchanger (`number-of-transfer-units`) | NTU | `entu`: Number of transfer units (`step=number-of-transfer-units`) | 1 chapters |
 | Log-mean temperature difference (`log-mean-difference`) | LMTD, log-mean difference | `entu`: Log-mean temperature difference (`step=log-mean-temperature-difference`) | 7 chapters |
 | Isentropic temperature exponent (`isentropic-temperature-exponent`) | - | `compression`: Isentropic work and head (`step=isentropic-work-and-head`) | 1 chapters |
@@ -276,10 +276,10 @@ There are 319 concepts, each with one home section, and 1588 links to them from 
 | Exhaustive enumeration (`integer-enumeration`) | integer enumeration | `optimizers`: Searching several integer variables (`step=searching-several-integer-variables`) | 0 chapters |
 | Integer neighbourhood (`integer-neighbourhood`) | integer neighbourhoods, neighbourhood of ordinary columns | `optimizers`: Searching several integer variables (`step=searching-several-integer-variables`) | 0 chapters |
 | Global optimum (`global-optimum`) | global minimum, globally optimal | `optimizers`: What the end of a run certifies (`step=what-the-end-of-a-run-certifies`) | 0 chapters |
-| Local optimum (`local-optimum`) | local minimum, local optima | `optimizers`: What the end of a run certifies (`step=what-the-end-of-a-run-certifies`) | 3 chapters |
-| KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `optimizers`: The Lagrangian and the four conditions (`step=the-lagrangian-and-the-four-conditions`) | 3 chapters |
+| Local optimum (`local-optimum`) | local minimum, local optima | `optimizers`: What the end of a run certifies (`step=what-the-end-of-a-run-certifies`) | 4 chapters |
+| KKT conditions (`kkt-conditions`) | Karush-Kuhn-Tucker conditions, Karush-Kuhn-Tucker | `optimizers`: The Lagrangian and the four conditions (`step=the-lagrangian-and-the-four-conditions`) | 4 chapters |
 | Complementary slackness (`complementary-slackness`) | complementarity condition, complementarity conditions | `optimizers`: Complementarity read on a run (`step=complementarity-read-on-a-run`) | 0 chapters |
-| Active constraint (`active-constraint`) | active constraints | `optimizers`: Complementarity read on a run (`step=complementarity-read-on-a-run`) | 2 chapters |
+| Active constraint (`active-constraint`) | active constraints | `optimizers`: Complementarity read on a run (`step=complementarity-read-on-a-run`) | 3 chapters |
 | Stationarity condition (`stationarity-condition`) | stationarity conditions | `optimizers`: Stationarity as a vector sum (`step=stationarity-as-a-vector-sum`) | 4 chapters |
 | Finite-difference Jacobian (`finite-difference-jacobian`) | finite-difference step, forward difference | `least-squares`: Finite-difference Jacobian (`step=finite-difference-jacobian`) | 6 chapters |
 | Held-out deviation (`held-out-deviation`) | held-out deviations | `least-squares`: Held-out deviation and acceptance band (`step=held-out-deviation-and-acceptance-band`) | 2 chapters |

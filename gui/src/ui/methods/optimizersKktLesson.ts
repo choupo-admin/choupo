@@ -170,7 +170,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
       + `Third, a run that stopped carries no certificate.  The run at limit ${f4(STOPPED.limit)} ends with status ${STOPPED.status.toLowerCase()} after ${STOPPED.iterations} iterations; the engine prints "${T.sentences.noCertificate.text}" and its returned point is ${String(STOPPED.returnedPoint).toLowerCase()}.  `
       + "The table holds no objective for it: the line the engine prints as the best objective of such a run is the value at an iterate that may violate a constraint, and a reader takes it for a result.  "
       + "Problem 1 below closes the group on the numbers of the table.",
-    note: "OptimizationDriver.cpp:2096-2107 prints the notice that withholds the certificate; the second-order check (a finite-difference Hessian of the Lagrangian on the null space of the active gradients) is request E4 of the design docs/design/c1012-optimisation-kkt-global-networks.md.",
+    note: "OptimizationDriver.cpp:2096-2107 prints the notice that withholds the certificate; the second-order check (a finite-difference Hessian of the Lagrangian on the null space of the active gradients) is not made by Choupo yet.",
   },
 ];
 
@@ -191,9 +191,9 @@ export const OPT_KKT_LIMITS: readonly LessonLimit[] = [
   { id: "kkt-first-order", title: "The certificate is first order and local",
     body: "The five lines hold at a stationary point of any kind.  A run states a feasible point with its multipliers of the right sign and complementary; it never states that no better point exists, and it never reads the curvature." },
   { id: "kkt-one-case", title: "One case, recorded",
-    body: `Every row of the group is a native run of a scratch copy of ${T.case}, written by ${"bin/curate/c1012_kkt_runs.py"}, or a plain run of the same copy at a fixed module count.  The reading of the plateau (a maximum over elements) is the page's, from those plain runs; the engine prints no sentence about it.` },
+    body: `Every row of the group is a native run of a scratch copy of ${T.case}, or a plain run of the same copy at a fixed module count.  The reading of the plateau (a maximum over elements) is the page's, from those plain runs; the engine prints no sentence about it.` },
   { id: "kkt-slot", title: "Stationarity component by component waits for the engine",
-    body: "Step 29 shows the balance and the residual's norm.  The objective gradient, each active row's gradient and the multiplier of an active bound are requests E1 and E2a of the design; the sum of the parts is added to the step when they are printed." },
+    body: "Step 29 shows the balance and the residual's norm.  The objective gradient, each active row's gradient and the multiplier of an active bound are not printed by Choupo yet, so their sum is not shown in the step." },
   { id: "kkt-equality", title: "An equality's multiplier is per unit of the response",
     body: "An equality row enters the solver divided by its tolerance (OptimizationDriver.cpp:1548) and the multiplier is divided by that tolerance again before it is printed (OptimizationDriver.cpp:1922), so the printed value is per unit of the response, in the units of the inequalities' shadow prices.  This is a reading of the source; the shipped case of the group carries inequality rows only, so no run of the group shows it." },
 ];

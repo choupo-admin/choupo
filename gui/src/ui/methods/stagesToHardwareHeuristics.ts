@@ -99,7 +99,7 @@ export const COLUMN_TYPE_ROWS: readonly HeuristicRow[] = [
       { rule: "With solids neither tower is very satisfactory; agitated vessels and venturi scrubbers are best but give one stage, so solids are removed first where several stages are needed.  Frequent cleaning is easier with trays.", source: `${T6}, p. 211` },
     ],
     differ: "Perry and Kister favour trays for solids; Treybal says neither type is very satisfactory.",
-    struck: [{ what: "Grids as an alternative for fouling", why: "the section of Kister that compares grids with other packings was not read" }],
+    struck: [{ what: "Grids as an alternative for fouling", why: "the books used here give no comparison of grids with other packings" }],
     engine: none,
   },
   {
@@ -170,7 +170,7 @@ export const ABSORBER_ROWS: readonly HeuristicRow[] = [
       { rule: "In packed columns the gas phase is usually the one limiting the transfer (the liquid phase in tray columns).", source: `${S6}, Sec. 6.1.3, p. 143` },
       { rule: "A good all-rounder, but it needs a liquid-to-gas molar flow ratio near 10 at 1 bar.", source: `${LEV}, Table 23.1, pp. 666-667` },
     ],
-    struck: [{ what: "Packed as the default, from Treybal's Ch. 8", why: "only the choice of solvent of that chapter (p. 281) was read" }],
+    struck: [{ what: "Packed as the default, from Treybal's Ch. 8", why: "the books used here give only the choice of solvent in this case" }],
     engine: () => [gold("caustic absorber: pressure drop of the packed bed", golden("reactive", "dP_bed_Pa"), "Pa")],
   },
   {
@@ -203,10 +203,11 @@ export const ABSORBER_ROWS: readonly HeuristicRow[] = [
       { rule: "The liquid is practically well mixed, so it serves no process needing plug flow of the liquid; it suits processes where the fraction of gas absorbed need not be large.", source: `${P14}, p. 14-99` },
       { rule: "Bubble columns and agitated vessels are seldom used for absorption except as chemical reactors; the choice depends on solubility, corrosiveness and the reaction rate against the rate of transfer.", source: `${OLD}, p. 14-78` },
       { rule: "Slow reactions (Hatta number below 0.2) proceed mainly in the liquid bulk, fast ones (above 2) near the interface.  This names no device.", source: "van Elk 2001, PhD thesis, Ch. 3, p. 61" },
-      { rule: "For extremely slow reactions (Hatta number at most 0.3) the holdup can strongly influence the absorption.  Said of a tower; no bubble column named.", source: `${OLD}, p. 14-18` },
+      { rule: "For extremely slow reactions (Hatta number at most 0.3) the liquid holdup can strongly influence "
+        + "the absorption. This was said of towers in general, not of bubble columns.", source: `${OLD}, p. 14-18` },
       { rule: "Agitated or sparged vessels are usually more successful where solids are suspended in the liquid.", source: `${T6}, p. 140` },
     ],
-    struck: [{ what: "The single rule 'slow reaction and high holdup, therefore a bubble column', from Danckwerts 1970", why: "the book is not obtainable, and no source read states it in one rule" }],
+    struck: [{ what: "The single rule 'slow reaction and high holdup, therefore a bubble column', from Danckwerts 1970", why: "the book could not be obtained, and no other book used here states it as one rule" }],
     engine: none,
   },
   {
@@ -246,8 +247,8 @@ export const ABSORBER_ROWS: readonly HeuristicRow[] = [
       { rule: "For chlorine in aqueous caustic the interfacial partial pressure may be taken as zero.", source: `${OLD}, p. 14-8` },
     ],
     struck: [
-      { what: "'Small amounts' of the solute", why: "no source read states it; complete removal is what is supported" },
-      { what: "Danckwerts 1970 as the source", why: "the book is not obtainable" },
+      { what: "'Small amounts' of the solute", why: "no book used here states it; complete removal is what the books support" },
+      { what: "Danckwerts 1970 as the source", why: "the book could not be obtained" },
     ],
     engine: () => [
       gold("caustic, packed bed: recovery of carbon dioxide", golden("reactive", "recovery_CO2"), ""),

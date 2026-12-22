@@ -697,7 +697,7 @@ function SelectionExample(): JSX.Element {
 function BayesStatus(): JSX.Element {
   return (
     <Box data-engine-status="">
-      <OriginMark of="reference" note="the measurement of C499, recorded by the engine's maintainers; not computed by this chapter" />
+      <OriginMark of="reference" note="a measurement recorded on an earlier comparison; not computed by this chapter" />
       <Text size="sm">{ENGINE_STATUS}</Text>
     </Box>
   );

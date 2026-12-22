@@ -500,7 +500,7 @@ function RecoveryCard(): JSX.Element {
   const first = RATING_ROWS[0]!, last = RATING_ROWS[RATING_ROWS.length - 1]!;
   return (
     <Example n={8} title="The engine rates an exchanger: the smallest temperature difference falls as the area rises">
-      <OriginMark of="engine" run={{ mode: "recorded", case: RATING_WITNESS, commit: "bin/curate/c633_exchanger_rows.py: eight native runs, only the declared area edited" }}
+      <OriginMark of="engine" run={{ mode: "recorded", case: RATING_WITNESS, commit: "eight native runs, only the declared area edited" }}
         note="every number of the table and the chart is what the unit printed at that declared area; the page computes none of them" />
       <Text size="sm">
         The engine does not design an area for a chosen ΔTmin: it takes the area as hardware and prints the outlets.  The case is

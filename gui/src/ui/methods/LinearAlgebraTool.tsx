@@ -261,7 +261,7 @@ export const BOX_CHEATING: readonly string[] = [
   "The gradient says where to go; the Hessian says how far.",
   "On the way the ground is pretended to be a bowl so that the walk never climbs: this is not cheating.",
   "At the end the real ground is examined, to check that the point is really the bottom.",
-  "Choupo does not do the last check yet: item C653.",
+  "Choupo does not do the last check yet.",
 ];
 
 function FourSentences({ id, title, lines }: { id: string; title: string; lines: readonly string[] }): JSX.Element {
@@ -446,7 +446,7 @@ const TRICKS_HESSIAN: readonly Trick[] = [
   { name: "What \"converged\" means",
     what: "The SQP is converged when the first-order conditions (stationarity, feasibility, complementarity) hold within tolerances and the gradient's error bar is small enough.",
     why: "These conditions are the necessary ones for a minimum with constraints.",
-    hides: "They hold at a saddle too: no test of the curvature at the final point is made (item C653).",
+    hides: "They hold at a saddle too: no test of the curvature at the final point is made.",
     log: "\"KKT conditions satisfied\" (SQP.cpp:1497); a failed certificate names the cause, for example \"the gradient's error bar (3 sd) ... exceeds the stationarity tolerance ...\" (SQP.cpp:1448-1450)." },
 ];
 
@@ -642,7 +642,7 @@ export function LinearAlgebraTool(): JSX.Element {
         direction the point is truly the bottom, a minimum. If it goes down in some direction the point is a
         saddle and not the answer. In the language of this chapter: the true Hessian at the final point
         (reduced to the directions the constraints allow) must be positive definite. Choupo's SQP certifies the
-        first-order conditions only; the second-order check at the final point is item C653.
+        first-order conditions only; it does not make the second-order check at the final point.
       </P>),
       bench(<LookAround />),
       { kind: "heading", title: "How the table is learnt, and why it stays a bowl" },

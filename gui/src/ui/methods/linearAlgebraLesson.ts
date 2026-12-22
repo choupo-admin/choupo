@@ -687,7 +687,7 @@ export const LA_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "The pretended bowl is a walking stick: it makes every step go down. Arrival is judged on the real "
       + "ground. The danger is that the true gradient is also zero on a saddle, so a final look at the true "
-      + "curvature is needed; Choupo's SQP does not make that check yet (item C653).",
+      + "curvature is needed; Choupo's SQP does not make that check yet.",
     steps: [6],
   },
 ];

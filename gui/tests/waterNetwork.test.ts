@@ -96,7 +96,7 @@ describe("the chapter", () => {
   });
   it("states the contract label and draws every table", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(WaterNetworkTool)));
-    expect(html).toContain("ARITHMETIC OF THE TARGET");
+    expect(html).toContain("worked out on this page");
     for (const t of ["operations", "intervals", "network"]) expect(html).toContain(`data-table="${t}"`);
     expect(WATER_OPENING.length).toBeGreaterThan(0);
     expect(WATER_STEPS.length).toBe(4);

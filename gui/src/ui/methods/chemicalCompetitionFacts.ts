@@ -175,7 +175,7 @@ export function lumpOverRest(): number {
 }
 /** The shipped case's price of the product, EUR/kg (the public price). */
 export const PUBLIC_PRICE = MARKET.price;
-export const ENGINE_NOTE = "native runs of the shipped case under scalar overrides, recorded by bin/curate/c779_cost_curve.py";
+export const ENGINE_NOTE = "native runs of the shipped case with single values changed, recorded";
 
 /** PAGE: how many producers of the industry are in each state at a price (the finding of step 5 is read from this). */
 export function verdictCounts(ind: readonly Placed[], price: number): Record<Verdict, number> {

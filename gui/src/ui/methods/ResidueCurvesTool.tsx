@@ -737,7 +737,7 @@ export function ResidueCurvesTool(): JSX.Element {
       <Text size="xs" c="dimmed">
         x is the mole fraction of the first-named component.  The published values are the chapter's
         reading of the articles' measured points as the corpus carries them (located through the
-        NIST/TRC ThermoML Archive; the reading is written out in docs/design/residue-curve-maps.md).
+        NIST/TRC ThermoML Archive).
         The measured pressures differ from 1.01325 bar by up to 1.3 %, which alone moves an
         azeotrope's temperature by a few tenths of a kelvin.  Three of the four series (all but
         ethanol-water) are transcriptions that were not read back against their articles.  The

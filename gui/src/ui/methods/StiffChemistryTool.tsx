@@ -320,7 +320,7 @@ function DenseCard(): JSX.Element {
 function Sequence(): JSX.Element {
   return (
     <Box data-sc-journey="">
-      <OriginMark of="engine" note="the record of the work of 2026-11-22 in docs/reviews/2026-11-22-*" />
+      <OriginMark of="engine" note="the record of the work of 2026-11-22" />
       <Grid id="sequence" head={["stage", "finding"]} rows={JOURNEY_ROWS.map((j) => [j.when, j.lesson])} />
     </Box>
   );

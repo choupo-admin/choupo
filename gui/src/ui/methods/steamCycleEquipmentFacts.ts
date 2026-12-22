@@ -150,7 +150,7 @@ export function gasFlowOverrides(gas: number): ScalarOverride[] {
 /** `page`: the coolant inlet temperature of the geometry condenser (a dictionary key; nothing at the case's own 293.15 K). */
 export function coolantOverrides(tK: number): ScalarOverride[] {
   if (!coolantOffered().some((t) => Math.abs(t - tK) < 1e-9) && tK < Math.min(...coolantOffered()))
-    throw new Error(`coolant ${tK} K takes the whole feed with the shipped tube count: the engine stops there, outside the knob range`);
+    throw new Error(`coolant ${tK} K takes the whole feed with this number of tubes: the calculation stops there, outside the range of the control`);
   return tK === 293.15 ? [] : [{ file: "system/flowsheetDict", key: "T_in", value: tK, unit: "K" }];
 }
 /** `page`: the air fraction of the exhaust, O2 : N2 as the case (twin of the generator's edit); nothing at 1 %. */

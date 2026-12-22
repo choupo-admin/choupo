@@ -1162,7 +1162,7 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       { step: "It is closed by c material balances, c equilibrium relations, two summations and one enthalpy balance, the same number.",
         eq: String.raw`c + c + 2 + 1 = 2c + 3` },
     ],
-    note: "The count per stage is the textbook count of the MESH equations, the page's arithmetic.  The whole part read in silence is a property of the engine of this tree; request E1 of the design asks for the count to be read as a count, and this exhibit follows the engine when that lands.",
+    note: "The count per stage is the textbook count of the MESH equations, the page's arithmetic.  Choupo reads only the whole part of a stage count, without saying so: write stage counts as whole numbers.",
   },
   {
     n: 22,
@@ -1337,7 +1337,7 @@ export const OPT_MINLP_LIMITS: readonly LessonLimit[] = [
     body: "An exhaustive search visits every combination of the integers and keeps a local optimum of the continuous variables at each; the neighbourhood search, MADS and the neighbourhood of the relaxation visit a part of the integer space.  "
       + "A run of the engine states a feasible design, closed and replayed, and which of the two searches it made.  It never states that a better design is excluded in the part that it did not visit." },
   { id: "minlp-truncation", title: "A stage count written with a fraction",
-    body: `The engine of this tree reads the whole part of a stage count: nStages ${HT.written} runs as ${HT.nStages} stages, in silence (the recorded run of the group on integer decisions).  Request E1 of the design asks for the count to be read as a count.` },
+    body: `Choupo reads only the whole part of a stage count: nStages ${HT.written} runs as ${HT.nStages} stages, in silence (the recorded run of the group on integer decisions). A stage count is to be written as a whole number.` },
   { id: "minlp-unknown", title: "A combination with no state",
     body: "A combination of integers whose every simulation failed has an unknown value, and an unknown value is not a bad one.  The integer search counts such combinations beside its claim, "
       + `and the claim covers only the others.  In the exhaustive run of optim17 ${IS.all.unknown} of the ${IS.combinations} combinations gave no state.  Of these, ${IS.feedOutside} put the feed on the last stage or below it, where a column cannot be built; the other ${IS.all.unknown - IS.feedOutside} are columns whose value is not known.` },

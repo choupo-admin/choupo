@@ -389,7 +389,7 @@ export function OperatorPanelsTool(): JSX.Element {
             </Box>
           </Box>
           <Text size="sm" data-run-reading="">Reading of this run: {v.answer}</Text>
-          <OriginMark of="page" arithmetic="the reading is written from the engine's runs of the four disturbances (docs/design/operator-panels-good-practice.md, section 3)" />
+          <OriginMark of="page" arithmetic="the reading is written from the engine's runs of the four disturbances" />
         </>
       )}
     </Panel>

@@ -283,7 +283,7 @@ export const LADDER_LIMITS: readonly LessonLimit[] = [
     id: "volume-is-a-shape",
     title: "Rate constant and bed volume",
     body: "The kinetic reactor takes the feed as a gas and prices its concentrations on the gas, Q = F R T / P "
-      + "from the case's equation of state (before DEV.md 4c C421 it priced a gas on the components' 25 C "
+      + "from the case's equation of state (not on the components\' 25 C "
       + "liquid volumes).  The rate constant is the illustrative one of the pfr02 case, chosen so that the "
       + "explicit marching stays stable; it is not a measured catalyst's.  The profile shows the approach to "
       + "its ceiling; the bed volume at which it arrives is not a design number.  On the recorded measurements "

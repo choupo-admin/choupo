@@ -264,8 +264,8 @@ export const SOURCES: readonly SourceRow[] = [
       + "data reduction, and preparation of other thermodynamic tables\u201d.",
     cls: "no-grant",
     allows: "A Key Value is cited as the primary for that consensus value; "
-      + "Choupo so far records them as cross-checks "
-      + "(docs/design/what-water-dat-does-not-say.md).  Nothing on the "
+      + "Choupo so far records them as cross-checks"
+      + ".  Nothing on the "
       + "page grants copying the table.",
     url: "https://www.codata.info/resources/databases/key1.html",
     read: "the whole table page: its introduction, its reference and its "

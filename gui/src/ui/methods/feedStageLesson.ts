@@ -339,7 +339,7 @@ export const FEED_STAGE_LIMITS: readonly { id: string; title: string; body: stri
     title: "Recorded sweeps at fixed purities",
     body: "Each point of a sweep at fixed purities is a designSpec of about twenty rigorous "
       + "solves, so the page reads a table the engine wrote once "
-      + "(bin/curate/c560_feed_stage_table.py). The controls of the live column leave that "
+      + "and shows it. The controls of the live column leave that "
       + "table unchanged; a scratch copy of the case column21_design_curve_ethanol_water "
       + "reproduces any point by editing nStages and feedStage.",
   },

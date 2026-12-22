@@ -196,7 +196,7 @@ r_\mathrm{in} &= \nu \left( 1 + \varepsilon\,\frac{D}{p} \right),
       + "where it is wanted, which by step 2 is a make-up ratio a small distance from stoichiometric, by the "
       + "selectivity of the losses.",
     note: "The numbers of this step were read from the converged/ streams of the case on 2026-10-02 and "
-      + "re-measured on 2026-11-23, when the converter became three kinetic beds (C440): the exact-3 run changed "
+      + "re-measured on 2026-11-23, when the converter became three kinetic beds: the exact-3 run changed "
       + "the H₂ feed from 4410 to 4409.559 kmol/h and nothing else.  The inlet ratio and the conversion are "
       + "those of the case's committed golden.",
   },
