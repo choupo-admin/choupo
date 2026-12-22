@@ -338,7 +338,7 @@
     },
     "check_cp_range_announced": {
       "exit": 0,
-      "claim": "check_cp_range_announced: OK -- silent in-range control; the silent control speaks when its window is narrowed (the negative can fire); point extrapolation announced (utility01_dowtherm_preheat, Trange 280-340); span extrapolation announced and its arithmetic recomputed (20.0 K of 71.85 K outside (278.0 350.0)).  An in-range case stays silent, its silence is PROVEN to be a property of the temperature rather than of an unreached branch, and an extrapolating one speaks in two distinct sentences -- the point and the span -- with the span's arithmetic recomputed here rather than read back.  NOT CHECKED: how much any extrapolation COSTS (that depends on the polynomial, and no gate here knows it), and the corpus-wide incidence -- measured at 100 loud of 210 steady cases on 2026-08-19 by the sweep in this file's docstring, recorded there rather than re-run per gate, and a CURATION finding about the catalogue's windows rather than a defect in the announcement.  The IMPOSSIBLE-window case is not checked here: it refuses now, and `check_validity_windows` owns that contract with its own engine probe -- one home, not two.",
+      "claim": "check_cp_range_announced: OK -- silent in-range control; the silent control speaks when its window is narrowed (the negative can fire); point extrapolation announced (utility01_dowtherm_preheat, Trange 373-673); span extrapolation announced and its arithmetic recomputed (1.5141 K of 83.3641 K outside (279.0 380.0)).  An in-range case stays silent, its silence is PROVEN to be a property of the temperature rather than of an unreached branch, and an extrapolating one speaks in two distinct sentences -- the point and the span -- with the span's arithmetic recomputed here rather than read back.  NOT CHECKED: how much any extrapolation COSTS (that depends on the polynomial, and no gate here knows it), and the corpus-wide incidence -- measured at 100 loud of 210 steady cases on 2026-08-19 by the sweep in this file's docstring, recorded there rather than re-run per gate, and a CURATION finding about the catalogue's windows rather than a defect in the announcement.  The IMPOSSIBLE-window case is not checked here: it refuses now, and `check_validity_windows` owns that contract with its own engine probe -- one home, not two.",
       "seconds": 0.3
     },
     "check_cracking_yields": {
@@ -988,7 +988,7 @@
     },
     "check_lesson_knob_domains": {
       "exit": 0,
-      "claim": "check_lesson_knob_domains: OK 129 knob(s) held inside a declared validity, 0 KNOWN violation(s) still violating (the page fixer's list), 210 undeclared knob(s) in 52 file(s) each at its pin (ratchet: may only fall).  NOT checked: a validity that is the model's output (a saturation molality, a relieving pressure), a corner of the box other than the declared one, a knob built in code the scan does not read.",
+      "claim": "check_lesson_knob_domains: OK 154 knob(s) held inside a declared validity, 0 KNOWN violation(s) still violating (the page fixer's list), 210 undeclared knob(s) in 52 file(s) each at its pin (ratchet: may only fall).  NOT checked: a validity that is the model's output (a saturation molality, a relieving pressure), a corner of the box other than the declared one, a knob built in code the scan does not read.",
       "seconds": 0.5
     },
     "check_lesson_prose_citations": {
@@ -2238,7 +2238,7 @@
     },
     "check_lesson_notation": {
       "exit": 0,
-      "claim": "check_lesson_notation: OK  170 modules, 6673 entries, 0 debt rows, 16 allowed rows; G12 (unit spelling, held since slice Z) fires on 0 entries in 0 modules (all pinned)",
+      "claim": "check_lesson_notation: OK  172 modules, 6704 entries, 0 debt rows, 18 allowed rows; G12 (unit spelling, held since slice Z) fires on 0 entries in 0 modules (all pinned)",
       "seconds": 0.4
     },
     "check_lesson_notation_selftest": {
