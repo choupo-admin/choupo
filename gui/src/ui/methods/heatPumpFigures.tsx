@@ -73,7 +73,7 @@ export function HeatPumpSchematic({ run }: { run: RunResult | null }): JSX.Eleme
               <path d="M0,0 L8,4 L0,8 z" fill={INK} />
             </marker>
           </defs>
-          <rect x={150} y={40} width={470} height={280} rx={16} fill="none" stroke={FAINT} strokeWidth={1.2} strokeDasharray="7 5" />
+          <rect x={104} y={40} width={552} height={280} rx={16} fill="none" stroke={FAINT} strokeWidth={1.2} strokeDasharray="7 5" />
           <text x={300} y={34} {...t}>boundary of the loop (ammonia inside)</text>
           {dev(180, 250, 130, 50, "EVAPORATOR", "heat in, cold place")}
           {dev(460, 250, 130, 50, "COMPRESSOR", "work in")}
@@ -91,8 +91,8 @@ export function HeatPumpSchematic({ run }: { run: RunResult | null }): JSX.Eleme
           <text x={254} y={344} {...t}>heat from the cold place: {g4(e.Qe)} kW</text>
           <path d="M525,58 L525,16" stroke={WARM} strokeWidth={2} fill="none" markerEnd="url(#hp-arrow)" />
           <text x={534} y={22} {...t}>heat to the hot place: {g4(e.Qc === null ? null : -e.Qc)} kW</text>
-          <path d="M680,275 L592,275" stroke={INK} strokeWidth={2.4} fill="none" markerEnd="url(#hp-arrow)" />
-          <text x={600} y={265} {...t}>work: {g4(e.W)} kW</text>
+          <path d="M744,275 L592,275" stroke={INK} strokeWidth={2.4} fill="none" markerEnd="url(#hp-arrow)" />
+          <text x={664} y={266} {...t}>work: {g4(e.W)} kW</text>
         </svg>
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">

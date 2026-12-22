@@ -110,7 +110,9 @@ export const STUDENT_WORDS_FAMILIES: readonly string[] = ["drying", "heat", "pre
   //  C674 (2026-12-12): the nodes that took pages of the pilot families with them, or that were
   //  carved from them: the equations of state (two-roots left phase-equilibrium), the exergy
   //  chapter and the energy integration (both left heat).
-  "equations-of-state", "exergy", "energy-integration"];
+  "equations-of-state", "exergy", "energy-integration",
+  //  2026-12-22: the cycles and the optimisation chapters, all handbook chapters now.
+  "pure-fluids-cycles", "optimisation"];
 
 export type OriginWordsMode = "kinds" | "words";
 

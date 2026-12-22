@@ -257,7 +257,7 @@ export const lawCode = (word: string): number => { const i = (LAW_WORDS as reado
 export const lawWord = (code: number): string => LAW_WORDS[code] ?? "OTHER";
 
 export const DEA_BANNER =
-  "The temperature, the vent and the gas contents are computed by the engine as ONE equilibrium stage (a recorded run of deaerator01_single_stage).  The dome, trays, spray, plume, levels and sizes are a drawing, not to scale.";
+  "The temperature, the vent and the gas contents are computed by the engine as one equilibrium stage (a recorded run of the case).  The dome, trays, spray, plume, levels and sizes are a drawing, not to scale.";
 /** The two log colour bars over the recorded runs: the water and the gas above it. */
 export function deaeratorScales(): TintScale[] {
   const n = (x: number): string => String(Number(x.toPrecision(3)));

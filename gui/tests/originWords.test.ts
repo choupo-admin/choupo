@@ -55,7 +55,7 @@ describe("origin words: the pilot list", () => {
   it("Drying, Heat and Pressure and flow (the handbook families) are on, everything else is off", () => {
     expect(STUDENT_WORDS_FAMILIES).toEqual(["drying", "heat", "pressure-and-flow", "absorption-extraction", "adsorption", "distillation", "mixtures", "phase-equilibrium",
       // C674 S1: the nodes that took pages of the pilot families with them.
-      "equations-of-state", "exergy", "energy-integration"]);
+      "equations-of-state", "exergy", "energy-integration", "pure-fluids-cycles", "optimisation"]);
     expect(originWordsMode("drying")).toBe("words");
     for (const f of METHOD_FAMILIES) {
       expect(originWordsMode(f.id)).toBe(STUDENT_WORDS_FAMILIES.includes(f.id) ? "words" : "kinds");

@@ -236,10 +236,10 @@ function TreeCard(): JSX.Element {
 
 function StatementsCard(): JSX.Element {
   const rows: { author: string; says: string }[] = [
-    { author: "engine", says: `each of the ${convergedStarts().length} converged runs satisfies the KKT conditions: stationarity ${sci(ONE.certificate.stationarity, 1)} and ${sci(TWO.certificate.stationarity, 1)} against a tolerance of ${sci(ONE.certificate.stationarityTol, 0)}` },
-    { author: "engine", says: `the two converged objectives are ${g6(ONE.objective)} and ${g6(TWO.objective)} money per hour` },
-    { author: "page (relaxation)", says: `no blend of the relaxed model exceeds ${g6(RELAX.final.upperBound)} by more than the tolerance` },
-    { author: "page (relaxation)", says: `the first-run side of the tree is closed with a bound equal to the incumbent to the printed digits` },
+    { author: "Choupo", says: `each of the ${convergedStarts().length} converged runs satisfies the KKT conditions: stationarity ${sci(ONE.certificate.stationarity, 1)} and ${sci(TWO.certificate.stationarity, 1)} against a tolerance of ${sci(ONE.certificate.stationarityTol, 0)}` },
+    { author: "Choupo", says: `the two converged objectives are ${g6(ONE.objective)} and ${g6(TWO.objective)} money per hour` },
+    { author: "this page (relaxation)", says: `no blend of the relaxed model exceeds ${g6(RELAX.final.upperBound)} by more than the tolerance` },
+    { author: "this page (relaxation)", says: `the first-run side of the tree is closed with a bound equal to the incumbent to the printed digits` },
   ];
   return (
     <Box p="xs" style={CARD} data-card="statements">

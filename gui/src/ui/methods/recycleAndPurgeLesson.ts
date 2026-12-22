@@ -184,8 +184,8 @@ export const RECYCLE_STEPS: readonly LessonStep[] = [
 ];
 
 export const RECYCLE_LIMITS: readonly LessonLimit[] = [
-  { id: "golden", title: "Recorded runs", body: "Every engine number of this chapter is a row of the golden master of its case; the page runs neither case.  The cases open in the simulator with every stream's composition." },
-  { id: "flows-only", title: "Flows and converter fractions", body: "The golden rows carry the flow and the temperature of every stream and the mole fractions at the converter.  The argon on each exit stream is read in the Streams tab of the case; the page shows the bound that the make-up and the purge flow give." },
+  { id: "golden", title: "Recorded runs", body: "Every engine number of this chapter is a stored result of its case; the page runs neither case.  The cases open in the simulator with every stream's composition." },
+  { id: "flows-only", title: "Flows and converter fractions", body: "The stored results carry the flow and the temperature of every stream and the mole fractions at the converter.  The argon on each exit stream is read in the Streams tab of the case; the page shows the bound that the make-up and the purge flow give." },
   { id: "fresh-feed-input", title: "The feed compositions are inputs", body: "The ethanol of the fresh feed and the argon of the make-up are read from the stream files of the cases; they are specifications, marked as such." },
   { id: "bypass-page", title: "The bypass is a balance of the page", body: "Step 5 is the mixer balance written out; its relation holds for a component that the bypassed unit only removes or dilutes." },
   { id: "tear-tolerance", title: "A loop closes to the tolerance of its iteration", body: "The recycle stream is the converged guess of an iteration.  The {@residual|residuals} of Example 1 are what the solver left when it stopped, small against the flows and larger than rounding." },

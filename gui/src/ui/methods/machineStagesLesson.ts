@@ -38,7 +38,7 @@ export const MACHINE_OPENING = "A gas turbine or a compressor is not one blade r
   + "pressure and temperature of the gas. A compressor of several stages is less efficient than each of "
   + "its stages. A turbine of several stages is more efficient than each of its stages. Cooling the gas "
   + "between compressor stages lowers the work, and one interstage pressure lowers it most. Choupo "
-  + "computes the states of the gas. The blades are not drawn.";
+  + "computes the states of the gas. The blades of the glass machine are a drawing.";
 
 export const MACHINE_STEPS: readonly LessonStep[] = [
   {

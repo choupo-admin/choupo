@@ -61,7 +61,7 @@ function TargetsCard(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" mt={4} data-row="targets-line">Q_H,min {g5(p.Q_H_min_kW)} kW; Q_C,min {g5(p.Q_C_min_kW)} kW; pinch {celsius(p.T_pinch_hot_K)} °C hot side, {celsius(p.T_pinch_cold_K)} °C cold side.  Streams above the pinch (utility included): {streamCount(ONE, "above")}; below: {streamCount(ONE, "below")}; smallest number of units: {minimumUnits(ONE)}.</Text>
+      <Text size="sm" mt={4} data-row="targets-line">Least heating {g5(p.Q_H_min_kW)} kW; least cooling {g5(p.Q_C_min_kW)} kW; pinch {celsius(p.T_pinch_hot_K)} °C hot side, {celsius(p.T_pinch_cold_K)} °C cold side.  Streams above the pinch (utility included): {streamCount(ONE, "above")}; below: {streamCount(ONE, "below")}; smallest number of units: {minimumUnits(ONE)}.</Text>
     </Box>
   );
 }
@@ -71,7 +71,7 @@ function TargetsCard(): JSX.Element {
 function MatchesCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card={id}>
-      <Title order={5}>{id === "matches" ? "Example 2. The matches of the first case against the pinch" : "Example 4. The matches of the second case"}</Title>
+      <Title order={5}>{id === "matches" ? "Example 2. The matches of the first case against the pinch" : "Example 5. The matches of the second case"}</Title>
       {engineMark(c.id, "duty, end temperatures and area of each exchanger")}{pageMark("CP = duty / temperature change; region and rule checks")}
       <GridDiagram c={c} id={`grid-${id}`} />
       <Box style={SCROLL}>
@@ -99,7 +99,7 @@ function MatchesCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
 function UtilitiesCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card={id}>
-      <Title order={5}>{id === "utilities" ? "Example 3. The utility units of the first case" : "Example 5. The utility units of the second case"}</Title>
+      <Title order={5}>{id === "utilities" ? "Example 3. The utility units of the first case" : "Example 6. The utility units of the second case"}</Title>
       {engineMark(c.id, "duty and end temperatures of each utility unit")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
@@ -119,7 +119,7 @@ function CurrentCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
   const p = c.pinch;
   return (
     <Box p="xs" style={CARD} data-card={id}>
-      <Title order={5}>{id === "current" ? "Example 6. Current against target, first case" : "Example 7. Current against target, second case"}</Title>
+      <Title order={5}>{id === "current" ? "Example 4. Current against target, first case" : "Example 7. Current against target, second case"}</Title>
       {engineMark(c.id, "targets and current utility duties from the pinch analysis")}{pageMark("excess = current - target; crossing heat = duty of the exchanger across the pinch")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>

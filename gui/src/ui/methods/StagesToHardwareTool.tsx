@@ -58,17 +58,20 @@ const NO_OVERRIDES: readonly never[] = [];
 const GOLDEN = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "golden master" });
 const live = (c: string, busy: boolean, key: string): EngineRun => ({ mode: "live", case: c, busy, runKey: key });
 
+/** Who computed a row, in the reader's words; `data-number-of` keeps the kind. */
+const BY_WORDS: Readonly<Record<string, string>> = { engine: "Choupo", golden: "Choupo", live: "Choupo, now", page: "this page" };
+
 function Row({ what, value, unit, by }: { what: string; value: string; unit: string; by: string }): JSX.Element {
   return (
     <Table.Tr data-number-of={by}>
       <Table.Td>{what}</Table.Td><Table.Td style={{ textAlign: "right" }}>{value}</Table.Td>
-      <Table.Td>{unit}</Table.Td><Table.Td>{by}</Table.Td>
+      <Table.Td>{unit}</Table.Td><Table.Td>{BY_WORDS[by] ?? by}</Table.Td>
     </Table.Tr>
   );
 }
 const HEAD = (
   <Table.Thead><Table.Tr>
-    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>computed by</Table.Th>
   </Table.Tr></Table.Thead>
 );
 
@@ -170,12 +173,12 @@ function DiameterCard(): JSX.Element {
       marks={<><OriginMark of="engine" run={GOLDEN(CASE_NAMES.splitter)} /><OriginMark of="engine" run={GOLDEN(CASE_NAMES.design)} />
         {pageMark("the built diameter less the larger of the two required diameters")}</>}>
       <Row what="splitter: diameter declared (built)" value={g4(golden("splitter", "diameter"))} unit="m" by="golden" />
-      <Row what={"splitter: designed (1 yes, 0 no)"} value={g4(golden("splitter", "diameterDesigned"))} unit="" by="golden" />
+      <Row what={"splitter: is the diameter designed"} value={golden("splitter", "diameterDesigned") === 1 ? "yes" : "no, given"} unit="" by="golden" />
       <Row what="splitter: diameter the rectifying section would need" value={g4(golden("splitter", "diameter_rectifying"))} unit="m" by="golden" />
       <Row what="splitter: diameter the stripping section would need" value={g4(golden("splitter", "diameter_stripping"))} unit="m" by="golden" />
       <Row what="splitter: approach to flooding of the busiest stage" value={g4(golden("splitter", "floodApproach_max"))} unit="" by="golden" />
       <Row what="splitter: margin of diameter" value={g3(diameterMargin())} unit="m" by="page" />
-      <Row what={"ethanol column: designed (1 yes, 0 no)"} value={g4(golden("design", "diameterDesigned"))} unit="" by="golden" />
+      <Row what={"ethanol column: is the diameter designed"} value={golden("design", "diameterDesigned") === 1 ? "yes" : "no, given"} unit="" by="golden" />
       <Row what="ethanol column: diameter" value={g4(golden("design", "diameter"))} unit="m" by="golden" />
       <Row what="ethanol column: approach to flooding of the busiest stage" value={g4(golden("design", "floodApproach_max"))} unit="" by="golden" />
     </Frame>
@@ -299,7 +302,7 @@ function ReactionCard(): JSX.Element {
         </Table.Tbody></Table>
       </Box>
       <OriginMark of="engine" run={GOLDEN(CASE_NAMES.slowRegime)} note="the case's own description of the slow regime it asks for" />
-      <Text size="xs" data-case-text="slow-regime">{caseText("slowRegime", "description")}</Text>
+      <Text size="xs" data-case-text="slow-regime">{caseText("slowRegime", "description").replace(/, C\d+ \w+$/, "")}</Text>
     </Box>
   );
 }
@@ -312,7 +315,7 @@ function AbsorberCard(): JSX.Element {
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="absorbers">{HEAD}<Table.Tbody>
           <Row what="water under pressure, structured bed: recovery of carbon dioxide" value={g4(golden("absorber", "recovery_CO2"))} unit="" by="golden" />
-          <Row what="water under pressure, structured bed: gas pressure" value={g4(golden("absorber", "P_gasIn_Pa"))} unit="Pa" by="golden" />
+          <Row what="water under pressure, structured bed: gas pressure" value={g4(golden("absorber", "P_gasIn_Pa") / 1e5)} unit="bar" by="golden" />
           <Row what="water under pressure, structured bed: bed height" value={g4(golden("absorber", "height_m"))} unit="m" by="golden" />
           <Row what="caustic at atmospheric pressure, packed bed: recovery of carbon dioxide" value={g4(golden("reactive", "recovery_CO2"))} unit="" by="golden" />
           <Row what="caustic at atmospheric pressure, packed bed: bed height" value={g4(golden("reactive", "height_m"))} unit="m" by="golden" />
@@ -328,7 +331,7 @@ function SlotRows(ids: readonly string[]): JSX.Element[] {
   return R9_SLOTS.filter((x) => ids.includes(x.id)).map((x) => (
     <Table.Tr key={x.id} data-number-of="slot" data-slot={x.id}>
       <Table.Td>{x.label}</Table.Td><Table.Td style={{ textAlign: "right" }}>not computed yet</Table.Td>
-      <Table.Td></Table.Td><Table.Td>slot</Table.Td>
+      <Table.Td></Table.Td><Table.Td>—</Table.Td>
     </Table.Tr>
   ));
 }
@@ -384,12 +387,12 @@ function HeuristicTable({ id, title, rows, runs }: {
   return (
     <Box p="xs" style={CARD} data-card={id}>
       <Title order={5}>{title}</Title>
-      {runs.map((c) => <OriginMark key={c} of="engine" run={GOLDEN(c)} />)}
+      {runs.map((c) => <OriginMark of="engine" key={c} run={GOLDEN(c)} />)}
       {pageMark("pressure drop per stage, where one exists: the product or ratio of two numbers of one run")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
           <Table.Thead><Table.Tr>
-            <Table.Th>service or choice</Table.Th><Table.Th>rule, and where it was read</Table.Th><Table.Th>engine number</Table.Th>
+            <Table.Th>service or choice</Table.Th><Table.Th>rule, and where it was read</Table.Th><Table.Th>computed number</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {rows.map((r) => {
@@ -402,14 +405,11 @@ function HeuristicTable({ id, title, rows, runs }: {
                       <Text key={c.source + c.rule} size="xs" mb={4}>{c.rule} <Text span size="xs" c="dimmed" data-source="">({c.source})</Text></Text>
                     ))}
                     {r.differ ? <Text size="xs" mb={4} data-differ=""><b>The books differ.</b> {r.differ}</Text> : null}
-                    {(r.struck ?? []).map((x) => (
-                      <Text key={x.what} size="xs" data-struck=""><b>Struck:</b> <s>{x.what}</s> ({x.why}).</Text>
-                    ))}
                   </Table.Td>
                   <Table.Td>
                     {nums.length === 0 ? <Text size="xs" data-engine="none">none</Text> : nums.map((n) => (
                       <Text key={n.what} size="xs" mb={4} data-engine={n.by}>
-                        {n.what}: {g4(n.value)}{n.unit ? ` ${n.unit}` : ""} ({n.by})
+                        {n.what}: {g4(n.value)}{n.unit ? ` ${n.unit}` : ""} ({BY_WORDS[n.by] ?? n.by})
                       </Text>
                     ))}
                   </Table.Td>

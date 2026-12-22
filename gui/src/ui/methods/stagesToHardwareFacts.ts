@@ -149,6 +149,9 @@ export function splitterCopy(raw: { readonly [rel: string]: string }, kind: Copy
     t = t.slice(0, b.start) + `murphreeEfficiency ${E};\n` + t.slice(b.start);
   } else {
     t = removeBlock(removeBlock(t, "hydraulics"), "efficiency");
+    //  The case's own charts read the tray efficiencies; a copy without the block has no such column,
+    //  and the run is refused after it has solved (seen in the browser 2026-12-22: three empty rows).
+    delete out["system/postDict"];
     if (kind === "declared") {
       const k = t.indexOf("P              34 kPa;");
       const at = k >= 0 ? k : t.indexOf("nStages");

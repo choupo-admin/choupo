@@ -121,7 +121,7 @@ export function RoundTripFigure(): JSX.Element {
   const W = 640, H = 120, bw = 120, gap = (W - 4 * bw - 20) / 3, t = { fontSize: 11, fill: INK } as const;
   return (
     <Box data-figure="roundtrip" style={SCROLL}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ minWidth: 520 }} role="img" aria-label="Schematic of the water's round trip through four machines">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ minWidth: 520, maxWidth: W * 1.15, display: "block" }} role="img" aria-label="Schematic of the water's round trip through four machines">
         <defs><marker id="se-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill={INK} /></marker></defs>
         {names.map((n, i) => {
           const x = 10 + i * (bw + gap);
@@ -209,7 +209,7 @@ export function TQFigure({ row }: { row: BoilerRow }): JSX.Element {
   const t = { fontSize: 11, fill: INK } as const;
   return (
     <Box data-figure="tq" style={SCROLL}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Temperature of the water and of the gas against the cumulative duty of the boiler">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W * 1.15, display: "block" }} role="img" aria-label="Temperature of the water and of the gas against the cumulative duty of the boiler">
         <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={INK} /><line x1={L} y1={T} x2={L} y2={H - B} stroke={INK} />
         <polyline points={line(row.tq.gas)} fill="none" stroke="var(--mantine-color-red-6)" strokeWidth={2} />
         <polyline points={line(row.tq.water)} fill="none" stroke="var(--mantine-color-blue-6)" strokeWidth={2} />
@@ -255,7 +255,7 @@ function CrossedCard({ k }: { k: Knobs }): JSX.Element {
       <Title order={5}>Example 4. Too little gas, and the chain against a single boiler</Title>
       {engineMark(CASES.boiler, "the one case with too little gas: stack, feedwater and the result of every check")}
       {pageMark("two temperatures compared; the sum of the water duties against the boiler duty of the steam cycle case, scaled by the water flow")}
-      <Text size="sm" fw={600} data-exhibit="">Example kept on purpose: the run finishes without a warning.</Text>
+      <Text size="sm" fw={600} data-exhibit="">This row is wrong on purpose: the run finishes, and only its second-law check reports the problem.</Text>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="crossed">
           <Table.Thead><Table.Tr><Table.Th>row</Table.Th><Table.Th>gas per water</Table.Th><Table.Th>stack, K</Table.Th><Table.Th>feedwater, K</Table.Th><Table.Th>margin, K</Table.Th><Table.Th>laws</Table.Th><Table.Th>page's verdict</Table.Th></Table.Tr></Table.Thead>
@@ -270,7 +270,7 @@ function CrossedCard({ k }: { k: Knobs }): JSX.Element {
         </Table>
       </Box>
       <TQFigure row={x} />
-      <Text size="sm" data-rankine="">The chain at the feedwater temperature of the steam-cycle case ({g4(rk.feedwaterK)} K): the three water duties add up to {fmtPower(rk.chainKW)} ; that case's own boiler duty, scaled by the water flow, is {fmtPower(rk.goldenScaledKW)} ; relative difference {sci(rk.relative)}.</Text>
+      <Text size="sm" data-rankine="">The chain at the feedwater temperature of the steam-cycle case ({g4(rk.feedwaterK)} K): the three water duties add up to {fmtPower(rk.chainKW)}; that case's own boiler duty, scaled by the water flow, is {fmtPower(rk.goldenScaledKW)}{rk.relative < 1e-9 ? ": the same, to round-off." : `; relative difference ${sci(rk.relative)}.`}</Text>
     </Box>
   );
 }
@@ -283,7 +283,7 @@ export function ResistanceBars({ shares }: { shares: Record<"R_film" | "R_wall" 
   let x = L;
   return (
     <Box data-figure="resistances" style={SCROLL}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Share of each resistance in the sum of the three">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W * 1.15, display: "block" }} role="img" aria-label="Share of each resistance in the sum of the three">
         {RESISTANCES.map((n) => {
           const w = shares[n] * (W - 2 * L), x0 = x; x += w;
           return (<g key={n}><rect x={x0} y={10} width={w} height={26} fill={colour[n]} opacity={0.75} />
@@ -327,6 +327,13 @@ function ResistanceCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.
   );
 }
 
+/** The engine's refusal of too large a bundle, said with its own two numbers. */
+function demandWords(message: string): string {
+  const m = /demands ([0-9.]+) kW .*at most ([0-9.]+) kW/.exec(message);
+  if (!m) return message.replace(/^ERROR:\s*/, "").split(" -- ")[0]! + ".";
+  return `the tubes could take ${fmtPower(Number(m[1]))}, but condensing all the steam gives only ${fmtPower(Number(m[2]))}.`;
+}
+
 function CoolantSweepCard(): JSX.Element {
   const stopped = stoppedCoolants();
   return (
@@ -343,7 +350,7 @@ function CoolantSweepCard(): JSX.Element {
         </Table>
       </Box>
       {stopped.map((r) => (
-        <Text key={r.coolant_T_K} size="xs" data-stop={r.coolant_T_K}>At {r.coolant_T_K.toFixed(2)} K the calculation stops: "{r.message.replace(/^ERROR:\s*/, "").split(" -- ")[0]}"; the area that already exhausts the steam is {g4(exhaustingAreaM2(r.message))} m2 (from the message), against the bundle's {g4(condenser02Row(SHIPPED_COOLANT_K)!.area)} m2.</Text>
+        <Text key={r.coolant_T_K} size="xs" data-stop={r.coolant_T_K}>At {r.coolant_T_K.toFixed(2)} K the calculation stops: {demandWords(r.message)}  An area of {g4(exhaustingAreaM2(r.message))} m² already condenses all of it, against {g4(condenser02Row(SHIPPED_COOLANT_K)!.area)} m² in the bundle.</Text>
       ))}
     </Box>
   );
@@ -440,7 +447,7 @@ export function ResidualFigure(): JSX.Element {
   const t = { fontSize: 11, fill: INK } as const;
   return (
     <Box data-figure="residual" style={SCROLL}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Residual oxygen of the deaerated water against the steam flow, logarithmic axis">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: W * 1.15, display: "block" }} role="img" aria-label="Residual oxygen of the deaerated water against the steam flow, logarithmic axis">
         <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke={INK} /><line x1={L} y1={T} x2={L} y2={H - B} stroke={INK} />
         <polyline points={rows.map((r) => `${x(r.steam_kmol_h).toFixed(1)},${y(r.residual_ug_per_kg.O2).toFixed(1)}`).join(" ")} fill="none" stroke={INK} strokeWidth={1.8} />
         {rows.map((r) => <circle key={r.steam_kmol_h} cx={x(r.steam_kmol_h)} cy={y(r.residual_ug_per_kg.O2)} r={3} fill={INK} />)}
@@ -475,6 +482,9 @@ function VentCard(): JSX.Element {
 
 // ---- step 11: the closures ----------------------------------------------------------------------------
 
+/** The engine's verdict of a law, in the reader's words. */
+const VERDICT_WORDS: Readonly<Record<string, string>> = { HOLDS: "holds", VIOLATES: "violated", NOT_JUDGED: "not checked" };
+
 function ClosuresCard(): JSX.Element {
   const cases: { name: string; laws: Record<string, string> }[] = [
     { name: CASES.boiler, laws: boilerRow(OWN_GAS_PER_WATER)!.laws }, { name: `${CASES.boiler}, too little gas`, laws: crossedRow().laws },
@@ -488,9 +498,9 @@ function ClosuresCard(): JSX.Element {
       {engineMark("four cases", "the result of each balance and law check")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="closures">
-          <Table.Thead><Table.Tr><Table.Th>case</Table.Th>{keys.map((x) => <Table.Th key={x}>{x}</Table.Th>)}</Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>case</Table.Th>{keys.map((x) => <Table.Th key={x}>{x === "secondLaw" ? "second law" : x}</Table.Th>)}</Table.Tr></Table.Thead>
           <Table.Tbody>{cases.map((c) => (
-            <Table.Tr key={c.name} data-row={c.name}><Table.Td>{c.name}</Table.Td>{keys.map((x) => <Table.Td key={x}>{c.laws[x] ?? "—"}</Table.Td>)}</Table.Tr>))}
+            <Table.Tr key={c.name} data-row={c.name}><Table.Td>{c.name}</Table.Td>{keys.map((x) => <Table.Td key={x} data-verdict={c.laws[x]}>{VERDICT_WORDS[c.laws[x] ?? ""] ?? c.laws[x] ?? "—"}</Table.Td>)}</Table.Tr>))}
           </Table.Tbody>
         </Table>
       </Box>

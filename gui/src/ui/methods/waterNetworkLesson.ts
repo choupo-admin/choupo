@@ -79,7 +79,7 @@ export const WATER_STEPS: readonly LessonStep[] = [
     formula: String.raw`F_{\min} = \max_k \frac{M(C_k)}{C_k}`,
     where: [
       { sym: "F_{\\min}", means: "least fresh water at zero concentration", unit: "kmol/h" },
-      { sym: "M(C_k)", means: "running contaminant load of all operations below the boundary C_k", unit: "kmol/h" },
+      { sym: "M(C_k)", means: "running contaminant load of all operations below that boundary", unit: "kmol/h" },
       { sym: "C_k", means: "an interval boundary, a mole fraction in parts per million" },
     ],
     note: "This target is worked out on this page from the data of the case. Choupo does not compute it.",

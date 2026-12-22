@@ -109,7 +109,7 @@ q\,u_X + z_C\,c_X &\le \ell_X\,(u_X + c_X + k)
       + `B alone, with a quality of ${pc(poolQuality(ONE))}, and all of it goes to Y. From ${CASE_TWO} (the pool made of A, with the `
       + `bypass sent to X) it reaches ${g6(TWO.objective)}, with a pool quality of ${pc(poolQuality(TWO))}, and X receives all it can take. The `
       + "profit of each is price times flow, summed over the five priced streams. Adding it up on this page "
-      + `gives the objective of each run (${g6(profitByBalance(ONE))} and ${g6(profitByBalance(TWO))}). Each certificate is LOCAL: the multipliers have the `
+      + `gives the objective of each run (${g6(profitByBalance(ONE))} and ${g6(profitByBalance(TWO))}). Each certificate is local: the multipliers have the `
       + "right sign, the {@active-constraint|active constraints} are complementary and the gradient of the Lagrangian is zero at "
       + "that point. Neither run says anything about the other, and one answer is several times better. The "
       + `multipliers of the first answer are prices that can be checked by hand: ${g4(unitPerKmolh(ONE.multipliers.find((m) => m.path === "Y.F")!.lambda))} money per kmol/h of the `
@@ -187,8 +187,8 @@ w &\le q_U\,u + u_L\,q - q_U\,u_L & w &\le q_L\,u + u_U\,q - q_L\,u_U
     ],
     body: "Replace the two bilinear terms of the problem by their envelopes and keep every other balance, "
       + "limit and bound. The result is a linear programme. The problem maximises profit, and every feasible "
-      + "blend also satisfies the relaxation. The optimum of the relaxation is therefore an UPPER bound on "
-      + "the profit. Each converged Choupo run is a feasible blend, so it gives a LOWER bound. The "
+      + "blend also satisfies the relaxation. The optimum of the relaxation is therefore an upper bound on "
+      + "the profit. Each converged Choupo run is a feasible blend, so it gives a lower bound. The "
       + "optimality gap is the upper bound less the lower bound. Over the whole range of pool quality the "
       + `relaxation gives ${g6(nodeBound(ROOT))} money per hour, against ${g6(INC.objective)} for the best run: a gap of ${g6(ROOT_GAP.absolute)}, or ${g4(ROOT_GAP.relative * 100)} % of the `
       + `run. The relaxed optimum is not a real blend. At its pool quality of ${pc(ROOT.qAtBound as number)}, the two products are `
@@ -226,7 +226,7 @@ w &\le q_U\,u + u_L\,q - q_U\,u_L & w &\le q_L\,u + u_U\,q - q_L\,u_U
       { sym: "\\bar\\pi_n", means: "the optimum of the relaxation on the box of node n, a node being one box of the tree", unit: "money/h" },
       { sym: "n", means: "the index of a node of the tree" },
       { sym: "\\underline\\pi", means: "the profit of the best converged engine run", unit: "money/h" },
-      { sym: "\\varepsilon", means: "the relative tolerance of the stopping rule, declared by the generator" },
+      { sym: "\\varepsilon", means: "the relative tolerance of the stopping rule" },
     ],
     note: "The tree is searched best bound first, splitting the interval in half, with one linear programme "
       + "for each box. The calculation is done on this page.",

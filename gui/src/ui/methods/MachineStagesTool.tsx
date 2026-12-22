@@ -143,7 +143,7 @@ export function StageStrip({ run, machine }: { run: RunRow; machine: Machine }):
           </g>
         ))}
       </svg>
-      <Text size="xs" c="dimmed">Sketch: the states are computed; the blades are not drawn.</Text>
+      <Text size="xs" c="dimmed">Sketch: the states are computed; the shape is not to scale.</Text>
     </Box>
   );
 }
@@ -169,7 +169,7 @@ function StripCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Eleme
         <Box style={SCROLL}>
           <Table withTableBorder withColumnBorders fz="xs" data-table="stations">
             <Table.Thead><Table.Tr>
-              <Table.Th>station</Table.Th><Table.Th>P, bar (Pa / 1e5)</Table.Th><Table.Th>T, K</Table.Th>
+              <Table.Th>station</Table.Th><Table.Th>P, bar</Table.Th><Table.Th>T, K</Table.Th>
             </Table.Tr></Table.Thead>
             <Table.Tbody>
               {stationsOf(run).map((s) => (

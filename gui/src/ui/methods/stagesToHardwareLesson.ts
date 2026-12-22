@@ -214,7 +214,7 @@ export const STAGES_STEPS: readonly LessonStep[] = [
       + "separate different mixtures at different pressures, so compare how each behaves, not which is best.",
     note: "The next table gives, for each service, what the reference books say, with section and page, and "
       + "the computed number where one exists. Where the books disagree, the table says so and takes no "
-      + "side. A claim that no book read here supports is struck through.",
+      + "side.",
     leadsTo: {
       tool: "packing-correlations",
       toolLabel: "Packings",

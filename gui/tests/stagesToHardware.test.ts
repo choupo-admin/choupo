@@ -155,6 +155,12 @@ describe("(d) the copies", () => {
     expect(t).toContain("nStages");
     expect(t).not.toContain("murphreeEfficiency");
   });
+  it("a copy without efficiencies drops the charts that plot them, which would refuse the run", () => {
+    //  2026-12-22: the shipped postDict plots E_MV; the copies solved and were then refused, and the page showed "—".
+    const withCharts = { ...raw, "system/postDict": "views" };
+    for (const k of ["ideal", "declared"] as const) expect(splitterCopy(withCharts, k)["system/postDict"]).toBeUndefined();
+    expect(splitterCopy(withCharts, "both")["system/postDict"]).toBe("views");
+  });
   it("the declared copy carries the mean of the computed efficiencies, once, and no block", () => {
     const t = splitterCopy(raw, "declared")["system/flowsheetDict"]!;
     expect(t.match(/murphreeEfficiency/g)?.length).toBe(1);
@@ -228,13 +234,13 @@ describe("(e3) the two heuristic tables: three fields a row", () => {
       expect(ABSORBER_ROWS.find((r) => r.id === id)!.engine()).toEqual([]);
     }
   });
-  it("both tables are on the page, with the disagreements and the struck rows", () => {
+  it("both tables are on the page, with the disagreements; a dropped claim stays in the record, off the page", () => {
     const out = html(null);
     expect(out).toContain('data-card="column-type"');
     expect(out).toContain('data-card="absorber-choice"');
     expect(out.split('data-rule="').length - 1).toBe(17);
     expect(out).toContain('data-differ=""');
-    expect(out).toContain('data-struck=""');
+    expect(out).not.toContain('data-struck=""');
   });
 });
 

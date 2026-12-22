@@ -69,7 +69,7 @@ export type Phase = "liquid" | "two-phase" | "vapour";
 export const phaseOf = (vf: number): Phase => (vf <= 1e-9 ? "liquid" : vf >= 1 - 1e-9 ? "vapour" : "two-phase");
 
 export const HP_BANNER =
-  "States, duties and work are computed by the engine (a run of the cycle case at 1 kg/s): the tint is temperature, the phase follows its vapour fraction, the condenser zones its duties.  The organs, pipes, compressor's mechanism, beads, speed and liquid level are a drawing, not to scale.";
+  "States, duties and work are computed by the engine (a run of the cycle case at 1 kg/s): the tint is temperature, the phase follows its vapour fraction, the condenser zones its duties.  The devices, pipes, compressor's mechanism, beads, speed and liquid level are a drawing, not to scale.";
 
 /** The scene state of a cycle run (null while a run is missing). */
 export function sceneState(cycle: RunResult | null | undefined, dome: RunResult | null | undefined): HpSceneState | null {

@@ -205,7 +205,7 @@ export default function HeatPump3D(p: HeatPump3DProps) {
   return (
     <SceneLayout id="hp" build={build} state={p.state} room={HP_ROOM} camera={HP_CAMERA} light={HP_LIGHT} soundMap={SILENT}
       title={p.title} rows={p.card} below
-      hint="click an organ to pick its card" banner={HP_BANNER} scales={[scaleFor(p.state)]} onPick={onPick} fallback={p.fallback}
+      hint="click a device to see its card" banner={HP_BANNER} scales={[scaleFor(p.state)]} onPick={onPick} fallback={p.fallback}
       height={p.height ?? 500} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
       cardExtra={p.cardExtra} />
   );

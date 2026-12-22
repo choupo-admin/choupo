@@ -73,7 +73,7 @@ function Frame({ id, title, run, arithmetic, assumed, children }: {
   return (
     <Box p="xs" style={CARD} data-card={id}>
       <Title order={5}>{title}</Title>
-      <OriginMark of="engine" run={GOLDEN(run)} note="the values marked engine are rows of the case's golden master" />
+      <OriginMark of="engine" run={GOLDEN(run)} note="the values marked engine are stored results of the case" />
       <OriginMark of="page" arithmetic={arithmetic} note="every flow per hour, ratio, sum and difference marked page is the page's arithmetic on the golden rows" />
       {assumed && <OriginMark of="assumption" note={assumed} />}
       <Box style={{ overflowX: "auto", maxWidth: "100%" }}>

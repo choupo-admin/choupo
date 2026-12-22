@@ -260,7 +260,7 @@ describe("deaerator (S4): the scene state is the table's", () => {
     for (const g of GASES) expect(text).toContain(`${n4(r.residual_ug_per_kg[g])} ug/kg`);
   });
   it("the banner names the engine's rows and the drawing; the two colour bars carry the log ranges", () => {
-    expect(DEA_BANNER).toContain("ONE equilibrium stage");
+    expect(DEA_BANNER).toContain("one equilibrium stage");
     expect(DEA_BANNER).toContain("a drawing, not to scale");
     expect(DEA_BANNER.split(/\.\s+/).length).toBe(2);
     const [water, vent] = deaeratorScales();
