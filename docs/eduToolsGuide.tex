@@ -334,7 +334,7 @@ a rail, or a handwheel.  While a part moves it shows the value asked for.  Where
 otherwise the engine runs on release, and the picture keeps the previous state until the answer arrives.  A part changes only what the case
 declares, on the range of the page's own knob, and the same values can be set by number under the picture.  The parts are: in the heat pump the
 valve's wheel (superheat), a handle at the liquid end of the condenser (subcooling), one on each exchanger (its saturation temperature) and one on the compressor
-(isentropic efficiency); in the glass column the reflux valve and the feed, which slides from plate to plate; in the adsorption column the velocity and the
+(isentropic efficiency); in the glass column the reflux valve and the feed, which slides from plate to plate, and at total reflux the heater of the flask (boil-up) and its charge (benzene); in the adsorption column the velocity and the
 CO$_2$ of the feed; in the turbine and compressor the number of stages and their efficiency; in the boiler the gas flow, in the two condensers the
 cooling water and the air, in the deaerator the steam valve; in the four thermodynamic experiments the outside pressure, the upstream pressure, the temperature and fill
 of the tank, the heat and the charge.  The place of a handle is a drawing.  Code: \file{gui/src/ui/glassLab/grips.ts}.
@@ -344,10 +344,15 @@ The second chapter of the Distillation family, written as a handbook chapter, an
 (\file{gui/src/ui/glassLab/}), a small three-dimensional room with a camera, three view modes, a quality tier, optional sound and a
 fallback.  The page runs the engine's full MESH solution of a pilot glass sieve-plate column of benzene and toluene (case
 \code{steady/distillation/column36\_glass\_pilot}, ten stages, a declared 0.18~m bore) live in the browser, or the industrial column of the
-same mixture (\code{column35\_glass\_column}, fifteen stages), chosen by a selector, and draws it, with three knobs (reflux ratio, number of stages, feed stage) each of which rewrites one scalar of the case's dictionary and re-runs the engine, the previous steady state staying on screen under a banner until the new one arrives: each plate coloured by the mole fraction
+same mixture (\code{column35\_glass\_column}, fifteen stages), or the pilot at total reflux (below), chosen by a selector, and draws it, with three knobs (reflux ratio, number of stages, feed stage) each of which rewrites one scalar of the case's dictionary and re-runs the engine, the previous steady state staying on screen under a banner until the new one arrives: each plate coloured by the mole fraction
 of the more volatile component in its liquid, the arrow widths of the schematic proportional to the molar flows, a click on a plate opening
 its card with $T$, $x$, $y$, $L$, $V$ and the plate's rating, every row naming its origin (engine or page).  The three modes (\emph{Real glass}, \emph{Augmented}, \emph{Schematic}) change the drawing and not the numbers.  Without
 WebGL2 the page draws the two-and-a-half-dimensional figure of the same model.
+\emph{The pilot at total reflux} (C1023, case \code{steady/distillation/totalReflux03\_glass\_pilot}, Theory Guide \code{sec:total-reflux}) is the experiment that measures
+the efficiency of the plates: the distillate line ends at a shut valve, there is no feed, no receiver and no bottoms line, and the three controls are the boil-up,
+the number of stages and the benzene in the flask.  Each run adds a row to the table of the last section: the liquids of the top and the bottom plate, the
+equilibrium stages between them (Fenske), the plates between the samples, the overall efficiency, the mean Murphree efficiency, the flood approach and the weeping plates.  The Murphree
+efficiency is computed by the engine from the plate's dimensions, not measured on this column, and weeping is flagged but not subtracted.
 \emph{What is the engine's:} the temperature and liquid and vapour compositions of every stage, the product and reflux flows, the duties, and
 the tray rating (flood approach, pressure drop, downcomer backup), the reflux ratio and the feed flow of the schematic's labels.
 \emph{What the case declares:} the weir height, at which the liquid of a plate is drawn (the weir crest is outside the published profile and

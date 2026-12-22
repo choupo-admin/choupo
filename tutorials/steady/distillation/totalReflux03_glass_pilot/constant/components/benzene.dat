@@ -1,0 +1,13 @@
+/*---------------------------------------------------------------------------*\
+  benzene -- case-local PARTIAL overlay of the standard record: the Fuller
+  diffusion volume, which the catalogue record does not carry (toluene's does).
+  Everything else is the catalogue's.
+
+  Source of the value: 6 C x 15.9 + 6 H x 2.31 - 18.3 (aromatic ring) = 90.96
+  (Poling, Prausnitz & O'Connell 5ed Table 11-1, p. 11.11), the same revised
+  increments that give the catalogue's 111.5 for toluene.
+\*---------------------------------------------------------------------------*/
+overlayOf benzene;
+variationReason "adds diffusionVolume 90.96 (Fuller), which the catalogue record benzene does not carry: 6 C x 15.9 + 6 H x 2.31 - 18.3 for the aromatic ring (Poling, Prausnitz & O'Connell 5ed Table 11-1, p. 11.11), the increments of the catalogue's toluene value";
+
+diffusionVolume 90.96;

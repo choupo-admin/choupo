@@ -67,6 +67,8 @@ export interface GlassStage {
   /** Liquid and vapour flows leaving the stage [kmol/h]: ONLY where the engine publishes them. */
   L?: number;
   V?: number;
+  /** The Murphree vapour efficiency the engine applied to the stage, where the run publishes it. */
+  EMV?: number;
   rating?: StageRating;
 }
 
@@ -110,6 +112,19 @@ export interface GlassColumn {
   /** Engine KPIs `nFeeds`, `nSideDraws` (undefined when the run publishes none). */
   nFeeds?: number;
   nSideDraws?: number;
+  /** A column at total reflux (C1023): no feed and no product, so D = B = F = 0, feedStage = 0 and R is infinite. */
+  totalReflux?: TotalRefluxResult;
+}
+
+/** What the engine publishes of a total-reflux run: the efficiency experiment (light key, Theory Guide sec:total-reflux). */
+export interface TotalRefluxResult {
+  /** Mole fraction of the light key in the flask, in the reflux and in the liquids leaving the top and the bottom plate. */
+  xFlask: number; xReflux: number; xTopPlate: number; xBottomPlate: number;
+  /** Mean relative volatility between those two plates, the equilibrium stages between their liquids (Fenske),
+   *  the plates between them (page: nTrays - 1), and the ratio, the overall efficiency. */
+  alpha: number; theoretical: number; platesBetween: number; Eo: number;
+  /** Mean Murphree vapour efficiency of the plates. */
+  EMV: number;
 }
 
 const stream = (s: ColumnPartStream): GlassStream => ({
@@ -120,8 +135,11 @@ const stream = (s: ColumnPartStream): GlassStream => ({
 export function readGlassColumn(r: RunResult | null | undefined): GlassColumn | null {
   if (!r?.kpis || !r.profiles) return null;
   for (const [unit, k] of Object.entries(r.kpis)) {
-    const need = ["nStages", "feedStage", "R", "D", "B", "Q_condenser_kW", "Q_reboiler_kW", "V_boilup_kmol_h", "T_top", "T_bottom"];
-    if (!need.every((key) => typeof k[key] === "number")) continue;
+    const has = (keys: readonly string[]): boolean => keys.every((key) => typeof k[key] === "number");
+    const atTotalReflux = has(["x_reflux_LK", "x_reboiler_LK", "x_topTray_LK", "x_bottomTray_LK", "alpha_mean",
+      "theoreticalStages_trays", "overallTrayEfficiency", "E_MV_mean", "V_boilup", "nTrays"]);
+    if (!has(["nStages", "Q_condenser_kW", "Q_reboiler_kW", "T_top", "T_bottom"])) continue;
+    if (!atTotalReflux && !has(["feedStage", "R", "D", "B", "V_boilup_kmol_h"])) continue;
     const prof = r.profiles.find((p) => p.unit === unit);
     if (!prof) continue;
     const cols = prof.columns;
@@ -130,12 +148,12 @@ export function readGlassColumn(r: RunResult | null | undefined): GlassColumn | 
     const T = cols["T"], stage = cols["stage"];
     if (!T || !stage || comps.length < 2 || T.length < 3) continue;
     const N = T.length;
-    const feedStage = k["feedStage"]!;
+    const feedStage = atTotalReflux ? 0 : k["feedStage"]!;
     const L = cols["L_kmol_h"], V = cols["V_kmol_h"];
     const hasTraffic = !!L && !!V && L.length === N && V.length === N;
     const fl = cols["floodApproach"], dp = cols["dP_Pa"], hb = cols["h_backup_mm"], sg = cols["sigma"];
     const hasRating = !!fl && !!dp && !!hb && !!sg;
-    const how = cols["h_ow_mm"], wp = cols["weeps"];
+    const how = cols["h_ow_mm"], wp = cols["weeps"], em = cols["E_MV"];
     const stages: GlassStage[] = [];
     for (let j = 0; j < N; ++j) {
       const x: { [c: string]: number } = {}, y: { [c: string]: number } = {};
@@ -145,6 +163,8 @@ export function readGlassColumn(r: RunResult | null | undefined): GlassColumn | 
         stage: stage[j]!, T: T[j]!, x, y, isFeed: stage[j]! === feedStage, isReboiler,
       };
       if (hasTraffic) { st.L = L![j]!; st.V = V![j]!; }
+      else if (atTotalReflux && V?.length === N) st.V = V[j]!;
+      if (em && !isReboiler) st.EMV = em[j]!;
       if (hasRating && !isReboiler) {
         st.rating = { floodApproach: fl![j]!, dP_Pa: dp![j]!, h_backup_mm: hb![j]!, sigma: sg![j]! };
         if (how) st.rating.h_ow_mm = how[j]!;
@@ -162,9 +182,9 @@ export function readGlassColumn(r: RunResult | null | undefined): GlassColumn | 
     const feedName = qKey ? qKey.slice(5, -2) : undefined;
     const feedStream = r.streams.find((s) => s.name === feedName && s.role === "feed")
       ?? r.streams.find((s) => s.role === "feed");
-    const D = k["D"]! * SECONDS_PER_HOUR, B = k["B"]! * SECONDS_PER_HOUR;
+    const D = (k["D"] ?? 0) * SECONDS_PER_HOUR, B = (k["B"] ?? 0) * SECONDS_PER_HOUR;
     const col: GlassColumn = {
-      unit, N, feedStage, components: comps, lightKey, stages, R: k["R"]!, D, B, F: D + B,
+      unit, N, feedStage, components: comps, lightKey, stages, R: atTotalReflux ? Infinity : k["R"]!, D, B, F: D + B,
       feed: {
         ...(qKey ? { q: k[qKey]! } : {}),
         ...(feedName && typeof k[`feed_${feedName}_T_bubble`] === "number" ? { T_bubble: k[`feed_${feedName}_T_bubble`]! } : {}),
@@ -173,8 +193,13 @@ export function readGlassColumn(r: RunResult | null | undefined): GlassColumn | 
           vf: feedStream.vf ?? NaN, composition: { ...(feedStream.composition ?? {}) } } } : {}),
       },
       Q_condenser_kW: k["Q_condenser_kW"]!, Q_reboiler_kW: k["Q_reboiler_kW"]!,
-      V_boilup_kmolh: k["V_boilup_kmol_h"]!,
+      V_boilup_kmolh: atTotalReflux ? k["V_boilup"]! * SECONDS_PER_HOUR : k["V_boilup_kmol_h"]!,
       T_top: k["T_top"]!, T_bottom: k["T_bottom"]!, parts, hasTraffic,
+    };
+    if (atTotalReflux) col.totalReflux = {
+      xFlask: k["x_reboiler_LK"]!, xReflux: k["x_reflux_LK"]!, xTopPlate: k["x_topTray_LK"]!, xBottomPlate: k["x_bottomTray_LK"]!,
+      alpha: k["alpha_mean"]!, theoretical: k["theoreticalStages_trays"]!, platesBetween: k["nTrays"]! - 1,
+      Eo: k["overallTrayEfficiency"]!, EMV: k["E_MV_mean"]!,
     };
     if (typeof k["nFeeds"] === "number") col.nFeeds = k["nFeeds"];
     if (typeof k["nSideDraws"] === "number") col.nSideDraws = k["nSideDraws"];
@@ -277,11 +302,17 @@ export function trafficWhyNot(t: StageTraffic | TrafficRefused): string | null {
  * flow whose two cuts are both pinches is null).  Refused (never guessed) for several feeds, a
  * side draw, a partial condenser, or a run without the condensate stream.  Where the engine
  * publishes the traffic (S1) the engine's columns are returned.
+ * At total reflux every cut carries the same flow up and down (nothing leaves the column), so
+ * L_j = V_(j+1) on the engine's own V, and the flask gives back no liquid (L_N = 0).
  */
 export function deriveTraffic(col: GlassColumn): StageTraffic | TrafficRefused {
   const N = col.N;
   if (col.hasTraffic)
     return { origin: "engine", L: col.stages.map((s) => s.L ?? null), V: col.stages.map((s) => s.V ?? null), cutComponent: [] };
+  if (col.totalReflux) {
+    const v = col.stages.map((s) => s.V ?? null);
+    return { origin: "page", L: v.map((_, i) => (i === N - 1 ? 0 : v[i + 1]!)), V: v, cutComponent: [] };
+  }
   if (col.nFeeds !== 1) return { refused: `${col.nFeeds ?? "an unknown number of"} feeds: the envelope balance is derived for one feed only` };
   if ((col.nSideDraws ?? 0) > 0) return { refused: "a side draw: the envelope balance is derived for two products only" };
   if (col.condenserVariant !== undefined && col.condenserVariant !== "total")
@@ -369,6 +400,8 @@ export interface Plate3d {
   flooded: boolean | null;
   downcomerFlooded: boolean | null;
   weeps: boolean | null;
+  /** Engine: the Murphree vapour efficiency applied to the plate (null where the run publishes none). */
+  EMV: number | null;
 }
 
 export interface ColumnScene3d {
@@ -393,6 +426,8 @@ export interface ColumnScene3d {
   P_Pa: number | null;
   /** Engine KPI `weepingStages`: the number of trays the weep check flags; null where the run publishes none. */
   weepingStages: number | null;
+  /** The run is at total reflux: no feed, no product and no reflux ratio are drawn. */
+  totalReflux: boolean;
 }
 
 const R_GAS = 8.314462618;
@@ -434,6 +469,7 @@ export function columnScene3d(col: GlassColumn, hyd?: DeclaredHydraulics): Colum
       flooded,
       downcomerFlooded: r && dcLimit_mm !== null ? r.h_backup_mm > dcLimit_mm : null,
       weeps: r && r.weeps !== undefined ? r.weeps : null,
+      EMV: s.EMV ?? null,
     };
   });
   return {
@@ -451,6 +487,7 @@ export function columnScene3d(col: GlassColumn, hyd?: DeclaredHydraulics): Colum
     distillate_kmolh: col.D, bottoms_kmolh: col.B, P_Pa: P,
     refluxRatio: col.R, ...feedFlow(col),
     weepingStages: col.rating?.weepingStages ?? null,
+    totalReflux: col.totalReflux !== undefined,
   };
 }
 
@@ -587,15 +624,16 @@ export function glassGeometry(col: GlassColumn, opt: GlassOptions): GlassGeometr
   const firstY = trays[0]!.cy, lastY = trays[trays.length - 1]!.cy;
   const reflux = col.parts["reflux"]?.F_kmolh ?? col.R * col.D;
   const boil = col.parts["boilup"]?.F_kmolh ?? col.V_boilup_kmolh;
-  const feedY = trays[col.feedStage - 1]!.cy;
+  const feedY = trays[Math.max(0, col.feedStage - 1)]!.cy;
   const feed = feedFlow(col);
-  const arrows: GlassArrow[] = [
+  //  at total reflux only the two internal flows exist
+  const arrows = ([
     { kind: "feed", widthPx: w(feed.feed_kmolh), flow_kmolh: feed.feed_kmolh, x1: 24, y1: feedY, x2: shellX + 4, y2: feedY },
     { kind: "reflux", widthPx: w(reflux), flow_kmolh: reflux, x1: cx + 30, y1: 104, x2: cx + 30, y2: firstY - 24 },
     { kind: "distillate", widthPx: w(col.D), flow_kmolh: col.D, x1: 486, y1: 30, x2: 618, y2: 30 },
     { kind: "boilup", widthPx: w(boil), flow_kmolh: boil, x1: 440, y1: lastY - 6, x2: shellX + shellW + 4, y2: lastY - 6 },
     { kind: "bottoms", widthPx: w(col.B), flow_kmolh: col.B, x1: 492, y1: lastY + 14, x2: 618, y2: lastY + 14 },
-  ];
+  ] as GlassArrow[]).filter((a) => !col.totalReflux || a.kind === "reflux" || a.kind === "boilup");
 
   return {
     viewBox: { w: W, h: H },

@@ -20,7 +20,7 @@
 
   NO RESULT NUMBER IS TYPED HERE.  Every temperature, composition and flow on
   the page is read from the engine's run of steady/distillation/column36_glass_pilot
-  (or column35_glass_column), by case/glassColumn.ts.  The sound mappings are
+  (or column35_glass_column, or totalReflux03_glass_pilot), by case/glassColumn.ts.  The sound mappings are
   those of ui/glassLab/soundMap.ts.
 \*---------------------------------------------------------------------------*/
 
@@ -32,7 +32,8 @@ export const GLASS_OPENING = "A distillation column is a stack of equilibrium st
   + "and pressure.  The view below draws a laboratory glass column from the engine's solution of such a column "
   + "(a full MESH model, rated for tray hydraulics): the colour, the temperature and the flows of each plate are "
   + "the engine's, the froth, the bubbles and the motion are drawn for the eye.  The pilot column is the case "
-  + "shown first; the industrial column of the same mixture is selectable.";
+  + "shown first; the same pilot at total reflux, the experiment that measures the efficiency of its plates, and the "
+  + "industrial column of the same mixture are selectable.";
 
 export const GLASS_STEPS: readonly LessonStep[] = [
   {
@@ -107,6 +108,33 @@ export const GLASS_STEPS: readonly LessonStep[] = [
       + "to one another.  It is not a start-up, a disturbance or a response in time, and no time scale of the "
       + "animation is a time scale of the column.  A dynamic column is a different model, not drawn here.",
   },
+  {
+    n: 6,
+    title: "Total reflux: the efficiency of the plates",
+    body: "In the laboratory the efficiency of the plates is measured at total reflux.  The column is charged, the "
+      + "distillate valve stays shut and the flask is heated: nothing enters and nothing leaves, and all the "
+      + "condensate returns to the top plate.  Between any two plates the liquid falling then has the flow and the composition of "
+      + "the vapour rising, \\(y_{j+1} = x_j\\), so the {@operating-line|operating line} is the diagonal and the column gives the "
+      + "largest separation its plates can make.  Samples of the liquid leaving the top and the bottom plate give "
+      + "the number of {@equilibrium-stage|equilibrium stages} between them by the {@fenske-equation|Fenske equation}, "
+      + "with the mean {@relative-volatility|relative volatility} of the two plates; that number over the plates that stand between the samples is "
+      + "the overall efficiency.  Choose the pilot at total reflux above and turn the heater: each run adds a row to "
+      + "the table.  As the boil-up rises the efficiency falls: slowly at first, because the vapour spends less "
+      + "time in the liquid, and steeply when the plates come near flood, because the vapour carries drops of liquid to the plate above and undoes part of its work.  The "
+      + "overall efficiency is not the {@stage-efficiency|Murphree efficiency} of a plate: one counts stages over the column, the other "
+      + "compares the vapour leaving one plate with equilibrium, and the two differ where the slope of the "
+      + "equilibrium curve differs from one.  In these runs the engine computes the Murphree efficiency of each plate "
+      + "from its dimensions and the properties of the mixture; no measurement of this column stands behind it.  At the "
+      + "low end of the heater the plates weep, which the engine flags and does not subtract from the efficiency.",
+    formula: String.raw`E_o = \frac{1}{N_p - 1}\,\frac{\ln\!\left[\dfrac{x_T}{1 - x_T}\,\dfrac{1 - x_B}{x_B}\right]}{\ln \bar\alpha}`,
+    where: [
+      { sym: "E_o", means: "overall efficiency of the plates", unit: "1" },
+      { sym: "N_p", means: "number of plates in the column; one fewer stand between the two samples", unit: "1" },
+      { sym: "x_T", means: "mole fraction of benzene in the liquid leaving the top plate", unit: "mol/mol" },
+      { sym: "x_B", means: "mole fraction of benzene in the liquid leaving the bottom plate", unit: "mol/mol" },
+      { sym: "\\bar\\alpha", means: "relative volatility, geometric mean of the top and the bottom plate", unit: "1" },
+    ],
+  },
 ];
 
 export const GLASS_LIMITS: readonly LessonLimit[] = [
@@ -128,7 +156,8 @@ export const GLASS_LIMITS: readonly LessonLimit[] = [
   {
     id: "one-mixture",
     title: "One mixture and a rating",
-    body: "Both cases are benzene and toluene on the full MESH model.  The tray rating runs after the solution "
+    body: "The cases are benzene and toluene: the columns with a feed on the full MESH model, the column at total reflux "
+      + "marched plate by plate from the flask, whose composition is given because a steady model has no hold-up.  The tray rating runs after the solution "
       + "and its pressure drop is not fed back; its range of validity is in the Theory Guide.",
   },
 ];

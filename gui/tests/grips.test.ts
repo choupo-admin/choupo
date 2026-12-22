@@ -88,6 +88,13 @@ describe("grips", () => {
     a.dispatchEvent(ev("pointerup", 600, 500)); expect(g.held()).toBeNull();
     expect(released.mock.invocationCallOrder[0]!).toBeGreaterThan(onCommit.mock.invocationCallOrder[0]!);
   });
+  it("a quiet part shows its label only while it is pointed at", () => {
+    const { el } = rig([{ ...slide, quiet: true }, wheel], { a: 5, w: 1 });
+    const label = (id: string) => [...el(id).children].find((c) => (c.textContent ?? "") !== "")!;
+    expect([label("a").style.display, label("w").style.display]).toEqual(["none", ""]);
+    el("a").dispatchEvent(ev("pointerenter", 500, 500)); expect(label("a").style.display).toBe("");
+    el("a").dispatchEvent(ev("pointerleave", 500, 500)); expect(label("a").style.display).toBe("none");
+  });
   it("dispose leaves neither meshes nor elements", () => {
     const { g, scene, host } = rig([slide, wheel], { a: 1, w: 1 });
     expect(scene.children.length).toBeGreaterThan(0); g.dispose();

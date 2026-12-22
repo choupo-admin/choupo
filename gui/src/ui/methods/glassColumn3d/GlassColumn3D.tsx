@@ -104,10 +104,14 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
   const startMode = useRef(p.mode ?? "augmented").current;
   // default: the upper half at a readable size (the schematic starts on the whole column)
   const camera = useMemo(() => columnCamera(layout, p.view ?? (startMode === "schematic" ? "whole" : "upper"), p.plate), [layout, p.view, p.plate, startMode]);
-  const go = (v: "whole" | "upper" | "plate", plate?: number) => { const c = columnCamera(layout, v, plate); handle.current?.flyTo({ position: c.position, target: c.target }); };
+  const go = (v: "whole" | "upper" | "plate" | "flask", plate?: number) => { const c = columnCamera(layout, v, plate); handle.current?.flyTo({ position: c.position, target: c.target }); };
   const state = useMemo(() => stateFromScene(p.scene), [p.scene]);
   const plateIds = useMemo(() => p.scene.plates.map((q) => q.stage), [p.scene]);
   const soundMap = useMemo(() => (st: ColumnState) => { const m = soundMix(st, plateIds, p.soundRef); return { bed: m.bed, blip: m.blip, boil: m.boil, drop: m.drop, trickle: m.drop }; }, [plateIds, p.soundRef]);
+  //  the schematic writes its readings beside the plates and the flask: the parts keep their labels for the hand
+  const [mode, setMode] = useState<ViewMode>(startMode);
+  const specs = p.grips?.specs;
+  const shown = useMemo(() => (mode === "schematic" ? specs?.map((s) => ({ ...s, quiet: true })) : specs), [mode, specs]);
   const card = picked !== null ? pickCard(p.scene, picked) : null;
   const flooded = floodedStages(p.scene);
   //  the list under the picture describes the 3D scene: without WebGL2 the SVG figure stands there with its own caption
@@ -140,21 +144,24 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
     <div>
     <GlassLabView
       build={build} state={state} room={room} camera={camera} light={light}
-      grips={p.grips} fallback={p.fallback} height={p.height ?? 640} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
+      grips={p.grips && shown && { ...p.grips, specs: shown }} fallback={p.fallback} height={p.height ?? 640} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
       legend={legend}
       soundMap={soundMap}
       handleRef={handle}
       toolbarExtra={<>
         <Button size="compact-xs" variant="default" onClick={() => go("whole")}>Whole column</Button>
         <Button size="compact-xs" variant="default" onClick={() => go("upper")}>Head and top plates</Button>
+        {p.scene.totalReflux && <Button size="compact-xs" variant="default" onClick={() => go("flask")}>Flask and heater</Button>}
         {picked !== null && picked <= layout.nPlates && <Button size="compact-xs" variant="default" onClick={() => go("plate", picked)}>Go to plate {picked}</Button>}
       </>}
-      onMode={(m) => go(m === "schematic" ? "whole" : "upper")}
+      onMode={(m) => { setMode(m); go(m === "schematic" || p.scene.totalReflux ? "whole" : "upper"); }}
       banner={<><Text size="xs" c="dimmed">{BANNER}</Text>
         {scale && <Text size="xs" c="dimmed" data-legend="scale">{scale}</Text>}
         {flooded.length > 0 && <Text size="xs" c="red" data-flood-note="">{floodNote(flooded)}</Text>}
-        {p.scene.weepingStages !== null && p.scene.weepingStages > 0 && <Text size="xs" data-weep-note="">{weepNote(p.scene.weepingStages)}</Text>}<Text size="xs" c="dimmed">The wheel scrolls the page; Ctrl + wheel zooms the view and a drag turns it (on a phone: two fingers); the lower plates and the reboiler are below this view (Whole column shows everything). Click a plate to read it.</Text>
-        {p.grips && <Text size="xs" c="dimmed">Turn the orange wheel to change the reflux; the orange handle of the feed slides from plate to plate (Whole column shows it).  Each release runs the engine.</Text>}</>}
+        {p.scene.weepingStages !== null && p.scene.weepingStages > 0 && <Text size="xs" data-weep-note="">{weepNote(p.scene.weepingStages)}</Text>}<Text size="xs" c="dimmed">The wheel scrolls the page; Ctrl + wheel zooms the view and a drag turns it (on a phone: two fingers){p.scene.totalReflux ? "" : "; the lower plates and the reboiler are below this view (Whole column shows everything)"}. Click a plate to read it.</Text>
+        {p.grips && <Text size="xs" c="dimmed">{p.scene.totalReflux
+          ? "The distillate valve is shut: nothing enters and nothing leaves.  Turn the orange wheel of the heater to change the boil-up; the orange handle by the flask changes its benzene (Flask and heater brings both near)."
+          : "Turn the orange wheel to change the reflux; the orange handle of the feed slides from plate to plate (Whole column shows it)."}  Each release runs the engine.</Text>}</>}
       onPick={(id) => { const m = /^stage:(\d+)$/.exec(id); if (m) setPicked(Number(m[1])); }}
     />
     {below}

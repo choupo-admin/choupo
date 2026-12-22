@@ -1,0 +1,66 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict (v2) -- benzene / toluene, the ideal pair of
+  column36_glass_pilot (Raoult, ideal-gas vapour at 1 atm).
+
+  TRANSPORT, read only by the computed plate efficiency and by the rating:
+    vapour viscosity   Chung (Vc ESTIMATED from Zc(omega), announced)
+    vapour diffusion   Fuller (toluene's volume from its record, benzene's
+                       from constant/components/benzene.dat)
+    liquid viscosity   the component records' own laws
+    liquid diffusion   Wilke-Chang, both ways, combined linearly in D mu
+    surface tension    Brock-Bird
+  None of them is fitted to a measurement of this column.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( benzene toluene );
+
+equilibrium
+{
+    formulation gammaPhi;
+
+    liquid
+    {
+        activityModel ideal;            // gamma = 1 identically (Raoult)
+        standardState pureLiquid;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}
+
+transport
+{
+    vapour
+    {
+        viscosity   { model Chung; }
+        diffusivity { model Fuller; }
+    }
+    liquid
+    {
+        viscosity { }       // the component records' own laws
+        diffusivity
+        {
+            returns             effective;
+            composition         { rule AndersonBabb; }
+            infiniteDilution    { default { model WilkeChang; } }
+            thermodynamicFactor { take 1; }
+        }
+    }
+    interface
+    {
+        surfaceTension { model BrockBird; }
+    }
+}

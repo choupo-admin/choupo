@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 319,
-  "linkCount": 1592,
+  "linkCount": 1597,
   "chapterCount": 169,
   "concepts": [
     {
@@ -78,6 +78,10 @@
       "linkedFrom": [
         {
           "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "glass-column",
           "marks": 1
         }
       ]
@@ -5713,6 +5717,10 @@
           "marks": 1
         },
         {
+          "tool": "glass-column",
+          "marks": 1
+        },
+        {
           "tool": "mccabe",
           "marks": 1
         },
@@ -7092,6 +7100,10 @@
           "marks": 1
         },
         {
+          "tool": "glass-column",
+          "marks": 1
+        },
+        {
           "tool": "fitted-model-limits",
           "marks": 1
         },
@@ -7147,6 +7159,10 @@
         },
         {
           "tool": "unit-operation-principle",
+          "marks": 1
+        },
+        {
+          "tool": "glass-column",
           "marks": 1
         },
         {
@@ -7423,6 +7439,10 @@
         },
         {
           "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "glass-column",
           "marks": 1
         },
         {
@@ -13754,6 +13774,26 @@
         {
           "concept": "steady-state",
           "in": "A steady state, animated"
+        },
+        {
+          "concept": "operating-line",
+          "in": "Total reflux: the efficiency of the plates"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Total reflux: the efficiency of the plates"
+        },
+        {
+          "concept": "fenske-equation",
+          "in": "Total reflux: the efficiency of the plates"
+        },
+        {
+          "concept": "relative-volatility",
+          "in": "Total reflux: the efficiency of the plates"
+        },
+        {
+          "concept": "stage-efficiency",
+          "in": "Total reflux: the efficiency of the plates"
         }
       ]
     },

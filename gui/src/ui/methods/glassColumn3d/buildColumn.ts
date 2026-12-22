@@ -250,12 +250,18 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
   };
   const yRef = yP[0]! + 0.1, yDist = 0.38;
   const refluxPts: Array<[number, number, number]> = [[0, yCone + 0.04, 0], [-0.24, yCone + 0.04, 0], [-0.24, yRef, 0], [-RO + 0.004, yRef, 0]];
-  const distPts: Array<[number, number, number]> = [[0, yCone + 0.04, 0], [0.26, yCone + 0.04, 0], [0.26, yDist, 0], [0.52, yDist, 0], [0.52, 0.2, 0]];
+  //  at total reflux the take-off line ends at its shut valve, empty, and there is no receiver and no bottoms line
+  const total = scene0.totalReflux;
+  const distPts: Array<[number, number, number]> = total
+    ? [[0, yCone + 0.04, 0], [0.26, yCone + 0.04, 0], [0.26, yCone - 0.16, 0]]
+    : [[0, yCone + 0.04, 0], [0.26, yCone + 0.04, 0], [0.26, yDist, 0], [0.52, yDist, 0], [0.52, 0.2, 0]];
+  const yValve = total ? yCone - 0.12 : yDist + 0.14;
   pathTube(refluxPts, 0.0085, tubeSkin, 4);
   pathTube(distPts, 0.0085, tubeSkin, 4);
   const refluxLiq = pathTube(refluxPts, 0.003, M.liquid({ tint: tint0.clone() }), 3);
   liqMats.push(refluxLiq.mesh.material as T.MeshPhysicalMaterial);
   const distLiq = pathTube(distPts, 0.003, refluxLiq.mesh.material as T.Material, 3);
+  distLiq.mesh.visible = !total;
   //  The condensate on the coil (design 3.2): a liquid sleeve round the coil, beads running down it and drops
   //  falling from its lower end into the dividing funnel.  How much is drawn follows the engine's Q_C
   //  (sceneParams.condensateFilm); the look is ILLUSTRATIVE.  It carries the colour of the reflux line (y of stage 1).
@@ -269,12 +275,12 @@ function buildColumn(kit: Kit, scene0: ColumnScene3d, layout: ColumnLayout, onFi
   const hp = new T3.Vector3();
   let lastFilm = -1;
   // PTFE valve on the distillate line, a receiver on the bench, a second one at the bottoms outlet
-  const valve = new T3.Mesh(keep(new T3.CylinderGeometry(0.014, 0.014, 0.05, 20)), ptfe); valve.position.set(0.26, yDist + 0.14, 0); valve.castShadow = true; addOpaque(valve);
-  const lever = new T3.Mesh(keep(new T3.BoxGeometry(0.05, 0.008, 0.008)), ptfe); lever.position.set(0.285, yDist + 0.14, 0); addOpaque(lever);
+  const valve = new T3.Mesh(keep(new T3.CylinderGeometry(0.014, 0.014, 0.05, 20)), ptfe); valve.position.set(0.26, yValve, 0); valve.castShadow = true; addOpaque(valve);
+  const lever = new T3.Mesh(keep(new T3.BoxGeometry(0.05, 0.008, 0.008)), ptfe); lever.position.set(0.285, yValve, 0); addOpaque(lever);
   const recPts = [v2(0.0, 0.0), v2(0.07, 0.0), v2(0.075, 0.01), v2(0.05, 0.11), v2(0.017, 0.15), v2(0.02, 0.2), v2(0.027, 0.205), v2(0.02, 0.2), v2(0.0165, 0.15), v2(0.046, 0.105), v2(0.067, 0.012), v2(0.0, 0.006)];
-  const receiver = kit.see(new T3.Mesh(keep(new T3.LatheGeometry(recPts, 48)), M.glassSkin("wall")), 10); receiver.position.set(0.52, 0.0, 0);
-  const receiverB = kit.see(new T3.Mesh(receiver.geometry, M.glassSkin("wall")), 10); receiverB.position.set(0.31, 0.0, 0);
-  pathTube([[RO - 0.01, 0.29, 0.0], [0.2, 0.29, 0.0], [0.31, 0.29, 0.0], [0.31, 0.2, 0]], 0.0085, tubeSkin, 4);
+  const receiver = kit.see(new T3.Mesh(keep(new T3.LatheGeometry(recPts, 48)), M.glassSkin("wall")), 10); receiver.position.set(0.52, 0.0, 0); receiver.visible = !total;
+  const receiverB = kit.see(new T3.Mesh(receiver.geometry, M.glassSkin("wall")), 10); receiverB.position.set(0.31, 0.0, 0); receiverB.visible = !total;
+  if (!total) pathTube([[RO - 0.01, 0.29, 0.0], [0.2, 0.29, 0.0], [0.31, 0.29, 0.0], [0.31, 0.2, 0]], 0.0085, tubeSkin, 4);
   // the reflux stream where the line enters, onto plate 1 (a falling thread)
   const thread = new T3.Mesh(unitBox, refluxLiq.mesh.material as T.Material); thread.scale.set(1e-4, 1e-4, 1e-4); kit.see(thread, 3);
 
@@ -468,8 +474,10 @@ function buildSchematic(kit: Kit, scene: ColumnScene3d, layout: ColumnLayout, di
   lines.push(...stroke(coilPts, INK * 0.9));
   const yRef = yP[0]! + 0.1;
   lines.push(...stroke([[0, yCone + 0.04], [-0.24, yCone + 0.04], [-0.24, yRef], [-ri, yRef]], INK * 0.9));
-  lines.push(...stroke([[0, yCone + 0.04], [0.3, yCone + 0.04]], INK * 0.9));
-  lines.push(...stroke([[ri, cy - 0.03], [0.3, cy - 0.03]], INK * 0.9));
+  if (!scene.totalReflux) {
+    lines.push(...stroke([[0, yCone + 0.04], [0.3, yCone + 0.04]], INK * 0.9));
+    lines.push(...stroke([[ri, cy - 0.03], [0.3, cy - 0.03]], INK * 0.9));
+  }
   flat(lines, ink, 24);
   // mantle
   flat(stroke(arc(0, cy, R0 + 0.02, Math.PI * 1.05, Math.PI * 1.95, 48), INK * 1.8), ink, 24);

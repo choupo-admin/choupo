@@ -2,14 +2,14 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 319 concepts, each with one home section, and 1592 links to them from the prose of 169 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 319 concepts, each with one home section, and 1597 links to them from the prose of 169 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
 | Exact differential (`exact-differential`) | state function, function of state | `thermodynamic-system`: State functions and path quantities: d and δ (`step=state-functions-and-path-quantities-d-and-δ`) | 2 chapters |
 | Path quantity (`path-quantity`) | inexact differential, path function | `thermodynamic-system`: State functions and path quantities: d and δ (`step=state-functions-and-path-quantities-d-and-δ`) | 1 chapters |
 | Pressure ratio of a stage (`stage-pressure-ratio`) | stage pressure ratio | `machine-stages`: A chain of stages at an equal pressure ratio (`step=a-chain-of-stages-at-an-equal-pressure-ratio`) | 0 chapters |
-| Stage efficiency (`stage-efficiency`) | isentropic stage efficiency, stage isentropic efficiency | `machine-stages`: The machine against its stage (`step=the-machine-against-its-stage`) | 1 chapters |
+| Stage efficiency (`stage-efficiency`) | isentropic stage efficiency, stage isentropic efficiency | `machine-stages`: The machine against its stage (`step=the-machine-against-its-stage`) | 2 chapters |
 | Overall efficiency of a machine (`overall-machine-efficiency`) | overall isentropic efficiency, overall efficiency of a compressor, overall efficiency of a turbine | `machine-stages`: The machine against its stage (`step=the-machine-against-its-stage`) | 0 chapters |
 | Intercooling (`intercooling`) | intercooled, intercooler | `machine-stages`: Where the work of the compressor goes (`step=where-the-work-of-the-compressor-goes`) | 2 chapters |
 | Interstage pressure (`interstage-pressure`) | - | `machine-stages`: The best pressure between two stages (`step=the-best-pressure-between-two-stages`) | 0 chapters |
@@ -161,7 +161,7 @@ There are 319 concepts, each with one home section, and 1592 links to them from 
 | Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 15 chapters |
 | Separation factor (`separation-factor`) | separation factors | `unit-operation-principle`: One stage reaches a separation factor, not a separation (`step=one-stage-reaches-a-separation-factor-not-a-separation`) | 2 chapters |
 | Separating agent (`separating-agent`) | separating agents | `unit-operation-principle`: Energy or a second phase brings the difference about (`step=energy-or-a-second-phase-brings-the-difference-about`) | 0 chapters |
-| Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 20 chapters |
+| Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 21 chapters |
 | Countercurrent contact (`countercurrent-contact`) | countercurrent contacting, countercurrent flow, countercurrent cascade | `unit-operation-principle`: Stages repeated against a flow (`step=stages-repeated-against-a-flow`) | 2 chapters |
 | Flux (`flux`) | fluxes | `local-balance`: The balance on a differential volume (`step=the-balance-on-a-differential-volume`) | 22 chapters |
 | Newton's law of viscosity (`newtons-law-of-viscosity`) | - | `local-balance`: Three flux laws with one form (`step=three-flux-laws-with-one-form`) | 1 chapters |
@@ -189,15 +189,15 @@ There are 319 concepts, each with one home section, and 1592 links to them from 
 | Debye-Hückel limiting law (`debye-huckel-limiting-law`) | Debye-Hückel, Debye-Hueckel, Debye and Hückel | `electrolyte-models`: Debye-Hückel limiting law (`step=debye-huckel-limiting-law`) | 5 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 11 chapters |
 | Osmotic coefficient (`osmotic-coefficient`) | osmotic coefficients | `electrolyte-models`: Comparison with measured tables (`step=comparison-with-measured-tables`) | 2 chapters |
-| Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 15 chapters |
-| Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 9 chapters |
+| Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 16 chapters |
+| Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 10 chapters |
 | Composition pinch (`composition-pinch`) | pinch | `fug`: Minimum reflux ratio: the Underwood equations (`step=minimum-reflux-ratio-the-underwood-equations`) | 8 chapters |
 | HETP (height equivalent to a theoretical plate) (`hetp`) | HETP, height equivalent to a theoretical plate | `equilibrium-or-rate-based`: HETP of a packed bed (`step=hetp-of-a-packed-bed`) | 7 chapters |
 | Moisture content (`moisture-content`) | moisture contents | `drying-balance`: Moisture content and the water to remove (`step=moisture-content-and-the-water-to-remove`) | 4 chapters |
 | Dry basis (`dry-basis`) | dry-basis | `drying-balance`: Moisture content and the water to remove (`step=moisture-content-and-the-water-to-remove`) | 4 chapters |
 | Wet-bulb temperature (`wet-bulb-temperature`) | wet-bulb temperatures, wet-bulb | `psychro`: Wet-bulb temperature (`step=wet-bulb-temperature`) | 7 chapters |
 | Mole ratio (`mole-ratio`) | mole ratios, solute mole ratio | `phase-contact`: The system and the solute balance (`step=the-system-and-the-solute-balance`) | 3 chapters |
-| Operating line (`operating-line`) | - | `phase-contact`: Operating line (`step=operating-line`) | 15 chapters |
+| Operating line (`operating-line`) | - | `phase-contact`: Operating line (`step=operating-line`) | 16 chapters |
 | Adsorption isotherm (`adsorption-isotherm`) | adsorption isotherms | `adsorption-operation`: Capacity: the isotherm (`step=capacity-the-isotherm`) | 2 chapters |
 | Stoichiometric time (`stoichiometric-time`) | - | `adsorption-operation`: The fixed bed: the front and the stoichiometric time (`step=the-fixed-bed-the-front-and-the-stoichiometric-time`) | 4 chapters |
 | Working capacity (`working-capacity`) | - | `adsorption-operation`: Regeneration and the cycle (`step=regeneration-and-the-cycle`) | 2 chapters |

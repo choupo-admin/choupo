@@ -61,7 +61,7 @@ export function columnLayout(scene: ColumnScene3d): ColumnLayout {
 /** A changed recipe (not a changed number) rebuilds the scene: the key of the structure. */
 export function layoutKey(scene: ColumnScene3d): string {
   const l = columnLayout(scene);
-  return `${l.nPlates}|${l.weir ?? "none"}|${scene.plates.map((p) => (p.isFeed ? 1 : 0)).join("")}`;
+  return `${scene.totalReflux ? "total|" : ""}${l.nPlates}|${l.weir ?? "none"}|${scene.plates.map((p) => (p.isFeed ? 1 : 0)).join("")}`;
 }
 
 /** Width of an arrow proportional to a flow: maxWidth at the largest flow, zero at none or at a pinch (null). */
@@ -128,7 +128,7 @@ export function stateFromScene(scene: ColumnScene3d): ColumnState {
   const s = {
     QR: scene.reboiler.duty_kW, QC: scene.condenser.duty_kW, TTop: scene.condenser.T_top, TBot: scene.reboiler.T_bottom,
     reflux: scene.reflux_kmolh, boilup: scene.boilup_kmolh, D: scene.distillate_kmolh, B: scene.bottoms_kmolh,
-    R: scene.refluxRatio, F: scene.feed_kmolh,
+    R: Number.isFinite(scene.refluxRatio) ? scene.refluxRatio : 0, F: scene.feed_kmolh,
     Lmax: maxOf(scene.plates.map((p) => p.downcomerFlow_kmolh)), Vmax: maxOf(scene.plates.map((p) => p.vapourFlow_kmolh)),
   } as ColumnState;
   for (const p of scene.plates) {
@@ -165,13 +165,16 @@ export function pickCard(scene: ColumnScene3d, stage: number): PickCard | null {
   ];
   // the rating that triggers the drawn froth and sets the downcomer level: the reader sees the engine's numbers
   if (p.floodApproach !== null) rows.push({ label: "flood approach", value: p.floodApproach.toFixed(3), origin: "engine" });
+  if (p.EMV !== null) rows.push({ label: "Murphree efficiency", value: p.EMV.toFixed(3), origin: "engine" });
   if (p.dP_Pa !== null) rows.push({ label: "pressure drop", value: `${p.dP_Pa.toFixed(0)} Pa`, origin: "engine" });
   if (p.downcomerBackup_mm !== null) rows.push({ label: "downcomer backup", value: `${p.downcomerBackup_mm.toFixed(1)} mm`, origin: "engine" });
   if (p.weeps !== null) rows.push({ label: "weeping (this tray)", value: p.weeps ? "yes" : "no", origin: "engine" });
   const nTray = scene.plates.filter((q) => !q.isReboiler).length;
   if (scene.weepingStages !== null) rows.push({ label: "trays that weep (column)", value: `${scene.weepingStages} of ${nTray}`, origin: "engine" });
   const notes: string[] = [];
-  if (origin === "page") notes.push("L and V: balance on the engine's x, y, D, B (page).");
+  if (origin === "page") notes.push(scene.totalReflux
+    ? "L is the V of the stage below: at total reflux nothing leaves the column, so the two flows of a cut are equal (page)."
+    : "L and V: balance on the engine's x, y, D, B (page).");
   if (p.clearLiquid_mm !== null)
     notes.push(p.crestPublished
       ? `Clear liquid ${p.clearLiquid_mm.toFixed(1)} mm: declared weir plus the engine's crest.`
@@ -192,6 +195,7 @@ export function floodedStages(scene: ColumnScene3d): number[] {
 /** The schematic's labels of the flows: ONE format (flowText), the reflux ratio the engine's KPI, the feed
  *  the engine's stream or the page's D + B, said in the label. */
 export function flowLabels(scene: ColumnScene3d, s: ColumnGlobals): { R: string; D: string; B: string; F: string } {
+  if (scene.totalReflux) return { R: "total reflux: all of it returns", D: "", B: "", F: "" };
   const feedStage = scene.plates.findIndex((p) => p.isFeed) + 1;
   return {
     R: `R  ${s.R.toFixed(2)}`,

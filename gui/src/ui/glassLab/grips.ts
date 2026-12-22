@@ -19,6 +19,8 @@ export interface GripSpec {
   part: { kind: "slide"; from: P3; to: P3 } | { kind: "wheel"; at: P3; r: number; turns: number };
   /** where the written value stands, px from the grip */
   labelAt: "above" | "below" | "left" | "right";
+  /** the label shows only while the part is pointed at or held: for a picture that already carries its own text */
+  quiet?: boolean;
   /** how the value is written (default: the number and its unit); for a grip that steps through named or listed states */
   show?(v: number): string;
   /** the states are already computed: every step of the drag is given to the page, not only the release */
@@ -143,7 +145,7 @@ export function mountGrips(o: GripOptions): Grips {
       el.setAttribute("aria-valuenow", String(v)); el.setAttribute("aria-valuetext", read(s, v));
       text.textContent = `${s.label}\n${read(s, v)}${lit && !s.show ? `  (${showValue(s.min, "")} to ${showValue(s.max, "")})` : ""}`;
       //  a narrow picture has no room for every label: the one in the hand is shown, the others stand in the panel
-      text.style.display = narrow && !lit ? "none" : ""; el.style.zIndex = lit ? "2" : "1";
+      text.style.display = (narrow || s.quiet) && !lit ? "none" : ""; el.style.zIndex = lit ? "2" : "1";
       o.redraw();
     };
     const at = (e: PointerEvent): [number, number] => { const r = layer.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
