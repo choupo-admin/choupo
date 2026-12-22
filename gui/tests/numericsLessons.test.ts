@@ -299,7 +299,7 @@ describe("the three tools are registered and shelved", () => {
       [...ids.filter((i) => i !== "least-squares"), "element-potential",
         "linear-algebra-without-pain",
         "relaxation", "stiff-chemistry", "optimizers", "quasi-newton", "interior-point",
-        "equations-to-result", "global-optimisation"].sort());   //  `global-optimisation` (C1012 S4, 2026-12-21)
+        "equations-to-result", "global-optimisation", "water-network"].sort());   //  C1012 S4 and S6, 2026-12-21
   });
 
   it("each names a REAL label in the Theory Guide", () => {

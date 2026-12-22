@@ -384,7 +384,7 @@ function HeuristicTable({ id, title, rows, runs }: {
   return (
     <Box p="xs" style={CARD} data-card={id}>
       <Title order={5}>{title}</Title>
-      {runs.map((c) => <OriginMark key={c} of="engine" run={GOLDEN(c)} />)}
+      {runs.map((c) => <OriginMark of="engine" key={c} run={GOLDEN(c)} />)}
       {pageMark("pressure drop per stage, where a row has it: the product or the quotient of two numbers of one run")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
