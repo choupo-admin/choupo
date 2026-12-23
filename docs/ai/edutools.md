@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 177 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 178 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -27,6 +27,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Thermometer validation (`thermometer-trust`, C): Gas thermometer, ITS-90 and the limits of agreement as validation.
 - Entropy (`what-is-entropy`, I): Entropy balance, third-law datum, the ledger of a gas, generation.
 - Experiments in thermodynamics (`thermo-experiments`, I): Predict, then read the engine: piston, tank, valve and a boiling mixture.
+- Calorimetry: what measured heat says about molecules (`calorimetry`, I): Molecular shape, disorder, strain, ions and equilibrium read from measured heat.
 - Gibbs energy and chemical potential (`gibbs-chemical-potential`, C): Gibbs energy as the potential at fixed T and P; chemical potential.
 - States of a pure fluid (`pure-fluid-states`, C): Saturation line, quality, lever rule and latent heat of water.
 - Electricity from heat: the steam cycle (`rankine-cycle`, I): Boiler, turbine, condenser and pump: the steam cycle on the T-s diagram.
@@ -221,7 +222,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 ## Guided sequences (one subject, several tools in order)
 
 - How Choupo works: `case-assembly`, `run-log`, `useful-model`, `logic-and-measurement`.
-- State, laws and properties: `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`, `gibbs-chemical-potential`.
+- State, laws and properties: `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`, `calorimetry`, `gibbs-chemical-potential`.
 - Pure substances and cycles: `pure-fluid-states`, `rankine-cycle`, `machine-stages`, `steam-cycle-equipment`, `heat-pump-cycle`, `cold-from-heat`.
 - Equations of state: `two-roots`, `pcsaft-theory`.
 - Phase equilibrium: `phases-in-contact`, `how-many-phases`, `sle-pair`.

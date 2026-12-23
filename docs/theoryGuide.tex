@@ -7024,6 +7024,65 @@ gamma--phi with Raoult's law declared, so the relative volatility $(y_B/x_B)/(y_
 pair with an azeotrope has a composition at which the range is zero.  The case read is \code{props/thermo/boil01\_binary\_isobaric\_charge}:
 \code{flashSpec} by pressure and vapour fraction at 0, 0.25, 0.5, 0.75 and 1 and by pressure and enthalpy below and above the range, for benzene and toluene at 101\,325~Pa.
 
+\subsection{What measured heat says about molecules}\label{sec:calorimetry-molecules}
+The EduTool \emph{Calorimetry: what measured heat says about molecules} (C1040) takes one kind of heat per section and asks what it reveals of
+the molecule.  The relations below are those of the page; the engine supplies heat capacities, reaction enthalpies and entropies, heats of
+vaporization, activity coefficients and the heats of neutralization, recorded by \file{bin/curate/c1040\_calorimetry\_rows.py}, and the measured values
+come from the sources cited.
+
+\paragraph{Heat capacity and motions.}  With translation and rotation fully active, the ideal-gas heat capacity at constant pressure is
+\begin{equation}
+  \frac{C_p}{R} = \frac{3}{2} + 1 + r + \sum_{j=1}^{m} w_j(T), \qquad 0 \le w_j \le 1,
+  \label{eq:cal-motions}
+\end{equation}
+where $r$ is $0$ for an atom, $1$ for a linear and $3/2$ for a nonlinear molecule of $N$ atoms, and the number of vibrations $m$ is $3N-5$ or $3N-6$.  The page
+obtains the sum over the vibrations by difference from the $C_p$ of the record (\code{propertyScan1D}, key \code{Cp\_ig}), between 300 and 1000~K.  It resolves no single
+vibration; in ethane one of the eighteen is a hindered rotation.  Hydrogen, whose rotation is quantized up to room temperature, is left out.
+
+\paragraph{Entropy from heat, and residual entropy.}  From the third law,
+\begin{equation}
+  s(T) = \int_0^{T_t} \frac{C}{T'}\,\mathrm{d}T' + \frac{\Hfus}{T_t} + \int_{T_t}^{T} \frac{C}{T'}\,\mathrm{d}T',
+  \qquad s_\mathrm{res} = R\ln W .
+  \label{eq:cal-third-law}
+\end{equation}
+The page sums trapezia of $C/T$ over the measured table of benzoic acid~\cite{FurukawaMcCoskeyKing1951} and adds $C/3$ at the lowest tabulated temperature, where $C\propto T^3$; it recovers
+the tabulated entropy at 298.16~K within its uncertainty.  A crystal that keeps $W$ arrangements per molecule falls short of the spectroscopic
+entropy by $s_\mathrm{res}$: $W=2$ for carbon monoxide~\cite{ClaytonGiauque1932} and $W=3/2$ for ice~\cite{Pauling1935}.  The measured residual of
+ice~\cite{GiauqueStout1936} is quoted from a later article~\cite{BergMugurumaOkamoto2007}.
+
+\paragraph{Formation, strain and stabilization.}  The enthalpy of formation of a hydrocarbon follows from its heat of combustion by Hess's law,
+\begin{equation}
+  \Delta_\mathrm{f}H = n_\mathrm{C}\,\Delta_\mathrm{f}H_{\mathrm{CO_2}} + \tfrac12 n_\mathrm{H}\,\Delta_\mathrm{f}H_{\mathrm{H_2O(l)}} - \Delta_\mathrm{c}H ,
+  \label{eq:cal-combustion}
+\end{equation}
+shown on cyclopropane~\cite{KnowltonRossini1949}, whose record takes its $\Delta_\mathrm{f}H$ from that same measurement: the agreement checks the cycle and is no independent test.  The strain energy of a ring is
+minus the enthalpy of the group-conserving reaction $(\mathrm{CH_2})_n + n\,\mathrm{C_2H_6} \to n\,\mathrm{C_3H_8}$ at 298.15~K.  The stabilization of benzene is
+three times the heat of hydrogenation of cyclohexene less that of benzene, both to cyclohexane in the gas at 355~K, computed with \code{reactionGibbs} and set beside the calorimetry of
+Kistiakowsky et al.~\cite{KistiakowskyIII1936,KistiakowskyIV1936}.  The reference chosen for the strain (propane and ethane) moves it by a few kJ/mol, so the small negative value of cyclohexane is zero within the method.
+
+\paragraph{Phase changes.}  With the heat of fusion constant below the melting point, the ideal solubility and the activity coefficient of a solid at saturation are
+\begin{equation}
+  \ln x_\mathrm{id} = -\frac{\Hfus}{R}\left(\frac1T - \frac1{T_t}\right), \qquad \gamma = \frac{x_\mathrm{id}}{x},
+  \label{eq:cal-ideal-solubility}
+\end{equation}
+where the heat-capacity term is dropped.  The entropy of vaporization at the normal boiling point is $\Delta S_\mathrm{vap} = \Hvap/T_b$, with $T_b$ and $\Hvap$ from
+\code{propertyPoint} at 1~atm; acetic acid is priced with its vapour as a mixture of monomer and dimer.
+
+\paragraph{Mixing and neutralization.}  The Gibbs--Helmholtz relation gives the excess enthalpy from the activity coefficients,
+\begin{equation}
+  h^\mathrm{E} = -R\,T^2 \left(\frac{\partial (g^\mathrm{E}/RT)}{\partial T}\right)_{P,x}, \qquad \frac{g^\mathrm{E}}{RT} = \sum_i x_i \ln\gamma_i ,
+  \label{eq:cal-gibbs-helmholtz}
+\end{equation}
+evaluated as a central difference over 2~K on the NRTL pair of ethanol and water, which was fitted to bubble temperatures and to the measured heats~\cite{NagamachiFrancesconi2006,BrandtEtAl2014} together.  An
+isothermal mixer of the engine adds $h^\mathrm{E}$ to the liquid enthalpy only when every pair of the package is flagged \code{calorimetricFit}
+(\file{src/thermo/ThermoPackage.cpp}:2499); this pair is not.  The heats of neutralization are the duty of \code{neutralisation01\_hcl\_naoh\_heat}, as
+shipped and with a weak acid or a weak base in place of one feed (Section~\ref{sec:reactive-reaction-heat}), against the heat of ionization of water~\cite{Parker1965}.  Complete dissociation of the strong
+acid and base is an assumption of that package; the equality of the measured heats is the evidence for it.
+
+\paragraph{An equilibrium constant from thermal data.}  $\Delta G = \Delta H - T\Delta S$ and $\ln K = -\Delta G/RT$ from \code{reactionGibbs}, for $\tfrac12\mathrm{N_2}+\tfrac32\mathrm{H_2}\to\mathrm{NH_3}$ between ideal gases at 1~bar, are compared with
+the constants measured at 10~atm by Larson and Dodge~\cite{LarsonDodge1923}, converted from atm$^{-1}$ to bar$^{-1}$.  The constants computed lie 3 to 9~per cent above the measured ones, 0.2 to 0.5~kJ/mol in $\Delta G$; the fugacity coefficients at 10~atm are neglected.  The
+entropies of the three gases on the records are tabulated values, prepared for the most part from spectra; benzoic acid is the example that rests on heat alone.
+
 \subsection{The entropy and exergy balances of a steady run}
 \label{sec:second-law-ledger}
 
@@ -53500,6 +53559,35 @@ Geological Survey Bulletin 2131 (1995).
   of Nitrogen for Temperatures from 63.151 to 1000\,K and Pressures to
   2200\,MPa, \emph{J.\ Phys.\ Chem.\ Ref.\ Data} 29 (2000) 1361--1433.
 
+\bibitem{FurukawaMcCoskeyKing1951} Furukawa, G. T., McCoskey, R. E., \& King, G. J., ``Calorimetric properties of benzoic acid from 0$^\circ$ to 410$^\circ$~K'', \emph{J.\ Res.\ Natl.\ Bur.\ Stand.}, 47(4), 256--261 (1951). Table~1 and the thermochemical values of the text.
+
+\bibitem{ClaytonGiauque1932} Clayton, J. O., \& Giauque, W. F., ``The Heat Capacity and Entropy of Carbon Monoxide'', \emph{J.\ Am.\ Chem.\ Soc.}, 54(7), 2610--2626 (1932).
+
+\bibitem{Pauling1935} Pauling, L., ``The Structure and Entropy of Ice and of Other Crystals with Some Randomness of Atomic Arrangement'', \emph{J.\ Am.\ Chem.\ Soc.}, 57(12), 2680--2684 (1935).
+
+\bibitem{GiauqueStout1936} Giauque, W. F., \& Stout, J. W., ``The Entropy of Water and the Third Law of Thermodynamics. The Heat Capacity of Ice from 15 to 273$^\circ$K.'', \emph{J.\ Am.\ Chem.\ Soc.}, 58(7), 1144--1150 (1936). The residual entropy is taken as quoted in~\cite{BergMugurumaOkamoto2007}.
+
+\bibitem{BergMugurumaOkamoto2007} Berg, B. A., Muguruma, C., \& Okamoto, Y., ``Residual entropy of ordinary ice from multicanonical simulations'', \emph{Phys.\ Rev.\ B}, 75, 092202 (2007). Eq.~(4).
+
+\bibitem{KnowltonRossini1949} Knowlton, J. W., \& Rossini, F. D., ``Heats of combustion and formation of cyclopropane'', \emph{J.\ Res.\ Natl.\ Bur.\ Stand.}, 43(2), 113--115 (1949).
+
+\bibitem{KistiakowskyIII1936} Kistiakowsky, G. B., Ruhoff, J. R., Smith, H. A., \& Vaughan, W. E., ``Heats of Organic Reactions. III. Hydrogenation of Some Higher Olefins'', \emph{J.\ Am.\ Chem.\ Soc.}, 58(1), 137--145 (1936). Value read in the NIST Chemistry WebBook.
+
+\bibitem{KistiakowskyIV1936} Kistiakowsky, G. B., Ruhoff, J. R., Smith, H. A., \& Vaughan, W. E., ``Heats of Organic Reactions. IV. Hydrogenation of Some Dienes and of Benzene'', \emph{J.\ Am.\ Chem.\ Soc.}, 58(1), 146--153 (1936). Values read in the NIST Chemistry WebBook.
+
+\bibitem{NagamachiFrancesconi2006} Nagamachi, M. Y., \& Francesconi, A. Z., ``Measurement and correlation of excess molar enthalpy for (1,2-propanediol, or 1,3-propanediol, or 1,4-butanediol + water) at the temperatures (298.15, 323.15, and 343.15)~K'', \emph{J.\ Chem.\ Thermodyn.}, 38, 461--466 (2006). Ethanol + water at 298.15 and 323.15~K, read in the ThermoML record.
+
+\bibitem{BrandtEtAl2014} Brandt, S., Horstmann, S., Steinigeweg, S., \& Gmehling, J., ``Phase equilibria and excess properties for binary systems in reactive distillation processes. Part II. Ethyl acetate synthesis'', \emph{Fluid Phase Equilib.}, 376, 48--54 (2014). Ethanol + water at 333.15, 363.15 and 383.15~K, read in the ThermoML record.
+
+\bibitem{Parker1965} Parker, V. B., \emph{Thermal Properties of Aqueous
+Uni-univalent Electrolytes}, National Standard Reference Data Series
+NSRDS--NBS~2, U.S.\ National Bureau of Standards, Washington, D.C.\
+(1965). The compiled relative apparent molar enthalpies $\Phi_L(m)$ at
+$25^\circ$C (e.g.\ NaOH) against which the Silvester--Pitzer $T$-slots
+are regressed and the \code{calorimetricFit} gate is evaluated.
+
+\bibitem{LarsonDodge1923} Larson, A. T., \& Dodge, R. L., ``The Ammonia Equilibrium'', \emph{J.\ Am.\ Chem.\ Soc.}, 45(12), 2918--2930 (1923). Tables~I and~II.
+
 \bibitem{Renon} Renon, H., \& Prausnitz, J. M., ``Local Compositions in
 Thermodynamic Excess Functions for Liquid Mixtures'', \emph{AIChE J.},
 14, 135--144 (1968). Original NRTL paper.
@@ -53723,13 +53811,6 @@ the per-channel ionic activities, shared verbatim with the electrolyte
 speciation stack (Chapter~\ref{ch:electrolytes}).
 
 \bibitem{Parkhurst2013} Parkhurst, D. L. and Appelo, C. A. J., ``Description of Input and Examples for PHREEQC Version~3 --- A Computer Program for Speciation, Batch-Reaction, One-Dimensional Transport, and Inverse Geochemical Calculations'', U.S.\ Geological Survey Techniques and Methods, book~6, chap.~A43 (2013). The public-domain speciation engine whose mass-action databases (\file{phreeqc.dat}) Choupo's \file{speciation.dat} catalogue is derived from, and whose charge-balance percent-error convention (Eq.~\ref{eq:percent-error}) and charge-balance pH closure the speciation solver follows.
-
-\bibitem{Parker1965} Parker, V. B., \emph{Thermal Properties of Aqueous
-Uni-univalent Electrolytes}, National Standard Reference Data Series
-NSRDS--NBS~2, U.S.\ National Bureau of Standards, Washington, D.C.\
-(1965). The compiled relative apparent molar enthalpies $\Phi_L(m)$ at
-$25^\circ$C (e.g.\ NaOH) against which the Silvester--Pitzer $T$-slots
-are regressed and the \code{calorimetricFit} gate is evaluated.
 
 \bibitem{MalmbergMaryott1956} Malmberg, C. G., \& Maryott, A. A.,
 ``Dielectric Constant of Water from 0\textdegree\ to 100\textdegree

@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 177,
+      "chapterCount": 178,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -81,6 +81,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "calorimetry",
+          "label": "Calorimetry",
+          "why": "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat.",
+          "href": "/app/?workspace=methods&tool=calorimetry"
         },
         {
           "tool": "gibbs-chemical-potential",
@@ -1263,7 +1269,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 44,
+      "chapterCount": 45,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1294,6 +1300,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "calorimetry",
+          "label": "Calorimetry",
+          "why": "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat.",
+          "href": "/app/?workspace=methods&tool=calorimetry"
         },
         {
           "tool": "gibbs-chemical-potential",
@@ -1547,7 +1559,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 7,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1578,6 +1590,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "calorimetry",
+          "label": "Calorimetry",
+          "why": "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat.",
+          "href": "/app/?workspace=methods&tool=calorimetry"
         },
         {
           "tool": "gibbs-chemical-potential",
@@ -5307,6 +5325,12 @@
     },
     {
       "id": "thermo-experiments",
+      "home": "thermodynamics",
+      "family": "thermodynamics",
+      "referencedFrom": []
+    },
+    {
+      "id": "calorimetry",
       "home": "thermodynamics",
       "family": "thermodynamics",
       "referencedFrom": []
