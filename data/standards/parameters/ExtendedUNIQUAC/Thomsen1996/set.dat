@@ -56,6 +56,15 @@ fixed
     }
 }
 
+// ---- complexes ---------------------------------------------------------------
+// The set's species are water and the free ions of Table 1 (p. 3678); no ion
+// pair or complex is a species of the model, so a regression on these
+// tables holds every association inside the ion-ion u0, ut.  Read by the
+// speciation network (AqueousActivity::pairComplexes, the Bromley and Pitzer
+// pair-record key of C697): a curated complex of two ions of this set
+// (HSO4-, NaSO4-, KSO4-, Na2SO4(aq), HCl(aq), ...) is not formed beside it.
+complexes    ( );
+
 // ---- windows -----------------------------------------------------------------
 // STATED by the authors: the set covers "the aqueous (Na+, K+, H+) (Cl-, NO3-,
 // SO4--, OH-, CO3--, HCO3-) system at 0-110 C" (Conclusion, p. 3680); the

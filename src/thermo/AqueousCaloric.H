@@ -32,7 +32,11 @@
   ln a_w and gamma_j come from the case's activity model -- the SAME surface
   the phase equilibrium used -- so the entropy is the partner of the state the
   flash solved.  The heat of dilution L that H may omit is printed as the
-  Gibbs-Helmholtz residual (terms.omittedL), never silently added.
+  Gibbs-Helmholtz residual (terms.omittedL), never silently added.  On a
+  reactive package whose activity model supplies the temperature derivative
+  of its own excess Gibbs energy for every interaction (AqueousActivity::
+  heatOfMixing; X2, extendedUNIQUAC), H already carries L, said in the run
+  log, and omittedL is the residual between the two.
 
   ELIGIBILITY.  The door prices only where every condition holds; otherwise
   it answers the named refusal and prices nothing:

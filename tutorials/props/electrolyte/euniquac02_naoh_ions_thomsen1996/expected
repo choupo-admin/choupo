@@ -1,0 +1,22 @@
+# platform cpu=13th Gen Intel(R) Core(TM) i7-13620H; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; simd=sse4_1,avx,avx2,fma
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    naoh25_phiL            Lphi_1m_Jmol     180.917394157      1e-4
+diag    naoh25_phiL            Lphi_3m_Jmol     -32.5877931101     1e-4
+diag    naoh25_phiL            Lphi_AAD_abs_Jmol 1065.74842217      1e-4
+diag    naoh25_phiL            Lphi_AAD_band0_Jmol 66.5457654399      1e-4
+diag    naoh25_phiL            Lphi_AAD_band1_Jmol 64.7070044355      1e-4
+diag    naoh25_phiL            Lphi_AAD_band2_Jmol 3256.05413207      1e-4
+diag    naoh25_phiL            Lphi_nMeas       67                 1e-4
+diag    naoh25_phiL            Lphi_nMeas_band0 28                 1e-4
+diag    naoh25_phiL            Lphi_nMeas_band1 18                 1e-4
+diag    naoh25_phiL            Lphi_nMeas_band2 21                 1e-4
+diag    naoh25_phiL            aw_1m            0.967385941562     1e-4
+diag    naoh25_phiL            dev_euq_DHLL     1.0531176606e-05   1e-4
+diag    naoh25_phiL            dev_euq_enthalpyFD 1.68257972266e-10  1e-4
+diag    naoh25_phiL            dev_euq_gibbsDuhem 1.483337309e-09    1e-4
+diag    naoh25_phiL            dev_euq_partialMolar 4.32644301496e-08  1e-4
+diag    naoh25_phiL            gamma_pm_1m      0.620304813966     1e-4
+diag    naoh25_phiL            gamma_pm_3m      0.779720377375     1e-4
+diag    naoh25_phiL            phi_1m           0.920281734276     1e-4

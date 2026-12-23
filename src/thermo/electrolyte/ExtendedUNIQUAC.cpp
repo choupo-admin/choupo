@@ -124,6 +124,8 @@ ExtendedUNIQUAC::ExtendedUNIQUAC(const std::string& set)
     }
     const auto ions = s->lookupWordList("ions");
     if (s->found("withheld")) withheld_ = s->lookupWordList("withheld");
+    complexesDeclared_ = s->found("complexes");
+    if (complexesDeclared_) complexes_ = s->lookupWordList("complexes");
 
     const DictPtr spd = setRecord(set, "species.dat");
     for (const auto& e : spd->lookupDictList("species"))
@@ -458,6 +460,33 @@ ActivityResult ExtendedUNIQUAC::evaluate(const IonState& st, double T) const
     const double phi = sumM > 0.0 ? -lnaw / (Mw * sumM) : 1.0;
     res.osmotic = [phi]() { return phi; };
     return res;
+}
+
+AqueousActivity::HeatOfMixing ExtendedUNIQUAC::heatOfMixing(const IonState& st, double T) const
+{
+    HeatOfMixing h;
+    h.supplied = true;
+    if (st.name.empty()) return h;
+    std::vector<std::string> s{ water_ };
+    std::vector<double> n{ st.waterRatio / Mw };
+    for (std::size_t k = 0; k < st.name.size(); ++k)
+    {
+        s.push_back(st.name[k]);
+        n.push_back(std::max(st.molality[k], 0.0));
+    }
+    h.perKgWater = relativeEnthalpy(T, s, n);
+    return h;
+}
+
+AqueousActivity::PairComplexes ExtendedUNIQUAC::pairComplexes(const std::string& a,
+                                                              const std::string& b) const
+{
+    PairComplexes pc;
+    if (sp_.count(a) == 0 || sp_.count(b) == 0 || a == water_ || b == water_) return pc;
+    pc.hasRecord = true;
+    pc.declared  = complexesDeclared_;
+    pc.complexes = complexes_;
+    return pc;
 }
 
 std::string ExtendedUNIQUAC::domainNote(const IonState& st) const

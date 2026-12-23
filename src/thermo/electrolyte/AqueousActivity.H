@@ -262,6 +262,29 @@ public:
                                         const std::string& /*anion*/) const
     { return {}; }
 
+    //  THE HEAT OF MIXING (X2; sec:extended-uniquac).  One rule, named after
+    //  no model: the relative enthalpy of the solution enters the liquid
+    //  enthalpy only when the model supplies the temperature derivative of
+    //  its OWN excess Gibbs energy for every interaction present.  Then
+    //      L = -R T^2 sum_j n_j (d ln gamma_j/dT)_{n}   [J per kg of water]
+    //  over water and every species of `st` (n_j = m_j, n_w = waterRatio/M_w),
+    //  the analytic derivative of the same G^E the gammas come from.  Not
+    //  supplied (the default): `supplied` false and `why` names the reason;
+    //  the heat of dilution then stays an announced omission.
+    struct HeatOfMixing
+    {
+        bool        supplied = false;
+        double      perKgWater = 0.0;
+        std::string why;
+    };
+    virtual HeatOfMixing heatOfMixing(const IonState& /*st*/, double /*T*/) const
+    {
+        HeatOfMixing h;
+        h.why = "the model supplies no temperature derivative of its own excess"
+                " Gibbs energy";
+        return h;
+    }
+
     //  TRUE WATER (C715 E4-0d).  True: the solver computes r_w from the
     //  oxygen balance of the apparent material once per gamma pass and hands
     //  it in IonState::waterRatio, and it iterates the pass until the frozen

@@ -12884,6 +12884,53 @@ extrapolated to $I=0$; $10^{-5}$), Gibbs--Duhem over water and the seven ions
 analytic $L$ against $-RT^2\,\partial(nG^*/RT)/\partial T$ by finite difference
 ($10^{-10}$).
 
+\paragraph{In a reactive electrolyte package: the heat of mixing enters
+the enthalpy.}\label{sec:extended-uniquac-package}
+A case chooses the set as the ionic activity model of its electrolyte
+package, \code{activityModel \{ ionic extendedUNIQUAC; set Thomsen1996; \}}.
+The set is a parameter family of a per-ion model on the molal tree network
+(the shape of a Pitzer set), not a set-owned network on true water: the
+speciation solves the tree's reactions with the set's $\gamma_j$ and its
+$a_w=x_w\gamma_w$.  The set's species are water and free ions only
+(\code{complexes ( );} in \code{set.dat}), so a curated complex of two of its
+ions (HCl(aq), HSO$_4^-$, NaSO$_4^-$, \dots) is not formed beside it -- the
+rule the Pitzer and Bromley pair records already follow.  A molecular
+backbone, a second liquid or an admitted solid is refused on this model.
+
+ONE RULE, named after no model, decides whether the liquid enthalpy carries
+the heat of mixing: it is added when the activity model in use supplies the
+temperature derivative of its own excess Gibbs energy for every interaction
+in the solution; otherwise it stays an announced omission
+(\code{omittedL} of the caloric door, sec.~\ref{sec:aqueous-caloric-speciated}).
+Here every $u_{kl}$ carries its $u^t_{kl}$ and $A(T)$ its slope, so at the
+solved state of each liquid
+\begin{equation}
+  H_\ell \;=\; H_\ell^{\text{rungs}} + H_{\text{rx}}
+  \;+\; \underbrace{\Big(-RT^2\!\!\sum_{j\in\{w\}\cup\text{species}}\! n_j
+  \frac{\partial\ln\gamma_j}{\partial T}\Big)}_{L,\ \text{eq.~(9) of the set}},
+\end{equation}
+on the same species and the same $\gamma_j$ the speciation solved with; the
+run log says so (\code{[reaction heats] the heat of mixing IS in the liquid
+enthalpy ...}).  The energy-balance column \code{aqueousReactions\_kW} reads
+$H_{\text{rx}}+L$, as it reads $H_{\text{rx}}+H^{\text{ex}}$ on an eNRTL set.
+The entropy door builds $G$ from the same $\gamma_j$, so its
+Gibbs--Helmholtz residual \code{omittedL} measures what is left.  Pitzer-HMW,
+Davies and Bromley packages are unchanged: their kernels expose no such
+derivative here, and their enthalpy omits $L$ as before.
+
+Witnesses.  \code{tutorials/props/electrolyte/euniquac02\_naoh\_ions\_thomsen1996}:
+the heat of dilution of NaOH from Na$^+$ and OH$^-$ alone at 25\,$^\circ$C
+against Parker~\cite{Parker1965} over his whole table (0.000111--22.2
+mol/kg): AAD 66.5\,J/mol to 1\,mol/kg, 64.7\,J/mol from 1 to 6\,mol/kg, and
+3256\,J/mol above 6\,mol/kg, the set's own OH$^-$ limit -- the model follows
+the hump, the dip below zero near 3\,mol/kg and the recrossing, and falls
+short of the steep rise beyond 6\,mol/kg (about $-32$\,\% at 6.9\,mol/kg,
+$-60$\,\% at 22\,mol/kg).  \code{tutorials/steady/thermo/euniquac03\_nacl\_kcl\_heater}:
+a 2\,mol/kg NaCl, 1\,mol/kg KCl brine speciated at 25\,$^\circ$C and heated
+with 102.6\,kW to 75\,$^\circ$C; $L=-5116$\,J per kg of water at the inlet,
+the heater closes at 100.00\,\%, and the same duty on Pitzer-HMW (no $L$)
+leaves the brine 2.7\,K hotter.
+
 % ---------------------------------------------------------------------
 \section{Molecular solutes in a Pitzer expansion: the Edwards
 truncation}\label{ch:edwards}
@@ -54059,6 +54106,13 @@ calorimetric check of \S\ref{par:pitzer-linear-slopes-1978}.
   Thermodynamics, Crystallization, Separation methods}, DTU Chemical
   Engineering, 2009.
 
+\bibitem{Parker1965} Parker, V. B., \emph{Thermal Properties of Aqueous
+Uni-univalent Electrolytes}, National Standard Reference Data Series
+NSRDS--NBS~2, U.S.\ National Bureau of Standards, Washington, D.C.\
+(1965). The compiled relative apparent molar enthalpies $\Phi_L(m)$ at
+$25^\circ$C (e.g.\ NaOH) against which the Silvester--Pitzer $T$-slots
+are regressed and the \code{calorimetricFit} gate is evaluated.
+
 \bibitem{Edwards1978} Edwards, T. J., Maurer, G., Newman, J. and
 Prausnitz, J. M., ``Vapor-Liquid Equilibria in Multicomponent Aqueous
 Solutions of Volatile Weak Electrolytes'', \emph{AIChE J.}, 24(6),
@@ -54074,13 +54128,6 @@ the per-channel ionic activities, shared verbatim with the electrolyte
 speciation stack (Chapter~\ref{ch:electrolytes}).
 
 \bibitem{Parkhurst2013} Parkhurst, D. L. and Appelo, C. A. J., ``Description of Input and Examples for PHREEQC Version~3 --- A Computer Program for Speciation, Batch-Reaction, One-Dimensional Transport, and Inverse Geochemical Calculations'', U.S.\ Geological Survey Techniques and Methods, book~6, chap.~A43 (2013). The public-domain speciation engine whose mass-action databases (\file{phreeqc.dat}) Choupo's \file{speciation.dat} catalogue is derived from, and whose charge-balance percent-error convention (Eq.~\ref{eq:percent-error}) and charge-balance pH closure the speciation solver follows.
-
-\bibitem{Parker1965} Parker, V. B., \emph{Thermal Properties of Aqueous
-Uni-univalent Electrolytes}, National Standard Reference Data Series
-NSRDS--NBS~2, U.S.\ National Bureau of Standards, Washington, D.C.\
-(1965). The compiled relative apparent molar enthalpies $\Phi_L(m)$ at
-$25^\circ$C (e.g.\ NaOH) against which the Silvester--Pitzer $T$-slots
-are regressed and the \code{calorimetricFit} gate is evaluated.
 
 \bibitem{MalmbergMaryott1956} Malmberg, C. G., \& Maryott, A. A.,
 ``Dielectric Constant of Water from 0\textdegree\ to 100\textdegree

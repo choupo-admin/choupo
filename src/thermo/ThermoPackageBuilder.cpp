@@ -1123,7 +1123,7 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
             " electrolyteGammaPhi shape declares no"
             " `equilibrium.aqueous.activityModel` -- declare the ionic rung,"
             " `activityModel { ionic davies; }` or `{ ionic pitzerHMW; }`.");
-    const std::string actModel =
+    std::string actModel =
         aqDecl.ionic.empty() ? std::string("davies") : aqDecl.ionic;
     const std::string molecularModel = aqDecl.molecular;   // "" = none
     if (actModel == "edwardsPitzer")
@@ -1143,7 +1143,36 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
     //  Austgen1989; }`.  The solver owns R-A1 (eNRTL with no set) and R-A7 (a
     //  set under another model's word); stated here too so the reactive
     //  shape's refusal names the grammar.
-    const std::string actSet = aqDecl.set;
+    std::string actSet = aqDecl.set;
+    //  X2: the extended UNIQUAC set (`activityModel { ionic extendedUNIQUAC;
+    //  set Thomsen1996; }`) is a PARAMETER family of a per-ion model on the
+    //  molal tree network (the Pitzer-set shape), not a set-owned network on
+    //  true water (eNRTL's): the solver builds the registered key
+    //  extendedUNIQUAC/<set> and the tree network, whose complexes the set
+    //  does not carry are left off by its own pairComplexes answer.  It
+    //  prices ions only: a molecular backbone, a second liquid or an
+    //  admitted solid would put part of the liquid on another surface.
+    if (actModel == "extendedUNIQUAC")
+    {
+        if (actSet.empty())
+            throw std::runtime_error("thermophysicalPropertySystem: ionic"
+                " extendedUNIQUAC is served only with its parameter set --"
+                " declare `activityModel { ionic extendedUNIQUAC; set"
+                " Thomsen1996; }`.");
+        std::string extra;
+        if (!molecularModel.empty()) extra = "a molecular backbone (`molecular "
+                                             + molecularModel + ";`)";
+        else if (eq->found("organic")) extra = "a second liquid (`organic {}`)";
+        else if (chem && !chem->solidPhases.empty())
+            extra = "admitted solid phases (constant/chemistryDict)";
+        if (!extra.empty())
+            throw std::runtime_error("thermophysicalPropertySystem: the"
+                " extendedUNIQUAC set " + actSet + " prices water and the ions"
+                " of its tables only, and the case also declares " + extra
+                + ", which this slice does not serve on it.  Remove it.");
+        actModel = "extendedUNIQUAC/" + actSet;
+        actSet.clear();
+    }
     if (actModel == "eNRTL" && actSet.empty())
         throw std::runtime_error("thermophysicalPropertySystem [R-A1]: the"
             " reactive shape serves ionic eNRTL only with its parameter SET --"
@@ -1169,7 +1198,7 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
                 " set and use a tree activity model.");
     }
     if (actSet.empty() && actModel != "davies" && actModel != "pitzerHMW"
-        && actModel != "bromley")
+        && actModel != "bromley" && actModel.rfind("extendedUNIQUAC/", 0) != 0)
         throw std::runtime_error("thermophysicalPropertySystem: the REACTIVE"
             " electrolyteGammaPhi slice serves ionic davies, ionic"
             " pitzerHMW or ionic bromley (the speciation kernel's registered engines); '"

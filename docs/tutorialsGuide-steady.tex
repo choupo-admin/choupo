@@ -21970,6 +21970,37 @@ Before the 2026-08-09 heater fix the sensible inversion happened to track the gl
 \end{tutgolden}
 
 \clearpage
+\tutentry{euniquac03\_nacl\_kcl\_heater}{tutorials/steady/thermo/euniquac03\_nacl\_kcl\_heater}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (heater) at (0.0,-0.0) {\textbf{heater}\\[-1pt]{\tiny heater}};
+  \draw[->] ($(heater.west)+(-1.05,0.00)$) -- ($(heater.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {feed};
+  \draw[->] ($(heater.east)+(0,0.00)$) -- ($(heater.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {hotBrine};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Extended UNIQUAC (Thomsen 1996 set) as the ionic activity model of a reactive electrolyte package: a NaCl-KCl brine speciated at 25 C and heated to 75 C, the heat of mixing in the liquid enthalpy and the heater's energy balance closing on the engine's report}
+\tutreadme{What it is. The extended UNIQUAC set of Thomsen, Rasmussen \& Gani (1996) chosen as the ionic activity model of a reactive electrolyte package (activityModel \{ ionic extendedUNIQUAC; set Thomsen1996; \}), the ions Na, K and Cl as flowsheet components. A brine of 2 mol NaCl and 1 mol KCl per kg of water is speciated at 25 C and heated with a fixed duty to about 75 C. The liquid enthalpy carries the heat of mixing L = -R T\textasciicircum{}2 sum n\_j d ln gamma\_j/dT of the same excess Gibbs function the speciation used; the run log says so. Tier: witness.}
+\tutreadme{The network is the tree's less the complexes of two ions of the set (HCl(aq) here): the set carries free ions only (complexes ( );). Five aqueous species are solved (Na, K, Cl, H, OH). The same duty on Pitzer-HMW, whose package omits L, leaves the brine at 350.87 K: the heat of mixing takes 2.7 K of the 50 K.}
+\tutreadme{Theory Guide sec:extended-uniquac (paragraph sec:extended-uniquac-package).}
+\begin{tutgolden}
+\goldrow{stream}{feed}{F}{0.0307802777778}
+\goldrow{stream}{feed}{T}{298.15}
+\goldrow{stream}{hotBrine}{F}{0.0307802777778}
+\goldrow{stream}{hotBrine}{T}{348.136231933}
+\goldrow{kpi}{heater}{F}{0.0307802777778}
+\goldrow{kpi}{heater}{P}{100000}
+\goldrow{kpi}{heater}{Q}{102600}
+\goldrow{kpi}{heater}{Q\_kW}{102.6}
+\goldrow{kpi}{heater}{Q\_per\_mol}{3333.30325154}
+\goldrow{kpi}{heater}{T\_in}{298.15}
+\goldrow{kpi}{heater}{T\_out}{348.136231933}
+\goldrow{kpi}{heater}{aqueousReactions\_kW}{5.33106984264}
+\goldrow{kpi}{heater}{dT}{49.9862319332}
+\goldrow{kpi}{heater}{vf\_out}{0}
+\goldmore{9}
+\end{tutgolden}
+
+\clearpage
 \tutentry{liquidDensity01\_water}{tutorials/steady/thermo/liquidDensity01\_water}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

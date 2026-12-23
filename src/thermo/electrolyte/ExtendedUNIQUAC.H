@@ -114,6 +114,15 @@ public:
     ActivityResult evaluate(const IonState& st, double T) const override;
     std::string domainNote(const IonState& st) const override;
     void announceParameters(const IonState& st, std::ostream& os) const override;
+    //  X2: every interaction of the set carries its ut term (u = u0 + ut
+    //  (T - 298.15)) and A(T) its derivative, so the heat of mixing is always
+    //  supplied: L of the state per kg of water, relativeEnthalpy below on
+    //  n_w = waterRatio/M_w and n_j = m_j.
+    HeatOfMixing heatOfMixing(const IonState& st, double T) const override;
+    //  X2: the set carries free ions only (set.dat `complexes ( );`): for any
+    //  two of its ions the association is in the parameters, so the tree
+    //  network's complex of those two ions is not formed beside it.
+    PairComplexes pairComplexes(const std::string& a, const std::string& b) const override;
 
     //  The water molar mass of the frame [kg/mol] (see Description).
     static constexpr double Mw = 18.015e-3;
@@ -181,6 +190,8 @@ private:
     std::string water_ = "H2O";
     std::map<std::string, double> maxMolality_;
     std::vector<std::string> withheld_;
+    bool complexesDeclared_ = false;
+    std::vector<std::string> complexes_;
     std::map<std::string, Sp> sp_;
     std::map<std::pair<std::string, std::string>, U> u_;   // both orders stored
 

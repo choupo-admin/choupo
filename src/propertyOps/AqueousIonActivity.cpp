@@ -173,10 +173,29 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
             else throw std::runtime_error("ionActivity: phiLUnit '" + u
                 + "' is neither \"cal/mol\" nor \"J/mol\"");
         }
+        //  X2: `bands ( 1 6 );` splits the L_phi comparison at those
+        //  molalities (Lphi_AAD_band<k>_Jmol, k = 0 below the first edge) and
+        //  prints every row; absent, nothing of this is computed or said.
+        std::vector<scalar> edges;
+        if (v->found("bands")) edges = v->lookupList("bands");
+        std::vector<scalar> bSum(edges.size() + 1, 0.0), bN(edges.size() + 1, 0.0);
         for (const auto& e : pts)
         {
             const scalar m = e->lookupScalar("m");   // mol/kg (the datasets' unit)
             if (m < mFrom || m > mTo) continue;
+            if (lUnit > 0.0 && !edges.empty() && e->found("phiL"))
+            {
+                const scalar meas = lUnit * e->lookupScalar("phiL"), mod = Lphi(m);
+                std::size_t k = 0;
+                while (k < edges.size() && m > edges[k]) ++k;
+                bSum[k] += std::fabs(mod - meas);
+                bN[k]   += 1.0;
+                if (verbosity >= 1)
+                    std::cout << "  L_phi row  m " << std::setprecision(6) << m
+                              << "  measured " << std::fixed << std::setprecision(1) << meas
+                              << "  model " << mod << "  dev " << (mod - meas)
+                              << " J/mol\n" << std::defaultfloat;
+            }
             const Pt p = at(m);
             if (e->found("gamma"))
             { const scalar x = e->lookupScalar("gamma"); gSum += std::fabs(p.gamma - x) / x; ++gN; }
@@ -208,6 +227,22 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
                           << diag_["phi_AAD_pct"] << " % over " << pN << " points\n";
         }
 
+        for (std::size_t k = 0; k < bN.size() && !edges.empty(); ++k)
+            if (bN[k] > 0.0)
+            {
+                const std::string key = "Lphi_AAD_band" + std::to_string(k) + "_Jmol";
+                diag_[key] = bSum[k] / bN[k];
+                diag_["Lphi_nMeas_band" + std::to_string(k)] = bN[k];
+                if (verbosity >= 1)
+                    std::cout << "  L_phi band " << k << " ("
+                              << (k == 0 ? std::string("m <= ") + std::to_string(edges[0])
+                                         : std::string("m > ") + std::to_string(edges[k - 1])
+                                           + (k < edges.size() ? " to " + std::to_string(edges[k])
+                                                               : std::string()))
+                              << " mol/kg): AAD " << std::fixed << std::setprecision(1)
+                              << diag_[key] << " J/mol over " << bN[k] << " points\n"
+                              << std::defaultfloat;
+            }
         if (lN > 0)
         {
             diag_["Lphi_AAD_abs_Jmol"] = lSum / lN;
