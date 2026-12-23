@@ -206,3 +206,160 @@ checks
     { x 0.3;  T 350; p 2237.3986;  rho 47826.4; cp 66.597; h 9072.1;  s 15.3214; digits ( 8 6 5 5 6 ); }
     { x 0.4;  T 450; p 43075.149;  rho 45941.8; cp 70.294; h 21024.4; s 33.3788; digits ( 8 6 5 6 6 ); }
 );
+
+//  ---- ANCHORS: what two primary tables print for LiBr-water at 25 C ------
+//  Read off the page images (neither scan has a text layer), each table twice
+//  and independently (200 dpi page, then 300 dpi crops); the two readings agree
+//  value by value.  Stored AS PRINTED, in the printed units; Parker's PhiL also
+//  converted to J/mol with the calorie his volume defines.  No datum constant
+//  derived from them is stored here: they are the measured side of a later
+//  comparison, and that comparison is its own act.
+anchors
+{
+    nbs
+    {
+        citation "D. D. Wagman, W. H. Evans, V. B. Parker, R. H. Schumm, I. Halow, S. M. Bailey, K. L. Churney and R. L. Nuttall, The NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11 (1982) Suppl. 2";
+        read     "2026-12-23, page images: the whole page at 200 dpi, then 300 dpi crops (a 3x zoom where a digit was in doubt); the two readings agree everywhere";
+        conditions "298.15 K, 0.1 MPa (column heads of every table page)";
+        convention "p. 2-22: the DfH of LiBr in n H2O is the apparent enthalpy of formation of the solution from the elements and n mol H2O(l); a dilution enthalpy is a difference of two such DfH; ai = hypothetical ideal solution at unit mean ionic molality (p. 2-21); ao = ion standard state; H+(ao) has DfH, DfG, S and Cp zero";
+
+        //  Table 98 (Li, prepared 1980), p. 2-292 (PDF p. 300)
+        ideal
+        {
+            state "LiBr ai";
+            page  "2-292 (PDF 300)";
+            DfH   -400.041 kJ/mol;
+            DfG   -397.27 kJ/mol;
+            S     95.8 J/mol/K;
+            Cp    -73.2 J/mol/K;
+        }
+
+        //  The ions, standard state ao.  Their sums reproduce the ai row of
+        //  LiBr (-400.04, -397.27, 95.8, -73.2): a consistency of the page, not a datum.
+        ions
+        (
+            { species Li+; page "2-290 (PDF 298), Table 98"; DfH -278.49 kJ/mol; DfG -293.31 kJ/mol; S 13.4 J/mol/K; Cp 68.6 J/mol/K; }
+            { species Br-; page "2-50 (PDF 58), Table 11 (Br, prepared 1964)"; DfH -121.55 kJ/mol; DfG -103.96 kJ/mol; S 82.4 J/mol/K; Cp -141.8 J/mol/K; }
+        );
+
+        //  LiBr in n H2O, p. 2-293 (PDF p. 301): DfH only (DfG, S, Cp printed as dashes).
+        //  n = mol H2O per mol LiBr.
+        dilution
+        {
+            page "2-293 (PDF 301)";
+            rows
+            (
+            { n 3.25; DfH -385.233 kJ/mol; }
+            { n 4; DfH -389.284 kJ/mol; }
+            { n 5; DfH -392.309 kJ/mol; }
+            { n 6; DfH -393.919 kJ/mol; }
+            { n 8; DfH -395.568 kJ/mol; }
+            { n 10; DfH -396.426 kJ/mol; }
+            { n 12; DfH -396.974 kJ/mol; }
+            { n 15; DfH -397.472 kJ/mol; }
+            { n 20; DfH -397.965 kJ/mol; }
+            { n 30; DfH -398.426 kJ/mol; }
+            { n 50; DfH -398.806 kJ/mol; }
+            { n 100; DfH -399.154 kJ/mol; }
+            { n 110; DfH -399.191 kJ/mol; }
+            { n 200; DfH -399.392 kJ/mol; }
+            { n 220; DfH -399.413 kJ/mol; }
+            { n 400; DfH -399.559 kJ/mol; }
+            { n 500; DfH -399.601 kJ/mol; }
+            { n 1000; DfH -399.706 kJ/mol; }
+            { n 1500; DfH -399.748 kJ/mol; }
+            { n 2000; DfH -399.790 kJ/mol; }
+            { n 5000; DfH -399.873 kJ/mol; }
+            { n 10000; DfH -399.919 kJ/mol; }
+            { n 50000; DfH -399.986 kJ/mol; }
+            { n 100000; DfH -404.183 kJ/mol; flag suspectedMisprint; note "printed -404.183, read with certainty at 3x zoom; out of sequence with n = 50 000 (-399.986), n = 500 000 (-400.020) and ai (-400.041): a misprint in the tables, recorded as printed, never used"; }
+            { n 500000; DfH -400.020 kJ/mol; }
+            );
+        }
+    }
+
+    parker
+    {
+        citation "V. B. Parker, Thermal properties of aqueous uni-univalent electrolytes, NSRDS-NBS 2, National Bureau of Standards, Washington (1965)";
+        read     "2026-12-23, page images, twice and independently: 200 dpi crops, then 300 dpi crops of the n, m and LiBr columns; the two readings agree value by value";
+        calorie  "p. 2 (PDF 6), Sec. II: the thermochemical calorie, 1 cal = 4.1840 J";
+        definition "p. 1 (PDF 5), Sec. I: the integral heat of dilution is the change in enthalpy, per mole of solute, when a solution of concentration m1 is diluted to a final concentration m2; diluted to infinite dilution, it is the integral heat of dilution to infinite dilution, and PhiL, the relative apparent molal enthalpy, is equal to it and of opposite sign.  p. 10 (PDF 14), Sec. V: a heat of dilution between m1 and m2 is the difference of the two heats of solution";
+        conditions "25 C (table head: PhiL, cal/mole, at 25 C)";
+        reference  "the table's first row: n infinite, m 0.00, PhiL 0";
+
+        //  Table XIII, Heat of dilution: silver and lithium compounds, column LiBr.
+        //  n = mol H2O per mol LiBr, m = mol/kg, as printed; PhiL_J = PhiL x 4.184.
+        tableXIII
+        {
+            page "54 (PDF 58) and 55 (PDF 59, Continued: no LiBr entry at n 3.0, printed as dots)";
+            footnote "the table's one footnote, '*Estimated.' (p. 55, announced on p. 54 as '*Footnote at end of table'), marks the LiI column and single entries of others (LiNO3 at n 20); neither the LiBr header nor any LiBr entry carries one";
+            rows
+            (
+            { n 500000; m 0.000111; PhiL 5 cal/mol; PhiL_J 20.92 J/mol; }
+            { n 100000; m 0.000555; PhiL 10 cal/mol; PhiL_J 41.84 J/mol; }
+            { n 50000; m 0.00111; PhiL 13 cal/mol; PhiL_J 54.392 J/mol; }
+            { n 20000; m 0.00278; PhiL 21 cal/mol; PhiL_J 87.864 J/mol; }
+            { n 10000; m 0.00555; PhiL 29 cal/mol; PhiL_J 121.336 J/mol; }
+            { n 7000; m 0.00793; PhiL 34 cal/mol; PhiL_J 142.256 J/mol; }
+            { n 5000; m 0.01110; PhiL 40 cal/mol; PhiL_J 167.36 J/mol; }
+            { n 4000; m 0.01388; PhiL 44 cal/mol; PhiL_J 184.096 J/mol; }
+            { n 3000; m 0.01850; PhiL 50 cal/mol; PhiL_J 209.2 J/mol; }
+            { n 2000; m 0.02775; PhiL 60 cal/mol; PhiL_J 251.04 J/mol; }
+            { n 1500; m 0.03700; PhiL 67 cal/mol; PhiL_J 280.328 J/mol; }
+            { n 1110; m 0.05000; PhiL 76 cal/mol; PhiL_J 317.984 J/mol; }
+            { n 1000; m 0.05551; PhiL 80 cal/mol; PhiL_J 334.72 J/mol; }
+            { n 900; m 0.0617; PhiL 83 cal/mol; PhiL_J 347.272 J/mol; }
+            { n 800; m 0.0694; PhiL 86 cal/mol; PhiL_J 359.824 J/mol; }
+            { n 700; m 0.0793; PhiL 92 cal/mol; PhiL_J 384.928 J/mol; }
+            { n 600; m 0.0925; PhiL 97 cal/mol; PhiL_J 405.848 J/mol; }
+            { n 555.1; m 0.1000; PhiL 100 cal/mol; PhiL_J 418.4 J/mol; }
+            { n 500; m 0.1110; PhiL 105 cal/mol; PhiL_J 439.32 J/mol; }
+            { n 400; m 0.1388; PhiL 115 cal/mol; PhiL_J 481.16 J/mol; }
+            { n 300; m 0.1850; PhiL 130 cal/mol; PhiL_J 543.92 J/mol; }
+            { n 277.5; m 0.2000; PhiL 134 cal/mol; PhiL_J 560.656 J/mol; }
+            { n 200; m 0.2775; PhiL 155 cal/mol; PhiL_J 648.52 J/mol; }
+            { n 150; m 0.3700; PhiL 176 cal/mol; PhiL_J 736.384 J/mol; }
+            { n 111.0; m 0.5000; PhiL 202 cal/mol; PhiL_J 845.168 J/mol; }
+            { n 100; m 0.5551; PhiL 212 cal/mol; PhiL_J 887.008 J/mol; }
+            { n 75; m 0.7401; PhiL 243 cal/mol; PhiL_J 1016.712 J/mol; }
+            { n 55.51; m 1.0000; PhiL 280 cal/mol; PhiL_J 1171.52 J/mol; }
+            { n 50; m 1.1101; PhiL 295 cal/mol; PhiL_J 1234.28 J/mol; }
+            { n 40; m 1.3877; PhiL 330 cal/mol; PhiL_J 1380.72 J/mol; }
+            { n 37.00; m 1.5000; PhiL 344 cal/mol; PhiL_J 1439.296 J/mol; }
+            { n 30; m 1.8502; PhiL 386 cal/mol; PhiL_J 1615.024 J/mol; }
+            { n 27.75; m 2.0000; PhiL 403 cal/mol; PhiL_J 1686.152 J/mol; }
+            { n 25; m 2.2202; PhiL 429 cal/mol; PhiL_J 1794.936 J/mol; }
+            { n 22.20; m 2.5000; PhiL 463 cal/mol; PhiL_J 1937.192 J/mol; }
+            { n 20; m 2.7753; PhiL 496 cal/mol; PhiL_J 2075.264 J/mol; }
+            { n 18.50; m 3.0000; PhiL 524 cal/mol; PhiL_J 2192.416 J/mol; }
+            { n 15.86; m 3.5000; PhiL 588 cal/mol; PhiL_J 2460.192 J/mol; }
+            { n 15; m 3.7004; PhiL 614 cal/mol; PhiL_J 2568.976 J/mol; }
+            { n 13.88; m 4.0000; PhiL 652 cal/mol; PhiL_J 2727.968 J/mol; }
+            { n 12.33; m 4.5000; PhiL 716 cal/mol; PhiL_J 2995.744 J/mol; }
+            { n 12; m 4.6255; PhiL 733 cal/mol; PhiL_J 3066.872 J/mol; }
+            { n 11.10; m 5.0000; PhiL 785 cal/mol; PhiL_J 3284.44 J/mol; }
+            { n 10; m 5.5506; PhiL 864 cal/mol; PhiL_J 3614.976 J/mol; }
+            { n 9.5; m 5.8427; PhiL 905 cal/mol; PhiL_J 3786.52 J/mol; }
+            { n 9.251; m 6.0000; PhiL 930 cal/mol; PhiL_J 3891.12 J/mol; }
+            { n 9.0; m 6.1674; PhiL 953 cal/mol; PhiL_J 3987.352 J/mol; }
+            { n 8.5; m 6.5301; PhiL 1009 cal/mol; PhiL_J 4221.656 J/mol; note "last digit faint in the scan; read 9 at 200 and 300 dpi and a 4x zoom (the glyph has the 9 tail)"; }
+            { n 8.0; m 6.9383; PhiL 1069 cal/mol; PhiL_J 4472.696 J/mol; }
+            { n 7.929; m 7.0000; PhiL 1079 cal/mol; PhiL_J 4514.536 J/mol; }
+            { n 7.5; m 7.4008; PhiL 1140 cal/mol; PhiL_J 4769.76 J/mol; }
+            { n 7.0; m 7.9295; PhiL 1228 cal/mol; PhiL_J 5137.952 J/mol; }
+            { n 6.938; m 8.0000; PhiL 1238 cal/mol; PhiL_J 5179.792 J/mol; }
+            { n 6.5; m 8.5394; PhiL 1332 cal/mol; PhiL_J 5573.088 J/mol; }
+            { n 6.167; m 9.0000; PhiL 1415 cal/mol; PhiL_J 5920.36 J/mol; }
+            { n 6.0; m 9.2510; PhiL 1463 cal/mol; PhiL_J 6121.192 J/mol; }
+            { n 5.551; m 10.0000; PhiL 1611 cal/mol; PhiL_J 6740.424 J/mol; }
+            { n 5.5; m 10.0920; PhiL 1630 cal/mol; PhiL_J 6819.92 J/mol; }
+            { n 5.0; m 11.1012; PhiL 1848 cal/mol; PhiL_J 7732.032 J/mol; }
+            { n 4.5; m 12.3346; PhiL 2147 cal/mol; PhiL_J 8983.048 J/mol; }
+            { n 4.0; m 13.8765; PhiL 2571 cal/mol; PhiL_J 10757.064 J/mol; }
+            { n 3.700; m 15.0000; PhiL 2907 cal/mol; PhiL_J 12162.888 J/mol; }
+            { n 3.5; m 15.8589; PhiL 3171 cal/mol; PhiL_J 13267.464 J/mol; }
+            { n 3.25; m 17.0788; PhiL 3539 cal/mol; PhiL_J 14807.176 J/mol; }
+            );
+        }
+    }
+}
