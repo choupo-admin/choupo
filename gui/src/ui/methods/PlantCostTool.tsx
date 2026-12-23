@@ -45,6 +45,7 @@ import { parseDesignSheet } from "../../case/designSheet.js";
 import { useMethodRun, type DictOverride, type MethodRunState } from "../../case/methodRun.js";
 import { KnobSlider } from "./knobPanel.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { ChainFigure, ModuleFigure } from "./PlantCostFigures.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 import { setActiveMethodTool } from "./registry.js";
 import { HUE_A, HUE_B, HUE_C } from "./controlValveDrawings.js";
@@ -405,6 +406,13 @@ export function PlantCostTool(): JSX.Element {
       </Table.Tbody>
     </PanTable>
   );
+  const sumOf = (f: (x: (typeof items)[number]) => number): number => items.reduce((s, x) => s + f(x), 0) * M;
+  const chainFigure = ready && (
+    <ChainFigure c={{ sumCp: sumOf((x) => x.cp), sumCbm: sumOf((x) => x.cbm), sumCbm0: sumOf((x) => x.cp * (x.B1 + x.B2)), a: fee, b: site, wc: wcFrac }}
+      mark={<OriginMark of={["engine", "page"]} run={runInfo} set={["site factor", "contingency and fee", "working-capital fraction"]}
+        arithmetic="sum C_p; sum C_p (B1 + B2); sum C_BM; (a - 1) sum C_BM; b sum C_BM,0; F; F times the working-capital fraction" note="the item costs and factors are the engine's design sheets" />} />
+  );
+  const moduleFigure = ready && <ModuleFigure items={items.map((x) => ({ unit: x.unit, cp: x.cp * M, cbm: x.cbm * M }))} />;
   const ex4 = (
     <Example n={4} title="Bare-module chain of the seven items and the fixed capital">
       <OriginMark of={["engine", "page"]} run={runInfo} set={["site factor", "contingency and fee"]}
@@ -706,7 +714,7 @@ export function PlantCostTool(): JSX.Element {
       pieces: [bench(figureCard), { kind: "step", n: 1 }, bench(ex1)] },
     section("size", 2, bench(ex2)),
     section("index", 3, bench(ex3)),
-    section("bare-module", 4, bench(ex4)),
+    section("bare-module", 4, ...(chainFigure ? [bench(chainFigure), bench(moduleFigure)] : []), bench(ex4)),
     section("lang", 5, bench(ex5), bench(ex6)),
     section("factored", 6, bench(ex7)),
     section("working-capital", 7, bench(ex8)),

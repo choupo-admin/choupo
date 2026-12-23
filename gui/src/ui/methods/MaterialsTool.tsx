@@ -45,6 +45,7 @@ import {
 import {
   MATERIALS_LIMITS, MATERIALS_OPENING, MATERIALS_QUIZ, MATERIALS_SOURCES, MATERIALS_STEPS, PARETO_ROWS,
 } from "./materialsLesson.js";
+import { LifeFigure, WallFigure, WindowFigure, type WallRow } from "./MaterialsFigures.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 import { setActiveMethodTool } from "./registry.js";
 
@@ -134,6 +135,8 @@ export function MaterialsTool(): JSX.Element {
   //  Which (vessel, material) the run in hand was BUILT from: a result is
   //  filed under the case it answered, never under the control as it now stands.
   const built = useRef<string | null>(null);
+  //  The vessels the run did not edit, in their shipped material: every run sizes all of them.
+  const [plant, setPlant] = useState<Map<string, VesselAnswer>>(new Map());
 
   const key = `${vessel}|${material}`;
   const run = useCaseFilesRun(() => {
@@ -149,6 +152,10 @@ export function MaterialsTool(): JSX.Element {
     const entry: Kept = run.err !== null
       ? { answer: null, lines: vesselLines(run.log, unit), err: run.err }
       : { answer: vesselAnswer(run.result?.equipment, unit), lines: vesselLines(run.log, unit), err: null };
+    for (const v of BENCH_VESSELS) {
+      const a = run.err === null && (v.unit !== unit || k === `${v.unit}|${v.shipped}`) ? vesselAnswer(run.result?.equipment, v.unit) : null;
+      if (a) setPlant((m) => (m.has(v.unit) ? m : new Map(m).set(v.unit, a)));
+    }
     setKept((m) => (m.get(k) === entry ? m : new Map(m).set(k, entry)));
     if (k === key && queue.length > 0) {
       const [next, ...rest] = queue;
@@ -330,6 +337,19 @@ export function MaterialsTool(): JSX.Element {
     </Example>
   );
 
+  const wallRows: WallRow[] = materials.flatMap((m) => {
+    const t = answer(m.name)?.t_wall_mm ?? null;
+    return t === null ? [] : [{ name: m.name, S_MPa: m.sigma_y, wall_mm: t }];
+  });
+  const wallFigure = wallRows.length > 1 && (
+    <WallFigure rows={wallRows} vessels={BENCH_VESSELS.flatMap((v) => {
+      const t = plant.get(v.unit)?.t_wall_mm ?? null;
+      return t === null ? [] : [{ unit: v.unit, material: v.shipped, P_bar: v.pressureDesign, wall_mm: t }];
+    })} allowance_mm={CORROSION_ALLOWANCE_M * 1000} vessel={vessel}
+      mark={<OriginMark of={["engine", "page", "assumption"]} run={live} set={["vessel"]}
+        arithmetic="pressure part = the engine's wall less the allowance" assumed="the allowance of 3 mm is the engine's default, which the case does not override" />} />
+  );
+
   // ---- Example 2: the cost relation --------------------------------------------------
   const exCost = (
     <Example n={2} title={`Bare-module cost of the ${vessel}: C_BM = C_p (B1 + B2 F_M F_P)`}>
@@ -445,8 +465,8 @@ export function MaterialsTool(): JSX.Element {
     section("creep", 11),
     section("welding", 12),
     section("sensitisation", 13),
-    section("allowance", 14, bench(exWall)),
-    section("cracking", 15),
+    section("allowance", 14, ...(wallFigure ? [bench(wallFigure)] : []), bench(<LifeFigure allowance_mm={CORROSION_ALLOWANCE_M * 1000} />), bench(exWall)),
+    section("cracking", 15, bench(<WindowFigure />)),
     section("htha", 16),
     section("ammonia-scc", 17),
     section("cost", 18, bench(exCost)),

@@ -49,6 +49,7 @@ import {
   SHIFT_T, bisection, elementPotentialOverrides, newtonRoute, pick,
   readNewtonLog, routeEnd, stagesOf, type LogRecord,
 } from "./elementPotentialRun.js";
+import { CarbonFigure, PricesFigure, carbonPrice, priceRows } from "./ElementPotentialFigures.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 6 } as const;
@@ -504,6 +505,8 @@ export function ElementPotentialTool(): JSX.Element {
 
   // ---- the chapter: one section per quantity or method -----------------------------------
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
+  const prices = shift.recs && shiftEnd?.converged ? priceRows(shift.recs, shiftEnd.iteration) : null;
+  const carbon = coking.recs ? carbonPrice(coking.recs, routeEnd(coking.recs, "leastSquaresSeed")?.iteration ?? -1) : null;
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
     ({ id, title: EP_STEPS.find((s) => s.n === n)!.title, pieces: [{ kind: "step", n }, ...after] });
   const blocks: LessonBlock[] = [
@@ -511,8 +514,10 @@ export function ElementPotentialTool(): JSX.Element {
     { id: "unknowns", title: EP_STEPS[0]!.title,
       pieces: [bench(figure), { kind: "step", n: 1 }, bench(exampleUnknowns)] },
     section("newton", 2, bench(exampleNewton)),
-    section("element-potentials", 3, bench(exampleMu)),
-    section("phases", 4, bench(exampleLiquid), bench(exampleSolid)),
+    section("element-potentials", 3, ...(prices ? [bench(<PricesFigure rows={prices} T_K={shiftT}
+      mark={<OriginMark of={["engine", "page"]} run={live} set={["shift reactor temperature"]} arithmetic="sum of pi_k over the atoms; ln y = ln n - ln N; y = exp(ln y)"
+        note="the potentials, the standard Gibbs energies and the amounts of the last iterate" />} />)] : []), bench(exampleMu)),
+    section("phases", 4, bench(exampleLiquid), ...(carbon ? [bench(<CarbonFigure p={carbon} />)] : []), bench(exampleSolid)),
     section("seed", 5, bench(exampleRoute)),
   ];
 

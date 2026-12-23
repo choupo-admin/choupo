@@ -6,7 +6,7 @@
     bin/curate/c1030_figure_rows.py           run (needs built choupoSolve and choupoProps) and write
     bin/curate/c1030_figure_rows.py --check   re-run and fail when the rows on disk differ
 
-WHAT IS RECORDED (C1030, the curves two chapters draw and no golden row holds):
+WHAT IS RECORDED (C1030, the curves three chapters draw and no golden row holds):
 
   purge   tutorials/steady/flowsheets/ammonia01_synthesis_loop at three purge
           fractions, on scratch copies (chapter recycle-and-purge): the molar flow
@@ -16,9 +16,14 @@ WHAT IS RECORDED (C1030, the curves two chapters draw and no golden row holds):
           reaction-equilibrium), on the property package of
           reactionEquilibrium01_water_gas_shift_K at 800 K and 1 bar.  The page
           forms G = H - T S from them, and nothing else.
+  pipe    tutorials/steady/hydraulics/pipe01_water_line at several flows in three
+          lines (the case's; the same pipe with hotter, thinner water; a pipe of
+          half the diameter with the same relative roughness): velocity, Reynolds
+          number and friction factor of each (chapter dimensionless-groups).
 
 THE RECORDER REFUSES when a run does not exit 0, when the run at the fraction of
-the case leaves its golden stream flows, or when the argon of the three exits is
+the case leaves its golden stream flows, when the pipe of the case leaves its
+golden rows, or when the argon of the three exits is
 not the argon of the make-up.  --check compares numbers to 1e-6 relative.
 
 The binaries: those of this tree when built, else $CHOUPO_BIN.
@@ -40,6 +45,11 @@ CONVERSION = (0, 0.002, 0.005, 0.01, 0.02, 0.04, 0.06, 0.08) + tuple(round(0.1 +
     + (0.92, 0.94, 0.96, 0.98, 0.99, 0.995, 0.998, 1)
 FEED = {"CO": 0.5, "water": 0.5, "CO2": 0.0, "H2": 0.0}
 NU = {"CO": -1, "water": -1, "CO2": 1, "H2": 1}
+PIPE = "steady/hydraulics/pipe01_water_line"
+# id, diameter in m, temperature in K, flows in kmol/h; the roughness keeps the ratio of the case
+PIPE_LINES = (("case", 0.1, 300, (300, 600, 1000, 2000, 4000, 7000)), ("hot", 0.1, 350, (300, 600, 1000, 2000, 4000, 7000)),
+              ("narrow", 0.05, 300, (75, 150, 250, 500, 1000, 1750)))
+PIPE_ROUGH = 4.6e-4
 SKIP = shutil.ignore_patterns("converged", "reports", "postProcessing", "README.md")
 
 
@@ -112,12 +122,35 @@ def gibbs_rows():
     return [{"xi": round(0.5 * c, 6), "H": h, "S": s} for c, h, s in zip(CONVERSION, H, S)]
 
 
+def pipe_row(d, t_k, flow):
+    def edit(dst):
+        for f, pattern, value in (("0/feed", r"(water\s+)2000( kmol/h;)", flow), ("0/feed", r"(\nT\s+)300( K;)", t_k),
+                                  ("system/flowsheetDict", r"(\n\s+D\s+)0\.1(\s+m;)", d),
+                                  ("system/flowsheetDict", r"(\n\s+roughness\s+)4\.6e-5(\s+m;)", "%.6g" % (PIPE_ROUGH * d))):
+            new, n = re.subn(pattern, lambda m: m.group(1) + str(value) + m.group(2), (dst / f).read_text())
+            if n != 1:
+                die("%s of %s changed" % (f, PIPE))
+            (dst / f).write_text(new)
+
+    dst, log = run("choupoSolve", PIPE, edit)
+    k = json.loads(log.split("<<<Choupo:result-begin>>>")[1].split("<<<Choupo:result-end")[0])["kpis"]["P1"]
+    if (d, t_k, flow) == (0.1, 300, 2000):
+        for key in ("velocity", "reynolds", "frictionFactor", "viscosity"):
+            g = float(re.search(r"^kpi\s+P1\s+%s\s+(\S+)" % key, (dst / "expected").read_text(), re.M).group(1))
+            if abs(k[key] / g - 1) > 1e-6:
+                die("the %s of %s leaves its golden row" % (key, PIPE))
+    shutil.rmtree(dst.parent, ignore_errors=True)
+    return {"v": float("%.7g" % k["velocity"]), "Re": float("%.7g" % k["reynolds"]), "f": float("%.7g" % k["frictionFactor"])}
+
+
 def build():
     return {"_comment": "RECORDED native runs by bin/curate/c1030_figure_rows.py; --check re-runs. Do not edit.",
             "purge": {"case": LOOP, "unit": "kmol/h", "caseFraction": CASE_FRACTION, "rows": [purge_row(f) for f in FRACTIONS]},
             "gibbs": {"case": SHIFT, "T": SHIFT_T, "P_bar": SHIFT_P,
                       "what": "per mole of mixture (the reaction keeps the number of moles): xi in mol, H in J/mol, S in J/(mol K)",
-                      "rows": gibbs_rows()}}
+                      "rows": gibbs_rows()},
+            "pipe": {"case": PIPE, "relRough": PIPE_ROUGH, "what": "v in m/s, Re and Darcy friction factor f of the pipe's own KPIs",
+                     "lines": [{"id": i, "D": d, "T": t, "rows": [pipe_row(d, t, q) for q in flows]} for i, d, t, flows in PIPE_LINES]}}
 
 
 def same(a, b):

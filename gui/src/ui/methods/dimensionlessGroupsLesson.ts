@@ -24,7 +24,8 @@
 
   THE FORM IS A HANDBOOK CHAPTER (lessonDocument.tsx, `form: "handbook"`).
 
-  NO NUMBER IS TYPED HERE AND NO RESULT OF THE ENGINE IS SHOWN: the values of
+  NO NUMBER IS TYPED HERE, and the one result of the engine is the friction factor of
+  the recorded runs of DimensionlessGroupsFigures.tsx: the values of
   the property groups wait for an engine key (design section 6, request E1)
   and for the witness case (slice G4).  Each step is the HOME of the concepts
   it declares (`defines`); the characteristic length, the velocity and the
