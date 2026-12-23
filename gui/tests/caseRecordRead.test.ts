@@ -10,7 +10,7 @@ import { caseMolarMass } from "../src/case/caseMolarMass.js";
 import {
   caseComponentRecord, caseComponentScalar, pinnedComponentNames,
 } from "../src/case/caseRecordRead.js";
-import { LETDOWN_PROPS, LETDOWN_WITNESS } from "../src/ui/methods/letdown.js";
+import { LETDOWN_PROPS, LETDOWN_WITNESS, recordScalar as letdownScalar } from "../src/ui/methods/letdown.js";
 import { RELIEF_WITNESS_FIRE, FIRE_COMPONENT, recordScalar } from "../src/ui/methods/overpressure.js";
 
 describe("a case that references the catalogue", () => {
@@ -23,6 +23,11 @@ describe("a case that references the catalogue", () => {
         expect(Number.isFinite(caseComponentScalar(raw, "NH3", k)), `${name} ${k}`).toBe(true);
       expect(caseComponentScalar(raw, "NH3", "MW")).toBeCloseTo(17.03, 1);
     }
+  });
+  it("the letdown page reads the latent heat and the critical pressure of the referenced record", () => {
+    //  Its reader looked only for a local copy: Example 2 showed dashes and Example 10 never appeared.
+    expect(letdownScalar(tutorialByName(LETDOWN_WITNESS)!.files.rawFiles, "NH3", "HvapTb")).toBe(23330);
+    expect(letdownScalar(tutorialByName(LETDOWN_PROPS)!.files.rawFiles, "NH3", "Pc")).toBe(113.59);
   });
   it("the overpressure witness resolves the fire fluid's MW and Vliq", () => {
     const raw = tutorialByName(RELIEF_WITNESS_FIRE)!.files.rawFiles!;

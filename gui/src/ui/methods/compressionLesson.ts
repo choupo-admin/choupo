@@ -240,8 +240,9 @@ W = \dot n\,(h_2 - h_1)`,
 W_\mathrm{gas} = \frac{\dot m\,H_\mathrm{p}}{\eta_p},\qquad
 W_\mathrm{shaft} = W_\mathrm{gas}\,(1+f_\mathrm{m})`,
     where: [
-      { sym: "H_\\mathrm{p}", means: "The polytropic head: the work the gas receives per kilogram "
-        + "along a path of constant polytropic efficiency.  The sheet prints it as stageN_head.",
+      { sym: "H_\\mathrm{p}", means: "The polytropic head: the integral of v dP per kilogram "
+        + "along a path of constant polytropic efficiency; the work the gas receives is this head over the "
+        + "efficiency.  The sheet prints it as stageN_head.",
         unit: "J/kg" },
       { sym: "Z", means: "The {@compressibility-factor|compressibility factor} of the gas, P v = Z R_s T; in the head, its mean "
         + "over the section (the section on real-gas effects).  Sheet key stageN_Zavg." },

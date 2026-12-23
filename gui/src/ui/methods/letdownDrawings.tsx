@@ -165,7 +165,7 @@ export function ValveProfileDrawing({ P1, P2, Pvc, Pv, choked = false }: {
       <Label x={x0 + 4} y={yPv - 4} anchor="start" size={11} fill={HUE_B} weight={600}>Pv</Label>
       <path d={path} fill="none" stroke={HUE_A} strokeWidth={2.5} />
       <Label x={x0 + 4} y={y(P1) - 5} anchor="start" size={11}>P1</Label>
-      <Label x={x1 - 4} y={Math.abs(y(P2) - yPv) < 14 && y(P2) + 14 < bot ? y(P2) + 13 : y(P2) - 5}
+      <Label x={x1 - 4} y={Math.abs(y(P2) - yPv) < 14 ? (y(P2) + 14 < bot ? y(P2) + 13 : Math.min(y(P2), yPv) - 5) : y(P2) - 5}
         anchor="end" size={11}>P2</Label>
       {/* the vena-contracta value sits UNDER the axis, where no curve runs */}
       <Label x={xs.vc} y={bot + 13} size={11}>{below ? "Pvc < 0" : choked ? "Pvc ≈ F_F·Pv" : "Pvc"}</Label>
@@ -178,7 +178,7 @@ export function ValveProfileDrawing({ P1, P2, Pvc, Pv, choked = false }: {
               r={2.5 + i * 0.8} fill="none" stroke={HUE_B} strokeWidth={1.2} />
           ))}
           {flashing && [0, 1, 2, 3].map((i) => (
-            <circle key={`f${i}`} cx={xs.out - 6 + i * 13} cy={y(P2) - 12 - (i % 2) * 4}
+            <circle key={`f${i}`} cx={xs.out - 16 + i * 11} cy={y(P2) - 12 - (i % 2) * 4}
               r={3 + i * 0.7} fill="none" stroke={HUE_B} strokeWidth={1.2} />
           ))}
           {cavitating && (

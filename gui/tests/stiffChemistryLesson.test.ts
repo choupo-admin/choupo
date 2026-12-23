@@ -127,7 +127,7 @@ describe("stiff-chemistry: what the page says about Choupo is true", () => {
     }
     expect(VESSEL_ACCURACY_NOTE).toContain("1e-19");
     expect(SC_LIMITS.some((l) => /Accuracy at equal tolerance/.test(l.title))).toBe(true);
-    expect(JOURNEY_ROWS[0]!.lesson).toMatch(/quoted from the project log/);
+    expect(JOURNEY_ROWS[0]!.lesson).toMatch(/first timing, whose table was not kept/);
   });
   it("the dense-output numbers are the recorded ones and the moved-rows list is in the tree", () => {
     expect(DENSE_OUTPUT_LANDED).toBe(true);

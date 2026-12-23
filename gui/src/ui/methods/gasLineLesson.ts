@@ -179,7 +179,7 @@ export const GAS_STEPS: readonly LessonStep[] = [
       + "\\((P_1 - P_2)(P_1 + P_2) = c\\,G^2 f L/D\\): the isothermal equation with the logarithm "
       + "left out.  It is explicit in \\(P_2\\).  Its error is that of neglecting "
       + "\\(2\\ln(P_1/P_2)\\) beside \\(f L/D\\): negligible while the pressure ratio is near 1 or "
-      + "the line is long in diameters, and growing without bound as the outlet approaches the "
+      + "the line is long in diameters, and growing ever faster as the outlet approaches the "
       + "choking pressure, where the exact gradient is infinite and the formula's is finite.  The "
       + "formula always returns an outlet pressure above the exact one, so it understates the "
       + "pressure drop.  The engine reports both outlet pressures and the relative error "
@@ -380,7 +380,7 @@ export const GAS_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "The neglected logarithm is small while P_1/P_2 is near 1.  The error grows "
-      + "without bound as the outlet approaches the choking pressure.",
+      + "ever faster as the outlet approaches the choking pressure.",
   },
   {
     id: "flag-meaning", steps: [3],

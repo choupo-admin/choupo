@@ -80,7 +80,7 @@ export const PRINCIPLE_STEPS: readonly LessonStep[] = [
       { id: "separation-factor", name: "Separation factor",
         terms: ["separation factor", "separation factors"] },
     ],
-    body: "The separation factor of two components between two products is the ratio of their mole ratios in the one "
+    body: "The separation factor of two components between two products is the ratio of their mole ratio in the one "
       + "product to their mole ratio in the other, and it measures the separation made, independently of how large a cut "
       + "is taken.  A flash drum, the first of the three separators, brings the feed to a temperature at which it splits "
       + "into a vapour and a liquid in equilibrium: the two products leave the same vessel at the same temperature and "
@@ -137,7 +137,7 @@ export const PRINCIPLE_STEPS: readonly LessonStep[] = [
     ],
     body: "An equilibrium stage is a piece of equipment from which the streams leave in equilibrium with one another: the "
       + "same temperature, the same pressure, and compositions related by the K-values, so that the separation factor of "
-      + "the stage is the relative volatility.  The flash of the last step is one such stage, and every stage of a column "
+      + "the stage is the relative volatility.  The flash of Example 2 is one such stage, and every stage of a column "
       + "is counted the same way: the engine's count of the rigorous column is a count of equilibrium stages, and the "
       + "stage count of the shortcut design is the number of such stages that the specification needs.  A real stage "
       + "reaches equilibrium only in part, because the transfer between the phases takes time; the departure is the "
@@ -225,8 +225,8 @@ export const PRINCIPLE_LIMITS: readonly { id: string; title: string; body: strin
     id: "ideal-mixture",
     title: "An ideal liquid mixture and an ideal vapour",
     body: "The K-values of the three runs are those of an ideal liquid mixture and an ideal vapour, as the case "
-      + "declares them; a mixture with an {@azeotrope|azeotrope} or a pair of liquid phases has a separation factor that changes "
-      + "sign or vanishes inside the range, and the shortcut design of the chapter is not valid for it.",
+      + "declares them; a mixture with an {@azeotrope|azeotrope} or a pair of liquid phases has a separation factor that passes "
+      + "through one inside the range, and the shortcut design of the chapter is not valid for it.",
   },
   {
     id: "one-feed",

@@ -145,8 +145,8 @@ const GAIN_BAND = 4;
 
 const SHAPE_STYLE: Record<Shape, { color: string; dash?: string; labelX: number; dy: number }> = {
   linear: { color: HUE_A, labelX: 0.55, dy: 16 },
-  equalPercentage: { color: HUE_B, dash: "7 4", labelX: 0.6, dy: -14 },
-  quickOpening: { color: HUE_C, dash: "2 3", labelX: 0.2, dy: -8 },
+  equalPercentage: { color: HUE_B, dash: "7 4", labelX: 0.8, dy: 46 },
+  quickOpening: { color: HUE_C, dash: "2 3", labelX: 0.2, dy: -26 },
 };
 
 export function ControlValveTool(): JSX.Element {
@@ -238,7 +238,7 @@ export function ControlValveTool(): JSX.Element {
         </Alert>
       )}
       {rated && sizing && split && (
-        <Figure caption={<>Pressure balance at the rated flow, in bar: the static head (green) is the
+        <Figure caption={<>Pressure balance of the line, in bar, with the pump&apos;s rise held at its value at the rated flow: the static head (green) is the
           engine&apos;s; the line (orange) and the valve (blue) share the rest of the pump&apos;s rise.
           Wide open at the rated flow the valve takes {bar(sizing.dpValveOpen)} bar of
           the {bar(sizing.Pt)} bar the two share: authority {fx(sizing.a, 2)}. At the opening
@@ -271,7 +271,7 @@ export function ControlValveTool(): JSX.Element {
         </Table.Tbody>
       </PanTable>
       <PanelNote>
-        Runs {CV_LINE_WITNESS} (choupoSolve WASM, a 13-point sweep of the feed flow) with the shaft power of
+        Runs {CV_LINE_WITNESS} (a 13-point sweep of the feed flow) with the shaft power of
         the control. The rated and the minimum flow are read at the nearest sweep point. The pump curve and
         the system curve of the same case are the subject of the{" "}
         <Anchor component="button" type="button" onClick={() => setActiveMethodTool("pump-system")}>pump and system chapter</Anchor>.
@@ -358,7 +358,7 @@ export function ControlValveTool(): JSX.Element {
         With R = {R} the equal-percentage trim passes {fx(inherent("equalPercentage", 0, R) * 100, 1)} %
         of the full coefficient at zero opening.</>}>
         <CurveChart series={inherentSeries} xMax={1} yMax={1.05} xLabel="opening x"
-          yLabel="f = C / C,max" xTicks={[0, 0.25, 0.5, 0.75, 1]} yTicks={[0, 0.5, 1]}
+          yLabel="f = C / C_max" xTicks={[0, 0.25, 0.5, 0.75, 1]} yTicks={[0, 0.5, 1]}
           aria={`Three inherent characteristics against the opening, with R = ${R}.`} />
       </Figure>
     </Box>
@@ -421,7 +421,7 @@ export function ControlValveTool(): JSX.Element {
   const inst = (s: Shape): CurveSeries => ({
     name: `${SHAPE_LABEL[s]}, installed`,
     pts: xs.map((x) => [x, installedFlow(inherent(s, x, R), a)] as [number, number]),
-    color: SHAPE_STYLE[s].color, width: 2.8, labelX: 0.14, labelDy: -26,
+    color: SHAPE_STYLE[s].color, width: 2.8, labelX: 0.14, labelDy: -38,
   });
   const inherentOf = (s: Shape): CurveSeries => ({
     name: "inherent",
@@ -501,8 +501,8 @@ export function ControlValveTool(): JSX.Element {
     name: SHAPE_LABEL[s],
     pts: grid(90, 0.1, 1).map((x) => [x, loopGain(s, x, a, R)] as [number, number]),
     color: SHAPE_STYLE[s].color, dash: SHAPE_STYLE[s].dash,
-    labelX: s === "quickOpening" ? 0.3 : s === "linear" ? 0.78 : 0.88,
-    labelDy: s === "linear" ? 14 : -6,
+    labelX: s === "quickOpening" ? 0.72 : s === "linear" ? 0.78 : 0.88,
+    labelDy: s === "equalPercentage" ? -6 : 14,
   }));
   const card4 = (
     <Box data-cv-card="gain">
@@ -530,7 +530,7 @@ export function ControlValveTool(): JSX.Element {
               <Table.Td>{SHAPE_LABEL[s]}</Table.Td>
               <Table.Td>{fx(g.max, 2)} at x = {fx(g.xAtMax, 2)}</Table.Td>
               <Table.Td>{fx(g.min, 2)} at x = {fx(g.xAtMin, 2)}</Table.Td>
-              <Table.Td>{fx(g.ratio, 1)}</Table.Td>
+              <Table.Td>{fx(g.ratio, 2)}</Table.Td>
               <Table.Td>{fx(gmLow / g.ratio, 2)}{gmLow / g.ratio < 1 ? " (below 1: unstable there)" : ""}</Table.Td>
             </Table.Tr>
           ))}
@@ -548,11 +548,11 @@ export function ControlValveTool(): JSX.Element {
       </Group>
       <Text {...MONO} data-example-arithmetic="">
         {SHAPE_LABEL[shape]} trim, a = {fx(a, 2)}:  G_v,max = {fx(gSel.max, 2)} at x = {fx(gSel.xAtMax, 2)};
-        {" "}G_v,min = {fx(gSel.min, 2)} at x = {fx(gSel.xAtMin, 2)};  ratio = {fx(gSel.ratio, 1)};
-        {" "}GM_high = {fx(gmLow, 1)}/{fx(gSel.ratio, 1)} = {fx(gmLow / gSel.ratio, 2)}
+        {" "}G_v,min = {fx(gSel.min, 2)} at x = {fx(gSel.xAtMin, 2)};  ratio = {fx(gSel.ratio, 2)};
+        {" "}GM_high = {fx(gmLow, 1)}/{fx(gSel.ratio, 2)} = {fx(gmLow / gSel.ratio, 2)}
       </Text>
       <Text size="sm" data-cv-gain-band="">
-        The ratio {fx(gSel.ratio, 1)} is {gSel.ratio <= GAIN_BAND ? "within" : "outside"} the 4:1 band.
+        The ratio {fx(gSel.ratio, 2)} is {gSel.ratio <= GAIN_BAND ? "within" : "outside"} the 4:1 band.
         {gmLow / gSel.ratio < 1
           ? " A loop with this margin at the opening of lowest gain is unstable at the opening of highest gain."
           : " A loop with this margin at the opening of lowest gain keeps a margin above 1 at the opening of highest gain."}
@@ -693,7 +693,7 @@ export function ControlValveTool(): JSX.Element {
         </PanTable>
       )}
       <PanelNote>
-        Runs {CV_PROPS_WITNESS} (choupoProps WASM) with its first temperature moved to the control&apos;s; the
+        Runs {CV_PROPS_WITNESS} with its first temperature moved to the control&apos;s; the
         case names that operation for 350 K, its shipped value. P2, the pressure at the discharge vessel,
         is the engine&apos;s pump inlet pressure. The choking relations are evaluated by the functions of
         the{" "}

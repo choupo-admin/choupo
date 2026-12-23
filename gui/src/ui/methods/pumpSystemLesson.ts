@@ -294,7 +294,7 @@ p_v &= \sum_i x_i\, p^\mathrm{sat}_i(T_\mathrm{in})\\[4pt]
       + "are therefore the textbook's, stated here and evaluated nowhere on this page.  They relate "
       + "points on the pump's own curves; the operating point of an installation follows them only when "
       + "the system curve passes through the origin.  With a static head the flow falls faster than the "
-      + "speed and the power saving is smaller than the cube.",
+      + "speed, and at a given reduction of flow the power saving is smaller than the cube of the flow ratio gives.",
   },
 ];
 

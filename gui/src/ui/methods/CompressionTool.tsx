@@ -195,7 +195,7 @@ export function stagedBase(sheet: CompressionSheet, Tcool = sheet.Tin) {
 /** The compression path: the staged design's sections and intercoolers (solid),
  *  the single adiabatic pass (dashed, end states only), the discharge limit. */
 export function PathChart({ sheet, busy }: { sheet: CompressionSheet; busy: boolean }): JSX.Element {
-  const W = 560, H = 300, L = 46, Rm = 14, T = 14, B = 36;
+  const W = 560, H = 300, L = 46, Rm = 18, T = 24, B = 36;
   const lo = Math.log10(sheet.Pin), hi = Math.log10(sheet.Pout);
   const Tlo = Math.floor((Math.min(sheet.Tin, ...sheet.stages.map((s) => s.Tin)) - 15) / 50) * 50;
   const Thi = Math.ceil((Math.max(sheet.singlePassTout, sheet.TdischargeLimit, sheet.TdischargeMax) + 15) / 50) * 50;
@@ -235,7 +235,7 @@ export function PathChart({ sheet, busy }: { sheet: CompressionSheet; busy: bool
       <text x={(L + W - Rm) / 2} y={H - 4} fontSize={10} textAnchor="middle" fill={DIM}>
         pressure [bar], logarithmic
       </text>
-      <text x={4} y={T + 2} fontSize={10} fill={DIM}>T [K]</text>
+      <text x={4} y={T - 13} fontSize={10} fill={DIM}>T [K]</text>
       {/* the discharge temperature limit of a section */}
       <line x1={L} y1={y(sheet.TdischargeLimit)} x2={W - Rm} y2={y(sheet.TdischargeLimit)}
         stroke={LIMIT} strokeDasharray="5 3" />
@@ -255,7 +255,9 @@ export function PathChart({ sheet, busy }: { sheet: CompressionSheet; busy: bool
       {sheet.stages.map((s, i) => (
         <g key={i}>
           <circle cx={x(s.Pout)} cy={y(s.Tout)} r={3.5} fill={s.Tout > sheet.TdischargeLimit ? OVER : STAGED} />
-          <text x={x(s.Pout) - 6} y={y(s.Tout) + 14} fontSize={10} textAnchor="end" fill={INK}>
+          {/* clear of the rising branch on the left: beside the point, and under the last one, at the frame */}
+          <text x={x(s.Pout) + (i < sheet.stages.length - 1 ? 7 : 2)} y={y(s.Tout) + (i < sheet.stages.length - 1 ? 4 : 17)}
+            fontSize={10} textAnchor={i < sheet.stages.length - 1 ? "start" : "middle"} fill={INK}>
             {fx(s.Tout, 1)}
           </text>
         </g>

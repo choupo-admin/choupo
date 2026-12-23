@@ -111,7 +111,7 @@ export const FAIL_SERVICES: readonly FailService[] = [
     role: "Heats a batch reactor whose reaction needs heat to start.",
     consequence: {
       open: "The jacket stays hot. If the reaction has already started and gives heat, the jacket adds to it.",
-      closed: "The jacket cools. An endothermic reaction slows and stops; the batch cools toward the jacket's coolant.",
+      closed: "The jacket cools. An endothermic reaction slows and stops; the batch cools toward the surroundings.",
       inPlace: "The heat input stays at its last value while the reactor drifts.",
     },
     pull: "Closed is the usual safe side for a reaction that releases heat. A product that solidifies when it cools reverses the choice.",
@@ -190,7 +190,7 @@ export const CV_STEPS: readonly LessonStep[] = [
       + "correlation, sums the declared resistance coefficients of its fittings, and adds the static "
       + "head of its rise; friction and fittings are both multiples of the velocity head.  The valve "
       + "of this chapter is placed in that line by the page: at each flow it takes what the pump "
-      + "gives less what the line takes.  The figure stacks the three shares at the rated flow; the "
+      + "gives less what the line takes.  The figure stacks the three shares, with the pump's rise of the rated flow; the "
       + "table gives the engine's numbers at the rated and at the minimum flow.  Controls: the pump's "
       + "shaft power, the rated flow (valve wide open), the minimum flow, and the opening of a linear "
       + "valve, which moves the flow in the figure.",
