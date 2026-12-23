@@ -2119,6 +2119,15 @@
             "evidence": "api.crossref.org/works/10.1021/cr050982w: authors, title, container, volume, pages and year matched (C259 design-and-economics audit)",
             "date": "2026-11-09"
           }
+        },
+        {
+          "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
+          "note": "Textbook development of the standard Gibbs energy of reaction and the equilibrium constant that the screening uses.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to reaction-equilibrium, C747 P5, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
+            "date": "2026-11-09"
+          }
         }
       ]
     },

@@ -321,7 +321,7 @@ function Problems(): JSX.Element {
       {PURE_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
           <Title order={5}>Problem {p.n}. {p.title}</Title>
-          <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
+          <Text size="sm" mt={4} data-problem-statement=""><TexText text={p.statement} /></Text>
           <details data-problem-solution="" style={{ marginTop: 6 }}>
             <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }}>Worked solution</summary>
             <Stack gap={2} mt={4}>

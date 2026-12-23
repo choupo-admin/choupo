@@ -26,10 +26,10 @@
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 
-export const GLASS_OPENING = "A distillation column is a stack of equilibrium stages.  On each plate a vapour rising "
+export const GLASS_OPENING = "A distillation column is described as a stack of stages.  On each plate a vapour rising "
   + "from the plate below bubbles through a liquid that flows across the plate and down a downcomer to the plate "
-  + "beneath; the liquid leaving a plate and the vapour leaving it are in equilibrium at the plate's temperature "
-  + "and pressure.  The view below draws a laboratory glass column from the engine's solution of such a column "
+  + "beneath.  On an ideal plate the liquid and the vapour that leave are in equilibrium at the plate's "
+  + "temperature and pressure; a real plate stops short of it, by its efficiency.  The view below draws a laboratory glass column from the engine's solution of such a column "
   + "(a full MESH model, rated for tray hydraulics): the colour, the temperature and the flows of each plate are "
   + "the engine's, the froth, the bubbles and the motion are drawn for the eye.  The pilot column is the case "
   + "shown first; the same pilot at total reflux, the experiment that measures the efficiency of its plates, and the "

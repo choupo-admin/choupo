@@ -259,7 +259,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "\\(G\\) is the subject of the chapter on the number of phases.",
     leadsTo: {
       tool: "how-many-phases",
-      toolLabel: "How many phases?",
+      toolLabel: "Phase stability and the tangent plane",
       stepTitle: "Common tangent and the lever rule",
       body: "The common tangent of the Gibbs energy of mixing of a binary liquid is the equality of the chemical "
         + "potentials of both components in two liquids; the chapter on the number of phases draws it on the "

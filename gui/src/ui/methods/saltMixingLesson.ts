@@ -487,7 +487,7 @@ export const SALT_MIXING_LIMITS: readonly LessonLimit[] = [
       + "reports the two errors apart." },
   { id: "anhydrous", title: "Anhydrous solids, no solid solution",
     body: "The model assumes pure NaCl and pure KCl crystals. Farelo et "
-      + "al. (1993) treat the solids that way between 293 and 360 K; NaCl "
+      + "al. (1993) treat the solids that way between 293 and 363 K; NaCl "
       + "forms a dihydrate only below about 0 °C and KCl none. LiCl "
       + "crystallises as LiCl·H₂O and AlCl₃ as AlCl₃·6H₂O (Farelo et al. "
       + "2005), whose products would carry the water activity; the "

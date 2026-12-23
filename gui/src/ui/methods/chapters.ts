@@ -126,6 +126,11 @@ export function chapterOf(el: Element): Chapter | null {
  *  renders each prop-free tool and holds every new key to a heading or an anchored element of
  *  its page (psychroLesson.test.ts does it for psychro, which is mounted with props). */
 export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "phase-contact": {
+    // 2026-12-23 (C1028): titles reworded.
+    "example-scrubbing-ammonia-out-of-air": "example-scrubbing-ammonia-out-of-nitrogen",
+    "the-figure-of-variants": "the-table-of-variants",
+  },
   "solvent-screen": {
     // 2026-12-23 (C1028): examples in reading order, or reworded.
     "example-1-every-solvent-of-the-catalogue-ranked": "example-2-every-solvent-of-the-catalogue-ranked",
@@ -1694,7 +1699,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   "gmp-layout": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-legal-route-is-not-a-good-one": "flows-of-people-material-and-waste",
-    "a-real-plant": "a-tablet-plant-of-the-corpus",
+    "a-real-plant": "a-complete-tablet-plant",
     "a-tablet-plant-is-laid-out-inside-a-building": "cleanliness-grades",
     "check-your-understanding": "problems",
     "containment-of-a-potent-ingredient-the-cascade-turned-round": "containment-of-a-potent-ingredient",
@@ -1708,7 +1713,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "exercise-the-suite-and-the-switchgear": "solvents-and-hazardous-areas",
     "exercise-the-three-flows": "flows-of-people-material-and-waste",
     "gowning-people-change-for-the-grade-they-enter": "gowning",
-    "now-read-a-real-one": "a-tablet-plant-of-the-corpus",
+    "now-read-a-real-one": "a-complete-tablet-plant",
     "part-1-cleanliness-grades": "cleanliness-grades",
     "part-2-the-pressure-cascade": "pressure-and-the-cascade",
     "part-3-airlocks": "airlocks-cascade-bubble-and-sink",
@@ -1725,6 +1730,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "turn-the-coating-room-s-pressure-down-and-watch-two-rules-part": "pressure-and-the-cascade",
     "what-choupo-reads-rooms-openings-and-flows-all-declared": "what-the-case-declares-a-building-that-cannot-exist-and-one-that-breaks-a-rule",
     "why-the-airlock-of-a-contained-room-is-a-sink": "containment-of-a-potent-ingredient",
+    // 2026-12-23 (C1028): titles reworded.
+    "a-tablet-plant-of-the-corpus": "a-complete-tablet-plant",
   },
   "salt-mixing": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.

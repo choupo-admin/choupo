@@ -155,7 +155,7 @@ export const PURE_STEPS: readonly LessonStep[] = [
       + "on the mole fractions, is read in the chapter on the number of phases.",
     leadsTo: {
       tool: "how-many-phases",
-      toolLabel: "How many phases?",
+      toolLabel: "Phase stability and the tangent plane",
       stepTitle: "Common tangent and the lever rule",
       body: "The same rule divides the segment between the compositions of two liquids that coexist; that chapter "
         + "writes it on the Gibbs energy of mixing of a binary and does not repeat the pure-fluid form.",
