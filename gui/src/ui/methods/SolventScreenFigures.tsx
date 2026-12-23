@@ -41,7 +41,7 @@ License
 import { niceTicks } from "./axisTicks.js";
 import { DIM, FLOW, Frame, INK, Key, LOSS, REJECT, T, Thin, WORK, wide } from "./figureMarks.js";
 import type { Triple } from "./solventMixtureHand.js";
-import type { ScreenRow } from "./solventScreenRead.js";
+import { solventName, type ScreenRow } from "./solventScreenRead.js";
 
 const f1 = (v: number): string => v.toFixed(1), f2 = (v: number): string => v.toFixed(2);
 
@@ -72,7 +72,7 @@ export function DistanceMapFigure({ rows, solute, name, R0, mark }: { rows: read
         {yt.map((v) => <line key={v} x1={cx - 178} x2={cx - 174} y1={cy - v * k} y2={cy - v * k} stroke={INK} />)}{yt.map((v) => <T key={v} x={cx - 170} y={cy - v * k + 4} anchor="start">{v}</T>)}
         <line x1={cx - 178} x2={cx - 178} y1={cy} y2={cy - 178} stroke={INK} />
         <T x={22} y={14} anchor="start" fill={DIM}>polar and hydrogen-bond difference</T><T x={cx + 178} y={cy + 34} anchor="end" fill={DIM}>{"twice the dispersion difference, MPa\u00bd"}</T>
-        {best && <T x={cx + 178} y={36} anchor="end" bold fill={LOSS}>{`nearest: ${best.r.solvents[0]}, ${f2(best.r.Ra)}`}</T>}
+        {best && <T x={cx + 178} y={36} anchor="end" bold fill={LOSS}>{`nearest: ${solventName(best.r.solvents[0]!)}, ${f2(best.r.Ra)}`}</T>}
       </svg>
       <Key items={[{ color: FLOW, name: "inside, RED below 1" }, { color: REJECT, name: "outside" }, { color: LOSS, name: "the nearest one and its distance" }]} />
     </Frame>
@@ -98,15 +98,15 @@ export function BlendPlaneFigure({ pair, parents, solute, name, R0 }: { pair: Sc
   return (
     <Frame id="blend-plane" caption={`The best pair of the list, cut along the plane that holds ${name} and its two parents.  Blending moves along the straight line between the parents, in proportion to the volumes, and that line passes near the center although ${out === 2 ? "both of its ends are outside" : out === 1 ? "one of its ends is outside" : "neither end is close to it"}.  `
       + "The distance of the blend is not the average of the two distances: it is the length from the center to the point of the line where the blend stands, which can be much shorter than either.  Two parents on the same side of the center give a line that keeps away from it.  To scale."}>
-      <svg viewBox={`0 0 400 ${H.toFixed(0)}`} style={wide(600)} role="img" aria-label={`Plane through ${name}, ${parents[0].solvents[0]} and ${parents[1].solvents[0]}: the blend stands at a distance of ${f2(pair.Ra)} against a radius of ${f2(R0)}`}>
+      <svg viewBox={`0 0 400 ${H.toFixed(0)}`} style={wide(600)} role="img" aria-label={`Plane through ${name}, ${solventName(parents[0].solvents[0]!)} and ${solventName(parents[1].solvents[0]!)}: the blend stands at a distance of ${f2(pair.Ra)} against a radius of ${f2(R0)}`}>
         <circle cx={X(0)} cy={Y(0)} r={R0 * k} fill={FLOW} fillOpacity={0.16} stroke={FLOW} strokeWidth={2} data-sphere={R0 * k} />
         <line x1={X(g.a.x)} y1={Y(g.a.y)} x2={X(0)} y2={Y(0)} stroke={DIM} strokeDasharray="4 3" /><line x1={X(g.b.x)} y1={Y(g.b.y)} x2={X(0)} y2={Y(0)} stroke={DIM} strokeDasharray="4 3" />
         <line x1={X(g.a.x)} y1={Y(g.a.y)} x2={X(g.b.x)} y2={Y(g.b.y)} stroke={WORK} strokeWidth={2.4} />
         <circle cx={X(g.a.x)} cy={Y(g.a.y)} r={6} fill={parents[0].RED < 1 ? FLOW : REJECT} /><circle cx={X(g.b.x)} cy={Y(g.b.y)} r={6} fill={parents[1].RED < 1 ? FLOW : REJECT} />
         {pair.Ra * k > 16 && <Thin from={[X(0), Y(0)]} to={[X(g.m.x), Y(g.m.y)]} color={LOSS} width={2} />}
         <circle cx={X(0)} cy={Y(0)} r={5} fill={INK} /><circle cx={X(g.m.x)} cy={Y(g.m.y)} r={6} fill={WORK} data-blend="" />
-        <T x={la.x} y={Y(g.a.y) - 37} anchor={la.anchor} size={12} bold>{parents[0].solvents[0]}</T><T x={la.x} y={Y(g.a.y) - 24} anchor={la.anchor}>{`at ${f1(parents[0].Ra)}`}</T><T x={la.x} y={Y(g.a.y) - 11} anchor={la.anchor}>{`RED ${f2(parents[0].RED)}`}</T>
-        <T x={lb.x} y={Y(g.b.y) - 37} anchor={lb.anchor} size={12} bold>{parents[1].solvents[0]}</T><T x={lb.x} y={Y(g.b.y) - 24} anchor={lb.anchor}>{`at ${f1(parents[1].Ra)}`}</T><T x={lb.x} y={Y(g.b.y) - 11} anchor={lb.anchor}>{`RED ${f2(parents[1].RED)}`}</T>
+        <T x={la.x} y={Y(g.a.y) - 37} anchor={la.anchor} size={12} bold>{solventName(parents[0].solvents[0]!)}</T><T x={la.x} y={Y(g.a.y) - 24} anchor={la.anchor}>{`at ${f1(parents[0].Ra)}`}</T><T x={la.x} y={Y(g.a.y) - 11} anchor={la.anchor}>{`RED ${f2(parents[0].RED)}`}</T>
+        <T x={lb.x} y={Y(g.b.y) - 37} anchor={lb.anchor} size={12} bold>{solventName(parents[1].solvents[0]!)}</T><T x={lb.x} y={Y(g.b.y) - 24} anchor={lb.anchor}>{`at ${f1(parents[1].Ra)}`}</T><T x={lb.x} y={Y(g.b.y) - 11} anchor={lb.anchor}>{`RED ${f2(parents[1].RED)}`}</T>
         <T x={X(0)} y={Y(0) + 20} size={12} bold>{name}</T>
         <T x={X(0)} y={Y(0) + R0 * k * 0.62} bold fill={WORK}>{`blend at ${f2(pair.Ra)}, RED ${f2(pair.RED)}`}</T>
         <T x={X(0)} y={Y(0) + R0 * k * 0.62 + 15} fill={DIM}>{`radius ${f2(R0)} MPa\u00bd`}</T>
