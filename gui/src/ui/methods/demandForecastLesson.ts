@@ -120,7 +120,7 @@ export const DEMAND_STEPS: readonly LessonStep[] = [
         eq: String.raw`\mathrm{Var}(\hat y_0)=\sigma^{2}\left[\frac{1}{n}+\frac{(t_0-\bar t)^{2}}{S_{tt}}\right]` },
       { step: "A new observation \\(y_0=a+b\\,t_0+\\varepsilon_0\\) adds the scatter \\(\\varepsilon_0\\) of its own year, independent of the fit, so that the variances add.",
         eq: String.raw`\mathrm{Var}(y_0-\hat y_0)=\sigma^{2}\left[1+\frac{1}{n}+\frac{(t_0-\bar t)^{2}}{S_{tt}}\right]` },
-      { step: "With \\(\\sigma\\) estimated by \\(s\\) on \\(n-2\\) degrees of freedom the error divided by its estimated standard deviation follows Student's t distribution, which gives the interval of the formula above." },
+      { step: "With \\(\\sigma\\) estimated by \\(s\\) on \\(n-2\\) degrees of freedom the error divided by its estimated standard deviation follows Student's t distribution, which gives the prediction interval." },
     ],
     note: "In the engine: no regression, no forecast and no band; the sold quantity enters the engine only through the two declarations of the last section.",
   },

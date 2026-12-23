@@ -63,8 +63,8 @@ export const DR_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Prior, likelihood and posterior",
-    body: "One idea runs through the whole chapter and is stated before any plant is "
-      + "drawn: Bayes is not merely a different "
+    body: "One idea runs through the whole chapter: "
+      + "Bayes is not merely a different "
       + "way of calculating the same result -- it is a way of representing, "
       + "and updating, what we know about the state of a process.  Three "
       + "ingredients carry it.  The prior is what was known about the true "
@@ -86,9 +86,9 @@ export const DR_STEPS: readonly LessonStep[] = [
       { sym: "m", means: "the vector of the meters' readings", unit: "t/h" },
       { sym: "A", means: "the balances, written as a matrix (the balance constraints): A x = 0 says every node closes", unit: "-" },
     ],
-    note: "The following sections build the likelihood and the balances, read the posterior, "
-      + "treat the case of a failed meter, extend the prior beyond the balances "
-      + "and compare the three answers.",
+    note: "The chapter builds the likelihood and the balances, reads the posterior, "
+      + "treats the case of a failed meter, extends the prior beyond the balances "
+      + "and compares the three answers.",
   },
   {
     n: 2,
@@ -816,7 +816,7 @@ export const DR_QUIZ: readonly QuizQuestion[] = [
       + "(the global test).  Which meter is the measurement test's question "
       + "(the measurement test).  The probability that a meter has failed is a different, "
       + "Bayesian question that needs a failure prior and a model of a faulty "
-      + "meter, and it is named in the section on fault questions, not computed (the section on fault questions).",
+      + "meter, and it is named, not computed, in the section on fault questions.",
   },
   {
     id: "gross-error-spread", steps: [13],

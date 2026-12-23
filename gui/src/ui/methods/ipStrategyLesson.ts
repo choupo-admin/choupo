@@ -210,7 +210,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
         eq: String.raw`\Delta t_\mathrm{excl} = \min\left(t_\mathrm{exp},\ t_\mathrm{end}\right) - t_\mathrm{g}` },
       { step: "When the patent is granted on the first filing, \\(t_\\mathrm{f} = t_1\\), and a commercial life longer than the term leaves the period of exclusion equal to the term less the pendency \\(t_\\mathrm{g} - t_1\\), the time the application takes to reach grant.",
         eq: String.raw`\Delta t_\mathrm{excl} = 20\ \text{years} - \left(t_\mathrm{g} - t_1\right)` },
-      { step: "A commercial life that ends before the grant leaves no period of exclusion, so that the result is bounded below by zero, as in the formula above." },
+      { step: "A commercial life that ends before the grant leaves no period of exclusion, so that the result is bounded below by zero, as in the last relation of this section." },
     ],
     note: "The calculator above applies these periods to the date of a first filing.  It is calendar arithmetic, not a docketing tool: real deadlines follow rules for holidays, extensions and lost rights that this calculation leaves out.",
   },
@@ -667,7 +667,7 @@ t_\mathrm{exp} &= t_\mathrm{f} + 20\ \text{years} &&\text{(end of the term)}\\
       + "'is not useful' (s. 32(1)(g)) -- beside insufficient description "
       + "(s. 32(1)(h)); the Patents Act 1977 has no inutility ground "
       + "(s. 72(1)).  How a court of the 1930s would have applied the "
-      + "grounds of its day to Whittle's patent, has not been verified for this chapter.",
+      + "grounds of its day to Whittle's patent has not been verified.",
   },
   {
     n: 19,
@@ -1479,13 +1479,13 @@ export const IP_SOURCES: readonly IpSource[] = [
     url: "https://www.epo.org/en/applying/european/unitary/unitary-patent" },
   { short: "EPO UP start", cite: "European Patent Office, When was the "
       + "Unitary Patent system launched?",
-    read: "Read 2026-11-09: launched on 1 June 2023; a Unitary Patent covers "
+    read: "On 2026-11-09: launched on 1 June 2023; a Unitary Patent covers "
       + "the participating states in which the UPC Agreement had taken effect "
       + "on the date unitary effect was registered, with no later extension",
     url: "https://www.epo.org/en/applying/european/unitary/unitary-patent/start" },
   { short: "EPO UPC", cite: "European Patent Office, Unified Patent Court "
       + "page (last updated August 2024)",
-    read: "Read 2026-11-09: the UPC Agreement entered into force on 1 June "
+    read: "On 2026-11-09: the UPC Agreement entered into force on 1 June "
       + "2023; eighteen states bound; it ends the need for litigation before "
       + "national courts in different countries; a central revocation "
       + "action, separate from the EPO's opposition, at any time during the "
@@ -1521,7 +1521,7 @@ export const IP_SOURCES: readonly IpSource[] = [
   { short: "UPC Presidium PR/17042023", cite: "Presidium of the Unified "
       + "Patent Court, decision of 17 April 2023 designating the presiding "
       + "judges of the central, local and regional divisions",
-    read: "Read 2026-11-09: Art. 1 lists a local division in Lisbon among "
+    read: "On 2026-11-09: Art. 1 lists a local division in Lisbon among "
       + "the divisions",
     url: "https://www.unifiedpatentcourt.org/sites/default/files/upc_documents/"
       + "decision-of-presidium_designation-of-presiding-lqj_en_0.pdf",

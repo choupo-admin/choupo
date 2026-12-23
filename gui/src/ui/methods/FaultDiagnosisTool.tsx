@@ -101,7 +101,7 @@ function ExampleStops(): JSX.Element {
   const arithmetic = `t_period = V/m = ${STORY_TANK.tankL} L / (${STORY_TANK.loadLPerDay} L/day / 24 h/day) = ${fx(s.periodH, 2)} h;  `
     + `t_stop = V/q = ${STORY_TANK.tankL} L / ${STORY_TANK.pumpLPerH} L/h = ${fx(s.stopMin, 1)} min`;
   return (
-    <Example n={1} title="Period and stop length of the full-tank explanation">
+    <Example n={7} title="Period and stop length of the full-tank explanation">
       <OriginMark of={["page", "assumption"]} arithmetic={arithmetic} />
       <Text size="sm" data-example-arithmetic="">
         A tank of {STORY_TANK.tankL} L filled by a moisture load of {STORY_TANK.loadLPerDay} L/day and emptied by a pump
@@ -134,7 +134,7 @@ function ExampleTank(): JSX.Element {
   const tr = useMemo(() => tankTrace({ hours: 24, n: 240, flow: 10, area: 20, biasIn: 0, biasOut: -1, noiseF: 0.15, noiseL: 0.002, seed: 11 }), []);
   const m = mean(tr.blockR);
   return (
-    <Example n={3} title="Balance residual of a tank at constant level">
+    <Example n={1} title="Balance residual of a tank at constant level">
       <OriginMark of={["page", "assumption"]} arithmetic="r = Vin − Vout − A dh/dt, per block of 2.4 h; the level slope is the fitted slope of the block" />
       <Text size="sm" data-example-arithmetic="">
         With the inlet meter at 10 m3/h, the outlet meter reading 1 m3/h low and a constant level, the residual averages{" "}
@@ -186,7 +186,7 @@ function ExampleReconcile(): JSX.Element {
   const arithmetic = `r = y1 − y2 − y3 = ${fx(rec.r[0]!, 1)} t/h;  σ_r² = 3 × 2² = 12 (t/h)²;  χ² = r²/σ_r² = ${fx(rec.chi2, 2)};  `
     + `x_i = y_i − a_i σ_i² r/σ_r²`;
   return (
-    <Example n={6} title="Reconciliation of a splitter">
+    <Example n={3} title="Reconciliation of a splitter">
       <OriginMark of={["page", "assumption"]} arithmetic={arithmetic} />
       <Text size="sm" data-example-arithmetic="">
         The meters read {y.join(", ")} t/h, each with σ = 2 t/h. The residual is {fx(rec.r[0]!, 1)} t/h and the global statistic{" "}
@@ -200,7 +200,7 @@ function ExampleReconcile(): JSX.Element {
 
 function ExampleArl(): JSX.Element {
   return (
-    <Example n={7} title="Average run length of a three-sigma chart">
+    <Example n={6} title="Average run length of a three-sigma chart">
       <OriginMark of={["page", "reference"]} arithmetic="p = P(|z| > 3) from the chi-square law with one degree of freedom;  ARL = 1/p" />
       <Text size="sm" data-example-arithmetic="">
         Without a fault p = {fx(100 * shewhartExceed(0), 3)} %, so ARL = <b>{fx(arl(0), 0)}</b> points between false alarms. After a shift

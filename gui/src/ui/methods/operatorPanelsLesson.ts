@@ -108,7 +108,7 @@ export const PANEL_STEPS: readonly LessonStep[] = [
     ],
     note: "The engine evaluates d over the written instants only and, for a low limit, as the smallest "
       + "value less the limit; the fraction divides by the declared scale, so a scale declared too wide "
-      + "shrinks d.  The threshold 0.5 of the never-approached fact is a default of the design record, not "
+      + "shrinks d.  The threshold 0.5 of the never-approached fact is a default of this chapter, not "
       + "a value taken from a standard.  Two statements of this section are read in NUREG-0700 Rev. 3: "
       + "colour coding is redundant with another display feature, so that the information survives a "
       + "monochrome display, a printout or a colour vision impairment (1.3.8-10), and colour is used "
@@ -124,7 +124,7 @@ export const PANEL_STEPS: readonly LessonStep[] = [
       + "answers whether the plant is normal: one line per unit, a word, and the count of active alarms.  "
       + "The unit level is the panel of this chapter: the few elements that state how the unit is doing "
       + "and where it is heading.  The detail level holds everything the unit publishes, for the engineer "
-      + "who diagnoses; the table of step 1 belongs there.  Moving down a level is the operator's choice; "
+      + "who diagnoses; the full table of published quantities belongs there.  Moving down a level is the operator's choice; "
       + "the state of the plant is known from the overview without reading the detail.",
     note: "The three levels are this chapter's arrangement.  NUREG-0700 Rev. 3 states that an overview "
       + "display shows the overall status at a glance, including the presence of alarm conditions "
@@ -202,11 +202,10 @@ export const PANEL_STEPS: readonly LessonStep[] = [
       + "something the previous panel missed.  Each of the three stages below was added because a run "
       + "of the rectifier-set-too-high disturbance showed what the previous one could not.  The count "
       + "of elements and alarms is the cost of each addition, paid in the operator's attention.",
-    note: "The life cycle the design record gives a panel kept in the case is draft (the engine proposes "
+    note: "The life cycle of a panel kept in the case is draft (the engine proposes "
       + "one from what the case declares), tune (the student changes it) and lock (frozen with a "
       + "reason).  The engine reads a declared panel, including its draft and lock blocks, reports "
-      + "facts about it, and a read-only workspace draws it.  The drafter and the tuning workspace "
-      + "remain to be built.  The principle is Gall's, Systemantics (1977).",
+      + "facts about it, and a read-only workspace draws it.  The principle is Gall's, Systemantics (1977).",
   },
   {
     n: 8,
@@ -235,8 +234,7 @@ export const PANEL_LIMITS: readonly LessonLimit[] = [
     body: "The engine reads a declared system/panelDict, with its `draft` and `lock` blocks, in a "
       + "choupoBatch run and reports facts about it; the app's Panel workspace draws a case's panel "
       + "from those facts.  The drawings of this chapter are its own illustrations, separate from "
-      + "that workspace, and cover six elements.  The drafter that proposes a panel and the tuning "
-      + "workspace in which the student edits one remain to be built.",
+      + "that workspace, and cover six elements.",
   },
   {
     id: "no-mid-run",
@@ -256,12 +254,10 @@ export const PANEL_LIMITS: readonly LessonLimit[] = [
     id: "unchecked-practice",
     title: "Sources of the good-practice rules",
     body: "Two open documents were read for these rules: the US NRC review guide NUREG-0700 "
-      + "(Revision 3, 2020) and the UK HSE sheet \"Better alarm handling\" (CHIS6, 2000); the "
-      + "design note gives the guideline or page of each rule they support and where they differ "
-      + "from the chapter.  The paid standards on alarm management and operator displays "
+      + "(Revision 3, 2020) and the UK HSE sheet \"Better alarm handling\" (CHIS6, 2000).  The paid standards on alarm management and operator displays "
       + "(ISA-18.2, IEC 62682, ISA-101.01) and the EEMUA guide were not read, and a rule only they "
       + "could support stays unchecked.  No table or figure of a standard is reproduced.  The "
-      + "never-approached threshold of 0.5 is a default of the design record, and the "
+      + "never-approached threshold of 0.5 is a default of this chapter, and the "
       + "alarm-handling rate is an assumption of this chapter.",
   },
   {
@@ -284,7 +280,7 @@ export const PANEL_QUIZ: readonly QuizQuestion[] = [
       "The quantities with the largest numerical range",
     ],
     correct: 1,
-    feedback: "The difficulty is saturation, not a shortage of data: the same run read as a table of numbers or as a panel answers differently.  A panel is derived from the operator's tasks, and what answers none of them is left off (sections 1 and 2).",
+    feedback: "The difficulty is saturation, not a shortage of data: the same run read as a table of numbers or as a panel answers differently.  A panel is derived from the operator's tasks, and what answers none of them is left off.",
   },
   {
     id: "colour", steps: [3],
@@ -296,7 +292,7 @@ export const PANEL_QUIZ: readonly QuizQuestion[] = [
       "Because red and green are the only colours an alarm may use",
     ],
     correct: 2,
-    feedback: "When everything is grey while all is normal, the single coloured element is prominent.  A second cue keeps the meaning when colour is lost to monochrome print or to an operator who cannot tell red from green (section 3).",
+    feedback: "When everything is grey while all is normal, the single coloured element is prominent.  A second cue keeps the meaning when colour is lost to monochrome print or to an operator who cannot tell red from green.",
   },
   {
     id: "alarm-action", steps: [5, 6],
@@ -308,7 +304,7 @@ export const PANEL_QUIZ: readonly QuizQuestion[] = [
       "It marks a normal event that someone should know about",
     ],
     correct: 0,
-    feedback: "An alarm interrupts a person, so it asks for something the person can do; a quantity that only needs watching is a trend, and a normal end of batch is a message.  Alarms on everything that moves produce a flood in which the one that matters is lost (sections 5 and 6).",
+    feedback: "An alarm interrupts a person, so it asks for something the person can do; a quantity that only needs watching is a trend, and a normal end of batch is a message.  Alarms on everything that moves produce a flood in which the one that matters is lost.",
   },
   {
     id: "grow-panel", steps: [7],
@@ -320,6 +316,6 @@ export const PANEL_QUIZ: readonly QuizQuestion[] = [
       "Start from the simplest element that works and add one only when a run shows something was missed",
     ],
     correct: 3,
-    feedback: "A complex system that works has grown from a simple one that worked.  Each element added is paid for in the operator's attention, so each addition needs a run that showed the previous panel missed something (section 7).",
+    feedback: "A complex system that works has grown from a simple one that worked.  Each element added is paid for in the operator's attention, so each addition needs a run that showed the previous panel missed something.",
   },
 ];

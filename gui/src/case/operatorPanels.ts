@@ -418,7 +418,7 @@ export const DEFECTS: readonly PlantedDefect[] = [
     explanation: "Both read rig.i_over_ilim with the same limit: one cause, two alarms, every time.  The engine sees this because the column is the same." },
   { id: "sameCause", title: "Two alarms on one cause, through two quantities", where: "rectifierCurrent + currentDensity",
     fact: null,
-    explanation: "I_A and i_A_per_m2 are the same quantity divided by the cell-pair area: the two alarms always sound together.  The engine compares columns, not physics, and says in its own gate that it does not detect this -- a person must." },
+    explanation: "I_A and i_A_per_m2 are the same quantity divided by the cell-pair area: the two alarms always sound together.  The engine compares columns, not physics, and does not detect this; a person must." },
 ];
 
 // ---- readers of the answer --------------------------------------------------------

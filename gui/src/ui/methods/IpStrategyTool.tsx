@@ -150,7 +150,7 @@ function ExampleExclusion({ first }: { first: string }): JSX.Element {
         For a patent applied for on the first-filing date entered above, with a
         pendency of {years(ASSUMED_PENDENCY_MONTHS)} to the mention of grant and
         a commercial life of {years(ASSUMED_LIFE_MONTHS)} from the filing (both
-        assumed), the grant falls on {grant ?? "—"}, the term ends on {exp ?? "—"}
+        assumed), the grant falls on {grant ?? "—"}, the term ends on {exp ?? "—"}{" "}
         and the commercial life on {end ?? "—"}.  The term is the later date, so
         the commercial life bounds the exclusion:
       </Text>
