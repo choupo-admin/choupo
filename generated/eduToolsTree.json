@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 171,
+      "chapterCount": 172,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -705,6 +705,12 @@
           "label": "Fluidised bed",
           "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
+        },
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
         },
         {
           "tool": "filter-press-cycle",
@@ -2536,7 +2542,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 53,
+      "chapterCount": 54,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -2849,6 +2855,12 @@
           "label": "Fluidised bed",
           "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
+        },
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
         },
         {
           "tool": "filter-press-cycle",
@@ -3671,13 +3683,19 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 3,
       "chapters": [
         {
           "tool": "fluidised-beds",
           "label": "Fluidised bed",
           "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
+        },
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
         },
         {
           "tool": "filter-press-cycle",
@@ -3711,6 +3729,33 @@
           "label": "Fluidised bed",
           "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
+        }
+      ],
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "crystals-from-solution",
+      "title": "Crystals from solution",
+      "path": [
+        "edutools",
+        "unit-operations",
+        "solids-operations",
+        "crystals-from-solution"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
         }
       ],
       "toWrite": [],
@@ -6158,6 +6203,12 @@
       "referencedFrom": [
         "drying"
       ]
+    },
+    {
+      "id": "crystallization",
+      "home": "crystals-from-solution",
+      "family": null,
+      "referencedFrom": []
     },
     {
       "id": "gas-line",

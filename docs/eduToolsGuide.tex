@@ -2897,6 +2897,23 @@ engine run at $V_*$ itself.  Seven worked examples, among them the constants of 
 example recorded in the case's anchor rows, the loss of rate by opening early or late and the number of presses; seven problems.
 \declaredanchor{sec:cakeFilter-batchPress}
 
+\subsection*{Crystallization \quad(\code{tool=crystallization})}\label{sec:edu-crystallization}
+A handbook chapter on crystallization from solution, built on eight cases of \file{tutorials/steady/crystallisation} and the batch
+\code{batch05\_crystalliser}.  It opens on the stirred continuous vessel of \code{crystalliser02\_msmpr} and goes from the supersaturation
+ratio to the yield by cooling, evaporation and antisolvent (three panels with the computed solubilities of sucrose, of salt, and of salt in
+water and ethanol), the nucleation and growth rates, and the population balance derived over an interval of size, with $\ln n$ against $L$
+read as slope and intercept.  The \emph{moments} of the distribution have the centre of the chapter: the definition and the meaning of
+$m_0$ to $m_3$ (number, length, area, volume), a figure whose four areas are the four moments on one size axis, the mean sizes $L_{1,0}$,
+$L_{3,2}$ and $L_{4,3}$, and the coefficient of variation, 1 by number and 1/2 by mass for one stirred vessel.  The moment equations are
+derived from the population balance and followed in time on the batch; their closure is discussed law by law (constant and linear growth
+close, a power of the size above one, a fractional power, agglomeration and breakage do not), and the moment route is set beside the
+solution by size classes of \code{crystalliser03} and \code{crystalliser04}.  The solute balance then gives the supersaturation, and the
+volume of the vessel is a live control on \code{crystalliser02\_msmpr}: with $b/g = 2$ the size grows with the fifth root of the residence
+time.  Five problems with worked solutions; a quiz of seven whose keys are computed from the golden rows.  The rows come from
+\file{bin/curate/c1033\_crystallization\_rows.py}.  Limits stated on the page: the kinetics are illustrative, the sucrose curve serves
+teaching, and breakage and agglomeration stay outside the model.  Theory: Section~\ref{ch:crystalliser}.
+\declaredanchor{ch:crystalliser}
+
 \subsection*{The Phase equilibrium family \quad(\code{family=phase-equilibrium})}
 Phase equilibrium is read as one family of two chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ Mixtures and phase equilibrium $>$ Phase equilibrium): \emph{Phase stability and the tangent plane} (\code{how-many-phases}) and \emph{Pair parameters from the solubility of a solid} (\code{sle-pair}); the order is a suggestion, not a lock.
 

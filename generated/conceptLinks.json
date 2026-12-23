@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 319,
-  "linkCount": 1598,
-  "chapterCount": 169,
+  "conceptCount": 330,
+  "linkCount": 1604,
+  "chapterCount": 170,
   "concepts": [
     {
       "id": "exact-differential",
@@ -2061,6 +2061,10 @@
         {
           "tool": "wegstein",
           "marks": 1
+        },
+        {
+          "tool": "crystallization",
+          "marks": 1
         }
       ]
     },
@@ -3973,6 +3977,10 @@
         },
         {
           "tool": "solvent-mixture",
+          "marks": 1
+        },
+        {
+          "tool": "crystallization",
           "marks": 1
         }
       ]
@@ -6599,6 +6607,10 @@
         },
         {
           "tool": "route-screening",
+          "marks": 1
+        },
+        {
+          "tool": "crystallization",
           "marks": 1
         },
         {
@@ -10784,6 +10796,169 @@
       "linkedFrom": []
     },
     {
+      "id": "supersaturation",
+      "name": "Supersaturation",
+      "terms": [
+        "supersaturation ratio",
+        "supersaturation"
+      ],
+      "not": [],
+      "tool": "crystallization",
+      "toolLabel": "Crystallization",
+      "key": "solubility-and-supersaturation",
+      "title": "Solubility and supersaturation",
+      "linkedFrom": [
+        {
+          "tool": "sle-pair",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "metastable-zone",
+      "name": "Metastable zone",
+      "terms": [
+        "metastable zone"
+      ],
+      "not": [],
+      "tool": "crystallization",
+      "toolLabel": "Crystallization",
+      "key": "solubility-and-supersaturation",
+      "title": "Solubility and supersaturation",
+      "linkedFrom": []
+    },
+    {
+      "id": "antisolvent",
+      "name": "Antisolvent",
+      "terms": [
+        "antisolvent"
+      ],
+      "not": [],
+      "tool": "crystallization",
+      "toolLabel": "Crystallization",
+      "key": "yield-and-mass-balance-cooling-evaporation-antisolvent",
+      "title": "Yield and mass balance: cooling, evaporation, antisolvent",
+      "linkedFrom": []
+    },
+    {
+      "id": "nucleation-rate",
+      "name": "Nucleation rate",
+      "terms": [
+        "nucleation rate",
+        "rate of nucleation"
+      ],
+      "not": [],
+      "tool": "crystallization",
+      "toolLabel": "Crystallization",
+      "key": "nucleation-and-growth-rates",
+      "title": "Nucleation and growth rates",
+      "linkedFrom": []
+    },
+    {
+      "id": "crystal-growth-rate",
+      "name": "Crystal growth rate",
+      "terms": [
+        "crystal growth rate"
+      ],
+      "not": [],
+      "tool": "crystallization",
+      "toolLabel": "Crystallization",
+      "key": "nucleation-and-growth-rates",
+      "title": "Nucleation and growth rates",
+      "linkedFrom": []
+    },
+    {
+      "id": "population-balance",
+      "name": "Population balance",
+      "terms": [
+        "population balance"
+      ],
+      "not": [],
+      "tool": "crystallization",
+      "toolLabel": "Crystallization",
+      "key": "population-balance-of-the-stirred-continuous-crystallizer",
+      "title": "Population balance of the stirred continuous crystallizer",
+      "linkedFrom": []
+    },
+    {
+      "id": "population-density",
+      "name": "Population density",
+      "terms": [
+        "population density"
+      ],
+      "not": [],
+      "tool": "crystallization",
+      "toolLabel": "Crystallization",
+      "key": "population-balance-of-the-stirred-continuous-crystallizer",
+      "title": "Population balance of the stirred continuous crystallizer",
+      "linkedFrom": []
+    },
+    {
+      "id": "distribution-moments",
+      "name": "Moments of the size distribution",
+      "terms": [
+        "moments of the size distribution",
+        "moments of the distribution",
+        "method of moments"
+      ],
+      "not": [],
+      "tool": "crystallization",
+      "toolLabel": "Crystallization",
+      "key": "moments-of-the-size-distribution",
+      "title": "Moments of the size distribution",
+      "linkedFrom": []
+    },
+    {
+      "id": "mean-crystal-size",
+      "name": "Mean crystal size",
+      "terms": [
+        "mean crystal size",
+        "mean sizes of a distribution"
+      ],
+      "not": [],
+      "tool": "crystallization",
+      "toolLabel": "Crystallization",
+      "key": "mean-sizes-and-coefficient-of-variation",
+      "title": "Mean sizes and coefficient of variation",
+      "linkedFrom": [
+        {
+          "tool": "drying",
+          "marks": 1
+        },
+        {
+          "tool": "filter-press-cycle",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "coefficient-of-variation",
+      "name": "Coefficient of variation",
+      "terms": [
+        "coefficient of variation"
+      ],
+      "not": [],
+      "tool": "crystallization",
+      "toolLabel": "Crystallization",
+      "key": "mean-sizes-and-coefficient-of-variation",
+      "title": "Mean sizes and coefficient of variation",
+      "linkedFrom": []
+    },
+    {
+      "id": "moment-closure",
+      "name": "Closure of the moment equations",
+      "terms": [
+        "moment equations",
+        "closure of the moment equations"
+      ],
+      "not": [],
+      "tool": "crystallization",
+      "toolLabel": "Crystallization",
+      "key": "moment-equations-and-their-closure",
+      "title": "Moment equations and their closure",
+      "linkedFrom": []
+    },
+    {
       "id": "friction-factor",
       "name": "Friction factor",
       "terms": [
@@ -13952,6 +14127,10 @@
           "in": "Saturation condition of a solid in a liquid"
         },
         {
+          "concept": "supersaturation",
+          "in": "Saturation condition of a solid in a liquid"
+        },
+        {
           "concept": "triple-point",
           "in": "Gibbs energy of fusion"
         },
@@ -16789,6 +16968,10 @@
           "in": "Wet-bulb temperature at Lewis factor one"
         },
         {
+          "concept": "mean-crystal-size",
+          "in": "Spray chamber: size exponent and reading rule"
+        },
+        {
           "concept": "element-balance",
           "in": "Latent load and the energy ledger"
         }
@@ -18426,7 +18609,31 @@
       "tool": "filter-press-cycle",
       "label": "Cake filtration: the filter-press cycle",
       "homes": 1,
-      "marks": []
+      "marks": [
+        {
+          "concept": "mean-crystal-size",
+          "in": "Constant-pressure cake filtration"
+        }
+      ]
+    },
+    {
+      "tool": "crystallization",
+      "label": "Crystallization",
+      "homes": 11,
+      "marks": [
+        {
+          "concept": "latent-heat",
+          "in": "Yield and mass balance: cooling, evaporation, antisolvent"
+        },
+        {
+          "concept": "steady-state",
+          "in": "Population balance of the stirred continuous crystallizer"
+        },
+        {
+          "concept": "newton-method",
+          "in": "Supersaturation from the solute balance"
+        }
+      ]
     },
     {
       "tool": "gas-line",

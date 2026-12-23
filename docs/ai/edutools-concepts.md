@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 319 concepts, each with one home section, and 1598 links to them from the prose of 169 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 330 concepts, each with one home section, and 1604 links to them from the prose of 170 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -72,7 +72,7 @@ There are 319 concepts, each with one home section, and 1598 links to them from 
 | System boundary (`system-boundary`) | system boundaries | `process-formulation`: Boundary and streams (`step=boundary-and-streams`) | 5 chapters |
 | Stream specification (`stream-specification`) | stream specifications | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 2 chapters |
 | Basis of calculation (`basis-of-calculation`) | calculation basis | `process-formulation`: Stream variables and the basis (`step=stream-variables-and-the-basis`) | 1 chapters |
-| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 31 chapters |
+| Steady state (`steady-state`) | steady-state, steady operation | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 32 chapters |
 | Component balance (`component-balance`) | component balances, species balance, species balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 15 chapters |
 | Element balance (`element-balance`) | element balances, atom balance, atom balances | `process-formulation`: Balances at steady state (`step=balances-at-steady-state`) | 16 chapters |
 | Degrees of freedom (`degrees-of-freedom`) | degree of freedom | `process-formulation`: Unknowns, equations and specifications (`step=unknowns-equations-and-specifications`) | 9 chapters |
@@ -114,7 +114,7 @@ There are 319 concepts, each with one home section, and 1598 links to them from 
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 12 chapters |
 | Vapour quality (`vapour-quality`) | vapor quality, steam quality, dryness fraction | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 4 chapters |
 | Lever rule (`lever-rule`) | - | `pure-fluid-states`: Inside the dome: quality and the lever rule (`step=inside-the-dome-quality-and-the-lever-rule`) | 13 chapters |
-| Latent heat (`latent-heat`) | heat of vaporisation, heat of vaporization, enthalpy of vaporisation, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 27 chapters |
+| Latent heat (`latent-heat`) | heat of vaporisation, heat of vaporization, enthalpy of vaporisation, enthalpy of vaporization | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 28 chapters |
 | Clapeyron equation (`clapeyron-equation`) | Clapeyron relation, Clausius-Clapeyron | `pure-fluid-states`: Latent heat and the slope of the saturation line (`step=latent-heat-and-the-slope-of-the-saturation-line`) | 2 chapters |
 | Superheat (`superheat`) | superheated | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 7 chapters |
 | Subcooling (`subcooling`) | subcooled | `pure-fluid-states`: Outside the dome, and which pair of variables names a state (`step=outside-the-dome-and-which-pair-of-variables-names-a-state`) | 12 chapters |
@@ -176,7 +176,7 @@ There are 319 concepts, each with one home section, and 1598 links to them from 
 | Residual (`residual`) | residuals | `equations-to-result`: An equation as a residual (`step=an-equation-as-a-residual`) | 47 chapters |
 | Initial estimate (`initial-estimate`) | initial estimates, initial guess, starting value, first estimate | `equations-to-result`: One unknown, solved by iteration (`step=one-unknown-solved-by-iteration`) | 6 chapters |
 | Fixed-point iteration (`fixed-point-iteration`) | fixed point iteration, direct substitution, successive substitution | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 7 chapters |
-| Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 28 chapters |
+| Newton's method (`newton-method`) | Newton method, Newton-Raphson, Newton iteration, Newton step | `equations-to-result`: Fixed point and Newton, scalar and vector (`step=fixed-point-and-newton-scalar-and-vector`) | 29 chapters |
 | Order of convergence (`order-of-convergence`) | rate of convergence, convergence rate, quadratic convergence, linear convergence | `equations-to-result`: How fast: the order of convergence (`step=how-fast-the-order-of-convergence`) | 1 chapters |
 | Convergence criterion (`convergence-criterion`) | convergence criteria, tolerance, convergence tolerance | `equations-to-result`: When to stop: tolerance and what "converged" says (`step=when-to-stop-tolerance-and-what-converged-says`) | 24 chapters |
 | Measurement uncertainty (`measurement-uncertainty`) | uncertainty of a measurement, experimental uncertainty, stated uncertainty | `equations-to-result`: A measurement and its uncertainty (`step=a-measurement-and-its-uncertainty`) | 2 chapters |
@@ -321,6 +321,17 @@ There are 319 concepts, each with one home section, and 1598 links to them from 
 | Volume-fraction average of the Hansen parameters (`hansen-blend-average`) | volume-fraction average | `solvent-mixture`: Mixture of solvents (`step=mixture-of-solvents`) | 1 chapters |
 | Nominal pipe size (`nominal-pipe-size`) | nominal size, nominal sizes | `calculated-to-bought`: Pipe: the next nominal size (`step=pipe-the-next-nominal-size`) | 0 chapters |
 | Ruth's law (`ruth-law`) | Ruth law | `filter-press-cycle`: Constant-pressure cake filtration (`step=constant-pressure-cake-filtration`) | 0 chapters |
+| Supersaturation (`supersaturation`) | supersaturation ratio | `crystallization`: Solubility and supersaturation (`step=solubility-and-supersaturation`) | 1 chapters |
+| Metastable zone (`metastable-zone`) | - | `crystallization`: Solubility and supersaturation (`step=solubility-and-supersaturation`) | 0 chapters |
+| Antisolvent (`antisolvent`) | - | `crystallization`: Yield and mass balance: cooling, evaporation, antisolvent (`step=yield-and-mass-balance-cooling-evaporation-antisolvent`) | 0 chapters |
+| Nucleation rate (`nucleation-rate`) | rate of nucleation | `crystallization`: Nucleation and growth rates (`step=nucleation-and-growth-rates`) | 0 chapters |
+| Crystal growth rate (`crystal-growth-rate`) | - | `crystallization`: Nucleation and growth rates (`step=nucleation-and-growth-rates`) | 0 chapters |
+| Population balance (`population-balance`) | - | `crystallization`: Population balance of the stirred continuous crystallizer (`step=population-balance-of-the-stirred-continuous-crystallizer`) | 0 chapters |
+| Population density (`population-density`) | - | `crystallization`: Population balance of the stirred continuous crystallizer (`step=population-balance-of-the-stirred-continuous-crystallizer`) | 0 chapters |
+| Moments of the size distribution (`distribution-moments`) | moments of the distribution, method of moments | `crystallization`: Moments of the size distribution (`step=moments-of-the-size-distribution`) | 0 chapters |
+| Mean crystal size (`mean-crystal-size`) | mean sizes of a distribution | `crystallization`: Mean sizes and coefficient of variation (`step=mean-sizes-and-coefficient-of-variation`) | 2 chapters |
+| Coefficient of variation (`coefficient-of-variation`) | - | `crystallization`: Mean sizes and coefficient of variation (`step=mean-sizes-and-coefficient-of-variation`) | 0 chapters |
+| Closure of the moment equations (`moment-closure`) | moment equations | `crystallization`: Moment equations and their closure (`step=moment-equations-and-their-closure`) | 0 chapters |
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 6 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 4 chapters |

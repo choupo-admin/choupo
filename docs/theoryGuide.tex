@@ -36035,23 +36035,46 @@ n_{\text{solute}})$ into one RK4 state and marches it in time.}
 \subsection{When the moments do not close: the discretised
 PBE}\label{ch:crystalliser-fvm}
 
-The method of moments is exact, but only when the closure works.  Let
-the growth law be \emph{size-dependent} ---
-\begin{equation}
-   G(L) \;=\; G_0\,(1 + \alpha L),
-   \qquad \alpha = \text{sizeFactor} \;\;[1/m]
+The method of moments is exact, but only when the closure works.
+Multiply the population balance \eqref{eq:pbe} by $L^j$, integrate over
+all sizes and take the growth term by parts, with $n \to 0$ at infinite
+size.  For any growth law $G(L)$, and with an outflow at the residence
+time $\tau$,
+\begin{equation}\label{eq:moment-general-growth}
+   \frac{d\mu_j}{dt} \;=\; j\int_0^\infty L^{\,j-1}\,G(L)\,n(L)\,dL
+   \;-\; \frac{\mu_j}{\tau}, \qquad j \ge 1 ,
 \end{equation}
---- and the cascade $d\mu_j/dt = j\,G\,\mu_{j-1}$ no longer closes:
-multiplying the population balance \eqref{eq:pbe} by $L^j$ and
-integrating, the $\alpha L$ term pulls in a moment one step \emph{above}
-the row we are integrating,
-\begin{equation}
-   \frac{d\mu_j}{dt} \;=\; j\,G_0\,\bigl(\mu_{j-1} + \alpha\,\mu_j\bigr),
-\end{equation}
-which is closed only by coincidence ($\alpha=0$).  The same trouble
-shows up in agglomeration, breakage, and any law where $G$ depends on
-$L$ explicitly.  We need a representation of the PDF $n(L)$ that is
-\emph{not} a finite list of moments.
+while $\mu_0$ is fed by nucleation alone.  The integral decides the
+matter:
+\begin{itemize}
+\item \textbf{$G$ independent of $L$}: the integral is
+  $j\,G\,\mu_{j-1}$, a \emph{lower} moment.  The first four equations hold
+  only the first four moments: the set is closed.
+\item \textbf{$G$ linear in $L$}, the law of the cases below,
+  \begin{equation}
+     G(L) \;=\; G_0\,(1 + \alpha L),
+     \qquad \alpha = \text{sizeFactor} \;\;[1/m] ,
+  \end{equation}
+  gives $j\,G_0\,(\mu_{j-1} + \alpha\,\mu_j)$: the moment before and the
+  moment itself, none above.  The set is still closed.  At steady state
+  \begin{equation}\label{eq:moment-linear-growth}
+     \mu_j \;=\; \frac{j\,G_0\tau}{1 - j\,\alpha\,G_0\tau}\;\mu_{j-1},
+     \qquad j\,\alpha\,G_0\tau < 1 ,
+  \end{equation}
+  and the moments whose order violates the inequality are infinite,
+  because the distribution then has a power-law tail.
+\item \textbf{$G$ of a higher or a fractional power of $L$}: a term
+  $L^2$ brings $\mu_{j+1}$, so that each equation asks for the next one
+  and the list never ends; a power $L^{b}$ brings $\mu_{j-1+b}$, which is
+  not among the moments followed.
+\item \textbf{Agglomeration and breakage} bring integrals over products
+  of $n$ or over fragments of larger crystals, in general outside the set.
+\end{itemize}
+For the last two the moments need an assumed form of the distribution or a
+representation of $n(L)$ that is \emph{not} a finite list of moments.  The
+same representation returns the shape of $n(L)$ (the share of fines, a
+second peak), which a finite list of moments leaves open even where it is
+closed.
 
 The \emph{finite-volume method} (FVM) discretises $n(L)$ on $N$
 evenly-spaced size bins,
@@ -36087,20 +36110,26 @@ discretisation error is $\mathcal{O}(\Delta L/(G\tau))$, so 64 bins
 already give $\sim 5\,\%$ tail error and 256 bins close the gap to
 $\sim 1\,\%$.  Tutorial \file{crystalliser03\_pbe\_size\_independent}
 runs the FVM with $\alpha = 0$ against the same kinetics as
-\file{crystalliser02\_msmpr} and reproduces every observable
-($L_{43}$, $\mathrm{CV}$, $M_T$, yield) to better than $1\,\%$ --- the
-numerical sanity check before the model is trusted in the regime where
-the analytic answer does not exist.
+\file{crystalliser02\_msmpr}: $L_{43}$ and $\mathrm{CV}$ agree within
+$0.1\,\%$, $M_T$ and the yield within about $1\,\%$, and the nucleation
+rate, which goes with the square of $S-1$, within $5\,\%$ --- the
+numerical sanity check before the model is used for other growth laws.
 
 \paragraph{The payoff.}  Tutorial
 \file{crystalliser04\_size\_dependent\_growth} repeats the same case
 with $\alpha = 500\,\mathrm{m^{-1}}$ ($+50\,\%$ growth enhancement at
 $L = 1\,\mathrm{mm}$).  The big crystals out-grow the small ones: the
 $n(L)$ profile shifts visibly toward larger sizes, $L_{43}$ climbs
-$298.6 \to 329.4\,\mu\mathrm{m}$ ($+10\,\%$), $\mathrm{CV}$ widens
+$298.7 \to 329.4\,\mu\mathrm{m}$ ($+10\,\%$), $\mathrm{CV}$ widens
 $1.00 \to 1.04$, and the magma density rises $306 \to 311\,\mathrm{kg/m^3}$.
-The closed-form MoM cannot deliver any of these numbers; the FVM does,
-on the same scaffold of kinetics + vessel + supersaturation closure.
+The law is linear, so \eqref{eq:moment-linear-growth} gives the same
+quantities in closed form at the supersaturation of the run and checks the
+classes: with $\alpha G_0\tau = 0.035$ it gives $L_{43} = 325.5\,\mu$m and
+$\mathrm{CV} = 1.037$, against $329.4\,\mu$m and $1.036$ from the FVM, a
+difference of first order in $\Delta L$ like that of the
+size-independent case.  What the moments leave out is the profile $n(L)$
+itself.  The EduTools chapter \emph{Crystallization}
+(\code{tool=crystallization}) works both routes side by side.
 
 \paragraph{What does NOT do.}  The current FVM is restricted to
 primary nucleation ($j = 0$ in $B^0 = k_b (S{-}1)^b M_T^j$); a secondary

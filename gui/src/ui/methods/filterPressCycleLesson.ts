@@ -93,7 +93,8 @@ export const PRESS_STEPS: readonly LessonStep[] = [
       + "yields both from that line.  The filtrate flows fastest at the start and slows as the cake "
       + "thickens.  Here \\(V\\) is the filtrate of the whole press, so \\(K_p\\) carries \\(1/A^2\\) and "
       + "\\(B\\) carries \\(1/A\\); the textbook form per unit area is the same law written in "
-      + "\\(V/A\\).  Validity: a cake of constant specific resistance, a cloth of constant resistance and "
+      + "\\(V/A\\).  The finer the crystals of a cake, by their {@mean-crystal-size|surface mean size}, the larger its "
+      + "specific resistance.  Validity: a cake of constant specific resistance, a cloth of constant resistance and "
       + "a constant pressure drop.",
     formula: String.raw`K_p = \frac{\mu\,\alpha\,c_S}{A^2\,\Delta p} \qquad B = \frac{\mu\,R_m}{A\,\Delta p} \qquad \frac{t_f}{V} = \frac{K_p}{2}\,V + B \qquad t_f = \frac{K_p}{2}\,V^2 + B\,V`,
     where: [

@@ -789,6 +789,7 @@
         "uf-virtual-lab",
         "batch-membrane",
         "fluidised-beds",
+        "crystallization",
         "filter-press-cycle"
       ],
       "groups": [
@@ -905,6 +906,14 @@
           "entry": "fluidised-beds",
           "tools": [
             "fluidised-beds"
+          ]
+        },
+        {
+          "id": "crystals-from-solution",
+          "title": "Crystals from solution",
+          "entry": "crystallization",
+          "tools": [
+            "crystallization"
           ]
         },
         {
@@ -2391,8 +2400,8 @@
       ]
     }
   ],
-  "liveTools": 171,
-  "registryTools": 171,
+  "liveTools": 172,
+  "registryTools": 172,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -4954,6 +4963,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=filter-press-cycle"
+    },
+    {
+      "id": "crystallization",
+      "label": "Crystallization",
+      "blurb": "Yield, population balance and moments of the crystal size distribution.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "Crystallization from solution: solubility, supersaturation and the metastable zone; the yield as a solute balance and the choice between cooling, evaporation and an antisolvent from the slope of the solubility curve; nucleation and growth rates; the population balance of the stirred continuous crystallizer, derived, and its exponential solution read as a straight line of ln n; the moments of the size distribution (number, length, surface, volume), the mean sizes and the coefficient of variation as ratios of moments; the moment equations, why they close when growth is independent of size, which growth laws leave them open, and the solution by classes; the supersaturation from the solute balance; the residence time against mean size, yield and nucleation, with a live run of crystalliser02_msmpr. Ten worked examples, five problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=crystallization"
     },
     {
       "id": "gas-line",

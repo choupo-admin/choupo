@@ -97,3 +97,5 @@ water-network	composition-pinch	other-sense	the water pinch of the concentration
 heat-pump-cycle	economiser	other-sense	the flash-gas economiser of a refrigeration cycle, not the feedwater economiser of a boiler
 steam-cycle-equipment	mass-transfer-coefficient	other-sense	the heat-transfer film coefficient of condensation, not a mass-transfer coefficient
 steam-cycle-equipment	residual	other-sense	the residual oxygen left in the deaerated water, not the residual of an equation
+thermodynamic-system	supersaturation	other-sense	the supersaturation of steam in a real expansion (a vapour below its saturation temperature), not that of a solution before crystals form
+claus-gibbs	supersaturation	other-sense	a gas tested for supersaturation with a pure liquid (condensation), not a solution above the solubility of its crystals

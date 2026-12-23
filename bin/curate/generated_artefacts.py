@@ -351,6 +351,11 @@ ENTRIES = [
        [PY, "bin/curate/c1011_fluid_runs.py", "--check"], "build",
        note="C1011 L2/L3: recorded native runs of the working-fluid cycle cases (refrigerantNN_*) and heatPump01; "
             "needs the built engine"),
+    _e("crystallizationTable", ["gui/src/ui/methods/crystallizationTable.json"],
+       [PY, "bin/curate/c1033_crystallization_rows.py"],
+       [PY, "bin/curate/c1033_crystallization_rows.py", "--check"], "build",
+       note="C1033 part 1: golden rows and recorded native runs of crystalliser01 to 08 and batch05 (solubility curves, vessel volumes, "
+            "size classes, moments in time) read by the chapter crystallization; needs the built engine"),
     _e("exchangerRatingRecorded", ["gui/src/ui/methods/exchangerRatingRecorded.json"],
        [PY, "bin/curate/c633_exchanger_rows.py"],
        [PY, "bin/curate/c633_exchanger_rows.py", "--check"], "build",

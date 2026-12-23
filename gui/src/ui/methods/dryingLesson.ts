@@ -508,7 +508,7 @@ export const DRYING_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "spray-numbers",
     title: "Spray chamber: size exponent and reading rule",
-    body: "The transfer coefficients of a small particle go as one over its diameter while its mass "
+    body: "The {@mean-crystal-size|mean size} of a powder decides how fast it dries.  The transfer coefficients of a small particle go as one over its diameter while its mass "
       + "goes as the diameter cubed, so the time grows as the diameter squared for a drop in still "
       + "gas, and with a lower power once the particle's own motion raises the Nusselt and Sherwood "
       + "numbers, the dimensionless heat and mass transfer coefficients.  The condition "

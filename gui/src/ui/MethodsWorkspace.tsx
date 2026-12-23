@@ -519,6 +519,9 @@ const ColdFromHeatTool = lazy(() =>
 const MachineStagesTool = lazy(() =>
   import("./methods/MachineStagesTool.js")
     .then((m) => ({ default: m.MachineStagesTool })));
+const CrystallizationTool = lazy(() =>
+  import("./methods/CrystallizationTool.js")
+    .then((m) => ({ default: m.CrystallizationTool })));
 const WaterNetworkTool = lazy(() =>
   import("./methods/WaterNetworkTool.js")
     .then((m) => ({ default: m.WaterNetworkTool })));
@@ -892,6 +895,7 @@ export function MethodsWorkspace() {
               : tool === "process-formulation" ? <ProcessFormulationTool />
               : tool === "machine-stages" ? <MachineStagesTool />
               : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
+              : tool === "crystallization" ? <CrystallizationTool />
               : tool === "water-network" ? <WaterNetworkTool />
               : tool === "global-optimisation" ? <GlobalOptimisationTool />
               : tool === "heat-exchanger-network" ? <HeatExchangerNetworkTool />
