@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 368 concepts, each with one home section, and 1651 links to them from the prose of 177 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 368 concepts, each with one home section, and 1642 links to them from the prose of 176 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -50,7 +50,7 @@ There are 368 concepts, each with one home section, and 1651 links to them from 
 | Residual entropy of a crystal (`residual-entropy`) | entropy left in a crystal at 0 K, frozen disorder | `calorimetry`: Residual entropy and frozen disorder (`step=residual-entropy-and-frozen-disorder`) | 0 chapters |
 | Ring strain (`ring-strain`) | strain energy | `calorimetry`: Ring strain and the stability of benzene (`step=ring-strain-and-the-stability-of-benzene`) | 0 chapters |
 | Entropy generation (`entropy-generation`) | entropy generated, generation of entropy, entropy production | `what-is-entropy`: Entropy balance (`step=entropy-balance`) | 10 chapters |
-| Entropy (`entropy`) | - | `what-is-entropy`: Definition and third-law datum (`step=definition-and-third-law-datum`) | 26 chapters |
+| Entropy (`entropy`) | - | `what-is-entropy`: Definition and third-law datum (`step=definition-and-third-law-datum`) | 25 chapters |
 | Exergy (`exergy`) | - | `what-is-exergy`: Physical exergy of a stream (`step=physical-exergy-of-a-stream`) | 9 chapters |
 | Exergy destruction (`exergy-destruction`) | exergy destroyed, exergy is destroyed, destroyed exergy, lost work | `what-is-exergy`: Exergy destruction (`step=exergy-destruction`) | 3 chapters |
 | Compressibility factor (`compressibility-factor`) | compressibility factors | `thermometer-trust`: Gas thermometer and compressibility factor (`step=gas-thermometer-and-compressibility-factor`) | 10 chapters |
@@ -108,7 +108,7 @@ There are 368 concepts, each with one home section, and 1651 links to them from 
 | Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 25 chapters |
 | Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 20 chapters |
 | Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 10 chapters |
-| Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 12 chapters |
+| Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 11 chapters |
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 3 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 22 chapters |
 | Vapor pressure (`vapour-pressure`) | - | `pure-fluid-states`: The saturation line: vapor pressure against temperature (`step=the-saturation-line-vapor-pressure-against-temperature`) | 37 chapters |
@@ -149,11 +149,11 @@ There are 368 concepts, each with one home section, and 1651 links to them from 
 | Equilibrium constant (`equilibrium-constant`) | equilibrium constants | `reaction-equilibrium`: The equilibrium constant from the chemical potentials (`step=the-equilibrium-constant-from-the-chemical-potentials`) | 14 chapters |
 | Reaction quotient (`reaction-quotient`) | quotient of the activities | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 2 chapters |
 | Le Chatelier's principle (`le-chatelier`) | Le Chatelier | `reaction-equilibrium`: The quotient and the direction of change (`step=the-quotient-and-the-direction-of-change`) | 0 chapters |
-| Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 6 chapters |
+| Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 5 chapters |
 | Electroneutrality (`electroneutrality`) | electroneutral | `ionic-solutions`: Electroneutrality (`step=electroneutrality`) | 5 chapters |
-| Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 13 chapters |
-| Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 8 chapters |
-| Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 6 chapters |
+| Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 12 chapters |
+| Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 7 chapters |
+| Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 5 chapters |
 | pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 7 chapters |
 | Balance sheet (`balance-sheet`) | balance sheets | `economics-from-zero`: What is paid once (`step=what-is-paid-once`) | 0 chapters |
 | Income statement (`income-statement`) | income statements, profit and loss account | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 0 chapters |
@@ -192,9 +192,9 @@ There are 368 concepts, each with one home section, and 1651 links to them from 
 | Validity range (`validity-range`) | - | `fitted-model-limits`: Fitted parameters and their data (`step=fitted-parameters-and-their-data`) | 3 chapters |
 | Solubility product (`solubility-product`) | solubility products | `salt-mixing`: Solubility product (`step=solubility-product`) | 0 chapters |
 | Isopiestic equilibrium (`isopiestic-equilibrium`) | - | `isopiestic-method`: The isopiestic chamber (`step=the-isopiestic-chamber`) | 0 chapters |
-| Debye-Hückel limiting law (`debye-huckel-limiting-law`) | Debye-Hückel, Debye-Hueckel, Debye and Hückel | `electrolyte-models`: Debye-Hückel limiting law (`step=debye-huckel-limiting-law`) | 6 chapters |
-| Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 12 chapters |
-| Osmotic coefficient (`osmotic-coefficient`) | osmotic coefficients | `electrolyte-models`: Comparison with measured tables (`step=comparison-with-measured-tables`) | 3 chapters |
+| Debye-Hückel limiting law (`debye-huckel-limiting-law`) | Debye-Hückel, Debye-Hueckel, Debye and Hückel | `electrolyte-models`: Debye-Hückel limiting law (`step=debye-huckel-limiting-law`) | 5 chapters |
+| Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 11 chapters |
+| Osmotic coefficient (`osmotic-coefficient`) | osmotic coefficients | `electrolyte-models`: Comparison with measured tables (`step=comparison-with-measured-tables`) | 2 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 16 chapters |
 | Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 10 chapters |
 | Composition pinch (`composition-pinch`) | pinch | `fug`: Minimum reflux ratio: the Underwood equations (`step=minimum-reflux-ratio-the-underwood-equations`) | 8 chapters |

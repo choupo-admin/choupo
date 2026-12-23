@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 179,
+      "chapterCount": 178,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -287,10 +287,10 @@
           "href": "/app/?workspace=methods&tool=electrolyte-models"
         },
         {
-          "tool": "electrolyte-engineering",
-          "label": "Engineering family",
-          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
-          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+          "tool": "electrolyte-side-by-side",
+          "label": "Two models side by side",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "electrolyte-parameter-sets",
@@ -303,12 +303,6 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
-        },
-        {
-          "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
-          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "salt-mixing",
@@ -1275,7 +1269,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 46,
+      "chapterCount": 45,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1512,10 +1506,10 @@
           "href": "/app/?workspace=methods&tool=electrolyte-models"
         },
         {
-          "tool": "electrolyte-engineering",
-          "label": "Engineering family",
-          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
-          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+          "tool": "electrolyte-side-by-side",
+          "label": "Two models side by side",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "electrolyte-parameter-sets",
@@ -1528,12 +1522,6 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
-        },
-        {
-          "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
-          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "salt-mixing",
@@ -2040,7 +2028,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 10,
+      "chapterCount": 9,
       "chapters": [
         {
           "tool": "ionic-solutions",
@@ -2067,10 +2055,10 @@
           "href": "/app/?workspace=methods&tool=electrolyte-models"
         },
         {
-          "tool": "electrolyte-engineering",
-          "label": "Engineering family",
-          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
-          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+          "tool": "electrolyte-side-by-side",
+          "label": "Two models side by side",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "electrolyte-parameter-sets",
@@ -2083,12 +2071,6 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
-        },
-        {
-          "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
-          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "salt-mixing",
@@ -2116,12 +2098,12 @@
         "electrolyte-model-choice"
       ],
       "line": null,
-      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, and temperature.",
       "entry": "electrolyte-models",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 5,
       "chapters": [
         {
           "tool": "isopiestic-method",
@@ -2136,10 +2118,10 @@
           "href": "/app/?workspace=methods&tool=electrolyte-models"
         },
         {
-          "tool": "electrolyte-engineering",
-          "label": "Engineering family",
-          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
-          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+          "tool": "electrolyte-side-by-side",
+          "label": "Two models side by side",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "electrolyte-parameter-sets",
@@ -2152,12 +2134,6 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
-        },
-        {
-          "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
-          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         }
       ],
       "toWrite": [],
@@ -5713,12 +5689,6 @@
     },
     {
       "id": "electrolyte-models",
-      "home": "electrolyte-model-choice",
-      "family": "electrolyte-model-choice",
-      "referencedFrom": []
-    },
-    {
-      "id": "electrolyte-engineering",
       "home": "electrolyte-model-choice",
       "family": "electrolyte-model-choice",
       "referencedFrom": []

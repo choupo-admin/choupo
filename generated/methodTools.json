@@ -531,10 +531,9 @@
         "bjerrum",
         "isopiestic-method",
         "electrolyte-models",
-        "electrolyte-engineering",
+        "electrolyte-side-by-side",
         "electrolyte-parameter-sets",
         "electrolyte-temperature",
-        "electrolyte-side-by-side",
         "salt-mixing",
         "sour-water",
         "what-is-exergy"
@@ -626,10 +625,9 @@
             "bjerrum",
             "isopiestic-method",
             "electrolyte-models",
-            "electrolyte-engineering",
+            "electrolyte-side-by-side",
             "electrolyte-parameter-sets",
             "electrolyte-temperature",
-            "electrolyte-side-by-side",
             "salt-mixing",
             "sour-water"
           ]
@@ -1621,7 +1619,7 @@
     {
       "id": "electrolyte-model-choice",
       "title": "Electrolyte activity models",
-      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, two models side by side, parameter sets, and temperature.",
       "href": "/app/?workspace=methods&family=electrolyte-model-choice",
       "steps": [
         {
@@ -1637,10 +1635,10 @@
           "href": "/app/?workspace=methods&tool=electrolyte-models"
         },
         {
-          "tool": "electrolyte-engineering",
-          "label": "Engineering family",
-          "why": "Bromley and Meissner: one parameter per salt, and where the families part.",
-          "href": "/app/?workspace=methods&tool=electrolyte-engineering"
+          "tool": "electrolyte-side-by-side",
+          "label": "Two models side by side",
+          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
           "tool": "electrolyte-parameter-sets",
@@ -1653,12 +1651,6 @@
           "label": "Temperature",
           "why": "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid.",
           "href": "/app/?workspace=methods&tool=electrolyte-temperature"
-        },
-        {
-          "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
-          "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         }
       ]
     },
@@ -2479,8 +2471,8 @@
       ]
     }
   ],
-  "liveTools": 179,
-  "registryTools": 179,
+  "liveTools": 178,
+  "registryTools": 178,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3468,22 +3460,6 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=electrolyte-models"
-    },
-    {
-      "id": "electrolyte-engineering",
-      "label": "Engineering family of electrolyte activity models",
-      "blurb": "Bromley and Meissner beside Pitzer: one parameter per salt.",
-      "level": "advanced",
-      "discipline": "Property data & parameters",
-      "teaches": "Bromley's equation with one parameter per salt and Meissner's reduced activity coefficient with one curve per salt, each run by the engine beside Pitzer for NaCl, KCl, CaCl2 and Na2SO4 at 25 °C; the mean deviation of each family from the evaluated tables of the tree, as the engine scores it; the molality and the ionic strength at which the families part, and the engine's own note that a curve has left its class; the identities the engine measures on itself, and what they do not prove.",
-      "origins": [
-        "engine",
-        "page",
-        "reference",
-        "assumption"
-      ],
-      "alt": [],
-      "href": "/app/?workspace=methods&tool=electrolyte-engineering"
     },
     {
       "id": "electrolyte-temperature",
