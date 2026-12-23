@@ -144,7 +144,7 @@
   },
   "engine": {
     "about": "Engine runs (choupoProps) in scratch copies of shipped cases; regenerate with bin/curate/c551_fitted_model_limits_table.py.  Never edit by hand.",
-    "engineCommit": "e0f6f2eac9",
+    "engineCommit": "90e20cdc73",
     "T_K": 298.15,
     "consistency": {
       "case": "props/compare/compare_vle_etoh_water",

@@ -1,6 +1,6 @@
 {
  "about": "Recorded engine runs for the dryer-diagnosis decision; written by bin/curate/c535_diagnose_decision.py; every number is a KPI copied as the engine printed it.",
- "engineCommit": "6c679874a6",
+ "engineCommit": "90e20cdc73",
  "case": "tutorials/steady/drying/convDryer01_sugar_curve",
  "specification": 0.008,
  "options": [
@@ -10,11 +10,11 @@
    "unit": "co",
    "moved": "nothing",
    "kpis": {
-    "X_final": 0.0235887139723,
+    "X_final": 0.0231826969487,
     "X_equilibrium_inlet_air": 0.00116558884515,
     "Y_air_in": 0.0127007206027,
-    "Y_air_out": 0.0392964587978,
-    "T_air_out": 359.749557246
+    "Y_air_out": 0.0393576729027,
+    "T_air_out": 360.352626514
    }
   },
   {
@@ -23,11 +23,11 @@
    "unit": "co",
    "moved": "every flow of hotAir x 2",
    "kpis": {
-    "X_final": 0.0100877581722,
+    "X_final": 0.00994190120526,
     "X_equilibrium_inlet_air": 0.00116558884705,
     "Y_air_in": 0.0127007206228,
-    "Y_air_out": 0.0270163413185,
-    "T_air_out": 386.77234422
+    "Y_air_out": 0.0270273365516,
+    "T_air_out": 387.156182121
    }
   },
   {
@@ -36,11 +36,11 @@
    "unit": "co",
    "moved": "area of the co-current dryer 300 -> 600 m2",
    "kpis": {
-    "X_final": 0.0209443357863,
+    "X_final": 0.0205687892193,
     "X_equilibrium_inlet_air": 0.00116558884515,
     "Y_air_in": 0.0127007206027,
-    "Y_air_out": 0.039695144651,
-    "T_air_out": 358.82599384
+    "Y_air_out": 0.0397517648063,
+    "T_air_out": 359.451036926
    }
   },
   {
@@ -49,11 +49,11 @@
    "unit": "co",
    "moved": "the water of hotAir x 0.25",
    "kpis": {
-    "X_final": 0.021103894801,
+    "X_final": 0.0207176775639,
     "X_equilibrium_inlet_air": 0.000299671283577,
     "Y_air_in": 0.00317518015067,
-    "Y_air_out": 0.0301455479115,
-    "T_air_out": 358.377426621
+    "Y_air_out": 0.0302037768553,
+    "T_air_out": 359.003198545
    }
   },
   {
@@ -62,11 +62,11 @@
    "unit": "counter",
    "moved": "the case's own counter-current dryer",
    "kpis": {
-    "X_final": 0.00474416128024,
+    "X_final": 0.00466311042768,
     "X_equilibrium_inlet_air": 0.00116558884515,
     "Y_air_in": 0.0127007206027,
-    "Y_air_out": 0.042137601796,
-    "T_air_out": 353.26332801
+    "Y_air_out": 0.0421498216171,
+    "T_air_out": 354.062390523
    }
   }
  ]

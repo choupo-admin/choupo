@@ -1,6 +1,6 @@
 {
  "provenance": {
-  "commit": "314e9c0ef5",
+  "commit": "9f927f960c",
   "script": "bin/curate/interior_point_edutool_table.py",
   "hsRuns": "test/interior_point_hs.cpp: `hs -v --iterates NAME`",
   "gibbsRun": "choupoSolve on a copy of tutorials/steady/gibbs/gibbs14_interior_point",
@@ -3907,7 +3907,7 @@
    "ip_lambda_H": 8.49604056277,
    "ip_lambda_O": 89.7440012023,
    "ip_phaseVerdictsDisagree": 0,
-   "ip_polishIterations": 3,
+   "ip_polishIterations": 4,
    "ip_polishLargestRelativeChange": 7.57172387732e-08,
    "ip_rescuedByPolish": 0,
    "ip_restorations": 0,
@@ -3932,13 +3932,13 @@
    {
     "case": "gibbs01_water_gas_shift.wgs [everyAmount]",
     "variant": "everyAmount",
-    "amount": 1.01e-08,
-    "species": "CO2",
-    "pi": 2.27e-10,
-    "bridge": 1.8e-13,
+    "amount": 0.0,
+    "species": "",
+    "pi": 0.0,
+    "bridge": 2.27e-10,
     "dT": 0.0,
     "it": 7,
-    "polish": 1.55e-08
+    "polish": 5.45e-09
    },
    {
     "case": "gibbs02_steam_reforming.reformer",
@@ -3998,13 +3998,13 @@
    {
     "case": "gibbs04_wgs_temperature_sweep.wgs [everyAmount]",
     "variant": "everyAmount",
-    "amount": 1.03e-08,
+    "amount": 2.92e-10,
     "species": "CO",
-    "pi": 2.58e-10,
-    "bridge": 1.51e-12,
+    "pi": 7.34e-12,
+    "bridge": 2.5e-10,
     "dT": 0.0,
     "it": 7,
-    "polish": 1.26e-08
+    "polish": 2.58e-09
    },
    {
     "case": "gibbs05_adiabatic_flame.burner",
@@ -4108,13 +4108,13 @@
    {
     "case": "gibbs12_element_potential_newton.shift [everyAmount]",
     "variant": "everyAmount",
-    "amount": 1.01e-08,
-    "species": "CO2",
-    "pi": 2.27e-10,
-    "bridge": 1.8e-13,
+    "amount": 0.0,
+    "species": "",
+    "pi": 0.0,
+    "bridge": 2.27e-10,
     "dT": 0.0,
     "it": 7,
-    "polish": 1.55e-08
+    "polish": 5.45e-09
    },
    {
     "case": "gibbs12_element_potential_newton.ammonia",
@@ -4136,7 +4136,7 @@
     "bridge": 5.16e-12,
     "dT": 5e-08,
     "it": 17,
-    "polish": 4.06e-13
+    "polish": 4.03e-13
    },
    {
     "case": "claus01_thermal_stage.furnace [everyAmount]",
@@ -4152,13 +4152,13 @@
    {
     "case": "claus01_thermal_stage.boiler",
     "variant": "condensedPhases",
-    "amount": 1.81e-10,
-    "species": "SO2",
-    "pi": 3.58e-12,
-    "bridge": 2.89e-11,
+    "amount": 1.6e-09,
+    "species": "CS2",
+    "pi": 3.32e-11,
+    "bridge": 6.31e-13,
     "dT": 0.0,
     "it": 23,
-    "polish": 1.71e-09
+    "polish": 5.31e-10
    },
    {
     "case": "claus01_thermal_stage.boiler [everyAmount]",
@@ -4168,7 +4168,7 @@
     "pi": 3.58e-12,
     "bridge": 4.16e-09,
     "dT": 0.0,
-    "it": 29,
+    "it": 30,
     "polish": 16700000.0
    },
    {
