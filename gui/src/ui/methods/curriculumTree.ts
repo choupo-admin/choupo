@@ -497,6 +497,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "equilibrium-moisture", label: "Equilibrium", why: "The moisture content a solid dries toward in a given gas, and what sets it." },
                 { tool: "drying", label: "Curve", why: "The drying curve of a batch: two periods, and the drying time." },
                 { tool: "dryer-selection", label: "Selection", why: "Dryer types for a feed, by the handbooks' rules." },
+                { tool: "freeze-drying", label: "Freeze drying", why: "Who removes the water of a freeze dryer: ice at two temperatures, a choked duct, and the air in the way." },
                 { tool: "dryer-diagnosis", label: "Diagnosis", why: "Which limit holds a dryer above its specification." },
               ],
               seeAlso: [

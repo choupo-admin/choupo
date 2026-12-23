@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 174,
+      "chapterCount": 175,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -681,6 +681,12 @@
           "label": "Selection",
           "why": "Dryer types for a feed, by the handbooks' rules.",
           "href": "/app/?workspace=methods&tool=dryer-selection"
+        },
+        {
+          "tool": "freeze-drying",
+          "label": "Freeze drying",
+          "why": "Who removes the water of a freeze dryer: ice at two temperatures, a choked duct, and the air in the way.",
+          "href": "/app/?workspace=methods&tool=freeze-drying"
         },
         {
           "tool": "dryer-diagnosis",
@@ -2560,7 +2566,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 55,
+      "chapterCount": 56,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -2843,6 +2849,12 @@
           "label": "Selection",
           "why": "Dryer types for a feed, by the handbooks' rules.",
           "href": "/app/?workspace=methods&tool=dryer-selection"
+        },
+        {
+          "tool": "freeze-drying",
+          "label": "Freeze drying",
+          "why": "Who removes the water of a freeze dryer: ice at two temperatures, a choked duct, and the air in the way.",
+          "href": "/app/?workspace=methods&tool=freeze-drying"
         },
         {
           "tool": "dryer-diagnosis",
@@ -3059,7 +3071,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 39,
+      "chapterCount": 40,
       "chapters": [
         {
           "tool": "column-system",
@@ -3270,6 +3282,12 @@
           "label": "Selection",
           "why": "Dryer types for a feed, by the handbooks' rules.",
           "href": "/app/?workspace=methods&tool=dryer-selection"
+        },
+        {
+          "tool": "freeze-drying",
+          "label": "Freeze drying",
+          "why": "Who removes the water of a freeze dryer: ice at two temperatures, a choked duct, and the air in the way.",
+          "href": "/app/?workspace=methods&tool=freeze-drying"
         },
         {
           "tool": "dryer-diagnosis",
@@ -3583,7 +3601,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 7,
       "chapters": [
         {
           "tool": "drying-balance",
@@ -3614,6 +3632,12 @@
           "label": "Selection",
           "why": "Dryer types for a feed, by the handbooks' rules.",
           "href": "/app/?workspace=methods&tool=dryer-selection"
+        },
+        {
+          "tool": "freeze-drying",
+          "label": "Freeze drying",
+          "why": "Who removes the water of a freeze dryer: ice at two temperatures, a choked duct, and the air in the way.",
+          "href": "/app/?workspace=methods&tool=freeze-drying"
         },
         {
           "tool": "dryer-diagnosis",
@@ -5716,6 +5740,12 @@
       "referencedFrom": [
         "sizing-selection"
       ]
+    },
+    {
+      "id": "freeze-drying",
+      "home": "drying",
+      "family": "drying",
+      "referencedFrom": []
     },
     {
       "id": "fault-diagnosis",

@@ -151,7 +151,7 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "the condenser by the vapour and gathers there as a layer the vapour has to diffuse through, "
       + "so a little of it slows the drying much.  With the air removed, the vapour can flow as fast "
       + "as the pressure difference drives it, up to the speed of sound in the duct, which is the ceiling "
-      + "of the drying rate.  A valve in that duct separates the chamber from the condenser.",
+      + "of the drying rate.  A {@isolation-valve|valve} in that duct separates the chamber from the condenser.",
   },
   {
     n: 3,

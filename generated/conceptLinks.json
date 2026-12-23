@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 344,
-  "linkCount": 1614,
-  "chapterCount": 172,
+  "conceptCount": 348,
+  "linkCount": 1621,
+  "chapterCount": 173,
   "concepts": [
     {
       "id": "exact-differential",
@@ -204,7 +204,12 @@
       "toolLabel": "Boiler, condenser, deaerator",
       "key": "air-in-the-steam-and-the-air-cooling-zone",
       "title": "Air in the steam and the air-cooling zone",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "freeze-drying",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "hotwell",
@@ -3432,6 +3437,10 @@
           "marks": 1
         },
         {
+          "tool": "freeze-drying",
+          "marks": 1
+        },
+        {
           "tool": "control-valve",
           "marks": 1
         },
@@ -3695,6 +3704,10 @@
         },
         {
           "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "freeze-drying",
           "marks": 1
         }
       ]
@@ -4210,6 +4223,10 @@
         },
         {
           "tool": "one-flux-many-units",
+          "marks": 1
+        },
+        {
+          "tool": "freeze-drying",
           "marks": 1
         },
         {
@@ -6097,6 +6114,10 @@
         },
         {
           "tool": "dryer-selection",
+          "marks": 1
+        },
+        {
+          "tool": "freeze-drying",
           "marks": 1
         },
         {
@@ -8142,6 +8163,69 @@
           "marks": 1
         }
       ]
+    },
+    {
+      "id": "sublimation-front-pressure",
+      "name": "Pressure at the sublimation front",
+      "terms": [
+        "sublimation front"
+      ],
+      "not": [],
+      "tool": "freeze-drying",
+      "toolLabel": "Freeze drying: where the vapor goes",
+      "key": "vapor-pressure-of-ice-at-two-temperatures",
+      "title": "Vapor pressure of ice at two temperatures",
+      "linkedFrom": [
+        {
+          "tool": "freeze-drying",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "isolation-valve",
+      "name": "Isolation valve",
+      "terms": [
+        "isolation valve"
+      ],
+      "not": [],
+      "tool": "freeze-drying",
+      "toolLabel": "Freeze drying: where the vapor goes",
+      "key": "rate-of-pressure-rise-with-the-valve-shut",
+      "title": "Rate of pressure rise with the valve shut",
+      "linkedFrom": [
+        {
+          "tool": "dryer-selection",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "pressure-rise-test",
+      "name": "Pressure rise test",
+      "terms": [
+        "pressure rise test"
+      ],
+      "not": [],
+      "tool": "freeze-drying",
+      "toolLabel": "Freeze drying: where the vapor goes",
+      "key": "rate-of-pressure-rise-with-the-valve-shut",
+      "title": "Rate of pressure rise with the valve shut",
+      "linkedFrom": []
+    },
+    {
+      "id": "inert-gas-bleed",
+      "name": "Nitrogen bleed",
+      "terms": [
+        "nitrogen bleed",
+        "inert gas bleed"
+      ],
+      "not": [],
+      "tool": "freeze-drying",
+      "toolLabel": "Freeze drying: where the vapor goes",
+      "key": "chamber-pressure-set-by-a-nitrogen-bleed",
+      "title": "Chamber pressure set by a nitrogen bleed",
+      "linkedFrom": []
     },
     {
       "id": "relative-gain-array",
@@ -15634,6 +15718,10 @@
           "in": "Heat-sensitive materials"
         },
         {
+          "concept": "isolation-valve",
+          "in": "Heat-sensitive materials"
+        },
+        {
           "concept": "design-heuristic",
           "in": "Scale and mode of operation"
         },
@@ -15676,6 +15764,37 @@
         {
           "concept": "log-mean-difference",
           "in": "Selection tables of the handbooks"
+        }
+      ]
+    },
+    {
+      "tool": "freeze-drying",
+      "label": "Freeze drying: where the vapor goes",
+      "homes": 4,
+      "marks": [
+        {
+          "concept": "vapour-pressure",
+          "in": "Vapor pressure of ice at two temperatures"
+        },
+        {
+          "concept": "triple-point",
+          "in": "Vapor pressure of ice at two temperatures"
+        },
+        {
+          "concept": "driving-force",
+          "in": "Vapor pressure of ice at two temperatures"
+        },
+        {
+          "concept": "partial-pressure",
+          "in": "Partial pressure of air at the ice and in the duct"
+        },
+        {
+          "concept": "air-blanketing",
+          "in": "Partial pressure of air at the ice and in the duct"
+        },
+        {
+          "concept": "sublimation-front-pressure",
+          "in": "Rate of pressure rise with the valve shut"
         }
       ]
     },

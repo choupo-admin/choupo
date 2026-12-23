@@ -4616,6 +4616,80 @@
         }
       ]
     },
+    "freeze-drying": {
+      "references": [
+        {
+          "text": "Marchisio, D. L.; Galan, M.; Barresi, A. A. (2018). Use of computational fluid dynamics for improving freeze-dryers design and process understanding. Part 2: Condenser duct and valve modelling. Eur. J. Pharm. Biopharm. 129, 45–57.",
+          "doi": "10.1016/j.ejpb.2018.05.003",
+          "note": "Section 1, eq. (1): the ideal nozzle as an upper value for a duct, and the loss of pressure control in a choked duct; section 3.4: the dryer of 54 m2 and 17 shelves, the conventional rate of 1 kg/(h m2), 4 Pa at the outlet of the condenser and the uniform total pressure there; section 4.1: the choked flow follows the chamber pressure; 4.1.1: inert gas lowers the flow of water; 4.2.2: equivalent length of butterfly valves.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ejpb.2018.05.003: authors, title, journal, volume, pages and year matched; the authors' accepted manuscript was read (iris.polito.it, handle 11583/2711815)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Barresi, A. A.; Rasetto, V.; Marchisio, D. L. (2018). Use of computational fluid dynamics for improving freeze-dryers design and process understanding. Part 1: Modelling the lyophilisation chamber. Eur. J. Pharm. Biopharm. 129, 30–44.",
+          "doi": "10.1016/j.ejpb.2018.05.008",
+          "note": "Section 4.1.3 and Figure 7: nitrogen flow of a pilot dryer, its effect on the heat transfer and its rising share along the condenser; section 4.2: a pressure rise test lasts 5 to 20 s.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ejpb.2018.05.008: authors, title, journal, volume, pages and year matched; the authors' accepted manuscript was read (iris.polito.it, handle 11583/2711814)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Barresi, A. A.; Marchisio, D. L. (2018). Computational Fluid Dynamics data for improving freeze-dryers design. Data in Brief 19, 1181–1213.",
+          "doi": "10.1016/j.dib.2018.05.141",
+          "note": "Section 2.2.2: the ideal nozzle fed from rest gives too little for a very short duct; section 3.6 and Figure 21: it gives too much for a duct ten diameters long.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.dib.2018.05.141: authors, title, journal, volume, pages and year matched; the text was read in PMC6140831",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Patel, S. M.; Doen, T.; Pikal, M. J. (2010). Determination of end point of primary drying in freeze-drying process control. AAPS PharmSciTech 11(1), 73–84.",
+          "doi": "10.1208/s12249-009-9362-7",
+          "note": "The pressure rise test with the valve closed for 25 s, and the purpose of the nitrogen bleed: to hold the chamber pressure at its set point.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1208/s12249-009-9362-7: authors, title, journal, volume, issue, pages and year matched; the record only: the full text was not reached on this date, and the two statements used come from the reading notes of the request for this chapter",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Patel, S. M.; Pikal, M. J. (2011). Emerging freeze-drying process development and scale-up issues. AAPS PharmSciTech 12(1), 372–378.",
+          "doi": "10.1208/s12249-011-9599-9",
+          "note": "The usual range of the chamber pressure, 50 to 200 mTorr.",
+          "verified": {
+            "method": "web",
+            "evidence": "Europe PMC record of doi 10.1208/s12249-011-9599-9 (PMC3066344): authors, title, journal, volume, issue, pages and year matched; the record only: the full text was not reached on this date, and the range used comes from the reading notes of the request for this chapter",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Wenzel, T.; Gieseler, M.; Abdul-Fattah, A. M.; Gieseler, H. (2021). Cycle development in a mini-freeze dryer: evaluation of manometric temperature measurement in small-scale equipment. AAPS PharmSciTech 22, 143.",
+          "doi": "10.1208/s12249-021-02014-w",
+          "note": "Introduction: the recording of a pressure rise test is fitted with a model that gives the vapor pressure of the ice at the sublimation front.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1208/s12249-021-02014-w: authors, title, journal, volume and year matched; the introduction was read in PMC8076153",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Murphy, D. M.; Koop, T. (2005). Review of the vapour pressures of ice and supercooled water for atmospheric applications. Q. J. R. Meteorol. Soc. 131(608), 1539–1565.",
+          "doi": "10.1256/qj.04.94",
+          "note": "Eq. (7), p. 1542: the ice law of the record of water, set beside the sublimation line in Example 1.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1256/qj.04.94: authors, title, journal, volume, issue, pages and year matched; the coefficients are those of the record of water in this repository",
+            "date": "2026-12-23"
+          }
+        }
+      ]
+    },
     "crystallization": {
       "references": [
         {

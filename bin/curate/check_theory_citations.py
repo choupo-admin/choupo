@@ -239,7 +239,6 @@ KNOWN_UNCITED = {
     "ch:rackett",
     "ch:rk4",
     "ch:rk4-packed",
-    "ch:sublimation",
     "ch:three-pillars",
     "sec:column-control",
     "sec:property-variants",

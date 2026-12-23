@@ -118,8 +118,8 @@ describe("method families", () => {
   it("Drying opens on the solid and its balances; the chart is the gas-side branch (C535 rollout, C674)", () => {
     const fam = METHOD_FAMILIES.find((f) => f.id === "drying")!;
     const ids = fam.steps;
-    expect(ids.map((x) => x.tool)).toEqual(["drying-balance", "psychro", "equilibrium-moisture", "drying", "dryer-selection", "dryer-diagnosis"]);
-    expect(ids.map((x) => x.label)).toEqual(["Balances", "Gas-side chart", "Equilibrium", "Curve", "Selection", "Diagnosis"]);
+    expect(ids.map((x) => x.tool)).toEqual(["drying-balance", "psychro", "equilibrium-moisture", "drying", "dryer-selection", "freeze-drying", "dryer-diagnosis"]);
+    expect(ids.map((x) => x.label)).toEqual(["Balances", "Gas-side chart", "Equilibrium", "Curve", "Selection", "Freeze drying", "Diagnosis"]);
     // C674: the family does not open on humid gas (a dryer under vacuum needs no chart).
     expect(fam.intro.startsWith("The water a wet solid gives up")).toBe(true);
     expect(/^Humid gas/.test(fam.intro)).toBe(false);
@@ -127,7 +127,7 @@ describe("method families", () => {
   it("the row shows the five labels with the open one current", () => {
     setActiveMethodTool("dryer-diagnosis");
     const h = renderToStaticMarkup(createElement(MantineProvider, null, createElement(PathBar)));
-    for (const l of ["Balances", "Gas-side chart", "Equilibrium", "Curve", "Selection", "Diagnosis"]) expect(h).toContain(l);
+    for (const l of ["Balances", "Gas-side chart", "Equilibrium", "Curve", "Selection", "Freeze drying", "Diagnosis"]) expect(h).toContain(l);
     expect(h.match(/aria-current="page"/g)?.length).toBe(1);
     expect(h).toMatch(/data-family-chapter="dryer-diagnosis"[^>]*aria-current="page"|aria-current="page"[^>]*data-family-chapter="dryer-diagnosis"/);
     goToEduToolsHome();

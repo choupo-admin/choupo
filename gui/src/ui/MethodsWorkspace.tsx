@@ -519,6 +519,9 @@ const ColdFromHeatTool = lazy(() =>
 const MachineStagesTool = lazy(() =>
   import("./methods/MachineStagesTool.js")
     .then((m) => ({ default: m.MachineStagesTool })));
+const FreezeDryingTool = lazy(() =>
+  import("./methods/FreezeDryingTool.js")
+    .then((m) => ({ default: m.FreezeDryingTool })));
 const UsefulModelTool = lazy(() =>
   import("./methods/UsefulModelTool.js")
     .then((m) => ({ default: m.UsefulModelTool })));
@@ -901,6 +904,7 @@ export function MethodsWorkspace() {
               : tool === "process-formulation" ? <ProcessFormulationTool />
               : tool === "machine-stages" ? <MachineStagesTool />
               : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
+              : tool === "freeze-drying" ? <FreezeDryingTool />
               : tool === "crystallization" ? <CrystallizationTool />
               : tool === "water-network" ? <WaterNetworkTool />
               : tool === "global-optimisation" ? <GlobalOptimisationTool />

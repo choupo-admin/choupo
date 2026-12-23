@@ -1,8 +1,8 @@
 # Choupo EduTools: the catalogue of teaching tools
 
-GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
+GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 174 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 175 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -148,6 +148,7 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Equilibrium moisture content (`equilibrium-moisture`, C): The moisture a solid dries toward in a gas of given state.
 - Drying curve (batch dryer) (`drying`, C): Batch drying: the drying curve, its two periods and the drying time.
 - Selection of dryers (`dryer-selection`, C): Dryer types by feed form, heat sensitivity, scale, mode and heat supply.
+- Freeze drying: where the vapor goes (`freeze-drying`, C): Condenser, vacuum pump, choked duct, air and valve of a freeze dryer.
 - Dryer diagnosis (`dryer-diagnosis`, C): Find whether air, residence time or equilibrium limits a dryer.
 - The membrane as a separator (`membrane-separation`, C): Balances, recovery, rejection, flux and wall concentration of any membrane process.
 - Ultrafiltration bench: PEG and salt on a plate-and-frame module (`uf-virtual-lab`, C): Ultrafiltration bench: tables, plateau and optimum concentration.
@@ -255,7 +256,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Distillation (`distillation`): `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `reboiler-condenser-choice`, `feed-stage`, `rayleigh`, `steam-distillation`, `equilibrium-or-rate-based`, `stages-to-hardware`, `residue-curves`, `column-network`, `column-case-study`.
 - Absorption and extraction (`absorption-extraction`): `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `packing-correlations`, `hunter-nash`.
 - Adsorption (`adsorption`): `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `glass-adsorber`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
-- Drying (`drying`): `drying-balance`, `psychro`, `equilibrium-moisture`, `drying`, `dryer-selection`, `dryer-diagnosis`.
+- Drying (`drying`): `drying-balance`, `psychro`, `equilibrium-moisture`, `drying`, `dryer-selection`, `freeze-drying`, `dryer-diagnosis`.
 - Membranes (`membranes`): `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
 - Energy and water integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`, `heat-exchanger-network`, `water-network`, `column-exergy-heat-pump`.
 - Layout and materials (`layout-materials`): `materials`, `plant-layout`, `gmp-layout`.

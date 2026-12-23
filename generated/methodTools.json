@@ -793,6 +793,7 @@
         "equilibrium-moisture",
         "drying",
         "dryer-selection",
+        "freeze-drying",
         "dryer-diagnosis",
         "membrane-separation",
         "uf-virtual-lab",
@@ -897,6 +898,7 @@
             "equilibrium-moisture",
             "drying",
             "dryer-selection",
+            "freeze-drying",
             "dryer-diagnosis"
           ]
         },
@@ -2050,6 +2052,12 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
+          "tool": "freeze-drying",
+          "label": "Freeze drying",
+          "why": "Who removes the water of a freeze dryer: ice at two temperatures, a choked duct, and the air in the way.",
+          "href": "/app/?workspace=methods&tool=freeze-drying"
+        },
+        {
           "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
@@ -2424,8 +2432,8 @@
       ]
     }
   ],
-  "liveTools": 174,
-  "registryTools": 174,
+  "liveTools": 175,
+  "registryTools": 175,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3733,6 +3741,22 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=dryer-selection"
+    },
+    {
+      "id": "freeze-drying",
+      "label": "Freeze drying: where the vapor goes",
+      "blurb": "Condenser, vacuum pump, choked duct, air and valve of a freeze dryer.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "Why the condenser of a freeze dryer removes the water vapor and the vacuum pump only the gas that does not condense: the vapor pressures of ice at the temperatures of the product and of the coils; the volume of a kilogram of vapor at the chamber pressure against the volume at the pump; the choked flow of vapor through the duct and the largest drying area it serves, with the duct diameter as a control; the layer of air or nitrogen at the ice and its share of the flow in the duct; the isolation valve and the pressure rise test; the nitrogen bleed that sets the chamber pressure. Seven worked examples, three problems with solutions and a quiz of six.",
+      "origins": [
+        "engine",
+        "page",
+        "reference",
+        "assumption"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=freeze-drying"
     },
     {
       "id": "fault-diagnosis",
