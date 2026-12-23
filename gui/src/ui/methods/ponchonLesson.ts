@@ -174,7 +174,7 @@ V_{n+1}\,h_{V,n+1} &= L_n\,h_{L,n} + D\,h_D + \lvert Q_C\rvert
       { sym: "R", means: "external reflux ratio, reflux returned per mole of distillate", unit: "mol/mol" },
       { sym: "h_{V,1}", means: "molar enthalpy of the vapour from the top stage, saturated vapour at x_D", unit: "J/mol" },
     ],
-    note: "The construction reads h_D on the liquid curve and h_{V,1} on the vapour curve, both at x_D "
+    note: "The construction reads h_D on the liquid curve and h_V,1 on the vapour curve, both at x_D "
       + "(deltaD in case/ponchonSavarit.ts).",
   },
   {
@@ -310,7 +310,7 @@ export const PONCHON_QUIZ: readonly QuizQuestion[] = [
     options: [
       "The state of the distillate",
       "The state of the vapour leaving the top stage",
-      "The fixed point (x_D, Delta_D), with Delta_D = h_D + |Q_C|/D, through which the line of every pair of passing streams runs",
+      "The fixed point (x_D, Δ_D), with Δ_D = h_D + |Q_C|/D, through which the line of every pair of passing streams runs",
       "The point where the feed line meets the saturated-liquid curve",
     ],
     correct: 2,
@@ -320,30 +320,30 @@ export const PONCHON_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "condenser-duty", steps: [4],
-    q: "At x_D = 0.80 and R = 2 on the ethanol-water curves, h_V,1 - h_D is 41.0 kJ/mol. How much heat does a total condenser remove per mole of distillate?",
+    q: "A column runs at R = 2, and at the distillate composition h_V,1 - h_D is 40.0 kJ/mol. How much heat does a total condenser remove per mole of distillate?",
     options: [
-      "41.0 kJ, the difference itself",
-      "82.0 kJ, R times the difference",
-      "123.1 kJ, (R + 1) times the difference",
-      "150.9 kJ, the magnitude of Delta_D",
+      "40.0 kJ, the difference itself",
+      "80.0 kJ, R times the difference",
+      "120.0 kJ, (R + 1) times the difference",
+      "60.0 kJ, (R + 1)/R times the difference",
     ],
     correct: 2,
     feedback: "The vapour condensed is the reflux plus the distillate, R + 1 moles per mole of distillate, "
-      + "and each mole gives up h_V,1 - h_D, so the heat removed is (R + 1)(h_V,1 - h_D), the third option.  Delta_D is a coordinate "
+      + "and each mole gives up h_V,1 - h_D, so the heat removed is (R + 1)(h_V,1 - h_D).  Δ_D is a coordinate "
       + "of the diagram on the elements datum, not that heat.",
   },
   {
     id: "reflux-position", steps: [6, 8],
     q: "Which feature of the diagram fixes the ratio L/V between two stages of the rectifying section?",
     options: [
-      "The position of the difference point: L/V = (Delta_D - h_V)/(Delta_D - h_L) on the line through it",
+      "The position of the difference point: L/V = (Δ_D - h_V)/(Δ_D - h_L) on the line through it",
       "A constant carried beside the diagram",
       "The slope of the saturated-liquid curve",
       "The thermal condition of the feed alone",
     ],
     correct: 0,
     feedback: "Collinearity makes the flow ratio a ratio of segments, so the reflux is the position of "
-      + "Delta_D.  At minimum reflux a line through the difference point coincides with a tie line.",
+      + "Δ_D.  At minimum reflux a line through the difference point coincides with a tie line.",
   },
   {
     id: "overflow", steps: [9],
@@ -390,12 +390,10 @@ export const PONCHON_LIMITS: readonly LessonLimit[] = [
   {
     id: "latent-heats",
     title: "Heats of vaporisation of the pure components",
-    body: "At the pure ends the gap is 41.5 kJ/mol for water (373.1 K) and "
-      + "40.7 kJ/mol for ethanol (351.5 K); commonly tabulated latent heats "
-      + "at the normal boiling point are about 40.7 and 38.6 kJ/mol, so the "
-      + "engine's are about 2 % and 5 % higher.  The source of the difference "
-      + "has not been identified; the construction uses the engine's values as "
-      + "published.",
+    body: "At the pure ends the gap is the engine's heat of vaporisation (Example 1).  "
+      + "Commonly tabulated latent heats at the normal boiling point are about "
+      + "40.7 kJ/mol for water and 38.6 kJ/mol for ethanol; the engine's lie "
+      + "somewhat above them.  The construction uses the engine's values.",
   },
   {
     id: "partial-condenser",

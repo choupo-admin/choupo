@@ -451,7 +451,7 @@ export const FEED_STAGE_QUIZ: readonly QuizQuestion[] = [
     q: "Near the optimum feed stage of the recorded sweeps, what does feeding one stage away cost in reboiler duty, and what does feeding five stages away cost?",
     options: [
       "About the same: a few per cent for both",
-      "Under one per cent for one stage, of the order of ten per cent or more for five (the table of the last example)",
+      "Under one per cent for one stage, from several per cent to well over ten for five (the table of the last example)",
       "Nothing for either, since the specification is met",
       "Double for one stage and ten times for five",
     ],

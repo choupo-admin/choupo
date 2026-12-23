@@ -161,7 +161,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Energy in with the feed and the reboiler equals energy out with the products and the condenser.",
         eq: String.raw`F\,h_F + Q_R = D\,h_D + B\,h_B + \lvert Q_C\rvert` },
-      { step: "Eliminating the products' flows through the balances of step 1 expresses the difference of the "
+      { step: "Eliminating the products' flows through the mole balances expresses the difference of the "
         + "two duties through the feed and the product enthalpies.",
         eq: String.raw`Q_R - \lvert Q_C\rvert = D\,h_D + B\,h_B - F\,h_F` },
     ],
@@ -184,7 +184,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
     body: "A cut between two stages, closed by the condenser at the top or by the reboiler at the foot, "
       + "isolates a section of the column.  Above the feed the envelope includes the condenser and the "
       + "stages down to stage \\(j\\), and the feed is not inside it: the vapour rising from stage \\(j+1\\) "
-      + "is the reflux and the net flow \\(D\\) that leaves above it, and the component balance gives the "
+      + "is the liquid leaving stage \\(j\\) plus the net flow \\(D\\) that leaves above it, and the component balance gives the "
       + "composition of that vapour from the liquid on stage \\(j\\).  Below the feed the envelope that "
       + "includes the reboiler does the same.  Written for the light component the balance is the equation "
       + "of the {@operating-line|operating line}, which relates the composition of the vapour leaving a stage to that of the "
@@ -220,7 +220,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       toolLabel: "McCabe-Thiele",
       stepTitle: "Rectifying and stripping operating lines",
       body: "The chapter McCabe-Thiele draws the two operating lines of a binary column with the equilibrium "
-        + "curve and steps off the stages between them; the line of this step is its rectifying line.",
+        + "curve and steps off the stages between them; the line of this section is its rectifying line.",
     },
   },
   {
@@ -233,8 +233,8 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       + "condenser, a reboiler and no side draw leaves two {@degrees-of-freedom|degrees of freedom} once its number of stages and "
       + "its feed stage are chosen.  Any two independent quantities may be specified, for instance the "
       + "distillate flow and the reflux ratio, or the compositions of the two products, or a reboiler "
-      + "duty and the recovery of the light key.  Two quantities are not independent when a balance of "
-      + "step 1 ties them; three are then too many.  A specification of the distillate flow, its purity and "
+      + "duty and the recovery of the light key.  Two quantities are not independent when an "
+      + "overall balance ties them; three are then too many.  A specification of the distillate flow, its purity and "
       + "the purity of the bottoms is redundant: the component balance already relates the three, and values "
       + "chosen separately will not satisfy it.",
     formula: String.raw`N_\mathrm{free} = 2`,
@@ -242,7 +242,7 @@ export const SYSTEM_STEPS: readonly LessonStep[] = [
       { sym: "N_\\mathrm{free}", means: "Number of independent specifications left once the feed, the pressure, the number of stages and the feed stage are fixed.", unit: "-" },
     ],
     note: "The count is the page's, for the column drawn in the figure; a column with a second feed, a side "
-      + "draw, a partial condenser or a pump-around has more degrees of freedom, one for each added stream "
+      + "draw, a condenser that gives both a vapour and a liquid product, or a pump-around has more degrees of freedom, one for each added stream "
       + "or duty.  Whether the two chosen specifications can be met by the stages given is a separate "
       + "question, answered by the chapters that follow.",
   },
@@ -276,7 +276,7 @@ export interface ColumnVariant {
 
 export const COLUMN_VARIANTS: readonly ColumnVariant[] = [
   { id: "packed", variant: "Packed column, in place of trays",
-    changes: "The stage is replaced by a height of packing; the balances of steps 1 to 5 are unchanged, and the "
+    changes: "The stage is replaced by a height of packing; the balances of the sections above are unchanged, and the "
       + "count of stages becomes a height through the height equivalent to a theoretical plate.",
     chapters: ["equilibrium-or-rate-based"], where: "" },
   { id: "batch", variant: "Batch distillation",
@@ -292,7 +292,7 @@ export const COLUMN_VARIANTS: readonly ColumnVariant[] = [
       + "balance; the total moles are not conserved unless the stoichiometric coefficients sum to zero.",
     chapters: [], where: "The engine runs reactive columns; no chapter of this family treats them." },
   { id: "azeotropic", variant: "Azeotropic and extractive distillation",
-    changes: "The balances are those of step 1 with a solvent or entrainer as a second feed; the "
+    changes: "The balances are the overall ones with a solvent or entrainer as a second feed; the "
       + "composition reachable in either product is limited by an azeotrope or a distillation boundary.",
     chapters: ["residue-curves"], where: "" },
   { id: "vacuum", variant: "Vacuum and pressure columns",
@@ -300,7 +300,7 @@ export const COLUMN_VARIANTS: readonly ColumnVariant[] = [
       + "of the condenser and the heating medium of the reboiler, and it changes the relative volatility.",
     chapters: ["column-design"], where: "" },
   { id: "multi", variant: "Several feeds, side draws, partial condenser, pump-around",
-    changes: "One term for each stream or duty that crosses the boundary; the stage flows of step 5 are "
+    changes: "One term for each stream or duty that crosses the boundary; the stage flows of Example 5 are "
       + "derived by the page for one feed and two products only.",
     chapters: [], where: "No chapter of this family treats them; the engine runs them." },
   { id: "sequence", variant: "Columns in sequence or with recycle",
@@ -308,7 +308,7 @@ export const COLUMN_VARIANTS: readonly ColumnVariant[] = [
     chapters: ["column-network"], where: "" },
   { id: "absorber", variant: "Absorber and stripper",
     changes: "No condenser and no reboiler: a liquid feeds the head and a gas the foot, or the reverse; the "
-      + "balance of step 1 holds with two feeds and two products.",
+      + "overall balance holds with two feeds and two products.",
     chapters: [], where: "Belongs to the family Absorption and extraction." },
 ];
 
@@ -325,9 +325,9 @@ export const SYSTEM_LIMITS: readonly { id: string; title: string; body: string }
     id: "stage-flows-are-derived",
     title: "Stage flows derived by the page",
     body: "The engine of this case does not publish the liquid and vapour flows of each stage.  The page "
-      + "derives them from the two balances of step 5 applied to the compositions the engine solved, "
+      + "derives them from the two balances of the section on the operating line applied to the compositions the engine solved, "
       + "marked as the page's.  They are identities of the converged solution, not an assumption of "
-      + "constant molar overflow, and they are undefined where a cut is a pinch.",
+      + "constant molar overflow, and they are undefined where the two streams that pass at a cut have one composition.",
   },
   {
     id: "enthalpy-datum",
@@ -348,7 +348,7 @@ export const SYSTEM_LIMITS: readonly { id: string; title: string; body: string }
     id: "variants-classification",
     title: "The table of variants",
     body: "The division of the variants and the remark on what each changes are the page's, written from "
-      + "the balances and not from a cited classification; no source is recorded as read for the table.",
+      + "the balances and not from a cited classification.",
   },
   {
     id: "balances-not-design",

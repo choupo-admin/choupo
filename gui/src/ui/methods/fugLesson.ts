@@ -342,7 +342,7 @@ N_\mathrm{S} &= \frac{N}{1 + N_\mathrm{R}/N_\mathrm{S}} &\qquad N_\mathrm{R} &= 
       + "at the distillate composition and bubble point; the reboiler duty is the remainder "
       + "of the enthalpy balance over the column, with the feed at its declared state.  The vapour is priced at the bubble "
       + "temperature, not at its dew temperature: the sensible heat of the overhead between the two is left out of the "
-      + "condenser and falls on the reboiler, which closes the balance; the two coincide for a pure distillate.  "
+      + "condenser duty, and the reboiler duty, which closes the balance, is lower by the same amount; the two temperatures coincide for a pure distillate.  "
       + "Where the distillate contains a component whose critical temperature is below the "
       + "distillate's bubble point, a liquid distillate is unphysical; the engine then "
       + "reports a {@partial-condenser|partial condenser}, the distillate leaving as saturated vapour at its {@dew-point|dew "

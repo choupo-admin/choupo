@@ -298,6 +298,16 @@ const FX0 = 54, FX1 = 616, FY0 = 14, FY1 = 378;
 
 const ntuToX = (ntu: number) => FX0 + ((FX1 - FX0) * ntu) / NTU_MAX;
 const epsToY = (eps: number) => FY1 - (FY1 - FY0) * Math.min(1, Math.max(0, eps));
+/** Baseline of the C_r label at the right end of a counter-current curve: at the
+ *  curve, pushed down where the curves of small C_r meet near the top. */
+const crLabelY = (cr: number): number => {
+  let y = -Infinity;
+  for (const c of CR_FAMILY) {
+    y = Math.max(y + 9, epsToY(epsilonNtu("counter", NTU_MAX, c)) + 3);
+    if (c === cr) break;
+  }
+  return y;
+};
 
 /** One ε(NTU) polyline at fixed (config, C_r), NTU ∈ [0, NTU_MAX]. */
 function familyPath(config: ExchangerConfigId, Cr: number): string {
@@ -843,7 +853,7 @@ function SolvedView({ units, unit, onPick, kpis, match, profile, busy }: {
 
   return (
     <Stack gap="sm">
-      <OriginMark of={["engine", "page"]} note="the point, the profile, LMTD and Q: the witness solved in this browser (choupoSolve); the families and the cross-check: the closed forms evaluated on this page" />
+      <OriginMark of={["engine", "page"]} note="the point, the profile, LMTD and Q: the case solved in this browser (choupoSolve); the families and the cross-check: the closed forms evaluated on this page" />
       {/* The unit picker, the case's own three numbers, the cross-check chip. */}
       <Group gap="sm" wrap="wrap" align="center">
         <Group gap={4} wrap="nowrap" align="center">
@@ -946,11 +956,10 @@ function SolvedView({ units, unit, onPick, kpis, match, profile, busy }: {
           {/* C_r labels ride the counter-current family's right edge (the
               co-current / shell curves order the same way — see legend) */}
           {CR_FAMILY.map((cr) => (
-            <text key={`crlab${cr}`} x={FX1 + 3}
-              y={epsToY(epsilonNtu("counter", NTU_MAX, cr)) + 4}
-              fontSize={10} fill={INK}>{cr}</text>
+            <text key={`crlab${cr}`} x={FX1 + 3} y={crLabelY(cr)}
+              fontSize={9} fill={INK}>{cr}</text>
           ))}
-          <text x={FX1 + 3} y={FY0 + 2} fontSize={10} fill={INK}>C_r</text>
+          <text x={FX1 + 3} y={FY0 - 4} fontSize={10} fill={INK}>C_r</text>
           {/* the case's point, with guides to both axes */}
           <line x1={px} y1={py} x2={px} y2={FY1} stroke={POINT}
             strokeWidth={0.8} strokeDasharray="3 3" />
@@ -1016,6 +1025,9 @@ function ProfileSvg({ profile }: { profile: UnitProfile }): JSX.Element {
   const lo = tMin - pad, hi = tMax + pad;
   const xMax = Math.max(...pos, 1e-12);
 
+  const mid = Math.floor(pos.length / 2);
+  const coldFalls = (cold[cold.length - 1] ?? 0) <= (cold[0] ?? 0);
+
   const W = 300, H = 240, X0 = 44, X1 = 288, Y0 = 10, Y1 = 204;
   const toX = (p: number) => X0 + ((X1 - X0) * p) / xMax;
   const toY = (t: number) => Y1 - ((Y1 - Y0) * (t - lo)) / (hi - lo);
@@ -1040,13 +1052,15 @@ function ProfileSvg({ profile }: { profile: UnitProfile }): JSX.Element {
       ))}
       <polyline points={line(hot)} fill="none" stroke={HOT} strokeWidth={1.8} />
       <polyline points={line(cold)} fill="none" stroke={COLD} strokeWidth={1.8} />
-      <text x={X0 + 4} y={Y0 + 12} fontSize={10} fill={HOT}>T_hot</text>
-      <text x={X0 + 4} y={Y1 - 6} fontSize={10} fill={COLD}>T_cold</text>
+      {/* beside each line at mid-area, on the side the line leaves clear */}
+      <text x={toX(pos[mid] ?? 0) + 6} y={toY(hot[mid] ?? hi) - 6} fontSize={10} fill={HOT}>T_hot</text>
+      <text x={toX(pos[mid] ?? 0) + (coldFalls ? -6 : 6)} y={toY(cold[mid] ?? lo) + 13}
+        textAnchor={coldFalls ? "end" : "start"} fontSize={10} fill={COLD}>T_cold</text>
       <text x={(X0 + X1) / 2} y={H - 18} textAnchor="middle" fontSize={10} fill={INK}>
         position (fraction of area)
       </text>
-      <text x={12} y={(Y0 + Y1) / 2} textAnchor="middle" fontSize={10} fill={INK}
-        transform={`rotate(-90 12 ${(Y0 + Y1) / 2})`}>T (K)</text>
+      <text x={8} y={(Y0 + Y1) / 2} textAnchor="middle" fontSize={10} fill={INK}
+        transform={`rotate(-90 8 ${(Y0 + Y1) / 2})`}>T (K)</text>
     </svg>
   );
 }

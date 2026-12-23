@@ -421,7 +421,7 @@ export function FeedStageTool(): JSX.Element {
         <Table withTableBorder withColumnBorders fz="xs" data-feed-stage-table="curve">
           <Table.Thead><Table.Tr>
             <Table.Th>feed stage</Table.Th><Table.Th>R</Table.Th><Table.Th>D [kmol/h]</Table.Th>
-            <Table.Th>x_D reached</Table.Th><Table.Th>x_B reached</Table.Th>
+            <Table.Th>x_D reached</Table.Th><Table.Th>heavy key in the bottoms reached</Table.Th>
             <Table.Th>Q_reb [kW]</Table.Th><Table.Th>above the least duty</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -601,10 +601,10 @@ export function FeedStageTool(): JSX.Element {
       arithmetic="rectifying line y = R/(R+1) x + x_D/(R+1); stripping line y = (L'/V') x − (B/V') x_B with L' = R D + q F, V' = L' − B; q = (V' + B − R D)/F; F = D + B; z = (D x_D + B x_B)/F"
       originNote="stage compositions, purities and flows: the engine's simultaneous column, solved once per feed stage; operating lines, q-line and staircase: the page's, on the engine's values">
       <Box style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))" }}>
-        {live ? <ChartBox spec={xySpec(live)} height={360} />
-          : <Box style={{ height: 360 }} data-feed-stage-chart="">{waiting}</Box>}
-        {liveRuns.length > 0 ? <ChartBox spec={sweepSpec(liveRuns, nfLive, ruleStage)} height={360} />
-          : <Box style={{ height: 360 }} data-feed-stage-chart="" />}
+        {live ? <ChartBox spec={xySpec(live)} height={560} />
+          : <Box style={{ height: 560 }} data-feed-stage-chart="">{waiting}</Box>}
+        {liveRuns.length > 0 ? <ChartBox spec={sweepSpec(liveRuns, nfLive, ruleStage)} height={560} />
+          : <Box style={{ height: 560 }} data-feed-stage-chart="" />}
       </Box>
       <Box style={{ display: "grid", gap: 14, gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))" }}>
         <KnobSlider knob={feedKnob(knobs.nStages)} value={nfLive} onChange={setNfLiveAsked} />
