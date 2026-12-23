@@ -345,7 +345,7 @@ C^\gamma &= \tfrac{3}{2}C^\phi
       + "of exactly 1; its place in the two tracks is being settled. A concentrated mixture such as LiBr-water or "
       + "NaOH-water calls for a formulation written for that mixture alone. The engine is to find it from the set of "
       + "components; today a case names it, as OlssonNaOH for NaOH-water.\n\n"
-      + "How far the two tracks disagree on one solution is the last chapter of this section, \"Pitzer and eNRTL on the same solution\".",
+      + "How far the two tracks disagree on one solution is the next chapter of this section, \"Two tracks on one solution: Pitzer and eNRTL\".",
     note: "In the engine: the declarations are activityModel pitzerHMW, davies or edwardsPitzer on a speciated solution, and "
       + "eNRTL or OlssonNaOH in the aqueous block of a package; the salt mixture is treated in the chapter "
       + "\"Salt mixtures\", the acid gases in the sour-water chapter, a refit in the operation electrolyteFit.",

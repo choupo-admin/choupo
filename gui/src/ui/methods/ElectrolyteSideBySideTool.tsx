@@ -14,7 +14,7 @@
 
 
 /*---------------------------------------------------------------------------*\
-  ElectrolyteSideBySideTool -- "Two tracks on one solution", the last chapter
+  ElectrolyteSideBySideTool -- "Two tracks on one solution", the third chapter
   of the section "Electrolyte activity models" (C704; rewritten for C1047).
 
   THE TASK: see what the two tracks of the engine, Pitzer and eNRTL, give for

@@ -10353,12 +10353,15 @@ differences are the page's declared arithmetic.
 \emph{ion}}\label{ch:enrtl}
 
 \begin{whatyoulllearn}
-Pitzer's $\phi(I)$ (\S\ref{ch:electrolytes}) gives the deviation of the
-\emph{solvent} --- the osmotic pressure that throttles an RO membrane.
-But an evaporator, a crystalliser, or a drowning-out precipitator needs
-the deviation of the \emph{salt}: the mean ionic activity coefficient
-$\gamma_\pm$, which fixes the boiling-point rise and the supersaturation
-ratio.  This chapter derives the \emph{electrolyte-NRTL} (eNRTL) model
+Choupo prices an electrolyte solution on one of two tracks.  A natural or
+process water near 25\,\textdegree C, where the question is scaling, osmotic
+pressure or pH, runs on Pitzer's equations (\S\ref{ch:electrolytes}), a
+set of ion pairs that is kept frozen.  Everything else runs on the model of
+this chapter, the one that grows with the data: a concentrated salt in an
+evaporator or a crystalliser, a second solvent, a drowning-out
+precipitator.  Both give the water activity and the mean ionic activity
+coefficient $\gamma_\pm$ from one excess Gibbs energy; they differ in what
+their records cover (Section~\ref{sec:electrolyte-two-tracks}).  This chapter derives the \emph{electrolyte-NRTL} (eNRTL) model
 of Chen, Song and Evans~\cite{ChenSongEvans1982,ChenEvans1986}, the
 natural extension of the molecular NRTL of \S\ref{ch:activity} to a
 solution of ions.  Its premise is a clean

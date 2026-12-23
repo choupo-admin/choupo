@@ -38,9 +38,9 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
 import { describe, expect, it } from "vitest";
 
-import { EM_SALTS, deviation, emPackageCaseFiles, readPackageRun, saltById } from "../src/case/electrolyteModels.js";
+import { EM_SALTS, deviation, emPackageCaseFiles, readPackageRun } from "../src/case/electrolyteModels.js";
 import {
-  ES_FAMILIES, ES_T_25, diffPct, ionActivityCaseFiles, pointAt, readCurve, type EsRun,
+  ES_FAMILIES, ES_T_25, ionActivityCaseFiles, pointAt, readCurve, type EsRun,
 } from "../src/case/electrolyteSection.js";
 import { measuredTable } from "../src/ui/methods/electrolyteModelsData.js";
 import { EM_STEPS } from "../src/ui/methods/electrolyteModelsLesson.js";
@@ -48,7 +48,7 @@ import { ElectrolyteParameterSetsTool } from "../src/ui/methods/ElectrolyteParam
 import { ElectrolyteSideBySideTool } from "../src/ui/methods/ElectrolyteSideBySideTool.js";
 import { ElectrolyteTemperatureTool } from "../src/ui/methods/ElectrolyteTemperatureTool.js";
 import { solubility, type GypRun } from "../src/ui/methods/electrolyteParameterSetsData.js";
-import { TRACKS, expectedValue, saltOf, trackDeviation, valueAt } from "../src/ui/methods/electrolyteSideBySideData.js";
+import { TRACKS, saltOf, trackDeviation, valueAt } from "../src/ui/methods/electrolyteSideBySideData.js";
 import { gypsumRow, pitzerPairCounts, windowGamma } from "../src/ui/methods/electrolyteTemperatureData.js";
 import { runNativeProps } from "./nativeProps.js";
 
@@ -69,7 +69,6 @@ const PAGES = {
   temperature: render(ElectrolyteTemperatureTool, FX.temp),
   sideBySide: render(ElectrolyteSideBySideTool, FX.sbs),
 };
-const signed = (x: number, d: number): string => `${x >= 0 ? "+" : "-"}${Math.abs(x).toFixed(d)}`;
 
 describe("one number: the Pitzer coefficient of CaCl2 at 1 mol/kg and 25 C", () => {
   it("the Pitzer gamma of CaCl2 at 1 mol/kg and 25 C is the same four digits in chapters 4 and 5", () => {

@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 368,
-  "linkCount": 1647,
+  "linkCount": 1648,
   "chapterCount": 176,
   "concepts": [
     {
@@ -5487,6 +5487,10 @@
         },
         {
           "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-models",
           "marks": 1
         },
         {
@@ -15071,6 +15075,10 @@
         {
           "concept": "chemical-potential",
           "in": "Osmotic pressure"
+        },
+        {
+          "concept": "ph",
+          "in": "Two tracks and the choice of a model"
         },
         {
           "concept": "partial-molar-property",
