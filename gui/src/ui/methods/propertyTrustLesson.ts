@@ -67,7 +67,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
       + "one fact twice, and the two statements agree when the {@residual|residual} \\(r\\) vanishes.  The identity is the "
       + "definition of \\(T_{\\mathrm{b}}\\), so no second database and no measurement enters; the record is "
       + "examined against itself.  A non-zero \\(r\\) shows that one of the two statements is wrong and does not "
-      + "show which.  The table marks a rung in bold when \\(|r|\\) exceeds 2 per cent, a convention of this "
+      + "show which.  The table marks a row in bold when \\(|r|\\) exceeds 2 per cent, a convention of this "
       + "chapter: the uncertainty of a vapour-pressure correlation is a property of each record, and a residual "
       + "is to be judged against that uncertainty.",
     formula: String.raw`P_{\mathrm{sat}}(T_{\mathrm{b}}) = P_{\mathrm{atm}} \qquad r = \frac{P_{\mathrm{sat}}(T_{\mathrm{b}})}{P_{\mathrm{atm}}} - 1`,
@@ -124,7 +124,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
       + "own documentation gives an accuracy of a few per cent for non-polar and slightly polar species, "
       + "degrading for strongly polar, hydrogen-bonding and associating compounds.  The engine's evaluation does "
       + "not read the record's \\(T_{\\mathrm{b}}\\): the record's declared boiling point and the correlation are "
-      + "two independent statements, and the rung is the test that compares them.",
+      + "two independent statements, and the table is the test that compares them.",
     formula: String.raw`\ln\frac{P_{\mathrm{sat}}}{P_{c}} = \frac{f_0(\tau) + \omega\,f_1(\tau) + \omega^{2} f_2(\tau)}{T_{r}} \qquad T_{r} = \frac{T}{T_{c}} \qquad \tau = 1 - T_{r}`,
     where: [
       { sym: "P_{c}", means: "critical pressure", unit: "Pa" },
@@ -154,7 +154,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
       + "vapour and of the saturated liquid and a Poynting correction; the engine's leg omits them, and the "
       + "approximation is the better the lower the pressure.  The vapour pressure \\(P_i^{\\mathrm{sat}}(T)\\) is "
       + "the record's own correlation at the measured temperature of the point, so an error of the "
-      + "correlation of section 1 enters every \\(\\gamma_i\\) of the set.  The pure ends \\(x_1 = 0\\) and "
+      + "vapour-pressure record enters every \\(\\gamma_i\\) of the set.  The pure ends \\(x_1 = 0\\) and "
       + "\\(x_1 = 1\\) give 0/0 and are left out.  The infinite-dilution values the engine reports are "
       + "the coefficients of the most dilute measured point, a proxy for the limit.",
     formula: String.raw`\gamma_i = \frac{y_i\,P}{x_i\,P_i^{\mathrm{sat}}(T)}`,
@@ -212,7 +212,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
     defines: [
       { id: "herington-area-test", name: "Herington's area test", terms: ["Herington's area test", "area test of Herington", "area test"] },
     ],
-    body: "Integrating the result of section 5 over the whole composition range, with \\(g^E = 0\\) at both "
+    body: "Integrating the Gibbs-Duhem relation over the whole composition range, with \\(g^E = 0\\) at both "
       + "pure ends, gives the area test: \\(\\int_0^1 \\ln(\\gamma_1/\\gamma_2)\\,\\mathrm{d}x_1 = 0\\), so the "
       + "area of \\(\\ln(\\gamma_1/\\gamma_2)\\) above zero and below zero are equal for an isothermal set.  "
       + "Herington's statistic \\(D\\) is the net area as a percentage of the total area; for an isobaric set "
@@ -245,7 +245,7 @@ export const TRUST_STEPS: readonly LessonStep[] = [
       + "its validity window, and a value outside it is returned with an announcement.  An estimate is "
       + "labelled at the value (origin predictive, the estimate and unreviewed marks), so that provenance "
       + "travels with the number.  The test suite checks that an {@antoine-equation|Antoine} record that declares both a "
-      + "boiling point and its coefficients closes the identity of section 1 within 3 per cent, and the "
+      + "boiling point and its coefficients closes the boiling-point identity within 3 per cent, and the "
       + "records that do not are pinned by name so that the list cannot grow unseen.  That check reads "
       + "Antoine records only, and it passes a record whose residual lies inside the 3 per cent band: the "
       + "retired water set of Example 3, at 2.6 per cent, was inside it.  The ladder of the table is the "

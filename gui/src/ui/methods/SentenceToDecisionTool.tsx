@@ -145,7 +145,7 @@ export function ResidualFigure({ fit, held, against, title }: {
             </g>
           );
         })}
-        <g transform={`translate(${W - 190} ${T + 4})`}>
+        <g transform={`translate(${W - 200} 10)`}>
           <circle cx={6} cy={0} r={3} fill={fitInk} fillOpacity={0.55} stroke={fitInk} />
           <text x={16} y={4} fontSize={10} fill="currentColor">fitted points</text>
           <path d="M96 -5 L101 0 L96 5 L91 0 Z" fill="none" stroke={heldInk} strokeWidth={1.6} />
@@ -179,7 +179,7 @@ export function CoverageFigure(): JSX.Element {
         {isobars.map((p) => <circle key={p} cx={X(p)} cy={86} r={3.5} fill={fitInk} fillOpacity={0.6} stroke={fitInk} />)}
         <text x={L} y={104} fontSize={10} fill="currentColor">fitted isobars</text>
         <path d={`M${X(heldP)} 108 l6 8 l-6 8 l-6 -8 Z`} fill="none" stroke={heldInk} strokeWidth={1.8} />
-        <text x={X(heldP) - 10} y={138} fontSize={10} textAnchor="end" fill="currentColor">held-out series</text>
+        <text x={X(heldP) - 10} y={120} fontSize={10} textAnchor="end" fill="currentColor">held-out series</text>
         <line x1={L} y1={H - 2} x2={W - R} y2={H - 2} stroke={DIM} />
         {[0, 20, 40, 60, 80, 100].map((v) => (
           <text key={v} x={X(v)} y={H - 6} fontSize={10} textAnchor="middle" fill="currentColor" dy={-4}>{v}</text>
@@ -325,7 +325,7 @@ function CodeExcerpt({ text, from, to }: { text: string; from: number; to: numbe
 
 function RunNote({ busy, err }: { busy: boolean; err: string | null }): JSX.Element {
   if (busy) return <Group gap={6}><Loader size="xs" /><Text size="sm">Running the shipped case in the browser…</Text></Group>;
-  if (err) return <Alert color="red" variant="light" title="The engine could not be run here">{err}  The numbers of the golden are the engine&apos;s; only the per-point residuals need the run.</Alert>;
+  if (err) return <Alert color="red" variant="light" title="The engine could not be run here">{err}  The stored results of the case are the engine&apos;s; only the per-point residuals need the run.</Alert>;
   return <Text size="sm" c="dimmed">The per-point residuals appear when the shipped case has run in the browser.</Text>;
 }
 
@@ -351,7 +351,7 @@ export function FitExample({ tables, busy, err }: { tables: EngineTables | null;
         <Text span ff="monospace" size="sm">{rec.fingerprint}</Text>.
       </Text>
       <Text size="sm" fw={600}>Result</Text>
-      <OriginMark of={["engine", "reference"]} note={`the golden (${GOLDEN_FILE}) and the catalogue record (${RECORD_FILE}) the fit became`} />
+      <OriginMark of={["engine", "reference"]} note={`the stored results of the case (${GOLDEN_FILE}) and the catalogue record (${RECORD_FILE}) the fit became`} />
       <PanTable>
         <Table.Tbody>
           <Table.Tr><Table.Td>b_ij, b_ji, K</Table.Td><Table.Td data-fit-b="">{f(rec.b_ij)} and {f(rec.b_ji)}</Table.Td></Table.Tr>
@@ -363,7 +363,7 @@ export function FitExample({ tables, busy, err }: { tables: EngineTables | null;
       </PanTable>
       <OriginMark of="page"
         arithmetic={`expected per degree of freedom for an exact model: 1/k_c² = 1/${f(kc, 2)}² = ${f(expected, 3)}; observed ${f(g("chi2_reduced"), 3)}; ratio ${f(g("chi2_reduced") / expected, 1)}`}
-        note={`k_c = ${f(kc, 2)}, the normal 95 % point (the golden's t_crit95), applied to the stated level of ${FIT_SERIES.uncertaintyLevel} %`} />
+        note={`k_c = ${f(kc, 2)}, the normal 95 % point (t_crit95 in the stored results), applied to the stated level of ${FIT_SERIES.uncertaintyLevel} %`} />
       <Text size="sm" data-chi2="">
         The engine weights by 1/U, so its sum of squares per degree of freedom is expected at {f(expected, 3)} for an exact model;
         the observed {f(g("chi2_reduced"), 2)} is {f(g("chi2_reduced") / expected, 1)} times that value.  The misfit of the fitted points
@@ -538,7 +538,9 @@ export function CoverageExample({ tables }: { tables: EngineTables | null }): JS
         </li>
         <li>
           <b>Validated is not best.</b> On the same held-out points the predictive UNIFAC model errs {f(unifacK, 3)} K and the
-          fitted pair {f(nrtlK, 3)} K.  Both statements hold.
+          fitted pair {f(nrtlK, 3)} K.  Both numbers are read by linear interpolation from curves tabulated every 0.01
+          in x, so the second differs slightly from the {f(golden("fit_nrtl", "aad_heldout_K"), 3)} K of the
+          held-out test.  Both statements hold.
         </li>
         {held && (
           <li data-worst-note="">
@@ -647,7 +649,7 @@ export function SentenceToDecisionTool({ injected }: { injected?: EngineTables }
           Methanol (1) and water (2): held-out error {f(golden("fit_nrtl", "aad_heldout_K"), 3)} K,{" "}
           {f(golden("fit_nrtl", "aad_heldout_pct"), 3)} % of the measured temperature, against a band of {f(rec.maxAAD_pct, 2)} %: {rec.verdict}.
         </Text>
-        <OriginMark of={["engine", "reference"]} note={`the golden of the case (${GOLDEN_FILE}) and the record its fit became`} />
+        <OriginMark of={["engine", "reference"]} note={`the stored results of the case (${GOLDEN_FILE}) and the record its fit became`} />
       </Group>
     ),
     steps: SD_STEPS, quiz: SD_QUIZ, limits: SD_LIMITS,

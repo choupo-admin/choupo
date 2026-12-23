@@ -88,7 +88,7 @@ export const OVERPRESSURE_SOURCES: readonly OverpressureSource[] = [
       + "fluids.safety_valve (MIT licence)",
     used: "read in full: the API 520 equations as implemented, the "
       + "standard's Examples 1, 2 and 5 that the implementation reproduces "
-      + "(3699 mm2, 4248 mm2, 3066 mm2) -- the test reproduces them too -- "
+      + "(3699 mm2, 4248 mm2, 3066 mm2), "
       + "and the API STD 526 orifice letters, of which this chapter names only "
       + "the largest." },
   { id: "api521",
@@ -265,7 +265,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
         + "relieving temperature", unit: "J/kg" },
     ],
     note: "The latent heat of Example 3 is the engine's: the acetone "
-      + "witness's propertyPoint asks for Hvap_acetone at the boiling "
+      + "case's propertyPoint asks for Hvap_acetone at the boiling "
       + "temperature it finds at the relieving pressure.  That key is "
       + "Component::Hvap_latent (src/thermo/Component.cpp), the "
       + "record's HvapTb carried to T by the Watson correlation, to the real "
@@ -448,8 +448,8 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "equation is the isentropic ideal-gas nozzle, with Z carried as a "
       + "correction and a discharge coefficient for the real valve.  The "
       + "constant 0.03948 is not data: it is the unit bookkeeping of kg/h, "
-      + "kPa, mm2 and kg/kmol, as the last derivation step shows, and the "
-      + "test recomputes it.  The fluid properties come from the engine: "
+      + "kPa, mm2 and kg/kmol, as the last derivation step "
+      + "shows.  The fluid properties come from the engine: "
       + "Z from the SRK vapour root and k as Cp_ig/(Cp_ig - R), the "
       + "ideal-gas ratio the equation is derived with "
       + "(the ratio of specific heats in src/propertyOps/PropertyPoint.cpp).",
@@ -596,8 +596,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "flash, and StorageFlash's, saturated at 1 atm itself, leaves at its "
       + "own vapour pressure with the vena contracta below it.  Their "
       + "published areas -- the LetdownHP and StorageFlash valves' governing "
-      + "ones among them -- rest on the hypothesis this step names.  Named "
-      + "here, not yet fixed in the engine.",
+      + "ones among them -- rest on the hypothesis this section names.",
   },
   {
     n: 11,
@@ -706,7 +705,7 @@ export const OVERPRESSURE_STEPS: readonly LessonStep[] = [
       + "method API 520 Part I builds its two-phase sizing on.  Its "
       + "equations are not in this chapter: neither Leung's papers nor the "
       + "standard's annex could be read for it, and a correlation copied "
-      + "from memory is the false source this project refuses to publish.",
+      + "from memory is not a source.",
     formula: String.raw`W = \frac{\dot Q_\mathrm{r}}{x\, \lambda}`,
     where: [
       { sym: "\\dot Q_\\mathrm{r}", means: "the power the runaway releases at the "
@@ -826,7 +825,7 @@ export const OVERPRESSURE_LIMITS: readonly LessonLimit[] = [
   { id: "records",
     title: "Component records",
     body: "Acetone, N2, H2, NH3 and Ar carry no reviewStatus, and the engine "
-      + "announces that on every run of the two witnesses; the loop gas runs SRK "
+      + "announces that on every run of the two cases; the loop gas runs SRK "
       + "with every kij = 0, also announced." },
 ];
 

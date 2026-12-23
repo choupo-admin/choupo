@@ -308,9 +308,9 @@ export const widening = (t95: number): number => t95 / COVERAGE_95 - 1;
 export const fdStepOf = (value: number, fdStep: number): number =>
   fdStep * Math.max(Math.abs(value), 1);
 
-/** The mean held-out temperature, from the two deviations the run publishes. */
-export const meanHeldOutT = (aadPct: number, aadK: number): number =>
-  100 * aadK / aadPct;
+/** The mean measured temperature of the held-out rows (1-based) of the dataset. */
+export const meanHeldOutT = (rows: readonly DataRow[], held: readonly number[]): number =>
+  held.reduce((s, k) => s + (rows[k - 1]?.T ?? NaN), 0) / held.length;
 
 /** The acceptance band in kelvin, at the mean held-out temperature. */
 export const bandInKelvin = (bandPct: number, meanT: number): number =>

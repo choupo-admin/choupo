@@ -106,7 +106,7 @@ export const EQUATIONS_STEPS: readonly LessonStep[] = [
         eq: String.raw`F(x_k) + F'(x_k)\,\Delta x_k = 0 \;\Rightarrow\; \Delta x_k = -\frac{F(x_k)}{F'(x_k)}` },
     ],
     note: "The estimate that starts the routine is chosen by the routine (a weighted boiling point in the example); "
-      + "the page returns to it in step 6.",
+      + "the section on the initial estimate returns to it.",
   },
   {
     n: 3,
@@ -122,7 +122,7 @@ export const EQUATIONS_STEPS: readonly LessonStep[] = [
       + "equations as \\(x = G(x)\\), evaluates \\(G\\) at the current estimate and takes the result as the next one: the "
       + "recycle loop is its natural form, because the units of the loop, run once from a guessed {@tear-stream|tear stream}, "
       + "return the tear stream they imply.  The residual of the loop is \\(G(x) - x\\).  Newton's method "
-      + "uses the slope of the residual: for one unknown the tangent of step 2, for \\(n\\) unknowns the linear "
+      + "uses the slope of the residual: for one unknown the tangent of the previous section, for \\(n\\) unknowns the linear "
       + "system \\(J\\,\\Delta x = -F\\) with the {@jacobian|Jacobian matrix} of the residuals, solved at every iteration.  The "
       + "engine runs the same flowsheet under both families: Newton on the six unknowns of the tear stream "
       + "(the vector form), and direct substitution or Wegstein's acceleration (the fixed-point forms).  The three "
@@ -156,8 +156,8 @@ export const EQUATIONS_STEPS: readonly LessonStep[] = [
       + "per iteration, so each iteration adds a fixed number of correct digits; with \\(p = 2\\) the number of correct "
       + "digits doubles.  Three successive errors give the order without knowing the answer, since the answer "
       + "cancels in the ratio of logarithms.  Where the residual is proportional to the error near the answer, the "
-      + "residuals can replace the errors.  The scalar Newton table of step 2 gives an order near two; the "
-      + "direct-substitution run of step 3 gives a constant ratio between successive residual norms and an order near "
+      + "residuals can replace the errors.  The scalar Newton table of the bubble point gives an order near two; the "
+      + "direct-substitution run of the recycle loop gives a constant ratio between successive residual norms and an order near "
       + "one.  The numbers are the page's arithmetic on the engine's tables.",
     formula: String.raw`p_k = \frac{\ln\!\left(e_{k+1}/e_k\right)}{\ln\!\left(e_k/e_{k-1}\right)}`,
     where: [
@@ -312,7 +312,7 @@ export const EQUATIONS_LIMITS: readonly { id: string; title: string; body: strin
   {
     id: "in-sample",
     title: "A published value may be an output of a fit",
-    body: "The comparison of step 7 uses a constant published from measurements; the other rows of the same case "
+    body: "The comparison of Example 7 uses a constant published from measurements; the other rows of the same case "
       + "are the outputs of the paper's own model.  The anchor rows record which is which, and a row from a model "
       + "tests the implementation only.",
   },
@@ -343,7 +343,7 @@ export const EQUATIONS_PROBLEMS: readonly EquationsProblem[] = [
     n: 1, title: "Three Newton steps by hand",
     statement: `The residual \\(F(x) = x^3 - ${P.cubic.a}x - ${P.cubic.b}\\) vanishes at one real value of \\(x\\).  Starting from `
       + `\\(x_0 = ${P.cubic.x0}\\), take three Newton steps and tabulate the estimate, the residual and the correction.  `
-      + "Estimate the order of convergence from the last three residuals and state the number of correct digits gained "
+      + "Estimate the order of convergence from the errors of the successive estimates, taking the converged root as the answer, and state the number of correct digits gained "
       + "by each step.",
   },
   {

@@ -39,6 +39,7 @@ import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import { ChapterRefs } from "./ChapterRefs.js";
+import { TexText } from "./lessonStep.js";
 import { WEGSTEIN_OVERRIDES } from "./tearMath.js";
 import {
   EQUATIONS_LIMITS, EQUATIONS_OPENING, EQUATIONS_PROBLEM, EQUATIONS_PROBLEMS, EQUATIONS_STEPS, EQUATIONS_VARIANTS,
@@ -91,7 +92,7 @@ export function ConvergenceFigure({ f }: { f: EquationsFacts | null }): JSX.Elem
   const all = traces.flatMap((t) => t.pts.map((p) => p.v));
   const lo = all.length ? Math.floor(Math.log10(Math.min(...all))) : -12, hi = all.length ? Math.ceil(Math.log10(Math.max(...all))) : 1;
   const maxIt = Math.max(4, ...traces.flatMap((t) => t.pts.map((p) => p.it)));
-  const W = 700, H = 300, L = 56, R = 190, T = 14, B = 40;
+  const W = 750, H = 300, L = 56, R = 240, T = 14, B = 40;
   const X = (it: number): number => L + (it / maxIt) * (W - L - R);
   const Y = (v: number): number => T + ((hi - Math.log10(v)) / Math.max(1, hi - lo)) * (H - T - B);
   const ticks: number[] = [];
@@ -261,7 +262,7 @@ function AnchorCard({ f }: { f: EquationsFacts | null }): JSX.Element {
     <Box p="xs" style={CARD} data-card="anchor">
       <Title order={5}>Example 7. A result against a published value (recorded rows of {ANCHOR_CASE.replace("tutorials/", "")})</Title>
       <OriginMark of="engine" run={{ mode: "recorded", case: ANCHOR_CASE.replace("tutorials/", ""), commit: "2d3445dcf6" } as EngineRun}
-        note="the engine's value is the golden row and the published value and tolerance are the anchor row of the case's expected file" />
+        note="the engine's value, the published value and the tolerance are the stored results of the case" />
       <OriginMark of="page" arithmetic="(engine − published) / published; its size in units of the declared tolerance" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="anchor">{HEAD}<Table.Tbody>
@@ -287,7 +288,7 @@ function VariantsTable(): JSX.Element {
             {EQUATIONS_VARIANTS.map((v) => (
               <Table.Tr key={v.id} data-variant={v.id}>
                 <Table.Td style={{ verticalAlign: "top" }}>{v.variant}</Table.Td>
-                <Table.Td style={{ verticalAlign: "top" }}>{v.changes}</Table.Td>
+                <Table.Td style={{ verticalAlign: "top" }}><TexText text={v.changes} /></Table.Td>
                 <Table.Td style={{ verticalAlign: "top" }}><ChapterRefs refs={v.chapters.map((id) => ({ id }))} otherwise={v.where} /></Table.Td>
               </Table.Tr>
             ))}
@@ -329,7 +330,7 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
       lines: [
         `Difference: ${f1(m.diff)} kPa, that is ${g3(m.z)} uncertainties: ${Math.abs(m.z) < 2 ? "inside" : "outside"} two uncertainties.`,
         `The uncertainty of the pressure corresponds to ${g3(m.uT)} K of temperature at the slope of ${EQUATIONS_PROBLEM.meas.slope} kPa/K.`,
-        `The tolerance of ${EQUATIONS_PROBLEM.meas.tolT} K is ${ex(m.ratio, 1)} times smaller than that: iterations beyond a tolerance near a hundredth of a kelvin add digits that no measurement supports.`,
+        `The tolerance of ${EQUATIONS_PROBLEM.meas.tolT} K is about ${Math.round(m.ratio / 1000) * 1000} times smaller than that: iterations beyond a tolerance near a hundredth of a kelvin add digits that no measurement supports.`,
       ],
       error: "Reading a small residual as a small error against the data: the residual measures the equations, the uncertainty measures the data.",
     },
@@ -347,7 +348,7 @@ function Problems(): JSX.Element {
       {EQUATIONS_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
           <Title order={5}>Problem {p.n}. {p.title}</Title>
-          <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
+          <Text size="sm" mt={4} data-problem-statement=""><TexText text={p.statement} /></Text>
           <details data-problem-solution="" style={{ marginTop: 6 }}>
             <summary style={{ cursor: "pointer", fontSize: "var(--mantine-font-size-sm)" }}>Worked solution</summary>
             <Stack gap={2} mt={4}>
