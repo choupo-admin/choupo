@@ -2509,8 +2509,10 @@ The Debye--H\"uckel limiting law is derived and set beside Davies, Pitzer and eN
 25~\textdegree C.  Each model is run by \code{choupoProps} (Pitzer and eNRTL through the package a unit declares, Davies through the
 speciation solver) and compared with the critically evaluated tables of Hamer and Wu, Goldberg and Nuttall, and Goldberg; the in-sample
 comparisons are marked.  Davies' and Pitzer's equations are also evaluated by hand from the catalogue record, beside the engine.  The
-deviation becomes an osmotic pressure, the model a solution's composition calls for is stated, and a pair the catalogue lacks (MgSO$_4$
-under eNRTL) is shown refused by name.  Eight problems, three of them numerical.
+deviation becomes an osmotic pressure.  The choice is between two tracks: waters near 25~\textdegree C (scaling, osmotic pressure, pH) on
+Pitzer, with Davies as the dilute end, and the broad spectrum (another solvent, one concentrated salt, heats, other temperatures) on eNRTL, whose
+records hold at 298.15\,K today.  Volatile weak electrolytes take Edwards--Pitzer, and a concentrated mixture such as LiBr--water or NaOH--water a
+formulation of its own, which today a case names.  A pair the catalogue lacks (MgSO$_4$ under eNRTL) is shown refused by name.  Eight problems, three of them numerical.
 \declaredanchor{ch:electrolytes}
 
 \subsection*{Parameter sets and solubility \quad(\code{tool=electrolyte-parameter-sets})}\label{sec:edu-electrolyte-parameter-sets}
@@ -2526,8 +2528,8 @@ solubility is the page's one subtraction, the total offered less the amount the 
 quoted under the bars (the pair record that declares no complexes, the complexes left out, the constant the saturation index is on, Davies's
 trust note), the declarations of the sulfate records and the two constants of gypsum are read from the catalogue files as text, and a section
 states that no measured solubility of gypsum is in the tree (backlog C712), so that the curves are judged on what logic proves and not on a
-measurement; the Bromley curve of gypsum is left out because the engine counts that association twice on the engineering family (backlog
-C710).  Two open problems close the chapter, each on a NaCl molality (1.5 and 5 mol/kg) that appears nowhere else on the page, with the worked
+measurement; the set is the closed one for waters near 25~\textdegree C, and a case that needs other parameters refits them to its own data and carries the
+records.  Two open problems close the chapter, each on a NaCl molality (1.5 and 5 mol/kg) that appears nowhere else on the page, with the worked
 solution apart from the statement; their numbers are held by a test against the recorded native runs.
 \declaredanchor{sec:pitzer-set-complexes}
 \subsection*{Temperature dependence of electrolyte models \quad(\code{tool=electrolyte-temperature})}\label{sec:edu-electrolyte-temperature}
@@ -2537,17 +2539,19 @@ dependence of an electrolyte model comes from.  For an activity coefficient it i
 solution of the solid, $\mathrm{d}\ln K_{sp}/\mathrm{d}T=\Delta H^\circ/(RT^2)$.  The chapter shows five things, each from the engine.
 The catalogue counts, read from the files of \code{data/standards/parameters/Pitzer/pairs} when the page is built and typed nowhere: how many
 Pitzer pair records exist, how many carry linear slopes, a series or the printed Silvester--Pitzer functions, how many declare the span of
-their data.  The one measured anchor of the temperature chapter: nine \code{ionActivity} operations (Pitzer-HMW, Bromley, Meissner at 40, 60 and
+their data.  The one measured anchor of the temperature chapter: three \code{ionActivity} operations (Pitzer-HMW at 40, 60 and
 80~\textdegree C) scored by the engine's \code{gamma\_AAD\_pct} against the activity coefficients of KCl derived by Snipes, Manly and Ensor
-(1975, Table V) from measured heats of dilution, where the model fitted best at 25~\textdegree C is the worst at 80~\textdegree C because its record carries
-linear slopes without a declared span (backlog item C711), and the engine says nothing about it.  A pair used outside its window, with
-the engine's own validity sentence and the difference of Bromley from Pitzer-HMW over temperature, the part beyond the declared span shaded.
+(1975, Table V) from measured heats of dilution.  The record is fitted at 25~\textdegree C, and its deviation grows with temperature because it carries
+linear slopes; it declares no span (backlog item C711), so the engine takes a default window of 0 to 300~\textdegree C and prints no sentence.  A pair used outside
+its window: the activity coefficient of one salt over temperature, the part beyond the declared span shaded, with the engine's own validity
+sentence and the molality up to which the slopes of the record were fitted.  One paragraph puts the same question to the broad-spectrum track: the eNRTL
+records of the standards hold at 25~\textdegree C today, and the reach in temperature comes with records fitted in temperature.
 Gypsum and anhydrite from 10 to 150~\textdegree C on Pitzer-HMW, where the change of stable solid between 40 and 60~\textdegree C and the fall of
 solubility come from the constants $K(T)$ of the two solids while the engine states that the Ca--SO$_4$ coefficients stay at their
 25~\textdegree C values; the solubility is the page's arithmetic, the total minus the precipitated amount.  Two open problems close the chapter,
 each on a state that appears nowhere else on the page, the worked solution apart from the statement; their numbers are held by a test against
 the recorded native runs.  The limits are stated: three molalities per temperature anchor one 1-1 salt only, no measured solubility curve is in the
-tree, the engine has no model above 100 to 150~\textdegree C (a third family is the usual choice there), and the gypsum result is an equilibrium ceiling.
+tree, the figures of the activity coefficient stop at 100~\textdegree C (Helgeson's extended Debye--H\"uckel equation is the usual choice above), and the gypsum result is an equilibrium ceiling.
 \declaredanchor{sec:pitzer-temperature-forms}
 
 \subsection*{Two tracks on one solution: Pitzer and eNRTL \quad(\code{tool=electrolyte-side-by-side})}\label{sec:edu-electrolyte-side-by-side}

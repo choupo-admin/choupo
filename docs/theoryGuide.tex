@@ -10374,31 +10374,37 @@ data to AAD~1.8\,\%.
 
 \subsection{Why a second electrolyte model?}
 
-The Pitzer osmotic model of \S\ref{ch:electrolytes} answers exactly one
-question --- \emph{what is the water activity $a_w$?} --- and answers it
-beautifully (NaCl $\phi$ to $<0.2$\,\%).  That is all an RO designer
-needs, because the flux is set by $\Delta\pi \propto -\ln a_w$.  But
-move to a process that \emph{concentrates} or \emph{precipitates} the
-salt and the governing quantity flips to the salt's own activity:
+Choupo keeps two electrolyte models because it is asked two kinds of
+question, and each has its own track.
 
 \begin{itemize}[leftmargin=*,nosep,topsep=2pt]
-  \item an \textbf{evaporator} raises the boiling point by
-        $\propto -\ln a_w$, but the duty and the achievable
-        concentration are bounded by where the salt \emph{saturates},
-        i.e.\ by $\gamma_\pm$;
-  \item a \textbf{crystalliser} nucleates when the activity product
-        $(\gamma_\pm m)^{\nu}$ exceeds $K_{sp}$ --- the driving force is
-        $\gamma_\pm$, not $m$;
-  \item a \textbf{drowning-out} (antisolvent) precipitator works
-        \emph{because} adding ethanol drops the dielectric constant,
-        which \emph{raises} $\gamma_\pm$ and so the supersaturation ---
-        an effect with no counterpart in a single-solvent model.
+  \item \textbf{Waters near 25~\textdegree C.}  Membranes, scaling and
+        natural waters ask for the osmotic pressure, for the solids that
+        can form and for the pH, with several salts present at once.
+        Pitzer (\S\ref{ch:electrolytes}, \S\ref{ch:pitzer-hmw}) answers with
+        both $a_w$ and $\gamma_\pm$, from virial coefficients fitted
+        together with the solubility constants, and Davies is the dilute
+        end of the same track.  This parameter set is closed: it is kept
+        as it is, not extended pair by pair.
+  \item \textbf{The broad spectrum.}  An evaporator or a crystalliser takes
+        one salt to high concentration; a drowning-out precipitator adds
+        ethanol, which lowers the dielectric constant,
+        \emph{raises} $\gamma_\pm$ and with it the supersaturation; a
+        dissolver asks for the heat of mixing.
+        These need one function that covers the whole range of
+        composition, another solvent and the temperature.
 \end{itemize}
 
-eNRTL supplies $\gamma_\pm$ \emph{and} $a_w$ from one consistent
-excess-Gibbs surface, and --- unlike Pitzer, whose virial coefficients
-are tied to molality in pure water --- it lives on the mole-fraction
-scale, so it extends naturally to the mixed solvent.  In Choupo it is
+eNRTL is the model of the second track.  It supplies $\gamma_\pm$
+\emph{and} $a_w$ from one excess-Gibbs surface; the solids follow from
+$\gamma_\pm$, and the heat of mixing and the heat capacity from the
+temperature derivatives of the same surface.  It lives on the
+mole-fraction scale, where Pitzer's virial coefficients are tied to
+molality in pure water, so it extends to the mixed solvent.  Its
+parameters are two per salt and solvent, and the track grows as data are
+added.  The records shipped today hold at 298.15\,K, and a run outside the
+span of a record announces it; the heats and the reach in temperature come
+with records fitted in temperature.  In Choupo it is
 the \code{activity \{ model eNRTL; \}} sub-model of the same electrolyte
 slot that carries Pitzer
 (\code{src/thermo/electrolyte/ENRTLSingleSalt.H}).
@@ -26983,7 +26989,14 @@ temperature and pressure, where the reference equation returns one.  The referen
 percentage is formed between the two bases.  The two forms of UNIFAC on four isomeric butanols (\code{unifacDortmund02}) are a statement of logic.
 Two decisions are told apart by the golden rows of the exchanger with two correlations for the tube-side Nusselt number
 (\code{hxWorkflow2}, \code{hxWorkflow2b}) and of the decanter whose UNIQUAC pair is scaled in four steps (\code{vlle01}, \code{vlle13} to
-\code{vlle16}): the duty moves by a few per cent, the second liquid disappears.  Validity: the deviations are those of one pair, one
+\code{vlle16}): the duty moves by a few per cent, the second liquid disappears.
+
+For an electrolyte solution the choice is made by track.  A water near 25~\textdegree C whose question is scaling, osmotic pressure or pH takes
+Pitzer, with Davies as its dilute end (Chapter~\ref{ch:electrolytes}).  Another solvent, one concentrated salt, a heat effect or another temperature takes eNRTL
+(Chapter~\ref{ch:enrtl}).  The first set is closed; the second grows with the data, its records of today hold at 298.15\,K, and a case
+refits the parameters to its own measurements (\code{electrolyteFit}).
+
+Validity: the deviations are those of one pair, one
 pressure and one set of measured points; the costs are counts of one run; the Davies comparison is not a score against a measurement.
 Cases: \code{compare\_vle\_etoh\_water}, \code{cosmoSAC03\_ethanol\_water\_predictive}, \code{olefins01}, \code{olefins03}, \code{olefins04},
 \code{davies01\_band\_edge}, \code{eosLadder01}, \code{eosLadder02}, \code{unifacDortmund02\_butanol\_water\_gamma\_infinity},

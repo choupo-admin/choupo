@@ -23,13 +23,13 @@
       chapter 1's limit text and its test read it from here.
   (2) the MEASURED KCl activity coefficients of Snipes, Manly and Ensor (1975,
       Table V) at 40, 60 and 80 C, the files of the published case
-      bromley_kcl_temperature_anchor, read raw: the engine scores the models
+      bromley_kcl_temperature_anchor, read raw: the engine scores the model
       against them (`gamma_AAD_pct`) and the page draws the same rows as dots.
-  (3) the case builders: KCl at three temperatures, a salt over a temperature
-      grid, one salt at one temperature, and gypsum with anhydrite over a
-      temperature grid.  NO PHYSICS: every number is an engine run; the page's
-      own steps are declared in the tool (a per-cent difference, total minus
-      precipitated amount).
+  (3) the case builders, all on Pitzer (C1047): KCl at three temperatures, a
+      salt over a temperature grid, one salt at one temperature, and gypsum with
+      anhydrite over a temperature grid.  NO PHYSICS: every number is an engine run; the page's
+      own steps are declared in the tool (a per-cent difference, a mean slope
+      between two temperatures, total minus precipitated amount).
 \*---------------------------------------------------------------------------*/
 
 import { emControlDict } from "../../case/electrolyteModels.js";
@@ -79,8 +79,26 @@ export function pitzerPairCounts(): PitzerPairCounts {
   };
 }
 
+/** The molality up to which a record states that its temperature slopes were fitted (`lphiValidityMax`,
+ *  mol/kg), read from the file; null when the record states none or reads its temperature from other functions. */
+export function slopeMolalityMax(pair: string): number | null {
+  const key = Object.keys(PITZER_PAIRS_RAW).find((k) => k.endsWith(`/${pair}.dat`));
+  if (functionWindowK(pair)) return null;
+  const m = key ? /\blphiValidityMax\s+([0-9.]+)\s*;/.exec(stripComments(PITZER_PAIRS_RAW[key]!)) : null;
+  return m ? Number(m[1]) : null;
+}
+
+/** The window a record states for its temperature functions (`TvalidLo`, `TvalidHi`, K), or null. */
+export function functionWindowK(pair: string): [number, number] | null {
+  const key = Object.keys(PITZER_PAIRS_RAW).find((k) => k.endsWith(`/${pair}.dat`));
+  const raw = key ? stripComments(PITZER_PAIRS_RAW[key]!) : "";
+  const lo = /\bTvalidLo\s+([0-9.]+)\s*;/.exec(raw), hi = /\bTvalidHi\s+([0-9.]+)\s*;/.exec(raw);
+  return lo && hi ? [Number(lo[1]), Number(hi[1])] : null;
+}
+
 // ---- (2) the measured KCl rows -----------------------------------------------------------------
 
+// as written in tutorials/props/electrolyte/bromley_kcl_temperature_anchor: the engine's owner moves these tables; the path follows
 const SNIPES_RAW = import.meta.glob(
   "../../../../tutorials/props/electrolyte/bromley_kcl_temperature_anchor/constant/experiments/snipes1975_kcl_*K.dat",
   { query: "?raw", import: "default", eager: true },
@@ -94,7 +112,6 @@ export const KCL_TEMPERATURES: readonly KclTemperature[] = [
   { celsius: 80, kelvin: 353.15, stem: "353K" },
 ];
 export const KCL_SOURCE = "Snipes, Manly and Ensor (1975), Table V";
-export const KCL_CASE_DIR = "tutorials/props/electrolyte/bromley_kcl_temperature_anchor";
 
 const snipesKey = (t: KclTemperature): string => {
   const k = Object.keys(SNIPES_RAW).find((x) => x.endsWith(`/snipes1975_kcl_${t.stem}.dat`));
@@ -116,7 +133,6 @@ export function snipesRows(t: KclTemperature): { m: number; gamma: number }[] {
   return rows;
 }
 
-export const FAMILIES: readonly EsFamily[] = ["pitzerHMW", "bromley", "meissner"];
 const num = (v: number): string => v.toPrecision(10).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
 const noteOps = (ops: string[]): string => `operations\n(\n${ops.join("\n")}\n);\n`;
 const skeleton = (what: string, ops: string[], thermo: string): Record<string, string> => ({
@@ -126,9 +142,9 @@ const skeleton = (what: string, ops: string[], thermo: string): Record<string, s
   "constant/thermoPhysPropDict": thermo,
 });
 
-export const klOpName = (t: KclTemperature, f: EsFamily): string => `kcl${t.stem}_${f}`;
+export const klOpName = (t: KclTemperature): string => `kcl${t.stem}_pitzerHMW`;
 
-/** Nine `ionActivity` operations: KCl, three families, 40, 60 and 80 C, each scored by the engine
+/** Three `ionActivity` operations: KCl on Pitzer at 40, 60 and 80 C, each scored by the engine
  *  against the Snipes rows of its temperature (the grid holds the rows' molalities exactly). */
 export function kclCaseFiles(): Record<string, string> {
   const ops: string[] = [];
@@ -137,39 +153,53 @@ export function kclCaseFiles(): Record<string, string> {
   {
     const ds = `constant/experiments/snipes1975_kcl_${t.stem}.dat`;
     files[ds] = snipesRaw(t);
-    for (const f of FAMILIES)
-      ops.push(`    { name ${klOpName(t, f)}; type ionActivity; model ${f}; cation K; anion Cl; `
-        + `temperature ${num(t.kelvin)}; molality { from 0.5; to 4.5; n 9; } `
-        + `validation { dataset "${ds}"; } output { file ${klOpName(t, f)}.csv; } }`);
+    ops.push(`    { name ${klOpName(t)}; type ionActivity; model pitzerHMW; cation K; anion Cl; `
+      + `temperature ${num(t.kelvin)}; molality { from 0.5; to 4.5; n 9; } `
+      + `validation { dataset "${ds}"; } output { file ${klOpName(t)}.csv; } }`);
   }
   return { ...skeleton("KCl at 40, 60 and 80 C against Snipes", ops, ES_THERMO), ...files };
 }
 
+/** The (m, gamma) columns of one CSV of a run, by the operation that wrote it; empty before the run answers. */
+function gammaCurve(run: EsRun | null, op: string): [number, number][] {
+  const files = run?.csvFiles ?? {};
+  const key = Object.keys(files).find((k) => k === `${op}.csv` || k.endsWith(`/${op}.csv`));
+  if (!key) return [];
+  const lines = files[key]!.trim().split(/\r?\n/);
+  const head = lines[0]!.split(",").map((h) => h.trim());
+  const im = head.indexOf("m"), ig = head.indexOf("gamma_pm");
+  return lines.slice(1).map((l) => l.split(",").map(Number)).map((v) => [v[im]!, v[ig]!]);
+}
+const gammaIn = (curve: readonly [number, number][], m: number): number =>
+  curve.find(([x]) => Math.abs(x - m) < 1e-9)?.[1] ?? NaN;
+
+/** The KCl curve of one temperature and its value at a molality of the grid. */
+export const kclCurve = (run: EsRun | null, t: KclTemperature): [number, number][] => gammaCurve(run, klOpName(t));
+export const kclGamma = (run: EsRun | null, t: KclTemperature, m: number): number => gammaIn(kclCurve(run, t), m);
+
 // ---- (3b) a salt over a temperature grid ---------------------------------------------------
 
 export interface WindowSalt { id: string; label: string; cation: string; anion: string }
-/** The salts of the window figure: two 1-1 and two 2-1 chlorides, each with a Pitzer record and a Bromley value. */
+/** The salts of the window figure: two 1-1 and two 2-1 chlorides, each with a Pitzer record. */
 export const WINDOW_SALTS: readonly WindowSalt[] = [
   { id: "NaCl", label: "NaCl", cation: "Na", anion: "Cl" },
   { id: "KCl", label: "KCl", cation: "K", anion: "Cl" },
   { id: "CaCl2", label: "CaCl₂", cation: "Ca", anion: "Cl" },
   { id: "MgCl2", label: "MgCl₂", cation: "Mg", anion: "Cl" },
 ];
-/** Celsius grid of the window figure; every point ran (Bromley's rule is checked 0 to 100 C). */
+/** Celsius grid of the window figure; every point ran. */
 export const WINDOW_T_C: readonly number[] = [10, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100];
 /** The molalities of the grid: the selector offers the whole numbers, the problems use the halves. */
 export const WINDOW_M = { from: 0.5, to: 3, n: 6 } as const;
 export const windowOp = (tc: number, f: EsFamily): string => `win${tc}_${f}`;
-export const WINDOW_FAMILIES: readonly EsFamily[] = ["pitzerHMW", "bromley"];
 
+/** One salt over the temperature grid, on Pitzer: one `ionActivity` operation per temperature. */
 export function windowCaseFiles(s: WindowSalt): Record<string, string> {
-  const ops: string[] = [];
-  for (const tc of WINDOW_T_C)
-    for (const f of WINDOW_FAMILIES)
-      ops.push(`    { name ${windowOp(tc, f)}; type ionActivity; model ${f}; cation ${s.cation}; anion ${s.anion}; `
-        + `temperature ${num(tc + 273.15)}; molality { from ${WINDOW_M.from}; to ${WINDOW_M.to}; n ${WINDOW_M.n}; } `
-        + `output { file ${windowOp(tc, f)}.csv; } }`);
-  return skeleton(`${s.id} over temperature, Pitzer and Bromley`, ops, ES_THERMO);
+  const ops = WINDOW_T_C.map((tc) =>
+    `    { name ${windowOp(tc, "pitzerHMW")}; type ionActivity; model pitzerHMW; cation ${s.cation}; anion ${s.anion}; `
+    + `temperature ${num(tc + 273.15)}; molality { from ${WINDOW_M.from}; to ${WINDOW_M.to}; n ${WINDOW_M.n}; } `
+    + `output { file ${windowOp(tc, "pitzerHMW")}.csv; } }`);
+  return skeleton(`${s.id} over temperature, Pitzer`, ops, ES_THERMO);
 }
 
 /** One salt at ONE temperature, Pitzer only: the engine prints its validity sentence for the pair
@@ -182,17 +212,7 @@ export function windowPointFiles(s: WindowSalt, tc: number): Record<string, stri
 
 /** The value of the grid at (T, m, family): the engine's CSV row. */
 export function windowGamma(run: EsRun | null, tc: number, f: EsFamily, m: number): number {
-  const files = run?.csvFiles ?? {};
-  const key = Object.keys(files).find((k) => k === `${windowOp(tc, f)}.csv` || k.endsWith(`/${windowOp(tc, f)}.csv`));
-  if (!key) return NaN;
-  const lines = files[key]!.trim().split(/\r?\n/);
-  const head = lines[0]!.split(",").map((h) => h.trim());
-  for (const line of lines.slice(1))
-  {
-    const v = line.split(",").map(Number);
-    if (Math.abs(v[head.indexOf("m")]! - m) < 1e-9) return v[head.indexOf("gamma_pm")]!;
-  }
-  return NaN;
+  return gammaIn(gammaCurve(run, windowOp(tc, f)), m);
 }
 
 /** The validity sentence the engine prints for a Pitzer pair (a `validity` note whose message begins

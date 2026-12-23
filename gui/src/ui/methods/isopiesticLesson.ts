@@ -143,7 +143,7 @@ export const ISOP_STEPS: readonly LessonStep[] = [
     n: 7,
     title: "From the tables to the parameters of a model",
     body: "A table of osmotic and activity coefficients covers one salt at one temperature.  A process needs values between the rows and in mixtures, and a model supplies them.  Its parameters are chosen so that the calculated coefficients pass as close as possible to the measured ones.  "
-      + "In the {@pitzer-equations|Pitzer equations} two or three numbers per salt hold the whole table.\n\nA parameter therefore inherits the history of its data: the reference salt, the range of molality, the temperature.  Several pair records of the engine state it.  Those of the borates "
+      + "In the {@pitzer-equations|Pitzer equations} two or three numbers per salt hold the whole table.  The same tables fit the two interaction parameters of eNRTL, so either model starts from these weighings.\n\nA parameter therefore inherits the history of its data: the reference salt, the range of molality, the temperature.  Several pair records of the engine state it.  Those of the borates "
       + "with sodium and potassium, for example, were fitted by their authors to isopiestic measurements, cell voltages and solubilities at 25 °C.  Beyond the last measured molality the equation still returns a number, and nothing measured stands behind it.",
     leadsTo: { tool: "electrolyte-parameter-sets", toolLabel: "Parameter sets and solubility", stepTitle: "What a record declares",
       body: "That section shows why parameters fitted together must be used together." },

@@ -121,7 +121,11 @@ export const EP_STEPS: readonly LessonStep[] = [
     body: "The set is not in the code. Each Pitzer pair record carries two lists: the complexes "
       + "the fit was made with, and the solid phases whose solubility constant was fitted with the "
       + "coefficients. An empty list is itself a declaration (the fit assumed complete "
-      + "dissociation); a record without the key is read as a legacy record. The table below reads those two lines from the catalogue files themselves.",
+      + "dissociation); a record without the key is read as a legacy record. The table below reads those two lines from the catalogue files themselves.\n\n"
+      + "The Pitzer records and their solubility constants are the set for waters near 25 °C, and it is closed: it is kept as "
+      + "it is and not extended pair by pair. The standards aim at breadth, with reasonable starting values, and a case that needs more refits "
+      + "the parameters to its own data and carries the result, as states A and B carry their own records here. A "
+      + "validation case carries sealed copies of its records, so a change of the catalogue leaves it as it was.",
     note: "In the engine: complexes and solidPhases are keys of the record (the lines are in data/standards/parameters/Pitzer/pairs/Ca-SO4.dat, "
       + "lines 25 and 32), read by the speciation network when it assembles the complexes of a pitzerHMW run.",
   },
@@ -170,13 +174,6 @@ export const EP_LIMITS: readonly LessonLimit[] = [
       + "ion-pairing database, and the temperature dependence of the constant, which this page does not "
       + "show, is the subject of the chapter on temperature. A case that was sealed before the declarations "
       + "existed keeps its old copies of the records until it is imported again.",
-  },
-  {
-    id: "engineering-family",
-    title: "The engineering family is not shown",
-    body: "Bromley and Meissner are not run on gypsum here: on Bromley the sulfate record states that the association is inside the "
-      + "fit and the engine still activates the ion pair, the same double count as state A on another family "
-      + "(a known fault of the model data). Until it is corrected a Bromley curve would show a fault, not a model.",
   },
 ];
 

@@ -17,8 +17,8 @@
   rollout, step 6): the Debye-Hueckel limiting law every model contains, and
   what Davies, Pitzer and eNRTL add to it, each as the engine evaluates it;
   the same salt under each model against a critically evaluated table; the
-  difference as an osmotic pressure; the choice of a model by the solution's
-  composition; the catalogue's pair records.
+  difference as an osmotic pressure; the two tracks and the choice of a model
+  (C1047); the catalogue's pair records.
 
   Sources read for this chapter: the engine's own kernels (the files named in
   each "In the engine" note), and the printed forms the earlier version of
@@ -30,6 +30,10 @@
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 import type { QuizQuestion } from "./lessonQuiz.js";
+import { pitzerPairCounts } from "./electrolyteTemperatureData.js";
+
+/** The counts of the catalogue's Pitzer pair records, from their one home (read from the files, typed nowhere). */
+const PAIRS = pitzerPairCounts();
 
 /** The source lines this lesson cites, with a fragment each must contain.
  *  The test reads every file and holds the line to its fragment, so a
@@ -66,7 +70,7 @@ export const EM_OPENING =
   + "the three beside critically evaluated activity and osmotic "
   + "coefficients of NaCl, KCl, CaCl\\(_2\\) and Na\\(_2\\)SO\\(_4\\) at 25 °C, "
   + "converts the difference into an osmotic pressure, and states which "
-  + "model the composition of a solution calls for.";
+  + "of two tracks a solution belongs to: waters near 25 °C on Pitzer, or the broad spectrum on eNRTL.";
 
 export const EM_STEPS: readonly LessonStep[] = [
   {
@@ -224,8 +228,8 @@ C^\gamma &= \tfrac{3}{2}C^\phi
     note: "In the engine: lnGammaPM of src/thermo/electrolyte/PitzerSingleSalt.H, built "
       + "from fGamma and bGammaSingleSalt of src/thermo/electrolyte/PitzerForm.H; the "
       + "parameters are read from data/standards/parameters/Pitzer/pairs/<cation>-<anion>.dat. "
-      + "Of the catalogue's 177 Pitzer pair records, 15 carry a temperature dependence; "
-      + "the other 162 hold parameters at 25 °C only (the chapter \"Temperature\" of this section).",
+      + `Of the catalogue's ${PAIRS.total} Pitzer pair records, ${PAIRS.withT} carry a temperature dependence; `
+      + `the other ${PAIRS.total - PAIRS.withT} hold parameters at 25 °C only (the chapter "Temperature" of this section).`,
   },
   {
     n: 4,
@@ -250,7 +254,8 @@ C^\gamma &= \tfrac{3}{2}C^\phi
     note: "In the engine: src/thermo/electrolyte/ENRTLSingleSalt.H (the average of the "
       + "ion terms and the molality conversion). The two energies scale as tau(T) = "
       + "tau(25 °C) x 298.15/T, the engine's own simplification; Chen and Evans (1986, "
-      + "eq 45) give tau = a + b(1/T - 1/298.15) + c(...) with fitted b and c. The "
+      + "eq 45) give tau = a + b(1/T - 1/298.15) + c(...) with fitted b and c. Records "
+      + "fitted in temperature are to replace that scaling; those of today hold at 298.15 K. The "
       + "records are data/standards/parameters/eNRTL/<cation>-<anion>.dat.",
   },
   {
@@ -323,24 +328,27 @@ C^\gamma &= \tfrac{3}{2}C^\phi
   },
   {
     n: 7,
-    title: "Selection by the composition of the solution",
-    body: "The measurements decide the question for the salts that have tables. "
-      + "For a given solution the choice turns on four facts, asked in the "
-      + "order that decides: dissolved acid gases (NH\\(_3\\), CO\\(_2\\), "
-      + "H\\(_2\\)S) call for an Edwards-Pitzer model, because a neutral "
-      + "solute is salted out by the ions and Davies gives it a coefficient "
-      + "of exactly 1; a solvent besides water calls for eNRTL, whose "
-      + "local-composition form takes the second solvent as another set of "
-      + "pairs; more than one salt calls for Pitzer with mixing terms "
-      + "(pitzerHMW); a single salt in water calls for Davies where the ionic "
-      + "strength stays below about 0.1 mol/kg and for Pitzer above it. The "
-      + "threshold is the deviation of Davies on the measured tables, shown "
-      + "beside the selection. How far two models disagree on a given solution, "
-      + "and where that disagreement is an honest error bar, is the last chapter "
-      + "of this section, \"Two models side by side\".",
-    note: "In the engine: the declarations are activityModel edwardsPitzer, eNRTL, "
-      + "pitzerHMW, Pitzer or davies; the mixture route is treated in the chapter "
-      + "\"Salt solubility\", the acid-gas route in the sour-water chapter.",
+    title: "Two tracks and the choice of a model",
+    body: "For the salts that have tables the measurements decide. For any other solution the choice "
+      + "is between two tracks.\n\n"
+      + "The first track is for waters near 25 °C: natural and process waters, membranes, scaling. The questions are the osmotic "
+      + "pressure, the solids that can form and the {@ph|pH}, with several salts at once. The model is Pitzer with mixing "
+      + "terms (pitzerHMW), whose ion coefficients and solubility constants form one set. That set is closed: it is kept as it is and "
+      + "not extended pair by pair. Its dilute end is Davies, which serves while the ionic strength stays below about 0.1 mol/kg. "
+      + "The threshold is the deviation of Davies on the measured tables, shown beside the selection.\n\n"
+      + "The second track is the broad spectrum: another solvent, one concentrated salt, heats of mixing, a temperature away "
+      + "from 25 °C. The model is eNRTL. It has one excess Gibbs energy, from which the activities, the solids, the heat capacity "
+      + "and the heat of mixing all follow, and it grows as data are added. Its records of today hold at 298.15 K, and the run "
+      + "announces a use outside the span of a record. The standards give starting values, and a case refits the parameters to its own data.\n\n"
+      + "Two kinds of solution stand beside the tracks. Dissolved NH\\(_3\\), CO\\(_2\\) and H\\(_2\\)S call for the "
+      + "Edwards-Pitzer model, because a neutral solute is salted out by the ions and Davies gives it a coefficient "
+      + "of exactly 1; its place in the two tracks is being settled. A concentrated mixture such as LiBr-water or "
+      + "NaOH-water calls for a formulation written for that mixture alone. The engine is to find it from the set of "
+      + "components; today a case names it, as OlssonNaOH for NaOH-water.\n\n"
+      + "How far the two tracks disagree on one solution is the last chapter of this section, \"Pitzer and eNRTL on the same solution\".",
+    note: "In the engine: the declarations are activityModel pitzerHMW, davies or edwardsPitzer on a speciated solution, and "
+      + "eNRTL or OlssonNaOH in the aqueous block of a package; the salt mixture is treated in the chapter "
+      + "\"Salt mixtures\", the acid gases in the sour-water chapter, a refit in the operation electrolyteFit.",
   },
   {
     n: 8,
@@ -348,10 +356,10 @@ C^\gamma &= \tfrac{3}{2}C^\phi
     body: "Pitzer and eNRTL are as wide as their records: one file per "
       + "cation-anion pair. When a case asks for a pair that no record "
       + "holds, the engine stops and names the files it searched; it "
-      + "substitutes no neighbor and falls back to no other model. For "
-      + "MgSO\\(_4\\) the catalogue holds a Pitzer record and lacks an eNRTL "
-      + "record, and a run of each model shows the answer of the first and "
-      + "the refusal of the second. The record files are "
+      + "substitutes no neighbor and falls back to no other model. MgSO\\(_4\\) "
+      + "shows both answers. Under Pitzer the engine finds the record and returns a coefficient. Under eNRTL "
+      + "it stops, and its own line names the pair and the file it searched for. The line is the state of the "
+      + "catalogue on the day of the run: a record added there, or in the case, turns it into an answer. The record files are "
       + "data/standards/parameters/eNRTL/<cation>-<anion>.dat for eNRTL and "
       + "data/standards/parameters/Pitzer/pairs/<cation>-<anion>.dat for "
       + "Pitzer; for eNRTL a case may carry its own pair in "
@@ -396,7 +404,7 @@ export const EM_LIMITS: readonly LessonLimit[] = [
     id: "one-salt",
     title: "Single salt in water",
     body: "The comparison is single-salt. Mixtures of salts (pitzerHMW), a "
-      + "second solvent (eNRTL, mixed-solvent form) and dissolved acid gases "
+      + "second solvent (eNRTL, mixed-solvent form), concentrated mixtures with a formulation of their own and dissolved acid gases "
       + "(edwardsPitzer) appear in the selection as stated criteria, not as "
       + "curves checked against measurement in this chapter.",
   },

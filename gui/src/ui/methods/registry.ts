@@ -1363,21 +1363,21 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Activity models for aqueous electrolytes",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the model a solution's composition calls for; and the engine's refusal, by name, of a pair the catalogue lacks.",
+    teaches: "The Debye-Hückel limiting law, derived, and what Davies (charge-only correction), Pitzer (fitted virial terms) and eNRTL (local composition) add to it; each equation as the engine evaluates it, with Davies and Pitzer also computed by hand beside the engine; NaCl, KCl, CaCl2 or Na2SO4 at 25 °C against evaluated activity and osmotic coefficients, with in-sample comparisons stated; the osmotic pressure a membrane must overcome, derived; the two tracks, Pitzer for waters near 25 °C and eNRTL for the broad spectrum, and the model a solution calls for; and the engine's refusal, by name, of a pair the catalogue lacks.",
     theory: "ch:electrolytes",
   },
   //  C704 chapter 4 (docs/design/c704-electrolyte-models-section.md): where the temperature
-  //  dependence of an electrolyte model comes from.  ENGINE: nine ionActivity runs of KCl scored
-  //  against Snipes, Manly and Ensor (1975), a Pitzer-Bromley grid over temperature, one run for
+  //  dependence of an electrolyte model comes from.  ENGINE: three ionActivity runs of KCl scored
+  //  against Snipes, Manly and Ensor (1975), a Pitzer grid over temperature per salt, one run for
   //  the validity sentence, nine speciate runs of gypsum and anhydrite.  PAGE: the counts of the
-  //  catalogue's Pitzer records and two declared steps (a per-cent difference, a total minus a
-  //  precipitated amount).
+  //  catalogue's Pitzer records and three declared steps (a per-cent difference, a mean enthalpy
+  //  between two temperatures, a total minus a precipitated amount).
   {
     id: "electrolyte-temperature", level: "advanced", blurb: "Where an electrolyte model's temperature dependence comes from.",
     label: "Temperature dependence of electrolyte models",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients for Pitzer-HMW, Bromley and Meissner, where the model fitted best at 25 °C is the worst at 80 °C; a pair used outside the span of its record, with the engine's own sentence; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
+    teaches: "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients on Pitzer, where the deviation of a record fitted at 25 °C grows with temperature; a pair used outside the span of its record, with the engine's own sentence, and the molality its slopes reach; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
     theory: "sec:pitzer-temperature-forms",
   },
   //  C704 chapter 5, rewritten for C1047: the two tracks, Pitzer and eNRTL, on one solution.

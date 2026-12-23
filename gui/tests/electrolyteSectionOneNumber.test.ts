@@ -71,31 +71,7 @@ const PAGES = {
 };
 const signed = (x: number, d: number): string => `${x >= 0 ? "+" : "-"}${Math.abs(x).toFixed(d)}`;
 
-describe("one number: the Bromley-from-Pitzer difference of CaCl2 and NaCl", () => {
-  const cacl2 = saltById("CaCl2"), nacl = saltById("NaCl");
-  const d = (run: EsRun, tc: number, id: string): number =>
-    diffPct(windowGamma(run, tc, "bromley", 1), windowGamma(run, tc, "pitzerHMW", 1)) + 0 * id.length;
-  const raw = readFileSync(join(REPO, "tutorials/props/electrolyte/pitzer_vs_bromley_side_by_side/expected"), "utf-8");
-
-  it("CaCl2 at 1 mol/kg: +1.2 % at 25 C and +4.0 % at 60 C are the engine's sbs_diffPct rows, and are printed in chapter 4", () => {
-    const want25 = expectedValue(raw, "diag", "cacl2_25C", "sbs_diffPct_Ca_Cl");
-    const want60 = expectedValue(raw, "diag", "cacl2_60C", "sbs_diffPct_Ca_Cl");
-    expect(d(FX.temp.window.CaCl2!, 25, "CaCl2")).toBeCloseTo(want25, 1);
-    expect(d(FX.temp.window.CaCl2!, 60, "CaCl2")).toBeCloseTo(want60, 1);
-    expect(signed(want25, 1)).toBe("+1.2");
-    expect(signed(want60, 1)).toBe("+4.0");
-    expect(cacl2.id).toBe("CaCl2");
-    expect(PAGES.temperature).toContain("+1.2 %");
-    expect(PAGES.temperature).toContain("+4.0 %");
-  });
-
-  it("NaCl at 1 mol/kg and 60 C: -3.7 % is the engine's row and chapter 4's grid", () => {
-    const want = expectedValue(raw, "diag", "nacl_60C", "sbs_diffPct_Na_Cl");
-    expect(signed(want, 1)).toBe("-3.7");
-    expect(d(FX.temp.window.NaCl!, 60, "NaCl")).toBeCloseTo(want, 1);
-    expect(nacl.id).toBe("NaCl");
-  });
-
+describe("one number: the Pitzer coefficient of CaCl2 at 1 mol/kg and 25 C", () => {
   it("the Pitzer gamma of CaCl2 at 1 mol/kg and 25 C is the same four digits in chapters 4 and 5", () => {
     const g4 = windowGamma(FX.temp.window.CaCl2!, 25, "pitzerHMW", 1);
     const g5 = valueAt(FX.sbs.CaCl2!, saltOf("CaCl2"), "pitzer", 1)!.gamma;
