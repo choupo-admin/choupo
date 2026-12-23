@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 70 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 90 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -159,3 +159,39 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 70 of
 | fast and slow | 4 | tutorials/batch/reactor/batch31_fast_equilibrium_reduced | its reduced law |
 | fast and slow | 5 | tutorials/batch/reactor/batch32_fast_intermediate_full | reactive intermediate |
 | fast and slow | 6 | tutorials/batch/reactor/batch33_fast_intermediate_reduced | its reduced law |
+| pumps | 1 * | tutorials/steady/rotating/pump01_water | one pump |
+| pumps | 2 * | tutorials/steady/rotating/pump02_pressure_spec | outlet pressure as the specification |
+| pumps | 3 (canonical) | tutorials/steady/hydraulics/pumpSystem01_operating_point | pump against a line, flow sweep |
+| pumps | 4 | tutorials/steady/rotating/pump04_manufacturer_curve | declared curve and suction head |
+| pipe flow | 2 | tutorials/steady/hydraulics/pipe09_isothermal_gas_line | a gas, and choking |
+| pipe flow | 3 | tutorials/steady/hydraulics/pipe02_airwater_twophase | two phases |
+| valve | 1 (canonical) | tutorials/steady/hydraulics/letdown01_ammonia_flashing | two liquid throttles and a purge |
+| valve | 2 | tutorials/props/hydraulics/letdown02_valve_fluid_properties | vapour pressure and heat-capacity ratio for the valve |
+| compression | 1 * | tutorials/steady/rotating/compressor01_air | one adiabatic pass |
+| compression | 2 * | tutorials/steady/rotating/compressor02_designspec_pout | discharge pressure reached by a design specification |
+| compression | 3 (canonical) | tutorials/steady/rotating/compressor03_staged_design | staged, intercooled design sheet |
+| compression | 4 * | tutorials/steady/rotating/stages02_air_compressor_intercooled | the stages as units |
+| compression | 5 | tutorials/plant/ammonia02_full_plant | real gas, light mixture, in a plant |
+| combustion kinetics | 1 | tutorials/batch/combustion/methane01_h2o2_core | hydrogen and oxygen core |
+| combustion kinetics | 2 | tutorials/batch/combustion/methane02_ch4_attack | attack on methane |
+| combustion kinetics | 3 | tutorials/batch/combustion/methane03_methyl | methyl radical |
+| combustion kinetics | 4 | tutorials/batch/combustion/methane04_formyl | formyl radical |
+| combustion kinetics | 5 | tutorials/batch/combustion/methane05_c1_chain | the one-carbon chain |
+| combustion kinetics | 6 (canonical) | tutorials/batch/combustion/methane06_assembled | the whole set |
+| combustion kinetics | 7 | tutorials/batch/combustion/methane07_sensitivity | sensitivities |
+| stiff integration | 1 (canonical) * | tutorials/batch/combustion/ignition01_h2o2 | stiff ignition |
+| stiff integration | 2 * | tutorials/batch/combustion/nox02_millerbowman_denox | seventeen vessels |
+| stiff integration | 3 * | tutorials/batch/combustion/nox03_millerbowman_large | fifty-two species |
+| fluidised beds | gap | none | the chapter runs no case |
+| heat exchange | 1 (canonical) | tutorials/steady/heat/heatExchanger01_water_water | rating by effectiveness |
+| heat integration | 1 (canonical) | tutorials/steady/heat/pinch01_four_stream_classic | energy targets and pinch |
+| utilities | 1 | tutorials/props/thermo/steamLevels01_utility_ladder_supercritical | steam levels |
+| distillation | 2 * | tutorials/steady/distillation/column01_benzene_toluene | rigorous stages, bubble-point method |
+| distillation | 3 (canonical) | tutorials/steady/distillation/column02_simultaneous | stages solved together |
+| distillation | 4 | tutorials/steady/distillation/column06_fullMESH | stage energy balances |
+| distillation | 5 | tutorials/steady/distillation/column35_glass_column | sieve-tray rating at a declared diameter |
+| distillation | 6 | tutorials/steady/distillation/column36_glass_pilot | the same at pilot scale |
+| distillation | 7 | tutorials/steady/distillation/totalReflux03_glass_pilot | total reflux, plate efficiency |
+| distillation, non-ideal | 1 * | tutorials/steady/distillation/column03_azeotrope_mesh | azeotrope |
+| distillation, non-ideal | 2 | tutorials/steady/distillation/column21_design_curve_ethanol_water | fixed purities, sizing, cost |
+| enthalpy-concentration | 1 | tutorials/props/scan/hxy01_ethanol_water_1atm | enthalpy against composition |

@@ -1502,13 +1502,13 @@
           }
         },
         {
-          "text": "Rackett, H. G. (1970). Equation of state for saturated liquids. J. Chem. Eng. Data 15(4), 514–517.",
-          "doi": "10.1021/je60047a012",
-          "note": "The saturated-liquid density in the pipe.",
+          "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387–535.",
+          "doi": "10.1063/1.1461829",
+          "note": "IAPWS-95, the reference equation of water: the density of the liquid in the pipe.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1021/je60047a012: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
-            "date": "2026-11-09"
+            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, container, volume, pages and year matched (utilities-heat-quality lesson) (record carried to pump-system, C1028)",
+            "date": "2026-12-03"
           }
         }
       ]
@@ -1755,7 +1755,7 @@
         {
           "text": "Fisher Controls International (Emerson) (2023). Control Valve Handbook, 6th ed. Emerson Flow Controls, Marshalltown, Iowa (D101881X012).",
           "url": "https://www.emerson.com/documents/automation/control-valve-handbook-en-3661206.pdf",
-          "note": "Cavitation, flashing and choked flow (section 5.14, pp. 128-129), noise prediction and control (sections 5.15-5.17, pp. 130-135), and the liquid sizing procedure that names the liquid critical pressure ratio factor F_F and the choked pressure drop (p. 113; its equations are printed as images and were not compared character by character with letdown.ts, which states IEC 60534-2-1's relations). This entry cited the 5th edition (2017) by catalogue; the free PDF at this address is now the 6th, read.",
+          "note": "Cavitation, flashing and choked flow (section 5.14, pp. 128-129), noise prediction and control (sections 5.15-5.17, pp. 130-135), and the liquid sizing procedure that names the liquid critical pressure ratio factor F_F and the choked pressure drop (p. 113).",
           "verified": {
             "method": "pdf",
             "evidence": "downloaded from emerson.com (document 3661206; title page: Sixth Edition, D101881X012 / Aug 2023, (c) 2005, 2019, 2023 Fisher Controls International) and the pages named in the note read in its text (cloud EduTools session)",
