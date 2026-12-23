@@ -44,7 +44,7 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 export const CRYST_TITLE = "Crystallization";
 
 export const CRYST_OPENING = "Crystallization separates a dissolved solid from its solution, and it delivers a product "
-  + "with a size distribution.  Two questions follow.  How much solid forms is a matter of solubility and of the solute "
+  + "with a {@particle-size-distribution|size distribution}.  Two questions follow.  How much solid forms is a matter of solubility and of the solute "
   + "balance.  How large the crystals are depends on the rates of nucleation and growth and on the time the crystals stay in "
   + "the vessel; the balance that joins them is written over crystal size, the population balance.  The moments of the "
   + "distribution, \\(m_j = \\int_0^\\infty L^j n\\,\\mathrm{d}L\\), turn it into the quantities that are specified and measured: number, "
@@ -222,7 +222,7 @@ export const CRYST_STEPS: readonly LessonStep[] = [
       { id: "coefficient-of-variation", name: "Coefficient of variation", terms: ["coefficient of variation"] },
     ],
     body: "A mean crystal size is the ratio of two moments, and the pair chosen says what is averaged.  The number mean "
-      + "\\(L_{1,0} = m_1/m_0\\) gives every crystal the same weight.  The surface mean \\(L_{3,2} = m_3/m_2\\), also called the Sauter mean, is "
+      + "\\(L_{1,0} = m_1/m_0\\) gives every crystal the same weight.  The surface mean \\(L_{3,2} = m_3/m_2\\), also called the Sauter mean or {@mean-surface-size|mean surface size}, is "
       + "the size of crystals with the same surface per unit volume as the product; it governs dissolution, drying and the resistance "
       + "of a filter cake.  The mass mean \\(L_{4,3} = m_4/m_3\\) weights each crystal by its mass and is the one closest to a sieve "
       + "analysis.  The coefficient of variation is the standard deviation divided by the mean.  For the exponential the "

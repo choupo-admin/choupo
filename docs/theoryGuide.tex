@@ -44076,6 +44076,20 @@ four figures on the cells it ran, so the spread is the model with our Fig.~13
 fit, not an engine artefact).  The circuit's product size distribution exists in
 H\&F only as a figure (Fig.~16) and is not compared.
 
+\paragraph{Closed circuit against one pass.}  What the classifier is worth is
+read by taking it out of a copy of the case (no classifier, no mixer, no
+recycle: the fresh feed goes once through the same two mixers, with the same
+rate and the same breakage function).  At the circuit's own $637$\,kW the single
+pass gives $d_{80} = 195\,\mu$m.  Its power is then raised by bisection until
+$d_{80}$ equals the $75.8\,\mu$m of the circuit's product: $1371$\,kW, $2.15$
+times as much.  The two products share $d_{80}$ and differ elsewhere: the
+fraction finer than $36.9\,\mu$m is $64.8\,\%$ against $46.8\,\%$, and
+$14.7\,\%$ of the single pass is above $104.3\,\mu$m, where the circuit's
+product has none.  This is a result of the model at one classifier and one
+feed, with no measurement beside it.  The runs are repeated by
+\file{bin/curate/c1033\_milling\_runs.py}, which records them for the EduTool
+\code{particle-size-milling}.
+
 \subsubsection{What is deferred or refused}\label{sec:classification-deferred}
 
 \begin{itemize}

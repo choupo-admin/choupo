@@ -522,6 +522,9 @@ const MachineStagesTool = lazy(() =>
 const CrystallizationTool = lazy(() =>
   import("./methods/CrystallizationTool.js")
     .then((m) => ({ default: m.CrystallizationTool })));
+const ParticleSizeMillingTool = lazy(() =>
+  import("./methods/ParticleSizeMillingTool.js")
+    .then((m) => ({ default: m.ParticleSizeMillingTool })));
 const WaterNetworkTool = lazy(() =>
   import("./methods/WaterNetworkTool.js")
     .then((m) => ({ default: m.WaterNetworkTool })));
@@ -938,6 +941,7 @@ export function MethodsWorkspace() {
               : tool === "dryer-diagnosis" ? <WhyDidItNotDryTool />
               : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />
               : tool === "filter-press-cycle" ? <FilterPressTool />
+              : tool === "particle-size-milling" ? <ParticleSizeMillingTool />
               : tool === "gas-line" ? <GasLineTool />
               : tool === "laval-nozzle" ? <LavalNozzleTool />
               : tool === "how-many-phases" ? <HowManyPhasesTool />

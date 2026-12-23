@@ -164,7 +164,7 @@ function MomentsCard(): JSX.Element {
         its area: the small crystals are the many, the large ones are the product.  The highest point of the mass curve is at 3Gτ = {um(golden("msmpr", "L_dominant"))}.</Text>
       <Grid id="moments" head={["moment", "meaning", "value", "unit", "j! n₀ (Gτ)^(j+1)", `share of the classes up to ${g(end * UM, 3)} µm`]}
         rows={m.map((v, j) => [`m${"₀₁₂₃₄"[j]}`, MEANING[j]!, num(v), UNITS[j]!, num(fact[j]! * n0 * Gt ** (j + 1)), pc(classMoment(d, j) / v)])} />
-      <Text size="sm">The last column adds up the {d.length} classes of the figure.  The higher the moment, the more of it lies in the few largest crystals beyond the
+      <Text size="sm">The last column adds up the {d.length} classes of the figure.  For m₀ and m₁ the difference from 100 % is the error of adding by classes. From m₂ on, the higher the moment, the more of it lies in the few largest crystals beyond the
         last class: a mean size by mass measured with too few coarse sieves comes out too small.</Text>
     </Card>
   );

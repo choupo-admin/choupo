@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 172,
+      "chapterCount": 173,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -707,16 +707,22 @@
           "href": "/app/?workspace=methods&tool=fluidised-beds"
         },
         {
+          "tool": "filter-press-cycle",
+          "label": "Filter press",
+          "why": "Best volume per cycle of a filter press and its flat maximum.",
+          "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
           "tool": "crystallization",
           "label": "Crystallization",
           "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
           "href": "/app/?workspace=methods&tool=crystallization"
         },
         {
-          "tool": "filter-press-cycle",
-          "label": "Filter press",
-          "why": "Best volume per cycle of a filter press and its flat maximum.",
-          "href": "/app/?workspace=methods&tool=filter-press-cycle"
+          "tool": "particle-size-milling",
+          "label": "Milling and screening",
+          "why": "Size distributions, breakage in a mill, the partition curve of a screen and the closed grinding circuit.",
+          "href": "/app/?workspace=methods&tool=particle-size-milling"
         },
         {
           "tool": "product-to-investment",
@@ -2542,7 +2548,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 54,
+      "chapterCount": 55,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -2857,16 +2863,22 @@
           "href": "/app/?workspace=methods&tool=fluidised-beds"
         },
         {
+          "tool": "filter-press-cycle",
+          "label": "Filter press",
+          "why": "Best volume per cycle of a filter press and its flat maximum.",
+          "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
           "tool": "crystallization",
           "label": "Crystallization",
           "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
           "href": "/app/?workspace=methods&tool=crystallization"
         },
         {
-          "tool": "filter-press-cycle",
-          "label": "Filter press",
-          "why": "Best volume per cycle of a filter press and its flat maximum.",
-          "href": "/app/?workspace=methods&tool=filter-press-cycle"
+          "tool": "particle-size-milling",
+          "label": "Milling and screening",
+          "why": "Size distributions, breakage in a mill, the partition curve of a screen and the closed grinding circuit.",
+          "href": "/app/?workspace=methods&tool=particle-size-milling"
         }
       ],
       "toWrite": [],
@@ -3683,7 +3695,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "fluidised-beds",
@@ -3692,16 +3704,22 @@
           "href": "/app/?workspace=methods&tool=fluidised-beds"
         },
         {
+          "tool": "filter-press-cycle",
+          "label": "Filter press",
+          "why": "Best volume per cycle of a filter press and its flat maximum.",
+          "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
           "tool": "crystallization",
           "label": "Crystallization",
           "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
           "href": "/app/?workspace=methods&tool=crystallization"
         },
         {
-          "tool": "filter-press-cycle",
-          "label": "Filter press",
-          "why": "Best volume per cycle of a filter press and its flat maximum.",
-          "href": "/app/?workspace=methods&tool=filter-press-cycle"
+          "tool": "particle-size-milling",
+          "label": "Milling and screening",
+          "why": "Size distributions, breakage in a mill, the partition curve of a screen and the closed grinding circuit.",
+          "href": "/app/?workspace=methods&tool=particle-size-milling"
         }
       ],
       "toWrite": [],
@@ -3735,6 +3753,33 @@
       "seeAlso": []
     },
     {
+      "id": "solid-liquid-separation",
+      "title": "Solid-liquid separation",
+      "path": [
+        "edutools",
+        "unit-operations",
+        "solids-operations",
+        "solid-liquid-separation"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "filter-press-cycle",
+          "label": "Filter press",
+          "why": "Best volume per cycle of a filter press and its flat maximum.",
+          "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        }
+      ],
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
       "id": "crystals-from-solution",
       "title": "Crystals from solution",
       "path": [
@@ -3762,13 +3807,13 @@
       "seeAlso": []
     },
     {
-      "id": "solid-liquid-separation",
-      "title": "Solid-liquid separation",
+      "id": "size-reduction",
+      "title": "Particle size and size reduction",
       "path": [
         "edutools",
         "unit-operations",
         "solids-operations",
-        "solid-liquid-separation"
+        "size-reduction"
       ],
       "line": null,
       "intro": null,
@@ -3779,10 +3824,10 @@
       "chapterCount": 1,
       "chapters": [
         {
-          "tool": "filter-press-cycle",
-          "label": "Filter press",
-          "why": "Best volume per cycle of a filter press and its flat maximum.",
-          "href": "/app/?workspace=methods&tool=filter-press-cycle"
+          "tool": "particle-size-milling",
+          "label": "Milling and screening",
+          "why": "Size distributions, breakage in a mill, the partition curve of a screen and the closed grinding circuit.",
+          "href": "/app/?workspace=methods&tool=particle-size-milling"
         }
       ],
       "toWrite": [],
@@ -6207,6 +6252,12 @@
     {
       "id": "crystallization",
       "home": "crystals-from-solution",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "particle-size-milling",
+      "home": "size-reduction",
       "family": null,
       "referencedFrom": []
     },

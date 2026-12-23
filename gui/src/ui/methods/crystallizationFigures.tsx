@@ -283,8 +283,8 @@ export function GrowthLawFigure(): JSX.Element {
         aria="Logarithm of the population density against size for a constant growth rate, a straight line, and for a growth rate that increases with size, a curve that bends above it">
         {(s) => <>
           {([[a, BLUE], [b, ORANGE]] as const).map(([d, c]) => <path key={c} d={path(d.map((p) => [s.x(p.L * UM), s.y(l10(p.n))] as const))} fill="none" stroke={c} strokeWidth={2.2} />)}
-          <text x={s.x(560)} y={s.y(13.6)} fontSize={12} fill={ORANGE}>G rises with L: the curve bends up</text>
-          <text x={s.x(590)} y={s.y(9.6)} fontSize={12} fill={BLUE} textAnchor="end">same G for every size: straight line</text>
+          <text x={s.x(560)} y={s.y(13.6)} fontSize={12} fill={ORANGE}>{W < 480 ? "G rises with L" : "G rises with L: the curve bends up"}</text>
+          <text x={s.x(590)} y={s.y(9.6)} fontSize={12} fill={BLUE} textAnchor="end">{W < 480 ? "same G" : "same G for every size: straight line"}</text>
         </>}
       </Frame>
     </Box>

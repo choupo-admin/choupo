@@ -532,15 +532,21 @@ export const CURRICULUM_TREE: TreeNode =
               ],
             },
             {
+              id: "solid-liquid-separation", title: "Solid-liquid separation",
+              children: [
+                { tool: "filter-press-cycle", label: "Filter press", why: "Best volume per cycle of a filter press and its flat maximum." },
+              ],
+            },
+            {
               id: "crystals-from-solution", title: "Crystals from solution",
               children: [
                 { tool: "crystallization", label: "Crystallization", why: "How much solid forms and how large its crystals are: solubility, population balance and moments." },
               ],
             },
             {
-              id: "solid-liquid-separation", title: "Solid-liquid separation",
+              id: "size-reduction", title: "Particle size and size reduction",
               children: [
-                { tool: "filter-press-cycle", label: "Filter press", why: "Best volume per cycle of a filter press and its flat maximum." },
+                { tool: "particle-size-milling", label: "Milling and screening", why: "Size distributions, breakage in a mill, the partition curve of a screen and the closed grinding circuit." },
               ],
             },
           ],
