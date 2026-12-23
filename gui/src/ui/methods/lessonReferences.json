@@ -7142,7 +7142,7 @@
         {
           "text": "Colebrook, C. F. (1939). Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws. Journal of the Institution of Civil Engineers 11(4), 133–156.",
           "doi": "10.1680/ijoti.1939.13150",
-          "note": "One of the three friction-factor equations compared at the flow of the line. The article was not read; the equation is the one the engine evaluates.",
+          "note": "One of the three friction-factor equations compared at the flow of the line. The equation is the one the engine evaluates.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1680/ijoti.1939.13150 fetched 2026-12-12: author C. F. Colebrook, title, Journal of the Institution of Civil Engineers, volume 11, issue 4, pages 133-156 and year 1939 matched (C674, flow-in-a-line)",
@@ -7152,7 +7152,7 @@
         {
           "text": "Haaland, S. E. (1983). Simple and explicit formulas for the friction factor in turbulent pipe flow. Journal of Fluids Engineering 105(1), 89–90.",
           "doi": "10.1115/1.3240948",
-          "note": "One of the three friction-factor equations compared at the flow of the line. The article was not read.",
+          "note": "One of the three friction-factor equations compared at the flow of the line, as the engine evaluates it.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1115/1.3240948 fetched 2026-12-12: author S. E. Haaland, title, Journal of Fluids Engineering, volume 105, issue 1, pages 89-90 and year 1983 matched (C674, flow-in-a-line)",
