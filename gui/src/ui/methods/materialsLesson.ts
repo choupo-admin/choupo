@@ -235,7 +235,7 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
       + "temperature, measures the transition, and pressure-vessel codes set for each carbon steel a minimum design metal temperature, with impact testing "
       + "below it. The green-ammonia base case shows the consequence of a record that carries no such field: its postDict puts SS304 on every item that goes "
       + "below 0 degrees C, because austenitic stainless steel keeps its toughness there and the generic carbon-steel record states no minimum design "
-      + "temperature. The rule is conservative, adopted because the data to refine it are absent from the tree.",
+      + "temperature. The rule is conservative, adopted because the data to refine it are absent from the records.",
   },
   {
     n: 11,
@@ -388,11 +388,11 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
     n: 18,
     title: "The material factor in bare-module cost",
     body: "A material is finally chosen against its price, and in a bare-module estimate (Turton et al., Chapter 7 and Appendix A) the material enters as one factor on part "
-      + "of the purchased cost. F_M multiplies only the B_2 part: the installation that B_1 stands for (foundations, piping, instruments, labour) costs the same "
+      + "of the purchased cost. \\(F_M\\) multiplies only the \\(B_2\\) part: the installation that \\(B_1\\) stands for (foundations, piping, instruments, labour) costs the same "
       + "whatever the shell is made of. The material enters a second time through the pressure factor, which for a vessel is the wall formula over a reference "
-      + "thickness, so a material of lower allowable stress raises F_P as well. Two bounds follow from the form. For a given vessel the ratio of the cost in a "
-      + "material of factor F_M to the cost in carbon steel is (B_1 + B_2 F_M F_P)/(B_1 + B_2 F_P), which lies between 1 and F_M and tends to F_M as B_2 F_P grows "
-      + "against B_1. And because the cost is lowest in the cheapest material only at purchase, the material of lowest total cost over the life of a plant can be "
+      + "thickness, so a material of lower allowable stress raises \\(F_P\\) as well. Two bounds follow from the form. For a given vessel and one \\(F_P\\) the ratio of the cost in a "
+      + "material of factor \\(F_M\\) to the cost in carbon steel is \\((B_1 + B_2 F_M F_P)/(B_1 + B_2 F_P)\\), which lies between 1 and \\(F_M\\) and tends to \\(F_M\\) as \\(B_2 F_P\\) grows "
+      + "against \\(B_1\\); a material of much lower allowable stress has a larger \\(F_P\\) of its own and can cost more than \\(F_M\\) times the carbon-steel vessel. And because the cost is lowest in the cheapest material only at purchase, the material of lowest total cost over the life of a plant can be "
       + "a dearer alloy installed once in place of carbon steel replaced twice; the engine prices what is bought, not what is replaced.",
     formula: String.raw`C_\mathrm{BM} = C_p\,(B_1 + B_2\, F_M\, F_P), \qquad F_P = \max\!\left(\frac{t_P + 0.00315}{0.0063},\; 1\right), \qquad t_P = \frac{P_\mathrm{g}\, D}{2\,(S - 0.6\, P_\mathrm{g})}`,
     where: [
@@ -408,9 +408,9 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
       { sym: "S", means: "the allowable stress of the material record (its sigma_y)", unit: "bar" },
     ],
     note: "The constants 0.00315 m and 0.0063 m are the reference corrosion allowance and the reference minimum thickness of the textbook correlation. The algebra "
-      + "2(S - 0.6 P_g) = 2S - 1.2 P_g shows that t_P is the wall of the shell section at E = 1 and no allowance; the wall on the design sheet and the wall inside "
-      + "F_P differ because one carries the case's allowance and efficiency and the other the correlation's reference. Engine and textbook: the engine holds one "
-      + "F_M per record for any kind of item, where the textbook tabulates it by kind of equipment. In the engine: costing/Turton.cpp.",
+      + "\\(2(S - 0.6 P_\\mathrm{g}) = 2S - 1.2 P_\\mathrm{g}\\) shows that \\(t_P\\) is the wall of the shell section at E = 1 and no allowance; the wall on the design sheet and the wall inside "
+      + "\\(F_P\\) differ because one carries the case's allowance and efficiency and the other the correlation's reference. Engine and textbook: the engine holds one "
+      + "\\(F_M\\) per record for any kind of item, where the textbook tabulates it by kind of equipment. In the engine: costing/Turton.cpp.",
   },
 
   // ---- Part 5: seals and gaskets ------------------------------------------
@@ -459,7 +459,7 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
     n: 22,
     title: "Material records in the engine",
     body: "A case names a material per sized item, as one word in its system/postDict (material SS316;), and the engine reads that record from data/standards/assets "
-      + "(only records declaring kind constructionMaterial). Each field has a reader, and some have none. The record's sigma_y is used as the allowable stress S of "
+      + "(only records declaring kind constructionMaterial). The fields are used as follows. The record's sigma_y is used as the allowable stress S of "
       + "the shell wall, although its name says yield strength: the header of the material type calls it the allowable stress, and carbonSteel's 140 MPa is labelled "
       + "as an allowable at 250 degrees C. The density gives the weight of the shell, which the design sheet publishes; the cost correlation of a vessel is sized on "
       + "its volume, so the weight, and the density with it, moves no euro. F_M multiplies the cost, and sigma_y enters the cost again through F_P. maxP is compared "
@@ -486,8 +486,8 @@ export const MATERIALS_STEPS: readonly LessonStep[] = [
   {
     n: 23,
     title: "Wall and cost of one vessel in every material record",
-    body: "The bench re-runs a case of the corpus, ammoniaReactor03_equilibriumApproach, an ammonia synthesis loop at 200 bar whose postDict sizes three vessels, with one "
-      + "vessel's material word changed, once for each construction-material record in the tree. Every number in its table is what the engine published for that "
+    body: "The bench re-runs the case ammoniaReactor03_equilibriumApproach, an ammonia synthesis loop at 200 bar whose postDict sizes three vessels, with one "
+      + "vessel's material word changed, once for each construction-material record of the catalogue. Every number in its table is what the engine published for that "
       + "vessel, with every warning it raised, verbatim. SS304 and SS316 give the same wall, because both records declare the same sigma_y; only the price differs, "
       + "through F_M. Aluminium needs a thicker wall, because its allowable stress is lower, yet the shell weighs less, because its density is about a third of "
       + "steel's, and the weight changes no price, because a vessel is costed on its volume. At 220 bar every record's maxP is exceeded and the engine says so and "
@@ -515,13 +515,13 @@ export const MATERIALS_LIMITS: readonly LessonLimit[] = [
       + "construction; the records lack a field for either, and clad plate is not declarable." },
   { id: "gauge-margin",
     title: "Design pressure as gauge",
-    body: "The wall and the pressure factor both read the case's pressureDesign as a gauge pressure. Plant cases that once derived it as 1.1 times an absolute stream "
-      + "pressure now derive it on the gauge operating pressure by the preliminary rule of the Design Guide, and a case written afresh does the same. The exchanger "
+    body: "The wall and the pressure factor both read the case's pressureDesign as a gauge pressure. The plant cases derive "
+      + "it from the gauge operating pressure by the preliminary rule of the Design Guide. The exchanger "
       + "pressure factor is a polynomial its source states up to 140 bar g; an ammonia loop's exchangers lie above that, and the engine evaluates it there and says "
       + "so on the costing line, F_P extrapolated." },
   { id: "four-records",
     title: "Records of construction materials",
-    body: "Carbon steel, SS304, SS316 and aluminium are the records of the tree; duplex, nickel alloys, titanium, copper alloys and non-metallics lack one, so the "
+    body: "Carbon steel, SS304, SS316 and aluminium are the records of the catalogue; duplex, nickel alloys, titanium, copper alloys and non-metallics lack one, so the "
       + "families of the second part beyond these cannot be costed. The numbers of carbonSteel are unsourced design assertions by its own header, and only two F_M "
       + "values cite a source." },
   { id: "no-seals",

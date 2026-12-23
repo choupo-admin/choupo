@@ -73,7 +73,7 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
       { step: "The mass through stage j in one lot is the lot's product mass times the stage's factor.",
         eq: String.raw`m_j=f_j\,B` },
       { step: "The volume that mass occupies at the bulk density, and the vessel that holds it filled to the "
-          + "fill fraction (size factor S_j, in m3 per kg of product).",
+          + "fill fraction (size factor \\(S_j\\), in m3 per kg of product).",
         eq: String.raw`V_j=\frac{m_j}{\rho_j\,\varphi_j}=S_j\,B,\qquad S_j=\frac{f_j}{\rho_j\,\varphi_j}` },
       { step: "Whole lots only: the smallest integer that makes at least the demand.",
         eq: String.raw`N=\left\lceil \frac{Q}{B}\right\rceil,\qquad NB\ge Q` },
@@ -113,8 +113,8 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
       + "(Prentice Hall, 1997), and of Seider, Seader, Lewin and Widagdo, Product and Process Design "
       + "Principles (Wiley).",
     derivation: [
-      { step: "One unit of stage j is occupied for t_j per lot.  With N_op units taking alternate lots, "
-          + "a unit receives every N_op-th lot, so the stage can accept lots at the interval t_j/N_op.",
+      { step: "One unit of stage j is occupied for \\(t_j\\) per lot.  With \\(N_\\mathrm{op}\\) units taking alternate lots, "
+          + "a unit receives every \\(N_\\mathrm{op}\\)-th lot, so the stage can accept lots at the interval \\(t_j/N_\\mathrm{op}\\).",
         eq: String.raw`T\ge \frac{t_j}{N_{\mathrm{op},j}}\quad\text{for every stage }j` },
       { step: "The smallest interval that every stage can sustain is the largest of these terms.",
         eq: String.raw`T_{\mathrm{L}}=\max_j\frac{t_j}{N_{\mathrm{op},j}}` },
@@ -176,11 +176,11 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
       + "number and the remedies.",
     derivation: [
       { step: "Lot l of a campaign (l = 1 ... n) enters the train (l-1) limiting cycles after the first, so "
-          + "it starts at stage j at o_j + (l-1) T_L and leaves it t_j later.",
+          + "it starts at stage j at \\(o_j + (l-1)\\,T_\\mathrm{L}\\) and leaves it \\(t_j\\) later.",
         eq: String.raw`\text{end of lot }l\text{ at stage }j=o_j+(l-1)\,T_{\mathrm{L}}+t_j` },
       { step: "The campaign ends when the last lot leaves the last stage to finish.",
         eq: String.raw`\mathrm{span}(n)=\max_j\left(o_j+t_j\right)+(n-1)\,T_{\mathrm{L}}` },
-      { step: "N lots make c = ceil(N/n_c) campaigns, of n_c lots each except the last, which holds the "
+      { step: "N lots make \\(c = \\lceil N/n_\\mathrm{c}\\rceil\\) campaigns, of \\(n_\\mathrm{c}\\) lots each except the last, which holds the "
           + "remainder; each ends with a changeover.",
         eq: String.raw`H=\left\lfloor \tfrac{N}{n_{\mathrm{c}}}\right\rfloor\left[\mathrm{span}(n_{\mathrm{c}})+t_{\mathrm{co}}\right]+\left[\mathrm{span}(r)+t_{\mathrm{co}}\right]_{r>0},\quad r=N-n_{\mathrm{c}}\left\lfloor \tfrac{N}{n_{\mathrm{c}}}\right\rfloor` },
     ],
@@ -197,9 +197,9 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
       { sym: "H_{\\mathrm{av}}", means: "hours the train is available in the year (shifts, days, the plant's calendar)", unit: "h/yr" },
       { sym: "\\omega", means: "occupancy of the train: the share of its available hours the plan uses" },
     ],
-    note: "In the engine: the offsets o_j are scheduled in BatchPlanPass.cpp (a side feed backwards, so "
+    note: "In the engine: the offsets \\(o_j\\) are scheduled in BatchPlanPass.cpp (a side feed backwards, so "
       + "that its discharge starts when the stage it feeds starts processing); a stage's busy hours add "
-      + "its own cycles, N t_j/N_op plus the changeovers, and are compared with the available hours.",
+      + "its own cycles, \\(N t_j/N_\\mathrm{op}\\) plus the changeovers, and are compared with the available hours.",
   },
   {
     n: 6,
@@ -241,14 +241,14 @@ export const CAMPAIGN_PLAN_STEPS: readonly LessonStep[] = [
       + "order selects which directions are paid, and the order is a decision.  The fewest hours is not "
       + "necessarily the best plan: demand, shelf life and safety stock decide the rest.",
     derivation: [
-      { step: "Product i makes c_i campaigns; c_i - 1 changeovers separate them and the clean C_i follows "
+      { step: "Product i makes \\(c_i\\) campaigns; \\(c_i - 1\\) changeovers separate them and the clean \\(C_i\\) follows "
           + "the last, so the year is the sum over products.",
         eq: String.raw`H=\sum_i\left[S_i+\left(c_i-1\right)t_{\mathrm{co}}+C_i\right]` },
       { step: "All stages are cleaned at once after the last campaign of i, before the next product k in "
           + "the cyclic order, so the train waits for the longest clean.",
         eq: String.raw`C_i=\max_j\,c_{ij}^{\,(i\to k)}` },
-      { step: "When c_ij depends on j alone, C_i is the same for every i and every successor: H does not "
-          + "depend on the order.  When c_ij depends on the pair, H changes with the set of directed pairs "
+      { step: "When \\(c_{ij}\\) depends on j alone, \\(C_i\\) is the same for every i and every successor: H does not "
+          + "depend on the order.  When \\(c_{ij}\\) depends on the pair, H changes with the set of directed pairs "
           + "(i to k) that the cyclic order contains; n products have (n-1)! cyclic orders.",
         eq: String.raw`\sum_i C_i=\sum_{(i\to k)\in\text{cycle}}\ \max_j\,c_{j}^{\,(i\to k)}` },
     ],
@@ -378,8 +378,8 @@ export const CAMPAIGN_PLAN_LIMITS: readonly LessonLimit[] = [
   {
     id: "two-halves",
     title: "Illustrative plants and published plans",
-    body: "The two illustrative plants are recomputed in this chapter by a second implementation of the "
-      + "engine's method, held by a test to the plans the engine published for two cases (1e-6).  Every "
+    body: "The two illustrative plants are computed in this chapter by the engine's method, written "
+      + "again here; it reproduces the plans the engine published for two cases.  Every "
       + "number of an illustrative plant is an illustration, marked as the chapter's own.  The published "
       + "plans are the case's: the engine ran them, the chapter draws them with the same bars and "
       + "recomputes only the checks it labels.",
@@ -409,7 +409,7 @@ export const CAMPAIGN_PLAN_LIMITS: readonly LessonLimit[] = [
   {
     id: "provenance",
     title: "Sources of the method",
-    body: "The method follows the two textbooks named in the third section; they are cited by title, as "
+    body: "The method follows the two textbooks named in the section on cycle time; they are cited by title, as "
       + "the engine's source cites them, and the chapter and equation numbers of the relations are "
       + "unchecked.  The derivations above stand on the stated assumptions alone.",
   },

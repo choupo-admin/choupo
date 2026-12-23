@@ -441,9 +441,8 @@ export function FrontEndLoadingTool(): JSX.Element {
         </Table.Tbody>
       </PanTable>
       <PanelNote>
-        AACE International Recommended Practice 18R-97, Table 1 (rev. 2020-08-07), as transcribed in the engine&apos;s
-        one home for it, <code>src/postProcessing/EstimateClass.H</code>; the copy in this chapter is held to that file
-        by its test.  The multiplier applies the warning of the 2020 revision to the high side only, as the standard
+        AACE International Recommended Practice 18R-97, Table 1 (rev. 2020-08-07), as transcribed in the
+        engine&apos;s source, <code>src/postProcessing/EstimateClass.H</code>.  The multiplier applies the warning of the 2020 revision to the high side only, as the standard
         states it.
       </PanelNote>
     </Box>
@@ -452,10 +451,10 @@ export function FrontEndLoadingTool(): JSX.Element {
   // ---- section: stages ------------------------------------------------------------
   const stageCard = (
     <Box>
-      <OriginMark of="reference" note="the stage tables of the cited sources, as the research record transcribes them" />
+      <OriginMark of="reference" note="the stage tables of the cited sources" />
       <Text size="sm" mt={4}>
-        The strip selects a stage; the table below it carries the stage table of the research record (section 2.3)
-        with the position of the engine at that fidelity added.
+        The strip selects a stage; the table below it describes that stage, with the position of the
+        engine at that fidelity.
       </Text>
       <Box mt={8}><StageStrip active={stage} onPick={setStage} /></Box>
       <StageDetail s={active} />

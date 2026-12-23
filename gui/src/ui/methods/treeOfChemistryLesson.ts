@@ -41,8 +41,8 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 /** The opening paragraph: the chapter's summary. */
 export const TREE_OPENING =
   "The commodity chemicals form one directed graph. A node is a substance; an edge is a named production route "
-  + "with a balanced equation, a yield band and a citation. Following the edges backwards from any product ends at one "
-  + "of eleven roots: seven organic (ethylene, propylene, the C4 olefins, benzene, toluene, the xylenes, and synthesis "
+  + "with a balanced equation, a yield band and a citation. Following the edges backwards from a product leads to one or more "
+  + "of eleven roots, or to a feedstock that no route makes: seven organic (ethylene, propylene, the C4 olefins, benzene, toluene, the xylenes, and synthesis "
   + "gas with methanol as its first derivative) and four inorganic (ammonia, sulfuric acid, chlorine with caustic soda, "
   + "and the nitric and phosphoric acids). The mass of an input per kilogram of product is the stoichiometric floor "
   + "\\(b\\) divided by the yield \\(y\\); along a chain the ratios multiply; a co-product forms in the ratio of the "
@@ -217,7 +217,7 @@ export const TREE_STEPS: readonly LessonStep[] = [
       + "that carries no H\\(_2\\) term shows none, because its hydrogen entered upstream, inside the substance it consumes.",
     formula: String.raw`\eta_\mathrm{H}=\frac{-\nu_\mathrm{H2}}{\nu_t\,n_\mathrm{C}}`,
     where: [
-      { sym: "\\eta_\\mathrm{H}", means: "moles of H2 consumed per carbon atom of the target", unit: "mol H2 per mol C" },
+      { sym: "\\eta_\\mathrm{H}", means: "moles of H2 consumed per carbon atom of the target", unit: "mol H₂ per mol C" },
       { sym: "\\nu_\\mathrm{H2}", means: "stoichiometric number of H2 in the route (negative when H2 is a reactant)" },
       { sym: "\\nu_t", means: "stoichiometric number of the target (positive)" },
       { sym: "n_\\mathrm{C}", means: "carbon atoms in one molecule of the target, from its formula in the component record" },

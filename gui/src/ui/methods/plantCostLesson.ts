@@ -93,7 +93,7 @@ export const PLANT_COST_STEPS: readonly LessonStep[] = [
       + "largest size per kind of equipment; outside that range the engine extrapolates and says so in its log.",
     formula: String.raw`\log_{10}C_{p,0}=K_1+K_2\log_{10}S+K_3\left(\log_{10}S\right)^{2}\qquad n=\frac{\mathrm{d}\ln C_{p,0}}{\mathrm{d}\ln S}=K_2+2K_3\log_{10}S`,
     where: [
-      { sym: "C_{p,0}", means: "purchased cost at the base date, carbon steel, ambient pressure", unit: "EUR or USD of the base year" },
+      { sym: "C_{p,0}", means: "purchased cost at the base date, carbon steel, ambient pressure", unit: "USD of the base year in the engine" },
       { sym: "S", means: "size of the item in the unit its correlation is written in (m², m³ or kW)" },
       { sym: "K_1,K_2,K_3", means: "constants of the correlation for that kind of equipment" },
       { sym: "n", means: "local size exponent of the cost: the percentage rise of cost for one percent rise of size" },

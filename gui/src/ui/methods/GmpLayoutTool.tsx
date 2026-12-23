@@ -42,7 +42,7 @@ import {
 } from "@mantine/core";
 
 import type { GmpBuilding } from "../../adapters/buildingPayload.js";
-import { floorPlans, type FloorPlan } from "../../case/gmpBuilding.js";
+import { floorPlans, ROLE_WORD, type FloorPlan } from "../../case/gmpBuilding.js";
 import { useCaseFilesRun, type MethodRunState } from "../../case/methodRun.js";
 import { layoutScene } from "../../case/plantLayout.js";
 import { FloorPlanSvg, GmpBuildingSection } from "../GmpBuildingSection.js";
@@ -331,7 +331,7 @@ function ExRooms({ c }: { c: Ctx }): JSX.Element {
           </Text>
           <Tab head={["room", "floor", "role", "grade", "r", "area [m2]"]}
             rows={b.rooms.map((r) => [r.name, r.floor,
-              r.role === "room" ? "room" : `${r.role} (${r.regime})`, r.grade, rankOf(r.grade), r.area])} />
+              r.role === "room" ? "room" : `${ROLE_WORD[r.role] ?? r.role} (${r.regime})`, r.grade, rankOf(r.grade), r.area])} />
         </>
       )}
     </Example>

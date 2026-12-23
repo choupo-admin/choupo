@@ -121,7 +121,7 @@ export const FEL_STEPS: readonly LessonStep[] = [
       { sym: "H_{i,\\mathrm{opt}}", means: "the high fraction of class i at the optimistic end", unit: "-" },
       { sym: "H_{j,\\mathrm{pess}}", means: "the high fraction of class j at the pessimistic end", unit: "-" },
     ],
-    note: "In the engine: the pessimistic-corner default and its announcement are in src/postProcessing/EconomicsPass.cpp (section 9, the report); the header EstimateClass.H "
+    note: "In the engine: the pessimistic-corner default and its announcement are in src/postProcessing/EconomicsPass.cpp; the header EstimateClass.H "
       + "explains why the default is the pessimistic corner.",
   },
   {
@@ -231,7 +231,7 @@ export const FEL_LIMITS: readonly LessonLimit[] = [
     id: "points",
     title: "Point estimates of the figures",
     body: "The starting values of the controls are round numbers chosen to make the arithmetic visible, not the cost of any plant. No price or cost of a real "
-      + "project is curated in this repository. The fixed capitals of the stage cases are the engine's results on the cases' own, declared inputs.",
+      + "project is used. The fixed capitals of the stage cases are the engine's results on the cases' own, declared inputs.",
   },
   {
     id: "stage-cases",
@@ -249,7 +249,7 @@ export const FEL_LIMITS: readonly LessonLimit[] = [
   {
     id: "provenance",
     title: "Provenance of the quotations",
-    body: "The passages of AACE 18R-97 are quoted from a research note of this project, which transcribes them from the "
+    body: "The passages of AACE 18R-97 are quoted from the "
       + "2005 and 2020 revisions; the textbook chapter cited for the classes is named by chapter, and its equations are not reproduced.",
   },
 ];
