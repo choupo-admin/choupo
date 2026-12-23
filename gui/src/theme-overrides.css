@@ -275,7 +275,8 @@ License
   white-space: normal;
   overflow: visible;
   text-overflow: clip;
-  overflow-wrap: anywhere;
+  /* break-word, not anywhere: a narrow table column must not break a word */
+  overflow-wrap: break-word;
   line-height: 1.25;
 }
 

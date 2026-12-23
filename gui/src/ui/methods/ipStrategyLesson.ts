@@ -1503,7 +1503,7 @@ export const IP_SOURCES: readonly IpSource[] = [
       + "opt-out and its withdrawal)",
     url: "https://www.unifiedpatentcourt.org/sites/default/files/upc-agreement.pdf",
     note: "Read 2026-11-09 in the Official Journal text as the court "
-      + "publishes it; EUR-Lex refused automated access.  The text is the "
+      + "publishes it.  The text is the "
       + "Agreement as published in 2013.  Its Art. 7(2) names Paris, London "
       + "and Munich for the central division, where the EPO's UPC page "
       + "(August 2024) names Paris and Munich; the act that changed it was "
@@ -1516,8 +1516,7 @@ export const IP_SOURCES: readonly IpSource[] = [
       + "(unitary effect only in the states where the UPC has exclusive "
       + "jurisdiction at the date of registration)",
     url: "https://www.epo.org/en/legal/up-upc/2022/eu20121257.html",
-    note: "Read 2026-11-09 in the EPO's text of the Regulation; EUR-Lex "
-      + "refused automated access" },
+    note: "Read 2026-11-09 in the EPO's text of the Regulation" },
   { short: "UPC Presidium PR/17042023", cite: "Presidium of the Unified "
       + "Patent Court, decision of 17 April 2023 designating the presiding "
       + "judges of the central, local and regional divisions",
@@ -1525,10 +1524,8 @@ export const IP_SOURCES: readonly IpSource[] = [
       + "the divisions",
     url: "https://www.unifiedpatentcourt.org/sites/default/files/upc_documents/"
       + "decision-of-presidium_designation-of-presiding-lqj_en_0.pdf",
-    note: "The court's web pages refused automated access; this decision "
-      + "and an order of the Lisbon local division of 8 May 2025 "
-      + "(UPC_CFI_41/2025), both published on the court's site, were read "
-      + "instead" },
+    note: "Read together with an order of the Lisbon local division of "
+      + "8 May 2025 (UPC_CFI_41/2025), also published on the court's site" },
   { short: "TRIPS", cite: "Agreement on Trade-Related Aspects of "
       + "Intellectual Property Rights (WTO)",
     read: "Arts. 31(l), 33, 34, 39",
@@ -1542,7 +1539,7 @@ export const IP_SOURCES: readonly IpSource[] = [
     read: "Arts. 1(3), 2(1), 3(1), 4(2)-(3)",
     url: "https://www.legislation.gov.uk/eudr/2016/943/contents",
     note: "Read in the UK National Archives' copy of the directive as "
-      + "adopted; EUR-Lex refused automated access" },
+      + "adopted" },
   { short: "CPI", cite: "Código da Propriedade Industrial, Decreto-Lei "
       + "110/2018 (Portugal), consolidated text",
     read: "Arts. 32, 34, 55, 56, 58, 66, 99, 100, 105, 108, 110, 114, 115, "
@@ -1590,8 +1587,7 @@ export const IP_SOURCES: readonly IpSource[] = [
       + "Assertion Entity Activity: An FTC Study, October 2016",
     read: "Definition of PAEs; portfolio and litigation PAEs",
     url: "https://www.ftc.gov/reports/patent-assertion-entity-activity-ftc-study",
-    note: "Read through a search tool's reading of ftc.gov; the direct "
-      + "fetch failed" },
+    note: "The study itself was not read, only a summary of its page" },
   { short: "Cohen, Nelson, Walsh", cite: "W. M. Cohen, R. R. Nelson, J. P. "
       + "Walsh, Protecting Their Intellectual Assets: Appropriability "
       + "Conditions and Why U.S. Manufacturing Firms Patent (or Not), NBER "
@@ -1618,17 +1614,16 @@ export const IP_SOURCES: readonly IpSource[] = [
       + "industrielle (France), e-Soleau",
     read: "Proof that a document existed on a date; kept five years, "
       + "extendable",
-    note: "That it confers no intellectual property right was read through "
-      + "a search tool's reading of inpi.fr pages",
+    note: "That it confers no intellectual property right was read in a "
+      + "summary of the institute's pages, not in the pages themselves",
     url: "https://www.inpi.fr/realiser-demarches/propriete-intellectuelle/"
       + "deposer-une-e-soleau-ou-un-entiercement" },
   { short: "BOIP i-DEPOT", cite: "Benelux Office for Intellectual "
       + "Property, i-DEPOT",
     read: "A dated deposit offered by the Benelux office",
     url: "https://www.boip.int/en/entrepreneurs/ideas/submit-an-i-depot",
-    note: "Read only through a search tool's reading of boip.int; the "
-      + "direct fetch was refused, so the chapter claims no more than that "
-      + "the deposit exists" },
+    note: "Read only in a summary of the office's page, so the chapter "
+      + "claims no more than that the deposit exists" },
   { short: "Wright cases", cite: "Wright Co. v. Herring-Curtiss Co., 204 F. "
       + "597 (W.D.N.Y. 1913); 211 F. 654 (2d Cir. 1914)",
     read: "Patent 821,393, filed 23 March 1903, granted 22 May 1906; the "

@@ -20,6 +20,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { Box, Text } from "@mantine/core";
+import { niceTicks } from "./axisTicks.js";
 
 export interface ChartSeries {
   id: string;
@@ -83,22 +84,23 @@ export function DryChart({
   const [ylo, yhi] = yDomain ?? domainOf(ys, 0.06, yZero);
   const toX = (x: number): number => X0 + ((X1 - X0) * (x - xlo)) / (xhi - xlo || 1);
   const toY = (y: number): number => Y1 - ((Y1 - Y0) * (y - ylo)) / (yhi - ylo || 1);
-  const ticks = [0, 0.25, 0.5, 0.75, 1];
   return (
     <Box style={{ width: "100%" }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={aria}
         style={{ display: "block", maxHeight: 360 }}>
-        {ticks.map((f) => {
-          const x = xlo + f * (xhi - xlo), y = ylo + f * (yhi - ylo);
-          return (
-            <g key={f}>
-              <line x1={toX(x)} x2={toX(x)} y1={Y0} y2={Y1} stroke={GRID} strokeWidth={0.6} />
-              <text x={toX(x)} y={Y1 + 15} textAnchor="middle" fontSize={11} fill={INK}>{tick(x)}</text>
-              <line x1={X0} x2={X1} y1={toY(y)} y2={toY(y)} stroke={GRID} strokeWidth={0.6} />
-              <text x={X0 - 6} y={toY(y) + 4} textAnchor="end" fontSize={11} fill={INK}>{tick(y)}</text>
-            </g>
-          );
-        })}
+        <rect x={X0} y={Y0} width={X1 - X0} height={Y1 - Y0} fill="none" stroke={GRID} strokeWidth={0.8} />
+        {niceTicks(xlo, xhi).map((x) => (
+          <g key={`x${x}`}>
+            <line x1={toX(x)} x2={toX(x)} y1={Y0} y2={Y1} stroke={GRID} strokeWidth={0.6} />
+            <text x={toX(x)} y={Y1 + 15} textAnchor="middle" fontSize={11} fill={INK}>{tick(x)}</text>
+          </g>
+        ))}
+        {niceTicks(ylo, yhi).map((y) => (
+          <g key={`y${y}`}>
+            <line x1={X0} x2={X1} y1={toY(y)} y2={toY(y)} stroke={GRID} strokeWidth={0.6} />
+            <text x={X0 - 6} y={toY(y) + 4} textAnchor="end" fontSize={11} fill={INK}>{tick(y)}</text>
+          </g>
+        ))}
         <text x={(X0 + X1) / 2} y={H - 8} textAnchor="middle" fontSize={12} fill={INK}>{xLabel}</text>
         <text x={14} y={(Y0 + Y1) / 2} textAnchor="middle" fontSize={12} fill={INK}
           transform={`rotate(-90 14 ${(Y0 + Y1) / 2})`}>{yLabel}</text>

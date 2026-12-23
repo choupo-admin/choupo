@@ -242,9 +242,9 @@ export function GmpBuildingSection({ building, scene, items = [], caseName = "",
         )}
       </Group>
       <Text size="xs" c="dimmed" mb={4}>
-        {building.rooms.length} rooms on {building.floors.length} floor(s),{" "}
-        {Number(building.floorArea.toFixed(1))} m²; {building.findings.length} finding(s).
-        {" "}{building.reason}
+        {building.rooms.length} rooms on {building.floors.length} {building.floors.length === 1 ? "floor" : "floors"},{" "}
+        {Number(building.floorArea.toFixed(1))} m²; {building.findings.length} {building.findings.length === 1 ? "finding" : "findings"}.
+        {" "}{building.reason.charAt(0).toUpperCase() + building.reason.slice(1)}
       </Text>
       <GmpLegend building={building} />
       <PlantLayout3D scene={shown} height={viewHeight} extend={extend} toolbarExtra={toggles} />

@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 130 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 140 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -303,3 +303,11 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 130 o
 | batch plan | 2 * | tutorials/batch/plant/donepezil02_two_strengths | two products, their order |
 | appraisal | 5 * | tutorials/steady/economics/economics02_irr_sweep | rate of return against an input |
 | appraisal | 6 | tutorials/steady/economics/economics03_startup_years | construction, ramp-up, loan |
+| tablet plants | 1 (canonical) * | tutorials/batch/plant/donepezil01_tablets | mass balance, batch plan, price |
+| tablet plants | 2 * | tutorials/batch/plant/donepezil02_two_strengths | two strengths |
+| tablet plants | 3 | tutorials/batch/plant/apalutamide01_tablets | dispersion route, quotes, ramp-up |
+| frequency response | 1 * | tutorials/ctrl/ctrl19_freq_response_cstr | one frequency |
+| frequency response | 2 (canonical) * | tutorials/ctrl/ctrl20_bode_cstr | a sweep of frequencies |
+| multi-loop control | 1 (canonical) * | tutorials/ctrl/ctrl22_reactor_level_and_temperature | two loops |
+| batch electrodialysis | 1 (canonical) | tutorials/batch/electrodialysis/edbatch01_constant_current | constant current, with an operator's panel |
+| data reconciliation | 1 (canonical) * | tutorials/props/reconciliation/reconcile01_recycle_loop | gross error, exclusion, prior |
