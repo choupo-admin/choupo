@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 342 concepts, each with one home section, and 1607 links to them from the prose of 171 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 342 concepts, each with one home section, and 1608 links to them from the prose of 171 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -242,7 +242,7 @@ There are 342 concepts, each with one home section, and 1607 links to them from 
 | Conversion (`conversion`) | fractional conversion, conversion of the limiting reactant, conversion of A | `reactor-balances`: Stoichiometry, extent of reaction and conversion (`step=stoichiometry-extent-of-reaction-and-conversion`) | 4 chapters |
 | Percent excess (`percent-excess`) | excess of B, excess reactant | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 1 chapters |
 | Yield (`yield`) | yield of the desired product, yield of B, yield of D | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 1 chapters |
-| Selectivity (`selectivity`) | selectivity of B, selectivity of D, overall selectivity, instantaneous selectivity | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 0 chapters |
+| Selectivity (`selectivity`) | selectivity of B, selectivity of D, overall selectivity, instantaneous selectivity | `reactor-balances`: Excess, yield and selectivity (`step=excess-yield-and-selectivity`) | 1 chapters |
 | Plug-flow reactor (`plug-flow-reactor`) | plug flow reactor | `reactor-balances`: Plug-flow reactor (`step=plug-flow-reactor`) | 4 chapters |
 | Kirchhoff's relation (`kirchhoff-relation`) | Kirchhoff relation | `reaction-enthalpy`: Kirchhoff's relation (`step=kirchhoff-s-relation`) | 1 chapters |
 | van 't Hoff equation (`vant-hoff-equation`) | van 't Hoff, van't Hoff | `standard-state`: Temperature dependence of the equilibrium constant (`step=temperature-dependence-of-the-equilibrium-constant`) | 17 chapters |

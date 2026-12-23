@@ -201,7 +201,7 @@ s_j = \begin{cases} +1 & \xi_j^{\,0}\,\Delta H_j < 0 \\ -1 & \xi_j^{\,0}\,\Delta
       + "Where methanation runs on the bed, whether through another catalyst, a hotter spot or a poisoned "
       + "promoter, the declared equilibrium is not a conservative estimate; it answers a question the plant "
       + "is not asking.  The Gibbs result on the same feed is the bound that gives the thermodynamic "
-      + "outcome when the kinetics no longer protect the declared selectivity, and the distance between "
+      + "outcome when the kinetics no longer protect the declared {@selectivity|selectivity}, and the distance between "
       + "the two columns of the figure measures the premise the declared list makes.",
     note: "The single-reaction equilibrium across temperature and pressure is the subject of the chapter on "
       + "equilibrium landscapes; the present chapter is the level above it, where the choice of which "

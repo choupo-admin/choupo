@@ -58,7 +58,7 @@ export const LIMITING_OPENING = "A reactor fed with two reactants, A and B, in a
   + "per-pass conversion \\(X\\) and the purge fraction \\(p\\), and it divides a relative error \\(\\varepsilon\\) "
   + "of the fresh feed by \\(p\\).  A loss that takes the reactants in another proportion than the loop's own "
   + "(gas dissolved in a liquid product) shifts \\(r_\\mathrm{in}\\) even for \\(\\varepsilon = 0\\).  What is left "
-  + "to choose is which reactant is limiting, decided by safety, selectivity, cost or equilibrium, and the size "
+  + "to choose is which reactant is limiting, decided by safety, {@selectivity|selectivity}, cost or equilibrium, and the size "
   + "of the excess at the inlet, an economic variable.  The figure evaluates the closed form of a loop with a "
   + "non-selective purge for the ammonia stoichiometry, \\(\\mathrm{N_2} + 3\\,\\mathrm{H_2} \\to 2\\,\\mathrm{NH_3}\\).";
 

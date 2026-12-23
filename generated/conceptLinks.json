@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 342,
-  "linkCount": 1607,
+  "linkCount": 1608,
   "chapterCount": 171,
   "concepts": [
     {
@@ -8888,7 +8888,12 @@
       "toolLabel": "Mole and energy balances of a chemical reactor",
       "key": "excess-yield-and-selectivity",
       "title": "Excess, yield and selectivity",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "declared-pathways",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "plug-flow-reactor",
@@ -16893,6 +16898,10 @@
         {
           "concept": "vant-hoff-equation",
           "in": "Approach temperature of a declared reaction"
+        },
+        {
+          "concept": "selectivity",
+          "in": "Declared lists and the Gibbs bound"
         },
         {
           "concept": "chemical-potential",
