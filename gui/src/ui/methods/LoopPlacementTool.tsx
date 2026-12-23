@@ -50,6 +50,7 @@ import {
   rga2, SP_T_K, SP_X, STEP_F_KMOL_S, STEP_TJ_K, stateFromKpis, VALVE_SITES, verdict,
   type Gain2, type LoopState,
 } from "./loopPlacementMath.js";
+import { PairingsFigure, ReturnPathFigure } from "./LoopPlacementFigures.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 
 const fmt = (v: number, d = 3): string =>
@@ -367,8 +368,10 @@ export function LoopPlacementTool(): JSX.Element {
       pieces: [bench(<DofCounter />), bench(modelNote), { kind: "step", n: 1 }, bench(example1)] },
     { id: "level", title: titleOf(2), pieces: [{ kind: "step", n: 2 }, bench(example2)] },
     { id: "gain-matrix", title: titleOf(3), pieces: [{ kind: "step", n: 3 }, bench(example3)] },
-    { id: "rga", title: titleOf(4), pieces: [{ kind: "step", n: 4 }, bench(example4)] },
-    { id: "pairings", title: titleOf(5), pieces: [{ kind: "step", n: 5 }, bench(example5)] },
+    { id: "rga", title: titleOf(4), pieces: [{ kind: "step", n: 4 }, bench(example4),
+      ...(K ? [bench(<ReturnPathFigure K={K} mark={<OriginMark of={["engine", "page"]} run={gainRun}
+        arithmetic="direct = own gain x step; back = the other valve's gain x the move that holds the composition; their sum" />} />)] : [])] },
+    { id: "pairings", title: titleOf(5), pieces: [{ kind: "step", n: 5 }, bench(<PairingsFigure K={K} />), bench(example5)] },
     { id: "allocation", title: titleOf(6), pieces: [{ kind: "step", n: 6 }, bench(example6)] },
   ];
 
