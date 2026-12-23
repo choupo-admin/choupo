@@ -48,6 +48,7 @@ import {
   BALANCE_WITNESS, DECLARED, contactRoute, convectiveFacts, heaterDuty,
   solveAir, solveSteam, solveVacuum, solveWater, type ConvectiveFacts,
 } from "./dryingBalanceFacts.js";
+import { DryerFlowsFigure, HeatPerWaterFigure } from "./dryingBalanceFigures.js";
 
 export const BALANCE_THEORY_LABEL = "sec:drying-balance";
 
@@ -462,8 +463,20 @@ export function DryingBalanceTool({ result }: { result?: RunResult | null } = {}
     limits: BALANCE_LIMITS,
     blocks: balanceBlocks({
       figure: <DryerMatrixFigure />,
-      convective: <ConvectiveRoute f={f} busy={busy} err={result === undefined ? run.err : null} />,
-      contact: <ContactRouteCard f={f} />,
+      convective: (
+        <Stack gap="sm">
+          <DryerFlowsFigure f={f} mark={<><OriginMark of="engine" run={liveRun(busy, `flows:${f.waterRemoved ?? "-"}`)} note="the streams and the moisture contents of the run" />
+            <OriginMark of="page" arithmetic="water in and out = m_s X; vapor in and out = G Y; dry air per kilogram of water = G / water removed" /></>} />
+          <ConvectiveRoute f={f} busy={busy} err={result === undefined ? run.err : null} />
+        </Stack>
+      ),
+      contact: (
+        <Stack gap="sm">
+          <ContactRouteCard f={f} />
+          <HeatPerWaterFigure f={f} mark={<OriginMark of={["page", "assumption"]} assumed="the constants of the heater and of the contact dryer named in the two cards"
+            arithmetic="heat per kilogram = Q_h / water removed for the direct dryer; Q / condensate for the contact dryer, latent and sensible apart" />} />
+        </Stack>
+      ),
       problems: <Problems />,
     }),
   };
