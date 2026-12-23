@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoProps;
 description   "The whole catalogue (every record with measured Hansen numbers) ranked by RED against polystyrene, and the best blends of two and three, beside the thesis's own dissolution ratings of thirteen solvents";
 verbosity     3;

@@ -10,7 +10,7 @@
   column18_partial_condenser -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Benzene/toluene column with a PARTIAL condenser (Wang-Henke)";
 

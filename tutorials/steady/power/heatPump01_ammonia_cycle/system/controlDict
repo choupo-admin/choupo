@@ -2,6 +2,7 @@
   heatPump01_ammonia_cycle  --  meta-control
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoSolve;
 description   "Vapour-compression cycle of ammonia on its reference equation (Gao 2023): evaporator, compressor, condenser and expansion valve between two saturation pressures; the work and both duties are the result, the first law closes the loop (the heat pump and the refrigerator are this one machine).";
 

@@ -10,7 +10,7 @@
   flash_if97_nonvolatile_trace -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Isothermal flash at 1 bar of IF97 water with 1e-4 sucrose (nonvolatile), 372.762 K: the liquid at x*Psat, duty = V*F*dHvap";
 

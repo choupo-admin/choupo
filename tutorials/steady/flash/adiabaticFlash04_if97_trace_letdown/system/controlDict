@@ -10,7 +10,7 @@
   adiabaticFlash04_if97_trace_letdown -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Adiabatic flash, water 450 K 20 bar -> 1 bar: IAPWS-IF97 water with 1e-5 methanol";
 

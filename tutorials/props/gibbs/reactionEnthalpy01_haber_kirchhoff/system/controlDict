@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoProps;
 description   "The reaction enthalpy is a function of temperature: N2 + 3 H2 -> 2 NH3 priced from 25 C to 527 C on the formation surface -- the witness of the reaction-enthalpy EduTool";
 verbosity     2;

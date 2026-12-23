@@ -10,7 +10,7 @@
   mixer01_water_steam_plateau -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Adiabatic mixer, IF97 water: 300 K liquid + 450 K steam at 1 bar end inside the saturation plateau";
 

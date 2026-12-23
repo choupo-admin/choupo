@@ -28,6 +28,7 @@
   the stiffness lesson, seen.
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoBatch;
 description   "Adiabatic constant-V H2/O2 ignition at 1100 K (O Conaire 2004 H2/O2 kinetics, NASA-9 thermo); Rosenbrock23 stiff solver; reports ignition delay";
 

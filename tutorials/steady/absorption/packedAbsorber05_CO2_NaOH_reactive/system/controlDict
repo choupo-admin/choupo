@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoSolve;
 description   "Packed absorber, CO2 from N2 into 0.5 M aqueous NaOH: speciated bulk (pitzerHMW) and the electrolyte reactive film, isothermal (C715 E1b)";
 

@@ -10,7 +10,7 @@
   process01_reactor_flash -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Two-unit flowsheet: CSTR -> isothermal flash";
 

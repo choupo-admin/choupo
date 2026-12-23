@@ -10,7 +10,7 @@
   adiabaticFlash08_if97_trace_stall_rescue -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Adiabatic flash of a liquid, IAPWS-IF97 water with 1e-4 ethylene glycol, 1.2 -> 1 bar, feed 372.756 K: Newton stalls and the bisection rescue closes it";
 

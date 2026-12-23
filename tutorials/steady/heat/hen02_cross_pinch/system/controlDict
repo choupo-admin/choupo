@@ -14,7 +14,7 @@
   below it.  The pinch pass reads the extra utility the move costs.
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Sequential HEN design: one match moved across the pinch (dTmin 20 K)";
 

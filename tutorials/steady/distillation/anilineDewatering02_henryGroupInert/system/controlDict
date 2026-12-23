@@ -10,7 +10,7 @@
   anilineDewatering01_decanter -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Aniline plant, separator and dewatering column: LL split at 40 C, feed preheated to 379 K, a 12-stage full-MESH stripper with an overhead decanter on the aniline-water heteroazeotrope; dry aniline at 486 ppm water. See README.";
 

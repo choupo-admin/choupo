@@ -28,6 +28,7 @@
     NUMERICS against the closed form, and that claim is independent of the
     surrogate's values.                                                        */
 
+tier          tutorial;
 application   choupoProps;
 description   "Single catalyst pellet: intraparticle concentration field, effectiveness factor, and the eta(phi) family, each verified against the first-order isothermal closed form";
 verbosity     3;

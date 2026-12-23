@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoProps;
 description   "DIDACTIC EXAMPLE WITH SYNTHETIC PARAMETERS: two fictitious solvents A and B, a fictitious polymer P between them -- the Hansen distance along the A/B line has its minimum at 50:50 by volume, hand-checkable";
 verbosity     3;

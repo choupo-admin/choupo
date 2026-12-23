@@ -10,7 +10,7 @@
   column26b_butanol_water_decanter_split -- meta-control
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoSolve;
 description   "Water + 1-butanol column whose decanter returns the organic layer whole and 30 % of the aqueous layer, heated";
 
