@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 120 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 130 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -286,3 +286,20 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 120 o
 | appraisal | 2 * | tutorials/steady/economics/economics04_building_royalty_breakeven | building, royalty, break-even |
 | appraisal | 3 * | tutorials/steady/economics/economics05_books_working_capital | itemised working capital |
 | appraisal | 4 * | tutorials/steady/economics/economics05b_books_with_loan | loan |
+| commodity routes | 1 (canonical) * | tutorials/steady/reactors/screen01_methanol_routes | routes to one product |
+| bought equipment | 1 (canonical) | tutorials/steady/heat/hxBought01_margin_and_stock | margin and stock tubes |
+| bought equipment | 2 | tutorials/plant/line01_pumped_drum | bore from velocity windows and prices |
+| bought equipment | 3 | tutorials/steady/rotating/compressor03_staged_design | stages and driver rating |
+| ammonia converter | 1 | tutorials/steady/reactors/ammoniaReactor03_equilibriumApproach | volume from space velocity |
+| ammonia converter | 2 | tutorials/steady/reactors/ammoniaReactor04_kineticSizing | volume from the rate law |
+| plant layout | 1 | tutorials/plant/line01_pumped_drum | few items, one line |
+| plant layout | 2 (canonical) | tutorials/plant/ammonia02_full_plant | site, zones, roads |
+| project stages | 1 | tutorials/plant/ammoniaPEQ02_feasibility150bar | duties only |
+| project stages | 2 | tutorials/plant/ammoniaPEQ03_basicDesign | kinetic beds, exchangers |
+| project stages | 3 (canonical) | tutorials/plant/ammoniaPEQ_baseCase | the full reference plant |
+| GMP building | 1 * | tutorials/steady/drying/sprayDryer07_design | one line in a building |
+| GMP building | 2 (canonical) * | tutorials/batch/plant/apalutamide01_tablets | a complete building |
+| batch plan | 1 (canonical) * | tutorials/batch/plant/apalutamide01_tablets | one product |
+| batch plan | 2 * | tutorials/batch/plant/donepezil02_two_strengths | two products, their order |
+| appraisal | 5 * | tutorials/steady/economics/economics02_irr_sweep | rate of return against an input |
+| appraisal | 6 | tutorials/steady/economics/economics03_startup_years | construction, ramp-up, loan |
