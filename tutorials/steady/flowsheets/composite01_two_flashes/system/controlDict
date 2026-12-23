@@ -16,7 +16,7 @@
   above the leaf node (leaf01_flash), the level below the plant.
 \*---------------------------------------------------------------------------*/
 
-tier          witness;
+tier          tutorial;
 application   choupoSolve;
 description   "Composite node: two flashes in series (sectored-layout step 2)";
 
