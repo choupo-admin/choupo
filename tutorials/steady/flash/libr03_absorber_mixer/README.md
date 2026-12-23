@@ -31,5 +31,12 @@ its bubble pressure, so its path is unchanged: run before and after the
 slice, every report file byte-identical (the log differs only in the run
 id, the timing and the commit stamp).  Its partner `libr02` now boils.
 
+**The density slice (C776 S4) moved it, by the solute's pressure term.**
+The liquid-density door now reads the formulation's own density, so the
+solute's share of v (1 - alpha T) dP in the liquid enthalpy is priced
+(Theory Guide `sec:dedicated-density`): T_out 346.6615464 -> 346.6598988 K,
+S_gen 5.881409 -> 5.879050 W/K; every number quoted above keeps its
+printed digits.
+
 Theory Guide `sec:dedicated-flowsheet`; design note
 `docs/design/libr-water-patek2006.md` Sec. 6.3-6.4.

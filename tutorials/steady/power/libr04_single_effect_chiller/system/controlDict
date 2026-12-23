@@ -1,0 +1,24 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  libr04_single_effect_chiller -- meta-control
+\*---------------------------------------------------------------------------*/
+
+tier          witness;
+application   choupoSolve;
+description   "Single-effect LiBr-water absorption chiller as one flowsheet: absorber (a mixer at a declared temperature), solution pump, solution heat exchanger (two units joined by a heat wire), generator (an isothermal flash), condenser, two expansion valves and evaporator, closed by one tear; the package answers from the dedicated formulation of {LiBr, water}, which the case never names.";
+
+verbosity     3;
+
+reports
+{
+    streamTable    { }
+    massBalance    { }
+    energyBalance  { }
+}

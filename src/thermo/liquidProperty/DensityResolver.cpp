@@ -13,6 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 #include "DensityResolver.H"
+#include "DedicatedDensity.H"
 
 #include "DensityLeaf.H"
 #include "IonVolume.H"
@@ -333,6 +334,15 @@ DensityResolution resolveCatalogue(const ThermoPackage& thermo, const std::vecto
     std::vector<std::string> missing;
     if (set.size() >= 2)
     {
+        //  (2a) C776 S4: the set IS the package's {salt, solvent} and the
+        //  package found a formulation dedicated to it: its own density
+        //  equation (DedicatedDensity.H), ahead of any law or mixing rule --
+        //  the formulation the package answers from answers the volume too.
+        if (DedicatedDensity::appliesTo(thermo, set))
+        {
+            r.method = "dedicatedFormulation";
+            return r;
+        }
         const std::string rec = SolutionLaw::recordFor(thermo, set);
         std::string listed;
         for (const std::size_t i : set)

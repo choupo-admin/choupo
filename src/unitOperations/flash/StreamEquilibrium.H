@@ -575,7 +575,7 @@ pureSaturationProximity(scalar               T,
     for (std::size_t i = 0; i < z.size() && i < thermo.n(); ++i)
         if (z[i] > 0.0) { ++nPresent; idx = i; }
     if (nPresent != 1)                        return std::nullopt;
-    if (thermo.phasesOfType("vapor").empty()) return std::nullopt;
+    if (!hasVapourToResolve(thermo))          return std::nullopt;   // C776 S4
     if (thermo.isHenrySolute(idx))            return std::nullopt;
     if (thermo.isMixedHenrySolute(idx))       return std::nullopt;   // C729 S2
     if (aboveEveryCriticalT(T, z, thermo))    return std::nullopt;
@@ -880,6 +880,15 @@ declaredPhaseVerdict(const std::string&   name,
     using Kind = DeclaredPhaseVerdict::Kind;
     DeclaredPhaseVerdict out;
     if (!s.phasePinned || !(s.vf <= 0.0 || s.vf >= 1.0)) return out;
+    //  C776 S4: NOT yet `hasVapourToResolve`.  Measured with it: six
+    //  electrolyte evaporator tutorials are refused -- evaporator06-09 and
+    //  thermoTest/model2_pitzer_evaporator author their heating steam
+    //  `saturatedSteam130C` (`phase gas;`) at 401.6288333 K and 270 kPa,
+    //  1.49 K below their own package's Tsat (403.116 K); evaporator11 its
+    //  `steam` at 388.75 K and 178.66826 kPa, 1.08 K below 389.832 K.  This
+    //  verdict never saw a package with no phase object.  The cases' data
+    //  must be put right first (their numbers move); until then the verdict
+    //  keeps the old test.
     if (!(s.F > 0.0) || thermo.phasesOfType("vapor").empty()) return out;
     const bool declaredLiquid = s.vf <= 0.0;
     const auto sole = soleComponent(s.z);

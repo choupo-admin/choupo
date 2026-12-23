@@ -836,7 +836,22 @@ package without phase objects (the single-salt electrolyte packages):
 non-empty, so it priced the carried liquid (468.54 K, silent).  Now
 `flashState::hasVapourToResolve`: a vapour phase object, OR no phase object
 and a vapour model.  A heater whose duty leaves a boiling liquid outside the
-package's window refuses by name ("no outlet state to publish").  If
+package's window refuses by name ("no outlet state to publish").  C776 S4:
+the isothermal flash's FEED split and `pureSaturationProximity` read the
+same predicate (a boiling feed to a flash on such a package was priced as a
+liquid: 61.92 kW for an identity operation, now 0); `declaredPhaseVerdict`
+keeps the old test (moved, it refuses six evaporator tutorials whose
+authored steam is 1.1-1.5 K subcooled on their own package -- data owed).
+The liquid-DENSITY door reads the dedicated formulation for the set that IS
+the package's {salt, solvent} (method `dedicatedFormulation.PatekLiBr`,
+`src/thermo/liquidProperty/DedicatedDensity.H`; Theory Guide
+`sec:dedicated-density`): a pump lifts the solution, and the solute's
+pressure term of the liquid enthalpy is priced.  The whole machine:
+`tutorials/steady/power/libr04_single_effect_chiller` (absorber = mixer at
+T, pump, exchanger = one-inlet mixer + heater + heat wire, generator =
+isothermalFlash, phaseChanger condenser/evaporator, two valves, one tear;
+COP 0.7085, Carnot 1.094).  `heatExchanger` and `phaseChanger(outletT)`
+cannot carry this solution (component liquid cp; LiBr has none).  If
 a user asks "how do I pick
 the LiBr formulation": declare `components ( LiBr water )`; there is nothing
 to pick.  Theory Guide `sec:dedicated-formulation`.

@@ -27496,6 +27496,26 @@ equilibrium lies there.  The search is framed as a trial (core/Advisory.H):
 what its trial states raise is listed as the solver's path, and only the
 state read back at $T_{\text{out}}$ speaks for the outlet.
 
+\emph{The same rule where the question is asked} (C776 S4).  Two more
+readers kept the old test until 2026-12-23 and read
+\code{hasVapourToResolve} now: the isothermal flash's own pricing of its
+FEED (the split it subtracts from the outlet to get the duty) and the
+pure-fluid saturation proximity (the condenser's and the evaporator's
+saturated outlets are priced on their producer's side, as on every other
+package).  A third, the declared-phase verdict on an authored inlet, keeps
+the old test: moved, it refuses six electrolyte evaporator tutorials
+whose authored heating steam lies 1.1--1.5~K below their own package's
+saturation temperature, a contradiction it never saw on this kind of
+package; their data are to be put right first.  Measured
+on the libr02 feed brought to the flash's own state (363.15~K, 7.4~kPa, an
+identity operation): before, the flash priced the boiling feed as a liquid
+and printed $Q=61.917$~kW, the energy report (which already resolved the
+feed) a 100\,\% residual and a second-law alarm of $-170.5$~W/K; after,
+$Q=-7\times10^{-10}$~kW, residual $-7\times10^{-10}$~kW, $S_{\text{gen}}
+=1.9\times10^{-9}$~W/K.  Every electrolyte flowsheet tutorial run before
+and after the two readers moved: every report and converged file
+byte-identical (the LiBr witnesses included).
+
 \paragraph{Validity.}  Exactly one volatile component present, a
 vapour--liquid phase set, and a package whose $K_v$ is continuous in $s$
 inside what it accepts.  Implemented in
@@ -30613,6 +30633,49 @@ boils 1000~kg/h of 57~wt\,\% solution at 7.4~kPa and 363.15~K into
 82.48~kg/h of water vapour and 917.52~kg/h of 62.12~wt\,\% strong solution,
 duty 78.88~kW; a heater on the pumped liquid plus an adiabatic flash to
 7.4~kPa reaches the same state.
+
+\emph{The density} (C776 S4).\label{sec:dedicated-density}  The
+formulation carries its own density equation (Eq.~\ref{eq:patek-rho});
+the liquid-density door (\code{liquidProperty}) now reads it for the set
+that IS the package's $\{$salt, solvent$\}$ when the package found a
+dedicated formulation, ahead of any solution law or mixing rule:
+\begin{equation}
+  v(T,x) = \frac{1}{\rho(T,x)},\qquad
+  \rho_{\rm mass} = \frac{x\,M_s + (1-x)\,M_w}{v},
+  \label{eq:dedicated-density}
+\end{equation}
+$\rho(T,x)$ the formulation's molar density of the solution
+(Eq.~\ref{eq:patek-rho}), $M_s$, $M_w$ the component records' molar masses
+(so that a pump's $v=M_{\rm mix}/\rho_{\rm mass}$ is the formulation's
+molar volume exactly).  The state passes the formulation's own door first
+(window and crystallisation line); outside it the request is a typed
+refusal with the formulation's sentence, never another method.  The
+equation is at the solution's vapour--liquid equilibrium and carries no
+pressure term, as a solution record's law; its stated accuracy is the
+paper's (Table~5, RMS 0.44\,\%).  Until this slice the door refused the set
+(``no method applies'') and a pump could not lift the solution.  With a
+volume, the solute's pressure term of the liquid enthalpy is priced where
+the solvent alone is a liquid at $(T,P)$ (it is not at the generator: the
+water alone would boil there, and the term is left out and said); at the
+chiller's pressures (at most 7.4~kPa against the water's reference
+3.17~kPa) it is about 0.03~J per mole of solution, below every printed
+digit of a duty.  It moves the two earlier witnesses by that much and no more:
+\code{libr02} $Q$ 78.87979237 $\to$ 78.88259958~kW ($+3.6\times10^{-5}$),
+\code{libr03} $T_{\text{out}}$ 346.6615464 $\to$ 346.6598988~K and
+$S_{\text{gen}}$ 5.881409 $\to$ 5.879050~W/K (20~kPa, the larger pressure
+difference).
+
+\emph{A whole machine} (C776 S4).  \code{libr04\_single\_effect\_chiller}
+closes a single-effect chiller from these pieces alone: an absorber (a
+mixer at a declared temperature), the solution pump, a solution heat
+exchanger (a one-inlet mixer and a heater joined by a heat wire), the
+generator (an isothermal flash), condenser, two valves and evaporator,
+one tear.  The cycle's first law closes on the engine's report to
+$7\times10^{-8}$ of the energy exchanged, every unit makes non-negative
+entropy, the COP (0.7085) lies below the Carnot bound of its three
+temperature levels (1.094), and moving $B_h$, $B_s$ moves no duty,
+temperature, flow or concentration (the case's README and the design note,
+Sec.~6.6, carry the numbers and the sensitivities).
 
 \subsection{Aqueous lithium bromide: the \texttt{PatekLiBr} model}\label{sec:patek-libr}
 

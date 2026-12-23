@@ -36,7 +36,8 @@ from the feed and never asks for a state the package does not accept.  The
 log says so in one line (`[flash] ... one volatile component (water) ...`,
 8 K evaluations, max |d ln f| = 4.6e-10).  The unit holds no chemistry.
 
-**The same state another way.**  A heater on the pumped weak solution
+**The same state another way** (scratch, measured in C776 S3b, before the
+liquid density came from the formulation).  A heater on the pumped weak solution
 (1000 kPa, duty 78.78 kW: the generator's 78.88 kW less the 0.098 kW the
 liquid already holds at 1000 kPa) gives a liquid at 468.54 K; an
 `adiabaticFlash` to 7.4 kPa reaches 363.150004 K and V/F 0.1504451 (the

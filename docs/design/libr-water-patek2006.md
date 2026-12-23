@@ -707,3 +707,101 @@ declared-phase verdict / pure-saturation proximity in StreamEquilibrium.H
 keep the old test; a boiling FEED to a flash on this assembly is priced as
 carried.  No golden re-recorded; full sweep owed (StreamEquilibrium.H is a
 path every flowsheet goes through).
+
+
+### 6.6 S4 (2026-12-23): the whole machine -- a single-effect chiller as one flowsheet
+
+Case `tutorials/steady/power/libr04_single_effect_chiller` (tier witness).  Units, all existing: absorber = `mixer`
+at T 313.15 K (its duty is the heat removed); `pump`; the solution heat exchanger = `shxCold` (a one-inlet `mixer` at
+the weak solution's declared outlet 343.15 K, which prices the duty) giving its duty over ONE heat wire to `shxHot` (a
+`heater` on the strong solution); generator = `isothermalFlash` (363.15 K, P_cond); `phaseChanger` condenser
+(saturated liquid) and evaporator (saturated vapour); two `valve`s.  One tear, `weakLP` (every loop passes the
+absorber).  Package: components exactly `( LiBr water )`, general model Pitzer; the formulation is found.
+
+**Specification and where it comes from.**  P_evap = 872.5748611 Pa and P_cond = 7384.427487 Pa: IF97 saturation
+pressures of 5 and 40 degC from `heatPump02_water_vacuum_cycle`'s steamTables operation (printed digits); 5 / 40 degC,
+absorber 313.15 K, generator 363.15 K, weak out of the exchanger 343.15 K, pump eta 0.75, 1 kg/s of weak solution:
+ASSUMED design choices (hot-water-fired single effect).  w_weak = 0.579 DERIVED: the package's absorber equilibrium at
+(313.15 K, P_evap) is w = 0.578046 (isothermal flash of a dilute charge, x_water = 0.7787080421), taken 0.000954
+richer (0.1 wt % rounded) so the absorber outlet is a liquid below its bubble pressure.  No published machine is at
+hand: nothing is presented as validated; the checks are internal.
+
+**Two engine changes the case needed (this slice).**
+
+1. *The single predicate.*  `IsothermalFlash.cpp` feed split and `StreamEquilibrium.H` `pureSaturationProximity`
+   now read `flashState::hasVapourToResolve`.  Witness (scratch): libr02's feed brought to the flash state (363.15 K,
+   7.4 kPa, an identity): before Q = 61.9173983944 kW, energy residual 61.92 kW (100 %), second-law alarm
+   -170.5 W/K; after Q = -6.96e-10 kW, residual -6.96e-10 kW, S_gen 1.9e-9 W/K.  The third reader,
+   `declaredPhaseVerdict`, was moved and MEASURED to refuse six tutorials (evaporator06, 07, 08, 09 and
+   thermoTest/model2_pitzer_evaporator: authored
+   `saturatedSteam130C`, `phase gas;`, 401.6288333 K at 270 kPa, 1.49 K below the package's Tsat 403.116 K;
+   evaporator11: `steam`, 388.75 K at 178.66826 kPa, 1.08 K below 389.832 K).  It keeps the old test, with that
+   sentence in the code; the six cases' data are owed first (their numbers move).
+   Existing cases: the 66 choupoSolve tutorials with an electrolyte package and a flowsheet (list of S3c), run on the
+   S3c binary (outputs of S3c, scratch `after.ffEr`) and on this slice's: every file under reports/, converged/ and
+   postProcessing/ byte-identical for 58 cases (summary.json compared without its run id and the scratch path); the
+   six evaporators differed ONLY through the declared-phase verdict (reverted, re-run on the final binary); libr02
+   and libr03 are byte-identical on the binary with the two readers alone and move with change 2.
+2. *The density door reads the formulation* (`src/thermo/liquidProperty/DedicatedDensity.{H,cpp}`, step (2a) of
+   `DensityResolver.cpp`, method `dedicatedFormulation.PatekLiBr`): before it, the pump refused the solution ("liquid
+   density of the constituent set {LiBr, water}: no method applies").  v = 1/rho(T,x) of Eq. (2) through the
+   kernel's door (window, crystallisation), rho_mass on the component records' molar masses.  The solute pressure
+   leg of the liquid enthalpy is now priced (V_app from the door): libr02 Q 78.87979237 -> 78.8825995752 kW
+   (H_feeds -2582.773223 -> -2582.772372 kW), libr03 T_out 346.6615464 -> 346.6598988 K, S_gen 5.881409 ->
+   5.879050 W/K.  The formulation's density at the weak state, 1665.165 kg/m3 (Properties mode), against the pump's
+   M_mix / v = 1665.14 kg/m3: the 1.5e-5 is the kernel's M_LiBr 86.85 against the record's 86.844.
+
+**Measured (the case, final binary).**  Converged in one pass (the absorber fixes T, the loop returns its mass).
+
+| stream | T [K] | P [Pa] | w(LiBr) | kg/s | vf |
+|---|---|---|---|---|---|
+| weakLP | 313.15 | 872.5748611 | 0.579 | 1 | 0 |
+| weakHP | 313.152683735 | 7384.427487 | 0.579 | 1 | 0 |
+| weakWarm | 343.15 | 7384.427487 | 0.579 | 1 | 0 |
+| strongHot | 363.15 | 7384.427487 | 0.6214462 | 0.931697701862 | 0 |
+| strongCool | 329.181854036 | 7384.427487 | 0.6214462 | 0.931697701862 | 0 |
+| strongLP | 322.586145155 | 872.5748611 | 0.6214462 | 0.931697701862 | 0.0083705134 |
+| vapourHP | 363.15 | 7384.427487 | 0 | 0.0683022981382 | 1 |
+| liquidHP | 313.148265368 | 7384.427487 | 0 | 0.0683022981382 | 0 |
+| twoPhaseLP | 278.150733441 | 872.5748611 | 0 | 0.0683022981382 | 0.0588580895 |
+| vapourLP | 278.150733441 | 872.5748611 | 0 | 0.0683022981382 | 1 |
+
+Duties: generator 225.831845776 kW, condenser -170.9109904 kW, evaporator 160.008404453 kW, absorber
+-214.934536131 kW; pump 5.21434224149 W; exchanger 59.1039154806 kW.  COP = 160.008404453 / 225.831845776 = 0.708529
+(0.708513 with the pump in the denominator).  Carnot bound of the three levels (363.15, 313.148265, 278.150733 K):
+1.0943; COP / Carnot = 0.647.  **First law** (globalEnergyBoundary.csv): residual -6.196e-05 kW against
+889.8988 kW exchanged (7.0e-08); the mass law NOT_APPLICABLE / CLOSED_CYCLE, elements HOLDS.  **Entropy generated**
+(W/K, every row HOLDS): solutionPump 0.016689, shxCold 8.213091, generator 8.973288, shxHot 8.552168, solutionValve
+0.250839, condenser 1.532551, refrigerantValve 2.091589, evaporator 0.036908, absorber 99.02408; plant 128.6912.  The
+exchanger as a pair, sum of (S_out - S_in) over both sides, 9.456 W/K; its heat wire is NOT_JUDGED (a mixer publishes
+no exchange temperatures), by hand 20.0 K and 16.0 K at the two ends, counter-current, no crossing.  **Crystallisation**
+(Properties mode, saltSolutionTables point): strong solution out of the exchanger (329.181854 K, w 0.6214462039)
+24.5737 K above Boryta's line; absorber outlet p 0.86259742 kPa < P_evap; generator outlet p 7.3853898 kPa against
+P_cond 7.384427 kPa (+1.3e-4, the molar-mass conversion above).
+
+**Sensitivities** (scratch copies under the slice's scratch directory; each a single run):
+
+1. *B_h, B_s* (record copy with `variationOf LiBr-water;`, NBS n 3.25 DfH -385.233 -> -375.233 kJ/mol: B_h -391942
+   -> -381942 J/mol, B_s with it): every duty, T, flow, w, S_gen and the residual identical to every printed digit;
+   the weak solution's H_kW -9230.39289291 -> -9163.72162028 (= 24.0017 kmol/h LiBr x 10 kJ/mol), vapour unchanged.
+2. *Vapour pressure x (1 +- 0.021)* (Table 4 RMS 2.1 %).  Realised by ONE added theta term a x (T/Tc)^t in a scratch
+   copy of the record (+: a = -2.560178085868662, t = 0.8837431503693538; -: a = 2.602626939266594, t =
+   0.8808205804258267; fitted so p_new/p = 1 +- 0.021 exactly at the absorber equilibrium (313.15 K, x 0.22129) and
+   the generator equilibrium (363.15 K, x 0.25403); the check rows' `p` entries removed in the copy).  Realised,
+   measured by the engine (saltSolutionTables): +2.109 / -2.109 % at the absorber outlet state, +2.100 / -2.100 % at
+   the generator, +2.40 / -2.40 % at the exchanger outlet.  Weak charge re-derived by the same rule (equilibrium
+   w 0.579759 / 0.576318, + 0.000954 -> 0.580713 / 0.577272).  COP 0.708365 / 0.708710 (-0.023 % / +0.026 %);
+   evaporator 160.751479 / 159.285078 kW (+0.46 % / -0.45 %); generator 226.933036 / 224.753402 kW; strong w
+   0.623497 / 0.619386.  The pressures do not move (they are the specification, pure water).  The honest
+   uncertainty of the case from the formulation: the 4th digit of the COP, half a per cent of the capacity.
+3. *Generator 368.15 / 358.15 K* (charge unchanged): COP 0.723811 / 0.651151 (+2.2 % / -8.1 %); evaporator 234.832775 /
+   78.445954 kW; generator 324.439463 / 120.472710 kW; strong w 0.643507 / 0.599060; strong out of the exchanger
+   331.696508 / 326.511348 K, crystallisation margin there 18.3461 / 31.0291 K; Carnot bound 1.187 / 0.998; every
+   unit's S_gen >= 0; first-law residual -6.5e-05 / -7.0e-05 kW.
+
+**Found on the way, not fixed.**  (a) `heatExchanger` prices each side by its components' liquid cp
+(HeatExchanger.cpp `streamCp`, read, not run) and LiBr has none, so the two-stream unit cannot exchange this
+solution; `phaseChanger` with `outletT` on the weak solution refused, measured ("Component 'LiBr':
+liquidHeatCapacity missing ... nonvolatile"): its enthalpy is not the package's dedicated route.  Hence the
+mixer + heater + wire exchanger, whose wire the second-law ledger cannot judge.  (b) The declared-phase verdict
+(change 1).  (c) The 1.3e-4 molar-mass mismatch between the kernel (86.85) and the component record (86.844).

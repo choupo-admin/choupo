@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2207,
+  "cases": 2208,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 53
@@ -33913,6 +33913,34 @@
    ],
    "hasGolden": true
   },
+  "tutorials/steady/power/libr04_single_effect_chiller": {
+   "application": "choupoSolve",
+   "modes": [
+    "process",
+    "props"
+   ],
+   "defaultMode": "process",
+   "unitTypes": [
+    "heater",
+    "isothermalFlash",
+    "mixer",
+    "phaseChanger",
+    "pump",
+    "valve"
+   ],
+   "ops": [
+    "saltSolutionTables"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "Pitzer"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/power/rankine01_water": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -38128,6 +38156,7 @@
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
+    "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine03_wet_exhaust",
@@ -38894,6 +38923,7 @@
     "tutorials/steady/power/brayton01_gas_turbine",
     "tutorials/steady/power/combined01_brayton_rankine",
     "tutorials/steady/power/combined02_brayton_rankine_shaft",
+    "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/power/rankine01_water",
     "tutorials/steady/thermo/air01_heater_expand",
     "tutorials/steady/thermo/basis01_two_unit_chain"
@@ -38988,6 +39018,7 @@
     "tutorials/steady/optimisation/optim02_process_cost",
     "tutorials/steady/optimisation/optim05_reactor_npv",
     "tutorials/steady/optimisation/optim09_sqp_fdmode_auto",
+    "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
@@ -39050,6 +39081,7 @@
     "tutorials/steady/optimisation/optim18_pooling_two_optima",
     "tutorials/steady/optimisation/optim19_pooling_two_optima_start2",
     "tutorials/steady/optimisation/optim20_water_network_reuse",
+    "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/reactors/ammonia03_quench_converter",
     "tutorials/steady/reactors/ammoniaReactor01_fixedConversion",
     "tutorials/steady/reactors/ammoniaReactor02_equilibrium",
@@ -39146,6 +39178,7 @@
     "tutorials/steady/power/boiler01_three_sections",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
+    "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/power/rankine04_wet_condenser",
     "tutorials/steady/power/refrigerant01_ammonia_cubic",
     "tutorials/steady/power/refrigerant02_propane",
@@ -39212,6 +39245,7 @@
     "tutorials/steady/membranes/membrane30_ro_ion_basis_bromley",
     "tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
+    "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/power/rankine02_water",
     "tutorials/steady/power/rankine05_condensing_cycle",
     "tutorials/steady/rotating/pump01_water",
@@ -39455,6 +39489,7 @@
     "tutorials/steady/hydraulics/letdown01_ammonia_flashing",
     "tutorials/steady/power/heatPump01_ammonia_cycle",
     "tutorials/steady/power/heatPump02_water_vacuum_cycle",
+    "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/power/refrigerant01_ammonia_cubic",
     "tutorials/steady/power/refrigerant02_propane",
     "tutorials/steady/power/refrigerant03_propene",
@@ -40432,6 +40467,7 @@
     "tutorials/steady/evaporation/evaporator10_naoh_triple_effect",
     "tutorials/steady/flash/libr02_generator_preheat",
     "tutorials/steady/flash/libr03_absorber_mixer",
+    "tutorials/steady/power/libr04_single_effect_chiller",
     "tutorials/steady/thermoTest/model2_pitzer_evaporator"
    ],
    "UNIFAC": [
@@ -44829,7 +44865,8 @@
     "tutorials/props/transport/headNumbers02_fluid_map_20C"
    ],
    "saltSolutionTables": [
-    "tutorials/props/electrolyte/libr01_patek_absorption"
+    "tutorials/props/electrolyte/libr01_patek_absorption",
+    "tutorials/steady/power/libr04_single_effect_chiller"
    ],
    "scalingScan": [
     "tutorials/props/electrolyte/evaporite01_major_salts",

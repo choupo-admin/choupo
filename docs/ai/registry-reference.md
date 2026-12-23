@@ -34,7 +34,7 @@ Controller <control/Controller>: PID Schedule Signal
 CostingModel <postProcessing/costing/CostingModel>: Turton
 CubicMixingRule <thermo/equationOfState/CubicMixingRule>: vanDerWaalsOneFluid
 CycloneModel <unitOperations/separation/cycloneModel/CycloneModel>: Lapple LeithLicht IoziaLeith Barth Muschelknautz
-DensityMethod <thermo/liquidProperty/DensityMethod>: recordVolume pureFluid referenceEquation massWithoutVolume ionVolume idealMixing solutionLaw measured
+DensityMethod <thermo/liquidProperty/DensityMethod>: recordVolume pureFluid referenceEquation massWithoutVolume ionVolume idealMixing solutionLaw dedicatedFormulation measured
 DiffusivityModel <thermo/transport/DiffusivityModel>: Fuller fuller
 EquationOfState <thermo/equationOfState/EquationOfState>: idealGas SRK PR PengRobinson PCSAFT LeeKeslerPloecker
 EquipmentSize <postProcessing/sizing/EquipmentSize>: stirredTank shellTubeHX evaporator crystalliser sprayDryer cyclone compressor pressureExchanger vessel distillationColumn pfr reliefValve converterShell ratedMachine membraneBank pipeHeader

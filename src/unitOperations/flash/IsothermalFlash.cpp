@@ -4413,7 +4413,11 @@ int IsothermalFlash::solve(const DictPtr& dict,
         const std::optional<FlashOptions> feedRecipe = feedMeansThreePhase
             ? inletEquilibriumOptions(dict, thermo, T_feed, P_feed, in.z)
             : std::nullopt;
-        bool feedSplit = wantSplit && !thermo.phasesOfType("vapor").empty();
+        //  C776 S4: the SAME predicate `equilibriumAt` uses (StreamEquilibrium.H,
+        //  `hasVapourToResolve`): a package with no phase object and a vapour
+        //  model (the adopted electrolyte assembly) has a vapour too, so a
+        //  boiling feed is split here as the energy report splits it.
+        bool feedSplit = wantSplit && flashState::hasVapourToResolve(thermo);
         FlashSolution feedSol;
         if (feedSplit)
         {
