@@ -13,9 +13,11 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  electrolyteSectionOneNumber -- ONE quantity, ONE value across the five
+  electrolyteSectionOneNumber -- ONE quantity, ONE value across the
   chapters of the section "Electrolyte activity models" (C704, design section
-  5, slice S5).  A number the reader sees in more than one chapter must come
+  5, slice S5; the chapter
+  numbers below are that design's, and its chapter 2 was withdrawn by C1047).
+  A number the reader sees in more than one chapter must come
   from one source and read the same everywhere: the Pitzer gamma, the
   Bromley-from-Pitzer differences, the gypsum solubility of the shipped set,
   the pair counts of the catalogue, the RO recoveries and their differences.
@@ -23,7 +25,7 @@
   Two halves.  (1) The pages are rendered with their recorded fixtures and the
   number is read out of the rendered text, so what the student SEES is what is
   compared.  (2) The native choupoProps answers chapter 1's package run and the
-  `ionActivity` run of chapters 2, 4 and 5 for the same salt and molality, and
+  `ionActivity` run of chapters 4 and 5 for the same salt and molality, and
   the two are equal (1e-4 relative): the engine has one Pitzer gamma.  The
   native half does not skip when the binary is absent.
 \*---------------------------------------------------------------------------*/
@@ -41,7 +43,6 @@ import {
   ES_FAMILIES, ES_T_25, diffPct, ionActivityCaseFiles, pointAt, readCurve, type EsRun,
 } from "../src/case/electrolyteSection.js";
 import { EM_STEPS } from "../src/ui/methods/electrolyteModelsLesson.js";
-import { ElectrolyteEngineeringTool } from "../src/ui/methods/ElectrolyteEngineeringTool.js";
 import { ElectrolyteParameterSetsTool } from "../src/ui/methods/ElectrolyteParameterSetsTool.js";
 import { ElectrolyteSideBySideTool } from "../src/ui/methods/ElectrolyteSideBySideTool.js";
 import { ElectrolyteTemperatureTool } from "../src/ui/methods/ElectrolyteTemperatureTool.js";
@@ -56,7 +57,6 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..", "..");
 const fx = (name: string): any => JSON.parse(readFileSync(join(HERE, "fixtures", `${name}.json`), "utf-8"));
 const FX = {
-  eng: fx("electrolyteEngineering") as Record<string, EsRun>,
   sets: fx("electrolyteParameterSets") as Record<"A" | "B" | "C" | "D", GypRun>,
   temp: fx("electrolyteTemperature") as { window: Record<string, EsRun>; gypsum: EsRun },
   sbs: fx("electrolyteSideBySide") as { shipped: EsRun; window: Record<string, EsRun> },
@@ -66,7 +66,6 @@ const render = (C: unknown, runs: unknown): string => {
   return html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/−/g, "-").replace(/\s+/g, " ");
 };
 const PAGES = {
-  engineering: render(ElectrolyteEngineeringTool, FX.eng),
   parameterSets: render(ElectrolyteParameterSetsTool, FX.sets),
   temperature: render(ElectrolyteTemperatureTool, FX.temp),
   sideBySide: render(ElectrolyteSideBySideTool, FX.sbs),
@@ -89,12 +88,11 @@ describe("one number: the Bromley-from-Pitzer difference of CaCl2 and NaCl", () 
     }
     expect(signed(want25, 1)).toBe("+1.2");
     expect(signed(want60, 1)).toBe("+4.0");
-    const pg = pointAt(readCurve(FX.eng.CaCl2!, cacl2, "pitzerHMW"), 1)!.gamma;
-    const bg = pointAt(readCurve(FX.eng.CaCl2!, cacl2, "bromley"), 1)!.gamma;
-    expect(diffPct(bg, pg), "chapter 2").toBeCloseTo(want25, 1);
-    for (const [name, page] of Object.entries({ engineering: PAGES.engineering, temperature: PAGES.temperature, sideBySide: PAGES.sideBySide }))
-      expect(page, name).toContain("+1.2 %");
-    for (const name of ["temperature", "sideBySide"] as const) expect(PAGES[name], name).toContain("+4.0 %");
+    expect(cacl2.id).toBe("CaCl2");
+    for (const name of ["temperature", "sideBySide"] as const) {
+      expect(PAGES[name], name).toContain("+1.2 %");
+      expect(PAGES[name], name).toContain("+4.0 %");
+    }
   });
 
   it("NaCl at 1 mol/kg and 60 C: -3.7 % in chapter 5 equals the engine's row and chapter 4's grid", () => {
@@ -106,13 +104,11 @@ describe("one number: the Bromley-from-Pitzer difference of CaCl2 and NaCl", () 
     expect(nacl.id).toBe("NaCl");
   });
 
-  it("the Pitzer gamma of CaCl2 at 1 mol/kg and 25 C is the same four digits in chapters 2, 4 and 5 and in the shipped case", () => {
-    const g2 = pointAt(readCurve(FX.eng.CaCl2!, cacl2, "pitzerHMW"), 1)!.gamma;
+  it("the Pitzer gamma of CaCl2 at 1 mol/kg and 25 C is the same four digits in chapters 4 and 5 and in the shipped case", () => {
     const g4 = windowGamma(FX.temp.window.CaCl2!, 25, "pitzerHMW", 1);
     const g5 = windowGamma(FX.sbs.window.CaCl2!, 25, "pitzerHMW", 1);
     const shipped = sbsRow(FX.sbs.shipped, SHIPPED_STATES[0]!.op, SHIPPED_STATES[0]!.salt)!.gPitzer;
-    for (const g of [g4, g5, shipped]) expect(g.toFixed(4)).toBe(g2.toFixed(4));
-    expect(g2.toFixed(4)).toBe("0.4985");
+    for (const g of [g4, g5, shipped]) expect(g.toFixed(4)).toBe("0.4985");
     for (const name of ["temperature", "sideBySide"] as const) expect(PAGES[name], name).toContain("0.4985");
   });
 });
@@ -138,7 +134,7 @@ describe("one number: the pair counts of the catalogue", () => {
     expect(note).toContain(`catalogue's ${c.total} Pitzer pair records, ${c.withT} carry`);
     expect(note).toContain(`the other ${c.total - c.withT} hold`);
     expect(PAGES.temperature).toContain(`in the catalogue ${c.total}`);
-    for (const name of ["engineering", "parameterSets", "sideBySide"] as const)
+    for (const name of ["parameterSets", "sideBySide"] as const)
       expect(PAGES[name], `${name} must not state a different count`).not.toMatch(/\b1[0-9]{2} Pitzer pair records/);
   });
 });
@@ -159,7 +155,7 @@ describe("one number: the RO twins, read from their expected files", () => {
   });
 });
 
-describe("one number: chapter 1's package run and the ionActivity runs of chapters 2, 4 and 5, native engine", () => {
+describe("one number: chapter 1's package run and the ionActivity runs of chapters 4 and 5, native engine", () => {
   for (const id of ["NaCl", "CaCl2"] as const) {
     it(`${id}: the Pitzer gamma at 1 and 3 mol/kg and 25 C is one value to 1e-4 relative`, () => {
       const s = EM_SALTS.find((x) => x.id === id)!;
@@ -173,16 +169,15 @@ describe("one number: chapter 1's package run and the ionActivity runs of chapte
       for (const p of one) {
         const g = pointAt(readCurve(ion.run, s, "pitzerHMW"), p.m)!.gamma;
         expect(Math.abs(g / p.gamma - 1), `${id} ${p.m} mol/kg`).toBeLessThan(1e-4);
-        //  and the recorded fixture of chapter 2 is what the engine answers now
-        expect(Math.abs(pointAt(readCurve(FX.eng[id]!, s, "pitzerHMW"), p.m)!.gamma / g - 1), `fixture ${id} ${p.m}`).toBeLessThan(1e-4);
+        //  and the recorded fixture of chapter 4 is what the engine answers now
+        expect(Math.abs(windowGamma(FX.temp.window[id]!, 25, "pitzerHMW", p.m) / g - 1), `fixture ${id} ${p.m}`).toBeLessThan(1e-4);
       }
     }, 120_000);
   }
-  it("the shipped single-salt tutorials print the same values as chapter 2's curve", () => {
-    const nacl = saltById("NaCl");
+  it("the shipped single-salt tutorials print the same values as chapter 4's grid", () => {
     const raw = readFileSync(join(REPO, "tutorials", "props", "electrolyte", "pitzer01_nacl", "expected"), "utf-8");
     for (const m of [1, 3]) {
-      const g = pointAt(readCurve(FX.eng.NaCl!, nacl, "pitzerHMW"), m)!.gamma;
+      const g = windowGamma(FX.temp.window.NaCl!, 25, "pitzerHMW", m);
       expect(raw).toContain(g.toFixed(4));
     }
   });

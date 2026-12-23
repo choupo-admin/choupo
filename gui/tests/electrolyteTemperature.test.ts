@@ -36,7 +36,6 @@ import { ET_CITATIONS, ET_LIMITS, ET_OPENING, ET_PROBLEMS, ET_STEPS } from "../s
 import {
   ET_MOLALITY_CHOICES, ET_TEMPERATURE_CHOICES, ElectrolyteTemperatureTool, GYPSUM_SHOWN_T_C, problemSolution, type EtRuns,
 } from "../src/ui/methods/ElectrolyteTemperatureTool.js";
-import { EE_STEPS } from "../src/ui/methods/electrolyteEngineeringLesson.js";
 import { METHOD_TOOLS, familyOf, treeIndex } from "../src/ui/methods/registry.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -55,7 +54,7 @@ describe("electrolyte-temperature: its place in the tree", () => {
     expect(f.id).toBe("electrolyte-model-choice");
     const tools = f.steps.map((x) => x.tool);
     expect(tools.indexOf("electrolyte-temperature")).toBe(tools.indexOf("electrolyte-parameter-sets") + 1);
-    expect(tools.indexOf("electrolyte-parameter-sets")).toBe(tools.indexOf("electrolyte-engineering") + 1);
+    expect(tools.indexOf("electrolyte-parameter-sets")).toBe(tools.indexOf("electrolyte-side-by-side") + 1);
     const node = treeIndex().byId.get("electrolyte-model-choice")!.node;
     expect(treeIndex().chaptersUnder(node).map((c) => c.tool)).toContain("electrolyte-temperature");
   });
@@ -109,10 +108,9 @@ describe("electrolyte-temperature: the text", () => {
     }
     expect(readFileSync(join(HERE, "../src/ui/methods/ElectrolyteTemperatureTool.tsx"), "utf-8")).not.toMatch(/\b(you|your)\b/i);
   });
-  it("section titles are unique, and none repeats a title of the engineering chapter", () => {
+  it("section titles are unique", () => {
     const t = [...ET_STEPS.map((s) => s.title), "Problems"];
     expect(new Set(t).size).toBe(t.length);
-    for (const s of EE_STEPS) expect(t).not.toContain(s.title);
   });
   it("states what explains the KCl result, and prints no measurement in its prose", () => {
     expect(ET_STEPS[2]!.body).toContain("no declared span");
