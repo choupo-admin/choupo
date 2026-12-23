@@ -828,7 +828,15 @@ solution, 78.88 kW).  The flash's substitution repels on this steep a_w(x),
 so the flash solves the one-volatile split as ONE equation in the liquid
 composition, by a bracket from the feed (Theory Guide
 `sec:flash-one-volatile`); a heater on the pumped liquid plus an
-adiabaticFlash reaches the same state.  If
+adiabaticFlash reaches the same state, and so does a `heater` at the
+generator's pressure (C776 S3c, `sec:flash-one-volatile-heater`: 363.15 K,
+V/F 0.150445 with Q 78.88 kW).  Before S3c the heater did not boil on ANY
+package without phase objects (the single-salt electrolyte packages):
+`flashState::equilibriumAt` answered only where `phasesOfType("vapor")` was
+non-empty, so it priced the carried liquid (468.54 K, silent).  Now
+`flashState::hasVapourToResolve`: a vapour phase object, OR no phase object
+and a vapour model.  A heater whose duty leaves a boiling liquid outside the
+package's window refuses by name ("no outlet state to publish").  If
 a user asks "how do I pick
 the LiBr formulation": declare `components ( LiBr water )`; there is nothing
 to pick.  Theory Guide `sec:dedicated-formulation`.

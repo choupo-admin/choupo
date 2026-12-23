@@ -190,12 +190,37 @@ int Heater::solve(const DictPtr& dict,
     //  the initialiser is what the sensible path leaves it at.
     scalar vf_out = useGas ? 1.0 : 0.0;
 
+    //  ---- A TRIAL BEYOND THE PACKAGE'S ACCEPTED STATES (C776 S3c) --------
+    //
+    //  A package with a window (a dedicated formulation) can refuse the
+    //  equilibrium at a trial temperature: the boiling liquid there would be
+    //  more concentrated than any state it accepts.  The flash says so with
+    //  `aboveAcceptedStates`, and at fixed P that means every accepted
+    //  equilibrium of this feed lies at a LOWER temperature.  Pricing such a
+    //  trial on the liquid the stream carries -- the fall-back for any other
+    //  refusal -- puts no latent heat in it, and the Newton then walks up to
+    //  a liquid far above the boiling point.  So such a trial is read as the
+    //  HIGH side of the bracket (f > 0 by the duty itself, never a number
+    //  published), and the package's sentence is kept: if the answer itself
+    //  lies there, the heater refuses with it after the search.
+    bool        beyondAtLast = false;
+    std::string beyondWhy;
+    scalar      H_target = 0.0;     // set below, once H_in is known
     auto Hresolved = [&](scalar T, bool pinnedHere, scalar vfCarried,
                          scalar* vfResolved) -> scalar
     {
+        std::string said, beyond;
         auto fs = flashState::equilibriumAt(T, P_in, z, pinnedHere, vfCarried,
                                             thermo, locus, "duty",
-                                            &resolveRefusal);
+                                            &said, nullptr, nullptr, &beyond);
+        beyondAtLast = !beyond.empty();
+        if (beyondAtLast)
+        {
+            beyondWhy = beyond;
+            if (vfResolved) *vfResolved = vfCarried;
+            return H_target + std::max(std::abs(Q_per_mol), 1.0);
+        }
+        if (!said.empty()) resolveRefusal = said;
         if (fs)
         {
             if (vfResolved)
@@ -225,7 +250,13 @@ int Heater::solve(const DictPtr& dict,
                                 : thermo.Hliquid(T_in, z, Tref))
         : qInPinned   ? thermo.H_stream_formation(T_in, P_in, *qInPinned, z)
                       : Hresolved(T_in, pinned, vf_in, nullptr);
-    const scalar H_target = H_in + Q_per_mol;
+    if (beyondAtLast)
+        throw std::runtime_error("heater: the INLET state (T = "
+            + std::to_string(T_in) + " K, P = " + std::to_string(P_in)
+            + " Pa) lies beyond the states the thermo package accepts, so"
+              " its enthalpy -- the start of the duty balance -- is not"
+              " defined: " + beyondWhy);
+    H_target = H_in + Q_per_mol;
 
     auto f  = [&](scalar T) { return Hfun(T) - H_target; };
     //  THE STEP HAS TO FIT INSIDE THE PHASE IT IS MEASURING.  dH/dT jumps by
@@ -277,6 +308,12 @@ int Heater::solve(const DictPtr& dict,
                       << "  " << std::setw(13) << tr.dx << "\n";
         }
     };
+    //  The search's trial states are candidates, not the answer: what they
+    //  raise (a flash route at a trial T, a trial beyond the package's
+    //  accepted states) is filed as the path (core/Advisory.H, the frame the
+    //  exchanger's and the specified flash's searches open).  The state read
+    //  back at T_out below, outside the frame, is what speaks for the outlet.
+    AdvisoryFrame search("heater outlet search (Q -> T_out)", /*trial=*/true);
     auto r = solver::newton1D(f, df, T_in, nro);
     scalar       T_out     = r.x;
     bool         converged = r.converged;
@@ -328,6 +365,8 @@ int Heater::solve(const DictPtr& dict,
         }
     }
 
+    search.close();
+
     // ---- The outlet STATE, read back at the answer -----------------------
     scalar H_out;
     if (vf_plateau > 0.0)
@@ -338,6 +377,18 @@ int Heater::solve(const DictPtr& dict,
     else if (useFormation)
     {
         H_out = Hresolved(T_out, false, vf_in, &vf_out);
+        //  The answer itself beyond the package's accepted states, or a
+        //  search that could not close against that edge: there is no state
+        //  to publish, and the heater says which one is missing.
+        if (beyondAtLast || (!converged && !beyondWhy.empty()))
+            throw std::runtime_error("heater: no outlet state to publish --"
+                " the duty Q = " + std::to_string(Q_W / 1000.0) + " kW takes"
+                " the stream (T_in = " + std::to_string(T_in) + " K, P = "
+                + std::to_string(P_in) + " Pa) beyond the states the thermo"
+                " package accepts: the boiling liquid it would leave is"
+                " outside the package's window, and a liquid priced without"
+                " its vapour is not that state.  The package says: "
+                + beyondWhy);
         if (!resolveRefusal.empty())
             AdvisoryLog::instance().add("duty", "info", locus, resolveRefusal);
     }

@@ -636,3 +636,74 @@ Still owed:
 * **The full sweep** (the flash is a path every flowsheet goes through):
   the seven-case comparison is the slice's evidence, not the sweep's.
 
+
+### 6.5 S3c (2026-12-23): the heater boils it -- one rule for "has a vapour"
+
+The defect (pre-existing, every package of its kind): `flashState::
+equilibriumAt` (StreamEquilibrium.H) answered only where
+`thermo.phasesOfType("vapor")` was non-empty.  The single-salt electrolyte
+assembly (`ThermoPackage::adoptElectrolytePackage`) registers NO phase
+objects -- it adopts a ready activity model and an idealGas EoS -- so every
+reader (heater, exchanger, evaporator, column, the flowsheet's inlet pass)
+priced such a stream on the liquid it carried.  A heater at 7.4 kPa with
+78.87979237 kW on the libr02 feed published a liquid at 468.540591666 K,
+energy closing, nothing said.
+
+The remedy chosen, and why.  Two were possible: (A) the builder registers
+the solvent's vapour (and then a liquid) phase object; (B) `equilibriumAt`
+answers without one.  (A) changes `phasesOfType("liquid")` and
+`("vapor")` for every electrolyte package, and at least eleven readers act
+on those lists (IsothermalFlash's phase selection and its feed split,
+GibbsDescent, LiquidCertificate, the declared-phase verdict, the pure
+saturation proximity, ReactorOutlet, choupoSolve's main, the phase-split
+scan, Ternary); the liquid phase object would also need an activity dict the
+electrolyte model is not built from.  (B) is one predicate in one function:
+`flashState::hasVapourToResolve` -- a phase of type vapour, OR no phase
+object at all and a vapour model (`hasVapourModel`).  A package that
+declares its phases and none of type vapour keeps its answer.  (B) chosen.
+
+The heater, in addition (Heater.cpp): a trial whose equilibrium lies
+beyond the package's accepted states (`aboveAcceptedStates`, the S3b flag,
+now handed out by `equilibriumAt`'s new last argument `beyondOut`, the
+flash's own sentence) is the HIGH side of the bracket (f > 0 by the duty,
+never published); an answer there, or a search that cannot close against
+that edge, refuses: "heater: no outlet state to publish ... The package
+says: <the flash's sentence>"; an inlet there refuses too.  The Newton and
+plateau search are framed as a trial (core/Advisory.H, as the exchanger and
+the specified flash already do), so what trial states raise is filed as the
+solver's path.
+
+Measured (scratch, a copy of libr02 with `type heater; Q 78.87979237 kW;`
+at the feed's 7.4 kPa):
+
+1. Before: T_out 468.540591666 K, vf_out 0, exit 0, nothing said.  After:
+   T_out 363.149999999 K, vf_out 0.150445091363 (the isothermal flash:
+   363.15 K, 0.15044509138), 6 Newton iterations; mass 100.0000 %;
+   H_feeds -2582.77322312 kW, H_products -2503.89343075 kW, residual
+   1.33e-9 kW; S_gen 4.454514 W/K (HOLDS), the flash's own value.
+2. B_h moved (+10 kJ/mol on the NBS n 3.25 row, scratch record with
+   `variationOf LiBr-water;`: B_h -381942 J/mol, B_s 109.916): H_feeds
+   -2564.54129768 kW; T_out 363.149999999 K, vf_out 0.150445091363, Q
+   78.87979237 kW, S_gen 4.454514 W/K unchanged.
+3. Q 200 kW: exit 2, "heater: no outlet state to publish -- ... beyond the
+   states the thermo package accepts ... The package says: ... the last
+   accepted liquid has x_water = 0.6730148370 ... 70.08 wt % ... Boryta".
+4. The pumped liquid at 1000 kPa (Sec. 6.4 item 2): 468.540598764 K, vf 0
+   before and after -- there it IS the equilibrium.
+5. Every tutorial with an electrolyteGammaPhi package and a flowsheet
+   (66 choupoSolve cases, 22 of them on the phase-object-less assembly)
+   run on the pre-slice and the final binary: every file under reports/
+   and converged/ byte-identical.  None published a liquid above its
+   boiling point.  Log-only differences: crystalliser07 and crystalliser09
+   gain one validity advisory each (the eNRTL pair used outside its 298.15 K
+   span, now that the inlet's equilibrium is actually asked); nine
+   non-electrolyte heater cases checked (credo01, process02 and basis01
+   change only in the advisory block: trial-only extrapolation lines move
+   from accepted to the solver's path); the rest identical.
+
+Still owed: IsothermalFlash's own feed split (`feedSplit`,
+IsothermalFlash.cpp, `!thermo.phasesOfType("vapor").empty()`) and the
+declared-phase verdict / pure-saturation proximity in StreamEquilibrium.H
+keep the old test; a boiling FEED to a flash on this assembly is priced as
+carried.  No golden re-recorded; full sweep owed (StreamEquilibrium.H is a
+path every flowsheet goes through).

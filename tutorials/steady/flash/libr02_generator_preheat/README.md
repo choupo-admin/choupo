@@ -43,7 +43,12 @@ liquid already holds at 1000 kPa) gives a liquid at 468.54 K; an
 heater's own tolerance).  Its first trial, at 468.54 K, lies above every
 state the package accepts at 7.4 kPa (the equilibrium liquid would pass
 Boryta's last measured point, 70.08 wt %); the (P, H) search lowers its
-window's top to 381.647 K and solves below it, and says so.
+window's top to 381.647 K and solves below it, and says so.  (At
+1000 kPa that 468.54 K liquid IS the equilibrium: the solution boils there
+only at a higher temperature.)  A `heater` at 7.4 kPa with the generator's
+78.88 kW reaches the generator's own state, 363.15 K and V/F 0.150445
+(Theory Guide sec:flash-one-volatile-heater); with a duty that would leave
+the liquid beyond Boryta's line it refuses, naming the package's window.
 
 **B_h does not act here.**  The salt's enthalpy constant B_h (the NBS
 anchor of the record) shifts every LiBr-bearing stream by n_s B_h; LiBr is

@@ -376,6 +376,30 @@ inline void reportSupercriticalDiscard(const std::string& discarded,
         std::cout << "  [" << category << "] " << discarded << "\n";
 }
 
+//  ---- WHICH PACKAGES HAVE A VAPOUR TO RESOLVE AGAINST (C776 S3c) ----------
+//
+//  A package has a vapour when it registers a phase of type `vapor` (the
+//  two-phase and named-phase assemblies) OR when it registers no phase
+//  object at all and still carries a vapour model (`hasVapourModel`): the
+//  assembly that adopts a ready activity model and an EoS builds the K door
+//  the flash uses, but no `Phase` objects.  Its volatile solvent has a vapour
+//  all the same.  Until 2026-12-23 the second kind was read as "no vapour",
+//  so every reader below priced it on the state it carried: a heater at
+//  7.4 kPa took a boiling aqueous solution to 468.54 K as a liquid, silently.
+//  A package that DECLARES its phases and declares none of type vapour (a
+//  liquid-liquid or liquid-solid package) is left alone: that is a choice.
+inline bool hasVapourToResolve(const ThermoPackage& thermo)
+{
+    if (!thermo.phasesOfType("vapor").empty()) return true;
+    return thermo.nPhases() == 0 && thermo.hasVapourModel();
+}
+
+//  `beyondOut`: set, to the flash's own sentence (its regime: the last
+//  accepted state and the package's refusal), when the state lies beyond
+//  every state the package accepts (`FlashSolution::aboveAcceptedStates`);
+//  cleared otherwise.  A caller SEARCHING for a temperature reads it as "the
+//  answer is lower" (the heater does); a caller that leaves it null gets the
+//  announced fall-back below.
 inline std::optional<FlashSolution> equilibriumAt(scalar               T,
                                                   scalar               P,
                                                   const sVector&       z,
@@ -386,13 +410,15 @@ inline std::optional<FlashSolution> equilibriumAt(scalar               T,
                                                   const char*          category,
                                                   std::string*         deferTo = nullptr,
                                                   const FlashOptions*  recipe  = nullptr,
-                                                  bool*                discardedOut = nullptr)
+                                                  bool*                discardedOut = nullptr,
+                                                  std::string*         beyondOut = nullptr)
 {
+    if (beyondOut) beyondOut->clear();
     const bool resolvable = pinned
         ? (vfCarried > 1.0e-9 && vfCarried < 1.0 - 1.0e-9)
         : true;
-    if (!resolvable)                          return std::nullopt;
-    if (thermo.phasesOfType("vapor").empty()) return std::nullopt;
+    if (!resolvable)                  return std::nullopt;
+    if (!hasVapourToResolve(thermo))  return std::nullopt;
 
     FlashInput fin; fin.F = 1.0; fin.T = T; fin.P = P; fin.z = z;
     //  `recipe`: the search the stream's CONSUMER resolves it with, when that
@@ -435,6 +461,9 @@ inline std::optional<FlashSolution> equilibriumAt(scalar               T,
         //  equilibrium is not the state priced.
         if (fs.aboveAcceptedStates)
         {
+            if (beyondOut) *beyondOut = fs.regime.empty()
+                ? std::string("the state lies beyond the states the package accepts")
+                : fs.regime;
             const std::string msg =
                 "priced on the state it CARRIES (vf = " + std::to_string(vfCarried)
                 + "): its own equilibrium at (T, P, z) lies beyond the states the"

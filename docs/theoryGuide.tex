@@ -27462,6 +27462,40 @@ the seed walks down (10~K, doubling) to an accepted trial, bisection locates
 the edge to $10^{-6}$~K, and the window's top becomes the highest accepted
 $T$ (said in the unit's notes).
 
+\paragraph{The heater, and every reader of a stream's equilibrium (C776 S3c).}
+\label{sec:flash-one-volatile-heater}
+A stream's equilibrium at $(T,P,\mathbf{z})$ is asked of one home,
+\code{flashState::equilibriumAt} (\code{flash/StreamEquilibrium.H}); the
+heater's Newton on $H(T_{\text{out}})=H_{\text{in}}+Q$, the exchanger, the
+evaporator, the column and the flowsheet's inlet pass all read it.  It
+answered only for a package that registers a phase object of type vapour.
+A package assembled from a ready activity model and an equation of state
+(the single-salt electrolyte packages) registers no phase objects at all,
+yet carries the vapour model its flash uses; it was read as having no
+vapour, and every reader priced the stream on the liquid it carried.
+Measured: a heater at 7.4~kPa on the libr02 feed with
+$Q=78.87979237$~kW published a liquid at 468.540591666~K, energy closed,
+nothing said.  The rule now: a package has a vapour when it registers a
+phase of type vapour, or when it registers no phase object and carries a
+vapour model (\code{flashState::hasVapourToResolve}).  A package that
+declares its phases and none of them a vapour is unchanged.  The same
+heater now reaches $T_{\text{out}}=363.149999999$~K, $V/F=0.150445091363$
+(the isothermal flash: 363.15~K, $0.15044509138$), energy residual
+$1.3\times10^{-9}$~kW, $S_{\text{gen}}=4.454514$~W/K as the flash.
+
+\emph{A trial beyond the accepted states.}  When the root of
+\eqref{eq:flash-one-volatile} at a trial $T$ lies beyond the package's edge
+(\code{aboveAcceptedStates}), every accepted equilibrium of the feed lies
+at a lower $T$, so the heater's search reads that trial as the high side of
+its bracket ($f>0$; never a number published) instead of pricing a liquid
+without its vapour.  If the answer itself lies there --- the duty would
+leave a boiling liquid outside the package's window --- the heater refuses
+with the package's sentence (``no outlet state to publish ... beyond the
+states the thermo package accepts''); so does an inlet whose own
+equilibrium lies there.  The search is framed as a trial (core/Advisory.H):
+what its trial states raise is listed as the solver's path, and only the
+state read back at $T_{\text{out}}$ speaks for the outlet.
+
 \paragraph{Validity.}  Exactly one volatile component present, a
 vapour--liquid phase set, and a package whose $K_v$ is continuous in $s$
 inside what it accepts.  Implemented in
@@ -52799,6 +52833,10 @@ specification) is not where the modelling effort goes.
         integrates $H^{\text{ig}}$, a liquid uses $H^L$ --- the same
         datum on both sides, so a combustor reaching $>1000$\,K is fine.
         A target outlet temperature is a DesignSpec on $Q$, not a spec.
+        Each trial is the stream's own equilibrium at $(T,P,\mathbf{z})$, so
+        a heater boils what it heats, a one-volatile solution on an
+        electrolyte package included; past the package's accepted states it
+        refuses by name (Section~\ref{sec:flash-one-volatile-heater}).
   \item[Saturation \& adiabatic flash]\phantomsection\label{ch:bubble-dew-ref}
         \code{bubbleT} solves $\sum_i K_i(T)\,x_i = 1$ for the bubble
         temperature; \code{dewT} solves $\sum_i y_i/K_i(T) = 1$ for the
