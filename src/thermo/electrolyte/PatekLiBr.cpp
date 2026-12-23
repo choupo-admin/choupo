@@ -5,6 +5,7 @@
 \*---------------------------------------------------------------------------*/
 
 #include "thermo/electrolyte/PatekLiBr.H"
+#include "core/Constants.H"
 #include "core/Dimensions.H"
 
 #include <algorithm>
@@ -21,6 +22,9 @@ namespace {
 //  A unit definition (ITS-90: 0 degC = 273.15 K), not a property: the
 //  crystallisation points are printed in degC, as Boryta printed them.
 constexpr scalar kelvinAtZeroCelsius = 273.15;
+//  A unit definition, not a property: the standard molality of the ideal state
+//  ai (NBS p. 2-21: unit mean ionic molality), the m° of ln(m gamma+- / m°).
+constexpr scalar standardMolality = 1.0;   // mol/kg
 
 std::string num(scalar v, int prec = 6)
 {
@@ -275,42 +279,58 @@ void PatekLiBr::loadSaltDatum_(const DictPtr& rec, const DictPtr& saltRec,
     }
     auto sd = rec->subDict("saltDatum");
 
-    if (!sd->found("enthalpy"))
-        datum_.hOwed = "`saltDatum` carries no `enthalpy` anchor";
-    else
+    //  The NBS anchor block and one printed, unflagged row of its dilution table.
+    auto nbsBlock = [&](const std::string& ww) -> DictPtr
     {
-        auto e = sd->subDict("enthalpy");
-        const std::string anchor = e->lookupWordOrDefault("anchor", "");
-        if (anchor != "nbs.dilution")
-            throw std::runtime_error(w + ".enthalpy: anchor '" + anchor + "' -- the"
-                " one implemented form is `nbs.dilution` (a row of anchors.nbs.dilution:"
-                " the apparent DfH of the salt in n H2O).");
-        if (!e->found("n"))
-            throw std::runtime_error(w + ".enthalpy: `n` (mol water per mol salt,"
-                " the anchor row) is missing.");
-        const scalar n = e->lookupScalar("n");
         if (!rec->found("anchors") || !rec->subDict("anchors")->found("nbs"))
-            throw std::runtime_error(w + ".enthalpy: the record carries no"
+            throw std::runtime_error(ww + ": the record carries no"
                 " `anchors.nbs` block -- the anchor it names.");
         auto nbs = rec->subDict("anchors")->subDict("nbs");
         if (!nbs->found("T"))
-            throw std::runtime_error(w + ".enthalpy: anchors.nbs carries no `T`"
+            throw std::runtime_error(ww + ": anchors.nbs carries no `T`"
                 " (the tables' temperature) -- the anchor is a state.");
         if (!nbs->found("dilution"))
-            throw std::runtime_error(w + ".enthalpy: anchors.nbs carries no"
+            throw std::runtime_error(ww + ": anchors.nbs carries no"
                 " `dilution` block.");
-        auto dil = nbs->subDict("dilution");
-        const auto rows = dil->lookupDictList("rows");
+        return nbs;
+    };
+    auto nbsRow = [&](const DictPtr& nbs, scalar n, const std::string& ww) -> DictPtr
+    {
+        const auto rows = nbs->subDict("dilution")->lookupDictList("rows");
         DictPtr row;
         for (const auto& r : rows)
             if (std::abs(r->lookupScalar("n") - n) <= 1.0e-12 * n) { row = r; break; }
         if (!row)
-            throw std::runtime_error(w + ".enthalpy: no row n = " + num(n)
+            throw std::runtime_error(ww + ": no row n = " + num(n)
                 + " in anchors.nbs.dilution -- the anchor must be a printed row.");
         if (row->found("flag"))
-            throw std::runtime_error(w + ".enthalpy: the row n = " + num(n)
+            throw std::runtime_error(ww + ": the row n = " + num(n)
                 + " is flagged '" + row->lookupWordOrDefault("flag", "")
                 + "' -- a flagged row is never an anchor.");
+        return row;
+    };
+    auto anchorN = [&](const DictPtr& e, const std::string& ww) -> scalar
+    {
+        if (!e->found("n"))
+            throw std::runtime_error(ww + ": `n` (mol water per mol salt,"
+                " the anchor row) is missing.");
+        return e->lookupScalar("n");
+    };
+
+    if (!sd->found("enthalpy"))
+        datum_.hOwed = "`saltDatum` carries no `enthalpy` anchor";
+    else
+    {
+        const std::string we = w + ".enthalpy";
+        auto e = sd->subDict("enthalpy");
+        const std::string anchor = e->lookupWordOrDefault("anchor", "");
+        if (anchor != "nbs.dilution")
+            throw std::runtime_error(we + ": anchor '" + anchor + "' -- the"
+                " one implemented form is `nbs.dilution` (a row of anchors.nbs.dilution:"
+                " the apparent DfH of the salt in n H2O).");
+        const scalar n = anchorN(e, we);
+        auto nbs = nbsBlock(we);
+        auto row = nbsRow(nbs, n, we);
         datum_.T = nbs->lookupScalar("T", Dims::temperature);
         datum_.nAnchor = n;
         datum_.mAnchor = 1.0 / (n * Mw_);
@@ -318,16 +338,121 @@ void PatekLiBr::loadSaltDatum_(const DictPtr& rec, const DictPtr& saltRec,
         datum_.Bh = datum_.DfHAnchor - PhiH(datum_.T, datum_.mAnchor);
         datum_.hEstablished = true;
         datum_.hSource = "anchors.nbs.dilution row n = " + num(n) + " ("
-            + dil->lookupWordOrDefault("page", "") + "), "
+            + nbs->subDict("dilution")->lookupWordOrDefault("page", "") + "), "
             + num(datum_.T) + " K";
     }
 
-    if (sd->found("entropy"))
-        throw std::runtime_error(w + ".entropy: no entropy anchor form is"
-            " implemented -- remove the block, or implement the form it names.");
-    datum_.sOwed = "`saltDatum` carries no `entropy` anchor: the record's anchors"
-        " hold no entropy of the salt at a finite molality (the NBS dilution rows"
-        " print S as dashes), and the ideal-state S alone does not fix it";
+    if (!sd->found("entropy"))
+    {
+        datum_.sOwed = "`saltDatum` carries no `entropy` anchor: the record's anchors"
+            " hold no entropy of the salt at a finite molality (the NBS dilution rows"
+            " print S as dashes), and the ideal-state S alone does not fix it";
+        return;
+    }
+
+    //  B_s.  On the third-law scale (G = H - TS, the ideal state ai at unit
+    //  molality, the solvent's chemical potential mu_w = mu_w* - nu R T M_w m phi):
+    //      Phi_G,engine = DfG-scale G(ai) + nu R T [ln(m gamma+- / m°) - phi]
+    //      Phi_H,engine = DfH(ai) + PhiL
+    //      Phi_S,engine = (Phi_H - Phi_G)/T = S(ai) + PhiL/T - nu R ln(m gamma+-/m°) + nu R phi
+    //  for a 1:1 salt (m+- = m).  S(ai), DfH(ai), DfH(n) from anchors.nbs;
+    //  gamma+-, phi from the activity table the anchor names, interpolated in m.
+    const std::string ws = w + ".entropy";
+    auto e = sd->subDict("entropy");
+    const std::string anchor = e->lookupWordOrDefault("anchor", "");
+    if (anchor != "hamer.table10")
+        throw std::runtime_error(ws + ": anchor '" + anchor + "' -- the one"
+            " implemented form is `hamer.table10` (the osmotic and mean activity"
+            " coefficients of anchors.hamer.table10, with S(ai), DfH(ai) of"
+            " anchors.nbs.ideal and DfH(n) of anchors.nbs.dilution).");
+    const scalar n = anchorN(e, ws);
+    auto nbs = nbsBlock(ws);
+    auto row = nbsRow(nbs, n, ws);
+    if (!nbs->found("ideal"))
+        throw std::runtime_error(ws + ": anchors.nbs carries no `ideal` block"
+            " (the salt's ideal state ai: DfH and S).");
+    auto ideal = nbs->subDict("ideal");
+    const scalar T = nbs->lookupScalar("T", Dims::temperature);
+
+    //  nu from the component record; the form (m+- = m) is the 1:1 salt's.
+    auto dis = saltRec->subDict("dissociatesTo");
+    scalar nu = 0.0;
+    for (const auto& k : dis->keys())
+    {
+        const scalar c = dis->lookupScalar(k);
+        if (c != 1.0)
+            throw std::runtime_error(ws + ": components/" + cname + ".dat"
+                " dissociatesTo gives " + num(c) + " " + k + " per formula unit --"
+                " the implemented form (m+- = m) is written for a 1:1 salt.");
+        nu += c;
+    }
+    if (nu != 2.0)
+        throw std::runtime_error(ws + ": components/" + cname + ".dat"
+            " dissociatesTo lists " + num(nu) + " ions -- the implemented form"
+            " is written for a 1:1 salt.");
+
+    auto anc = rec->subDict("anchors");
+    if (!anc->found("hamer") || !anc->subDict("hamer")->found("table10"))
+        throw std::runtime_error(ws + ": the record carries no `anchors.hamer.table10`"
+            " block -- the activity table the anchor names.");
+    auto ham = anc->subDict("hamer");
+    if (!ham->found("T"))
+        throw std::runtime_error(ws + ": anchors.hamer carries no `T` (the"
+            " table's temperature) -- the anchor is a state.");
+    const scalar Th = ham->lookupScalar("T", Dims::temperature);
+    if (std::abs(Th - T) > 1.0e-9 * T)
+        throw std::runtime_error(ws + ": anchors.hamer is at " + num(Th, 8)
+            + " K, anchors.nbs at " + num(T, 8) + " K -- the two must describe"
+            " one state.");
+    auto tab = ham->subDict("table10");
+    struct ActRow { scalar m, phi, gamma; };
+    std::vector<ActRow> act;
+    for (const auto& r : tab->lookupDictList("rows"))
+    {
+        ActRow a{ r->lookupScalarIn("m", Dims::molality, "mol/kg"),
+                  r->lookupScalar("phi"), r->lookupScalar("gamma") };
+        if (!(a.gamma > 0.0))
+            throw std::runtime_error(ws + ": anchors.hamer.table10 row m = "
+                + num(a.m) + " has gamma = " + num(a.gamma) + " -- not positive.");
+        if (!act.empty() && !(a.m > act.back().m))
+            throw std::runtime_error(ws + ": anchors.hamer.table10 rows are not in"
+                " increasing m (" + num(act.back().m) + " then " + num(a.m) + ").");
+        act.push_back(a);
+    }
+    const scalar mA = 1.0 / (n * Mw_);
+    std::size_t i = 0;
+    while (i + 1 < act.size() && !(mA >= act[i].m && mA <= act[i + 1].m)) ++i;
+    if (act.size() < 2 || i + 1 >= act.size())
+        throw std::runtime_error(ws + ": the anchor molality m = " + num(mA, 8)
+            + " mol/kg (n = " + num(n) + ") is not bracketed by two printed rows of"
+            " anchors.hamer.table10 (" + (act.empty() ? std::string("no rows")
+            : num(act.front().m) + " .. " + num(act.back().m) + " mol/kg")
+            + ") -- the record must carry the printed rows around the anchor.");
+    const scalar t = (mA - act[i].m) / (act[i + 1].m - act[i].m);
+    const scalar lnG = (1.0 - t) * std::log(act[i].gamma) + t * std::log(act[i + 1].gamma);
+    const scalar phi = (1.0 - t) * act[i].phi + t * act[i + 1].phi;
+
+    const scalar Sai = ideal->lookupScalar("S", Dims::molarEntropy);
+    const scalar DfHai = ideal->lookupScalar("DfH", Dims::molarEnergy);
+    const scalar PhiL = row->lookupScalar("DfH", Dims::molarEnergy) - DfHai;
+    const scalar R = constant::R;
+    const scalar PhiSeng = Sai + PhiL / T - nu * R * (std::log(mA / standardMolality) + lnG)
+                         + nu * R * phi;
+    datum_.SIdeal = Sai;
+    datum_.PhiLAnchor = PhiL;
+    datum_.lnGammaAnchor = lnG;
+    datum_.phiAnchor = phi;
+    datum_.mLo = act[i].m;
+    datum_.mHi = act[i + 1].m;
+    datum_.nu = nu;
+    datum_.PhiSEngineAnchor = PhiSeng;
+    datum_.Bs = PhiSeng - PhiS(T, mA);
+    datum_.sEstablished = true;
+    datum_.sOwed.clear();
+    datum_.sSource = "anchors.hamer.table10 rows m = " + num(act[i].m) + ", "
+        + num(act[i + 1].m) + " mol/kg (" + tab->lookupWordOrDefault("page", "")
+        + "), anchors.nbs.ideal S, DfH and dilution row n = " + num(n) + ", "
+        + num(T) + " K";
 }
 
 scalar PatekLiBr::Bh() const

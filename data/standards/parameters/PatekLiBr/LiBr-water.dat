@@ -218,20 +218,27 @@ checks
 //  the crystallisation line (Boryta's line crosses 59.73 wt % near 22 C), where
 //  the salt changes phase and B_h acts.  The measured spread of B over all
 //  rows is in docs/design/libr-water-patek2006.md Sec. 5 (test/libr_patek_check.cpp
-//  prints it).  No entropy anchor: the anchors hold no entropy at a finite
-//  molality (Sec. 5 says what is owed); PatekLiBr::Bs() refuses by name.
+//  prints it).
+//  B_s, at the same state: on the third-law scale
+//      Phi_S,engine = S(ai) + PhiL/T - 2R ln(m gamma+-) + 2R phi,
+//  S(ai) and PhiL = DfH(n) - DfH(ai) from anchors.nbs, gamma+- and phi from
+//  anchors.hamer.table10, ln gamma+- and phi interpolated linearly in m between
+//  the two printed rows that bracket m(3.25) = 17.08 mol/kg (17 and 18 mol/kg);
+//  B_s = Phi_S,engine - Phi_S(298.15 K, m) is computed at load, never stored.
 saltDatum
 {
     enthalpy { anchor nbs.dilution; n 3.25; }
+    entropy  { anchor hamer.table10; n 3.25; }
 }
 
-//  ---- ANCHORS: what two primary tables print for LiBr-water at 25 C ------
-//  Read off the page images (neither scan has a text layer), each table twice
-//  and independently (200 dpi page, then 300 dpi crops); the two readings agree
-//  value by value.  Stored AS PRINTED, in the printed units; Parker's PhiL also
-//  converted to J/mol with the calorie his volume defines.  No datum constant
-//  derived from them is stored here: they are the measured side of a later
-//  comparison, and that comparison is its own act.
+//  ---- ANCHORS: what three tables print for LiBr-water at 25 C -------------
+//  Read off the page images, each table twice and independently; the two
+//  readings agree value by value.  Stored AS PRINTED, in the printed units;
+//  Parker's PhiL also converted to J/mol with the calorie his volume defines.
+//  No datum constant derived from them is stored here: they are the measured
+//  side of a later comparison, and that comparison is its own act.  NBS and
+//  Parker are compilations of calorimetry; Hamer & Wu is an EVALUATED table
+//  (below).
 anchors
 {
     nbs
@@ -378,6 +385,35 @@ anchors
             { n 3.700; m 15.0000; PhiL 2907 cal/mol; PhiL_J 12162.888 J/mol; }
             { n 3.5; m 15.8589; PhiL 3171 cal/mol; PhiL_J 13267.464 J/mol; }
             { n 3.25; m 17.0788; PhiL 3539 cal/mol; PhiL_J 14807.176 J/mol; }
+            );
+        }
+    }
+
+    hamer
+    {
+        citation "W. J. Hamer and Y.-C. Wu, Osmotic coefficients and mean activity coefficients of uni-univalent electrolytes in water at 25 C, J. Phys. Chem. Ref. Data 1 (1972) 1047-1100, doi:10.1063/1.3253108";
+        read     "2026-12-23, the page image, twice and independently (300 dpi crops read by eye, no text layer used for values); the two readings agree cell by cell over the whole table (129 cells)";
+        nature   "EVALUATED, not measured: each entry is the authors' smoothing equation for LiBr (their Eqs. 2.8 and 3.11, constants printed under the table) evaluated at a round molality; the measurements behind it are the authors' sources, not this table";
+        conditions "25 C (title); m in mol/kg water";
+        T          298.15 K;     // 25 C, as a number (read by saltDatum)
+
+        //  Table 10, 'Osmotic and mean activity coefficients of LiBr', printed
+        //  p. 1064 (PDF p. 18), third block (8.000-20.000 mol/kg).  Only the
+        //  rows around the B_s anchor (m 17.08 mol/kg) are carried: the two that
+        //  bracket it and one on each side (the latter for the interpolation
+        //  error the test measures).  Columns as printed: m, phi (osmotic
+        //  coefficient), gamma (mean molal activity coefficient, printed with a
+        //  trailing point).  In these rows phi is printed to 0.01 and gamma to 1.
+        table10
+        {
+            caption "TABLE 10. Osmotic and mean activity coefficients of LiBr";
+            page    "1064 (PDF 18)";
+            rows
+            (
+            { m 16.000; phi 4.04; gamma 201.; }
+            { m 17.000; phi 4.13; gamma 264.; }
+            { m 18.000; phi 4.18; gamma 332.; }
+            { m 19.000; phi 4.20; gamma 404.; }
             );
         }
     }

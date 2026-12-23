@@ -23,11 +23,18 @@
 //       a constant if the formulation had the measured dilution shape;
 //   (H) the salt datum: B_h loaded from the record's `saltDatum` row, residuals of every row
 //       against it (J/mol LiBr and kJ/kg of solution, the latter held inside the paper's
-//       +-10 kJ/kg); refusals by name: no component record, no entropy anchor (B_s), a flagged
-//       row, a row not printed, no enthalpy anchor, an anchor without T, the wrong salt;
+//       +-10 kJ/kg); refusals by name: no component record, a flagged row, a row not printed,
+//       no enthalpy anchor, an anchor without T, the wrong salt;
+//   (J) B_s: reproduced from the record by the test's own arithmetic (S(ai), PhiL of NBS,
+//       gamma+- and phi of Hamer & Wu 1972 Table 10 interpolated in m), its uncertainty from
+//       the printed digits and the interpolation printed beside the formulation's own entropy
+//       accuracy; the water activity of Eq. (1) against Hamer's phi at the anchor MEASURED;
+//       refusals by name: no entropy anchor, the anchor not bracketed, another temperature,
+//       an unimplemented form;
 //   (I) B-invariance: an absorber balance (vapour in, strong solution in, weak out, LiBr
 //       conserved) on the ENGINE's water (purePhase of an ideal water package) gives the same
-//       duty with B_h, 0 and B_h + 1e6, and the same entropy generation with two B_s; a control
+//       duty with B_h, 0 and B_h + 1e6, and the same entropy generation with B_s 0, 1e3 and the
+//       loaded B_s; a control
 //       that loses salt moves by exactly (n_out - n_in) dB; the duty and S_gen on the paper's
 //       own datum (IAPWS-95 vapour) are printed beside them.
 //  Build and run from the repository root after `make all` (one line):
@@ -316,8 +323,113 @@ int main()
     }
     refuses([&] { m.Bh(); }, { "B_h", "not established", "components/LiBr.dat" },
             "B_h without the salt's component record refused");
-    refuses([&] { md.Bs(); }, { "B_s", "not established", "no `entropy` anchor" },
-            "B_s refused by name: no entropy anchor in the record");
+    refuses([&] { m.Bs(); }, { "B_s", "not established", "components/LiBr.dat" },
+            "B_s without the salt's component record refused");
+
+    //  ---- (J) B_s reproduced from the record, by this test's own arithmetic ------
+    //  Phi_S,engine(T25, m) = S(ai) + PhiL/T25 - 2R ln(m gamma+-) + 2R phi (1:1 salt, m° = 1
+    //  mol/kg), PhiL = DfH(n) - DfH(ai) (NBS), ln gamma+- and phi linear in m between the two
+    //  printed rows of Hamer & Wu Table 10 that bracket m(n); B_s = that - Phi_S(T25, m).
+    {
+        const auto ham = anc->subDict("hamer");
+        const double Th = ham->lookupScalar("T", Dims::temperature);
+        struct A { double m, phi, g; };
+        std::vector<A> ar;
+        for (const auto& r : ham->subDict("table10")->lookupDictList("rows"))
+            ar.push_back({ r->lookupScalar("m"), r->lookupScalar("phi"), r->lookupScalar("gamma") });
+        const double nA = 3.25, mA = 1.0 / (nA * Mw);
+        double DfHn = 0;
+        for (const auto& r : nbs->subDict("dilution")->lookupDictList("rows"))
+            if (r->lookupScalar("n") == nA) DfHn = r->lookupScalar("DfH", Dims::molarEnergy);
+        const double Sai = nbs->subDict("ideal")->lookupScalar("S", Dims::molarEntropy);
+        const double R = constant::R;
+        std::size_t k = 0;
+        while (k + 1 < ar.size() && !(ar[k].m <= mA && mA <= ar[k + 1].m)) ++k;
+        auto lin = [&](double ya, double yb) { return ya + (yb - ya) * (mA - ar[k].m) / (ar[k + 1].m - ar[k].m); };
+        const double lnG = lin(std::log(ar[k].g), std::log(ar[k + 1].g)), phi = lin(ar[k].phi, ar[k + 1].phi);
+        const double PhiL = DfHn - DfHai;
+        auto phiSeng = [&](double lg, double ph, double S, double L) { return S + L / Th - 2 * R * (std::log(mA) + lg) + 2 * R * ph; };
+        const double Bs = phiSeng(lnG, phi, Sai, PhiL) - md.PhiS(Th, mA);
+        std::printf("INFO (J) entropy anchor: %s\n", D.sSource.c_str());
+        std::printf("     m = %.5f mol/kg between %.3f and %.3f: ln gamma+- %.5f (gamma+- %.2f), phi %.5f\n",
+                    mA, ar[k].m, ar[k + 1].m, lnG, std::exp(lnG), phi);
+        std::printf("     S(ai) %.2f + PhiL/T %.4f (PhiL %.1f J/mol) - 2R ln(m gamma+-) %.4f + 2R phi %.4f"
+                    " = Phi_S,engine %.4f J/(mol K)\n", Sai, PhiL / Th, PhiL, -2 * R * (std::log(mA) + lnG),
+                    2 * R * phi, phiSeng(lnG, phi, Sai, PhiL));
+        std::printf("     formulation Phi_S(%.2f K, m) = %.4f J/(mol K)\n", Th, md.PhiS(Th, mA));
+        char bb[300];
+        std::snprintf(bb, sizeof bb, "B_s loaded = %.6f J/(mol K), reproduced here = %.6f (|d| %.1e)",
+                      md.Bs(), Bs, std::abs(md.Bs() - Bs));
+        check(D.sEstablished && std::abs(md.Bs() - Bs) < 1e-9 && std::abs(D.PhiSEngineAnchor - phiSeng(lnG, phi, Sai, PhiL)) < 1e-9
+              && D.mLo == ar[k].m && D.mHi == ar[k + 1].m, bb);
+
+        //  The uncertainty B_s carries from the tables: printed digits (half a unit of the
+        //  last printed digit: phi 0.01, gamma 1 in these rows, S(ai) 0.1, DfH 0.001 kJ/mol)
+        //  and the interpolation (linear against the two quadratics through three printed
+        //  rows that contain the bracket).  Bounds added, not in quadrature.
+        const double wB = (mA - ar[k].m) / (ar[k + 1].m - ar[k].m);
+        const double uPhi = 2 * R * 0.005;
+        const double uG = 2 * R * ((1 - wB) * 0.5 / ar[k].g + wB * 0.5 / ar[k + 1].g);
+        const double uS = 0.05, uL = 2 * 0.5 / Th;
+        auto quad = [&](std::size_t j, double y0, double y1, double y2)
+        {   // Lagrange through rows j, j+1, j+2 at mA
+            const double x0 = ar[j].m, x1 = ar[j + 1].m, x2 = ar[j + 2].m;
+            return y0 * (mA - x1) * (mA - x2) / ((x0 - x1) * (x0 - x2)) + y1 * (mA - x0) * (mA - x2) / ((x1 - x0) * (x1 - x2))
+                 + y2 * (mA - x0) * (mA - x1) / ((x2 - x0) * (x2 - x1));
+        };
+        double dLnG = 0, dPhi = 0;
+        for (std::size_t j : { k - 1, k })
+            if (j + 2 < ar.size() && j < ar.size())
+            {
+                dLnG = std::max(dLnG, std::abs(quad(j, std::log(ar[j].g), std::log(ar[j + 1].g), std::log(ar[j + 2].g)) - lnG));
+                dPhi = std::max(dPhi, std::abs(quad(j, ar[j].phi, ar[j + 1].phi, ar[j + 2].phi) - phi));
+            }
+        const double uInt = 2 * R * (dLnG + dPhi);
+        const double uTab = uPhi + uG + uS + uL + uInt;
+        //  The formulation's own: +-0.03 kJ/(kg K) of solution (Sec. 4, record `entropy.accuracy`).
+        const double uForm = 30.0 * (Ms + nA * Mw);
+        std::printf("     uncertainty of B_s from the tables [J/(mol K)]: phi digits %.4f, gamma digits %.4f,"
+                    " S(ai) digits %.4f, PhiL digits %.4f, interpolation %.4f (|d ln gamma| %.1e, |d phi| %.1e);"
+                    " sum %.3f\n", uPhi, uG, uS, uL, uInt, dLnG, dPhi, uTab);
+        std::printf("     the formulation's stated entropy accuracy at the anchor: 0.03 kJ/(kg K) x %.5f kg/mol"
+                    " = %.2f J/(mol K)\n", Ms + nA * Mw, uForm);
+        std::snprintf(bb, sizeof bb, "B_s = %.2f +- %.2f J/(mol K) (tables), well inside the formulation's own +- %.2f",
+                      md.Bs(), uTab, uForm);
+        check(uTab < uForm, bb);
+
+        //  MEASURED, printed: the formulation's water activity (Eq. 1, a_w = p/p_s) against
+        //  Hamer & Wu's phi at the anchor, ln a_w = -2 m M_w phi.
+        const double xA = md.xOfMolality(mA);
+        const double lnAwP = std::log(md.p(Th, xA) / md.ps(Th)), lnAwH = -2 * mA * Mw * phi;
+        std::printf("     MEASURED at the anchor: ln a_w formulation (Eq. 1) %.4f, from Hamer phi %.4f;"
+                    " phi implied by Eq. 1 = %.4f against %.4f (Eq. 1 RMS 2.1 %% in p = %.3f in phi)\n",
+                    lnAwP, lnAwH, -lnAwP / (2 * mA * Mw), phi, 0.021 / (2 * mA * Mw));
+    }
+    {
+        auto sab = [&](const std::string& from, const std::string& to)
+        {
+            std::string t = slurp(REC);
+            const auto at2 = t.find(from);
+            if (at2 == std::string::npos) throw std::logic_error("sabotage target missing: " + from);
+            t.replace(at2, from.size(), to);
+            return Dictionary::fromString(t, "bad");
+        };
+        refuses([&] { PatekLiBr::fromRecord(sab("    entropy  { anchor hamer.table10; n 3.25; }\n", ""),
+                                            Dictionary::fromFile(WAT), "bad", saltRec).Bs(); },
+                { "B_s", "not established", "no `entropy` anchor" }, "B_s refused by name: no entropy anchor in saltDatum");
+        refuses([&] { PatekLiBr::fromRecord(sab("{ m 18.000; phi 4.18; gamma 332.; }\n            { m 19.000; phi 4.20; gamma 404.; }", ""),
+                                            Dictionary::fromFile(WAT), "bad", saltRec); },
+                { "not bracketed", "printed rows around the anchor" }, "an anchor molality not bracketed by the carried rows refused");
+        refuses([&] { PatekLiBr::fromRecord(sab("T          298.15 K;     // 25 C", "T          298.0 K;     // 25 C"),
+                                            Dictionary::fromFile(WAT), "bad", saltRec); },
+                { "anchors.hamer is at 298", "one state" }, "an activity table at another temperature refused");
+        refuses([&] { PatekLiBr::fromRecord(sab("anchor hamer.table10;", "anchor hamer.table9;"),
+                                            Dictionary::fromFile(WAT), "bad", saltRec); },
+                { "hamer.table9", "one implemented form" }, "an entropy anchor form not implemented refused");
+        refuses([&] { PatekLiBr::fromRecord(sab("anchor hamer.table10; n 3.25;", "anchor hamer.table10; n 4;"),
+                                            Dictionary::fromFile(WAT), "bad", saltRec); },
+                { "13.87", "not bracketed" }, "an entropy anchor at n = 4 (m 13.88, rows not carried) refused");
+    }
     {
         auto sabotage = [&](const std::string& from, const std::string& to)
         {
@@ -385,10 +497,12 @@ int main()
                       " worst |dQ| %.1e W against terms of %.1e W", Q1, Q2, Q3,
                       std::max(std::abs(Q1 - Q2), std::abs(Q1 - Q3)), scale);
         check(std::abs(Q1 - Q2) <= 1e-12 * scale && std::abs(Q1 - Q3) <= 1e-12 * (scale + 1e6), bb);
-        const double S1 = sgen(0.0, md.Bh()), S2 = sgen(1e3, md.Bh());
+        const double S1 = sgen(0.0, md.Bh()), S2 = sgen(1e3, md.Bh()), S3 = sgen(md.Bs(), md.Bh());
         std::snprintf(bb, sizeof bb, "entropy generated independent of B_s: S_gen(B_s 0) = %.9f W/K, S_gen(B_s 1e3) = %.9f W/K,"
-                      " |dS| %.1e W/K", S1, S2, std::abs(S1 - S2));
-        check(std::abs(S1 - S2) <= 1e-12 * (std::abs(Ssol(Ts, nws, ms, 1e3)) + std::abs(Ssol(Tw, nww, mw, 1e3))), bb);
+                      " S_gen(B_s %.2f) = %.9f W/K, worst |dS| %.1e W/K", S1, S2, md.Bs(), S3,
+                      std::max(std::abs(S1 - S2), std::abs(S1 - S3)));
+        check(std::abs(S1 - S2) <= 1e-12 * (std::abs(Ssol(Ts, nws, ms, 1e3)) + std::abs(Ssol(Tw, nww, mw, 1e3)))
+              && std::abs(S1 - S3) <= 1e-12 * (std::abs(Ssol(Ts, nws, ms, md.Bs())) + std::abs(Ssol(Tw, nww, mw, md.Bs()))), bb);
         check(S1 > 0.0, "second law: S_gen = " + std::to_string(S1) + " W/K > 0 (cooling water at "
                         + std::to_string(Tcw) + " K)");
         //  What the test would catch: a balance that does NOT conserve the salt moves with

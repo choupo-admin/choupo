@@ -129,9 +129,17 @@ public:
     //      H = n_w h_w(T) + n_s [Phi_H(T, m) + B_h],
     //      S = n_w s_w(T) + n_s [Phi_S(T, m) + B_s],
     //  with h_w, s_w the ENGINE's water and Phi_H, Phi_S the formulation's
-    //  apparent molar quantities (below).  B_h is read from the record's
-    //  `saltDatum`, which names ONE row of the record's `anchors`; it is never
-    //  a literal here.  Not established -> the accessor refuses by name.
+    //  apparent molar quantities (below).  B_h and B_s are computed from the
+    //  record's `saltDatum`, which names the rows of the record's `anchors`; they
+    //  are never literals here.  Not established -> the accessor refuses by name.
+    //
+    //  B_h: at an NBS dilution row Phi_H,engine(T25, m(n)) = DfH(n), so
+    //      B_h = DfH(n) - Phi_H(T25, m(n)).
+    //  B_s: on the third-law scale, for a salt of nu ions (1:1 here, m+- = m),
+    //      Phi_S,engine(T25, m) = S(ai) + PhiL(m)/T25 - nu R ln(m gamma+- / m°) + nu R phi,
+    //      PhiL(m(n)) = DfH(n) - DfH(ai) (NBS), gamma+- and phi interpolated
+    //      LINEARLY IN m (ln gamma+- and phi) between the two printed rows of the
+    //  record's activity table that bracket m(n); B_s = Phi_S,engine - Phi_S(T25, m(n)).
     struct SaltDatum
     {
         bool   hEstablished = false, sEstablished = false;
@@ -141,7 +149,14 @@ public:
         scalar mAnchor = 0.0;     // [mol/kg] the anchor's molality
         scalar nAnchor = 0.0;     // [mol water / mol salt] the anchor row
         scalar DfHAnchor = 0.0;   // [J/mol salt] the anchor's apparent DfH
-        std::string hSource;      // the row and page the constant comes from
+        //  the entropy anchor's pieces (set when sEstablished)
+        scalar SIdeal = 0.0;      // [J/(mol K)] S of the salt, ideal state ai
+        scalar PhiLAnchor = 0.0;  // [J/mol] DfH(n) - DfH(ai)
+        scalar lnGammaAnchor = 0.0, phiAnchor = 0.0;   // interpolated at mAnchor
+        scalar mLo = 0.0, mHi = 0.0;                   // [mol/kg] the bracketing rows
+        scalar nu = 0.0;          // ions per formula unit
+        scalar PhiSEngineAnchor = 0.0;  // [J/(mol K)] Phi_S on the engine's scale at the anchor
+        std::string hSource, sSource;   // the rows and pages the constants come from
         std::string hOwed, sOwed; // why it is NOT established (empty when it is)
     };
 

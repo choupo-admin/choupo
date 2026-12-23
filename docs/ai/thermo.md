@@ -782,7 +782,12 @@ crystallisation line, single states); no flowsheet package can select it yet
 two things: h and s are on the paper's datum (solution h = s = 0 at w 0.50,
 273.15 K), not the engine's element datum; and the paper's water h' and s'
 exceed its stated deviation from IAPWS-95 in places (0.41 kJ/kg at 422 K),
-shipped as printed.  Bench:
+shipped as printed.  The class (not yet the operation) also puts the salt on
+the engine datum: `PatekLiBr::PhiH/PhiS` (apparent molar, per mol LiBr) plus
+`Bh()` = -391941.8 J/mol (NBS 1982 dilution row n 3.25) and `Bs()` =
+76.38 +- 0.22 J/(mol K) (NBS S(ai), PhiL; Hamer & Wu 1972 Table 10 gamma+-
+and phi, an evaluated table, interpolated at 17.08 mol/kg), both computed at
+load from the record's `saltDatum` (design note Sec. 5).  Bench:
 `tutorials/props/electrolyte/libr01_patek_absorption`.  Theory Guide
 `sec:patek-libr`.
 

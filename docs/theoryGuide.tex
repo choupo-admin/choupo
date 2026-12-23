@@ -30458,7 +30458,76 @@ $M_w=0.018015268$~kg/mol (Eqs.~(6)--(8)).
 \paragraph{Datum.}  The water's is IAPWS-95 ($u=s=0$ for the saturated
 liquid at the triple point, p.~576); the solution's linear term in
 composition is fixed so that $h=s=0$ at $w=0.50$, 273.15~K (p.~571).  This
-is NOT the engine's element datum, and the operation says so.
+is NOT the engine's element datum, and the operation \code{saltSolutionTables}
+still reports on it.
+
+\paragraph{The salt on the engine's datum.}  The engine's datum is the
+elements at 298.15~K, 0.1~MPa, with third-law entropies.  The water legs of
+a balance are always the engine's own water; the formulation contributes
+only the SALT's apparent molar quantities, per mole of LiBr, $m$ the
+molality on the record's $M_w$:
+\begin{align}
+  \Phi_H(T,m) &= \frac{h(T,x)-(1-x)\,h'(T)}{x}
+   = h_c\sum_i a_i x^{m_i-1}(0.4-x)^{n_i}\Bigl(\frac{T_c}{T-T_0}\Bigr)^{t_i},
+  \label{eq:patek-phih}\\
+  \Phi_S(T,m) &= \frac{s(T,x)-(1-x)\,s'(T)}{x}\qquad(\text{same form, } s_c,\ \text{Table 8}),
+  \label{eq:patek-phis}
+\end{align}
+finite at $m=0$ because every term of Tables 7--8 carries $x^{m_i}$ with
+$m_i\ge1$ (held at load).  A solution of $n_s$ mol LiBr in $n_w$ mol water is
+\begin{equation}
+  H = n_w h_w(T) + n_s\,[\Phi_H(T,m)+B_h],\qquad
+  S = n_w s_w(T) + n_s\,[\Phi_S(T,m)+B_s],
+  \label{eq:patek-engine}
+\end{equation}
+$h_w,s_w$ the engine's water, $B_h,B_s$ constants of the salt, computed at
+load from the record's \code{saltDatum} and \code{anchors}, never stored.
+$B_h$: at an NBS dilution row (Wagman et al., J.\ Phys.\
+Chem.\ Ref.\ Data 11 (1982) Suppl.~2, p.~2-293) the apparent enthalpy of
+formation of LiBr in $n$ H$_2$O is $\Phi_{H,\text{engine}}$, so
+$B_h=\Delta_fH(n)-\Phi_H(298.15\,\mathrm{K},m(n))$.  The anchor is the most
+concentrated row printed, $n=3.25$ ($m=17.08$~mol/kg, 59.73\,wt\,\%, 3.14~K
+above the crystallisation line):
+$B_h=-385\,233.0-6708.8=-391\,941.8$~J/mol.  Against every other row of the
+NBS and Parker\cite{Parker1965} tables the residual is at most 4.12~kJ/kg of solution,
+inside the formulation's $\pm10$~kJ/kg; per mole of salt the dilute end is
+10.4~kJ/mol off (the formulation's sums are polynomial in $x$ and cannot
+follow the Debye--H\"uckel $\sqrt{m}$ of $\Phi_L$).
+$B_s$, at the same state, on the third-law scale ($\nu=2$, $m^\circ=1$~mol/kg):
+\begin{equation}
+  \Phi_{S,\text{engine}}(T,m) = S^\circ(\mathrm{ai}) + \frac{\Phi_L(m)}{T}
+    - \nu R\ln\frac{m\gamma_\pm}{m^\circ} + \nu R\,\phi,\qquad
+  B_s=\Phi_{S,\text{engine}}-\Phi_S(298.15\,\mathrm{K},m),
+  \label{eq:patek-bs}
+\end{equation}
+from $\Phi_G=G^\circ(\mathrm{ai})+\nu RT[\ln(m\gamma_\pm/m^\circ)-\phi]$
+and $\Phi_H=H^\circ(\mathrm{ai})+\Phi_L$.  $S^\circ(\mathrm{ai})=95.8$~J/(mol\,K)
+and $\Phi_L=\Delta_fH(n)-\Delta_fH(\mathrm{ai})=14\,808.0$~J/mol are the
+NBS rows; $\gamma_\pm$ and $\phi$ are Hamer and Wu's Table~10\cite{HamerWu1972}
+(p.~1064), an EVALUATED table (their smoothing equation at round
+molalities, not a measurement), $\ln\gamma_\pm$ and $\phi$ interpolated
+linearly in $m$ between the printed rows at 17 and 18~mol/kg
+($\gamma_\pm=268.9$, $\phi=4.134$).  Then $\Phi_{S,\text{engine}}=73.99$,
+$\Phi_S=-2.38$ and
+\[
+  B_s = 76.38\pm0.22~\text{J/(mol\,K)},
+\]
+the $\pm0.22$ the printed digits ($\phi$ to 0.01, $\gamma_\pm$ to 1,
+$S^\circ$ to 0.1) and the interpolation (linear against quadratic through
+three rows), added; the formulation's own entropy accuracy,
+$\pm0.03$~kJ/(kg\,K), is $\pm4.36$~J/(mol\,K) per mole of salt at this
+state.  In any balance that conserves the salt both constants cancel
+(\file{test/libr\_patek\_check.cpp} (I): an absorber's duty and entropy
+generation are the same with $B=0$ and with the anchored values to
+$10^{-13}$ relative); they act where LiBr changes phase or meets another
+model of the same salt.  At the anchor the formulation's water activity
+(Eq.~\ref{eq:patek-p}, $a_w=p/p_s$) implies $\phi=4.071$ against Hamer and
+Wu's 4.134, a difference 1.8 times what the stated 2.1\,\% RMS in $p$
+allows ($\pm0.034$), printed by the test, not held.  Not yet carried: the
+NBS H$_2$O(l) row (so that the NBS water equals the engine's water at
+298.15~K is a check, not a statement; it moves $B_h$ only); the 0.1~MPa vs
+saturation pressure difference of the liquid (of order 1~J/mol); and no
+flowsheet package selects the model yet.
 
 \paragraph{Crystallisation.}  Below the line the solution is not a liquid.
 The line is Boryta's measured points\cite{Boryta1970} (30, 45.20--70.08\,wt\,\%,

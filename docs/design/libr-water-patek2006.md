@@ -224,7 +224,9 @@ measure, not the anchor's to hide.
 The anchor's own premise: the NBS DfH(n) are relative to NBS's H2O(l), the
 engine's liquid water at 298.15 K is -285830.0 J/mol (CODATA, measured in
 test (I)).  The record does not yet carry the NBS H2O(l) row, so the
-equality of the two water values is not held by a check (owed, 5.5).
+equality of the two water values is not held by a check (owed, 5.6).
+It moves B_h only: B_s (5.5) uses differences of NBS rows and S(ai), none of
+which carries the water's own DfH or S.
 
 ### 5.4 B-invariance (test (I))
 
@@ -236,9 +238,8 @@ salt as n_s [Phi + B].
 
 * Duty: Q = -38155.719732 W with B_h, with 0 and with B_h + 1e6 J/mol;
   worst difference 1.2e-10 W against terms of 3.0e6 W.
-* Entropy generated: 4.190510661 W/K with B_s = 0 and B_s = 1e3 J/(mol K);
-  difference 8.5e-14 W/K.  (B_s is not established, 5.5: invariance needs
-  only that it is a constant.)
+* Entropy generated: 4.190510661 W/K with B_s = 0, B_s = 1e3 J/(mol K) and
+  the loaded B_s = 76.38 J/(mol K) (5.5); worst difference 8.5e-14 W/K.
 * Control: a balance that loses 1e-3 of the salt moves by exactly
   -1.0000 W per 1e3 J/mol of B, (n_out - n_in) dB: the test sees a balance
   that does not conserve the salt.
@@ -253,28 +254,86 @@ salt as n_s [Phi + B].
   made S_gen 32.99 W/K.  Whoever writes the adapter must apply the pressure
   term where the phase model does.
 
-### 5.5 Still owed
+### 5.5 B_s: the third-law constant (S1b, 2026-12-23)
 
-1. **B_s.**  The anchors hold no entropy of LiBr at a finite molality (NBS
-   p. 2-293 prints S as dashes); the ideal state's S = 95.8 J/(mol K) alone
-   does not fix it, because the formulation's Phi_S is finite at m = 0 and
-   cannot follow the ideal -2R ln m.  On the third-law scale,
-   Phi_S,engine(298.15, m) = S(ai) + PhiL(m)/T - 2R ln(m gamma+-) + 2R phi,
-   so the missing numbers are the mean ionic activity coefficient gamma+- and
-   the osmotic coefficient phi of LiBr(aq) at 298.15 K at the anchor
-   molality (or at any concentrated molality), from a primary table.  Not
-   in the record; `PatekLiBr::Bs()` refuses by name until they are.
-   (A hydrate route -- S and DfG of LiBr.2H2O with Boryta's solubility --
-   needs the hydrate rows of NBS p. 2-293, also not curated.)
-2. **The NBS H2O(l) row** in the anchors, so that the premise of 5.3 (NBS's
-   water = the engine's water at 298.15 K) is a check, not a statement.
-3. **The case pin.**  The record changed, so `libr01_patek_absorption`'s
-   `propertyManifest` was re-pinned (hash only); the case itself was not run
-   in this slice (`saltSolutionTables` does not ask for the salt datum, so
-   its output cannot move).
-4. **Pressure.**  The paper's states are at their vapour pressure, the
+On the third-law scale, with the ideal state ai at unit molality and the
+solvent's mu_w = mu_w* - nu R T M_w m phi, a solution's apparent molar Gibbs
+energy and enthalpy are Phi_G = G(ai) + nu R T [ln(m gamma+-/m°) - phi] and
+Phi_H = H(ai) + PhiL, so for a 1:1 salt (nu 2, m+- = m, m° = 1 mol/kg)
+
+    Phi_S,engine(T, m) = S(ai) + PhiL(m)/T - 2R ln(m gamma+-) + 2R phi,
+    B_s = Phi_S,engine(298.15 K, m(n)) - Phi_S(298.15 K, m(n)).
+
+At the anchor of B_h (n = 3.25, m = 17.0795 mol/kg on the record's M_w):
+
+| piece | value | source |
+|---|---|---|
+| S(ai) | 95.8 J/(mol K) | NBS 1982 Table 98, p. 2-292 (`anchors.nbs.ideal`) |
+| PhiL = DfH(3.25) - DfH(ai) | -385233.0 + 400041.0 = 14808.0 J/mol (/T: 49.666) | NBS p. 2-293, 2-292 (Parker prints 14807.2) |
+| gamma+-, phi | 268.86, 4.13398 | Hamer & Wu 1972 Table 10, p. 1064: rows 17.000 (4.13, 264.) and 18.000 (4.18, 332.), ln gamma and phi linear in m |
+| -2R ln(m gamma+-) | -140.216 J/(mol K) | |
+| +2R phi | +68.744 J/(mol K) | |
+| Phi_S,engine | 73.994 J/(mol K) | |
+| Phi_S (formulation) | -2.382 J/(mol K) | Eq. (5), Table 8 |
+| **B_s** | **76.376 J/(mol K)** | |
+
+The Hamer & Wu table is EVALUATED: each entry is the authors' smoothing
+equation evaluated at a round molality, not a measurement; it is what the
+reference-data literature prints for LiBr at 25 C, and it is what the record
+holds.  The record carries the four printed rows 16-19 mol/kg (the bracketing
+pair and one on each side); the class uses the bracketing pair only, the test
+uses the outer rows to measure the interpolation.  Read twice and
+independently off the page image, agreeing cell by cell.
+
+Uncertainty from the tables (`test/libr_patek_check.cpp` (J), bounds added,
+not in quadrature), in J/(mol K):
+
+| source | effect on B_s |
+|---|---|
+| phi printed to 0.01 (half a digit 0.005) | 0.083 |
+| gamma printed to 1 (half a digit, at 264 and 332) | 0.031 |
+| S(ai) printed to 0.1 | 0.050 |
+| two DfH printed to 1 J/mol | 0.003 |
+| linear interpolation (vs the two quadratics through three rows: d ln gamma 1.6e-3, d phi 1.5e-3) | 0.051 |
+| **sum** | **0.22** |
+
+The formulation's own stated entropy accuracy is +-0.03 kJ/(kg K) of
+solution (Sec. 4), +-4.36 J/(mol LiBr K) at this state: B_s = 76.38 +- 0.22
+J/(mol K) from the tables sits twenty times inside what the formulation
+claims for its own Phi_S.  Not in the 0.22: whatever Hamer & Wu's smoothing
+does at 17 mol/kg against the measurements behind it (the table is
+evaluated; its fit statistics were not curated into the record).
+
+MEASURED, not held: at the anchor the formulation's water activity (Eq. 1,
+a_w = p/p_s) gives ln a_w = -2.5053, Hamer & Wu's phi -2.5440; the phi Eq. (1)
+implies is 4.071 against 4.134, a difference of 0.063, 1.8 times what the
+paper's 2.1 % RMS in p allows (0.034).  The two sources disagree at this
+molality by somewhat more than the formulation's stated scatter; B_s takes
+phi from Hamer & Wu, and the formulation's own a_w would move it by
+2R x 0.063 = 1.0 J/(mol K), still inside +-4.36.
+
+Refused by name (test (J)): an entropy anchor absent (Bs() says so); an
+anchor molality not bracketed by two carried rows; an activity table at a
+temperature other than NBS's; an anchor form not implemented.
+
+### 5.6 Still owed
+
+1. **The NBS H2O(l) row** in the anchors, so that the premise of 5.3 (NBS's
+   water = the engine's water at 298.15 K) is a check, not a statement.  No
+   file of this repository cites the NBS 1982 H2O(l) row with its page
+   (water.dat cites CODATA 1989; the Zhang 2011 eNRTL record quotes
+   -285.830 without a page); it must be read off the NBS page, as the LiBr
+   rows were.  It moves B_h only.
+2. **The case run.**  `libr01_patek_absorption`'s `propertyManifest` was
+   re-pinned in S1 (hash only); the run of S1b is reported in the hand-over
+   (`saltSolutionTables` does not ask for the salt datum).
+3. **Pressure.**  The paper's states are at their vapour pressure, the
    anchors at 0.1 MPa; v dp for the liquid is of the order `components/water.dat`
    states for water (1.6 J/mol from Psat(298.15 K) to 1 bar), not carried.
+4. **The entropy shape.**  B_s is one anchor; the analogue of 5.2's B(n)
+   table for entropy (Hamer & Wu rows against Parker PhiL at common m) would
+   show how far the formulation's Phi_S follows the measured dilution shape.
+   Not done: the record carries only the rows around the anchor.
 
 ## 6. What the flowsheet route still needs
 
@@ -282,7 +341,9 @@ Not done, by decision (this slice lands the props level alone):
 
 1. **The salt datum B (and B_s)** of Sec. 5.  B_h DONE 2026-12-23 (S1): the
    record's `saltDatum` names the NBS row n = 3.25, B_h is computed at load,
-   residuals and invariance in Sec. 5.3-5.4.  B_s OWED (Sec. 5.5 item 1).
+   residuals and invariance in Sec. 5.3-5.4.  B_s DONE 2026-12-23 (S1b):
+   Hamer & Wu 1972 Table 10 with NBS S(ai) and PhiL, 76.38 +- 0.22 J/(mol K)
+   (Sec. 5.5).  The NBS H2O(l) row is still owed (Sec. 5.6).
 2. **A LiBr component.**  `data/standards/components/` has no `LiBr.dat`
    (species `Li.dat`, `Br.dat` and the Pitzer pair
    `parameters/Pitzer/pairs/Li-Br.dat` exist): molar mass, formation data of
