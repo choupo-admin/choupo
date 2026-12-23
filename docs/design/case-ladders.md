@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 40 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 50 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -99,3 +99,29 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 40 of
 | equilibrium maps | 1 | tutorials/props/gibbs/landscape03_steam_reforming | endothermic, moles increase |
 | equilibrium maps | 2 | tutorials/props/gibbs/landscape04_methane_combustion | complete reaction, dissociation |
 | equilibrium maps | 3 | tutorials/props/gibbs/landscape05_thermal_no | a minor product |
+| Gibbs minimisation | 1 (canonical) * | tutorials/steady/gibbs/gibbs01_water_gas_shift | one gas equilibrium |
+| Gibbs minimisation | 2 * | tutorials/steady/gibbs/gibbs04_wgs_temperature_sweep | temperature |
+| Gibbs minimisation | 3 * | tutorials/steady/gibbs/gibbs07_wgs_cooled | a condensing liquid |
+| Gibbs minimisation | 4 * | tutorials/steady/gibbs/gibbs02_steam_reforming | two reactions |
+| Gibbs minimisation | 5 | tutorials/steady/gibbs/gibbs11_carbon_deposition | a pure solid |
+| Gibbs minimisation | 6 | tutorials/steady/gibbs/gibbs10_ammonia_fugacity | equation of state |
+| Gibbs minimisation | 7 * | tutorials/steady/gibbs/gibbs05_adiabatic_flame | energy balance |
+| Gibbs minimisation | 8 | tutorials/steady/gibbs/claus01_thermal_stage | fourteen species, adiabatic, boiler |
+| declared reactions | 1 * | tutorials/steady/reactors/equil01_reforming | a list of reactions |
+| declared reactions | 2 (canonical) | tutorials/steady/reactors/equil02_methanol_declared_pathways | the list against the Gibbs minimum |
+| declared reactions | 3 * | tutorials/steady/reactors/equil03_ammonia_oxidation_declared_pathways | extreme constants |
+| declared reactions | 4 * | tutorials/steady/reactors/equil04_reforming_carbon_declared_pathways | carbon |
+| ammonia converter | 1 * | tutorials/steady/reactors/ammoniaReactor01_fixedConversion | declared conversion |
+| ammonia converter | 2 * | tutorials/steady/reactors/ammoniaReactor02_equilibrium | equilibrium |
+| ammonia converter | 3 * | tutorials/steady/reactors/ammoniaReactor03_equilibriumApproach | approach to equilibrium |
+| ammonia converter | 4 * | tutorials/steady/reactors/ammoniaReactor04_kineticSizing | rate and size |
+| ammonia converter | 5 * | tutorials/plant/ammoniaPEQ02_feasibility150bar | the loop |
+| ammonia converter | 6 * | tutorials/plant/ammoniaPEQ_baseCase | kinetic beds in the whole plant |
+| route screening | 1 * | tutorials/steady/reactors/screen01_methanol_routes | three routes |
+| aqueous speciation | 1 * | tutorials/props/electrolyte/composition02_nacl_dilute | strong salt, charge balance |
+| aqueous speciation | 2 (canonical) | tutorials/props/electrolyte/bjerrum01_carbonate_pH | weak acid, solved pH |
+| aqueous speciation | 3 * | tutorials/props/electrolyte/pb82_calcite_open_co2 | open gas and a solid |
+| electrolyte activity | 1 (canonical) * | tutorials/props/electrolyte/pitzer_gamma_hamer_wu | Pitzer against tables |
+| electrolyte activity | 2 * | tutorials/props/electrolyte/bromley_gamma_hamer_wu | one parameter |
+| electrolyte activity | 3 * | tutorials/props/electrolyte/meissner_q_curves | one parameter, a family of curves |
+| electrolyte activity | 4 * | tutorials/props/electrolyte/pitzer_vs_bromley_side_by_side | two models |
