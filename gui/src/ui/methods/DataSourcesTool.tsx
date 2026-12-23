@@ -469,8 +469,9 @@ export function DataSourcesTool(): JSX.Element {
             the deviation is {rel <= 1 ? "not larger than" : "larger than"} the uncertainty with which the
             measurement is known.  The band, {fx(bandEngine, 3)} % of {fx(reading.meanT, 2)} K, is {fx(bandK, 3)} K;
             the deviation is {fx(100 * aadK! / bandK, 0)} % of it, and the verdict is {String(verdict)}.
-            A deviation not larger than the uncertainty of the held-out measurements cannot be told from the
-            scatter of the measurements themselves.
+            A mean deviation not larger than the mean uncertainty of the held-out measurements cannot be told,
+            as a mean, from the scatter of the measurements themselves; the figure below shows the four points
+            one by one, each against its own uncertainty.
           </Text>
         );
       })() : <Text size="sm" c="dimmed">{PENDING}</Text>}
