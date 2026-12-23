@@ -144,6 +144,11 @@ ENTRIES = [
        [PY, "bin/curate/model_appetite.py", "--check"], "pre",
        note="C666: what each model family asks of the data and what the catalogue holds, "
             "counted from data/standards/ (pair counts equal releaseInventory.json)"),
+    _e("thermoModelGraph", ["generated/thermoModelGraph.json"],
+       [PY, "bin/curate/gen_thermo_model_graph.py"],
+       [PY, "bin/curate/gen_thermo_model_graph.py", "--check"], "pre",
+       note="the map standards -> parameter families -> thermodynamic models, read from "
+            "data/standards/ and the registries in src/"),
     _e("modelCost", ["gui/src/ui/methods/modelCost.json"],
        [PY, "bin/curate/c666_model_cost.py"],
        [PY, "bin/curate/c666_model_cost.py", "--check"], "build",
