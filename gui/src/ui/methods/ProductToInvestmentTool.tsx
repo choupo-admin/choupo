@@ -45,6 +45,7 @@ import {
   potentialFromParts, pricedFraction, pricedYield, productRevenue, rawMaterialBill, shareOfRaw, solveCapacity, solveMoney,
   solvePotential, streamFactor, thresholdYield, theta, type Plant,
 } from "./productToInvestmentFacts.js";
+import { LevelsFigure, MassMoneyFigure } from "./ProductToInvestmentFigures.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 
 export const P2I_THEORY_LABEL = "sec:product-to-investment";
@@ -314,8 +315,8 @@ export function ProductToInvestmentTool({ results }: { results?: P2IRuns } = {})
     limits: P2I_LIMITS,
     blocks: p2iBlocks({
       product: <ProductCard p={p} log={log} busy={busy} />,
-      potential: <PotentialCard p={p} log={log} busy={busy} />,
-      levels: <HierarchyCard p={p} busy={busy} />,
+      potential: <>{p && <MassMoneyFigure p={p} />}<PotentialCard p={p} log={log} busy={busy} /></>,
+      levels: <>{p && <LevelsFigure p={p} />}<HierarchyCard p={p} busy={busy} /></>,
       variants: <VariantsTable />,
       capital: <CapitalCard p={p} busy={busy} />,
       verdict: <VerdictCard p={p} log={log} busy={busy} />,
