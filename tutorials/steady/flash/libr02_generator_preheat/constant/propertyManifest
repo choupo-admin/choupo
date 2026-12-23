@@ -30,5 +30,6 @@ propertyManifest
         "parameters/solution/LiBr-water.dat"  "dc1ef056da090b586ac92931e6bc873e759b453330f3cd2739b3c076e3f04160";
         "species/Br.dat"  "3fc23c1a28662ec589f62b204d5932cb1e0e63588e67542f62a0f6577b370f96";
         "species/Li.dat"  "7f4452a2060803ff0ddc380b2d9c7924d992a27e28ad122f88e15979f6ca5e71";
+        "utilities/steamLP.dat"  "f55087a7273dcc1026a7081a48460d476f940159d6d6c7febeb0eb704b05b56e";
     }
 }

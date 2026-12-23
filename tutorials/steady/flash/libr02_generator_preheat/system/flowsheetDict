@@ -7,15 +7,18 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  The weak solution of a single-effect LiBr-water chiller (57 wt % LiBr,
-  60 C) heated in the generator at the condenser pressure 7.4 kPa to
-  78 C, just short of its bubble temperature: ONE isothermal flash, which
-  asks the package whether the liquid boils there (it does not: the water
-  activity of the dedicated formulation puts the bubble temperature just
-  above 351.15 K at this pressure) and computes the duty.  The unit holds no
-  chemistry: the water activity, the liquid enthalpy and the entropy come
-  from the dedicated formulation of {LiBr, water}, found by the engine
-  (constant/thermoPhysPropDict names only Pitzer).
+  The generator of a single-effect LiBr-water chiller.  The weak solution
+  (57 wt % LiBr, 60 C) is held at the condenser pressure 7.4 kPa and
+  363.15 K (90 C), above its bubble temperature: it BOILS.  ONE isothermal
+  flash: pure water vapour leaves on `vapour`, the strong solution on
+  `liquid`, and the flash computes the duty.  Water is the only volatile
+  component, so the flash solves the split as one equation in the liquid
+  composition (the bubble condition at T and P), by a bracket from the feed;
+  the log says so in its `[flash] ... one volatile component` line.  The
+  unit holds no chemistry: the water activity, the liquid enthalpy and the
+  entropy come from the dedicated formulation of {LiBr, water}, found by the
+  engine (constant/thermoPhysPropDict names only Pitzer).  (The case keeps
+  its first name; it was a preheat before the flash could boil it.)
 \*---------------------------------------------------------------------------*/
 
 units
@@ -26,6 +29,6 @@ units
         in          weak;
         outputs     ( liquid  vapour );
 
-        operation   { T 351.15 K;  P 7.4 kPa; }
+        operation   { T 363.15 K;  P 7.4 kPa; }
     }
 );

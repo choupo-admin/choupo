@@ -427,7 +427,23 @@ inline std::optional<FlashSolution> equilibriumAt(scalar               T,
         else AdvisoryLog::instance().add(category, "info", locus, msg);
         return std::nullopt;
     }
-    if (!fs.converged) return std::nullopt;
+    if (!fs.converged)
+    {
+        //  C776 S3b: the one-volatile route stopped at the package's edge
+        //  (FlashSolution::aboveAcceptedStates).  The caller prices what the
+        //  stream carries, as above, and that is SAID: this stream's
+        //  equilibrium is not the state priced.
+        if (fs.aboveAcceptedStates)
+        {
+            const std::string msg =
+                "priced on the state it CARRIES (vf = " + std::to_string(vfCarried)
+                + "): its own equilibrium at (T, P, z) lies beyond the states the"
+                  " package accepts -- " + fs.regime;
+            if (deferTo) *deferTo = msg;
+            else AdvisoryLog::instance().add(category, "warning", locus, msg);
+        }
+        return std::nullopt;
+    }
 
     //  ---- A LIQUID CANNOT EXIST ABOVE EVERY COMPONENT'S Tc ---------------
     //

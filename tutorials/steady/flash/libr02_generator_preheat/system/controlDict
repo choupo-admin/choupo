@@ -12,6 +12,6 @@
 
 tier          witness;
 application   choupoSolve;
-description   "LiBr-water generator preheat: an isothermal flash at 7.4 kPa heats a 57 wt % LiBr solution to just below its bubble temperature and computes the duty; the package answers from the dedicated formulation of {LiBr, water}";
+description   "LiBr-water generator: an isothermal flash at 7.4 kPa and 363.15 K boils a 57 wt % LiBr solution into water vapour and a strong solution and computes the duty; the package answers from the dedicated formulation of {LiBr, water}";
 
 verbosity     3;

@@ -43,6 +43,7 @@ License
 #include "unitOperations/flash/LiquidCertificate.H"
 #include "unitOperations/flash/LiquidLiquidSplit.H"
 #include "unitOperations/flash/GibbsDescent.H"
+#include "unitOperations/flash/SingleVolatileSplit.H"
 #include "solver/Wegstein.H"
 
 #include <cstdlib>
@@ -3105,8 +3106,109 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
     // orphaned from the rows it labels.
     bool outerHeaderPrinted = false;
 
+    //  ---- C776 S3b: ONE VOLATILE COMPONENT, ONE EQUATION ---------------------
+    //
+    //  Taken ONLY where the loop below has failed (the package refused one of
+    //  its trial states; or it fell back to one liquid `maxPhaseTests` times
+    //  while the phase test said a split exists; or its budget ran out), so
+    //  every case the loop already solves keeps its path and its numbers.  With
+    //  exactly one volatile component the split is one scalar equation in the
+    //  liquid composition, solved by a bracket from the feed that never asks
+    //  the package for a state outside what it accepts
+    //  (unitOperations/flash/SingleVolatileSplit.H).  0: not this route (the
+    //  caller's own failure stands, unchanged); 1: found, `sol` is the split;
+    //  2: the root lies beyond the package's edge -- `sol` is published NOT
+    //  converged with the package's sentence, never a crash, never silent.
+    auto singleVolatileRoute = [&](const std::string& failure) -> int
+    {
+        if (opts.phaseSet != PhaseSet::VL) return 0;
+        sVector Kfeed;
+        try { Kfeed = computeK(in.z, in.z); }
+        catch (const std::exception&) { return 0; }
+        const auto r = singleVolatile::solve(
+            in.z, Kfeed,
+            [&](const sVector& xs, const sVector& ys) { return computeK(xs, ys); },
+            0.1 * opts.fugacityTol);
+        if (r.outcome == singleVolatile::Outcome::notEligible
+            || r.outcome == singleVolatile::Outcome::notBoiling)
+            return 0;
+        const std::string vname = thermo.comp(r.v).name();
+        std::ostringstream head;
+        head << "flash: one volatile component (" << vname << "): the"
+                " composition loop failed (" << failure << "); the split is"
+                " solved as ONE equation in the liquid composition, the bubble"
+                " condition K_" << vname << " x_" << vname << " = 1 at the"
+                " flash's T and P with a pure " << vname << " vapour, by a"
+                " bracket from the feed";
+        if (r.outcome == singleVolatile::Outcome::found)
+        {
+            sol.x = r.x; sol.y = r.y; sol.K = r.K;
+            x = r.x; y = r.y;
+            sol.V_over_F  = r.V;
+            sol.regime    = "two-phase";
+            sol.converged = true;
+            sol.iterations += r.evaluations;
+            sol.residual  = std::abs(RR(in.z, sol.K, r.V));
+            sol.liquidLiquid = false;
+            eqResidual = r.residual;
+            eqMet = true;
+            phaseTrivial = false;
+            illConditioned = false;
+            sol.equilibriumResidual = eqResidual;
+            AdvisoryLog::instance().add("solver", "info",
+                "flash one-volatile route", head.str());
+            if (opts.verbosity >= 1)
+            {
+                const auto f0 = std::cout.flags();
+                const auto p0 = std::cout.precision();
+                std::cout << "\n  [flash] " << head.str() << ": x_" << vname
+                          << " = " << std::fixed << std::setprecision(10) << r.s
+                          << ", V/F = " << r.V << " in " << r.evaluations
+                          << " K evaluations (" << r.refused << " refused by the"
+                          " package), max|d ln f| = " << std::scientific
+                          << std::setprecision(3) << r.residual << std::fixed
+                          << std::setprecision(2) << " (T = " << in.T
+                          << " K, P = " << in.P << " Pa).\n";
+                std::cout.flags(f0);
+                std::cout.precision(p0);
+            }
+            return 1;
+        }
+        //  The edge.
+        std::ostringstream m;
+        m << head.str() << ", and the root lies beyond the states the package"
+             " accepts: the last accepted liquid has x_" << vname << " = "
+          << std::fixed << std::setprecision(10) << r.s << " and is still above its bubble"
+             " point; the package refused the next trial (" << r.refusal
+          << ")";
+        sol.regime    = m.str();
+        sol.converged = false;
+        sol.aboveAcceptedStates = r.boilingAtEdge;
+        sol.V_over_F  = 0.0;
+        sol.x = in.z; sol.y = in.z;
+        AdvisoryLog::instance().add("solver", "warning",
+            "flash one-volatile route at the package's edge", m.str());
+        if (opts.verbosity >= 1)
+        {
+            const auto f0 = std::cout.flags();
+            const auto p0 = std::cout.precision();
+            std::cout << "\n  [flash] " << m.str() << " (T = " << std::fixed
+                      << std::setprecision(2) << in.T << " K, P = " << in.P
+                      << " Pa).\n";
+            std::cout.flags(f0);
+            std::cout.precision(p0);
+        }
+        return 2;
+    };
+    int singleVolatileTaken = 0;
+
     int phaseTests = 0;                     // overturned single-phase verdicts
     constexpr int maxPhaseTests = 3;
+    //  The loop runs inside a try: a trial state the package refuses is
+    //  handed to the one-volatile route (above); when that route does not
+    //  apply the refusal propagates exactly as before.  Body not re-indented.
+    try
+    {
     for (outerIt = 0; outerIt < opts.maxOuterIter; ++outerIt)
     {
         sol.K = computeK(x, y);
@@ -3330,6 +3432,12 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
             }
             if ((splitL || splitV) && ++phaseTests > maxPhaseTests)
             {
+                singleVolatileTaken = singleVolatileRoute(
+                    "it fell to one " + std::string(saidVapour ? "vapour" : "liquid")
+                    + " " + std::to_string(phaseTests) + " times while the"
+                    " incipient phase said a split exists");
+                if (singleVolatileTaken == 1) break;
+                if (singleVolatileTaken == 2) return sol;
                 sol.regime = std::string("the iteration fell to one ")
                     + (saidVapour ? "vapour" : "liquid") + " "
                     + std::to_string(phaseTests) + " times, and that phase is"
@@ -3684,6 +3792,22 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
         sol.x = x;
         sol.y = y;
     }
+    }
+    catch (const std::exception& e)
+    {
+        singleVolatileTaken = singleVolatileRoute(
+            std::string("the package refused one of its trial states: ") + e.what());
+        if (singleVolatileTaken == 0) throw;
+        if (singleVolatileTaken == 2) return sol;
+    }
+    if (singleVolatileTaken == 0 && !phaseTrivial && !eqMet)
+    {
+        std::ostringstream why;
+        why << "its " << opts.maxOuterIter << " passes ended at max|d ln f| = "
+            << std::scientific << std::setprecision(3) << eqResidual;
+        singleVolatileTaken = singleVolatileRoute(why.str());
+        if (singleVolatileTaken == 2) return sol;
+    }
     sol.equilibriumResidual = phaseTrivial ? 0.0 : eqResidual;
     if (resolutionLimited)
     {
@@ -3768,6 +3892,9 @@ IsothermalFlash::solveSearch(const FlashInput&    in,
         if (opts.verbosity >= 1)
             std::cout << "\n  [flash] " << msg.str() << ".\n";
     }
+    else if (singleVolatileTaken == 1 && opts.verbosity >= 3)
+        std::cout << "\nComposition outer loop (gamma/K refresh) replaced by the"
+                     " one-volatile bracket (announced above).\n";
     else if (!phaseTrivial && opts.verbosity >= 3 && newtonIters > 0)
         std::cout << "\nComposition outer loop (gamma/K refresh) converged by the Newton finish on ln K after "
                   << (outerIt + 1) << " substitution pass"

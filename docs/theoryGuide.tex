@@ -27403,6 +27403,76 @@ ed.\ (2007), ch.~10 (successive substitution, its rate near the critical
 point, second-order finish); Whitson \& Michelsen, \emph{Fluid Phase
 Equilib.}\ 53 (1989) 51 (the negative flash).
 
+\subsection{One volatile component: the split as one equation}
+\label{sec:flash-one-volatile}
+
+When the feed carries exactly one component $v$ with $K_v>0$ and every
+other present component is nonvolatile ($K_j=0$), the vapour is pure $v$
+and the liquid keeps the nonvolatiles in their feed ratio.  With
+$s\equiv x_v$,
+\begin{equation}
+  x_v = s,\qquad x_j = z_j\,\frac{1-s}{1-z_v}\ (j\ne v),\qquad
+  \frac{V}{F} = \frac{z_v - s}{1-s},
+  \label{eq:flash-one-volatile-state}
+\end{equation}
+and the equal-fugacity equations reduce to the bubble condition of that
+liquid at the flash's $T$ and $P$:
+\begin{equation}
+  f(s) \;=\; \ln K_v\!\left(T,P,\mathbf{x}(s),\mathbf{e}_v\right) + \ln s \;=\; 0 .
+  \label{eq:flash-one-volatile}
+\end{equation}
+$|f|$ is exactly the residual $r$ of
+Section~\ref{sec:flash-equilibrium-residual} (the nonvolatiles have no
+vapour term).  The $K$ is the package's own, through the one door every
+$K$ of the flash goes through; the equation holds no chemistry.
+
+\paragraph{Why the loop can fail here.}  The substitution
+$x_v \leftarrow z_v/(1+V(K_v(\mathbf{x})-1))$ has, at fixed $V$, the slope
+$-\,\mathrm{d}\ln K_v/\mathrm{d}\ln x_v$ at its fixed point.  When the
+volatile's activity coefficient falls steeply with its own mole fraction,
+$|\mathrm{d}\ln\gamma_v/\mathrm{d}\ln x_v|>1$, the fixed point repels and the
+iterates leave towards a liquid the package may refuse (measured on
+LiBr--water at 7.4~kPa, 363.15~K: the first substitution step asked for
+84.3~wt\,\% LiBr, outside the formulation's 0--75~wt\,\%).
+
+\paragraph{The bracket.}  $f(z_v)>0$ is the feed liquid above its bubble
+point.  From $a=z_v$ the search steps down in $s$ (1\,\% of $z_v$, doubled
+after each accepted trial with $f>0$) until $f<0$, then closes the bracket
+by Illinois regula falsi to $|f|<0.1\,\mathrm{fugacityTol}$.  A trial the
+package refuses is the \emph{edge} of the search: bisection walks the gap
+between the last accepted trial and the refused one; if the root lies
+beyond it, the flash is published NOT converged with the package's own
+sentence and the last accepted liquid --- never a number, never a crash.
+
+\paragraph{When it runs.}  Only where the substitution loop has already
+failed: the package refused one of its trial states, or the loop fell back
+to one liquid three times while the phase test said a split exists, or its
+pass budget ran out.  Every flash the loop solves keeps its path and its
+numbers (seven cases of different kinds compared before and after: every
+report byte-identical).  The log says when the route is taken
+(\code{[flash] ... one volatile component}).
+
+\paragraph{The adiabatic flash above the edge.}  At fixed $P$ a stable
+liquid's bubble temperature rises with its nonvolatile content, so a trial
+$T$ at which the root of \eqref{eq:flash-one-volatile} lies beyond the
+package's concentrated edge is above every equilibrium state of the feed
+the package accepts (the flag \code{aboveAcceptedStates}).  The
+$(P,H)$ and $(P,S)$ searches read it only when their seed trial is refused:
+the seed walks down (10~K, doubling) to an accepted trial, bisection locates
+the edge to $10^{-6}$~K, and the window's top becomes the highest accepted
+$T$ (said in the unit's notes).
+
+\paragraph{Validity.}  Exactly one volatile component present, a
+vapour--liquid phase set, and a package whose $K_v$ is continuous in $s$
+inside what it accepts.  Implemented in
+\code{unitOperations/flash/SingleVolatileSplit.H} and
+\code{IsothermalFlash.cpp}; the $(P,H)$ edge in \code{SpecifiedFlash.cpp}.
+Witness \code{tutorials/steady/flash/libr02\_generator\_preheat}.  Method:
+regula falsi with the Illinois modification (the value kept at an end that
+survives two steps running is halved); the rate argument for the
+substitution is Michelsen \& Mollerup (2007), ch.~10, as in
+Section~\ref{sec:flash-equilibrium-residual}.
+
 \subsection{The state of lowest Gibbs energy}
 \label{sec:flash-gibbs-descent}
 
@@ -30500,11 +30570,15 @@ in-window values within 0.69 of the last printed digit; an isothermal flash
 the engine's own report, and their duty, outlet temperature and entropy
 generation do not move when $B_h$ is moved by 10~kJ/mol.
 
-\emph{Not yet.}  The isothermal flash's composition loop (successive
-substitution on $\gamma_w$) does not converge a boiling LiBr solution: with
-one volatile and a water activity this steep in $x$ the fixed point
-$x_w \leftarrow P/(\gamma_w(x_w)P^{\rm sat}_w)$ diverges, so a generator that
-boils is not yet a case; the next slice is the flash's, not the package's.
+\emph{A generator that boils} (C776 S3b).  With one volatile and a water
+activity this steep in $x$ the flash's substitution
+$x_w \leftarrow P/(\gamma_w(x_w)P^{\rm sat}_w)$ repels; the flash then solves
+the split as one equation in the liquid composition
+(Section~\ref{sec:flash-one-volatile}).  \code{libr02\_generator\_preheat}
+boils 1000~kg/h of 57~wt\,\% solution at 7.4~kPa and 363.15~K into
+82.48~kg/h of water vapour and 917.52~kg/h of 62.12~wt\,\% strong solution,
+duty 78.88~kW; a heater on the pumped liquid plus an adiabatic flash to
+7.4~kPa reaches the same state.
 
 \subsection{Aqueous lithium bromide: the \texttt{PatekLiBr} model}\label{sec:patek-libr}
 

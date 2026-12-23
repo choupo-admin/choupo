@@ -822,9 +822,13 @@ pressure reproduces Table 9 within 0.69 of the last digit
 (`test/libr_package_check.cpp`); witnesses
 `tutorials/steady/flash/libr02_generator_preheat` (isothermal flash with
 duty) and `tutorials/steady/flash/libr03_absorber_mixer` (adiabatic mixer
-absorbing vapour).  NOT yet: the isothermal flash's substitution loop does
-not converge a BOILING LiBr solution (steep a_w(x), one volatile): a
-generator that boils off water is owed to the flash, not the package.  If
+absorbing vapour).  A BOILING LiBr solution (C776 S3b): libr02 is a real
+generator (7.4 kPa, 363.15 K: 82.48 kg/h vapour, 62.12 wt % strong
+solution, 78.88 kW).  The flash's substitution repels on this steep a_w(x),
+so the flash solves the one-volatile split as ONE equation in the liquid
+composition, by a bracket from the feed (Theory Guide
+`sec:flash-one-volatile`); a heater on the pumped liquid plus an
+adiabaticFlash reaches the same state.  If
 a user asks "how do I pick
 the LiBr formulation": declare `components ( LiBr water )`; there is nothing
 to pick.  Theory Guide `sec:dedicated-formulation`.

@@ -24,5 +24,12 @@ NBS anchor moved by +10 kJ/mol (B_h -391942 -> -381942 J/mol, and B_s
 76.38 -> 109.92 J/(mol K) with it), T_out stayed 346.661546432 K and S_gen
 5.881409 W/K: LiBr is conserved.
 
+**The flash slice (C776 S3b) did not move it.**  The one-volatile route of
+the isothermal flash (Theory Guide `sec:flash-one-volatile`) runs only
+where the flash's own loop fails; this mixer's outlet is one liquid below
+its bubble pressure, so its path is unchanged: run before and after the
+slice, every report file byte-identical (the log differs only in the run
+id, the timing and the commit stamp).  Its partner `libr02` now boils.
+
 Theory Guide `sec:dedicated-flowsheet`; design note
-`docs/design/libr-water-patek2006.md` Sec. 6.3.
+`docs/design/libr-water-patek2006.md` Sec. 6.3-6.4.

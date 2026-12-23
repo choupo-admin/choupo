@@ -520,7 +520,7 @@ LiBr is conserved in both, so B_h and B_s cancel, to every printed digit.
 unchanged (git status clean on the tracked outputs); its log gains the third
 `[dedicated formulation]` line.
 
-**NOT done: a generator that boils.**  Above the bubble temperature the
+**NOT done in S3, DONE in S3b (Sec. 6.4): a generator that boils.**  Above the bubble temperature the
 isothermal flash fails on this package ("the iteration fell to one liquid
 4 times ... the split exists and was not found"): 57 wt % at 7.4 kPa from
 352.15 K, 30 wt % at 343.15 K and 20 or 23 kPa; further up (358.15 K, or
@@ -532,3 +532,107 @@ heater's outlet came out a liquid at 402.95 K, and the flash's first trial
 left the window).  The fix belongs to the flash's composition loop (Newton
 on ln K from the start, or a 1-D solve in x_w when one component alone is
 volatile), i.e. a unit's solver, outside this slice.
+
+### 6.4 S3b (2026-12-23): the flash boils it -- one volatile, one equation
+
+Done.  A generic numerical remedy in the flash, no chemistry and no salt
+named in the code:
+
+* **`src/unitOperations/flash/SingleVolatileSplit.H`** (new).  When the feed
+  carries exactly one component with K > 0 and at least one with K = 0, the
+  split is ONE equation in s = x_v: liquid x_v = s, x_j = z_j (1-s)/(1-z_v),
+  vapour pure v, V/F = (z_v - s)/(1 - s), and f(s) = ln K_v(T, P, x(s), e_v)
+  + ln s = 0 (|f| is the flash's own max|d ln f|).  From s = z_v (f > 0: the
+  feed liquid boils) the search steps down (1 % of z_v, doubling) until
+  f < 0, then Illinois regula falsi to |f| < 0.1 fugacityTol.  Every K comes
+  from the flash's one K door; any exception the package throws at a trial
+  is the EDGE: bisection walks between the last accepted and the refused
+  trial; a root beyond it is `edge` with the package's sentence.
+* **`IsothermalFlash.cpp`**.  The VL composition loop runs inside a `try`;
+  the route is called only where that loop FAILS: (a) the package refused a
+  trial state (caught exception), (b) the loop fell to one phase
+  `maxPhaseTests` times while the incipient phase said a split exists,
+  (c) the pass budget ran out unconverged.  Not eligible (not exactly one
+  volatile, or the feed not boiling) -> the old failure stands unchanged
+  (the exception is rethrown).  Found -> the split, with the log line
+  `[flash] flash: one volatile component (<name>): the composition loop
+  failed (<why>); the split is solved as ONE equation ...` and an `info`
+  advisory.  Edge -> NOT converged, the regime names the last accepted
+  liquid and the package's refusal, `warning` advisory; never a crash.
+  (With one volatile the x = y = z phase test IS the incipient-vapour test:
+  the incipient vapour is pure v.)
+* **`FlashSolution::aboveAcceptedStates`** (IsothermalFlash.H): set on an
+  edge whose last accepted liquid still boils.  At fixed P a stable
+  liquid's bubble T rises with its nonvolatile content, so such a trial T
+  lies above every equilibrium state the package accepts.
+* **`SpecifiedFlash.cpp`** (the (P, H) / (P, S) home the adiabaticFlash
+  uses).  Only when the SEED trial is refused and the flag says so: walk
+  the seed down (10 K, doubling) to an accepted trial, bisect the edge to
+  1e-6 K, set the window's top to the highest accepted T, note it in the
+  unit's notes.  Any other refusal stands.
+* **`StreamEquilibrium.H` `equilibriumAt`**: an unconverged answer with the
+  flag is announced ("priced on the state it CARRIES ... lies beyond the
+  states the package accepts") instead of the old silent fallback.
+
+Measured:
+
+1. **libr02 is a generator** (7.4 kPa, 363.15 K, 1000 kg/h at 57 wt %, 60 C):
+   route taken on (a) (the first substitution step asked for 84.2692 wt %),
+   8 K evaluations, 0 refused, max|d ln f| = 4.635e-10; x_water =
+   0.7461331010, V/F = 0.15044509138; vapour 4.578418922 kmol/h = 82.48 kg/h
+   pure water; strong solution 917.52 kg/h at 62.12 wt %; Q = 78.87979237 kW.
+   Engine report: mass 100.0000 % (570/570, 430/430 kg/h), energy 100.00 %
+   (H_feeds -2582.773223 kW, H_products -2503.893431 kW, residual
+   -6.7e-9 kW), S_gen 4.454514 W/K (HOLDS).
+2. **Heater + adiabaticFlash, same point** (scratch case): weak solution at
+   1000 kPa (its H is 0.09829767 kW above the 7.4 kPa feed: the water's
+   v(1 - alpha T) dP), heater Q = 78.87979237 - 0.09829767 = 78.78149470 kW
+   -> liquid at 468.540598764 K; adiabaticFlash to 7.4 kPa: seed 468.54 K
+   refused with the flag, edge located at 381.6469795 K in 32 trials, then
+   bracketed Newton: T_out = 363.150004446 K, V/F = 0.150445144584 (the
+   isothermal answer 363.15 K, 0.15044509138; the gap is the heater's own
+   tolerance, 1e-5 of its duty), energy residual -2.06e-5 J/mol.
+3. **B_h perturbed** (scratch copy of the record in the case, `variationOf
+   LiBr-water;`, NBS n 3.25 DfH -385.233 -> -375.233 kJ/mol: B_h -391942 ->
+   -381942 J/mol, B_s 76.3758 -> 109.916 J/(mol K)): H_feeds -2582.773223 ->
+   -2564.541298 kW; Q 78.87979237 kW, V/F 0.15044509138, S_gen 4.454514 W/K
+   unchanged, every printed digit.
+4. **The edge** (scratch, 400 K, 7.4 kPa): the flash publishes NOT
+   converged, "the root lies beyond the states the package accepts: the last
+   accepted liquid has x_water = 0.6730148370 ... the package refused the
+   next trial (... 70.08 wt % ... beyond the last measured crystallisation
+   point ...)"; the flowsheet reports the unit unconverged (exit 2), no crash.
+5. **Existing cases unchanged** (run on the pre-slice binary and on the
+   final one, single runs, outputs compared file by file):
+   `evaporation/evaporator06_nacl_pitzer` (brine, Pitzer, one volatile),
+   `flash/flash21_brine_co2_pitzer` (brine, Pitzer, two volatiles),
+   `flash/flash01_benzene_toluene` (molecular VLE),
+   `flash/adiabaticFlash01_benzene_toluene` (adiabatic, molecular),
+   `flash/flash26_ch4_ethane_near_critical` (near-critical, phi-phi),
+   `flash/flash_if97_nonvolatile_trace` (one volatile + a nonvolatile trace),
+   `flash/libr03_absorber_mixer` (LiBr, single liquid).  Every report file
+   byte-identical; `log.txt` and `summary.json` differ only in the case
+   path, the run id, the timing and the commit stamp; the route's log line
+   appears in none of them.
+
+Still owed:
+
+* **The heater does not boil this solution.**  A `heater` at 7.4 kPa with
+  Q = 78.88 kW publishes a LIQUID at 468.54 K, silently.  Cause, measured
+  (a probe on the libr03 package): `flashState::equilibriumAt`
+  (StreamEquilibrium.H) returns nothing when `thermo.phasesOfType("vapor")`
+  is empty, and this electrolyte package registers no phase of type vapor
+  ("vapor", "vapour" and "gas" all 0), so the heater's Newton prices every
+  trial on the liquid the stream carries -- while `IsothermalFlash::
+  solveCore` on the same package and state converges (363.15 K: V/F
+  0.150445).  Pre-existing, outside this slice; it is the heater's next
+  slice (and any other reader of equilibriumAt on an electrolyte package).
+  The announcement added to equilibriumAt for `aboveAcceptedStates` is
+  therefore not reached on this package (no witness exercises it).  Use a
+  heater on the pumped liquid plus an adiabaticFlash (item 2), or the
+  isothermal flash.
+* **The (P, H) edge is read at the seed only.**  A search that starts
+  below the edge and steps UP into it is still refused (named).
+* **The full sweep** (the flash is a path every flowsheet goes through):
+  the seven-case comparison is the slice's evidence, not the sweep's.
+
