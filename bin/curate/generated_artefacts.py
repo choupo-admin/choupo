@@ -355,7 +355,7 @@ ENTRIES = [
        [PY, "bin/curate/c633_exchanger_rows.py"],
        [PY, "bin/curate/c633_exchanger_rows.py", "--check"], "build",
        note="C633 criterion 6 (A3): recorded native runs of heatExchanger01_water_water at eight declared areas; "
-            "the outlets, duty and smallest temperature difference Example 8 of utilities-heat-quality reads; needs the built engine"),
+            "the outlets, duty and smallest temperature difference Example 9 of utilities-heat-quality reads; needs the built engine"),
     _e("heatPumpFixtures", ["gui/tests/fixtures/c776_heatpump_base.json", "gui/tests/fixtures/c776_heatpump_runs.json",
                             "gui/tests/fixtures/c776_heatpump_corners.json", "gui/tests/fixtures/c776_coldfromheat_water.json"],
        [PY, "bin/curate/c776_heatpump_fixtures.py"],
