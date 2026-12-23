@@ -12,174 +12,142 @@
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
-/*---------------------------------------------------------------------------*\
-  Two electrolyte models side by side, as a handbook chapter (C704, chapter 5
-  of "Electrolyte activity models"): the disagreement of two models built
-  from different data, read as the range of two predictions on a result and never as
-  the error itself.  Every number is an engine run of the page, a row of a
-  published `expected` file or a count made on a grid; none is written here.
 
-  Sources read for this chapter: the Theory Guide section
-  sec:electrolyte-side-by-side, src/thermo/electrolyte/SideBySide.cpp, the
-  case tutorials/props/electrolyte/pitzer_vs_bromley_side_by_side and its
-  `expected`, and the twins tutorials/steady/membranes/
-  membrane30_ro_ion_basis_{pitzer,bromley} with their READMEs.
+/*---------------------------------------------------------------------------*\
+  electrolyteSideBySideLesson -- the text of the chapter
+  `electrolyte-side-by-side` (C704; rewritten for C1047): the two tracks of the
+  electrolyte architecture, Pitzer and eNRTL, on one solution at 25 C.  The
+  text quotes no number of a run: the tables and figures take theirs from the
+  live runs, through electrolyteSideBySideData.ts.
+
+  Sources read for this chapter: AqueousIonActivity.H, ElectrolytePackageActivity.H,
+  ElectrolyteFit.H, ENRTLSingleSalt.H, ElectrolyteTemperatureSpan.H,
+  AqueousCaloric.cpp, the eNRTL and Pitzer records of the four salts, and the
+  case electrolyteFit01_nacl with its `expected`.
 \*---------------------------------------------------------------------------*/
 
 import type { LessonLimit, LessonStep } from "./lessonStep.js";
 
-/** The source lines this lesson cites, each with a fragment it must contain
- *  (held by tests/electrolyteSideBySide.test.ts). */
+/** The source lines this lesson speaks about, each with a fragment it must
+ *  contain (held by tests/electrolyteSideBySide.test.ts). */
 export const SBS_CITATIONS: readonly { file: string; line: number; contains: string }[] = [
-  { file: "src/thermo/electrolyte/SideBySide.cpp", line: 25, contains: "kMajor" },
-  { file: "src/thermo/electrolyte/SideBySide.cpp", line: 26, contains: "kBand" },
-  { file: "src/thermo/electrolyte/SideBySide.cpp", line: 118, contains: "T < sp.lo - 0.01" },
-  { file: "src/propertyOps/Speciate.cpp", line: 438, contains: 'dict->found("compareWith")' },
-  { file: "src/propertyOps/AqueousIonActivity.H", line: 48, contains: "validation { dataset" },
+  { file: "src/propertyOps/ElectrolytePackageActivity.H", line: 24, contains: "selects a propertyPackage, the builder assembles a ThermoPackage" },
+  { file: "src/propertyOps/ElectrolyteFit.H", line: 70, contains: "heldOut { every N; offset k; }" },
+  { file: "src/thermo/electrolyte/ENRTLSingleSalt.H", line: 94, contains: "tau_m_ca * (298.15 / T)" },
+  { file: "src/thermo/AqueousCaloric.cpp", line: 438, contains: "dilution in it (printed as omittedL, not added)" },
+  { file: "src/thermo/AqueousCaloric.cpp", line: 753, contains: "ON (calorimetric fit)" },
 ];
 
+export const SBS_TITLE = "Two tracks on one solution: Pitzer and eNRTL";
+
 export const SBS_OPENING =
-  "When no measurement exists at the state of interest, two activity models built from different "
-  + "data can still be run on that state, and their difference is read as the range of the two predictions. For "
-  + "two predictions a and b and any true value t, at least one of them is off by |a - b| / 2 or more; the "
-  + "spread gives neither the error of the midpoint nor a coverage probability, and it can be small "
-  + "beside a common systematic error: both models can share a source, and both can leave the range of their data together. This "
-  + "chapter reads the table the engine prints for a state priced by Pitzer-HMW beside Bromley, "
-  + "maps the disagreement over molality and temperature, follows it into a reverse-osmosis "
-  + "vessel where it moves the recovery by a few hundredths of a point, shows a state where "
-  + "three families answer and none can be right, and closes with the selection table: how far "
-  + "in molality the two stay within 5 % and within 25 % of each other.";
+  "The engine follows two tracks for salts in water.  The Pitzer equations serve waters near 25 °C, with many ions at once.  The eNRTL model serves "
+  + "everything broader: concentrated solutions, other solvents, heats.  A designer may meet the same salt on both.  Do the two then agree, and what does their "
+  + "agreement prove?  This chapter runs four salts on both tracks at 25 °C, beside measured tables, follows the two beyond the last measured row, and fits both again "
+  + "to the same data.  Two older correlations with one parameter per salt, those of Bromley and of Meissner, were withdrawn from the engine, and old links to their "
+  + "chapter open this page.";
 
 export const SBS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "The table the engine prints",
-    body: "A state priced by {@pitzer-equations|Pitzer}-HMW can be read through the engineering family without changing "
-      + "the run: the operation says compareWith bromley, and the engine prints, for every "
-      + "cation-anion pair that carries more than 1 % of the {@ionic-strength|ionic strength}, the activity "
-      + "coefficient of each family on the same speciated {@molality|molalities}, the difference of Bromley "
-      + "from Pitzer in per cent, and the water activity of each. Two rules are printed and not "
-      + "applied: a warning when a major pair differs by more than 25 %, and a sentence when the "
-      + "temperature terms of the Pitzer record do not reach the temperature of the run. Pitzer "
-      + "stays the reference; the table moves no number of the run. The first table below is the "
-      + "three states of a published case, whose recorded rows equal the values shown; the second "
-      + "is a state set by the reader.",
-    formula: String.raw`\Delta_\gamma = 100\left(\frac{\gamma_\pm^{\mathrm{Bromley}}}{\gamma_\pm^{\mathrm{Pitzer}}}-1\right)`,
-    where: [
-      { sym: "\\Delta_\\gamma", means: "difference of the Bromley coefficient from the Pitzer-HMW coefficient, the one the engine prints", unit: "%" },
-      { sym: "\\gamma_\\pm", means: "{@mean-ionic-activity-coefficient|mean ionic activity coefficient} of the pair on the molality scale, from each family on the same speciated state" },
-    ],
-    note: "In the engine: a pair is major above 1 % of I (src/thermo/electrolyte/SideBySide.cpp, line 25), the warning "
-      + "band is the constant on line 26, the temperature sentence is raised where the run lies outside the span of the "
-      + "Pitzer record (line 118), and the comparison is opt-in on speciate (src/propertyOps/Speciate.cpp, line 437). "
-      + "The Theory Guide section sec:electrolyte-side-by-side states the rules.",
+    title: "What each track is for",
+    body: "A desalination plant and a crystallizer ask different things of a model.\n\nNatural waters hold many ions at low or moderate concentration, close to 25 °C.  The question is which solid deposits first and how "
+      + "much pressure a membrane needs.  The {@pitzer-equations|Pitzer equations} suit this work.  They hold a few numbers for each pair of ions and further numbers for the mixtures, and decades of solubility data stand behind the set.  In the most dilute "
+      + "waters the Davies equation is enough.  This set is complete for its purpose and is kept as it is.\n\nA process liquor may be nearly saturated, hot, or mixed with alcohol.  For this the engine grows a second track, eNRTL.  It adds to the "
+      + "long-range forces between ions a {@nrtl|local-composition} term, with two numbers for each salt in each solvent.  It is one expression for the excess {@gibbs-energy|Gibbs energy}, from which the activities, the solids, the heat capacity and the "
+      + "heat of mixing all follow.  New measurements enter the catalogue on this track.\n\nA few very concentrated mixtures, such as lithium bromide in absorption chillers and caustic soda in evaporators, deserve an exact formulation of their own.  "
+      + "The plan is that the engine will find it from the list of components.  Until then a case names its formulation by hand.",
   },
   {
     n: 2,
-    title: "Where the families part",
-    body: "The difference is not a constant of a salt: it depends on molality and on temperature. "
-      + "The figure draws the difference of Bromley from Pitzer-HMW against molality at three "
-      + "temperatures for one salt, each point an engine value of the same ionActivity grid "
-      + "that the chapter on temperature draws against temperature. The shape of the difference depends on the salt, the molality and the temperature, and for a "
-      + "2-1 chloride it changes sign; beyond about 45 °C the Pitzer record of a 2-1 chloride is itself outside "
-      + "the span of its calorimetric slopes. "
-      + "A difference between two models there says "
-      + "that at least one of the two is off by half of it or more, and says nothing on which of the "
-      + "two is closer to the truth: the tree holds no measured activity coefficient of these "
-      + "salts away from 25 °C.",
-    note: "In the engine: the grid is the one of the chapter on temperature (one ionActivity operation per family and temperature, "
-      + "src/propertyOps/AqueousIonActivity.H, line 48 for the operation's validation block); the same case is "
-      + "sent here, so a value shown in both chapters has one origin.",
+    title: "One salt on both tracks",
+    body: "Four salts have a record on both tracks.  For each, one run asks the two models for the {@mean-ionic-activity-coefficient|mean ionic activity coefficient} and for the {@osmotic-coefficient|osmotic coefficient} at the {@molality|molalities} of an evaluated table.  "
+      + "The first coefficient belongs to the salt and decides whether it crystallizes.  The second belongs to the water and decides how it boils or crosses a membrane.\n\nThe deviation of a model is its distance from the measured value, in per cent.  "
+      + "The {@average-absolute-deviation|mean of the absolute deviations} over the table gives one number for each model and each salt.\n\nThe table of the four salts shows no winner.  Pitzer is closer for the three chlorides.  For sodium sulfate eNRTL is closer, because its record was fitted to this very table, while the "
+      + "Pitzer record comes from another selection of data.  Calcium chloride shows the price of having only two parameters: the curve of eNRTL crosses the measured one instead of following it.",
+    formula: String.raw`\begin{gathered}\delta = 100\left(\frac{\gamma_\pm}{\gamma_\pm^{\mathrm{meas}}}-1\right) \\ \mathrm{AAD} = \frac{1}{N}\sum_{k=1}^{N}\lvert \delta_k \rvert\end{gathered}`,
+    where: [
+      { sym: "\\delta", means: "Deviation of a model from the measured value.  For the osmotic coefficient it is formed in the same way.", unit: "%" },
+      { sym: "\\gamma_\\pm", means: "Mean ionic activity coefficient calculated by the model." },
+      { sym: "\\gamma_\\pm^{\\mathrm{meas}}", means: "Value of the evaluated table at the same molality." },
+      { sym: "\\mathrm{AAD}", means: "Average absolute deviation over the rows of the table.", unit: "%" },
+      { sym: "N", means: "Number of rows of the table." },
+      { sym: "k", means: "Index of a row." },
+      { sym: "\\delta_k", means: "Deviation at row k.", unit: "%" },
+    ],
+    note: "In the engine: `ionActivity` with the model pitzerHMW, and `electrolyteActivity` on a package that declares eNRTL (src/propertyOps/ElectrolytePackageActivity.H).  Both stand in one case.  "
+      + "The evaporators evaporator06_nacl_pitzer and evaporator07_nacl_enrtl show the same choice in a unit.  They boil far above 25 °C, outside the span of the eNRTL record, so their results are left out here.",
   },
   {
     n: 3,
-    title: "What a disagreement costs in a unit",
-    body: "A unit does not use the activity coefficient of an ion pair; it uses the quantity its "
-      + "model needs. The reverse-osmosis module uses the water activity, through the osmotic "
-      + "pressure, and both families fit the water activity of the chlorides closely. The "
-      + "published twins of one reverse-osmosis stage on six ions differ in one word of the "
-      + "thermodynamic dictionary, the family. The table reads their published recorded "
-      + "values, the cumulative {@recovery|recovery} after three of the seven elements: a flowsheet run is "
-      + "not repeated by the page. A difference of several per cent in the activity coefficient "
-      + "of the dominant pair moves the recovery of the vessel by less than a tenth of a "
-      + "percentage point. The disagreement of the models was large in the quantity "
-      + "they disagree on and small in the quantity the unit reads.",
-    formula: String.raw`\Delta_R = 100\left(R_{\mathrm{B}}-R_{\mathrm{P}}\right)`,
+    title: "Where the two part",
+    body: "Up to the last measured row the tracks stay a few per cent apart.  Beyond it they separate, and for calcium chloride they end far apart.\n\nThe reason lies in the equations.  Pitzer adds terms that grow with the molality and with its square, and nothing "
+      + "holds them back.  The local-composition term of eNRTL levels off, because an ion can only have so many neighbors.  Inside the data both shapes are bent to the same points.  Outside, each goes its own way.\n\nWhich one is right?  The difference cannot say.  "
+      + "A measurement can.  For calcium chloride the {@isopiestic-equilibrium|isopiestic} weighings of Stokes continue beyond the last row used for the eNRTL record.  They follow Pitzer.  The eNRTL record states the range of its data, and beyond that range it should be fitted again before it is used.\n\n"
+      + "Nor does agreement prove accuracy.  Both models were fitted to tables of the same kind, and they can miss a measured value on the same side.  In some rows each model misses by more than the two differ.  For sodium sulfate the difference passes through zero "
+      + "beyond the last measured row.  There the two curves simply cross, and nothing measured stands behind the crossing.",
+    formula: String.raw`\Delta = 100\left(\frac{\gamma_\pm^{\mathrm{eNRTL}}}{\gamma_\pm^{\mathrm{Pitzer}}}-1\right)`,
     where: [
-      { sym: "\\Delta_R", means: "difference of the recovery of the vessel under Bromley from that under Pitzer-HMW", unit: "percentage points" },
-      { sym: "R_{\\mathrm{B}}", means: "cumulative water recovery of the vessel after the element under Bromley, permeate flow over feed flow" },
-      { sym: "R_{\\mathrm{P}}", means: "the same recovery under Pitzer-HMW" },
+      { sym: "\\Delta", means: "Difference of eNRTL from Pitzer at one molality.", unit: "%" },
+      { sym: "\\gamma_\\pm^{\\mathrm{eNRTL}}", means: "Mean ionic activity coefficient from eNRTL." },
+      { sym: "\\gamma_\\pm^{\\mathrm{Pitzer}}", means: "Mean ionic activity coefficient from Pitzer." },
     ],
-    note: "In the engine: both recoveries are rows of the published expected files of the two cases "
-      + "(kpi RO1 recovery_elem1 to recovery_elem7 and water_recovery); the membrane reads the model "
-      + "through the water activity, a_w, of the package.",
   },
   {
     n: 4,
-    title: "Agreement is not accuracy",
-    body: "Sodium sulfate runs to 6 mol/kg on every family, above the solubility of the salt at both "
-      + "temperatures of the figure, and the three families return a number each. At 25 °C they "
-      + "stay within tens of per cent of each other; at 100 °C they differ by a factor. "
-      + "No family extrapolates in concentration, and nothing in the number says that the state "
-      + "cannot exist as a solution: only the engine's notes do. Two models in agreement "
-      + "inside the data of both say nothing outside it, and two models in disagreement outside "
-      + "it are not ranked by the disagreement.",
-    note: "In the engine: each family is one ionActivity operation per temperature; the notes of the run "
-      + "(validity of the pair, Meissner's maximum ionic strength) are part of the structured result.",
+    title: "Refit to one's own data",
+    body: "The records of the catalogue aim at breadth.  They are reasonable starting values for many salts.  A design that depends on one salt deserves parameters fitted to the best data for that salt, in the range of the design, inside the case.\n\n"
+      + "The operation electrolyteFit does this for either model.  It reads a table of molality, activity coefficient and osmotic coefficient, and moves the parameters until both coefficients come as close as they can.  Every fourth row is kept aside.  The fit never sees those rows, "
+      + "and its error on them shows whether the curve holds between the points.\n\nTwo lessons follow from the table below.  A refit removes the part of the error that came from other data: the Pitzer records of KCl, CaCl₂ and Na₂SO₄, which have another source, come much closer to the table.  A refit cannot remove the part that belongs "
+      + "to the equation.  With two parameters eNRTL keeps most of its deviation for sodium chloride and calcium chloride.  Where that is too much, the range must be narrowed or the other track used.\n\nThe rows kept aside come from the same table as the others.  They test interpolation, and a "
+      + "second source is still needed to test the data.",
+    note: "In the engine: `electrolyteFit`, with the rows set aside by `heldOut { every 4; offset 3; }` (src/propertyOps/ElectrolyteFit.H).  For NaCl the two fits are those of the case electrolyteFit01_nacl.",
+    leadsTo: { tool: "isopiestic-method", toolLabel: "The isopiestic method", stepTitle: "From the tables to the parameters of a model",
+      body: "That section shows the same fit from the side of the experiment: what the table rests on, and what a parameter inherits from it." },
   },
   {
     n: 5,
-    title: "Which family where",
-    body: "The table sets, for each salt and temperature, the largest molality of the grid up to which "
-      + "the two families stay within 5 % of each other at every molality of the grid below it, "
-      + "and the same for 25 %. It is generated from the runs of this page: the grid of "
-      + "the chapter on temperature, from 0.5 to 3 mol/kg in steps of 0.5. A dash means that the two already "
-      + "differ by more than the band at the first point; a value equal to the end of the "
-      + "grid means that no limit was found, not that none exists. The table is where the "
-      + "choice of family matters for a result, and where it can be left to convenience.",
-    note: "In the engine: the values are the ionActivity runs of Pitzer-HMW and Bromley of the grid; the largest "
-      + "molality within a band is the page's declared step, a maximum over the grid.",
+    title: "What the enthalpy still omits",
+    body: "Mixing salt and water gives or takes heat even after the ions are fully dissolved.  This heat of dilution is tied to the activity coefficient: it is the slope of its logarithm with temperature.  The equation below writes it with the {@partial-molar-property|partial molar} enthalpy of the salt.\n\nThe engine treats it in two ways today.  A package with one salt and a calorimetric fit, "
+      + "such as Pitzer for sodium chloride, includes the heat of dilution in the enthalpy.  A speciated package, with many ions and a solved {@ph|pH}, leaves it out.  The run then prints the omitted amount beside the result and does not add it.  Its enthalpy holds the ions at infinite dilution and the heat of the "
+      + "reactions among them.\n\nWith eNRTL the enthalpy will follow from the same Gibbs energy as the activities, once the parameters carry a measured dependence on temperature.  The records of today hold one temperature, 298.15 K.  Away from it the engine scales the two parameters by a simple rule, and the run "
+      + "announces that the pair is outside its span.  For this reason the whole chapter stays at 25 °C.",
+    formula: String.raw`\left(\frac{\partial \ln\gamma_\pm}{\partial T}\right)_{P,m} = -\frac{\bar L_2}{\nu R T^2}`,
+    where: [
+      { sym: "\\gamma_\\pm", means: "Mean ionic activity coefficient." },
+      { sym: "T", means: "Temperature.", unit: "K" },
+      { sym: "P", means: "Pressure, held constant.", unit: "Pa" },
+      { sym: "m", means: "Molality of the salt, held constant.", unit: "mol/kg" },
+      { sym: "\\bar L_2", means: "Relative partial molar enthalpy of the salt: its enthalpy in the solution less that at infinite dilution.", unit: "J/mol" },
+      { sym: "\\nu", means: "Number of ions that one formula of the salt gives." },
+      { sym: "R", means: "Gas constant.", unit: "J/(mol K)" },
+    ],
+    note: "In the engine: the sentence of a speciated package is at src/thermo/AqueousCaloric.cpp, line 438, and that of a single-salt package at line 753.",
   },
 ];
 
 export const SBS_LIMITS: readonly LessonLimit[] = [
-  {
-    id: "difference-is-not-error",
-    title: "A difference is not an error",
-    body: "Both families can share a source: Bromley's parameters and the 25 °C values of the Pitzer records "
-      + "were fitted to overlapping tables of activity coefficients. At least one of the two predictions differs from the true value by half the "
-      + "spread or more, but the spread is not a bound on the uncertainty of a result (it gives neither the error of "
-      + "the midpoint nor a coverage), and an agreement is not a validation of either.",
-  },
-  {
-    id: "only-pitzer",
-    title: "Only on Pitzer-HMW, only with Bromley values",
-    body: "The comparison is printed only for a state priced by Pitzer-HMW and only when every major pair "
-      + "has a Bromley value. Sulfates of calcium are not shown beside Bromley: the association of "
-      + "calcium and sulfate is counted twice on that family (a known fault), so the comparison "
-      + "there would measure the defect.",
-  },
-  {
-    id: "recorded-unit",
-    title: "The unit is a recorded run",
-    body: "The reverse-osmosis twins are read from the published expected files, not run by the page: "
-      + "a flowsheet of that size does not belong in a browser. One stage at one feed is not "
-      + "a statement about every unit: a unit that reads the activity coefficient of a pair, as a "
-      + "solubility does, can feel the difference at full size.",
-  },
-  {
-    id: "no-window-kcl",
-    title: "Potassium chloride is left out",
-    body: "The Pitzer record of K-Cl leaves its temperature span undeclared, so the table could not "
-      + "mark where the record ends; the salt is left out of the reader's choice until the record states it.",
-  },
+  { id: "one-salt", title: "One salt at a time",
+    body: "Every run here holds one salt.  A brine with several salts also needs mixing parameters on the Pitzer track and the mixture form of eNRTL, and the agreement for each salt alone says little about the mixture." },
+  { id: "one-temperature", title: "One temperature",
+    body: "All runs are at 25 °C.  The eNRTL records are valid at 298.15 K only, and the figures say nothing about either track at another temperature." },
+  { id: "molality-range", title: "Molality beyond the record",
+    body: "The curves run to 6 mol/kg to show how each equation extrapolates.  The run announces a temperature outside the span of a record.  A molality outside it passes in silence, so the range on the record must be read by the user." },
+  { id: "evaluated-tables", title: "Evaluated tables",
+    body: "The measured values are smooth tables drawn by their authors through many series.  Their last digit is about 0.1 to 0.2 % of the coefficient for the two 1-1 salts.  A mean deviation of that size is as good as the table can show." },
+  { id: "in-sample", title: "Fitted and compared on the same rows",
+    body: "The eNRTL records of KCl, CaCl₂ and Na₂SO₄ were fitted to the tables used here.  Their deviations measure how well the equation bends, and they predict nothing about new data." },
 ];
 
-/** Open problems; the states lie on no table of the page. */
+/** The problems: `m` lies on no table of the page. */
 export type SbsProblem =
-  | { n: 1; title: string; salt: "NaCl"; tc: number; m: number }
-  | { n: 2; title: string; element: number };
+  | { n: 1; title: string; salt: "NaCl"; m: number }
+  | { n: 2; title: string; salt: "CaCl2"; m: number }
+  | { n: 3; title: string; salt: "KCl" }
+  | { n: 4; title: string };
 export const SBS_PROBLEMS: readonly SbsProblem[] = [
-  { n: 1, title: "The range of two models", salt: "NaCl", tc: 70, m: 2.5 },
-  { n: 2, title: "The disagreement along the vessel", element: 3 },
+  { n: 1, title: "From the activity coefficient to the crystallizer", salt: "NaCl", m: 3.5 },
+  { n: 2, title: "One weighing against two models", salt: "CaCl2", m: 2.14 },
+  { n: 3, title: "Choosing a fit for a tolerance", salt: "KCl" },
+  { n: 4, title: "Three tasks, two tracks" },
 ];

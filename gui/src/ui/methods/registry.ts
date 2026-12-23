@@ -1380,17 +1380,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "The Gibbs-Helmholtz route from an excess enthalpy to an activity coefficient and from a heat of solution to a solubility constant; the counts of the catalogue's Pitzer pair records by what they declare about temperature; KCl at 40, 60 and 80 °C against measured activity coefficients for Pitzer-HMW, Bromley and Meissner, where the model fitted best at 25 °C is the worst at 80 °C; a pair used outside the span of its record, with the engine's own sentence; gypsum and anhydrite from 10 to 150 °C, where the change of stable solid and of solubility comes from the constants of the solids while the Ca-SO4 coefficients stay at 25 °C.",
     theory: "sec:pitzer-temperature-forms",
   },
-  //  C704 chapter 5 (docs/design/c704-electrolyte-models-section.md): two models side by side.
-  //  ENGINE: speciate runs with compareWith bromley, the ionActivity grid of chapter 4, Na2SO4 on three
-  //  families.  REFERENCE: the published expected files of the reverse-osmosis twins (recorded runs).
-  //  PAGE: a per-cent difference, a difference in points, a largest molality over a grid.
+  //  C704 chapter 5, rewritten for C1047: the two tracks, Pitzer and eNRTL, on one solution.
+  //  ENGINE: one run per salt with both models on one grid and both fitted to the measured table.
+  //  REFERENCE: the evaluated tables, the weighings of Stokes, the records' counts and ranges.
+  //  PAGE: relative differences, their means and maxima.  ASSUMPTION: the salt.
   {
-    id: "electrolyte-side-by-side", level: "advanced", blurb: "Two electrolyte models on one state: the range of the two predictions.",
-    label: "Two electrolyte models side by side",
+    id: "electrolyte-side-by-side", level: "advanced", blurb: "Pitzer and eNRTL on the same salt, beside measurement, at 25 °C.",
+    label: "Two tracks: Pitzer and eNRTL",
     discipline: "Property data & parameters", kind: "selection", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The table the engine prints for a state priced by Pitzer-HMW beside Bromley, with its warning and its temperature sentence; the difference of the two families over molality and temperature for three chlorides; what that difference is worth in a reverse-osmosis vessel, read from the published runs of two twin cases; sodium sulfate above its solubility, where three families answer and none can be right; and the largest molality up to which the two stay within 5 % and 25 % of each other.",
-    theory: "sec:electrolyte-side-by-side",
+    teaches: "What each electrolyte track of the engine is for: Pitzer for waters near 25 °C with many ions, eNRTL for concentrated solutions, other solvents and heats; NaCl, KCl, CaCl2 and Na2SO4 at 25 °C on both, run live beside evaluated activity and osmotic coefficients, with the mean deviation of each; the difference of the two up to 6 mol/kg and why it grows beyond the data; the isopiestic weighings of CaCl2 that decide between them; why agreement of two models is no proof of accuracy; both models fitted again to the same table with every fourth row kept aside; and the heat of dilution that the enthalpy of a speciated package still omits. Four problems with solutions.",
+    theory: "sec:electrolyte-two-tracks",
   },
   //  C704 chapter 3 (docs/design/c704-electrolyte-models-section.md): parameter sets and the
   //  history of gypsum.  ENGINE: `speciate` with equilibrate, four runs (three Pitzer sets, Davies).

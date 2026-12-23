@@ -5925,23 +5925,72 @@
     "electrolyte-side-by-side": {
       "references": [
         {
-          "text": "Pitzer, K. S. (1973). Thermodynamics of electrolytes. I. Theoretical basis and general equations. J. Phys. Chem. 77, 268-277.",
-          "doi": "10.1021/j100621a026",
-          "note": "The Pitzer ion-interaction model that is the reference of the side-by-side table.",
+          "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
+          "doi": "10.1063/1.3253108",
+          "note": "Tables 16 and 28: the evaluated coefficients of NaCl and KCl that both tracks are compared with and fitted to.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1021/j100621a026: author, title, container, volume, pages and year matched (electrolyte-models EduTool)",
+            "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
             "date": "2026-11-12"
           }
         },
         {
-          "text": "Bromley, L. A. (1973). Thermodynamic properties of strong electrolytes in aqueous solutions. AIChE Journal 19(2), 313–320.",
-          "doi": "10.1002/aic.690190216",
-          "note": "The engineering family the page sets beside Pitzer-HMW: one parameter per salt and a temperature rule (eq. 33) checked from 0 to 100 °C.",
+          "text": "Goldberg, R. N.; Nuttall, R. L. (1978). Evaluated activity and osmotic coefficients for aqueous solutions: The alkaline earth metal halides. J. Phys. Chem. Ref. Data 7(1), 263–310.",
+          "doi": "10.1063/1.555569",
+          "note": "Table 20: the evaluated coefficients of CaCl₂.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1002/aic.690190216: author, title, container, volume, pages and year matched (electrolyte-engineering EduTool)",
-            "date": "2026-12-14"
+            "evidence": "api.crossref.org/works/10.1063/1.555569: authors, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Goldberg, R. N. (1981). Evaluated activity and osmotic coefficients for aqueous solutions: thirty-six uni-bivalent electrolytes. J. Phys. Chem. Ref. Data 10(3), 671–764.",
+          "doi": "10.1063/1.555646",
+          "note": "The evaluated coefficients of Na₂SO₄, p. 695.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.555646: authors, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Pitzer, K. S. (1973). Thermodynamics of electrolytes. I. Theoretical basis and general equations. J. Phys. Chem. 77, 268-277.",
+          "doi": "10.1021/j100621a026",
+          "note": "The general equations of the Pitzer track.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/j100621a026: author, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Chen, C.-C.; Britt, H. I.; Boston, J. F.; Evans, L. B. (1982). Local composition model for excess Gibbs energy of electrolyte systems. Part I: Single solvent, single completely dissociated electrolyte systems. AIChE J. 28(4), 588–596.",
+          "note": "The equations of the eNRTL track, and in Table 1 (p. 592) the two numbers of NaCl that the catalogue carries.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "~/Choupo-Literature/Articles/Electrolytes/chen1982-local-composition-electrolyte-part1.pdf read: title, authors, AIChE J. Vol. 28 No. 4, July 1982, pages 588-596 (page headers 590-593 seen); not checked on Crossref (electrolyte-models review) (record carried from electrolyte-models, C1047, 2026-12-23; not re-read)",
+            "date": "2026-11-12"
+          }
+        },
+        {
+          "text": "Staples, B. R.; Nuttall, R. L. (1977). The activity and osmotic coefficients of aqueous calcium chloride at 298.15 K. J. Phys. Chem. Ref. Data 6(2), 385–408.",
+          "doi": "10.1063/1.555551",
+          "note": "Table 2, p. 395: the isopiestic molalities of Stokes for CaCl₂ against NaCl, with the osmotic coefficients of both.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1063/1.555551: authors, title, journal, volume, pages and year matched; the article was read (srd.nist.gov), Table 2 on the page image (record carried from isopiestic-method, C1047, 2026-12-23; not re-read)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Stokes, R. H. (1945). A thermodynamic study of bivalent metal halides in aqueous solution. Part XIII. Properties of calcium chloride solutions up to high concentrations at 25°. Trans. Faraday Soc. 41, 637–641.",
+          "doi": "10.1039/tf9454100637",
+          "note": "The weighings of CaCl₂ beyond the last row of its table.  Its values are taken as tabulated by Staples and Nuttall.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "api.crossref.org/works/10.1039/tf9454100637: author, title, journal, volume, pages and year; the article was not read (record carried from isopiestic-method, C1047, 2026-12-23; not re-read)",
+            "date": "2026-12-23"
           }
         }
       ]

@@ -1815,6 +1815,14 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "what-survives-the-run-and-what-a-reader-months-later-can-check": "record-of-a-fitted-parameter",
     "why-squares-and-what-choosing-them-quietly-assumes": "weighting-and-the-error-model",
   },
+  "electrolyte-side-by-side": {
+    // 2026-12-23 (C1047): the chapter became the two tracks, Pitzer and eNRTL.
+    "the-table-the-engine-prints": "one-salt-on-both-tracks",
+    "where-the-families-part": "where-the-two-part",
+    "what-a-disagreement-costs-in-a-unit": "where-the-two-part",
+    "agreement-is-not-accuracy": "where-the-two-part",
+    "which-family-where": "what-each-track-is-for",
+  },
   "electrolyte-models": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "check-your-understanding": "problems",
