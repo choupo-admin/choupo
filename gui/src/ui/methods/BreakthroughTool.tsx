@@ -541,6 +541,7 @@ export function BreakthroughTool(): JSX.Element {
     // and renamed when normalised, verbatim otherwise) + the thermal columns
     // carried over untouched.  TrajectoryPlot then selects via filterVars.
     const vars: { [name: string]: number[] } = {};
+    const labels: { [name: string]: string } = {};   // what the legend says of each column
     const plotted: string[] = [];
     detection.components.forEach((comp, i) => {
       const col = detection.outletColumns[i];
@@ -551,14 +552,17 @@ export function BreakthroughTool(): JSX.Element {
         const name = `${col}/c_in`;
         vars[name] = ys.map((v) => v / cInComp);
         plotted.push(name);
+        labels[name] = `${comp} at the outlet, c/c_in`;
       } else {
         vars[col] = ys;
         plotted.push(col);
+        labels[col] = `${comp} at the outlet, ${detection.concentrationBasis ? "c" : "y"}`;
       }
     });
     for (const tc of detection.thermalColumns) {
       const ys = trajectory.vars[tc];
       if (ys !== undefined) vars[tc] = ys;
+      labels[tc] = /T_max/.test(tc) ? "largest temperature in the bed" : /T_out/.test(tc) ? "temperature at the outlet" : tc;
     }
 
     // The four KPI-emitted front times per component: three vertical markers +
@@ -592,7 +596,7 @@ export function BreakthroughTool(): JSX.Element {
     return {
       unit: detection.unit, unitKpis, norm, markers, ghost,
       data: { t: trajectory.t, vars } satisfies TrajectoryData,
-      plotted,
+      plotted, labels,
       leftTitle: detection.concentrationBasis
         ? (norm.cIn !== null ? "c/c_in [-]" : "c_out") : "y_out [-]",
       pe: typeof pe === "number" && Number.isFinite(pe) ? pe : null,
@@ -672,6 +676,7 @@ export function BreakthroughTool(): JSX.Element {
       <TrajectoryPlot
         data={view.data}
         filterVars={filterVars}
+        renameVars={view.labels}
         mvVars={detection.thermalColumns}
         eventMarkers={view.markers}
         ghost={view.ghost}

@@ -26,6 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+import { eventLabelRows } from "../src/ui/plotting/TrajectoryPlot.js";
 import { describe, expect, it, vi } from "vitest";
 
 // The tool's module graph reaches the Plotly bundle (browser-only: it needs
@@ -338,5 +339,12 @@ describe("correlationComparison — the declared value beside each estimate", ()
     // is the engine's two numbers, not a third.
     expect(ser.shares!.micropore).toBeGreaterThan(ser.shares!.macropore);
     expect(ser.value / ser.declared!).toBeCloseTo(0.226989, 5);
+  });
+});
+
+describe("the labels of the event markers", () => {
+  it("two events at one instant take two rows, distant ones the first, and the last turns inwards at the edge", () => {
+    expect(eventLabelRows([{ x: 10, chars: 10 }, { x: 10, chars: 10 }, { x: 60, chars: 10 }, { x: 99, chars: 10 }], 0, 100))
+      .toEqual([{ row: 0, anchor: "left" }, { row: 1, anchor: "left" }, { row: 0, anchor: "left" }, { row: 0, anchor: "right" }]);
   });
 });
