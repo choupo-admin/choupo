@@ -22,21 +22,29 @@
   of them, and know which group of transport that quotient is, what it
   compares and which property or scale it is built from.
 
-  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  Slice G1a is the text, the
-  formulas and the homes of the concepts: the page shows no number of the
-  engine and computes none, so it draws no origin mark.  The values of the
-  property groups, with their marks, come with the engine keys and the
-  witness case (slices G4 and G5 of the design); the registry entry declares
-  the origins the page draws today (none).
+  WHAT IS THE ENGINE'S AND WHAT IS THE PAGE'S.  The text and the formulas carry
+  no number of the engine.  One figure does (DimensionlessGroupsFigures.tsx): the
+  friction factor of recorded runs of pipe01_water_line, marked as such.  The
+  values of the property groups come with the engine keys and the witness case
+  (slices G4 and G5 of the design).
 \*---------------------------------------------------------------------------*/
 
-import { LessonDocument, type LessonBlock, type LessonDoc } from "./lessonDocument.js";
+import { BiotFigure, CollapseFigure, PIPE_CASE } from "./DimensionlessGroupsFigures.js";
+import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { OriginMark } from "./origin.js";
 import { DIMENSIONLESS_LIMITS, DIMENSIONLESS_OPENING, DIMENSIONLESS_QUIZ, DIMENSIONLESS_STEPS } from "./dimensionlessGroupsLesson.js";
 
-/** One section per step, in the order of the steps: the step's own title heads it. */
+const FIGURES: Readonly<Record<number, React.ReactNode>> = {
+  2: <CollapseFigure mark={<OriginMark of="engine" run={{ mode: "recorded", case: PIPE_CASE, commit: "stored results" }}
+    note="eighteen runs of the case: its flow, the temperature of the water and the diameter changed, the relative roughness kept" />} />,
+  7: <BiotFigure />,
+};
+
+/** One section per step, in the order of the steps: the step's own title heads it; two carry a figure. */
 export function dimensionlessBlocks(): LessonBlock[] {
   return DIMENSIONLESS_STEPS.map((s) => ({
-    id: `step-${s.n}`, title: s.title, pieces: [{ kind: "step" as const, n: s.n }],
+    id: `step-${s.n}`, title: s.title,
+    pieces: [{ kind: "step" as const, n: s.n }, ...(FIGURES[s.n] ? [{ kind: "bench", node: FIGURES[s.n] } as Piece] : [])],
   }));
 }
 

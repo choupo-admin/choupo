@@ -3851,7 +3851,9 @@
       "level": "intro",
       "discipline": "Modelling & scale-up",
       "teaches": "That a dimensionless group is the quotient of two terms of a balance, each term a mechanism: the three diffusivities of momentum, heat and mass; the Reynolds number as inertia against viscous diffusion; the Prandtl, Schmidt and Lewis numbers as ratios of properties; the Péclet number as convection against diffusion; the Nusselt, Sherwood and Stanton numbers as a film coefficient made dimensionless; the Chilton-Colburn analogy between heat and mass; the Biot number as the resistance inside a body against the one outside; the Damköhler number as reaction against transport; and which groups keep their home in the chapter of their equipment.",
-      "origins": [],
+      "origins": [
+        "engine"
+      ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=dimensionless-groups"
     },
