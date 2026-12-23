@@ -266,8 +266,8 @@ export function labelledRoot(c: Cubic, P: number, liquid: boolean): { Z: number;
   return { Z: B * (liquid ? sp.vL : sp.vV) / c.b, pseudo: true };
 }
 
-export type StateKind = "stable liquid" | "stable vapour" | "superheated liquid (metastable)"
-  | "subcooled vapour (metastable)" | "unstable" | "supercritical";
+export type StateKind = "stable liquid" | "stable vapor" | "superheated liquid (metastable)"
+  | "subcooled vapor (metastable)" | "unstable" | "supercritical";
 
 /** What the state (T, v) on this isotherm is. */
 export function stateKind(c: Cubic, v: number): StateKind {
@@ -276,8 +276,8 @@ export function stateKind(c: Cubic, v: number): StateKind {
   if (v <= sat.vL) return "stable liquid";
   if (v < sp.vL) return "superheated liquid (metastable)";
   if (v <= sp.vV) return "unstable";
-  if (v < sat.vV) return "subcooled vapour (metastable)";
-  return "stable vapour";
+  if (v < sat.vV) return "subcooled vapor (metastable)";
+  return "stable vapor";
 }
 
 /** Sample the isotherm on a logarithmic volume grid from just above b. */

@@ -32,9 +32,9 @@ License
   a concept link, the name of a LaTeX command, or a bibliographic citation.
 
   Two uses:
-    * tests/usSpelling.test.ts holds gui/src/ui at zero findings;
+    * tests/usSpelling.test.ts holds gui/src at zero findings;
     * `npx vite-node tests/usSpellingKit.ts -- --write [dir ...]` rewrites the
-      findings in place (default: src/ui and tests), `--report` lists them.
+      findings in place (default: src and tests), `--report` lists them.
 
   Words that stay as they are, on purpose (KEEP below): "catalogue" is the
   project's own term for the curated data, "tonne" is the unit, "disc" the
@@ -168,6 +168,8 @@ function wordsOf(raw: string, jsx: boolean, single: boolean): { at: number; from
     if (/[0-9_(=]/.test(after)) continue;
     if (after === "." && /[A-Za-z_]/.test(t[m.index + w.length + 1] ?? " ")) continue;
     if (/[a-z][A-Z]/.test(w)) continue;                     // camelCase is an identifier
+    //  `vapour { fugacityModel idealGas; }`: a word that opens a dictionary block is the engine's keyword
+    if (/^\s*\{\s*[A-Za-z_]\w*\s+[^{};\n]*;/.test(t.slice(m.index + w.length))) continue;
     if (single && w[0] !== w[0]!.toUpperCase() && !/\\\\[A-Za-z]/.test(raw)) continue;   // a lone lower-case word is a key; a LaTeX symbol is not
     const to = usForm(w.toLowerCase());
     if (to) out.push({ at: m.index, from: w, to: sameCase(w, to) });
@@ -185,12 +187,17 @@ export function findings(file: string, text: string): Finding[] {
   const out: Finding[] = [];
   const take = (node: ts.Node, jsx: boolean): void => {
     const start = node.getStart(sf), raw = text.slice(start, node.getEnd());
+    //  a line that ends in `// as written in <file>` copies that file's words (a refusal of another tool, a case's title)
+    const eol = text.indexOf("\n", node.getEnd());
+    if (/\/\/ as written in /.test(text.slice(node.getEnd(), eol < 0 ? text.length : eol))) return;
     //  the delimiters go first: a template's own backticks are not code marks inside prose
     const body = jsx ? raw : raw.replace(/^[`"'}]/, "\u0000").replace(/[`"']$/, "\u0000").replace(/\$\{$/, "\u0000\u0000");
     const prose = body.replace(/\u0000/g, "").trim();
     if (!/[A-Za-z]{4}/.test(prose)) return;
     if (CITATION.test(prose) && CITATION_MARK.test(prose)) return;
-    const single = !jsx && !/\s/.test(prose);
+    //  one word alone is a key, unless it closes a sentence or is one piece of a sentence joined by `+`
+    const joined = ts.isBinaryExpression(node.parent) && node.parent.operatorToken.kind === ts.SyntaxKind.PlusToken;
+    const single = !jsx && !/\s/.test(prose) && !/[.,;:!?]$/.test(prose) && !joined;
     for (const w of wordsOf(body, jsx, single))
     {
       const at = start + w.at;
@@ -224,6 +231,9 @@ export function findings(file: string, text: string): Finding[] {
           && p.parent.properties.some((q) => ts.isPropertyAssignment(q) && q.name.getText(sf) === "file"))
         || (ts.isArrayLiteralExpression(p) && p.elements.length > 1 && ts.isStringLiteralLike(p.elements[0]!)
           && /^(src|tutorials|bin|data|docs|gui)\/|\.(cpp|H|py|dat|tex)(:\d+)?$/.test((p.elements[0] as ts.StringLiteralLike).text))
+        //  { cls: "Crystalliser" }: one word under a key that names a class, a type or an id is the engine's word
+        || (ts.isPropertyAssignment(p) && top === node && /^(cls|class|type|kind|id|key|model|operation|tool|slug|unit)$/.test(p.name.getText(sf))
+          && /^["'`][A-Za-z]+["'`]$/.test(node.getText(sf)))
         || (ts.isJsxAttribute(p) && KEY_ATTRS.test(p.name.getText(sf)));
       if (!code) take(node, false);
     }
@@ -246,7 +256,7 @@ export function sourcesUnder(dir: string): string[] {
   {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) out.push(...sourcesUnder(p));
-    else if (/\.tsx?$/.test(name) && !/\.d\.ts$/.test(name) && !/usSpelling/.test(name)) out.push(p);
+    else if (/\.tsx?$/.test(name) && !/\.d\.ts$/.test(name) && !/\.generated\.ts$/.test(name) && !/usSpelling/.test(name)) out.push(p);   // a generated file follows its generator
   }
   return out;
 }
@@ -258,7 +268,7 @@ if (argv.includes("--report") || argv.includes("--write"))
   const dirs = argv.filter((a) => !a.startsWith("--"));
   const count = new Map<string, number>();
   let files = 0, total = 0;
-  for (const dir of dirs.length ? dirs : ["src/ui", "tests"])
+  for (const dir of dirs.length ? dirs : ["src", "tests"])
     for (const file of statSync(dir).isFile() ? [dir] : sourcesUnder(dir))
     {
       const text = readFileSync(file, "utf8"), found = findings(file, text);

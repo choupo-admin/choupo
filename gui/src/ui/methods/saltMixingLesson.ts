@@ -43,7 +43,7 @@ export const SALT_MIXING_OPENING =
   + "solubility product, the common-ion effect, the Pitzer mixing terms, "
   + "their estimation, the error of a value fitted at one temperature "
   + "when applied at another, the eutonic point and a cooling "
-  + "crystallisation.";
+  + "crystallization.";
 
 export const SALT_MIXING_STEPS: readonly LessonStep[] = [
   {

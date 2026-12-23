@@ -356,7 +356,7 @@ export function columnState(ci: ColumnInputs, u: number, inventory: number): Col
     notes.push("The column is empty: every particle has been carried out.  Refill it to start again.");
   } else if (group === "C") {
     phase = "cohesive";
-    notes.push(`Group C. ${GELDART_SAYS.C}  The laboratory does not animate a fluidisation the chapter says does not happen: the column is drawn packed at every velocity, and the instruments show the chapter's Ergun numbers, which assume a powder that does fluidise.`);
+    notes.push(`Group C. ${GELDART_SAYS.C}  The laboratory does not animate a fluidization the chapter says does not happen: the column is drawn packed at every velocity, and the instruments show the chapter's Ergun numbers, which assume a powder that does fluidize.`);
   } else if (u <= mf.u) {
     phase = "fixed";
   } else if (map.at === "particulate (no bubbles)") {

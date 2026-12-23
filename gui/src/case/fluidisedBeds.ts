@@ -273,9 +273,9 @@ export function geldartGroup(d_um: number, drho_gcc: number): GeldartGroup {
 }
 
 export const GELDART_SAYS: Readonly<Record<GeldartGroup, string>> = {
-  C: "Cohesive: the particles stick to each other, the gas opens channels through the powder and the bed lifts as a plug instead of fluidising.",
+  C: "Cohesive: the particles stick to each other, the gas opens channels through the powder and the bed lifts as a plug instead of fluidizing.",
   A: "Aeratable: the bed first expands smoothly with no bubbles, then bubbles; it holds air and collapses slowly when the gas is cut.",
-  B: "Sand-like: bubbles appear as soon as the bed fluidises and grow as they rise.",
+  B: "Sand-like: bubbles appear as soon as the bed fluidizes and grow as they rise.",
   D: "Coarse or dense: large, slow bubbles; the gas can punch a jet through the bed and spout it.",
 };
 
@@ -363,7 +363,7 @@ export function biGrace(p: Particle, gas: Gas): { uc: number; use: number; inRan
 
 export type FlowRegime =
   | "fixed bed" | "particulate (no bubbles)" | "bubbling" | "turbulent"
-  | "fast fluidisation or pneumatic transport";
+  | "fast fluidization or pneumatic transport";
 
 export interface RegimeBand { regime: FlowRegime; from: number; to: number }
 
@@ -395,8 +395,8 @@ export function regimeMap(p: Particle, gas: Gas, epsMf: number, fines: number, u
   if (umb > mf.u) bands.push({ regime: "particulate (no bubbles)", from: mf.u, to: umb });
   bands.push({ regime: "bubbling", from: umb, to: uc });
   bands.push({ regime: "turbulent", from: uc, to: use });
-  bands.push({ regime: "fast fluidisation or pneumatic transport", from: use, to: Infinity });
-  const at = bands.find((b) => u >= b.from && u < b.to)?.regime ?? "fast fluidisation or pneumatic transport";
+  bands.push({ regime: "fast fluidization or pneumatic transport", from: use, to: Infinity });
+  const at = bands.find((b) => u >= b.from && u < b.to)?.regime ?? "fast fluidization or pneumatic transport";
   return { umf: mf.u, umb, ut, uc, use, bands, at, ratio: u / mf.u, biGraceInRange: bg.inRange };
 }
 

@@ -92,7 +92,7 @@ export const ACCEPTED_FORMAT: string[] = [
   "Comma-separated text. The first line (after any # comments) is the header; each header cell is name/unit.",
   "A pair at fixed P (T-x-y):  x[<component>]/-,  T_bubble/K|C,  P/Pa|kPa|bar|MPa   (optional y[<component>]/-)",
   "A pair at fixed T (P-x-y):  x[<component>]/-,  P_bubble/Pa|kPa|bar|MPa,  T/K|C   (optional y[<component>]/-)",
-  "A pure vapour pressure:     T/K|C,  Psat/Pa|kPa|bar|MPa",
+  "A pure vapor pressure:     T/K|C,  Psat/Pa|kPa|bar|MPa",
   "Mole fractions in [0, 1]. A malformed file is refused whole, naming the line.",
 ];
 
@@ -142,7 +142,7 @@ export function parseMeasurementsCsv(text: string, subject: Subject): ParseResul
   } else if (idx("P_bubble") >= 0) {
     kind = "pxy"; allowed = ["P_bubble", "T", ...xCols.map((c) => c.name), ...yCols.map((c) => c.name)];
   } else {
-    return refuse("no measured column: the header must carry T_bubble (T-x-y), P_bubble (P-x-y) or Psat (pure vapour pressure).");
+    return refuse("no measured column: the header must carry T_bubble (T-x-y), P_bubble (P-x-y) or Psat (pure vapor pressure).");
   }
   for (const c of cols)
     if (!allowed.includes(c.name))
@@ -163,7 +163,7 @@ export function parseMeasurementsCsv(text: string, subject: Subject): ParseResul
     return refuse(`line ${head.n}: x[${xName}] is not a component of this pair (${subject.components.join(" + ")}).`);
   if (yCols.length > 1) return refuse(`line ${head.n}: at most one y[<component>] column.`);
   if (yCols[0] && yCols[0].name !== `y[${xName}]`)
-    return refuse(`line ${head.n}: ${yCols[0].name} must be the vapour fraction of the same component as ${xCols[0]?.name}.`);
+    return refuse(`line ${head.n}: ${yCols[0].name} must be the vapor fraction of the same component as ${xCols[0]?.name}.`);
 
   const tName = kind === "txy" ? "T_bubble" : "T";
   const pName = kind === "pxy" ? "P_bubble" : kind === "psat" ? "Psat" : "P";

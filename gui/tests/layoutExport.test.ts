@@ -108,7 +108,7 @@ describe("the export builder: one self-contained page", () => {
     expect(footer).toContain("placed 5 items");
     expect(footer).toContain("routed 4 pipes (70.1 m in all; 1 not routed)");
     //  three.js's MIT notice travels with its code.
-    expect(footer).toContain("three.js 0.170.0 licence (MIT)");
+    expect(footer).toContain("three.js 0.170.0 license (MIT)");
     expect(footer).toContain("Copyright © 2010-2024 three.js authors");
     expect(footer).toContain("GPL-3.0-or-later");
   });

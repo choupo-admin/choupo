@@ -161,7 +161,7 @@ export const DASH_KINDS: readonly DashSpec[] = [
     dash: null,
     opacity: 1,
     label: "process",
-    meaning: "process material; the colour is its phase",
+    meaning: "process material; the color is its phase",
   },
 ] as const;
 

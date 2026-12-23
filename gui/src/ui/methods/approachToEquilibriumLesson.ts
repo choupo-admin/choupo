@@ -411,7 +411,7 @@ export const APPROACH_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "A listed species is available to the minimization and an unlisted one cannot form.  The species "
       + "list is a modeling decision that takes the form of an inventory (Equilibrium by Gibbs-energy "
-      + "minimisation).",
+      + "minimization).",
   },
   {
     id: "why-early", steps: [2],

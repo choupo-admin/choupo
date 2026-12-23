@@ -175,7 +175,7 @@ export function secondLawSurface(
     const sGen = num(r.S_gen_W_per_K);
     if (outcome === null || r.unit === undefined || r.unit === "") {
       out.rows = [];
-      out.absentReason = "malformed entropyBalance_byUnit.csv (a row has no recognised outcome); nothing is drawn";
+      out.absentReason = "malformed entropyBalance_byUnit.csv (a row has no recognized outcome); nothing is drawn";
       out.present = true;
       return out;
     }

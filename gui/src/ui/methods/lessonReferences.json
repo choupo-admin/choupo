@@ -69,7 +69,7 @@
         {
           "text": "White, W. B.; Johnson, S. M.; Dantzig, G. B. (1958). Chemical Equilibrium in Complex Mixtures. J. Chem. Phys. 28(5), 751–755.",
           "doi": "10.1063/1.1744264",
-          "note": "The origin of Gibbs-energy minimisation with element multipliers.",
+          "note": "The origin of Gibbs-energy minimization with element multipliers.",
           "verified": {
             "method": "pdf",
             "evidence": "~/Choupo-Literature/white1958-chemical-equilibrium-complex-mixtures.pdf read; Crossref 10.1063/1.1744264 matched (C259 thermodynamics-and-reaction audit); re-checked on Crossref 2026-11-09",
@@ -132,7 +132,7 @@
         {
           "text": "Zeleznik, F. J.; Gordon, S. (1968). Calculation of Complex Chemical Equilibria. Ind. Eng. Chem. 60(6), 27–57.",
           "doi": "10.1021/ie50702a006",
-          "note": "The review of the element-potential and minimisation formulations of chemical equilibrium.",
+          "note": "The review of the element-potential and minimization formulations of chemical equilibrium.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ie50702a006: authors, title, container, volume 60, issue 6, pages 27-57 and year 1968 matched (C535, 2026-12-06)",
@@ -693,7 +693,7 @@
         {
           "text": "White, W. B.; Johnson, S. M.; Dantzig, G. B. (1958). Chemical Equilibrium in Complex Mixtures. J. Chem. Phys. 28(5), 751–755.",
           "doi": "10.1063/1.1744264",
-          "note": "The element-potential formulation of Gibbs minimisation.",
+          "note": "The element-potential formulation of Gibbs minimization.",
           "verified": {
             "method": "pdf",
             "evidence": "~/Choupo-Literature/white1958-chemical-equilibrium-complex-mixtures.pdf read; Crossref 10.1063/1.1744264 matched (C259 thermodynamics-and-reaction audit); re-checked on Crossref 2026-11-09",
@@ -702,7 +702,7 @@
         },
         {
           "text": "Smith, W. R.; Missen, R. W. (1982). Chemical Reaction Equilibrium Analysis: Theory and Algorithms. Wiley. ISBN 0-471-09347-5.",
-          "note": "The monograph on nonstoichiometric Gibbs minimisation.",
+          "note": "The monograph on nonstoichiometric Gibbs minimization.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 0471093475: authors, title, Wiley, 1982 (C259 thermodynamics-and-reaction audit)",
@@ -1411,7 +1411,7 @@
         {
           "text": "London, A. L.; Seban, R. A. (1980). A generalization of the methods of heat exchanger analysis. Int. J. Heat Mass Transfer 23(1), 5–16.",
           "doi": "10.1016/0017-9310(80)90133-7",
-          "note": "The generalisation of exchanger analysis by effectiveness.",
+          "note": "The generalization of exchanger analysis by effectiveness.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0017-9310(80)90133-7: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit); re-checked on Crossref 2026-11-09",
@@ -1634,7 +1634,7 @@
         {
           "text": "Blatt, W. F.; Dravid, A.; Michaels, A. S.; Nelsen, L. (1970). Solute Polarization and Cake Formation in Membrane Ultrafiltration: Causes, Consequences, and Control Techniques. In: Membrane Science and Technology, pp. 47–97.",
           "doi": "10.1007/978-1-4684-1851-4_4",
-          "note": "The gel-polarisation flux law.",
+          "note": "The gel-polarization flux law.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1007/978-1-4684-1851-4_4: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit)",
@@ -2426,7 +2426,7 @@
         {
           "text": "Trefethen, L. N.; Bau, D. (1997). Numerical Linear Algebra. SIAM, Philadelphia.",
           "doi": "10.1137/1.9780898719574",
-          "note": "LU factorisation, pivoting, conditioning and stability.",
+          "note": "LU factorization, pivoting, conditioning and stability.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1137/1.9780898719574: authors, title, publisher and year 1997 matched (C535, 2026-12-06)",
@@ -2863,7 +2863,7 @@
         {
           "text": "Kinniburgh, D. G. (1986). General purpose adsorption isotherms. Environmental Science & Technology 20(9), 895–904.",
           "doi": "10.1021/es00151a008",
-          "note": "Fitting isotherms by nonlinear least squares, and what the linearised forms do to the errors.",
+          "note": "Fitting isotherms by nonlinear least squares, and what the linearized forms do to the errors.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/es00151a008: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool)",
@@ -2873,7 +2873,7 @@
         {
           "text": "Bolster, C. H.; Hornberger, G. M. (2007). On the Use of Linearized Langmuir Equations. Soil Science Society of America Journal 71(6), 1796–1806.",
           "doi": "10.2136/sssaj2006.0304",
-          "note": "How each linearised Langmuir form weights the points, against the direct fit (the section Fitting by linearised plots).",
+          "note": "How each linearized Langmuir form weights the points, against the direct fit (the section Fitting by linearized plots).",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2136/sssaj2006.0304: authors, title, container, volume, pages and year matched (adsorption-isotherms EduTool)",
@@ -3401,7 +3401,7 @@
         {
           "text": "Bi, H. T.; Grace, J. R. (1995). Flow regime diagrams for gas-solid fluidization and upward transport. International Journal of Multiphase Flow 21(6), 1229–1236.",
           "doi": "10.1016/0301-9322(95)00037-X",
-          "note": "The onsets of turbulent fluidisation and of significant entrainment; constants unchecked.",
+          "note": "The onsets of turbulent fluidization and of significant entrainment; constants unchecked.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0301-9322(95)00037-X: authors, title, container, volume, issue, pages and year matched (Bi, Grace; Int. J. Multiphase Flow 21(6) 1229-1236, 1995; fluidised-beds EduTool)",
@@ -3524,7 +3524,7 @@
         {
           "text": "Murphree, E. V. (1925). Rectifying Column Calculations. Ind. Eng. Chem. 17(7), 747–750.",
           "doi": "10.1021/ie50187a044",
-          "note": "The definition of the vapour efficiency the engine reads.",
+          "note": "The definition of the vapor efficiency the engine reads.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ie50187a044: author Murphree, title, container, volume 17, issue 7, pages 747-750, year 1925 matched (equilibrium-or-rate-based commission)",
@@ -3650,7 +3650,7 @@
       "references": [
         {
           "text": "Mujumdar, A. S. (ed.) (2006). Handbook of Industrial Drying, 3rd ed. Taylor & Francis / CRC Press, Boca Raton.",
-          "note": "Chapter 1 (Principles, classification and selection of dryers): the feed-form table (Table 1.1, p. 21, eleven feed columns), residence times (Table 1.2, p. 21), heating methods and the vacuum and freeze-drying remarks (sections 1.5.1-1.5.2, pp. 21-22; the sentence on the heat of sublimation on p. 22 is contradicted by Chapter 11, p. 259, and the page says so), handling methods (Table 1.3, p. 23), selection by feed form (section 1.5.3, pp. 23-24), typical evaporation capacity and energy consumption (Table 1.4, p. 26), approximate ha and temperature differences (Table 1.5, p. 27), the selection checklist (Table 1.6 and the minimum information, pp. 27-28), the batch-dryer feed-rate remark and the selection guidelines (section 1.8, pp. 26-28) and the call for tests on the real feed (p. 27).  For the drawings and the notes on the rules: Chapter 7 rotary drying (pp. 151-152 and Fig. 7.1), Chapter 8 fluidised bed dryers (section 8.7.3 and Fig. 8.8, p. 184), Chapter 9 drum dryers (pp. 203-208, dip feeding), Chapter 10 spray drying (p. 216 and Fig. 10.1, p. 219), Chapter 11 freeze drying (p. 259) and Chapter 17 conveyor dryers (pp. 411-413).",
+          "note": "Chapter 1 (Principles, classification and selection of dryers): the feed-form table (Table 1.1, p. 21, eleven feed columns), residence times (Table 1.2, p. 21), heating methods and the vacuum and freeze-drying remarks (sections 1.5.1-1.5.2, pp. 21-22; the sentence on the heat of sublimation on p. 22 is contradicted by Chapter 11, p. 259, and the page says so), handling methods (Table 1.3, p. 23), selection by feed form (section 1.5.3, pp. 23-24), typical evaporation capacity and energy consumption (Table 1.4, p. 26), approximate ha and temperature differences (Table 1.5, p. 27), the selection checklist (Table 1.6 and the minimum information, pp. 27-28), the batch-dryer feed-rate remark and the selection guidelines (section 1.8, pp. 26-28) and the call for tests on the real feed (p. 27).  For the drawings and the notes on the rules: Chapter 7 rotary drying (pp. 151-152 and Fig. 7.1), Chapter 8 fluidized bed dryers (section 8.7.3 and Fig. 8.8, p. 184), Chapter 9 drum dryers (pp. 203-208, dip feeding), Chapter 10 spray drying (p. 216 and Fig. 10.1, p. 219), Chapter 11 freeze drying (p. 259) and Chapter 17 conveyor dryers (pp. 411-413).",
           "verified": {
             "method": "pdf",
             "evidence": "Library copy Handbooks-DataCompilations/mujumdar-handbook-industrial-drying-3ed.pdf: title and the 2006 Taylor & Francis footer read in the text layer; PDF pp. 47-54 read in the text layer, Tables 1.1, 1.2, 1.4, 1.5 and 1.6 read as page images (Table 1.1 at 220 dpi, cell by cell) (printed page = PDF page - 26; the contents list puts section 1.8 on p. 26, PDF p. 52); PDF pp. 177-179 (Chapter 7, Fig. 7.1 viewed), 210 (Fig. 8.8 viewed), 229-234 (Chapter 9), 241-262 (Chapter 10, Figs. 10.1 and 10.8 viewed), 285 (Chapter 11) and 437-439 (Chapter 17, Figs. 17.1-17.3 viewed) read (dryer-selection, expert review 2026-11-21)",
@@ -3659,7 +3659,7 @@
         },
         {
           "text": "Green, D. W.; Southard, M. Z. (eds.) (2019). Perry's Chemical Engineers' Handbook, 9th ed. McGraw-Hill Education.",
-          "note": "Section 12, Solids drying: the classification of commercial dryers by the feed materials handled (Table 12-11, pp. 12-33 and 12-34), direct and indirect dryers (p. 12-35), flow patterns and the selection considerations and procedure (pp. 12-36 to 12-38), batch tray dryers and their air recirculation (pp. 12-38 and 12-39), rotary and fluidised-bed dryers (pp. 12-62 and 12-63), products that have been spray-dried (Table 12-41, p. 12-72), the heat of vaporisation of water in Example 12-19 (p. 12-71) and the drum dryer operating information (Table 12-46, p. 12-81).",
+          "note": "Section 12, Solids drying: the classification of commercial dryers by the feed materials handled (Table 12-11, pp. 12-33 and 12-34), direct and indirect dryers (p. 12-35), flow patterns and the selection considerations and procedure (pp. 12-36 to 12-38), batch tray dryers and their air recirculation (pp. 12-38 and 12-39), rotary and fluidized-bed dryers (pp. 12-62 and 12-63), products that have been spray-dried (Table 12-41, p. 12-72), the heat of vaporization of water in Example 12-19 (p. 12-71) and the drum dryer operating information (Table 12-46, p. 12-81).",
           "verified": {
             "method": "pdf",
             "evidence": "Library copy Handbooks-DataCompilations/perry-chemical-engineers-handbook-9ed.pdf: copyright 2019 McGraw-Hill Education and the ISBNs printed there read in the text layer of PDF p. 5; PDF pp. 1076-1083, 1105-1106, 1114-1118 and 1124 read in the text layer, Tables 12-11 and 12-46 read as page images (printed page 12-n = PDF page - 1043) (dryer-selection, expert review 2026-11-21)",
@@ -3677,7 +3677,7 @@
         },
         {
           "text": "Towler, G.; Sinnott, R. (2008). Chemical Engineering Design: Principles, Practice and Economics of Plant and Process Design, 1st ed. Butterworth-Heinemann (Elsevier), Amsterdam.",
-          "note": "Chapter 10, section 10.4, drying: the factors for selecting a dryer and Table 10.7, dryer selection (printed p. 571), the dryer descriptions on pp. 570-576 and the sketches of the tray, conveyor, rotary and fluidised-bed dryers (Figs. 10.25-10.28, pp. 573-574).",
+          "note": "Chapter 10, section 10.4, drying: the factors for selecting a dryer and Table 10.7, dryer selection (printed p. 571), the dryer descriptions on pp. 570-576 and the sketches of the tray, conveyor, rotary and fluidized-bed dryers (Figs. 10.25-10.28, pp. 573-574).",
           "verified": {
             "method": "pdf",
             "evidence": "Library copy Books/towler-chemical-engineering-design-1ed.pdf: title, authors, 'Copyright 2008, Elsevier Inc.' and ISBN 978-0-7506-8423-1 read in the text layer of PDF pp. 1-5; PDF pp. 588-593 read in the text layer, Table 10.7 read as a 300 dpi page image, row by row, and Figs. 10.25-10.28 viewed (printed page = PDF page - 18) (dryer-selection, expert review 2026-11-21)",
@@ -3743,7 +3743,7 @@
         {
           "text": "Bell, I. H.; Mickoleit, E.; Hsieh, C.-M.; Lin, S.-T.; Vrabec, J.; Breitkopf, C.; Jäger, A. (2020). A Benchmark Open-Source Implementation of COSMO-SAC. J. Chem. Theory Comput. 16(4), 2635–2646.",
           "doi": "10.1021/acs.jctc.9b01016",
-          "note": "The NIST benchmark code, and the source of the note that its bundled profiles came from a commercial quantum-chemistry program under a narrower licence (read on the PMC copy of the paper).",
+          "note": "The NIST benchmark code, and the source of the note that its bundled profiles came from a commercial quantum-chemistry program under a narrower license (read on the PMC copy of the paper).",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/acs.jctc.9b01016: authors, title, container, volume, issue and pages matched (open tools page)",
@@ -3913,7 +3913,7 @@
         {
           "text": "Vendor licence statement of the quantum-chemistry program the openCOSMO-RS conformer pipeline calls (product page).",
           "url": "https://www.faccts.de/orca/",
-          "note": "Free for academic and personal use, commercial licences sold separately; not open source.",
+          "note": "Free for academic and personal use, commercial licenses sold separately; not open source.",
           "verified": {
             "method": "official",
             "evidence": "www.faccts.de/orca fetched 2026-11-22: 'It is free for academic use, while commercial licenses are available through FACCTs' and 'ORCA is and will remain free for academic and personal use'",
@@ -3947,7 +3947,7 @@
         {
           "text": "Lindemann, F. A. (1922). Discussion on “the radiation theory of chemical action”. Trans. Faraday Soc. 17, 598–606.",
           "doi": "10.1039/TF9221700598",
-          "note": "The original of the picture of an energised molecule that either reacts or is de-energised, whose blend the page draws as the Lindemann curve.",
+          "note": "The original of the picture of an energized molecule that either reacts or is de-energized, whose blend the page draws as the Lindemann curve.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1039/TF9221700598: author, container, volume, pages and year matched; the same citation is reference [1] of Gilbert, Luther and Troe 1983 in the project's literature folder",
@@ -4193,7 +4193,7 @@
         {
           "text": "McKinnon, K. I. M. (1998). Convergence of the Nelder–Mead simplex method to a nonstationary point. SIAM J. Optim. 9(1), 148–158.",
           "doi": "10.1137/S1052623496303482",
-          "note": "The counter-example of card 6: a smooth convex function on which Nelder-Mead converges to a point that is not stationary. The page uses the function's published form and reproduces the behaviour by running the engine's rules; it does not reprint the proof.",
+          "note": "The counter-example of card 6: a smooth convex function on which Nelder-Mead converges to a point that is not stationary. The page uses the function's published form and reproduces the behavior by running the engine's rules; it does not reprint the proof.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1137/S1052623496303482: author, title, container, volume, issue, pages and year matched",
@@ -4813,7 +4813,7 @@
         {
           "text": "Poling, B. E.; Grens, E. A.; Prausnitz, J. M. (1981). Thermodynamic properties from a cubic equation of state: avoiding trivial roots and spurious derivatives. Ind. Eng. Chem. Process Des. Dev. 20(1), 127–130.",
           "doi": "10.1021/i200012a019",
-          "note": "The idea of a labelled pseudo-root for a phase whose root does not exist, as the engine's header credits it (CubicEoS.H).  The paper was not read for this page; the rule shown is the engine's own, read in its source.",
+          "note": "The idea of a labeled pseudo-root for a phase whose root does not exist, as the engine's header credits it (CubicEoS.H).  The paper was not read for this page; the rule shown is the engine's own, read in its source.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/i200012a019: authors Poling, Grens, Prausnitz, title, container Industrial & Engineering Chemistry Process Design and Development, volume 20, issue 1, pages 127-130, year 1981 matched (the paper not read)",
@@ -4878,7 +4878,7 @@
         {
           "text": "Huang, B. J.; Chang, J. M.; Wang, C. P.; Petrenko, V. A. (1999). A 1-D analysis of ejector performance. International Journal of Refrigeration 22(5), 354–364.",
           "doi": "10.1016/S0140-7007(99)00004-3",
-          "note": "A one-dimensional analysis of the ejector at its critical (double-choking) mode, the regime in which the entrainment does not depend on the discharge pressure.  The paper was not read and its model is not the page's; it is named as the place where the plateau and the critical discharge pressure are analysed.",
+          "note": "A one-dimensional analysis of the ejector at its critical (double-choking) mode, the regime in which the entrainment does not depend on the discharge pressure.  The paper was not read and its model is not the page's; it is named as the place where the plateau and the critical discharge pressure are analyzed.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/S0140-7007(99)00004-3 (fetched 2026-12-12, C673): title, the four authors, International Journal of Refrigeration, volume 22, issue 5, pages 354-364 and year 1999 matched",
@@ -4887,7 +4887,7 @@
         },
         {
           "text": "Power, R. B. (1994). Steam Jet Ejectors for the Process Industries. McGraw-Hill. ISBN 978-0-07-050618-3.",
-          "note": "The practitioner's book on specifying, operating and troubleshooting steam ejectors.  Not read for this page: the practical notes are stated from the physics of the chapter (the choked motive nozzle, the critical discharge pressure, the vapour pressure of the cooling water) and carry no number of the book.",
+          "note": "The practitioner's book on specifying, operating and troubleshooting steam ejectors.  Not read for this page: the practical notes are stated from the physics of the chapter (the choked motive nozzle, the critical discharge pressure, the vapor pressure of the cooling water) and carry no number of the book.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 9780070506183 (openlibrary.org/isbn/9780070506183.json, fetched 2026-12-12, C673): title \"Steam jet ejectors for the process industries\", by-statement \"Robert B. Power.\", publisher McGraw-Hill, 1994, 498 pages.  The record is of the work; no chapter or page is claimed",
@@ -4918,7 +4918,7 @@
       "references": [
         {
           "text": "Rachford, H. H., Jr.; Rice, J. D. (1952). Procedure for Use of Electronic Digital Computers in Calculating Flash Vaporization Hydrocarbon Equilibrium. Petroleum Transactions, AIME 195, 327–328.",
-          "note": "The Rachford-Rice equation the engine solves for the vapour fraction, which the intersection on this page reproduces on the diagram.",
+          "note": "The Rachford-Rice equation the engine solves for the vapor fraction, which the intersection on this page reproduces on the diagram.",
           "verified": {
             "method": "pdf",
             "evidence": "~/Choupo-Literature/Articles/Thermodynamics-PhaseEquilibria/rachford1952-flash-calculation-digital-computers.pdf read: title, authors, Vol. 195, 1952 and pages 327 and 328 (C535 distillation, Flash)",
@@ -4940,7 +4940,7 @@
       "references": [
         {
           "text": "Prausnitz, J. M.; Lichtenthaler, R. N.; Gomes de Azevedo, E. (1999). Molecular Thermodynamics of Fluid-Phase Equilibria, 3rd ed. Prentice Hall PTR. ISBN 0-13-977745-8.",
-          "note": "The Gibbs-Duhem equation, the test of vapour-liquid data for thermodynamic consistency, and the temperature dependence of activity coefficients through the excess enthalpy.",
+          "note": "The Gibbs-Duhem equation, the test of vapor-liquid data for thermodynamic consistency, and the temperature dependence of activity coefficients through the excess enthalpy.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit)",
@@ -4950,7 +4950,7 @@
         {
           "text": "Van Ness, H. C.; Byer, S. M.; Gibbs, R. E. (1973). Vapor-liquid equilibrium: Part I. An appraisal of data reduction methods. AIChE Journal 19(2), 238–244.",
           "doi": "10.1002/aic.690190206",
-          "note": "The stricter consistency test named under the limits: fit the liquid, predict the vapour, judge the residual of y.",
+          "note": "The stricter consistency test named under the limits: fit the liquid, predict the vapor, judge the residual of y.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/aic.690190206: authors, title, container, volume, issue, pages and year matched (C551)",
@@ -5007,7 +5007,7 @@
         {
           "text": "Viswanathan, J.; Grossmann, I. E. (1990). A combined penalty function and outer-approximation method for MINLP optimization. Computers & Chemical Engineering 14(7), 769–782.",
           "doi": "10.1016/0098-1354(90)87085-4",
-          "note": "The mixed-integer nonlinear programming method (the algorithm paper) behind the literature's optimisation of distillation columns with binary tray variables. Cited by title only: its text was not read for this page.",
+          "note": "The mixed-integer nonlinear programming method (the algorithm paper) behind the literature's optimization of distillation columns with binary tray variables. Cited by title only: its text was not read for this page.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0098-1354(90)87085-4: authors, title, container, volume 14, issue 7, pages 769-782 and year 1990 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
@@ -5017,7 +5017,7 @@
         {
           "text": "Viswanathan, J.; Grossmann, I. E. (1993). Optimal feed locations and number of trays for distillation columns with multiple feeds. Industrial & Engineering Chemistry Research 32(11), 2942–2949.",
           "doi": "10.1021/ie00023a069",
-          "note": "Optimal feed tray and number of trays posed as a mixed-integer programme. Cited by title only: its text was not read for this page.",
+          "note": "Optimal feed tray and number of trays posed as a mixed-integer program. Cited by title only: its text was not read for this page.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ie00023a069: title, container, volume 32, issue 11, pages 2942-2949 and year 1993 matched (column-network EduTool, C560); bibliographic record only, the paper's text was not read",
@@ -5232,7 +5232,7 @@
       "references": [
         {
           "text": "Smith, W. R.; Missen, R. W. (1982). Chemical Reaction Equilibrium Analysis: Theory and Algorithms. Wiley. ISBN 0-471-09347-5.",
-          "note": "The stoichiometric formulation (equilibrium along declared reactions) and the nonstoichiometric one (Gibbs minimisation under element balances), and the number of independent reactions R = N - rank A.",
+          "note": "The stoichiometric formulation (equilibrium along declared reactions) and the nonstoichiometric one (Gibbs minimization under element balances), and the number of independent reactions R = N - rank A.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 0471093475: authors, title, Wiley, 1982 (C259 thermodynamics-and-reaction audit)",
@@ -5455,7 +5455,7 @@
         },
         {
           "text": "Ambrose, D.; Walton, J. (1989). Vapour pressures up to their critical temperatures of normal alkanes and 1-alkanols. Pure Appl. Chem. 61(8), 1395-1403. doi:10.1351/pac198961081395",
-          "note": "The corresponding-states vapour-pressure relation the engine evaluates when a record carries no correlation.",
+          "note": "The corresponding-states vapor-pressure relation the engine evaluates when a record carries no correlation.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1351/pac198961081395: authors, title, journal, volume, pages and year match",
@@ -5468,7 +5468,7 @@
       "references": [
         {
           "text": "Ambrose, D.; Walton, J. (1989). Vapour pressures up to their critical temperatures of normal alkanes and 1-alkanols. Pure Appl. Chem. 61(8), 1395-1403. doi:10.1351/pac198961081395",
-          "note": "The corresponding-states vapour-pressure relation the engine evaluates when a record carries no correlation.",
+          "note": "The corresponding-states vapor-pressure relation the engine evaluates when a record carries no correlation.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1351/pac198961081395: authors, title, journal, volume, pages and year match",
@@ -6912,7 +6912,7 @@
         },
         {
           "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
-          "note": "Textbook treatment of the vapour-liquid-liquid equilibrium of a binary with a miscibility gap (the three-phase temperature at fixed pressure); cited as the place to read further, not as the source of any number of the page.",
+          "note": "Textbook treatment of the vapor-liquid-liquid equilibrium of a binary with a miscibility gap (the three-phase temperature at fixed pressure); cited as the place to read further, not as the source of any number of the page.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to steam-distillation, C674, 2026-12-20: the record is what was checked; the text was not re-read for this chapter)",

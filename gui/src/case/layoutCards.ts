@@ -85,7 +85,7 @@ export function itemCard(solid: SceneSolid, facts?: LayoutFacts | null): Card {
     if (f.assumed.length > 0) notes.push(`Defaults the sizer assumed: ${f.assumed.join(", ")}.`);
     if (f.basis) notes.push(`Basis: ${f.basis.length > 220 ? `${f.basis.slice(0, 220)}...` : f.basis}`);
   } else if (notModelled(solid, facts)) {
-    notes.push("Not modelled: the case declares this item and the layout places it, "
+    notes.push("Not modeled: the case declares this item and the layout places it, "
       + "but the engine did not size it (no design sheet).");
   } else if (!facts) {
     notes.push("The sheet and the cost are shown when the view is opened from a run in the app.");
@@ -125,5 +125,5 @@ export function pipeCard(pipe: ScenePipe, facts?: LayoutFacts | null): Card {
   }
   return { key: pipe.id, title: pipe.branch ? `${pipe.stream} → ${pipe.branch}` : pipe.stream,
            subtitle: pipe.branch ? "branch of a header" : "stream", rows,
-           notes: ["The line's flow speed is not published by the engine: the moving particles are stylised."] };
+           notes: ["The line's flow speed is not published by the engine: the moving particles are stylized."] };
 }

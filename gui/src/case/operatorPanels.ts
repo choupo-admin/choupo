@@ -80,7 +80,7 @@ export const PANEL_VARIANTS: readonly PanelVariant[] = [
   {
     id: "base", label: "As designed",
     story: "The rig as the case declares it: 3.5 A on the rectifier, a current efficiency of 0.9, a 0.1 mol/kg diluate.",
-    answer: "The batch runs normally until about 1600 s, when the current passes the limiting current: from then on the extra current splits water instead of moving salt, and the demineralisation parts from Faraday's straight line.",
+    answer: "The batch runs normally until about 1600 s, when the current passes the limiting current: from then on the extra current splits water instead of moving salt, and the demineralization parts from Faraday's straight line.",
     overrides: [],
     expect: { I_A: 3.5, xi_eff: 0.9, n_Na: 5e-4 },
   },
@@ -94,7 +94,7 @@ export const PANEL_VARIANTS: readonly PanelVariant[] = [
   {
     id: "lowEfficiency", label: "Current efficiency lower",
     story: "The current efficiency is 0.6 instead of 0.9 -- what an operator sees when the membranes pass less salt per coulomb than they should.",
-    answer: "Nothing alarms.  The batch is simply slower: the diluate conductivity falls less, the limiting current is never reached in 2000 s, and the batch ends short of the product.  The ideal line on the demineralisation trend is computed with the same efficiency, so it moves with the fault and does not show it.",
+    answer: "Nothing alarms.  The batch is simply slower: the diluate conductivity falls less, the limiting current is never reached in 2000 s, and the batch ends short of the product.  The ideal line on the demineralization trend is computed with the same efficiency, so it moves with the fault and does not show it.",
     overrides: [{ file: FS, key: "xi", value: 0.6, unit: "" }],
     expect: { I_A: 3.5, xi_eff: 0.6, n_Na: 5e-4 },
   },
@@ -222,7 +222,7 @@ const E_DILUATE: PanelElementSpec = {
   reason: "the diluate is the product; its conductivity says how far the batch has got",
 };
 const E_DEMIN: PanelElementSpec = {
-  name: "demineralisation", title: "Demineralisation, actual against ideal at I(0)", kind: "trend",
+  name: "demineralisation", title: "Demineralisation, actual against ideal at I(0)", kind: "trend",   // as written in the case's panelDict
   cv: "deminActual", ref: "deminIdeal", range: { min: "0", max: "1" }, unitNote: "fraction", cvUnit: "-",
   place: { column: 1, row: 5, width: 8, height: 4 },
   reason: "the unit publishes the straight line beside the run; their parting is the over-limiting regime",

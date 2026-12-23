@@ -68,7 +68,7 @@ export const PLOT_TYPES: PlotType[] = [
   { id: "scan",  label: "Property vs T/P", min: 1, max: 99, vle: false, why: "pick at least one component" },
   // Pure-compound P-T phase diagram: saturation curve to the critical point.
   { id: "phase", label: "Pure phase diagram (P-T)", min: 1, max: 1, vle: true,
-    why: "needs exactly 1 VLE-able component (Tc + vapour pressure)" },
+    why: "needs exactly 1 VLE-able component (Tc + vapor pressure)" },
   { id: "txy",   label: "Binary boiling envelope (T-x-y)", min: 2, max: 2, vle: true, why: "needs exactly 2 VLE-able components" },
   //  The classical equilibrium curve: y*(x) against the y = x diagonal at
   //  fixed P.  THE SAME ENGINE RUN as the T-x-y (binaryVleSpec) read the other

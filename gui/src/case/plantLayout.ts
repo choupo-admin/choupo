@@ -509,7 +509,7 @@ export function phaseOf(vf: number | undefined): Phase {
  *  together with the particle shape. */
 export const PHASE_WORDS: Record<Phase, string> = {
   liquid: "liquid (vf = 0)",
-  vapour: "vapour (vf = 1)",
+  vapour: "vapor (vf = 1)",
   twoPhase: "two-phase (0 < vf < 1)",
   unknown: "phase not published",
 };
@@ -548,7 +548,7 @@ export function particleSpeed(massFlow: number | null | undefined): number {
 /** The words the legend prints for the speed rule (one home). */
 export const SPEED_RULE =
   "particle speed = 1.2 + 2.4·log10(1 + ṁ / (kg/s)) m/s, and tube thickness grows with ṁ"
-  + " the same way -- stylised, monotone in the mass flow, not the fluid's velocity";
+  + " the same way -- stylized, monotone in the mass flow, not the fluid's velocity";
 
 /** Drawing radius (m) of a pipe's tube, monotone in the mass flow. */
 export function tubeRadius(massFlow: number | null | undefined): number {
@@ -1249,7 +1249,7 @@ function roadsOf(layout: PlantLayout): SceneRoad[] {
       points: r.centreline.map(([x, y]) => toThree(x, y, 0)),
       freeStart: free(sx, sy), freeEnd: free(ex, ey),
       disconnected: !r.fromEntrance, length: r.length, oneWay: !!r.oneWay,
-      tooltip: [`road ${r.road}`, `${fmt(r.width)} m wide · ${fmt(r.length)} m of centre line`
+      tooltip: [`road ${r.road}`, `${fmt(r.width)} m wide · ${fmt(r.length)} m of center line`
         + " (the engine's length)"
         + (r.oneWay ? " · ONE-WAY, in the order of its waypoints" : "")
         + (r.cornerRadiusDeclared ? ` · corners of ${fmt(r.cornerRadius ?? 0)} m radius` : ""),

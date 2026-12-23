@@ -30,7 +30,7 @@ License
   reaches the screen (string literals, template literals, JSX text) and
   leaves identifiers, keys, paths, case names, code marks, formulas and
   citations alone.  A new finding is fixed by
-      npx vite-node tests/usSpellingKit.ts -- --write src/ui
+      npx vite-node tests/usSpellingKit.ts -- --write src
 \*---------------------------------------------------------------------------*/
 
 import { describe, expect, it } from "vitest";
@@ -72,8 +72,31 @@ describe("one spelling in the text a reader sees", () => {
       expect(out, kept).toContain(kept);
   });
 
-  it("no source under src/ui shows a British form to the reader", () => {
-    const root = resolve(__dirname, "..", "src", "ui");
+  it("one word that closes a sentence, or is joined to it by +, is prose; one word alone is a key", () => {
+    const src = 'const a = "the larger for a " + "vapour.";\nconst b = "it is lost at a lower "\n  + "utilisation";\nconst k = pick("vapour");\n';
+    const out = rewritten(src, findings("probe.ts", src));
+    expect(out).toContain('"vapor."');
+    expect(out).toContain('+ "utilization"');
+    expect(out).toContain('pick("vapour")');
+  });
+
+  it("a word that opens a dictionary block, and a class name under its key, are the engine's", () => {
+    //  the defect of 2026-12-23: `vapour { fugacityModel idealGas; }` written by a page became `vapor { ... }`
+    //  and 36 tests that run the engine stopped on "missing sub-dictionary 'vapour'"
+    const src = 'const d = ["  liquid { activityModel NRTL; }", "    vapour  { fugacityModel idealGas; }"].join("\\n");\n'
+      + 'const e = `equilibrium { vapour { fugacityModel idealGas; } }`;\n'
+      + 'const u = { cls: "Crystalliser", label: "batch crystalliser" };\n'
+      + 'const p = "the vapour {leaves} the stage";\n';
+    const out = rewritten(src, findings("probe.ts", src));
+    expect(out).toContain('vapour  { fugacityModel idealGas; }');
+    expect(out).toContain('vapour { fugacityModel idealGas; } }');
+    expect(out).toContain('cls: "Crystalliser"');
+    expect(out).toContain('label: "batch crystallizer"');
+    expect(out).toContain('the vapor {leaves} the stage');
+  });
+
+  it("no source under src shows a British form to the reader", () => {
+    const root = resolve(__dirname, "..", "src");
     const found = sourcesUnder(root).flatMap((file) => findings(file, readFileSync(file, "utf8")));
     expect(found.slice(0, 20).map((f) => `${f.file.slice(root.length + 1)}:${f.line} ${f.from} -> ${f.to}`)).toEqual([]);
   });

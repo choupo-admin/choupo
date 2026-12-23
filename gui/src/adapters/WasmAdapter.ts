@@ -313,7 +313,7 @@ export class WasmAdapter implements SolverAdapter {
 
       const onAbort = () => {
         cancelled = true;
-        emit("\n[user] cancelled — terminating solver");
+        emit("\n[user] canceled — terminating solver");
         settle("error");
       };
 

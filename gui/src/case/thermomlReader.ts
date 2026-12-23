@@ -660,7 +660,7 @@ export function readBubbleP(root: XmlNode, pom: XmlNode, doi: string, multi = fa
   if (!liq.length) {
     if (compVars.length)
       throw new BubbleRefusal("REPORTS y BUT NO x: the only composition variable is "
-        + "the vapour (Gas) mole fraction; a bubble-pressure "
+        + "the vapour (Gas) mole fraction; a bubble-pressure "   // as written in bin/choupo-thermoml
         + "pair fit needs the liquid composition.");
     throw new BubbleRefusal("no liquid mole fraction among the variables.");
   }
@@ -676,7 +676,7 @@ export function readBubbleP(root: XmlNode, pom: XmlNode, doi: string, multi = fa
   const tvars = [...kinds.entries()].filter(([, k]) => k[0] === "temperature").map(([n]) => n);
   const others = [...kinds.entries()].filter(([, k]) => k[0] !== "composition" && k[0] !== "temperature");
   if (others.length)
-    throw new BubbleRefusal("an unrecognised variable is declared; this reader "
+    throw new BubbleRefusal("an unrecognised variable is declared; this reader "   // as written in bin/choupo-thermoml
       + "takes only the liquid composition and the temperature.");
   const lastUnit = (u: string): string => pyStrip(u.split(",").pop() ?? "").toLowerCase();
   let Tconst: number | null = null;
@@ -789,7 +789,7 @@ export function readThermoML(text: string, opts: { multiIsotherm?: boolean } = {
     throw new ThermoMLRefusal("this is the 'v5' dialect.  The bubble-point reader is "
       + "written against the published archive dialect only.");
   if (root.tag !== "DataReport")
-    throw new ThermoMLRefusal(`unrecognised ThermoML root element <${root.tag}>; the `
+    throw new ThermoMLRefusal(`unrecognised ThermoML root element <${root.tag}>; the `   // as written in bin/choupo-thermoml
       + "published archive dialect has <DataReport>.");
   const doi = findText(root, "sDOI");
   const blocks = findAll(root, "PureOrMixtureData").map((pom, index): ThermoMLBlock => ({

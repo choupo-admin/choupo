@@ -307,7 +307,7 @@ P^{\mathrm{sat}}\,(v_{V} - v_{L}) = \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v
         unit: "-" },
       { sym: "u_{s}", means: "The reduced volume of the named phase's spinodal at "
           + "this temperature: the smaller solution for a liquid, the larger for a "
-          + "vapour.", unit: "-" },
+          + "vapor.", unit: "-" },
     ],
     note: "Which phase is present at given conditions is decided by the caller of the "
       + "equation of state (a flash, a stability test), never by the root picker.",

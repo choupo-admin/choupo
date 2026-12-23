@@ -534,7 +534,7 @@ export const SYNTHETIC: readonly SyntheticSpec[] = [
     cFrom: 0.01, cTo: 100, n: 12, sigma: 0.05, seed: 20261112,
   },
   {
-    id: "resin", label: "Metal ion on a chelating resin (synthetic, strongly favourable Langmuir)",
+    id: "resin", label: "Metal ion on a chelating resin (synthetic, strongly favorable Langmuir)",
     story: "Shaped like the uptake of a metal ion by a selective resin: a steep rise at low "
       + "concentration and a clear plateau.",
     model: "langmuir", params: [1.8, 0.15], cU: "mmol/L", qU: "mmol/g",
