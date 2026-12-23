@@ -506,7 +506,7 @@ export const UNIT_CLASS: { readonly [type: string]: string } = {
   convectiveDryer: "ConvectiveDryer",
   evaporativeDryer: "EvaporativeDryer",
   coolingTower: "CoolingTower",
-  crystalliser: "Crystallizer",
+  crystalliser: "Crystalliser",   // as written in the class list above: a class name, not a label
   compressor: "Compressor",
   turbine: "Turbine",
   pump: "Pump",
