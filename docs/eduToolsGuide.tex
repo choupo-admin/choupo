@@ -1302,8 +1302,8 @@ and the reversible bound of a heat-driven refrigerator from three temperatures (
 engine run of \code{steady/power/heatPump02\_water\_vacuum\_cycle} (water as the refrigerant between 5 and 40 degrees Celsius, under vacuum) gives the cold, the compressor's kilowatts, and,
 on a separate line, the watts a pump takes to lift the same mass of liquid across the same two pressures: the idea absorption is built on.
 The bound is drawn as a Carnot engine that drives a Carnot refrigerator, arrow widths to scale, and as a plot with its three temperatures as controls; the pump and the compressor as two volumes and two works, each pair on one scale.
-The absorption machine is a drawing with a box that quotes the two catalogue records of its working
-pairs (lithium bromide as a 25~$^\circ$C Pitzer pair, ammonia as a dilute Henry constant) and says why the engine calculates no number of one; the one heat ratio shown is a typical value quoted from DOE/EE-1608, Table~2, and a test holds that none appears without a reference id.  The steam jet reads the Laval chapter's own ejector function at its motive
+The absorption machine is a drawing with a box that quotes the catalogue records of its working
+pairs (the formulation of lithium bromide in water, ammonia as a dilute Henry constant) and says what the engine can calculate of one; the one heat ratio shown is a typical value quoted from DOE/EE-1608, Table~2, and a test holds that none appears without a reference id.  The steam jet reads the Laval chapter's own ejector function at its motive
 steam; the heat ratio built on it is marked mixed origin and carries the dry-perfect-gas bias; the ejector is drawn in section over its pressure and velocity, profiles that are qualitative and carry no scale.  The last figure draws, for one unit of cold, what each machine is paid and the heat the cooling water receives.  A table sets the three machines side by side, a quiz of four and three problems with worked solutions close the page.
 Rows are marked engine, page, reference or assumption.  The live path runs on the WebAssembly engine; the tests read a recorded native run.
 Theory: Theory Guide, \emph{Cold from heat: the reversible bound, the pump against the compressor and the steam jet} (\theorydest{sec:cold-from-heat}).
@@ -2487,12 +2487,12 @@ $K_\mathrm{sp}(T)$ is anchored on the measured binary instead of the catalogue's
 \subsection*{Electrolyte activity models: the node of five chapters \quad(node \code{electrolyte-model-choice})}\label{sec:edu-electrolyte-model-choice}
 The node answers one question in five chapters read in order: which activity model a solution needs, where each model holds, and how wrong
 it is outside its data.  Chapter~1, \emph{The isopiestic method} (\code{tool=isopiestic-method}), asks where a measured activity coefficient comes from.  Chapter~2, \emph{Equations and the 25~\textdegree C tables} (\code{tool=electrolyte-models}), asks what each model
-adds to the limiting law.  Chapter~3, \emph{Two tracks on one solution: Pitzer and eNRTL} (\code{tool=electrolyte-side-by-side}), sets the two tracks of the engine
+adds to the limiting law.  Chapter~3, \emph{Pitzer and eNRTL on one solution} (\code{tool=electrolyte-side-by-side}), states what each model of the engine is for, sets two of them
 beside measurement and shows where they part.  Chapter~4, \emph{Parameter sets and solubility} (\code{tool=electrolyte-parameter-sets}), asks why the activity coefficients, the ion
 pairs and the solubility constant are one set.  Chapter~5, \emph{Temperature} (\code{tool=electrolyte-temperature}), asks where a model's
 temperature dependence comes from, and shows that a model is precise where its data are.  A number shown in
 more than one chapter (the Pitzer coefficient, the differences between families, the solubility of the shipped gypsum set, the pair counts of
-the catalogue, the mean deviations of the two tracks) comes from one source and is held equal by a test.  Helgeson's B-dot model
+the catalogue, the mean deviations of Pitzer and eNRTL) comes from one source and is held equal by a test.  Helgeson's B-dot model
 for high temperature is named in chapter~5 and not built.
 
 \subsection*{The isopiestic method: where electrolyte data come from \quad(\code{tool=isopiestic-method})}\label{sec:edu-isopiestic-method}
@@ -2509,10 +2509,9 @@ The Debye--H\"uckel limiting law is derived and set beside Davies, Pitzer and eN
 25~\textdegree C.  Each model is run by \code{choupoProps} (Pitzer and eNRTL through the package a unit declares, Davies through the
 speciation solver) and compared with the critically evaluated tables of Hamer and Wu, Goldberg and Nuttall, and Goldberg; the in-sample
 comparisons are marked.  Davies' and Pitzer's equations are also evaluated by hand from the catalogue record, beside the engine.  The
-deviation becomes an osmotic pressure.  The choice is between two tracks: waters near 25~\textdegree C (scaling, osmotic pressure, pH) on
-Pitzer, with Davies as the dilute end, and the broad spectrum (another solvent, one concentrated salt, heats, other temperatures) on eNRTL, whose
-records hold at 298.15\,K today.  Volatile weak electrolytes take Edwards--Pitzer, and a concentrated mixture such as LiBr--water or NaOH--water a
-formulation of its own, which today a case names.  A pair the catalogue lacks (MgSO$_4$ under eNRTL) is shown refused by name.  Eight problems, three of them numerical.
+deviation becomes an osmotic pressure.  The choice follows from what the solution is for: waters near 25~\textdegree C (scaling, osmotic pressure, pH) take
+Pitzer, with Davies as the dilute end; mixed solvents and amine solutions that absorb CO$_2$ take eNRTL; volatile weak electrolytes in water take Edwards--Pitzer; LiBr--water and
+NaOH--water take formulations of their own, the first found by the engine from the components and the second named by the case.  A single salt in water outside these uses is decided by its record.  A pair the catalogue lacks (MgSO$_4$ under eNRTL) is shown refused by name.  Eight problems, three of them numerical.
 \declaredanchor{ch:electrolytes}
 
 \subsection*{Parameter sets and solubility \quad(\code{tool=electrolyte-parameter-sets})}\label{sec:edu-electrolyte-parameter-sets}
@@ -2528,7 +2527,7 @@ solubility is the page's one subtraction, the total offered less the amount the 
 quoted under the bars (the pair record that declares no complexes, the complexes left out, the constant the saturation index is on, Davies's
 trust note), the declarations of the sulfate records and the two constants of gypsum are read from the catalogue files as text, and a section
 states that no measured solubility of gypsum is in the tree (backlog C712), so that the curves are judged on what logic proves and not on a
-measurement; the set is the closed one for waters near 25~\textdegree C, and a case that needs other parameters refits them to its own data and carries the
+measurement; the set is the fixed one for waters near 25~\textdegree C, and a case that needs other parameters refits them to its own data and carries the
 records.  Two open problems close the chapter, each on a NaCl molality (1.5 and 5 mol/kg) that appears nowhere else on the page, with the worked
 solution apart from the statement; their numbers are held by a test against the recorded native runs.
 \declaredanchor{sec:pitzer-set-complexes}
@@ -2544,8 +2543,8 @@ their data.  The one measured anchor of the temperature chapter: three \code{ion
 (1975, Table V) from measured heats of dilution.  The record is fitted at 25~\textdegree C, and its deviation grows with temperature because it carries
 linear slopes; it declares no span (backlog item C711), so the engine takes a default window of 0 to 300~\textdegree C and prints no sentence.  A pair used outside
 its window: the activity coefficient of one salt over temperature, the part beyond the declared span shaded, with the engine's own validity
-sentence and the molality up to which the slopes of the record were fitted.  One paragraph puts the same question to the broad-spectrum track: the eNRTL
-records of the standards hold at 25~\textdegree C today, and the reach in temperature comes with records fitted in temperature.
+sentence and the molality up to which the slopes of the record were fitted.  One paragraph states that the single-salt eNRTL records of the
+standards hold at 25~\textdegree C.
 Gypsum and anhydrite from 10 to 150~\textdegree C on Pitzer-HMW, where the change of stable solid between 40 and 60~\textdegree C and the fall of
 solubility come from the constants $K(T)$ of the two solids while the engine states that the Ca--SO$_4$ coefficients stay at their
 25~\textdegree C values; the solubility is the page's arithmetic, the total minus the precipitated amount.  Two open problems close the chapter,
@@ -2554,17 +2553,17 @@ the recorded native runs.  The limits are stated: three molalities per temperatu
 tree, the figures of the activity coefficient stop at 100~\textdegree C (Helgeson's extended Debye--H\"uckel equation is the usual choice above), and the gypsum result is an equilibrium ceiling.
 \declaredanchor{sec:pitzer-temperature-forms}
 
-\subsection*{Two tracks on one solution: Pitzer and eNRTL \quad(\code{tool=electrolyte-side-by-side})}\label{sec:edu-electrolyte-side-by-side}
-The third chapter of the node \emph{Electrolyte activity models}, a handbook chapter in five sections with a live engine, sets the two electrolyte tracks of the engine beside each other at 25~\textdegree C.  Pitzer serves waters
-near 25~\textdegree C with many ions; eNRTL serves concentrated solutions, other solvents and heats, and is the track that grows with the data.  One \code{choupoProps} run per salt (NaCl, KCl, CaCl$_2$, Na$_2$SO$_4$) holds
+\subsection*{Pitzer and eNRTL on one solution \quad(\code{tool=electrolyte-side-by-side})}\label{sec:edu-electrolyte-side-by-side}
+The third chapter of the node \emph{Electrolyte activity models}, a handbook chapter in five sections with a live engine, states what each electrolyte model is for and sets Pitzer and eNRTL beside each other at 25~\textdegree C, on
+a single salt in water, where their uses overlap.  Pitzer serves waters near 25~\textdegree C; eNRTL serves mixed solvents and amine gas treating.  One \code{choupoProps} run per salt (NaCl, KCl, CaCl$_2$, Na$_2$SO$_4$) holds
 \code{ionActivity} with \code{pitzerHMW}, \code{electrolyteActivity} on an eNRTL package, both on one grid to 6~mol/kg, and \code{electrolyteFit} of both models to the evaluated table of the salt (Hamer and Wu; Goldberg and Nuttall;
-Goldberg) with every fourth row kept aside.  The one control is the salt.  The page shows both coefficients and their deviations from every measured row, the mean deviation of each track for the four salts, the difference of the tracks
+Goldberg) with every fourth row kept aside.  The one control is the salt.  The page shows both coefficients and their deviations from every measured row, the mean deviation of each model for the four salts, the difference of the two
 inside and beyond the measured rows with the range that each eNRTL record declares, and, for CaCl$_2$ beyond the last fitted row, the isopiestic weighings of Stokes, which follow Pitzer.  A table lists the rows that both models miss on the
 same side by more than they differ: agreement of two models is no proof of accuracy.  The refit is shown beside the catalogue records on the rows kept aside, and separates the error that came from other data from the error of the equation.
 The last section states what the enthalpy of a speciated package still omits.  Four problems with solutions, on states that appear nowhere else on the page.  Limits stated: one salt at a time, one temperature, records used beyond their
 molality range, the last digit of the tables, and records fitted to the rows they are compared with.  The page states that the correlations of Bromley and Meissner were withdrawn and that old links to their chapter open it.
-Theory: Theory Guide, \emph{The two electrolyte tracks: Pitzer and eNRTL on one solution} (\theorydest{sec:electrolyte-two-tracks}).
-\declaredanchor{sec:electrolyte-two-tracks}
+Theory: Theory Guide, \emph{Pitzer and eNRTL on one solution} (\theorydest{sec:electrolyte-pitzer-enrtl}).
+\declaredanchor{sec:electrolyte-pitzer-enrtl}
 
 \subsection{Residue curve maps: azeotropic and extractive distillation}\label{sec:edu-residue-curves}
 The residue curve map of a three-component mixture, written as a handbook chapter with a live engine.

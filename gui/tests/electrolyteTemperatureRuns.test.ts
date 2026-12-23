@@ -66,7 +66,7 @@ describe("electrolyte-temperature: the runs the page starts on open", () => {
       const r = runNativeProps(windowCaseFiles(s));
       ok(r);
       for (const c of WINDOW_T_C) for (const m of [0.5, 1, 2, 2.5, 3])
-        expect(windowGamma(r.run, c, "pitzerHMW", m), `${c} C, ${m} mol/kg`).toBeGreaterThan(0);
+        expect(windowGamma(r.run, c, m), `${c} C, ${m} mol/kg`).toBeGreaterThan(0);
       rec.window[s.id] = r.run;
     }, 120_000);
 
@@ -135,7 +135,7 @@ describe("electrolyte-temperature: the recorded fixture is what the engine answe
     }
     for (const s of WINDOW_SALTS) {
       const w = runNativeProps(windowCaseFiles(s)).run;
-      expect(windowGamma(fx.window[s.id]!, 80, "pitzerHMW", 2)).toBeCloseTo(windowGamma(w, 80, "pitzerHMW", 2), 8);
+      expect(windowGamma(fx.window[s.id]!, 80, 2)).toBeCloseTo(windowGamma(w, 80, 2), 8);
     }
     for (const [id, tc] of POINTS) {
       const p = runNativeProps(windowPointFiles(salt(id), tc)).run;

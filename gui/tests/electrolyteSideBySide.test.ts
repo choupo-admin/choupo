@@ -14,7 +14,7 @@
 
 
 /*---------------------------------------------------------------------------*\
-  The chapter `electrolyte-side-by-side` (C1047, the two tracks): its place in
+  The chapter `electrolyte-side-by-side` (C1047, Pitzer and eNRTL): its place in
   the tree, the source lines it cites, the text, every table read from its
   cells against the recorded runs and the measured rows, the statements of the
   prose that depend on a run, and the worked problems.
@@ -30,8 +30,8 @@ import { describe, expect, it } from "vitest";
 
 import { diffPct } from "../src/case/electrolyteSection.js";
 import {
-  LAST_CACL2, RECORD_COUNT, SALT_NAME, SBS_SALTS, SHOWN_M, TRACKS, WEIGHED, WEIGHED_PROBLEM, WEIGHED_SHOWN, atEnd, curveOf, diagnosticOf, enrtlWindow, fitOp,
-  fitValue, heldOutMax, largestInside, lastRow, pitzerOp, saltOf, sharedMisses, tableOf, trackDeviation, trackDifference, tracksCaseFiles, valueAt, weighedAt,
+  LAST_CACL2, RECORD_COUNT, SALT_NAME, SBS_SALTS, SHOWN_M, PAIR_MODELS, WEIGHED, WEIGHED_PROBLEM, WEIGHED_SHOWN, atEnd, curveOf, diagnosticOf, enrtlWindow, fitOp,
+  fitValue, heldOutMax, largestInside, lastRow, pitzerOp, saltOf, sharedMisses, tableOf, modelDeviation, modelDifference, bothModelsCaseFiles, valueAt, weighedAt,
 } from "../src/ui/methods/electrolyteSideBySideData.js";
 import { SBS_CITATIONS, SBS_LIMITS, SBS_OPENING, SBS_PROBLEMS, SBS_STEPS } from "../src/ui/methods/electrolyteSideBySideLesson.js";
 import { ElectrolyteSideBySideTool, SBS_DEFAULT_SALT, fx, problemSolution, signed, type SbsRuns } from "../src/ui/methods/ElectrolyteSideBySideTool.js";
@@ -62,7 +62,7 @@ describe("electrolyte-side-by-side: its place in the tree", () => {
     expect(treeIndex().chaptersUnder(node).map((c) => c.tool)).toContain("electrolyte-side-by-side");
     const t = METHOD_TOOLS.find((x) => x.id === "electrolyte-side-by-side")!;
     expect(t.status).toBe("live");
-    expect(t.theory).toBe("sec:electrolyte-two-tracks");
+    expect(t.theory).toBe("sec:electrolyte-pitzer-enrtl");
     expect(readFileSync(join(REPO, "docs/theoryGuide.tex"), "utf-8")).toContain(`\\label{${t.theory}}`);
     expect(readFileSync(join(REPO, "docs/eduToolsGuide.tex"), "utf-8")).toContain(`\\theorydest{${t.theory}}`);
   });
@@ -86,6 +86,14 @@ describe("electrolyte-side-by-side: the text", () => {
     expect(new Set(t).size).toBe(t.length);
     for (const s of [...EM_STEPS, ...ISOP_STEPS]) expect(t).not.toContain(s.title);
   });
+  it("gives eNRTL its own work and promises no model", () => {
+    expect(SBS_STEPS[0]!.body).toMatch(/second solvent[\s\S]*eNRTL[\s\S]*amine/);
+    expect(prose).not.toMatch(/\btracks?\b|broad|will be|planned|in future/i);
+  });
+  it("the formulation of LiBr-water is found by the engine, that of NaOH-water is named by its case", () => {
+    expect(readFileSync(join(REPO, "data/standards/parameters/solution/LiBr-water.dat"), "utf-8")).toMatch(/dedicatedFormulation\s*\{/);
+    expect(readFileSync(join(REPO, "data/standards/parameters/solution/NaOH-water.dat"), "utf-8")).not.toMatch(/^dedicatedFormulation/m);
+  });
   it("names the two withdrawn correlations once, in the opening, and quotes no number of a run", () => {
     expect(SBS_OPENING.match(/Bromley|Meissner/g)).toHaveLength(2);
     expect(prose.replace(SBS_OPENING, "")).not.toMatch(/Bromley|Meissner/);
@@ -94,7 +102,7 @@ describe("electrolyte-side-by-side: the text", () => {
   it("speaks of the speciated package where it states the omitted heat, and runs 25 °C only", () => {
     expect(SBS_STEPS[4]!.body).toContain("A speciated package");
     for (const s of SBS_SALTS) {
-      const t = [...tracksCaseFiles(s)["system/propsDict"]!.matchAll(/temperature ([\d.]+);/g)].map((m) => m[1]);
+      const t = [...bothModelsCaseFiles(s)["system/propsDict"]!.matchAll(/temperature ([\d.]+);/g)].map((m) => m[1]);
       expect(t.length).toBeGreaterThan(0);
       expect(new Set(t)).toEqual(new Set(["298.15"]));
     }
@@ -103,10 +111,12 @@ describe("electrolyte-side-by-side: the text", () => {
 
 describe("electrolyte-side-by-side: the numbers of the page", () => {
   it("the counts are the catalogue's, one value with the count of the temperature chapter's data", () => {
-    const rows = rowsOf("track");
+    const rows = rowsOf("role");
     expect(rows[0]![2]).toBe(`${RECORD_COUNT.pitzer} pairs of ions`);
     expect(rows[1]![2]).toContain(`${RECORD_COUNT.enrtl} salts`);
     expect(RECORD_COUNT.pitzer).toBe(pitzerPairCounts().total);
+    expect(rows).toHaveLength(5);
+    expect(rows[3]![3]).toBe("273 to 500 K, to 75 % LiBr by mass; the run stops outside");
   });
   it("the value table holds the measured rows and the engine's values", () => {
     const s = saltOf(SBS_DEFAULT_SALT), rows = rowsOf("value");
@@ -119,17 +129,17 @@ describe("electrolyte-side-by-side: the numbers of the page", () => {
   it("every measured row of every salt is a point of the grid, and the page's mean is the one the engine prints for Pitzer", () => {
     const rows = rowsOf("aad");
     SBS_SALTS.forEach((s, i) => {
-      const run = runOf(s.id), p = trackDeviation(run, s, "pitzer", "gamma")!, q = trackDeviation(run, s, "pitzer", "phi")!;
+      const run = runOf(s.id), p = modelDeviation(run, s, "pitzer", "gamma")!, q = modelDeviation(run, s, "pitzer", "phi")!;
       expect(p.n, s.id).toBe(tableOf(s).rows.length);
       expect(p.aadPct).toBeCloseTo(diagnosticOf(run, pitzerOp(s), "gamma_AAD_pct"), 6);
       expect(q.aadPct).toBeCloseTo(diagnosticOf(run, pitzerOp(s), "phi_AAD_pct"), 6);
       expect(rows[i]![0]).toBe(SALT_NAME[s.id]);
-      expect(rows[i]!.slice(3)).toEqual([p, trackDeviation(run, s, "enrtl", "gamma")!, q, trackDeviation(run, s, "enrtl", "phi")!].map((d) => fx(d.aadPct, 2)));
+      expect(rows[i]!.slice(3)).toEqual([p, modelDeviation(run, s, "enrtl", "gamma")!, q, modelDeviation(run, s, "enrtl", "phi")!].map((d) => fx(d.aadPct, 2)));
     });
   });
   it("what the prose says of the deviations holds: Pitzer closer for the chlorides, eNRTL for sodium sulfate, in both coefficients", () => {
     for (const s of SBS_SALTS) for (const w of ["gamma", "phi"] as const) {
-      const d = trackDeviation(runOf(s.id), s, "enrtl", w)!.aadPct - trackDeviation(runOf(s.id), s, "pitzer", w)!.aadPct;
+      const d = modelDeviation(runOf(s.id), s, "enrtl", w)!.aadPct - modelDeviation(runOf(s.id), s, "pitzer", w)!.aadPct;
       expect(Math.sign(d), `${s.id} ${w}`).toBe(s.id === "Na2SO4" ? -1 : 1);
     }
   });
@@ -143,7 +153,7 @@ describe("electrolyte-side-by-side: the numbers of the page", () => {
     expect(Math.abs(atEnd(runOf("CaCl2"), saltOf("CaCl2")))).toBeGreaterThan(50);
     expect(enrtlWindow(saltOf("CaCl2"))!.hi).toBe(LAST_CACL2);
     //  sodium sulfate: the difference changes sign once, beyond the last measured row
-    const s = saltOf("Na2SO4"), d = trackDifference(runOf(s.id), s), cross = d.filter(([, v], k) => k > 0 && v * d[k - 1]![1] < 0).map(([m]) => m);
+    const s = saltOf("Na2SO4"), d = modelDifference(runOf(s.id), s), cross = d.filter(([, v], k) => k > 0 && v * d[k - 1]![1] < 0).map(([m]) => m);
     expect(cross).toHaveLength(1);
     expect(cross[0]!).toBeGreaterThan(lastRow(s));
   });
@@ -180,11 +190,11 @@ describe("electrolyte-side-by-side: the refit", () => {
   it("the table is the engine's fit beside the catalogue record on the same rows", () => {
     const s = saltOf(SBS_DEFAULT_SALT), run = runOf(s.id), rows = rowsOf("refit");
     expect(rows.length).toBe(4);
-    TRACKS.forEach((t, k) => {
-      expect(rows[2 * k]!.slice(1)).toEqual([fx(trackDeviation(run, s, t, "gamma", true)!.aadPct, 2), fx(trackDeviation(run, s, t, "phi", true)!.aadPct, 2), fx(heldOutMax(run, s, t), 2)]);
+    PAIR_MODELS.forEach((t, k) => {
+      expect(rows[2 * k]!.slice(1)).toEqual([fx(modelDeviation(run, s, t, "gamma", true)!.aadPct, 2), fx(modelDeviation(run, s, t, "phi", true)!.aadPct, 2), fx(heldOutMax(run, s, t), 2)]);
       expect(rows[2 * k + 1]!.slice(1)).toEqual(["heldOut_gamma_AAD_pct", "heldOut_phi_AAD_pct", "heldOut_max_pct"].map((q) => fx(fitValue(run, s, t, q), 2)));
     });
-    expect(trackDeviation(run, s, "pitzer", "gamma", true)!.n).toBe(fitValue(run, s, "pitzer", "nHeldOut"));
+    expect(modelDeviation(run, s, "pitzer", "gamma", true)!.n).toBe(fitValue(run, s, "pitzer", "nHeldOut"));
   });
   it("the NaCl fits are those of electrolyteFit01_nacl, row by row of its expected file", () => {
     const raw = readFileSync(join(REPO, "tutorials/props/electrolyte/electrolyteFit01_nacl/expected"), "utf-8"), s = saltOf("NaCl");
@@ -200,16 +210,16 @@ describe("electrolyte-side-by-side: the refit", () => {
   it("what the prose says of the refit holds", () => {
     for (const id of ["KCl", "CaCl2", "Na2SO4"]) {
       const s = saltOf(id), run = runOf(id);
-      expect(fitValue(run, s, "pitzer", "heldOut_gamma_AAD_pct"), id).toBeLessThan(0.6 * trackDeviation(run, s, "pitzer", "gamma", true)!.aadPct);
+      expect(fitValue(run, s, "pitzer", "heldOut_gamma_AAD_pct"), id).toBeLessThan(0.6 * modelDeviation(run, s, "pitzer", "gamma", true)!.aadPct);
     }
     for (const id of ["NaCl", "CaCl2"]) {
       const s = saltOf(id), run = runOf(id);
-      expect(fitValue(run, s, "enrtl", "heldOut_gamma_AAD_pct"), id).toBeGreaterThan(0.8 * trackDeviation(run, s, "enrtl", "gamma", true)!.aadPct);
+      expect(fitValue(run, s, "enrtl", "heldOut_gamma_AAD_pct"), id).toBeGreaterThan(0.8 * modelDeviation(run, s, "enrtl", "gamma", true)!.aadPct);
       expect(fitValue(run, s, "enrtl", "heldOut_gamma_AAD_pct"), id).toBeGreaterThan(1);
     }
     //  the identity the page announces: the record of these two came from this fit
     for (const id of ["CaCl2", "Na2SO4"])
-      expect(fitValue(runOf(id), saltOf(id), "enrtl", "heldOut_gamma_AAD_pct")).toBeCloseTo(trackDeviation(runOf(id), saltOf(id), "enrtl", "gamma", true)!.aadPct, 4);
+      expect(fitValue(runOf(id), saltOf(id), "enrtl", "heldOut_gamma_AAD_pct")).toBeCloseTo(modelDeviation(runOf(id), saltOf(id), "enrtl", "gamma", true)!.aadPct, 4);
   });
 });
 
@@ -226,7 +236,7 @@ describe("electrolyte-side-by-side: the worked problems", () => {
   });
   it("Problem 1: the deviations close, and that of the product is about twice that of the coefficient", () => {
     const s = saltOf("NaCl"), row = tableOf(s).rows.find((r) => r.m === 3.5)!, sol = problemSolution(SBS_PROBLEMS[0]!, runOf)!;
-    for (const t of TRACKS) {
+    for (const t of PAIR_MODELS) {
       const g = valueAt(runOf("NaCl"), s, t, 3.5)!.gamma, d = diffPct(g, row.gamma);
       expect(sol.statement).toContain(g.toFixed(4));
       expect(sol.lines[0]).toContain(`${signed(d, 2)} %`);
@@ -241,12 +251,12 @@ describe("electrolyte-side-by-side: the worked problems", () => {
   });
   it("Problem 3: both fits serve 1 %, Pitzer alone serves 0.3 %, and the rows kept aside are no worse", () => {
     const s = saltOf("KCl"), v = (t: "pitzer" | "enrtl", k: string): number => fitValue(runOf("KCl"), s, t, k);
-    for (const t of TRACKS) expect(v(t, "heldOut_max_pct")).toBeLessThanOrEqual(v(t, "inSample_max_pct"));
+    for (const t of PAIR_MODELS) expect(v(t, "heldOut_max_pct")).toBeLessThanOrEqual(v(t, "inSample_max_pct"));
     expect(v("enrtl", "inSample_max_pct")).toBeLessThan(1);
     expect(v("enrtl", "inSample_max_pct")).toBeGreaterThan(0.3);
     expect(v("pitzer", "inSample_max_pct")).toBeLessThan(0.3);
   });
   it("every curve is drawn from the first measured row to the end of the grid", () => {
-    for (const s of SBS_SALTS) for (const t of TRACKS) expect(curveOf(runOf(s.id), s, t).at(-1)!.m).toBe(6);
+    for (const s of SBS_SALTS) for (const t of PAIR_MODELS) expect(curveOf(runOf(s.id), s, t).at(-1)!.m).toBe(6);
   });
 });

@@ -87,7 +87,7 @@ export function problemSolution(p: EtProblem, runs: { window: EsRun | null; gyps
   if (p.n === 1)
   {
     const s = salt(p.salt);
-    const g = windowGamma(runs.window, p.tc, "pitzerHMW", p.m), g25 = windowGamma(runs.window, 25, "pitzerHMW", p.m);
+    const g = windowGamma(runs.window, p.tc, p.m), g25 = windowGamma(runs.window, 25, p.m);
     const span = declaredSpanK(pairSpanNote(runs.window, pairOf(s)));
     const mSlopes = slopeMolalityMax(pairOf(s));
     if (!Number.isFinite(g) || !Number.isFinite(g25) || !span || mSlopes === null) return null;
@@ -270,10 +270,10 @@ export function ElectrolyteTemperatureTool({ runs }: { runs?: EtRuns } = {}): JS
   const winHook = winHooks[WINDOW_SALTS.indexOf(s)]!;
   const span = declaredSpanK(pairSpanNote(winRun, pairOf(s)));
   const fnWindow = functionWindowK(pairOf(s)), mSlopes = slopeMolalityMax(pairOf(s));
-  const winPts = WINDOW_T_C.map((c) => [c, windowGamma(winRun, c, "pitzerHMW", mSel)] as [number, number]).filter(([, y]) => Number.isFinite(y));
+  const winPts = WINDOW_T_C.map((c) => [c, windowGamma(winRun, c, mSel)] as [number, number]).filter(([, y]) => Number.isFinite(y));
   const wLo = winPts.length ? Math.min(...winPts.map(([, y]) => y)) : 0, wHi = winPts.length ? Math.max(...winPts.map(([, y]) => y)) : 1;
   const pad = Math.max(0.01, 0.15 * (wHi - wLo));
-  const g25 = windowGamma(winRun, 25, "pitzerHMW", mSel);
+  const g25 = windowGamma(winRun, 25, mSel);
   const pointNote = pairSpanNote(pointRun, pairOf(s));
   const windowPanel = (
     <Stack gap="sm">
@@ -309,7 +309,7 @@ export function ElectrolyteTemperatureTool({ runs }: { runs?: EtRuns } = {}): JS
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {ET_TEMPERATURE_CHOICES.map((c) => {
-              const g = windowGamma(winRun, Number(c), "pitzerHMW", mSel);
+              const g = windowGamma(winRun, Number(c), mSel);
               return (
                 <Table.Tr key={c} data-window-row={c}>
                   <Table.Td>{c}</Table.Td><Table.Td>{fmt(g, 4)}</Table.Td>

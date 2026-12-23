@@ -38,7 +38,7 @@ import type { LessonLimit, LessonStep } from "./lessonStep.js";
 
 /** The engine lines this chapter speaks about; tests/calorimetry.test.ts reads each one back. */
 export const CAL_ENGINE_SOURCES = [
-  { file: "src/thermo/ThermoPackage.cpp", line: 2499, contains: "if (!hasElectrolyte() && activity_ && activity_->calorimetricFit())",
+  { file: "src/thermo/ThermoPackage.cpp", line: 2520, contains: "if (!hasElectrolyte() && activity_ && activity_->calorimetricFit())",
     claim: "the liquid enthalpy of a molecular mixture receives the heat of mixing only when every pair is flagged as fitted to calorimetry" },
 ] as const;
 

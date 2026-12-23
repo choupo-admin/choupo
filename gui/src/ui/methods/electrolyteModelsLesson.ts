@@ -17,7 +17,7 @@
   rollout, step 6): the Debye-Hueckel limiting law every model contains, and
   what Davies, Pitzer and eNRTL add to it, each as the engine evaluates it;
   the same salt under each model against a critically evaluated table; the
-  difference as an osmotic pressure; the two tracks and the choice of a model
+  difference as an osmotic pressure; the choice of a model
   (C1047); the catalogue's pair records.
 
   Sources read for this chapter: the engine's own kernels (the files named in
@@ -70,7 +70,7 @@ export const EM_OPENING =
   + "the three beside critically evaluated activity and osmotic "
   + "coefficients of NaCl, KCl, CaCl\\(_2\\) and Na\\(_2\\)SO\\(_4\\) at 25 °C, "
   + "converts the difference into an osmotic pressure, and states which "
-  + "of two tracks a solution belongs to: waters near 25 °C on Pitzer, or the broad spectrum on eNRTL.";
+  + "model a solution calls for, by what the solution is for.";
 
 export const EM_STEPS: readonly LessonStep[] = [
   {
@@ -328,26 +328,25 @@ C^\gamma &= \tfrac{3}{2}C^\phi
   },
   {
     n: 7,
-    title: "Two tracks and the choice of a model",
-    body: "For the salts that have tables the measurements decide. For any other solution the choice "
-      + "is between two tracks.\n\n"
-      + "The first track is for waters near 25 °C: natural and process waters, membranes, scaling. The questions are the osmotic "
-      + "pressure, the solids that can form and the {@ph|pH}, with several salts at once. The model is Pitzer with mixing "
-      + "terms (pitzerHMW), whose ion coefficients and solubility constants form one set. That set is closed: it is kept as it is and "
-      + "not extended pair by pair. Its dilute end is Davies, which serves while the ionic strength stays below about 0.1 mol/kg. "
+    title: "Choice of a model by what the solution is for",
+    body: "For the salts that have tables the measurements decide. For any other solution the use of the solution decides.\n\n"
+      + "Natural and process waters near 25 °C ask for the osmotic pressure, the solids that can form and the {@ph|pH}, with several "
+      + "salts at once. The model is Pitzer with mixing terms (pitzerHMW), the most precise of the engine where it has data: water only, near 25 °C and up "
+      + "to about 6 mol/kg. Its ion coefficients and solubility constants form one set, and that set is kept as it is. Its dilute end is "
+      + "Davies, which serves while the ionic strength stays below about 0.1 mol/kg. "
       + "The threshold is the deviation of Davies on the measured tables, shown beside the selection.\n\n"
-      + "The second track is the broad spectrum: another solvent, one concentrated salt, heats of mixing, a temperature away "
-      + "from 25 °C. The model is eNRTL. It has one excess Gibbs energy, from which the activities, the solids, the heat capacity "
-      + "and the heat of mixing all follow, and it grows as data are added. Its records of today hold at 298.15 K, and the run "
-      + "announces a use outside the span of a record. The standards give starting values, and a case refits the parameters to its own data.\n\n"
-      + "Two kinds of solution stand beside the tracks. Dissolved NH\\(_3\\), CO\\(_2\\) and H\\(_2\\)S call for the "
-      + "Edwards-Pitzer model, because a neutral solute is salted out by the ions and Davies gives it a coefficient "
-      + "of exactly 1; its place in the two tracks is being settled. A concentrated mixture such as LiBr-water or "
-      + "NaOH-water calls for a formulation written for that mixture alone. The engine is to find it from the set of "
-      + "components; today a case names it, as OlssonNaOH for NaOH-water.\n\n"
-      + "How far the two tracks disagree on one solution is the next chapter of this section, \"Two tracks on one solution: Pitzer and eNRTL\".",
+      + "A second solvent and the amine solutions of gas treating call for eNRTL. For an amine the case names a set of parameters fitted "
+      + "together. Dissolved NH\\(_3\\), CO\\(_2\\) and H\\(_2\\)S without an amine call for the Edwards-Pitzer model, because a neutral "
+      + "solute is salted out by the ions and Davies gives it a coefficient of exactly 1.\n\n"
+      + "Two very concentrated mixtures have a formulation of their own. For LiBr-water the engine finds it from the set of components "
+      + "and refuses a state outside its window. For NaOH-water the case names it, as OlssonNaOH.\n\n"
+      + "What remains is a salt in water at another temperature or at high concentration. There the record decides. A Pitzer pair serves when it "
+      + "carries temperature terms, inside the window they were fitted in. An eNRTL record of a single salt serves at 25 °C, where one exists. The run "
+      + "announces a temperature outside the span of a record. The standards give starting values, and a case refits the parameters to its own data.\n\n"
+      + "How far the two models stand from measurement and from each other on one salt is the next chapter of this section, \"Pitzer and eNRTL on one solution\".",
     note: "In the engine: the declarations are activityModel pitzerHMW, davies or edwardsPitzer on a speciated solution, and "
-      + "eNRTL or OlssonNaOH in the aqueous block of a package; the salt mixture is treated in the chapter "
+      + "Pitzer, eNRTL or OlssonNaOH in the aqueous block of a package; the formulation of LiBr-water is looked up in "
+      + "src/thermo/DedicatedFormulation.cpp. The salt mixture is treated in the chapter "
       + "\"Salt mixtures\", the acid gases in the sour-water chapter, a refit in the operation electrolyteFit.",
   },
   {
@@ -363,7 +362,7 @@ C^\gamma &= \tfrac{3}{2}C^\phi
       + "data/standards/parameters/eNRTL/<cation>-<anion>.dat for eNRTL and "
       + "data/standards/parameters/Pitzer/pairs/<cation>-<anion>.dat for "
       + "Pitzer; for eNRTL a case may carry its own pair in "
-      + "constant/electrolyte/enrtl.dat, the first place the refusal names.",
+      + "constant/electrolyte/enrtl.dat, the first place the engine searches.",
   },
 ];
 

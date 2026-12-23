@@ -90,10 +90,8 @@ export const ET_STEPS: readonly LessonStep[] = [
       + "window from 0 to 300 °C, and the engine stays silent inside it. The counts "
       + "change when the catalogue does; the page reads the directory and types none of them.\n\n"
       + "The Pitzer records are the set for waters near 25 °C: scaling, osmotic pressure, natural "
-      + "waters. For heat effects and concentrated solutions the same question is put to eNRTL, whose two "
-      + "parameters per salt can be fitted at several temperatures. The eNRTL records of the standards "
-      + "are at 25 °C today, and a run at another temperature announces that it has left their span; the reach in "
-      + "temperature comes with records fitted in temperature.",
+      + "waters. The eNRTL records of single salts in the standards hold at 25 °C, and a run at another "
+      + "temperature announces that it has left their span.",
     note: "In the engine: the span is announced by the validity note the activity kernels share "
       + "(src/thermo/PairAudit.H, line 362), which names the pair, the temperature "
       + "of the run and the distance to the span. The span of a record, declared or default, is set in "

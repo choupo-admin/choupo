@@ -172,10 +172,10 @@ export function compressorCop(r: RunResult | null | undefined): number | null {
 /** The two records the absorption box quotes, with the line each statement stands on.  gui/tests/coldFromHeat.test.ts
  *  reads both files and holds every needle to its line. */
 export const ABSORPTION_RECORDS = [
-  { id: "libr", file: "data/standards/parameters/Pitzer/pairs/Li-Br.dat", line: 19, needle: "parameters",
-    says: "lithium bromide in water is a Pitzer pair: three coefficients (beta0, beta1, Cphi) with no temperature terms, fitted at 25 degC for dilute to moderate solutions" },
-  { id: "libr-source", file: "data/standards/parameters/Pitzer/pairs/Li-Br.dat", line: 29, needle: "Appelo, Parkhurst & Post",
-    says: "source of that pair: Appelo, Parkhurst and Post (2014)" },
+  { id: "libr", file: "data/standards/parameters/PatekLiBr/LiBr-water.dat", line: 164, needle: "validity",
+    says: "lithium bromide in water has a formulation of its own, from 273 to 500 K and up to 75 % of lithium bromide by mass; the engine finds it from the list of components" },
+  { id: "libr-source", file: "data/standards/parameters/PatekLiBr/LiBr-water.dat", line: 52, needle: "J. Patek and J. Klomfar",
+    says: "source of that formulation: Patek and Klomfar (2006)" },
   { id: "nh3-range", file: "data/standards/parameters/Henry/NH3-water.dat", line: 37, needle: "Trange",
     says: "ammonia in water is a Henry constant with a temperature range of 273 to 373 K" },
   { id: "nh3-dilute", file: "data/standards/parameters/Henry/NH3-water.dat", line: 18, needle: "x_NH3 < 0.05",

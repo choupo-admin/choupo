@@ -260,7 +260,7 @@ export const CURRICULUM_TREE: TreeNode =
               children: [
                 { tool: "isopiestic-method", label: "The isopiestic method", why: "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure." },
                 { tool: "electrolyte-models", label: "Equations and the 25 °C tables", why: "Davies, Pitzer and eNRTL against measured activities" },
-                { tool: "electrolyte-side-by-side", label: "Two tracks: Pitzer and eNRTL", why: "The two tracks of the engine on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes." },
+                { tool: "electrolyte-side-by-side", label: "Pitzer and eNRTL side by side", why: "What each model is for, and both on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes." },
                 { tool: "electrolyte-parameter-sets", label: "Parameter sets and solubility", why: "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records." },
                 { tool: "electrolyte-temperature", label: "Temperature", why: "Where the temperature dependence comes from: KCl against measurement at 40, 60 and 80 °C, a pair outside its window, and the solid." },
               ],

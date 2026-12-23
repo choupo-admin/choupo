@@ -61,7 +61,7 @@ Level after each id: I = introductory, C = core, A = advanced.
 - Carbonate speciation against pH (Bjerrum) (`bjerrum`, C): Carbonate speciation against pH from 44 engine equilibrium calculations.
 - The isopiestic method: where electrolyte data come from (`isopiestic-method`, A): Weighed dishes that share one vapor give a salt's activity coefficient.
 - Activity models for aqueous electrolytes (`electrolyte-models`, A): Davies, Pitzer and eNRTL against measured activities; the model a solution needs.
-- Two tracks: Pitzer and eNRTL (`electrolyte-side-by-side`, A): Pitzer and eNRTL on the same salt, beside measurement, at 25 °C.
+- Pitzer and eNRTL side by side (`electrolyte-side-by-side`, A): Pitzer and eNRTL on the same salt, beside measurement, at 25 °C.
 - Parameter sets and solubility (`electrolyte-parameter-sets`, A): Why ion pairs, coefficients and solubility constants are one parameter set.
 - Temperature dependence of electrolyte models (`electrolyte-temperature`, A): Where an electrolyte model's temperature dependence comes from.
 - Salt mixtures: Pitzer mixing parameters from ternary solubility (`salt-mixing`, A): Pitzer mixing parameters θ and ψ from measured NaCl-KCl solubility.

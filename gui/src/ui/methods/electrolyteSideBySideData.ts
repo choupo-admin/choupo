@@ -40,17 +40,27 @@ import { measuredTable, measuredTableRaw, pairStem } from "./electrolyteModelsDa
 import { STOKES } from "./isopiesticFacts.js";
 import APPETITE from "./modelAppetite.json";
 
-export type Track = "pitzer" | "enrtl";
-export const TRACKS: readonly Track[] = ["pitzer", "enrtl"];
-export const TRACK_LABEL: Readonly<Record<Track, string>> = { pitzer: "Pitzer", enrtl: "eNRTL" };
+export type PairModel = "pitzer" | "enrtl";
+export const PAIR_MODELS: readonly PairModel[] = ["pitzer", "enrtl"];
+export const MODEL_LABEL: Readonly<Record<PairModel, string>> = { pitzer: "Pitzer", enrtl: "eNRTL" };
 export type Coefficient = "gamma" | "phi";
 
 export const SBS_SALTS: readonly SaltDef[] = EM_SALTS;
 export const SALT_NAME: Readonly<Record<string, string>> = { NaCl: "NaCl", KCl: "KCl", CaCl2: "CaCl₂", Na2SO4: "Na₂SO₄" };
 export const saltOf = (id: string): SaltDef => SBS_SALTS.find((s) => s.id === id)!;
 
-/** Records of each track in the catalogue, from the generated count of data/standards. */
-export const RECORD_COUNT: Readonly<Record<Track, number>> = { pitzer: APPETITE.pairRecords.PitzerIonPairs, enrtl: APPETITE.pairRecords.eNRTL };
+/** Records of each model in the catalogue, from the generated count of data/standards. */
+export const RECORD_COUNT: Readonly<Record<PairModel, number>> = { pitzer: APPETITE.pairRecords.PitzerIonPairs, enrtl: APPETITE.pairRecords.eNRTL };
+
+// ---- the window of the formulation of LiBr-water, as its record declares it -----------------------------
+
+const LIBR_RAW = Object.values(import.meta.glob(
+  "../../../../data/standards/parameters/PatekLiBr/LiBr-water.dat",
+  { query: "?raw", import: "default", eager: true },
+) as Record<string, string>)[0]!;
+const librNumber = (key: string): number => Number(new RegExp(`^\\s*${key}\\s+([0-9.]+)\\s*;`, "m").exec(LIBR_RAW)?.[1] ?? NaN);
+/** Temperatures in K; wMax the mass fraction of LiBr. */
+export const LIBR_WINDOW = { tMin: librNumber("Tmin"), tMax: librNumber("Tmax"), wMax: librNumber("wMax") } as const;
 
 // ---- what the eNRTL records say about their molality range ---------------------------------------------
 
@@ -71,10 +81,10 @@ export function enrtlWindow(s: SaltDef): { lo: number; hi: number } | null {
 const num = (v: number): string => v.toPrecision(10).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "");
 /** The grid: steps of 0.05 mol/kg to 6 mol/kg, so that every row of the four tables is a point of it. */
 export const GRID_STEP = 0.05, GRID_N = Math.round(ES_M_MAX / GRID_STEP);
-export const curveFile = (s: SaltDef, t: Track): string => `sbs_${s.id}_${t}.csv`;
+export const curveFile = (s: SaltDef, t: PairModel): string => `sbs_${s.id}_${t}.csv`;
 export const pitzerOp = (s: SaltDef): string => `sbs_${s.id}_pitzer`;
-export const fitOp = (s: SaltDef, t: Track): string => `sbs_${s.id}_fit_${t}`;
-const weighFile = (k: number, t: Track): string => `sbs_weighed_${k}_${t}.csv`;
+export const fitOp = (s: SaltDef, t: PairModel): string => `sbs_${s.id}_fit_${t}`;
+const weighFile = (k: number, t: PairModel): string => `sbs_weighed_${k}_${t}.csv`;
 
 /** Weighings of Stokes beyond the last row of the CaCl2 table: every one is drawn; `shown` go to the table, `problem` to a problem. */
 export const LAST_CACL2 = measuredTable(saltOf("CaCl2")).rows.at(-1)!.m;
@@ -83,17 +93,17 @@ export const WEIGHED_SHOWN: readonly number[] = [2.077, 2.467, 2.658, 2.981];
 export const WEIGHED_PROBLEM = 2.14;
 const WEIGHED_RUN: readonly number[] = [...WEIGHED_SHOWN, WEIGHED_PROBLEM];
 
-export function tracksCaseFiles(s: SaltDef): Record<string, string> {
+export function bothModelsCaseFiles(s: SaltDef): Record<string, string> {
   const dataset = `constant/experiments/${pairStem(s)}.dat`;
   const pair = `cation ${s.cation}; anion ${s.anion};`, T = `temperature ${num(ES_T_25)};`;
-  const both = (from: number, to: number, n: number, name: (t: Track) => string, file: (t: Track) => string, check = ""): string[] => {
+  const both = (from: number, to: number, n: number, name: (t: PairModel) => string, file: (t: PairModel) => string, check = ""): string[] => {
     const grid = `${T} molality { from ${num(from)}; to ${num(to)}; n ${n}; }`;
     return [
       `    { name ${name("pitzer")}; type ionActivity; model pitzerHMW; ${pair} ${grid} ${check}output { file ${file("pitzer")}; } }`,
       `    { name ${name("enrtl")}; type electrolyteActivity; ${grid} output { file ${file("enrtl")}; } }`,
     ];
   };
-  const fit = (t: Track): string =>
+  const fit = (t: PairModel): string =>
     `    { name ${fitOp(s, t)}; type electrolyteFit; ${pair} model ${t === "pitzer" ? "pitzer" : "eNRTL"}; dataset "${dataset}"; `
     + `heldOut { every 4; offset 3; } `
     + (t === "pitzer" ? "pitzer { alpha1 2.0; alpha2 12.0; fitBeta2 false; } " : "eNRTL { alpha 0.2; } ")
@@ -124,15 +134,15 @@ function points(run: EsRun | null, file: string): ModelPoint[] {
     .map((v) => ({ m: Number(v[at("m")]!.toFixed(6)), gamma: v[at("gamma_pm")]!, phi: v[at("phi")]!, aw: v[at("a_w")]! }))
     .filter((p) => Object.values(p).every(Number.isFinite));
 }
-export const curveOf = (run: EsRun | null, s: SaltDef, t: Track): ModelPoint[] => points(run, curveFile(s, t));
-export const valueAt = (run: EsRun | null, s: SaltDef, t: Track, m: number): ModelPoint | null =>
+export const curveOf = (run: EsRun | null, s: SaltDef, t: PairModel): ModelPoint[] => points(run, curveFile(s, t));
+export const valueAt = (run: EsRun | null, s: SaltDef, t: PairModel, m: number): ModelPoint | null =>
   curveOf(run, s, t).find((p) => Math.abs(p.m - m) < 1e-6) ?? null;
-export const weighedAt = (run: EsRun | null, t: Track, m: number): ModelPoint | null => points(run, weighFile(WEIGHED_RUN.indexOf(m), t))[0] ?? null;
+export const weighedAt = (run: EsRun | null, t: PairModel, m: number): ModelPoint | null => points(run, weighFile(WEIGHED_RUN.indexOf(m), t))[0] ?? null;
 export const diagnosticOf = (run: EsRun | null, op: string, key: string): number =>
   run?.operationResults?.find((o) => o.name === op)?.diagnostics[key] ?? NaN;
 /** One number of a fit of the run: `param_*`, `inSample_*`, `heldOut_*`, `nFit`, `nHeldOut`. */
-export const fitValue = (run: EsRun | null, s: SaltDef, t: Track, key: string): number => diagnosticOf(run, fitOp(s, t), key);
-export const FIT_PARAMETERS: Readonly<Record<Track, readonly { key: string; label: string; digits: number }[]>> = {
+export const fitValue = (run: EsRun | null, s: SaltDef, t: PairModel, key: string): number => diagnosticOf(run, fitOp(s, t), key);
+export const FIT_PARAMETERS: Readonly<Record<PairModel, readonly { key: string; label: string; digits: number }[]>> = {
   pitzer: [{ key: "param_beta0", label: "β⁽⁰⁾", digits: 4 }, { key: "param_beta1", label: "β⁽¹⁾", digits: 4 }, { key: "param_Cphi", label: "Cᵠ", digits: 5 }],
   enrtl: [{ key: "param_tau_m_ca", label: "τ(water, salt)", digits: 3 }, { key: "param_tau_ca_m", label: "τ(salt, water)", digits: 3 }],
 };
@@ -141,36 +151,36 @@ export const FIT_PARAMETERS: Readonly<Record<Track, readonly { key: string; labe
 
 export const tableOf = (s: SaltDef): MeasuredTable => measuredTable(s);
 export const lastRow = (s: SaltDef): number => tableOf(s).rows.at(-1)!.m;
-/** page: mean and largest relative deviation of a track from the measured rows; `held` keeps the rows the fit sets aside. */
-export function trackDeviation(run: EsRun | null, s: SaltDef, t: Track, which: Coefficient, held = false): Deviation | null {
+/** page: mean and largest relative deviation of a model from the measured rows; `held` keeps the rows the fit sets aside. */
+export function modelDeviation(run: EsRun | null, s: SaltDef, t: PairModel, which: Coefficient, held = false): Deviation | null {
   const table = tableOf(s);
   return deviation(curveOf(run, s, t), table, which, held ? (r: MeasuredRow) => heldOutByCuration(table, r) : undefined);
 }
 /** page: largest relative deviation over the held-out rows, of either coefficient. */
-export const heldOutMax = (run: EsRun | null, s: SaltDef, t: Track): number =>
-  Math.max(...(["gamma", "phi"] as const).map((w) => trackDeviation(run, s, t, w, true)?.maxPct ?? NaN));
+export const heldOutMax = (run: EsRun | null, s: SaltDef, t: PairModel): number =>
+  Math.max(...(["gamma", "phi"] as const).map((w) => modelDeviation(run, s, t, w, true)?.maxPct ?? NaN));
 /** page: relative deviation of each measured row. */
-export function rowDeviations(run: EsRun | null, s: SaltDef, t: Track, which: Coefficient): [number, number][] {
+export function rowDeviations(run: EsRun | null, s: SaltDef, t: PairModel, which: Coefficient): [number, number][] {
   const at = new Map(curveOf(run, s, t).map((p) => [p.m, p]));
   return tableOf(s).rows.flatMap((r): [number, number][] => { const p = at.get(r.m); return p ? [[r.m, devPct(p[which], r[which])]] : []; });
 }
 /** page: eNRTL from Pitzer in the mean activity coefficient, per cent, at every point of the grid from the first measured molality. */
-export function trackDifference(run: EsRun | null, s: SaltDef): [number, number][] {
+export function modelDifference(run: EsRun | null, s: SaltDef): [number, number][] {
   const e = new Map(curveOf(run, s, "enrtl").map((p) => [p.m, p]));
   const from = tableOf(s).rows[0]!.m;
   return curveOf(run, s, "pitzer").flatMap((p): [number, number][] => { const q = e.get(p.m); return q && p.m >= from - 1e-9 ? [[p.m, diffPct(q.gamma, p.gamma)]] : []; });
 }
-/** page: the largest difference of the tracks at molalities up to the last measured row. */
+/** page: the largest difference of the models at molalities up to the last measured row. */
 export function largestInside(run: EsRun | null, s: SaltDef): { m: number; pct: number } | null {
-  const inside = trackDifference(run, s).filter(([m]) => m <= lastRow(s) + 1e-9);
+  const inside = modelDifference(run, s).filter(([m]) => m <= lastRow(s) + 1e-9);
   if (!inside.length) return null;
   const [m, pct] = inside.reduce((a, b) => (Math.abs(b[1]) > Math.abs(a[1]) ? b : a));
   return { m, pct };
 }
-export const atEnd = (run: EsRun | null, s: SaltDef): number => trackDifference(run, s).at(-1)?.[1] ?? NaN;
-/** page: measured rows that both tracks miss on the same side by more than the tracks differ. */
+export const atEnd = (run: EsRun | null, s: SaltDef): number => modelDifference(run, s).at(-1)?.[1] ?? NaN;
+/** page: measured rows that both models miss on the same side by more than the two differ. */
 export function sharedMisses(run: EsRun | null, s: SaltDef): { m: number; pitzer: number; enrtl: number; difference: number }[] {
-  const d = new Map(trackDifference(run, s)), e = new Map(rowDeviations(run, s, "enrtl", "gamma"));
+  const d = new Map(modelDifference(run, s)), e = new Map(rowDeviations(run, s, "enrtl", "gamma"));
   return rowDeviations(run, s, "pitzer", "gamma").map(([m, p]) => ({ m, pitzer: p, enrtl: e.get(m)!, difference: d.get(m)! }))
     .filter((r) => r.pitzer * r.enrtl > 0 && Math.min(Math.abs(r.pitzer), Math.abs(r.enrtl)) > Math.abs(r.difference));
 }

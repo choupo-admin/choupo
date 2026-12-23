@@ -147,7 +147,7 @@ describe("electrolyte-temperature: the numbers of the page are the engine's", ()
     expect(hi).toBeGreaterThan(373.15);
     expect(slopeMolalityMax("Na-Cl")).toBeNull();
     //  the NaCl curve turns, as the prose says
-    const g = [10, 50, 100].map((c) => windowGamma(FX.window.NaCl!, c, "pitzerHMW", 1));
+    const g = [10, 50, 100].map((c) => windowGamma(FX.window.NaCl!, c, 1));
     expect(g[1]!).toBeGreaterThan(g[0]!);
     expect(g[1]!).toBeGreaterThan(g[2]!);
   });
@@ -190,7 +190,7 @@ describe("electrolyte-temperature: the worked problems", () => {
     expect(ET_TEMPERATURE_CHOICES.map(Number)).not.toContain((p1 as { tc: number }).tc);
     const html = page();
     const outside = html.replace(/<div[^>]*data-problems[\s\S]*$/, "");
-    const P = windowGamma(FX.window.CaCl2!, 70, "pitzerHMW", 2.5).toFixed(4);
+    const P = windowGamma(FX.window.CaCl2!, 70, 2.5).toFixed(4);
     const sol2 = gypsumRow(FX.gypsum, GYPSUM_PROBLEM_T_C)!.solubility.toFixed(5);
     for (const v of [P, sol2]) {
       expect(html).toContain(v);
@@ -198,7 +198,7 @@ describe("electrolyte-temperature: the worked problems", () => {
     }
   });
   it("Problem 1 states the engine's values and its solution closes on them", () => {
-    const g = windowGamma(FX.window.CaCl2!, 70, "pitzerHMW", 2.5), g25 = windowGamma(FX.window.CaCl2!, 25, "pitzerHMW", 2.5);
+    const g = windowGamma(FX.window.CaCl2!, 70, 2.5), g25 = windowGamma(FX.window.CaCl2!, 25, 2.5);
     const span = declaredSpanK(pairSpanNote(FX.window.CaCl2!, "Ca-Cl"))!;
     const s = problemSolution(ET_PROBLEMS[0]!, runs)!;
     expect(s.statement).toContain(g.toFixed(4));
@@ -223,6 +223,6 @@ describe("electrolyte-temperature: the worked problems", () => {
     expect(html.match(/data-problem-solution/g)!.length).toBe(ET_PROBLEMS.length);
   });
   it("every salt of the window is a salt the grid ran, over the whole grid", () => {
-    for (const s of WINDOW_SALTS) expect(windowGamma(FX.window[s.id]!, 100, "pitzerHMW", 3)).toBeGreaterThan(0);
+    for (const s of WINDOW_SALTS) expect(windowGamma(FX.window[s.id]!, 100, 3)).toBeGreaterThan(0);
   });
 });
