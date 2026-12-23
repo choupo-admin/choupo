@@ -118,8 +118,8 @@ export function BinaryFigure({ s }: { s: States }): JSX.Element {
           <polyline points={line(vapour)} fill="none" stroke={ink} strokeWidth={1.2} strokeDasharray="5 3" />
           <line x1={x(s.between.xB)} x2={x(s.between.yB)} y1={y(s.between.T)} y2={y(s.between.T)} stroke={ink} strokeWidth={1} strokeDasharray="2 3" />
           {STATE_OPS.map((n) => (<g key={n}><circle cx={x(s[n].xB)} cy={y(s[n].T)} r={3.5} fill={ink} /><circle cx={x(s[n].yB)} cy={y(s[n].T)} r={3.5} fill="none" stroke={ink} strokeWidth={1.4} /></g>))}
-          <text x={x(s.bubble.xB) - 8} y={y(s.bubble.T) - 8} textAnchor="end" {...t}>bubble point {g6(s.bubble.T)} K</text>
-          <text x={x(s.dew.yB) + 8} y={y(s.dew.T) + 14} {...t}>dew point {g6(s.dew.T)} K</text>
+          <text x={x(s.bubble.xB)} y={y(s.bubble.T) + 18} textAnchor="middle" {...t}>bubble point {g6(s.bubble.T)} K</text>
+          <text x={x(s.dew.yB) + 8} y={y(s.dew.T) - 1} {...t}>dew point {g6(s.dew.T)} K</text>
           <text x={(x(s.between.xB) + x(s.between.yB)) / 2} y={y(s.between.T) - 6} textAnchor="middle" {...t}>tie line at {g6(s.between.T)} K</text>
         </g>
       )}
@@ -272,7 +272,7 @@ function Problems(): JSX.Element {
   return (
     <Stack gap="sm" data-problems="">
       <OriginMark of={["page", "assumption"]}
-        assumed={<>an ideal mixture at equilibrium; the K-values of each statement held constant</>}
+        assumed={<>an ideal mixture; the K-values of each statement held constant</>}
         arithmetic="the phase rule, the partial pressure and the K-value of Steps 3 and 4, evaluated on the numbers of each statement"
         note="the problems are on states that appear nowhere else in the chapter; their solutions are the page's arithmetic" />
       {PHASES_PROBLEMS.map((p) => (

@@ -208,7 +208,7 @@ describe("the readers of the engine's files", () => {
 describe("the recorded figures equal their goldens", () => {
   //  A figure quoted from a recorded case is a second home; each is held to
   //  the golden row it is rounded from.
-  it("the two flashes of Example 5", () => {
+  it("the two flashes of Example 3", () => {
     const row = (unit: string, key: string): number =>
       golden(flash20, new RegExp(`${unit}\\s+${key}\\s+([0-9.eE+-]+)`));
     roundsTo(row("flashNRTL", "K_ethanol"), TWIN_FLASH_RUN.nrtl.K_ethanol, 2);
@@ -228,7 +228,7 @@ describe("the recorded figures equal their goldens", () => {
     expect(q.feedback).toContain(`${TWIN_FLASH_RUN.nrtl.V_over_F} against ${TWIN_FLASH_RUN.pcsaft.V_over_F}`);
   });
 
-  it("the held-out comparison of Example 4", () => {
+  it("the held-out comparison of Example 2", () => {
     roundsTo(golden(fitNRTL02, /aad_heldout_K\s+([0-9.eE+-]+)/), HELDOUT_RUN.aadFitted_K, 3);
     roundsTo(golden(fitNRTL02, /score_catalogue_pair_at_101kPa aad\s+([0-9.eE+-]+)/), HELDOUT_RUN.aadCatalogue_K, 3);
     expect(golden(fitNRTL02, /score_catalogue_pair_at_101kPa n_data\s+([0-9.eE+-]+)/)).toBe(HELDOUT_RUN.nHeldOut);

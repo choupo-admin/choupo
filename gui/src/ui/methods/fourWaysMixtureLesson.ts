@@ -189,7 +189,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "τ_ij = a_ij + b_ij/T, with a_ij a pure number and b_ij in kelvin, "
       + "and takes α symmetric.  The catalogue record read here "
       + "(data/standards/parameters/NRTL/ethanol-water.dat) was regressed "
-      + "by the project's curation pipeline on 256 measured bubble "
+      + "on 256 measured bubble "
       + "temperatures of 16 laboratories between 13 and 101 kPa together "
       + "with 83 measured excess enthalpies, with a_ij, b_ij, a_ji and "
       + "b_ji free and α fixed at 0.30, in the same frame as this chapter "
@@ -268,7 +268,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "(src/thermo/activityCoefficient/CosmoSac.cpp).  Neither pair data "
       + "nor group tables are required; the quality of a prediction "
       + "depends on the profiles and on the universal constants of the "
-      + "model covering the chemistry in question.  The public tree "
+      + "model covering the chemistry in question.  The program "
       + "carries synthetic teaching surrogates in place of the published "
       + "VT-2005 profiles, which cannot be redistributed: the bundled case "
       + "cosmoSAC01 therefore demonstrates the calculation and validates "
@@ -293,7 +293,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "2B).  A binary interaction constant k_ij may be regressed on the "
       + "pair; with k_ij = 0 the mixture is predicted from the pure "
       + "components alone.  The model is compared with NRTL in a flash at "
-      + "one temperature and pressure (Example 5), and is absent from the "
+      + "one temperature and pressure (Example 3), and is absent from the "
       + "table of deviations, which is computed for activity models on a "
       + "common γ-φ frame.",
   },
@@ -393,12 +393,12 @@ export const FOUR_WAYS_LIMITS: readonly LessonLimit[] = [
     title: "Grid of the model curves",
     body: "Each model curve is 51 points, 0.02 apart in mole fraction, "
       + "interpolated linearly between them.  The azeotrope read from a "
-      + "curve in Example 2 is a grid point, resolved to that spacing.",
+      + "curve in Example 4 is a grid point, resolved to that spacing.",
   },
   {
     id: "recorded-runs",
     title: "Recorded examples",
-    body: "Examples 4 and 5 quote two other cases from their recorded "
+    body: "Examples 2 and 3 quote two other cases from their recorded "
       + "outputs, each with its case and commit; they stay fixed while the "
       + "figure and the table are computed in the browser.",
   },
@@ -472,10 +472,10 @@ export const FOUR_WAYS_QUIZ: readonly QuizQuestion[] = [
       "Their deviations are too large to print",
       "They are too slow to evaluate in a browser",
       "They are the NRTL equation under other names",
-      "PC-SAFT is an equation of state, compared in a flash of its own; the COSMO-SAC profiles in the public tree are synthetic surrogates, so a deviation would describe the surrogate",
+      "PC-SAFT is an equation of state, compared in a flash of its own; the COSMO-SAC profiles supplied with the program are synthetic surrogates, so a deviation would describe the surrogate",
     ],
     correct: 3,
-    feedback: "The table is computed for activity models on a common γ-φ frame.  PC-SAFT is compared with NRTL in the flash of Example 5; a deviation computed from synthetic σ-profiles would be a number about those profiles.",
+    feedback: "The table is computed for activity models on a common γ-φ frame.  PC-SAFT is compared with NRTL in the flash of Example 3; a deviation computed from synthetic σ-profiles would be a number about those profiles.",
   },
   {
     id: "table-choices", steps: [10],

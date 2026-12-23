@@ -112,7 +112,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "(the temperature, or the composition of either phase) fixes the rest.  The rule counts "
       + "intensive variables only, those that do not depend on how much of the system there is; the vapour fraction and "
       + "the flows of a problem are not among them (for a feed of known composition the vapour fraction can stand in "
-      + "for the temperature, as section 5 does), and the count of the specifications of a problem statement, taken "
+      + "for the temperature, as the section on the first bubble and the last drop does), and the count of the specifications of a problem statement, taken "
       + "in the chapter on process formulation, is a different count of the same kind of thing: "
       + "the {@degrees-of-freedom|degrees of freedom} of a problem that has flows as well as intensive variables.",
     formula: String.raw`F = C - \Pi + 2`,
@@ -187,8 +187,8 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "richer in the more volatile component than the liquid it comes from.  Heated further the liquid and the vapour "
       + "both change composition, and at a second temperature the last drop of liquid disappears: the dew point, "
       + "the temperature at which a vapour of that composition forms its first drop on cooling, and the drop is richer "
-      + "in the less volatile component.  Between the two temperatures the feed is two phases, and one pressure leaves "
-      + "one free variable more than the phase rule's count asked for: the page chooses the vapour fraction, and the engine "
+      + "in the less volatile component.  Between the two temperatures the feed is two phases, and with the pressure chosen "
+      + "one of the two free variables of the phase rule is left: the page chooses the vapour fraction, and the engine "
       + "returns the temperature and the two compositions.  At each temperature of the window the two compositions are the ends of a "
       + "tie line, the horizontal segment of the temperature-composition diagram that joins the liquid and the vapour "
       + "that coexist.  The fraction of the feed that is vapour is the share of the tie line on the liquid side, "
@@ -297,7 +297,7 @@ export const PHASES_PROBLEMS: readonly PhasesProblem[] = [
   },
   {
     n: 3, title: "A vapour from a K-value",
-    statement: `A liquid of two components with mole fractions ${R.k.x.join(" and ")} is at equilibrium with a vapour at ${R.k.P} Pa; the K-values of the two are ${R.k.K.join(" and ")}.  `
-      + "Calculate the mole fractions of the vapour and the partial pressure of each component.  Say what the sum of the vapour mole fractions tells about the liquid.",
+    statement: `A liquid of two components with mole fractions ${R.k.x.join(" and ")} is at ${R.k.P} Pa and at a temperature where the K-values of the two are ${R.k.K.join(" and ")}.  `
+      + "Calculate the vapour mole fraction that each K-value asks for and the pressure that goes with it.  Say what the sum of these mole fractions tells about the liquid.",
   },
 ];

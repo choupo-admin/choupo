@@ -240,7 +240,7 @@ export const FLASH_LIMITS: readonly LessonLimit[] = [
     body: "Benzene and toluene form no {@azeotrope|azeotrope}: y*(x) stays above the diagonal over the whole range, and "
       + "the case declares an ideal solution and an ideal gas.  With a non-ideal pair the curve may cross "
       + "the diagonal; the construction holds on either side of the crossing and the K-values depend on "
-      + "composition.  The corpus carries such a pair at props/compare/acetone01_ipa_water_azeotrope, "
+      + "composition.  Such a pair is the case props/compare/acetone01_ipa_water_azeotrope, "
       + "whose azeotrope is a published anchor, and acetone and water, a zeotropic pair, at "
       + "props/compare/acetone04_acetone_water_vle.",
   },

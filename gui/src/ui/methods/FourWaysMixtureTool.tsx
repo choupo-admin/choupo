@@ -38,11 +38,11 @@ License
   and compared with one measured set.  The figure draws the engine's four
   curves (the scan CSVs) and the measured points (the engine's echo of the
   data set); Example 1 reads the consistency operation's diagnostics,
-  Example 2 the lowest grid point of each curve, Example 3 the engine's own
+  Example 4 the lowest grid point of each curve, Example 5 the engine's own
   validation block.  The page adds no arithmetic to any of them: it selects
   and prints.
 
-  TWO RECORDED RUNS (Examples 4 and 5) quote fitNRTL02 and flash20 from their
+  TWO RECORDED RUNS (Examples 2 and 3) quote fitNRTL02 and flash20 from their
   goldens, each with its case and the commit that last recorded the golden;
   tests/fourWaysMixtureTool.test.ts holds every quoted figure to the golden
   row it is rounded from.  They are typed to three significant figures.
@@ -107,7 +107,7 @@ export const MODEL_LADDER = [
     pairData: "optional k_ij", cite: "src/thermo/equationOfState/PCSAFT.cpp · flash20" },
 ] as const;
 
-/** Example 4: the held-out comparison of fitNRTL02, from its golden. */
+/** Example 2: the held-out comparison of fitNRTL02, from its golden. */
 export const HELDOUT_RUN = {
   case: "steady/optimisation/fitNRTL02_thermoml_isobars",
   engineCommit: "6affc6991d",
@@ -116,7 +116,7 @@ export const HELDOUT_RUN = {
   aadFitted_K: 0.390,
 } as const;
 
-/** Example 5: the two flashes of flash20, from its golden. */
+/** Example 3: the two flashes of flash20, from its golden. */
 export const TWIN_FLASH_RUN = {
   case: "steady/flash/flash20_ethanol_water_pcsaft",
   engineCommit: "7522687652",
@@ -302,10 +302,10 @@ export function FourWaysMixtureTool(): JSX.Element {
     </Example>
   );
 
-  // ---- Example 2: the azeotrope on each curve ---------------------------------
+  // ---- Example 4: the azeotrope on each curve ---------------------------------
   const lowMeasured = measured ? lowestPoint(measured) : null;
   const exampleAzeotrope = (
-    <Example n={2} title="Azeotrope located by each model">
+    <Example n={4} title="Azeotrope located by each model">
       <OriginMark of={["engine", "reference"]} run={live}
         note="the grid point of lowest bubble temperature of each engine curve, and the measured point of lowest temperature" />
       {drawn.length > 0 ? (
@@ -355,14 +355,14 @@ export function FourWaysMixtureTool(): JSX.Element {
     </Example>
   );
 
-  // ---- Example 3: the deviations ----------------------------------------------
+  // ---- Example 5: the deviations ----------------------------------------------
   const tIdeal = aadOf("txy_ideal", "T_bubble");
   const others = (["txy_wilson", "txy_nrtl", "txy_unifac"] as const).map((op) => aadOf(op, "T_bubble"));
   const worstOther = others.every((v): v is number => v !== null) ? Math.max(...others) : null;
   const tNrtl = aadOf("txy_nrtl", "T_bubble"), tUnifac = aadOf("txy_unifac", "T_bubble");
   const yNrtl = aadOf("txy_nrtl", "y_eq_ethanol"), yUnifac = aadOf("txy_unifac", "y_eq_ethanol");
   const exampleAad = (
-    <Example n={3} title="Deviation of four models from the measured points">
+    <Example n={5} title="Deviation of four models from the measured points">
       <OriginMark of={["engine", "reference"]} run={live}
         note="the engine's validation block for the measured set; no arithmetic is added on the page" />
       {aad ? (
@@ -393,9 +393,9 @@ export function FourWaysMixtureTool(): JSX.Element {
     </Example>
   );
 
-  // ---- Example 4 (recorded): constants outside their evidence ------------------
+  // ---- Example 2 (recorded): constants outside their evidence ------------------
   const exampleHeldOut = (
-    <Example n={4} title="NRTL constants inside and outside their data">
+    <Example n={2} title="NRTL constants inside and outside their data">
       <OriginMark of="engine"
         run={{ mode: "recorded", case: HELDOUT_RUN.case, commit: HELDOUT_RUN.engineCommit }} />
       <Text size="sm" data-heldout="">
@@ -409,10 +409,10 @@ export function FourWaysMixtureTool(): JSX.Element {
     </Example>
   );
 
-  // ---- Example 5 (recorded): the same flash on two models ----------------------
+  // ---- Example 3 (recorded): the same flash on two models ----------------------
   const F = TWIN_FLASH_RUN;
   const exampleTwinFlash = (
-    <Example n={5} title="One flash with NRTL and with PC-SAFT">
+    <Example n={3} title="One flash with NRTL and with PC-SAFT">
       <OriginMark of="engine" run={{ mode: "recorded", case: F.case, commit: F.engineCommit }} />
       <Text size="sm">
         The recorded case flashes one feed of ethanol and water at {F.T_K} K and 101 325 Pa twice: with the
