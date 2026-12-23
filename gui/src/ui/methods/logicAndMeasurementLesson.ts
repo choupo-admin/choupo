@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   The chapter "What a run proves and what it assumes", as DATA (tool id
-  `logic-and-measurement`, third child of the node "How Choupo works"; BACKLOG
+  `logic-and-measurement`, last child of the node "How Choupo works"; BACKLOG
   C656, design docs/design/c656-logic-before-the-hammer.md).
 
   THE TASK, in one sentence: separate what a run guarantees for ANY input (the

@@ -141,6 +141,10 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "usefulModelFacts.ts", "waterFlow", 1000.0, 4000.0,
+     "the flow of water keeps the pump inside the window of its efficiency correlation (at least 0.005 m3/s and a specific speed of 10 to "
+     "100: runs at 1000 to 4000 kmol/h give 0.0050 to 0.0201 m3/s and a specific speed of 40 to 55 at 1450 rpm); the page offers 1300 to "
+     "3000, which also stays between the two flows of the rule of thumb, 100 and 500 gpm (C1031)", False),
     (M + "crystallizationFacts.ts", "volume", 0.0, None,
      "the volume of the vessel is a declared size with no upper physical bound; the solute balance of crystalliser02_msmpr has one root between "
      "S = 1 and the supersaturation of the feed at every volume above zero (recorded natively at 1 to 20 m3 in crystallizationTable.json); the knob runs 1 to 20 m3 (C1033)", False),

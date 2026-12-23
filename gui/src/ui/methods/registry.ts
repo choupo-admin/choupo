@@ -95,6 +95,7 @@ export type MethodToolId =
   | "filter-press-cycle" | "crystallization"
   | "filter-press-cycle"
   | "particle-size-milling"
+  | "useful-model"
   | "gas-line"
   | "laval-nozzle"
   | "flow-in-a-line"
@@ -1069,6 +1070,14 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  The laws file, the closures, entropy per unit, an assumed efficiency on the steam-cycle knob, a correlation,
   //  the three values of a verdict, a damaged pair, the critical point, an electrolyte outside its range, the
   //  anchor rows, the four questions; LIVE since slice L2 (quiz of five, three problems).
+  {
+    id: "useful-model", level: "intro", blurb: "One motor sized by a law, a correlation and a rule.",
+    label: "What makes a model useful?",
+    discipline: "Modelling & scale-up", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "When a model changes a decision: the motor of a pump that lifts water through a line, answered by the bound of a law, by semi-empirical correlations (friction factor with its theoretical form and its calibrated numbers in two colors, the measurements that theory saves, the expected pump efficiency with its uncertainty) and by two rules of thumb, each with its margin on one axis of motor sizes; the decision margin of each quantity set beside its uncertainty, and where each kind of knowledge stops. One knob, the flow of water, runs pipe01_water_line and pump03_generic_selection; two worked problems and a quiz of four.",
+    theory: "sec:useful-model",
+  },
   {
     id: "logic-and-measurement", level: "core",
     blurb: "What a run proves for any input, what only a measurement gives.",

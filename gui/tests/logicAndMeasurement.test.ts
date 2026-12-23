@@ -239,11 +239,11 @@ describe("logic-and-measurement: steps 8 and 9, the quiz and the place in the tr
     for (const p of LOGIC_PROBLEMS) expect(sol[p.n]!.lines.length).toBeGreaterThanOrEqual(3);
     expect(sol[2]!.lines.join(" ")).toContain("outside the window");
   });
-  it("(g5) the chapter is the third child of How Choupo works, live, with the node's line and intro saying three", () => {
+  it("(g5) the chapter is the last child of How Choupo works, live, with the node's line and intro saying four", () => {
     const node = CURRICULUM_TREE.children.find((n) => "id" in n && n.id === "how-choupo-works") as { children: { tool?: string }[]; line: string; intro: string; entry: string };
-    expect(node.children.map((c) => c.tool)).toEqual(["case-assembly", "run-log", "logic-and-measurement"]);
+    expect(node.children.map((c) => c.tool)).toEqual(["case-assembly", "run-log", "useful-model", "logic-and-measurement"]);
     expect(node.entry).toBe("case-assembly");
-    expect(node.intro).toContain("Three chapters");
+    expect(node.intro).toContain("Four chapters");
     expect(node.line).not.toContain("two pages");
     expect(METHOD_TOOLS.find((m) => m.id === "logic-and-measurement")!.status).toBe("live");
     expect(LOGIC_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);

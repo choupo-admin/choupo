@@ -193,6 +193,13 @@ ENTRIES = [
        note="C1012 S5: rows of the `expected` goldens of hen01_four_stream_mer and hen02_cross_pinch (duties, terminal "
             "temperatures and areas the design specification solved, the pinch pass's own KPIs); no engine is run, the "
             "goldens are what a run printed"),
+    _e("usefulModelTable", ["gui/src/case/usefulModelTable.json"],
+       [PY, "bin/curate/c1031_useful_model_runs.py"],
+       [PY, "bin/curate/c1031_useful_model_runs.py", "--check"], "build",
+       note="C1031: native runs of pipe01_water_line at four flows with three friction correlations (the shipped flow held to its "
+            "golden rows), of the pump of pump03_generic_selection at each of those duties, and of the friction bench of "
+            "moody02_correlation_sweeps at the pipe's roughness, read by the chapter useful-model; needs the built engine "
+            "(CHOUPO_BIN or CHOUPO_SOLVE)"),
     _e("particleSizeMillingTable", ["gui/src/case/particleSizeMillingTable.json"],
        [PY, "bin/curate/c1033_milling_runs.py"],
        [PY, "bin/curate/c1033_milling_runs.py", "--check"], "build",

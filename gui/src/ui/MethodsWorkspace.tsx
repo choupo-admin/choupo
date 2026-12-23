@@ -519,6 +519,9 @@ const ColdFromHeatTool = lazy(() =>
 const MachineStagesTool = lazy(() =>
   import("./methods/MachineStagesTool.js")
     .then((m) => ({ default: m.MachineStagesTool })));
+const UsefulModelTool = lazy(() =>
+  import("./methods/UsefulModelTool.js")
+    .then((m) => ({ default: m.UsefulModelTool })));
 const CrystallizationTool = lazy(() =>
   import("./methods/CrystallizationTool.js")
     .then((m) => ({ default: m.CrystallizationTool })));
@@ -941,6 +944,7 @@ export function MethodsWorkspace() {
               : tool === "dryer-diagnosis" ? <WhyDidItNotDryTool />
               : tool === "calculated-to-bought" ? <CalculatedToBoughtTool />
               : tool === "filter-press-cycle" ? <FilterPressTool />
+              : tool === "useful-model" ? <UsefulModelTool />
               : tool === "particle-size-milling" ? <ParticleSizeMillingTool />
               : tool === "gas-line" ? <GasLineTool />
               : tool === "laval-nozzle" ? <LavalNozzleTool />

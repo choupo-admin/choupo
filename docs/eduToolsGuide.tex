@@ -721,8 +721,21 @@ number is a column of a run; the sums, slopes, covered fractions and the continu
 integrator is a statement of the page.  Four quiz questions and five limits close it.  Theory: Section~\ref{sec:tank-response}.
 \declaredanchor{sec:tank-response}
 
+\subsection*{What makes a model useful? \quad(\code{tool=useful-model})}\label{sec:edu-useful-model}
+A short handbook chapter of the node \emph{How Choupo works}, before the chapter on proof and assumption.  One decision, the motor of a pump
+that lifts water through the line of \code{pipe01\_water\_line}, is answered by three kinds of knowledge, each with its margin: the lower bound
+of the energy balance and the second law; semi-empirical correlations, whose form comes from theory and whose numbers are fitted; and two rules
+of thumb.  Five sections: the bound given by a law; friction, with the form from theory and the numbers from measurements; the rule of thumb; the
+motor, with the refinement that changes the choice; and where each kind of knowledge stops.  Three figures: the line with the three terms of its
+pressure difference; Churchill's expression and its curve in two colors, one for theory and one for calibration; and the three estimates on one
+axis of motor sizes.  A table counts the measurements that each piece of theory saves.  One control, the flow of water (1300 to 3000~kmol/h),
+runs the pipe case with its three friction correlations and then the pump of \code{pump03\_generic\_selection} at the duty found, and moves the
+estimates across the motor sizes.  Two concept homes: \code{semi-empirical-correlation} and \code{decision-margin}.  Two worked problems and a
+quiz of four.  Stored runs: \file{bin/curate/c1031\_useful\_model\_runs.py}.  Theory: Section~\ref{sec:useful-model}.
+\declaredanchor{sec:useful-model}
+
 \subsection*{What a run proves and what it assumes \quad(\code{tool=logic-and-measurement})}\label{sec:edu-logic-and-measurement}
-The third chapter of the node \emph{How Choupo works}, written as a handbook chapter: where logic reaches, the hammer need not.  It sorts the
+The last chapter of the node \emph{How Choupo works}, written as a handbook chapter: where logic reaches, the hammer need not.  It sorts the
 sentences of a run into those true for any input and those that depend on a declared assumption, and tags every exhibit \emph{proves}, \emph{assumes},
 \emph{hand check} or \emph{measures}.  Sections: the laws file of a steam cycle as the engine wrote it, five verdicts with value, band and reason;
 the mass and element closures of a decanter; the entropy made per unit; the turbine's efficiency as the knob of the steam-cycle chapter, run live,

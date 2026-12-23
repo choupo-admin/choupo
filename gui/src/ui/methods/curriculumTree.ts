@@ -97,12 +97,13 @@ export const CURRICULUM_TREE: TreeNode =
     {
       id: "how-choupo-works", title: "How Choupo works",
       line: "The case a run reads, the log it writes and what the result is worth: the pages to open first.",
-      intro: "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Three chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, the run log, and what the verdicts of a run prove and what the numbers only assume.",
+      intro: "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Four chapters to read before any other: the assembly of a case from its dictionaries, the run log, what makes a model useful to a decision, and what the verdicts of a run prove and what the numbers only assume.",
       entry: "case-assembly",
       accent: "How Choupo works",
       children: [
         { tool: "case-assembly", label: "Case", why: "Folders, grammar, order of reading and record precedence of a case." },
         { tool: "run-log", label: "Run log", why: "Header, unit traces, verdicts and exit codes of an engine run." },
+        { tool: "useful-model", label: "Useful models", why: "One decision answered by a law, a correlation and a rule of thumb, and which refinement changes it." },
         { tool: "logic-and-measurement", label: "Proof and assumption", why: "The verdicts of the laws that hold for any input, the assumed numbers that only a measurement gives, and where the band breaks." },
       ],
     },

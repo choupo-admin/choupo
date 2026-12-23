@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 342,
-  "linkCount": 1608,
-  "chapterCount": 171,
+  "conceptCount": 344,
+  "linkCount": 1614,
+  "chapterCount": 172,
   "concepts": [
     {
       "id": "exact-differential",
@@ -1766,6 +1766,10 @@
         },
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "useful-model",
           "marks": 1
         },
         {
@@ -4688,6 +4692,34 @@
       "linkedFrom": []
     },
     {
+      "id": "semi-empirical-correlation",
+      "name": "Semi-empirical correlation",
+      "terms": [
+        "semi-empirical correlation",
+        "semi-empirical correlations"
+      ],
+      "not": [],
+      "tool": "useful-model",
+      "toolLabel": "What makes a model useful?",
+      "key": "friction-form-from-theory-numbers-from-measurements",
+      "title": "Friction: form from theory, numbers from measurements",
+      "linkedFrom": []
+    },
+    {
+      "id": "decision-margin",
+      "name": "Decision margin",
+      "terms": [
+        "decision margin",
+        "decision margins"
+      ],
+      "not": [],
+      "tool": "useful-model",
+      "toolLabel": "What makes a model useful?",
+      "key": "the-motor-which-refinement-changes-the-choice",
+      "title": "The motor: which refinement changes the choice",
+      "linkedFrom": []
+    },
+    {
       "id": "law-verdict",
       "name": "Law verdict",
       "terms": [
@@ -6784,6 +6816,10 @@
         {
           "tool": "sentence-to-decision",
           "marks": 1
+        },
+        {
+          "tool": "useful-model",
+          "marks": 1
         }
       ]
     },
@@ -6948,6 +6984,10 @@
         },
         {
           "tool": "orders-of-magnitude",
+          "marks": 1
+        },
+        {
+          "tool": "useful-model",
           "marks": 1
         }
       ]
@@ -8203,6 +8243,10 @@
           "marks": 2
         },
         {
+          "tool": "useful-model",
+          "marks": 1
+        },
+        {
           "tool": "reboiler-condenser-choice",
           "marks": 1
         },
@@ -8554,6 +8598,10 @@
       "key": "number-of-dimensionless-groups-the-pi-theorem",
       "title": "Number of dimensionless groups: the Pi theorem",
       "linkedFrom": [
+        {
+          "tool": "useful-model",
+          "marks": 1
+        },
         {
           "tool": "dimensionless-groups",
           "marks": 1
@@ -11168,6 +11216,10 @@
           "marks": 1
         },
         {
+          "tool": "useful-model",
+          "marks": 1
+        },
+        {
           "tool": "pump-system",
           "marks": 2
         },
@@ -13443,6 +13495,37 @@
         {
           "concept": "residual",
           "in": "A loop closes to the tolerance of its iteration"
+        }
+      ]
+    },
+    {
+      "tool": "useful-model",
+      "label": "What makes a model useful?",
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "friction-factor",
+          "in": "Friction: form from theory, numbers from measurements"
+        },
+        {
+          "concept": "pi-theorem",
+          "in": "Friction: form from theory, numbers from measurements"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Friction: form from theory, numbers from measurements"
+        },
+        {
+          "concept": "design-heuristic",
+          "in": "The rule of thumb"
+        },
+        {
+          "concept": "measurement-uncertainty",
+          "in": "The motor: which refinement changes the choice"
+        },
+        {
+          "concept": "validity-range",
+          "in": "Where each kind of knowledge stops"
         }
       ]
     },

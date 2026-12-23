@@ -355,6 +355,7 @@ import { STEAM_EQUIPMENT_STEPS } from "../src/ui/methods/steamCycleEquipmentLess
 import { STAGES_QUIZ } from "../src/ui/methods/stagesToHardwareQuiz.js";
 import { STAGES_STEPS } from "../src/ui/methods/stagesToHardwareLesson.js";
 import { HEN_QUIZ, HEN_STEPS } from "../src/ui/methods/henNetworkLesson.js";
+import { USEFUL_QUIZ, USEFUL_STEPS } from "../src/ui/methods/usefulModelLesson.js";
 import { MILLING_QUIZ, MILLING_STEPS } from "../src/ui/methods/particleSizeMillingLesson.js";
 import { WATER_QUIZ, WATER_STEPS } from "../src/ui/methods/waterNetworkLesson.js";
 import { GLOBAL_QUIZ, GLOBAL_STEPS } from "../src/ui/methods/globalOptimisationLesson.js";
@@ -630,6 +631,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "heat-exchanger-network": {
     quiz: HEN_QUIZ, quizName: "HEN_QUIZ", lesson: HEN_STEPS, lessonName: "HEN_STEPS",
     file: "src/ui/methods/HeatExchangerNetworkTool.tsx",
+  },
+  "useful-model": {
+    quiz: USEFUL_QUIZ, quizName: "USEFUL_QUIZ", lesson: USEFUL_STEPS, lessonName: "USEFUL_STEPS",
+    file: "src/ui/methods/UsefulModelTool.tsx",
   },
   "particle-size-milling": {
     quiz: MILLING_QUIZ, quizName: "MILLING_QUIZ", lesson: MILLING_STEPS, lessonName: "MILLING_STEPS",

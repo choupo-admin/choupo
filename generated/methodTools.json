@@ -418,6 +418,7 @@
       "tools": [
         "case-assembly",
         "run-log",
+        "useful-model",
         "logic-and-measurement"
       ],
       "groups": [
@@ -435,6 +436,14 @@
           "entry": "run-log",
           "tools": [
             "run-log"
+          ]
+        },
+        {
+          "id": "useful-model",
+          "title": "Useful models",
+          "entry": "useful-model",
+          "tools": [
+            "useful-model"
           ]
         },
         {
@@ -1273,7 +1282,7 @@
     {
       "id": "how-choupo-works",
       "title": "How Choupo works",
-      "intro": "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Three chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, the run log, and what the verdicts of a run prove and what the numbers only assume.",
+      "intro": "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Four chapters to read before any other: the assembly of a case from its dictionaries, the run log, what makes a model useful to a decision, and what the verdicts of a run prove and what the numbers only assume.",
       "href": "/app/?workspace=methods&family=how-choupo-works",
       "steps": [
         {
@@ -1287,6 +1296,12 @@
           "label": "Run log",
           "why": "Header, unit traces, verdicts and exit codes of an engine run.",
           "href": "/app/?workspace=methods&tool=run-log"
+        },
+        {
+          "tool": "useful-model",
+          "label": "Useful models",
+          "why": "One decision answered by a law, a correlation and a rule of thumb, and which refinement changes it.",
+          "href": "/app/?workspace=methods&tool=useful-model"
         },
         {
           "tool": "logic-and-measurement",
@@ -2409,8 +2424,8 @@
       ]
     }
   ],
-  "liveTools": 173,
-  "registryTools": 173,
+  "liveTools": 174,
+  "registryTools": 174,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3051,6 +3066,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=recycle-and-purge"
+    },
+    {
+      "id": "useful-model",
+      "label": "What makes a model useful?",
+      "blurb": "One motor sized by a law, a correlation and a rule.",
+      "level": "intro",
+      "discipline": "Modelling & scale-up",
+      "teaches": "When a model changes a decision: the motor of a pump that lifts water through a line, answered by the bound of a law, by semi-empirical correlations (friction factor with its theoretical form and its calibrated numbers in two colors, the measurements that theory saves, the expected pump efficiency with its uncertainty) and by two rules of thumb, each with its margin on one axis of motor sizes; the decision margin of each quantity set beside its uncertainty, and where each kind of knowledge stops. One knob, the flow of water, runs pipe01_water_line and pump03_generic_selection; two worked problems and a quiz of four.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=useful-model"
     },
     {
       "id": "logic-and-measurement",
