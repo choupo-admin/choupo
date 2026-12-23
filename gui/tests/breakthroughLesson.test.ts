@@ -138,7 +138,7 @@ describe("the chapter: one section per quantity, titled by it", () => {
 
   it("the figure and its controls stand before the text of the first section", () => {
     const c = code(SRC);
-    expect(c).toContain("pieces: [bench(figure), { kind: \"step\", n: 1 }, bench(exampleTimes)]");
+    expect(c).toContain("pieces: [bench(figure), { kind: \"step\", n: 1 }, ...(bedFronts ? [bench(bedFronts)] : []), bench(exampleTimes)]");
     expect(c).toContain("<TrajectoryPlot");
     //  every section is placed, in order
     const order = ["bench(figure)", "section(\"bed-balance\", 2", "section(\"isotherm\", 3",
@@ -164,7 +164,7 @@ describe("the chapter: one section per quantity, titled by it", () => {
     }
     //  each example opens with the live engine mark, then the arithmetic written out
     expect((c.match(/\{liveMark\(\)\}\s*<OriginMark of="page" arithmetic=/g) ?? []).length)
-      .toBe(9);                                   // eight examples and the opening number
+      .toBe(10);                                  // eight examples, the summary and the figure of the bed
   });
 
   it("speaks in a handbook's voice: no coaching, no second person, no classroom", () => {

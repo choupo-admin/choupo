@@ -57,11 +57,24 @@ def measured(case):
     return pts
 
 
+def hydraulics(case):
+    """The hydraulic points of Mellapak 250Y the Wang case carries, [L, F, P/Z, h_L] in the units of its table
+    (m3/(m2 h), Pa^0.5, Pa/m, -), and the flood criterion its dictionary declares, Pa/m."""
+    pts = []
+    for ln in (P / case / "constant/wang2015_appendixC.dat").read_text().splitlines():
+        w = ln.split()
+        if w[:2] == ["C1", "MP250Y"]:
+            pts.append([float(w[4]), float(w[5]), float(w[9]), float(w[10])])
+    crit = re.search(r"floodCriterion\s+([0-9.]+);", (P / case / "system/propsDict").read_text())
+    return {"points": pts, "floodCriterion": float(crit.group(1))}
+
+
 def build():
     data = {
         "props": {c: rows(P / c / "expected", ("diag",)) for c in PROPS},
         "steady": {c.split("/")[1]: rows(S / c / "expected", ("kpi",)) for c in STEADY},
         "valenzMeasured": measured(PROPS[0]),
+        "wangHydraulics": hydraulics(PROPS[3]),
         "sources": {
             "valenz": "Valenz, Rejl, Sima and Linek, Ind. Eng. Chem. Res. 50 (2011) 12134",
             "wang": "Wang, PhD dissertation, The University of Texas at Austin, 2015, Appendices C and D",

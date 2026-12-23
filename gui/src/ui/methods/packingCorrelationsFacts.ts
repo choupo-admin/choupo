@@ -34,7 +34,8 @@ import TABLE from "./packingCorrelationsTable.json";
 import RUNS from "./packingCorrelationsRuns.json";
 
 type PRow = readonly [string, string, string, number];
-interface Table { props: Record<string, readonly PRow[]>; steady: Record<string, readonly PRow[]>; valenzMeasured: readonly (readonly [number, number, string, number])[] }
+interface Table { props: Record<string, readonly PRow[]>; steady: Record<string, readonly PRow[]>; valenzMeasured: readonly (readonly [number, number, string, number])[];
+  wangHydraulics: { points: readonly (readonly [number, number, number, number])[]; floodCriterion: number } }
 interface Point { L: number; uG: number; meas: number; eng: number; dev: number }
 interface Runs {
   valenz: Record<string, { ae: readonly Point[]; kLa: readonly Point[] }>;
@@ -255,4 +256,21 @@ export function hetpExample(): { HG: number | null; HL: number | null; sweep: He
     if (lambda !== null && HOG !== null && HETP !== null && liquidShare !== null) sweep.push({ lambda, HOG, HETP, liquidShare });
   }
   return { HG: g("HG"), HL: g("HL"), sweep };
+}
+
+/** LABORATORY (read from the file of packingHydraulics01): one measured hydraulic point of Mellapak 250Y with air and water. */
+export interface HydraulicPoint { L: number; F: number; dPdz: number; holdup: number }
+/** One series of the laboratory, at the liquid load nearest to `load`, m3/(m2 h); the loads of a series differ in the second decimal. */
+export function hydraulicSeries(load: number): HydraulicPoint[] {
+  return T.wangHydraulics.points.filter((p) => Math.abs(p[0] - load) < 1).map(([L, F, dPdz, holdup]) => ({ L, F, dPdz, holdup }));
+}
+/** The pressure drop the laboratory takes as flood, Pa/m (the case's floodCriterion). */
+export const FLOOD_CRITERION = T.wangHydraulics.floodCriterion;
+/** The liquid load of the irrigated series the figure follows, m3/(m2 h): the lowest the laboratory ran. */
+export const FIGURE_LOAD = Math.min(...T.wangHydraulics.points.map((p) => p[0]).filter((l) => l > 0));
+/** The points of the figure: one below loading, the first whose holdup is above the plateau, and the first above the flood criterion. */
+export function hydraulicStates(): { below: HydraulicPoint; loading: HydraulicPoint; flood: HydraulicPoint; plateau: number } {
+  const s = hydraulicSeries(FIGURE_LOAD), plateau = s[Math.floor(s.length / 2)]!.holdup;
+  const i = s.findIndex((p) => p.holdup > plateau), f = s.findIndex((p) => p.dPdz >= FLOOD_CRITERION);
+  return { below: s[Math.floor(i / 2)]!, loading: s[i]!, flood: s[f]!, plateau };
 }

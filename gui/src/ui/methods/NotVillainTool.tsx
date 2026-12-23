@@ -30,6 +30,7 @@ import { Box, Stack, Table, Text, Title } from "@mantine/core";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import { NOT_VILLAIN_LIMITS, NOT_VILLAIN_OPENING, NOT_VILLAIN_QUIZ, NOT_VILLAIN_STEPS } from "./notVillainLesson.js";
+import { ExergyBarsFigure, HeatPumpLoopFigure } from "./notVillainFigures.js";
 import { DEFECTS, KISS_REF, NV, stepRows, type Row } from "./notVillainFacts.js";
 
 export const NOT_VILLAIN_THEORY_LABEL = "sec:not-the-villain";
@@ -88,12 +89,19 @@ function Defects(): JSX.Element {
   );
 }
 
+const FIGURE_OF: Record<number, React.ReactNode> = {
+  3: <HeatPumpLoopFigure mark={<><OriginMark of="engine" run={{ mode: "recorded", case: NV.heatPump, commit: "stored results of column14 and column44" }} note="the duties, the work and the temperatures" />
+    <OriginMark of="page" arithmetic="steam = reboiler duty less coil duty" /></>} />,
+  6: <ExergyBarsFigure mark={<><OriginMark of="engine" run={{ mode: "recorded", case: NV.heatPump, commit: "stored results of column14 and column44" }} note="the duties, the work, and the engine's exergy report as the case's README transcribes it" />
+    <OriginMark of="page" arithmetic="exergy of the steam = Q (1 − T0/T_steam); part that reaches the reboiler = that less the loss of the drop" /></>} />,
+};
+
 /** The sections of the chapter, as data; exported so a test reads the table of contents. */
 export function notVillainBlocks(): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   return NOT_VILLAIN_STEPS.map((s) => ({
     id: `step${s.n}`, title: s.title,
-    pieces: [{ kind: "step", n: s.n } as Piece, ...(s.n <= 7 ? [bench(<NumberCard n={s.n} />)] : s.n === 8 ? [bench(<Defects />)] : [])],
+    pieces: [{ kind: "step", n: s.n } as Piece, ...(FIGURE_OF[s.n] ? [bench(FIGURE_OF[s.n])] : []), ...(s.n <= 7 ? [bench(<NumberCard n={s.n} />)] : s.n === 8 ? [bench(<Defects />)] : [])],
   }));
 }
 

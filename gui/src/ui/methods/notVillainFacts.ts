@@ -73,6 +73,10 @@ export const primaryKW = (): [number, number] => [reboilerKW() / CITED.boilerEff
   trimKW() / CITED.boilerEfficiency + workKW() / CITED.electricityEfficiency];
 const steamFactor = (): number => 1 - CITED.T0 / CITED.steamK;
 export const exergyBoughtKW = (): [number, number] => [reboilerKW() * steamFactor(), trimKW() * steamFactor() + workKW()];
+/** PAGE: the exergy of the steam bought, before and after, split in what its drop to the reboiler temperature destroys (the README's hand figure) and what reaches the reboiler. */
+export function steamExergyKW(): { drop: number; reaches: number }[] {
+  return [reboilerKW(), trimKW()].map((q, i) => { const drop = T.readme.steamDrop_kW[i]!; return { drop, reaches: q * steamFactor() - drop }; });
+}
 export const etaIIPct = (): [number, number] => { const [b, a] = exergyBoughtKW(); return [100 * T.readme.Wsepmin_kW / b, 100 * T.readme.Wsepmin_kW / a]; };
 export const columnShareOfHeatPct = (): number => 100 * T.readme.destroyed_kW.column / reboilerKW();
 export const dTb = (): number => gold("before", "kpi", "splitter", "T_bottom") - gold("before", "kpi", "splitter", "T_top");

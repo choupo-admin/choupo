@@ -1137,7 +1137,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     blurb: "What the packing correlations say against what was measured.",
     label: "Packings",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption"],
+    origins: ["engine", "page", "reference", "assumption"],
     teaches: "What a packed bed asks of a correlation (the effective area, two film coefficients, the holdup and the pressure drop), a packing as a record and the sentence the engine prints for a packing declared with too few constants, two models on one bed, the effective area against two laboratories, the liquid and the gas film, the pressure drop, the holdup and the flood point, what the choice of law costs in the height of one bed, and the window of each law; three open problems with worked solutions.",
     theory: "sec:packing-correlations-chapter",
   },

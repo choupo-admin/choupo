@@ -37,6 +37,7 @@ import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import { METHOD_TOOLS } from "./registry.js";
+import { IonCloudFigure, SpeciesScaleFigure } from "./ionicSolutionsFigures.js";
 import {
   IONIC_LIMITS, IONIC_OPENING, IONIC_PROBLEMS, IONIC_PROBLEM_DATA, IONIC_STEPS, IONIC_VARIANTS,
 } from "./ionicSolutionsLesson.js";
@@ -304,9 +305,21 @@ export function IonicSolutionsTool({ results }: { results?: IonicRuns } = {}): J
     blocks: ionicBlocks({
       species: <SpeciesCard s={s} log={log} busy={busy} />,
       balances: <BalanceCard s={s} busy={busy} />,
-      charge: <ChargeCard s={s} log={log} busy={busy} />,
+      charge: (
+        <Stack gap="sm">
+          <ChargeCard s={s} log={log} busy={busy} />
+          <SpeciesScaleFigure s={s} mark={<><OriginMark of="engine" run={liveRun(IONIC_CASE, busy, "scale")} note="the five molalities of the run" />
+            <OriginMark of="page" arithmetic="ratio of the molalities of Na+ and H+; difference of those of OH- and H+" /></>} />
+        </Stack>
+      ),
       activities: <ActivityCard s={s} busy={busy} />,
-      strength: <StrengthCard s={s} busy={busy} />,
+      strength: (
+        <Stack gap="sm">
+          <IonCloudFigure s={s} mark={<><OriginMark of="engine" run={liveRun(IONIC_CASE, busy, "cloud")} note="the molality and the activity coefficient of Na+" />
+            <OriginMark of="page" arithmetic="activity = coefficient times molality over the standard molality" /></>} />
+          <StrengthCard s={s} busy={busy} />
+        </Stack>
+      ),
       ph: <PhCard s={s} busy={busy} />,
       variants: <VariantsTable />,
       problems: <Problems />,
