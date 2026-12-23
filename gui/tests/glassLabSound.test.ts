@@ -82,6 +82,14 @@ describe("labSound graph", () => {
     expect(made[0]!.master!.gain.value).toBeGreaterThan(0);
     snd.dispose();
   });
+  it("the pump hum starts with the sound, takes a level before and after it, and stops with it", async () => {
+    const { Ctor } = stub();
+    const snd = createLabSound(Ctor);
+    snd.voice("pump").set({ level: 0.5, rate: 6 });
+    await snd.enable();
+    expect(() => snd.voice("pump").set({ level: 2, pitch: 1.1 })).not.toThrow();
+    expect(() => snd.dispose()).not.toThrow();
+  });
   it("dispose closes the context and a later enable() does nothing", async () => {
     const { made, Ctor } = stub();
     const snd = createLabSound(Ctor);
