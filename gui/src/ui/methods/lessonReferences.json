@@ -595,7 +595,7 @@
         {
           "text": "Chilton, T. H.; Colburn, A. P. (1934). Mass Transfer (Absorption) Coefficients: Prediction from Data on Heat Transfer and Fluid Friction. Industrial & Engineering Chemistry 26(11), 1183–1187.",
           "doi": "10.1021/ie50299a012",
-          "note": "The j-factors and the analogy between the heat and the mass form of a film correlation (step 6); not the transfer-unit paper of 1935.",
+          "note": "The j-factors and the analogy between the heat and the mass form of a film correlation; not the transfer-unit paper of 1935.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ie50299a012: authors, title, container, volume 26, issue 11, pages 1183-1187 and year 1934 matched; text not read",
@@ -609,7 +609,7 @@
         {
           "text": "Buckingham, E. (1914). On Physically Similar Systems; Illustrations of the Use of Dimensional Equations. Physical Review 4(4), 345–376.",
           "doi": "10.1103/PhysRev.4.345",
-          "note": "The Pi theorem of step 1.",
+          "note": "The Pi theorem.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1103/PhysRev.4.345: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit)",
@@ -629,7 +629,7 @@
         {
           "text": "Churchill, S. W.; Usagi, R. (1972). A general expression for the correlation of rates of transfer and other phenomena. AIChE Journal 18(6), 1121–1128.",
           "doi": "10.1002/aic.690180606",
-          "note": "The blending form of step 13.",
+          "note": "The blending form.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/aic.690180606: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit)",
@@ -2962,7 +2962,7 @@
         {
           "text": "Harvie, C. E.; Møller, N.; Weare, J. H. (1984). The prediction of mineral solubilities in natural waters: the Na-K-Mg-Ca-H-Cl-SO4-OH-HCO3-CO3-CO2-H2O system to high ionic strengths at 25 °C. Geochim. Cosmochim. Acta 48, 723-751.",
           "doi": "10.1016/0016-7037(84)90098-X",
-          "note": "The multi-salt Pitzer assembly (pitzerHMW) step 5 points to for mixtures.",
+          "note": "The multi-salt Pitzer assembly (pitzerHMW) for mixtures.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0016-7037(84)90098-X: authors, title, container, volume, pages and year matched (electrolyte-models EduTool)",
@@ -2972,7 +2972,7 @@
         {
           "text": "Edwards, T. J.; Maurer, G.; Newman, J.; Prausnitz, J. M. (1978). Vapor-liquid equilibria in multicomponent aqueous solutions of volatile weak electrolytes. AIChE J. 24(6), 966–976.",
           "doi": "10.1002/aic.690240605",
-          "note": "The model (edwardsPitzer) step 5 points to for dissolved NH3, CO2 and H2S.",
+          "note": "The model (edwardsPitzer) for dissolved NH3, CO2 and H2S.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/aic.690240605: authors, title, container, volume, pages and year matched (electrolyte-models EduTool)",
@@ -3069,7 +3069,7 @@
         {
           "text": "Glueckauf, E. (1955). Theory of chromatography. Part 10. Formulae for diffusion into spheres and their application to chromatography. Trans. Faraday Soc. 51, 1540–1551.",
           "doi": "10.1039/TF9555101540",
-          "note": "The linear-driving-force approximation for a sphere, R/(5 D_e), behind the Biot-number estimate of step 5.",
+          "note": "The linear-driving-force approximation for a sphere, R/(5 D_e), behind the Biot-number estimate.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1039/TF9555101540: author, title, container, volume 51, pages 1540-1551 and year 1955 matched (batch-adsorption EduTool)",
@@ -3129,7 +3129,7 @@
         {
           "text": "Martin, A. J. P.; Synge, R. L. M. (1941). A new form of chromatogram employing two liquid phases. Biochemical Journal 35(12), 1358–1368.",
           "doi": "10.1042/bj0351358",
-          "note": "The plate model of step 2: the column as a series of equilibrium plates (their Eq. 1, p. 1360), its Gaussian limit and the t = 3 separation that leaves 0.13 % of a band on the wrong side (p. 1362).",
+          "note": "The plate model: the column as a series of equilibrium plates (their Eq. 1, p. 1360), its Gaussian limit and the t = 3 separation that leaves 0.13 % of a band on the wrong side (p. 1362).",
           "verified": {
             "method": "pdf",
             "evidence": "Library copy Articles/Adsorption-Chromatography/martin1941-new-form-chromatogram-two-liquid-phases.pdf: authors, title and date (received 19 November 1941) read on the first page; the theory (Eq. 1, the binomial table, the tail areas 15.9 %, 2.27 % and 0.13 % at t = 1, 2, 3) read on pp. 1359-1363; api.crossref.org/works/10.1042/bj0351358: authors, title, container, volume 35, issue 12, pages and year matched (chromatography EduTool integration review)",
@@ -3139,7 +3139,7 @@
         {
           "text": "van Deemter, J. J.; Zuiderweg, F. J.; Klinkenberg, A. (1956). Longitudinal diffusion and resistance to mass transfer as causes of nonideality in chromatography. Chemical Engineering Science 5(6), 271–289.",
           "doi": "10.1016/0009-2509(56)80003-1",
-          "note": "The plate-height equation of step 3: the page's eddy and axial-diffusion terms are their Eqs. 47 to 49, its mass-transfer term their Eq. 38 with the film and particle resistances lumped into one rate constant.",
+          "note": "The plate-height equation: the page's eddy and axial-diffusion terms are their Eqs. 47 to 49, its mass-transfer term their Eq. 38 with the film and particle resistances lumped into one rate constant.",
           "verified": {
             "method": "pdf",
             "evidence": "Library copy Articles/Adsorption-Chromatography/vandeemter1956-longitudinal-diffusion-mass-transfer-chromatography.pdf: title, authors and 'Vol. 5, pp 271 to 289' read on the first page; Eqs. 38 to 49, the list of symbols (p. 288) and the labyrinth and eddy factors (pp. 281-282) read as page images; api.crossref.org/works/10.1016/0009-2509(56)80003-1: authors, title, container, volume 5, issue 6, pages and year matched (chromatography EduTool integration review)",
@@ -3159,7 +3159,7 @@
         {
           "text": "Guiochon, G. (2002). Preparative liquid chromatography. Journal of Chromatography A 965(1–2), 129–161.",
           "doi": "10.1016/S0021-9673(01)01471-6",
-          "note": "A review of overloaded (preparative) elution, the subject of steps 5 and 6. It is not in the library: the statements of those steps are checked against Schmidt-Traub, Schulte and Seidel-Morgenstern, chapter 2, and the review itself was not read.",
+          "note": "A review of overloaded (preparative) elution. The statements on overloaded elution are checked against Schmidt-Traub, Schulte and Seidel-Morgenstern, chapter 2, and the review itself was not read.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/S0021-9673(01)01471-6: authors, title, container, volume 965, issues 1-2, pages 129-161 and year matched, re-run 2026-11-12 (chromatography EduTool integration review); the review itself was not read",
@@ -3279,7 +3279,7 @@
         {
           "text": "Gall, J. (1977). Systemantics. New York: Quadrangle/The New York Times Book Co.",
           "url": "https://openlibrary.org/works/OL5286182W",
-          "note": "The source of the rule that a complex system that works grew from a simple system that worked (step 6).  The page paraphrases it; the wording was not checked against the book.",
+          "note": "The source of the rule that a complex system that works grew from a simple system that worked.  The page paraphrases it; the wording was not checked against the book.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library search and work record OL5286182W fetched 2026-11-12: title Systemantics, author John Gall, publishers Quadrangle/New York Times Book Co. and General Systemantics Press, publish years 1977 and 1986; the book was not read",
@@ -3293,7 +3293,7 @@
         {
           "text": "Wen, C. Y.; Yu, Y. H. (1966). A generalized method for predicting the minimum fluidization velocity. AIChE Journal 12(3), 610–612.",
           "doi": "10.1002/aic.690120343",
-          "note": "The correlation of step 1 set beside the Ergun root; its constants on the page are unchecked against the paper.",
+          "note": "The correlation set beside the Ergun root; its constants on the page are unchecked against the paper.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/aic.690120343: authors, title, container, volume, issue, pages and year matched (Wen, Yu; AIChE Journal 12(3) 610-612, 1966; fluidised-beds EduTool)",
@@ -3303,7 +3303,7 @@
         {
           "text": "Geldart, D. (1973). Types of gas fluidization. Powder Technology 7(5), 285–292.",
           "doi": "10.1016/0032-5910(73)80037-3",
-          "note": "The four groups of step 2; the page draws its own straight-line approximation of the map, not the map.",
+          "note": "The four groups; the page draws its own straight-line approximation of the map, not the map.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0032-5910(73)80037-3: authors, title, container, volume, issue, pages and year matched (Geldart; Powder Technology 7(5) 285-292, 1973; fluidised-beds EduTool)",
@@ -3313,7 +3313,7 @@
         {
           "text": "Abrahamsen, A. R.; Geldart, D. (1980). Behaviour of gas-fluidized beds of fine powders part I. Homogeneous expansion. Powder Technology 26(1), 35–46.",
           "doi": "10.1016/0032-5910(80)85005-4",
-          "note": "The minimum bubbling velocity of a group A powder (step 3); constants unchecked.",
+          "note": "The minimum bubbling velocity of a group A powder; constants unchecked.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0032-5910(80)85005-4: authors, title, container, volume, issue, pages and year matched (Abrahamsen, Geldart; Powder Technology 26(1) 35-46, 1980; fluidised-beds EduTool)",
@@ -3323,7 +3323,7 @@
         {
           "text": "Bi, H. T.; Grace, J. R. (1995). Flow regime diagrams for gas-solid fluidization and upward transport. International Journal of Multiphase Flow 21(6), 1229–1236.",
           "doi": "10.1016/0301-9322(95)00037-X",
-          "note": "The onsets of turbulent fluidisation and of significant entrainment (step 3); constants unchecked.",
+          "note": "The onsets of turbulent fluidisation and of significant entrainment; constants unchecked.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0301-9322(95)00037-X: authors, title, container, volume, issue, pages and year matched (Bi, Grace; Int. J. Multiphase Flow 21(6) 1229-1236, 1995; fluidised-beds EduTool)",
@@ -3333,7 +3333,7 @@
         {
           "text": "Mori, S.; Wen, C. Y. (1975). Estimation of bubble diameter in gaseous fluidized beds. AIChE Journal 21(1), 109–115.",
           "doi": "10.1002/aic.690210114",
-          "note": "The bubble diameter along the height of step 4; constants and stated ranges unchecked.",
+          "note": "The bubble diameter along the height; constants and stated ranges unchecked.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/aic.690210114: authors, title, container, volume, issue, pages and year matched (Mori, Wen; AIChE Journal 21(1) 109-115, 1975; fluidised-beds EduTool)",
@@ -3342,7 +3342,7 @@
         },
         {
           "text": "Kunii, D.; Levenspiel, O. (1991). Fluidization Engineering, 2nd ed. Butterworth-Heinemann. ISBN 978-0-409-90233-4.",
-          "note": "The bubble, cloud, wake and emulsion picture and the bubble-to-cloud exchange coefficient of step 4.",
+          "note": "The bubble, cloud, wake and emulsion picture and the bubble-to-cloud exchange coefficient.",
           "verified": {
             "method": "catalogue",
             "evidence": "Open Library ISBN 0409902330 (openlibrary.org/isbn/0409902330.json): 'Fluidization Engineering, Second Edition', Butterworth-Heinemann, 25 October 1991, ISBN-13 9780409902334; chapters of the same edition on Crossref, e.g. 10.1016/b978-0-08-050664-7.50009-3 (fluidised-beds EduTool)",
@@ -3376,7 +3376,7 @@
         {
           "text": "Pelkonen, S.; Górak, A.; Ohligschläger, A.; Kaesemann, R. (2001). Experimental study on multicomponent distillation in packed columns. Chem. Eng. Process. 40(3), 235–243.",
           "doi": "10.1016/S0255-2701(00)00117-3",
-          "note": "Experiment AMIW3 (acetone, methanol, 2-propanol, water on structured packing, total reflux): the equilibrium-stage model and an equal-diffusivity model predicted a 2-propanol reboiler where the experiment and the nonequilibrium model gave water.  Read by the project's coordinating session, not opened for this page.",
+          "note": "Experiment AMIW3 (acetone, methanol, 2-propanol, water on structured packing, total reflux): the equilibrium-stage model and an equal-diffusivity model predicted a 2-propanol reboiler where the experiment and the nonequilibrium model gave water.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/S0255-2701(00)00117-3: authors Pelkonen, Górak, Ohligschläger and Kaesemann, title, container (Chemical Engineering and Processing), volume 40, issue 3, pages 235-243, year 2001 matched (equilibrium-or-rate-based, second round).  The paper's content (section 5 and Fig. 5, pp. 241-242, experiment AMIW3 of Table 5) was read on its page images by the project's coordinating session on 2026-11-13; this page's author did not open it",
@@ -3406,7 +3406,7 @@
         {
           "text": "Krishnamurthy, R.; Taylor, R. (1985). A nonequilibrium stage model of multicomponent separation processes. Part I: Model description and method of solution. AIChE J. 31(3), 449–456.",
           "doi": "10.1002/aic.690310312",
-          "note": "Unequal and unbounded component efficiencies in multicomponent mixtures (pp. 449-450); the equation counts of its own formulation, 70 against 160 and 550 against no fewer than 1 300, 2c+1 against 5c+1 variables per stage, a considerable difference but a minor drawback (pp. 453-454).  Read by the project's coordinating session, not opened for this page.",
+          "note": "Unequal and unbounded component efficiencies in multicomponent mixtures (pp. 449-450); the equation counts of its own formulation, 70 against 160 and 550 against no fewer than 1 300, 2c+1 against 5c+1 variables per stage, a considerable difference but a minor drawback (pp. 453-454).",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/aic.690310312: authors Krishnamurthy and Taylor, title, AIChE Journal, volume 31, issue 3, pages 449-456, March 1985 matched (equilibrium-or-rate-based, third round); the DOI is Crossref's and is not printed on the paper's pages. The content was read by the project's coordinating session on 2026-11-13 from the file's text layer and NOT opened for this page; the coordinator re-checked the two equation counts, the minor-drawback remark (p. 454) and the unequal-and-unbounded statement (p. 450) against the text himself; the other rows used here (p. 449, unequal efficiencies set equal for lack of anything better; p. 453, 2c+1 against 5c+1) were not re-checked",
@@ -3416,7 +3416,7 @@
         {
           "text": "Taylor, R.; Krishna, R. (2000). Modelling reactive distillation. Chem. Eng. Sci. 55(22), 5183–5229.",
           "doi": "10.1016/S0009-2509(00)00120-2",
-          "note": "Component efficiencies with three or more components (section 3.7, p. 5205); equilibrium with an efficiency against nonequilibrium on reactive tray columns (section 5.3, p. 5210); what a nonequilibrium model needs (p. 5209) and the data that are lacking, preliminary against final design, dynamics (section 7, p. 5220).  Read by the project's coordinating session, not opened for this page.",
+          "note": "Component efficiencies with three or more components (section 3.7, p. 5205); equilibrium with an efficiency against nonequilibrium on reactive tray columns (section 5.3, p. 5210); what a nonequilibrium model needs (p. 5209) and the data that are lacking, preliminary against final design, dynamics (section 7, p. 5220).",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/S0009-2509(00)00120-2: authors Taylor and Krishna, title, Chemical Engineering Science, volume 55, issue 22, pages 5183-5229, November 2000 matched (equilibrium-or-rate-based, third round). The content was read by the project's coordinating session on 2026-11-13 from the file's text layer and NOT opened for this page; the coordinator re-checked p. 5205 (unequal efficiencies above one and below zero) and p. 5220 (preliminary and final design, dynamics, the missing data) himself; the p. 5209 list of what the model needs and the section 5.3 comparison on p. 5210 (close agreement only when the tray efficiency could be predicted correctly) were read by the reading general and NOT re-checked by the coordinator",
@@ -3426,7 +3426,7 @@
         {
           "text": "Taylor, R.; Kooijman, H. A. (2014). Mass Transfer in Distillation. In: Distillation: Fundamentals and Principles, pp. 97–143.",
           "doi": "10.1016/B978-0-12-386547-2.00003-X",
-          "note": "On a tray, plug-flow liquid against fully mixed raises the overall transfer rate by up to about 20 % (section 3.8, pp. 126-127).  Read by the project's coordinating session, not opened for this page.",
+          "note": "On a tray, plug-flow liquid against fully mixed raises the overall transfer rate by up to about 20 % (section 3.8, pp. 126-127).",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/B978-0-12-386547-2.00003-X: authors Taylor and Kooijman, title 'Mass Transfer in Distillation', container 'Distillation', pages 97-143, 2014 matched (equilibrium-or-rate-based, third round); the DOI is printed on the chapter's first page per the reading note. The content was read by the project's coordinating session on 2026-11-13 from the file's text layer and NOT opened for this page; the coordinator re-checked the 20 % of the tray flow model (pp. 126-127) himself",
@@ -4488,20 +4488,20 @@
         {
           "text": "Bowman, R. A.; Mueller, A. C.; Nagle, W. M. (1940). Mean Temperature Difference in Design. Transactions of the ASME 62(4), 283–293.",
           "doi": "10.1115/1.4021450",
-          "note": "The paper to which the correction factor F of the log-mean difference for multipass and cross-flow exchangers is attributed.  Bibliographic record only: the paper was not read for this page.",
+          "note": "The paper to which the correction factor F of the log-mean difference for multipass and cross-flow exchangers is attributed.  The text was not read for this chapter.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works?query.bibliographic (2026-12-12, C674): DOI 10.1115/1.4021450, title 'Mean Temperature Difference in Design', authors Bowman, Mueller, Nagle, volume 62, pages 283-293, issued 1940-05; Crossref lists the container under the journal's present name, Journal of Fluids Engineering",
+            "evidence": "api.crossref.org/works?query.bibliographic (2026-12-12, C674): DOI 10.1115/1.4021450, title 'Mean Temperature Difference in Design', authors Bowman, Mueller, Nagle, volume 62, pages 283-293, issued 1940-05; Crossref lists the container under the journal's present name, Journal of Fluids Engineering. Bibliographic record only: the paper was not read for this page.",
             "date": "2026-12-12"
           }
         },
         {
           "text": "Shah, R. K.; Sekulić, D. P. (2003). Fundamentals of Heat Exchanger Design. Wiley. ISBN 978-0-471-32171-2.",
           "doi": "10.1002/9780470172605",
-          "note": "A design text on the subject of this chapter (classification of exchangers, thermal resistances, overall coefficient).  Bibliographic record only: no chapter, page or equation of it was read for this page, and the table of variants is not taken from it.",
+          "note": "A design text on the subject of this chapter (classification of exchangers, thermal resistances, overall coefficient).  The text was not read for this chapter.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1002/9780470172605 (2026-12-12, C674): type monograph, title 'Fundamentals of Heat Exchanger Design', authors Ramesh K. Shah and Dušan P. Sekulić, publisher Wiley, issued 2003-07-25, ISBNs 9780471321712 and 9780470172605",
+            "evidence": "api.crossref.org/works/10.1002/9780470172605 (2026-12-12, C674): type monograph, title 'Fundamentals of Heat Exchanger Design', authors Ramesh K. Shah and Dušan P. Sekulić, publisher Wiley, issued 2003-07-25, ISBNs 9780471321712 and 9780470172605. Bibliographic record only: no chapter, page or equation of it was read for this page, and the table of variants is not taken from it.",
             "date": "2026-12-12"
           }
         },
@@ -5654,10 +5654,10 @@
       "references": [
         {
           "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2016). Separation Process Principles with Applications Using Process Simulators, 4th ed. Wiley. ISBN 978-1-119-23959-8.",
-          "note": "The balances written on the boundary of a column (overall, component, energy) and on a section, as the textbook states them for distillation; the bibliographic record only was verified, the pages that state the balances were not re-read for this chapter.",
+          "note": "The balances written on the boundary of a column (overall, component, energy) and on a section, as the textbook states them for distillation.",
           "verified": {
             "method": "pdf",
-            "evidence": "~/Choupo-Literature/Books/seader-separation-process-principles-4ed.pdf read: front matter (Fourth edition, Wiley 2016, ISBN 978-1-119-23959-8), chapter 4 title 'Single Equilibrium Stages and Flash Calculations' and the text 'relative volatility, KA/KB, (4-10)' (C535 distillation, Flash)  (record carried to column-system, C674, 2026-12-13: the front matter is what was read; the chapters on distillation were not read for this page)",
+            "evidence": "~/Choupo-Literature/Books/seader-separation-process-principles-4ed.pdf read: front matter (Fourth edition, Wiley 2016, ISBN 978-1-119-23959-8), chapter 4 title 'Single Equilibrium Stages and Flash Calculations' and the text 'relative volatility, KA/KB, (4-10)' (C535 distillation, Flash)  (record carried to column-system, C674, 2026-12-13: the front matter is what was read; the chapters on distillation were not read for this page). The bibliographic record only was verified, the pages that state the balances were not re-read for this chapter.",
             "date": "2026-11-28"
           }
         }
@@ -5820,10 +5820,10 @@
       "references": [
         {
           "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
-          "note": "The steady-state balances of a flow system and the first law written on the same boundary, as the textbook states them; the bibliographic record only was verified, the pages that state the balances were not re-read for this chapter.",
+          "note": "The steady-state balances of a flow system and the first law written on the same boundary, as the textbook states them.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to process-formulation, C747 P1, 2026-12-15: the catalogue record is what was checked; the chapters were not read for this page)",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to process-formulation, C747 P1, 2026-12-15: the catalogue record is what was checked; the chapters were not read for this page). The bibliographic record only was verified, the pages that state the balances were not re-read for this chapter.",
             "date": "2026-12-15"
           }
         },
@@ -5843,10 +5843,10 @@
       "references": [
         {
           "text": "Seborg, D. E.; Edgar, T. F.; Mellichamp, D. A.; Doyle III, F. J. (2017). Process Dynamics and Control, 4th ed. Wiley, Hoboken.",
-          "note": "The first-order lag of a well-mixed tank, the integrating process of a level held by a pump and the frequency response of a first-order system, as the textbook states them; the bibliographic record only was verified for this chapter, the pages on first-order and integrating processes were not re-read.",
+          "note": "The first-order lag of a well-mixed tank, the integrating process of a level held by a pump and the frequency response of a first-order system, as the textbook states them.",
           "verified": {
             "method": "catalogue",
-            "evidence": "record carried from loop-placement (C535), where the library copy Books/seborg-process-dynamics-control-4ed.pdf was checked on its title page and copyright line (2026-11-22); the chapters on first-order dynamics and on frequency response were not read for this page (C775, 2026-12-19)",
+            "evidence": "record carried from loop-placement (C535), where the library copy Books/seborg-process-dynamics-control-4ed.pdf was checked on its title page and copyright line (2026-11-22); the chapters on first-order dynamics and on frequency response were not read for this page (C775, 2026-12-19). The bibliographic record only was verified for this chapter, the pages on first-order and integrating processes were not re-read.",
             "date": "2026-12-19"
           }
         }
@@ -5856,39 +5856,39 @@
       "references": [
         {
           "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
-          "note": "The Gibbs energy as the potential at constant T and P, the chemical potential and the criterion of phase and chemical equilibrium as the textbook states them; the bibliographic record only was verified, the pages were not re-read for this chapter.",
+          "note": "The Gibbs energy as the potential at constant T and P, the chemical potential and the criterion of phase and chemical equilibrium as the textbook states them.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to thermodynamic-system, C674, 2026-12-12: catalogue record only; text not read) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to thermodynamic-system, C674, 2026-12-12: catalogue record only; text not read) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified, the pages were not re-read for this chapter.",
             "date": "2026-11-09"
           }
         },
         {
           "text": "Prausnitz, J. M.; Lichtenthaler, R. N.; Gomes de Azevedo, E. (1999). Molecular Thermodynamics of Fluid-Phase Equilibria, 3rd ed. Prentice Hall PTR. ISBN 0-13-977745-8.",
-          "note": "Fugacity, activity and the chemical potential of a component of a mixture; the bibliographic record only was verified.",
+          "note": "Fugacity, activity and the chemical potential of a component of a mixture.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         },
         {
           "text": "Lewis, G. N. (1901). The Law of Physico-Chemical Change. Proceedings of the American Academy of Arts and Sciences 37(3), 49 ff.",
           "doi": "10.2307/20021635",
-          "note": "The origin of the fugacity as the pressure scale of the chemical potential; the bibliographic record only was verified.",
+          "note": "The origin of the fugacity as the pressure scale of the chemical potential.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.2307/20021635: author (Lewis), title, container (Proceedings of the American Academy of Arts and Sciences), volume 37, issue 3, first page 49 and year 1901 matched (C674 mixture-equilibrium, 2026-12-13); the last page is not given by Crossref and is not cited (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "api.crossref.org/works/10.2307/20021635: author (Lewis), title, container (Proceedings of the American Academy of Arts and Sciences), volume 37, issue 3, first page 49 and year 1901 matched (C674 mixture-equilibrium, 2026-12-13); the last page is not given by Crossref and is not cited (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-12-13"
           }
         },
         {
           "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387–535.",
           "doi": "10.1063/1.1461829",
-          "note": "IAPWS-95, the formulation of the engine's reference equation of state for water (the case refEoS02); the bibliographic record only was verified.",
+          "note": "IAPWS-95, the formulation of the engine's reference equation of state for water (the case refEoS02).",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, container, volume, pages and year matched (utilities-heat-quality lesson) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, container, volume, pages and year matched (utilities-heat-quality lesson) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-12-03"
           }
         }
@@ -5928,10 +5928,10 @@
         {
           "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387–535.",
           "doi": "10.1063/1.1461829",
-          "note": "IAPWS-95, the formulation of the engine's reference equation of state for water (the case refEoS02); the bibliographic record only was verified.",
+          "note": "IAPWS-95, the formulation of the engine's reference equation of state for water (the case refEoS02).",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, container, volume, pages and year matched (utilities-heat-quality lesson) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to pure-fluid-states, C747 P3, 2026-12-15: the record is what was checked; the text was not re-read for this chapter)",
+            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, container, volume, pages and year matched (utilities-heat-quality lesson) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to pure-fluid-states, C747 P3, 2026-12-15: the record is what was checked; the text was not re-read for this chapter). The bibliographic record only was verified.",
             "date": "2026-12-03"
           }
         }
@@ -5941,39 +5941,39 @@
       "references": [
         {
           "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
-          "note": "The Gibbs energy as the potential at constant T and P, the chemical potential and the criterion of phase and chemical equilibrium as the textbook states them; the bibliographic record only was verified, the pages were not re-read for this chapter.",
+          "note": "The Gibbs energy as the potential at constant T and P, the chemical potential and the criterion of phase and chemical equilibrium as the textbook states them.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to thermodynamic-system, C674, 2026-12-12: catalogue record only; text not read) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to thermodynamic-system, C674, 2026-12-12: catalogue record only; text not read) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified, the pages were not re-read for this chapter.",
             "date": "2026-11-09"
           }
         },
         {
           "text": "Prausnitz, J. M.; Lichtenthaler, R. N.; Gomes de Azevedo, E. (1999). Molecular Thermodynamics of Fluid-Phase Equilibria, 3rd ed. Prentice Hall PTR. ISBN 0-13-977745-8.",
-          "note": "Fugacity, activity and the chemical potential of a component of a mixture; the bibliographic record only was verified.",
+          "note": "Fugacity, activity and the chemical potential of a component of a mixture.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "Open Library ISBN 0139777458: authors, title, 3rd ed., Prentice Hall PTR, 1999 (C259 thermodynamics-and-reaction audit) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         },
         {
           "text": "Lewis, G. N. (1901). The Law of Physico-Chemical Change. Proceedings of the American Academy of Arts and Sciences 37(3), 49 ff.",
           "doi": "10.2307/20021635",
-          "note": "The origin of the fugacity as the pressure scale of the chemical potential; the bibliographic record only was verified.",
+          "note": "The origin of the fugacity as the pressure scale of the chemical potential.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.2307/20021635: author (Lewis), title, container (Proceedings of the American Academy of Arts and Sciences), volume 37, issue 3, first page 49 and year 1901 matched (C674 mixture-equilibrium, 2026-12-13); the last page is not given by Crossref and is not cited (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "api.crossref.org/works/10.2307/20021635: author (Lewis), title, container (Proceedings of the American Academy of Arts and Sciences), volume 37, issue 3, first page 49 and year 1901 matched (C674 mixture-equilibrium, 2026-12-13); the last page is not given by Crossref and is not cited (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-12-13"
           }
         },
         {
           "text": "Wagner, W.; Pruß, A. (2002). The IAPWS Formulation 1995 for the Thermodynamic Properties of Ordinary Water Substance for General and Scientific Use. J. Phys. Chem. Ref. Data 31(2), 387–535.",
           "doi": "10.1063/1.1461829",
-          "note": "IAPWS-95, the formulation of the engine's reference equation of state for water (the case refEoS02); the bibliographic record only was verified.",
+          "note": "IAPWS-95, the formulation of the engine's reference equation of state for water (the case refEoS02).",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, container, volume, pages and year matched (utilities-heat-quality lesson) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "api.crossref.org/works/10.1063/1.1461829: authors, title, container, volume, pages and year matched (utilities-heat-quality lesson) (record carried to gibbs-chemical-potential, C747 P2, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter) (record carried to phases-in-contact, C747 P4, 2026-12-15: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-12-03"
           }
         }
@@ -6032,7 +6032,7 @@
         {
           "text": "Chen, J. C. (1966). Correlation for Boiling Heat Transfer to Saturated Fluids in Convective Flow. Ind. Eng. Chem. Process Des. Dev. 5(3), 322–329.",
           "doi": "10.1021/i260019a023",
-          "note": "Chen's two-term flow-boiling correlation of the thermosiphon's boiling zone (step 4).",
+          "note": "Chen's two-term flow-boiling correlation of the thermosiphon's boiling zone.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/i260019a023: author, title, container, volume, issue, pages and year matched (C588 reboiler-condenser-choice)",
@@ -6046,7 +6046,7 @@
         {
           "text": "Valenz, L.; Rejl, F. J.; Šíma, J.; Linek, V. (2011). Absorption Mass-Transfer Characteristics of Mellapak Packings Series. Ind. Eng. Chem. Res. 50(21), 12134–12142.",
           "doi": "10.1021/ie200577k",
-          "note": "The first laboratory of steps 4 and 5: the effective area by chemisorption and the volumetric liquid-side coefficient by oxygen desorption on Mellapak 250Y.",
+          "note": "The first laboratory: the effective area by chemisorption and the volumetric liquid-side coefficient by oxygen desorption on Mellapak 250Y.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ie200577k: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
@@ -6056,7 +6056,7 @@
         {
           "text": "Wang, C.; Song, Y.; Seibert, A. F.; Rochelle, G. T. (2016). Dimensionless Models for Predicting the Effective Area, Liquid-Film, and Gas-Film Mass-Transfer Coefficients of Packing. Ind. Eng. Chem. Res. 55(18), 5373–5384.",
           "doi": "10.1021/acs.iecr.5b04635",
-          "note": "The journal paper of the second laboratory's film and area laws; the measured points of steps 4 to 7 are those of its author's dissertation (Appendices C and D, University of Texas at Austin, 2015), which carries no DOI and is cited in the Theory Guide, not verified here.",
+          "note": "The journal paper of the second laboratory's film and area laws; the measured points are those of its author's dissertation (Appendices C and D, University of Texas at Austin, 2015), which carries no DOI and is cited in the Theory Guide, not verified here.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/acs.iecr.5b04635: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
@@ -6066,7 +6066,7 @@
         {
           "text": "Rocha, J. A.; Bravo, J. L.; Fair, J. R. (1996). Distillation Columns Containing Structured Packings: A Comprehensive Model for Their Performance. 2. Mass-Transfer Model. Ind. Eng. Chem. Res. 35(5), 1660–1667.",
           "doi": "10.1021/ie940406i",
-          "note": "The area and film laws the first rows of steps 4 to 6 evaluate.",
+          "note": "The area and film laws the first rows evaluate.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/ie940406i: authors, title (part 2), container, volume, issue, pages and year matched (C733 packing-correlations)",
@@ -6076,7 +6076,7 @@
         {
           "text": "Tsai, R. E.; Seibert, A. F.; Eldridge, R. B.; Rochelle, G. T. (2011). A dimensionless model for predicting the mass-transfer area of structured packing. AIChE J. 57(5), 1173–1184.",
           "doi": "10.1002/aic.12345",
-          "note": "The effective-area law of step 4 and its printed window (step 9).",
+          "note": "The effective-area law and its printed window.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/aic.12345: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
@@ -6086,7 +6086,7 @@
         {
           "text": "Billet, R.; Schultes, M. (1999). Prediction of Mass Transfer Columns with Dumped and Arranged Packings: Updated Summary of the Calculation Method of Billet and Schultes. Chem. Eng. Res. Des. 77(6), 498–504.",
           "doi": "10.1205/026387699526520",
-          "note": "The model of the two ring packings of steps 3 to 7.",
+          "note": "The model of the two ring packings.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1205/026387699526520: authors, title, container, volume, issue, pages and year matched (C733 packing-correlations)",
@@ -6233,28 +6233,28 @@
         {
           "text": "Douglas, J. M. (1985). A hierarchical decision procedure for process synthesis. AIChE Journal 31(3), 353–362.",
           "doi": "10.1002/aic.690310302",
-          "note": "The hierarchical order of the design decisions (input-output structure, recycle, separation, energy) and the economic potential as the first test of a route; the bibliographic record only was verified.",
+          "note": "The hierarchical order of the design decisions (input-output structure, recycle, separation, energy) and the economic potential as the first test of a route.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1002/aic.690310302: authors, title, container, volume, pages and year matched (C259 design-and-economics audit) (record carried to product-to-investment, C747 P9, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "api.crossref.org/works/10.1002/aic.690310302: authors, title, container, volume, pages and year matched (C259 design-and-economics audit) (record carried to product-to-investment, C747 P9, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         },
         {
           "text": "Douglas, J. M. (1988). Conceptual Design of Chemical Processes. McGraw-Hill. ISBN 0-07-017762-7.",
-          "note": "The book form of the hierarchy of decisions and the economic potential; the bibliographic record only was verified.",
+          "note": "The book form of the hierarchy of decisions and the economic potential.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library ISBN 0070177627: author, title, McGraw-Hill, 1988, 601 pp. (C259 thermodynamics-and-reaction audit; C259 design-and-economics audit) (record carried to product-to-investment, C747 P9, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "Open Library ISBN 0070177627: author, title, McGraw-Hill, 1988, 601 pp. (C259 thermodynamics-and-reaction audit; C259 design-and-economics audit) (record carried to product-to-investment, C747 P9, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         },
         {
           "text": "Turton, R.; Shaeiwitz, J. A.; Bhattacharyya, D.; Whiting, W. B. (2018). Analysis, Synthesis, and Design of Chemical Processes, 5th ed. Prentice Hall / Pearson. ISBN 978-0-13-417740-3.",
-          "note": "The cost of manufacture, the fixed and working capital and the discounted cash flow the engine's appraisal follows; the bibliographic record only was verified.",
+          "note": "The cost of manufacture, the fixed and working capital and the discounted cash flow the engine's appraisal follows.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library: ISBN 9780134177403, Prentice Hall PTR, 2018, author Richard A. Turton (C259 design-and-economics audit; C259 numerics audit) (record carried to product-to-investment, C747 P9, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "Open Library: ISBN 9780134177403, Prentice Hall PTR, 2018, author Richard A. Turton (C259 design-and-economics audit; C259 numerics audit) (record carried to product-to-investment, C747 P9, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         }
@@ -6264,40 +6264,40 @@
       "references": [
         {
           "text": "Stumm, W.; Morgan, J. J. (1996). Aquatic Chemistry: Chemical Equilibria and Rates in Natural Waters, 3rd ed. Wiley. ISBN 0-471-51185-4.",
-          "note": "Ionic strength, the charge balance and the pH of natural waters as the textbook states them; the bibliographic record only was verified.",
+          "note": "Ionic strength, the charge balance and the pH of natural waters as the textbook states them.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library ISBN 0471511854: authors, title, 3rd ed., Wiley, 1996 (C259 thermodynamics-and-reaction audit) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "Open Library ISBN 0471511854: authors, title, 3rd ed., Wiley, 1996 (C259 thermodynamics-and-reaction audit) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         },
         {
           "text": "Parkhurst, D. L.; Appelo, C. A. J. (2013). Description of Input and Examples for PHREEQC Version 3. U.S. Geological Survey Techniques and Methods 6-A43.",
           "doi": "10.3133/tm6A43",
-          "note": "The pH scale, the charge-balance residual and the Davies convention of the speciation the engine follows; the bibliographic record only was verified.",
+          "note": "The pH scale, the charge-balance residual and the Davies convention of the speciation the engine follows.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.3133/tm6A43: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "api.crossref.org/works/10.3133/tm6A43: authors, title, container, volume, pages and year matched (C259 thermodynamics-and-reaction audit) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         },
         {
           "text": "Hamer, W. J.; Wu, Y.-C. (1972). Osmotic Coefficients and Mean Activity Coefficients of Uni-univalent Electrolytes in Water at 25°C. J. Phys. Chem. Ref. Data 1(4), 1047–1100.",
           "doi": "10.1063/1.3253108",
-          "note": "Measured mean ionic activity coefficients of uni-univalent salts at 25 C, the quantity that the mean coefficient of the chapter is; the bibliographic record only was verified.",
+          "note": "Measured mean ionic activity coefficients of uni-univalent salts at 25 C, the quantity that the mean coefficient of the chapter is.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "api.crossref.org/works/10.1063/1.3253108: authors, title, container, volume, pages and year matched (electrolyte-models EduTool) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-12"
           }
         },
         {
           "text": "Davies, C. W. (1938). The extent of dissociation of salts in water. Part VIII. An equation for the mean ionic activity coefficient of an electrolyte in water, and a revision of the dissociation constants of some sulphates. J. Chem. Soc., 2093–2098.",
           "doi": "10.1039/JR9380002093",
-          "note": "The equation of the activity coefficient the engine applies in the dilute case of the chapter; the bibliographic record only was verified.",
+          "note": "The equation of the activity coefficient the engine applies in the dilute case of the chapter.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1039/JR9380002093: author, title, container, page and year matched (electrolyte-models EduTool) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "api.crossref.org/works/10.1039/JR9380002093: author, title, container, page and year matched (electrolyte-models EduTool) (record carried to ionic-solutions, C747 P6, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-12"
           }
         }
@@ -6307,10 +6307,10 @@
       "references": [
         {
           "text": "Bird, R. B.; Stewart, W. E.; Lightfoot, E. N. (2002). Transport Phenomena, 2nd ed. Wiley. ISBN 0471410772.",
-          "note": "The balance on a differential volume and the three flux laws as the textbook states them; the bibliographic record only was verified.",
+          "note": "The balance on a differential volume and the three flux laws as the textbook states them.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library ISBN 0471410772: authors, title, 2nd ed., Wiley, 2002 (C259 thermodynamics-and-reaction audit) (record carried to dimensionless-groups, C721 G1a, 2026-12-15: catalogue record only; text not read) (record carried to local-balance, C747 P7, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "Open Library ISBN 0471410772: authors, title, 2nd ed., Wiley, 2002 (C259 thermodynamics-and-reaction audit) (record carried to dimensionless-groups, C721 G1a, 2026-12-15: catalogue record only; text not read) (record carried to local-balance, C747 P7, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         },
@@ -6417,19 +6417,19 @@
         {
           "text": "Fenske, M. R. (1932). Fractionation of Straight-Run Pennsylvania Gasoline. Ind. Eng. Chem. 24(5), 482–485.",
           "doi": "10.1021/ie50269a003",
-          "note": "The minimum number of stages at total reflux, the equation of the chapter's fifth step; the bibliographic record only was verified.",
+          "note": "The minimum number of stages at total reflux, the limiting equation of the chapter.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1021/ie50269a003: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit) (record carried to unit-operation-principle, C747 P8, 2026-12-19: the citation text and the identifier are the verified ones)",
+            "evidence": "api.crossref.org/works/10.1021/ie50269a003: authors, title, container, volume, pages and year matched (C259 separations/heat/control audit) (record carried to unit-operation-principle, C747 P8, 2026-12-19: the citation text and the identifier are the verified ones). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         },
         {
           "text": "Seader, J. D.; Henley, E. J.; Roper, D. K. (2011). Separation Process Principles: Chemical and Biochemical Operations, 3rd ed. Wiley. ISBN 978-0-470-48183-7.",
-          "note": "The purity, the recovery, the separation factor and the equilibrium stage as the separation-process textbooks define them; the bibliographic record only was verified.",
+          "note": "The purity, the recovery, the separation factor and the equilibrium stage as the separation-process textbooks define them.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library ISBN 9780470481837 (openlibrary.org/isbn/9780470481837.json): title, '3rd ed.', Wiley, 2011, by-statement 'J. D. Seader, Ernest J. Henley, D. Keith Roper', table of contents with the section numbers cited (C259 separations/heat/control audit; by-statement and sections re-read 2026-11-09) (record carried to unit-operation-principle, C747 P8, 2026-12-19: the citation text and the identifier are the verified ones)",
+            "evidence": "Open Library ISBN 9780470481837 (openlibrary.org/isbn/9780470481837.json): title, '3rd ed.', Wiley, 2011, by-statement 'J. D. Seader, Ernest J. Henley, D. Keith Roper', table of contents with the section numbers cited (C259 separations/heat/control audit; by-statement and sections re-read 2026-11-09) (record carried to unit-operation-principle, C747 P8, 2026-12-19: the citation text and the identifier are the verified ones). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         }
@@ -6439,10 +6439,10 @@
       "references": [
         {
           "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
-          "note": "Textbook development of the extent of reaction, the equilibrium constant and its temperature dependence, and the equilibrium composition of a single reaction; the bibliographic record only was verified.",
+          "note": "Textbook development of the extent of reaction, the equilibrium constant and its temperature dependence, and the equilibrium composition of a single reaction.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to reaction-equilibrium, C747 P5, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to reaction-equilibrium, C747 P5, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         }
@@ -6453,20 +6453,20 @@
         {
           "text": "Nocedal, J.; Wright, S. J. (2006). Numerical Optimization, 2nd ed. Springer Series in Operations Research and Financial Engineering. Springer. ISBN 978-0-387-30303-1.",
           "doi": "10.1007/978-0-387-40065-5",
-          "note": "The Newton step, its quadratic convergence near a simple root, and the line search (chapters 3 and 11); the bibliographic record only was verified, the pages were not read for this chapter.",
+          "note": "The Newton step, its quadratic convergence near a simple root, and the line search (chapters 3 and 11).  The text was not read for this chapter.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1007/978-0-387-40065-5: authors, title, publisher and year 2006 matched (C535, 2026-12-06) (record carried to equations-to-result, C747 P11, 2026-12-19: the catalogue record is what was checked)",
+            "evidence": "api.crossref.org/works/10.1007/978-0-387-40065-5: authors, title, publisher and year 2006 matched (C535, 2026-12-06) (record carried to equations-to-result, C747 P11, 2026-12-19: the catalogue record is what was checked). The bibliographic record only was verified, the pages were not read for this chapter.",
             "date": "2026-12-06"
           }
         },
         {
           "text": "Wegstein, J. H. (1958). Accelerating convergence of iterative processes. Communications of the ACM 1(6), 9–13.",
           "doi": "10.1145/368861.368871",
-          "note": "The accelerated fixed-point step of the engine's recycle solver; the bibliographic record only was verified.",
+          "note": "The accelerated fixed-point step of the engine's recycle solver.",
           "verified": {
             "method": "crossref",
-            "evidence": "api.crossref.org/works/10.1145/368861.368871: authors, title, container, volume, pages and year matched (C259 numerics audit) (record carried to equations-to-result, C747 P11, 2026-12-19)",
+            "evidence": "api.crossref.org/works/10.1145/368861.368871: authors, title, container, volume, pages and year matched (C259 numerics audit) (record carried to equations-to-result, C747 P11, 2026-12-19). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         }
@@ -6476,10 +6476,10 @@
       "references": [
         {
           "text": "Turton, R.; Shaeiwitz, J. A.; Bhattacharyya, D.; Whiting, W. B. (2018). Analysis, Synthesis, and Design of Chemical Processes, 5th ed. Prentice Hall / Pearson. ISBN 978-0-13-417740-3.",
-          "note": "The cost of manufacture, the fixed and working capital and the discounted cash flow the engine's appraisal follows; the bibliographic record only was verified.",
+          "note": "The cost of manufacture, the fixed and working capital and the discounted cash flow the engine's appraisal follows.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library: ISBN 9780134177403, Prentice Hall PTR, 2018, author Richard A. Turton (C259 design-and-economics audit; C259 numerics audit) (record carried to economics-from-zero, C525 K1, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter)",
+            "evidence": "Open Library: ISBN 9780134177403, Prentice Hall PTR, 2018, author Richard A. Turton (C259 design-and-economics audit; C259 numerics audit) (record carried to economics-from-zero, C525 K1, 2026-12-19: the catalogue record is what was checked; the pages were not read for this chapter). The bibliographic record only was verified.",
             "date": "2026-11-09"
           }
         }
@@ -6490,7 +6490,7 @@
         {
           "text": "Lieberman, M. B. (1987). Postentry Investment and Market Structure in the Chemical Processing Industries. The RAND Journal of Economics 18(4), 533–549.",
           "doi": "10.2307/2555640",
-          "note": "Capacity added after entry in the chemical processing industries (step 6).",
+          "note": "Capacity added after entry in the chemical processing industries.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2307/2555640: title, author, container, volume, issue and first page matched; text not read for this page (C1000 K1)",
@@ -6500,7 +6500,7 @@
         {
           "text": "Gilbert, R. J.; Lieberman, M. (1987). Investment and Coordination in Oligopolistic Industries. The RAND Journal of Economics 18(1), 17–33.",
           "doi": "10.2307/2555532",
-          "note": "The timing of lumps of capacity among producers (step 6).",
+          "note": "The timing of lumps of capacity among producers.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2307/2555532: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K1)",
@@ -6510,7 +6510,7 @@
         {
           "text": "Haldi, J.; Whitcomb, D. (1967). Economies of Scale in Industrial Plants. Journal of Political Economy 75(4, Part 1), 373–385.",
           "doi": "10.1086/259293",
-          "note": "Capital against capacity measured over industrial plants (step 7).",
+          "note": "Capital against capacity measured over industrial plants.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1086/259293: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
@@ -6520,7 +6520,7 @@
         {
           "text": "Lieberman, M. B. (1987). Market Growth, Economies of Scale, and Plant Size in the Chemical Processing Industries. The Journal of Industrial Economics 36(2), 175–191.",
           "doi": "10.2307/2098411",
-          "note": "The growth of a market against the size of the plants built (step 7).",
+          "note": "The growth of a market against the size of the plants built.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2307/2098411: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
@@ -6529,7 +6529,7 @@
         },
         {
           "text": "Porter, M. E. (1998 printing). Competitive Strategy: Techniques for Analyzing Industries and Competitors. New York: The Free Press. ISBN 0-684-84148-7.",
-          "note": "Cost leadership and differentiation as generic strategies (step 8); chapter 2 'Generic Competitive Strategies'.",
+          "note": "Cost leadership and differentiation as generic strategies; chapter 2 'Generic Competitive Strategies'.",
           "verified": {
             "method": "catalogue",
             "evidence": "bibliographic record of the 1998 printing (ISBN 0-684-84148-7) as given by the design (docs/design/c779, section 7), the first-edition record not found; the table of contents was seen through a secondary copy; text not read (C1000 K2)",
@@ -6539,7 +6539,7 @@
         {
           "text": "Williamson, O. E. (1999). The Vertical Integration of Production: Market Failure Considerations, in Firms, Markets, and Hierarchies, Oxford University Press, 17–31.",
           "doi": "10.1093/oso/9780195119510.003.0002",
-          "note": "The boundary of the firm and the cost of a market transaction (step 9); the reprint record, the 1971 journal record not verified and not cited.",
+          "note": "The boundary of the firm and the cost of a market transaction; the reprint record, the 1971 journal record not verified and not cited.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1093/oso/9780195119510.003.0002: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
@@ -6549,7 +6549,7 @@
         {
           "text": "Lieberman, M. B. (1991). Determinants of Vertical Integration: An Empirical Test. The Journal of Industrial Economics 39(5), 451–466.",
           "doi": "10.2307/2098455",
-          "note": "Determinants of integration tested on chemical products (step 9).",
+          "note": "Determinants of integration tested on chemical products.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2307/2098455: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
@@ -6558,7 +6558,7 @@
         },
         {
           "text": "Masten, S. E.; Crocker, K. J. (1985). Efficient Adaptation in Long-Term Contracts: Take-or-Pay Provisions for Natural Gas. The American Economic Review 75(5), 1083–1093.",
-          "note": "The mechanism of a take-or-pay clause, for a gas buyer and producer (step 10); cited for the mechanism, not for ammonia.",
+          "note": "The mechanism of a take-or-pay clause, for a gas buyer and producer; cited for the mechanism, not for ammonia.",
           "verified": {
             "method": "catalogue",
             "evidence": "EconPapers record of the journal (AER 75(5) 1083-1093) and the OSTI abstract, checked 2026-12-19/20 by the designer and the reviewer (docs/design/c779, section 7); text not read",
@@ -6567,7 +6567,7 @@
         },
         {
           "text": "Joskow, P. L. (1987). Contract Duration and Relationship-Specific Investments: Empirical Evidence from Coal Markets. The American Economic Review 77(1), 168–185.",
-          "note": "Contract duration where investments are specific (step 10).",
+          "note": "Contract duration where investments are specific.",
           "verified": {
             "method": "catalogue",
             "evidence": "IDEAS and EconPapers records of the journal (AER 77(1) 168-185), checked 2026-12-19 by the designer (docs/design/c779, section 7); text not read",
@@ -6577,7 +6577,7 @@
         {
           "text": "Arora, A. (1997). Patents, licensing, and market structure in the chemical industry. Research Policy 26(4–5), 391–403.",
           "doi": "10.1016/S0048-7333(97)00014-0",
-          "note": "Licensing of chemical processes and market structure (step 12).",
+          "note": "Licensing of chemical processes and market structure.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/S0048-7333(97)00014-0: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
@@ -6587,7 +6587,7 @@
         {
           "text": "Arora, A.; Fosfuri, A. (2003). Licensing the market for technology. Journal of Economic Behavior & Organization 52(2), 277–295.",
           "doi": "10.1016/S0167-2681(03)00002-7",
-          "note": "The market for technology and the licensor's incentives (step 12).",
+          "note": "The market for technology and the licensor's incentives.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/S0167-2681(03)00002-7: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
@@ -6597,7 +6597,7 @@
         {
           "text": "Lieberman, M. B. (1984). The Learning Curve and Pricing in the Chemical Processing Industries. The RAND Journal of Economics 15(2), 213–228.",
           "doi": "10.2307/2555676",
-          "note": "Unit cost and cumulative output in chemical products (step 13).",
+          "note": "Unit cost and cumulative output in chemical products.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2307/2555676: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
@@ -6607,7 +6607,7 @@
         {
           "text": "Lieberman, M. B. (1987). Excess Capacity as a Barrier to Entry: An Empirical Appraisal. The Journal of Industrial Economics 35(4), 607–627.",
           "doi": "10.2307/2098590",
-          "note": "Excess capacity as a barrier to entry, tested on chemical products (step 13).",
+          "note": "Excess capacity as a barrier to entry, tested on chemical products.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2307/2098590: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
@@ -6617,7 +6617,7 @@
         {
           "text": "Spence, A. M. (1977). Entry, Capacity, Investment and Oligopolistic Pricing. The Bell Journal of Economics 8(2), 534–544.",
           "doi": "10.2307/3003302",
-          "note": "Capacity installed ahead of entry and what an entrant expects (step 13).",
+          "note": "Capacity installed ahead of entry and what an entrant expects.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2307/3003302: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
@@ -6627,7 +6627,7 @@
         {
           "text": "Dixit, A. (1980). The Role of Investment in Entry-Deterrence. The Economic Journal 90(357), 95–106.",
           "doi": "10.2307/2231658",
-          "note": "Investment as a commitment against entry (step 13).",
+          "note": "Investment as a commitment against entry.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2307/2231658: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
@@ -6637,7 +6637,7 @@
         {
           "text": "Ghemawat, P. (1984). Capacity Expansion in the Titanium Dioxide Industry. The Journal of Industrial Economics 33(2), 145–163.",
           "doi": "10.2307/2098506",
-          "note": "Capacity expansion in one chemical industry (step 13).",
+          "note": "Capacity expansion in one chemical industry.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.2307/2098506: title, authors, container, volume, issue and first page matched; text not read for this page (C1000 K2/K3)",
@@ -6646,7 +6646,7 @@
         },
         {
           "text": "Porter, M. E. (1979). How Competitive Forces Shape Strategy. Harvard Business Review 57(2), 137–145.",
-          "note": "The five forces as a checklist of an industry's structure (step 13).",
+          "note": "The five forces as a checklist of an industry's structure.",
           "verified": {
             "method": "catalogue",
             "evidence": "publisher's reprint index of Harvard Business Review 57(2) 137-145 (no DOI), checked 2026-12-19 by the designer (docs/design/c779, section 7); text not read",
@@ -6659,17 +6659,17 @@
       "references": [
         {
           "text": "Smith, J. M.; Van Ness, H. C.; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill. ISBN 0-07-310445-0.",
-          "note": "The balances of a flow system, the first law and the entropy balance as the textbook states them; the bibliographic record only was verified, the pages were not re-read for this chapter.",
+          "note": "The balances of a flow system, the first law and the entropy balance as the textbook states them.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to process-formulation, C747 P1, 2026-12-15: the catalogue record is what was checked; the chapters were not read for this page) (record carried to logic-and-measurement, C656 L1, 2026-12-20)",
+            "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to process-formulation, C747 P1, 2026-12-15: the catalogue record is what was checked; the chapters were not read for this page) (record carried to logic-and-measurement, C656 L1, 2026-12-20). The bibliographic record only was verified, the pages were not re-read for this chapter.",
             "date": "2026-12-15"
           }
         },
         {
           "text": "Bejan, A. (2016). Advanced Engineering Thermodynamics. Wiley. ISBN 978-1-119-05209-8.",
           "doi": "10.1002/9781119245964",
-          "note": "A graduate textbook on entropy generation and the irreversibility of open systems; cited as the place to read further on the second law of step 3.",
+          "note": "A graduate textbook on entropy generation and the irreversibility of open systems; cited as the place to read further on the second law.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1002/9781119245964: author, title, publisher, year and ISBN matched; text not read (record carried to thermodynamic-system, C674, 2026-12-12) (record carried to logic-and-measurement, C656 L1, 2026-12-20)",
@@ -6696,10 +6696,10 @@
       "references": [
         {
           "text": "Westerberg, A. W.; Hutchison, H. P.; Motard, R. L.; Winter, P. (1979). Process Flowsheeting. Cambridge University Press. ISBN 0-521-22043-2.",
-          "note": "A flowsheet with recycle streams as a set of unit balances solved in sequence, and the loop as the reason for iteration; cited as the place to read further.  The bibliographic record only was verified; the pages were not read for this chapter.",
+          "note": "A flowsheet with recycle streams as a set of unit balances solved in sequence, and the loop as the reason for iteration; cited as the place to read further.  The text was not read for this chapter.",
           "verified": {
             "method": "catalogue",
-            "evidence": "Open Library search (title Process Flowsheeting, author Westerberg): CUP, 1979, ISBN 0521220432; review in Chemie Ingenieur Technik 52(12) 965 (1980), doi 10.1002/cite.330521207 (C259 numerics audit) (record carried to recycle-and-purge, C747, 2026-12-20: the catalogue record is what was checked; the text was not read for this page)",
+            "evidence": "Open Library search (title Process Flowsheeting, author Westerberg): CUP, 1979, ISBN 0521220432; review in Chemie Ingenieur Technik 52(12) 965 (1980), doi 10.1002/cite.330521207 (C259 numerics audit) (record carried to recycle-and-purge, C747, 2026-12-20: the catalogue record is what was checked; the text was not read for this page). The bibliographic record only was verified; the pages were not read for this chapter.",
             "date": "2026-12-20"
           }
         }
@@ -6797,7 +6797,7 @@
         {
           "text": "McCormick, G. P. (1976). Computability of global solutions to factorable nonconvex programs: Part I — Convex underestimating problems. Mathematical Programming 10, 147–175.",
           "doi": "10.1007/BF01580665",
-          "note": "The four inequalities of step 5 and the idea of bounding a nonconvex problem by a convex one; the page derives the inequalities from the product of two distances to the box and uses none of the paper's numbers.",
+          "note": "The four inequalities and the idea of bounding a nonconvex problem by a convex one; the page derives the inequalities from the product of two distances to the box and uses none of the paper's numbers.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1007/BF01580665: author, title, container, volume, pages and year matched; the paper's text was not read for this page",
@@ -6821,7 +6821,7 @@
         {
           "text": "Linnhoff, B.; Hindmarsh, E. (1983). The pinch design method for heat exchanger networks. Chem. Eng. Sci. 38(5), 745–763.",
           "doi": "10.1016/0009-2509(83)80185-7",
-          "note": "Cited for the design rules of steps 2 and 5 (the CP rule at the pinch, a split of a stream, no heat across the pinch); the streams, the network and every number of the page are Choupo's own.",
+          "note": "Cited for the design rules (the CP rule at the pinch, a split of a stream, no heat across the pinch); the streams, the network and every number of the page are Choupo's own.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0009-2509(83)80185-7: authors, title, container, volume, pages and year matched; the paper's text was not read for this page",
@@ -6835,7 +6835,7 @@
         {
           "text": "Wang, Y. P.; Smith, R. (1994). Wastewater minimisation. Chem. Eng. Sci. 49(7), 981–1006.",
           "doi": "10.1016/0009-2509(94)80006-5",
-          "note": "Cited for the method of steps 1-2 (limiting water flow of a fixed-load operation, concentration intervals, the water pinch); the operations, their loads and limits and every number of the page are Choupo's own.",
+          "note": "Cited for the method (limiting water flow of a fixed-load operation, concentration intervals, the water pinch); the operations, their loads and limits and every number of the page are Choupo's own.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0009-2509(94)80006-5: authors, title, container, volume, issue, pages and year matched; the paper's text was not read for this page",

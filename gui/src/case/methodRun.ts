@@ -230,6 +230,15 @@ export function methodCase(
   return filesToCaseFiles(witness, raw);
 }
 
+/** The line of a failed run's log that says why: the engine's own ERROR line
+ *  when there is one, else the last line that speaks of a failure (a report
+ *  printed after a refusal also contains the word). */
+export function failureLine(log: string): string | undefined {
+  const lines = log.split("\n").map((l) => l.replace(/^\[stderr\]\s*/, "").trim());
+  return lines.find((l) => /^(?:ERROR|FATAL)\b/.test(l))
+    ?? lines.reverse().find((l) => /(?:error|fatal|refused|failed)/i.test(l));
+}
+
 /** Debounced in-browser engine run of a parameterized witness.  Mirrors the
  *  Explorer's useEngineCsv but returns the FULL RunResult (KPIs, profiles,
  *  csvFiles, trajectory) -- the method tools read those, not one CSV.
@@ -329,8 +338,7 @@ export function useCaseFilesRun(
           if (r.status === "done") { setResult(r); setErr(null); }
           else {
             setResult(null);
-            const detail = r.log.split("\n").map((l) => l.trim()).reverse()
-              .find((l) => /(?:error|fatal|refused|failed)/i.test(l));
+            const detail = failureLine(r.log);
             setErr(`${binary} did not finish${detail ? `: ${detail}` : "."}`);
           }
         } catch (e) {
@@ -423,8 +431,7 @@ export function useMethodRunSweep(
               methodCase(witness, sets[i]!), () => {}, ctrl.signal, binary);
             if (r.status === "done") res = r;
             else {
-              const detail = r.log.split("\n").map((l) => l.trim()).reverse()
-                .find((l) => /(?:error|fatal|refused|failed)/i.test(l));
+              const detail = failureLine(r.log);
               err = `${binary} did not finish${detail ? `: ${detail}` : "."}`;
             }
           } catch (e) {

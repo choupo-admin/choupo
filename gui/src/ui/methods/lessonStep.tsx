@@ -205,6 +205,15 @@ export function Tex(
   );
 }
 
+/** Words between backticks in a lesson text are what a case dictionary holds
+ *  (`flow counter`): drawn in the fixed-width face, without the backticks. */
+function withCode(text: string): string | JSX.Element[] {
+  if (!text.includes("`")) return text;
+  return text.split(/`([^`\n]+)`/).map((t, i) => (i % 2 === 1
+    ? <Text key={i} span inherit ff="monospace">{t}</Text>
+    : <span key={i}>{t}</span>));
+}
+
 /** A line of text with its variables set as math: every `\(...\)` piece is
  *  drawn by KaTeX inline (a failure drawn AS a failure, like any `Tex`), the
  *  rest is plain text.  A string with no delimiter renders exactly as before,
@@ -217,7 +226,7 @@ export function TexText({ text }: { text: string }): JSX.Element {
         // C719 S2: a concept mark is a link to the section that explains it.
         : p.concept
           ? <ConceptLink key={i} id={p.concept}>{p.s === "" ? undefined : p.s}</ConceptLink>
-          : <span key={i}>{p.s}</span>))}
+          : <span key={i}>{withCode(p.s)}</span>))}
     </>
   );
 }

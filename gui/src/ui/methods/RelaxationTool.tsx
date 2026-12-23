@@ -466,7 +466,7 @@ export function RelaxationTool(): JSX.Element {
         <Text span ff="monospace" size="xs">recycleRelaxation w;</Text> written into system/solverDict,
         for w = {ENGINE_W_VALUES.join(", ")}.  Drawn: {drawn}.
       </Text>
-      {engineTraces.length > 0 && <ErrorPlot traces={engineTraces} />}
+      {engineTraces.length > 0 && <ErrorPlot traces={engineTraces} yLabel="change of the tear per pass, |Δtear|_2" />}
     </Stack>,
   );
 
