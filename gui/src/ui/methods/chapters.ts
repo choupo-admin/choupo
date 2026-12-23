@@ -126,6 +126,22 @@ export function chapterOf(el: Element): Chapter | null {
  *  renders each prop-free tool and holds every new key to a heading or an anchored element of
  *  its page (psychroLesson.test.ts does it for psychro, which is mounted with props). */
 export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  "solvent-screen": {
+    // 2026-12-23 (C1028): examples in reading order, or reworded.
+    "example-1-every-solvent-of-the-catalogue-ranked": "example-2-every-solvent-of-the-catalogue-ranked",
+    "example-2-the-best-solvent-s-distance-recomputed-from-its-triple": "example-1-the-best-solvent-s-distance-recomputed-from-its-triple",
+  },
+  "recycle-and-purge": {
+    // 2026-12-23 (C1028): examples in reading order, or reworded.
+    "example-1-the-two-boundaries-of-an-esterification-loop-golden-rows": "example-1-the-two-boundaries-of-an-esterification-loop-stored-results",
+    "example-2-conversion-per-pass-and-overall-same-loop-golden-rows": "example-2-conversion-per-pass-and-overall-same-loop-stored-results",
+    "example-3-argon-in-an-ammonia-synthesis-loop-with-a-purge-golden-rows": "example-3-argon-in-an-ammonia-synthesis-loop-with-a-purge-stored-results",
+    "example-4-the-mole-count-of-the-same-loop-golden-rows": "example-4-the-mole-count-of-the-same-loop-stored-results",
+  },
+  "local-balance": {
+    // 2026-12-23 (C1028): examples in reading order, or reworded.
+    "example-1-the-three-coefficients-at-20-c-and-1-atm-golden-rows": "example-1-the-three-coefficients-at-20-c-and-1-atm-stored-results",
+  },
   "thermo-experiments": {
     // 2026-12-15 (C720 F1b): the limit named after the concept now names what it limits.
     "limits/equation-of-state": "gas-model-of-the-piston",
@@ -289,23 +305,31 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
   "utilities-heat-quality": {
     // 2026-12-06 (C535 rollout, Heat): the utilities page became the chapter on heating and cooling utilities.
     "a-heat-pump-that-raises-heat": "heat-pumps",
-    "area-against-utility-as-the-minimum-approach-shrinks": "example-8-the-engine-rates-an-exchanger-the-smallest-temperature-difference-fall",
-    "example-8-area-against-cold-utility-as-the-minimum-temperature-difference-falls": "example-8-the-engine-rates-an-exchanger-the-smallest-temperature-difference-fall",
+    "area-against-utility-as-the-minimum-approach-shrinks": "example-9-the-engine-rates-an-exchanger-the-smallest-temperature-difference-fall",
+    "example-8-area-against-cold-utility-as-the-minimum-temperature-difference-falls": "example-9-the-engine-rates-an-exchanger-the-smallest-temperature-difference-fall",
     "below-ambient-cold-is-paid-for-in-work": "refrigeration-work-per-unit-of-cold",
     "check-yourself": "problems",
-    "electricity-per-kw-of-cold": "example-5-work-per-kw-of-cold-carnot-and-real-coefficient-of-performance",
+    "electricity-per-kw-of-cold": "example-6-work-per-kw-of-cold-carnot-and-real-coefficient-of-performance",
     "heat-has-a-quality": "carnot-factor-of-heat",
     "how-far-to-recover-heat-before-the-cooling-water": "heat-recovery-before-the-cold-utility",
     "steam-systems-higher-and-hotter-and-ultra-pure-water": "steam-generation-critical-pressure-and-feedwater",
-    "subcritical-and-supercritical-steam": "example-9-subcritical-or-supercritical-boiler-and-the-carnot-bound-of-its-steam",
+    "subcritical-and-supercritical-steam": "example-10-subcritical-or-supercritical-boiler-and-the-carnot-bound-of-its-steam",
     "the-fraction-of-each-kj-that-could-become-work": "example-2-work-obtainable-from-100-kj-of-heat-at-three-temperatures",
-    "the-ladder-ranked-by-distance-from-ambient": "example-4-work-equivalent-of-heat-at-chosen-header-pressures-and-at-two-higher-l",
+    "the-ladder-ranked-by-distance-from-ambient": "example-5-work-equivalent-of-heat-at-chosen-header-pressures-and-at-two-higher-l",
     "the-question": "utility-levels-and-the-choice-by-temperature",
     "the-utility-ladder": "utility-levels-and-the-choice-by-temperature",
     "try-it-with-the-engine": "utility-levels-and-the-choice-by-temperature",
     "what-you-see": "heat-recovery-before-the-cold-utility",
     "which-fluid-can-serve-which-cold": "refrigerants-and-their-temperature-ranges",
     "why-it-goes-wrong": "steam-generation-critical-pressure-and-feedwater",
+    // 2026-12-23 (C1028): examples in reading order, or reworded.
+    "example-4-work-equivalent-of-heat-at-chosen-header-pressures-and-at-two-higher-l": "example-5-work-equivalent-of-heat-at-chosen-header-pressures-and-at-two-higher-l",
+    "example-5-work-per-kw-of-cold-carnot-and-real-coefficient-of-performance": "example-6-work-per-kw-of-cold-carnot-and-real-coefficient-of-performance",
+    "example-6-working-range-of-seven-refrigerants": "example-7-working-range-of-seven-refrigerants",
+    "example-7-heat-pump-raising-heat-from-a-source-at-20-c-to-80-c": "example-8-heat-pump-raising-heat-from-a-source-at-20-c-to-80-c",
+    "example-8-the-engine-rates-an-exchanger-the-smallest-temperature-difference-fall": "example-9-the-engine-rates-an-exchanger-the-smallest-temperature-difference-fall",
+    "example-9-subcritical-or-supercritical-boiler-and-the-carnot-bound-of-its-steam": "example-10-subcritical-or-supercritical-boiler-and-the-carnot-bound-of-its-steam",
+    "example-10-the-engine-s-saturation-states-at-the-three-steam-levels": "example-4-the-engine-s-saturation-states-at-the-three-steam-levels",
   },
   "what-is-exergy": {
     // 2026-12-06 (C535 rollout, Heat): the exergy page became a handbook chapter, its parts sections named by the quantity.
@@ -745,6 +769,11 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "the-score-live": "average-absolute-deviation",
     "what-you-see": "average-absolute-deviation",
     "why-it-goes-wrong": "selection-of-a-model",
+    // 2026-12-23 (C1028): examples in reading order, or reworded.
+    "example-2-azeotrope-located-by-each-model": "example-4-azeotrope-located-by-each-model",
+    "example-3-deviation-of-four-models-from-the-measured-points": "example-5-deviation-of-four-models-from-the-measured-points",
+    "example-4-nrtl-constants-inside-and-outside-their-data": "example-2-nrtl-constants-inside-and-outside-their-data",
+    "example-5-one-flash-with-nrtl-and-with-pc-saft": "example-3-one-flash-with-nrtl-and-with-pc-saft",
   },
   "unifac-theory": {
     // 2026-12-06 (C535 rollout, Mixtures and Phase equilibrium): the page became a handbook chapter, its sections named by the quantity.
@@ -763,7 +792,7 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "michelsen-s-tangent-plane-distance": "tangent-plane-distance",
     // 2026-12-08: the engine's default LL route is the stability-driven one (C550 S3c); the section was renamed.
     "liquid-liquid-flash-by-gibbs-minimisation": "liquid-liquid-flash-from-the-stability-test",
-    "one-flash-run-by-the-engine": "example-7-log-of-the-liquid-liquid-flash",
+    "one-flash-run-by-the-engine": "example-8-log-of-the-liquid-liquid-flash",
     "the-common-tangent-move-the-feed": "common-tangent-and-the-lever-rule",
     "the-engine-doing-it": "stability-test-of-the-engine",
     "the-gibbs-energy-of-mixing-has-two-humps": "gibbs-energy-of-mixing",
@@ -774,6 +803,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "try-it-with-the-engine": "common-tangent-and-the-lever-rule",
     "what-you-see": "equal-activities",
     "why-it-goes-wrong": "stability-test-of-the-engine",
+    // 2026-12-23 (C1028): examples in reading order, or reworded.
+    "example-7-log-of-the-liquid-liquid-flash": "example-8-log-of-the-liquid-liquid-flash",
   },
   "database-to-parameters": {
     // 2026-12-06 (C535 rollout, Mixtures and Phase equilibrium): the page became a handbook chapter, its sections named by the quantity.

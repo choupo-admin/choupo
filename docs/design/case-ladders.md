@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 100 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 110 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -224,3 +224,33 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 100 o
 | packed absorption | 4 | tutorials/steady/absorption/packedAbsorber04_NH3_water_speciated | speciation |
 | packed absorption | 5 | tutorials/steady/absorption/packedAbsorber05_CO2_NaOH_reactive | reactive film |
 | packed distillation | 1 | tutorials/steady/distillation/ratebased01_schulz_0p10bar | height of a transfer unit along a bed |
+| batch distillation | 1 * | tutorials/batch/still/still01_benzene_toluene | simple still |
+| batch distillation | 2 * | tutorials/batch/still/still04_rectifier_benzene_toluene | column at constant reflux |
+| batch distillation | 3 * | tutorials/batch/still/still05_rectifier_constant_xD | constant distillate composition |
+| steam distillation | 1 * | tutorials/props/thermo/steamDistillation01_benzene_water | two liquids boiling together |
+| tray efficiency | 1 * | tutorials/steady/distillation/column11_murphree | declared Murphree efficiency |
+| tray efficiency | 2 * | tutorials/steady/distillation/trayEfficiency01_yanagi14 | AIChE method against measurements |
+| tray efficiency | 3 * | tutorials/steady/distillation/trayEfficiency05_chanFair_yanagi14 | Chan and Fair |
+| tray efficiency | 4 * | tutorials/steady/distillation/trayEfficiency06_syedaChuang_yanagi14 | Syeda and Chuang |
+| packed distillation | 2 * | tutorials/steady/distillation/packing01_schulz_0p10bar | transfer units, Rocha, Bravo and Fair |
+| packed distillation | 3 * | tutorials/steady/distillation/packing03_schulz_delft_0p10bar | Delft model |
+| packed distillation | 4 * | tutorials/steady/distillation/ratebased05_billetSchultes_pall25_c6c7 | random packing |
+| packed distillation | 5 * | tutorials/steady/distillation/ratebased06_onda_pall25_c6c7 | a second law for the area |
+| column networks | 1 * | tutorials/steady/distillation/column23_extractive_ethanol_water_glycol | solvent recycle |
+| column networks | 2 * | tutorials/steady/distillation/column24_pressure_swing_acetone_methanol | two pressures |
+| measured column | 1 | tutorials/steady/distillation/shortcut02b_klemola_without_butenes | short cut |
+| measured column | 2 * | tutorials/steady/distillation/shortcut02_klemola_c4_splitter | the short cut refuses |
+| measured column | 3 * | tutorials/steady/distillation/column15_klemola_ideal_trays | ideal trays |
+| measured column | 4 (canonical) | tutorials/steady/distillation/column14_klemola_c4_splitter | the measured plant |
+| measured column | 5 * | tutorials/steady/distillation/column14b_klemola_sizing | hydraulics and cost |
+| measured column | 6 | tutorials/steady/distillation/column44_klemola_mvr | heat pump on the column |
+| absorption | 4 * | tutorials/steady/absorption/acetone05_luyben_absorber | acetone absorber |
+| packed absorption | 6 * | tutorials/steady/absorption/packedAbsorber03c_gpdc_near_flood | operation near flooding |
+| packing laws | 1 * | tutorials/props/transport/packingAnchor01_mellapak250Y_valenz | effective area, first laboratory |
+| packing laws | 2 * | tutorials/props/transport/packingAnchor02_wang2015 | effective area and liquid film |
+| packing laws | 3 * | tutorials/props/transport/packingAnchor03_wang2015_gas | gas film |
+| packing laws | 4 * | tutorials/props/transport/packingHydraulics01_wang2015 | pressure drop and holdup |
+| packing laws | 5 * | tutorials/props/transport/packingHydraulics02_raschig_superring | the maker's sheet |
+| extraction | 1 * | tutorials/steady/absorption/extract03_acetic_acid_mibk_perry | dilute solute |
+| extraction | 2 * | tutorials/steady/absorption/extract01_ethanol_water_benzene | partly miscible solvents |
+| residue curves | gap | none | no case found for the homogeneous maps |
