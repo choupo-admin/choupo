@@ -151,8 +151,12 @@ def case_output(case: Path):
     t = suite_cache.cached_text(case.resolve().relative_to(ROOT).as_posix())
     if t is not None:
         return t
+    #  1800 s: the slowest case this gate solves live
+    #  (optim14_column_relaxation_mt1) takes about 900 s on a loaded machine;
+    #  at 900 s the limit was the case's own time and the gate went red on
+    #  the clock (2026-12-23, lote 50).  The limit is there to end a hang.
     p = subprocess.run([str(SOLVE), str(case)], capture_output=True,
-                       text=True, timeout=900)
+                       text=True, timeout=1800)
     return p.stdout + p.stderr
 
 
