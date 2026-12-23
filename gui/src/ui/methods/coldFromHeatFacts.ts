@@ -34,8 +34,9 @@
   the pump's, the reversible bound of a heat-driven refrigerator (the two Carnot
   factors the earlier chapters founded), the heat ratio of the steam jet (the
   evaporator's kJ/kg times the model's entrainment ratio over the boiler's kJ/kg:
-  a mixed-origin number, said so).  No physics is computed here, and NO heat ratio
-  of an absorption machine appears in this module.
+  a mixed-origin number, said so), specific volumes (one over an engine density).  No
+  physics is computed here.  The one heat ratio of an absorption machine in this module
+  is ABSORPTION_QUOTE, a quotation of a verified reference (C1030).
 \*---------------------------------------------------------------------------*/
 
 import type { RunResult } from "../../adapters/SolverAdapter.js";
@@ -53,6 +54,19 @@ export { COMPRESSOR, CONDENSER, EVAPORATOR, VALVE, boundaryResidual, energy, kpi
 export const PUMP = { unit: "liquidPump", inlet: "coldLiquid", outlet: "pumpedLiquid" } as const;
 export const BOILER = { unit: "motiveBoiler", inlet: "boilerFeed", outlet: "motiveSteam" } as const;
 
+/** The page's one formatter: `sig(n)` prints n significant figures, so a figure and a table print one quantity alike. */
+export const sig = (n: number) => (v: number | null | undefined): string =>
+  typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "—";
+/** Zero of the Celsius scale, K. */
+export const KELVIN = 273.15;
+
+/** REFERENCE: a typical single-stage machine on water and lithium bromide, system 1 of the table named: its hot water
+ *  enters at 190 degF and its cooling coefficient of performance (cold over heat taken) is 0.70.  gui/tests/coldFromHeat.test.ts
+ *  holds both numbers to the evidence of the record in lessonReferences.json. */
+export const ABSORPTION_QUOTE = {
+  reference: "DOE/EE-1608", table: "Table 2", hotWater_F: 190, hotWater_C: (190 - 32) / 1.8, heatRatio: 0.70,
+} as const;
+
 const all = (...v: (number | null)[]): boolean => v.every((x) => x !== null);
 
 /** ENGINE: the pump's shaft work, W (the engine's `W_shaft` kpi is in watts). */
@@ -68,6 +82,19 @@ export function coldPerKg(r: RunResult | null | undefined): number | null {
 export function compressionPerKg(r: RunResult | null | undefined): number | null {
   const w = energy(r).W, m = state(r, COMPRESSOR.outlet).m;
   return all(w, m) && m! > 0 ? w! / m! : null;
+}
+
+/** PAGE: the pump's shaft work per kg of liquid, kJ/kg. */
+export function pumpPerKg(r: RunResult | null | undefined): number | null {
+  const p = pumpWork_W(r), m = state(r, PUMP.outlet).m;
+  return all(p, m) && m! > 0 ? p! / 1000 / m! : null;
+}
+
+/** PAGE: the volumes of 1 kg of saturated vapor and of 1 kg of saturated liquid at the evaporating pressure, m3/kg:
+ *  one over the two densities the valve prints at its outlet (`rho_V_out`, `rho_L_out`). */
+export function specificVolumes(r: RunResult | null | undefined): { vapor: number; liquid: number } | null {
+  const V = kpi(r, VALVE.unit, "rho_V_out"), L = kpi(r, VALVE.unit, "rho_L_out");
+  return all(V, L) && V! > 0 && L! > 0 ? { vapor: 1 / V!, liquid: 1 / L! } : null;
 }
 
 /** PAGE: the compressor's shaft work over the pump's, the same mass across the same two pressures (a ratio of two engine powers). */

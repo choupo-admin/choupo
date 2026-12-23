@@ -518,6 +518,12 @@ DOMAINS = [
      "a length is positive and has no upper bound by physics; past L_max the engine stops the run "
      "(Pipe.cpp:915-918) and the page shows that stop, so lengths beyond L_max are shown on purpose; the box "
      "runs from 10 to 1000 m around pipe09's 300 (C506)", False),
+    (M + "ColdFromHeatFigures.tsx", "Tg", 40.0, None,
+     "a heat source drives an engine only above the surroundings, whose knob stops at 40 degC; the reversible bound has no upper limit; the box runs from 60 to 200 degC around the 127.15 of the steam record (C1030)", False),
+    (M + "ColdFromHeatFigures.tsx", "T0", 10.0, 60.0,
+     "the surroundings lie above the cold level (its knob stops at 10 degC) and below the heat source (its knob starts at 60 degC): outside, the bound has no meaning (C1030)", False),
+    (M + "ColdFromHeatFigures.tsx", "Te", -273.15, 25.0,
+     "a cold level lies above absolute zero and below the surroundings, whose knob starts at 25 degC (C1030)", False),
     (M + "LavalNozzleTool.tsx", "T0", 300.0, 1200.0,
      "the engine's heat capacity is read on the scan 300-1200 K (lavalNozzle.ts ENGINE_GAS_T); above 1200 K the catalogue's ideal-gas polynomial of N2 and O2 turns down (measured 2026-12-12, C673), so the page stops there", False),
     (M + "LavalNozzleTool.tsx", "p0", 0.0, None,
