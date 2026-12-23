@@ -535,7 +535,7 @@ C_\mathrm{opt} \approx c_g/e & \text{the classical shortcut, and an approximatio
       + "done at a lower concentration at the price of buffer, membrane area and time; if "
       + "buffer is the scarce item, work above the optimum and pay in area or processing "
       + "time.  The engine sweeps one solution.  The construction needs the flux curve in the "
-      + "diafiltration buffer as well, and no case in the corpus declares a second buffer's "
+      + "diafiltration buffer as well, and no shipped case declares a second buffer's "
       + "flux behaviour, so Example 6 draws the curve the engine has and marks its maximum.  "
       + "That is one buffer's answer, not the two-buffer construction, and it is not "
       + "bracketed: a second curve would give a second endpoint optimum, the lower of which "
@@ -638,7 +638,7 @@ export const BATCH_MEMBRANE_LIMITS: readonly LessonLimit[] = [
       + "fact the unit holds about the wash buffer is its density (the holdup's, from the "
       + "package: the make-up solvent shares it; it closes the solvent mass balance and enters "
       + "no flux law), and the wash buffer carries no solute, so a second flux curve has "
-      + "nothing to be built from, and no case in the corpus declares that density.  The "
+      + "nothing to be built from, and no shipped case declares that density.  The "
       + "figure of Example 6 is one curve and its maximum is one buffer's answer.  The second "
       + "curve would give a second maximum, and the conservative rule would take the lower "
       + "of them as a screening choice; the optimum during the exchange is not bounded by the two "
@@ -648,7 +648,7 @@ export const BATCH_MEMBRANE_LIMITS: readonly LessonLimit[] = [
   {
     id: "no-measured-fouling",
     title: "Fouling data",
-    body: "The tree carries no measured fouling data.  The blocking constant of diafilter02 is "
+    body: "No shipped case carries measured fouling data.  The blocking constant of diafilter02 is "
       + "declared hypothetical in its own header: a fully dissolved brine has nothing to "
       + "deposit, so cake is not a mechanism that feed can claim, and the constant was chosen "
       + "to make the consequence of a decline visible against the clean twin.  Critical flux, "

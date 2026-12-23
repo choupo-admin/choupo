@@ -104,7 +104,8 @@ function OpenCase({ id }: { id: DryerId }): JSX.Element {
   }
   return (
     <Stack gap={2} data-engine-case={e.name}>
-      <Button size="compact-xs" variant="light" w="fit-content"
+      <Button size="compact-xs" variant="light" w="fit-content" h="auto" maw="100%"
+        styles={{ label: { whiteSpace: "normal", textAlign: "left", overflowWrap: "anywhere" } }}
         onClick={() => openAppTab(caseTabSearch(e.name))}>
         Open the case {e.name}
       </Button>

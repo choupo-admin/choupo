@@ -139,8 +139,7 @@ export const WHY_STEPS: readonly LessonStep[] = [
     note: "The solid dryer itself reports which of its three limits bound the answer (isotherm-reached, "
       + "heat-bound or saturation-bound) in the result block of its run, in "
       + "src/unitOperations/heatTransfer/SolidDryer.cpp (SolidDryer::solve); that word is not among its "
-      + "published results, so the page reconstructs the limit from the numbers that are.  The "
-      + "comparison is the function dryerVerdict of gui/src/ui/methods/dryingBalance.ts.",
+      + "published results, so the page reconstructs the limit from the numbers that are.",
   },
   {
     n: 2,
@@ -260,8 +259,8 @@ Y_\mathrm{out} &\le Y_\mathrm{sat}(T_\mathrm{out}) \qquad T_\mathrm{out} \ge T_\
       + "bound on the product: neither more gas at the same state, nor more heat, nor more time takes "
       + "the solid below it.  The engine evaluates the Guggenheim-Anderson-de Boer (GAB) isotherm, the "
       + "first relation below, with the three parameters of the sorption record declared for the solid; "
-      + "the record is a fit to measurements and is extrapolated below the lowest "
-      + "water activity it was fitted over.  The water activity is the partial pressure of water vapour "
+      + "such a record is a fit to a sample, extrapolated below the lowest water activity it was "
+      + "fitted over; the one of these cases is a teaching isotherm and names no measurement.  The water activity is the partial pressure of water vapour "
       + "over the saturation pressure of water at the gas temperature, the relative humidity as a "
       + "fraction; the engine limits it to 0.99 and stops with an error where \\(K a_w \\ge 1\\).  The gas "
       + "at which it is taken differs between units.  The solid dryer takes the inlet gas: its "

@@ -56,10 +56,10 @@ export const P2I_STEPS: readonly LessonStep[] = [
       { id: "production-capacity", name: "Production capacity",
         terms: ["production capacity"] },
     ],
-    body: "A plant, seen from outside, is the {@system-boundary|boundary} of the first branch with two lists across it: what is "
+    body: "A plant, seen from outside, is a {@system-boundary|boundary} with two lists across it: what is "
       + "bought and what is sold, on the {@basis-of-calculation|basis} of one year.  The product is the stream the plant exists "
       + "to sell.  The production capacity is the quantity of that product made in a year: the mass flow of the product stream "
-      + "multiplied by the hours in which the plant runs.  The hours are the stream factor, the fraction of the 8760 hours of a "
+      + "multiplied by the hours in which the plant runs.  The hours follow from the stream factor, the fraction of the 8760 hours of a "
       + "year in which the plant is on stream, the rest being maintenance and cleaning.  The engine takes the hours from the "
       + "case, prints where they came from, and multiplies every hourly flow, of raw material, of utility and of product, by "
       + "them, so that one number fixes the size of every annual figure that follows.  The plant read here feeds a mixture of "
@@ -124,7 +124,7 @@ export const P2I_STEPS: readonly LessonStep[] = [
       + "A decision at a lower level works on a number smaller than the one above it, so an error at the top cannot be recovered "
       + "below.  The first table of the example lists the annual amounts of money of the plant read here, from the same run, from the "
       + "largest down; in this case the order of the decisions is the order of the numbers.  For another plant the capital can outrank "
-      + "the utilities, and the order is then a guide to where to look first.  The second table is the map of the branch: each line is "
+      + "the utilities, and the order is then a guide to where to look first.  The second table is the map of the decisions: each line is "
       + "a decision, what it fixes, and the chapter that treats it.",
     note: "The annual money of each level is the engine's (raw materials and utilities) or the page's (the fixed "
       + "capital spread evenly over the project life, and each amount as a fraction of the raw-material bill).",
@@ -231,13 +231,13 @@ export const P2I_LIMITS: readonly { id: string; title: string; body: string }[] 
     id: "class-4",
     title: "A class 4 estimate",
     body: "The appraisal is an early estimate: the band of its class is printed beside the capital, and no figure of the plant is "
-      + "a quotation.  The potential of the second step is the least affected, since it uses no capital.",
+      + "a quotation.  The economic potential is the least affected, since it uses no capital.",
   },
   {
     id: "page-arithmetic",
     title: "Products, ratios and differences on the page",
     body: "The stream factor, the annual quantities, the bill formed again from flow, price and hours, the two ratios of the "
-      + "second step, the annualised capital, the multiples and the value without the credit are the page's arithmetic on the "
+      + "economic potential, the annualised capital, the multiples and the value without the credit are the page's arithmetic on the "
       + "engine's numbers, marked so.  They test the engine's numbers against the definitions, and nothing more.",
   },
 ];

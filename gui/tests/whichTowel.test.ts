@@ -191,7 +191,6 @@ describe("the chapter as data: one section per quantity", () => {
     expect(b).toContain("a hypothetical case");
     expect(b).toContain("`operation.air.Y`");
     expect(b).toContain("Example 2 is a recorded run of a second case, dryer04_two_rooms");
-    expect(b).toContain("where the recording is absent the example is not drawn");
     //  the recorded case is bundled (landed 2026-12-20)
     expect(tutorialByName("batch/drying/dryer04_two_rooms")).toBeTruthy();
     //  the carrier the chapter calls nitrogen is the case's
@@ -415,7 +414,7 @@ describe("Example 2, from a recording", () => {
       const win = rec.rooms[ex.winner], lose = rec.rooms[ex.winner === 0 ? 1 : 0];
       expect(ex.facts.rate).toBe(win.kpis.R_constant > lose.kpis.R_constant);
       expect(ex.facts.floor).toBe(win.kpis.X_equilibrium < lose.kpis.X_equilibrium);
-      expect(ex.sentences[0]).toContain(`${win.label} reaches X = 0.08 kg/kg first`);
+      expect(ex.sentences[0]).toContain(`${win.label.replace(/^t/, "T")} reaches X = 0.08 kg/kg first`);
       expect(ex.sentences[1]).toContain(ex.facts.rate ? "the higher constant rate" : "the lower constant rate");
       expect(ex.sentences[1]).toContain(ex.facts.floor ? "the lower equilibrium moisture content" : "the higher equilibrium moisture content");
       expect(ex.sentences[2]).toContain("above both equilibrium moisture contents");

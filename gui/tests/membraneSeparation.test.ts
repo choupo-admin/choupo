@@ -275,8 +275,8 @@ describe("(e) the page", () => {
   it("draws the engine example with its tables and says whose each number is", () => {
     expect(h).toContain("One spiral-wound reverse-osmosis element (engine run)");
     expect(h).toContain("computed now by Choupo");
-    expect(h).toContain("Balances of Section 1");
-    expect(h).toContain("The flux law of Section 3 with the wall of Section 4");
+    expect(h).toContain("Balances on water and salt");
+    expect(h).toContain("The flux law with the wall concentration");
     const f = separationFacts(recordedRun());
     expect(h).toContain(String(Number((f.J_avg! * 1e5).toPrecision(4))));
   });

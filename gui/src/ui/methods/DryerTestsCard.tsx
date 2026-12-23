@@ -120,7 +120,7 @@ export function DryerTestsCard(): JSX.Element {
       <Title order={5}>Numbers a dryer calculation takes from a test</Title>
       <OriginMark of={["assumption", "reference"]}
         assumed="the bundled tray and spray-dryer cases' declared numbers, hypothetical teaching values: read from the case files, no run"
-        note="the numbers are read from the bundled tray and spray-dryer case files, no run; the right-hand column is the checklist of Mujumdar's Handbook (pp. 27-28), re-used from the tables below" />
+        note="the numbers are read from the bundled tray and spray-dryer case files, no run; the right-hand column is the checklist of Mujumdar's Handbook (pp. 27-28), re-used from the tables above" />
       <Text size="sm" mt={4}>
         A dryer calculation needs a few numbers that no theory supplies, and the engine takes each from
         the case as a declared input.  They come from a test of the product: the sample, not the

@@ -306,7 +306,7 @@ function Tray(): JSX.Element {
       <Arrow x1={58} y1={30} x2={58} y2={42} color={VAPOUR_COLOR} />
       <circle cx={146} cy={68} r={7} fill="var(--mantine-color-body)" stroke={INK} strokeWidth={1.4} />
       <path d="M141,68 L151,68 M146,63 L146,73" stroke={INK} strokeWidth={1.2} />
-      <Label x={146} y={86} anchor="middle">fan</Label>
+      <Label x={160} y={71}>fan</Label>
       <Label x={64} y={36}>recirculated air</Label>
       {/* fresh air in, a small exhaust out */}
       <Arrow x1={4} y1={24} x2={54} y2={24} color={GAS_COLOR} />
@@ -359,8 +359,8 @@ function Belt(): JSX.Element {
       <Label x={198} y={128} anchor="end">dry product</Label>
       <Arrow x1={104} y1={30} x2={104} y2={12} color={VAPOUR_COLOR} />
       <Label x={110} y={16}>exhaust</Label>
-      <Label x={24} y={136}>hot gas through the layer and the belt,</Label>
-      <Label x={24} y={146}>up in zone 1, down in zone 2, then cooling</Label>
+      <Label x={14} y={136}>hot gas through the layer and the belt,</Label>
+      <Label x={14} y={146}>up in zone 1, down in zone 2, then cooling</Label>
     </g>
   );
 }
@@ -479,7 +479,7 @@ function Flash(): JSX.Element {
       <rect x={10} y={84} width={20} height={16} {...body} />
       <path d="M13,88 L27,88 M13,92 L27,92 M13,96 L27,96" fill="none" stroke={INK} strokeWidth={1} />
       <Arrow x1={30} y1={92} x2={40} y2={92} color={FEED_COLOR} />
-      <Label x={20} y={78} anchor="middle">feeder</Label>
+      <Label x={20} y={110} anchor="middle">feeder</Label>
       <Arrow x1={20} y1={66} x2={20} y2={82} color={FEED_COLOR} />
       <Label x={20} y={60} anchor="middle">wet feed</Label>
       {/* the duct bends into a cyclone: dry solid and humid gas leave together */}
@@ -489,7 +489,7 @@ function Flash(): JSX.Element {
       <Label x={140} y={16}>exhaust gas</Label>
       <Arrow x1={133} y1={80} x2={133} y2={100} color={PRODUCT_COLOR} />
       <Label x={133} y={112} anchor="middle">dry product</Label>
-      <Label x={133} y={70} anchor="middle">cyclone</Label>
+      <Label x={152} y={60}>cyclone</Label>
       <Label x={64} y={62}>drying</Label>
       <Label x={64} y={72}>duct</Label>
     </g>
@@ -519,7 +519,7 @@ function AgitatedVacuum(): JSX.Element {
       <Label x={4} y={128}>(steam or</Label>
       <Label x={4} y={138}>hot water)</Label>
       <Arrow x1={4} y1={36} x2={26} y2={40} color={FEED_COLOR} />
-      <Label x={4} y={28}>charge</Label>
+      <Label x={4} y={23}>charge</Label>
       <Arrow x1={55} y1={116} x2={55} y2={130} color={PRODUCT_COLOR} />
       <Label x={62} y={132}>discharge</Label>
       {/* the vapour line: dust filter, a cold condenser, the vacuum pump */}

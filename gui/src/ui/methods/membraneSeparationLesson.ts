@@ -95,7 +95,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "the stage cut \\(\\theta\\).  The rejection \\(R\\) measures how much of a retained component stays "
       + "behind.  The observed rejection \\(R_\\mathrm{obs}\\) compares the permeate with the bulk feed and "
       + "is the quantity measured at the module; the intrinsic rejection \\(R_\\mathrm{int}\\) compares the "
-      + "permeate with the concentration at the membrane wall \\(c_m\\), ; it removes the effect of "
+      + "permeate with the concentration at the membrane wall \\(c_m\\); it removes the effect of "
       + "polarisation but not of the flux: in the solution-diffusion model \\(R_\\mathrm{int} = J_v/(J_v + B)\\), so it falls "
       + "along the channel as the net pressure, and with it the water {@flux|flux}, falls.  The two differ "
       + "whenever the wall is more concentrated than the bulk, so a rejection quoted without its basis "
@@ -256,7 +256,7 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
       + "solute permeability and the polarisation of the previous section; the engine solves their "
       + "spiral-wound module along the channel and treats the first example of this chapter.  "
       + "Ultrafiltration and microfiltration differ by the resistance of the deposit; the engine's gel "
-      + "law covers the limit of a polarised macromolecule, and the next chapter, Batch filtration, "
+      + "law covers the limit of a polarised macromolecule, and the chapter Batch filtration "
       + "follows a batch of UF or NF feed through concentration and diafiltration.  Electrodialysis "
       + "has a stack unit and a batch form in the engine.  Gas separation and pervaporation have no "
       + "unit in the engine; their balances are those of the first sections and their fluxes are "
@@ -268,9 +268,9 @@ export const SEPARATION_STEPS: readonly LessonStep[] = [
     body: "The balances and the polarisation of the previous sections are read from a run of the engine: "
       + "one spiral-wound reverse-osmosis element receives a sodium chloride solution of seawater "
       + "strength at 55 bar and splits it into permeate and retentate.  The first table closes the "
-      + "balances of Section 1 on water and on salt.  The second gives the recovery and the rejection "
-      + "of Section 2.  The third takes three points along the channel, from the feed end to the "
-      + "retentate end, and tests the flux law of Section 3 with the wall concentration of Section 4 "
+      + "balances on water and on salt.  The second gives the recovery and the rejection.  "
+      + "The third takes three points along the channel, from the feed end to the "
+      + "retentate end, and tests the flux law with the wall concentration of the film model "
       + "and, beside it, with the bulk concentration.",
   },
 ];

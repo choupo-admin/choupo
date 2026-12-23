@@ -246,7 +246,7 @@ function Problems(): JSX.Element {
     <Stack gap="sm" data-problems="">
       <OriginMark of={["page", "assumption"]}
         assumed={<>the stream factor and the prices of each statement as given</>}
-        arithmetic="the annual quantity, the economic potential and the multiple of the capital of Steps 1, 2 and 4, evaluated on the numbers of each statement"
+        arithmetic="the annual quantity, the economic potential and the multiple of the capital, evaluated on the numbers of each statement"
         note="the problems are on plants that appear nowhere else in the chapter; their solutions are the page's arithmetic" />
       {P2I_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>

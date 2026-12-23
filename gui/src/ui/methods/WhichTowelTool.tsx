@@ -47,7 +47,7 @@ import {
   firstToCritical, freeMoisture, humidityGap, lowerEquilibrium, moistureAt, towelOverrides,
   trayFacts, type TrayFacts,
 } from "./whichTowelFacts.js";
-import { buildRoomsExample, loadRecordedDecision, type RecordedDecision } from "./whichTowelDecision.js";
+import { buildRoomsExample, cap, loadRecordedDecision, type RecordedDecision } from "./whichTowelDecision.js";
 
 const g3 = (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(3))) : "—";
@@ -225,12 +225,12 @@ function ExampleTwoRooms({ rec }: { rec: RecordedDecision | null }): JSX.Element
       {rec && ex ? (
         <>
           <Text size="sm">
-            {ex.rows[0].label} and {ex.rows[1].label} hold the same wet tray; the gas of the second is the more
+            {cap(ex.rows[0].label)} and {ex.rows[1].label} hold the same wet tray; the gas of the second is the more
             humid and its gas-film coefficient is the larger.  The target is X = {g3(ex.target)} kg/kg dry solid.
           </Text>
           <OriginMark of={["engine", "assumption"]}
             run={{ mode: "recorded", case: rec.case, commit: rec.engineCommit }}
-            assumed="the state of each gas, the larger k_Y declared for gas B, and the target moisture content" />
+            assumed="the state of each gas, the larger k_Y declared for the humid room, and the target moisture content" />
           <OriginMark of="page" arithmetic="time to the target: the recorded X(t) column interpolated between the two samples that bracket the target"
             note="the time to the target is read off the recorded X(t) column by the page" />
           <Box style={SCROLL}>

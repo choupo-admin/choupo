@@ -109,6 +109,9 @@ export interface RoomsExample {
   sentences: readonly string[];
 }
 
+/** A label at the head of a sentence. */
+export const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
 /** Example 2 as rows and sentences, from the recording.  Null when neither
  *  room reaches the target within the recorded run (nothing to compare). */
 export function buildRoomsExample(rec: RecordedDecision): RoomsExample | null {
@@ -125,10 +128,10 @@ export function buildRoomsExample(rec: RecordedDecision): RoomsExample | null {
   const W = rows[win], L = rows[lose];
   const facts = decidingFacts(rec, win);
   const sentences = [
-    `${W.label} reaches X = ${g3(rec.target)} kg/kg first, at ${g3(W.time!)} s; ${L.label} `
+    `${cap(W.label)} reaches X = ${g3(rec.target)} kg/kg first, at ${g3(W.time!)} s; ${L.label} `
       + (L.time === null ? "does not reach it within the recorded run." : `reaches it at ${g3(L.time)} s.`),
-    `${W.label} has the ${facts.rate ? "higher" : "lower"} constant rate (${g3(W.R_constant)} against `
-      + `${g3(L.R_constant)} kg/(m2 s)) and the ${facts.floor ? "lower" : "higher"} equilibrium moisture content `
+    `${cap(W.label)} has the ${facts.rate ? "higher" : "lower"} constant rate (${g3(W.R_constant)} against `
+      + `${g3(L.R_constant)} kg/(m² s)) and the ${facts.floor ? "lower" : "higher"} equilibrium moisture content `
       + `(${g3(W.X_equilibrium)} against ${g3(L.X_equilibrium)} kg/kg).`,
     L.X_equilibrium >= rec.target
       ? `The target lies at or below the equilibrium moisture content of ${L.label}: no drying time brings the tray there in that gas.`

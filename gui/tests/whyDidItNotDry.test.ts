@@ -447,7 +447,7 @@ describe("Diagnosis: the chapter as data", () => {
     expect(b.indexOf("(2) air-limited")).toBeLessThan(b.indexOf("(3) time-limited"));
     expect(prose(s.formula!)).toContain(String.raw`X_\mathrm{out} \le (1 + \epsilon_\mathrm{iso})\, X_\mathrm{eq}`);
     expect(prose(s.formula!)).toContain(String.raw`a_{w,\mathrm{out}} \ge 1 - \epsilon_\mathrm{sat}`);
-    expect(prose(s.note!)).toContain("dryerVerdict");
+    expect(prose(s.note!)).toContain("the page reconstructs the limit from the numbers");
     // the order stated is the order dryerVerdict applies (a row that satisfies all three is rule 1's)
     const all: DryerFacts = { Xinitial: 1, Xfinal: 0.01, Xeq: 0.01, exhaustAw: 1, Tout: 300, Twb: 300, residence: 1 };
     expect(dryerVerdict(all, true).verdict).toBe("isotherm-bound");

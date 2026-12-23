@@ -281,13 +281,12 @@ describe("the printed arithmetic is the arithmetic the engine runs", () => {
 });
 
 describe("no number of a run is typed in the prose", () => {
-  it("the sections carry no time in ks and no KPI value; the one literal of a run is the registered wet bulb", () => {
+  it("the sections carry no time in ks and no KPI value", () => {
     for (const s of DRYING_STEPS) {
       expect(s.body, `section ${s.n}`).not.toMatch(/\d\s*ks\b/);
       expect(s.body, `section ${s.n}`).not.toMatch(/7\.0\d*e-4|1027|0\.0158/);
     }
-    expect(LESSON.match(/300\.6169/g)).toHaveLength(1);
-    expect(read("bin/curate/check_lesson_typed_numbers.py")).toContain('"dryingLesson.ts", "300.6169"');
+    expect(LESSON).not.toMatch(/300\.\d/);
   });
   it("the examples take their numbers from the run: an engine mark with its run, and the page's arithmetic written out", () => {
     const tail = SRC.slice(SRC.indexOf("the worked examples on the figure's run"));

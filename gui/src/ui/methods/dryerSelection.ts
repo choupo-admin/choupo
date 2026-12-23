@@ -159,7 +159,7 @@ export const SOURCES: Readonly<Record<SourceId, Source>> = {
 };
 
 export const citeOf = (ids: readonly SourceId[]): string =>
-  ids.map((s) => `${SOURCES[s].work}, ${SOURCES[s].where}`).join("; ");
+  [...new Set(ids)].map((s) => `${SOURCES[s].work}, ${SOURCES[s].where}`).join("; ");
 
 // ---- the nine types (the first seven C460; flash and agitated vacuum C508) ----------------------------------------------------------------
 
@@ -344,7 +344,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
     },
     engine: {
       name: "batch/drying/dryer01_sucrose_tray",
-      note: "the engine's batchDryer: one wet sucrose tray in declared 60 C air, the constant-rate "
+      note: "the engine's batchDryer: one wet sucrose tray in declared nitrogen at 60 °C, the constant-rate "
         + "and falling-rate periods, the wet bulb and the GAB equilibrium moisture as results",
     },
   },
@@ -522,7 +522,7 @@ export const DRYERS: Readonly<Record<DryerId, DryerInfo>> = {
         src: ["perry-agbatch", "vtl-batch-tree", "perry-t12-11"] },
     },
     engine: null,
-    engineGap: "nothing stands near it: the engine's batchDryer is a tray in air of declared, constant "
+    engineGap: "nothing stands near it: the engine's batchDryer is a tray in a gas of declared, constant "
       + "condition (convective, at atmospheric pressure, no jacket, no stirrer, no vacuum or "
       + "condenser), so it is not this dryer; no unit of the engine models conduction through a "
       + "jacket into a stirred batch under vacuum",
