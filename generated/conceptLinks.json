@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 331,
-  "linkCount": 1599,
-  "chapterCount": 170,
+  "conceptCount": 342,
+  "linkCount": 1607,
+  "chapterCount": 171,
   "concepts": [
     {
       "id": "exact-differential",
@@ -5910,6 +5910,10 @@
           "marks": 1
         },
         {
+          "tool": "solid-liquid-separation",
+          "marks": 1
+        },
+        {
           "tool": "gas-line",
           "marks": 1
         },
@@ -8223,6 +8227,10 @@
           "marks": 1
         },
         {
+          "tool": "solid-liquid-separation",
+          "marks": 1
+        },
+        {
           "tool": "gas-line",
           "marks": 1
         },
@@ -9215,6 +9223,29 @@
         },
         {
           "tool": "lub-scaleup",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "terminal-velocity",
+      "name": "Terminal velocity of a particle",
+      "terms": [
+        "terminal velocity",
+        "terminal velocities"
+      ],
+      "not": [],
+      "tool": "fluidised-beds",
+      "toolLabel": "Fluidised beds: minimum fluidisation, regimes and bubbles",
+      "key": "terminal-velocity-and-the-regime-boundaries",
+      "title": "Terminal velocity and the regime boundaries",
+      "linkedFrom": [
+        {
+          "tool": "dryer-diagnosis",
+          "marks": 1
+        },
+        {
+          "tool": "solid-liquid-separation",
           "marks": 1
         }
       ]
@@ -10800,7 +10831,12 @@
       "toolLabel": "Particle size, milling and screening",
       "key": "size-of-an-irregular-particle",
       "title": "Size of an irregular particle",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "solid-liquid-separation",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "particle-size-distribution",
@@ -10929,7 +10965,12 @@
       "toolLabel": "Particle size, milling and screening",
       "key": "screening-partition-curve-cut-size-and-bypass",
       "title": "Screening: partition curve, cut size and bypass",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "solid-liquid-separation",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "screen-cut-size",
@@ -10958,6 +10999,156 @@
       "toolLabel": "Particle size, milling and screening",
       "key": "closed-circuit-and-circulating-load",
       "title": "Closed circuit and circulating load",
+      "linkedFrom": []
+    },
+    {
+      "id": "stokes-law",
+      "name": "Stokes' law",
+      "terms": [
+        "Stokes' law",
+        "Stokes's law"
+      ],
+      "not": [],
+      "tool": "solid-liquid-separation",
+      "toolLabel": "Settling, thickening and centrifuging",
+      "key": "settling-velocity-of-one-particle",
+      "title": "Settling velocity of one particle",
+      "linkedFrom": [
+        {
+          "tool": "dryer-diagnosis",
+          "marks": 1
+        },
+        {
+          "tool": "fluidised-beds",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "hindered-settling",
+      "name": "Hindered settling",
+      "terms": [
+        "hindered settling"
+      ],
+      "not": [],
+      "tool": "solid-liquid-separation",
+      "toolLabel": "Settling, thickening and centrifuging",
+      "key": "hindered-settling-and-the-batch-test",
+      "title": "Hindered settling and the batch test",
+      "linkedFrom": []
+    },
+    {
+      "id": "batch-settling-test",
+      "name": "Batch settling test",
+      "terms": [
+        "batch settling test",
+        "batch settling tests",
+        "settling test"
+      ],
+      "not": [],
+      "tool": "solid-liquid-separation",
+      "toolLabel": "Settling, thickening and centrifuging",
+      "key": "hindered-settling-and-the-batch-test",
+      "title": "Hindered settling and the batch test",
+      "linkedFrom": []
+    },
+    {
+      "id": "thickener",
+      "name": "Thickener",
+      "terms": [
+        "thickener",
+        "thickeners"
+      ],
+      "not": [],
+      "tool": "solid-liquid-separation",
+      "toolLabel": "Settling, thickening and centrifuging",
+      "key": "area-of-a-thickener",
+      "title": "Area of a thickener",
+      "linkedFrom": []
+    },
+    {
+      "id": "relative-centrifugal-force",
+      "name": "Relative centrifugal force",
+      "terms": [
+        "relative centrifugal force"
+      ],
+      "not": [],
+      "tool": "solid-liquid-separation",
+      "toolLabel": "Settling, thickening and centrifuging",
+      "key": "radial-acceleration-and-cut-size-of-a-tubular-bowl",
+      "title": "Radial acceleration and cut size of a tubular bowl",
+      "linkedFrom": []
+    },
+    {
+      "id": "centrifuge-cut-size",
+      "name": "Cut size of a centrifuge",
+      "terms": [
+        "cut size of a centrifuge",
+        "cut size of the centrifuge",
+        "cut size of a tubular bowl"
+      ],
+      "not": [],
+      "tool": "solid-liquid-separation",
+      "toolLabel": "Settling, thickening and centrifuging",
+      "key": "radial-acceleration-and-cut-size-of-a-tubular-bowl",
+      "title": "Radial acceleration and cut size of a tubular bowl",
+      "linkedFrom": []
+    },
+    {
+      "id": "sigma-factor",
+      "name": "Sigma factor",
+      "terms": [
+        "Sigma factor",
+        "Sigma factors"
+      ],
+      "not": [],
+      "tool": "solid-liquid-separation",
+      "toolLabel": "Settling, thickening and centrifuging",
+      "key": "sigma-factor-and-the-disc-stack",
+      "title": "Sigma factor and the disc stack",
+      "linkedFrom": []
+    },
+    {
+      "id": "disc-stack",
+      "name": "Disc stack",
+      "terms": [
+        "disc stack",
+        "disc stacks",
+        "disc-stack centrifuge"
+      ],
+      "not": [],
+      "tool": "solid-liquid-separation",
+      "toolLabel": "Settling, thickening and centrifuging",
+      "key": "sigma-factor-and-the-disc-stack",
+      "title": "Sigma factor and the disc stack",
+      "linkedFrom": []
+    },
+    {
+      "id": "hydrocyclone",
+      "name": "Hydrocyclone",
+      "terms": [
+        "hydrocyclone",
+        "hydrocyclones"
+      ],
+      "not": [],
+      "tool": "solid-liquid-separation",
+      "toolLabel": "Settling, thickening and centrifuging",
+      "key": "cut-size-and-water-split-of-a-hydrocyclone",
+      "title": "Cut size and water split of a hydrocyclone",
+      "linkedFrom": []
+    },
+    {
+      "id": "water-split",
+      "name": "Water split of a hydrocyclone",
+      "terms": [
+        "water split",
+        "water split of a hydrocyclone"
+      ],
+      "not": [],
+      "tool": "solid-liquid-separation",
+      "toolLabel": "Settling, thickening and centrifuging",
+      "key": "cut-size-and-water-split-of-a-hydrocyclone",
+      "title": "Cut size and water split of a hydrocyclone",
       "linkedFrom": []
     },
     {
@@ -16883,6 +17074,14 @@
           "in": "Time-limited operation"
         },
         {
+          "concept": "terminal-velocity",
+          "in": "Time-limited operation"
+        },
+        {
+          "concept": "stokes-law",
+          "in": "Time-limited operation"
+        },
+        {
           "concept": "reynolds-number",
           "in": "Time-limited operation"
         },
@@ -17244,7 +17443,7 @@
     {
       "tool": "fluidised-beds",
       "label": "Fluidised beds: minimum fluidisation, regimes and bubbles",
-      "homes": 2,
+      "homes": 3,
       "marks": [
         {
           "concept": "plug-flow-reactor",
@@ -17253,6 +17452,10 @@
         {
           "concept": "reynolds-number",
           "in": "Minimum fluidisation velocity"
+        },
+        {
+          "concept": "stokes-law",
+          "in": "Terminal velocity and the regime boundaries"
         },
         {
           "concept": "steady-state",
@@ -18613,6 +18816,33 @@
         {
           "concept": "logarithmic-scale",
           "in": "Size distribution, by class and cumulative"
+        }
+      ]
+    },
+    {
+      "tool": "solid-liquid-separation",
+      "label": "Settling, thickening and centrifuging",
+      "homes": 10,
+      "marks": [
+        {
+          "concept": "terminal-velocity",
+          "in": "Settling velocity of one particle"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Settling velocity of one particle"
+        },
+        {
+          "concept": "equivalent-diameter",
+          "in": "Settling velocity of one particle"
+        },
+        {
+          "concept": "flux",
+          "in": "Area of a thickener"
+        },
+        {
+          "concept": "partition-curve",
+          "in": "Cut size and water split of a hydrocyclone"
         }
       ]
     },

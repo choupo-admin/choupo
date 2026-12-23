@@ -6992,6 +6992,57 @@
           }
         }
       ]
+    },
+    "solid-liquid-separation": {
+      "references": [
+        {
+          "text": "Geankoplis, C. J.; Hersel, A. A.; Lepek, D. H. (2018). Transport Processes and Separation Process Principles, 5th ed. Pearson (Prentice Hall). ISBN 978-0-13-418102-8.",
+          "note": "Settling velocity and its Reynolds limit (section 30.1, p. 1413), the settling data of Problem 30.1-11 (p. 1451), the tubular bowl and its printed example (Example 30.2-2, pp. 1436-1438).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/geankoplis-transport-processes-separation-process-principles-5ed.pdf: authors, title, edition, publisher, year and ISBNs read from the title and copyright pages (2026-11-12, adsorption-isotherms); the pages and equations are those docs/theoryGuide.tex sec:solidliquid cites and the engine implements; not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Wills, B. A.; Napier-Munn, T. J. (2006). Wills' Mineral Processing Technology, 7th ed. Butterworth-Heinemann. ISBN 0-7506-4450-8.",
+          "note": "Coe and Clevenger's and Talmage and Fitch's areas and the safety factor of at least two (eqs. 15.4 to 15.6, pp. 386-387); the hydrocyclone test (Table 9.1, pp. 215-216).",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0750644508: Butterworth-Heinemann, 456 pages; the pages and equations are those docs/theoryGuide.tex sec:solidliquid cites and the engine implements; not read again for this page; hydrocyclone pages from sec:hydrocyclone",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Talmage, W. P.; Fitch, E. B. (1955). Determining thickener unit areas. Industrial & Engineering Chemistry 47(1), 38–41.",
+          "doi": "10.1021/ie50541a022",
+          "note": "The tangent construction on one settling curve (eqs. 4 to 10, pp. 38-39).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50541a022: authors, title, container, volume, issue, pages and year matched; the pages and equations are those docs/theoryGuide.tex sec:solidliquid cites and the engine implements; not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Ambler, C. M. (1959). The theory of scaling up laboratory data for the sedimentation type centrifuge. Journal of Biochemical and Microbiological Technology and Engineering 1(2), 185–205.",
+          "doi": "10.1002/jbmte.390010206",
+          "note": "The Sigma factor, the equal-volume cut size (eqs. 24 to 28, p. 191), the disc stack (eq. 46, p. 194) and its measured efficiency of 55 % on a clay (p. 195).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/jbmte.390010206: author, title, container, volume, issue, pages and year matched; the pages and equations are those docs/theoryGuide.tex sec:solidliquid cites and the engine implements; not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "de Haan, A. B.; Eral, H. B.; Schuur, B. (2020). Industrial Separation Processes: Fundamentals, 2nd ed. De Gruyter. ISBN 978-3-11-065473-8.",
+          "note": "The Sigma factor of the tubular bowl (eqs. 9.44 to 9.46, p. 309) and of the disc stack (eq. 9.52, p. 311).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/dehaan-industrial-separation-processes-2ed.pdf: authors, title, edition, publisher, year and ISBN read from the title and copyright pages (2026-11-12, adsorption-isotherms); the pages and equations are those docs/theoryGuide.tex sec:solidliquid cites and the engine implements; not read again for this page",
+            "date": "2026-12-23"
+          }
+        }
+      ]
     }
   }
 }

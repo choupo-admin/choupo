@@ -146,6 +146,7 @@ export const FLUID_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Terminal velocity and the regime boundaries",
+    defines: [{ id: "terminal-velocity", name: "Terminal velocity of a particle", terms: ["terminal velocity", "terminal velocities"] }],
     body: "With increasing gas velocity the bed passes through a sequence of regimes.  Below "
       + "u_mf it is a fixed bed.  A group A powder then has a window of smooth, bubble-free "
       + "expansion up to the minimum bubbling velocity u_mb, given by Abrahamsen and Geldart's "
@@ -159,7 +160,7 @@ export const FLUID_STEPS: readonly LessonStep[] = [
       + "The terminal velocity u_t of a single particle is the velocity at which drag equals "
       + "weight less buoyancy; above it a particle is carried up.  It is solved from the drag "
       + "balance by bisection on the Reynolds number, with Schiller and Naumann's drag "
-      + "coefficient, which becomes Stokes' law at low Re and a constant 0.44 from Re = 1000.  "
+      + "coefficient, which becomes {@stokes-law|Stokes' law} at low Re and a constant 0.44 from Re = 1000.  "
       + "The engine's pneumatic conveyor (src/unitOperations/hydraulics/PneumaticConveyor.cpp) uses "
       + "the same drag law but iterates the balance by substitution from Stokes' velocity, "
       + "stopping at a relative change of 1e-6 within 60 passes, and reports when that is not "

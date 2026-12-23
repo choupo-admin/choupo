@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 172,
+      "chapterCount": 173,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -705,6 +705,12 @@
           "label": "Fluidised bed",
           "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
+        },
+        {
+          "tool": "solid-liquid-separation",
+          "label": "Settling and centrifuging",
+          "why": "Settling velocity, thickener area, cut size and Sigma of a centrifuge, and the hydrocyclone.",
+          "href": "/app/?workspace=methods&tool=solid-liquid-separation"
         },
         {
           "tool": "filter-press-cycle",
@@ -2542,7 +2548,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 54,
+      "chapterCount": 55,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -2855,6 +2861,12 @@
           "label": "Fluidised bed",
           "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
+        },
+        {
+          "tool": "solid-liquid-separation",
+          "label": "Settling and centrifuging",
+          "why": "Settling velocity, thickener area, cut size and Sigma of a centrifuge, and the hydrocyclone.",
+          "href": "/app/?workspace=methods&tool=solid-liquid-separation"
         },
         {
           "tool": "filter-press-cycle",
@@ -3683,13 +3695,19 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "fluidised-beds",
           "label": "Fluidised bed",
           "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
+        },
+        {
+          "tool": "solid-liquid-separation",
+          "label": "Settling and centrifuging",
+          "why": "Settling velocity, thickener area, cut size and Sigma of a centrifuge, and the hydrocyclone.",
+          "href": "/app/?workspace=methods&tool=solid-liquid-separation"
         },
         {
           "tool": "filter-press-cycle",
@@ -3744,13 +3762,19 @@
         "solid-liquid-separation"
       ],
       "line": null,
-      "intro": null,
+      "intro": "Two ways to take a solid out of a liquid: by the difference of density, in thickeners, centrifuges and hydrocyclones, and by a cloth that holds the solid back, in a filter press worked in cycles.",
       "entry": null,
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 1,
+      "chapterCount": 2,
       "chapters": [
+        {
+          "tool": "solid-liquid-separation",
+          "label": "Settling and centrifuging",
+          "why": "Settling velocity, thickener area, cut size and Sigma of a centrifuge, and the hydrocyclone.",
+          "href": "/app/?workspace=methods&tool=solid-liquid-separation"
+        },
         {
           "tool": "filter-press-cycle",
           "label": "Filter press",
@@ -6199,7 +6223,7 @@
     {
       "id": "filter-press-cycle",
       "home": "solid-liquid-separation",
-      "family": null,
+      "family": "solid-liquid-separation",
       "referencedFrom": [
         "drying"
       ]
@@ -6208,6 +6232,12 @@
       "id": "particle-size-milling",
       "home": "size-reduction",
       "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "solid-liquid-separation",
+      "home": "solid-liquid-separation",
+      "family": "solid-liquid-separation",
       "referencedFrom": []
     },
     {

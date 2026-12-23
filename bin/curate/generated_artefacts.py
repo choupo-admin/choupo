@@ -199,6 +199,13 @@ ENTRIES = [
        note="C1033: native runs of psd01, mill01 to mill03, screen01, screen02 and circuit01 (each KPI held to its golden row), "
             "of mill01 at a residence time of 0.001 min, of mill02 at five specific energies and of circuit01 without its "
             "classifier, read by the chapter particle-size-milling; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
+    _e("solidLiquidSeparationTable", ["gui/src/case/solidLiquidSeparationTable.json"],
+       [PY, "bin/curate/c1033_separation_runs.py"],
+       [PY, "bin/curate/c1033_separation_runs.py", "--check"], "build",
+       note="C1033: native runs of thickener01, centrifuge01, centrifuge02 and hydrocyclone01 (each KPI held to its golden row), of "
+            "thickener01 at seven underflow concentrations, of centrifuge01 at half and twice its speed, and of the slurry of "
+            "centrifuge02 at three flows in its disc stack and in the bowl of centrifuge01, read by the chapter "
+            "solid-liquid-separation; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
     _e("waterTarget", ["gui/src/case/waterTarget.json"],
        [PY, "bin/curate/c1012_water_target.py"],
        [PY, "bin/curate/c1012_water_target.py", "--check"], "build",

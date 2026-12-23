@@ -57,7 +57,7 @@ describe("the tree covers the live tools exactly once", () => {
       for (const c of node.children) if (isChapterRef(c)) seen.push(c.tool);
     expect(seen.length).toBe(new Set(seen).size);
     expect([...seen].sort()).toEqual([...live].sort());
-    expect(live.length).toBe(172);
+    expect(live.length).toBe(173);
     expect(idx.duplicates).toEqual([]);
     for (const t of live) expect(idx.homeOf.has(t), t).toBe(true);
   });
@@ -129,7 +129,7 @@ describe("the derived families", () => {
       expect(familyById(id), id).not.toBeNull();
   });
   it("single-chapter nodes and the reference shelf draw no chapter bar", () => {
-    for (const t of ["what-is-exergy", "route-screening", "filter-press-cycle", "fluidised-beds",
+    for (const t of ["what-is-exergy", "route-screening", "particle-size-milling", "fluidised-beds",
       "rules-of-thumb", "tree-of-chemistry", "open-molecular-tools"] as const)
       expect(familyOf(t), t).toBeNull();
   });

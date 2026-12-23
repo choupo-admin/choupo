@@ -94,6 +94,7 @@ export type MethodToolId =
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle"
   | "particle-size-milling"
+  | "solid-liquid-separation"
   | "gas-line"
   | "laval-nozzle"
   | "flow-in-a-line"
@@ -2895,6 +2896,16 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page"],
     teaches: "Particle size and its reduction: the equivalent diameters of an irregular particle, the size distribution by class and cumulative, d10, d50, d80 and the mean surface size d32 as a ratio of moments, the specific surface; breakage as a balance over the size classes (selection and breakage functions), the grinding extent with and without mixing, the specific energy beside Bond's law; the partition curve of a screen with its cut size and bypass; and the closed grinding circuit with its circulating load, set beside one pass of the same mill to the same d80. One knob runs the two mills of mill02_bond_crosscheck; four worked problems and a quiz of seven.",
     theory: "sec:size-grid",
+  },
+  //  C1033 part 4 (2026-12-23): Stokes' velocity, the batch settling test, the thickener, the centrifuges by Sigma and the
+  //  hydrocyclone, on native runs of the solids cases (bin/curate/c1033_separation_runs.py).
+  {
+    id: "solid-liquid-separation", level: "core", blurb: "Thickener area, centrifuge cut size and the hydrocyclone.",
+    label: "Settling, thickening and centrifuging",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "Separation of a solid from a liquid by the difference of density: Stokes' law and the size at which it ends; hindered settling and the batch settling test read by its tangents; the area of a thickener by Coe and Clevenger and by Talmage and Fitch on the same test; the acceleration, the residence time and the cut size of a tubular bowl; the Sigma factor and what a disc stack adds to it; the partition curve, the cut size and the water split of a hydrocyclone beside its measured points; and the machines set side by side by cut size against flow. One knob runs thickener01_settlingTest_talmageFitch at another underflow concentration; four worked problems and a quiz of seven.",
+    theory: "sec:solidliquid",
   },
   //  COMMISSIONED 2026-11-25 (DEV.md 4c C506, the page of its engine half): an
   //  all-vapour inlet to the `pipe` unit is a compressible isothermal gas line.

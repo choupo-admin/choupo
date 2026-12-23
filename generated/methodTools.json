@@ -789,6 +789,7 @@
         "uf-virtual-lab",
         "batch-membrane",
         "fluidised-beds",
+        "solid-liquid-separation",
         "filter-press-cycle",
         "particle-size-milling"
       ],
@@ -911,8 +912,9 @@
         {
           "id": "solid-liquid-separation",
           "title": "Solid-liquid separation",
-          "entry": "filter-press-cycle",
+          "entry": "solid-liquid-separation",
           "tools": [
+            "solid-liquid-separation",
             "filter-press-cycle"
           ]
         },
@@ -2060,6 +2062,26 @@
       ]
     },
     {
+      "id": "solid-liquid-separation",
+      "title": "Solid-liquid separation",
+      "intro": "Two ways to take a solid out of a liquid: by the difference of density, in thickeners, centrifuges and hydrocyclones, and by a cloth that holds the solid back, in a filter press worked in cycles.",
+      "href": "/app/?workspace=methods&family=solid-liquid-separation",
+      "steps": [
+        {
+          "tool": "solid-liquid-separation",
+          "label": "Settling and centrifuging",
+          "why": "Settling velocity, thickener area, cut size and Sigma of a centrifuge, and the hydrocyclone.",
+          "href": "/app/?workspace=methods&tool=solid-liquid-separation"
+        },
+        {
+          "tool": "filter-press-cycle",
+          "label": "Filter press",
+          "why": "Best volume per cycle of a filter press and its flat maximum.",
+          "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        }
+      ]
+    },
+    {
       "id": "energy-integration",
       "title": "Energy and water integration",
       "intro": "The heating and cooling utilities of a plant and what each costs in work, the pinch that targets the least hot and cold utility, the exchanger network that meets the target, and the same reasoning on fresh water.",
@@ -2400,8 +2422,8 @@
       ]
     }
   ],
-  "liveTools": 172,
-  "registryTools": 172,
+  "liveTools": 173,
+  "registryTools": 173,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -4977,6 +4999,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=particle-size-milling"
+    },
+    {
+      "id": "solid-liquid-separation",
+      "label": "Settling, thickening and centrifuging",
+      "blurb": "Thickener area, centrifuge cut size and the hydrocyclone.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "Separation of a solid from a liquid by the difference of density: Stokes' law and the size at which it ends; hindered settling and the batch settling test read by its tangents; the area of a thickener by Coe and Clevenger and by Talmage and Fitch on the same test; the acceleration, the residence time and the cut size of a tubular bowl; the Sigma factor and what a disc stack adds to it; the partition curve, the cut size and the water split of a hydrocyclone beside its measured points; and the machines set side by side by cut size against flow. One knob runs thickener01_settlingTest_talmageFitch at another underflow concentration; four worked problems and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=solid-liquid-separation"
     },
     {
       "id": "gas-line",

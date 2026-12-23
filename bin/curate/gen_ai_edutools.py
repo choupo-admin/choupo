@@ -31,16 +31,15 @@ def render():
     levels = {l["id"]: l["label"] for l in d["levels"]}
     by_id = {t["id"]: t for t in tools}
     o = ["# Choupo EduTools: the catalogue of teaching tools", "",
-         "GENERATED from `generated/methodTools.json` (the registry the app renders) by "
+         "GENERATED from `generated/methodTools.json` by "
          "`bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a "
-         "student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, "
-         "a fit...).  For \"can the engine compute X?\" read `capabilities.md` instead.", "",
+         "student wants to LEARN a method (McCabe-Thiele, a fit...).  For \"can the engine compute X?\" read `capabilities.md` instead.", "",
          "An EduTool explains one method on worked examples and sets the method's answer "
          "beside the engine's.  You explain; the tool computes: quote no number of your "
          "own.  The student opens a tool in the app's EduTools tab, or from "
          "`%s/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the "
          "browsable list is %s/edutools/.  There are %d live tools.  To send a student to the "
-         "ONE section that explains a concept (the Hatta number, an activity coefficient...) "
+         "ONE section that explains a concept "
          "read `edutools-concepts.md`." % (SITE, SITE, len(tools)), ""]
     #  C674 S3: by the curricular tree (the artefact's `shelves`: one per
     #  branch of the synthesis, each in teaching order), no longer by discipline.

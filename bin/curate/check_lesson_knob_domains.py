@@ -141,6 +141,10 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "solidLiquidSeparationFacts.ts", "underflowConcentration", 600.0, 1000.0,
+     "the underflow concentration of thickener01: above 600 kg/m3 the underflow line lies below the compression point and the tangent of "
+     "Talmage and Fitch is the construction in use; at 1000 kg/m3 it meets the last height of the test (C0 H0 / H = 250 x 0.360 / 0.090), "
+     "beyond which the unit refuses; the knob runs 620 to 900, the range of the recorded sweep (C1033)", False),
     (M + "particleSizeMillingFacts.ts", "specificEnergy", 0.5, 8.0,
      "the specific energy of the two mills of mill02_bond_crosscheck runs over the range of the recorded sweep (0.5 to 8 kWh/t, five "
      "native runs in particleSizeMillingTable.json): the solid leaves at most 34 K warmer, inside the 298 to 600 K window of the heat "
