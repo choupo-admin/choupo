@@ -1001,8 +1001,8 @@ export const RUNS: readonly RunWitness[] = [
   { id: "bubble", case: "steady/flash/bubbleT01_ethanol_water", exit: 0,
     label: "bubbleT01 · a bubble point",
     shows: "the bubble-T Newton and its result, the NRTL pair found by name "
-      + "in the catalogue, and a caveat block that says \"none raised\" "
-      + "while two [unmarked] records are announced at their site",
+      + "in the catalogue, and a caveat block that carries the [unreviewed] "
+      + "pair, with two [unmarked] records announced at their site",
     prints: ["bubbleNewton", "bubbleResult", "caveatsBlock", "unmarked"] },
   { id: "quiet", case: "steady/heat/heatExchanger01_water_water", exit: 0,
     label: "heatExchanger01 · nothing raised",
