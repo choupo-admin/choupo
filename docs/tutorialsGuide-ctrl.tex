@@ -738,6 +738,12 @@ THE BODE TABLE of the LTI mixing tank (tau = 240 s): an outer sweep drives the s
 ANCHORS: the exact first-order closed forms at each grid point, AR = 1/sqrt(1+(wt)\textasciicircum{}2), phase = -atan(wt): wt=0.5: |out| = 2e-6$\ast$0.894427 = 1.788854e-6, phi = -0.463648 rad wt=2.0: |out| = 2e-6$\ast$0.447214 = 8.944272e-7, phi = -1.107149 rad wt=3.5: |out| = 2e-6$\ast$0.274721 = 5.494423e-7, phi = -1.292497 rad wt=5.0: |out| = 2e-6$\ast$0.196116 = 3.922323e-7, phi = -1.373401 rad Phase bands cover the omega$\ast$dt/2 half-sample bias, which grows with omega (0.10 to 1.0 mrad here) -- stated, not hidden.
 
 \end{tutnarrative}
+\tutreadme{A stirred tank at 330 K holds 0.012 kmol and receives 5$\times$10\textasciicircum{}-5 kmol/s, so its time constant is 240 s. The inlet flow of a tracer (component compB) swings as a sine wave of amplitude 2$\times$10\textasciicircum{}-6 kmol/s while the total flow stays constant. How much of the swing survives at the outlet, and how late does it arrive, at four frequencies?}
+\tutreadme{At w$\tau$ = 2 the outlet swings by 8.94$\times$10\textasciicircum{}-7 kmol/s, 45 \% of the inlet, 63.7$^\circ$ late. At w$\tau$ = 5 only 20 \% is left.}
+\tutreadme{$\ast$ A tank is a low-pass filter. In sweep\_results.csv the amplitude falls steadily with the frequency: slow swings go through, fast ones are averaged out. $\ast$ The delay has a ceiling. The phase goes from -0.465 to -1.384 rad and approaches -$\pi$/2 (-90$^\circ$). One well-mixed tank never lags more than that. $\ast$ The start must be forgotten first. The run discards five periods before it fits the sine wave; the first ones still remember the initial state.}
+\tutreadme{A first-order system attenuates by 1/$\sqrt{}$(1 + (w$\tau$)$^2$) and lags by arctan(w$\tau$). For w$\tau$ = 2:}
+\tutreadme{amplitude = 2$\times$10\textasciicircum{}-6 / $\sqrt{}$(1 + 4) = 8.944$\times$10\textasciicircum{}-7 kmol/s phase = -arctan 2 = -1.107 rad = -63.4$^\circ$}
+\tutreadme{The run prints 8.944$\times$10\textasciicircum{}-7 kmol/s and -1.1113 rad. The extra 0.004 rad is half of the 1 s time step at this frequency, a sampling effect.}
 \begin{tutgolden}
 \goldrow{csv}{sweep\_results.csv}{0:frequencyResponse.out\_amplitude\_kmol\_s}{1.788854e-6}
 \goldrow{csv}{sweep\_results.csv}{1:frequencyResponse.out\_amplitude\_kmol\_s}{8.944272e-7}
