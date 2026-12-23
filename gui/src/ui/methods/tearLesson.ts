@@ -57,8 +57,8 @@ export const TEAR_STEPS: readonly LessonStep[] = [
       + "tear.  The engine checks this once the tear list is final and the state of every stream has been "
       + "read from the case's 0/ directory, and before any unit is solved: a plan that violates it is "
       + "refused by name (the seven refusals are listed in the last section) and writes no converged/ "
-      + "state.  The refusal replaced an earlier behaviour in which a unit whose feed had not been "
-      + "computed read the seed value in 0/ and returned a plausible number at exit code 0.  The standard "
+      + "state.  Without this check a unit whose feed had not been computed would read "
+      + "the seed value in 0/ and return a plausible number at exit code 0.  The standard "
       + "treatment of the ordering of a sequential-modular flowsheet is the partitioning, precedence "
       + "ordering and tearing material of Westerberg, Hutchison, Motard and Winter (1979, Process "
       + "Flowsheeting).",
@@ -246,8 +246,7 @@ export const TEAR_STEPS: readonly LessonStep[] = [
       { sym: "F", means: "a set of streams whose removal leaves the unit graph without a cycle" },
       { sym: "N_{u}", means: "the number of units" },
     ],
-    note: "In the engine: the engine takes the order and the tears as given; the minimum is not searched.  "
-      + "`tearSelection auto` is named in the contract and deferred.",
+    note: "In the engine: the engine takes the order and the tears as given; the minimum is not searched.",
   },
   {
     n: 7,
@@ -307,8 +306,7 @@ export const TEAR_STEPS: readonly LessonStep[] = [
       + "consumes is a feed, a declared tear or the outlet of a unit already placed, and ties go to the "
       + "lowest declared index.  A valid plan is announced with its cuts, `[plan] material recycle: "
       + "tear 'x' cuts ...`, so that the recycle structure is stated rather than implied.  The engine "
-      + "detects every cycle and names it; the choice of cut stays with the author, and the selection "
-      + "of tears by the engine itself is deliberately deferred.",
+      + "detects every cycle and names it; the choice of cut stays with the author.",
     note: "In the engine: validateSequentialPlan in Flowsheet.cpp, two passes: the ordered walk, then "
       + "the declared-tear pass.  The sentences printed are the engine's own and are quoted unchanged "
       + "in Example 8.",
@@ -331,8 +329,8 @@ export const TEAR_LIMITS: readonly LessonLimit[] = [
     body: "The chapter computes the fewest tears a valid order can reach.  Between plans of equal "
       + "count the convergence depends on how much the stream moves round the loop, on whether the loop "
       + "amplifies a disturbance and on whether the author can give a good first guess of its state, "
-      + "none of which is in the graph.  The engine declines that judgement as well: `tearSelection "
-      + "auto` is named in the contract and deliberately deferred.",
+      + "none of which is in the graph.  The engine declines that judgement as well: it does "
+      + "not choose the tears.",
   },
   {
     id: "material-only",
@@ -431,7 +429,7 @@ export const TEAR_QUIZ: readonly QuizQuestion[] = [
       "By declaring the shared stream; the engine accepts it",
       "By reordering the units so that the shared stream points backward, then declaring it once",
       "Not at all: each cycle needs its own tear",
-      "By setting `tearSelection auto`",
+      "By leaving the choice of the tear to the engine",
     ],
     correct: 1,
     feedback: "The cut must be a backward stream, so the shared stream can be cut only in an order in "

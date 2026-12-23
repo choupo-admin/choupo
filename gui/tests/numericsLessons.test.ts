@@ -156,8 +156,8 @@ describe("each page SAYS the engine fact it rests on", () => {
   it("tear: the engine DETECTS the cycle and refuses to CHOOSE the cut", () => {
     //  The whole page exists because of that division of labour, so it must
     //  be in the prose and not only in a module header a student never opens.
-    expect(tear).toMatch(/will not choose|refuses to choose|declines that|deliberately deferred/i);
-    expect(tear).toMatch(/tearSelection auto/);
+    expect(tear).toMatch(/will not choose|refuses to choose|declines that/i);
+    expect(tear).toMatch(/does not choose the tears/);
     //  ... and it must name the refusals it claims the engine gives.
     for (const w of ["MISSING TEAR", "INVALID ORDER", "FORWARD TEAR",
       "OFF-CYCLE TEAR", "INLET TEAR", "UNKNOWN TEAR", "UNCONSUMED TEAR"])

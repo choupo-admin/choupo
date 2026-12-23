@@ -344,9 +344,9 @@ describe("(e) the page", () => {
   const raw = draw(RUNS);
   const h = text(raw);
   it("draws the three engine runs with their numbers and says whose each number is", () => {
-    expect(h).toContain("Run 1. Isothermal stirred tank (engine run)");
-    expect(h).toContain("Run 2. Isothermal plug-flow reactor of the same volume (engine run)");
-    expect(h).toContain("Run 3. The same tube, adiabatic (engine run)");
+    expect(h).toContain("Run 3. Isothermal stirred tank (engine run)");
+    expect(h).toContain("Run 4. Isothermal plug-flow reactor of the same volume (engine run)");
+    expect(h).toContain("Run 5. The same tube, adiabatic (engine run)");
     expect(h).toContain("computed now by Choupo");
     expect(h).toContain(String(Number(kpi(golden(CSTR_WITNESS), "X_limiting").toPrecision(5))));
     expect(h).toContain(String(Number(kpi(golden(PFR_WITNESS), "X_limiting").toPrecision(5))));

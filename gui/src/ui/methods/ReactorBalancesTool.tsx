@@ -328,7 +328,7 @@ function IsothermalCard({ kind, f, dH, busy, err }: {
   const k = f.k ?? (f.Da !== null && f.tau !== null && f.tau > 0 ? f.Da / f.tau : null);
   return (
     <Box p="xs" style={CARD} data-card={`example-${kind}`}>
-      <Title order={5}>{tank ? "Run 1. Isothermal stirred tank (engine run)" : "Run 2. Isothermal plug-flow reactor of the same volume (engine run)"}</Title>
+      <Title order={5}>{tank ? "Run 3. Isothermal stirred tank (engine run)" : "Run 4. Isothermal plug-flow reactor of the same volume (engine run)"}</Title>
       <Text size="sm" mt={4}>
         {tank
           ? "Equimolar acetic acid and ethanol enter a stirred tank held at the feed temperature.  The case is run as shipped."
@@ -344,7 +344,7 @@ function IsothermalCard({ kind, f, dH, busy, err }: {
           ? "generation = ν_j ξ with the engine's ξ; residual = F_j0 − F_j + ν_j ξ; X from streams = (F_A0 − F_A)/F_A0; closed form X = Da/(1 + Da); (−r_A) V; ξ ΔH_rxn"
           : "ξ = F_A0 − F_A; generation = ν_j ξ; residual = F_j0 − F_j + ν_j ξ; X from streams = (F_A0 − F_A)/F_A0; k = Da/τ; closed form X = 1 − exp(−Da); ξ ΔH_rxn"}
         note={tank
-          ? "the stoichiometric coefficients are those of the case's reaction; the heat of reaction is the kpi of Run 2, which the tank does not publish"
+          ? "the stoichiometric coefficients are those of the case's reaction; the heat of reaction is the kpi of Run 4, which the tank does not publish"
           : "the tube publishes no extent: the page takes it from the balance of ethanol, so that row closes by construction and the other three rows are the check"} />
       <SpeciesBalance f={f} tag={kind} />
       <Box style={SCROLL}>
@@ -363,7 +363,7 @@ function IsothermalCard({ kind, f, dH, busy, err }: {
             {tank && <Row what="rate of consumption of ethanol at the outlet state, −r_A" value={g5(f.rate_kpi)} unit="mol/(m³ s)" by="engine" />}
             {tank && <Row what="generation term, (−r_A) V" value={g5(f.rateTimesV)} unit="mol/s" by="page" />}
             <Row what="duty, Q̇ (negative: heat removed)" value={g4(f.Q_kW)} unit="kW" by="engine" />
-            <Row what={tank ? "heat of reaction, ΔH_rxn (kpi of Run 2)" : "heat of reaction, ΔH_rxn"} value={g4(tank ? dH : f.dHrxn_kJmol)} unit="kJ/mol" by="engine" />
+            <Row what={tank ? "heat of reaction, ΔH_rxn (kpi of Run 4)" : "heat of reaction, ΔH_rxn"} value={g4(tank ? dH : f.dHrxn_kJmol)} unit="kJ/mol" by="engine" />
             <Row what="extent times heat of reaction, ξ ΔH_rxn" value={g4(f.Q_fromExtent)} unit="kW" by="page" />
           </Table.Tbody>
         </Table>
@@ -389,10 +389,10 @@ function BatchNote({ tube }: { tube: ReactorFacts }): JSX.Element {
       <Title order={5}>The batch reactor for the same conversion (closed form of the page)</Title>
       <OriginMark of={["page", "assumption"]}
         assumed="constant volume and temperature, the first-order rate of the two runs above"
-        arithmetic="t = ln(1/(1 − X)) / k, with k = Da/τ and X of Run 2"
+        arithmetic="t = ln(1/(1 − X)) / k, with k = Da/τ and X of Run 4"
         note="no batch run stands behind this number; the rate constant and the conversion are the engine's" />
       <Text size="sm" mt={4} data-batch-time="">
-        A batch of the same solution at the same temperature reaches the conversion of Run 2, {g5(tube.X_kpi)},
+        A batch of the same solution at the same temperature reaches the conversion of Run 4, {g5(tube.X_kpi)},
         in {g4(t)} s.  The space time of the tube is {g4(tube.tau)} s: at constant density each element of fluid in
         a plug-flow reactor is a batch that reacts for the space time.
       </Text>
@@ -404,9 +404,9 @@ function AdiabaticCard({ f, dH, busy, err }: { f: ReactorFacts; dH: number | nul
   const a = adiabaticFacts(f, dH);
   return (
     <Box p="xs" style={CARD} data-card="example-adiabatic">
-      <Title order={5}>Run 3. The same tube, adiabatic (engine run)</Title>
+      <Title order={5}>Run 5. The same tube, adiabatic (engine run)</Title>
       <Text size="sm" mt={4}>
-        The tube of Run 2 with no heat exchanged through its wall: the engine integrates the temperature
+        The tube of Run 4 with no heat exchanged through its wall: the engine integrates the temperature
         along the reactor together with the species.  The case is run as shipped.
       </Text>
       <Running busy={busy} err={err} what="solving the adiabatic tube" />
@@ -414,7 +414,7 @@ function AdiabaticCard({ f, dH, busy, err }: { f: ReactorFacts; dH: number | nul
         note="the feed and outlet temperatures, the temperature rise and the duty are kpis and stream rows; the molar flows are stream rows" />
       <OriginMark of={["page", "assumption"]}
         assumed="a heat of reaction and a heat capacity of the mixture that do not vary between the feed and the outlet temperature"
-        arithmetic="X = (F_A0 − F_A)/F_A0; ΔT_ad = ΔT / X; mean heat capacity = (−ΔH_rxn) y_A0 / ΔT_ad, with ΔH_rxn the kpi of Run 2"
+        arithmetic="X = (F_A0 − F_A)/F_A0; ΔT_ad = ΔT / X; mean heat capacity = (−ΔH_rxn) y_A0 / ΔT_ad, with ΔH_rxn the kpi of Run 4"
         note="this unit publishes no conversion: the page reads it from the streams; the mean heat capacity is the value the engine's rise implies, not a property the engine reports" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-adiabatic-table="">
@@ -434,7 +434,7 @@ function AdiabaticCard({ f, dH, busy, err }: { f: ReactorFacts; dH: number | nul
       </Box>
       <Text size="sm">
         The heat of reaction is small, so the stream warms by a few kelvin.  The rate constant rises with the
-        temperature along the tube, and the conversion is higher than that of the isothermal tube of Run 2 at
+        temperature along the tube, and the conversion is higher than that of the isothermal tube of Run 4 at
         the same volume.
       </Text>
     </Box>
@@ -461,7 +461,7 @@ function YieldCard({ tank, tube, parallel, busy, err }: {
   );
   return (
     <Box p="xs" style={CARD} data-card="example-yield">
-      <Title order={5}>Run 5. Conversion, yield and selectivity of three networks (engine runs)</Title>
+      <Title order={5}>Run 2. Conversion, yield and selectivity of three networks (engine runs)</Title>
       <Text size="sm" mt={4}>
         The series network A → B → C of the shipped cases runs in a stirred tank and in a tube with the same rate
         constants, temperature and volume; B is the desired product.  The parallel network A → B and A → C is a
@@ -501,7 +501,7 @@ function YieldCard({ tank, tube, parallel, busy, err }: {
 function ExcessCard({ f, busy, err }: { f: ExcessFacts; busy: boolean; err: string | null }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="example-excess">
-      <Title order={5}>Run 6. Hydrodealkylation of toluene with hydrogen in excess (engine run)</Title>
+      <Title order={5}>Run 1. Hydrodealkylation of toluene with hydrogen in excess (engine run)</Title>
       <Text size="sm" mt={4}>
         Toluene + H₂ → benzene + CH₄ in a conversion reactor, 100 kmol/h of toluene and 300 kmol/h of hydrogen
         fed.  Toluene is the limiting reactant, as the case declares; one mole of it needs one mole of hydrogen.

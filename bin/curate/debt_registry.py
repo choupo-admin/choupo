@@ -1283,7 +1283,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/stackDispersionLesson.ts": 4,
     "gui/src/ui/methods/syngasExercise.ts": 2,
     "gui/src/ui/methods/syngasLesson.ts": 1,
-    "gui/src/ui/methods/tearLesson.ts": 15,
+    "gui/src/ui/methods/tearLesson.ts": 14,
     "gui/src/ui/methods/tearMath.ts": 7,
     "gui/src/ui/methods/treeOfChemistryLesson.ts": 3,
     "gui/src/ui/methods/wegsteinLesson.ts": 8,

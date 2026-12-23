@@ -88,9 +88,10 @@ const fmtExp = (v: number | null | undefined, d = 3): string =>
 /** A semilog-y error plot over an integer iteration axis.  Hand-drawn rather
  *  than reached through the plotting bundle: three short polylines and a
  *  decade grid do not justify pulling Plotly into this module. */
-export function ErrorPlot({ traces }: {
+export function ErrorPlot({ traces, yLabel = "distance to the answer (scaled)" }: {
   traces: readonly { label: string; colour: string; dash: string;
     marker: "circle" | "square" | "triangle"; values: number[] }[];
+  yLabel?: string;
 }): JSX.Element {
   const all = traces.flatMap((t) => t.values)
     .filter((v) => v > 0 && Number.isFinite(v));
@@ -109,6 +110,20 @@ export function ErrorPlot({ traces }: {
   const kTicks: number[] = [];
   const kStep = Math.max(1, Math.round(kMax / 8));
   for (let k = 0; k <= kMax; k += kStep) kTicks.push(k);
+  //  The label of each curve stands at its last point; labels that would
+  //  overlap are moved apart, lowest curve last.
+  const ends = traces.map((t) => ({ label: t.label, k: t.values.length - 1, v: t.values[t.values.length - 1] ?? 0 }))
+    .filter((e) => e.k >= 0 && e.v > 0)
+    .map((e) => ({ label: e.label, x: Math.min(x(e.k) + 6, X1 + 4), y: y(e.v) + 3 }))
+    .sort((p, q) => p.y - q.y);
+  const labelY = new Map<string, number>();
+  const placed: { x: number; y: number }[] = [];
+  for (const e of ends) {
+    let at = e.y;
+    for (const p of placed) if (Math.abs(p.x - e.x) < 120 && Math.abs(at - p.y) < 11) at = p.y + 11;
+    placed.push({ x: e.x, y: at });
+    labelY.set(e.label, at);
+  }
   return (
     <Box style={{ width: "100%", overflowX: "auto" }}>
       <svg viewBox={`0 0 ${VW} ${VH}`} width="100%"
@@ -133,7 +148,7 @@ export function ErrorPlot({ traces }: {
           sweep k (each is one full pass through the plant)
         </text>
         <text x={X0 - 48} y={Y0 - 4} fontSize={9} fill={INK}>
-          distance to the answer (scaled)
+          {yLabel}
         </text>
         {traces.map((t) => {
           const pts = t.values
@@ -157,7 +172,7 @@ export function ErrorPlot({ traces }: {
                         + `${x(k) + 3},${y(v) + 2.4}`} />
               ) : null))}
               {last >= 0 && lastV > 0 && (
-                <text x={Math.min(x(last) + 6, X1 + 4)} y={y(lastV) + 3}
+                <text x={Math.min(x(last) + 6, X1 + 4)} y={labelY.get(t.label) ?? y(lastV) + 3}
                   fontSize={9} fill={t.colour}>{t.label}</text>
               )}
             </g>
@@ -447,11 +462,11 @@ export function WegsteinTool(): JSX.Element {
             direct substitution: {dir.iterates.length} sweeps{dir.converged ? "" : " (not converged)"}
           </Badge>
           <Badge variant="light" color="orange">
-            Wegstein: {weg.iterates.length} sweeps{weg.converged ? "" : ` (${weg.stop})`}
+            Wegstein: {weg.iterates.length} sweeps{weg.converged ? "" : ` (${weg.stop === "cap" ? "not converged" : weg.stop})`}
           </Badge>
           {showNewton && (
             <Badge variant="light" color="blue">
-              Newton: {newt.iterates.length} sweeps{newt.converged ? "" : ` (${newt.stop})`}
+              Newton: {newt.iterates.length} sweeps{newt.converged ? "" : ` (${newt.stop === "cap" ? "not converged" : newt.stop})`}
             </Badge>
           )}
           <Badge variant="outline">eigenvalues {fmt(e1, 3)} and {fmt(e2, 3)}</Badge>
@@ -546,8 +561,10 @@ export function WegsteinTool(): JSX.Element {
         The error after k passes is a^k e_0, so a reduction by 1e-6 needs k = ln(1e-6)/ln(a) rounded up:{" "}
         <b>{passesFor(0.5)}</b> passes at a = 0.5, <b>{passesFor(0.85)}</b> at a = 0.85 and{" "}
         <b>{passesFor(0.95)}</b> at a = 0.95.  The toy of the figure at its declared gains
-        ({TOY_DEFAULTS.a} and {TOY_DEFAULTS.b}, no coupling) takes {defaultDirect.iterates.length} sweeps
-        of direct substitution to a scaled error of 1e-10, the slower direction setting the count.
+        ({TOY_DEFAULTS.a} and {TOY_DEFAULTS.b}, no coupling) {defaultDirect.converged
+          ? <>takes {defaultDirect.iterates.length} sweeps of direct substitution to a change of {fmtExp(TOY_OPTS.tol, 0)}</>
+          : <>has not converged by direct substitution at the cap of {TOY_OPTS.maxIter} sweeps</>}, the slower
+        direction setting the count.
       </Text>
     </Example>);
 
@@ -563,7 +580,7 @@ export function WegsteinTool(): JSX.Element {
           slope is s = (2.2 - 1.3)/(2 - 1) = <b>{fmt(free.s, 2)}</b> and q = s/(s - 1) =
           <b> {fmt(free.qRaw, 2)}</b>, so x_next = q (2) + (1 - q)(2.2) = <b>{fmt(free.next, 2)}</b>: the
           fixed point of the loop, x = 4, which direct substitution would reach only
-          asymptotically (it takes 2.2 here).  The engine's clamp [-1, 0] holds q at {fmt(eng.q, 2)}
+          asymptotically (it takes 2.2 here).  The engine's clamp [-1, 0] holds q at {fmt(eng.q, 2)}{" "}
           and gives {fmt(eng.next, 2)}, a step twice as long as the direct one.
         </Text>
       </Example>);
@@ -591,7 +608,7 @@ export function WegsteinTool(): JSX.Element {
     const clamps = [[0, 0], [-1, 0], [-5, 0], [-5, 0.9]] as const;
     const rows = clamps.map(([lo, hi]) => {
       const t = driveWegstein(TOY_DEFAULTS, { ...TOY_OPTS, qMin: lo, qMax: hi });
-      return [`[${lo}, ${hi}]`, String(t.iterates.length), t.converged ? "converged" : t.stop];
+      return [`[${lo}, ${hi}]`, String(t.iterates.length), t.converged ? "converged" : t.stop === "cap" ? "not converged at the cap" : t.stop];
     });
     return bench(
       <Example n={4} title="Sweeps of the toy loop at four clamps">
@@ -600,7 +617,8 @@ export function WegsteinTool(): JSX.Element {
         <Text size="sm">
           The clamp [0, 0] is direct substitution.  Widening the lower bound lengthens the allowed
           step to (1 - q_min) times the direct one; on this linear loop the secant is exact once a
-          history exists, so the bound matters only through the first accelerated step.
+          history exists, and it asks for q = {fmt(TOY_DEFAULTS.a / (TOY_DEFAULTS.a - 1), 2)} on the flow, outside every
+          clamp of the table, so the bound acts at every accelerated step.
         </Text>
       </Example>);
   })();
@@ -611,8 +629,9 @@ export function WegsteinTool(): JSX.Element {
       const d = driveDirect(m, { ...TOY_OPTS, qMin: 0, qMax: 0 });
       const w = driveWegstein(m, { ...TOY_OPTS, qMin: -1, qMax: 0 });
       const n = driveNewton(m, { ...TOY_OPTS, qMin: -1, qMax: 0 });
-      return [String(c), toySpectralRadius(m).toFixed(3), String(d.iterates.length),
-        String(w.iterates.length), String(n.iterates.length)];
+      const count = (t: { iterates: readonly unknown[]; converged: boolean }): string =>
+        t.converged ? String(t.iterates.length) : `${t.iterates.length} (not converged)`;
+      return [String(c), toySpectralRadius(m).toFixed(3), count(d), count(w), count(n)];
     });
     return bench(
       <Example n={5} title="Sweeps against the coupling between the variables">
@@ -620,7 +639,8 @@ export function WegsteinTool(): JSX.Element {
         <Rows head={["coupling c", "spectral radius", "direct", "Wegstein", "Newton"]} rows={rows} />
         <Text size="sm">
           Newton's count stays at its one-step landing while the coupling grows, because its
-          Jacobian contains the coupling; the counts of the scalar-secant methods rise with it.
+          Jacobian contains the coupling; the scalar-secant method loses convergence within the cap of
+          {" "}{TOY_OPTS.maxIter} sweeps.
           The cost of that Jacobian in the engine is 2 (N_c + 2) sweeps per tear and step.
         </Text>
       </Example>);
@@ -664,7 +684,7 @@ export function WegsteinTool(): JSX.Element {
           <Text size="sm">{r.err}</Text>
         </Alert>
       ) : null)}
-      {engineTraces.length > 0 && <ErrorPlot traces={engineTraces} />}
+      {engineTraces.length > 0 && <ErrorPlot traces={engineTraces} yLabel="change of the tear per pass, |Δtear|_2" />}
     </Stack>,
   );
 

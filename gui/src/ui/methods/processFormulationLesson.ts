@@ -214,7 +214,8 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
       + "an error in a composition leaves the total flow unchanged; every component and every element is therefore "
       + "checked on its own, and the check of the total alone is not enough.  The engine writes three reports for "
       + "every steady run, the mass balance, the element balance and the energy balance, and reads the closure of "
-      + "each; a run whose closure is outside the {@convergence-criterion|tolerance} is not reported as converged.",
+      + "each; a run whose mass or element closure is outside the {@convergence-criterion|tolerance} is not reported "
+      + "as converged, and an energy closure outside it raises an alarm.",
     formula: String.raw`\text{closure} = 100\,\frac{\text{out}}{\text{in}}\;\%`,
     note: "A closure far from 100 % is a defect of the data or of the model, never of the arithmetic: the "
       + "composition of a stream was mistyped, a stream was left out of the boundary, or a unit created or "
@@ -225,7 +226,7 @@ export const FORMULATION_STEPS: readonly LessonStep[] = [
     title: "Where the subject divides",
     body: "The tank of this chapter contains no accumulation, no reaction and no recycle.  Each of these adds one term "
       + "or one stream to the balances of Step 3, and each has its own chapter of the branch.  The table "
-      + "names what each changes and where it is treated; a variant that no chapter treats yet is named as such.",
+      + "names what each changes and where it is treated.",
   },
 ];
 
@@ -250,7 +251,7 @@ export const FORMULATION_VARIANTS: readonly FormulationVariant[] = [
   { id: "recycle", variant: "Recycle, purge and bypass",
     changes: "A stream leaves a unit and returns to an earlier one; the balances of the units are coupled and "
       + "are solved together or by cutting the loop at a tear stream.",
-    chapters: ["tear-streams"], where: "" },
+    chapters: ["recycle-and-purge", "tear-streams"], where: "" },
   { id: "units", variant: "Several units in series",
     changes: "The boundary of the plant contains the boundaries of its units; the streams between them cancel "
       + "in the plant balance and appear in each unit's.",
