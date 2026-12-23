@@ -34,6 +34,7 @@ License
 #include "thermo/electrolyte/Meissner.H"
 #include "thermo/electrolyte/ENRTLActivity.H"
 #include "thermo/electrolyte/EdwardsCatalogue.H"
+#include "thermo/electrolyte/ExtendedUNIQUAC.H"
 
 #include <cmath>
 #include <iomanip>
@@ -248,6 +249,12 @@ void AqueousActivity::registerBuiltins()
                  []{ return std::make_unique<ENRTLActivity>("Hessen2010"); });
     registerType("eNRTL/Zhang2011",
                  []{ return std::make_unique<ENRTLActivity>("Zhang2011"); });
+    //  The extended UNIQUAC model of Thomsen and co-workers, registered under
+    //  its set-bound key only (the eNRTL shape above): one excess Gibbs
+    //  function, ion-specific r, q and u(T), the set's numbers from
+    //  parameters/ExtendedUNIQUAC/<set>/ alone.
+    registerType("extendedUNIQUAC/Thomsen1996",
+                 []{ return std::make_unique<ExtendedUNIQUAC>("Thomsen1996"); });
 }
 
 } // namespace electrolyte

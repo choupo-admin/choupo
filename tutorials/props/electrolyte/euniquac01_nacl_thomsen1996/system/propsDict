@@ -1,0 +1,72 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  euniquac01_nacl_thomsen1996 --- the extended UNIQUAC model on NaCl-water.
+
+  Model: extended UNIQUAC, set Thomsen1996 (Thomsen, Rasmussen & Gani, Chem.
+  Eng. Sci. 51 (1996) 3675, Tables 1-3; records under
+  data/standards/parameters/ExtendedUNIQUAC/Thomsen1996).  One excess Gibbs
+  function gives gamma_pm, phi, a_w and L_phi; every op also runs the model's
+  self-test (dev_euq_*: the Debye-Hueckel limiting law, Gibbs-Duhem, each
+  ln gamma as the derivative of the one G*, the analytic enthalpy against a
+  finite difference of G*).
+
+  1. 25 C against Thomsen 2009, Table 5.3 p. 30 (gamma_pm and phi of NaCl
+     as the model's author prints them; NOT values calculated with the
+     model -- no paper of the set prints such values for NaCl).
+  2. 25 C L_phi against Parker, NSRDS-NBS 2 (1965), Table XIV A (measured,
+     smoothed), 0.1-6 mol/kg.
+  3. 50 C and 100 C against Archer, J. Phys. Chem. Ref. Data 21 (1992) 793,
+     Tables 9-10 (his evaluation's calculated check values), an evaluation
+     independent of the set's NaCl fit (Clarke & Glew 1985).  No NaCl L_phi
+     above 25 C is in the case: the 100 C L_phi is printed, unanchored.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name nacl25_table53;
+        type ionActivity;
+        model extendedUNIQUAC/Thomsen1996;
+        cation Na;   anion Cl;
+        temperature 298.15;
+        molality { from 0.005; to 6.0; n 60; }
+        validation { dataset "constant/experiments/thomsen2009_table5_3.dat"; series nacl298; }
+        output { file nacl25_table53.csv; }
+    }
+    {
+        name nacl25_phiL;
+        type ionActivity;
+        model extendedUNIQUAC/Thomsen1996;
+        cation Na;   anion Cl;
+        temperature 298.15;
+        molality { from 0.1; to 6.0; n 60; }
+        validation { dataset "constant/experiments/parker1965_phiL_nacl.dat"; series nacl; }
+        output { file nacl25_phiL.csv; }
+    }
+    {
+        name nacl50_archer;
+        type ionActivity;
+        model extendedUNIQUAC/Thomsen1996;
+        cation Na;   anion Cl;
+        temperature 323.15;
+        molality { from 0.1; to 6.0; n 60; }
+        validation { dataset "constant/experiments/archer92_tables9_10.dat"; series nacl323; }
+        output { file nacl50_archer.csv; }
+    }
+    {
+        name nacl100_archer;
+        type ionActivity;
+        model extendedUNIQUAC/Thomsen1996;
+        cation Na;   anion Cl;
+        temperature 373.15;
+        molality { from 0.1; to 6.0; n 60; }
+        validation { dataset "constant/experiments/archer92_tables9_10.dat"; series nacl373; }
+        output { file nacl100_archer.csv; }
+    }
+);

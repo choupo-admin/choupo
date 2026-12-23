@@ -1,0 +1,36 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/ExtendedUNIQUAC/Thomsen1996/species.dat -- the UNIQUAC volume r
+  and surface-area q of water and of each ion of the set.
+
+  PRIMARY: Thomsen, Rasmussen and Gani, Chem. Eng. Sci. 51 (1996) 3675,
+  Table 1, p. 3678 (columns r and q).  Read twice: from the text layer of the
+  paper and from Thomsen's thesis (DTU 1997, Table 1 of section 5.7, p. 71),
+  which reprints the same digits for these eight species.
+
+  Water's r and q "were not estimated but were calculated from the physical
+  properties of water as described by Maurer and Prausnitz (1978)" (p. 3678).
+  The H+ values anchor the single-ion scale: "All parameters for the hydrogen
+  ion were fixed, making the hydrogen ion a reference point for single ion
+  activities and for thermal properties" (p. 3676); its q = 1e-15 makes its
+  UNIQUAC contribution vanish, so its gamma is the Debye-Hueckel term.
+  CO3-- and HCO3- are printed in Table 1 but have no printed interaction
+  (Tables 2-3, '*'); they are kept out of this record so that nothing of
+  theirs can be half-used.
+\*-----------------------------------------------------------------------------*/
+recordType   extendedUNIQUACSpecies;
+schemaVersion 1;
+set          Thomsen1996;
+convention   Thomsen1996-x;
+table        "Table 1, p. 3678";
+
+species
+(
+    { name H2O;  r 0.9200;   q 1.4000;  }
+    { name H;    r 0.13779;  q 1.0e-15; }
+    { name Na;   r 1.4034;   q 1.1990;  }
+    { name K;    r 2.2304;   q 2.4306;  }
+    { name Cl;   r 10.386;   q 10.197;  }
+    { name SO4;  r 12.794;   q 12.444;  }
+    { name NO3;  r 5.4041;   q 6.2074;  }
+    { name OH;   r 9.3973;   q 8.8171;  }
+);

@@ -35,6 +35,7 @@ License
 #include "thermo/RecordResolver.H"
 #include "thermo/electrolyte/AqueousActivity.H"
 #include "thermo/electrolyte/Bromley.H"
+#include "thermo/electrolyte/ExtendedUNIQUAC.H"
 #include "thermo/electrolyte/Meissner.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 
@@ -68,6 +69,13 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
     const int nu = nuc + nua;
 
     auto model = electrolyte::AqueousActivity::New(modelName);
+    //  A model whose excess Gibbs function carries its own temperature
+    //  dependence (extended UNIQUAC) also gives L_phi, the apparent relative
+    //  molal enthalpy, from the SAME function: one more column and the
+    //  self-test.  Every other model's output is unchanged.
+    const auto* euq = dynamic_cast<const electrolyte::ExtendedUNIQUAC*>(model.get());
+    auto Lphi = [&](scalar m) -> scalar
+    { return euq->apparentRelativeEnthalpy(T, cation, nuc, anion, nua, m); };
 
     scalar mFrom = 0.1, mTo = 6.0;
     std::size_t n = 30;
@@ -103,13 +111,16 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
     std::ofstream csv(outFile);
     if (!csv.is_open())
         throw std::runtime_error("ionActivity: cannot open output file");
-    csv << "m,gamma_pm,phi,a_w\n" << std::scientific << std::setprecision(8);
+    csv << "m,gamma_pm,phi,a_w" << (euq ? ",Lphi_Jmol" : "") << "\n"
+        << std::scientific << std::setprecision(8);
     const scalar dm = (n > 1) ? (mTo - mFrom) / static_cast<scalar>(n - 1) : 0.0;
     for (std::size_t k = 0; k < n; ++k)
     {
         const scalar m = mFrom + dm * static_cast<scalar>(k);
         const Pt p = at(m);
-        csv << m << "," << p.gamma << "," << p.phi << "," << p.aw << "\n";
+        csv << m << "," << p.gamma << "," << p.phi << "," << p.aw;
+        if (euq) csv << "," << Lphi(m);
+        csv << "\n";
     }
 
     EvidencePartition::refuseOnNonFittingOp(dict, "ionActivity",
@@ -148,8 +159,20 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
         }
         if (verbosity >= 2)
             std::cout << EvidencePartition::comparisonCaveat() << "\n";
-        scalar gSum = 0.0, pSum = 0.0;
-        int gN = 0, pN = 0;
+        scalar gSum = 0.0, pSum = 0.0, lSum = 0.0;
+        int gN = 0, pN = 0, lN = 0;
+        //  phiL rows (measured L_phi) are read only for a model that gives
+        //  L_phi; the dataset names their unit (`phiLUnit "cal/mol";`, the
+        //  thermochemical calorie, 4.184 J, or "J/mol").
+        scalar lUnit = 0.0;
+        if (euq && ds->found("phiLUnit"))
+        {
+            const std::string u = ds->lookupWord("phiLUnit");
+            if (u == "cal/mol")     lUnit = 4.184;
+            else if (u == "J/mol")  lUnit = 1.0;
+            else throw std::runtime_error("ionActivity: phiLUnit '" + u
+                + "' is neither \"cal/mol\" nor \"J/mol\"");
+        }
         for (const auto& e : pts)
         {
             const scalar m = e->lookupScalar("m");   // mol/kg (the datasets' unit)
@@ -159,6 +182,8 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
             { const scalar x = e->lookupScalar("gamma"); gSum += std::fabs(p.gamma - x) / x; ++gN; }
             if (e->found("phi"))
             { const scalar x = e->lookupScalar("phi");   pSum += std::fabs(p.phi - x) / x;   ++pN; }
+            if (lUnit > 0.0 && e->found("phiL"))
+            { lSum += std::fabs(Lphi(m) - lUnit * e->lookupScalar("phiL")); ++lN; }
         }
         if (gN > 0)
         {
@@ -182,6 +207,18 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
                           << ": AAD " << std::fixed << std::setprecision(2)
                           << diag_["phi_AAD_pct"] << " % over " << pN << " points\n";
         }
+
+        if (lN > 0)
+        {
+            diag_["Lphi_AAD_abs_Jmol"] = lSum / lN;
+            diag_["Lphi_nMeas"]        = scalar(lN);
+            if (verbosity >= 1)
+                std::cout << "  L_phi COMPARISON (" << modelName << ") vs "
+                          << v->lookupWord("dataset")
+                          << (v->found("series") ? " [" + v->lookupWord("series") + "]" : std::string())
+                          << ": AAD " << std::fixed << std::setprecision(1)
+                          << diag_["Lphi_AAD_abs_Jmol"] << " J/mol over " << lN << " points\n";
+        }
     }
 
     diag_["gamma_pm_1m"] = at(1.0).gamma;
@@ -195,6 +232,16 @@ int AqueousIonActivity::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
         diag_["dev_bromley_eq4"]        = chk.devEq4;
         diag_["dev_bromley_eq5"]        = chk.devEq5;
         diag_["dev_bromley_gibbsDuhem"] = chk.devGD;
+    }
+    if (euq)
+    {
+        diag_["Lphi_1m_Jmol"] = Lphi(1.0);
+        diag_["Lphi_3m_Jmol"] = Lphi(3.0);
+        const auto chk = euq->verify(verbosity);
+        diag_["dev_euq_DHLL"]        = chk.devDHLL;
+        diag_["dev_euq_gibbsDuhem"]  = chk.devGibbsDuhem;
+        diag_["dev_euq_partialMolar"] = chk.devPartial;
+        diag_["dev_euq_enthalpyFD"]  = chk.devEnthalpy;
     }
     if (modelName == "meissner")
     {

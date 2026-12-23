@@ -6,9 +6,9 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2208,
+  "cases": 2209,
   "witnesses": 16,
-  "validationOp": 12,
+  "validationOp": 13,
   "anchored": 53
  },
  "cases": {
@@ -24850,6 +24850,22 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996": {
+   "application": "choupoProps",
+   "ops": [
+    "ionActivity"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [
+    "validationOp"
+   ],
+   "hasGolden": true
+  },
   "tutorials/props/electrolyte/evaporite01_major_salts": {
    "application": "choupoProps",
    "ops": [
@@ -37526,6 +37542,7 @@
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
     "tutorials/props/electrolyte/enthalpy_naoh_water",
     "tutorials/props/electrolyte/estimatedSpecies01_announced",
+    "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/evaporite01_major_salts",
     "tutorials/props/electrolyte/farelo_licl_range",
     "tutorials/props/electrolyte/farelo_nacl_nh4cl",
@@ -41940,6 +41957,7 @@
     "tutorials/props/electrolyte/electrolyteFit01_nacl",
     "tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso",
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
+    "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
     "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/pitzer01_nacl",
@@ -43523,6 +43541,7 @@
    "ionActivity": [
     "tutorials/props/electrolyte/bromley_gamma_hamer_wu",
     "tutorials/props/electrolyte/bromley_kcl_temperature_anchor",
+    "tutorials/props/electrolyte/euniquac01_nacl_thomsen1996",
     "tutorials/props/electrolyte/meissner_q_curves"
    ],
    "isothermEval": [

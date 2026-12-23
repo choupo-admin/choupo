@@ -1,0 +1,37 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  NaCl(aq) at 25 C: water activity a_w, osmotic coefficient phi and mean
+  molal activity coefficient gamma_pm.
+
+  PRIMARY (as printed): K. Thomsen, Electrolyte Solutions: Thermodynamics,
+  Crystallization, Separation methods, DTU Chemical Engineering (2009),
+  Table 5.3, p. 30.  Read twice: from the PDF text layer and from a 150-dpi
+  render of the page; the two agree in every digit.  The compendium does not
+  name the source of the table; the 1996 set's NaCl parameters were fitted to
+  the evaluation of Clarke & Glew (1985) only (Thomsen, Rasmussen & Gani,
+  Chem. Eng. Sci. 51 (1996) 3675, p. 3677).  These are the NaCl values the
+  model's own author prints; they are NOT values calculated with the model
+  (no paper of the set prints NaCl values calculated with it).
+  a_w is printed for reference; the op compares gamma and phi.
+\*---------------------------------------------------------------------------*/
+
+nacl298
+(
+    { m 0.0064; aw 0.9997755; phi 0.9737; gamma 0.9198; }
+    { m 0.1;    aw 0.996646;  phi 0.9324; gamma 0.778;  }
+    { m 0.2;    aw 0.993360;  phi 0.9245; gamma 0.735;  }
+    { m 0.3;    aw 0.99009;   phi 0.9215; gamma 0.710;  }
+    { m 0.5;    aw 0.98355;   phi 0.9209; gamma 0.681;  }
+    { m 1.0;    aw 0.96686;   phi 0.9355; gamma 0.657;  }
+    { m 2.0;    aw 0.9316;    phi 0.9833; gamma 0.668;  }
+    { m 3.0;    aw 0.8932;    phi 1.0453; gamma 0.714;  }
+    { m 5.0;    aw 0.8068;    phi 1.1916; gamma 0.874;  }
+    { m 6.0;    aw 0.7598;    phi 1.2706; gamma 0.986;  }
+);

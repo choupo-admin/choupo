@@ -2752,6 +2752,49 @@ Held by the gate check\_estimated\_species\_announced: it runs this case and req
 \end{tutgolden}
 
 \clearpage
+\tutentry{euniquac01\_nacl\_thomsen1996}{tutorials/props/electrolyte/euniquac01\_nacl\_thomsen1996}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-0.0) {\textbf{nacl25\_table53}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (3.6,-0.0) {\textbf{nacl25\_phiL}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (7.2,-0.0) {\textbf{nacl50\_archer}\\[-1pt]{\tiny ionActivity}};
+  \node[draw, rounded corners=2pt, align=center, minimum width=3.1cm, minimum height=0.8cm, fill=black!4] at (0.0,-1.3) {\textbf{nacl100\_archer}\\[-1pt]{\tiny ionActivity}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{Extended UNIQUAC (Thomsen, Rasmussen \& Gani 1996 set): NaCl-water gamma\_pm, phi, a\_w and L\_phi at 25 C against Thomsen 2009 Table 5.3 and Parker 1965, and at 50 and 100 C against Archer 1992; the model's self-test}
+\begin{tutnarrative}
+the extended UNIQUAC model on NaCl-water.
+
+Model: extended UNIQUAC, set Thomsen1996 (Thomsen, Rasmussen \& Gani, Chem. Eng. Sci. 51 (1996) 3675, Tables 1-3; records under data/standards/parameters/ExtendedUNIQUAC/Thomsen1996). One excess Gibbs function gives gamma\_pm, phi, a\_w and L\_phi; every op also runs the model's self-test (dev\_euq\_$\ast$: the Debye-Hueckel limiting law, Gibbs-Duhem, each ln gamma as the derivative of the one G$\ast$, the analytic enthalpy against a finite difference of G$\ast$).
+
+1. 25 C against Thomsen 2009, Table 5.3 p. 30 (gamma\_pm and phi of NaCl as the model's author prints them; NOT values calculated with the model -- no paper of the set prints such values for NaCl). 2. 25 C L\_phi against Parker, NSRDS-NBS 2 (1965), Table XIV A (measured, smoothed), 0.1-6 mol/kg. 3. 50 C and 100 C against Archer, J. Phys. Chem. Ref. Data 21 (1992) 793, Tables 9-10 (his evaluation's calculated check values), an evaluation independent of the set's NaCl fit (Clarke \& Glew 1985). No NaCl L\_phi above 25 C is in the case: the 100 C L\_phi is printed, unanchored.
+
+\end{tutnarrative}
+\tutreadme{What it is. The extended UNIQUAC model of Thomsen and co-workers -- a Debye-H?ckel term plus the standard UNIQUAC term, ion-specific volume and surface parameters, interaction energies linear in temperature, ONE excess Gibbs function -- on the parameter SET of Thomsen, Rasmussen \& Gani (1996), data/standards/parameters/ExtendedUNIQUAC/Thomsen1996/, run through the ionActivity operation of choupoProps with model extendedUNIQUAC/Thomsen1996;. From the one function the case prints the mean molal activity coefficient, the osmotic coefficient, the water activity and the apparent relative molal enthalpy L\_phi of NaCl. Nothing is fitted here: every number of the model is the paper's. Tier: witness.}
+\tutreadme{No paper of the set prints NaCl values CALCULATED with the model (the 1996 paper shows KNO3, HCl, KCl and NaOH in figures; the thesis of 1997 the same kinds of figures). The 25 C row is therefore held to the NaCl values the model's author prints (Table 5.3), and the hot rows to an evaluation the set never saw (the 1996 NaCl fit used Clarke \& Glew 1985 only, p. 3677).}
+\tutreadme{At 25 C (298.15 K), against Thomsen 2009 Table 5.3 (0.0064-6 mol/kg, 10 rows):}
+\tutreadme{AAD over the table: gamma\_pm 1.87 \%, phi 1.29 \%. The model is LOW in gamma\_pm by about 4 \% at 1 mol/kg and HIGH in phi by 3 \% at 3 mol/kg; it meets the table again at 6 mol/kg. These are the published set's own deviations: the set was fitted to SLE, activity and thermal data of the whole Na-K-H / Cl-NO3-SO4-OH family at 0-110 C at once (p. 3677), not to NaCl at 25 C alone.}
+\tutreadme{L\_phi at 25 C against Parker 1965 (29 rows, 0.1-6 mol/kg): AAD 54.5 J/mol; at 1 mol/kg the model gives -196.9 J/mol where Parker prints -23 cal/mol (-96 J/mol); at 3 mol/kg -1263 J/mol against -299 cal/mol (-1251 J/mol).}
+\tutreadme{At 50 C and 100 C against Archer 1992 (0.1-6 mol/kg, 5 rows each):}
+\begin{tutgolden}
+\goldrow{diag}{nacl25\_table53}{Lphi\_1m\_Jmol}{-196.89496576}
+\goldrow{diag}{nacl25\_table53}{Lphi\_3m\_Jmol}{-1263.35726863}
+\goldrow{diag}{nacl25\_table53}{aw\_1m}{0.967282860618}
+\goldrow{diag}{nacl25\_table53}{dev\_euq\_DHLL}{1.0531176606e-05}
+\goldrow{diag}{nacl25\_table53}{dev\_euq\_enthalpyFD}{1.68257972266e-10}
+\goldrow{diag}{nacl25\_table53}{dev\_euq\_gibbsDuhem}{1.483337309e-09}
+\goldrow{diag}{nacl25\_table53}{dev\_euq\_partialMolar}{4.32644301496e-08}
+\goldrow{diag}{nacl25\_table53}{gamma\_AAD\_pct}{1.86903310009}
+\goldrow{diag}{nacl25\_table53}{gamma\_nMeas}{10}
+\goldrow{diag}{nacl25\_table53}{gamma\_pm\_1m}{0.629027602179}
+\goldrow{diag}{nacl25\_table53}{gamma\_pm\_3m}{0.722571359432}
+\goldrow{diag}{nacl25\_table53}{phi\_1m}{0.923239321023}
+\goldrow{diag}{nacl25\_table53}{phi\_AAD\_pct}{1.28549123617}
+\goldrow{diag}{nacl25\_table53}{phi\_nMeas}{10}
+\goldmore{40}
+\end{tutgolden}
+
+\clearpage
 \tutentry{evaporite01\_major\_salts}{tutorials/props/electrolyte/evaporite01\_major\_salts}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

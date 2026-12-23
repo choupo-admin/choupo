@@ -54,6 +54,13 @@ Description
     phi_1m, aw_1m, gamma_AAD_pct / phi_AAD_pct (+ counts) when a dataset is
     given, and for `model bromley` the self-test deviations dev_bromley_eq4,
     dev_bromley_eq5, dev_bromley_gibbsDuhem (Bromley::verify).
+    For `model extendedUNIQUAC/<set>` (one excess Gibbs function WITH its own
+    temperature dependence) the CSV gains Lphi_Jmol, the apparent relative
+    molal enthalpy; the diagnostics gain Lphi_1m_Jmol, Lphi_3m_Jmol, the
+    self-test dev_euq_DHLL, dev_euq_gibbsDuhem, dev_euq_partialMolar,
+    dev_euq_enthalpyFD (ExtendedUNIQUAC::verify), and, when the dataset
+    declares `phiLUnit "cal/mol";` (or "J/mol") and carries `phiL` rows,
+    Lphi_AAD_abs_Jmol and Lphi_nMeas.
 \*---------------------------------------------------------------------------*/
 
 #pragma once

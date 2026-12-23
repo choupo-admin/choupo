@@ -723,6 +723,7 @@ Section file: https://github.com/choupo-admin/choupo/blob/main/docs/ai/capabilit
 - Dose to a target pH on the bench (titration, how ...)
 - Dose a stream to a target pH in a flowsheet ...
 - Engineering electrolyte activity (Bromley, mean ionic activity coefficient and osmotic ...)
+- Extended UNIQUAC electrolyte model (Thomsen, Debye-Hueckel plus UNIQUAC, ion-specific parameters ...)
 - Engineering electrolyte activity, Meissner reduced-activity-coefficient (q) method (gamma+- and phi ...)
 - Pitzer mixing terms from measured solubilities (fit theta and psi ...)
 - Which ion pairs a Pitzer set activates, and which solubility ...

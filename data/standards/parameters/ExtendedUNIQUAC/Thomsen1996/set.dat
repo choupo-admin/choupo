@@ -1,0 +1,79 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/ExtendedUNIQUAC/Thomsen1996/set.dat -- the extended UNIQUAC
+  parameter SET of Thomsen, Rasmussen and Gani, Chem. Eng. Sci. 51 (1996)
+  3675-3683, for water and the ions (Na+, K+, H+)(Cl-, SO4--, NO3-, OH-).
+
+  One set, one source.  Its three records are read together and nothing
+  from outside the set is mixed in:
+    set.dat           the model's fixed numbers and the set's windows;
+    species.dat       r and q of water and of each ion (Table 1, p. 3678);
+    interactions.dat  u0 and ut of every printed pair (Tables 2 and 3,
+                      p. 3679).
+  The same numbers are reprinted, for the same ions, in Thomsen's thesis
+  (Aqueous electrolytes: model parameters and process simulation, DTU 1997,
+  Tables 1-3 of section 5.7, pp. 71-74), which extends the set with NH4+,
+  HSO4-, CO3--, HCO3- and S2O8-- -- those extensions are NOT in this set.
+
+  NOT IN THIS SET, said plainly:
+    * CO3-- and HCO3-: Table 1 prints their r and q but Tables 2-3 print an
+      asterisk for every interaction ("based on data from an industrial
+      company", p. 3678) -- no interaction, so the ions are refused by name;
+    * any other ion (Ca++, Mg++, NH4+, ...) and every molecular solute;
+    * the standard-state heat capacities (Table 1 columns a, b, c, eq. 8):
+      standard-state properties, not the excess function, and not read by
+      this slice.
+\*-----------------------------------------------------------------------------*/
+recordType   extendedUNIQUACSet;
+schemaVersion 1;
+
+name         Thomsen1996;
+model        extendedUNIQUAC;
+convention   Thomsen1996-x;      // mole fraction, water symmetric, solutes unsymmetric (p. 3676; review 2005 eqs. 1-4)
+
+source       "K. Thomsen, P. Rasmussen, R. Gani, Correlation and prediction of thermal properties and phase behaviour for a class of aqueous electrolyte systems, Chem. Eng. Sci. 51 (1996) 3675-3683 (PII 0009-2509(95)00418-1, printed on p. 3675)";
+
+// the label the set uses for the solvent; every other label is an engine
+// species name (species/<name>.dat)
+water        H2O;
+
+// ---- fixed numbers of the model (Appendix, p. 3683) --------------------------
+fixed
+{
+    z            10;         // coordination number, below eq. (A1)
+    b            1.50;       // (kg/mol)^0.5, below eq. (A8)
+    Tref         298.15;     // K, eq. (A5): u = u0 + ut (T - 298.15)
+
+    // eq. (A8): the Debye-Hueckel A of eq. (A6) on the NATURAL-log basis,
+    // "approximated in the temperature range 273.15 K <= T <= 383.15 K by"
+    //   A = a0 + a1 (T - T0) + a2 (T - T0)^2   [(kg/mol)^0.5]
+    debyeHuckelA
+    {
+        a0       1.131;
+        a1       1.335e-3;
+        a2       1.164e-5;
+        T0       273.15;
+        Trange   ( 273.15 383.15 );
+    }
+}
+
+// ---- windows -----------------------------------------------------------------
+// STATED by the authors: the set covers "the aqueous (Na+, K+, H+) (Cl-, NO3-,
+// SO4--, OH-, CO3--, HCO3-) system at 0-110 C" (Conclusion, p. 3680); the
+// Debye-Hueckel A law (A8) holds 273.15-383.15 K.  Solutions regarded as fully
+// dissociated only below: HCl 6 mol/kg, HNO3 2 mol/kg, OH- 6 mol/kg (p. 3675).
+// No ionic-strength bound is stated for the model.  Announced, never refused.
+windows
+{
+    Trange       ( 273.15 383.15 );    // K
+    maxMolality
+    {
+        HCl      6;      // mol/kg, p. 3675
+        HNO3     2;      // mol/kg, p. 3675
+        OH       6;      // mol/kg of OH-, p. 3675
+    }
+}
+
+// the ions Tables 1-3 print with ALL their interactions; any other label is
+// refused by name
+ions        ( H Na K Cl SO4 NO3 OH );
+withheld    ( CO3 HCO3 );           // Table 1 only; Tables 2-3 print '*' (p. 3678)
