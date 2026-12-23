@@ -92,6 +92,12 @@ export const SOURWATER_TABLE = [
   { q: "T  [K]", s1: "356.194469110", s2: "n/p", s8: "371.451137452" },
 ] as const;
 
+/** A stored value as the page draws it, five significant digits; "n/p" and "0" as they stand. */
+const stored = (s: string): string => {
+  const v = Number(s);
+  return s === "n/p" || v === 0 ? s : Math.abs(v) < 1e-3 ? v.toExponential(4) : v.toPrecision(5);
+};
+
 /** A worked example: headed "Example n", standing where its quantity is defined. */
 function Example({ n, title, children }: { n: number; title: string; children: React.ReactNode }): JSX.Element {
   return (
@@ -272,7 +278,7 @@ export function SourWaterTool(): JSX.Element {
               {Array.from({ length: N }, (_, j) => (
                 <Table.Tr key={j}>
                   <Table.Td>{j + 1}</Table.Td>
-                  {COMPS.map(([c, label]) => <Table.Td key={label}>{fe(effectiveK(prof, c, j))}</Table.Td>)}
+                  {COMPS.map(([c, label]) => <Table.Td key={label}>{cell(prof, `x_${c}`, j) === 0 ? "none" : fe(effectiveK(prof, c, j))}</Table.Td>)}
                   <Table.Td>{fe(cell(prof, "y_H2S", j))}</Table.Td>
                 </Table.Tr>
               ))}
@@ -283,7 +289,7 @@ export function SourWaterTool(): JSX.Element {
       <Text size="sm">
         Each ratio is the apparent vapour mole fraction over the apparent liquid mole fraction of the stage,
         so that it contains the effect of the speciation of the liquid.  The ratio of H2S is zero on every
-        stage, the vapour carrying no hydrogen sulfide under the volatile list of the case.
+        stage that holds sulfide (the top stage is free of it), the vapour carrying no hydrogen sulfide under the volatile list of the case.
       </Text>
     </Example>
   );
@@ -313,13 +319,13 @@ export function SourWaterTool(): JSX.Element {
       ) : WAIT}
       <Stack gap={4} data-example-recorded="">
         <OriginMark of="engine" run={{ mode: "recorded", case: "steady/distillation/stripper02_sour_water_h2s", commit: "9f045aa536" }}
-          note="the golden record of the case, at its own controls (reflux ratio 0.5), read off the run's own profile" />
+          note="the stored result of the case, at its own controls (reflux ratio 0.5), read off the run's own profile" />
         <Text size="sm">
           Stored result of the case at its own controls, for comparison with the table above at the same
           settings.  Stages 1 (top), 2 (feed) and 8 (reboiler) of the profile; a cell marked n/p is a value
           the stored result does not pin.  The top stage carries no sulfide, so bicarbonate and bisulfide are
-          followed from stage 2.  The golden pins the temperatures of the distillate and bottoms streams,
-          356.19447 K and 371.45114 K, equal to the temperatures of the first and last stage of the profile.
+          followed from stage 2.  Its two temperatures are those of the distillate and bottoms streams,
+          equal to the temperatures of the first and last stage of the profile.
         </Text>
         <Table.ScrollContainer minWidth={420}>
           <Table withTableBorder withColumnBorders fz="xs" data-example-recorded-table="">
@@ -330,7 +336,7 @@ export function SourWaterTool(): JSX.Element {
             <Table.Tbody>
               {SOURWATER_TABLE.map((r) => (
                 <Table.Tr key={r.q}>
-                  <Table.Td>{r.q}</Table.Td><Table.Td>{r.s1}</Table.Td><Table.Td>{r.s2}</Table.Td><Table.Td>{r.s8}</Table.Td>
+                  <Table.Td>{r.q}</Table.Td><Table.Td>{stored(r.s1)}</Table.Td><Table.Td>{stored(r.s2)}</Table.Td><Table.Td>{stored(r.s8)}</Table.Td>
                 </Table.Tr>
               ))}
             </Table.Tbody>

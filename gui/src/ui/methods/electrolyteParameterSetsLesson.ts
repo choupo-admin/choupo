@@ -45,7 +45,7 @@ export const EP_OPENING =
   + "constant of the solid was fitted with that choice. This chapter runs gypsum at 25 °C on four "
   + "parameter sets, from pure water to 6 mol/kg of NaCl: the two ways counted together, the "
   + "coefficients alone with the constant of another set, the set as shipped, and Davies. The "
-  + "three sets give solubilities that differ by a large factor, and the page shows the lines "
+  + "four sets give solubilities that differ by a large factor, and the page shows the lines "
   + "the engine prints to say why.";
 
 export const EP_STEPS: readonly LessonStep[] = [

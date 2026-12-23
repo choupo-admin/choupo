@@ -136,7 +136,7 @@ K_{\mathrm{sp},M} &= m_M\,(m_M + m_N)\;\gamma_M\,\gamma_X
     ],
     note: "The frozen-activity column of Example 2 evaluates the quadratic; "
       + "the full-model column solves the saturation condition with the "
-      + "activity coefficients of step 3 re-evaluated at every composition.",
+      + "activity coefficients of the Pitzer mixing terms re-evaluated at every composition.",
   },
   {
     n: 3,
@@ -276,7 +276,7 @@ r_k &= \ln K_\mathrm{sp} - \ln\!\left(m_s m_X \gamma_s \gamma_X\right)\Big|_{\th
 r_k &= a_k\,\theta + b_k\,\psi, \qquad a_k = 2 m_o, \quad b_k = m_o\,(m_X + m_s)
 \end{aligned}`,
     derivation: [
-      { step: "By step 3 the mixing terms of ln γ_s + ln γ_X for a row on "
+      { step: "From Pitzer mixing terms: the mixing terms of ln γ_s + ln γ_X for a row on "
           + "which salt s is saturated and o is the other cation are the "
           + "terms above with M and N exchanged where s = N; the sum of the "
           + "two coefficients is a_k θ + b_k ψ.",
@@ -317,8 +317,8 @@ S_{ab}\,\theta + S_{bb}\,\psi &= S_{br}
       { sym: "\\rho", means: "The correlation coefficient of the estimates "
         + "of θ and ψ." },
       { sym: "\\theta", means: "The mixing parameter of the two cations "
-        + "(see step 3).", unit: "kg/mol" },
-      { sym: "\\psi", means: "The triplet mixing parameter (see step 3).",
+        + "(see Pitzer mixing terms).", unit: "kg/mol" },
+      { sym: "\\psi", means: "The triplet mixing parameter (see Pitzer mixing terms).",
         unit: "kg2/mol2" },
     ],
     note: "In the engine: the operation electrolyteMixingFit "
@@ -435,8 +435,8 @@ K_{\mathrm{sp},N} &= m_N\, m_X\, \gamma_N \gamma_X
       + "Avelino 2005) shows how far an estimate of θ and ψ depends on "
       + "what is held beside it. The same laboratory also measured each "
       + "salt alone. With the catalogue's K(T) of halite and sal-ammoniac "
-      + "the engine mispredicts those end-points by amounts larger than "
-      + "the mixing signal, which is of the order of one percent in "
+      + "the engine mispredicts those end-points, at the hot end by several times "
+      + "the mixing signal, which is a few percent in "
       + "solubility, so the estimates of θ and ψ absorb the error. With "
       + "K(T) drawn from the laboratory's own pure-salt rows the two "
       + "crystallisation fields give the same θ and ψ. Only a combination "
@@ -470,14 +470,14 @@ export const SALT_MIXING_LIMITS: readonly LessonLimit[] = [
       + "halite and sal-ammoniac, drawn from that laboratory's pure-salt rows; "
       + "with the catalogue's K(T) the two fields disagree and the fit is "
       + "rejected. The catalogue's NH4-Cl pair carries a single 25 C value, so "
-      + "nothing here is promoted to the standards records. The K-NH4, Li, Al and "
+      + "these values belong to this case only. The K-NH4, Li, Al and "
       + "ethanol systems are not fitted, and the invariant point (held out) is "
       + "the weakest prediction." },
   { id: "nh4na-no-crystalliser", title: "Crystalliser yield",
     body: "The saturation residual r = ln IAP - ln K is tabulated at mixing zero "
       + "and at the fit, row by row. The unit-level consequence, a crystalliser "
       + "priced three ways (single salt, mixing zero, fitted), needs the "
-      + "speciated saturation of the crystalliser, which is a later slice; the "
+      + "speciated saturation of the crystalliser, which is not computed here; the "
       + "chapter quotes no yield for NaCl + NH₄Cl." },
   { id: "in-sample", title: "In-sample error at the fitted temperature",
     body: "θ and ψ fitted to the rows within ±1.5 K of one temperature "
@@ -510,7 +510,7 @@ export const SALT_MIXING_LIMITS: readonly LessonLimit[] = [
       + "tabulated as measured." },
   { id: "engine-vs-chapter", title: "Chapter arithmetic and engine",
     body: "The chapter's Pitzer sums and its estimate of θ and ψ are written "
-      + "in TypeScript for two cations and one anion; they are held to the "
+      + "for two cations and one anion; they are held to the "
       + "engine by the comparisons of Example 3 (live for the single-salt "
       + "kernel, recorded for the mixture). The engine's own fit uses the "
       + "catalogue's K(T) of the solids and a window of 293.0 to 303.3 K; "
@@ -536,7 +536,7 @@ export const SALT_MIXING_QUIZ: readonly QuizQuestion[] = [
     feedback: "K_sp(T) is one number per salt and temperature and does not "
       + "depend on other solutes; KCl can act only by raising the "
       + "chloride molality (common-ion effect) and by changing every "
-      + "activity coefficient through the ionic strength (steps 1 and 2).",
+      + "activity coefficient through the ionic strength (Solubility product; Two salts with one ion in common).",
   },
   {
     id: "binaries-fix", steps: [3],
@@ -553,7 +553,7 @@ export const SALT_MIXING_QUIZ: readonly QuizQuestion[] = [
       + "that salt's own data and are held in the catalogue; theta "
       + "(a Na+-K+ encounter) and psi (a Na+-K+-Cl- triplet) exist only "
       + "in the mixture, so only a mixture measurement contains them "
-      + "(step 3).",
+      + "(Pitzer mixing terms).",
   },
   {
     id: "ksp-route", steps: [4],
@@ -570,7 +570,7 @@ export const SALT_MIXING_QUIZ: readonly QuizQuestion[] = [
     feedback: "With K_sp tied to the measured binary solubility, the "
       + "single-salt branch is reproduced exactly, so the remaining "
       + "misfit in the ternary is attributable to theta and psi. The "
-      + "record route is only as good as its enthalpy (step 4).",
+      + "record route is only as good as its enthalpy (Origin of the solubility product).",
   },
   {
     id: "linear-fit", steps: [5],
@@ -587,7 +587,7 @@ export const SALT_MIXING_QUIZ: readonly QuizQuestion[] = [
       + "theta and psi enter ln K_sp linearly and least squares gives "
       + "two normal equations. At one temperature both columns grow with "
       + "the molality of the other cation, so many (theta, psi) pairs fit "
-      + "equally well (step 5).",
+      + "equally well (Estimation of θ and ψ from a measured branch).",
   },
   {
     id: "mixing-term", steps: [3, 5],
@@ -604,7 +604,7 @@ export const SALT_MIXING_QUIZ: readonly QuizQuestion[] = [
     feedback: "ln gamma_Na gamma_Cl|mix = 2 m_K theta + m_K (m_Cl + m_Na) psi "
       + "with m_Cl = 7.20 mol/kg: 2 (2.08)(-0.012) + (2.08)(7.20 + 5.12)(-0.0015) "
       + "= -0.0499 - 0.0384 = -0.0884. Both terms are negative, so the "
-      + "product of activity coefficients falls by 8.5 % (steps 3 and 5).",
+      + "product of activity coefficients falls by 8.5 % (Pitzer mixing terms).",
   },
   {
     id: "frozen-ion", steps: [2],
@@ -621,7 +621,7 @@ export const SALT_MIXING_QUIZ: readonly QuizQuestion[] = [
     feedback: "m_M (m_M + m_N) = m_sat²: m_M (m_M + 1.00) = 37.82, so "
       + "m_M = [-1 + sqrt(1 + 4 (37.82))]/2 = 5.67 mol/kg. Subtracting the "
       + "1.00 mol/kg of KCl (5.15) would ignore that chloride from NaCl "
-      + "enters the product too (step 2).",
+      + "enters the product too (Two salts with one ion in common).",
   },
   {
     id: "yield", steps: [9],
@@ -637,7 +637,7 @@ export const SALT_MIXING_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "Delta w = M (m_hot - m_cold) = 74.55 (4.00 - 2.50) = 112 g per "
-      + "kg water (step 9). The 186 g would be the mass held in the cold "
+      + "kg water (Cooling crystallisation of KCl from a NaCl-KCl brine). The 186 g would be the mass held in the cold "
       + "solution, 74.55 x 2.50.",
   },
   {
@@ -655,6 +655,6 @@ export const SALT_MIXING_QUIZ: readonly QuizQuestion[] = [
     feedback: "|psi|/sigma = 0.0067/0.0020 = 3.3 and theta/sigma = 0.0062/0.0100 "
       + "= 0.6; the correlation of nearly -1 means that the two move together, "
       + "so only a combination is identified and a quoted pair is "
-      + "meaningful, not either value alone (steps 5 and 10).",
+      + "meaningful, not either value alone (Pure-salt end-points and the case's own K(T)).",
   },
 ];

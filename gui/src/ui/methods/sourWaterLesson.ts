@@ -151,10 +151,10 @@ export const SOURWATER_STEPS: readonly LessonStep[] = [
     title: "pH profile of a three-family stripper",
     body: "The pH of a stage is the negative decimal logarithm of the hydrogen-ion activity of the speciated "
       + "liquid; the molality printed beside it is that activity divided by the activity coefficient.  Down the "
-      + "recorded column the pH falls, from the top stage to the reboiler, although carbon dioxide, the more "
+      + "recorded column the pH falls between the top stage and the reboiler, with a small rise just below the feed, although carbon dioxide, the more "
       + "volatile acid gas, leaves the liquid first and removal of an acid raises the pH when it is the only "
       + "change.  Two further changes accompany it: ammonia, the base, also leaves the liquid, and the "
-      + "sulfide stays, because the case lists H2S as a component and not as a volatile (section 3), so the "
+      + "sulfide stays, because the case lists H2S as a component and not as a volatile (K-values of a reactive stage), so the "
       + "bisulfide molality rises toward the reboiler while the bicarbonate molality falls by several {@order-of-magnitude|orders of "
       + "magnitude}.  The departing ammonia and the accumulating bisulfide acidify the liquid faster than the "
       + "departing carbonate alkalinises it.  The direction is a property of this feed and of the declared "
@@ -217,7 +217,7 @@ export const SOURWATER_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "ph-trend", steps: [4],
-    q: "Carbon dioxide leaves the stripper first.  What does the recorded run show for the pH down the column?",
+    q: "Carbon dioxide leaves the stripper first.  What does the recorded run show for the pH between the top stage and the reboiler?",
     options: [
       "It rises, because an acid is being removed",
       "It stays constant, because the feed alkalinity is fixed",
