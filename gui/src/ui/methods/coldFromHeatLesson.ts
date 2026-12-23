@@ -198,8 +198,9 @@ export const COLD_STEPS: readonly LessonStep[] = [
     title: "Which one, when",
     body: "The three machines answer three different situations.  The compressor machine suits a site with cheap electricity and "
       + "no spare heat; its price is shaft work and its ratio is the coefficient of performance of the heat-pump chapter.  The "
-      + "absorption machine suits a site with waste heat or spare steam at a temperature above about the boiling point of "
-      + "water; its price is heat and its pump takes watts.  The steam jet machine suits steam, no moving parts and vacuum "
+      + "absorption machine suits a site with waste heat or spare steam, and the heat need not be steam: hot water below its "
+      + "normal boiling point drives a single-stage machine on water and lithium bromide (190 °F, 88 °C, in the typical data of the US "
+      + "Department of Energy), and a two-stage machine needs a hotter source.  Its price is heat and its pump takes watts.  The steam jet machine suits steam, no moving parts and vacuum "
       + "service on water; its price is the motive steam and its limit is the lowest temperature at which water is a "
       + "refrigerant.  Each machine rejects to the cooling tower the cold it moved plus what it was paid, by the first law, and "
       + "the machines paid in heat reject more per unit of cold because the heat paid is larger than the work of a "

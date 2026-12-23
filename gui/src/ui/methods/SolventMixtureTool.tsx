@@ -558,10 +558,7 @@ export function SolventMixtureTool(): JSX.Element {
   const exBasis = (() => {
     const r = rowAt(nitro, 0.5);
     const V0 = caseComponentScalar(rawReal, "nHexane", "Vliq");
-    //  The case's nitromethane file is an overlay that adds only the UNIFAC groups:
-    //  its molar volume is the catalogue record's, as the engine merges the two.
-    const V1 = caseComponentScalar(rawReal, "nitromethane", "Vliq")
-      ?? caseComponentScalar(undefined, "nitromethane", "Vliq");
+    const V1 = caseComponentScalar(rawReal, "nitromethane", "Vliq");
     const phi1 = r?.phi.nitromethane;
     return (
       <Example n={4} title="Mole fraction 0.5 of nitromethane in n-hexane, as a volume fraction">

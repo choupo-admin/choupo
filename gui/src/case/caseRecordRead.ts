@@ -39,7 +39,11 @@ export function caseComponentRecord(raw: Raw, comp: string): string | undefined 
 export function caseComponentScalar(raw: Raw, comp: string, key: string): number | undefined {
   const body = caseComponentRecord(raw, comp);
   if (!body) return undefined;
-  const m = new RegExp(`^${key}\\s+([0-9.eE+-]+)\\s*;`, "m").exec(body);
+  const line = new RegExp(`^${key}\\s+([0-9.eE+-]+)\\s*;`, "m");
+  //  An `overlayOf` record states only what it changes; every other field is
+  //  the catalogue's, as the engine merges it.  A sealed case has no catalogue.
+  const m = line.exec(body)
+    ?? (/^overlayOf\b/m.test(body) && !isSealed(raw) ? line.exec(rawRecordFor(comp) ?? "") : null);
   return m ? Number(m[1]) : undefined;
 }
 

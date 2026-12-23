@@ -6409,6 +6409,16 @@
             "evidence": "Open Library ISBN 0073104450: title, '7th ed. / J.M. Smith, H.C. Van Ness, M.M. Abbott', McGraw-Hill, 2005 (C259 thermodynamics-and-reaction audit) (record carried to heat-pump-cycle, C776 A1, 2026-12-19: catalogue record only; text not read) (record carried to cold-from-heat, C776 B1, 2026-12-20)",
             "date": "2026-11-09"
           }
+        },
+        {
+          "text": "U.S. Department of Energy, Advanced Manufacturing Office (2017). Absorption Chillers for CHP Systems. Combined Heat and Power Technology Fact Sheet Series, DOE/EE-1608.",
+          "url": "https://www.energy.gov/sites/default/files/2017/06/f35/CHP-Absorption%20Chiller-compliant.pdf",
+          "note": "Table 1 and Table 2: the hot water, the steam and the exhaust gas that drive single-stage and two-stage machines on water and lithium bromide; typical values, not those of one product.",
+          "verified": {
+            "method": "official",
+            "evidence": "energy.gov PDF opened and read in full: Table 2 hot water inlet 190 and 208 degF for systems 1 and 2, single stage, cooling COP 0.70 and 0.74; Table 1 two-stage machines on 350 degF water or 115 psig steam (C1028)",
+            "date": "2026-12-23"
+          }
         }
       ]
     },

@@ -391,3 +391,7 @@ License
 .mantine-Popover-dropdown:focus-visible {
   outline: none !important;
 }
+
+/* The text face draws an `x` between digits as a multiplication sign (contextual
+   alternates), so "2 x1" reads as "2 times 1": in these pages x is a variable. */
+body { font-feature-settings: "calt" 0; }

@@ -17222,15 +17222,15 @@
           "in": "Lever rule and the mixing point"
         },
         {
+          "concept": "fixed-point-iteration",
+          "in": "Binodal curve and tie lines"
+        },
+        {
           "concept": "newton-method",
           "in": "Binodal curve and tie lines"
         },
         {
           "concept": "gibbs-energy",
-          "in": "Binodal curve and tie lines"
-        },
-        {
-          "concept": "fixed-point-iteration",
           "in": "Binodal curve and tie lines"
         },
         {

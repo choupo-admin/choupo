@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 20 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 40 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -59,3 +59,43 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 20 of
 | properties | 1 (canonical) | tutorials/props/thermo/stateFunction01_two_paths_ideal_gas | states of an ideal gas |
 | properties | 2 | tutorials/props/thermo/flashSpec01_wet_steam_expansion | states from (P, H) and (P, S), two phases |
 | air | 1 | tutorials/steady/thermo/air01_heater_expand | heated gas stream |
+| vapour-liquid equilibrium | 1 | tutorials/props/thermo/flashSpec04_benzene_toluene_bubble_dew | bubble, dew and half vaporised |
+| vapour-liquid equilibrium | 2 | tutorials/props/molecular/flash01_operating_line | equilibrium curve and operating line of a flash |
+| vapour-liquid equilibrium | 3 (canonical) | tutorials/steady/flash/flash01_benzene_toluene | the flash as a unit |
+| vapour-liquid equilibrium | 4 | tutorials/props/compare/compare_vle_etoh_water | azeotrope, models against a measured set |
+| vapour-liquid equilibrium | 5 | tutorials/steady/flash/flash20_ethanol_water_pcsaft | equation of state in both phases |
+| activity models | 1 (canonical) | tutorials/props/compare/compare_activity_etoh_water | Wilson, NRTL and UNIQUAC on one pair |
+| activity models | 2 | tutorials/props/molecular/eval_nrtl_catalogue | catalogue pair scored on data |
+| activity models | 3 | tutorials/steady/optimisation/fitNRTL02_thermoml_isobars | constants outside their data |
+| group contribution | 1 | tutorials/props/compare/unifacDortmund02_butanol_water_gamma_infinity | infinite dilution, two UNIFAC forms |
+| COSMO-SAC | 1 | tutorials/props/molecular/cosmoSAC01_water_ethanol | the mechanism, on synthetic profiles |
+| COSMO-SAC | 2 (canonical) | tutorials/props/molecular/cosmoSAC03_ethanol_water_predictive | open profiles against measurements |
+| stability and liquid-liquid | 1 | tutorials/props/scan/binary04_tangent_plane_water_nbutanol | tangent plane, binary |
+| stability and liquid-liquid | 2 | tutorials/props/thermo/stability01_ethanol_water | certificate, binary |
+| stability and liquid-liquid | 3 | tutorials/props/thermo/stability02_water_ethanol_benzene | certificate, ternary |
+| stability and liquid-liquid | 4 (canonical) | tutorials/steady/flash/vlle01_waterButanol | the same pair as a unit |
+| stability and liquid-liquid | 5 | tutorials/steady/flash/vlle08_ll_local_minimum_witness | a local minimum |
+| extraction | 1 | tutorials/props/scan/ternary03_lle_water_ethanol_benzene | ternary map |
+| extraction | 2 | tutorials/props/scan/nrtl_ternary_ethanol_water_benzene | ternary terms, measured tie lines |
+| extraction | 3 (canonical) | tutorials/steady/absorption/extract01_ethanol_water_benzene | countercurrent cascade |
+| extraction | 4 * | tutorials/steady/absorption/extract02_declared_interior | internals |
+| extraction | 5 * | tutorials/steady/absorption/extract03_acetic_acid_mibk_perry | a second system |
+| solid-liquid | 1 | tutorials/props/thermo/phaseSplit01_freeze_water_ethanol | ice from a liquor |
+| solvents | 1 (canonical) | tutorials/props/solvents/solvent01_synthetic_mixture | blend average, by hand |
+| solvents | 2 | tutorials/props/solvents/solvent02_polystyrene_hexane_blends | real solvents, phase check |
+| solvents | 3 | tutorials/props/solvents/solvent03_polystyrene_observed | observed ratings |
+| solvents | 4 | tutorials/props/solvents/solvent04_screen_polystyrene | whole catalogue, pairs and triples |
+| solubility parameter | 1 | tutorials/props/molecular/solubility01_hildebrand_ladder | from latent heat and molar volume |
+| humid gas | 1 (canonical) | tutorials/props/heat/psychro02_air_water | air-water chart |
+| humid gas | 2 * | tutorials/props/heat/psychro01_n2_water | another carrier |
+| real-gas enthalpy | 1 | tutorials/props/thermo/standardState01_hydrogen_enthalpy_TP | ideal part plus residual, against a reference |
+| water-gas shift | 1 (canonical) | tutorials/props/gibbs/reactionEquilibrium01_water_gas_shift_K | equilibrium constant from formation data |
+| water-gas shift | 2 | tutorials/steady/gibbs/gibbs01_water_gas_shift | the same constant by minimising G |
+| water-gas shift | 3 | tutorials/props/gibbs/landscape02_water_gas_shift | temperature-pressure map |
+| ammonia equilibrium | 1 (canonical) | tutorials/props/gibbs/reactionEnthalpy01_haber_kirchhoff | reaction enthalpy against temperature |
+| ammonia equilibrium | 2 | tutorials/props/gibbs/landscape01_ammonia_synthesis | temperature-pressure map |
+| ammonia equilibrium | 3 | tutorials/steady/gibbs/gibbs10_ammonia_fugacity | fugacities of a real gas |
+| ammonia equilibrium | 4 | tutorials/props/gibbs/landscape06_nitrogen_fixation_routes | solid and liquid standard states |
+| equilibrium maps | 1 | tutorials/props/gibbs/landscape03_steam_reforming | endothermic, moles increase |
+| equilibrium maps | 2 | tutorials/props/gibbs/landscape04_methane_combustion | complete reaction, dissociation |
+| equilibrium maps | 3 | tutorials/props/gibbs/landscape05_thermal_no | a minor product |
