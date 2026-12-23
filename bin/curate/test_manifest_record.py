@@ -72,3 +72,34 @@ assert set(_rec) == {"check_a"} and _rerun == ["check_b", "check_c"], (_rec, _re
 _rec, _rerun = _mod.record_split({"check_a", "check_b"}, _obs, True)
 assert _rec == {} and _rerun == ["check_a", "check_b"], (_rec, _rerun)
 print("record_split: OK (record only on an unchanged tree)")
+
+#  C1025 (2026-12-23): sweep_claims reads a gate's claim from the full sweep's
+#  log only when the row is the gate's whole marked claim.  Synthetic log in a
+#  scratch folder; the real suite_lanes.txt and bin/runTests give the gates
+#  and the cut widths.
+_mod.say = lambda *a, **k: None
+_cuts = sorted({int(n) for n in __import__("re").findall(
+    r"cut -c1-(\d+)", (gm.ROOT / "bin/runTests").read_text(errors="replace"))})
+_full = "future-dates: OK -- a whole claim"
+_cut = ("duplicate-keys: OK -- " + "x" * 2000)[:_cuts[-1]]
+_logd = Path(tempfile.mkdtemp())
+(_logd / "runTests-full.log").write_text("\n".join([
+    f"PASS  future-dates-gate                       ({_full})",
+    f"PASS  duplicate-keys-gate                     ({_cut})",
+    "PASS  origin-vocabulary-gate                  (origin-vocabulary: OK one)",
+    "PASS  origin-vocabulary-gate                  (origin-vocabulary: OK two)",
+    "PASS  some-gate                               (no mark here)",
+    "FAIL  check_column_parts                      (column-parts: OK not a pass)",
+]) + "\n")
+_got = _mod.sweep_claims(gm.ROOT, _logd)
+assert _got == {"check_future_dates": _full}, _got
+print("sweep_claims: OK (a whole marked claim is read; a cut, a disagreeing, "
+      "an unmarked or a FAIL row is left to --only)")
+
+#  C1025: a FAIL row whose printf names it on the continued next line is found
+#  (it made the whole preflight run again, 2026-12-22); a row that runs two
+#  commands is not reduced to one of them.
+_argv = _mod.runtests_label_argv(gm.ROOT, "model-boundary-ledger-gate")
+assert _argv and _argv[1:] == ["bin/curate/check_model_boundary_ledger.py"], _argv
+assert _mod.runtests_label_argv(gm.ROOT, "utility-limits-gate") is None
+print("runtests_label_argv: OK (continued printf found; a two-command row is not cut to one)")

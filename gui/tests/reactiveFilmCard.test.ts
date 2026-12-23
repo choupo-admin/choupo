@@ -116,7 +116,16 @@ describe("reactive film card: the engine's run of test B", () => {
     expect(rows).toHaveLength(82);
     expect(sweepBulks(rows)).toEqual([0, 1]);
     const committed = readFileSync(join(CASE, "reactiveFilmSweep.csv"), "utf-8");
-    expect(r.run.csvFiles!["reactiveFilmSweep.csv"]!.trim()).toBe(committed.trim());
+    //  cell by cell: a number to 1e-12 relative (another CPU's libm moves the last digit,
+    //  nightly 2026-12-22: 0.000969346569968277 against ...278), any other cell exactly
+    const cells = (t: string) => t.trim().split("\n").map((l) => l.split(","));
+    const got = cells(r.run.csvFiles!["reactiveFilmSweep.csv"]!), want = cells(committed);
+    expect(got.map((l) => l.length)).toEqual(want.map((l) => l.length));
+    got.forEach((l, i) => l.forEach((c, j) => {
+      const a = Number(c), b = Number(want[i]![j]);
+      if (c.trim() === "" || !Number.isFinite(a) || !Number.isFinite(b)) expect(c, `${i},${j}`).toBe(want[i]![j]);
+      else expect(Math.abs(a - b), `${i},${j}`).toBeLessThanOrEqual(1e-12 * Math.max(Math.abs(a), Math.abs(b)));
+    }));
   });
 
   it("J_delta turns negative between Ha = 1 and Ha = 2 for Cb = 1 and never for Cb = 0", () => {
