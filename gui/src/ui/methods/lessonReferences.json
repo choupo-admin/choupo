@@ -7255,6 +7255,139 @@
           }
         }
       ]
+    },
+    "calorimetry": {
+      "references": [
+        {
+          "text": "Furukawa, G. T.; McCoskey, R. E.; King, G. J. (1951). Calorimetric properties of benzoic acid from 0° to 410° K. J. Res. Natl. Bur. Stand. 47(4), 256–261.",
+          "doi": "10.6028/jres.047.032",
+          "note": "Table 1: heat capacity and entropy from 0 to 410 K; heat of fusion and triple point; heat of combustion, entropies of the elements, and the enthalpy, entropy and Gibbs energy of formation. Benzoic acid as the standard of combustion calorimetry.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.6028/jres.047.032: authors, title, journal, volume, pages and year matched; the article was read (archive.org, jresv47n4p256), Table 1 against its page image",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Berg, B. A.; Muguruma, C.; Okamoto, Y. (2007). Residual entropy of ordinary ice from multicanonical simulations. Phys. Rev. B 75, 092202.",
+          "doi": "10.1103/PhysRevB.75.092202",
+          "note": "Eq. (4) quotes the residual entropy measured by Giauque and Stout, 0.82 ± 0.05 cal/(mol K), and Pauling's value beside it.",
+          "verified": {
+            "method": "web",
+            "evidence": "arXiv cond-mat/0609211, whose record gives the DOI, journal, volume and article number; the preprint was read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Giauque, W. F.; Stout, J. W. (1936). The Entropy of Water and the Third Law of Thermodynamics. The Heat Capacity of Ice from 15 to 273°K. J. Am. Chem. Soc. 58(7), 1144–1150.",
+          "doi": "10.1021/ja01298a023",
+          "note": "The measurement of the residual entropy of ice; its value is taken as quoted by Berg, Muguruma and Okamoto.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01298a023: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Pauling, L. (1935). The Structure and Entropy of Ice and of Other Crystals with Some Randomness of Atomic Arrangement. J. Am. Chem. Soc. 57(12), 2680–2684.",
+          "doi": "10.1021/ja01315a102",
+          "note": "The count that gives R ln(3/2).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01315a102: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Clayton, J. O.; Giauque, W. F. (1932). The Heat Capacity and Entropy of Carbon Monoxide. Heat of Vaporization. Vapor Pressures of Solid and Liquid. Free Energy to 5000°K. From Spectroscopic Data. J. Am. Chem. Soc. 54(7), 2610–2626.",
+          "doi": "10.1021/ja01346a004",
+          "note": "The disorder of the crystal of carbon monoxide; the chapter quotes the count R ln 2 and no measured value.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01346a004: authors, title, journal, volume, pages and year matched",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Knowlton, J. W.; Rossini, F. D. (1949). Heats of combustion and formation of cyclopropane. J. Res. Natl. Bur. Stand. 43(2), 113–115.",
+          "doi": "10.6028/jres.043.013",
+          "note": "Heat of combustion of gaseous cyclopropane at 25 °C and its enthalpy of formation.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.6028/jres.043.013: authors, title, journal, volume, pages and year matched; the article was read (archive.org, jresv43n2p113)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Kistiakowsky, G. B.; Ruhoff, J. R.; Smith, H. A.; Vaughan, W. E. (1936). Heats of Organic Reactions. III. Hydrogenation of Some Higher Olefins. J. Am. Chem. Soc. 58(1), 137–145.",
+          "doi": "10.1021/ja01292a042",
+          "note": "Heat of hydrogenation of cyclohexene at 355 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01292a042: authors, title, journal, volume, pages and year matched; the value was read in the NIST Chemistry WebBook, which lists it under this article",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Kistiakowsky, G. B.; Ruhoff, J. R.; Smith, H. A.; Vaughan, W. E. (1936). Heats of Organic Reactions. IV. Hydrogenation of Some Dienes and of Benzene. J. Am. Chem. Soc. 58(1), 146–153.",
+          "doi": "10.1021/ja01292a043",
+          "note": "Heats of hydrogenation of benzene and of 1,3-cyclohexadiene at 355 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01292a043: authors, title, journal, volume, pages and year matched; the values were read in the NIST Chemistry WebBook, which lists them under this article",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Long, B.; Li, J.; Zhang, R.; Wan, L. (2010). Solubility of benzoic acid in acetone, 2-propanol, acetic acid and cyclohexane: Experimental measurement and thermodynamic modeling. Fluid Phase Equilib. 297(1), 113–120.",
+          "doi": "10.1016/j.fluid.2010.06.021",
+          "note": "The four measured solubility series, read from the data of the chapter on solid-liquid pairs.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "the reference of the chapter sle-pair, verified there by crossref on 2026-11-11; the same data file is read here",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Nagamachi, M. Y.; Francesconi, A. Z. (2006). Measurement and correlation of excess molar enthalpy for (1,2-propanediol, or 1,3-propanediol, or 1,4-butanediol + water) at the temperatures (298.15, 323.15, and 343.15) K. J. Chem. Thermodyn. 38, 461–466.",
+          "doi": "10.1016/j.jct.2005.06.018",
+          "note": "Heats of mixing of ethanol + water at 298.15 and 323.15 K, measured to test the calorimeter.",
+          "verified": {
+            "method": "web",
+            "evidence": "NIST/TRC ThermoML record j.jct.2005.06.018: title, journal, volume, pages, year and the two values read there",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Brandt, S.; Horstmann, S.; Steinigeweg, S.; Gmehling, J. (2014). Phase equilibria and excess properties for binary systems in reactive distillation processes. Part II. Ethyl acetate synthesis. Fluid Phase Equilib. 376, 48–54.",
+          "doi": "10.1016/j.fluid.2014.05.031",
+          "note": "Heats of mixing of ethanol + water at 333.15, 363.15 and 383.15 K.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.fluid.2014.05.031: authors, title, journal, volume, pages and year matched; the values were read in the NIST/TRC ThermoML record",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Parker, V. B. (1965). Thermal Properties of Aqueous Uni-univalent Electrolytes. NSRDS-NBS 2. National Bureau of Standards, Washington.",
+          "note": "Page 1: heat of ionization of water at 25 °C and infinite dilution, 13 345 cal/mol.",
+          "verified": {
+            "method": "web",
+            "evidence": "the anchor of the case neutralisation01_hcl_naoh_heat, which quotes the value and the page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Larson, A. T.; Dodge, R. L. (1923). The Ammonia Equilibrium. J. Am. Chem. Soc. 45(12), 2918–2930.",
+          "doi": "10.1021/ja01665a017",
+          "note": "Table II, 10 atm: the equilibrium constant from 325 to 500 °C, and the largest error its authors allow.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ja01665a017: authors, title, journal, volume, pages and year matched; the article was read in a scanned volume (archive.org), the table in two independent scans",
+            "date": "2026-12-23"
+          }
+        }
+      ]
     }
   }
 }

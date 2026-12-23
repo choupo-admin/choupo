@@ -92,7 +92,7 @@ export type MethodToolId =
   | "column-design" | "column-network" | "feed-stage"
   | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
-  | "filter-press-cycle" | "crystallization" | "freeze-drying"
+  | "filter-press-cycle" | "crystallization" | "freeze-drying" | "calorimetry"
   | "filter-press-cycle"
   | "particle-size-milling"
   | "solid-liquid-separation"
@@ -599,6 +599,18 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "assumption"],
     teaches: "An adiabatic change of a closed gas is isentropic only when it is reversible: the same gas compressed to the same pressure in one sudden step against a constant external pressure, in 2, 4 or 8 lots of equal pressure ratio, or reversibly, ends at different temperatures with different work and entropy generated; the enthalpy target of a sudden step, h2 = h1 + (P2 - P1) v1, taken from the first law of the closed system and run on the engine's flash by pressure and enthalpy; free expansion into a vacuum; a typed prediction before every reading, the state read from the engine and the balance line that explains the difference; two open problems on new states with their worked solutions; a sealed tank of water heated at constant volume (Experiment 2): the level in the sight glass rises to a liquid-full tank or falls to a dry one according to the mean density against the critical density, the pressure is the saturation pressure of the temperature while two phases remain, and the state after the last phase is gone is read from the reference equation; a valve beside the piston (Experiment 3): the valve keeps the enthalpy, an ideal gas keeps its temperature, nitrogen and carbon dioxide cool, hydrogen at room temperature warms, the sign changes at an inversion temperature read between two engine rows, the mean Joule-Thomson coefficient is the page's finite difference, and the reference equations of nitrogen and carbon dioxide give a second outlet temperature; a closed binary charge boiled under a piston at constant pressure (Experiment 4): the first bubble is richer in the volatile component, the last drop poorer, the boiling range and the heat across it are differences of engine rows, and the lever rule divides the charge.",
     theory: "sec:thermo-experiments",
+  },
+  {
+    //  C1040 (2026-12-23, Vítor: how can calorimetry tell so much about molecules?): one kind of heat
+    //  per section; rows recorded by bin/curate/c1040_calorimetry_rows.py, measured values quoted.
+    id: "calorimetry", level: "intro",
+    blurb: "Molecular shape, disorder, strain, ions and equilibrium read from measured heat.",
+    label: "Calorimetry: what measured heat says about molecules",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "What each kind of measured heat reveals about molecules: the heat capacity of a gas as a sum of translation, rotation and vibration, with the temperature as a control; the absolute entropy of benzoic acid as the area under C/T from 0 K, with the jump at the melting point; the residual entropy of ice and carbon monoxide as frozen disorder; the enthalpy of formation from the heat of combustion; ring strain and the stability of benzene; the ideal solubility of a solid from its heat of fusion; the entropy of vaporization of plain, hydrogen-bonded and pairing liquids; the heat of mixing of ethanol and water as the slope of the excess Gibbs energy; the heat of neutralization as evidence of complete dissociation; the equilibrium constant of the ammonia synthesis from thermal data beside the measured one. Ten worked examples, four problems with solutions and a quiz of eight.",
+    theory: "sec:calorimetry-molecules",
+    fedBy: "gui/src/ui/methods/calorimetryTable.json (bin/curate/c1040_calorimetry_rows.py: props runs on the catalogue and neutralisation01_hcl_naoh_heat) and the solubilities of slePairData.ts",
   },
   {
     //  REARCHITECTED 2026-08-29 on the owner's pedagogical ruling: one page,

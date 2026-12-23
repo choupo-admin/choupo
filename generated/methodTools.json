@@ -497,6 +497,7 @@
         "thermometer-trust",
         "what-is-entropy",
         "thermo-experiments",
+        "calorimetry",
         "gibbs-chemical-potential",
         "pure-fluid-states",
         "rankine-cycle",
@@ -548,6 +549,7 @@
             "thermometer-trust",
             "what-is-entropy",
             "thermo-experiments",
+            "calorimetry",
             "gibbs-chemical-potential"
           ]
         },
@@ -1359,6 +1361,12 @@
           "label": "Experiments",
           "why": "A prediction typed first, then the engine's reading: piston, sealed tank, valve and boiling mixture.",
           "href": "/app/?workspace=methods&tool=thermo-experiments"
+        },
+        {
+          "tool": "calorimetry",
+          "label": "Calorimetry",
+          "why": "Shape, disorder, strain, ions and equilibrium of molecules, each read from one kind of measured heat.",
+          "href": "/app/?workspace=methods&tool=calorimetry"
         },
         {
           "tool": "gibbs-chemical-potential",
@@ -2463,8 +2471,8 @@
       ]
     }
   ],
-  "liveTools": 177,
-  "registryTools": 177,
+  "liveTools": 178,
+  "registryTools": 178,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -2618,6 +2626,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=thermo-experiments"
+    },
+    {
+      "id": "calorimetry",
+      "label": "Calorimetry: what measured heat says about molecules",
+      "blurb": "Molecular shape, disorder, strain, ions and equilibrium read from measured heat.",
+      "level": "intro",
+      "discipline": "Thermodynamics",
+      "teaches": "What each kind of measured heat reveals about molecules: the heat capacity of a gas as a sum of translation, rotation and vibration, with the temperature as a control; the absolute entropy of benzoic acid as the area under C/T from 0 K, with the jump at the melting point; the residual entropy of ice and carbon monoxide as frozen disorder; the enthalpy of formation from the heat of combustion; ring strain and the stability of benzene; the ideal solubility of a solid from its heat of fusion; the entropy of vaporization of plain, hydrogen-bonded and pairing liquids; the heat of mixing of ethanol and water as the slope of the excess Gibbs energy; the heat of neutralization as evidence of complete dissociation; the equilibrium constant of the ammonia synthesis from thermal data beside the measured one. Ten worked examples, four problems with solutions and a quiz of eight.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=calorimetry"
     },
     {
       "id": "what-is-temperature",

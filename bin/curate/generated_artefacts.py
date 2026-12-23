@@ -388,6 +388,11 @@ ENTRIES = [
        [PY, "bin/curate/c1030_figure_rows.py", "--check"], "build",
        note="C1030: recorded native runs behind the figures of five chapters: the glass column with six packings (glass-adsorber), the held-out differences of curate02 (property-data-sources), the pipe of dimensionless-groups at six flows, two temperatures and two diameters; ammonia01_synthesis_loop at three purge fractions (recycle-and-purge) "
             "and H_ig, S_ig along the shift reaction (reaction-equilibrium); needs the built engine"),
+    _e("calorimetryTable", ["gui/src/ui/methods/calorimetryTable.json"],
+       [PY, "bin/curate/c1040_calorimetry_rows.py"],
+       [PY, "bin/curate/c1040_calorimetry_rows.py", "--check"], "build",
+       note="C1040: heat capacities, reaction enthalpies, heats of vaporization, activity coefficients and heats of neutralization "
+            "read by the chapter calorimetry; needs the built engine"),
     _e("freezeDryingTable", ["gui/src/ui/methods/freezeDryingTable.json"],
        [PY, "bin/curate/c1034_freeze_drying_rows.py"],
        [PY, "bin/curate/c1034_freeze_drying_rows.py", "--check"], "build",
