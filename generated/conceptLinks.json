@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 367,
-  "linkCount": 1642,
+  "linkCount": 1643,
   "chapterCount": 176,
   "concepts": [
     {
@@ -3074,6 +3074,10 @@
       "linkedFrom": [
         {
           "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "calorimetry",
           "marks": 1
         },
         {
@@ -12374,6 +12378,10 @@
         },
         {
           "concept": "equilibrium-constant",
+          "in": "An equilibrium constant from heat alone"
+        },
+        {
+          "concept": "chemical-potential",
           "in": "An equilibrium constant from heat alone"
         }
       ]

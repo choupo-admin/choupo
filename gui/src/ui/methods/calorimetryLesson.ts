@@ -235,7 +235,9 @@ export const CAL_STEPS: readonly LessonStep[] = [
     n: 10,
     title: "An equilibrium constant from heat alone",
     body: "All the pieces are now in hand.  Combustion and reaction heats give the enthalpies of formation.  Heat capacities down to 0 K give the entropies.  Together they give the {@gibbs-energy|Gibbs energy} of "
-      + "a reaction, and the Gibbs energy gives the {@equilibrium-constant|equilibrium constant}.  A reaction can be judged before it is run, even when it is far too slow to reach equilibrium.\n\n"
+      + "a reaction, and the Gibbs energy gives the {@equilibrium-constant|equilibrium constant}.  A reaction can be judged before it is run, even when it is far too slow to reach equilibrium.  "
+      + "For each substance alone the same two measurements, an enthalpy and an entropy, make h − Ts, its {@chemical-potential|chemical potential} in the standard state.  "
+      + "The limit that these values set on the conversion is where the design of a reactor starts.\n\n"
       + "The synthesis of ammonia gives off heat and lowers the entropy, since two moles of gas become one.  The heat favors ammonia and the entropy favors the elements.  "
       + "The entropy counts in proportion to T, so the elements win as the temperature rises.  The two lines ΔH and TΔS cross at the temperature where the constant is one.  Below it ammonia is favored, "
       + "and the reaction is slow; above it a catalyst works fast, and high pressure must bring the ammonia back.  Example 10 puts the constants from the thermal data beside those "
@@ -249,6 +251,8 @@ export const CAL_STEPS: readonly LessonStep[] = [
       { sym: "R", means: "Gas constant.", unit: "J/(mol K)" },
       { sym: "K", means: "Equilibrium constant, with pressures in bar." },
     ],
+    leadsTo: { tool: "reaction-equilibrium", toolLabel: "Reaction equilibrium", stepTitle: "The equilibrium constant from the chemical potentials",
+      body: "That section starts from the chemical potentials found here and follows them to the composition a reactor can reach." },
   },
 ];
 
