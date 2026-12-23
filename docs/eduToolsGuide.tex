@@ -409,6 +409,8 @@ same value printed by the same function.  \emph{Not built yet:} the augmented vi
 mass-transfer zone) and the schematic view need the profile along the bed at every instant, which the engine does not yet keep for
 $t > 0$; knobs for the feed velocity and the feed fraction, and picking a particle, are not on the page.  Without WebGL2 the
 instruments are printed as a table.
+Two figures drawn from one recorded run per packing complete it: the life of the bed for three materials in beads of one size, and the
+unused length beside the pressure drop for four sizes of one material.
 Theory: Section~\ref{sec:packing-of-a-fixed-bed}.
 \declaredanchor{sec:packing-of-a-fixed-bed}
 
@@ -1241,6 +1243,7 @@ Theory: Section~\ref{sec:steam-cycle-equipment}.
 
 \subsection*{From ideal stages to hardware \quad(\code{tool=stages-to-hardware})}\label{sec:edu-stages-to-hardware}
 A handbook chapter of the distillation family, after the stage models.  One column, the cyclohexane and $n$-heptane splitter of \code{tutorials/steady/distillation/column37\_yanagi\_efficiency\_fullMESH}, is followed through twelve steps, each a decision that turns an equilibrium model into equipment: the flowsheet loop beside the all-stage column solve (a live run); what the stage model is given and never asked (three live copies of the splitter, with and without the hardware blocks); a stage count before any stage is solved (the shortcut column of \code{shortcut03\_c6c7\_34kPa}); a diameter before an efficiency, in design mode and in rating mode; one declared efficiency against one computed for every tray, with the engine's refusal of both; a packed bed's height and diameter in place of trays; the engine varying one declared number to meet a target (\code{column21\_design\_curve\_ethanol\_water}); the pressure drop per theoretical stage of trays, random and structured packing; fast reaction and the Hatta number (\code{packedAbsorber05\_CO2\_NaOH\_reactive}, with the slow regime's own refusal quoted); three absorbers and their solvents, physical and chemical; why a catalogue height of a stage is not a constant; and which film holds the resistance.  Every engine number is a golden row, recorded in \file{gui/src/case/stagesToHardwareTable.json} by \file{bin/curate/c755\_stages\_table.py}; the page's own arithmetic (a margin of diameter, a pressure drop per stage, a product of a height and a count) is marked.  A quiz of nine (keys computed from the rows), four problems with worked solutions, and two concepts with a home: design mode and rating mode (step 4) and physical and chemical absorption (step 10).  Steps 11 and 12 carry three NAMED EMPTY ROWS (the absorption factor, the equivalent height of a stage and the liquid-film share of the resistance) because the engine does not print them; Steps 8 and 10 carry two tables of rules of thumb (trays, random or structured packing against the service; contactor and solvent of an absorber), each rule with book and page, the engine's number where a run supplies it and ``none'' where not; where the books differ both are written, and what no source read supports is shown struck through.
+Two drawings to scale answer what the text leaves to the imagination: the built shell over the diameters that its sections need, beside the one curve of flooding against diameter that rating and design read in opposite directions; and the two packed beds on one ruler, each cut into its transfer units.
 Theory: Section~\ref{sec:stages-to-hardware}.
 \declaredanchor{sec:stages-to-hardware}
 
@@ -1251,6 +1254,7 @@ Theory: Section~\ref{sec:hen-sequential}.
 
 \subsection*{Several local optima, and a bound that closes the gap \quad(\code{tool=global-optimisation})}\label{sec:edu-global-optimisation}
 A handbook chapter of the optimisation family, beside the chapter on optimisation of a flowsheet.  One pooling problem of Choupo's own (two real hydrocarbons, toluene standing for the limited quality) is followed through eight steps: why a quality limit that multiplies the pool's quality by the flow sent on gives several local optima; the two answers the engine certifies from two starts side by side, each certificate a statement about its own point; the starts that end in the active-set programme's sentence and the best of the converged runs; the named carrier stream and its measured effect at three sizes; the McCormick envelope of one product on a box, with the width at the centre halving with the interval; the relaxation of the whole instance as an upper bound of the profit, the engine's runs being the lower bound; branch and bound on the pool quality until the bound meets the better run; and who states what.  The engine's runs are rows of \code{poolingRuns.json}; the bounds are rows of \code{poolingRelaxation.json}, labelled arithmetic of the relaxation and not an engine run, recomputed by a second route in the page's test.  Two typed predictions, a quiz of six and three problems with worked solutions.  The references (McCormick 1976 and Haverly 1978) were checked against Crossref on 2026-12-21; their texts were not read.
+Two flow sheets with band widths to scale show the two answers as blends, one clean pool and one dirty, and the optimum of the relaxation as one pool that sends two qualities at once.
 Theory: Section~\ref{sec:pooling-bilinear}.
 \declaredanchor{sec:pooling-bilinear}
 
@@ -2225,6 +2229,7 @@ the source's own page states it on the date read.  The licence classes fix the f
 record, redistribute a table).  A fitted value is judged on points the fit never saw, against a band declared before the fit from the
 stated uncertainty of the measurements; the engine fits ten measured ethanol--water points (\code{curate02\_vle\_heldout\_ethanol\_water}),
 holds out four, and publishes the deviation, the band and the verdict beside the arithmetic.  A catalogue pair record is read line by line.
+A figure draws the deviation of every point, fitted and held out, over the uncertainty of its measurement and the declared allowance, so that the spread behind the mean is seen.
 Six problems, two of them numerical.
 \declaredanchor{ch:criticals}
 
@@ -2411,7 +2416,9 @@ window) or estimated from the structure of the molecule.  The chapter sets the e
 acetone, ethanol or benzene (\code{props/estimate}) beside the values their cases cite and beside the catalogue's record, derives the
 group-contribution fit by the normal equations, evaluates the Joback relations as the engine does (the acentric factor by the Lee--Kesler
 relation), carries the error of the boiling point into the critical temperature, and states the rule that an estimate enters the catalogue
-by curation, never at run time.  Eight problems, four of them numerical with answers.
+by curation, never at run time.  Two figures give the numbers a length: the acentric factor as the distance of a vapor-pressure curve below
+that of a simple fluid at $T_r=0.7$, and the boiling point of the three molecules as the constant of the method and one length per group
+beside the cited value.  Eight problems, four of them numerical with answers.
 
 \subsection*{Consistency of property data \quad(\code{tool=property-trust})}\label{sec:edu-property-trust}
 The tests a property record can pass or fail with no outside measurement.  A pure component whose record declares both a normal boiling
@@ -2847,7 +2854,8 @@ parents, where the blend moves along a straight line.
 A handbook chapter on the use of a rule of thumb: the number of designs of a problem, $N=\prod_j k_j$; the cost of a heuristic screen,
 $C_1 = Ns+nc$ against $C_0=Nc$, which repays its cost when $s/c<1-n/N$; and the deviation $\delta=(Q_s-Q_h)/Q_s$ of a stated range from a
 simulated value.  The figure is the index of the Process Design Heuristics guide, filtered by title, each row opening the guide at its
-chapter.  The engine computes nothing of this subject; the worked examples are arithmetic on counts and cost ratios.
+chapter.  Two drawings follow the worked examples: the tree of designs with the ones a screen passes, and the cost of three routes as
+lengths of one scale.  The engine computes nothing of this subject; the worked examples are arithmetic on counts and cost ratios.
 
 \subsection*{The Drying family \quad(\code{family=drying})}
 Drying is read as one family of six chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Separations $>$ Drying): \emph{Moisture and heat balances of a dryer} (\code{drying-balance}), \emph{Psychrometrics} (\code{psychro}), \emph{Equilibrium moisture content} (\code{equilibrium-moisture}), \emph{Drying curve (batch dryer)} (\code{drying}), \emph{Selection of dryers} (\code{dryer-selection}) and \emph{Dryer diagnosis} (\code{dryer-diagnosis}); the order is a suggestion, not a lock.  The family opens on the wet solid and its balances (C674,
