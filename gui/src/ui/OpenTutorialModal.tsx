@@ -81,6 +81,14 @@ License
   `runCase` all name the PATH, never the label.  Every sub-class row now
   carries its path (`steady/membranes/`), every search result names its
   folder by path first, and the search matches the path as typed.
+
+  THE BROWSER SHOWS THE TEACHING CASES BY DEFAULT (Vítor, 2026-12-23: the
+  885 cases at once are chaos).  Folders list only `tier tutorial;` and
+  `tier showcase;` cases; one switch, off by default, "Show regression
+  cases", adds the `witness` tier and the untiered ones.  ONE predicate
+  (`shownInBrowser`) does it; a folder it leaves empty is not drawn.  The
+  search and every open-by-name (lessons, deep links) still reach EVERY case
+  -- the switch filters the folders, never the corpus.
 \*---------------------------------------------------------------------------*/
 
 import {
@@ -92,6 +100,7 @@ import {
   Modal,
   ScrollArea,
   Stack,
+  Switch,
   Text,
   TextInput,
 } from "@mantine/core";
@@ -153,11 +162,13 @@ export function OpenTutorialModal(props: OpenTutorialModalProps) {
 
   // Land on the open case's category AND sub-class, so re-opening the dialog
   // shows where you already are.
+  // A regression case's folder may hold no teaching case: then the root.
   const initialCwd: Cwd = useMemo(() => {
+    const land = (c: Cwd): Cwd => currentCases(c, false).length > 0 ? c : { cat: "", sub: null };
     const entry = TUTORIALS.find((e) => e.name === currentName);
-    if (entry) return { cat: entry.category, sub: entry.subclass || null };
+    if (entry) return land({ cat: entry.category, sub: entry.subclass || null });
     for (const g of TUTORIALS_BY_CATEGORY) {
-      if (currentName.startsWith(`${g.category}/`)) return { cat: g.category, sub: null };
+      if (currentName.startsWith(`${g.category}/`)) return land({ cat: g.category, sub: null });
     }
     return { cat: "", sub: null };
   }, [currentName]);
@@ -166,6 +177,7 @@ export function OpenTutorialModal(props: OpenTutorialModalProps) {
   const [selected, setSelected] = useState<string | null>(currentName);
   const [query, setQuery] = useState("");
   const [highlighted, setHighlighted] = useState(0);
+  const [showRegression, setShowRegression] = useState(false);
 
   // Reset when the modal re-opens.
   useEffect(() => {
@@ -230,7 +242,7 @@ export function OpenTutorialModal(props: OpenTutorialModalProps) {
 
   // The rows for the current view.
   const groups = cwd.cat !== "" && cwd.cat !== FIRST_PATH_CWD && cwd.sub === null
-    ? subclassGroupsFor(cwd.cat) : null;
+    ? browsableGroups(cwd.cat, showRegression) : null;
 
   return (
     <Modal
@@ -295,6 +307,21 @@ export function OpenTutorialModal(props: OpenTutorialModalProps) {
           </Text>
         ) : (
           <>
+            <Switch
+              size="xs"
+              label="Show regression cases"
+              checked={showRegression}
+              onChange={(e) => {
+                const on = e.currentTarget.checked;
+                setShowRegression(on);
+                // A folder the switch empties must not stay open.
+                if (!on && cwd.cat !== "" && cwd.cat !== FIRST_PATH_CWD
+                    && currentCases(cwd, false).length === 0) {
+                  setCwd({ cat: "", sub: null });
+                  setSelected(null);
+                }
+              }}
+            />
             <Text size="xs" c="dimmed">
               Browse the bundled tutorials. Click a folder to enter, or
               click <code>..</code> to go up. Each case is a folder; the
@@ -338,10 +365,10 @@ export function OpenTutorialModal(props: OpenTutorialModalProps) {
               )}
 
               {cwd.cat === ""
-                ? renderRoot(setCwd)
+                ? renderRoot(setCwd, showRegression)
               : groups
                   ? renderSubclasses(cwd.cat as Category, groups, setCwd)
-                : renderCases(currentCases(cwd), selected, setSelected, openByName)}
+                : renderCases(currentCases(cwd, showRegression), selected, setSelected, openByName)}
               </>)}
             </Stack>
           </ScrollArea.Autosize>
@@ -420,15 +447,39 @@ export function OpenTutorialModal(props: OpenTutorialModalProps) {
 
 // ---------- view helpers ----------------------------------------------
 
+/** THE one filter of the folder browser: with the switch off, a folder lists
+ *  only the teaching tiers (`tutorial`, `showcase`); with it on, every case.
+ *  Search and open-by-name never pass through here. */
+export function shownInBrowser(e: TutorialEntry, showRegression: boolean): boolean {
+  return showRegression || e.tier === "tutorial" || e.tier === "showcase";
+}
+
+/** The category folders as the browser draws them: filtered, empty dropped. */
+export function browsableCategories(showRegression: boolean)
+  : { category: Category; entries: TutorialEntry[] }[] {
+  return TUTORIALS_BY_CATEGORY
+    .map((g) => ({ category: g.category, entries: g.entries.filter((e) => shownInBrowser(e, showRegression)) }))
+    .filter((g) => g.entries.length > 0);
+}
+
+/** A category's sub-class folders as drawn: filtered, empty dropped; null
+ *  when the category is flat (as subclassGroupsFor). */
+function browsableGroups(cat: Category, showRegression: boolean): SubclassGroup[] | null {
+  const groups = subclassGroupsFor(cat);
+  return groups && groups
+    .map((g) => ({ ...g, entries: g.entries.filter((e) => shownInBrowser(e, showRegression)) }))
+    .filter((g) => g.entries.length > 0);
+}
+
 /** The cases to show when in a flat category (no sub-classes) or a sub-class. */
-function currentCases(cwd: Cwd): TutorialEntry[] {
+function currentCases(cwd: Cwd, showRegression: boolean): TutorialEntry[] {
   if (cwd.cat === FIRST_PATH_CWD) return FIRST_PATH;
-  const cat = TUTORIALS_BY_CATEGORY.find((g) => g.category === cwd.cat);
+  const cat = browsableCategories(showRegression).find((g) => g.category === cwd.cat);
   if (!cat) return [];
   return cwd.sub ? cat.entries.filter((e) => e.subclass === cwd.sub) : cat.entries;
 }
 
-function renderRoot(setCwd: (c: Cwd) => void): React.ReactNode {
+function renderRoot(setCwd: (c: Cwd) => void, showRegression: boolean): React.ReactNode {
   const firstPath = FIRST_PATH.length > 0 ? (
     <NavRow
       key={FIRST_PATH_CWD}
@@ -438,7 +489,7 @@ function renderRoot(setCwd: (c: Cwd) => void): React.ReactNode {
       onClick={() => setCwd({ cat: FIRST_PATH_CWD, sub: null })}
     />
   ) : null;
-  const categories = TUTORIALS_BY_CATEGORY.map((group) => {
+  const categories = browsableCategories(showRegression).map((group) => {
     const allUnsupported =
       group.entries.length > 0
       && group.entries.every((e) => !!e.unsupportedReason);
