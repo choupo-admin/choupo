@@ -47,6 +47,7 @@ import {
 import {
   RUN_LOG_LIMITS, RUN_LOG_OPENING, RUN_LOG_QUIZ, RUN_LOG_STEPS,
 } from "./runLogLesson.js";
+import { PassesFigure, StripFigure } from "./RunLogFigures.js";
 import { useCaseFilesRun } from "../../case/methodRun.js";
 import { filesToCaseFiles } from "../../cases/tutorials.js";
 import { OriginMark } from "./origin.js";
@@ -763,6 +764,16 @@ export function RunLogTool(): JSX.Element {
     </Example>
   );
 
+  const passes = <PassesFigure lines={exRecycle.lines} mark={<OriginMark of={["engine", "page"]} note="the passes and the residuals are the engine's sequence lines of this run; the counts are this chapter's" />} />;
+  const strips = (
+    <StripFigure runs={[
+      { label: "flash01, as shipped", exit: exitCodeOf(exFlash.log), lines: exFlash.lines },
+      { label: "process03, as shipped", exit: exitCodeOf(exRecycle.log), lines: exRecycle.lines },
+      { label: "process03, one iteration", exit: exitCodeOf(exCapped.log), lines: exCapped.lines },
+      { label: "flash01, misspelt model", exit: exitCodeOf(exRefused.log), lines: exRefused.lines },
+    ]} mark={<OriginMark of={["engine", "page"]} note="the lines are the engine's logs of the four runs; the kind each line is filed under is this chapter's classification" />} />
+  );
+
   const blocks: LessonBlock[] = [
     { id: "log", title: RUN_LOG_STEPS[0]!.title,
       pieces: [{ kind: "bench", node: viewer }, { kind: "step", n: 1 },
@@ -777,12 +788,12 @@ export function RunLogTool(): JSX.Element {
         { kind: "bench", node: exVerdictCard }] },
     { id: "recycle", title: RUN_LOG_STEPS[4]!.title,
       pieces: [{ kind: "step", n: 5 }, { kind: "bench", node: showsFor(5) },
-        { kind: "bench", node: exRecycleCard }] },
+        { kind: "bench", node: passes }, { kind: "bench", node: exRecycleCard }] },
     { id: "end", title: RUN_LOG_STEPS[5]!.title,
       pieces: [{ kind: "step", n: 6 }, { kind: "bench", node: showsFor(6) }] },
     { id: "messages", title: RUN_LOG_STEPS[6]!.title,
       pieces: [{ kind: "step", n: 7 }, { kind: "bench", node: showsFor(7) },
-        { kind: "bench", node: exExit }] },
+        { kind: "bench", node: strips }, { kind: "bench", node: exExit }] },
   ];
 
   const doc: LessonDoc = {

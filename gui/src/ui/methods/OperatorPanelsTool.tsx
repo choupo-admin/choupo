@@ -56,6 +56,7 @@ import type { PanelElementReport, PanelReport } from "../../adapters/panelPayloa
 import { KnobNumber, PanelNote } from "./knobPanel.js";
 import { OriginMark, type EngineRun, type OriginKind } from "./origin.js";
 import { PANEL_LIMITS, PANEL_OPENING, PANEL_QUIZ, PANEL_STEPS } from "./operatorPanelsLesson.js";
+import { DelayFigure, FloodFigure } from "./OperatorPanelsFigures.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 //  The drawing primitives are SHARED with the Panel workspace (ui/panelWidgets.tsx):
 //  one bar with its limits, one trend, one lamp, one alarm colour.
@@ -645,6 +646,11 @@ export function OperatorPanelsTool(): JSX.Element {
     </Example>
   );
 
+  const flood = nv.report && main.report && main.traj ? (
+    <FloodFigure naive={nv.report} worked={main.report} tEnd={main.traj.t[main.traj.t.length - 1]!} window={600} story={v.label}
+      mark={mark("the window that holds the most onsets is found by the chapter", naiveEngine)} />
+  ) : pending;
+
   // ---- section 7: growth -------------------------------------------------------------------
   const growthCard = (
     <Panel title="Three stages of one panel, on the rectifier-set-too-high run" origin={["engine", "page"]}
@@ -725,8 +731,8 @@ export function OperatorPanelsTool(): JSX.Element {
     section("operator-tasks", 2, bench(mapping), bench(example2)),
     section("display-of-a-value", 3, bench(forms), bench(example3)),
     section("display-levels", 4, bench(levels), bench(example4)),
-    section("alarm-limits", 5, bench(limitCard), bench(example5)),
-    section("alarm-rate", 6, bench(rateCard), bench(example6)),
+    section("alarm-limits", 5, bench(<DelayFigure mark={<OriginMark of="page" arithmetic="the rule of this section applied to a curve drawn for the scheme" />} />), bench(limitCard), bench(example5)),
+    section("alarm-rate", 6, bench(rateCard), bench(flood), bench(example6)),
     section("panel-growth", 7, bench(growthCard), bench(example7)),
     section("panel-audit", 8, bench(auditCard)),
   ];
