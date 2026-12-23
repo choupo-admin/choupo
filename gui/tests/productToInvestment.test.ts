@@ -47,7 +47,7 @@ import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { CURRICULUM_TREE } from "../src/ui/methods/curriculumTree.js";
-import { P2I_THEORY_LABEL, ProductToInvestmentTool, g6, m6, p2iBlocks, problemSolutions } from "../src/ui/methods/ProductToInvestmentTool.js";
+import { P2I_THEORY_LABEL, ProductToInvestmentTool, g4, m4, p2iBlocks, problemSolutions } from "../src/ui/methods/ProductToInvestmentTool.js";
 import { P2I_LIMITS, P2I_OPENING, P2I_PROBLEMS, P2I_STEPS, P2I_VARIANTS } from "../src/ui/methods/productToInvestmentLesson.js";
 import {
   FEED, OTHER, P2I_CASE, PRODUCT, annualKg, capitalOverRaw, levels, logSentences, massGap, npvWithoutCredit, plant,
@@ -222,23 +222,23 @@ describe("(e) one quantity, one value", () => {
   const h = text(draw(RUN));
   const p = plant(RUN)!;
   it("the economic potential is printed in the opening, in its card and as the page's own difference by the same number", () => {
-    expect(h.split(m6(p.potential)).length - 1).toBeGreaterThanOrEqual(3);
-    expect(m6(potentialFromParts(p))).toBe(m6(p.potential));
+    expect(h.split(m4(p.potential)).length - 1).toBeGreaterThanOrEqual(3);
+    expect(m4(potentialFromParts(p))).toBe(m4(p.potential));
   });
   it("the raw-material bill is printed in the opening, in the card and in the level table, and the bill formed again prints the same", () => {
-    expect(h.split(m6(p.rawMaterials)).length - 1).toBeGreaterThanOrEqual(4);
-    expect(m6(rawMaterialBill(p))).toBe(m6(p.rawMaterials));
+    expect(h.split(m4(p.rawMaterials)).length - 1).toBeGreaterThanOrEqual(4);
+    expect(m4(rawMaterialBill(p))).toBe(m4(p.rawMaterials));
   });
   it("the revenue formed from the product prints as the engine's", () => {
-    expect(m6(productRevenue(p))).toBe(m6(p.revenue));
+    expect(m4(productRevenue(p))).toBe(m4(p.revenue));
   });
   it("the annual production is printed in the opening and in the first card by the same number", () => {
-    const kt = g6(annualKg(p, p.productKgS) / 1e6);
+    const kt = g4(annualKg(p, p.productKgS) / 1e6);
     expect(h.split(kt).length - 1).toBeGreaterThanOrEqual(2);
   });
   it("the total capital and the cost of manufacture are printed in the capital card and not elsewhere with another value", () => {
-    expect(h).toContain(m6(p.totalCapital));
-    expect(h).toContain(m6(p.operating));
+    expect(h).toContain(m4(p.totalCapital));
+    expect(h).toContain(m4(p.operating));
   });
 });
 

@@ -52,9 +52,9 @@ export const P2I_THEORY_LABEL = "sec:product-to-investment";
 
 const sig = (n: number) => (v: number | null | undefined): string =>
   typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "\u2014";
-export const g3 = sig(3), g4 = sig(4), g6 = sig(6);
-/** Million EUR of an amount in EUR, six significant digits: the one form every money figure of the page takes. */
-export const m6 = (v: number | null | undefined): string => (typeof v === "number" && Number.isFinite(v) ? g6(v / 1e6) : "\u2014");
+export const g3 = sig(3), g4 = sig(4);
+/** Million EUR of an amount in EUR, four significant digits: the one form every money figure of the page takes. */
+export const m4 = (v: number | null | undefined): string => (typeof v === "number" && Number.isFinite(v) ? g4(v / 1e6) : "\u2014");
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 
@@ -100,14 +100,14 @@ function ProductCard({ p, log, busy }: { p: Plant | null; log: ReturnType<typeof
   return (
     <Frame id="product" title="Example 1. The streams and the hours of the plant (engine run)" busy={busy}
       arithmetic="hours over the hours of a year; a flow times 3600 times the hours; the feed less the two streams that leave">
-      <Row what={`mass flow of the feed (${FEED})`} value={g6(p?.feedKgS)} unit="kg/s" by="engine" />
-      <Row what={`mass flow of the priced product (${PRODUCT})`} value={g6(p?.productKgS)} unit="kg/s" by="engine" />
-      <Row what={`mass flow of the stream with no price (${OTHER})`} value={g6(p?.otherKgS)} unit="kg/s" by="engine" />
+      <Row what={`mass flow of the feed (${FEED})`} value={g4(p?.feedKgS)} unit="kg/s" by="engine" />
+      <Row what={`mass flow of the priced product (${PRODUCT})`} value={g4(p?.productKgS)} unit="kg/s" by="engine" />
+      <Row what={`mass flow of the stream with no price (${OTHER})`} value={g4(p?.otherKgS)} unit="kg/s" by="engine" />
       <Row what="feed less the two streams that leave" value={p ? massGap(p).toExponential(1) : "\u2014"} unit="kg/s" by="page" />
-      <Row what="hours on stream in a year" value={g6(p?.hours)} unit="h" by="engine" />
-      <Row what="stream factor" value={g6(p ? streamFactor(p) : null)} unit="-" by="page" />
-      <Row what="annual production of the priced product" value={g6(p ? annualKg(p, p.productKgS) / 1e6 : null)} unit="kt per year" by="page" />
-      <Row what="annual feed" value={g6(p ? annualKg(p, p.feedKgS) / 1e6 : null)} unit="kt per year" by="page" />
+      <Row what="hours on stream in a year" value={g4(p?.hours)} unit="h" by="engine" />
+      <Row what="stream factor" value={g4(p ? streamFactor(p) : null)} unit="-" by="page" />
+      <Row what="annual production of the priced product" value={g4(p ? annualKg(p, p.productKgS) / 1e6 : null)} unit="kt per year" by="page" />
+      <Row what="annual feed" value={g4(p ? annualKg(p, p.feedKgS) / 1e6 : null)} unit="kt per year" by="page" />
       <Quote line={log.hours} id="hours" />
     </Frame>
   );
@@ -117,18 +117,18 @@ function PotentialCard({ p, log, busy }: { p: Plant | null; log: ReturnType<type
   return (
     <Frame id="potential" title="Example 2. The economic potential before any equipment (engine run)" busy={busy}
       arithmetic="the flow times the price times the hours; the revenue less the raw-material bill; the mass of product per mass of feed; the ratio of the two prices">
-      <Row what={`price of the feed (${FEED}), ${p?.prices[FEED]?.kind ?? ""}`} value={g6(p?.prices[FEED]?.price)} unit="EUR/kg" by="engine" />
-      <Row what={`price of the product (${PRODUCT}), ${p?.prices[PRODUCT]?.kind ?? ""}`} value={g6(p?.prices[PRODUCT]?.price)} unit="EUR/kg" by="engine" />
-      <Row what="revenue" value={m6(p?.revenue)} unit="million EUR per year" by="engine" />
-      <Row what="revenue formed from the product flow, its price and the hours" value={m6(p ? productRevenue(p) : null)} unit="million EUR per year" by="page" />
-      <Row what="cost of raw materials" value={m6(p?.rawMaterials)} unit="million EUR per year" by="engine" />
-      <Row what="cost of raw materials formed from the feed flow, its price and the hours" value={m6(p ? rawMaterialBill(p) : null)} unit="million EUR per year" by="page" />
-      <Row what="economic potential, revenue less raw materials" value={m6(p?.potential)} unit="million EUR per year" by="engine" />
-      <Row what="revenue less raw materials, formed by the page" value={m6(p ? potentialFromParts(p) : null)} unit="million EUR per year" by="page" />
-      <Row what="potential after the utility bill" value={m6(p?.potentialUtilities)} unit="million EUR per year" by="engine" />
-      <Row what="mass of priced product per mass of feed" value={g6(p ? pricedYield(p) : null)} unit="-" by="page" />
-      <Row what="price of the feed over the price of the product (the yield at which the potential is zero)" value={g6(p ? thresholdYield(p) : null)} unit="-" by="page" />
-      <Row what="fraction of the mass leaving the boundary that carries a price" value={g6(p ? pricedFraction(p) : null)} unit="-" by="page" />
+      <Row what={`price of the feed (${FEED}), ${p?.prices[FEED]?.kind ?? ""}`} value={g4(p?.prices[FEED]?.price)} unit="EUR/kg" by="engine" />
+      <Row what={`price of the product (${PRODUCT}), ${p?.prices[PRODUCT]?.kind ?? ""}`} value={g4(p?.prices[PRODUCT]?.price)} unit="EUR/kg" by="engine" />
+      <Row what="revenue" value={m4(p?.revenue)} unit="million EUR per year" by="engine" />
+      <Row what="revenue formed from the product flow, its price and the hours" value={m4(p ? productRevenue(p) : null)} unit="million EUR per year" by="page" />
+      <Row what="cost of raw materials" value={m4(p?.rawMaterials)} unit="million EUR per year" by="engine" />
+      <Row what="cost of raw materials formed from the feed flow, its price and the hours" value={m4(p ? rawMaterialBill(p) : null)} unit="million EUR per year" by="page" />
+      <Row what="economic potential, revenue less raw materials" value={m4(p?.potential)} unit="million EUR per year" by="engine" />
+      <Row what="revenue less raw materials, formed by the page" value={m4(p ? potentialFromParts(p) : null)} unit="million EUR per year" by="page" />
+      <Row what="potential after the utility bill" value={m4(p?.potentialUtilities)} unit="million EUR per year" by="engine" />
+      <Row what="mass of priced product per mass of feed" value={g4(p ? pricedYield(p) : null)} unit="-" by="page" />
+      <Row what="price of the feed over the price of the product (the yield at which the potential is zero)" value={g4(p ? thresholdYield(p) : null)} unit="-" by="page" />
+      <Row what="fraction of the mass leaving the boundary that carries a price" value={g4(p ? pricedFraction(p) : null)} unit="-" by="page" />
       <Quote line={log.potential} id="potential" />
       <Quote line={log.potentialUtilities} id="potential-utilities" />
     </Frame>
@@ -140,7 +140,7 @@ function HierarchyCard({ p, busy }: { p: Plant | null; busy: boolean }): JSX.Ele
     <Frame id="levels" title="Example 3. The annual money at each level of the hierarchy, largest first (engine run)" busy={busy}
       arithmetic="the fixed capital over the project life; each amount over the raw-material bill; the total capital over the raw-material bill">
       {(p ? levels(p) : []).flatMap((l) => [
-        <Row key={`${l.id}a`} what={l.label} value={m6(l.perYear)} unit="million EUR per year" by={l.from} />,
+        <Row key={`${l.id}a`} what={l.label} value={m4(l.perYear)} unit="million EUR per year" by={l.from} />,
         <Row key={`${l.id}s`} what={`${l.label}, over the raw-material bill`} value={g4(p ? shareOfRaw(p, l.perYear) : null)} unit="-" by="page" />,
       ])}
       <Row what="total capital investment over one year of raw materials" value={g4(p ? capitalOverRaw(p) : null)} unit="-" by="page" />
@@ -152,11 +152,11 @@ function CapitalCard({ p, busy }: { p: Plant | null; busy: boolean }): JSX.Eleme
   return (
     <Frame id="capital" title="Example 4. What is bought once and what is paid every year (engine run)" busy={busy}
       arithmetic="the annual cost of manufacture over the total capital investment">
-      <Row what="fixed capital investment" value={m6(p?.fixedCapital)} unit="million EUR" by="engine" />
-      <Row what="working capital" value={m6(p?.workingCapital)} unit="million EUR" by="engine" />
-      <Row what="total capital investment" value={m6(p?.totalCapital)} unit="million EUR" by="engine" />
-      <Row what="cost of manufacture, without depreciation" value={m6(p?.operating)} unit="million EUR per year" by="engine" />
-      <Row what="annual cost of manufacture as a multiple of the total capital" value={g6(p ? theta(p) : null)} unit="-" by="page" />
+      <Row what="fixed capital investment" value={m4(p?.fixedCapital)} unit="million EUR" by="engine" />
+      <Row what="working capital" value={m4(p?.workingCapital)} unit="million EUR" by="engine" />
+      <Row what="total capital investment" value={m4(p?.totalCapital)} unit="million EUR" by="engine" />
+      <Row what="cost of manufacture, without depreciation" value={m4(p?.operating)} unit="million EUR per year" by="engine" />
+      <Row what="annual cost of manufacture as a multiple of the total capital" value={g4(p ? theta(p) : null)} unit="-" by="page" />
       <Row what="class of the estimate, accuracy band" value={p ? `${p.estimateClass}, ${p.accLo} % to +${p.accHi} %` : "\u2014"} unit="-" by="engine" />
     </Frame>
   );
@@ -166,14 +166,14 @@ function VerdictCard({ p, log, busy }: { p: Plant | null; log: ReturnType<typeof
   return (
     <Frame id="verdict" title="Example 5. The investment decision of the plant (engine run)" busy={busy}
       arithmetic="the net present value less the part of it that comes from the credit on the loss years">
-      <Row what="net present value" value={m6(p?.npv)} unit="million EUR" by="engine" />
+      <Row what="net present value" value={m4(p?.npv)} unit="million EUR" by="engine" />
       <Row what="discount rate" value={g4(p?.discountRate)} unit="-" by="engine" />
       <Row what="project life" value={g4(p?.projectLife)} unit="year" by="engine" />
-      <Row what="internal rate of return" value={p ? (p.irr === null ? "none" : g6(p.irr)) : "\u2014"} unit="-" by="engine" />
+      <Row what="internal rate of return" value={p ? (p.irr === null ? "none" : g4(p.irr)) : "\u2014"} unit="-" by="engine" />
       <Row what="discounted payback" value={p ? (p.discountedPayback === null ? "never within the life" : g4(p.discountedPayback)) : "\u2014"} unit="year" by="engine" />
       <Row what="loss years" value={g4(p?.lossYears)} unit="year" by="engine" />
-      <Row what="part of the net present value that is the credit on the loss years" value={m6(p?.creditNpv)} unit="million EUR" by="engine" />
-      <Row what="net present value without that credit" value={m6(p ? npvWithoutCredit(p) : null)} unit="million EUR" by="page" />
+      <Row what="part of the net present value that is the credit on the loss years" value={m4(p?.creditNpv)} unit="million EUR" by="engine" />
+      <Row what="net present value without that credit" value={m4(p ? npvWithoutCredit(p) : null)} unit="million EUR" by="page" />
       <Quote line={log.irr} id="irr" />
       <Quote line={log.lossCredit} id="loss-credit" />
     </Frame>
@@ -303,8 +303,8 @@ export function ProductToInvestmentTool({ results }: { results?: P2IRuns } = {})
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
-          The plant read here sells {g6(p ? annualKg(p, p.productKgS) / 1e6 : null)} kt of product a year for {m6(p?.revenue)} million EUR and
-          buys raw materials for {m6(p?.rawMaterials)} million EUR: an economic potential of {m6(p?.potential)} million EUR per year,
+          The plant read here sells {g4(p ? annualKg(p, p.productKgS) / 1e6 : null)} kt of product a year for {m4(p?.revenue)} million EUR and
+          buys raw materials for {m4(p?.rawMaterials)} million EUR: an economic potential of {m4(p?.potential)} million EUR per year,
           fixed before any equipment is chosen.
         </Text>
         <OriginMark of="engine" run={liveRun(P2I_CASE, busy, `open:${p?.potential ?? "-"}`)} />
