@@ -64,6 +64,8 @@ License
 
 namespace Choupo {
 
+struct DedicatedFormulation;
+
 class ElectrolyteModel
 {
 public:
@@ -193,6 +195,19 @@ public:
     // aqueousSaltEnthalpy(0, T) IMPLIES (cp_eff = d h°/dT), so h° and s° are
     // Gibbs-Helmholtz consistent by construction.
     virtual scalar standardSaltEntropy(scalar T) const { (void)T; return 0.0; }
+
+    // ---- C776 S3, 2026-12-23: a DEDICATED formulation of the exact set
+    //      (DedicatedFormulation.H), found at package build, answers this
+    //      model's water activity and the salt's enthalpy and entropy.  Added
+    //      at the END of the class so no line a lesson cites above moved. ----
+
+    // The formulation this model answers from; nullptr for a general model.
+    virtual const DedicatedFormulation* dedicated() const { return nullptr; }
+    // Phi_S(T, m) + B_s [J/(mol salt K)]: the salt's apparent molar entropy on
+    // the engine's datum, so that a liquid of n_w water and n_s salt has
+    // S = n_w s_w(T) + n_s dedicatedSaltEntropy(m, T) (aqueous caloric door).
+    virtual scalar dedicatedSaltEntropy(scalar molality, scalar T) const
+    { (void)molality; (void)T; return 0.0; }
 };
 
 } // namespace Choupo

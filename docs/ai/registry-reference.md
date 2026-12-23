@@ -7,21 +7,21 @@
 
 LOOK UP, never read end to end, and open only the part that holds the name.  Prose, reasons and worked examples: [`unit-ops.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/unit-ops.md); every description: [`schemas-reference.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/schemas-reference.md); components: [`components.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/components.md).  The key-line legend is at the head of each part.
 
-Registered names: 63 steady units, 9 batch vessels, 4 time-integrated units, 66 property operations.
+Registered names: 63 steady units, 9 batch vessels, 4 time-integrated units, 67 property operations.
 
 ## Parts: the file that holds each steady unit and each props operation
 
 - [`registry-reference-units-a-h.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-a-h.md): Steady units, 27 entries, `absorber` to `hydrocyclone`
 - [`registry-reference-units-i-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-units-i-v.md): Steady units, 27 entries, `ionExchanger` to `valve`
-- [`registry-reference-props-a-f.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-a-f.md): Property operations, 20 entries, `activityCoefficients` to `freezePath`
-- [`registry-reference-props-f-p.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-f-p.md): Property operations, 22 entries, `freezingPoint` to `polarisationIndex`
-- [`registry-reference-props-p-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-p-v.md): Property operations, 24 entries, `poreTransport` to `vleConsistency`
+- [`registry-reference-props-a-f.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-a-f.md): Property operations, 21 entries, `activityCoefficients` to `freezingPoint`
+- [`registry-reference-props-f-p.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-f-p.md): Property operations, 21 entries, `frictionBench` to `polarisationIndex`
+- [`registry-reference-props-p-v.md`](https://github.com/choupo-admin/choupo/blob/main/docs/ai/registry-reference-props-p-v.md): Property operations, 25 entries, `poreTransport` to `vleConsistency`
 
 ## Registries (the `model` / `type` words each factory accepts)
 
 ```
 ActivityModel <thermo/activityCoefficient/ActivityModel>: ideal NRTL Wilson UNIFAC UNIFACDortmund UNIQUAC cosmoSAC
-AqueousActivity <thermo/electrolyte/AqueousActivity>: davies pitzerHMW edwardsPitzer bromley meissner eNRTL/Austgen1989 eNRTL/Hessen2010 eNRTL/Zhang2011
+AqueousActivity <thermo/electrolyte/AqueousActivity>: davies pitzerHMW edwardsPitzer eNRTL/Austgen1989 eNRTL/Hessen2010 eNRTL/Zhang2011
 AqueousVolumetricModel <thermo/electrolyte/AqueousVolumetric>: diluteVolume standardStateVolumes
 Atomizer <unitOperations/heatTransfer/atomizer/Atomizer>: rotary wheel pressureNozzle pressureSwirl
 BedDispersionCorrelation <unitOperations/batch/BedTransportCorrelations>: WakaoFunazkri EdwardsRichardson ChungWen Gunn
@@ -34,7 +34,7 @@ Controller <control/Controller>: PID Schedule Signal
 CostingModel <postProcessing/costing/CostingModel>: Turton
 CubicMixingRule <thermo/equationOfState/CubicMixingRule>: vanDerWaalsOneFluid
 CycloneModel <unitOperations/separation/cycloneModel/CycloneModel>: Lapple LeithLicht IoziaLeith Barth Muschelknautz
-DensityMethod <thermo/liquidProperty/DensityMethod>: recordVolume pureFluid referenceEquation massWithoutVolume ionVolume idealMixing solutionLaw measured
+DensityMethod <thermo/liquidProperty/DensityMethod>: recordVolume pureFluid referenceEquation massWithoutVolume ionVolume idealMixing solutionLaw dedicatedFormulation measured
 DiffusivityModel <thermo/transport/DiffusivityModel>: Fuller fuller
 EquationOfState <thermo/equationOfState/EquationOfState>: idealGas SRK PR PengRobinson PCSAFT LeeKeslerPloecker
 EquipmentSize <postProcessing/sizing/EquipmentSize>: stirredTank shellTubeHX evaporator crystalliser sprayDryer cyclone compressor pressureExchanger vessel distillationColumn pfr reliefValve converterShell ratedMachine membraneBank pipeHeader
@@ -225,6 +225,6 @@ eta* n >=0 <=1
 - Registered with no schema: `batchAdsorber`, `batchCrystalliser`, `batchReactor`, `batchStill`, `fixedBedAdsorber`.
 - Schema with no registered type: none.
 - Registries whose names the scanner cannot read: none (they register by another form; read the class).
-- Word keys: 164 of the 477 string keys carry their complete list of words in braces; for the others the words are in the key's description in `schemas-reference.md` or in the unit's source.
+- Word keys: 162 of the 476 string keys carry their complete list of words in braces; for the others the words are in the key's description in `schemas-reference.md` or in the unit's source.
 - Which unit reads which sub-model registry above, and `model` words a unit tests by string comparison, are in no registry or schema: read `unit-ops.md` or the unit's source.
 - Refusals and degrees of freedom: the generated acceptance regions of `unit-ops.md` and the packs.

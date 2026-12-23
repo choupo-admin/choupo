@@ -89,6 +89,7 @@ License
 #include "ScalingScan.H"
 #include "Speciate.H"
 #include "SteamTables.H"
+#include "SaltSolutionTables.H"
 #include "ReferenceEoSOp.H"
 #include "ThielePellet.H"
 #include "ReactiveFilmBench.H"
@@ -243,7 +244,7 @@ void PropertyOperation::registerBuiltins()
     reg("phaseSplitScan", []{ return std::make_unique<PhaseSplitScan>(); });
     reg("psychrometricChart", []{ return std::make_unique<PsychrometricChart>(); });
     reg("pitzerActivity", []{ return std::make_unique<PitzerActivity>(); });
-    //  Any per-ion aqueous activity model (davies, pitzerHMW, bromley, ...)
+    //  Any per-ion aqueous activity model (davies, pitzerHMW, ...)
     //  as gamma(+-), phi, a_w curves through the speciation kernel's interface.
     reg("ionActivity", []{ return std::make_unique<AqueousIonActivity>(); });
     //  The ice witness: the freezing-point curve solved THROUGH SolidPhase,
@@ -274,6 +275,10 @@ void PropertyOperation::registerBuiltins()
     reg("speciate",       []{ return std::make_unique<Speciate>();       });
     reg("exchange",       []{ return std::make_unique<Exchange>();       });
     reg("steamTables",    []{ return std::make_unique<SteamTables>();    });
+    //  An aqueous salt solution from a Patek-Klomfar formulation record
+    //  (LiBr-water, Int. J. Refrig. 29 (2006) 566): p, rho, cp, h, s and the
+    //  margin to the measured crystallisation line (C776 M3).
+    reg("saltSolutionTables", []{ return std::make_unique<SaltSolutionTables>(); });
     reg("referenceEoS",   []{ return std::make_unique<ReferenceEoSOp>(); });
     reg("scalingScan",    []{ return std::make_unique<ScalingScan>();    });
     reg("fitParameters",  []{ return std::make_unique<FitParameters>();  });

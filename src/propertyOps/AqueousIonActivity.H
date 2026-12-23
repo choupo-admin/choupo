@@ -32,7 +32,7 @@ Class
 Description
     gamma(+-)(m), osmotic coefficient phi(m) and water activity a_w(m) of ONE
     fully dissociated salt, by ANY per-ion aqueous activity model of the
-    registry (`davies`, `pitzerHMW`, `edwardsPitzer`, `bromley`), through the
+    registry (`davies`, `pitzerHMW`, `edwardsPitzer`), through the
     SAME AqueousActivity::evaluate the speciation kernel calls -- the curve a
     student sees here is the surface a flowsheet will use.  (pitzerActivity is
     the Pitzer SINGLE-SALT kernel with the L_phi enthalpy curves; this one
@@ -41,19 +41,19 @@ Description
         {
             name      gamma_nacl;
             type      ionActivity;
-            model     bromley;               // registry name of the model
+            model     pitzerHMW;             // registry name of the model
             cation    Na;   anion Cl;
             temperature 298.15;              // K, optional
             molality  { from 0.1; to 6.0; n 60; }
             validation { dataset "constant/experiments/hamer_wu_1972.dat";
                          series nacl; }      // optional; gamma / phi rows
-            output    { file bromley_nacl.csv; }
+            output    { file pitzer_nacl.csv; }
         }
 
     CSV columns: m, gamma_pm, phi, a_w.  Diagnostics: gamma_pm_1m, gamma_pm_3m,
     phi_1m, aw_1m, gamma_AAD_pct / phi_AAD_pct (+ counts) when a dataset is
-    given, and for `model bromley` the self-test deviations dev_bromley_eq4,
-    dev_bromley_eq5, dev_bromley_gibbsDuhem (Bromley::verify).
+    given.  A retired model name is refused by AqueousActivity::New
+    (retiredActivityModelRefusal), never replaced.
 \*---------------------------------------------------------------------------*/
 
 #pragma once

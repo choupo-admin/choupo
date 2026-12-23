@@ -1,0 +1,22 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  solverDict  --  the recycle plan.  ONE tear, the weak solution leaving the
+  absorber: every loop of the machine (the solution loop and the refrigerant
+  loop) passes through the absorber, so cutting its outlet opens both.  The
+  absorber fixes the outlet temperature and the loop returns every kilogram
+  it took, so the tear is a fixed point after one pass.
+\*---------------------------------------------------------------------------*/
+
+tearStreams         ( weakLP );
+recycleSolver       Wegstein;
+recycleWegsteinQmin 0.0;
+recycleWegsteinQmax 0.0;
+recycleTol          1e-6;
+recycleMaxIter      40;

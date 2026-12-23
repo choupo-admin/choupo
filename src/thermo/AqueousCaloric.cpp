@@ -26,6 +26,7 @@
 #include "thermo/ThermoPackage.H"
 #include "thermo/electrolyte/AqueousActivity.H"
 #include "thermo/electrolyte/ElectrolyteModel.H"
+#include "thermo/electrolyte/PatekLiBr.H"   // B_s named in the dedicated announcement (C776 S3)
 #include "thermo/electrolyte/ReactiveVLE.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/electrolyte/SpeciationSolver.H"
@@ -262,18 +263,6 @@ TruePieces truePieces(const ThermoPackage& pkg, scalar T, const sVector& x)
     //  ln gamma_j and phi from the solver's OWN activity object, one evaluate
     //  at the solved state.  M_w is the package's (the kgw the molalities
     //  were formed on), so n_w ln a_w is the Gibbs-Duhem partner.
-    if (cfg.activityModel == "meissner")
-    {
-        p.refusalCode = Refusal::noLnGammaAccessor;
-        p.refusal = "the aqueous activity model 'meissner' is refused by name: its"
-            " per-ion gammas (eq. 5.28) and its water activity (eq. 5.31 in a"
-            " mixture) are two separate correlations, not one excess-Gibbs"
-            " surface, and its q(T) rule has the wrong sign of d ln gamma/dT for"
-            " NaCl, KCl, KBr, NaBr, BaCl2 and NaOH (Cisternas & Galleguillos"
-            " 1989), so an enthalpy or entropy derived from it would be wrong;"
-            " use pitzerHMW or bromley";
-        return p;
-    }
     const auto lg = lnGammaAndPhi(solver.activity(), st, T, cfg.solventMW);
     if (!lg)
     {
@@ -436,10 +425,6 @@ AqueousState evaluateMultiSpecies(const ThermoPackage& pkg, scalar T, const sVec
             " own activity object)",
         "H: the package's (ion rungs + heat of the aqueous reactions); no heat of"
             " dilution in it (printed as omittedL, not added)" };
-    if (model == "bromley")
-        st.sources.push_back("omittedL (heat of dilution, bromley): from a"
-            " temperature CORRELATION of activity (Bromley eq. 33, Meissner-"
-            "Kusik-Tester), not calorimetry: its sign is not reliable");
 
     //  Announced once per run, and again whenever a liquid's worst affinity
     //  is above the tolerance: G is then not at the minimum the solver claims.
@@ -459,12 +444,6 @@ AqueousState evaluateMultiSpecies(const ThermoPackage& pkg, scalar T, const sVec
                   << p.nReactions << " formations, max |A/RT| " << p.maxAffinity
                   << ", true-basis charge " << p.charge
                   << ") (docs: sec:aqueous-caloric-speciated)\n";
-    if (first && model == "bromley")
-        std::cerr << "[thermo] S_liquid (bromley): the heat of dilution is NOT in H"
-                     " (omittedL, the Gibbs-Helmholtz residual of the solution part);"
-                     " bromley's temperature slope is a CORRELATION of activity data"
-                     " (Bromley eq. 33, Meissner-Kusik-Tester), not calorimetry: the"
-                     " sign of omittedL is not reliable\n";
     if (p.maxAffinity > affinityTolerance)
     {
         std::ostringstream o;
@@ -582,6 +561,58 @@ reactionAffinities(const electrolyte::SpeciationResult& res,
     return out;
 }
 
+namespace {
+//  C776 S3: the liquid of a package whose electrolyte model answers from a
+//  DEDICATED formulation of the exact set (DedicatedFormulation.H).  The
+//  formulation's own entropy, on the engine datum:
+//      S = n_w s_w(T) + n_s [Phi_S(T, m) + B_s],
+//  s_w the engine's pure liquid water (the leg the molecular loop of
+//  S_liquid_formation reads), Phi_S + B_s from the formulation; H is READ
+//  from H_liquid_formation (n_w h_w + n_s [Phi_H + B_h]); G = H - T S.  No
+//  ideal-mixing term is added: the formulation's s(T, x) is the solution's
+//  whole entropy, mixing included.
+AqueousState evaluateDedicated(const ThermoPackage& pkg, scalar T, const sVector& x)
+{
+    AqueousState st;
+    const ElectrolyteModel& el = pkg.electrolyte();
+    const std::size_t is = el.soluteIndex(), iw = el.solventIndex();
+    const Component& w = pkg.components()[iw];
+    const scalar m = x[is] / (x[iw] * w.MW() * 1.0e-3);
+    const scalar hWater = pkg.speciesPhaseEnthalpy(iw, T, constant::Pref, "liquid",
+                              ThermoPackage::ReferenceContext::StandardPhase);
+    const scalar sWater = w.s_formation(T, "liquid");
+    const scalar sSalt  = el.dedicatedSaltEntropy(m, T);
+    const scalar hSalt  = el.aqueousSaltEnthalpy(m, T);
+    st.H = pkg.H_liquid_formation(T, x);                   // READ, never recomputed
+    st.S = x[iw] * sWater + x[is] * sSalt;
+    st.G = st.H - T * st.S;
+    st.priced = true;
+    st.terms.solventS  = x[iw] * sWater;
+    st.terms.standardH = x[is] * hSalt;
+    st.terms.standardS = x[is] * sSalt;
+    st.terms.relativeH = st.H - x[iw] * hWater - x[is] * hSalt;
+    const DedicatedFormulation& d = *el.dedicated();
+    st.sources = {
+        "water: pure-liquid leg of its record (h and s on the elements datum)",
+        "salt '" + el.soluteName() + "': Phi_H + B_h and Phi_S + B_s of the dedicated"
+            " formulation " + d.model + " (" + d.citation + "), engine datum",
+        "a_w: " + d.model + " Eq. (1), p(T,x)/p_s(T) (the surface the flash used)" };
+    static std::mutex announceMutex;
+    static std::set<std::string> announced;
+    bool first = false;
+    {
+        std::lock_guard<std::mutex> lock(announceMutex);
+        first = announced.insert(el.soluteName()).second;
+    }
+    if (first)
+        std::cerr << "[thermo] S_liquid(" << el.soluteName() << "): dedicated formulation "
+                  << d.model << ", S = n_w s_w(T) + n_s [Phi_S(T,m) + B_s], B_s = "
+                  << d.patekLiBr->Bs() << " J/(mol K); s_w the engine's liquid water"
+                     " (docs: sec:dedicated-formulation)\n";
+    return st;
+}
+} // namespace
+
 Refusal classify(const ThermoPackage& pkg, const sVector& x, std::string* why)
 {
     const auto& comps = pkg.components();
@@ -595,6 +626,9 @@ Refusal classify(const ThermoPackage& pkg, const sVector& x, std::string* why)
     if (pkg.hasElectrolyte())
     {
         const ElectrolyteModel& el = pkg.electrolyte();
+        //  C776 S3: a dedicated formulation prices S itself (evaluate); the
+        //  set is exact, so no co-solute can be present.
+        if (el.dedicated()) return Refusal::none;
         if (!el.hasLnGammaAccessor())
             return refuseWith(Refusal::noLnGammaAccessor, "the " + el.modelName()
                 + " model has no ln-gamma accessor on ONE excess-Gibbs surface (its"
@@ -712,6 +746,7 @@ AqueousState evaluate(const ThermoPackage& pkg, scalar T, scalar P, const sVecto
 
     const ElectrolyteModel& el = pkg.electrolyte();
     const std::size_t is = el.soluteIndex(), iw = el.solventIndex();
+    if (el.dedicated()) return evaluateDedicated(pkg, T, x);
     const SaltPieces p = saltPieces(pkg, T, x);
     st.H = pkg.H_liquid_formation(T, x);                   // READ, never recomputed
     st.G = gibbs(p.sol, T);

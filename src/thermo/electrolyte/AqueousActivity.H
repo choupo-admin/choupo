@@ -267,7 +267,7 @@ public:
     //  it in IonState::waterRatio, and it iterates the pass until the frozen
     //  gammas themselves have converged (the gammas then depend on the
     //  composition through x_w,true, not on I and a_w alone).  Default false:
-    //  davies, pitzerHMW, bromley, ... stay byte-identical.
+    //  davies, pitzerHMW, ... stay byte-identical.
     virtual bool wantsTrueWater() const { return false; }
 
     //  THE COMPOSITION WINDOW a parameter SET was regressed on (design note
@@ -302,6 +302,17 @@ public:
 private:
     static std::map<std::string, Factory>& registry();
 };
+
+//  RETIRED MODELS (owner's decision, 2026-12-23).  The per-ion models
+//  `bromley` and `meissner` were removed from the engine: measured on the
+//  same NaCl data against Pitzer and eNRTL they err several times more in
+//  the osmotic coefficient and in the heat of dilution, and neither is an
+//  excess-Gibbs function from which a heat of mixing and a heat capacity
+//  follow.  Git history keeps the code and the records.  This returns the
+//  refusal sentence when `name` (any spelling case, any of the doors that
+//  name an aqueous activity model) is one of them, else an empty string;
+//  every door throws it as is.  Nothing falls back to another model.
+std::string retiredActivityModelRefusal(const std::string& name);
 
 } // namespace electrolyte
 } // namespace Choupo

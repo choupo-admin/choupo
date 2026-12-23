@@ -1,0 +1,26 @@
+# platform cpu=13th Gen Intel(R) Core(TM) i7-13620H; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; simd=sse4_1,avx,avx2,fma
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+diag    isosteres              n_points         130                1e-4
+diag    isosteres              n_refused        14                 1e-4
+diag    crystallisation        TLast            375.17             1e-4
+diag    crystallisation        n_inWindow       19                 1e-4
+diag    crystallisation        n_points         30                 1e-4
+diag    crystallisation        wLast            0.7008             1e-4
+diag    absorber               cp               1.88457811637      1e-4
+diag    absorber               h                117.981263468      1e-4
+diag    absorber               marginAtLeast    0                  1e-4
+diag    absorber               margin_K         17.4135714286      1e-4
+diag    absorber               p_kPa            0.664332416778     1e-4
+diag    absorber               rho              1705.99666898      1e-4
+diag    absorber               s                0.222410152203     1e-4
+diag    absorber               x                0.237307572964     1e-4
+diag    generator              cp               1.81175019051      1e-4
+diag    generator              h                241.058039891      1e-4
+diag    generator              marginAtLeast    0                  1e-4
+diag    generator              margin_K         46.5743801653      1e-4
+diag    generator              p_kPa            5.49551688765      1e-4
+diag    generator              rho              1786.88477273      1e-4
+diag    generator              s                0.473390315538     1e-4
+diag    generator              x                0.27809642652      1e-4

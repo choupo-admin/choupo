@@ -48,7 +48,7 @@ TOL_AIM = 1e-5
 PINNED_ABOVE_1E5 = {
     "components": 381,
     "species": 16,
-    "thermoTables/NASA-TP-2002-211556": 421,
+    "thermoTables/NASA-TP-2002-211556": 420,
     "thermoTables/RRHO-computed": 5,
 }
 HOMES = list(PINNED_ABOVE_1E5)

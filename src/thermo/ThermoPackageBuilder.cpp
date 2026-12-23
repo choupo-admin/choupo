@@ -15,6 +15,8 @@
 #include "thermo/ThermoAnnounce.H"   // [builder] lines: cout (pedagogy), gated at >= 2
 #include "thermo/activityCoefficient/ElectrolyteActivity.H"
 #include "thermo/electrolyte/PitzerSingleSalt.H"
+#include "thermo/electrolyte/PatekLiBr.H"   // the dedicated kernel's salt (C776 S3)
+#include "thermo/electrolyte/AqueousActivity.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/equationOfState/EquationOfState.H"
 #include "thermo/equationOfState/CubicMixingRule.H"
@@ -24,6 +26,7 @@
 #include "thermo/SystemClassifier.H"
 #include "thermo/LiquidPropertyDoor.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
+#include "thermo/liquidProperty/DensityResolver.H"   // setFileName: the solution tier's set name (C776 S2)
 #include "thermo/liquidProperty/Measured.H"   // the case's marked measurements (C378 pilot)
 #include "thermo/PropertyVariants.H"   // named variants of the case system (C398 slice (a))
 #include "thermo/TransportGrammar.H"   // the one table of transport property blocks
@@ -244,6 +247,17 @@ struct AqueousActivityDeclaration
     std::string reason;             // low-T L1a: why the set (required for a Pitzer set)
 };
 
+//  A retired model (bromley, meissner) is refused HERE, the one reader of the
+//  aqueous declaration, by name, never replaced by another (owner's
+//  decision, 2026-12-23).
+void refuseRetiredIonic(const AqueousActivityDeclaration& d)
+{
+    const std::string retired = electrolyte::retiredActivityModelRefusal(d.ionic);
+    if (!retired.empty())
+        throw std::runtime_error("thermophysicalPropertySystem:"
+            " equilibrium.aqueous.activityModel: " + retired);
+}
+
 AqueousActivityDeclaration readAqueousActivity(const DictPtr& aq)
 {
     AqueousActivityDeclaration d;
@@ -253,6 +267,7 @@ AqueousActivityDeclaration readAqueousActivity(const DictPtr& aq)
     if (std::holds_alternative<std::string>(ev))
     {
         d.ionic = std::get<std::string>(ev);
+        refuseRetiredIonic(d);
         return d;
     }
     auto am = aq->subDict("activityModel");
@@ -272,6 +287,7 @@ AqueousActivityDeclaration readAqueousActivity(const DictPtr& aq)
     if (am->found("molecular")) d.molecular = am->lookupWord("molecular");
     if (am->found("set"))       d.set       = am->lookupWord("set");
     if (am->found("reason"))    d.reason    = am->lookupWord("reason");
+    refuseRetiredIonic(d);
     return d;
 }
 
@@ -389,7 +405,8 @@ static void refuseUnreadAqueousKeys(const DictPtr& pkg)
 // ---- ELECTROLYTE path: assemble a PitzerSingleSalt directly from the unified
 //      substance records (no readFromDict, no loadSalt, no old catalogue) ----
 static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
-                                     const ChemistrySystem* chem);
+                                     const ChemistrySystem* chem,
+                                     const std::shared_ptr<const DedicatedFormulation>& dedicated);
 
 // C377 (b): defined at the END of the file (no lesson-cited line above moves).
 static void buildOlssonRoute(ElectrolyteAssembly&, const std::string&, const std::string&, const std::string&, const std::string&, double, double, const fs::path&);
@@ -397,7 +414,8 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
                                       const Database& db,
                                       bool isENRTL,
                                       const ChemistrySystem* chem, const std::string& solventName,
-                                      bool isOlsson = false)
+                                      bool isOlsson = false,
+                                      std::shared_ptr<const DedicatedFormulation> dedicated = nullptr)
 {
     // Repo root = parent of the data/ dir (Database::currentRoot() is data/).
     const fs::path repoRoot = fs::path(Database::currentRoot()).parent_path();
@@ -961,6 +979,19 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
                          comps[solventIdx].name(),
                          comps[soluteIdx].MW(), comps[solventIdx].MW(),
                          resolve("data/standards/parameters/OlssonNaOH/NaOH-water.dat"));
+    //  C776 S3: the dedicated formulation of this exact set, found BEFORE
+    //  this route (buildV2), answers a_w and the salt's enthalpy and entropy
+    //  (ElectrolyteActivity, "THE DEDICATED FORMULATION").  The set was exact,
+    //  so its salt IS this package's active salt; said, not assumed.
+    if (dedicated)
+    {
+        if (!dedicated->patekLiBr || dedicated->patekLiBr->salt() != saltName)
+            throw std::runtime_error(dedicated->registration + ": the dedicated formulation "
+                + dedicated->model + " is for the salt '"
+                + (dedicated->patekLiBr ? dedicated->patekLiBr->salt() : std::string("?"))
+                + "', and this package's active salt is '" + saltName + "'.");
+        assembly.dedicated = dedicated;
+    }
 
     // (f) the saturation/dissolution anchor from the salt record's
     //     solidPhases.<phase>.calorimetric block (the legacy
@@ -1024,8 +1055,9 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
     if (thermoAnnounce())
     {
         std::cout << "[builder] VLE world: electrolyte ("
-                  << (isOlsson ? "OlssonNaOH (Pitzer below the handover)"
-                               : (isENRTL ? "eNRTL" : "Pitzer"))
+                  << (dedicated ? dedicated->model + " (the dedicated formulation of this set)"
+                                : (isOlsson ? std::string("OlssonNaOH (Pitzer below the handover)")
+                                            : std::string(isENRTL ? "eNRTL" : "Pitzer")))
                   << " liquid gamma on the molality basis, idealGas vapour phi;"
                      " solvent VLE by Raoult)\n";
         // Capability honesty (no over-promise): the Pitzer adapter here is
@@ -1033,7 +1065,7 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
         // multi-salt Pitzer/HMW also needs like-charge (theta) and ternary
         // (psi) terms; those are NOT included.  Say so, so the method name is
         // not read as full mixed-electrolyte Pitzer.
-        if (!isENRTL)
+        if (!isENRTL && !dedicated)
             std::cout << "  [capability] Pitzer PAIRWISE-only (binary c-a pairs;"
                          " no like-charge theta / ternary psi) -- not full"
                          " mixed-electrolyte Pitzer/HMW.\n";
@@ -1150,27 +1182,24 @@ static ThermoPackage buildReactiveElectrolyte(const DictPtr& v2,
                 " part of the liquid on another model.  Remove it, or drop the"
                 " set and use a tree activity model.");
     }
-    if (actSet.empty() && actModel != "davies" && actModel != "pitzerHMW"
-        && actModel != "bromley")
+    if (actSet.empty() && actModel != "davies" && actModel != "pitzerHMW")
         throw std::runtime_error("thermophysicalPropertySystem: the REACTIVE"
-            " electrolyteGammaPhi slice serves ionic davies, ionic"
-            " pitzerHMW or ionic bromley (the speciation kernel's registered engines); '"
+            " electrolyteGammaPhi slice serves ionic davies or ionic"
+            " pitzerHMW (the speciation kernel's registered engines); '"
             + actModel + "' declared.");
     //  The COMPOSITE routes were ratified ON DAVIES (mixed-solvent v1's
     //  multiplicative a_w decomposition and the second liquid's equality
     //  both carry Davies-validated postures) -- running pitzerHMW under
     //  either would be a physics claim nobody checked.  Refused by name,
     //  never silently narrowed.
-    if ((actModel == "pitzerHMW" || actModel == "bromley")
-        && !molecularModel.empty())
+    if (actModel == "pitzerHMW" && !molecularModel.empty())
         throw std::runtime_error("thermophysicalPropertySystem: the composite"
             " mixed-solvent route (`activityModel { ionic ...; molecular"
             " ...; }`) is ratified on ionic davies; pitzerHMW under the"
             " molecular backbone is its own slice (unvalidated) -- declare"
             " `ionic davies;` IN PLACE OF the pitzerHMW word (one ionic key,"
             " `model` or `ionic`, never both), or drop the backbone.");
-    if ((actModel == "pitzerHMW" || actModel == "bromley")
-        && eq->found("organic"))
+    if (actModel == "pitzerHMW" && eq->found("organic"))
         throw std::runtime_error("thermophysicalPropertySystem: the reactive"
             " second liquid (`equilibrium { organic {...} }`) is ratified on"
             " ionic davies; pitzerHMW under the organic split is its own"
@@ -2258,10 +2287,36 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
     //  pairs base.  Written into the holder every component shares once known.
     auto identityHolder = std::make_shared<std::string>(resolvedView::fingerprint(v2));
     recordLaws::PackageTagScope tagScope(identityHolder);
+
+    //  C776 S2/S3: THE DEDICATED FORMULATION of the exact component set.  The
+    //  case chose a general model; a formulation written for exactly these
+    //  components is found here, ONCE, from the set alone (the solution
+    //  tier's file name), announced with its citation and window, BEFORE the
+    //  route is assembled, so the route can take it (the single-salt
+    //  electrolyte adapter does: buildElectrolyte), and held on the package
+    //  for whoever else asks (ThermoPackage::dedicatedFormulation).  One
+    //  mechanism, no per-salt branch.  `dedicatedFormulation off;` switches
+    //  it off.  DedicatedFormulation.H.
+    std::string generalModel;
+    DedicatedFormulationLookup dedicated;
+    {
+        auto eq0 = v2->subDict("equilibrium");
+        generalModel = eq0->lookupWordOrDefault("formulation", "?");
+        if (eq0->found("aqueous"))
+        {
+            const AqueousActivityDeclaration d = readAqueousActivity(eq0->subDict("aqueous"));
+            if (d.declared && !d.ionic.empty()) generalModel = d.ionic;
+        }
+        const std::vector<std::string> names =
+            v2->found("components") ? v2->lookupWordList("components") : std::vector<std::string>{};
+        dedicated = lookupDedicatedFormulation(names, liquidProperty::setDisplayName(names),
+            liquidProperty::setFileName(names),
+            v2->lookupWordOrDefault("dedicatedFormulation", ""), generalModel);
+    }
     ThermoPackage out = [&]
     {
         RecordLawPinScope scope(pins);
-        return buildV2Dispatch(v2, db, chem);
+        return buildV2Dispatch(v2, db, chem, dedicated.found);
     }();
     *identityHolder = out.resolvedIdentity(*identityHolder,
                                            v2->lookupWordOrDefault("binaryPairsBase", ""));
@@ -2271,6 +2326,12 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
     out.traceSelf();                                       // C398 review row CV-20
 
     auto eq = v2->subDict("equilibrium");
+
+    //  C776 S3: what the dedicated formulation answers, once the route is
+    //  built (the lookup itself ran before the dispatch, above).
+    announceDedicatedFormulationUse(dedicated,
+        out.hasElectrolyte() && out.electrolyte().dedicated() != nullptr, generalModel);
+    out.setDedicatedFormulationLookup(std::move(dedicated));
     const bool hasAq = eq->found("aqueous");
     if (hasAq || (chem && !chem->solidPhases.empty()))
     {
@@ -2716,7 +2777,8 @@ static DictPtr readActivityConfig(const DictPtr& v2, const DictPtr& holder,
 // the DECLARED AQUEOUS CHEMISTRY -- a declaration that must not depend on
 // which phase equilibrium (if any) the case computes.
 static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
-                                     const ChemistrySystem* chem)
+                                     const ChemistrySystem* chem,
+                                     const std::shared_ptr<const DedicatedFormulation>& dedicated)
 {
     (void)chem;   // consumed by the electrolyte formulation only
 
@@ -3286,7 +3348,7 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
                          " grammar (no translated intermediate).\n";
         ThermoPackage pk = buildElectrolyte(v2->lookupWordList("components"), db, /*isENRTL=*/model == "eNRTL",
                                 chem, ThermoPackage::declaredAqueousSolventIn(aq),
-                                /*isOlsson=*/model == "OlssonNaOH");
+                                /*isOlsson=*/model == "OlssonNaOH", dedicated);
         pk.applyDeclaredTransport(transportDict);
         return std::move(pk.stampAqueousSolvent(aq));
     }

@@ -276,10 +276,26 @@ output.file* s
 ```
 
 
+### saltSolutionTables
+Properties of an aqueous salt solution from the DEDICATED FORMULATION the engine found for the package's... [`src/propertyOps/SaltSolutionTables.H`]
+```
+point o
+point.T* n [K] >0
+point.w* n >=0 <=1
+isosteres o
+isosteres.w* a<n>
+isosteres.from* n [K]
+isosteres.to* n [K]
+isosteres.n* i >=2
+crystallisation o
+output o
+output.file* s
+```
+
+
 ### scalingScan
 Concentration scan of a water analysis, the RO/evaporator scaling audit: the declared analysis is... [`src/propertyOps/ScalingScan.H`]
 ```
-compareWith s {bromley}
 analyticalTotals o
 totals o
 pH ?
@@ -330,7 +346,6 @@ output.file* s
 ### speciate
 Aqueous speciation: distributes the declared analytical totals over the curated equilibrium network and... [`src/propertyOps/Speciate.H`]
 ```
-compareWith s {bromley}
 analyticalTotals o
 totals o
 composition o

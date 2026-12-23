@@ -24,8 +24,10 @@ from pathlib import Path
 #  Past this many cases a "targeted" run is the sweep in all but name, and the
 #  sweep needs a written reason and Vítor's authorisation (CLAUDE.md 0.4).
 MAX_CASES = 150
-#  Parameter families a case reaches only by naming the model (C698).
-MODEL_SELECTED_FAMILIES = {"Bromley": "bromley", "Meissner": "meissner"}
+#  Parameter families a case reaches only by naming the model (C698).  Empty
+#  since 2026-12-23: its two families (the retired per-ion models) left the
+#  standards with their models.
+MODEL_SELECTED_FAMILIES = {}
 
 
 def code_text(src: str) -> str:

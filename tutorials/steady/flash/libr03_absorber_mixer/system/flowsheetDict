@@ -1,0 +1,29 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  Absorption as an ADIABATIC MIXER: a strong LiBr solution (60 wt %, 45 C)
+  and water vapour (70 C) at 20 kPa become one liquid.  The heat of
+  absorption (condensation plus dilution) stays in the liquid and raises its
+  temperature; the mixer finds the outlet from the enthalpy balance and the
+  phase test, both the package's.  The unit holds no chemistry: the water
+  activity, the liquid enthalpy and the entropy come from the dedicated
+  formulation of {LiBr, water}, found by the engine (constant/
+  thermoPhysPropDict names only Pitzer).
+\*---------------------------------------------------------------------------*/
+
+units
+(
+    {
+        name        absorber;
+        type        mixer;
+        inputs      ( strong  vapour );
+        outputs     ( weak );
+        operation   { }
+    }
+);

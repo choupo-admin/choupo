@@ -10,6 +10,7 @@
 #pragma once
 
 #include "core/Dictionary.H"
+#include "thermo/electrolyte/AqueousActivity.H"
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -24,12 +25,12 @@ namespace Choupo { namespace propertyOps {
 struct AqueousSurface
 {
     bool        present = false;
-    std::string model;      // op-key form: "davies" | "pitzerHMW" | "edwardsPitzer" | "bromley"
+    std::string model;      // op-key form: "davies" | "pitzerHMW" | "edwardsPitzer"
     std::string solvent;    // authored solvent word ("" when undeclared)
 };
 
 // Read the surface from the RESOLVED authored system:
-//   aqueousProperties { activityCoefficients { model Davies|PitzerHMW|EdwardsPitzer|Bromley;
+//   aqueousProperties { activityCoefficients { model Davies|PitzerHMW|EdwardsPitzer;
 //                       [referenceBasis aqueousMolality;] } [solvent water;] }
 // Unknown model and any non-molality basis refuse loudly
 // (declared+verified, never decorative).
@@ -48,10 +49,13 @@ inline AqueousSurface aqueousSurfaceOf(const DictPtr& authored)
         {"Davies",        "davies"},
         {"PitzerHMW",     "pitzerHMW"},
         {"EdwardsPitzer", "edwardsPitzer"},
-        {"Bromley",       "bromley"},
-        {"Meissner",      "meissner"},
     };
     const std::string m = ac->lookupWord("model");
+    //  A retired model (Bromley, Meissner) is refused by name, never mapped.
+    const std::string retired = electrolyte::retiredActivityModelRefusal(m);
+    if (!retired.empty())
+        throw std::runtime_error("thermophysicalPropertySystem: "
+            "aqueousProperties.activityCoefficients.model: " + retired);
     for (const auto& [declared, key] : kModels)
         if (m == declared) { out.model = key; break; }
     if (out.model.empty())

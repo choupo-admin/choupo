@@ -71,6 +71,9 @@ License
 #include "thermo/electrolyte/PitzerSingleSalt.H"
 #include "thermo/electrolyte/ENRTLSingleSalt.H"
 #include "thermo/electrolyte/OlssonNaOH.H"
+#include "thermo/DedicatedFormulation.H"
+
+#include <memory>
 
 #include <cmath>
 #include <string>
@@ -114,6 +117,13 @@ struct ElectrolyteAssembly
     // too) below it.  Only for NaOH in water; the builder refuses the rest.
     bool                   isOlsson = false;
     electrolyte::OlssonNaOH olsson;
+    // C776 S3: the dedicated formulation of the exact set, found by the
+    // lookup BEFORE this route was assembled (ThermoPackageBuilder::buildV2).
+    // When set it answers a_w, the salt's enthalpy and its entropy over its
+    // whole window and refuses outside it; the general kernel above is not
+    // consulted for them.  No per-salt branch: the formulation's kernel is
+    // whatever the lookup loaded.
+    std::shared_ptr<const DedicatedFormulation> dedicated;
 };
 
 class ElectrolyteActivity : public ActivityModel, public ElectrolyteModel
@@ -147,13 +157,16 @@ public:
     void checkSpan_(scalar T) const
     { if (isENRTL_) enrtl_.span.check(T); else salt_.span.check(T); }
     scalar waterActivity(scalar m, scalar T = 298.15) const override
-    { if (isOlsson_) return olssonWaterActivity_(m, T);
+    { if (dedicated_) return dedicatedWaterActivity_(m, T);
+      if (isOlsson_) return olssonWaterActivity_(m, T);
       checkSpan_(T); return isENRTL_ ? enrtl_.waterActivity(m, T) : salt_.waterActivity(m, T); }
     scalar gammaPM(scalar m, scalar T = 298.15) const override
-    { if (isOlsson_) return olssonGammaPM_(m, T);
+    { if (dedicated_) refuseDedicatedGammaPM_();
+      if (isOlsson_) return olssonGammaPM_(m, T);
       checkSpan_(T); return isENRTL_ ? enrtl_.gammaPM(m, T) : salt_.gammaPM(m, T); }
     scalar osmotic(scalar m, scalar T = 298.15) const override
-    { if (isOlsson_) return olssonOsmotic_(m, T);
+    { if (dedicated_) return dedicatedOsmotic_(m, T);
+      if (isOlsson_) return olssonOsmotic_(m, T);
       checkSpan_(T); return isENRTL_ ? enrtl_.osmoticCoefficient(m, T) : salt_.osmoticCoefficient(m, T); }
     scalar gammaPMMixed(scalar m, scalar xAnti, scalar MwAnti,
                         scalar epsAnti, scalar vAnti, scalar T = 298.15) const override
@@ -161,7 +174,7 @@ public:
     scalar solubility()                const override { return solubility_; }
     scalar dissolutionEnthalpy()       const override { return dHsolution_; }
     bool calorimetricFit()             const override { return calorimetricFit_; }
-    bool hasAqueousReference()         const override { return hasAqRef_; }
+    bool hasAqueousReference()         const override { return hasAqRef_ || dedicated_; }
     std::size_t soluteIndex()          const override { return soluteIdx_; }
     std::size_t solventIndex()         const override { return solventIdx_; }
     scalar lphiValidityMax()           const override { return lphiValidityMax_; }
@@ -171,7 +184,8 @@ public:
     scalar lphiConsistencyTolerance() const override
     { return isOlsson_ ? electrolyte::OlssonNaOH::enthalpyMaxError_kJkg : 0.0; }
     std::string lphiSource() const override
-    { return isOlsson_ ? std::string("Olsson-Jernqvist-Aly 1997") : std::string("Parker"); }
+    { return dedicated_ ? dedicated_->citation
+           : (isOlsson_ ? std::string("Olsson-Jernqvist-Aly 1997") : std::string("Parker")); }
 
     // C661 A1 -- the entropy partner (ElectrolyteModel.H states the contract).
     bool hasLnGammaAccessor() const override { return !isOlsson_; }
@@ -181,7 +195,7 @@ public:
         if (isENRTL_) { nu_c = enrtl_.nu_c; nu_a = enrtl_.nu_a; z_c = enrtl_.z_c; z_a = enrtl_.z_a; }
         else          { nu_c = salt_.nu_c;  nu_a = salt_.nu_a;  z_c = salt_.z_c;  z_a = salt_.z_a; }
     }
-    bool hasAqueousEntropy() const override { return hasAqRef_ && hasAqEntropy_; }
+    bool hasAqueousEntropy() const override { return (hasAqRef_ && hasAqEntropy_) || dedicated_; }
     scalar standardSaltEntropy(scalar T) const override;   // .cpp
 
     // h_ions_aq(T) + L_phi(m,T) [J/mol salt] -- the salt's enthalpy on the
@@ -190,6 +204,9 @@ public:
     // ThermoPackage::H_liquid_formation's per-ROLE branch.
     scalar aqueousSaltEnthalpy(scalar m, scalar T = 298.15) const override
     {
+        // C776 S3: the dedicated formulation, Phi_H(T, m) + B_h on the engine
+        // datum (the water leg is the engine's own, in H_liquid_formation).
+        if (dedicated_) return dedicatedSaltEnthalpy_(m, T);
         // The infinite-dilution ION REFERENCE (hfAqSum + cpAqSum*(T-298)) is EXACT
         // and calorimetry-free -- it always applies once the ions carry the aq tier.
         // The L_phi heat-of-dilution curve is Gibbs-Helmholtz-consistent but
@@ -212,6 +229,7 @@ public:
     // until the T-dependence is refit (slice 2-3).  docs/electrolyte-enthalpy-spec.md.
     scalar apparentMolarEnthalpy(scalar m, scalar T = 298.15) const override
     {
+        if (dedicated_) return dedicatedSaltEnthalpy_(m, T) - dedicatedSaltEnthalpy_(0.0, T);
         if (isOlsson_) return olssonLphi_(m, T);
         if (m <= 1.0e-12) return 0.0;                      // infinite-dilution anchor
         const scalar nu = isENRTL_ ? (enrtl_.nu_c + enrtl_.nu_a)
@@ -280,6 +298,20 @@ private:
     scalar      dHsolution_ = 0.0;     // enthalpy of solution [J/mol]; 0 -> Ksp flat in T
     std::string soluteName_;
     bool        configured_ = false;
+
+    // ---- the dedicated formulation (C776 S3; ElectrolyteActivity.cpp) ----
+    std::shared_ptr<const DedicatedFormulation> dedicated_;
+    //  The mole fraction of salt at molality m [mol/kg, on THIS package's
+    //  solvent molar mass], after the formulation's window and crystallisation
+    //  check: a state outside is refused by name, never handed on.
+    scalar dedicatedX_(scalar m, scalar T, const char* what) const;
+    scalar dedicatedWaterActivity_(scalar m, scalar T) const;
+    scalar dedicatedOsmotic_(scalar m, scalar T) const;
+    scalar dedicatedSaltEnthalpy_(scalar m, scalar T) const;
+    [[noreturn]] void refuseDedicatedGammaPM_() const;
+public:
+    const DedicatedFormulation* dedicated() const override { return dedicated_.get(); }
+    scalar dedicatedSaltEntropy(scalar m, scalar T) const override;
 };
 
 } // namespace Choupo

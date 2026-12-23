@@ -1,0 +1,69 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  libr01_patek_absorption --- the working pair of an absorption chiller.
+
+  Aqueous lithium bromide.  The case declares its components (LiBr, water)
+  and a general model in constant/thermoPhysPropDict; the operations below
+  name no formulation.  The engine finds the formulation dedicated to the
+  exact set {LiBr, water} when it builds the package and announces it
+  (Patek & Klomfar, Int. J. Refrig. 29 (2006) 566; the water vapour
+  pressure, Eq. 28, is the tree's water record).  Every run reproduces the
+  paper's Table 9 at load and announces the worst deviation.
+
+    * `isosteres` -- p, rho, cp, h, s against T at w = 0.50, 0.55, 0.60,
+      0.65 (mass fraction of LiBr), 275 .. 450 K in 5 K steps.  A row below
+      the crystallisation line is NOT evaluated: the CSV says
+      `crystallises` and writes its (negative) margin in K; the run
+      prints the refusal of the first such row of each isostere.
+    * `crystallisation` -- the 30 measured points of Boryta (1970), the
+      line below which the solution crystallises; for the points inside the
+      formulation's window (T >= 273.16 K) the vapour pressure there.
+    * `absorber` -- 40 degC, w = 0.60: the strong solution leaving the
+      absorber of a single-effect chiller; its vapour pressure (0.66 kPa)
+      is what lets it absorb water vapour from an evaporator at 5-7 degC.
+    * `generator` -- 90 degC, w = 0.65: the solution leaving the generator.
+
+  VALIDATED: the formulation against the paper's printed values (Table 9,
+  30 values, at load) and its water equations against IAPWS-95
+  (test/libr_patek_check.cpp).  The golden rows pin that the numbers have
+  not moved, never that they are right.
+\*---------------------------------------------------------------------------*/
+operations
+(
+    {
+        name   isosteres;
+        type   saltSolutionTables;
+        isosteres
+        {
+            w    ( 0.50 0.55 0.60 0.65 );
+            from 275 K;
+            to   450 K;
+            n    36;
+        }
+        output { file isosteres.csv; }
+    }
+    {
+        name   crystallisation;
+        type   saltSolutionTables;
+        crystallisation { }
+        output { file crystallisation.csv; }
+    }
+    {
+        name   absorber;
+        type   saltSolutionTables;
+        point { T 40 degC; w 0.60; }
+    }
+    {
+        name   generator;
+        type   saltSolutionTables;
+        point { T 90 degC; w 0.65; }
+    }
+)
+;
