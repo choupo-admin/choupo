@@ -916,7 +916,7 @@ propertyManifest
         "components/witherite.dat"  "2ece3b5ce031bec48ed6ba958fd563c5fe9a7acb77dc971b79ca9b34f5430fe3";
         "components/zabuyelite.dat"  "41361cd08329361646bc5eff6fbb3d0e37bf05c1f47ce8a692f0262a3c2cb172";
         "parameters/ExtendedUNIQUAC/Thomsen1996/interactions.dat"  "1cc132c6c8b9aaea23698e4edde95a4c389e2b2205ecf3433d9784610a9021d6";
-        "parameters/ExtendedUNIQUAC/Thomsen1996/set.dat"  "e287b91093f50929e74362528a6476c02cadff95bb5d950694fc7f6fa3050d70";
+        "parameters/ExtendedUNIQUAC/Thomsen1996/set.dat"  "6fc38097f6e51e17b859c74af162774e07d2f463da5641a8cd65ad9e9847e5ec";
         "parameters/ExtendedUNIQUAC/Thomsen1996/species.dat"  "cbfa72035b9a51ad75d9e727ea21273d3733a70902ac56c70a5eed0e6fd943a2";
         "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
@@ -1115,6 +1115,7 @@ propertyManifest
         "species/N2H6.dat"  "dd954ab3ffc59b238b2595210f84347712455373081da3ba6475286827300d89";
         "species/NEM.dat"  "d5866330b4c7fa942e4c5355adb836d42780fc695cc4f68b99ec3a93cce1c85a";
         "species/NH4.dat"  "d18c27ace7f2ad225d7e2582c11feab53928848692ccb1ddbba45ae9a6eb0cc3";
+        "species/NO3.dat"  "1ba0375048a72107ac1f9120e483c06e6085c1aebb7e1294e08558d17ff065b1";
         "species/Na.dat"  "f402eae059145592ac7fcbf4ef1b37f93e0181e3e8278c49f28fd146dee217a9";
         "species/OH.dat"  "98259ca11eab721d7ea066607140c389b6b7f946e6df0d7c435c6ea1ee5fd0c5";
         "species/Ox.dat"  "5fca8de69db00f8bf5402636f95079178d198a9786fb04c3ae699ff06cf205b4";
