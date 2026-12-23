@@ -141,6 +141,10 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "solidLiquidSeparationFacts.ts", "underflowConcentration", 600.0, 1000.0,
+     "the underflow concentration of thickener01: above 600 kg/m3 the underflow line lies below the compression point and the tangent of "
+     "Talmage and Fitch is the construction in use; at 1000 kg/m3 it meets the last height of the test (C0 H0 / H = 250 x 0.360 / 0.090), "
+     "beyond which the unit refuses; the knob runs 620 to 900, the range of the recorded sweep (C1033)", False),
     (M + "freezeDryingFacts.ts", "ductDiameter", 0.0, None,
      "the diameter of a duct is a positive length with no upper physical bound, and the choked flow is page arithmetic valid at any section; "
      "the knob runs 0.1 to 1.2 m, around the 0.1 to 0.8 m of the published dryers (C1034)", False),

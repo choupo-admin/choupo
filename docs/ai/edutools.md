@@ -2,7 +2,7 @@
 
 GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 175 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 176 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -154,6 +154,7 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Ultrafiltration bench: PEG and salt on a plate-and-frame module (`uf-virtual-lab`, C): Ultrafiltration bench: tables, plateau and optimum concentration.
 - Batch membrane filtration (UF/NF) (`batch-membrane`, C): Concentration and diafiltration of a UF/NF batch: closed forms and engine.
 - Fluidised beds: minimum fluidisation, regimes and bubbles (`fluidised-beds`, C): Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.
+- Settling, thickening and centrifuging (`solid-liquid-separation`, C): Thickener area, centrifuge cut size and the hydrocyclone.
 - Cake filtration: the filter-press cycle (`filter-press-cycle`, C): Best volume per cycle of a filter press and its flat maximum.
 - Crystallization (`crystallization`, C): Yield, population balance and moments of the crystal size distribution.
 - Particle size, milling and screening (`particle-size-milling`, C): Size distributions, breakage in a mill, screens and the closed circuit.
@@ -258,6 +259,7 @@ Look-up pages only: the heuristics index, the tree of chemistry, the open molecu
 - Adsorption (`adsorption`): `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `glass-adsorber`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
 - Drying (`drying`): `drying-balance`, `psychro`, `equilibrium-moisture`, `drying`, `dryer-selection`, `freeze-drying`, `dryer-diagnosis`.
 - Membranes (`membranes`): `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
+- Solid-liquid separation (`solid-liquid-separation`): `solid-liquid-separation`, `filter-press-cycle`.
 - Energy and water integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`, `heat-exchanger-network`, `water-network`, `column-exergy-heat-pump`.
 - Layout and materials (`layout-materials`): `materials`, `plant-layout`, `gmp-layout`.
 - Costs and risk (`economics`): `economics-from-zero`, `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `chemical-competition`, `patent-expiry`, `ip-strategy`, `sines-pta`.

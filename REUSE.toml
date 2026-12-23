@@ -38,6 +38,7 @@ path = [
   "gui/src/case/henNetworkTable.json",
   "gui/src/case/waterTarget.json",
   "gui/src/case/particleSizeMillingTable.json",
+  "gui/src/case/solidLiquidSeparationTable.json",
   "gui/src/case/usefulModelTable.json",
   "gui/src/case/methaneAssemblyPoints.json",
   "gui/src/case/columnDesignRecorded.json",

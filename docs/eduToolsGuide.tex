@@ -2947,6 +2947,24 @@ range is left to handbooks.
 Theory: Sections~\ref{sec:size-grid}, \ref{sec:mill}, \ref{sec:mill-bond}, \ref{sec:screen} and \ref{sec:grinding-circuit}.
 \declaredanchor{sec:size-grid}
 
+\subsection*{Settling, thickening and centrifuging \quad(\code{tool=solid-liquid-separation})}\label{sec:edu-solid-liquid-separation}
+A handbook chapter on separating a solid from a liquid by the difference of density, run on four bundled cases
+(\code{thickener01\_settlingTest\_talmageFitch}, \code{centrifuge01\_tubularBowl\_geankoplis},
+\code{centrifuge02\_discStack\_sigmaIdentity} and \code{hydrocyclone01\_quartz\_willsTable91}).  Seven sections, one per quantity:
+the settling velocity of one particle and the size at which Stokes' law ends; hindered settling and the batch test; the area of a
+thickener by Coe and Clevenger and by Talmage and Fitch on the same test; the radial acceleration and the cut size of a tubular bowl;
+the Sigma factor and what a disc stack adds to it; the partition curve, the cut size and the water split of a hydrocyclone; and the cut
+size of the machines against flow.  Seven figures: the forces on a particle beside its settling velocity, the test cylinders standing
+over the settling curve with the tangent construction, sections of a thickener, of a tubular bowl with two particle paths, of a disc
+stack with one space enlarged and of a hydrocyclone with its measured partition points, and the comparison of the machines.  One
+control, the underflow concentration of \code{thickener01} (620 to 900~kg/m$^3$), runs the engine and redraws the construction.  The
+settling velocities under gravity are the velocity of the run of \code{centrifuge02} divided by its acceleration and scaled with the
+square of the size.  Stored runs: \file{bin/curate/c1033\_separation\_runs.py}.  Four worked problems and a quiz of seven.  Filtration
+is in \emph{Cake filtration: the filter-press cycle}.
+Theory: Sections~\ref{sec:thickener}, \ref{sec:thickener-twoAreas}, \ref{sec:sedimentingCentrifuge}, \ref{sec:centrifuge-oneSlurry} and
+\ref{sec:hydrocyclone}.
+\declaredanchor{sec:solidliquid}
+
 \subsection*{The Phase equilibrium family \quad(\code{family=phase-equilibrium})}
 Phase equilibrium is read as one family of two chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ Mixtures and phase equilibrium $>$ Phase equilibrium): \emph{Phase stability and the tangent plane} (\code{how-many-phases}) and \emph{Pair parameters from the solubility of a solid} (\code{sle-pair}); the order is a suggestion, not a lock.
 

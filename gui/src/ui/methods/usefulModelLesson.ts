@@ -35,7 +35,7 @@ const EE = estimate(EDGE), ES = estimate(SMALL_FLOW);
 /** The efficiency above which the smaller of the two motors at the edge flow is enough. */
 const edgeEta = (EE.Q * EDGE.pipe.deltaP) / (EE.motors.semi[0]! * 1000);
 const lossPerMetre = (PIPE.dP_friction + PIPE.dP_fittings) / DECLARED.L / 1000;
-const TIMES = "\\(\\times\\)";
+const TIMES = "×";
 
 export const USEFUL_OPENING = "A model is useful when it changes a decision, or when it proves that the decision stays the same. "
   + "This chapter follows one decision: the size of the motor of a pump that lifts water through a pipe. "

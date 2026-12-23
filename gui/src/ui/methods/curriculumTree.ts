@@ -535,7 +535,9 @@ export const CURRICULUM_TREE: TreeNode =
             },
             {
               id: "solid-liquid-separation", title: "Solid-liquid separation",
+              intro: "Two ways to take a solid out of a liquid: by the difference of density, in thickeners, centrifuges and hydrocyclones, and by a cloth that holds the solid back, in a filter press worked in cycles.",
               children: [
+                { tool: "solid-liquid-separation", label: "Settling and centrifuging", why: "Settling velocity, thickener area, cut size and Sigma of a centrifuge, and the hydrocyclone." },
                 { tool: "filter-press-cycle", label: "Filter press", why: "Best volume per cycle of a filter press and its flat maximum." },
               ],
             },

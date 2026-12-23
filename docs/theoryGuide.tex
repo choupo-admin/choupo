@@ -44569,6 +44569,28 @@ held by the identity above (deviation $0$) and the material balance
 ($0.980$\,m$^2$ per t/d) and $A_{CC} = 1102.3$\,m$^2$, are SELF-RECORDED in its
 golden: they pin that the answer has not moved, not that it is right.
 
+\paragraph{The two areas against the target.}\label{sec:thickener-twoAreas}  How far
+the two methods part depends on $C_u$.  The case run at other targets (same test,
+same compression point; \file{bin/curate/c1033\_separation\_runs.py}, recorded for the
+EduTool \code{solid-liquid-separation}) gives
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$C_u$, kg/m$^3$ & $A_{TF}$, m$^2$ & $A_{CC}$, m$^2$ & $A_{CC}/A_{TF}$ & layer that sets $A_{CC}$, kg/m$^3$ \\ \midrule
+620 & 733 & 733 & 1.00 & 357 (the compression point) \\
+700 & 847 & 1102 & 1.30 & 533 \\
+800 & 957 & 2069 & 2.16 & 747 \\
+900 & 1043 & 5320 & 5.10 & 747 \\
+\bottomrule
+\end{tabular}
+\end{center}
+At $620$\,kg/m$^3$ the compression layer governs both, which is the identity of
+Wills~\cite{Wills2006}.  Above it eq.~(\ref{eq:sl-cc}) takes its maximum on layers that are
+already in compression in the test, where Kynch's postulate~\cite{Kynch1952} no longer describes the
+motion; Talmage and Fitch~\cite{TalmageFitch1955} stop at the compression point and leave the rest to the
+depth of the compression zone, which the unit does not compute.  Neither area is
+held to a measured thickener.
+
 \subsubsection{The \texttt{sedimentingCentrifuge}: Sigma theory}\label{sec:sedimentingCentrifuge}
 
 A centrifuge sediments the particles that are denser than the liquid
@@ -44720,6 +44742,15 @@ equals eq.~(\ref{eq:sl-sigma-disc}) evaluated by hand in the case header with th
 same inputs ($n = 100$, $r_2 = 0.10$\,m, $r_1 = 0.04$\,m, $\theta = 40^\circ$,
 6000\,rev/min: $\Sigma = 9405.03$\,m$^2$).  The identity checks the arithmetic of
 the equation as implemented, not the equation against a machine.
+
+\paragraph{One slurry in two bowls.}\label{sec:centrifuge-oneSlurry}  The slurry of
+\file{centrifuge02} was also run in the bowl of \file{centrifuge01}, each at three
+flows (\file{bin/curate/c1033\_separation\_runs.py}).  By eq.~(\ref{eq:sl-cut})
+$d_{50}\propto(Q/\Sigma)^{1/2}$: at $1$\,m$^3$/h the disc stack cuts at $0.119\,\mu$m and the tubular
+bowl at $0.697\,\mu$m, the ratio $(9405/273.2)^{1/2} = 5.87$.  A gravity tank follows the
+same relation with its own area in the place of $\Sigma$; at the case's $10$\,m$^3$/h one of
+$100$\,m$^2$ would cut at $3.64\,\mu$m.  These are results of the ideal $\Sigma$ (Ambler's measured disc
+efficiency~\cite{Ambler1959} is not applied) and nothing measured stands beside them.
 
 \subsubsection{What is deferred or refused}\label{sec:solidliquid-deferred}
 

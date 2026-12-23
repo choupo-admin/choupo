@@ -359,6 +359,8 @@ import { STAGES_STEPS } from "../src/ui/methods/stagesToHardwareLesson.js";
 import { HEN_QUIZ, HEN_STEPS } from "../src/ui/methods/henNetworkLesson.js";
 import { USEFUL_QUIZ, USEFUL_STEPS } from "../src/ui/methods/usefulModelLesson.js";
 import { MILLING_QUIZ, MILLING_STEPS } from "../src/ui/methods/particleSizeMillingLesson.js";
+import { SEPARATION_QUIZ } from "../src/ui/methods/solidLiquidSeparationQuiz.js";
+import { SEPARATION_STEPS } from "../src/ui/methods/solidLiquidSeparationLesson.js";
 import { WATER_QUIZ, WATER_STEPS } from "../src/ui/methods/waterNetworkLesson.js";
 import { GLOBAL_QUIZ, GLOBAL_STEPS } from "../src/ui/methods/globalOptimisationLesson.js";
 
@@ -645,6 +647,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "particle-size-milling": {
     quiz: MILLING_QUIZ, quizName: "MILLING_QUIZ", lesson: MILLING_STEPS, lessonName: "MILLING_STEPS",
     file: "src/ui/methods/ParticleSizeMillingTool.tsx",
+  },
+  "solid-liquid-separation": {
+    quiz: SEPARATION_QUIZ, quizName: "SEPARATION_QUIZ", lesson: SEPARATION_STEPS, lessonName: "SEPARATION_STEPS",
+    file: "src/ui/methods/SolidLiquidSeparationTool.tsx",
   },
   "water-network": {
     quiz: WATER_QUIZ, quizName: "WATER_QUIZ", lesson: WATER_STEPS, lessonName: "WATER_STEPS",
