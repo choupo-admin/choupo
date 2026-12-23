@@ -227,7 +227,7 @@ export const SITE_PROCESS_PRICE_STEPS: readonly LessonStep[] = [
       { sym: "a_k", means: "fixed amount per pack taken by stage k", unit: "currency per pack" },
     ],
     derivation: [
-      { step: "Each stage of the downward chain is a one-to-one map of the price, so that its inverse exists: solving the three forms of the previous section for \\(P_k\\) gives the three forms above.",
+      { step: "Each stage of the downward chain is a one-to-one map of the price, so that its inverse exists: solving the three forms of the previous section for \\(P_k\\) gives the three inverse forms.",
         eq: String.raw`P_k=\frac{P_{k+1}}{1-r_k}\;,\quad P_k=P_{k+1}(1+r_k)\;,\quad P_k=P_{k+1}+a_k` },
       { step: "Applying the inverses in reverse order undoes the downward chain exactly, so the round trip returns the shelf price to round-off." },
     ],
@@ -355,8 +355,8 @@ export const SITE_PROCESS_PRICE_LIMITS: readonly LessonLimit[] = [
     id: "judgement",
     title: "Weighted matrix",
     body: "The weighted score is as good as the weights and the scores, which are judgements. The crossing weight shows the sensitivity of the ranking to each weight alone, "
-      + "never to several at once, and attaches no probability to any weight. The relation is the additive model of multi-criteria decision analysis; its source text was "
-      + "not read for this chapter.",
+      + "never to several at once, and attaches no probability to any weight. The relation is the additive model of multi-criteria decision analysis, stated here "
+      + "without a cited source.",
   },
   {
     id: "engine-case",

@@ -331,9 +331,7 @@ export const LOOP_PLACEMENT_LIMITS: readonly LessonLimit[] = [
     title: "Throughput as the middle step",
     body: "The first move has two sources and the last has a textbook "
       + "guideline. The middle move is a reading of how the sources combine "
-      + "and is labelled so. The Theory Guide carries no section on pairing "
-      + "or the array: the link goes to the dynamic reactor chapter, whose "
-      + "control contract the runs use.",
+      + "and is labelled so.",
   },
 ];
 

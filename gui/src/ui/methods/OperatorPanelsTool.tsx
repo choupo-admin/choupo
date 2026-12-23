@@ -559,7 +559,7 @@ export function OperatorPanelsTool(): JSX.Element {
         <Slider min={0.25} max={3} step={0.25} value={limit} label={(x) => x.toFixed(2)}
           onChange={(x) => { setLimit(x); setLimitTouched(true); }} aria-label="over-limiting limit" />
       </Box>
-      <PanelNote>The disturbance is the one selected in the figure of section 1: {v.label.toLowerCase()}.</PanelNote>
+      <PanelNote>The disturbance is the one selected in the first figure: {v.label.toLowerCase()}.</PanelNote>
       {limitTouched && waiting(lim, "the rig with the moved limit")}
     </Panel>
   );
@@ -613,7 +613,7 @@ export function OperatorPanelsTool(): JSX.Element {
         <KnobNumber label="Alarms one person acts on per 10 minutes (assumed)"
           value={rate} min={1} max={20} step={1} onChange={setRate} />
       </Box>
-      <PanelNote>The disturbance is the one selected in the figure of section 1: {v.label.toLowerCase()}.</PanelNote>
+      <PanelNote>The disturbance is the one selected in the first figure: {v.label.toLowerCase()}.</PanelNote>
       {waiting(nv, "the naive panel")}
     </Panel>
   );
@@ -671,10 +671,12 @@ export function OperatorPanelsTool(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Wide>
-      <Text size="sm">
-        The selected stage ({stage.label}) is reported by the engine with
-        {" "}{sg.report?.summary?.elements ?? "—"} element(s) and {sg.report?.summary?.alarms ?? "—"} alarm(s), the counts the chapter wrote into its panelDict.
-      </Text>
+      {sg.report?.summary && (
+        <Text size="sm">
+          The selected stage ({stage.label}) is reported by the engine with
+          {" "}{sg.report.summary.elements} element(s) and {sg.report.summary.alarms} alarm(s), the counts the chapter wrote into its panelDict.
+        </Text>
+      )}
       {mark("the table counts the elements and alarms the chapter wrote into each panel; the run reports the same counts", stageEngine)}
     </Example>
   );

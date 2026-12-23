@@ -105,7 +105,8 @@ const fx = (v: number, d = 1): string =>
 function StatusBadge({ status }: { status: Status }): JSX.Element {
   return (
     <Badge size="xs" variant="light" color={STATUS_COLOR[status]}
-      data-status={status} style={{ whiteSpace: "nowrap" }}>
+      data-status={status} miw="max-content"
+      styles={{ label: { whiteSpace: "nowrap", overflowWrap: "normal" } }}>
       {STATUS_WORD[status]}
     </Badge>
   );
@@ -364,7 +365,7 @@ export function SinesPtaTool(): JSX.Element {
   const figure = (
     <Box data-testid="sines-appraisal">
       <OriginMark of={["page", "assumption"]}
-        note="this chapter's calculation on inputs that are assumptions, except the capacity and the capital; no engine run (the per-row words below are finer)" />
+        note="this chapter's calculation on inputs that are assumptions, except the capacity and the capital; no engine run (the word under each input states its own origin)" />
       <Paper withBorder p="xs" radius="sm" mt={6} data-testid="sines-results"
         style={{ borderLeft: "4px solid var(--mantine-color-orange-6)" }}>
         <Text size="sm" fw={600} data-testid="scenario-notice">{SCENARIO_NOTICE}</Text>
@@ -562,7 +563,7 @@ export function SinesPtaTool(): JSX.Element {
       <Text size="sm" data-testid="break-even-line">
         NPV at s = 0: {fx(npv0, 1)} M EUR.  Slope b = {fx(slope, 4)} M EUR per US$/t.
         Break-even spread s* = {fx(-npv0 / slope, 1)} US$/t.  The NPV recomputed
-        at s* is {fx(appraise({ ...a, spread: sStar }).npv, 6)} M EUR.
+        at s* is {fx(Math.abs(appraise({ ...a, spread: sStar }).npv), 6)} M EUR.
       </Text>
     </Example>
   );

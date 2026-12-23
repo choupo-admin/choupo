@@ -348,7 +348,7 @@ export function DemandForecastTool(): JSX.Element {
       {ok ? (
         <Text size="sm" data-units-check="">
           The last value, {parsed.values[parsed.values.length - 1]} {seriesScale}, is {f(lastPlain, 0)} {unitLabel} in plain units
-          (factor {f(sf, 0)}) and {f(show(lastPlain), 3)} {aw}{unitLabel} in the unit of the answer. The largest ratio between adjacent years is {f(maxAdjacentRatio(parsed.values), 3)}
+          (factor {f(sf, 0)}) and {f(show(lastPlain), 3)} {aw}{unitLabel} in the unit of the answer. The largest ratio between adjacent years is {f(maxAdjacentRatio(parsed.values), 3)}{" "}
           against the limit of {JUMP_RATIO}.
         </Text>
       ) : (
