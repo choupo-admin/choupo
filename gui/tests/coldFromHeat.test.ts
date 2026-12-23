@@ -26,7 +26,11 @@
     (d) a heat ratio of an absorption machine on the page with no reference id attached
         (the engine carries neither working pair as a chiller model);
     (e) the two records quoted by the absorption box drifting from the files they cite;
-    (f) the wiring: the entry is live, the tool mounted, the homes in the tree.
+    (f) the wiring: the entry is live, the tool mounted, the homes in the tree;
+    (g) the figures (C1030): one missing; the condenser, the evaporator or the valve of one of the
+        three schematics out of the place it has in the others; a line without its arrowhead; a
+        number of a figure that differs from its facts row; an arrow, cube or bar off its scale; a
+        tick on a qualitative axis.
 \*---------------------------------------------------------------------------*/
 
 import { readFileSync } from "node:fs";
@@ -40,11 +44,13 @@ import { describe, expect, it } from "vitest";
 import { extractStructured } from "../src/adapters/WasmAdapter.js";
 import type { RunResult } from "../src/adapters/SolverAdapter.js";
 import type { CaseFiles } from "../src/case/types.js";
+import { niceTicks } from "../src/ui/methods/axisTicks.js";
+import { LAYOUT, T0_KNOB, TE_KNOB, TG_KNOB, paidRows } from "../src/ui/methods/ColdFromHeatFigures.js";
 import { ColdFromHeatTool, coldBlocks, problemSolutions } from "../src/ui/methods/ColdFromHeatTool.js";
 import {
-  ABSORPTION_RECORDS, BOILER, LAVAL_MOTIVE, PUMP, boilerPerKg, boundFactors, boundTemperatures, boundaryResidual, coldPerKg,
+  ABSORPTION_QUOTE, ABSORPTION_RECORDS, BOILER, LAVAL_MOTIVE, PUMP, boilerPerKg, boundFactors, boundTemperatures, boundaryResidual, coldPerKg, compressionPerKg,
   compressorCop, energy, jetEntrainment, jetHeatRatio, jetInput, kpi, liftCostRatio, loopSum, pressureRatio, pumpWork_W,
-  reversibleHeatRatio, state,
+  pumpPerKg, reversibleHeatRatio, sig, specificVolumes, state,
 } from "../src/ui/methods/coldFromHeatFacts.js";
 import { COLD_LIMITS, COLD_OPENING, COLD_PROBLEMS, COLD_QUIZ, COLD_STEPS } from "../src/ui/methods/coldFromHeatLesson.js";
 import { cops } from "../src/ui/methods/heatPumpCycleFacts.js";
@@ -86,7 +92,7 @@ describe("(a) the chapter as data", () => {
     expect(ids).toEqual(["absorption-refrigeration", "heat-ratio", "steam-jet-refrigeration"]);
   });
   it("the blocks follow the steps", () => {
-    const parts = Object.fromEntries(["bound", "water", "absorption", "heatRatio", "jet", "compare", "problems"].map((k) => [k, k])) as never;
+    const parts = Object.fromEntries(["machines", "bound", "water", "absorption", "heatRatio", "jet", "compare", "problems"].map((k) => [k, k])) as never;
     const b = coldBlocks(parts);
     expect(b.slice(0, 6).map((x) => x.title)).toEqual(COLD_STEPS.map((s) => s.title));
     expect(b[6]!.title).toBe("Open problems");
@@ -163,8 +169,8 @@ const html = renderToStaticMarkup(
 const text = html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
 
 describe("(d) no heat ratio of an absorption machine without a reference id", () => {
-  //  A quotation of a published heat ratio enters here with the id of its verified reference; none is registered.
-  const ABSORPTION_QUOTES: readonly { id: string; reference: string }[] = [];
+  //  A quotation of a published heat ratio enters here with the id of its verified reference.
+  const ABSORPTION_QUOTES: readonly { id: string; reference: string }[] = [{ id: ABSORPTION_QUOTE.reference, reference: "lessonReferences.json, cold-from-heat" }];
   it("no sentence of the steps, the limits or the problems puts a number to an absorption machine", () => {
     const prose = COLD_STEPS.map((s) => s.title + ". " + s.body + " " + (s.note ?? "")).join(" ") + " " + COLD_LIMITS.map((l) => l.body).join(" ")
       + " " + COLD_PROBLEMS.map((p) => p.statement).join(" ") + " " + JSON.stringify(problemSolutions(RUN));
@@ -175,12 +181,17 @@ describe("(d) no heat ratio of an absorption machine without a reference id", ()
     }
     expect(prose).not.toMatch(/absorption[^.]{0,80}(0\.\d|about \d)/i);
   });
-  it("the table rows of an absorption machine's heat ratio read not run, with no digit", () => {
-    expect(text).toContain("heat ratio of a real absorption machine not run");
-    const row = /data-machine="absorption"[^>]*>(.*?)<\/tr>/.exec(html)![1]!.replace(/<[^>]*>/g, " ").replace(/&#x?[0-9a-f]+;/gi, "'");
-    expect(row).toContain("not run");
-    expect(row, row).not.toMatch(/\d/);
-    for (const q of ABSORPTION_QUOTES) expect(q.reference).toMatch(/\S/);
+  it("the quoted machine is the one the reference record holds: its hot water and its ratio, as read in the source", () => {
+    const refs = (JSON.parse(readFileSync(join(ROOT, "gui/src/ui/methods/lessonReferences.json"), "utf-8")) as
+      { lessons: Record<string, { references: { text: string; verified: { evidence: string } }[] }> }).lessons["cold-from-heat"]!.references;
+    const ev = refs.find((x) => x.text.includes(ABSORPTION_QUOTE.reference))!.verified.evidence;
+    expect(ev).toContain(`${ABSORPTION_QUOTE.table} hot water inlet ${ABSORPTION_QUOTE.hotWater_F} and`);
+    expect(ev).toContain(`single stage, cooling COP ${ABSORPTION_QUOTE.heatRatio.toFixed(2)} and`);
+  });
+  it("every row of the page that puts a number to an absorption machine names the reference", () => {
+    const rows = [...html.matchAll(/<tr[^>]*>(.*?)<\/tr>/g)].map((m) => m[1]!.replace(/<[^>]*>/g, " ")).filter((x) => /absorption/i.test(x));
+    expect(rows.length).toBeGreaterThanOrEqual(2);
+    for (const x of rows) expect(x).toContain(ABSORPTION_QUOTE.reference);
   });
 });
 
@@ -208,9 +219,105 @@ describe("(f) the wiring and the page", () => {
     const z = String(Number(reversibleHeatRatio(boundTemperatures(RUN))!.toPrecision(4)));
     expect((text.match(new RegExp(`\\b${z.replace(".", "\\.")}\\b`, "g")) ?? []).length).toBeGreaterThanOrEqual(2);
   });
-  it("the absorption figure carries no digit and the box quotes two records", () => {
-    const fig = html.slice(html.indexOf('data-figure="absorption"'), html.indexOf("</svg>", html.indexOf('data-figure="absorption"')));
-    expect(fig.replace(/<[^>]*>/g, " ")).not.toMatch(/\d/);
+  it("the absorption box quotes its records", () => {
     expect((html.match(/data-record="/g) ?? []).length).toBe(ABSORPTION_RECORDS.length);
+  });
+});
+
+/** The markup of one figure, up to the next one or the end of the page. */
+function figure(id: string): string {
+  const i = html.indexOf(`data-figure="${id}"`);
+  expect(i, id).toBeGreaterThan(0);
+  const n = html.indexOf('data-figure="', i + 13);
+  return html.slice(i, n < 0 ? undefined : n);
+}
+const drawn = (id: string): string => (figure(id).match(/<svg.*?<\/svg>/g) ?? []).filter((x) => x.includes("viewBox")).join(" ");
+const words = (x: string): string => x.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+const attr = (x: string, near: string, name: string): number => Number(new RegExp(`${near}[^>]*? ${name}="([-\\d.]+)"`).exec(x)![1]);
+const g3 = sig(3), g4 = sig(4), g5 = sig(5);
+
+describe("(g) the figures", () => {
+  it("stand on the page in the order of the argument", () => {
+    expect([...html.matchAll(/data-figure="([^"]+)"/g)].map((m) => m[1])).toEqual(
+      ["three-machines", "carnot-pair", "bound-plot", "lift", "absorption", "ejector", "rejected-heat"]);
+  });
+  it("the three machines share the place of condenser, evaporator and valve, and each has its own right-hand side", () => {
+    const panels = [...figure("three-machines").matchAll(/<svg[^>]*data-machine-panel="([^"]+)".*?<\/svg>/g)];
+    expect(panels.map((m) => m[1])).toEqual(["compressor", "absorption", "jet"]);
+    const own = { compressor: ["compressor"], jet: ["ejector", "boiler", "feed-pump"],
+      absorption: ["generator", "absorber", "solution-pump", "solution-valve", "solution-exchanger"] } as Record<string, string[]>;
+    for (const part of ["condenser", "evaporator", "valve"]) {
+      const at = panels.map((m) => new RegExp(`<g data-part="${part}">.*?</g>`).exec(m[0])![0]);
+      expect(new Set(at).size, part).toBe(1);
+    }
+    expect(panels[0]![0]).toContain(`x="${LAYOUT.condenser.x}" y="${LAYOUT.condenser.y}"`);
+    for (const m of panels) {
+      const parts = [...m[0].matchAll(/data-part="([^"]+)"/g)].map((x) => x[1]).filter((x) => !["condenser", "evaporator", "valve"].includes(x!));
+      expect(parts.sort(), m[1]).toEqual([...own[m[1]!]!].sort());
+      //  every pipe ends in a head, and energy enters and leaves
+      const pipes = m[0].match(/<g data-flow="">.*?<\/g>/g)!;
+      for (const p of pipes) expect(p).toMatch(/<polyline.*<polygon/);
+      for (const k of ["cold", "reject", "work"]) expect(m[0]).toContain(`data-energy="${k}"`);
+      expect(m[0].includes('data-energy="heat"')).toBe(m[1] !== "compressor");
+      expect(words(m[0])).not.toMatch(/\d/);
+    }
+  });
+  it("the arrows of the Carnot pair are to scale, close both first laws, and print the numbers of the table", () => {
+    const f = drawn("carnot-pair"), t = boundTemperatures(RUN)!, b = boundFactors(t), z = reversibleHeatRatio(t)!;
+    const w = (k: string): number[] => [...f.matchAll(new RegExp(`data-energy="${k}" data-width="([\\d.]+)"`, "g"))].map((m) => Number(m[1]));
+    const [qg] = w("heat"), [qe] = w("cold"), [work] = w("work"), [r1, r2] = w("reject");
+    expect(work! / qg!).toBeCloseTo(b.engine!, 10);
+    expect(qe! / qg!).toBeCloseTo(z, 10);
+    expect(r1! + work!).toBeCloseTo(qg!, 9);
+    expect(r2!).toBeCloseTo(qe! + work!, 9);
+    for (const s of [`${g5(t.Tg)} K`, `${g5(t.T0)} K`, `${g5(t.Te)} K`, `${g4(b.engine)} of work`, `${g4(z)} of cold`]) expect(words(f)).toContain(s);
+  });
+  it("cubes and bars of the two lifts are to scale and print the numbers of the table", () => {
+    const f = drawn("lift"), v = specificVolumes(RUN)!, wc = compressionPerKg(RUN)!, wp = pumpPerKg(RUN)!;
+    const edge = (id: string): number => attr(f, `data-cube="${id}"`, "data-edge");
+    expect((edge("vapor") / edge("liquid")) ** 3 / (v.vapor / v.liquid)).toBeCloseTo(1, 9);
+    const bar = (id: string): number => Number(new RegExp(`width="([-\\d.e]+)"[^>]*data-bar="${id}"`).exec(f)![1]);
+    expect(bar("compressor") / bar("pump") / (wc / wp)).toBeCloseTo(1, 6);
+    expect(bar("compressor") / bar("pump") / liftCostRatio(RUN)!).toBeCloseTo(1, 6);
+    const mag = Math.round(bar("pump-magnified") / bar("pump"));
+    expect(words(f)).toContain(`${mag.toLocaleString("en-US").replace(/,/g, " ")} times wider`);
+    //  the liquid volume is the pump's own, and the table shows what the figure shows
+    expect(v.liquid / (kpi(RUN, PUMP.unit, "v_molar_liq")! * 1000 / 18.015268)).toBeCloseTo(1, 3);
+    for (const s of [`${g4(v.vapor)} m³`, `${g4(v.liquid)} m³`, `${g5(wc)} kJ/kg`, `${g5(wp * 1000)} J/kg`]) expect(words(f)).toContain(s);
+    const table = words(/data-table="water".*?<\/table>/.exec(html)![0]);
+    for (const s of [g4(v.vapor), g4(v.liquid), g5(wc), g5(pumpWork_W(RUN))]) expect(table).toContain(` ${s} `);
+  });
+  it("the ejector's profiles are called qualitative and carry no number", () => {
+    expect(words(drawn("ejector"))).not.toMatch(/\d/);
+    expect(words(figure("ejector"))).toContain("The profiles are qualitative");
+    expect(figure("ejector")).toContain("data-shock");
+  });
+  it("the plot of the bound opens on the example of the page and its controls start there", () => {
+    const t = boundTemperatures(RUN)!, z = g4(reversibleHeatRatio(t));
+    expect(TG_KNOB.def).toBeCloseTo(t.Tg - 273.15, 9);
+    expect(T0_KNOB.def).toBeCloseTo(t.T0 - 273.15, 9);
+    expect(TE_KNOB.def).toBeCloseTo(t.Te - 273.15, 9);
+    expect(words(drawn("bound-plot"))).toContain(`example: ${z}`);
+    expect(words(figure("bound-plot"))).toContain(`gives ${z} units of cold`);
+    //  no corner of the controls leaves the domain of the bound
+    expect(TG_KNOB.min).toBeGreaterThan(T0_KNOB.max);
+    expect(T0_KNOB.min).toBeGreaterThan(TE_KNOB.max);
+    //  what the caption says of water below its normal boiling point, in the example
+    expect(reversibleHeatRatio({ ...t, Tg: 273.15 + 90 })!).toBeGreaterThan(1);
+  });
+  it("the bars of the last figure are one over the ratios of the tables", () => {
+    const rows = Object.fromEntries(paidRows(RUN).map((x) => [x.id, x.paid!]));
+    expect(rows.compressor).toBe(1 / compressorCop(RUN)!);
+    expect(rows.absorption).toBe(1 / ABSORPTION_QUOTE.heatRatio);
+    expect(rows.jet).toBe(1 / jetHeatRatio(RUN)!);
+    expect(rows.reversible).toBe(1 / reversibleHeatRatio(boundTemperatures(RUN))!);
+    //  the compressor's bar is the condenser's duty over the evaporator's, by the first law of the run
+    const e = energy(RUN);
+    expect(1 + rows.compressor!).toBeCloseTo(-e.Qc! / e.Qe!, 6);
+    //  the text calls the bar of the steam jet the longest
+    expect(Math.max(...Object.values(rows))).toBe(rows.jet);
+    for (const v of Object.values(rows)) expect(words(drawn("rejected-heat"))).toContain(g3(1 + v));
+    expect(words(figure("rejected-heat"))).toContain(ABSORPTION_QUOTE.reference);
+    for (const n of niceTicks(0, 6, 6)) expect(Number.isInteger(n)).toBe(true);
   });
 });

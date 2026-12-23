@@ -11392,11 +11392,11 @@
         },
         {
           "concept": "pitzer-equations",
-          "in": "Absorption is drawn, and no number is shown"
+          "in": "Absorption is drawn and quoted, not calculated"
         },
         {
           "concept": "henry-law",
-          "in": "Absorption is drawn, and no number is shown"
+          "in": "Absorption is drawn and quoted, not calculated"
         },
         {
           "concept": "saturation",
