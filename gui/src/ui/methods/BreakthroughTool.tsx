@@ -89,6 +89,7 @@ import { PLOT_COLORS } from "../plotting/plotly.js";
 import {
   BREAKTHROUGH_LIMITS, BREAKTHROUGH_OPENING, BREAKTHROUGH_QUIZ, BREAKTHROUGH_STEPS,
 } from "./breakthroughLesson.js";
+import { BedFrontsFigure } from "./breakthroughFigures.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { useNarrowViewport } from "./methodsChrome.js";
 import { OriginMark, type EngineRun } from "./origin.js";
@@ -815,6 +816,15 @@ export function BreakthroughTool(): JSX.Element {
   );
   const ready = view !== null && comp !== undefined;
 
+  // ---- The bed over its curve: the times of the run, the front velocity of
+  //  Example 4 and the LUB of Example 7, handed to the figure.
+  const outlet = view?.plotted[0];
+  const curve = outlet !== undefined && outlet.endsWith("/c_in") ? view!.data.vars[outlet]!.map((v, i) => [view!.data.t[i]!, v] as const) : undefined;
+  const bedFronts = chapter && curve && t5 !== undefined && t50 !== undefined && t95 !== undefined && tSt !== undefined && uSh !== undefined && lub !== undefined ? (
+    <BedFrontsFigure b={{ L: kL, uSh, t5, t50, t95, tSt, lub, tEnd: curve[curve.length - 1]![0], curve }}
+      mark={<>{liveMark()}<OriginMark of="page" arithmetic="limit of the zone at time t = L − u_sh (t_c − t), with t_c the outlet crossing of 0.05 or of 0.95, u_sh of Example 4 and LUB of Example 7" /></>} />
+  ) : null;
+
   // ---- Example 1: the three times of the curve ------------------------------
   const exampleTimes = (
     <Example n={1} title="Breakthrough, median and exhaustion times">
@@ -1054,7 +1064,7 @@ export function BreakthroughTool(): JSX.Element {
   const blocks: LessonBlock[] = [
     //  The figure stands before its own text: its top is on the first screen.
     { id: "breakthrough-curve", title: BREAKTHROUGH_STEPS[0]!.title,
-      pieces: [bench(figure), { kind: "step", n: 1 }, bench(exampleTimes)] },
+      pieces: [bench(figure), { kind: "step", n: 1 }, ...(bedFronts ? [bench(bedFronts)] : []), bench(exampleTimes)] },
     section("bed-balance", 2, bench(exampleDispersion)),
     section("isotherm", 3, bench(exampleIsotherm)),
     section("stoichiometric-front", 4, bench(exampleFront), bench(exampleIntegral)),
