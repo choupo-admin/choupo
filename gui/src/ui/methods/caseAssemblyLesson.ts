@@ -173,12 +173,14 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
     body: "A component's record is read from three places, and the precedence of records is fixed.  The "
       + "installation catalogue, data/standards/components/<name>.dat, is the base ("
       + at("componentStandards") + ").  A file of the case, constant/components/<name>.dat, found "
-      + "by walking up from the case folder, is laid over the base field by field, so that the case "
-      + "writes only what is specific to it (" + at("componentFile") + ").  The local tier, "
+      + "by walking up from the case folder, comes before the base (" + at("componentFile") + ").  Declared "
+      + "`overlayOf`, it writes only the entries specific to the case and the base supplies the "
+      + "others; declared `variationOf` or `distinctFrom`, it is a full record and is read "
+      + "alone.  The local tier, "
       + "data/local/components/<name>.dat, holds unverified proposals and is read only when "
       + "nothing verified exists (" + at("componentLocalTier") + ").  The precedence, highest "
       + "first, is the case, then the standards, then the local tier.  A case file whose name "
-      + "is the catalogue's must declare what it is, a variation or a held copy, before it "
+      + "is the catalogue's must declare what it is, an overlay, a variation or a held copy, before it "
       + "shadows the catalogue record (" + at("componentShadow") + ").",
     note: "A sealed case (the manifest says `sealed true;`) forbids the catalogue: its own "
       + "constant/components/ is the whole record and a missing component stops the run ("
@@ -347,7 +349,7 @@ export const CASE_ASSEMBLY_QUIZ: readonly QuizQuestion[] = [
       "The one of the local tier",
     ],
     correct: 1,
-    feedback: "The case's file is laid over the catalogue record field by field and wins; the local "
+    feedback: "The case's file comes before the catalogue record, so an entry written in both takes the value of the case; the local "
       + "tier has the lowest precedence (step 5).",
   },
 ];

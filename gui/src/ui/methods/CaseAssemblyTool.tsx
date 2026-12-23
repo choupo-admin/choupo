@@ -52,6 +52,7 @@ import {
 import {
   CASE_ASSEMBLY_LIMITS, CASE_ASSEMBLY_OPENING, CASE_ASSEMBLY_QUIZ, CASE_ASSEMBLY_STEPS,
 } from "./caseAssemblyLesson.js";
+import { ReadingOrderFigure, RecordFigure } from "./CaseAssemblyFigures.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { useCaseFilesRun, useMethodRun } from "../../case/methodRun.js";
 import { filesToCaseFiles, tutorialByName } from "../../cases/tutorials.js";
@@ -401,7 +402,7 @@ export function CaseAssemblyTool(): JSX.Element {
       <Text size="xs" c="dimmed" fw={700} mb={4}>Tiers read for a component record, highest precedence first</Text>
       <Box mb={8}><OriginMark of="page" arithmetic="the order is that of Database::componentDict" /></Box>
       <Grid head={["tier", "path", "role"]} minWidth={420} rows={[
-        ["case", <Mono key="a">constant/components/&lt;name&gt;.dat</Mono>, "laid over the base field by field"],
+        ["case", <Mono key="a">constant/components/&lt;name&gt;.dat</Mono>, "used first: a delta over the base (overlayOf), or a full record read alone (variationOf, distinctFrom)"],
         ["standards", <Mono key="b">data/standards/components/&lt;name&gt;.dat</Mono>, "base; frozen catalogue"],
         ["local", <Mono key="c">data/local/components/&lt;name&gt;.dat</Mono>, "unverified proposals, lowest precedence"],
       ]} />
@@ -493,9 +494,13 @@ export function CaseAssemblyTool(): JSX.Element {
     //  The figure stands before its own text: its top is on the first screen.
     { id: "layout", title: titleOf(1), pieces: [bench(figure), { kind: "step", n: 1 }, bench(example1)] },
     section("grammar", 2, bench(example2)),
-    section("order-of-assembly", 3, bench(assemblyCard), bench(example3)),
+    section("order-of-assembly", 3, bench(assemblyCard),
+      bench(<ReadingOrderFigure mark={<OriginMark of="page" arithmetic="each file is set against the moves that open it, and each damaged copy against the move whose function throws its message" />} />),
+      bench(example3)),
     section("topology-and-state", 4, bench(example4)),
-    section("precedence-of-records", 5, bench(precedenceCard), bench(example5)),
+    section("precedence-of-records", 5, bench(precedenceCard),
+      bench(<RecordFigure mark={<OriginMark of="page" arithmetic="the entries of the case file and of the catalogue record are listed and compared; the file each one is taken from follows the declaration of the case file" />} />),
+      bench(example5)),
     section("files-written", 6, bench(example6)),
     section("damaged-copies", 7, bench(breakCard), bench(example7)),
   ];
