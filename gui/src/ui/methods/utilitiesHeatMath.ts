@@ -29,7 +29,7 @@
       ENGINE's: `tsatWater` reads the recorded saturation rows of the
       steam tables (gui/src/case/waterSaturation.ts), and only the critical
       constants are read from faultDiagnosisMath.WAGNER (the water record);
-    (the one counter-current exchanger of chapter 4 is no longer here: Example 8
+    (the one counter-current exchanger of chapter 4 is no longer here: Example 9
     reads the engine's RATING of a declared area, exchangerRatingRecorded.json,
     C633 A3.)
 

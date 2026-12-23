@@ -328,7 +328,7 @@ function LadderCard(): JSX.Element {
   ];
   const worth = (r: Rung): number | null => (r.tC === null ? null : carnotFactor(r.tC + KELVIN, T0));
   return (
-    <Example n={4} title="Work-equivalent of heat at chosen header pressures and at two higher levels">
+    <Example n={5} title="Work-equivalent of heat at chosen header pressures and at two higher levels">
       <OriginMark of={["engine", "page", "assumption"]}
         run={{ mode: "recorded", case: SATURATION_WITNESS, commit: "recorded rows" }}
         arithmetic="steam: T_sat read between the two adjacent rows of the engine's recorded saturation line (steam tables, rows 1 K apart, ln p linear in 1/T); work-equivalent = 1 − T0/T per kW of heat"
@@ -370,7 +370,7 @@ function ColdCard(): JSX.Element {
   const price = coldPrice(tcC + KELVIN, dT, condC + KELVIN, phi);
   const tEvapC = tcC - dT;
   return (
-    <Example n={5} title="Work per kW of cold: Carnot and real coefficient of performance">
+    <Example n={6} title="Work per kW of cold: Carnot and real coefficient of performance">
       <OriginMark of={["page", "assumption"]}
         arithmetic="T_evap = T_cold − evaporator difference; Carnot COP = T_evap/(T_cond − T_evap); real COP = fraction × Carnot COP; work per kW of cold = 1/COP"
         set={["the temperature of the cold", "the evaporator difference", "the condensing temperature", "the fraction of Carnot"]}
@@ -408,7 +408,7 @@ function ColdCard(): JSX.Element {
 function RefrigerantCard(): JSX.Element {
   const [rejectC, setRejectC] = useState(35);
   return (
-    <Example n={6} title="Working range of seven refrigerants">
+    <Example n={7} title="Working range of seven refrigerants">
       <OriginMark of={["page", "assumption"]}
         arithmetic="°C = K − 273.15; a fluid condenses at the rejection temperature when that temperature is below its Tc"
         set={["the temperature at which the heat is rejected"]}
@@ -434,7 +434,7 @@ function RefrigerantCard(): JSX.Element {
 
 // ---- heat pump -----------------------------------------------------------------
 
-/** Example 7's fixed case: source and delivery in degrees C, exchanger difference in K, fraction of Carnot. */
+/** Example 8's fixed case: source and delivery in degrees C, exchanger difference in K, fraction of Carnot. */
 export const HEAT_PUMP_EXAMPLE = { sourceC: 20, deliveredC: 80, dT: 5, fraction: 0.5 } as const;
 
 function HeatPumpCard(): JSX.Element {
@@ -448,7 +448,7 @@ function HeatPumpCard(): JSX.Element {
   const cell = (h: ReturnType<typeof heatPumpPrice>, f: (x: NonNullable<ReturnType<typeof heatPumpPrice>>) => string): string =>
     (h === null ? "—" : f(h));
   return (
-    <Example n={7} title="Heat pump raising heat from a source at 20 °C to 80 °C">
+    <Example n={8} title="Heat pump raising heat from a source at 20 °C to 80 °C">
       <OriginMark of={["page", "assumption"]}
         arithmetic="T_evap = T_source − ΔT; T_cond = T_delivered + ΔT; Carnot heating COP = T_cond/(T_cond − T_evap); heat per kW of work = fraction × Carnot COP; heat from the source = that − 1"
         set={["the source and delivery temperatures", "the difference at each exchanger", "the fraction of Carnot"]} />
@@ -499,7 +499,7 @@ function RecoveryCard(): JSX.Element {
   const sel = RATING_ROWS[k]!;
   const first = RATING_ROWS[0]!, last = RATING_ROWS[RATING_ROWS.length - 1]!;
   return (
-    <Example n={8} title="The engine rates an exchanger: the smallest temperature difference falls as the area rises">
+    <Example n={9} title="The engine rates an exchanger: the smallest temperature difference falls as the area rises">
       <OriginMark of="engine" run={{ mode: "recorded", case: RATING_WITNESS, commit: "eight native runs, only the declared area edited" }}
         note="every number of the table and the chart is what the unit printed at that declared area; the page computes none of them" />
       <Text size="sm">
@@ -553,7 +553,7 @@ function SteamCard(): JSX.Element {
   const tsat = sup ? null : tsatWater(pMPa * 1e6);
   const eta = (tC: number): number => carnotFactor(tC + KELVIN, tSinkC + KELVIN);
   return (
-    <Example n={9} title="Subcritical or supercritical boiler, and the Carnot bound of its steam">
+    <Example n={10} title="Subcritical or supercritical boiler, and the Carnot bound of its steam">
       <OriginMark of={["engine", "page", "assumption"]}
         run={{ mode: "recorded", case: SATURATION_WITNESS, commit: "recorded rows" }}
         arithmetic="supercritical when the pressure exceeds the critical pressure; otherwise T_sat read between the two adjacent rows of the engine's recorded saturation line (steam tables); bound = 1 − T_sink/T_steam"
@@ -584,7 +584,7 @@ const pct = (v: number): string => `${v >= 0 ? "+" : ""}${(100 * v).toFixed(2)} 
 
 function EngineSteamCard(): JSX.Element {
   return (
-    <Example n={10} title="The engine's saturation states at the three steam levels">
+    <Example n={4} title="The engine's saturation states at the three steam levels">
       <OriginMark of={["engine", "page"]}
         run={{ mode: "recorded", case: STEAM_WITNESS, commit: "golden rows" }}
         arithmetic="latent heat = h_V − h_L of the engine's saturated states; gap = (record − engine)/engine"
@@ -615,11 +615,19 @@ function EngineSteamCard(): JSX.Element {
   );
 }
 
+/** The reader's name of each recorded state of Example 11. */
+const STATE_NAME: Readonly<Record<string, string>> = {
+  satHP: "saturated, steamHP level", satNear640: "saturated, near critical", satNear646: "saturated, nearer critical",
+  sub10MPa_T560: "liquid, before boiling", sub10MPa_T600: "vapour, after boiling",
+  super25MPa_T600: "single phase", super25MPa_T640: "single phase", super25MPa_T650: "single phase",
+  super25MPa_T660: "single phase", super25MPa_T700: "single phase", super25MPa_T800: "single phase",
+};
+
 function BoilerStatesCard(): JSX.Element {
   const approach = [...APPROACH_OPS];
   const iso = (ops: readonly string[]): JSX.Element[] => ops.map((op) => (
     <Table.Tr key={op}>
-      <Table.Td>{op}</Table.Td><Table.Td>{steamRow(op, "T")}</Table.Td>
+      <Table.Td>{STATE_NAME[op] ?? op}</Table.Td><Table.Td>{steamRow(op, "T")}</Table.Td>
       <Table.Td>{g4(steamRow(op, "rho"))}</Table.Td><Table.Td>{g4(steamRow(op, "h") / 1000)}</Table.Td>
       <Table.Td>{g4(steamRow(op, "cp") / 1000)}</Table.Td>
     </Table.Tr>
@@ -628,7 +636,7 @@ function BoilerStatesCard(): JSX.Element {
     <Example n={11} title="Water near the critical point and on a subcritical and a supercritical isobar">
       <OriginMark of="engine"
         run={{ mode: "recorded", case: STEAM_WITNESS, commit: "golden rows" }}
-        note="every cell is a golden row of the case; the isobars are the engine's states at the pressure and temperature of each row" />
+        note="every cell is a stored result of the case; the isobars are the engine's states at the pressure and temperature of each row" />
       <Box style={SCROLL}>
         <Table withTableBorder fz="xs" w="auto" data-table="approach-critical">
           <Table.Thead><Table.Tr>
@@ -638,7 +646,7 @@ function BoilerStatesCard(): JSX.Element {
           <Table.Tbody>
             {approach.map((op) => (
               <Table.Tr key={op}>
-                <Table.Td>{op}</Table.Td><Table.Td>{steamRow(op, "T")}</Table.Td>
+                <Table.Td>{STATE_NAME[op] ?? op}</Table.Td><Table.Td>{steamRow(op, "T")}</Table.Td>
                 <Table.Td>{g4(steamRow(op, "psat") / 1e6)}</Table.Td>
                 <Table.Td>{g4(steamRow(op, "rhoL"))}</Table.Td><Table.Td>{g4(steamRow(op, "rhoV"))}</Table.Td>
                 <Table.Td>{g4(latentHeat(op) / 1000)}</Table.Td>
@@ -671,7 +679,7 @@ function PurePhCard(): JSX.Element {
     <Example n={12} title="The pH of pure water against temperature, and water open to air">
       <OriginMark of="engine"
         run={{ mode: "recorded", case: WATER_WITNESS, commit: "golden rows" }}
-        note="pH solved from electroneutrality; the air-saturated row is the golden row air25 of props/electrolyte/rainwater_air" />
+        note="pH solved from electroneutrality; the air-saturated row is the stored result air25 of props/electrolyte/rainwater_air" />
       <Box style={SCROLL}>
         <Table withTableBorder fz="xs" w="auto" data-table="neutral-ph">
           <Table.Thead><Table.Tr>
@@ -688,7 +696,7 @@ function PurePhCard(): JSX.Element {
         </Table>
       </Box>
       <Text size="sm">
-        Dissolved oxygen of the air-saturated water at 25 °C: {g4(1000 * air.m_O2!)} mmol/kg (golden row m_O2); the molality that
+        Dissolved oxygen of the air-saturated water at 25 °C: {g4(1000 * air.m_O2!)} mmol/kg (stored result m_O2); the molality that
         a deaerator removes.
       </Text>
     </Example>

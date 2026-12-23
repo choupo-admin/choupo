@@ -375,19 +375,23 @@ function CompositeSvg({ hot: hotK, cold: coldK, offset: offsetK, qh: qhK, qc: qc
   const pinch = pinchK && { Thot: u.tNum(pinchK.Thot), Tcold: u.tNum(pinchK.Tcold),
     H: u.qNum(pinchK.H), dT: pinchK.dT };
   const coldS = cold.map((p) => ({ T_K: p.T_K, H_kW: p.H_kW + offset }));
-  const frame = makeFrame([...hot, ...coldS]);
+  // room under the curves for the two rows of brackets, clear of the cold start
+  const tAll = [...hot, ...coldS].map((p) => p.T_K);
+  const tBottom = Math.min(...tAll) - 0.09 * (Math.max(...tAll) - Math.min(...tAll));
+  const frame = makeFrame([...hot, ...coldS, { T_K: tBottom, H_kW: 0 }]);
   const hotEnd = hot[hot.length - 1]!.H_kW;
   const yB = Y1 - 8;
+  const ROW = 22;   // the label of the lower row fits under the upper bracket
   const bracket = (h0: number, h1: number, label: string, col: string, row: number) => (
     <g key={label}>
-      <line x1={frame.toX(h0)} y1={yB - 14 * row} x2={frame.toX(h1)} y2={yB - 14 * row}
+      <line x1={frame.toX(h0)} y1={yB - ROW * row} x2={frame.toX(h1)} y2={yB - ROW * row}
         stroke={col} strokeWidth={2} />
-      <line x1={frame.toX(h0)} y1={yB - 14 * row - 4} x2={frame.toX(h0)} y2={yB - 14 * row + 4}
+      <line x1={frame.toX(h0)} y1={yB - ROW * row - 4} x2={frame.toX(h0)} y2={yB - ROW * row + 4}
         stroke={col} strokeWidth={1.2} />
-      <line x1={frame.toX(h1)} y1={yB - 14 * row - 4} x2={frame.toX(h1)} y2={yB - 14 * row + 4}
+      <line x1={frame.toX(h1)} y1={yB - ROW * row - 4} x2={frame.toX(h1)} y2={yB - ROW * row + 4}
         stroke={col} strokeWidth={1.2} />
-      <text x={(frame.toX(h0) + frame.toX(h1)) / 2} y={yB - 14 * row - 6}
-        textAnchor="middle" fontSize={10} fill={col}>{label}</text>
+      <text x={h0 === 0 ? frame.toX(h0) + 4 : (frame.toX(h0) + frame.toX(h1)) / 2} y={yB - ROW * row - 6}
+        textAnchor={h0 === 0 ? "start" : "middle"} fontSize={10} fill={col}>{label}</text>
     </g>
   );
   return (
@@ -406,8 +410,8 @@ function CompositeSvg({ hot: hotK, cold: coldK, offset: offsetK, qh: qhK, qc: qc
             stroke={PINCH} strokeWidth={2.4} />
           <circle cx={frame.toX(pinch.H)} cy={frame.toY(pinch.Thot)} r={3.5} fill={PINCH} />
           <circle cx={frame.toX(pinch.H)} cy={frame.toY(pinch.Tcold)} r={3.5} fill={PINCH} />
-          <text x={frame.toX(pinch.H) + 8} y={frame.toY((pinch.Thot + pinch.Tcold) / 2) + 4}
-            fontSize={10} fill={PINCH}>
+          <text x={frame.toX(pinch.H) + 8} y={frame.toY(pinch.Tcold) + 16}
+            fontSize={10} fill={INK}>
             pinch: ΔTmin = {u.dT(pinch.dT, 0)} {u.tLabel} ({u.n(pinch.Tcold)} / {u.n(pinch.Thot)} {u.tLabel})
           </text>
         </g>
@@ -480,7 +484,7 @@ export function GccSvg({ gcc: gccK, pinchStars: starsK, u }: { gcc: CurvePoint[]
         );
       })}
       <line x1={x0} y1={Y0} x2={x0} y2={Y1} stroke={INK} strokeWidth={1.6} data-q-zero="" />
-      <text x={x0 + 4} y={Y0 + 10} fontSize={10} fill={INK}>Q = 0</text>
+      <text x={x0} y={Y0 - 5} textAnchor="middle" fontSize={10} fill={INK}>Q = 0</text>
       <polyline points={polyline(frame, gcc)} fill="none"
         stroke={GCC} strokeWidth={2.2} />
       {top && (
@@ -495,8 +499,9 @@ export function GccSvg({ gcc: gccK, pinchStars: starsK, u }: { gcc: CurvePoint[]
         <g key={t}>
           <circle cx={x0} cy={frame.toY(t)} r={5}
             fill={PINCH} stroke="var(--mantine-color-body)" strokeWidth={1.5} />
-          <text x={x0 + 8} y={frame.toY(t) - 6}
-            fontSize={11} fill={PINCH}>pinch: no heat crosses here · T* = {u.n(t)} {u.tLabel}</text>
+          {/* between the two branches that open to the right of the pinch */}
+          <text x={x0 + 60} y={frame.toY(t) + 4} paintOrder="stroke" stroke="var(--mantine-color-body)" strokeWidth={3}
+            fontSize={11} fill={INK}>pinch: no heat crosses here · T* = {u.n(t)} {u.tLabel}</text>
         </g>
       ))}
       <text x={X1 - 4} y={pinchY - 40} textAnchor="end" fontSize={11} fill={INK}>
@@ -612,6 +617,9 @@ function CascadeTable({ rows, u }: { rows: ProblemRow[]; u: PinchUnits }): JSX.E
 
 // ---- The candidate-matches table --------------------------------------------
 
+/** The reader's words for the engine's region keys. */
+const REGION_NAME: Readonly<Record<string, string>> = { abovePinch: "above the pinch", belowPinch: "below the pinch" };
+
 function MatchesTable({ matches, u }: { matches: CandidateMatch[]; u: PinchUnits }): JSX.Element {
   //  Unsorted until the reader clicks: the engine's order ranks nothing.
   const s = useSortable(matches, {
@@ -639,7 +647,7 @@ function MatchesTable({ matches, u }: { matches: CandidateMatch[]; u: PinchUnits
             return (
               <Table.Tr key={i}
                 style={flag === "infeasible" ? { opacity: 0.65 } : undefined}>
-                <Table.Td>{m.region}</Table.Td>
+                <Table.Td>{REGION_NAME[m.region] ?? m.region}</Table.Td>
                 <Table.Td>{m.hotStream}</Table.Td>
                 <Table.Td>{m.coldStream}</Table.Td>
                 <Table.Td>{u.Q(m.maximumCandidateDuty_kW, 1)}</Table.Td>
@@ -892,11 +900,11 @@ export function PinchCompositeTool(
           <Button size="compact-xs" variant="subtle" color="gray"
             onClick={() => setKnobValues(Object.fromEntries(
               PINCH_KNOBS.map((k) => [k.id, k.value])))}>
-            reset to the witness
+            reset to the values of the case
           </Button>
           <PanelNote>
             Chapter case: choupoSolve (WASM) runs in the browser
-            on the four-stream witness case, with the knob values written into
+            on the four-stream case, with the values of the controls written into
             its own dicts; every number beside the curves is the engine&apos;s
             output.  Each stream is a heater or cooler of fixed duty, so a
             supply temperature or a flow moved here moves the target
@@ -1136,7 +1144,7 @@ export function PinchCompositeTool(
         <Stack gap={4} h="100%" style={{ minHeight: 0 }}>
           <Text size="xs" c="dimmed" style={{ flexShrink: 0 }}>
             The corrected-cascade column of the engine&apos;s problem table
-            (the worked cascade, further down) against the shifted
+            (the worked cascade, above) against the shifted
             temperature T*.  It touches zero at a pinch, and only at an end
             of the range when there is none.
           </Text>
@@ -1271,8 +1279,7 @@ export function PinchCompositeTool(
       <Text size="sm">
         With the source Chapter case, choupoSolve, compiled to WebAssembly, runs in this
         browser on the case <code>tutorials/{PINCH_WITNESS}</code>,
-        with the values of the controls written into its own dicts (methodRun&apos;s
-        scalar override); in Current-run mode the page reads the files of
+        with the values of the controls written into its own dicts; in Current-run mode the page reads the files of
         the case open in the workbench.  The engine&apos;s pinch pass is{" "}
         <code>src/postProcessing/PinchPass.H</code> /{" "}
         <code>PinchPass.cpp</code>; it is declared in the case&apos;s{" "}

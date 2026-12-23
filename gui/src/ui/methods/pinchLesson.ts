@@ -268,8 +268,8 @@ A &= \frac{Q}{U \cdot \Delta T_\mathrm{lm}}
       + "capital.  The engine's pinch pass reports the energy targets only: area targets, the number of "
       + "units and the cost against \\(\\Delta T_\\mathrm{min}\\) are outside it, so this chapter gives "
       + "the energy term of the relation and states the capital term without evaluating it.  Evaluating "
-      + "the sum at several approaches and reading the lowest is the "
-      + "supertargeting step this tool has not built.",
+      + "the sum at several approaches and reading the lowest is "
+      + "called supertargeting; it is not carried out here.",
     formula: String.raw`\begin{aligned}
 C_\mathrm{annual}(\Delta T_\mathrm{min}) &= c_H\,Q_\mathrm{H,min} + c_C\,Q_\mathrm{C,min} + f_A \sum_k C_A(A_k)\\[4pt]
 A_k &= \frac{Q_k}{U_k\,\Delta T_{\mathrm{lm},k}}
@@ -577,8 +577,7 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
     title: "Area, exchanger count and capital cost",
     body: "The capital term of the ΔT_min trade-off is stated in this chapter "
       + "and computed nowhere in it: vertical-area targeting, the "
-      + "minimum-units count and a cost target are a later phase of the "
-      + "pinch programme that has not been authorised or built. The chapter "
+      + "minimum-units count and a cost target are not evaluated. The chapter "
       + "therefore shows that a smaller ΔT_min lowers the utility targets; "
       + "where the energy saving meets the cost of surface is outside it, "
       + "and no number here is such a balance.",

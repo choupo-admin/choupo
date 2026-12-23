@@ -273,7 +273,7 @@ describe("the limits", () => {
   it("the capital term of the approach is stated and not computed", () => {
     const l = prose(limit("no-area-or-cost").body);
     expect(l).toContain("computed nowhere in it");
-    expect(l).toContain("has not been authorised or built");
+    expect(l).toContain("a cost target are not evaluated");
     expect(prose(titled("Total annual cost and the choice of the approach").body))
       .toContain("reports the energy targets only");
   });

@@ -598,8 +598,8 @@ export const COLUMN_DESIGN_LIMITS: readonly { id: string; title: string; body: s
       + "at the largest recorded stage count is an upper bound of it. The engine also "
       + "computes a minimum reflux by the boundary value method under constant molar "
       + "overflow, for binary and ternary homogeneous mixtures (MinimumReflux.H, the "
-      + "minimumReflux property operation); the record of this chapter was written before "
-      + "it and carries the bracket only.",
+      + "minimumReflux property operation); the results shown here carry the "
+      + "bracket only.",
   },
   {
     id: "trays-not-packing",

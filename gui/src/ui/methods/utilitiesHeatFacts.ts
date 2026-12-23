@@ -29,7 +29,7 @@
   (R) steady/heat/heatExchanger01_water_water RATED at eight declared areas
     (bin/curate/c633_exchanger_rows.py into exchangerRatingRecorded.json): the
     engine's duty, outlets, log-mean difference, effectiveness and smallest
-    temperature difference of the unit at each area; Example 8 reads them and
+    temperature difference of the unit at each area; Example 9 reads them and
     designs nothing.
   PAGE: the latent heat hV - hL, the relative gap of a record's value from the
   engine's and of its pressure, the ratio of the liquid and vapour densities.
@@ -93,7 +93,7 @@ export const NEUTRAL_PH = [25, 100, 250].map((tC) => ({
   tC, pH: neutral[`pure${tC}`]!.pH!, mOH: neutral[`pure${tC}`]!.m_OH!,
 }));
 
-// ---- Example 8: the engine RATES a declared area -------------------------------------------------
+// ---- Example 9: the engine RATES a declared area -------------------------------------------------
 
 export const RATING_WITNESS = "steady/heat/heatExchanger01_water_water";
 /** ENGINE (recorded native runs): what the unit `hx` printed at one declared area (m2). */

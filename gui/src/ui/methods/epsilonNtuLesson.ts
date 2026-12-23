@@ -495,10 +495,7 @@ export const ENTU_LIMITS: readonly { id: string; title: string; body: string }[]
       + "arrangement. The unit reads `flow` as a single word: co, cocurrent "
       + "and parallel are co-current, counter and countercurrent are "
       + "counter-current, and any other word (crossflow, a capital Co, a "
-      + "typo) is refused by name, with the accepted set in the message. "
-      + "An earlier version fell back to counter-current instead, which is the "
-      + "optimistic arrangement, so a typo undersized the exchanger "
-      + "at exit 0.",
+      + "typo) is refused by name, with the accepted set in the message.",
   },
 ];
 

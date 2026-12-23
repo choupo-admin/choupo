@@ -172,11 +172,11 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "2186 kJ/kg at 2.5 bar, 1991 kJ/kg at 11 bar, 1714 kJ/kg at 41 bar.  The latent heat falls as "
       + "the pressure rises and vanishes at the critical point.  The record headers give the working "
       + "ranges: low pressure for duties below about 120 °C, medium pressure for 130 to 175 °C, high "
-      + "pressure above about 180 °C, and hot oil above about 250 °C.  Example 10 sets the engine's own "
+      + "pressure above about 180 °C, and hot oil above about 250 °C.  Example 4 sets the engine's own "
       + "saturation states of water at the three supply temperatures beside the typed pressures and latent heats.",
     formula: String.raw`\ln\frac{p}{P_\mathrm{crit}} = \frac{T_\mathrm{crit}}{T_\mathrm{sat}}\sum_{i=1}^{6} a_i\,u^{e_i}, \qquad u = 1 - \frac{T_\mathrm{sat}}{T_\mathrm{crit}}`,
     where: [
-      { sym: "p", means: "The saturation pressure of water at T_sat; the page solves the equation for the T_sat that gives the header pressure.", unit: "Pa" },
+      { sym: "p", means: "The saturation pressure of water at T_sat.", unit: "Pa" },
       { sym: "P_\\mathrm{crit}", means: "The critical pressure of water that reduces the equation, 22.064 MPa.", unit: "Pa" },
       { sym: "T_\\mathrm{crit}", means: "The critical temperature of water that reduces the equation, 647.096 K.", unit: "K" },
       { sym: "T_\\mathrm{sat}", means: "The saturation temperature: the temperature at which steam of the pressure p condenses.", unit: "K" },
@@ -245,7 +245,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "3.5097, a declared fraction of 0.50, real COP 1.7549, hence 0.5698 units of electricity per "
       + "unit of cold.  The record calls its result a lower bound, since a real condenser condenses "
       + "above the cooling-water return.  The chilled-water record quotes a COP of about 4 to 5 for "
-      + "cold at 7 to 12 °C.  Example 5 evaluates the same relations with a temperature difference at "
+      + "cold at 7 to 12 °C.  Example 6 evaluates the same relations with a temperature difference at "
       + "the evaporator.",
     formula: String.raw`\mathrm{COP}_\mathrm{Carnot} = \frac{T_\mathrm{evap}}{T_\mathrm{cond} - T_\mathrm{evap}}, \qquad w = \frac{1}{\varphi\,\mathrm{COP}_\mathrm{Carnot}}`,
     where: [
@@ -280,7 +280,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "chilled water and the propylene-glycol brine; the brine's record states that below -25 °C a "
       + "direct refrigerant is to be preferred.  Of the seven fluids the catalogue carries one as a "
       + "utility, refrigerationNH3.  The others are components without a utility record, so the "
-      + "engine's allocation finds no level for a duty colder than 239.82 K less "
+      + "engine's allocation finds no level for a duty colder than 239.82 K plus "
       + "\\(\\Delta T_\\mathrm{min}\\) and reports that none is adequate.",
     formula: String.raw`T_\mathrm{evap} \ge T_\mathrm{b}\ \ \text{(evaporator at or above 1 atm)}, \qquad T_\mathrm{cond} < T_\mathrm{c}`,
     where: [
@@ -300,7 +300,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "\\(T_\\mathrm{cond}/(T_\\mathrm{cond} - T_\\mathrm{evap})\\), at a fraction \\(\\varphi\\) of its value as the "
       + "real machine and sets the result beside the other utilities of the ladder.  The heat delivered per unit of work "
       + "falls as the lift grows, so a heat pump serves where heat at low temperature is to be raised by some tens of "
-      + "kelvin.  Example 7 raises heat from a source at 20 °C to 80 °C.",
+      + "kelvin.  Example 8 raises heat from a source at 20 °C to 80 °C.",
     formula: String.raw`\mathrm{COP}_\mathrm{h} = \frac{T_\mathrm{cond}}{T_\mathrm{cond} - T_\mathrm{evap}}, \qquad T_\mathrm{evap} = T_\mathrm{src} - \Delta T_\mathrm{x}, \qquad T_\mathrm{cond} = T_\mathrm{del} + \Delta T_\mathrm{x}, \qquad \frac{Q_\mathrm{del}}{W} = \varphi\,\mathrm{COP}_\mathrm{h}`,
     where: [
       { sym: "\\mathrm{COP}_\\mathrm{h}", means: "The heating coefficient of performance of a reversible heat pump: heat delivered per unit of work.", unit: "-" },
@@ -326,7 +326,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "{@log-mean-difference|log-mean difference} falls with it.  A small \\(\\Delta T_\\mathrm{min}\\) requires more area and saves "
       + "utility, a large one the reverse; {@heat-pinch|pinch analysis} sets this trade-off for a whole process.  "
       + "The engine's exchanger works the other way round: the area is the hardware, declared, and the outlet "
-      + "temperatures and the duty are results.  Example 8 therefore reads the engine's RATING of one exchanger at eight "
+      + "temperatures and the duty are results.  Example 9 therefore reads the engine's RATING of one exchanger at eight "
       + "declared areas, and shows the smallest temperature difference falling as the area rises while the duty "
       + "flattens at the limit set by the smaller heat-capacity flow.  Heat that leaves a recovery exchanger below about the "
       + "cooling-water temperature plus \\(\\Delta T_\\mathrm{min}\\) can be given only to cooling water "
@@ -448,7 +448,7 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
       "Changes nothing: the area is fixed by the duty",
     ],
     correct: 0,
-    feedback: "Q = CPmin (Th,in - Tc,in - dTmin) grows as dTmin falls, and the log-mean difference shrinks with it, so the area grows; the engine's rating of one exchanger at rising areas shows the same (section Heat recovery before the cold utility, Example 8).",
+    feedback: "Q = CPmin (Th,in - Tc,in - dTmin) grows as dTmin falls, and the log-mean difference shrinks with it, so the area grows; the engine's rating of one exchanger at rising areas shows the same (section Heat recovery before the cold utility, Example 9).",
   },
   {
     id: "steam-temperature-from-pressure", steps: [3],
@@ -513,7 +513,7 @@ export const UTILITIES_LIMITS: readonly { id: string; title: string; body: strin
   {
     id: "inputs-not-facts",
     title: "Utility levels entered as inputs",
-    body: "The temperatures of the thermal oil and of the fired heater in Example 4, the header "
+    body: "The temperatures of the thermal oil and of the fired heater in Example 5, the header "
       + "pressures, the fraction of the Carnot COP, the exchanger differences and the heat-transfer "
       + "coefficient are inputs whose defaults are placeholders.  The page states no price: the "
       + "catalogue's costs are declared assumptions of its records, and worth is shown as work per unit "

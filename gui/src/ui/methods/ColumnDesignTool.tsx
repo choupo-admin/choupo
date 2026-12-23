@@ -158,6 +158,11 @@ function enginePrice(id: SystemId): number {
   return designCurve(id)[0]!.reboilerUtility.EUR_per_kWh;
 }
 
+/** The reader's words for the two utility records the recorded points name. */
+function utilityName(key: string): string {
+  return ({ coolingWater: "cooling water", steamLP: "low-pressure steam" } as Record<string, string>)[key] ?? key;
+}
+
 const DEFAULT_CHARGE = Number(capitalRecovery(0.10, 15).toFixed(2));
 
 // ---- small layout helpers -----------------------------------------------------------
@@ -288,7 +293,7 @@ function txySpec(id: SystemId, xD: number): ChartSpec {
   if (az !== null) {
     shapes.push({ type: "line", x0: az, x1: az, y0: lo, y1: hi, line: { color: COL.warm2, width: 1.5 } });
     annotations.push({ x: az, y: hi, text: "azeotrope", showarrow: false, yanchor: "bottom",
-      xanchor: "right" });
+      xanchor: "left" });
   }
   return { title: `${feed.label}: T-x-y at 1 atm`,
     x: `light-key (${feed.lk}) mole fraction`, y: "temperature [K], 1 atm",
@@ -482,7 +487,7 @@ export function ColumnDesignTool(): JSX.Element {
           <Table.Thead><Table.Tr>
             <Table.Th>N</Table.Th><Table.Th>feed stage</Table.Th><Table.Th>R</Table.Th>
             <Table.Th>D [kmol/h]</Table.Th><Table.Th>x_D (light key) reached</Table.Th>
-            <Table.Th>x_B (heavy key) reached</Table.Th><Table.Th>Q_reb [kW]</Table.Th>
+            <Table.Th>heavy key in the bottoms reached</Table.Th><Table.Th>Q_reb [kW]</Table.Th>
             <Table.Th>Q_cond [kW]</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -597,7 +602,7 @@ export function ColumnDesignTool(): JSX.Element {
           bottoms side: liquid at x = {f(scan.xBubble[0]!, 3)} boils at {f(scan.Tbubble[0]!, 1)} K
           (scan point richest in {feed.hk})
         </Chip>
-        <Chip color="gray">condenser utility: {optPt.condenserUtility.utility}; reboiler utility: {optPt.reboilerUtility.utility}</Chip>
+        <Chip color="gray">condenser utility: {utilityName(optPt.condenserUtility.utility)}; reboiler utility: {utilityName(optPt.reboilerUtility.utility)}</Chip>
       </Group>
       <Text size="sm">
         At 1 atm the overhead condenses well above the temperature of cooling water, and the base
