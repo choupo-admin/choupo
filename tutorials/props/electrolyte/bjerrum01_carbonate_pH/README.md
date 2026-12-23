@@ -14,7 +14,7 @@ and carbonate are equal at **pH 10.26**.
 * **The crossings sit just below the two pK values.** These are 6.352 and 10.329. The shift is the
   work of the activity coefficients, larger for the doubly charged carbonate.
 * **The solution buffers near a pK.** Around pH 6.3, 0.1 mmol/kg of sodium moves the pH by 0.17;
-  around pH 8.3 a fifth of that moves it by 0.35.
+  around pH 8.3 a fifth of that moves it by 0.34.
 
 ## The number to check
 
