@@ -29,6 +29,7 @@ import { Box, Stack, Table, Text, Title } from "@mantine/core";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
+import { LoadingAndFloodFigure } from "./packingCorrelationsFigures.js";
 import { PACKING_LIMITS, PACKING_OPENING, PACKING_PROBLEMS, PACKING_QUIZ, PACKING_STEPS } from "./packingCorrelationsLesson.js";
 import { PACKING_RUNS, PC, WINDOWS, lowestLoadDev, packingProblemSolutions, stepRows, valenzAreaTable, type Row } from "./packingCorrelationsFacts.js";
 
@@ -149,7 +150,7 @@ export function packingBlocks(): LessonBlock[] {
   };
   const steps: LessonBlock[] = PACKING_STEPS.map((s) => ({
     id: `step${s.n}`, title: s.title,
-    pieces: [{ kind: "step", n: s.n } as Piece, bench(<NumberCard n={s.n} extra={extras[s.n]} />)],
+    pieces: [{ kind: "step", n: s.n } as Piece, ...(s.n === 7 ? [bench(<LoadingAndFloodFigure mark={<OriginMark of="reference" note="Wang (2015), Appendix C, Table C.1: the measured points of the second laboratory, read from the file of packingHydraulics01, with the flood criterion that case declares" />} />)] : []), bench(<NumberCard n={s.n} extra={extras[s.n]} />)],
   }));
   return [...steps, { id: "problems", title: "Open problems with worked solutions", pieces: [bench(<Problems />)] }];
 }
