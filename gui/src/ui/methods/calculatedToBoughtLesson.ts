@@ -180,7 +180,7 @@ export const CB_STEPS: readonly LessonStep[] = [
         eq: String.raw`\frac{A_{\mathrm{bought}}}{A_{\min}} - 1 = \frac{d^{2}}{d_{\min}^{2}} - 1 = \frac{v_{\max}}{v} - 1` },
     ],
     note: "In the engine (PipeHeaderSize.cpp), the required bore is sqrt(4 Q / (pi v_max)) and the nominal size is the first declared bore at or above it, the same relation as the first form.  The line list "
-      + "prints the bought bore and velocity, so d_min is computed from them.  The suction line follows a different rule and is not read.  The case declares a price for the 4 in line only.",
+      + "prints the bought bore and velocity, so d_min is computed from them.  The ceiling of the suction line rises with the bore, so its smallest bore does not follow from this relation and is not computed.  The case declares a price for the 4 in line only.",
   },
   {
     n: 5,

@@ -85,7 +85,7 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       + "As the engine evaluates it, the operators per shift are Turton's correlation in the number of particulate-solids steps \\(P\\) and of non-particulate "
       + "processing steps \\(N_{np}\\) (or a crew declared in the case), the positions are 4.5 times that number, and the labour bill is the positions times the "
       + "loaded wage times the paid hours. The wage is the cost of an hour paid.",
-    formula: String.raw`H_{post}=n_{s}\,h_{s}\,D\qquad N_{hired}=\left\lceil N_{shift}\,\frac{H_{post}}{H_{op}}\right\rceil\qquad C_{OL}=N_{hired}\,w\,H_{op}\qquad N_{OL}=\left(6.29+31.7\,P^{2}+0.23\,N_{np}\right)^{1/2}`,
+    formula: String.raw`\begin{aligned}&H_{post}=n_{s}\,h_{s}\,D\qquad N_{hired}=\left\lceil N_{shift}\,\frac{H_{post}}{H_{op}}\right\rceil\\[4pt]&C_{OL}=N_{hired}\,w\,H_{op}\qquad N_{OL}=\left(6.29+31.7\,P^{2}+0.23\,N_{np}\right)^{1/2}\end{aligned}`,
     where: [
       { sym: "H_{post}", means: "hours a year a post must be staffed", unit: "hour per year" },
       { sym: "n_{s}", means: "shifts worked per day" },
@@ -146,7 +146,7 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       + "fixed capital, so an outflow at \\(j<0\\) is compounded to start-up by the same factor \\((1+i)^{-j}\\); the working capital is invested in full at year 0; "
       + "a loss year's tax is a credit unless the case declares otherwise; a ramp-up, a start-up cost and a royalty window enter the year they belong to; a loan "
       + "changes the equity view and leaves the project NPV unchanged.",
-    formula: String.raw`\mathrm{CF}_{j}=(R_{j}-K_{j}-d_{j})(1-t)+d_{j}\qquad \mathrm{NPV}=\sum_{j=-N_c+1}^{n}\frac{\mathrm{CF}_{j}}{(1+i)^{j}}\qquad \mathrm{CF}_{n}=\mathrm{CF}^{\mathrm{op}}_{n}+W+\sigma\,I\,(1-t)\qquad 1+i=(1+T_{1})(1+T_{2})`,
+    formula: String.raw`\begin{aligned}&\mathrm{CF}_{j}=(R_{j}-K_{j}-d_{j})(1-t)+d_{j}\qquad \mathrm{NPV}=\sum_{j=-N_c+1}^{n}\frac{\mathrm{CF}_{j}}{(1+i)^{j}}\\[4pt]&\mathrm{CF}_{n}=\mathrm{CF}^{\mathrm{op}}_{n}+W+\sigma\,I\,(1-t)\qquad 1+i=(1+T_{1})(1+T_{2})\end{aligned}`,
     where: [
       { sym: "\\mathrm{CF}_{n}", means: "after-tax cash flow of the last year n, with working capital and salvage returned", unit: "million EUR" },
       { sym: "\\mathrm{CF}^{\\mathrm{op}}_{n}", means: "after-tax cash flow of the last year from operation alone", unit: "million EUR" },

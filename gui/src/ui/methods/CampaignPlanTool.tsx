@@ -116,7 +116,7 @@ export function ToyA({ k, setK }: { k: ToyAKnobs; setK: (k: ToyAKnobs) => void }
         code that draws the engine&apos;s plan, with the limiting stage outlined.
       </HalfBanner>
       <OriginMark of={["page", "assumption", "reference"]}
-        note="a second implementation of BatchPlanPass.H in this chapter, held by a test to what the engine published for two cases" />
+        note="the engine's method (BatchPlanPass.H) evaluated in this chapter; it reproduces the plans the engine published for two cases" />
       <Box mt="sm" style={{ display: "grid", gap: 12,
                             gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))" }}>
         <KnobSlider knob={KNOB_LOT} value={k.lot} onChange={(v) => setK({ ...k, lot: v })} />
@@ -703,7 +703,7 @@ export function CampaignPlanTool(): JSX.Element {
   const train2 = plan2?.trains[0] ?? null;
   const sumProducts = plan2 ? plan2.productTrains.reduce((s, p) => s + p.requiredTime, 0) : NaN;
   const Ex7 = (
-    <Example n={7} title="Two strengths on one train: the donepezil plant">
+    <Example n={8} title="Two strengths on one train: the donepezil plant">
       {status(run2, plan2, NAME2)}
       {plan2 && train2 && (
         <>
@@ -745,7 +745,7 @@ export function CampaignPlanTool(): JSX.Element {
   );
 
   const Ex8 = (
-    <Example n={8} title="Cyclic orders of three products in the illustrative plant">
+    <Example n={7} title="Cyclic orders of three products in the illustrative plant">
       <PanTable>
         <Table.Thead><Table.Tr>
           <Th>cyclic order</Th><Th>coating cleans paid, h</Th><Th>year needs, h</Th>

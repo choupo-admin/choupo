@@ -41,6 +41,7 @@ import {
   coveringMargin, driverAt, exchangerOverrides, lineOverrides, minimumBore, readDriver,
   readExchanger, readLines, toleratedFall, toleratedFallHeldU, type MarginPoint,
 } from "./calculatedToBoughtMath.js";
+import { niceTicks } from "./axisTicks.js";
 import { CurveChart, HUE_A, HUE_B, type CurveSeries } from "./controlValveDrawings.js";
 import { CB_LIMITS, CB_OPENING, CB_QUIZ, CB_STEPS } from "./calculatedToBoughtLesson.js";
 import { KnobSlider } from "./knobPanel.js";
@@ -342,7 +343,7 @@ export function CalculatedToBoughtTool(): JSX.Element {
           {cover ? <> The dotted line marks the cheapest margin that covers a fall of {pct(uCoef, 0)}: {pct(cover.margin, 0)},
             at {fx((cover.reading.cost! / cost0! - 1) * 100, 1)} % above the cost with none.</> : <> No swept margin covers a fall of {pct(uCoef, 0)}.</>}</>}>
           <CurveChart series={costSeries} xMax={0.3} yMax={yMax} xLabel="margin on the duty" yLabel="extra cost over no margin, %"
-            xTicks={[0, 0.1, 0.2, 0.3]} yTicks={[0, Math.round(yMax / 2 * 10) / 10, Math.round(yMax * 10) / 10]}
+            xTicks={[0, 0.1, 0.2, 0.3]} yTicks={niceTicks(0, yMax)}
             marks={cover ? [{ x: cover.margin, label: "covers u", color: "var(--mantine-color-dimmed)" }] : []}
             aria="Extra purchased cost of the condenser against the design margin, in percent over no margin." />
         </Figure>
@@ -365,7 +366,7 @@ export function CalculatedToBoughtTool(): JSX.Element {
           <Table.Thead>
             <Table.Tr><Table.Th>line</Table.Th><Table.Th>service</Table.Th><Table.Th>bought: nominal size [in], schedule</Table.Th>
               <Table.Th>bore [mm]</Table.Th><Table.Th>velocity [m/s]</Table.Th><Table.Th>ceiling [m/s]</Table.Th>
-              <Table.Th>smallest bore the ceiling allows [mm]</Table.Th><Table.Th>extra flow area</Table.Th><Table.Th>price of the line</Table.Th></Table.Tr>
+              <Table.Th>smallest bore the ceiling allows [mm]</Table.Th><Table.Th>extra flow area</Table.Th><Table.Th>price of the line [USD]</Table.Th></Table.Tr>
           </Table.Thead>
           <Table.Tbody>
             {lines.map((l) => (
@@ -373,7 +374,7 @@ export function CalculatedToBoughtTool(): JSX.Element {
                 <Table.Td>{l.stream}</Table.Td><Table.Td>{l.service}</Table.Td>
                 <Table.Td>{fx(l.nps, 2)}, {fx(l.schedule, 0)}</Table.Td><Table.Td>{fx(l.bore * 1000, 1)}</Table.Td>
                 <Table.Td>{fx(l.velocity, 2)}</Table.Td><Table.Td>{fx(l.velocityMax, 2)}</Table.Td>
-                <Table.Td>{fx(l.boreMin * 1000, 1)}</Table.Td><Table.Td>{pct(l.areaMargin)}</Table.Td><Table.Td>{l.cost === null ? "not costed" : money(l.cost)}</Table.Td>
+                <Table.Td>{l.fixedCeiling ? fx(l.boreMin * 1000, 1) : "other rule"}</Table.Td><Table.Td>{l.fixedCeiling ? pct(l.areaMargin) : "other rule"}</Table.Td><Table.Td>{l.cost === null ? "not costed" : money(l.cost)}</Table.Td>
               </Table.Tr>
             ))}
           </Table.Tbody>
@@ -382,7 +383,7 @@ export function CalculatedToBoughtTool(): JSX.Element {
       <Text size="xs" c="dimmed" mt={6}>
         Case tutorials/plant/{CB_LINE_WITNESS}, with the ceiling of its liquid-discharge window set by the control.
         The case declares a price for the 4 in line only; any other size is listed as not costed in the engine&apos;s line list.
-        The suction line follows a different rule and is not read.
+        The ceiling of the suction line rises with the bore, so its smallest bore does not follow from this relation and is not computed.
       </Text>
     </Box>
   );
@@ -528,7 +529,8 @@ export function CalculatedToBoughtTool(): JSX.Element {
     </Example>
   );
 
-  const widest = lines.length > 0 ? lines.reduce((a, l) => (l.areaMargin > a.areaMargin ? l : a), lines[0]!) : null;
+  const fixed = lines.filter((l) => l.fixedCeiling);
+  const widest = fixed.length > 0 ? fixed.reduce((a, l) => (l.areaMargin > a.areaMargin ? l : a), fixed[0]!) : null;
   const example5 = (
     <Example n={5} title="Smallest bore and flow area surplus of the bought line">
       <Group gap={6} wrap="wrap">
@@ -543,7 +545,7 @@ export function CalculatedToBoughtTool(): JSX.Element {
             {" "}A_bought/A_min − 1 = {fx(widest.velocityMax, 2)}/{fx(widest.velocity, 2)} − 1 = {pct(widest.areaMargin, 1)}
           </Text>
           <Text size="sm">
-            The line shown is the one of the list with the largest surplus of flow area at the set ceiling: the next nominal size above the minimum bore
+            Of the lines with a fixed ceiling, the one shown has the largest surplus of flow area at the set ceiling: the next nominal size above the minimum bore
             adds {pct(widest.areaMargin, 1)} of flow area, which lowers the velocity to {fx(widest.velocity, 2)} m/s.
           </Text>
         </>

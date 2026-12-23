@@ -165,6 +165,9 @@ export interface LineReading {
   boreMin: number;
   /** page arithmetic: how much more flow area the bought bore has than the minimum */
   areaMargin: number;
+  /** false for a pump suction, whose ceiling rises with the bore: boreMin and
+   *  areaMargin, written for a ceiling that does not move, do not hold for it */
+  fixedCeiling: boolean;
   /** the engine's price of the line where the case declares one for that size, else null */
   cost: number | null;
 }
@@ -191,6 +194,7 @@ export function readLines(result: RunResult | null | undefined): LineReading[] {
     out.push({
       stream: c[at("line")]!, service: c[at("service")]!, nps, schedule: sch, bore: d,
       velocity: v, velocityMax: vm, boreMin: d * Math.sqrt(v / vm), areaMargin: vm / v - 1,
+      fixedCeiling: c[at("service")] !== "liquidSuction",
       cost: (() => { const t = (c[at("cost")] ?? "").trim(); return t !== "" && Number.isFinite(Number(t)) ? Number(t) : null; })(),
     });
   }

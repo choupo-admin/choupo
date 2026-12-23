@@ -96,7 +96,7 @@ export const ENGINE_FACTS = {
   appraise: {
     file: "src/postProcessing/EconomicsPass.cpp", line: 1828,
     needle: "AppraisalOutcome appraise(const AppraisalInputs& in,",
-    says: "`appraise` is the one home of the cash flow; the base case and every sensitivity bar call it.",
+    says: "the cash flow is computed by one function, `appraise`, for the base case and for every sensitivity bar.",
   },
   paybackDisc: {
     file: "src/postProcessing/EconomicsPass.cpp", line: 2195,
@@ -121,7 +121,7 @@ export const ENGINE_FACTS = {
   sensitivity: {
     file: "src/postProcessing/EconomicsPass.cpp", line: 2758,
     needle: "Economic sensitivity (one input at a time)",
-    says: "the `sensitivity {}` block (C68) moves one declared input at a time and prices the base appraisal again; it is not an uncertainty analysis.",
+    says: "the `sensitivity {}` block moves one declared input at a time and prices the base appraisal again; it is not an uncertainty analysis.",
   },
 } as const satisfies Record<string, EngineFact>;
 

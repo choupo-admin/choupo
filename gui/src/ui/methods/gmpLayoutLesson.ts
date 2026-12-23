@@ -293,7 +293,7 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
     formula: String.raw`r_\mathrm{room} \le g`,
     where: [
       { sym: "r_\\mathrm{room}", means: "the rank of a graded room the person "
-        + "enters (section 1's r)" },
+        + "enters (the r of the section on cleanliness grades)" },
       { sym: "g", means: "the rank of the last gowning room passed since the "
         + "flow last left outside or a CNC room; minus one when none" },
     ],
@@ -442,16 +442,16 @@ export const GMP_LAYOUT_STEPS: readonly LessonStep[] = [
   },
   {
     n: 10,
-    title: "A tablet plant of the corpus",
+    title: "A complete tablet plant",
     body: "The teaching building is small on purpose: every rule holds, and each example "
-      + "breaks one.  The corpus carries a whole oral-solid-dose plant with its building "
-      + "declared, the apalutamide tablet case written for a student project group: "
+      + "breaks one.  A complete oral-solid-dose plant with its building declared "
+      + "is the apalutamide tablet case: "
       + "dozens of rooms on two floors, contained suites, flows of all three kinds and a "
       + "shared room with its reason.  Its building block reads with the same questions "
       + "as the sections above: the grade of each room, the pressure it is declared "
       + "against, the airlock it is reached through, who walks through it and where its "
-      + "air goes.  The findings the engine raises on it and the values that the case "
-      + "marks as author-set assumptions are the group's to review.",
+      + "air goes.  Some of its values are author-set assumptions, and the case "
+      + "marks them so.",
   },
 ];
 
@@ -472,8 +472,8 @@ export const GMP_LAYOUT_LIMITS: readonly LessonLimit[] = [
   { id: "recovery", title: "Pressure dynamics",
     body: "Every pressure is a declared steady value.  What happens while a door is "
       + "open, how fast a room recovers its grade after a disturbance and the alarms on "
-      + "a pressure difference are outside the model; the crack velocity of section 3 "
-      + "is the chapter's own arithmetic at a steady difference." },
+      + "a pressure difference are outside the model; the crack velocity of the section on "
+      + "pressure and the cascade is the chapter's own arithmetic at a steady difference." },
   { id: "penetrations", title: "Pipes and ducts through walls",
     body: "A pipe or a duct that crosses the wall of a room, and how it is sealed, is "
       + "outside the check." },

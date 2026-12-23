@@ -264,6 +264,8 @@ function BenchControls({ b }: { b: Bench }): JSX.Element {
           onChange={(v) => b.patch({ roomY: v })} />
         <KnobNumber label="wind blows from, true bearing [deg]" value={knobs.windFrom}
           min={0} max={359} step={15} decimals={0} onChange={(v) => b.patch({ windFrom: v })} />
+      </Box>
+      <Box mt={10} style={{ maxWidth: 320 }}>
         <KnobField label="separations measured">
           <SegmentedControl size="xs" fullWidth value={knobs.measure}
             data={[{ value: "edgeToEdge", label: "edge to edge" },

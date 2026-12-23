@@ -180,7 +180,7 @@ export function MaterialsTool(): JSX.Element {
       <OriginMark of={["engine", "assumption"]} run={live} set={["vessel", "material"]}
         note="the vessel is chosen; the wall, the weight, the factors, the cost and the warnings are the engine's sizing and costing passes, run in this browser on the catalogue's material records" />
       <Text size="xs" c="dimmed" mt={4}>
-        Each run is {MATERIALS_WITNESS} with the `material` word of one vessel changed in system/postDict; the engine's answer is kept
+        Each run is {MATERIALS_WITNESS} with the material of one vessel changed in system/postDict; the engine's answer is kept
         below. The shipped material is the one the case declares.
       </Text>
       <Box mt={10}>
@@ -366,8 +366,9 @@ export function MaterialsTool(): JSX.Element {
       </PanTable>
       <Text size="sm">
         C_p is the same in every row, because the vessel is costed on its volume and not on its weight. The constants are B1 = {fx(ship?.B1, 2)} and
-        B2 = {fx(ship?.B2, 2)} for this item; the ratio of any row to carbon steel lies between 1 and its F_M, and approaches F_M as B2 F_M F_P
-        outweighs B1. F_P differs between rows because the allowable stress enters it.
+        B2 = {fx(ship?.B2, 2)} for this item; F_P differs between rows because the allowable stress enters it.
+        With the F_P of carbon steel the ratio of a row to carbon steel would lie between 1 and its F_M, and approach F_M as B2 F_P outweighs B1;
+        a row whose allowable stress is much lower has a larger F_P, and its ratio can exceed its F_M.
       </Text>
     </Example>
   );

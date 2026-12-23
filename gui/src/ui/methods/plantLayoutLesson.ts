@@ -177,11 +177,11 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
         unit: "m" },
     ],
     derivation: [
-      { step: "Two standing cylinders of diameters D_a and D_b, plan centres s_c apart.  The "
+      { step: "Two standing cylinders of diameters \\(D_a\\) and \\(D_b\\), plan centres \\(s_\\mathrm{c}\\) apart.  The "
           + "nearest points of the two walls lie on the line of the centres, each one radius "
           + "from its own centre.",
         eq: String.raw`s_\mathrm{e} = s_\mathrm{c} - \frac{D_a}{2} - \frac{D_b}{2}` },
-      { step: "On one line of y, s_c = x - x_ref.  The edge-to-edge rule s_e >= s_min then "
+      { step: "On one line of y, \\(s_\\mathrm{c} = x - x_\\mathrm{ref}\\).  The edge-to-edge rule \\(s_\\mathrm{e} \\ge s_\\mathrm{min}\\) then "
           + "bounds x from below.",
         eq: String.raw`x - x_\mathrm{ref} - \frac{D_\mathrm{ref} + D}{2} \ge s_\mathrm{min}` },
     ],
@@ -279,7 +279,7 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
     note: "In the engine: the function draft in PlantLayout.cpp; the gap is the maximum of both "
       + "items' dx and dy, each declared separation can raise x, and the printed position is "
       + "rounded up with a ceiling at 0.01 m.  For a centre-to-centre table the second term is "
-      + "x_j plus the larger of the declared distance and the sum of the half-extents.",
+      + "\\(x_j\\) plus the larger of the declared distance and the sum of the half-extents.",
   },
   {
     n: 7,
@@ -301,7 +301,7 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
       + "is right only for the wind of the site it stands on.",
     formula: String.raw`\beta = \beta_\mathrm{plan} + \theta_\mathrm{N}, \qquad \left| \beta - (\theta_\mathrm{from} + 180\,\text{deg}) \right| \le \alpha \quad\text{and}\quad s_\mathrm{c} \le R`,
     where: [
-      { sym: "\\theta_\\mathrm{down}", means: "true bearing the wind blows towards, opposite to theta_from", unit: "deg" },
+      { sym: "\\theta_\\mathrm{down}", means: "true bearing the wind blows towards, opposite to the one it blows from", unit: "deg" },
       { sym: "v_x", means: "east component of the plan vector from the release source to the ignition source", unit: "m" },
       { sym: "v_y", means: "north component of the same plan vector, along the plan's +y axis", unit: "m" },
       { sym: "\\beta", means: "true bearing from the release source's centre to the ignition "
@@ -320,10 +320,10 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
     ],
     derivation: [
       { step: "The wind blows toward the bearing opposite to the one it comes from, so a "
-          + "release drifts toward theta_from + 180 deg.",
+          + "release drifts toward \\(\\theta_\\mathrm{from}\\) + 180 deg.",
         eq: String.raw`\theta_\mathrm{down} = \theta_\mathrm{from} + 180\,\text{deg}` },
-      { step: "The plan vector (v_x, v_y) from release to ignition has the bearing, clockwise "
-          + "from +y, beta_plan = atan2(v_x, v_y), taken into [0, 360) deg; adding theta_N "
+      { step: "The plan vector \\((v_x, v_y)\\) from release to ignition has the bearing \\(\\beta_\\mathrm{plan}\\), clockwise "
+          + "from +y, taken into [0, 360) deg; adding \\(\\theta_\\mathrm{N}\\) "
           + "turns it into a true bearing.",
         eq: String.raw`\beta_\mathrm{plan} = \operatorname{atan2}(v_x, v_y), \qquad \beta = \beta_\mathrm{plan} + \theta_\mathrm{N}` },
     ],
@@ -409,9 +409,10 @@ export const PLANT_LAYOUT_STEPS: readonly LessonStep[] = [
 /** What the chapter, and the engine under it, do not cover. */
 export const PLANT_LAYOUT_LIMITS: readonly LessonLimit[] = [
   { id: "pipes", title: "Pipe cost and pressure drop",
-    body: "The engine routes and measures the pipe between two items, and nothing sizes its "
-      + "diameter, computes its pressure drop or prices it, so the piping cost is outside the "
-      + "layout block (the land the layout occupies is published as the plot area, and the "
+    body: "The engine routes and measures the pipe between two items.  A case that also declares "
+      + "velocity windows, pipe schedules and prices has each line sized, with its pressure drop "
+      + "and its cost, in a separate line list; the case of this chapter declares none of them, so "
+      + "its piping cost is not computed (the land the layout occupies is published as the plot area, and the "
       + "economic appraisal prices it when the case declares a land price).  A route that runs "
       + "through a placed item is announced (pipeClash) and kept; the piping inside a unit that "
       + "realises several items is not drawn." },

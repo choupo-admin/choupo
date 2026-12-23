@@ -122,16 +122,6 @@ export function FloorPlanSvg({ plan, flows }: { plan: FloorPlan; flows: Record<F
             <rect x={r.x + font / 3} y={r.y + font / 3} width={r.w - (2 * font) / 3}
               height={r.h - (2 * font) / 3} fill="none" stroke={r.fill} strokeWidth={font / 10} />
           )}
-          {(() => {
-            //  The label sits at the TOP of the room (the flows cross its
-            //  middle), shrunk to the room's width where it is narrow.
-            const longest = Math.max(...r.lines.map((t) => t.length), 1);
-            const f = Math.min(font, (0.95 * r.w) / (0.58 * longest));
-            return r.lines.map((t, i) => (
-              <text key={i} x={r.x + r.w / 2} y={r.y + f * (1.25 + 1.15 * i)}
-                fontSize={f} textAnchor="middle" fill="currentColor">{t}</text>
-            ));
-          })()}
         </g>
       ))}
       {plan.items.map((it) => (
@@ -153,6 +143,25 @@ export function FloorPlanSvg({ plan, flows }: { plan: FloorPlan; flows: Record<F
           markerMid={`url(#gmp-arrow-${f.kind})`} markerEnd={`url(#gmp-arrow-${f.kind})`}
           points={f.points.map(([px, py]) => `${px},${py}`).join(" ")} />
       ))}
+      {plan.rooms.map((r) => {
+        //  The label sits at the TOP of the room (the flows cross its middle),
+        //  over the flows with a halo, shrunk to the room's width.  In a room
+        //  too narrow for it (an airlock) each word takes a line of its own.
+        const fit = (lines: readonly string[]) => Math.min(font,
+          (0.95 * r.w) / (0.58 * Math.max(...lines.map((t) => t.length), 1)));
+        const lines = fit(r.lines) < 0.6 * font ? r.lines.flatMap((t) => t.split(/ (?!Pa)/)) : r.lines;
+        const f = fit(lines);
+        return (
+          <g key={`label-${r.name}`}>
+            {lines.map((t, i) => (
+              <text key={i} x={r.x + r.w / 2} y={r.y + f * (1.25 + 1.15 * i)}
+                fontSize={f} textAnchor="middle" fill="currentColor"
+                strokeWidth={f / 4} strokeLinejoin="round"
+                style={{ stroke: "var(--mantine-color-body)", paintOrder: "stroke" }}>{t}</text>
+            ))}
+          </g>
+        );
+      })}
     </svg>
   );
 }

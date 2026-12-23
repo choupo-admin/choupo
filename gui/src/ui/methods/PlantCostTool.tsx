@@ -262,7 +262,7 @@ export function PlantCostTool(): JSX.Element {
         arithmetic="Lang: F = K ΣC_p; factored: D = C_Be (1 + Σf), F = D (1 + Σg); bare-module: F = a ΣC_BM + b ΣC_BM,0 on the list's own factors"
         assumed="the factored fractions are illustrations; Lang's factors are published values"
         note="the list, its factors and the printed fixed capital are the engine's run; the three routes are the page's arithmetic on that list" />
-      <Box mt={8} style={KNOB_GRID}>
+      <Box mt={8} style={{ ...KNOB_GRID, gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}>
         <NativeSelect size="xs" label="Equipment list" value={exId}
           data={[{ value: "engine", label: "Ammonia loop, the engine's list (live)" },
             ...(Object.keys(EXAMPLES) as ExampleId[]).map((k) => ({ value: k, label: EXAMPLES[k].label }))]}
@@ -271,6 +271,8 @@ export function PlantCostTool(): JSX.Element {
           data={(Object.keys(LANG_FACTORS) as ProcessType[]).map((k) => ({
             value: k, label: `${PROCESS_TYPE_LABEL[k]} (K = ${LANG_FACTORS[k].toFixed(2)})` }))}
           onChange={(e) => setType(e.currentTarget.value as ProcessType)} />
+      </Box>
+      <Box mt={8} style={KNOB_GRID}>
         <KnobSlider knob={{ id: "site", label: "site factor b", min: 0, max: 1, step: 0.05 }} value={site} onChange={setSite} />
         <KnobSlider knob={{ id: "fee", label: "contingency and fee a", min: 1, max: 1.5, step: 0.01 }} value={fee} onChange={setFee} />
       </Box>
@@ -319,7 +321,7 @@ export function PlantCostTool(): JSX.Element {
         <PanTable>
           <Table.Thead>
             <Table.Tr><Table.Th>item</Table.Th><Table.Th>size S</Table.Th><Table.Th>K1</Table.Th><Table.Th>K2</Table.Th><Table.Th>K3</Table.Th>
-              <Table.Th>C_p0 by the page, EUR</Table.Th><Table.Th>C_p0 in the sheet, EUR</Table.Th><Table.Th>local exponent n</Table.Th></Table.Tr>
+              <Table.Th>C_p0 by the page, USD of the base year</Table.Th><Table.Th>C_p0 in the sheet, USD of the base year</Table.Th><Table.Th>local exponent n</Table.Th></Table.Tr>
           </Table.Thead>
           <Table.Tbody>
             {items.map((x) => (
@@ -360,7 +362,7 @@ export function PlantCostTool(): JSX.Element {
         <>
           <PanTable>
             <Table.Thead>
-              <Table.Tr><Table.Th>item</Table.Th><Table.Th>C_p0, EUR</Table.Th><Table.Th>I</Table.Th><Table.Th>I0</Table.Th><Table.Th>φ</Table.Th>
+              <Table.Tr><Table.Th>item</Table.Th><Table.Th>C_p0, USD of the base year</Table.Th><Table.Th>I</Table.Th><Table.Th>I0</Table.Th><Table.Th>φ, EUR/USD</Table.Th>
                 <Table.Th>C_p by the page, EUR</Table.Th><Table.Th>C_p in the sheet, EUR</Table.Th></Table.Tr>
             </Table.Thead>
             <Table.Tbody>
