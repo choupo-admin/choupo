@@ -563,7 +563,8 @@ coefficient}, and the \emph{pH} as an activity.  One live run stands under it: a
 (\code{composition02\_nacl\_dilute}, inside the range of the engine's default activity model), with the molality and the coefficient of
 five species published.  The totals formed from the species, the two charge sums, the ionic strength, the activities, the mean coefficient
 and the pH formed from the activity are the page's declared arithmetic and are held to the engine's own numbers by a test; no coefficient and no
-equilibrium is evaluated by the page.  \emph{Speciation} is marked, not moved: its home stays in the chapter on sour water until its own slice.
+equilibrium is evaluated by the page.  Two figures stand beside the cards: the five species on one logarithmic axis,
+where the salt fixes the ionic strength and the water the pH, and an ion alone beside the ion with its ionic atmosphere, with the two activities to scale.  \emph{Speciation} is marked, not moved: its home stays in the chapter on sour water until its own slice.
 The models of the coefficient are linked from the chapter on the electrolyte models, not derived.  The limits say that the case is dilute on
 purpose, that it is one salt at one temperature, and that single-ion coefficients are a convention.  Three open problems close the chapter,
 each with its worked solution folded apart; it has no multiple-choice questions.  Theory: Section~\ref{sec:ionic-solutions}.
@@ -892,7 +893,7 @@ measured.  Nine sections: what a packed bed asks of a correlation (the effective
 a packing as a record and the engine's refusal, verbatim, of a record without the constants of the model; two models on one bed, where the heights differ through the
 effective area and the holdup and the pressure drop do not; the effective area against two laboratories, with the ten points of the first one by one; the liquid film,
 where a film coefficient that is too high hid an area that was too low; the gas film; the pressure drop, the holdup and the flood point, with the engine's refusal of a flooded bed and a bed near
-flood under the generalised chart; the same bed under four pairs of laws and the height each asks; and the window of each law.  Three open problems on new numbers, with worked solutions
+flood under the generalised chart; a figure there sets the measured pressure drop, dry and irrigated, beside the liquid film at three of the points, below loading, at loading and at flood; the same bed under four pairs of laws and the height each asks; and the window of each law.  Three open problems on new numbers, with worked solutions
 folded apart, and five multiple-choice questions close the chapter.  The deviations are printed with their signs, and several are large.  The numbers are golden rows of the cases and recorded native
 runs, written to tables by \code{bin/curate/c733\_packing\_table.py} and \code{c733\_packing\_runs.py} and held equal to them by a test.  The stripping-factor reading of the HETP, the height of an overall transfer unit
 and the liquid-film share of the engine's worked example is a slider in the HETP section of the equilibrium-or-rate-based chapter.  Theory: Section~\ref{sec:packing-correlations-chapter}.
@@ -1076,7 +1077,9 @@ every number carries its origin mark.
 Equilibrium by Gibbs-energy minimisation under element balances, written as a handbook chapter with a live engine on the thermal
 stage of a Claus sulfur-recovery unit (\code{steady/gibbs/claus01\_thermal\_stage}: an adiabatic furnace and a waste-heat boiler,
 fourteen species).  The opening paragraph is the summary; the figure and its two controls (the air rate, 0.80 to 1.20 of
-stoichiometric, and the boiler temperature, 500 to 900~K) come next, each change re-running the engine.  Sections, each titled by
+stoichiometric, and the boiler temperature, 500 to 900~K) come next, each change re-running the engine.  Two figures in the section on
+the allotropes follow the sulfur atoms through the furnace and the boiler and plot the share that is elemental sulfur at equilibrium
+against the temperature, with its two branches.  Sections, each titled by
 its quantity: the Claus reactions; Gibbs-energy minimisation with element balances; element potentials,
 $n_i = \exp(\ln n_t - \ln(P/P^\circ) - g^\circ_i/RT + \sum_j \pi_j A_{ji})$; the standard-state Gibbs energy of a species, $g^\circ =
 h - Ts$ from the formation data and heat capacity of its record; the adiabatic furnace temperature as the root of $H_\mathrm{out} -
@@ -2632,7 +2635,8 @@ destruction; what the loop moves (coil duty, compressor work, subcooler, steam t
 a heat pump (the small lift and the COP); the COP against the published ones (a comparison, not an anchor, and the review's other figures marked not
 compared); primary energy, exergy bought and second-law efficiency before and after; the ledger of the loop, with its negative entry; the three engine
 defects of the case, stated as the case states them, each with what it means for the numbers; and what a fair comparison with a membrane or another
-separation would need, without a number the engine did not produce.  Five multiple-choice questions close it.  The numbers are read from a table
+separation would need, without a number the engine did not produce.  Two figures carry the argument: the heat-pump
+loop with its heats and its work as arrows of one scale, and the exergy bought, lost and needed as bars of one scale.  Five multiple-choice questions close it.  The numbers are read from a table
 written from the cases' goldens and the twin's README (\code{bin/curate/c759\_not\_villain\_table.py}) and held equal to them by a test; the page runs
 nothing.  Theory: Section~\ref{sec:not-the-villain}.
 \declaredanchor{sec:not-the-villain}
@@ -2829,7 +2833,8 @@ condensate equals the water removed; into superheated steam, where the steam pur
 one solid through two routes.  The direct dryer is a live run of \code{steady/drying/solidDryer01\_sugar}: the engine's moisture contents,
 water removed, temperatures and enthalpy flows, with the humidity ratios and both sides of the water balance as page arithmetic on the
 engine's streams, and the heater duty as the page's balance.  The contact dryer under vacuum is a balance of the page on declared
-constants, marked as such; the page states that the engine has no contact or vacuum dryer.  Four open problems on a new state (a filter
+constants, marked as such; the page states that the engine has no contact or vacuum dryer.  Two figures draw the
+two routes to scale: the mass flows of the direct dryer as bands, and the heat per kilogram of water at the heater and at the wall.  Four open problems on a new state (a filter
 cake through all three destinations) close the chapter, each with its worked solution folded apart from the statement and the error most
 often made; the chapter has no multiple-choice questions.  Theory: Section~\ref{sec:drying-balance}.
 \declaredanchor{sec:drying-balance}
@@ -3344,7 +3349,7 @@ Theory: Section~\ref{sec:steam-distillation}.
 \declaredanchor{sec:steam-distillation}
 
 \subsection*{Sour-water stripping: speciation and the reactive column \quad(\code{tool=sour-water})}\label{sec:edu-sour-water}
-Weak-electrolyte equilibria and the reactive stage of a stripper, written as a handbook chapter with a live engine on the eight-stage column \code{steady/distillation/stripper02\_sour\_water\_h2s} (ammonia, carbon dioxide and hydrogen sulfide in water, Davies activity coefficients, ideal-gas vapour). The opening paragraph is the summary; the figure, the pH of every stage, and its control, the reflux ratio (0.3 to 1.0), come next, each change re-running the engine. Sections, each titled by its quantity: the dissociation of $\mathrm{H_2S(aq)}$ with $K_1(T)$ from the record by van't Hoff's relation; the speciation equations (mass action, master balances, electroneutrality) solved by Newton inside every stage; the effective K-value of a reactive stage, $K_i = y_i/x_i$ or $p_i^{\mathrm{eq}}/(P x_i)$; the pH profile, $\mathrm{pH} = -\log_{10}(\gamma_\mathrm{H} m_\mathrm{H})$; and the anchors of the numbers (the chemistry reproduces Edwards et al., AIChE J. 24(6):966--976, 1978, Tables 7 and 8, as verification of a transcription and not validation against measurements). Five worked examples: the apparent dissociation exponent against the record's, the charge balance, the effective ratios, the profile with the stored result of the case beside it, and the reflux sweep. The limits state the declared volatile list (H2S is not volatile in the case), the equilibrium stages and the declared feed state. Every number carries its origin mark.
+Weak-electrolyte equilibria and the reactive stage of a stripper, written as a handbook chapter with a live engine on the eight-stage column \code{steady/distillation/stripper02\_sour\_water\_h2s} (ammonia, carbon dioxide and hydrogen sulfide in water, Davies activity coefficients, ideal-gas vapour). The opening paragraph is the summary; the figure, the pH of every stage, and its control, the reflux ratio (0.3 to 1.0), come next, each change re-running the engine. In the section on the pH profile a figure sets the flow of each gas in the feed, the distillate and the bottoms beside the charge the ions of each stage carry, and shows the ammonium that the bisulfide holds in the bottoms. Sections, each titled by its quantity: the dissociation of $\mathrm{H_2S(aq)}$ with $K_1(T)$ from the record by van't Hoff's relation; the speciation equations (mass action, master balances, electroneutrality) solved by Newton inside every stage; the effective K-value of a reactive stage, $K_i = y_i/x_i$ or $p_i^{\mathrm{eq}}/(P x_i)$; the pH profile, $\mathrm{pH} = -\log_{10}(\gamma_\mathrm{H} m_\mathrm{H})$; and the anchors of the numbers (the chemistry reproduces Edwards et al., AIChE J. 24(6):966--976, 1978, Tables 7 and 8, as verification of a transcription and not validation against measurements). Five worked examples: the apparent dissociation exponent against the record's, the charge balance, the effective ratios, the profile with the stored result of the case beside it, and the reflux sweep. The limits state the declared volatile list (H2S is not volatile in the case), the equilibrium stages and the declared feed state. Every number carries its origin mark.
 
 \subsection*{The Pressure and flow family \quad(\code{family=pressure-and-flow})}
 Fluid movement is read as one family of eight chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 5. Unit operations $>$ Fluid movement): \emph{Flow of a fluid in a line} (\code{flow-in-a-line}), \emph{Centrifugal pump in its system} (\code{pump-system}), \emph{Compressible flow of a gas in a pipe} (\code{gas-line}), \emph{Compressible flow in a nozzle and the steam ejector} (\code{laval-nozzle}), \emph{Control valves: installed characteristic and gain} (\code{control-valve}), \emph{Large pressure letdown: throttling, flashing, choked flow and cavitation} (\code{letdown}), \emph{Gas compression: work, head, efficiency and staging} (\code{compression}) and \emph{Compressor selection} (\code{compressor-choice}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters with a
@@ -3548,7 +3553,9 @@ time $t_\mathrm{st} = (L/u)(\varepsilon + \rho_b q^*/c_\mathrm{in})$, the breakt
 $\mathrm{LUB} = L(1 - t_b/t_\mathrm{st})$, and one engine number.  The curve and its controls come next, drawn at once by
 \code{choupoBatch} in the browser on the chapter case \code{batch13\_breakthrough\_co2} (carbon dioxide at a mole fraction of 0.15 in
 helium on zeolite 13X), with the engine's 0.05, 0.50 and 0.95 crossings, the ideal front at its stoichiometric time and the table of its
-KPIs; five controls (superficial velocity, bed length, temperature, pressure, end time) re-run it.  Then one section per quantity, titled
+KPIs; five controls (superficial velocity, bed length, temperature, pressure, end time) re-run it.  A figure then draws the
+bed at three times over its own curve, with the limits of the mass-transfer zone carried back from the two outlet crossings at the
+velocity of the front.  Then one section per quantity, titled
 by it: breakthrough curve, bed balance and linear driving force, adsorption isotherm, stoichiometric front, favourable and unfavourable
 isotherms, mass-transfer zone, breakthrough time and bed utilisation, temperature and pressure, constant-velocity closure, transport
 coefficients.  Each section gives the definition, the relation with its units as the \code{fixedBedAdsorber} unit evaluates it, and its
