@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application  choupoProps;
 description  "Carbonate speciation across the pH range -- the Bjerrum plot, titrated";
 //  VERBOSITY 2, not the pedagogical 3.  At 3 every one of the 44 points

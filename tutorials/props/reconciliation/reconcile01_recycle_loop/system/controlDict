@@ -6,6 +6,7 @@
 |       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoProps;
 description   "Seven flow meters on an invented recycle loop, reconciled under four node balances: the residuals of the raw readings, the weighted least squares that is also the Bayesian posterior mode, the chi-square and measurement tests that catch a meter planted to read 15 t/h high, and a prior from yesterday -- the witness of the EduTool on data reconciliation";
 

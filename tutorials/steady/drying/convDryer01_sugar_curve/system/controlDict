@@ -11,6 +11,7 @@
   characteristic drying curve, co-current beside counter-current (see the
   flowsheetDict header for the numbers and the hypotheses).
 \*---------------------------------------------------------------------------*/
+tier          tutorial;
 application   choupoSolve;
 description   "Continuous convective drying of sugar on its characteristic drying curve: the same feed through a co-current and a counter-current dryer";
 verbosity     3;

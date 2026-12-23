@@ -10,6 +10,7 @@
   pfr01_first_order -- meta-control
 \*---------------------------------------------------------------------------*/
 
+tier          tutorial;
 application   choupoSolve;
 description   "ADIABATIC PFR: T(V) is a RESULT; the nearly thermoneutral liquid esterification warms the stream only ~7.5 K (replacement exothermic case planned)";
 
