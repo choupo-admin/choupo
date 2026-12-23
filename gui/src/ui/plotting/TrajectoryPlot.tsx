@@ -136,6 +136,27 @@ function classify(name: string, values: number[]): Side {
   return m > 10 ? "right" : "left";
 }
 
+/** Share of the plot's width one character of an event label takes, on a plot of about 500 px. */
+const LABEL_CHAR = 0.012;
+
+/** Where the label of each event marker goes so that no two overlap: to the
+ *  right of its line (to the left when it would leave the plot), on the lowest
+ *  row where that stretch of the axis is free. */
+export function eventLabelRows(labels: readonly { x: number; chars: number }[], t0: number, t1: number):
+  { row: number; anchor: "left" | "right" }[] {
+  const span = Math.max(t1 - t0, 1e-12);
+  const taken: [number, number][][] = [];
+  return labels.map(({ x, chars }) => {
+    const at = (x - t0) / span, w = LABEL_CHAR * chars;
+    const anchor = at + w > 1 && at - w >= 0 ? "right" as const : "left" as const;
+    const [a, b] = anchor === "left" ? [at, at + w] : [at - w, at];
+    let row = 0;
+    while ((taken[row] ?? []).some(([p, q]) => a < q && p < b)) row++;
+    (taken[row] ??= []).push([a, b]);
+    return { row, anchor };
+  });
+}
+
 export function TrajectoryPlot(props: TrajectoryPlotProps) {
   const { data, referenceLines, eventMarkers, band, ghost, filterVars, mvVars, lvVars,
     leftTitle, rightTitle, renameVars, title } = props;
@@ -200,6 +221,8 @@ export function TrajectoryPlot(props: TrajectoryPlotProps) {
   ];
 
   const manySeries = traces.length > TRAJECTORY_LEGEND_CAP;
+  const labelled = (eventMarkers ?? []).filter((m) => m.label);
+  const rows = eventLabelRows(labelled.map((m) => ({ x: tc(m.x), chars: m.label!.length })), t0, t1);
   const annotations = [
     ...(manySeries
       ? [{
@@ -220,11 +243,9 @@ export function TrajectoryPlot(props: TrajectoryPlotProps) {
         text: r.label!, showarrow: false,
         font: { ...darkLayout.font, size: 10, color: r.color ?? PLOT_COLORS.accent2 },
       })),
-    ...(eventMarkers ?? [])
-      .filter((m) => m.label)
-      .map((m) => ({
-        xref: "x" as const, x: tc(m.x), xanchor: "left" as const,
-        yref: "paper" as const, y: 0.02, yanchor: "bottom" as const,
+    ...labelled.map((m, i) => ({
+        xref: "x" as const, x: tc(m.x), xanchor: rows[i]!.anchor,
+        yref: "paper" as const, y: 0.02 + 0.06 * rows[i]!.row, yanchor: "bottom" as const,
         text: m.label!, showarrow: false,
         font: { ...darkLayout.font, size: 10, color: m.color ?? PLOT_COLORS.axis },
       })),

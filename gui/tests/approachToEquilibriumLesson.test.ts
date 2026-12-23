@@ -166,8 +166,8 @@ describe("the two sections of 2026-10-02 (DEV.md C29)", () => {
     const s = all(7);
     expect(s).toContain("Gibbs beds in series");
     expect(s).toContain("no volume and no path");
-    expect(s).toContain("0.191745443741");
-    expect(s).toContain("0.191745443739");
+    expect(s.match(/\b0\.1917\b/g)?.length, "one value, four digits, for the three beds and for the one reactor").toBe(2);
+    expect(s).not.toMatch(/\b0\.\d{5,}/);
     expect(s).toContain("ammoniaReactor04_kineticSizing");
     const f = prose(step(7).formula!);
     expect(f).toContain(String.raw`A\,n_k &= A\,n_\mathrm{feed} = b`);

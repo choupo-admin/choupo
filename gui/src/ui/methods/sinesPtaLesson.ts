@@ -321,15 +321,15 @@ export const SINES_STEPS: readonly LessonStep[] = [
       { sym: "s", means: "the industry spread", unit: "US$/t" },
     ],
     derivation: [
-      { step: "Each operating year: the production P_k (Q u_1 in the first "
-          + "year, Q u after), of which V_m,k is merchant; a kilotonne times "
-          + "US$ per tonne is 1e-3 M US$, divided by the exchange rate:",
+      { step: "Each operating year: the production \\(P_k\\) (\\(Q\\,u_1\\) in the first "
+          + "year, \\(Q\\,u\\) after), of which \\(V_{\\mathrm{m},k}\\) is merchant; a kilotonne times "
+          + "US$ per tonne is \\(10^{-3}\\) M US$, divided by the exchange rate:",
         eq: String.raw`\mathrm{CF}_k = \frac{10^{-3}\left[P_k\,(s - c_v) - V_{\mathrm{m},k}\, d\right]}{X} - F` },
-      { step: "Operating year k falls at the time N_c + D + k on the clock "
+      { step: "Operating year \\(k\\) falls at the time \\(N_\\mathrm{c} + D + k\\) on the clock "
           + "that starts at the decision; the capital leaves at the times "
-          + "1, ..., N_c.  In the case of one construction year, no delay and "
-          + "a constant cash flow CF, the sum over the operating years is an "
-          + "annuity of a_N = (1 - (1+i)^(-N))/i, discounted one more year:",
+          + "\\(1, \\dots, N_\\mathrm{c}\\).  In the case of one construction year, no delay and "
+          + "a constant cash flow \\(\\mathrm{CF}\\), the sum over the operating years is an "
+          + "annuity of \\(a_N\\), discounted one more year:",
         eq: String.raw`\mathrm{NPV} = \frac{-C + \mathrm{CF}\,a_N}{1+i}, \qquad a_N = \frac{1-(1+i)^{-N}}{i}` },
     ],
   },
@@ -344,7 +344,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "\\mathrm{NPV}(0) + b\\,s\\), the slope \\(b\\) being the "
       + "discounted tonnes sold per unit of spread.  The constant spread at "
       + "which the NPV is zero is therefore exact: the value of the line at "
-      + "s = 0 divided by its slope.  It can be set beside spreads observed "
+      + "\\(s = 0\\) divided by its slope.  It can be set beside spreads observed "
       + "elsewhere, which is what makes it useful, with two cautions.  "
       + "First, a break-even close to a historical average does not mean "
       + "the average is needed every year: the spread varies, and with a "
@@ -359,7 +359,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "the Sines plant.",
     formula: String.raw`s^{*} = -\frac{\mathrm{NPV}(s = 0)}{b}, \qquad b = \sum_{k=1}^{N}\frac{10^{-3}\,P_k}{X\,(1+i)^{N_\mathrm{c}+D+k}}`,
     where: [
-      { sym: "s^{*}", means: "the constant break-even spread, at which NPV = 0",
+      { sym: "s^{*}", means: "the constant break-even spread, at which \\(\\mathrm{NPV} = 0\\)",
         unit: "US$/t" },
       { sym: "\\mathrm{NPV}", means: "the net present value of the previous section", unit: "M EUR" },
       { sym: "s", means: "the industry spread", unit: "US$/t" },
@@ -373,9 +373,9 @@ export const SINES_STEPS: readonly LessonStep[] = [
       { sym: "D", means: "the delay", unit: "yr" },
     ],
     derivation: [
-      { step: "The spread enters the cash flow of year k only through the "
-          + "term P_k s, so its coefficient in the NPV is the discounted sum "
-          + "of 1e-3 P_k / X; every other term does not depend on s:",
+      { step: "The spread enters the cash flow of year \\(k\\) only through the "
+          + "term \\(P_k\\,s\\), so its coefficient in the NPV is the discounted sum "
+          + "of \\(10^{-3}\\,P_k/X\\); every other term does not depend on \\(s\\):",
         eq: String.raw`\mathrm{NPV}(s) = \mathrm{NPV}(0) + b\,s` },
       { step: "Setting the NPV to zero:",
         eq: String.raw`s^{*} = -\frac{\mathrm{NPV}(0)}{b}` },
@@ -1154,13 +1154,13 @@ export const SINES_QUIZ: readonly QuizQuestion[] = [
     options: [
       "534 M EUR, the total of uses",
       "364.4 M EUR, 425 discounted two years",
-      "378.9 M EUR, 212.5/1.08 + 212.5/1.08^2",
+      "378.9 M EUR, 212.5/1.08 + 212.5/1.08²",
       "425 M EUR, undiscounted",
     ],
     correct: 2,
     feedback: "The appraisal takes the capital of its own perimeter, the "
       + "investment of 425 M EUR, and discounts each half from the year it "
-      + "is spent: 212.5/1.08 + 212.5/1.08^2 = 196.8 + 182.2 = 378.9 M EUR.  "
+      + "is spent: 212.5/1.08 + 212.5/1.08² = 196.8 + 182.2 = 378.9 M EUR.  "
       + "Discounting the whole sum two years gives 364.4, which treats half "
       + "of it as spent a year later than it is; 534 mixes the perimeter of "
       + "the uses of funds with that of the appraisal.",

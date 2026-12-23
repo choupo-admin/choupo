@@ -218,7 +218,7 @@ function TankCard({ f, busy, err }: { f: TankFacts | null; busy: boolean; err: s
   const pMax = f ? Math.ceil(f.p0 * 10) / 10 : 1, qMax = f ? Math.ceil(TANK_INPUTS.n0 / TANK_INPUTS.m * 10) / 10 : 1;
   return (
     <Box p="xs" style={CARD} data-card="adsop-tank">
-      <Title order={5}>Figure 2. A closed vessel: the line of the balance and the isotherm (engine run)</Title>
+      <Title order={5}>Figure 1. A closed vessel: the line of the balance and the isotherm (engine run)</Title>
       <Text size="sm" mt={4}>
         One mole of carbon dioxide in a headspace of {TANK_INPUTS.V} m3 over {TANK_INPUTS.m} kg of a sorbent whose
         isotherm is linear, q = H p with H = {TANK_INPUTS.H} mol/(kg bar), a teaching record.  The engine integrates
@@ -283,7 +283,7 @@ function BedCard({ f, busy, err }: { f: BedFacts | null; busy: boolean; err: str
   const tMax = f ? Math.ceil(f.curve.t[f.curve.t.length - 1]! / 500) * 500 : 1;
   return (
     <Box p="xs" style={CARD} data-card="adsop-bed">
-      <Title order={5}>Figure 3. A fixed bed: breakthrough, stoichiometric time and unused bed (engine run)</Title>
+      <Title order={5}>Figure 2. A fixed bed: breakthrough, stoichiometric time and unused bed (engine run)</Title>
       <Text size="sm" mt={4}>
         A gas of 15 % carbon dioxide in nitrogen passes down {BED_INPUTS.L} m of 13X zeolite beads at {BED_INPUTS.u} m/s,
         at 298 K and 1 bar.  The engine integrates the bed, with the isotherm, the film and pore resistances and the

@@ -130,7 +130,7 @@ export const SOLVENT_SCREEN_STEPS: readonly LessonStep[] = [
       { sym: "i", means: "a solvent of the blend", unit: "-" },
     ],
     note: "In the engine: SolventScreen.cpp averages each parameter by the volume fractions of the grid and "
-      + "keeps the lowest RED of each set; the one-liquid word of a blend is notChecked unless every solvent is "
+      + "keeps the lowest RED of each set; the one-liquid word of a blend is not checked unless every solvent is "
       + "a component of the case's package.",
   },
   {
@@ -149,7 +149,7 @@ export const SOLVENT_SCREEN_LIMITS: readonly LessonLimit[] = [
     id: "one-liquid-not-checked",
     title: "Blends are not tested for one liquid",
     body: "The catalogue is not in the package of the case and its liquid model is ideal, so no tangent-plane test "
-      + "can decide; every blend carries the word notChecked.  The sibling chapter shows what the test does to "
+      + "can decide; every blend carries the word not checked.  The sibling chapter shows what the test does to "
       + "a pair that is two-phase.  Listing the solvents as components of the case under a non-ideal model "
       + "would answer it for those solvents.",
   },
@@ -207,7 +207,7 @@ export const SOLVENT_SCREEN_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "not-checked", steps: [4, 5],
-    q: "A blend at the head of the list carries the word notChecked.  What does it state?",
+    q: "A blend at the head of the list carries the word not checked.  What does it state?",
     options: [
       "The blend is two liquids and is excluded from the list",
       "No test decided whether the blend is one liquid, so it may be two",
@@ -216,7 +216,7 @@ export const SOLVENT_SCREEN_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "The engine runs the tangent-plane test only for solvents that are components of the case under a "
-      + "non-ideal model.  Otherwise the word is notChecked and the blend is a candidate to be tested, not a recipe.",
+      + "non-ideal model.  Otherwise the word is not checked and the blend is a candidate to be tested, not a recipe.",
   },
   {
     id: "affinity", steps: [3, 5],

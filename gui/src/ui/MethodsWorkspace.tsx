@@ -1130,8 +1130,12 @@ export function TeachesLine({ tool, pageRef }: {
   const fam = familyOf(tool.id);
   //  2026-12-21: every family, not the pilot alone.  `teaches` is a catalogue
   //  paragraph; on a page it was cut by the ellipsis after a dozen words.
-  const why = fam?.steps.find((s) => s.tool === tool.id)?.why;
-  const caption = why !== undefined ? `${fam!.title}: ${why}` : tool.teaches;
+  //  2026-12-23: a node with one chapter has no family, so its page fell back to
+  //  the paragraph; its line is read from the node that holds the chapter.
+  const home = fam ?? treeIndex().homeOf.get(tool.id) ?? null;
+  const why = fam ? fam.steps.find((s) => s.tool === tool.id)?.why
+    : treeIndex().homeOf.get(tool.id)?.children.filter(isChapterRef).find((c) => c.tool === tool.id)?.why;
+  const caption = why !== undefined ? `${home!.title}: ${why}` : tool.teaches;
   return (
     <Group gap={6} wrap="nowrap" align={narrow ? "flex-start" : "center"} px={12} py={4}
       style={{ flexShrink: 0 }}>

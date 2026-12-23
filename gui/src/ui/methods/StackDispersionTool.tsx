@@ -76,9 +76,11 @@ type Unit = "ug" | "mg";
 const UNIT_LABEL: Record<Unit, string> = { ug: "µg/m3", mg: "mg/m3" };
 const unitFactor = (u: Unit): number => (u === "ug" ? G_PER_M3_TO_UG : G_PER_M3_TO_MG);
 
+/** At most `p` decimals and at most four significant digits. */
 const f = (x: number | null | undefined, p = 1): string =>
   typeof x === "number" && Number.isFinite(x)
-    ? (Math.abs(x) >= 1e5 || (x !== 0 && Math.abs(x) < 0.01) ? x.toExponential(2) : x.toFixed(p))
+    ? (Math.abs(x) >= 1e5 || (x !== 0 && Math.abs(x) < 0.01) ? x.toExponential(2)
+      : x.toFixed(Math.min(p, Math.max(0, 3 - Math.floor(Math.log10(Math.abs(x) || 1))))))
     : "—";
 
 const KNOB_GRID = {

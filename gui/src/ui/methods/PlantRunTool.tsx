@@ -262,7 +262,8 @@ function Tornado({ rows, base }: {
           );
         })}
         <line x1={sx(base)} x2={sx(base)} y1={MT - 2} y2={H - MB + 2} stroke={inkVar.warning} strokeWidth={1.4} />
-        {[lo, base, hi].map((v, k) => (
+        {/* the base label gives way to an end that stands closer than two labels are wide */}
+        {(Math.min(sx(base) - sx(lo), sx(hi) - sx(base)) < 36 ? [lo, hi] : [lo, base, hi]).map((v, k) => (
           <text key={k} x={sx(v)} y={H - 8} textAnchor="middle" fontSize={9} fill={INK}>{v.toFixed(1)}</text>
         ))}
       </svg>
