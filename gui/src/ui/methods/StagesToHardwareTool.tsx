@@ -38,6 +38,7 @@ import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import { STAGES_LIMITS, STAGES_OPENING, STAGES_STEPS } from "./stagesToHardwareLesson.js";
+import { BedSlicesFigure, DiameterFigure } from "./StagesToHardwareFigures.js";
 import { STAGES_QUIZ } from "./stagesToHardwareQuiz.js";
 import {
   CASE_NAMES, LOOP_WITNESS, SPLITTER_WITNESS, caseText, deviceRows, diameterMargin, efficiencySpread, fastReaction, golden,
@@ -91,6 +92,8 @@ const Case = ({ id, text }: { id: string; text: string }): JSX.Element => (
   <Text size="xs" ff="monospace" component="pre" style={PRE} data-case-text={id}>{text}</Text>
 );
 const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note={"worked out on this page from two computed numbers"} />;
+
+const goldenMark = (c: string): JSX.Element => <OriginMark of="engine" run={GOLDEN(c)} />;
 
 // ---- the live copies of the splitter ---------------------------------------------------------
 
@@ -496,13 +499,13 @@ export function StagesToHardwareTool({ result }: { result?: RunResult | null } =
     limits: STAGES_LIMITS,
     blocks: stagesBlocks({
       loop: <LoopCard f={f} busy={busy} />, stage: <StageModelCard c={copies} />, count: <CountCard c={copies} />,
-      diameter: <DiameterCard />, efficiency: <EfficiencyCard c={copies} />, packing: <PackingCard />, spec: <SpecCard />,
+      diameter: <><DiameterFigure mark={<>{goldenMark(CASE_NAMES.splitter)}{pageMark("approach at another diameter = approach at the built one x (built / other)^2, at the same flows")}</>} /><DiameterCard /></>, efficiency: <EfficiencyCard c={copies} />, packing: <PackingCard />, spec: <SpecCard />,
       device: <><DeviceCard /><HeuristicTable id="column-type" title="Table 1. Trays, random or structured packing: which service favours which"
         rows={COLUMN_TYPE_ROWS} runs={[CASE_NAMES.tray, CASE_NAMES.bed, CASE_NAMES.structured]} /></>,
       reaction: <ReactionCard />,
       absorbers: <><AbsorberCard /><HeuristicTable id="absorber-choice" title="Table 2. Contactor and solvent of an absorber"
         rows={ABSORBER_ROWS} runs={[CASE_NAMES.absorber, CASE_NAMES.reactive, CASE_NAMES.stageAbsorber]} /></>,
-      catalogue: <CatalogueCard />, film: <FilmCard />, problems: <Problems />,
+      catalogue: <><BedSlicesFigure mark={<>{goldenMark(CASE_NAMES.co2Water)}{goldenMark(CASE_NAMES.nh3Water)}{pageMark("the bed cut at every multiple of its height of a transfer unit; the ratio of the two heights")}</>} /><CatalogueCard /></>, film: <FilmCard />, problems: <Problems />,
     }),
   };
   return <LessonDocument tool="stages-to-hardware" doc={doc} />;

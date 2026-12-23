@@ -47,6 +47,7 @@ import {
   EXCLUDED, LICENCE_CLASSES, PICKER, RECORD_LINES, SOURCES, bandPct, roundUp2,
   type LicenceClass,
 } from "./dataSourcesLesson.js";
+import { HELD_CASE, HeldOutFigure } from "./DataSourcesFigures.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
@@ -476,6 +477,14 @@ export function DataSourcesTool(): JSX.Element {
     </Example>
   );
 
+  // ---- the drawn figure: the four points behind the mean -----------------------------
+  const heldOut = reading && (
+    <HeldOutFigure reading={reading} mark={<OriginMark of={["engine", "page", "reference"]}
+      run={{ mode: "recorded", case: HELD_CASE, commit: "stored results" }}
+      arithmetic="mean of the four distances; allowance = U_max + δ_1 + δ_2"
+      note="the differences are the engine's run of the case; the uncertainties and the endpoint errors are the case's files" />} />
+  );
+
   // ---- Example 6: the band of the catalogue's pair -----------------------------------
   const rawDmc = bandPct(BAND_U_K, BAND_TMEAN_K);
   const nHeld = recordNumber("points");
@@ -508,7 +517,7 @@ export function DataSourcesTool(): JSX.Element {
     { id: "sources", title: title(2), pieces: [step(2), bench(<SourceMap />), bench(<Excluded />)] },
     { id: "licence-classes", title: title(3), pieces: [step(3), bench(<LicenceTable />), bench(example1)] },
     { id: "origin-words", title: title(4), pieces: [step(4), bench(example2)] },
-    { id: "uncertainty", title: title(5), pieces: [step(5), bench(example3), bench(example4), bench(example5)] },
+    { id: "uncertainty", title: title(5), pieces: [step(5), bench(example3), bench(example4), bench(example5), ...(heldOut ? [bench(heldOut)] : [])] },
     {
       id: "citation", title: title(6),
       pieces: [

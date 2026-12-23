@@ -34,6 +34,7 @@ import type { Prediction } from "./lessonPredict.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import { McCormickFigure, ProfitFigure } from "./poolingFigures.js";
+import { TwoBlendsFigure, TwoQualitiesFigure } from "./GlobalOptimisationFigures.js";
 import { GLOBAL_LIMITS, GLOBAL_OPENING, GLOBAL_QUIZ, GLOBAL_STEPS, POOL_BOX } from "./globalOptimisationLesson.js";
 import {
   CARRIER_SIZES, CASE_ONE, CASE_TWO, DECL, RELAX, bestRunIn, carrierRuns, convergedStarts, envelopeAt,
@@ -336,8 +337,8 @@ export function GlobalOptimisationTool(): JSX.Element {
     limits: GLOBAL_LIMITS,
     predictions: PREDICTIONS,
     blocks: globalOptimisationBlocks({
-      instance: <InstanceCard />, optima: <OptimaCard />, stopped: <StoppedCard />, carrier: <CarrierCard />, envelope: <EnvelopeCard />,
-      relaxation: <RelaxationCard />, tree: <TreeCard />, statements: <StatementsCard />, problems: <Problems />,
+      instance: <InstanceCard />, optima: <><TwoBlendsFigure mark={<>{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "the streams of the two runs")}{pageMark("the share of the pool and of the bypass in each product, from its total and its toluene balance")}</>} /><OptimaCard /></>, stopped: <StoppedCard />, carrier: <CarrierCard />, envelope: <EnvelopeCard />,
+      relaxation: <><RelaxationCard /><TwoQualitiesFigure mark={relaxMark()} /></>, tree: <TreeCard />, statements: <StatementsCard />, problems: <Problems />,
     }),
   };
   return <LessonDocument tool="global-optimisation" doc={doc} />;

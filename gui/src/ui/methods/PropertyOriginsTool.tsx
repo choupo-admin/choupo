@@ -59,9 +59,10 @@ import {
 } from "./propertyOriginsLesson.js";
 import {
   antoinePsat_bar, COMPOUNDS, cpPolynomial, ESTIMATE_ROWS, jobackEstimate, jobackSums, JOBACK_CONSTANTS,
-  pctError, psatAtTr07_bar, recordScalars, type Compound, type EstimateKey, type JobackEstimate,
+  pctError, psatAtTr07_bar, recordScalars, saturationScalars, type Compound, type EstimateKey, type JobackEstimate,
   type RecordScalars,
 } from "./propertyOriginsJoback.js";
+import { GroupSumFigure, OmegaFigure } from "./PropertyOriginsFigures.js";
 import { setActiveMethodTool } from "./registry.js";
 
 //  The quiz and the steps are the lesson file's; the tool keeps their names
@@ -72,6 +73,9 @@ export { ORIGINS_QUIZ, ORIGINS_SECTIONS };
 export const ORIGINS_WITNESS = COMPOUNDS[0]!.witness;
 /** The witness of the other two compounds. */
 export const ORIGINS_WITNESS_2 = COMPOUNDS[1]!.witness;
+
+/** The records whose vapor-pressure curves the acentric-factor figure draws, the simple fluid first. */
+export const OMEGA_OF = ["krypton", "acetone", "ethanol"] as const;
 
 const BORDER = "var(--mantine-color-default-border)";
 const CARD = { border: `1px solid ${BORDER}`, borderRadius: 6 } as const;
@@ -398,6 +402,18 @@ export function PropertyOriginsTool(): JSX.Element {
     </Example>
   );
 
+  // ---- the two drawn figures ---------------------------------------------------
+  const omegaCurves = OMEGA_OF.map((name) => { const text = rawRecordFor(name); return { name, rec: text ? saturationScalars(text) : null }; });
+  const omegaFigure = omegaCurves.every((q) => q.rec !== null) && (
+    <OmegaFigure curves={omegaCurves.map((q) => ({ name: q.name, rec: q.rec! }))}
+      mark={<OriginMark of={["reference", "page"]} arithmetic="log10(P/Pc) from log10 P = A - B/(T + C), at T = Tr Tc"
+        note="the critical constants, the acentric factors and the Antoine coefficients are the catalogue's records; the curves are the page's arithmetic" />} />
+  );
+  const groupSumFigure = (
+    <GroupSumFigure mark={<OriginMark of={["reference", "page"]} arithmetic="T_b = 198.2 + the sum of the group increments"
+      note="the increments are the curated table of the engine and the cited values are the cases'; the sum is the page's arithmetic, compared with the engine's in Example 2" />} />
+  );
+
   // ---- the chapter: one section per quantity or method -------------------------
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const section = (id: string, n: number, ...after: Piece[]): LessonBlock =>
@@ -406,8 +422,8 @@ export function PropertyOriginsTool(): JSX.Element {
     //  The figure stands before its own text: its top is on the first screen.
     { id: "origins", title: ORIGINS_SECTIONS[0]!.title,
       pieces: [bench(estimateFigure), { kind: "step", n: 1 }, bench(fieldsTable)] },
-    section("correlated", 2, bench(exampleOmega)),
-    section("group-contribution", 3),
+    section("correlated", 2, ...(omegaFigure ? [bench(omegaFigure)] : []), bench(exampleOmega)),
+    section("group-contribution", 3, bench(groupSumFigure)),
     section("joback", 4, bench(exampleJoback)),
     section("error", 5, bench(exampleCarry), bench(exampleClass), bench(exampleConsistency)),
     {

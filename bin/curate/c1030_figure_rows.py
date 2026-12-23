@@ -3,10 +3,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """c1030_figure_rows -- writes gui/src/ui/methods/figureRowsRecorded.json from native runs.
 
-    bin/curate/c1030_figure_rows.py           run (needs built choupoSolve and choupoProps) and write
+    bin/curate/c1030_figure_rows.py           run (needs built choupoSolve, choupoProps and choupoBatch) and write
     bin/curate/c1030_figure_rows.py --check   re-run and fail when the rows on disk differ
 
-WHAT IS RECORDED (C1030, the curves three chapters draw and no golden row holds):
+WHAT IS RECORDED (C1030, the rows five chapters draw and no golden row holds):
 
   purge   tutorials/steady/flowsheets/ammonia01_synthesis_loop at three purge
           fractions, on scratch copies (chapter recycle-and-purge): the molar flow
@@ -20,11 +20,19 @@ WHAT IS RECORDED (C1030, the curves three chapters draw and no golden row holds)
           lines (the case's; the same pipe with hotter, thinner water; a pipe of
           half the diameter with the same relative roughness): velocity, Reynolds
           number and friction factor of each (chapter dimensionless-groups).
+  glass   tutorials/batch/adsorber/batch31_glass_bed_packings with six of the
+          packings of the page glass-adsorber (four sizes of 13X, and 5A and
+          carbon at 2 mm): breakthrough time, stoichiometric time and pressure
+          drop, the KPIs the page reads for the packing it runs.
+  heldout tutorials/props/curation/curate02_vle_heldout_ethanol_water: what the
+          fitted pair gives less what was measured, in kelvin, at each of the
+          fourteen points (chapter property-data-sources).
 
 THE RECORDER REFUSES when a run does not exit 0, when the run at the fraction of
 the case leaves its golden stream flows, when the pipe of the case leaves its
-golden rows, or when the argon of the three exits is
-not the argon of the make-up.  --check compares numbers to 1e-6 relative.
+golden rows, when the reference packing of the glass column leaves its golden
+rows, when the four held-out differences leave the golden mean and maximum, or
+when the argon of the three exits is not the argon of the make-up.  --check compares numbers to 1e-6 relative.
 
 The binaries: those of this tree when built, else $CHOUPO_BIN.
 """
@@ -50,6 +58,18 @@ PIPE = "steady/hydraulics/pipe01_water_line"
 PIPE_LINES = (("case", 0.1, 300, (300, 600, 1000, 2000, 4000, 7000)), ("hot", 0.1, 350, (300, 600, 1000, 2000, 4000, 7000)),
               ("narrow", 0.05, 300, (75, 150, 250, 500, 1000, 1750)))
 PIPE_ROUGH = 4.6e-4
+GLASS = "batch/adsorber/batch31_glass_bed_packings"
+# id of gui/src/case/glassBed.ts, and what it writes: (file, pattern, replacement); held to that module by gui/tests/c1030Batch5a.test.ts
+GLASS_D = ("constant/adsorbents/zeolite13X_beads.dat", r"(\n\s+dParticle\s+)2\.0( mm;)")
+GLASS_FS = "system/flowsheetDict"
+GLASS_ID = (GLASS_FS, r"(\n\s+adsorbent\s+)zeolite13X_beads(;)")
+GLASS_BEDS = (("beads13X_4mm", ((*GLASS_D, "4"),)), ("beads13X_2mm", ()), ("beads13X_1mm", ((*GLASS_D, "1"),)), ("powder13X", ((*GLASS_D, "0.2"),)),
+              ("beads5A_2mm", ((*GLASS_ID, "zeolite5A_beads"),)),
+              ("granulesCarbon_2mm", ((*GLASS_ID, "activatedCarbon_granules"), (GLASS_FS, r"(\n\s+epsP\s+)0\.35(;)", "0.6"),
+                                      (GLASS_FS, r"(\n\s+)micropore( \{)", "microporeAbsent"))))
+GLASS_KPI = {"t5": "t_breakthrough_5pct_CO2", "tst": "t_stoichiometric_CO2", "dP": "deltaP_first_to_out_Pa"}
+HELD = "props/curation/curate02_vle_heldout_ethanol_water"
+HELD_OP = "nrtl_etoh_water_heldout"
 SKIP = shutil.ignore_patterns("converged", "reports", "postProcessing", "README.md")
 
 
@@ -143,6 +163,47 @@ def pipe_row(d, t_k, flow):
     return {"v": float("%.7g" % k["velocity"]), "Re": float("%.7g" % k["reynolds"]), "f": float("%.7g" % k["frictionFactor"])}
 
 
+def golden(case, kind, name, key):
+    m = re.search(r"^%s\s+%s\s+%s\s+(\S+)" % (kind, name, re.escape(key)), (ROOT / "tutorials" / case / "expected").read_text(), re.M)
+    if not m:
+        die("no golden %s %s in %s" % (name, key, case))
+    return float(m.group(1))
+
+
+def glass_row(ident, edits):
+    def edit(dst):
+        for f, pattern, value in edits:
+            new, n = re.subn(pattern, lambda m: m.group(1) + value + m.group(2), (dst / f).read_text())
+            if n != 1:
+                die("%s of %s changed (%s)" % (f, GLASS, ident))
+            (dst / f).write_text(new)
+
+    dst, log = run("choupoBatch", GLASS, edit)
+    k = json.loads(log.split("<<<Choupo:result-begin>>>")[1].split("<<<Choupo:result-end")[0])["kpis"]["bed"]
+    if not edits:
+        for key in GLASS_KPI.values():
+            if abs(k[key] / golden(GLASS, "kpi", "bed", key) - 1) > 1e-6:
+                die("the %s of %s leaves its golden row" % (key, GLASS))
+    shutil.rmtree(dst.parent, ignore_errors=True)
+    return dict({"id": ident}, **{a: float("%.9g" % k[b]) for a, b in GLASS_KPI.items()})
+
+
+def heldout_rows():
+    dst, _ = run("choupoProps", HELD, lambda d: None)
+    rows = []
+    for line in (dst / "postProcessing" / HELD_OP / "residuals.csv").read_text().splitlines()[1:]:
+        series, x, y = line.split(",")[:3]
+        if series not in ("residual", "heldOutResidual"):
+            die("series %r in the residuals of %s" % (series, HELD))
+        rows.append({"x": float(x), "d": float("%.6g" % float(y)), "held": series == "heldOutResidual"})
+    d = [abs(r["d"]) for r in rows if r["held"]]
+    for got, key in ((sum(d) / len(d), "bubble_aad_heldout"), (max(d), "bubble_max_heldout")):
+        if abs(got / golden(HELD, "diag", HELD_OP, key) - 1) > 1e-4:
+            die("%s of %s leaves its golden row" % (key, HELD))
+    shutil.rmtree(dst.parent, ignore_errors=True)
+    return sorted(rows, key=lambda r: r["x"])
+
+
 def build():
     return {"_comment": "RECORDED native runs by bin/curate/c1030_figure_rows.py; --check re-runs. Do not edit.",
             "purge": {"case": LOOP, "unit": "kmol/h", "caseFraction": CASE_FRACTION, "rows": [purge_row(f) for f in FRACTIONS]},
@@ -150,7 +211,10 @@ def build():
                       "what": "per mole of mixture (the reaction keeps the number of moles): xi in mol, H in J/mol, S in J/(mol K)",
                       "rows": gibbs_rows()},
             "pipe": {"case": PIPE, "relRough": PIPE_ROUGH, "what": "v in m/s, Re and Darcy friction factor f of the pipe's own KPIs",
-                     "lines": [{"id": i, "D": d, "T": t, "rows": [pipe_row(d, t, q) for q in flows]} for i, d, t, flows in PIPE_LINES]}}
+                     "lines": [{"id": i, "D": d, "T": t, "rows": [pipe_row(d, t, q) for q in flows]} for i, d, t, flows in PIPE_LINES]},
+            "glass": {"case": GLASS, "what": "t5 and tst in s, dP in Pa: breakthrough at 5 % of the feed, stoichiometric time, first cell centre to outlet",
+                      "rows": [glass_row(i, e) for i, e in GLASS_BEDS]},
+            "heldout": {"case": HELD, "what": "bubble temperature of the fitted pair less the measured one, K, against the mole fraction of ethanol", "rows": heldout_rows()}}
 
 
 def same(a, b):
