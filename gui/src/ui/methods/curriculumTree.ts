@@ -542,6 +542,12 @@ export const CURRICULUM_TREE: TreeNode =
               ],
             },
             {
+              id: "gas-solid-separation", title: "Dust and gas",
+              children: [
+                { tool: "cyclones", label: "Cyclones", why: "Cut size, grade efficiency, pressure drop and fan power of a cyclone, and when several small ones or a filter do better." },
+              ],
+            },
+            {
               id: "crystals-from-solution", title: "Crystals from solution",
               children: [
                 { tool: "crystallization", label: "Crystallization", why: "How much solid forms and how large its crystals are: solubility, population balance and moments." },

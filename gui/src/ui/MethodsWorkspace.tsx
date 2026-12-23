@@ -534,6 +534,9 @@ const ParticleSizeMillingTool = lazy(() =>
 const SolidLiquidSeparationTool = lazy(() =>
   import("./methods/SolidLiquidSeparationTool.js")
     .then((m) => ({ default: m.SolidLiquidSeparationTool })));
+const CyclonesTool = lazy(() =>
+  import("./methods/CyclonesTool.js")
+    .then((m) => ({ default: m.CyclonesTool })));
 const WaterNetworkTool = lazy(() =>
   import("./methods/WaterNetworkTool.js")
     .then((m) => ({ default: m.WaterNetworkTool })));
@@ -954,6 +957,7 @@ export function MethodsWorkspace() {
               : tool === "useful-model" ? <UsefulModelTool />
               : tool === "particle-size-milling" ? <ParticleSizeMillingTool />
               : tool === "solid-liquid-separation" ? <SolidLiquidSeparationTool />
+              : tool === "cyclones" ? <CyclonesTool />
               : tool === "gas-line" ? <GasLineTool />
               : tool === "laval-nozzle" ? <LavalNozzleTool />
               : tool === "how-many-phases" ? <HowManyPhasesTool />

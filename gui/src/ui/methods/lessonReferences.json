@@ -7211,6 +7211,50 @@
           }
         }
       ]
+    },
+    "cyclones": {
+      "references": [
+        {
+          "text": "U.S. Environmental Protection Agency (2003). Air Pollution Control Technology Fact Sheet: Cyclones. EPA-452/F-03-005.",
+          "note": "The double vortex and the two forces (p. 3), the best operating velocity and the usual pressure drops (p. 4), the efficiency ranges by particle size (p. 1), the usual flow of a single cyclone, the highest temperature and the use in front of a filter (p. 2).",
+          "url": "https://www.epa.gov/ttn/catc/dir1/fcyclon.pdf",
+          "verified": {
+            "method": "pdf",
+            "evidence": "The five pages read in full for this page from the archived copy webarchive.library.unt.edu/web/20121017104416/http://www.epa.gov/ttn/catc/dir1/fcyclon.pdf; number and title read on page 1, year from the report number (F-03) and the 2002 dollars of its costs",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Shepherd, C. B.; Lapple, C. E. (1939). Flow Pattern and Pressure Drop in Cyclone Dust Collectors. Industrial & Engineering Chemistry 31(8), 972–984.",
+          "doi": "10.1021/ie50356a012",
+          "note": "The number of inlet velocity heads, 16ab/De².",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50356a012: authors, title, container, volume, issue, pages and year matched; the equations are those the engine implements and docs/theoryGuide.tex sec:cyclone states; paper not read for this page (the record spells the first author Shephered)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Iozia, D. L.; Leith, D. (1989). Effect of Cyclone Dimensions on Gas Flow Pattern and Collection Efficiency. Aerosol Science and Technology 10(3), 491–500.",
+          "doi": "10.1080/02786828908959289",
+          "note": "The cut size at the edge of the inner spiral, with the coefficient that the engine changes.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/02786828908959289: authors, title, container, volume, issue, pages and year matched; the equations are those the engine implements and docs/theoryGuide.tex sec:cyclone states; paper not read for this page; the coefficient is discussed in docs/design/cyclone-iozia-leith-forum-2026-07-04.md",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Dirgo, J.; Leith, D. (1985). Cyclone Collection Efficiency: Comparison of Experimental Results with Theoretical Predictions. Aerosol Science and Technology 4(4), 401–415.",
+          "doi": "10.1080/02786828508959066",
+          "note": "The tested cyclone whose size, flow and oil mist cyclone05_dirgo_leith_validation takes.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/02786828508959066: authors, title, container, volume, issue, pages and year matched; the equations are those the engine implements and docs/theoryGuide.tex sec:cyclone states; paper not read for this page; its measured curves are in the paper only",
+            "date": "2026-12-23"
+          }
+        }
+      ]
     }
   }
 }

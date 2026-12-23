@@ -43143,7 +43143,7 @@ and escaping streams, each with its own (different) distribution.  This
 is why a separator needs a PSD, not just a total solids flow: it does
 not divide the feed proportionally, it \emph{re-sorts} it by size.
 
-\subsection{Cyclone: cheap centrifugal classification}
+\subsection{Cyclone: cheap centrifugal classification}\label{sec:cyclone}
 
 A cyclone spins the gas; inertia throws particles to the wall, where
 they fall out, while the cleaned gas leaves up the core.  The
@@ -43229,20 +43229,35 @@ pneumatic conveyor and the spray dryer, and announces the mixture the same
 way in each.  A solid whose record declares no $\rho_p$ is \emph{refused by
 name} (component, unit, the key to declare and where) --- no density is
 assumed, since a density is a material datum that needs a source.
-The collection efficiency follows by integrating $\eta(d)$ over the
-feed PSD.  The pressure drop is a few velocity heads, $\Delta P = N_H
+
+\emph{Where the law comes from.}  A particle that turns with the gas drifts outward at the velocity where Stokes' drag balances the
+centrifugal force, $u_r=d^2(\rho_p-\rho_g)v_i^2/(18\mu r)$, and the gas gives it the time $t=2\pi rN_e/v_i$.  The particle of the cut size
+crosses half of the layer of width $b$ in that time, $b/2=u_r t$; the radius cancels, and the law above follows.  The number of turns
+$N_e$ (\code{numberOfTurns}, default 5) is declared, not computed.
+
+The collection efficiency is the sum over the size classes, $\eta=\sum_k m_k\,\eta(d_k)$, and the dust that escapes has the
+distribution $m_k'=m_k(1-\eta(d_k))/(1-\eta)$.  The pressure drop is a few velocity heads, $\Delta P = N_H
 \rho_g v_i^2/2$ (Shepherd--Lapple), with $N_H = 16\,a\,b/D_e^2$ from the
 declared inlet (\code{inletHeight} $a$, \code{inletWidth} $b$,
 \code{exitDiameter} $D_e$; $v_i = Q/(ab)$).  A case that declares no inlet
 runs the Lapple standard design ($a = D_c/2$, $b = D_c/4$, $D_e = D_c/2$:
-inlet area $D_c^2/8$, $N_H = 8$) and the run \emph{announces} it.
+inlet area $D_c^2/8$, $N_H = 8$) and the run \emph{announces} it.  The pressure drop is a KPI: the stream of clean gas keeps the inlet
+pressure.  The power given to the gas is $Q\,\Delta P$.
+
+\emph{Diameter and number.}  For one design, one gas and one solid these laws give $\Delta P\propto Q^2/D_c^4$ and
+$d_{50}\propto(D_c^3/Q)^{1/2}$.  The flow shared by $n$ cyclones of $D_c/\sqrt{n}$ keeps the inlet velocity and the pressure drop, and the
+cut size falls by $n^{-1/4}$.  Run on copies of \file{cyclone01\_dust\_removal} (\file{bin/curate/c1033\_cyclone\_runs.py}): one body of
+0.5~m cuts at 2.71~\textmu{}m with 4.90~kPa, and sixteen of 0.2~m cut at 2.74~\textmu{}m with 0.748~kPa.  The EduTool \code{cyclones} draws
+the three lines and moves the diameter live.
 
 The cut is a \emph{selectable sub-model} (the same explicit-factory pattern
 as the EoS and activity models --- ``all models are wrong, some useful''),
 chosen with \code{model <name>;}.  There are \textbf{FIVE}, spanning the three
 classical approaches to the centrifugal/drag balance, and on one real cyclone
 they can disagree by $\sim$3$\times$ in $d_{50}$ (\file{cyclone05\_dirgo\_leith\_validation})
---- which is why you validate against data:
+--- which is why a cyclone is validated against data.  On the standard design with its seven lengths declared, so that every model reads
+one geometry, the gas and the dust of \file{cyclone01\_dust\_removal} give 1.11 (Leith--Licht), 1.47 (Iozia--Leith), 2.71 (Lapple and
+Muschelknautz) and 2.86~\textmu{}m (Barth):
 
 \begin{itemize}
   \item \textbf{Lapple} (1951) --- \emph{timed flight}: the residence-time
@@ -43302,12 +43317,12 @@ the printed 1989 prefactor on $V_{t,\max}$ is $6.1$, which yields a
 supersonic $V_{t,\max}\!\sim\!400$\,m/s and a ten-fold-too-fine cut ---
 contradicting the paper's own Figure~4, where $V_{t,\max}\le\!40$\,m/s.
 The factor of exactly ten is a misplaced decimal; Choupo uses the
-Figure-4-consistent $0.61$.)  Validate it against the measured
-fractional-efficiency curves of Dirgo \& Leith
-(1985)\cite{DirgoLeith1985} in
-\file{cyclone05\_dirgo\_leith\_validation} --- where the five sub-models
-spread over $\sim$3$\times$ in $d_{50}$ on one real cyclone, the reason
-data, not a single correlation, has the last word.
+Figure-4-consistent $0.61$.)  \file{cyclone05\_dirgo\_leith\_validation} takes the size, the flow and the oil mist of the cyclone
+measured by Dirgo \& Leith (1985)\cite{DirgoLeith1985}.  It holds the engine's own result and no measured point: its golden rows are
+self-recorded, and the comparison with the measured fractional-efficiency curves is still to be made.  The case declares no lengths, so
+its printed velocity (11.9~m/s) and pressure drop (649~Pa) are those of the Lapple inlet; with the seven lengths of the tested design
+declared the same run gives 14.9~m/s, 6.4 velocity heads and 811~Pa, and the same $d_{50}$ of 2.24~\textmu{}m, since the
+\code{IoziaLeith} cut already reads those lengths.
 
 \subsection{Bag filter: the cake is the filter}
 
@@ -43328,6 +43343,8 @@ areal dust load, $K_1$ the clean-cloth and $K_2$ the cake resistance.
 Same dust as the cyclone, the bag filter captures \textbf{99.93\,\%}
 (vs $\sim$82\,\%) at $\Delta P\approx 2.7$\,kPa --- which is why the
 classic train is cyclone (cheap pre-cleaner) then bag filter (polish).
+Fed with the dust that escapes from the cyclone, the filter receives 5.6 times less dust and emits 7.0~mg/s against 9.2~mg/s alone:
+the cyclone unloads the filter and takes only a quarter off the emission, since the fine particles that pass the filter had also passed the cyclone.
 
 \subsection{Ideal splitter: when you just want a number}
 
@@ -54781,9 +54798,9 @@ paper's own Figure~4, and says so at the equation.
 
 \bibitem{DirgoLeith1985} Dirgo, J. \& Leith, D., \emph{Aerosol Sci.
 Technol.}\ \textbf{4}, 401, 1985.  The measured fractional-efficiency
-curves of a Stairmand high-efficiency cyclone that
-\file{cyclone05\_dirgo\_leith\_validation} runs against --- the only
-MEASURED cyclone data in the tree.
+curves of a Stairmand high-efficiency cyclone whose size, flow and
+aerosol \file{cyclone05\_dirgo\_leith\_validation} takes; the measured
+points themselves are not in the case.
 
 \bibitem{Heckel1961a} Heckel, R. W., ``Density-pressure relationships in
 powder compaction'', \emph{Trans.\ Metall.\ Soc.\ AIME}, 221, 671--675

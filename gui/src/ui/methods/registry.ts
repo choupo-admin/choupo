@@ -96,6 +96,7 @@ export type MethodToolId =
   | "filter-press-cycle"
   | "particle-size-milling"
   | "solid-liquid-separation"
+  | "cyclones"
   | "useful-model"
   | "gas-line"
   | "laval-nozzle"
@@ -2939,6 +2940,15 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference"],
     teaches: "Separation of a solid from a liquid by the difference of density: Stokes' law and the size at which it ends; hindered settling and the batch settling test read by its tangents; the area of a thickener by Coe and Clevenger and by Talmage and Fitch on the same test; the acceleration, the residence time and the cut size of a tubular bowl; the Sigma factor and what a disc stack adds to it; the partition curve, the cut size and the water split of a hydrocyclone beside its measured points; and the machines set side by side by cut size against flow. One knob runs thickener01_settlingTest_talmageFitch at another underflow concentration; four worked problems and a quiz of seven.",
     theory: "sec:solidliquid",
+  },
+  //  C1033 part 2 (2026-12-23): gas cyclones, on native runs of the gas-solid cases (bin/curate/c1033_cyclone_runs.py).
+  {
+    id: "cyclones", level: "core", blurb: "Cut size, grade efficiency and pressure drop of gas cyclones.",
+    label: "Cyclones for removing dust from a gas",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "Cyclones for a dusty gas: the double spiral and the seven lengths of the standard design; Lapple's cut size derived from the drift of a particle across the layer of gas; the grade efficiency of one cyclone by five models on one graph; the overall efficiency as a sum over the size classes, on two dusts; the effect of the dust loading above the limit loading; the pressure drop in inlet velocity heads and the fan power; cut size against pressure drop for one, four and sixteen cyclones in parallel; and the cyclone in front of a bag filter, by dust load and by emission. One knob runs cyclone01_dust_removal at another body diameter; four worked problems and a quiz of seven.",
+    theory: "sec:cyclone",
   },
   //  COMMISSIONED 2026-11-25 (DEV.md 4c C506, the page of its engine half): an
   //  all-vapour inlet to the `pipe` unit is a compressible isothermal gas line.

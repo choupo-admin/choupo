@@ -141,6 +141,9 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "cyclonesFacts.ts", "bodyDiameter", 0.0, None,
+     "the body diameter of cyclone01 is a positive length; Lapple's law sets no other bound, and the knob runs 0.45 to 0.8 m, the range of the "
+     "recorded sweep, where the inlet velocity goes from 40.5 to 12.8 m/s around the 18.3 m/s of the EPA fact sheet (C1033)", False),
     (M + "solidLiquidSeparationFacts.ts", "underflowConcentration", 600.0, 1000.0,
      "the underflow concentration of thickener01: above 600 kg/m3 the underflow line lies below the compression point and the tangent of "
      "Talmage and Fitch is the construction in use; at 1000 kg/m3 it meets the last height of the test (C0 H0 / H = 250 x 0.360 / 0.090), "
