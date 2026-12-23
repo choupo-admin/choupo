@@ -456,5 +456,123 @@
     ]
    }
   ]
+ },
+ "glass": {
+  "case": "batch/adsorber/batch31_glass_bed_packings",
+  "what": "t5 and tst in s, dP in Pa: breakthrough at 5 % of the feed, stoichiometric time, first cell centre to outlet",
+  "rows": [
+   {
+    "id": "beads13X_4mm",
+    "t5": 2581.22108,
+    "tst": 3040.51251,
+    "dP": 28.4945938
+   },
+   {
+    "id": "beads13X_2mm",
+    "t5": 2747.30589,
+    "tst": 3040.51251,
+    "dP": 101.571751
+   },
+   {
+    "id": "beads13X_1mm",
+    "t5": 2791.02098,
+    "tst": 3040.51251,
+    "dP": 381.01392
+   },
+   {
+    "id": "powder13X",
+    "t5": 2856.73,
+    "tst": 3040.51251,
+    "dP": 8671.67371
+   },
+   {
+    "id": "beads5A_2mm",
+    "t5": 2537.54909,
+    "tst": 2857.41742,
+    "dP": 101.571804
+   },
+   {
+    "id": "granulesCarbon_2mm",
+    "t5": 389.033492,
+    "tst": 432.173822,
+    "dP": 101.571887
+   }
+  ]
+ },
+ "heldout": {
+  "case": "props/curation/curate02_vle_heldout_ethanol_water",
+  "what": "bubble temperature of the fitted pair less the measured one, K, against the mole fraction of ethanol",
+  "rows": [
+   {
+    "x": 0.015,
+    "d": 0.0211534,
+    "held": false
+   },
+   {
+    "x": 0.035,
+    "d": 0.0400337,
+    "held": false
+   },
+   {
+    "x": 0.1,
+    "d": -0.240319,
+    "held": true
+   },
+   {
+    "x": 0.183,
+    "d": -0.0894841,
+    "held": false
+   },
+   {
+    "x": 0.292,
+    "d": -0.00129805,
+    "held": false
+   },
+   {
+    "x": 0.394,
+    "d": 0.0143703,
+    "held": true
+   },
+   {
+    "x": 0.501,
+    "d": 0.0187584,
+    "held": false
+   },
+   {
+    "x": 0.543,
+    "d": 0.0604277,
+    "held": false
+   },
+   {
+    "x": 0.631,
+    "d": 0.214683,
+    "held": true
+   },
+   {
+    "x": 0.749,
+    "d": 0.0413578,
+    "held": false
+   },
+   {
+    "x": 0.794,
+    "d": -0.0728645,
+    "held": false
+   },
+   {
+    "x": 0.848,
+    "d": 0.0460835,
+    "held": true
+   },
+   {
+    "x": 0.899,
+    "d": 0.0577218,
+    "held": false
+   },
+   {
+    "x": 0.949,
+    "d": 0.0167855,
+    "held": false
+   }
+  ]
  }
 }
