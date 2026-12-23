@@ -1000,8 +1000,8 @@ the critical point, the cricondenbar and the cricondentherm are computed
 quantities (diagnostics \code{critical\_T\_K}, \code{critical\_P\_bar},
 \code{cricondenbar\_bar}, \code{cricondentherm\_K}; CSV rows \code{critical},
 \code{cricondenbar}, \code{cricondentherm}) and every drawn point passes the
-stability certificate first (Theory Guide
-Section~\ref{sec:mixture-envelope-traced}).  Any other package (an activity
+stability certificate first (Theory Guide,
+\emph{The \texorpdfstring{$P$--$T$}{P-T} envelope of a mixture}).  Any other package (an activity
 model for the liquid, an equation of state for the vapour) has no critical
 point between its two phases, and the op \emph{marches} \code{pressure}, as
 follows (also the announced fallback when the line finds no starting point).
@@ -1420,7 +1420,7 @@ declares (there is no default): \code{residual \{ kind P\_bubble; weights \{ P 1
 minimises $w_P\sum_i r_{P,i}^2+w_\alpha\sum_i r_{\alpha,i}^2$ with $r_\alpha=(\alpha_{\mathrm{model}}-\alpha)/\alpha$,
 $\alpha=(y_1/x_1)/(y_2/x_2)$ from the engine's bubble point at each measured $(T,x)$ and the measured $\alpha$ read from
 the dataset column named by \code{alphaColumn}; a weight of 0 drops that family.  Equations and the propene/propane
-result: Theory Guide, section~\ref{sec:fit-alpha-residual}.  Witness:
+result: Theory Guide, \emph{Relative volatility as a regression residual}.  Witness:
 \code{tutorials/props/compare/olefins03\_propane\_propene\_kij\_fit\_laurance1972}.
 
 \code{leastSquares} is the Levenberg--Marquardt search of this chapter.
