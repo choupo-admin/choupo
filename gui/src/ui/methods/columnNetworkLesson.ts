@@ -117,8 +117,8 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
       + "azeotrope voids the ordering altogether, since a distillation boundary fixes "
       + "what a split can make. The rules are a ranking made before computing; the "
       + "measure they stand in for is that of the next section. This section is rules "
-      + "and a reference, with no engine number: the tree holds no study of alternative "
-      + "sequences, and the two plants of this chapter were not chosen from one.",
+      + "and a reference, with no engine number: no study of alternative "
+      + "sequences was made for this chapter, and the two plants of this chapter were not chosen from one.",
     note: "The Design Guide's section on the sequencing of multicomponent splits lists the "
       + "same {@design-heuristic|heuristics} with their sources; the reference list below gives the textbook "
       + "behind them.",
@@ -414,8 +414,8 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
       + "slope per component; Newton on the tear streams uses the loop's {@jacobian|Jacobian}. Both "
       + "plants here are closed by Wegstein, and the example prints the recorded history "
       + "of each tear (the change of the tear stream per iteration, and the tear flow). "
-      + "Convergence in a few iterations proves that the loop's map is contracting from "
-      + "the seed; it proves nothing about the seed as a design, and the extractive "
+      + "Convergence in a few iterations shows that the accelerated iteration met its test "
+      + "from that seed; it proves nothing about the seed as a design, and the extractive "
       + "plant shows it: the solvent flow comes out where it went in. The other way to "
       + "choose the stage counts, the feed stages, the reflux ratios and the recycle "
       + "together is an optimiser, and the literature poses this as a {@mixed-integer-program|mixed-integer nonlinear programme} "
@@ -506,7 +506,7 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
     id: "sequencing-not-computed",
     title: "Sequencing by rules and a reference.",
     body: "The heuristics are rules and their source, and the count of sequences is the "
-      + "page's arithmetic. The tree holds no study of alternative column sequences, so "
+      + "page's arithmetic. No study of alternative column sequences was made for this chapter, so "
       + "the page prints no engine number for the order of splits, and the vapour loads "
       + "it prints are those of the two recorded plants.",
   },

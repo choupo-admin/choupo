@@ -239,7 +239,7 @@ export const RAYLEIGH_LIMITS: readonly LessonLimit[] = [
   {
     id: "equilibrium-stages",
     title: "Ideal stages and quasi-steady column",
-    body: "Each step assumes equilibrium, so a real column requires an efficiency.  The staircase is drawn "
+    body: "Each step of the staircase assumes equilibrium, so a real column requires an efficiency.  The staircase is drawn "
       + "at each instant as though the column reached its {@steady-state|steady state} immediately; the trays track the "
       + "pot with no lag of their own.",
   },

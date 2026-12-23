@@ -510,7 +510,7 @@ export function ResidueCurvesTool(): JSX.Element {
                     <Table.Td>{r.pair}</Table.Td>
                     <Table.Td>{r.status}{r.source ? ` (${r.source})` : ""}</Table.Td>
                     <Table.Td>
-                      <Badge size="xs" variant="light"
+                      <Badge size="xs" variant="light" style={{ flexShrink: 0, minWidth: "max-content" }}
                         color={r.grade === "clean" ? "green" : r.grade === "warning" ? "yellow"
                           : r.grade === "severe" ? "red" : "gray"}>{r.grade}</Badge>
                     </Table.Td>
@@ -546,7 +546,7 @@ export function ResidueCurvesTool(): JSX.Element {
           {geometry.crossings === 0 ? "no two drawn curves cross" :
             `${geometry.crossings} pairs of drawn curves cross away from the singular points, so the grid is too coarse here`};
           the largest fall in boiling temperature between consecutive points of any drawn curve
-          is {fmt(geometry.drop, 4)} K, the creases of the interpolation; the physics allows none.
+          is {fmt(geometry.drop, 4)} K{geometry.drop >= 5e-5 ? ", the creases of the interpolation" : ""}; the physics allows none.
         </Text>
       )}
     </Example>
@@ -741,9 +741,9 @@ export function ResidueCurvesTool(): JSX.Element {
         The measured pressures differ from 1.01325 bar by up to 1.3 %, which alone moves an
         azeotrope's temperature by a few tenths of a kelvin.  Three of the four series (all but
         ethanol-water) are transcriptions that were not read back against their articles.  The
-        isopropanol-water pair was fitted to the very series read here, so that row is in-sample; the
-        methyl acetate-methanol and acetonitrile-water pairs were fitted to other series, and these
-        are their held-out ones; the ethanol-water pair is a literature record.  No measured azeotrope
+        ethanol-water and isopropanol-water pairs were fitted to data that include the series read
+        here, so those two rows are in-sample; the methyl acetate-methanol and acetonitrile-water
+        pairs were fitted to other series, and these are their held-out ones.  No measured azeotrope
         was read for benzene-methanol, chloroform-methanol, chloroform-methyl ethyl ketone,
         methanol-methyl ethyl ketone, benzene-isopropanol, acetonitrile-ethanol or the ternary
         azeotrope of the last preset, so those are not compared.

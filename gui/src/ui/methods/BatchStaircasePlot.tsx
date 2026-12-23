@@ -122,11 +122,11 @@ export function BatchStaircasePlot({ curve, at, trays, light }: {
         {/* the distillate anchor, and the pot the ENGINE reports */}
         <circle cx={sx(at.xD)} cy={sy(at.xD)} r={4.5} fill="none"
           stroke={HOT} strokeWidth={1.8} />
-        <text x={sx(at.xD) - 8} y={sy(at.xD) - 8} fontSize={10}
+        <text x={Math.min(sx(at.xD) + 21, sx(1) - 4)} y={sy(at.xD) + 50} fontSize={10}
           textAnchor="end" fill={HOT}>x_D = {at.xD.toFixed(4)}</text>
         <line x1={sx(at.xPot)} y1={sy(0)} x2={sx(at.xPot)} y2={sy(0.08)}
           stroke={POT} strokeWidth={2} />
-        <text x={sx(at.xPot)} y={sy(0) - 10} fontSize={10} textAnchor="middle"
+        <text x={sx(at.xPot) + 6} y={sy(0) - 10} fontSize={10} textAnchor="start"
           fill={POT}>pot {at.xPot.toFixed(4)}</text>
 
         <text x={(sx(0) + sx(1)) / 2} y={H - 10} textAnchor="middle"

@@ -291,11 +291,11 @@ describe("equilibrium-or-rate-based: the lesson", () => {
     for (const r of [...DECISION_ROWS, ...EQ_RB_COSTS])
       for (const part of r.origin.split(";").map((x) => x.trim()))
         if (/^(Krishnamurthy and Taylor|Taylor and Krishna|Taylor and Kooijman)/.test(part))
-          expect(part, part).toContain("read by the project's coordinating session");
+          expect(part, part).toContain("cited from reading notes");
     expect(EQ_RB_LIMITS.find((l) => l.id === "papers-opened")!.body)
       .toContain("Four were opened and read for this page");
     expect(EQ_RB_LIMITS.find((l) => l.id === "papers-opened")!.body)
-      .toContain("Four were read by the project's coordinating session and not opened for this page");
+      .toContain("Four were not opened for this page and are cited from notes of a separate reading");
     const reactive = DECISION_ROWS.find((r) => r.situation.startsWith("A reactive column"))!;
     expect(reactive.origin).toContain("Taylor and Krishna (2000)");
     expect(DECISION_ROWS.find((r) => r.situation.startsWith("A multicomponent"))!.origin)

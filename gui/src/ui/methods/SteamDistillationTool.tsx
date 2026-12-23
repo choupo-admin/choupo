@@ -98,8 +98,8 @@ export function SumFigure(): JSX.Element {
         <path d={path((r) => r.benzene)} fill="none" stroke="var(--mantine-color-orange-6)" strokeWidth={1.8} />
         <path d={path((r) => r.sum)} fill="none" stroke={INK} strokeWidth={2.2} />
         <text x={W - R - 4} y={y(rows[rows.length - 1]!.water) - 6} textAnchor="end" {...t}>water</text>
-        <text x={W - R - 4} y={y(rows[rows.length - 1]!.benzene) + 14} textAnchor="end" {...t}>benzene</text>
-        <text x={W - R - 60} y={y(rows[rows.length - 3]!.sum) - 8} textAnchor="end" {...t}>sum</text>
+        <text x={x(rows[rows.length - 3]!.T) - 12} y={y(rows[rows.length - 3]!.benzene) - 6} textAnchor="end" {...t}>benzene</text>
+        <text x={x(rows[rows.length - 3]!.T) - 12} y={y(rows[rows.length - 3]!.sum) - 6} textAnchor="end" {...t}>sum</text>
         <text x={L + 6} y={y(P) - 5} {...t}>pressure of the still</text>
         <text x={x(hand.T) + 5} y={H - B - 6} {...t}>hand rule</text>
         <text x={(L + W - R) / 2} y={H - 8} textAnchor="middle" {...t}>temperature, from {g4(t0)} K to {g4(t1)} K</text>
@@ -279,7 +279,7 @@ function Problems(): JSX.Element {
   const sol = problemSolutions();
   return (
     <Stack gap="sm" data-problems="">
-      {engineMark("every temperature and mole fraction of the worked solutions is a golden row of the case")}
+      {engineMark("every temperature and mole fraction of the worked solutions is a stored result of the case")}
       {pageMark("the hand rule, the steam ratio, the mass per cent and the lever rule of steamDistillationFacts")}
       {STEAMDIST_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>

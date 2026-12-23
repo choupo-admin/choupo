@@ -133,7 +133,7 @@ const SECTIONS = [
   "Minimum solvent ratio",
   "Driving force",
   "Variants and the chapters that treat them",
-  "Example: scrubbing ammonia out of air",
+  "Example: scrubbing ammonia out of nitrogen",
 ] as const;
 
 describe("(a) the chapter as data", () => {

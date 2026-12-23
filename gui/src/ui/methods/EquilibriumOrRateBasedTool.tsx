@@ -227,7 +227,7 @@ function TrayEfficiencyBlock(): JSX.Element {
         <OriginMark of="engine" run={run}
           note={`each line is the file ${SWEEP_CSV} its case writes: the tray column at total reflux at 21 vapour loads`} />
         <OriginMark of="reference"
-          note="the points are the measurements of Yanagi and Sakata (1982) as the tree transcribes them" />
+          note="the points are the measurements of Yanagi and Sakata (1982)" />
         <OriginMark of="page" arithmetic="spread = largest − smallest E_O of the three correlations at one load" />
       </Group>
       <Text size="sm">
@@ -280,7 +280,7 @@ function TrayEfficiencyBlock(): JSX.Element {
           </Wide>
           <Text {...MONO} data-example-arithmetic="">
             spread of E_O at F_s = {COMPARE_FS}: {fmt(Math.max(...vals), 3)} − {fmt(Math.min(...vals), 3)} ={" "}
-            {fmt(spread, 3)};  measured range for F_s from 1 to 2: {fmt(Math.min(...inRange), 3)} to{" "}
+            {fmt(spread, 2)};  measured range for F_s from 1 to 2: {fmt(Math.min(...inRange), 3)} to{" "}
             {fmt(Math.max(...inRange), 3)}.
           </Text>
           <Text size="sm">
@@ -321,7 +321,7 @@ function LambdaBlock(): JSX.Element {
           <Text size="xs" c="dimmed">stripping factor λ = m V / L</Text>
           <Text size="xs" ff="monospace">λ = {fmt(lambda, 3)}</Text>
         </Group>
-        <Slider size="xs" mt={4} value={e} min={-1} max={1} step={0.01} label={null} onChange={setE}
+        <Slider size="xs" mt={4} mb="lg" value={e} min={-1} max={1} step={0.01} label={null} onChange={setE}
           marks={[{ value: -1, label: "0.1" }, { value: 0, label: "1" }, { value: 1, label: "10" }]} />
       </Box>
       <XYPlot ariaLabel="HETP over H_OG against lambda, logarithmic in lambda" xlog
@@ -556,7 +556,7 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
   // ---- the published comparisons and the choice of model -----------------------------
   const findings = (
     <Panel title="published comparisons" origin="reference"
-      originNote="each entry was read in the paper it names, listed under References; the Pelkonen entry was read by the project's coordinating session and not opened for this page">
+      originNote="each entry was read in the paper it names, listed under References; the Pelkonen paper was not opened for this page and is cited from reading notes">
       <Stack gap={8}>
         {REFERENCE_FINDINGS.map((f) => (
           <Box key={f.source} px="sm" py={6}
@@ -572,7 +572,7 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
   );
   const selection = (
     <Panel title="selection table" origin={["engine", "reference"]}
-      originNote="every row names its origin: an example of this chapter or a paper; papers read by the project's coordinating session are marked so">
+      originNote="every row names its origin: an example of this chapter or a paper; papers cited from reading notes are marked so">
       <Stack gap={8}>
         {DECISION_ROWS.map((r) => (
           <Box key={r.situation} px="sm" py={6}
@@ -588,7 +588,7 @@ export function EquilibriumOrRateBasedTool(): JSX.Element {
   );
   const costs = (
     <Panel title="requirements and cost of each model" origin={["engine", "reference"]}
-      originNote="each sentence names its origin; papers read by the project's coordinating session, not opened for this page, are marked so">
+      originNote="each sentence names its origin; papers cited from reading notes, not opened for this page, are marked so">
       <Stack gap={6}>
         {EQ_RB_COSTS.map((c) => (
           <Text key={c.text} size="sm">

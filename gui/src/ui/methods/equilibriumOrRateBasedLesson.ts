@@ -127,7 +127,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "separation, where the Murphree efficiency belongs to one tray. For a straight "
       + "equilibrium line and a straight {@operating-line|operating line} and a constant "
       + "\\(E_{\\mathrm{MV}}\\) the two are related by the second relation below (the "
-      + "relation of Lewis; the chapter's test file checks it by marching the Murphree "
+      + "relation of Lewis; it can be checked by marching the Murphree "
       + "relation over real trays and counting the equilibrium stages of the same "
       + "separation). At \\(\\lambda = 1\\) the two efficiencies are equal; for "
       + "\\(\\lambda > 1\\), \\(E_{\\mathrm{O}} > E_{\\mathrm{MV}}\\), and for \\(\\lambda < 1\\), "
@@ -255,7 +255,7 @@ export const EQ_RB_STEPS: readonly LessonStep[] = [
       + "Distributors, redistributors, the bottom sump and the disengagement space add height "
       + "that N_t times the HETP does not contain. Where the equilibrium line is curved, or the "
       + "liquid reacts (reactive absorption), a theoretical stage loses a clean meaning, and the "
-      + "rate-based model of the next step (RateBasedSegment.cpp), with its transfer units, is the route.",
+      + "rate-based model of the next section (RateBasedSegment.cpp), with its transfer units, is the route.",
     formula: String.raw`\begin{aligned} \mathrm{HETP} &= H_{OG}\,\frac{\ln\lambda}{\lambda - 1} \\ H_{OG} &= H_G + \lambda\,H_L \\ \mathrm{HETP} &= \frac{Z_b}{N_t}, \qquad N_t = \frac{\ln\left[\dfrac{x_T/(1 - x_T)}{x_B/(1 - x_B)}\right]}{\ln\bar{\alpha}} \end{aligned}`,
     where: [
       { sym: "\\mathrm{HETP}", means: "height equivalent to a theoretical plate", unit: "m" },
@@ -444,8 +444,8 @@ export const REFERENCE_FINDINGS: readonly ReferenceFinding[] = [
     source: "Pelkonen, Górak, Ohligschläger and Kaesemann (2001)",
     setting: "Acetone, methanol, 2-propanol and water at total reflux and atmospheric "
       + "pressure on 3 m of structured packing in a 100 mm column, with the composition "
-      + "at the distributor 2 m up held fixed.  Read by the project's coordinating "
-      + "session, not opened for this page.",
+      + "at the distributor 2 m up held fixed.  Cited from "
+      + "reading notes; the paper was not opened for this page.",
     found: "The models led to different reboiler products: the nonequilibrium-stage "
       + "model agreed with the experiment, in which the reboiler filled with water, "
       + "while the equilibrium-stage model and a model with equal diffusivities "
@@ -521,7 +521,7 @@ export const DECISION_ROWS: readonly DecisionRow[] = [
       + "went from about 12 % to nearly 60 % along the column while H2S's stayed near "
       + "20 %.",
     origin: "Taylor, Wilkinson and Kooijman (2010); Jakobsson et al. (2002); "
-      + "Krishnamurthy and Taylor (1985), read by the project's coordinating session; Taylor and Krishna (2000), read by the project's coordinating session",
+      + "Krishnamurthy and Taylor (1985), cited from reading notes; Taylor and Krishna (2000), cited from reading notes",
   },
   {
     situation: "Azeotropic distillation of three or more components near a distillation "
@@ -548,7 +548,7 @@ export const DECISION_ROWS: readonly DecisionRow[] = [
     why: "A review of reactive distillation reports that nonequilibrium studies have shown "
       + "where equilibrium models fall short for final design and control, and its "
       + "authors hold the nonequilibrium model essential for describing the dynamics.",
-    origin: "Taylor and Krishna (2000), read by the project's coordinating session",
+    origin: "Taylor and Krishna (2000), cited from reading notes",
   },
   {
     situation: "Any column, before the choice between the two.",
@@ -581,18 +581,18 @@ export const EQ_RB_COSTS: readonly { text: string; origin: string }[] = [
       + "hydrodynamic and mass-transfer parameters; and physical properties such as "
       + "diffusion coefficients, viscosity and surface tension.  For reactive columns the "
       + "authors report the hydrodynamic and mass-transfer parameters to be badly lacking.",
-    origin: "Taylor and Krishna (2000), read by the project's coordinating session",
+    origin: "Taylor and Krishna (2000), cited from reading notes",
   },
   {
     text: "On a tray, the flow pattern assumed for the liquid alone raises the overall "
       + "transfer rate by up to about 20 %, plug flow against fully mixed.",
-    origin: "Taylor and Kooijman (2014), read by the project's coordinating session",
+    origin: "Taylor and Kooijman (2014), cited from reading notes",
   },
   {
     text: "In one study of a reactive tray column, as a review reports it, an "
       + "equilibrium model with an efficiency agreed closely with the rate-based model "
       + "only when the tray efficiency could be predicted correctly.",
-    origin: "Taylor and Krishna (2000), read by the project's coordinating session",
+    origin: "Taylor and Krishna (2000), cited from reading notes",
   },
   {
     text: "The size of the problem, as one paper counts it for its own formulation: a "
@@ -601,7 +601,7 @@ export const EQ_RB_COSTS: readonly { text: string; origin: string }[] = [
       + "are 550 against no fewer than 1 300; per stage, 2c + 1 variables against "
       + "5c + 1, for c components.  The authors call the difference considerable, but "
       + "a minor drawback once the sparse equations are solved as such.",
-    origin: "Krishnamurthy and Taylor (1985), read by the project's coordinating session",
+    origin: "Krishnamurthy and Taylor (1985), cited from reading notes",
   },
   {
     text: "On the two strippers, with 60 or more components, the authors found no "
@@ -631,8 +631,8 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
     title: "Papers opened for this chapter.",
     body: "Four were opened and read for this page: Taylor, Wilkinson and Kooijman "
       + "(2010), Springer, van der Molen and Krishna (2002), Thiele and co-workers "
-      + "(2006), and Jakobsson and co-workers (2002).  Four were read by the project's "
-      + "coordinating session and not opened for this page: Pelkonen and co-workers "
+      + "(2006), and Jakobsson and co-workers (2002).  Four were not opened for this page "
+      + "and are cited from notes of a separate reading: Pelkonen and co-workers "
       + "(2001), Krishnamurthy and Taylor (1985), Taylor and Krishna (2000), and "
       + "Taylor and Kooijman (2014); every place the page uses one of them marks it.  "
       + "The efficiency figures taken from Taylor, Wilkinson and Kooijman were "
@@ -672,9 +672,9 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
   {
     id: "measured",
     title: "Measured tray efficiencies.",
-    body: "The seven measured efficiencies of Example 3 are the tree's transcription of "
+    body: "The seven measured efficiencies of Example 3 are a transcription of "
       + "Yanagi and Sakata (1982): two runs tabulated in the paper and five read off one "
-      + "of its figures, by the author of the efficiency models' design record.  They "
+      + "of its figures.  They "
       + "were not re-read for this chapter.",
   },
   {
@@ -700,7 +700,7 @@ export const EQ_RB_LIMITS: readonly LessonLimit[] = [
     id: "overall-relation",
     title: "Relation between the overall and the Murphree efficiency.",
     body: "The relation E_O = ln[1 + E_MV(lambda-1)]/ln(lambda) is attributed to Lewis; "
-      + "its source was not opened for this chapter.  The chapter's test file verifies it "
+      + "its source was not opened for this chapter.  It was verified "
       + "numerically for straight lines.  It is stated for orientation and enters no "
       + "number of the examples.",
   },

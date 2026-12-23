@@ -1104,7 +1104,7 @@ export function RayleighTool(): JSX.Element {
     <Example n={2} title="Closed form for a constant relative volatility">
       <OriginMark of={["engine", "assumption"]} run={live}
         set={["charge", "temperature", "pressure", "offtake", "end time"]} />
-      <OriginMark of="page" arithmetic="α = (y/x)/((1−y)/(1−x)) at each engine curve point in the window; geometric mean; the closed form of Step 4" />
+      <OriginMark of="page" arithmetic="α = (y/x)/((1−y)/(1−x)) at each engine curve point in the window; geometric mean; the closed form of the section on a constant relative volatility" />
       {pot && alphaWin && closedForm !== null && src === "classroom" ? (
         <Text size="sm" data-example-alpha="">
           Over the {alphaWin.count} engine curve points between x_W = {fmt(pot.xEnd, 4)} and
@@ -1126,7 +1126,7 @@ export function RayleighTool(): JSX.Element {
       {rectInt ? (
         <Text size="sm" data-example-rect="">
           The rectifier case runs from W₀ = {fmt(rectInt.W0, 4)} kmol to W = {fmt(rectInt.Wend, 4)} kmol, so
-          the engine's ln(W₀/W) = {fmt(rectInt.lnW)}.  Its pot composition falls from {fmt(rectInt.x0, 4)}
+          the engine's ln(W₀/W) = {fmt(rectInt.lnW)}.  Its pot composition falls from {fmt(rectInt.x0, 4)}{" "}
           to {fmt(rectInt.xW, 4)}, and the distillate composition at each of the {rectInt.count} written
           instants is the engine's.  The trapezoid sum of dx/(x_D − x) over those instants
           is {fmt(rectInt.integral)}, a relative difference of {fmt(Math.abs(rectInt.integral - rectInt.lnW) / rectInt.lnW, 3)}.

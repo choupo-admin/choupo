@@ -201,16 +201,30 @@ const mark = (name: string, x: number[], y: number[], color: string): object => 
 
 // ---- the failed-points note ---------------------------------------------------------------
 
-function FailedNote({ rows, what }: { rows: readonly { tag: string; failed?: string }[];
-  what: string }): JSX.Element | null {
+/** The engine's message as recorded: its last line, from its first whole sentence
+ *  when the record kept only the end of a longer line. */
+function failedMessage(raw: string): string {
+  const last = raw.split("\n").filter((s) => s.trim()).slice(-1)[0]!.trim();
+  if (/^(ERROR|column |unit |Flowsheet)/.test(last)) return last;
+  const cut = last.search(/\. +[A-Z]/);
+  return cut < 0 ? last : last.slice(cut + 1).trim();
+}
+
+/** The points of a sweep that gave no solution, each named by its setting. */
+function FailedNote<R extends { tag: string; failed?: string }>({ rows, what, nameOf }: {
+  rows: readonly R[]; what: string; nameOf: (r: R) => string }): JSX.Element | null {
   const bad = rows.filter((r) => r.failed !== undefined);
   if (bad.length === 0) return null;
   return (
-    <Alert color="yellow" variant="light" title={`${what}: ${bad.length} recorded point(s) did not converge`}>
-      <Text size="xs" data-column-network-failed="">
-        Recorded as failed: {bad.map((r) => r.tag).join(", ")}. The engine&apos;s message
-        for the first: <code>{bad[0]!.failed!.split("\n").filter((s) => s.trim()).slice(-1)[0]}</code>
-      </Text>
+    <Alert color="yellow" variant="light"
+      title={`${what}: ${bad.length} recorded ${bad.length === 1 ? "point" : "points"} without a solution`}>
+      <Stack gap={2} data-column-network-failed="">
+        {bad.map((r) => (
+          <Text key={r.tag} size="xs">
+            {nameOf(r)}. The engine&apos;s message: <code>{failedMessage(r.failed!)}</code>
+          </Text>
+        ))}
+      </Stack>
     </Alert>
   );
 }
@@ -599,7 +613,10 @@ function ExampleFeedStages(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Wide>
-      <FailedNote rows={all23} what="Feed-stage sweeps" />
+      <FailedNote rows={all23} what="Feed-stage sweeps"
+        nameOf={(r) => (r.feedStage2 !== undefined
+          ? `Recovery column of ${r.N2} stages, feed on stage ${r.feedStage2}, reflux ratio ${r.R2}`
+          : `Feed on stage ${r.feedStage}, solvent on stage ${r.solventStage}`)} />
       <RecordedLine run={RUN23} />
     </Example>
   );
@@ -650,7 +667,8 @@ function ExampleSolvent({ value, onChange }: { value: number; onChange: (v: numb
         exceeds the seed by one constant in every run (the make-up and the seed&apos;s own water). Each kmol/h of
         circulating glycol costs the extractive reboiler and the cooler their share of the sensible heat of the glycol.
       </Text>
-      <FailedNote rows={RECORD.column23.solvent} what="Solvent sweep" />
+      <FailedNote rows={RECORD.column23.solvent} what="Solvent sweep"
+        nameOf={(r) => `Solvent seed of ${r.solventSeed_kmolh} kmol/h`} />
       <RecordedLine run={RUN23} />
     </Example>
   );
@@ -681,7 +699,8 @@ function ExampleReflux(): JSX.Element {
         <Chip color="orange">best recorded purity at R = {f(best.R1, 1)}</Chip>
       </Group>
       <ChartBox spec={spec} />
-      <FailedNote rows={RECORD.column23.reflux} what="Reflux sweep" />
+      <FailedNote rows={RECORD.column23.reflux} what="Reflux sweep"
+        nameOf={(r) => `Reflux ratio ${r.R1}`} />
       <RecordedLine run={RUN23} />
     </Example>
   );
@@ -738,7 +757,8 @@ function ExamplePressure({ value, onChange }: { value: number; onChange: (v: num
       <Text size="xs" c="dimmed">
         The recycle of the balance rows is the right-hand plot of the opening figure.
       </Text>
-      <FailedNote rows={RECORD.column24.pressure} what="Pressure sweep" />
+      <FailedNote rows={RECORD.column24.pressure} what="Pressure sweep"
+        nameOf={(r) => `High-pressure column at ${r.P_bar} bar`} />
       <RecordedLine run={RUN24} />
     </Example>
   );

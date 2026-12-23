@@ -31,7 +31,7 @@ export const PACKING_OPENING = "A packed bed is sized by the coefficients of a f
   + "on other beds and other liquids.  The chapter asks what a bed needs from them, how a packing is written down for the "
   + "engine, and then puts each law beside the points that were measured: the effective area against two laboratories, the "
   + "liquid film, the gas film, and the pressure drop, the holdup and the flood point.  The deviations are printed with their "
-  + "signs and some are large.  The last two steps read what the choice of law does to the height of one bed and which law is "
+  + "signs and some are large.  The last two sections read what the choice of law does to the height of one bed and which law is "
   + "valid for which service.";
 
 export const PACKING_STEPS: readonly LessonStep[] = [
@@ -75,7 +75,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
     body: "For each packing the engine keeps a record of what a source printed: the "
       + "geometric area, the void fraction, the corrugation angle and, for each model, the constants that model needs.  "
       + "A model that needs a constant the record lacks stops by name and does not default it.  The card shows what the "
-      + "record of the structured packing gives the bed of the first step, and the engine's stop for a bed that declares only the "
+      + "record of the structured packing gives the bed of the first section, and the engine's stop for a bed that declares only the "
       + "packing's area and void fraction under a model that needs more.  The sentence is the engine's own.",
     leadsTo: {
       tool: "transfer-unit",
@@ -89,7 +89,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
     title: "Two models on one bed",
     body: "The same random packing, the same column and the same feed, run under two models of the area and the films, "
       + "give two different heights for the same separation (the HETP, {@hetp|height equivalent to a theoretical plate}, is the larger under Billet and Schultes).  The difference is the effective area: it enters the film "
-      + "coefficients' product, and the holdup and the pressure drop do not move, because both runs use the same "
+      + "coefficients' product, and the holdup and the pressure drop hardly move, because both runs use the same "
       + "hydraulics by construction.  The page forms the ratio of the two areas and of the two heights.  A second pair, on a "
       + "structured packing, differs in its hydraulics as well, and the card says so.",
     leadsTo: {
@@ -103,9 +103,9 @@ export const PACKING_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Effective area against two laboratories",
     body: "The area was measured by {@physical-and-chemical-absorption|chemical absorption} of CO\\(_2\\) in a caustic liquid.  Two laboratories measured it on "
-      + "the same structured packing, and the engine's law is evaluated at each measured point with the liquid's own "
-      + "properties.  The law of Rocha, Bravo and Fair is low at every point of both sets; the law of Tsai and co-workers "
-      + "is within a few per cent of both.  Billet and Schultes's law, on the two ring packings of the second laboratory, is low "
+      + "the same structured packing, and the engine's law is evaluated at each measured point with the properties of "
+      + "water.  The law of Rocha, Bravo and Fair is low at every point of both sets; the law of Tsai and co-workers "
+      + "is within ten per cent of both on average.  Billet and Schultes's law, on the two ring packings of the second laboratory, is low "
       + "too.  The deviation is the engine's value minus the measured, over the measured, with its sign; the table lists "
       + "the points of the first laboratory one by one, the {@average-absolute-deviation|average absolute deviation} (AAD) of each set, and the mean "
       + "signed deviation.  Where the sign never changes the model is biased, not noisy.",
@@ -120,7 +120,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "The liquid-film coefficient: two errors that cancelled",
     body: "The first laboratory did not measure the film coefficient alone; it measured the product \\(k_L a\\), and the "
-      + "engine's value of that product was low by about half when the low area of the previous step was used.  The "
+      + "engine's value of that product was low by about half when the low area of the previous section was used.  The "
       + "film coefficient of the same law is high against the second laboratory's measured \\(k_L\\), by more than a "
       + "hundred per cent, so the product looked closer than either factor.  When the area was corrected the product "
       + "went from low to high.  The table reads the deviations of the area, of \\(k_L\\) and of \\(k_L a\\) and forms, as the page's "
@@ -165,9 +165,9 @@ export const PACKING_STEPS: readonly LessonStep[] = [
       + "loading point) and then fast; at the flood point the liquid can no longer flow down and the pressure drop rises "
       + "without bound.  The packing factor of the generalised pressure-drop chart is the one number that places a packing on it.  "
       + "The engine evaluates the pressure drop and the holdup per cell and reports the largest fraction of the flood "
-      + "point; it stops, by name, a bed that floods (the sentence of a bed whose diameter is too small is on the card).  The card reads the deviation of the pressure drop (dry, below the loading "
-      + "point and above it) and of the holdup against a laboratory's points, for two packings and the two hydraulic "
-      + "models, and a bed run near the flood point under the chart.  The bed of the first step is far from its flood "
+      + "point; it stops, by name, a bed that floods (the sentence of a bed whose diameter is too small is on the card).  The card reads the deviation of the pressure drop (dry and "
+      + "irrigated) and of the holdup against a laboratory's points, for two packings and the two hydraulic "
+      + "models, and a bed run near the flood point under the chart.  The bed of the first section is far from its flood "
       + "point; the bed near flood runs a thirty times larger gas flow, as well as the other hydraulic model, and the "
       + "page says so.",
     leadsTo: {
@@ -180,7 +180,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "What the choice of law costs in bed height",
-    body: "The bed of the first step is run four times, under the two area laws and the two film laws, with nothing else "
+    body: "The bed of the first section is run four times, under the two area laws and the two film laws, with nothing else "
       + "changed.  Each run reports the height of a transfer unit, the number of units and the {@recovery|recovery} of the solute.  "
       + "The page divides each height by the shipped run's.  The number of units is the separation the bed does; the "
       + "height of a unit is what the coefficients cost.  A law that overstates the area, or the films, builds a "
@@ -200,10 +200,10 @@ export const PACKING_STEPS: readonly LessonStep[] = [
   {
     n: 9,
     title: "Which law for which service",
-    body: "Each law carries the window of the data it was fitted on, and the engine prints the window in the Theory Guide: "
+    body: "Each law carries the window of the data it was fitted on, and the Theory Guide prints the window: "
       + "the Tsai area law is for packing areas and liquid loads in a stated range and for liquids with a stated surface "
       + "tension; the fitted film laws are for aqueous liquids on structured packings of a stated angle; the chart is for a stated "
-      + "range of its flow parameter.  The card prints the windows as the guide gives them, each beside the case that tests it.  Outside its window a law is a guess, and the first question about a number from a correlation is which window "
+      + "range of its flow parameter.  The card prints the windows as the guide gives them.  Outside its window a law is a guess, and the first question about a number from a correlation is which window "
       + "it was read in.",
     leadsTo: {
       tool: "column-design",
@@ -250,10 +250,9 @@ export const PACKING_LIMITS: readonly { id: string; title: string; body: string 
   {
     id: "recorded",
     title: "Recorded evaluation",
-    body: "The deviations of every step are golden rows of the cases that evaluate the engine at the measured points; "
-      + "the per-point values of step 4, the four runs of step 8 and the stop sentences are recorded runs held in "
-      + "a table written by a script.  The page does not run the packing operation in the browser, and the measured points "
-      + "are read from the case files, never typed.  The two refusals of step 2 are the sentences the engine printed when the cases were run.",
+    body: "The deviations are stored results of the cases that evaluate the engine at the measured points; "
+      + "the per-point values of the area, the four runs of one bed under four laws and the stop sentences are recorded runs.  The page does not run the packing operation in the browser, and the measured points "
+      + "are read from the case files.  The two refusals shown are the sentences the engine printed when the cases were run.",
   },
   {
     id: "independence",
@@ -261,7 +260,7 @@ export const PACKING_LIMITS: readonly { id: string; title: string; body: string 
     body: "A fitted law evaluated on the points it was fitted on is not tested by them.  The constants of the "
       + "Billet and Schultes records are the authors' fits; the film laws of the second laboratory were fitted on its own "
       + "points; the six constants of the generalised chart were fitted on a published set.  The area of the first "
-      + "laboratory and the pressure-drop points are independent of the engine's constants.  The text of each step says "
+      + "laboratory and the pressure-drop points are independent of the engine's constants.  The text of each section says "
       + "which is which.",
   },
   {

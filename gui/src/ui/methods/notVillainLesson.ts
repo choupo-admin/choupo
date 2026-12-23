@@ -43,7 +43,7 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
     body: "The second-law ledger charges each unit with the {@exergy|exergy} it destroys.  For the conventional column the card gives the "
       + "reboiler and condenser duties, the exergy the column destroys, that destruction as a share of the reboiler heat, the "
       + "ledger efficiency, and the least work the engine says the separation needs.  Counted as exergy, the column "
-      + "is a small destroyer next to what the card shows in step 2.",
+      + "destroys less than the steam loses in the drop of the next section.",
     leadsTo: { tool: "what-is-exergy", toolLabel: "Exergy", stepTitle: "Exergy destruction",
       body: "That chapter defines the exergy of a heat and of a stream, what an irreversibility destroys and the second-law efficiency used here." },
   },
@@ -72,7 +72,7 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Why a close-boiling split suits a heat pump",
     body: "A heat pump lifts heat from the temperature of the overhead to that of the bottoms; its work grows with the lift.  A "
-      + "separation of two {@relative-volatility|close-boiling} isomers has top and bottom only a few kelvin apart, so the "
+      + "separation of two {@relative-volatility|close-boiling} isomers has top and bottom close in temperature, so the "
       + "lift is small, the pressure ratio is modest and the heat moved per unit of work (the {@coefficient-of-performance|coefficient of performance}, "
       + "COP) is high.  The card gives the two temperatures, their difference, the lift the compressor makes, the ratio and the COP.",
     leadsTo: { tool: "heat-pump-cycle", toolLabel: "How a heat pump works", stepTitle: "The best a machine could do: the Carnot bound",
@@ -105,14 +105,14 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
       + "The engine's own summary row of the twin divides by the shaft work only and ignores the steam trim; the page's "
       + "figure counts both.",
     leadsTo: { tool: "what-is-exergy", toolLabel: "Exergy", stepTitle: "Second-law efficiency",
-      body: "That chapter defines the efficiency this step reports and says what it leaves out." },
+      body: "That chapter defines the efficiency this section reports and says what it leaves out." },
   },
   {
     n: 7,
     title: "The ledger of the loop",
     body: "The heat pump adds units, and each destroys exergy: the compressor, the coil, the valve and the subcooler.  The card "
       + "gives each, as the engine's ledger prints them, and their sum against the column's.  One of them is negative.  "
-      + "A negative destruction is impossible; the engine prints it and the chapter shows it, with its cause named in step 8.",
+      + "A negative destruction is impossible; the engine prints it and the chapter shows it, with its cause named in the next section.",
     leadsTo: { tool: "what-is-exergy", toolLabel: "Exergy", stepTitle: "Exergy destruction",
       body: "That chapter explains why a destruction can never be below zero." },
   },
@@ -139,7 +139,7 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
 
 export const NOT_VILLAIN_QUIZ: readonly QuizQuestion[] = [
   { id: "villain", q: "In the engine's ledger of the conventional splitter, what share of the reboiler heat does the column destroy as exergy?", steps: [1],
-    options: ["About a tenth: the column is a small destroyer", "Almost all of it", "About half of it", "None: a column is reversible"],
+    options: ["About a tenth, less than the steam loses in its drop to the reboiler", "Almost all of it", "About half of it", "None: a column is reversible"],
     correct: 0,
     feedback: "The ledger charges the column about a tenth of the heat it receives; the larger loss is the fall of the steam from its condensing temperature to the reboiler's." },
   { id: "unseen-loss", q: "Why does the engine's per-unit ledger not show the loss of the steam in the reboiler?", steps: [2, 8],
@@ -149,7 +149,7 @@ export const NOT_VILLAIN_QUIZ: readonly QuizQuestion[] = [
   { id: "small-lift", q: "Why does a close-boiling split give a high COP?", steps: [4],
     options: ["Top and bottom are close in temperature, so the lift and the work are small", "The compressor is more efficient", "The reflux is larger", "The feed is colder"],
     correct: 0,
-    feedback: "The work of a heat pump grows with the temperature lift, and the lift here is set by the few kelvin between the ends of the column." },
+    feedback: "The work of a heat pump grows with the temperature lift, and the lift here is set by the small temperature difference between the ends of the column." },
   { id: "not-anchor", q: "The engine's COP is above the published range.  What does the chapter conclude?", steps: [5],
     options: ["The comparison is of kind, not of number: the definitions of lift and the losses differ", "The engine is wrong", "The published figures are wrong", "The compressor efficiency must be one"],
     correct: 0,
@@ -162,13 +162,12 @@ export const NOT_VILLAIN_QUIZ: readonly QuizQuestion[] = [
 
 export const NOT_VILLAIN_LIMITS: readonly { id: string; title: string; body: string }[] = [
   { id: "runs", title: "Runs of the chapter",
-    body: "Every number is read from a table written from the tracked files of two cases, the measured splitter and its twin with a "
-      + "heat pump.  The twin runs the 13-second column, so the page does not run it.  The golden rows are held by the suite; the second-law ledger "
-      + "and the before-and-after table are the numbers of the engine's own exergy report as the twin's README transcribes them, "
-      + "and are not golden rows." },
+    body: "Every number is a stored result of two cases, the measured splitter and its twin with a "
+      + "heat pump.  The column takes longer than a page waits, so the page does not run it.  The second-law ledger "
+      + "and the least work of separation are the numbers of the engine's own exergy report as the twin's README transcribes them." },
   { id: "arithmetic", title: "Arithmetic of the page",
     body: "The page forms the steam trim as the reboiler duty less the coil duty, the COP, the coverage, the primary energy with the cited "
-      + "efficiencies, the exergy bought with the steam's exergy factor, and the second-law efficiency.  Each is held equal to the README's figure by the test." },
+      + "efficiencies, the exergy bought with the steam's exergy factor, and the second-law efficiency.  Each agrees with the README's figure." },
   { id: "assumed", title: "What the case assumes",
     body: "The compressor's isentropic efficiency (0.75) and the approach between coil and reboiler (5 K) are assumptions of the case, not in the "
       + "cited review.  The boiler efficiency and the electricity conversion are cited from it." },

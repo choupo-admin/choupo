@@ -151,7 +151,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       { sym: "\\xi", means: "the warped time of the residue equation" },
     ],
     note: "The chapter checks the property on its own drawing: it reports the largest fall in boiling "
-      + "temperature between two consecutive points of any drawn curve.  The figure is small but not "
+      + "temperature between two consecutive points of any drawn curve.  It can be small but not "
       + "zero, because the engine's temperatures are interpolated linearly inside each grid cell, "
       + "which leaves the temperature surface slightly creased.",
   },
@@ -245,7 +245,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "single-liquid map is wrong there.  The chapter asks the engine's own liquid-liquid flash "
       + "(propertyScanTernary, mode lle, a package with two NRTL liquid phases), over the whole "
       + "triangle, at the lowest bubble temperature of the map, whether any composition splits.  "
-      + "Liquid-liquid gaps shrink as temperature rises, so the lowest temperature is the most likely "
+      + "Most liquid-liquid gaps shrink as temperature rises, so the lowest temperature is the most likely "
       + "to show a split; one temperature is a check, not a proof for the whole map.  "
       + "The heterogeneous map of the last section lifts the assumption for one mixture: there the "
       + "split is part of the equilibrium at every composition.",
@@ -278,7 +278,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "the two ends of a tie line can lie in different distillation regions, which a column on the "
       + "overall liquid cannot reach.  The mixture of this section is water, ethanol and benzene at "
       + "atmospheric pressure, the entrainer system of the benzene dehydration of ethanol.  Each number "
-      + "below is read from one run of the bundled case in the browser, never typed.",
+      + "below is read from one run of the bundled case in the browser.",
     derivation: [
       { step: "The balance on the whole pot, both layers together, is the balance of the one-liquid "
           + "still: the pot of \\(W\\) moles loses \\(\\mathrm{d}W\\) as vapour \\(y^{*}\\), and \\(x\\) is "
