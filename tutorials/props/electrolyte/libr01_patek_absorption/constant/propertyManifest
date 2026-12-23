@@ -22,7 +22,7 @@ propertyManifest
     {
         "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
         "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
-        "parameters/PatekLiBr/LiBr-water.dat"  "2ed8664c4358fa5e501cba3a999dd8d6a36de9da9be5a18a874450bccddeb40e";
+        "parameters/PatekLiBr/LiBr-water.dat"  "935192211bcbcdd1a98fe62c09b1789481beed6f7200cd0ce2e15124aa257dfd";
         "parameters/solution/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
     }
 }
