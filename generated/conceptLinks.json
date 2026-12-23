@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 367,
-  "linkCount": 1643,
-  "chapterCount": 176,
+  "conceptCount": 368,
+  "linkCount": 1651,
+  "chapterCount": 177,
   "concepts": [
     {
       "id": "exact-differential",
@@ -3258,6 +3258,10 @@
           "marks": 1
         },
         {
+          "tool": "isopiestic-method",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-models",
           "marks": 1
         },
@@ -3357,6 +3361,10 @@
         },
         {
           "tool": "sle-pair",
+          "marks": 1
+        },
+        {
+          "tool": "isopiestic-method",
           "marks": 1
         },
         {
@@ -3472,6 +3480,10 @@
         },
         {
           "tool": "fitted-model-limits",
+          "marks": 1
+        },
+        {
+          "tool": "isopiestic-method",
           "marks": 1
         },
         {
@@ -5339,6 +5351,10 @@
           "marks": 1
         },
         {
+          "tool": "isopiestic-method",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-models",
           "marks": 1
         },
@@ -5431,6 +5447,10 @@
       "linkedFrom": [
         {
           "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "isopiestic-method",
           "marks": 1
         },
         {
@@ -7106,6 +7126,19 @@
       "linkedFrom": []
     },
     {
+      "id": "isopiestic-equilibrium",
+      "name": "Isopiestic equilibrium",
+      "terms": [
+        "isopiestic equilibrium"
+      ],
+      "not": [],
+      "tool": "isopiestic-method",
+      "toolLabel": "The isopiestic method: where electrolyte data come from",
+      "key": "the-isopiestic-chamber",
+      "title": "The isopiestic chamber",
+      "linkedFrom": []
+    },
+    {
       "id": "debye-huckel-limiting-law",
       "name": "Debye-Hückel limiting law",
       "terms": [
@@ -7125,6 +7158,10 @@
         },
         {
           "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "isopiestic-method",
           "marks": 1
         },
         {
@@ -7178,6 +7215,10 @@
           "marks": 1
         },
         {
+          "tool": "isopiestic-method",
+          "marks": 1
+        },
+        {
           "tool": "electrolyte-engineering",
           "marks": 1
         },
@@ -7212,6 +7253,10 @@
       "key": "comparison-with-measured-tables",
       "title": "Comparison with measured tables",
       "linkedFrom": [
+        {
+          "tool": "isopiestic-method",
+          "marks": 1
+        },
         {
           "tool": "electrolyte-engineering",
           "marks": 1
@@ -14963,6 +15008,45 @@
         {
           "concept": "ph",
           "in": "AlCl₃"
+        }
+      ]
+    },
+    {
+      "tool": "isopiestic-method",
+      "label": "The isopiestic method: where electrolyte data come from",
+      "homes": 1,
+      "marks": [
+        {
+          "concept": "vapour-pressure",
+          "in": "What can be measured: the activity of the water"
+        },
+        {
+          "concept": "gibbs-duhem",
+          "in": "What can be measured: the activity of the water"
+        },
+        {
+          "concept": "molality",
+          "in": "The isopiestic chamber"
+        },
+        {
+          "concept": "osmotic-coefficient",
+          "in": "From two molalities to an osmotic coefficient"
+        },
+        {
+          "concept": "mean-ionic-activity-coefficient",
+          "in": "From the water to the salt"
+        },
+        {
+          "concept": "debye-huckel-limiting-law",
+          "in": "From the water to the salt"
+        },
+        {
+          "concept": "pitzer-equations",
+          "in": "From the tables to the parameters of a model"
+        },
+        {
+          "concept": "fugacity",
+          "in": "Vapor as an ideal gas"
         }
       ]
     },

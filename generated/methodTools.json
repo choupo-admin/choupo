@@ -529,6 +529,7 @@
         "syngas",
         "ionic-solutions",
         "bjerrum",
+        "isopiestic-method",
         "electrolyte-models",
         "electrolyte-engineering",
         "electrolyte-parameter-sets",
@@ -623,6 +624,7 @@
           "tools": [
             "ionic-solutions",
             "bjerrum",
+            "isopiestic-method",
             "electrolyte-models",
             "electrolyte-engineering",
             "electrolyte-parameter-sets",
@@ -1619,9 +1621,15 @@
     {
       "id": "electrolyte-model-choice",
       "title": "Electrolyte activity models",
-      "intro": "Which model a solution needs, where each one holds, and how wrong it is outside: the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, the engineering family, parameter sets, temperature, and two models side by side.",
       "href": "/app/?workspace=methods&family=electrolyte-model-choice",
       "steps": [
+        {
+          "tool": "isopiestic-method",
+          "label": "The isopiestic method",
+          "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
+          "href": "/app/?workspace=methods&tool=isopiestic-method"
+        },
         {
           "tool": "electrolyte-models",
           "label": "Equations and the 25 °C tables",
@@ -2471,8 +2479,8 @@
       ]
     }
   ],
-  "liveTools": 178,
-  "registryTools": 178,
+  "liveTools": 179,
+  "registryTools": 179,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -3429,6 +3437,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=salt-mixing"
+    },
+    {
+      "id": "isopiestic-method",
+      "label": "The isopiestic method: where electrolyte data come from",
+      "blurb": "Weighed dishes that share one vapor give a salt's activity coefficient.",
+      "level": "advanced",
+      "discipline": "Property data & parameters",
+      "teaches": "How the activity coefficient of a salt is measured: the water activity as the quantity an experiment reaches; the isopiestic chamber, in which dishes of several salts exchange water through the vapor until their vapor pressures agree and are then weighed; the osmotic coefficient from the ratio of two molalities, on Stokes's weighings of CaCl2 against NaCl; the Gibbs-Duhem integral in the square root of the molality, and why its lower end needs the limiting law; the reference salts and the absolute measurements under them; freezing points, vapor pressures and cell voltages with the range of each; the fit of Pitzer parameters to the resulting table. Seven worked examples, four problems with solutions and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=isopiestic-method"
     },
     {
       "id": "electrolyte-models",

@@ -10272,6 +10272,47 @@ as the speciation of the engine follows them (Parkhurst and Appelo, 2013); measu
 Case: \code{composition02\_nacl\_dilute}.  Chapter: \code{tool=ionic-solutions} of the EduTools Guide.
 
 % ---------------------------------------------------------------------
+\subsection{The isopiestic method and the origin of measured activity coefficients}\label{sec:isopiestic-method}
+
+The activity coefficients to which the models of Sections~\ref{ch:electrolytes}, \ref{ch:enrtl} and~\ref{ch:pitzer-hmw} are fitted come, for most salts above about $0.1$~mol/kg, from the
+\emph{isopiestic method}, the subject of the EduTool \emph{The isopiestic method: where electrolyte data come from} (C1046).  Open dishes with weighed amounts of several salts and water stand on a block of metal in an evacuated vessel at
+constant temperature.  Water passes through the vapor until the activity of the water,
+\begin{equation}\label{eq:iso-activity}
+a_\mathrm{w} = \frac{P}{P^{\mathrm{sat}}},
+\end{equation}
+is the same in every dish; weighing then gives the molalities.  With the osmotic coefficient of equation~\eqref{eq:phi-def}, equality of $a_\mathrm{w}$ between a reference salt r and the salt under study reads
+\begin{equation}\label{eq:iso-ratio}
+\nu_\mathrm{r}\,m_\mathrm{r}\,\phi_\mathrm{r} = \nu\,m\,\phi
+\qquad\Longrightarrow\qquad
+\phi = \frac{\nu_\mathrm{r}\,m_\mathrm{r}}{\nu\,m}\,\phi_\mathrm{r} .
+\end{equation}
+The method is relative: a relative error in $\phi_\mathrm{r}$ passes unchanged to $\phi$.  Sodium chloride, potassium chloride, calcium chloride and sulfuric acid are the usual references \cite{HamerWu1972}; sodium chloride can be fixed from absolute
+measurements alone, vapor pressures and freezing points among them \cite{Archer1992}.
+
+\paragraph{From the solvent to the solute.}
+At constant temperature and pressure the Gibbs--Duhem relation, $n_\mathrm{w}\,\mathrm{d}\ln a_\mathrm{w} + \nu\,n_\mathrm{s}\,\mathrm{d}\ln(m\gamma_\pm) = 0$, with equation~\eqref{eq:phi-def} gives
+\begin{equation}\label{eq:iso-gibbs-duhem}
+\ln\gamma_\pm = \phi - 1 + \int_0^{m}\frac{\phi-1}{m'}\,\mathrm{d}m'
+             = \phi - 1 + \int_0^{\sqrt{m}}\frac{2\,(\phi-1)}{x}\,\mathrm{d}x, \qquad x=\sqrt{m'} .
+\end{equation}
+In the first form the integrand diverges at zero molality, since $\phi-1$ is proportional to $\sqrt{m}$ there; in the second it starts at the finite value $-2A_\phi$ for a 1--1 salt, with $A_\phi$ the
+Debye--H\"uckel parameter of equation~\eqref{eq:pitzer-phi}.  Data that begin at $0.1$~mol/kg must be completed below by the limiting law or by the voltage of a cell with electrodes reversible to both ions of a 1--1 salt,
+\begin{equation}\label{eq:iso-emf}
+E = E^{\circ} - \frac{2\,R\,T}{F}\,\ln\!\left(m\,\gamma_\pm\right),
+\end{equation}
+which gives $\gamma_\pm$ with no integral.
+
+\paragraph{Numbers and checks.}
+The script \file{bin/curate/c1046\_isopiestic\_rows.py} runs \code{ionActivity} (\code{pitzerHMW}, the catalogue's pairs) and records the molalities of KCl and CaCl$_2$ at the water activity of NaCl, each confirmed by a second run at the
+molality found.  The osmotic coefficient from equation~\eqref{eq:iso-ratio} is then an identity.  A measurement is met in the 29 weighings of Stokes for CaCl$_2$ against NaCl, as tabulated by Staples and Nuttall \cite{StaplesNuttall1977}: the
+engine places CaCl$_2$ within 0.7~\% of the weighed molality.  Equation~\eqref{eq:iso-gibbs-duhem}, integrated by trapezia on the engine's $\phi$, returns the engine's own $\gamma_\pm$ to better than one part in a million, which checks that
+$\phi$ and $\gamma_\pm$ come from one Gibbs energy.
+
+\paragraph{Validity.}
+The vapor is taken as an ideal gas in equation~\eqref{eq:iso-activity}; for CaCl$_2$ at 25~\textdegree C the correction is about 0.1~\% of $\phi$ \cite{StaplesNuttall1977}.  Equations~\eqref{eq:iso-ratio} and~\eqref{eq:iso-gibbs-duhem} hold for a single salt fully counted
+as $\nu$ ions, at any molality.  Engine: \file{src/propertyOps/AqueousIonActivity.cpp}.  Cases read: \code{fpd01\_nacl\_freezing}, \code{electrolyteFit01\_nacl}, \code{pitzer\_gamma\_hamer\_wu}.  Chapter: \code{tool=isopiestic-method} of the EduTools Guide.
+
+% ---------------------------------------------------------------------
 
 \subsection{From equations to a result: the residual, the iteration, its order, the tolerance and the uncertainty of a measurement}\label{sec:equations-to-result}
 
@@ -53645,6 +53686,27 @@ short-range virial corrections.
 
 \bibitem{millero1971} Millero, F. J. (1971).  The molal volumes of electrolytes.  \emph{Chem. Rev.} 71(2), 147--176.
 
+\bibitem{HamerWu1972} Hamer, W. J., \& Wu, Y.-C., ``Osmotic
+Coefficients and Mean Activity Coefficients of Uni-univalent
+Electrolytes in Water at 25\,\textdegree C'', \emph{J. Phys. Chem. Ref.
+Data}, 1(4), 1047--1100 (1972). The NaCl $\gamma_\pm(m)$ and $\phi(m)$
+reference data the eNRTL kernel is validated against (AAD 1.8\,\% /
+1.4\,\%, \S\ref{ch:enrtl}).
+
+\bibitem{Archer1992} Archer, D. G., ``Thermodynamic Properties of the
+NaCl + H$_2$O System.\ II.\ Thermodynamic Properties of NaCl(aq),
+NaCl$\cdot$2H$_2$O(cr), and Phase Equilibria'', \emph{J.\ Phys.\ Chem.\
+Ref.\ Data}, 21(4), 793--829 (1992), DOI 10.1063/1.555915.  A critical
+fit of the NaCl--water system, 250 to 600\,K; its Tables~9 (osmotic
+coefficient) and~10 (stoichiometric activity coefficient), p.~819, are the
+reference against which the eNRTL temperature statement of
+\S\ref{ch:enrtl} was measured.
+
+\bibitem{StaplesNuttall1977} Staples, B. R., \& Nuttall, R. L., ``The activity
+and osmotic coefficients of aqueous calcium chloride at 298.15~K'', \emph{J.\ Phys.\
+Chem.\ Ref.\ Data}, 6(2), 385--408 (1977), DOI 10.1063/1.555551.  Table~2, p.~395:
+the isopiestic molalities of Stokes (1945) for CaCl$_2$ against NaCl.
+
 \bibitem{ChenSongEvans1982} Chen, C.-C., Britt, H. I., Boston, J. F.,
 \& Evans, L. B., ``Local Composition Model for Excess Gibbs Energy of
 Electrolyte Systems'', \emph{AIChE J.}, 28(4), 588--596 (1982). The
@@ -53663,15 +53725,6 @@ fitted temperature form that Choupo does not implement
 unsymmetric-reference local-composition equations the
 \code{ENRTLSingleSalt} kernel implements.
 
-\bibitem{Archer1992} Archer, D. G., ``Thermodynamic Properties of the
-NaCl + H$_2$O System.\ II.\ Thermodynamic Properties of NaCl(aq),
-NaCl$\cdot$2H$_2$O(cr), and Phase Equilibria'', \emph{J.\ Phys.\ Chem.\
-Ref.\ Data}, 21(4), 793--829 (1992), DOI 10.1063/1.555915.  A critical
-fit of the NaCl--water system, 250 to 600\,K; its Tables~9 (osmotic
-coefficient) and~10 (stoichiometric activity coefficient), p.~819, are the
-reference against which the eNRTL temperature statement of
-\S\ref{ch:enrtl} was measured.
-
 \bibitem{SilvesterPitzer1977} Silvester, L. F., \& Pitzer, K. S.,
 ``Thermodynamics of Electrolytes. 8.\ High-Temperature Properties,
 Including Enthalpy and Heat Capacity, with Application to Sodium
@@ -53683,13 +53736,6 @@ the relative apparent molar enthalpy $L_\phi$ is obtained by
 Gibbs--Helmholtz; carried per pair in the
 \file{parameters/Pitzer/pairs/} records and fitted by
 \code{bin/curate/fit\_lphi\_pitzer.py}.
-
-\bibitem{HamerWu1972} Hamer, W. J., \& Wu, Y.-C., ``Osmotic
-Coefficients and Mean Activity Coefficients of Uni-univalent
-Electrolytes in Water at 25\,\textdegree C'', \emph{J. Phys. Chem. Ref.
-Data}, 1(4), 1047--1100 (1972). The NaCl $\gamma_\pm(m)$ and $\phi(m)$
-reference data the eNRTL kernel is validated against (AAD 1.8\,\% /
-1.4\,\%, \S\ref{ch:enrtl}).
 
 \bibitem{SongChen2009} Song and Chen, \emph{Ind.\ Eng.\ Chem.\ Res.}\
 \textbf{48}, 7788, 2009, DOI \texttt{10.1021/ie9004578}.  The

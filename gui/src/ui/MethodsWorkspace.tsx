@@ -522,6 +522,9 @@ const MachineStagesTool = lazy(() =>
 const CalorimetryTool = lazy(() =>
   import("./methods/CalorimetryTool.js")
     .then((m) => ({ default: m.CalorimetryTool })));
+const IsopiesticMethodTool = lazy(() =>
+  import("./methods/IsopiesticMethodTool.js")
+    .then((m) => ({ default: m.IsopiesticMethodTool })));
 const FreezeDryingTool = lazy(() =>
   import("./methods/FreezeDryingTool.js")
     .then((m) => ({ default: m.FreezeDryingTool })));
@@ -914,6 +917,7 @@ export function MethodsWorkspace() {
               : tool === "machine-stages" ? <MachineStagesTool />
               : tool === "steam-cycle-equipment" ? <SteamCycleEquipmentTool />
               : tool === "calorimetry" ? <CalorimetryTool />
+              : tool === "isopiestic-method" ? <IsopiesticMethodTool />
               : tool === "freeze-drying" ? <FreezeDryingTool />
               : tool === "crystallization" ? <CrystallizationTool />
               : tool === "water-network" ? <WaterNetworkTool />

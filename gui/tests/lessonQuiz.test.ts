@@ -157,6 +157,8 @@ import { SC_QUIZ, SC_STEPS } from "../src/ui/methods/stiffChemistryLesson.js";
 import { WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
 import { TOWEL_QUIZ, TOWEL_STEPS } from "../src/ui/methods/whichTowelLesson.js";
 import { WhyDidItNotDryTool } from "../src/ui/methods/WhyDidItNotDryTool.js";
+import { ISOP_QUIZ } from "../src/ui/methods/isopiesticQuiz.js";
+import { ISOP_STEPS } from "../src/ui/methods/isopiesticLesson.js";
 import { CAL_QUIZ } from "../src/ui/methods/calorimetryQuiz.js";
 import { CAL_STEPS } from "../src/ui/methods/calorimetryLesson.js";
 import { FD_QUIZ } from "../src/ui/methods/freezeDryingQuiz.js";
@@ -399,6 +401,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: WHY_QUIZ, quizName: "WHY_QUIZ",
     lesson: WHY_STEPS, lessonName: "WHY_STEPS",
     file: "src/ui/methods/WhyDidItNotDryTool.tsx", tool: WhyDidItNotDryTool,
+  },
+  "isopiestic-method": {
+    quiz: ISOP_QUIZ, quizName: "ISOP_QUIZ", lesson: ISOP_STEPS, lessonName: "ISOP_STEPS",
+    file: "src/ui/methods/IsopiesticMethodTool.tsx",
   },
   "calorimetry": {
     quiz: CAL_QUIZ, quizName: "CAL_QUIZ", lesson: CAL_STEPS, lessonName: "CAL_STEPS",

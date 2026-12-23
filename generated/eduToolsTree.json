@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 178,
+      "chapterCount": 179,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -273,6 +273,12 @@
           "label": "Speciation",
           "why": "Carbonate speciation against pH from 44 engine equilibrium calculations.",
           "href": "/app/?workspace=methods&tool=bjerrum"
+        },
+        {
+          "tool": "isopiestic-method",
+          "label": "The isopiestic method",
+          "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
+          "href": "/app/?workspace=methods&tool=isopiestic-method"
         },
         {
           "tool": "electrolyte-models",
@@ -1269,7 +1275,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 45,
+      "chapterCount": 46,
       "chapters": [
         {
           "tool": "thermodynamic-system",
@@ -1492,6 +1498,12 @@
           "label": "Speciation",
           "why": "Carbonate speciation against pH from 44 engine equilibrium calculations.",
           "href": "/app/?workspace=methods&tool=bjerrum"
+        },
+        {
+          "tool": "isopiestic-method",
+          "label": "The isopiestic method",
+          "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
+          "href": "/app/?workspace=methods&tool=isopiestic-method"
         },
         {
           "tool": "electrolyte-models",
@@ -2028,7 +2040,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 9,
+      "chapterCount": 10,
       "chapters": [
         {
           "tool": "ionic-solutions",
@@ -2041,6 +2053,12 @@
           "label": "Speciation",
           "why": "Carbonate speciation against pH from 44 engine equilibrium calculations.",
           "href": "/app/?workspace=methods&tool=bjerrum"
+        },
+        {
+          "tool": "isopiestic-method",
+          "label": "The isopiestic method",
+          "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
+          "href": "/app/?workspace=methods&tool=isopiestic-method"
         },
         {
           "tool": "electrolyte-models",
@@ -2098,13 +2116,19 @@
         "electrolyte-model-choice"
       ],
       "line": null,
-      "intro": "Which model a solution needs, where each one holds, and how wrong it is outside: the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+      "intro": "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, the engineering family, parameter sets, temperature, and two models side by side.",
       "entry": "electrolyte-models",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
+        {
+          "tool": "isopiestic-method",
+          "label": "The isopiestic method",
+          "why": "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure.",
+          "href": "/app/?workspace=methods&tool=isopiestic-method"
+        },
         {
           "tool": "electrolyte-models",
           "label": "Equations and the 25 °C tables",
@@ -5680,6 +5704,12 @@
       "referencedFrom": [
         "regression-validation"
       ]
+    },
+    {
+      "id": "isopiestic-method",
+      "home": "electrolyte-model-choice",
+      "family": "electrolyte-model-choice",
+      "referencedFrom": []
     },
     {
       "id": "electrolyte-models",

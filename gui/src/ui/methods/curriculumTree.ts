@@ -255,9 +255,10 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "bjerrum", label: "Speciation", why: "Carbonate speciation against pH from 44 engine equilibrium calculations." },
             {
               id: "electrolyte-model-choice", title: "Electrolyte activity models",
-              intro: "Which model a solution needs, where each one holds, and how wrong it is outside: the equations, the engineering family, parameter sets, temperature, and two models side by side.",
+              intro: "Where the measured activities come from, which model a solution needs, where each one holds, and how wrong it is outside: the experiment, the equations, the engineering family, parameter sets, temperature, and two models side by side.",
               entry: "electrolyte-models",
               children: [
+                { tool: "isopiestic-method", label: "The isopiestic method", why: "Where a measured activity coefficient comes from: dishes weighed at one vapor pressure." },
                 { tool: "electrolyte-models", label: "Equations and the 25 °C tables", why: "Davies, Pitzer and eNRTL against measured activities" },
                 { tool: "electrolyte-engineering", label: "Engineering family", why: "Bromley and Meissner: one parameter per salt, and where the families part." },
                 { tool: "electrolyte-parameter-sets", label: "Parameter sets and solubility", why: "Ion pairs, coefficients and solubility constants are one set: gypsum on three states of the records." },
