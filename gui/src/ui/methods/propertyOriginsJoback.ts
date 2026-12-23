@@ -216,6 +216,17 @@ export function recordScalars(text: string): RecordScalars {
   };
 }
 
+/** What the saturation line of a record needs, for a record that carries no formation datum (a noble gas of the catalogue). */
+export type SaturationScalars = Pick<RecordScalars, "Tc_K" | "Pc_bar" | "omega" | "antoine" | "antoineRange">;
+export function saturationScalars(text: string): SaturationScalars {
+  const A = list(/vaporPressure\s*\{[^}]*?coefficients\s*\(([^)]*)\)/, text, 3);
+  const R = list(/vaporPressure\s*\{[^}]*?Trange\s*\(([^)]*)\)/, text, 2);
+  return {
+    Tc_K: num(/^Tc\s+([-\d.eE+]+)\s*;/m, text), Pc_bar: num(/^Pc\s+([-\d.eE+]+)\s*;/m, text), omega: num(/^omega\s+([-\d.eE+]+)\s*;/m, text),
+    antoine: [A[0]!, A[1]!, A[2]!], antoineRange: [R[0]!, R[1]!],
+  };
+}
+
 /** Antoine: log10(P/bar) = A - B/(T/K + C), the record's form. */
 export function antoinePsat_bar(a: readonly [number, number, number], T: number): number {
   return 10 ** (a[0] - a[1] / (T + a[2]));
