@@ -1746,7 +1746,7 @@ condenser is total, `fFactor` needs `hydraulics { diameter; }`.  KPI
 ln(x/(1-x)) per tray over ln(alpha).  Pressure drop is not fed back (every stage at
 `P`).  The energy closure is published as CONSISTENT BY CONSTRUCTION, NOT VERIFIED:
 the march defines every V_j from Q_R, so -Q_C = Q_R identically and there is no second
-route (the packed bed assigns Q_C = -Q_R, same word).  Example: `totalReflux01_c6c7_yanagiRun628`.
+route (the packed bed assigns Q_C = -Q_R, same word).  Examples: `totalReflux01_c6c7_yanagiRun628`, `totalReflux03_glass_pilot`.
 `efficiency {}` and `packing {}` are read ONLY under `model totalReflux;`: on any other
 column model they are REFUSED before solving (the column would otherwise run on ideal
 stages), and `packing {}` with `efficiency {}` on one column is refused too.

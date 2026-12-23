@@ -57,19 +57,28 @@ export function machineQuiz(): QuizQuestion[] {
   const q7 = place(pct(s), [pct(s / 2), pct(Math.min(0.95, 2 * s)), pct(1 - s)], 2);
   return [
     { id: "ms-machine-vs-stage", steps: [3], q: `Four stages, each of efficiency ${eta}, share one overall pressure ratio.  How do the compressor and the turbine as machines compare with their stage?`, ...q1,
-      feedback: "Each overall efficiency is a quotient of two rows of one run: the heat of a compressor stage makes the next stage work on hotter gas, so the machine is worse than its stage; the heat of a turbine stage is recovered by the next, so the machine is better." },
+      feedback: "Each overall efficiency compares the chain with one isentropic machine. In a compressor the heat of "
+        + "one stage makes the next stage work on hotter gas, so the machine is worse than its stage. In a "
+        + "turbine the next stage recovers part of that heat, so the machine is better." },
     { id: "ms-isentropic-sum", steps: [3], q: "For the four-stage turbine, how does the sum of the stage isentropic works compare with the work of the single isentropic machine over the same overall ratio?", ...q2,
-      feedback: "The sum is a row quotient of the table: the stages expand over smaller drops from a state the earlier stages have left warmer, so the ideal works of the stages add to more than the ideal work of the whole." },
+      feedback: "The stages expand from states that earlier stages have left warmer. The ideal works of the stages "
+        + "therefore add to more than the ideal work of the whole machine. This ratio is the reheat factor." },
     { id: "ms-cooled-stage-work", steps: [4], q: "In a compressor whose gas is cooled to the feed temperature between the stages, how does the work of the last stage compare with the work of the first?", ...q3,
-      feedback: "Every stage takes the same pressure ratio of the same gas at the same inlet temperature, so every stage does the same work; without the cooling each stage starts hotter and the last one costs most." },
+      feedback: "With cooling, every stage takes the same pressure ratio of the same gas at the same inlet "
+        + "temperature, so every stage does the same work. Without cooling, each stage starts hotter and the "
+        + "last one costs most." },
     { id: "ms-interstage", steps: [5], q: "Two cooled compressor stages, the interstage pressure swept: where is the work of the chain least?", ...q4,
-      feedback: "The sweep's least row sits where the two stages take the same ratio, the geometric mean of the end pressures; on either side one stage takes a larger ratio and the sum rises." },
+      feedback: "The work is least where the two stages take the same pressure ratio, the geometric mean of the end "
+        + "pressures. On either side one stage takes a larger ratio and the total rises." },
     { id: "ms-count-trend", steps: [3], q: "The same compressor is split into more stages, each of the same efficiency.  What does its overall efficiency do?", ...q5,
-      feedback: "More stages mean more heat fed to the gas along the chain, so the compressor's overall efficiency falls with the count in the recorded runs." },
+      feedback: "More stages leave more heat in the gas along the chain, so the overall efficiency of the compressor "
+        + "falls as the number of stages grows." },
     { id: "ms-eta-one", steps: [3], q: "Every stage is given an efficiency of one.  What is the overall efficiency of the four-stage compressor?", ...q6,
-      feedback: "With no loss in any stage the chain does the ideal work of every step, and the sum of the steps equals the single isentropic machine's work: the quotient is one to the tolerance of the run." },
+      feedback: "With no loss in any stage the chain does the ideal work at every step. The sum of the steps then "
+        + "equals the work of one isentropic machine, so the efficiency is one." },
     { id: "ms-cooling-saving", steps: [4], q: "At four stages, what fraction of the plain chain's work does cooling between the stages take away?", ...q7,
-      feedback: "The page's quotient of the two chain totals of the table (one minus the cooled over the plain): the cooling returns every stage to the first stage's work." },
+      feedback: "The cooling returns every stage to the work of the first stage. The fraction saved is one minus the "
+        + "cooled work over the uncooled work." },
   ];
 }
 

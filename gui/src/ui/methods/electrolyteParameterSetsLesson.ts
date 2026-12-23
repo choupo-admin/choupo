@@ -150,17 +150,17 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "measurement, and no measured solubility of gypsum, in water or in NaCl, is transcribed in the "
       + "tree. The sources the gypsum record names for its fit are in the literature, not in the data of "
       + "the project, so the curves above are judged on what the logic proves: the attraction counted once, "
-      + "the constant of the same set, and a curve that turns. The anchor to a measurement is an open item "
-      + "of the backlog (C712).",
+      + "the constant of the same set, and a curve that turns. A comparison with a measurement "
+      + "is still to be made.",
   },
 ];
 
 export const EP_LIMITS: readonly LessonLimit[] = [
   {
     id: "no-measurement",
-    title: "No measured solubility in the tree",
+    title: "No measured solubility",
     body: "The page states which set counts the attraction once and which counts it twice; it cannot state "
-      + "which curve is closest to a measurement, because no measured gypsum solubility is in the tree (C712). "
+      + "which curve is closest to a measurement, because Choupo carries no measured gypsum solubility. "
       + "What the Theory Guide cites in prose is not data of this page.",
   },
   {
@@ -176,7 +176,7 @@ export const EP_LIMITS: readonly LessonLimit[] = [
     title: "The engineering family is not shown",
     body: "Bromley and Meissner are not run on gypsum here: on Bromley the sulfate record states that the association is inside the "
       + "fit and the engine still activates the ion pair, the same double count as state A on another family "
-      + "(open item C710). Until that is closed a Bromley curve would show a defect, not a model.",
+      + "(a known fault of the model data). Until it is corrected a Bromley curve would show a fault, not a model.",
   },
 ];
 

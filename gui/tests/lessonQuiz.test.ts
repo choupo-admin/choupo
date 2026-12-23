@@ -346,6 +346,15 @@ import { UTILITIES_QUIZ, UTILITIES_STEPS } from "../src/ui/methods/utilitiesHeat
 import { UtilitiesHeatQualityTool } from "../src/ui/methods/UtilitiesHeatQualityTool.js";
 import { PLANT_LAYOUT_QUIZ, PLANT_LAYOUT_STEPS } from "../src/ui/methods/plantLayoutLesson.js";
 import { PONCHON_QUIZ, PONCHON_STEPS } from "../src/ui/methods/ponchonLesson.js";
+import { MACHINE_QUIZ } from "../src/ui/methods/machineStagesQuiz.js";
+import { MACHINE_STEPS } from "../src/ui/methods/machineStagesLesson.js";
+import { STEAM_EQUIPMENT_QUIZ } from "../src/ui/methods/steamCycleEquipmentQuiz.js";
+import { STEAM_EQUIPMENT_STEPS } from "../src/ui/methods/steamCycleEquipmentLesson.js";
+import { STAGES_QUIZ } from "../src/ui/methods/stagesToHardwareQuiz.js";
+import { STAGES_STEPS } from "../src/ui/methods/stagesToHardwareLesson.js";
+import { HEN_QUIZ, HEN_STEPS } from "../src/ui/methods/henNetworkLesson.js";
+import { WATER_QUIZ, WATER_STEPS } from "../src/ui/methods/waterNetworkLesson.js";
+import { GLOBAL_QUIZ, GLOBAL_STEPS } from "../src/ui/methods/globalOptimisationLesson.js";
 
 const GUI = new URL("../", import.meta.url);
 const read = (rel: string): string => readFileSync(new URL(rel, GUI), "utf-8");
@@ -596,6 +605,32 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "tank-response": {
     quiz: TANK_QUIZ, quizName: "TANK_QUIZ", lesson: TANK_STEPS, lessonName: "TANK_STEPS",
     file: "src/ui/methods/TankResponseTool.tsx", tool: TankResponseTool,
+  },
+  "machine-stages": {
+    quiz: MACHINE_QUIZ, quizName: "MACHINE_QUIZ", lesson: MACHINE_STEPS, lessonName: "MACHINE_STEPS",
+    file: "src/ui/methods/MachineStagesTool.tsx",
+  },
+  "steam-cycle-equipment": {
+    quiz: STEAM_EQUIPMENT_QUIZ, quizName: "STEAM_EQUIPMENT_QUIZ", lesson: STEAM_EQUIPMENT_STEPS, lessonName: "STEAM_EQUIPMENT_STEPS",
+    file: "src/ui/methods/SteamCycleEquipmentTool.tsx",
+    maxQuestions: { n: 12, why: "C1005 S2: a handbook chapter of three machines (boiler, condensers, deaerator), one question for each result a step reads off a recorded run" },
+  },
+  "stages-to-hardware": {
+    quiz: STAGES_QUIZ, quizName: "STAGES_QUIZ", lesson: STAGES_STEPS, lessonName: "STAGES_STEPS",
+    file: "src/ui/methods/StagesToHardwareTool.tsx",
+    maxQuestions: { n: 9, why: "C755 A3: nine questions, one for each hardware decision of the chapter, every key computed from a golden row" },
+  },
+  "heat-exchanger-network": {
+    quiz: HEN_QUIZ, quizName: "HEN_QUIZ", lesson: HEN_STEPS, lessonName: "HEN_STEPS",
+    file: "src/ui/methods/HeatExchangerNetworkTool.tsx",
+  },
+  "water-network": {
+    quiz: WATER_QUIZ, quizName: "WATER_QUIZ", lesson: WATER_STEPS, lessonName: "WATER_STEPS",
+    file: "src/ui/methods/WaterNetworkTool.tsx",
+  },
+  "global-optimisation": {
+    quiz: GLOBAL_QUIZ, quizName: "GLOBAL_QUIZ", lesson: GLOBAL_STEPS, lessonName: "GLOBAL_STEPS",
+    file: "src/ui/methods/GlobalOptimisationTool.tsx",
   },
   "heat-pump-cycle": {
     quiz: HEATPUMP_QUIZ, quizName: "HEATPUMP_QUIZ", lesson: HEATPUMP_STEPS, lessonName: "HEATPUMP_STEPS",
@@ -1121,5 +1156,20 @@ describe("recovery and decision (C535 S2)", () => {
     expect(both).toContain("data-quiz-decision");
     expect(both).toContain("Decision: Beta two. Reason: Reason C.");
     expect(both).toContain("Y_s beats Y_air.");
+  });
+});
+
+describe("no question of any chapter repeats an option (every exported quiz, whether or not the table holds it)", () => {
+  const modules = (import.meta as unknown as { glob: (p: string, o: { eager: boolean }) => Record<string, Record<string, unknown>> })
+    .glob("../src/ui/methods/*{Lesson,Quiz}.ts", { eager: true });
+  const quizzes = Object.entries(modules).flatMap(([file, m]) => Object.entries(m)
+    .filter(([name, v]) => /QUIZ$/.test(name) && Array.isArray(v))
+    .map(([name, v]) => ({ file, name, questions: v as { id: string; options?: readonly string[] }[] })));
+  it("finds the quizzes", () => { expect(quizzes.length).toBeGreaterThan(50); });
+  it("has distinct option texts in every question", () => {
+    const repeated = quizzes.flatMap((z) => z.questions
+      .filter((q) => q.options && new Set(q.options.map((o) => o.trim())).size !== q.options.length)
+      .map((q) => `${z.file} ${q.id}: ${q.options!.join(" | ")}`));
+    expect(repeated).toEqual([]);
   });
 });

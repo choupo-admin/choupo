@@ -14,7 +14,7 @@
 
 /*---------------------------------------------------------------------------*\
   HeatExchangerNetworkTool -- the chapter "From targets to a network" (tool id
-  `heat-exchanger-network`; BACKLOG C1012, slice S5; status planned), in the
+  `heat-exchanger-network`; BACKLOG C1012, slice S5; status live since 2026-12-21), in the
   handbook form (lessonDocument.tsx).
 
   THE TASK, in one sentence: read the pinch pass on a network that meets its
@@ -31,6 +31,7 @@ import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./
 import type { Prediction } from "./lessonPredict.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
+import { GridDiagram } from "./henNetworkFigures.js";
 import { HEN_LIMITS, HEN_OPENING, HEN_QUIZ, HEN_STEPS, ONE, TWO } from "./henNetworkLesson.js";
 import {
   CASE_ONE, CASE_TWO, atPinch, celsius, cpCold, cpHot, cpRuleHolds, crossingHeat, excessCooling, excessHeating, g3, g4, g5,
@@ -42,7 +43,7 @@ const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: c, commit: "recorded table" });
 const engineMark = (c: string, note: string): JSX.Element => <OriginMark of="engine" run={recorded(c)} note={note} />;
-const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note="the page's arithmetic on golden rows" />;
+const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note={"worked out on this page from the computed values"} />;
 
 // ---- step 1: the three numbers -----------------------------------------------------------------------------------------
 
@@ -51,7 +52,7 @@ function TargetsCard(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="targets">
       <Title order={5}>Example 1. The targets and the count</Title>
-      {engineMark(CASE_ONE, "the pinch pass's own KPIs, golden rows")}{pageMark("a stream count and N - 1 per region")}
+      {engineMark(CASE_ONE, "targets from the pinch analysis")}{pageMark("counted streams; N - 1 units per region")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="targets">
           <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>kind</Table.Th><Table.Th>supply, °C</Table.Th><Table.Th>target, °C</Table.Th></Table.Tr></Table.Thead>
@@ -60,7 +61,7 @@ function TargetsCard(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" mt={4} data-row="targets-line">Q_H,min {g5(p.Q_H_min_kW)} kW; Q_C,min {g5(p.Q_C_min_kW)} kW; pinch {celsius(p.T_pinch_hot_K)} °C hot side, {celsius(p.T_pinch_cold_K)} °C cold side.  Streams above the pinch (utility included): {streamCount(ONE, "above")}; below: {streamCount(ONE, "below")}; smallest number of units: {minimumUnits(ONE)}.</Text>
+      <Text size="sm" mt={4} data-row="targets-line">Least heating {g5(p.Q_H_min_kW)} kW; least cooling {g5(p.Q_C_min_kW)} kW; pinch {celsius(p.T_pinch_hot_K)} °C hot side, {celsius(p.T_pinch_cold_K)} °C cold side.  Streams above the pinch (utility included): {streamCount(ONE, "above")}; below: {streamCount(ONE, "below")}; smallest number of units: {minimumUnits(ONE)}.</Text>
     </Box>
   );
 }
@@ -70,8 +71,9 @@ function TargetsCard(): JSX.Element {
 function MatchesCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card={id}>
-      <Title order={5}>{id === "matches" ? "Example 2. The matches of the first case against the pinch" : "Example 4. The matches of the second case"}</Title>
-      {engineMark(c.id, "duty, terminal temperatures and area of each exchanger, golden rows")}{pageMark("CP = duty / temperature change; region and rule checks")}
+      <Title order={5}>{id === "matches" ? "Example 2. The matches of the first case against the pinch" : "Example 5. The matches of the second case"}</Title>
+      {engineMark(c.id, "duty, end temperatures and area of each exchanger")}{pageMark("CP = duty / temperature change; region and rule checks")}
+      <GridDiagram c={c} id={`grid-${id}`} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
           <Table.Thead><Table.Tr><Table.Th>exchanger</Table.Th><Table.Th>pair</Table.Th><Table.Th>duty, kW</Table.Th><Table.Th>hot side, °C</Table.Th><Table.Th>cold side, °C</Table.Th><Table.Th>area, m²</Table.Th><Table.Th>CP hot, kW/K</Table.Th><Table.Th>CP cold, kW/K</Table.Th><Table.Th>region</Table.Th><Table.Th>at the pinch</Table.Th><Table.Th>CP rule</Table.Th></Table.Tr></Table.Thead>
@@ -83,7 +85,7 @@ function MatchesCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
                   <Table.Td>{x.name}</Table.Td><Table.Td>{pairOf(x)}</Table.Td><Table.Td>{g4(x.Q_kW)}</Table.Td>
                   <Table.Td>{celsius(x.T_hot_in)} to {celsius(x.T_hot_out)}</Table.Td><Table.Td>{celsius(x.T_cold_in)} to {celsius(x.T_cold_out)}</Table.Td>
                   <Table.Td>{g3(x.area)}</Table.Td><Table.Td>{g3(cpHot(x))}</Table.Td><Table.Td>{g3(cpCold(x))}</Table.Td>
-                  <Table.Td>{r}</Table.Td><Table.Td>{atPinch(x, c.pinch) ? "yes" : "no"}</Table.Td><Table.Td>{rule === null ? "not bound" : rule ? "holds" : "violated"}</Table.Td>
+                  <Table.Td>{r}</Table.Td><Table.Td>{atPinch(x, c.pinch) ? "yes" : "no"}</Table.Td><Table.Td>{rule === null ? "not bound" : !atPinch(x, c.pinch) ? "not at the pinch" : rule ? "holds" : "violated"}</Table.Td>
                 </Table.Tr>
               );
             })}
@@ -97,8 +99,8 @@ function MatchesCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
 function UtilitiesCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card={id}>
-      <Title order={5}>{id === "utilities" ? "Example 3. The utility units of the first case" : "Example 5. The utility units of the second case"}</Title>
-      {engineMark(c.id, "duty and terminal temperatures of each utility unit, golden rows")}
+      <Title order={5}>{id === "utilities" ? "Example 3. The utility units of the first case" : "Example 6. The utility units of the second case"}</Title>
+      {engineMark(c.id, "duty and end temperatures of each utility unit")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
           <Table.Thead><Table.Tr><Table.Th>unit</Table.Th><Table.Th>duty, kW</Table.Th><Table.Th>from, °C</Table.Th><Table.Th>to, °C</Table.Th></Table.Tr></Table.Thead>
@@ -117,8 +119,8 @@ function CurrentCard({ c, id }: { c: NetworkCase; id: string }): JSX.Element {
   const p = c.pinch;
   return (
     <Box p="xs" style={CARD} data-card={id}>
-      <Title order={5}>{id === "current" ? "Example 6. Current against target, first case" : "Example 7. Current against target, second case"}</Title>
-      {engineMark(c.id, "the pinch pass's targets and current duties, golden rows")}{pageMark("excess = current - target; crossing heat = duty of the exchanger across the pinch")}
+      <Title order={5}>{id === "current" ? "Example 4. Current against target, first case" : "Example 7. Current against target, second case"}</Title>
+      {engineMark(c.id, "targets and current utility duties from the pinch analysis")}{pageMark("excess = current - target; crossing heat = duty of the exchanger across the pinch")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
           <Table.Thead><Table.Tr><Table.Th>utility</Table.Th><Table.Th>current, kW</Table.Th><Table.Th>target, kW</Table.Th><Table.Th>excess, kW</Table.Th></Table.Tr></Table.Thead>
@@ -140,7 +142,7 @@ function Problems(): JSX.Element {
   return (
     <Box p="xs" style={CARD} data-card="problems">
       <Title order={5}>Open problems, with worked solutions</Title>
-      {pageMark("sums and differences of golden rows")}
+      {pageMark("sums and differences of computed values")}
       <Box mt="xs" data-problem="p1">
         <Text size="sm">The second case adds one cooler and moves one match.  By how much does each utility exceed its target, and which exchanger accounts for it?</Text>
         <details><summary style={{ cursor: "pointer" }}>Worked solution</summary>
@@ -161,9 +163,9 @@ function Problems(): JSX.Element {
 
 export const PREDICTIONS: readonly Prediction[] = [
   { id: "hen-a", q: "One match is moved across the pinch.  How does the excess heating compare with the duty of that exchanger?",
-    options: ["It is larger", "It is equal, to the band of the golden", "It is smaller"],
+    options: ["It is larger", "It is equal, to the accuracy of the solution", "It is smaller"],
     observed: (() => { const d = excessHeating(TWO) / crossingHeat(TWO); return d > 1.01 ? 0 : d < 0.99 ? 2 : 1; })(),
-    why: "The excess is the difference of two golden rows; the duty is a third (page)." },
+    why: "Excess heating is the current heating minus the target; it equals the duty of the exchanger." },
 ];
 
 export function heatExchangerNetworkBlocks(parts: Record<"targets" | "matches" | "utilities" | "current" | "cross" | "crossUtilities" | "crossCurrent" | "problems", React.ReactNode>): LessonBlock[] {
@@ -188,7 +190,7 @@ export function HeatExchangerNetworkTool(): JSX.Element {
     openingNumber: (
       <Text size="sm" data-opening-number="">
         The first network uses {g5(ONE.pinch.Q_heat_current_kW)} kW of heating against a target of {g5(ONE.pinch.Q_H_min_kW)} kW; the second uses {g5(TWO.pinch.Q_heat_current_kW)} kW.
-        {" "}{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "the pinch pass's current and target heating")}
+        {" "}{engineMark(`${CASE_ONE}, ${CASE_TWO}`, "current and target heating from pinch analysis")}
       </Text>
     ),
     steps: HEN_STEPS,

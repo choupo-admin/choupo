@@ -72,6 +72,10 @@ export const PLOT_COLORS = {
 const CHROME_DARK = { background: "#1f1f1f", grid: "#3b3b3b", axis: "#828282", text: "#c9c9c9", hover: "#2e2e2e" };
 const CHROME_LIGHT = { background: "#ffffff", grid: "#dee2e6", axis: "#adb5bd", text: "#343a40", hover: "#f1f3f5" };
 
+/** The ink of the text of a figure in a colour scheme, for a line that is the figure's answer. */
+export const chromeText = (scheme: "light" | "dark"): string =>
+  (scheme === "dark" ? CHROME_DARK : CHROME_LIGHT).text;
+
 export const PLOT_FONT = {
   family: "Inter, sans-serif",
   size: 12,

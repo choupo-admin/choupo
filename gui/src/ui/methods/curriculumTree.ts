@@ -170,6 +170,8 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             { tool: "pure-fluid-states", label: "Pure fluid states", why: "The pressure-temperature plane of one substance, the saturation line from the triple point to the critical point, quality and the lever rule, latent heat and the Clapeyron slope, and the pairs of variables that fix a state, on water." },
             { tool: "rankine-cycle", label: "Steam cycle", why: "Electricity from heat: the four devices of a steam power plant, the balances of the cycle, why heat is rejected, and the cycle on the T-s and h-s diagrams." },
+            { tool: "machine-stages", label: "Stages", why: "A compressor and a turbine split into stages: the pressure and temperature at every station, the efficiency of the machine against the efficiency of its stage, and cooling between stages." },
+            { tool: "steam-cycle-equipment", label: "Boiler, condenser, deaerator", why: "Three machines of the steam cycle as flowsheets: the sections of a heat-recovery boiler, the resistances of a surface condenser and the air in it, and the steam that strips oxygen from the feedwater." },
             { tool: "heat-pump-cycle", label: "Heat pump", why: "Heat uphill: why a change of pressure moves heat from cold to hot, the four devices, the coefficient of performance and its Carnot bound, the cycle on the T-s and log P-h diagrams, and where the work goes." },
             { tool: "cold-from-heat", label: "Cold from heat", why: "Can steam make cold: the reversible bound of a heat-driven refrigerator, water at vacuum on the engine with a compressor against a pump, the absorption machine drawn, and the steam jet through the Laval chapter's ejector model." },
           ],
@@ -440,6 +442,7 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "rayleigh", label: "Batch", why: "Batch distillation: the still composition against the amount distilled, and the average distillate (Rayleigh equation)." },
                 { tool: "steam-distillation", label: "Steam", why: "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs." },
                 { tool: "equilibrium-or-rate-based", label: "Models", why: "Tray efficiency, HETP and the rate-based model: when each describes a column." },
+                { tool: "stages-to-hardware", label: "Hardware", why: "The decisions between a stage model and a real column: stages, diameter, efficiency, trays or packing, and the solvent of an absorber." },
                 { tool: "residue-curves", label: "Azeotropic", why: "Residue curves of a ternary mixture: azeotropes, distillation boundaries and why an entrainer or a second column is needed." },
                 { tool: "column-network", label: "Network", why: "Column sequences, and plants of columns with a recycle." },
                 { tool: "column-case-study", label: "Case study", why: "One measured industrial butane splitter taken from the feed to the money, every decision with the engine's number and the plant's." },
@@ -560,11 +563,13 @@ export const CURRICULUM_TREE: TreeNode =
           ],
         },
         {
-          id: "energy-integration", title: "Energy integration",
-          intro: "The heating and cooling utilities of a plant and what each costs in work, and the pinch that targets the least hot and cold utility a network can use.",
+          id: "energy-integration", title: "Energy and water integration",
+          intro: "The heating and cooling utilities of a plant and what each costs in work, the pinch that targets the least hot and cold utility, the exchanger network that meets the target, and the same reasoning on fresh water.",
           children: [
             { tool: "utilities-heat-quality", label: "Utilities", why: "The heating and cooling levels, the one a duty takes, and the work each costs." },
             { tool: "pinch-composite", label: "Pinch", why: "Composite curves, the problem table and the least hot and cold utility a network can use." },
+            { tool: "heat-exchanger-network", label: "Exchanger network", why: "From the pinch targets to a network of exchangers that meets them, and what one match across the pinch costs." },
+            { tool: "water-network", label: "Fresh water and reuse", why: "The least fresh water of operations with a fixed contaminant load, its pinch, and the network that reaches it by reuse." },
             { tool: "column-exergy-heat-pump", label: "Heat pump on a column", why: "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out." },
           ],
           seeAlso: [
@@ -801,6 +806,7 @@ export const CURRICULUM_TREE: TreeNode =
             { tool: "active-set-qp", label: "Quadratic programme", why: "The working set of a constrained quadratic programme, and its multipliers." },
             { tool: "quasi-newton", label: "Quasi-Newton", why: "How an optimiser learns curvature from its steps" },
             { tool: "optimizers", label: "Optimisation", why: "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices." },
+            { tool: "global-optimisation", label: "Local optima", why: "A blend with several local optima, two certified answers to one problem, and the bound that closes the gap." },
             { tool: "interior-point", label: "Interior point", why: "Interior-point optimizer" },
           ],
         },

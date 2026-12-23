@@ -73,23 +73,29 @@ export function stagesQuiz(): QuizQuestion[] {
 
   return [
     { id: "sh-nmin", steps: [3], q: "In the shortcut estimate of the splitter, which is the smaller number of stages?", ...q1,
-      feedback: "The fewest stages are those at total reflux: any finite reflux needs more, and the estimate at the operating reflux is a second row of the same run." },
+      feedback: "The fewest stages are those at total reflux. Any finite reflux needs more." },
     { id: "sh-margin", steps: [4], q: "The splitter is rated at the diameter built.  How does it compare with the larger of the two diameters the sections would need?", ...q2,
-      feedback: "The margin is the page's difference of two engine rows: the built diameter less the larger required one; a positive margin leaves the flood approach below the design fraction." },
-    { id: "sh-passes", steps: [5], q: "How many passes of the outer loop did the computed tray efficiencies need in the shipped run?", ...q3,
-      feedback: "The count is the engine's row efficiencyPasses: the traffic depends on the profile and the profile on the efficiencies, so the column is solved again until they stop moving." },
+      feedback: "The margin is the built diameter minus the larger required diameter. A positive margin keeps the "
+        + "column below the design fraction of flooding." },
+    { id: "sh-passes", steps: [5], q: "How many passes did the computed tray efficiencies need in this run?", ...q3,
+      feedback: "The flows on the trays depend on the profile and the profile depends on the efficiencies, so the "
+        + "column is solved again until the efficiencies stop changing." },
     { id: "sh-device-most", steps: [8], q: "Which device pays the largest pressure drop per theoretical stage in the three runs of the table?", ...q4,
-      feedback: "Each value is the page's product or quotient of two rows of one run; the three runs separate different mixtures at different pressures, so the answer describes the runs, not a verdict on the devices." },
+      feedback: "Each value comes from one calculation. The three separate different mixtures at different "
+        + "pressures, so the answer describes these cases, not which device is better." },
     { id: "sh-device-least", steps: [8], q: "Which device pays the smallest pressure drop per theoretical stage in the same table?", ...q5,
-      feedback: "The same three quantities, ordered the other way." },
+      feedback: "The same three values, in the opposite order." },
     { id: "sh-fast", steps: [9], q: "In the carbon dioxide and caustic absorber the enhancement factor is close to the Hatta number along the bed.  What does that say?", ...q6,
-      feedback: "The quotient of the enhancement factor over the Hatta number is the page's, from rows of one run; near one the film regime applies, which is the regime where area counts." },
-    { id: "sh-recovery", steps: [10], q: "Which of the three shipped absorbers has the largest recovery of its solute?", ...q7,
-      feedback: "The three recoveries are golden rows of three cases; the beds and the stage count differ, so the comparison is of what the cases declare, not of the solvents at equal height." },
-    { id: "sh-hog", steps: [11, 12], q: "On the same packing, which solute has the smaller height of a transfer unit in the two shipped beds?", ...q8,
-      feedback: "The two heights are golden rows; the ratio is the page's and is not read as a film share, because the height of a transfer unit also moves with the flows." },
-    { id: "sh-bed-height", steps: [11], q: "In a packed absorber of the engine, what does the bed height equal?", ...q9,
-      feedback: "The height is the product of the height of a transfer unit and the number of transfer units; the page forms it from two golden rows and it agrees with the case's height row." },
+      feedback: "A ratio near one means the reaction is finished in the film. In that regime the interfacial area is "
+        + "what counts." },
+    { id: "sh-recovery", steps: [10], q: "Which of the three absorbers recovers the largest fraction of its solute?", ...q7,
+      feedback: "The three cases have different beds and stage counts, so this compares the cases, not the solvents "
+        + "at equal height." },
+    { id: "sh-hog", steps: [11, 12], q: "On the same packing, which solute has the smaller height of a transfer unit in the two beds?", ...q8,
+      feedback: "The ratio of the two heights is not the share of the liquid film, because the height of a transfer "
+        + "unit also changes with the flows." },
+    { id: "sh-bed-height", steps: [11], q: "In a packed absorber, what does the bed height equal?", ...q9,
+      feedback: "The bed height is the height of a transfer unit times the number of transfer units." },
   ];
 }
 

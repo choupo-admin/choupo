@@ -66,7 +66,7 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "working fluid therefore ties a temperature to every pressure: low pressure, low boiling temperature; high pressure, "
       + "high condensing temperature.  A machine that holds the fluid at a low pressure in one exchanger and at a high pressure "
       + "in the other makes the fluid boil colder than the place it takes heat from and condense hotter than the place it "
-      + "gives heat to.  Heat then flows INTO the boiling fluid from the cold place and OUT of the condensing fluid to the hot "
+      + "gives heat to.  Heat then flows into the boiling fluid from the cold place and out of the condensing fluid to the hot "
       + "place, each down its own temperature difference; the fluid carries it uphill between the two.  The boiling takes the "
       + "{@latent-heat|latent heat} of the fluid and the condensing gives it back.  What the machine must do is "
       + "change the pressure: a compressor raises it and a valve lowers it.  The table reads the two pressures of the run "
@@ -82,10 +82,10 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       { id: "throttling", name: "Throttling",
         terms: ["throttling", "expansion valve"] },
     ],
-    body: "Four devices close the loop.  The EVAPORATOR takes heat from the cold place and boils the fluid at the low "
-      + "pressure.  The COMPRESSOR raises the vapour to the high pressure and, because the work it absorbs ends in the fluid, "
-      + "leaves it hotter than the condensing temperature.  The CONDENSER gives the heat to the hot place, first cooling the hot "
-      + "vapour to its condensing temperature and then condensing it.  The EXPANSION VALVE lets the liquid down to the low "
+    body: "Four devices close the loop.  The evaporator takes heat from the cold place and boils the fluid at the low "
+      + "pressure.  The compressor raises the vapour to the high pressure and, because the work it absorbs ends in the fluid, "
+      + "leaves it hotter than the condensing temperature.  The condenser gives the heat to the hot place, first cooling the hot "
+      + "vapour to its condensing temperature and then condensing it.  The expansion valve lets the liquid down to the low "
       + "pressure: it exchanges neither work nor heat with its surroundings, so the enthalpy of the fluid is the same "
       + "before and after, and this expansion is called throttling.  The temperature falls on the way because part of the liquid "
       + "flashes into vapour and takes its latent heat from the rest.  The fraction that flashes is the {@vapour-quality|vapour "
@@ -109,9 +109,9 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
     title: "Energy in, energy out",
     body: "Draw the boundary round the four devices.  Three energy flows cross it in {@steady-state|steady state}: the compressor's "
       + "shaft work enters, the evaporator's duty enters as heat from the cold place, and the condenser's duty leaves as heat to the "
-      + "hot place.  The engine prints each with the sign of a flow INTO the fluid, so the condenser's is negative.  The fluid "
+      + "hot place.  The engine prints each with the sign of a flow into the fluid, so the condenser's is negative.  The fluid "
       + "returns to its starting state after each turn, so nothing accumulates inside the {@system-boundary|boundary} and the "
-      + "three flows add to zero: the heat delivered at the hot end is the work paid for PLUS the heat picked up at the cold "
+      + "three flows add to zero: the heat delivered at the hot end is the work paid for plus the heat picked up at the cold "
       + "end.  Nothing is created; the machine moves heat, and the work only pays for the move.  The engine writes the same "
       + "sum on the plant boundary, and what is left over is the {@balance-closure|closure} of the loop; the table shows both.",
     formula: String.raw`\dot W + \dot Q_\mathrm{e} + \dot Q_\mathrm{c} = 0`,
@@ -468,22 +468,22 @@ export const HEATPUMP_STEPS: readonly LessonStep[] = [
       + "amend the potentials of the annexes, and the Commission's power to authorise an exemption for a limited time on a Member "
       + "State's request.  The product standard has had editions of its own.  A student who needs a date for a real machine checks "
       + "the consolidated text on the day.",
-    note: "The nightly check of the project asks the Publications Office for acts that correct or amend the regulation after the date of the reading and warns when it finds one.",
+    note: "The reading is dated; an act published after that date is not in these tables.",
   },
   {
     n: 22,
     title: "A real heat pump: the butane splitter",
     body: "Compressing the vapour that a column already has is the heat pump of distillation: the working fluid is the process "
       + "fluid itself, the lift is the small temperature difference between the top and the bottom of the column plus an "
-      + "approach, and the coefficient of performance is high because the lift is small.  The measured butane splitter of the "
-      + "tree runs this loop; its compressor work and the duty of its reboiler coil are two rows of its case.  The table "
+      + "approach, and the coefficient of performance is high because the lift is small.  The butane splitter "
+      + "case runs this loop; its compressor work and the duty of its reboiler coil are two rows of its case.  The table "
       + "reads them and divides them with the same function as the ammonia machine above, so a coefficient of performance "
       + "shown in two chapters has one value.  The comparison with the cooling cycle of this chapter is the lift: the splitter "
       + "moves heat across a few kelvin, the ammonia machine across tens.  The exergy and the primary energy of the splitter "
       + "belong to the chapter on the column, which this step does not repeat.",
     leadsTo: { tool: "column-exergy-heat-pump", toolLabel: "Heat pump on a column", stepTitle: "The heat pump: what the loop moves",
       body: "That chapter gives the duty, the work, the exergy and the primary energy of the loop on the butane splitter." },
-    note: "The coil duty and the compressor work are golden rows of the case; the coefficient of performance is the page's ratio.",
+    note: "The coil duty and the compressor work are stored results of the case; the coefficient of performance is their ratio.",
   },
 ];
 

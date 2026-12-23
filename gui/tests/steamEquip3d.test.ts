@@ -15,9 +15,9 @@ import { createElement } from "react";
 import { MantineProvider } from "@mantine/core";
 import table from "../src/case/steamCycleEquipmentTable.json";
 import {
-  AIR_X_MAX, BANNER, DUTY_MAX_BOILER_MW, DUTY_MAX_COND_MW, EXHIBIT_BANNER, T_SCALE_BOILER, T_SCALE_COND, bannerFor, boilerCard, boilerInstruments, boilerRange, boilerState,
+  AIR_X_MAX, BANNER, DUTY_MAX_BOILER_MW, DUTY_MAX_COND_MW, EXHIBIT_BANNER, T_SCALE_BOILER, T_SCALE_COND, bannerFor, boilerTags, condenserATags, condenserBTags, deaeratorScales, deaeratorTags, equipScale, lawsSentence, boilerCard, boilerInstruments, boilerRange, boilerState,
   boilerView, chooseView, condenserACard, condenserAInstruments, condenserARow, condenserAState, condenserBCard, condenserBInstruments, condenserBRow, condenserBState,
-  ctrlBar, dutyKey, gasKey, mw, GASES, DEA_BANNER, DO_RANGE, VENT_MAX_KMOL_H, VENT_O2_RANGE, YX_DECADES, T_SCALE_DEA, deaeratorBanner, deaeratorCard, deaeratorInstruments, deaeratorRowFor, deaeratorState, lawCode, lawWord, logFraction, phaseCode, phaseOf, thermoFraction, waterKey, GAS_OFFERED, COOLANT_OFFERED, type Instrument,
+  ctrlBar, dutyKey, gasKey, mw, GASES, DEA_BANNER, DO_RANGE, VENT_MAX_KMOL_H, VENT_O2_RANGE, YX_DECADES, T_SCALE_DEA, deaeratorCard, deaeratorInstruments, deaeratorRowFor, deaeratorState, lawCode, lawWord, logFraction, phaseCode, phaseOf, thermoFraction, waterKey, GAS_OFFERED, COOLANT_OFFERED, type Instrument,
 } from "../src/ui/methods/experiments/steamEquip3d/steamEquipScene.js";
 import { SECTIONS, CROSSED_SENTENCE, distribution, controllingOf, largestResistance } from "../src/ui/methods/steamCycleEquipmentChapterFacts.js";
 import { airFractionsOffered, deaeratorRows } from "../src/ui/methods/steamCycleEquipmentFacts.js";
@@ -28,6 +28,21 @@ const J = table as unknown as Record<string, any>;
 const at = (o: unknown, path: string): number => path.split(".").reduce((a: any, k) => a[k], o) as number;
 
 /** Every instrument equals the table's value at its declared path (a duty in MW is the page's kW / 1000). */
+const n4 = (x: number): string => String(Number(x.toPrecision(4)));
+/** A card: at most eight rows, and no engine keyword, page tag or request code. */
+function holdCard(card: { label: string; value: string }[]): string {
+  const text = card.map((c) => `${c.label}: ${c.value}`).join("\n");
+  expect(card.length).toBeLessThanOrEqual(8);
+  expect(text).not.toMatch(/HOLDS|VIOLATES|NOT_JUDGED|\(page|E7|generator/);
+  return text;
+}
+/** Every label of the scene that reads an instrument carries that instrument's value. */
+function holdTags(tags: Record<string, string>, ins: Instrument[]): void {
+  for (const i of ins) {
+    const t = tags[i.id]!;
+    expect(t).toContain(i.unit === "y/x" ? i.value.toExponential(2) : n4(i.value));
+  }
+}
 function holdInstruments(ins: Instrument[], rowJson: unknown): void {
   for (const i of ins) {
     const raw = at(rowJson, i.from);
@@ -51,6 +66,7 @@ describe("boiler: the scene state is the table's", () => {
       expect([s.tsat, s.stack, s.feed]).toEqual([json.sections.evaporator.Tsat, json.stack_T_K, json.feedwater_T_K]);
       expect(s.latent).toBeCloseTo(json.sections.evaporator.Q_latent_kW / json.sections.evaporator.Q_kW, 12);
       holdInstruments(boilerInstruments(v), json);
+      holdTags(boilerTags(s), boilerInstruments(v));
       expect(s.exhibit).toBe(0);
     }
   });
@@ -76,21 +92,25 @@ describe("boiler: the scene state is the table's", () => {
     expect(v.row.stack_T_K).toBeLessThan(v.row.feedwater_T_K);
     expect(card[0]!.label).toBe("EXHIBIT");
     expect(card[0]!.value).toContain(CROSSED_SENTENCE);
-    expect(card[0]!.value).toContain("VIOLATES");
+    expect(card[0]!.value).toContain("second law violated");
+    holdCard(card);
     expect(Object.values(J.boiler.crossedExhibit.row.laws)).toContain("VIOLATES");
-    expect(bannerFor(1, 2, true)).toContain(EXHIBIT_BANNER);
-    expect(bannerFor(1, 2, false)).not.toContain("EXHIBIT");
+    expect(bannerFor(true)).toContain(EXHIBIT_BANNER);
+    expect(bannerFor(false)).not.toContain("EXHIBIT");
     expect(boilerCard(boilerView(1.5, false)!)[0]!.label).not.toBe("EXHIBIT");
   });
-  it("the card prints rows and nothing else: duty, latent and sensible, temperatures of each section", () => {
+  it("the card prints rows and nothing else: the duties, the latent part, the temperatures at the ends, the balances in words", () => {
     const v = boilerView(2, false)!, card = boilerCard(v), json = J.boiler.rows["2"];
-    const text = card.map((c) => `${c.label}: ${c.value}`).join("\n");
-    for (const sec of SECTIONS) {
-      expect(text).toContain(`${sec}: duty`);
-      expect(text).toContain(String(Number((json.sections[sec].Q_kW / 1000).toPrecision(4))));
-      expect(text).toContain(String(Number(json.gas[sec].T_out.toPrecision(5))));
-    }
-    expect(card.every((c) => c.origin === "engine" || c.label === "circulation in the drum")).toBe(true);
+    const text = holdCard(card);
+    for (const sec of SECTIONS) expect(text).toContain(`${n4(json.sections[sec].Q_kW / 1000)} MW`);
+    expect(text).toContain(`latent ${n4(json.sections.evaporator.Q_latent_kW / 1000)} MW`);
+    for (const T of [json.gas.superheater.T_in, json.stack_T_K, json.feedwater_T_K, json.sections.superheater.T_out]) expect(text).toContain(`${Number((T as number).toPrecision(5))} K`);
+    expect(text).toContain(lawsSentence(json.laws));
+    expect(card.every((c) => c.origin === "engine")).toBe(true);
+  });
+  it("law verdicts are said in words, each law under the verdict the table gives it", () => {
+    expect(lawsSentence({ mass: "HOLDS", secondLaw: "HOLDS", energy: "NOT_JUDGED" })).toBe("mass, second law hold; energy is not judged");
+    expect(lawsSentence({ secondLaw: "VIOLATES" })).toBe("second law is violated");
   });
 });
 
@@ -102,13 +122,16 @@ describe("condenser bench A: the scene state is the table's", () => {
       expect([s.tsat, s.twall, s.tcool, s.q]).toEqual([json.Tsat, json.T_wall, json.coolant_T_K, -json.Q_kW]);
       expect([s.shFilm, s.shWall, s.shCool, s.ctrl]).toEqual([json.resistance_shares.R_film, json.resistance_shares.R_wall, json.resistance_shares.R_coolant, json.controllingResistanceCode]);
       holdInstruments(condenserAInstruments(r), json);
+      holdTags(condenserATags(s), condenserAInstruments(r));
+      for (const [id, x] of [["bar-film", json.resistance_shares.R_film], ["bar-wall", json.resistance_shares.R_wall], ["bar-coolant", json.resistance_shares.R_coolant]] as const)
+        expect(condenserATags(s)[id]).toContain(String(Number((x as number).toPrecision(3))));
       for (const T of [json.Tsat, json.T_wall, json.coolant_T_K]) { expect(T).toBeGreaterThanOrEqual(T_SCALE_COND.lo); expect(T).toBeLessThanOrEqual(T_SCALE_COND.hi); }
       expect(mw(json.Q_kW)).toBeLessThanOrEqual(DUTY_MAX_COND_MW);
       //  the controlling bar is the largest share, and the engine's code names it
       const shares = [s.shFilm!, s.shWall!, s.shCool!];
       expect(ctrlBar(s.ctrl!)).toBe(shares.indexOf(Math.max(...shares)));
       expect(controllingOf(r)).toBe(largestResistance(r));
-      const card = condenserACard(r).map((c) => `${c.label}: ${c.value}`).join("\n");
+      const card = holdCard(condenserACard(r));
       expect(card).toContain(String(Number(json.h_condensation.toPrecision(4))));
       expect(card).toContain(String(Number(json.T_wall.toPrecision(5))));
     }
@@ -130,6 +153,8 @@ describe("condenser bench B: the scene state is the table's", () => {
       expect([s.qMain, s.qAir]).toEqual([-json.Q_kW.condenser, -json.Q_kW.airCooler]);
       expect([s.vfCold, s.vfHot, s.vfVent]).toEqual([json.streams.ventCold.vf, json.streams.hotwell.vf, json.streams.airVent.vf]);
       holdInstruments(condenserBInstruments(r), json);
+      holdTags(condenserBTags(s), condenserBInstruments(r));
+      holdCard(condenserBCard(r));
       for (const n of Object.keys(json.streams)) { const T = json.streams[n].T; expect(T).toBeGreaterThanOrEqual(T_SCALE_COND.lo); expect(T).toBeLessThanOrEqual(T_SCALE_COND.hi); }
       expect(mw(json.Q_kW.condenser)).toBeLessThanOrEqual(DUTY_MAX_COND_MW); expect(mw(json.Q_kW.airCooler)).toBeLessThanOrEqual(DUTY_MAX_COND_MW);
       //  haze = the air mole fraction (O2 + N2) of the main-zone vent over the densest recorded row, and grows with the air
@@ -155,12 +180,11 @@ describe("condenser bench B: the scene state is the table's", () => {
 });
 
 describe("banner, scales and the file's discipline", () => {
-  it("the banner says what is the engine's and what is a drawing, with the tint range", () => {
-    expect(BANNER).toContain("States computed by the engine");
+  it("the banner says in two sentences what is the engine's and what is a drawing; the colour bar carries the range", () => {
+    expect(BANNER).toContain("computed by the engine");
     expect(BANNER).toContain("a drawing, not to scale");
-    const b = bannerFor(281.3, 1500);
-    expect(b).toContain("281.3 K to 1500 K");
-    expect(b).toContain("a drawing, not to scale");
+    expect(BANNER.split(/\.\s+/).length).toBe(2);
+    expect(equipScale({ tLo: 281.3, tHi: 1500 })).toMatchObject({ lo: "281.3 K", hi: "1500 K" });
   });
   it("the scene module holds no physics constant (no temperature, pressure or property literal outside the scales)", () => {
     const src = readFileSync(new URL("../src/ui/methods/experiments/steamEquip3d/steamEquipScene.ts", import.meta.url), "utf8");
@@ -193,6 +217,9 @@ describe("deaerator (S4): the scene state is the table's", () => {
       expect(lawWord(s.energy!)).toBe(json.laws.energy);
       expect(json.laws.energy).toBe("NOT_JUDGED");
       //  thermometer, dial and residual bar read their table path directly; the ratio bars are checked above from the two composition rows
+      holdTags(deaeratorTags(s), deaeratorInstruments(r));
+      expect(deaeratorTags(s)["tag-vent-o2"]).toContain(json.vent_composition.O2.toExponential(2));
+      holdCard(deaeratorCard(r));
       for (const i of deaeratorInstruments(r).filter((x) => x.unit !== "y/x")) expect(i.value).toBe(at(json, i.from));
       for (const i of deaeratorInstruments(r).filter((x) => x.unit === "y/x")) expect(i.value).toBeCloseTo(json.vent_composition[i.from.split(".")[1]!] / json.deaerated_composition[i.from.split(".")[1]!], 6);
     }
@@ -225,21 +252,20 @@ describe("deaerator (S4): the scene state is the table's", () => {
     for (const w of ["HOLDS", "NOT_JUDGED", "VIOLATES"]) expect(lawWord(lawCode(w))).toBe(w);
     expect(lawWord(lawCode("something else"))).toBe("OTHER");
   });
-  it("the card prints rows: the vent, the residual per gas, the energy verdict and what the engine does NOT do", () => {
-    const r = deaeratorRowFor(85)!, c = deaeratorCard(r), text = c.map((x) => `${x.label} ${x.value}`).join("\n");
-    expect(text).toContain("NOT_JUDGED");
-    expect(text).toContain("declares no duty");
-    expect(text).toContain("one equilibrium stage");
-    expect(text).toContain(String(Number(r.vent_kmol_h.toPrecision(4))));
-    for (const g of GASES) expect(text).toContain(String(Number(r.residual_ug_per_kg[g].toPrecision(4))));
-    expect(c.find((x) => x.label.startsWith("energy"))!.origin).toBe("page");
+  it("the card prints rows: the vent, the residual per gas, the balances in words and why energy is not judged", () => {
+    const r = deaeratorRowFor(85)!, c = deaeratorCard(r), text = holdCard(c);
+    expect(text).toContain("energy is not judged");
+    expect(text).toContain("declares no heat duty");
+    expect(text).toContain(n4(r.vent_kmol_h));
+    for (const g of GASES) expect(text).toContain(`${n4(r.residual_ug_per_kg[g])} ug/kg`);
   });
-  it("the banner names the engine's rows, the drawing and the log tint ranges", () => {
-    const b = deaeratorBanner();
-    expect(b).toContain(DEA_BANNER);
-    expect(b).toContain("ONE equilibrium stage");
-    expect(b).toContain("a drawing, not to scale");
-    expect(b).toContain(String(Number(DO_RANGE.lo.toPrecision(3))));
+  it("the banner names the engine's rows and the drawing; the two colour bars carry the log ranges", () => {
+    expect(DEA_BANNER).toContain("one equilibrium stage");
+    expect(DEA_BANNER).toContain("a drawing, not to scale");
+    expect(DEA_BANNER.split(/\.\s+/).length).toBe(2);
+    const [water, vent] = deaeratorScales();
+    expect([water!.lo, water!.hi]).toEqual([String(Number(DO_RANGE.lo.toPrecision(3))), `${Number(DO_RANGE.hi.toPrecision(3))} ug/kg`]);
+    expect([vent!.lo, vent!.hi]).toEqual([VENT_O2_RANGE.lo, VENT_O2_RANGE.hi].map((x) => String(Number(x.toPrecision(3)))));
   });
   it("a steam flow that was not recorded has no scene", () => { expect(deaeratorRowFor(77)).toBeNull(); });
   it("the server render of the deaerator carries banner and card beside the fallback", () => {
@@ -247,7 +273,8 @@ describe("deaerator (S4): the scene state is the table's", () => {
     const html = renderToString(createElement(MantineProvider, null, createElement(SteamEquip3D, { kind: "deaerator", state: deaeratorState(r), card: deaeratorCard(r), title: "t", fallback: createElement("p", null, "fallback") })));
     expect(html).toContain("equip-card");
     expect(html).toContain("data-kind=\"deaerator\"");
-    expect(html).toContain("NOT_JUDGED");
+    expect(html).toContain("equip-scale");
+    expect(html).toContain("energy is not judged");
   });
 });
 

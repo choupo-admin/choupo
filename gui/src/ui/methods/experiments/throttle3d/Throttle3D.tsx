@@ -15,6 +15,7 @@ import type * as T from "three";
 import { GlassLabView } from "../../../glassLab/GlassLabView.js";
 import type { Kit, KitScene } from "../../../glassLab/mountGlassLab.js";
 import type { RoomOptions } from "../../../glassLab/room.js";
+import type { GripSet } from "../../../glassLab/grips.js";
 import type { ViewMode } from "../../../glassLab/modes.js";
 import type { TierName } from "../../../glassLab/quality.js";
 import { buildDial, buildThermometer, makeParts } from "../glass3dParts.js";
@@ -110,6 +111,8 @@ export function buildThrottle(kit: Kit): KitScene<ThrottleSceneState> {
 export interface Throttle3DProps {
   state: ThrottleSceneState;
   fallback: ReactNode;
+  /** the parts the reader operates */
+  grips?: GripSet;
   height?: number;
   mode?: ViewMode;
   tier?: TierName;
@@ -126,7 +129,7 @@ export default function Throttle3D(p: Throttle3DProps) {
   );
   return (
     <GlassLabView build={build} state={p.state} room={THROTTLE_ROOM} soundMap={SILENT} camera={THROTTLE_CAMERA} light={THROTTLE_LIGHT}
-      fallback={p.fallback} height={p.height ?? 460} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
+      fallback={p.fallback} grips={p.grips} height={p.height ?? 460} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
       legend={card} banner={<Text size="xs" c="dimmed">{BANNER}</Text>} />
   );
 }

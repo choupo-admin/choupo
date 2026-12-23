@@ -1119,9 +1119,9 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
     n: 20,
     title: "What a mixed-integer nonlinear program is",
     defines: [
-      { id: "mixed-integer-program", name: "mixed-integer nonlinear program",
+      { id: "mixed-integer-program", name: "Mixed-integer nonlinear program",
         terms: ["mixed-integer nonlinear program", "mixed-integer nonlinear programme", "mixed-integer program", "MINLP"] },
-      { id: "integer-variable", name: "integer variable",
+      { id: "integer-variable", name: "Integer variable",
         terms: ["integer variable", "integer variables", "integer decision", "integer decisions"] },
     ],
     body: "A mixed-integer nonlinear program (MINLP) is an optimisation whose decision vector holds two kinds of entries, continuous variables and integer variables, tied by nonlinear equations.  "
@@ -1162,14 +1162,14 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       { step: "It is closed by c material balances, c equilibrium relations, two summations and one enthalpy balance, the same number.",
         eq: String.raw`c + c + 2 + 1 = 2c + 3` },
     ],
-    note: "The count per stage is the textbook count of the MESH equations, the page's arithmetic.  The whole part read in silence is a property of the engine of this tree; request E1 of the design asks for the count to be read as a count, and this exhibit follows the engine when that lands.",
+    note: "The count per stage is the textbook count of the MESH equations, the page's arithmetic.  Choupo reads only the whole part of a stage count, without saying so: write stage counts as whole numbers.",
   },
   {
     n: 22,
     title: "A continuous stand-in: the relaxation",
     defines: [
-      { id: "continuous-relaxation", name: "continuous relaxation",
-        terms: ["continuous relaxation", "relaxed problem", "relaxed optimum"] },
+      { id: "continuous-relaxation", name: "Continuous relaxation",
+        terms: ["continuous relaxation", "relaxed problem"] },
     ],
     body: "A continuous relaxation replaces the integer by continuous variables of a larger, different problem whose integer corners are the real columns.  "
       + "It never simulates a fractional column of the original model: it simulates a superstructure with split streams, each of which could be built.  "
@@ -1185,12 +1185,12 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
     n: 23,
     title: "Searching several integer variables",
     defines: [
-      { id: "integer-enumeration", name: "exhaustive enumeration", terms: ["exhaustive enumeration", "integer enumeration"] },
-      { id: "integer-neighbourhood", name: "integer neighbourhood",
+      { id: "integer-enumeration", name: "Exhaustive enumeration", terms: ["exhaustive enumeration", "integer enumeration"] },
+      { id: "integer-neighbourhood", name: "Integer neighbourhood",
         terms: ["integer neighbourhood", "integer neighbourhoods", "neighbourhood of ordinary columns"] },
     ],
     body: "Exhaustive enumeration and the search of an integer neighbourhood are the two ends of the choice: the first solves the continuous problem once for every combination of the integers, the second only for the combinations next to a point already in hand.  "
-      + "Between them stand a relaxation followed by rounding to neighbours and a surrogate that rounds before each simulation; branch and bound and outer approximation are the two families of the literature that carry bounds.  "
+      + "Between them stand a relaxation followed by rounding to neighbours and a surrogate that rounds before each simulation; {@branch-and-bound|branch and bound} and outer approximation are the two families of the literature that carry bounds.  "
       + "The table under this step gives, for each family, what it evaluates, what it costs in simulations, what its end states and where the engine runs it.  "
       + `The cost separates them.  With p integer variables of ${BOX6} values each, the exhaustive product costs ${BOX6} to the power p inner optimisations: ${[1, 2, 3].map((p) => integerCosts(p, BOX6).product).join(", ")} for one, two and three variables.  `
       + `A neighbourhood of radius one on the integer lattice has 3 to the power p, less one, neighbours: ${[1, 2, 3].map((p) => integerCosts(p, BOX6).neighbours).join(", ")}.  `
@@ -1238,8 +1238,8 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
     n: 25,
     title: "What the end of a run certifies",
     defines: [
-      { id: "global-optimum", name: "global optimum", terms: ["global optimum", "global minimum", "globally optimal"] },
-      { id: "local-optimum", name: "local optimum", terms: ["local optimum", "local minimum", "local optima"] },
+      { id: "global-optimum", name: "Global optimum", terms: ["global optimum", "global minimum", "globally optimal"] },
+      { id: "local-optimum", name: "Local optimum", terms: ["local optimum", "local minimum", "local optima"] },
     ],
     body: "A global optimum and a local optimum are different statements, and the end of a run makes one of three, in order of strength.  "
       + "The first, a global optimum, needs the whole integer space exhausted with each continuous subproblem solved to its own global optimum, or a bounding method on a convex problem.  A column's equations are nonconvex, "
@@ -1337,7 +1337,7 @@ export const OPT_MINLP_LIMITS: readonly LessonLimit[] = [
     body: "An exhaustive search visits every combination of the integers and keeps a local optimum of the continuous variables at each; the neighbourhood search, MADS and the neighbourhood of the relaxation visit a part of the integer space.  "
       + "A run of the engine states a feasible design, closed and replayed, and which of the two searches it made.  It never states that a better design is excluded in the part that it did not visit." },
   { id: "minlp-truncation", title: "A stage count written with a fraction",
-    body: `The engine of this tree reads the whole part of a stage count: nStages ${HT.written} runs as ${HT.nStages} stages, in silence (the recorded run of the group on integer decisions).  Request E1 of the design asks for the count to be read as a count.` },
+    body: `Choupo reads only the whole part of a stage count: nStages ${HT.written} runs as ${HT.nStages} stages, in silence (the recorded run of the group on integer decisions). A stage count is to be written as a whole number.` },
   { id: "minlp-unknown", title: "A combination with no state",
     body: "A combination of integers whose every simulation failed has an unknown value, and an unknown value is not a bad one.  The integer search counts such combinations beside its claim, "
       + `and the claim covers only the others.  In the exhaustive run of optim17 ${IS.all.unknown} of the ${IS.combinations} combinations gave no state.  Of these, ${IS.feedOutside} put the feed on the last stage or below it, where a column cannot be built; the other ${IS.all.unknown - IS.feedOutside} are columns whose value is not known.` },

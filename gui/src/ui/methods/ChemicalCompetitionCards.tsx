@@ -44,7 +44,7 @@ export const eur = (v: number | null | undefined): string => (typeof v === "numb
 export const mEur = (v: number | null | undefined): string => (typeof v === "number" ? sig(v / 1e6, 4) : "\u2014");
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
-const RECORDED = { mode: "recorded" as const, case: CC_CASE_PATH, commit: "native runs recorded by bin/curate/c779_cost_curve.py" };
+const RECORDED = { mode: "recorded" as const, case: CC_CASE_PATH, commit: "native runs, recorded" };
 const recMark = (note: string): JSX.Element => <OriginMark of="engine" run={RECORDED} note={note} />;
 const pageMark = (what: string): JSX.Element => <OriginMark of="page" arithmetic={what} note="a sum, quotient or difference of engine rows" />;
 const assumeMark = (note: string): JSX.Element => <OriginMark of="assumption" note={note} />;
@@ -321,7 +321,7 @@ export function Step11({ ctx }: { ctx: CardsCtx }): JSX.Element {
 export function Step12(): JSX.Element {
   return (
     <Frame id="step12" title="A licence as a row of another case">
-      <OriginMark of="engine" run={{ mode: "recorded", case: `tutorials/${ROYALTY.case}`, commit: "golden rows of the case, read by bin/curate/c779_cost_curve.py" }} note="the royalty rows of the plant case economics04" />
+      <OriginMark of="engine" run={{ mode: "recorded", case: `tutorials/${ROYALTY.case}`, commit: "stored results of the case" }} note="the royalty rows of the plant case economics04" />
       {pageMark("the royalty per year inside the window and its ratio to the cost of manufacture")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="royalty">

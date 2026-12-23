@@ -234,7 +234,7 @@ export const REACTION_LIMITS: readonly { id: string; title: string; body: string
     id: "no-curve",
     title: "The curve of the Gibbs energy is not drawn",
     body: "The page states that G has its minimum where the slope is zero and reads the slope at the minimum from the element "
-      + "potentials.  The curve itself waits for an engine operation that publishes G along the extent (request C749 of the design).",
+      + "potentials.  Choupo does not yet publish G along the extent of reaction, which the curve needs.",
   },
   {
     id: "delta-nu",

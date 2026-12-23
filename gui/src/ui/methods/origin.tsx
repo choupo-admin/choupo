@@ -139,7 +139,8 @@ export function OriginMark({ of, note, run, arithmetic, assumed, set }: {
       if (run.responds && run.responds.length > 0) detail.push(`changes with: ${run.responds.join(", ")}`);
       if (run.busy) detail.push("updating\u2026");
     } else {
-      detail.push(`${run.case} (engine ${run.commit})`);
+      //  a stored result of the case itself has no commit of its own to name
+      detail.push(!/^[0-9a-f]{7,}/.test(run.commit) ? run.case : `${run.case} (engine ${run.commit})`);
       detail.push("does not change with the controls on this page");
     }
   }

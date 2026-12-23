@@ -291,7 +291,7 @@ export const CC_STEPS: readonly LessonStep[] = [
     title: "Number of sections and discharge temperature",
     body: "Compression heats the gas: along the path, \\(T_2=T_1 r_i^{m}\\). A limit on the discharge temperature (lubricant and valves in a reciprocating machine, "
       + "seals and materials in a centrifugal one, the process gas itself in either) therefore limits the ratio of one section, and a higher overall ratio is "
-      + "divided among sections with an intercooler between each pair. The engine takes equal section ratios, the balanced division of Brown's Eq 3.17, corrected "
+      + "divided among sections with an {@intercooling|intercooler} between each pair. The engine takes equal section ratios, the balanced division of Brown's Eq 3.17, corrected "
       + "for the pressure drop of each intercooler: 2 % of the absolute pressure at its entrance, and not less than 2 psi (p.200). It then selects the FEWEST "
       + "sections, from 1 to 12, for which the hottest discharge is within the type's limit and the section ratio within the type's limit where it has one; the "
       + "intercoolers return the gas to the machine's inlet temperature unless the case declares `intercoolTemperature`. The textbook division for minimum work, "

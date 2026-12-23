@@ -25,7 +25,7 @@
     (c) the quiz keys equal the rows and the predictions agree with them;
     (d) the page renders, every repeated number is the same row, the banner of the
         drawings is on the page;
-    (e) the wiring: the registry entry exists and is not live.
+    (e) the wiring: the registry entry exists and is live.
 \*---------------------------------------------------------------------------*/
 
 import { createElement } from "react";
@@ -51,13 +51,13 @@ const html = (): string => renderToStaticMarkup(
 const g4 = (v: number): string => String(Number(v.toPrecision(4)));
 
 describe("(a) the chapter as data", () => {
-  it("eleven steps in order, limits naming their requests, and no digit of a run in the prose", () => {
+  it("eleven steps in order, limits stating what is not treated, and no digit of a run in the prose", () => {
     expect(STEAM_EQUIPMENT_STEPS.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     expect(STEAM_EQUIPMENT_OPENING.length).toBeGreaterThan(200);
     const prose = STEAM_EQUIPMENT_STEPS.map((s) => s.title + s.body + (s.note ?? "")).join(" ") + STEAM_EQUIPMENT_OPENING;
     expect(prose.replace(/\bE\d+\b/g, "")).not.toMatch(/\d/);   // an engine request id (E1...) is a name, not a result
     const limits = STEAM_EQUIPMENT_LIMITS.map((l) => l.body).join(" ");
-    for (const w of ["E1", "E2", "E3", "E4", "E5", "E7", "E8", "E9", "NOT_JUDGED", "source read in hand"]) {
+    for (const w of ["cannot rate a side that changes phase", "no energy check", "blowdown", "film coefficient", "cannot handle", "pinch point"]) {
       expect(limits + STEAM_EQUIPMENT_STEPS.map((s) => s.body + (s.note ?? "")).join(" ")).toContain(w);
     }
   });
@@ -158,10 +158,10 @@ describe("(c) the quiz and the predictions", () => {
   it("the keys are the rows' answers", () => {
     const by = Object.fromEntries(STEAM_EQUIPMENT_QUIZ.map((q) => [q.id, q.options[q.correct]]));
     expect(by["se-largest-section"]).toBe("the evaporator section");
-    expect(by["se-latent-row"]).toBe("the row Q_latent_kW");
+    expect(by["se-latent-row"]).toBe("the section also heats the water over the last kelvin below boiling");
     expect(by["se-water-duties"]).toBe("they stay the same");
     expect(by["se-stack"]).toBe("it rises");
-    expect(by["se-crossed"]).toBe("the second-law line of the heat wire reads VIOLATES and the run exits 0");
+    expect(by["se-crossed"]).toBe("the run finishes but reports that the second law is violated");
     expect(by["se-controlling"]).toBe("coolant side");
     expect(by["se-warm-coolant"]).toBe("more of the feed is left uncondensed");
     expect(by["se-air-zone"]).toBe(`about ${Math.round(zoneReduction(condenser03Row(SHIPPED_AIR)!))} times`);
@@ -208,10 +208,10 @@ describe("(d) one quantity, one value, and the page renders", () => {
 });
 
 describe("(e) the wiring", () => {
-  it("the registry entry exists and is not live", () => {
+  it("the registry entry exists and is live", () => {
     const e = METHOD_TOOLS.find((m) => m.id === "steam-cycle-equipment");
     expect(e).toBeDefined();
-    expect(e?.status).toBe("planned");
+    expect(e?.status).toBe("live");
     expect(e?.theory).toBe("sec:steam-cycle-equipment");
   });
 });

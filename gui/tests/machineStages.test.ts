@@ -18,7 +18,7 @@
 
   WHAT IS HELD, and the defect each arm would have caught.
     (a) the chapter as data: five steps in order, no digit of a run typed in
-        the prose, the limits name what waits (E1, E4, the ratio's name);
+        the prose, the limits say what is not treated;
     (b) the selection: a knob position returns the recorded run it names, and
         an efficiency off the base value only where the sweep exists;
     (c) the arithmetic: shares add to one, the chain total is the sum of the
@@ -56,15 +56,17 @@ describe("(a) the chapter as data", () => {
     const prose = MACHINE_STEPS.map((s) => s.body + (s.note ?? "")).join(" ") + MACHINE_OPENING;
     expect(prose).not.toMatch(/\d/);
     const limits = MACHINE_LIMITS.map((l) => l.body).join(" ");
-    for (const w of ["E1", "E4", "source read in hand", "blade", "ideal gas"]) expect(limits).toContain(w);
+    for (const w of ["blade", "ideal gas"]) expect(limits).toContain(w);
   });
   it("the blocks follow the steps", () => {
     const b = machineBlocks({ strip: "a", hs: "b", efficiency: "c", count: "d", work: "e", optimum: "f", problems: "g" });
     expect(b.map((x) => x.title)).toEqual(MACHINE_STEPS.map((s) => s.title));
   });
-  it("the names of the reheat and preheat factors are not written (decision R6)", () => {
-    const all = MACHINE_STEPS.map((s) => s.title + s.body + (s.note ?? "")).join(" ") + MACHINE_LIMITS.map((l) => l.body).join(" ") + MACHINE_OPENING;
-    expect(all.toLowerCase()).not.toMatch(/reheat factor|preheat factor/);
+  it("the reheat and preheat factors are named and defined where the ratio is read", () => {
+    const notes = MACHINE_STEPS.map((s) => s.note ?? "").join(" ");
+    expect(notes).toContain("reheat factor");
+    expect(notes).toContain("preheat factor");
+    expect(notes).toContain("sum of the isentropic works of the stages");
   });
 });
 
@@ -167,9 +169,9 @@ describe("(f) the quiz and the problems (S2b)", () => {
 });
 
 describe("(e) the wiring", () => {
-  it("the registry entry exists and is not live", () => {
+  it("the registry entry exists and is live", () => {
     const e = METHOD_TOOLS.find((m) => m.id === "machine-stages");
     expect(e).toBeDefined();
-    expect(e?.status).toBe("planned");
+    expect(e?.status).toBe("live");
   });
 });

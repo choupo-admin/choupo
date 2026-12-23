@@ -40,8 +40,9 @@ export function steamEquipmentQuiz(): QuizQuestion[] {
   const biggest = SECTIONS.reduce((a, b) => (sh[b] > sh[a] ? b : a));
   const q1 = { options: ["the economiser", "the evaporator section", "the superheater"], correct: SECTIONS.indexOf(biggest) };
 
-  const latentIsQ = own.sections.evaporator.Q_latent_kW === own.sections.evaporator.Q_kW;
-  const q2 = place("the row Q_latent_kW", [latentIsQ ? "the row Q_sensible_kW" : "the row Q_kW", "the sum of Q_kW and Q_sensible_kW"], 1);
+  const extraHeating = own.sections.evaporator.Q_kW > own.sections.evaporator.Q_latent_kW;
+  const q2 = place(extraHeating ? "the section also heats the water over the last kelvin below boiling" : "the section only boils the water",
+    ["the gas is hottest in this section", "the drum is at a lower pressure than the economiser"], 1);
 
   const sameWater = SECTIONS.every((s) => Math.abs(lo.sections[s].Q_kW / hi.sections[s].Q_kW - 1) < 1e-6);
   const q3 = { options: ["they stay the same", "they rise", "they fall"], correct: sameWater ? 0 : vsOne(hi.sections.economiser.Q_kW / lo.sections.economiser.Q_kW, 1e-6) === 0 ? 1 : 2 };
@@ -49,8 +50,8 @@ export function steamEquipmentQuiz(): QuizQuestion[] {
 
   const cr = crossedRow();
   const reported = cr.laws.secondLaw === "VIOLATES" && !isBoiler(cr);
-  const q5 = place(reported ? "the second-law line of the heat wire reads VIOLATES and the run exits 0" : "every law holds although the gas leaves colder than the water enters",
-    ["every law holds and the run says nothing", "the run stops with a message that names the crossing"], 2);
+  const q5 = place(reported ? "the run finishes but reports that the second law is violated" : "every law holds although the gas leaves colder than the water enters",
+    ["every law holds and no warning is given", "the run stops with a message about the temperatures"], 2);
 
   const c = condenser02Row(SHIPPED_COOLANT_K)!;
   const q6 = { options: (["R_film", "R_wall", "R_coolant"] as const).map((k) => RESISTANCE_WORDS[k]), correct: (["R_film", "R_wall", "R_coolant"] as const).indexOf(controllingOf(c)) };
@@ -81,30 +82,38 @@ export function steamEquipmentQuiz(): QuizQuestion[] {
   const q12 = place(notJudged[0] ?? "none", Object.values(lawWords).filter((w) => w !== notJudged[0]).slice(0, 3), 2);
 
   return [
-    { id: "se-largest-section", steps: [2, 3], q: "Which section of the boiler takes the largest share of the total duty at the shipped gas flow?", ...q1,
-      feedback: "The three shares are the page's quotients of the section rows of one run: the evaporator section carries the latent heat of the whole flow, which exceeds each of the sensible duties." },
-    { id: "se-latent-row", steps: [2], q: "Which engine row is the latent heat of the evaporator section?", ...q2,
-      feedback: "The duty of the section is larger than its latent heat by the sensible heat that the economiser's approach leaves to it, so the latent heat is the row Q_latent_kW and not the row Q_kW." },
-    { id: "se-water-duties", steps: [2, 3], q: "The gas flow is raised from its lowest recorded value to its highest.  What do the three water-side duties do?", ...q3,
-      feedback: "The water side is fixed by the case (pressure, feedwater and steam temperature), so the three duties are the same rows at every gas flow; only the gas-side temperatures move." },
+    { id: "se-largest-section", steps: [2, 3], q: "Which section of the boiler takes the largest share of the total duty at the gas flow used here?", ...q1,
+      feedback: "The evaporator section carries the latent heat of all the water, which is larger than either "
+        + "sensible duty." },
+    { id: "se-latent-row", steps: [2], q: "Why is the duty of the evaporator section larger than the latent heat of the water it boils?", ...q2,
+      feedback: "The economiser stops a few kelvin below boiling (the approach). The evaporator section heats the water over those last kelvin as well as boiling it." },
+    { id: "se-water-duties", steps: [2, 3], q: "The gas flow is raised from its lowest computed value to its highest.  What do the three water-side duties do?", ...q3,
+      feedback: "The water side is fixed (pressure, feedwater and steam temperature), so the three duties are the "
+        + "same at every gas flow. Only the gas temperatures change." },
     { id: "se-stack", steps: [3], q: "Over the same change of the gas flow, what does the stack temperature do?", ...q4,
-      feedback: "The gas gives the same heat to the water at every flow, so a larger flow leaves the economiser hotter: the stack temperature is a first-law result of the run." },
-    { id: "se-crossed", steps: [4, 11], q: "At the recorded gas flow below the floor the stack is colder than the feedwater.  What does the engine report?", ...q5,
-      feedback: "Mass, elements, energy and exergy hold; the second-law line of the heat wire, judged at the temperatures of its two ends, reads VIOLATES, and the run still exits 0.  The page's own sentence comes from comparing the same two engine temperatures." },
-    { id: "se-controlling", steps: [5], q: "At the shipped coolant coefficient and temperature, which resistance of the surface condenser is the largest?", ...q6,
-      feedback: "The three resistances are rows of the run; the engine's own code for the controlling one agrees with the largest row." },
-    { id: "se-warm-coolant", steps: [6], q: "The cooling water is warmed from the shipped temperature to the warmest recorded one at the same bundle and pressure.  What happens to the steam leaving the bundle?", ...q7,
-      feedback: "The temperature difference that drives the duty shrinks, so the duty falls and a larger vapour fraction is left; in a plant the pressure of the condenser would rise as well, which the case does not solve." },
+      feedback: "The gas gives the same heat to the water at every flow, so with more gas each kilogram cools less "
+        + "and the stack leaves hotter." },
+    { id: "se-crossed", steps: [4, 11], q: "With less gas than the controls allow, the stack is colder than the feedwater.  What does the calculation report?", ...q5,
+      feedback: "Mass, elements, energy and exergy still balance, but heat would have to flow from a colder gas to warmer water, so the second law is violated." },
+    { id: "se-controlling", steps: [5], q: "With the coolant used here, which resistance of the surface condenser is the largest?", ...q6,
+      feedback: "The largest of the three resistances controls the heat transfer." },
+    { id: "se-warm-coolant", steps: [6], q: "The cooling water is warmed to the warmest temperature computed at the same bundle and pressure.  What happens to the steam leaving the bundle?", ...q7,
+      feedback: "The temperature difference that drives the heat transfer shrinks, so the duty falls and more steam "
+        + "leaves uncondensed. A real plant would also see the condenser pressure rise; here it is held fixed." },
     { id: "se-air-zone", steps: [7], q: "With one per cent of air in the steam, by what factor does cooling the vent in the air zone cut the steam lost per mole of air?", ...q8,
-      feedback: "The factor is the page's quotient of the steam per mole of air after the main zone over that after the air-cooling zone, both rows of one run; the temperature of each zone is printed beside its quotient." },
-    { id: "se-air-doubling", steps: [7, 8], q: "The air in the steam is raised to the largest recorded fraction.  What does the sweep of recorded runs show?", ...q9,
-      feedback: "The vent and the drain are intensive in the air: at a fixed zone temperature and pressure the vent's composition is the same, so the flow grows with the air and the steam per mole of air and the dissolved oxygen per kilogram stay where they were." },
-    { id: "se-henry-ratio", steps: [9], q: "In the shipped deaerator run, how does the oxygen fraction in the vent compare with that in the deaerated water?", ...q10,
-      feedback: "The quotient is y over x of two composition rows, the distribution ratio of a dilute gas between the gas phase and the water at the flash." },
-    { id: "se-vent-product", steps: [10], q: "Along the recorded steam flows, how does the product of the residual oxygen and the vent flow behave?", ...q11,
-      feedback: "The page's product of two rows varies by a fraction of a per cent along the sweep: the gases leave in proportion to the vent, so halving the residual costs about twice the vent." },
-    { id: "se-not-judged", steps: [11], q: "Which law has the verdict NOT_JUDGED in the run of the deaerator?", ...q12,
-      feedback: "Neither the mixer nor the adiabatic flash declares a duty, so the engine forms its energy verdict from the global energy boundary alone and prints NOT_JUDGED for the units." },
+      feedback: "This compares the steam per mole of air after the main zone with that after the air-cooling zone." },
+    { id: "se-air-doubling", steps: [7, 8], q: "The air in the steam is raised to the largest fraction computed.  What does the set of computed cases show?", ...q9,
+      feedback: "At a fixed zone temperature and pressure the vent has the same composition. Its flow grows with the "
+        + "air, so the steam per mole of air and the oxygen per kilogram do not change." },
+    { id: "se-henry-ratio", steps: [9], q: "In the deaerator case, how does the oxygen fraction in the vent compare with that in the deaerated water?", ...q10,
+      feedback: "This ratio of mole fractions is the distribution ratio of a dilute gas between the vent and the "
+        + "water." },
+    { id: "se-vent-product", steps: [10], q: "Over the steam flows computed, how does the product of the residual oxygen and the vent flow behave?", ...q11,
+      feedback: "The gases leave in proportion to the vent, so their product with the vent flow hardly changes: "
+        + "halving the residual costs about twice the vent." },
+    { id: "se-not-judged", steps: [11], q: "For which law is no verdict given in the deaerator run?", ...q12,
+      feedback: "Neither the mixer nor the flash has a heat duty, so only the energy balance of the whole case is "
+        + "checked, not that of each unit." },
   ];
 }
 

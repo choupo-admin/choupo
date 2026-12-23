@@ -104,8 +104,8 @@ export const ET_STEPS: readonly LessonStep[] = [
       + "linear slopes fitted around 25 °C and no declared span, and its deviation grows with "
       + "temperature until it is the largest of the three at 80 °C, while the engine prints "
       + "no sentence about the pair. Bromley and Meissner carry rules fitted to activity data "
-      + "over a temperature range of their own. The open backlog item C711 asks for a declared "
-      + "span on this record; the page shows the state as it is.",
+      + "over a temperature range of their own. No temperature range is declared "
+      + "for this record; the page shows the state as it is.",
     note: "In the engine: each family is one ionActivity operation with a validation block "
       + "(src/propertyOps/AqueousIonActivity.H, line 48), scored on the rows of the measured table; "
       + "the table is the one of the published case bromley_kcl_temperature_anchor.",
@@ -172,7 +172,7 @@ export const ET_LIMITS: readonly LessonLimit[] = [
     body: "Bromley's rule is checked by the engine from 0 to 100 °C and Meissner's q states 25 to "
       + "120 °C. Above that a third family, Helgeson's extended Debye-Hückel with a standard "
       + "state for ions at high temperature, is the usual choice at moderate molality. The "
-      + "page draws the families the engine runs and no curve for that one (backlog C698, slice S6).",
+      + "page draws the families the engine runs and no curve for that one.",
   },
   {
     id: "equilibrium-ceiling",

@@ -495,65 +495,64 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "The four devices of a steam power plant and the working fluid between them, with the engine's state on each line; the energy balance of each device and of the cycle, the thermal efficiency and the back-work ratio; why heat must be rejected, by the entropy account of the second-law ledger, and the Carnot efficiencies of the extreme temperatures and of the mean temperature of heat addition against the engine's cycle; the cycle on the temperature-entropy and the enthalpy-entropy diagrams drawn on the saturation dome of the same steam equations, with the isentropic exhaust beside the real one; four open problems with worked solutions on engine runs.",
     theory: "sec:rankine-cycle",
   },
-  //  C1004 S2a (2026-12-20): the chain of stages of a compressor and a turbine, on recorded runs, no 3D scene.
-  //  NOT LIVE until S2b (quiz, problems, homes, Theory Guide section) and the glass scene; then status "live"
-  //  and the tool enters the tree beside the steam cycle.
+  //  C1004 S2a (2026-12-20): the chain of stages of a compressor and a turbine, on recorded runs, and the glass scene of S3.
+  //  Live 2026-12-21, in the tree beside the steam cycle.
   {
     id: "machine-stages", level: "core",
     blurb: "Compressor and turbine split into stages, with and without cooling.",
     label: "Stages",
-    discipline: "Thermodynamics", kind: "construction", status: "planned",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page"],
     teaches: "One compressor and one turbine split into stages of equal pressure ratio: the pressure and temperature at every station on a schematic strip, the path of the gas on the enthalpy-entropy plane, the overall efficiency of the machine against the efficiency of its stage at several stage counts and stage efficiencies, the work of each stage with and without cooling between the stages, and the interstage pressure of least work, each read from a recorded engine run after a prediction; a quiz of seven and three problems with worked solutions.",
     theory: "sec:machine-stages",
     fedBy: "gui/src/case/machineStagesTable.json (bin/curate/c1004_stage_runs.py, native runs of stages01_air_compressor_chain, stages02_air_compressor_intercooled and stages03_air_turbine_chain)",
   },
   //  C1005 S2 (2026-12-21): the boiler, the surface condenser and the deaerator as flowsheets of the engine's own units,
-  //  on recorded runs, no 3D scene.  NOT LIVE until the glass scenes (S3, S4); then status "live" and the tool enters
-  //  the tree beside the machine-stages chapter.
+  //  on recorded runs, with the glass scenes of S3 and S4.  Live 2026-12-21, in the
+  //  tree beside the machine-stages chapter.
   {
     id: "steam-cycle-equipment", level: "core",
     blurb: "Boiler, condenser and deaerator read as flowsheets of recorded runs.",
     label: "Boiler, condenser, deaerator",
-    discipline: "Thermodynamics", kind: "construction", status: "planned",
+    discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page"],
     teaches: "Three machines of the steam cycle read as short flowsheets of units the engine already solves: the heat-recovery boiler as economiser, evaporator section and superheater on heat wires against a declared dry gas (duties, latent and sensible parts, gas temperatures, shares, the gap at the start of boiling, the stack, and a recorded crossed row the engine does not flag); the surface condenser as three resistances in series on a Nusselt film, the coolant sweep and the engine's own stop; the same condenser with air in the steam and an air-cooling zone, the vent, the steam lost per mole of air and the dissolved oxygen of the hotwell and the drain; and the deaerator as one equilibrium contact of feedwater with steam on Henry's law, the vent against the residual oxygen.",
     theory: "sec:steam-cycle-equipment",
     fedBy: "gui/src/case/steamCycleEquipmentTable.json (bin/curate/c1005_steam_equipment_runs.py, native runs of boiler01_three_sections, condenser02_surface_vacuum, condenser03_air_in_steam and deaerator01_single_stage)",
   },
   //  C1012 S6 (2026-12-21; design section 3.4): the least fresh water of operations with a fixed contaminant load, as arithmetic
-  //  of the declared numbers, and the network the engine finds.  NOT LIVE until the architect has seen the page.
+  //  of the declared numbers, and the network the engine finds.  Live 2026-12-21.
   {
     id: "water-network", level: "advanced",
     blurb: "Least fresh water of operations with a fixed load.",
     label: "Fresh water and reuse",
-    discipline: "Flowsheeting & numerics", kind: "construction", status: "planned",
+    discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimiser finds with its mass closure gated, against that target, reuse only (regeneration waits for request E10); a quiz of three.",
+    teaches: "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimiser finds with its mass closure gated, against that target (reuse only, no regeneration); a quiz of three.",
     theory: "sec:water-network",
     fedBy: "gui/src/case/waterTarget.json (bin/curate/c1012_water_target.py: arithmetic of the target on the declared numbers of optim20_water_network_reuse, and its golden rows)",
   },
   //  C1012 S4 (2026-12-21; docs/design/c1012-optimisation-kkt-global-networks.md section 2): several local optima of a blend with
-  //  bilinear quality limits, two certified engine runs, and a bound computed on the page by branch and bound.  NOT LIVE
-  //  until the architect has seen the page; then status "live" and the tool enters the tree beside `optimizers`.
+  //  bilinear quality limits, two certified engine runs, and a bound computed on the page by branch and bound.
+  //  Live 2026-12-21, in the tree beside `optimizers`.
   {
     id: "global-optimisation", level: "advanced",
     blurb: "Local optima of a blend, and the bound that closes the gap.",
     label: "Local optima and a bound",
-    discipline: "Flowsheeting & numerics", kind: "construction", status: "planned",
+    discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page"],
     teaches: "A pooling problem on two real hydrocarbons whose quality limits are products of two unknowns: why it has several local optima, the two answers the engine certifies as KKT points from two starts side by side (each certificate local), the starts that end in the active-set programme's own sentence and the best of the converged runs, the carrier stream that keeps every product defined and its measured effect, the McCormick envelope of one product on a box, the relaxation of the whole instance as an upper bound of the profit, branch and bound on the pool quality until the bound meets the better engine run, and what each author (the engine, the page's arithmetic of the relaxation) does and does not state; a quiz of six and three problems with worked solutions.",
     theory: "sec:pooling-bilinear",
     fedBy: "gui/src/case/poolingRuns.json (bin/curate/c1012_pooling_runs.py, native runs of optim18_pooling_two_optima and optim19_pooling_two_optima_start2) and gui/src/case/poolingRelaxation.json (bin/curate/c1012_pooling_relaxation.py, exact arithmetic of the relaxation on the case's declared numbers)",
   },
   //  C1012 S5 (2026-12-21; docs/design/c1012-optimisation-kkt-global-networks.md section 3.3): the four-stream pinch
-  //  problem wired as a network, the pinch pass's current against target on it, one match across the pinch.  NOT LIVE
-  //  until the architect has seen the page; then status "live" and the tool enters the tree beside `pinch-composite`.
+  //  problem wired as a network, the pinch pass's current against target on it, one match across the pinch.
+  //  Live 2026-12-21, in the tree beside `pinch-composite`.
   {
     id: "heat-exchanger-network", level: "advanced",
     blurb: "From pinch targets to a network that meets them.",
     label: "From targets to a network",
-    discipline: "Heat transfer & energy", kind: "construction", status: "planned",
+    discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page"],
     teaches: "The four-stream pinch problem wired as a network of exchangers, heaters and a cooler that the engine solves: the three numbers a network is judged against (minimum heating and cooling, the pinch, the smallest number of units as a page count), design above and below the pinch with the CP rule and a split of the second hot stream, the network as a case whose areas and utility duties a design specification solves, the pinch pass's current utilities equal to its targets, and a second network with one match across the pinch whose excess utility equals the heat that crossed; a quiz of five and two problems with worked solutions.",
     theory: "sec:hen-sequential",
@@ -958,7 +957,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "stages-to-hardware", level: "core",
     blurb: "The decisions that turn a stage model into a real column.",
     label: "Hardware",
-    discipline: "Process design & economics", kind: "construction", status: "planned",
+    discipline: "Process design & economics", kind: "construction", status: "live",
     origins: ["engine", "page"],
     teaches: "One cyclohexane and n-heptane splitter followed through the decisions of a design: the flowsheet loop and the all-stage column solve, what the stage model is given and never asked, a stage count before any stage is solved, a diameter before an efficiency, one declared efficiency against one computed for every tray, a bed's height and diameter in place of trays, and the engine varying one declared number to meet a target, then trays against packing, fast and slow reaction, three absorbers and their solvents, and which film holds the resistance.",
     theory: "sec:stages-to-hardware",
@@ -1242,7 +1241,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "The glass column: a distillation column seen from inside",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "A distillation column as a stack of plates, drawn in three dimensions from the engine's full MESH solution of a pilot glass column of benzene and toluene (or the industrial column of the same mixture): the temperature, liquid and vapour composition and the flows of every stage, the condenser, reflux, boil-up and reboiler; what the engine computed (profiles, flows, duties, tray rating), what the page derives from engine numbers (stage flows where unpublished) and what is drawn for the eye (froth, bubbles, motion, the timbre of the sound); the motion as the animation of a steady state.",
+    teaches: "A distillation column as a stack of plates, drawn in three dimensions from the engine's full MESH solution of a pilot glass column of benzene and toluene (or the industrial column of the same mixture): the temperature, liquid and vapour composition and the flows of every stage, the condenser, reflux, boil-up and reboiler; what the engine computed (profiles, flows, duties, tray rating), what the page derives from engine numbers (stage flows where unpublished) and what is drawn for the eye (froth, bubbles, motion, the timbre of the sound); the motion as the animation of a steady state; the same pilot at total reflux, where each setting of the heater adds a run to a table and the end compositions give the overall efficiency of the plates.",
     theory: "sec:column-as-a-system",
   },
   //  C705 A2 (2026-12-13): the glass adsorption column, real mode.  The page runs

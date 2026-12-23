@@ -115,7 +115,7 @@ export const APPROACH_STEPS: readonly LessonStep[] = [
       + "reactor corrected by one calibrated number, the temperature approach of the next section.  True "
       + "equilibrium states a conversion that no converter reaches, and every unit downstream of it, the "
       + "separation train, the recycle compressor and the refrigeration, is then sized for a stream that the "
-      + "plant does not produce (docs/design/how-a-process-design-is-staged.md, sections 6 and 9).",
+      + "plant does not produce.",
   },
   {
     n: 3,

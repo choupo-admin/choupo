@@ -102,7 +102,7 @@ export const PACKING_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Effective area against two laboratories",
-    body: "The area was measured by chemical absorption of CO\\(_2\\) in a caustic liquid.  Two laboratories measured it on "
+    body: "The area was measured by {@physical-and-chemical-absorption|chemical absorption} of CO\\(_2\\) in a caustic liquid.  Two laboratories measured it on "
       + "the same structured packing, and the engine's law is evaluated at each measured point with the liquid's own "
       + "properties.  The law of Rocha, Bravo and Fair is low at every point of both sets; the law of Tsai and co-workers "
       + "is within a few per cent of both.  Billet and Schultes's law, on the two ring packings of the second laboratory, is low "

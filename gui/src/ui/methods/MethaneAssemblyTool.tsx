@@ -232,7 +232,7 @@ function ComparisonExample({ n }: { n: number }): JSX.Element {
   return (
     <Example n={n} title="Four models against the measured delays">
       <OriginMark of={["page", "reference"]}
-        note="recorded scans: every point run by the engine under each model, docs/reviews/2026-11-22-methane-lesson/; the measured delays are Table 2 of the paper; not run in this browser"
+        note="recorded scans: every point run by the engine under each model; the measured delays are Table 2 of the paper; not run in this browser"
         arithmetic="geometric mean of tau_model / tau_reference over the points, and exp of the standard deviation of the logarithms" />
       <Text size="sm">
         {POINTS.length} points of the two nitrogen mixtures of the shock-tube paper, at pressures from{" "}

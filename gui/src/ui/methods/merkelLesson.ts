@@ -80,7 +80,7 @@ export const MERKEL_STEPS: readonly LessonStep[] = [
       + "publishes with every solution, and the line under the figure lists the results of the same "
       + "solution.  The controls write six declared values of the case (the temperature and flow of "
       + "the hot water; the dry-bulb temperature, the moisture and the dry-gas flow of the air; the "
-      + "Merkel number) and the engine solves the tower again.  The case is in rating mode: the "
+      + "Merkel number) and the engine solves the tower again.  The case is in {@design-and-rating|rating mode}: the "
       + "Merkel number is declared and the cold-water temperature is the result.  Its dry gas is "
       + "nitrogen, so the molar mass and the heat capacity of the carrier are nitrogen's.",
     note: "Every relation of this chapter is stated as the engine evaluates it, in " + UNIT
@@ -426,7 +426,7 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
       + "higher temperature and takes more work (the cold card of the `utilities-heat-quality` "
       + "chapter takes the condensing temperature as an input).  In the controls of the diagram, "
       + "\"air in T\" and \"air moisture\" move the engine's wet bulb and the cold water with it.  "
-      + "The table is the recorded engine run of bin/curate/c570_merkel_hotday_table.py and does "
+      + "The table is the recorded engine run of the hot day and does "
       + "not change with the controls.",
   },
 ];

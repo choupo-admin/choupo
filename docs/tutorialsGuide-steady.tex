@@ -5245,6 +5245,53 @@ NOT MODELLED: the reflux returns saturated (the run's was subcooled); the hydrau
 \end{tutgolden}
 
 \clearpage
+\tutentry{totalReflux03\_glass\_pilot}{tutorials/steady/distillation/totalReflux03\_glass\_pilot}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (column) at (0.0,-0.0) {\textbf{column}\\[-1pt]{\tiny distillationColumn}};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{The pilot glass column at total reflux: benzene/toluene, no feed and no product, plate efficiency computed from the internals, overall efficiency from the end compositions}
+\begin{tutnarrative}
+the pilot glass column run at TOTAL REFLUX (C1023): how the efficiency of its plates is measured
+
+The nine sieve plates of column36\_glass\_pilot (0.18 m bore, 0.30 m spacing, 25 mm weir, 5 mm holes) and the flask, charged with benzene and toluene and boiled with the distillate valve shut: no feed, no product, every mole of overhead vapour back as reflux. On every cut the liquid falling has the composition of the vapour rising (y = x), so the compositions of the liquids leaving the top and the bottom plate give the number of equilibrium stages between them (Fenske), and that number over the plates between the two samples is the OVERALL EFFICIENCY: the KPIs theoreticalStages\_trays and overallTrayEfficiency.
+
+WHAT IS SPECIFIED (Theory Guide, sec:total-reflux): the boil-up, set by the heater of the flask, and the liquid in the flask, 10 mol \% benzene. A real column fixes the second by its charge and its hold-up; a steady stage model has no hold-up, so it is declared at the flask.
+
+WHAT IS COMPUTED: the Murphree efficiency of every plate, from its internals and the transport properties (AIChE method with the entrainment correction, as in trayEfficiency01). NOTHING HERE IS A MEASUREMENT of this column: the efficiency is a correlation's, made for industrial plates, used on a 0.18 m one; no measured run of this column exists to hold it to.
+
+CONTROL RANGES, measured 2026-12-22 (every state exits 0, the eight corners of the three ranges included):
+
+boilupRate 0.8 .. 2.6 (kmol/h) the overall efficiency falls as the boil-up rises, slowly at first and steeply as the plates approach flood (entrainment); all 9 plates weep up to 1.6, none from 1.7; near flood at 2.6. At 2.8 the engine refuses: past entrainment flood there is no Murphree efficiency to report. nStages 6 .. 20 more plates, more separation; the overall efficiency falls from 0.62 to 0.50 (the added plates work on liquid rich in benzene). benzene in the flask 0.02 .. 0.50 (toluene the rest)
+
+WEEPING IS NOT IN THE EFFICIENCY: below 1.7 kmol/h the rating flags the plates, but the correlation does not lower their efficiency, so the values there are above what weeping plates would give. The pressure drop is not fed back to the stages.
+
+\end{tutnarrative}
+\tutreadme{The column of column36\_glass\_pilot (nine sieve plates, 0.18 m bore, and the flask) with the distillate valve shut: benzene and toluene boil in the flask, every mole of vapour returns as reflux, nothing enters and nothing leaves. It is the laboratory experiment that measures the efficiency of the plates, and the total-reflux mode of the 3D glass column in the web app. Theory Guide: sec:total-reflux.}
+\tutreadme{Run: choupoSolve tutorials/steady/distillation/totalReflux03\_glass\_pilot.}
+\tutreadme{1. The compositions of the liquids leaving the top and the bottom plate are x\_topTray\_LK and x\_bottomTray\_LK; the mean relative volatility between them is alpha\_mean. 2. Fenske's equation gives theoreticalStages\_trays, the equilibrium stages that would climb from one to the other. 3. Eight plates stand between the two samples of a nine-plate column; the ratio is overallTrayEfficiency.}
+\tutreadme{Raise boilupRate and run again: the efficiency falls, steeply when the plates come near flood. The ranges that run are in the header of system/flowsheetDict.}
+\tutreadme{The plate efficiency is computed (AIChE method, entrainment included), not measured; the method was made for industrial plates. Weeping is flagged by the rating and is not in the efficiency. With no stream crossing the boundary the first law closes by construction (condenser duty = reboiler duty), which the run says.}
+\begin{tutgolden}
+\goldrow{kpi}{column}{E\_MV\_dry\_mean}{0.599508674566}
+\goldrow{kpi}{column}{E\_MV\_max}{0.658868790845}
+\goldrow{kpi}{column}{E\_MV\_mean}{0.594571332033}
+\goldrow{kpi}{column}{E\_MV\_min}{0.563671271474}
+\goldrow{kpi}{column}{E\_OG\_mean}{0.528940402098}
+\goldrow{kpi}{column}{Pe\_mean}{4.11962912838}
+\goldrow{kpi}{column}{Q\_condensate\_m3\_s}{4.9419249913e-05}
+\goldrow{kpi}{column}{Q\_condenser\_kW}{-16.035733009}
+\goldrow{kpi}{column}{Q\_reboiler\_kW}{16.035733009}
+\goldrow{kpi}{column}{T\_bottom}{379.287084878}
+\goldrow{kpi}{column}{T\_reflux}{354.074704145}
+\goldrow{kpi}{column}{T\_top}{354.501788348}
+\goldrow{kpi}{column}{V\_boilup}{0.000472222222222}
+\goldrow{kpi}{column}{V\_top}{0.0005115591611}
+\goldmore{44}
+\end{tutgolden}
+
+\clearpage
 \tutentry{trayEfficiency01\_yanagi14}{tutorials/steady/distillation/trayEfficiency01\_yanagi14}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

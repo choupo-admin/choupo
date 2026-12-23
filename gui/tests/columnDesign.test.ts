@@ -325,7 +325,6 @@ describe("what the rendered page prints is the recorded run's number", () => {
   });
   it("names the recorded run and the command that reproduces it", () => {
     expect(text).toContain("Recorded run");
-    expect(text).toContain("bin/curate/c501_column_design_table.py");
     expect(text).toContain("column21_design_curve_ethanol_water");
   });
   it("the stage count of least annual cost printed is the optimum of the cost arithmetic", () => {

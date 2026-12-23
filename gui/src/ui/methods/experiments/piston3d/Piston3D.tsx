@@ -15,6 +15,7 @@ import type { LabSound } from "../../../glassLab/labSound.js";
 
 /** No continuous voice: the piston's only sound is a weight landing (a one-off thud). */
 const SILENT = (): Record<string, never> => ({});
+import type { GripSet } from "../../../glassLab/grips.js";
 import type { ViewMode } from "../../../glassLab/modes.js";
 import type { TierName } from "../../../glassLab/quality.js";
 import type { PistonResult } from "../pistonModel.js";
@@ -30,6 +31,8 @@ export interface Piston3DProps {
   reversible?: boolean;
   /** the drawing shown without WebGL2 */
   fallback: ReactNode;
+  /** the parts the reader operates */
+  grips?: GripSet;
   height?: number;
   mode?: ViewMode;
   tier?: TierName;
@@ -103,7 +106,7 @@ export default function Piston3D(p: Piston3DProps) {
     <GlassLabView
       build={build} state={state} room={room} soundRef={soundRef} soundMap={SILENT} camera={startMode === "schematic" ? SCHEM_CAMERA : PISTON_CAMERA} handleRef={handle}
       onMode={(m) => handle.current?.flyTo(m === "schematic" ? SCHEM_CAMERA : PISTON_CAMERA)} light={PISTON_LIGHT}
-      fallback={p.fallback} height={p.height ?? 560} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
+      fallback={p.fallback} grips={p.grips} height={p.height ?? 560} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
       legend={card}
       toolbarExtra={<Button size="compact-xs" variant="default" onClick={() => { setRun((x) => x + 1); }}>Replay</Button>}
       banner={<Text size="xs" c="dimmed">{BANNER}</Text>}

@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 295,
-  "linkCount": 1541,
-  "chapterCount": 163,
+  "conceptCount": 319,
+  "linkCount": 1597,
+  "chapterCount": 169,
   "concepts": [
     {
       "id": "exact-differential",
@@ -45,6 +45,362 @@
       "linkedFrom": [
         {
           "tool": "gibbs-chemical-potential",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "stage-pressure-ratio",
+      "name": "Pressure ratio of a stage",
+      "terms": [
+        "pressure ratio of a stage",
+        "stage pressure ratio"
+      ],
+      "not": [],
+      "tool": "machine-stages",
+      "toolLabel": "Stages",
+      "key": "a-chain-of-stages-at-an-equal-pressure-ratio",
+      "title": "A chain of stages at an equal pressure ratio",
+      "linkedFrom": []
+    },
+    {
+      "id": "stage-efficiency",
+      "name": "Stage efficiency",
+      "terms": [
+        "isentropic stage efficiency",
+        "stage isentropic efficiency"
+      ],
+      "not": [],
+      "tool": "machine-stages",
+      "toolLabel": "Stages",
+      "key": "the-machine-against-its-stage",
+      "title": "The machine against its stage",
+      "linkedFrom": [
+        {
+          "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "glass-column",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "overall-machine-efficiency",
+      "name": "Overall efficiency of a machine",
+      "terms": [
+        "overall isentropic efficiency",
+        "overall efficiency of a machine",
+        "overall efficiency of a compressor",
+        "overall efficiency of a turbine"
+      ],
+      "not": [],
+      "tool": "machine-stages",
+      "toolLabel": "Stages",
+      "key": "the-machine-against-its-stage",
+      "title": "The machine against its stage",
+      "linkedFrom": []
+    },
+    {
+      "id": "intercooling",
+      "name": "Intercooling",
+      "terms": [
+        "intercooling",
+        "intercooled",
+        "intercooler"
+      ],
+      "not": [],
+      "tool": "machine-stages",
+      "toolLabel": "Stages",
+      "key": "where-the-work-of-the-compressor-goes",
+      "title": "Where the work of the compressor goes",
+      "linkedFrom": [
+        {
+          "tool": "compression",
+          "marks": 1
+        },
+        {
+          "tool": "compressor-choice",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "interstage-pressure",
+      "name": "Interstage pressure",
+      "terms": [
+        "interstage pressure"
+      ],
+      "not": [],
+      "tool": "machine-stages",
+      "toolLabel": "Stages",
+      "key": "the-best-pressure-between-two-stages",
+      "title": "The best pressure between two stages",
+      "linkedFrom": []
+    },
+    {
+      "id": "economiser",
+      "name": "Economiser",
+      "terms": [
+        "economiser",
+        "economizer"
+      ],
+      "not": [],
+      "tool": "steam-cycle-equipment",
+      "toolLabel": "Boiler, condenser, deaerator",
+      "key": "the-three-sections-of-a-boiler",
+      "title": "The three sections of a boiler",
+      "linkedFrom": []
+    },
+    {
+      "id": "evaporator-section",
+      "name": "Evaporator section",
+      "terms": [
+        "evaporator section",
+        "boiling section"
+      ],
+      "not": [],
+      "tool": "steam-cycle-equipment",
+      "toolLabel": "Boiler, condenser, deaerator",
+      "key": "the-three-sections-of-a-boiler",
+      "title": "The three sections of a boiler",
+      "linkedFrom": []
+    },
+    {
+      "id": "superheater",
+      "name": "Superheater",
+      "terms": [
+        "superheater"
+      ],
+      "not": [],
+      "tool": "steam-cycle-equipment",
+      "toolLabel": "Boiler, condenser, deaerator",
+      "key": "the-three-sections-of-a-boiler",
+      "title": "The three sections of a boiler",
+      "linkedFrom": []
+    },
+    {
+      "id": "surface-condenser",
+      "name": "Surface condenser",
+      "terms": [
+        "surface condenser"
+      ],
+      "not": [],
+      "tool": "steam-cycle-equipment",
+      "toolLabel": "Boiler, condenser, deaerator",
+      "key": "the-surface-condenser-and-its-three-resistances",
+      "title": "The surface condenser and its three resistances",
+      "linkedFrom": []
+    },
+    {
+      "id": "air-blanketing",
+      "name": "Air blanketing",
+      "terms": [
+        "air blanketing"
+      ],
+      "not": [],
+      "tool": "steam-cycle-equipment",
+      "toolLabel": "Boiler, condenser, deaerator",
+      "key": "air-in-the-steam-and-the-air-cooling-zone",
+      "title": "Air in the steam and the air-cooling zone",
+      "linkedFrom": []
+    },
+    {
+      "id": "hotwell",
+      "name": "Hotwell",
+      "terms": [
+        "hotwell"
+      ],
+      "not": [],
+      "tool": "steam-cycle-equipment",
+      "toolLabel": "Boiler, condenser, deaerator",
+      "key": "the-oxygen-the-condensate-takes-with-it",
+      "title": "The oxygen the condensate takes with it",
+      "linkedFrom": []
+    },
+    {
+      "id": "deaerator",
+      "name": "Deaerator",
+      "terms": [
+        "deaerator",
+        "deaeration"
+      ],
+      "not": [],
+      "tool": "steam-cycle-equipment",
+      "toolLabel": "Boiler, condenser, deaerator",
+      "key": "why-oxygen-must-leave-and-henry-s-law-in-the-deaerator",
+      "title": "Why oxygen must leave, and Henry's law in the deaerator",
+      "linkedFrom": [
+        {
+          "tool": "utilities-heat-quality",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "deaerator-vent",
+      "name": "Deaerator vent",
+      "terms": [
+        "deaerator vent"
+      ],
+      "not": [],
+      "tool": "steam-cycle-equipment",
+      "toolLabel": "Boiler, condenser, deaerator",
+      "key": "the-flash-and-the-vent-what-the-vent-buys",
+      "title": "The flash and the vent: what the vent buys",
+      "linkedFrom": []
+    },
+    {
+      "id": "fixed-load-operation",
+      "name": "Fixed-load operation",
+      "terms": [
+        "fixed-load operation",
+        "fixed-load operations",
+        "fixed contaminant load"
+      ],
+      "not": [],
+      "tool": "water-network",
+      "toolLabel": "Fresh water and reuse",
+      "key": "a-water-using-operation-with-a-fixed-load",
+      "title": "A water-using operation with a fixed load",
+      "linkedFrom": []
+    },
+    {
+      "id": "water-pinch",
+      "name": "Water pinch",
+      "terms": [
+        "water pinch",
+        "freshwater target",
+        "fresh-water target",
+        "limiting composite"
+      ],
+      "not": [],
+      "tool": "water-network",
+      "toolLabel": "Fresh water and reuse",
+      "key": "the-least-fresh-water-concentration-intervals-and-the-pinch",
+      "title": "The least fresh water: concentration intervals and the pinch",
+      "linkedFrom": []
+    },
+    {
+      "id": "pooling-problem",
+      "name": "Pooling problem",
+      "terms": [
+        "pooling problem",
+        "pooling problems"
+      ],
+      "not": [
+        "pooling of samples"
+      ],
+      "tool": "global-optimisation",
+      "toolLabel": "Local optima and a bound",
+      "key": "why-a-blend-has-several-local-optima",
+      "title": "Why a blend has several local optima",
+      "linkedFrom": [
+        {
+          "tool": "water-network",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "bilinear-term",
+      "name": "Bilinear term",
+      "terms": [
+        "bilinear term",
+        "bilinear terms",
+        "bilinear constraint",
+        "bilinear constraints"
+      ],
+      "not": [],
+      "tool": "global-optimisation",
+      "toolLabel": "Local optima and a bound",
+      "key": "why-a-blend-has-several-local-optima",
+      "title": "Why a blend has several local optima",
+      "linkedFrom": [
+        {
+          "tool": "water-network",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "multi-start",
+      "name": "Multi-start",
+      "terms": [
+        "multi-start",
+        "multi start",
+        "multiple starts"
+      ],
+      "not": [],
+      "tool": "global-optimisation",
+      "toolLabel": "Local optima and a bound",
+      "key": "starts-that-stop-and-the-best-of-the-runs-that-converge",
+      "title": "Starts that stop, and the best of the runs that converge",
+      "linkedFrom": []
+    },
+    {
+      "id": "mccormick-envelope",
+      "name": "McCormick envelope",
+      "terms": [
+        "McCormick envelope",
+        "McCormick envelopes",
+        "McCormick relaxation",
+        "McCormick inequalities"
+      ],
+      "not": [],
+      "tool": "global-optimisation",
+      "toolLabel": "Local optima and a bound",
+      "key": "the-envelope-of-one-product",
+      "title": "The envelope of one product",
+      "linkedFrom": []
+    },
+    {
+      "id": "convex-relaxation",
+      "name": "Convex relaxation",
+      "terms": [
+        "convex relaxation",
+        "convex relaxations"
+      ],
+      "not": [
+        "continuous relaxation"
+      ],
+      "tool": "global-optimisation",
+      "toolLabel": "Local optima and a bound",
+      "key": "the-envelope-of-one-product",
+      "title": "The envelope of one product",
+      "linkedFrom": []
+    },
+    {
+      "id": "optimality-gap",
+      "name": "Optimality gap",
+      "terms": [
+        "optimality gap",
+        "gap between the bounds",
+        "upper bound and lower bound"
+      ],
+      "not": [],
+      "tool": "global-optimisation",
+      "toolLabel": "Local optima and a bound",
+      "key": "the-relaxation-of-the-whole-instance-bounds-the-profit-from-above",
+      "title": "The relaxation of the whole instance bounds the profit from above",
+      "linkedFrom": []
+    },
+    {
+      "id": "branch-and-bound",
+      "name": "Branch and bound",
+      "terms": [
+        "branch and bound",
+        "branch-and-bound"
+      ],
+      "not": [],
+      "tool": "global-optimisation",
+      "toolLabel": "Local optima and a bound",
+      "key": "branch-and-bound-on-the-pool-quality",
+      "title": "Branch and bound on the pool quality",
+      "linkedFrom": [
+        {
+          "tool": "optimizers",
           "marks": 1
         }
       ]
@@ -408,6 +764,10 @@
           "marks": 1
         },
         {
+          "tool": "machine-stages",
+          "marks": 1
+        },
+        {
           "tool": "thermo-experiments",
           "marks": 1
         },
@@ -455,6 +815,10 @@
         },
         {
           "tool": "rankine-cycle",
+          "marks": 1
+        },
+        {
+          "tool": "machine-stages",
           "marks": 1
         },
         {
@@ -561,6 +925,10 @@
       "linkedFrom": [
         {
           "tool": "thermodynamic-system",
+          "marks": 1
+        },
+        {
+          "tool": "steam-cycle-equipment",
           "marks": 1
         },
         {
@@ -1389,6 +1757,10 @@
       "title": "Design heuristic",
       "linkedFrom": [
         {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
           "tool": "chemical-competition",
           "marks": 1
         },
@@ -1519,6 +1891,10 @@
       "key": "stream-variables-and-the-basis",
       "title": "Stream variables and the basis",
       "linkedFrom": [
+        {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
         {
           "tool": "column-case-study",
           "marks": 1
@@ -1864,6 +2240,10 @@
           "marks": 1
         },
         {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
           "tool": "phases-in-contact",
           "marks": 1
         },
@@ -1930,6 +2310,58 @@
         },
         {
           "tool": "equations-to-result",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "design-and-rating",
+      "name": "Design mode and rating mode",
+      "terms": [
+        "design mode",
+        "rating mode"
+      ],
+      "not": [],
+      "tool": "stages-to-hardware",
+      "toolLabel": "Hardware",
+      "key": "a-diameter-before-an-efficiency",
+      "title": "A diameter before an efficiency",
+      "linkedFrom": [
+        {
+          "tool": "merkel",
+          "marks": 1
+        },
+        {
+          "tool": "column-design",
+          "marks": 1
+        }
+      ]
+    },
+    {
+      "id": "physical-and-chemical-absorption",
+      "name": "Physical and chemical absorption",
+      "terms": [
+        "physical solvent",
+        "chemical solvent",
+        "physical absorption",
+        "chemical absorption"
+      ],
+      "not": [],
+      "tool": "stages-to-hardware",
+      "toolLabel": "Hardware",
+      "key": "the-absorber-and-its-solvent",
+      "title": "The absorber and its solvent",
+      "linkedFrom": [
+        {
+          "tool": "packing-correlations",
+          "marks": 1
+        },
+        {
+          "tool": "phase-contact",
+          "marks": 1
+        },
+        {
+          "tool": "syngas",
           "marks": 1
         }
       ]
@@ -3072,6 +3504,10 @@
           "marks": 2
         },
         {
+          "tool": "steam-cycle-equipment",
+          "marks": 1
+        },
+        {
           "tool": "heat-pump-cycle",
           "marks": 1
         },
@@ -3427,6 +3863,10 @@
       "key": "latent-heat-and-the-slope-of-the-saturation-line",
       "title": "Latent heat and the slope of the saturation line",
       "linkedFrom": [
+        {
+          "tool": "steam-cycle-equipment",
+          "marks": 1
+        },
         {
           "tool": "heat-pump-cycle",
           "marks": 1
@@ -5046,6 +5486,10 @@
       "title": "A feed, two products and the two numbers asked of them",
       "linkedFrom": [
         {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
           "tool": "choosing-a-model",
           "marks": 1
         },
@@ -5132,6 +5576,14 @@
       "key": "a-feed-two-products-and-the-two-numbers-asked-of-them",
       "title": "A feed, two products and the two numbers asked of them",
       "linkedFrom": [
+        {
+          "tool": "water-network",
+          "marks": 1
+        },
+        {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
         {
           "tool": "column-case-study",
           "marks": 1
@@ -5249,6 +5701,10 @@
           "marks": 1
         },
         {
+          "tool": "stages-to-hardware",
+          "marks": 2
+        },
+        {
           "tool": "choosing-a-model",
           "marks": 1
         },
@@ -5258,6 +5714,10 @@
         },
         {
           "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "glass-column",
           "marks": 1
         },
         {
@@ -6050,6 +6510,10 @@
           "marks": 1
         },
         {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
           "tool": "bjerrum",
           "marks": 1
         },
@@ -6181,6 +6645,10 @@
       "title": "When to stop: tolerance and what \"converged\" says",
       "linkedFrom": [
         {
+          "tool": "global-optimisation",
+          "marks": 1
+        },
+        {
           "tool": "what-is-temperature",
           "marks": 1
         },
@@ -6198,6 +6666,10 @@
         },
         {
           "tool": "process-formulation",
+          "marks": 1
+        },
+        {
+          "tool": "stages-to-hardware",
           "marks": 1
         },
         {
@@ -6628,6 +7100,10 @@
           "marks": 1
         },
         {
+          "tool": "glass-column",
+          "marks": 1
+        },
+        {
           "tool": "fitted-model-limits",
           "marks": 1
         },
@@ -6678,7 +7154,15 @@
       "title": "Minimum number of stages: the Fenske equation",
       "linkedFrom": [
         {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
           "tool": "unit-operation-principle",
+          "marks": 1
+        },
+        {
+          "tool": "glass-column",
           "marks": 1
         },
         {
@@ -6728,6 +7212,10 @@
           "marks": 1
         },
         {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
           "tool": "column-case-study",
           "marks": 1
         },
@@ -6766,6 +7254,10 @@
       "key": "hetp-of-a-packed-bed",
       "title": "HETP of a packed bed",
       "linkedFrom": [
+        {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
         {
           "tool": "column-case-study",
           "marks": 1
@@ -6942,7 +7434,15 @@
           "marks": 1
         },
         {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
           "tool": "column-system",
+          "marks": 1
+        },
+        {
+          "tool": "glass-column",
           "marks": 1
         },
         {
@@ -7084,6 +7584,10 @@
       "title": "Absorption factor and stripping factor",
       "linkedFrom": [
         {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
           "tool": "transfer-unit",
           "marks": 1
         }
@@ -7125,12 +7629,18 @@
         "H_OG",
         "N_OG"
       ],
-      "not": [],
+      "not": [
+        "heat transfer units"
+      ],
       "tool": "transfer-unit",
       "toolLabel": "Height of a packed column: transfer units",
       "key": "differential-balance-and-the-transfer-unit",
       "title": "Differential balance and the transfer unit",
       "linkedFrom": [
+        {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
         {
           "tool": "packing-correlations",
           "marks": 1
@@ -7162,6 +7672,10 @@
       "key": "two-film-model-of-the-interfacial-flux",
       "title": "Two-film model of the interfacial flux",
       "linkedFrom": [
+        {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
         {
           "tool": "packing-correlations",
           "marks": 1
@@ -7296,6 +7810,10 @@
       "title": "Henry's law constants",
       "linkedFrom": [
         {
+          "tool": "steam-cycle-equipment",
+          "marks": 1
+        },
+        {
           "tool": "cold-from-heat",
           "marks": 1
         },
@@ -7359,6 +7877,10 @@
       "title": "Reaction in the liquid film",
       "linkedFrom": [
         {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
           "tool": "one-flux-many-units",
           "marks": 1
         },
@@ -7381,6 +7903,10 @@
       "title": "Reaction in the liquid film",
       "linkedFrom": [
         {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
           "tool": "phase-contact",
           "marks": 1
         }
@@ -7401,6 +7927,10 @@
       "title": "The pinch",
       "linkedFrom": [
         {
+          "tool": "heat-exchanger-network",
+          "marks": 2
+        },
+        {
           "tool": "utilities-heat-quality",
           "marks": 1
         }
@@ -7419,6 +7949,14 @@
       "key": "overall-coefficient-resistances-in-series",
       "title": "Overall coefficient: resistances in series",
       "linkedFrom": [
+        {
+          "tool": "steam-cycle-equipment",
+          "marks": 1
+        },
+        {
+          "tool": "heat-exchanger-network",
+          "marks": 1
+        },
         {
           "tool": "what-is-temperature",
           "marks": 1
@@ -8396,6 +8934,10 @@
       "title": "Temperature dependence of the equilibrium constant",
       "linkedFrom": [
         {
+          "tool": "steam-cycle-equipment",
+          "marks": 1
+        },
+        {
           "tool": "sour-water",
           "marks": 1
         },
@@ -8907,6 +9449,10 @@
       "title": "Tear stream and the fixed-point problem",
       "linkedFrom": [
         {
+          "tool": "stages-to-hardware",
+          "marks": 1
+        },
+        {
           "tool": "recycle-and-purge",
           "marks": 1
         },
@@ -8955,6 +9501,10 @@
         },
         {
           "tool": "sour-water",
+          "marks": 1
+        },
+        {
+          "tool": "stages-to-hardware",
           "marks": 1
         },
         {
@@ -9091,7 +9641,7 @@
     },
     {
       "id": "mixed-integer-program",
-      "name": "mixed-integer nonlinear program",
+      "name": "Mixed-integer nonlinear program",
       "terms": [
         "mixed-integer nonlinear program",
         "mixed-integer nonlinear programme",
@@ -9112,7 +9662,7 @@
     },
     {
       "id": "integer-variable",
-      "name": "integer variable",
+      "name": "Integer variable",
       "terms": [
         "integer variable",
         "integer variables",
@@ -9133,11 +9683,10 @@
     },
     {
       "id": "continuous-relaxation",
-      "name": "continuous relaxation",
+      "name": "Continuous relaxation",
       "terms": [
         "continuous relaxation",
-        "relaxed problem",
-        "relaxed optimum"
+        "relaxed problem"
       ],
       "not": [],
       "tool": "optimizers",
@@ -9148,7 +9697,7 @@
     },
     {
       "id": "integer-enumeration",
-      "name": "exhaustive enumeration",
+      "name": "Exhaustive enumeration",
       "terms": [
         "exhaustive enumeration",
         "integer enumeration"
@@ -9162,7 +9711,7 @@
     },
     {
       "id": "integer-neighbourhood",
-      "name": "integer neighbourhood",
+      "name": "Integer neighbourhood",
       "terms": [
         "integer neighbourhood",
         "integer neighbourhoods",
@@ -9177,7 +9726,7 @@
     },
     {
       "id": "global-optimum",
-      "name": "global optimum",
+      "name": "Global optimum",
       "terms": [
         "global optimum",
         "global minimum",
@@ -9192,7 +9741,7 @@
     },
     {
       "id": "local-optimum",
-      "name": "local optimum",
+      "name": "Local optimum",
       "terms": [
         "local optimum",
         "local minimum",
@@ -9204,6 +9753,14 @@
       "key": "what-the-end-of-a-run-certifies",
       "title": "What the end of a run certifies",
       "linkedFrom": [
+        {
+          "tool": "water-network",
+          "marks": 1
+        },
+        {
+          "tool": "global-optimisation",
+          "marks": 1
+        },
         {
           "tool": "active-set-qp",
           "marks": 1
@@ -9233,6 +9790,14 @@
       "title": "The Lagrangian and the four conditions",
       "linkedFrom": [
         {
+          "tool": "water-network",
+          "marks": 1
+        },
+        {
+          "tool": "global-optimisation",
+          "marks": 1
+        },
+        {
           "tool": "active-set-qp",
           "marks": 1
         },
@@ -9244,7 +9809,7 @@
     },
     {
       "id": "complementary-slackness",
-      "name": "complementary slackness",
+      "name": "Complementary slackness",
       "terms": [
         "complementary slackness",
         "complementarity condition",
@@ -9259,7 +9824,7 @@
     },
     {
       "id": "active-constraint",
-      "name": "active constraint",
+      "name": "Active constraint",
       "terms": [
         "active constraint",
         "active constraints"
@@ -9271,6 +9836,14 @@
       "title": "Complementarity read on a run",
       "linkedFrom": [
         {
+          "tool": "water-network",
+          "marks": 1
+        },
+        {
+          "tool": "global-optimisation",
+          "marks": 1
+        },
+        {
           "tool": "interior-point",
           "marks": 1
         }
@@ -9278,7 +9851,7 @@
     },
     {
       "id": "stationarity-condition",
-      "name": "stationarity condition",
+      "name": "Stationarity condition",
       "terms": [
         "stationarity condition",
         "stationarity conditions"
@@ -10508,6 +11081,10 @@
         {
           "concept": "gibbs-energy",
           "in": "Where the subject divides"
+        },
+        {
+          "concept": "stage-efficiency",
+          "in": "Equilibrium states"
         }
       ]
     },
@@ -10551,6 +11128,125 @@
         {
           "concept": "vapour-quality",
           "in": "The exhaust: quality and moisture"
+        }
+      ]
+    },
+    {
+      "tool": "machine-stages",
+      "label": "Stages",
+      "homes": 5,
+      "marks": [
+        {
+          "concept": "entropy",
+          "in": "The path of the gas on the enthalpy-entropy plane"
+        },
+        {
+          "concept": "entropy-generation",
+          "in": "The path of the gas on the enthalpy-entropy plane"
+        }
+      ]
+    },
+    {
+      "tool": "steam-cycle-equipment",
+      "label": "Boiler, condenser, deaerator",
+      "homes": 8,
+      "marks": [
+        {
+          "concept": "saturation",
+          "in": "The three sections of a boiler"
+        },
+        {
+          "concept": "latent-heat",
+          "in": "The three sections of a boiler"
+        },
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "The surface condenser and its three resistances"
+        },
+        {
+          "concept": "henry-law",
+          "in": "The oxygen the condensate takes with it"
+        },
+        {
+          "concept": "vant-hoff-equation",
+          "in": "The oxygen the condensate takes with it"
+        },
+        {
+          "concept": "exergy",
+          "in": "What is checked in each of the four cases"
+        }
+      ]
+    },
+    {
+      "tool": "water-network",
+      "label": "Fresh water and reuse",
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "kkt-conditions",
+          "in": "A network that reaches the target"
+        },
+        {
+          "concept": "active-constraint",
+          "in": "A network that reaches the target"
+        },
+        {
+          "concept": "bilinear-term",
+          "in": "A network that reaches the target"
+        },
+        {
+          "concept": "pooling-problem",
+          "in": "A network that reaches the target"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "What is proved and what is left out"
+        },
+        {
+          "concept": "recovery",
+          "in": "Reuse only"
+        }
+      ]
+    },
+    {
+      "tool": "global-optimisation",
+      "label": "Local optima and a bound",
+      "homes": 7,
+      "marks": [
+        {
+          "concept": "kkt-conditions",
+          "in": "Two starts, two certified answers"
+        },
+        {
+          "concept": "active-constraint",
+          "in": "Two starts, two certified answers"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Branch and bound on the pool quality"
+        },
+        {
+          "concept": "local-optimum",
+          "in": "What is certified, and by whom"
+        }
+      ]
+    },
+    {
+      "tool": "heat-exchanger-network",
+      "label": "heat-exchanger-network",
+      "homes": 0,
+      "marks": [
+        {
+          "concept": "heat-pinch",
+          "in": "Three numbers a network is judged against"
+        },
+        {
+          "concept": "overall-heat-transfer-coefficient",
+          "in": "The network as a case"
+        },
+        {
+          "concept": "heat-pinch",
+          "in": "The pinch temperature appears more than once in the analysis of a network"
         }
       ]
     },
@@ -11829,6 +12525,93 @@
       ]
     },
     {
+      "tool": "stages-to-hardware",
+      "label": "Hardware",
+      "homes": 2,
+      "marks": [
+        {
+          "concept": "tear-stream",
+          "in": "Unit by unit, and all stages at once"
+        },
+        {
+          "concept": "newton-method",
+          "in": "Unit by unit, and all stages at once"
+        },
+        {
+          "concept": "jacobian",
+          "in": "Unit by unit, and all stages at once"
+        },
+        {
+          "concept": "degrees-of-freedom",
+          "in": "What the stage model asks for, and what it never asks"
+        },
+        {
+          "concept": "stream-specification",
+          "in": "What the stage model asks for, and what it never asks"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "What the stage model asks for, and what it never asks"
+        },
+        {
+          "concept": "fenske-equation",
+          "in": "A stage count before any stage is solved"
+        },
+        {
+          "concept": "composition-pinch",
+          "in": "A stage count before any stage is solved"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "A stage count before any stage is solved"
+        },
+        {
+          "concept": "purity",
+          "in": "A stage count before any stage is solved"
+        },
+        {
+          "concept": "hetp",
+          "in": "Packing instead of trays: a height and a diameter"
+        },
+        {
+          "concept": "transfer-unit",
+          "in": "Packing instead of trays: a height and a diameter"
+        },
+        {
+          "concept": "convergence-criterion",
+          "in": "Meeting a target: let the engine vary one number"
+        },
+        {
+          "concept": "hatta-number",
+          "in": "Fast reaction or slow: area or liquid volume"
+        },
+        {
+          "concept": "enhancement-factor",
+          "in": "Fast reaction or slow: area or liquid volume"
+        },
+        {
+          "concept": "recovery",
+          "in": "The absorber and its solvent"
+        },
+        {
+          "concept": "absorption-factor",
+          "in": "The absorber and its solvent"
+        },
+        {
+          "concept": "operating-line",
+          "in": "Why a catalogue height of a stage is not a constant"
+        },
+        {
+          "concept": "two-film-model",
+          "in": "Which film holds the resistance"
+        },
+        {
+          "concept": "design-heuristic",
+          "in": "What the two tables of rules rest on"
+        }
+      ]
+    },
+    {
       "tool": "chemical-competition",
       "label": "Competition",
       "homes": 15,
@@ -12610,6 +13393,10 @@
           "in": "Two models on one bed"
         },
         {
+          "concept": "physical-and-chemical-absorption",
+          "in": "Effective area against two laboratories"
+        },
+        {
           "concept": "average-absolute-deviation",
           "in": "Effective area against two laboratories"
         },
@@ -12987,6 +13774,26 @@
         {
           "concept": "steady-state",
           "in": "A steady state, animated"
+        },
+        {
+          "concept": "operating-line",
+          "in": "Total reflux: the efficiency of the plates"
+        },
+        {
+          "concept": "equilibrium-stage",
+          "in": "Total reflux: the efficiency of the plates"
+        },
+        {
+          "concept": "fenske-equation",
+          "in": "Total reflux: the efficiency of the plates"
+        },
+        {
+          "concept": "relative-volatility",
+          "in": "Total reflux: the efficiency of the plates"
+        },
+        {
+          "concept": "stage-efficiency",
+          "in": "Total reflux: the efficiency of the plates"
         }
       ]
     },
@@ -13824,6 +14631,10 @@
           "in": "Minimum solvent ratio"
         },
         {
+          "concept": "physical-and-chemical-absorption",
+          "in": "Variants and the chapters that treat them"
+        },
+        {
           "concept": "enhancement-factor",
           "in": "Variants and the chapters that treat them"
         },
@@ -14177,6 +14988,10 @@
         {
           "concept": "speciation",
           "in": "The pH of pure water"
+        },
+        {
+          "concept": "deaerator",
+          "in": "The pH of pure water"
         }
       ]
     },
@@ -14311,6 +15126,10 @@
       "marks": [
         {
           "concept": "logarithmic-scale",
+          "in": "Compression path"
+        },
+        {
+          "concept": "intercooling",
           "in": "Compression path"
         },
         {
@@ -14456,6 +15275,10 @@
         {
           "concept": "compressibility-factor",
           "in": "Duty: inlet volume flow, pressure ratio and head"
+        },
+        {
+          "concept": "intercooling",
+          "in": "Number of sections and discharge temperature"
         },
         {
           "concept": "throttling",
@@ -14793,6 +15616,10 @@
           "in": "The Merkel diagram"
         },
         {
+          "concept": "design-and-rating",
+          "in": "The Merkel diagram"
+        },
+        {
           "concept": "wet-bulb-temperature",
           "in": "Wet-bulb temperature of the inlet air"
         },
@@ -15079,6 +15906,10 @@
         {
           "concept": "hetp",
           "in": "Trays or packing"
+        },
+        {
+          "concept": "design-and-rating",
+          "in": "Column diameter from flooding"
         },
         {
           "concept": "corrosion-allowance",
@@ -15739,6 +16570,10 @@
         {
           "concept": "element-balance",
           "in": "Module and the atoms of the feed"
+        },
+        {
+          "concept": "physical-and-chemical-absorption",
+          "in": "Gas cleaning: sulfur, CO2 and the last impurities"
         },
         {
           "concept": "working-capacity",
@@ -16769,6 +17604,10 @@
         {
           "concept": "equilibrium-stage",
           "in": "Why half a tray cannot be simulated"
+        },
+        {
+          "concept": "branch-and-bound",
+          "in": "Searching several integer variables"
         },
         {
           "concept": "kkt-conditions",

@@ -85,7 +85,7 @@ export function GwpCard(): JSX.Element {
             {gwpRows().map((r) => (
               <Table.Tr key={r.id} data-gwp-row={r.fluid}>
                 <Table.Td>{r.iso || r.fluid}</Table.Td><Table.Td>{r.chemicalName}</Table.Td><Table.Td>{r.locator}</Table.Td>
-                <Table.Td style={{ textAlign: "right" }}>{r.gwp100Printed}</Table.Td><Table.Td style={{ textAlign: "right" }}>{r.gwp20Printed ?? "-"}</Table.Td>
+                <Table.Td style={{ textAlign: "right" }}>{(r.gwp100Printed ?? "").replace(",", ".")}</Table.Td><Table.Td style={{ textAlign: "right" }}>{(r.gwp20Printed ?? "-").replace(",", ".")}</Table.Td>
                 <Table.Td>{r.basis}</Table.Td>
                 <Table.Td style={{ textAlign: "right" }}>{r.gwp100! > 0 ? sig3(quotaKgPerTonne(r.fluid!)) : "-"}</Table.Td>
                 {ths.map((t) => <Table.Td key={t}>{r.gwp100! < t ? "yes" : "no"}</Table.Td>)}

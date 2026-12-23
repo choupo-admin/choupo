@@ -33,6 +33,7 @@ import { Box, Group, Loader, SegmentedControl, Slider, Stack, Table, Text } from
 import { OriginMark } from "../origin.js";
 import type { EngineRun } from "../originKinds.js";
 import { useMethodRun } from "../../../case/methodRun.js";
+import { listGrip } from "../../glassLab/grips.js";
 import { ApparatusFrame, BalanceStrip, PredictField, type BalanceLine } from "./ExperimentFrame.js";
 import {
   GASES, GAS_NAME, INVERSION_BAR, INVERSION_T, P_OUT_BAR, THROTTLE_BAR, THROTTLE_WITNESS, T_UP,
@@ -130,6 +131,7 @@ export function ThrottleBench({ preset, initialGas = "N2", initialIndex = 4 }: {
   const run: EngineRun = { mode: "live", case: THROTTLE_WITNESS, busy: live.busy, runKey: live.runKey };
   const bars = THROTTLE_BAR[gas];
   const i = Math.min(index, bars.length - 1);
+  const grips = useMemo(() => [listGrip("pressure", "upstream pressure", THROTTLE_BAR[gas].map((b) => `${b} bar`), { kind: "slide", from: [-0.36, 0.05, 0.07], to: [-0.08, 0.05, 0.07] }, "below")], [gas]);
   const rows = src ? bars.map((b) => valveRow(src, gas, b)).filter((r): r is ValveRow => r !== null) : [];
   const row = rows.find((r) => r.bar === bars[i]) ?? null;
   const piston = src ? pistonRow(src, gas) : null;
@@ -142,12 +144,13 @@ export function ThrottleBench({ preset, initialGas = "N2", initialIndex = 4 }: {
     <Stack gap="sm" data-experiment="throttle">
       <Text size="sm">
         A cylinder of gas at {T_UP} K discharges through an insulated valve to {P_OUT_BAR} bar.  Beside it, the same gas
-        between the same two pressures does its expansion work against a piston.  The first slider sets the gas, the
+        between the same two pressures does its expansion work against a piston.  The orange handle under the tube and the second
+        slider both set the upstream pressure.  The first slider sets the gas, the
         second the upstream pressure.
       </Text>
       {row && (
         <Suspense fallback={null}>
-          <Throttle3D state={sceneState(row, piston, P_OUT_BAR)} fallback={null} />
+          <Throttle3D state={sceneState(row, piston, P_OUT_BAR)} fallback={null} grips={{ specs: grips, values: { pressure: i }, onCommit: (_id, v) => setIndex(v) }} />
         </Suspense>
       )}
       {row && (

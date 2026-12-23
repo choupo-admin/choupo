@@ -83,7 +83,7 @@ export function problemSolution(p: EpProblem, runs: Readonly<Record<GypsumState,
     lines: [
       `Set A: ${f4(a)} / ${f4(at3("A"))} = ${(a / at3("A")).toFixed(3)}; ${a > at3("A") ? "the solubility is still rising" : "the solubility has fallen"}.`,
       `Set C: ${f4(c)} / ${f4(at3("C"))} = ${(c / at3("C")).toFixed(3)}; ${c < at3("C") ? "the solubility has fallen after its maximum" : "the solubility is still rising"}.`,
-      `No measurement of gypsum solubility is in the tree (C712), so the page can state which curve has the shape that the attraction counted once gives, not which is closest to a measurement.`,
+      `Choupo carries no measurement of gypsum solubility, so the page can state which curve has the shape that the attraction counted once gives, not which is closest to a measurement.`,
     ],
     error: "Reading the agreement of two curves in pure water as agreement in salt: Davies and set C are close at zero NaCl and far apart from the first salt added.",
   };

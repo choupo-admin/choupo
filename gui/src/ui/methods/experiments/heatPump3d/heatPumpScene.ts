@@ -21,8 +21,10 @@ import type { RunResult } from "../../../../adapters/SolverAdapter.js";
 import {
   COMPRESSOR, CONDENSER, EVAPORATOR, STATES, VALVE, bar, carnot, carnotFraction, condenserZones, cops, energy, evaporatorSuperheatShare,
   exergyLedger, g3, g4, g5, kpi, liquidVolumeShare, state, type StateRow,
+  KNOBS,
 } from "../../heatPumpCycleFacts.js";
-import { clamp01, rangeBanner, tintPosition } from "../sceneKit.js";
+import type { GripSpec } from "../../../glassLab/grips.js";
+import { clamp01, temperatureScale, tintPosition, type TintScale } from "../sceneKit.js";
 
 /** Drawing scales: the thermometers (K, the hottest corner prints 688.9 K) and the two dials (bar, from the measured box). */
 export const HP_SCALES = { T: { lo: 230, hi: 700 }, pLow: 8, pHigh: 40 } as const;
@@ -61,6 +63,18 @@ export function pathPoint(path: readonly P3[], u: number): P3 {
   return path[path.length - 1]!;
 }
 
+/** The five knobs of the chapter as parts of the plant (C1022).  The range, step and unit are the knob's own; the place is a drawing:
+ *  the valve's handwheel sets the superheat (what a thermostatic valve holds), the handle at the condenser's liquid end the subcooling,
+ *  the handles on the two exchangers their saturation temperatures, the one on the compressor its efficiency. */
+const GRIP_PLACES: Record<string, Pick<GripSpec, "part" | "labelAt"> & { label: string }> = {
+  evapT: { label: "evaporating at", part: { kind: "slide", from: [0.06, 0.12, 0.09], to: [0.38, 0.12, 0.09] }, labelAt: "below" },
+  condT: { label: "condensing at", part: { kind: "slide", from: [-0.36, 0.6, 0.09], to: [-0.04, 0.6, 0.09] }, labelAt: "below" },
+  eta: { label: "isentropic efficiency", part: { kind: "slide", from: [0.5, 0.575, 0.12], to: [0.74, 0.575, 0.12] }, labelAt: "above" },
+  superheat: { label: "superheat", part: { kind: "wheel", at: [-0.62, 0.46, 0.05], r: 0.045, turns: 1.5 }, labelAt: "above" },
+  subcool: { label: "subcooling", part: { kind: "slide", from: [-0.7, 0.62, 0.05], to: [-0.7, 0.8, 0.05] }, labelAt: "above" },
+};
+export const HP_GRIPS: readonly GripSpec[] = KNOBS.map((k) => ({ id: k.id, unit: k.unit, min: k.min, max: k.max, step: k.step, ...GRIP_PLACES[k.id]! }));
+
 export type HpSceneState = Record<string, number>;
 export type Organ = "evaporator" | "compressor" | "condenser" | "valve";
 export const ORGANS: readonly Organ[] = ["valve", "evaporator", "compressor", "condenser"];
@@ -69,7 +83,7 @@ export type Phase = "liquid" | "two-phase" | "vapour";
 export const phaseOf = (vf: number): Phase => (vf <= 1e-9 ? "liquid" : vf >= 1 - 1e-9 ? "vapour" : "two-phase");
 
 export const HP_BANNER =
-  "States, duties and work are computed by the engine (a run of the cycle case at 1 kg/s).  The tint is temperature; the phase in each section follows the engine's vapour fraction, the condenser zones follow its duties, the thermometers and dials are its stream rows.  The organs, their sizes, the pipes, the compressor's mechanism, the beads, the speed of the flow and the liquid level drawn in an exchanger slice are a drawing, not to scale.";
+  "States, duties and work are computed by the engine (a run of the cycle case at 1 kg/s): the tint is temperature, the phase follows its vapour fraction, the condenser zones its duties.  The devices, pipes, compressor's mechanism, beads, speed and liquid level are a drawing, not to scale.";
 
 /** The scene state of a cycle run (null while a run is missing). */
 export function sceneState(cycle: RunResult | null | undefined, dome: RunResult | null | undefined): HpSceneState | null {
@@ -140,7 +154,7 @@ export const arrowLabel = (kind: "Qe" | "W" | "Qc", s: HpSceneState): string =>
   `${kind === "W" ? "shaft work" : kind === "Qe" ? "heat in" : "heat out"} ${g4(s[kind]!)} kW`;
 
 export const tintOf = (s: HpSceneState, T: number): number => tintPosition(T, s.tLo!, s.tHi!);
-export const bannerFor = (s: HpSceneState): string => rangeBanner(HP_BANNER, s.tLo!, s.tHi!);
+export const scaleFor = (s: HpSceneState): TintScale => temperatureScale(s.tLo!, s.tHi!);
 
 export interface CardRow { label: string; value: string; origin: "engine" | "page" }
 const row = (label: string, value: string, origin: CardRow["origin"] = "engine"): CardRow => ({ label, value, origin });

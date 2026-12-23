@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2203,
+  "cases": 2204,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 53
@@ -29503,6 +29503,25 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/distillation/totalReflux03_glass_pilot": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "distillationColumn",
+    "total"
+   ],
+   "unitModels": [
+    "AIChE",
+    "totalReflux"
+   ],
+   "thermo": {
+    "formulation": "gammaPhi",
+    "activityModels": [
+     "ideal"
+    ]
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/distillation/trayEfficiency01_yanagi14": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37780,6 +37799,7 @@
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
     "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
+    "tutorials/steady/distillation/totalReflux03_glass_pilot",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
@@ -38586,6 +38606,7 @@
     "tutorials/steady/distillation/stripper02_sour_water_h2s",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
     "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
+    "tutorials/steady/distillation/totalReflux03_glass_pilot",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
@@ -39338,6 +39359,7 @@
     "tutorials/steady/distillation/ratebased06_onda_pall25_c6c7",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
     "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
+    "tutorials/steady/distillation/totalReflux03_glass_pilot",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",
@@ -41988,6 +42010,7 @@
     "tutorials/steady/distillation/shortcut03_c6c7_34kPa",
     "tutorials/steady/distillation/totalReflux01_c6c7_yanagiRun628",
     "tutorials/steady/distillation/totalReflux02_c6c7_yanagiRun625",
+    "tutorials/steady/distillation/totalReflux03_glass_pilot",
     "tutorials/steady/distillation/trayEfficiency01_yanagi14",
     "tutorials/steady/distillation/trayEfficiency02_yanagi08",
     "tutorials/steady/distillation/trayEfficiency03_yanagi14_165kPa",

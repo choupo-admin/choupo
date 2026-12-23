@@ -62,17 +62,19 @@ const NO_OVERRIDES: readonly never[] = [];
 
 const live = (c: string, busy: boolean, key: string): EngineRun => ({ mode: "live", case: c, busy, runKey: key });
 
+/** Who computed a row, in the reader's words. */
+const BY_WORDS: Readonly<Record<string, string>> = { engine: "Choupo", page: "this page", record: "data record" };
 function Row({ what, value, unit, by }: { what: string; value: string; unit: string; by: string }): JSX.Element {
   return (
     <Table.Tr data-number-of={by}>
       <Table.Td>{what}</Table.Td><Table.Td style={{ textAlign: "right" }}>{value}</Table.Td>
-      <Table.Td>{unit}</Table.Td><Table.Td>{by}</Table.Td>
+      <Table.Td>{unit === "-" ? "" : unit}</Table.Td><Table.Td>{BY_WORDS[by] ?? by}</Table.Td>
     </Table.Tr>
   );
 }
 const HEAD = (
   <Table.Thead><Table.Tr>
-    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>computed by</Table.Th>
   </Table.Tr></Table.Thead>
 );
 
@@ -87,7 +89,7 @@ function Frame({ id, title, marks, children }: {
     </Box>
   );
 }
-const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note="the page's arithmetic on engine numbers" />;
+const pageMark = (arithmetic: string): JSX.Element => <OriginMark of="page" arithmetic={arithmetic} note="worked out on this page from the computed values" />;
 
 interface Runs { cycle: RunResult | null; dome: RunResult | null; busy: boolean }
 
@@ -171,7 +173,7 @@ function CarnotCard({ r, busy }: { r: Runs; busy: boolean }): JSX.Element {
       <Row what="Carnot coefficient of cooling" value={g4(b.cooling)} unit="-" by="page" />
       <Row what="Carnot coefficient of heating" value={g4(b.heating)} unit="-" by="page" />
       <Row what="fraction of the Carnot value reached, cooling" value={g3(carnotFraction(r.cycle))} unit="-" by="page" />
-      <Row what="the run stays below the bound (1 yes, 0 no)" value={c.cooling !== null && b.cooling !== null ? (c.cooling < b.cooling ? "1" : "0") : "—"} unit="" by="page" />
+      <Row what="does the run stay below the bound" value={c.cooling !== null && b.cooling !== null ? (c.cooling < b.cooling ? "yes" : "no") : "—"} unit="" by="page" />
     </Frame>
   );
 }
@@ -225,9 +227,9 @@ function KnobPanel({ knobs, onCommit, onReset, busy, err, log, heading = true }:
     <Box p="xs" style={CARD} data-card="knob-panel">
       {heading ? <Title order={5}>The five knobs of the cycle</Title> : <Text fw={600} size="sm">The five knobs of the cycle</Text>}
       <OriginMark of="engine" run={live(HEATPUMP_WITNESS, busy, `knobs:${JSON.stringify(knobs)}`)}
-        note="every release of a slider writes the two temperatures into the properties case, takes its two saturation pressures into the cycle case and solves the cycle again" />
+        note="every release of an orange part of the plant, or of a slider, writes the two temperatures into the properties case, takes its two saturation pressures into the cycle case and solves the cycle again" />
       <OriginMark of="assumption" assumed={<>the range of each knob: the largest box whose thirty-two corners all solve inside the validity of the ammonia equation</>}
-        note="the box is a measurement of the cycle case's README; its corners are held by a test on recorded runs" />
+        note="found by running the thirty-two corners" />
       <Stack gap="xs" mt="xs">
         {KNOBS.map((k) => {
           const v = draft[k.id] ?? knobs[k.id];
@@ -267,10 +269,10 @@ function EnergiesCard({ r, busy }: { r: Runs; busy: boolean }): JSX.Element {
   return (
     <Frame id="specific-energies" title="Example 6. The three lengths of the log P-h diagram"
       marks={<><OriginMark of="engine" run={live(HEATPUMP_WITNESS, busy, "cycle")} note="the duties and the mass flow of the run" />{pageMark("a duty divided by the circulating mass flow")}</>}>
-      <Row what="heat picked up per kilogram, q_e" value={g5(q.qe)} unit="kJ/kg" by="page" />
+      <Row what="heat picked up per kilogram, qe" value={g5(q.qe)} unit="kJ/kg" by="page" />
       <Row what="compressor work per kilogram, w" value={g5(q.w)} unit="kJ/kg" by="page" />
-      <Row what="heat delivered per kilogram, q_c" value={g5(q.qc)} unit="kJ/kg" by="page" />
-      <Row what="q_e + w - q_c" value={g3(q.check)} unit="kJ/kg" by="page" />
+      <Row what="heat delivered per kilogram, qc" value={g5(q.qc)} unit="kJ/kg" by="page" />
+      <Row what="qe + w − qc" value={g3(q.check)} unit="kJ/kg" by="page" />
     </Frame>
   );
 }
@@ -327,7 +329,7 @@ function FluidCard({ runs, busy }: { runs: HeatPumpRuns; busy: boolean }): JSX.E
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="working-fluid">
           <Table.Thead><Table.Tr>
-            <Table.Th>point</Table.Th><Table.Th>T_e / K</Table.Th><Table.Th>P_e / bar</Table.Th><Table.Th>vapour density / (kg/m3)</Table.Th>
+            <Table.Th>point</Table.Th><Table.Th>T<sub>e</sub> / K</Table.Th><Table.Th>P<sub>e</sub> / bar</Table.Th><Table.Th>vapour density / (kg/m3)</Table.Th>
             <Table.Th>capacity / (kJ/m3)</Table.Th><Table.Th>outlet T / K</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -357,7 +359,7 @@ function LiftCard({ runs, busy }: { runs: HeatPumpRuns; busy: boolean }): JSX.El
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="lift">
           <Table.Thead><Table.Tr>
-            <Table.Th>run</Table.Th><Table.Th>T_e / K</Table.Th><Table.Th>T_c / K</Table.Th><Table.Th>lift / K</Table.Th><Table.Th>COP cooling</Table.Th>
+            <Table.Th>run</Table.Th><Table.Th>T<sub>e</sub> / K</Table.Th><Table.Th>T<sub>c</sub> / K</Table.Th><Table.Th>lift / K</Table.Th><Table.Th>COP cooling</Table.Th>
             <Table.Th>Carnot cooling</Table.Th><Table.Th>fraction</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -383,7 +385,7 @@ function SplitterCard(): JSX.Element {
     <Row what={what} value={by === "page" ? g4(value) : g5(value)} unit={unit} by={by} />;
   return (
     <Frame id="splitter" title="Example 17. The butane splitter's loop"
-      marks={<><OriginMark of="engine" run={{ mode: "recorded", case: c44, commit: "the goldens of column44" }} note="golden rows of the case: the coil duty, the compressor work and its temperature lift" />
+      marks={<><OriginMark of="engine" run={{ mode: "recorded", case: c44, commit: "the goldens of column44" }} note="stored results of the case: the coil duty, the compressor work and its temperature lift" />
         {pageMark("the coefficient of performance, by the same function as the cycle above")}</>}>
       {g("reboiler coil duty", coilKW(), "kW", "engine")}
       {g("compressor shaft work", workKW(), "kW", "engine")}
@@ -496,7 +498,7 @@ function LawProblems(): JSX.Element {
   return (
     <Stack gap="sm" data-law-problems="">
       <OriginMark of={["reference", "page"]} note="the rows of Annex IV are quoted; the date is the page's arithmetic on a row's date" />
-      {[...HEATPUMP_FLUID_PROBLEMS, ...HEATPUMP_LAW_PROBLEMS].map((p) => (
+      {[...HEATPUMP_LAW_PROBLEMS, ...HEATPUMP_FLUID_PROBLEMS].map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>
           <Title order={5}>Problem {p.n}. {p.title}</Title>
           <Text size="sm" mt={4} data-problem-statement="">{p.statement}</Text>
@@ -540,6 +542,7 @@ export function heatPumpBlocks(parts: HeatPumpParts, predict?: { a: Prediction; 
 
 export function HeatPumpCycleTool({ runs }: { runs?: HeatPumpRuns } = {}): JSX.Element {
   const [knobs, setKnobs] = useState<KnobValues>(declaredKnobs);
+  const commit = (id: KnobSpec["id"], v: number): void => setKnobs((k) => ({ ...k, [id]: v }));
   const liveRuns = useHeatPumpRuns(knobs);
   const given = runs !== undefined;
   const r = given ? runs : liveRuns.runs;
@@ -556,7 +559,7 @@ export function HeatPumpCycleTool({ runs }: { runs?: HeatPumpRuns } = {}): JSX.E
 
   const knobPanel = (heading: boolean): JSX.Element => (
     <KnobPanel knobs={knobs} busy={busy} err={err} log={given ? null : liveRuns.log} heading={heading}
-      onCommit={(id, v) => setKnobs((k) => ({ ...k, [id]: v }))} onReset={() => setKnobs(declaredKnobs())} />
+      onCommit={commit} onReset={() => setKnobs(declaredKnobs())} />
   );
   const panel = knobPanel(true);
   const doc: LessonDoc = {
@@ -579,7 +582,7 @@ export function HeatPumpCycleTool({ runs }: { runs?: HeatPumpRuns } = {}): JSX.E
       mechanism: <Stack gap="xs">{panel}
         <Text size="xs" c="dimmed" data-knob-scope="">The tables and figures of the chapter follow the knobs; the predictions, the utility, the fluid and the problems use fixed runs.</Text>
         <Box style={{ opacity: stale ? 0.5 : 1 }}><MechanismCard r={run} busy={busy} /></Box></Stack>,
-      devices: <Stack gap="xs"><HeatPumpGlass cycle={run.cycle} dome={run.dome} knobs={knobPanel(false)} busy={busy} schematic={<HeatPumpSchematic run={run.cycle} />} /><HeatPumpSchematic run={run.cycle} /><DevicesCard r={run} busy={busy} /></Stack>,
+      devices: <Stack gap="xs"><HeatPumpGlass cycle={run.cycle} dome={run.dome} knobs={knobPanel(false)} values={knobs} onCommit={commit} err={err} busy={busy} schematic={<HeatPumpSchematic run={run.cycle} />} /><HeatPumpSchematic run={run.cycle} /><DevicesCard r={run} busy={busy} /></Stack>,
       energy: <EnergyCard r={run} busy={busy} />,
       cop: <CopCard r={run} busy={busy} />,
       carnot: <Stack gap="xs"><CarnotCard r={run} busy={busy} /><LiftCard runs={r} busy={busy} /></Stack>,

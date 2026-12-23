@@ -34,6 +34,7 @@ import { Box, Group, Loader, SegmentedControl, Slider, Stack, Table, Text } from
 import { OriginMark } from "../origin.js";
 import type { EngineRun } from "../originKinds.js";
 import { useMethodRun } from "../../../case/methodRun.js";
+import { listGrip } from "../../glassLab/grips.js";
 import { ApparatusFrame, BalanceStrip, PredictField, type BalanceLine } from "./ExperimentFrame.js";
 import { opSourceOf } from "./ThrottleBench.js";
 import {
@@ -121,19 +122,26 @@ export function BoilBench({ preset, initialCharge = 0.5, initialIndex = 1 }: {
   const lens = src ? lensRows(src) : [];
   const i = Math.min(index, Math.max(0, rows.length - 1));
   const row = rows[i] ?? null;
+  const heats = rows.map((r) => STATE_LABEL[r.state]).join("|");
+  const grips = useMemo(() => [
+    listGrip("heat", "heat added", heats.split("|"), { kind: "slide", from: [-0.08, 0.012, 0.1], to: [0.08, 0.012, 0.1] }, "right"),
+    listGrip("charge", "benzene in the charge", BOIL_CHARGES.map(String), { kind: "slide", from: [0.13, 0.12, 0], to: [0.13, 0.24, 0] }, "right"),
+  ], [heats]);
   const bub = rows.find((r) => r.state === "bub") ?? null, dew = rows.find((r) => r.state === "dew") ?? null;
   const pred = bub ? boilPrediction(z, bub) : null;
 
   return (
     <Stack gap="sm" data-experiment="boil">
       <Text size="sm">
-        One mole of benzene and toluene is held under a piston at {BOIL_P_PA} Pa and heated.  The first slider sets the
+        One mole of benzene and toluene is held under a piston at {BOIL_P_PA} Pa and heated.  The orange handle on the hot plate adds heat, the one
+        beside the cylinder changes the charge; the sliders below do the same.  The first slider sets the
         charge, the second the heat added, stepping through the engine's states from the liquid below its boiling range
         to the vapour above it.
       </Text>
       {row && (
         <Suspense fallback={null}>
-          <Boil3D state={sceneState(row)} fallback={null} />
+          <Boil3D state={sceneState(row)} fallback={null} grips={{ specs: grips, values: { heat: i, charge: BOIL_CHARGES.findIndex((c) => c === z) },
+            onCommit: (id, v) => { if (id === "heat") setIndex(v); else setZ(BOIL_CHARGES[v]!); } }} />
         </Suspense>
       )}
       {row && lens.length > 0 && (

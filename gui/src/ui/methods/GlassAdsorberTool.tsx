@@ -44,6 +44,7 @@ import { glassProblemSolutions } from "./glassBedProblems.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import { createLabSound } from "../glassLab/labSound.js";
+import type { GripSpec } from "../glassLab/grips.js";
 import { BLIP_PITCH, createBedSoundController, type BedSoundController, type BlipTarget } from "./glassBedSound.js";
 import type { EngineRun } from "./originKinds.js";
 import {
@@ -301,6 +302,13 @@ function useBedSound(cursor: number, targets: BlipTarget[], reduced: boolean, u_
   return { on, toggle };
 }
 
+/** The two feed knobs in the scene: the flow beside its rotameter, the CO2 to the left of the column. */
+const FEED_PLACES: Record<string, Pick<GripSpec, "part" | "labelAt" | "label">> = {
+  u: { label: "velocity", part: { kind: "slide", from: [0.46, 0.52, 0.02], to: [0.46, 0.8, 0.02] }, labelAt: "above" },
+  yCO2: { label: "CO2 in the feed", part: { kind: "slide", from: [-0.16, 0.66, 0.02], to: [-0.16, 0.88, 0.02] }, labelAt: "left" },
+};
+const FEED_GRIPS: readonly GripSpec[] = GLASS_FEED_KNOBS.map((k) => ({ id: k.id, unit: k.unit === "1" ? "" : k.unit, min: k.min, max: k.max, step: k.step, ...FEED_PLACES[k.id]! }));
+
 export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, problemRuns }: {
   result?: RunResult | null; initial?: PackingId;
   /** injected runs of the comparison (a test or a recorded picture); omitted = the live engine */
@@ -358,7 +366,8 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
       </Text>
       {model.run
         ? <>
-            <GlassBed3D run={model.run} height={560} cursor_s={clock.cursor} />
+            <GlassBed3D run={model.run} height={560} cursor_s={clock.cursor}
+              grips={{ specs: FEED_GRIPS, values: { u: feed.u_m_s, yCO2: feed.yCO2 }, onCommit: (id, x) => setKnobs((s) => ({ ...s, [id]: x })) }} />
             <TimeBar clock={clock} end={end} reducedMotion={!!reduced} />
             <Group gap="xs" data-testid="sound-bar">
               <Button size="compact-xs" variant={sound.on ? "filled" : "default"} onClick={sound.toggle} aria-pressed={sound.on}

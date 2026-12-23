@@ -59,7 +59,7 @@ import { describe, expect, it } from "vitest";
 
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { ORIGIN_KINDS, ORIGIN_MEANING, type OriginKind } from "../src/ui/methods/originKinds.js";
-import { caveatsOf } from "../src/case/engineCaveats.js";
+import { caveatsOf, foldCaveats } from "../src/case/engineCaveats.js";
 import type { RunResult } from "../src/adapters/SolverAdapter.js";
 
 const read = (rel: string): string =>
@@ -178,6 +178,14 @@ describe("every EduTool declares where its numbers come from", () => {
 
   it("(f) the tool frame draws the legend from the active tool's declaration", () => {
     expect(code(WORKSPACE)).toMatch(/<OriginLegend\s+origins=\{active\.origins\}/);
+  });
+
+  it("(g) one sentence raised at several temperatures is one caveat, with its temperatures", () => {
+    const c = (t: string, tail = "x") => ({ category: "validity", locus: "component 'NH3'", message: `asked at T = ${t} K, ${tail}` });
+    const f = foldCaveats([c("475.6"), c("410.7"), c("410.7"), c("475.6", "y")]);
+    expect(f.length).toBe(2);
+    expect(f[0]!.at).toEqual([410.7, 475.6]);
+    expect(f[1]!.at).toEqual([]);
   });
 
   it("(g) the frame draws the engine's own caveats, and every run hook publishes them", () => {

@@ -14,6 +14,7 @@ import type * as T from "three";
 import { GlassLabView } from "../../../glassLab/GlassLabView.js";
 import type { Kit, KitScene } from "../../../glassLab/mountGlassLab.js";
 import type { RoomOptions } from "../../../glassLab/room.js";
+import type { GripSet } from "../../../glassLab/grips.js";
 import type { ViewMode } from "../../../glassLab/modes.js";
 import type { TierName } from "../../../glassLab/quality.js";
 import {
@@ -139,6 +140,8 @@ export function buildTank(kit: Kit): KitScene<TankSceneState> {
 export interface Tank3DProps {
   state: TankSceneState;
   fallback: ReactNode;
+  /** the parts the reader operates */
+  grips?: GripSet;
   height?: number;
   mode?: ViewMode;
   tier?: TierName;
@@ -155,7 +158,7 @@ export default function Tank3D(p: Tank3DProps) {
   );
   return (
     <GlassLabView build={build} state={p.state} room={TANK_ROOM} soundMap={SILENT} camera={TANK_CAMERA} light={TANK_LIGHT}
-      fallback={p.fallback} height={p.height ?? 520} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
+      fallback={p.fallback} grips={p.grips} height={p.height ?? 520} mode={p.mode} tier={p.tier} frozenTime={p.frozenTime}
       legend={card} banner={<Text size="xs" c="dimmed">{BANNER}</Text>} />
   );
 }

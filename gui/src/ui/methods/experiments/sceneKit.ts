@@ -26,6 +26,15 @@ export function lightness(c: readonly [number, number, number]): number {
 }
 /** The ramp position of a temperature over the range of the run shown. */
 export const tintPosition = (T: number, lo: number, hi: number): number => rampPosition(T, lo, hi);
-/** A banner with the range the tint is scaled to (the run shown; the thermometers keep their fixed scale). */
-export const rangeBanner = (base: string, lo: number, hi: number): string =>
-  `${base}  Tint scaled to this run's range, ${Number(lo.toPrecision(4))} K to ${Number(hi.toPrecision(4))} K.`;
+/** One colour bar beside a scene: what the tint stands for and the values at its two ends. */
+export interface TintScale { label: string; lo: string; hi: string }
+/** The colour bar of a temperature tint over the range of the run shown. */
+export const temperatureScale = (lo: number, hi: number): TintScale => ({
+  label: "tint: temperature", lo: `${Number(lo.toPrecision(4))} K`, hi: `${Number(hi.toPrecision(4))} K`,
+});
+/** The CSS gradient of the ramp (computed from the one table of stops). */
+export function rampGradient(): string {
+  const hex = (v: number): string => Math.round(v).toString(16).padStart(2, "0");
+  const n = RAMP_STOPS.length - 1;
+  return `linear-gradient(to right, ${RAMP_STOPS.map(([r, g, b], i) => `#${hex(r)}${hex(g)}${hex(b)} ${(100 * i) / n}%`).join(", ")})`;
+}

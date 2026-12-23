@@ -170,8 +170,7 @@ y &= \frac{\bar L}{\bar V}\,x - \frac{B}{\bar V}\,x_B
       { sym: "R", means: "reflux ratio L/D, liquid returned to the column per mole of "
         + "distillate withdrawn" },
       { sym: "x_D", means: "mole fraction of the more volatile component in the distillate" },
-      { sym: "x_B", means: "mole fraction of the more volatile component in the bottoms; the "
-        + "diagram's controls label it x_W" },
+      { sym: "x_B", means: "mole fraction of the more volatile component in the bottoms" },
       { sym: "B", means: "molar flow of bottoms", unit: "mol/s" },
       { sym: "L", means: "liquid molar flow in the rectifying section", unit: "mol/s" },
       { sym: "V", means: "vapour molar flow in the rectifying section", unit: "mol/s" },
@@ -432,8 +431,7 @@ export const MCCABE_LIMITS: readonly { id: string; title: string; body: string }
     body: "The stripping line is strippingLine and the q-line, with its "
       + "vertical case at q = 1, is qLine, both in gui/src/case/mccabeThiele.ts; "
       + "the equilibrium curve itself is a choupoProps run, and the diagram only "
-      + "does the geometry on it.  The diagram's controls call the bottoms "
-      + "composition x_W where this text calls it x_B.",
+      + "does the geometry on it.",
   },
   {
     id: "cmo",

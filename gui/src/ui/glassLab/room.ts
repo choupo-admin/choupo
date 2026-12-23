@@ -17,6 +17,8 @@ export interface RoomOptions {
   benchY: number;
   /** wall height above the bench, m (default 2.6); a tall apparatus raises the room */
   height?: number;
+  /** a light bench top (default: dark epoxy); the EduTools scenes stand their dark steel and tints on it */
+  bench?: "light";
   /** the apparatus the stand holds; omit for no stand */
   stand?: { outerRadius: number; clampYs: number[]; rodTop?: number };
 }
@@ -63,9 +65,10 @@ export function buildRoom(THREE: Three, opt: RoomOptions): Room {
   };
   const benchCanvas = (): T.CanvasTexture => {
     const c = document.createElement("canvas"); c.width = c.height = 512;
-    const g = c.getContext("2d")!; g.fillStyle = css(THREE, 0x4b4e52); g.fillRect(0, 0, 512, 512);
+    const g = c.getContext("2d")!; const light = opt.bench === "light";
+    g.fillStyle = css(THREE, light ? 0xd4d1ca : 0x4b4e52); g.fillRect(0, 0, 512, 512);
     for (let i = 0; i < 9000; i++) {
-      const v = 50 + Math.floor(rnd() * 60);
+      const v = (light ? 180 : 50) + Math.floor(rnd() * 60);
       g.globalAlpha = 0.5; g.fillStyle = css(THREE, (v << 16) | (v << 8) | (v + 3)); g.fillRect(rnd() * 512, rnd() * 512, 1.5, 1.5);
     }
     const t = keep(new THREE.CanvasTexture(c)); t.colorSpace = THREE.SRGBColorSpace;
@@ -88,7 +91,7 @@ export function buildRoom(THREE: Three, opt: RoomOptions): Room {
   add(new THREE.PlaneGeometry(5, wallH), std(0xcfcdc8, 0.9), 0, benchY + wallH / 2, 3).rotation.y = Math.PI;
   add(new THREE.PlaneGeometry(5, 4), plaster(), 0, benchY + wallH, 1.2).rotation.x = Math.PI / 2;
   add(new THREE.PlaneGeometry(5, 4), std(0x6c6a66, 0.8), 0, benchY - 0.9, 1.2).rotation.x = -Math.PI / 2;
-  add(new THREE.BoxGeometry(3.2, 0.04, 1.25), new THREE.MeshStandardMaterial({ map: benchCanvas(), roughness: 0.32 }), 0, benchY - 0.02, 0.2, false, true);
+  add(new THREE.BoxGeometry(opt.bench === "light" ? 4.4 : 3.2, 0.04, 1.25), new THREE.MeshStandardMaterial({ map: benchCanvas(), roughness: 0.32 }), 0, benchY - 0.02, 0.2, false, true);
 
   const lum = (r: number, g: number, b: number) => { const m = new THREE.MeshBasicMaterial({ toneMapped: false }); m.color.setRGB(r, g, b); return m; };
   add(new THREE.PlaneGeometry(1.1, 1.5 * hs), lum(11, 12, 13.5), -2.19, benchY + 0.825 * hs, 0.75, false, false).rotation.y = Math.PI / 2;

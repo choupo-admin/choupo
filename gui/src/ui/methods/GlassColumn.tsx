@@ -236,18 +236,18 @@ export default function GlassColumn({ model, mode: mode0 = "composition", pick: 
           <text x={0} y={44} fontSize={13} fill="currentColor">{legend.label}</text>
         </g>
         <text x={sh.x + sh.w / 2} y={sh.y + sh.h + 14} fontSize={10} textAnchor="middle" fill="currentColor" fillOpacity={0.6}>
-          {model.N - 1} trays numbered 1 to {model.N - 1}, and the reboiler as stage {model.N}: {model.N} equilibrium stages
+          {model.N - 1} trays numbered 1 to {model.N - 1}, and the reboiler as stage {model.N}{model.totalReflux ? "" : `: ${model.N} equilibrium stages`}
         </text>
       </svg>
       <Text size="xs" c="dimmed" data-caption="figure" mt={4}>
         Colour, arrow widths, duties, flood gauges{geo.trays.some((t) => t.backupFraction !== undefined) ? ", downcomer levels" : ""} and the feed tray are the engine&apos;s numbers for this run
-        {feedFlow(model).feedOrigin === "page" ? " (the feed arrow is the page's sum D + B)" : ""}.
+        {!model.totalReflux && feedFlow(model).feedOrigin === "page" ? " (the feed arrow is the page's sum D + B)" : ""}.
         The glass highlight, the bubbles, the exchanger shapes, the pipe runs and the liquid level drawn in the reboiler are decoration.
         {geo.trays.some((t) => t.liquidIsEngine)
           ? " The liquid layer on a tray is the declared weir height plus the engine's weir crest, enlarged four times against the tray spacing."
           : " The liquid layer on a tray is drawn at a constant depth (not the clear-liquid head)."}
-        {" "}A drawn tray is an equilibrium stage.
-        {!model.hasTraffic && " The stage flows L and V are not published by this model, and none is drawn."}
+        {model.totalReflux ? " The trays have the efficiency the engine computed for them." : " A drawn tray is an equilibrium stage."}
+        {!model.hasTraffic && !model.totalReflux && " The stage flows L and V are not published by this model, and none is drawn."}
       </Text>
       <PickCard model={model} pick={pick} />
     </Box>

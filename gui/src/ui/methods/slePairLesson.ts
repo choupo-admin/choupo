@@ -300,7 +300,7 @@ export const SLE_LIMITS: readonly LessonLimit[] = [
       + "about zero show that the form cannot follow the data: cyclohexane, where the acid "
       + "dimerises, shows it." },
   { id: "one-lab", title: "One laboratory",
-    body: "All four solubility series come from one article.  Under DEV.md 4c C300 a pair "
+    body: "All four solubility series come from one article.  By the grading rule of the catalogue, a pair "
       + "fitted to one laboratory's evidence is graded no better than a warning whatever its "
       + "residual (singleLaboratory cap): the held-out residual tests the pair against that "
       + "laboratory's other points, and a second laboratory would test it against another." },

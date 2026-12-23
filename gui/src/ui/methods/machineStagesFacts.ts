@@ -117,7 +117,7 @@ export const OWN_CHAIN = { stages: 4, ratio: 16 } as const;
 export function equalRatioOverrides(
   file: string, pInPa: number, ratio: number, down: boolean, n: number = OWN_CHAIN.stages,
 ): ScalarOverride[] {
-  if (n !== OWN_CHAIN.stages) throw new Error(`a live run has ${OWN_CHAIN.stages} stages; N = ${n} is a recorded row`);
+  if (n !== OWN_CHAIN.stages) throw new Error(`a live run has ${OWN_CHAIN.stages} stages; N = ${n} is one of the computed cases`);
   if (!(ratio > 1)) throw new Error("the overall pressure ratio must exceed 1");
   if (ratio === OWN_CHAIN.ratio) return [];
   const pOut = down ? pInPa / ratio : pInPa * ratio;

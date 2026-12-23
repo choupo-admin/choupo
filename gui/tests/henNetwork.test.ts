@@ -127,9 +127,9 @@ describe("the chapter", () => {
   it("draws every table", () => {
     for (const t of ["targets", "matches", "utilities", "current", "crossMatches", "crossUtilities", "crossCurrent", "problems"]) expect(page()).toContain(`data-card="${t}"`);
   });
-  it("is a planned chapter with the Theory anchor", () => {
+  it("is a live chapter with the Theory anchor", () => {
     const t = METHOD_TOOLS.find((x) => x.id === "heat-exchanger-network")!;
-    expect(t.status).toBe("planned");
+    expect(t.status).toBe("live");
     expect(t.theory).toBe("sec:hen-sequential");
     expect([...t.origins].sort()).toEqual(["engine", "page"]);
   });

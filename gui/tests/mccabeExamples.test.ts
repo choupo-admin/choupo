@@ -41,6 +41,7 @@ vi.mock("../src/ui/plotting/plotly.js", () => ({
     accent: "#26c6da", accent2: "#80deea", warm: "#ffb74d", warm2: "#ff8a65",
     series: ["#26c6da", "#ffb74d", "#aaa", "#bbb", "#ccc", "#ddd"],
   },
+  chromeText: () => "#c9c9c9",
   PLOT_CONFIG: {},
   darkLayout: { font: {}, xaxis: {}, yaxis: {}, legend: {}, margin: {} },
 }));
