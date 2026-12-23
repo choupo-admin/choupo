@@ -1955,7 +1955,7 @@
    "note": "average observed E_mv; the value column14 declares"
   }
  ],
- "shortcutRefusal": "ShortcutColumn: a distributed non-key lies BETWEEN the keys (relative volatility strictly between 1 and alpha_LK = 1.318139): 1Butene (alpha = 1.284750), isoButene (alpha = 1.291429), trans2Butene (alpha = 1.038454).  Underwood's equation then has a pole inside the bracket and needs one root per adjacent alpha pair, which this shortcut does not implement -- use ",
+ "shortcutRefusal": "ShortcutColumn: a distributed non-key lies BETWEEN the keys (relative volatility strictly between 1 and alpha_LK = 1.318139): 1Butene (alpha = 1.284750), isoButene (alpha = 1.291429), trans2Butene (alpha = 1.038454).  Underwood's equation then has a pole inside the bracket and needs one root per adjacent alpha pair, which this shortcut does not implement -- use `model simultaneous;` on a rigorous distillationColumn, or choose the keys adjacent in volatility.",
  "activityModel": "UNIFAC",
  "fugacityModel": "SRK"
 }

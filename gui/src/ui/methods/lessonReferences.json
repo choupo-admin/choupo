@@ -3436,7 +3436,7 @@
         {
           "text": "Yanagi, T.; Sakata, M. (1982). Performance of a commercial scale 14% hole area sieve tray. Ind. Eng. Chem. Process Des. Dev. 21(4), 712–717.",
           "doi": "10.1021/i200019a029",
-          "note": "The measured efficiencies of demonstration 2, as the tree transcribes them (not re-read for this page).",
+          "note": "The measured efficiencies of demonstration 2, as stored in the cases (not re-read for this page).",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/i200019a029: authors Yanagi and Sakata, title, container, volume 21, issue 4, pages 712-717, year 1982 matched (equilibrium-or-rate-based commission); the paper itself was not opened for this page",
@@ -4031,7 +4031,7 @@
         {
           "text": "Baulch, D. L.; Bowman, C. T.; Cobos, C. J.; Cox, R. A.; Just, Th.; Kerr, J. A.; Pilling, M. J.; Stocker, D.; Troe, J.; Tsang, W.; Walker, R. W.; Warnatz, J. (2005). Evaluated Kinetic Data for Combustion Modeling: Supplement II. J. Phys. Chem. Ref. Data 34(3), 757–1397.",
           "doi": "10.1063/1.1748524",
-          "note": "The evaluated source the page names as the next step for the constants: its hydrogen and oxygen data sheets have been read; its carbon data sheets are not yet transcribed.",
+          "note": "The evaluated source for the constants: its hydrogen and oxygen data sheets have been read; its carbon data sheets have not been used.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1063/1.1748524: title, container, volume, issue, pages and year matched, and the authors listed (Baulch, Bowman, Cobos, Cox, Just, Kerr ... Warnatz); the hydrogen and oxygen sheets were read for docs/reviews/2026-11-21-kinetics-seed/",
@@ -4278,7 +4278,7 @@
         {
           "text": "Levy, S. G.; Van Dongen, D. B.; Doherty, M. F. (1985). Design and synthesis of homogeneous azeotropic distillations. 2. Minimum reflux calculations for nonideal and azeotropic columns. Industrial & Engineering Chemistry Fundamentals 24(4), 463–474.",
           "doi": "10.1021/i100020a011",
-          "note": "The pinch-point minimum reflux of a non-ideal column, including past an azeotrope: the calculation the page names as the engine's next step.",
+          "note": "The pinch-point minimum reflux of a non-ideal column, including past an azeotrope: a calculation the engine does not have.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/i100020a011: authors (Levy, Van Dongen, Doherty), title, container, volume 24, pages 463-474 and year 1985 matched (column-design EduTool)",
@@ -4912,7 +4912,7 @@
         {
           "text": "Levy, S. G.; Van Dongen, D. B.; Doherty, M. F. (1985). Design and synthesis of homogeneous azeotropic distillations. 2. Minimum reflux calculations for nonideal and azeotropic columns. Industrial & Engineering Chemistry Fundamentals 24(4), 463–474.",
           "doi": "10.1021/i100020a011",
-          "note": "The pinch-point minimum reflux of a non-ideal column, including past an azeotrope: the calculation the page names as the engine's next step.",
+          "note": "The pinch-point minimum reflux of a non-ideal column, including past an azeotrope: a calculation the engine does not have.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/i100020a011: authors (Levy, Van Dongen, Doherty), title, container, volume 24, pages 463-474 and year 1985 matched (column-design EduTool)",

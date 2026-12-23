@@ -72,7 +72,7 @@ function NumberCard({ n, title, extra }: { n: number; title: string; extra?: Rea
 const stopSentence = (
   <Box mt="xs" data-sentence="">
     <Text size="xs" c="dimmed">The engine's own sentence, on the full feed ({CS.shortcutRefused.split("/").pop()}; the run stops, no number is produced):</Text>
-    <Text size="xs" style={{ fontFamily: "monospace" }}>{SHORTCUT_REFUSAL.replace(/\s*-- use\s*$/, " …")}</Text>
+    <Text size="xs" style={{ fontFamily: "monospace" }}>{SHORTCUT_REFUSAL}</Text>
   </Box>
 );
 const models = (
