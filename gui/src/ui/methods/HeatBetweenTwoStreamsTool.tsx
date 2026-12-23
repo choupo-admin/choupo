@@ -213,7 +213,7 @@ export const HEAT_VARIANTS: readonly { id: string; variant: string; differs: str
     treated: "Not an engine unit. Problem 2 treats a controlling gas film" },
   { id: "jacket", variant: "Jacketed and coiled vessels",
     differs: "Contents mixed, at one temperature in space; in a batch that temperature changes with time; the inner coefficient depends on the agitator",
-    treated: "The engine takes the jacket as a duty in the balance of the vessel; no coefficient or area. No chapter of this family" },
+    treated: "The engine takes the jacket in the balance of the vessel, as a declared duty or as a declared product U A with the temperature of the coolant; it computes no film coefficient. No chapter of this family" },
   { id: "fired", variant: "Fired heaters and furnaces",
     differs: "Radiation from flame and hot gas in the radiant section, with a rate in the fourth power of the absolute temperature; convection in the convection section",
     treated: "Not an engine unit; the engine's heater takes the duty. No chapter of this family" },
@@ -390,7 +390,7 @@ const f1 = (v: number): string => v.toFixed(1);
 const f2 = (v: number): string => v.toFixed(2);
 const e3 = (v: number): string => {
   const [m, e] = v.toExponential(2).split("e");
-  return `${m} × 10^${Number(e)}`;
+  return `${m} × 10${String(Number(e)).replace(/[-\d]/g, (c) => c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(c)]!)}`;
 };
 
 /** The worked solution of each problem, as lines; exported so a test reads the numbers. */

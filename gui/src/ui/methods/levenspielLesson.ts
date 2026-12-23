@@ -251,7 +251,7 @@ export const LEVENSPIEL_LIMITS: readonly LessonLimit[] = [
   {
     id: "autocatalytic-example",
     title: "Autocatalytic law of Example 5",
-    body: "Example 5 evaluates a declared rate law of the form of step 5 with a stated product fraction in "
+    body: "Example 5 evaluates a declared rate law of the autocatalytic form above with a stated product fraction in "
       + "the feed.  It is arithmetic on that assumption and not a run of the engine; every bundled case of the chapter is "
       + "first order and its curve rises.",
   },

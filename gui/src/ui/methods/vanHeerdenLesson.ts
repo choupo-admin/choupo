@@ -200,7 +200,7 @@ B &= \frac{E_a\, \Delta T_\mathrm{ad}}{R_\mathrm{g}\, T_\mathrm{in}^2} > \frac{4
     ],
     note: "The chapter case is adiabatic, with the rate law of Furusawa, Nishimura and Miyauchi (1969, Eq. 11), so the "
       + "handles available are the feed temperature, the feed flows and the reactor volume.  The esterification "
-      + "that the other CSTR cases of the corpus run is nearly thermoneutral and has one steady state at every "
+      + "that the other CSTR tutorials run is nearly thermoneutral and has one steady state at every "
       + "setting.  The jacketed case tutorials/steady/reactors/cstr06_jacketed declares thermalMode heatExchange "
       + "with UA and T_coolant and shows a removal line with an exchanger in it.",
   },

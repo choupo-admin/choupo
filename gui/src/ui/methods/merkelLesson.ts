@@ -423,8 +423,8 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
       + "its duty returns warmer water until the tower takes it, and every user of cooling water "
       + "receives warmer water: a condenser has a smaller temperature difference to its cold side, "
       + "so a column's pressure rises or its duty falls, and a refrigeration machine condenses at a "
-      + "higher temperature and takes more work (the cold card of the `utilities-heat-quality` "
-      + "chapter takes the condensing temperature as an input).  In the controls of the diagram, "
+      + "higher temperature and takes more work (the cold card of the chapter on heating and "
+      + "cooling utilities takes the condensing temperature as an input).  In the controls of the diagram, "
       + "\"air in T\" and \"air moisture\" move the engine's wet bulb and the cold water with it.  "
       + "The table is the recorded engine run of the hot day and does "
       + "not change with the controls.",

@@ -243,7 +243,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "that MIC made and used at once would have limited the worst leak to "
       + "what a pipe holds.  The summary also records a route to the same "
       + "insecticide that makes no MIC.  The cooling-failure scenario of the "
-      + "next sections starts from the same physics: a vessel whose cooling "
+      + "first sections starts from the same physics: a vessel whose cooling "
       + "is gone, with reactant inside it.",
   },
   {
@@ -342,7 +342,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "the temperature at which it was held, with the amounts present "
       + "(src/unitOperations/batch/BatchReactor.cpp).  The engine's T_cf is the result of that "
       + "integration, not of the formula above.  The adiabatic rise used "
-      + "here is the engine's own: the batch witness run with the failure at "
+      + "here is the engine's own: the batch case run with the failure at "
       + "t = 0, its heat of reaction taken from the records' formation data "
       + "(the run log prints it as [reaction heat]) and its heat capacities "
       + "from each component record's constant molar Cp.  The estimate's "
@@ -376,7 +376,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "computed at the reactor's pressure, 1.013 bar.  The lowest normal "
       + "boiling point among the components is offered beside it as a cruder "
       + "proxy: a number of the right size, not the boiling point of the "
-      + "reaction mass.  T_D24 is an assumed input (step 8).",
+      + "reaction mass.  T_D24 is an assumed input (section on the test reaction).",
     formula: String.raw`\mathrm{TMR}_\mathrm{ad} \approx \frac{c_p\, R\, T_0^2}{q_0\, E_a}`,
     where: [
       { sym: "\\mathrm{TMR}_\\mathrm{ad}", means: "the adiabatic time to "
@@ -424,11 +424,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "by construction: each boiling point and {@latent-heat|latent heat} follows from "
       + "its own {@vapour-pressure|vapour-pressure} equation, the heat of reaction (-60 kJ per "
       + "mol of B) follows from the records' own formation data and does "
-      + "not change with temperature, and mass is conserved.  An earlier "
-      + "version ran a real esterification, one of whose records priced the "
-      + "liquid on two different vapours and so made the heat of reaction "
-      + "several times too large; a runaway calculation must not run on a "
-      + "known inconsistency.  Five properties of the model bound what the "
+      + "not change with temperature, and mass is conserved.  Five properties of the model bound what the "
       + "runs state.  The reactor has no vapour phase: it is a closed "
       + "liquid, so past the boiling point it goes on heating where a real "
       + "open vessel would boil and a closed one would pressurise; "
@@ -448,7 +444,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
   {
     n: 9,
     title: "Batch reactor: the whole reactant from the start",
-    body: "The batch witness charges the whole reaction, 5 mol of A, 5 mol "
+    body: "The batch case charges the whole reaction, 5 mol of A, 5 mol "
       + "of B and 15 mol of the solvent, at T_p = 330 K and holds it "
       + "there.  The accumulation starts at 1: a cooling failure in the "
       + "first instant releases the whole adiabatic rise, so the batch's "
@@ -465,7 +461,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
   {
     n: 10,
     title: "Semi-batch dosing and the accumulation",
-    body: "The semi-batch witness runs the same reaction with the same "
+    body: "The semi-batch case runs the same reaction with the same "
       + "totals at the same T_p, but only A and the solvent are charged.  "
       + "B is dosed in sixteen portions, one every 15 minutes.  At any "
       + "moment the reactor holds only what it has been given and has not "
@@ -552,7 +548,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       + "depending on the interlock when the total is bounded: a dosing "
       + "vessel, or a batch-wise charge, whose whole content, added to what "
       + "has already accumulated, keeps T_cf below the limits.  Two designs "
-      + "are run: the witness whose tank holds all of B, and the same "
+      + "are run: the case whose tank holds all of B, and the same "
       + "reactor with a day tank that holds a quarter, refilled from "
       + "storage only when it is empty.  One dependence remains: the "
       + "refill is a discrete, deliberate act, taken when the day tank is "
@@ -680,7 +676,7 @@ export const SAFETY_STEPS: readonly LessonStep[] = [
       { sym: "P_{50}", means: "P of the 50 bar loop's converter feed",
         unit: "Pa" },
     ],
-    note: "R is the gas constant (step 6).  The molar flows, temperatures "
+    note: "R is the gas constant.  The molar flows, temperatures "
       + "and pressures are the converter feeds of the two loop runs; Z is "
       + "from a property run at each feed's own state.  The ideal-gas "
       + "estimate (Z = 1) is shown beside it.",
@@ -738,7 +734,7 @@ export const SAFETY_TECH_NOTES: readonly LessonLimit[] = [
       + "(HotEffluent), the Recycle and the ProductNH3 stream of each run; "
       + "the gross margin is the economics pass's grossMargin_RM_UT KPI.  "
       + "Z is from tutorials/props/safety/relief01_ammonia_loop_gas (the "
-      + "overpressure chapter's witness, whose two operations carry each "
+      + "overpressure chapter's case, whose two operations carry each "
       + "loop's converter-feed composition), run by choupoProps with its "
       + "temperatures and pressures rewritten to each feed's own." },
 ];
@@ -751,7 +747,7 @@ export const SAFETY_LIMITS: readonly LessonLimit[] = [
       + "closed one would pressurise.  The engine's temperature there is the "
       + "hypothetical the methodology defines the MTSR on, not a prediction "
       + "of what the vessel does.  Venting a runaway is the subject of the "
-      + "overpressure chapter (Designing for overpressure, Part 5)." },
+      + "overpressure chapter (Designing for overpressure, two-phase venting of a runaway)." },
   { id: "mtt",
     title: "MTT as a bubble point at a sampled instant",
     body: "The bubble point is solved on the reactor case's declared "
@@ -815,8 +811,8 @@ export const SAFETY_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "Each one removes or reduces the hazard itself rather than "
       + "guarding it, so nothing has to keep working for the plant to be "
-      + "safe (step 4).  Bhopal illustrates the contrary: layers that exist "
-      + "on paper protect nobody when they are not working (step 3).",
+      + "safe.  Bhopal illustrates the contrary: layers that exist "
+      + "on paper protect nobody when they are not working.",
   },
   {
     id: "mtsr", steps: [5, 6],
@@ -831,9 +827,8 @@ export const SAFETY_QUIZ: readonly QuizQuestion[] = [
     correct: 2,
     feedback: "From the failure on the vessel is adiabatic, and only what "
       + "has not yet reacted still has heat to give; a fraction left "
-      + "unreacted gives that fraction of the adiabatic rise (step 5).  "
-      + "The result is then compared with the boiling point and T_D24 "
-      + "(step 6).",
+      + "unreacted gives that fraction of the adiabatic rise.  "
+      + "The result is then compared with the boiling point and T_D24.",
   },
   {
     id: "dosing", steps: [9, 10],
@@ -848,10 +843,10 @@ export const SAFETY_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "Dosing is intensification applied to time: the unreacted "
-      + "inventory is small (step 10).  The lever is the dosing rate "
+      + "inventory is small.  The lever is the dosing rate "
       + "against the reaction rate, since dosing faster than the reaction "
       + "consumes turns the vessel back into a batch, whose accumulation "
-      + "starts at 1 (step 9).",
+      + "starts at 1.",
   },
   {
     id: "interlock", steps: [12, 13],
@@ -867,9 +862,9 @@ export const SAFETY_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "The interlock is a system too: without it the pump goes on "
       + "dosing into an adiabatic reactor and the temperature climbs toward "
-      + "the batch's (step 13).  That is not an MTSR but a worse case, and "
+      + "the batch's.  That is not an MTSR but a worse case, and "
       + "the class of a process takes the worst scenario, not the one "
-      + "shown (step 12).",
+      + "shown.",
   },
   {
     id: "classes", steps: [7, 12],
@@ -884,8 +879,8 @@ export const SAFETY_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "The class is a statement about the order of T_p, MTSR, MTT "
-      + "and T_D24 (step 7), and the MTSR slot depends on the failure "
+      + "and T_D24, and the MTSR slot depends on the failure "
       + "instant, so several classes can appear in one batch.  The "
-      + "process takes the maximum (step 12).",
+      + "process takes the maximum.",
   },
 ];

@@ -237,7 +237,7 @@ export const LADDER_STEPS: readonly LessonStep[] = [
       + "named, because the concentration basis of \\(K_c\\) would differ from the one it was written on.  The "
       + "published \\(k\\tau\\), with \\(\\tau = V_R/Q\\), is the product of the forward constant and the "
       + "residence time as numbers; it is dimensionless only for a first-order law, and for the second-order law "
-      + "of this witness it is a number that carries the units of \\(k\\).  The rate constant of the witness is "
+      + "of this case it is a number that carries the units of \\(k\\).  The rate constant of the case is "
       + "illustrative, set so that the explicit march is stable, and fixes how fast the profile approaches its "
       + "ceiling, never where the ceiling is.",
     formula: String.raw`\frac{\mathrm{d}F_i}{\mathrm{d}V} = \nu_i\,r \qquad
@@ -286,8 +286,8 @@ export const LADDER_LIMITS: readonly LessonLimit[] = [
       + "from the case's equation of state (not on the components\' 25 C "
       + "liquid volumes).  The rate constant is the illustrative one of the pfr02 case, chosen so that the "
       + "explicit marching stays stable; it is not a measured catalyst's.  The profile shows the approach to "
-      + "its ceiling; the bed volume at which it arrives is not a design number.  On the recorded measurements "
-      + "of 2026-11-19 the end of the bed meets the equilibrium conversion to better than 1e-6 over the whole "
+      + "its ceiling; the bed volume at which it arrives is not a design number.  In stored runs of "
+      + "the case the end of the bed meets the equilibrium conversion to better than 1e-6 over the whole "
       + "temperature range of the control, so equilibrium is what limits the bed throughout; a shorter bed or a "
       + "less active catalyst would end below it first at the cool end.",
   },

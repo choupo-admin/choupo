@@ -1116,7 +1116,7 @@ export function LevenspielTool(): JSX.Element {
             <Table.Tbody>
               <Table.Tr><Table.Td>least ordinate (X*)</Table.Td><Table.Td>{fmt(minPt.x)}</Table.Td><Table.Td>{fmt(minPt.f)}</Table.Td></Table.Tr>
               <Table.Tr><Table.Td>outlet</Table.Td><Table.Td>{fmt(lastPt.x)}</Table.Td><Table.Td>{fmt(lastPt.f)}</Table.Td></Table.Tr>
-              <Table.Tr><Table.Td>outlet over least</Table.Td><Table.Td>…</Table.Td><Table.Td>{fmt(lastPt.f / minPt.f, 4)}</Table.Td></Table.Tr>
+              <Table.Tr><Table.Td>outlet over least</Table.Td><Table.Td /><Table.Td>{fmt(lastPt.f / minPt.f, 4)}</Table.Td></Table.Tr>
             </Table.Tbody>
           </Table>
         </Table.ScrollContainer>

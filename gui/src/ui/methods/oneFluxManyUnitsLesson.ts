@@ -190,7 +190,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "film, in the vapour film and in the liquid film: the split of the first line of the derivation. With "
       + "B stagnant that expression is the low-flux coefficient divided by the arithmetic mean of y_B, where "
       + "the film model gives the log mean; the two means differ by a term of second order in the composition "
-      + "difference across the film. The engine applies no further high-flux correction.",
+      + "difference across the film. That segment applies no further high-flux correction.",
   },
   {
     n: 4,
@@ -441,7 +441,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "small, so a bulk concentration that is a small fraction of c_I is enough to reverse it. The bench below runs the "
       + "engine's own case, reactiveFilm01_testB, in the browser: its table is the operation's output, its figures are "
       + "the sweep file the case writes, and the single control is the rate constant k′. At the case as shipped the "
-      + "table is the case's test B, whose values the engine's golden file pins. The engine prints the two end "
+      + "table is the case's test B, whose values are stored results of the case. The engine prints the two end "
       + "fluxes and not the concentration profile, so the page draws no profile; the profile follows from the "
       + "equation of the derivation, whose end gradients are those fluxes.",
     derivation: [
@@ -486,7 +486,7 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "with a finite bulk concentration: each of the others is the page's arithmetic on the "
       + "relation printed beside it. Several of the engine's unit operations form a transfer rate as a "
       + "coefficient times a driving force, each with its own driving force and basis; the table lists them "
-      + "with the source file of each. The rate-based packed segment (model rateBased) is the one that "
+      + "with the source file of each. The rate-based packed segment (model rateBased) is one that "
       + "carries the two film coefficients of this chapter. It takes k_G and k_L from the packing correlation "
       + "as velocities in m/s and the effective area a_e in m²/m³ "
       + "(src/unitOperations/distillation/PackingRBF.cpp), multiplies each coefficient by the molar density "
@@ -497,8 +497,8 @@ export const OFMU_STEPS: readonly LessonStep[] = [
       + "films with the interface as an unknown, in equilibrium at the K-values of the interface, so its "
       + "solution needs no overall coefficient and is not restricted to a straight equilibrium line; only its "
       + "limit mode linearises the interface about the bulk liquid with one slope. It has no reaction in the "
-      + "film: the rate-based segment is a binary at total reflux, and the engine's absorbers are {@equilibrium-stage|equilibrium "
-      + "stages} with Henry's law. The other units of the table keep the structure and change the driving "
+      + "film: the rate-based segment is a binary at total reflux, and the units absorber and stripper are {@equilibrium-stage|equilibrium "
+      + "stages}. The unit packedAbsorber solves the two films along the bed. The other units of the table keep the structure and change the driving "
       + "force: numbers of transfer units on a tray, an enthalpy difference in the cooling tower, a pressure "
       + "difference less the osmotic pressure difference across a membrane, a difference of loading in an "
       + "adsorbent particle. The Theory Guide section on the rate-based segment writes its film equations in "

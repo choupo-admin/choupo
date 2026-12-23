@@ -131,7 +131,7 @@ export const T_KNOB: PanelKnob = {
   id: "T", label: "temperature T of every reactor and of the feed",
   min: 550, max: 700, step: 25, unit: "K",
   why: "The shift is exothermic: a higher temperature raises the rate and lowers the equilibrium conversion.  "
-    + "On the gas basis of this witness the bed reaches the equilibrium conversion over the whole range.",
+    + "On the gas basis of this case the bed reaches the equilibrium conversion over the whole range.",
 };
 
 export const DT_KNOB: PanelKnob = {
@@ -162,6 +162,11 @@ function compositionOf(r: RunResult | null, stream: string):
 
 function fmt(v: number | null | undefined, d = 4): string {
   return v === null || v === undefined || !Number.isFinite(v) ? "—" : v.toFixed(d);
+}
+
+/** A difference of two printed numbers: an exact zero prints as 0, not 0.0e+0. */
+function difference(v: number): string {
+  return v === 0 ? "0" : v.toExponential(1);
 }
 
 /** THE DECLARED CONVERSION AGAINST THE EQUILIBRIUM CONVERSION, compared by
@@ -250,12 +255,23 @@ function LadderPlot({ prof, limit, approach, declared }: {
   const Xend = (prof ? prof.X[prof.X.length - 1] : undefined) ?? 0;
   const x = (v: number) => L + (v / Vmax) * (W - L - R);
   const y = (X: number) => T + (1 - X) * (H - T - B);
+  /* The labels at the right end stand at the heights of their lines, moved
+   * apart to one text height where the lines are closer than that. */
+  const ends = [
+    ...(declared === null ? [] : [{ key: "declared", y: y(declared) + 4 }]),
+    ...(limit === null ? [] : [{ key: "equilibrium", y: y(limit) + 4 }]),
+    ...(approach === null ? [] : [{ key: "approach", y: y(approach) + 4 }]),
+    ...(prof === null ? [] : [{ key: "PFR", y: y(Xend) + 4 }]),
+  ].sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; ++i)
+    ends[i]!.y = Math.max(ends[i]!.y, ends[i - 1]!.y + 13);
+  const labelY = (key: string) => ends.find((e) => e.key === key)?.y ?? 0;
   const line = (X: number | null, color: string, dash: string, label: string) =>
     X === null ? null : (
       <g key={label}>
         <line x1={L} x2={W - R} y1={y(X)} y2={y(X)} stroke={color}
           strokeWidth={1.5} strokeDasharray={dash} />
-        <text x={W - R + 6} y={y(X) + 4} fontSize={11} fill={color}>
+        <text x={W - R + 6} y={labelY(label)} fontSize={11} fill={color}>
           {label} {X.toFixed(3)}
         </text>
       </g>
@@ -287,7 +303,7 @@ function LadderPlot({ prof, limit, approach, declared }: {
           points={prof.V.map((v, i) => `${x(v)},${y(prof.X[i] ?? 0)}`).join(" ")} />
       )}
       {prof && (
-        <text x={x(Vmax) + 6} y={y(Xend) + 16}
+        <text x={x(Vmax) + 6} y={labelY("PFR")}
           fontSize={11} fill="var(--mantine-color-blue-6)">PFR</text>
       )}
     </svg>
@@ -476,7 +492,7 @@ export function ReactorLadderTool(): JSX.Element {
         <Text size="sm" data-example-equilibrium="">
           At {T} K the equilibrium reactor publishes K = {fmt(Kl, 4)} after {fmt(itL, 0)} Newton iterations, and
           the conversion {fmt(xLimit, 6)}.  The hand relation of the derivation gives √K = {fmt(sqrtK, 4)} and
-          X_eq = {fmt(xHand, 6)}; the two agree to {Math.abs(xHand - xLimit).toExponential(1)}.  The
+          X_eq = {fmt(xHand, 6)}; the two agree to {difference(Math.abs(xHand - xLimit))}.  The
           conversion falls as T rises because K does.
         </Text>
       ) : WAIT}
@@ -496,7 +512,7 @@ export function ReactorLadderTool(): JSX.Element {
           The Gibbs reactor, given no reaction, returns y_CO2 = {fmt(yG["CO2"], 6)}, y_H2 = {fmt(yG["H2"], 6)},
           y_CO = {fmt(yG["CO"], 6)} and y_H2O = {fmt(yG["water"], 6)}.  The equilibrium reactor gives y_CO2 =
           {" "}{fmt(yL["CO2"], 6)}.  The largest difference of the four mole fractions is
-          {" "}{maxDiff.toExponential(1)}.  The conversion of CO of the Gibbs outlet is {fmt(xGibbs, 6)},
+          {" "}{difference(maxDiff)}.  The conversion of CO of the Gibbs outlet is {fmt(xGibbs, 6)},
           against {fmt(xLimit, 6)} for the equilibrium reactor.
         </Text>
       ) : WAIT}
@@ -550,8 +566,8 @@ export function ReactorLadderTool(): JSX.Element {
       {xPfr !== null && xLimit !== null && prof ? (
         <Text size="sm" data-example-pfr="">
           The bed of V_R = {fmt(VR, 4)} m³ has the residence time τ = {fmt(tau, 2)} s and k τ = {fmt(Da, 4)}
-          (the numerical product of the forward constant and τ).  Its outlet conversion is {fmt(xPfr, 6)}
-          against the equilibrium conversion {fmt(xLimit, 6)}, a difference of {(xLimit - xPfr).toExponential(1)}:
+          {" "}(the numerical product of the forward constant and τ).  Its outlet conversion is {fmt(xPfr, 6)}
+          {" "}against the equilibrium conversion {fmt(xLimit, 6)}, a difference of {difference(xLimit - xPfr)}:
           the profile ends {rateBinds ? "below" : "at"} the equilibrium conversion and never above it.
           {f99 !== null
             ? <>  It reaches 0.99 of its end value at V/V_R = {fmt(f99, 3)}</>

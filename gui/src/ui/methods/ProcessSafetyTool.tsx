@@ -844,11 +844,11 @@ function DosingVesselBench(
 
   return (
     <Example n={7} title="Whole-vessel failure in the two dosing designs">
-      <OriginMark of={["engine", "page", "assumption"]} note="the semi-batch witnesses run in this browser; the accumulation estimate is this chapter's" />
+      <OriginMark of={["engine", "page", "assumption"]} note="the semi-batch cases run in this browser; the accumulation estimate is this chapter's" />
       <Text size="sm" mt={4}>
         The cooling fails and, at the same instant, the whole vessel connected
         to the reactor empties into it.  The first design is the semi-batch
-        witness, whose dosing tank holds all of B; the second is the same
+        case, whose dosing tank holds all of B; the second is the same
         reactor with a day tank that holds a quarter of B and is refilled
         from storage only when it is empty (no refill after a failure).  The
         instants are the ones at which that vessel is fullest: right after
@@ -908,8 +908,8 @@ function DosingVesselBench(
         from each design&apos;s
         normal-operation run.  MTT is the bubble point at {BUBBLE_P_BAR} bar of
         the reactor contents with the vessel&apos;s added, before they react;
-        T_D24 is the assumed {f1(td24)} K.  These are compound scenarios -- a
-        cooling failure and a feed failure -- searched at the instants listed,
+        T_D24 is the assumed {f1(td24)} K.  These are compound scenarios (a
+        cooling failure and a feed failure together), searched at the instants listed,
         not at every instant.
       </Text>
       <Box mt={10} style={{ width: "100%", height: 340 }}>
@@ -1002,7 +1002,7 @@ function LoopComparison({ loops }: { loops: Loops }): JSX.Element {
                 only a partial inventory: the converter gas (193 kg at
                 150 bar, 115 kg at 50 bar) and the separator liquid (4.3 t,
                 23.4 t) from the cases' own declared holds; the pipes, the
-                exchangers and the stored energy are not computed (step 15)
+                exchangers and the stored energy are not computed (section on the inventory of the loop)
               </Table.Td>
             </Table.Tr>
           </Table.Tbody>

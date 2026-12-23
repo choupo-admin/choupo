@@ -60,7 +60,7 @@ describe("merkel chapter, the section on the design wet bulb", () => {
     for (const r of ok) expect(text).not.toContain(r.Q_kW!.toFixed(2));
   });
   it("points at the utilities chapter and at the live controls", () => {
-    expect(s10.note).toContain("utilities-heat-quality");
+    expect(s10.note).toContain("chapter on heating and cooling utilities");
     expect(s10.note).toContain("air in T");
     expect(s10.note).toContain("air moisture");
   });
