@@ -41,7 +41,7 @@ import { Axes, COLD, DIM, FLOW, Frame, HEAT, INK, Key, LOSS, PAPER, Panels, T, T
 import { molesSlope, type TankRow, type TracerFacts } from "./tankResponseFacts.js";
 
 const sig = (n: number) => (v: number | null | undefined): string => (typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(n))) : "\u2014");
-const g3 = sig(3), g4 = sig(4), g6 = sig(6);
+const g3 = sig(3), g4 = sig(4);
 const FLOW_UNIT = 1e-4;                                              // the ordinate of the flows, kmol/s per unit
 
 /** Flows above, contents below on one axis of time; the tank at the left is filled on the scale of the lower ordinate. */
@@ -87,7 +87,7 @@ export function RampFigure({ rows }: { rows: readonly TankRow[] | null }): JSX.E
   const a = rows.find((r) => r.t === 1200), b = rows[rows.length - 1]!;
   return (
     <Frame id="gap-and-ramp" caption={"The outlet set by a pump, engine run.  Above, the two flows: equal until the inlet steps, then apart by a gap that nothing closes, because the pump takes the same flow whatever the tank holds.  "
-      + `Below, the moles held: they rise along a straight line, and its slope${a ? `, ${g6(molesSlope(a, b))} kmol/s,` : ""} is the height of the gap.  The shaded area above and the shaded layer in the tank are the same moles.`}>
+      + `Below, the moles held: they rise along a straight line, and its slope${a ? `, ${g3(molesSlope(a, b))} kmol/s,` : ""} is the height of the gap.  The shaded area above and the shaded layer in the tank are the same moles.`}>
       <OutletPanel rows={rows} outlet="pump" tMax={3000} of="n" />
       <Key items={CURVES} />
     </Frame>
