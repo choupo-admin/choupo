@@ -28658,10 +28658,10 @@ The page takes $T_\mathrm{g}$ (400.3~K) and $T_0$ (308.15~K) from the supply tem
 \paragraph{The pump against the compressor.}  The compressor does $\dot W = \dot m (h_\mathrm{out} - h_\mathrm{in})$ on a vapour; the pump, on the same mass of liquid across the
 same two pressures, does $\dot W = \dot V \Delta P/\eta$ (\file{src/unitOperations/rotating/Pump.cpp}), a work smaller by about the ratio of the two specific volumes.  The ratio of the
 two engine powers is the page's arithmetic.  An absorption machine pumps a solution of several times the refrigerant's mass, so the ratio is the upper end of the saving.
-\paragraph{Absorption: drawn, no number.}  The catalogue holds lithium bromide in water as a Pitzer pair at 25~$^\circ$C without temperature terms
+\paragraph{Absorption: drawn, and one quoted number.}  The catalogue holds lithium bromide in water as a Pitzer pair at 25~$^\circ$C without temperature terms
 (\file{data/standards/parameters/Pitzer/pairs/Li-Br.dat}) and ammonia in water as a Henry constant fitted to the dilute end between 273 and 373~K
-(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37).  A chiller works far outside both, so the chapter draws the machine and shows no heat ratio of one; a
-published value enters only as a quotation of a verified reference.  The requests for the two models are named to the engine session (lithium bromide and water over the range of a chiller;
+(\file{data/standards/parameters/Henry/NH3-water.dat}:18, :37).  A chiller works far outside both, so the chapter draws the machine and computes no heat ratio of one.  The
+ratio it shows, 0.70 for a single-stage machine driven by hot water at 190~$^\circ$F (87.8~$^\circ$C), is a quotation of DOE/EE-1608, Table~2, at the conditions of that document.  The requests for the two models are named to the engine session (lithium bromide and water over the range of a chiller;
 ammonia and water at generator conditions).
 \paragraph{The steam jet.}  The ejector of Section~\ref{sec:laval-nozzle} is a one-dimensional model of a dry perfect gas with assumed efficiencies; its function returns the
 entrainment ratio $\omega$ that reaches the compression ratio of the run.  The heat ratio is the mixed product
