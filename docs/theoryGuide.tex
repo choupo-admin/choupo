@@ -30451,10 +30451,60 @@ formulation by kernel; a package whose set is not the registered one, or
 that switched it off, is refused, and the sentence names the components
 the registered set has and the package lacks (or the switch).
 
-Today the only consumer is the props operation \code{saltSolutionTables}.
-The package's own activity and enthalpy remain the general model's: a
-flowsheet does not yet see the dedicated formulation (the adapter is the
-next step, \file{docs/design/libr-water-patek2006.md} Sec.~6).
+\paragraph{The flowsheet adapter (C776 S3).}\label{sec:dedicated-flowsheet}
+The lookup runs BEFORE the package's route is assembled.  When the route is
+the single-salt electrolyte adapter (\code{electrolyteGammaPhi} with
+\code{activityModel \{ model Pitzer; \}} or \code{eNRTL}), the formulation
+found answers that package's three flowsheet questions and the general
+model is not consulted for them; the run says so on a third
+\code{[dedicated formulation]} line.  With $n_w$ mol of water and $n_s$ mol
+of salt, $x$ the salt's mole fraction and $m$ its molality:
+\begin{align}
+  a_w(T,x) &= \frac{p(T,x)}{p_s(T)}\quad\text{(Eq.~\ref{eq:patek-p}, the paper's own definition)},
+  \qquad y_w P = a_w\,P^{\rm sat}_w(T),
+  \label{eq:dedicated-aw}\\
+  H &= n_w\,h_w(T) + n_s\bigl[\Phi_H(T,m)+B_h\bigr],
+  \label{eq:dedicated-h}\\
+  S &= n_w\,s_w(T) + n_s\bigl[\Phi_S(T,m)+B_s\bigr],
+  \label{eq:dedicated-s}
+\end{align}
+with $h_w$, $s_w$ the ENGINE's liquid water (the same leg a pure-water
+stream takes, so at $n_s=0$ the solution IS the engine's water),
+$\Phi_H$, $\Phi_S$ the formulation's apparent molar quantities and $B_h$,
+$B_s$ the salt's constants on the engine datum
+(Eqs.~\ref{eq:patek-phih}--\ref{eq:patek-bs}).  The salt is
+non-volatile ($K=0$); the vapour is the engine's water vapour, its entropy
+carrying $-R\ln(p/p^\circ)$.  No ideal-mixing term is added to
+Eq.~\ref{eq:dedicated-s}: the formulation's $s(T,x)$ is the whole entropy
+of the solution.  $P^{\rm sat}_w$ is the water record's equation, the same
+as the formulation's $p_s$, so the package's bubble pressure is the paper's
+$p(T,x)$.  The enthalpy enters every balance on the elements datum (the
+salt is on the formation surface); $B_h$ and $B_s$ cancel wherever the salt
+is conserved.  The mean ionic activity coefficient is NOT answered (the
+formulation does not give it): a unit that needs it (a saturation, a
+$K_{sp}$) is refused by name.
+
+\emph{The window.}  The formulation answers over its whole published window
+(273.16--500~K, 0--75\,wt\,\%, above Boryta's crystallisation line,
+Sec.~\ref{sec:patek-libr}) and a state outside it is REFUSED with a sentence
+that names the window and the state; it is never handed to the general
+model.  Table~9 of the paper prints one state above its own window
+($x=0.4$, 76.3\,wt\,\%): the package refuses it.
+
+\emph{Measured} (\file{test/libr\_package\_check.cpp},
+\file{docs/design/libr-water-patek2006.md} Sec.~6.3): the package's bubble
+pressure (the engine's one bubble-pressure home) reproduces Table~9's five
+in-window values within 0.69 of the last printed digit; an isothermal flash
+(\code{libr02\_generator\_preheat}) and an adiabatic mixer
+(\code{libr03\_absorber\_mixer}) close their mass and energy balances on
+the engine's own report, and their duty, outlet temperature and entropy
+generation do not move when $B_h$ is moved by 10~kJ/mol.
+
+\emph{Not yet.}  The isothermal flash's composition loop (successive
+substitution on $\gamma_w$) does not converge a boiling LiBr solution: with
+one volatile and a water activity this steep in $x$ the fixed point
+$x_w \leftarrow P/(\gamma_w(x_w)P^{\rm sat}_w)$ diverges, so a generator that
+boils is not yet a case; the next slice is the flash's, not the package's.
 
 \subsection{Aqueous lithium bromide: the \texttt{PatekLiBr} model}\label{sec:patek-libr}
 
@@ -30464,11 +30514,12 @@ The working pair of an absorption chiller is aqueous LiBr near
 Klomfar\cite{PatekKlomfar2006}: vapour pressure, density, isobaric heat
 capacity, enthalpy and entropy of the solution at vapour--liquid
 equilibrium as EXPLICIT functions of $T$ and the LiBr mole fraction $x$,
-273~K (or the crystallisation line) to 500~K, 0--75\,wt\,\%.  It is a
-PROPS-LEVEL model: it is the dedicated formulation of the set
-$\{$LiBr, water$\}$, found by the engine from a case's components
-(Sec.~\ref{sec:dedicated-formulation}), and the operation
-\code{saltSolutionTables} evaluates it; no flowsheet route uses it yet.  Coefficients, window, crystallisation
+273~K (or the crystallisation line) to 500~K, 0--75\,wt\,\%.  It is the
+dedicated formulation of the set $\{$LiBr, water$\}$, found by the engine
+from a case's components (Sec.~\ref{sec:dedicated-formulation}); the
+operation \code{saltSolutionTables} evaluates it, and a flowsheet package
+of exactly those components answers from it
+(Sec.~\ref{sec:dedicated-flowsheet}).  Coefficients, window, crystallisation
 points and the paper's check values are one record,
 \file{data/standards/parameters/PatekLiBr/LiBr-water.dat}; the reading and
 the measurements below are in \file{docs/design/libr-water-patek2006.md}.

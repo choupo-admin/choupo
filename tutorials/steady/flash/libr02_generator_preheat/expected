@@ -1,0 +1,28 @@
+# platform cpu=13th Gen Intel(R) Core(TM) i7-13620H; arch=x86_64; libc=glibc 2.39; cxx=g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; simd=sse4_1,avx,avx2,fma
+# Reference KPIs (golden master, auto-recorded by runTests --record).
+# units: stream F is kmol/s (canonical SI, as in the result JSON); the run LOG prints kmol/h.
+# kind   name      key         expected        reltol
+stream  liquid                 F                0.00845346978259   1e-4
+stream  liquid                 T                351.15             1e-4
+stream  vapour                 F                0                  1e-4
+stream  vapour                 T                351.15             1e-4
+stream  weak                   F                0.00845346978259   1e-4
+stream  weak                   T                333.15             1e-4
+kpi     generator              F_alpha          0.00845346978259   1e-4
+kpi     generator              F_beta           0                  1e-4
+kpi     generator              F_in             0.00845346978259   1e-4
+kpi     generator              P                7400               1e-4
+kpi     generator              Q                10124.5764849      1e-4
+kpi     generator              Q_kW             10.1245764849      1e-4
+kpi     generator              T                351.15             1e-4
+kpi     generator              V_over_F         0                  1e-4
+kpi     generator              phaseSet         0                  1e-4
+boundary global               H_feeds_kW       -2582.77322312     1e-4
+boundary global               Q_boundary_kW    10.1245764849      1e-4
+boundary global               H_products_kW    -2572.64864663     1e-4
+boundary global               noBoundary       false              exact
+boundary global               residual_denom_kW 10.1245764849      1e-4
+utility generator              heating.steamLP.duty_kW 10.1245764849      1e-4
+utility generator              heating.steamLP.T 351.15             1e-4
+utility generator              heating.steamLP.kg_s 0.00463155374425   1e-4
+utility generator              heating.steamLP.eur_h 0.437381704149     1e-4

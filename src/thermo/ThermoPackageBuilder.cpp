@@ -15,6 +15,7 @@
 #include "thermo/ThermoAnnounce.H"   // [builder] lines: cout (pedagogy), gated at >= 2
 #include "thermo/activityCoefficient/ElectrolyteActivity.H"
 #include "thermo/electrolyte/PitzerSingleSalt.H"
+#include "thermo/electrolyte/PatekLiBr.H"   // the dedicated kernel's salt (C776 S3)
 #include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/equationOfState/EquationOfState.H"
 #include "thermo/equationOfState/CubicMixingRule.H"
@@ -390,7 +391,8 @@ static void refuseUnreadAqueousKeys(const DictPtr& pkg)
 // ---- ELECTROLYTE path: assemble a PitzerSingleSalt directly from the unified
 //      substance records (no readFromDict, no loadSalt, no old catalogue) ----
 static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
-                                     const ChemistrySystem* chem);
+                                     const ChemistrySystem* chem,
+                                     const std::shared_ptr<const DedicatedFormulation>& dedicated);
 
 // C377 (b): defined at the END of the file (no lesson-cited line above moves).
 static void buildOlssonRoute(ElectrolyteAssembly&, const std::string&, const std::string&, const std::string&, const std::string&, double, double, const fs::path&);
@@ -398,7 +400,8 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
                                       const Database& db,
                                       bool isENRTL,
                                       const ChemistrySystem* chem, const std::string& solventName,
-                                      bool isOlsson = false)
+                                      bool isOlsson = false,
+                                      std::shared_ptr<const DedicatedFormulation> dedicated = nullptr)
 {
     // Repo root = parent of the data/ dir (Database::currentRoot() is data/).
     const fs::path repoRoot = fs::path(Database::currentRoot()).parent_path();
@@ -962,6 +965,19 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
                          comps[solventIdx].name(),
                          comps[soluteIdx].MW(), comps[solventIdx].MW(),
                          resolve("data/standards/parameters/OlssonNaOH/NaOH-water.dat"));
+    //  C776 S3: the dedicated formulation of this exact set, found BEFORE
+    //  this route (buildV2), answers a_w and the salt's enthalpy and entropy
+    //  (ElectrolyteActivity, "THE DEDICATED FORMULATION").  The set was exact,
+    //  so its salt IS this package's active salt; said, not assumed.
+    if (dedicated)
+    {
+        if (!dedicated->patekLiBr || dedicated->patekLiBr->salt() != saltName)
+            throw std::runtime_error(dedicated->registration + ": the dedicated formulation "
+                + dedicated->model + " is for the salt '"
+                + (dedicated->patekLiBr ? dedicated->patekLiBr->salt() : std::string("?"))
+                + "', and this package's active salt is '" + saltName + "'.");
+        assembly.dedicated = dedicated;
+    }
 
     // (f) the saturation/dissolution anchor from the salt record's
     //     solidPhases.<phase>.calorimetric block (the legacy
@@ -1025,8 +1041,9 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
     if (thermoAnnounce())
     {
         std::cout << "[builder] VLE world: electrolyte ("
-                  << (isOlsson ? "OlssonNaOH (Pitzer below the handover)"
-                               : (isENRTL ? "eNRTL" : "Pitzer"))
+                  << (dedicated ? dedicated->model + " (the dedicated formulation of this set)"
+                                : (isOlsson ? std::string("OlssonNaOH (Pitzer below the handover)")
+                                            : std::string(isENRTL ? "eNRTL" : "Pitzer")))
                   << " liquid gamma on the molality basis, idealGas vapour phi;"
                      " solvent VLE by Raoult)\n";
         // Capability honesty (no over-promise): the Pitzer adapter here is
@@ -1034,7 +1051,7 @@ static ThermoPackage buildElectrolyte(const std::vector<std::string>& compNames,
         // multi-salt Pitzer/HMW also needs like-charge (theta) and ternary
         // (psi) terms; those are NOT included.  Say so, so the method name is
         // not read as full mixed-electrolyte Pitzer.
-        if (!isENRTL)
+        if (!isENRTL && !dedicated)
             std::cout << "  [capability] Pitzer PAIRWISE-only (binary c-a pairs;"
                          " no like-charge theta / ternary psi) -- not full"
                          " mixed-electrolyte Pitzer/HMW.\n";
@@ -2259,10 +2276,36 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
     //  pairs base.  Written into the holder every component shares once known.
     auto identityHolder = std::make_shared<std::string>(resolvedView::fingerprint(v2));
     recordLaws::PackageTagScope tagScope(identityHolder);
+
+    //  C776 S2/S3: THE DEDICATED FORMULATION of the exact component set.  The
+    //  case chose a general model; a formulation written for exactly these
+    //  components is found here, ONCE, from the set alone (the solution
+    //  tier's file name), announced with its citation and window, BEFORE the
+    //  route is assembled, so the route can take it (the single-salt
+    //  electrolyte adapter does: buildElectrolyte), and held on the package
+    //  for whoever else asks (ThermoPackage::dedicatedFormulation).  One
+    //  mechanism, no per-salt branch.  `dedicatedFormulation off;` switches
+    //  it off.  DedicatedFormulation.H.
+    std::string generalModel;
+    DedicatedFormulationLookup dedicated;
+    {
+        auto eq0 = v2->subDict("equilibrium");
+        generalModel = eq0->lookupWordOrDefault("formulation", "?");
+        if (eq0->found("aqueous"))
+        {
+            const AqueousActivityDeclaration d = readAqueousActivity(eq0->subDict("aqueous"));
+            if (d.declared && !d.ionic.empty()) generalModel = d.ionic;
+        }
+        const std::vector<std::string> names =
+            v2->found("components") ? v2->lookupWordList("components") : std::vector<std::string>{};
+        dedicated = lookupDedicatedFormulation(names, liquidProperty::setDisplayName(names),
+            liquidProperty::setFileName(names),
+            v2->lookupWordOrDefault("dedicatedFormulation", ""), generalModel);
+    }
     ThermoPackage out = [&]
     {
         RecordLawPinScope scope(pins);
-        return buildV2Dispatch(v2, db, chem);
+        return buildV2Dispatch(v2, db, chem, dedicated.found);
     }();
     *identityHolder = out.resolvedIdentity(*identityHolder,
                                            v2->lookupWordOrDefault("binaryPairsBase", ""));
@@ -2273,27 +2316,11 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
 
     auto eq = v2->subDict("equilibrium");
 
-    //  C776 S2: THE DEDICATED FORMULATION of the exact component set.  The
-    //  case chose a general model above; a formulation written for exactly
-    //  these components is found here, ONCE, from the set alone (the solution
-    //  tier's file name), announced with its citation and window, and held on
-    //  the package for whoever asks (ThermoPackage::dedicatedFormulation).
-    //  `dedicatedFormulation off;` switches it off.  DedicatedFormulation.H.
-    {
-        std::vector<std::size_t> all(out.n());
-        std::vector<std::string> names;
-        for (std::size_t i = 0; i < out.n(); ++i) { all[i] = i; names.push_back(out.comp(i).name()); }
-        std::string general = eq->lookupWordOrDefault("formulation", "?");
-        if (eq->found("aqueous"))
-        {
-            const AqueousActivityDeclaration d = readAqueousActivity(eq->subDict("aqueous"));
-            if (d.declared && !d.ionic.empty()) general = d.ionic;
-        }
-        out.setDedicatedFormulationLookup(lookupDedicatedFormulation(
-            names, liquidProperty::setDisplayName(out, all),
-            liquidProperty::setFileName(out, all),
-            v2->lookupWordOrDefault("dedicatedFormulation", ""), general));
-    }
+    //  C776 S3: what the dedicated formulation answers, once the route is
+    //  built (the lookup itself ran before the dispatch, above).
+    announceDedicatedFormulationUse(dedicated,
+        out.hasElectrolyte() && out.electrolyte().dedicated() != nullptr, generalModel);
+    out.setDedicatedFormulationLookup(std::move(dedicated));
     const bool hasAq = eq->found("aqueous");
     if (hasAq || (chem && !chem->solidPhases.empty()))
     {
@@ -2739,7 +2766,8 @@ static DictPtr readActivityConfig(const DictPtr& v2, const DictPtr& holder,
 // the DECLARED AQUEOUS CHEMISTRY -- a declaration that must not depend on
 // which phase equilibrium (if any) the case computes.
 static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
-                                     const ChemistrySystem* chem)
+                                     const ChemistrySystem* chem,
+                                     const std::shared_ptr<const DedicatedFormulation>& dedicated)
 {
     (void)chem;   // consumed by the electrolyte formulation only
 
@@ -3309,7 +3337,7 @@ static ThermoPackage buildV2Dispatch(const DictPtr& v2, const Database& db,
                          " grammar (no translated intermediate).\n";
         ThermoPackage pk = buildElectrolyte(v2->lookupWordList("components"), db, /*isENRTL=*/model == "eNRTL",
                                 chem, ThermoPackage::declaredAqueousSolventIn(aq),
-                                /*isOlsson=*/model == "OlssonNaOH");
+                                /*isOlsson=*/model == "OlssonNaOH", dedicated);
         pk.applyDeclaredTransport(transportDict);
         return std::move(pk.stampAqueousSolvent(aq));
     }

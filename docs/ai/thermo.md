@@ -778,8 +778,9 @@ Data 15 (1970) 142 (30 measured points to 70.08 wt %); a state below it, or
 above 70.08 wt %, is refused by name with the margin in K.  It is reached
 ONLY through the props operation `saltSolutionTables` (isosteres, the
 crystallisation line, single states), which reads it from the package as the
-set's DEDICATED FORMULATION (next paragraph); no flowsheet route uses it yet
-(what that needs: `docs/design/libr-water-patek2006.md` Sec. 6).  Tell a user
+set's DEDICATED FORMULATION (next paragraph), and a flowsheet package of
+exactly {LiBr, water} answers from it (C776 S3, next paragraph;
+`docs/design/libr-water-patek2006.md` Sec. 6.3).  Tell a user
 two things: h and s are on the paper's datum (solution h = s = 0 at w 0.50,
 273.15 K), not the engine's element datum; and the paper's water h' and s'
 exceed its stated deviation from IAPWS-95 in places (0.41 kJ/kg at 422 K),
@@ -805,9 +806,26 @@ chosen by state.  `dedicatedFormulation off;` at the top of
 `constant/thermoPhysPropDict` switches it off (announced).  A consumer calls
 `ThermoPackage::dedicatedFormulation(kernel, who)`; outside the set or
 switched off it is refused, naming the missing components or the switch.
-Registered today: {LiBr, water} -> `PatekLiBr`.  Reaches only
-`saltSolutionTables`; the package's activity and enthalpy stay the general
-model's until the flowsheet adapter exists.  If a user asks "how do I pick
+Registered today: {LiBr, water} -> `PatekLiBr`.  Since C776 S3 the lookup
+runs BEFORE the route is assembled and, on the single-salt electrolyte
+route (`electrolyteGammaPhi` + Pitzer or eNRTL), the formulation ANSWERS
+the package (a third `[dedicated formulation]` line says so): a_w =
+p(T,x)/p_s(T) (Eq. 1; LiBr non-volatile, the vapour the engine's water), H =
+n_w h_w + n_s (Phi_H + B_h), S = n_w s_w + n_s (Phi_S + B_s), h_w and s_w
+the engine's liquid water (zero salt IS the engine's water); the salt is on
+the formation surface, so flash, mixer and heater duties are on the
+elements datum and B_h, B_s cancel where LiBr is conserved.  A state
+outside 273.16-500 K, 0-75 wt % or below Boryta's line is REFUSED, naming
+the window and the state, never handed to Pitzer; gamma_pm is refused (a
+saturation or Ksp unit cannot run on it).  Measured: the package's bubble
+pressure reproduces Table 9 within 0.69 of the last digit
+(`test/libr_package_check.cpp`); witnesses
+`tutorials/steady/flash/libr02_generator_preheat` (isothermal flash with
+duty) and `tutorials/steady/flash/libr03_absorber_mixer` (adiabatic mixer
+absorbing vapour).  NOT yet: the isothermal flash's substitution loop does
+not converge a BOILING LiBr solution (steep a_w(x), one volatile): a
+generator that boils off water is owed to the flash, not the package.  If
+a user asks "how do I pick
 the LiBr formulation": declare `components ( LiBr water )`; there is nothing
 to pick.  Theory Guide `sec:dedicated-formulation`.
 

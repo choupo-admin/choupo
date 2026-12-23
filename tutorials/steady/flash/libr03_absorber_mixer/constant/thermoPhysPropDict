@@ -1,0 +1,45 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  thermoPhysPropDict -- aqueous lithium bromide (the absorber).
+
+  The case declares WHAT is in the solution, `components ( LiBr water )`,
+  and a GENERAL model for it: the Pitzer electrolyte package (Li-Br pair).
+  It names no formulation.  At build the engine finds that this exact set
+  {LiBr, water} has a dedicated formulation registered in the catalogue
+  (parameters/solution/LiBr-water.dat), loads it once and announces it with
+  its citation and window ([dedicated formulation] lines of the log), and
+  the package answers the flowsheet from it: the water activity, the liquid
+  enthalpy and the entropy (Theory Guide sec:dedicated-flowsheet).  With
+  `dedicatedFormulation off;` here the package would be Pitzer's.
+\*---------------------------------------------------------------------------*/
+
+recordType    thermophysicalPropertySystem;
+schemaVersion 1;
+
+components ( LiBr water );
+
+equilibrium
+{
+    formulation electrolyteGammaPhi;    // aqueous electrolyte x ideal vapour
+
+    aqueous
+    {
+        activityModel
+        {
+            model Pitzer;               // the general model (single-salt adapter)
+        }
+        compositionBasis molality;
+    }
+
+    vapour
+    {
+        fugacityModel idealGas;
+    }
+}

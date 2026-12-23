@@ -29,6 +29,13 @@ License
 
 /*---------------------------------------------------------------------------*\
   DedicatedFormulation -- see DedicatedFormulation.H.
+
+  C776 S3: the lookup runs BEFORE the package's route is assembled
+  (ThermoPackageBuilder::buildV2), and the single-salt electrolyte route
+  takes the formulation: it then answers the package's water activity,
+  liquid enthalpy and entropy over its whole window and refuses a state
+  outside it (ElectrolyteActivity, AqueousCaloric).  Theory Guide
+  sec:dedicated-flowsheet.
 \*---------------------------------------------------------------------------*/
 
 #include "DedicatedFormulation.H"
@@ -185,11 +192,29 @@ DedicatedFormulationLookup lookupDedicatedFormulation(
     l.found = d;
     sayDedicatedOnce("[dedicated formulation] " + setName + ": " + model + " -- " + d->citation
         + "\n[dedicated formulation]     valid " + d->window + "; registered " + reg
-        + ", coefficients " + d->record + ".\n[dedicated formulation]     serves the"
-          " property operations that ask for it; this package's activity and enthalpy"
-          " remain " + generalModel + " (no flowsheet adapter yet).  Switch off:"
-          " `dedicatedFormulation off;` in constant/thermoPhysPropDict.\n");
+        + ", coefficients " + d->record + ".\n");
+    (void)generalModel;   // named by announceDedicatedFormulationUse, after the route is built
     return l;
+}
+
+void announceDedicatedFormulationUse(const DedicatedFormulationLookup& l,
+                                     bool flowsheetAdapter, const std::string& generalModel)
+{
+    if (!l.found) return;
+    const DedicatedFormulation& d = *l.found;
+    if (flowsheetAdapter)
+        sayDedicatedOnce("[dedicated formulation]     ANSWERS this package (the general model "
+            + generalModel + " is not consulted for these): the water activity a_w = p(T,x)/p_s(T)"
+              " (Eq. 1; the water's VLE over the solution, " + d.patekLiBr->salt()
+            + " non-volatile), the liquid enthalpy n_w h_w + n_s (Phi_H + B_h) and entropy"
+              " n_w s_w + n_s (Phi_S + B_s), h_w and s_w the engine's liquid water."
+              "  A state outside " + d.window + " is REFUSED, never handed to another model."
+              "  Switch off: `dedicatedFormulation off;` in constant/thermoPhysPropDict.\n");
+    else
+        sayDedicatedOnce("[dedicated formulation]     serves the property operations that"
+            " ask for it; this package's route has no adapter for it, so its activity and"
+              " enthalpy remain " + generalModel + ".  Switch off: `dedicatedFormulation off;`"
+              " in constant/thermoPhysPropDict.\n");
 }
 
 void refuseDedicatedFormulation(const DedicatedFormulationLookup* l,

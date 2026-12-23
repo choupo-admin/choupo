@@ -9401,6 +9401,82 @@ A leaf carries `type` + `operation` (the unit) + `boundary` (its interface) + `s
 \end{tutgolden}
 
 \clearpage
+\tutentry{libr02\_generator\_preheat}{tutorials/steady/flash/libr02\_generator\_preheat}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (generator) at (0.0,-0.0) {\textbf{generator}\\[-1pt]{\tiny isothermalFlash}};
+  \draw[->] ($(generator.west)+(-1.05,0.00)$) -- ($(generator.west)+(0,0.00)$) node[at start, above, font=\tiny, anchor=south west] {weak};
+  \draw[->] ($(generator.east)+(0,-0.17)$) -- ($(generator.east)+(1.05,-0.17)$) node[at end, below, font=\tiny, anchor=north east] {liquid};
+  \draw[->] ($(generator.east)+(0,0.17)$) -- ($(generator.east)+(1.05,0.17)$) node[at end, above, font=\tiny, anchor=south east] {vapour};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{LiBr-water generator preheat: an isothermal flash at 7.4 kPa heats a 57 wt \% LiBr solution to just below its bubble temperature and computes the duty; the package answers from the dedicated formulation of \{LiBr, water\}}
+\begin{tutnarrative}
+The weak solution of a single-effect LiBr-water chiller (57 wt \% LiBr, 60 C) heated in the generator at the condenser pressure 7.4 kPa to 78 C, just short of its bubble temperature: ONE isothermal flash, which asks the package whether the liquid boils there (it does not: the water activity of the dedicated formulation puts the bubble temperature just above 351.15 K at this pressure) and computes the duty. The unit holds no chemistry: the water activity, the liquid enthalpy and the entropy come from the dedicated formulation of \{LiBr, water\}, found by the engine (constant/thermoPhysPropDict names only Pitzer).
+
+\end{tutnarrative}
+\tutreadme{What this witnesses (C776 S3, 2026-12-23): a flowsheet package whose components are exactly ( LiBr water ) answers from the formulation dedicated to that set (Patek \& Klomfar, Int. J. Refrig. 29 (2006) 566), found by the engine at load. constant/thermoPhysPropDict names only the general model (Pitzer); the run prints three [dedicated formulation] lines: the citation, the window, and what it answers. The unit is the ordinary isothermalFlash; it holds no chemistry.}
+\tutreadme{The numbers: 1000 kg/h of weak solution (570 kg/h LiBr, 57 wt \%) at 60 $^\circ$C enters the generator of a single-effect chiller at the condenser pressure 7.4 kPa and is held at 351.15 K (78 $^\circ$C). The bubble temperature of this solution at 7.4 kPa lies between 351.15 and 352.15 K (measured: the flash finds one liquid at 351.15 K and an unstable liquid at 352.15 K), so the outlet is all liquid and the flash's duty is the solution's sensible heat on the elements datum: Q = 10.12 kW. The energy report closes it (100.00 \%), the mass balance closes (100 \%), and the entropy generated with the heat received at 351.15 K is 0.726 W/K.}
+\tutreadme{B\_h does not act here. The salt's enthalpy constant B\_h (the NBS anchor of the record) shifts every LiBr-bearing stream by n\_s B\_h; LiBr is conserved, so it cancels. Measured on a scratch copy of the record with the anchor row moved by +10 kJ/mol: H of both streams moved by 18.23 kW, Q stayed 10.1245764849 kW (every printed digit), S\_gen 0.7259209 W/K.}
+\tutreadme{Honest gap, stated: the generator does not BOIL here. Above the bubble temperature the isothermal flash's composition loop (successive substitution on gamma\_w) diverges for this solution: with one volatile, x\_w <- P / (gamma\_w(x\_w) Psat\_w) has a slope steeper than one in x, and the run stops with "the split exists and was not found". That is the flash's next slice, not the package's. A state outside the formulation's window (273.16-500 K, 0-75 wt \%, above Boryta's crystallisation line) is refused with a sentence that names the window and the state.}
+\tutreadme{Theory Guide sec:dedicated-flowsheet; design note docs/design/libr-water-patek2006.md Sec. 6.3.}
+\begin{tutgolden}
+\goldrow{stream}{liquid}{F}{0.00845346978259}
+\goldrow{stream}{liquid}{T}{351.15}
+\goldrow{stream}{vapour}{F}{0}
+\goldrow{stream}{vapour}{T}{351.15}
+\goldrow{stream}{weak}{F}{0.00845346978259}
+\goldrow{stream}{weak}{T}{333.15}
+\goldrow{kpi}{generator}{F\_alpha}{0.00845346978259}
+\goldrow{kpi}{generator}{F\_beta}{0}
+\goldrow{kpi}{generator}{F\_in}{0.00845346978259}
+\goldrow{kpi}{generator}{P}{7400}
+\goldrow{kpi}{generator}{Q}{10124.5764849}
+\goldrow{kpi}{generator}{Q\_kW}{10.1245764849}
+\goldrow{kpi}{generator}{T}{351.15}
+\goldrow{kpi}{generator}{V\_over\_F}{0}
+\goldmore{10}
+\end{tutgolden}
+
+\clearpage
+\tutentry{libr03\_absorber\_mixer}{tutorials/steady/flash/libr03\_absorber\_mixer}
+\begin{tutscheme}
+\begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]
+  \node[draw, rounded corners=2pt, align=center, minimum width=1.9cm, minimum height=0.85cm, fill=black!4] (absorber) at (0.0,-0.0) {\textbf{absorber}\\[-1pt]{\tiny mixer}};
+  \draw[->] ($(absorber.west)+(-1.05,-0.17)$) -- ($(absorber.west)+(0,-0.17)$) node[at start, below, font=\tiny, anchor=north west] {strong};
+  \draw[->] ($(absorber.west)+(-1.05,0.17)$) -- ($(absorber.west)+(0,0.17)$) node[at start, above, font=\tiny, anchor=south west] {vapour};
+  \draw[->] ($(absorber.east)+(0,0.00)$) -- ($(absorber.east)+(1.05,0.00)$) node[at end, above, font=\tiny, anchor=south east] {weak};
+\end{tikzpicture}
+\end{tutscheme}
+\tutwhat{LiBr-water absorption in an adiabatic mixer: water vapour dissolves in a 60 wt \% LiBr solution and heats it; the package answers from the dedicated formulation of \{LiBr, water\}}
+\begin{tutnarrative}
+Absorption as an ADIABATIC MIXER: a strong LiBr solution (60 wt \%, 45 C) and water vapour (70 C) at 20 kPa become one liquid. The heat of absorption (condensation plus dilution) stays in the liquid and raises its temperature; the mixer finds the outlet from the enthalpy balance and the phase test, both the package's. The unit holds no chemistry: the water activity, the liquid enthalpy and the entropy come from the dedicated formulation of \{LiBr, water\}, found by the engine (constant/ thermoPhysPropDict names only Pitzer).
+
+\end{tutnarrative}
+\tutreadme{What this witnesses (C776 S3, 2026-12-23): the same package as libr02\_generator\_preheat --- components exactly ( LiBr water ), the general model Pitzer named, the dedicated formulation of the set found by the engine --- on an adiabatic mixer. The mixer finds its outlet from the enthalpy balance and the phase test, both the package's; it holds no chemistry.}
+\tutreadme{The numbers: a strong solution (600 kg/h LiBr, 400 kg/h water, 60 wt \%) at 45 $^\circ$C and 20 kg/h of water vapour at 70 $^\circ$C, both at 20 kPa (phase gas; on the vapour inlet), become one liquid at 346.66 K (73.5 $^\circ$C), 58.8 wt \%. The 28.5 K rise is the heat of absorption -- condensation on the engine's water plus the dilution enthalpy Phi\_H of the formulation -- held in the liquid. The outlet is below its bubble pressure at 20 kPa (a\_w of the formulation), so no vapour is left.}
+\tutreadme{Balances on the engine's report: mass 100 \%; energy residual 1e-11 kW (no duty, so no percentage); entropy generated 5.88 W/K (the vapour's entropy carries its pressure term).}
+\tutreadme{B\_h and B\_s do not act here. On a scratch copy of the record with the NBS anchor moved by +10 kJ/mol (B\_h -391942 $\to$ -381942 J/mol, and B\_s 76.38 $\to$ 109.92 J/(mol K) with it), T\_out stayed 346.661546432 K and S\_gen 5.881409 W/K: LiBr is conserved.}
+\tutreadme{Theory Guide sec:dedicated-flowsheet; design note docs/design/libr-water-patek2006.md Sec. 6.3.}
+\begin{tutgolden}
+\goldrow{stream}{strong}{F}{0.0080868498032}
+\goldrow{stream}{strong}{T}{318.15}
+\goldrow{stream}{vapour}{F}{0.000308384987819}
+\goldrow{stream}{vapour}{T}{343.15}
+\goldrow{stream}{weak}{F}{0.00839523479102}
+\goldrow{stream}{weak}{T}{346.661546432}
+\goldrow{kpi}{absorber}{F\_out}{0.00839523479102}
+\goldrow{kpi}{absorber}{P\_out}{20000}
+\goldrow{kpi}{absorber}{T\_out}{346.661546432}
+\goldrow{kpi}{absorber}{n\_in}{2}
+\goldrow{kpi}{absorber}{vf}{0}
+\goldrow{boundary}{global}{H\_feeds\_kW}{-2565.4814045}
+\goldrow{boundary}{global}{Q\_boundary\_kW}{0}
+\goldrow{boundary}{global}{H\_products\_kW}{-2565.4814045}
+\goldmore{1}
+\end{tutgolden}
+
+\clearpage
 \tutentry{marcilla01\_lls\_tie\_triangle}{tutorials/steady/flash/marcilla01\_lls\_tie\_triangle}
 \begin{tutscheme}
 \begin{tikzpicture}[>={Stealth[length=2mm]}, every node/.style={font=\scriptsize}]

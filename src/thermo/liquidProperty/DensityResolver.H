@@ -103,6 +103,10 @@ std::shared_ptr<const BoundDensity> boundPureDensity(const ThermoPackage& thermo
 //  sorted case-insensitively (the solution records' file names).
 std::string setDisplayName(const ThermoPackage& thermo, const std::vector<std::size_t>& set);
 std::string setFileName(const ThermoPackage& thermo, const std::vector<std::size_t>& set);
+//  The same two from the names alone (the package builder forms the set
+//  before any package exists, C776 S3).
+std::string setDisplayName(std::vector<std::string> names);
+std::string setFileName(std::vector<std::string> names);
 
 } // namespace liquidProperty
 } // namespace Choupo

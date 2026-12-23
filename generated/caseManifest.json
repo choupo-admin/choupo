@@ -6,7 +6,7 @@
   "runtime": "not recorded; runTests does not time per case and this script does not run the corpus"
  },
  "counts": {
-  "cases": 2205,
+  "cases": 2207,
   "witnesses": 16,
   "validationOp": 12,
   "anchored": 53
@@ -31033,6 +31033,36 @@
    "roles": [],
    "hasGolden": true
   },
+  "tutorials/steady/flash/libr02_generator_preheat": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "isothermalFlash"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "Pitzer"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
+  "tutorials/steady/flash/libr03_absorber_mixer": {
+   "application": "choupoSolve",
+   "unitTypes": [
+    "mixer"
+   ],
+   "thermo": {
+    "formulation": "electrolyteGammaPhi",
+    "activityModels": [
+     "Pitzer"
+    ],
+    "aqueousChemistry": true
+   },
+   "roles": [],
+   "hasGolden": true
+  },
   "tutorials/steady/flash/marcilla01_lls_tie_triangle": {
    "application": "choupoSolve",
    "unitTypes": [
@@ -37914,6 +37944,8 @@
     "tutorials/steady/flash/flash_polymer_devolatilisation",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
     "tutorials/steady/flash/leaf01_flash",
+    "tutorials/steady/flash/libr02_generator_preheat",
+    "tutorials/steady/flash/libr03_absorber_mixer",
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
     "tutorials/steady/flash/mixer01_water_steam_plateau",
@@ -38921,6 +38953,7 @@
     "tutorials/steady/flash/flash_polymer_devolatilisation",
     "tutorials/steady/flash/flash_pseudoComponent_petCut",
     "tutorials/steady/flash/leaf01_flash",
+    "tutorials/steady/flash/libr02_generator_preheat",
     "tutorials/steady/flash/marcilla01_lls_tie_triangle",
     "tutorials/steady/flash/marcilla02_lls_ternary_invariant",
     "tutorials/steady/flash/rcm01_water_ethanol_benzene",
@@ -38997,6 +39030,7 @@
     "tutorials/steady/economics/economics03_startup_years",
     "tutorials/steady/electrodialysis/ed07_feed_and_bleed",
     "tutorials/steady/flash/flash25_ph_by_nh3_dose_sweep",
+    "tutorials/steady/flash/libr03_absorber_mixer",
     "tutorials/steady/flash/mixer01_water_steam_plateau",
     "tutorials/steady/flowsheets/ammonia01_synthesis_loop",
     "tutorials/steady/flowsheets/cavett01_recycle_train",
@@ -40396,6 +40430,8 @@
     "tutorials/steady/evaporation/evaporator08_naoh_dilution_heat",
     "tutorials/steady/evaporation/evaporator09_nacl_sucrose_brine",
     "tutorials/steady/evaporation/evaporator10_naoh_triple_effect",
+    "tutorials/steady/flash/libr02_generator_preheat",
+    "tutorials/steady/flash/libr03_absorber_mixer",
     "tutorials/steady/thermoTest/model2_pitzer_evaporator"
    ],
    "UNIFAC": [

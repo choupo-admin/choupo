@@ -442,3 +442,93 @@ refused by name (retired).
    (`LiBr-water` as a value), and refuse it.  The defect it would have
    caught: this tutorial's `formulation LiBr-water;` and
    `components ( water )` before S2.
+
+### 6.3 S3 (2026-12-23): the flowsheet adapter
+
+Done.  What was built, all in the thermo kernel (no unit changed):
+
+* **The lookup runs before the route.**  `ThermoPackageBuilder::buildV2`
+  forms the set from the DECLARED component words
+  (`liquidProperty::setDisplayName/setFileName(names)`, the same sort the
+  solution tier uses), calls `lookupDedicatedFormulation`, and passes the
+  result into `buildV2Dispatch` -> `buildElectrolyte`, which puts it on the
+  `ElectrolyteAssembly` (`dedicated`).  One mechanism, no per-salt branch:
+  the route takes whatever kernel the lookup loaded, and refuses a
+  formulation whose salt is not the package's active salt.  After the route
+  is built, `announceDedicatedFormulationUse` prints a third
+  `[dedicated formulation]` line: what the formulation answers on this
+  route, or that the route has no adapter for it.
+* **ElectrolyteActivity** ("THE DEDICATED FORMULATION"): `waterActivity` =
+  p(T,x)/p_s(T) (Eq. 1), `osmotic` from it, `aqueousSaltEnthalpy` =
+  Phi_H(T,m) + B_h, `apparentMolarEnthalpy` = Phi_H(T,m) - Phi_H(T,0),
+  `dedicatedSaltEntropy` = Phi_S(T,m) + B_s; `gammaPM` refused by name (the
+  formulation gives no salt activity).  x from m on the package's own water
+  molar mass, so the stream's mole fraction is the formulation's x.
+* **Window**: every one of these first calls the kernel's `atMass(T, w)`
+  (window, crystallisation line); outside, the sentence names the state,
+  the window and that no other model takes it.  No hand-over to Pitzer.
+* **H** (`ThermoPackage::H_liquid_formation`, unchanged branch): n_w times
+  the engine's liquid water leg plus n_s `aqueousSaltEnthalpy`.  The
+  announcement names the formulation and B_h instead of the ion reference.
+* **S** (`aqueousCaloric::evaluateDedicated`): n_w s_w(T) + n_s (Phi_S +
+  B_s), s_w the water's liquid leg; G = H - T S; no ideal-mixing term.
+* **The formation surface**: `ThermoPackage::pricedOnFormationSurface` is
+  true for the dedicated salt (else the flash's duty fell to the sensible
+  datum and refused LiBr for lack of a liquid cp).  Scoped to the dedicated
+  route: no other package's answer moves.
+
+Measured (`test/libr_package_check.cpp`, 13 PASS, 0 FAIL):
+
+| x | T [K] | package bubble P [Pa] | Table 9 [Pa] | dev [last printed digit] |
+|---|---|---|---|---|
+| 0.05 | 300 | 3025.180548 | 3025.1805 | 0.478 |
+| 0.05 | 450 | 835097.4769 | 835097.47 | 0.693 |
+| 0.1 | 300 | 2286.485848 | 2286.4858 | 0.476 |
+| 0.1 | 450 | 647702.1203 | 647702.12 | 0.025 |
+| 0.3 | 350 | 2237.398621 | 2237.3986 | 0.206 |
+| 0.4 | 450 | refused: 76.3 wt % > 75 wt % | 43075.149 | -- |
+
+The bubble pressure is the engine's own (`BubblePoint::pressure`): the
+water record's Wagner equation times a_w; it equals the paper's p because
+the record's equation is the paper's Eq. (28).  Table 9's x = 0.4 state lies
+above the window the paper states for its formulation; the package refuses
+it, by decision.  Zero salt: H and S of {0, 1} equal the water's legs
+exactly at 280, 330 and 420 K; at x_LiBr = 1e-9 they move by 1.3e-4 J/mol
+and 2e-8 J/(mol K).
+
+Refusals (`test/libr_package_check.cpp` (C), sentences printed): T = 505 K
+("outside the formulation's window 273.16 .. 500 K"); w = 80 wt %
+("outside ... 0 .. 75 wt %"); 290 K at 65 wt % ("26.58 K BELOW the
+crystallisation line (T_cryst = 316.576 K ...)").  Each ends "a state
+outside its window is refused, not handed to another model."
+
+Flowsheet witnesses (`tutorials/steady/flash/`):
+
+| case | unit | result | mass | energy | S_gen [W/K] |
+|---|---|---|---|---|---|
+| `libr02_generator_preheat` | isothermalFlash 351.15 K, 7.4 kPa | Q = 10.1245764849 kW, V/F 0 | 100 % | 100.00 %, residual -6.7e-9 kW | 0.7259209 |
+| `libr03_absorber_mixer` | adiabatic mixer, 20 kPa | T_out = 346.661546432 K, one liquid | 100 % | residual 9.1e-12 kW (no duty) | 5.881409 |
+
+B_h moved (a scratch copy of the record, `variationOf LiBr-water;`, NBS
+row n 3.25 DfH -385.233 -> -375.233 kJ/mol, so B_h -391942 -> -381942
+J/mol and B_s 76.38 -> 109.92 J/(mol K)): libr02 H_in moved by 18.23 kW
+(-2582.77 -> -2564.54 kW) and Q stayed 10.1245764849 kW, S_gen
+0.7259209 W/K; libr03 T_out stayed 346.661546432 K, S_gen 5.881409 W/K.
+LiBr is conserved in both, so B_h and B_s cancel, to every printed digit.
+
+`libr01_patek_absorption` run once on the new build: its output files are
+unchanged (git status clean on the tracked outputs); its log gains the third
+`[dedicated formulation]` line.
+
+**NOT done: a generator that boils.**  Above the bubble temperature the
+isothermal flash fails on this package ("the iteration fell to one liquid
+4 times ... the split exists and was not found"): 57 wt % at 7.4 kPa from
+352.15 K, 30 wt % at 343.15 K and 20 or 23 kPa; further up (358.15 K, or
+15 kPa) its first substitution step leaves the window (77 wt %) and the
+package refuses it.  Cause: with one volatile, the substitution is x_w <-
+P/(gamma_w(x_w) Psat_w); for LiBr |d ln gamma_w / d ln x_w| > 1, so the
+fixed point repels.  A heater (Q 40 kW) + adiabaticFlash chain fails too (the
+heater's outlet came out a liquid at 402.95 K, and the flash's first trial
+left the window).  The fix belongs to the flash's composition loop (Newton
+on ln K from the start, or a 1-D solve in x_w when one component alone is
+volatile), i.e. a unit's solver, outside this slice.

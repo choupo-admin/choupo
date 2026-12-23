@@ -31,6 +31,7 @@ License
 #include "thermo/Component.H"
 #include "core/Advisory.H"
 #include "thermo/electrolyte/SaltFromCatalogue.H"
+#include "thermo/electrolyte/PatekLiBr.H"
 
 #include <cmath>
 #include <stdexcept>
@@ -71,7 +72,94 @@ ElectrolyteActivity::ElectrolyteActivity(std::vector<std::string> names,
     if (isENRTL_) enrtl_.Mw = solventMW_;
     isOlsson_ = a.isOlsson;
     olsson_   = std::move(a.olsson);
+    dedicated_ = std::move(a.dedicated);
+    if (dedicated_)
+    {
+        if (!dedicated_->patekLiBr)
+            throw std::runtime_error("ElectrolyteActivity: the dedicated formulation "
+                + dedicated_->model + " carries no kernel this adapter can read.");
+        model_ = dedicated_->model;
+        //  The formulation's enthalpy is a calorimetric fit of the solution
+        //  (Patek & Klomfar 2006, Table 7): it enters the energy balance.
+        calorimetricFit_ = true;
+    }
     configured_ = true;
+}
+
+// ===========================================================================
+//  THE DEDICATED FORMULATION (C776 S3, 2026-12-23).  Theory Guide
+//  sec:dedicated-formulation; docs/design/libr-water-patek2006.md Sec. 6.3.
+//
+//  Found by the package builder from the exact component set, BEFORE this
+//  route was assembled.  Over its whole published window it answers
+//      a_w           = p(T, x) / p_s(T)                     (Eq. 1)
+//      h_salt(m, T)  = Phi_H(T, m) + B_h                    (engine datum)
+//      s_salt(m, T)  = Phi_S(T, m) + B_s
+//  and the water legs are the engine's own liquid water (H_liquid_formation,
+//  the aqueous caloric door), so at zero salt the solution IS the engine's
+//  water.  Outside the window (T, w, the crystallisation line) the state is
+//  REFUSED: no other model takes it over.
+// ===========================================================================
+
+scalar ElectrolyteActivity::dedicatedX_(scalar m, scalar T, const char* what) const
+{
+    const electrolyte::PatekLiBr& k = *dedicated_->patekLiBr;
+    const scalar MwKg = solventMW_ * 1.0e-3;
+    const scalar x = (m > 0.0) ? m * MwKg / (1.0 + m * MwKg) : 0.0;
+    try
+    {
+        (void)k.atMass(T, k.wOfX(x));       // window + crystallisation; throws by name
+    }
+    catch (const std::exception& e)
+    {
+        throw std::runtime_error(std::string("[dedicated formulation] ") + dedicated_->model
+            + " cannot give " + what + " of this " + soluteName_ + "-water liquid: "
+            + e.what() + "  The package's formulation for this component set is "
+            + dedicated_->model + " (valid " + dedicated_->window + "); a state outside"
+              " its window is refused, not handed to another model.");
+    }
+    return x;
+}
+
+scalar ElectrolyteActivity::dedicatedWaterActivity_(scalar m, scalar T) const
+{
+    const electrolyte::PatekLiBr& k = *dedicated_->patekLiBr;
+    const scalar x = dedicatedX_(m, T, "the water activity");
+    return k.p(T, x) / k.ps(T);
+}
+
+scalar ElectrolyteActivity::dedicatedOsmotic_(scalar m, scalar T) const
+{
+    //  The definition, on the same a_w: ln a_w = -phi nu m M_w.
+    if (m <= 1.0e-12) return 1.0;
+    scalar nuC = 1.0, nuA = 1.0, zC = 1.0, zA = 1.0;
+    saltStoichiometry(nuC, nuA, zC, zA);
+    return -std::log(dedicatedWaterActivity_(m, T)) / ((nuC + nuA) * m * solventMW_ * 1.0e-3);
+}
+
+scalar ElectrolyteActivity::dedicatedSaltEnthalpy_(scalar m, scalar T) const
+{
+    const electrolyte::PatekLiBr& k = *dedicated_->patekLiBr;
+    const scalar x = dedicatedX_(m, T, "the liquid enthalpy");
+    return k.PhiH(T, k.molalityOfX(x)) + k.Bh();
+}
+
+scalar ElectrolyteActivity::dedicatedSaltEntropy(scalar m, scalar T) const
+{
+    if (!dedicated_)
+        throw std::runtime_error("ElectrolyteActivity::dedicatedSaltEntropy: this package"
+            " has no dedicated formulation.");
+    const electrolyte::PatekLiBr& k = *dedicated_->patekLiBr;
+    const scalar x = dedicatedX_(m, T, "the liquid entropy");
+    return k.PhiS(T, k.molalityOfX(x)) + k.Bs();
+}
+
+void ElectrolyteActivity::refuseDedicatedGammaPM_() const
+{
+    throw std::runtime_error("[dedicated formulation] " + dedicated_->model + " gives the"
+        " water activity, the enthalpy and the entropy of the " + soluteName_ + "-water"
+        " solution, not the salt's mean ionic activity coefficient (" + dedicated_->citation
+        + "); a unit that needs gamma_pm (a saturation or Ksp) cannot run on this package.");
 }
 
 //  C661 A1.  s°(T) = sum nu sAq + INT_298.15^T (d dh/dT') / T' dT', with

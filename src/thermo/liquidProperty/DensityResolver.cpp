@@ -57,13 +57,18 @@ std::string lower(std::string s)
     return s;
 }
 
+std::vector<std::string> sortedNames(std::vector<std::string> n)
+{
+    std::sort(n.begin(), n.end(), [](const std::string& a, const std::string& b)
+              { const auto la = lower(a), lb = lower(b); return la != lb ? la < lb : a < b; });
+    return n;
+}
+
 std::vector<std::string> sortedNames(const ThermoPackage& thermo, const std::vector<std::size_t>& set)
 {
     std::vector<std::string> n;
     for (const std::size_t i : set) n.push_back(thermo.comp(i).name());
-    std::sort(n.begin(), n.end(), [](const std::string& a, const std::string& b)
-              { const auto la = lower(a), lb = lower(b); return la != lb ? la < lb : a < b; });
-    return n;
+    return sortedNames(std::move(n));
 }
 
 //  THE WORLD, for the "resolves differently" refusal (C378 pilot review,
@@ -493,19 +498,29 @@ DensityResolution resolveNew(const ThermoPackage& thermo, const std::vector<std:
 
 } // namespace
 
-std::string setDisplayName(const ThermoPackage& thermo, const std::vector<std::size_t>& set)
+std::string setDisplayName(std::vector<std::string> names)
 {
     std::string s = "{";
     bool first = true;
-    for (const auto& n : sortedNames(thermo, set)) { s += (first ? "" : ", ") + n; first = false; }
+    for (const auto& n : sortedNames(std::move(names))) { s += (first ? "" : ", ") + n; first = false; }
     return s + "}";
+}
+
+std::string setFileName(std::vector<std::string> names)
+{
+    std::string s;
+    for (const auto& n : sortedNames(std::move(names))) s += (s.empty() ? "" : "-") + n;
+    return s;
+}
+
+std::string setDisplayName(const ThermoPackage& thermo, const std::vector<std::size_t>& set)
+{
+    return setDisplayName(sortedNames(thermo, set));
 }
 
 std::string setFileName(const ThermoPackage& thermo, const std::vector<std::size_t>& set)
 {
-    std::string s;
-    for (const auto& n : sortedNames(thermo, set)) s += (s.empty() ? "" : "-") + n;
-    return s;
+    return setFileName(sortedNames(thermo, set));
 }
 
 std::shared_ptr<const DensityMethod> build(const DensityResolution& r, const ThermoPackage& thermo)

@@ -1,0 +1,17 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+|       \|/    C hemicals     |  Choupo: open-source, glass-box simulation    |
+|      \\|//   H eat-transfer |  Version:  Choupo-dev                         |
+|     \\\|///  O perations    |  Website:  https://choupo.org                 |
+|      \\|//   U nits         |  Licence:  GPL-3.0-or-later                   |
+|       \|/    P roperties    |  Tutorial case file -- part of Choupo         |
+|        |     O ptimization  |                                               |
+\*-----------------------------------------------------------------------------*/
+/*---------------------------------------------------------------------------*\
+  libr02_generator_preheat -- meta-control
+\*---------------------------------------------------------------------------*/
+
+tier          witness;
+application   choupoSolve;
+description   "LiBr-water generator preheat: an isothermal flash at 7.4 kPa heats a 57 wt % LiBr solution to just below its bubble temperature and computes the duty; the package answers from the dedicated formulation of {LiBr, water}";
+
+verbosity     3;

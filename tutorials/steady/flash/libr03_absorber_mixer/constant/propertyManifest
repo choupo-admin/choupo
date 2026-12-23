@@ -1,0 +1,34 @@
+/*----------------------------------------------------------*\
+  constant/propertyManifest -- the case REFERENCES the catalogue
+  (DEV.md 4c C413; context: case root).  Written by
+  bin/choupo-import --pin from an OBSERVED run: one line per catalogue
+  record the run CONSUMED, keyed by its data/standards/ path, valued by
+  the COMPUTATIONAL hash of the record (comments, whitespace and unit
+  spellings are cosmetic) -- and, per scanned registry directory, ONE
+  `"<dir>/"  "relevant:<hash>"` line: the hash of the sorted names that
+  EXIST there and are relevant to the case (a Henry or solution pair among
+  its components), so a relevant pair that arrives or leaves is a drift
+  and an unrelated edit is not.  A registry parses a whole directory;
+  only the names the case selects are pinned.  A run hashes every pin at start and compares what it consumed
+  with the pins at the end: `pinned` | `drifted` in the result's seal
+  block; strict (CHOUPO_PINS=refuse, runCase --strict) refuses a drift.
+  Follow a changed record with `bin/choupo-import --repin <record>`.
+  `held` (transitional): a local copy kept IN FORCE, read alone, verified
+  against its own hash -- debt that only shrinks (check_case_records).
+\*----------------------------------------------------------*/
+propertyManifest
+{
+    pins
+    {
+        "components/LiBr.dat"  "1e297fe0ff9345be3946ac61956bec7965445503feb5d8238b16e7186409e319";
+        "components/water.dat"  "75def1b1aace9aab97e08dd8d8257dd6908b9844659e21f9042a8d98dcd41360";
+        "parameters/Helmholtz/IAPWS95.dat"  "90905732d2876811da5bbd679749aca5880bd07fc05af9d08178149330efdfe1";
+        "parameters/Henry/"  "relevant:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+        "parameters/PatekLiBr/LiBr-water.dat"  "c6497a2c8b73aa3f108c0f6354f7c05e24ae5de3e6be72be3c096a5eb7c35310";
+        "parameters/Pitzer/pairs/Li-Br.dat"  "7a55bee2bea960797c2092e65a96e2f14b16dcd6f5d40e5f8ca023383030d71a";
+        "parameters/solution/"  "relevant:be16ed223873b1ca5d34fe69dbd3b7cbebdaac71dbf408faa5fa816f7f7064b2";
+        "parameters/solution/LiBr-water.dat"  "dc1ef056da090b586ac92931e6bc873e759b453330f3cd2739b3c076e3f04160";
+        "species/Br.dat"  "3fc23c1a28662ec589f62b204d5932cb1e0e63588e67542f62a0f6577b370f96";
+        "species/Li.dat"  "7f4452a2060803ff0ddc380b2d9c7924d992a27e28ad122f88e15979f6ca5e71";
+    }
+}

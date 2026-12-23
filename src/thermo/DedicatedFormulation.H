@@ -98,6 +98,12 @@ DedicatedFormulationLookup lookupDedicatedFormulation(
     const std::string& setFile, const std::string& offWord,
     const std::string& generalModel);
 
+//  After the route is built (C776 S3): says what the formulation answers --
+//  the package's water activity, liquid enthalpy and entropy when the route
+//  took it (`flowsheetAdapter`), else the property operations alone.
+void announceDedicatedFormulationUse(const DedicatedFormulationLookup& l,
+                                     bool flowsheetAdapter, const std::string& generalModel);
+
 //  The refusal of a request the lookup cannot serve (thrown as runtime_error).
 [[noreturn]] void refuseDedicatedFormulation(const DedicatedFormulationLookup* l,
                                              const std::string& model,
