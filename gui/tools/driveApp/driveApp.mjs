@@ -421,7 +421,8 @@ async function driveCase(browser, base, id, findings) {
 //      render error was caught;
 //    * the RUN LEDGER on <html> (gui/src/adapters/runLedger.ts): every engine
 //      run in the browser is counted where it passes -- started, done, failed,
-//      cancelled, the last failure's own line, and "engine unavailable".
+//      cancelled, expected (a declared refusal), the last failure's own line,
+//      and "engine unavailable".
 //  Plus uncaught exceptions on the page (cdp.mjs collects them).  Console
 //  errors that are not uncaught are COUNTED and reported, not judged: the
 //  engine announces through stderr by design.
@@ -478,6 +479,7 @@ const TOOL_STATE = `(() => {
     boundary: boundary ? (boundary.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 300) : null,
     runState: h.getAttribute('data-run-state'),
     started: num('started'), done: num('done'), failed: num('failed'), cancelled: num('cancelled'),
+    expected: num('expected'),
     failure: h.getAttribute('data-engine-failure'),
     lastDone: h.getAttribute('data-engine-last-done'),
     unavailable: h.getAttribute('data-engine-unavailable'),
@@ -555,7 +557,7 @@ async function smokeTool(browser, base, tool, timeoutS) {
       } else idleSince = null;
       await sleep(250);
     }
-    r.runs = { started: s.started, done: s.done, failed: s.failed, cancelled: s.cancelled,
+    r.runs = { started: s.started, done: s.done, failed: s.failed, cancelled: s.cancelled, expected: s.expected,
                lastDone: s.lastDone, failure: s.failure };
     if (tFirstStart) r.times.engine = ((idleSince ?? Date.now()) - tFirstStart) / 1000;
     const uncaught = page.consoleErrors.filter((e) => e.kind === "uncaught" && e.where === "page");
@@ -565,8 +567,12 @@ async function smokeTool(browser, base, tool, timeoutS) {
     else if (timedOut) r.reason = `the engine was still running after ${timeoutS} s (${s.done} of ${s.started} run(s) finished)`;
     else if (s.failed > 0) r.reason = `${s.failed} of ${s.started} engine run(s) did not finish -- ${s.failure}`;
     else if (uncaught.length) r.reason = `uncaught exception on the page: ${uncaught[0].text}`;
-    else if (s.started > 0 && s.done === 0) r.reason = `every engine run was cancelled by the page (${s.cancelled}); none finished`;
-    else r.verdict = s.done > 0 ? "ran" : "rendered";
+    //  A run the page DECLARED will not finish (runLedger `expected`: a chapter
+    //  runs a damaged copy to show the engine's refusal) settled as declared:
+    //  it is not a cancelled run (2026-12-22: column-case-study runs only its
+    //  damaged copy on open, and five publishes in a row were refused for it).
+    else if (s.started > 0 && s.done === 0 && s.expected === 0) r.reason = `every engine run was cancelled by the page (${s.cancelled}); none finished`;
+    else r.verdict = s.done + s.expected > 0 ? "ran" : "rendered";
     return r;
   } catch (e) {
     r.reason = `the smoke could not drive this page: ${e.message || e}`;

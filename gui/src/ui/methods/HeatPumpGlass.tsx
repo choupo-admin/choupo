@@ -45,8 +45,8 @@ export function HeatPumpGlass({ cycle, dome, knobs, schematic, busy, values, onC
         )}
       </Box>
       <Text size="xs" c="dimmed" data-glass-solving="">{busy ? "solving the cycle" : "Drag an orange part and release it: the engine solves the cycle again."}</Text>
-      {/* the same five values by number; it opens by itself when the engine refuses, so that its sentence is read */}
-      <details key={err ? "refused" : "ok"} open={!!err} data-knobs-by-number="">
+      {/* the same five values by number; it opens by itself when the engine answers with an error, so that its sentence is read */}
+      <details key={err ? "error" : "ok"} open={!!err} data-knobs-by-number="">
         <summary><Text span size="sm">Set the same five values by number</Text></summary>
         {knobs}
       </details>
