@@ -54,6 +54,7 @@ import { Alert, Anchor, Box, Code, Loader, Stack, Table, Text, TextInput, Title 
 import { guideUrl, openGuide } from "../../help/guideLinks.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
+import { DesignTreeFigure, ScreenCostFigure } from "./RulesOfThumbFigures.js";
 import { designCount, deviation, insideRange, screenCosts } from "./rulesOfThumbBench.js";
 import { RT_LIMITS, RT_OPENING, RT_QUIZ, RT_STEPS } from "./rulesOfThumbLesson.js";
 import { RULES_OF_THUMB_QUIZ, RULES_OF_THUMB_STEPS } from "./rulesOfThumbQuiz.js";
@@ -260,13 +261,25 @@ export function RulesOfThumbTool(): JSX.Element
         </Example>
     );
 
+    // ---- the two drawn figures, on the inputs of Examples 1 and 2 ------------------
+    const designTree = (
+        <DesignTreeFigure options={EX_OPTIONS} passed={EX_PASSED}
+            mark={<OriginMark of={["page", "assumption"]} set={["options per decision", "designs passed"]}
+                arithmetic="partial designs after each decision = product of the options so far" />} />
+    );
+    const screenCost = (
+        <ScreenCostFigure N={N} n={EX_PASSED} c={EX_C} s={EX_S}
+            mark={<OriginMark of={["page", "assumption"]} set={["designs passed", "cost of a simulation", "cost of screening one design"]}
+                arithmetic="N c; N s + n c; the same with s = c (1 − n/N)" />} />
+    );
+
     // ---- the chapter: one section per quantity or method, titled by it ---------
     const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
     const blocks: LessonBlock[] = [
         //  The figure stands before its own text: its top is on the first screen.
         { id: "design-heuristic", title: RT_STEPS[0]!.title,
-          pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(exampleCount)] },
-        { id: "screening", title: RT_STEPS[1]!.title, pieces: [{ kind: "step", n: 2 }, bench(exampleScreen)] },
+          pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(exampleCount), bench(designTree)] },
+        { id: "screening", title: RT_STEPS[1]!.title, pieces: [{ kind: "step", n: 2 }, bench(exampleScreen), bench(screenCost)] },
         { id: "deviation", title: RT_STEPS[2]!.title, pieces: [{ kind: "step", n: 3 }, bench(exampleDeviation)] },
         { id: "standards", title: RT_STEPS[3]!.title, pieces: [{ kind: "step", n: 4 }] },
         { id: "index", title: RT_STEPS[4]!.title, pieces: [{ kind: "step", n: 5 }] },
