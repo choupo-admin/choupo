@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 110 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 120 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -254,3 +254,35 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 110 o
 | extraction | 1 * | tutorials/steady/absorption/extract03_acetic_acid_mibk_perry | dilute solute |
 | extraction | 2 * | tutorials/steady/absorption/extract01_ethanol_water_benzene | partly miscible solvents |
 | residue curves | gap | none | no case found for the homogeneous maps |
+| batch drying | 1 (canonical) | tutorials/batch/drying/dryer01_sucrose_tray | two periods, isotherm as the end point |
+| batch drying | 2 | tutorials/batch/drying/dryer02_characteristic_curves | four falling-rate curves |
+| batch drying | 3 | tutorials/batch/drying/dryer03_solid_temperature | temperature of the solid |
+| batch drying | 4 | tutorials/batch/drying/dryer04_two_rooms | two gases, one target |
+| continuous drying | 1 (canonical) | tutorials/steady/drying/solidDryer01_sugar | balance to the isotherm |
+| continuous drying | 2 | tutorials/steady/drying/solidDryer02_starved_air | limited by the gas |
+| continuous drying | 3 | tutorials/steady/drying/convDryer01_sugar_curve | rate over an area, co-current |
+| continuous drying | 4 | tutorials/steady/drying/convDryer02_sugar_countercurrent | counter-current |
+| continuous drying | 5 | tutorials/steady/drying/convDryer03_sugar_crossflow | cross-flow |
+| crystal drying | 1 (canonical) | tutorials/steady/drying/evapDryer01_nacl | no isotherm |
+| crystal drying | 2 * | tutorials/steady/drying/evapDryer02_energy_limited | limited by the heat |
+| spray drying | 1 (canonical) | tutorials/steady/drying/sprayDryer01_sugar | droplets, residence time |
+| spray drying | 2 * | tutorials/steady/drying/sprayDryer06_rea | coarse spray limited by time |
+| press filtration | 1 (canonical) | tutorials/steady/solids/filter02_caco3_pressWashing | a cycle with through-washing |
+| press filtration | 2 * | tutorials/steady/solids/filter04_leafFilter_sameAsFiltrateWash | wash along the path of the filtrate |
+| drum filtration | 1 (canonical) * | tutorials/steady/solids/filter01_caco3_rotaryDrum | continuous drum |
+| drum filtration | 2 * | tutorials/steady/solids/filter03_drum_area_medium_tabulatedWash | declared area, medium, tabulated wash |
+| filtration tests | 1 * | tutorials/steady/solids/filter05_calciumSilicate_measuredTest | cake constants from test rows |
+| reverse osmosis | 1 (canonical) | tutorials/steady/membranes/membrane01_RO_NaCl_seawater | one element |
+| reverse osmosis | 2 * | tutorials/steady/membranes/membrane03_concentration_polarization | film coefficient swept |
+| reverse osmosis | 3 * | tutorials/steady/membranes/membrane04_spacer_schock_miquel | spacer correlation |
+| reverse osmosis | 4 * | tutorials/steady/membranes/membrane05_train | elements in series |
+| ultrafiltration | 1 * | tutorials/steady/membranes/membrane19_uf_gel_polarisation | gel law, another solute |
+| ultrafiltration | 2 (canonical) | tutorials/steady/membranes/membrane29_labstak_m20_peg_nacl | bench cell, three concentrations |
+| ultrafiltration | 3 | tutorials/batch/membrane/diafilter04_peg_nacl_concentrate_wash | batch concentration |
+| ultrafiltration | 4 | tutorials/batch/membrane/diafilter04b_peg_nacl_wash | constant-volume wash |
+| batch nanofiltration | 1 (canonical) | tutorials/batch/membrane/diafilter01_nf_desalting | constant-volume wash, two salts |
+| batch nanofiltration | 2 * | tutorials/batch/membrane/diafilter02_fouling_decline | cake fouling |
+| appraisal | 1 (canonical) | tutorials/steady/economics/economics01_esterification_dcf | from sizing to cash flow |
+| appraisal | 2 * | tutorials/steady/economics/economics04_building_royalty_breakeven | building, royalty, break-even |
+| appraisal | 3 * | tutorials/steady/economics/economics05_books_working_capital | itemised working capital |
+| appraisal | 4 * | tutorials/steady/economics/economics05b_books_with_loan | loan |
