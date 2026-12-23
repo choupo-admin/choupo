@@ -46,12 +46,13 @@ import { rawRecordFor } from "../../case/catalogue.js";
 import { useMethodRun } from "../../case/methodRun.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import {
-  OT_CARDS, OT_CHAIN, OT_GROUPS, OT_LIMITS, OT_OPENING, OT_QUIZ, OT_STEPS, OT_WATER_RECORDED,
+  OT_CARDS, OT_GROUPS, OT_LIMITS, OT_OPENING, OT_QUIZ, OT_STEPS, OT_WATER_RECORDED,
   type OtCard, type OtGroup,
 } from "./openMolecularToolsLesson.js";
 import {
   formulaMass, R_GAS, recordNumber, waterInertia, waterMass, waterRrho,
 } from "./openMolecularRrho.js";
+import { BoxesFigure, RoutesFigure } from "./OpenMolecularToolsFigures.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import { setActiveMethodTool } from "./registry.js";
@@ -106,24 +107,6 @@ export function groupsOf(text: string | null, scheme: string): string[] {
   const m = new RegExp(`^\\s*${scheme}\\s*\\(([^\\n]*)\\)\\s*;`, "m").exec(text);
   if (!m) return [];
   return [...m[1]!.matchAll(/group\s+(\w+)\s*;/g)].map((g) => g[1]!);
-}
-
-function Chain(): JSX.Element {
-  return (
-    <Box data-ot-chain="">
-      <Group gap={6} align="stretch" wrap="wrap">
-        {OT_CHAIN.map((c, i) => (
-          <Group key={c.id} gap={6} wrap="nowrap" align="stretch">
-            <Box px="sm" py={6} data-ot-chain-box={c.id} style={{ ...CARD, minWidth: 130 }}>
-              <Text size="xs" fw={600}>{c.tool}</Text>
-              <Text size="xs" c="dimmed">{c.hands}</Text>
-            </Box>
-            {i < OT_CHAIN.length - 1 && <Text size="lg" c="dimmed" style={{ alignSelf: "center" }}>→</Text>}
-          </Group>
-        ))}
-      </Group>
-    </Box>
-  );
 }
 
 function CodeBlock({ card }: { card: OtCard }): JSX.Element {
@@ -396,10 +379,11 @@ export function OpenMolecularToolsTool(): JSX.Element {
     id: `s${n}`, title: OT_STEPS.find((s) => s.n === n)!.title,
   });
   const blocks: LessonBlock[] = [
-    { ...sec(1), pieces: [bench(figure), { kind: "step", n: 1 }, bench(<Chain />), bench(example1)] },
+    { ...sec(1), pieces: [bench(figure), { kind: "step", n: 1 }, bench(<RoutesFigure mark={<OriginMark of="page" arithmetic="a scheme of the relations of Sections 1 to 4" />} />), bench(example1)] },
     { ...sec(2), pieces: [{ kind: "step", n: 2 }, bench(example2)] },
     { ...sec(3), pieces: [{ kind: "step", n: 3 }, bench(example3)] },
-    { ...sec(4), pieces: [{ kind: "step", n: 4 }] },
+    { ...sec(4), pieces: [{ kind: "step", n: 4 },
+      bench(<BoxesFigure mark={<OriginMark of="page" arithmetic="prefactor = N_I V_II / ((N_II + 1) V_I) with the molecules and the areas drawn" />} />)] },
     { ...sec(5), pieces: [{ kind: "step", n: 5 }, bench(example4)] },
     {
       ...sec(6),
