@@ -139,6 +139,7 @@ ThermoPackage& ThermoPackage::operator=(ThermoPackage&& o) noexcept
         ionLegs_            = std::move(o.ionLegs_);
         aqueous_            = std::move(o.aqueous_);
         speciator_          = std::move(o.speciator_);
+        dedicated_          = std::move(o.dedicated_);   // C776 S2
         for (auto& p : phases_) if (p) p->rebindComponents(&components_);
         for (auto& p : phases_) if (p) p->rebindPureFluids(&pureFluid_);
         bindVapourReference();

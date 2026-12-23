@@ -325,8 +325,9 @@ temperature other than NBS's; an anchor form not implemented.
    -285.830 without a page); it must be read off the NBS page, as the LiBr
    rows were.  It moves B_h only.
 2. **The case run.**  `libr01_patek_absorption`'s `propertyManifest` was
-   re-pinned in S1 (hash only); the run of S1b is reported in the hand-over
-   (`saltSolutionTables` does not ask for the salt datum).
+   re-pinned in S1 (hash only); the run of S1b is reported in the hand-over.
+   Since S2 the package loads the formulation WITH the salt's record, so
+   the salt datum is computed at every load of the case (Sec. 6.1).
 3. **Pressure.**  The paper's states are at their vapour pressure, the
    anchors at 0.1 MPa; v dp for the liquid is of the order `components/water.dat`
    states for water (1.6 J/mol from Psat(298.15 K) to 1 bar), not carried.
@@ -352,12 +353,12 @@ Not done, by decision (this slice lands the props level alone):
    `components/LiBr.dat` carries the identity, the molar mass, the ion
    stoichiometry and the formation data of LiBr(cr) (Wagman 1982); the
    aqueous state and the hydrates are still owed.
-3. **A builder route.**  In `src/thermo/ThermoPackageBuilder.cpp`: the model
-   name list at the `activityModel` check (lines 3266-3269, today
-   `Pitzer | eNRTL | OlssonNaOH`), the dispatch beside `isOlsson` (lines
-   959-963), and a `buildPatekRoute` like `buildOlssonRoute` (line 3835) that
-   loads this record and refuses any salt but LiBr and any solvent but
-   water.
+3. **A builder route.**  SUPERSEDED 2026-12-23 (S2) by the architect's
+   decision: a case chooses a GENERAL model and never names a formulation;
+   the formulation dedicated to the exact set {LiBr, water} is FOUND at
+   package build (Sec. 6.1).  There is no `activityModel PatekLiBr` and no
+   `buildPatekRoute`; the Olsson route (`model OlssonNaOH;`) is the older
+   pattern this decision retires for new formulations.
 4. **The activity and caloric adapter.**  `ElectrolyteActivity`
    (`src/thermo/activityCoefficient/ElectrolyteActivity.{H,cpp}`, the
    `isOlsson_` branches at H:150-177, :215) must answer a_w from Eq. (1)
@@ -367,7 +368,10 @@ Not done, by decision (this slice lands the props level alone):
    Sec. 4), with the seam measured.  `src/thermo/AqueousCaloric.{H,cpp}`
    (the single-salt package branch, cpp:594; the `noLnGammaAccessor`
    registry, H:50, :101) must list it.
-5. **The gate lists.**  `bin/curate/check_no_unit_chemistry.py:47`
+5. **The gate lists.**  (S2: with the lookup no case declares
+   `model PatekLiBr;`, so `check_no_unit_chemistry`'s `IMPLEMENTED` need
+   not name it; the importer stages the registration and the coefficient
+   record from the run's observed pins.  Kept below as first written.)  `bin/curate/check_no_unit_chemistry.py:47`
    (`IMPLEMENTED`) must name `PatekLiBr` before any case can declare it;
    `bin/choupo-import:1145-1151` must stage
    `parameters/PatekLiBr/LiBr-water.dat` (and the Li-Br pair if the handover
@@ -375,3 +379,66 @@ Not done, by decision (this slice lands the props level alone):
 6. **A flowsheet case** with its balances (an absorber or a generator of a
    single-effect chiller), and the documentation of rule CLAUDE.md Sec. 3 for
    the route.
+
+### 6.1 S2 (2026-12-23): the dedicated formulation, found from the set
+
+Done (props level).  `data/standards/parameters/solution/LiBr-water.dat`
+REGISTERS the formulation against the set (`solute LiBr; solvent water;
+dedicatedFormulation { model PatekLiBr; }`, no number).  The solution tier
+was chosen because its records are already keyed by the constituent set
+(file name = the set sorted case-insensitively, `liquidProperty::
+setFileName`; SolutionLaw refuses a record for another set), are scanned
+and pinned by relevance to the case's components (PinCheck, `relevant:`),
+and are carried by the importer when pinned.  The coefficient record is
+derived, `parameters/<model>/<set>.dat`; no path is written twice.
+
+At build (`ThermoPackageBuilder::buildV2`, after the formulation's
+dispatch) `lookupDedicatedFormulation` (src/thermo/DedicatedFormulation.cpp)
+reads `parameters/solution/<set>.dat`; a `dedicatedFormulation` block loads
+its kernel ONCE (one map entry per kernel, none per salt), with
+`components/water.dat` and the salt's component record (so Bh() and Bs()
+are live on the package's copy), and prints `[dedicated formulation]`
+(citation, window, records, and that the package's activity and enthalpy
+remain the general model's).  `dedicatedFormulation off;` at the top of
+thermoPhysPropDict: announced as switched off, nothing loaded.
+`ThermoPackage::dedicatedFormulation(model, who)` returns it or refuses:
+off -> names the key; set without it -> names the registered set and the
+components missing from `components ( ... )` (and the extra ones).
+`saltSolutionTables` reads it from the package; its `formulation` key is
+refused by name (retired).
+
+### 6.2 What S3 (the flowsheet adapter) needs, exactly
+
+1. **The consumer.**  `ElectrolyteActivity` and `AqueousCaloric` must ask
+   `thermo.dedicatedFormulation("PatekLiBr", ...)` -- or better, take the
+   lookup at construction from the builder (`buildElectrolyte` is called
+   BEFORE the lookup in `buildV2`; the lookup must move ahead of the
+   dispatch, or the adapters must be wired after it).  The selection is
+   the lookup's alone: no `isPatek` flag from the case.
+2. **a_w** from Eq. (1) (`a_w = p(T,x)/p_s(T)`), **L_phi / Phi_H** from
+   Eq. (4) through `PhiH + Bh()` on the engine datum, the dilute end handed
+   to the Li-Br Pitzer pair with the seam measured (the Olsson pattern,
+   naoh-water-olsson1997.md Sec. 4); Sec. 5.2 shows the formulation's
+   dilution shape fails below ~20 wt % (B(n) drifts 10.8 kJ/mol to the
+   dilute end), so the handover band must be measured, not assumed.
+3. **The entropy trap.**  `purePhase(..., "gas").s(T, P)` returns the
+   standard-state entropy at P0 = 1 bar and IGNORES P
+   (Component::s_formation).  A vapour at 872.5 Pa carries
+   -R ln(p/P0) = +39.4 J/(mol K); without it S_gen of the Sec. 5.4 absorber
+   read 32.99 W/K instead of 4.19.  The adapter (or the entropy balance it
+   feeds) must apply the pressure term where the phase model does.
+4. **The window.**  Outside 273.16-500 K, above 0.75, or below Boryta's
+   line the kernel refuses; a flowsheet iterate can wander there.  The
+   adapter must decide (and announce) what a state outside the window does
+   -- the Olsson route's precedent is the blend to Pitzer.
+5. **The move constructor.**  `ThermoPackage::operator=(ThermoPackage&&)`
+   lists its members by hand; S2 added `dedicated_`.  Measured on the way:
+   `solvent_` (SolventIdentity, C1015) is NOT in that list, so a package
+   that is moved after `setSolventIdentity` loses it.  Not touched in S2.
+6. **A gate** "no case names a dedicated formulation" (wanted; needs the
+   owner's yes): it would read every case's dictionaries for a word that is
+   a registered kernel (`PatekLiBr`, from `parameters/solution/*.dat`
+   `dedicatedFormulation.model`) or a coefficient-record name
+   (`LiBr-water` as a value), and refuse it.  The defect it would have
+   caught: this tutorial's `formulation LiBr-water;` and
+   `components ( water )` before S2.

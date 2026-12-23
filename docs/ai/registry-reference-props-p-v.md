@@ -277,9 +277,8 @@ output.file* s
 
 
 ### saltSolutionTables
-Properties of an aqueous salt solution from a Patek-Klomfar formulation record (model PatekLiBr [`src/propertyOps/SaltSolutionTables.H`]
+Properties of an aqueous salt solution from the DEDICATED FORMULATION the engine found for the package's... [`src/propertyOps/SaltSolutionTables.H`]
 ```
-formulation* s
 point o
 point.T* n [K] >0
 point.w* n >=0 <=1

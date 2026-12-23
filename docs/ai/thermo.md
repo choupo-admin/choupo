@@ -777,7 +777,8 @@ moves it is refused there).  The crystallisation line is Boryta, J. Chem. Eng.
 Data 15 (1970) 142 (30 measured points to 70.08 wt %); a state below it, or
 above 70.08 wt %, is refused by name with the margin in K.  It is reached
 ONLY through the props operation `saltSolutionTables` (isosteres, the
-crystallisation line, single states); no flowsheet package can select it yet
+crystallisation line, single states), which reads it from the package as the
+set's DEDICATED FORMULATION (next paragraph); no flowsheet route uses it yet
 (what that needs: `docs/design/libr-water-patek2006.md` Sec. 6).  Tell a user
 two things: h and s are on the paper's datum (solution h = s = 0 at w 0.50,
 273.15 K), not the engine's element datum; and the paper's water h' and s'
@@ -790,6 +791,25 @@ and phi, an evaluated table, interpolated at 17.08 mol/kg), both computed at
 load from the record's `saltDatum` (design note Sec. 5).  Bench:
 `tutorials/props/electrolyte/libr01_patek_absorption`.  Theory Guide
 `sec:patek-libr`.
+
+**Dedicated formulations are found from the exact component set (C776 S2,
+2026-12-23).**  A case chooses a GENERAL model; it never names a
+formulation written for one mixture.  At package build
+(`ThermoPackageBuilder::buildV2`, `src/thermo/DedicatedFormulation.{H,cpp}`)
+the engine sorts the components case-insensitively into the solution tier's
+set name (`LiBr-water`), reads `parameters/solution/<set>.dat`, and if it
+carries `dedicatedFormulation { model <kernel>; }` loads
+`parameters/<kernel>/<set>.dat` once and prints `[dedicated formulation]`
+lines (citation, window, records).  One lookup, no per-salt branch; never
+chosen by state.  `dedicatedFormulation off;` at the top of
+`constant/thermoPhysPropDict` switches it off (announced).  A consumer calls
+`ThermoPackage::dedicatedFormulation(kernel, who)`; outside the set or
+switched off it is refused, naming the missing components or the switch.
+Registered today: {LiBr, water} -> `PatekLiBr`.  Reaches only
+`saltSolutionTables`; the package's activity and enthalpy stay the general
+model's until the flowsheet adapter exists.  If a user asks "how do I pick
+the LiBr formulation": declare `components ( LiBr water )`; there is nothing
+to pick.  Theory Guide `sec:dedicated-formulation`.
 
 **The evaporator's boiling-point rise is exact (C377 b).**  With an
 electrolyte package the evaporator solves a_w(m,T_b) Psat_w(T_b) =

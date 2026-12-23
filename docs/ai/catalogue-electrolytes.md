@@ -25,11 +25,11 @@ Used by pack `electrolytes`.  Key = the record's second name.  A pair `a-b` is O
 - OH: Cs, K, Li, Na
 - SO4: Cs, K, Li, Na, Rb
 
-## Solution records (solute-solvent) (13)
+## Solution records (solute-solvent) (14)
 
 Used by solid solubility and solution properties.  Key = the record's second name.  A pair `a-b` is ONE record, listed once; in a case it is written `a-b { }` in that order.  Search for BOTH names before saying a pair is missing.
 
-- water: alanine, asparticAcid, citricAcid, fumaricAcid, glutamicAcid, glycine, lacticAcid, malicAcid, NaCl, NaOH, succinicAcid, sucrose, tartaricAcid
+- water: alanine, asparticAcid, citricAcid, fumaricAcid, glutamicAcid, glycine, lacticAcid, LiBr, malicAcid, NaCl, NaOH, succinicAcid, sucrose, tartaricAcid
 
 ## Pitzer
 

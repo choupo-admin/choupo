@@ -7,25 +7,35 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 /*---------------------------------------------------------------------------*\
-  thermoPhysPropDict (v2) -- T1 ideal gamma-phi mixture.
-  Raoult DECLARED, not defaulted (gamma = 1 identically).
-  Migrated mechanically from the v1 flat form (physics identical);
-  v2 contract 2026-07-17.
+  thermoPhysPropDict -- aqueous lithium bromide.
+
+  The case declares WHAT is in the solution, `components ( LiBr water )`,
+  and a GENERAL model for it: the Pitzer electrolyte package (Li-Br pair).
+  It names no formulation.  At build the engine finds that this exact set
+  {LiBr, water} has a dedicated formulation registered in the catalogue
+  (parameters/solution/LiBr-water.dat), loads it once and announces it with
+  its citation and window ([dedicated formulation] lines of the log).  The
+  props operation saltSolutionTables reads it from the package.  To run
+  without it, write `dedicatedFormulation off;` here: the operation is then
+  refused by name.
 \*---------------------------------------------------------------------------*/
 
 recordType    thermophysicalPropertySystem;
 schemaVersion 1;
 
-components ( water );
+components ( LiBr water );
 
 equilibrium
 {
-    formulation gammaPhi;
+    formulation electrolyteGammaPhi;    // aqueous electrolyte x ideal vapour
 
-    liquid
+    aqueous
     {
-        activityModel ideal;
-        standardState pureLiquid;
+        activityModel
+        {
+            model Pitzer;               // the general model (single-salt adapter)
+        }
+        compositionBasis molality;
     }
 
     vapour

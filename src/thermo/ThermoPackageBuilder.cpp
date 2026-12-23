@@ -24,6 +24,7 @@
 #include "thermo/SystemClassifier.H"
 #include "thermo/LiquidPropertyDoor.H"
 #include "thermo/electrolyte/ReactiveVLE.H"
+#include "thermo/liquidProperty/DensityResolver.H"   // setFileName: the solution tier's set name (C776 S2)
 #include "thermo/liquidProperty/Measured.H"   // the case's marked measurements (C378 pilot)
 #include "thermo/PropertyVariants.H"   // named variants of the case system (C398 slice (a))
 #include "thermo/TransportGrammar.H"   // the one table of transport property blocks
@@ -2271,6 +2272,28 @@ ThermoPackage ThermoPackageBuilder::buildV2(const DictPtr& v2, const Database& d
     out.traceSelf();                                       // C398 review row CV-20
 
     auto eq = v2->subDict("equilibrium");
+
+    //  C776 S2: THE DEDICATED FORMULATION of the exact component set.  The
+    //  case chose a general model above; a formulation written for exactly
+    //  these components is found here, ONCE, from the set alone (the solution
+    //  tier's file name), announced with its citation and window, and held on
+    //  the package for whoever asks (ThermoPackage::dedicatedFormulation).
+    //  `dedicatedFormulation off;` switches it off.  DedicatedFormulation.H.
+    {
+        std::vector<std::size_t> all(out.n());
+        std::vector<std::string> names;
+        for (std::size_t i = 0; i < out.n(); ++i) { all[i] = i; names.push_back(out.comp(i).name()); }
+        std::string general = eq->lookupWordOrDefault("formulation", "?");
+        if (eq->found("aqueous"))
+        {
+            const AqueousActivityDeclaration d = readAqueousActivity(eq->subDict("aqueous"));
+            if (d.declared && !d.ionic.empty()) general = d.ionic;
+        }
+        out.setDedicatedFormulationLookup(lookupDedicatedFormulation(
+            names, liquidProperty::setDisplayName(out, all),
+            liquidProperty::setFileName(out, all),
+            v2->lookupWordOrDefault("dedicatedFormulation", ""), general));
+    }
     const bool hasAq = eq->found("aqueous");
     if (hasAq || (chem && !chem->solidPhases.empty()))
     {

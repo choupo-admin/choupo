@@ -30418,6 +30418,44 @@ re-recorded).
 Single-effect witness: \code{evaporator11\_naoh\_olsson\_50wt} rates
 Geankoplis's Example 32.4-3 (20 $\to$ 50\,wt\,\%).
 
+\subsection{Dedicated formulations: found from the exact component set}\label{sec:dedicated-formulation}
+
+A case chooses a GENERAL model for its liquid (an electrolyte package such
+as Pitzer, an activity-coefficient model, an equation of state).  Some
+mixtures also have a formulation fitted to that mixture alone, more
+accurate inside its window than any general model can be; the first is
+Patek and Klomfar's LiBr--water (Sec.~\ref{sec:patek-libr}).  The case
+never names such a formulation.  When the package is built the engine
+forms the set of its components, sorted case-insensitively and joined by
+hyphens --- \code{LiBr-water}, the file name the solution tier already
+uses for a set (the density laws of \file{parameters/solution/}) ---
+and reads
+\file{parameters/solution/<set>.dat}.  If that record carries
+\begin{verbatim}
+dedicatedFormulation { model PatekLiBr; }
+\end{verbatim}
+the named kernel is loaded once from \file{parameters/<model>/<set>.dat}
+(its coefficients, citation, window and the paper's check values, held at
+load) and the run announces it:
+\begin{verbatim}
+[dedicated formulation] {LiBr, water}: PatekLiBr -- <citation>
+[dedicated formulation]     valid <window>; registered ..., coefficients ...
+\end{verbatim}
+The rule is one lookup keyed by the exact set: a third component, or a
+missing one, makes another file name and finds nothing; nothing depends on
+the state, and no salt has a branch of its own in the code.  A case that
+wants the general model alone writes \code{dedicatedFormulation off;} at
+the top level of \file{constant/thermoPhysPropDict}: the registration is
+then announced as switched off.  A consumer asks the package for the
+formulation by kernel; a package whose set is not the registered one, or
+that switched it off, is refused, and the sentence names the components
+the registered set has and the package lacks (or the switch).
+
+Today the only consumer is the props operation \code{saltSolutionTables}.
+The package's own activity and enthalpy remain the general model's: a
+flowsheet does not yet see the dedicated formulation (the adapter is the
+next step, \file{docs/design/libr-water-patek2006.md} Sec.~6).
+
 \subsection{Aqueous lithium bromide: the \texttt{PatekLiBr} model}\label{sec:patek-libr}
 
 The working pair of an absorption chiller is aqueous LiBr near
@@ -30427,8 +30465,10 @@ Klomfar\cite{PatekKlomfar2006}: vapour pressure, density, isobaric heat
 capacity, enthalpy and entropy of the solution at vapour--liquid
 equilibrium as EXPLICIT functions of $T$ and the LiBr mole fraction $x$,
 273~K (or the crystallisation line) to 500~K, 0--75\,wt\,\%.  It is a
-PROPS-LEVEL model: the operation \code{saltSolutionTables} evaluates it; no
-flowsheet package selects it yet.  Coefficients, window, crystallisation
+PROPS-LEVEL model: it is the dedicated formulation of the set
+$\{$LiBr, water$\}$, found by the engine from a case's components
+(Sec.~\ref{sec:dedicated-formulation}), and the operation
+\code{saltSolutionTables} evaluates it; no flowsheet route uses it yet.  Coefficients, window, crystallisation
 points and the paper's check values are one record,
 \file{data/standards/parameters/PatekLiBr/LiBr-water.dat}; the reading and
 the measurements below are in \file{docs/design/libr-water-patek2006.md}.

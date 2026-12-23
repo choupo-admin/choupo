@@ -7,6 +7,7 @@
 #include "SaltSolutionTables.H"
 
 #include "thermo/RecordResolver.H"
+#include "thermo/ThermoPackage.H"
 #include "thermo/electrolyte/PatekLiBr.H"
 
 #include <cmath>
@@ -22,25 +23,21 @@ namespace Choupo {
 namespace {
 
 using electrolyte::PatekLiBr;
-namespace fs = std::filesystem;
 
-PatekLiBr loadFormulation(const DictPtr& dict, int verbosity)
+//  The formulation is the PACKAGE's: the dedicated formulation of the exact
+//  component set, found at build (C776 S2, thermo/DedicatedFormulation.H).
+//  The case names no formulation; the retired `formulation` key refuses.
+const PatekLiBr& loadFormulation(const DictPtr& dict, const ThermoPackage& thermo,
+                                 int verbosity)
 {
-    const std::string name = dict->lookupWord("formulation");
-    const std::string sub = "parameters/PatekLiBr/" + name + ".dat";
-    const fs::path rec = records::resolveRecord(sub);
-    if (rec.empty() || !fs::exists(rec))
-        throw std::runtime_error("saltSolutionTables: the formulation record '"
-            + sub + "' was not found (a sealed case carries it under constant/"
-            "parameters/PatekLiBr/).");
-    const fs::path wat = records::resolveRecord("components/water.dat");
-    if (wat.empty() || !fs::exists(wat))
-        throw std::runtime_error("saltSolutionTables: components/water.dat was"
-            " not found -- the formulation reads the water vapour pressure,"
-            " Eq. (28), from it.");
-    PatekLiBr m = PatekLiBr::fromRecord(Dictionary::fromFile(rec.string()),
-                                        Dictionary::fromFile(wat.string()),
-                                        rec.string());
+    if (dict->found("formulation"))
+        throw std::runtime_error("saltSolutionTables: `formulation "
+            + dict->lookupWord("formulation") + ";` is retired (C776 S2) -- the"
+            " case declares its components, `components ( LiBr water );` in"
+            " constant/thermoPhysPropDict, and the engine finds the dedicated"
+            " formulation of that exact set (announced as [dedicated formulation]"
+            " when the package is built).  Remove the line.");
+    const PatekLiBr& m = *thermo.dedicatedFormulation("PatekLiBr", "saltSolutionTables").patekLiBr;
     if (verbosity >= 1)
     {
         //  The worst check value, relative to one unit of its last digit.
@@ -91,7 +88,7 @@ std::string pct(scalar w)
 
 } // anonymous namespace
 
-int SaltSolutionTables::run(const DictPtr& dict, const ThermoPackage& /*thermo*/,
+int SaltSolutionTables::run(const DictPtr& dict, const ThermoPackage& thermo,
                             int verbosity)
 {
     diag_.clear();
@@ -106,7 +103,7 @@ int SaltSolutionTables::run(const DictPtr& dict, const ThermoPackage& /*thermo*/
             " block -- point { T ...; w ...; } | isosteres { w (...); from ...;"
             " to ...; n ...; } | crystallisation { }");
 
-    const PatekLiBr m = loadFormulation(dict, verbosity);
+    const PatekLiBr& m = loadFormulation(dict, thermo, verbosity);
 
     //  ---- point -------------------------------------------------------------
     if (hasPoint)

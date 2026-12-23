@@ -1,11 +1,16 @@
 # libr01_patek_absorption — the working pair of an absorption chiller
 
 `choupoProps` on aqueous lithium bromide, the solution that absorbs water vapour in a
-single-effect absorption chiller.  Every property comes from the formulation of Patek &
-Klomfar, Int. J. Refrig. 29 (2006) 566 (model `PatekLiBr`, record
+single-effect absorption chiller.  The case declares only what is in the solution,
+`components ( LiBr water )`, and a general model (the Pitzer electrolyte package).  It names
+no formulation: when the package is built, the engine finds that the exact set {LiBr, water}
+has a formulation written for it alone, registered in
+`data/standards/parameters/solution/LiBr-water.dat`, and announces it in the log
+(`[dedicated formulation]`, with its citation and window).  That formulation is Patek &
+Klomfar, Int. J. Refrig. 29 (2006) 566 (kernel `PatekLiBr`, coefficients
 `data/standards/parameters/PatekLiBr/LiBr-water.dat`); the crystallisation line is the 30
 measured points of Boryta, J. Chem. Eng. Data 15 (1970) 142.  The props operation is
-`saltSolutionTables`; four runs of it:
+`saltSolutionTables`, which reads the formulation from the package; four runs of it:
 
 * `isosteres`: p, rho, cp, h, s against T at w = 0.50, 0.55, 0.60, 0.65 (mass fraction of
   LiBr), 275 to 450 K in 5 K steps.  A row below the crystallisation line is NOT evaluated:
@@ -32,6 +37,12 @@ measured points of Boryta, J. Chem. Eng. Data 15 (1970) 142.  The props operatio
 
 ## What to check
 
+* The build lines `[dedicated formulation] {LiBr, water}: PatekLiBr -- ...` name the
+  formulation the engine found, its window and the record that registers it.  Add
+  `dedicatedFormulation off;` to `constant/thermoPhysPropDict` and the run says the
+  formulation is switched off, and every `saltSolutionTables` operation is refused by name;
+  remove `LiBr` from `components` and the refusal names `LiBr` as the missing component.
+
 * The run's load line: `the paper's check values: 30 reproduced within one unit of the last
   printed digit; worst p(x = 0.05, T = 450 K) = 835097.4769 against 835097.47 (0.69 of a
   digit)`.  Table 9 of the paper (p. 573) is reproduced at every load; a record or code change
@@ -46,7 +57,8 @@ measured points of Boryta, J. Chem. Eng. Data 15 (1970) 142.  The props operatio
 
 * h and s are on the paper's datum (water: u = s = 0 for the saturated liquid at the triple
   point; solution: h = s = 0 at w = 0.50, 273.15 K), not the engine's element datum.  This
-  case is a property bench; the model is not yet a route of a flowsheet package.
+  case is a property bench: the package's own activity and enthalpy are still the general
+  model's (Pitzer); the dedicated formulation reaches only the property operation.
 * The paper's own water equations for h' and s' exceed its stated deviation from IAPWS-95 in
   places (0.41 kJ/kg at 422 K against 0.33; 0.0015 kJ/(kg K) at 376 K against 0.001); the
   formulation is shipped as printed.  Detail: `docs/design/libr-water-patek2006.md`.

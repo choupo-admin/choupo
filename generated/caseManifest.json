@@ -24951,10 +24951,11 @@
     "saltSolutionTables"
    ],
    "thermo": {
-    "formulation": "gammaPhi",
+    "formulation": "electrolyteGammaPhi",
     "activityModels": [
-     "ideal"
-    ]
+     "Pitzer"
+    ],
+    "aqueousChemistry": true
    },
    "roles": [],
    "hasGolden": true
@@ -40385,6 +40386,7 @@
     "tutorials/ctrl/ctrl10_brine_concentration",
     "tutorials/props/electrolyte/enthalpy_naoh_water",
     "tutorials/props/electrolyte/estimatedSpecies01_announced",
+    "tutorials/props/electrolyte/libr01_patek_absorption",
     "tutorials/props/electrolyte/pitzer02_nacl_package",
     "tutorials/steady/crystallisation/crystalliser05_nacl_pitzer",
     "tutorials/steady/crystallisation/crystalliser12_nacl_pitzer_antisolvent",
@@ -41867,7 +41869,6 @@
     "tutorials/props/electrolyte/enrtl_mixed_nacl_ethanol_esteso",
     "tutorials/props/electrolyte/enrtl_multisalt_nacl_kcl",
     "tutorials/props/electrolyte/fpd01_nacl_freezing",
-    "tutorials/props/electrolyte/libr01_patek_absorption",
     "tutorials/props/electrolyte/meissner_q_curves",
     "tutorials/props/electrolyte/pitzer01_nacl",
     "tutorials/props/electrolyte/pitzer02_cacl2",
