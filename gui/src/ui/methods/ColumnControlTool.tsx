@@ -578,6 +578,9 @@ const WARN = "#ef5350";
 
 // ---- The cross-section ------------------------------------------------------
 
+/** The name of a structure as its catalogue label writes it, before the dash. */
+const shortName = (s: { label: string }): string => s.label.split(" --")[0]!.trim();
+
 interface SectionInput {
   structure: ControlStructure;
   nStages: number;
@@ -630,9 +633,14 @@ function ColumnSection(
       //  sensor is drawn at the middle of its own section and labelled as not
       //  selected.  Drawing it at a computed-looking position would claim a
       //  result nobody asked for.
-      const mid = loop.measuredAt === "rectifyingTray"
-        ? Math.max(lo, Math.round(nStages * 0.3))
+      const top = loop.measuredAt === "rectifyingTray";
+      let mid = top ? Math.max(lo, Math.round(nStages * 0.3))
         : Math.min(hi, Math.round(nStages * 0.72));
+      //  Two bubbles on one tray would read as one sensor with two valves.
+      if (sensorStage !== null && sensorLoop && Math.abs(mid - sensorStage) < 2) {
+        const away = top ? sensorStage - 2 : sensorStage + 2;
+        mid = away >= lo && away <= hi ? away : 2 * sensorStage - away;
+      }
       return trayPoint(mid, nStages, condenser);
     }
     return POINT_AT[loop.measuredAt] ?? null;
@@ -656,7 +664,7 @@ function ColumnSection(
       <svg viewBox={`0 0 ${FW} ${FH}`} width="100%" height="100%"
         preserveAspectRatio="xMidYMid meet" role="img"
         aria-label={`Cross-section of a two-product distillation column under `
-          + `the ${structure.name} control structure, with the instrument `
+          + `the ${shortName(structure)} control structure, with the instrument `
           + `bubbles, the control valves and the signal line from each `
           + `measurement to the valve it drives`}>
 
@@ -669,12 +677,6 @@ function ColumnSection(
             x2={SHELL_X1 - 6} y2={stageY(s, nStages, condenser)} stroke={GRID}
             strokeWidth={1} />
         ))}
-        <text x={(SHELL_X0 + SHELL_X1) / 2} y={SHELL_TOP - 10}
-          textAnchor="middle" fontSize={11} fill={INK}>
-          {nStages} stages: {trays.length} trays + reboiler
-          {condenser === "partial" ? " + partial condenser" : ""}
-        </text>
-
         {/* condenser, drum, reboiler */}
         <rect x={330} y={44} width={104} height={34} fill="none"
           stroke={STEEL} strokeWidth={1.6} rx={4} />
@@ -683,7 +685,7 @@ function ColumnSection(
         </text>
         <rect x={330} y={104} width={104} height={38} fill="none"
           stroke={STEEL} strokeWidth={1.6} rx={4} />
-        <text x={382} y={127} textAnchor="middle" fontSize={10} fill={INK}>
+        <text x={370} y={127} textAnchor="middle" fontSize={10} fill={INK}>
           reflux drum
         </text>
         <rect x={330} y={396} width={104} height={36} fill="none"
@@ -697,6 +699,12 @@ function ColumnSection(
         <polyline points={`${(SHELL_X0 + SHELL_X1) / 2},${SHELL_TOP} `
           + `${(SHELL_X0 + SHELL_X1) / 2},62 330,62`} fill="none"
           stroke={HOT} strokeWidth={2} />
+        <text x={(SHELL_X0 + SHELL_X1) / 2} y={SHELL_TOP - 10}
+          textAnchor="middle" fontSize={11} fill={INK}
+          stroke="var(--mantine-color-body)" strokeWidth={3} paintOrder="stroke">
+          {nStages} stages: {trays.length} trays + reboiler
+          {condenser === "partial" ? " + partial condenser" : ""}
+        </text>
         {/* condenser to drum */}
         <line x1={382} y1={78} x2={382} y2={104} stroke={COLD} strokeWidth={2} />
         {/* coolant into the condenser */}
@@ -709,21 +717,21 @@ function ColumnSection(
         {/* drum to distillate */}
         <polyline points="434,122 470,122 470,158 520,158" fill="none"
           stroke={COLD} strokeWidth={2} />
-        <text x={504} y={150} fontSize={11} fill={INK}>D</text>
+        <text x={526} y={162} fontSize={11} fill={INK}>D</text>
         {/* sump to reboiler and back */}
         <polyline points={`${SHELL_X1},414 300,414 300,414 330,414`}
           fill="none" stroke={STEEL} strokeWidth={2} />
         <polyline points={`330,400 300,400 300,${SHELL_BOT} `
           + `${SHELL_X1},${SHELL_BOT}`} fill="none" stroke={HOT}
           strokeWidth={2} />
-        <text x={244} y={396} fontSize={10} fill={INK}>boilup V</text>
+        <text x={230} y={386} fontSize={10} fill={INK}>boilup V</text>
         {/* steam into the reboiler */}
         <line x1={388} y1={432} x2={388} y2={458} stroke={HOT} strokeWidth={2} />
         <text x={396} y={456} fontSize={10} fill={INK}>steam</text>
         {/* bottoms */}
         <polyline points="434,424 520,424" fill="none" stroke={STEEL}
           strokeWidth={2} />
-        <text x={504} y={416} fontSize={11} fill={INK}>B</text>
+        <text x={526} y={428} fontSize={11} fill={INK}>B</text>
         {/* the sump itself */}
         <line x1={SHELL_X0} y1={SHELL_BOT} x2={SHELL_X0} y2={424}
           stroke={STEEL} strokeWidth={2} />
@@ -789,7 +797,7 @@ function ColumnSection(
         {sensorStage !== null && sensorLoop !== null && (
           <text x={trayPoint(sensorStage, nStages, condenser).x + 16}
             y={trayPoint(sensorStage, nStages, condenser).y + 3.5} fontSize={10}
-            fill={PICKED}>
+            fill={PICKED} stroke="var(--mantine-color-body)" strokeWidth={3} paintOrder="stroke">
             stage {sensorStage} — picked by the{" "}
             {sensorCriterion === "sensitivity"
               ? "sensitivity criterion" : "slope criterion"}
@@ -798,7 +806,7 @@ function ColumnSection(
         {sensorStage !== null && crossedSection && (
           <text x={trayPoint(sensorStage, nStages, condenser).x + 16}
             y={trayPoint(sensorStage, nStages, condenser).y + 17} fontSize={9}
-            fill={WARN}>
+            fill={WARN} stroke="var(--mantine-color-body)" strokeWidth={3} paintOrder="stroke">
             a {sectionOf(sensorStage, feedStage) === "strippingTray"
               ? "stripping tray, below the feed" : "rectifying tray, above the feed"}
             {" "}— see the notes under the figure
@@ -1138,7 +1146,7 @@ export function ColumnControlTool(): JSX.Element {
         <SegmentedControl size="xs" value={structureName} fullWidth
           orientation="vertical" onChange={setStructureName}
           data={catalogue.structures.map((s) => ({
-            label: s.name, value: s.name }))} />
+            label: shortName(s), value: s.name }))} />
       </Box>
       <Box>
         <Text size="xs" c="dimmed" mb={2}>
@@ -1401,7 +1409,7 @@ export function ColumnControlTool(): JSX.Element {
             arithmetic="5 valves − the inventory loops of the structure's record"
             note="the wiring is the catalogue record of the structure; the subtraction is this chapter's" />
           <Text {...MONO}>
-            inventory loops of {structure.name}: {nInventory} (pressure on {letterOf(valveOf(structure, "pressure"))},
+            inventory loops of {shortName(structure)}: {nInventory} (pressure on {letterOf(valveOf(structure, "pressure"))},
             drum level on {letterOf(valveOf(structure, "condenserLevel"))}, sump level on {letterOf(valveOf(structure, "reboilerLevel"))})
           </Text>
           <Text {...MONO}>
@@ -1432,7 +1440,7 @@ export function ColumnControlTool(): JSX.Element {
             arithmetic="the row of the naming table, read from the structure's record"
             note="the catalogue record of the structure" />
           <Text {...MONO}>
-            {structure.name}: free {structure.freeForComposition.map(letterOf).join(", ")};
+            {shortName(structure)}: free {structure.freeForComposition.map(letterOf).join(", ")};
             drum level on {letterOf(valveOf(structure, "condenserLevel"))};
             sump level on {letterOf(valveOf(structure, "reboilerLevel"))}
           </Text>
@@ -1460,8 +1468,8 @@ export function ColumnControlTool(): JSX.Element {
           ))}
           <Text size="xs">
             {sensorLoop
-              ? <>The handle of the chart, {handleLabel}, drives the {sensorLoop.measuredAt === "rectifyingTray" ? "top" : "bottom"} temperature loop of {structure.name}.</>
-              : <>The handle of the chart, {handleLabel}, is held on {structure.loops.find((l) => l.manipulates === handle)?.controlled ?? "an inventory"} in {structure.name}, and no temperature loop of this structure uses it.</>}
+              ? <>The handle of the chart, {handleLabel}, drives the {sensorLoop.measuredAt === "rectifyingTray" ? "top" : "bottom"} temperature loop of {shortName(structure)}.</>
+              : <>The handle of the chart, {handleLabel}, is held on {structure.loops.find((l) => l.manipulates === handle)?.controlled ?? "an inventory"} in {shortName(structure)}, and no temperature loop of this structure uses it.</>}
           </Text>
         </>
       ) : (
@@ -1528,7 +1536,7 @@ export function ColumnControlTool(): JSX.Element {
       {view0?.drum ? (
         <>
           <Text {...MONO}>
-            L = {fx(view0.drum.L, 3)}, D = {fx(view0.drum.D, 3)} (the engine's units; only the ratio is used)
+            L = {fx(view0.drum.L, 3)} kmol/s, D = {fx(view0.drum.D, 3)} kmol/s; only the ratio is used
           </Text>
           <Text {...MONO}>
             L/D = {fx(view0.drum.ratio, 4)}: the {view0.drum.larger} is the larger stream
@@ -1557,7 +1565,7 @@ export function ColumnControlTool(): JSX.Element {
       </Text>
       {structure && sensorLoop === null && (
         <Text size="xs" c="red">
-          In {structure.name}, {handleLabel} is spent on{" "}
+          In {shortName(structure)}, {handleLabel} is spent on{" "}
           {structure.loops.find((l) => l.manipulates === handle)?.controlled ?? "an inventory"}.
           The sensitivity above is a valid perturbation of this column, and no loop of this structure drives it.
         </Text>

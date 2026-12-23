@@ -38,7 +38,7 @@ export const CASE_STUDY_OPENING = "An industrial splitter takes a feed of nine c
   + "that built it, in the order an engineer takes them: what the separation asks, which model prices the equilibrium, "
   + "what is left to choose, a first estimate by shortcut, the stage-by-stage answer, what the reflux costs, how real a tray "
   + "is, whether the shell carries the flows, what the two duties are, how the products are held, what happens when the "
-  + "cooling fails, and what a column that does not converge says.  Each step shows the numbers the engine gives for this "
+  + "cooling fails, and what a column that does not converge says.  Each section shows the numbers the engine gives for this "
   + "column, the number the plant gave, and hands on to the chapter that teaches the method.";
 
 export const CASE_STUDY_STEPS: readonly LessonStep[] = [
@@ -67,13 +67,13 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       + "the plant's top pressure, one number for every stage.  The reflux leaves the condenser colder than its "
       + "{@bubble-point|bubble point}: the engine splits the condenser duty into the part that condenses and the part "
       + "that {@subcooling|subcools}, and the subcooling needs a coolant colder than the reflux, which the case's "
-      + "cooling water is not (an engine request is open).  The liquid on every stage is also checked for "
+      + "cooling water is not.  The liquid on every stage is also checked for "
       + "{@tangent-plane-distance|stability}.",
     leadsTo: {
       tool: "mixture-equilibrium",
       toolLabel: "Liquid mixtures",
       stepTitle: "Two ways to write the fugacity of the liquid",
-      body: "That chapter builds the two models of the liquid and the vapour that the case declares; the choice of the column pressure against the coolant is the step \"Column pressure and the condenser coolant\" of the column-design chapter.",
+      body: "That chapter builds the two models of the liquid and the vapour that the case declares; the choice of the column pressure against the coolant is the section \"Column pressure and the condenser coolant\" of the column-design chapter.",
     },
   },
   {
@@ -128,7 +128,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       tool: "glass-column",
       toolLabel: "Glass column",
       stepTitle: "A steady state, animated",
-      body: "That chapter shows a converged column stage by stage, so the numbers of this step can be read inside the column.",
+      body: "That chapter shows a converged column stage by stage, so the numbers of this section can be read inside the column.",
     },
   },
   {
@@ -150,7 +150,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Trays or packing, and how real a stage is",
-    body: "Every stage so far is an {@equilibrium-stage|equilibrium stage}; a real tray is not one.  The plant measured the "
+    body: "The shortcut counts {@equilibrium-stage|equilibrium stages}; a real tray is not one.  The plant measured the "
       + "Murphree efficiency of its trays and the case takes it as an input, above one, as a tray whose "
       + "liquid is not mixed can show; the engine does not compute it.  The card puts the column at the measured "
       + "efficiency beside the same column at an efficiency of one: at this reflux the products and the duty hardly "
@@ -169,8 +169,8 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
     title: "Diameter and height: does the shell carry the flows",
     body: "The sibling case rates the plant's own two-pass valve tray at the diameter the plant built and reports how "
       + "close to flooding the busiest stage runs, the largest backup of liquid in a downcomer against the limit the "
-      + "engine applies, and the pressure drop of the whole column.  The diameters the two sections ask for bracket the "
-      + "built one, and no stage has a downcomer beyond its limit.  The case holds one pressure for every stage, so the "
+      + "engine applies, and the pressure drop of the whole column.  The diameters the two sections ask for are both slightly "
+      + "larger than the built one, and no stage has a downcomer beyond its limit.  The case holds one pressure for every stage, so the "
       + "drop is reported and not fed back to the equilibrium.  The plant's height and the shell height the costing "
       + "prices are both on the card.",
     leadsTo: {
@@ -191,7 +191,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       + "{@thermosiphon-circulation|thermosiphon} flow, and from the {@film-condensation|condensate film} of the condenser.  "
       + "The steam and the cooling water are the utilities the case names, and the plant's own boiler duty is a "
       + "comparison.  A {@heat-pump|heat pump} that lifts the overhead heat to the reboiler is another way to supply the same "
-      + "duties, and it is the subject of its own case, not of this step.",
+      + "duties, and it is the subject of its own case, not of this section.",
     leadsTo: {
       tool: "utilities-heat-quality",
       toolLabel: "Heating and cooling utilities",
@@ -239,7 +239,7 @@ export const CASE_STUDY_STEPS: readonly LessonStep[] = [
       + "returns, and a distillate larger than the feed.  Each stops in a fraction of a second with the sentence on "
       + "the card, printed as the engine wrote it.  A run that passes the check and then fails to converge is a "
       + "different problem, and the chapters named here diagnose it from the {@residual|residuals}.  The variants of the column "
-      + "in other plants are in the last step of the system chapter.",
+      + "in other plants are in the section \"Variants of the column and the chapters that treat them\" of the system chapter.",
     leadsTo: {
       tool: "fault-diagnosis",
       toolLabel: "Fault diagnosis",
@@ -268,7 +268,7 @@ export const CASE_STUDY_QUIZ: readonly QuizQuestion[] = [
   { id: "efficiency-effect", q: "At the plant's reflux, setting the tray efficiency to one changes the two key purities by a small fraction of a per cent.  What does that say?", steps: [5, 7],
     options: ["The column works close to its minimum reflux with many stages, near a pinch, so the effective number of stages is not what limits the separation", "The efficiency is not used by the engine", "The plant's efficiency measurement is wrong", "The shortcut column is exact for this feed"],
     correct: 0,
-    feedback: "Near the minimum reflux the operating line approaches the equilibrium curve and many stages change the compositions little, so a change of the effective number of stages through the efficiency moves the products little; the ratio of reflux to its minimum is a row of the step's table." },
+    feedback: "Near the minimum reflux the operating line approaches the equilibrium curve and many stages change the compositions little, so a change of the effective number of stages through the efficiency moves the products little; the ratio of reflux to its minimum is the first row of the table \"Efficiency as measured and at one\"." },
   { id: "subcooling-coolant", q: "The reflux leaves the condenser colder than the cooling water that is supplied.  Which statement holds?", steps: [2, 9],
     options: ["The subcooling part of the duty needs a coolant colder than the reflux, and the engine does not yet check it against the utility", "The engine raises the reflux temperature to the water's", "The subcooling duty is zero when the water is warmer", "The condenser duty is then split equally"],
     correct: 0,
@@ -287,11 +287,10 @@ export const CASE_STUDY_LIMITS: readonly { id: string; title: string; body: stri
   {
     id: "runs",
     title: "Runs of the chapter",
-    body: "Every number is read from a table written from the tracked files of five cases: the measured splitter, its "
+    body: "Every number is read from the stored results of five cases: the measured splitter, its "
       + "rated and costed sibling, the same column with ideal trays, the shortcut that stops, and the shortcut on the "
-      + "feed without the butenes.  The splitter takes longer than a page waits, so the page does not run it; the test "
-      + "of the chapter holds the table equal to the cases' own goldens.  The temperature profile of step 10 is a "
-      + "recorded run of the sibling case, held equal to the golden at its two ends.  Only the damaged copies of step 12 "
+      + "feed without the butenes.  The splitter takes longer than a page waits, so the page does not run it.  "
+      + "The temperature profile is a recorded run of the sibling case.  Only the three damaged copies "
       + "run live.",
   },
   {
@@ -320,7 +319,7 @@ export const CASE_STUDY_LIMITS: readonly { id: string; title: string; body: stri
   {
     id: "minor-keys",
     title: "The plant's own balance on the minor keys",
-    body: "The plant's flows close, and its key compositions agree with the engine's within the rounding of the paper, "
+    body: "The plant's flows close, and its key compositions agree with the engine's within one per cent, "
       + "but the two minor keys miss in opposite senses and the paper's own component balance does not close on them.  "
       + "The chapter compares only the two keys and says so.",
   },

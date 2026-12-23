@@ -114,8 +114,8 @@ export const COLUMN_CONTROL_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "L/D", means: "The reflux ratio used as a handle in its own "
         + "right, in place of the reflux flow.  A ratio structure moves both flows "
-        + "together, which makes the last row of the table a different arrangement "
-        + "from the first.", unit: "-" },
+        + "together, which makes (L/D)(V/B) a different arrangement "
+        + "from LV.", unit: "-" },
       { sym: "V/B", means: "The boilup ratio, the sump-end counterpart of "
         + "L/D.", unit: "-" },
     ],
@@ -259,7 +259,7 @@ export const COLUMN_CONTROL_LIMITS: readonly {
     title: "No dynamics: the column is held at steady state",
     body: "A level that moves is an accumulation term and needs a dynamic column; Choupo's "
       + "dynamic tier is stirred vessels (the reactor, a tank with a level loop, a "
-      + "quasi-steady wrapper) and a few reference plants, and no column of the corpus is "
+      + "quasi-steady wrapper) and a few reference plants, and no column of the shipped cases is "
       + "under control.  The chapter therefore draws no response curve, no settling time "
       + "and no tuning; a computed animation would persuade more than a still drawing and "
       + "would state a transient the engine did not solve.",
@@ -330,7 +330,7 @@ export const COLUMN_CONTROL_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "Five handles stand against the three quantities held in every "
       + "structure: pressure and the two levels, each held by a stream leaving "
-      + "its vessel (section 1).",
+      + "its vessel.",
   },
   {
     id: "naming", steps: [2],
@@ -344,7 +344,7 @@ export const COLUMN_CONTROL_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "The structure is named after the pair that remains once the "
       + "levels are assigned; in LV the levels ride on the products, leaving "
-      + "reflux and boilup (section 2).",
+      + "reflux and boilup.",
   },
   {
     id: "interaction", steps: [3],
@@ -358,7 +358,7 @@ export const COLUMN_CONTROL_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "Raising the reflux sharpens the top and changes the bottom, and "
       + "the reverse; the loops interact.  The chapter does not score structures "
-      + "because Choupo computes no gain matrix (section 3).",
+      + "because Choupo computes no gain matrix.",
   },
   {
     id: "sensitive-tray", steps: [4],
@@ -372,8 +372,7 @@ export const COLUMN_CONTROL_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "The substitution of temperature for composition creates a "
       + "second choice, computed on the chart's column by two classical "
-      + "criteria; the sign of the response can change along the column "
-      + "(section 4).",
+      + "criteria; the sign of the response can change along the column.",
   },
   {
     id: "no-correct-structure", steps: [5],
@@ -388,6 +387,6 @@ export const COLUMN_CONTROL_QUIZ: readonly QuizQuestion[] = [
     feedback: "No single structure applies to every column; the choice depends "
       + "on which end carries the tight specification, the reflux against the "
       + "distillate and the other conditions listed, and dual-composition "
-      + "control is not the only serious option (section 5).",
+      + "control is not the only serious option.",
   },
 ];

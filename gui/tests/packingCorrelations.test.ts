@@ -181,12 +181,12 @@ describe("(d) the claims of the prose", () => {
     expect(diag("wangGas", "wang_RSR03_BS", "meanDev_kG")!).toBeGreaterThan(0);
     expect(diag("wangGas", "wang_MP250Y_WangFilms", "aad_kG")!).toBeLessThan(5);
   });
-  it("step 7: the bed of step 1 is far from flood, the bed near flood is a different gas flow, thirty times, and the chart reads high on the wet drop", () => {
+  it("step 7: the first bed is far from flood, the bed near flood is a different gas flow, thirty times, and the chart reads high on the wet drop", () => {
     expect(kpi("packedAbsorber03_CO2_water_mellapak250Y", "floodFraction_max")!).toBeLessThan(1e-3);
     expect(kpi("packedAbsorber03c_gpdc_near_flood", "floodFraction_max")!).toBeGreaterThan(0.5);
     expect(kpi("packedAbsorber03c_gpdc_near_flood", "floodFraction_max")!).toBeLessThan(1);
     expect(kpi("packedAbsorber03c_gpdc_near_flood", "V_in")! / kpi("packedAbsorber03_CO2_water_mellapak250Y", "V_in")!).toBeCloseTo(30, 9);
-    expect(stepRows(7).find((r) => r.what === "gas feed, near flood / step 1")!.value).toBeCloseTo(30, 9);
+    expect(stepRows(7).find((r) => r.what === "gas feed, near flood / the first bed")!.value).toBeCloseTo(30, 9);
     expect(diag("hydraulics", "wang_MP250Y_GPDC", "meanDev_dPdz_wet")!).toBeGreaterThan(50);
     expect(diag("hydraulics", "wang_MP250Y_RBF", "meanDev_holdup")!).toBeLessThan(0);
     expect(diag("hydraulics", "wang_MP250Y_RBF", "nFlooded")).toBe(0);

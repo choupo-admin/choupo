@@ -171,7 +171,7 @@ export const STEAMDIST_LIMITS: readonly { id: string; title: string; body: strin
       + "returns the upper end of its own bisection and a vapour evaluated a little above it, so the two routes agree to "
       + "the third decimal of the vapour and no closer.  The scans of the case "
       + "cover the windows in which the engine's three-phase search answers this charge at every grid value; the README of "
-      + "the case says what the search publishes outside them, and the defect is filed for the engine session.",
+      + "the case says what the search publishes outside them.",
   },
   {
     id: "pair",
@@ -179,7 +179,7 @@ export const STEAMDIST_LIMITS: readonly { id: string; title: string; body: strin
     body: "The liquid activities come from the catalogue pair of benzene and water, fitted to measured mutual solubilities "
       + "and {@tie-line|tie lines}.  The boiling point the pair record quotes from the literature was judged against the model and was "
       + "kept out of the fit, so the comparison of the second example is a test of the model at one pressure, and the "
-      + "lower pressure of the fifth step stands uncompared.",
+      + "lower pressure of Example 5 stands uncompared.",
   },
   {
     id: "ideal-vapour",
@@ -221,7 +221,7 @@ export const STEAMDIST_QUIZ: readonly QuizQuestion[] = [
     q: "At what temperature do two immiscible liquids boil together at a given pressure?",
     options: ["Where the sum of their two vapour pressures equals the pressure", "At the boiling point of the more volatile liquid", "At the mole-fraction average of the two boiling points", "Where the larger of the two vapour pressures equals the pressure"],
     correct: 0,
-    feedback: "Each liquid, being nearly pure, exerts its own full vapour pressure; the pot boils when the two together reach the pressure of the still (step 1).",
+    feedback: "Each liquid, being nearly pure, exerts its own full vapour pressure; the pot boils when the two together reach the pressure of the still.",
     steps: [1],
   },
   {
@@ -237,7 +237,7 @@ export const STEAMDIST_QUIZ: readonly QuizQuestion[] = [
     q: "More water is added to a pot in which water and benzene are boiling as two liquids.  What happens to the composition of the vapour?",
     options: ["It stays the same while both liquids are present", "It becomes richer in water", "It becomes richer in benzene", "It follows the overall composition of the pot"],
     correct: 0,
-    feedback: "The vapour of the three-phase boiling is fixed by the two vapour pressures at the plateau temperature; the amounts of the liquids change how long the plateau lasts, as the lever rule of step 4 counts.",
+    feedback: "The vapour of the three-phase boiling is fixed by the two vapour pressures at the plateau temperature; the amounts of the liquids change how long the plateau lasts, as the lever rule of Example 4 counts.",
     steps: [3, 4],
   },
   {
@@ -245,7 +245,7 @@ export const STEAMDIST_QUIZ: readonly QuizQuestion[] = [
     q: "Why is the mass of steam per kilogram of organic often modest even when the vapour is mostly water by moles?",
     options: ["The molar mass of water is small compared with that of the organic", "Steam is denser than the organic vapour", "The organic has the higher vapour pressure", "Water condenses before it leaves the pot"],
     correct: 0,
-    feedback: "The mass ratio is the mole ratio times the ratio of the molar masses, water over organic (step 3), and water is among the lightest of molecules.",
+    feedback: "The mass ratio is the mole ratio times the ratio of the molar masses, water over organic, and water is among the lightest of molecules.",
     steps: [3],
   },
   {
@@ -253,7 +253,7 @@ export const STEAMDIST_QUIZ: readonly QuizQuestion[] = [
     q: "An equimolar charge of water and benzene is boiled at atmospheric pressure.  Which liquid is used up first?",
     options: ["The benzene-rich liquid, because the vapour is richer in benzene than the charge", "The water-rich liquid, because water is the lighter molecule", "Both at the same moment", "Whichever has the higher boiling point"],
     correct: 0,
-    feedback: "The vapour of the plateau holds more benzene than the charge, so benzene leaves faster than its share; the engine's scan shows the benzene-rich liquid gone one grid step above the plateau (step 4).",
+    feedback: "The vapour of the plateau holds more benzene than the charge, so benzene leaves faster than its share; the engine's scan shows the benzene-rich liquid gone one grid step above the plateau.",
     steps: [4],
   },
 ];

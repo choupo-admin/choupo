@@ -40,7 +40,7 @@ import { CS, SHORTCUT_REFUSAL, MODEL_ACTIVITY, MODEL_VAPOUR, caseStudyProblemSol
 
 export const CASE_STUDY_THEORY_LABEL = "sec:column-case-study";
 
-const sig = (v: number | null): string => (typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(6))) : "—");
+const sig = (v: number | null, digits = 6): string => (typeof v === "number" && Number.isFinite(v) ? String(Number(v.toPrecision(digits))) : "—");
 const CARD = { border: "1px solid var(--mantine-color-default-border)", borderRadius: 4 } as const;
 const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 
@@ -49,7 +49,7 @@ function NumberCard({ n, title, extra }: { n: number; title: string; extra?: Rea
   return (
     <Box p="xs" style={CARD} data-card={`step${n}`}>
       <Title order={5}>{title}</Title>
-      <OriginMark of="engine" run={{ mode: "recorded", case: CS.measured, commit: "goldens of the five cases" }} note="the rows marked engine are golden rows of the cases named in the last column" />
+      <OriginMark of="engine" run={{ mode: "recorded", case: CS.measured, commit: "stored results of the five cases" }} note="the rows marked engine are stored results of the cases named in the last column" />
       <OriginMark of="page" arithmetic="a unit conversion, a sum or difference of two engine numbers, a ratio, a relative difference" note="the rows marked page are the page's arithmetic" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={`step${n}`}>
@@ -57,7 +57,7 @@ function NumberCard({ n, title, extra }: { n: number; title: string; extra?: Rea
           <Table.Tbody>
             {rows.map((r, i) => (
               <Table.Tr key={i} data-number-of={r.by}>
-                <Table.Td>{r.what}</Table.Td><Table.Td style={{ textAlign: "right" }}>{sig(r.value)}</Table.Td>
+                <Table.Td>{r.what}</Table.Td><Table.Td style={{ textAlign: "right" }}>{r.by === "page" ? sig(r.value, 4) : sig(r.value)}</Table.Td>
                 <Table.Td>{r.unit}</Table.Td><Table.Td>{r.by}</Table.Td><Table.Td>{r.of}</Table.Td>
               </Table.Tr>
             ))}
@@ -72,7 +72,7 @@ function NumberCard({ n, title, extra }: { n: number; title: string; extra?: Rea
 const stopSentence = (
   <Box mt="xs" data-sentence="">
     <Text size="xs" c="dimmed">The engine's own sentence, on the full feed ({CS.shortcutRefused.split("/").pop()}; the run stops, no number is produced):</Text>
-    <Text size="xs" style={{ fontFamily: "monospace" }}>{SHORTCUT_REFUSAL}</Text>
+    <Text size="xs" style={{ fontFamily: "monospace" }}>{SHORTCUT_REFUSAL.replace(/\s*-- use\s*$/, " …")}</Text>
   </Box>
 );
 const models = (
@@ -138,7 +138,7 @@ function Problems(): JSX.Element {
     <Stack gap="sm" data-problems="">
       <OriginMark of={["page", "assumption"]}
         assumed={<>the numbers of each statement; no property is looked up</>}
-        arithmetic="the arithmetic of the steps above, evaluated on the numbers of each statement"
+        arithmetic="the arithmetic of the sections above, evaluated on the numbers of each statement"
         note="the problems are on states that appear nowhere else in the chapter; their solutions are the page's arithmetic" />
       {CASE_STUDY_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>

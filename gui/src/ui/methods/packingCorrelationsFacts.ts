@@ -96,6 +96,9 @@ const SHORT = (p: string): string => p.split("/").pop()!.split("_")[0]!;
 const A1 = "packingAnchor01", A2 = "packingAnchor02", A3 = "packingAnchor03", H1 = "packingHydraulics01", H2 = "packingHydraulics02";
 void SHORT; void A1; void A2; void A3; void H1; void H2;
 
+/** The reader's name of a law the case declares by a keyword. */
+const lawName = (k: string): string => ({ RochaBravoFair: "Rocha-Bravo-Fair", Wang: "fitted on the second laboratory" } as Record<string, string>)[k] ?? k;
+
 export function stepRows(n: number): Row[] {
   const a = "packedAbsorber03";
   switch (n) {
@@ -170,18 +173,18 @@ export function stepRows(n: number): Row[] {
       ...trio("hydraulics", "wang_RSR03_BS", "holdup", "holdup, Super-Ring 0.3, Billet-Schultes", "packingHydraulics01"),
       ...trio("raschig", "sheet_RSR03_BS", "dPdz_wet", "irrigated pressure drop against the maker's sheet, Super-Ring 0.3", "packingHydraulics02"),
       ...trio("raschig", "sheet_RSR05_BS", "dPdz_wet", "irrigated pressure drop against the maker's sheet, Super-Ring 0.5", "packingHydraulics02"),
-      eng("largest flood fraction, bed of step 1", kpi(A03, "floodFraction_max"), "-", A03),
-      eng("gas feed of the bed of step 1", kpi(A03, "V_in"), "kmol/s", A03),
+      eng("largest flood fraction, the first bed", kpi(A03, "floodFraction_max"), "-", A03),
+      eng("gas feed of the first bed", kpi(A03, "V_in"), "kmol/s", A03),
       eng("largest flood fraction, bed near flood (generalised chart)", kpi(A03C, "floodFraction_max"), "-", A03C),
       eng("gas feed of the bed near flood", kpi(A03C, "V_in"), "kmol/s", A03C),
-      pg("gas feed, near flood / step 1", ratio(kpi(A03C, "V_in"), kpi(A03, "V_in")), "-", "packedAbsorber03c / 03"),
+      pg("gas feed, near flood / the first bed", ratio(kpi(A03C, "V_in"), kpi(A03, "V_in")), "-", "packedAbsorber03c / 03"),
       eng("pressure drop of the bed near flood", kpi(A03C, "dP_bed_Pa"), "Pa", A03C),
     ];
     case 8: return R.fourWay.flatMap((r) => [
-      eng(`H_OG, area ${r.effectiveArea}, films ${r.filmCoefficients}`, r.H_OG, "m", a),
-      eng(`N_OG, area ${r.effectiveArea}, films ${r.filmCoefficients}`, r.N_OG, "-", a),
-      eng(`recovery, area ${r.effectiveArea}, films ${r.filmCoefficients}`, r.recovery, "-", a),
-      pg(`H_OG / shipped, area ${r.effectiveArea}, films ${r.filmCoefficients}`, ratio(r.H_OG, shippedHOG()), "-", a),
+      eng(`H_OG, area ${lawName(r.effectiveArea)}, films ${lawName(r.filmCoefficients)}`, r.H_OG, "m", a),
+      eng(`N_OG, area ${lawName(r.effectiveArea)}, films ${lawName(r.filmCoefficients)}`, r.N_OG, "-", a),
+      eng(`recovery, area ${lawName(r.effectiveArea)}, films ${lawName(r.filmCoefficients)}`, r.recovery, "-", a),
+      pg(`H_OG / shipped, area ${lawName(r.effectiveArea)}, films ${lawName(r.filmCoefficients)}`, ratio(r.H_OG, shippedHOG()), "-", a),
     ]);
     default: return [];
   }

@@ -135,13 +135,13 @@ export function stepRows(n: number): Row[] {
 export const DEFECTS = [
   { id: "not-published", file: "system/flowsheetDict", n: 1,
     text: "A distillationColumn publishes only its products and side draws (ColumnPublish.cpp:488-509): not its top vapour V1 = (R+1) D, not its reflux, and its reboiler duty cannot be fed by a stream (docs/ai/energy.md sec. 4: the reboiler is a heat PORT that cools a supplier, one duty, no partial supply).",
-    means: "The heat-pump loop is built beside the column, and its feed is declared at the column's own top state and checked against the column's reflux, distillate and top temperature; the steam trim is the page's subtraction, not a wired stream.  The numbers of steps 3 and 6 are therefore consistent by construction and by that check, not by the engine closing one flowsheet." },
+    means: "The heat-pump loop is built beside the column, and its feed is declared at the column's own top state and checked against the column's reflux, distillate and top temperature; the steam trim is the page's subtraction, not a wired stream.  The numbers of the heat pump and of the before-and-after are therefore consistent by construction and by that check, not by the engine closing one flowsheet." },
   { id: "negative-coil", file: "README.md", n: 2,
     text: "the coil's -92.8 kW (-311 W/K) is the package's entropy of condensing this mixture at 11 bar being 1.4 % larger than its enthalpy allows at the coil's cold end (the same value with a `heater` in the coil's place: the phase changer is not the cause).  It was -46.9 kW on the Watson estimate of the latent heats that the sourced data of 2026-12 replaced, so that estimate was not the cause either.  Open engine finding, not hidden.",
-    means: "The ledger of the loop (step 7) contains one impossible value, so its sum is not a physical total; the other three units are lower bounds that may carry the same bias, and the by-hand loss of the coil is shown beside it." },
+    means: "The ledger of the loop contains one impossible value, so its sum is not a physical total; the other three units are lower bounds that may carry the same bias, and the by-hand loss of the coil is shown beside it." },
   { id: "blind-ledger", file: "README.md", n: 3,
     text: "The PLANT row of THIS run also prints eta_II = 0.250: that is W_sep_min over the SHAFT work only, blind to the steam trim; the 14.1 % above counts both.",
-    means: "The engine's own summary efficiency of the twin cannot be used for the before-and-after; the page forms the efficiency from the exergy bought, steam and work.  The same blindness hides the steam's drop (step 2): the steam is a utility, not a unit, which the engine's ledger does not see." },
+    means: "The engine's own summary efficiency of the twin cannot be used for the before-and-after; the page forms the efficiency from the exergy bought, steam and work.  The same blindness hides the steam's drop into the reboiler: the steam is a utility, not a unit, which the engine's ledger does not see." },
 ] as const;
 
 export const KISS_REF = "Kiss, Flores Landaeta and Infante Ferreira, Energy 47 (2012) 531-542";

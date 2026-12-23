@@ -202,7 +202,7 @@ describe("(f) the numbers of steps 7-12 and the problems", () => {
     for (const k of ["x_D_LK", "x_B_HK", "Q_reboiler_kW"]) expect(Math.abs(gold("ideal", "kpi", "splitter", k)! / gold("measured", "kpi", "splitter", k)! - 1), k).toBeLessThan(0.002);
     expect(v(7, "ideal trays over real trays, plant")).toBeCloseTo(plantGeom("overallEfficiency")!, 0);
   });
-  it("step 8: the rated diameter is the plant's, the sections bracket it, the flood approach is below one, no downcomer is beyond its limit", () => {
+  it("step 8: the rated diameter is the plant's, the two sections ask for slightly more, the flood approach is below one, no downcomer is beyond its limit", () => {
     expect(v(8, "diameter at which the tray is rated")).toBe(plantGeom("diameter"));
     expect(v(8, "diameter the rectifying flows ask for")).toBeGreaterThan(v(8, "diameter at which the tray is rated"));
     expect(v(8, "diameter the stripping flows ask for")).toBeGreaterThan(v(8, "diameter at which the tray is rated"));
