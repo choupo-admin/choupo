@@ -91,6 +91,10 @@ export function permeanceThroughOrigin(run: UfRun = RUN): { Lp: number; residual
   return { Lp, residuals: P.map((p, i) => J[i]! - Lp * p) };
 }
 
+/** Is the point on the gel plateau?  Its flux lies below the clean-membrane line (water never is). */
+export const isOnPlateau = (id: string, tmp: number, run: UfRun = RUN): boolean =>
+  solutionOf(id, run).c_PEG_gL > 0 && fluxLMH(id, tmp, run) < permeanceThroughOrigin(run).Lp * tmp * 0.999;
+
 /** The plateau flux of each PEG solution: the point at the highest recorded TMP, L/(m2 h). */
 export function plateauPoints(run: UfRun = RUN): { C: number; J: number }[] {
   const top = Math.max(...run.tmp_bar);

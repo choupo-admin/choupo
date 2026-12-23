@@ -62,6 +62,8 @@ export interface DialSpec {
   id: string;
   /** a steel pipe from this height up to the dial (a stem) */
   stemFromY?: number;
+  /** length of the needle, m (default 0.046, made for a dial of 0.055) */
+  needle?: number;
 }
 
 /** A dial gauge facing +z; returns the setter of the needle. */
@@ -88,7 +90,7 @@ export function buildDial(kit: Kit, P: Parts, d: DialSpec): (value: number) => v
   }
   const tex = P.keep(new T3.CanvasTexture(cv)); tex.colorSpace = T3.SRGBColorSpace; tex.anisotropy = 8;
   P.addOpaque(P.mesh(new T3.CircleGeometry(d.r, 64), P.keep(new T3.MeshBasicMaterial({ map: tex, toneMapped: false })), d.x, d.y, 0.0155, false));
-  const needleGeo = P.keep(new T3.BoxGeometry(0.003, 0.046, 0.0015)); needleGeo.translate(0, 0.016, 0);
+  const nl = d.needle ?? 0.046, needleGeo = P.keep(new T3.BoxGeometry(0.003, nl, 0.0015)); needleGeo.translate(0, nl * 0.348, 0);
   const needle = P.mesh(needleGeo, P.keep(new T3.MeshBasicMaterial({ color: 0xc0392b, toneMapped: false })), d.x, d.y, 0.0175, false); P.addOpaque(needle);
   const cover = kit.see(new T3.Mesh(P.keep(new T3.CircleGeometry(d.r + 0.002, 64)), M.glassSkin("tube")), 12);
   cover.position.set(d.x, d.y, 0.021);
@@ -228,4 +230,34 @@ export function buildLabel(kit: Kit, P: Parts, x: number, y: number, w: number, 
     g.fillStyle = css(T3, 0x1b2430); g.font = "700 40px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(text, cv.width / 2, cv.height / 2);
     tex.needsUpdate = true;
   } };
+}
+
+/** A pipe through given points with rounded elbows (radius `bend`), or a hose when `slack` is set (a smooth curve through them). */
+export function buildTube(kit: Kit, P: Parts, d: { points: readonly (readonly [number, number, number])[]; r: number; material: T.Material; bend?: number; slack?: boolean; seeOrder?: number }): T.Mesh {
+  const { THREE: T3 } = kit;
+  const v = d.points.map((p) => new T3.Vector3(...p));
+  let path: T.Curve<T.Vector3>;
+  if (d.slack) path = new T3.CatmullRomCurve3(v, false, "centripetal");
+  else {
+    const cp = new T3.CurvePath<T.Vector3>(), bend = d.bend ?? 2.5 * d.r;
+    let from = v[0]!;
+    for (let i = 1; i < v.length - 1; i++) {
+      const at = v[i]!, a = at.clone().add(from.clone().sub(at).setLength(Math.min(bend, from.distanceTo(at) * 0.49)));
+      const b = at.clone().add(v[i + 1]!.clone().sub(at).setLength(Math.min(bend, v[i + 1]!.distanceTo(at) * 0.49)));
+      cp.add(new T3.LineCurve3(from, a)); cp.add(new T3.QuadraticBezierCurve3(a, at, b)); from = b;
+    }
+    cp.add(new T3.LineCurve3(from, v[v.length - 1]!)); path = cp;
+  }
+  const o = P.mesh(new T3.TubeGeometry(path, 24 * v.length, d.r, 14, false), d.material);
+  return d.seeOrder === undefined ? P.addOpaque(o) : kit.see(o, d.seeOrder);
+}
+
+/** A laboratory balance on the bench: a flat body, a steel pan and a dark display (switched off).  Returns the height of the pan. */
+export function buildBalance(kit: Kit, P: Parts, d: { x: number; z: number; w: number }): number {
+  const { THREE: T3, materials: M } = kit, h = 0.04;
+  const body = P.keep(new T3.MeshStandardMaterial({ color: 0xe6e4de, roughness: 0.5 })), dark = P.keep(new T3.MeshStandardMaterial({ color: 0x1b2420, roughness: 0.25 }));
+  P.addOpaque(P.mesh(new T3.BoxGeometry(d.w, h, d.w * 1.15), body, d.x, h / 2, d.z));
+  P.addOpaque(P.mesh(new T3.PlaneGeometry(d.w * 0.5, h * 0.5), dark, d.x, h * 0.52, d.z + d.w * 0.576, false));
+  P.addOpaque(P.mesh(new T3.CylinderGeometry(d.w * 0.4, d.w * 0.4, 0.006, 48), M.steel(), d.x, h + 0.006, d.z));
+  return h + 0.009;
 }

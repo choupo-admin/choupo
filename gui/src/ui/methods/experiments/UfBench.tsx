@@ -21,7 +21,7 @@
   ufBenchModel.ts (one home); the page holds no k, no c_g, no flux.
 \*---------------------------------------------------------------------------*/
 
-import { useMemo, useState } from "react";
+import { Suspense, lazy, useMemo, useState } from "react";
 import { Box, Button, Group, NumberInput, SegmentedControl, Stack, Switch, Table, Text, Title } from "@mantine/core";
 
 import type { LessonBlock, Piece } from "../lessonDocument.js";
@@ -29,10 +29,12 @@ import { OriginMark } from "../origin.js";
 import { UF_STEPS } from "../ufBenchLesson.js";
 import { useUfBenchRun } from "./useUfBenchRun.js";
 import {
-  RUN, cgOverE, checkTable3Row, checkTable5Row, declaredCg, declaredK, diafiltrationTimeFactor, diavolumes, fitGel,
+  RUN, cgOverE, isOnPlateau, checkTable3Row, checkTable5Row, declaredCg, declaredK, diafiltrationTimeFactor, diavolumes, fitGel,
   fluxLMH, gelFlux, measuredPoints, optimumTotalTime, parabolaOptimum, parabolaThrough, permeanceThroughOrigin,
   permeateMLs, plateauPoints, readings, rejectionNaClPct, totalTimeFactor, type RowVerdict, type UfRun,
 } from "./ufBenchModel.js";
+
+const UfBench3D = lazy(() => import("./ufBench3d/UfBench3D.js"));
 
 export const UF_THEORY_LABEL = "sec:uf-gel-plateau";
 
@@ -162,7 +164,7 @@ const nameOf = (id: string, c: number): string => (id === "water" ? "distilled w
 function BenchSchematic({ id, tmp, run, gel }: { id: string; tmp: number; run: UfRun; gel: boolean }): JSX.Element {
   const r = readings(id, tmp, run), sol = run.solutions.find((s) => s.id === id)!;
   const R = rejectionNaClPct(id, tmp, run);
-  const cPerm = run.c_NaCl_gL * (1 - (R ?? 0) / 100);
+  const salted = R !== null, cPerm = run.c_NaCl_gL * (1 - (R ?? 0) / 100);
   const stroke = INK, w = 1.6;
   const gauge = (x: number, y: number, label: string, val: number): JSX.Element => (
     <g>
@@ -174,16 +176,16 @@ function BenchSchematic({ id, tmp, run, gel }: { id: string; tmp: number; run: U
   );
   return (
     <Box style={SCROLL} data-uf-schematic="">
-      <svg viewBox="0 0 760 330" width="100%" style={{ maxWidth: 760 }} role="img" aria-label="Flow sheet of the ultrafiltration bench with the engine's numbers">
+      <svg viewBox="0 0 760 330" width="100%" style={{ maxWidth: 1000, minWidth: 620 }} role="img" aria-label="Flow sheet of the ultrafiltration bench with the engine's numbers">
         {/* tank */}
         <rect x={10} y={150} width={112} height={110} fill="none" stroke={stroke} strokeWidth={w} />
         <rect x={10} y={185} width={112} height={75} fill={PALETTE[0]} opacity={0.18} />
         <text x={66} y={142} fontSize={12} textAnchor="middle" fill={INK}>tank</text>
-        <text x={58} y={205} fontSize={10.5} textAnchor="middle" fill={INK}>{nameOf(id, sol.c_PEG_gL)}</text>
-        <text x={58} y={222} fontSize={10.5} textAnchor="middle" fill={INK}>NaCl {run.c_NaCl_gL} g/L</text>
+        <text x={58} y={205} fontSize={10.5} textAnchor="middle" fill={INK}>{salted ? `PEG ${sol.c_PEG_gL} g/L` : nameOf(id, sol.c_PEG_gL)}</text>
+        <text x={58} y={222} fontSize={10.5} textAnchor="middle" fill={INK}>{salted ? `NaCl ${run.c_NaCl_gL} g/L` : "no salt"}</text>
         <text x={58} y={239} fontSize={10.5} textAnchor="middle" fill={INK}>{g3(r.T_C)} °C</text>
         <line x1={110} y1={165} x2={110} y2={225} stroke={stroke} strokeWidth={w} />
-        <text x={4} y={276} fontSize={10.5} fill={INK}>conductivity probe</text>
+        <text x={4} y={276} fontSize={10.5} fill={INK}>probe of the salt meter</text>
         {/* pump */}
         <line x1={122} y1={250} x2={175} y2={250} stroke={stroke} strokeWidth={w} />
         <circle cx={195} cy={250} r={20} fill="none" stroke={stroke} strokeWidth={w} />
@@ -219,10 +221,10 @@ function BenchSchematic({ id, tmp, run, gel }: { id: string; tmp: number; run: U
         <rect x={355} y={299} width={80} height={8} fill="none" stroke={stroke} strokeWidth={w} />
         <text x={445} y={264} fontSize={11} fill={INK}>cylinder {r.dV_mL} mL</text>
         <text x={445} y={279} fontSize={11} fill={INK}>stopwatch {g4(r.dt_s)} s</text>
-        <text x={445} y={294} fontSize={10.5} fill={INK}>permeate NaCl {cPerm.toFixed(4)} g/L</text>
-        <text x={395} y={322} fontSize={10.5} textAnchor="middle" fill={INK}>permeate cylinder on the balance (balance reading omitted)</text>
-        <text x={640} y={250} fontSize={11} fill={INK}>protocol: 5 L/min</text>
-        <text x={640} y={264} fontSize={10} fill={INK}>(not an engine number)</text>
+        <text x={445} y={294} fontSize={10.5} fill={INK}>{salted ? `permeate NaCl ${cPerm.toFixed(4)} g/L` : "permeate: water"}</text>
+        <text x={395} y={322} fontSize={10.5} textAnchor="middle" fill={INK}>permeate cylinder on the balance (switched off)</text>
+        <text x={640} y={250} fontSize={11} fill={INK}>recirculation 5 L/min</text>
+        <text x={640} y={264} fontSize={10} fill={INK}>(set by the protocol)</text>
       </svg>
     </Box>
   );
@@ -233,8 +235,8 @@ function BenchSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX.E
   const [id, setId] = useState("PEG20");
   const [tmp, setTmp] = useState(String(run.run.tmp_bar[1]));
   const T = Number(tmp), sol = run.run.solutions.find((s) => s.id === id)!;
-  const J = fluxLMH(id, T, run.run), Jfree = d.Lp * T;
-  const gel = id !== "water" && J < Jfree * 0.999;
+  const J = fluxLMH(id, T, run.run), gel = isOnPlateau(id, T, run.run);
+  const sheet = <BenchSchematic id={id} tmp={T} run={run.run} gel={gel} />;
   const Rs = rejectionNaClPct(id, T, run.run);
   const knee = sol.c_PEG_gL > 0 ? (d.k * Math.log(d.cg / sol.c_PEG_gL)) / d.Lp : NaN;
   const sorted = [...run.run.tmp_bar].sort((a, b) => a - b);
@@ -255,7 +257,13 @@ function BenchSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX.E
           arithmetic="the cylinder time is the cylinder volume over the engine's permeate flow; the knee is k ln(c_g/C)/L_p"
           note="a recorded sweep of the case, not run in this browser" />
       </Group>
-      <BenchSchematic id={id} tmp={T} run={run.run} gel={gel} />
+      <Text size="sm">
+        The orange wheel is the back-pressure valve and the orange handle under the tank changes the solution; both do the same as the
+        two controls above and step through the states of the run.
+      </Text>
+      <Suspense fallback={sheet}>
+        <UfBench3D id={id} tmp={T} run={run.run} onSolution={setId} onPressure={(v) => setTmp(String(v))} drawing={sheet} />
+      </Suspense>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="sm" data-uf-readout="">
           <Table.Tbody>

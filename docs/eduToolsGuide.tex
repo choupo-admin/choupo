@@ -337,7 +337,7 @@ valve's wheel (superheat), a handle at the liquid end of the condenser (subcooli
 (isentropic efficiency); in the glass column the reflux valve and the feed, which slides from plate to plate, and at total reflux the heater of the flask (boil-up) and its charge (benzene); in the adsorption column the velocity and the
 CO$_2$ of the feed; in the turbine and compressor the number of stages and their efficiency; in the boiler the gas flow, in the two condensers the
 cooling water and the air, in the deaerator the steam valve; in the four thermodynamic experiments the outside pressure, the upstream pressure, the temperature and fill
-of the tank, the heat and the charge.  The place of a handle is a drawing.  Code: \file{gui/src/ui/glassLab/grips.ts}.
+of the tank, the heat and the charge; in the ultrafiltration bench the back-pressure valve and the solution.  The place of a handle is a drawing.  Code: \file{gui/src/ui/glassLab/grips.ts}.
 
 \subsection*{The glass column: a distillation column seen from inside \quad(\code{tool=glass-column})}\label{sec:glass-lab}\label{sec:edu-glass-column}
 The second chapter of the Distillation family, written as a handbook chapter, and the first page built on the glass-lab kit
@@ -1878,6 +1878,20 @@ headers, and gives four problems with worked solutions.  The concentration to st
 quantity it minimises: the exact parabola of the protocol, $c_g/e$, and the minimum of the total time $C^*=c_g\exp[-N/(N-1)]$, derived in the
 page and in Section~\ref{sec:uf-gel-plateau}.  The bench numbers are a recorded run, not computed in the browser, and the page says so; the membrane
 is a declared one, not a measured one.  Four problems in the bench part; no multiple choice.
+
+The bench is also drawn as an apparatus (C702 S6): a graduated tank, a circulation pump, a stack of round plates between two steel flanges
+pressed by a hydraulic piston, two gauges on stand-pipes, the back-pressure valve, the return to the tank, a silicone hose to a graduated
+cylinder on a balance, a thermometer and a salt meter.  The reader turns the orange wheel of the valve (transmembrane pressure) and slides an
+orange handle under the tank (solution); both step through the recorded points and nothing between them.  \emph{Real glass} shows what stands on
+the bench and what the instruments read; \emph{Augmented} tints the PEG on a logarithmic scale that ends at $c_g$ and enlarges one channel of the
+stack, with the layer at the wall, the membrane, the dots of salt that pass it and arrows as long as the flux; \emph{Schematic} is the flow sheet
+of the page, which is also the fallback without WebGL2.  From the run: the pressure on both gauges, the flux, the PEG and the salt of the tank and
+the temperature.  Page arithmetic: the volume in the cylinder, which fills in real time at the permeate flow and stops at 10\,mL when the
+stopwatch shows the time of the tables; the salt of the permeate; the concentration at the wall, $c_g$ on the plateau and $C\exp(J_v/k)$ below the
+knee (a test holds it to the enrichment the case records).  Drawings: the angle of the wheel, the speed of the pump, the level of the tank, the
+thickness of the layer, the streaks, the dots.  Three readings of the laboratory wait for the engine: the conductivity (the meter shows g/L), the
+pressure drop along the channel (both gauges show one pressure) and the mass on the balance (drawn switched off, since the run gives no
+density of the permeate).  Code: \file{gui/src/ui/methods/experiments/ufBench3d/}.
 
 The chapter's last part is the plant room, the same operation at the scale of the industrial problem (1000\,L at 5\,g/L, salt from
 1000 to 20\,ppm, 8\,h, a 20\,\% margin on the area; the course's inputs, marked as assumptions).  The concentration to wash at depends on

@@ -199,7 +199,8 @@ export const UF_LIMITS: readonly { id: string; title: string; body: string }[] =
   {
     id: "recorded-run",
     title: "Recorded, not live",
-    body: "The bench reads a recorded run of the case; the sweep of pressure that produced it is not run in the "
+    body: "The bench reads a recorded run of the case, three pressures by four solutions, and the valve steps from one "
+      + "recorded state to the next; the sweep of pressure that produced it is not run in the "
       + "browser.  The plant at the end of the chapter is run in the browser.",
   },
   {
@@ -207,7 +208,7 @@ export const UF_LIMITS: readonly { id: string; title: string; body: string }[] =
     title: "What the model leaves out",
     body: "The pressure drop along the channel (both gauges read the same), the time to reach {@steady-state|steady state}, "
       + "fouling during the session, the temperature dependence of the flux, the osmotic pressure of the polymer "
-      + "and the conductivity meter (the bench shows salt concentrations).  The salt passage is a declared "
+      + "and the conductivity meter (the bench shows salt concentrations).  The balance under the cylinder is drawn switched off.  The salt passage is a declared "
       + "sieving coefficient, one value for the case; the apparent rejection read at each point, 1 - C_p/C_b, differs a little between points (the bulk and wall concentrations differ), and the real one moves with concentration.",
   },
   {
