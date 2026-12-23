@@ -1759,6 +1759,10 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     "why-a-fitted-parameter-is-only-as-good-as-what-it-was-held-beside": "pure-salt-end-points-and-the-case-s-own-k-t",
     "θ-and-ψ-held-constant-in-temperature": "temperature-dependence-of-θ-and-ψ",
   },
+  "property-trust": {
+    // 2026-12-23 (C1028): examples in reading order, or reworded.
+    "example-2-water-the-engine-s-residual-and-the-estimate-of-section-2": "example-2-water-the-engine-s-residual-and-the-estimate-from-the-slope",
+  },
   "sentence-to-decision": {
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "a-sentence-is-not-yet-a-question-the-engine-can-answer": "specification-of-the-request",

@@ -371,8 +371,9 @@ describe("the examples' arithmetic", () => {
     expect(fdStepOf(-250, 1e-4)).toBeCloseTo(0.025, 12);
   });
 
-  it("the band in kelvin follows from the mean held-out temperature the run implies", () => {
-    expect(meanHeldOutT(0.04, 0.14)).toBeCloseTo(350, 9);
+  it("the band in kelvin follows from the mean of the held-out rows of the dataset", () => {
+    const rows = [340, 345, 355, 360].map((T, i) => ({ x1: i / 4, T, U: 0.1 }));
+    expect(meanHeldOutT(rows, [2, 3])).toBeCloseTo(350, 9);
     expect(bandInKelvin(0.06, 350)).toBeCloseTo(0.21, 9);
   });
 

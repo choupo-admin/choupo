@@ -117,8 +117,8 @@ export const POOL_SOURCES: readonly PoolFireSource[] = [
       + "Q^(2/5)/D, 7 to 700, it was tested over, and the vertical-cylinder "
       + "view factors it attributes to Raj and Kalelkar and to Sparrow.  Its "
       + "typesetting of those view factors drops two square roots, so the "
-      + "chapter uses Shokri and Beyler's printing, and the test checks that "
-      + "printing against a numerical integration of the definition." },
+      + "chapter uses Shokri and Beyler's printing, which agrees "
+      + "with a numerical integration of the definition." },
   { id: "shokri-beyler-1989",
     cite: "M. Shokri, C. L. Beyler, Radiation from large pool fires, Journal "
       + "of Fire Protection Engineering 1 (1989) 141-149",
@@ -279,7 +279,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "gas-to-liquid crossing at "
       + "Component.cpp:1367-1368.  The chapter's Watson reproduces the "
       + "24 076.63 J/mol the engine prints for acetone at 399.46 K in the "
-      + "relief02 witness's pinned golden, to the last digit.",
+      + "stored results of relief02_acetone_fire_case, to the last digit.",
   },
   {
     n: 3,
@@ -472,8 +472,8 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "a vertical receiver (a wall, a person standing) level with the base of a vertical cylinder and "
       + "facing its axis, the view factor has the closed form below.  A receiver at a height z above "
       + "the ground divides the flame into the part above it and the part below, each a cylinder whose "
-      + "base is level with the receiver, and the two view factors add.  The chapter holds the closed "
-      + "form, in its test, against a numerical integration of the definition of the view factor over "
+      + "base is level with the receiver, and the two view factors add.  The closed "
+      + "form agrees with a numerical integration of the definition of the view factor over "
       + "the cylinder's side, two routes that share nothing.  NBSIR 88-3755 prints the view factors "
       + "with two square roots dropped; the form below is Shokri and Beyler's printing, the one the "
       + "integration confirms.",
@@ -554,7 +554,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { step: "while the point source spreads its power over a sphere:",
         eq: String.raw`q_\mathrm{point} \to \frac{\tau\,\chi_\mathrm{r}\,\dot{Q}}{4\pi x^2}` },
     ],
-    note: "The test holds this limit: at a thousand diameters the ratio of "
+    note: "At a thousand diameters the ratio of "
       + "the two functions the chapter draws equals 4/pi times the ratio of "
       + "the fractions, to 0.1 %.",
   },
@@ -657,7 +657,7 @@ export const POOL_LIMITS: readonly LessonLimit[] = [
       + "regulator specifies, with that standard's models and data, and is reviewed independently." },
   { id: "fuels",
     title: "Fuels and calibration",
-    body: "Methanol and acetone are offered because the corpus' plants carry them and a public-domain "
+    body: "Methanol and acetone are offered because the example plants carry them and a public-domain "
       + "NIST measurement exists for each to calibrate k beta.  A per-fuel table of k beta and of the "
       + "asymptotic burning rate exists in a handbook that grants no right to copy it, and is "
       + "unused.  Acetone's calibration rests on one 30 cm measurement and is checked against "

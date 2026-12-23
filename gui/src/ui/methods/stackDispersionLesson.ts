@@ -445,8 +445,7 @@ export const STACK_LIMITS: readonly LessonLimit[] = [
     body: "The emission rate is a declared input, or the NO flow of the flue gas stream of "
       + "a Gibbs reactor converted in its units.  In both cases the dispersion, the classes, the "
       + "rise and the search are this chapter's own arithmetic: the engine "
-      + "carries no dispersion model, and a stack as a sized item of the plant is not "
-      + "yet a unit.",
+      + "carries no dispersion model and no stack as a sized item of the plant.",
   },
   {
     id: "unread",

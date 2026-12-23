@@ -189,7 +189,7 @@ function CombustionExample({ cat, fuel }: { cat: Catalogue; fuel: PoolFuel }): J
         </Table.Tbody>
       </PanTable>
       <PanelNote>
-        {fuel} appears in the corpus in tutorials/{FUEL_PLANT[fuel]}.
+        {fuel} is one of the components of the case tutorials/{FUEL_PLANT[fuel]}.
       </PanelNote>
     </Example>
   );
@@ -383,10 +383,11 @@ export function PoolFireTool(): JSX.Element {
       line: { color: HUE_LINE, width: 1, dash: "dot" },
     }));
     //  4.18 and 5 kW/m2 are close on a log axis: the lower of the pair is
-    //  labelled under its line, every other one above it.
+    //  labelled under its line, and so is 1.42, whose label would meet that one;
+    //  every other one is labelled above its line.
     const annotations: object[] = THRESHOLDS.map((t) => ({
       xref: "paper", x: 1, xanchor: "right", y: Math.log10(t.q / 1000),
-      yanchor: t.id === "usbm-pain" ? "top" : "bottom", text: t.label, showarrow: false,
+      yanchor: t.id === "usbm-pain" || t.id === "hud-people" ? "top" : "bottom", text: t.label, showarrow: false,
       font: { size: 10, color: HUE_LINE },
     }));
     for (const r of pairs) {

@@ -138,7 +138,7 @@ export function PropertyTrustTool(): JSX.Element {
       <Text size="xs" c={INK}>
         Vapour pressure of thirteen pure-component records at the temperature each record declares as its normal
         boiling point, 1 atm, evaluated by the engine from the record's own correlation (Pa divided by 101 325 Pa).
-        The residual r of section 1 is printed in per cent; a value above {FLAG_PCT} per cent in magnitude is bold.
+        The residual r = P_sat/P_atm − 1 is printed in per cent; a value above {FLAG_PCT} per cent in magnitude is bold.
       </Text>
       <OriginMark of={["engine", "page", "reference"]} run={liveLadder}
         note="P_sat at each record's declared T_b is the engine's run; the T_b are the records' declared values, typed in the case; r = P_sat/P_atm − 1 is computed on this page" />
@@ -206,7 +206,7 @@ export function PropertyTrustTool(): JSX.Element {
   const rPred = residualFromTbError(sW, dTw);
   const rEng = water ? rungResidual(water.psat) : null;
   const example2 = (
-    <Example n={2} title="Water: the engine's residual and the estimate of section 2">
+    <Example n={2} title="Water: the engine's residual and the estimate from the slope">
       <OriginMark of={["engine", "page", "reference"]} run={liveLadder}
         note="HvapTb, Tb and the temperature 373.1243 K at which IAPWS SR1-86 Table 1 gives 101 325 Pa are read from the comments of data/standards/components/water.dat"
         arithmetic={`δT = 373.15 − 373.1243 = ${dTw.toFixed(4)} K; slope = HvapTb/(R T_b²) = 40 660/(${R_GAS} × 373.15²) = ${sW.toFixed(5)} 1/K; r = exp(slope × δT) − 1`} />
@@ -224,7 +224,7 @@ export function PropertyTrustTool(): JSX.Element {
       <Text size="sm">
         The water record's correlation is the saturation equation of IAPWS SR1-86, which gives one atmosphere
         at 373.1243 K, and the record declares T_b = 373.15 K, 0.0257 K higher.  The residual of the table is the
-        consequence of that difference, and the estimate of section 2 reproduces it.
+        consequence of that difference, and the estimate from the slope reproduces it.
       </Text>
     </Example>
   );
@@ -277,7 +277,7 @@ export function PropertyTrustTool(): JSX.Element {
         <Text size="xs" c={INK} data-engine-advisory="">Engine, on the same run: {advisory}</Text>
       )}
       <Text size="sm">
-        The identity of section 1 is the check that the engine's announcement leaves to the reader: the estimate
+        The boiling-point identity is the check that the engine's announcement leaves to the reader: the estimate
         is returned at the declared boiling point as a pressure a factor {glycerol ? (P_ATM / glycerol.psat).toFixed(0) : "…"} below
         one atmosphere.  The record states its origin as predictive and asks for validation against saturation data,
         and this evaluation is a validation by the record's own boiling point.
@@ -308,16 +308,11 @@ export function PropertyTrustTool(): JSX.Element {
           <Text size="xs" c={INK}>
             ln γ1 (ethanol), ln γ2 (water) and ln(γ1/γ2) against the liquid mole fraction of ethanol, {csv.length} interior
             points of the measured set at 101.325 kPa.  Dimensionless.  The area above the zero line of ln(γ1/γ2) is to
-            equal the area below it (section 6).
+            equal the area below it (the area test of Herington).
           </Text>
           <XYPlot series={series} yZero
-            xLabel="x1, liquid mole fraction of ethanol, mol/mol" yLabel="logarithm of the activity coefficient, dimensionless"
+            xLabel="x1, liquid mole fraction of ethanol, mol/mol" yLabel="ln γ, dimensionless"
             ariaLabel="Logarithms of the activity coefficients of ethanol and water and of their ratio against liquid composition, from the measured ethanol-water set at 101.3 kPa, computed by the engine" />
-          <Group gap={12}>
-            <Text size="xs" style={{ color: ink("model") }}>━ ln γ1</Text>
-            <Text size="xs" style={{ color: ink("experimental") }}>━ ln γ2</Text>
-            <Text size="xs" style={{ color: ink("heat") }}>┅ ln(γ1/γ2)</Text>
-          </Group>
           <Text size="sm">
             Ethanol in the most dilute interior point (x1 = {fx(csv[0]?.x1, 3)}) has γ1 = {fx(diag?.["gamma1_inf"], 2)}, the
             engine's proxy for the infinite-dilution value; water in the most concentrated one
@@ -331,10 +326,14 @@ export function PropertyTrustTool(): JSX.Element {
   const signChanges = csv.reduce((n, r, i) => (i > 1 && r.gd !== null && csv[i - 1]!.gd !== null
     && Math.sign(r.gd) !== Math.sign(csv[i - 1]!.gd!) ? n + 1 : n), 0);
   const nGd = csv.filter((r) => r.gd !== null).length;
+  const steepest = csv.length < 3 ? null : Math.max(...csv.slice(1, -1).flatMap((_, i) => {
+    const a = csv[i]!, b = csv[i + 2]!, dx = b.x1 - a.x1;
+    return [Math.abs(b.lnG1 - a.lnG1) / dx, Math.abs(b.lnG2 - a.lnG2) / dx];
+  }));
   const example6 = (
     <Example n={6} title="Gibbs-Duhem residual of the measured set">
       <OriginMark of={["engine", "page"]} run={liveVle}
-        arithmetic="sign changes counted along the engine's gdResidual column, interior points only" />
+        arithmetic="sign changes counted along the engine's gdResidual column, interior points only; slopes of ln γ as central differences of the table" />
       {vleReady ? (
         <>
           <Table withTableBorder withColumnBorders fz="xs" data-gd-table="">
@@ -359,7 +358,7 @@ export function PropertyTrustTool(): JSX.Element {
           <Text size="sm">
             The residual ε is evaluated at the {nGd} points that have a neighbour on each side.  Its largest magnitude
             is {fx(diag?.["gd_max_resid"], 3)} and its mean magnitude {fx(diag?.["gd_mean_resid"], 3)}, against slopes of
-            ln γ of order 1 to 3 per unit of x1; it changes sign {signChanges} times in {Math.max(nGd - 1, 0)} steps,
+            ln γ that reach {fx(steepest, 1)} per unit of x1; it changes sign {signChanges} times in {Math.max(nGd - 1, 0)} steps,
             the scatter of a measured set on a coarse grid and not a trend in one direction.  The residual of the first and
             of the last point is blank, since a central difference needs a neighbour on each side.
           </Text>
@@ -388,6 +387,8 @@ export function PropertyTrustTool(): JSX.Element {
           ]} />
           <Text size="sm">
             The areas above and below zero nearly balance, and the re-integration of the engine's column reproduces its D.
+            Their magnitudes add to a little less than S, because S takes the interval in which the curve crosses zero with
+            both end values counted as positive.
             The set passes: D exceeds J by {fx((diag?.["herington_D"] ?? NaN) - (diag?.["herington_J"] ?? NaN), 1)} per cent,
             well inside the limit of 10.  The integral covers x1 from {fx(area.x0, 3)} to {fx(area.x1, 3)} of the
             interval 0 to 1, and a different closing of the ends would change A.  The measured set is that of

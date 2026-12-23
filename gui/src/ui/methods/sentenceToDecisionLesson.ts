@@ -226,7 +226,7 @@ export const SD_LIMITS: readonly LessonLimit[] = [
   {
     id: "engine-arithmetic",
     title: "Engine and chapter arithmetic",
-    body: "The fit and every number it produced are the engine's, read from its golden or from a run in the "
+    body: "The fit and every number it produced are the engine's, read from its stored results or from a run in the "
       + "browser.  The chapter adds only arithmetic on the engine's tables, marked as the chapter's: a "
       + "residual divided by the stated uncertainty of its point, the root-mean-square of a group of "
       + "residuals, the measurement floor of the mean absolute deviation and the fractions of the "

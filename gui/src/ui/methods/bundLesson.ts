@@ -128,7 +128,7 @@ export const BUND_SOURCES: readonly BundSource[] = [
       + "remote pits, each rule declared in the case's own words as an "
       + "author-set assumption, not a transcription of any code.  The "
       + "green-ammonia bund's published volumes are reproduced by this "
-      + "chapter's arithmetic in the test that holds the two together." },
+      + "chapter's arithmetic." },
 ];
 
 /** The chapter's one-line statement of what the 110 % / 25 % rule is here. */
@@ -276,7 +276,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "which also carries a lying cylinder's circular segment ("
       + ENGINE + ", function displacedLying) and a box (" + ENGINE
       + ", function displacedBox); its twin is bund.ts, function displacedStanding, "
-      + "and a test holds the two to the same "
+      + "which gives the same "
       + "numbers.  In a Choupo layout a solid plinth must be declared into "
       + "the item's footprint height, because the check counts an item's "
       + "envelope from its declared base up.",
@@ -403,7 +403,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "with the level).  If the volume is more than the free volume at the "
       + "wall top, the level is the wall top and the rest has gone over it: "
       + "overtopping.  What overtops is no longer contained -- it is on the "
-      + "road, in the drain, at the next tank -- and the balance of step 3 "
+      + "road, in the drain, at the next tank -- and the volume balance of a spill "
       + "keeps it, because it is still somewhere.",
     formula: String.raw`V_\mathrm{free}(e) = V_\mathrm{bund}\ \ (e \le h_\mathrm{w}), \qquad V_\mathrm{over} = V_\mathrm{bund} - V_\mathrm{free}\left(h_\mathrm{w}\right)\ \text{when positive}`,
     where: [
@@ -510,7 +510,7 @@ export const BUND_STEPS: readonly LessonStep[] = [
       + "accepts a smaller bund where the liquid is directed to a separate "
       + "basin.  It suits a liquefied gas stored under pressure, whose cold "
       + "pool must not lie under the vessels that feed it -- which is why "
-      + "the ammonia witnesses in Choupo's tutorials use impounding areas, "
+      + "the ammonia cases in Choupo's tutorials use impounding areas, "
       + "and the green-ammonia case's refrigerated tanks a bund.  Choupo's "
       + "layout check sizes an impounding area by its pit "
       + "(src/postProcessing/layout/PlantLayout.cpp, the line b.grossVolume = b.pitLength * b.pitWidth * b.pitDepth) and announces a pit "
@@ -637,10 +637,10 @@ export const BUND_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 2,
     feedback: "The tank and its pipes are the primary containment; the bund "
-      + "holds what has already escaped (step 1).  It does not prevent the "
+      + "holds what has already escaped.  It does not prevent the "
       + "initiating event — the tank has failed when the bund begins to "
       + "work — so it is never a reason to neglect the layers before it, and "
-      + "the layers after it assume it holds (step 2).",
+      + "the layers after it assume it holds.",
   },
   {
     id: "whose-footprint", steps: [6],
@@ -654,8 +654,8 @@ export const BUND_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "Whether the shell is torn away or leaks until the levels meet, "
       + "the liquid inside the failing tank and outside it are one pool, so "
-      + "its own footprint displaces nothing; only the other tanks take room "
-      + "(step 6).  The engine's net volume deducts the failing tank too; on a "
+      + "its own footprint displaces nothing; only the other tanks take room.  "
+      + "The engine's net volume deducts the failing tank too; on a "
       + "flat floor with no freeboard that puts it on the safe side by the "
       + "tank's footprint times the wall height, while a floor slope and a "
       + "freeboard can reverse the sign.  "
@@ -676,7 +676,7 @@ export const BUND_QUIZ: readonly QuizQuestion[] = [
       + "minimum, and that guidance is not compulsory unless it says so; the "
       + "Oil Storage Regulations 2001 make them law only for the stores they "
       + "cover.  Choupo ships no rule: a layoutDict declares its own terms, "
-      + "each with its source, and the largest governs (step 8).",
+      + "each with its source, and the largest governs.",
     origins: ["reference"],
   },
   {
@@ -690,11 +690,11 @@ export const BUND_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "Rain does not leave a bund by itself, and until it is pumped "
-      + "out it takes capacity the spill will need (step 7).  Whatever design "
+      + "out it takes capacity the spill will need.  Whatever design "
       + "margin was used, standing rain occupies real containment volume and "
       + "so reduces the capacity available at the instant of a spill; "
       + "pumping it out is what an operator does and what a design must not "
-      + "assume has been done (step 16).",
+      + "assume has been done.",
     origins: ["reference"],
   },
   {
@@ -711,7 +711,7 @@ export const BUND_QUIZ: readonly QuizQuestion[] = [
       + "at the rate the opening passes under the head of the pool.  That is "
       + "why the guidance asks for a drain valve kept closed, preferably "
       + "locked, and England's oil regulation forbids such an opening for the "
-      + "stores it covers (step 10).  A layer that exists on the drawing and "
+      + "stores it covers.  A layer that exists on the drawing and "
       + "not in the plant protects nobody.",
   },
   {
@@ -727,9 +727,9 @@ export const BUND_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "The pool's surface is the bund's free floor, and both the "
-      + "vapour and a pool fire grow with it (step 12).  A high wall keeps "
+      + "vapour and a pool fire grow with it.  A high wall keeps "
       + "the pool small but loads the wall more, can hold heavy vapour like "
       + "a pit, is harder to escape from and keeps fire-fighters further "
-      + "away (step 11).  The choice is a compromise, not neutral.",
+      + "away.  The choice is a compromise, not neutral.",
   },
 ];

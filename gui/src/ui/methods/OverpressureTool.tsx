@@ -364,7 +364,7 @@ function LoopExample(): JSX.Element {
       <PanelNote>
         Runs tutorials/{RELIEF_WITNESS_LOOP} with choupoProps in the browser,
         moving only each operation&apos;s pressure to the relieving pressure
-        above.  The relieving rate is the converter feed each witness
+        above.  The relieving rate is the converter feed each
         operation carries as its composition (the plants&apos; converged
         PreheatedFeed, copied), priced with the records&apos; molar masses.
         That rate is a declared hypothesis: the recycle compressor&apos;s

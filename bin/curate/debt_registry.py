@@ -1260,7 +1260,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/merkelLesson.ts": 2,
     "gui/src/ui/methods/oneFluxManyUnitsLesson.ts": 2,
     "gui/src/ui/methods/overpressure.ts": 1,
-    "gui/src/ui/methods/overpressureLesson.ts": 5,
+    "gui/src/ui/methods/overpressureLesson.ts": 4,
     "gui/src/ui/methods/patentExpiryLesson.ts": 3,
     "gui/src/ui/methods/patentExpiryMath.ts": 1,
     "gui/src/ui/methods/pinchLesson.ts": 4,

@@ -60,7 +60,7 @@ import {
 import {
   STACK_LIMITS, STACK_QUIZ, STACK_SOURCES, STACK_STEPS,
 } from "../src/ui/methods/stackDispersionLesson.js";
-import { StackDispersionTool } from "../src/ui/methods/StackDispersionTool.js";
+import { StackDispersionTool, isopleth, isoplethLevels } from "../src/ui/methods/StackDispersionTool.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { STACK_WITNESS } from "../src/ui/methods/stackDispersionToy.js";
 import { witnessOutput } from "./witnessRead.js";
@@ -399,5 +399,26 @@ describe("the lesson, the registry and the page", () => {
         .filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
       expect(src, file).not.toMatch(/\b[Yy]ou(r|rs|rself)?\b/);
     }
+  });
+});
+
+describe("the plan view's lines of equal concentration", () => {
+  const r = { Q: 100, u: 4, hs: 60, d: 2, vs: 15, Ts: 420, Ta: 288 };
+  it("the plume equation returns the level at every point of a line", () => {
+    const peak = groundMax(r, "D", "rural");
+    for (const frac of [0.8, 0.3, 0.05]) {
+      const c = isopleth(r, "D", "rural", frac * peak.C, 5000);
+      const pts = c.x.map((x, i) => [x, c.y[i]!] as const).filter(([x]) => Number.isFinite(x));
+      expect(pts.length).toBeGreaterThan(20);
+      for (const [x, y] of pts) {
+        const s = sigmaY(x, "D", "rural");
+        near(glcAt(r, "D", "rural", x) * Math.exp(-(y * y) / (2 * s * s)), frac * peak.C, 1e-6, `level ${frac} at ${x} m`);
+      }
+    }
+  });
+  it("a level above the ground maximum has no line, and the levels drawn are below it", () => {
+    const peak = groundMax(r, "D", "rural").C;
+    expect(isopleth(r, "D", "rural", 1.1 * peak, 5000).x).toHaveLength(0);
+    expect(isoplethLevels(26.5)).toEqual([20, 10, 5, 2, 1, 0.5]);
   });
 });

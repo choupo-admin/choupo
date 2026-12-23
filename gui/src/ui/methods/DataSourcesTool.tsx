@@ -442,7 +442,7 @@ export function DataSourcesTool(): JSX.Element {
             The two differ by {sgn(100 * (aadPct! - ratioOfMeans) / ratioOfMeans, 2)} % of the second: the mean of
             ratios and the ratio of means coincide when the held-out temperatures are equal, and the held-out
             temperatures here span {fx(spread, 1)} % of their mean.  The band rule divides a mean allowance by
-            a mean temperature, and the engine's deviation averages the ratios point by point.  The band is
+            a mean temperature, and the engine's deviation averages the ratios point by point.  The band is{" "}
             {bandEngine !== undefined ? fx(bandEngine / aadPct!, 2) : "…"} times the deviation, so
             the verdict is the same by either form.
           </Text>

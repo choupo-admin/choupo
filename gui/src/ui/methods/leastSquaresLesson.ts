@@ -411,8 +411,8 @@ export const LS_STEPS: readonly LessonStep[] = [
       { step: "The held-out deviation over the M withheld points, with the residuals of the finished coefficients.",
         eq: String.raw`\mathrm{AAD} = \frac{100}{M} \sum_{k=1}^{M}
 \frac{\lvert r_k \rvert}{T_k^{\mathrm{exp}}}` },
-      { step: "The same quantity in kelvin, with the mean of the measured temperatures of the held-out set.",
-        eq: String.raw`\mathrm{AAD}_K = \frac{\mathrm{AAD}}{100}\,\overline{T^{\mathrm{exp}}}` },
+      { step: "The mean of the same residuals without the division by the temperature, in kelvin.",
+        eq: String.raw`\mathrm{AAD}_K = \frac{1}{M} \sum_{k=1}^{M} \lvert r_k \rvert` },
     ],
     formula: String.raw`\mathrm{AAD} = \frac{100}{M} \sum_{k=1}^{M}
 \frac{\lvert r_k \rvert}{T_k^{\mathrm{exp}}}
@@ -423,8 +423,7 @@ export const LS_STEPS: readonly LessonStep[] = [
       { sym: "r_k", means: "the residual at held-out point k, computed with the finished coefficients", unit: "K" },
       { sym: "T_k", means: "the measured bubble temperature at held-out point k", unit: "K" },
       { sym: "k", means: "the index over the held-out measurements, from 1 to M" },
-      { sym: "\\mathrm{AAD}_K", means: "the same deviation in kelvin", unit: "K" },
-      { sym: "\\overline{T^{\\mathrm{exp}}}", means: "the mean of the measured temperatures of the held-out set", unit: "K" },
+      { sym: "\\mathrm{AAD}_K", means: "the average absolute residual over the held-out points, in kelvin", unit: "K" },
     ],
     note: "In the engine: src/propertyOps/FitParameters.cpp (the partition is read first) and "
       + "src/propertyOps/EvidencePartition.H (the fit and validation containers and the fingerprint).",
@@ -647,7 +646,7 @@ export const LS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "problem-reduced-sum", steps: [7],
-    q: "A fit of m = 2 parameters to N = 5 points leaves the residuals +0.10, -0.20, 0.00, +0.10 and -0.10 K.  What is the reduced sum of squares s² of step 7?",
+    q: "A fit of m = 2 parameters to N = 5 points leaves the residuals +0.10, -0.20, 0.00, +0.10 and -0.10 K.  What is the reduced sum of squares s²?",
     options: [
       "0.0140 K²",
       "0.0233 K²",
@@ -676,7 +675,7 @@ export const LS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "problem-deviation", steps: [10, 11],
-    q: "Four held-out points have residuals +0.10, -0.20, +0.15 and -0.05 K at measured temperatures 354, 353, 355 and 352 K.  The band is declared as 0.030 %.  What are the AAD of step 10 and the verdict?",
+    q: "Four held-out points have residuals +0.10, -0.20, +0.15 and -0.05 K at measured temperatures 354, 353, 355 and 352 K.  The band is declared as 0.030 %.  What are the held-out AAD and the verdict?",
     options: [
       "0.141 %, notValidated",
       "0.035 %, validated",
@@ -720,7 +719,7 @@ export const LS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "problem-steps", steps: [3, 4],
-    q: "The model r_i = p x_i - y_i has x = (1, 2, 3) and y = (1.1, 1.9, 3.2), and the search starts at p = 0.  What is the Marquardt step δ of step 4 for damping λ = 1?",
+    q: "The model r_i = p x_i - y_i has x = (1, 2, 3) and y = (1.1, 1.9, 3.2), and the search starts at p = 0.  What is the Marquardt step δ for damping λ = 1?",
     options: [
       "1.036",
       "2.071",
