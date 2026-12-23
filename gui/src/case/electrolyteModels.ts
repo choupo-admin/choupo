@@ -513,16 +513,25 @@ export function deviationNearI(points: readonly ModelPoint[], table: MeasuredTab
 // ---- selection: the choice as questions ---------------------------------------------------
 
 export interface ChoiceAnswers {
-  /** Highest ionic strength the solution reaches, mol/kg. */
-  ionicStrength: "below0.1" | "0.1to0.5" | "above0.5";
-  severalSalts: boolean;
-  otherSolvent: boolean;
+  /** Volatile weak electrolytes dissolved: H2S, CO2 or NH3 with their ions. */
   acidGases: boolean;
+  /** A concentrated mixture with a formulation of its own: LiBr-water or NaOH-water. */
+  dedicatedMixture: boolean;
+  /** A solvent besides water. */
+  otherSolvent: boolean;
+  /** A temperature away from 25 C, or heats of mixing and heat capacities among the questions. */
+  temperatureOrHeat: boolean;
+  /** What is asked of the solution: scaling, osmotic pressure or pH, or the behavior of a concentrated salt. */
+  question: "water" | "concentrated";
+  /** Highest ionic strength the solution reaches, mol/kg. */
+  ionicStrength: "below0.1" | "above0.1";
 }
 
-export type ChoiceModel = "davies" | "pitzer" | "pitzerHMW" | "eNRTL" | "edwardsPitzer";
+export type ChoiceTrack = "waters" | "broad" | "volatile" | "dedicated";
+export type ChoiceModel = "davies" | "pitzerHMW" | "eNRTL" | "edwardsPitzer" | "dedicated";
 
 export interface ChoiceVerdict {
+  track: ChoiceTrack;
   model: ChoiceModel;
   /** The word a case declares, and where. */
   declare: string;
@@ -531,13 +540,13 @@ export interface ChoiceVerdict {
   seeTool?: string;
 }
 
-/** The decision, in the order the page asks: what the solution carries first
- *  (acid gases, a second solvent, a second salt), its ionic strength last.
+/** The decision, in the order the page asks: the two special kinds of solution first, then what
+ *  takes a solution out of the waters near 25 C, and the ionic strength last, inside that track.
  *  Each branch names its reason; none of them is a ranking. */
 export function chooseModel(a: ChoiceAnswers): ChoiceVerdict {
   if (a.acidGases)
     return {
-      model: "edwardsPitzer",
+      track: "volatile", model: "edwardsPitzer",
       declare: "activityModel edwardsPitzer; (speciate) or model EdwardsPitzer; (aqueousProperties)",
       because: [
         "NH3, CO2 and H2S dissolve partly as neutral molecules, and a neutral solute is salted "
@@ -545,54 +554,59 @@ export function chooseModel(a: ChoiceAnswers): ChoiceVerdict {
           + "at every ionic strength, so it cannot express that.",
         "The Edwards-Maurer-Newman-Prausnitz truncation of Pitzer's expansion carries "
           + "molecule-ion terms and was built for these volatile weak electrolytes.",
+        "Its place in the two tracks is being settled.",
       ],
       seeTool: "sour-water",
     };
-  if (a.otherSolvent)
+  if (a.dedicatedMixture)
     return {
-      model: "eNRTL",
-      declare: "a mixed-solvent eNRTL declaration (Theory Guide, eNRTL with a second solvent)",
+      track: "dedicated", model: "dedicated",
+      declare: "NaOH-water today: aqueous { activityModel { model OlssonNaOH; } } (formulation electrolyteGammaPhi)",
       because: [
-        "eNRTL is a local-composition model: the solvent is a species with its own interaction "
-          + "parameters, so a second solvent is a second set of pairs, not a new model.",
-        "Pitzer's virial coefficients are fitted in water; nothing in them says what an "
-          + "ethanol-water solvent does.",
-        "The mixed-solvent route is not compared with measurements on this page.",
+        "LiBr-water and NaOH-water reach concentrations at which a formulation written for that one "
+          + "mixture, on its own measurements, replaces a general model.",
+        "The engine is to find such a formulation from the set of components.  Today the case names it, and "
+          + "the one in place is that of NaOH-water.",
       ],
     };
-  if (a.severalSalts)
+  if (a.otherSolvent || a.temperatureOrHeat || a.question === "concentrated")
     return {
-      model: "pitzerHMW",
-      declare: "activityModel pitzerHMW; (speciate)",
+      track: "broad", model: "eNRTL",
+      declare: a.otherSolvent
+        ? "a mixed-solvent eNRTL declaration (Theory Guide, eNRTL with a second solvent)"
+        : "aqueous { activityModel { model eNRTL; } } (formulation electrolyteGammaPhi)",
       because: [
-        "With two salts the ions of one meet the ions of the other: Pitzer's mixing parameters "
-          + "theta and psi carry that, and the Harvie-Moller-Weare assembly sums them with the "
-          + "single-salt binaries.",
-        "Its binaries are the same records as single-salt Pitzer: on one salt the two agree to "
-          + "round-off.",
+        "One excess Gibbs energy gives the activities, the solids that form and the heats, from a dilute to a very "
+          + "concentrated solution, so new data of any of these kinds improve one set of parameters.",
+        ...(a.otherSolvent ? ["The solvent is a species with its own interaction parameters: a second solvent is "
+          + "a second set of pairs, not a new model.  Pitzer's virial coefficients are fitted in water."] : []),
+        ...(a.temperatureOrHeat ? ["The heat of mixing is the temperature derivative of that same function, so it comes "
+          + "with records fitted in temperature.  A fit to the case's own data supplies them."] : []),
+        "Today's eNRTL records hold at 298.15 K, and the run announces a use outside the span of a record.",
       ],
-      seeTool: "salt-mixing",
+      seeTool: "electrolyte-side-by-side",
     };
   if (a.ionicStrength === "below0.1")
     return {
-      model: "davies",
+      track: "waters", model: "davies",
       declare: "activityModel davies; (speciate) or model Davies; (aqueousProperties)",
       because: [
         "Below about I = 0.1 mol/kg the charge of an ion decides almost all of its "
           + "non-ideality, and Davies needs no parameter beyond the charge.",
-        "Pitzer is equally valid there, and is the alternative when its pair record exists and "
-          + "the solution may concentrate.",
+        "Pitzer is equally valid there, and is the alternative when the solution may concentrate.",
       ],
     };
   return {
-    model: "pitzer",
-    declare: "aqueous { activityModel { model Pitzer; } } (formulation electrolyteGammaPhi)",
+    track: "waters", model: "pitzerHMW",
+    declare: "activityModel pitzerHMW; (speciate) or model PitzerHMW; (aqueousProperties)",
     because: [
       "Above I = 0.1 mol/kg the specific short-range interactions of each ion pair matter, and "
         + "Davies does not carry them; Pitzer's binary coefficients do.",
-      "Its coefficients are fitted to each salt's own measurements; the catalogue holds one "
-        + "record per cation-anion pair (the section on pair records lists where they are kept).",
-      "eNRTL is the alternative where a Pitzer pair is missing and an eNRTL pair exists.",
+      "In a water with several salts the ions of one meet the ions of the other: Pitzer's mixing parameters "
+        + "theta and psi carry that, and the Harvie-Moller-Weare assembly sums them with the "
+        + "single-salt binaries.",
+      "The parameters of this track are one fixed set with its solubility constants, for waters near 25 °C.",
     ],
+    seeTool: "electrolyte-parameter-sets",
   };
 }

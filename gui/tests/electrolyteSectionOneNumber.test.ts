@@ -80,10 +80,10 @@ describe("one number: the Bromley-from-Pitzer difference of CaCl2 and NaCl", () 
     diffPct(windowGamma(run, tc, "bromley", 1), windowGamma(run, tc, "pitzerHMW", 1)) + 0 * id.length;
   const raw = expectedRaw(SBS_CASE_DIR);
 
-  it("CaCl2 at 1 mol/kg: +1.2 % at 25 C and +4.0 % at 60 C are the engine's sbs_diffPct rows, and are printed in chapters 4 and 5", () => {
+  it("CaCl2 at 1 mol/kg: +1.2 % at 25 C and +4.0 % at 60 C are the engine's sbs_diffPct rows, and are printed in chapter 5", () => {
     const want25 = expectedValue(raw, "diag", "cacl2_25C", "sbs_diffPct_Ca_Cl");
     const want60 = expectedValue(raw, "diag", "cacl2_60C", "sbs_diffPct_Ca_Cl");
-    for (const [name, run] of [["chapter 4", FX.temp.window.CaCl2!], ["chapter 5", FX.sbs.window.CaCl2!]] as const) {
+    for (const [name, run] of [["chapter 5", FX.sbs.window.CaCl2!]] as const) {
       expect(d(run, 25, "CaCl2"), name).toBeCloseTo(want25, 1);
       expect(d(run, 60, "CaCl2"), name).toBeCloseTo(want60, 1);
     }
@@ -92,16 +92,15 @@ describe("one number: the Bromley-from-Pitzer difference of CaCl2 and NaCl", () 
     const pg = pointAt(readCurve(FX.eng.CaCl2!, cacl2, "pitzerHMW"), 1)!.gamma;
     const bg = pointAt(readCurve(FX.eng.CaCl2!, cacl2, "bromley"), 1)!.gamma;
     expect(diffPct(bg, pg), "chapter 2").toBeCloseTo(want25, 1);
-    for (const [name, page] of Object.entries({ engineering: PAGES.engineering, temperature: PAGES.temperature, sideBySide: PAGES.sideBySide }))
+    for (const [name, page] of Object.entries({ engineering: PAGES.engineering, sideBySide: PAGES.sideBySide }))
       expect(page, name).toContain("+1.2 %");
-    for (const name of ["temperature", "sideBySide"] as const) expect(PAGES[name], name).toContain("+4.0 %");
+    expect(PAGES.sideBySide).toContain("+4.0 %");
   });
 
-  it("NaCl at 1 mol/kg and 60 C: -3.7 % in chapter 5 equals the engine's row and chapter 4's grid", () => {
+  it("NaCl at 1 mol/kg and 60 C: -3.7 % in chapter 5 equals the engine's row", () => {
     const want = expectedValue(raw, "diag", "nacl_60C", "sbs_diffPct_Na_Cl");
     expect(signed(want, 1)).toBe("-3.7");
     expect(d(FX.sbs.window.NaCl!, 60, "NaCl")).toBeCloseTo(want, 1);
-    expect(d(FX.temp.window.NaCl!, 60, "NaCl")).toBeCloseTo(want, 1);
     expect(PAGES.sideBySide).toContain("-3.7 %");
     expect(nacl.id).toBe("NaCl");
   });

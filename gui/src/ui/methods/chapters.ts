@@ -1819,7 +1819,8 @@ export const CHAPTER_ALIASES: Readonly<Record<string, Readonly<Record<string, st
     // 2026-12-07 (C535 rollout, older pages): the page became a handbook chapter, its sections named by the quantity.
     "check-your-understanding": "problems",
     "every-model-starts-from-the-same-term-an-ion-is-never-ideal-even-dilute": "debye-huckel-limiting-law",
-    "the-choice-as-four-questions": "selection-by-the-composition-of-the-solution",
+    "selection-by-the-composition-of-the-solution": "two-tracks-and-the-choice-of-a-model",
+    "the-choice-as-four-questions": "two-tracks-and-the-choice-of-a-model",
     "the-deviation-as-a-design-number-the-osmotic-pressure-a-membrane-must-overcome": "osmotic-pressure",
     "the-same-salt-under-each-model-against-measurement": "comparison-with-measured-tables",
     "what-each-model-adds-to-the-limit": "davies-equation",

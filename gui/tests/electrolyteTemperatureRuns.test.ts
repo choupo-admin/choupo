@@ -26,9 +26,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
-import { diffPct, type EsRun } from "../src/case/electrolyteSection.js";
+import { type EsRun } from "../src/case/electrolyteSection.js";
 import {
-  KCL_TEMPERATURES, WINDOW_SALTS, declaredSpanK, gypsumCaseFiles, gypsumRow, kclCaseFiles, klOpName, pairSpanNote,
+  KCL_TEMPERATURES, WINDOW_SALTS, WINDOW_T_C, declaredSpanK, gypsumCaseFiles, gypsumRow, kclCaseFiles, klOpName, pairSpanNote,
   windowCaseFiles, windowGamma, windowPointFiles,
 } from "../src/ui/methods/electrolyteTemperatureData.js";
 import { ET_PROBLEMS } from "../src/ui/methods/electrolyteTemperatureLesson.js";
@@ -47,16 +47,15 @@ const ok = (r: { status: number | null; out: string }): void =>
 describe("electrolyte-temperature: the runs the page starts on open", () => {
   const rec: { kcl?: EsRun; gypsum?: EsRun; window: Record<string, EsRun>; point: Record<string, EsRun> } = { window: {}, point: {} };
 
-  it("KCl: nine operations exit 0 and the nine AAD values are those of the design (D5)", () => {
+  it("KCl: three operations exit 0 and the AAD values are those of the design (D5)", () => {
     const r = runNativeProps(kclCaseFiles());
     ok(r);
-    const want: Record<number, [number, number, number]> = { 40: [0.63, 1.96, 1.05], 60: [2.67, 2.96, 2.69], 80: [5.65, 2.87, 1.90] };
-    for (const t of KCL_TEMPERATURES)
-      (["pitzerHMW", "bromley", "meissner"] as const).forEach((f, i) => {
-        const d = r.run.operationResults!.find((o) => o.name === klOpName(t, f))!.diagnostics;
-        expect(d.gamma_nMeas, `${t.celsius}/${f} rows`).toBe(3);
-        expect(d.gamma_AAD_pct, `${t.celsius}/${f}`).toBeCloseTo(want[t.celsius]![i]!, 2);
-      });
+    const want: Record<number, number> = { 40: 0.63, 60: 2.67, 80: 5.65 };
+    for (const t of KCL_TEMPERATURES) {
+      const d = r.run.operationResults!.find((o) => o.name === klOpName(t))!.diagnostics;
+      expect(d.gamma_nMeas, `${t.celsius} rows`).toBe(3);
+      expect(d.gamma_AAD_pct, `${t.celsius}`).toBeCloseTo(want[t.celsius]!, 2);
+    }
     //  the Pitzer K-Cl record declares no span: the engine says nothing (backlog C711); when it does, the page's sentence changes
     expect((r.run.advisories ?? []).filter((a) => a.category === "validity" && a.locus.includes("'K-Cl'"))).toEqual([]);
     rec.kcl = r.run;
@@ -66,8 +65,8 @@ describe("electrolyte-temperature: the runs the page starts on open", () => {
     it(`${s.id}: the grid over temperature exits 0 and holds every point`, () => {
       const r = runNativeProps(windowCaseFiles(s));
       ok(r);
-      for (const f of ["pitzerHMW", "bromley"] as const)
-        expect(windowGamma(r.run, 60, f, 1)).toBeGreaterThan(0);
+      for (const c of WINDOW_T_C) for (const m of [0.5, 1, 2, 2.5, 3])
+        expect(windowGamma(r.run, c, "pitzerHMW", m), `${c} C, ${m} mol/kg`).toBeGreaterThan(0);
       rec.window[s.id] = r.run;
     }, 120_000);
 
@@ -84,14 +83,6 @@ describe("electrolyte-temperature: the runs the page starts on open", () => {
     rec.gypsum = r.run;
     if (process.env.ET_RECORD === "1") writeFileSync(ET_FIXTURE_PATH, JSON.stringify(rec));
   }, 240_000);
-
-  it("CaCl2 at 1 mol/kg: Bromley from Pitzer is +1.2 % at 25, +4.0 % at 60 and +10.3 % at 100 C (design 2.1)", () => {
-    const w = rec.window.CaCl2!;
-    const d = (c: number) => diffPct(windowGamma(w, c, "bromley", 1), windowGamma(w, c, "pitzerHMW", 1));
-    expect(d(25)).toBeCloseTo(1.2, 1);
-    expect(d(60)).toBeCloseTo(4.0, 1);
-    expect(d(100)).toBeCloseTo(10.3, 1);
-  });
 
   it("the validity sentence: present for Ca-Cl at 60 C with its span, absent at 25 C, absent for Na-Cl at 60 C", () => {
     const at60 = pairSpanNote(rec.point["CaCl2|60"]!, "Ca-Cl");
@@ -133,11 +124,10 @@ describe("electrolyte-temperature: the recorded fixture is what the engine answe
   it("every recorded run equals a fresh one", () => {
     const fx = JSON.parse(readFileSync(ET_FIXTURE_PATH, "utf-8")) as Required<EtRuns>;
     const kcl = runNativeProps(kclCaseFiles()).run;
-    for (const t of KCL_TEMPERATURES)
-      for (const f of ["pitzerHMW", "bromley", "meissner"] as const) {
-        const get = (r: EsRun) => r.operationResults!.find((o) => o.name === klOpName(t, f))!.diagnostics.gamma_AAD_pct!;
-        expect(get(fx.kcl)).toBeCloseTo(get(kcl), 6);
-      }
+    for (const t of KCL_TEMPERATURES) {
+      const get = (r: EsRun) => r.operationResults!.find((o) => o.name === klOpName(t))!.diagnostics.gamma_AAD_pct!;
+      expect(get(fx.kcl)).toBeCloseTo(get(kcl), 6);
+    }
     const gyp = runNativeProps(gypsumCaseFiles()).run;
     for (const c of GYPSUM_SHOWN_T_C) {
       expect(gypsumRow(fx.gypsum, c)!.solubility).toBeCloseTo(gypsumRow(gyp, c)!.solubility, 8);
@@ -145,8 +135,7 @@ describe("electrolyte-temperature: the recorded fixture is what the engine answe
     }
     for (const s of WINDOW_SALTS) {
       const w = runNativeProps(windowCaseFiles(s)).run;
-      for (const f of ["pitzerHMW", "bromley"] as const)
-        expect(windowGamma(fx.window[s.id]!, 80, f, 2)).toBeCloseTo(windowGamma(w, 80, f, 2), 8);
+      expect(windowGamma(fx.window[s.id]!, 80, "pitzerHMW", 2)).toBeCloseTo(windowGamma(w, 80, "pitzerHMW", 2), 8);
     }
     for (const [id, tc] of POINTS) {
       const p = runNativeProps(windowPointFiles(salt(id), tc)).run;

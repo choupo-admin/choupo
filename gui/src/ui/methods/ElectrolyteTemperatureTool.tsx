@@ -20,57 +20,42 @@
 
   THE TASK: show that a model reaches a temperature only as far as its data
   do: the catalogue's temperature records counted from the files, KCl at 40, 60
-  and 80 C against Snipes, Manly and Ensor for the three families, a pair used
+  and 80 C against Snipes, Manly and Ensor on Pitzer, a pair used
   outside the span its record declares, and gypsum and anhydrite, whose whole
   temperature behaviour is the solids' K(T).
 
-  WHAT IS THE ENGINE'S.  Nine `ionActivity` operations for KCl, scored by the
-  engine's `gamma_AAD_pct`; one `ionActivity` grid per salt (Pitzer and
-  Bromley over temperature) and one single-temperature run for the engine's
-  validity sentence; nine `speciate` operations with `equilibrate { minerals
-  ( gypsum anhydrite ); }`.  WHAT IS THE PAGE'S: two declared steps -- a
-  per-cent difference of two engine values and the solubility as the total
-  minus the precipitated amount -- and the counts of the files of the tree.
+  WHAT IS THE ENGINE'S.  Three `ionActivity` operations for KCl, scored by the
+  engine's `gamma_AAD_pct`; one `ionActivity` grid per salt over
+  temperature and one single-temperature run for the engine's validity sentence; nine `speciate` operations with `equilibrate { minerals
+  ( gypsum anhydrite ); }`.  WHAT IS THE PAGE'S: three declared steps -- a
+  per-cent difference of two engine values, the mean relative partial molar
+  enthalpy between two temperatures (Problem 1, the integrated relation of
+  section 1) and the solubility as the total minus the precipitated amount --
+  and the counts of the files of the tree.
   Every panel says which is which.
 \*---------------------------------------------------------------------------*/
 
 import { useState } from "react";
-import { Box, Group, SegmentedControl, Select, Stack, Table, Text, Title } from "@mantine/core";
+import { Box, SegmentedControl, Select, Stack, Table, Text, Title } from "@mantine/core";
 
 import { useCaseFilesRun } from "../../case/methodRun.js";
 import { filesToCaseFiles } from "../../cases/tutorials.js";
 import { ink } from "../../theme/inks.js";
-import {
-  ES_CASE_NAME, ES_FAMILY_LABEL, diffPct, type EsFamily, type EsRun,
-} from "../../case/electrolyteSection.js";
+import { R_GAS, T_25 } from "../../case/electrolyteModels.js";
+import { ES_CASE_NAME, diffPct, type EsRun } from "../../case/electrolyteSection.js";
 import { OriginMark } from "./origin.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { ET_LIMITS, ET_OPENING, ET_PROBLEMS, ET_STEPS, type EtProblem } from "./electrolyteTemperatureLesson.js";
 import {
-  FAMILIES, GYPSUM_PROBLEM_T_C, GYPSUM_T_C, GYPSUM_TOTAL, KCL_CASE_DIR, KCL_SOURCE, KCL_TEMPERATURES,
-  WINDOW_SALTS, WINDOW_T_C, declaredSpanK, gypsumCaseFiles, gypsumRow, kclCaseFiles, klOpName, pairSpanNote,
-  pitzerPairCounts, snipesRows, windowCaseFiles, windowGamma, windowPointFiles, type GypsumRow, type WindowSalt,
+  GYPSUM_PROBLEM_T_C, GYPSUM_T_C, GYPSUM_TOTAL, KCL_SOURCE, KCL_TEMPERATURES,
+  WINDOW_SALTS, WINDOW_T_C, declaredSpanK, functionWindowK, gypsumCaseFiles, gypsumRow, kclCaseFiles, kclCurve, kclGamma,
+  klOpName, pairSpanNote, pitzerPairCounts, slopeMolalityMax, snipesRows, windowCaseFiles, windowGamma, windowPointFiles, type GypsumRow, type WindowSalt,
 } from "./electrolyteTemperatureData.js";
-import { Legend, Panel, Plot, Status, Wide, fmt, pct, type Line, type SeriesStyle } from "./ElectrolyteModelsTool.js";
+import { Legend, Panel, Plot, Status, Wide, fmt, pct, type SeriesStyle } from "./ElectrolyteModelsTool.js";
 
 const GRID = "var(--mantine-color-default-border)";
 
-const FAMILY_STYLE = (): Record<EsFamily, SeriesStyle> => ({
-  pitzerHMW: { key: "pitzerHMW", label: "Pitzer-HMW", color: ink("info") },
-  bromley: { key: "bromley", label: "Bromley", color: ink("success"), dash: "10 4" },
-  meissner: { key: "meissner", label: "Meissner", color: ink("warning"), dash: "4 3" },
-});
-
-/** A legend of lines only (the shared Legend always draws a dot entry for measured points). */
-function LineLegend({ items }: { items: SeriesStyle[] }): JSX.Element {
-  return (
-    <Group gap={14} wrap="wrap">
-      {items.map((x) => (
-        <Text key={x.key} size="xs"><Text span c={x.color} fw={700}>{x.dash ? "╌╌" : "——"}</Text> {x.label}</Text>
-      ))}
-    </Group>
-  );
-}
+const PITZER_STYLE = (): SeriesStyle => ({ key: "pitzerHMW", label: "Pitzer", color: ink("info") });
 
 /** The recorded runs a test (or a screenshot) mounts the page with; with them given, none is started. */
 export interface EtRuns {
@@ -91,6 +76,8 @@ export const GYPSUM_SHOWN_T_C: readonly number[] = GYPSUM_T_C.filter((t) => t !=
 const kelvin = (tc: number): number => tc + 273.15;
 const salt = (id: string): WindowSalt => WINDOW_SALTS.find((s) => s.id === id)!;
 const pairOf = (s: WindowSalt): string => `${s.cation}-${s.anion}`;
+/** Ions per formula unit of CaCl2, the salt of Problem 1. */
+const NU_CACL2 = 3;
 const f4 = (x: number): string => x.toFixed(4);
 
 /** The statement and the worked solution of a problem, from the engine's runs at its state;
@@ -100,21 +87,28 @@ export function problemSolution(p: EtProblem, runs: { window: EsRun | null; gyps
   if (p.n === 1)
   {
     const s = salt(p.salt);
-    const P = windowGamma(runs.window, p.tc, "pitzerHMW", p.m), B = windowGamma(runs.window, p.tc, "bromley", p.m);
+    const g = windowGamma(runs.window, p.tc, "pitzerHMW", p.m), g25 = windowGamma(runs.window, 25, "pitzerHMW", p.m);
     const span = declaredSpanK(pairSpanNote(runs.window, pairOf(s)));
-    if (!Number.isFinite(P) || !Number.isFinite(B) || !span) return null;
+    const mSlopes = slopeMolalityMax(pairOf(s));
+    if (!Number.isFinite(g) || !Number.isFinite(g25) || !span || mSlopes === null) return null;
     const beyond = kelvin(p.tc) - span[1];
+    const ln = Math.log(g / g25), inv = 1 / kelvin(p.tc) - 1 / T_25;
+    const L2 = NU_CACL2 * R_GAS * ln / inv;
     return {
-      statement: `${s.label} at ${p.m} mol/kg and ${p.tc} °C: the engine returns γ± = ${f4(P)} under Pitzer-HMW and ${f4(B)} `
-        + `under Bromley, and says that the Pitzer record of the pair declares a span of ${span[0]} to ${span[1]} K. By how much `
-        + `do the two families differ, how far beyond the span does the run lie, and can the tree say which is right?`,
+      statement: `${s.label} at ${p.m} mol/kg: the engine returns γ± = ${f4(g25)} at 25 °C and ${f4(g)} at ${p.tc} °C, and says `
+        + `that the record of the pair declares a span of ${span[0]} to ${span[1]} K. By how much does the coefficient change, `
+        + `how far beyond the span does the hot state lie, what mean relative partial molar enthalpy of the salt does the pair of values `
+        + `contain, and what does that enthalpy rest on?`,
       lines: [
-        `Difference: 100 × (${f4(B)} / ${f4(P)} − 1) = ${diffPct(B, P).toFixed(1)} %.`,
+        `Change: 100 × (${f4(g)} / ${f4(g25)} − 1) = ${diffPct(g, g25).toFixed(1)} %.`,
         `Distance: ${kelvin(p.tc).toFixed(2)} K − ${span[1]} K = ${beyond.toFixed(2)} K beyond the upper end of the span.`,
-        `The tree holds no measured activity coefficient of ${s.label} at this temperature, so neither family is judged: `
-          + `at least one of the two differs from the truth by half the difference or more, but the range gives neither the error of the midpoint nor a coverage.`,
+        `With a mean value of the enthalpy taken out of the integral of the first section, ln(γ±(T)/γ±(T₀)) = (L̄₂/(ν R)) (1/T − 1/T₀). `
+          + `Here ln(${f4(g)}/${f4(g25)}) = ${ln.toFixed(4)}, 1/T − 1/T₀ = ${(1e4 * inv).toFixed(3)} × 10⁻⁴ 1/K and ν = ${NU_CACL2}, so `
+          + `L̄₂ = ${NU_CACL2} × ${R_GAS.toFixed(3)} × (${ln.toFixed(4)}) / (${(1e4 * inv).toFixed(3)} × 10⁻⁴) = ${(L2 / 1000).toFixed(1)} kJ/mol.`,
+        `The enthalpy is positive, so the coefficient falls on heating. It is the enthalpy the record's slopes contain, read back through the engine. `
+          + `Those slopes were fitted up to ${mSlopes} mol/kg and inside the span, so at ${p.m} mol/kg and ${p.tc} °C the value is extrapolated on both sides of the window.`,
       ],
-      error: "Taking the family with the span announcement as the less accurate one: the announcement says that the data end, not which side is right.",
+      error: "Taking the enthalpy so obtained as a measurement: two values of one model give back what its parameters contain.",
     };
   }
   const r = gypsumRow(runs.gypsum, p.tc), r25 = gypsumRow(runs.gypsum, 25);
@@ -137,7 +131,7 @@ export function problemSolution(p: EtProblem, runs: { window: EsRun | null; gyps
 }
 
 export function ElectrolyteTemperatureTool({ runs }: { runs?: EtRuns } = {}): JSX.Element {
-  const STYLE = FAMILY_STYLE();
+  const STYLE = PITZER_STYLE();
   const [kclT, setKclT] = useState<string>("80");
   const [saltId, setSaltId] = useState<string>("CaCl2");
   const [tcPick, setTcPick] = useState<string>("60");
@@ -161,29 +155,20 @@ export function ElectrolyteTemperatureTool({ runs }: { runs?: EtRuns } = {}): JS
 
   const counts = pitzerPairCounts();
 
-  // ---- the anchor: AAD of every family at every temperature ---------------------------------------
-  const aad = (t: number, f: EsFamily): number => {
-    const kt = KCL_TEMPERATURES.find((x) => x.celsius === t)!;
-    const v = kclRun?.operationResults?.find((o) => o.name === klOpName(kt, f))?.diagnostics.gamma_AAD_pct;
-    return v === undefined ? NaN : v;
-  };
-  const nMeas = (t: number): number => {
-    const kt = KCL_TEMPERATURES.find((x) => x.celsius === t)!;
-    const v = kclRun?.operationResults?.find((o) => o.name === klOpName(kt, "pitzerHMW"))?.diagnostics.gamma_nMeas;
-    return v === undefined ? NaN : v;
-  };
-  const aadAll = KCL_TEMPERATURES.flatMap((t) => FAMILIES.map((f) => aad(t.celsius, f))).filter(Number.isFinite);
-  const aadMax = Math.max(1, ...aadAll);
+  // ---- the anchor: AAD at every temperature --------------------------------------------------------
+  const kclDiag = (t: number, key: string): number =>
+    kclRun?.operationResults?.find((o) => o.name === klOpName(KCL_TEMPERATURES.find((x) => x.celsius === t)!))?.diagnostics[key] ?? NaN;
+  const aad = (t: number): number => kclDiag(t, "gamma_AAD_pct");
+  const nMeas = (t: number): number => kclDiag(t, "gamma_nMeas");
+  const aadPts = KCL_TEMPERATURES.map((t) => [t.celsius, aad(t.celsius)] as [number, number]).filter(([, y]) => Number.isFinite(y));
   const aadFigure = (
-    <Panel title="Deviation from measured KCl against temperature, three families" origin={["engine", "reference"]}
-      originNote="each point is the engine's gamma_AAD_pct of one ionActivity operation scored against the three measured rows of its temperature">
-      <Status busy={kclHook.busy} err={kclHook.err} what="engine run in progress: nine ionActivity operations" />
-      <Plot aria="mean deviation of three families from measured KCl against temperature" logX={false}
-        x0={35} x1={85} y0={0} y1={aadMax * 1.15} xLabel="T, °C" yLabel="mean |Δγ±| / γ±, %"
-        lines={FAMILIES.map((f): Line => ({ style: STYLE[f], pts: KCL_TEMPERATURES.map((t) => [t.celsius, aad(t.celsius, f)] as [number, number]).filter(([, y]) => Number.isFinite(y)) }))}
-        dots={{ label: "", pts: [] }} />
-      <LineLegend items={FAMILIES.map((f) => STYLE[f])} />
-      <Text size="xs" c="dimmed">Measured: {KCL_SOURCE}; {Number.isFinite(nMeas(40)) ? fmt(nMeas(40), 0) : "—"} molalities at each temperature.</Text>
+    <Panel title="Deviation of the Pitzer record of KCl from measurement against temperature" origin={["engine", "reference"]}
+      originNote="each dot is the engine's gamma_AAD_pct of one ionActivity operation scored against the measured rows of its temperature; the line joins the dots">
+      <Status busy={kclHook.busy} err={kclHook.err} what="engine run in progress: three ionActivity operations" />
+      <Plot aria="mean deviation of Pitzer from measured KCl against temperature" logX={false}
+        x0={35} x1={85} y0={0} y1={Math.max(1, ...aadPts.map(([, y]) => y)) * 1.15} xLabel="T, °C" yLabel="mean |Δγ±| / γ±, %"
+        lines={[{ style: STYLE, pts: aadPts }]} dots={{ label: "", pts: aadPts }} />
+      <Text size="xs" c="dimmed">Parameters fitted at 25 °C. Measured: {KCL_SOURCE}; {fmt(nMeas(40), 0)} molalities at each temperature.</Text>
     </Panel>
   );
 
@@ -219,34 +204,22 @@ export function ElectrolyteTemperatureTool({ runs }: { runs?: EtRuns } = {}): JS
   // ---- section 3: the AAD table and the per-point table ---------------------------------------------------
   const kt = KCL_TEMPERATURES.find((x) => String(x.celsius) === kclT)!;
   const measured = snipesRows(kt);
-  const gammaAt = (f: EsFamily, m: number): number => {
-    const files = kclRun?.csvFiles ?? {};
-    const key = Object.keys(files).find((k) => k === `${klOpName(kt, f)}.csv` || k.endsWith(`/${klOpName(kt, f)}.csv`));
-    if (!key) return NaN;
-    const lines = files[key]!.trim().split(/\r?\n/);
-    const head = lines[0]!.split(",").map((h) => h.trim());
-    for (const line of lines.slice(1))
-    {
-      const v = line.split(",").map(Number);
-      if (Math.abs(v[head.indexOf("m")]! - m) < 1e-9) return v[head.indexOf("gamma_pm")]!;
-    }
-    return NaN;
-  };
+  const curve = kclCurve(kclRun, kt);
+  const ys = [...curve.map(([, y]) => y), ...measured.map((r) => r.gamma)];
   const kclPitzerNotes = (kclRun?.advisories ?? []).filter((a) => a.category === "validity" && a.locus.includes("'K-Cl'"));
   const aadTable = (
     <Panel title="Mean deviation from the measured KCl at each temperature" origin={["engine", "reference"]}
       originNote="gamma_AAD_pct is the engine's own diagnostic of each ionActivity operation, scored on the rows of the measured table">
       <Wide>
-        <Table fz="xs" striped withTableBorder style={{ minWidth: 460 }}>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 300 }}>
           <Table.Thead><Table.Tr>
-            <Table.Th>T, °C</Table.Th><Table.Th>rows</Table.Th>
-            {FAMILIES.map((f) => <Table.Th key={f}>{ES_FAMILY_LABEL[f]}, %</Table.Th>)}
+            <Table.Th>T, °C</Table.Th><Table.Th>rows</Table.Th><Table.Th>Pitzer, %</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {KCL_TEMPERATURES.map((t) => (
               <Table.Tr key={t.celsius} data-aad-row={t.celsius}>
                 <Table.Td>{t.celsius}</Table.Td><Table.Td>{fmt(nMeas(t.celsius), 0)}</Table.Td>
-                {FAMILIES.map((f) => <Table.Td key={f}>{fmt(aad(t.celsius, f), 2)}</Table.Td>)}
+                <Table.Td>{fmt(aad(t.celsius), 2)}</Table.Td>
               </Table.Tr>
             ))}
           </Table.Tbody>
@@ -256,49 +229,51 @@ export function ElectrolyteTemperatureTool({ runs }: { runs?: EtRuns } = {}): JS
         {kclPitzerNotes.length === 0
           ? "The engine printed no validity sentence for the Pitzer K-Cl record in these runs, at any of the three temperatures."
           : `The engine printed ${kclPitzerNotes.length} validity sentence(s) for the Pitzer K-Cl record in these runs.`}
-        {" "}The record carries {counts.slopes === 0 ? "no" : "linear"} slopes in T and no declared temperature range.
+        {" "}The record carries linear slopes in T and no declared temperature range.
       </Text>
     </Panel>
   );
   const pointTable = (
-    <Panel title={`KCl at ${kt.celsius} °C: the measured rows and the three families`} origin={["engine", "reference", "page"]}
-      originNote="gamma values are engine runs; the measured column is the transcribed table of the tree; each difference is the page's arithmetic, 100 (model / measured − 1)">
+    <Panel title={`KCl at ${kt.celsius} °C: the measured rows and Pitzer`} origin={["engine", "reference", "page"]}
+      originNote="the curve and the gamma values are engine runs; the dots and the measured column are the transcribed table of the tree; each difference is the page's arithmetic, 100 (model / measured − 1)">
       <Box>
         <Text size="xs" mb={2}>temperature of the measured table</Text>
         <SegmentedControl data={KCL_TEMPERATURES.map((t) => ({ value: String(t.celsius), label: `${t.celsius} °C` }))}
           value={kclT} onChange={setKclT} />
       </Box>
+      <Plot aria="activity coefficient of KCl against molality at the chosen temperature" logX={false} x0={0.5} x1={4.5}
+        y0={Math.min(...ys) - 0.02} y1={Math.max(...ys) + 0.02} xLabel="m, mol/kg" yLabel="γ±"
+        lines={[{ style: STYLE, pts: curve }]} dots={{ label: "measured", pts: measured.map((r) => [r.m, r.gamma] as [number, number]) }} />
+      <Legend items={[STYLE]} dotLabel="measured" />
       <Wide>
-        <Table fz="xs" striped withTableBorder style={{ minWidth: 560 }}>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 360 }}>
           <Table.Thead><Table.Tr>
-            <Table.Th>m, mol/kg</Table.Th><Table.Th>measured γ±</Table.Th>
-            {FAMILIES.map((f) => <Table.Th key={f}>{ES_FAMILY_LABEL[f]} γ± (difference)</Table.Th>)}
+            <Table.Th>m, mol/kg</Table.Th><Table.Th>measured γ±</Table.Th><Table.Th>Pitzer γ± (difference)</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
-            {measured.map((r) => (
-              <Table.Tr key={r.m} data-point-row={r.m}>
-                <Table.Td>{r.m}</Table.Td><Table.Td>{fmt(r.gamma, 3)}</Table.Td>
-                {FAMILIES.map((f) => {
-                  const g = gammaAt(f, r.m);
-                  return <Table.Td key={f}>{fmt(g, 4)} ({pct(diffPct(g, r.gamma), 1)})</Table.Td>;
-                })}
-              </Table.Tr>
-            ))}
+            {measured.map((r) => {
+              const g = kclGamma(kclRun, kt, r.m);
+              return (
+                <Table.Tr key={r.m} data-point-row={r.m}>
+                  <Table.Td>{r.m}</Table.Td><Table.Td>{fmt(r.gamma, 3)}</Table.Td>
+                  <Table.Td>{fmt(g, 4)} ({pct(diffPct(g, r.gamma), 1)})</Table.Td>
+                </Table.Tr>
+              );
+            })}
           </Table.Tbody>
         </Table>
       </Wide>
-      <Text size="xs" c="dimmed">The measured rows are those of {KCL_CASE_DIR}, the table the engine scores against.</Text>
     </Panel>
   );
 
   // ---- section 4: the window ---------------------------------------------------------------------------------
   const winHook = winHooks[WINDOW_SALTS.indexOf(s)]!;
-  const spanNote = pairSpanNote(winRun, pairOf(s));
-  const span = declaredSpanK(spanNote);
-  const diffAt = (c: number): number => diffPct(windowGamma(winRun, c, "bromley", mSel), windowGamma(winRun, c, "pitzerHMW", mSel));
-  const diffs = WINDOW_T_C.map((c) => diffAt(c));
-  const finite = diffs.filter(Number.isFinite);
-  const dMin = Math.min(0, ...finite), dMax = Math.max(0, ...finite);
+  const span = declaredSpanK(pairSpanNote(winRun, pairOf(s)));
+  const fnWindow = functionWindowK(pairOf(s)), mSlopes = slopeMolalityMax(pairOf(s));
+  const winPts = WINDOW_T_C.map((c) => [c, windowGamma(winRun, c, "pitzerHMW", mSel)] as [number, number]).filter(([, y]) => Number.isFinite(y));
+  const wLo = winPts.length ? Math.min(...winPts.map(([, y]) => y)) : 0, wHi = winPts.length ? Math.max(...winPts.map(([, y]) => y)) : 1;
+  const pad = Math.max(0.01, 0.15 * (wHi - wLo));
+  const g25 = windowGamma(winRun, 25, "pitzerHMW", mSel);
   const pointNote = pairSpanNote(pointRun, pairOf(s));
   const windowPanel = (
     <Stack gap="sm">
@@ -314,32 +289,34 @@ export function ElectrolyteTemperatureTool({ runs }: { runs?: EtRuns } = {}): JS
         <Select label="molality, mol/kg" data={[...ET_MOLALITY_CHOICES]} value={mPick}
           onChange={(v) => { if (v) setMPick(v); }} allowDeselect={false} style={{ maxWidth: 220 }} />
       </Panel>
-      <Panel title={`${s.label}: Bromley from Pitzer-HMW against temperature at ${fmt(mSel, 1)} mol/kg`} origin={["engine", "page"]}
-        originNote="both gamma values are engine runs; the difference is the page's arithmetic, 100 (Bromley / Pitzer − 1); the shaded part lies beyond the span the engine states for the Pitzer record of the pair">
-      <Status busy={winHook.busy} err={winHook.err} what="engine run in progress: Pitzer and Bromley over temperature" />
-      <Plot aria="difference of Bromley from Pitzer against temperature" logX={false} x0={10} x1={100}
-        y0={dMin - 1} y1={dMax + 1} xLabel="T, °C" yLabel="Bromley from Pitzer, %"
+      <Panel title={`${s.label}: activity coefficient against temperature at ${fmt(mSel, 1)} mol/kg`} origin={["engine", "reference", "page"]}
+        originNote="the gamma values and the sentence are engine runs; the limits quoted are lines of the pair record; the change from 25 °C is the page's arithmetic, 100 (γ / γ at 25 °C − 1); the shaded part lies beyond the span the engine states for the record">
+      <Status busy={winHook.busy} err={winHook.err} what="engine run in progress: Pitzer over temperature" />
+      <Plot aria="activity coefficient of a salt against temperature" logX={false} x0={10} x1={100}
+        y0={wLo - pad} y1={wHi + pad} xLabel="T, °C" yLabel="γ±"
         shadeFrom={span ? span[1] - 273.15 : undefined}
-        lines={[{ style: STYLE.bromley, pts: WINDOW_T_C.map((c, i) => [c, diffs[i]!] as [number, number]).filter(([, y]) => Number.isFinite(y)) }]}
-        dots={{ label: "", pts: [] }} />
-      <Text size="xs" c="dimmed">
+        lines={[{ style: STYLE, pts: winPts }]} dots={{ label: "", pts: [] }} />
+      <Text size="xs" c="dimmed" data-window-limits="">
         {span ? `Shaded: beyond ${fmt(span[1] - 273.15, 2)} °C, the upper end of the span the engine states for the Pitzer ${pairOf(s)} record.`
-          : `No span is declared for the Pitzer ${pairOf(s)} record: nothing is shaded and the engine announces nothing.`}
+          : fnWindow ? `The Pitzer ${pairOf(s)} record carries functions of T fitted from ${fnWindow[0]} to ${fnWindow[1]} K: the whole figure lies inside.`
+            : `No span is declared for the Pitzer ${pairOf(s)} record: nothing is shaded and the engine announces nothing.`}
+        {mSlopes !== null ? ` The slopes in T of the record were fitted up to ${mSlopes} mol/kg.` : ""}
       </Text>
       <Wide>
-        <Table fz="xs" striped withTableBorder style={{ minWidth: 460 }}>
+        <Table fz="xs" striped withTableBorder style={{ minWidth: 360 }}>
           <Table.Thead><Table.Tr>
-            <Table.Th>T, °C</Table.Th><Table.Th>Pitzer-HMW γ±</Table.Th><Table.Th>Bromley γ±</Table.Th><Table.Th>Bromley from Pitzer</Table.Th>
+            <Table.Th>T, °C</Table.Th><Table.Th>Pitzer γ±</Table.Th><Table.Th>change from 25 °C</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
-            {ET_TEMPERATURE_CHOICES.map((c) => (
-              <Table.Tr key={c} data-window-row={c}>
-                <Table.Td>{c}</Table.Td>
-                <Table.Td>{fmt(windowGamma(winRun, Number(c), "pitzerHMW", mSel), 4)}</Table.Td>
-                <Table.Td>{fmt(windowGamma(winRun, Number(c), "bromley", mSel), 4)}</Table.Td>
-                <Table.Td>{pct(diffAt(Number(c)), 1)}</Table.Td>
-              </Table.Tr>
-            ))}
+            {ET_TEMPERATURE_CHOICES.map((c) => {
+              const g = windowGamma(winRun, Number(c), "pitzerHMW", mSel);
+              return (
+                <Table.Tr key={c} data-window-row={c}>
+                  <Table.Td>{c}</Table.Td><Table.Td>{fmt(g, 4)}</Table.Td>
+                  <Table.Td>{c === "25" ? "—" : pct(diffPct(g, g25), 1)}</Table.Td>
+                </Table.Tr>
+              );
+            })}
           </Table.Tbody>
         </Table>
       </Wide>
@@ -393,7 +370,7 @@ export function ElectrolyteTemperatureTool({ runs }: { runs?: EtRuns } = {}): JS
   const problems = (
     <Stack gap="sm" data-problems="">
       <OriginMark of={["engine", "page"]}
-        arithmetic="a per-cent difference, a distance in kelvin and a ratio of two solubilities, evaluated on the engine's values of each statement" />
+        arithmetic="a per-cent difference, a distance in kelvin, a mean enthalpy from two values of gamma and a ratio of two solubilities, evaluated on the engine's values of each statement" />
       {ET_PROBLEMS.map((p) => {
         const sol = problemSolution(p, { window: winRunOf(salt("CaCl2")), gypsum: gypRun });
         return (

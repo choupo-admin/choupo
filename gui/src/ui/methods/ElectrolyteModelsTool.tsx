@@ -20,7 +20,7 @@
   Debye-Hueckel limit, Davies, Pitzer and eNRTL each give for the mean
   activity and osmotic coefficients, how far each is from the evaluated
   table of the same salt at 25 C, what the difference costs as an osmotic
-  pressure, which model the composition of the solution calls for, and what
+  pressure, which track and model a solution calls for, and what
   the engine does when the catalogue lacks a pair.
 
   WHAT IS THE ENGINE'S.  Four props cases per salt run in the browser with
@@ -48,7 +48,7 @@ import {
   awFromPhi, chooseModel, daviesHandGamma, daviesMolalities, debyeHuckelLimit, deviation, deviationNearI,
   emMolalities, emOnOpenCaseFiles, emPackageCaseFiles, emPackageThermo, ionicStrength, nuOf,
   osmoticPressureBar, pairedSpecies, pitzerHandGamma, readDaviesRun, readPackageRun, saltById,
-  type ChoiceAnswers, type MeasuredTable, type ModelPoint, type SaltDef,
+  type ChoiceAnswers, type ChoiceModel, type ChoiceTrack, type MeasuredTable, type ModelPoint, type SaltDef,
 } from "../../case/electrolyteModels.js";
 import { inSampleAgainst, measuredTable, pairRecord, pairStem, pitzerParams } from "./electrolyteModelsData.js";
 import { OriginMark, type OriginKind } from "./origin.js";
@@ -228,6 +228,13 @@ export function Status({ busy, err, what }: { busy: boolean; err: string | null;
 }
 
 
+const TRACK_LABEL: Record<ChoiceTrack, string> = {
+  waters: "waters near 25 °C", broad: "broad spectrum", volatile: "volatile weak electrolytes", dedicated: "a mixture with its own formulation",
+};
+const MODEL_LABEL: Record<ChoiceModel, string> = {
+  davies: "Davies", pitzerHMW: "Pitzer (pitzerHMW)", eNRTL: "eNRTL", edwardsPitzer: "Edwards-Pitzer", dedicated: "the formulation of the mixture",
+};
+
 const SALT_SHORT: Record<string, string> = { NaCl: "NaCl", KCl: "KCl", CaCl2: "CaCl₂", Na2SO4: "Na₂SO₄" };
 
 interface ModelRow {
@@ -329,7 +336,7 @@ export function ElectrolyteModelsTool(): JSX.Element {
 
   // ---- selection --------------------------------------------------------------------------
   const [ans, setAns] = useState<ChoiceAnswers>({
-    ionicStrength: "0.1to0.5", severalSalts: false, otherSolvent: false, acidGases: false,
+    acidGases: false, dedicatedMixture: false, otherSolvent: false, temperatureOrHeat: false, question: "water", ionicStrength: "above0.1",
   });
   const verdict = chooseModel(ans);
   const dav01 = deviationNearI(davies, table, s, 0.1), dav05 = deviationNearI(davies, table, s, 0.5);
@@ -337,7 +344,7 @@ export function ElectrolyteModelsTool(): JSX.Element {
 
   // ---- pair records ------------------------------------------------------------------------
   //  The two MgSO4 runs start on request, never on open: one of them is
-  //  DESIGNED to be refused (no eNRTL record for Mg-SO4), and a run started
+  //  DESIGNED to be refused (today's catalogue: no eNRTL record for Mg-SO4), and a run started
   //  on open must finish -- the site smoke counts every run that exits
   //  non-zero as a failure of the page and cannot tell a refusal the lesson
   //  wants from an engine that broke.  The refusal is the same engine's.
@@ -625,36 +632,37 @@ export function ElectrolyteModelsTool(): JSX.Element {
 
   // ---- Example 7: selection -----------------------------------------------------------------------
   const example7 = (
-    <Example n={7} title="Model declared for a solution of given composition" origin={["engine", "page", "assumption"]}
-      originNote="the four facts are inputs; the deviations quoted are this chapter's arithmetic on the engine runs of the bench">
+    <Example n={7} title="Track and model of a given solution" origin={["engine", "page", "assumption"]}
+      originNote="the answers are inputs; the deviations quoted are this chapter's arithmetic on the engine runs of the bench">
       <Stack gap={8}>
+        {([
+          ["acidGases", "Dissolved NH₃, CO₂ or H₂S present"],
+          ["dedicatedMixture", "Concentrated LiBr-water or NaOH-water"],
+          ["otherSolvent", "Solvent besides water present (an alcohol, a glycol)"],
+          ["temperatureOrHeat", "Temperature away from 25 °C, or heats asked for"],
+        ] as const).map(([key, label]) => (
+          <Box key={key}>
+            <Text size="sm" fw={500} mb={4}>{label}</Text>
+            <SegmentedControl size="xs" data={["no", "yes"]} value={ans[key] ? "yes" : "no"}
+              onChange={(v) => setAns({ ...ans, [key]: v === "yes" })} />
+          </Box>
+        ))}
         <Box>
-          <Text size="sm" fw={500} mb={4}>Dissolved NH₃, CO₂ or H₂S present</Text>
-          <SegmentedControl size="xs" data={["no", "yes"]} value={ans.acidGases ? "yes" : "no"}
-            onChange={(v) => setAns({ ...ans, acidGases: v === "yes" })} />
+          <Text size="sm" fw={500} mb={4}>Question asked of the solution</Text>
+          <SegmentedControl size="xs" orientation="vertical"
+            data={[{ value: "water", label: "scaling, osmotic pressure or pH" }, { value: "concentrated", label: "one concentrated salt" }]}
+            value={ans.question} onChange={(v) => setAns({ ...ans, question: v as ChoiceAnswers["question"] })} />
         </Box>
         <Box>
-          <Text size="sm" fw={500} mb={4}>Solvent besides water present (an alcohol, a glycol)</Text>
-          <SegmentedControl size="xs" data={["no", "yes"]} value={ans.otherSolvent ? "yes" : "no"}
-            onChange={(v) => setAns({ ...ans, otherSolvent: v === "yes" })} />
-        </Box>
-        <Box>
-          <Text size="sm" fw={500} mb={4}>More than one salt present</Text>
-          <SegmentedControl size="xs" data={["no", "yes"]} value={ans.severalSalts ? "yes" : "no"}
-            onChange={(v) => setAns({ ...ans, severalSalts: v === "yes" })} />
-        </Box>
-        <Box>
-          <Text size="sm" fw={500} mb={4}>Highest ionic strength reached, mol/kg</Text>
+          <Text size="sm" fw={500} mb={4}>Highest ionic strength reached, mol/kg (decides inside the waters track)</Text>
           <SegmentedControl size="xs"
-            data={[{ value: "below0.1", label: "below 0.1" }, { value: "0.1to0.5", label: "0.1 to 0.5" },
-              { value: "above0.5", label: "above 0.5" }]}
+            data={[{ value: "below0.1", label: "below 0.1" }, { value: "above0.1", label: "above 0.1" }]}
             value={ans.ionicStrength}
             onChange={(v) => setAns({ ...ans, ionicStrength: v as ChoiceAnswers["ionicStrength"] })} />
         </Box>
       </Stack>
-      <Box px="sm" py="xs" style={{ borderLeft: `3px solid ${ink("info")}` }}>
-        <Text size="sm" fw={700}>Model: {verdict.model === "pitzer" ? "Pitzer" : verdict.model === "davies" ? "Davies"
-          : verdict.model === "pitzerHMW" ? "pitzerHMW" : verdict.model === "eNRTL" ? "eNRTL" : "edwardsPitzer"}</Text>
+      <Box px="sm" py="xs" data-choice={verdict.model} style={{ borderLeft: `3px solid ${ink("info")}` }}>
+        <Text size="sm" fw={700}>Track: {TRACK_LABEL[verdict.track]}. Model: {MODEL_LABEL[verdict.model]}</Text>
         <Text size="xs" ff="monospace" style={{ overflowWrap: "anywhere" }}>{verdict.declare}</Text>
         <Stack gap={2} mt={4}>{verdict.because.map((b) => <Text key={b} size="sm">{b}</Text>)}</Stack>
         {verdict.seeTool && <Text size="xs" c="dimmed" mt={4}>Related EduTool: <Text span ff="monospace" size="xs">{verdict.seeTool}</Text>.</Text>}

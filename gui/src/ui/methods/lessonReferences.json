@@ -5967,7 +5967,7 @@
         {
           "text": "Snipes, H. P.; Manly, C.; Ensor, D. D. (1975). Heats of dilution of aqueous electrolytes. Temperature dependence. Journal of Chemical & Engineering Data 20(3), 287–291.",
           "doi": "10.1021/je60066a027",
-          "note": "Table V: activity coefficients of KCl at 40, 60 and 80 °C derived from the measured heats of dilution; the measured rows the page scores the three families against.",
+          "note": "Table V: activity coefficients of KCl at 40, 60 and 80 °C derived from the measured heats of dilution; the measured rows the page scores the Pitzer record against.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1021/je60066a027: authors, title, container, volume, issue, pages and year matched (electrolyte-temperature EduTool)",
