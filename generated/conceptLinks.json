@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 368,
-  "linkCount": 1642,
+  "linkCount": 1647,
   "chapterCount": 176,
   "concepts": [
     {
@@ -1494,6 +1494,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
+        {
           "tool": "least-squares",
           "marks": 1
         }
@@ -1636,6 +1640,10 @@
         },
         {
           "tool": "electrolyte-models",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
           "marks": 1
         },
         {
@@ -2998,6 +3006,10 @@
           "marks": 1
         },
         {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        },
+        {
           "tool": "reactor-ladder",
           "marks": 1
         },
@@ -3189,6 +3201,10 @@
         },
         {
           "tool": "electrolyte-temperature",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
           "marks": 1
         },
         {
@@ -5401,10 +5417,6 @@
           "marks": 1
         },
         {
-          "tool": "electrolyte-side-by-side",
-          "marks": 1
-        },
-        {
           "tool": "electrolyte-parameter-sets",
           "marks": 1
         }
@@ -5475,6 +5487,10 @@
         },
         {
           "tool": "salt-mixing",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
           "marks": 1
         },
         {
@@ -5729,10 +5745,6 @@
         },
         {
           "tool": "column-system",
-          "marks": 1
-        },
-        {
-          "tool": "electrolyte-side-by-side",
           "marks": 1
         },
         {
@@ -7112,7 +7124,12 @@
       "toolLabel": "The isopiestic method: where electrolyte data come from",
       "key": "the-isopiestic-chamber",
       "title": "The isopiestic chamber",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "electrolyte-side-by-side",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "debye-huckel-limiting-law",
@@ -7223,6 +7240,10 @@
       "linkedFrom": [
         {
           "tool": "isopiestic-method",
+          "marks": 1
+        },
+        {
+          "tool": "electrolyte-side-by-side",
           "marks": 1
         },
         {
@@ -15099,23 +15120,43 @@
       "marks": [
         {
           "concept": "pitzer-equations",
-          "in": "The table the engine prints"
+          "in": "What each track is for"
         },
         {
-          "concept": "ionic-strength",
-          "in": "The table the engine prints"
+          "concept": "nrtl",
+          "in": "What each track is for"
         },
         {
-          "concept": "molality",
-          "in": "The table the engine prints"
+          "concept": "gibbs-energy",
+          "in": "What each track is for"
         },
         {
           "concept": "mean-ionic-activity-coefficient",
-          "in": "The table the engine prints"
+          "in": "One salt on both tracks"
         },
         {
-          "concept": "recovery",
-          "in": "What a disagreement costs in a unit"
+          "concept": "osmotic-coefficient",
+          "in": "One salt on both tracks"
+        },
+        {
+          "concept": "molality",
+          "in": "One salt on both tracks"
+        },
+        {
+          "concept": "average-absolute-deviation",
+          "in": "One salt on both tracks"
+        },
+        {
+          "concept": "isopiestic-equilibrium",
+          "in": "Where the two part"
+        },
+        {
+          "concept": "partial-molar-property",
+          "in": "What the enthalpy still omits"
+        },
+        {
+          "concept": "ph",
+          "in": "What the enthalpy still omits"
         }
       ]
     },

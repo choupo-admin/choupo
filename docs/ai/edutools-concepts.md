@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 368 concepts, each with one home section, and 1642 links to them from the prose of 176 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 368 concepts, each with one home section, and 1647 links to them from the prose of 176 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -62,10 +62,10 @@ There are 368 concepts, each with one home section, and 1642 links to them from 
 | Raoult's law (`raoult-law`) | Raoult law | `mixture-equilibrium`: Low pressure: modified Raoult's law and Raoult's law (`step=low-pressure-modified-raoult-s-law-and-raoult-s-law`) | 10 chapters |
 | Activity coefficient (`activity-coefficient`) | - | `mixture-equilibrium`: The activity coefficient and the excess Gibbs energy (`step=the-activity-coefficient-and-the-excess-gibbs-energy`) | 22 chapters |
 | Azeotrope (`azeotrope`) | azeotropes, azeotropic | `mixture-equilibrium`: Deviations, azeotropes and two liquids (`step=deviations-azeotropes-and-two-liquids`) | 18 chapters |
-| Average absolute deviation (`average-absolute-deviation`) | - | `four-ways-mixture`: Average absolute deviation (`step=average-absolute-deviation`) | 4 chapters |
+| Average absolute deviation (`average-absolute-deviation`) | - | `four-ways-mixture`: Average absolute deviation (`step=average-absolute-deviation`) | 5 chapters |
 | COSMO-SAC (`cosmo-sac`) | - | `cosmo-sac-theory`: Activity coefficient from surface contacts (`step=activity-coefficient-from-surface-contacts`) | 6 chapters |
 | Wilson equation (`wilson-equation`) | Wilson | `local-composition`: Wilson equation (`step=wilson-equation`) | 6 chapters |
-| NRTL equation (`nrtl`) | NRTL | `local-composition`: NRTL equation (`step=nrtl-equation`) | 15 chapters |
+| NRTL equation (`nrtl`) | NRTL | `local-composition`: NRTL equation (`step=nrtl-equation`) | 16 chapters |
 | UNIQUAC equation (`uniquac`) | UNIQUAC, Staverman-Guggenheim | `local-composition`: UNIQUAC equation (`step=uniquac-equation`) | 8 chapters |
 | UNIFAC (`unifac`) | - | `unifac-theory`: Activity coefficient by group contributions (`step=activity-coefficient-by-group-contributions`) | 9 chapters |
 | Activity coefficient at infinite dilution (`infinite-dilution-activity-coefficient`) | activity coefficients at infinite dilution, infinite-dilution activity coefficient, infinite-dilution activity coefficients | `unifac-theory`: Activity coefficient at infinite dilution (`step=activity-coefficient-at-infinite-dilution`) | 4 chapters |
@@ -105,9 +105,9 @@ There are 368 concepts, each with one home section, and 1642 links to them from 
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 1 chapters |
 | Trouton's rule (`trouton-rule`) | entropy of vaporization | `orders-of-magnitude`: Latent heat, boiling point and vapor pressure (`step=latent-heat-boiling-point-and-vapor-pressure`) | 1 chapters |
 | Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 6 chapters |
-| Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 25 chapters |
+| Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 26 chapters |
 | Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 20 chapters |
-| Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 10 chapters |
+| Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 11 chapters |
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 11 chapters |
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 3 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 22 chapters |
@@ -152,9 +152,9 @@ There are 368 concepts, each with one home section, and 1642 links to them from 
 | Speciation (`speciation`) | - | `ionic-solutions`: The species inside the solution (`step=the-species-inside-the-solution`) | 5 chapters |
 | Electroneutrality (`electroneutrality`) | electroneutral | `ionic-solutions`: Electroneutrality (`step=electroneutrality`) | 5 chapters |
 | Molality (`molality`) | molalities, molal | `ionic-solutions`: The molality scale and the chemical potential of an ion (`step=the-molality-scale-and-the-chemical-potential-of-an-ion`) | 12 chapters |
-| Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 7 chapters |
+| Ionic strength (`ionic-strength`) | - | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 6 chapters |
 | Mean ionic activity coefficient (`mean-ionic-activity-coefficient`) | mean activity coefficient, mean ionic activity coefficients, mean activity coefficients | `ionic-solutions`: Ionic strength and the mean activity coefficient (`step=ionic-strength-and-the-mean-activity-coefficient`) | 5 chapters |
-| pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 7 chapters |
+| pH (`ph`) | - | `ionic-solutions`: pH as an activity (`step=ph-as-an-activity`) | 8 chapters |
 | Balance sheet (`balance-sheet`) | balance sheets | `economics-from-zero`: What is paid once (`step=what-is-paid-once`) | 0 chapters |
 | Income statement (`income-statement`) | income statements, profit and loss account | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 0 chapters |
 | EBITDA (`ebitda`) | - | `economics-from-zero`: The income statement of a year (`step=the-income-statement-of-a-year`) | 1 chapters |
@@ -163,7 +163,7 @@ There are 368 concepts, each with one home section, and 1642 links to them from 
 | Retained earnings (`retained-earnings`) | - | `economics-from-zero`: The balance sheet, year by year (`step=the-balance-sheet-year-by-year`) | 0 chapters |
 | Equity return (`equity-return`) | return on equity, leverage, the owners' return | `economics-from-zero`: A loan (`step=a-loan`) | 0 chapters |
 | Purity (`purity`) | purities | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 15 chapters |
-| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 15 chapters |
+| Recovery (`recovery`) | recoveries | `unit-operation-principle`: A feed, two products and the two numbers asked of them (`step=a-feed-two-products-and-the-two-numbers-asked-of-them`) | 14 chapters |
 | Separation factor (`separation-factor`) | separation factors | `unit-operation-principle`: One stage reaches a separation factor, not a separation (`step=one-stage-reaches-a-separation-factor-not-a-separation`) | 2 chapters |
 | Separating agent (`separating-agent`) | separating agents | `unit-operation-principle`: Energy or a second phase brings the difference about (`step=energy-or-a-second-phase-brings-the-difference-about`) | 0 chapters |
 | Equilibrium stage (`equilibrium-stage`) | equilibrium stages, theoretical stage, theoretical stages, ideal stage, ideal stages | `unit-operation-principle`: The equilibrium stage and the departure from it (`step=the-equilibrium-stage-and-the-departure-from-it`) | 21 chapters |
@@ -191,10 +191,10 @@ There are 368 concepts, each with one home section, and 1642 links to them from 
 | Rectifying line (`rectifying-line`) | rectifying operating line | `column-system`: Balance on a section: the operating line (`step=balance-on-a-section-the-operating-line`) | 4 chapters |
 | Validity range (`validity-range`) | - | `fitted-model-limits`: Fitted parameters and their data (`step=fitted-parameters-and-their-data`) | 3 chapters |
 | Solubility product (`solubility-product`) | solubility products | `salt-mixing`: Solubility product (`step=solubility-product`) | 0 chapters |
-| Isopiestic equilibrium (`isopiestic-equilibrium`) | - | `isopiestic-method`: The isopiestic chamber (`step=the-isopiestic-chamber`) | 0 chapters |
+| Isopiestic equilibrium (`isopiestic-equilibrium`) | - | `isopiestic-method`: The isopiestic chamber (`step=the-isopiestic-chamber`) | 1 chapters |
 | Debye-Hückel limiting law (`debye-huckel-limiting-law`) | Debye-Hückel, Debye-Hueckel, Debye and Hückel | `electrolyte-models`: Debye-Hückel limiting law (`step=debye-huckel-limiting-law`) | 5 chapters |
 | Pitzer equations (`pitzer-equations`) | Pitzer | `electrolyte-models`: Pitzer equations (`step=pitzer-equations`) | 11 chapters |
-| Osmotic coefficient (`osmotic-coefficient`) | osmotic coefficients | `electrolyte-models`: Comparison with measured tables (`step=comparison-with-measured-tables`) | 2 chapters |
+| Osmotic coefficient (`osmotic-coefficient`) | osmotic coefficients | `electrolyte-models`: Comparison with measured tables (`step=comparison-with-measured-tables`) | 3 chapters |
 | Relative volatility (`relative-volatility`) | - | `fug`: Relative volatility (`step=relative-volatility`) | 16 chapters |
 | Fenske equation (`fenske-equation`) | Fenske | `fug`: Minimum number of stages: the Fenske equation (`step=minimum-number-of-stages-the-fenske-equation`) | 10 chapters |
 | Composition pinch (`composition-pinch`) | pinch | `fug`: Minimum reflux ratio: the Underwood equations (`step=minimum-reflux-ratio-the-underwood-equations`) | 8 chapters |

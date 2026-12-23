@@ -1636,8 +1636,8 @@
         },
         {
           "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "label": "Two tracks: Pitzer and eNRTL",
+          "why": "The two tracks of the engine on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -3479,11 +3479,11 @@
     },
     {
       "id": "electrolyte-side-by-side",
-      "label": "Two electrolyte models side by side",
-      "blurb": "Two electrolyte models on one state: the range of the two predictions.",
+      "label": "Two tracks: Pitzer and eNRTL",
+      "blurb": "Pitzer and eNRTL on the same salt, beside measurement, at 25 °C.",
       "level": "advanced",
       "discipline": "Property data & parameters",
-      "teaches": "The table the engine prints for a state priced by Pitzer-HMW beside Bromley, with its warning and its temperature sentence; the difference of the two families over molality and temperature for three chlorides; what that difference is worth in a reverse-osmosis vessel, read from the published runs of two twin cases; sodium sulfate above its solubility, where three families answer and none can be right; and the largest molality up to which the two stay within 5 % and 25 % of each other.",
+      "teaches": "What each electrolyte track of the engine is for: Pitzer for waters near 25 °C with many ions, eNRTL for concentrated solutions, other solvents and heats; NaCl, KCl, CaCl2 and Na2SO4 at 25 °C on both, run live beside evaluated activity and osmotic coefficients, with the mean deviation of each; the difference of the two up to 6 mol/kg and why it grows beyond the data; the isopiestic weighings of CaCl2 that decide between them; why agreement of two models is no proof of accuracy; both models fitted again to the same table with every fourth row kept aside; and the heat of dilution that the enthalpy of a speciated package still omits. Four problems with solutions.",
       "origins": [
         "engine",
         "page",

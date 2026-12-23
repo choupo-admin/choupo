@@ -288,8 +288,8 @@
         },
         {
           "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "label": "Two tracks: Pitzer and eNRTL",
+          "why": "The two tracks of the engine on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -1507,8 +1507,8 @@
         },
         {
           "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "label": "Two tracks: Pitzer and eNRTL",
+          "why": "The two tracks of the engine on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -2056,8 +2056,8 @@
         },
         {
           "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "label": "Two tracks: Pitzer and eNRTL",
+          "why": "The two tracks of the engine on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
@@ -2119,8 +2119,8 @@
         },
         {
           "tool": "electrolyte-side-by-side",
-          "label": "Two models side by side",
-          "why": "The range of two models' predictions, with what it does and does not say: the engine's table, the map over molality and temperature, a reverse-osmosis vessel, and where to use which.",
+          "label": "Two tracks: Pitzer and eNRTL",
+          "why": "The two tracks of the engine on four salts at 25 °C: how far each is from measurement, where they part, and what a refit changes.",
           "href": "/app/?workspace=methods&tool=electrolyte-side-by-side"
         },
         {
