@@ -30,7 +30,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { useState } from "react";
-import { Box, Group, Loader, Stack, Table, Text, Title } from "@mantine/core";
+import { Box, Button, Group, Loader, Stack, Table, Text, Title } from "@mantine/core";
 
 import { useCaseFilesRun, useMethodRun, type DictOverride } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
@@ -129,7 +129,7 @@ function Row({ what, value, unit, by }: { what: string; value: string; unit: str
 
 const HEAD = (
   <Table.Thead><Table.Tr>
-    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th>
   </Table.Tr></Table.Thead>
 );
 
@@ -219,7 +219,7 @@ function CountCard({ f, busy }: { f: FormulationFacts | null; busy: boolean }): 
         note="the count is the page's, written for a tank without reaction, split or duty" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="count">
-          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>number of</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>origin</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr><Table.Td>feeds, S</Table.Td><Table.Td>{c ? c.S : "—"}</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>components, N_c</Table.Td><Table.Td>{c ? c.Nc : "—"}</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
@@ -233,9 +233,8 @@ function CountCard({ f, busy }: { f: FormulationFacts | null; busy: boolean }): 
       </Box>
       <Group gap={6} mt="xs" wrap="wrap" data-breaks="">
         {FORMULATION_BREAKS.map((b) => (
-          <button key={b.id} type="button" data-break={b.id} aria-pressed={b.id === brk.id}
-            onClick={() => setId(b.id)}
-            style={{ cursor: "pointer", fontWeight: b.id === brk.id ? 700 : 400 }}>{b.label}</button>
+          <Button key={b.id} variant={b.id === brk.id ? "filled" : "default"} size="compact-xs" data-break={b.id} aria-pressed={b.id === brk.id}
+            onClick={() => setId(b.id)}>{b.label}</Button>
         ))}
       </Group>
       <OriginMark of="engine" run={liveRun(broken.busy, `break:${brk.id}`, ["damaged copy"])}

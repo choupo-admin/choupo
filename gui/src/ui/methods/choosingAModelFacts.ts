@@ -199,12 +199,15 @@ export const awayFromIdeal = (state: string, eos: EosId): number | null => { con
 
 // ---- step 5b: two UNIFAC forms on the same molecules -------------------------------------------
 
+export const BUTANOL_WORDS: Readonly<Record<string, string>> = { nButanol: "1-butanol", "2Butanol": "2-butanol", "2Methyl1Propanol": "2-methyl-1-propanol", "2Methyl2Propanol": "2-methyl-2-propanol" };
 export const BUTANOLS = ["nButanol", "2Butanol", "2Methyl1Propanol", "2Methyl2Propanol"] as const;
 export const unifacGamma = (iso: string, form: "unifac" | "dortmund", T = "25C"): number | null => g("dortmund", "diag", `${form}_${T}`, `gamma_${iso}`);
 
 // ---- step 10 (K2): the decision sets the complexity ------------------------------------------
 
 export const SCALES: readonly { scale: number; id: CaseKey }[] = [{ scale: 1, id: "vlle01" }, { scale: 0.9, id: "vlle13" }, { scale: 0.8, id: "vlle14" }, { scale: 0.7, id: "vlle15" }, { scale: 0.5, id: "vlle16" }];
+const LIQ = (id: string): string => STATES.find((s) => s.id === id)?.label ?? id;
+const EOS_WORD = { srk: "SRK", pr: "Peng-Robinson", pcsaft: "PC-SAFT" } as const;
 /** ENGINE: the butanol-rich stream of the decanter in kmol/h (page conversion of kmol/s). */
 export const butanolRichKmolH = (id: CaseKey): number | null => { const v = g(id, "stream", "butanolRich", "F"); return v === null ? null : v * 3600; };
 export const exchanger = (id: "hx1" | "hx2"): { Nu: number | null; Q: number | null } => ({ Nu: g(id, "kpi", "hx", "Nu_tube"), Q: g(id, "kpi", "hx", "Q_kW") });
@@ -259,14 +262,14 @@ export function stepRows(n: number): Row[] {
       eng("column: the plant's value", columnProducts().plantLK, "mol/mol", "column14, anchor row"),
     ];
     case 5: return [
-      ...["water_450K_1bar"].flatMap((s) => (["srk", "pr", "pcsaft"] as const).map((e) => pg(`${s}, ${e}: Z away from one`, awayFromIdeal(s, e), "-", "eosLadder01"))),
+      ...["water_450K_1bar"].flatMap((s) => (["srk", "pr", "pcsaft"] as const).map((e) => pg(`${LIQ(s)}: compressibility factor away from one, ${EOS_WORD[e]}`, awayFromIdeal(s, e), "-", "eosLadder01"))),
       ...(["water_298K_1bar", "water_600K_150bar", "ch4_120K_10bar"] as const).flatMap((s) => [
-        pg(`${s}: v_molar_liq of Peng-Robinson over SRK`, liquidVolumeRatio(s, "pr", "srk"), "-", "eosLadder01"),
-        pg(`${s}: v_molar_liq of PC-SAFT over SRK`, liquidVolumeRatio(s, "pcsaft", "srk"), "-", "eosLadder01"),
-        eng(`${s}: reference density`, referenceDensity(s), "kg/m3", "eosLadder01"),
+        pg(`${LIQ(s)}: molar volume, Peng-Robinson over SRK`, liquidVolumeRatio(s, "pr", "srk"), "-", "eosLadder01"),
+        pg(`${LIQ(s)}: molar volume, PC-SAFT over SRK`, liquidVolumeRatio(s, "pcsaft", "srk"), "-", "eosLadder01"),
+        eng(`${LIQ(s)}: reference density`, referenceDensity(s), "kg/m3", "eosLadder01"),
       ]),
-      pg("CO2 280 K 60 bar: v_molar_liq of Peng-Robinson over SRK", liquidVolumeRatio("co2_280K_60bar", "pr", "srk"), "-", "eosLadder02"),
-      eng("CO2 280 K 60 bar: reference density", referenceDensity("co2_280K_60bar"), "kg/m3", "eosLadder02"),
+      pg("CO2 liquid, 280 K, 60 bar: molar volume, Peng-Robinson over SRK", liquidVolumeRatio("co2_280K_60bar", "pr", "srk"), "-", "eosLadder02"),
+      eng("CO2 liquid, 280 K, 60 bar: reference density", referenceDensity("co2_280K_60bar"), "kg/m3", "eosLadder02"),
     ];
     case 6: return [
       eng("water 650 K 230 bar: roots of the reference equation", referenceRoots("water_650K_230bar"), "-", "eosLadder01"),

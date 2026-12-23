@@ -78,7 +78,7 @@ function Frame({ id, title, run, arithmetic, assumed, children }: {
       {assumed && <OriginMark of="assumption" note={assumed} />}
       <Box style={{ overflowX: "auto", maxWidth: "100%" }}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={id}>
-          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{children}</Table.Tbody>
         </Table>
       </Box>

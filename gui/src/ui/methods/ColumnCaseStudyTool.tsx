@@ -27,7 +27,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { useState } from "react";
-import { Box, Group, Stack, Table, Text, Title } from "@mantine/core";
+import { Box, Button, Group, Stack, Table, Text, Title } from "@mantine/core";
 
 import { useCaseFilesRun } from "../../case/methodRun.js";
 import { filesToCaseFiles, tutorialByName } from "../../cases/tutorials.js";
@@ -53,7 +53,7 @@ function NumberCard({ n, title, extra }: { n: number; title: string; extra?: Rea
       <OriginMark of="page" arithmetic="a unit conversion, a sum or difference of two engine numbers, a ratio, a relative difference" note="the rows marked page are the page's arithmetic" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={`step${n}`}>
-          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th><Table.Th>case</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th><Table.Th>case</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             {rows.map((r, i) => (
               <Table.Tr key={i} data-number-of={r.by}>
@@ -119,9 +119,8 @@ function DamagedRuns(): JSX.Element {
       <Title order={5}>Three damaged copies of the measured case, run live</Title>
       <Group gap={6} mt="xs" wrap="wrap" data-breaks="">
         {CASE_STUDY_BREAKS.map((b) => (
-          <button key={b.id} type="button" data-break={b.id} aria-pressed={b.id === brk.id}
-            onClick={() => setId(b.id)}
-            style={{ cursor: "pointer", fontWeight: b.id === brk.id ? 700 : 400 }}>{b.label}</button>
+          <Button key={b.id} variant={b.id === brk.id ? "filled" : "default"} size="compact-xs" data-break={b.id} aria-pressed={b.id === brk.id}
+            onClick={() => setId(b.id)}>{b.label}</Button>
         ))}
       </Group>
       <OriginMark of="engine" run={{ mode: "live", case: CS.measured, busy: broken.busy, runKey: `break:${brk.id}`, responds: ["damaged copy"] }}

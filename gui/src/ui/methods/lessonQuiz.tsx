@@ -94,7 +94,7 @@ export interface QuizQuestion {
   id: string;
   /** The question, as a sentence ending in a question mark. */
   q: string;
-  /** The answers offered, in display order. */
+  /** The answers offered; `displayOrder` decides the order drawn. */
   options: readonly string[];
   /** Index into `options` of the right one. */
   correct: number;
@@ -136,10 +136,27 @@ export function pickStatus(
   return tries.length >= 2 ? "resolved" : "hint";
 }
 
+/** THE ORDER IN WHICH THE OPTIONS ARE DRAWN.  An author writes the right answer where it comes to hand, and in dozens of quizzes that was always
+ *  the same place.  The order drawn is a fixed shuffle seeded by the question's own text: the same for every reader and every visit, and unrelated
+ *  to `correct`.  Options that are all numbers are drawn in ascending order; "Neither", "Both", "None" and "All" close the list. */
+export function displayOrder(seedText: string, options: readonly string[]): number[] {
+  const idx = options.map((_, k) => k);
+  const num = options.map((o) => (/^[-\u2212]?\d[\d ,]*(\.\d+)?( ?[^\d\s]{1,12})?$/.test(o.trim()) ? parseFloat(o.replace("\u2212", "-").replace(/[ ,]/g, "")) : NaN));
+  if (num.every((x) => Number.isFinite(x))) return idx.sort((a, b) => num[a]! - num[b]! || a - b);
+  let h = 2166136261;
+  for (const ch of seedText) { h ^= ch.codePointAt(0)!; h = Math.imul(h, 16777619) >>> 0; }
+  const next = (): number => { h = (h + 0x6d2b79f5) >>> 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(next() * (i + 1)); [idx[i], idx[j]] = [idx[j]!, idx[i]!]; }
+  const closing = (k: number): number => (/^(neither|both|none|all|nothing)\b/i.test(options[k]!) ? 1 : 0);
+  return idx.map((k, at) => ({ k, at })).sort((a, b) => closing(a.k) - closing(b.k) || a.at - b.at).map((x) => x.k);
+}
+
 /** An option this long reads as a sentence and is drawn on a line of its own. */
 const SENTENCE_OPTION = 28;
 
-function OptionRow({ options, correct, tries, hinted, onPick }: {
+function OptionRow({ seedText, options, correct, tries, hinted, onPick }: {
+  /** The question's sentence: seeds the order of display. */
+  seedText: string;
   options: readonly string[];
   correct: number;
   tries: readonly number[];
@@ -151,7 +168,8 @@ function OptionRow({ options, correct, tries, hinted, onPick }: {
   const answered = status === "resolved";
   const p = tries[tries.length - 1];
   const sentences = options.some((o) => o.length > SENTENCE_OPTION);
-  const buttons = options.map((o, k) => {
+  const buttons = displayOrder(seedText, options).map((k) => {
+    const o = options[k]!;
     const struck = hinted && tries.includes(k) && k !== correct && !(answered && k === p);
     return (
       <Button key={o} size="compact-xs"
@@ -226,7 +244,7 @@ export function QuizQuestionView({ qq, index, tries, justTries, lesson, numbered
           </table>
         </Box>
       )}
-      <OptionRow options={qq.options} correct={qq.correct} tries={tries}
+      <OptionRow seedText={qq.q} options={qq.options} correct={qq.correct} tries={tries}
         hinted={qq.hint !== undefined} onPick={onPick} />
       {status === "hint" && (
         <Text size="sm" mt={6} c="orange" data-quiz-hint="">
@@ -254,7 +272,7 @@ export function QuizQuestionView({ qq, index, tries, justTries, lesson, numbered
             <Text span c="var(--mantine-color-text)">{qq.feedback}</Text>
           </Text>
           <Text size="sm" mt={6}>{j.q}</Text>
-          <OptionRow options={j.options} correct={j.correct} tries={justTries}
+          <OptionRow seedText={j.q} options={j.options} correct={j.correct} tries={justTries}
             hinted={(j.hint ?? qq.hint) !== undefined} onPick={onPickJustify} />
           {jStatus === "hint" && (
             <Text size="sm" mt={6} c="orange" data-quiz-hint="">

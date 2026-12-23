@@ -38,23 +38,23 @@ export function choosingQuiz(): QuizQuestion[] {
   const q2 = place(`${label(bestT)} in the bubble temperature and ${label(bestY)} in the vapour composition`,
     ["The same model in both", "The ideal liquid in both", "COSMO-SAC in both, since it asks for no pair parameter"], 2);
   const buys = kijBoughtOnPressure() ?? NaN, factor = kijFactorAlpha() ?? NaN;
-  const q3 = place(`Almost nothing on the pressure (${buys.toFixed(3)} points), and a factor of about ${Math.round(factor)} on the relative volatility`,
+  const q3 = place(`Almost nothing on the pressure (${Math.abs(buys) < 0.01 ? "less than a hundredth of a percentage point" : `${buys.toFixed(2)} percentage points`}), and a factor of about ${Math.round(factor)} on the relative volatility`,
     ["A factor of ten on both", "Nothing on either", "A large gain on the pressure and none on the relative volatility"], 0);
   const m = firstBeyondTenPercent();
-  const q4 = place(`At ${m} mol/kg, the first of the listed molalities`, ["At 0.05 mol/kg", "Never within the listed range", "Only above 6 mol/kg"], 3);
+  const q4 = place(`At ${m} mol/kg`, ["At 0.05 mol/kg", "Never within the listed range", "At 6 mol/kg"], 3);
   const dec = Math.round(costDecades());
   const q5 = place(`About ${dec} powers of ten, with COSMO-SAC the dearest`, ["Less than one power of ten", "The same for all", "NRTL is the dearest"], 1);
-  const q6 = place("The exchanger: the tube-side correlation moves the duty by a few per cent", ["The decanter: its pair moves nothing", "Both are insensitive", "Both change completely"], 2);
+  const q6 = place("The decanter: the second liquid disappears when its pair is weakened", ["The exchanger: its duty changes as much as its Nusselt number", "Neither: both results barely move", "Both, to the same degree"], 2);
   void costRatio;
   return [
     { id: "fewest-records", steps: [2], q: "Which of the families of the appetite table holds the fewest component records?", ...q1,
       feedback: "The count of component records that carry what the family asks is generated from the catalogue; the segment parameters of PC-SAFT are the scarcest." },
-    { id: "order-changes", steps: [3], q: "Which model is nearest to the twelve measured points of ethanol and water?", ...q2,
+    { id: "order-changes", steps: [3], q: "Which model is nearest to the twelve measured points of ethanol and water, in the bubble temperature and in the vapour composition?", ...q2,
       feedback: "The order of the fitted models changes with the property, so no single column ranks them; the table names the data set and the property of each number." },
     { id: "what-kij-buys", steps: [4], q: "What does a binary parameter fitted to the bubble pressure buy on the held-out points, and what does one fitted to the relative volatility buy?", ...q3,
       feedback: "The pressure with the parameter at zero is already close, and the parameter is worth fitting to the quantity that the decision reads." },
     { id: "davies-leaves", steps: [8], q: "At which of the listed molalities does the parameter-free law first depart from the reference model by more than ten per cent?", ...q4,
-      feedback: "The ratio of the two laws' coefficients is page arithmetic on two golden rows at each molality." },
+      feedback: "The ratio of the two laws' coefficients is page arithmetic on two stored results at each molality." },
     { id: "cost-span", steps: [7], q: "How far apart, in powers of ten, are the cheapest and the dearest model of the cost card?", ...q5,
       feedback: "The ratios are instruction counts of one native run per model, so the span does not depend on the load of the machine." },
     { id: "feels-the-model", steps: [10], q: "Which of two decisions, the exchanger duty with the tube-side correlation changed or the decanter with its pair weakened, feels the model?", ...q6,

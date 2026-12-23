@@ -1353,6 +1353,16 @@ export interface CashFlowRow {
   cumulativeDCF: number;  // running sum of discountedCF
 }
 
+export interface EconomicWorkingCapitalLine { key: string; label: string; rule: string; value: number }
+export interface EconomicWorkingCapital {
+  assets: EconomicWorkingCapitalLine[]; liabilities: EconomicWorkingCapitalLine[];
+  gross: number; net: number; fractionRule: number; fractionUsed: number;
+}
+export interface EconomicFinancing {
+  equityNPV: number; equityIRR: number | null; equityInvested: number;
+  interestPaidTotal: number; loanDrawn: number; equityDiscountRate: number;
+}
+
 /** Headline economic appraisal + the full DCF table.  Mirrors the C++
  *  EconomicsSummary (reports/economics/cashFlow.csv).  IRR is null when no real
  *  internal rate exists (no sign change); payback is null when never recovered. */
@@ -1391,6 +1401,14 @@ export interface Economics {
    *  price at which the engine's NPV is zero with every other price held.
    *  The engine's numbers; the GUI computes none of them. */
   breakEvenPrices?: EconomicBreakEvenPrice[];
+  /** The itemised working capital, present ONLY when the case declared the
+   *  block: each line with the engine's own label and rule sentence. */
+  workingCapital?: EconomicWorkingCapital;
+  /** The loan and the owners' view of it, present ONLY when the case declared
+   *  `financing`: the project's NPV and IRR stay in the fields above. */
+  financing?: EconomicFinancing;
+  /** Operating years with a negative taxable income. */
+  lossYears?: number;
   /** WHERE EACH PRICE CAME FROM (C389, PR-07): every price the engine read
    *  from constant/economics with the case's own citation and the kind of
    *  number it is.  Absent from an older payload -- then no table is drawn. */

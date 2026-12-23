@@ -71,7 +71,7 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
     ],
     body: "A model that asks for a pair parameter needs a measurement for each pair of components; a "
       + "predictive model asks for parameters of the molecule or of its groups and no measurement of the pair.  "
-      + "The card counts both from the catalogue.  The rigorous families sit at the bottom of the left column: only a handful of "
+      + "The card counts both from the catalogue.  The family that asks most of each molecule holds the fewest records: only a handful of "
       + "the component records carry the segment parameters of PC-SAFT, and the pair records of the fitted activity "
       + "models, the largest set the catalogue holds, are a small fraction of the pairs that the components could form.  The "
       + "engine's own sentence makes the starvation concrete: one loaded component whose segment parameters are not in its record stops the whole "
@@ -112,7 +112,7 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
     ],
     body: "Propene and propane, measured at seven temperatures: the {@equation-of-state|equation of state} with its binary "
       + "parameter held at zero already lands close in bubble pressure, and a parameter fitted to the pressure moves the {@held-out-deviation|held-out "
-      + "deviation} by a hundredth of a point.  The decision of a splitter, however, is the {@relative-volatility|relative volatility}, "
+      + "deviation} by less than a thousandth of a point.  The decision of a splitter, however, is the {@relative-volatility|relative volatility}, "
       + "and there the same parameter fitted to that quantity shrinks the held-out deviation by a large factor.  The two scores "
       + "stand on the same held-out points, so the comparison is like with like.  A parameter is worth fitting to the quantity "
       + "that the decision reads.  Whether the data can fix a parameter is its identifiability: two parameters "
@@ -140,8 +140,8 @@ export const CHOOSING_STEPS: readonly LessonStep[] = [
     title: "Importantly wrong: the half of the sentence that is forgotten",
     body: "Three equations of state meet the reference equation of the same fluid at seven states of methane and water.  All three keep "
       + "the limit that every one was built to keep: at low pressure the {@compressibility-factor|compressibility factor} lies within one per cent of one, the "
-      + "ideal gas.  They part in the liquid.  The card gives the molar volume of the liquid root (the key `v_molar_liq`; the key "
-      + "`v_molar` is the vapour root, even at a liquid state) beside the reference density in its own unit, and forms no percentage "
+      + "ideal gas.  They part in the liquid.  The card gives the molar volume of the liquid root "
+      + "beside the reference density in its own unit, and forms no percentage "
       + "between the two bases; the ratios of one equation to another at one state need no molar mass.  At the states shown, the "
       + "second cubic does not fix the liquid of methane the way it fixes that of carbon dioxide, and the liquid volume of water on "
       + "the equation with association is the smallest of the three.  A unit of the flowsheet takes its liquid density from the kernel that "
@@ -271,7 +271,7 @@ export const CHOOSING_LIMITS: readonly { id: string; title: string; body: string
   {
     id: "runs",
     title: "Runs of the chapter",
-    body: "Every number is read from the golden rows of sixteen cases, from the counts of the catalogue and from the instruction "
+    body: "Every number is read from the stored results of sixteen cases, from the counts of the catalogue and from the instruction "
       + "counts of one profiled run; the page runs nothing, and a test holds each table equal to the files it was written from.  "
       + "The two stop sentences are those of the source, with the name of the component or the pair filled in.",
   },
@@ -311,8 +311,8 @@ export const CHOOSING_LIMITS: readonly { id: string; title: string; body: string
   },
   {
     id: "charts",
-    title: "Two charts of five",
-    body: "The appetite counts and the cost ratios are drawn on logarithmic axes; the deviation of the four models against the number of "
-      + "pair parameters, the densities by state and the Davies coefficients against molality are tables.",
+    title: "Scales of the charts",
+    body: "The counts of records, the cost ratios and the deviations of the bubble temperature are drawn on logarithmic axes, where equal "
+      + "distances are equal ratios; the liquid volumes and the activity coefficients are drawn on linear ones.",
   },
 ];

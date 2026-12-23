@@ -61,12 +61,12 @@ function NumberCard({ n, extra }: { n: number; extra?: React.ReactNode }): JSX.E
     <Box p="xs" style={CARD} data-card={`step${n}`}>
       <Title order={5}>{TITLES[n]}</Title>
       <OriginMark of="engine" run={{ mode: "recorded", case: RC.kettle, commit: "goldens of column32, column32b and column17, and recorded native runs of them" }}
-        note="the rows marked engine are golden rows of the case named in the last column, or a recorded native run of it with one key changed" />
+        note="the rows marked engine are stored results of the case named in the last column, or a recorded native run of it with one key changed" />
       <OriginMark of="page" arithmetic="a ratio of two engine rows, the sum of six pressure terms, a difference of two temperatures" note="the rows marked page are the page's arithmetic" />
       {rows.length > 0 && (
         <Box style={SCROLL}>
           <Table withTableBorder withColumnBorders fz="xs" data-table={`step${n}`}>
-            <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th><Table.Th>case</Table.Th></Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th><Table.Th>case</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>
               {rows.map((r, i) => (
                 <Table.Tr key={i} data-number-of={r.by}>
@@ -190,7 +190,7 @@ function LiveCard({ results }: { results?: LiveRuns }): JSX.Element {
       <Text size="xs" c="dimmed" data-live-range="">
         The range stops where the column's own tray check begins to report weeping: the measured scan weeps first at {sig(range.firstWeep)} bar.
       </Text>
-      <SegmentedControl size="xs" mt="xs" value={word} onChange={(v) => setWord(v as HeatingWord)} data={[...HEATING_WORDS]} data-live-utility="" />
+      <SegmentedControl size="xs" mt="xs" value={word} onChange={(v) => setWord(v as HeatingWord)} data={HEATING_WORDS.map((w) => ({ value: w, label: { steamLP: "low-pressure steam", steamMP: "medium-pressure steam", steamHP: "high-pressure steam" }[w] }))} data-live-utility="" />
       <Stack gap="xs" mt="xs">
         <LiveItem title="kettle (column32)" read={readK} busy={k.busy} />
         <LiveItem title="thermosiphon (column32b)" read={readT} busy={t.busy} />

@@ -43,7 +43,7 @@ import { OriginWordsProvider } from "../src/ui/methods/origin.js";
 import { EFZ_QUIZ } from "../src/ui/methods/economicsFromZeroQuiz.js";
 import { METHOD_TOOLS } from "../src/ui/methods/registry.js";
 import { ECON_DEFAULTS } from "../src/ui/methods/plantRunEngine.js";
-import { EFZ_SECTION_IDS, EconomicsFromZeroTool, RECORDED_REFUSALS, askValue, efzBlocks, problemSolutions, stacks } from "../src/ui/methods/EconomicsFromZeroTool.js";
+import { EFZ_SECTION_IDS, EconomicsFromZeroTool, RECORDED_REFUSALS, askValue, efzBlocks, inputWord, problemSolutions, stacks } from "../src/ui/methods/EconomicsFromZeroTool.js";
 import { EFZ_LIMITS, EFZ_OPENING, EFZ_QUESTIONS, EFZ_RUNG, EFZ_STEPS } from "../src/ui/methods/economicsFromZeroLesson.js";
 import {
   DEFAULTS, KNOBS, RUNG_CASE, TORNADO_RUNG, appraisal, breakEvenPrice, headline, knobOverride, movedRows, noticeOf, owners, paybackOf, rowOf, rowsAtTax, rowsOf,
@@ -279,7 +279,7 @@ describe("(f) K2: the loan, the questions, the quiz, the problems", () => {
     const tx = taxForPayback(a, 4)!;
     near(paybackOf(rowsAtTax(a, tx), a.eco.discountRate)!, 4, 1e-6);
     const bars = tornado(A("r1"))!.bars;
-    expect(sol[4]![0]).toContain(bars.reduce((m, b) => (worseEnd(b) < worseEnd(m) ? b : m)).input);
+    expect(sol[4]![0]).toContain(inputWord(bars.reduce((m, b) => (worseEnd(b) < worseEnd(m) ? b : m)).input));
   });
   it("the page draws all thirteen sections, the questions and the problems", () => {
     const html = draw({ r0: asResult("r0"), depreciation: asResult("r0_depreciation5"), tax: asResult("r0_tax30"), discount: asResult("r0_discount15"), irr: asResult("r0_discountIrr"),

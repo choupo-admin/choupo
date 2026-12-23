@@ -155,10 +155,10 @@ export function cashFlowTable(a: Appraisal): { year: number; cashFlow: number; d
 export interface WcLine { key: string; label: string; rule: string; value: number; sign: 1 | -1 }
 export interface WorkingCapital { lines: WcLine[]; gross: number; net: number; fractionRule: number; fractionUsed: number }
 export function workingCapital(a: Appraisal | null): WorkingCapital | null {
-  const w = (a?.eco as unknown as { workingCapital?: unknown } | undefined)?.workingCapital as unknown as { assets?: WcLine[]; liabilities?: WcLine[]; gross: number; net: number; fractionRule: number; fractionUsed: number } | undefined;
-  if (!w || !w.assets) return null;
+  const w = a?.eco.workingCapital;
+  if (!w) return null;
   return {
-    lines: [...w.assets.map((l) => ({ ...l, sign: 1 as const })), ...(w.liabilities ?? []).map((l) => ({ ...l, sign: -1 as const }))],
+    lines: [...w.assets.map((l) => ({ ...l, sign: 1 as const })), ...w.liabilities.map((l) => ({ ...l, sign: -1 as const }))],
     gross: w.gross, net: w.net, fractionRule: w.fractionRule, fractionUsed: w.fractionUsed,
   };
 }
@@ -176,7 +176,7 @@ export const worseEnd = (b: Bar): number => Math.min(b.npvLow, b.npvHigh);
 /** ENGINE: the owners' view of a loan (kpis.economics), beside the project's. */
 export interface Owners { equityNPV: number; equityIRR: number | null; equityInvested: number; interestPaid: number; loanDrawn: number; equityDiscountRate: number }
 export function owners(a: Appraisal | null): Owners | null {
-  const f = (a?.eco as unknown as { financing?: unknown } | undefined)?.financing as unknown as { equityNPV: number; equityIRR: number | null; equityInvested: number; interestPaidTotal: number; loanDrawn: number; equityDiscountRate: number } | undefined;
+  const f = a?.eco.financing;
   return f ? { equityNPV: f.equityNPV, equityIRR: f.equityIRR, equityInvested: f.equityInvested, interestPaid: f.interestPaidTotal, loanDrawn: f.loanDrawn, equityDiscountRate: f.equityDiscountRate } : null;
 }
 
