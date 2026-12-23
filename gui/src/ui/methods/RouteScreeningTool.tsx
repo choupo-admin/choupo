@@ -67,6 +67,7 @@ import {
   reaction298, sumNu, type Route,
 } from "./routeScreeningMath.js";
 import { setActiveMethodTool } from "./registry.js";
+import { KilogramFigure, OutletFigure } from "./RouteScreeningFigures.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 
 export { FORMATION, MW, PRICE_PLACEHOLDERS, PRODUCT, ROUTES, atomEconomy, grossMargin };
@@ -470,7 +471,7 @@ export function RouteScreeningTool(): JSX.Element {
   );
 
   // ---- Example 6: the Gibbs outlet of route C -------------------------------------------------
-  const comp = compositionOf(r, "outGibbsC");
+  const comp = compositionOf(r, "outGibbsC"), compSingle = compositionOf(r, "outEquilC");
   const fIn = kpi(r, "gibbsC", "F_in_kmol_h");
   const fOut = kpi(r, "gibbsC", "F_out_kmol_h");
   const yCH4 = comp?.CH4 ?? null;
@@ -526,11 +527,12 @@ export function RouteScreeningTool(): JSX.Element {
   const blocks: LessonBlock[] = [
     //  The screen stands before its own text: its top is on the first screen.
     { id: "funnel", title: SCREEN_SECTIONS[0]!.title, pieces: [bench(screen), { kind: "step", n: 1 }] },
-    section("margin", 2, bench(exampleMargin)),
+    section("margin", 2, bench(<KilogramFigure price={price} />), bench(exampleMargin)),
     section("atom", 3, bench(exampleAtom)),
     section("equilibrium", 4, bench(exampleExtent), bench(exampleHand)),
     section("heat", 5, bench(exampleHeat)),
-    section("selectivity", 6, bench(exampleGibbs)),
+    section("selectivity", 6, ...(comp && compSingle ? [bench(<OutletFigure single={compSingle} all={comp}
+      mark={<OriginMark of="engine" run={runLive} note="the outlet streams of the equilibrium reactor of route C and of the Gibbs reactor on the same feed" />} />)] : []), bench(exampleGibbs)),
     section("select", 7),
     section("kinetics", 8, bench(related)),
   ];

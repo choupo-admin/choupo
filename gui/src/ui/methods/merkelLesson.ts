@@ -140,9 +140,9 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
       + "its \\(T_\\mathrm{wb,in}\\) is the adiabatic-saturation temperature of the inlet air, the "
       + "root of the relation below, found by bisection between 273.65 K and the dry-bulb "
       + "temperature to a width of 1e-7 K.  The humid heat is taken at the inlet humidity "
-      + "\\(Y_\\mathrm{in}\\), with the heat capacities of the dry gas and of the vapour evaluated "
+      + "\\(Y_\\mathrm{in}\\), with the heat capacities of the dry gas and of the vapor evaluated "
       + "once, at the mean of the two inlet temperatures of the tower (air and hot water); the "
-      + "{@latent-heat|latent heat} is evaluated at \\(T_\\mathrm{wb,in}\\), as the enthalpy of the vapour in gas "
+      + "{@latent-heat|latent heat} is evaluated at \\(T_\\mathrm{wb,in}\\), as the enthalpy of the vapor in gas "
       + "saturated there less that of the pure liquid, both from the thermodynamic package.  Air at or below 273.65 K is outside "
       + "the relation and stops the run.  \\(T_\\mathrm{wb,in}\\) is a property of the entering air "
       + "alone: it depends on its dry-bulb temperature, its humidity and the total pressure, and not "
@@ -153,17 +153,17 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
     where: [
       { sym: "Y_\\mathrm{sat}", means: "Saturation humidity: the humidity ratio of gas saturated at the "
         + "given temperature and the total pressure (defined in the section on the enthalpy of humid "
-        + "air).", unit: "kg vapour / kg dry gas" },
+        + "air).", unit: "kg vapor / kg dry gas" },
       { sym: "Y_\\mathrm{in}", means: "Humidity ratio of the entering air: the mass flow of the "
         + "condensable in the air stream over the mass flow of its dry gas.",
-        unit: "kg vapour / kg dry gas" },
+        unit: "kg vapor / kg dry gas" },
       { sym: "c_\\mathrm{pc}", means: "Specific heat capacity of the dry gas (ideal gas), the "
         + "mole-fraction mean over every component of the air stream but the condensable, at the mean "
         + "of the two inlet temperatures.", unit: "kJ/(kg K)" },
-      { sym: "c_\\mathrm{pv}", means: "Specific heat capacity of the vapour (ideal gas), at the same "
+      { sym: "c_\\mathrm{pv}", means: "Specific heat capacity of the vapor (ideal gas), at the same "
         + "mean temperature.", unit: "kJ/(kg K)" },
       { sym: "T_\\mathrm{air,in}", means: "Dry-bulb temperature of the entering air.", unit: "K" },
-      { sym: "\\lambda", means: "Latent heat of vaporisation of the condensable at the temperature "
+      { sym: "\\lambda", means: "Latent heat of vaporization of the condensable at the temperature "
         + "given: its {@partial-molar-property|partial molar enthalpy} in the saturated gas less the enthalpy of the pure liquid, the two "
         + "enthalpies the package prices the streams with, per unit mass.", unit: "kJ/kg" },
     ],
@@ -175,10 +175,10 @@ Q &= L\, \mathrm{cp}_L\, \text{range}
     n: 4,
     title: "Enthalpy of humid air and the saturation curve",
     body: "The enthalpy of humid air \\(h\\) is referred to one kilogram of dry gas, because the flow "
-      + "of dry gas is the same at every section of the tower while the vapour it carries is not.  "
+      + "of dry gas is the same at every section of the tower while the vapor it carries is not.  "
       + "The datum is dry gas and liquid water at \\(T_0\\) = 0 °C.  The engine evaluates the first "
-      + "relation below: the sensible heat of the dry gas, the latent heat of the vapour at the "
-      + "datum temperature and the sensible heat of the vapour above it.  The two heat capacities "
+      + "relation below: the sensible heat of the dry gas, the latent heat of the vapor at the "
+      + "datum temperature and the sensible heat of the vapor above it.  The two heat capacities "
       + "are ideal-gas values evaluated once, at the mean of the two inlet temperatures, and held "
       + "constant over the tower.  The dry gas is the mixture of every component of the air stream "
       + "other than the condensable, with the mole-fraction mean of the molar masses and of the "
@@ -198,10 +198,10 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
       { sym: "h", means: "Specific enthalpy of humid air, per kilogram of dry air.", unit: "kJ/kg dry air" },
       { sym: "T", means: "Temperature: of the gas in the first relation, of the water where the "
         + "saturation curve is read.", unit: "K" },
-      { sym: "Y", means: "Humidity ratio: mass of vapour per unit mass of dry gas.",
-        unit: "kg vapour / kg dry gas" },
+      { sym: "Y", means: "Humidity ratio: mass of vapor per unit mass of dry gas.",
+        unit: "kg vapor / kg dry gas" },
       { sym: "T_0", means: "Datum temperature of the enthalpy, 273.15 K.", unit: "K" },
-      { sym: "\\lambda_0", means: "Latent heat of vaporisation of the condensable at the datum "
+      { sym: "\\lambda_0", means: "Latent heat of vaporization of the condensable at the datum "
         + "temperature: the same package difference, taken at \\(T_0\\).", unit: "kJ/kg" },
       { sym: "M_v", means: "Molar mass of the condensable, from its component record.", unit: "kg/kmol" },
       { sym: "M_c", means: "Molar mass of the dry gas: the mole-fraction mean over its components.",
@@ -268,7 +268,7 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
       + "temperature and a fixed 25 °C that stands for the water outlet: in rating the outlet is the "
       + "unknown, and a constant formed from it would make the integrand depend on the answer.  For "
       + "a tower whose cold water is far from 25 °C the value is an approximation.  Raising \\(L/G\\) "
-      + "steepens the line towards the saturation curve and reduces the driving force at every "
+      + "steepens the line toward the saturation curve and reduces the driving force at every "
       + "section.  The line cannot cross the curve: where the two touch the driving force is zero "
       + "and the tower is pinched.  For a given range the liquid-to-gas ratio of the touching line "
       + "is the largest water loading, or the smallest air rate, that can do the duty; towers are "
@@ -330,7 +330,7 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
         + "force: 0.1, 0.4, 0.6 and 0.9.", unit: "-" },
       { sym: "i", means: "Index of the four points, 1 to 4.", unit: "-" },
     ],
-    note: "A packing is characterised by its supplier as a curve of \\(KaV/L\\) against \\(L/G\\), "
+    note: "A packing is characterized by its supplier as a curve of \\(KaV/L\\) against \\(L/G\\), "
       + "which falls as \\(L/G\\) rises; the operating point of a tower is where that curve meets "
       + "the requirement of the duty.  The engine carries no such curve: in rating the declared "
       + "number is held while the water and air flows are changed, which a real packing does not do.",
@@ -347,7 +347,7 @@ h^*(T) &= h\bigl(T,\, Y_\mathrm{sat}(T)\bigr)
       + "humidity is the saturation humidity there.  The evaporation \\(E\\) is the humidity gained "
       + "by the dry gas, the fourth relation.  The engine publishes it, sets the make-up equal to "
       + "it, and writes the outlet streams with it: the cold water leaves with \\(L - E\\) and the "
-      + "humid air with the vapour added, so the mass balance over the four streams closes "
+      + "humid air with the vapor added, so the mass balance over the four streams closes "
       + "exactly although the integral used one \\(L\\) throughout.  Drift and blowdown are not "
       + "part of the make-up reported.  An evaporation larger than the water fed stops the run.  "
       + "The energy balance is a separate matter.  The product \\(G\\,(h_\\mathrm{out} - "
@@ -368,7 +368,7 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
       { sym: "h_\\mathrm{out}", means: "Specific enthalpy of the air leaving the top of the tower, per kilogram of dry air.",
         unit: "kJ/kg dry air" },
       { sym: "T_\\mathrm{air,out}", means: "Temperature of the exit air, assumed saturated.", unit: "K" },
-      { sym: "Y_\\mathrm{out}", means: "Humidity ratio of the exit air.", unit: "kg vapour / kg dry gas" },
+      { sym: "Y_\\mathrm{out}", means: "Humidity ratio of the exit air.", unit: "kg vapor / kg dry gas" },
       { sym: "E", means: "Evaporation: the water transferred to the air.", unit: "kg/s" },
       { sym: "\\Delta H", means: "Enthalpy of the two outlet streams less that of the two inlet "
         + "streams, on the humid-air construction of this chapter: the first-law residual of the "
@@ -391,7 +391,7 @@ E &= G\,(Y_\mathrm{out} - Y_\mathrm{in})\\
       + "substances.  (2) The water flow is constant inside the integral: the evaporation is left "
       + "out of the energy balance of the packing and restored in the outlet streams.  (3) The exit "
       + "air is saturated.  (4) The specific heats are evaluated once and held constant: those of "
-      + "the dry gas and of the vapour at the mean of the two inlet temperatures, that of the "
+      + "the dry gas and of the vapor at the mean of the two inlet temperatures, that of the "
       + "liquid at the mean of the hot-water inlet temperature and a fixed 25 °C.  To these the "
       + "formulation adds: one-dimensional counter-current flow at {@steady-state|steady state}, an overall "
       + "coefficient with the saturation enthalpy read at the bulk water temperature, ideal-gas "
@@ -471,7 +471,7 @@ export const MERKEL_LIMITS: readonly LessonLimit[] = [
     body: "K, a and V never appear apart, so a Merkel number cannot be turned into a packing "
       + "height, a plan area or a fill selection here. Choupo ships no packing-characteristic "
       + "correlation of the supplier's Me = c (L/G)^(−n) kind, so a rating run is as good as the "
-      + "number declared for it. Air-side pressure drop, fan power, draught (mechanical or natural) "
+      + "number declared for it. Air-side pressure drop, fan power, draft (mechanical or natural) "
       + "and pump work are absent as well: a closer approach is bought with fan and pump energy "
       + "that this model does not price.",
   },

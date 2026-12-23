@@ -49,7 +49,7 @@ export const PCSAFT_OPENING = "PC-SAFT (Gross and Sadowski, 2001) is an equation
   + "composition. A component is a chain of \\(m\\) tangent spherical segments of diameter "
   + "\\(\\sigma\\) with a dispersion energy \\(\\varepsilon/k\\); the energy is the sum of a hard-chain "
   + "term, a dispersion term and, for water, alcohols and acids, an association term for the "
-  + "hydrogen bond. Pressure, the liquid and the vapour density roots and the fugacity coefficient "
+  + "hydrogen bond. Pressure, the liquid and the vapor density roots and the fugacity coefficient "
   + "of each component are derivatives of that one function, so a single surface prices both "
   + "phases. Two roots at a given temperature and pressure are two candidate phases; the phase "
   + "equilibrium is the flash's question. The chapter follows the engine's evaluation term by "
@@ -60,19 +60,19 @@ export const PCSAFT_STEPS: readonly LessonStep[] = [
     n: 1,
     title: "Residual Helmholtz energy",
     body: "An {@activity-coefficient|activity-coefficient} model ({@wilson-equation|Wilson}, {@nrtl|NRTL}, {@uniquac|UNIQUAC}, {@unifac|UNIFAC}, {@cosmo-sac|COSMO-SAC}) builds an excess "
-      + "Gibbs energy of the liquid and differentiates it for \\(\\gamma\\); the vapour is priced "
+      + "Gibbs energy of the liquid and differentiates it for \\(\\gamma\\); the vapor is priced "
       + "by a separate model, and a dissolved supercritical gas needs a Henry standard state "
       + "within a gamma-phi calculation. An {@equation-of-state|equation of state} is written for the whole fluid. "
       + "PC-SAFT takes the residual Helmholtz energy \\(A^{\\mathrm{res}}\\) of \\(N\\) molecules, the "
       + "difference from the ideal gas at the same \\(T\\), \\(V\\) and composition, in the reduced "
       + "form \\(\\tilde{a} = A^{\\mathrm{res}}/(NkT)\\), a function of the number density "
-      + "\\(\\rho = N/V\\) in molecules per cubic metre. A component is a chain of \\(m\\) tangent "
+      + "\\(\\rho = N/V\\) in molecules per cubic meter. A component is a chain of \\(m\\) tangent "
       + "segments, \\(m\\) a fitted shape parameter that need not be an integer; \\(\\sigma\\) is the "
       + "segment diameter and \\(\\varepsilon/k\\) the depth of the attraction between segments. "
       + "The three terms are separable and additive; the engine evaluates the sum in "
       + "PCSAFT.cpp (aRes). The association term is evaluated only when a component record "
       + "carries an association scheme; without one the arithmetic is the hard-chain and "
-      + "dispersion sum alone. The engine converts \\(\\sigma\\) from the record's angstrom to metres "
+      + "dispersion sum alone. The engine converts \\(\\sigma\\) from the record's angstrom to meters "
       + "on loading, so that \\(\\rho\\sigma^{3}\\) is dimensionless.",
     formula: String.raw`\tilde{a} \equiv \frac{A^{\mathrm{res}}}{N k T} = \tilde{a}^{\mathrm{hc}} + \tilde{a}^{\mathrm{disp}} + \tilde{a}^{\mathrm{assoc}}`,
     where: [
@@ -237,7 +237,7 @@ X^{A}_{i} &= \frac{1}{1 + \rho\sum_{j} x_{j}\sum_{B} X^{B}_{j}\,\Delta_{ij}}\\[6
       + "step convergence of \\(\\ln\\varphi\\). At a given \\(T\\) and \\(P\\) the engine scans the packing "
       + "fraction from near zero to 0.74 on 400 intervals for the sign changes of "
       + "\\(P(\\rho) - P\\), refines each by Newton steps, and finds one root or three. The smallest "
-      + "density is the vapour-like root and the largest the liquid-like one; the middle root "
+      + "density is the vapor-like root and the largest the liquid-like one; the middle root "
       + "has \\(\\partial P/\\partial\\rho < 0\\), is mechanically unstable and is not used. Two roots are "
       + "two candidate phases; the flash decides which phases exist, by equal fugacity of "
       + "every component in the phases it keeps. A state with no root below the closest "
@@ -261,7 +261,7 @@ Z &= 1 + \rho\left(\frac{\partial\tilde{a}}{\partial\rho}\right)_{T,x},\qquad P 
       { sym: "N_{i}", means: "Number of molecules of component i.", unit: "-" },
       { sym: "V", means: "Volume, held fixed in the derivative.", unit: "m3" },
     ],
-    note: "Engine: PCSAFT.cpp (solveDensity, daRes_dRho, lnPhi). The vapour-label compressibility "
+    note: "Engine: PCSAFT.cpp (solveDensity, daRes_dRho, lnPhi). The vapor-label compressibility "
       + "factor of the figure is the engine's Z of the smallest root.",
   },
   {
@@ -299,7 +299,7 @@ export const PCSAFT_LIMITS: readonly { id: string; title: string; body: string }
     title: "Dispersion series",
     body: "The universal constants of the two integrals were fitted to n-alkane data and the "
       + "engine applies them to every component. The component parameters were fitted to pure "
-      + "{@vapour-pressure|vapour pressure} and liquid density, so a component far from that evidence is an "
+      + "{@vapour-pressure|vapor pressure} and liquid density, so a component far from that evidence is an "
       + "extrapolation.",
   },
   {
@@ -326,7 +326,7 @@ export const PCSAFT_LIMITS: readonly { id: string; title: string; body: string }
     title: "Recorded runs",
     body: "The liquid-root values, the site fractions and the ethanol-water flash are the "
       + "engine's stored results; the figure runs the engine "
-      + "in the browser for the vapour root. The page's arithmetic covers pure fluids and "
+      + "in the browser for the vapor root. The page's arithmetic covers pure fluids and "
       + "the 2B scheme.",
   },
 ];
@@ -338,12 +338,12 @@ export const PCSAFT_QUIZ: readonly QuizQuestion[] = [
     q: "What can one PC-SAFT surface give that an activity-coefficient model alone does not?",
     options: [
       "A better liquid activity coefficient only",
-      "The liquid and the vapour root, with the density and fugacity of each, from one residual Helmholtz surface",
-      "A pure-component vapour pressure with no parameters",
+      "The liquid and the vapor root, with the density and fugacity of each, from one residual Helmholtz surface",
+      "A pure-component vapor pressure with no parameters",
       "A mixture's excess Gibbs energy without binary parameters",
     ],
     correct: 1,
-    feedback: "An activity model prices the non-ideality of the liquid and leaves the vapour to "
+    feedback: "An activity model prices the non-ideality of the liquid and leaves the vapor to "
       + "another model. A residual Helmholtz energy of temperature, density and composition "
       + "gives both roots and both fugacities (Residual Helmholtz energy).",
   },
@@ -395,7 +395,7 @@ export const PCSAFT_QUIZ: readonly QuizQuestion[] = [
       "The middle one, because it lies between the two",
       "All three, one phase each",
       "The smallest and the largest, and the pair is the equilibrium",
-      "The smallest (vapour-like) and the largest (liquid-like) as candidate phases; the middle one is mechanically unstable",
+      "The smallest (vapor-like) and the largest (liquid-like) as candidate phases; the middle one is mechanically unstable",
     ],
     correct: 3,
     feedback: "The middle root has dP/d(rho) below zero and cannot exist. The two outer roots are "

@@ -176,7 +176,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       { sym: "a_2(x')", means: "The activity of 1-butanol in the first liquid.", unit: "-" },
       { sym: "a_2(x'')", means: "The activity of 1-butanol in the second liquid.", unit: "-" },
     ],
-    note: "With a vapour phase or an {@equation-of-state|equation of state} the same conditions are written with "
+    note: "With a vapor phase or an {@equation-of-state|equation of state} the same conditions are written with "
       + "{@fugacity|fugacities}; activities are fugacities divided by the common pure-liquid standard-state "
       + "fugacity, which cancels between two liquids.",
   },
@@ -245,7 +245,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
     n: 6,
     title: "Stability test of the engine",
     body: "The engine's test (function michelsenTPD, StabilityTest.cpp) does not scan compositions.  "
-      + "It works on mole numbers \\(Y_i\\) of the trial phase that are not normalised, "
+      + "It works on mole numbers \\(Y_i\\) of the trial phase that are not normalized, "
       + "\\(y_i = Y_i/S\\), and on the modified distance \\(\\mathrm{tm}_\\mathrm{eng}\\) below.  "
       + "At fixed \\(y\\) the modified distance is lowest at \\(S = \\exp[-\\mathrm{tm}(y)]\\), where "
       + "it equals \\(1 - \\exp[-\\mathrm{tm}(y)]\\); it therefore has the stationary compositions and "
@@ -262,14 +262,14 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "(2) The feed is declared unstable when the lowest value is below \\(-10^{-3}\\), a threshold "
       + "and not zero.  (3) A value between \\(-10^{-3}\\) and \\(-10^{-8}\\) at a trial composition "
       + "more than \\(10^{-3}\\) in mole fraction from the feed is reported as marginal, the "
-      + "neighbourhood of a critical solution point, and the flash then attempts the split and "
+      + "neighborhood of a critical solution point, and the flash then attempts the split and "
       + "publishes two liquids only if one is verified.  A finite set of starts is a search: a "
       + "negative value is a proof, while its absence establishes stability only at the compositions the starts reach.",
     formula: String.raw`\mathrm{tm}_\mathrm{eng} = 1 + \sum_i Y_i\bigl(\ln Y_i + \ln\gamma_i - h_i - 1\bigr) = 1 + S\bigl[\mathrm{tm}(y) + \ln S - 1\bigr] \qquad h_i = \ln\bigl(z_i\gamma_i(z)\bigr) \qquad S = \sum_i Y_i`,
     where: [
       { sym: "\\mathrm{tm}_\\mathrm{eng}", means: "The modified distance the engine's test evaluates "
         + "(StabilityTest.cpp); a negative value proves the feed unstable.", unit: "-" },
-      { sym: "Y_i", means: "The mole number of component i of the trial phase, not normalised.", unit: "-" },
+      { sym: "Y_i", means: "The mole number of component i of the trial phase, not normalized.", unit: "-" },
       { sym: "S", means: "The sum of the mole numbers Y_i; the trial composition is y_i = Y_i / S.", unit: "-" },
       { sym: "h_i", means: "The log-activity of component i at the feed, "
         + "ln(z_i gamma_i(z)): the intercept of the feed's tangent.", unit: "-" },
@@ -298,10 +298,10 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "with \\(\\varepsilon\\) a {@convergence-criterion|tolerance} the case declares (the default is \\(10^{-4}\\)).  The "
       + "simplex of \\((y_1, \\dots, y_{n-1})\\) is covered by boxes.  On each box, cut by the "
       + "simplex, interval arithmetic gives a lower bound of \\(\\mathrm{tm}\\): the larger of the "
-      + "natural interval extension of its expression and the mean-value form about the centre of "
+      + "natural interval extension of its expression and the mean-value form about the center of "
       + "the box, whose error is of second order in the width where the reduced gradient vanishes, "
       + "as it does at the feed.  A box whose bound reaches \\(-\\ln(1+\\varepsilon)\\) is cleared.  "
-      + "A box whose centre shows \\(\\mathrm{tm}\\) below the threshold exhibits an unstable "
+      + "A box whose center shows \\(\\mathrm{tm}\\) below the threshold exhibits an unstable "
       + "composition, and the verdict is UNSTABLE.  Any other box is cut in two along its widest "
       + "edge.  When every box is cleared the verdict is PROVEN STABLE; when the budget of boxes "
       + "ends, or a box narrower than \\(10^{-12}\\) stays undecided, it is UNDECIDED.  Every "
@@ -313,7 +313,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "\\mathrm{tm}_\\mathrm{eng}", means: "The modified distance on mole numbers that the "
         + "engine's test evaluates (the previous section).", unit: "-" },
-      { sym: "Y", means: "The mole numbers of the trial phase, not normalised; Y = S y.", unit: "-" },
+      { sym: "Y", means: "The mole numbers of the trial phase, not normalized; Y = S y.", unit: "-" },
       { sym: "\\varepsilon", means: "The declared tolerance of the certificate, printed with every "
         + "verdict; 1e-4 unless the case sets another.", unit: "-" },
       { sym: "\\mathrm{tm}", means: "The tangent-plane distance of the trial composition y "
@@ -323,8 +323,8 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       { sym: "g_i", means: "The derivative of tm along y_i on the simplex, "
         + "ln y_i + ln gamma_i(y) - h_i.", unit: "-" },
       { sym: "g_{n}", means: "The same derivative along the last component, y_n = 1 - sum of the others.", unit: "-" },
-      { sym: "c", means: "The centre of the box.", unit: "-" },
-      { sym: "c_{i}", means: "The i-th coordinate of the centre of the box.", unit: "-" },
+      { sym: "c", means: "The center of the box.", unit: "-" },
+      { sym: "c_{i}", means: "The i-th coordinate of the center of the box.", unit: "-" },
       { sym: "h_i", means: "The log-activity of component i at the feed, "
         + "ln(z_i gamma_i(z)) (the previous section).", unit: "-" },
       { sym: "\\gamma_i", means: "The activity coefficient of component i from the case's model.", unit: "-" },
@@ -334,7 +334,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
         eq: String.raw`\min_{S>0}\,\mathrm{tm}_\mathrm{eng}(S\,y) = 1 - \exp\bigl[-\mathrm{tm}(y)\bigr]` },
       { step: "Requiring that least value to be at least -epsilon turns the condition on every Y into a condition on every y.",
         eq: String.raw`1 - \exp[-\mathrm{tm}] \ge -\varepsilon \iff \mathrm{tm} \ge -\ln(1+\varepsilon)` },
-      { step: "On the simplex the derivative of tm along y_i, less that along y_n, is g_i - g_n (the Gibbs-Duhem relation removes the derivative of ln gamma).  The mean-value theorem from the centre c of a box, with [g_i] an enclosure of g_i over the box, then bounds tm from below.",
+      { step: "On the simplex the derivative of tm along y_i, less that along y_n, is g_i - g_n (the Gibbs-Duhem relation removes the derivative of ln gamma).  The mean-value theorem from the center c of a box, with [g_i] an enclosure of g_i over the box, then bounds tm from below.",
         eq: String.raw`\mathrm{tm}(y) \ge \mathrm{tm}(c) + \sum_{i<n}\bigl([g_i]-[g_n]\bigr)(y_i-c_i)` },
     ],
     note: "The bound of the second step stays valid while the interval widths shrink with the box; the "
@@ -358,18 +358,18 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "the equal-activity equations.  The start is far from the feed, so the iteration does not "
       + "fall into the trivial pair \\(x' = x'' = z\\), which also satisfies the equations.  "
       + "(3) Only if this route gives no pair below the feed's Gibbs energy does the engine fall "
-      + "back, and says so in a NOTE line, to minimising the Gibbs energy of two liquids directly, "
+      + "back, and says so in a NOTE line, to minimizing the Gibbs energy of two liquids directly, "
       + "per mole of feed and over \\(RT\\), over one phase fraction and the composition of one "
       + "liquid, by the Nelder-Mead simplex method from several starts (at most 400 iterations "
       + "each, tolerances \\(10^{-5}\\) on the variables and \\(10^{-7}\\) on \\(g_\\mathrm{mix}/RT\\), every "
       + "variable held between \\(10^{-4}\\) and \\(1 - 10^{-4}\\)); a simplex method compares "
       + "values of \\(g_\\mathrm{mix}\\) and solves no equation, so the trivial pair does not attract it either.  "
-      + "The same minimisation is the whole route when the case declares "
+      + "The same minimization is the whole route when the case declares "
       + "model gibbsMinimisation;.  (4) The pair is verified before it is published: the largest difference of "
       + "\\(\\ln a_i\\) between the two liquids is at most \\(10^{-6}\\), and each liquid passes the "
       + "stability test.  A pair that fails is recomputed from the trial compositions of the test; "
       + "if no pair is verified the flash reports that it has not converged.  For an unstable feed "
-      + "on which the minimiser finds no state below the feed, the engine continues from the trial "
+      + "on which the minimizer finds no state below the feed, the engine continues from the trial "
       + "phase of the stability test, and failing that also reports no convergence: an unstable "
       + "feed is never published as one liquid.",
     formula: String.raw`\frac{g_\mathrm{mix}}{RT} = \beta'\,g(x') + \beta''\,g(x'') \qquad z = \beta' x' + \beta'' x''`,
@@ -387,7 +387,7 @@ export const PHASES_LIMITS: readonly { id: string; title: string; body: string }
     id: "one-system",
     title: "One binary at one temperature and pressure",
     body: "The chapter's figures are water and 1-butanol at the case's temperature and 1 bar, on one "
-      + "activity model with one liquid surface.  A third component, a vapour phase or "
+      + "activity model with one liquid surface.  A third component, a vapor phase or "
       + "a model of another shape changes the figures; they are outside the chapter.",
   },
   {
@@ -537,10 +537,10 @@ export const PHASES_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "why-minimise", steps: [3, 8],
-    q: "Why does the engine's liquid-liquid flash start the equal-activity equations from the incipient phase of the stability test, or from a direct minimisation of G, and never from the feed?",
+    q: "Why does the engine's liquid-liquid flash start the equal-activity equations from the incipient phase of the stability test, or from a direct minimization of G, and never from the feed?",
     options: [
       "An iteration on those equations can converge to the trivial solution, K = 1, with zero residual",
-      "Minimisation is always faster",
+      "Minimization is always faster",
       "Newton's method is unable to evaluate an activity coefficient",
       "The equal-activity equations are without a solution for water and butanol",
     ],
@@ -585,17 +585,17 @@ export const PHASES_QUIZ: readonly QuizQuestion[] = [
     options: [
       "The certificate is in error, because it must return the lowest value",
       "The second-order test is in error, because a proof outranks a search",
-      "Nothing is wrong: the certificate stops at the first box centre that proves instability, and the minimum of tm is another question",
+      "Nothing is wrong: the certificate stops at the first box center that proves instability, and the minimum of tm is another question",
       "The two used different activity models",
     ],
     correct: 2,
     feedback: "UNSTABLE needs one composition with tm below the threshold, and the certificate returns "
-      + "the centre of the first box that shows it; the converged minimum of the second-order test "
+      + "the center of the first box that shows it; the converged minimum of the second-order test "
       + "is a different, deeper point of the same surface (One feed judged three ways).",
   },
   {
     id: "why-route", steps: [8],
-    q: "In the liquid-liquid flash of the engine, the Gibbs minimisation by a simplex and the stability-driven route reach the same two liquids. Which difference between them is shown by the measured logs?",
+    q: "In the liquid-liquid flash of the engine, the Gibbs minimization by a simplex and the stability-driven route reach the same two liquids. Which difference between them is shown by the measured logs?",
     options: [
       "The simplex needs hundreds of evaluations of G and stops on a tolerance of G, while the stability-driven route reaches round-off in two Newton iterations from the incipient phase of the test",
       "The stability-driven route can enter the trivial pair, which the simplex cannot",

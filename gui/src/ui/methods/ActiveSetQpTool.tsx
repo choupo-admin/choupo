@@ -135,7 +135,7 @@ function QpPlot({ qp, path, active, answer }: {
       <svg viewBox={`0 0 ${VW} ${VH}`} width="100%"
         style={{ display: "block", minWidth: 300, maxWidth: 460 }}
         role="img"
-        aria-label={"The quadratic programme in the plane: circular objective "
+        aria-label={"The quadratic program in the plane: circular objective "
           + "contours, the constraint lines, and the path of the active-set "
           + "method from the origin to the answer"}>
         <defs>
@@ -415,7 +415,7 @@ export function ActiveSetQpTool(): JSX.Element {
     <Stack gap="sm" data-active-set-figure="">
       <Text size="sm">
         The check problem of the engine, which it solves and asserts before every constrained
-        optimisation:
+        optimization:
       </Text>
       <Tex mode="display" src={String.raw`\min\ \tfrac{1}{2}\left(d_1^2 + d_2^2\right) - d_1 - 2\,d_2 \qquad \text{subject to} \qquad d_1 + d_2 \le 1, \quad d_1 \ge 0, \quad d_2 \ge 0`} />
       <Box style={{ display: "grid", gap: 16, gridTemplateColumns: rail }}>

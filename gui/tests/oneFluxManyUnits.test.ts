@@ -364,7 +364,7 @@ describe("one-flux-many-units: the exercises", () => {
     }
   });
 
-  it("exercise 2 states its precision: the spread of Sander's rows and the water vapour", () => {
+  it("exercise 2 states its precision: the spread of Sander's rows and the water vapor", () => {
     const e = list.find((x) => x.id === "convert-henry")!;
     const all = e.solution.join(" ");
     expect(all).toContain("1.2×10⁻⁵ to 1.3×10⁻⁵");
@@ -567,7 +567,7 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
     expect(body(5)).toContain("published as the profile column HOG");
   });
 
-  it("C449: water's vapour pressure is the Wagner/IAPWS form, never called Antoine", () => {
+  it("C449: water's vapor pressure is the Wagner/IAPWS form, never called Antoine", () => {
     const text = JSON.stringify(exercises());
     expect(text).not.toContain("Antoine");
     expect(text).toContain("Wagner");
@@ -585,10 +585,10 @@ describe("one-flux-many-units: the numbers the prose states (MT-03, MT-04, MT-06
     expect(guide).not.toContain("five orders of magnitude");
   });
 
-  it("the engine's beta is k a times the segment's volume over V_ref, and the limit mode is linearised (MT-04)", () => {
+  it("the engine's beta is k a times the segment's volume over V_ref, and the limit mode is linearized (MT-04)", () => {
     expect(body(9)).toContain("made dimensionless by V_ref");
-    expect(body(5)).toContain("linearised about the bulk liquid");
-    expect(body(9)).toContain("only its limit mode linearises the interface about the bulk liquid");
+    expect(body(5)).toContain("linearized about the bulk liquid");
+    expect(body(9)).toContain("only its limit mode linearizes the interface about the bulk liquid");
     const src = tree("src/unitOperations/distillation/RateBasedSegment.cpp").split("\n");
     //  line 600 sits inside the `if (!limitMode)` branch; 605 is the other branch
     expect(src.slice(598, 602).join("\n")).toContain("if (!limitMode)");

@@ -98,9 +98,9 @@ describe("the chapter: one section per quantity, titled by it", () => {
       "Bed balance and linear driving force",
       "Adsorption isotherm",
       "Stoichiometric front",
-      "Favourable and unfavourable isotherms",
+      "Favorable and unfavorable isotherms",
       "Mass-transfer zone",
-      "Breakthrough time and bed utilisation",
+      "Breakthrough time and bed utilization",
       "Temperature and pressure",
       "Constant-velocity closure",
       "Transport coefficients",
@@ -138,7 +138,7 @@ describe("the chapter: one section per quantity, titled by it", () => {
 
   it("the figure and its controls stand before the text of the first section", () => {
     const c = code(SRC);
-    expect(c).toContain("pieces: [bench(figure), { kind: \"step\", n: 1 }, bench(exampleTimes)]");
+    expect(c).toContain("pieces: [bench(figure), { kind: \"step\", n: 1 }, ...(bedFronts ? [bench(bedFronts)] : []), bench(exampleTimes)]");
     expect(c).toContain("<TrajectoryPlot");
     //  every section is placed, in order
     const order = ["bench(figure)", "section(\"bed-balance\", 2", "section(\"isotherm\", 3",
@@ -164,7 +164,7 @@ describe("the chapter: one section per quantity, titled by it", () => {
     }
     //  each example opens with the live engine mark, then the arithmetic written out
     expect((c.match(/\{liveMark\(\)\}\s*<OriginMark of="page" arithmetic=/g) ?? []).length)
-      .toBe(9);                                   // eight examples and the opening number
+      .toBe(10);                                  // eight examples, the summary and the figure of the bed
   });
 
   it("speaks in a handbook's voice: no coaching, no second person, no classroom", () => {
@@ -260,9 +260,9 @@ describe("each relation as the engine evaluates it", () => {
 
   it("names both directions of the isotherm's effect on the front", () => {
     const s = step(5);
-    expect(prose(s.body)).toContain("favourable isotherm");
+    expect(prose(s.body)).toContain("favorable isotherm");
     expect(prose(s.body)).toContain("constant pattern");
-    expect(prose(s.body)).toContain("unfavourable isotherm");
+    expect(prose(s.body)).toContain("unfavorable isotherm");
     expect(prose(s.body)).toContain("proportionate pattern");
     expect(prose(s.body)).toContain("The engine uses none of these wave relations");
     expect(s.formula).toContain(String.raw`\dfrac{\mathrm{d}q^*}{\mathrm{d}c}`);
@@ -290,7 +290,7 @@ describe("each relation as the engine evaluates it", () => {
     expect(prose(s.body)).toContain("The engine evaluates no closed form of the zone");
   });
 
-  it("the length of unused bed and the utilisation, recomputed from the golden", () => {
+  it("the length of unused bed and the utilization, recomputed from the golden", () => {
     const s = step(7);
     expect(s.formula).toContain(String.raw`\mathrm{LUB} &= L \left( 1 - \frac{t_b}{t_\mathrm{st}} \right)`);
     expect(s.formula).toContain(String.raw`\eta &= \frac{t_u}{t_\mathrm{st}} \approx \frac{t_b}{t_\mathrm{st}}`);
@@ -406,7 +406,7 @@ describe("limits: every one kept, titled by a noun phrase, its arithmetic recomp
     expect(note).not.toMatch(/\bstep \d/);
   });
 
-  it("names channelling and the radial profile, and the clean start", () => {
+  it("names channeling and the radial profile, and the clean start", () => {
     const d = BREAKTHROUGH_LIMITS.find((x) => x.id === "one-dimension")!;
     expect(prose(d.body)).toContain("channels gas past whole regions");
     expect(prose(d.body)).toContain("radial velocity and temperature profiles");
@@ -424,7 +424,7 @@ describe("what the page keeps of the engine's own words", () => {
     expect((SRC.match(/alerts=\{alerts\}/g) ?? []).length).toBe(1);
   });
 
-  it("keeps the normalisation provenance and the KPI glossary", () => {
+  it("keeps the normalization provenance and the KPI glossary", () => {
     expect(SRC).toContain("{view.norm.caption}");
     expect(SRC).toContain("retention_factor R_f: the front arrives R_f times later than the superficial");
     expect(SRC).toContain("R_f/ε carrier hold-up times");

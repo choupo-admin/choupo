@@ -52,26 +52,26 @@ import type { QuizQuestion } from "./lessonQuiz.js";
 /** The chapter's first paragraph: its summary. */
 export const RCM_OPENING = "A residue curve is the path followed, on the composition triangle of a "
   + "three-component mixture, by the liquid left in the pot of a simple still, a batch boiled at "
-  + "constant pressure with the vapour removed as it forms and no reflux.  A residue curve map is the "
+  + "constant pressure with the vapor removed as it forms and no reflux.  A residue curve map is the "
   + "family of such paths.  The pure components and the azeotropes are the points where the paths "
   + "start and end, and the paths that run out of the saddle points divide the triangle into "
   + "distillation regions.  The map decides which products a column can make from a given feed, "
   + "and so whether an azeotropic or an extractive distillation is feasible.  The equilibrium at every "
   + "composition of the map is computed by the engine, with NRTL for the liquid and an ideal-gas "
-  + "vapour at one pressure; the curves, the singular points, the boundaries and the lever rule "
+  + "vapor at one pressure; the curves, the singular points, the boundaries and the lever rule "
   + "are this chapter's arithmetic over that field.";
 
 export const RCM_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Residue curve",
-    body: "A pot of liquid of three components is boiled with no column and no reflux, and the vapour "
-      + "is taken away as it forms.  The vapour is richer in the more volatile components, so the "
+    body: "A pot of liquid of three components is boiled with no column and no reflux, and the vapor "
+      + "is taken away as it forms.  The vapor is richer in the more volatile components, so the "
       + "residue changes composition as it shrinks.  The composition of the residue, plotted on the "
       + "triangle through the batch, is a residue curve.  It is the batch still of the binary "
       + "Rayleigh case with one more component, and the balance is the same one.",
     derivation: [
-      { step: "Over an instant, the pot of W moles loses \\(\\mathrm{d}W\\) (a negative number) as vapour "
+      { step: "Over an instant, the pot of W moles loses \\(\\mathrm{d}W\\) (a negative number) as vapor "
           + "of composition \\(y^{*}\\), in equilibrium with the liquid \\(x\\).  A balance on component "
           + "\\(i\\):",
         eq: String.raw`\mathrm{d}(W x_i) = y_i^{*}\,\mathrm{d}W` },
@@ -86,7 +86,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       { sym: "W", means: "moles of liquid in the pot", unit: "mol" },
       { sym: "W_0", means: "moles charged at the start", unit: "mol" },
       { sym: "x_i", means: "mole fraction of component i in the pot liquid" },
-      { sym: "y_i^{*}", means: "mole fraction of i in the vapour in equilibrium with that liquid, at "
+      { sym: "y_i^{*}", means: "mole fraction of i in the vapor in equilibrium with that liquid, at "
         + "the {@bubble-point|bubble temperature} and the pressure of the still; the star marks equilibrium" },
       { sym: "\\xi", means: "the warped time: the logarithm of the charge over what is left in the pot; "
         + "it starts at 0 and grows as the pot empties" },
@@ -97,7 +97,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "chapter integrates x_1 and x_2 and takes x_3 as the remainder.  Integration forwards in the "
       + "warped time runs the still; integration backwards gives the liquid from which the still "
       + "would have to start to reach a given residue.  The curves are integrated with fourth-order "
-      + "Runge-Kutta on the direction of the right-hand side normalised to a fixed step in mole fraction, "
+      + "Runge-Kutta on the direction of the right-hand side normalized to a fixed step in mole fraction, "
       + "so the warped time is not a scale of the drawing.",
     leadsTo: {
       tool: "rayleigh", toolLabel: "Batch distillation (Rayleigh)",
@@ -108,27 +108,27 @@ export const RCM_STEPS: readonly LessonStep[] = [
   },
   {
     n: 2,
-    title: "Equilibrium vapour and bubble temperature",
-    body: "The vapour composition \\(y^{*}\\) of the residue equation is that of the incipient vapour of "
+    title: "Equilibrium vapor and bubble temperature",
+    body: "The vapor composition \\(y^{*}\\) of the residue equation is that of the incipient vapor of "
       + "the liquid \\(x\\) at the pressure of the still.  The engine finds it by solving the bubble "
       + "condition for the temperature \\(T_\\mathrm{b}\\) with a bracketed {@newton-method|Newton iteration} between 200 K "
       + "and 700 K (BubblePoint::compute in src/unitOperations/saturation/BubblePoint.cpp), and then sets "
       + "\\(y_i^{*} = K_i x_i\\).  The {@k-value|K-value} is the {@activity-coefficient|activity-coefficient} form of the package used here, an "
-      + "{@nrtl|NRTL} liquid with an ideal-gas vapour: \\(\\gamma_i\\) from the catalogue's NRTL {@pair-parameter|pair parameters}, "
-      + "\\(P_i^\\mathrm{sat}\\) from the component's {@vapour-pressure|vapour-pressure} correlation (ThermoPackage::Kvec, "
+      + "{@nrtl|NRTL} liquid with an ideal-gas vapor: \\(\\gamma_i\\) from the catalogue's NRTL {@pair-parameter|pair parameters}, "
+      + "\\(P_i^\\mathrm{sat}\\) from the component's {@vapour-pressure|vapor-pressure} correlation (ThermoPackage::Kvec, "
       + "ThermoPackage::liquidReferenceFugacity in src/thermo/ThermoPackage.cpp; the liquid reference "
       + "carries a saturation {@fugacity|fugacity} coefficient and a {@poynting-factor|Poynting factor} only where the package declares "
-      + "a non-ideal vapour, which it does not here).  Validity: one liquid phase at every composition; "
-      + "an ideal vapour, adequate at the pressures of the controls only as far as the engine's own "
+      + "a non-ideal vapor, which it does not here).  Validity: one liquid phase at every composition; "
+      + "an ideal vapor, adequate at the pressures of the controls only as far as the engine's own "
       + "advisories allow.  A composition for which the iteration does not converge, or returns the "
       + "trivial root with every K equal to 1, is left out of the field and counted.  A textbook "
       + "map is drawn for a fixed model, and states a pressure; the engine's map is that of its own "
       + "catalogue pairs, each of which it reports with its source, fit grade and span.",
     formula: String.raw`\sum_{i=1}^{3} K_i x_i = 1, \qquad y_i^{*} = K_i x_i, \qquad K_i = \frac{\gamma_i(T_\mathrm{b}, x)\,P_i^\mathrm{sat}(T_\mathrm{b})}{P}`,
     where: [
-      { sym: "K_i", means: "the K-value of component i: vapour mole fraction over liquid mole fraction at equilibrium" },
+      { sym: "K_i", means: "the K-value of component i: vapor mole fraction over liquid mole fraction at equilibrium" },
       { sym: "x_i", means: "mole fraction of component i in the liquid" },
-      { sym: "y_i^{*}", means: "mole fraction of i in the equilibrium vapour" },
+      { sym: "y_i^{*}", means: "mole fraction of i in the equilibrium vapor" },
       { sym: "T_\\mathrm{b}", means: "the bubble temperature of the liquid at the pressure P", unit: "K" },
       { sym: "\\gamma_i", means: "activity coefficient of i in the liquid, from NRTL at T_b and x" },
       { sym: "P_i^\\mathrm{sat}", means: "{@saturation|saturation pressure} of pure i at T_b, from the component record", unit: "Pa" },
@@ -140,11 +140,11 @@ export const RCM_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Boiling temperature along a residue curve",
-    body: "The vapour removes what boils easily, so the residue becomes heavier and its bubble "
+    body: "The vapor removes what boils easily, so the residue becomes heavier and its bubble "
       + "temperature rises.  This holds at every point of every curve: the arrow on a residue curve "
-      + "points towards a higher boiling temperature, and a curve cannot return to a temperature it "
+      + "points toward a higher boiling temperature, and a curve cannot return to a temperature it "
       + "has already passed.  Two curves cannot cross either: at a crossing the pot would have two "
-      + "different vapours in equilibrium with one liquid.",
+      + "different vapors in equilibrium with one liquid.",
     formula: String.raw`\frac{\mathrm{d}T_\mathrm{b}}{\mathrm{d}\xi} \ge 0`,
     where: [
       { sym: "T_\\mathrm{b}", means: "the bubble temperature of the pot liquid at the pressure of the still", unit: "K" },
@@ -158,18 +158,18 @@ export const RCM_STEPS: readonly LessonStep[] = [
   {
     n: 4,
     title: "Singular points",
-    body: "A residue curve stops moving where the vapour has the composition of the liquid.  That "
+    body: "A residue curve stops moving where the vapor has the composition of the liquid.  That "
       + "happens at the three pure components and at every {@azeotrope|azeotrope}, binary on an edge of the "
       + "triangle or ternary inside it.  These are the singular points, and each is one of three "
       + "kinds.  An unstable node is where curves begin: it boils lower than everything around it.  "
       + "A stable node is where curves end: it boils higher than everything around it.  A saddle boils "
-      + "higher than its neighbours in some directions and lower in others, so curves approach it and "
+      + "higher than its neighbors in some directions and lower in others, so curves approach it and "
       + "turn away.  The type follows from the signs of the eigenvalues of the {@jacobian|Jacobian} \\(J\\): two "
       + "positive for an unstable node, two negative for a stable node, one of each for a saddle.",
     formula: String.raw`x^{\star} = y^{*}(x^{\star}), \qquad J = \frac{\partial (x - y^{*})}{\partial x}\Big|_{x^{\star}}`,
     where: [
-      { sym: "x^{\\star}", means: "a singular point: a liquid composition whose equilibrium vapour has the same composition" },
-      { sym: "y^{*}", means: "the equilibrium vapour composition, a function of the liquid composition x" },
+      { sym: "x^{\\star}", means: "a singular point: a liquid composition whose equilibrium vapor has the same composition" },
+      { sym: "y^{*}", means: "the equilibrium vapor composition, a function of the liquid composition x" },
       { sym: "x", means: "the liquid composition (x_1, x_2, x_3)" },
       { sym: "J", means: "the 2-by-2 matrix of derivatives of x - y* with respect to x_1 and x_2 at that point" },
     ],
@@ -193,7 +193,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "that points into the triangle, and integrating forwards where the boiling temperature rises "
       + "along that direction and backwards where it falls.  The edges of the triangle are residue "
       + "curves too: a binary mixture stays binary in a still.  The regions are found by integrating "
-      + "both ways from the seeds of an interior grid and labelling each seed by the pair of nodes at "
+      + "both ways from the seeds of an interior grid and labeling each seed by the pair of nodes at "
       + "which its curve starts and ends.",
   },
   {
@@ -218,7 +218,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
     note: "The rule holds only approximately.  A column's liquid profile at total reflux follows a "
       + "distillation line, close to a residue curve but not the same curve, and at finite reflux the "
       + "profile departs further.  A boundary is curved while the material-balance line is straight: "
-      + "where a boundary bows towards the feed, the line can cross it, and a column can deliver "
+      + "where a boundary bows toward the feed, the line can cross it, and a column can deliver "
       + "products on both sides.  The chapter draws the straight line and the curved boundary; it "
       + "solves no column.",
   },
@@ -254,7 +254,7 @@ export const RCM_STEPS: readonly LessonStep[] = [
     n: 9,
     title: "Comparison with measured azeotropes",
     body: "The engine's binary azeotropes at atmospheric pressure are compared with azeotropes read "
-      + "from measured vapour-liquid points of the cited articles.  Each published composition and "
+      + "from measured vapor-liquid points of the cited articles.  Each published composition and "
       + "temperature is the reading of the measured series described in the table, not a value the "
       + "article states; a difference of a few tenths of a kelvin is within the pressure difference "
       + "between the measured series and 1.01325 bar.  A fitted pair that is compared with the series "
@@ -265,15 +265,15 @@ export const RCM_STEPS: readonly LessonStep[] = [
     n: 10,
     title: "Heterogeneous map: boiling with two liquids",
     body: "Where the liquid at its bubble temperature is unstable as one phase, it boils as two liquids, "
-      + "I and II, under one vapour.  The pot then holds the overall liquid \\(x\\), the two layers "
+      + "I and II, under one vapor.  The pot then holds the overall liquid \\(x\\), the two layers "
       + "together, and the residue curve is the same equation written on \\(x\\).  What changes is the "
-      + "equilibrium behind \\(y^{*}\\): the vapour is in equilibrium with each liquid at once, and that "
-      + "fixes the boiling temperature.  The vapour then depends on \\(x\\) only through the tie line "
+      + "equilibrium behind \\(y^{*}\\): the vapor is in equilibrium with each liquid at once, and that "
+      + "fixes the boiling temperature.  The vapor then depends on \\(x\\) only through the tie line "
       + "that carries it, so every overall liquid on one tie line has the same boiling temperature "
-      + "and the same vapour.  The boiling two-liquid region of the map is bounded by an envelope (the "
+      + "and the same vapor.  The boiling two-liquid region of the map is bounded by an envelope (the "
       + "binodal of the boiling liquid, drawn at the boiling temperature of each tie line, not at one "
       + "temperature) and is crossed by its tie lines.  A heterogeneous azeotrope is the point where "
-      + "the vapour has the overall composition of the liquid: the vapour line meets its own tie line.  "
+      + "the vapor has the overall composition of the liquid: the vapor line meets its own tie line.  "
       + "A decanter separates the two liquids of a tie line, and each is a composition of its own: "
       + "the two ends of a tie line can lie in different distillation regions, which a column on the "
       + "overall liquid cannot reach.  The mixture of this section is water, ethanol and benzene at "
@@ -281,14 +281,14 @@ export const RCM_STEPS: readonly LessonStep[] = [
       + "below is read from one run of the bundled case in the browser.",
     derivation: [
       { step: "The balance on the whole pot, both layers together, is the balance of the one-liquid "
-          + "still: the pot of \\(W\\) moles loses \\(\\mathrm{d}W\\) as vapour \\(y^{*}\\), and \\(x\\) is "
+          + "still: the pot of \\(W\\) moles loses \\(\\mathrm{d}W\\) as vapor \\(y^{*}\\), and \\(x\\) is "
           + "the overall composition.  With the warped time \\(\\xi\\) of the first section:",
         eq: String.raw`\frac{\mathrm{d}x_i}{\mathrm{d}\xi} = x_i - y_i^{*}(x)` },
       { step: "The overall liquid is the {@lever-rule|lever-rule} sum of the two liquids, with \\(\\beta\\) the fraction "
-          + "of liquid II; the vapour is the same from either liquid, which is the condition of "
+          + "of liquid II; the vapor is the same from either liquid, which is the condition of "
           + "phase equilibrium between the three phases (equal fugacity of every component):",
         eq: String.raw`x_i = (1-\beta)\,x_i^{\mathrm{I}} + \beta\,x_i^{\mathrm{II}}, \qquad y_i^{*} = K_i^{\mathrm{I}}\,x_i^{\mathrm{I}} = K_i^{\mathrm{II}}\,x_i^{\mathrm{II}}` },
-      { step: "The vapour fractions sum to one, which closes the problem and fixes \\(T_\\mathrm{b}\\) "
+      { step: "The vapor fractions sum to one, which closes the problem and fixes \\(T_\\mathrm{b}\\) "
           + "(three components, three phases, a fixed pressure: one {@phase-rule|degree of freedom}, the position "
           + "along the family of tie lines):",
         eq: String.raw`\sum_{i=1}^{3} y_i^{*} = 1` },
@@ -296,20 +296,20 @@ export const RCM_STEPS: readonly LessonStep[] = [
     formula: String.raw`\frac{\mathrm{d}x_i}{\mathrm{d}\xi} = x_i - y_i^{*}(x), \qquad y_i^{*} = K_i^{\mathrm{I}}\,x_i^{\mathrm{I}} = K_i^{\mathrm{II}}\,x_i^{\mathrm{II}}, \qquad \sum_{i} y_i^{*} = 1`,
     where: [
       { sym: "x_i", means: "mole fraction of component i in the OVERALL liquid of the pot (both layers together)" },
-      { sym: "y_i^{*}", means: "mole fraction of i in the vapour; the same vapour is in equilibrium with liquid I and with liquid II" },
+      { sym: "y_i^{*}", means: "mole fraction of i in the vapor; the same vapor is in equilibrium with liquid I and with liquid II" },
       { sym: "\\xi", means: "the warped time of the first section" },
       { sym: "x_i^{\\mathrm{I}}", means: "mole fraction of i in liquid I, the liquid of lower mean molar mass" },
       { sym: "x_i^{\\mathrm{II}}", means: "mole fraction of i in liquid II" },
       { sym: "\\beta", means: "fraction of the overall liquid that is liquid II (the lever fraction), from 0 to 1" },
       { sym: "K_i^{\\mathrm{I}}", means: "K-value of i evaluated on liquid I at the boiling temperature" },
       { sym: "K_i^{\\mathrm{II}}", means: "K-value of i evaluated on liquid II at the same temperature and pressure" },
-      { sym: "T_\\mathrm{b}", means: "the boiling temperature of the two liquids under their vapour", unit: "K" },
+      { sym: "T_\\mathrm{b}", means: "the boiling temperature of the two liquids under their vapor", unit: "K" },
     ],
     note: "Where the single-liquid relation and this one differ: the textbook map is drawn on the overall "
       + "liquid with the same equation, and the engine does the same.  At each grid node and each point "
       + "of the singular-point search it solves the one-liquid bubble point, applies a tangent-plane "
       + "stability test, and where the liquid is unstable splits it with the package's own "
-      + "liquid-liquid flash and moves the temperature until the vapour fractions sum to one.  Inside "
+      + "liquid-liquid flash and moves the temperature until the vapor fractions sum to one.  Inside "
       + "a two-liquid region the boiling temperature is flat along a tie line, so the ring of "
       + "temperatures cannot type a singular point there; the type is read from the eigenvalues of "
       + "the Jacobian only.  The engine solves two liquids at most.  In the engine: "
@@ -371,8 +371,8 @@ export const RCM_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "ideal-vapour",
-    title: "Ideal-gas vapour and vapour-pressure correlations",
-    body: "The vapour is an ideal gas and the pure-component vapour pressures are the catalogue's "
+    title: "Ideal-gas vapor and vapor-pressure correlations",
+    body: "The vapor is an ideal gas and the pure-component vapor pressures are the catalogue's "
       + "correlations; at the higher pressures of the pressure control both are used outside the "
       + "ranges they were fitted on, which the engine announces.",
   },
@@ -400,7 +400,7 @@ export const PUBLISHED_AZEOTROPES: readonly PublishedAzeotrope[] = [
   {
     pair: ["ethanol", "water"], x: "0.901 to 0.914", T_K: "351.26", P_kPa: 101.3,
     how: "the lowest measured bubble temperature of the series (the article "
-      + "reports no vapour for it); both compositions are reached at 351.26 K",
+      + "reports no vapor for it); both compositions are reached at 351.26 K",
     cite: "Kamihama, Matsuda, Kurihara, Tochigi, Oba, J. Chem. Eng. Data 57 (2012) 339-344",
     doi: "10.1021/je2008704",
   },
@@ -433,11 +433,11 @@ export const RCM_QUIZ: readonly QuizQuestion[] = [
     options: [
       "It stays constant, because the pressure of the still is fixed",
       "It falls, because the pot loses material",
-      "It never falls: the vapour removes what boils easily and the residue gets heavier",
+      "It never falls: the vapor removes what boils easily and the residue gets heavier",
       "It rises and falls in turn as the curve passes a saddle",
     ],
     correct: 2,
-    feedback: "The vapour is richer in the more volatile components, so the liquid left behind "
+    feedback: "The vapor is richer in the more volatile components, so the liquid left behind "
       + "boils higher and higher.  The arrow on a residue curve therefore points to higher "
       + "temperature, and two curves cannot cross (sections Residue curve and Boiling temperature "
       + "along a residue curve).",
@@ -447,7 +447,7 @@ export const RCM_QUIZ: readonly QuizQuestion[] = [
     q: "Where do residue curves begin and end on the triangle?",
     options: [
       "They begin at the stable node and end at the unstable node",
-      "They begin at the unstable node, the lowest-boiling point of its neighbourhood, and end at a stable node",
+      "They begin at the unstable node, the lowest-boiling point of its neighborhood, and end at a stable node",
       "They begin and end at saddles, which are the extremes of temperature",
       "They begin at the feed composition and end at the pure heavy component",
     ],
@@ -462,7 +462,7 @@ export const RCM_QUIZ: readonly QuizQuestion[] = [
       + "simple column can make from it?",
     options: [
       "The products lie approximately in the feed's region, so a boundary stops a simple column",
-      "The boundary is a wall of solid material that the vapour cannot cross",
+      "The boundary is a wall of solid material that the vapor cannot cross",
       "The boundary fixes the reflux ratio the column must use",
       "A boundary only matters when the mixture has two liquid phases",
     ],
@@ -498,14 +498,14 @@ export const RCM_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "hetero-freedom", steps: [10],
-    q: "A ternary mixture boils as two liquids under one vapour at a fixed pressure.  How many degrees "
-      + "of freedom has that state, and how many remain at a heterogeneous azeotrope, where the vapour "
+    q: "A ternary mixture boils as two liquids under one vapor at a fixed pressure.  How many degrees "
+      + "of freedom has that state, and how many remain at a heterogeneous azeotrope, where the vapor "
       + "has the overall composition of the liquid?",
     options: ["Two, then one", "One, then none", "None, then none", "Three, then two"],
     correct: 1,
     feedback: "The phase rule gives C - pi + 2 = 3 - 3 + 2 = 2 degrees of freedom, and fixing the "
       + "pressure leaves 1: one parameter selects the tie line, and with it the boiling temperature and "
-      + "the vapour.  The azeotrope adds one condition, that the tie line passes through its own vapour, "
+      + "the vapor.  The azeotrope adds one condition, that the tie line passes through its own vapor, "
       + "which leaves 0: an isolated point, as in the table of singular points.",
   },
   {
@@ -513,12 +513,12 @@ export const RCM_QUIZ: readonly QuizQuestion[] = [
     q: "Why can a decanter move a composition across a distillation boundary that a column cannot cross?",
     options: [
       "The decanter heats the liquid above the boundary's temperature",
-      "The boundary is a property of the vapour, which the decanter removes",
+      "The boundary is a property of the vapor, which the decanter removes",
       "It separates the liquids along a tie line, and their compositions lie on both sides",
       "It lowers the pressure, which moves every boundary",
     ],
     correct: 2,
-    feedback: "A boundary limits the paths of vaporisation and condensation.  A liquid-liquid split follows "
+    feedback: "A boundary limits the paths of vaporization and condensation.  A liquid-liquid split follows "
       + "a tie line, a path the boundary does not constrain, so the two liquids can lie in different "
       + "distillation regions, as in the worked example on the decanter.",
   },

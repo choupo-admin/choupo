@@ -31,7 +31,7 @@ export function glassProblemSolutions(runs: ProblemRuns): Readonly<Record<number
     1: {
       lines: [
         `Breakthrough time t_5: ${fmtSeconds(a.tBreakthrough_s)} (4 mm) and ${fmtSeconds(b.tBreakthrough_s)} (1 mm); ratio 1 mm over 4 mm = ${r3(b.tBreakthrough_s / a.tBreakthrough_s)}.  First to break through: ${word(ans.firstToBreak)}.`,
-        `Pressure drop, first cell centre to outlet: ${fmtPa(a.pressureDrop_Pa)} (4 mm) and ${fmtPa(b.pressureDrop_Pa)} (1 mm); ratio = ${r1(b.pressureDrop_Pa / a.pressureDrop_Pa)}.  Costs more pressure: ${word(ans.morePressure)}.`,
+        `Pressure drop, first cell center to outlet: ${fmtPa(a.pressureDrop_Pa)} (4 mm) and ${fmtPa(b.pressureDrop_Pa)} (1 mm); ratio = ${r1(b.pressureDrop_Pa / a.pressureDrop_Pa)}.  Costs more pressure: ${word(ans.morePressure)}.`,
         `Stoichiometric time t_st: ${fmtSeconds(a.tStoichiometric_s)} and ${fmtSeconds(b.tStoichiometric_s)}: ${sameCap ? "the same, so the two beds hold the same CO2; the particle does not change the capacity" : "different, so the two beds do not hold the same CO2"}.`,
         `What changes is how much of that capacity is used when the front reaches the outlet: ${fmtPercent(a.capacityUsed)} (4 mm) against ${fmtPercent(b.capacityUsed)} (1 mm).`,
       ],
@@ -50,13 +50,13 @@ export function glassProblemSolutions(runs: ProblemRuns): Readonly<Record<number
     3: {
       lines: [
         `Powder: t_5 = ${fmtSeconds(w.tBreakthrough_s)}, t_st = ${fmtSeconds(w.tStoichiometric_s)}; capacity used = ${fmtPercent(w.capacityUsed)}; L_UB = ${fmtMillimetres(w.lub_m)} (4 mm bed: ${fmtMillimetres(a.lub_m)}).`,
-        `Pressure drop, first cell centre to outlet: ${fmtPa(w.pressureDrop_Pa)}; over the bed length of ${r2(L)} m = ${fmtPa(w.pressureDrop_Pa / L)} per m (the reading is half a cell short of the inlet face, so this is slightly low).`,
+        `Pressure drop, first cell center to outlet: ${fmtPa(w.pressureDrop_Pa)}; over the bed length of ${r2(L)} m = ${fmtPa(w.pressureDrop_Pa / L)} per m (the reading is half a cell short of the inlet face, so this is slightly low).`,
         `As a fraction of the outlet pressure (${r1(w.pOut_Pa / 1000)} kPa): ${fmtPercent(w.pressureDrop_Pa / w.pOut_Pa)}.`,
         `Against the 4 mm bed the powder gains ${r1(1000 * (a.lub_m - w.lub_m))} mm of unused length and costs ${r1(w.pressureDrop_Pa / a.pressureDrop_Pa)} times the pressure drop.`,
       ],
       error: "Judging a packing by the front alone.  The powder has the narrowest front and the largest pressure "
         + "drop; a blower must supply that drop for the whole life of the bed, and a bed of grains below a "
-        + "millimetre also fluidises, channels and clogs, which the engine's one-dimensional gas bed does not show.",
+        + "millimeter also fluidizes, channels and clogs, which the engine's one-dimensional gas bed does not show.",
     },
   };
 }

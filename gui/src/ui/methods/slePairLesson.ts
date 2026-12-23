@@ -86,7 +86,7 @@ export const SLE_OPENING =
   + "x₁γ₁ = exp(−ΔG_fus/RT), and its right-hand side depends on the solid alone.  A measured "
   + "solubility therefore gives γ₁ at one temperature and one composition, and a series of them "
   + "gives two NRTL parameters by least squares.  This chapter derives the relation, evaluates it "
-  + "for benzoic acid in four solvents, sets it beside the engine's own crystallising-solid "
+  + "for benzoic acid in four solvents, sets it beside the engine's own crystallizing-solid "
   + "condition for ice, and states what a pair obtained in this way fixes and what it leaves open.";
 
 export const SLE_STEPS: readonly LessonStep[] = [
@@ -102,7 +102,8 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + "becomes one line: the activity of the solute equals the ratio of the crystal's {@fugacity|fugacity} "
       + "to that of the pure liquid.  The solvent does not appear on the right-hand side; "
       + "whatever it does to the solubility passes through \\(\\gamma_1\\), which is why a "
-      + "solubility measures an {@activity-coefficient|activity coefficient}.  The treatment is that of the solubility of "
+      + "solubility measures an {@activity-coefficient|activity coefficient}.  A solution that holds more solute than this "
+      + "condition allows is {@supersaturation|supersaturated}, and crystals can form.  The treatment is that of the solubility of "
       + "solids in liquids in Prausnitz, Lichtenthaler and Gomes de Azevedo, Molecular "
       + "Thermodynamics of Fluid-Phase Equilibria (3rd ed.).",
     formula: String.raw`x_1\,\gamma_1 \;=\; \frac{f_1^\mathrm{S}(T)}{f_1^\mathrm{L}(T)} \;=\; \exp\!\left(-\frac{\Delta G_\mathrm{fus}(T)}{R\,T}\right)`,
@@ -123,7 +124,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
       { step: "With the Gibbs energy of fusion defined as the difference of the pure potentials:",
         eq: String.raw`\Delta G_\mathrm{fus}(T) = \mu_1^\mathrm{L}(T) - \mu_1^\mathrm{S}(T) \quad\Rightarrow\quad \ln(x_1\gamma_1) = -\frac{\Delta G_\mathrm{fus}(T)}{R\,T}` },
     ],
-    note: "In the engine: the crystallising solid of src/thermo/phase/SolidPhase.H is this condition written "
+    note: "In the engine: the crystallizing solid of src/thermo/phase/SolidPhase.H is this condition written "
       + "as a fugacity, f = Psat exp(−ΔG_fus/RT).  Psat cancels between the two phases, so the flash "
       + "solves x₁γ₁ = exp(−ΔG_fus/RT) directly; today the record that declares such a solid is ice.",
   },
@@ -179,7 +180,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + sig3(Math.exp(dCpTerm(298.15, cpW))) + " on the solubility, and "
       + sig3(dCpTerm(Math.max(...CYCLO.points.map((p) => p.T)), cpW)) + " at "
       + Math.max(...CYCLO.points.map((p) => p.T)) + " K, the warmest measurement.  The relations of this chapter "
-      + "neglect it; the engine's crystallising solid does too for any crystal but ice, whose law "
+      + "neglect it; the engine's crystallizing solid does too for any crystal but ice, whose law "
       + "(Murphy and Koop 2005) carries it, so for water the relation without the term differs from the engine's saturation value, "
       + "by the difference that Example 1 gives at each temperature.  The consequence is exact: every "
       + "\\(\\gamma_1\\) extracted without the term is the true one divided by the exponential of "
@@ -218,7 +219,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
       + "function of composition and temperature through two interaction energies.  Here the "
       + "non-randomness \\(\\alpha\\) is held at 0.3 and \\(b_{12}\\) and \\(b_{21}\\) are fitted, "
       + "in the form the engine evaluates with \\(a_{ij}\\) set to zero, by least squares on "
-      + "\\(\\ln\\gamma_1\\).  The minimisation is Levenberg-Marquardt with a central-difference "
+      + "\\(\\ln\\gamma_1\\).  The minimization is Levenberg-Marquardt with a central-difference "
       + "{@jacobian|Jacobian}, started from a grid of 49 pairs of b between −600 and 1800 K; the lowest sum "
       + "of squares is kept.  Every fourth measurement is held out of the fit and only predicted "
       + "afterwards.  The {@residual|residual} on the points the fit saw is in-sample; the residual on the "
@@ -286,7 +287,7 @@ export const SLE_STEPS: readonly LessonStep[] = [
 export const SLE_LIMITS: readonly LessonLimit[] = [
   { id: "pure-crystal", title: "Pure crystal",
     body: "The lattice holds the solute only (no solid solution) and no solvate forms.  A solid "
-      + "that crystallises with solvent has a different \\(\\Delta H_\\mathrm{fus}\\) and "
+      + "that crystallizes with solvent has a different \\(\\Delta H_\\mathrm{fus}\\) and "
       + "melting point, and the extracted \\(\\gamma_1\\) would be wrong by the difference." },
   { id: "one-polymorph", title: "One solid form",
     body: "The fusion data and the solubility must belong to the same polymorph.  Benzoic "
@@ -297,7 +298,7 @@ export const SLE_LIMITS: readonly LessonLimit[] = [
   { id: "nrtl-form", title: "NRTL form with two parameters",
     body: "τ = b/T with a = 0 and α fixed.  Residuals that form a pattern instead of scattering "
       + "about zero show that the form cannot follow the data: cyclohexane, where the acid "
-      + "dimerises, shows it." },
+      + "dimerizes, shows it." },
   { id: "one-lab", title: "One laboratory",
     body: "All four solubility series come from one article.  By the grading rule of the catalogue, a pair "
       + "fitted to one laboratory's evidence is graded no better than a warning whatever its "

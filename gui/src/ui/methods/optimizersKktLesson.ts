@@ -19,7 +19,7 @@
   architect's decisions R1-R11 of its section 10).
 
   Every number below is read through optimizersKktFacts.ts: SQP runs of
-  scratch copies of optim04 parsed from what the engine prints, and plain runs
+  copies of optim04 parsed from what the engine prints, and plain runs
   of the same copy (origin: engine), with the sums, quotients and means of
   them (origin: page).  Step 29 is a NAMED SLOT: the objective gradient and the
   bound multipliers are not printed yet (requests E1 and E2a of the design),
@@ -68,7 +68,7 @@ export const OPT_KKT_STEPS: readonly LessonStep[] = [
       + "The multipliers are written here as the active-set chapter writes them: λ for an equality row and μ for an inequality row.  "
       + "The engine prints both under the word lambda, with the kind of the row beside it, so a printed lambda of an inequality is a μ on this page.  "
       + `The engine prints five numbers for the four conditions, because primal feasibility is split into its equality part and its inequality part.  `
-      + `For the shipped run of optim04 (${SHIPPED.iterations} iterations, ${SHIPPED.simulatorRuns} simulator runs, the {@recovery|water recovery} maximised under two scaling limits) the five lines are in the table, each against its tolerance.  `
+      + `For the shipped run of optim04 (${SHIPPED.iterations} iterations, ${SHIPPED.simulatorRuns} simulator runs, the {@recovery|water recovery} maximized under two scaling limits) the five lines are in the table, each against its tolerance.  `
       + "The case has two inequality rows, the two scaling limits, and no equality row.  Its objective is a maximum, and a positive μ means that the maximum rises as the limit is relaxed.",
     formula: String.raw`\begin{aligned}
 \nabla f(x) + \sum_j \lambda_j\,\nabla h_j(x) + \sum_i \mu_i\,\nabla g_i(x) &= 0\\
@@ -77,7 +77,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
 \end{aligned}`,
     where: [
       { sym: "x", means: "the vector of decision variables" },
-      { sym: "f", means: "the objective, written as a function to minimise (a maximisation is minimised with its sign changed, and the engine prints the multiplier with the sign of the objective as declared)" },
+      { sym: "f", means: "the objective, written as a function to minimize (a maximization is minimized with its sign changed, and the engine prints the multiplier with the sign of the objective as declared)" },
       { sym: "\\nabla", means: "the gradient with respect to x" },
       { sym: "h_j", means: "the equality row j, zero when satisfied; the engine divides it by its tolerance" },
       { sym: "g_i", means: "the inequality row i, at most zero when satisfied" },
@@ -114,7 +114,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
       { id: "stationarity-condition", name: "Stationarity condition",
         terms: ["stationarity condition", "stationarity conditions"] },
     ],
-    body: `The stationarity condition is a balance of forces: the gradient of the objective is cancelled by the gradients of the active rows, each weighted by its multiplier.  `
+    body: `The stationarity condition is a balance of forces: the gradient of the objective is canceled by the gradients of the active rows, each weighted by its multiplier.  `
       + `The engine prints its size and nothing of its parts: ||∇L||∞ = ${sci(SHIPPED.certificate.stationarity, 3)} against a tolerance of ${sci(SHIPPED.certificate.stationarityTol, 0)}.  `
       + `The shipped optimum has a second force that the printed rows leave out.  The feed pressure stands at ${BOUND.value.toFixed(0)} Pa, the ${BOUND.bound === "min" ? "minimum" : "maximum"} of its declared box (read from the case's outerDict), `
       + "so a bound is active beside the calcite row.  The solver carries the bound's multiplier into the gradient of the Lagrangian and drops it from the multipliers it returns "
@@ -131,13 +131,13 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
   {
     n: 30,
     title: "The multiplier is a price",
-    body: `A multiplier says how fast the optimal value moves with the right-hand side of its row.  The case maximises, so relaxing the calcite limit raises the maximum, and the slope is +μ.  `
+    body: `A multiplier says how fast the optimal value moves with the right-hand side of its row.  The case maximizes, so relaxing the calcite limit raises the maximum, and the slope is +μ.  `
       + `Four more runs of the same case, each with the limit moved and everything else as shipped, are in the table; each prints its own multiplier.  `
       + `From the shipped limit to the next one, ${f4(FORWARD.dLimit)} higher, the recovery rises by ${f5(FORWARD.dObjective)}: a slope of ${f5(FORWARD.slope)} per unit of limit.  `
       + `The mean of the two multipliers printed at the ends of that step is ${f5(FORWARD.lambdaMean)}.  The two agree to ${(100 * FORWARD.relativeDifference).toFixed(4)} %.  `
       + `A prediction for a limit moved by ${f4(PRED.dLimit)} follows from the same rule.  The shipped multiplier alone gives ${f5(PRED.byShipped)}, the mean of the two end multipliers ${f5(PRED.byMean)}, `
       + `the run ${f5(PRED.run)}: the multiplier read at the far end corrects what the curvature of the response changes between the ends (${sci(Math.abs(PRED.errMean), 1)} against ${sci(Math.abs(PRED.errShipped), 1)}).`,
-    formula: String.raw`\frac{\mathrm{d}f^{*}}{\mathrm{d}b} = +\,\mu\ \text{(a maximisation)},\qquad \Delta f^{*} \approx \bar\mu\,\Delta b`,
+    formula: String.raw`\frac{\mathrm{d}f^{*}}{\mathrm{d}b} = +\,\mu\ \text{(a maximization)},\qquad \Delta f^{*} \approx \bar\mu\,\Delta b`,
     where: [
       { sym: "b", means: "the limit of the row, the constant it is written against" },
       { sym: "f^{*}", means: "the optimal value of the objective, as a function of the limit" },
@@ -146,13 +146,13 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
       { sym: "\\Delta b", means: "the change of the limit" },
       { sym: "\\Delta f^{*}", means: "the change of the optimal value over that step" },
     ],
-    note: "For a minimisation the optimal value falls as the limit is relaxed, and the slope is -μ (Theory Guide, eq:sensitivity of sec:sqp-shadow).  The step uses printed numbers only: the objective and the multiplier of each run's own certificate.",
+    note: "For a minimization the optimal value falls as the limit is relaxed, and the slope is -μ (Theory Guide, eq:sensitivity of sec:sqp-shadow).  The step uses printed numbers only: the objective and the multiplier of each run's own certificate.",
   },
   {
     n: 31,
     title: "The price is local",
     body: `A price holds on the smooth piece of the response that the optimum rides on.  The step backward from the shipped limit to the one ${f4(Math.abs(BACK.dLimit))} below it gives a slope of ${f4(BACK.slope)}, ${BACK.excessPercent.toFixed(0)} % above the mean multiplier ${f4(BACK.lambdaMean)} of its two ends.  `
-      + `The cause is in the response.  The calcite row is a maximum over the elements of the vessel, and the case marches the last element at a fraction of its length.  Plain runs of the case with the optimiser removed and the feed pressure at its minimum (the table) `
+      + `The cause is in the response.  The calcite row is a maximum over the elements of the vessel, and the case marches the last element at a fraction of its length.  Plain runs of the case with the optimizer removed and the feed pressure at its minimum (the table) `
       + `show the response flat at ${sci(P6.level, 4)} from ${P6.flat[0]!.nMods.toFixed(2)} to ${P6.flat[P6.flat.length - 1]!.nMods.toFixed(2)} modules while the recovery keeps rising, and rising again from ${P6.rising.nMods.toFixed(2)}.  `
       + `For a limit at the plateau's value the optimum slides along it at no cost in the constraint, so the optimal value jumps: by a gain between ${f5(P6.gainAtLastFlat)} and ${f5(P6.gainAtRising)} (the two plain runs that bracket the end of the plateau).  `
       + `The step backward lost ${f5(BACK.dObjective)}; the price accounts for ${f5(BACK.pricePart)} and the rest, ${f5(BACK.rest)}, lies inside the bracket of the jump.  The limits of that step straddle the plateau's value ${sci(P6.level, 4)}.  `
@@ -191,7 +191,7 @@ export const OPT_KKT_LIMITS: readonly LessonLimit[] = [
   { id: "kkt-first-order", title: "The certificate is first order and local",
     body: "The five lines hold at a stationary point of any kind.  A run states a feasible point with its multipliers of the right sign and complementary; it never states that no better point exists, and it never reads the curvature." },
   { id: "kkt-one-case", title: "One case, recorded",
-    body: `Every row of the group is a native run of a scratch copy of ${T.case}, or a plain run of the same copy at a fixed module count.  The reading of the plateau (a maximum over elements) is the page's, from those plain runs; the engine prints no sentence about it.` },
+    body: `Every row of the group is a native run of a copy of ${T.case}, or a plain run of the same copy at a fixed module count.  The reading of the plateau (a maximum over elements) is the page's, from those plain runs; the engine prints no sentence about it.` },
   { id: "kkt-slot", title: "The parts of the stationarity sum are not printed",
     body: "The section on stationarity as a vector sum shows the balance and the residual's norm.  The objective gradient, each active row's gradient and the multiplier of an active bound are not printed by the engine, so their sum is not shown." },
   { id: "kkt-equality", title: "An equality's multiplier is per unit of the response",
@@ -226,7 +226,7 @@ export const OPT_KKT_QUIZ: readonly QuizQuestion[] = [
     q: `The calcite limit of the shipped case is raised by ${f4(PRED.dLimit)}.  Which recovery does the mean of the multipliers at the two ends of that step predict?`,
     options: Q2.options,
     correct: Q2.correct,
-    feedback: `${f5(SHIPPED.objective)} + ${f4(PRED.dLimit)} x (${f4(multiplierOf("shipped", CALCITE).lambda)} + ${f4(multiplierOf("plus002", CALCITE).lambda)}) / 2 = ${f5(PRED.byMean)}; the run gives ${f5(PRED.run)}.  The case maximises, so relaxing the limit adds μ per unit; the shipped multiplier alone gives ${f5(PRED.byShipped)}.`,
+    feedback: `${f5(SHIPPED.objective)} + ${f4(PRED.dLimit)} x (${f4(multiplierOf("shipped", CALCITE).lambda)} + ${f4(multiplierOf("plus002", CALCITE).lambda)}) / 2 = ${f5(PRED.byMean)}; the run gives ${f5(PRED.run)}.  The case maximizes, so relaxing the limit adds μ per unit; the shipped multiplier alone gives ${f5(PRED.byShipped)}.`,
     steps: [30],
     origins: ["engine", "page"],
   },

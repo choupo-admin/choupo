@@ -79,7 +79,7 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "\\(1/T\\), so a pair carries \\(a_{ij}\\), \\(a_{ji}\\) (pure numbers), \\(b_{ij}\\), "
       + "\\(b_{ji}\\) (K) and one non-randomness factor \\(\\alpha_{ij} = \\alpha_{ji}\\), and the "
       + "{@activity-coefficient|activity coefficient} is the mole-number derivative of the excess Gibbs energy. The five numbers "
-      + "are regressed to measurements: bubble temperatures, vapour compositions, excess enthalpies, the "
+      + "are regressed to measurements: bubble temperatures, vapor compositions, excess enthalpies, the "
       + "two liquids of a split. The relation is defined at every composition and temperature and "
       + "returns a value at each; what the regression supports is narrower, and a pair record states it "
       + "in two places: the method line of its provenance (the kind of measurement regressed) and "
@@ -95,23 +95,23 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "Thermodynamic consistency of measured data",
     body: "In a binary liquid at constant temperature and pressure the two {@activity-coefficient|activity coefficients} are "
-      + "tied by the {@gibbs-duhem|Gibbs-Duhem} equation. A vapour-liquid set that reports the liquid composition, the "
-      + "temperature and the vapour composition at a known pressure is therefore over-determined, and "
+      + "tied by the {@gibbs-duhem|Gibbs-Duhem} equation. A vapor-liquid set that reports the liquid composition, the "
+      + "temperature and the vapor composition at a known pressure is therefore over-determined, and "
       + "the surplus is a test of the measurements that uses no model. The engine's vleConsistency "
       + "operation (src/propertyOps/VleConsistency.cpp) applies it as follows. Each measured point "
-      + "gives the two {@activity-coefficient-from-data|activity coefficients from measured equilibrium} by modified {@raoult-law|Raoult's law}, with the {@vapour-pressure|vapour pressure} of each "
+      + "gives the two {@activity-coefficient-from-data|activity coefficients from measured equilibrium} by modified {@raoult-law|Raoult's law}, with the {@vapour-pressure|vapor pressure} of each "
       + "pure component from the thermodynamic package; the pure ends are skipped. The {@herington-area-test|area test} "
       + "integrates \\(\\ln(\\gamma_1/\\gamma_2)\\) over composition by the trapezoidal rule between "
       + "the first and the last measured interior point, and reports the net area as a percentage D of "
       + "the total. For a set at constant pressure it computes the allowance J from the lowest and the "
       + "highest temperature of the set, and the set passes when \\(|D - J| < 10\\). The point test "
       + "evaluates the left-hand side of the Gibbs-Duhem equation at each interior point with central "
-      + "differences over its two neighbours. The activity coefficients the operation reports as "
+      + "differences over its two neighbors. The activity coefficients the operation reports as "
       + "infinite-dilution values are those of the most dilute measured point at each end. The textbook "
       + "forms differ in four places. The area integral of Redlich and Kister, and of Herington, runs "
       + "from \\(x_1 = 0\\) to 1, which requires extrapolating the measured curve to both pure ends; "
       + "the engine integrates the measured span only. The rigorous activity coefficient carries the "
-      + "vapour-phase {@fugacity|fugacity} coefficients and the {@poynting-factor|Poynting factor}, which modified Raoult's law sets "
+      + "vapor-phase {@fugacity|fugacity} coefficients and the {@poynting-factor|Poynting factor}, which modified Raoult's law sets "
       + "to one. And the Gibbs-Duhem equation at constant pressure has a term in the heat of mixing and "
       + "the slope of temperature with composition, which the isothermal point form omits (the header "
       + "VleConsistency.H states this); the allowance J of the area test stands for that term. Fourth, "
@@ -126,9 +126,9 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       { sym: "\\gamma_i", means: "activity coefficient of component i, computed from the measured point" },
       { sym: "x_i", means: "liquid mole fraction of component i" },
       { sym: "T", means: "temperature of the measured point", unit: "K" },
-      { sym: "y_i", means: "measured vapour mole fraction of component i" },
+      { sym: "y_i", means: "measured vapor mole fraction of component i" },
       { sym: "P", means: "pressure of the measured set", unit: "Pa" },
-      { sym: "P_i^{\\mathrm{sat}}", means: "vapour pressure of pure component i at the temperature of the point", unit: "Pa" },
+      { sym: "P_i^{\\mathrm{sat}}", means: "vapor pressure of pure component i at the temperature of the point", unit: "Pa" },
       { sym: "x_1", means: "liquid mole fraction of component 1" },
       { sym: "d", means: "an infinitesimal change (the differential), at constant temperature and pressure" },
       { sym: "x_2", means: "liquid mole fraction of component 2, 1 − x₁" },
@@ -139,7 +139,7 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       { sym: "T_{\\max}", means: "highest temperature in the measured set", unit: "K" },
       { sym: "T_{\\min}", means: "lowest temperature in the measured set", unit: "K" },
     ],
-    note: "A stricter test regresses the liquid model to the pressures, predicts the vapour composition "
+    note: "A stricter test regresses the liquid model to the pressures, predicts the vapor composition "
       + "and judges the {@residual|residual} of y; it is described by Van Ness, Byer and Gibbs.",
     leadsTo: {
       tool: "database-to-parameters",
@@ -157,7 +157,7 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "of a binary the NRTL relation of the first section gives a closed form, below. It "
       + "is the quantity that sets the {@relative-volatility|relative volatility} in the last percent of a separation and the "
       + "partition of a solute between two liquids. A regression to bubble points determines it "
-      + "weakly: in the bubble pressure of a binary, written below with an ideal vapour as the pair "
+      + "weakly: in the bubble pressure of a binary, written below with an ideal vapor as the pair "
       + "records of the catalogue are regressed, the term of component 1 is "
       + "\\(x_1\\gamma_1 P_1^{\\mathrm{sat}}\\), which goes to zero with \\(x_1\\) whatever the value "
       + "of \\(\\gamma_1\\). A relative error in \\(\\gamma_1^{\\infty}\\) therefore enters the bubble "
@@ -174,8 +174,8 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
       { sym: "\\tau_{21}", means: "interaction term of the ordered pair 2, 1" },
       { sym: "\\tau_{12}", means: "interaction term of the ordered pair 1, 2" },
       { sym: "G_{12}", means: "local-composition weight of the ordered pair 1, 2" },
-      { sym: "P_1^{\\mathrm{sat}}", means: "vapour pressure of pure component 1", unit: "Pa" },
-      { sym: "P_2^{\\mathrm{sat}}", means: "vapour pressure of pure component 2", unit: "Pa" },
+      { sym: "P_1^{\\mathrm{sat}}", means: "vapor pressure of pure component 1", unit: "Pa" },
+      { sym: "P_2^{\\mathrm{sat}}", means: "vapor pressure of pure component 2", unit: "Pa" },
     ],
   },
   {
@@ -211,7 +211,7 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
     title: "From binary pairs to a ternary",
     body: "The excess Gibbs energy of the first section, written for three components, contains only "
       + "pair terms: a ternary is assembled from its three binaries on the assumption that the "
-      + "interaction of two components is the same whatever the third. For vapour-liquid equilibrium "
+      + "interaction of two components is the same whatever the third. For vapor-liquid equilibrium "
       + "of mixtures of moderate non-ideality this assumption is usually adequate; for a liquid-liquid "
       + "region of a ternary it often is not, and the plait point and the slopes of the {@tie-line|tie lines} are "
       + "the first to show it. The engine also evaluates an extended form (NRTL.cpp, when a case "
@@ -236,7 +236,7 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
   },
   {
     n: 6,
-    title: "Liquid-liquid partition from vapour-liquid parameters",
+    title: "Liquid-liquid partition from vapor-liquid parameters",
     body: "A solute distributed between two liquids at equilibrium has the same activity in both, so "
       + "its partition D, the ratio of its mole fractions in the two liquids, is the inverse ratio of "
       + "its activity coefficients. Where the two solvents are nearly immiscible and the solute is "
@@ -245,7 +245,7 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
       + "partition is therefore the quantity of the composition section taken twice and divided: the "
       + "relative errors of the two \\(\\gamma^{\\infty}\\) enter D in full, where in a bubble "
       + "pressure they enter multiplied by a vanishing mole fraction. Parameters regressed to "
-      + "vapour-liquid data may reproduce their bubble points within a few tenths of a kelvin and give "
+      + "vapor-liquid data may reproduce their bubble points within a few tenths of a kelvin and give "
       + "a partition in error by tens of percent; both results follow from the same parameters. For "
       + "ethanol between water and benzene D is taken as the mole fraction of ethanol in the "
       + "benzene-rich liquid over that in the water-rich liquid.",
@@ -304,7 +304,7 @@ export const FITTED_LIMITS_QUIZ: readonly QuizQuestion[] = [
       "That the measured data are consistent",
       "Nothing about the data: a model's activity coefficients come from one excess Gibbs energy and satisfy the equation identically",
       "That the NRTL parameters are the best possible",
-      "That the vapour phase is ideal",
+      "That the vapor phase is ideal",
     ],
     correct: 1,
     feedback: "The test has content only for measured points, where the two activity coefficients "
@@ -317,7 +317,7 @@ export const FITTED_LIMITS_QUIZ: readonly QuizQuestion[] = [
       "More bubble points on the same isobar",
       "The heat of mixing, because the partial excess enthalpy is the temperature slope of ln gamma",
       "The liquid density",
-      "The vapour pressure of each pure component at the lower temperature",
+      "The vapor pressure of each pure component at the lower temperature",
     ],
     correct: 1,
     feedback: "The Gibbs-Helmholtz relation makes the temperature slope of ln gamma the partial excess "
@@ -331,7 +331,7 @@ export const FITTED_LIMITS_QUIZ: readonly QuizQuestion[] = [
       "The benzene-water pair, because those two form the split",
       "The ethanol-water and ethanol-benzene pairs, each through its infinite-dilution activity coefficient of ethanol",
       "The ternary terms",
-      "The vapour pressures of the three components",
+      "The vapor pressures of the three components",
     ],
     correct: 1,
     feedback: "D tends to the infinite-dilution activity coefficient of ethanol in water over that in "
@@ -354,12 +354,12 @@ export const FITTED_LIMITS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "ladder-order", steps: [3, 4, 5, 6],
-    q: "Which use is furthest from the data of a pair fitted to vapour-liquid equilibrium of a binary at one atmosphere?",
+    q: "Which use is furthest from the data of a pair fitted to vapor-liquid equilibrium of a binary at one atmosphere?",
     options: [
       "A bubble point of that binary between two fitted compositions",
       "A bubble point of that binary ten kelvin above the fitted span",
       "A liquid-liquid tie line of a ternary that contains the pair, forty kelvin colder",
-      "A vapour composition of that binary at a fitted point",
+      "A vapor composition of that binary at a fitted point",
     ],
     correct: 2,
     feedback: "It leaves the data in every way at once: another temperature, a third component, and "
@@ -386,7 +386,7 @@ export const FITTED_LIMITS_LIMITS: readonly { id: string; title: string; body: s
       + "opens, on the shipped cases unchanged; until a run finishes the stored result of the same "
       + "case is shown, and the origin mark says which is on screen. The activity coefficients at a "
       + "mole fraction of 0.001 and the liquid-liquid scan on the catalogue pairs are stored runs of "
-      + "scratch copies of shipped cases with the model replaced, each with "
+      + "copies of shipped cases with the model replaced, each with "
       + "the engine commit.",
   },
   {
@@ -397,9 +397,9 @@ export const FITTED_LIMITS_LIMITS: readonly { id: string; title: string; body: s
   },
   {
     id: "ideal-vapour",
-    title: "Ideal vapour in the consistency test",
+    title: "Ideal vapor in the consistency test",
     body: "The activity coefficients of the test are computed by modified Raoult's law. At "
-      + "atmospheric pressure, for components that do not associate in the vapour, the "
+      + "atmospheric pressure, for components that do not associate in the vapor, the "
       + "fugacity-coefficient ratio and the Poynting factor are close to one; a set at high pressure, "
       + "or one with a carboxylic acid, needs them.",
   },

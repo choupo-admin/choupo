@@ -170,9 +170,9 @@ describe("where the engine is not the textbook, the chapter gives both and names
     expect(note).toContain("t_critical");
   });
 
-  it("the falling-rate curve is a modelling choice, and the section says which the engine accepts and which this case declares", () => {
+  it("the falling-rate curve is a modeling choice, and the section says which the engine accepts and which this case declares", () => {
     const b = prose(step(5).body);
-    expect(b).toContain("modelling choice and not a transport mechanism");
+    expect(b).toContain("modeling choice and not a transport mechanism");
     expect(b).toContain("van Meel, 1958");
     for (const shape of ["linear", "a power law", "a measured table"]) expect(b).toContain(shape);
     expect(b).toContain("hypothetical teaching curve");
@@ -353,7 +353,7 @@ describe("the page keeps its glass box", () => {
   it("keeps the provenance chips and the reasoned absence of a break time", () => {
     expect(SRC).toContain("(declared input)");
     expect(SRC).toContain("(GAB result)");
-    expect(SRC).toContain("falling-rate law: a MODELLING CHOICE");
+    expect(SRC).toContain("falling-rate law: a MODELING CHOICE");
     expect(SRC).toContain("t_critical NOT PUBLISHED");
     expect(SRC).toContain("Engine, verbatim:");
   });

@@ -69,7 +69,7 @@ export const LINE_STEPS: readonly LessonStep[] = [
       + "machine.  Where the density is constant the integral is the pressure difference divided by the "
       + "density, and the balance is the Bernoulli equation with a friction term and a work term.  The "
       + "balance is written for liquids and gases in pipes and ducts, through fittings, valves, orifices "
-      + "and nozzles, through packed and fluidised beds, for non-Newtonian liquids, for gas-liquid "
+      + "and nozzles, through packed and fluidized beds, for non-Newtonian liquids, for gas-liquid "
       + "mixtures and for suspensions of solids; what changes from one case to another is the relation "
       + "that gives \\(e_f\\) and the relation between density and pressure.  The chapters of this family "
       + "treat the Newtonian liquid with a pump, the gas in a pipe, the gas in a nozzle, the control "

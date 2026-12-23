@@ -60,7 +60,7 @@ export const PRINCIPLE_STEPS: readonly LessonStep[] = [
       + "reached the product.  Two numbers are needed because one alone can be reached trivially: a tiny cut of the "
       + "best-purified fraction is pure and recovers almost nothing, and the whole feed taken as the product recovers "
       + "everything and is as impure as it started.  The three runs below take the same feed, 100 kmol/h of an equimolar "
-      + "mixture of benzene and toluene at one temperature and pressure, and return a vapour or a distillate rich in "
+      + "mixture of benzene and toluene at one temperature and pressure, and return a vapor or a distillate rich in "
       + "benzene; the table forms the purity and the recovery of each product from the engine's flows and compositions.",
     formula: String.raw`y_{A,P} = \frac{n_{A,P}}{n_P} \qquad \rho_{A,P} = \frac{n_{A,P}}{n_{A,F}}`,
     where: [
@@ -83,18 +83,18 @@ export const PRINCIPLE_STEPS: readonly LessonStep[] = [
     body: "The separation factor of two components between two products is the ratio of their mole ratio in the one "
       + "product to their mole ratio in the other, and it measures the separation made, independently of how large a cut "
       + "is taken.  A flash drum, the first of the three separators, brings the feed to a temperature at which it splits "
-      + "into a vapour and a liquid in equilibrium: the two products leave the same vessel at the same temperature and "
-      + "pressure.  Equilibrium fixes the ratio of the two mole ratios, because the vapour mole fraction is the "
+      + "into a vapor and a liquid in equilibrium: the two products leave the same vessel at the same temperature and "
+      + "pressure.  Equilibrium fixes the ratio of the two mole ratios, because the vapor mole fraction is the "
       + "{@k-value|K-value} times the liquid mole fraction for each component; the separation factor of the flash is "
       + "therefore the ratio of the two K-values, the {@relative-volatility|relative volatility}, and no choice of "
       + "temperature changes it much.  The temperature chooses only the cut.  The table forms the separation factor "
       + "from the two products' compositions and from the two K-values the engine prints, and the two agree.  A stage "
-      + "of this kind returns a vapour that is richer in benzene than the feed and a liquid that is richer in toluene, "
+      + "of this kind returns a vapor that is richer in benzene than the feed and a liquid that is richer in toluene, "
       + "and neither is pure.",
     formula: String.raw`S_{AB} = \frac{y_A / y_B}{x_A / x_B} \qquad \alpha_{AB} = \frac{K_A}{K_B}`,
     where: [
       { sym: "S_{AB}", means: "Separation factor of components A and B between the two products.", unit: "-" },
-      { sym: "y_A, y_B", means: "Mole fractions of A and B in the vapour product.", unit: "-" },
+      { sym: "y_A, y_B", means: "Mole fractions of A and B in the vapor product.", unit: "-" },
       { sym: "x_A, x_B", means: "Mole fractions of A and B in the liquid product.", unit: "-" },
       { sym: "\\alpha_{AB}", means: "Relative volatility of A to B.", unit: "-" },
       { sym: "K_A, K_B", means: "Equilibrium ratios y/x of A and B.", unit: "-" },
@@ -111,7 +111,7 @@ export const PRINCIPLE_STEPS: readonly LessonStep[] = [
     ],
     body: "A mixture does not separate by itself: the second phase in which one component is richer has to be made, and "
       + "the means of making it is the separating agent.  The agent is either energy or a material.  With energy as the "
-      + "agent, heat added to a liquid makes a vapour, and heat removed from a vapour makes a liquid; distillation and "
+      + "agent, heat added to a liquid makes a vapor, and heat removed from a vapor makes a liquid; distillation and "
       + "the flash are of this kind, and the feed enters as one stream and leaves as two with no other material added.  With "
       + "a material as the agent, a solvent or an adsorbent is added, and the component moves into it; absorption, "
       + "extraction and adsorption are of this kind, and the agent must be regenerated or paid for.  A membrane is a "
@@ -150,7 +150,7 @@ export const PRINCIPLE_STEPS: readonly LessonStep[] = [
     leadsTo: {
       tool: "equilibrium-or-rate-based",
       toolLabel: "Equilibrium or rate-based",
-      stepTitle: "Murphree vapour efficiency",
+      stepTitle: "Murphree vapor efficiency",
       body: "That chapter sets the equilibrium stage against the rate-based model of the same column and shows where the departure from equilibrium changes the answer.",
     },
   },
@@ -163,7 +163,7 @@ export const PRINCIPLE_STEPS: readonly LessonStep[] = [
         not: ["countercurrent heat exchanger", "countercurrent exchanger"] },
     ],
     body: "Countercurrent contact repeats the equilibrium stage with the two phases moving in opposite directions through "
-      + "a sequence of stages, so that the vapour leaving each stage rises to a stage whose liquid is richer in the more "
+      + "a sequence of stages, so that the vapor leaving each stage rises to a stage whose liquid is richer in the more "
       + "volatile component than the liquid it left, and is enriched again there.  The separation factors multiply from stage to stage.  At total reflux, with no "
       + "product drawn, N stages return a separation factor that is the power N of the relative volatility; the "
       + "minimum number of stages for a specification is therefore the logarithm of the wanted separation factor divided "
@@ -197,11 +197,11 @@ export const PRINCIPLE_STEPS: readonly LessonStep[] = [
 export interface PrincipleVariant { id: string; question: string; answer: string; chapters: readonly import("./registry.js").MethodToolId[]; where: string }
 
 export const PRINCIPLE_VARIANTS: readonly PrincipleVariant[] = [
-  { id: "column-system", question: "Energy as the agent, a vapour and a liquid in a column",
+  { id: "column-system", question: "Energy as the agent, a vapor and a liquid in a column",
     answer: "The column as a system: the feed, two products, the reflux and the two duties, and the balances that hold for every variant of it.",
     chapters: ["column-system"], where: "" },
   { id: "flash", question: "One stage, and how its cut is chosen",
-    answer: "The flash as an operating line and a Rachford-Rice equation: the temperature or the vapour fraction chooses the cut.",
+    answer: "The flash as an operating line and a Rachford-Rice equation: the temperature or the vapor fraction chooses the cut.",
     chapters: ["flash-operating-line"], where: "" },
   { id: "shortcut", question: "Stages and reflux from a specification",
     answer: "The shortcut design in closed form: the minimum stages, the minimum reflux and the stage count.",
@@ -223,8 +223,8 @@ export const PRINCIPLE_VARIANTS: readonly PrincipleVariant[] = [
 export const PRINCIPLE_LIMITS: readonly { id: string; title: string; body: string }[] = [
   {
     id: "ideal-mixture",
-    title: "An ideal liquid mixture and an ideal vapour",
-    body: "The K-values of the three runs are those of an ideal liquid mixture and an ideal vapour, as the case "
+    title: "An ideal liquid mixture and an ideal vapor",
+    body: "The K-values of the three runs are those of an ideal liquid mixture and an ideal vapor, as the case "
       + "declares them; a mixture with an {@azeotrope|azeotrope} or a pair of liquid phases has a separation factor that passes "
       + "through one inside the range, and the shortcut design of the chapter is not valid for it.",
   },
@@ -237,9 +237,9 @@ export const PRINCIPLE_LIMITS: readonly { id: string; title: string; body: strin
   },
   {
     id: "feed-state",
-    title: "A feed that is partly vapour",
+    title: "A feed that is partly vapor",
     body: "At the chosen temperature the feed is already two-phase, and the three separators receive it that way.  The "
-      + "shortcut design reports the feed's own vapour fraction; the energy report of that unit is raised as an alert "
+      + "shortcut design reports the feed's own vapor fraction; the energy report of that unit is raised as an alert "
       + "by the engine and is not read by the page.",
   },
   {
@@ -278,7 +278,7 @@ export const PRINCIPLE_PROBLEMS: readonly PrincipleProblem[] = [
   },
   {
     n: 3, title: "One stage",
-    statement: `A liquid of ${Q.stage.x * 100} mol % of the more volatile component is brought to equilibrium with its vapour in one stage, and the relative volatility is ${Q.stage.alpha}.  `
-      + "Calculate the vapour composition, and the separation factor of the stage; then calculate the composition of the vapour that leaves a second stage fed with that vapour condensed, and say what repeating the stage does to the separation factor.",
+    statement: `A liquid of ${Q.stage.x * 100} mol % of the more volatile component is brought to equilibrium with its vapor in one stage, and the relative volatility is ${Q.stage.alpha}.  `
+      + "Calculate the vapor composition, and the separation factor of the stage; then calculate the composition of the vapor that leaves a second stage fed with that vapor condensed, and say what repeating the stage does to the separation factor.",
   },
 ];

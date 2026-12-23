@@ -182,7 +182,7 @@ export function jumpWithReturn(from: HTMLElement | null, tool: MethodToolId, key
 
 // ---- The link and the card -------------------------------------------------
 
-const isIsolatedPage = (): boolean => {
+export const isIsolatedPage = (): boolean => {
   if (typeof window === "undefined") return false;
   try {
     return new URLSearchParams(window.location.search).has("key") || window.self !== window.top;

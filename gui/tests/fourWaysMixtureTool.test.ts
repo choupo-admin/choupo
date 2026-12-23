@@ -95,7 +95,7 @@ describe("the handbook form", () => {
 
   it("one section per quantity or method, each titled by it", () => {
     expect(FOUR_WAYS_STEPS.map((s) => s.title)).toEqual([
-      "Bubble temperature and vapour composition at fixed pressure",
+      "Bubble temperature and vapor composition at fixed pressure",
       "Thermodynamic consistency of the measured data",
       "Ideal solution", "Wilson record of the case", "NRTL record of the pair", "UNIFAC on the pair", "COSMO-SAC and the profiles of the public tree", "PC-SAFT",
       "Azeotrope of the pair seen by four models", "Average absolute deviation", "Selection of a model",

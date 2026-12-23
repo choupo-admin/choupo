@@ -80,7 +80,7 @@ export const UTILITIES_CITES: Readonly<Record<string, UtilitiesCite>> = {
 /** The opening paragraph: the chapter's summary. */
 export const UTILITIES_OPENING = "A utility is a stream generated on the site or bought to add heat to a "
   + "process or to remove heat from it: steam at several pressures, hot oil or molten salt, fired heat, "
-  + "cooling water or air, chilled water, brine and evaporating refrigerants.  Each is characterised by "
+  + "cooling water or air, chilled water, brine and evaporating refrigerants.  Each is characterized by "
   + "the temperature at which it supplies or receives heat, and a duty at the temperature \\(T\\) can be "
   + "served only by a level at least \\(\\Delta T_\\mathrm{min}\\) hotter (heating) or colder (cooling).  "
   + "The thermodynamic worth of heat at \\(T\\) against surroundings at \\(T_0\\) is the Carnot factor "
@@ -159,7 +159,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "{@saturation|saturation temperature} of water at the header pressure.  At a pressure set with a control the page reads it from the "
       + "engine's recorded saturation line: rows of the steam tables written by a recorded run of "
       + "tutorials/props/steam/steam05_rigid_tank_isochore, with the value between two adjacent rows taken linear in the "
-      + "logarithm of the {@vapour-pressure|vapour pressure} against the reciprocal temperature.  The engine's water record "
+      + "logarithm of the {@vapour-pressure|vapor pressure} against the reciprocal temperature.  The engine's water record "
       + "(data/standards/components/water.dat: the Wagner form of IAPWS SR1-86, reduced by 647.096 K "
       + "and 22.064 MPa) is valid from the {@triple-point|triple point}, 273.16 K, to the {@critical-point|critical point}.  The "
       + "catalogue's three steam records carry their temperatures as typed values: steamLP 2.5 bar and "
@@ -229,7 +229,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Refrigeration: work per unit of cold",
-    body: "A vapour-compression refrigerator evaporates its fluid at \\(T_\\mathrm{evap}\\), a few "
+    body: "A vapor-compression refrigerator evaporates its fluid at \\(T_\\mathrm{evap}\\), a few "
       + "kelvin below the cold it serves, and condenses it at \\(T_\\mathrm{cond}\\), above the "
       + "temperature of its heat sink, cooling water or air.  A reversible machine between those two "
       + "temperatures removes \\(T_\\mathrm{evap}/(T_\\mathrm{cond} - T_\\mathrm{evap})\\) units of heat "
@@ -259,7 +259,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Refrigerants and their temperature ranges",
-    body: "The working range of a {@refrigerant|refrigerant} in a {@vapour-compression-cycle|vapour-compression cycle} is bounded by two of its "
+    body: "The working range of a {@refrigerant|refrigerant} in a {@vapour-compression-cycle|vapor-compression cycle} is bounded by two of its "
       + "constants.  (a) Lower bound.  An evaporator kept at or above atmospheric pressure, so that air "
       + "cannot leak into the circuit, is no colder than the normal boiling point \\(T_\\mathrm{b}\\); "
       + "evaporation under vacuum goes lower at the price of that risk and of a larger suction volume.  "
@@ -353,10 +353,10 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
       + "\\(1 - T_\\mathrm{sink}/T_\\mathrm{steam}\\), and real cycles stay well below the bound.  The "
       + "bound rises with the temperature at which heat is added, and raising that temperature means "
       + "raising the pressure.  Water has a critical point, 647.096 K and 22.064 MPa (IAPWS), above "
-      + "which liquid and vapour are not distinct.  A boiler above that pressure is supercritical: the "
+      + "which liquid and vapor are not distinct.  A boiler above that pressure is supercritical: the "
       + "water does not boil, and the drum in which dissolved solids concentrate and from which a "
       + "blowdown removes them is absent, so the {@purity|purity} must be reached before the water enters.  In any "
-      + "boiler the feedwater is demineralised, deaerated and chemically conditioned, because "
+      + "boiler the feedwater is demineralized, deaerated and chemically conditioned, because "
       + "dissolved solids deposit on the heated tubes, which then overheat; silica and salts are "
       + "carried over with the steam to the turbine; and dissolved oxygen and carbon dioxide corrode "
       + "the metal.  A subcritical drum boiler removes the concentrated water by a small continuous "
@@ -375,30 +375,30 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
     title: "Boiling and its absence: water below and above the critical pressure",
     body: "The engine's reference equation of water (IAPWS-95) prices the states a boiler passes through.  At the supply "
       + "temperature of a steam record it gives the saturation pressure and the enthalpies of the saturated liquid and "
-      + "vapour, so the {@latent-heat|latent heat} is their difference.  Along the {@saturation|saturation} line toward "
+      + "vapor, so the {@latent-heat|latent heat} is their difference.  Along the {@saturation|saturation} line toward "
       + "the {@critical-point|critical point} the latent heat shrinks and the densities of the two phases approach each "
       + "other, until the two are one.  On a subcritical isobar the heated water boils: the density drops between the "
-      + "liquid state and the vapour state by a large factor at one temperature.  On a supercritical isobar the density "
+      + "liquid state and the vapor state by a large factor at one temperature.  On a supercritical isobar the density "
       + "and the heat capacity vary continuously with the temperature, the heat capacity passes through a maximum near "
-      + "the temperature at which the water crosses from liquid-like to vapour-like, and no state is two-phase.  The "
+      + "the temperature at which the water crosses from liquid-like to vapor-like, and no state is two-phase.  The "
       + "supercritical boiler passes the water through as one phase, which is why the purity of the "
       + "feedwater matters before the water enters.  Example 11 prints the rows.",
     formula: String.raw`\Delta h_\mathrm{vap} = h_\mathrm{V} - h_\mathrm{L}, \qquad \Delta h_\mathrm{vap} \to 0 \ \text{and}\ \rho_\mathrm{L} - \rho_\mathrm{V} \to 0 \ \text{as}\ T \to T_\mathrm{crit}`,
     where: [
-      { sym: "\\Delta h_\\mathrm{vap}", means: "The specific latent heat of vaporisation at the saturation temperature, from the engine's two enthalpies.", unit: "J/kg" },
-      { sym: "h_\\mathrm{V}", means: "The specific enthalpy of the saturated vapour, from the engine's run.", unit: "J/kg" },
+      { sym: "\\Delta h_\\mathrm{vap}", means: "The specific latent heat of vaporization at the saturation temperature, from the engine's two enthalpies.", unit: "J/kg" },
+      { sym: "h_\\mathrm{V}", means: "The specific enthalpy of the saturated vapor, from the engine's run.", unit: "J/kg" },
       { sym: "h_\\mathrm{L}", means: "The specific enthalpy of the saturated liquid, from the engine's run.", unit: "J/kg" },
       { sym: "\\rho_\\mathrm{L}", means: "The density of the saturated liquid.", unit: "kg/m3" },
-      { sym: "\\rho_\\mathrm{V}", means: "The density of the saturated vapour.", unit: "kg/m3" },
+      { sym: "\\rho_\\mathrm{V}", means: "The density of the saturated vapor.", unit: "kg/m3" },
       { sym: "T_\\mathrm{crit}", means: "The critical temperature of water, where the two phases become one.", unit: "K" },
     ],
   },
   {
     n: 12,
     title: "The pH of pure water",
-    body: "Ultrapure water is water with almost nothing dissolved, and its {@ph|pH} is set by the ionisation of water itself.  "
+    body: "Ultrapure water is water with almost nothing dissolved, and its {@ph|pH} is set by the ionization of water itself.  "
       + "The engine solves the pH of pure water from {@electroneutrality|electroneutrality}: the hydrogen-ion and "
-      + "hydroxide-ion {@molality|molalities} are equal, and the ionisation constant of water at the temperature fixes their "
+      + "hydroxide-ion {@molality|molalities} are equal, and the ionization constant of water at the temperature fixes their "
       + "product.  The neutral pH is therefore half of pK_w, and pK_w falls as the temperature rises, so the pH of "
       + "pure water is 7 at 25 °C only.  Water open to air takes up carbon dioxide and oxygen, and the engine's "
       + "{@speciation|speciation} of air-saturated water at 25 °C gives the pH that carbonic acid alone sets and the dissolved-oxygen "
@@ -408,7 +408,7 @@ export const UTILITIES_STEPS: readonly LessonStep[] = [
     formula: String.raw`\mathrm{pH}_\mathrm{neutral} = \tfrac{1}{2}\,\mathrm{p}K_\mathrm{w}`,
     where: [
       { sym: "\\mathrm{pH}_\\mathrm{neutral}", means: "The pH of pure water, at which the H+ and OH- activities are equal.", unit: "-" },
-      { sym: "\\mathrm{p}K_\\mathrm{w}", means: "Minus the base-10 logarithm of the ionisation constant of water at the temperature.", unit: "-" },
+      { sym: "\\mathrm{p}K_\\mathrm{w}", means: "Minus the base-10 logarithm of the ionization constant of water at the temperature.", unit: "-" },
     ],
   },
 ];
@@ -454,7 +454,7 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
     id: "steam-temperature-from-pressure", steps: [3],
     q: "What fixes the temperature at which steam of a given pressure gives up its latent heat?",
     options: [
-      "The saturation temperature of water at that pressure, found from its vapour-pressure equation",
+      "The saturation temperature of water at that pressure, found from its vapor-pressure equation",
       "The temperature of the cooling water it is condensed against",
       "The ambient temperature T0",
       "The heat-transfer coefficient of the exchanger",
@@ -478,19 +478,19 @@ export const UTILITIES_QUIZ: readonly QuizQuestion[] = [
     id: "supercritical-isobar", steps: [11],
     q: "Heated at constant pressure above the critical pressure, how does the density of water change with the temperature?",
     options: [
-      "Continuously, with no state in which liquid and vapour coexist",
+      "Continuously, with no state in which liquid and vapor coexist",
       "By a jump at one temperature, where the water boils",
       "It stays constant",
       "It rises, because the heat capacity falls",
     ],
     correct: 0,
-    feedback: "Above the critical pressure the engine's rows change smoothly and none is two-phase, so no boiling occurs and no drum separates a liquid from a vapour (section Boiling and its absence).",
+    feedback: "Above the critical pressure the engine's rows change smoothly and none is two-phase, so no boiling occurs and no drum separates a liquid from a vapor (section Boiling and its absence).",
   },
   {
     id: "neutral-ph-moves", steps: [12],
     q: "At 250 °C, what is the neutral pH of pure water as the engine solves it?",
     options: [
-      "Below 7, because the ionisation constant of water grows with temperature",
+      "Below 7, because the ionization constant of water grows with temperature",
       "Exactly 7, because H+ and OH- are equal",
       "Above 7, because the water is hot",
       "Undefined above 100 °C",
@@ -545,7 +545,7 @@ export const UTILITIES_LIMITS: readonly { id: string; title: string; body: strin
     id: "chemistry-is-text",
     title: "Feedwater chemistry",
     body: "The values of the last two sections are the engine's runs on water and on pure water.  The statements on deposits, silica carry-over, corrosion by oxygen and carbon dioxide, "
-      + "demineralisation, deaeration and blowdown are general engineering knowledge written as text; "
+      + "demineralization, deaeration and blowdown are general engineering knowledge written as text; "
       + "nothing is computed and no limit value is given, since the permitted levels depend on the "
       + "boiler and on its operator's standard.  A boiler-water standard is the place to read them.",
   },

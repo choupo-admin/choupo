@@ -79,7 +79,7 @@ export const STATUS_MEANING: Record<Status, string> = {
   attributed: "a conclusion or estimate that a document states as its own; "
     + "repeated here as that document's, not as this chapter's",
   calculation: "this chapter's own arithmetic on documented figures",
-  assumption: "a teaching value or modelling choice that no document read "
+  assumption: "a teaching value or modeling choice that no document read "
     + "gives",
 };
 
@@ -174,11 +174,11 @@ export const APPRAISAL_INPUTS: readonly AppraisalInput[] = [
       + "2008, which excludes its opex (12) and financing costs (97) "
       + "(CPI-2019 p. 309): the perimeter of an unfinanced appraisal.  Other "
       + "documents state other figures with other perimeters (see the table)" },
-  { key: "firstYearUtilisation", label: "utilisation in the first year u_1",
+  { key: "firstYearUtilisation", label: "utilization in the first year u_1",
     unit: "-", min: 0, max: 1, step: 0.05, status: "assumption",
     basis: "a teaching value; in 2012 LSB wrote that nominal capacity was "
       + "expected in the second year of production (LSB-2012 p. 44)" },
-  { key: "utilisation", label: "utilisation from year 2 u", unit: "-",
+  { key: "utilisation", label: "utilization from year 2 u", unit: "-",
     min: 0, max: 1, step: 0.05, status: "assumption",
     basis: "a teaching value" },
   { key: "captive", label: "volume the captive customer buys Q_c", unit: "kt/yr",
@@ -215,7 +215,7 @@ export const APPRAISAL_INPUTS: readonly AppraisalInput[] = [
     basis: "a teaching value" },
   { key: "constructionYears", label: "planned construction N_c", unit: "yr",
     min: 1, max: 6, step: 1, status: "assumption",
-    basis: "a modelling choice on documented dates: construction to start in "
+    basis: "a modeling choice on documented dates: construction to start in "
       + "the first half of 2008 (CPI-2019 p. 303), end planned for 2010 "
       + "(CPI-2019 p. 310)" },
   { key: "delayYears", label: "delay of the start-up D", unit: "yr",
@@ -362,7 +362,7 @@ export const TORNADO_RANGES: readonly TornadoRange[] = [
     text: (v) => `${v} yr`,
     basis: "a scenario (assumption); the delay only shifts the operating "
       + "years" },
-  { key: "utilisation", label: "utilisation u", low: 0.7, high: 1.0,
+  { key: "utilisation", label: "utilization u", low: 0.7, high: 1.0,
     text: pctText, basis: "assumption" },
   { key: "usdPerEur", label: "exchange rate X", low: 1.1, high: 1.5,
     text: (v) => `${v.toFixed(2)} US$/EUR`, basis: "assumption" },
@@ -581,12 +581,12 @@ export const LOSS_METRICS: readonly LossMetric[] = [
       + "2014, by facility",
     value: "EUR 520 M", source: "CPI-2019 p. 319", status: "documented" },
   { metric: "Exposure after restructuring", kind: "an amount owed",
-    definition: "the exposure at 2015, after the revitalisation process",
+    definition: "the exposure at 2015, after the revitalization process",
     value: "EUR 351 M", source: "EY-final pp. 29, 115", status: "documented" },
   { metric: "Accumulated impairment", kind: "an accounting impairment",
-    definition: "the part of that exposure recognised in the accounts as "
-      + "impaired by 2015; an impairment is a recognised expected loss, not a "
-      + "realised one",
+    definition: "the part of that exposure recognized in the accounts as "
+      + "impaired by 2015; an impairment is a recognized expected loss, not a "
+      + "realized one",
     value: "EUR 211 M (60 %)", source: "EY-final p. 29; CPI-2019 p. 322",
     status: "documented" },
   { metric: "Gross involvement", kind: "the commission's aggregate",
@@ -597,8 +597,8 @@ export const LOSS_METRICS: readonly LossMetric[] = [
     definition: "the parliamentary inquiry commission's own estimate of the "
       + "losses on the bank's whole involvement in the project",
     value: "at least EUR 400 M", source: "CPI-2019 p. 323", status: "attributed" },
-  { metric: "Result on the LSB shareholding", kind: "realised loss plus impairment",
-    definition: "on the bank's shares in LSB to 2015: realised losses of EUR "
+  { metric: "Result on the LSB shareholding", kind: "realized loss plus impairment",
+    definition: "on the bank's shares in LSB to 2015: realized losses of EUR "
       + "78.5 M plus an impairment of EUR 52.8 M; credit impairments not included",
     value: "-EUR 131.4 M", source: "EY-final p. 189", status: "documented" },
   { metric: "Price of the plant's assets", kind: "an asset price",
@@ -624,9 +624,9 @@ const TIMELINE_ROWS: readonly Omit<TimelineRow, "status">[] = [
   { when: "Oct 2006", period: "decision", event: "The plant company is "
       + "constituted (18 ha, Sines petrochemical area)", source: "CPI-2019 p. 287" },
   { when: "Jan 2008", period: "decision", event: "A project-finance offer is "
-      + "approved, conditional on favourable market conditions, internal credit "
+      + "approved, conditional on favorable market conditions, internal credit "
       + "approvals and technical, legal and audit due diligence; the risk "
-      + "department's opinion on a first bridge loan is unfavourable (18 Jan), "
+      + "department's opinion on a first bridge loan is unfavorable (18 Jan), "
       + "then conditional, with conditions (29 Jan)",
     source: "CPI-2019 pp. 301-304" },
   { when: "Nov 2008", period: "decision", event: "The project-finance "
@@ -639,7 +639,7 @@ const TIMELINE_ROWS: readonly Omit<TimelineRow, "status">[] = [
     source: "CPI-2019 pp. 316-317, 322" },
   { when: "Jan 2010", period: "construction", event: "Facility agreement signed "
       + "(22 Jan); project-finance facilities of EUR 381 M approved (28 Jan); "
-      + "the planned syndicate did not materialise",
+      + "the planned syndicate did not materialize",
     source: "CPI-2019 pp. 309, 317-318" },
   { when: "Aug-Sep 2010", period: "construction", event: "Supply contract: LSB "
       + "to buy an annual quantity, set by written offer, of up to 450 kt/yr at "
@@ -667,7 +667,7 @@ const TIMELINE_ROWS: readonly Omit<TimelineRow, "status">[] = [
   { when: "2014", period: "operation", event: "EUR 50 M of receivables on LSB "
       + "for PTA sold and not paid", source: "CPI-2019 p. 321" },
   { when: "4 Aug 2014", period: "operation", event: "The plant company enters "
-      + "a special revitalisation process (PER); EUR 520 M of the bank group's "
+      + "a special revitalization process (PER); EUR 520 M of the bank group's "
       + "exposure is submitted to it", source: "LSB-2014 p. 13; CPI-2019 p. 319" },
   { when: "2015", period: "operation", event: "The PER's refinancing agreement "
       + "is approved by the court; exposure EUR 351 M, of which EUR 211 M impaired",

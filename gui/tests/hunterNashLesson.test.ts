@@ -60,7 +60,7 @@ describe("the extraction chapter: one section per quantity or method", () => {
     //  Equal activities and the balance; the Gibbs minimisation and the
     //  Newton finish are named with their files.
     expect(step(3).formula).toContain(String.raw`x_i^{\alpha}\,\gamma_i^{\alpha} = x_i^{\beta}\,\gamma_i^{\beta}`);
-    expect(prose(step(3).note!)).toContain("minimising the Gibbs energy of mixing");
+    expect(prose(step(3).note!)).toContain("minimizing the Gibbs energy of mixing");
     expect(prose(step(3).note!)).toContain("LiquidLiquidSplit.H");
     expect(prose(step(3).note!)).toContain("PropertyScanTernary.cpp");
     expect(prose(step(3).note!)).toContain("the page joins no curve through them");

@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 171,
+      "chapterCount": 177,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -27,6 +27,12 @@
           "label": "Run log",
           "why": "Header, unit traces, verdicts and exit codes of an engine run.",
           "href": "/app/?workspace=methods&tool=run-log"
+        },
+        {
+          "tool": "useful-model",
+          "label": "Useful models",
+          "why": "One decision answered by a law, a correlation and a rule of thumb, and which refinement changes it.",
+          "href": "/app/?workspace=methods&tool=useful-model"
         },
         {
           "tool": "logic-and-measurement",
@@ -133,7 +139,7 @@
         {
           "tool": "phases-in-contact",
           "label": "Phases in contact",
-          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "why": "What a liquid and a vapor in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
           "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
@@ -151,7 +157,7 @@
         {
           "tool": "mixture-equilibrium",
           "label": "System",
-          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "why": "A liquid mixture in contact with its vapor: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
           "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
@@ -241,7 +247,7 @@
         {
           "tool": "claus-gibbs",
           "label": "Claus furnace",
-          "why": "Gibbs minimisation of a Claus furnace and boiler, run live.",
+          "why": "Gibbs minimization of a Claus furnace and boiler, run live.",
           "href": "/app/?workspace=methods&tool=claus-gibbs"
         },
         {
@@ -529,7 +535,7 @@
         {
           "tool": "steam-distillation",
           "label": "Steam",
-          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs.",
           "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
@@ -649,7 +655,7 @@
         {
           "tool": "drying-balance",
           "label": "Balances",
-          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination.",
+          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapor destination.",
           "href": "/app/?workspace=methods&tool=drying-balance"
         },
         {
@@ -677,6 +683,12 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
+          "tool": "freeze-drying",
+          "label": "Freeze drying",
+          "why": "Who removes the water of a freeze dryer: ice at two temperatures, a choked duct, and the air in the way.",
+          "href": "/app/?workspace=methods&tool=freeze-drying"
+        },
+        {
           "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
@@ -685,7 +697,7 @@
         {
           "tool": "membrane-separation",
           "label": "Separator",
-          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation.",
+          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarization.",
           "href": "/app/?workspace=methods&tool=membrane-separation"
         },
         {
@@ -702,15 +714,39 @@
         },
         {
           "tool": "fluidised-beds",
-          "label": "Fluidised bed",
-          "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
+          "label": "Fluidized bed",
+          "why": "Minimum fluidization, regimes, bubbles and gas bypass of a fluidized bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
+        },
+        {
+          "tool": "solid-liquid-separation",
+          "label": "Settling and centrifuging",
+          "why": "Settling velocity, thickener area, cut size and Sigma of a centrifuge, and the hydrocyclone.",
+          "href": "/app/?workspace=methods&tool=solid-liquid-separation"
         },
         {
           "tool": "filter-press-cycle",
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
+          "tool": "cyclones",
+          "label": "Cyclones",
+          "why": "Cut size, grade efficiency, pressure drop and fan power of a cyclone, and when several small ones or a filter do better.",
+          "href": "/app/?workspace=methods&tool=cyclones"
+        },
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
+        },
+        {
+          "tool": "particle-size-milling",
+          "label": "Milling and screening",
+          "why": "Size distributions, breakage in a mill, the partition curve of a screen and the closed grinding circuit.",
+          "href": "/app/?workspace=methods&tool=particle-size-milling"
         },
         {
           "tool": "product-to-investment",
@@ -751,7 +787,7 @@
         {
           "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
-          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapor-recompression heat pump takes out.",
           "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         },
         {
@@ -937,7 +973,7 @@
         {
           "tool": "property-data-sources",
           "label": "Sources",
-          "why": "Where property data come from, their licences, and a held-out fit.",
+          "why": "Where property data come from, their licenses, and a held-out fit.",
           "href": "/app/?workspace=methods&tool=property-data-sources"
         },
         {
@@ -967,7 +1003,7 @@
         {
           "tool": "linear-algebra-without-pain",
           "label": "Linear algebra",
-          "why": "LU factorisation, pivoting, conditioning, block structure and definiteness.",
+          "why": "LU factorization, pivoting, conditioning, block structure and definiteness.",
           "href": "/app/?workspace=methods&tool=linear-algebra-without-pain"
         },
         {
@@ -996,20 +1032,20 @@
         },
         {
           "tool": "active-set-qp",
-          "label": "Quadratic programme",
-          "why": "The working set of a constrained quadratic programme, and its multipliers.",
+          "label": "Quadratic program",
+          "why": "The working set of a constrained quadratic program, and its multipliers.",
           "href": "/app/?workspace=methods&tool=active-set-qp"
         },
         {
           "tool": "quasi-newton",
           "label": "Quasi-Newton",
-          "why": "How an optimiser learns curvature from its steps",
+          "why": "How an optimizer learns curvature from its steps",
           "href": "/app/?workspace=methods&tool=quasi-newton"
         },
         {
           "tool": "optimizers",
-          "label": "Optimisation",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables.",
+          "label": "Optimization",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, with shadow prices and integer variables.",
           "href": "/app/?workspace=methods&tool=optimizers"
         },
         {
@@ -1039,7 +1075,7 @@
         {
           "tool": "open-molecular-tools",
           "label": "Open molecular tools",
-          "why": "Open programs that compute properties from molecular structure, with licences.",
+          "why": "Open programs that compute properties from molecular structure, with licenses.",
           "href": "/app/?workspace=methods&tool=open-molecular-tools"
         }
       ],
@@ -1054,12 +1090,12 @@
         "how-choupo-works"
       ],
       "line": "The case a run reads, the log it writes and what the result is worth: the pages to open first.",
-      "intro": "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Three chapters to read before any other, in the order a first run uses them: the assembly of a case from its dictionaries, the run log, and what the verdicts of a run prove and what the numbers only assume.",
+      "intro": "The case a student runs is a folder of plain dictionaries; the run log is what the engine says about it.  Four chapters to read before any other: the assembly of a case from its dictionaries, the run log, what makes a model useful to a decision, and what the verdicts of a run prove and what the numbers only assume.",
       "entry": "case-assembly",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 3,
+      "chapterCount": 4,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -1072,6 +1108,12 @@
           "label": "Run log",
           "why": "Header, unit traces, verdicts and exit codes of an engine run.",
           "href": "/app/?workspace=methods&tool=run-log"
+        },
+        {
+          "tool": "useful-model",
+          "label": "Useful models",
+          "why": "One decision answered by a law, a correlation and a rule of thumb, and which refinement changes it.",
+          "href": "/app/?workspace=methods&tool=useful-model"
         },
         {
           "tool": "logic-and-measurement",
@@ -1310,7 +1352,7 @@
         {
           "tool": "phases-in-contact",
           "label": "Phases in contact",
-          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "why": "What a liquid and a vapor in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
           "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
@@ -1328,7 +1370,7 @@
         {
           "tool": "mixture-equilibrium",
           "label": "System",
-          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "why": "A liquid mixture in contact with its vapor: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
           "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
@@ -1418,7 +1460,7 @@
         {
           "tool": "claus-gibbs",
           "label": "Claus furnace",
-          "why": "Gibbs minimisation of a Claus furnace and boiler, run live.",
+          "why": "Gibbs minimization of a Claus furnace and boiler, run live.",
           "href": "/app/?workspace=methods&tool=claus-gibbs"
         },
         {
@@ -1634,7 +1676,7 @@
         {
           "tool": "phases-in-contact",
           "label": "Phases in contact",
-          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "why": "What a liquid and a vapor in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
           "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
@@ -1652,7 +1694,7 @@
         {
           "tool": "mixture-equilibrium",
           "label": "System",
-          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "why": "A liquid mixture in contact with its vapor: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
           "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
@@ -1765,7 +1807,7 @@
         {
           "tool": "phases-in-contact",
           "label": "Phases in contact",
-          "why": "What a liquid and a vapour in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
+          "why": "What a liquid and a vapor in contact share, the phase rule, partial pressure and the K-value, and the first bubble and the last drop of an ideal binary with the tie line between them.",
           "href": "/app/?workspace=methods&tool=phases-in-contact"
         },
         {
@@ -1807,7 +1849,7 @@
         "mixtures"
       ],
       "line": null,
-      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapour, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
+      "intro": "Eight chapters in a handbook's order: a liquid mixture and its vapor, liquid-mixture models by the information each requires, the local-composition equations, UNIFAC, COSMO-SAC, the choice of a solvent, the regression of a pair on measured data, and the validity of a fitted model.",
       "entry": "mixture-equilibrium",
       "sequence": false,
       "lookup": false,
@@ -1817,7 +1859,7 @@
         {
           "tool": "mixture-equilibrium",
           "label": "System",
-          "why": "A liquid mixture in contact with its vapour: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
+          "why": "A liquid mixture in contact with its vapor: equal fugacities, gamma-phi and phi-phi, modified Raoult, the activity coefficient and the map of the models.",
           "href": "/app/?workspace=methods&tool=mixture-equilibrium"
         },
         {
@@ -1873,7 +1915,7 @@
       "seeAlso": [
         {
           "tool": "open-molecular-tools",
-          "why": "Open programs that compute properties from molecular structure, with licences."
+          "why": "Open programs that compute properties from molecular structure, with licenses."
         }
       ]
     },
@@ -1932,7 +1974,7 @@
         {
           "tool": "claus-gibbs",
           "label": "Claus furnace",
-          "why": "Gibbs minimisation of a Claus furnace and boiler, run live.",
+          "why": "Gibbs minimization of a Claus furnace and boiler, run live.",
           "href": "/app/?workspace=methods&tool=claus-gibbs"
         },
         {
@@ -2488,7 +2530,7 @@
       "seeAlso": [
         {
           "tool": "fluidised-beds",
-          "why": "Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass."
+          "why": "Minimum fluidization, Geldart groups, regimes, bubbles and gas bypass."
         }
       ]
     },
@@ -2536,7 +2578,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 53,
+      "chapterCount": 58,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -2673,7 +2715,7 @@
         {
           "tool": "steam-distillation",
           "label": "Steam",
-          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs.",
           "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
@@ -2793,7 +2835,7 @@
         {
           "tool": "drying-balance",
           "label": "Balances",
-          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination.",
+          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapor destination.",
           "href": "/app/?workspace=methods&tool=drying-balance"
         },
         {
@@ -2821,6 +2863,12 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
+          "tool": "freeze-drying",
+          "label": "Freeze drying",
+          "why": "Who removes the water of a freeze dryer: ice at two temperatures, a choked duct, and the air in the way.",
+          "href": "/app/?workspace=methods&tool=freeze-drying"
+        },
+        {
           "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
@@ -2829,7 +2877,7 @@
         {
           "tool": "membrane-separation",
           "label": "Separator",
-          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation.",
+          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarization.",
           "href": "/app/?workspace=methods&tool=membrane-separation"
         },
         {
@@ -2846,15 +2894,39 @@
         },
         {
           "tool": "fluidised-beds",
-          "label": "Fluidised bed",
-          "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
+          "label": "Fluidized bed",
+          "why": "Minimum fluidization, regimes, bubbles and gas bypass of a fluidized bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
+        },
+        {
+          "tool": "solid-liquid-separation",
+          "label": "Settling and centrifuging",
+          "why": "Settling velocity, thickener area, cut size and Sigma of a centrifuge, and the hydrocyclone.",
+          "href": "/app/?workspace=methods&tool=solid-liquid-separation"
         },
         {
           "tool": "filter-press-cycle",
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
+          "tool": "cyclones",
+          "label": "Cyclones",
+          "why": "Cut size, grade efficiency, pressure drop and fan power of a cyclone, and when several small ones or a filter do better.",
+          "href": "/app/?workspace=methods&tool=cyclones"
+        },
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
+        },
+        {
+          "tool": "particle-size-milling",
+          "label": "Milling and screening",
+          "why": "Size distributions, breakage in a mill, the partition curve of a screen and the closed grinding circuit.",
+          "href": "/app/?workspace=methods&tool=particle-size-milling"
         }
       ],
       "toWrite": [],
@@ -3023,7 +3095,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 39,
+      "chapterCount": 40,
       "chapters": [
         {
           "tool": "column-system",
@@ -3088,7 +3160,7 @@
         {
           "tool": "steam-distillation",
           "label": "Steam",
-          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs.",
           "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
@@ -3208,7 +3280,7 @@
         {
           "tool": "drying-balance",
           "label": "Balances",
-          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination.",
+          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapor destination.",
           "href": "/app/?workspace=methods&tool=drying-balance"
         },
         {
@@ -3236,6 +3308,12 @@
           "href": "/app/?workspace=methods&tool=dryer-selection"
         },
         {
+          "tool": "freeze-drying",
+          "label": "Freeze drying",
+          "why": "Who removes the water of a freeze dryer: ice at two temperatures, a choked duct, and the air in the way.",
+          "href": "/app/?workspace=methods&tool=freeze-drying"
+        },
+        {
           "tool": "dryer-diagnosis",
           "label": "Diagnosis",
           "why": "Which limit holds a dryer above its specification.",
@@ -3244,7 +3322,7 @@
         {
           "tool": "membrane-separation",
           "label": "Separator",
-          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation.",
+          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarization.",
           "href": "/app/?workspace=methods&tool=membrane-separation"
         },
         {
@@ -3343,7 +3421,7 @@
         {
           "tool": "steam-distillation",
           "label": "Steam",
-          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapour pressures add up, and the steam that costs.",
+          "why": "The batch still with a second liquid: water and an immiscible organic boil where their vapor pressures add up, and the steam that costs.",
           "href": "/app/?workspace=methods&tool=steam-distillation"
         },
         {
@@ -3542,17 +3620,17 @@
         "drying"
       ],
       "line": null,
-      "intro": "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapour goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
+      "intro": "The water a wet solid gives up and the heat that takes; the two choices that fix a dryer, how the heat reaches the solid and where the vapor goes; then, for drying into a gas, the chart of the humid gas, the moisture a solid holds in equilibrium with it, the drying curve of a batch, the selection of a dryer, and the diagnosis of one that underperforms.",
       "entry": "drying-balance",
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 6,
+      "chapterCount": 7,
       "chapters": [
         {
           "tool": "drying-balance",
           "label": "Balances",
-          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapour destination.",
+          "why": "Water to remove, the heat it takes, and the two choices that fix a dryer: heat supply and vapor destination.",
           "href": "/app/?workspace=methods&tool=drying-balance"
         },
         {
@@ -3578,6 +3656,12 @@
           "label": "Selection",
           "why": "Dryer types for a feed, by the handbooks' rules.",
           "href": "/app/?workspace=methods&tool=dryer-selection"
+        },
+        {
+          "tool": "freeze-drying",
+          "label": "Freeze drying",
+          "why": "Who removes the water of a freeze dryer: ice at two temperatures, a choked duct, and the air in the way.",
+          "href": "/app/?workspace=methods&tool=freeze-drying"
         },
         {
           "tool": "dryer-diagnosis",
@@ -3614,7 +3698,7 @@
         {
           "tool": "membrane-separation",
           "label": "Separator",
-          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarisation.",
+          "why": "One feed split in two by a selective barrier: balances, recovery, rejection, driving force and flux of every variant, and concentration polarization.",
           "href": "/app/?workspace=methods&tool=membrane-separation"
         },
         {
@@ -3671,19 +3755,43 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 2,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "fluidised-beds",
-          "label": "Fluidised bed",
-          "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
+          "label": "Fluidized bed",
+          "why": "Minimum fluidization, regimes, bubbles and gas bypass of a fluidized bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
+        },
+        {
+          "tool": "solid-liquid-separation",
+          "label": "Settling and centrifuging",
+          "why": "Settling velocity, thickener area, cut size and Sigma of a centrifuge, and the hydrocyclone.",
+          "href": "/app/?workspace=methods&tool=solid-liquid-separation"
         },
         {
           "tool": "filter-press-cycle",
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
+          "tool": "cyclones",
+          "label": "Cyclones",
+          "why": "Cut size, grade efficiency, pressure drop and fan power of a cyclone, and when several small ones or a filter do better.",
+          "href": "/app/?workspace=methods&tool=cyclones"
+        },
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
+        },
+        {
+          "tool": "particle-size-milling",
+          "label": "Milling and screening",
+          "why": "Size distributions, breakage in a mill, the partition curve of a screen and the closed grinding circuit.",
+          "href": "/app/?workspace=methods&tool=particle-size-milling"
         }
       ],
       "toWrite": [],
@@ -3708,8 +3816,8 @@
       "chapters": [
         {
           "tool": "fluidised-beds",
-          "label": "Fluidised bed",
-          "why": "Minimum fluidisation, regimes, bubbles and gas bypass of a fluidised bed.",
+          "label": "Fluidized bed",
+          "why": "Minimum fluidization, regimes, bubbles and gas bypass of a fluidized bed.",
           "href": "/app/?workspace=methods&tool=fluidised-beds"
         }
       ],
@@ -3726,6 +3834,39 @@
         "solid-liquid-separation"
       ],
       "line": null,
+      "intro": "Two ways to take a solid out of a liquid: by the difference of density, in thickeners, centrifuges and hydrocyclones, and by a cloth that holds the solid back, in a filter press worked in cycles.",
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 2,
+      "chapters": [
+        {
+          "tool": "solid-liquid-separation",
+          "label": "Settling and centrifuging",
+          "why": "Settling velocity, thickener area, cut size and Sigma of a centrifuge, and the hydrocyclone.",
+          "href": "/app/?workspace=methods&tool=solid-liquid-separation"
+        },
+        {
+          "tool": "filter-press-cycle",
+          "label": "Filter press",
+          "why": "Best volume per cycle of a filter press and its flat maximum.",
+          "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        }
+      ],
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "gas-solid-separation",
+      "title": "Dust and gas",
+      "path": [
+        "edutools",
+        "unit-operations",
+        "solids-operations",
+        "gas-solid-separation"
+      ],
+      "line": null,
       "intro": null,
       "entry": null,
       "sequence": false,
@@ -3734,10 +3875,64 @@
       "chapterCount": 1,
       "chapters": [
         {
-          "tool": "filter-press-cycle",
-          "label": "Filter press",
-          "why": "Best volume per cycle of a filter press and its flat maximum.",
-          "href": "/app/?workspace=methods&tool=filter-press-cycle"
+          "tool": "cyclones",
+          "label": "Cyclones",
+          "why": "Cut size, grade efficiency, pressure drop and fan power of a cyclone, and when several small ones or a filter do better.",
+          "href": "/app/?workspace=methods&tool=cyclones"
+        }
+      ],
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "crystals-from-solution",
+      "title": "Crystals from solution",
+      "path": [
+        "edutools",
+        "unit-operations",
+        "solids-operations",
+        "crystals-from-solution"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "crystallization",
+          "label": "Crystallization",
+          "why": "How much solid forms and how large its crystals are: solubility, population balance and moments.",
+          "href": "/app/?workspace=methods&tool=crystallization"
+        }
+      ],
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "size-reduction",
+      "title": "Particle size and size reduction",
+      "path": [
+        "edutools",
+        "unit-operations",
+        "solids-operations",
+        "size-reduction"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "particle-size-milling",
+          "label": "Milling and screening",
+          "why": "Size distributions, breakage in a mill, the partition curve of a screen and the closed grinding circuit.",
+          "href": "/app/?workspace=methods&tool=particle-size-milling"
         }
       ],
       "toWrite": [],
@@ -3797,7 +3992,7 @@
         {
           "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
-          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapor-recompression heat pump takes out.",
           "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         },
         {
@@ -4000,7 +4195,7 @@
         {
           "tool": "column-exergy-heat-pump",
           "label": "Heat pump on a column",
-          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapour-recompression heat pump takes out.",
+          "why": "The exergy a measured column destroys against what the steam loses before it, and what a mechanical-vapor-recompression heat pump takes out.",
           "href": "/app/?workspace=methods&tool=column-exergy-heat-pump"
         }
       ],
@@ -4667,8 +4862,8 @@
         "edutools",
         "computation-data"
       ],
-      "line": "From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.",
-      "intro": "The entry chapter on residuals, iteration and measurement, then property data, regression, solvers and optimisation.",
+      "line": "From equations and measurements to a verifiable result: property data, regression, solvers and optimization.",
+      "intro": "The entry chapter on residuals, iteration and measurement, then property data, regression, solvers and optimization.",
       "entry": "equations-to-result",
       "sequence": false,
       "lookup": false,
@@ -4690,7 +4885,7 @@
         {
           "tool": "property-data-sources",
           "label": "Sources",
-          "why": "Where property data come from, their licences, and a held-out fit.",
+          "why": "Where property data come from, their licenses, and a held-out fit.",
           "href": "/app/?workspace=methods&tool=property-data-sources"
         },
         {
@@ -4720,7 +4915,7 @@
         {
           "tool": "linear-algebra-without-pain",
           "label": "Linear algebra",
-          "why": "LU factorisation, pivoting, conditioning, block structure and definiteness.",
+          "why": "LU factorization, pivoting, conditioning, block structure and definiteness.",
           "href": "/app/?workspace=methods&tool=linear-algebra-without-pain"
         },
         {
@@ -4749,20 +4944,20 @@
         },
         {
           "tool": "active-set-qp",
-          "label": "Quadratic programme",
-          "why": "The working set of a constrained quadratic programme, and its multipliers.",
+          "label": "Quadratic program",
+          "why": "The working set of a constrained quadratic program, and its multipliers.",
           "href": "/app/?workspace=methods&tool=active-set-qp"
         },
         {
           "tool": "quasi-newton",
           "label": "Quasi-Newton",
-          "why": "How an optimiser learns curvature from its steps",
+          "why": "How an optimizer learns curvature from its steps",
           "href": "/app/?workspace=methods&tool=quasi-newton"
         },
         {
           "tool": "optimizers",
-          "label": "Optimisation",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables.",
+          "label": "Optimization",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, with shadow prices and integer variables.",
           "href": "/app/?workspace=methods&tool=optimizers"
         },
         {
@@ -4806,7 +5001,7 @@
         {
           "tool": "property-data-sources",
           "label": "Sources",
-          "why": "Where property data come from, their licences, and a held-out fit.",
+          "why": "Where property data come from, their licenses, and a held-out fit.",
           "href": "/app/?workspace=methods&tool=property-data-sources"
         },
         {
@@ -4820,7 +5015,7 @@
       "seeAlso": [
         {
           "tool": "open-molecular-tools",
-          "why": "Open programs that compute properties from molecular structure, with licences."
+          "why": "Open programs that compute properties from molecular structure, with licenses."
         }
       ]
     },
@@ -4902,7 +5097,7 @@
         {
           "tool": "linear-algebra-without-pain",
           "label": "Linear algebra",
-          "why": "LU factorisation, pivoting, conditioning, block structure and definiteness.",
+          "why": "LU factorization, pivoting, conditioning, block structure and definiteness.",
           "href": "/app/?workspace=methods&tool=linear-algebra-without-pain"
         },
         {
@@ -4965,14 +5160,14 @@
     },
     {
       "id": "optimisation",
-      "title": "Optimisation",
+      "title": "Optimization",
       "path": [
         "edutools",
         "computation-data",
         "optimisation"
       ],
       "line": null,
-      "intro": "Constrained optimisation from the quadratic programme and the quasi-Newton step to the interior-point method, and the optimisation of a flowsheet.",
+      "intro": "Constrained optimization from the quadratic program and the quasi-Newton step to the interior-point method, and the optimization of a flowsheet.",
       "entry": null,
       "sequence": false,
       "lookup": false,
@@ -4981,20 +5176,20 @@
       "chapters": [
         {
           "tool": "active-set-qp",
-          "label": "Quadratic programme",
-          "why": "The working set of a constrained quadratic programme, and its multipliers.",
+          "label": "Quadratic program",
+          "why": "The working set of a constrained quadratic program, and its multipliers.",
           "href": "/app/?workspace=methods&tool=active-set-qp"
         },
         {
           "tool": "quasi-newton",
           "label": "Quasi-Newton",
-          "why": "How an optimiser learns curvature from its steps",
+          "why": "How an optimizer learns curvature from its steps",
           "href": "/app/?workspace=methods&tool=quasi-newton"
         },
         {
           "tool": "optimizers",
-          "label": "Optimisation",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables.",
+          "label": "Optimization",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimization, with shadow prices and integer variables.",
           "href": "/app/?workspace=methods&tool=optimizers"
         },
         {
@@ -5043,7 +5238,7 @@
         {
           "tool": "open-molecular-tools",
           "label": "Open molecular tools",
-          "why": "Open programs that compute properties from molecular structure, with licences.",
+          "why": "Open programs that compute properties from molecular structure, with licenses.",
           "href": "/app/?workspace=methods&tool=open-molecular-tools"
         }
       ],
@@ -5330,6 +5525,12 @@
       "referencedFrom": []
     },
     {
+      "id": "useful-model",
+      "home": "how-choupo-works",
+      "family": "how-choupo-works",
+      "referencedFrom": []
+    },
+    {
       "id": "logic-and-measurement",
       "home": "how-choupo-works",
       "family": "how-choupo-works",
@@ -5608,6 +5809,12 @@
       "referencedFrom": [
         "sizing-selection"
       ]
+    },
+    {
+      "id": "freeze-drying",
+      "home": "drying",
+      "family": "drying",
+      "referencedFrom": []
     },
     {
       "id": "fault-diagnosis",
@@ -6154,10 +6361,34 @@
     {
       "id": "filter-press-cycle",
       "home": "solid-liquid-separation",
-      "family": null,
+      "family": "solid-liquid-separation",
       "referencedFrom": [
         "drying"
       ]
+    },
+    {
+      "id": "crystallization",
+      "home": "crystals-from-solution",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "particle-size-milling",
+      "home": "size-reduction",
+      "family": null,
+      "referencedFrom": []
+    },
+    {
+      "id": "solid-liquid-separation",
+      "home": "solid-liquid-separation",
+      "family": "solid-liquid-separation",
+      "referencedFrom": []
+    },
+    {
+      "id": "cyclones",
+      "home": "gas-solid-separation",
+      "family": null,
+      "referencedFrom": []
     },
     {
       "id": "gas-line",

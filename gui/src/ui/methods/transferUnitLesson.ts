@@ -340,7 +340,7 @@ N_t = \frac{\ln\!\left[\dfrac{x_T/(1-x_T)}{x_B/(1-x_B)}\right]}{\ln\alpha}\quad\
       + "bed (model rateBased) does not integrate that equation: in each segment it "
       + "solves the {@component-balance|component balances} of the two bulk phases, the two film "
       + "equations, the interface equilibrium and the energy balances, with plug flow "
-      + "in both phases.  Equimolar counter-diffusion is not imposed and the vapour "
+      + "in both phases.  Equimolar counter-diffusion is not imposed and the vapor "
       + "flow changes along the bed.  After convergence it publishes, per segment, "
       + "\\(H_G\\), \\(H_L\\), \\(H_{OG}\\), the slope \\(m\\) and the flows, from which "
       + "\\(N_{OG} = \\sum \\Delta z/H_{OG}\\) follows.  The bed of Example 7 is a "

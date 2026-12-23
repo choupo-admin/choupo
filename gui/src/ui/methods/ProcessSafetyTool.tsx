@@ -136,6 +136,10 @@ function Waiting({ runs, what }: { runs: MethodRunState[]; what: string }): JSX.
   return null;
 }
 
+/** Every run has its result: only then does a panel carry the mark of a computed number. */
+const finished = (runs: readonly MethodRunState[], sweeps: readonly MethodSweepState[] = []): boolean =>
+  runs.every((r) => !r.busy && r.err === null && r.result !== null) && sweeps.every((q) => !q.busy);
+
 function SweepStatus({ s, what }: { s: MethodSweepState; what: string }): JSX.Element | null {
   const err = s.errs.find((e) => e !== null) ?? null;
   if (err) {
@@ -386,6 +390,7 @@ function useCoolingFailure(
     : " -- with the feed not stopped this is the compound scenario's maximum, "
       + "not an MTSR";
 
+  const computed = finished([bNorm, bAd, bFail, sNorm, sFail, bBub, sBub], [bubB.s, bubS.s]);
   const T_p_note = (
     <Text size="xs" c="dimmed" mt={4}>
       T_p = {f1(Tp)} K and ΔT_ad = {f2(dTad)} K, both from the engine (the
@@ -394,9 +399,9 @@ function useCoolingFailure(
   );
   const figure = (
     <Stack gap="xs" data-card="process-safety-figure">
-      <OriginMark of={["engine", "page", "assumption"]} note="the trajectories and the bubble points are the engine's runs in this browser; the adiabatic estimate and the class comparison are this chapter's arithmetic on them; T_D24 and the scenario are assumed inputs" />
+      {computed && <OriginMark of={["engine", "page", "assumption"]} note="the trajectories and the bubble points are the engine's runs in this browser; the adiabatic estimate and the class comparison are this chapter's arithmetic on them; T_D24 and the scenario are assumed inputs" />}
       <Text size="xs" c="dimmed" mt={4}>
-        Inputs: the failure instant of each reactor, the behaviour of the
+        Inputs: the failure instant of each reactor, the behavior of the
         feed at the failure, the source of the technical limit and the
         assumed T_D24.  The engine re-runs each failure and each bubble
         point; the curves are the methodology&apos;s estimate drawn from the
@@ -463,7 +468,7 @@ function useCoolingFailure(
 
   const scenarioEx = (
     <Example n={1} title="Cooling failure of the batch and the semi-batch at chosen instants">
-      <OriginMark of={["engine", "page"]} note="the engine's T_cf of each failure run beside the estimate computed from the normal-operation run" />
+      {computed && <OriginMark of={["engine", "page"]} note="the engine's T_cf of each failure run beside the estimate computed from the normal-operation run" />}
       <Box style={{ overflowX: "auto" }}>
         <Table striped withTableBorder withColumnBorders fz="xs" mt={4}>
           <Table.Thead>
@@ -510,7 +515,7 @@ function useCoolingFailure(
 
   const mttEx = (
     <Example n={2} title="Technical limit at the chosen instants">
-      <OriginMark of={["engine", "page"]} note="the bubble point at 1.013 bar of the reactor contents at each instant (choupoProps), the lowest normal boiling point of the records, and the margin to the engine's T_cf" />
+      {computed && <OriginMark of={["engine", "page"]} note="the bubble point at 1.013 bar of the reactor contents at each instant (choupoProps), the lowest normal boiling point of the records, and the margin to the engine's T_cf" />}
       <Box style={{ overflowX: "auto" }}>
         <Table striped withTableBorder withColumnBorders fz="xs" mt={4}>
           <Table.Thead>
@@ -545,7 +550,7 @@ function useCoolingFailure(
 
   const classEx = (
     <Example n={3} title="Criticality class of each scenario">
-      <OriginMark of={["engine", "page", "assumption"]} note="the ordering of T_p, the engine's T_cf, the MTT of the chosen source and the assumed T_D24" />
+      {computed && <OriginMark of={["engine", "page", "assumption"]} note="the ordering of T_p, the engine's T_cf, the MTT of the chosen source and the assumed T_D24" />}
       <Box style={{ overflowX: "auto" }}>
         <Table striped withTableBorder withColumnBorders fz="xs" mt={4}>
           <Table.Thead>
@@ -584,7 +589,7 @@ function useCoolingFailure(
 
   const batchEx = (
     <Example n={4} title="Batch: engine T_cf against the estimate">
-      <OriginMark of={["engine", "page"]} note="the engine's failure runs at t = 0 and at the chosen instant, and the estimate T_p + X_ac ΔT_ad from the normal-operation run" />
+      {computed && <OriginMark of={["engine", "page"]} note="the engine's failure runs at t = 0 and at the chosen instant, and the estimate T_p + X_ac ΔT_ad from the normal-operation run" />}
       <Box style={{ overflowX: "auto" }}>
         <Table striped withTableBorder withColumnBorders fz="xs" mt={4}>
           <Table.Thead>
@@ -621,7 +626,7 @@ function useCoolingFailure(
 
   const semiEx = (
     <Example n={5} title="Semi-batch: maximum of T_cf over the instants and peak cooling duty">
-      <OriginMark of={["engine", "page"]} note="the estimate's maximum over the run's rows, the engine's maximum over the failure runs asked for, and the engine's peak cooling-water duty" />
+      {computed && <OriginMark of={["engine", "page"]} note="the estimate's maximum over the run's rows, the engine's maximum over the failure runs asked for, and the engine's peak cooling-water duty" />}
       <Box style={{ overflowX: "auto" }}>
         <Table striped withTableBorder withColumnBorders fz="xs" mt={4}>
           <Table.Thead>
@@ -681,7 +686,7 @@ function useCoolingFailure(
 
   const instantsEx = (
     <Example n={6} title="Margin of the technical limit along the run">
-      <OriginMark of={["engine", "page", "assumption"]} note="T_cf is the engine's where that instant has been run and the estimate otherwise (said in the column); the limit is the bubble point at each instant's composition; T_D24 is assumed" />
+      {computed && <OriginMark of={["engine", "page", "assumption"]} note="T_cf is the engine's where that instant has been run and the estimate otherwise (said in the column); the limit is the bubble point at each instant's composition; T_D24 is assumed" />}
       <Text size="xs" c="dimmed">
         MTT is {mttWord}; T_cf is the engine&apos;s where it has run that
         instant, the estimate otherwise (said in the column); the class uses
@@ -844,7 +849,7 @@ function DosingVesselBench(
 
   return (
     <Example n={7} title="Whole-vessel failure in the two dosing designs">
-      <OriginMark of={["engine", "page", "assumption"]} note="the semi-batch cases run in this browser; the accumulation estimate is this chapter's" />
+      {finished([tNorm, sNorm], [s27, s28, b27.s, b28.s]) && <OriginMark of={["engine", "page", "assumption"]} note="the semi-batch cases run in this browser; the accumulation estimate is this chapter's" />}
       <Text size="sm" mt={4}>
         The cooling fails and, at the same instant, the whole vessel connected
         to the reactor empties into it.  The first design is the semi-batch
@@ -967,7 +972,7 @@ function LoopComparison({ loops }: { loops: Loops }): JSX.Element {
   ];
   return (
     <Example n={8} title="Converter, recycle and margin of the two ammonia loops">
-      <OriginMark of={["engine", "page"]} note="the two loop plants are solved in this browser (choupoSolve); the per-pass conversions and the ratios are computed here" />
+      {finished([r150, r50]) && <OriginMark of={["engine", "page"]} note="the two loop plants are solved in this browser (choupoSolve); the per-pass conversions and the ratios are computed here" />}
       <Waiting runs={[r150, r50]} what="the engine is solving both loops" />
       {bad !== undefined && (
         <Alert color="red" variant="light" title="A loop could not be read">
@@ -1036,7 +1041,7 @@ function VolumetricFlow({ loops }: { loops: Loops }): JSX.Element {
   ];
   return (
     <Example n={9} title="Volumetric flow of the converter feed at 150 and 50 bar">
-      <OriginMark of={["engine", "page"]} note="Z is the engine's at each feed's own state (choupoProps, in this browser); F Z R T / P and the ratio are computed here" />
+      {finished([run]) && <OriginMark of={["engine", "page"]} note="Z is the engine's at each feed's own state (choupoProps, in this browser); F Z R T / P and the ratio are computed here" />}
       <Waiting runs={[run]} what="the engine is evaluating Z at each converter feed" />
       <Box style={{ overflowX: "auto" }}>
         <Table striped withTableBorder withColumnBorders fz="xs" mt={6}>

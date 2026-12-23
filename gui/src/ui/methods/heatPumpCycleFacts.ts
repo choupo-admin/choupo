@@ -60,9 +60,9 @@ export const CONDENSER = { unit: "condenser", inlet: "vapourHP", outlet: "liquid
 /** The four states in the order the fluid meets them, from the condenser outlet. */
 export const STATES = [
   { n: 1, stream: "liquidHP", role: "saturated liquid leaving the condenser" },
-  { n: 2, stream: "twoPhaseLP", role: "wet vapour leaving the valve" },
-  { n: 3, stream: "vapourLP", role: "saturated vapour leaving the evaporator" },
-  { n: 4, stream: "vapourHP", role: "hot vapour leaving the compressor" },
+  { n: 2, stream: "twoPhaseLP", role: "wet vapor leaving the valve" },
+  { n: 3, stream: "vapourLP", role: "saturated vapor leaving the evaporator" },
+  { n: 4, stream: "vapourHP", role: "hot vapor leaving the compressor" },
 ] as const;
 
 /** Number formats of the chapter's cards and of the glass scene: ONE home, so a label is the card's text. */

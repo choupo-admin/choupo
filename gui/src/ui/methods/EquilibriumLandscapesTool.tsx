@@ -180,7 +180,7 @@ const COMBUSTION: LandscapeWitness = {
   id: "combustion", label: "Methane combustion",
   witness: "props/gibbs/landscape04_methane_combustion", op: "burner",
   reaction: "CH₄ + 2 O₂ → CO₂ + 2 H₂O in stoichiometric air",
-  metricLabel: "carbon fully oxidised to CO₂",
+  metricLabel: "carbon fully oxidized to CO₂",
   moreIsMoreConverted: true, logAxis: false,
   predicted: { thermicity: "exothermic",
     moles: "complete until CO₂ dissociates; the dissociation makes moles" },
@@ -564,7 +564,7 @@ export function EquilibriumLandscapesTool(): JSX.Element {
         <code>gibbsMap</code> operation at every cell of its declared T × P grid, once as declared
         and, above zero, once more with |ΔT| written into its declared{" "}
         <code>temperatureApproach</code>.  Every point is a Gibbs solve; the segments join
-        neighbours, and an unconverged cell is omitted from the curve.
+        neighbors, and an unconverged cell is omitted from the curve.
       </PanelNote>
     </>
   );
@@ -625,7 +625,7 @@ export function EquilibriumLandscapesTool(): JSX.Element {
           {busy && (
             <Group gap="sm" wrap="nowrap" align="center" mb={6}>
               <Loader size="xs" />
-              <Text size="xs" c="dimmed">one Gibbs minimisation per cell</Text>
+              <Text size="xs" c="dimmed">one Gibbs minimization per cell</Text>
             </Group>
           )}
           <LandscapeChart base={base} shifted={shifted} w={w} dT={dT} />
@@ -719,7 +719,7 @@ export function EquilibriumLandscapesTool(): JSX.Element {
             The first three are anchor KPIs of <code>tutorials/{AMMONIA.witness}</code> (the map kernel,
             ideal gas, stoichiometric N₂ + 3 H₂); the fourth is the <code>y_NH3</code> KPI of{" "}
             <code>tutorials/{SRK_CONTRAST.witness}</code>, the Gibbs reactor on the same feed under SRK.  At
-            ambient conditions the synthesis is favoured by equilibrium, and no rate law of the corpus
+            ambient conditions the synthesis is favored by equilibrium, and no rate law of the corpus
             reaches that pressure.  At converter temperature and ambient pressure the equilibrium has been
             lowered by temperature; the route table of the last section prices the same loss as a change of
             sign of ΔG° between 298.15 K and 700 K.
@@ -757,7 +757,7 @@ export function EquilibriumLandscapesTool(): JSX.Element {
   const ex5 = (
     <Example n={5} title="Displacement of the metric and the slope times the approach">
       <OriginMark of={["engine", "page"]} run={liveSel} set={["system", "approach magnitude"]}
-        arithmetic="slope = central difference of the equilibrium curve over the neighbouring grid temperatures; estimate = signed approach × slope" />
+        arithmetic="slope = central difference of the equilibrium curve over the neighboring grid temperatures; estimate = signed approach × slope" />
       {dT === 0 ? NEEDS_APPROACH : !shiftReady ? WAIT : (
         <>
           <Grid head={["P [bar]", "T [K]", "signed approach [K]", "slope [1/K]", "estimate", "engine difference"]}
@@ -827,7 +827,7 @@ export function EquilibriumLandscapesTool(): JSX.Element {
         })} />
       <Text size="xs" c="dimmed">
         Diagnostics of <code>tutorials/{FIXATION_WITNESS}</code>: every species on its declared standard
-        state (the sugar on its solid rung, water as a pure liquid by the vaporisation crossing, the gases
+        state (the sugar on its solid rung, water as a pure liquid by the vaporization crossing, the gases
         on theirs), the datum the elements at 298.15 K.  The sugar route is asked at the datum temperature
         only, because the Cp of glucose.dat is an aqueous one standing in for a crystal's, and liquid water
         is not asked at 700 K.  Exergonic means that the equilibrium permits the route; the table states

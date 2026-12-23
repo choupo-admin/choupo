@@ -624,7 +624,7 @@ export function FrontEndLoadingTool(): JSX.Element {
         <BandChart rows={decisionRows} unit="M€"
           ariaLabel="the bands of two options at every class" />
         <Text size="xs" c="dimmed" mt={4}>
-          Each bar is the band at the {corner} end.  A in blue, B in orange, each labelled at its left end.
+          Each bar is the band at the {corner} end.  A in blue, B in orange, each labeled at its left end.
         </Text>
       </Box>
       <PanTable>

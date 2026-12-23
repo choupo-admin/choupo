@@ -651,9 +651,9 @@ export function ControlValveTool(): JSX.Element {
   const card6 = (
     <Box data-cv-card="choke">
       <OriginMark of={["engine", "page", "assumption"]} run={propsEngine} set={["water temperature", "F_L", "authority a"]}
-        note="the available pressure and the downstream pressure come from the engine's line; the vapour pressure from a choupoProps run at the temperature of the control; the choking and cavitation arithmetic is the letdown chapter's; the recovery factor is a control" />
+        note="the available pressure and the downstream pressure come from the engine's line; the vapor pressure from a choupoProps run at the temperature of the control; the choking and cavitation arithmetic is the letdown chapter's; the recovery factor is a control" />
       <Box mt={8} style={KNOB_GRID}>
-        <KnobSlider knob={{ id: "Tw", label: "water temperature (only the vapour pressure follows it)", unit: "K", min: CV_WATER_T_MIN, max: CV_WATER_T_MAX, step: 1 }}
+        <KnobSlider knob={{ id: "Tw", label: "water temperature (only the vapor pressure follows it)", unit: "K", min: CV_WATER_T_MIN, max: CV_WATER_T_MAX, step: 1 }}
           value={Tw} onChange={setTw} />
         <KnobSlider knob={{ id: "FL", label: "\\(F_L\\), the valve's pressure recovery factor", min: 0.5, max: 0.99, step: 0.01 }}
           value={FL} onChange={setFL} />
@@ -663,10 +663,10 @@ export function ControlValveTool(): JSX.Element {
         the authority set the pressure the valve shares; a higher power brings the left end of the curve
         toward the choked drop.
       </Text>
-      <Box mt={8}><Waiting runs={[lineRun, propsRun]} what="the engine is evaluating the line and the water's vapour pressure" /></Box>
+      <Box mt={8}><Waiting runs={[lineRun, propsRun]} what="the engine is evaluating the line and the water's vapor pressure" /></Box>
       {chart6.length > 0 && (
         <Figure caption={<>Pressure drop across the valve against the relative flow (solid, constant-pressure
-          relation), and the choked drop for the set <i>F</i><sub>L</sub> (dashed), in bar. The vapour pressure
+          relation), and the choked drop for the set <i>F</i><sub>L</sub> (dashed), in bar. The vapor pressure
           of water at {fx(Tw, 0)} K is {fx(Psat !== undefined ? Psat / 1e3 : undefined, 2)} kPa, from the engine.</>}>
           <CurveChart series={chart6} xMax={1} yMax={yMax6} xLabel="relative flow q"
             yLabel="pressure drop [bar]" xTicks={[0, 0.25, 0.5, 0.75, 1]}

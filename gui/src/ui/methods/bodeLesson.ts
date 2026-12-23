@@ -61,7 +61,7 @@ export const BODE_STEPS: readonly LessonStep[] = [
       + "one cycle to the next, and stability makes the transient decay; an unstable system has "
       + "no steady sinusoidal response.  The output differs from the input in two quantities "
       + "only, its amplitude and its phase, and a sweep of the frequency gives two curves: the "
-      + "Bode diagram.  The engine realises the experiment directly: its `sinusoidal` signal "
+      + "Bode diagram.  The engine realizes the experiment directly: its `sinusoidal` signal "
       + "writes the drive onto a manipulated variable (src/control/signal/Signals.H:124), the "
       + "dynamic driver integrates the plant, and the `frequencyResponse {}` block fits the "
       + "outlet after a discard window (src/dynamicDriver/DynamicDriver.cpp:2110-2157).  One run "
@@ -102,7 +102,7 @@ export const BODE_STEPS: readonly LessonStep[] = [
     ],
     note: "Around an operating point and over a small swing most process units behave linearly, "
       + "and a control loop holds a plant near one operating point with small swings; the "
-      + "diagram describes that linearised behaviour.",
+      + "diagram describes that linearized behavior.",
   },
   {
     n: 2,
@@ -179,7 +179,7 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
     ],
     note: "The response depends on \\(\\omega\\) and \\(\\tau\\) only through their product, so every "
       + "first-order lag has the same curve displaced along the frequency axis by its own "
-      + "\\(\\tau\\); the amplitude ratio cannot exceed 1.  The engine realises the relation in "
+      + "\\(\\tau\\); the amplitude ratio cannot exceed 1.  The engine realizes the relation in "
       + "discrete time: the drive is held across each step, which adds a phase bias stated in "
       + "Limits.",
   },
@@ -215,7 +215,7 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
       + "curve bodily and leaves the phase unchanged.  An integrator (a level in a tank with a "
       + "pumped outlet, a batch temperature under constant heating) has a magnitude falling at "
       + "-20 dB/decade at every frequency and a constant phase of -90 degrees.  A dead time "
-      + "(a pipe run, a conveyor, an analyser cycle) has a magnitude of exactly one at every "
+      + "(a pipe run, a conveyor, an analyzer cycle) has a magnitude of exactly one at every "
       + "frequency, so that the magnitude curve does not show it, and a phase that falls "
       + "without bound.  The gain of the process is identified by the engine from a step "
       + "response and published with the dead time and the lag (src/propertyOps/ReactionCurve.H:221).  "
@@ -237,7 +237,7 @@ G(i\omega) &= \frac{1}{1 + i\omega\tau}\\[4pt]
     ],
     note: "The phase of a dead time, \\(-\\omega\\theta\\), is linear in \\(\\omega\\) and passes "
       + "-180 and -360 degrees without limit.  A loop containing a dead time is therefore "
-      + "destabilised by a sufficiently large gain, whatever the derivative action.",
+      + "destabilized by a sufficiently large gain, whatever the derivative action.",
   },
   {
     n: 6,
@@ -342,7 +342,7 @@ L(i\omega) &= G_c(i\omega)\, G_p(i\omega)\\[4pt]
       + "condition; the construction then reports whether the phase already lies below -180 "
       + "degrees at the lowest frequency drawn, in which case no margin is read.",
     where: [
-      { sym: "\\mathrm{margin}", means: "a distance from a boundary, not a statement of acceptable behaviour: a loop of 45 degrees of phase margin can still ring beyond its specification" },
+      { sym: "\\mathrm{margin}", means: "a distance from a boundary, not a statement of acceptable behavior: a loop of 45 degrees of phase margin can still ring beyond its specification" },
     ],
   },
 ];
@@ -370,7 +370,7 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "linear-only",
-    title: "Linearisation",
+    title: "Linearization",
     body: "The witness tank is linear in the tracer, which is why the fit residual of the "
       + "engine is small; the case is arranged so that the comparison is meaningful.  A real "
       + "loop is linear near an operating point and over a small swing.  Saturation, the "
@@ -390,7 +390,7 @@ export const BODE_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "no-closed-loop-run",
-    title: "Closed-loop behaviour",
+    title: "Closed-loop behavior",
     body: "The margins are read from the construction; the loop is neither closed nor "
       + "integrated here, so that the margins are not confirmed by a closed-loop run.  Choupo "
       + "runs closed loops (`choupoCtrl` and the PID; tutorials/ctrl/), and the numbers K, "

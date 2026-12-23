@@ -35,7 +35,7 @@ export const FOUR_WAYS_OPENING =
   "A liquid-mixture model supplies the activity coefficients γ_i that enter "
   + "the phase-equilibrium relation.  The models differ first in the "
   + "information each requires about the pair before it is evaluated: the "
-  + "pure-component vapour pressures alone (ideal solution), constants "
+  + "pure-component vapor pressures alone (ideal solution), constants "
   + "regressed on measurements of the pair (Wilson, NRTL), the functional "
   + "groups of the molecules (UNIFAC), the surface-charge distribution of "
   + "each molecule (COSMO-SAC), or molecular constants of each pure "
@@ -45,28 +45,28 @@ export const FOUR_WAYS_OPENING =
   + "quantity.  The chapter evaluates four of the models on ethanol and "
   + "water at 101.325 kPa with the engine, against twelve measured points, "
   + "and reports for each the average absolute deviation in bubble "
-  + "temperature (K) and in vapour mole fraction.";
+  + "temperature (K) and in vapor mole fraction.";
 
 export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Bubble temperature and vapour composition at fixed pressure",
+    title: "Bubble temperature and vapor composition at fixed pressure",
     body: "At a set pressure P and liquid composition x, the bubble "
       + "temperature is the temperature at which the {@k-value|K-values} satisfy "
       + "Σ K_i x_i = 1; the engine solves this single equation in T by "
       + "{@newton-method|Newton iteration} with a bisection fall-back, the activity "
       + "coefficients being evaluated at the given x "
       + "(src/unitOperations/saturation/BubblePoint.cpp).  The case declares "
-      + "the γ-φ formulation with an ideal-gas vapour and the pure liquid as "
+      + "the γ-φ formulation with an ideal-gas vapor and the pure liquid as "
       + "standard state, so the K-value is K_i = γ_i P_i^sat/P and the "
       + "relation below is the one evaluated.  The general textbook form "
-      + "carries the vapour {@fugacity|fugacity} coefficient, the saturation fugacity "
+      + "carries the vapor {@fugacity|fugacity} coefficient, the saturation fugacity "
       + "coefficient and the {@poynting-factor|Poynting factor}; the engine applies the last "
       + "two only when the case declares a non-ideal {@equation-of-state|equation of state} for "
-      + "the vapour (src/thermo/ThermoPackage.cpp), which this case leaves "
+      + "the vapor (src/thermo/ThermoPackage.cpp), which this case leaves "
       + "ideal.  Each curve of the figure is 51 such solutions, at "
       + "x_ethanol from 0 to 1 in steps of 0.02; all four models share the "
-      + "{@vapour-pressure|vapour-pressure} records, so the curves coincide at the two pure "
+      + "{@vapour-pressure|vapor-pressure} records, so the curves coincide at the two pure "
       + "ends and differ only through γ.",
     formula: String.raw`\sum_i x_i\,\gamma_i\,P_i^{\mathrm{sat}}(T) = P,
       \qquad y_i = \frac{x_i\,\gamma_i\,P_i^{\mathrm{sat}}(T)}{P}`,
@@ -75,12 +75,12 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       { sym: "x_i", means: "the liquid mole fraction of component i" },
       { sym: "\\gamma_i", means: "the {@activity-coefficient|activity coefficient} of component i in "
         + "the liquid, from the activity model at (T, x)" },
-      { sym: "P_i^{\\mathrm{sat}}", means: "the vapour pressure of pure "
+      { sym: "P_i^{\\mathrm{sat}}", means: "the vapor pressure of pure "
         + "component i, from its component record", unit: "Pa" },
       { sym: "T", means: "the {@bubble-point|bubble temperature}", unit: "K" },
       { sym: "P", means: "the total pressure, 101 325 Pa here", unit: "Pa" },
       { sym: "y_i", means: "the mole fraction of component i in the "
-        + "equilibrium vapour" },
+        + "equilibrium vapor" },
     ],
   },
   {
@@ -91,7 +91,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "ties them together.  The engine's vleConsistency operation "
       + "(src/propertyOps/VleConsistency.cpp) takes γ_i = y_i P/(x_i "
       + "P_i^sat(T)) at every measured point with 0 < x_1 < 1 (ideal-gas "
-      + "vapour, the vapour pressures of the component records), and "
+      + "vapor, the vapor pressures of the component records), and "
       + "applies {@herington-area-test|Herington's area test} in the form below.  Three features "
       + "of the evaluation differ from the usual statement of the test.  "
       + "The integrals are trapezoid sums over the interior measured points "
@@ -133,11 +133,11 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Ideal solution",
     body: "With γ_i = 1 the relation of the first section reduces to "
-      + "{@raoult-law|Raoult's law}.  The model requires the vapour pressure of each pure "
+      + "{@raoult-law|Raoult's law}.  The model requires the vapor pressure of each pure "
       + "component and nothing about the pair.  For a binary at fixed "
       + "pressure the ideal bubble curve is monotone between the two pure "
       + "boiling points, so the model yields an {@azeotrope|azeotrope} only where the "
-      + "two vapour pressures cross; a minimum-boiling azeotrope between "
+      + "two vapor pressures cross; a minimum-boiling azeotrope between "
       + "components of different volatility, as in ethanol and water, is "
       + "a consequence of γ_i > 1 and lies outside what the model can "
       + "represent.  Its deviation from the measured points is the "
@@ -193,7 +193,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "temperatures of 16 laboratories between 13 and 101 kPa together "
       + "with 83 measured excess enthalpies, with a_ij, b_ij, a_ji and "
       + "b_ji free and α fixed at 0.30, in the same frame as this chapter "
-      + "(ideal-gas vapour, Poynting factor omitted).  The twelve points "
+      + "(ideal-gas vapor, Poynting factor omitted).  The twelve points "
       + "of the figure are a different, older set; they did not enter the "
       + "regression.  The constants of a fitted pair record an experiment: "
       + "they hold over the pressures, temperatures and compositions of "
@@ -281,10 +281,10 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
     n: 8,
     title: "PC-SAFT",
     body: "An equation of state, as distinct from an activity model: one "
-      + "Helmholtz-energy function prices the vapour, the liquid and the "
+      + "Helmholtz-energy function prices the vapor, the liquid and the "
       + "density (src/thermo/equationOfState/PCSAFT.cpp), so the K-value "
       + "is a ratio of fugacity coefficients (φ-φ) and the standard state, "
-      + "the vapour-pressure record and the γ-φ split of the first section "
+      + "the vapor-pressure record and the γ-φ split of the first section "
       + "play no part.  The information required is three constants per "
       + "non-associating component (segment number, segment diameter, "
       + "dispersion energy), two more for an associating one, and its "
@@ -300,12 +300,12 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
   {
     n: 9,
     title: "Azeotrope of the pair seen by four models",
-    body: "At an azeotrope the vapour has the composition of the liquid, "
+    body: "At an azeotrope the vapor has the composition of the liquid, "
       + "y_i = x_i, and at fixed pressure the bubble temperature is "
       + "stationary in composition.  With the relation of the first "
       + "section the condition for a binary is γ_1 P_1^sat = γ_2 P_2^sat: "
       + "the ratio of the activity coefficients equals the inverse ratio "
-      + "of the vapour pressures.  A model locates the azeotrope where its "
+      + "of the vapor pressures.  A model locates the azeotrope where its "
       + "γ_1/γ_2 meets that ratio, which makes the azeotropic composition "
       + "a sensitive test of the model near the ethanol-rich end, where "
       + "the bubble curve of this pair is nearly flat.",
@@ -330,7 +330,7 @@ export const FOUR_WAYS_STEPS: readonly LessonStep[] = [
       + "ok; every record carries the counts of measured, used and excluded "
       + "points.  The result depends on the "
       + "choices that precede it: one data set (twelve T-x-y points at "
-      + "101.325 kPa), two properties (bubble temperature and vapour mole "
+      + "101.325 kPa), two properties (bubble temperature and vapor mole "
       + "fraction of ethanol) and one statistic.  Another data set, "
       + "another property (an excess enthalpy, an "
       + "{@infinite-dilution-activity-coefficient|activity coefficient at infinite dilution}) or another statistic (the maximum deviation) "
@@ -372,12 +372,12 @@ export const FOUR_WAYS_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "ideal-vapour",
-    title: "Ideal-gas vapour",
+    title: "Ideal-gas vapor",
     body: "The four curves and the activity coefficients of the "
-      + "consistency test are evaluated with an ideal-gas vapour and with "
+      + "consistency test are evaluated with an ideal-gas vapor and with "
       + "the Poynting factor omitted.  The frame is common to the models "
       + "and to the regression of the NRTL record, so it cancels in the "
-      + "comparison; at higher pressure, or with a vapour that associates, "
+      + "comparison; at higher pressure, or with a vapor that associates, "
       + "it ceases to be adequate.",
   },
   {
@@ -424,19 +424,19 @@ export const FOUR_WAYS_QUIZ: readonly QuizQuestion[] = [
       "The year of publication",
     ],
     correct: 1,
-    feedback: "The order is one of required information: the pure-component vapour pressures alone, measurements of the pair, the groups of the molecules, the surface-charge distribution, or pure-component molecular constants with an association scheme.  The number of constants, the computing time and the date fix none of these.",
+    feedback: "The order is one of required information: the pure-component vapor pressures alone, measurements of the pair, the groups of the molecules, the surface-charge distribution, or pure-component molecular constants with an association scheme.  The number of constants, the computing time and the date fix none of these.",
   },
   {
     id: "ideal-floor", steps: [3, 9],
     q: "Which information does the ideal solution (γ = 1) use, and which feature of ethanol and water lies outside it?",
     options: [
-      "The vapour pressure of each pure component; the minimum-boiling azeotrope, which requires γ > 1",
-      "The measured data of the pair; the vapour phase",
+      "The vapor pressure of each pure component; the minimum-boiling azeotrope, which requires γ > 1",
+      "The measured data of the pair; the vapor phase",
       "The groups of the molecules; the liquid phase",
-      "Neither vapour pressures nor pair data; the pure boiling points",
+      "Neither vapor pressures nor pair data; the pure boiling points",
     ],
     correct: 0,
-    feedback: "The ideal solution uses the two vapour pressures only.  Its bubble curve at fixed pressure is monotone between the pure boiling points, and the azeotropic condition γ_1 P_1^sat = γ_2 P_2^sat is met with γ = 1 only where the vapour pressures cross.",
+    feedback: "The ideal solution uses the two vapor pressures only.  Its bubble curve at fixed pressure is monotone between the pure boiling points, and the azeotropic condition γ_1 P_1^sat = γ_2 P_2^sat is met with γ = 1 only where the vapor pressures cross.",
     origins: ["engine"],
   },
   {
@@ -481,13 +481,13 @@ export const FOUR_WAYS_QUIZ: readonly QuizQuestion[] = [
     id: "table-choices", steps: [10],
     q: "The table of deviations is the engine's output, with no arithmetic added by the page.  Is the order of the models in it independent of choices?",
     options: [
-      "Yes: a table the page did not compute favours no model",
+      "Yes: a table the page did not compute favors no model",
       "Yes: the engine's values are the same whatever is measured",
       "No: the data set, the properties and the statistic are choices, and others can order the models differently",
       "No: the rows are reordered before they are drawn",
     ],
     correct: 2,
-    feedback: "One data set (twelve points at 101.325 kPa), two properties (bubble temperature and vapour mole fraction) and one statistic (the average absolute deviation) were chosen.  The section on the deviation names them.",
+    feedback: "One data set (twelve points at 101.325 kPa), two properties (bubble temperature and vapor mole fraction) and one statistic (the average absolute deviation) were chosen.  The section on the deviation names them.",
   },
   {
     id: "pcsaft-vs-nrtl", steps: [8],
@@ -499,7 +499,7 @@ export const FOUR_WAYS_QUIZ: readonly QuizQuestion[] = [
       "The mean of the two K-values is the best estimate",
     ],
     correct: 1,
-    feedback: "The vapour fractions differ accordingly, 0.446 against 0.649.  Both are model values.  The NRTL pair was regressed on measurements of this binary; PC-SAFT with k_ij = 0 predicts it from the pure components.  The equation of state is the tool where one model must supply both phases and the density, at high pressure, or where the pair was never measured.",
+    feedback: "The vapor fractions differ accordingly, 0.446 against 0.649.  Both are model values.  The NRTL pair was regressed on measurements of this binary; PC-SAFT with k_ij = 0 predicts it from the pure components.  The equation of state is the tool where one model must supply both phases and the density, at high pressure, or where the pair was never measured.",
     origins: ["engine"],
   },
 ];

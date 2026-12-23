@@ -80,7 +80,7 @@ export const SINES_OPENING = "In 2007-2008 the decision was taken to build at Si
   + "cash flows, the break-even spread \\(s^{*}\\) at which that value is "
   + "zero, and a tornado that ranks the inputs.  The calculation is a "
   + "simplified, pre-tax, unfinanced teaching scenario on two documented "
-  + "inputs and labelled assumptions; it is neither the business plan, "
+  + "inputs and labeled assumptions; it is neither the business plan, "
   + "which is not public, nor a valuation of the historical project.  The "
   + "public documents then show which risks were written down at the "
   + "decision and what happened afterwards, each statement with its source "
@@ -127,7 +127,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "the capacity, the capital, the customer and the margin into one "
       + "result, and what does it show when each of them is moved?  That "
       + "calculation is a discounted {@cash-flow|cash flow}, and the figure below is this "
-      + "chapter's own, on two documented inputs and labelled assumptions.  "
+      + "chapter's own, on two documented inputs and labeled assumptions.  "
       + "Four terms carry it.  The spread is the price of the product less the "
       + "cost of the raw materials in a tonne of it.  The merchant share is the "
       + "fraction of the output that no contract places and that is sold on the "
@@ -150,7 +150,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + " PTA is made from paraxylene (PX), which the inquiry report "
       + "describes as a by-product of fuel refining (CPI-2019 p. 288), and it "
       + "is \"the basic building block for all forms of polyester\": PET "
-      + "packaging resin, films and synthetic fibres (EC-2007).  With "
+      + "packaging resin, films and synthetic fibers (EC-2007).  With "
       + "monoethylene glycol (MEG) it makes PET.  About 0.85 t of PTA goes into a "
       + "tonne of PET, and PTA is about 80 % of PET's production cost "
       + "(LSB-2012 p. 36); a US investigation gives 850 g of PTA and 350 g of "
@@ -159,7 +159,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "\"El precio de PTA está indexado al precio del paraxileno\" (the price "
       + "of PTA is indexed to the price of paraxylene; LSB-2012 p. 36).  When "
       + "the product price moves with the feedstock, the product price, the "
-      + "feedstock cost and the conversion cost are analysed together, and "
+      + "feedstock cost and the conversion cost are analyzed together, and "
       + "the spread between the first two is the central measure of the "
       + "margin.  Producers publish it: Indorama Ventures (IVL) reports an "
       + "\"industry spread\" defined as \"Selling price less raw material "
@@ -278,7 +278,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "discounted to the decision.  The captive customer may stop buying "
       + "after a stated operating year, and then its tonnes are merchant tonnes too.  "
       + "Two inputs are documented (the capacity, and the capital of the "
-      + "November 2008 proposal); every other one is an assumption, labelled "
+      + "November 2008 proposal); every other one is an assumption, labeled "
       + "as such.  The appraisal is not a reconstruction of the business "
       + "plan, which is not public, and not an estimate of the historical "
       + "project's value: being unfinanced, it cannot say whether the project "
@@ -321,15 +321,15 @@ export const SINES_STEPS: readonly LessonStep[] = [
       { sym: "s", means: "the industry spread", unit: "US$/t" },
     ],
     derivation: [
-      { step: "Each operating year: the production P_k (Q u_1 in the first "
-          + "year, Q u after), of which V_m,k is merchant; a kilotonne times "
-          + "US$ per tonne is 1e-3 M US$, divided by the exchange rate:",
+      { step: "Each operating year: the production \\(P_k\\) (\\(Q\\,u_1\\) in the first "
+          + "year, \\(Q\\,u\\) after), of which \\(V_{\\mathrm{m},k}\\) is merchant; a kilotonne times "
+          + "US$ per tonne is \\(10^{-3}\\) M US$, divided by the exchange rate:",
         eq: String.raw`\mathrm{CF}_k = \frac{10^{-3}\left[P_k\,(s - c_v) - V_{\mathrm{m},k}\, d\right]}{X} - F` },
-      { step: "Operating year k falls at the time N_c + D + k on the clock "
+      { step: "Operating year \\(k\\) falls at the time \\(N_\\mathrm{c} + D + k\\) on the clock "
           + "that starts at the decision; the capital leaves at the times "
-          + "1, ..., N_c.  In the case of one construction year, no delay and "
-          + "a constant cash flow CF, the sum over the operating years is an "
-          + "annuity of a_N = (1 - (1+i)^(-N))/i, discounted one more year:",
+          + "\\(1, \\dots, N_\\mathrm{c}\\).  In the case of one construction year, no delay and "
+          + "a constant cash flow \\(\\mathrm{CF}\\), the sum over the operating years is an "
+          + "annuity of \\(a_N\\), discounted one more year:",
         eq: String.raw`\mathrm{NPV} = \frac{-C + \mathrm{CF}\,a_N}{1+i}, \qquad a_N = \frac{1-(1+i)^{-N}}{i}` },
     ],
   },
@@ -344,7 +344,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "\\mathrm{NPV}(0) + b\\,s\\), the slope \\(b\\) being the "
       + "discounted tonnes sold per unit of spread.  The constant spread at "
       + "which the NPV is zero is therefore exact: the value of the line at "
-      + "s = 0 divided by its slope.  It can be set beside spreads observed "
+      + "\\(s = 0\\) divided by its slope.  It can be set beside spreads observed "
       + "elsewhere, which is what makes it useful, with two cautions.  "
       + "First, a break-even close to a historical average does not mean "
       + "the average is needed every year: the spread varies, and with a "
@@ -352,14 +352,14 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "cash flows, discounted (a bad first year weighs more than a bad "
       + "last year).  Second, the published spreads in the chart are later "
       + "information, of other regions: none of them was available at the "
-      + "2007-2008 decision, and none is the Sines plant's own realised "
+      + "2007-2008 decision, and none is the Sines plant's own realized "
       + "spread.  The engine's cash flow has the same structure with the "
       + "selling price in place of the spread, and Example 6 sets the two "
       + "beside each other on a bundled case; that case is a stand-in, not "
       + "the Sines plant.",
     formula: String.raw`s^{*} = -\frac{\mathrm{NPV}(s = 0)}{b}, \qquad b = \sum_{k=1}^{N}\frac{10^{-3}\,P_k}{X\,(1+i)^{N_\mathrm{c}+D+k}}`,
     where: [
-      { sym: "s^{*}", means: "the constant break-even spread, at which NPV = 0",
+      { sym: "s^{*}", means: "the constant break-even spread, at which \\(\\mathrm{NPV} = 0\\)",
         unit: "US$/t" },
       { sym: "\\mathrm{NPV}", means: "the net present value of the previous section", unit: "M EUR" },
       { sym: "s", means: "the industry spread", unit: "US$/t" },
@@ -373,9 +373,9 @@ export const SINES_STEPS: readonly LessonStep[] = [
       { sym: "D", means: "the delay", unit: "yr" },
     ],
     derivation: [
-      { step: "The spread enters the cash flow of year k only through the "
-          + "term P_k s, so its coefficient in the NPV is the discounted sum "
-          + "of 1e-3 P_k / X; every other term does not depend on s:",
+      { step: "The spread enters the cash flow of year \\(k\\) only through the "
+          + "term \\(P_k\\,s\\), so its coefficient in the NPV is the discounted sum "
+          + "of \\(10^{-3}\\,P_k/X\\); every other term does not depend on \\(s\\):",
         eq: String.raw`\mathrm{NPV}(s) = \mathrm{NPV}(0) + b\,s` },
       { step: "Setting the NPV to zero:",
         eq: String.raw`s^{*} = -\frac{\mathrm{NPV}(0)}{b}` },
@@ -400,7 +400,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "tonnes.  In this model a merchant tonne earns the spread less the "
       + "conversion cost and less the discount \\(d\\), so a customer that "
       + "stops buying costs \\(d\\) on each of its tonnes and no volume; a "
-      + "case in which the volume is lost is a case of lower utilisation.  The "
+      + "case in which the volume is lost is a case of lower utilization.  The "
       + "input at the top of the tornado is the one whose range has to be "
       + "justified first; the next section examines the market that sets one "
       + "of the inputs, the spread.",
@@ -417,7 +417,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "concorrência futura dos mercados asiáticos\" (future competition from "
       + "Asian markets was foreseen; CPI-2019 p. 303), and in November 2008 it "
       + "cited an increase of non-European competition, eased by an exchange "
-      + "rate unfavourable to the euro, \"conforme referido pelo consultor do "
+      + "rate unfavorable to the euro, \"conforme referido pelo consultor do "
       + "projecto\" (as the project's consultant had stated; CPI-2019 p. 312).  "
       + "Later, IVL's annual reports describe what happened: supply added far "
       + "beyond demand after the margins of 2010-2011, Asian spreads falling "
@@ -427,7 +427,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "\"{@import-parity|import price parity} protection\" (IVL-AR2014 PDF p. 21).  IVL's "
       + "published West spread was more than twice the Asian one in every "
       + "year from 2014 to 2017 -- but it is a 50:50 North America : Europe "
-      + "index, not the Sines plant's realised spread, and it was published "
+      + "index, not the Sines plant's realized spread, and it was published "
       + "from 2015 on.  How a regional premium can narrow is worth stating "
       + "precisely: more Asian capacity may press down the prices at which "
       + "exports are offered; freight and the exchange rate change what an "
@@ -449,7 +449,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + " CGD's risk department wrote opinions on the operation from 2008 "
       + "on; the inquiry report and the audit document them.  In January 2008 "
       + "its opinion on a first bridge loan was \"Desfavorável\" "
-      + "(unfavourable); later ones were \"Condicionado\" (conditional) and, "
+      + "(unfavorable); later ones were \"Condicionado\" (conditional) and, "
       + "on some approvals from 2011 to 2016, \"mantendo sempre a opinião "
       + "desfavorável a aumentos de exposição\" (always keeping its "
       + "unfavourable opinion on increases of exposure; CPI-2019 pp. 302-303, "
@@ -470,7 +470,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
     n: 9,
     title: "Chronology of the project",
     body: "After the decision, three inputs of the appraisal took values that a "
-      + "favourable case does not contain: the start-up came later than "
+      + "favorable case does not contain: the start-up came later than "
       + "planned, the customer stopped paying and then failed, and the "
       + "feedstock supply was interrupted.  "
       + " Production activities began in December 2011 and PTA production in "
@@ -480,7 +480,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "insolvent in July 2013; it stopped again in October 2013 for lack of "
       + "paraxylene; it held EUR 50 M of receivables on LSB \"de PTA vendido e "
       + "não pago\" (for PTA sold and not paid; CPI-2019 p. 321); it entered a "
-      + "revitalisation process in 2014 whose refinancing agreement the court "
+      + "revitalization process in 2014 whose refinancing agreement the court "
       + "approved in 2015 (LSB-2014 p. 13); and its assets were sold in "
       + "November 2017.  The table gives each event with its date and its "
       + "source, by period.",
@@ -520,7 +520,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "the facilities of 2010 are inside the exposure of 2014, which was "
       + "restructured into the exposure of 2015, part of which was impaired; "
       + "the gross involvement adds equity and loans to two companies over the "
-      + "whole period; an impairment is an accounting recognition, a realised "
+      + "whole period; an impairment is an accounting recognition, a realized "
       + "loss is a different number, and a price is neither.  The figure "
       + "usually quoted is the parliamentary inquiry commission's own "
       + "estimate: \"O envolvimento global da CGD neste projeto, resultou em "
@@ -554,7 +554,7 @@ export const SINES_STEPS: readonly LessonStep[] = [
       + "that the numbers do not support the project as proposed.  It is made "
       + "in writing, before the commitment, with the calculation, its inputs "
       + "and their sources attached, and with the conditions under which the "
-      + "answer would change.  Such a statement is not a judgement on the "
+      + "answer would change.  Such a statement is not a judgment on the "
       + "persons who propose the project, and it needs no certainty about the "
       + "future; it needs the evidence in hand, shown while it can still change "
       + "the decision.  In the documents of this case the risks were written "
@@ -643,7 +643,7 @@ export const SINES_QUESTIONS: readonly DecisionQuestion[] = [
       + "and mark every input as documented or assumed.",
     inThisCase: "The business plan is not public; in the appraisal of this chapter two "
       + "inputs are documented, the capacity and the capital, and every other "
-      + "one is an assumption, labelled as such.",
+      + "one is an assumption, labeled as such.",
     sections: ["npv"],
   },
   {
@@ -724,7 +724,7 @@ export const SINES_RISKS: readonly RiskCard[] = [
           english: "an offtake contract (not secured) for the purchase of 100 % of the output",
           source: "CPI-2019 p. 312" },
       ],
-      note: "Sales, as planned, depended on LSB honouring that contract.",
+      note: "Sales, as planned, depended on LSB honoring that contract.",
     },
     condition: {
       when: "November 2008, the same opinion",
@@ -844,7 +844,7 @@ export const SINES_RISKS: readonly RiskCard[] = [
           source: "CPI-2019 p. 303" },
         { original: "aumento da concorrência extra-europeia [...] onde uma taxa de câmbio desfavorável ao euro facilita a entrada de concorrentes asiáticos, conforme referido pelo consultor do projecto",
           english: "increasing non-European competition, where an exchange rate "
-            + "unfavourable to the euro eases the entry of Asian competitors, as "
+            + "unfavorable to the euro eases the entry of Asian competitors, as "
             + "the project's consultant had stated (November 2008)",
           source: "CPI-2019 p. 312" },
       ],
@@ -872,7 +872,7 @@ export const SINES_RISKS: readonly RiskCard[] = [
         { original: "volatilidade do preço das matérias primas",
           english: "volatility of raw-material prices", source: "CPI-2019 p. 303" },
       ],
-      note: "Together with consolidation in the sector favouring larger operators.",
+      note: "Together with consolidation in the sector favoring larger operators.",
     },
     condition: {
       when: "November 2008",
@@ -906,7 +906,7 @@ export const SINES_RISKS: readonly RiskCard[] = [
     n: 6,
     title: "The project-finance structure",
     identified: {
-      when: "an unfavourable opinion of the risk department, recorded by the "
+      when: "an unfavorable opinion of the risk department, recorded by the "
         + "auditor under the restructuring of the operation; the passage does "
         + "not date it",
       quotes: [
@@ -985,7 +985,7 @@ export const SINES_RISKS: readonly RiskCard[] = [
       + "raising it while lending to LSB and to a subsidiary, \"a CGD foi "
       + "considerada um credor subordinado\" (CGD was considered a "
       + "subordinated creditor; EY-final p. 189).  The audit does not say by "
-      + "whom or for which claims, and this chapter does not generalise it.",
+      + "whom or for which claims, and this chapter does not generalize it.",
     concept: "Concentration of the lender's exposure, and the position of a "
       + "lender that is also a shareholder of the borrower's group: in this "
       + "case, the auditor records, it affected how the bank's claims were "
@@ -1048,7 +1048,7 @@ export const SINES_LIMITS: readonly LessonLimit[] = [
     body: "The business plan is not public; no document read gives its "
       + "conversion cost, fixed costs, assumed spread, discount rate or cash "
       + "flows.  The appraisal is an illustrative teaching scenario on two "
-      + "documented inputs and labelled assumptions; its NPV and break-even "
+      + "documented inputs and labeled assumptions; its NPV and break-even "
       + "are not statements about the real project." },
   { id: "pre-tax",
     title: "Tax, financing and working capital",
@@ -1094,7 +1094,7 @@ export const SINES_LIMITS: readonly LessonLimit[] = [
       + "registration document (2012), IVL's spreads and market statements "
       + "(2013-2018) and everything after start-up were not.  The chapter "
       + "labels later information as later; a retrospective scenario is not "
-      + "a judgement on what could have been known." },
+      + "a judgment on what could have been known." },
   { id: "no-capacity-series",
     title: "Asian capacity series",
     body: "No open year-by-year series of Asian PTA capacity for 2008-2016 "
@@ -1154,13 +1154,13 @@ export const SINES_QUIZ: readonly QuizQuestion[] = [
     options: [
       "534 M EUR, the total of uses",
       "364.4 M EUR, 425 discounted two years",
-      "378.9 M EUR, 212.5/1.08 + 212.5/1.08^2",
+      "378.9 M EUR, 212.5/1.08 + 212.5/1.08²",
       "425 M EUR, undiscounted",
     ],
     correct: 2,
     feedback: "The appraisal takes the capital of its own perimeter, the "
       + "investment of 425 M EUR, and discounts each half from the year it "
-      + "is spent: 212.5/1.08 + 212.5/1.08^2 = 196.8 + 182.2 = 378.9 M EUR.  "
+      + "is spent: 212.5/1.08 + 212.5/1.08² = 196.8 + 182.2 = 378.9 M EUR.  "
       + "Discounting the whole sum two years gives 364.4, which treats half "
       + "of it as spent a year later than it is; 534 mixes the perimeter of "
       + "the uses of funds with that of the appraisal.",
@@ -1255,7 +1255,7 @@ export const SINES_QUIZ: readonly QuizQuestion[] = [
       + "not the plant's own?",
     options: [
       "-151.2 M EUR; the Asian figure is later information of another "
-        + "region, published from 2015 on, and not the plant's realised spread",
+        + "region, published from 2015 on, and not the plant's realized spread",
       "+151.2 M EUR; the Asian figure is below the break-even",
       "-360 M EUR; the NPV at zero spread",
       "-151.2 M EUR; the Asian figure is a spot price for paraxylene",
@@ -1266,7 +1266,7 @@ export const SINES_QUIZ: readonly QuizQuestion[] = [
       + "would give +194.4 M EUR.  Both are retrospective scenarios: a "
       + "regional index blends producers other than Sines and was "
       + "published after the 2007-2008 decision, so it can be set beside "
-      + "a break-even but is not the plant's realised margin.",
+      + "a break-even but is not the plant's realized margin.",
     origins: ["reference", "assumption"],
   },
 ];

@@ -225,14 +225,14 @@ export const MERKEL_KNOBS: readonly MerkelKnob[] = [
   { id: "waterFlow", label: "water flow L", file: "0/hotWater", key: "water",
     def: 100, min: 10, max: 300, step: 5, unit: "kmol/h",
     why: "L of L/G.  More water at the same air steepens the operating line "
-      + "towards the saturation curve." },
+      + "toward the saturation curve." },
   { id: "airT", label: "air in T", file: "0/air", key: "T",
     def: 298.15, min: 273.15, max: 313.15, step: 0.5, unit: "K",
     why: "The dry-bulb temperature of the entering air.  At constant moisture "
       + "the engine's wet bulb moves by less than this value does." },
   { id: "airMoisture", label: "air moisture (humidity)", file: "0/air", key: "water",
     def: 1.3, min: 0, max: 2, step: 0.1, unit: "kmol/h",
-    why: "The water vapour carried by the entering air.  More moisture at the "
+    why: "The water vapor carried by the entering air.  More moisture at the "
       + "same dry bulb raises the wet bulb." },
   { id: "dryAirFlow", label: "dry air flow G", file: "0/air", key: "N2",
     def: 65, min: 20, max: 200, step: 5, unit: "kmol/h",
@@ -515,7 +515,7 @@ export function MerkelTool(): JSX.Element {
       <Text size="xs" c="dimmed">
         {METHOD_HYPOTHESES}{" "}
         The °C values are the engine&apos;s kelvin less 273.15.  The evaporation is what the engine
-        reports as the make-up: drift and blowdown are not modelled, so a real circuit consumes more.
+        reports as the make-up: drift and blowdown are not modeled, so a real circuit consumes more.
       </Text>
     </Stack>
   );
@@ -553,7 +553,7 @@ export function MerkelTool(): JSX.Element {
         note="two subtractions of a value set in the controls and a value the engine reports" />
       {active ? (
         <Text size="sm" data-example-wetbulb="">
-          The entering air carries Y_in = {fx(k?.["Y_in"], 5)} kg of vapour per kg of dry gas
+          The entering air carries Y_in = {fx(k?.["Y_in"], 5)} kg of vapor per kg of dry gas
           {dryBulb_K !== undefined ? <> at a dry-bulb temperature of {cx(dryBulb_K)} °C</> : null}.  The engine&apos;s
           wet-bulb temperature, the root of the adiabatic-saturation relation above, is {cx(k?.["T_wb_in"], 2)} °C
           {depression !== null ? <>, {fx(depression, 2)} K below the dry bulb</> : null}.

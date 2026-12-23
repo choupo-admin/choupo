@@ -57,7 +57,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "Two moduli are in use and the engine publishes both.  \\(\\phi_c\\) is built on the characteristic "
       + "dimension \\(L_c\\) of the pellet, the half-thickness of the slab or the radius of the cylinder or sphere, "
       + "and is the modulus in which the differential equation of the next section is written.  The "
-      + "generalised modulus \\(\\phi\\) is built on \\(\\Lambda = V_p/S_p\\), which equals \\(L_c\\), "
+      + "generalized modulus \\(\\phi\\) is built on \\(\\Lambda = V_p/S_p\\), which equals \\(L_c\\), "
       + "\\(L_c/2\\) and \\(L_c/3\\) for the slab, the cylinder and the sphere (the factor is "
       + "generalisedModulusFactor in PelletDiffusion.cpp).  The relation \\(\\phi = \\phi_c\\,\\Lambda/L_c\\) is "
       + "evaluated in the one place that holds the factor, so the two cannot drift apart.  The textbook modulus of "
@@ -68,7 +68,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
     formula: String.raw`\phi_c = L_c\sqrt{\frac{k}{D_\mathrm{eff}}} \qquad \phi = \Lambda\sqrt{\frac{k}{D_\mathrm{eff}}} = \phi_c\,\frac{\Lambda}{L_c} \qquad \Lambda = \frac{V_p}{S_p}`,
     where: [
       { sym: "\\phi_c", means: "Thiele modulus on the characteristic dimension of the pellet", unit: "-" },
-      { sym: "\\phi", means: "generalised Thiele modulus, on the volume-to-surface length", unit: "-" },
+      { sym: "\\phi", means: "generalized Thiele modulus, on the volume-to-surface length", unit: "-" },
       { sym: "L_c", means: "characteristic dimension: half-thickness of the slab, radius of the cylinder or sphere", unit: "m" },
       { sym: "\\Lambda", means: "volume-to-surface length of the pellet", unit: "m" },
       { sym: "V_p", means: "volume of the pellet", unit: "m3" },
@@ -78,7 +78,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
     ],
     note: "Small \\(\\phi\\): diffusion is fast, and the whole pellet sees the surface concentration.  Large "
       + "\\(\\phi\\): reaction consumes the reactant near the surface and the interior is supplied at a much "
-      + "lower concentration.  On the generalised modulus the three shapes follow nearly one curve of "
+      + "lower concentration.  On the generalized modulus the three shapes follow nearly one curve of "
       + "\\(\\eta\\), which the \\(\\eta(\\phi)\\) view of the figure shows; the three shapes of the figure "
       + "share one \\(L_c\\), a choice of comparison and not a law.",
   },
@@ -110,26 +110,26 @@ export const THIELE_STEPS: readonly LessonStep[] = [
     title: "Concentration profile",
     body: "A steady balance on a shell of the pellet equates diffusion, \\(D_\\mathrm{eff}\\) times the "
       + "divergence of the gradient, to first-order consumption, \\(k\\,c\\).  With \\(\\xi\\) the coordinate "
-      + "measured from the centre of the pellet (\\(\\xi = r/L_c\\)), \\(u = C/C_s\\) the concentration on the "
+      + "measured from the center of the pellet (\\(\\xi = r/L_c\\)), \\(u = C/C_s\\) the concentration on the "
       + "external surface value, and primes denoting derivatives with respect to \\(\\xi\\), the balance is the "
       + "equation below.  The shape factor \\(s\\) is 0 for the slab, 1 for the cylinder and 2 for the sphere.  "
-      + "The surface concentration is the {@boundary-condition|boundary condition} (the external film is neglected), and the centre "
+      + "The surface concentration is the {@boundary-condition|boundary condition} (the external film is neglected), and the center "
       + "carries the symmetry condition.  For a first-order rate the profile is positive everywhere: the interior "
       + "is starved of reactant and keeps reacting, and a finite region with \\(C = 0\\) requires an order below "
       + "one.  The engine solves the problem numerically and also evaluates the closed form at the same nodes, so "
       + "the deviation of one from the other is published.  The numerical scheme is second-order central "
-      + "differences on a uniform grid of an odd number of nodes; at the centre the singular term is removed by "
+      + "differences on a uniform grid of an odd number of nodes; at the center the singular term is removed by "
       + "L'Hôpital's rule and the symmetry condition, which gives \\((1+s)\\,u'' = \\phi_c^2\\,u\\); the {@residual|residual} "
       + "is multiplied by \\(h^2\\) so that its entries are of order one, and {@newton-method|Newton's method} with a "
-      + "{@finite-difference-jacobian|finite-difference} {@jacobian|Jacobian} converges in one step because the discretised problem is linear.  The "
+      + "{@finite-difference-jacobian|finite-difference} {@jacobian|Jacobian} converges in one step because the discretized problem is linear.  The "
       + "truncation error scales as \\((\\phi_c h)^2\\), and the engine announces when \\(\\phi_c h\\) exceeds "
       + "0.25, the {@boundary-layer|boundary layer} of thickness \\(1/\\phi_c\\) then spanning a few cells.  The closed forms "
       + "below are evaluated with rescaled exponentials and, for \\(I_0\\) and \\(I_1\\), with the ascending "
-      + "power series, whose terms are all positive.  The centre value of the sphere is \\(\\phi_c/\\sinh\\phi_c\\).",
+      + "power series, whose terms are all positive.  The center value of the sphere is \\(\\phi_c/\\sinh\\phi_c\\).",
     formula: String.raw`u'' + \frac{s}{\xi}\,u' = \phi_c^2\,u \qquad u'(0) = 0 \qquad u(1) = 1`,
     where: [
       { sym: "u", means: "concentration of the reactant divided by its value on the external surface", unit: "-" },
-      { sym: "\\xi", means: "coordinate from the centre of the pellet, divided by the characteristic dimension", unit: "-" },
+      { sym: "\\xi", means: "coordinate from the center of the pellet, divided by the characteristic dimension", unit: "-" },
       { sym: "s", means: "shape factor: 0 for the slab, 1 for the cylinder, 2 for the sphere", unit: "-" },
       { sym: "C_s", means: "reactant concentration on the external surface of the pellet, in kmol/m3 as the engine prints it", unit: "kmol/m3" },
       { sym: "I_0", means: "modified Bessel function of the first kind, order 0", unit: "-" },
@@ -174,11 +174,11 @@ export const THIELE_STEPS: readonly LessonStep[] = [
     body: "At small modulus the effectiveness factor is \\(1 - \\phi_c^2/[(s+1)(s+3)]\\) and the pellet is "
       + "kinetically controlled: the observed rate is the intrinsic rate, and conversion rises with catalyst "
       + "activity or temperature.  At large modulus \\(\\eta \\to (s+1)/\\phi_c = 1/\\phi\\) for every shape, "
-      + "which is why the generalised modulus brings the three shapes together, and the pellet is diffusion "
+      + "which is why the generalized modulus brings the three shapes together, and the pellet is diffusion "
       + "controlled.  The observed rate per unit pellet volume, \\(\\eta k C_s\\), then tends to "
       + "\\(\\sqrt{k\\,D_\\mathrm{eff}}\\,C_s/\\Lambda\\): it grows as the square root of \\(k\\), so doubling the "
       + "intrinsic activity raises the observed rate by the factor \\(\\sqrt{2} = 1.41\\), while halving "
-      + "\\(\\Lambda\\) doubles it.  In the same regime the apparent activation energy falls towards half of the "
+      + "\\(\\Lambda\\) doubles it.  In the same regime the apparent activation energy falls toward half of the "
       + "intrinsic one when the temperature dependence of \\(D_\\mathrm{eff}\\) is negligible (a textbook "
       + "consequence; the engine's rate constant is a declared number, and the Fuller diffusivity rises with "
       + "temperature).  An {@arrhenius-law|Arrhenius} slope far below the chemistry's value is the experimental sign of this "
@@ -196,16 +196,16 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "Weisz-Prater criterion replaces \\(k\\) by the observed rate: \\(\\eta\\,\\phi^2\\) equals the observed "
       + "rate per unit pellet volume multiplied by \\(\\Lambda^2\\) and divided by \\(D_\\mathrm{eff}\\,C_s\\), "
       + "all measurable except \\(D_\\mathrm{eff}\\), which is an estimate from the porosity and tortuosity, so "
-      + "the criterion is a judgement under the uncertainty of that estimate.  A value well below 1 indicates "
+      + "the criterion is a judgment under the uncertainty of that estimate.  A value well below 1 indicates "
       + "kinetic control and a value well above 1 internal diffusion limitation; 1 is a screening value, since "
       + "the limitation grows smoothly through it.  The engine publishes \\(M_W = \\eta\\,\\phi^2\\) on "
-      + "\\(\\Lambda\\), the generalised convention.  The conventional Weisz-Prater number is built on the "
+      + "\\(\\Lambda\\), the generalized convention.  The conventional Weisz-Prater number is built on the "
       + "radius, \\(C_\\mathrm{WP} = r_\\mathrm{obs}R^2/(D_\\mathrm{eff}C_s)\\), and for the sphere equals "
       + "\\(9\\,M_W\\) because \\(\\Lambda = R/3\\).  Both conventions appear in the literature, and a "
       + "threshold taken from one and compared with a number of the other is off by an {@order-of-magnitude|order of magnitude}.",
     formula: String.raw`M_W = \eta\,\phi^2 = \frac{r_\mathrm{obs}\,\Lambda^2}{D_\mathrm{eff}\,C_s}`,
     where: [
-      { sym: "M_W", means: "generalised Weisz modulus, on the volume-to-surface length", unit: "-" },
+      { sym: "M_W", means: "generalized Weisz modulus, on the volume-to-surface length", unit: "-" },
       { sym: "r_\\mathrm{obs}", means: "observed reaction rate per unit pellet volume", unit: "kmol/(m3 s)" },
     ],
   },
@@ -218,7 +218,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
       + "(Prater's relation) and no second differential equation is solved.  The engine evaluates it when "
       + "the case declares a thermal block: \\(\\beta\\) is formed from the declared heat of reaction, the "
       + "effective conductivity and the surface concentration, with \\(D_\\mathrm{eff}\\) from the section on the effective diffusivity, and the "
-      + "temperature field is \\(T_s\\,[1 + \\beta(1 - u)]\\), with its maximum at the centre.  The relation is "
+      + "temperature field is \\(T_s\\,[1 + \\beta(1 - u)]\\), with its maximum at the center.  The relation is "
       + "exact within this model.  Its assumptions are a diffusivity evaluated once at \\(T_s\\) by the Fuller "
       + "correlation and held across the pellet, a constant conductivity, and a rate constant that does not rise "
       + "where the pellet is hotter.  The surface temperature \\(T_s\\) is prescribed: the engine evaluates no "
@@ -231,7 +231,7 @@ export const THIELE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "T", means: "local temperature in the pellet", unit: "K" },
       { sym: "T_s", means: "temperature on the external surface, prescribed by the case", unit: "K" },
-      { sym: "\\beta", means: "Prater number: relative temperature excursion between surface and centre at \\(u = 0\\)", unit: "-" },
+      { sym: "\\beta", means: "Prater number: relative temperature excursion between surface and center at \\(u = 0\\)", unit: "-" },
       { sym: "\\Delta H_\\mathrm{rxn}", means: "heat of reaction per mole of reactant, negative for an exothermic reaction.  The case's key "
         + "heatOfReaction holds it per kilomole, in J/kmol, which is a million times the value in "
         + "kJ/mol.  With \\(C_s\\) in kmol/m3 the product of the two in \\(\\beta\\) is in MJ/m3",
@@ -291,7 +291,7 @@ export const THIELE_LIMITS: readonly LessonLimit[] = [
     id: "same-dimension",
     title: "Common characteristic dimension",
     body: "The slab's half-thickness is set equal to the cylinder's and the sphere's radius, so the three share "
-      + "one \\(\\phi_c\\) and differ in shape factor only.  That is a choice of comparison.  On the generalised "
+      + "one \\(\\phi_c\\) and differ in shape factor only.  That is a choice of comparison.  On the generalized "
       + "modulus, with \\(\\Lambda = V_p/S_p\\) published beside it, the three nearly coincide, as the "
       + "\\(\\eta(\\phi)\\) view of the figure shows.",
   },
@@ -385,7 +385,7 @@ export const THIELE_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 1,
     feedback: "The product eta times phi squared follows from the observed rate, the pellet size and the "
-      + "surface concentration.  It still needs an estimate of D_eff, so it is a judgement and not a "
+      + "surface concentration.  It still needs an estimate of D_eff, so it is a judgment and not a "
       + "measurement (Weisz modulus).",
   },
 ];

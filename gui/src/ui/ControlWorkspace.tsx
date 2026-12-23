@@ -333,7 +333,7 @@ export function ControlWorkspace() {
         // Keep the last good trace; an unstable gain is a teachable outcome.
         setRunError(
           (tail || "The solver reported an error (empty log).")
-          + "\n\n(This gain destabilised the loop — the last stable trace is kept.)");
+          + "\n\n(This gain destabilized the loop — the last stable trace is kept.)");
         return;
       }
       setTrace(result.trajectory);
@@ -450,7 +450,7 @@ export function ControlWorkspace() {
     try {
       return serialize(fromJson(block, "flowsheetDict"));
     } catch {
-      return "(could not serialise the controllers block)";
+      return "(could not serialize the controllers block)";
     }
   }, [flowsheetJson, pid, committed, committedIc, icKnobs, icBaseline, icToPatch,
       sigDirty, sigKnobs, committedSigType, sigParams]);
@@ -795,7 +795,7 @@ export function ControlWorkspace() {
           />
           <MetricCard
             label="ISE" value={fmtExp(metrics.ise)}
-            formula="∫(SP − PV)² dt — penalises big early errors harder than IAE."
+            formula="∫(SP − PV)² dt — penalizes big early errors harder than IAE."
           />
           <Tooltip label="From the overshoot-peak envelope (decay ratio of successive peaks)." withArrow multiline w={240}>
             <Badge size="lg" variant="light" color={dampingColor(metrics.dampingVerdict)} radius="sm"

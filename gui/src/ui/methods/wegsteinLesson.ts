@@ -161,13 +161,13 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
       + "the pressure handed in.  The Wegstein branch of the engine packs, per torn stream, the total "
       + "flow, every mole fraction, the temperature and the pressure in bar.  That is one number more "
       + "than the stream has independent content, because the fractions sum to one; the unpacking step "
-      + "renormalises them onto that sum.  The Newton branch avoids the redundancy by tearing on "
+      + "renormalizes them onto that sum.  The Newton branch avoids the redundancy by tearing on "
       + "component molar flows, followed by the temperature and the pressure in pascals.",
     derivation: [
       { step: "The Wegstein branch packs the total flow, every mole fraction, the temperature and the "
           + "pressure, per torn stream.",
         eq: String.raw`x = ( F,\ z_1,\ z_2,\ \ldots,\ z_{N_c},\ T,\ P )`},
-      { step: "The fractions are redundant and are renormalised at each unpacking.",
+      { step: "The fractions are redundant and are renormalized at each unpacking.",
         eq: String.raw`z_1 + z_2 + \ldots + z_{N_c} = 1`},
       { step: "The Newton branch tears on component molar flows, which are mutually independent; the "
           + "total and the fractions are recovered afterwards.",
@@ -186,7 +186,7 @@ export const WEGSTEIN_STEPS: readonly LessonStep[] = [
       { sym: "N_c", means: "number of components in the flowsheet" },
     ],
     note: "In the engine: src/unitOperations/flowsheet/Flowsheet.cpp:2029-2062 (the Wegstein packing, "
-      + "the pressure in bar at Flowsheet.cpp:2043, the renormalisation at Flowsheet.cpp:2097); Flowsheet.cpp:4077-4086 (the Newton packing, "
+      + "the pressure in bar at Flowsheet.cpp:2043, the renormalization at Flowsheet.cpp:2097); Flowsheet.cpp:4077-4086 (the Newton packing, "
       + "the pressure in pascals at Flowsheet.cpp:4084).  A vector mixes a flow of order 1e-4 kmol/s, fractions "
       + "of order 1, a temperature near 360 K and a pressure of a few bar.",
   },
@@ -451,7 +451,7 @@ export const WEGSTEIN_LIMITS: readonly LessonLimit[] = [
     title: "Quantities carried by the tear",
     body: "The packing carries a flow, a composition, a temperature and a pressure and leaves the phase "
       + "split out (src/unitOperations/flowsheet/Flowsheet.cpp:2029-2062 and src/unitOperations/flowsheet/Flowsheet.cpp:2071-2133).  The pressure "
-      + "is a tear variable.  The vapour fraction of a torn stream is "
+      + "is a tear variable.  The vapor fraction of a torn stream is "
       + "whatever the previous sweep left on it, which the engine's Newton side calls the phase proxy "
       + "(Flowsheet.cpp:4601-4602); only at convergence is the state one the whole plant agrees on.",
   },

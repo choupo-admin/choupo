@@ -92,7 +92,12 @@ export type MethodToolId =
   | "column-design" | "column-network" | "feed-stage"
   | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
+  | "filter-press-cycle" | "crystallization" | "freeze-drying"
   | "filter-press-cycle"
+  | "particle-size-milling"
+  | "solid-liquid-separation"
+  | "cyclones"
+  | "useful-model"
   | "gas-line"
   | "laval-nozzle"
   | "flow-in-a-line"
@@ -150,7 +155,7 @@ export const METHOD_DISCIPLINES = [
   //  one of them uses it.  It opened with ONE tenant, an exception to the
   //  shelf rule taken by the owner and recorded here; its natural company is
   //  a stirred-tank scale-up (the power number) or a pilot plant's choice.
-  "Modelling & scale-up",
+  "Modeling & scale-up",
   "Thermodynamics",
   //  THE SHELF FOR WHERE A PROPERTY NUMBER COMES FROM (2026-11-12, DEV.md
   //  4c C322, Vitor's approval relayed by the coordinator).  How a value is
@@ -250,7 +255,7 @@ export const METHOD_PATHS: MethodPath[] = [
       { tool: "standard-state", why: "What the degree sign fixes, and what it leaves open." },
       { tool: "four-ways-mixture", why: "Mixture models by the information each requires, compared on measured data." },
       { tool: "local-composition", why: "Wilson, NRTL and UNIQUAC: activity coefficients from a local-composition excess Gibbs energy." },
-      { tool: "equilibrium-landscapes", why: "Composition against T and P by Gibbs minimisation, and the temperature approach." },
+      { tool: "equilibrium-landscapes", why: "Composition against T and P by Gibbs minimization, and the temperature approach." },
       { tool: "element-potential", why: "How the engine solves it: one potential per element instead of one unknown per species." },
     ],
   },
@@ -285,7 +290,7 @@ export const METHOD_PATHS: MethodPath[] = [
       { tool: "methane-assembly", why: "Many rate constants at once: a methane mechanism assembled stage by stage from library reactions, against a shock-tube delay." },
       { tool: "limiting-reactant", why: "Fresh-feed and reactor-inlet ratios of a recycle loop, and which reactant to limit." },
       { tool: "levenspiel", why: "Reactor volume as an area: the PFR integral against the CSTR rectangle for the same conversion." },
-      { tool: "approach-to-equilibrium", why: "Equilibrium by Gibbs minimisation, the temperature approach and the sign the engine assigns." },
+      { tool: "approach-to-equilibrium", why: "Equilibrium by Gibbs minimization, the temperature approach and the sign the engine assigns." },
       { tool: "declared-pathways", why: "Equilibrium over the declared reactions, against every pathway the species permit." },
       { tool: "vanheerden", why: "Heat generated against heat removed: three steady states, ignition and hysteresis." },
     ],
@@ -293,7 +298,7 @@ export const METHOD_PATHS: MethodPath[] = [
   {
     id: "linear-solves",
     title: "Linear solves and the bowl",
-    intro: "From why every Newton step is a linear system to the bowl, the constrained bowl, the optimisers that solve it at every step, and a fit whose damping keeps it a bowl.",
+    intro: "From why every Newton step is a linear system to the bowl, the constrained bowl, the optimizers that solve it at every step, and a fit whose damping keeps it a bowl.",
     steps: [
       { tool: "linear-algebra-without-pain", why: "Elimination, LU as a receipt, pivoting, conditioning, structure, the positive-definite bowl, conjugate gradient." },
       { tool: "active-set-qp", why: "The same bowl under constraints: the inner problem of every SQP step." },
@@ -516,7 +521,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Boiler, condenser, deaerator",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "Three machines of the steam cycle read as short flowsheets of units the engine already solves: the heat-recovery boiler as economiser, evaporator section and superheater on heat wires against a declared dry gas (duties, latent and sensible parts, gas temperatures, shares, the gap at the start of boiling, the stack, and a recorded crossed row the engine does not flag); the surface condenser as three resistances in series on a Nusselt film, the coolant sweep and the engine's own stop; the same condenser with air in the steam and an air-cooling zone, the vent, the steam lost per mole of air and the dissolved oxygen of the hotwell and the drain; and the deaerator as one equilibrium contact of feedwater with steam on Henry's law, the vent against the residual oxygen.",
+    teaches: "Three machines of the steam cycle read as short flowsheets of units the engine already solves: the heat-recovery boiler as economizer, evaporator section and superheater on heat wires against a declared dry gas (duties, latent and sensible parts, gas temperatures, shares, the gap at the start of boiling, the stack, and a recorded crossed row the engine does not flag); the surface condenser as three resistances in series on a Nusselt film, the coolant sweep and the engine's own stop; the same condenser with air in the steam and an air-cooling zone, the vent, the steam lost per mole of air and the dissolved oxygen of the hotwell and the drain; and the deaerator as one equilibrium contact of feedwater with steam on Henry's law, the vent against the residual oxygen.",
     theory: "sec:steam-cycle-equipment",
     fedBy: "gui/src/case/steamCycleEquipmentTable.json (bin/curate/c1005_steam_equipment_runs.py, native runs of boiler01_three_sections, condenser02_surface_vacuum, condenser03_air_in_steam and deaerator01_single_stage)",
   },
@@ -528,7 +533,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Fresh water and reuse",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimiser finds with its mass closure gated, against that target (reuse only, no regeneration); a quiz of three.",
+    teaches: "Water-using operations with a fixed contaminant load, each a mixer with a named load stream: the limiting flow of an operation, the concentration intervals and the running load, the least fresh water as the largest ratio at an interval boundary (the pinch), and the network of three operations that the engine's optimizer finds with its mass closure gated, against that target (reuse only, no regeneration); a quiz of three.",
     theory: "sec:water-network",
     fedBy: "gui/src/case/waterTarget.json (bin/curate/c1012_water_target.py: arithmetic of the target on the declared numbers of optim20_water_network_reuse, and its golden rows)",
   },
@@ -541,7 +546,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Local optima and a bound",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "A pooling problem on two real hydrocarbons whose quality limits are products of two unknowns: why it has several local optima, the two answers the engine certifies as KKT points from two starts side by side (each certificate local), the starts that end in the active-set programme's own sentence and the best of the converged runs, the carrier stream that keeps every product defined and its measured effect, the McCormick envelope of one product on a box, the relaxation of the whole instance as an upper bound of the profit, branch and bound on the pool quality until the bound meets the better engine run, and what each author (the engine, the page's arithmetic of the relaxation) does and does not state; a quiz of six and three problems with worked solutions.",
+    teaches: "A pooling problem on two real hydrocarbons whose quality limits are products of two unknowns: why it has several local optima, the two answers the engine certifies as KKT points from two starts side by side (each certificate local), the starts that end in the active-set program's own sentence and the best of the converged runs, the carrier stream that keeps every product defined and its measured effect, the McCormick envelope of one product on a box, the relaxation of the whole instance as an upper bound of the profit, branch and bound on the pool quality until the bound meets the better engine run, and what each author (the engine, the page's arithmetic of the relaxation) does and does not state; a quiz of six and three problems with worked solutions.",
     theory: "sec:pooling-bilinear",
     fedBy: "gui/src/case/poolingRuns.json (bin/curate/c1012_pooling_runs.py, native runs of optim18_pooling_two_optima and optim19_pooling_two_optima_start2) and gui/src/case/poolingRelaxation.json (bin/curate/c1012_pooling_relaxation.py, exact arithmetic of the relaxation on the case's declared numbers)",
   },
@@ -567,7 +572,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "How a heat pump works",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "A vapour-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, the Carnot bound with the fraction a real machine reaches, the cycle on the T-s and log P-h diagrams, where the work goes in the exergy ledger, the cold utility's declared fraction against the run's, the working fluid, and the butane splitter's heat pump; which fluid the law of the European Union admits, as a dated reading of the regulation on fluorinated gases (global warming potentials, the phase-down quota, the prohibitions of Annex IV with a finder, flammable fluids and the product standard, what is still moving); five knobs, a typed prediction before two readings, a quiz of eight and five problems with worked solutions.",
+    teaches: "A vapor-compression machine on ammonia read from live runs: why a fluid boils cold at low pressure and condenses hot at high pressure, the four devices and the valve that keeps the enthalpy, the first law of the closed loop, the coefficient of performance of cooling and of heating, the Carnot bound with the fraction a real machine reaches, the cycle on the T-s and log P-h diagrams, where the work goes in the exergy ledger, the cold utility's declared fraction against the run's, the working fluid, and the butane splitter's heat pump; which fluid the law of the European Union admits, as a dated reading of the regulation on fluorinated gases (global warming potentials, the phase-down quota, the prohibitions of Annex IV with a finder, flammable fluids and the product standard, what is still moving); five knobs, a typed prediction before two readings, a quiz of eight and five problems with worked solutions.",
     theory: "sec:heat-pump-cycle",
   },
   //  C776 B1 (2026-12-20; docs/design/c776-heat-pumps-and-cold-from-steam.md, chapter B, reduced form):
@@ -645,7 +650,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The constant-volume gas thermometer solved by the engine, with the error of its idealised reading and the extrapolation to zero pressure; the realisation of ITS-90 by fixed points and overlapping defining instruments; the range of the platinum resistance thermometer; the status of a quoted platinum melting point; comparability and convergence as tests that detect disagreement and leave a shared error in place; and Chang's four circles of validation.",
+    teaches: "The constant-volume gas thermometer solved by the engine, with the error of its idealized reading and the extrapolation to zero pressure; the realization of ITS-90 by fixed points and overlapping defining instruments; the range of the platinum resistance thermometer; the status of a quoted platinum melting point; comparability and convergence as tests that detect disagreement and leave a shared error in place; and Chang's four circles of validation.",
     theory: "sec:its90",
   },
   {
@@ -672,12 +677,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  rule is written at, measured / fitted / estimated, a real catalogue
     //  record quoted line by line, and an exercise.  Between the page that
     //  says how an estimate is made and the page that tests a record.
-    id: "property-data-sources", level: "intro", blurb: "Where property data come from, their licences, and a held-out fit.",
-    label: "Sources of property data (selection, licence, provenance)",
+    id: "property-data-sources", level: "intro", blurb: "Where property data come from, their licenses, and a held-out fit.",
+    label: "Sources of property data (selection, license, provenance)",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "Which property, system and conditions select the kind of source; a map of free sources read on their own pages (the ThermoML archive, the NIST Chemistry WebBook, the IUPAC-NIST Solubility Data Series, NASA Glenn coefficients, CODATA Key Values, Sander's Henry's law compilation, the ChemSep pure-component databank, PubChem for identity) with what each holds, how it is reached and cited, and what its licence allows; the licence classes and the four permissions (read, cite, copy, redistribute); measured, fitted and estimated values; the acceptance band of a fit derived from the measurements' uncertainty and the held-out deviation, with the engine's run of one measured series; a catalogue record read line by line.",
+    teaches: "Which property, system and conditions select the kind of source; a map of free sources read on their own pages (the ThermoML archive, the NIST Chemistry WebBook, the IUPAC-NIST Solubility Data Series, NASA Glenn coefficients, CODATA Key Values, Sander's Henry's law compilation, the ChemSep pure-component databank, PubChem for identity) with what each holds, how it is reached and cited, and what its license allows; the license classes and the four permissions (read, cite, copy, redistribute); measured, fitted and estimated values; the acceptance band of a fit derived from the measurements' uncertainty and the held-out deviation, with the engine's run of one measured series; a catalogue record read line by line.",
     theory: "sec:data-provenance-questions",
   },
   {
@@ -692,12 +697,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  Choupo record or comparison, and one thesis idea.  Every example says
     //  whether it was run.  It sits beside `property-data-sources`: that page
     //  is about measured values, this one about computed ones.
-    id: "open-molecular-tools", level: "advanced", blurb: "Open programs that compute properties from molecular structure, with licences.",
+    id: "open-molecular-tools", level: "advanced", blurb: "Open programs that compute properties from molecular structure, with licenses.",
     label: "From molecular structure to properties: the open tools",
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "Ideal-gas entropy from structure by rigid-rotor harmonic-oscillator statistics beside the engine's record; COSMO-SAC, UNIFAC and Dortmund UNIFAC as the engine evaluates them, against measured bubble temperatures and Table XI; Gibbs-ensemble acceptance; structure identity; the open programs with their licences.",
+    teaches: "Ideal-gas entropy from structure by rigid-rotor harmonic-oscillator statistics beside the engine's record; COSMO-SAC, UNIFAC and Dortmund UNIFAC as the engine evaluates them, against measured bubble temperatures and Table XI; Gibbs-ensemble acceptance; structure identity; the open programs with their licenses.",
     theory: "ch:cosmosac",
   },
   {
@@ -723,7 +728,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The internal consistency of property data without an outside measurement: a pure record's vapour pressure at its own normal boiling point must give one atmosphere, and binary equilibrium data must satisfy the Gibbs-Duhem equation (Herington area test). Thirteen records are tested live, then measured ethanol-water data.",
+    teaches: "The internal consistency of property data without an outside measurement: a pure record's vapor pressure at its own normal boiling point must give one atmosphere, and binary equilibrium data must satisfy the Gibbs-Duhem equation (Herington area test). Thirteen records are tested live, then measured ethanol-water data.",
     theory: "ch:fitted-model-limits",
   },
   {
@@ -737,7 +742,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Property data & parameters",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "The regression of an NRTL binary pair on measured bubble points, as the engine and the curation pipeline carry it out: the NRTL equation with b in kelvin; the bubble-point relation with the modified Raoult K-value of an ideal-gas vapour; the join of archive compounds to catalogue components by InChIKey; the admissible blocks; every laboratory regressed together; least squares, then the largest scaled residual; the grade on the largest residual and the cap of a single temperature or laboratory; the liquid-phase stability check; what a curated record establishes; which measurement constrains which parameter. The example file, or a ThermoML file loaded from disk, is regressed by the engine in the browser.",
+    teaches: "The regression of an NRTL binary pair on measured bubble points, as the engine and the curation pipeline carry it out: the NRTL equation with b in kelvin; the bubble-point relation with the modified Raoult K-value of an ideal-gas vapor; the join of archive compounds to catalogue components by InChIKey; the admissible blocks; every laboratory regressed together; least squares, then the largest scaled residual; the grade on the largest residual and the cap of a single temperature or laboratory; the liquid-phase stability check; what a curated record establishes; which measurement constrains which parameter. The example file, or a ThermoML file loaded from disk, is regressed by the engine in the browser.",
     theory: "ch:fittable",
   },
   {
@@ -764,10 +769,10 @@ export const METHOD_TOOLS: MethodTool[] = [
   {
     id: "mixture-equilibrium", level: "core",
     blurb: "Fugacity, gamma-phi and phi-phi, activity, and the map of the models.",
-    label: "A liquid mixture and its vapour: fugacity, activity and the models",
+    label: "A liquid mixture and its vapor: fugacity, activity and the models",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The system of every liquid-mixture model: a liquid in contact with its vapour at fixed temperature and pressure and the criterion of equal fugacities; the two ways to write the fugacity of the liquid (gamma-phi with the saturated-vapour coefficient and the Poynting factor in the reference, and phi-phi with one equation of state); modified Raoult's law as the low-pressure case and Raoult's law as gamma = 1; the activity coefficient as the derivative of the excess Gibbs energy and the Gibbs-Duhem equation as a check; positive and negative deviations, the azeotrope and the condition for a liquid to split in two; the map of the family (which model asks for which information, and what lies outside it: electrolytes and dissolved gases). One live engine run, ethanol and water at 343.15 K with the ideal solution and NRTL, with the modified Raoult reconstruction, the Gibbs-Duhem residual and the azeotrope read on its rows, and four problems on new states.",
+    teaches: "The system of every liquid-mixture model: a liquid in contact with its vapor at fixed temperature and pressure and the criterion of equal fugacities; the two ways to write the fugacity of the liquid (gamma-phi with the saturated-vapor coefficient and the Poynting factor in the reference, and phi-phi with one equation of state); modified Raoult's law as the low-pressure case and Raoult's law as gamma = 1; the activity coefficient as the derivative of the excess Gibbs energy and the Gibbs-Duhem equation as a check; positive and negative deviations, the azeotrope and the condition for a liquid to split in two; the map of the family (which model asks for which information, and what lies outside it: electrolytes and dissolved gases). One live engine run, ethanol and water at 343.15 K with the ideal solution and NRTL, with the modified Raoult reconstruction, the Gibbs-Duhem residual and the azeotrope read on its rows, and four problems on new states.",
     theory: "sec:mixture-equilibrium",
   },
   {
@@ -788,7 +793,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["engine", "reference"],
-    teaches: "Liquid-mixture models ordered by the information each requires about the pair: pure-component vapour pressures (ideal solution), constants regressed on the pair (Wilson, NRTL), groups (UNIFAC), sigma-profiles (COSMO-SAC), molecular constants with an association scheme (PC-SAFT).  Four are evaluated live on ethanol and water at 101.325 kPa against measured points, after an area test of the data; a fitted pair holds over the data it was regressed on.",
+    teaches: "Liquid-mixture models ordered by the information each requires about the pair: pure-component vapor pressures (ideal solution), constants regressed on the pair (Wilson, NRTL), groups (UNIFAC), sigma-profiles (COSMO-SAC), molecular constants with an association scheme (PC-SAFT).  Four are evaluated live on ethanol and water at 101.325 kPa against measured points, after an area test of the data; a fitted pair holds over the data it was regressed on.",
     theory: "ch:pcsaft",
   },
   {
@@ -827,7 +832,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The activity coefficient and the excess Gibbs energy; the local-composition relation; the Wilson, NRTL and UNIQUAC equations as the engine evaluates them, each beside its textbook form, worked on acetone + methanol with the catalogue's records; why the Wilson equation gives one liquid phase only; what the engine substitutes for a pair without parameters, and where a case authorises it; the choice among the three.",
+    teaches: "The activity coefficient and the excess Gibbs energy; the local-composition relation; the Wilson, NRTL and UNIQUAC equations as the engine evaluates them, each beside its textbook form, worked on acetone + methanol with the catalogue's records; why the Wilson equation gives one liquid phase only; what the engine substitutes for a pair without parameters, and where a case authorizes it; the choice among the three.",
     theory: "ch:activity",
   },
   {
@@ -853,7 +858,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Thermodynamics",
     kind: "notes", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "The PC-SAFT equation of state as the engine evaluates it: the reduced residual Helmholtz energy as a hard-chain, a dispersion and an association term, the temperature-dependent segment diameter and packing fraction, the dispersion series and combining rules with k_ij as a correction, Wertheim's site fractions closed to the association term, and the derivatives that give Z, P, the density roots and ln phi. Six worked examples: a live scan of the vapour root, the page's arithmetic set beside the engine's liquid roots and site fractions, and the recorded ethanol-water flash against a fitted model. The association scheme is part of the fit.",
+    teaches: "The PC-SAFT equation of state as the engine evaluates it: the reduced residual Helmholtz energy as a hard-chain, a dispersion and an association term, the temperature-dependent segment diameter and packing fraction, the dispersion series and combining rules with k_ij as a correction, Wertheim's site fractions closed to the association term, and the derivatives that give Z, P, the density roots and ln phi. Six worked examples: a live scan of the vapor root, the page's arithmetic set beside the engine's liquid roots and site fractions, and the recorded ethanol-water flash against a fitted model. The association scheme is part of the fit.",
     theory: "ch:pcsaft",
   },
   {
@@ -866,7 +871,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Separations & phase equilibria",
     kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The enthalpy-concentration diagram of a binary and the Ponchon-Savarit construction on it: saturated-liquid and saturated-vapour enthalpy as the engine prices them, tie lines, the difference points of the rectifying and stripping sections, internal flows by the lever rule, stages stepped off between them, minimum and total reflux, and the same column under constant molar overflow on the same equilibrium data.",
+    teaches: "The enthalpy-concentration diagram of a binary and the Ponchon-Savarit construction on it: saturated-liquid and saturated-vapor enthalpy as the engine prices them, tie lines, the difference points of the rectifying and stripping sections, internal flows by the lever rule, stages stepped off between them, minimum and total reflux, and the same column under constant molar overflow on the same equilibrium data.",
     theory: "ch:ponchon",
   },
   {
@@ -875,12 +880,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     //  minimised twice, 900 K apart, and the sulfur allotrope flips.  A
     //  one-unit page could not show it, which is why it is not a method
     //  page with a worked example.
-    id: "claus-gibbs", level: "advanced", blurb: "Gibbs minimisation of a Claus furnace and boiler, run live.",
+    id: "claus-gibbs", level: "advanced", blurb: "Gibbs minimization of a Claus furnace and boiler, run live.",
     label: "Gibbs equilibrium: the Claus thermal stage",
     discipline: "Reaction engineering",
     kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Equilibrium by Gibbs-energy minimisation under element balances: element potentials, the standard-state Gibbs energy of a species, an adiabatic temperature as the root of an enthalpy balance, the sulfur allotropes of a Claus furnace and boiler, and the H2S to SO2 ratio against the air rate, each worked on the bundled case claus01_thermal_stage.",
+    teaches: "Equilibrium by Gibbs-energy minimization under element balances: element potentials, the standard-state Gibbs energy of a species, an adiabatic temperature as the root of an enthalpy balance, the sulfur allotropes of a Claus furnace and boiler, and the H2S to SO2 ratio against the air rate, each worked on the bundled case claus01_thermal_stage.",
     theory: "ch:gibbs-reactor",
   },
   {
@@ -933,7 +938,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Separations & phase equilibria",
     kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The equilibrium flash as one stage: the component balance as an operating line of slope -L/V through (z, z) on the x-y diagram, the vapour fraction by the lever rule, K-values as the engine's thermodynamics gives them, the Rachford-Rice equation with the engine's phase test and solver, and the bubble and dew points as its two limits.",
+    teaches: "The equilibrium flash as one stage: the component balance as an operating line of slope -L/V through (z, z) on the x-y diagram, the vapor fraction by the lever rule, K-values as the engine's thermodynamics gives them, the Rachford-Rice equation with the engine's phase test and solver, and the bubble and dew points as its two limits.",
     theory: "ch:flash",
   },
   //  C747 P1 (2026-12-15): the entry chapter of the branch "Process formulation and balances".
@@ -971,7 +976,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Competition",
     discipline: "Process design & economics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "One ammonia flowsheet run as eight producers that differ in the cost of the hydrogen they buy and in scale (a declared teaching construction), each with its direct variable cost, cash cost and full cost; the producers sorted by cash cost into a cost curve with the demand as a knob, the marginal producer and the price it sets, who earns and who closes at that price, the public price drawn on the curve, the lump of capacity that moves the demand line to a cheaper step, and live runs of one producer at each price; then what decides the cost (the hydrogen price and the capital exponent that the costing method gives, with the correlations the engine extrapolates named), commodity against specialty on the variable share of the yearly cost, integration read as the hydrogen the plant can afford, contracts as three families of runs (the operating rate, take-or-pay on the bought feed, a formula price that follows the hydrogen cost), two regions with a freight per tonne and one ad valorem duty solved as a transport problem with import parity and netback, a licence as the royalty row of another case, barriers to entry as the band between cash and full cost, ten questions each answered by a row, a quiz and four problems with worked solutions.",
+    teaches: "One ammonia flowsheet run as eight producers that differ in the cost of the hydrogen they buy and in scale (a declared teaching construction), each with its direct variable cost, cash cost and full cost; the producers sorted by cash cost into a cost curve with the demand as a knob, the marginal producer and the price it sets, who earns and who closes at that price, the public price drawn on the curve, the lump of capacity that moves the demand line to a cheaper step, and live runs of one producer at each price; then what decides the cost (the hydrogen price and the capital exponent that the costing method gives, with the correlations the engine extrapolates named), commodity against specialty on the variable share of the yearly cost, integration read as the hydrogen the plant can afford, contracts as three families of runs (the operating rate, take-or-pay on the bought feed, a formula price that follows the hydrogen cost), two regions with a freight per tonne and one ad valorem duty solved as a transport problem with import parity and netback, a license as the royalty row of another case, barriers to entry as the band between cash and full cost, ten questions each answered by a row, a quiz and four problems with worked solutions.",
     theory: "sec:chemical-competition",
   },
   //  C666 (2026-12-20), slices K1-K2: which model to choose and which is worth developing, on two pans (what a model
@@ -994,7 +999,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Orders of magnitude",
     discipline: "Process design & economics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Water against a gas at ambient conditions in six ratios with the reason for each, the three transports on one logarithmic ruler of m2/s and the time to diffuse a length, twelve fluids on a map of viscosity against density, the molar volume of an ideal gas, the pressure under a head of water and the kilowatt-hour, the kettle, the entropy of vaporisation and the vapour pressure of three liquids, the ratio of a rate for ten kelvin, film coefficients and the resistance that governs, two lines and the cost rule, what a logarithmic axis hides, and a recall of the numbers; every value is a golden row of a case rounded by one rule to two significant figures, and each estimate is asked before the engine's value is shown.",
+    teaches: "Water against a gas at ambient conditions in six ratios with the reason for each, the three transports on one logarithmic ruler of m2/s and the time to diffuse a length, twelve fluids on a map of viscosity against density, the molar volume of an ideal gas, the pressure under a head of water and the kilowatt-hour, the kettle, the entropy of vaporization and the vapor pressure of three liquids, the ratio of a rate for ten kelvin, film coefficients and the resistance that governs, two lines and the cost rule, what a logarithmic axis hides, and a recall of the numbers; every value is a golden row of a case rounded by one rule to two significant figures, and each estimate is asked before the engine's value is shown.",
     theory: "sec:orders-of-magnitude",
     fedBy: "gui/src/case/ordersOfMagnitudeTable.json (bin/curate/c665_head_numbers_table.py, golden rows of headNumbers01-03, rate02, three exchangers and two lines; ordersOfMagnitudeScans.json is a recorded run)",
   },
@@ -1009,7 +1014,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Gibbs energy and chemical potential",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The Gibbs energy as the potential of a system at fixed temperature and pressure, the chemical potential as the change of it per mole added, the partial molar property and the sum over components, the Gibbs-Duhem relation, and the criterion of equilibrium for phases and for a reaction; read on water on its saturation line (the Gibbs energy and the fugacity coefficient equal in the liquid and the vapour at 450 K), on the element potentials of the water-gas shift (the stoichiometric sum of the chemical potentials), and on the liquid pair of water and 1-butanol (equal activities and the Gibbs-Duhem terms of the engine's table); three open problems with worked solutions.",
+    teaches: "The Gibbs energy as the potential of a system at fixed temperature and pressure, the chemical potential as the change of it per mole added, the partial molar property and the sum over components, the Gibbs-Duhem relation, and the criterion of equilibrium for phases and for a reaction; read on water on its saturation line (the Gibbs energy and the fugacity coefficient equal in the liquid and the vapor at 450 K), on the element potentials of the water-gas shift (the stoichiometric sum of the chemical potentials), and on the liquid pair of water and 1-butanol (equal activities and the Gibbs-Duhem terms of the engine's table); three open problems with worked solutions.",
     theory: "sec:chemical-potential",
   },
   //  C747 P3 (2026-12-15): the entry chapter of the sub-branch "Pure substances and cycles" of
@@ -1023,7 +1028,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "States of a pure fluid",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "How one substance divides the pressure-temperature plane into solid, liquid and vapour; the saturation line from the triple point to the critical point (vapour pressure against temperature); the vapour quality and the lever rule inside the dome, checked on the exhaust of an expansion; the latent heat as the temperature times the entropy difference and the Clapeyron slope of the line, checked on the engine's table; superheat and subcooling at the boiler pressure; and the four pairs of variables that fix a state on the plateau, read on a flash; three open problems with worked solutions.",
+    teaches: "How one substance divides the pressure-temperature plane into solid, liquid and vapor; the saturation line from the triple point to the critical point (vapor pressure against temperature); the vapor quality and the lever rule inside the dome, checked on the exhaust of an expansion; the latent heat as the temperature times the entropy difference and the Clapeyron slope of the line, checked on the engine's table; superheat and subcooling at the boiler pressure; and the four pairs of variables that fix a state on the plateau, read on a flash; three open problems with worked solutions.",
     theory: "sec:pure-fluid-states",
   },
   //  C747 P4 (2026-12-15): the entry chapter of the sub-branch "Phase equilibrium" of Thermodynamics.
@@ -1037,7 +1042,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Phases in contact",
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "What a liquid and a vapour in contact share (temperature, pressure and the chemical potential of each component); the phase rule counted from those equalities; the partial pressure and the K-value; and the first bubble and the last drop of an ideal binary of benzene and toluene at 101325 Pa, with the tie line and the lever rule between them, read on the engine's flash specified by a vapour fraction; three open problems with worked solutions.",
+    teaches: "What a liquid and a vapor in contact share (temperature, pressure and the chemical potential of each component); the phase rule counted from those equalities; the partial pressure and the K-value; and the first bubble and the last drop of an ideal binary of benzene and toluene at 101325 Pa, with the tie line and the lever rule between them, read on the engine's flash specified by a vapor fraction; three open problems with worked solutions.",
     theory: "sec:phases-in-contact",
   },
   //  C775 (2026-12-19): the entry chapter of the branch "Dynamics, instrumentation and control".  The
@@ -1058,7 +1063,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "recycle-and-purge", level: "core",
     blurb: "Two boundaries of a loop: recycle ratio, conversion per pass, purge.",
     label: "Recycle and purge",
-    discipline: "Modelling & scale-up", kind: "construction", status: "live",
+    discipline: "Modeling & scale-up", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "A flowsheet with a stream that returns has two boundaries: the outer one balances the fresh feed against the products, the mixer's adds the recycle and gives what the reactor is fed.  The conversion per pass divides the extent by the reactant entering the reactor, the overall conversion by the fresh reactant only; an inert leaves a loop only by its purge and rises until the purge carries out what the make-up brings; total moles are counted with a generation term; a bypass is the same splitter joined downstream.",
     theory: "sec:conv-recycle",
@@ -1068,10 +1073,18 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the three values of a verdict, a damaged pair, the critical point, an electrolyte outside its range, the
   //  anchor rows, the four questions; LIVE since slice L2 (quiz of five, three problems).
   {
+    id: "useful-model", level: "intro", blurb: "One motor sized by a law, a correlation and a rule.",
+    label: "What makes a model useful?",
+    discipline: "Modeling & scale-up", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "When a model changes a decision: the motor of a pump that lifts water through a line, answered by the bound of a law, by semi-empirical correlations (friction factor with its theoretical form and its calibrated numbers in two colors, the measurements that theory saves, the expected pump efficiency with its uncertainty) and by two rules of thumb, each with its margin on one axis of motor sizes; the decision margin of each quantity set beside its uncertainty, and where each kind of knowledge stops. One knob, the flow of water, runs pipe01_water_line and pump03_generic_selection; two worked problems and a quiz of four.",
+    theory: "sec:useful-model",
+  },
+  {
     id: "logic-and-measurement", level: "core",
     blurb: "What a run proves for any input, what only a measurement gives.",
     label: "Proof and assumption",
-    discipline: "Modelling & scale-up", kind: "construction", status: "live",
+    discipline: "Modeling & scale-up", kind: "construction", status: "live",
     origins: ["engine", "page"],
     teaches: "The two kinds of sentence a run says: the verdicts of the laws (mass, elements, energy, second law, exergy), true for any input and read from the file the engine writes, and the declared assumptions (an efficiency, a correlation, a pair of parameters) that only a measurement supplies; how far an assumed efficiency and a correlation move an answer (two numbers from two runs), a decanter whose every balance closes while the second liquid is lost, three equations of state near the critical point, a simple activity law outside its range, and the anchor rows, a hand check against a measurement; a quiz of five and three open problems with worked solutions.",
     theory: "sec:logic-and-measurement",
@@ -1098,7 +1111,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Not the villain",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The second-law ledger of one measured industrial butane splitter before and after a mechanical-vapour-recompression heat pump: the exergy the column itself destroys against the exergy the purchased steam loses in the drop to the reboiler, the duties, the compressor work and the COP, why a close-boiling split suits a heat pump, the COP against the published ones, primary energy and exergy bought and the second-law efficiency before and after, the heat-pump loop's own ledger, the three engine defects of the case stated as they are, and what a fair comparison with a membrane or another separation would need.",
+    teaches: "The second-law ledger of one measured industrial butane splitter before and after a mechanical-vapor-recompression heat pump: the exergy the column itself destroys against the exergy the purchased steam loses in the drop to the reboiler, the duties, the compressor work and the COP, why a close-boiling split suits a heat pump, the COP against the published ones, primary energy and exergy bought and the second-law efficiency before and after, the heat-pump loop's own ledger, the three engine defects of the case stated as they are, and what a fair comparison with a membrane or another separation would need.",
     theory: "sec:not-the-villain",
   },
   //  C588 (2026-12-19): the reboiler-condenser-choice chapter, after "column-design" in the Distillation node
@@ -1124,7 +1137,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     blurb: "What the packing correlations say against what was measured.",
     label: "Packings",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
-    origins: ["engine", "page", "assumption"],
+    origins: ["engine", "page", "reference", "assumption"],
     teaches: "What a packed bed asks of a correlation (the effective area, two film coefficients, the holdup and the pressure drop), a packing as a record and the sentence the engine prints for a packing declared with too few constants, two models on one bed, the effective area against two laboratories, the liquid and the gas film, the pressure drop, the holdup and the flood point, what the choice of law costs in the height of one bed, and the window of each law; three open problems with worked solutions.",
     theory: "sec:packing-correlations-chapter",
   },
@@ -1164,7 +1177,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Books from zero",
     discipline: "Process design & economics", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "The money of one spray-drying plant read year by year from the engine's three statements: the income statement from revenue to profit after tax, the cash-flow statement from profit to closing cash and the balance sheet that ties the two to the plant and its owners, with one number changed at a time (depreciable life, tax rate, discount rate, days of credit, the loan's rate and share) to see which rows move and which stay, then the internal rate of return, the payback, the break-even price, the itemised working capital, the sensitivity bars and a loan.",
+    teaches: "The money of one spray-drying plant read year by year from the engine's three statements: the income statement from revenue to profit after tax, the cash-flow statement from profit to closing cash and the balance sheet that ties the two to the plant and its owners, with one number changed at a time (depreciable life, tax rate, discount rate, days of credit, the loan's rate and share) to see which rows move and which stay, then the internal rate of return, the payback, the break-even price, the itemized working capital, the sensitivity bars and a loan.",
     theory: "sec:economics-from-zero",
   },
   //  C747 P8 (2026-12-19): the entry chapter of the branch "Unit operations".  What every separation does to
@@ -1241,7 +1254,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "The glass column: a distillation column seen from inside",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "A distillation column as a stack of plates, drawn in three dimensions from the engine's full MESH solution of a pilot glass column of benzene and toluene (or the industrial column of the same mixture): the temperature, liquid and vapour composition and the flows of every stage, the condenser, reflux, boil-up and reboiler; what the engine computed (profiles, flows, duties, tray rating), what the page derives from engine numbers (stage flows where unpublished) and what is drawn for the eye (froth, bubbles, motion, the timbre of the sound); the motion as the animation of a steady state; the same pilot at total reflux, where each setting of the heater adds a run to a table and the end compositions give the overall efficiency of the plates.",
+    teaches: "A distillation column as a stack of plates, drawn in three dimensions from the engine's full MESH solution of a pilot glass column of benzene and toluene (or the industrial column of the same mixture): the temperature, liquid and vapor composition and the flows of every stage, the condenser, reflux, boil-up and reboiler; what the engine computed (profiles, flows, duties, tray rating), what the page derives from engine numbers (stage flows where unpublished) and what is drawn for the eye (froth, bubbles, motion, the timbre of the sound); the motion as the animation of a steady state; the same pilot at total reflux, where each setting of the heater adds a run to a table and the end compositions give the overall efficiency of the plates.",
     theory: "sec:column-as-a-system",
   },
   //  C705 A2 (2026-12-13): the glass adsorption column, real mode.  The page runs
@@ -1254,7 +1267,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "The glass adsorption column",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; a time cursor that replays the engine's instants, two beds on one clock with their comparison table and both curves on one chart, a prediction asked before the run, three open problems with the worked solution apart, and an optional synthesised sound; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
+    teaches: "A fixed bed of adsorbent in a 50 mm glass column at true scale, from the engine's run of the bed in time with one of seven packings (13X beads of 1, 2 and 4 mm, extrudates, powder, 5A beads, activated-carbon granules): the pressure drop of the Ergun equation read on a differential gauge, the breakthrough time and the stoichiometric time, the capacity used and the length of unused bed; a time cursor that replays the engine's instants, two beds on one clock with their comparison table and both curves on one chart, a prediction asked before the run, three open problems with the worked solution apart, and an optional synthesized sound; what each packing changes (pressure drop, width of the front, capacity) and what it does not; what the engine computed, what the page divides, what is assumed sample data and what is drawn for the eye.",
     theory: "sec:packing-of-a-fixed-bed",
   },
   //  C551 (2026-11-30): the LIMITS of a fitted activity model, chapter Limits of
@@ -1268,7 +1281,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Thermodynamics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
     theory: "ch:fitted-model-limits",
-    teaches: "The validity of an activity model with regressed parameters: NRTL as the engine evaluates it and the window a pair record declares; the Gibbs-Duhem test of measured vapour-liquid data as the vleConsistency operation applies it (area test over the measured span, modified Raoult's law, isothermal point form); the infinite-dilution limit and why bubble points determine it weakly; the Gibbs-Helmholtz relation and the temperature slope a pair carries; pair additivity and the ternary term of the extended NRTL; the liquid-liquid partition as a ratio of two infinite-dilution activity coefficients; and ethanol, water and benzene at 298.15 K on the catalogue pairs and on the shipped set with ternary terms, against a fitted and a held-out set of tie lines and the spread between the two laboratories.",
+    teaches: "The validity of an activity model with regressed parameters: NRTL as the engine evaluates it and the window a pair record declares; the Gibbs-Duhem test of measured vapor-liquid data as the vleConsistency operation applies it (area test over the measured span, modified Raoult's law, isothermal point form); the infinite-dilution limit and why bubble points determine it weakly; the Gibbs-Helmholtz relation and the temperature slope a pair carries; pair additivity and the ternary term of the extended NRTL; the liquid-liquid partition as a ratio of two infinite-dilution activity coefficients; and ethanol, water and benzene at 298.15 K on the catalogue pairs and on the shipped set with ternary terms, against a fitted and a held-out set of tie lines and the spread between the two laboratories.",
   },
   {
     //  THE OWNER ASKED FOR THIS ONE BY NAME, and for a reason that is the
@@ -1312,7 +1325,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Property data & parameters",
     kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Why a second salt with a common ion changes a salt's solubility (common ion against ionic strength); what the single-salt Pitzer parameters predict for NaCl + KCl + water; how θ and ψ follow from a measured solubility curve by linear least squares, in-sample at the fitted temperature and held out at the others; the solubility product from a record or from the measured binary; the eutonic point; other second salts; a cooling crystallisation.",
+    teaches: "Why a second salt with a common ion changes a salt's solubility (common ion against ionic strength); what the single-salt Pitzer parameters predict for NaCl + KCl + water; how θ and ψ follow from a measured solubility curve by linear least squares, in-sample at the fitted temperature and held out at the others; the solubility product from a record or from the measured binary; the eutonic point; other second salts; a cooling crystallization.",
     theory: "ch:pitzer-hmw",
   },
   //  CHOOSING AN ELECTROLYTE MODEL (scope approved by Vitor, relayed by the
@@ -1448,11 +1461,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  family card stays on the same shelf.
   {
     id: "drying-balance", level: "core",
-    blurb: "Water to remove, heat required, heat supply and vapour destination of dryers.",
+    blurb: "Water to remove, heat required, heat supply and vapor destination of dryers.",
     label: "Moisture and heat balances of a dryer",
     discipline: "Heat transfer & energy", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Moisture content on the dry and wet bases, the water to remove from a conserved flow of dry solid, and the least heat the evaporation takes; the classification of dryers by two independent choices, heat supply (hot gas, heated wall, radiation) and vapour destination (carrier gas, condenser under vacuum, superheated steam), with the water balance of each destination; one solid carried through a direct dryer on an engine run and through a contact dryer under vacuum on a balance of the page; four open problems with worked solutions.",
+    teaches: "Moisture content on the dry and wet bases, the water to remove from a conserved flow of dry solid, and the least heat the evaporation takes; the classification of dryers by two independent choices, heat supply (hot gas, heated wall, radiation) and vapor destination (carrier gas, condenser under vacuum, superheated steam), with the water balance of each destination; one solid carried through a direct dryer on an engine run and through a contact dryer under vacuum on a balance of the page; four open problems with worked solutions.",
     theory: "sec:drying-balance",
   },
   {
@@ -1539,7 +1552,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "utilities-heat-quality", level: "core", blurb: "Utility levels, the level each duty takes, and the work of cold.", label: "Heating and cooling utilities",
     discipline: "Heat transfer & energy", kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The heating and cooling levels of the engine's utility catalogue (steam at three pressures, hot oil, molten salt, cooling water, chilled water, brine, evaporating ammonia) and the rule by which the engine assigns one to a duty: supply temperature at least dTmin from the duty, the closest level taken, no price compared.  The Carnot factor 1 - T0/T of heat; the saturation temperature of steam from the engine's water vapour-pressure equation; the work per unit of cold from the Carnot COP between evaporator and condenser and a fraction of it that is an input; the working range of seven refrigerants from their boiling point and critical temperature; the heat pump; the trade of exchanger area against utility as the minimum temperature difference falls; steam generation up to supercritical and its feedwater, as text.  Work per unit of heat, never money.",
+    teaches: "The heating and cooling levels of the engine's utility catalogue (steam at three pressures, hot oil, molten salt, cooling water, chilled water, brine, evaporating ammonia) and the rule by which the engine assigns one to a duty: supply temperature at least dTmin from the duty, the closest level taken, no price compared.  The Carnot factor 1 - T0/T of heat; the saturation temperature of steam from the engine's water vapor-pressure equation; the work per unit of cold from the Carnot COP between evaporator and condenser and a fraction of it that is an input; the working range of seven refrigerants from their boiling point and critical temperature; the heat pump; the trade of exchanger area against utility as the minimum temperature difference falls; steam generation up to supercritical and its feedwater, as text.  Work per unit of heat, never money.",
     theory: "ch:pinch",
   },
   {
@@ -1609,6 +1622,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "The variables that select a dryer (form of the feed, heat sensitivity, scale, batch or continuous, direct or indirect heat) and a selection tree that applies the rules of Mujumdar, Perry, van 't Land and Towler to them, each rule with the page it was read at. The nine common types drawn and compared, \"not cited\" where the books are silent; co-current, counter-current and cross-flow contact from the engine's own runs, with the balances as the engine solves them; the handbooks' selection tables; the tests that precede a purchase.",
     theory: "ch:drying",
+  },
+  //  C1034 (2026-12-23, Vítor): the condenser takes the water, the pump the gas that stays a gas; the
+  //  choked duct on lavalNozzle.ts, the vapour pressure of ice from phase01_water_full.
+  {
+    id: "freeze-drying", level: "core", blurb: "Condenser, vacuum pump, choked duct, air and valve of a freeze dryer.",
+    label: "Freeze drying: where the vapor goes",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Why the condenser of a freeze dryer removes the water vapor and the vacuum pump only the gas that does not condense: the vapor pressures of ice at the temperatures of the product and of the coils; the volume of a kilogram of vapor at the chamber pressure against the volume at the pump; the choked flow of vapor through the duct and the largest drying area it serves, with the duct diameter as a control; the layer of air or nitrogen at the ice and its share of the flow in the duct; the isolation valve and the pressure rise test; the nitrogen bleed that sets the chamber pressure. Seven worked examples, three problems with solutions and a quiz of six.",
+    theory: "sec:freeze-dryer-vapor",
+    fedBy: "gui/src/ui/methods/freezeDryingTable.json (bin/curate/c1034_freeze_drying_rows.py: the sublimation line of phase01_water_full) and the gas records of lavalNozzle.ts",
   },
   //  COMMISSIONED 2026-11-21 (DEV.md 4c C464), Vitor's own story: a home
   //  dehumidifier whose temperature dips every ~4.5 h turned out to be a full
@@ -1681,13 +1705,13 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "sec:control-valve",
   },
   //  C721 (2026-12-15, slice G1a; docs/design/c721-dimensionless-groups.md): the home of the
-  //  dimensionless groups of transport, text and formulas only (no number of the engine yet, so
-  //  no origin is drawn).  `theory` is the Theory Guide subsection of slice G1b.
+  //  dimensionless groups of transport, text and formulas; the one engine result it draws is the
+  //  friction factor of recorded pipe runs (C1030).  `theory` is the Theory Guide subsection of slice G1b.
   {
     id: "dimensionless-groups", level: "intro", blurb: "What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare.",
     label: "Dimensionless groups: ratios of mechanisms",
-    discipline: "Modelling & scale-up", kind: "construction", status: "live",
-    origins: [],
+    discipline: "Modeling & scale-up", kind: "construction", status: "live",
+    origins: ["engine"],
     teaches: "That a dimensionless group is the quotient of two terms of a balance, each term a mechanism: the three diffusivities of momentum, heat and mass; the Reynolds number as inertia against viscous diffusion; the Prandtl, Schmidt and Lewis numbers as ratios of properties; the Péclet number as convection against diffusion; the Nusselt, Sherwood and Stanton numbers as a film coefficient made dimensionless; the Chilton-Colburn analogy between heat and mass; the Biot number as the resistance inside a body against the one outside; the Damköhler number as reaction against transport; and which groups keep their home in the chapter of their equipment.",
     theory: "sec:dimensionless-groups",
   },
@@ -1700,14 +1724,14 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  regimes and similarity; master and slave; correlations in practice.
   //  Friction and Nusselt only, SYNTHETIC data: the curves are the engine's
   //  own correlations, swept by the witness moody02_correlation_sweeps and
-  //  run in the browser.  ON THE "Modelling & scale-up" SHELF, which opened
+  //  run in the browser.  ON THE "Modeling & scale-up" SHELF, which opened
   //  for it (Vitor, 2026-10-20): the page is about method, and friction and
   //  Nusselt are only its two examples.  `theory` is the Theory Guide's
   //  transport chapter.
   {
     id: "correlation-simplicity", level: "intro", blurb: "Why dimensional analysis leaves correlations arbitrary, and what makes them simple.",
     label: "Dimensional analysis and the form of correlations",
-    discipline: "Modelling & scale-up", kind: "construction", status: "live",
+    discipline: "Modeling & scale-up", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "That the Buckingham Pi theorem fixes the arguments of a correlation and not its form, and that the simplicity of engineering correlations comes from asymptotic regimes (laminar 64/Re, fully rough flow), from the slaving of fast variables to slow ones, and from the narrow range and generous tolerance of a fit; the engine's friction and Nusselt sweeps are read beside the arithmetic.",
     theory: "ch:why-transport",
@@ -1724,7 +1748,7 @@ export const METHOD_TOOLS: MethodTool[] = [
   {
     id: "fast-and-slow", level: "advanced", blurb: "Reduced models from fast and slow variables, with error and window.",
     label: "Separation of time scales",
-    discipline: "Modelling & scale-up", kind: "construction", status: "live",
+    discipline: "Modeling & scale-up", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
     teaches: "A fast variable that has settled is replaced by an algebraic relation; the error of the reduction is ε^(1/(1−ε)) for first-order parts, read from engine runs of the full and the reduced model, inverted into a validity window at a stated tolerance, and set against the explicit step bound of the full model.",
     theory: "ch:stiff-ode",
@@ -1782,7 +1806,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Hydraulics & control", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The letdown of a liquid or a gas across a valve as an isenthalpic expansion: the outlet temperature and vapour fraction from the enthalpy balance as the engine's valve solves it, the ammonia separator liquid let down 140 -> 20 -> 1 bar (dissolved gas first, then the ammonia flashing, the volume growing about forty times); the Joule-Thomson temperature change and the choked mass flow of the purge gas at a pressure ratio of 70; the vena contracta against the vapour pressure (cavitation, flashing, the liquid choke, F_L a control); staged trims, installation, power-recovery turbines and expanders; and noise as a fraction of the dissipated power.",
+    teaches: "The letdown of a liquid or a gas across a valve as an isenthalpic expansion: the outlet temperature and vapor fraction from the enthalpy balance as the engine's valve solves it, the ammonia separator liquid let down 140 -> 20 -> 1 bar (dissolved gas first, then the ammonia flashing, the volume growing about forty times); the Joule-Thomson temperature change and the choked mass flow of the purge gas at a pressure ratio of 70; the vena contracta against the vapor pressure (cavitation, flashing, the liquid choke, F_L a control); staged trims, installation, power-recovery turbines and expanders; and noise as a fraction of the dissipated power.",
     theory: "ch:bubble-dew-ref",
   },
   {
@@ -1803,11 +1827,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  props/thermo/steamDistillation01_benzene_water (three-phase flash scans of water + benzene, the two
   //  vapour-pressure laws) through a generated table; the hand rule, the steam ratio and the lever rule are the page's.
   {
-    id: "steam-distillation", level: "core", blurb: "Two immiscible liquids boil where their vapour pressures add up.",
+    id: "steam-distillation", level: "core", blurb: "Two immiscible liquids boil where their vapor pressures add up.",
     label: "Steam distillation",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
-    teaches: "Why water and an organic liquid that stay apart boil together below the boiling point of either: the sum of the two vapour pressures against the pressure of the still, the three-phase boiling temperature read from the engine's flash of water and benzene beside the hand rule and one measured boiling point, the vapour and the mass of steam per kilogram of organic from the molar masses, the plateau and the lever rule that says which liquid goes first, the same still at a lower pressure, and when the method is the choice; a quiz of five and two problems with worked solutions.",
+    teaches: "Why water and an organic liquid that stay apart boil together below the boiling point of either: the sum of the two vapor pressures against the pressure of the still, the three-phase boiling temperature read from the engine's flash of water and benzene beside the hand rule and one measured boiling point, the vapor and the mass of steam per kilogram of organic from the molar masses, the plateau and the lever rule that says which liquid goes first, the same still at a lower pressure, and when the method is the choice; a quiz of five and two problems with worked solutions.",
     theory: "sec:steam-distillation",
   },
   //  The ternary sequel of the batch still (residue curve maps): the
@@ -1823,7 +1847,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
     theory: "ch:residue-curves",
-    teaches: "The residue curve as the path of a simple still's pot, dx/dxi = x - y*, with y* from the engine's bubble point (NRTL, ideal-gas vapour) and the boiling temperature rising along it; the singular points (pure components and azeotropes) as unstable nodes, stable nodes and saddles, read from the temperatures around them and from the eigenvalues of the Jacobian; the distillation boundaries out of the saddles and the regions they separate; the lever rule and the direct and indirect limiting splits of a feed, with the component balance checked; the two-liquid check of the single-liquid map; and the ways round a boundary (entrainer, decanter, pressure, recycle), on maps the engine computes for five ternaries, with each pair's fit grade shown and published azeotropes beside the engine's.",
+    teaches: "The residue curve as the path of a simple still's pot, dx/dxi = x - y*, with y* from the engine's bubble point (NRTL, ideal-gas vapor) and the boiling temperature rising along it; the singular points (pure components and azeotropes) as unstable nodes, stable nodes and saddles, read from the temperatures around them and from the eigenvalues of the Jacobian; the distillation boundaries out of the saddles and the regions they separate; the lever rule and the direct and indirect limiting splits of a feed, with the component balance checked; the two-liquid check of the single-liquid map; and the ways round a boundary (entrainer, decanter, pressure, recycle), on maps the engine computes for five ternaries, with each pair's fit grade shown and published azeotropes beside the engine's.",
   },
   //  C501 (2026-11-25): column design for a REAL mixture, the ideal one as its
   //  control.  Four cards: feasibility (the lever rule and the azeotrope), the
@@ -1865,7 +1889,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference"],
     theory: "ch:column-network",
-    teaches: "The number of sequences of simple columns for N products, direct and indirect; the sequencing heuristics; the vapour load of a sequence against the reboiler duty the engine publishes; the network balance that fixes every column's job and every recycle; azeotropes and boundaries; the shortcut as the engine evaluates it and where it holds; feed stages by sweep; the solvent circulation and the pressure as network variables; closing the recycle; two shipped plants against the procedure.",
+    teaches: "The number of sequences of simple columns for N products, direct and indirect; the sequencing heuristics; the vapor load of a sequence against the reboiler duty the engine publishes; the network balance that fixes every column's job and every recycle; azeotropes and boundaries; the shortcut as the engine evaluates it and where it holds; feed stages by sweep; the solvent circulation and the pressure as network variables; closing the recycle; two shipped plants against the procedure.",
   },
   //  C674 (2026-12-12): the DOOR of the Reactors family.  The chapter starts at the reacting
   //  volume (in - out + generation = accumulation, the rate as generation), specialises the
@@ -1921,7 +1945,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Gibbs reactor and approach to equilibrium",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Gibbs-energy minimisation with element balances and element potentials; the reactor models by the data available; the temperature approach, with chemistry evaluated at T plus or minus ΔT while enthalpy, saturation pressure and the energy balance stay at T; the sign assigned by the engine from the thermicity, plus for exothermic and minus for endothermic; the restrictions of one empirical, global parameter; the fractional approach and the effectiveness factor; Gibbs beds in series; published approach values; each relation as the engine's gibbsReactor evaluates it, with worked examples on two engine runs.",
+    teaches: "Gibbs-energy minimization with element balances and element potentials; the reactor models by the data available; the temperature approach, with chemistry evaluated at T plus or minus ΔT while enthalpy, saturation pressure and the energy balance stay at T; the sign assigned by the engine from the thermicity, plus for exothermic and minus for endothermic; the restrictions of one empirical, global parameter; the fractional approach and the effectiveness factor; Gibbs beds in series; published approach values; each relation as the engine's gibbsReactor evaluates it, with worked examples on two engine runs.",
     theory: "sec:gibbs-maps",
   },
   //  COMMISSIONED 2026-10-02 (DEV.md 4c, C31): the tabulated reaction
@@ -1976,7 +2000,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Equilibrium composition maps and the temperature approach",
     discipline: "Reaction engineering", kind: "notes", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The equilibrium composition of a reacting mixture as a Gibbs minimisation under the element balances, mapped over temperature and pressure: its shape follows from the sign of the reaction enthalpy and of the mole change. A temperature approach displaces the chemistry along the curve, its effect is the local slope times the magnitude, the engine assigns its sign at every cell from the overall thermicity, and a minor product of opposite thermicity is moved beyond equilibrium. The standard Gibbs energy of three overall routes to ammonia, the biological routes carrying no H₂ feed, closes the chapter; the temperature approach does not transfer to an enzyme.",
+    teaches: "The equilibrium composition of a reacting mixture as a Gibbs minimization under the element balances, mapped over temperature and pressure: its shape follows from the sign of the reaction enthalpy and of the mole change. A temperature approach displaces the chemistry along the curve, its effect is the local slope times the magnitude, the engine assigns its sign at every cell from the overall thermicity, and a minor product of opposite thermicity is moved beyond equilibrium. The standard Gibbs energy of three overall routes to ammonia, the biological routes carrying no H₂ feed, closes the chapter; the temperature approach does not transfer to an enzyme.",
     theory: "sec:gibbs-maps",
   },
   //  COMMISSIONED 2026-09-27 (C11), in the architect's words: "assume
@@ -2103,7 +2127,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     id: "breakthrough", level: "core", blurb: "Breakthrough curve, stoichiometric front and mass-transfer zone of a fixed bed.", label: "Fixed-bed adsorption: the breakthrough curve",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The fixed-bed adsorber as a handbook chapter with a live engine: the breakthrough curve and its three times, the bed balance with axial dispersion and a linear driving force, the Langmuir isotherm and its separation factor, the stoichiometric front (retention factor, front velocity, stoichiometric time), favourable and unfavourable isotherms, the mass-transfer zone, bed utilisation and the length of unused bed, the effect of temperature and pressure, and the constant-velocity closure, each as the engine's fixedBedAdsorber evaluates it.",
+    teaches: "The fixed-bed adsorber as a handbook chapter with a live engine: the breakthrough curve and its three times, the bed balance with axial dispersion and a linear driving force, the Langmuir isotherm and its separation factor, the stoichiometric front (retention factor, front velocity, stoichiometric time), favorable and unfavorable isotherms, the mass-transfer zone, bed utilization and the length of unused bed, the effect of temperature and pressure, and the constant-velocity closure, each as the engine's fixedBedAdsorber evaluates it.",
     theory: "ch:adsorption",
   },
   //  THE DESIGN METHOD BESIDE THE CURVE (2026-09-15, Vítor: an EduTool on
@@ -2153,12 +2177,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  (PneumaticConveyor.cpp) in the same form and says so.  Record:
   //  docs/design/fluidised-bed-hydrodynamics.md.
   {
-    id: "fluidised-beds", level: "core", blurb: "Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.",
-    label: "Fluidised beds: minimum fluidisation, regimes and bubbles",
+    id: "fluidised-beds", level: "core", blurb: "Minimum fluidization, Geldart groups, regimes, bubbles and gas bypass.",
+    label: "Fluidized beds: minimum fluidization, regimes and bubbles",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["page", "assumption"],
     theory: "sec:fluidised-bed",
-    teaches: "Ergun's pressure drop against the weight of a bed fixes the minimum fluidisation velocity, set beside Wen and Yu's correlation; Geldart's groups on an approximate map; the terminal velocity from the drag balance and the velocities that bound the regimes; bubble growth, bed expansion and the gas that bypasses the solid; the size classes the gas carries out. Every number is the chapter's own arithmetic: the engine lacks a fluidised bed.",
+    teaches: "Ergun's pressure drop against the weight of a bed fixes the minimum fluidization velocity, set beside Wen and Yu's correlation; Geldart's groups on an approximate map; the terminal velocity from the drag balance and the velocities that bound the regimes; bubble growth, bed expansion and the gas that bypasses the solid; the size classes the gas carries out. Every number is the chapter's own arithmetic: the engine lacks a fluidized bed.",
   },
   //  THE BATCH HALF of the membrane physics (2026-09-22).  Everything this
   //  page needs was already in the engine -- the transport laws, the osmotic
@@ -2181,14 +2205,14 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "The membrane as a separator",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "A feed split into permeate and retentate by a selective barrier: the overall and component balances that hold for every membrane process (reverse osmosis, nanofiltration, ultrafiltration, microfiltration, gas separation, pervaporation, electrodialysis), recovery, stage cut, observed and intrinsic rejection; the driving force and flux law of each variant; concentration polarisation as the difference between the wall and the bulk; one spiral-wound reverse-osmosis element read live from the engine, its balances closed and its flux law tested on the wall concentration; four open problems with worked solutions.",
+    teaches: "A feed split into permeate and retentate by a selective barrier: the overall and component balances that hold for every membrane process (reverse osmosis, nanofiltration, ultrafiltration, microfiltration, gas separation, pervaporation, electrodialysis), recovery, stage cut, observed and intrinsic rejection; the driving force and flux law of each variant; concentration polarization as the difference between the wall and the bulk; one spiral-wound reverse-osmosis element read live from the engine, its balances closed and its flux law tested on the wall concentration; four open problems with worked solutions.",
     theory: "sec:membrane-separation",
   },
   {
     id: "uf-virtual-lab", level: "core", blurb: "Ultrafiltration bench: tables, plateau and optimum concentration.", label: "Ultrafiltration bench: PEG and salt on a plate-and-frame module",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The gel-polarisation flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)); the plant room runs the engine's two chained batch cases live (concentration, then wash) for the C_D, salt target, R_s and polymer sieving the reader sets, with the page's quadrature kept as a marked hand check.",
+    teaches: "The gel-polarization flux of an ultrafiltration module against pressure and concentration, as the laboratory protocol records it (two tables and three figures) on a recorded run of the engine's bench case; the salt rejection; and the concentration to stop at before washing, by three readings: the parabola of the protocol, c_g/e, and the minimum of the total time, C* = c_g exp(-N/(N-1)); the plant room runs the engine's two chained batch cases live (concentration, then wash) for the C_D, salt target, R_s and polymer sieving the reader sets, with the page's quadrature kept as a marked hand check.",
     theory: "sec:uf-batch-plant",
   },
   {
@@ -2332,12 +2356,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:newton-tears",
   },
   {
-    id: "linear-algebra-without-pain", level: "core", blurb: "LU factorisation, pivoting, conditioning, block structure and definiteness.",
+    id: "linear-algebra-without-pain", level: "core", blurb: "LU factorization, pivoting, conditioning, block structure and definiteness.",
     label: "Linear algebra of the Newton step",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["page", "assumption"],
-    teaches: "The linear algebra under every Newton step J Δx = −F: LU factorisation and its reuse, partial pivoting, the condition number, block-tridiagonal structure, the quadratic form and its definiteness, and conjugate gradient. Each section states its relation and validity, derives it, and gives a worked example; the figures evaluate the chapter's own two- and three-equation tables, and each statement about the engine carries its source file and line.",
+    teaches: "The linear algebra under every Newton step J Δx = −F: LU factorization and its reuse, partial pivoting, the condition number, block-tridiagonal structure, the quadratic form and its definiteness, and conjugate gradient. Each section states its relation and validity, derives it, and gives a worked example; the figures evaluate the chapter's own two- and three-equation tables, and each statement about the engine carries its source file and line.",
     theory: "ch:linear-algebra-without-pain",
   },
   {
@@ -2358,12 +2382,12 @@ export const METHOD_TOOLS: MethodTool[] = [
     theory: "ch:wegstein",
   },
   {
-    id: "active-set-qp", level: "advanced", blurb: "The working set of a constrained quadratic programme, and its multipliers.",
+    id: "active-set-qp", level: "advanced", blurb: "The working set of a constrained quadratic program, and its multipliers.",
     label: "Quadratic programming with constraints (active set)",
     discipline: "Flowsheeting & numerics", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The active-set method for a convex quadratic programme: the equality-constrained step on the working set, the blocking step length, and the release of a constraint whose multiplier is negative, on the check problem Choupo asserts to 1e-9 before every constrained optimisation. The same solver reconciles a laboratory water analysis that does not balance on charge, and each law's multiplier is the number of standard deviations it moves each measurement.",
+    teaches: "The active-set method for a convex quadratic program: the equality-constrained step on the working set, the blocking step length, and the release of a constraint whose multiplier is negative, on the check problem Choupo asserts to 1e-9 before every constrained optimization. The same solver reconciles a laboratory water analysis that does not balance on charge, and each law's multiplier is the number of standard deviations it moves each measurement.",
     theory: "ch:active-set-qp",
   },
   //  COMMISSIONED 2026-11-24 (DEV.md 4c C494), Vitor, scope approved: three
@@ -2374,11 +2398,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  arrives at a design, and on the linear-solves path after the page whose
   //  QP every SQP step solves.
   {
-    id: "optimizers", level: "advanced", blurb: "Nelder-Mead, SQP, MADS, Bayesian optimisation; shadow prices; integer variables (MINLP).",
-    label: "Optimisation of a flowsheet",
+    id: "optimizers", level: "advanced", blurb: "Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; integer variables (MINLP).",
+    label: "Optimization of a flowsheet",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Optimisation of a flowsheet by three methods and the selection among them. A cost, a purity limit and two variables (stage count, reflux ratio) form one test problem, smooth and stepped. The closed-form optimum and the Lagrange multiplier as a shadow price are derived. Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes. The shipped integer case optim06 shows the enumeration, with the multiplier checked against the engine. The selection by the shape of the problem and the no free lunch theorem follow. Bayesian optimisation with a Gaussian process and expected improvement follows, with the engine's measured comparison against sqp. A closing group reads the engine's MADS in parallel blocks, its quadratic search step, and column design by relaxation, with optim14, the column problem of 1993, and integer decisions, with optim17, whose two integers are searched by neighbourhood and exhaustively.",
+    teaches: "Optimization of a flowsheet by three methods and the selection among them. A cost, a purity limit and two variables (stage count, reflux ratio) form one test problem, smooth and stepped. The closed-form optimum and the Lagrange multiplier as a shadow price are derived. Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes. The shipped integer case optim06 shows the enumeration, with the multiplier checked against the engine. The selection by the shape of the problem and the no free lunch theorem follow. Bayesian optimization with a Gaussian process and expected improvement follows, with the engine's measured comparison against sqp. A closing group reads the engine's MADS in parallel blocks, its quadratic search step, and column design by relaxation, with optim14, the column problem of 1993, and integer decisions, with optim17, whose two integers are searched by neighborhood and exhaustively.",
     theory: "ch:sqp",
   },
   //  COMMISSIONED 2026-12-07 (DEV.md 4c C641), the owner: "esse e um algoritmo importante ... Eu quero entender
@@ -2386,11 +2410,11 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  the fog, a picture before each equation, and a last section on every device the engine adds to the formula.
   //  It runs optim04 (BFGS) beside optim16 (DFP) and draws the page's own DFP and BFGS on two variables.
   {
-    id: "quasi-newton", level: "advanced", blurb: "How an optimiser learns curvature from its steps: DFP and BFGS.",
+    id: "quasi-newton", level: "advanced", blurb: "How an optimizer learns curvature from its steps: DFP and BFGS.",
     label: "Quasi-Newton methods: DFP and BFGS",
     discipline: "Flowsheeting & numerics", kind: "construction", status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "How an optimiser that is given no curvature learns it from the steps it takes. The chapter goes from a walker in fog, to the secant in one variable, to the secant condition in many, to the two rules that fill in what the condition leaves open: DFP changes the curvature matrix least, BFGS its inverse. A worked example by hand on a quadratic, the learnt bowl after zero, one and two steps, the paths of both rules on Rosenbrock's valley under an exact and an inexact line search, and the engine's own optim04 (BFGS) beside optim16 (DFP) follow. The last section names every device the engine adds to the textbook formula, with the line of the run that announces it.",
+    teaches: "How an optimizer that is given no curvature learns it from the steps it takes. The chapter goes from a walker in fog, to the secant in one variable, to the secant condition in many, to the two rules that fill in what the condition leaves open: DFP changes the curvature matrix least, BFGS its inverse. A worked example by hand on a quadratic, the learned bowl after zero, one and two steps, the paths of both rules on Rosenbrock's valley under an exact and an inexact line search, and the engine's own optim04 (BFGS) beside optim16 (DFP) follow. The last section names every device the engine adds to the textbook formula, with the line of the run that announces it.",
     theory: "sec:sqp-dfp-bfgs",
   },
   {
@@ -2610,7 +2634,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "construction",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "The plot plan as three quantities (safety distance, pipe length, access): item extents from the sizer, separation edge to edge or centre to centre and its keying on kinds of equipment, why no spacing table is shipped, the draft arrangement, the downwind sector and zone-envelope checks on declared sources, and routed pipe lengths and plot area, each computed on the ammonia loop's declared plan by the engine in the browser and set beside the chapter's own arithmetic.",
+    teaches: "The plot plan as three quantities (safety distance, pipe length, access): item extents from the sizer, separation edge to edge or center to center and its keying on kinds of equipment, why no spacing table is shipped, the draft arrangement, the downwind sector and zone-envelope checks on declared sources, and routed pipe lengths and plot area, each computed on the ammonia loop's declared plan by the engine in the browser and set beside the chapter's own arithmetic.",
     theory: "ch:size-vessel",
   },
   //  COMMISSIONED 2026-10-19 (DEV.md 4c C101): "Sera que podes fazer um
@@ -2651,7 +2675,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The wall of a vessel and its bare-module cost as functions of the material (allowable stress, material factor, pressure factor), run by the engine on one vessel in every material record; the families of materials in the order of use; metallurgy (crystal structure, iron-carbon diagram, ductile-brittle transition, creep, welding, sensitisation); corrosion allowance, cracking mechanisms, hydrogen attack and ammonia cracking; gaskets, seals and elastomers.",
+    teaches: "The wall of a vessel and its bare-module cost as functions of the material (allowable stress, material factor, pressure factor), run by the engine on one vessel in every material record; the families of materials in the order of use; metallurgy (crystal structure, iron-carbon diagram, ductile-brittle transition, creep, welding, sensitization); corrosion allowance, cracking mechanisms, hydrogen attack and ammonia cracking; gaskets, seals and elastomers.",
     theory: "ch:size-vessel",
   },
   //  Route screening (C24, 2026-09-29): three known routes to methanol
@@ -2767,7 +2791,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["engine", "page", "assumption"],
-    teaches: "Eight errors that recur in a plant-design economics chapter, each as the wrong and the right calculation on the same inputs: a quantity sold above the production, a break-even on another revenue than the NPV's, tax charged on sales, a royalty outside its patent window, a working capital chosen for its result, a discount rate read as the cause of an IRR, a utility bill in the wrong unit, and a cost per square metre without a declaration. Each is set beside the engine's own printed numbers for a spray-drying plant (cash flow, break-evens with the price put back, tax of the first year, royalty, working capital, IRR, building by room grade), with editable illustrations, and with what the engine refuses, announces or leaves unchecked.",
+    teaches: "Eight errors that recur in a plant-design economics chapter, each as the wrong and the right calculation on the same inputs: a quantity sold above the production, a break-even on another revenue than the NPV's, tax charged on sales, a royalty outside its patent window, a working capital chosen for its result, a discount rate read as the cause of an IRR, a utility bill in the wrong unit, and a cost per square meter without a declaration. Each is set beside the engine's own printed numbers for a spray-drying plant (cash flow, break-evens with the price put back, tax of the first year, royalty, working capital, IRR, building by room grade), with editable illustrations, and with what the engine refuses, announces or leaves unchecked.",
     theory: "ch:economics",
   },
   {
@@ -2798,7 +2822,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     discipline: "Process design & economics", kind: "notes",
     status: "live",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "The cost of manufacture itemised and in the engine's three terms; the crew from shifts and hours; straight-line depreciation and asset classes; the cash flow with construction years, ramp-up, start-up cost and a loan; NPV, IRR and paybacks; the operating, NPV and price break-evens; one-at-a-time sensitivity and the price elasticity; price levels, currency and market arithmetic. Two bundled cases run in the browser and the engine's printed terms are set beside the chapter's relations.",
+    teaches: "The cost of manufacture itemized and in the engine's three terms; the crew from shifts and hours; straight-line depreciation and asset classes; the cash flow with construction years, ramp-up, start-up cost and a loan; NPV, IRR and paybacks; the operating, NPV and price break-evens; one-at-a-time sensitivity and the price elasticity; price levels, currency and market arithmetic. Two bundled cases run in the browser and the engine's printed terms are set beside the chapter's relations.",
     theory: "ch:economics",
   },
   //  COMMISSIONED 2026-11-03 (DEV.md 4c C212, the market side): where to
@@ -2821,12 +2845,12 @@ export const METHOD_TOOLS: MethodTool[] = [
   //  engine's own published plans drawn with the same bars.
   {
     id: "campaign-plan", level: "core", blurb: "Lots, limiting cycle time, campaigns and yearly hours of a batch plant.",
-    label: "Batch plant organisation: lots, campaigns and the Gantt chart",
+    label: "Batch plant organization: lots, campaigns and the Gantt chart",
     discipline: "Process design & economics", kind: "construction",
     status: "live",
     theory: "sec:campaign-ledger",
     origins: ["engine", "page", "reference", "assumption"],
-    teaches: "Organisation of a batch plant: the stages of a train, the lot and the number of lots, the cycle and limiting cycle time of a stage, units in and out of phase, campaigns and changeovers against the year's available hours, a continuous spray dryer inside a lot regime, and the order of several products with directional cleans. The chapter derives the limiting cycle time, the campaign span and the order independence, and reads the plans that the engine published for an apalutamide and a donepezil plant, in eight worked examples.",
+    teaches: "Organization of a batch plant: the stages of a train, the lot and the number of lots, the cycle and limiting cycle time of a stage, units in and out of phase, campaigns and changeovers against the year's available hours, a continuous spray dryer inside a lot regime, and the order of several products with directional cleans. The chapter derives the limiting cycle time, the campaign span and the order independence, and reads the plans that the engine published for an apalutamide and a donepezil plant, in eight worked examples.",
   },
   //  WHICH SOLVENT, OR WHICH SOLVENT MIXTURE (2026-10-21, DEV.md 4c C128,
   //  Vitor: the student PREDICTS the best composition before the curve is
@@ -2885,6 +2909,47 @@ export const METHOD_TOOLS: MethodTool[] = [
     teaches: "Constant-pressure cake filtration: Ruth's law derived, K_p and B from the engine's own properties and set beside the printed answers of the textbook example, the cycle as filtration, washing and a dead time, and the average rate over the whole cycle, whose maximum lies where the time that grows as V squared equals the dead time. Seven worked examples on the engine's run of filter02_caco3_pressWashing, one more engine run at the best volume, the loss of rate by opening early or late, and the number of presses.",
     theory: "sec:cakeFilter-batchPress",
   },
+  //  C1033 part 1 (2026-12-23, Vítor: the chapter must treat the MOMENTS of the size
+  //  distribution): solubility, yield, rates, population balance, moments and their closure,
+  //  on the crystalliser cases that ship; one live run (crystalliser02_msmpr, vessel volume).
+  {
+    id: "crystallization", level: "core", blurb: "Yield, population balance and moments of the crystal size distribution.",
+    label: "Crystallization",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "assumption"],
+    teaches: "Crystallization from solution: solubility, supersaturation and the metastable zone; the yield as a solute balance and the choice between cooling, evaporation and an antisolvent from the slope of the solubility curve; nucleation and growth rates; the population balance of the stirred continuous crystallizer, derived, and its exponential solution read as a straight line of ln n; the moments of the size distribution (number, length, surface, volume), the mean sizes and the coefficient of variation as ratios of moments; the moment equations, why they close when growth is independent of size, which growth laws leave them open, and the solution by classes; the supersaturation from the solute balance; the residence time against mean size, yield and nucleation, with a live run of crystalliser02_msmpr. Ten worked examples, five problems with solutions and a quiz of seven.",
+    theory: "ch:crystalliser",
+    fedBy: "gui/src/ui/methods/crystallizationTable.json (bin/curate/c1033_crystallization_rows.py: golden rows and recorded native runs of crystalliser01 to 08 and batch05), and one live run of crystalliser02_msmpr",
+  },
+  //  C1033 part 3 (2026-12-23): the size distribution, the mill as a balance over the size classes, the screen's partition
+  //  curve and the closed circuit, on native runs of the solids cases (bin/curate/c1033_milling_runs.py).
+  {
+    id: "particle-size-milling", level: "core", blurb: "Size distributions, breakage in a mill, screens and the closed circuit.",
+    label: "Particle size, milling and screening",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "Particle size and its reduction: the equivalent diameters of an irregular particle, the size distribution by class and cumulative, d10, d50, d80 and the mean surface size d32 as a ratio of moments, the specific surface; breakage as a balance over the size classes (selection and breakage functions), the grinding extent with and without mixing, the specific energy beside Bond's law; the partition curve of a screen with its cut size and bypass; and the closed grinding circuit with its circulating load, set beside one pass of the same mill to the same d80. One knob runs the two mills of mill02_bond_crosscheck; four worked problems and a quiz of seven.",
+    theory: "sec:size-grid",
+  },
+  //  C1033 part 4 (2026-12-23): Stokes' velocity, the batch settling test, the thickener, the centrifuges by Sigma and the
+  //  hydrocyclone, on native runs of the solids cases (bin/curate/c1033_separation_runs.py).
+  {
+    id: "solid-liquid-separation", level: "core", blurb: "Thickener area, centrifuge cut size and the hydrocyclone.",
+    label: "Settling, thickening and centrifuging",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "Separation of a solid from a liquid by the difference of density: Stokes' law and the size at which it ends; hindered settling and the batch settling test read by its tangents; the area of a thickener by Coe and Clevenger and by Talmage and Fitch on the same test; the acceleration, the residence time and the cut size of a tubular bowl; the Sigma factor and what a disc stack adds to it; the partition curve, the cut size and the water split of a hydrocyclone beside its measured points; and the machines set side by side by cut size against flow. One knob runs thickener01_settlingTest_talmageFitch at another underflow concentration; four worked problems and a quiz of seven.",
+    theory: "sec:solidliquid",
+  },
+  //  C1033 part 2 (2026-12-23): gas cyclones, on native runs of the gas-solid cases (bin/curate/c1033_cyclone_runs.py).
+  {
+    id: "cyclones", level: "core", blurb: "Cut size, grade efficiency and pressure drop of gas cyclones.",
+    label: "Cyclones for removing dust from a gas",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference"],
+    teaches: "Cyclones for a dusty gas: the double spiral and the seven lengths of the standard design; Lapple's cut size derived from the drift of a particle across the layer of gas; the grade efficiency of one cyclone by five models on one graph; the overall efficiency as a sum over the size classes, on two dusts; the effect of the dust loading above the limit loading; the pressure drop in inlet velocity heads and the fan power; cut size against pressure drop for one, four and sixteen cyclones in parallel; and the cyclone in front of a bag filter, by dust load and by emission. One knob runs cyclone01_dust_removal at another body diameter; four worked problems and a quiz of seven.",
+    theory: "sec:cyclone",
+  },
   //  COMMISSIONED 2026-11-25 (DEV.md 4c C506, the page of its engine half): an
   //  all-vapour inlet to the `pipe` unit is a compressible isothermal gas line.
   //  The page is the engine's own equations (Pipe::solveGasLine) at the inputs
@@ -2938,7 +3003,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Phase stability and the tangent plane",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "Phase stability of a liquid mixture at fixed temperature and pressure: the molar Gibbs energy of mixing of water and 1-butanol on UNIQUAC, the common tangent and the lever rule, the equal-activity conditions and their trivial solution, local stability and the spinodal compositions, the tangent-plane distance, the engine's stability test as its code evaluates it (the modified distance on mole numbers, its starts, threshold and marginal band) and the engine's liquid-liquid flash (stability test, Gibbs minimisation, equal-activity Newton, verification).  Every curve is the engine's run of a propertyScanBinary case; the tangents, the lever rule, the second differences and the distance for the feed of the control are the page's arithmetic.",
+    teaches: "Phase stability of a liquid mixture at fixed temperature and pressure: the molar Gibbs energy of mixing of water and 1-butanol on UNIQUAC, the common tangent and the lever rule, the equal-activity conditions and their trivial solution, local stability and the spinodal compositions, the tangent-plane distance, the engine's stability test as its code evaluates it (the modified distance on mole numbers, its starts, threshold and marginal band) and the engine's liquid-liquid flash (stability test, Gibbs minimization, equal-activity Newton, verification).  Every curve is the engine's run of a propertyScanBinary case; the tangents, the lever rule, the second differences and the distance for the feed of the control are the page's arithmetic.",
     theory: "sec:tangent-plane",
   },
   //  C547 (2026-11-30): the pure-fluid chapter of the Phase equilibrium family.
@@ -2953,7 +3018,7 @@ export const METHOD_TOOLS: MethodTool[] = [
     label: "Roots of a cubic equation of state",
     discipline: "Separations & phase equilibria", kind: "construction", status: "live",
     origins: ["engine", "page"],
-    teaches: "The roots of a cubic equation of state at one temperature and pressure, for propane on Peng-Robinson: the equation and its constants as the engine evaluates them, the cubic in Z, the two spinodals from beta = h(u) and the unstable interval between them, the saturation pressure of the equation as equal fugacity on the liquid and vapour roots (Maxwell's equal areas), the metastable superheated liquid and subcooled vapour, and the engine's root selection: the root of the named phase, and past that phase's spinodal its spinodal volume as an announced pseudo-root.  The loop is the page's algebra with the engine's constants; the vapour-label Z along the isotherm is the engine's run in the browser; the cubic's saturation pressure and the advisory are a recorded engine run.",
+    teaches: "The roots of a cubic equation of state at one temperature and pressure, for propane on Peng-Robinson: the equation and its constants as the engine evaluates them, the cubic in Z, the two spinodals from beta = h(u) and the unstable interval between them, the saturation pressure of the equation as equal fugacity on the liquid and vapor roots (Maxwell's equal areas), the metastable superheated liquid and subcooled vapor, and the engine's root selection: the root of the named phase, and past that phase's spinodal its spinodal volume as an announced pseudo-root.  The loop is the page's algebra with the engine's constants; the vapor-label Z along the isotherm is the engine's run in the browser; the cubic's saturation pressure and the advisory are a recorded engine run.",
     theory: "sec:cubic-two-roots",
   },
 ];

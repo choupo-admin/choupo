@@ -152,7 +152,7 @@ function D3(): JSX.Element {
 function D4(): JSX.Element {
   const n = 4;
   return (
-    <DiagramFrame n={n} title="Two sensors at different temperatures disagree in relative humidity but agree in grams of water per cubic metre">
+    <DiagramFrame n={n} title="Two sensors at different temperatures disagree in relative humidity but agree in grams of water per cubic meter">
       <Bx x={20} y={26} w={120} h={46} label="sensor A" color={BLUE} sub="18.4 C, 68 %" />
       <Bx x={20} y={92} w={120} h={46} label="sensor B" color={GREEN} sub="22.3 C, 52 %" />
       <Ar n={n} x1={140} y1={49} x2={210} y2={72} />

@@ -262,7 +262,8 @@ function Tornado({ rows, base }: {
           );
         })}
         <line x1={sx(base)} x2={sx(base)} y1={MT - 2} y2={H - MB + 2} stroke={inkVar.warning} strokeWidth={1.4} />
-        {[lo, base, hi].map((v, k) => (
+        {/* the base label gives way to an end that stands closer than two labels are wide */}
+        {(Math.min(sx(base) - sx(lo), sx(hi) - sx(base)) < 36 ? [lo, hi] : [lo, base, hi]).map((v, k) => (
           <text key={k} x={sx(v)} y={H - 8} textAnchor="middle" fontSize={9} fill={INK}>{v.toFixed(1)}</text>
         ))}
       </svg>
@@ -389,7 +390,7 @@ export function PlantRunTool(): JSX.Element {
 
   // ---- Example 2: the itemised cost of the illustrative plant -------------------------
   const ex2 = (
-    <Example n={2} title="Itemised cost of production and Choupo's three terms on the same bills">
+    <Example n={2} title="Itemized cost of production and Choupo's three terms on the same bills">
       <OriginMark of={["page", "reference", "assumption"]}
         note="factor pointers (no numbers): Peters, Timmerhaus & West, 5th ed., 2003, ch. 6; Towler & Sinnott, ch. 8; Turton et al., ch. 8. The plant and the starting values are illustrations." />
       <Text size="xs" c="dimmed">
@@ -416,7 +417,7 @@ export function PlantRunTool(): JSX.Element {
         <Table.Thead><Table.Tr><Table.Th>Group</Table.Th><Table.Th>Line</Table.Th><Table.Th ta="right">M EUR / yr</Table.Th></Table.Tr></Table.Thead>
         <Table.Tbody data-itemised="">
           <Table.Tr><Table.Td rowSpan={9}>Direct</Table.Td><Table.Td>Raw materials (balance)</Table.Td><Table.Td ta="right">{f(c.rawMaterial)}</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>Operating labour (Example 4)</Table.Td><Table.Td ta="right">{f(c.labour)}</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>Operating labor (Example 4)</Table.Td><Table.Td ta="right">{f(c.labour)}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>Supervision</Table.Td><Table.Td ta="right">{f(c.supervision)}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>Utilities</Table.Td><Table.Td ta="right">{f(c.utilities)}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>Maintenance and repairs</Table.Td><Table.Td ta="right">{f(c.maintenance)}</Table.Td></Table.Tr>
@@ -441,14 +442,14 @@ export function PlantRunTool(): JSX.Element {
       <PanTable>
         <Table.Thead><Table.Tr>
           <Table.Th>Term</Table.Th><Table.Th ta="right">Choupo, M EUR / yr</Table.Th>
-          <Table.Th>The itemised lines it stands for</Table.Th><Table.Th ta="right">Itemised, M EUR / yr</Table.Th>
+          <Table.Th>The itemized lines it stands for</Table.Th><Table.Th ta="right">Itemized, M EUR / yr</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody data-turton="">
           <Table.Tr><Table.Td>0.180 I</Table.Td><Table.Td ta="right">{f(tu.termFci)}</Table.Td>
             <Table.Td>maintenance, supplies, taxes, insurance, rent, and the overhead and administration charged on maintenance</Table.Td>
             <Table.Td ta="right">{f(grp.fciRelated)}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>2.73 C_OL</Table.Td><Table.Td ta="right">{f(tu.termLabour)}</Table.Td>
-            <Table.Td>labour, supervision, laboratory, and the overhead and administration charged on them</Table.Td>
+            <Table.Td>labor, supervision, laboratory, and the overhead and administration charged on them</Table.Td>
             <Table.Td ta="right">{f(grp.labourRelated)}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>1.23 (C_RM + C_UT + C_WT)</Table.Td><Table.Td ta="right">{f(tu.termVariable)}</Table.Td>
             <Table.Td>raw materials, catalysts and solvents, utilities, royalty (C_WT = 0)</Table.Td>
@@ -457,13 +458,13 @@ export function PlantRunTool(): JSX.Element {
             <Table.Td>distribution and selling, research and development</Table.Td>
             <Table.Td ta="right">{f(grp.sellingResearch)}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td><b>COM_d</b></Table.Td><Table.Td ta="right" data-comd=""><b>{f(tu.comD)}</b></Table.Td>
-            <Table.Td><b>cash cost, itemised</b></Table.Td><Table.Td ta="right"><b>{f(c.cash)}</b></Table.Td></Table.Tr>
+            <Table.Td><b>cash cost, itemized</b></Table.Td><Table.Td ta="right"><b>{f(c.cash)}</b></Table.Td></Table.Tr>
         </Table.Tbody>
       </PanTable>
       <Text size="xs" data-turton-diff="">
-        The two differ by <b>{f(tu.comD - c.cash)} M EUR a year</b> ({pc((tu.comD - c.cash) / c.cash)} of the itemised cash cost). Neither is the error: the
-        engine&apos;s factors stand for what the lines add up to on a typical plant, and its 1.23 carries the overheads that ride on the bills; the itemised lines
-        follow the factors declared above. The engine&apos;s C_RM here is the raw materials plus the catalysts and solvents, and its labour is the hired crew of Example 4.
+        The two differ by <b>{f(tu.comD - c.cash)} M EUR a year</b> ({pc((tu.comD - c.cash) / c.cash)} of the itemized cash cost). Neither is the error: the
+        engine&apos;s factors stand for what the lines add up to on a typical plant, and its 1.23 carries the overheads that ride on the bills; the itemized lines
+        follow the factors declared above. The engine&apos;s C_RM here is the raw materials plus the catalysts and solvents, and its labor is the hired crew of Example 4.
       </Text>
       <InEngine id="royalty" facts={[ENGINE_FACTS.royalty]} />
     </Example>
@@ -474,7 +475,7 @@ export function PlantRunTool(): JSX.Element {
   const positions = nOL !== null ? enginePositions(nOL) : null;
   const colBill = positions !== null && lg.salary !== null && lg.hours !== null ? positions * lg.salary * lg.hours : null;
   const ex3 = (
-    <Example n={3} title="Operators and labour bill of the spray-drying plant">
+    <Example n={3} title="Operators and labor bill of the spray-drying plant">
       <OriginMark of={["engine", "page"]} run={runLive}
         arithmetic="the right column evaluates N_OL, the 4.5 positions per operator and the bill on the engine's printed P, N_np, wage and paid hours" />
       <Waiting runs={[runE]} what="The engine is solving the case." />
@@ -513,7 +514,7 @@ export function PlantRunTool(): JSX.Element {
           <Table.Tr><Table.Td>People per post</Table.Td><Table.Td ta="right">{f(crew.perPost, 3)}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>On duty at a time</Table.Td><Table.Td ta="right">{crew.onDuty}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td><b>On the payroll</b></Table.Td><Table.Td ta="right" data-hired=""><b>{crew.hired}</b></Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>Labour bill, M EUR / yr</Table.Td><Table.Td ta="right">{f(crew.cost, 3)}</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td>Labor bill, M EUR / yr</Table.Td><Table.Td ta="right">{f(crew.cost, 3)}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>Round the clock (8760 h), people per post</Table.Td><Table.Td ta="right">{f(crew.roundTheClock, 3)}</Table.Td></Table.Tr>
           <Table.Tr><Table.Td>The engine&apos;s positions for the same operators per shift (x 4.5)</Table.Td><Table.Td ta="right" data-engine-positions="">{f(enginePositions(p.operatorsPerShift), 1)}</Table.Td></Table.Tr>
         </Table.Tbody>
@@ -686,8 +687,8 @@ export function PlantRunTool(): JSX.Element {
         <Num label="Salvage" unit="% of I" value={+(100 * p.salvage).toFixed(2)} step={1} onChange={(v) => set("salvage", v / 100)} />
         <Num label="Tax rate" unit="%" value={+(100 * p.tax).toFixed(2)} step={1} onChange={(v) => set("tax", v / 100)} />
         <Num label="Discount rate i" unit="%" value={+(100 * p.rate).toFixed(3)} step={0.5} onChange={(v) => set("rate", v / 100)} />
-        <NativeSelect size="xs" label="Cost route" description="itemised, or the engine's COM_d" w={190} value={route}
-          data={[{ value: "itemised", label: "itemised (Example 2)" }, { value: "turton", label: "Choupo COM_d" }]}
+        <NativeSelect size="xs" label="Cost route" description="itemized, or the engine's COM_d" w={190} value={route}
+          data={[{ value: "itemised", label: "itemized (Example 2)" }, { value: "turton", label: "Choupo COM_d" }]}
           onChange={(e) => setRoute(e.currentTarget.value as CostRoute)} />
       </Group>
       <Group gap="md" align="flex-end" wrap="wrap">

@@ -223,8 +223,8 @@ function BenchFigure({ b }: { b: Bench }): JSX.Element {
           platforms are drawing and not data.  Translucent cylinders are the declared zones (zone 1
           wire, zone 2 faint and dashed); an item named in a finding is orange and its label
           carries ⚠; the arrow is the wind.  Tubes are the pipes the engine routed over its rack,
-          coloured and shaped by phase, with particles in the direction of flow (faster for a
-          larger mass flow, stylised).  Orbit: drag; pan: right-drag; zoom: wheel; Fit frames the
+          colored and shaped by phase, with particles in the direction of flow (faster for a
+          larger mass flow, stylized).  Orbit: drag; pan: right-drag; zoom: wheel; Fit frames the
           plant.  Every position, distance and zone extent of this witness is an author-set
           assumption for the exercise and not a value from any standard.
         </PanelNote>
@@ -269,7 +269,7 @@ function BenchControls({ b }: { b: Bench }): JSX.Element {
         <KnobField label="separations measured">
           <SegmentedControl size="xs" fullWidth value={knobs.measure}
             data={[{ value: "edgeToEdge", label: "edge to edge" },
-                   { value: "centreToCentre", label: "centre to centre" }]}
+                   { value: "centreToCentre", label: "center to center" }]}
             onChange={(v) => b.patch({ measure: v as LayoutKnobs["measure"] })} />
         </KnobField>
       </Box>
@@ -369,13 +369,13 @@ function Example2({ b }: { b: Bench }): JSX.Element {
           <Text size="sm">
             Both items are standing cylinders, <Tex mode="inline" src={"D_a"} /> = {fx(p.ref.dx, 3)} m
             (separator) and <Tex mode="inline" src={"D_b"} /> = {fx(p.drum.dx, 3)} m (let-down drum), on one
-            line of <Tex mode="inline" src={"y"} />.  Centres {fx(p.ref.x, 2)} m and {fx(p.drum.x, 2)} m:
+            line of <Tex mode="inline" src={"y"} />.  Centers {fx(p.ref.x, 2)} m and {fx(p.drum.x, 2)} m:
           </Text>
           <Tex mode="display" src={`s_\\mathrm{c} = ${fx(centreDistance(p.ref, p.drum), 3)}\\ \\text{m}, \\qquad s_\\mathrm{e} = ${fx(centreDistance(p.ref, p.drum), 3)} - \\frac{${fx(p.ref.dx, 3)} + ${fx(p.drum.dx, 3)}}{2} = ${fx(edgeDistance(p.ref, p.drum), 3)}\\ \\text{m}`} />
           <Text size="sm">
             {row ? (<>
               The table of the case declares {fx(row.required, 2)} m between kinds {row.kindA} and{" "}
-              {row.kindB}, measured {row.measure === "edgeToEdge" ? "edge to edge" : "centre to centre"}; the
+              {row.kindB}, measured {row.measure === "edgeToEdge" ? "edge to edge" : "center to center"}; the
               measured distance in that sense is {fx(row.measured, 3)} m, {row.short
                 ? `a shortfall of ${fx(row.required - row.measured, 3)} m` : `a margin of ${fx(row.measured - row.required, 3)} m`}.
             </>) : "No separation rule of the case names this pair of kinds."}{" "}
@@ -411,7 +411,7 @@ function Example3({ b }: { b: Bench }): JSX.Element {
                 <Table.Th>result</Table.Th>
               </Table.Tr></Table.Thead>
               <Table.Tbody>
-                {([["edge to edge", `x_ref + (D_ref + D)/2 + s_min`, xe], ["centre to centre", `x_ref + s_min`, xc]] as const).map(([w, bound, x]) => (
+                {([["edge to edge", `x_ref + (D_ref + D)/2 + s_min`, xe], ["center to center", `x_ref + s_min`, xc]] as const).map(([w, bound, x]) => (
                   <Table.Tr key={w}>
                     <Table.Td>{w}</Table.Td><Table.Td ff="monospace">{bound}</Table.Td>
                     <Table.Td ta="right">{fx(x, 3)}</Table.Td><Table.Td ta="right">{fx(p.drum.x, 3)}</Table.Td>
@@ -422,7 +422,7 @@ function Example3({ b }: { b: Bench }): JSX.Element {
             </PanTable>
             <Text size="sm">
               The two bounds differ by {fx(xe - xc, 3)} m, half the sum of the two diameters.  The
-              table of the case measures {row.measure === "edgeToEdge" ? "edge to edge" : "centre to centre"}.
+              table of the case measures {row.measure === "edgeToEdge" ? "edge to edge" : "center to center"}.
             </Text>
           </>
         );
@@ -488,7 +488,7 @@ function Example5({ b }: { b: Bench }): JSX.Element {
               The drafting gap is the largest plan extent of the two items, <Tex mode="inline" src={"g"} /> = {fx(g, 3)} m.
               The first term of the draft rule gives <Tex mode="inline" src={"x"} /> = {fx(xGap, 3)} m; the declared
               {" "}{fx(row.required, 2)} m edge to edge gives {fx(xRule, 3)} m.  The larger is taken and rounded up to the
-              centimetre: {fx(xDraft, 2)} m.  {xRule > xGap ? "The declared separation governs." : "The drafting gap governs."}
+              centimeter: {fx(xDraft, 2)} m.  {xRule > xGap ? "The declared separation governs." : "The drafting gap governs."}
               {" "}The drum of the case stands at {fx(p.drum.x, 2)} m.
             </Text>
           </>
@@ -612,7 +612,7 @@ function Example9({ b }: { b: Bench }): JSX.Element {
           measures {fx(pl.xMax - pl.xMin, 1)} m by {fx(pl.yMax - pl.yMin, 1)} m, that is {fx(pl.plotArea, 0)} m2.  The footprints
           cover {fx(pl.footprintArea, 0)} m2, a share <Tex mode="inline" src={"f = A_\\mathrm{fp}/A_\\mathrm{plot}"} /> = {fx(pl.footprintArea / pl.plotArea, 4)}
           {" "}(the engine's quotient: {fx(pl.footprintShare, 4)}).  Where the case declares a land price, the appraisal prices the plot
-          area, so each square metre added by spreading the items has a cost.
+          area, so each square meter added by spreading the items has a cost.
         </Text>
       )}
     </Example>

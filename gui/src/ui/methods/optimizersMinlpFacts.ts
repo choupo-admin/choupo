@@ -21,7 +21,7 @@
   bin/curate/c1001_minlp_runs.py: golden rows of optim06, optim07, optim13,
   optim14, optim15 and optim17, what their dictionaries declare, the number of
   ordinary columns of optim14 by the engine's admissibility rule, the recorded
-  runs of scratch copies (the whole run of optim14, the paper's design in its
+  runs of copies (the whole run of optim14, the paper's design in its
   model, optim17 by both searches, a stage count of 12.5) and two sentences
   read from the source.  NO PHYSICS HERE:
   every sum, ratio, product and difference below is the PAGE's arithmetic on

@@ -64,7 +64,7 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
     note: "The empty flash01_benzene_toluene.cho beside the folders is the GUI's handle on the "
       + "folder, and README.md describes the case; the engine opens neither.  Two optional "
       + "dictionaries appear only when a case uses them: system/postDict (sizing and costing after "
-      + "the solve) and system/outerDict (a sweep or an optimisation wrapped around it).  flash01 "
+      + "the solve) and system/outerDict (a sweep or an optimization wrapped around it).  flash01 "
       + "declares neither, and the run header says so.  The figure shows each file as written, the "
       + "function of the engine that reads it and the moment it is read.",
   },
@@ -146,7 +146,7 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "By Duhem's theorem, a closed system whose masses of every component are given is "
           + "fixed by two independent variables.  For a stream, the component flows play the part "
-          + "of the masses, and T and P are the two variables; the vapour fraction then follows "
+          + "of the masses, and T and P are the two variables; the vapor fraction then follows "
           + "from them." },
       { step: "flash01's feed carries two components.",
         eq: String.raw`N_c = 2 \;\Rightarrow\; n_\mathrm{spec} = 4` },
@@ -173,12 +173,14 @@ export const CASE_ASSEMBLY_STEPS: readonly LessonStep[] = [
     body: "A component's record is read from three places, and the precedence of records is fixed.  The "
       + "installation catalogue, data/standards/components/<name>.dat, is the base ("
       + at("componentStandards") + ").  A file of the case, constant/components/<name>.dat, found "
-      + "by walking up from the case folder, is laid over the base field by field, so that the case "
-      + "writes only what is specific to it (" + at("componentFile") + ").  The local tier, "
+      + "by walking up from the case folder, comes before the base (" + at("componentFile") + ").  Declared "
+      + "`overlayOf`, it writes only the entries specific to the case and the base supplies the "
+      + "others; declared `variationOf` or `distinctFrom`, it is a full record and is read "
+      + "alone.  The local tier, "
       + "data/local/components/<name>.dat, holds unverified proposals and is read only when "
       + "nothing verified exists (" + at("componentLocalTier") + ").  The precedence, highest "
       + "first, is the case, then the standards, then the local tier.  A case file whose name "
-      + "is the catalogue's must declare what it is, a variation or a held copy, before it "
+      + "is the catalogue's must declare what it is, an overlay, a variation or a held copy, before it "
       + "shadows the catalogue record (" + at("componentShadow") + ").",
     note: "A sealed case (the manifest says `sealed true;`) forbids the catalogue: its own "
       + "constant/components/ is the whole record and a missing component stops the run ("
@@ -347,7 +349,7 @@ export const CASE_ASSEMBLY_QUIZ: readonly QuizQuestion[] = [
       "The one of the local tier",
     ],
     correct: 1,
-    feedback: "The case's file is laid over the catalogue record field by field and wins; the local "
+    feedback: "The case's file comes before the catalogue record, so an entry written in both takes the value of the case; the local "
       + "tier has the lowest precedence (step 5).",
   },
 ];

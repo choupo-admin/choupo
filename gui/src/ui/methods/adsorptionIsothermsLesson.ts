@@ -66,7 +66,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
     title: "Concentration and loading",
     body: "Adsorption is the accumulation of a species from a fluid on the surface of a solid; "
       + "the species is the adsorbate and the solid the adsorbent, a porous material with an "
-      + "internal surface of hundreds of square metres per gram.  Two quantities locate the "
+      + "internal surface of hundreds of square meters per gram.  Two quantities locate the "
       + "solute.  The concentration c is the amount of solute per volume of fluid: mol/m³ "
       + "(numerically mmol/L) or kg/m³ (numerically g/L; 1 mg/L is 0.001 kg/m³).  The loading q "
       + "is the amount of solute per mass of adsorbent: mol/kg (numerically mmol/g) or kg/kg "
@@ -105,25 +105,25 @@ export const ISO_STEPS: readonly LessonStep[] = [
     body: "At a fixed temperature each concentration has one equilibrium loading, and the curve "
       + "of q against c is the {@adsorption-isotherm|isotherm}.  A series of flasks at one temperature, with different "
       + "initial concentrations or different doses of adsorbent, gives its points.  The "
-      + "curvature classifies it.  A favourable isotherm is concave to the concentration axis "
+      + "curvature classifies it.  A favorable isotherm is concave to the concentration axis "
       + "(the second derivative of q is negative): the loading rises steeply at low "
       + "concentration and then more slowly.  A linear isotherm is a straight line through the "
-      + "origin.  An unfavourable isotherm is convex: the loading stays low until the "
-      + "concentration is high.  The Langmuir isotherm is favourable at every concentration; "
-      + "the Freundlich isotherm is favourable for an exponent below 1 and unfavourable above 1.",
+      + "origin.  An unfavorable isotherm is convex: the loading stays low until the "
+      + "concentration is high.  The Langmuir isotherm is favorable at every concentration; "
+      + "the Freundlich isotherm is favorable for an exponent below 1 and unfavorable above 1.",
     formula: String.raw`q = q^{*}(c) \qquad \text{at fixed } T`,
     where: [
       { sym: "q^{*}", means: "the isotherm: the equilibrium loading as a function of the "
         + "concentration; the star marks equilibrium" },
       { sym: "T", means: "temperature, fixed along one isotherm", unit: "K" },
     ],
-    note: "The shape governs a fixed bed.  On a favourable isotherm the high concentrations "
+    note: "The shape governs a fixed bed.  On a favorable isotherm the high concentrations "
       + "of a front travel faster than the low ones and the front sharpens as it moves; on an "
-      + "unfavourable isotherm it spreads.",
+      + "unfavorable isotherm it spreads.",
     leadsTo: {
       tool: "breakthrough", toolLabel: "Fixed-bed adsorption: the breakthrough curve",
       stepTitle: "Breakthrough curve",
-      body: "The front of a favourable isotherm in a packed bed, and the state of the bed "
+      body: "The front of a favorable isotherm in a packed bed, and the state of the bed "
         + "when the solute first appears at its outlet.",
     },
   },
@@ -216,7 +216,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
     body: "The Freundlich isotherm is a power law.  It describes a surface whose sites differ "
       + "in energy, the strongest filling first, and was proposed as an empirical relation for "
       + "adsorption from solution.  Its exponent n is dimensionless: below 1 the isotherm is "
-      + "favourable, at 1 linear, above 1 unfavourable.  The factor K_F is the loading at "
+      + "favorable, at 1 linear, above 1 unfavorable.  The factor K_F is the loading at "
       + "c = 1 in the units chosen, so its value changes with those units.  The relation has "
       + "neither limit of the Langmuir isotherm: for n below 1 its slope grows without bound "
       + "as c falls to zero, so it does not reduce to a linear isotherm at low concentration, "
@@ -240,12 +240,12 @@ export const ISO_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
-    title: "Fitting by linearised plots",
+    title: "Fitting by linearized plots",
     body: "The classical regression transforms the isotherm into a straight line and fits "
       + "that line by ordinary least squares.  The Langmuir isotherm is a straight line in 1/q "
       + "against 1/c, with intercept 1/q_max and slope K_L/q_max; the Freundlich isotherm is a "
       + "straight line in log q against log c, with intercept log K_F and slope n.  The line "
-      + "minimises the squared deviations of the transformed variable, not of q.  The "
+      + "minimizes the squared deviations of the transformed variable, not of q.  The "
       + "reciprocal turns the smallest loadings into the largest ordinates, so on the "
       + "double-reciprocal plot the points of lowest concentration, usually the least precise, "
       + "control the line; the logarithm weights the points by their relative error.  The "
@@ -272,20 +272,20 @@ export const ISO_STEPS: readonly LessonStep[] = [
       { sym: "\\bar{x}", means: "mean of the x_i" },
       { sym: "\\bar{y}", means: "mean of the y_i" },
     ],
-    note: "Each linearised form weights the points differently and returns different "
+    note: "Each linearized form weights the points differently and returns different "
       + "parameters from the same data, so the form used belongs to the reported result "
       + "(Limits: conventions).",
   },
   {
     n: 7,
     title: "Fitting by direct least squares",
-    body: "The direct fit minimises the weighted sum of squared {@residual|residuals} in q, the quantity "
+    body: "The direct fit minimizes the weighted sum of squared {@residual|residuals} in q, the quantity "
       + "measured.  With unit weights the residuals are absolute, which assumes every loading "
       + "carries the same error in the units of q; with weights 1/q_i they are relative, which "
       + "assumes the same percentage error.  The linear isotherm is linear in K and has a "
       + "closed form.  The Langmuir and Freundlich isotherms are not linear in their "
-      + "parameters, and the page minimises S by the Levenberg-Marquardt iteration in "
-      + "gui/src/case/adsorptionIsotherms.ts: it starts from the linearised fit, iterates on "
+      + "parameters, and the page minimizes S by the Levenberg-Marquardt iteration in "
+      + "gui/src/case/adsorptionIsotherms.ts: it starts from the linearized fit, iterates on "
       + "the logarithm of q_max, K_L and K_F (which keeps them positive) and on n itself, "
       + "starts the damping at 0.001, divides it by ten after a step that lowers S and "
       + "multiplies it by ten after one that does not, and stops when the step or the relative "
@@ -299,7 +299,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Linear isotherm, from dS/dK = 0:",
         eq: String.raw`K = \frac{\sum_i w_i^2\, c_i\, q_i}{\sum_i w_i^2\, c_i^2}` },
-      { step: "Levenberg-Marquardt: linearise the model about the current β and solve the "
+      { step: "Levenberg-Marquardt: linearize the model about the current β and solve the "
           + "damped normal equations for the step δ:",
         eq: String.raw`\begin{aligned} &\left( J^\mathrm{T} W J + \lambda\, \mathrm{diag}(J^\mathrm{T} W J) \right) \delta \\ &\qquad = -J^\mathrm{T} W r \end{aligned}` },
       { step: "with the {@jacobian|Jacobian} and the residuals",
@@ -417,7 +417,7 @@ export const ISO_STEPS: readonly LessonStep[] = [
     ],
     note: "The isotherm is read at the final concentration, which should lie inside the "
       + "measured range; the page marks a target outside it.  The balance is for one stage: "
-      + "on a favourable isotherm the same removal in two stages, or in a column, takes less "
+      + "on a favorable isotherm the same removal in two stages, or in a column, takes less "
       + "adsorbent, which this page does not compute.",
     leadsTo: {
       tool: "batch-adsorption", toolLabel: "Batch adsorption in a stirred tank",
@@ -480,7 +480,7 @@ export const ISO_LIMITS: readonly LessonLimit[] = [
     title: "Conventions and sources",
     body: "The Freundlich exponent is written n here, as in the course text this page follows "
       + "(Geankoplis, Hersel and Lepek, 5th ed., ch. 28); other books write the exponent as "
-      + "1/n, and then 1/n below 1 is favourable.  The Langmuir straight line drawn here is "
+      + "1/n, and then 1/n below 1 is favorable.  The Langmuir straight line drawn here is "
       + "1/q against 1/c, the form of that text; other books plot c/q against c (slope "
       + "1/q_max, intercept K_L/q_max), which distorts the points less.  The batch balance "
       + "reproduces that text's Example 28.2-1 (phenol on carbon).",
@@ -536,8 +536,8 @@ export const ISO_QUIZ: readonly QuizQuestion[] = [
       "The solute never appears at the outlet",
     ],
     correct: 1,
-    feedback: "On a favourable (concave) isotherm the high concentrations travel "
-      + "faster than the low ones, so the front sharpens.  On an unfavourable (convex) "
+    feedback: "On a favorable (concave) isotherm the high concentrations travel "
+      + "faster than the low ones, so the front sharpens.  On an unfavorable (convex) "
       + "one it spreads.",
   },
   {
@@ -558,7 +558,7 @@ export const ISO_QUIZ: readonly QuizQuestion[] = [
     id: "linearised-fit", steps: [6, 7],
     q: "Why can a straight-line fit of 1/q against 1/c give different parameters from a direct fit of q?",
     options: [
-      "The transformed fit minimises squared errors of the transformed variable, and 1/q lets the least precise low-concentration points control the line",
+      "The transformed fit minimizes squared errors of the transformed variable, and 1/q lets the least precise low-concentration points control the line",
       "The straight-line fit is always the more accurate",
       "The direct fit ignores the measured points at low concentration",
       "Both fits must give the same parameters if the model is right",
@@ -566,7 +566,7 @@ export const ISO_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "The reciprocal turns the smallest loadings into the largest "
       + "ordinates, so the points that are usually the least precise dominate.  "
-      + "The direct fit minimises the errors in q, the quantity measured.",
+      + "The direct fit minimizes the errors in q, the quantity measured.",
   },
   {
     id: "good-fit-uncertain", steps: [8],

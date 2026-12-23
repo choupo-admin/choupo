@@ -26,6 +26,7 @@ License
     Required legal notices:  see NOTICE
 \*---------------------------------------------------------------------------*/
 
+import { eventLabelRows } from "../src/ui/plotting/TrajectoryPlot.js";
 import { describe, expect, it, vi } from "vitest";
 
 // The tool's module graph reaches the Plotly bundle (browser-only: it needs
@@ -167,11 +168,11 @@ describe("decideNormalisation — c_in from the run itself or not at all", () =>
     expect(d.caption).toContain("c_out_over_cin_final");
   });
 
-  it("draws unnormalised when the anchor KPI is absent — c_in never invented", () => {
+  it("draws unnormalized when the anchor KPI is absent — c_in never invented", () => {
     const d = decideNormalisation(
       { t_stoichiometric_CO2: 3040 }, ["CO2"], { CO2: 40.36 });
     expect(d.cIn).toBeNull();
-    expect(d.caption).toContain("Unnormalised");
+    expect(d.caption).toContain("Unnormalized");
     expect(d.caption).toContain("never invented");
   });
 
@@ -181,7 +182,7 @@ describe("decideNormalisation — c_in from the run itself or not at all", () =>
     expect(d.caption).toContain("CO2");
   });
 
-  it("all-or-nothing over multiple components (no mixed-axis normalisation)", () => {
+  it("all-or-nothing over multiple components (no mixed-axis normalization)", () => {
     const kpis = { ...BED_KPIS["bed"], c_out_over_cin_final_N2: 0.98 };
     const both = decideNormalisation(kpis, ["CO2", "N2"], { CO2: 40, N2: 12 });
     expect(both.cIn).not.toBeNull();
@@ -338,5 +339,12 @@ describe("correlationComparison — the declared value beside each estimate", ()
     // is the engine's two numbers, not a third.
     expect(ser.shares!.micropore).toBeGreaterThan(ser.shares!.macropore);
     expect(ser.value / ser.declared!).toBeCloseTo(0.226989, 5);
+  });
+});
+
+describe("the labels of the event markers", () => {
+  it("two events at one instant take two rows, distant ones the first, and the last turns inwards at the edge", () => {
+    expect(eventLabelRows([{ x: 10, chars: 10 }, { x: 10, chars: 10 }, { x: 60, chars: 10 }, { x: 99, chars: 10 }], 0, 100))
+      .toEqual([{ row: 0, anchor: "left" }, { row: 1, anchor: "left" }, { row: 0, anchor: "left" }, { row: 0, anchor: "right" }]);
   });
 });

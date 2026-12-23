@@ -50,7 +50,7 @@ export const DRY_AIR_Y = 0.006;
 export const HUMID_AIR_KNOB = {
   id: "humidY", label: "humidity ratio Y of gas B", unit: "kg/kg dry carrier",
   min: 0.008, max: 0.03, step: 0.002, def: 0.018,
-  why: "kg of water vapour per kg of dry carrier gas; gas A keeps its humidity ratio",
+  why: "kg of water vapor per kg of dry carrier gas; gas A keeps its humidity ratio",
 } as const;
 /** The gas-film coefficient the case declares, kg/(m2 s) per unit of Y,
  *  READ from the bundled flowsheetDict (`k_Y`), never typed here (NaN if the

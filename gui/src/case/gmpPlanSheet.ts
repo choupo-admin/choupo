@@ -480,6 +480,19 @@ export function fitRoomLabel(w: number, h: number, candidates: string[][],
            font: Math.max(f, 0.5 * minFont) };
 }
 
+/** A box on the drawn plan (y down, as the sheet draws). */
+export interface PlanBox { x0: number; x1: number; y0: number; y1: number }
+
+/** Of the candidate tops of a label block (`wide` x `tall`, centred on `cx`),
+ *  the one that covers least of the boxes in the way; the first of equals. */
+export function quietestTop(tops: readonly number[], cx: number, wide: number, tall: number,
+                            busy: readonly PlanBox[]): number {
+  const covered = (y: number) => busy.reduce((sum, b) =>
+    sum + Math.max(0, Math.min(b.x1, cx + wide / 2) - Math.max(b.x0, cx - wide / 2))
+        * Math.max(0, Math.min(b.y1, y + tall) - Math.max(b.y0, y)), 0);
+  return tops.reduce((best, y) => (covered(y) < covered(best) - TOL ? y : best));
+}
+
 /** Every room's number: `<floor index>.<nn>`, floors counted from the
  *  lowest elevation (0), rooms in the order the engine published them. */
 export function roomNumbers(b: GmpBuilding): Map<string, string> {

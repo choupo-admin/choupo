@@ -335,7 +335,7 @@ export function PhaseSplitLens({ components, catalogue, caseRaw, localUnifac, co
               })} comboboxProps={{ width: 380, position: "bottom-start" }}
               onChange={(v) => setActivity(v ?? "ideal")} allowDeselect={false} />
             {pairNote && <Text size="xs" c="dimmed">{pairNote}</Text>}
-            <Text size="xs" fw={500}>May crystallise (pure solid of the component)</Text>
+            <Text size="xs" fw={500}>May crystallize (pure solid of the component)</Text>
             {components.map((c) => {
               const cd = crystals[c]!;
               const able = cd.missing.length === 0;
@@ -353,8 +353,8 @@ export function PhaseSplitLens({ components, catalogue, caseRaw, localUnifac, co
               </Text>)}
             {chosenSolids.length > 0 && (
               <Text size="xs" c="dimmed">
-                With a crystal declared the engine solves liquid + solid, with no vapour: a solid beside
-                a vapour is not solved yet.  The phase set below does not apply.
+                With a crystal declared the engine solves liquid + solid, with no vapor: a solid beside
+                a vapor is not solved yet.  The phase set below does not apply.
               </Text>)}
             <Text size="xs" c="dimmed">
               pH is published only by a package that speciates an aqueous solution; this route builds a
@@ -372,7 +372,7 @@ export function PhaseSplitLens({ components, catalogue, caseRaw, localUnifac, co
               value={amountOf(c)} onChange={(v) => setAmounts((a) => ({ ...a, [c]: typeof v === "number" ? v : Number(v) || 0 }))} />
           ))}
           <Text size="xs" c="dimmed">
-            Sum {Number(sumMoles.toPrecision(6))} mol.  Sent as typed; the engine normalises the feed to one
+            Sum {Number(sumMoles.toPrecision(6))} mol.  Sent as typed; the engine normalizes the feed to one
             mole and says so (below, in its own words).
           </Text>
         </Stack>
@@ -518,7 +518,7 @@ export function PhaseSplitLens({ components, catalogue, caseRaw, localUnifac, co
                 first raised at {fmtX(a.at)} ({a.category}{a.locus ? `, ${a.locus}` : ""}): {a.message}
               </Text>))}
             {block.notModelled.length > 0 && (
-              <Text size="xs" c="dimmed">Not modelled by this scan: {block.notModelled.join("; ")}.</Text>)}
+              <Text size="xs" c="dimmed">Not modeled by this scan: {block.notModelled.join("; ")}.</Text>)}
             <Text size="xs" c="dimmed">
               Every number above is the engine&apos;s; the bars are its amounts stacked, a shaded band is the
               interval between the two grid points a change lies between, and a refused point is a gap.

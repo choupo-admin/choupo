@@ -24,7 +24,8 @@
 
   THE FORM IS A HANDBOOK CHAPTER (lessonDocument.tsx, `form: "handbook"`).
 
-  NO NUMBER IS TYPED HERE AND NO RESULT OF THE ENGINE IS SHOWN: the values of
+  NO NUMBER IS TYPED HERE, and the one result of the engine is the friction factor of
+  the recorded runs of DimensionlessGroupsFigures.tsx: the values of
   the property groups wait for an engine key (design section 6, request E1)
   and for the witness case (slice G4).  Each step is the HOME of the concepts
   it declares (`defines`); the characteristic length, the velocity and the
@@ -327,7 +328,7 @@ export const DIMENSIONLESS_STEPS: readonly LessonStep[] = [
       + "the {@thermal-diffusivity|thermal diffusivity} of the first section.  "
       + "A few groups keep their home in the chapter of the equipment that uses them, because the definition "
       + "there is the local derivation: the {@thiele-modulus|Thiele modulus} and the {@weisz-modulus|Weisz modulus} of a catalyst pellet, the "
-      + "{@mach-number|Mach number} of a nozzle, the {@archimedes-number|Archimedes number} of a fluidised bed and the {@friction-factor|friction factor} of a line.  "
+      + "{@mach-number|Mach number} of a nozzle, the {@archimedes-number|Archimedes number} of a fluidized bed and the {@friction-factor|friction factor} of a line.  "
       + "The groups of natural convection, of transient conduction and of two-phase flow are outside this chapter.",
     note: "A group of order one decides nothing: each group is a ratio of estimates of the terms, and the "
       + "boundary between two regimes is a range and not a line.",

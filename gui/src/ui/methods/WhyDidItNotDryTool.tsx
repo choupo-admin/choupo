@@ -338,7 +338,7 @@ function ExampleAirSweep({ sweep }: {
     return { q, f, v: sweep.results[i] ? dryerVerdict(f, false) : null };
   });
   const series: ChartSeries[] = [{
-    id: "xfinal", label: "X out (engine), coloured by limit", color: "#4263eb", dots: true,
+    id: "xfinal", label: "X out (engine), colored by limit", color: "#4263eb", dots: true,
     pts: pts.filter((p) => p.f.Xfinal !== null).map((p) => [p.q, p.f.Xfinal!] as const),
     dotColors: pts.filter((p) => p.f.Xfinal !== null)
       .map((p) => (p.v ? VERDICT_DOT[p.v.verdict] : "#868e96")),
@@ -533,7 +533,7 @@ function ExampleHumid({ spec, onSpec, sweep }: {
       <Text size="sm">
         One tray of sugar is dried in nitrogen at {airT !== null ? `${g4(airT)} K` : "the temperature its case declares"} and
         five humidities Y.  Abscissa: time, s.  Ordinate: the moisture X of the solid, kg of water per kg of dry
-        solid.  The dotted line of each colour is X_eq in that gas, a result of the engine; the solid line is the
+        solid.  The dotted line of each color is X_eq in that gas, a result of the engine; the solid line is the
         specification set in the control.
       </Text>
       <Box w={300} maw="100%"><KnobSlider knob={SPEC_KNOB} value={spec} onChange={onSpec} /></Box>

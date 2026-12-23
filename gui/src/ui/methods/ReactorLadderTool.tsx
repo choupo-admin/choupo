@@ -415,7 +415,7 @@ export function ReactorLadderTool(): JSX.Element {
             <Group gap="sm" wrap="nowrap" align="center" mb={6}>
               <Loader size="xs" />
               <Text size="xs" c="dimmed">
-                two Newton solutions, one Gibbs minimisation and one integration in progress
+                two Newton solutions, one Gibbs minimization and one integration in progress
               </Text>
             </Group>
           )}

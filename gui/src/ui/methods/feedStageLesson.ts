@@ -61,11 +61,11 @@ export const FEED_STAGE_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Optimum feed stage on the McCabe-Thiele diagram",
-    body: "Stages are counted from the top. With a {@total-condenser|total condenser} the vapour leaving stage 1 "
+    body: "Stages are counted from the top. With a {@total-condenser|total condenser} the vapor leaving stage 1 "
       + "has the distillate composition, and the reboiler is stage \\(N\\), whose liquid is the "
-      + "bottoms. Under constant molar overflow the liquid and vapour flows are constant within "
+      + "bottoms. Under constant molar overflow the liquid and vapor flows are constant within "
       + "each section, so the compositions of the streams passing between two stages, the liquid "
-      + "\\(x_j\\) leaving stage \\(j\\) and the vapour \\(y_{j+1}\\) rising to it, lie on a "
+      + "\\(x_j\\) leaving stage \\(j\\) and the vapor \\(y_{j+1}\\) rising to it, lie on a "
       + "straight {@operating-line|operating line}: the {@rectifying-line|rectifying line} above the feed and the stripping line below "
       + "it. The streams leaving one stage, \\(x_j\\) and \\(y_j\\), lie on the equilibrium curve. "
       + "A column is the staircase between the curve and the lines. The two lines meet at one "
@@ -89,7 +89,7 @@ L' &= R\,D + q\,F, \qquad V' = L' - B\\[6pt]
 x_{N_F} &\le x_I < x_{N_F - 1}
 \end{aligned}`,
     where: [
-      { sym: "y_{j+1}", means: "Light-key mole fraction of the vapour rising from stage j+1 to stage j.",
+      { sym: "y_{j+1}", means: "Light-key mole fraction of the vapor rising from stage j+1 to stage j.",
         unit: "-" },
       { sym: "x_j", means: "Light-key mole fraction of the liquid leaving stage j.", unit: "-" },
       { sym: "j", means: "Stage number, counted from the top; the reboiler is stage N.", unit: "stage number" },
@@ -98,7 +98,7 @@ x_{N_F} &\le x_I < x_{N_F - 1}
       { sym: "x_D", means: "Light-key mole fraction of the distillate.", unit: "-" },
       { sym: "N_F", means: "The feed stage, counted from the top.", unit: "stage number" },
       { sym: "L'", means: "Molar flow of liquid below the feed.", unit: "kmol/h" },
-      { sym: "V'", means: "Molar flow of vapour below the feed, the boil-up.", unit: "kmol/h" },
+      { sym: "V'", means: "Molar flow of vapor below the feed, the boil-up.", unit: "kmol/h" },
       { sym: "B", means: "Molar flow of the bottoms.", unit: "kmol/h" },
       { sym: "x_B", means: "Light-key mole fraction of the bottoms.", unit: "-" },
       { sym: "D", means: "Molar flow of the distillate.", unit: "kmol/h" },
@@ -126,21 +126,21 @@ x_{N_F} &\le x_I < x_{N_F - 1}
     n: 2,
     title: "Feed condition and the q-line",
     body: "The feed quality \\(q\\) is the fraction of a mole of feed that joins the liquid on "
-      + "the feed stage. A {@saturation|saturated liquid} has \\(q = 1\\), a saturated vapour \\(q = 0\\); a "
-      + "{@subcooling|subcooled} liquid has \\(q > 1\\), because it condenses vapour on the feed stage, and a "
-      + "{@superheat|superheated} vapour has \\(q < 0\\). The locus of the intersections of the two operating "
+      + "the feed stage. A {@saturation|saturated liquid} has \\(q = 1\\), a saturated vapor \\(q = 0\\); a "
+      + "{@subcooling|subcooled} liquid has \\(q > 1\\), because it condenses vapor on the feed stage, and a "
+      + "{@superheat|superheated} vapor has \\(q < 0\\). The locus of the intersections of the two operating "
       + "lines, as the reflux varies, is the q-line: it passes through the point \\((z, z)\\) on "
       + "the diagonal with slope \\(q/(q-1)\\), vertical for a saturated liquid and horizontal for "
-      + "a saturated vapour. The feed condition therefore moves the intersection, and with it the "
-      + "optimum feed stage: a colder feed moves it up the column, a more vaporised feed down. "
+      + "a saturated vapor. The feed condition therefore moves the intersection, and with it the "
+      + "optimum feed stage: a colder feed moves it up the column, a more vaporized feed down. "
       + "The engine takes \\(q\\) from the feed stream and from no declared number "
       + "(DistillationColumn.cpp). For a single-phase feed it evaluates the enthalpic definition "
-      + "below, with the saturated liquid at the {@bubble-point|bubble point} and the saturated vapour at the dew "
+      + "below, with the saturated liquid at the {@bubble-point|bubble point} and the saturated vapor at the dew "
       + "point of the feed composition, both at the column pressure, and the feed enthalpy at the "
       + "feed's own pressure. For a feed that arrives in two phases it uses the molar liquid "
       + "fraction of the feed's flash, \\(q = 1 - \\psi\\). The textbook applies the enthalpic "
       + "definition in the two-phase region as well; for a mixture the two values differ slightly, "
-      + "because the two phases of a partly vaporised feed have other compositions than the "
+      + "because the two phases of a partly vaporized feed have other compositions than the "
       + "saturated feed. A feedQuality declared in the column that contradicts the stream "
       + "stops the run with a message naming both values. The page reads \\(q\\) from the column's own traffic, as the "
       + "balance around the feed stage gives it.",
@@ -150,15 +150,15 @@ y &= \frac{q}{q-1}\,x - \frac{z}{q-1}\\[6pt]
 q &= \frac{V' + B - R\,D}{F}
 \end{aligned}`,
     where: [
-      { sym: "h_{V}", means: "Molar enthalpy of the feed composition as saturated vapour at its {@dew-point|dew point}, at the column pressure.",
+      { sym: "h_{V}", means: "Molar enthalpy of the feed composition as saturated vapor at its {@dew-point|dew point}, at the column pressure.",
         unit: "J/mol" },
       { sym: "h_F", means: "Molar enthalpy of the feed as it arrives.", unit: "J/mol" },
       { sym: "h_{L}", means: "Molar enthalpy of the feed composition as saturated liquid at its bubble point, at the column pressure.",
         unit: "J/mol" },
-      { sym: "y", means: "Ordinate of the q-line: vapour mole fraction of the light key.", unit: "-" },
+      { sym: "y", means: "Ordinate of the q-line: vapor mole fraction of the light key.", unit: "-" },
       { sym: "x", means: "Abscissa of the q-line: liquid mole fraction of the light key.", unit: "-" },
       { sym: "z", means: "Light-key mole fraction of the feed.", unit: "-" },
-      { sym: "\\psi", means: "Molar vapour fraction of a two-phase feed, from its flash.", unit: "-" },
+      { sym: "\\psi", means: "Molar vapor fraction of a two-phase feed, from its flash.", unit: "-" },
     ],
     note: "The third relation is the page's: the total balance below the feed, with the engine's "
       + "published boil-up. Where the run publishes its enthalpic q the example prints both.",
@@ -190,7 +190,7 @@ q &= \frac{V' + B - R\,D}{F}
       { sym: "N", means: "The number of {@equilibrium-stage|equilibrium stages} of the column, the reboiler included; "
           + "the total condenser is outside the count.", unit: "stages" },
     ],
-    note: "The best feed stage of the sweep is found on integer stages; when two neighbouring "
+    note: "The best feed stage of the sweep is found on integer stages; when two neighboring "
       + "stages straddle the intersection almost evenly, their purities are nearly equal.",
   },
   {
@@ -207,7 +207,7 @@ q &= \frac{V' + B - R\,D}{F}
       + "points differ only in the feed stage. The reboiler duty follows from the reflux: the "
       + "engine closes the column's overall energy balance on the reboiler. Plotted against the "
       + "feed stage, the duty has one minimum. Near the minimum the curve is flat, and a stage "
-      + "or two of error costs little; towards either end of the column it rises steeply, "
+      + "or two of error costs little; toward either end of the column it rises steeply, "
       + "because one section is left with very few stages and the reflux must supply the "
       + "separation. The sweeps shown are recorded runs.",
     formula: String.raw`\begin{aligned}
@@ -240,7 +240,7 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
       + "feed should enter where the liquid on the stage has nearly the composition of the "
       + "liquid part of the feed, for a saturated liquid the feed composition \\(z\\) itself. "
       + "The balance of the feed stage shows why. The feed joins the liquid from the stage above "
-      + "and the vapour from the stage below; when its composition differs from theirs, it is "
+      + "and the vapor from the stage below; when its composition differs from theirs, it is "
       + "mixed with streams the stages above or below had already separated, and that separation "
       + "is made again at the cost of reflux. The profile also shows the {@composition-pinch|pinch}. With the feed "
       + "too high, the liquid on the stages below it changes very little from one stage to the "
@@ -250,20 +250,20 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
       + "nearly constant composition next to it. The block is counted with a {@convergence-criterion|tolerance} stated "
       + "under the table, so its length is a definition of the page. For a binary mixture, "
       + "matching the composition and crossing the intersection select the same stage or its "
-      + "neighbour. For a multicomponent mixture the liquid on a stage cannot equal the feed in "
+      + "neighbor. For a multicomponent mixture the liquid on a stage cannot equal the feed in "
       + "every component, and the rule is applied to the ratio of the two key components.",
     formula: String.raw`L_{f-1}\,x_{f-1} + V_{f+1}\,y_{f+1} + F\,z = L_f\,x_f + V_f\,y_f`,
     where: [
       { sym: "L_{f-1}", means: "Molar flow of liquid leaving the stage above the feed stage.",
         unit: "kmol/h" },
       { sym: "x_{f-1}", means: "Light-key mole fraction of that liquid.", unit: "-" },
-      { sym: "V_{f+1}", means: "Molar flow of vapour arriving from the stage below the feed stage.",
+      { sym: "V_{f+1}", means: "Molar flow of vapor arriving from the stage below the feed stage.",
         unit: "kmol/h" },
-      { sym: "y_{f+1}", means: "Light-key mole fraction of that vapour.", unit: "-" },
+      { sym: "y_{f+1}", means: "Light-key mole fraction of that vapor.", unit: "-" },
       { sym: "L_f", means: "Molar flow of liquid leaving the feed stage.", unit: "kmol/h" },
       { sym: "x_f", means: "Light-key mole fraction of the liquid on the feed stage.", unit: "-" },
-      { sym: "V_f", means: "Molar flow of vapour leaving the feed stage.", unit: "kmol/h" },
-      { sym: "y_f", means: "Light-key mole fraction of that vapour.", unit: "-" },
+      { sym: "V_f", means: "Molar flow of vapor leaving the feed stage.", unit: "kmol/h" },
+      { sym: "y_f", means: "Light-key mole fraction of that vapor.", unit: "-" },
     ],
     note: "A profile is recorded for every feed stage of the first sweep; the other sweeps record "
       + "the duty and the reflux.",
@@ -284,7 +284,7 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
       + "feed, and carried that fraction onto the column of \\(N\\) stages, rounded to a stage. "
       + "On a nearly ideal mixture the estimate falls within a stage or two of the optimum of the "
       + "sweep, and the duty of feeding there is a small fraction above the minimum. On ethanol "
-      + "and water, whose {@relative-volatility|relative volatility} falls towards the {@azeotrope|azeotrope}, the estimate puts the "
+      + "and water, whose {@relative-volatility|relative volatility} falls toward the {@azeotrope|azeotrope}, the estimate puts the "
       + "feed in the upper part of the column while the rigorous optimum lies near the reboiler, "
       + "and the duty of feeding at the estimate is a multiple of the least duty.",
     formula: String.raw`\frac{N_R}{N_S} = \left[\frac{z_{HK}}{z_{LK}}\left(\frac{x_{LK,B}}{x_{HK,D}}\right)^{2}\frac{B}{D}\right]^{0.206},
@@ -315,14 +315,14 @@ g(R, D;\, N, N_F) &= \begin{pmatrix} x_D(R, D;\, N, N_F) - x_D^{*} \\ x_{B,HK}(R
     n: 7,
     title: "Variation of the optimum feed stage",
     body: "The optimum feed stage is a property of the whole specification, and its position as a "
-      + "fraction of the column varies. The page normalises each recorded sweep, the duty over "
+      + "fraction of the column varies. The page normalizes each recorded sweep, the duty over "
       + "its least duty against the feed stage over the stage count, and plots the four "
       + "together. A sharper specification widens the flat region in stages and raises the ends; "
       + "unsymmetrical product purities move the optimum away from the middle; the non-ideal "
       + "mixture puts it near the bottom of the column. The design procedure that follows is to "
       + "choose the stage count first, from the shortcut or from cost, and then to sweep the feed "
       + "stage on the rigorous column: a few runs around Kirkbride's stage for a nearly ideal "
-      + "mixture, the full range for a non-ideal one. When an optimiser varies the feed stage "
+      + "mixture, the full range for a non-ideal one. When an optimizer varies the feed stage "
       + "with other variables it performs the same search over an integer, and the table of the "
       + "cost of one, two and five stages of error gives the sensitivity of the duty to that "
       + "variable.",
@@ -340,14 +340,14 @@ export const FEED_STAGE_LIMITS: readonly { id: string; title: string; body: stri
     body: "Each point of a sweep at fixed purities is a designSpec of about twenty rigorous "
       + "solves, so the page reads a table the engine wrote once "
       + "and shows it. The controls of the live column leave that "
-      + "table unchanged; a scratch copy of the case column21_design_curve_ethanol_water "
+      + "table unchanged; a copy of the case column21_design_curve_ethanol_water "
       + "reproduces any point by editing nStages and feedStage.",
   },
   {
     id: "constant-overflow",
-    title: "Constant molar overflow and ideal-gas vapour",
+    title: "Constant molar overflow and ideal-gas vapor",
     body: "The simultaneous column behind every run of this chapter solves the material and "
-      + "equilibrium equations with constant molar overflow and an ideal-gas vapour, and closes "
+      + "equilibrium equations with constant molar overflow and an ideal-gas vapor, and closes "
       + "the column's energy balance on the reboiler (DistillationColumn.cpp). Its duties are "
       + "those of that approximation; the run prints the reboiler duty of the reboiler's own "
       + "envelope beside it, and the two differ.",
@@ -375,7 +375,7 @@ export const FEED_STAGE_LIMITS: readonly { id: string; title: string; body: stri
     id: "kirkbride-range",
     title: "Range of Kirkbride's equation",
     body: "The equation is an empirical fit, run here at the reflux of the rigorous optimum, a "
-      + "favourable use. For a very sharp split it can give a stage outside the column; a feed "
+      + "favorable use. For a very sharp split it can give a stage outside the column; a feed "
       + "stage outside the range from the second stage to the last but one is the equation "
       + "outside its range.",
   },
@@ -393,7 +393,7 @@ export const FEED_STAGE_LIMITS: readonly { id: string; title: string; body: stri
 export const FEED_STAGE_QUIZ: readonly QuizQuestion[] = [
   {
     id: "why-a-u", steps: [4],
-    q: "A column has a fixed number of stages and fixed product purities. Why does the reboiler duty, plotted against the feed stage, have a minimum and rise steeply towards the two ends?",
+    q: "A column has a fixed number of stages and fixed product purities. Why does the reboiler duty, plotted against the feed stage, have a minimum and rise steeply toward the two ends?",
     options: [
       "The engine adds a penalty when the feed is near the top or the bottom",
       "A feed near either end leaves almost no stages on one side of the feed, so the reflux needed to meet the same purities rises steeply",
@@ -411,7 +411,7 @@ export const FEED_STAGE_QUIZ: readonly QuizQuestion[] = [
     options: [
       "The column is at total reflux",
       "Those stages make almost no separation: a pinch, which a misplaced feed produces next to itself",
-      "The feed is a vapour",
+      "The feed is a vapor",
       "The distillate is at its purity limit",
     ],
     correct: 1,
@@ -439,11 +439,11 @@ export const FEED_STAGE_QUIZ: readonly QuizQuestion[] = [
       "For all mixtures, since it is an exact equation",
       "For a nearly ideal mixture it falls within a stage or two of the rigorous optimum; for a strongly non-ideal mixture it can be far off, and a sweep on the rigorous column is needed",
       "Only for columns with more than fifty stages",
-      "Only when the feed is a vapour",
+      "Only when the feed is a vapor",
     ],
     correct: 1,
     feedback: "The equation is an empirical fit that assumes a nearly constant "
-      + "relative volatility; where the volatility falls towards an azeotrope the "
+      + "relative volatility; where the volatility falls toward an azeotrope the "
       + "assumption fails, as the recorded ethanol and water sweep shows.",
   },
   {

@@ -71,7 +71,7 @@ const FACTOR: PanelKnob = {
 const LOG_ETA: PanelKnob = {
   id: "logEta", label: "log10 of the inner tolerance factor", min: -4, max: 0, step: 0.5,
   why: "The inner solve of each outer pass stops at this fraction of the current outer "
-    + "error (the analogue of the 1e-3 of the rate-based segment).  The value -4 is nearly "
+    + "error (the analog of the 1e-3 of the rate-based segment).  The value -4 is nearly "
     + "exact; 0 makes the inner error as large as the outer error.",
 };
 

@@ -73,10 +73,18 @@ export const primaryKW = (): [number, number] => [reboilerKW() / CITED.boilerEff
   trimKW() / CITED.boilerEfficiency + workKW() / CITED.electricityEfficiency];
 const steamFactor = (): number => 1 - CITED.T0 / CITED.steamK;
 export const exergyBoughtKW = (): [number, number] => [reboilerKW() * steamFactor(), trimKW() * steamFactor() + workKW()];
+/** PAGE: the exergy of the steam bought, before and after, split in what its drop to the reboiler temperature destroys (the README's hand figure) and what reaches the reboiler. */
+export function steamExergyKW(): { drop: number; reaches: number }[] {
+  return [reboilerKW(), trimKW()].map((q, i) => { const drop = T.readme.steamDrop_kW[i]!; return { drop, reaches: q * steamFactor() - drop }; });
+}
 export const etaIIPct = (): [number, number] => { const [b, a] = exergyBoughtKW(); return [100 * T.readme.Wsepmin_kW / b, 100 * T.readme.Wsepmin_kW / a]; };
 export const columnShareOfHeatPct = (): number => 100 * T.readme.destroyed_kW.column / reboilerKW();
 export const dTb = (): number => gold("before", "kpi", "splitter", "T_bottom") - gold("before", "kpi", "splitter", "T_top");
 export const pct = (after: number, before: number): number => 100 * (after - before) / before;
+
+/** PAGE: the exergy destroyed in the heat-pump loop, the four units added and rounded once: to the
+ *  kilowatt the sum of the printed terms and the README's own total are the same number. */
+export const loopDestroyedKW = (): number => { const d = T.readme.destroyed_kW; return Math.round(d.compressor + d.coil + d.valve + d.subcooler); };
 
 const E = (what: string, value: number, unit: string, of: string): Row => ({ what, value, unit, by: "engine", of });
 const R = (what: string, value: number, unit: string, of: string): Row => ({ what, value, unit, by: "engine-readme", of });
@@ -123,8 +131,7 @@ export function stepRows(n: number): Row[] {
     ];
     case 7: return [
       R("Column", d.column, "kW", c44), R("Compressor", d.compressor, "kW", c44), R("Reboiler coil (negative: engine defect 2)", d.coil, "kW", c44),
-      R("Valve", d.valve, "kW", c44), R("Reflux subcooler", d.subcooler, "kW", c44), R("Heat-pump loop, sum as the README states it", d.loop, "kW", c44),
-      P("The four units added by the page", d.compressor + d.coil + d.valve + d.subcooler, "kW", c44),
+      R("Valve", d.valve, "kW", c44), R("Reflux subcooler", d.subcooler, "kW", c44), P("Heat-pump loop, sum of the four units above, to the kilowatt", loopDestroyedKW(), "kW", c44),
       R("Temperature-difference loss of the coil, by hand", r.coilHand_kW, "kW", c44),
     ];
     default: return [];

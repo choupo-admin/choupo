@@ -493,10 +493,10 @@ export function SolventMixtureTool(): JSX.Element {
       <Example n={2} title="Distance of pure acetone from polystyrene">
         <OriginMark of={["engine", "page", "reference"]}
           arithmetic="Ra^2 = 4 (dD - dD0)^2 + (dP - dP0)^2 + (dH - dH0)^2; RED = Ra / R0"
-          note="the centre and radius of polystyrene are Hansen's (1967, Table 4.1) as the case's record carries them; the engine's Ra is the hansenMixture row of the pure end" />
+          note="the center and radius of polystyrene are Hansen's (1967, Table 4.1) as the case's record carries them; the engine's Ra is the hansenMixture row of the pure end" />
         {acet && targetTriple && tgtReal && lastRow ? (
           <Text size="sm" data-example-distance="">
-            Acetone ({fmt(acet.dD, 3)}, {fmt(acet.dP, 3)}, {fmt(acet.dH, 3)}) MPa½ against the centre
+            Acetone ({fmt(acet.dD, 3)}, {fmt(acet.dP, 3)}, {fmt(acet.dH, 3)}) MPa½ against the center
             ({fmt(targetTriple.dD, 3)}, {fmt(targetTriple.dP, 3)}, {fmt(targetTriple.dH, 3)}) MPa½:
             Ra² = 4 × ({fmt(acet.dD - targetTriple.dD, 3)})² + ({fmt(acet.dP - targetTriple.dP, 3)})² + ({fmt(acet.dH - targetTriple.dH, 3)})²
             = {fmt(distanceTerms(acet, targetTriple).d, 3)} + {fmt(distanceTerms(acet, targetTriple).p, 3)} + {fmt(distanceTerms(acet, targetTriple).h, 3)}{" "}

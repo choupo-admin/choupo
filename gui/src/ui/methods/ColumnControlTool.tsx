@@ -447,7 +447,7 @@ export function perturbedOverrides(
 export const HANDLE_TEXT: { [k in Handle]: { label: string; means: string } } = {
   reflux: {
     label: "reflux L",
-    means: "R is raised with D held: L rises and the vapour to the condenser rises with it "
+    means: "R is raised with D held: L rises and the vapor to the condenser rises with it "
       + "(\\(V_{top} = L + D\\), total condenser; the boilup equals it only "
       + "under constant molar overflow with a saturated-liquid feed), "
       + "while D and B stay put — the internal-flow move that sharpens the "
@@ -457,7 +457,7 @@ export const HANDLE_TEXT: { [k in Handle]: { label: string; means: string } } = 
   distillate: {
     label: "distillate D",
     means: "D is raised and R lowered together so that \\(L = R\\,D\\) is unchanged: "
-      + "the vapour to the condenser rises with D (\\(V_{top} = L + D\\)) and B falls (\\(B = F - D\\)) — the "
+      + "the vapor to the condenser rises with D (\\(V_{top} = L + D\\)) and B falls (\\(B = F - D\\)) — the "
       + "material-balance move that shifts the whole profile.  It is not "
       + "DV's open-loop move, D at constant V, which would lower L instead.",
   },
@@ -972,7 +972,7 @@ function HeuristicCard(
           <Badge size="xs" variant="light" tt="none"
             color={st === "favours" ? "green"
               : st === "warnsAgainst" ? "red" : "grape"}>
-            {st === "favours" ? "favours this structure"
+            {st === "favours" ? "favors this structure"
               : st === "warnsAgainst" ? "warns against this structure"
                 : st === "conditional" ? "conditional on this structure"
                   : "neutral"}

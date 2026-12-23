@@ -73,7 +73,7 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
       + "and this is said once, here.  The part of the cash cost that is not the direct cost is not the fixed cost of the appraisal, which "
       + "also holds depreciation.  A trade publication's cash cost has its own perimeter, and the two are kept apart by name.  The capital "
       + "of the plant looks small beside its yearly cost because the plant is the synthesis loop: the capital of the plant that makes "
-      + "the hydrogen is inside the price paid for the hydrogen.  Labour does not grow with the scale of the plant in this costing method, "
+      + "the hydrogen is inside the price paid for the hydrogen.  Labor does not grow with the scale of the plant in this costing method, "
       + "which counts the pieces of equipment and not their size.",
     formula: String.raw`v_k = \frac{C_{\mathrm{RM},k} + C_{\mathrm{UT},k} + C_{\mathrm{WT},k}}{Q_k}, \qquad v_k \le c_k \le f_k`,
     where: [
@@ -213,7 +213,7 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
       + "chapter is the synthesis loop: the capital of the plant that makes the hydrogen is inside the price paid for it, so the capital of the loop is the small "
       + "part of the cost and the scale is second order for this battery limit only.  Whole plants have been measured by economists, who report capital against "
       + "capacity over many plants and products (Haldi and Whitcomb 1967), and the growth of a market has been related to the size of the plants built in the "
-      + "chemical processing industries (Lieberman 1987c).  The labour line of the appraisal does not move with the scale: the costing method counts the pieces "
+      + "chemical processing industries (Lieberman 1987c).  The labor line of the appraisal does not move with the scale: the costing method counts the pieces "
       + "of equipment and not their size, which is a property of the method and says nothing about operators in a real plant.",
     formula: String.raw`n_{ab} = \frac{\ln\left(I_b / I_a\right)}{\ln\left(s_b / s_a\right)}, \qquad \frac{\mathrm{d}c}{\mathrm{d}h} = \phi \, \frac{\mathrm{d}C_{\mathrm{RM}}/\mathrm{d}h}{Q}`,
     where: [
@@ -367,10 +367,10 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
   {
     n: 12,
     title: "Licensing, patents and generics",
-    body: "A licence turns a process into a payment: the owner of the technology is paid by the producer that runs it, and a technology that is licensed "
+    body: "A license turns a process into a payment: the owner of the technology is paid by the producer that runs it, and a technology that is licensed "
       + "widely lowers the barrier to entry of its own market.  The chemical industry is the standard case of a patent that is licensed, and the licensing of "
       + "its processes has been studied on its market structure (Arora 1997) and in the economics of the market for technology (Arora and Fosfuri 2003).  One "
-      + "row of the engine shows a licence as a cost: a plant case that declares a royalty as a share of sales for a window of years, after which nothing is paid.  "
+      + "row of the engine shows a license as a cost: a plant case that declares a royalty as a share of sales for a window of years, after which nothing is paid.  "
       + "That row is a royalty line the appraisal adds on its own.  The costing method of the chapter's flowsheet carries a general allowance for patents and "
       + "royalties inside its factor, so a case that declares a royalty holds both unless the engine is told that the declared line replaces the allowance; "
       + "the page names the possible double count and leaves it open.  The royalty of the card belongs to a powder plant, and no royalty of ammonia is "
@@ -433,7 +433,7 @@ export const COMPETITION_LIMITS: readonly { id: string; title: string; body: str
   {
     id: "route",
     title: "A route is inside a price",
-    body: "The difference of route between producers is the price of the hydrogen bought at the fence: the electrolyser and the reformer "
+    body: "The difference of route between producers is the price of the hydrogen bought at the fence: the electrolyzer and the reformer "
       + "lie outside the battery limit of the case.  The curve shows hydrogen from methane without capture, with capture, an auction "
       + "offtake and renewable hydrogen, each from the one public report the case cites.  Location as a utility price moves no producer.",
   },

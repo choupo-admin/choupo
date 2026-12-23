@@ -35,7 +35,7 @@ export const UF_OPENING = "A tangential-flow ultrafiltration module retains a ma
   + "concentration of the bulk solution alone.  This chapter is the laboratory session at the bench: the "
   + "module, the two record tables of the protocol filled with what the instruments read, the three figures "
   + "the report asks for, and the question the industrial problem turns on: how far to concentrate the "
-  + "polymer before washing the salt out of it.  The numbers come from the engine's gel-polarisation law "
+  + "polymer before washing the salt out of it.  The numbers come from the engine's gel-polarization law "
   + "run on the bench's declared membrane; they are not a measurement.";
 
 export const UF_STEPS: readonly LessonStep[] = [
@@ -83,11 +83,11 @@ export const UF_STEPS: readonly LessonStep[] = [
   },
   {
     n: 3,
-    title: "Throughput and the concentration that minimises the washing",
+    title: "Throughput and the concentration that minimizes the washing",
     body: "To wash the salt out of a batch at constant volume the time is the number of diavolumes times the "
       + "volume divided by the permeate flow.  At a fixed mass of polymer the volume is inversely proportional to "
       + "the concentration, so the washing time is inversely proportional to the throughput \\(F = C J_v\\): "
-      + "the concentration that maximises \\(F\\) minimises the washing time alone.  The protocol finds it as the "
+      + "the concentration that maximizes \\(F\\) minimizes the washing time alone.  The protocol finds it as the "
       + "vertex of the exact parabola through three measured values of \\(F\\).  With the gel law the maximum "
       + "of \\(F\\) is at \\(c_g/e\\).  Neither reading counts the time already spent concentrating.",
     formula: String.raw`F = C\,J_v, \qquad C^*_\mathrm{parab} = -\frac{b}{2a}, \qquad C^*_{c_g/e} = \frac{c_g}{e}`,
@@ -115,7 +115,7 @@ export const UF_STEPS: readonly LessonStep[] = [
   },
   {
     n: 4,
-    title: "The concentration that minimises the total time",
+    title: "The concentration that minimizes the total time",
     body: "The batch is first concentrated from \\(C_0\\) to \\(C_D\\) and then washed at that volume with \\(N\\) "
       + "diavolumes.  A higher \\(C_D\\) shortens the washing and lengthens the concentration, so the total has a "
       + "minimum, which is not the one of the washing alone.  The number of diavolumes follows from the salt: the "
@@ -135,7 +135,7 @@ export const UF_STEPS: readonly LessonStep[] = [
         eq: String.raw`N = \frac{\ln(c_{s,0}/c_{s,f})}{1-R_s}` },
     ],
     where: [
-      { sym: "C^*", means: "Concentration of the polymer that minimises the total time.", unit: "g/L" },
+      { sym: "C^*", means: "Concentration of the polymer that minimizes the total time.", unit: "g/L" },
       { sym: "C_0", means: "Initial concentration of the polymer.", unit: "g/L" },
       { sym: "C_D", means: "Concentration at which the concentration stops and the washing begins.", unit: "g/L" },
       { sym: "c_g", means: "Gel concentration of the polymer at the wall.", unit: "g/L" },
@@ -190,7 +190,7 @@ export const UF_LIMITS: readonly { id: string; title: string; body: string }[] =
   {
     id: "declared-membrane",
     title: "A declared membrane, not a measured one",
-    body: "The fluxes are those of the engine's gel-polarisation law with the case's declared permeance, film "
+    body: "The fluxes are those of the engine's gel-polarization law with the case's declared permeance, film "
       + "coefficient and gel concentration, the values of the course's solution report.  Two student groups' own "
       + "fits of their own tables differ from them and from each other beyond their scatter; the page draws the "
       + "groups' points as measured and does not correct them.  Which membrane the laboratory uses and its "
@@ -199,7 +199,8 @@ export const UF_LIMITS: readonly { id: string; title: string; body: string }[] =
   {
     id: "recorded-run",
     title: "Recorded, not live",
-    body: "The bench reads a recorded run of the case; the sweep of pressure that produced it is not run in the "
+    body: "The bench reads a recorded run of the case, three pressures by four solutions, and the valve steps from one "
+      + "recorded state to the next; the sweep of pressure that produced it is not run in the "
       + "browser.  The plant at the end of the chapter is run in the browser.",
   },
   {
@@ -207,7 +208,7 @@ export const UF_LIMITS: readonly { id: string; title: string; body: string }[] =
     title: "What the model leaves out",
     body: "The pressure drop along the channel (both gauges read the same), the time to reach {@steady-state|steady state}, "
       + "fouling during the session, the temperature dependence of the flux, the osmotic pressure of the polymer "
-      + "and the conductivity meter (the bench shows salt concentrations).  The salt passage is a declared "
+      + "and the conductivity meter (the bench shows salt concentrations).  The balance under the cylinder is drawn switched off.  The salt passage is a declared "
       + "sieving coefficient, one value for the case; the apparent rejection read at each point, 1 - C_p/C_b, differs a little between points (the bulk and wall concentrations differ), and the real one moves with concentration.",
   },
   {

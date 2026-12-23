@@ -355,7 +355,7 @@ describe("the handbook chapter (C535): form, tone, problems with answers", () =>
   });
   it("the sections are the eight quantities, the examples are eight, and the problems come last", () => {
     expect(LA_STEPS.map((s) => s.title)).toEqual([
-      "Newton step and the Jacobian system", "LU factorisation and its reuse", "Pivoting and rounding error",
+      "Newton step and the Jacobian system", "LU factorization and its reuse", "Pivoting and rounding error",
       "Condition number", "Block-tridiagonal structure", "Quadratic form and definiteness",
       "Eigenvalues and pivots in n variables", "Steepest descent and conjugate gradient",
     ]);

@@ -149,7 +149,7 @@ function Spray(): JSX.Element {
       <line x1={92} y1={4} x2={92} y2={28} stroke={FEED_COLOR} strokeWidth={2.4} />
       <Label x={98} y={9}>liquid feed</Label>
       <rect x={86} y={28} width={12} height={5} fill={INK} />
-      <Label x={6} y={34}>atomiser</Label>
+      <Label x={6} y={34}>atomizer</Label>
       <line x1={44} y1={31} x2={85} y2={31} stroke={INK} strokeWidth={0.8} />
       {wet.map(([x, y], i) => <circle key={`w${i}`} cx={x} cy={y} r={1.7} fill={FEED_COLOR} />)}
       {dry.map(([x, y], i) => <circle key={`d${i}`} cx={x} cy={y} r={1.9} fill={PRODUCT_COLOR} />)}
@@ -425,7 +425,7 @@ function Drum(): JSX.Element {
       <Label x={4} y={98}>wet feed</Label>
       <path d="M52,38 L62,12 L130,12 L140,38" {...body} />
       <Arrow x1={96} y1={12} x2={96} y2={0} color={VAPOUR_COLOR} />
-      <Label x={102} y={9}>vapour hood</Label>
+      <Label x={102} y={9}>vapor hood</Label>
     </g>
   );
 }
@@ -563,7 +563,7 @@ export function DryerDrawing({ id, label }: { id: DryerId; label: string }): JSX
 export function DrawingLegend(): JSX.Element {
   const items: [string, string][] = [
     [FEED_COLOR, "wet feed or wet material"], [GAS_COLOR, "hot gas or heated surface"],
-    [PRODUCT_COLOR, "dry product"], [VAPOUR_COLOR, "vapour or exhaust gas"],
+    [PRODUCT_COLOR, "dry product"], [VAPOUR_COLOR, "vapor or exhaust gas"],
     [COLD_COLOR, "cold surface or cooling air"],
   ];
   return (

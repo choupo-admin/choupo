@@ -35,7 +35,7 @@ export type { LessonStep, LessonLimit };
 /** The sentence the section must show, whatever else changes. */
 export const ENGINE_STATUS =
   "Choupo's engine offers this method, opt-in: `method bayesian;` (case "
-  + "optim08_bayesian_membrane; Theory Guide, Bayesian optimisation).  "
+  + "optim08_bayesian_membrane; Theory Guide, Bayesian optimization).  "
   + "Measured against `sqp` (median of five seeds, random starts, to within "
   + "1 % of the best known value): on the cheap membrane case optim04 it needed 15 "
   + "simulations against 25 for `sqp`, but reached 0.1 % on only 2 of 5 seeds; "
@@ -51,12 +51,12 @@ export const BAYES_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Expensive evaluations",
-    body: "An optimiser calls the simulator again and again.  When one call is "
+    body: "An optimizer calls the simulator again and again.  When one call is "
       + "a full flowsheet solution that takes minutes or hours, the number of "
-      + "calls, not the arithmetic inside the optimiser, is the cost.  A "
+      + "calls, not the arithmetic inside the optimizer, is the cost.  A "
       + "gradient method spends calls on slopes: a finite-difference gradient "
       + "of \\(n\\) variables costs \\(2n\\) calls (central differences) before "
-      + "it takes one step.  Bayesian optimisation spends its own arithmetic "
+      + "it takes one step.  Bayesian optimization spends its own arithmetic "
       + "to make every call count: it keeps every result, fits a statistical "
       + "model of the function to them, and takes the model to find where the "
       + "next call is most likely to pay.  It needs no derivative, and it "
@@ -65,9 +65,9 @@ export const BAYES_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "x", means: "The single decision variable of this section, scaled "
         + "to the interval 0 to 1.", unit: "dimensionless" },
-      { sym: "f", means: "The expensive function to minimise: a black box, "
+      { sym: "f", means: "The expensive function to minimize: a black box, "
         + "known only by the values it returns when called.  In the workbench "
-        + "its curve is drawn; the optimiser never sees it.",
+        + "its curve is drawn; the optimizer never sees it.",
         unit: "same as the objective" },
     ],
     note: "Both curves of the workbench are cheap to compute, so the truth is "
@@ -99,7 +99,7 @@ export const BAYES_STEPS: readonly LessonStep[] = [
       { sym: "\\sigma_f^2", means: "The signal variance: the prior variance "
         + "of the function at any one point.", unit: "same as f squared" },
       { sym: "\\ell", means: "The length scale of the kernel.  It is a "
-        + "modelling choice, set by a slider in the workbench; a real "
+        + "modeling choice, set by a slider in the workbench; a real "
         + "implementation estimates it from the data.",
         unit: "dimensionless (x is scaled to 0..1)" },
     ],
@@ -220,7 +220,7 @@ u &= \frac{f_{\min} - \hat y}{s}
     note: "Jones, Schonlau and Welch (1998) define the expected improvement as "
       + "eq. (14) and give its closed form as eq. (15), in their section 4.1.  "
       + "They note that it is zero at sampled points and highly multimodal; "
-      + "they maximise it with branch and bound, where the workbench scans a "
+      + "they maximize it with branch and bound, where the workbench scans a "
       + "grid.  Expected improvement is one choice of acquisition function "
       + "among several.",
   },
@@ -233,10 +233,10 @@ u &= \frac{f_{\min} - \hat y}{s}
       + "The gradient method of the workbench is a sketch of a one-variable "
       + "quasi-Newton method (central differences, a secant curvature update "
       + "and a backtracking line search), started at the same point; its "
-      + "counter shows its first calls up to the number Bayesian optimisation "
+      + "counter shows its first calls up to the number Bayesian optimization "
       + "has used, so that the two best values are compared at an equal "
       + "budget.  The gradient method goes straight downhill and settles in "
-      + "the valley it started in; Bayesian optimisation spends calls on "
+      + "the valley it started in; Bayesian optimization spends calls on "
       + "regions not yet seen.  With the cost of one call at a millisecond "
       + "the comparison is immaterial, because both finish at once and the "
       + "method cheaper per call is the one to use.",
@@ -247,7 +247,7 @@ u &= \frac{f_{\min} - \hat y}{s}
   },
   {
     n: 6,
-    title: "Conditions that disfavour Bayesian optimisation",
+    title: "Conditions that disfavor Bayesian optimization",
     body: "Three situations.  First, cheap calls: if one call is a "
       + "millisecond, thousands of calls cost less than fitting the model "
       + "once, and a gradient method or a plain scan wins.  Second, many "
@@ -262,7 +262,7 @@ u &= \frac{f_{\min} - \hat y}{s}
       + "them, and expected improvement is negligible there.  This is the "
       + "failure of the method: it finds only what its model admits, and a "
       + "length scale chosen too long excludes the dip.  A short length "
-      + "scale, or enough points, finds it.  Bayesian optimisation also "
+      + "scale, or enough points, finds it.  Bayesian optimization also "
       + "returns a point, not multipliers, so it gives no shadow prices, and "
       + "the value of a constraint at the optimum is not part of what it "
       + "reports.",
@@ -280,11 +280,11 @@ export const BAYES_LIMITS: readonly LessonLimit[] = [
     body: "Everything is drawn on one axis so that the posterior can be seen.  "
       + "That hides the difficulty that matters in practice: with several "
       + "variables the picture is gone, the model needs far more points, "
-      + "and the maximisation of expected improvement becomes an "
-      + "optimisation problem of its own." },
+      + "and the maximization of expected improvement becomes an "
+      + "optimization problem of its own." },
   { id: "hyperparameters", title: "Length scale and noise allowance",
     body: "A real implementation estimates them from the data, for example by "
-      + "maximising the marginal likelihood (Rasmussen and Williams, eq. 2.30 "
+      + "maximizing the marginal likelihood (Rasmussen and Williams, eq. 2.30 "
       + "and Algorithm 2.1, line 7).  Here two sliders replace that, which "
       + "makes the consequence of a wrong choice visible; the signal variance "
       + "is fixed at 1." },
@@ -293,14 +293,14 @@ export const BAYES_LIMITS: readonly LessonLimit[] = [
       + "evaluations.  A noisy simulator, such as a Monte Carlo one, needs a "
       + "different expected improvement than the noise-free formula "
       + "of the expected-improvement section." },
-  { id: "grid-and-sketch", title: "Grid maximisation and a gradient sketch",
-    body: "Expected improvement is maximised on a grid of 801 points, not "
+  { id: "grid-and-sketch", title: "Grid maximization and a gradient sketch",
+    body: "Expected improvement is maximized on a grid of 801 points, not "
       + "exactly, and the gradient method is a sketch with one "
       + "variable and untuned tolerances.  Neither is code the engine "
       + "runs." },
   { id: "no-constraints", title: "Constraints and multipliers",
-    body: "The workbench minimises an unconstrained function on an interval.  "
-      + "Bayesian optimisation returns neither Lagrange multipliers nor shadow prices; "
+    body: "The workbench minimizes an unconstrained function on an interval.  "
+      + "Bayesian optimization returns neither Lagrange multipliers nor shadow prices; "
       + "a gradient-based method with an active-set or sequential-quadratic "
       + "structure does, and those numbers are often what an engineer requires "
       + "of an optimum." },
@@ -313,7 +313,7 @@ export const BAYES_LIMITS: readonly LessonLimit[] = [
 export const BAYES_QUIZ: readonly QuizQuestion[] = [
   {
     id: "why-bo", steps: [1, 5],
-    q: "When is Bayesian optimisation preferable to a finite-difference gradient method?",
+    q: "When is Bayesian optimization preferable to a finite-difference gradient method?",
     options: [
       "When evaluations take a millisecond and there are hundreds of variables",
       "Always, because it needs no derivative",

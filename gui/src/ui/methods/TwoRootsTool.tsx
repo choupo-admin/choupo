@@ -79,7 +79,7 @@ const DEFAULT_T = 320;
 
 /** The scan the engine runs in the browser: the range and grid of the recorded run. */
 const SCAN = { from: 1e5, to: 60e5, n: 119 } as const;
-const LIVE_CASE = `scratch propertyScan1D in P, pure ${FLUID.name}, vapour model PengRobinson`;
+const LIVE_CASE = `propertyScan1D in P, pure ${FLUID.name}, vapor model PengRobinson`;
 const RECORDED: EngineRun = { mode: "recorded", case: RECORD.case, commit: RECORD.engineCommit };
 
 // ---- small layout helpers -----------------------------------------------------------
@@ -242,7 +242,7 @@ function fugacitySpec(T: number, view: TwoRootsView): ChartSpec | null {
     x: "pressure P [bar]", y: "ln φ",
     traces: [
       { type: "scatter", mode: "lines", name: "liquid root", x: P, y: L, line: { color: COL.liq, width: 2.5 } },
-      { type: "scatter", mode: "lines", name: "vapour root", x: P, y: V, line: { color: COL.vap, width: 2.5 } },
+      { type: "scatter", mode: "lines", name: "vapor root", x: P, y: V, line: { color: COL.vap, width: 2.5 } },
     ],
     shapes: [{ type: "line", x0: sat.P / 1e5, x1: sat.P / 1e5, y0: Math.min(...V, ...L), y1: Math.max(...V, ...L),
       line: { color: COL.warm, width: 2, dash: "dash" } }],
@@ -261,10 +261,10 @@ function engineSpec(T: number, view: TwoRootsView, engine: readonly IsoPoint[], 
     annotations.push({ x, y: 1, text, showarrow: false, yanchor: "bottom", font: { color } });
   };
   if (view.sat) mark(view.sat.P / 1e5, "saturation", COL.warm);
-  if (view.sp) mark(view.sp.PV / 1e5, "vapour spinodal", COL.mid);
+  if (view.sp) mark(view.sp.PV / 1e5, "vapor spinodal", COL.mid);
   return { title: `Z under each label along the ${T} K isotherm`, x: "pressure P [bar]", y: "Z",
     traces: [
-      { type: "scatter", mode: "lines", name: "page: root selection rule, vapour label",
+      { type: "scatter", mode: "lines", name: "page: root selection rule, vapor label",
         x: Ps.map((p) => p / 1e5), y: vap.map((r) => r.Z), line: { color: COL.vap, width: 2 } },
       { type: "scatter", mode: "lines", name: "page: root selection rule, liquid label",
         x: Ps.map((p) => p / 1e5), y: liq.map((r) => r.Z), line: { color: COL.liq, width: 2 } },
@@ -297,7 +297,7 @@ export function TwoRootsTool(): JSX.Element {
   const engineRun: EngineRun = livePoints
     ? { mode: "live", case: LIVE_CASE, responds: ["Isotherm"], busy: live.busy, runKey: T }
     : RECORDED;
-  const engineName = livePoints ? "engine, vapour label (run now)" : "engine, vapour label (recorded run)";
+  const engineName = livePoints ? "engine, vapor label (run now)" : "engine, vapor label (recorded run)";
 
   const nearest = engine.reduce((best, p) =>
     Math.abs(p.P_Pa - view.P) < Math.abs(best.P_Pa - view.P) ? p : best);
@@ -328,15 +328,15 @@ export function TwoRootsTool(): JSX.Element {
               </Chip>))}
           </Group>
           <OriginMark of="page"
-            note="the curve, the roots, the grey band and the tie line are the page's algebra on the Peng-Robinson cubic with the engine's constants" />
+            note="the curve, the roots, the gray band and the tie line are the page's algebra on the Peng-Robinson cubic with the engine's constants" />
           <OriginMark of="engine" run={engineRun}
-            note="the open circles: Z and v under the vapour label, a propertyScan1D in pressure run by choupoProps" />
+            note="the open circles: Z and v under the vapor label, a propertyScan1D in pressure run by choupoProps" />
         </Stack>
       </Box>
       <ChartBox spec={isothermSpec(T, view, engine, engineName)} />
       <Text size="xs" c="dimmed">
         Pure {FLUID.name}, Peng-Robinson; pressure in bar against molar volume in L/mol on a logarithmic
-        axis. Grey band: the unstable interval between the spinodal volumes. Orange segment: the tie line at
+        axis. Gray band: the unstable interval between the spinodal volumes. Orange segment: the tie line at
         the saturation pressure of the cubic. Constants from <code>{FLUID.source}</code>: T_c ={" "}
         {f(FLUID.Tc_K, 2)} K, P_c = {bar(FLUID.Pc_Pa)} bar, acentric factor {f(FLUID.omega, 4)}.
         {live.err ? ` The engine did not run in the browser (${live.err}); the circles are the recorded run.` : ""}
@@ -347,7 +347,7 @@ export function TwoRootsTool(): JSX.Element {
   const example1 = (
     <Example n={1} title="Roots of the cubic at one temperature and pressure"
       origin={["page", "engine"]} run={engineRun}
-      originNote="a, b, A, B and the roots are the page's algebra; the last line sets the engine's vapour-label Z beside the page's at the nearest pressure of the scan">
+      originNote="a, b, A, B and the roots are the page's algebra; the last line sets the engine's vapor-label Z beside the page's at the nearest pressure of the scan">
       <Text size="sm" data-two-roots-summary="parameters">
         At {T} K: a = {c.a.toPrecision(5)} Pa m6/mol2, b = {(c.b * 1e6).toPrecision(5)} cm3/mol,
         β = a/(bRT) = {f(c.beta, 3)}. At {f(Pbar, 2)} bar: A = {A.toPrecision(5)}, B = {B.toPrecision(5)}.
@@ -368,7 +368,7 @@ export function TwoRootsTool(): JSX.Element {
         </Table>
       </Wide>
       <Text size="sm" data-two-roots-summary="engine-point">
-        Engine at {bar(nearest.P_Pa)} bar, vapour label: Z = {f(nearest.Z, 5)}; page, same rule, same
+        Engine at {bar(nearest.P_Pa)} bar, vapor label: Z = {f(nearest.Z, 5)}; page, same rule, same
         pressure: Z = {f(pageAtNearest.Z, 5)}{pageAtNearest.pseudo ? " (a pseudo-root)" : ""}.
       </Text>
     </Example>
@@ -382,7 +382,7 @@ export function TwoRootsTool(): JSX.Element {
         {sp
           ? <>
               <Chip filled color="teal">
-                {T} K: liquid spinodal at {bar(sp.PL)} bar ({litre(sp.vL)} L/mol), vapour spinodal at{" "}
+                {T} K: liquid spinodal at {bar(sp.PL)} bar ({litre(sp.vL)} L/mol), vapor spinodal at{" "}
                 {bar(sp.PV)} bar ({litre(sp.vV)} L/mol)
               </Chip>
               {sp.PL < 0 && <Chip color="orange">negative liquid spinodal pressure: a liquid under tension</Chip>}
@@ -400,8 +400,8 @@ export function TwoRootsTool(): JSX.Element {
           <Table.Thead><Table.Tr>
             <Table.Th>T [K]</Table.Th><Table.Th>T / T_c</Table.Th><Table.Th>β = a / (b R T)</Table.Th>
             <Table.Th>liquid spinodal [bar]</Table.Th><Table.Th>saturation [bar]</Table.Th>
-            <Table.Th>vapour spinodal [bar]</Table.Th>
-            <Table.Th>v: liquid spinodal, saturated liquid, saturated vapour, vapour spinodal [L/mol]</Table.Th>
+            <Table.Th>vapor spinodal [bar]</Table.Th>
+            <Table.Th>v: liquid spinodal, saturated liquid, saturated vapor, vapor spinodal [L/mol]</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {ISOTHERM_TEMPERATURES.map((t) => {
@@ -504,7 +504,7 @@ export function TwoRootsTool(): JSX.Element {
         <Text size="sm" data-two-roots-summary="states">
           At {T} K and {f(Pbar, 2)} bar. On this isotherm the liquid is metastable (superheated) between{" "}
           {bar(Math.max(sp.PL, 0))} and {bar(sat.P)} bar
-          {sp.PL < 0 ? ", and under tension down to the negative spinodal pressure" : ""}; the vapour is metastable
+          {sp.PL < 0 ? ", and under tension down to the negative spinodal pressure" : ""}; the vapor is metastable
           (subcooled) between {bar(sat.P)} and {bar(sp.PV)} bar.
         </Text>
       )}
@@ -512,13 +512,13 @@ export function TwoRootsTool(): JSX.Element {
   );
 
   const example6 = (
-    <Example n={6} title="Compressibility factor under the vapour label along an isotherm"
+    <Example n={6} title="Compressibility factor under the vapor label along an isotherm"
       origin={["engine", "page"]} run={engineRun}
-      originNote="the open circles are the engine's Z under the vapour label; the lines are the page's statement of the root selection rule for each label, on the same cubic">
+      originNote="the open circles are the engine's Z under the vapor label; the lines are the page's statement of the root selection rule for each label, on the same cubic">
       <ChartBox spec={engineSpec(T, view, engine, engineName)} />
       <Text size="sm">
-        Between the saturation pressure and the vapour spinodal pressure the engine&apos;s points follow the
-        vapour branch: a metastable vapour, returned under the vapour label. Beyond the spinodal they follow
+        Between the saturation pressure and the vapor spinodal pressure the engine&apos;s points follow the
+        vapor branch: a metastable vapor, returned under the vapor label. Beyond the spinodal they follow
         the pseudo-root, a straight line through the origin.
       </Text>
       <Box><OriginMark of="engine" run={RECORDED}
@@ -528,7 +528,7 @@ export function TwoRootsTool(): JSX.Element {
             style={{ border: `1px solid ${GRID}`, borderRadius: 4, whiteSpace: "pre-wrap", fontSize: 12, margin: 0 }}>
             {rec.advisories.join("\n")}</Box>
         : <Text size="xs" c="dimmed" data-two-roots-advisory="">
-            The scan at {T} K raised no pseudo-root advisory: every pressure of it has a vapour root.</Text>}
+            The scan at {T} K raised no pseudo-root advisory: every pressure of it has a vapor root.</Text>}
       <Text size="xs" c="dimmed">
         A liquid advisory, where one is printed, comes from the bubble-pressure search of the same recorded
         run, its only request for the liquid root: one trial pressure of the search lay below the liquid
@@ -561,7 +561,7 @@ export function TwoRootsTool(): JSX.Element {
           {FLUID.name} at {T} K:{" "}
           {sp && sat
             ? <>liquid spinodal {bar(sp.PL)} bar, saturation {bar(sat.P)} bar on the page
-                {rec.P_bubble_Pa !== null ? ` and ${bar(rec.P_bubble_Pa)} bar in the engine's run` : ""}, vapour
+                {rec.P_bubble_Pa !== null ? ` and ${bar(rec.P_bubble_Pa)} bar in the engine's run` : ""}, vapor
                 spinodal {bar(sp.PV)} bar.</>
             : <>above the critical temperature of {f(FLUID.Tc_K, 2)} K; one root at every pressure.</>}
         </Text>

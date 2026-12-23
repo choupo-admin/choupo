@@ -25,6 +25,8 @@ export interface GlassLabViewProps<S extends NumRecord> {
   camera?: { position: [number, number, number]; target: [number, number, number]; fov: number; far?: number; minAspect?: number };
   light?: { position: [number, number, number]; target: [number, number, number]; extent: number };
   fallback: ReactNode;
+  /** a flat drawing of the consumer's own, shown in place of the scene in the schematic view */
+  drawing?: ReactNode;
   legend?: ReactNode;
   banner?: ReactNode;
   height?: number;
@@ -69,6 +71,7 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
   };
   if (p.soundRef) p.soundRef.current = soundOn ? sound.current : null;
   useEffect(() => () => { sound.current?.dispose(); sound.current = null; if (p.soundRef) p.soundRef.current = null; }, []);
+  const drawn = p.drawing !== undefined && mode === "schematic";
   const modeRef = useRef(mode); modeRef.current = mode;
   const reduceRef = useRef(reduceMotion); reduceRef.current = reduceMotion;
   const gripsRef = useRef(p.grips); gripsRef.current = p.grips;
@@ -100,7 +103,7 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
   useEffect(() => { const g = givenGrips(); if (g) api.current?.setGrips(g); }, [p.grips?.values, p.grips?.specs]);
   useEffect(() => { api.current?.setMode(mode); }, [mode]);
   useEffect(() => { api.current?.setReducedMotion(!!reduceMotion); }, [reduceMotion]);
-  useEffect(() => { api.current?.setPaused(paused); }, [paused]);
+  useEffect(() => { api.current?.setPaused(paused || drawn); }, [paused, drawn]);
 
   if (choice === "fallback")
     return (
@@ -123,12 +126,13 @@ export function GlassLabView<S extends NumRecord>(p: GlassLabViewProps<S>) {
           onChange={(v) => { const m = v as ViewMode; setMode(m); p.onMode?.(m); }} />
         <Button size="compact-xs" variant="default" onClick={() => setPaused((x) => !x)}>{paused ? "Play" : "Pause"}</Button>
         <Button size="compact-xs" variant="default" onClick={snapshot} title="Save the picture as a PNG for slides">Snapshot</Button>
-        {p.soundMap && <Button size="compact-xs" variant={soundOn ? "filled" : "default"} onClick={() => void toggleSound()} title="Synthesised sound: rate and loudness follow the engine's flows; timbre is illustrative">{soundOn ? "Sound on" : "Sound off"}</Button>}
+        {p.soundMap && <Button size="compact-xs" variant={soundOn ? "filled" : "default"} onClick={() => void toggleSound()} title="Synthesized sound: rate and loudness follow the engine's flows; timbre is illustrative">{soundOn ? "Sound on" : "Sound off"}</Button>}
         {p.toolbarExtra}
       </Group>
       {p.banner}
       <div style={{ position: "relative" }}>
-        <div ref={host} style={{ width: "100%", height: p.height ?? 520, background: "var(--mantine-color-body)" }} />
+        <div ref={host} style={{ width: "100%", height: p.height ?? 520, background: "var(--mantine-color-body)", position: drawn ? "absolute" : "relative", visibility: drawn ? "hidden" : undefined }} />
+        {drawn && <div data-scene-drawing="" style={{ position: "relative", overflowX: "auto", background: "var(--mantine-color-body)" }}>{p.drawing}</div>}
         {p.legend && <div style={{ position: "absolute", right: 8, top: 8 }}>{p.legend}</div>}
       </div>
     </div>

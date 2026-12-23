@@ -85,7 +85,7 @@ export function McCormickFigure(): JSX.Element {
               lines={[line("upper", (p) => p.upper, 1, "7 4"), line("product", (p) => p.product, 0), line("lower", (p) => p.lower, 2, "2 3")]}
               marks={[{ id: "u", x: 0.5, y: mid.upper, colour: 1 }, { id: "p", x: 0.5, y: mid.product, colour: 0 }, { id: "l", x: 0.5, y: mid.lower, colour: 2 }]}
               legend={[{ label: "upper bound", colour: 1, dash: "7 4" }, { label: "true product w = q u", colour: 0 }, { label: "lower bound", colour: 2, dash: "2 3" }]}
-              caption={`At the centre: upper bound ${g4(mid.upper)}, product ${g4(mid.product)}, lower bound ${g4(mid.lower)}.  ${i === 0 ? "The relaxation may take any w between the two bounds." : "Half the range of q halves the gap between the bounds."}`} />
+              caption={`At the center: upper bound ${g4(mid.upper)}, product ${g4(mid.product)}, lower bound ${g4(mid.lower)}.  ${i === 0 ? "The relaxation may take any w between the two bounds." : "Half the range of q halves the gap between the bounds."}`} />
           </Box>
         );
       })}

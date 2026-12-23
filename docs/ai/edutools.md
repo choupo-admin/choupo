@@ -1,8 +1,8 @@
 # Choupo EduTools: the catalogue of teaching tools
 
-GENERATED from `generated/methodTools.json` (the registry the app renders) by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, a fit...).  For "can the engine compute X?" read `capabilities.md` instead.
+GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit by hand.  For a student who wants to LEARN a method.  For "can the engine compute X?" read `capabilities.md`.
 
-An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  The student opens a tool in the app's EduTools tab, or from `https://www.choupo.org/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the browsable list is https://www.choupo.org/edutools/.  There are 171 live tools.  To send a student to the ONE section that explains a concept (the Hatta number, an activity coefficient...) read `edutools-concepts.md`.
+An EduTool explains one method on worked examples and sets the method's answer beside the engine's.  You explain; the tool computes: quote no number of your own.  Open one in the app's EduTools tab or at `https://www.choupo.org/app/?workspace=methods&tool=<id>` (with the id below); the list is https://www.choupo.org/edutools/.  There are 177 live tools.  For the ONE section that explains a concept read `edutools-concepts.md`.
 
 ## Tools by branch of the curriculum (teaching order)
 
@@ -10,22 +10,17 @@ Level after each id: I = introductory, C = core, A = advanced.
 
 ### How Choupo works
 
-The case a run reads, the log it writes and what the result is worth: the pages to open first.
-
 - Assembly of a case from its dictionaries (`case-assembly`, I): Folders, grammar, order of reading and record precedence of a case.
 - The run log (`run-log`, I): Header, unit traces, verdicts and exit codes of an engine run.
+- What makes a model useful? (`useful-model`, I): One motor sized by a law, a correlation and a rule.
 - Proof and assumption (`logic-and-measurement`, C): What a run proves for any input, what only a measurement gives.
 
 ### 1. Process formulation and balances
-
-Boundary, streams, basis, unknowns and specifications before any equation is solved.
 
 - Process formulation (`process-formulation`, C): Boundary, streams, basis, unknowns and specifications, and the closure of a balance.
 - Recycle and purge (`recycle-and-purge`, C): Two boundaries of a loop: recycle ratio, conversion per pass, purge.
 
 ### 2. Thermodynamics
-
-State, laws and properties; the equations of state, phase and chemical equilibrium; electrolytes; exergy.
 
 - System, state and balances (`thermodynamic-system`, I): System and boundary; mass, energy and entropy balances; state variables.
 - Temperature (`what-is-temperature`, I): Heat direction, units and scales, thermometer measurement, reported value.
@@ -44,7 +39,7 @@ State, laws and properties; the equations of state, phase and chemical equilibri
 - Phases in contact (`phases-in-contact`, C): Phase rule, partial pressure, K-value, bubble and dew points.
 - Phase stability and the tangent plane (`how-many-phases`, A): Gibbs energy, common tangent and tangent-plane distance of a binary liquid.
 - Pair parameters from the solubility of a solid (`sle-pair`, A): NRTL pair fitted to the solubility of a solid.
-- A liquid mixture and its vapour: fugacity, activity and the models (`mixture-equilibrium`, C): Fugacity, gamma-phi and phi-phi, activity, and the map of the models.
+- A liquid mixture and its vapor: fugacity, activity and the models (`mixture-equilibrium`, C): Fugacity, gamma-phi and phi-phi, activity, and the map of the models.
 - Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT) (`four-ways-mixture`, A): Liquid-mixture models, ordered by the information each requires about a pair.
 - Local-composition models (Wilson · NRTL · UNIQUAC) (`local-composition`, A): Wilson, NRTL and UNIQUAC: the equations as the engine evaluates them.
 - UNIFAC (activity coefficients from groups) (`unifac-theory`, A): Activity coefficients of a liquid mixture from its structural groups.
@@ -59,7 +54,7 @@ State, laws and properties; the equations of state, phase and chemical equilibri
 - Equilibrium composition maps and the temperature approach (`equilibrium-landscapes`, C): Equilibrium composition against T and P, and the approach temperature.
 - Equilibrium over declared reactions (`declared-pathways`, A): Equilibrium along the declared reactions against every pathway the species permit.
 - Element potentials: how a Gibbs reactor solves (`element-potential`, A): Newton on element potentials, with live engine logs.
-- Gibbs equilibrium: the Claus thermal stage (`claus-gibbs`, A): Gibbs minimisation of a Claus furnace and boiler, run live.
+- Gibbs equilibrium: the Claus thermal stage (`claus-gibbs`, A): Gibbs minimization of a Claus furnace and boiler, run live.
 - Synthesis gas: one gas, many products (`syngas`, C): Synthesis gas: H2/CO ratio, module, reforming, shift and cleaning.
 - Ionic solutions (`ionic-solutions`, C): Charge balance, molality, ionic strength, mean coefficient, pH.
 - Carbonate speciation against pH (Bjerrum) (`bjerrum`, C): Carbonate speciation against pH from 44 engine equilibrium calculations.
@@ -74,8 +69,6 @@ State, laws and properties; the equations of state, phase and chemical equilibri
 
 ### 3. Transport phenomena
 
-Local balances and the fluxes of momentum, heat and mass; dimensional analysis carries the lab to the plant.
-
 - Local balances and fluxes (`local-balance`, C): Balance on a small volume, three flux laws, boundary conditions, wall flux.
 - Dimensionless groups: ratios of mechanisms (`dimensionless-groups`, I): What Reynolds, Prandtl, Schmidt, Nusselt and the other groups compare.
 - Dimensional analysis and the form of correlations (`correlation-simplicity`, I): Why dimensional analysis leaves correlations arbitrary, and what makes them simple.
@@ -83,8 +76,6 @@ Local balances and the fluxes of momentum, heat and mass; dimensional analysis c
 - Orders of magnitude (`orders-of-magnitude`, C): The numbers an engineer carries, each with its reason and its limit.
 
 ### 4. Reaction engineering
-
-The mole balance on a reacting volume, rate constants, ideal reactors, catalysts and mechanisms.
 
 - Mole and energy balances of a chemical reactor (`reactor-balances`, C): Mole balance of a reacting volume; batch, tank and tube design equations.
 - Measurement of rate constants (`how-do-we-know-k`, C): Rate constants from decays: pseudo-first order, Arrhenius, fall-off.
@@ -97,8 +88,6 @@ The mole balance on a reacting volume, rate constants, ideal reactors, catalysts
 - Assembly of a methane combustion mechanism (`methane-assembly`, A): Methane mechanism assembled from library reactions, checked against a shock tube.
 
 ### 5. Unit operations
-
-Moving fluids, heating and cooling, the separations, and the operations with solids.
 
 - The principle of a unit operation (`unit-operation-principle`, C): Purity, recovery, separation factor, agent, stage, countercurrent.
 - Flow of a fluid in a line (`flow-in-a-line`, C): Mechanical-energy balance of a line, friction factor, fittings, gravity flow.
@@ -122,7 +111,7 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Reboiler and condenser (`reboiler-condenser-choice`, C): A kettle and a thermosiphon on one duty, and the condenser.
 - Feed-stage location (`feed-stage`, C): Optimum feed stage, and the penalty of a misplaced feed.
 - Batch distillation (Rayleigh) (`rayleigh`, C): Rayleigh equation for a batch still, graphical and rectified.
-- Steam distillation (`steam-distillation`, C): Two immiscible liquids boil where their vapour pressures add up.
+- Steam distillation (`steam-distillation`, C): Two immiscible liquids boil where their vapor pressures add up.
 - Equilibrium-stage and rate-based column models (`equilibrium-or-rate-based`, A): Tray efficiency, HETP and the rate-based model of a column.
 - Hardware (`stages-to-hardware`, C): The decisions that turn a stage model into a real column.
 - Residue curve maps (azeotropic and extractive distillation) (`residue-curves`, A): Map where a boiling ternary goes and which products a column reaches.
@@ -142,21 +131,24 @@ Moving fluids, heating and cooling, the separations, and the operations with sol
 - Scale-up of a fixed-bed adsorber (length of unused bed) (`lub-scaleup`, C): Plant bed length and diameter from a laboratory breakthrough curve.
 - Elution chromatography (`chromatography`, C): Retention, plate height, resolution and overload of an elution column.
 - Selection of an adsorbent (`adsorbent-selection`, C): Classes, selectivity, working capacity and regeneration of eight industrial adsorbents.
-- Moisture and heat balances of a dryer (`drying-balance`, C): Water to remove, heat required, heat supply and vapour destination of dryers.
+- Moisture and heat balances of a dryer (`drying-balance`, C): Water to remove, heat required, heat supply and vapor destination of dryers.
 - Psychrometrics (`psychro`, C): Humid-gas properties and the psychrometric chart, computed at the pressure set.
 - Equilibrium moisture content (`equilibrium-moisture`, C): The moisture a solid dries toward in a gas of given state.
 - Drying curve (batch dryer) (`drying`, C): Batch drying: the drying curve, its two periods and the drying time.
 - Selection of dryers (`dryer-selection`, C): Dryer types by feed form, heat sensitivity, scale, mode and heat supply.
+- Freeze drying: where the vapor goes (`freeze-drying`, C): Condenser, vacuum pump, choked duct, air and valve of a freeze dryer.
 - Dryer diagnosis (`dryer-diagnosis`, C): Find whether air, residence time or equilibrium limits a dryer.
 - The membrane as a separator (`membrane-separation`, C): Balances, recovery, rejection, flux and wall concentration of any membrane process.
 - Ultrafiltration bench: PEG and salt on a plate-and-frame module (`uf-virtual-lab`, C): Ultrafiltration bench: tables, plateau and optimum concentration.
 - Batch membrane filtration (UF/NF) (`batch-membrane`, C): Concentration and diafiltration of a UF/NF batch: closed forms and engine.
-- Fluidised beds: minimum fluidisation, regimes and bubbles (`fluidised-beds`, C): Minimum fluidisation, Geldart groups, regimes, bubbles and gas bypass.
+- Fluidized beds: minimum fluidization, regimes and bubbles (`fluidised-beds`, C): Minimum fluidization, Geldart groups, regimes, bubbles and gas bypass.
+- Settling, thickening and centrifuging (`solid-liquid-separation`, C): Thickener area, centrifuge cut size and the hydrocyclone.
 - Cake filtration: the filter-press cycle (`filter-press-cycle`, C): Best volume per cycle of a filter press and its flat maximum.
+- Cyclones for removing dust from a gas (`cyclones`, C): Cut size, grade efficiency and pressure drop of gas cyclones.
+- Crystallization (`crystallization`, C): Yield, population balance and moments of the crystal size distribution.
+- Particle size, milling and screening (`particle-size-milling`, C): Size distributions, breakage in a mill, screens and the closed circuit.
 
 ### 6. Synthesis, design and economics of processes
-
-From the product and the capacity to the route, the integration and the investment decision.
 
 - From product to investment (`product-to-investment`, C): Capacity, economic potential and the order of design decisions.
 - Screening routes to a product (methanol) (`route-screening`, C): Screening routes to a product, cheapest filter first.
@@ -169,7 +161,7 @@ From the product and the capacity to the route, the integration and the investme
 - Materials of construction, seals and gaskets (`materials`, C): Materials of construction, seals and gaskets: wall and cost in each material.
 - Plant layout: where each item stands, and why (`plant-layout`, C): Separation, wind and zone checks and pipe lengths of a plot plan.
 - The GMP interior of a tablet plant: rooms, air and the ways through them (`gmp-layout`, C): Rooms, cleanliness grades, pressures and routes of a tablet plant building.
-- Batch plant organisation: lots, campaigns and the Gantt chart (`campaign-plan`, C): Lots, limiting cycle time, campaigns and yearly hours of a batch plant.
+- Batch plant organization: lots, campaigns and the Gantt chart (`campaign-plan`, C): Lots, limiting cycle time, campaigns and yearly hours of a batch plant.
 - Books from zero (`economics-from-zero`, C): The three statements of one plant, one change at a time.
 - Front-end loading and estimate classes (`front-end-loading`, I): Estimate classes, stage gates and when two cost bands separate options.
 - Capital cost of a plant (`plant-cost`, C): Fixed capital from purchased cost: size, index, bare-module, Lang, loan.
@@ -184,8 +176,6 @@ From the product and the capacity to the route, the integration and the investme
 
 ### 7. Dynamics, instrumentation and control
 
-Response to a disturbance, loops and their stability, alarms and the diagnosis of a fault.
-
 - The tank in time (`tank-response`, C): The tank with accumulation: ramp, first-order lag, Bode point, self-regulation.
 - Where to put a control loop (`loop-placement`, C): Valve count, inventory first, loop pairing by relative gain.
 - Distillation column control (`column-control`, C): Control structures of a two-product column and its temperature-sensing tray.
@@ -196,8 +186,6 @@ Response to a disturbance, loops and their stability, alarms and the diagnosis o
 
 ### 8. Process safety
 
-Inherent safety, overpressure, the radiation and dispersion of a release, and containment.
-
 - Process safety: inherent safety and layers of protection (`process-safety`, I): Removal of the hazard before protective layers are added.
 - Designing for overpressure: scenarios, devices and relief sizing (`overpressure`, C): Relief scenarios, pressure levels and sizing of gas, liquid and fire devices.
 - Pool-fire radiation and the distance it sets (`pool-fire`, C): Radiant flux of a pool fire and the distance to each threshold.
@@ -206,62 +194,59 @@ Inherent safety, overpressure, the radiation and dispersion of a release, and co
 
 ### 9. Computational methods and data
 
-From equations and measurements to a verifiable result: property data, regression, solvers and optimisation.
-
 - From equations to a result (`equations-to-result`, C): Residual, iteration, order, tolerance and measurement uncertainty.
 - Origin of property data (measurement, correlation, Joback) (`property-origins`, C): Measured, correlated and estimated property values; Joback group contribution.
-- Sources of property data (selection, licence, provenance) (`property-data-sources`, I): Where property data come from, their licences, and a held-out fit.
+- Sources of property data (selection, license, provenance) (`property-data-sources`, I): Where property data come from, their licenses, and a held-out fit.
 - Consistency of property data (`property-trust`, C): Consistency tests of property records and measured equilibrium data.
 - Least squares: what a fitted parameter is worth (`least-squares`, C): Fitted parameters: Levenberg-Marquardt, covariance, intervals, held-out verdict.
 - Fitting and testing a binary pair: from a request to a decision (`sentence-to-decision`, A): Fit, held-out test and verdict of a binary pair, run live.
 - Model choice (`choosing-a-model`, C): What a model asks and what it gives, weighed for one decision.
-- Linear algebra of the Newton step (`linear-algebra-without-pain`, C): LU factorisation, pivoting, conditioning, block structure and definiteness.
+- Linear algebra of the Newton step (`linear-algebra-without-pain`, C): LU factorization, pivoting, conditioning, block structure and definiteness.
 - Stiff chemical kinetics and stiff integrators (`stiff-chemistry`, A): Stability limits, Jacobians and the cost of stiff integrators in kinetics.
 - Relaxation (the first rung of recycle numerics) (`relaxation`, C): Relaxation factor and loop gain of a recycle, with measured engine runs.
 - Wegstein acceleration (closing a recycle) (`wegstein`, C): Wegstein acceleration of a recycle: secant, coefficient and clamp per tear variable.
 - Tear streams (where to cut a recycle) (`tear-streams`, C): Where to cut a recycle: tears, declared order and the engine's refusals.
-- Quadratic programming with constraints (active set) (`active-set-qp`, A): The working set of a constrained quadratic programme, and its multipliers.
-- Quasi-Newton methods: DFP and BFGS (`quasi-newton`, A): How an optimiser learns curvature from its steps: DFP and BFGS.
-- Optimisation of a flowsheet (`optimizers`, A): Nelder-Mead, SQP, MADS, Bayesian optimisation; shadow prices; integer variables (MINLP).
+- Quadratic programming with constraints (active set) (`active-set-qp`, A): The working set of a constrained quadratic program, and its multipliers.
+- Quasi-Newton methods: DFP and BFGS (`quasi-newton`, A): How an optimizer learns curvature from its steps: DFP and BFGS.
+- Optimization of a flowsheet (`optimizers`, A): Nelder-Mead, SQP, MADS, Bayesian optimization; shadow prices; integer variables (MINLP).
 - Local optima and a bound (`global-optimisation`, A): Local optima of a blend, and the bound that closes the gap.
 - Interior-point method: barrier, filter and restoration (`interior-point`, A): Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.
 
 ### Reference shelf
 
-Look-up pages only: the heuristics index, the tree of chemistry, the open molecular tools.
-
 - Design heuristics (choosing equipment before simulating) (`rules-of-thumb`, I): Design heuristics and the index of the Process Design Heuristics guide.
 - The tree of chemistry: a hundred products, eleven roots (`tree-of-chemistry`, I): Commodity chemicals as one graph of routes from eleven roots.
-- From molecular structure to properties: the open tools (`open-molecular-tools`, A): Open programs that compute properties from molecular structure, with licences.
+- From molecular structure to properties: the open tools (`open-molecular-tools`, A): Open programs that compute properties from molecular structure, with licenses.
 
 ## Guided sequences (one subject, several tools in order)
 
-- How Choupo works (`how-choupo-works`): `case-assembly`, `run-log`, `logic-and-measurement`.
-- State, laws and properties (`thermodynamics`): `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`, `gibbs-chemical-potential`.
-- Pure substances and cycles (`pure-fluids-cycles`): `pure-fluid-states`, `rankine-cycle`, `machine-stages`, `steam-cycle-equipment`, `heat-pump-cycle`, `cold-from-heat`.
-- Equations of state (`equations-of-state`): `two-roots`, `pcsaft-theory`.
-- Phase equilibrium (`phase-equilibrium`): `phases-in-contact`, `how-many-phases`, `sle-pair`.
-- Liquid-mixture models (`mixtures`): `mixture-equilibrium`, `four-ways-mixture`, `local-composition`, `unifac-theory`, `cosmo-sac-theory`, `solvent-mixture`, `solvent-screen`, `database-to-parameters`, `fitted-model-limits`.
-- Chemical equilibrium (`chemical-equilibrium`): `reaction-equilibrium`, `standard-state`, `reaction-enthalpy`, `equilibrium-landscapes`, `declared-pathways`, `element-potential`, `claus-gibbs`, `syngas`.
-- Electrolyte solutions (`electrolyte-solutions`): `ionic-solutions`, `bjerrum`, `salt-mixing`, `sour-water`.
-- Electrolyte activity models (`electrolyte-model-choice`): `electrolyte-models`, `electrolyte-engineering`, `electrolyte-parameter-sets`, `electrolyte-temperature`, `electrolyte-side-by-side`.
-- Dimensional analysis and scales (`modelling`): `dimensionless-groups`, `correlation-simplicity`, `fast-and-slow`, `orders-of-magnitude`.
-- 4. Reaction engineering (`reactors`): `reactor-balances`, `how-do-we-know-k`, `levenspiel`, `reactor-ladder`, `approach-to-equilibrium`, `limiting-reactant`, `vanheerden`, `thiele`, `methane-assembly`.
-- Fluid movement (`pressure-and-flow`): `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.
-- Heating and cooling (`heat`): `heat-between-two-streams`, `entu`, `merkel`.
-- Distillation (`distillation`): `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `reboiler-condenser-choice`, `feed-stage`, `rayleigh`, `steam-distillation`, `equilibrium-or-rate-based`, `stages-to-hardware`, `residue-curves`, `column-network`, `column-case-study`.
-- Absorption and extraction (`absorption-extraction`): `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `packing-correlations`, `hunter-nash`.
-- Adsorption (`adsorption`): `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `glass-adsorber`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
-- Drying (`drying`): `drying-balance`, `psychro`, `equilibrium-moisture`, `drying`, `dryer-selection`, `dryer-diagnosis`.
-- Membranes (`membranes`): `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
-- Energy and water integration (`energy-integration`): `utilities-heat-quality`, `pinch-composite`, `heat-exchanger-network`, `water-network`, `column-exergy-heat-pump`.
-- Layout and materials (`layout-materials`): `materials`, `plant-layout`, `gmp-layout`.
-- Costs and risk (`economics`): `economics-from-zero`, `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `chemical-competition`, `patent-expiry`, `ip-strategy`, `sines-pta`.
-- Loops (`control-loops`): `loop-placement`, `column-control`.
-- Alarms and diagnosis (`alarms-diagnosis`): `operator-panels`, `fault-diagnosis`, `data-reconciliation`.
-- Fire and dispersion (`fire-dispersion`): `pool-fire`, `stack-dispersion`.
-- Properties and estimation (`property-estimation`): `property-origins`, `property-data-sources`, `property-trust`.
-- Regression and validation (`regression-validation`): `least-squares`, `sentence-to-decision`, `choosing-a-model`.
-- Algebraic and differential equations (`equations`): `linear-algebra-without-pain`, `stiff-chemistry`.
-- Flowsheets (`flowsheets`): `relaxation`, `wegstein`, `tear-streams`.
-- Optimisation (`optimisation`): `active-set-qp`, `quasi-newton`, `optimizers`, `global-optimisation`, `interior-point`.
+- How Choupo works: `case-assembly`, `run-log`, `useful-model`, `logic-and-measurement`.
+- State, laws and properties: `thermodynamic-system`, `what-is-temperature`, `thermometer-trust`, `what-is-entropy`, `thermo-experiments`, `gibbs-chemical-potential`.
+- Pure substances and cycles: `pure-fluid-states`, `rankine-cycle`, `machine-stages`, `steam-cycle-equipment`, `heat-pump-cycle`, `cold-from-heat`.
+- Equations of state: `two-roots`, `pcsaft-theory`.
+- Phase equilibrium: `phases-in-contact`, `how-many-phases`, `sle-pair`.
+- Liquid-mixture models: `mixture-equilibrium`, `four-ways-mixture`, `local-composition`, `unifac-theory`, `cosmo-sac-theory`, `solvent-mixture`, `solvent-screen`, `database-to-parameters`, `fitted-model-limits`.
+- Chemical equilibrium: `reaction-equilibrium`, `standard-state`, `reaction-enthalpy`, `equilibrium-landscapes`, `declared-pathways`, `element-potential`, `claus-gibbs`, `syngas`.
+- Electrolyte solutions: `ionic-solutions`, `bjerrum`, `salt-mixing`, `sour-water`.
+- Electrolyte activity models: `electrolyte-models`, `electrolyte-engineering`, `electrolyte-parameter-sets`, `electrolyte-temperature`, `electrolyte-side-by-side`.
+- Dimensional analysis and scales: `dimensionless-groups`, `correlation-simplicity`, `fast-and-slow`, `orders-of-magnitude`.
+- 4. Reaction engineering: `reactor-balances`, `how-do-we-know-k`, `levenspiel`, `reactor-ladder`, `approach-to-equilibrium`, `limiting-reactant`, `vanheerden`, `thiele`, `methane-assembly`.
+- Fluid movement: `flow-in-a-line`, `pump-system`, `gas-line`, `laval-nozzle`, `control-valve`, `letdown`, `compression`, `compressor-choice`.
+- Heating and cooling: `heat-between-two-streams`, `entu`, `merkel`.
+- Distillation: `column-system`, `flash-operating-line`, `glass-column`, `mccabe`, `ponchon-savarit`, `fug`, `column-design`, `reboiler-condenser-choice`, `feed-stage`, `rayleigh`, `steam-distillation`, `equilibrium-or-rate-based`, `stages-to-hardware`, `residue-curves`, `column-network`, `column-case-study`.
+- Absorption and extraction: `phase-contact`, `kremser`, `transfer-unit`, `one-flux-many-units`, `packing-correlations`, `hunter-nash`.
+- Adsorption: `adsorption-operation`, `adsorption-isotherms`, `batch-adsorption`, `breakthrough`, `glass-adsorber`, `lub-scaleup`, `chromatography`, `adsorbent-selection`.
+- Drying: `drying-balance`, `psychro`, `equilibrium-moisture`, `drying`, `dryer-selection`, `freeze-drying`, `dryer-diagnosis`.
+- Membranes: `membrane-separation`, `uf-virtual-lab`, `batch-membrane`.
+- Solid-liquid separation: `solid-liquid-separation`, `filter-press-cycle`.
+- Energy and water integration: `utilities-heat-quality`, `pinch-composite`, `heat-exchanger-network`, `water-network`, `column-exergy-heat-pump`.
+- Layout and materials: `materials`, `plant-layout`, `gmp-layout`.
+- Costs and risk: `economics-from-zero`, `front-end-loading`, `plant-cost`, `plant-running-cost`, `economics-errors`, `site-process-price`, `demand-forecast`, `chemical-competition`, `patent-expiry`, `ip-strategy`, `sines-pta`.
+- Loops: `loop-placement`, `column-control`.
+- Alarms and diagnosis: `operator-panels`, `fault-diagnosis`, `data-reconciliation`.
+- Fire and dispersion: `pool-fire`, `stack-dispersion`.
+- Properties and estimation: `property-origins`, `property-data-sources`, `property-trust`.
+- Regression and validation: `least-squares`, `sentence-to-decision`, `choosing-a-model`.
+- Algebraic and differential equations: `linear-algebra-without-pain`, `stiff-chemistry`.
+- Flowsheets: `relaxation`, `wegstein`, `tear-streams`.
+- Optimization: `active-set-qp`, `quasi-newton`, `optimizers`, `global-optimisation`, `interior-point`.

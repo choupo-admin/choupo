@@ -35,7 +35,7 @@ export function choosingQuiz(): QuizQuestion[] {
   const fewest = fewestComponentRecords();
   const q1 = place(fewest.family, ["Peng-Robinson and SRK", "UNIQUAC", "UNIFAC"].filter((x) => x !== fewest.family), 1);
   const bestT = orderBy("dT")[0]!, bestY = orderBy("dY")[0]!;
-  const q2 = place(`${label(bestT)} in the bubble temperature and ${label(bestY)} in the vapour composition`,
+  const q2 = place(`${label(bestT)} in the bubble temperature and ${label(bestY)} in the vapor composition`,
     ["The same model in both", "The ideal liquid in both", "COSMO-SAC in both, since it asks for no pair parameter"], 2);
   const buys = kijBoughtOnPressure() ?? NaN, factor = kijFactorAlpha() ?? NaN;
   const q3 = place(`Almost nothing on the pressure (${Math.abs(buys) < 0.01 ? "less than a hundredth of a percentage point" : `${buys.toFixed(2)} percentage points`}), and a factor of about ${Math.round(factor)} on the relative volatility`,
@@ -49,7 +49,7 @@ export function choosingQuiz(): QuizQuestion[] {
   return [
     { id: "fewest-records", steps: [2], q: "Which of the families of the appetite table holds the fewest component records?", ...q1,
       feedback: "The count of component records that carry what the family asks is generated from the catalogue; the segment parameters of PC-SAFT are the scarcest." },
-    { id: "order-changes", steps: [3], q: "Which model is nearest to the twelve measured points of ethanol and water, in the bubble temperature and in the vapour composition?", ...q2,
+    { id: "order-changes", steps: [3], q: "Which model is nearest to the twelve measured points of ethanol and water, in the bubble temperature and in the vapor composition?", ...q2,
       feedback: "The order of the fitted models changes with the property, so no single column ranks them; the table names the data set and the property of each number." },
     { id: "what-kij-buys", steps: [4], q: "What does a binary parameter fitted to the bubble pressure buy on the held-out points, and what does one fitted to the relative volatility buy?", ...q3,
       feedback: "The pressure with the parameter at zero is already close, and the parameter is worth fitting to the quantity that the decision reads." },

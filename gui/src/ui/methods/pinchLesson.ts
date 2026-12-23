@@ -157,7 +157,7 @@ Q_\mathrm{rec,max} &= H_\mathrm{hot}(T_\mathrm{hot,max}) - Q_\mathrm{C,min}
       + "with \\(\\mathrm{CP} = |Q| / |T_\\mathrm{out} - T_\\mathrm{in}|\\) held constant over the segment, "
       + "hot if \\(T_\\mathrm{out} < T_\\mathrm{in}\\).  A duty with "
       + "\\(|T_\\mathrm{out} - T_\\mathrm{in}|\\) below the declared latentWidth (1 K by default) is "
-      + "treated as a change of phase: a slice of that width centred on the mean of the two temperatures, "
+      + "treated as a change of phase: a slice of that width centered on the mean of the two temperatures, "
       + "with \\(\\mathrm{CP} = |Q| / \\text{latentWidth}\\), hot or cold by the sign of the duty.  A duty "
       + "smaller than \\(\\max(10^{-6}\\,\\mathrm{W},\\ 10^{-9}\\,|Q|_\\mathrm{max})\\) is taken as "
       + "round-off and skipped.",
@@ -261,10 +261,10 @@ A &= \frac{Q}{U \cdot \Delta T_\mathrm{lm}}
     title: "Total annual cost and the choice of the approach",
     body: "The targets are thermodynamic: the least utility the streams admit at the declared approach.  "
       + "The approach of least total cost is the one at which the annual cost of utilities, which falls "
-      + "as \\(\\Delta T_\\mathrm{min}\\) falls, and the annualised cost of exchanger area, which rises, "
+      + "as \\(\\Delta T_\\mathrm{min}\\) falls, and the annualized cost of exchanger area, which rises, "
       + "have the smallest sum.  Evaluating it requires an overall coefficient for every match (or film "
       + "coefficients per stream), a cost law of an exchanger against its area, the price of each utility "
-      + "with the hours of operation per year, and the interest rate and plant life that annualise the "
+      + "with the hours of operation per year, and the interest rate and plant life that annualize the "
       + "capital.  The engine's pinch pass reports the energy targets only: area targets, the number of "
       + "units and the cost against \\(\\Delta T_\\mathrm{min}\\) are outside it, so this chapter gives "
       + "the energy term of the relation and states the capital term without evaluating it.  Evaluating "
@@ -275,7 +275,7 @@ C_\mathrm{annual}(\Delta T_\mathrm{min}) &= c_H\,Q_\mathrm{H,min} + c_C\,Q_\math
 A_k &= \frac{Q_k}{U_k\,\Delta T_{\mathrm{lm},k}}
 \end{aligned}`,
     where: [
-      { sym: "C_\\mathrm{annual}", means: "Total annual cost of utilities and annualised exchanger "
+      { sym: "C_\\mathrm{annual}", means: "Total annual cost of utilities and annualized exchanger "
         + "capital, as a function of the approach.", unit: "currency/year" },
       { sym: "Q_\\mathrm{H,min}, Q_\\mathrm{C,min}", means: "The two utility targets at the approach "
         + "considered (section Minimum utility targets).", unit: "kW" },
@@ -283,7 +283,7 @@ A_k &= \frac{Q_k}{U_k\,\Delta T_{\mathrm{lm},k}}
         unit: "currency/(kW year)" },
       { sym: "c_C", means: "Price of cold utility per unit of duty and year (cooling water, "
         + "refrigeration).", unit: "currency/(kW year)" },
-      { sym: "f_A", means: "Annualisation factor of capital, from the interest rate and the plant life.",
+      { sym: "f_A", means: "Annualization factor of capital, from the interest rate and the plant life.",
         unit: "1/year" },
       { sym: "C_A", means: "Installed cost of one exchanger as a function of its area, commonly "
         + "a + b·A^c.", unit: "currency" },
@@ -484,7 +484,7 @@ Q_\mathrm{max} &= \max\Bigl(0,\ \min\bigl(Q_\mathrm{hot},\ Q_\mathrm{cold},\ \mi
     body: "The grand composite curve is the corrected cascade \\(R'\\) against the shifted temperature "
       + "\\(T^*\\).  Its value at the top of the range is \\(Q_\\mathrm{H,min}\\), its value at the bottom "
       + "is \\(Q_\\mathrm{C,min}\\), and it touches \\(R' = 0\\) at a pinch.  Where the curve moves away "
-      + "from the axis as \\(T^*\\) falls, the interval has a surplus; where it moves towards the axis, a "
+      + "from the axis as \\(T^*\\) falls, the interval has a surplus; where it moves toward the axis, a "
       + "deficit.  A pocket, in which the curve folds back on itself, is a surplus at a higher "
       + "temperature that covers a deficit at a lower one within the process, and requires no utility.  "
       + "The curve is used to place utilities at several levels.  Replacing part of the hottest utility "
@@ -518,7 +518,7 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
     title: "Energy targets",
     body: "Q_H,min and Q_C,min are the least utility this stream population "
       + "admits at this ΔT_min. They are not a claim that the flowsheet "
-      + "analysed reaches them, and reaching them is a separate design "
+      + "analyzed reaches them, and reaching them is a separate design "
       + "problem with a cost of its own, typically more exchangers and more "
       + "surface than a network that settles for less. Choupo's pinch pass "
       + "analyses: it writes no match into the flowsheet, moves no stream "
@@ -543,7 +543,7 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
     title: "Linear segment per duty-carrying unit",
     body: "The pass takes CP = |Q| / |T_out − T_in| for each unit and holds "
       + "it constant across that segment, so a strongly temperature-"
-      + "dependent cp is linearised over the unit; splitting the unit in the "
+      + "dependent cp is linearized over the unit; splitting the unit in the "
       + "flowsheet refines it. A phase change (|ΔT| below the pass's "
       + "latentWidth, 1 K by default, with Q ≠ 0) enters as a "
       + "near-isothermal slice of that width at the unit's temperature, the "
@@ -561,12 +561,12 @@ export const PINCH_LIMITS: readonly { id: string; title: string; body: string }[
       + "non-utility inlet/outlet stream, which only heaters, coolers, "
       + "phase changers, flash drums and two-stream exchangers publish. Every "
       + "other heat duty is not in it: a column's reboiler and condenser, a "
-      + "reactor's duty, a crystalliser's cooling. The pass lists each duty "
+      + "reactor's duty, a crystallizer's cooling. The pass lists each duty "
       + "it leaves out, with its kW, beside the targets (and in "
       + "reports/pinch/population.csv), and says that the targets are then "
       + "those of the extracted segments, not of the plant. Separating a "
       + "column's two duties or placing a reactor's heat at a temperature is "
-      + "a modelling choice the pass leaves open, so those duties are named "
+      + "a modeling choice the pass leaves open, so those duties are named "
       + "rather than guessed. A two-stream "
       + "exchanger is heat already recovered: it enters as both of its "
       + "sides, and its duty is counted in neither current-utility total, so "

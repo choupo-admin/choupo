@@ -40,6 +40,7 @@ import { METHOD_TOOLS } from "./registry.js";
 import {
   REACTION_LIMITS, REACTION_OPENING, REACTION_PROBLEMS, REACTION_PROBLEM_DATA, REACTION_STEPS, REACTION_VARIANTS,
 } from "./reactionEquilibriumLesson.js";
+import { GibbsAlongExtentFigure, QuotientFigure } from "./ReactionEquilibriumFigures.js";
 import {
   ADDITION, ELEMENTS, K_CASE, NU, SHIFT_CASE, SHIFT_T, SPECIES, atomRank, directionRows, elementSums, kRows, rowAt, routesMeet,
   shiftFacts, solveDirection, solveExtent, solveTemperature, sumNu, vantHoffEstimate, type KRow, type ShiftFacts,
@@ -323,9 +324,9 @@ export function ReactionEquilibriumTool({ results }: { results?: ReactionRuns } 
     limits: REACTION_LIMITS,
     blocks: reactionBlocks({
       extent: <ExtentCard s={s} busy={busy} />,
-      potentials: <PotentialCard s={s} busy={busy} />,
+      potentials: <Stack gap="sm"><GibbsAlongExtentFigure s={s} rows={rows} /><PotentialCard s={s} busy={busy} /></Stack>,
       constant: <ConstantCard rows={rows} s={s} busy={busy} />,
-      direction: <DirectionCard s={s} rows={rows} busy={busy} />,
+      direction: <Stack gap="sm"><QuotientFigure s={s} rows={rows} /><DirectionCard s={s} rows={rows} busy={busy} /></Stack>,
       atoms: <AtomsCard />,
       variants: <VariantsTable />,
       problems: <Problems />,

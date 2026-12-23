@@ -109,7 +109,7 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
       + "materials. Remove the most plentiful component first (largest flow first), so "
       + "that later columns carry less. Make the difficult separation last, the one whose "
       + "{@relative-volatility|relative volatility} is nearest to one or whose product {@purity|purity} is highest, so that "
-      + "its many stages and its high reflux act on the smallest flow. Favour splits that "
+      + "its many stages and its high reflux act on the smallest flow. Favor splits that "
       + "divide the feed into two nearly equimolar parts, so that neither section of the "
       + "column is oversized for its traffic. With nothing else to choose between them, "
       + "take the products overhead one by one in order of volatility (the direct "
@@ -125,17 +125,17 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
   },
   {
     n: 3,
-    title: "Vapour load and reboiler duty",
-    body: "The textbook measure of a sequence is the vapour its columns must generate. In a "
-      + "column with constant molar overflow and a {@total-condenser|total condenser} the vapour that leaves "
+    title: "Vapor load and reboiler duty",
+    body: "The textbook measure of a sequence is the vapor its columns must generate. In a "
+      + "column with constant molar overflow and a {@total-condenser|total condenser} the vapor that leaves "
       + "the top stage is V = (R + 1) D, and its least value is fixed by the minimum "
       + "reflux, which Underwood's equations give for constant relative volatilities. The "
-      + "sequences are compared by the sum of V_min over their columns: the vapour sets "
+      + "sequences are compared by the sum of V_min over their columns: the vapor sets "
       + "the reboiler and condenser duties and the column diameter. The measure is a "
-      + "flow, in kmol/h, and it treats a kilomole of vapour as equally costly in every "
+      + "flow, in kmol/h, and it treats a kilomole of vapor as equally costly in every "
       + "column. The engine's measure is the duty itself, in kW. A rigorous column "
       + "(DistillationColumn.cpp) computes the condenser duty on the top envelope, with a "
-      + "top vapour of (R + 1) D under constant molar overflow and the solver's own "
+      + "top vapor of (R + 1) D under constant molar overflow and the solver's own "
       + "traffic under the full MESH model, and then closes the column's first law: the "
       + "reboiler duty is the enthalpy of the products minus that of the feeds, minus the "
       + "condenser duty. Beside it the engine publishes the reboiler's own envelope, the "
@@ -146,7 +146,7 @@ S_N &= \frac{[2(N-1)]!}{N!\,(N-1)!}
       + "different mixtures or carry a large sensible load: the reboiler of an "
       + "extractive column also heats the circulating solvent to the base temperature, "
       + "and the base of a recovery column boils the solvent itself. The example prints "
-      + "both measures for the extractive plant, with the duty per unit of top vapour. "
+      + "both measures for the extractive plant, with the duty per unit of top vapor. "
       + "Both recorded plants run the full MESH model, so the example's reboiler duty and "
       + "the reboiler's own envelope are one number: the check that the stage energy "
       + "balances of the run close.",
@@ -156,12 +156,12 @@ Q_\mathrm{reb} &= \Delta H - Q_\mathrm{cond}, \qquad
 \Delta H = \sum_\mathrm{products} F\,h \; - \sum_\mathrm{feeds} F\,h
 \end{aligned}`,
     where: [
-      { sym: "V", means: "Vapour leaving the top stage of a column with a total condenser, "
+      { sym: "V", means: "Vapor leaving the top stage of a column with a total condenser, "
           + "under constant molar overflow.", unit: "kmol/h" },
       { sym: "R", means: "Reflux ratio, liquid returned to the top divided by distillate.",
         unit: "-" },
       { sym: "D", means: "Distillate rate.", unit: "kmol/h" },
-      { sym: "V_\\mathrm{min}", means: "The same vapour at the minimum reflux.", unit: "kmol/h" },
+      { sym: "V_\\mathrm{min}", means: "The same vapor at the minimum reflux.", unit: "kmol/h" },
       { sym: "R_\\mathrm{min}", means: "Minimum reflux ratio (Underwood, constant relative "
           + "volatilities).", unit: "-" },
       { sym: "Q_\\mathrm{reb}", means: "Reboiler duty as the engine publishes it: the "
@@ -308,7 +308,7 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
       { sym: "z_i", means: "Mole fraction of component i in the feed.", unit: "-" },
       { sym: "\\theta", means: "Underwood's root, between one and the light key's "
           + "volatility.", unit: "-" },
-      { sym: "q", means: "Liquid fraction of the feed, one minus its vapour fraction.",
+      { sym: "q", means: "Liquid fraction of the feed, one minus its vapor fraction.",
         unit: "-" },
       { sym: "R_\\mathrm{min}", means: "Minimum reflux ratio; published as zero when the sum "
           + "gives a negative value.", unit: "-" },
@@ -418,14 +418,14 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
       + "from that seed; it proves nothing about the seed as a design, and the extractive "
       + "plant shows it: the solvent flow comes out where it went in. The other way to "
       + "choose the stage counts, the feed stages, the reflux ratios and the recycle "
-      + "together is an optimiser, and the literature poses this as a {@mixed-integer-program|mixed-integer nonlinear programme} "
+      + "together is an optimizer, and the literature poses this as a {@mixed-integer-program|mixed-integer nonlinear program} "
       + "in which the number of trays and the feed tray are binary "
       + "variables (the references below, cited by title: none of them was read for "
-      + "this page). Choupo's optimiser searches a continuous variable, and an {@integer-variable|integer variable} "
+      + "this page). Choupo's optimizer searches a continuous variable, and an {@integer-variable|integer variable} "
       + "such as a stage count is enumerated, one run per value, or handled "
       + "natively by its mesh-adaptive method (OptimizationDriver.cpp, the integer "
       + "branch).",
-    note: "The chapter sweeps one variable at a time; an optimisation over all of them at "
+    note: "The chapter sweeps one variable at a time; an optimization over all of them at "
       + "once needs a cost model, which is outside it.",
   },
   {
@@ -438,7 +438,7 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
       + "without a sweep. The procedure's design for its recovery column is a reflux at a "
       + "low multiple of the shortcut's minimum, with the feed stage found by sweep, and "
       + "the rigorous plant is its judge. The procedure's own point and every "
-      + "neighbour at that reflux (the feed a few stages up or down, a shorter column, a "
+      + "neighbor at that reflux (the feed a few stages up or down, a shorter column, a "
       + "slightly lower reflux) cut the recovery reboiler and leave water in the glycol "
       + "that returns, and the extractive column pays for that water in product purity. "
       + "A reflux between the shortcut's and the shipped one keeps part of the saving "
@@ -447,7 +447,7 @@ N = \frac{Y + N_\mathrm{min}}{1 - Y}\\[6pt]
       + "column that depends on it, so the shortcut's design is a starting point and the "
       + "rigorous run of the whole plant decides. The "
       + "pressure-swing pair is a published design that is already the product of an "
-      + "optimisation, and the procedure leaves it as it is; the pressure row shows how "
+      + "optimization, and the procedure leaves it as it is; the pressure row shows how "
       + "its duties move with the one variable the design left at a round value. The "
       + "example sets the shipped design against the changed one, row by row, with the "
       + "measured consequence.",
@@ -461,7 +461,7 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
   {
     id: "recorded-run",
     title: "Recorded runs.",
-    body: "Every plant number is a recorded run of a scratch copy of one of the two shipped "
+    body: "Every plant number is a recorded run of a copy of one of the two shipped "
       + "cases (one dictionary value moves at a time "
       + "and the printed results are copied), at the engine commit each example "
       + "names. The cases reproduce each point: the same scalar changed in a copy, and "
@@ -489,7 +489,7 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
     body: "Both glycol pairs of the extractive plant are regressions promoted to the "
       + "catalogue automatically, the water and glycol pair graded severe; the "
       + "acetone and methanol record is fitted near atmospheric pressure and used at "
-      + "ten times that with an ideal vapour. The shapes of the curves are the result, "
+      + "ten times that with an ideal vapor. The shapes of the curves are the result, "
       + "not their third figure; each case's README says the same.",
   },
   {
@@ -507,7 +507,7 @@ export const COLUMN_NETWORK_LIMITS: readonly { id: string; title: string; body: 
     title: "Sequencing by rules and a reference.",
     body: "The heuristics are rules and their source, and the count of sequences is the "
       + "page's arithmetic. No study of alternative column sequences was made for this chapter, so "
-      + "the page prints no engine number for the order of splits, and the vapour loads "
+      + "the page prints no engine number for the order of splits, and the vapor loads "
       + "it prints are those of the two recorded plants.",
   },
   {
@@ -628,7 +628,7 @@ export const COLUMN_NETWORK_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 3,
     feedback: "The accelerated recycle iteration met the specified convergence test from this initial guess. "
-      + "One trajectory reaching a fixed point does not certify the behaviour of neighbouring trajectories (and the "
+      + "One trajectory reaching a fixed point does not certify the behavior of neighboring trajectories (and the "
       + "acceleration changes the iteration observed): check the original balance residuals, the product specifications and the sensitivity to the initial guess separately. "
       + "In the extractive plant the fixed point is the seed itself, so convergence says "
       + "nothing about whether that solvent rate is the right one.",

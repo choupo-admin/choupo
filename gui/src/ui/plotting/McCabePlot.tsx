@@ -66,7 +66,7 @@ const WIDE_BREAKPOINT = 720;
 
 const Q_DETENTS = [
   { value: 1, label: "1, liquid" },
-  { value: 0, label: "0, vapour" },
+  { value: 0, label: "0, vapor" },
 ];
 
 export function McCabePlot(
@@ -281,7 +281,7 @@ export function McCabePlot(
         </Tooltip>
       </SimpleGrid>
       <Group gap="xs">
-        <Tooltip label="total condenser: the distillate is liquid of composition x_D and the condenser is not a stage.  partial condenser: the distillate is vapour of composition x_D and the condenser is an equilibrium stage, the first step of the staircase.  The staircase and N do not change; one fewer of the steps is a tray." multiline w={280} withArrow>
+        <Tooltip label="total condenser: the distillate is liquid of composition x_D and the condenser is not a stage.  partial condenser: the distillate is vapor of composition x_D and the condenser is an equilibrium stage, the first step of the staircase.  The staircase and N do not change; one fewer of the steps is a tray." multiline w={280} withArrow>
           <Switch size="xs" checked={!totalCondenser} label="Partial condenser (one stage is the condenser)"
             onChange={(e) => setTotalCondenser(!e.currentTarget.checked)} styles={{ label: { fontSize: 11 } }} />
         </Tooltip>
@@ -430,7 +430,7 @@ function ConstructionPlot(
         title: { text: `McCabe-Thiele · ${compA} / ${compB} · P = ${paToDisplay(P, pUnit).toPrecision(4)} ${pressureLabel(pUnit)}`,
           font: { ...darkLayout.font, size: 14 } },
         xaxis: { ...darkLayout.xaxis, title: { text: `liquid mole fraction x (${compA})` }, range: [0, 1], autorange: false },
-        yaxis: { ...darkLayout.yaxis, title: { text: `vapour mole fraction y (${compA})` }, range: [0, 1], autorange: false },
+        yaxis: { ...darkLayout.yaxis, title: { text: `vapor mole fraction y (${compA})` }, range: [0, 1], autorange: false },
         legend: { ...darkLayout.legend, orientation: "h", y: wide ? -0.16 : -0.28, yanchor: "top", x: 0.5, xanchor: "center" },
         margin: { ...darkLayout.margin, t: 40, b: wide ? 150 : 255 },
       }}
@@ -544,10 +544,10 @@ function SetField({ label, value, onChange, thumbLabel }: { label: React.ReactNo
 
 function qRegime(q: number): string {
   if (Math.abs(q - 1) < 1e-6) return "saturated liquid";
-  if (Math.abs(q) < 1e-6) return "saturated vapour";
+  if (Math.abs(q) < 1e-6) return "saturated vapor";
   if (q > 1) return "subcooled liquid";
   if (q > 0) return "two-phase feed";
-  return "superheated vapour";
+  return "superheated vapor";
 }
 
 function fmtN(n: number): string { return Number.isFinite(n) ? String(n) : "∞"; }

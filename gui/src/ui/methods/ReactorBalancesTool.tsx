@@ -162,7 +162,7 @@ function BalanceFigure(): JSX.Element {
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
         Mole balance of species j on a reacting volume (top) and its three ideal forms (bottom).  The balance
         holds for every reactor; each ideal form states how the rate varies over the volume.  The second line
-        under each reactor is the balance of the top specialised to it, the third the design equation for a
+        under each reactor is the balance of the top specialized to it, the third the design equation for a
         conversion X of the limiting reactant A.  Flows in mol/s, amounts in mol, volume in m³, rate in
         mol/(m³ s) and negative for a reactant.
       </Text>
@@ -182,7 +182,7 @@ const CH = {
   limit: { tool: "approach-to-equilibrium", label: "Equilibrium limit" },
   stability: { tool: "vanheerden", label: "Stability" },
   pellet: { tool: "thiele", label: "Pellet" },
-  fluid: { tool: "fluidised-beds", label: "Fluidised bed" },
+  fluid: { tool: "fluidised-beds", label: "Fluidized bed" },
 } as const satisfies Record<string, ChapterRef>;
 
 /** The industrial variants, as data: a test holds every chapter named to the family. */
@@ -212,7 +212,7 @@ export const REACTOR_VARIANTS: readonly {
     phases: "gas over a solid catalyst held in tubes", flow: "continuous; plug flow in each tube",
     thermal: "cooled or heated through the tube wall", balance: "dF_j/dW = r'_j, with heat through the wall",
     chapters: [CH.pellet] },
-  { id: "fluidised", type: "Fluidised bed",
+  { id: "fluidised", type: "Fluidized bed",
     phases: "gas through a bed of fine catalyst or reacting solid",
     flow: "solid mixed; gas between plug flow and mixed, part of it in bubbles",
     thermal: "nearly uniform temperature; immersed coils", balance: "two-phase model of the bed",

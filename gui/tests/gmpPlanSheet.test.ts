@@ -41,7 +41,7 @@ import { describe, expect, it } from "vitest";
 import { shapeBuilding, type BuildingRoom } from "../src/adapters/buildingPayload.js";
 import {
   cascadeArrow, fitRoomLabel, flowRoutes, lCorner, outerWall, planDoors, planSheetKinds,
-  roomNumbers, roomSchedule, scaleBarLength, scheduleCsv, sharedWall, wrapText, type Pt,
+  roomNumbers, roomSchedule, scaleBarLength, scheduleCsv, sharedWall, wrapText, type Pt, quietestTop,
 } from "../src/case/gmpPlanSheet.js";
 import { envelope } from "../src/case/gmpBuilding.js";
 import { PlanSheetSvg } from "../src/ui/GmpPlanSheet.js";
@@ -276,5 +276,14 @@ describe("the sheet (C103)", () => {
     expect(f).toContain("NOT CONNECTED");
     expect(f).toContain('data-flow="shortcut"');
     expect(f).not.toContain('data-flow="operators"');
+  });
+});
+
+describe("a room label keeps clear of doors and routes", () => {
+  it("takes the first candidate that covers nothing, and the least covered when none is free", () => {
+    const door = { x0: 0, x1: 4, y0: 4, y1: 6 };
+    expect(quietestTop([4.5, 2, 0], 2, 2, 1, [door])).toBe(2);
+    expect(quietestTop([2, 0], 2, 2, 1, [door])).toBe(2);
+    expect(quietestTop([4.5, 3.5], 2, 2, 1, [door])).toBe(3.5);
   });
 });

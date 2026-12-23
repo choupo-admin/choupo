@@ -98,7 +98,7 @@ const DRYER01_KPIS: KpiMap = {
 
 /** log.choupoBatch line 32, verbatim -- the sentence the honesty chip quotes. */
 const MODELLING_CHOICE_LINE =
-  "  [batchDryer 'dryer'] MODELLING CHOICE, not physics: below X_c = 0.1200"
+  "  [batchDryer 'dryer'] MODELING CHOICE, not physics: below X_c = 0.1200"
   + " kg/kg the flux falls LINEARLY in the free moisture, R = R_c (X - X_eq)/"
   + "(X_c - X_eq) -- the simplest defensible falling-rate law, and it is a"
   + " CHOICE this case makes";
@@ -242,7 +242,7 @@ describe("classifyPeriods — ordering over the engine's own numbers", () => {
   });
 });
 
-describe("periodSegments — contiguous runs, unlabelled points breaking them", () => {
+describe("periodSegments — contiguous runs, unlabeled points breaking them", () => {
   it("groups a two-period run into exactly two segments", () => {
     const p = classifyPeriods([0.30, 0.20, 0.11, 0.05], 0.12);
     expect(periodSegments(p)).toEqual([
@@ -366,7 +366,7 @@ describe("extractFallingRateNotice — quoted, never paraphrased", () => {
     expect(n).toBe(MODELLING_CHOICE_LINE.slice(
       MODELLING_CHOICE_LINE.indexOf("] ") + 2));
     // The wording is the ENGINE's, character for character.
-    expect(n).toContain("MODELLING CHOICE, not physics");
+    expect(n).toContain("MODELING CHOICE, not physics");
     expect(n).toContain("R = R_c (X - X_eq)/(X_c - X_eq)");
     expect(n).toContain("it is a CHOICE this case makes");
     expect(n).not.toContain("[batchDryer");
@@ -376,8 +376,8 @@ describe("extractFallingRateNotice — quoted, never paraphrased", () => {
     expect(extractFallingRateNotice(DRYER01_LOG, "someOtherTray")).toBeNull();
     // Untagged: with a single candidate line it is still this run's.
     expect(extractFallingRateNotice(
-      "MODELLING CHOICE, not physics: the tail is linear", "dryer"))
-      .toBe("MODELLING CHOICE, not physics: the tail is linear");
+      "MODELING CHOICE, not physics: the tail is linear", "dryer"))
+      .toBe("MODELING CHOICE, not physics: the tail is linear");
   });
 
   it("returns null when there is nothing to quote", () => {

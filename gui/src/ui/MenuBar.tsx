@@ -648,7 +648,7 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
             onClick={() => window.dispatchEvent(new CustomEvent("choupo:complete-zero"))}
             disabled={!canDownloadZip || !caseFiles.flowsheet}
           >
-            Complete 0/ (materialise missing streams)
+            Complete 0/ (materialize missing streams)
           </Menu.Item>
           <Menu.Item
             onClick={() => {
@@ -945,7 +945,7 @@ export function MenuBar({ availableWidthPx, onRowWidth }: {
               target="_blank"
               rel="noreferrer"
             >
-              Read the licence
+              Read the license
             </Anchor>
 .
           </Text>

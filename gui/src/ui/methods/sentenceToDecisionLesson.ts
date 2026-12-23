@@ -88,12 +88,12 @@ export const SD_STEPS: readonly LessonStep[] = [
     body: "Let the measured bubble temperatures \\(T_{\\mathrm{meas},k}\\) scatter independently about the "
       + "model, each with a normal distribution of standard deviation \\(\\sigma_k\\).  The likelihood of the "
       + "data is the product of N normal densities, and \\(-2\\ln L = \\chi^{2} + \\sum_k \\ln(2\\pi\\sigma_k^{2})\\); "
-      + "the second term does not contain the parameters b.  The parameters that maximise the likelihood "
-      + "therefore minimise \\(\\chi^{2}\\).  For a model that is exact, \\(\\chi^{2}\\) follows a chi-square "
+      + "the second term does not contain the parameters b.  The parameters that maximize the likelihood "
+      + "therefore minimize \\(\\chi^{2}\\).  For a model that is exact, \\(\\chi^{2}\\) follows a chi-square "
       + "distribution with \\(\\nu = N - p\\) degrees of freedom, so \\(\\chi^{2}/\\nu\\) is near 1.  The "
       + "engine does not weight by \\(1/\\sigma_k\\); it weights by \\(1/U_k\\), the expanded uncertainty as "
       + "the file states it, with \\(U_k = k_{\\mathrm{c}}\\,\\sigma_k\\).  Its sum of squares is "
-      + "\\(\\chi^{2}/k_{\\mathrm{c}}^{2}\\), which has the same minimiser and an expected value "
+      + "\\(\\chi^{2}/k_{\\mathrm{c}}^{2}\\), which has the same minimizer and an expected value "
       + "\\(\\nu/k_{\\mathrm{c}}^{2}\\) for an exact model.  The residual is the {@bubble-point|bubble temperature} at the "
       + "measured composition and pressure, so the composition is treated as exact.  The reported rms residual "
       + "and the largest residual are plain residuals in kelvin, without weights; only the sum of squares carries the weights.  "
@@ -106,7 +106,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       { sym: "T_{\\mathrm{meas},k}", means: "the measured bubble temperature of point k", unit: "K" },
       { sym: "T_{\\mathrm{calc},k}", means: "the bubble temperature the model computes at the measured composition and pressure of point k", unit: "K" },
       { sym: "\\sigma_k", means: "the standard deviation of the measured temperature of point k", unit: "K" },
-      { sym: "\\chi^{2}_{\\mathrm{engine}}", means: "the weighted sum of squares the engine minimises" },
+      { sym: "\\chi^{2}_{\\mathrm{engine}}", means: "the weighted sum of squares the engine minimizes" },
       { sym: "r_k", means: "the {@fit-residual|residual of point k}, model minus measurement", unit: "K" },
       { sym: "U_k", means: "the expanded uncertainty the file states for point k", unit: "K" },
       { sym: "k_{\\mathrm{c}}", means: "the coverage factor of the {@measurement-uncertainty|stated uncertainty}, \\(U_k = k_{\\mathrm{c}}\\sigma_k\\)" },
@@ -156,7 +156,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       + "article's points carries those of one, and its held-out error is smaller than a new laboratory "
       + "would give.  The engine decides one part of the question: it stops a run that places the same "
       + "evidence in both roles.  It announces the identity facts it can read, the same file, the same DOI, "
-      + "and does not judge whether two studies are scientifically independent; that remains a judgement "
+      + "and does not judge whether two studies are scientifically independent; that remains a judgment "
       + "of the reader.",
     note: "In the engine: src/propertyOps/EvidencePartition.cpp (the identity check that stops a run, and the "
       + "announcement of the identity facts).",
@@ -170,7 +170,7 @@ export const SD_STEPS: readonly LessonStep[] = [
       + "validated when the held-out error is at or below the band.  The statement concerns that test set, "
       + "that composition range, that pressure and that property.  It does not rank the pair against other "
       + "models and does not state that the transcribed data are correct.  A property that is compared with "
-      + "the data and lacks a band, here the vapour composition, is compared and not validated.",
+      + "the data and lacks a band, here the vapor composition, is compared and not validated.",
     formula: String.raw`\text{validated if}\quad \mathrm{AAD}_{\%}\le B_{\%}`,
     where: [
       { sym: "\\mathrm{AAD}_{\\%}", means: "the held-out error as a percentage of the measured temperature", unit: "%" },
@@ -211,8 +211,8 @@ export const SD_LIMITS: readonly LessonLimit[] = [
     id: "one-system",
     title: "One system",
     body: "Everything in the chapter concerns methanol and water at the pressures of two articles, in the "
-      + "frame of the case: ideal-gas vapour and the catalogue's vapour pressures.  Another pair, another "
-      + "pressure or another vapour model changes what the same parameters mean.",
+      + "frame of the case: ideal-gas vapor and the catalogue's vapor pressures.  Another pair, another "
+      + "pressure or another vapor model changes what the same parameters mean.",
   },
   {
     id: "transcribed",

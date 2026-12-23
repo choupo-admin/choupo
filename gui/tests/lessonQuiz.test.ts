@@ -157,6 +157,10 @@ import { SC_QUIZ, SC_STEPS } from "../src/ui/methods/stiffChemistryLesson.js";
 import { WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
 import { TOWEL_QUIZ, TOWEL_STEPS } from "../src/ui/methods/whichTowelLesson.js";
 import { WhyDidItNotDryTool } from "../src/ui/methods/WhyDidItNotDryTool.js";
+import { FD_QUIZ } from "../src/ui/methods/freezeDryingQuiz.js";
+import { FD_STEPS } from "../src/ui/methods/freezeDryingLesson.js";
+import { CRYST_QUIZ } from "../src/ui/methods/crystallizationQuiz.js";
+import { CRYST_STEPS } from "../src/ui/methods/crystallizationLesson.js";
 import { PRESS_QUIZ, PRESS_STEPS } from "../src/ui/methods/filterPressCycleLesson.js";
 import { FilterPressTool } from "../src/ui/methods/FilterPressTool.js";
 import { PHASES_QUIZ, PHASES_STEPS } from "../src/ui/methods/howManyPhasesLesson.js";
@@ -353,6 +357,12 @@ import { STEAM_EQUIPMENT_STEPS } from "../src/ui/methods/steamCycleEquipmentLess
 import { STAGES_QUIZ } from "../src/ui/methods/stagesToHardwareQuiz.js";
 import { STAGES_STEPS } from "../src/ui/methods/stagesToHardwareLesson.js";
 import { HEN_QUIZ, HEN_STEPS } from "../src/ui/methods/henNetworkLesson.js";
+import { USEFUL_QUIZ, USEFUL_STEPS } from "../src/ui/methods/usefulModelLesson.js";
+import { MILLING_QUIZ, MILLING_STEPS } from "../src/ui/methods/particleSizeMillingLesson.js";
+import { CYCLONES_QUIZ } from "../src/ui/methods/cyclonesQuiz.js";
+import { CYCLONES_STEPS } from "../src/ui/methods/cyclonesLesson.js";
+import { SEPARATION_QUIZ } from "../src/ui/methods/solidLiquidSeparationQuiz.js";
+import { SEPARATION_STEPS } from "../src/ui/methods/solidLiquidSeparationLesson.js";
 import { WATER_QUIZ, WATER_STEPS } from "../src/ui/methods/waterNetworkLesson.js";
 import { GLOBAL_QUIZ, GLOBAL_STEPS } from "../src/ui/methods/globalOptimisationLesson.js";
 
@@ -387,6 +397,14 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: WHY_QUIZ, quizName: "WHY_QUIZ",
     lesson: WHY_STEPS, lessonName: "WHY_STEPS",
     file: "src/ui/methods/WhyDidItNotDryTool.tsx", tool: WhyDidItNotDryTool,
+  },
+  "freeze-drying": {
+    quiz: FD_QUIZ, quizName: "FD_QUIZ", lesson: FD_STEPS, lessonName: "FD_STEPS",
+    file: "src/ui/methods/FreezeDryingTool.tsx",
+  },
+  "crystallization": {
+    quiz: CRYST_QUIZ, quizName: "CRYST_QUIZ", lesson: CRYST_STEPS, lessonName: "CRYST_STEPS",
+    file: "src/ui/methods/CrystallizationTool.tsx",
   },
   "filter-press-cycle": {
     quiz: PRESS_QUIZ, quizName: "PRESS_QUIZ",
@@ -623,6 +641,22 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
   "heat-exchanger-network": {
     quiz: HEN_QUIZ, quizName: "HEN_QUIZ", lesson: HEN_STEPS, lessonName: "HEN_STEPS",
     file: "src/ui/methods/HeatExchangerNetworkTool.tsx",
+  },
+  "useful-model": {
+    quiz: USEFUL_QUIZ, quizName: "USEFUL_QUIZ", lesson: USEFUL_STEPS, lessonName: "USEFUL_STEPS",
+    file: "src/ui/methods/UsefulModelTool.tsx",
+  },
+  "particle-size-milling": {
+    quiz: MILLING_QUIZ, quizName: "MILLING_QUIZ", lesson: MILLING_STEPS, lessonName: "MILLING_STEPS",
+    file: "src/ui/methods/ParticleSizeMillingTool.tsx",
+  },
+  "cyclones": {
+    quiz: CYCLONES_QUIZ, quizName: "CYCLONES_QUIZ", lesson: CYCLONES_STEPS, lessonName: "CYCLONES_STEPS",
+    file: "src/ui/methods/CyclonesTool.tsx",
+  },
+  "solid-liquid-separation": {
+    quiz: SEPARATION_QUIZ, quizName: "SEPARATION_QUIZ", lesson: SEPARATION_STEPS, lessonName: "SEPARATION_STEPS",
+    file: "src/ui/methods/SolidLiquidSeparationTool.tsx",
   },
   "water-network": {
     quiz: WATER_QUIZ, quizName: "WATER_QUIZ", lesson: WATER_STEPS, lessonName: "WATER_STEPS",

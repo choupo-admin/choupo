@@ -55,7 +55,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       + "turns a GENERATOR.  The exhausted steam enters the CONDENSER, where cooling water from a river or a "
       + "cooling tower takes the heat that is left and turns the steam back to {@saturation|saturated liquid}.  The PUMP "
       + "raises that liquid to the boiler pressure and the cycle closes.  The liquid is pumped and not the "
-      + "vapour compressed because the work of raising the pressure of a flowing liquid is its specific "
+      + "vapor compressed because the work of raising the pressure of a flowing liquid is its specific "
       + "volume times the pressure rise, and a liquid has a small specific volume; the compression of a "
       + "gas is treated in the chapter on compression.  Four states number the loop: 1 at the condenser "
       + "outlet, 2 at the pump outlet, 3 at the turbine inlet and 4 at the turbine outlet.  The generator "
@@ -146,7 +146,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
     n: 5,
     title: "The cycle on the temperature-entropy diagram",
     body: "The diagram plots temperature against specific entropy.  The bell is the {@saturation|saturation dome}, with "
-      + "saturated liquid on its left edge and saturated vapour on its right edge; inside it water is wet "
+      + "saturated liquid on its left edge and saturated vapor on its right edge; inside it water is wet "
       + "steam.  The heat received at constant pressure, 2 to 3, rises along the left of the dome, runs "
       + "flat across it while the water boils, and rises again as the steam superheats.  The area under that "
       + "path is the heat received per kg and the area under the condenser line 4 to 1 is the heat "
@@ -196,13 +196,13 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
       + "a small fraction of the work.  With both at 1 and a wet exhaust the cycle equals the Carnot efficiency of its mean "
       + "temperature of heat addition.",
     note: "A change the engine cannot solve, a steam temperature below saturation after a pressure rise for instance, "
-      + "shows the engine's own sentence under the panel; the figures keep the last solved cycle, greyed, until a run answers.",
+      + "shows the engine's own sentence under the panel; the figures keep the last solved cycle, grayed, until a run answers.",
   },
   {
     n: 8,
     title: "The exhaust: quality and moisture",
-    body: "The {@vapour-quality|quality} x of the exhaust is the vapour fraction of the turbine's outlet stream; for a pure fluid the mole "
-      + "fraction of vapour is the mass fraction.  The rest, 1 - x, is liquid: droplets that strike the last rows of "
+    body: "The {@vapour-quality|quality} x of the exhaust is the vapor fraction of the turbine's outlet stream; for a pure fluid the mole "
+      + "fraction of vapor is the mass fraction.  The rest, 1 - x, is liquid: droplets that strike the last rows of "
       + "blades at tip speed and erode them.  Designs therefore keep the moisture of the exhaust low, and the "
       + "engine raises an advisory when the moisture exceeds the limit declared for the turbine (the case can set it; "
       + "the engine's default is read in Turbine.cpp).  The page quotes no number of its own for that practice: "
@@ -216,7 +216,7 @@ export const RANKINE_STEPS: readonly LessonStep[] = [
     body: "The cycle does not care where the heat comes from: the boiler is a duty, and what changes with the source is the "
       + "steam it can make.  A boiler fired with fossil fuel or biomass is the base case.  A field of mirrors heats a "
       + "transfer fluid that raises steam of conditions close to the base case, and the plant stops with the sun.  A "
-      + "pressurised-water reactor makes steam at a moderate pressure, most designs delivering it saturated (a few, with once-through generators, slightly superheated), so the expansion "
+      + "pressurized-water reactor makes steam at a moderate pressure, most designs delivering it saturated (a few, with once-through generators, slightly superheated), so the expansion "
       + "ends very wet, and real turbines separate the liquid and reheat the steam between sections.  A geothermal well "
       + "gives saturated steam at a low pressure, with the same wet exhaust and a low efficiency.  A low-temperature "
       + "source of heat is the field of the organic Rankine cycle, whose working fluid is not water but one whose "
@@ -248,7 +248,7 @@ export const RANKINE_LIMITS: readonly { id: string; title: string; body: string 
   {
     id: "wet-inlet",
     title: "A wet turbine inlet",
-    body: "The turbine accepts a vapour and nothing else (Turbine.cpp:64).  A boiler outlet on the liquid side of "
+    body: "The turbine accepts a vapor and nothing else (Turbine.cpp:64).  A boiler outlet on the liquid side of "
       + "the saturation line stops the run with the engine's sentence, which is why a source of saturated steam "
       + "sits a tenth of a kelvin above its saturation temperature in the table of sources.  The inlet of a "
       + "wet-steam turbine, as in some nuclear plants, is therefore outside the chapter.",

@@ -153,7 +153,7 @@ describe("the two routes of the flash", () => {
     expect(r.gSplit).toBe(a.gSplit);
     expect(Number(r.residualAtVerification)).toBeLessThan(1e-12);
   });
-  it("the case is the one the table names, and shipped without the minimisation word", () => {
+  it("the case is the one the table names, and shipped without the minimization word", () => {
     expect(FLASH_ROUTES.case).toBe("steady/flash/vlle01_waterButanol");
     expect(readFileSync(join(REPO, RTE, "system/flowsheetDict"), "utf8")).not.toMatch(/gibbsMinimisation/);
     expect(FLASH_ROUTES.minimisation.gSplit).toBe(FLASH_ROUTES.stability.gSplit);
@@ -230,7 +230,7 @@ describe("the section as drawn", () => {
   const html = renderToStaticMarkup(createElement(MantineProvider, null,
     createElement(HowManyPhasesView, { d: null, log: null, busy: false, err: null, ran: true, certRuns: logs, routeLog })));
   const text = html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
-  it("shows the verdicts, the three judgements and the marginal liquid from the logs", () => {
+  it("shows the verdicts, the three judgments and the marginal liquid from the logs", () => {
     expect(html).toContain("data-cert-table");
     expect(html).toContain("data-three-ways");
     expect(html).toContain("data-marginal");
@@ -248,7 +248,7 @@ describe("the section as drawn", () => {
     expect(i(PHASES_QUIZ.find((q) => q.id === "exhibit-not-lowest")!.q)).toBeLessThan(i("Example 7."));
     expect(i("Example 7.")).toBeLessThan(i("The tricks nobody mentions"));
     expect(i("The tricks nobody mentions")).toBeLessThan(i("Liquid-liquid flash from the stability test"));
-    expect(i("Why this route and not the minimisation")).toBeGreaterThan(i("Example 8."));
+    expect(i("Why this route and not the minimization")).toBeGreaterThan(i("Example 8."));
     expect(text).not.toContain("nobody tells");
     expect(html.split("data-four-sentences=").length - 1).toBe(2 + 0);
   });

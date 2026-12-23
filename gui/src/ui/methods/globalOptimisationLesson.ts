@@ -58,7 +58,7 @@ const pc = (x: number): string => `${g4(x * 100)} %`;
 export const GLOBAL_OPENING = "A refinery blends several feeds in a pool and sends the pool on to products that have a limit on "
   + "one quality. The quality of the pool depends on the feeds. The amount of the limited component that "
   + "reaches a product is therefore the product of two unknowns: the quality of the pool and the flow "
-  + "sent on. Such a problem is not convex, and a local optimiser can stop at different answers from "
+  + "sent on. Such a problem is not convex, and a local optimizer can stop at different answers from "
   + "different starting points. This chapter takes a small example through two Choupo runs, each of "
   + "which reaches a local optimum. It then builds a bound, worked out on this page, that tells how much "
   + "better any feasible blend could be.";
@@ -79,10 +79,10 @@ export const GLOBAL_STEPS: readonly LessonStep[] = [
       + `two products and a carrier stream on each blender. The feeds A, B and C hold ${pc(DECL.feedQuality.A)}, ${pc(DECL.feedQuality.B)} and ${pc(DECL.feedQuality.C)} of `
       + `toluene, and the products X and Y may hold at most ${pc(DECL.limits["X.x_toluene"])} and ${pc(Y_LIMIT)}. Toluene is the limited quality. The `
       + "toluene that reaches a product from the pool is the pool quality q times the flow u sent on: a "
-      + "bilinear term. Two blends can then be optimal, each in its own neighbourhood. One sends a pool rich "
+      + "bilinear term. Two blends can then be optimal, each in its own neighborhood. One sends a pool rich "
       + "in the cheap, dirty feed to the product with the loose limit. The other sends a clean pool to the "
       + "product with the tight limit and fills the other product from the bypass. With q fixed, every "
-      + "balance is linear in the flows and the problem is a linear programme, whose local answer is its "
+      + "balance is linear in the flows and the problem is a linear program, whose local answer is its "
       + "best. The difficulty is the single unknown q.",
     formula: String.raw`\begin{aligned}
 q\,(u_X + u_Y) &= z_A\,a + z_B\,b\\
@@ -124,7 +124,7 @@ q\,u_X + z_C\,c_X &\le \ell_X\,(u_X + c_X + k)
       { id: "multi-start", name: "Multi-start",
         terms: ["multi-start", "multi start", "multiple starts"] },
     ],
-    body: "Running the same optimiser from several starting points is called multi-start. Two further starts "
+    body: "Running the same optimizer from several starting points is called multi-start. Two further starts "
       + `of ${CASE_ONE}, toward the X side with a little sent to Y, stop without converging, with this message: `
       + `"${STOP.reason}" After ${STOP.iterations} iteration and ${STOP.simulatorRuns} simulations the point is ${STOP.returnedPoint}. No objective is shown for a stopped `
       + "run, because the value reached violates a constraint. The best answer is taken over the runs that "
@@ -158,9 +158,9 @@ q\,u_X + z_C\,c_X &\le \ell_X\,(u_X + c_X + k)
       + "Together the four planes enclose the surface w = q u from below and above. This is a convex "
       + "relaxation: every point with w = q u inside the box satisfies them, and so do some points where w "
       + `differs from q u. The pool quality ranges from ${pc(POOL_BOX.qLo)} to ${pc(POOL_BOX.qHi)} and the flow from 0 to ${g6(POOL_BOX.uHi)} kmol/h. At the `
-      + `centre of this box the envelope runs from ${g6(AT_CENTRE.lower)} to ${g6(AT_CENTRE.upper)}, while the product is ${g6(CENTRE.q * CENTRE.u)}. The envelope is `
-      + "exact on the faces of the box and widest at its centre. Halving the interval of q halves the width "
-      + `at the centre (${g4(ENV[0]!.width)}, ${g4(ENV[1]!.width)}, ${g4(ENV[2]!.width)}, down to ${g4(ENV[ENV.length - 1]!.width)} in the table), so a smaller box gives a tighter bound.`,
+      + `center of this box the envelope runs from ${g6(AT_CENTRE.lower)} to ${g6(AT_CENTRE.upper)}, while the product is ${g6(CENTRE.q * CENTRE.u)}. The envelope is `
+      + "exact on the faces of the box and widest at its center. Halving the interval of q halves the width "
+      + `at the center (${g4(ENV[0]!.width)}, ${g4(ENV[1]!.width)}, ${g4(ENV[2]!.width)}, down to ${g4(ENV[ENV.length - 1]!.width)} in the table), so a smaller box gives a tighter bound.`,
     formula: String.raw`\begin{aligned}
 w &\ge q_L\,u + u_L\,q - q_L\,u_L & w &\ge q_U\,u + u_U\,q - q_U\,u_U\\
 w &\le q_U\,u + u_L\,q - q_U\,u_L & w &\le q_L\,u + u_U\,q - q_L\,u_U
@@ -186,21 +186,21 @@ w &\le q_U\,u + u_L\,q - q_U\,u_L & w &\le q_L\,u + u_U\,q - q_L\,u_U
         terms: ["optimality gap", "gap between the bounds", "upper bound and lower bound"] },
     ],
     body: "Replace the two bilinear terms of the problem by their envelopes and keep every other balance, "
-      + "limit and bound. The result is a linear programme. The problem maximises profit, and every feasible "
+      + "limit and bound. The result is a linear program. The problem maximizes profit, and every feasible "
       + "blend also satisfies the relaxation. The optimum of the relaxation is therefore an upper bound on "
       + "the profit. Each converged Choupo run is a feasible blend, so it gives a lower bound. The "
       + "optimality gap is the upper bound less the lower bound. Over the whole range of pool quality the "
       + `relaxation gives ${g6(nodeBound(ROOT))} money per hour, against ${g6(INC.objective)} for the best run: a gap of ${g6(ROOT_GAP.absolute)}, or ${g4(ROOT_GAP.relative * 100)} % of the `
       + `run. The relaxed optimum is not a real blend. At its pool quality of ${pc(ROOT.qAtBound as number)}, the two products are `
       + `credited with toluene that no pool quality can deliver, by ${g4(ROOT.gapX as number)} and ${g4(ROOT.gapY as number)} kmol/h (w less q u). The `
-      + "linear programme is solved exactly, on this page, from the data of the case.",
+      + "linear program is solved exactly, on this page, from the data of the case.",
     formula: String.raw`\bar\pi \;\ge\; \pi^{*} \;\ge\; \underline\pi\qquad\text{gap}=\bar\pi-\underline\pi`,
     where: [
       { sym: "\\bar\\pi", means: "the optimum of the relaxation, an upper bound of the profit", unit: "money/h" },
       { sym: "\\pi^{*}", means: "the best profit of the blend the case allows, unknown", unit: "money/h" },
       { sym: "\\underline\\pi", means: "the profit of the best converged engine run, a feasible blend", unit: "money/h" },
     ],
-    note: "The relaxation rewrites the balances of the flowsheet as a linear programme. Its two incumbents are "
+    note: "The relaxation rewrites the balances of the flowsheet as a linear program. Its two incumbents are "
       + "checked against the streams of the Choupo runs.",
   },
   {
@@ -228,7 +228,7 @@ w &\le q_U\,u + u_L\,q - q_U\,u_L & w &\le q_L\,u + u_U\,q - q_L\,u_U
       { sym: "\\underline\\pi", means: "the profit of the best converged engine run", unit: "money/h" },
       { sym: "\\varepsilon", means: "the relative tolerance of the stopping rule" },
     ],
-    note: "The tree is searched best bound first, splitting the interval in half, with one linear programme "
+    note: "The tree is searched best bound first, splitting the interval in half, with one linear program "
       + "for each box. The calculation is done on this page.",
   },
   {
@@ -239,10 +239,10 @@ w &\le q_U\,u + u_L\,q - q_U\,u_L & w &\le q_L\,u + u_U\,q - q_L\,u_U
       + `calculation on this page states that, in the relaxation, no blend with q from ${pc(POOL_BOX.qLo)} to ${pc(POOL_BOX.qHi)} `
       + `exceeds ${g6(RELAX.final.upperBound)} money per hour by more than the tolerance. Together they show that the better run is `
       + "the best blend, to within that gap. Choupo itself computes no bound and says nothing about points "
-      + "it did not visit. A global optimiser is a method that computes such a bound until its stopping rule "
+      + "it did not visit. A global optimizer is a method that computes such a bound until its stopping rule "
       + "is met; here that is done by hand on one example. The method is exact for this type of problem. Its "
       + "limit is the cost: each extra bilinear term doubles the boxes that may have to be examined.",
-    note: "See the step 'What the end of a run certifies' of the optimisation chapter for what the status line of a run claims.",
+    note: "See the step 'What the end of a run certifies' of the optimization chapter for what the status line of a run claims.",
   },
 ];
 
@@ -251,7 +251,7 @@ export const GLOBAL_LIMITS: readonly LessonLimit[] = [
     body: "The relaxation table is worked out on this page from the prices, limits, feed qualities and "
       + "carriers of the case. Choupo computes no bound; its runs give the lower bounds only." },
   { id: "relaxation-restates-the-case", title: "The relaxation restates the balances",
-    body: "The linear programme is written from the inlets of the pool, the prices, the limits and the "
+    body: "The linear program is written from the inlets of the pool, the prices, the limits and the "
       + "carriers of the case. A change to the flowsheet elsewhere is not reflected in it." },
   { id: "one-instance", title: "A made-up example",
     body: "The numbers are made up for this chapter and are not those of a published example. Haverly (1978) "
@@ -306,7 +306,7 @@ export const GLOBAL_QUIZ: readonly QuizQuestion[] = (() => {
     {
       id: "q-glob-fixed",
       q: "The pool quality is fixed at a value.  What kind of problem are the flows left with?",
-      options: ["A linear programme, whose local answer is its best", "A problem with several local optima still", "A problem whose bound is the optimality certificate", "An integer programme"],
+      options: ["A linear program, whose local answer is its best", "A problem with several local optima still", "A problem whose bound is the optimality certificate", "An integer program"],
       correct: 0,
       feedback: "With q fixed, q u is a constant times a flow and every balance and limit is linear in the flows.",
       steps: [1, 5],
@@ -347,7 +347,7 @@ export const GLOBAL_QUIZ: readonly QuizQuestion[] = (() => {
     {
       id: "q-glob-cost",
       q: "What limits branch and bound on pool qualities as the instance grows?",
-      options: ["The number of boxes grows with the number of bilinear terms that are branched on", "The step size of the optimiser", "The carrier stream's flow", "The price of the products"],
+      options: ["The number of boxes grows with the number of bilinear terms that are branched on", "The step size of the optimizer", "The carrier stream's flow", "The price of the products"],
       correct: 0,
       feedback: "Each split of a variable doubles the boxes that may have to be examined, so the work grows with the number of bilinear terms that need branching.  The method stays exact; the cost is the limit.",
       steps: [7, 8],
@@ -364,6 +364,6 @@ export const GLOBAL_QUIZ: readonly QuizQuestion[] = (() => {
  * names the engine and the word together is a negation.
  */
 export const GLOBAL_CLAIMS: readonly { author: "page" | "definition"; text: string }[] = [
-  { author: "definition", text: "a global optimiser is a procedure that carries a bound to its stopping rule" },
+  { author: "definition", text: "a global optimizer is a procedure that carries a bound to its stopping rule" },
   { author: "page", text: "the better engine run is the best blend of the instance to within the gap of the relaxation" },
 ];

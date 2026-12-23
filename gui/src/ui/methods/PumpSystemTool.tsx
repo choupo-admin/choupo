@@ -1045,7 +1045,7 @@ export function PumpSystemTool(): JSX.Element {
           <Text size="sm">
             {onGridPoint
               ? "The difference is zero at a swept flow: the engine computed the operating point itself."
-              : "The difference changes sign between two neighbouring swept flows; the operating point is the linear interpolation between them.  Below it the pump adds more pressure than the line takes, above it less."}
+              : "The difference changes sign between two neighboring swept flows; the operating point is the linear interpolation between them.  Below it the pump adds more pressure than the line takes, above it less."}
           </Text>
         </>
       )}

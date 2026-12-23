@@ -59,6 +59,7 @@ import { XYPlot } from "./AdsorptionIsothermsTool.js";
 import { KnobField } from "./knobPanel.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark, type EngineRun } from "./origin.js";
+import { StripperChargesFigure } from "./sourWaterFigures.js";
 import {
   SOURWATER_LIMITS, SOURWATER_OPENING, SOURWATER_QUIZ, SOURWATER_STEPS,
 } from "./sourWaterLesson.js";
@@ -265,7 +266,7 @@ export function SourWaterTool(): JSX.Element {
   const exampleK = (
     <Example n={3} title="Effective distribution ratios of the apparent components on each stage">
       <OriginMark of="engine" run={live} set={["reflux ratio"]} note="the apparent mole fractions x_i and y_i of the tower's profile" />
-      <OriginMark of="page" arithmetic="K_i = y_i/x_i, with the apparent liquid and vapour mole fractions of the profile" />
+      <OriginMark of="page" arithmetic="K_i = y_i/x_i, with the apparent liquid and vapor mole fractions of the profile" />
       {prof ? (
         <Table.ScrollContainer minWidth={420}>
           <Table withTableBorder withColumnBorders fz="xs" data-example-keff="">
@@ -287,12 +288,21 @@ export function SourWaterTool(): JSX.Element {
         </Table.ScrollContainer>
       ) : WAIT}
       <Text size="sm">
-        Each ratio is the apparent vapour mole fraction over the apparent liquid mole fraction of the stage,
+        Each ratio is the apparent vapor mole fraction over the apparent liquid mole fraction of the stage,
         so that it contains the effect of the speciation of the liquid.  The ratio of H2S is zero on every
-        stage that holds sulfide (the top stage is free of it), the vapour carrying no hydrogen sulfide under the volatile list of the case.
+        stage that holds sulfide (the top stage is free of it), the vapor carrying no hydrogen sulfide under the volatile list of the case.
       </Text>
     </Example>
   );
+
+  // ---- the stripper with its flows, beside the charge of every stage liquid ---------
+  const flow = (n: string) => main.result?.streams.find((s) => s.name === n);
+  const feed = flow("feed"), distillate = flow("distillate"), bottoms = flow("bottoms");
+  const chargesFigure = prof && feed && distillate && bottoms ? (
+    <StripperChargesFigure prof={prof} feed={feed} distillate={distillate} bottoms={bottoms}
+      mark={<><OriginMark of="engine" run={live} set={["reflux ratio"]} note="the streams feed, distillate and bottoms, and the ion molalities of the tower's profile" />
+        <OriginMark of="page" arithmetic="flow = F x_i, from kmol/s to kmol/h; charge = m_NH4; m_HCO3 + 2 m_CO3; m_HS" /></>} />
+  ) : null;
 
   // ---- Example 4: the profile, live and recorded ------------------------------------
   const stages = N > 0 ? [0, 1, N - 1] : [];
@@ -392,7 +402,7 @@ export function SourWaterTool(): JSX.Element {
       pieces: [bench(figureBench), { kind: "step", n: 1 }, bench(exampleK1)] },
     section("speciation-equations", 2, bench(exampleCharge)),
     section("reactive-stage-k", 3, bench(exampleK)),
-    section("ph-profile", 4, bench(exampleProfile), bench(exampleSweep)),
+    section("ph-profile", 4, ...(chargesFigure ? [bench(chargesFigure)] : []), bench(exampleProfile), bench(exampleSweep)),
     section("anchors", 5),
   ];
 

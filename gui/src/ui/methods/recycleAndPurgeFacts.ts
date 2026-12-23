@@ -47,6 +47,7 @@ License
 import LOOP_GOLDEN from "../../../../tutorials/steady/flowsheets/process03_recycle/expected?raw";
 import LOOP_FEED from "../../../../tutorials/steady/flowsheets/process03_recycle/0/freshFeed?raw";
 import PURGE_GOLDEN from "../../../../tutorials/steady/flowsheets/ammonia01_synthesis_loop/expected?raw";
+import FIGURE_ROWS from "./figureRowsRecorded.json";
 import PURGE_FEED from "../../../../tutorials/steady/flowsheets/ammonia01_synthesis_loop/0/makeup?raw";
 
 export const LOOP_CASE = "steady/flowsheets/process03_recycle";
@@ -151,6 +152,32 @@ export function purgeFacts(): PurgeFacts {
     yArPurgeBound: argonMakeup / purge,
   };
 }
+
+// ---- the same loop at three purge fractions (recorded runs, bin/curate/c1030_figure_rows.py) ----
+
+export interface PurgeRun {
+  /** INPUT: the splitter fraction of the run */
+  fraction: number;
+  /** ENGINE: molar flows of the run, kmol/h */
+  makeup: number; recycle: number; mixed: number; reacted: number; unreacted: number; purge: number; product: number; letdownGas: number;
+  /** ENGINE: argon in the make-up, in the recycle, through the converter and in the purge, kmol/h */
+  arMakeup: number; arRecycle: number; arLoop: number; arPurge: number;
+  /** ENGINE: hydrogen in the purge, kmol/h */
+  h2Purge: number;
+  /** PAGE: argon fraction of the recycled gas (and of the purge); share of the make-up's argon that the purge carries; share of its hydrogen */
+  yAr: number; arShare: number; h2Share: number;
+}
+
+export function purgeRuns(): PurgeRun[] {
+  return FIGURE_ROWS.purge.rows.map(({ fraction, streams: s }) => ({
+    fraction, makeup: s.makeup.F, recycle: s.recycle.F, mixed: s.mixed.F, reacted: s.reacted.F, unreacted: s.unreactedGas.F,
+    purge: s.purge.F, product: s.productNH3.F, letdownGas: s.letdownGas.F,
+    arMakeup: s.makeup.Ar, arRecycle: s.recycle.Ar, arLoop: s.reacted.Ar, arPurge: s.purge.Ar, h2Purge: s.purge.H2,
+    yAr: s.purge.Ar / s.purge.F, arShare: s.purge.Ar / s.makeup.Ar, h2Share: s.purge.H2 / s.makeup.H2,
+  }));
+}
+/** The splitter fraction the case itself declares. */
+export const CASE_PURGE_FRACTION = FIGURE_ROWS.purge.caseFraction;
 
 // ---- the problems: the page's arithmetic on the statements' numbers -------------------
 

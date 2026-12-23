@@ -782,7 +782,7 @@ export function BodeTool(): JSX.Element {
           <OriginMark of="page" note="the loop's frequency responses, evaluated by this chapter" />
           <LoopChart spec={spec} showElements={showElements} />
           <Text size="xs" c="dimmed" mt={4}>
-            Open-loop Bode diagram (solid) and its elements (dashed grey).  The dotted vertical lines mark
+            Open-loop Bode diagram (solid) and its elements (dashed gray).  The dotted vertical lines mark
             the gain crossover (violet) and the phase crossover (cyan); the thick segments are the phase
             margin and the gain margin.
           </Text>
@@ -814,9 +814,9 @@ export function BodeTool(): JSX.Element {
               A margin is read for τ_I above τ + θ, and the pole of the integrator at the origin lies
               outside the open-loop-stable condition of the section on the validity of the criterion.</>
           : !m.gain.found && !m.phase.found
-            ? "Neither curve crosses its line inside the window drawn, so that neither margin exists.  A loop whose magnitude never reaches 1 cannot be destabilised by phase alone."
+            ? "Neither curve crosses its line inside the window drawn, so that neither margin exists.  A loop whose magnitude never reaches 1 cannot be destabilized by phase alone."
             : !m.phase.found
-              ? "The phase stays above −180° inside the window drawn, so that no gain margin exists.  A first-order lag with a pure gain is the textbook case: no gain destabilises it, and a dead time or a second lag brings the phase crossover into the window."
+              ? "The phase stays above −180° inside the window drawn, so that no gain margin exists.  A first-order lag with a pure gain is the textbook case: no gain destabilizes it, and a dead time or a second lag brings the phase crossover into the window."
               : !m.gain.found
                 ? "The magnitude stays below 0 dB inside the window drawn, so that no phase margin exists."
                 : m.stable

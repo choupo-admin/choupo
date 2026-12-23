@@ -19,7 +19,7 @@
   reads from the engine, and the arithmetic the page does on it.
 
   ONE SOURCE.  optimizersKktTable.json, written by bin/curate/c1012_kkt_runs.py:
-  native SQP runs of scratch copies of optim04_membrane_recovery_scaling with
+  native SQP runs of copies of optim04_membrane_recovery_scaling with
   the calcite limit moved, parsed from what the engine prints (the multiplier
   rows, the five-line certificate, the status), and plain runs of the same
   copy at fixed module counts.  NO PHYSICS HERE: every difference, quotient,

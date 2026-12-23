@@ -1172,7 +1172,7 @@ function buildPlot(mode: TxyMode,
   const dewTrace = {
     type: "scatter",
     mode: "lines+markers",
-    name: `dew  (vapour · y_${comp})`,
+    name: `dew  (vapor · y_${comp})`,
     x: yVap,
     y: Tbubble,
     line: { color: PLOT_COLORS.warm, width: 2.5 },
@@ -1284,7 +1284,7 @@ function buildPlot(mode: TxyMode,
           text: `T-y  (dew curve)   ·   ${pair}`,
           font: {...darkLayout.font, size: 14 },
         },
-        xaxis: compAxis(`vapour mole fraction   y_${comp}`),
+        xaxis: compAxis(`vapor mole fraction   y_${comp}`),
         yaxis: {
 ...darkLayout.yaxis,
           title: { text: `dew temperature   T   [${tUnit}]` },
@@ -1354,7 +1354,7 @@ function buildPlot(mode: TxyMode,
       // they differ.
       yaxis: {
 ...darkLayout.yaxis,
-        title: { text: `vapour mole fraction   y_${comp}` },
+        title: { text: `vapor mole fraction   y_${comp}` },
         range: [0, 1],
         autorange: false,
         scaleanchor: "x" as const,
@@ -1920,7 +1920,7 @@ function buildMultiTxyPlot(
         title: { text: `x-y equilibrium diagram   ·   ${pair}   at constant P`,
           font: {...darkLayout.font, size: 14 } },
         xaxis: compAxis(`liquid mole fraction   x_${comp}`),
-        yaxis: {...darkLayout.xaxis, title: { text: `vapour mole fraction   y_${comp}` },
+        yaxis: {...darkLayout.xaxis, title: { text: `vapor mole fraction   y_${comp}` },
           range: [0, 1], autorange: false, constrain: "range" as const },
       },
     };
@@ -1957,7 +1957,7 @@ function buildMultiTxyPlot(
                                     mode === "T-x-y" ? `exp dew · ${ov.name}` : `exp · ${ov.name}`), y: d.ys.map(tC) } as object);
     }
   }
-  const horiz = mode === "T-y" ? `vapour mole fraction   y_${comp}` : `liquid mole fraction   x_${comp}`;
+  const horiz = mode === "T-y" ? `vapor mole fraction   y_${comp}` : `liquid mole fraction   x_${comp}`;
   return {
     data,
     layout: {

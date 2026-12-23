@@ -255,7 +255,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
   {
     n: 8,
     title: "Standard reaction enthalpy at 298.15 K and at the process temperature",
-    body: "A reactor balance can be organised in two ways, and both are correct when they include the same "
+    body: "A reactor balance can be organized in two ways, and both are correct when they include the same "
       + "states and corrections.  The first takes the standard reaction enthalpy at 298.15 K and adds the "
       + "sensible terms that bring reactants and products between 298.15 K and their real temperatures.  The "
       + "second evaluates the reaction enthalpy at the reactor temperature by {@kirchhoff-relation|Kirchhoff's relation} and arranges "
@@ -280,8 +280,8 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
     title: "Gibbs energy and equilibrium",
     body: "Four energies are in use.  The internal energy U is conserved by the first law.  The enthalpy adds "
       + "the pressure-volume term, so that heat at constant pressure is a difference of H.  The Helmholtz "
-      + "energy subtracts T·S from U; the {@gibbs-energy|Gibbs energy} subtracts T·S from H.  None is minimised "
-      + "because of a principle that nature minimises energy.  The minimum is the second law, written for a "
+      + "energy subtracts T·S from U; the {@gibbs-energy|Gibbs energy} subtracts T·S from H.  None is minimized "
+      + "because of a principle that nature minimizes energy.  The minimum is the second law, written for a "
       + "closed system held at a temperature and a pressure by reservoirs, with expansion work only; the "
       + "chapter on the Gibbs energy derives the inequality from the {@entropy-generation|entropy generated}.  At fixed T and P a "
       + "spontaneous change therefore lowers G, and the stable equilibrium is the minimum of G compatible with "

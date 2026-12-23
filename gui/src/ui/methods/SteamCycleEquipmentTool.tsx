@@ -143,7 +143,7 @@ function RoundTripCard({ k }: { k: Knobs }): JSX.Element {
   const b = gasRow(k), c = condenser02Row(SHIPPED_COOLANT_K)!, a = condenser03Row(SHIPPED_AIR)!;
   const rows: { machine: string; what: string; caseName: string; value: string; unit: string }[] = [
     { machine: "deaerator", what: "temperature of the deaerated water", caseName: CASES.deaerator, value: g4(dea.T_K), unit: "K" },
-    { machine: "boiler", what: "feedwater temperature entering the economiser", caseName: CASES.boiler, value: g4(b.feedwater_T_K), unit: "K" },
+    { machine: "boiler", what: "feedwater temperature entering the economizer", caseName: CASES.boiler, value: g4(b.feedwater_T_K), unit: "K" },
     { machine: "boiler", what: "steam temperature leaving the superheater", caseName: CASES.boiler, value: g4(b.sections.superheater.T_out), unit: "K" },
     { machine: "surface condenser", what: "saturation temperature of the exhaust", caseName: CASES.condenser, value: g4(c.Tsat), unit: "K" },
     { machine: "surface condenser", what: "temperature of the hotwell", caseName: CASES.air, value: g4(a.streams.hotwell.T), unit: "K" },
@@ -193,7 +193,7 @@ function SectionsCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.El
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="sm" data-latent="">Latent part of the evaporator section's duty (latent part over total duty): {g4(latentFraction(r))}; the rest is the sensible heating that the economiser's approach leaves to it.</Text>
+      <Text size="sm" data-latent="">Latent part of the evaporator section's duty (latent part over total duty): {g4(latentFraction(r))}; the rest is the sensible heating that the economizer's approach leaves to it.</Text>
     </Box>
   );
 }
@@ -298,7 +298,7 @@ function ResistanceCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.
   const c = condenser02Row(k.coolant) ?? condenser02Row(SHIPPED_COOLANT_K)!;
   const rows: [string, string][] = [
     ["duty", fmtPower(-c.Q_kW)], ["capacity of the feed", fmtPower(c.Q_capacity_kW)], ["share condensed", g4(dutyFraction(c))],
-    ["vapour fraction left", sci(c.vf_out)], ["saturation temperature, K", g4(c.Tsat)], ["wall temperature, K", g4(c.T_wall)],
+    ["vapor fraction left", sci(c.vf_out)], ["saturation temperature, K", g4(c.Tsat)], ["wall temperature, K", g4(c.T_wall)],
     ["film temperature difference, K", g4(c.dT_film)], ["condensing-film coefficient, W/(m2 K)", g4(c.h_condensation)],
     ["overall coefficient U, W/(m2 K)", g4(c.U_overall)], ["area, m2", g4(c.area)],
     ["U A (Tsat - T coolant)", fmtPower(uaDtKW(c))], ["the same duty computed a second way", fmtPower(c.Q_UAdT_kW)],
@@ -343,7 +343,7 @@ function CoolantSweepCard(): JSX.Element {
       {pageMark("share condensed = duty over capacity; the exhausting area is read from the message")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="coolant-sweep">
-          <Table.Thead><Table.Tr><Table.Th>coolant, K</Table.Th><Table.Th>duty</Table.Th><Table.Th>share condensed</Table.Th><Table.Th>vapour fraction left</Table.Th><Table.Th>U, W/(m2 K)</Table.Th><Table.Th>controls</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>coolant, K</Table.Th><Table.Th>duty</Table.Th><Table.Th>share condensed</Table.Th><Table.Th>vapor fraction left</Table.Th><Table.Th>U, W/(m2 K)</Table.Th><Table.Th>controls</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{COOLANT_VALUES.map((t) => { const c = condenser02Row(t)!; return (
             <Table.Tr key={t} data-row={t}><Table.Td>{t.toFixed(2)}</Table.Td><Table.Td>{fmtPower(-c.Q_kW)}</Table.Td><Table.Td>{g4(dutyFraction(c))}</Table.Td><Table.Td>{g4(c.vf_out)}</Table.Td><Table.Td>{g4(c.U_overall)}</Table.Td><Table.Td>{RESISTANCE_WORDS[controllingOf(c)]}</Table.Td></Table.Tr>); })}
           </Table.Tbody>
@@ -370,7 +370,7 @@ function AirCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Element
       <CondenserBGlass k={k} set={set} />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="air-streams">
-          <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>T, K</Table.Th><Table.Th>vapour fraction</Table.Th><Table.Th>flow, kmol/s</Table.Th><Table.Th>air mole fraction (O2 + N2)</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>stream</Table.Th><Table.Th>T, K</Table.Th><Table.Th>vapor fraction</Table.Th><Table.Th>flow, kmol/s</Table.Th><Table.Th>air mole fraction (O2 + N2)</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{names.map((n) => (
             <Table.Tr key={n} data-row={n}><Table.Td>{n}</Table.Td><Table.Td>{g4(a.streams[n].T)}</Table.Td><Table.Td>{g4(a.streams[n].vf)}</Table.Td><Table.Td>{g4(a.streams[n].F_kmol_s)}</Table.Td><Table.Td>{sci(airMoleFraction(a, n))}</Table.Td></Table.Tr>))}
           </Table.Tbody>
@@ -432,7 +432,7 @@ function HenryCard({ k, set }: { k: Knobs; set: (k: Knobs) => void }): JSX.Eleme
         </Table>
       </Box>
       <DeaeratorGlass k={k} set={set} />
-      <Text size="sm" data-deaerator-state="">The mixture settles at {g4(d.T_K)} K with a vapour fraction of {g4(d.V_over_F)}; the vent is {g4(d.vent_kmol_h)} kmol/h, {g3(ventOverSteam(d))} of the steam fed (vent over steam).</Text>
+      <Text size="sm" data-deaerator-state="">The mixture settles at {g4(d.T_K)} K with a vapor fraction of {g4(d.V_over_F)}; the vent is {g4(d.vent_kmol_h)} kmol/h, {g3(ventOverSteam(d))} of the steam fed (vent over steam).</Text>
     </Box>
   );
 }
@@ -515,10 +515,10 @@ function Problems(): JSX.Element {
   const P: { id: string; statement: string; solution: JSX.Element }[] = [
     { id: "p1",
       statement: "At the gas flow used here, read the stack temperature, the pinch point gap and the shares of the three sections. Then say how far the gas flow can be lowered before the stack reaches the feedwater temperature, and what happens below that.",
-      solution: <>The three water duties add up to {g4(b.waterMW)} MW, and the shares of economiser, evaporator section and superheater are {b.sharesPct.map((s) => g3(s)).join(", ")} per cent. The gas leaves the evaporator section {g4(b.gapK)} K above the saturation temperature of the drum and leaves the economiser at {g4(b.stackK)} K.  The water side is fixed, so lowering the gas flow leaves the three duties and the shares where they are and lowers the stack: at {b.floorGas} mol of gas per mol of water, the lowest computed flow that is still high enough, the stack is at {g4(b.floorStackK)} K against a feedwater of {g4(b.feedwaterK)} K. Below it the stack falls under the feedwater temperature. The run still finishes, but comparing the two temperatures shows that this is not a working boiler.</> },
+      solution: <>The three water duties add up to {g4(b.waterMW)} MW, and the shares of economizer, evaporator section and superheater are {b.sharesPct.map((s) => g3(s)).join(", ")} per cent. The gas leaves the evaporator section {g4(b.gapK)} K above the saturation temperature of the drum and leaves the economizer at {g4(b.stackK)} K.  The water side is fixed, so lowering the gas flow leaves the three duties and the shares where they are and lowers the stack: at {b.floorGas} mol of gas per mol of water, the lowest computed flow that is still high enough, the stack is at {g4(b.floorStackK)} K against a feedwater of {g4(b.feedwaterK)} K. Below it the stack falls under the feedwater temperature. The run still finishes, but comparing the two temperatures shows that this is not a working boiler.</> },
     { id: "p2",
       statement: "For the surface condenser with the coolant used here, compute U A (Tsat - T coolant) and compare it with the duty. Then warm the coolant to the warmest computed temperature and say what happens to the share of the steam condensed.",
-      solution: <>The product of the overall coefficient {g4(c.U)} W/(m2 K), the area {g4(c.area)} m2 and the difference {g4(c.dTK)} K is {g4(c.uaDtMW)} MW, and the computed duty is {g4(c.engineMW)} MW: the same number, because the duty is that product. With the coolant at {g4(c.warmCoolantK)} K the duty falls to {g4(c.warmMW)} MW and a vapour fraction of {g4(c.warmVf)} leaves the bundle; the share of the feed's latent capacity that is condensed falls from {g4(c.coldFraction)} to {g4(c.warmFraction)} . A plant would answer with a higher condenser pressure; this case holds the pressure fixed.</> },
+      solution: <>The product of the overall coefficient {g4(c.U)} W/(m2 K), the area {g4(c.area)} m2 and the difference {g4(c.dTK)} K is {g4(c.uaDtMW)} MW, and the computed duty is {g4(c.engineMW)} MW: the same number, because the duty is that product. With the coolant at {g4(c.warmCoolantK)} K the duty falls to {g4(c.warmMW)} MW and a vapor fraction of {g4(c.warmVf)} leaves the bundle; the share of the feed's latent capacity that is condensed falls from {g4(c.coldFraction)} to {g4(c.warmFraction)} . A plant would answer with a higher condenser pressure; this case holds the pressure fixed.</> },
     { id: "p3",
       statement: "In the deaerator, read the vent flow and the residual oxygen at two steam flows and decide whether the residual falls as fast as the vent grows.",
       solution: <>At {d.steamA} kmol/h of steam the vent is {g4(d.ventA)} kmol/h and the residual oxygen {g4(d.residualA)} ug/kg; at {d.steamB} kmol/h they are {g4(d.ventB)} kmol/h and {g4(d.residualB)} ug/kg.  The vent grows by a factor of {g4(d.ventRatio)} and the residual falls by a factor of {g4(d.residualRatio)} . The products of residual and vent are {g4(d.productA)} and {g4(d.productB)}, and they differ over the whole sweep by {g3(d.spreadPct)} per cent: the residual falls as fast as the vent grows, because the gas leaves in proportion to the vent and the distribution ratio hardly moves.</> },

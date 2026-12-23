@@ -223,7 +223,7 @@ function CushionCard(): JSX.Element {
       </Group>
       <Grid id="cushion" head={["iterate", "barrier parameter μ", "x1", "x2", "slack s = x1 − 2"]} rows={rows} hi={k} />
       <Text size="xs" c="dimmed">
-        The problem is HS21: minimise 0.01·x1² + x2² − 100 with x1 ≥ 2 and 10·x1 − x2 ≥ 10; the second constraint is inactive
+        The problem is HS21: minimize 0.01·x1² + x2² − 100 with x1 ≥ 2 and 10·x1 − x2 ≥ 10; the second constraint is inactive
         along the iterates, so the bound x1 ≥ 2 alone acts.  The last iterate is the end of the run and takes the μ of the last
         row.  The engine prints the multiplier of the bound as z = {HS21.activeBound?.z}.  At the end, with μ = {sci(mu)} and
         s = {sci(d[d.length - 1] ?? 0)}, the quotient μ/s = {lastPush(HS21).toPrecision(3)} agrees with that z (the chapter's
@@ -492,7 +492,7 @@ export function InteriorPointTool(): JSX.Element {
   const blocks: LessonBlock[] = [
     //  The figure of Example 1 stands before the text of its section: its top is on the first screen.
     { id: IP_STEP_IDS[1] as string, title: IPM_STEPS[0]!.title, pieces: [
-      bench(<Example n={1} title="Barrier minimiser of HS21 approaching its bound"><CushionCard /></Example>), step(1)] },
+      bench(<Example n={1} title="Barrier minimizer of HS21 approaching its bound"><CushionCard /></Example>), step(1)] },
     section(2, bench(<Example n={2} title="Barrier-parameter sequence of WB2000"><MuCard /></Example>)),
     section(3, bench(<Example n={3} title="Filter and restoration on WB2000"><FilterCard /></Example>)),
     section(4),
@@ -505,10 +505,10 @@ export function InteriorPointTool(): JSX.Element {
           Related chapters:{" "}
           <Anchor component="button" type="button" onClick={() => setActiveMethodTool("linear-algebra-without-pain")}>
             Linear algebra without pain
-          </Anchor>{" "}(the algebra of the factorisation) and{" "}
+          </Anchor>{" "}(the algebra of the factorization) and{" "}
           <Anchor component="button" type="button" onClick={() => setActiveMethodTool("optimizers")}>
-            Optimisation of a flowsheet
-          </Anchor>{" "}(the other optimisers of the engine).
+            Optimization of a flowsheet
+          </Anchor>{" "}(the other optimizers of the engine).
         </Text>)),
   ];
   const doc: LessonDoc = {

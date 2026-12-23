@@ -133,7 +133,7 @@ export function BatchStaircasePlot({ curve, at, trays, light }: {
           fontSize={11} fill={TEXT}>x — liquid mole fraction of {light}</text>
         <text x={14} y={(sy(0) + sy(1)) / 2} fontSize={11} fill={TEXT}
           transform={`rotate(-90 14 ${(sy(0) + sy(1)) / 2})`}
-          textAnchor="middle">y — vapour mole fraction of {light}</text>
+          textAnchor="middle">y — vapor mole fraction of {light}</text>
       </svg>
 
       <Text size="xs" c={INK} mt={4}>

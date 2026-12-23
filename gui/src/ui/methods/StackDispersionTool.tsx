@@ -76,9 +76,11 @@ type Unit = "ug" | "mg";
 const UNIT_LABEL: Record<Unit, string> = { ug: "µg/m3", mg: "mg/m3" };
 const unitFactor = (u: Unit): number => (u === "ug" ? G_PER_M3_TO_UG : G_PER_M3_TO_MG);
 
+/** At most `p` decimals and at most four significant digits. */
 const f = (x: number | null | undefined, p = 1): string =>
   typeof x === "number" && Number.isFinite(x)
-    ? (Math.abs(x) >= 1e5 || (x !== 0 && Math.abs(x) < 0.01) ? x.toExponential(2) : x.toFixed(p))
+    ? (Math.abs(x) >= 1e5 || (x !== 0 && Math.abs(x) < 0.01) ? x.toExponential(2)
+      : x.toFixed(Math.min(p, Math.max(0, 3 - Math.floor(Math.log10(Math.abs(x) || 1))))))
     : "—";
 
 const KNOB_GRID = {
@@ -296,7 +298,7 @@ export function sideViewTraces(d: Derived, terrain: Terrain, hs: number) {
       line: { color: "#868e96", width: 3 } },
     { x: [0, 0], y: [0, hs], type: "scatter", mode: "lines", name: `stack, ${f(hs, 0)} m`,
       line: { color: "#495057", width: 6 } },
-    { x: xs, y: centre, type: "scatter", mode: "lines", name: `plume centre line, H = ${f(H, 0)} m`,
+    { x: xs, y: centre, type: "scatter", mode: "lines", name: `plume center line, H = ${f(H, 0)} m`,
       line: { color: col, width: 3 } },
     { x: xs, y: aboveEnv, type: "scatter", mode: "lines", name: "± one sigma-z envelope",
       line: { color: col, width: 1.5, dash: "dot" } },
@@ -373,7 +375,7 @@ function GlcFigure({ s, d }: { s: Setup; d: Derived }): JSX.Element {
       <Plot data={traces}
         layout={{
           ...darkLayout,
-          title: { text: "Ground-level concentration on the centre line, all six classes",
+          title: { text: "Ground-level concentration on the center line, all six classes",
             font: { ...darkLayout.font, size: 14 } },
           xaxis: { ...darkLayout.xaxis, type: "log", range: [Math.log10(WINDOW_M[0]), Math.log10(WINDOW_M[1])],
             title: { text: "distance downwind x  [m]  (the window of the fits)" } },
@@ -612,7 +614,7 @@ export function StackDispersionTool(): JSX.Element {
   const ground1 = plumeConcentration(k.Q, k.u, sy1, sz1, H1, 0, 0);
   const single1 = (k.Q / (2 * Math.PI * k.u * sy1 * sz1)) * Math.exp(-(H1 * H1) / (2 * sz1 * sz1));
   const example1 = (
-    <Example n={1} title="Ground-level concentration on the centre line at 1 km" origin={["page", "assumption"]}
+    <Example n={1} title="Ground-level concentration on the center line at 1 km" origin={["page", "assumption"]}
       originNote="plume equation of this section evaluated at the declared release; the spreads from the fits of the section on dispersion coefficients">
       <Text size="sm">
         Class {d.active}, {k.terrain === "rural" ? "open country" : "town"}, Q = {f(k.Q, 1)} g/s,

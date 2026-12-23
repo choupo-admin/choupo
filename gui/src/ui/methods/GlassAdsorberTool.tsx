@@ -41,6 +41,7 @@ import { feedFlow_Lmin } from "./glassBed3d/sceneParams.js";
 import GlassBed3D, { PairBed3D } from "./glassBed3d/GlassBed3D.js";
 import { CompareChart, TimeBar, useClock } from "./glassBedTime.js";
 import { glassProblemSolutions } from "./glassBedProblems.js";
+import { BedLengthFigure, BedLifeFigure, GLASS_ROWS_CASE } from "./glassAdsorberFigures.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import { createLabSound } from "../glassLab/labSound.js";
@@ -60,6 +61,12 @@ function liveRun(busy: boolean, key: string): EngineRun {
   return { mode: "live", case: GLASS_BED_WITNESS, busy, runKey: key };
 }
 
+/** The origin of the two drawn figures: one stored run per packing, at the feed of the case. */
+const rowsMark = (arithmetic: string): JSX.Element => (
+  <OriginMark of={["engine", "page", "assumption"]} run={{ mode: "recorded", case: GLASS_ROWS_CASE, commit: "stored results" }}
+    arithmetic={arithmetic} assumed="the packings, as the case declares them (assumed sample data)" />
+);
+
 /** The readings of one run: every number is `run.readout` (one home). */
 export function GlassBedReadings({ run, busy }: { run: GlassBedRun; busy: boolean }): JSX.Element {
   const r = run.readout, p = run.packing;
@@ -72,7 +79,7 @@ export function GlassBedReadings({ run, busy }: { run: GlassBedRun; busy: boolea
       <Table withTableBorder={false} verticalSpacing={2} fz="sm"><Table.Tbody>
         {row("Breakthrough time (5 % of the feed)", fmtSeconds(r.tBreakthrough_s))}
         {row("Stoichiometric time", fmtSeconds(r.tStoichiometric_s))}
-        {row("Pressure drop, first cell centre to outlet", fmtPa(r.pressureDrop_Pa))}
+        {row("Pressure drop, first cell center to outlet", fmtPa(r.pressureDrop_Pa))}
         {row("Pressure at the inlet cell", `${f(r.pInletCell_Pa / 1000, 3)} kPa`)}
         {row("Pressure at the outlet", `${f(r.pOut_Pa / 1000, 3)} kPa`)}
       </Table.Tbody></Table>
@@ -104,10 +111,10 @@ export function glassAdsorberBlocks(view: React.ReactNode, readings: React.React
   const out = [
     section("shows", 1, bench(view)),
     section("instruments", 2, bench(readings)),
-    section("unused-bed", 3),
+    section("unused-bed", 3, bench(<BedLifeFigure mark={rowsMark("t_5 / t_st, and L (1 - t_5 / t_st)")} />)),
     section("engine-or-drawn", 4),
     section("time", 5),
-    section("two-beds", 6, ...(compare ? [bench(compare)] : [])),
+    section("two-beds", 6, ...(compare ? [bench(compare)] : []), bench(<BedLengthFigure mark={rowsMark("L (1 - t_5 / t_st), and differences of two rows")} />)),
   ];
   if (problems) out.push({ id: "problems", title: "Problems", pieces: [bench(problems)] });
   return out;
@@ -371,7 +378,7 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
             <TimeBar clock={clock} end={end} reducedMotion={!!reduced} />
             <Group gap="xs" data-testid="sound-bar">
               <Button size="compact-xs" variant={sound.on ? "filled" : "default"} onClick={sound.toggle} aria-pressed={sound.on}
-                title="Synthesised sound: the loudness follows the case, the timbre is illustrative">{sound.on ? "Sound on" : "Sound off"}</Button>
+                title="Synthesized sound: the loudness follows the case, the timbre is illustrative">{sound.on ? "Sound on" : "Sound off"}</Button>
               <Text size="xs" c="dimmed">Gas hiss at u / u_max; one blip at the engine's breakthrough time (illustrative timbre).</Text>
             </Group>
           </>
@@ -393,7 +400,7 @@ export function GlassAdsorberTool({ result, initial = "beads13X_4mm", pair, prob
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">
         <Text size="sm">
           {packingById(which).label}: breakthrough at {model.run ? fmtSeconds(model.run.readout.tBreakthrough_s) : "—"},
-          pressure drop {model.run ? fmtPa(model.run.readout.pressureDrop_Pa) : "—"} from the first cell centre to the outlet.
+          pressure drop {model.run ? fmtPa(model.run.readout.pressureDrop_Pa) : "—"} from the first cell center to the outlet.
         </Text>
         <OriginMark of={["engine"]} run={liveRun(busy, `open:${which}`)} />
       </Group>

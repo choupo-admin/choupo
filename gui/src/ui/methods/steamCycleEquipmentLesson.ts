@@ -56,21 +56,21 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
     n: 2,
     title: "The three sections of a boiler",
     defines: [
-      { id: "economiser", name: "Economiser", terms: ["economiser", "economizer"] },
+      { id: "economiser", name: "Economizer", terms: ["economiser", "economizer"] },
       { id: "evaporator-section", name: "Evaporator section", terms: ["evaporator section", "boiling section"] },
       { id: "superheater", name: "Superheater", terms: ["superheater"] },
     ],
-    body: "A steam generator heats water in three steps. The economiser warms the feedwater to a few kelvin "
+    body: "A steam generator heats water in three steps. The economizer warms the feedwater to a few kelvin "
       + "below boiling. The evaporator section boils it at the drum pressure. The superheater heats the dry "
       + "steam above its {@saturation|saturation temperature}. Each step is computed to one outlet "
-      + "condition: an approach to saturation, saturated vapour and a steam temperature. Its duty is the "
+      + "condition: an approach to saturation, saturated vapor and a steam temperature. Its duty is the "
       + "result, split into a latent and a sensible part. The gas gives up heat in the order superheater, "
-      + "evaporator, economiser. The duty of the evaporator section is larger than its {@latent-heat|latent "
-      + "heat}. The economiser stops a few kelvin below boiling, so the evaporator section also heats the "
+      + "evaporator, economizer. The duty of the evaporator section is larger than its {@latent-heat|latent "
+      + "heat}. The economizer stops a few kelvin below boiling, so the evaporator section also heats the "
       + "water over those last kelvin.",
     formula: String.raw`\dot Q_k = \dot n\,(h_{k,\mathrm{out}} - h_{k,\mathrm{in}}), \qquad \dot Q_\mathrm{ev} = \dot Q_\mathrm{lat} + \dot Q_\mathrm{sens}`,
     where: [
-      { sym: "\\dot Q_k", means: "Duty of water section k (economiser, evaporator, superheater).", unit: "kW" },
+      { sym: "\\dot Q_k", means: "Duty of water section k (economizer, evaporator, superheater).", unit: "kW" },
       { sym: "\\dot n", means: "Molar flow of the water through the sections, the same in all three.", unit: "kmol/s" },
       { sym: "h_{k,\\mathrm{out}}, h_{k,\\mathrm{in}}", means: "Molar enthalpy of the water leaving and entering section k, from the steam tables.", unit: "J/mol" },
       { sym: "\\dot Q_\\mathrm{ev}", means: "Duty of the evaporator section.", unit: "kW" },
@@ -101,23 +101,23 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       { sym: "T_\\mathrm{sat}", means: "Saturation temperature of the water at the drum pressure.", unit: "K" },
     ],
     note: "The smallest gap between the gas and the water, where boiling starts, is called the pinch point of "
-      + "a heat-recovery boiler. The gap between the water leaving the economiser and the saturation "
+      + "a heat-recovery boiler. The gap between the water leaving the economizer and the saturation "
       + "temperature is called the approach.",
   },
   {
     n: 4,
     title: "A diagram the engine calls wrong",
-    body: "Lower the gas flow far enough and the gas leaves the economiser colder than the water that enters "
+    body: "Lower the gas flow far enough and the gas leaves the economizer colder than the water that enters "
       + "it. Heat would then have to cross from a cold gas to warmer water, which the second law forbids. "
-      + "Mass, elements and energy still balance, but the second law is violated at the economiser. This "
+      + "Mass, elements and energy still balance, but the second law is violated at the economizer. This "
       + "result is kept as an example of what the energy balance does not catch. The controls stop at the "
       + "lowest gas flow that keeps the stack at or above the feedwater temperature. A second check: at the "
       + "feedwater temperature of the steam cycle case, the three water duties add up to the duty of that "
       + "case's single boiler.",
     formula: String.raw`T_\mathrm{stack} \ge T_\mathrm{fw}`,
     where: [
-      { sym: "T_\\mathrm{stack}", means: "Temperature of the gas leaving the economiser, from the energy balance.", unit: "K" },
-      { sym: "T_\\mathrm{fw}", means: "Temperature of the feedwater entering the economiser, an input of the case.", unit: "K" },
+      { sym: "T_\\mathrm{stack}", means: "Temperature of the gas leaving the economizer, from the energy balance.", unit: "K" },
+      { sym: "T_\\mathrm{fw}", means: "Temperature of the feedwater entering the economizer, an input of the case.", unit: "K" },
     ],
     note: "This is a necessary condition for a boiler, not a rating. Choupo also reports the violation of the "
       + "second law at the gas and water connection.",
@@ -154,7 +154,7 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
     title: "Warmer cooling water",
     body: "The coolant temperature is varied over a set of computed runs. With warmer water the temperature "
       + "difference shrinks, the duty falls and part of the steam leaves uncondensed. The table shows the "
-      + "share condensed, the vapour fraction left and the controlling resistance at each temperature. In a "
+      + "share condensed, the vapor fraction left and the controlling resistance at each temperature. In a "
       + "plant the condenser pressure would rise as the water warmed. Here the pressure is fixed and the "
       + "coolant has one temperature and no flow, so that feedback is left out. With colder water than the "
       + "base case the tubes could remove more heat than the steam holds. The calculation then stops with a "
@@ -217,7 +217,7 @@ export const STEAM_EQUIPMENT_STEPS: readonly LessonStep[] = [
       { id: "deaerator", name: "Deaerator", terms: ["deaerator", "deaeration"] },
     ],
     body: "Oxygen dissolved in hot feedwater attacks the steel of the boiler and pipes. A deaerator removes it "
-      + "by heating the water to its saturation temperature at the operating pressure. The water vapour then "
+      + "by heating the water to its saturation temperature at the operating pressure. The water vapor then "
       + "crowds the gases out of the gas phase. Here the deaerator is one equilibrium contact: feedwater and "
       + "saturated steam are mixed, and a flash at the same pressure and with no heat added splits the "
       + "mixture into deaerated water and a vent. The gases are dilute in water and follow Henry's law, so "
@@ -288,8 +288,8 @@ export const STEAM_EQUIPMENT_LIMITS: readonly { id: string; title: string; body:
   },
   {
     id: "drum-workaround",
-    title: "The economiser stops short of boiling",
-    body: "The economiser stops a few kelvin below saturation, and the evaporator section does that last "
+    title: "The economizer stops short of boiling",
+    body: "The economizer stops a few kelvin below saturation, and the evaporator section does that last "
       + "heating. A real design chooses this approach, but here it does not stand for a design choice. A drum with blowdown is outside this chapter.",
   },
   {
@@ -363,6 +363,6 @@ export const STEAM_EQUIPMENT_LIMITS: readonly { id: string; title: string; body:
     id: "pinch-name",
     title: "Pinch point and approach",
     body: "The pinch point is the smallest gap between the gas and the water, where boiling starts. The "
-      + "approach is the gap between the water leaving the economiser and the saturation temperature.",
+      + "approach is the gap between the water leaving the economizer and the saturation temperature.",
   },
 ];

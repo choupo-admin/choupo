@@ -621,7 +621,7 @@ export function FanFigure(): JSX.Element {
           <Button key={m} size="xs" variant={m === n ? "filled" : "light"} onClick={() => setN(m)}>{m} unknowns</Button>))}
       </Group>
       <KnobSlider value={c} onChange={setC}
-        knob={knob("c", `coupling c = ${f3(c)}`, 0, 3, 0.02, "how strongly neighbouring unknowns pull on each other")} />
+        knob={knob("c", `coupling c = ${f3(c)}`, 0, 3, 0.02, "how strongly neighboring unknowns pull on each other")} />
       <svg viewBox={`0 0 ${Math.max(n, 3) * 70} 90`} width="100%" style={{ maxWidth: 470 }}
         role="img" aria-label="One parabola per principal axis of the perturbed table"
         fontFamily="monospace" fontSize={11} fill={INK}>

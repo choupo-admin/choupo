@@ -17,7 +17,7 @@
   (KKT)" of the `optimizers` chapter (BACKLOG C1012, slice S1).
 
   Every number drawn here is read through optimizersKktFacts.ts: native SQP
-  runs of scratch copies of optim04 (origin: engine), and sums, quotients and
+  runs of copies of optim04 (origin: engine), and sums, quotients and
   means of them (origin: page).  Step 29's last box is a NAMED SLOT: the
   gradients and the bound multipliers wait for the engine.  A run that stopped
   is drawn as stopped, with no objective.
@@ -40,7 +40,7 @@ const SLOT = { border: "1px dashed var(--mantine-color-default-border)", borderR
 /** The engine build whose native runs the generator recorded (the tree the table was written from). */
 export const KKT_RECORD_COMMIT = "57616c0255";
 const recorded: EngineRun = { mode: "recorded", case: "steady/optimisation/" + T.case, commit: KKT_RECORD_COMMIT };
-const FROM = `native runs of scratch copies of ${KKT_CASE}, parsed by ${KKT_GENERATOR} from what the engine prints`;
+const FROM = `native runs of copies of ${KKT_CASE}, parsed by ${KKT_GENERATOR} from what the engine prints`;
 
 function Frame({ id, title, children }: { id: string; title: string; children: React.ReactNode }): JSX.Element {
   return (
@@ -79,7 +79,7 @@ export function KktCertificateCard(): JSX.Element {
         </Table>
       </Box>
       <Text size="sm" c="dimmed">
-        Status as printed: {run.status}, {run.reason}; {run.iterations} iterations, {run.simulatorRuns} simulator runs.  Objective (the recovery, maximised) {f6(run.objective)}.
+        Status as printed: {run.status}, {run.reason}; {run.iterations} iterations, {run.simulatorRuns} simulator runs.  Objective (the recovery, maximized) {f6(run.objective)}.
       </Text>
     </Frame>
   );

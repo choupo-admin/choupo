@@ -60,7 +60,7 @@ export const EQUATIONS_STEPS: readonly LessonStep[] = [
     body: "A residual is the amount by which an equation fails to hold at a trial value of the unknowns.  Every "
       + "equation is rewritten with its right-hand side moved to the left, \\(F(x) = 0\\), so that the residual \\(F\\) is "
       + "a function of the unknown \\(x\\) that vanishes at the answer \\(x^\\ast\\).  The bubble temperature of a liquid "
-      + "of fixed composition at fixed pressure is one such answer: the sum of the vapour mole fractions the liquid "
+      + "of fixed composition at fixed pressure is one such answer: the sum of the vapor mole fractions the liquid "
       + "would make, less one, is the residual of the temperature, and the temperature at which it is zero is the "
       + "{@bubble-point|bubble point}.  With several unknowns the residual is a vector, one component per equation, and its size is "
       + "reported as a norm.  A residual is a quantity with the units of its equation, or a dimensionless "
@@ -141,7 +141,7 @@ export const EQUATIONS_STEPS: readonly LessonStep[] = [
       toolLabel: "How a run's log is read",
       stepTitle: "Newton trace of a unit",
       body: "The log of a run carries these tables; the chapter on the run log explains how each kind of line is "
-        + "recognised and what the verdict lines say.",
+        + "recognized and what the verdict lines say.",
     },
   },
   {
@@ -203,7 +203,7 @@ export const EQUATIONS_STEPS: readonly LessonStep[] = [
       + "model or settle at another root from a start far away; a fixed-point iteration converges only where the map "
       + "contracts, that is where the magnitude of the slope of \\(G\\) is below one, which the chapter on "
       + "relaxation measures on a recycle loop.  Good initial estimates come "
-      + "from a simpler model of the same system, from the solution of a neighbouring case, or from the last "
+      + "from a simpler model of the same system, from the solution of a neighboring case, or from the last "
       + "converged state of a sequence of runs.  The page shows what the engine reports when an iteration stops "
       + "short of its tolerance, on a live copy of the recycle case whose iteration limit is one: the loop runs one "
       + "pass, the tolerance is unmet, and the engine reports a run that did not converge instead of a result.  "
@@ -246,7 +246,7 @@ export const EQUATIONS_STEPS: readonly LessonStep[] = [
       tool: "least-squares",
       toolLabel: "Least squares",
       stepTitle: "Sum of squared residuals",
-      body: "The chapter on least squares takes the residuals of a model against data as the quantity to be minimised, "
+      body: "The chapter on least squares takes the residuals of a model against data as the quantity to be minimized, "
         + "and reads them against the scatter of the data.",
     },
   },
@@ -278,7 +278,7 @@ export const EQUATIONS_VARIANTS: readonly EquationsVariant[] = [
     changes: "A loop of units needs one stream declared as the tear, and the choice sets the number of unknowns.",
     chapters: ["tear-streams"], where: "" },
   { id: "linear", variant: "The linear system inside every Newton step",
-    changes: "The Jacobian system is solved by factorisation; its conditioning decides how far the step can be trusted.",
+    changes: "The Jacobian system is solved by factorization; its conditioning decides how far the step can be trusted.",
     chapters: ["linear-algebra-without-pain"], where: "" },
   { id: "log", variant: "Reading the tables of a run",
     changes: "Every table of this chapter is a kind of line of the log, with a marker and a verdict.",
@@ -354,7 +354,7 @@ export const EQUATIONS_PROBLEMS: readonly EquationsProblem[] = [
   },
   {
     n: 3, title: "A model against a measurement, and a tolerance",
-    statement: `A measured vapour pressure of ${P.meas.Pmeas} kPa carries an uncertainty of ${P.meas.u} kPa.  A model gives `
+    statement: `A measured vapor pressure of ${P.meas.Pmeas} kPa carries an uncertainty of ${P.meas.u} kPa.  A model gives `
       + `${P.meas.Pmodel} kPa at the measured temperature, and its slope is ${P.meas.slope} kPa/K.  Calculate the difference in units of the `
       + "uncertainty, the temperature error that corresponds to the uncertainty of the pressure, and compare the "
       + `tolerance of ${P.meas.tolT} K asked of the iteration with it.`,

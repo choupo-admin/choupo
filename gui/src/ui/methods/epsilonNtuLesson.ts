@@ -131,7 +131,7 @@ export const ENTU_STEPS: readonly LessonStep[] = [
       + "not change, either because its flow is very large or because it condenses or boils at "
       + "constant temperature.  The engine forms \\(C\\) on a molar basis: the molar flow of the "
       + "stream times the mole-fraction average of the component heat capacities, read from the "
-      + "liquid heat-capacity records when the inlet vapour fraction is below 0.5 and from the "
+      + "liquid heat-capacity records when the inlet vapor fraction is below 0.5 and from the "
       + "ideal-gas records otherwise.  Each heat capacity is evaluated at the arithmetic mean of "
       + "the stream's inlet and outlet temperatures: a first pass at the inlet temperature gives "
       + "provisional outlets, and a second pass at the resulting mean temperatures gives the values "
@@ -157,7 +157,7 @@ C_r &= \frac{C_\mathrm{min}}{C_\mathrm{max}} \qquad 0 < C_r \le 1
     note: "Textbook form: \\(C = \\dot m\\,c_p\\) with the mass flow and the specific heat "
       + "capacity; the product is the same.  Two differences are particular to the engine.  "
       + "(1) The heat capacity is that of the inlet phase and carries no latent term and, for a "
-      + "vapour, no pressure dependence (the ideal-gas value), so \\(C\\) describes a sensible "
+      + "vapor, no pressure dependence (the ideal-gas value), so \\(C\\) describes a sensible "
       + "duty only.  (2) A component that is present in a stream without a heat-capacity record "
       + "for that phase stops the run with a message naming it; it is not counted as zero.",
   },
@@ -267,7 +267,7 @@ C_r = 0 \text{, any arrangement} & \varepsilon = 1 - \exp(-\mathrm{NTU})
       + "molar enthalpy of each outlet, evaluated with the thermodynamic package of the case at "
       + "the stream's pressure and composition, equals the inlet enthalpy less (hot) or plus "
       + "(cold) the duty per mole.  The temperature is found by bisection, with a phase "
-      + "equilibrium calculation at each trial temperature, so the outlet vapour fraction is a "
+      + "equilibrium calculation at each trial temperature, so the outlet vapor fraction is a "
       + "result.  The enthalpy balance of the unit therefore closes with the same enthalpy "
       + "function as every other balance of the flowsheet.  Flow, composition and pressure pass "
       + "through unchanged.  The outlets are then tested against the second law at the "
@@ -290,7 +290,7 @@ C_r = 0 \text{, any arrangement} & \varepsilon = 1 - \exp(-\mathrm{NTU})
     note: "The two lines give the same temperatures when the enthalpy of the package is the "
       + "integral of the heat capacity used to form \\(C\\).  They differ when the heat capacity "
       + "varies between inlet and outlet, when the package applies a pressure correction to a "
-      + "vapour, and when a stream crosses its {@saturation|saturation line}.  In the last case the duty is "
+      + "vapor, and when a stream crosses its {@saturation|saturation line}.  In the last case the duty is "
       + "still the sensible one of the inlet phase: it is not the duty of a condenser or of an "
       + "evaporator, and the run announces it, naming the side and the two phases.",
   },
@@ -416,7 +416,7 @@ F &= \frac{\mathrm{NTU}_\mathrm{cc}(\varepsilon, C_r)}{\mathrm{NTU}}, \qquad \ma
       + "plus the duty exchanged up to that node, so the energy balance closes segment by "
       + "segment and the end nodes are the published inlets and outlets.  The position "
       + "coordinate is the cumulative conductance: each segment takes \\(U\\,\\mathrm{d}A\\) equal to "
-      + "its duty divided by its own log-mean difference, and the sum is normalised to 1.  The "
+      + "its duty divided by its own log-mean difference, and the sum is normalized to 1.  The "
       + "run reports the sum as UA_segments, to compare with the declared \\(UA\\), and the "
       + "smallest difference between the streams over the nodes as dT_min_segments; the latter "
       + "can be smaller than both end differences, for instance when a stream changes phase "
@@ -433,13 +433,13 @@ export const ENTU_LIMITS: readonly { id: string; title: string; body: string }[]
     id: "sensible-only",
     title: "Sensible duty",
     body: "The exchanger's duty comes from sensible capacity rates: each "
-      + "stream's c_p is read from the phase its vapour fraction declares "
+      + "stream's c_p is read from the phase its vapor fraction declares "
       + "(liquid below 0.5, ideal gas above), and flow, composition and "
       + "pressure pass through unchanged. A condensing or boiling stream, "
       + "the physical C_r = 0, is not something this unit solves in its "
       + "ε-NTU. The outlet state is found afterwards from the enthalpy, so a "
       + "stream may leave partly boiled (a pure one at its saturation "
-      + "temperature, its vapour fraction carried as a pin), but the duty "
+      + "temperature, its vapor fraction carried as a pin), but the duty "
       + "that boiled it came from a sensible c_p, so such a duty is not the "
       + "duty of a condenser or an evaporator, and the engine says so: when "
       + "either outlet leaves in a different phase from its inlet, the run "

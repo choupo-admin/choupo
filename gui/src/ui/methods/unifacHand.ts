@@ -193,7 +193,7 @@ export function handUnifac(
 
 // ---- the scratch case -------------------------------------------------------
 
-/** The bundled case the scratch copy is made from (its thermo package and
+/** The bundled case the copy is made from (its thermo package and
  *  manifest; its own propsDict is replaced). */
 export const UNIFAC_HOST = "props/compare/compare_vle_etoh_water";
 export const UNIFAC_SCAN_CSV = "gamma_unifac.csv";

@@ -96,7 +96,7 @@ export const EP_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Unknowns of the element-potential method",
-    body: "For a closed ideal-gas mixture at fixed \\(T\\) and \\(P\\) the equilibrium composition minimises the {@gibbs-energy|Gibbs "
+    body: "For a closed ideal-gas mixture at fixed \\(T\\) and \\(P\\) the equilibrium composition minimizes the {@gibbs-energy|Gibbs "
       + "energy} under the {@element-balance|atom balances} (White, Johnson and Dantzig 1958).  Attaching one {@lagrange-multiplier|Lagrange multiplier} "
       + "to each element balance turns the condition on every species into a statement about the multipliers, and "
       + "that statement can be solved for the amount of the species.  The engine therefore moves the multipliers "
@@ -176,7 +176,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "does near its root.  The column ln N of the table does not change, because CO + H₂O → CO₂ + H₂ "
       + "neither makes nor destroys moles.  No amount can become negative at any iterate: the Newton moves "
       + "\\(\\pi\\) and \\(\\ln N\\), and every \\(n_i\\) is the exponential of a real number.  The price is at the "
-      + "other end: a species the thermodynamics disfavours is not zero but small (at 700 K the ammonia of the "
+      + "other end: a species the thermodynamics disfavors is not zero but small (at 700 K the ammonia of the "
       + `outlet in Example 6 has \\(\\ln n = ${Q.ammoniaReseedLnnNH3}\\) with n in mol/s).`,
     derivation: [
       { step: "The derivatives of the amounts follow from their closed form.",
@@ -246,7 +246,7 @@ export const EP_STEPS: readonly LessonStep[] = [
     body: "Neither a liquid nor a solid makes the Newton larger.  The engine solves the gas alone, tests whether a "
       + "new phase would lower \\(G\\), and only then searches for the amount that forms, by a one-dimensional "
       + "bisection each step of which is a complete gas Newton.  For a liquid the test compares \\(y_iP\\) with "
-      + "\\(P^{sat}_i\\) for every species with a {@vapour-pressure|vapour pressure}; the engine fixes the liquid amount \\(L\\), solves the "
+      + "\\(P^{sat}_i\\) for every species with a {@vapour-pressure|vapor pressure}; the engine fixes the liquid amount \\(L\\), solves the "
       + "gas on the atoms that remain, and bisects \\(L\\) until the gas is exactly saturated (Example 4).  For a solid "
       + "the pure phase has activity one and no mole fraction, so the test is the activity that the gas "
       + "potentials imply, and the bisection runs on the deposited amount between zero and the point at which "
@@ -265,7 +265,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       { sym: "\\mathrm{d}n", means: "the amount of the solid moved from the gas atoms to the solid phase", unit: "mol" },
       { sym: "\\mathrm{d}G", means: "the change of the Gibbs energy for that move", unit: "J" },
       { sym: "y_c", means: "the gas mole fraction of the one condensing species" },
-      { sym: "P^\\mathrm{sat}_c", means: "its vapour pressure at T, from its own record", unit: "Pa" },
+      { sym: "P^\\mathrm{sat}_c", means: "its vapor pressure at T, from its own record", unit: "Pa" },
       { sym: "a_s", means: "the activity of the pure solid s that the gas implies: above one, depositing s lowers G" },
       { sym: "A_{ks}", means: "the atoms of element k in the solid s (for graphite, one carbon)",
         unit: "atoms per formula unit" },
@@ -324,7 +324,7 @@ export const EP_LIMITS: readonly LessonLimit[] = [
     body: "The method adds a liquid of one pure condensable.  With two species supersaturated at once, or a second "
       + "one left supersaturated after the first has condensed, the gas it returns is not the equilibrium: the "
       + "method marks it and the reactor stops the run, naming each species with its y·P and Psat and pointing at "
-      + "directMin, which carries a multi-component liquid by minimising G directly.  reactiveFlash also carries "
+      + "directMin, which carries a multi-component liquid by minimizing G directly.  reactiveFlash also carries "
       + "several condensables, but chooses them on the gas-only answer, so it stops the same way when a species "
       + "saturates only after the others condense.  Two pure solids supersaturated at once stop the run by "
       + "name too.",
@@ -404,7 +404,7 @@ export const EP_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "new-phase", steps: [4],
-    q: `On the gas-only answer of the cooled shift reactor at 350 K, y_water P = ${Q.liquidYP} Pa and the vapour pressure `
+    q: `On the gas-only answer of the cooled shift reactor at 350 K, y_water P = ${Q.liquidYP} Pa and the vapor pressure `
       + `of water is ${Q.liquidPsat} Pa.  What does the engine do?`,
     options: [
       "Nothing: y P above Psat is a gas",

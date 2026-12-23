@@ -1,0 +1,483 @@
+{
+ "_comment": "Written by bin/curate/c1033_separation_runs.py (C1033): native runs of the solids cases thickener01, centrifuge01, centrifuge02 and hydrocyclone01 and of scratch copies of the first three; --check does it again.",
+ "thickener01": {
+  "kpis": {
+   "areaTalmageFitch_m2": 846.93878,
+   "areaCoeClevenger_m2": 1102.2556,
+   "coeClevenger_C_kg_m3": 533.02961,
+   "coeClevenger_v_m_s": 4.0598291e-06,
+   "underflowLine_Hu_m": 0.12857143,
+   "tu_s": 7622.449,
+   "tangentUsed": 1,
+   "compressionTime_s": 6300,
+   "compression_C_kg_m3": 357.02479,
+   "compression_H_m": 0.15,
+   "compression_v_m_s": 1.6203704e-05,
+   "tangentIntercept_Hi_m": 0.25208333,
+   "testC0_kg_m3": 250,
+   "testH0_m": 0.36,
+   "underflowConcentration_kg_m3": 700,
+   "solidsMassFlow_kg_s": 10.0,
+   "liquidMassFlow_kg_s": 36.197402,
+   "underflowLiquid_kg_s": 10.564395,
+   "overflowLiquid_kg_s": 25.633007,
+   "anchor_TFequalsCC_dev": 0
+  },
+  "columns": {
+   "t_s": [
+    0,
+    1800,
+    3600,
+    6300,
+    10800,
+    18000,
+    43200,
+    72000
+   ],
+   "H_m": [
+    0.36,
+    0.285,
+    0.211,
+    0.15,
+    0.125,
+    0.113,
+    0.102,
+    0.09
+   ],
+   "kynch_v_m_s": [
+    4.1944444e-05,
+    4.1388889e-05,
+    3.3703704e-05,
+    1.6203704e-05,
+    4.0598291e-06,
+    1.3932981e-06,
+    4.2724868e-07,
+    4.0608466e-07
+   ],
+   "kynch_Hi_m": [
+    0.36,
+    0.3595,
+    0.33233333,
+    0.25208333,
+    0.16884615,
+    0.13807937,
+    0.12045714,
+    0.1192381
+   ],
+   "kynch_C_kg_m3": [
+    250,
+    250.34771,
+    270.81244,
+    357.02479,
+    533.02961,
+    651.79906,
+    747.1537,
+    754.79233
+   ],
+   "coeClevengerArea_m2": [
+    613.05582,
+    619.94247,
+    671.74254,
+    846.93878,
+    1102.2556,
+    758.22785,
+    0,
+    0
+   ]
+  }
+ },
+ "underflowSweep": [
+  {
+   "underflowConcentration_kg_m3": 620.0,
+   "areaTalmageFitch_m2": 733.17972,
+   "areaCoeClevenger_m2": 733.17972,
+   "coeClevenger_C_kg_m3": 357.02479,
+   "coeClevenger_v_m_s": 1.6203704e-05,
+   "underflowLine_Hu_m": 0.14516129,
+   "tu_s": 6598.6175,
+   "tangentUsed": 1
+  },
+  {
+   "underflowConcentration_kg_m3": 650.0,
+   "areaTalmageFitch_m2": 779.12088,
+   "areaCoeClevenger_m2": 831.57895,
+   "coeClevenger_C_kg_m3": 533.02961,
+   "coeClevenger_v_m_s": 4.0598291e-06,
+   "underflowLine_Hu_m": 0.13846154,
+   "tu_s": 7012.0879,
+   "tangentUsed": 1
+  },
+  {
+   "underflowConcentration_kg_m3": 700.0,
+   "areaTalmageFitch_m2": 846.93878,
+   "areaCoeClevenger_m2": 1102.2556,
+   "coeClevenger_C_kg_m3": 533.02961,
+   "coeClevenger_v_m_s": 4.0598291e-06,
+   "underflowLine_Hu_m": 0.12857143,
+   "tu_s": 7622.449,
+   "tangentUsed": 1
+  },
+  {
+   "underflowConcentration_kg_m3": 750.0,
+   "areaTalmageFitch_m2": 905.71429,
+   "areaCoeClevenger_m2": 1441.7722,
+   "coeClevenger_C_kg_m3": 651.79906,
+   "coeClevenger_v_m_s": 1.3932981e-06,
+   "underflowLine_Hu_m": 0.12,
+   "tu_s": 8151.4286,
+   "tangentUsed": 1
+  },
+  {
+   "underflowConcentration_kg_m3": 800.0,
+   "areaTalmageFitch_m2": 957.14286,
+   "areaCoeClevenger_m2": 2069.3498,
+   "coeClevenger_C_kg_m3": 747.1537,
+   "coeClevenger_v_m_s": 4.2724868e-07,
+   "underflowLine_Hu_m": 0.1125,
+   "tu_s": 8614.2857,
+   "tangentUsed": 1
+  },
+  {
+   "underflowConcentration_kg_m3": 850.0,
+   "areaTalmageFitch_m2": 1002.521,
+   "areaCoeClevenger_m2": 3790.3478,
+   "coeClevenger_C_kg_m3": 747.1537,
+   "coeClevenger_v_m_s": 4.2724868e-07,
+   "underflowLine_Hu_m": 0.10588235,
+   "tu_s": 9022.6891,
+   "tangentUsed": 1
+  },
+  {
+   "underflowConcentration_kg_m3": 900.0,
+   "areaTalmageFitch_m2": 1042.8571,
+   "areaCoeClevenger_m2": 5320.1238,
+   "coeClevenger_C_kg_m3": 747.1537,
+   "coeClevenger_v_m_s": 4.2724868e-07,
+   "underflowLine_Hu_m": 0.1,
+   "tu_s": 9385.7143,
+   "tangentUsed": 1
+  }
+ ],
+ "centrifuge01": {
+  "geometry": {
+   "bowlRadius": 0.02225,
+   "liquidRadius": 0.00716,
+   "bowlLength": 0.197,
+   "speed": 23000.0
+  },
+  "kpis": {
+   "cutSize_d50_um": 0.63270997,
+   "sigma_m2": 273.24945,
+   "Re_cut": 9.6019821e-08,
+   "vWall_cut_m_s": 1.8946268e-05,
+   "gForce_wall": 13162.011,
+   "omega_rad_s": 2408.5544,
+   "feed_m3_s": 7.8666663e-07,
+   "mu_liquid_Pa_s": 0.1,
+   "rho_liquid": 801.00003,
+   "rho_solid": 1461,
+   "solidsTo_sediment": 0.51592133,
+   "solidsVolumeFraction_feed": 0.001,
+   "bowlVolume_m3": 0.00027466313,
+   "residenceTime_s": 349.14806,
+   "cutSizeHalfLayer_Dpc_um": 0.74676539,
+   "gradeEfficiency_at_Dpc": 0.6282727,
+   "sigmaHalfLayer_m2": 196.15541
+  },
+  "columns": {
+   "x_um": [
+    0.14865089,
+    0.21022411,
+    0.29730178,
+    0.42044821,
+    0.59460356,
+    0.84089642,
+    1.1892071,
+    1.6817928,
+    2.3784142,
+    3.3635857
+   ],
+   "feed_massFrac": [
+    0.098631709,
+    0.061626807,
+    0.094290204,
+    0.13531581,
+    0.17450116,
+    0.18842277,
+    0.1518753,
+    0.076135667,
+    0.017903744,
+    0.0012968225
+   ],
+   "partition_actual": [
+    0.036018625,
+    0.070874254,
+    0.13724551,
+    0.25760527,
+    0.45572194,
+    0.72526771,
+    0.97899283,
+    1,
+    1,
+    1
+   ],
+   "partition_corrected": [
+    0.036018625,
+    0.070874254,
+    0.13724551,
+    0.25760527,
+    0.45572194,
+    0.72526771,
+    0.97899283,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "speedSweep": [
+  {
+   "speed_rpm": 11500.0,
+   "cutSize_d50_um": 1.2654199,
+   "gForce_wall": 3290.5027,
+   "sigma_m2": 68.312363,
+   "solidsTo_sediment": 0.23074899
+  },
+  {
+   "speed_rpm": 46000.0,
+   "cutSize_d50_um": 0.31635498,
+   "gForce_wall": 52648.044,
+   "sigma_m2": 1092.9978,
+   "solidsTo_sediment": 0.77699215
+  }
+ ],
+ "centrifuge02": {
+  "geometry": {
+   "discSpaces": 100.0,
+   "outerRadius": 0.1,
+   "innerRadius": 0.04,
+   "discHalfAngle": 40.0,
+   "speed": 6000.0
+  },
+  "kpis": {
+   "cutSize_d50_um": 0.37542578,
+   "sigma_m2": 9405.0258,
+   "Re_cut": 0.00025030455,
+   "vWall_cut_m_s": 0.00059505173,
+   "gForce_wall": 4025.6782,
+   "omega_rad_s": 628.31853,
+   "feed_m3_s": 0.0027803896,
+   "mu_liquid_Pa_s": 0.0008898688,
+   "rho_liquid": 997.04764,
+   "rho_solid": 2710,
+   "solidsTo_sediment": 0.80548673,
+   "solidsVolumeFraction_feed": 0.0049952164
+  },
+  "columns": {
+   "x_um": [
+    0.14865089,
+    0.21022411,
+    0.29730178,
+    0.42044821,
+    0.59460356,
+    0.84089642,
+    1.1892071,
+    1.6817928,
+    2.3784142,
+    3.3635857
+   ],
+   "feed_massFrac": [
+    0.071601132,
+    0.04587406,
+    0.072096572,
+    0.10821753,
+    0.15041199,
+    0.18390765,
+    0.18184505,
+    0.1269384,
+    0.050514525,
+    0.0085930903
+   ],
+   "partition_actual": [
+    0.078389313,
+    0.15677863,
+    0.31355725,
+    0.6271145,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "partition_corrected": [
+    0.078389313,
+    0.15677863,
+    0.31355725,
+    0.6271145,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "flowSweep": {
+  "discStack": [
+   {
+    "feed_m3_s": 0.00027803896,
+    "cutSize_d50_um": 0.11872006,
+    "sigma_m2": 9405.0258,
+    "Re_cut": 7.9153248e-06,
+    "solidsTo_sediment": 0.9845265
+   },
+   {
+    "feed_m3_s": 0.0027803896,
+    "cutSize_d50_um": 0.37542578,
+    "sigma_m2": 9405.0258,
+    "Re_cut": 0.00025030455,
+    "solidsTo_sediment": 0.80548673
+   },
+   {
+    "feed_m3_s": 0.027803896,
+    "cutSize_d50_um": 1.1872006,
+    "sigma_m2": 9405.0258,
+    "Re_cut": 0.0079153248,
+    "solidsTo_sediment": 0.35260132
+   }
+  ],
+  "tubularBowl": [
+   {
+    "feed_m3_s": 2.7803896e-06,
+    "cutSize_d50_um": 0.069650532,
+    "sigma_m2": 273.24945,
+    "Re_cut": 5.2258022e-06,
+    "solidsTo_sediment": 1
+   },
+   {
+    "feed_m3_s": 2.7803896e-05,
+    "cutSize_d50_um": 0.22025432,
+    "sigma_m2": 273.24945,
+    "Re_cut": 0.00016525438,
+    "solidsTo_sediment": 0.90265921
+   },
+   {
+    "feed_m3_s": 0.00027803896,
+    "cutSize_d50_um": 0.69650532,
+    "sigma_m2": 273.24945,
+    "Re_cut": 0.0052258022,
+    "solidsTo_sediment": 0.56758837
+   }
+  ]
+ },
+ "hydrocyclone01": {
+  "kpis": {
+   "d50_um": 176.01225,
+   "d50c_um": 278.54315,
+   "bypass": 0.39,
+   "solidsTo_underflow": 0.65568013,
+   "fluidTo_underflow": 0.39,
+   "feed_dilution": 0.57000001,
+   "underflow_dilution": 0.33903727,
+   "overflow_dilution": 1.0098168,
+   "feedSolids_vol_frac": 0.39761862,
+   "feedSolids_wt_pct": 63.694267,
+   "solidsMassFlow_kg_s": 27.777778,
+   "fluidMassFlow_kg_s": 15.833333,
+   "underflow_solids_kg_s": 18.213337,
+   "overflow_solids_kg_s": 9.5644408,
+   "rho_solid": 2650,
+   "rho_liquid": 997.04764,
+   "rho_pulp": 1654.2923,
+   "underflow_d50_um": 402.28364,
+   "overflow_d50_um": 69.385302
+  },
+  "columns": {
+   "x_um": [
+    62.226336,
+    88.001328,
+    124.45267,
+    176.00266,
+    248.90534,
+    352.00531,
+    497.81068,
+    704.01062,
+    995.62136,
+    1408.0212,
+    1991.2427
+   ],
+   "feed_massFrac": [
+    0.301,
+    0.046000008,
+    0.069999993,
+    0.082000007,
+    0.078999992,
+    0.092,
+    0.091999999,
+    0.071,
+    0.070999999,
+    0.048,
+    0.048
+   ],
+   "partition_actual": [
+    0.39,
+    0.412997,
+    0.443985,
+    0.499983,
+    0.608014,
+    0.875987,
+    0.875987,
+    1,
+    1,
+    1,
+    1
+   ],
+   "partition_corrected": [
+    0,
+    0.0377,
+    0.0885,
+    0.1803,
+    0.3574,
+    0.7967,
+    0.7967,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "measured": [
+   {
+    "sieve": "-74",
+    "toUnderflow_pct": 37.2
+   },
+   {
+    "sieve": "74-104",
+    "toUnderflow_pct": 41.3
+   },
+   {
+    "sieve": "104-147",
+    "toUnderflow_pct": 44.3
+   },
+   {
+    "sieve": "147-208",
+    "toUnderflow_pct": 50.0
+   },
+   {
+    "sieve": "208-295",
+    "toUnderflow_pct": 60.8
+   },
+   {
+    "sieve": "295-589",
+    "toUnderflow_pct": 88.6
+   },
+   {
+    "sieve": "+589",
+    "toUnderflow_pct": 100.0
+   }
+  ],
+  "printedSolidsToUnderflow": 0.652
+ }
+}

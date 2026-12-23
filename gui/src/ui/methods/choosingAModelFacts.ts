@@ -165,7 +165,7 @@ export const STATES = [
   { id: "ch4_300K_10bar", label: "methane gas, 300 K, 10 bar", fluid: "CH4", root: "v_molar" },
   { id: "ch4_195K_50bar", label: "methane, 195 K, 50 bar (dense, above T_c)", fluid: "CH4", root: "v_molar" },
   { id: "ch4_120K_10bar", label: "methane liquid, 120 K, 10 bar", fluid: "CH4", root: "v_molar_liq" },
-  { id: "water_450K_1bar", label: "water vapour, 450 K, 1 bar", fluid: "water", root: "v_molar" },
+  { id: "water_450K_1bar", label: "water vapor, 450 K, 1 bar", fluid: "water", root: "v_molar" },
   { id: "water_298K_1bar", label: "water liquid, 298.15 K, 1 bar", fluid: "water", root: "v_molar_liq" },
   { id: "water_600K_150bar", label: "water liquid, 600 K, 150 bar", fluid: "water", root: "v_molar_liq" },
   { id: "water_650K_230bar", label: "water, 650 K, 230 bar", fluid: "water", root: "v_molar" },
@@ -228,7 +228,7 @@ export function stepRows(n: number): Row[] {
       pg("NRTL pair records as a share of the possible pairs", pairShare(PR.NRTL ?? 0), "%", "NRTL records over possible pairs"),
     ];
     case 3: return [
-      ...AAD_ROWS.flatMap((r) => [eng(`${r.label}: bubble temperature, ${r.askedText}`, r.dT, "K", v), eng(`${r.label}: vapour mole fraction of ethanol`, r.dY, "mol/mol", v)]),
+      ...AAD_ROWS.flatMap((r) => [eng(`${r.label}: bubble temperature, ${r.askedText}`, r.dT, "K", v), eng(`${r.label}: vapor mole fraction of ethanol`, r.dY, "mol/mol", v)]),
       eng("COSMO-SAC: bubble temperature, no pair parameter, ITS OWN eleven points", COSMO_AAD_K, "K", c3),
     ];
     case 4: return [
@@ -276,7 +276,7 @@ export function stepRows(n: number): Row[] {
       pg("water 650 K 230 bar: roots of SRK", rootCount("water_650K_230bar", "srk"), "-", "eosLadder01"),
       pg("water 650 K 230 bar: roots of Peng-Robinson", rootCount("water_650K_230bar", "pr"), "-", "eosLadder01"),
       pg("water 650 K 230 bar: roots of PC-SAFT", rootCount("water_650K_230bar", "pcsaft"), "-", "eosLadder01"),
-      eng("water 650 K 230 bar: PC-SAFT vapour-like root", volume("water_650K_230bar", "pcsaft", "v_molar"), "m3/mol", "eosLadder01"),
+      eng("water 650 K 230 bar: PC-SAFT vapor-like root", volume("water_650K_230bar", "pcsaft", "v_molar"), "m3/mol", "eosLadder01"),
       eng("water 650 K 230 bar: PC-SAFT liquid-like root", volume("water_650K_230bar", "pcsaft", "v_molar_liq"), "m3/mol", "eosLadder01"),
       pg("water 650 K 230 bar: the two PC-SAFT roots, ratio", rootSpread("water_650K_230bar", "pcsaft"), "-", "eosLadder01"),
       eng("water 650 K 230 bar: reference density", referenceDensity("water_650K_230bar"), "kg/m3", "eosLadder01"),

@@ -305,7 +305,7 @@ export const CC_STEPS: readonly LessonStep[] = [
       { sym: "m", means: "the path exponent of the section, a/η_p", unit: "-" },
       { sym: "T_{\\max}", means: "the discharge-temperature limit of the type, or the declared one", unit: "K" },
     ],
-    note: "Validity. The gas is treated as a vapour at every section and intercooler outlet: condensation between sections is not tested. The flowsheet's own "
+    note: "Validity. The gas is treated as a vapor at every section and intercooler outlet: condensation between sections is not tested. The flowsheet's own "
       + "compressor unit remains ONE adiabatic pass at the isentropic efficiency the case declares; the staged, intercooled machine exists in the design sheet "
       + "only, so the unit's power (`powerUnitSinglePass`, which the costing reads) and the staged shaft power (`powerShaft`) are different numbers by construction.",
   },
@@ -421,7 +421,7 @@ export const CC_STEPS: readonly LessonStep[] = [
       { sym: "\\eta_p", means: "the polytropic efficiency of the section (`stageN_etaPoly`)", unit: "-" },
     ],
     note: "The intercoolers are listed in the sheet with their duties; they are not placed as exchangers of the flowsheet. The sheet is an estimate to "
-      + "open an enquiry with, in the manner of the source; the maker's datasheet replaces it.",
+      + "open an inquiry with, in the manner of the source; the maker's datasheet replaces it.",
   },
 ];
 
@@ -533,7 +533,7 @@ export const CC_QUIZ: readonly QuizQuestion[] = [
       "The pressure ratio divided by a fixed ratio per section",
     ],
     correct: 1,
-    feedback: "The engine takes the fewest sections, with equal ratios and the cooler drops, for which the hottest discharge is within the limit; it does not minimise the power.",
+    feedback: "The engine takes the fewest sections, with equal ratios and the cooler drops, for which the hottest discharge is within the limit; it does not minimize the power.",
     origins: ["page"],
   },
 ];

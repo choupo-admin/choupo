@@ -89,7 +89,7 @@ export const EM_STEPS: readonly LessonStep[] = [
         eq: String.raw`I = \tfrac{1}{2}\sum_i m_i z_i^2` },
       { step: "Around a central ion of charge z_i e_0, the Poisson "
           + "equation for the mean potential, with the other ions "
-          + "Boltzmann-distributed and the exponential linearised, gives a "
+          + "Boltzmann-distributed and the exponential linearized, gives a "
           + "screened potential. The inverse Debye length is proportional "
           + "to the square root of the ionic strength:",
         eq: String.raw`\psi_i(r) = \frac{z_i e_0}{4\pi\varepsilon\, r}\exp(-\kappa r), \qquad \kappa^2 = \frac{2 N_A \rho_w e_0^2}{\varepsilon\, k_B T}\, I` },
@@ -121,7 +121,7 @@ export const EM_STEPS: readonly LessonStep[] = [
       { sym: "z_i", means: "charge number of ion i (+1 for Na+, -2 for SO4 2-)" },
       { sym: "i", means: "which ion" },
       { sym: "\\psi_i", means: "mean electric potential at distance r from the central ion i", unit: "V" },
-      { sym: "r", means: "distance from the centre of the central ion", unit: "m" },
+      { sym: "r", means: "distance from the center of the central ion", unit: "m" },
       { sym: "e_0", means: "elementary charge, 1.602177e-19 C", unit: "C" },
       { sym: "\\varepsilon", means: "permittivity of water, relative permittivity times the vacuum permittivity", unit: "F/m" },
       { sym: "\\kappa", means: "inverse Debye length: the reciprocal of the thickness of the ionic atmosphere", unit: "1/m" },
@@ -348,7 +348,7 @@ C^\gamma &= \tfrac{3}{2}C^\phi
     body: "Pitzer and eNRTL are as wide as their records: one file per "
       + "cation-anion pair. When a case asks for a pair that no record "
       + "holds, the engine stops and names the files it searched; it "
-      + "substitutes no neighbour and falls back to no other model. For "
+      + "substitutes no neighbor and falls back to no other model. For "
       + "MgSO\\(_4\\) the catalogue holds a Pitzer record and lacks an eNRTL "
       + "record, and a run of each model shows the answer of the first and "
       + "the refusal of the second. The record files are "
@@ -490,7 +490,7 @@ export const EM_QUIZ: readonly QuizQuestion[] = [
     id: "fitted-or-not", steps: [5],
     q: "A model agrees with a measured table within a small error. What decides whether the agreement shows predictive power?",
     options: [
-      "The colour of the curve",
+      "The color of the curve",
       "Whether the salt is a chloride",
       "Whether the model was fitted to that very table",
       "Nothing: a small error is proof",
@@ -531,7 +531,7 @@ export const EM_QUIZ: readonly QuizQuestion[] = [
     id: "no-pair", steps: [8],
     q: "A case asks for a salt pair for which no Pitzer or eNRTL record exists. What does the engine do?",
     options: [
-      "Substitutes a neighbouring salt",
+      "Substitutes a neighboring salt",
       "Falls back to Davies silently",
       "Sets the activity coefficient to one",
       "Stops and names the files it searched",

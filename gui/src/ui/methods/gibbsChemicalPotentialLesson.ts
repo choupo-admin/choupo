@@ -118,7 +118,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "chemical potentials weighted by the amounts that move.  A chemical potential is an intensive quantity "
       + "like a temperature: a component tends to move from where its chemical potential is higher to where it is "
       + "lower, as heat moves from higher to lower temperature, and the movement stops when the two are equal.  "
-      + "The engine's Gibbs reactor, which is read in Example 3, finds the composition of a reacting gas that minimises "
+      + "The engine's Gibbs reactor, which is read in Example 3, finds the composition of a reacting gas that minimizes "
       + "\\(G\\) and publishes one potential \\(\\lambda_e\\) for each chemical element \\(e\\); the chemical "
       + "potential of each species is then the sum over its atoms, the page's declared arithmetic on the "
       + "engine's numbers.  The datum of these numbers is the engine's element datum, so the potentials are "
@@ -138,7 +138,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       { sym: "n", means: "The set of all the amounts, held fixed in a derivative at constant composition.", unit: "mol" },
       { sym: "\\mu_i", means: "Chemical potential of component \\(i\\).", unit: "J/mol" },
       { sym: "n_i", means: "Amount of component \\(i\\).", unit: "mol" },
-      { sym: "\\lambda_e", means: "Element potential of element \\(e\\), the engine's result of the Gibbs minimisation.", unit: "J/mol" },
+      { sym: "\\lambda_e", means: "Element potential of element \\(e\\), the engine's result of the Gibbs minimization.", unit: "J/mol" },
       { sym: "a_{ie}", means: "Number of atoms of element \\(e\\) in one molecule of \\(i\\).", unit: "-" },
     ],
     note: "The chemical potential of a component depends on the temperature, the pressure and the composition of "
@@ -235,7 +235,7 @@ export const GIBBS_STEPS: readonly LessonStep[] = [
       + "chemical potentials weighted by the {@stoichiometric-coefficient|stoichiometric numbers} \\(\\nu_i\\) (negative for a reactant), "
       + "and its vanishing is the criterion of chemical equilibrium.  The examples below read both on the "
       + "engine, in the order of this paragraph.  Water on its {@saturation|saturation line} has two states at the same \\(T\\) and \\(P\\), a liquid and a "
-      + "vapour, and their Gibbs energies per unit mass are equal.  The reacting gas of the water-gas shift "
+      + "vapor, and their Gibbs energies per unit mass are equal.  The reacting gas of the water-gas shift "
       + "has its species' potentials from the element potentials, and the products' sum equals the "
       + "reactants'.  For a liquid pair the equality is the equality of activities that "
       + "the chapter on the number of phases reads on the common tangent of the Gibbs energy "
@@ -326,16 +326,16 @@ export const GIBBS_VARIANTS: readonly GibbsVariant[] = [
     changes: "The criterion is the equality of the activities of each component in the two liquids: the common "
       + "tangent of the Gibbs energy of mixing.",
     chapters: ["how-many-phases"], where: "" },
-  { id: "vapour-liquid", variant: "A liquid mixture and its vapour",
+  { id: "vapour-liquid", variant: "A liquid mixture and its vapor",
     changes: "The criterion is the equality of the fugacity of each component in the two phases, with the "
-      + "activity coefficient of the liquid and the fugacity coefficient of the vapour.",
+      + "activity coefficient of the liquid and the fugacity coefficient of the vapor.",
     chapters: ["mixture-equilibrium"], where: "" },
   { id: "reaction", variant: "A reacting mixture",
     changes: "The criterion is the vanishing of the stoichiometric sum of the chemical potentials, read by the "
-      + "engine through the element potentials of the Gibbs minimisation.",
+      + "engine through the element potentials of the Gibbs minimization.",
     chapters: ["approach-to-equilibrium", "element-potential"], where: "" },
   { id: "phases-contact", variant: "Phases in contact: the phase rule, bubble and dew points",
-    changes: "The same criterion applied to a vapour and a liquid, with the count of intensive variables that "
+    changes: "The same criterion applied to a vapor and a liquid, with the count of intensive variables that "
       + "remain free.",
     chapters: [], pending: [{ id: "phases-in-contact", title: "the entry chapter on phases in contact" }],
     where: "" },
@@ -354,7 +354,7 @@ export const GIBBS_LIMITS: readonly { id: string; title: string; body: string }[
       + "{@equation-of-state|equation of state}.  The report of the flash does not publish the fugacity of each component in "
       + "each phase of a mixture, nor does the property point, so the equality of fugacities "
       + "is shown for water on its saturation line and for the equal activities of the liquid pair, "
-      + "not for a vapour-liquid mixture.",
+      + "not for a vapor-liquid mixture.",
   },
   {
     id: "element-datum",

@@ -199,13 +199,18 @@ The property layout has four axioms (see [`thermo.md`](thermo.md) and
 | **sample-specific measured data** | the case's `constant/components/<name>.dat` |
 | **cited evidence you are validating against** | the case's `constant/experiments/` |
 
-### 2.1 A case-local component record OVERLAYS, field by field
+### 2.1 A case-local component record DECLARES what it is; an `overlayOf` is laid over the catalogue
 
-`constant/components/H2.dat` does **not** replace the standard entry — the
-`Database` overlays it field by field.  So a file containing only
+A local record that has a catalogue homonym says what it is (`case-layout.md`:
+`overlayOf`, `variationOf` or `distinctFrom`, each with a `variationReason`); with
+no declaration it is refused.  Declared `overlayOf`, `constant/components/H2.dat`
+does **not** replace the standard entry — the `Database` takes every key the file
+lacks from the catalogue record and says so once per key.  So a file containing only
 
 ```
 name        H2;
+overlayOf   H2;
+variationReason "critical constants under test against the measured data of this case";
 formula     H2;
 MW          2.016;
 Tc          41.67;
@@ -215,7 +220,9 @@ omega       0.0;
 
 changes exactly those constants and inherits everything else (Cp polynomial,
 vapour pressure, thermochemistry, provenance).  This is the cheapest possible
-experiment and you should reach for it *to measure*, not to fix.
+experiment and you should reach for it *to measure*, not to fix.  A `variationOf`
+or `distinctFrom` record is read ALONE: a key it lacks is absent, and a consumer
+that needs it is refused by name.
 
 ### 2.2 A binary interaction parameter needs a RECORD, not an inline value
 

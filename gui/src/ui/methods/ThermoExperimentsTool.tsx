@@ -171,7 +171,7 @@ export function tankProblemSolutions(data: TankData | null): Readonly<Record<num
       lines2.push(
         `At each temperature the level is ε = (ρ − ρ_g)/(ρ_f − ρ_g), with ρ_f = 1/v_f and ρ_g = 1/v_g of the saturation line; equating the two levels and solving for ρ gives ρ = ${g5(rho2)} kg/m3.`,
         `Check on the engine rows: ε(${E.T1_C} °C) = ${g5(eps(E.T1_C + 273.15))} and ε(${E.T2_C} °C) = ${g5(eps(E.T2_C + 273.15))}.`,
-        `In between, at ${(E.T1_C + E.T2_C) / 2} °C, the level is ${g5(eps((E.T1_C + E.T2_C) / 2 + 273.15))}: the liquid first expands and the level rises, then the vapour space shrinks the other way as the liquid density falls.`,
+        `In between, at ${(E.T1_C + E.T2_C) / 2} °C, the level is ${g5(eps((E.T1_C + E.T2_C) / 2 + 273.15))}: the liquid first expands and the level rises, then the vapor space shrinks the other way as the liquid density falls.`,
       );
     }
   }
@@ -245,13 +245,13 @@ export function boilProblemSolutions(src: BoilSource | null): Readonly<Record<nu
     }
     const r2 = boilStates(src, BOIL_PROBLEM.z2), st = stateAtVaporComposition(r2, BOIL_PROBLEM.y2), b2 = r2.find((r) => r.state === "bub");
     if (st && b2) {
-      lines2.push(`The engine's rows at vapour fractions 0, 0.25, 0.5 and 0.75 give y = ${r2.filter((r) => r.y !== null && r.V < 1 && r.state !== "sub").map((r) => `${g4(r.y)} at ${g4(r.V)}`).join(", ")}.  Linear interpolation between the two rows around y = ${BOIL_PROBLEM.y2} (page) gives a vapour fraction of ${g4(st.V)}.`);
+      lines2.push(`The engine's rows at vapor fractions 0, 0.25, 0.5 and 0.75 give y = ${r2.filter((r) => r.y !== null && r.V < 1 && r.state !== "sub").map((r) => `${g4(r.y)} at ${g4(r.V)}`).join(", ")}.  Linear interpolation between the two rows around y = ${BOIL_PROBLEM.y2} (page) gives a vapor fraction of ${g4(st.V)}.`);
       lines2.push(`Heat from the first bubble: ${g5(st.H / 1000)} − ${g5(b2.H / 1000)} = ${g5((st.H - b2.H) / 1000)} kJ/mol; liquid left ${g4(st.liquidLeft)} mol, of benzene fraction x = ${g4(st.x)} by the lever rule on the benzene balance.`);
     }
   }
   return {
     1: { lines: lines1, error: "Taking the mole-average of the two boiling points as the bubble point, and the charge's own composition as that of the first bubble: the first bubble is richer in benzene than the liquid it leaves." },
-    2: { lines: lines2, error: "Counting only the latent heat: the heat from the first bubble includes the sensible heat of the liquid and the vapour as the temperature climbs across the range." },
+    2: { lines: lines2, error: "Counting only the latent heat: the heat from the first bubble includes the sensible heat of the liquid and the vapor as the temperature climbs across the range." },
   };
 }
 
@@ -350,7 +350,7 @@ export function ThermoExperimentsTool({ runs }: { runs?: ExperimentRuns } = {}):
           <ProblemsOf attr="boil" offset={PISTON_PROBLEMS.length + TANK_PROBLEMS.length + THROTTLE_PROBLEMS.length} problems={BOIL_PROBLEMS}
             sol={boilProblemSolutions(boilSrc)} busy={live && boilLive.busy} err={live ? boilLive.err : null}
             witness={BOIL_WITNESS} runKey="done" ready={boilSrc !== null}
-            arithmetic="boiling range = T_dew − T_bub; heat = ΔH; the vapour fraction at a given vapour composition by linear interpolation between two engine rows; x from the lever rule"
+            arithmetic="boiling range = T_dew − T_bub; heat = ΔH; the vapor fraction at a given vapor composition by linear interpolation between two engine rows; x from the lever rule"
             note="the range, the heats, the interpolation and the liquid composition are arithmetic of the page on engine numbers" />
         </Stack>
       ),

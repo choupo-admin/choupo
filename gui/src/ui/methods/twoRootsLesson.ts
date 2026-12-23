@@ -50,11 +50,11 @@ export type { LessonStep, SymbolGloss };
 /** The chapter's first paragraph: its summary. */
 export const TWO_ROOTS_OPENING = "A cubic equation of state gives the pressure \\(P\\) of a fluid "
   + "from its temperature \\(T\\) and molar volume \\(v\\). Below the critical temperature the "
-  + "isotherm \\(P(v)\\) has a minimum and a maximum, the liquid and vapour spinodals, and a "
+  + "isotherm \\(P(v)\\) has a minimum and a maximum, the liquid and vapor spinodals, and a "
   + "pressure between them is met at three volumes: the smallest is a liquid, the largest a "
-  + "vapour, and the middle one lies where \\((\\partial P/\\partial v)_T > 0\\) and is "
+  + "vapor, and the middle one lies where \\((\\partial P/\\partial v)_T > 0\\) and is "
   + "mechanically unstable. At one pressure of that interval, the saturation pressure of the "
-  + "equation of state, the liquid and vapour roots have the same fugacity; between it and "
+  + "equation of state, the liquid and vapor roots have the same fugacity; between it and "
   + "each spinodal one of the two is metastable. The engine returns the root of the phase the "
   + "caller names and, past that phase's spinodal, its spinodal volume as an announced "
   + "pseudo-root. The chapter is pure propane on the Peng-Robinson equation.";
@@ -125,7 +125,7 @@ Z &= \frac{P\,v}{R\,T},\qquad A = \frac{a\,P}{(R\,T)^{2}},\qquad B = \frac{b\,P}
     note: "The isotherm, the roots and every quantity derived from them on this page are "
       + "these relations evaluated in the browser with the engine's constants "
       + "(gui/src/case/twoRoots.ts). The engine's own points on the figure are its "
-      + "compressibility factor under the vapour label; the two agree to seven figures on "
+      + "compressibility factor under the vapor label; the two agree to seven figures on "
       + "every recorded point.",
   },
   {
@@ -136,7 +136,7 @@ Z &= \frac{P\,v}{R\,T},\qquad A = \frac{a\,P}{(R\,T)^{2}},\qquad B = \frac{b\,P}
       + "condition fails between the minimum and the maximum of the loop: there a compression "
       + "lowers the pressure, a density fluctuation grows, and the phase separates. The two "
       + "points of zero slope are the spinodals, the liquid spinodal at the minimum and the "
-      + "vapour spinodal at the maximum; they are the limits of existence of each phase on "
+      + "vapor spinodal at the maximum; they are the limits of existence of each phase on "
       + "the isotherm. The middle root of the cubic always lies between them and is never a "
       + "state of the fluid. The engine locates the spinodals in reduced variables "
       + "(CubicEoS.cpp, pickRoot): with the reduced volume \\(u = v/b\\) and the reduced "
@@ -144,7 +144,7 @@ Z &= \frac{P\,v}{R\,T},\qquad A = \frac{a\,P}{(R\,T)^{2}},\qquad B = \frac{b\,P}
       + "\\(h\\) has one minimum on \\(u > 1\\), at \\((u_{c}, \\beta_{c})\\), which is the "
       + "{@critical-point|critical point} of the cubic. For \\(\\beta \\le \\beta_{c}\\) the isotherm is "
       + "monotone. For \\(\\beta > \\beta_{c}\\) the line of constant \\(\\beta\\) cuts \\(h\\) "
-      + "at two reduced volumes \\(u_{L} < u_{c} < u_{V}\\), the liquid and vapour spinodals; "
+      + "at two reduced volumes \\(u_{L} < u_{c} < u_{V}\\), the liquid and vapor spinodals; "
       + "the engine finds the minimum by a golden-section search and each spinodal by "
       + "bisection. Well below the critical temperature the liquid spinodal pressure is "
       + "negative: the liquid branch of the model extends to a liquid under tension.",
@@ -162,9 +162,9 @@ u &= \frac{v}{b} = \frac{Z}{B},\qquad \beta = \frac{a}{b\,R\,T} = \frac{A}{B},\q
         unit: "-" },
       { sym: "h", means: "The function of the reduced volume that the reduced "
           + "attraction equals at a spinodal.", unit: "-" },
-      { sym: "\\varepsilon", means: "First constant of the generalised cubic; one "
+      { sym: "\\varepsilon", means: "First constant of the generalized cubic; one "
           + "minus the square root of two for Peng-Robinson.", unit: "-" },
-      { sym: "\\sigma", means: "Second constant of the generalised cubic; one plus "
+      { sym: "\\sigma", means: "Second constant of the generalized cubic; one plus "
           + "the square root of two for Peng-Robinson.", unit: "-" },
       { sym: "u_{c}", means: "Reduced volume at the critical point of the cubic: where h "
           + "is least.", unit: "-" },
@@ -179,23 +179,23 @@ u &= \frac{v}{b} = \frac{Z}{B},\qquad \beta = \frac{a}{b\,R\,T} = \frac{A}{B},\q
     n: 3,
     title: "Saturation pressure of the equation of state",
     body: "Every pressure between the two spinodal pressures gives a liquid root and a "
-      + "vapour root. The two phases coexist at the one pressure at which the {@chemical-potential|chemical "
+      + "vapor root. The two phases coexist at the one pressure at which the {@chemical-potential|chemical "
       + "potential} is the same on both, which for a pure fluid is the same {@fugacity|fugacity} "
-      + "coefficient on the two roots. That pressure is the {@vapour-pressure|vapour pressure} the equation of "
+      + "coefficient on the two roots. That pressure is the {@vapour-pressure|vapor pressure} the equation of "
       + "state itself predicts, \\(P^{\\mathrm{sat}}\\). The fugacity coefficient is the "
-      + "generalised-cubic form of the engine's header (CubicEoS.H), here for one component. "
+      + "generalized-cubic form of the engine's header (CubicEoS.H), here for one component. "
       + "Maxwell's construction is the same condition written as areas: along an isotherm "
       + "\\(\\mathrm{d}\\mu = v\\,\\mathrm{d}P\\), the integral from the liquid root to the "
-      + "vapour root at one pressure is zero at coexistence, and after integration by parts "
+      + "vapor root at one pressure is zero at coexistence, and after integration by parts "
       + "it is the difference of the two areas enclosed between the isotherm and the line "
       + "of constant pressure. At any pressure with three roots, the area above the line "
       + "less the area below it equals \\(RT(\\ln\\varphi_{L} - \\ln\\varphi_{V})\\). The "
       + "engine evaluates the fugacity form: under a package in which one equation of state "
       + "prices both phases (formulation phiPhi) the bubble pressure of the pure fluid is "
       + "the pressure of equal fugacity coefficients on the two roots. Under a package "
-      + "whose liquid is priced by an activity model and a vapour-pressure correlation "
+      + "whose liquid is priced by an activity model and a vapor-pressure correlation "
       + "(formulation gammaPhi) the bubble pressure of a pure fluid is the correlation's "
-      + "value, and the cubic prices the vapour phase alone. The two are different models "
+      + "value, and the cubic prices the vapor phase alone. The two are different models "
       + "of one fluid; the correlation is fitted on a stated window of temperature.",
     formula: String.raw`\begin{aligned}
 \ln\varphi &= Z - 1 - \ln(Z - B) - \frac{A}{(\sigma - \varepsilon)\,B}\,
@@ -209,18 +209,18 @@ P^{\mathrm{sat}}\,(v_{V} - v_{L}) = \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v
           + "its fugacity divided by the pressure.", unit: "-" },
       { sym: "\\varphi_{L}", means: "The fugacity coefficient on the liquid root.",
         unit: "-" },
-      { sym: "\\varphi_{V}", means: "The fugacity coefficient on the vapour root.",
+      { sym: "\\varphi_{V}", means: "The fugacity coefficient on the vapor root.",
         unit: "-" },
-      { sym: "P^{\\mathrm{sat}}", means: "The saturation (vapour) pressure the "
+      { sym: "P^{\\mathrm{sat}}", means: "The saturation (vapor) pressure the "
           + "equation of state predicts at this temperature.", unit: "Pa" },
       { sym: "v_{L}", means: "Molar volume of the {@saturation|saturated liquid}: the smallest "
           + "root at the saturation pressure.", unit: "m3/mol" },
-      { sym: "v_{V}", means: "Molar volume of the saturated vapour: the largest "
+      { sym: "v_{V}", means: "Molar volume of the saturated vapor: the largest "
           + "root at the saturation pressure.", unit: "m3/mol" },
       { sym: "\\mu", means: "Chemical potential of the pure fluid: its molar Gibbs "
           + "energy.", unit: "J/mol" },
       { sym: "\\mu_{L}", means: "The chemical potential on the liquid root.", unit: "J/mol" },
-      { sym: "\\mu_{V}", means: "The chemical potential on the vapour root.", unit: "J/mol" },
+      { sym: "\\mu_{V}", means: "The chemical potential on the vapor root.", unit: "J/mol" },
     ],
     derivation: [
       { step: "At constant temperature the chemical potential of a pure fluid changes "
@@ -228,9 +228,9 @@ P^{\mathrm{sat}}\,(v_{V} - v_{L}) = \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v
         eq: String.raw`\mathrm{d}\mu = v\,\mathrm{d}P \quad (T\ \text{constant})` },
       { step: "Coexistence requires the same chemical potential on the two roots, so the "
           + "integral along the isotherm between them is zero.",
-        eq: String.raw`\mu_{V} - \mu_{L} = \int_{\text{liquid}}^{\text{vapour}} v\,\mathrm{d}P = 0` },
+        eq: String.raw`\mu_{V} - \mu_{L} = \int_{\text{liquid}}^{\text{vapor}} v\,\mathrm{d}P = 0` },
       { step: "Integrate by parts; the two ends are at the same pressure.",
-        eq: String.raw`\int_{\text{liquid}}^{\text{vapour}} v\,\mathrm{d}P = P^{\mathrm{sat}}\,(v_{V} - v_{L}) - \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v = 0` },
+        eq: String.raw`\int_{\text{liquid}}^{\text{vapor}} v\,\mathrm{d}P = P^{\mathrm{sat}}\,(v_{V} - v_{L}) - \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v = 0` },
     ],
     note: "The integral runs through the unstable part of the loop, which the fluid never "
       + "occupies. The construction is a property of the equation, used as a device of "
@@ -241,19 +241,19 @@ P^{\mathrm{sat}}\,(v_{V} - v_{L}) = \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v
     title: "Metastable states",
     body: "The saturation pressure lies strictly between the two spinodal pressures, so "
       + "each branch of the isotherm has a part that is mechanically stable and "
-      + "thermodynamically unfavoured. On the liquid branch, between the liquid spinodal "
+      + "thermodynamically unfavored. On the liquid branch, between the liquid spinodal "
       + "pressure and the saturation pressure, the slope of the isotherm is negative and the "
-      + "fugacity of the liquid root exceeds that of the vapour root at the same pressure: a "
-      + "superheated liquid. It persists until a vapour nucleus forms, at a wall, on a "
-      + "particle or from dissolved gas. On the vapour branch, between the saturation "
-      + "pressure and the vapour spinodal pressure, the state is a subcooled "
-      + "(supersaturated) vapour, as in the last stages of a steam turbine before droplets "
+      + "fugacity of the liquid root exceeds that of the vapor root at the same pressure: a "
+      + "superheated liquid. It persists until a vapor nucleus forms, at a wall, on a "
+      + "particle or from dissolved gas. On the vapor branch, between the saturation "
+      + "pressure and the vapor spinodal pressure, the state is a subcooled "
+      + "(supersaturated) vapor, as in the last stages of a steam turbine before droplets "
       + "form. At given \\(T\\) and \\(P\\) the lasting phase is the root with the lower "
       + "fugacity coefficient, and at the saturation pressure the two are equal. A state on "
       + "the isotherm is therefore classified by its volume: stable liquid up to "
       + "\\(v_{L}\\), superheated liquid from \\(v_{L}\\) to the liquid spinodal volume, "
-      + "unstable between the spinodal volumes, subcooled vapour from the vapour spinodal "
-      + "volume to \\(v_{V}\\), stable vapour beyond.",
+      + "unstable between the spinodal volumes, subcooled vapor from the vapor spinodal "
+      + "volume to \\(v_{V}\\), stable vapor beyond.",
     formula: String.raw`\begin{aligned}
 \text{mechanically stable:}\quad & \left(\frac{\partial P}{\partial v}\right)_{T} < 0\\[6pt]
 \text{the lasting phase at } (T, P):\quad & \text{the root with the lower } \ln\varphi
@@ -267,27 +267,27 @@ P^{\mathrm{sat}}\,(v_{V} - v_{L}) = \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v
     n: 5,
     title: "Root selection in the engine",
     body: "A common textbook rule for a pure fluid at given \\(T\\) and \\(P\\) is to take, "
-      + "of the liquid and vapour roots, the one with the lower fugacity: the stable phase. "
+      + "of the liquid and vapor roots, the one with the lower fugacity: the stable phase. "
       + "The engine applies a different rule, and names it: its root picker takes the phase "
       + "as an argument (CubicEoS.cpp, pickRoot) and, with three real roots, returns the "
-      + "smallest root above \\(B\\) under the liquid label and the largest under the vapour "
+      + "smallest root above \\(B\\) under the liquid label and the largest under the vapor "
       + "label, without comparing their Gibbs energies. The reason is the calculation it "
       + "serves. A flash or a column stage evaluates both phases at trial conditions that "
       + "are away from equilibrium, and needs the liquid's fugacity where the liquid is "
-      + "metastable and the vapour's where the vapour is; a picker that returned the stable "
+      + "metastable and the vapor's where the vapor is; a picker that returned the stable "
       + "root under both labels would make the two phases identical and every equilibrium "
       + "ratio one, the trivial solution. The consequence is that the value returned under "
-      + "a label is a metastable state wherever that phase is the unfavoured one: under the "
-      + "vapour label the engine stays on the vapour branch between the saturation pressure "
-      + "and the vapour spinodal pressure. With one real root, the picker reads from the "
+      + "a label is a metastable state wherever that phase is the unfavored one: under the "
+      + "vapor label the engine stays on the vapor branch between the saturation pressure "
+      + "and the vapor spinodal pressure. With one real root, the picker reads from the "
       + "isotherm on which side of the loop the root lies: for \\(\\beta \\le \\beta_{c}\\) "
       + "the one root serves both labels; otherwise the root is liquid-like when "
-      + "\\(Z/B < u_{c}\\) and vapour-like when it is larger. A root on the named phase's "
+      + "\\(Z/B < u_{c}\\) and vapor-like when it is larger. A root on the named phase's "
       + "side is returned. A root on the other side means the named phase has ceased to "
       + "exist on this isotherm, and the picker returns that phase's spinodal volume as a "
       + "pseudo-root, flagged, which the run announces once. At the spinodal pressure the "
       + "pseudo-root equals the vanishing root, so \\(Z\\) is continuous there; beyond it "
-      + "the molar volume is held, so \\(Z\\) is proportional to the pressure. The labelled "
+      + "the molar volume is held, so \\(Z\\) is proportional to the pressure. The labeled "
       + "pseudo-root is credited in the engine's header to Poling, Grens and Prausnitz "
       + "(1981); Mathias, Boston and Watanasiri (1984) extrapolate the density past the "
       + "spinodal, where the engine holds it at the spinodal value, and the derivative of "
@@ -299,7 +299,7 @@ P^{\mathrm{sat}}\,(v_{V} - v_{L}) = \int_{v_{L}}^{v_{V}} P\,\mathrm{d}v
 \end{aligned}`,
     where: [
       { sym: "Z_{L}", means: "The root returned under the liquid label.", unit: "-" },
-      { sym: "Z_{V}", means: "The root returned under the vapour label.", unit: "-" },
+      { sym: "Z_{V}", means: "The root returned under the vapor label.", unit: "-" },
       { sym: "Z_k", means: "One of the real roots of the cubic at the given "
           + "temperature and pressure.", unit: "-" },
       { sym: "Z_{\\mathrm{pseudo}}", means: "The value returned for a named phase "
@@ -330,23 +330,23 @@ export const TWO_ROOTS_LIMITS: readonly { id: string; title: string; body: strin
     body: "A cubic is fixed by the critical temperature, the critical pressure and "
       + "the acentric factor; its spinodals are an extrapolation of that fit "
       + "into states that are difficult to measure, and its liquid volumes "
-      + "are its weakest prediction. The chapter sets the cubic's vapour pressure "
-      + "beside the record's correlation, which is another model; measured vapour "
+      + "are its weakest prediction. The chapter sets the cubic's vapor pressure "
+      + "beside the record's correlation, which is another model; measured vapor "
       + "pressures are outside it.",
   },
   {
     id: "no-nucleation",
     title: "Limits of metastability and lifetimes",
     body: "The chapter gives the pressures between which a superheated liquid or a "
-      + "subcooled vapour can exist. How far a real one is carried before the new phase "
+      + "subcooled vapor can exist. How far a real one is carried before the new phase "
       + "appears depends on nucleation, surfaces and impurities, which lie outside an "
       + "equation of state.",
   },
   {
     id: "engine-vapour-label-only",
-    title: "Vapour label in the engine's scan",
+    title: "Vapor label in the engine's scan",
     body: "The engine's property scan publishes the compressibility factor and the molar "
-      + "volume under the vapour label, run in the browser, and, in the recorded run, the "
+      + "volume under the vapor label, run in the browser, and, in the recorded run, the "
       + "saturation pressure of the cubic. The liquid branch, the middle root and the areas "
       + "are the page's algebra on the same cubic; the saturation pressure, which requires "
       + "both roots, is the check that the two agree.",
@@ -360,8 +360,8 @@ export const TWO_ROOTS_QUIZ: readonly QuizQuestion[] = [
     q: "Below the critical temperature, a line of constant pressure can cut the isotherm of a cubic equation of state three times. What are the three crossings?",
     options: [
       "Three different fluids",
-      "A liquid-like volume, a vapour-like volume, and a middle one on the part where pressure rises with volume",
-      "The solid, the liquid and the vapour",
+      "A liquid-like volume, a vapor-like volume, and a middle one on the part where pressure rises with volume",
+      "The solid, the liquid and the vapor",
       "Three numerical errors of the solver",
     ],
     correct: 1,
@@ -388,7 +388,7 @@ export const TWO_ROOTS_QUIZ: readonly QuizQuestion[] = [
     q: "What distinguishes the saturation pressure among all the pressures that cut the loop three times?",
     options: [
       "It is the average of the two spinodal pressures",
-      "It is the pressure at which the liquid root and the vapour root have the same fugacity, and the line encloses two equal areas with the loop",
+      "It is the pressure at which the liquid root and the vapor root have the same fugacity, and the line encloses two equal areas with the loop",
       "It is the pressure at which the middle root vanishes",
       "It is the pressure at which Z equals one",
     ],
@@ -402,7 +402,7 @@ export const TWO_ROOTS_QUIZ: readonly QuizQuestion[] = [
     q: "A liquid is held at a pressure below its saturation pressure and above the liquid spinodal pressure. What is its state?",
     options: [
       "A stable liquid",
-      "A superheated liquid: mechanically stable, with a higher fugacity than the vapour, so it boils once a vapour nucleus forms",
+      "A superheated liquid: mechanically stable, with a higher fugacity than the vapor, so it boils once a vapor nucleus forms",
       "An unstable state of zero lifetime",
       "A supercritical fluid",
     ],
@@ -413,31 +413,31 @@ export const TWO_ROOTS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "engine-root", steps: [5],
-    q: "The engine is asked for the vapour compressibility factor at a pressure above the saturation pressure and below the vapour spinodal pressure. What does it return?",
+    q: "The engine is asked for the vapor compressibility factor at a pressure above the saturation pressure and below the vapor spinodal pressure. What does it return?",
     options: [
       "The liquid root, since the liquid is the stable phase",
-      "The largest root: the metastable vapour, since the picker returns the root of the phase it was asked for",
+      "The largest root: the metastable vapor, since the picker returns the root of the phase it was asked for",
       "An error",
-      "The average of the liquid and vapour roots",
+      "The average of the liquid and vapor roots",
     ],
     correct: 1,
     feedback: "The picker takes the phase as an argument and returns the largest "
-      + "root for a vapour; an equilibrium calculation needs each phase's own "
+      + "root for a vapor; an equilibrium calculation needs each phase's own "
       + "root at trial conditions, and which phase is present is decided by the caller "
       + "(Root selection in the engine).",
   },
   {
     id: "pseudo-root", steps: [5],
-    q: "Above the vapour spinodal pressure the cubic has one real root, on the liquid side. What does the engine return under the vapour label, and how is it reported?",
+    q: "Above the vapor spinodal pressure the cubic has one real root, on the liquid side. What does the engine return under the vapor label, and how is it reported?",
     options: [
       "The liquid root, silently",
-      "A pseudo-root, the vapour spinodal volume held as the pressure rises, flagged and announced once in the run",
+      "A pseudo-root, the vapor spinodal volume held as the pressure rises, flagged and announced once in the run",
       "Zero",
       "The ideal gas value Z = 1",
     ],
     correct: 1,
-    feedback: "The liquid's root under the vapour label would make the two "
-      + "phases identical; the engine returns the vapour spinodal volume, sets "
+    feedback: "The liquid's root under the vapor label would make the two "
+      + "phases identical; the engine returns the vapor spinodal volume, sets "
       + "the pseudo flag and prints an advisory, so the extrapolation is visible "
       + "(Root selection in the engine).",
   },

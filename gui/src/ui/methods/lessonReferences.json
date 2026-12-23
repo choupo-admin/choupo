@@ -548,7 +548,7 @@
       ]
     },
     "tree-of-chemistry": {
-      "pageSources": "Sources, with their licence and how well each is known",
+      "pageSources": "Sources, with their license and how well each is known",
       "references": [
         {
           "text": "Wittcoff, H. A.; Reuben, B. G.; Plotkin, J. S. (2012). Industrial Organic Chemicals, 3rd ed. Wiley. ISBN 9780470537435.",
@@ -4616,6 +4616,112 @@
         }
       ]
     },
+    "freeze-drying": {
+      "references": [
+        {
+          "text": "Marchisio, D. L.; Galan, M.; Barresi, A. A. (2018). Use of computational fluid dynamics for improving freeze-dryers design and process understanding. Part 2: Condenser duct and valve modelling. Eur. J. Pharm. Biopharm. 129, 45–57.",
+          "doi": "10.1016/j.ejpb.2018.05.003",
+          "note": "Section 1, eq. (1): the ideal nozzle as an upper value for a duct, and the loss of pressure control in a choked duct; section 3.4: the dryer of 54 m2 and 17 shelves, the conventional rate of 1 kg/(h m2), 4 Pa at the outlet of the condenser and the uniform total pressure there; section 4.1: the choked flow follows the chamber pressure; 4.1.1: inert gas lowers the flow of water; 4.2.2: equivalent length of butterfly valves.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ejpb.2018.05.003: authors, title, journal, volume, pages and year matched; the authors' accepted manuscript was read (iris.polito.it, handle 11583/2711815)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Barresi, A. A.; Rasetto, V.; Marchisio, D. L. (2018). Use of computational fluid dynamics for improving freeze-dryers design and process understanding. Part 1: Modelling the lyophilisation chamber. Eur. J. Pharm. Biopharm. 129, 30–44.",
+          "doi": "10.1016/j.ejpb.2018.05.008",
+          "note": "Section 4.1.3 and Figure 7: nitrogen flow of a pilot dryer, its effect on the heat transfer and its rising share along the condenser; section 4.2: a pressure rise test lasts 5 to 20 s.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.ejpb.2018.05.008: authors, title, journal, volume, pages and year matched; the authors' accepted manuscript was read (iris.polito.it, handle 11583/2711814)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Barresi, A. A.; Marchisio, D. L. (2018). Computational Fluid Dynamics data for improving freeze-dryers design. Data in Brief 19, 1181–1213.",
+          "doi": "10.1016/j.dib.2018.05.141",
+          "note": "Section 2.2.2: the ideal nozzle fed from rest gives too little for a very short duct; section 3.6 and Figure 21: it gives too much for a duct ten diameters long.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/j.dib.2018.05.141: authors, title, journal, volume, pages and year matched; the text was read in PMC6140831",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Patel, S. M.; Doen, T.; Pikal, M. J. (2010). Determination of end point of primary drying in freeze-drying process control. AAPS PharmSciTech 11(1), 73–84.",
+          "doi": "10.1208/s12249-009-9362-7",
+          "note": "The pressure rise test with the valve closed for 25 s, and the purpose of the nitrogen bleed: to hold the chamber pressure at its set point.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1208/s12249-009-9362-7: authors, title, journal, volume, issue, pages and year matched; the full text was read: the valve is closed for 25 s, and \"the purpose of the nitrogen bleed is to control the chamber pressure at the desired set point\"",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Patel, S. M.; Pikal, M. J. (2011). Emerging freeze-drying process development and scale-up issues. AAPS PharmSciTech 12(1), 372–378.",
+          "doi": "10.1208/s12249-011-9599-9",
+          "note": "The usual range of the chamber pressure, 50 to 200 mTorr.",
+          "verified": {
+            "method": "web",
+            "evidence": "Europe PMC record of doi 10.1208/s12249-011-9599-9 (PMC3066344): authors, title, journal, volume, issue, pages and year matched; the full text was read, Introduction: \"usually the chamber pressure is maintained between 50 and 200 mTorr\"",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Wenzel, T.; Gieseler, M.; Abdul-Fattah, A. M.; Gieseler, H. (2021). Cycle development in a mini-freeze dryer: evaluation of manometric temperature measurement in small-scale equipment. AAPS PharmSciTech 22, 143.",
+          "doi": "10.1208/s12249-021-02014-w",
+          "note": "Introduction: the recording of a pressure rise test is fitted with a model that gives the vapor pressure of the ice at the sublimation front.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1208/s12249-021-02014-w: authors, title, journal, volume and year matched; the introduction was read in PMC8076153",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Murphy, D. M.; Koop, T. (2005). Review of the vapour pressures of ice and supercooled water for atmospheric applications. Q. J. R. Meteorol. Soc. 131(608), 1539–1565.",
+          "doi": "10.1256/qj.04.94",
+          "note": "Eq. (7), p. 1542: the ice law of the record of water, set beside the sublimation line in Example 1.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1256/qj.04.94: authors, title, journal, volume, issue, pages and year matched; the coefficients are those of the record of water in this repository",
+            "date": "2026-12-23"
+          }
+        }
+      ]
+    },
+    "crystallization": {
+      "references": [
+        {
+          "text": "Randolph, A. D.; Larson, M. A. (1988). Theory of Particulate Processes: Analysis and Techniques of Continuous Crystallization, 2nd ed. Academic Press. ISBN 0-12-579652-8.",
+          "note": "The standard text on the population balance and the stirred continuous crystallizer (no page cited: the book was not read for this chapter).",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0125796528: title and author (Alan D. Randolph) matched; the content of the book was not read for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Hulburt, H. M.; Katz, S. (1964). Some problems in particle technology: A statistical mechanical formulation. Chem. Eng. Sci. 19(8), 555–574.",
+          "doi": "10.1016/0009-2509(64)85047-8",
+          "note": "The method of moments for the population balance; the derivations of this chapter are written out on the page.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0009-2509(64)85047-8: authors, title, container, volume, issue, pages and year matched; the paper's text was not read for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Mullin, J. W. (2001). Crystallization, 4th ed. Butterworth-Heinemann. ISBN 0-7506-4833-3.",
+          "note": "Reference book on solubility, the metastable zone and the kinds of nucleation (no page cited: the book was not read for this chapter).",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0750648333: title, author J. W. Mullin, Butterworth-Heinemann, 2001 matched; the content of the book was not read for this page",
+            "date": "2026-12-23"
+          }
+        }
+      ]
+    },
     "filter-press-cycle": {
       "references": [
         {
@@ -6928,6 +7034,224 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0009-2509(94)80006-5: authors, title, container, volume, issue, pages and year matched; the paper's text was not read for this page",
             "date": "2026-12-21"
+          }
+        }
+      ]
+    },
+    "particle-size-milling": {
+      "references": [
+        {
+          "text": "Austin, L. G. (1971). Introduction to the mathematical description of grinding as a rate process. Powder Technology 5(1), 1–17.",
+          "doi": "10.1016/0032-5910(71)80064-5",
+          "note": "The balance over the size classes, the breakage function, and the two limits of mixing in the mill (eqs. 37, 44a and 49).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0032-5910(71)80064-5: authors, title, container, volume, issue, pages and year matched; pages and equations are those the engine's mill cites (docs/theoryGuide.tex, sec:mill); the paper was not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Herbst, J. A.; Fuerstenau, D. W. (1980). Scale-up procedure for continuous grinding mill design using population balance models. International Journal of Mineral Processing 7(1), 1–31.",
+          "doi": "10.1016/0301-7516(80)90034-4",
+          "note": "The limestone, its rates, the rate proportional to the power per tonne, and the closed circuit of the last section (pp. 17–24).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/0301-7516(80)90034-4: authors, title, container, volume, issue, pages and year matched; pages and equations are those the engine's mill cites (docs/theoryGuide.tex, sec:mill); the paper was not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Vogel, L.; Peukert, W. (2003). Breakage behaviour of different materials—construction of a mastercurve for the breakage probability. Powder Technology 129(1–3), 101–110.",
+          "doi": "10.1016/S0032-5910(02)00217-6",
+          "note": "The threshold energy of impact breakage and its values for limestone.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1016/S0032-5910(02)00217-6: authors, title, container, volume, issue, pages and year matched; pages and equations are those the engine's mill cites (docs/theoryGuide.tex, sec:mill); the paper was not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "King, R. P. (2001). Modeling and Simulation of Mineral Processing Systems. Butterworth-Heinemann. ISBN 0-7506-4884-8.",
+          "note": "Section 4.2 (pp. 86–90): partition curve, bypass and Karra's screen model; Example 10.1: the tested screen.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0750648848: Butterworth-Heinemann, 492 pages, author R. Peter King, 2001; the pages and equations are those docs/theoryGuide.tex sec:screen cites and the engine implements; the book was not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Wills, B. A.; Napier-Munn, T. J. (2006). Wills' Mineral Processing Technology, 7th ed. Butterworth-Heinemann. ISBN 0-7506-4450-8.",
+          "note": "Bond's law and the work index of limestone (eq. 5.2 and Table 5.1, p. 111).",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0750644508: Butterworth-Heinemann, 456 pages; the equation, table and page are those docs/theoryGuide.tex sec:mill-bond cites and the engine prints; the book was not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Allen, T. (1990). Particle Size Measurement, 4th ed. Chapman & Hall. ISBN 0-412-35070-X.",
+          "note": "Methods of particle sizing and the equivalent diameters behind them; further reading on the first section.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library search (title Particle size measurement, author Terence Allen): Chapman & Hall, 1990 among the years, ISBN 041235070X; the book was not read for this page",
+            "date": "2026-12-23"
+          }
+        }
+      ]
+    },
+    "useful-model": {
+      "references": [
+        {
+          "text": "Towler, G.; Sinnott, R. (2008). Chemical Engineering Design: Principles, Practice and Economics of Plant and Process Design, 1st ed. Butterworth-Heinemann (Elsevier), Amsterdam.",
+          "note": "Section 5.6, p. 265: velocity and pressure loss per meter of pumped liquids of low viscosity, as the line list of the engine cites them.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/towler-chemical-engineering-design-1ed.pdf: title, authors, 'Copyright 2008, Elsevier Inc.' and ISBN 978-0-7506-8423-1 read in the text layer of PDF pp. 1-5; PDF pp. 588-593 read in the text layer, Table 10.7 read as a 300 dpi page image, row by row, and Figs. 10.25-10.28 viewed (printed page = PDF page - 18) (dryer-selection, expert review 2026-11-21)",
+            "date": "2026-11-21"
+          }
+        },
+        {
+          "text": "Couper, J. R.; Penney, W. R.; Fair, J. R.; Walas, S. M. (2005). Chemical Process Equipment: Selection and Design, 2nd ed. Gulf Professional Publishing (Elsevier). Rules of Thumb: Summary.",
+          "note": "Page xv, Pumps, rule 4: the efficiency of centrifugal pumps, 45 % at 100 gpm and 70 % at 500 gpm.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "the front-matter chapter Rules of Thumb: Summary read in the text layer of an open copy (eprints2.undip.ac.id/id/eprint/1460, PDF page 6, running foot 'Couper: Chemical Process Equipment Final proof 13.11.2004 page xv'); title, authors and edition from the publisher's catalogue as listed by globalspec.com (reference 22838); the rest of the book was not read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "European Commission (2019). Commission Regulation (EU) 2019/1781 of 1 October 2019 laying down ecodesign requirements for electric motors and variable speed drives. Official Journal of the European Union L 272, 25.10.2019, 74–94.",
+          "url": "https://data.europa.eu/eli/reg/2019/1781/oj",
+          "note": "Annex I, Table 1 (pp. 83–84): the rated outputs of motors, 0.12 kW to 1000 kW, taken here as the sizes on sale up to 11 kW.",
+          "verified": {
+            "method": "official",
+            "evidence": "the Official Journal text L 272 of 25.10.2019 read as the PDF republished by the Swedish Energy Agency (energimyndigheten.se, motors-ecodesign-2019-1781_191025_en.pdf): the column of rated outputs of Tables 1 to 3 read row by row",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Gülich, J. F. (2020). Centrifugal Pumps, 4th ed. Springer.",
+          "doi": "10.1007/978-3-030-14788-4",
+          "note": "Table 3.9, p. 163: the efficiency expected of a well-designed single-stage pump and its uncertainty, as the engine evaluates them.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-3-030-14788-4: author, title, publisher and year matched; the edition, table and page are those the engine cites (docs/theoryGuide.tex, sec:pump-selection); the book was not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Colebrook, C. F. (1939). Turbulent flow in pipes, with particular reference to the transition region between the smooth and rough pipe laws. Journal of the Institution of Civil Engineers 11(4), 133–156.",
+          "doi": "10.1680/ijoti.1939.13150",
+          "note": "One of the three friction-factor equations compared at the flow of the line. The article was not read; the equation is the one the engine evaluates.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1680/ijoti.1939.13150 fetched 2026-12-12: author C. F. Colebrook, title, Journal of the Institution of Civil Engineers, volume 11, issue 4, pages 133-156 and year 1939 matched (C674, flow-in-a-line)",
+            "date": "2026-12-12"
+          }
+        },
+        {
+          "text": "Haaland, S. E. (1983). Simple and explicit formulas for the friction factor in turbulent pipe flow. Journal of Fluids Engineering 105(1), 89–90.",
+          "doi": "10.1115/1.3240948",
+          "note": "One of the three friction-factor equations compared at the flow of the line. The article was not read.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1115/1.3240948 fetched 2026-12-12: author S. E. Haaland, title, Journal of Fluids Engineering, volume 105, issue 1, pages 89-90 and year 1983 matched (C674, flow-in-a-line)",
+            "date": "2026-12-12"
+          }
+        }
+      ]
+    },
+    "solid-liquid-separation": {
+      "references": [
+        {
+          "text": "Geankoplis, C. J.; Hersel, A. A.; Lepek, D. H. (2018). Transport Processes and Separation Process Principles, 5th ed. Pearson (Prentice Hall). ISBN 978-0-13-418102-8.",
+          "note": "Settling velocity and its Reynolds limit (section 30.1, p. 1413), the settling data of Problem 30.1-11 (p. 1451), the tubular bowl and its printed example (Example 30.2-2, pp. 1436-1438).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/geankoplis-transport-processes-separation-process-principles-5ed.pdf: authors, title, edition, publisher, year and ISBNs read from the title and copyright pages (2026-11-12, adsorption-isotherms); the pages and equations are those docs/theoryGuide.tex sec:solidliquid cites and the engine implements; not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Wills, B. A.; Napier-Munn, T. J. (2006). Wills' Mineral Processing Technology, 7th ed. Butterworth-Heinemann. ISBN 0-7506-4450-8.",
+          "note": "Coe and Clevenger's and Talmage and Fitch's areas and the safety factor of at least two (eqs. 15.4 to 15.6, pp. 386-387); the hydrocyclone test (Table 9.1, pp. 215-216).",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 0750644508: Butterworth-Heinemann, 456 pages; the pages and equations are those docs/theoryGuide.tex sec:solidliquid cites and the engine implements; not read again for this page; hydrocyclone pages from sec:hydrocyclone",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Talmage, W. P.; Fitch, E. B. (1955). Determining thickener unit areas. Industrial & Engineering Chemistry 47(1), 38–41.",
+          "doi": "10.1021/ie50541a022",
+          "note": "The tangent construction on one settling curve (eqs. 4 to 10, pp. 38-39).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50541a022: authors, title, container, volume, issue, pages and year matched; the pages and equations are those docs/theoryGuide.tex sec:solidliquid cites and the engine implements; not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Ambler, C. M. (1959). The theory of scaling up laboratory data for the sedimentation type centrifuge. Journal of Biochemical and Microbiological Technology and Engineering 1(2), 185–205.",
+          "doi": "10.1002/jbmte.390010206",
+          "note": "The Sigma factor, the equal-volume cut size (eqs. 24 to 28, p. 191), the disc stack (eq. 46, p. 194) and its measured efficiency of 55 % on a clay (p. 195).",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1002/jbmte.390010206: author, title, container, volume, issue, pages and year matched; the pages and equations are those docs/theoryGuide.tex sec:solidliquid cites and the engine implements; not read again for this page",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "de Haan, A. B.; Eral, H. B.; Schuur, B. (2020). Industrial Separation Processes: Fundamentals, 2nd ed. De Gruyter. ISBN 978-3-11-065473-8.",
+          "note": "The Sigma factor of the tubular bowl (eqs. 9.44 to 9.46, p. 309) and of the disc stack (eq. 9.52, p. 311).",
+          "verified": {
+            "method": "pdf",
+            "evidence": "Library copy Books/dehaan-industrial-separation-processes-2ed.pdf: authors, title, edition, publisher, year and ISBN read from the title and copyright pages (2026-11-12, adsorption-isotherms); the pages and equations are those docs/theoryGuide.tex sec:solidliquid cites and the engine implements; not read again for this page",
+            "date": "2026-12-23"
+          }
+        }
+      ]
+    },
+    "cyclones": {
+      "references": [
+        {
+          "text": "U.S. Environmental Protection Agency (2003). Air Pollution Control Technology Fact Sheet: Cyclones. EPA-452/F-03-005.",
+          "note": "The double vortex and the two forces (p. 3), the best operating velocity and the usual pressure drops (p. 4), the efficiency ranges by particle size (p. 1), the usual flow of a single cyclone, the highest temperature and the use in front of a filter (p. 2).",
+          "url": "https://www.epa.gov/ttn/catc/dir1/fcyclon.pdf",
+          "verified": {
+            "method": "pdf",
+            "evidence": "The five pages read in full for this page from the archived copy webarchive.library.unt.edu/web/20121017104416/http://www.epa.gov/ttn/catc/dir1/fcyclon.pdf; number and title read on page 1, year from the report number (F-03) and the 2002 dollars of its costs",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Shepherd, C. B.; Lapple, C. E. (1939). Flow Pattern and Pressure Drop in Cyclone Dust Collectors. Industrial & Engineering Chemistry 31(8), 972–984.",
+          "doi": "10.1021/ie50356a012",
+          "note": "The number of inlet velocity heads, 16ab/De².",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1021/ie50356a012: authors, title, container, volume, issue, pages and year matched; the equations are those the engine implements and docs/theoryGuide.tex sec:cyclone states; paper not read for this page (the record spells the first author Shephered)",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Iozia, D. L.; Leith, D. (1989). Effect of Cyclone Dimensions on Gas Flow Pattern and Collection Efficiency. Aerosol Science and Technology 10(3), 491–500.",
+          "doi": "10.1080/02786828908959289",
+          "note": "The cut size at the edge of the inner spiral, with the coefficient that the engine changes.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/02786828908959289: authors, title, container, volume, issue, pages and year matched; the equations are those the engine implements and docs/theoryGuide.tex sec:cyclone states; paper not read for this page; the coefficient is discussed in docs/design/cyclone-iozia-leith-forum-2026-07-04.md",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Dirgo, J.; Leith, D. (1985). Cyclone Collection Efficiency: Comparison of Experimental Results with Theoretical Predictions. Aerosol Science and Technology 4(4), 401–415.",
+          "doi": "10.1080/02786828508959066",
+          "note": "The tested cyclone whose size, flow and oil mist cyclone05_dirgo_leith_validation takes.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1080/02786828508959066: authors, title, container, volume, issue, pages and year matched; the equations are those the engine implements and docs/theoryGuide.tex sec:cyclone states; paper not read for this page; its measured curves are in the paper only",
+            "date": "2026-12-23"
           }
         }
       ]

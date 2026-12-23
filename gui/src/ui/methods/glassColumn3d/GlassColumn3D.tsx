@@ -51,12 +51,12 @@ export interface GlassColumn3DProps {
 }
 
 /** What the scene draws for the eye, with no engine number behind its look (design C672 3D, section 3.2). */
-export const ILLUSTRATIVE_LINE = "Illustrative (grey, drawn for the eye): the froth and its height (a drawing law on the flood approach: "
+export const ILLUSTRATIVE_LINE = "Illustrative (gray, drawn for the eye): the froth and its height (a drawing law on the flood approach: "
   + "the froth touches the plate above at 1, and above 1 drops are carried through that plate), bubble size and motion, "
   + "the film and the ripples of the liquid, the look and the scale of the condensate film on the coil, "
   + "the thickness of the reflux and distillate streams, the liquid level in the flask, "
   + "the condenser coil, the glassware, the stand and the room.";
-export const ENGINE_LINE = "Engine: the colour of each plate (x), the downcomer level (backup), how high each plate froths "
+export const ENGINE_LINE = "Engine: the color of each plate (x), the downcomer level (backup), how high each plate froths "
   + "(flood approach), how much condensate runs on the coil (condenser duty), the heater display, the labels of the schematic. "
   + "Bubble count and arrow widths follow the stage flows.";
 
@@ -86,7 +86,7 @@ function RampLegend({ lightKey }: { lightKey: string }) {
       <div style={{ display: "flex", justifyContent: "space-between", width: 160 }}>
         <Text size="xs">0</Text><Text size="xs">x {lightKey}</Text><Text size="xs">1</Text>
       </div>
-      <Text size="xs" c="dimmed" data-legend="short">Grey: illustrative (list under the picture).</Text>
+      <Text size="xs" c="dimmed" data-legend="short">Gray: illustrative (list under the picture).</Text>
     </div>
   );
 }
@@ -136,7 +136,7 @@ export default function GlassColumn3D(p: GlassColumn3DProps) {
       {webgl2 && <div style={{ flex: "1 1 320px", maxWidth: 560 }} data-legend="list">
         <Text size="xs" data-legend="engine">{ENGINE_LINE}</Text>
         <Text size="xs" c="dimmed" data-legend="illustrative">{ILLUSTRATIVE_LINE}</Text>
-        <Text size="xs" c="dimmed" data-legend="sound">Sound: rate and loudness follow the engine&apos;s flows and duty; the timbre is synthesised, illustrative.</Text>
+        <Text size="xs" c="dimmed" data-legend="sound">Sound: rate and loudness follow the engine&apos;s flows and duty; the timbre is synthesized, illustrative.</Text>
       </div>}
     </div>
   );

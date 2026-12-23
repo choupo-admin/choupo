@@ -135,8 +135,8 @@ export const FLASH_OPS = ["expand", "throttle", "halfBoil", "dewP"] as const;
 export const FLASH_PAIRS: Readonly<Record<(typeof FLASH_OPS)[number], { pair: string; given: string }>> = {
   expand: { pair: "P, S", given: "0.1 bar and the entropy of the 80 bar, 773.15 K steam" },
   throttle: { pair: "P, H", given: "1 bar and the enthalpy of liquid water at 10 bar, 450 K" },
-  halfBoil: { pair: "P, vapour fraction", given: "1 atm and a vapour fraction of 0.5" },
-  dewP: { pair: "T, vapour fraction", given: "373.15 K and a vapour fraction of 1" },
+  halfBoil: { pair: "P, vapor fraction", given: "1 atm and a vapor fraction of 0.5" },
+  dewP: { pair: "T, vapor fraction", given: "373.15 K and a vapor fraction of 1" },
 };
 export interface FlashState {
   T: number; P: number; x: number; h: number; s: number; plateau: boolean;

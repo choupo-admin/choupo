@@ -153,7 +153,7 @@ export function TankBench({ preset, initialFill = TANK_KNOBS.defaultFill, initia
   return (
     <Stack gap="sm" data-experiment="tank">
       <Text size="sm">
-        A rigid, sealed tank holds water and its vapour, with no air, and is heated from {TANK_T_START - 273.15} °C.
+        A rigid, sealed tank holds water and its vapor, with no air, and is heated from {TANK_T_START - 273.15} °C.
         The orange handles in the picture and the sliders below do the same.  The slider of the fill sets the mean density, which is how full the tank is; the slider of the temperature
         steps through the rows of the engine.
       </Text>
@@ -209,7 +209,7 @@ export function TankBench({ preset, initialFill = TANK_KNOBS.defaultFill, initia
               <Table.Tbody>
                 <Table.Tr data-number-of="engine"><Table.Td>temperature</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(s.T)}</Table.Td><Table.Td>K</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
                 <Table.Tr data-number-of="engine"><Table.Td>pressure</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(s.p / 1e6)}</Table.Td><Table.Td>MPa</Table.Td><Table.Td>engine</Table.Td></Table.Tr>
-                <Table.Tr data-number-of="page"><Table.Td>vapour quality</Table.Td><Table.Td style={{ textAlign: "right" }}>{x === null ? "—" : g4(x)}</Table.Td><Table.Td>–</Table.Td><Table.Td>page</Table.Td></Table.Tr>
+                <Table.Tr data-number-of="page"><Table.Td>vapor quality</Table.Td><Table.Td style={{ textAlign: "right" }}>{x === null ? "—" : g4(x)}</Table.Td><Table.Td>–</Table.Td><Table.Td>page</Table.Td></Table.Tr>
                 <Table.Tr data-number-of="page"><Table.Td>liquid level, volume fraction</Table.Td><Table.Td style={{ textAlign: "right" }}>{s.level === null ? "—" : g4(s.level)}</Table.Td><Table.Td>–</Table.Td><Table.Td>page</Table.Td></Table.Tr>
                 <Table.Tr data-number-of="page"><Table.Td>heat added since {TANK_T_START - 273.15} °C, Q/m</Table.Td><Table.Td style={{ textAlign: "right" }}>{g5(heatSince(start, s) / 1000)}</Table.Td><Table.Td>kJ/kg</Table.Td><Table.Td>page</Table.Td></Table.Tr>
                 <Table.Tr data-number-of="page"><Table.Td>temperature at which one phase is left</Table.Td><Table.Td style={{ textAlign: "right" }}>{join ? g5(join.T) : "—"}</Table.Td><Table.Td>K</Table.Td><Table.Td>page</Table.Td></Table.Tr>
@@ -228,7 +228,7 @@ export function TankBench({ preset, initialFill = TANK_KNOBS.defaultFill, initia
           <Text size="sm" mt={4}>
             Inside the dome the pressure is the same function of temperature for every fill; the fills differ only in
             what the heat does to the level.  A fill below the critical density loses its liquid and a fill above it
-            loses its vapour.
+            loses its vapor.
           </Text>
         </Box>
       )}

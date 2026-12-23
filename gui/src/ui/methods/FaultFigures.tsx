@@ -149,7 +149,7 @@ export function HumidistatFigure(): JSX.Element {
     <Box data-figure="humidistat">
       {grid(<>
         <KnobSlider knob={knob("heat", "warming of the air at the sensor while running", 0, 3, 0.1, "K")} value={heat} onChange={setHeat} />
-        <KnobSlider knob={knob("width", "width of the on/off band, centred on 52.5 %", 2, 20, 0.5, "points")} value={width} onChange={setWidth} />
+        <KnobSlider knob={knob("width", "width of the on/off band, centered on 52.5 %", 2, 20, 0.5, "points")} value={width} onChange={setWidth} />
       </>)}
       <TraceChart x={tr.t} xLabel="time, h" yLabel="relative humidity, %" id="humidistat"
         ariaLabel="Relative humidity of the room and as the unit's sensor sees it"
@@ -485,7 +485,7 @@ export function ChartFigure(): JSX.Element {
       </>)}
       <TraceChart x={x} xLabel="sample" yLabel="in standard deviations" id="chart" height={170}
         ariaLabel="A Shewhart chart with three-sigma limits and a shift of the mean after sample 40"
-        series={[{ label: "measurement (standardised)", y }]}
+        series={[{ label: "measurement (standardized)", y }]}
         bands={[{ y: 3, label: "upper limit" }, { y: -3, label: "lower limit" }, { y: 0, label: "mean", color: "#868e96" }]}
         spans={[{ from: at, to: n - 1, color: "#ff8787" }]} />
       <Readout id="chart">

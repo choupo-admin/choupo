@@ -39,19 +39,19 @@
 import type { LessonStep, SymbolGloss } from "./lessonStep.js";
 export type { LessonStep, SymbolGloss };
 
-export const PHASES_OPENING = "Where a liquid and its vapour touch, molecules cross the surface both ways, and at equilibrium "
+export const PHASES_OPENING = "Where a liquid and its vapor touch, molecules cross the surface both ways, and at equilibrium "
   + "the crossings balance: nothing observable changes with time.  What the two phases then share is a short list: the "
   + "temperature, the pressure and, component by component, the chemical potential.  Three things follow from that list "
   + "alone, with no model of the liquid: the number of variables that can still be chosen, the way a component's share "
   + "of the pressure is read, and the ratio in which each component divides between the phases.  The chapter reads them "
   + "on one liquid of benzene and toluene, the feed of the first distillation tutorial: the temperature at which the "
-  + "first bubble of vapour appears, the temperature at which the last drop of liquid disappears, and the state between.";
+  + "first bubble of vapor appears, the temperature at which the last drop of liquid disappears, and the state between.";
 
 export const PHASES_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Two phases in one closed vessel",
-    body: "Put a liquid and a vapour of the same components in a closed vessel held at one temperature and one pressure, "
+    body: "Put a liquid and a vapor of the same components in a closed vessel held at one temperature and one pressure, "
       + "and wait.  What can be measured settles: the amounts of each phase, and the composition of each.  The state is "
       + "called equilibrium when it no longer changes by itself and nothing is being supplied from outside.  Each phase is "
       + "a system of its own with its own amounts of each component, so the vessel holds as many compositions as it holds "
@@ -60,8 +60,8 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "and moving a small amount of one component from one phase to the other cannot lower it.  That statement is the "
       + "condition of equilibrium of the next section; it is written with the {@chemical-potential|chemical potential} of "
       + "each component, the change of the Gibbs energy per mole of that component added to a phase.",
-    note: "A vapour and a liquid of one component are the simplest case, read on water in the next section; "
-      + "the same statements hold for a mixture of any number of components and for any pair of phases, solid or liquid or vapour.",
+    note: "A vapor and a liquid of one component are the simplest case, read on water in the next section; "
+      + "the same statements hold for a mixture of any number of components and for any pair of phases, solid or liquid or vapor.",
   },
   {
     n: 2,
@@ -69,22 +69,22 @@ export const PHASES_STEPS: readonly LessonStep[] = [
     body: "Three quantities are equal in the two phases at equilibrium.  The temperature, because heat would flow "
       + "otherwise; the pressure, because the interface would move otherwise; and the chemical potential of every "
       + "component, because that component would cross otherwise from the phase where it is higher.  Written for a "
-      + "liquid \\(\\mathrm{L}\\) and a vapour \\(\\mathrm{V}\\), the third is one equation for each component.  The "
+      + "liquid \\(\\mathrm{L}\\) and a vapor \\(\\mathrm{V}\\), the third is one equation for each component.  The "
       + "chemical potential is not measured; the {@fugacity|fugacity}, a pressure with the same information, is, and the "
       + "{@equilibrium-criterion|equality of the chemical potentials} is the equality of the fugacities.  For a pure fluid the page reads the "
       + "equality on the engine's own numbers: the two states of water at 450 K on its {@saturation|saturation line}, as the chapter "
       + "on the Gibbs energy computes them, have the same Gibbs energy and the same fugacity coefficient.  For a mixture "
       + "the two sides of the equality are not printed by the engine, and the rest of the chapter reads their "
-      + "consequence instead: a vapour composition that goes with each liquid composition.  The derivation of the "
+      + "consequence instead: a vapor composition that goes with each liquid composition.  The derivation of the "
       + "criterion for a liquid mixture, and the models that evaluate its two sides, are the chapter on liquid mixtures.",
     formula: String.raw`T^{\mathrm{L}} = T^{\mathrm{V}}, \qquad P^{\mathrm{L}} = P^{\mathrm{V}}, \qquad \mu_i^{\mathrm{L}} = \mu_i^{\mathrm{V}} \quad (i = 1, \dots, C)`,
     where: [
       { sym: "T^{\\mathrm{L}}", means: "Temperature of the liquid phase.", unit: "K" },
-      { sym: "T^{\\mathrm{V}}", means: "Temperature of the vapour phase.", unit: "K" },
+      { sym: "T^{\\mathrm{V}}", means: "Temperature of the vapor phase.", unit: "K" },
       { sym: "P^{\\mathrm{L}}", means: "Pressure of the liquid phase.", unit: "Pa" },
-      { sym: "P^{\\mathrm{V}}", means: "Pressure of the vapour phase.", unit: "Pa" },
+      { sym: "P^{\\mathrm{V}}", means: "Pressure of the vapor phase.", unit: "Pa" },
       { sym: "\\mu_i^{\\mathrm{L}}", means: "Chemical potential of component i in the liquid.", unit: "J/mol" },
-      { sym: "\\mu_i^{\\mathrm{V}}", means: "Chemical potential of component i in the vapour.", unit: "J/mol" },
+      { sym: "\\mu_i^{\\mathrm{V}}", means: "Chemical potential of component i in the vapor.", unit: "J/mol" },
       { sym: "i", means: "Index of a component.", unit: "-" },
       { sym: "C", means: "Number of components.", unit: "-" },
     ],
@@ -92,7 +92,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       tool: "mixture-equilibrium",
       toolLabel: "Liquid mixtures",
       stepTitle: "The system and the criterion of equilibrium",
-      body: "That chapter states the criterion for a liquid and its vapour, in terms of the fugacity of each component in each phase, and builds the models of the liquid on it.",
+      body: "That chapter states the criterion for a liquid and its vapor, in terms of the fugacity of each component in each phase, and builds the models of the liquid on it.",
     },
   },
   {
@@ -106,12 +106,12 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "freely before the others are fixed.  Count the unknowns: the temperature, the pressure, and for each of the "
       + "\\(\\Pi\\) phases the mole fractions of the \\(C\\) components, of which \\(C-1\\) are independent.  Count the "
       + "equations: for each component the chemical potential is equal in all the phases, which is \\(\\Pi-1\\) equations "
-      + "per component.  The free variables are the unknowns less the equations.  Water with a liquid and a vapour present "
+      + "per component.  The free variables are the unknowns less the equations.  Water with a liquid and a vapor present "
       + "has one free variable: choose the temperature and the pressure is the saturation pressure of the page on pure "
-      + "fluids.  Benzene and toluene with a liquid and a vapour have two: with the pressure chosen, one more number "
+      + "fluids.  Benzene and toluene with a liquid and a vapor have two: with the pressure chosen, one more number "
       + "(the temperature, or the composition of either phase) fixes the rest.  The rule counts "
-      + "intensive variables only, those that do not depend on how much of the system there is; the vapour fraction and "
-      + "the flows of a problem are not among them (for a feed of known composition the vapour fraction can stand in "
+      + "intensive variables only, those that do not depend on how much of the system there is; the vapor fraction and "
+      + "the flows of a problem are not among them (for a feed of known composition the vapor fraction can stand in "
       + "for the temperature, as the section on the first bubble and the last drop does), and the count of the specifications of a problem statement, taken "
       + "in the chapter on process formulation, is a different count of the same kind of thing: "
       + "the {@degrees-of-freedom|degrees of freedom} of a problem that has flows as well as intensive variables.",
@@ -145,30 +145,30 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       { id: "k-value", name: "K-value",
         terms: ["K-value", "K-values"] },
     ],
-    body: "The partial pressure of a component in a vapour is the share of the pressure that the component carries, its "
-      + "mole fraction in the vapour times the total pressure.  The partial pressures of the components add up to the "
+    body: "The partial pressure of a component in a vapor is the share of the pressure that the component carries, its "
+      + "mole fraction in the vapor times the total pressure.  The partial pressures of the components add up to the "
       + "total, which is Dalton's way of saying that the mole fractions add up to one.  At equilibrium with a liquid, "
-      + "the partial pressure of a component is what the liquid fixes: for an ideal liquid and an ideal-gas vapour it is "
-      + "{@raoult-law|Raoult's law}, the mole fraction of the component in the liquid times the {@vapour-pressure|vapour pressure} of the "
+      + "the partial pressure of a component is what the liquid fixes: for an ideal liquid and an ideal-gas vapor it is "
+      + "{@raoult-law|Raoult's law}, the mole fraction of the component in the liquid times the {@vapour-pressure|vapor pressure} of the "
       + "pure component at the temperature.  The K-value is the same fact written as a ratio: the mole fraction of a component in "
-      + "the vapour divided by its mole fraction in the liquid, the factor by which the vapour is richer in it than "
-      + "the liquid.  A K-value above one means the component concentrates in the vapour, one below one that it stays "
+      + "the vapor divided by its mole fraction in the liquid, the factor by which the vapor is richer in it than "
+      + "the liquid.  A K-value above one means the component concentrates in the vapor, one below one that it stays "
       + "in the liquid.  For an ideal pair the K-value depends on the temperature and the pressure only, and is the "
-      + "vapour pressure divided by the total pressure; for a real pair it depends on the compositions too, and the "
+      + "vapor pressure divided by the total pressure; for a real pair it depends on the compositions too, and the "
       + "chapters on the models of the liquid and on the flash write how.  The page forms the K-value of each component "
-      + "at the three states of the next section, from the compositions the engine returns, and shows that the vapour "
+      + "at the three states of the next section, from the compositions the engine returns, and shows that the vapor "
       + "is richer in benzene than the liquid at every one of them while the K-value of toluene stays below one.",
     formula: String.raw`p_i = y_i\,P \qquad \sum_i p_i = P \qquad K_i = \frac{y_i}{x_i}`,
     where: [
-      { sym: "p_i", means: "Partial pressure of component i in the vapour.", unit: "Pa" },
-      { sym: "y_i", means: "Mole fraction of component i in the vapour.", unit: "mol/mol" },
+      { sym: "p_i", means: "Partial pressure of component i in the vapor.", unit: "Pa" },
+      { sym: "y_i", means: "Mole fraction of component i in the vapor.", unit: "mol/mol" },
       { sym: "x_i", means: "Mole fraction of component i in the liquid.", unit: "mol/mol" },
       { sym: "P", means: "Total pressure.", unit: "Pa" },
       { sym: "K_i", means: "K-value of component i.", unit: "-" },
       { sym: "i", means: "Index of a component.", unit: "-" },
     ],
-    note: "The page forms the partial pressures as the product of the engine's vapour mole fraction and the pressure, "
-      + "and the K-values as the ratio of the engine's two mole fractions.  It does not evaluate the vapour pressure "
+    note: "The page forms the partial pressures as the product of the engine's vapor mole fraction and the pressure, "
+      + "and the K-values as the ratio of the engine's two mole fractions.  It does not evaluate the vapor pressure "
       + "of either component or multiply it by a liquid composition: that is a law of the liquid, evaluated by the engine.",
   },
   {
@@ -183,27 +183,27 @@ export const PHASES_STEPS: readonly LessonStep[] = [
         terms: ["tie line", "tie lines"] },
     ],
     body: "A liquid of fixed composition, heated at constant pressure, stays liquid up to one temperature and then forms its "
-      + "first bubble of vapour.  That temperature is the bubble point, and the bubble has a composition of its own: it is "
-      + "richer in the more volatile component than the liquid it comes from.  Heated further the liquid and the vapour "
+      + "first bubble of vapor.  That temperature is the bubble point, and the bubble has a composition of its own: it is "
+      + "richer in the more volatile component than the liquid it comes from.  Heated further the liquid and the vapor "
       + "both change composition, and at a second temperature the last drop of liquid disappears: the dew point, "
-      + "the temperature at which a vapour of that composition forms its first drop on cooling, and the drop is richer "
+      + "the temperature at which a vapor of that composition forms its first drop on cooling, and the drop is richer "
       + "in the less volatile component.  Between the two temperatures the feed is two phases, and with the pressure chosen "
-      + "one of the two free variables of the phase rule is left: the page chooses the vapour fraction, and the engine "
+      + "one of the two free variables of the phase rule is left: the page chooses the vapor fraction, and the engine "
       + "returns the temperature and the two compositions.  At each temperature of the window the two compositions are the ends of a "
-      + "tie line, the horizontal segment of the temperature-composition diagram that joins the liquid and the vapour "
-      + "that coexist.  The fraction of the feed that is vapour is the share of the tie line on the liquid side, "
+      + "tie line, the horizontal segment of the temperature-composition diagram that joins the liquid and the vapor "
+      + "that coexist.  The fraction of the feed that is vapor is the share of the tie line on the liquid side, "
       + "the {@lever-rule|lever rule} written on the composition axis.  The engine is asked for three states of one feed at "
-      + "one pressure, with the vapour fraction at 0, 1 and one half; the figure draws them.  The feed of the first "
+      + "one pressure, with the vapor fraction at 0, 1 and one half; the figure draws them.  The feed of the first "
       + "distillation tutorial, the same liquid at 370 K, lies between the two temperatures: it enters that column as two phases.",
     formula: String.raw`\text{bubble: } \sum_i K_i\,x_i = 1 \qquad \text{dew: } \sum_i \frac{y_i}{K_i} = 1 \qquad \psi = \frac{z - x}{y - x}`,
     where: [
       { sym: "K_i", means: "K-value of component i at the temperature and pressure of the state.", unit: "-" },
       { sym: "x_i", means: "Mole fraction of component i in the liquid.", unit: "mol/mol" },
-      { sym: "y_i", means: "Mole fraction of component i in the vapour.", unit: "mol/mol" },
-      { sym: "\\psi", means: "Vapour fraction of the feed, moles of vapour per mole of feed.", unit: "mol/mol" },
+      { sym: "y_i", means: "Mole fraction of component i in the vapor.", unit: "mol/mol" },
+      { sym: "\\psi", means: "Vapor fraction of the feed, moles of vapor per mole of feed.", unit: "mol/mol" },
       { sym: "z", means: "Mole fraction of the first component in the feed.", unit: "mol/mol" },
       { sym: "x", means: "Mole fraction of the first component in the liquid at the end of the tie line.", unit: "mol/mol" },
-      { sym: "y", means: "Mole fraction of the first component in the vapour at the end of the tie line.", unit: "mol/mol" },
+      { sym: "y", means: "Mole fraction of the first component in the vapor at the end of the tie line.", unit: "mol/mol" },
     ],
     note: "For a binary at fixed pressure the temperature fixes both compositions inside the window; the "
       + "phase rule counted two free variables, the pressure and one more.  The solution of the bubble point of a general mixture, "
@@ -224,11 +224,11 @@ export const PHASES_VARIANTS: readonly PhasesVariant[] = [
   { id: "mixtures", question: "A liquid that is not ideal",
     answer: "The K-value then carries an activity coefficient that depends on the composition, and an azeotrope can appear.  The chapter on liquid mixtures gives the criterion and the family of models; its last step draws the map of what lies outside it.",
     chapters: ["mixture-equilibrium"], where: "" },
-  { id: "two-liquids", question: "Two liquid phases instead of a liquid and a vapour",
+  { id: "two-liquids", question: "Two liquid phases instead of a liquid and a vapor",
     answer: "The same equalities hold between the two liquids; the question is whether a mixture splits, which the Gibbs energy of mixing answers.",
     chapters: ["how-many-phases"], where: "" },
   { id: "flash", question: "Solving the flash and drawing the equilibrium curve",
-    answer: "The vapour fraction of a feed at a given temperature and pressure, the operating line and the equilibrium curve of a binary.",
+    answer: "The vapor fraction of a feed at a given temperature and pressure, the operating line and the equilibrium curve of a binary.",
     chapters: ["flash-operating-line"], where: "" },
   { id: "pure", question: "One component instead of two",
     answer: "The bubble and dew points coincide, and the saturation line replaces the window.",
@@ -242,13 +242,13 @@ export const PHASES_LIMITS: readonly { id: string; title: string; body: string }
   {
     id: "ideal-pair",
     title: "The pair is ideal by declaration",
-    body: "The liquid is declared ideal and the vapour an ideal gas in every run of the chapter.  Benzene and toluene "
+    body: "The liquid is declared ideal and the vapor an ideal gas in every run of the chapter.  Benzene and toluene "
       + "are close to that, at atmospheric pressure; the numbers of the chapter are what the declared model gives, and "
       + "no measurement of the pair is set beside them.",
   },
   {
     id: "extrapolated-antoine",
-    title: "The vapour pressure of benzene is evaluated outside the range of its record",
+    title: "The vapor pressure of benzene is evaluated outside the range of its record",
     body: "The temperatures of the window lie above the range for which the correlation of the benzene record was "
       + "fitted, and the engine announces the extrapolation in every run.  The temperatures of the bubble and the dew point "
       + "carry that uncertainty; the page does not estimate it.",
@@ -292,12 +292,12 @@ export const PHASES_PROBLEMS: readonly PhasesProblem[] = [
   },
   {
     n: 2, title: "The share of the pressure",
-    statement: `A vapour of three components with mole fractions ${R.dalton.y.join(", ")} is at a total pressure of ${R.dalton.P} Pa.  `
+    statement: `A vapor of three components with mole fractions ${R.dalton.y.join(", ")} is at a total pressure of ${R.dalton.P} Pa.  `
       + "Calculate the partial pressure of each component and check that they add up to the total.",
   },
   {
-    n: 3, title: "A vapour from a K-value",
+    n: 3, title: "A vapor from a K-value",
     statement: `A liquid of two components with mole fractions ${R.k.x.join(" and ")} is at ${R.k.P} Pa and at a temperature where the K-values of the two are ${R.k.K.join(" and ")}.  `
-      + "Calculate the vapour mole fraction that each K-value asks for and the pressure that goes with it.  Say what the sum of these mole fractions tells about the liquid.",
+      + "Calculate the vapor mole fraction that each K-value asks for and the pressure that goes with it.  Say what the sum of these mole fractions tells about the liquid.",
   },
 ];

@@ -212,18 +212,18 @@ describe("(b) the tree is total and consistent with the feed-form tables", () =>
     expect(r.picks).toEqual(["tray"]);
     expect(r.reasons.map((x) => x.text).join(" ")).toMatch(/books disagree/);
   });
-  it("a fine powder, continuous: Perry's fluidised bed 'if not too dusty' is said as a disagreement", () => {
+  it("a fine powder, continuous: Perry's fluidized bed 'if not too dusty' is said as a disagreement", () => {
     const r = recommend({ ...DEFAULT_INPUTS, feed: "granular", mode: "continuous", size: "fine" });
     const t = r.reasons.map((x) => x.text).join(" ");
     expect(t).toMatch(/BOOKS DISAGREE/);
     expect(t).toMatch(/if not too dusty/);
-    expect(t).toMatch(/100 mesh \(150 micrometres\)/);
+    expect(t).toMatch(/100 mesh \(150 micrometers\)/);
     expect(t).toMatch(/entrain/);
     expect(r.reasons.flatMap((x) => x.src)).toEqual(expect.arrayContaining(["muj-rotary", "perry-t12-11", "vtl-cont-tree"]));
   });
   it("the co-current note is attached only to spray and rotary picks (and its siblings to bed and belt)", () => {
     const cocurrent = /run the spray or rotary dryer co-current/;
-    const mixed = /well-mixed continuous fluidised bed has one temperature/;
+    const mixed = /well-mixed continuous fluidized bed has one temperature/;
     const belt = /blows the gas through the bed/;
     for (const i of everyInput().filter((x) => !x.quick && !x.flammable && !x.sticky)) {
       const r = recommend(i);
@@ -423,7 +423,7 @@ describe("(e) the types the engine models open their case", () => {
       expect(flow, name).toMatch(new RegExp(`type\\s+${unit[id]}\\s*;`));
       expect(stepText(9), unit[id]).toContain(unit[id]);
     });
-  it("the rendered page carries one open-case button per modelled type", () => {
+  it("the rendered page carries one open-case button per modeled type", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(DryerSelectionTool)));
     for (const id of withCase) expect(html).toContain(`data-engine-case="${DRYERS[id].engine!.name}"`);
   });
@@ -489,13 +489,13 @@ describe("(f) the drawings are constructed, not copied", () => {
   });
   it("spray: gas at the roof, the exhaust duct from the cone to a cyclone with a fines outlet", () => {
     const html = svgOf("spray");
-    for (const w of ["hot gas", "atomiser", "exhaust gas", "cyclone", "fines", "powder"]) expect(html, w).toContain(`>${w}<`);
+    for (const w of ["hot gas", "atomizer", "exhaust gas", "cyclone", "fines", "powder"]) expect(html, w).toContain(`>${w}<`);
   });
   it("fluid bed: an overflow weir and a cyclone", () => {
     const html = svgOf("fluidBed");
     for (const w of ["weir", "cyclone", "fines", "dry product", "plenum"]) expect(html, w).toContain(`>${w}<`);
   });
-  it("tray: recirculation duct, fresh air, a small exhaust, heater and fan; the wet trays are in the feed colour", () => {
+  it("tray: recirculation duct, fresh air, a small exhaust, heater and fan; the wet trays are in the feed color", () => {
     const html = svgOf("tray");
     for (const w of ["recirculated air", "fresh air", "small exhaust", "heater", "fan"]) expect(html, w).toContain(`>${w}<`);
     expect((html.match(new RegExp(`<rect [^>]*fill="${FEED_COLOR}"`, "g")) ?? []).length).toBe(5);
@@ -519,17 +519,17 @@ describe("(f) the drawings are constructed, not copied", () => {
   });
   it("drum: dips into the pan, a knife on the surface, a rotation arrow, a hood", () => {
     const html = svgOf("drum");
-    for (const w of ["knife", "steam", "vapour hood", "dry flakes", "wet feed"]) expect(html, w).toContain(`>${w}<`);
+    for (const w of ["knife", "steam", "vapor hood", "dry flakes", "wet feed"]) expect(html, w).toContain(`>${w}<`);
     expect(html).toMatch(/<polygon points="[^"]+" fill="var\(--mantine-color-text\)"/); // the arrow head
     expect(html).toMatch(/fill="#2a78d6" opacity="0.3"/); // the pan of feed
   });
-  it("freeze: the condenser is a cold surface, not the colour of the feed", () => {
+  it("freeze: the condenser is a cold surface, not the color of the feed", () => {
     const html = svgOf("freeze");
     expect(html).toContain(`stroke="${COLD_COLOR}"`);
     // the feed colour is on the 18 vials only
     expect((html.match(new RegExp(`stroke="${FEED_COLOR}"`, "g")) ?? []).length).toBe(18);
   });
-  it("the legend names the cold colour and the wet material", () => {
+  it("the legend names the cold color and the wet material", () => {
     const html = renderToStaticMarkup(createElement(MantineProvider, null, createElement(DryerSelectionTool)));
     expect(html).toContain("cold surface or cooling air");
     expect(html).toContain("wet feed or wet material");
@@ -896,10 +896,10 @@ describe("(j) the agitated vacuum dryer: a pick where the books name it, a batch
 });
 
 describe("(k) the three questions are in the tree as warnings, each with its pages", () => {
-  it("a flammable dust or vapour adds a warning on every answer, different for batch and continuous", () => {
+  it("a flammable dust or vapor adds a warning on every answer, different for batch and continuous", () => {
     for (const i of everyInput().filter((x) => x.flammable && x.feed !== "sheet")) {
       const w = recommend(i).warnings.map((x) => x.text).join(" ");
-      expect(w, JSON.stringify(i)).toMatch(/Dust or solvent vapour that can burn/);
+      expect(w, JSON.stringify(i)).toMatch(/Dust or solvent vapor that can burn/);
     }
     const b = questionWarnings({ ...base, mode: "batch", flammable: true })[0]!;
     const c = questionWarnings({ ...base, mode: "continuous", flammable: true })[0]!;
@@ -1103,7 +1103,7 @@ describe("Selection of dryers: a handbook chapter, the tree first, nothing locke
     const note = DRYER_SELECTION_STEPS.find((s) => s.n === 6)!.note!;
     expect(note).toMatch(/Engine and textbook differ/);
     expect(note).toMatch(/local wet-bulb temperature in both periods/);
-    expect(note).toMatch(/warm-up is not modelled/);
+    expect(note).toMatch(/warm-up is not modeled/);
     // each hypothesis the note lists is one the unit's header announces
     const header = read("src/unitOperations/heatTransfer/ConvectiveDryer.H");
     for (const h of ["Lewis = 1 in the wet-bulb equation", "one k_Y over the whole area", "adiabatic shell",

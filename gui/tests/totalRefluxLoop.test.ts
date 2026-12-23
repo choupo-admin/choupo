@@ -116,7 +116,7 @@ describe("what is drawn", () => {
     const html = render(totalRefluxLoop(loadUnit("ratebased04_schulz_delft_0p02bar"))!);
     expect(html).toContain(TOTAL_REFLUX_LABEL);
     for (const a of ["vapour", "reflux", "boilup"]) expect(html).toContain(`total-reflux-${a}`);
-    expect(html).toContain("vapour to condenser");
+    expect(html).toContain("vapor to condenser");
     expect(html).toContain("specified at reboiler: pXylene 0.17, oXylene 0.83");
     expect(html).not.toContain("data-key=");
   });

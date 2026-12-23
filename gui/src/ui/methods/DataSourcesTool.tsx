@@ -47,6 +47,7 @@ import {
   EXCLUDED, LICENCE_CLASSES, PICKER, RECORD_LINES, SOURCES, bandPct, roundUp2,
   type LicenceClass,
 } from "./dataSourcesLesson.js";
+import { HELD_CASE, HeldOutFigure } from "./DataSourcesFigures.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
@@ -67,7 +68,7 @@ const PENDING = "The example is evaluated when the engine run has finished.";
 
 const CLASS_WORD: Record<LicenceClass, string> = {
   "public-domain": "public domain",
-  open: "open licence",
+  open: "open license",
   aggregator: "aggregator, no grant",
   noncommercial: "NonCommercial",
   "no-grant": "no grant",
@@ -123,7 +124,7 @@ function SourceMap(): JSX.Element {
     <Box>
       <Title order={6}>The map of free sources</Title>
       <OriginMark of="reference"
-        note="each licence as the source's own page states it, on the date shown" />
+        note="each license as the source's own page states it, on the date shown" />
       <Stack gap="xs" mt={6}>
         {SOURCES.map((s) => (
           <Box key={s.id} px="sm" py={8} data-source={s.id} style={CARD}>
@@ -134,7 +135,7 @@ function SourceMap(): JSX.Element {
             <Text size="xs" mt={4}><b>Holds:</b> {s.holds}</Text>
             <Text size="xs"><b>Access:</b> {s.access}</Text>
             <Text size="xs"><b>Citation:</b> {s.cite}</Text>
-            <Text size="xs"><b>Licence:</b> {s.licence}</Text>
+            <Text size="xs"><b>License:</b> {s.licence}</Text>
             <Text size="xs"><b>Treatment under Choupo's policy:</b> {s.allows}</Text>
             <Text size="xs" c="dimmed">Read {s.date}: {s.read}.</Text>
             <Anchor href={s.url} target="_blank" rel="noopener noreferrer"
@@ -338,9 +339,9 @@ export function DataSourcesTool(): JSX.Element {
 
   // ---- Example 1: the treatment of six data -------------------------------------
   const example1 = (
-    <Example n={1} title="Treatment of six data of a design project by licence class">
+    <Example n={1} title="Treatment of six data of a design project by license class">
       <OriginMark of="reference"
-        note="the treatments follow from the licences read on the dates shown; the six data are constructed on the real sources" />
+        note="the treatments follow from the licenses read on the dates shown; the six data are constructed on the real sources" />
       <PanTable>
         <Table.Thead>
           <Table.Tr>
@@ -410,7 +411,7 @@ export function DataSourcesTool(): JSX.Element {
           <Text size="sm" data-example-band="">
             The held-out rows are {reading.held.map((r) => r.row).join(", ")}, with a mean temperature of
             {" "}{fx(reading.meanT, 2)} K and a largest stated uncertainty of {fx(reading.maxU, 2)} K.  The case
-            gives the errors of the catalogue's vapour-pressure models at the pure endpoints as
+            gives the errors of the catalogue's vapor-pressure models at the pure endpoints as
             {" "}{fx(reading.endpoints.water, 3)} K for water and {fx(reading.endpoints.ethanol, 3)} K for ethanol.
             Then Δ<sub>max</sub> = {fx(reading.maxU, 2)} + {fx(reading.endpoints.water, 3)} + {fx(reading.endpoints.ethanol, 3)} = {fx(dmax, 3)} K,
             b<sub>raw</sub> = 100 × {fx(dmax, 3)} / {fx(reading.meanT, 2)} = {fx(raw, 4)} %, and b = {fx(up, 3)} % after rounding up.{" "}
@@ -468,12 +469,21 @@ export function DataSourcesTool(): JSX.Element {
             the deviation is {rel <= 1 ? "not larger than" : "larger than"} the uncertainty with which the
             measurement is known.  The band, {fx(bandEngine, 3)} % of {fx(reading.meanT, 2)} K, is {fx(bandK, 3)} K;
             the deviation is {fx(100 * aadK! / bandK, 0)} % of it, and the verdict is {String(verdict)}.
-            A deviation not larger than the uncertainty of the held-out measurements cannot be told from the
-            scatter of the measurements themselves.
+            A mean deviation not larger than the mean uncertainty of the held-out measurements cannot be told,
+            as a mean, from the scatter of the measurements themselves; the figure below shows the four points
+            one by one, each against its own uncertainty.
           </Text>
         );
       })() : <Text size="sm" c="dimmed">{PENDING}</Text>}
     </Example>
+  );
+
+  // ---- the drawn figure: the four points behind the mean -----------------------------
+  const heldOut = reading && (
+    <HeldOutFigure reading={reading} mark={<OriginMark of={["engine", "page", "reference"]}
+      run={{ mode: "recorded", case: HELD_CASE, commit: "stored results" }}
+      arithmetic="mean of the four distances; allowance = U_max + δ_1 + δ_2"
+      note="the differences are the engine's run of the case; the uncertainties and the endpoint errors are the case's files" />} />
   );
 
   // ---- Example 6: the band of the catalogue's pair -----------------------------------
@@ -508,7 +518,7 @@ export function DataSourcesTool(): JSX.Element {
     { id: "sources", title: title(2), pieces: [step(2), bench(<SourceMap />), bench(<Excluded />)] },
     { id: "licence-classes", title: title(3), pieces: [step(3), bench(<LicenceTable />), bench(example1)] },
     { id: "origin-words", title: title(4), pieces: [step(4), bench(example2)] },
-    { id: "uncertainty", title: title(5), pieces: [step(5), bench(example3), bench(example4), bench(example5)] },
+    { id: "uncertainty", title: title(5), pieces: [step(5), bench(example3), bench(example4), bench(example5), ...(heldOut ? [bench(heldOut)] : [])] },
     {
       id: "citation", title: title(6),
       pieces: [
@@ -545,7 +555,7 @@ export function DataSourcesTool(): JSX.Element {
 
   const doc: LessonDoc = {
     form: "handbook",
-    title: "Sources of property data: selection, licence and provenance",
+    title: "Sources of property data: selection, license and provenance",
     question: DS_OPENING,
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">

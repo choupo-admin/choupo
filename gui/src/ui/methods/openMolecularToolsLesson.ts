@@ -75,7 +75,7 @@ export const OT_GROUPS: readonly OtGroupRow[] = [
   },
   {
     id: "cosmo",
-    question: "Behaviour of a molecule in a liquid mixture with no mixture data",
+    question: "Behavior of a molecule in a liquid mixture with no mixture data",
     answer: "COSMO-type models: a quantum calculation gives a charge surface, the model turns it into activity coefficients.",
   },
   {
@@ -136,7 +136,7 @@ export const OT_CARDS: readonly OtCard[] = [
     id: "pyscf",
     group: "quantum",
     name: "PySCF",
-    computes: "Hartree-Fock, density functional and post-HF energies, analytic gradients and Hessians, geometry optimisation (with geomeTRIC), implicit-solvent models including COSMO, and a thermochemistry module (harmonic analysis, S, H, G).",
+    computes: "Hartree-Fock, density functional and post-HF energies, analytic gradients and Hessians, geometry optimization (with geomeTRIC), implicit-solvent models including COSMO, and a thermochemistry module (harmonic analysis, S, H, G).",
     licence: "Apache-2.0",
     licenceHow: "the LICENSE file in the repository (Apache License 2.0) and the project site's statement 'Distributed on GitHub under the Apache-2.0 license'",
     url: "https://pyscf.org",
@@ -155,7 +155,7 @@ export const OT_CARDS: readonly OtCard[] = [
         "res = thermo.thermo(mf, freq['freq_au'], 298.15, 101325)",
         "print(mf.e_tot, freq['freq_wavenumber'], res['S_tot'][0] * HARTREE2J * AVOGADRO)",
       ],
-      evidence: "ran with pyscf 2.15.1: E = -75.96098 Eh, frequencies 1790, 3972 and 4062 cm-1, S = 188.54 J/(mol K) for water at 298.15 K and 101325 Pa (a small basis on a geometry that was not optimised: a first look, not a result to quote).",
+      evidence: "ran with pyscf 2.15.1: E = -75.96098 Eh, frequencies 1790, 3972 and 4062 cm-1, S = 188.54 J/(mol K) for water at 298.15 K and 101325 Pa (a small basis on a geometry that was not optimized: a first look, not a result to quote).",
     },
     meets: "A molecule's ideal-gas heat capacity and entropy are what a Choupo component record carries as polynomial coefficients and as the formation datum (data/standards/components/ethanol.dat, s_298).  Choupo's gas-species table is read from the NASA Glenn report, public domain (bin/curate/nasa_tp2002_to_choupo.py).  Solvation charges are the input of Choupo's COSMO-SAC (the next two cards).",
     thesis: "Open sigma-profiles end to end: PySCF's COSMO model evaluated for the molecules of one chemical family, the surface charges averaged into a 51-point profile on Choupo's grid, and the COSMO-SAC constants refitted to that protocol as Ferrarini et al. did for their GAMESS profiles (Choupo requires each variant's profile protocol word for word), tested on activity coefficients at infinite dilution.",
@@ -164,7 +164,7 @@ export const OT_CARDS: readonly OtCard[] = [
     id: "psi4",
     group: "quantum",
     name: "Psi4",
-    computes: "Hartree-Fock, DFT, MP2, coupled cluster and SAPT energies, geometry optimisation, harmonic frequencies and a thermochemistry table (zero-point, enthalpy, entropy, Gibbs energy) from a rigid-rotor harmonic-oscillator analysis.",
+    computes: "Hartree-Fock, DFT, MP2, coupled cluster and SAPT energies, geometry optimization, harmonic frequencies and a thermochemistry table (zero-point, enthalpy, entropy, Gibbs energy) from a rigid-rotor harmonic-oscillator analysis.",
     licence: "LGPL-3.0",
     licenceHow: "COPYING.LESSER in the repository (GNU Lesser General Public License v3) and the project site's statement 'the truly open-source LGPL3 license'",
     url: "https://psicode.org",
@@ -226,8 +226,8 @@ export const OT_CARDS: readonly OtCard[] = [
       ],
       evidence: "the line is the model's own selector, quoted from src/thermo/activityCoefficient/CosmoSac.H; the case named in the install row predicts ethanol and water at 1 atm with no binary parameter beside a fitted NRTL pair and measured bubble temperatures.",
     },
-    meets: "A sigma-profile is the whole input.  The public catalogue ships the sets of the VT-2005 database as external references only; a student installs a copy they are entitled to with bin/choupo-import-cosmo into the private data/local tier.  The model stops with a named error when a component's profile is not installed.  The shipped witness runs on synthetic teaching profiles, labelled as such, and a second variant runs on the open LVPP profiles (GAMESS, MIT licence).",
-    thesis: "Choupo's COSMO-SAC made open end to end for one family of molecules: the molecule from a SMILES string (RDKit), the surface from an open quantum program (PySCF, for instance), the profile written by the averaging rule of bin/curate/lvpp_sigma_profile.py, and the activity coefficients checked against the shipped LVPP variant.  The licence of each file, and who may redistribute it, is half of the work.",
+    meets: "A sigma-profile is the whole input.  The public catalogue ships the sets of the VT-2005 database as external references only; a student installs a copy they are entitled to with bin/choupo-import-cosmo into the private data/local tier.  The model stops with a named error when a component's profile is not installed.  The shipped witness runs on synthetic teaching profiles, labeled as such, and a second variant runs on the open LVPP profiles (GAMESS, MIT license).",
+    thesis: "Choupo's COSMO-SAC made open end to end for one family of molecules: the molecule from a SMILES string (RDKit), the surface from an open quantum program (PySCF, for instance), the profile written by the averaging rule of bin/curate/lvpp_sigma_profile.py, and the activity coefficients checked against the shipped LVPP variant.  The license of each file, and who may redistribute it, is half of the work.",
   },
   {
     id: "opencosmo",
@@ -235,7 +235,7 @@ export const OT_CARDS: readonly OtCard[] = [
     name: "openCOSMO-RS",
     computes: "The COSMO-RS model in Python (a prototyping version) and in C++ with Python bindings; a conformer pipeline that turns SMILES strings into the quantum-chemical input; a COSMO-SAC-Phi variant.  Developed at the Institute of Thermal Separation Processes, TU Hamburg.",
     licence: "LGPL-3.0 (repositories); a sentence of the Python repository's README says GPL v2.0",
-    licenceHow: "the LICENSE files of openCOSMO-RS_py and openCOSMO-RS_conformer_pipeline (GNU Lesser General Public License v3) and the organisation page's LGPL-3.0 label; the README of openCOSMO-RS_py states GPL v2.0 in one sentence, which disagrees with its own LICENSE file, so read the file and ask the authors before redistributing",
+    licenceHow: "the LICENSE files of openCOSMO-RS_py and openCOSMO-RS_conformer_pipeline (GNU Lesser General Public License v3) and the organization page's LGPL-3.0 label; the README of openCOSMO-RS_py states GPL v2.0 in one sentence, which disagrees with its own LICENSE file, so read the file and ask the authors before redistributing",
     url: "https://www.tuhh.de/v8/softwares/opencosmo-rs",
     browserRoute: "The Python version installs with pip from its repository (see the code block); its examples folder has a Jupyter notebook, cosmors_calculation.ipynb, which a Colab session can open once the quantum-chemical files exist.  Making those files needs a quantum-chemistry program that is not open source (named below).",
     code: {
@@ -245,9 +245,9 @@ export const OT_CARDS: readonly OtCard[] = [
       lines: [
         "python ConformerGenerator.py --structures_file file.inp --cpcm_radii cpcm_radii.inp --n_cores 2",
       ],
-      evidence: "copied from the README of openCOSMO-RS_conformer_pipeline, not executed here: the pipeline needs a quantum-chemistry program that is not open source: ORCA 6.1 or newer, free for academic and personal use and under a commercial licence otherwise (the vendor's product page, read 2026-11-22).  The input file is tab-separated: name, SMILES, optional xyz file, charge, optional geometry-optimisation flag (an example row: ethanol, CCO, blank, 0).",
+      evidence: "copied from the README of openCOSMO-RS_conformer_pipeline, not executed here: the pipeline needs a quantum-chemistry program that is not open source: ORCA 6.1 or newer, free for academic and personal use and under a commercial license otherwise (the vendor's product page, read 2026-11-22).  The input file is tab-separated: name, SMILES, optional xyz file, charge, optional geometry-optimization flag (an example row: ethanol, CCO, blank, 0).",
     },
-    meets: "A second, independent open implementation to compare Choupo's COSMO-SAC against.  Choupo's model reads only profiles, so profiles produced by this pipeline's quantum step can be converted and read, provided the licence of the quantum program is respected.",
+    meets: "A second, independent open implementation to compare Choupo's COSMO-SAC against.  Choupo's model reads only profiles, so profiles produced by this pipeline's quantum step can be converted and read, provided the license of the quantum program is respected.",
     thesis: "Choupo's LVPP-variant COSMO-SAC against openCOSMO-RS on activity coefficients at infinite dilution and on one ethanol-water curve, for one set of molecules, with the differences attributed to the model (RS against SAC), the quantum method or the parameter fit.",
   },
   // -- group contribution and EoS ---------------------------------------------
@@ -276,7 +276,7 @@ export const OT_CARDS: readonly OtCard[] = [
     name: "ugropy",
     computes: "The UNIFAC (original and Dortmund) subgroups of a molecule from its SMILES string or its name, using RDKit.",
     licence: "MIT",
-    licenceHow: "the licence field of the project's PyPI page (The MIT License) and the badge of its README",
+    licenceHow: "the license field of the project's PyPI page (The MIT License) and the badge of its README",
     url: "https://pypi.org/project/ugropy/",
     browserRoute: "Google Colab: `!pip install ugropy`; its README links a Colab notebook.",
     code: {
@@ -292,7 +292,7 @@ export const OT_CARDS: readonly OtCard[] = [
       evidence: "ran with ugropy 3.2.6: {'CH3': 1, 'CH2': 1, 'OH': 1} for original UNIFAC and {'CH3': 1, 'CH2': 1, 'OH (P)': 1} for Dortmund, the same groups Choupo's ethanol record carries.",
     },
     meets: "The groups of ethanol in the catalogue (data/standards/components/ethanol.dat, the `unifac` and `unifacDortmund` lines) equal what ugropy returns for CCO.",
-    thesis: "An audit of the catalogue's group assignments: ugropy run over every component that carries a `unifac` block (from the SMILES of each), the disagreements listed, and each decided in favour of the record or the tool.  The tool then proposes groups for components that carry none, flagged as estimated.",
+    thesis: "An audit of the catalogue's group assignments: ugropy run over every component that carries a `unifac` block (from the SMILES of each), the disagreements listed, and each decided in favor of the record or the tool.  The tool then proposes groups for components that carry none, flagged as estimated.",
   },
   {
     id: "thermo",
@@ -324,7 +324,7 @@ export const OT_CARDS: readonly OtCard[] = [
     name: "Clapeyron.jl (and pyclapeyron)",
     computes: "Many equations of state in Julia: cubics, the SAFT family (PC-SAFT, SAFT-VR Mie and others), CPA, activity models including COSMO-SAC, empiric Helmholtz models, electrolytes; saturation, bubble and dew points and critical points (the calls of the example and of the README).",
     licence: "MIT",
-    licenceHow: "LICENSE.md in the repository (MIT License, copyright Hon Wa Yew and Pierre Walker); pyclapeyron's wheel carries an MIT licence file too",
+    licenceHow: "LICENSE.md in the repository (MIT License, copyright Hon Wa Yew and Pierre Walker); pyclapeyron's wheel carries an MIT license file too",
     url: "https://clapeyronthermo.github.io/Clapeyron.jl/stable/",
     browserRoute: "In Colab, use the Python wrapper: `!pip install pyclapeyron`.  It starts a Julia process through juliacall and installs Clapeyron.jl on first use, which takes several minutes.  In Julia itself: `pkg> add Clapeyron`.",
     code: {
@@ -348,7 +348,7 @@ export const OT_CARDS: readonly OtCard[] = [
     id: "cassandra",
     group: "simulation",
     name: "Cassandra",
-    computes: "Monte Carlo of molecules made of rings, chains or both, with a force field: canonical, isobaric, grand-canonical and Gibbs-ensemble simulations, hence vapour-liquid coexistence (the ensembles are those the repository's README lists as features of version 1.2).",
+    computes: "Monte Carlo of molecules made of rings, chains or both, with a force field: canonical, isobaric, grand-canonical and Gibbs-ensemble simulations, hence vapor-liquid coexistence (the ensembles are those the repository's README lists as features of version 1.2).",
     licence: "GPL-3.0",
     licenceHow: "the LICENSE file in the repository (GNU General Public License v3) and the GPL-3.0 label on its documentation page; the conda-forge package metadata also says GPL-3.0",
     url: "https://cassandra-mc.readthedocs.io/en/latest/",
@@ -360,14 +360,14 @@ export const OT_CARDS: readonly OtCard[] = [
       lines: [],
       evidence: "no pasteable input was verified: Cassandra's inputs are several files (a control file, molecule files, a force field), and the documentation's own 'Cassandra Basics' and workshop materials are the place to start.  The install line is from its documentation page and was executed.",
     },
-    meets: "A coexistence curve from a force field is a number a Choupo vapour-pressure record can be compared with, and the density at coexistence is the liquid density a Choupo unit asks the property kernel for.",
-    thesis: "Gibbs-ensemble vapour pressure and liquid density of a pure fluid (propane or ethanol) over a temperature range, set beside the catalogue's Antoine and density records and PC-SAFT's saturation line, to locate where a force field improves on a fitted correlation.",
+    meets: "A coexistence curve from a force field is a number a Choupo vapor-pressure record can be compared with, and the density at coexistence is the liquid density a Choupo unit asks the property kernel for.",
+    thesis: "Gibbs-ensemble vapor pressure and liquid density of a pure fluid (propane or ethanol) over a temperature range, set beside the catalogue's Antoine and density records and PC-SAFT's saturation line, to locate where a force field improves on a fitted correlation.",
   },
   {
     id: "gomc",
     group: "simulation",
     name: "GOMC",
-    computes: "GPU-optimised Monte Carlo in the NVT, NPT, grand-canonical and Gibbs ensembles, for phase equilibria and physical properties of complex fluids, with a CPU and a GPU build.",
+    computes: "GPU-optimized Monte Carlo in the NVT, NPT, grand-canonical and Gibbs ensembles, for phase equilibria and physical properties of complex fluids, with a CPU and a GPU build.",
     licence: "MIT",
     licenceHow: "License.txt in the repository (permission notice of the MIT type, 'Copyright 2022 GOMC') and the repository page's MIT label",
     url: "https://gomc-wsu.org/",
@@ -406,9 +406,9 @@ export const OT_CARDS: readonly OtCard[] = [
     id: "rdkit",
     group: "cheminformatics",
     name: "RDKit",
-    computes: "Molecules from SMILES, formulas and masses, substructure search, and 3D conformers (an embedding followed by a force-field optimisation, as in the example); the glue between a name and every quantum or group-contribution program above.",
+    computes: "Molecules from SMILES, formulas and masses, substructure search, and 3D conformers (an embedding followed by a force-field optimization, as in the example); the glue between a name and every quantum or group-contribution program above.",
     licence: "BSD-3-Clause",
-    licenceHow: "license.txt in the repository (BSD 3-Clause License) and the licence field of the PyPI page",
+    licenceHow: "license.txt in the repository (BSD 3-Clause License) and the license field of the PyPI page",
     url: "https://www.rdkit.org/",
     browserRoute: "Google Colab: `!pip install rdkit`.",
     code: {
@@ -458,7 +458,7 @@ export const OT_CARDS: readonly OtCard[] = [
     name: "Cantera",
     computes: "Thermodynamics, transport, homogeneous kinetics, zero-dimensional reactors (constant volume, constant pressure) and one-dimensional flames, from CHEMKIN-type mechanisms converted to its YAML format (ck2yaml).",
     licence: "BSD-3-Clause",
-    licenceHow: "License.txt in the repository (three-clause BSD, copyright Caltech, Sandia and the Cantera Developers); the project's site could not be read for a licence statement on the day",
+    licenceHow: "License.txt in the repository (three-clause BSD, copyright Caltech, Sandia and the Cantera Developers); the project's site could not be read for a license statement on the day",
     url: "https://cantera.org/",
     browserRoute: "Google Colab: `!pip install cantera`.",
     code: {
@@ -494,7 +494,7 @@ export const OT_OPENING = "A component record and a parameter record carry numbe
   + "comparison.  The figure below sets the engine's ideal-gas entropy of water, a catalogue value that rests on "
   + "a measurement, beside the same quantity computed from the molecular structure.  Each following section "
   + "states the relation the programs evaluate and sets the engine beside it where a bundled case computes the "
-  + "same quantity; the last section tabulates the programs with their licences.";
+  + "same quantity; the last section tabulates the programs with their licenses.";
 
 // ---- the sections -------------------------------------------------------------
 
@@ -505,7 +505,7 @@ export const OT_STEPS: readonly LessonStep[] = [
     body: "A quantum program supplies the equilibrium geometry, from which the moments of inertia follow, and the "
       + "harmonic vibration frequencies.  Statistical thermodynamics assigns the molecule a partition function q, "
       + "and the {@entropy|entropy} of the ideal gas follows from it.  In the rigid-rotor harmonic-oscillator (RRHO) "
-      + "approximation the energy separates into translation, rotation and vibration, so that q factorises and "
+      + "approximation the energy separates into translation, rotation and vibration, so that q factorizes and "
       + "the entropy is the sum of three terms.  The translational term is the Sackur-Tetrode relation; the "
       + "rotational term of a non-linear molecule is the high-temperature limit of the asymmetric top, divided "
       + "by the symmetry number \\(\\sigma\\) of the rotation; each vibration contributes the harmonic-oscillator "
@@ -592,7 +592,7 @@ export const OT_STEPS: readonly LessonStep[] = [
       { sym: "\\Theta_i", means: "area ratio of component i, q_i divided by the sum of x_j q_j" },
     ],
     derivation: [
-      { step: "The combinatorial part is the Staverman-Guggenheim form with z = 10, r_i and q_i the volume and area of the cavity over the normalisation constants:",
+      { step: "The combinatorial part is the Staverman-Guggenheim form with z = 10, r_i and q_i the volume and area of the cavity over the normalization constants:",
         eq: String.raw`\ln\gamma_i^{\mathrm{comb}} = \ln\Phi_i + \frac{z}{2}\,q_i\ln\frac{\Theta_i}{\Phi_i} + l_i - \Phi_i\sum_j x_j l_j, \qquad l_i = \frac{z}{2}(r_i - q_i) - (r_i - 1)` },
     ],
     note: "In the engine: src/thermo/activityCoefficient/CosmoSac.cpp (the grid, the exchange-energy matrix, the "
@@ -655,16 +655,16 @@ export const OT_STEPS: readonly LessonStep[] = [
       + "Boltzmann distribution.  Two ensembles serve the properties of a process model.  In the Gibbs ensemble "
       + "two boxes at the same temperature exchange volume and molecules, so that at equilibrium the pressures "
       + "and {@chemical-potential|chemical potentials} of the coexisting phases are equal; the densities of the two boxes are the "
-      + "{@saturation|saturated liquid} and vapour densities, and the pressure is the {@vapour-pressure|vapour pressure} (Panagiotopoulos, "
+      + "{@saturation|saturated liquid} and vapor densities, and the pressure is the {@vapour-pressure|vapor pressure} (Panagiotopoulos, "
       + "1987).  In the grand-canonical ensemble a single box exchanges molecules with a reservoir of fixed "
       + "chemical potential; the mean number of molecules in a pore gives one point of an {@adsorption-isotherm|adsorption isotherm}.  "
       + "The acceptance rule of a molecule transfer in the Gibbs ensemble follows from the statistical weight "
       + "of a configuration.  Its prefactor, about the density of the box the molecule leaves over the density "
-      + "of the box it enters, favours a move out of the denser box; the Boltzmann factor of the energy change "
-      + "favours a move into the box where the molecule is more strongly bound.  Coexistence is the balance of "
+      + "of the box it enters, favors a move out of the denser box; the Boltzmann factor of the energy change "
+      + "favors a move into the box where the molecule is more strongly bound.  Coexistence is the balance of "
       + "the two.  The "
       + "engine runs no molecular simulation; the programs of the table deliver numbers that a Choupo "
-      + "vapour-pressure record, a liquid-density record or an adsorption-isotherm record can be compared with.",
+      + "vapor-pressure record, a liquid-density record or an adsorption-isotherm record can be compared with.",
     formula: String.raw`P_{\mathrm{acc}} = \min\!\left[1,\ \frac{N_{\mathrm{I}}\,V_{\mathrm{II}}}{(N_{\mathrm{II}} + 1)\,V_{\mathrm{I}}}\exp\!\left(-\frac{\Delta U}{k_{\mathrm{B}} T}\right)\right]`,
     where: [
       { sym: "P_{\\mathrm{acc}}", means: "probability of accepting the transfer of one molecule from box I to box II" },
@@ -713,16 +713,16 @@ export const OT_STEPS: readonly LessonStep[] = [
   },
   {
     n: 6,
-    title: "Licences of open programs and of their data",
+    title: "Licenses of open programs and of their data",
     body: "A program can be open source and need a closed or restricted one beside it: the COSMO-RS pipeline "
       + "asks for a quantum program that is free only for academic use, and a sigma-profile set can sit under a "
-      + "narrower licence than the code that reads it.  The redistribution of a result depends on every file in "
+      + "narrower license than the code that reads it.  The redistribution of a result depends on every file in "
       + "the chain, from the structure to the record, and not on the label of the first program.  The table "
-      + "below lists each program with the licence as read from the project's own file or site on 2026-11-22, "
+      + "below lists each program with the license as read from the project's own file or site on 2026-11-22, "
       + "the document it was read from, a route that needs no installation where one was verified, a short "
       + "example marked ran or not run, where the program meets Choupo, and one possible study that connects "
       + "it to a number or a model Choupo already holds.",
-    note: "A licence line is a fact about a project on the day it was read, not legal advice.",
+    note: "A license line is a fact about a project on the day it was read, not legal advice.",
   },
 ];
 
@@ -737,17 +737,17 @@ export const OT_CHAIN: readonly { id: string; tool: string; hands: string }[] = 
 
 /** Figure rows: what a quantum program printed for water (recorded 2026-11-22, see the PySCF and Psi4 rows). */
 export const OT_WATER_RECORDED: readonly { id: string; label: string; S: number; from: string }[] = [
-  { id: "pyscf", label: "PySCF 2.15.1, RHF/def2-SVP, geometry not optimised", S: 188.54,
+  { id: "pyscf", label: "PySCF 2.15.1, RHF/def2-SVP, geometry not optimized", S: 188.54,
     from: "the PySCF row of the table: S = 188.54 J/(mol K) at 298.15 K and 101325 Pa" },
-  { id: "psi4", label: "Psi4, SCF/cc-pVDZ, optimised geometry", S: 188.23,
+  { id: "psi4", label: "Psi4, SCF/cc-pVDZ, optimized geometry", S: 188.23,
     from: "the Psi4 row of the table: S = 188.23 J/(mol K) at 298.15 K" },
 ];
 
 export const OT_LIMITS: readonly LessonLimit[] = [
   {
     id: "licences-read-once",
-    title: "Licences read on one day",
-    body: "Each licence was read on 2026-11-22 from the project's own file or site, as its row of the table states.  Projects relicense; the file is read again before any redistribution.  This is not legal advice.",
+    title: "Licenses read on one day",
+    body: "Each license was read on 2026-11-22 from the project's own file or site, as its row of the table states.  Projects relicense; the file is read again before any redistribution.  This is not legal advice.",
   },
   {
     id: "examples-small",
@@ -762,7 +762,7 @@ export const OT_LIMITS: readonly LessonLimit[] = [
   {
     id: "rrho-single-structure",
     title: "Single-structure RRHO",
-    body: "The entropy of Example 1 uses one geometry that was not optimised, harmonic frequencies from a small basis, and no anharmonic or hindered-rotor correction.  The difference from the engine's record, about 0.1 %, belongs to those approximations and to the record's own uncertainty (CODATA gives 188.835 with an uncertainty of 0.010 J/(mol K) at 1 bar).",
+    body: "The entropy of Example 1 uses one geometry that was not optimized, harmonic frequencies from a small basis, and no anharmonic or hindered-rotor correction.  The difference from the engine's record, about 0.1 %, belongs to those approximations and to the record's own uncertainty (CODATA gives 188.835 with an uncertainty of 0.010 J/(mol K) at 1 bar).",
   },
   {
     id: "comparison-frames",
@@ -777,7 +777,7 @@ export const OT_LIMITS: readonly LessonLimit[] = [
   {
     id: "thesis-not-vetted",
     title: "Possible studies",
-    body: "Each possible study names a Choupo capability it connects to and has not been scoped by a supervisor.  The size of the work, the data required and the licences remain to be established before one is adopted.",
+    body: "Each possible study names a Choupo capability it connects to and has not been scoped by a supervisor.  The size of the work, the data required and the licenses remain to be established before one is adopted.",
   },
   {
     id: "sources-not-read",
@@ -852,13 +852,13 @@ export const OT_QUIZ: readonly QuizQuestion[] = [
     options: [
       "Ideal-gas heat capacity, entropy and enthalpy, from the geometry and the harmonic frequencies",
       "Binary interaction parameters of every mixture the molecule can form, with no further input",
-      "The vapour pressure at every temperature, from the geometry alone",
+      "The vapor pressure at every temperature, from the geometry alone",
       "The cost of the equipment in which the molecule is processed",
     ],
     correct: 0,
     feedback: "The geometry fixes the moments of inertia and the frequencies fix the vibrational levels; the partition function "
-      + "built from them gives the ideal-gas properties (Section 1).  Mixture behaviour needs a further model "
-      + "(Sections 2 and 3), and the vapour pressure depends on the interactions in the liquid.",
+      + "built from them gives the ideal-gas properties (Section 1).  Mixture behavior needs a further model "
+      + "(Sections 2 and 3), and the vapor pressure depends on the interactions in the liquid.",
   },
   {
     id: "frequencies-to-s", steps: [1],
@@ -879,9 +879,9 @@ export const OT_QUIZ: readonly QuizQuestion[] = [
     q: "The code of a COSMO-type pipeline is open source.  Can it be concluded that every file in the chain can be redistributed freely?",
     options: [
       "Yes: an open-source label covers every step",
-      "No: the pipeline may need a quantum program free only for academic use, and a sigma-profile set may sit under a narrower licence",
+      "No: the pipeline may need a quantum program free only for academic use, and a sigma-profile set may sit under a narrower license",
       "Yes, provided the authors are cited",
-      "Only the licence of the first program in the chain counts",
+      "Only the license of the first program in the chain counts",
     ],
     correct: 1,
     feedback: "An open code does not make every step open: a pipeline can need a restricted program beside it, and its "
@@ -903,7 +903,7 @@ export const OT_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "s-pressure", steps: [1],
-    q: `The catalogue record of water gives the third-law entropy of the vapour as ${S1BAR} J/(mol K) at 1 bar.  The entropy of the ideal gas at 101325 Pa and 298.15 K is closest to which value?`,
+    q: `The catalogue record of water gives the third-law entropy of the vapor as ${S1BAR} J/(mol K) at 1 bar.  The entropy of the ideal gas at 101325 Pa and 298.15 K is closest to which value?`,
     options: [
       `${f(S1BAR, 3)} J/(mol K)`,
       `${f(S1BAR + R_GAS * Math.log(101325 / 100000), 3)} J/(mol K)`,

@@ -91,6 +91,10 @@ export function permeanceThroughOrigin(run: UfRun = RUN): { Lp: number; residual
   return { Lp, residuals: P.map((p, i) => J[i]! - Lp * p) };
 }
 
+/** Is the point on the gel plateau?  Its flux lies below the clean-membrane line (water never is). */
+export const isOnPlateau = (id: string, tmp: number, run: UfRun = RUN): boolean =>
+  solutionOf(id, run).c_PEG_gL > 0 && fluxLMH(id, tmp, run) < permeanceThroughOrigin(run).Lp * tmp * 0.999;
+
 /** The plateau flux of each PEG solution: the point at the highest recorded TMP, L/(m2 h). */
 export function plateauPoints(run: UfRun = RUN): { C: number; J: number }[] {
   const top = Math.max(...run.tmp_bar);
@@ -180,8 +184,8 @@ const rel = (a: number, b: number): number => Math.abs(a - b) / Math.abs(b);
 const FACTORS: readonly [number, string][] = [
   [3600, "multiplied by 3600: seconds were converted to hours the wrong way round"],
   [1 / 3600, "divided by 3600 once too often: the time is in seconds, the flux per hour"],
-  [1000, "a factor 1000: millilitres were not converted to litres"],
-  [1e-3, "a factor 1/1000: millilitres were converted to litres twice"],
+  [1000, "a factor 1000: milliliters were not converted to liters"],
+  [1e-3, "a factor 1/1000: milliliters were converted to liters twice"],
 ];
 
 /** Where did a typed flux go wrong?  The messages name the likely slip, never only "wrong". */

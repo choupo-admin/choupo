@@ -108,7 +108,7 @@ describe("the readings, over the engine's own CSV", () => {
     expect(rows[1]!.Z).toBeCloseTo(1.0244, 6);
   });
 
-  it("returns nothing for a header it does not recognise", () => {
+  it("returns nothing for a header it does not recognize", () => {
     expect(readZScan("a,b\n1,2\n")).toHaveLength(0);
     expect(readZScan("")).toHaveLength(0);
   });
@@ -295,13 +295,13 @@ describe("the absolutes an external review caught (2026-09-28), held in the hand
     expect(TEXT).toContain("which does not make it ideal at that state");
   });
 
-  it("T_reading = Z T is the idealised thermometer, said so", () => {
+  it("T_reading = Z T is the idealized thermometer, said so", () => {
     expect(LESSON_SRC).toContain("T_{\\mathrm{reading}} &= \\frac{P\\,v}{R} = Z\\,T");
-    expect(TEXT).toContain("A real gas thermometer is not this idealised one");
+    expect(TEXT).toContain("A real gas thermometer is not this idealized one");
     expect(TEXT).toContain("pressure ratios against a reference state");
   });
 
-  it("Chang's synthesis is labelled as his reading", () => {
+  it("Chang's synthesis is labeled as his reading", () => {
     expect(TEXT).toContain("Chang's reading in the philosophy of science and not a settled fact of metrology");
   });
 

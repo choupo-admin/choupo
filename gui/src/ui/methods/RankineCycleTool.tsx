@@ -185,7 +185,7 @@ function StateTable({ run, busy }: { run: RunResult | null; busy: boolean }): JS
     <Box p="xs" style={CARD} data-card="state-table">
       <Title order={5}>The four states of the cycle</Title>
       <OriginMark of="engine" run={liveRun(RANKINE_WITNESS, busy, `states:${st[2]?.H_kW ?? "-"}`)}
-        note="temperature, pressure, vapour fraction and enthalpy flow are the stream rows of the run; the entropy flow is the unit's row of the run's entropy balance" />
+        note="temperature, pressure, vapor fraction and enthalpy flow are the stream rows of the run; the entropy flow is the unit's row of the run's entropy balance" />
       <OriginMark of="page" arithmetic="h = enthalpy flow / ṁ;  s = entropy flow / ṁ"
         note="the specific values are the page's arithmetic on engine numbers" />
       <Box style={SCROLL}>
@@ -326,7 +326,7 @@ function IsentropicTable({ run, busy }: { run: RunResult | null; busy: boolean }
           <Table.Tbody>
             <Row what="isentropic efficiency, η_s" value={g4(iso.eta)} unit="–" by="engine" />
             <Row what="isentropic exhaust temperature, T_4s" value={g5(iso.T)} unit="K" by="engine" />
-            <Row what="exhaust vapour fraction, x" value={g4(quality(run))} unit="–" by="engine" />
+            <Row what="exhaust vapor fraction, x" value={g4(quality(run))} unit="–" by="engine" />
             <Row what="inlet enthalpy, h_3" value={g5(s[2]?.h)} unit="kJ/kg" by="page" />
             <Row what="real exhaust enthalpy, h_4" value={g5(s[3]?.h)} unit="kJ/kg" by="page" />
             <Row what="isentropic exhaust enthalpy, h_4s" value={g5(iso.h)} unit="kJ/kg" by="page" />
@@ -414,16 +414,16 @@ function MoistureTable({ run, busy }: { run: RunResult | null; busy: boolean }):
     <Box p="xs" style={CARD} data-card="moisture-table">
       <Title order={5}>The state of the exhaust</Title>
       <OriginMark of="engine" run={liveRun(RANKINE_WITNESS, busy, `moisture:${x ?? "-"}`)}
-        note="the exhaust temperature, pressure and vapour fraction are the stream row of the run" />
+        note="the exhaust temperature, pressure and vapor fraction are the stream row of the run" />
       <OriginMark of="page" arithmetic="moisture = 1 − x"
-        note="the liquid fraction is the page's arithmetic on the engine's vapour fraction, the one function every sentence calls" />
+        note="the liquid fraction is the page's arithmetic on the engine's vapor fraction, the one function every sentence calls" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-moisture-table="">
           {HEAD}
           <Table.Tbody>
             <Row what="exhaust temperature, T_4" value={g5(s.T)} unit="K" by="engine" />
             <Row what="exhaust pressure, P_4" value={bar(s.P)} unit="bar" by="engine" />
-            <Row what="quality, x (vapour fraction)" value={g4(x)} unit="–" by="engine" />
+            <Row what="quality, x (vapor fraction)" value={g4(x)} unit="–" by="engine" />
             <Row what="moisture, 1 − x" value={pct(w)} unit="–" by="page" />
           </Table.Tbody>
         </Table>
@@ -523,7 +523,7 @@ export function problemSolutions(runs: RankineRuns): Record<number, { lines: str
     },
     4: {
       lines: [
-        `At the case's conditions the exhaust vapour fraction is ${g4(quality(base))}; a higher boiler pressure at the same steam temperature moves state 3 to the left on the T-s diagram and the expansion ends in a wetter state.`,
+        `At the case's conditions the exhaust vapor fraction is ${g4(quality(base))}; a higher boiler pressure at the same steam temperature moves state 3 to the left on the T-s diagram and the expansion ends in a wetter state.`,
         "The designer raises the steam temperature as far as the tube metal allows, or expands in two stages with the steam reheated between them, so that the exhaust stays dry enough for the last blade rows.",
         "The engine runs the simple cycle of this chapter; reheat is reached by chaining a second boiler and two turbines, steam cannot be bled from the turbine, and the moisture of the exhaust leaves the turbine efficiency as declared.",
       ],
@@ -563,7 +563,7 @@ function SourcesTable({ runs, busy, onApply }: {
     <Box p="xs" style={CARD} data-card="sources-table">
       <Title order={5}>Steam of other heat sources</Title>
       <OriginMark of="engine" run={liveRun(RANKINE_WITNESS, busy, `sources:${HEAT_SOURCES.map((s) => efficiency(runs.sources?.[s.id]) ?? "-").join(",")}`)}
-        note="every row is a run of the cycle case with the knob values of the source; the temperature, the pressure, the vapour fraction and the work are rows of that run" />
+        note="every row is a run of the cycle case with the knob values of the source; the temperature, the pressure, the vapor fraction and the work are rows of that run" />
       <OriginMark of="assumption"
         assumed={<>the steam conditions of each source: illustrative values of the page, not the data of any plant</>}
         note="the engine follows them; no source is cited for the numbers" />

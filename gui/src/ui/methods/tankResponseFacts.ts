@@ -87,6 +87,18 @@ export function tankRows(r: RunResult | null | undefined, times: readonly number
   return out;
 }
 
+/** ENGINE: every written row of a tank run, for the curves (a repeated last time is kept once). */
+export function tankSeries(r: RunResult | null | undefined): TankRow[] | null {
+  const tr = traj(r); if (!tr) return null;
+  return tankRows(r, tr.t.filter((t, i) => i === 0 || t > tr.t[i - 1]! + 1e-6));
+}
+/** The fraction of the tracer step covered at every written time from the step on: ENGINE inventory, PAGE fraction. */
+export function coveredSeries(r: RunResult | null | undefined): { t: number; covered: number }[] | null {
+  const tr = traj(r), f = tracerFacts(r); if (!tr || !f) return null;
+  const n = tr.vars["reactor.n_compB"]!;
+  return tr.t.map((t, i) => ({ t: t - f.tStep, covered: (n[i]! - f.n0) / (f.nInf - f.n0) })).filter((p) => p.t >= 0);
+}
+
 export const IMPOSED_TIMES = [0, 600, 1200, 1800, 2400, 3000] as const;
 export const VALVE_TIMES = [0, 600, 1200, 1800, 2400, 3000, 6000] as const;
 

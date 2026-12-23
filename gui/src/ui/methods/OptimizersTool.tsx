@@ -279,7 +279,7 @@ function LandscapeCard(): JSX.Element {
 const MOVE_WORD: Record<string, string> = {
   init: "the starting simplex", reflect: "reflection: the reflected point replaced the worst",
   expand: "expansion: the reflection beat the best, so the step is doubled",
-  contract: "contraction: the reflection did not help, so the worst point is pulled toward the centre",
+  contract: "contraction: the reflection did not help, so the worst point is pulled toward the center",
   shrink: "shrink: no move helped, so every point moves toward the best",
 };
 
@@ -308,7 +308,7 @@ function NelderMeadCard(): JSX.Element {
       </Plot>
       <Stepper n={res.steps.length} i={i} setI={setI} label="iteration" />
       <Text size="sm" data-opt-nm-move={st.move}>
-        <b>{MOVE_WORD[st.move]}</b>. Best vertex b: s = {fmt(st.verts[0]![0], 3)}, r = {fmt(st.verts[0]![1], 3)}, penalised cost {fmt(st.f[0], 4)};
+        <b>{MOVE_WORD[st.move]}</b>. Best vertex b: s = {fmt(st.verts[0]![0], 3)}, r = {fmt(st.verts[0]![1], 3)}, penalized cost {fmt(st.f[0], 4)};
         worst w: {fmt(st.f[2], 4)}. Evaluations so far: {st.evaluations}.
       </Text>
       <Text size="sm" data-opt-nm-final="">
@@ -419,7 +419,7 @@ function SqpCard(): JSX.Element {
 
 const POLL_MARK: Record<string, "triangle" | "diamond" | "circle" | "cross" | "dot"> = {
   dominates: "triangle", improves: "diamond", "no gain": "circle", "above the barrier": "cross",
-  "outside the box": "dot", "on the centre": "dot",
+  "outside the box": "dot", "on the center": "dot",
 };
 
 function seedSummary(land: LandscapeId): {
@@ -466,7 +466,7 @@ function MadsCard(): JSX.Element {
         <Text size="xs">diamond: improves the violation only</Text>
         <Text size="xs">circle: no gain</Text>
         <Text size="xs">cross: above the barrier</Text>
-        <Text size="xs">hollow square: poll centre; filled square: feasible incumbent</Text>
+        <Text size="xs">hollow square: poll center; filled square: feasible incumbent</Text>
       </Group>
       <Group gap="md" align="center">
         <Text size="xs">random seed <b>{seed}</b></Text>
@@ -474,7 +474,7 @@ function MadsCard(): JSX.Element {
       </Group>
       <Stepper n={res.steps.length} i={i} setI={setI} label="iteration" first={1} />
       <Text size="sm" data-opt-mads-iter="">
-        Iteration {st.it}: mesh level l = {st.level} (poll size {st.pollSize.toFixed(4)}, mesh size {st.meshSize.toExponential(2)}); poll centre
+        Iteration {st.it}: mesh level l = {st.level} (poll size {st.pollSize.toFixed(4)}, mesh size {st.meshSize.toExponential(2)}); poll center
         s = {fmt(st.centre[0], 3)}, r = {fmt(st.centre[1], 3)} ({st.centreFeasible ? "feasible" : "infeasible"}); outcome <b>{st.outcome}</b>
         {st.outcome === "success" ? " (the mesh coarsens)" : st.outcome === "failure" ? " (the mesh refines)" : " (the barrier closes, the mesh stays)"};
         barrier threshold h_max = {Number.isFinite(st.hMax) ? st.hMax.toExponential(2) : "none yet"}; evaluations so far {st.evaluations}.
@@ -559,7 +559,7 @@ function RunCard(): JSX.Element {
       </Text>
       <Box px="sm" py={6} style={{ border: BORDER, borderRadius: 4 }} data-opt-shadow-check="">
         <Text size="xs" fw={700} c="dimmed">The multiplier checked against the engine</Text>
-        <OriginMark of="engine" run={OPTIM06_RUN} note="recorded by hand on 2026-11-24: optim06 cut to 13 and 14 stages in a scratch copy, the limit moved" />
+        <OriginMark of="engine" run={OPTIM06_RUN} note="recorded by hand on 2026-11-24: optim06 cut to 13 and 14 stages in a copy, the limit moved" />
         <Box data-pan-x="" style={{ overflowX: "auto" }}>
           <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3}>
             <Table.Thead><Table.Tr><Table.Th>limit on x_D_LK</Table.Th><Table.Th>V_strip at 14 stages (kmol/s)</Table.Th></Table.Tr></Table.Thead>
@@ -795,7 +795,7 @@ export function OptimizersTool(): JSX.Element {
     section("bayes-conditioning", b(3)),
     section("bayes-ei", b(4)),
     section("bayes-loop", b(5),
-      bench(<Example n={8} title="Bayesian optimisation and a gradient sketch at an equal budget">
+      bench(<Example n={8} title="Bayesian optimization and a gradient sketch at an equal budget">
         <OriginMark of={["page", "assumption"]} note="one-variable computations of this chapter (a Gaussian process and a gradient sketch); the length scale, the noise allowance and the cost of one call are inputs" />
         <BayesWorkbench />
       </Example>)),
@@ -804,7 +804,7 @@ export function OptimizersTool(): JSX.Element {
 
   const doc: LessonDoc = {
     form: "handbook",
-    title: "Optimisation of a flowsheet",
+    title: "Optimization of a flowsheet",
     question: OPT_OPENING,
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">

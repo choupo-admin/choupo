@@ -654,7 +654,7 @@ describe("the batch membrane lesson", () => {
       .toBe(true);
   });
 
-  it("says the engine's idealisation is built from the run, not declared", () => {
+  it("says the engine's idealization is built from the run, not declared", () => {
     const s5 = BATCH_MEMBRANE_STEPS[4]!;
     expect(s5.note).toMatch(/No case declares either number/);
     expect(s5.note).toMatch(/publishes no ideal/);
@@ -1017,7 +1017,7 @@ describe("the chapter is a handbook chapter, in the third person", () => {
       "Concentration and constant-volume diafiltration",
       "Volume concentration factor and diavolumes",
       "Retention at constant rejection",
-      "Observed rejection and concentration polarisation",
+      "Observed rejection and concentration polarization",
       "Fouling resistance and Hermia's blocking laws",
       "Diafiltration time and the flux-concentration product",
       "Optimum concentration by the flux-concentration construction",

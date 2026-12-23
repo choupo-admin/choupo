@@ -153,7 +153,7 @@ function PolarisationFigure(): JSX.Element {
         <text x={14} y={85} textAnchor="middle" {...t} transform="rotate(-90 14 85)">concentration of the retained species</text>
       </svg>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
-        Concentration polarisation of a retained species.  The permeate carries the solute toward the
+        Concentration polarization of a retained species.  The permeate carries the solute toward the
         wall at the rate J_v c; diffusion carries it back at D dc/dy; at steady state the two balance
         across the layer of thickness δ = D/k, and the concentration at the wall, c_m, exceeds that of the
         bulk, c_b.  The permeate concentration c_P is below both.
@@ -170,15 +170,15 @@ export const VARIANTS = [
   { id: "mf", name: "Microfiltration", permeates: "water and dissolved species", retained: "suspended particles, cells",
     force: "pressure difference", law: "J_v = Δp / (μ (R_m + R_f))", where: "Batch filtration (flux decline by fouling)", chapter: "batch-membrane" },
   { id: "uf", name: "Ultrafiltration", permeates: "water and small solutes", retained: "macromolecules, colloids",
-    force: "pressure difference", law: "J_v = Δp / (μ (R_m + R_f)); gel layer at the wall", where: "Batch filtration; case membrane19 (gel polarisation)", chapter: "batch-membrane" },
+    force: "pressure difference", law: "J_v = Δp / (μ (R_m + R_f)); gel layer at the wall", where: "Batch filtration; case membrane19 (gel polarization)", chapter: "batch-membrane" },
   { id: "nf", name: "Nanofiltration", permeates: "water, monovalent ions", retained: "multivalent ions, organic solutes",
     force: "pressure less osmotic pressure", law: "J_w = A (Δp − Δπ); J_s = B (c_m − c_P)", where: "Batch filtration; engine cases membrane02, membrane10, membrane12", chapter: "batch-membrane" },
   { id: "ro", name: "Reverse osmosis", permeates: "water", retained: "dissolved salts and small solutes",
     force: "pressure less osmotic pressure", law: "J_w = A (Δp − Δπ); J_s = B (c_m − c_P)", where: "The worked example of this chapter (membrane01)", chapter: "this" },
   { id: "gs", name: "Gas separation", permeates: "the faster gas", retained: "the slower gas",
     force: "partial-pressure difference", law: "J_i = (Π_i / ℓ) (p_F x_i − p_P y_i)", where: "Problem 3 (no engine unit)", chapter: "none" },
-  { id: "pv", name: "Pervaporation", permeates: "the more permeable liquid component, as vapour", retained: "the other liquid components",
-    force: "activity difference (vapour pressure, vacuum on the permeate)", law: "J_i = (Π_i / ℓ) (γ_i x_i p_i,sat − y_i p_P)", where: "Balances of this chapter only (no engine unit)", chapter: "none" },
+  { id: "pv", name: "Pervaporation", permeates: "the more permeable liquid component, as vapor", retained: "the other liquid components",
+    force: "activity difference (vapor pressure, vacuum on the permeate)", law: "J_i = (Π_i / ℓ) (γ_i x_i p_i,sat − y_i p_P)", where: "Balances of this chapter only (no engine unit)", chapter: "none" },
   { id: "ed", name: "Electrodialysis", permeates: "ions, through charged membranes", retained: "water and uncharged species",
     force: "electric potential (current)", law: "n_ion = ξ N I / (z F)", where: "Problem 4; engine cases ed01, edbatch01 (electrodialysis stack)", chapter: "engine" },
 ] as const;
@@ -311,7 +311,7 @@ function ExampleCard({ f, busy, err }: { f: SeparationFacts; busy: boolean; err:
       </Text>
       <Title order={6} mt="xs">Recovery and rejection</Title>
       <OriginMark of="engine" run={liveRun(busy, `perf:${key}`)}
-        note="the recovery, the observed rejection, the mean flux, the mean polarisation index and the feed density are kpis of the run" />
+        note="the recovery, the observed rejection, the mean flux, the mean polarization index and the feed density are kpis of the run" />
       <OriginMark of="page"
         arithmetic="molar stage cut = permeate molar flow / feed molar flow; water recovery = water in the permeate / water in the feed; 1 − w_P/w_F on the salt mass fractions; intrinsic rejection = 1 − (1 − R_obs)/(1 + Γ); area = permeate mass flow / (J_w ρ_feed)"
         note="the stage cut, the water recovery, the intrinsic rejection and the area are the page's arithmetic on engine numbers" />
@@ -324,7 +324,7 @@ function ExampleCard({ f, busy, err }: { f: SeparationFacts; busy: boolean; err:
             <Row what="water recovery, water in the permeate / water in the feed" value={pct(f.waterRecovery)} unit="%" by="page" />
             <Row what="observed rejection of salt, R_obs" value={pct(f.R_obs)} unit="%" by="engine" />
             <Row what="1 − w_P / w_F on the salt mass fractions" value={pct(f.R_obs_page)} unit="%" by="page" />
-            <Row what="polarisation index Γ, mean along the channel" value={g4(f.Gamma_avg)} unit="—" by="engine" />
+            <Row what="polarization index Γ, mean along the channel" value={g4(f.Gamma_avg)} unit="—" by="engine" />
             <Row what="intrinsic rejection of salt, R_int (from the mean index)" value={pct(f.R_int)} unit="%" by="page" />
             <Row what="mean water flux, J_w" value={g4(f.J_avg === null ? null : f.J_avg * 1e5)} unit="10⁻⁵ m/s" by="engine" />
             <Row what="mean water flux, J_w" value={g4(f.fluxLMH)} unit="L/(m² h)" by="page" />
@@ -345,7 +345,7 @@ function ExampleCard({ f, busy, err }: { f: SeparationFacts; busy: boolean; err:
       </Text>
       <Title order={6} mt="xs">The flux law with the wall concentration</Title>
       <OriginMark of="engine" run={liveRun(busy, `prof:${key}`)}
-        note="the flux, the bulk concentration, the polarisation index and the bulk pressure at each point are columns of the run's profile along the channel; the permeate pressure is that of the permeate stream" />
+        note="the flux, the bulk concentration, the polarization index and the bulk pressure at each point are columns of the run's profile along the channel; the permeate pressure is that of the permeate stream" />
       <OriginMark of="page"
         arithmetic="c_m = c_b (1 + Γ); π = ν c R T with ν = 2, c in mol/m³ and T = 298.15 K; net force = (p_b − p_P) − π; implied permeability = J_w / net force"
         note="the wall concentration, the osmotic pressures, the net forces and the implied permeabilities are the page's arithmetic on engine numbers" />
@@ -362,7 +362,7 @@ function ExampleCard({ f, busy, err }: { f: SeparationFacts; busy: boolean; err:
             {nodeRow("position along the channel, z", "m", "engine", (x) => g3(x.z))}
             {nodeRow("water flux, J_w", "10⁻⁵ m/s", "engine", (x) => g4(x.J * 1e5))}
             {nodeRow("bulk concentration of salt, c_b", "kmol/m³", "engine", (x) => g4(x.c_b))}
-            {nodeRow("polarisation index, Γ", "—", "engine", (x) => g4(x.Gamma))}
+            {nodeRow("polarization index, Γ", "—", "engine", (x) => g4(x.Gamma))}
             {nodeRow("wall concentration, c_b (1 + Γ)", "kmol/m³", "page", (x) => g4(x.c_m))}
             {nodeRow("pressure difference across the membrane, Δp", "bar", "engine", (x) => bar(x.P_b - (f.permeate.P ?? 0)))}
             {nodeRow("osmotic pressure at the wall, π_m", "bar", "page", (x) => bar(x.pi_m))}
@@ -426,7 +426,7 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
         `Check: A (Δp − π_m) = ${B.A * 1e6} × 10⁻⁶ × (${B.dp} − ${bar(p.pim)}) = ${g4(B.A * (B.dp - p.pim) * 1e5)} × 10⁻⁵ m/s, equal to the flux assumed.`,
         `With the bulk concentration: J_w = A (Δp − π_b) = ${B.A * 1e6} × 10⁻⁶ × (${B.dp} − ${bar(p.pib)}) = ${g4(p.Jbulk * 1e5)} × 10⁻⁵ m/s, ${g3(p.ratio)} times the flux with the wall.`,
       ],
-      error: `Using π_b in place of π_m predicts a flux ${f0((p.ratio - 1) * 100)} % too high.  The polarisation is `
+      error: `Using π_b in place of π_m predicts a flux ${f0((p.ratio - 1) * 100)} % too high.  The polarization is `
         + `not a small correction here: the wall is ${g3(p.cm / B.cBulk)} times the bulk, so the osmotic pressure `
         + "the pressure must overcome is that much larger.",
     },
@@ -440,7 +440,7 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
       ],
       error: "The balances close for any permeate composition; they do not know the pressures.  Specifying "
         + "the permeate composition from the balance alone, without the limit set by the pressure ratio, "
-        + "designs a module that no membrane can realise.  A lower permeate purity buys a larger stage cut "
+        + "designs a module that no membrane can realize.  A lower permeate purity buys a larger stage cut "
         + "and a higher recovery.",
     },
     4: {

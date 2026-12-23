@@ -106,7 +106,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
     n: 3,
     title: "Exchange energy of a segment pair",
     body: "Screened by the conductor, every segment was neutral.  In the liquid a segment of density "
-      + "\\(\\sigma_m\\) has a neighbour of density \\(\\sigma_n\\), and unless the two cancel the contact "
+      + "\\(\\sigma_m\\) has a neighbor of density \\(\\sigma_n\\), and unless the two cancel the contact "
       + "costs energy.  The exchange energy has two terms.  The misfit term is quadratic in the sum of the "
       + "two densities and is symmetric: two positive segments cost as much as two negative ones.  The "
       + "hydrogen-bond term is the product of the excess of the more positive segment over the cutoff "
@@ -131,7 +131,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Segment activity coefficient",
     body: "The activity coefficient \\(\\Gamma(\\sigma_m)\\) of a segment of density \\(\\sigma_m\\) in a "
-      + "liquid of profile \\(p\\) measures how much the neighbours it meets disfavour it.  Each neighbour "
+      + "liquid of profile \\(p\\) measures how much the neighbors it meets disfavor it.  Each neighbor "
       + "is weighted by its probability \\(p(\\sigma_n)\\), by its own \\(\\Gamma(\\sigma_n)\\) and by the "
       + "Boltzmann factor of the exchange energy, so \\(\\Gamma\\) appears on both sides and the equation "
       + "is implicit.  The engine solves it as a fixed point over the 51 bins: it starts from "
@@ -162,7 +162,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
       { sym: "a_{eff}", means: "effective segment area of the parameter set", unit: "\u00c5\u00b2" },
       { sym: "\\Gamma_S", means: "segment activity coefficient in the mixture", unit: "-" },
       { sym: "\\Gamma_i", means: "segment activity coefficient in pure component i", unit: "-" },
-      { sym: "\\sigma_k", means: "charge density at the centre of bin k", unit: "e/\u00c5\u00b2" },
+      { sym: "\\sigma_k", means: "charge density at the center of bin k", unit: "e/\u00c5\u00b2" },
     ],
   },
   {
@@ -171,7 +171,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
     body: "The combinatorial part is the {@uniquac|Staverman-Guggenheim "
       + "expression} of the UNIQUAC family, with the size and area parameters taken from the cavity of the "
       + "\\(\\sigma\\)-profile instead of a separate table: \\(r_i = V_i/r_0\\) and \\(q_i = A_i/q_0\\), "
-      + "with the normalisations \\(r_0\\) and \\(q_0\\) of the parameter set and a lattice coordination "
+      + "with the normalizations \\(r_0\\) and \\(q_0\\) of the parameter set and a lattice coordination "
       + "number \\(z\\).  The engine forms the two ratios \\(\\phi_i/x_i = r_i/\\sum_j x_j r_j\\) and "
       + "\\(\\theta_i/\\phi_i = (q_i/\\sum_j x_j q_j)/(r_i/\\sum_j x_j r_j)\\) directly, so the expression "
       + "is finite at \\(x_i = 0\\); it sets \\(\\ln\\gamma_i^{C} = 0\\) when \\(\\phi_i/x_i\\) is zero.",
@@ -180,8 +180,8 @@ export const COSMO_STEPS: readonly LessonStep[] = [
       { sym: "r_i", means: "volume parameter of molecule i, V_i divided by r_0", unit: "-" },
       { sym: "q_i", means: "area parameter of molecule i, A_i divided by q_0", unit: "-" },
       { sym: "V_i", means: "cavity volume of molecule i", unit: "\u00c5\u00b3" },
-      { sym: "r_0", means: "volume normalisation", unit: "\u00c5\u00b3" },
-      { sym: "q_0", means: "area normalisation", unit: "\u00c5\u00b2" },
+      { sym: "r_0", means: "volume normalization", unit: "\u00c5\u00b3" },
+      { sym: "q_0", means: "area normalization", unit: "\u00c5\u00b2" },
       { sym: "\\phi_i", means: "volume fraction of molecule i: x_i r_i divided by the sum of x_j r_j", unit: "-" },
       { sym: "\\theta_i", means: "area fraction of molecule i: x_i q_i divided by the sum of x_j q_j", unit: "-" },
       { sym: "z", means: "lattice coordination number", unit: "-" },
@@ -211,16 +211,16 @@ export const COSMO_STEPS: readonly LessonStep[] = [
     body: "The model is the same equations under two fitted constant sets, each fitted together with the "
       + "quantum protocol that produced its profiles.  The 2002 set (Lin and Sandler) lists the effective "
       + "area, the misfit constant, the hydrogen-bond constant and cutoff, \\(z\\), \\(r_0\\), \\(q_0\\) and "
-      + "\\(R\\); two of them, \\(a_{eff}\\) and \\(c_{HB}\\), were regressed on vapour-liquid data of many "
+      + "\\(R\\); two of them, \\(a_{eff}\\) and \\(c_{HB}\\), were regressed on vapor-liquid data of many "
       + "systems, \\(\\sigma_{HB}\\) and the form of \\(\\alpha'\\) come from COSMO-RS.  The set LVPP-HFTZVP-2018 "
       + "(Ferrarini et al.) refits \\(c_{HB}\\) and \\(\\sigma_{HB}\\) and forms the other two from a standard "
-      + "segment radius, a polarisation factor and the vacuum permittivity.  A profile is never run with "
+      + "segment radius, a polarization factor and the vacuum permittivity.  A profile is never run with "
       + "the constants of the other set: the engine stops by name on a variant that does not match the "
       + "profile, and a mixture uses one variant throughout.  Example 2 tabulates the two sets.",
     formula: String.raw`a_{eff} = \pi\,r_{eff}^2 \qquad \alpha' = \frac{0.3\,f_{pol}\,a_{eff}^{3/2}}{\varepsilon_0}`,
     where: [
       { sym: "r_{eff}", means: "standard segment radius of the LVPP-HFTZVP-2018 set", unit: "\u00c5" },
-      { sym: "f_{pol}", means: "polarisation factor of the LVPP-HFTZVP-2018 set", unit: "-" },
+      { sym: "f_{pol}", means: "polarization factor of the LVPP-HFTZVP-2018 set", unit: "-" },
       { sym: "\\varepsilon_0", means: "vacuum permittivity in the units of the fitted constants", unit: "e\u00b2 mol/(kcal \u00c5)" },
       { sym: "\\pi", means: "the number pi, 3.14159...", unit: "-" },
     ],
@@ -235,7 +235,7 @@ export const COSMO_QUIZ: readonly QuizQuestion[] = [
       "The screening charge density on its cavity surface in a perfect conductor, which involves no mixture",
       "A table of group contributions",
       "Interaction energies fitted to the pair",
-      "Measured vapour-liquid equilibrium data",
+      "Measured vapor-liquid equilibrium data",
     ],
     correct: 0,
     feedback: "The surface charge density is a property of the single molecule; the group tables and "
@@ -258,7 +258,7 @@ export const COSMO_QUIZ: readonly QuizQuestion[] = [
     id: "implicit", steps: [4],
     q: "Why is the equation for the segment activity coefficient implicit?",
     options: [
-      "The disfavour of a segment depends on the neighbours it meets, whose own disfavour is the unknown",
+      "The disfavor of a segment depends on the neighbors it meets, whose own disfavor is the unknown",
       "It contains derivatives with respect to time",
       "It contains an integral over the volume",
       "It is fitted to the mixture",
@@ -273,7 +273,7 @@ export const COSMO_QUIZ: readonly QuizQuestion[] = [
     options: [
       "The free energy per RT of moving the segments of the molecule from its pure liquid into the mixture",
       "The correction for the difference in molecular size",
-      "The ratio of vapour pressures",
+      "The ratio of vapor pressures",
       "The cost of changing the temperature",
     ],
     correct: 0,

@@ -65,7 +65,7 @@ export const RECYCLE_STEPS: readonly LessonStep[] = [
     body: "Draw the outer boundary around the whole flowsheet: the recycle stream lies inside it and crosses "
       + "it nowhere, so the overall balance holds between the fresh feed and the products alone.  Draw the "
       + "inner boundary around the mixer: the recycle crosses it, and the stream that reaches the reactor is "
-      + "the sum of the two.  The recycle ratio is the flow of the recycle stream over the flow of the fresh "
+      + "the sum of the two.  The figure draws both boundaries, and the bands that a boundary cuts are the terms of its balance.  The recycle ratio is the flow of the recycle stream over the flow of the fresh "
       + "feed; it says how much larger than the plant's feed the equipment inside the loop must be.  In the "
       + "esterification case the reaction keeps the number of moles, so both balances can be read in moles.",
     formula: String.raw`F_\mathrm{mix} = F_\mathrm{fresh} + F_R, \qquad R = \frac{F_R}{F_\mathrm{fresh}}`,
@@ -95,7 +95,7 @@ export const RECYCLE_STEPS: readonly LessonStep[] = [
       + "reactor, fresh and recycled together: it is what the reactor does.  The overall conversion divides "
       + "the same consumption by the reactant of the fresh feed only: it is what the plant does.  The reactor "
       + "is fed more than the plant, so the overall conversion is the larger of the two, and the gap is the "
-      + "reactant that the loop brings back.  A separation that returned every mole of unconverted reactant "
+      + "reactant that the loop brings back.  In the figure the same reacted length is set against the two feeds.  A separation that returned every mole of unconverted reactant "
       + "would bring the overall conversion to one at any conversion per pass.",
     formula: String.raw`X_\mathrm{pass} = \frac{\xi}{n_{A,\mathrm{fresh}} + n_{A,R}}, \qquad X_\mathrm{overall} = \frac{\xi}{n_{A,\mathrm{fresh}}}`,
     where: [
@@ -125,7 +125,8 @@ export const RECYCLE_STEPS: readonly LessonStep[] = [
       + "as it is, carries out what the make-up brings in, so the loop runs at an inert fraction many times "
       + "that of the make-up.  The bound below is the balance with the purge as the only exit; the product "
       + "and the let-down gas carry a little argon too, so the fraction in the plant sits under it.  A larger "
-      + "purge fraction lowers the inert level and throws away more reactant with it.",
+      + "purge fraction lowers the inert level and throws away more reactant with it; the figure runs the same "
+      + "loop at three fractions, with the argon drawn apart.",
     formula: String.raw`n_{I,\mathrm{in}} = \sum_{\mathrm{exits}} n_{I,k}, \qquad y_{I,P} \le \frac{n_{I,\mathrm{in}}}{F_P}`,
     where: [
       { sym: "n_{I,\\mathrm{in}}", means: "Flow of the inert in the make-up.", unit: "kmol/h" },
@@ -184,8 +185,8 @@ export const RECYCLE_STEPS: readonly LessonStep[] = [
 ];
 
 export const RECYCLE_LIMITS: readonly LessonLimit[] = [
-  { id: "golden", title: "Recorded runs", body: "Every engine number of this chapter is a stored result of its case; the page runs neither case.  The cases open in the simulator with every stream's composition." },
-  { id: "flows-only", title: "Flows and converter fractions", body: "The stored results carry the flow and the temperature of every stream and the mole fractions at the converter.  The argon on each exit stream is read in the Streams tab of the case; the page shows the bound that the make-up and the purge flow give." },
+  { id: "golden", title: "Recorded runs", body: "Every engine number of the tables is a stored result of its case, and the figure of Step 3 adds recorded runs of the ammonia loop at two other purge fractions; the page runs neither case.  The cases open in the simulator with every stream's composition." },
+  { id: "flows-only", title: "Flows and converter fractions", body: "The stored results carry the flow and the temperature of every stream and the mole fractions at the converter.  The figure of Step 3 takes the argon of the recycle and of the purge from its recorded runs; the table shows the bound that the make-up and the purge flow give, and the Streams tab of the case holds every stream." },
   { id: "fresh-feed-input", title: "The feed compositions are inputs", body: "The ethanol of the fresh feed and the argon of the make-up are read from the stream files of the cases; they are specifications, marked as such." },
   { id: "bypass-page", title: "The bypass is a balance of the page", body: "Step 5 is the mixer balance written out; its relation holds for a component that the bypassed unit only removes or dilutes." },
   { id: "tear-tolerance", title: "A loop closes to the tolerance of its iteration", body: "The recycle stream is the converged guess of an iteration.  The {@residual|residuals} of Example 1 are what the solver left when it stopped, small against the flows and larger than rounding." },

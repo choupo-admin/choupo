@@ -136,9 +136,9 @@ function PelletCard({ p, busy }: { p: PelletRun | null; busy: boolean }): JSX.El
       <Row what="effective coefficient formed from the three above" value={g6(p ? effectiveFromParts(p) : null)} unit="m²/s" by="page" />
       <Row what="modulus on the radius" value={g6(dg?.phiChar)} unit="-" by="engine" />
       <Row what="modulus formed from the radius, the rate constant and the effective coefficient" value={g6(phiParts)} unit="-" by="page" />
-      <Row what="concentration at the centre, finite differences" value={g6(dg?.cCentre)} unit="-" by="engine" />
-      <Row what="concentration at the centre, closed form" value={g6(dg?.cCentreClosed)} unit="-" by="engine" />
-      <Row what="concentration at the centre formed from the modulus" value={g6(dg?.phiChar !== undefined ? centreFromModulus(dg.phiChar) : null)} unit="-" by="page" />
+      <Row what="concentration at the center, finite differences" value={g6(dg?.cCentre)} unit="-" by="engine" />
+      <Row what="concentration at the center, closed form" value={g6(dg?.cCentreClosed)} unit="-" by="engine" />
+      <Row what="concentration at the center formed from the modulus" value={g6(dg?.phiChar !== undefined ? centreFromModulus(dg.phiChar) : null)} unit="-" by="page" />
       <Row what="effectiveness factor, volume integral of the field" value={g6(dg?.eta)} unit="-" by="engine" />
       <Row what="effectiveness factor, flux at the surface" value={g6(dg?.etaFlux)} unit="-" by="engine" />
       <Row what="relative difference of the two" value={sci(p ? volumeVsFlux(p) : null)} unit="-" by="page" />
@@ -150,16 +150,16 @@ function PelletCard({ p, busy }: { p: PelletRun | null; busy: boolean }): JSX.El
 function BoundaryCard({ iso, th, busy }: { iso: PelletRun | null; th: PelletRun | null; busy: boolean }): JSX.Element {
   return (
     <Frame id="boundary" title="Example 3. The boundary values and the heat balance of the same volume (engine runs)" busy={busy}
-      arithmetic="the Prater number times the surface temperature times the fall of concentration between surface and centre; the difference of two temperatures of the field"
+      arithmetic="the Prater number times the surface temperature times the fall of concentration between surface and center; the difference of two temperatures of the field"
       source={{ case: THERMAL_CASE, mode: "live" }}>
-      <Row what="radial position of the first row of the field, centre" value={g6(iso ? centreRow(iso).xi : null)} unit="r / R" by="engine" />
-      <Row what="concentration at the centre row" value={g6(iso ? centreRow(iso).u : null)} unit="-" by="engine" />
+      <Row what="radial position of the first row of the field, center" value={g6(iso ? centreRow(iso).xi : null)} unit="r / R" by="engine" />
+      <Row what="concentration at the center row" value={g6(iso ? centreRow(iso).u : null)} unit="-" by="engine" />
       <Row what="radial position of the last row, surface" value={g6(iso ? surfaceRow(iso).xi : null)} unit="r / R" by="engine" />
       <Row what="concentration at the surface row (the declared value, one)" value={g6(iso ? surfaceRow(iso).u : null)} unit="-" by="engine" />
       <Row what="Prater number of the thermal run" value={g6(th?.prater?.beta)} unit="-" by="engine" />
       <Row what="temperature at the surface row" value={g6(th ? surfaceRow(th).tK : null)} unit="K" by="engine" />
-      <Row what="temperature at the centre row" value={g6(th ? centreRow(th).tK : null)} unit="K" by="engine" />
-      <Row what="temperature rise from the field, centre less surface" value={g6(th ? temperatureRise(th) : null)} unit="K" by="page" />
+      <Row what="temperature at the center row" value={g6(th ? centreRow(th).tK : null)} unit="K" by="engine" />
+      <Row what="temperature rise from the field, center less surface" value={g6(th ? temperatureRise(th) : null)} unit="K" by="page" />
       <Row what="temperature rise formed from the Prater number" value={g6(th ? praterRise(th) : null)} unit="K" by="page" />
     </Frame>
   );
@@ -236,7 +236,7 @@ export function problemSolutions(): Readonly<Record<number, { lines: string[]; e
       lines: [
         `φ = R √(k / D_eff) = ${P.R_mm / 1000} × √(${P.k} / ${P.D}) = ${f4(pe.phi)}; c_centre / c_s = φ / sinh φ = ${f4(pe.centre)}.`,
         `R = ${P.Rbig_mm} mm: φ = ${f4(pe.phiBig)}, c_centre / c_s = ${f4(pe.centreBig)}.`,
-        "The modulus is proportional to the radius.  Doubling it moves the centre from a concentration that is a third of the surface value to a few percent of it: the reaction consumes the reactant before diffusion carries it to the core.",
+        "The modulus is proportional to the radius.  Doubling it moves the center from a concentration that is a third of the surface value to a few percent of it: the reaction consumes the reactant before diffusion carries it to the core.",
       ],
       error: "Taking the diameter for the radius in the modulus moves the answer to the other regime.",
     },
@@ -249,7 +249,7 @@ function Problems(): JSX.Element {
     <Stack gap="sm" data-problems="">
       <OriginMark of={["page", "assumption"]}
         assumed={<>steady state, constant coefficients and no source in the first two problems; a first-order reaction in a sphere in the third</>}
-        arithmetic="the three flux laws, the modulus and the centre concentration of the sphere, evaluated on the numbers of each statement"
+        arithmetic="the three flux laws, the modulus and the center concentration of the sphere, evaluated on the numbers of each statement"
         note="the problems are on states that appear nowhere else in the chapter; their solutions are the page's arithmetic" />
       {LOCAL_PROBLEMS.map((p) => (
         <Box key={p.n} p="xs" style={CARD} data-problem={p.n}>

@@ -281,7 +281,7 @@ describe("the page and the lesson point to the laboratory", () => {
     expect(NOT_SHOWN.join(" ")).toMatch(/mixed bed/);
     //  server rendering: no window, so the tab reads an empty search (the bare link)
     const html = wrap(createElement(FluidisationLabTab));
-    expect(html).toContain("Fluidisation laboratory");
+    expect(html).toContain("Fluidization laboratory");
     expect(html).toContain("No particle is simulated");
   });
 });

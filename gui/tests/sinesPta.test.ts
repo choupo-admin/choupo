@@ -235,7 +235,7 @@ describe("what the prose computes is computed from the data", () => {
     expect(yearly.map((r) => r.year)).toEqual(["2014", "2015", "2016", "2017"]);
     for (const r of yearly) expect(r.west!).toBeGreaterThan(2 * r.asia);
     expect(stepBody(7)).toContain("more than twice the Asian one");
-    expect(stepBody(7)).toContain("not the Sines plant's realised spread");
+    expect(stepBody(7)).toContain("not the Sines plant's realized spread");
   });
 
   it("the spreads and the loss figures the page states are in the record", () => {

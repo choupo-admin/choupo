@@ -60,7 +60,7 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "The heat pump: what the loop moves",
-    body: "In the twin, the overhead vapour is compressed until it condenses in the reboiler coil, hotter than the reboiler "
+    body: "In the twin, the overhead vapor is compressed until it condenses in the reboiler coil, hotter than the reboiler "
       + "boils; the condensate is let down and {@subcooling|subcooled} to the reflux temperature.  The card gives the duty "
       + "the coil delivers, the work of the compressor, the duty left to the subcooler, the steam trim that remains, and the "
       + "fraction of the reboiler the loop covers.  The loop's first law agrees with the column's own condenser: "
@@ -80,7 +80,7 @@ export const NOT_VILLAIN_STEPS: readonly LessonStep[] = [
     formula: String.raw`\mathrm{COP} = \frac{Q_\mathrm{coil}}{W_\mathrm{shaft}}`,
     where: [
       { sym: "\\mathrm{COP}", means: "Heat delivered in the reboiler coil per unit of compressor shaft work; the page's ratio of two engine numbers.", unit: "-" },
-      { sym: "Q_\\mathrm{coil}", means: "Duty of the reboiler coil, the condensing overhead vapour.", unit: "kW" },
+      { sym: "Q_\\mathrm{coil}", means: "Duty of the reboiler coil, the condensing overhead vapor.", unit: "kW" },
       { sym: "W_\\mathrm{shaft}", means: "Shaft work of the compressor at its declared isentropic efficiency.", unit: "kW" },
     ],
   },
@@ -172,7 +172,7 @@ export const NOT_VILLAIN_LIMITS: readonly { id: string; title: string; body: str
     body: "The compressor's isentropic efficiency (0.75) and the approach between coil and reboiler (5 K) are assumptions of the case, not in the "
       + "cited review.  The boiler efficiency and the electricity conversion are cited from it." },
   { id: "lower-bound", title: "The ledger is a lower bound",
-    body: "The engine takes each heat at the stream temperature that favours the unit, so every destruction it prints is a lower bound." },
+    body: "The engine takes each heat at the stream temperature that favors the unit, so every destruction it prints is a lower bound." },
   { id: "no-alternative", title: "No membrane case is run",
     body: "The comparison with a membrane or another separation is a statement of what it needs, not a computed number." },
 ];

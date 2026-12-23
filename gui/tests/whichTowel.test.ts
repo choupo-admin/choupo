@@ -105,7 +105,7 @@ describe("the chapter as data: one section per quantity", () => {
 
   it("opens on a summary: the definition, the relation, what does not change it", () => {
     const o = prose(TOWEL_OPENING);
-    expect(o).toContain("dries toward the moisture content at which the vapour pressure of its moisture equals the partial pressure");
+    expect(o).toContain("dries toward the moisture content at which the vapor pressure of its moisture equals the partial pressure");
     expect(o).toContain("equilibrium moisture content \\(X_\\mathrm{eq}\\), in kg of moisture per kg of dry solid");
     expect(o).toContain("a_w = p_v/P_\\mathrm{sat}(T)");
     expect(o).toContain("a property of the solid and of the state of the gas");
@@ -133,7 +133,7 @@ describe("the chapter as data: one section per quantity", () => {
     expect(b).toContain("Abscissa: time \\(t\\), in s.");
     expect(b).toContain("in kg of water per kg of dry solid");
     expect(b).toContain("Dotted horizontal lines");
-    expect(b).toContain("Dashed grey line: the critical moisture");
+    expect(b).toContain("Dashed gray line: the critical moisture");
     expect(b).toContain("that of gas B is the control of the figure");
   });
 
@@ -245,7 +245,7 @@ describe("the page: a handbook chapter with the figure first and nothing locked"
     expect(html).toContain(">Equilibrium moisture content</h3>");
     //  the concept mark splits the phrase in the markup: each side is pinned apart
     expect(html).toContain("dries toward the");
-    expect(html).toContain("at which the vapour pressure of its moisture equals the partial pressure of");
+    expect(html).toContain("at which the vapor pressure of its moisture equals the partial pressure of");
     for (const none of ["Commit my prediction", "data-waits-for-prediction", "This part draws once",
       "data-lesson-lead", "In ten minutes", "Short of time?", "data-lesson-anchor", "Predict first"])
       expect(html, none).not.toContain(none);

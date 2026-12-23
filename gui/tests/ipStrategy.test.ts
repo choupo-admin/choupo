@@ -152,7 +152,7 @@ describe("ip-strategy: the Unified Patent Court (C260)", () => {
   it("is step 12, between the counter-moves and the armed peace", () => {
     expect(upc.title).toBe("The Unified Patent Court");
     expect(IP_STEPS.find((s) => s.n === 11)!.title).toMatch(/^Freedom to operate/);
-    expect(IP_STEPS.find((s) => s.n === 13)!.title).toMatch(/^Cross-licences, pools/);
+    expect(IP_STEPS.find((s) => s.n === 13)!.title).toMatch(/^Cross-licenses, pools/);
     expect(IP_STEPS.map((s) => s.n)).toEqual(Array.from({ length: 22 }, (_, i) => i + 1));
   });
 
@@ -205,8 +205,8 @@ describe("ip-strategy: the Unified Patent Court (C260)", () => {
     const b = upc.body;
     expect(b).toContain("Portugal hosts a local division, in Lisbon (UPC Presidium, 17 April 2023)");
     expect(sourceRead("UPC Presidium PR/17042023")).toMatch(/local division in Lisbon/);
-    expect(b).toMatch(/seats of the court's patent mediation and arbitration\s+centre in Lisbon[^.]*\(UPCA Art\. 35\(1\)\)/);
-    expect(sourceRead("UPCA")).toContain("35(1) (mediation and arbitration centre, Ljubljana and Lisbon)");
+    expect(b).toMatch(/seats of the court's patent mediation and arbitration\s+center in Lisbon[^.]*\(UPCA Art\. 35\(1\)\)/);
+    expect(sourceRead("UPCA")).toContain("35(1) (mediation and arbitration center, Ljubljana and Lisbon)");
     expect(sourceRead("EPO UP/UPC")).toMatch(/Portugal among them/);
   });
 

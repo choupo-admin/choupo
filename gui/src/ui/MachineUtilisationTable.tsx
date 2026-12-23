@@ -47,13 +47,13 @@ export function MachineUtilisationTable({ rows }: { rows: MachineRow[] }) {
   if (rows.length === 0) return null;
   return (
     <Box data-machine-utilisation mt="md">
-      <Text size="sm" fw={600} mb={4}>Machine utilisation — least capacity margin first</Text>
+      <Text size="sm" fw={600} mb={4}>Machine utilization — least capacity margin first</Text>
       <ScrollArea type="auto">
         <Table striped withTableBorder fz="xs" ff="monospace" miw={900}>
           <Table.Thead><Table.Tr>
             <Table.Th>machine</Table.Th><Table.Th>kind</Table.Th>
             <Table.Th ta="right">installed</Table.Th><Table.Th>declared rating (one machine)</Table.Th>
-            <Table.Th ta="right">load</Table.Th><Table.Th ta="right">utilisation</Table.Th>
+            <Table.Th ta="right">load</Table.Th><Table.Th ta="right">utilization</Table.Th>
             <Table.Th />
             <Table.Th ta="right">plan stage</Table.Th>
             <Table.Th ta="right">lot / shift (h)</Table.Th>
@@ -87,12 +87,12 @@ export function MachineUtilisationTable({ rows }: { rows: MachineRow[] }) {
         ▲ least capacity margin: the machine whose load is closest to what its installed
         machines can carry.  It is NOT the plan's limiting stage (◆ in the Gantt and the stage
         table), which is the stage whose cycle sets a train's lot interval T_L; the two can be
-        different machines.  Utilisation is the engine's: the lot's load over what the installed
+        different machines.  Utilization is the engine's: the lot's load over what the installed
         machines of the declared rating can carry.  <em>announced</em> = the engine raised its
         advisory for that machine (hover for its message; the threshold is the engine's 0.85
         unless the case declares its own).  Above 100 % the engine refuses the run, so no
         machine here is scheduled above its data-sheet maximum.  The plan-stage column is the
-        batch plan's own utilisation of the stage (cycle over T_L), a different question.
+        batch plan's own utilization of the stage (cycle over T_L), a different question.
       </Text>
     </Box>
   );

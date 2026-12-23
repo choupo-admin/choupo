@@ -133,7 +133,7 @@ export function PonchonSavaritTool(): JSX.Element {
     <Stack gap="xs" data-card="ponchon-diagram">
       <Text size="xs" c={INK}>
         Ethanol and water at 101 325 Pa; abscissa: mole fraction of ethanol, x in the liquid and y in the
-        vapour (mol/mol); ordinate: molar enthalpy (kJ/mol) from the elements at 298.15 K.  Total condenser,
+        vapor (mol/mol); ordinate: molar enthalpy (kJ/mol) from the elements at 298.15 K.  Total condenser,
         saturated-liquid feed z_F = {PONCHON_FEED_Z.toFixed(2)}, bottoms x_B = {PONCHON_BOTTOMS_X.toFixed(2)},
         partial reboiler.
       </Text>
@@ -207,9 +207,9 @@ export function PonchonSavaritTool(): JSX.Element {
         <Text size="sm" data-example-lambda="">
           On the engine's rows λ = h_V − h_L is {kJ(first.H - first.h)} kJ/mol at x = {fx(first.x1, 2)}, pure water
           at {fx(first.T, 1)} K, and {kJ(last.H - last.h)} kJ/mol at x = {fx(last.x1, 2)}, pure ethanol
-          at {fx(last.T, 1)} K: the heats of vaporisation of the two components as the engine prices them.  Over
+          at {fx(last.T, 1)} K: the heats of vaporization of the two components as the engine prices them.  Over
           all tie lines λ lies between {kJ(lamMin)} and {kJ(lamMax)} kJ/mol, a spread
-          of {fx((lamMax - lamMin) / lamMin * 100, 1)} %; between the pure ends the vapour end is richer in ethanol
+          of {fx((lamMax - lamMin) / lamMin * 100, 1)} %; between the pure ends the vapor end is richer in ethanol
           than the liquid end, and λ includes that change of composition.
           {xAz !== null ? `  At the azeotrope, x = ${xAz.toFixed(3)}, the tie line is vertical.` : ""}
         </Text>
@@ -226,7 +226,7 @@ export function PonchonSavaritTool(): JSX.Element {
       {c ? (
         <Text size="sm" data-example-delta-d="">
           At x_D = {xD.toFixed(2)}: h_D = {kJ(c.pts.hD)} kJ/mol on the liquid curve and h_V,1 = {kJ(c.pts.H1)} kJ/mol
-          on the vapour curve, so h_V,1 − h_D = {kJ(c.pts.H1 - c.pts.hD)} kJ/mol.  With R = {R.toFixed(2)} the
+          on the vapor curve, so h_V,1 − h_D = {kJ(c.pts.H1 - c.pts.hD)} kJ/mol.  With R = {R.toFixed(2)} the
           condenser removes |Q_C|/D = {(R + 1).toFixed(2)} × {kJ(c.pts.H1 - c.pts.hD)} = {kJ(c.pts.qCperD)} kJ per mole
           of distillate, and Δ_D = {kJ(c.pts.hD)} + {kJ(c.pts.qCperD)} = {kJ(c.pts.deltaD.y)} kJ/mol.
         </Text>
@@ -257,13 +257,13 @@ export function PonchonSavaritTool(): JSX.Element {
   // ---- Example 4: the flow ratio below the top stage -------------------------
   const s1 = c?.stair.stages[0], s2 = c?.stair.stages[1];
   const exampleLever = (
-    <Example n={4} title="Liquid-to-vapour ratio below the top stage">
+    <Example n={4} title="Liquid-to-vapor ratio below the top stage">
       <OriginMark of={["engine", "assumption"]} run={live} set={["x_D", "R"]} />
       <OriginMark of="page" arithmetic="L₁/V₂ = (x_D − y₂)/(x_D − x₁); constant molar overflow gives R/(R + 1)" />
       {s1 && s2 && s1.LoverV !== null && s1.section === "rectifying" ? (
         <Text size="sm" data-example-lever="">
           The liquid from stage 1 is x₁ = {fx(s1.x, 4)}, in equilibrium with y₁ = x_D.  The line from Δ_D
-          through (x₁, h_L,1) meets the vapour curve at y₂ = {fx(s2.y, 4)}.  Then
+          through (x₁, h_L,1) meets the vapor curve at y₂ = {fx(s2.y, 4)}.  Then
           L₁/V₂ = ({xD.toFixed(2)} − {fx(s2.y, 4)}) / ({xD.toFixed(2)} − {fx(s1.x, 4)}) = {fx(s1.LoverV, 4)}, against
           L₀/V₁ = R/(R + 1) = {fx(R / (R + 1), 4)} at the top:
           a change of {fx((s1.LoverV / (R / (R + 1)) - 1) * 100, 2)} % over one stage.
@@ -276,7 +276,7 @@ export function PonchonSavaritTool(): JSX.Element {
   const exampleStages = (
     <Example n={5} title="Stages for the set distillate and reflux">
       <OriginMark of={["engine", "assumption"]} run={live} set={["x_D", "R"]} assumed="z_F, x_B and the saturated-liquid feed" />
-      <OriginMark of="page" arithmetic="x_n from y_n on a tie line; y_(n+1) where the line from Δ_D (above the feed) or Δ_B (below) through (x_n, h_n) meets the vapour curve; L/V by the lever rule" />
+      <OriginMark of="page" arithmetic="x_n from y_n on a tie line; y_(n+1) where the line from Δ_D (above the feed) or Δ_B (below) through (x_n, h_n) meets the vapor curve; L/V by the lever rule" />
       {c && c.stair.stages.length > 0 ? (
         <>
           <Table.ScrollContainer minWidth={520}>
@@ -315,7 +315,7 @@ export function PonchonSavaritTool(): JSX.Element {
       <OriginMark of="page" arithmetic="each tie line between x_B and x_D extended to x_D; R_min = (Δ_D,min − h_V,1)/(h_V,1 − h_D)" />
       {c && c.rmin && c.rmin.Rmin <= 0 ? (
         <Text size="sm" data-example-rmin="">
-          For x_D = {xD.toFixed(2)} the vapour in equilibrium with the feed is richer than the distillate: every
+          For x_D = {xD.toFixed(2)} the vapor in equilibrium with the feed is richer than the distillate: every
           extended tie line reaches x_D below h_V,1, R_min is at or below zero, and the separation needs no reflux.
         </Text>
       ) : c && c.rmin ? (

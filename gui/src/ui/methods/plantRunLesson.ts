@@ -38,24 +38,24 @@ export const PLANT_RUN_OPENING =
   + "The internal rate of return is the rate at which the NPV is zero, the discounted payback is the year at which the running sum of discounted flows reaches zero, "
   + "and a break-even is the fraction of the capacity, or the selling price, at which the appraisal returns zero. "
   + "The figure below is the engine's appraisal of one spray-drying plant: its cash flow and the running sum of its discounted flows. "
-  + "The sections that follow give the cost of manufacture, the operating labour, depreciation, the cash flow, the break-even, the one-at-a-time sensitivity "
+  + "The sections that follow give the cost of manufacture, the operating labor, depreciation, the cash flow, the break-even, the one-at-a-time sensitivity "
   + "and the arithmetic of price levels. Every number is the engine's run, this chapter's arithmetic on it, a reference, or a value set by the reader, and is marked as such.";
 
 export const PLANT_RUN_STEPS: readonly LessonStep[] = [
   {
     n: 1,
-    title: "Cost of manufacture: the itemised sum and the three-term form",
+    title: "Cost of manufacture: the itemized sum and the three-term form",
     defines: [
       { id: "operating-cost", name: "Operating cost",
         terms: ["operating cost", "cost of manufacture"] },
     ],
     body: "The operating cost of a plant, its cost of manufacture, is what is paid to make the product for a year, before the plant itself is paid for. It is grouped as direct costs "
-      + "(raw materials, which follow from the mass balance and the price and never from a percentage; labour; supervision; utilities; maintenance; operating "
+      + "(raw materials, which follow from the mass balance and the price and never from a percentage; labor; supervision; utilities; maintenance; operating "
       + "supplies; royalties; catalysts and solvents; laboratory), indirect costs (the plant overhead), fixed costs (depreciation, local taxes, insurance, rent) "
       + "and general expenses (administration, distribution and selling, research); the cost of borrowing is added at the end. Every line outside the mass balance "
       + "is a factor times a base, and the factor is declared with its source: the table in Example 2 gives, for each, the book that tabulates it (Peters, "
       + "Timmerhaus & West, 2003, ch. 6) and no value. Selling and research are fractions of the cost itself, \\(T=A+sT+rT\\), so \\(T\\) is solved, not summed. "
-      + "As the engine evaluates it, the cost of manufacture without depreciation has three terms, a fraction of the fixed capital, a multiple of the labour bill "
+      + "As the engine evaluates it, the cost of manufacture without depreciation has three terms, a fraction of the fixed capital, a multiple of the labor bill "
       + "and a multiple of the bills of materials and utilities (Turton et al., Eq. 8.1). The two forms group the same bills differently, and the difference is "
       + "read term by term. The engine sets the waste-treatment term to zero and says so in its run.",
     formula: String.raw`T=\frac{A}{1-s-r}\qquad \mathrm{COM}_d=0.180\,I+2.73\,C_{OL}+1.23\,(C_{RM}+C_{UT}+C_{WT})`,
@@ -66,7 +66,7 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       { sym: "r", means: "research and development, as a fraction of T" },
       { sym: "\\mathrm{COM}_d", means: "the engine's cost of manufacture without depreciation", unit: "million EUR per year" },
       { sym: "I", means: "fixed capital investment", unit: "million EUR" },
-      { sym: "C_{OL}", means: "cost of operating labour: the hired crew times the wage", unit: "million EUR per year" },
+      { sym: "C_{OL}", means: "cost of operating labor: the hired crew times the wage", unit: "million EUR per year" },
       { sym: "C_{RM}", means: "cost of raw materials, from the mass balance times the price", unit: "million EUR per year" },
       { sym: "C_{UT}", means: "cost of utilities", unit: "million EUR per year" },
       { sym: "C_{WT}", means: "cost of waste treatment; the engine sets it to zero", unit: "million EUR per year" },
@@ -78,12 +78,12 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
   },
   {
     n: 2,
-    title: "Operating labour: crew from shifts and hours",
+    title: "Operating labor: crew from shifts and hours",
     body: "A post that must be staffed during every hour the plant runs needs more than one person, because one person is paid for about 1960 h a year "
       + "(49 weeks of 40 h, the engine's default). The post is staffed for the shifts worked on the days the plant operates; the hours of the post divided by "
       + "the hours of one person, rounded up, give the people per post. Round the clock, 8760 h, that is 4.47 per post; the engine takes 4.5 for every plant. "
       + "As the engine evaluates it, the operators per shift are Turton's correlation in the number of particulate-solids steps \\(P\\) and of non-particulate "
-      + "processing steps \\(N_{np}\\) (or a crew declared in the case), the positions are 4.5 times that number, and the labour bill is the positions times the "
+      + "processing steps \\(N_{np}\\) (or a crew declared in the case), the positions are 4.5 times that number, and the labor bill is the positions times the "
       + "loaded wage times the paid hours. The wage is the cost of an hour paid.",
     formula: String.raw`\begin{aligned}&H_{post}=n_{s}\,h_{s}\,D\qquad N_{hired}=\left\lceil N_{shift}\,\frac{H_{post}}{H_{op}}\right\rceil\\[4pt]&C_{OL}=N_{hired}\,w\,H_{op}\qquad N_{OL}=\left(6.29+31.7\,P^{2}+0.23\,N_{np}\right)^{1/2}\end{aligned}`,
     where: [
@@ -95,7 +95,7 @@ export const PLANT_RUN_STEPS: readonly LessonStep[] = [
       { sym: "N_{shift}", means: "operators needed on duty during a shift" },
       { sym: "H_{op}", means: "hours one operator is paid for in a year", unit: "hour per year" },
       { sym: "w", means: "loaded wage per hour paid", unit: "EUR per hour" },
-      { sym: "C_{OL}", means: "cost of operating labour", unit: "EUR per year" },
+      { sym: "C_{OL}", means: "cost of operating labor", unit: "EUR per year" },
       { sym: "N_{OL}", means: "operators per shift from Turton's correlation, as the engine prints it" },
       { sym: "P", means: "particulate-solids processing steps" },
       { sym: "N_{np}", means: "non-particulate processing steps, a value the case declares (default 7 in the engine)" },
@@ -279,15 +279,15 @@ export const PLANT_RUN_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "turton-vs-itemised",
-    q: "The itemised cost without depreciation and the engine's COM_d come out 6 million apart on the same plant. What is the right conclusion?",
+    q: "The itemized cost without depreciation and the engine's COM_d come out 6 million apart on the same plant. What is the right conclusion?",
     options: [
       "One of them has an error and must be corrected",
-      "The itemised one is always the larger",
-      "COM_d includes depreciation and the itemised one does not",
-      "They group the same bills differently: the engine charges a fixed fraction of the capital, multiples of the labour and of the bills, and has no waste term; the difference is read term by term",
+      "The itemized one is always the larger",
+      "COM_d includes depreciation and the itemized one does not",
+      "They group the same bills differently: the engine charges a fixed fraction of the capital, multiples of the labor and of the bills, and has no waste term; the difference is read term by term",
     ],
     correct: 3,
-    feedback: "COM_d is 0.180 I + 2.73 C_OL + 1.23 (C_RM + C_UT + C_WT) and excludes depreciation; the factors stand for what the itemised lines add up to on a "
+    feedback: "COM_d is 0.180 I + 2.73 C_OL + 1.23 (C_RM + C_UT + C_WT) and excludes depreciation; the factors stand for what the itemized lines add up to on a "
       + "typical plant. Neither is more correct; Example 2 sets each term of one against the group of lines it stands for.",
     steps: [1],
   },
@@ -346,7 +346,7 @@ export const PLANT_RUN_LIMITS: readonly LessonLimit[] = [
   {
     id: "illustrations",
     title: "Illustrative plant and starting values",
-    body: "The plant of the itemised sections, its prices, wages, tax rate and discount rate are round numbers chosen to show the arithmetic. The factors of "
+    body: "The plant of the itemized sections, its prices, wages, tax rate and discount rate are round numbers chosen to show the arithmetic. The factors of "
       + "the cost of production carry a pointer to the book that tabulates them and no range: a range recalled and not checked against the book would be "
       + "falsely sourced. The engine's coefficients carry the file of the engine in which they are set. The textbook equations are cited as the engine's own "
       + "output cites them; the chapter's arithmetic reproduces the engine's relations and is not a second source.",
@@ -357,7 +357,7 @@ export const PLANT_RUN_LIMITS: readonly LessonLimit[] = [
     body: "The engine computes Turton's three-term cost of manufacture, a crew from a correlation or a declaration, straight-line depreciation over one life, "
       + "the cash flow with a construction schedule, a ramp-up, a start-up cost, a royalty window and a loan, NPV, IRR, paybacks, a one-at-a-time sensitivity, "
       + "and, when the case declares them, the break-evens, a building cost from the rooms' areas and the working capital by three methods. "
-      + "The itemised cost of production and depreciation by asset class are the chapter's arithmetic only.",
+      + "The itemized cost of production and depreciation by asset class are the chapter's arithmetic only.",
   },
   {
     id: "not-advice",

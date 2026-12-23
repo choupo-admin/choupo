@@ -883,7 +883,7 @@ export function ThreeAnswersFigure({ honest, prior }: { honest: OpResult; prior:
       </Box>
       <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="sm">
         <AnswerPanel title="1 · Classical reconciliation" stream={r.stream} range={range} peak={peak}
-          sub={`x̂ = ${fmt(r.classical, 2)} ${DR_UNIT}: the flows that minimise the weighted squares`}
+          sub={`x̂ = ${fmt(r.classical, 2)} ${DR_UNIT}: the flows that minimize the weighted squares`}
           curves={reading}
           marks={[{ label: `x̂ ${fmt(r.classical, 2)}`, at: r.classical, color: TEXT }, ...truth]} />
         <AnswerPanel title="2 · Bayes, flat prior" stream={r.stream} range={range} peak={peak}
@@ -1031,7 +1031,7 @@ export function DataReconciliationTool(): JSX.Element {
   const exNarrowing = bench(
     <Example n={3} title="Posterior width of each stream">
       {ready(honest, () => <NarrowingFigure honest={honest} />)}
-      <OriginMark of={["engine", "assumption"]} run={live} note="centres and widths are the engine's; each bell curve is the Gaussian density through them; the true flows are synthetic" />
+      <OriginMark of={["engine", "assumption"]} run={live} note="centers and widths are the engine's; each bell curve is the Gaussian density through them; the true flows are synthetic" />
     </Example>,
   );
   const exMultipliers = bench(
@@ -1085,7 +1085,7 @@ export function DataReconciliationTool(): JSX.Element {
   const exBells = bench(
     <Example n={11} title="Reading, prior and their combination for one flow">
       {ready(prior, () => <PriorBells prior={prior} />)}
-      <OriginMark of={["engine", "assumption"]} run={live} note="centres and widths are the engine's; the prior is the case's synthetic yesterday" />
+      <OriginMark of={["engine", "assumption"]} run={live} note="centers and widths are the engine's; the prior is the case's synthetic yesterday" />
     </Example>,
   );
   const exYesterday = bench(

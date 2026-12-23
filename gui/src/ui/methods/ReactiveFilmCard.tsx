@@ -146,7 +146,7 @@ export function ReactiveFilmView({ run, busy, err, logK, setLogK, kprime }: Reac
             <Text size="sm" fw={600}>The two fluxes against Ha, for each bulk concentration</Text>
             <OriginMark of="engine" run={live} note="the sweep file reactiveFilmSweep.csv of the case: Cb = 0 and Cb = 1 mol/m³, 41 values of Ha, the other inputs as declared" />
             <OriginMark of="page" arithmetic={`rows with Ha ≤ ${FIGURE_HA_MAX} are drawn`} note="a choice of the page's axis; the file holds Ha up to 100" />
-            <XYPlot ariaLabel="film fluxes J0 (solid) and J delta (dashed) in mol per square metre per second against Ha, for the bulk concentrations of the sweep, with the case of the run"
+            <XYPlot ariaLabel="film fluxes J0 (solid) and J delta (dashed) in mol per square meter per second against Ha, for the bulk concentrations of the sweep, with the case of the run"
               xLabel="Ha" yLabel="J / (mol m⁻² s⁻¹)" xlog yZero
               series={[
                 ...bulks.flatMap((cb) => [

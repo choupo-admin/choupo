@@ -91,7 +91,7 @@ K_\mathrm{sp}(T) &= a_M\, a_X = m_M\, \gamma_M \; m_X\, \gamma_X\\
         + "the only combination of γ_M and γ_X a measurement can show." },
     ],
     note: "A salt that forms a hydrate (LiCl·H₂O, AlCl₃·6H₂O) has a product "
-      + "that also contains the water activity. NaCl and KCl crystallise "
+      + "that also contains the water activity. NaCl and KCl crystallize "
       + "anhydrous between 293 and 363 K, so the water activity does not "
       + "enter their products.",
   },
@@ -281,7 +281,7 @@ r_k &= a_k\,\theta + b_k\,\psi, \qquad a_k = 2 m_o, \quad b_k = m_o\,(m_X + m_s)
           + "terms above with M and N exchanged where s = N; the sum of the "
           + "two coefficients is a_k θ + b_k ψ.",
         eq: String.raw`r_k = 2 m_o\,\theta + m_o\,(m_X + m_s)\,\psi` },
-      { step: "Minimising the sum of squares of the residuals over the rows "
+      { step: "Minimizing the sum of squares of the residuals over the rows "
           + "of the window gives the normal equations, with the sums taken "
           + "over those rows.",
         eq: String.raw`\begin{aligned}
@@ -394,11 +394,11 @@ K_{\mathrm{sp},N} &= m_N\, m_X\, \gamma_N \gamma_X
   },
   {
     n: 9,
-    title: "Cooling crystallisation of KCl from a NaCl-KCl brine",
+    title: "Cooling crystallization of KCl from a NaCl-KCl brine",
     body: "A brine saturated with both salts at a hot temperature, cooled "
-      + "with its NaCl held in solution, crystallises KCl only while NaCl "
+      + "with its NaCl held in solution, crystallizes KCl only while NaCl "
       + "remains undersaturated; this is the hot-leach principle of potash "
-      + "refining. The KCl that crystallises per kilogram of water is the "
+      + "refining. The KCl that crystallizes per kilogram of water is the "
       + "difference of the KCl molalities of the hot eutonic brine and of "
       + "the cold KCl branch at the NaCl molality of the hot brine; NaCl "
       + "stays dissolved while its saturation ratio at the cold "
@@ -410,7 +410,7 @@ K_{\mathrm{sp},N} &= m_N\, m_X\, \gamma_N \gamma_X
 \mathrm{SR}_\mathrm{NaCl} &= \frac{m_{M,\mathrm{hot}}\, m_X\, \gamma_M \gamma_X}{K_{\mathrm{sp},M}(T_\mathrm{cold})} < 1
 \end{aligned}`,
     where: [
-      { sym: "\\Delta w_\\mathrm{KCl}", means: "The mass of KCl crystallised "
+      { sym: "\\Delta w_\\mathrm{KCl}", means: "The mass of KCl crystallized "
         + "per kilogram of water.", unit: "g/kg water" },
       { sym: "M_\\mathrm{KCl}", means: "The molar mass of KCl.",
         unit: "g/mol" },
@@ -439,7 +439,7 @@ K_{\mathrm{sp},N} &= m_N\, m_X\, \gamma_N \gamma_X
       + "the mixing signal, which is a few percent in "
       + "solubility, so the estimates of θ and ψ absorb the error. With "
       + "K(T) drawn from the laboratory's own pure-salt rows the two "
-      + "crystallisation fields give the same θ and ψ. Only a combination "
+      + "crystallization fields give the same θ and ψ. Only a combination "
       + "of the two parameters is then identified, because the two "
       + "estimates are correlated: the data fix θ + c ψ, with c the "
       + "weight recorded in the case, and θ alone is known only to its "
@@ -473,11 +473,11 @@ export const SALT_MIXING_LIMITS: readonly LessonLimit[] = [
       + "these values belong to this case only. The K-NH4, Li, Al and "
       + "ethanol systems are not fitted, and the invariant point (held out) is "
       + "the weakest prediction." },
-  { id: "nh4na-no-crystalliser", title: "Crystalliser yield",
+  { id: "nh4na-no-crystalliser", title: "Crystallizer yield",
     body: "The saturation residual r = ln IAP - ln K is tabulated at mixing zero "
-      + "and at the fit, row by row. The unit-level consequence, a crystalliser "
+      + "and at the fit, row by row. The unit-level consequence, a crystallizer "
       + "priced three ways (single salt, mixing zero, fitted), needs the "
-      + "speciated saturation of the crystalliser, which is not computed here; the "
+      + "speciated saturation of the crystallizer, which is not computed here; the "
       + "chapter quotes no yield for NaCl + NH₄Cl." },
   { id: "in-sample", title: "In-sample error at the fitted temperature",
     body: "θ and ψ fitted to the rows within ±1.5 K of one temperature "
@@ -489,7 +489,7 @@ export const SALT_MIXING_LIMITS: readonly LessonLimit[] = [
     body: "The model assumes pure NaCl and pure KCl crystals. Farelo et "
       + "al. (1993) treat the solids that way between 293 and 363 K; NaCl "
       + "forms a dihydrate only below about 0 °C and KCl none. LiCl "
-      + "crystallises as LiCl·H₂O and AlCl₃ as AlCl₃·6H₂O (Farelo et al. "
+      + "crystallizes as LiCl·H₂O and AlCl₃ as AlCl₃·6H₂O (Farelo et al. "
       + "2005), whose products would carry the water activity; the "
       + "solubility of those two is tabulated as measured." },
   { id: "theta-T", title: "Temperature dependence of θ and ψ",
@@ -578,7 +578,7 @@ export const SALT_MIXING_QUIZ: readonly QuizQuestion[] = [
       + "branch a linear fit, and what is its weakness at one temperature?",
     options: [
       "The two parameters enter the residual linearly, but their columns are nearly proportional, so they are strongly correlated",
-      "The parameters enter through an exponential, so a logarithm linearises them",
+      "The parameters enter through an exponential, so a logarithm linearizes them",
       "The fit is linear because the measurement is exact",
       "The weakness is that the fit needs the eutonic point to be measured",
     ],
@@ -628,7 +628,7 @@ export const SALT_MIXING_QUIZ: readonly QuizQuestion[] = [
     q: "A hot brine holds 4.00 mol KCl per kg water at its eutonic point. "
       + "Cooled, the KCl branch at the same NaCl content holds 2.50 mol/kg "
       + "(M = 74.55 g/mol), with NaCl still undersaturated. How much KCl "
-      + "crystallises per kg water?",
+      + "crystallizes per kg water?",
     options: [
       "112 g",
       "186 g",
@@ -637,7 +637,7 @@ export const SALT_MIXING_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 0,
     feedback: "Delta w = M (m_hot - m_cold) = 74.55 (4.00 - 2.50) = 112 g per "
-      + "kg water (Cooling crystallisation of KCl from a NaCl-KCl brine). The 186 g would be the mass held in the cold "
+      + "kg water (Cooling crystallization of KCl from a NaCl-KCl brine). The 186 g would be the mass held in the cold "
       + "solution, 74.55 x 2.50.",
   },
   {

@@ -222,10 +222,10 @@ export const POOL_STEPS: readonly LessonStep[] = [
     title: "Heat of combustion from formation enthalpies",
     body: "The heat released per kilogram of fuel follows from Hess's law on the formation enthalpies "
       + "that the engine's catalogue carries for the fuel and its products.  The fuel C_aH_bO_c burns "
-      + "to a CO2 and b/2 H2O and takes a + b/4 - c/2 O2.  With the water left as vapour the result is "
+      + "to a CO2 and b/2 H2O and takes a + b/4 - c/2 O2.  With the water left as vapor the result is "
       + "the lower heating value, the one used in fire work, because the water leaves a flame as "
       + "steam.  The catalogue's formation enthalpies are those of the ideal gas, so the sum is the heat "
-      + "of burning the fuel's vapour.  A pool burns a liquid, which must first be vaporised, so the "
+      + "of burning the fuel's vapor.  A pool burns a liquid, which must first be vaporized, so the "
       + "{@latent-heat|latent heat} at 25 °C is subtracted, by Watson's rule from the record's boiling point, "
       + "critical temperature and latent heat at the boiling point: the crossing the engine takes for a "
       + "record that carries no measured latent heat at 25 °C.  A record with one (its `vaporisation` datum: methanol's "
@@ -236,8 +236,8 @@ export const POOL_STEPS: readonly LessonStep[] = [
     formula: String.raw`\Delta H_\mathrm{c}^\mathrm{vap} = \Delta H_\mathrm{f}^\mathrm{fuel} + \nu_{\ce{O2}}\,\Delta H_\mathrm{f}^{\ce{O2}} - a\,\Delta H_\mathrm{f}^{\ce{CO2}} - \frac{b}{2}\,\Delta H_\mathrm{f}^{\ce{H2O}}, \qquad \nu_{\ce{O2}} = a + \frac{b}{4} - \frac{c}{2}`,
     where: [
       { sym: "\\Delta H_\\mathrm{c}", means: "the lower heating value: the "
-        + "heat released per mole burnt, water leaving as vapour, at "
-        + "298.15 K (the superscript says whether the fuel is vapour or "
+        + "heat released per mole burnt, water leaving as vapor, at "
+        + "298.15 K (the superscript says whether the fuel is vapor or "
         + "liquid)", unit: "J/mol" },
       { sym: "\\Delta H_\\mathrm{f}", means: "a formation enthalpy at "
         + "298.15 K, ideal gas, of the species in the superscript, as its "
@@ -249,7 +249,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { sym: "b", means: "hydrogen atoms in the fuel molecule", unit: "-" },
       { sym: "c", means: "oxygen atoms in the fuel molecule", unit: "-" },
       { sym: "\\Delta H_\\mathrm{v}", means: "the latent heat of "
-        + "vaporisation at the temperature in brackets", unit: "J/mol" },
+        + "vaporization at the temperature in brackets", unit: "J/mol" },
       { sym: "\\Delta H_\\mathrm{v,b}", means: "the latent heat at the "
         + "normal boiling point, as the record declares it", unit: "J/mol" },
       { sym: "T", means: "a temperature", unit: "K" },
@@ -267,7 +267,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { step: "The latent heat at T, from the record's value at the normal "
           + "boiling point (Watson, the engine's exponent 0.38):",
         eq: String.raw`\Delta H_\mathrm{v}(T) = \Delta H_\mathrm{v,b}\left(\frac{T_\mathrm{c} - T}{T_\mathrm{c} - T_\mathrm{b}}\right)^{0.38}` },
-      { step: "The liquid gives less heat than its vapour by the latent "
+      { step: "The liquid gives less heat than its vapor by the latent "
           + "heat at the reference temperature:",
         eq: String.raw`\Delta H_\mathrm{c}^\mathrm{liq} = \Delta H_\mathrm{c}^\mathrm{vap} - \Delta H_\mathrm{v}\left(T_0\right)` },
       { step: "Per kilogram, by the record's molar mass:",
@@ -287,7 +287,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
     body: "A pool burns as fast as its flame feeds heat back to the surface to evaporate it.  Burgess, "
       + "Strasser and Grumer at the US Bureau of Mines found that the burning rate of a large pool "
       + "scales with the ratio of the heat of combustion of a kilogram to the heat needed to warm it "
-      + "to the boiling point and vaporise it.  The constant is 0.001 kg/(m2 s).  This is the asymptote "
+      + "to the boiling point and vaporize it.  The constant is 0.001 kg/(m2 s).  This is the asymptote "
       + "of a large pool, whose flame is optically thick.  A small pool burns more slowly, because "
       + "its thin flame radiates less back to the surface, and the approach to the asymptote is "
       + "written as an exponential in the diameter with a product k beta that belongs to the fuel's "
@@ -312,7 +312,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       { sym: "C_\\mathrm{B}", means: "the Burgess constant, 0.001",
         unit: "kg/(m2 s)" },
       { sym: "\\Delta h_\\mathrm{g}", means: "the heat to warm a kilogram "
-        + "of the liquid from ambient to its boiling point and vaporise it "
+        + "of the liquid from ambient to its boiling point and vaporize it "
         + "there", unit: "J/kg" },
       { sym: "C_{p,\\mathrm{L}}", means: "the liquid's molar heat capacity, "
         + "the record's constant", unit: "J/(mol K)" },
@@ -344,7 +344,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "area times the heat of combustion per kilogram.  The product assumes complete combustion, "
       + "which holds for methanol and acetone in a pan (NIST found no measurable CO) and less well for "
       + "a large, sooty hydrocarbon fire.  It uses the heat of burning the liquid; the flame burns "
-      + "vapour and returns part of its heat to the pool to make more, and that part circulates "
+      + "vapor and returns part of its heat to the pool to make more, and that part circulates "
       + "inside the fire.  NIST measured 256 kW for its 1 m methanol fire by oxygen-consumption "
       + "calorimetry; Example 3 gives the heat release the chapter computes for the same pan.",
     formula: String.raw`\dot{Q} = \dot{m}^{\prime\prime}\,\frac{\pi D^2}{4}\,\Delta h_\mathrm{c}`,
@@ -398,7 +398,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
   {
     n: 6,
     title: "Emissive power of the flame surface",
-    body: "A solid flame needs an emissive power: the radiant flux leaving each square metre of the "
+    body: "A solid flame needs an emissive power: the radiant flux leaving each square meter of the "
       + "cylinder's side.  Two routes give one, and they can differ by a factor of ten.  The first is "
       + "an energy balance: the side of the cylinder sends out the fraction of the heat release that "
       + "is radiated (NIST measured 0.22 for its 1 m methanol fire, and its compilation gives 0.27 for "
@@ -406,7 +406,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "depends on the flame height chosen in the section on flame height.  The second is Mudan and "
       + "Croce's correlation for sooty hydrocarbon flames: a clear flame radiates up to 140 kW/m2, "
       + "while a large fire makes black smoke that hides most of its luminous surface, so the "
-      + "emissive power falls with the diameter towards the 20 kW/m2 of the smoke.  Its scope is "
+      + "emissive power falls with the diameter toward the 20 kW/m2 of the smoke.  Its scope is "
       + "gasoline, kerosene and JP-4.  Methanol burns with a nearly invisible blue flame and makes "
       + "no soot, so the correlation is outside its scope for methanol, and Example 5 gives both "
       + "routes for the declared pool.  Shokri and Beyler, fitting fluxes measured around the large "
@@ -507,13 +507,13 @@ export const POOL_STEPS: readonly LessonStep[] = [
   {
     n: 9,
     title: "Atmospheric transmissivity",
-    body: "Water vapour and carbon dioxide in the air absorb part of a fire's infrared radiation, more "
+    body: "Water vapor and carbon dioxide in the air absorb part of a fire's infrared radiation, more "
       + "on a humid day and over a longer path, so a real receiver gets a fraction tau of what the "
       + "model sends.  Published models of tau exist; none was read for this chapter.  The EPA "
       + "guidance, NISTIR 6546 and the NBS report all take tau = 1 as the conservative choice, and so "
       + "does the chapter: every flux is an upper bound on what the air lets through.  Over the "
-      + "distances that matter for a layout, tens of metres, the reduction is modest; over hundreds of "
-      + "metres it is considerable.",
+      + "distances that matter for a layout, tens of meters, the reduction is modest; over hundreds of "
+      + "meters it is considerable.",
     formula: String.raw`\tau = 1`,
   },
   {
@@ -578,7 +578,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "flux falls to it; the point source has the closed form below and the solid flame is solved "
       + "numerically by bisection.  A threshold above the flux at the flame's own surface is never "
       + "reached outside the fire.  With a dim methanol flame, or with Mudan and Croce's "
-      + "smoke-averaged power for a very wide pool (towards 20 kW/m2), that happens to the "
+      + "smoke-averaged power for a very wide pool (toward 20 kW/m2), that happens to the "
       + "building limit, and NISTIR 6546 warns against reading it as permission to build anywhere: a "
       + "real smoky fire has luminous patches far brighter than its average, and an average over "
       + "the whole flame underpredicts the flux close to it.  A distance to a threshold is "
@@ -614,7 +614,7 @@ export const POOL_STEPS: readonly LessonStep[] = [
       + "place and computes the flux that reaches those distances from its edge by both models.  A "
       + "prescriptive table answers once, for a class of equipment; the calculation answers for one "
       + "fire, with every assumption visible, and changes when any one of them does.  Its result is "
-      + "a consequence, in still air, of one pool on burning rates calibrated on pans a metre or less "
+      + "a consequence, in still air, of one pool on burning rates calibrated on pans a meter or less "
       + "across and extrapolated beyond them: it neither confirms nor refutes the case's table, and "
       + "no distance in it is a certified siting distance.  A flux threshold means something only "
       + "with the receiver it is for, the exposure time and the standard it comes from (see the "
@@ -633,16 +633,16 @@ export const POOL_STEPS: readonly LessonStep[] = [
   {
     n: 13,
     title: "Scope of the model: wind, smoke, terrain and risk assessment",
-    body: "Wind tilts the flame towards the receivers downwind and drags it along the ground beyond "
+    body: "Wind tilts the flame toward the receivers downwind and drags it along the ground beyond "
       + "the pool, which raises the view factor downwind and lowers it upwind; correlations for the "
       + "tilt and the drag exist and are outside this chapter, so every distance is a still-air "
       + "distance and a receiver downwind of a real fire gets more.  The smoke of a large sooty fire "
       + "is treated as a uniform screen in Mudan and Croce's correlation, while a real one opens and "
-      + "closes and lets luminous bursts through.  Terrain, bunds, walls and neighbouring equipment "
+      + "closes and lets luminous bursts through.  Terrain, bunds, walls and neighboring equipment "
       + "shade the receiver or reflect onto it, and a spill that is uncontained spreads to a diameter "
       + "that the chapter does not predict: the diameter is an input.  A distance from one fire is "
       + "not a layout decision by itself.  A prescriptive spacing table encodes, once and for a class "
-      + "of equipment, the judgement of many such calculations and of experience; a quantitative risk "
+      + "of equipment, the judgment of many such calculations and of experience; a quantitative risk "
       + "assessment (QRA) adds the frequency of each fire to its consequence and asks whether the "
       + "risk to each person is tolerable.  The chapter covers the consequence half of that, for one "
       + "scenario.",

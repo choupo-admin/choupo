@@ -97,13 +97,13 @@ import { flowBasis, formatSig } from "../state/displayUnits.js";
 
 const MAP_OPTS: { value: ColorMap; label: string; hint: string }[] = [
   { value: "turbo", label: "Turbo", hint: "blue → green → red (intuitive, default)" },
-  { value: "coolwarm", label: "Cool–Warm", hint: "blue → grey → red" },
-  { value: "viridis", label: "Viridis", hint: "colour-blind-safe (not T-intuitive)" },
+  { value: "coolwarm", label: "Cool–Warm", hint: "blue → gray → red" },
+  { value: "viridis", label: "Viridis", hint: "color-blind-safe (not T-intuitive)" },
 ];
 
 const SCHEME_OPTS: { value: ColorScheme; label: string }[] = [
   { value: "default", label: "Default" },
-  { value: "cvd-safe", label: "Colour-blind-safe" },
+  { value: "cvd-safe", label: "Color-blind-safe" },
 ];
 
 const QTY_LABEL: Record<ComponentKind, string> = {
@@ -180,8 +180,8 @@ export function ColoursMenu() {
     <Popover width={320} position="bottom-end" withArrow shadow="md" withinPortal
       trapFocus={false} closeOnEscape clickOutsideEvents={["pointerdown", "touchstart"]}>
       <Popover.Target>
-        <ActionIcon variant="subtle" size="lg" aria-label="Flowsheet colours"
-          title={`Flowsheet colours: ${summary}`}>
+        <ActionIcon variant="subtle" size="lg" aria-label="Flowsheet colors"
+          title={`Flowsheet colors: ${summary}`}>
           <IconPalette size={18} />
         </ActionIcon>
       </Popover.Target>
@@ -200,9 +200,9 @@ export function ColoursMenu() {
               </Group>
             )}
 
-            <Text size="xs" fw={700} c="dimmed" tt="uppercase">Colour streams by</Text>
+            <Text size="xs" fw={700} c="dimmed" tt="uppercase">Color streams by</Text>
             <Select size="xs" data={byData} value={byValue} allowDeselect={false}
-              comboboxProps={NO_PORTAL} aria-label="Colour streams by"
+              comboboxProps={NO_PORTAL} aria-label="Color streams by"
               disabled={!!cc.follow}
               onChange={(v) => {
                 if (!v || v === "phase") setField(null);
@@ -213,8 +213,8 @@ export function ColoursMenu() {
               }} />
             {!haveRun && (
               <Text size="xs" c="dimmed">
-                Run the case to colour by any field the run publishes (flows,
-                vapour fraction, a component's fraction or flow…).
+                Run the case to color by any field the run publishes (flows,
+                vapor fraction, a component's fraction or flow…).
               </Text>
             )}
             {perComponent && parsed?.component && !cc.follow && (
@@ -263,7 +263,7 @@ export function ColoursMenu() {
                 {prefs.colorScale === "log" && (
                   <Text size="xs" c="dimmed">
                     Log scale: positive values only; a value ≤ 0 is drawn in the
-                    stated below-range colour.
+                    stated below-range color.
                   </Text>
                 )}
                 {cc.range && disp && (
@@ -306,7 +306,7 @@ export function ColoursMenu() {
                   )}
                 </Group>
                 <Text size="xs" c="dimmed">
-                  Colour = its {flowBasis(prefs.flow) === "mass" ? "mass" : "mole"} fraction
+                  Color = its {flowBasis(prefs.flow) === "mass" ? "mass" : "mole"} fraction
                   (the Units menu's basis), width = its own flow; streams
                   without it are dimmed.
                 </Text>
@@ -316,8 +316,8 @@ export function ColoursMenu() {
             {unitKpis.length > 0 && (
               <>
                 <Divider />
-                <Text size="xs" fw={700} c="dimmed" tt="uppercase">Colour units by</Text>
-                <Select size="xs" comboboxProps={NO_PORTAL} searchable aria-label="Colour units by"
+                <Text size="xs" fw={700} c="dimmed" tt="uppercase">Color units by</Text>
+                <Select size="xs" comboboxProps={NO_PORTAL} searchable aria-label="Color units by"
                   data={[{ value: "", label: "nothing (ink)" },
                          ...unitKpis.map((k) => ({ value: k.key,
                            label: `${k.key}  (${k.count} unit${k.count === 1 ? "" : "s"})` }))]}

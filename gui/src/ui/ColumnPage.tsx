@@ -235,7 +235,7 @@ function StreamRows({ page, prefs, active, colourOf, point }: {
           <Table.Th ta="right">F [{flowLabel(molar)}]</Table.Th><Table.Th ta="right">mass [{flowLabel(mass)}]</Table.Th>
           <Table.Th ta="right">T [{temperatureLabel(prefs.temperature)}]</Table.Th>
           <Table.Th ta="right">P [{pressureLabel(prefs.pressure)}]</Table.Th>
-          <Table.Th ta="right" title="vapour fraction">vap. frac.</Table.Th>
+          <Table.Th ta="right" title="vapor fraction">vap. frac.</Table.Th>
           {comps.map((c) => <Table.Th key={c} ta="right" title={`mole fraction of ${c}`}>x {c}</Table.Th>)}
       </Table.Tr></Table.Thead>
       <Table.Tbody>

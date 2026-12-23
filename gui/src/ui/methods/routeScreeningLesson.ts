@@ -99,7 +99,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       + "\\(\\nu_P\\) kilomoles of product, of mass \\(\\nu_P M_P\\), are formed from \\(|\\nu_r|\\) kilomoles of raw material \\(r\\), of mass "
       + "\\(|\\nu_r| M_r\\). Multiplied by the prices and subtracted from the price of the product, the masses give the stoichiometric "
       + "gross margin, the first economic test of Douglas's hierarchy. It assumes complete conversion and complete selectivity, "
-      + "pays for no energy, equipment or labour, and values every by-product at zero, so it is an upper bound on the margin of "
+      + "pays for no energy, equipment or labor, and values every by-product at zero, so it is an upper bound on the margin of "
       + "a real plant: within the boundary it draws (the one product, the named raw materials, no credit for a co-product, no fee "
       + "for taking a feed) a route with a negative margin is not rescued by anything downstream, which only adds cost. "
       + "The prices of the table are placeholders: round numbers chosen to make the arithmetic visible, not market data, and "
@@ -231,7 +231,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
     note: "In the engine. conversionReactor at a conversion of one (src/unitOperations/reactor/ConversionReactor.cpp) publishes "
       + "dHrxn_kJ_per_mol as \\(\\sum\\nu_i h_i(T)\\) with \\(h_i\\) the ideal-gas enthalpy of the species at the reactor temperature "
       + "(shared resolver src/unitOperations/reactor/ReactionHeat.H), per mole of extent as written; the chapter divides by \\(\\nu_P\\). "
-      + "Validity. Ideal gas; the heat of a reaction in the liquid phase differs by the heats of vaporisation of the participants.",
+      + "Validity. Ideal gas; the heat of a reaction in the liquid phase differs by the heats of vaporization of the participants.",
   },
   {
     n: 6,
@@ -241,7 +241,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       + "energy of the mixture over every species of the case, subject to the balance of each element. For route C the "
       + "equilibrium reactor reports the largest constant of the three, and the Gibbs reactor, given the same methane and oxygen and "
       + "every species of the case, puts almost no methanol in the outlet. The oxygen is consumed by the combustion "
-      + "\\(\\mathrm{CH_4}+2\\,\\mathrm{O_2}\\rightarrow\\mathrm{CO_2}+2\\,\\mathrm{H_2O}\\), which is favoured far more than the formation of methanol, and "
+      + "\\(\\mathrm{CH_4}+2\\,\\mathrm{O_2}\\rightarrow\\mathrm{CO_2}+2\\,\\mathrm{H_2O}\\), which is favored far more than the formation of methanol, and "
       + "oxygen limits it: the feed carries one mole of oxygen for two of methane, so at most a quarter of the methane burns. The outlet "
       + "mole fraction of methane is a different quantity from that conversion, because the methane was fed in excess and the unburned "
       + "part is diluted only by the water and the carbon dioxide formed. "
@@ -250,7 +250,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       + "to methanol has been pursued for decades and is not the route by which methanol is made at scale. Routes A and B carry the same "
       + "dependence on selectivity at a milder scale: with methanation allowed, the equilibrium of synthesis gas is methane.",
     derivation: [
-      { step: "The Gibbs energy of the mixture is the sum of the amounts times the {@chemical-potential|chemical potentials}, minimised subject to the amount of each element being fixed.",
+      { step: "The Gibbs energy of the mixture is the sum of the amounts times the {@chemical-potential|chemical potentials}, minimized subject to the amount of each element being fixed.",
         eq: String.raw`G=\sum_i n_i\,\mu_i,\qquad \sum_i a_{ki}\,n_i=b_k` },
       { step: "The condition of the minimum is that each chemical potential equals a combination of multipliers, one per element; for an ideal gas the potential is written with the mole fraction.",
         eq: String.raw`\mu_i^\circ+R\,T\ln\frac{y_i\,P}{P^\circ}=\sum_k \lambda_k\,a_{ki}` },
@@ -275,7 +275,7 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       { sym: "n_{\\mathrm{O_2}}", means: "the amount of oxygen fed", unit: "mol" },
       { sym: "n_{\\mathrm{CH_4}}", means: "the amount of methane fed", unit: "mol" },
     ],
-    note: "In the engine. gibbsReactor (src/unitOperations/reactor/GibbsReactor.cpp) minimises \\(G\\) over the species the case lists, with the "
+    note: "In the engine. gibbsReactor (src/unitOperations/reactor/GibbsReactor.cpp) minimizes \\(G\\) over the species the case lists, with the "
       + "{@element-balance|element balances} C, H and O, and prints the multipliers \\(\\lambda_k\\) (KPI lambda_C, lambda_H, lambda_O). The package is the ideal gas of "
       + "the witness. Validity. The result is the thermodynamic limit of the listed species; a species the case does not list (carbon, ethane, formaldehyde) is not offered to the minimum.",
   },
@@ -312,7 +312,7 @@ export const SCREEN_LIMITS: readonly LessonLimit[] = [
     id: "boundary",
     title: "System boundary of the margin",
     body: "A comparison of equal standing starts every route from the same raw material: natural gas, reformed to synthesis gas for A, "
-      + "and the source of the hydrogen of B. The boundary of this screen is the reactor feed, which favours whichever route has the "
+      + "and the source of the hydrogen of B. The boundary of this screen is the reactor feed, which favors whichever route has the "
       + "dearest feed preparation hidden in a price.",
   },
   {
@@ -367,7 +367,7 @@ export const SCREEN_QUIZ: readonly QuizQuestion[] = [
       "The margin is an upper bound, and everything downstream only adds cost",
     ],
     correct: 3,
-    feedback: "The margin assumes complete conversion and selectivity and pays for no energy, equipment or labour. A negative upper bound cannot be improved downstream; "
+    feedback: "The margin assumes complete conversion and selectivity and pays for no energy, equipment or labor. A negative upper bound cannot be improved downstream; "
       + "moving the boundary (a co-product credit) means applying the test again.",
     origins: ["page"],
   },

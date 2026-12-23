@@ -56,6 +56,7 @@ import type { PanelElementReport, PanelReport } from "../../adapters/panelPayloa
 import { KnobNumber, PanelNote } from "./knobPanel.js";
 import { OriginMark, type EngineRun, type OriginKind } from "./origin.js";
 import { PANEL_LIMITS, PANEL_OPENING, PANEL_QUIZ, PANEL_STEPS } from "./operatorPanelsLesson.js";
+import { DelayFigure, FloodFigure } from "./OperatorPanelsFigures.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 //  The drawing primitives are SHARED with the Panel workspace (ui/panelWidgets.tsx):
 //  one bar with its limits, one trend, one lamp, one alarm colour.
@@ -261,7 +262,7 @@ const MAPPING: readonly { task: string; info: string; element: string }[] = [
   { task: "Is the batch normal?", info: "whether the current is past the limiting current", element: "lamp: Limiting current (word + shape)" },
   { task: "Is the stack inside its rating?", info: "current density against the record's 200 A/m2", element: "bar: Current density, limit marked" },
   { task: "How far has the batch got?", info: "the diluate conductivity, the product", element: "trend: Diluate conductivity" },
-  { task: "Where is it heading?", info: "the demineralisation against Faraday's straight line", element: "trend: actual against ideal" },
+  { task: "Where is it heading?", info: "the demineralization against Faraday's straight line", element: "trend: actual against ideal" },
   { task: "Why is it doing that?", info: "the free electrical variable at constant current", element: "trend: Stack voltage" },
   { task: "Is the rig safe for the membranes?", info: "temperature against the record's ceiling", element: "number: Rig temperature" },
 ];
@@ -287,7 +288,7 @@ const LEFT_OFF: { [suffix: string]: string } = {
   "n_conc_water": "a concentrate inventory: detail level",
   "n_conc_Na": "as n_conc_water",
   "n_conc_Cl": "as n_conc_water",
-  "deminIdeal": "shown, as the reference line on the demineralisation trend",
+  "deminIdeal": "shown, as the reference line on the demineralization trend",
 };
 
 
@@ -481,9 +482,9 @@ export function OperatorPanelsTool(): JSX.Element {
               </Box>
             </Box>
             <Text size="xs" c="dimmed">
-              Grey while normal; the one colour appears where the engine&apos;s alarm interval for this element
+              Gray while normal; the one color appears where the engine&apos;s alarm interval for this element
               ({(ol.intervals ?? []).map(([a0, b0]) => `${sig(a0)}–${sig(b0)} s`).join(", ") || "none in this run"}) covers the cursor,
-              and the word and the triangle carry the same meaning without the colour.
+              and the word and the triangle carry the same meaning without the color.
             </Text>
           </>
         );
@@ -593,7 +594,7 @@ export function OperatorPanelsTool(): JSX.Element {
           <Text size="xs" c="dimmed">
             alwaysViolated: the alarm sounds from the first written instant and is acknowledged without being read;
             neverApproached: the run did not exercise the limit; limitOutsideRange: the limit lies off its own scale
-            and cannot be seen.  Whether the limit or the run is at fault is a judgement the engine leaves open.
+            and cannot be seen.  Whether the limit or the run is at fault is a judgment the engine leaves open.
           </Text>
           {mark("the table lists the engine's panel facts of each run", limitTouched ? limEngine : mainEngine)}
         </>
@@ -644,6 +645,11 @@ export function OperatorPanelsTool(): JSX.Element {
       ) : pending}
     </Example>
   );
+
+  const flood = nv.report && main.report && main.traj ? (
+    <FloodFigure naive={nv.report} worked={main.report} tEnd={main.traj.t[main.traj.t.length - 1]!} window={600} story={v.label}
+      mark={mark("the window that holds the most onsets is found by the chapter", naiveEngine)} />
+  ) : pending;
 
   // ---- section 7: growth -------------------------------------------------------------------
   const growthCard = (
@@ -725,8 +731,8 @@ export function OperatorPanelsTool(): JSX.Element {
     section("operator-tasks", 2, bench(mapping), bench(example2)),
     section("display-of-a-value", 3, bench(forms), bench(example3)),
     section("display-levels", 4, bench(levels), bench(example4)),
-    section("alarm-limits", 5, bench(limitCard), bench(example5)),
-    section("alarm-rate", 6, bench(rateCard), bench(example6)),
+    section("alarm-limits", 5, bench(<DelayFigure mark={<OriginMark of="page" arithmetic="the rule of this section applied to a curve drawn for the scheme" />} />), bench(limitCard), bench(example5)),
+    section("alarm-rate", 6, bench(rateCard), bench(flood), bench(example6)),
     section("panel-growth", 7, bench(growthCard), bench(example7)),
     section("panel-audit", 8, bench(auditCard)),
   ];

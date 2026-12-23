@@ -312,7 +312,7 @@ export function PlotsWorkspace() {
         label: "Phase equilibrium",
         items: [
           { key: "txy",           label: "T-x-y diagram",  available: hasTxy,
-            hint: "Vapour-liquid envelope; emitted by VLE-related cases." },
+            hint: "Vapor-liquid envelope; emitted by VLE-related cases." },
         ],
       },
       {
@@ -334,7 +334,7 @@ export function PlotsWorkspace() {
             hint: "Time-series state; emitted only by choupoBatch / choupoCtrl / choupoSemiContinuous runs." },
           { key: "gantt", label: "Campaign sequence", available: campaignAvailable,
             hideWhenUnavailable: true,
-            hint: "The batch campaign as a Gantt: one lane per vessel, every FIRED action at its instant (transfers as arrows), unit status events flagged, and beneath each vessel that has one an ENERGY band -- the engine's energy ledger, coloured by kind, height against a scale the legend prints, up = heat added.  An UNPRICEABLE record is hatched at full height: unknown is not zero.  Hover for what moved, what it carried and the basis; the ledger tables pop out in full." },
+            hint: "The batch campaign as a Gantt: one lane per vessel, every FIRED action at its instant (transfers as arrows), unit status events flagged, and beneath each vessel that has one an ENERGY band -- the engine's energy ledger, colored by kind, height against a scale the legend prints, up = heat added.  An UNPRICEABLE record is hatched at full height: unknown is not zero.  Hover for what moved, what it carried and the basis; the ledger tables pop out in full." },
         ],
       },
       {

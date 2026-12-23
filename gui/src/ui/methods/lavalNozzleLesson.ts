@@ -288,7 +288,7 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
     title: "Ejector against a dry vacuum pump",
     body: "The same vacuum can be held by a dry screw pump.  The ejector spends motive steam: "
       + "the load over the entrainment ratio in each stage, and every kilogram of it leaves as "
-      + "condensate that has touched the process vapour, so it is an effluent as well as a cost.  "
+      + "condensate that has touched the process vapor, so it is an effluent as well as a cost.  "
       + "The pump spends electricity: the work of compressing the load alone to the atmosphere, "
       + "over its efficiency, and it makes no effluent.  Several ejector stages in series are "
       + "needed for a deep vacuum, since one stage reaches a limited compression ratio; a "
@@ -322,7 +322,7 @@ export const LAVAL_STEPS: readonly LessonStep[] = [
       + "the extra steam takes the room of the load.  Wet steam erodes the nozzle and gives an "
       + "unstable vacuum; a separator and a trap ahead of the nozzle, and insulation up to it, are "
       + "part of the ejector.  A condenser between stages works only where the stage's discharge "
-      + "pressure is above the {@vapour-pressure|vapour pressure} of water at the cooling-water temperature, which "
+      + "pressure is above the {@vapour-pressure|vapor pressure} of water at the cooling-water temperature, which "
       + "is why the first stage of a deep vacuum discharges straight into the second and why warm cooling "
       + "water in summer raises the column pressure.  An ejector below its design load pulls a "
       + "deeper vacuum than asked; the pressure is controlled by bleeding gas or recycled "

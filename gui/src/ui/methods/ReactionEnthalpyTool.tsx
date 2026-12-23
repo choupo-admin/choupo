@@ -273,7 +273,7 @@ export function ReactionEnthalpyTool(): JSX.Element {
       ) : WAIT}
       <Text size="sm">
         The straight line carries the slope of the first interval, {fx(slope0, 2)} J/(K·mol NH₃).  The mean
-        reaction heat capacity rises towards zero as the temperature grows, so the line departs from the
+        reaction heat capacity rises toward zero as the temperature grows, so the line departs from the
         engine's values by an amount that increases with the distance from 298.15 K; at {T_REACTOR} K the
         difference is {fx(lineAt(T_REACTOR) !== null && dHr !== null ? lineAt(T_REACTOR)! - dHr : null, 2)} kJ
         per mole of NH₃.
@@ -320,7 +320,7 @@ export function ReactionEnthalpyTool(): JSX.Element {
           <Text size="sm">
             The page's integral of the three polynomials reproduces the engine's value at every temperature to
             within the digits of the engine's output.  The reaction heat capacity is negative throughout and
-            rises towards zero with temperature; a constant value is a fair description only over a short
+            rises toward zero with temperature; a constant value is a fair description only over a short
             interval.
           </Text>
         </>

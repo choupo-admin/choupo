@@ -250,8 +250,8 @@ const COST_FIELDS: { part: string; key: CostKey; label: string; unit: string; st
   { part: "energy", key: "eta", label: "pump efficiency, η", unit: "", step: 0.05 },
   { part: "energy", key: "elec_EUR_kWh", label: "electricity price", unit: "EUR/kWh", step: 0.01 },
   { part: "water", key: "water_EUR_m3", label: "water price", unit: "EUR/m³", step: 0.1 },
-  { part: "labour", key: "labour_EUR_h", label: "labour rate", unit: "EUR/h", step: 1 },
-  { part: "labour", key: "labour_h_cycle", label: "labour per cycle", unit: "h", step: 1 },
+  { part: "labour", key: "labour_EUR_h", label: "labor rate", unit: "EUR/h", step: 1 },
+  { part: "labour", key: "labour_h_cycle", label: "labor per cycle", unit: "h", step: 1 },
   { part: "labour", key: "cycles_perYr", label: "cycles per year", unit: "", step: 10 },
 ];
 
@@ -282,7 +282,7 @@ function CostSection({ st }: { st: PlantState }): JSX.Element {
           the page only does the arithmetic and says which part dominates and where equipment equals membranes.
         </Text>
         <OriginMark of={["page", "assumption"]}
-          arithmetic="equipment = charge C_ref (A/A_ref)^n; membranes = price A/life; energy = (Q_f P_f/(36 η)) t price per cycle; water = N V_r price; labour = rate h per cycle; all per year; cost = sum / (m cycles)"
+          arithmetic="equipment = charge C_ref (A/A_ref)^n; membranes = price A/life; energy = (Q_f P_f/(36 η)) t price per cycle; water = N V_r price; labor = rate h per cycle; all per year; cost = sum / (m cycles)"
           assumed="every factor is typed by the reader; none is a default of the page" />
       </Group>
       <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="xs">
@@ -355,7 +355,7 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
       statement: "Repeat Problem 6 for R_s = 0.2, 0.3 and 0.6 and say how much of the change is the washing and how much the optimum moving.",
       lines: [
         ...sens.map((r) => `R_s = ${g3(r.Rs)}: N = ${g3(r.N)}, C* = ${g3(r.Cstar)} g/L, area ${g3(r.A_total_m2)} m² at C*, ${g3(r.A_cgE_m2)} m² at c_g/e.`),
-        "The washing term of the area grows with N because each diavolume adds time to the same area (at a fixed C_D it is M N / (C_D J t_b), whatever the duration of the concentration; the washing is the shorter stage in the base case); C* rises with N toward c_g/e, which is the second effect: split the change as [A(N2, C1) - A(N1, C1)] + [A(N2, C2) - A(N2, C1)], the first term at the old transition concentration and the second the effect of re-optimising (not positive if C1 stays admissible and the optimum is global).  At a high N the two columns converge.  These are hypothetical membranes of the protocol's Fig. 2.",
+        "The washing term of the area grows with N because each diavolume adds time to the same area (at a fixed C_D it is M N / (C_D J t_b), whatever the duration of the concentration; the washing is the shorter stage in the base case); C* rises with N toward c_g/e, which is the second effect: split the change as [A(N2, C1) - A(N1, C1)] + [A(N2, C2) - A(N2, C1)], the first term at the old transition concentration and the second the effect of re-optimizing (not positive if C1 stays admissible and the optimum is global).  At a high N the two columns converge.  These are hypothetical membranes of the protocol's Fig. 2.",
       ],
       error: "Holding C_D fixed while R_s changes: the optimum is a function of N." },
     { n: 9, title: "Polymer lost if its rejection were 0.99",
@@ -369,19 +369,20 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
     { n: 10, title: "Cost per kilogram, the dominant part and the crossover area",
       statement: "Fill the cost sheet with justified factors for the five parts, say which part dominates, and find the area at which equipment costs as much as membranes.",
       lines: [
-        "Each part per year: equipment = charge × C_ref (A/A_ref)^n; membranes = price × A/life; energy = Q_f P_f/(36 η) × t × price × cycles; water = N V_r × price × cycles; labour = rate × hours per cycle × cycles.  The cost per kilogram is their sum over m × cycles.",
+        "Each part per year: equipment = charge × C_ref (A/A_ref)^n; membranes = price × A/life; energy = Q_f P_f/(36 η) × t × price × cycles; water = N V_r × price × cycles; labor = rate × hours per cycle × cycles.  The cost per kilogram is their sum over m × cycles.",
         "The crossover solves charge C_ref (A/A_ref)^n = price A/life: A = [charge C_ref A_ref^(-n) life/price]^(1/(1-n)), which needs n below 1.  Below it the equipment costs more than the membranes (the exponent n is below 1), above it the membranes cost more.",
-        "One defensible set, quoted from the course's report (pp. 2-3), not computed here: 14.9 EUR/kg with labour 80.5 %, equipment 16.1 %, energy 2.1 %, membranes 1.0 %, water 0.2 %, and a crossover near 4900 m².  Its partial results re-add: equipment 30000 × 5.1^0.6 = 79700 EUR, membranes 150 × 5.1/1.5 = 510 EUR per year, water 3.9 × 45 L × 660 cycles = 116 m³ per year.",
-        "Labour dominating says the cost is set by the operators' hours per cycle, not by the membrane: at this scale the area is not the lever.",
+        "One defensible set, quoted from the course's report (pp. 2-3), not computed here: 14.9 EUR/kg with labor 80.5 %, equipment 16.1 %, energy 2.1 %, membranes 1.0 %, water 0.2 %, and a crossover near 4900 m².  Its partial results re-add: equipment 30000 × 5.1^0.6 = 79700 EUR, membranes 150 × 5.1/1.5 = 510 EUR per year, water 3.9 × 45 L × 660 cycles = 116 m³ per year.",
+        "Labor dominating says the cost is set by the operators' hours per cycle, not by the membrane: at this scale the area is not the lever.",
       ],
       error: "Costing the membrane per cycle instead of per year of life, or pricing the pump energy at the feed flow of the bench instead of that of the plant." },
     { n: 11, title: "Limits of the model at industrial scale",
       statement: "List what the model leaves out when the 0.036 m² of the bench become the area of the plant, and say which omission moves the answer most.",
       lines: [
         `The flux law carries the k = ${g3(k)} L/(m² h) and c_g = ${g3(cg)} g/L fitted at ${g3(run.area_m2 * 1e4)} cm² and a fixed cross-flow; on a plant of many modules in parallel k changes with the velocity along each channel and with the viscosity of the concentrate, while the law holds it fixed.`,
-        `C* = ${g3(CdT)} g/L and c_g/e = ${g3(CdE)} g/L lie above the concentrations tested at the bench (${Math.min(...tested)}-${Math.max(...tested)} g/L): they are extrapolations of the gel law, and the osmotic pressure of the polymer near 100 g/L is not in the model.`,
-        "The polymer is taken as fully retained, the salt rejection as constant, the temperature as constant; fouling, cleaning cycles, pressure drop along the channels and the hold-up of the loop are absent, as is the time to refill and the labour outside the run.",
+        `The bench tested ${Math.min(...tested)} to ${Math.max(...tested)} g/L.  C* = ${g3(CdT)} g/L lies at the top of that range and c_g/e = ${g3(CdE)} g/L beyond it, where the gel law is extrapolated, and the osmotic pressure of the polymer near 100 g/L is not in the model.`,
+        "The polymer is taken as fully retained, the salt rejection as constant, the temperature as constant; fouling, cleaning cycles, pressure drop along the channels and the hold-up of the loop are absent, as is the time to refill and the labor outside the run.",
         "The cost sheet prices a single cycle's factors as constants: no price of scale, no learning, no downtime.",
+        `Of these, the fixed k moves the area most: the area of Problem 6 is inversely proportional to k, so a coefficient lower by a fifth asks for ${g3((1 / 0.8 - 1) * 100)} % more area, while moving C_D from ${g3(CdE)} to ${g3(CdT)} g/L changes it only from ${g3(pE.A_req_m2)} to ${g3(pT.A_req_m2)} m².`,
       ],
       error: "Quoting an area to four figures when the film coefficient behind it has the uncertainty of a three-point fit." },
   ];

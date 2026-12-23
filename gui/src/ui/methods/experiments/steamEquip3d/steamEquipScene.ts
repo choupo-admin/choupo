@@ -120,7 +120,7 @@ export function boilerCard(v: BoilerView): CardRow[] {
   if (v.exhibit) rows.push(row("EXHIBIT", `${CROSSED_SENTENCE}; the engine finds the second law violated`));
   rows.push(row("gas in, at the stack", `${fmt(r.gas.superheater.T_in, 5)} K, ${fmt(r.stack_T_K, 5)} K`));
   rows.push(row("water in, steam out", `${fmt(r.feedwater_T_K, 5)} K, ${fmt(r.sections.superheater.T_out, 5)} K`));
-  rows.push(row("duty: economiser, superheater", `${q("economiser")}, ${q("superheater")}`));
+  rows.push(row("duty: economizer, superheater", `${q("economiser")}, ${q("superheater")}`));
   rows.push(row("duty: evaporator", `${q("evaporator")}, latent ${fmt(r.sections.evaporator.Q_latent_kW / 1000)} MW`));
   rows.push(row("gas per water", fmt(r.gas_per_water)));
   if (!v.exhibit) rows.push(row("balances", lawsSentence(r.laws)));
@@ -206,7 +206,7 @@ export function condenserBCard(r: Condenser03Row): CardRow[] {
     row("exhaust", `${phaseOf(s.exhaust.vf)}, ${fmt(s.exhaust.T, 5)} K, ${fmt(s.exhaust.F_kmol_s)} kmol/s`),
     row("hotwell water", `${phaseOf(s.hotwell.vf)}, O2 ${fmt(r.O2_ug_per_kg.hotwell)} ug/kg`),
     row("main-zone vent", `${phaseOf(s.airVent.vf)}, ${fmt(s.airVent.F_kmol_s)} kmol/s`),
-    row("air-cooling zone, out", `${phaseOf(s.ventCold.vf)} (vapour fraction ${fmt(s.ventCold.vf, 3)})`),
+    row("air-cooling zone, out", `${phaseOf(s.ventCold.vf)} (vapor fraction ${fmt(s.ventCold.vf, 3)})`),
     row("air-cooling zone, drain", `${phaseOf(s.drain.vf)}, O2 ${fmt(r.O2_ug_per_kg.drain)} ug/kg`),
     row("to the vacuum system", `${phaseOf(s.ventOut.vf)}, ${fmt(s.ventOut.F_kmol_s)} kmol/s`),
     row("haze: air in the main-zone vent", `${fmt(airMoleFraction(r, "airVent"))} by mole`, "page"),

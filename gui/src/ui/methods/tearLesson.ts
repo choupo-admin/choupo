@@ -329,7 +329,7 @@ export const TEAR_LIMITS: readonly LessonLimit[] = [
     body: "The chapter computes the fewest tears a valid order can reach.  Between plans of equal "
       + "count the convergence depends on how much the stream moves round the loop, on whether the loop "
       + "amplifies a disturbance and on whether the author can give a good first guess of its state, "
-      + "none of which is in the graph.  The engine declines that judgement as well: it does "
+      + "none of which is in the graph.  The engine declines that judgment as well: it does "
       + "not choose the tears.",
   },
   {
@@ -360,7 +360,7 @@ export const TEAR_LIMITS: readonly LessonLimit[] = [
     id: "linear-single-loop",
     title: "Invariance of the iteration matrix",
     body: "The equality of spectral radii under a change of cut holds for one loop and for the "
-      + "linearisation at the converged state.  Far from the fixed point a nonlinear unit map gives "
+      + "linearization at the converged state.  Far from the fixed point a nonlinear unit map gives "
       + "different iterates for different cuts, and the engine's Newton branch, whose rate is "
       + "quadratic, does not follow the linear rate of direct substitution.",
   },

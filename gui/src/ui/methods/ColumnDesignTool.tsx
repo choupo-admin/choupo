@@ -617,11 +617,11 @@ export function ColumnDesignTool(): JSX.Element {
   const example5 = (
     <Example n={5} title="Diameter along the design curve" origin={["engine", "page"]} run={RECORDED}
       arithmetic="V = (R + 1) D;  A_t = π D_c² / 4;  the last column is A_t / V"
-      originNote="the diameter is the engine's (widest tray at the declared fraction of flooding); the vapour rate, the cross-section and their ratio are the page's">
+      originNote="the diameter is the engine's (widest tray at the declared fraction of flooding); the vapor rate, the cross-section and their ratio are the page's">
       <Wide>
         <Table withTableBorder withColumnBorders fz="xs" data-column-design-table="diameter">
           <Table.Thead><Table.Tr>
-            <Table.Th>N</Table.Th><Table.Th>R</Table.Th><Table.Th>top vapour V [kmol/h]</Table.Th>
+            <Table.Th>N</Table.Th><Table.Th>R</Table.Th><Table.Th>top vapor V [kmol/h]</Table.Th>
             <Table.Th>diameter D_c [m]</Table.Th><Table.Th>cross-section A_t [m2]</Table.Th>
             <Table.Th>A_t / V [m2 per 100 kmol/h]</Table.Th>
           </Table.Tr></Table.Thead>
@@ -637,9 +637,9 @@ export function ColumnDesignTool(): JSX.Element {
         </Table>
       </Wide>
       <Text size="sm">
-        From N = {first.N} to N = {nBig.N} the top vapour falls by a factor of{" "}
+        From N = {first.N} to N = {nBig.N} the top vapor falls by a factor of{" "}
         {f(topVapour(first) / topVapour(nBig), 2)} and the cross-section by a factor of{" "}
-        {f(towerArea(first) / towerArea(nBig), 2)}: the cross-section follows the vapour rate,
+        {f(towerArea(first) / towerArea(nBig), 2)}: the cross-section follows the vapor rate,
         and the last column moves only as far as the flooding velocity of the widest tray does.
       </Text>
     </Example>
@@ -718,8 +718,8 @@ export function ColumnDesignTool(): JSX.Element {
       </Wide>
       <Text size="sm">
         The two exchangers are {f(100 * (capMin.capex_EUR.condenser + capMin.capex_EUR.reboiler) / capMin.capex_EUR.total, 0)} %
-        of the installed cost at its minimum (N = {capMin.N}). Towards fewer stages they and the
-        diameter grow with the reflux; towards more stages the shell and the trays grow with N.
+        of the installed cost at its minimum (N = {capMin.N}). Toward fewer stages they and the
+        diameter grow with the reflux; toward more stages the shell and the trays grow with N.
         The installed cost alone is least at R = {f(capMin.R / nBig.R, 2)} times the lowest
         recorded reflux.
       </Text>
@@ -760,7 +760,7 @@ export function ColumnDesignTool(): JSX.Element {
     <Example n={9} title="What sets the cost optimum" origin={["engine", "page", "assumption"]} run={RECORDED}
       arithmetic="per interval of the grid: capital charge added per stage = f_c ΔC_inst/ΔN; utilities saved per stage = −Δ(h p_E Q_reb + C_cool)/ΔN"
       assumed={`the capital charge and the heat price of the two controls, ${HOURS_PER_YEAR} h/yr`}
-      originNote="installed costs and duties are the engine's; the differences between neighbouring recorded points are the page's">
+      originNote="installed costs and duties are the engine's; the differences between neighboring recorded points are the page's">
       <Group gap={8} wrap="wrap">
         <Chip>
           at the optimum (N = {optRow.N}) the utilities are {f(100 * (optRow.energy + optRow.cooling) / optRow.total, 0)} %

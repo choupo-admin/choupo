@@ -62,7 +62,7 @@ export const PANEL_STEPS: readonly LessonStep[] = [
     note: "The run is the engine's: choupoBatch on the witness case, with at most one declared value "
       + "changed for the disturbance.  The unit accepts no change in the middle of a run, so each "
       + "disturbance is a second run.  The drawings of the panel are this chapter's, local to it; they "
-      + "colour an element only where the engine's alarm interval says it is in alarm.",
+      + "color an element only where the engine's alarm interval says it is in alarm.",
   },
   {
     n: 2,
@@ -84,9 +84,9 @@ export const PANEL_STEPS: readonly LessonStep[] = [
     title: "Display of a value against its limit",
     body: "A bare number states the value and leaves the reader to remember the limit.  The same number "
       + "drawn on its scale with the limit marked states how close the value is to it.  A trend states the "
-      + "direction.  A lamp states, in a word, whether the value is normal.  Colour is reserved for the "
-      + "abnormal: a panel that is grey while all is normal makes the one coloured element prominent.  "
-      + "Colour is accompanied by another cue (here a word and a shape), because some operators do not "
+      + "direction.  A lamp states, in a word, whether the value is normal.  Color is reserved for the "
+      + "abnormal: a panel that is gray while all is normal makes the one colored element prominent.  "
+      + "Color is accompanied by another cue (here a word and a shape), because some operators do not "
       + "distinguish red from green and a printed panel may be monochrome.  The engine reports the "
       + "distance of a run from a limit as the closest approach d, in the unit of the series and as a "
       + "fraction of the declared scale; it is negative when the limit is crossed.  When no written value "
@@ -110,11 +110,11 @@ export const PANEL_STEPS: readonly LessonStep[] = [
       + "value less the limit; the fraction divides by the declared scale, so a scale declared too wide "
       + "shrinks d.  The threshold 0.5 of the never-approached fact is a default of this chapter, not "
       + "a value taken from a standard.  Two statements of this section are read in NUREG-0700 Rev. 3: "
-      + "colour coding is redundant with another display feature, so that the information survives a "
-      + "monochrome display, a printout or a colour vision impairment (1.3.8-10), and colour is used "
-      + "conservatively and consistently (1.3.8-1).  Grey while normal is this chapter's design choice, "
+      + "color coding is redundant with another display feature, so that the information survives a "
+      + "monochrome display, a printout or a color vision impairment (1.3.8-10), and color is used "
+      + "conservatively and consistently (1.3.8-1).  Gray while normal is this chapter's design choice, "
       + "not a rule of that guide: its dark-board guideline (4.1.1-4) concerns which conditions may be in "
-      + "the alarm state, not colour.  Whether the value is abnormal at the cursor is read from the alarm "
+      + "the alarm state, not color.  Whether the value is abnormal at the cursor is read from the alarm "
       + "intervals the engine published for that element.",
   },
   {
@@ -158,7 +158,7 @@ export const PANEL_STEPS: readonly LessonStep[] = [
     note: "The facts are the engine's, from a re-run of the case with the changed panel.  Read in "
       + "NUREG-0700 Rev. 3: alarm conditions are those that need operator attention or action (4.1.1-4); "
       + "status messages that ask for no action generally stay out of the alarm display (4.1.2-5); "
-      + "alarms are prioritised (4.1.3-1).  For alarms that always follow one event the guide states "
+      + "alarms are prioritized (4.1.3-1).  For alarms that always follow one event the guide states "
       + "that the consequence alarm is suppressed so that it stays retrievable, not removed (4.1.2-9, "
       + "4.1.3-2, 4.1.3-3).  The engine's delay runs on the write grid and the alarm-on-the-same-quantity "
       + "fact compares published columns only; two series that are functions of each other are not "
@@ -284,15 +284,15 @@ export const PANEL_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "colour", steps: [3],
-    q: "Why is colour reserved for the abnormal and accompanied by another cue such as a word or a shape?",
+    q: "Why is color reserved for the abnormal and accompanied by another cue such as a word or a shape?",
     options: [
-      "Because colour screens cannot draw grey",
+      "Because color screens cannot draw gray",
       "Because operators prefer fewer words on the screen",
-      "So that the one coloured element stands out, and the information survives a printout or a colour-vision impairment",
-      "Because red and green are the only colours an alarm may use",
+      "So that the one colored element stands out, and the information survives a printout or a color-vision impairment",
+      "Because red and green are the only colors an alarm may use",
     ],
     correct: 2,
-    feedback: "When everything is grey while all is normal, the single coloured element is prominent.  A second cue keeps the meaning when colour is lost to monochrome print or to an operator who cannot tell red from green.",
+    feedback: "When everything is gray while all is normal, the single colored element is prominent.  A second cue keeps the meaning when color is lost to monochrome print or to an operator who cannot tell red from green.",
   },
   {
     id: "alarm-action", steps: [5, 6],

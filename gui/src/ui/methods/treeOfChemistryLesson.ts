@@ -210,7 +210,7 @@ export const TREE_STEPS: readonly LessonStep[] = [
     title: "Hydrogen per carbon atom",
     body: "Replacing a root means making the same molecule from other atoms. Fossil methanol is made from carbon monoxide "
       + "and hydrogen that came from methane; the transition route makes it from carbon dioxide and hydrogen that "
-      + "came from electrolysed water. The quantity common to every step of a carbon chain is the moles of H\\(_2\\) "
+      + "came from electrolyzed water. The quantity common to every step of a carbon chain is the moles of H\\(_2\\) "
       + "the equation consumes for each carbon atom it builds in the target, \\(\\eta_\\mathrm{H}\\). It is derived from the "
       + "stoichiometry and never stored: CO\\(_2\\) to methanol takes three, CO\\(_2\\) to methane four, the reverse "
       + "water-gas shift one. A negative value means the step releases hydrogen (toluene from methanol), and a step "
@@ -254,7 +254,7 @@ export const TREE_STEPS: readonly LessonStep[] = [
       + "estimates. The figures read from a source are the IEA production volumes and four ammonia intensities (three of "
       + "energy, one of direct CO\\(_2\\)), each with its location in the report. The masses of the chapter are therefore of the "
       + "right order and in the right ratios, and their bands state what is believed of a plant, not what a plant "
-      + "measured. A route that has a Choupo case links to it; a route without one is labelled so.",
+      + "measured. A route that has a Choupo case links to it; a route without one is labeled so.",
     note: "In the engine. The stoichiometric floor is the one quantity that an engine run reproduces (the engine example of the third section); the "
       + "bands have no engine counterpart. Validity. Bands are intervals of belief, not confidence intervals.",
   },
@@ -280,7 +280,7 @@ export const TREE_LIMITS: readonly LessonLimit[] = [
     body: "Only some routes carry an energy figure, and of those only the four ammonia intensities are read from a source. "
       + "The others are the curator's, and the origin word is shown beside each." },
   { id: "citations", title: "Citation of the sources",
-    body: "The text sources of the records (listed in the table of sources, with licence and verification) are cited by "
+    body: "The text sources of the records (listed in the table of sources, with license and verification) are cited by "
       + "work; no book chapter or equation number is quoted for a yield band, and the stoichiometric relations of "
       + "this chapter are derived in the text." },
 ];

@@ -103,7 +103,7 @@ export interface MapRow { id: string; measurement: string; constrains: string; w
 
 export const MAP: readonly MapRow[] = [
   { id: "tx", measurement: "Bubble temperatures at fixed pressure (T-x)",
-    constrains: "Both b's through the activity coefficients along x; the vapour pressures enter too, so their error is absorbed by the pair.",
+    constrains: "Both b's through the activity coefficients along x; the vapor pressures enter too, so their error is absorbed by the pair.",
     where: "fitParameters, kind T_bubble", live: true },
   { id: "px", measurement: "Bubble pressures at fixed temperature (P-x)",
     constrains: "The activity coefficients at one temperature.  The temperature dependence b/T is left untested by a single isotherm.",
@@ -192,27 +192,27 @@ export const DP_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Bubble-point relation",
-    body: "A {@bubble-point|bubble point} is the state at which a liquid of composition x forms its first vapour: "
+    body: "A {@bubble-point|bubble point} is the state at which a liquid of composition x forms its first vapor: "
       + "\\(\\sum_i K_i x_i = 1\\).  At a fixed pressure the unknown is the temperature; at a fixed temperature "
       + "it is the pressure.  The activity coefficients are evaluated at the measured x, which is constant "
       + "during the search, so the bubble temperature is the root of a function of one variable "
       + "(src/unitOperations/saturation/BubblePoint.H).  The general {@k-value|K-value} of the activity-coefficient "
       + "formulation is \\(K_i = \\gamma_i P_i^{\\mathrm{sat}} \\varphi_i^{\\mathrm{sat}} "
       + "\\exp[v_i^{L}(P - P_i^{\\mathrm{sat}})/RT] / (\\varphi_i^{V} P)\\).  The case of this chapter declares an "
-      + "ideal-gas vapour, and with that declaration the engine sets the saturation {@fugacity|fugacity} coefficient and "
-      + "the {@poynting-factor|Poynting factor} to 1 with the vapour fugacity coefficient (src/thermo/ThermoPackage.cpp), which "
-      + "leaves the modified {@raoult-law|Raoult law} below.  The vapour pressures are the catalogue's correlations.",
+      + "ideal-gas vapor, and with that declaration the engine sets the saturation {@fugacity|fugacity} coefficient and "
+      + "the {@poynting-factor|Poynting factor} to 1 with the vapor fugacity coefficient (src/thermo/ThermoPackage.cpp), which "
+      + "leaves the modified {@raoult-law|Raoult law} below.  The vapor pressures are the catalogue's correlations.",
     formula: String.raw`\sum_i K_i\,x_i = 1, \qquad K_i = \frac{\gamma_i(T, x)\,P_i^{\mathrm{sat}}(T)}{P}`,
     where: [
-      { sym: "K_i", means: "the vapour-liquid equilibrium ratio of component i, y over x" },
+      { sym: "K_i", means: "the vapor-liquid equilibrium ratio of component i, y over x" },
       { sym: "x_i", means: "the measured liquid mole fraction of component i", unit: "mol/mol" },
       { sym: "\\gamma_i", means: "the NRTL activity coefficient of component i at T and x" },
       { sym: "x", means: "the liquid composition, the set of mole fractions" },
-      { sym: "P_i^{\\mathrm{sat}}", means: "the {@vapour-pressure|vapour pressure} of pure component i at T", unit: "Pa" },
+      { sym: "P_i^{\\mathrm{sat}}", means: "the {@vapour-pressure|vapor pressure} of pure component i at T", unit: "Pa" },
       { sym: "P", means: "the total pressure", unit: "Pa" },
     ],
     note: `Validity: the pipeline admits pressures up to ${FIT_RULE.pMaxKPa} kPa, where the two factors set to 1 `
-      + "are close to 1 for vapours that stay monomeric.  Any error of a vapour-pressure correlation is "
+      + "are close to 1 for vapors that stay monomeric.  Any error of a vapor-pressure correlation is "
       + "absorbed by the regressed pair, so the parameters belong to this frame.",
   },
   {
@@ -231,8 +231,8 @@ export const DP_STEPS: readonly LessonStep[] = [
     body: "A block is admissible when it is a binary bubble temperature at a stated pressure of at most "
       + `${FIT_RULE.pMaxKPa} kPa, or a binary bubble pressure at a stated temperature, with an expanded `
       + `uncertainty on every point and at least ${FIT_RULE.minInterior} interior points, 0 < x < 1.  The `
-      + "pure-component endpoints are set aside: they measure the vapour pressures, which the regression "
-      + "takes from the catalogue.  The reader rejects by name a block that reports a vapour composition "
+      + "pure-component endpoints are set aside: they measure the vapor pressures, which the regression "
+      + "takes from the catalogue.  The reader rejects by name a block that reports a vapor composition "
       + "with no liquid one, a block whose held temperature varies, and a block with a repeated observation "
       + "(bin/choupo-thermoml).  The admission rules are the pipeline's (bin/curate/pairs_c283.py).  A block "
       + "the pipeline would set aside may still be regressed on this page; the table says which rule it fails.",
@@ -254,10 +254,10 @@ export const DP_STEPS: readonly LessonStep[] = [
     ],
     body: "The residual of point k is \\(r_k = T_{\\mathrm{calc},k} - T_{\\mathrm{meas},k}\\) in kelvin for a "
       + "bubble temperature, and \\((P_{\\mathrm{calc},k} - P_{\\mathrm{meas},k})/P_{\\mathrm{meas},k}\\) for a "
-      + "bubble pressure.  The regression has two stages (src/propertyOps/FitObjective.H).  Stage 1 minimises "
+      + "bubble pressure.  The regression has two stages (src/propertyOps/FitObjective.H).  Stage 1 minimizes "
       + "the sum of squares by a Levenberg-Marquardt search from b = 0.  Points whose residual then exceeds "
       + `${FIT_RULE.outlierK} K (${FIT_RULE.outlierPct} % of a pressure) are discarded by row, named in the `
-      + "case, and stage 1 is repeated on the rest.  Stage 2 starts from that answer and minimises the "
+      + "case, and stage 1 is repeated on the rest.  Stage 2 starts from that answer and minimizes the "
       + "largest scaled residual by a Nelder-Mead search; its answer is the reported pair.  A temperature "
       + "residual is scaled by the stated expanded uncertainty \\(U_k\\) of its point when every point carries "
       + "one, and by 1 otherwise (src/propertyOps/FitWeighting.H); a pressure residual is relative and takes "
@@ -317,7 +317,7 @@ export const DP_STEPS: readonly LessonStep[] = [
     n: 11,
     title: "Measurement types and the parameters they constrain",
     body: "Each kind of measurement constrains the pair over its own range of composition and temperature.  "
-      + "A bubble-point isobar constrains both parameters along x together with the vapour pressures; an "
+      + "A bubble-point isobar constrains both parameters along x together with the vapor pressures; an "
       + "isotherm constrains the activity coefficients at one temperature and leaves the temperature "
       + "dependence b/T untested; {@tie-line|tie lines} fix both interaction terms where the liquid divides; a "
       + "solubility or an infinite-dilution coefficient constrains one end of the composition range.  The "
@@ -342,8 +342,8 @@ export const DP_LIMITS: readonly LessonLimit[] = [
   },
   {
     id: "frame",
-    title: "Vapour-phase and reference-state model",
-    body: "Ideal-gas vapour, Poynting factor 1, the catalogue's own vapour pressures: another frame gives "
+    title: "Vapor-phase and reference-state model",
+    body: "Ideal-gas vapor, Poynting factor 1, the catalogue's own vapor pressures: another frame gives "
       + "other values of b for the same data.",
   },
 ];
@@ -408,7 +408,7 @@ export const DP_QUIZ: readonly QuizQuestion[] = [
     id: "usable-block", steps: [5],
     q: "Which block of measurements is admissible for the regression of a binary pair?",
     options: [
-      "A block that reports the vapour composition only",
+      "A block that reports the vapor composition only",
       "A bubble temperature at a stated pressure, or a bubble pressure at a stated temperature, with an uncertainty on each point and at least five interior points",
       "A block whose held temperature varies from point to point",
       "A block with repeated observations",
@@ -416,7 +416,7 @@ export const DP_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     hint: "The regression computes a bubble point at each measured liquid composition; consider what each point has to state.",
     hintStep: 5,
-    feedback: "The reader rejects a vapour composition with no liquid one, a varying held temperature and a "
+    feedback: "The reader rejects a vapor composition with no liquid one, a varying held temperature and a "
       + "repeated observation; the pipeline adds the uncertainty, the interior points and the pressure ceiling.",
   },
   {
@@ -444,9 +444,9 @@ export const DP_QUIZ: readonly QuizQuestion[] = [
       "Outliers are always kept in the regression",
     ],
     correct: 0,
-    hint: "Compare what the first stage minimises with what the second stage minimises.",
+    hint: "Compare what the first stage minimizes with what the second stage minimizes.",
     hintStep: 7,
-    feedback: "Least squares locates the minimum; the second stage then minimises the largest scaled residual, "
+    feedback: "Least squares locates the minimum; the second stage then minimizes the largest scaled residual, "
       + "and the acceptance grade is set by the largest residual in kelvin or per cent.",
   },
   {

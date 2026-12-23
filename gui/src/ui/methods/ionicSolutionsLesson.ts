@@ -239,7 +239,7 @@ export const IONIC_VARIANTS: readonly IonicVariant[] = [
     answer: "The mixed solution has interactions between unlike ions that a single-salt coefficient does not hold; they are fitted from solubility.",
     chapters: ["salt-mixing"], where: "" },
   { id: "volatile", question: "Dissolved gases that can leave",
-    answer: "The weak electrolytes of a sour-water stripper are in equilibrium with a vapour as well as with their ions.",
+    answer: "The weak electrolytes of a sour-water stripper are in equilibrium with a vapor as well as with their ions.",
     chapters: ["sour-water"], where: "" },
   { id: "solid", question: "A solid that can form",
     answer: "A solubility constant joins the activities of the ions; ion pairs and coefficients are one set of parameters.",

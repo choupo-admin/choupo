@@ -253,7 +253,7 @@ const line = (what: string, engine: number | null, anchor: number | null): Ancho
 export function handAnchors(): AnchorLine[] {
   return [
     line("turbine work, kW", gold("rankine", "kpi", "steamTurbine", "W_gen_kW"), anchorRow("rankine", "kpi", "steamTurbine", "W_gen_kW")),
-    line("exhaust vapour fraction", gold("rankine", "stream", "wetExhaust", "vf"), anchorRow("rankine", "stream", "wetExhaust", "vf")),
+    line("exhaust vapor fraction", gold("rankine", "stream", "wetExhaust", "vf"), anchorRow("rankine", "stream", "wetExhaust", "vf")),
     line("condenser duty, kW", gold("rankine", "kpi", "condenser", "Q_kW"), anchorRow("rankine", "kpi", "condenser", "Q_kW")),
   ];
 }

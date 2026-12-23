@@ -210,7 +210,7 @@ export function ConvergencePlot({
           ...(maxIter <= FEW_TICKS ? { dtick: 1 } : { nticks: 12 }) },
         yaxis: {
 ...darkLayout.yaxis,
-          title: { text: "residual (feed-normalised)" },
+          title: { text: "residual (feed-normalized)" },
           type: "log",
           exponentformat: "power",
         },

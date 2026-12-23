@@ -618,7 +618,7 @@ function EngineSteamCard(): JSX.Element {
 /** The reader's name of each recorded state of Example 11. */
 const STATE_NAME: Readonly<Record<string, string>> = {
   satHP: "saturated, steamHP level", satNear640: "saturated, near critical", satNear646: "saturated, nearer critical",
-  sub10MPa_T560: "liquid, before boiling", sub10MPa_T600: "vapour, after boiling",
+  sub10MPa_T560: "liquid, before boiling", sub10MPa_T600: "vapor, after boiling",
   super25MPa_T600: "single phase", super25MPa_T640: "single phase", super25MPa_T650: "single phase",
   super25MPa_T660: "single phase", super25MPa_T700: "single phase", super25MPa_T800: "single phase",
 };

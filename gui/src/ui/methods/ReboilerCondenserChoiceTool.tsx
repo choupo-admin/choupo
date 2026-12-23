@@ -279,7 +279,7 @@ export function reboilerBlocks(live?: LiveRuns): LessonBlock[] {
       <>
         {sentence("condenser-c4", "Condensation inside horizontal tubes, the engine stops:", condenserStopSentence("C4"))}
         {warnings("base", "The engine's warning on the shipped condenser:")}
-        {warnings("C2", "The engine's warnings with the vapour on the shell of vertical tubes:")}
+        {warnings("C2", "The engine's warnings with the vapor on the shell of vertical tubes:")}
       </>
     ),
     9: (

@@ -83,7 +83,7 @@ export const EE_STEPS: readonly LessonStep[] = [
     body: "Meissner's method reduces the activity coefficient of a salt to one scale: "
       + "the reduced coefficient \\(\\Gamma\\) is the mean coefficient raised to the "
       + "power one over the product of the charges, so that salts of different valence "
-      + "fall on neighbouring curves against the ionic strength. Meissner (1980) prints "
+      + "fall on neighboring curves against the ionic strength. Meissner (1980) prints "
       + "an analytic family of curves in which one number, \\(q\\), selects the "
       + "curve of the salt; for a salt absent from the records the engine estimates q and "
       + "says so.",

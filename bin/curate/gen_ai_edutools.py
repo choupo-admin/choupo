@@ -31,16 +31,14 @@ def render():
     levels = {l["id"]: l["label"] for l in d["levels"]}
     by_id = {t["id"]: t for t in tools}
     o = ["# Choupo EduTools: the catalogue of teaching tools", "",
-         "GENERATED from `generated/methodTools.json` (the registry the app renders) by "
-         "`bin/curate/gen_ai_edutools.py`; do not edit by hand.  Use this page when a "
-         "student wants to LEARN a method (McCabe-Thiele, psychrometrics, an isotherm, "
-         "a fit...).  For \"can the engine compute X?\" read `capabilities.md` instead.", "",
+         "GENERATED from `generated/methodTools.json` by `bin/curate/gen_ai_edutools.py`; do not edit "
+         "by hand.  For a student who wants to LEARN a method.  For \"can the engine compute X?\" read "
+         "`capabilities.md`.", "",
          "An EduTool explains one method on worked examples and sets the method's answer "
          "beside the engine's.  You explain; the tool computes: quote no number of your "
-         "own.  The student opens a tool in the app's EduTools tab, or from "
-         "`%s/app/?workspace=methods&tool=<id>` (replace `<id>` with the id below); the "
-         "browsable list is %s/edutools/.  There are %d live tools.  To send a student to the "
-         "ONE section that explains a concept (the Hatta number, an activity coefficient...) "
+         "own.  Open one in the app's EduTools tab or at "
+         "`%s/app/?workspace=methods&tool=<id>` (with the id below); the "
+         "list is %s/edutools/.  There are %d live tools.  For the ONE section that explains a concept "
          "read `edutools-concepts.md`." % (SITE, SITE, len(tools)), ""]
     #  C674 S3: by the curricular tree (the artefact's `shelves`: one per
     #  branch of the synthesis, each in teaching order), no longer by discipline.
@@ -55,8 +53,7 @@ def render():
         if not ts:
             continue
         o += ["### " + sh["title"], ""]
-        if sh.get("line"):
-            o += [sh["line"], ""]
+        #  the shelf's own line is in the app; here it only cost size
         for t in ts:
             placed.add(t["id"])
             o.append("- %s (`%s`, %s): %s" % (
@@ -71,9 +68,9 @@ def render():
         #  ids only: every label is listed once above (keeps the page under the
         #  free-assistant size rule, check_ai_manual_sizes: 30000 bytes).
         steps = ", ".join("`%s`" % s["tool"] for s in f["steps"] if s["tool"] in by_id)
-        #  title and order only: each family's intro is in the app (and the
+        #  title and order only (the family id is the app's, no link on this page uses it): each family's intro is in the app (and the
         #  page must keep room under the 30000-byte rule as chapters are added)
-        o.append("- %s (`%s`): %s." % (f["title"], f["id"], steps))
+        o.append("- %s: %s." % (f["title"], steps))
     return "\n".join(o) + "\n"
 
 

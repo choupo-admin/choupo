@@ -205,11 +205,11 @@ export interface JacobianRow { id: string; name: string; how: string; cost: stri
 export const JACOBIAN_ROWS: readonly JacobianRow[] = [
   { id: "fd", name: "Finite differences",
     how: "perturb one unknown at a time and difference f, with a step of about the square root of machine epsilon times the size of y_j",
-    cost: "about one right-hand side per column (fewer when columns that share no row are coloured together)",
+    cost: "about one right-hand side per column (fewer when columns that share no row are colored together)",
     risk: "round-off noise on the fast radicals, and a cost that grows with the number of species" },
   { id: "analytic", name: "Choupo's analytic Jacobian",
     how: "the derivative of every rate law written out: mass action, third body, Lindemann, Troe, PLOG, the temperature column and the equilibrium constant",
-    cost: "one sparse build per Jacobian, the pattern analysed once",
+    cost: "one sparse build per Jacobian, the pattern analyzed once",
     risk: "a wrong column; so the engine audits it against a central difference at the 1st, 2nd, 4th, ... Jacobian and stops by name on disagreement. It is the default where every law has a derivative" },
   { id: "openfoam", name: "OpenFOAM's fast Jacobian",
     how: "always analytic, but the default keeps only the diagonal of dc/dY and the fall-off temperature and concentration terms are compiled out (as read in its source)",
@@ -280,7 +280,7 @@ export interface JourneyRow { id: string; when: string; lesson: string }
 
 export const JOURNEY_ROWS: readonly JourneyRow[] = [
   { id: "measure", when: "morning", lesson: "Choupo was far slower than Cantera (the first timing, whose table was not kept, gave about 300 times on the large case). No code was changed before a profile had located the time." },
-  { id: "profile", when: "midday", lesson: "A profile of one run: the right-hand side, the Jacobian and the linear algebra each took a share. The matrix was 79 % full, so a sparse factorisation gained little on that case; the measurement set the order of the work." },
+  { id: "profile", when: "midday", lesson: "A profile of one run: the right-hand side, the Jacobian and the linear algebra each took a share. The matrix was 79 % full, so a sparse factorization gained little on that case; the measurement set the order of the work." },
   { id: "identity", when: "every speedup", lesson: "Before and after each change, every shipped case was run and every output byte compared: 666 cases, 44 091 files, 0 moved. A change that moves a result is excluded from the speed-up." },
   { id: "like", when: "evening", lesson: "The comparison itself was corrected: integration only, then end to end. Python's import cantera alone costs 0.15 s. Integration is 2.25 times Cantera on nox03; end to end it is level." },
 ];
@@ -322,7 +322,7 @@ export const SC_OPENING = "A system \\(\\mathrm{d}y/\\mathrm{d}t = f(y)\\) is st
   + "limit (2.785 for classical Runge-Kutta of order four) long after the fast modes have decayed, so the step follows the fastest "
   + "mode and not the accuracy.  Combustion kinetics is the standard case: radicals relax in nanoseconds while the temperature "
   + "moves in milliseconds.  A linearly implicit method (Rosenbrock23, Rodas4) or an extrapolation method (seulex) is stable at "
-  + "any \\(h|\\lambda|\\); its run time is then the number of right-hand sides, Jacobians and factorisations, each multiplied by "
+  + "any \\(h|\\lambda|\\); its run time is then the number of right-hand sides, Jacobians and factorizations, each multiplied by "
   + "its price.  The chapter derives the stability limit, the linear system of an implicit step, the step-size law of an embedded "
   + "method and the interpolation error of the written output, and sets each beside the engine's counts: a live ignition run in "
   + "this browser and recorded runs of the 52-species NOx mechanism.";
@@ -374,7 +374,7 @@ export const SC_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Linear system of an implicit step",
-    body: "Linearising implicit Euler, \\(y_{n+1} = y_n + h f(y_{n+1})\\), about \\(y_n\\) gives \\((I - hJ)\\Delta = h f(y_n)\\); the Rosenbrock methods replace \\(h\\) by \\(h\\gamma\\) with a method constant. Dense LU costs \\(n^3/3\\) multiply-adds, because step \\(k\\) updates an \\((n-k)\\times(n-k)\\) block and \\(\\sum_k (n-k)^2 \\approx n^3/3\\); sparse LU skips the zeros and gains in proportion to them.",
+    body: "Linearizing implicit Euler, \\(y_{n+1} = y_n + h f(y_{n+1})\\), about \\(y_n\\) gives \\((I - hJ)\\Delta = h f(y_n)\\); the Rosenbrock methods replace \\(h\\) by \\(h\\gamma\\) with a method constant. Dense LU costs \\(n^3/3\\) multiply-adds, because step \\(k\\) updates an \\((n-k)\\times(n-k)\\) block and \\(\\sum_k (n-k)^2 \\approx n^3/3\\); sparse LU skips the zeros and gains in proportion to them.",
     formula: String.raw`(I - h\,\gamma\,J)\,x = b, \qquad C_{\mathrm{LU}} \approx \frac{n^{3}}{3}`,
     where: [
       { sym: "I", means: "identity matrix" },
@@ -383,10 +383,10 @@ export const SC_STEPS: readonly LessonStep[] = [
       { sym: "J", means: "the Jacobian of the rate equations", unit: "1/s" },
       { sym: "x", means: "the unknown increment of the state" },
       { sym: "b", means: "right-hand side built from f" },
-      { sym: "C_{\\mathrm{LU}}", means: "multiply-adds of one dense LU factorisation" },
+      { sym: "C_{\\mathrm{LU}}", means: "multiply-adds of one dense LU factorization" },
       { sym: "n", means: "number of unknowns, the rows of J" },
     ],
-    note: "In the engine: Rosenbrock23.cpp (d = 1/4 or 1/(2 + sqrt 2)), SparseLU, BatchReactor.H (sparse from 100 rows, kSparseAutoRows). A factorisation is reused for the solves of its step.",
+    note: "In the engine: Rosenbrock23.cpp (d = 1/4 or 1/(2 + sqrt 2)), SparseLU, BatchReactor.H (sparse from 100 rows, kSparseAutoRows). A factorization is reused for the solves of its step.",
   },
   {
     n: 4,
@@ -401,7 +401,7 @@ export const SC_STEPS: readonly LessonStep[] = [
       { sym: "N", means: "accepted steps over the run" },
       { sym: "\\mathrm{tol}", means: "relative tolerance of the integrator" },
     ],
-    note: "In the engine: Rosenbrock23.cpp (pw = 1/4 for Rodas4, 1/3 for Rosenbrock23). The log of each interval prints accepted and rejected steps; seulex adds Jacobians, factorisations and right-hand sides.",
+    note: "In the engine: Rosenbrock23.cpp (pw = 1/4 for Rodas4, 1/3 for Rosenbrock23). The log of each interval prints accepted and rejected steps; seulex adds Jacobians, factorizations and right-hand sides.",
   },
   {
     n: 5,
@@ -414,8 +414,8 @@ export const SC_STEPS: readonly LessonStep[] = [
       { sym: "c_{f}", means: "cost of one right-hand side evaluation", unit: "s" },
       { sym: "N_{J}", means: "number of Jacobian builds" },
       { sym: "c_{J}", means: "cost of one Jacobian build", unit: "s" },
-      { sym: "N_{\\mathrm{LU}}", means: "number of factorisations" },
-      { sym: "c_{\\mathrm{LU}}", means: "cost of one factorisation with its solves", unit: "s" },
+      { sym: "N_{\\mathrm{LU}}", means: "number of factorizations" },
+      { sym: "c_{\\mathrm{LU}}", means: "cost of one factorization with its solves", unit: "s" },
       { sym: "t_{\\mathrm{start}}", means: "start-up: reading and hashing the data files", unit: "s" },
     ],
     note: "In the engine: the work counters print when CHOUPO_ODE_STATS is set (AdaptiveTimeStep.H); a browser run cannot set it, so these tables are recorded.",
@@ -472,7 +472,7 @@ export const SC_LIMITS: readonly LessonLimit[] = [
   { id: "recorded", title: "Live run and recorded runs",
     body: "Example 1 runs ignition01_h2o2 in this browser. The tables of the 52-row mechanism (nox03) and of nox02 are recorded native runs of 2026-11-22, because the engine's work counters need the environment variable CHOUPO_ODE_STATS, which a browser run cannot set. Each recorded table carries its case and its engine commit or date." },
   { id: "live-log", title: "Counters read from the log",
-    body: "The live counters are the sums of the lines the integrators print at verbosity 3, one verdict per write interval. The Rosenbrock methods print steps and rejections only; seulex adds Jacobians, factorisations and right-hand sides." },
+    body: "The live counters are the sums of the lines the integrators print at verbosity 3, one verdict per write interval. The Rosenbrock methods print steps and rejections only; seulex adds Jacobians, factorizations and right-hand sides." },
   { id: "lambda-bound", title: "Gershgorin bound on the eigenvalues",
     body: "The printed |lambda|max is the largest absolute row sum of J, which bounds the spectral radius from above; the explicit-stable step derived from it uses 2.8 for 2.785, which rounds the constant up: for a real negative mode it is therefore an approximate figure just above the true limit, not a lower bound (use 2.785 with a margin). The unknowns are amounts in kmol and a temperature in K, so the temperature row mixes units and the bound can lie many decades above the true spectral radius." },
   { id: "one-mechanism", title: "One large mechanism",
@@ -576,10 +576,10 @@ export const SC_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "sparse-gain", steps: [3],
-    q: "A dense LU of the 52-row nox03 matrix costs n³/3 multiply-adds; the recorded sparse factorisation used 38 101. What is the ratio dense to sparse?",
+    q: "A dense LU of the 52-row nox03 matrix costs n³/3 multiply-adds; the recorded sparse factorization used 38 101. What is the ratio dense to sparse?",
     options: ["1.07", "9.9", "0.81", "1.23"],
     correct: 3,
-    feedback: "n³/3 = 52³/3 = 46 869, and 46 869/38 101 = 1.23. The whole-run gain is 1.07 because the factorisation is only part of the time. The same comparison on nox02, whose 17 independent vessels make a block-diagonal matrix, gives 9.9 (Linear system of an implicit step).",
+    feedback: "n³/3 = 52³/3 = 46 869, and 46 869/38 101 = 1.23. The whole-run gain is 1.07 because the factorization is only part of the time. The same comparison on nox02, whose 17 independent vessels make a block-diagonal matrix, gives 9.9 (Linear system of an implicit step).",
     origins: ["engine", "page"],
   },
   {

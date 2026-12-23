@@ -214,7 +214,7 @@ describe("readBreakthroughCsv -- the measured-curve format", () => {
       .toThrow(/fewer than two/);
   });
 
-  it("puts a measured curve through the SAME arithmetic, labelled measured", () => {
+  it("puts a measured curve through the SAME arithmetic, labeled measured", () => {
     const curve = erfFront(10, 4200);
     const text = MEASURED_CURVE_HEADER + "\n"
       + curve.t.map((t, i) => `${t},${curve.f[i]}`).join("\n") + "\n";
@@ -382,7 +382,7 @@ describe("the chapter, as data", () => {
     expect(s7.body).toContain("batch21_tsa_hot_purge");
     expect(s7.body).toContain("batch23_tsa_cycles");
     expect(s8.body).toMatch(/linear isotherm/);
-    expect(s8.body).toMatch(/unfavourable isotherm/);
+    expect(s8.body).toMatch(/unfavorable isotherm/);
     expect(s8.body).toMatch(/shorter\s+than/);
     const ids = LUB_SCALEUP_LIMITS.map((l) => l.id);
     for (const id of ["constant-pattern", "isothermal-lab-data", "same-conditions",
@@ -480,7 +480,7 @@ describe("the registry entry and the one-home rule", () => {
     expect(t!.theory).toBe(b!.theory);
   });
 
-  it("IMPORTS the activation, markers and normalisation from BreakthroughTool -- never a copy", () => {
+  it("IMPORTS the activation, markers and normalization from BreakthroughTool -- never a copy", () => {
     const src = readFileSync(
       new URL("../src/ui/methods/LubScaleupTool.tsx", import.meta.url), "utf-8");
     const importBlock = /import \{[^}]*\} from "\.\/BreakthroughTool\.js"/.exec(src)?.[0] ?? "";

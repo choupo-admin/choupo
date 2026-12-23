@@ -202,8 +202,8 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
     ],
     body: "The absorption factor is the ratio of the slope of the operating line to the "
       + "slope of the equilibrium line; the stripping factor is its reciprocal.  With "
-      + "\\(A > 1\\) the two lines diverge towards the rich end and each added stage adds to "
-      + "the fraction absorbed, which tends to one.  With \\(A < 1\\) they converge towards "
+      + "\\(A > 1\\) the two lines diverge toward the rich end and each added stage adds to "
+      + "the fraction absorbed, which tends to one.  With \\(A < 1\\) they converge toward "
       + "the rich end, the liquid leaving approaches equilibrium with the gas feed, and the "
       + "fraction absorbed tends to \\(A\\): more solvent, a lower temperature or a higher "
       + "pressure raises \\(A\\); more stages do not.",
@@ -284,7 +284,7 @@ export const KREMSER_STEPS: readonly LessonStep[] = [
       { sym: "x_N", means: "solute in the liquid leaving stage N, the bottom stage" },
     ],
     note: "A solute is absorbed readily when \\(A > 1\\) and stripped readily when "
-      + "\\(S > 1\\); stripping is favoured by a high temperature and a low pressure, which "
+      + "\\(S > 1\\); stripping is favored by a high temperature and a low pressure, which "
       + "raise \\(K\\).  The engine's stripper unit "
       + "(src/unitOperations/separation/Stripper.cpp) publishes S_<component> "
       + "\\(= K V/L\\) with \\(K\\) at the temperature of the liquid feed, the ratio "

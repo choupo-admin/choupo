@@ -53,7 +53,7 @@ export interface Citation { id: string; file: string; line: number; contains: st
 
 export const CITATIONS: readonly Citation[] = [
   { id: "parse", file: "src/outerDriver/OptimizationDriver.cpp", line: 305, contains: 'lookupWordOrDefault("method", methodIfOmitted)',
-    says: "the method is a word in outerDict; omitted, it is the caller's default, nelderMead for an optimisation" },
+    says: "the method is a word in outerDict; omitted, it is the caller's default, nelderMead for an optimization" },
   { id: "parseMads", file: "src/outerDriver/OptimizationDriver.cpp", line: 308, contains: 'else if (method == "mads")',
     says: "mads is the third method word; it is chosen explicitly, never by a silent switch" },
   { id: "parseSqp", file: "src/outerDriver/OptimizationDriver.cpp", line: 307, contains: 'else if (method == "sqp")',
@@ -142,7 +142,7 @@ export const CITATIONS: readonly Citation[] = [
   { id: "searchWord", file: "src/outerDriver/OptimizationDriver.cpp", line: 429, contains: 'else if (w == "quadratic")',
     says: "options search: none (the default), speculative or quadratic" },
   { id: "searchRadius", file: "src/solver/MADS.H", line: 194, contains: "scalar  searchRadius = 2.0;",
-    says: "model points within 2 frames of the centre" },
+    says: "model points within 2 frames of the center" },
   { id: "fewPoints", file: "src/solver/QuadraticModel.cpp", line: 171, contains: '" points < "',
     says: "fewer than n + 1 points: no model" },
   { id: "singular", file: "src/solver/QuadraticModel.cpp", line: 199, contains: "MFN system singular",
@@ -150,7 +150,7 @@ export const CITATIONS: readonly Citation[] = [
   { id: "pivot", file: "src/solver/QuadraticModel.cpp", line: 228, contains: "LS pivot below 1e-10",
     says: "least squares stops when the smallest pivot falls below 1e-10 of the largest" },
   { id: "subMads", file: "src/solver/MADS.cpp", line: 502, contains: "io.maxEval = 2000;",
-    says: "the model is minimised by MADS itself, 2000 evaluations of the model, no simulation" },
+    says: "the model is minimized by MADS itself, 2000 evaluations of the model, no simulation" },
   { id: "fallback", file: "src/solver/MADS.cpp", line: 537, contains: "no model point: speculative point instead",
     says: "when the models give no point, the speculative point stands in, and the line says so" },
   { id: "searchLine", file: "src/outerDriver/OptimizationDriver.cpp", line: 1353, contains: "search: ",
@@ -162,9 +162,9 @@ export const CITATIONS: readonly Citation[] = [
   { id: "relaxLoose", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 906, contains: "LOOSE: the purity as declared",
     says: "the first interior-point step, the purity as declared" },
   { id: "relaxTight", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 915, contains: "TIGHT purity (Kraemer et al. 2009, eq. 17",
-    says: "the second step, from the loose answer, with the vapour of the candidate stages weighted by the shares" },
+    says: "the second step, from the loose answer, with the vapor of the candidate stages weighted by the shares" },
   { id: "relaxShares", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 74, contains: "renormalised to sum 1",
-    says: "the shares written into the case are renormalised to sum 1 and the gradients carry that map" },
+    says: "the shares written into the case are renormalized to sum 1 and the gradients carry that map" },
   { id: "relaxCumulative", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 700, contains: "cumulative row(s)",
     says: "the header counts the rows that keep each feed below the reflux" },
   { id: "relaxTol", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 859, contains: "ipo.par.tol = ipTol_;",
@@ -176,11 +176,11 @@ export const CITATIONS: readonly Citation[] = [
   { id: "relaxLocal", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 951, contains: "The relaxed optimum is a local one; nothing here proves it global.",
     says: "the run states that the relaxed optimum is local" },
   { id: "relaxStartA", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1162, contains: '"stageProfile", seedA',
-    says: "start A hands the relaxed stage profile to the neighbour column" },
+    says: "start A hands the relaxed stage profile to the neighbor column" },
   { id: "relaxSerial", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1183, contains: "evaluated serially",
-    says: "the neighbours are evaluated serially" },
+    says: "the neighbors are evaluated serially" },
   { id: "relaxInadm", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1302, contains: "INADMISSIBLE, not run: ",
-    says: "a neighbour outside the declared candidates is listed inadmissible, with the reason" },
+    says: "a neighbor outside the declared candidates is listed inadmissible, with the reason" },
   { id: "relaxReplay", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1397, contains: "REPLAY fingerprint",
     says: "the best column is replayed and its fingerprint must equal its table row's" },
   { id: "relaxPool", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 283, contains: "evaluationBlock / threads are not served",
@@ -194,7 +194,7 @@ export const CITATIONS: readonly Citation[] = [
   { id: "searchEvery", file: "src/outerDriver/OptimizationDriver.cpp", line: 2831, contains: "Every combination was tried",
     says: "the end of an exhaustive integer search" },
   { id: "searchNeighbours", file: "src/outerDriver/OptimizationDriver.cpp", line: 2834, contains: "No combination that differs by one in one or two integers is better",
-    says: "the end of a neighbourhood integer search: a local optimum, said as such" },
+    says: "the end of a neighborhood integer search: a local optimum, said as such" },
   { id: "searchUnknown", file: "src/outerDriver/OptimizationDriver.cpp", line: 2840, contains: "of the combinations this rests on gave no state",
     says: "a combination with no state is counted as unknown, not as worse" },
   { id: "optim17", file: "tutorials/steady/optimisation/optim17_integer_search_column/system/outerDict", line: 54, contains: "integerSearch neighbourhood;",
@@ -210,7 +210,7 @@ export const CITATIONS: readonly Citation[] = [
   { id: "bayesRound", file: "src/solver/BayesOpt.cpp", line: 364, contains: "with integers rounded",
     says: "the Bayesian method rounds an integer variable before each simulation" },
   { id: "relaxCounts", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1044, contains: "counts = { r - 1, r, r + 1 }",
-    says: "the stage counts of the neighbourhood: three around an integral relaxed count, four around a fractional one" },
+    says: "the stage counts of the neighborhood: three around an integral relaxed count, four around a fractional one" },
   { id: "relaxAdmissible", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1092, contains: "const long kRefl = Nsup - N2 + 1;",
     says: "an ordinary column of the posed problem: its reflux and each feed on a declared candidate stage" },
   { id: "relaxBounds", file: "src/outerDriver/OptimizationDriverColumn.cpp", line: 1364, contains: "The relaxed value bounds nothing unless",
@@ -284,7 +284,7 @@ export const DECISION_ROWS: readonly { id: string; problem: string; method: stri
     gives: "The answer, the active constraints and a Lagrange multiplier on each: a shadow price. A KKT certificate with five numbers.",
     check: "The self-check line, the KKT block, and that the objective does not depend on a table or an integer the gradient cannot see." },
   { id: "integer", problem: "An integer decision (stages, a number of units) beside continuous ones",
-    method: "Enumerate the integer, optimise the rest inside (integer true; in the engine)",
+    method: "Enumerate the integer, optimize the rest inside (integer true; in the engine)",
     gives: "One row per value, every failure shown, the best marked: the whole trade on one table.",
     check: "A row that failed or did not converge is a finding, not a gap: read its reason." },
   { id: "nonsmooth", problem: "Non-smooth, noisy or a black box: tables, piecewise correlations, regime switches, phase changes",
@@ -294,7 +294,7 @@ export const DECISION_ROWS: readonly { id: string; problem: string; method: stri
       + "The engine's recorded comparison on the shipped cases (the audit cited below) found that on the five smooth ones SQP "
       + "and Nelder-Mead reached the same optimum with fewer simulations, and holds no non-smooth flowsheet. On ctrl16, with no "
       + "constraint, MADS alone returned an objective twelve times the published one, at a point where the plant's mass balance "
-      + "is broken. An optimiser refuses such a run: the driver replays the best point and stops, reporting no optimum, when "
+      + "is broken. An optimizer refuses such a run: the driver replays the best point and stops, reporting no optimum, when "
       + "the model creates or loses matter (ClosureGuard); the closure is then added as a constraint." },
   { id: "first", problem: "A first look at an unconstrained problem of a few variables",
     method: "Nelder-Mead (the default word; in the engine)",
@@ -306,16 +306,16 @@ export const OPT_LABELS: readonly string[] = ["ch:nelder-mead", "ch:sqp", "sec:s
 export const OPT_CASES: readonly string[] = [OPTIM06];
 
 /** The chapter's opening paragraph: its summary. */
-export const OPT_OPENING = "Optimising a flowsheet repeats the simulation at trial values of the decision variables and "
+export const OPT_OPENING = "Optimizing a flowsheet repeats the simulation at trial values of the decision variables and "
   + "compares the results.  Three methods are in use.  Nelder-Mead compares objective values only and takes no "
   + "constraint.  Sequential quadratic programming (SQP) models the cost by a quadratic and each limit by a straight "
-  + "line, honours the limits and reports, for each active limit, a Lagrange multiplier, which is the shadow price of "
+  + "line, honors the limits and reports, for each active limit, a Lagrange multiplier, which is the shadow price of "
   + "that limit.  Mesh adaptive direct search (MADS) polls the points of a mesh, needs no slope, keeps integer "
   + "variables whole and has a convergence theory for functions that are not smooth.  The three are applied to one "
   + "problem of two variables, the stage count and the reflux ratio, in a smooth and a stepped version; the shipped "
   + "case optim06 then shows the enumeration of an integer variable, and a closing group reads the engine's MADS in parallel blocks, its search step and column design by relaxation, "
   + "with the largest case of the relaxation; a last group treats Bayesian "
-  + "optimisation for the case in which one simulation is the expensive part.";
+  + "optimization for the case in which one simulation is the expensive part.";
 
 
 // ---- C587: the numbers of the worked examples, from the arithmetic -----------------------------------
@@ -340,7 +340,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
   {
     n: 1,
     title: "Problem statement and test landscapes",
-    body: "An optimisation problem of a flowsheet has decision variables, a cost to minimise and limits to respect.  "
+    body: "An optimization problem of a flowsheet has decision variables, a cost to minimize and limits to respect.  "
       + "The test problem of this chapter has two decision variables, the number of stages s and the reflux ratio r, "
       + "one cost f and one limit, a {@purity|purity} specification.  The two functions are constructed for this chapter with "
       + "the shape of the shipped case optim06 (more stages, less reflux; a purity to reach); they are not a column "
@@ -369,7 +369,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
       { sym: "s", means: "the number of stages: real in the smooth landscape, rounded to a whole number in the stepped one, between 8 and 14" },
       { sym: "s_e", means: "the stage count the functions use: s itself (smooth) or s rounded to the nearest whole stage (stepped)" },
       { sym: "r", means: "the reflux ratio, between 1.5 and 6" },
-      { sym: "f", means: "the cost to minimise, in arbitrary cost units: the boil-up r + 1 plus the capital c per stage" },
+      { sym: "f", means: "the cost to minimize, in arbitrary cost units: the boil-up r + 1 plus the capital c per stage" },
       { sym: "c", means: "the {@capital-cost|capital cost} of one stage in the same units, 1.6" },
       { sym: "P", means: "the purity reached, between 0 and 1; k = 0.6 and s_0 = 5 set how fast stages and reflux buy it" },
       { sym: "k", means: "the separation power of one stage at infinite reflux, 0.6" },
@@ -403,7 +403,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
     ],
     formula: String.raw`\phi(s,r) = f(s,r) + \mu\,\max\big(0,\,g(s,r)\big)`,
     where: [
-      { sym: "\\phi", means: "the penalised objective Nelder-Mead minimises here: cost plus the weighted violation" },
+      { sym: "\\phi", means: "the penalized objective Nelder-Mead minimizes here: cost plus the weighted violation" },
       { sym: "\\mu", means: "the penalty weight, 1000 here, a guess; a small weight leaves the answer on the violating side of the limit, a large one turns the surface into a cliff" },
       { sym: "x_b", means: "the best point of the simplex" },
       { sym: "x_m", means: "the middle point" },
@@ -445,7 +445,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
     n: 4,
     title: "Sequential quadratic programming and the Lagrange multiplier",
     body: "SQP uses slopes.  At each point it measures the gradient of the cost and of the limit by forward finite "
-      + "differences, builds a quadratic model of the cost (the Hessian of the Lagrangian, learnt by damped BFGS) and "
+      + "differences, builds a quadratic model of the cost (the Hessian of the Lagrangian, learned by damped BFGS) and "
       + "a straight-line model of the limit, and solves that quadratic program for a step; the quadratic program is "
       + "the inner problem of the active-set QP chapter.  A merit function and a backtracking line search decide how "
       + "far to go.  At the answer the limit is active and carries a Lagrange multiplier, and the optimum satisfies the {@kkt-conditions|KKT conditions} that the group on optimality conditions states and the run's certificate checks.  The multiplier is the "
@@ -478,7 +478,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
     ],
     note: "The SQP of this chapter follows the engine's structure, without the engine's Powell relaxation of an "
       + "infeasible QP and without its watchdog; on a landscape this small neither is needed, and the method stops "
-      + "by name if the linearised limit cannot hold inside the box.  The multiplier is local: it prices the limit "
+      + "by name if the linearized limit cannot hold inside the box.  The multiplier is local: it prices the limit "
       + "at the optimum found.",
   },
   {
@@ -509,7 +509,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
       { sym: "\\delta_k", means: "the mesh size at iteration k: the grid spacing on which every trial point lies" },
       { sym: "\\Delta_k", means: "the poll size (frame size): how far from the current point the poll reaches, never below the mesh size" },
       { sym: "P_k", means: "the poll set: the trial points of iteration k" },
-      { sym: "x_k", means: "the current point (the poll centre) at iteration k" },
+      { sym: "x_k", means: "the current point (the poll center) at iteration k" },
       { sym: "d", means: "a poll direction, an integer vector" },
       { sym: "D_k", means: "the set of poll directions of iteration k, four of them here: they positively span the plane" },
       { sym: "\\tau", means: "the mesh-size adjustment factor, 0.5: the poll size halves after a failure" },
@@ -527,7 +527,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
     title: "Integer variables: the enumeration of optim06",
     body: "The shipped case optim06_integer_stages declares the number of stages integer: the driver runs the whole "
       + "SQP once for each value from 8 to 14, a new column each time, and prints every row, the failures included.  "
-      + "The inner problem is to minimise the stripping boil-up V_strip over the reflux ratio R in [1.5, 6], subject "
+      + "The inner problem is to minimize the stripping boil-up V_strip over the reflux ratio R in [1.5, 6], subject "
       + "to x_D_LK >= 0.98.  Eight stages cannot be built with the case's feed stage.  Nine, ten and eleven stop at "
       + "the top of the reflux box without reaching the purity: not converged, with no multiplier of value.  Twelve, "
       + "thirteen and fourteen converge, and the cost falls as stages are added.  The multiplier of the purity "
@@ -542,7 +542,7 @@ export const OPT_STEPS: readonly LessonStep[] = [
     title: "Selection of a method",
     body: "The shape of the problem decides the method.  A smooth problem with constraints belongs to SQP, which "
       + "returns the answer and the shadow prices, and whose own certificate states whether they are to be believed.  "
-      + "An integer is enumerated, with the remaining variables optimised inside each value.  A function with tables, "
+      + "An integer is enumerated, with the remaining variables optimized inside each value.  A function with tables, "
       + "kinks, regime switches or noise belongs to MADS, at the price of many evaluations and a local answer.  "
       + "Nelder-Mead suits a first look at a small unconstrained problem, with the failure of McKinnon's function in mind.  "
       + "The no free lunch theorem of Wolpert and Macready (1997) states that, averaged over all objective functions "
@@ -567,13 +567,13 @@ export const OPT_MADS_STEPS: readonly LessonStep[] = [
     body: "A poll of MADS tries 2n points around the best point found, n being the number of variables, and keeps the first "
       + "that is better.  The poll points do not depend on each other, so their simulations can run together.  The engine "
       + "writes the poll as one list before any simulation starts: direction 1 plus and minus, direction 2 plus and minus, and so on, "
-      + "then the reduced poll of the second centre.  The list is consumed in blocks of b consecutive points "
+      + "then the reduced poll of the second center.  The list is consumed in blocks of b consecutive points "
       + "(`evaluationBlock`, 1 by default).  Every point of a block is simulated, on up to p processes (`threads`), and the "
       + "results are read back in list order, whatever the order in which they finished.  The first dominating point in "
       + "list order is kept, and the list stops after its block.  The history is therefore a function of b and of the list; "
       + "the number of processes changes the clock and nothing else.  The worked example is the poll of "
-      + `a two-variable cost from the centre (0.5, 0.5) with poll size 0.25: the four points are (0.75, 0.5), (0.25, 0.5), (0.5, 0.75) and (0.5, 0.25), `
-      + `with costs ${PB.values.map((v) => v.toFixed(4)).join(", ")} against ${PB.fCentre.toFixed(4)} at the centre, so the third point is the first to improve.  `
+      + `a two-variable cost from the center (0.5, 0.5) with poll size 0.25: the four points are (0.75, 0.5), (0.25, 0.5), (0.5, 0.75) and (0.5, 0.25), `
+      + `with costs ${PB.values.map((v) => v.toFixed(4)).join(", ")} against ${PB.fCentre.toFixed(4)} at the center, so the third point is the first to improve.  `
       + `With b = 1 the poll simulates ${PB.rows[0]!.simulations} points in ${PB.rows[0]!.rounds} rounds; with b = 2, ${PB.rows[1]!.simulations} points in ${PB.rows[1]!.rounds} rounds; `
       + `with b = 4, ${PB.rows[2]!.simulations} points in ${PB.rows[2]!.rounds} round.  The point kept is the third in all three, and the 4th point, which `
       + "b = 2 and b = 4 simulate and b = 1 skips, is the price of waiting for fewer rounds.",
@@ -601,26 +601,26 @@ export const OPT_MADS_STEPS: readonly LessonStep[] = [
       + "skips the poll; a failure has spent the search's own simulations.  The engine has two rules, both opt-in (`search none` is the default, "
       + "and then no number of the run moves).  The speculative rule simulates one point further along the last successful step.  The "
       + "quadratic rule fits, around the best point, a quadratic model of the cost and of each limit through the points already simulated "
-      + "within 2 frames, and simulates the model's minimiser, rounded to the mesh.  In one variable the model through three values is "
+      + "within 2 frames, and simulates the model's minimizer, rounded to the mesh.  In one variable the model through three values is "
       + `m(u) = c + g u + h u^2/2.  With the values ${SEARCH_EXAMPLE.fm}, ${SEARCH_EXAMPLE.f0} and ${SEARCH_EXAMPLE.fp} at u = -1, 0 and 1: `
       + `c = ${SQ.c}, g = (${SEARCH_EXAMPLE.fp} - ${SEARCH_EXAMPLE.fm})/2 = ${SQ.g.toFixed(2)}, h = ${SEARCH_EXAMPLE.fp} - 2(${SEARCH_EXAMPLE.f0}) + ${SEARCH_EXAMPLE.fm} = ${SQ.h.toFixed(2)}, `
-      + `so the minimiser is u* = ${SQ.u.toFixed(2)} and the model predicts ${SQ.m.toFixed(3)}.  That point lies beyond the three simulated ones: the search steps where the bowl says the bottom is, and one simulation tells whether the bowl was right.`,
+      + `so the minimizer is u* = ${SQ.u.toFixed(2)} and the model predicts ${SQ.m.toFixed(3)}.  That point lies beyond the three simulated ones: the search steps where the bowl says the bottom is, and one simulation tells whether the bowl was right.`,
     formula: String.raw`m(u) = c + g\,u + \tfrac12 h\,u^{2},\qquad u^{*} = -\frac{g}{h},\qquad c = f_{0},\; g = \frac{f_{+} - f_{-}}{2},\; h = f_{+} - 2 f_{0} + f_{-}`,
     where: [
       { sym: "m", means: "the model: a quadratic through the three simulated values" },
-      { sym: "u", means: "the position along the direction, in frames from the centre" },
-      { sym: "c", means: "the model's value at the centre" },
-      { sym: "g", means: "the slope of the model at the centre" },
+      { sym: "u", means: "the position along the direction, in frames from the center" },
+      { sym: "c", means: "the model's value at the center" },
+      { sym: "g", means: "the slope of the model at the center" },
       { sym: "h", means: "the curvature of the model, positive for a bowl" },
-      { sym: "u^{*}", means: "the minimiser of the model" },
-      { sym: "f_{-}", means: "the simulated cost one frame before the centre" },
-      { sym: "f_{0}", means: "the simulated cost at the centre" },
-      { sym: "f_{+}", means: "the simulated cost one frame after the centre" },
+      { sym: "u^{*}", means: "the minimizer of the model" },
+      { sym: "f_{-}", means: "the simulated cost one frame before the center" },
+      { sym: "f_{0}", means: "the simulated cost at the center" },
+      { sym: "f_{+}", means: "the simulated cost one frame after the center" },
     ],
     derivation: [
-      { step: "Matching the three values fixes the three coefficients: the centre gives c, the difference of the outer values gives the slope, and their second difference gives the curvature.",
+      { step: "Matching the three values fixes the three coefficients: the center gives c, the difference of the outer values gives the slope, and their second difference gives the curvature.",
         eq: String.raw`m(0) = f_{0},\quad \frac{m(1) - m(-1)}{2} = g,\quad m(1) - 2m(0) + m(-1) = h` },
-      { step: "The slope of the model vanishes at its minimiser, which exists as a minimum only where the curvature is positive.",
+      { step: "The slope of the model vanishes at its minimizer, which exists as a minimum only where the curvature is positive.",
         eq: String.raw`m'(u^{*}) = g + h\,u^{*} = 0` },
     ],
     note: "Theory Guide, 'The search step'; the engine's models are in several variables (least squares when enough points, minimum Frobenius norm when fewer) and of each limit as well.",
@@ -628,7 +628,7 @@ export const OPT_MADS_STEPS: readonly LessonStep[] = [
   {
     n: 16,
     title: "Column design by relaxation: stages as a continuous variable",
-    body: "The number of stages is an integer, and the enumeration of optim06 pays one whole optimisation per value.  Relaxation makes the count "
+    body: "The number of stages is an integer, and the enumeration of optim06 pays one whole optimization per value.  Relaxation makes the count "
       + "a real number.  A column of N stages becomes a superstructure: the liquid returned from the condenser may enter at any of the first few "
       + "stages by shares c_k, and the stages above the return are dry.  Returned all at stage 1, all N stages work; returned all at stage 2, "
       + "N - 1 work.  Returned in halves at stages 1 and 2 of a 14-stage superstructure, "
@@ -657,9 +657,9 @@ export const OPT_MADS_STEPS: readonly LessonStep[] = [
       + "optim12 is optim07's problem with the quadratic search switched on, and is run in the page.  optim15 and optim13 are the two relaxation cases that finish in about a second, and are run in the page too.  "
       + "optim15 asks optim06's question by relaxation: the least reboiler duty for a benzene purity of 0.98, on a 14-stage superstructure with the reflux returned over stages 1 to 7 and the feed fixed on stage 8.  "
       + "The loose step begins at 11 active stages, passes through fractional counts while the interior-point iterations cut the objective, and ends with all the reflux on stage 1: 14 stages, shares integral to 8e-8.  "
-      + "The neighbourhood tries 13, 14 and 15 stages; 15 is inadmissible, because no reflux candidate lies above stage 1.  The best column is the 14-stage one, and its fingerprint equals its table row's bit for bit.  "
-      + "optim13 is the book problem of Biegler, Grossmann and Westerberg (Table 17.4): the feed tray of an eight-stage column, six candidates.  The relaxed shares come out integral on one stage and the neighbouring feed stages are worse.  "
-      + "Both runs are comparisons, not checks: the book's pressures and vapour pressures differ from the case's, and the stored results of the case hold what the run prints, which is not a proof that it is right.  The engine runs below are executed in the page.",
+      + "The neighborhood tries 13, 14 and 15 stages; 15 is inadmissible, because no reflux candidate lies above stage 1.  The best column is the 14-stage one, and its fingerprint equals its table row's bit for bit.  "
+      + "optim13 is the book problem of Biegler, Grossmann and Westerberg (Table 17.4): the feed tray of an eight-stage column, six candidates.  The relaxed shares come out integral on one stage and the neighboring feed stages are worse.  "
+      + "Both runs are comparisons, not checks: the book's pressures and vapor pressures differ from the case's, and the stored results of the case hold what the run prints, which is not a proof that it is right.  The engine runs below are executed in the page.",
     note: "Theory Guide, 'The witnesses as tutorials'; the headers of optim13 and optim15.",
   },
   {
@@ -716,12 +716,12 @@ export const OPT_LIMITS: readonly LessonLimit[] = [
     body: "The search table of optim12 is four seeds of one problem of two variables, one of them an integer at its bound.  The quadratic search needed fewer simulations at every seed and stopped coarser at one of them; "
       + "on the two analytic problems of the self-check it needed more.  Both searches stay opt-in, and no rule follows from the table." },
   { id: "relaxation-local", title: "The relaxed optimum is local",
-    body: "The run states that the relaxed optimum is a local one.  The neighbourhood of ordinary columns reaches stage counts within one of the relaxed count, so an integer optimum farther away is outside what the method looks at." },
+    body: "The run states that the relaxed optimum is a local one.  The neighborhood of ordinary columns reaches stage counts within one of the relaxed count, so an integer optimum farther away is outside what the method looks at." },
   { id: "mt1-open", title: "optim14 does not settle the paper's problem",
     body: `The case finds ${M1.nStages} active stages where the paper prints ${MT1_PAPER.stages}, in a model with one pressure instead of four.  It is a better design of the case's problem; the paper's own was not solved here.  `
       + `The ${MV.skippedCounts.join(", ")}-stage columns were skipped because every ${MV.infeasibleCounts.join(", ")}-stage one that was run is infeasible, an assumption that the run announces.` },
   { id: "relaxation-scope", title: "What the relaxation stops on",
-    body: "The method stops by name on more than one unit, a column model other than the full MESH, side draws, a postDict, integer variables and an evaluation pool; the neighbours are evaluated serially." },
+    body: "The method stops by name on more than one unit, a column model other than the full MESH, side draws, a postDict, integer variables and an evaluation pool; the neighbors are evaluated serially." },
 ];
 
 /** Closed-form values of the constructed smooth landscape, for the problems:
@@ -736,12 +736,12 @@ export const PROBLEM_VALUES = {
 export const OPT_QUIZ: readonly QuizQuestion[] = [
   {
     id: "q-nfl",
-    q: "What follows from the no free lunch theorem for the choice of an optimiser for a flowsheet?",
+    q: "What follows from the no free lunch theorem for the choice of an optimizer for a flowsheet?",
     options: [
-      "All optimisers give the same result on a flowsheet, so the cheapest is used",
-      "No optimiser is best on every problem: the method is matched to the structure of the problem (smooth, constrained, integer, noisy)",
+      "All optimizers give the same result on a flowsheet, so the cheapest is used",
+      "No optimizer is best on every problem: the method is matched to the structure of the problem (smooth, constrained, integer, noisy)",
       "Random search is as good as SQP on a smooth constrained design",
-      "The newest optimiser dominates the older ones",
+      "The newest optimizer dominates the older ones",
     ],
     correct: 1,
     feedback: "The theorem averages over every possible function, equally weighted; a flowsheet belongs to a class "
@@ -820,7 +820,7 @@ export const OPT_QUIZ: readonly QuizQuestion[] = [
     options: [
       "SQP: its finite-difference slopes bridge the kink",
       "Nelder-Mead: constraints are not a problem for it",
-      "None: a table cannot be optimised",
+      "None: a table cannot be optimized",
       "MADS: no slope is needed and constraints are met through the barrier",
     ],
     correct: 3,
@@ -891,7 +891,7 @@ export const OPT_QUIZ: readonly QuizQuestion[] = [
     feedback: "Forward differences need the base point and one perturbed point per variable: 21 evaluations, "
       + "21 * 5 = 105 min per iteration (the engine's convention, cited under the SQP example).  Central "
       + "differences need 2 * 20 = 40 evaluations, 200 min.  The count of evaluations, not the arithmetic of the "
-      + "optimiser, is the cost: the case for Bayesian optimisation below.",
+      + "optimizer, is the cost: the case for Bayesian optimization below.",
     steps: [4, 8],
     origins: ["page"],
   },
@@ -908,20 +908,20 @@ export const OPT_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "q-search-model",
-    q: "The search step has simulated the cost at u = -1, 0 and 1 (frames from the centre) and found 3.0, 1.0 and 1.0.  Where does the quadratic model through the three values have its minimum?",
+    q: "The search step has simulated the cost at u = -1, 0 and 1 (frames from the center) and found 3.0, 1.0 and 1.0.  Where does the quadratic model through the three values have its minimum?",
     options: ["u = 0", "u = 0.5", "u = 1", "u = -0.5"],
     correct: 1,
-    feedback: "c = 1.0, g = (1.0 - 3.0)/2 = -1.0, h = 1.0 - 2(1.0) + 3.0 = 2.0, so u* = -g/h = 0.5 and the model predicts 1 - 0.5 + 0.25 = 0.75.  The minimum lies between the centre and the point at u = 1, "
+    feedback: "c = 1.0, g = (1.0 - 3.0)/2 = -1.0, h = 1.0 - 2(1.0) + 3.0 = 2.0, so u* = -g/h = 0.5 and the model predicts 1 - 0.5 + 0.25 = 0.75.  The minimum lies between the center and the point at u = 1, "
       + "where the simulations read the same value: the bowl is symmetric about 0.5.",
     steps: [15],
     origins: ["page"],
   },
   {
     id: "q-active-stages",
-    q: "A 14-stage superstructure returns the reflux over stages 1 and 2 with shares 0.25 and 0.75.  How many stages work, and which ordinary columns does the neighbourhood try?",
+    q: "A 14-stage superstructure returns the reflux over stages 1 and 2 with shares 0.25 and 0.75.  How many stages work, and which ordinary columns does the neighborhood try?",
     options: ["13.75 stages; 12 to 15", "13.5 stages; 13 and 14", "13.25 stages; 12 to 15", "13.25 stages; 13 and 14 only"],
     correct: 2,
-    feedback: "N_active = 0.25 (14) + 0.75 (13) = 3.5 + 9.75 = 13.25.  The neighbourhood tries the floor and the ceiling, 13 and 14, and one more each side, 12 and 15; "
+    feedback: "N_active = 0.25 (14) + 0.75 (13) = 3.5 + 9.75 = 13.25.  The neighborhood tries the floor and the ceiling, 13 and 14, and one more each side, 12 and 15; "
       + "a stage count outside the declared reflux candidates is listed inadmissible and not run.",
     steps: [16],
     origins: ["page"],
@@ -994,7 +994,7 @@ export const SEARCH_PARAS: readonly string[] = [
 ];
 
 export const RELAX_PARAS: readonly string[] = [
-  "An integer variable such as the number of stages cannot be handed to a gradient.  The enumeration of optim06 runs the whole optimisation once for each value.  Relaxation takes the other road: it lets the count be a real number, solves one smooth problem, and rounds afterwards.",
+  "An integer variable such as the number of stages cannot be handed to a gradient.  The enumeration of optim06 runs the whole optimization once for each value.  Relaxation takes the other road: it lets the count be a real number, solves one smooth problem, and rounds afterwards.",
   "A column of 14 stages becomes a superstructure.  The liquid returned from the condenser may enter at stage 1, and then all 14 stages work, or at stage 2, and then stage 1 is dry and 13 work.  Returned half at one and half at the other, 13.5 stages work: the count has become a number that can move smoothly.  The feed is treated the same way, a share on each candidate stage.",
   "The smooth problem is solved by an interior-point method, and its answer may be a column that does not exist, with fractional shares.  The engine then builds the ordinary columns next to it, one stage more and one fewer, the feed one stage up and down, solves each and keeps the best.  The relaxed answer is a guide to where to look; the design is an ordinary column.",
 ];
@@ -1041,21 +1041,21 @@ export const TRICKS: readonly Trick[] = [
     log: "Each iteration ends \"found by search (search point simulated)\" or \"found by poll\"; the end block prints \"search step: quadratic; n point(s) simulated, k iteration(s) improved by the search\".",
     cites: ["searchWord", "searchSummary"] },
   { n: 6, group: "search", name: "A model fitted to the cache, in frames",
-    plain: "The model uses the simulated points within 2 frames of the centre, in coordinates measured in frames; with too few points it is the minimum-Frobenius-norm model, with enough it is least squares.",
+    plain: "The model uses the simulated points within 2 frames of the center, in coordinates measured in frames; with too few points it is the minimum-Frobenius-norm model, with enough it is least squares.",
     why: "Late in a run a continuous frame is a tiny fraction of its range while an integer's is still a whole step; in range coordinates the pivot test would switch the model off exactly when the run closes in.",
     hides: "A model through four points of two variables is one of many that fit them.  Points on a line, or all integers at the mesh floor, give no model.",
     log: "The search: line names the model (\"LS 9\", \"MFN 4\") or why none: \"no model (none (2 points < 3))\", \"MFN system singular\", \"LS pivot below 1e-10\".",
     cites: ["searchRadius", "fewPoints", "singular", "pivot", "searchLine"] },
   { n: 7, group: "search", name: "A MADS inside the MADS",
-    plain: "The minimiser of the model is found by running MADS on the model, up to 2000 evaluations of the model and no simulation of the flowsheet.",
+    plain: "The minimizer of the model is found by running MADS on the model, up to 2000 evaluations of the model and no simulation of the flowsheet.",
     why: "The model can be non-convex, with a limit model beside it, and the same derivative-free routine already handles integers and the progressive barrier.",
-    hides: "The point found is the minimiser of the model, inside the box and the radius, not of the flowsheet.",
+    hides: "The point found is the minimizer of the model, inside the box and the radius, not of the flowsheet.",
     log: "Announced in no log line; the line shows only the predicted cost (\"-> predicted f ...\").",
     cites: ["subMads"] },
   { n: 8, group: "search", name: "The speculative stand-in",
     plain: "When the models give no point, the speculative point, one more step along the last success, is simulated instead.",
     why: "It keeps the search from idling when the models cannot be fitted.",
-    hides: "A run labelled quadratic can be partly speculative: the live run used the stand-in in 7 of its 26 iterations.",
+    hides: "A run labeled quadratic can be partly speculative: the live run used the stand-in in 7 of its 26 iterations.",
     log: "\"=> no model point: speculative point instead\" on the iteration, and \"speculative fallback n iteration(s)\" in the end block.",
     cites: ["fallback", "searchSummary"] },
   { n: 9, group: "search", name: "What stops the run",
@@ -1065,15 +1065,15 @@ export const TRICKS: readonly Trick[] = [
     log: "\"status: converged (poll size below tolerance)\" in the end block.",
     cites: ["pollStop"] },
   { n: 10, group: "relaxation", name: "Loose, then tight",
-    plain: "The relaxed problem is solved twice: first with the purity as declared, then with the purity written on the vapour of the candidate stages weighted by the shares.",
+    plain: "The relaxed problem is solved twice: first with the purity as declared, then with the purity written on the vapor of the candidate stages weighted by the shares.",
     why: "On a fractional reflux distribution the declared purity is a weak bound: liquid returned below stage 1 lets the upper stages carry the distillate.  The tight row coincides with the loose one where the shares are integral.",
     hides: "The tight step starts from the loose answer, so it inherits that answer's region.  On MT1 the loose step converged to a fractional answer and the tight step, started there, converged to another fractional one.",
     log: "The headers \"---- LOOSE: the purity as declared ----\" and \"---- TIGHT: eq. 17 ----\", and for each step a line \"converged (E_0 = ... <= tol ...)\" with the iteration count.",
     cites: ["relaxLoose", "relaxTight"] },
-  { n: 11, group: "relaxation", name: "Shares renormalised",
+  { n: 11, group: "relaxation", name: "Shares renormalized",
     plain: "The shares written into the column are scaled to sum exactly to 1, and the gradients carry that scaling.",
     why: "The column stops on a sum that is off by more than 1e-12.",
-    hides: "The optimiser's coordinates are not the printed shares; a share is the coordinate divided by the sum.",
+    hides: "The optimizer's coordinates are not the printed shares; a share is the coordinate divided by the sum.",
     log: "Announced in no log line.",
     cites: ["relaxShares", "relaxCumulative"] },
   { n: 12, group: "relaxation", name: "What converged means for the interior point",
@@ -1083,10 +1083,10 @@ export const TRICKS: readonly Trick[] = [
     log: "\"converged (E_0 = ... <= tol ...); n iterations\" per step, or \"iteration limit (iteration limit 100 reached with E_0 = ...)\" when the step stopped on maxIter; then the count of curvature updates, \"BFGS n updates, k damped, s skipped\" or \"row secants n updates, s skipped\".",
     cites: ["relaxTol", "relaxMaxIter", "ipLimit"] },
   { n: 13, group: "relaxation", name: "Ordinary columns around the answer, from two starts",
-    plain: "Each neighbour is a plain column whose reflux and distillate are optimised again, from the relaxed profile (start A) and from the unit's own seed (start B).",
-    why: "A neighbour solved from one start could sit on another branch of the column's equations unseen.",
-    hides: "The answer is the best of a neighbourhood of one stage either side: an integer optimum beyond it is outside the search.  When a stage count is infeasible at every feed position, the counts below it are skipped, which is an assumption and not a proof.  The neighbours run one after another.",
-    log: "The table of the neighbourhood: every row, both starts, the objective, the status, the fingerprint; \"two steady states\" is printed when the starts disagree, and \"SKIPPED, not run\" for a count that was not tried.",
+    plain: "Each neighbor is a plain column whose reflux and distillate are optimized again, from the relaxed profile (start A) and from the unit's own seed (start B).",
+    why: "A neighbor solved from one start could sit on another branch of the column's equations unseen.",
+    hides: "The answer is the best of a neighborhood of one stage either side: an integer optimum beyond it is outside the search.  When a stage count is infeasible at every feed position, the counts below it are skipped, which is an assumption and not a proof.  The neighbors run one after another.",
+    log: "The table of the neighborhood: every row, both starts, the objective, the status, the fingerprint; \"two steady states\" is printed when the starts disagree, and \"SKIPPED, not run\" for a count that was not tried.",
     cites: ["relaxStartA", "relaxSerial", "relaxInadm", "relaxSkip", "relaxPool"] },
   { n: 14, group: "relaxation", name: "The replay",
     plain: "The best ordinary column is run again with its winning start, and its fingerprint must equal the table row's.",
@@ -1120,11 +1120,11 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
     title: "What a mixed-integer nonlinear program is",
     defines: [
       { id: "mixed-integer-program", name: "Mixed-integer nonlinear program",
-        terms: ["mixed-integer nonlinear program", "mixed-integer nonlinear programme", "mixed-integer program", "MINLP"] },
+        terms: ["mixed-integer nonlinear program", "mixed-integer nonlinear program", "mixed-integer program", "MINLP"] },
       { id: "integer-variable", name: "Integer variable",
         terms: ["integer variable", "integer variables", "integer decision", "integer decisions"] },
     ],
-    body: "A mixed-integer nonlinear program (MINLP) is an optimisation whose decision vector holds two kinds of entries, continuous variables and integer variables, tied by nonlinear equations.  "
+    body: "A mixed-integer nonlinear program (MINLP) is an optimization whose decision vector holds two kinds of entries, continuous variables and integer variables, tied by nonlinear equations.  "
       + "A continuous entry, such as the reflux ratio or the distillate rate, moves by any amount, however small.  An integer entry, such as the number of stages or the feed stage, moves by whole units, and each of its values is a different set of equations.  "
       + "Four shipped cases of this chapter are of this class, and the table under this step splits each into its two kinds of decision and names the method the case declares.  "
       + `optim06 and optim07 pose the same problem: one integer, the stage count in a box of ${BOX6} values, beside one continuous variable, the reflux ratio.  `
@@ -1157,7 +1157,7 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       { sym: "c", means: "the number of components" },
     ],
     derivation: [
-      { step: "One stage holds c liquid fractions, c vapour fractions, a temperature, a liquid flow and a vapour flow.",
+      { step: "One stage holds c liquid fractions, c vapor fractions, a temperature, a liquid flow and a vapor flow.",
         eq: String.raw`c + c + 3 = 2c + 3` },
       { step: "It is closed by c material balances, c equilibrium relations, two summations and one enthalpy balance, the same number.",
         eq: String.raw`c + c + 2 + 1 = 2c + 3` },
@@ -1174,7 +1174,7 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
     body: "A continuous relaxation replaces the integer by continuous variables of a larger, different problem whose integer corners are the real columns.  "
       + "It never simulates a fractional column of the original model: it simulates a superstructure with split streams, each of which could be built.  "
       + "The engine's relaxation is the superstructure of the earlier section on column design by relaxation: the reflux and each feed are spread over candidate stages by shares, and the relaxed stage count is the weighted sum given there.  "
-      + `A fractional count can be computed by hand before any optimisation.  optim14 starts with equal reflux shares on stages 1 to ${MC.refluxCandidates} of a ${MC.nSuperstructure}-stage superstructure, so its relaxed count at the start is ${pct(MSTART.activeStages, 1)}, `
+      + `A fractional count can be computed by hand before any optimization.  optim14 starts with equal reflux shares on stages 1 to ${MC.refluxCandidates} of a ${MC.nSuperstructure}-stage superstructure, so its relaxed count at the start is ${pct(MSTART.activeStages, 1)}, `
       + `and with the reflux ratio the run lists as its start, ${MSTART.refluxStart}, the objective is ${pct(MSTART.objective, 1)}.  `
       + `A corner can be trusted because it is an ordinary column: the Theory Guide records that an eight-stage superstructure at an integer vertex equals the ordinary seven-stage column to the printed digits.  `
       + `Two of the shipped relaxations end on such a corner, with integral shares: optim15 on ${T.golden.optim15.nStages} stages with the feed on stage ${T.golden.optim15.feedStage}, and optim13 on ${T.golden.optim13.nStages} stages with the feed on stage ${T.golden.optim13.feedStage}.  `
@@ -1186,28 +1186,28 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
     title: "Searching several integer variables",
     defines: [
       { id: "integer-enumeration", name: "Exhaustive enumeration", terms: ["exhaustive enumeration", "integer enumeration"] },
-      { id: "integer-neighbourhood", name: "Integer neighbourhood",
-        terms: ["integer neighbourhood", "integer neighbourhoods", "neighbourhood of ordinary columns"] },
+      { id: "integer-neighbourhood", name: "Integer neighborhood",
+        terms: ["integer neighborhood", "integer neighborhoods", "neighborhood of ordinary columns"] },
     ],
-    body: "Exhaustive enumeration and the search of an integer neighbourhood are the two ends of the choice: the first solves the continuous problem once for every combination of the integers, the second only for the combinations next to a point already in hand.  "
-      + "Between them stand a relaxation followed by rounding to neighbours and a surrogate that rounds before each simulation; {@branch-and-bound|branch and bound} and outer approximation are the two families of the literature that carry bounds.  "
+    body: "Exhaustive enumeration and the search of an integer neighborhood are the two ends of the choice: the first solves the continuous problem once for every combination of the integers, the second only for the combinations next to a point already in hand.  "
+      + "Between them stand a relaxation followed by rounding to neighbors and a surrogate that rounds before each simulation; {@branch-and-bound|branch and bound} and outer approximation are the two families of the literature that carry bounds.  "
       + "The table under this step gives, for each family, what it evaluates, what it costs in simulations, what its end states and where the engine runs it.  "
-      + `The cost separates them.  With p integer variables of ${BOX6} values each, the exhaustive product costs ${BOX6} to the power p inner optimisations: ${[1, 2, 3].map((p) => integerCosts(p, BOX6).product).join(", ")} for one, two and three variables.  `
-      + `A neighbourhood of radius one on the integer lattice has 3 to the power p, less one, neighbours: ${[1, 2, 3].map((p) => integerCosts(p, BOX6).neighbours).join(", ")}.  `
-      + "With sqp, interiorPoint or nelderMead the engine makes either search over several integers, and each combination is one whole optimisation of the continuous variables.  "
-      + "It tries every combination when the case asks for it, or when the box holds at most 50.  Otherwise it moves to the best neighbour in steps that halve down to one, and at a step of one it also changes two integers at a time.  "
+      + `The cost separates them.  With p integer variables of ${BOX6} values each, the exhaustive product costs ${BOX6} to the power p inner optimizations: ${[1, 2, 3].map((p) => integerCosts(p, BOX6).product).join(", ")} for one, two and three variables.  `
+      + `A neighborhood of radius one on the integer lattice has 3 to the power p, less one, neighbors: ${[1, 2, 3].map((p) => integerCosts(p, BOX6).neighbours).join(", ")}.  `
+      + "With sqp, interiorPoint or nelderMead the engine makes either search over several integers, and each combination is one whole optimization of the continuous variables.  "
+      + "It tries every combination when the case asks for it, or when the box holds at most 50.  Otherwise it moves to the best neighbor in steps that halve down to one, and at a step of one it also changes two integers at a time.  "
       + `optim17 shows both.  Its stage count from ${IS.stages.min} to ${IS.stages.max} and its feed stage from ${IS.feeds.min} to ${IS.feeds.max} make ${IS.combinations} combinations.  `
-      + `The neighbourhood search tried ${IS.near.subproblems} of them from ${IS.near.starts} starts, with ${thousands(IS.near.simulations)} simulations; the exhaustive search tried all ${IS.all.subproblems}, with ${thousands(IS.all.simulations)}, of which ${IS.all.byStatus.solved} were solved, ${IS.all.byStatus.infeasible} ended infeasible and ${IS.all.unknown} gave no state.  `
+      + `The neighborhood search tried ${IS.near.subproblems} of them from ${IS.near.starts} starts, with ${thousands(IS.near.simulations)} simulations; the exhaustive search tried all ${IS.all.subproblems}, with ${thousands(IS.all.simulations)}, of which ${IS.all.byStatus.solved} were solved, ${IS.all.byStatus.infeasible} ended infeasible and ${IS.all.unknown} gave no state.  `
       + `Both end on the same design: ${IS.all.best.stages} stages, the feed on stage ${IS.all.best.feed}, R = ${IS.all.best.R.toFixed(4)}.  The agreement was measured on this column and is not a property of the search.  `
       + `On the one-integer problem both ends are in the stored results: one MADS run (optim07) ends on the same ${T.golden.optim07.nStages} stages as the enumeration (optim06), with a boil-up ${pct(EM.percentAbove, 3)} % above it.`,
-    formula: String.raw`n_{\mathrm{product}} = v^{\,p},\qquad n_{\mathrm{neighbours}} = 3^{\,p} - 1`,
+    formula: String.raw`n_{\mathrm{product}} = v^{\,p},\qquad n_{\mathrm{neighbors}} = 3^{\,p} - 1`,
     where: [
-      { sym: "n_{\\mathrm{product}}", means: "the number of inner optimisations of an exhaustive product" },
+      { sym: "n_{\\mathrm{product}}", means: "the number of inner optimizations of an exhaustive product" },
       { sym: "v", means: "the number of values of each integer variable" },
       { sym: "p", means: "the number of integer variables" },
-      { sym: "n_{\\mathrm{neighbours}}", means: "the number of lattice points one unit away in at least one variable" },
+      { sym: "n_{\\mathrm{neighbors}}", means: "the number of lattice points one unit away in at least one variable" },
     ],
-    note: "Theory Guide, 'Several integer decisions', 'Integer decisions: the problem class and what a run certifies', 'The neighbourhood of ordinary columns' and 'Bounds, integers, failures'.  The simulation counts of the enumeration and of MADS on this problem are in the recorded comparison cited in the section on the selection of a method.",
+    note: "Theory Guide, 'Several integer decisions', 'Integer decisions: the problem class and what a run certifies', 'The neighborhood of ordinary columns' and 'Bounds, integers, failures'.  The simulation counts of the enumeration and of MADS on this problem are in the recorded comparison cited in the section on the selection of a method.",
   },
   {
     n: 24,
@@ -1232,7 +1232,7 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       { sym: "N_{\\max}", means: "the number of stages of the superstructure" },
       { sym: "m", means: "the number of admissible positions of one feed, N - 2 for a column of N stages" },
     ],
-    note: "The stored results are those of the earlier section on optim14.  Viswanathan and Grossmann (1993), Tables XV and XVI, for the paper's column.  The assumption behind the skipped counts is stated in Theory Guide, 'The neighbourhood of ordinary columns'.",
+    note: "The stored results are those of the earlier section on optim14.  Viswanathan and Grossmann (1993), Tables XV and XVI, for the paper's column.  The assumption behind the skipped counts is stated in Theory Guide, 'The neighborhood of ordinary columns'.",
   },
   {
     n: 25,
@@ -1245,12 +1245,12 @@ export const OPT_MINLP_STEPS: readonly LessonStep[] = [
       + "The first, a global optimum, needs the whole integer space exhausted with each continuous subproblem solved to its own global optimum, or a bounding method on a convex problem.  A column's equations are nonconvex, "
       + "so the enumeration of optim06 states this much: the best of the local optima that the SQP found, one for each stage count, all of them on the table.  "
       + `The exhaustive search of optim17 states the same for the ${IS.combinations - IS.all.unknown} of its ${IS.combinations} combinations that gave a state.  `
-      + "The second is a local optimum inside a declared integer neighbourhood.  The neighbourhood search states that no combination that differs by one in one or two integers is better.  MADS on an all-integer problem stops when a poll at its mesh floor of one fails, and one unit along each integer fails too; the column relaxation prints the best row of the columns that it ran.  "
-      + "The integer search prints which of the two it proved, every combination or only the neighbours.  "
+      + "The second is a local optimum inside a declared integer neighborhood.  The neighborhood search states that no combination that differs by one in one or two integers is better.  MADS on an all-integer problem stops when a poll at its mesh floor of one fails, and one unit along each integer fails too; the column relaxation prints the best row of the columns that it ran.  "
+      + "The integer search prints which of the two it proved, every combination or only the neighbors.  "
       + "The third is a feasible design with its balances closed and its replay identical to its table row, which every run of the engine checks, pass or fail.  "
       + `The relaxed value is a lower bound only when the relaxed problem was solved to its global optimum.  On MT1 the relaxed objective, ${f3(M1.relaxed.objective)}, lies below the ${f3(M1.objectiveEngine)} of the best column found, as a lower bound must.  `
       + "The run shows that the relaxed point is a local optimum and no more, so the gap between the two is printed and proves nothing; the engine prints that sentence itself.",
-    note: "Theory Guide, 'Integer decisions: the problem class and what a run certifies'.  The {@kkt-conditions|KKT conditions} that each inner optimisation reports, and the {@lagrange-multiplier|Lagrange multiplier} it prints, hold for the continuous variables at one integer value; they say nothing across integer values.",
+    note: "Theory Guide, 'Integer decisions: the problem class and what a run certifies'.  The {@kkt-conditions|KKT conditions} that each inner optimization reports, and the {@lagrange-multiplier|Lagrange multiplier} it prints, hold for the continuous variables at one integer value; they say nothing across integer values.",
   },
   {
     n: 26,
@@ -1267,24 +1267,24 @@ export interface IntegerFamily {
 }
 export const INTEGER_FAMILIES: readonly IntegerFamily[] = [
   { id: "enumeration", family: "exhaustive enumeration", origin: "engine", cites: ["integer", "enumeration", "severalIntegers", "searchUpTo", "searchEvery"],
-    evaluates: "every combination of the integers; the continuous variables optimised inside each",
-    cost: "one whole inner optimisation per combination: the product of the numbers of values",
+    evaluates: "every combination of the integers; the continuous variables optimized inside each",
+    cost: "one whole inner optimization per combination: the product of the numbers of values",
     certifies: "the best of the inner optima found, with every row on the table",
     engine: "`integer;` on one variable with method sqp, interiorPoint or nelderMead: a new inner driver per value, the full table printed (optim06).  On several: integerSearch exhaustive, or auto up to enumerateUpTo combinations" },
-  { id: "subproblems", family: "neighbourhood search with the continuous problem solved at each point", origin: "engine", cites: ["severalIntegers", "searchNeighbours", "searchUnknown", "optim17"],
+  { id: "subproblems", family: "neighborhood search with the continuous problem solved at each point", origin: "engine", cites: ["severalIntegers", "searchNeighbours", "searchUnknown", "optim17"],
     evaluates: "the combinations around the best one in hand, in steps that halve down to one, then two integers at a time; several starts",
-    cost: "one whole inner optimisation per combination visited, within maxSubproblems",
+    cost: "one whole inner optimization per combination visited, within maxSubproblems",
     certifies: "no combination that differs by one in one or two integers is better: local",
-    engine: "`integer;` on two or more variables with method sqp, interiorPoint or nelderMead: integerSearch neighbourhood (optim17)" },
+    engine: "`integer;` on two or more variables with method sqp, interiorPoint or nelderMead: integerSearch neighborhood (optim17)" },
   { id: "neighbourhood", family: "direct search on the integer lattice", origin: "engine", cites: ["madsFloor", "madsAxial", "madsIntStop", "optim07"],
     evaluates: "poll points around the best point in hand, on a mesh whose floor is one for an integer",
     cost: "a few simulations per poll, whatever the size of the box",
     certifies: "a point whose last poll at the mesh floor failed, one unit along each integer included: local",
     engine: "method mads: any number of integer variables, mixed with continuous ones (optim07)" },
-  { id: "relaxation", family: "relaxation, then rounding to neighbours", origin: "engine", cites: ["relaxLoose", "relaxTight", "relaxCounts", "relaxInadm", "relaxSkip"],
+  { id: "relaxation", family: "relaxation, then rounding to neighbors", origin: "engine", cites: ["relaxLoose", "relaxTight", "relaxCounts", "relaxInadm", "relaxSkip"],
     evaluates: "one smooth relaxed problem, then the ordinary columns next to its answer",
-    cost: "two relaxed solves and two starts for each neighbouring column",
-    certifies: "the best of the neighbouring columns that ran; the relaxed optimum is local",
+    cost: "two relaxed solves and two starts for each neighboring column",
+    certifies: "the best of the neighboring columns that ran; the relaxed optimum is local",
     engine: "method columnRelaxation: three or four stage counts around the relaxed count, each moving feed one stage either side (optim13, optim14, optim15)" },
   { id: "surrogate", family: "rounding inside a surrogate", origin: "engine", cites: ["bayesRound"],
     evaluates: "points proposed by a statistical model of the objective, the integer rounded before each simulation",
@@ -1304,7 +1304,7 @@ export const MINLP_RECALL: readonly { q: string; a: string }[] = [
     a: `The number of equations: one more block of material balances, equilibrium relations, summations and enthalpy balance, ${SB.lo.unknowns} against ${SB.hi.unknowns} for two components.` },
   { q: "What is a relaxed reflux share of 0.5 on stages 1 and 2?",
     a: "A real column with split reflux: half the reflux enters at each of the two stages of a superstructure.  It is a different column from the original model, and no stage is halved." },
-  { q: "Why is a best row on the edge of a neighbourhood a warning?",
+  { q: "Why is a best row on the edge of a neighborhood a warning?",
     a: "Nothing beyond the edge was tried, so the trend that led to the edge may continue past it.  The search has stopped where its list ended." },
   { q: "Which of the three statements does an `integer;` enumeration give?",
     a: "The first in form and the second in substance: every integer value was tried, and each inner optimum is the local one that the SQP found from its start." },
@@ -1313,7 +1313,7 @@ export const MINLP_RECALL: readonly { q: string; a: string }[] = [
 /** Step 26: two open problems, each with its worked solution (numbers by optimizersMinlpFacts). */
 export const MINLP_PROBLEMS: readonly { id: string; title: string; statement: string; solution: readonly string[] }[] = [
   { id: "p1", title: "Cost of certainty on MT1",
-    statement: `The posed integer space of MT1 holds ${thousands(MC.columns)} ordinary columns and the run solved ${MV.ran} of them.  Taking the cost of one continuous optimisation as equal for every column (an assumption), `
+    statement: `The posed integer space of MT1 holds ${thousands(MC.columns)} ordinary columns and the run solved ${MV.ran} of them.  Taking the cost of one continuous optimization as equal for every column (an assumption), `
       + "how many times more work is the exhaustive enumeration than that run?  Which three reductions would a designer try first?",
     solution: [
       `Two starts for each column in both, so the ratio of the work is the ratio of the counts: ${thousands(MC.columns)} / ${MV.ran} = ${Math.round(MV.timesTheNeighbourhood)}.`,
@@ -1324,7 +1324,7 @@ export const MINLP_PROBLEMS: readonly { id: string; title: string; statement: st
     ] },
   { id: "p2", title: "Read the split before the search",
     statement: `A two-feed column takes ${P2_INPUT.feeds[0].F} and ${P2_INPUT.feeds[1].F} kmol/h with light-component fractions ${P2_INPUT.feeds[0].z.toFixed(2)} and ${P2_INPUT.feeds[1].z.toFixed(2)}; `
-      + `the light component is to be at least ${P2_INPUT.xD} in the distillate and at most ${P2_INPUT.xB} in the bottoms.  What is the distillate rate, and which decisions remain for the optimiser?`,
+      + `the light component is to be at least ${P2_INPUT.xD} in the distillate and at most ${P2_INPUT.xB} in the bottoms.  What is the distillate rate, and which decisions remain for the optimizer?`,
     solution: [
       `Light component fed: ${P2_INPUT.feeds[0].F} x ${P2_INPUT.feeds[0].z.toFixed(2)} + ${P2_INPUT.feeds[1].F} x ${P2_INPUT.feeds[1].z.toFixed(2)} = ${P2.lightFed.toFixed(0)} kmol/h of ${P2.F}, so z = ${P2.z.toFixed(2)}.`,
       `With both limits active, D = ${P2.F} x (${P2.z.toFixed(2)} - ${P2_INPUT.xB}) / (${P2_INPUT.xD} - ${P2_INPUT.xB}) = ${P2.D.toFixed(2)} kmol/h and B = ${P2.B.toFixed(2)} kmol/h.`,
@@ -1334,7 +1334,7 @@ export const MINLP_PROBLEMS: readonly { id: string; title: string; statement: st
 
 export const OPT_MINLP_LIMITS: readonly LessonLimit[] = [
   { id: "minlp-local", title: "Every integer answer is the best of what was visited",
-    body: "An exhaustive search visits every combination of the integers and keeps a local optimum of the continuous variables at each; the neighbourhood search, MADS and the neighbourhood of the relaxation visit a part of the integer space.  "
+    body: "An exhaustive search visits every combination of the integers and keeps a local optimum of the continuous variables at each; the neighborhood search, MADS and the neighborhood of the relaxation visit a part of the integer space.  "
       + "A run of the engine states a feasible design, closed and replayed, and which of the two searches it made.  It never states that a better design is excluded in the part that it did not visit." },
   { id: "minlp-truncation", title: "A stage count written with a fraction",
     body: `Choupo reads only the whole part of a stage count: nStages ${HT.written} runs as ${HT.nStages} stages, in silence (the recorded run of the group on integer decisions). A stage count is to be written as a whole number.` },
@@ -1352,10 +1352,10 @@ const Q1 = options4(integerCosts(2, BOX6).product, [2 * BOX6, integerCosts(3, BO
 export const OPT_MINLP_QUIZ: readonly QuizQuestion[] = [
   {
     id: "q-minlp-product",
-    q: `A column case declares nStages from ${T.declared.optim06.nStagesMin} to ${T.declared.optim06.nStagesMax} and a feed stage over ${BOX6} values, both integer.  How many inner optimisations does an exhaustive product cost?`,
+    q: `A column case declares nStages from ${T.declared.optim06.nStagesMin} to ${T.declared.optim06.nStagesMax} and a feed stage over ${BOX6} values, both integer.  How many inner optimizations does an exhaustive product cost?`,
     options: Q1.options,
     correct: Q1.correct,
-    feedback: `${BOX6} values of each: ${BOX6} x ${BOX6} = ${integerCosts(2, BOX6).product}.  ${2 * BOX6} is the sum, ${integerCosts(3, BOX6).neighbours} is the number of lattice neighbours of three variables and ${integerCosts(3, BOX6).product} is the product for three.`,
+    feedback: `${BOX6} values of each: ${BOX6} x ${BOX6} = ${integerCosts(2, BOX6).product}.  ${2 * BOX6} is the sum, ${integerCosts(3, BOX6).neighbours} is the number of lattice neighbors of three variables and ${integerCosts(3, BOX6).product} is the product for three.`,
     steps: [23],
     origins: ["page"],
   },
@@ -1392,7 +1392,7 @@ export const OPT_MINLP_QUIZ: readonly QuizQuestion[] = [
     q: `The distillate rate of the engine's ${M1.nStages}-stage design and of the paper's ${MT1_PAPER.stages}-stage design agree.  Why?`,
     options: [
       "The two designs are the same column",
-      "The optimiser found the paper's reflux ratio",
+      "The optimizer found the paper's reflux ratio",
       "The distillate rate is an integer variable",
       `The two purities and the feeds fix the split, ${MS.byBalance.D.toFixed(2)} kmol/h; it says nothing about the stage count`,
     ],
@@ -1425,7 +1425,7 @@ export const OPT_MINLP_QUIZ: readonly QuizQuestion[] = [
       "All three",
     ],
     correct: 0,
-    feedback: `The enumeration tries every count of its box.  MADS (optim07) and the relaxation's neighbourhood visit a part: MADS ends at ${EM.vMads.toFixed(7)} kmol/s against the enumeration's ${EM.vEnumeration.toFixed(7)}, ${pct(EM.percentAbove, 3)} % above, on the same stage count.  optim17 as shipped tried ${IS.near.subproblems} of its ${IS.combinations} combinations and says that its answer is local.`,
+    feedback: `The enumeration tries every count of its box.  MADS (optim07) and the relaxation's neighborhood visit a part: MADS ends at ${EM.vMads.toFixed(7)} kmol/s against the enumeration's ${EM.vEnumeration.toFixed(7)}, ${pct(EM.percentAbove, 3)} % above, on the same stage count.  optim17 as shipped tried ${IS.near.subproblems} of its ${IS.combinations} combinations and says that its answer is local.`,
     steps: [23, 25],
     origins: ["engine", "page"],
   },

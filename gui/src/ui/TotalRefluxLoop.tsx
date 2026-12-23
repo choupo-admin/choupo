@@ -40,7 +40,7 @@ import {
 import { formatSig, type DisplayPrefs } from "../state/displayUnits.js";
 
 const TITLE: Record<LoopArrow, string> = {
-  vapour: "vapour to condenser",
+  vapour: "vapor to condenser",
   reflux: "reflux",
   boilup: "boilup",
 };

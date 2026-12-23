@@ -34,6 +34,7 @@ import { filesToCaseFiles, tutorialByName } from "../../cases/tutorials.js";
 import { applyBreak, refusalOf, type CaseBreak } from "./caseAssembly.js";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { CirculationFigure, SensorFigure } from "./ColumnCaseStudyFigures.js";
 import { OriginMark } from "./origin.js";
 import { CASE_STUDY_LIMITS, CASE_STUDY_OPENING, CASE_STUDY_PROBLEMS, CASE_STUDY_QUIZ, CASE_STUDY_STEPS } from "./columnCaseStudyLesson.js";
 import { CS, SHORTCUT_REFUSAL, MODEL_ACTIVITY, MODEL_VAPOUR, caseStudyProblemSolutions, stepRows, type Row } from "./columnCaseStudyFacts.js";
@@ -76,7 +77,7 @@ const stopSentence = (
   </Box>
 );
 const models = (
-  <Text size="xs" mt="xs" data-models="">Declared by the case: liquid {MODEL_ACTIVITY}, vapour {MODEL_VAPOUR}.</Text>
+  <Text size="xs" mt="xs" data-models="">Declared by the case: liquid {MODEL_ACTIVITY}, vapor {MODEL_VAPOUR}.</Text>
 );
 const costNote = (
   <Text size="xs" mt="xs" data-extrapolated="">
@@ -161,9 +162,13 @@ function Problems(): JSX.Element {
 export function caseStudyBlocks(): LessonBlock[] {
   const bench = (node: React.ReactNode): Piece => ({ kind: "bench", node });
   const extras: Record<number, React.ReactNode> = { 2: models, 4: stopSentence, 6: costNote, 12: <DamagedRuns /> };
+  const figures: Record<number, React.ReactNode> = {
+    5: <CirculationFigure mark={<OriginMark of={["engine", "page"]} run={{ mode: "recorded", case: CS.sized, commit: "stored results of the five cases" }} arithmetic="vapor D (1 + R); reflux R D; boil-up = its ratio times the bottoms; liquid to the reboiler = boil-up + bottoms" />} />,
+    10: <SensorFigure />,
+  };
   const steps: LessonBlock[] = CASE_STUDY_STEPS.map((s) => ({
     id: `step${s.n}`, title: s.title,
-    pieces: [{ kind: "step", n: s.n } as Piece, bench(<NumberCard n={s.n} title={TITLES[s.n]!} extra={extras[s.n]} />)],
+    pieces: [{ kind: "step", n: s.n } as Piece, ...(figures[s.n] ? [bench(figures[s.n])] : []), bench(<NumberCard n={s.n} title={TITLES[s.n]!} extra={extras[s.n]} />)],
   }));
   return [...steps, { id: "problems", title: "Open problems with worked solutions", pieces: [bench(<Problems />)] }];
 }

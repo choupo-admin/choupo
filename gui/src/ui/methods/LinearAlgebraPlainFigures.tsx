@@ -193,7 +193,7 @@ function JacobianGrid({ id, caption, pattern, base, notes }: {
 export function JacobianGridBand(): JSX.Element {
   return (
     <JacobianGrid id="jacobian-grid-band" pattern={bandPattern(N_TRAY)}
-      caption="The Jacobian of a five-tray column as a map: a filled cell means that tray's unknowns move that tray's equations; each tray sees itself and its two neighbours, so the filled cells form a band."
+      caption="The Jacobian of a five-tray column as a map: a filled cell means that tray's unknowns move that tray's equations; each tray sees itself and its two neighbors, so the filled cells form a band."
       notes={["blue: this unknown moves that equation", "empty cell: zero, no arrow, no cost"]} />
   );
 }
@@ -202,8 +202,8 @@ export function JacobianGridBand(): JSX.Element {
 export function JacobianGridMurphree(): JSX.Element {
   return (
     <JacobianGrid id="jacobian-grid-murphree" pattern={murphreePattern(N_TRAY)} base={bandPattern(N_TRAY)}
-      caption="The same map with Murphree efficiency: the vapour leaving a tray depends on every tray below it, so the upper part of the grid fills in (orange) and the matrix is no longer a band."
-      notes={["orange: new nonzeros, each tray's vapour sees every tray below", "blue: the band as before"]} />
+      caption="The same map with Murphree efficiency: the vapor leaving a tray depends on every tray below it, so the upper part of the grid fills in (orange) and the matrix is no longer a band."
+      notes={["orange: new nonzeros, each tray's vapor sees every tray below", "blue: the band as before"]} />
   );
 }
 
@@ -339,7 +339,7 @@ export function BowlSaddleRidgeContours(): JSX.Element {
       <g fontSize={11}>
         <Label x={190} y={300} t="green: ground rises" c={GREEN} />
         <Label x={300} y={300} t="red: falls" c={RED} />
-        <Label x={380} y={300} t="grey: flat" c={DIM} />
+        <Label x={380} y={300} t="gray: flat" c={DIM} />
       </g>
     </Fig>
   );
@@ -374,7 +374,7 @@ export function HorseSaddle(): JSX.Element {
   const ends = { r: P3(1.4, 0, saddleZ(1.4, 0)), l: P3(-1.4, 0, saddleZ(-1.4, 0)), b: P3(0, 1.4, saddleZ(0, 1.4)), f: P3(0, -1.4, saddleZ(0, -1.4)) };
   return (
     <Fig id="horse-saddle" w={560} h={270}
-      caption="A horse saddle: from the centre the ground falls to both sides and rises to the front and the back, so the slope alone does not say whether this is a bottom.">
+      caption="A horse saddle: from the center the ground falls to both sides and rises to the front and the back, so the slope alone does not say whether this is a bottom.">
       <SaddleMesh />
       <path d={alongX} fill="none" stroke={RED} strokeWidth={3.4} />
       <path d={alongY} fill="none" stroke={GREEN} strokeWidth={3.4} />
@@ -530,7 +530,7 @@ export function HessianBridge(): JSX.Element {
       <Label x={161} y={68} t="d/dx" size={12} c={DIM} />
       <Label x={346} y={68} t="d/dx" size={12} c={DIM} />
       <path d="M190 150 L190 160 L562 160 L562 150" fill="none" stroke={INK} strokeWidth={2} />
-      <Label x={376} y={188} t="Newton on the gradient = optimisation" weight={700} />
+      <Label x={376} y={188} t="Newton on the gradient = optimization" weight={700} />
     </Fig>
   );
 }
@@ -570,7 +570,7 @@ export function BfgsLearnsBowl(): JSX.Element {
           <text x={p.cx - 40} y={CY + R + 38} fontFamily="monospace" fontSize={12}>{`[ ${f2(p.M[1][0])} ${f2(p.M[1][1])} ]`}</text>
         </g>))}
       <Label x={70} y={CY + R + 58} t="dots: the walked points" size={11} c={DIM} />
-      <Label x={350} y={CY + R + 58} t="orange: learnt B   dashed: true A" size={11} c={DIM} />
+      <Label x={350} y={CY + R + 58} t="orange: learned B   dashed: true A" size={11} c={DIM} />
     </Fig>
   );
 }

@@ -478,7 +478,7 @@ function ScenarioBody({ bund }: { bund: Bund }): JSX.Element {
         shell at once; a leak flows at the declared flow while the inside
         stands above the pool, and joins it when the two levels meet.  The
         imbalance is rounding: every transfer leaves one store as it enters
-        another.  The wave of a sudden failure is not modelled (see the failure scenarios).
+        another.  The wave of a sudden failure is not modeled (see the failure scenarios).
       </PanelNote>
     </Box>
   );
@@ -486,7 +486,7 @@ function ScenarioBody({ bund }: { bund: Bund }): JSX.Element {
 
 function ScenarioExample({ bund }: { bund: Bund }): JSX.Element {
   return (
-    <Example n={7} title="The four scenarios, balanced to the cubic metre" origin={["page", "assumption"]}
+    <Example n={7} title="The four scenarios, balanced to the cubic meter" origin={["page", "assumption"]}
       originNote="a volume balance integrated in this chapter from the declared flows; the engine runs nothing here">
       <ScenarioBody bund={bund} />
     </Example>

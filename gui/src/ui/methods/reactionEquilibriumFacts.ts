@@ -31,6 +31,7 @@
 \*---------------------------------------------------------------------------*/
 
 import type { RunResult } from "../../adapters/SolverAdapter.js";
+import FIGURE_ROWS from "./figureRowsRecorded.json";
 import { REACTION_PROBLEM_DATA } from "./reactionEquilibriumLesson.js";
 
 export const SHIFT_CASE = "steady/gibbs/gibbs01_water_gas_shift";
@@ -168,6 +169,21 @@ export function directionRows(s: ShiftFacts | null, rows: readonly KRow[] | null
     mk("addCO", "equilibrium plus a declared addition of carbon monoxide", { ...s.n, CO: s.n.CO + ADDITION.CO }),
   ];
 }
+
+// ---- the Gibbs energy along the extent (recorded run, bin/curate/c1030_figure_rows.py) ----------
+
+export interface CurveRow { xi: number; g_kJ: number }
+/** ENGINE: H and S of the mixture at each extent, one mole of mixture; PAGE: G = H - T S, less that of the feed, kJ per mole of mixture. */
+export function gibbsCurve(): CurveRow[] {
+  const { T, rows } = FIGURE_ROWS.gibbs;
+  const g = (r: { H: number; S: number }): number => (r.H - T * r.S) / 1000;
+  return rows.map((r) => ({ xi: r.xi, g_kJ: g(r) - g(rows[0]!) }));
+}
+/** PAGE: the amounts at an extent, n_i = n_i0 + nu_i xi, and their quotient. */
+export const quotientAt = (xi: number): number =>
+  quotient(Object.fromEntries(SPECIES.map((sp) => [sp, FEED_N0[sp] + NU[sp] * xi])) as Record<Sp, number>);
+/** PAGE: the slope of G at an extent, R T ln(Q/K), kJ/mol, with the K of the other route. */
+export const slopeAt = (xi: number, K: number): number => (R_GAS * SHIFT_T * Math.log(quotientAt(xi) / K)) / 1000;
 
 /** PAGE: the sum of the coefficients (zero for the shift reaction: the pressure drops out of Q). */
 export const sumNu = (): number => SPECIES.reduce((s, sp) => s + NU[sp], 0);

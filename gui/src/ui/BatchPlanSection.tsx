@@ -298,7 +298,7 @@ export function BatchGanttSvg({ plan, fig, caseName, svgRef }: {
           line("occ",
             <rect width={26} height={11} fill={MUTED} fillOpacity={0.55} />,
             fig.multiProduct
-              ? "occupancy (the year): busy hours over the train's available hours; utilisation "
+              ? "occupancy (the year): busy hours over the train's available hours; utilization "
                 + "(a first campaign): the product's effective cycle over its T_L -- both as published"
               : "occupancy: the stage's busy hours over its train's available hours a year, as published");
           if (fig.multiProduct)
@@ -371,7 +371,7 @@ function StagesTable({ plan }: { plan: SingleProductPlan }) {
             <SortTh s={s} k="cleanTime" right>clean</SortTh>
             <SortTh s={s} k="cycleTime" right>cycle (h)</SortTh>
             <SortTh s={s} k="offset" right>start (h)</SortTh>
-            <SortTh s={s} k="utilisation" right>utilisation</SortTh>
+            <SortTh s={s} k="utilisation" right>utilization</SortTh>
             <SortTh s={s} k="busyHours" right>busy (h/yr)</SortTh>
             <SortTh s={s} k="occupancy" right>occupancy</SortTh>
           </Table.Tr></Table.Thead>
@@ -414,7 +414,7 @@ function SingleTables({ plan }: { plan: SingleProductPlan }) {
       </ScrollArea>
       <Text size="xs" c="dimmed" mt={2}>
         ◆ limiting stage (sets T_L): the stage whose cycle sets its train's lot interval.
-        Utilisation is the stage's effective cycle over its train's T_L; occupancy its busy hours
+        Utilization is the stage's effective cycle over its train's T_L; occupancy its busy hours
         over its train's available hours a year.  (A machine's capacity margin is a different
         question: see the machine table's ▲.)
       </Text>
@@ -507,7 +507,7 @@ function MultiTables({ plan }: { plan: MultiProductPlan }) {
             <Table.Th>stage</Table.Th><Table.Th>train</Table.Th><Table.Th>type</Table.Th>
             <Table.Th>sized for</Table.Th><Table.Th ta="right">units</Table.Th>
             <Table.Th ta="right">product clean (h)</Table.Th>
-            <Table.Th ta="right">max utilisation</Table.Th><Table.Th ta="right">busy (h/yr)</Table.Th>
+            <Table.Th ta="right">max utilization</Table.Th><Table.Th ta="right">busy (h/yr)</Table.Th>
             <Table.Th ta="right">occupancy</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
@@ -535,7 +535,7 @@ function MultiTables({ plan }: { plan: MultiProductPlan }) {
             <Table.Th ta="right">charge</Table.Th><Table.Th ta="right">process</Table.Th>
             <Table.Th ta="right">discharge</Table.Th><Table.Th ta="right">clean</Table.Th>
             <Table.Th ta="right">cycle (h)</Table.Th><Table.Th ta="right">start (h)</Table.Th>
-            <Table.Th ta="right">utilisation</Table.Th><Table.Th ta="right">clean after (h)</Table.Th>
+            <Table.Th ta="right">utilization</Table.Th><Table.Th ta="right">clean after (h)</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {byOrder(plan.productStages).map((x) => (
