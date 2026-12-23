@@ -62,7 +62,10 @@ function modeOf(t: any): string {
 
 function isSeries(t: any): boolean {
   const type = t.type ?? "scatter";
-  return (type === "scatter" || type === "scattergl") && t.visible !== false;
+  //  A line of zero width is the edge of a shaded area, not a curve: counted as
+  //  one, it made the first real curve of the figure be drawn dashed.
+  const edge = Number(t.line?.width) === 0 && !/markers/.test(modeOf(t));
+  return (type === "scatter" || type === "scattergl") && t.visible !== false && !edge;
 }
 
 /** The look of a trace with its colour taken away. */

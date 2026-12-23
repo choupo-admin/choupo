@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 90 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 100 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -195,3 +195,32 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 90 of
 | distillation, non-ideal | 1 * | tutorials/steady/distillation/column03_azeotrope_mesh | azeotrope |
 | distillation, non-ideal | 2 | tutorials/steady/distillation/column21_design_curve_ethanol_water | fixed purities, sizing, cost |
 | enthalpy-concentration | 1 | tutorials/props/scan/hxy01_ethanol_water_1atm | enthalpy against composition |
+| adsorption equilibrium | 1 (canonical) | tutorials/props/adsorption/isotherm01_eval_13x_co2 | loading of one pair against temperature and pressure |
+| adsorption equilibrium | 2 | tutorials/props/adsorption/isotherm02_fit_jaschik | regression on measured data |
+| adsorption vessel | 1 (canonical) | tutorials/batch/adsorber/batch11_adsorber_henry | linear isotherm, closed form |
+| adsorption vessel | 2 | tutorials/batch/adsorber/batch09_adsorber_co2 | Langmuir isotherm |
+| adsorption vessel | 3 | tutorials/batch/adsorber/batch10_adsorber_co2_n2 | competition |
+| fixed bed | 1 | tutorials/batch/adsorber/batch14_transport_only | transport alone, analytic solution |
+| fixed bed | 2 (canonical) | tutorials/batch/adsorber/batch13_breakthrough_co2 | uptake, breakthrough |
+| fixed bed | 3 | tutorials/batch/adsorber/batch18_ergun_conservation | pressure drop along the bed |
+| fixed bed | 4 | tutorials/batch/adsorber/batch20_thermal_breakthrough | adiabatic bed |
+| fixed bed | 5 | tutorials/batch/adsorber/batch22_wall_cooled | wall cooling |
+| fixed bed | 6 | tutorials/batch/adsorber/batch30_bed_correlations | transport coefficients from correlations |
+| fixed bed | 7 | tutorials/batch/adsorber/batch31_glass_bed_packings | choice of particle and material |
+| regeneration | 1 (canonical) | tutorials/batch/adsorber/batch19_feed_switch_purge | concentration purge |
+| regeneration | 2 | tutorials/batch/adsorber/batch21_tsa_hot_purge | hot purge |
+| regeneration | 3 | tutorials/batch/adsorber/batch23_tsa_cycles | three cycles |
+| regeneration | 4 | tutorials/batch/adsorber/batch24_tsa_until_css | cyclic steady state (its description is a copy of the previous one) |
+| regeneration | 5 | tutorials/batch/adsorber/batch24_blowdown_inert | pressure step |
+| regeneration | 6 | tutorials/batch/adsorber/batch25_blowdown_thermal | cooling on blowdown |
+| regeneration | 7 | tutorials/steady/separation/psa01_h2_psa | pressure swing, short cut |
+| chromatography | 1 | tutorials/batch/adsorber/batch29_pulse_two_schemes | a pulse, mean and variance |
+| absorption | 1 | tutorials/steady/absorption/absorption01_CO2_water | one stage, Henry's law |
+| absorption | 2 (canonical) | tutorials/steady/absorption/absorber01_NH3_water | six stages |
+| absorption | 3 | tutorials/steady/absorption/stripper01_NH3_water | the reverse |
+| packed absorption | 1 (canonical) | tutorials/steady/absorption/packedAbsorber01_CO2_N2_water_isothermal | two films |
+| packed absorption | 2 | tutorials/steady/absorption/packedAbsorber02_NH3_air_water_adiabatic | heat |
+| packed absorption | 3 | tutorials/steady/absorption/packedAbsorber03_CO2_water_mellapak250Y | structured packing |
+| packed absorption | 4 | tutorials/steady/absorption/packedAbsorber04_NH3_water_speciated | speciation |
+| packed absorption | 5 | tutorials/steady/absorption/packedAbsorber05_CO2_NaOH_reactive | reactive film |
+| packed distillation | 1 | tutorials/steady/distillation/ratebased01_schulz_0p10bar | height of a transfer unit along a bed |
