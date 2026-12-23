@@ -49,9 +49,9 @@ import { IconDownload } from "@tabler/icons-react";
 import type { BuildingRoom, FlowKind, GmpBuilding } from "../adapters/buildingPayload.js";
 import { envelope, FLOW_LOOK, GRADE_LOOK, GRADE_ORDER, OUTSIDE_STUB, type PlanItemSource } from "../case/gmpBuilding.js";
 import {
-  cascadeArrow, CHAR_EM, fitRoomLabel, flowRoutes, LINE_EM, PLAN_SHEET_WORD, planDoors,
+  cascadeArrow, CHAR_EM, fitRoomLabel, flowRoutes, LINE_EM, quietestTop, PLAN_SHEET_WORD, planDoors,
   planFootnotes, planSheetKinds, roomNumbers, roomSchedule, scaleBarLength, scheduleCsv,
-  wrapText, type PlanDoor, type PlanSheetKind, type Pt,
+  wrapText, type PlanBox, type PlanDoor, type PlanSheetKind, type Pt,
 } from "../case/gmpPlanSheet.js";
 import { downloadTextFile } from "../case/saveCase.js";
 
@@ -273,6 +273,19 @@ export function PlanSheetSvg({ building: b, floor, kind, items, caseName,
     return [[head], [num]];
   };
 
+  //  What a room label keeps clear of: each door with its arrow and, on a flow plan, the routes.
+  const busy: PlanBox[] = floorDoors.filter((d) => d.wall).map((d) => {
+    const along = d.width / 2, across = kind === "pressure" ? 1 : 0.4;
+    const [dx, dy] = d.wall!.orient === "v" ? [across, along] : [along, across];
+    return { x0: d.at[0] - dx, x1: d.at[0] + dx, y0: sy(d.at[1]) - dy, y1: sy(d.at[1]) + dy };
+  });
+  for (const r of kindRoutes) for (const l of r.legs) if (l.floor === floor)
+    l.points.slice(1).forEach((q, i) => {
+      const p = l.points[i]!, m = 0.2 * font;
+      busy.push({ x0: Math.min(p[0], q[0]) - m, x1: Math.max(p[0], q[0]) + m,
+        y0: Math.min(sy(p[1]), sy(q[1])) - m, y1: Math.max(sy(p[1]), sy(q[1])) + m });
+    });
+
   const wall = font / 5;   // drawn wall line, ~0.2 m at this building's scale
   const tagR = 0.75 * small;
 
@@ -423,11 +436,20 @@ export function PlanSheetSvg({ building: b, floor, kind, items, caseName,
       {/* room labels: fit, or the room's number (the schedule resolves it) */}
       {rooms.map((r) => {
         const w = r.xMax - r.xMin, h = r.yMax - r.yMin;
-        const fit = fitRoomLabel(w, h, labelOf(r), font, 0.7 * font);
         const top = sy(r.yMax);
-        const y0 = (kind !== "zoning" && !holds.has(r.name)) || fit.mode === "tag"
-          ? top + h / 2 - ((fit.lines.length - 1) * LINE_EM * fit.font) / 2 + 0.35 * fit.font
-          : top + fit.font * 1.25;
+        //  A stair or a lift takes the middle of its room: the label has the strip above it.
+        const stair = floorDoors.find((d) => d.size && (d.a === r.name || d.b === r.name));
+        const strip = stair ? Math.max(0, sy(stair.at[1]) - stair.size![1] / 2 - top) : h;
+        const all = labelOf(r);
+        const oneLine = kind === "pressure" ? `${numbers.get(r.name)} ${fmtP(r.pressureToOutside)}` : all[0]![0]!;
+        const fit = fitRoomLabel(w, strip, stair ? [...all.slice(0, -1), [oneLine], all[all.length - 1]!] : all,
+          font, 0.7 * font);
+        const tall = fit.lines.length * LINE_EM * fit.font;
+        const wide = CHAR_EM * fit.font * Math.max(1, ...fit.lines.map((t) => t.length));
+        const first = top + 0.15 * fit.font, middle = top + (h - tall) / 2;
+        const tops = stair || holds.has(r.name) || (kind === "zoning" && fit.mode !== "tag") ? [first]
+          : [middle, (first + middle) / 2, middle + (h - tall) / 4, first, top + h - tall - 0.15 * fit.font];
+        const y0 = quietestTop(tops, r.xMin + w / 2, wide, tall, busy) + 1.0 * fit.font;
         return (
           <g key={`label-${r.name}`} data-room-label={r.name} data-label-mode={fit.mode}>
             <title>{`${numbers.get(r.name)} ${r.name} -- ${r.grade}, ${fmtP(r.pressureToOutside)} to outside`}</title>
@@ -605,8 +627,8 @@ function NorthArrow({ x, y, font, small }: { x: number; y: number; font: number;
 export function RoomScheduleTable({ building }: { building: GmpBuilding }) {
   const rows = useMemo(() => roomSchedule(building), [building]);
   return (
-    <ScrollArea>
-      <Table striped withTableBorder fz="xs" data-room-schedule>
+    <ScrollArea type="auto" offsetScrollbars="x">
+      <Table striped withTableBorder fz="xs" horizontalSpacing={5} verticalSpacing={4} data-room-schedule>
         <Table.Thead>
           <Table.Tr>
             <Table.Th>no.</Table.Th><Table.Th>room</Table.Th><Table.Th>floor</Table.Th>
