@@ -56,8 +56,8 @@ export const MILLING_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "d_V", means: "diameter of the sphere of the same volume", unit: "m" },
       { sym: "d_{SV}", means: "diameter of the sphere with the same surface per volume", unit: "m" },
-      { sym: "V", means: "volume of the particle", unit: "m³" },
-      { sym: "A", means: "outer area of the particle", unit: "m²" },
+      { sym: "V", means: "volume of the particle", unit: "m3" },
+      { sym: "A", means: "outer area of the particle", unit: "m2" },
       { sym: "\\pi", means: "ratio of the circumference of a circle to its diameter" },
     ],
     note: "The sizes in the rest of the chapter are sieve sizes. Results from two methods are compared only after a conversion measured on the same powder.",
@@ -96,7 +96,7 @@ export const MILLING_STEPS: readonly LessonStep[] = [
     formula: String.raw`d_{32} = \frac{M_3}{M_2},\qquad \frac{1}{d_{32}} = \sum_k \frac{w_k}{\bar x_k}`,
     where: [
       { sym: "d_{32}", means: "mean surface size", unit: "m" },
-      { sym: "M_3, M_2", means: "moments of order 3 and 2 of the number distribution: the sums of the cubes and of the squares of the sizes", unit: "m³, m²" },
+      { sym: "M_3, M_2", means: "moments of order 3 and 2 of the number distribution: the sums of the cubes and of the squares of the sizes", unit: "m3, m2" },
       { sym: "w_k", means: "mass fraction in class k", unit: "-" },
       { sym: "\\bar x_k", means: "representative size of class k, the geometric mean of its two sieves", unit: "m" },
     ],
@@ -112,7 +112,7 @@ export const MILLING_STEPS: readonly LessonStep[] = [
       + `The mean surface sizes average as reciprocals: the plain average of the two powders is ${g3(blendMeanArithmetic())} µm, and the blend has ${g3(blendMeanFromSurface())} µm.`,
     formula: String.raw`S_v = \frac{6}{d_{32}}`,
     where: [
-      { sym: "S_v", means: "surface per volume of solid", unit: "m²/m³" },
+      { sym: "S_v", means: "surface per volume of solid", unit: "m2/m3" },
       { sym: "d_{32}", means: "mean surface size", unit: "m" },
       { sym: "d", means: "diameter of one sphere", unit: "m" },
     ],

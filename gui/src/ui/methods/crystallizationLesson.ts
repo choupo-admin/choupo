@@ -192,7 +192,7 @@ export const CRYST_STEPS: readonly LessonStep[] = [
       + "different curves.  For the exponential distribution every moment is a closed expression.",
     formula: String.raw`m_j = \int_0^\infty L^{j}\,n\,\mathrm{d}L \qquad M_T = \rho_c\,k_v\,m_3 \qquad m_j = j!\;n_0\,(G\tau)^{j+1}`,
     where: [
-      { sym: "m_j", means: "Moment of order j of the size distribution.", unit: "m to the power j − 3" },
+      { sym: "m_j", means: "Moment of order j of the size distribution.", unit: "m to the power j - 3" },
       { sym: "j", means: "Order of the moment: 0, 1, 2, 3, ...", unit: "-" },
       { sym: "L", means: "Crystal size.", unit: "m" },
       { sym: "n", means: "Population density.", unit: "1/m4" },
@@ -270,8 +270,8 @@ export const CRYST_STEPS: readonly LessonStep[] = [
     formula: String.raw`\frac{\mathrm{d}m_0}{\mathrm{d}t} = B_0 - \frac{m_0}{\tau} \qquad \frac{\mathrm{d}m_j}{\mathrm{d}t} = j\,G\,m_{j-1} - \frac{m_j}{\tau} \quad (j \ge 1)`,
     where: [
       { sym: "m_0", means: "Moment of order 0: number of crystals.", unit: "1/m3" },
-      { sym: "m_j", means: "Moment of order j.", unit: "m to the power j − 3" },
-      { sym: "m_{j-1}", means: "Moment of the order before.", unit: "m to the power j − 4" },
+      { sym: "m_j", means: "Moment of order j.", unit: "m to the power j - 3" },
+      { sym: "m_{j-1}", means: "Moment of the order before.", unit: "m to the power j - 4" },
       { sym: "t", means: "Time.", unit: "s" },
       { sym: "B_0", means: "Nucleation rate.", unit: "1/(m3 s)" },
       { sym: "\\tau", means: "Residence time; the outflow term is zero in a batch.", unit: "s" },
@@ -305,8 +305,8 @@ export const CRYST_STEPS: readonly LessonStep[] = [
       + "second peak from a burst of nucleation, is read from the distribution.",
     formula: String.raw`\frac{\mathrm{d}m_j}{\mathrm{d}t} = j\int_0^\infty L^{j-1}\,G(L)\,n\,\mathrm{d}L - \frac{m_j}{\tau} \qquad G = G_0\,(1 + a L):\;\; m_j = \frac{j\,G_0\tau}{1 - j\,a\,G_0\tau}\,m_{j-1}`,
     where: [
-      { sym: "m_j", means: "Moment of order j.", unit: "m to the power j − 3" },
-      { sym: "m_{j-1}", means: "Moment of the order before.", unit: "m to the power j − 4" },
+      { sym: "m_j", means: "Moment of order j.", unit: "m to the power j - 3" },
+      { sym: "m_{j-1}", means: "Moment of the order before.", unit: "m to the power j - 4" },
       { sym: "t", means: "Time.", unit: "s" },
       { sym: "j", means: "Order of the moment.", unit: "-" },
       { sym: "L", means: "Crystal size.", unit: "m" },

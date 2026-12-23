@@ -22,7 +22,7 @@
   usefulModelFacts.
 \*---------------------------------------------------------------------------*/
 
-import { Box } from "@mantine/core";
+import { DEFAULT_THEME, Box } from "@mantine/core";
 
 import { niceTicks } from "./axisTicks.js";
 import { CURVE, DECLARED, MOTORS, SHIPPED, estimate, g3, kPa, m3h, motorsText, p3, type Point } from "./usefulModelFacts.js";
@@ -30,7 +30,9 @@ import { CURVE, DECLARED, MOTORS, SHIPPED, estimate, g3, kPa, m3h, motorsText, p
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
 /** One color for each kind of knowledge, the same in every figure and in the equation. */
-export const THEORY = "#1c7ed6", FITTED = "#e8590c", RULED = "#0c8599";
+//  resolved values, since the typesetter of the colored equation takes no CSS variable
+const C = DEFAULT_THEME.colors;
+export const THEORY = C.blue[7]!, FITTED = C.orange[8]!, RULED = C.cyan[8]!;
 const SMALL = { fontSize: 13, fill: INK } as const;
 const TEXT = { fontSize: 14, fill: "currentColor" } as const;
 
