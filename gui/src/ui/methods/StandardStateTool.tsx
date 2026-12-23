@@ -102,7 +102,7 @@ export function parseReference(csv: string): Map<string, { h: number; hr: number
 }
 
 function fmt(v: number | null | undefined, d: number): string {
-  return v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d).replace("-", "\u2212") : "\u2026";
+  return v !== null && v !== undefined && Number.isFinite(v) ? v.toFixed(d).replace(/^-(?=0(\.0*)?$)/, "").replace("-", "\u2212") : "\u2026";
 }
 
 const SERIES_COLOURS = [
@@ -248,7 +248,7 @@ export function StandardStateTool(): JSX.Element {
         {yTicks.map((v) => (
           <g key={v}>
             <line x1={L - 3} y1={py(v)} x2={W - R} y2={py(v)} stroke={GRID} strokeDasharray="2 4" />
-            <text x={L - 6} y={py(v) + 3} fontSize={10} fill={INK} textAnchor="end">{v}</text>
+            <text x={L - 10} y={py(v) + 3} fontSize={10} fill={INK} textAnchor="end">{v}</text>
           </g>
         ))}
         {series.map((s, i) => {

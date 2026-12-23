@@ -228,13 +228,13 @@ export const REACTION_LIMITS: readonly { id: string; title: string; body: string
     id: "one-reaction",
     title: "One reaction of ideal gases",
     body: "Both runs price the four species as ideal gases at one bar.  A real mixture carries {@fugacity|fugacity} coefficients in the "
-      + "quotient, a liquid or a solid carries its own standard state, and the reactions of those are read in the later chapters of the node.",
+      + "quotient, a liquid or a solid carries its own standard state, and the reactions of those are read in the later chapters.",
   },
   {
     id: "no-curve",
     title: "The curve of the Gibbs energy is not drawn",
     body: "The page states that G has its minimum where the slope is zero and reads the slope at the minimum from the element "
-      + "potentials.  Choupo does not yet publish G along the extent of reaction, which the curve needs.",
+      + "potentials.  The curve needs G along the extent of reaction, which is not among the results of the run.",
   },
   {
     id: "delta-nu",

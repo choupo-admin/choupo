@@ -4786,7 +4786,7 @@
         {
           "text": "Varteressian, K. A.; Fenske, M. R. (1936). Liquid-liquid extraction: performance of a packed extraction column, using continuous countercurrent [title as Crossref holds it]. Ind. Eng. Chem. 28(8), 928–933.",
           "doi": "10.1021/ie50320a013",
-          "note": "Measured tie lines and plait point of ethanol / water / benzene (Table I, p. 929, as the architect's note cites it): the HELD-OUT set of the worked example.",
+          "note": "Measured tie lines and plait point of ethanol / water / benzene (Table I, p. 929, as the record of the regression cites it): the held-out set of the worked example.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works?query.bibliographic: DOI 10.1021/ie50320a013, authors, title, container, volume 28, issue 8, pages 928-933 and year 1936 matched (C551); the table itself was read by the architect, not in this slice",
@@ -4796,7 +4796,7 @@
         {
           "text": "Bancroft, W. D.; Hubard, S. S. (1942). A new method for determining dineric distribution. J. Am. Chem. Soc. 64(2), 347–353.",
           "doi": "10.1021/ja01254a035",
-          "note": "Measured tie lines of ethanol / water / benzene: the FITTED set of the worked example. The architect's note names the authors only; this is the paper of theirs on the subject that Crossref holds.",
+          "note": "Measured tie lines of ethanol / water / benzene: the fitted set of the worked example. The record of the regression names the authors only; this is the paper of theirs on the subject that Crossref holds.",
           "verified": {
             "method": "crossref",
             "evidence": "api.crossref.org/works?query.bibliographic: DOI 10.1021/ja01254a035, authors, title, container, volume 64, issue 2, pages 347-353 and year 1942 matched (C551); the identification with the architect's source is by authors and subject",

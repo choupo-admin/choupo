@@ -167,6 +167,8 @@ export function PsychroPlot({ csv, yMax = 0, unit, path }: {
   const satY = (groups.get("saturation")?.y ?? []).slice().sort((a, b) => a - b);
   const autoCap = satY.length > 2 ? Math.max(0.05, satY[Math.floor(satY.length * 0.5)]! * 1.3) : undefined;
   const yRange = yMax > 0 ? yMax : autoCap;
+  // The <Plot> wrapper re-themes the major grid only; the minor one is set here.
+  const minorGrid = scheme === "dark" ? PLOT_COLORS.grid : "rgba(0,0,0,0.06)";
 
   return (
     <Plot
@@ -180,18 +182,18 @@ export function PsychroPlot({ csv, yMax = 0, unit, path }: {
           // Theme-aware backing: a dark box on a WHITE chart (the old hardcoded
           // rgba(31,31,31,.6)) read as a muddy smear -- match the paper instead.
           bgcolor: scheme === "dark" ? "rgba(31,31,31,0.6)" : "rgba(255,255,255,0.85)",
-          bordercolor: scheme === "dark" ? "#3b3b3b" : "#ced4da",
+          bordercolor: scheme === "dark" ? PLOT_COLORS.grid : "#ced4da",
           borderwidth: 1,
         },
         xaxis: {
           ...darkLayout.xaxis,
           title: { text: `Dry-bulb temperature (${temperatureLabel(Tu)})` },
-          dtick: 20, minor: { dtick: 5, showgrid: true, gridcolor: PLOT_COLORS.grid },
+          dtick: 20, minor: { dtick: 5, showgrid: true, gridcolor: minorGrid },
         },
         yaxis: {
           ...darkLayout.yaxis,
           title: { text: "Humidity ratio  Y  (kg vapour / kg dry gas)" },
-          minor: { dtick: (yRange ?? 0.1) / 10, showgrid: true, gridcolor: PLOT_COLORS.grid },
+          minor: { dtick: (yRange ?? 0.1) / 10, showgrid: true, gridcolor: minorGrid },
           ...(yRange ? { range: [0, yRange] } : { rangemode: "tozero" }),
         },
       }}

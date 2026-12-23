@@ -41,7 +41,7 @@ export const LANDSCAPE_OPENING = "The equilibrium composition of a reacting mixt
   + "that of the reaction enthalpy \\(\\Delta_r H\\) and that of the change in the number of gas "
   + "moles \\(\\Delta\\nu\\).  A temperature approach \\(|\\Delta T|\\) moves the chemistry to a shifted "
   + "temperature while the physical state stays at \\(T\\), so that the model reports a composition short of "
-  + "equilibrium; its effect equals the local slope of the curve multiplied by \\(|\\Delta T|\\), and the "
+  + "equilibrium; its effect is, to first order, the local slope of the curve multiplied by \\(|\\Delta T|\\), and the "
   + "engine assigns its sign at every cell from the thermicity of the overall transformation.  The figure is "
   + "the engine's evaluation of five reaction systems, each a Gibbs minimisation at every cell of its grid.  "
   + "The chapter closes with the standard Gibbs energy of three overall routes to ammonia.";
@@ -163,9 +163,9 @@ export const LANDSCAPE_STEPS: readonly LessonStep[] = [
     where: [
       { sym: "X_\\mathrm{reported}", means: "what the model reports at the "
         + "physical (T, P) once an approach is declared: the metric of the "
-        + "equilibrium at the shifted temperature", unit: "- (the metric)" },
+        + "equilibrium at the shifted temperature", unit: "-" },
       { sym: "X_\\mathrm{eq}", means: "the true equilibrium metric as a "
-        + "function of temperature and pressure, the curve at |ΔT| = 0", unit: "- (the metric)" },
+        + "function of temperature and pressure, the curve at |ΔT| = 0", unit: "-" },
       { sym: "s", means: "the sign the engine assigns at that cell: +1 when "
         + "the overall transformation from the feed is exothermic, −1 when "
         + "endothermic; never declared", unit: "-" },
@@ -360,9 +360,9 @@ export const LANDSCAPE_LIMITS: readonly LessonLimit[] = [
     id: "not-a-calibration",
     title: "Calibration and measurement",
     body: "The slider demonstrates a mechanism: no |ΔT| of the chapter is fitted to data and no curve is a "
-      + "measurement.  The measured anchors for these chemistries in the corpus are the Larson and Dodge "
-      + "(1923) pins of nh3_equilibrium_map, at pressures where the ideal-gas kernel is adequate; the "
-      + "numbers of this chapter are the engine's and are pinned against the engine's own records.",
+      + "measurement.  The measured values for these chemistries are those of Larson and Dodge "
+      + "(1923) in the case nh3_equilibrium_map, at pressures where the ideal-gas kernel is adequate; the "
+      + "numbers of this chapter are the engine's own.",
   },
   {
     id: "the-survey-is-five-of-twenty-two",

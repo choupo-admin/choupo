@@ -85,7 +85,7 @@ export const OT_GROUPS: readonly OtGroupRow[] = [
   },
   {
     id: "simulation",
-    question: "Coexistence curve, Henry constant or {@adsorption-isotherm|adsorption isotherm} from a force field",
+    question: "Coexistence curve, Henry constant or adsorption isotherm from a force field",
     answer: "Monte Carlo with a force field, in the Gibbs ensemble or the grand-canonical one.",
   },
   {
@@ -204,7 +204,7 @@ export const OT_CARDS: readonly OtCard[] = [
       ],
       evidence: "ran on an ethanol structure written by RDKit (see the RDKit card) in 0.4 s: total free energy -11.3416 Eh, and a thermochemistry table at 298.15 K giving S = 269.3 J/(mol K).  One conformer was used.",
     },
-    meets: "The catalogue's third-law entropy of ethanol is 281.620 J/(mol K) (data/standards/components/ethanol.dat, `s_298`, a literature value awaiting its primary citation).  The two numbers differ by 12 J/(mol K).  That gap is the question of the thesis below.",
+    meets: "The catalogue's third-law entropy of ethanol is 281.620 J/(mol K) (data/standards/components/ethanol.dat, `s_298`, a literature value).  The two numbers differ by 12 J/(mol K).  That gap is the question of the possible study below.",
     thesis: "The accuracy of a 0.4 s entropy: xtb's S and Cp at 298 K for twenty catalogue molecules against the catalogue values, with the deviation separated into its causes (one conformer against a Boltzmann mixture, hindered rotors against harmonic ones, the method itself).  The result fixes when a fast estimate suffices for a record's `estimated` slot.",
   },
   // -- COSMO ------------------------------------------------------------------
@@ -315,7 +315,7 @@ export const OT_CARDS: readonly OtCard[] = [
       ],
       evidence: "ran with thermo 0.6.1; this is the example of the library's own UNIFAC documentation (n-hexane and 2-butanone, example P05.22a of Poling, Prausnitz and O'Connell), whose docstring gives [1.4276, 1.3647] and notes that the DDBST solution has [1.428, 1.365].",
     },
-    meets: "The same model as Choupo's `model UNIFAC;`.  Measured by hand on 2026-11-22 in a scratch case (n-hexane and 2-butanone, 333.15 K, x = 0.5, the catalogue's nHexane and methylEthylKetone records): Choupo gives 1.427602584 and 1.364654501, thermo prints 1.427602584 and 1.364654501, the same to ten digits.  The scratch case stays local and no golden pins those numbers.",
+    meets: "The same model as Choupo's `model UNIFAC;`.  Measured by hand on 2026-11-22 in a scratch case (n-hexane and 2-butanone, 333.15 K, x = 0.5, the catalogue's nHexane and methylEthylKetone records): Choupo gives 1.427602584 and 1.364654501, thermo prints 1.427602584 and 1.364654501, the same to ten digits.",
     thesis: "Cross-code verification beyond one point: Choupo's UNIFAC and UNIFAC (Dortmund) against thermo on the 32 gamma-infinity values of Table XI and on a sweep of the catalogue's mixtures and temperatures, with the largest difference and its cause reported.  Agreement at one point proves little; a disagreement goes to whichever project is wrong.",
   },
   {
@@ -361,7 +361,7 @@ export const OT_CARDS: readonly OtCard[] = [
       evidence: "no pasteable input was verified: Cassandra's inputs are several files (a control file, molecule files, a force field), and the documentation's own 'Cassandra Basics' and workshop materials are the place to start.  The install line is from its documentation page and was executed.",
     },
     meets: "A coexistence curve from a force field is a number a Choupo vapour-pressure record can be compared with, and the density at coexistence is the liquid density a Choupo unit asks the property kernel for.",
-    thesis: "Gibbs-ensemble vapour pressure and liquid density of a pure fluid (propane or ethanol) over a temperature range, set beside the catalogue's {@antoine-equation|Antoine} and density records and PC-SAFT's saturation line, to locate where a force field improves on a fitted correlation.",
+    thesis: "Gibbs-ensemble vapour pressure and liquid density of a pure fluid (propane or ethanol) over a temperature range, set beside the catalogue's Antoine and density records and PC-SAFT's saturation line, to locate where a force field improves on a fitted correlation.",
   },
   {
     id: "gomc",
