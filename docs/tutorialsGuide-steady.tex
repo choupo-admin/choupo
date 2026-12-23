@@ -29,6 +29,12 @@ Expected: liquid heats up $\approx$ +17 K (top 309 K, internal bulge \textasciit
 Design question ("how many stages for 90 \%?") is a DesignSpec on `\$stages`, NOT a mode of this unit --- the column has the stages it has; the recovery is what comes out.
 
 \end{tutnarrative}
+\tutreadme{A gas of 100 kmol/h, 10 \% ammonia in nitrogen, is washed with 150 kmol/h of water in a countercurrent column of six ideal stages at 1 atm. Both streams enter at 25 $^\circ$C. How much ammonia does the water take?}
+\tutreadme{The column recovers 67.7 \% of the ammonia. At constant temperature it would recover 97 \%.}
+\tutreadme{$\ast$ The liquid heats up. Each mole of ammonia that dissolves releases 34 kJ. The liquid leaves 17.2 K hotter than it entered. $\ast$ The temperature has a bulge. In reports/unitOperations/scrubber/profile.csv it reads 308.8 K at the top, 317.7 K on stages 4 and 5, and 315.4 K at the bottom, where the cold gas cools the liquid. $\ast$ Hot water is a poor solvent. Ammonia is less soluble when warm, so K rises on every stage and the absorption factor falls. Industrial ammonia absorbers are cooled. $\ast$ Nitrogen stays in the gas: its K is near 85 000.}
+\tutreadme{The isothermal estimate, by the Kremser equation with the values at the feed:}
+\tutreadme{K = H/P = 0.990 bar / 1.01325 bar = 0.977 A = L/(K V) = 150 / (0.977 $\times$ 100) = 1.535 recovery = (A\textasciicircum{}7 - A)/(A\textasciicircum{}7 - 1) = (20.1 - 1.5)/(20.1 - 1) = 0.97}
+\tutreadme{The run prints K = 0.9771 and A = 1.535. The gap between 0.97 and 0.677 is the heat of absorption.}
 \begin{tutgolden}
 \goldrow{stream}{cleanGas}{F}{0.0258980030548}
 \goldrow{stream}{gasFeed}{F}{0.0277777777778}
@@ -211,6 +217,12 @@ Thermo: predictive UNIFAC for both liquid phases (water / ethanol / benzene grou
 KPIs to watch: recovery\_ethanol (fraction of ethanol leaving in the extract), distribution\_ethanol (z\_E / z\_R), F\_extract / F\_raffinate, massClosure (must be \textasciitilde{}0).
 
 \end{tutnarrative}
+\tutreadme{Water with 20 \% (mol) ethanol, 100 kmol/h, is washed with 120 kmol/h of benzene in a countercurrent cascade of five ideal stages at 25 $^\circ$C. Benzene and water hardly mix, and the ethanol is shared between them. How much ethanol goes into the benzene?}
+\tutreadme{$\ast$ Ethanol prefers the water. Between the two products the ratio of ethanol fractions is 0.555. Benzene is a poor solvent for it. $\ast$ The two liquids stay apart. Only 1.0 \% of the water leaves with the benzene, and 0.24 \% of the benzene with the water. $\ast$ The extraction factor is the ceiling. The log gives E = 0.524, the ability of the solvent to carry the solute compared with that of the water. When E is below 1 the recovery cannot exceed about E, whatever the number of stages.}
+\tutreadme{The ethanol balance and the ratio, from the stream table (kmol/h):}
+\tutreadme{ethanol in extract = 0.4420 $\times$ 20 = 8.84 ethanol in raffinate = 20 - 8.84 = 11.16 fractions = 8.84/129.35 = 0.0683 and 11.16/90.65 = 0.1231 ratio = 0.0683 / 0.1231 = 0.555}
+\tutreadme{The run prints 0.5552, with 129.35 kmol/h of extract and 90.65 kmol/h of raffinate.}
+\tutreadme{With stages changed to 10 nothing moves: the recovery stays at 44.2 \%. With the benzene doubled to 240 kmol/h (0/solvent) it rises to 87.7 \%. A cascade that is pinched at one end needs more solvent, or a better one, not more stages.}
 \begin{tutgolden}
 \goldrow{stream}{extract}{F}{0.0359317152957}
 \goldrow{stream}{feed}{F}{0.0277777777778}
@@ -2082,6 +2094,12 @@ Pedagogical point: on an ideal system both methods give the SAME answer --- this
 Expected (identical to column01): T\_top $\approx$ 354.2 K, T\_bottom $\approx$ 382.9 K, x\_D(benzene) $\approx$ 0.981, x\_B(toluene) $\approx$ 0.981.
 
 \end{tutnarrative}
+\tutreadme{A mixture of 50 kmol/h of benzene and 50 kmol/h of toluene, near its boiling point, enters stage 8 of a column with 15 ideal stages at 1 atm. The reflux ratio is 2 and half of the feed leaves at the top. How pure are the two products, and what does the separation cost in heat?}
+\tutreadme{Each product is 98.1 \% pure. The reboiler needs 1325 kW and the condenser removes 1304 kW.}
+\tutreadme{$\ast$ The profile tells which stages work. The table in the log goes from 354.2 K at the top to 382.9 K at the reboiler. Temperature and composition move together: at fixed pressure a boiling binary has one temperature per composition. $\ast$ The heat goes in at the bottom and out at the top. The two duties are almost equal: the separation uses the heat by letting it fall from 383 K to 354 K, not by consuming it. $\ast$ Five iterations. All the balances and equilibria of the 15 stages form one system, solved by Newton's method. The log prints the count and the residual.}
+\tutreadme{The operating line of the upper section is a balance between a stage and the top:}
+\tutreadme{y2 = R/(R+1) x1 + xD/(R+1) = (2/3) $\times$ 0.9529 + 0.9813/3 = 0.9624}
+\tutreadme{The log prints 0.9623 as the benzene fraction of the vapor of stage 2. With the feed at its bubble point the boilup is (R + 1) D = 3 $\times$ 50 = 150 kmol/h; the run prints 150.1 kmol/h, because the feed enters 0.3 K below boiling.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0138888888889}
 \goldrow{stream}{distillate}{F}{0.0138888888889}
@@ -2794,6 +2812,12 @@ WHAT THE EFFICIENCY BUYS, read off that table: the major components move by less
 That shape is worth more than a single number. At 74 trays and R = 11.4 this column is far past the point where separating power limits the major components; extra power goes almost entirely into the impurity that is left, which is exactly where a plant's money is. A student who expects a 19 \% efficiency bonus to show up as a 19 \% anything will not find it, and finding out why is the lesson.
 
 \end{tutnarrative}
+\tutreadme{An industrial column of 74 trays separates i-butane from n-butane at 6.59 bar. It takes 26 234 kg/h of feed and gives 8115 kg/h of distillate at a reflux ratio of 11.44. The feed, the flows, the pressure and the tray efficiency (119 \%) are those published for the plant by Klemola and Ilme (1996). Which product compositions and which reboiler duty does the model give?}
+\tutreadme{The distillate has 92.4 \% (mol) i-butane and the bottoms 98.2 \% n-butane. The plant measured 91.9 \% and 98.0 \%.}
+\tutreadme{$\ast$ Close boiling points need many trays. The vapor pressures of the two butanes differ by a factor of 1.4, and the whole column spans only 15 K, from 319.8 K at the top to 335.1 K in the reboiler. $\ast$ Reflux is the cost. Eleven parts of liquid return for each part of product. The reboiler needs 10.13 MW; the plant reports 10.24 MW. $\ast$ An efficiency above 100 \% is possible. On a wide tray the liquid enters rich and leaves lean, so the vapor meets better liquid than the one that leaves. Here 1.191 is a measured input, not a result.}
+\tutreadme{The bottoms follow from the balance on n-butane, once the top is known to keep nearly none of it. In kmol/h:}
+\tutreadme{bottoms flow = 452.71 - 142.02 = 310.69 n-butane in feed = 305.26, in distillate = 142.02 $\times$ 0.00012 = 0.02 fraction = (305.26 - 0.02) / 310.69 = 0.982}
+\tutreadme{With murphreeEfficiency changed to 1.0 the distillate falls only from 92.4 \% to 92.3 \%: this column has trays to spare. With refluxRatio changed to 9.0 the duty falls to 8.08 MW and the distillate to 91.3 \%.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0863020558333}
 \goldrow{stream}{distillate}{F}{0.0394509877778}
@@ -4689,6 +4713,12 @@ INPUTS: as packing01\_schulz\_0p10bar (its header lists which are measured, esti
 THE SWEEP moves the boil-up F-factor exactly as packing01\_schulz\_0p10bar does. The KPI rows of `expected` are those of the sweep point the driver publishes, the converged point nearest the middle of the range: fFactor 1.6 (the declared 1.5 is what the case runs without its outerDict).
 
 \end{tutnarrative}
+\tutreadme{A column of 1.22 m with 2.2 m of gauze packing separates p-xylene from o-xylene at total reflux and 0.10 bar. In place of stages, the model follows the vapor and the liquid along 100 slices of the bed and computes how fast each component crosses the interface. How many ideal stages is the bed worth, and how does that change with the load?}
+\tutreadme{At a vapor load (F-factor) of 1.6 the bed is worth 13.7 stages: one per 0.161 m of packing.}
+\tutreadme{$\ast$ Load costs separation. In sweep\_fFactor.csv the height per stage (HETP) grows from 0.098 m at F = 0.4 to 0.221 m at F = 3.0: a faster vapor has less time in the bed. $\ast$ Load costs pressure. Over the same range the pressure drop goes from 0.13 to 5.7 mbar/m. Under vacuum that also moves the boiling points. $\ast$ The vapor holds the resistance. The liquid film carries 19 \% of it on average; the rest is in the vapor. $\ast$ Two temperatures at one height. Vapor and interface differ by up to 0.40 K. An equilibrium stage has a single temperature.}
+\tutreadme{At total reflux the Fenske equation counts the stages between the two ends of the bed. With 85.54 \% p-xylene at the top, 23.64 \% below the bed and a mean volatility $\alpha$ = 1.2412:}
+\tutreadme{N = ln[(0.8554/0.1446) / (0.2364/0.7636)] / ln 1.2412 = ln(19.11) / 0.2161 = 13.65 HETP = 2.2 m / 13.65 = 0.161 m}
+\tutreadme{With height changed to 1.1 m the bed is worth 7.0 stages, about half, and the top holds 58.4 \% p-xylene. The height per stage barely moves (0.157 m): it belongs to the packing and the load, not to the height of the bed.}
 \begin{tutgolden}
 \goldrow{kpi}{column}{HETP}{0.161116315383}
 \goldrow{kpi}{column}{HETP\_halfSegments}{0.161103777931}
@@ -5596,6 +5626,12 @@ THE FIRST LAW, on the package's own formation surface: each dryer publishes ener
 HYPOTHESES (announced on every run): the solid sits at the LOCAL wet bulb in both periods -- it leaves at \textasciitilde{}316 K, while a real solid warms toward the air in the falling period (not modelled); Lewis = 1; one k\_Y over the whole area; no axial mixing; no re-wetting; adiabatic; bound moisture priced as liquid water. X\_c, k\_Y and the curve are HYPOTHETICAL teaching values, not measured on this sugar.
 
 \end{tutnarrative}
+\tutreadme{Wet sugar (0.20 kg of water per kg of dry solid, 3423 kg/h of dry sugar) and hot air at 420 K are divided into two equal halves. Each half goes through the same dryer, with 300 m$^2$ of contact. In one the air flows with the solid (co-current), in the other against it (counter-current). Which one dries further?}
+\tutreadme{The counter-current dryer leaves 0.0047 kg/kg, the co-current one 0.0232 kg/kg: five times more water.}
+\tutreadme{$\ast$ The end of the dryer decides. Co-current, the driest sugar meets used air, cool and humid. Counter-current, it meets the fresh air, where the equilibrium moisture is lowest (0.0012 kg/kg). $\ast$ Most of the area removes little water. The co-current dryer passes the critical moisture (0.12 kg/kg) after 6.3 \% of its area. All the rest is the falling period. $\ast$ The air pays for the evaporation. It cools from 420 K to 360 K or 354 K; the drier product goes with the colder exhaust.}
+\tutreadme{What the solid loses, the air gains. For the co-current dryer, with 0.4754 kg/s of dry sugar and 3.1533 kg/s of dry air (both in the log):}
+\tutreadme{from the solid 0.4754 $\times$ (0.20000 - 0.02318) = 0.0841 kg/s into the air 3.1533 $\times$ (0.03936 - 0.01270) = 0.0841 kg/s}
+\tutreadme{With area changed to 600 m$^2$ in both dryers, the co-current one only improves to 0.0206 kg/kg while the counter-current one reaches 0.0021. More area does not replace a better arrangement.}
 \begin{tutgolden}
 \goldrow{stream}{airCo}{F}{0.111111111115}
 \goldrow{stream}{airCo}{T}{420}
@@ -5877,6 +5913,12 @@ dryingAir: 50 kmol/h of hot air (real air (N2/O2/Ar)) at 200 $^\circ$C, 1 bar. D
 The dryer atomises the feed with a 0.1 m disc spinning at 20 000 rpm.
 
 \end{tutnarrative}
+\tutreadme{A solution with 40 \% sugar (100 kg/h, 25 $^\circ$C) is thrown from a disc turning at 20 000 rpm into a chamber 5 m high, with 50 kmol/h of dry air at 200 $^\circ$C. How large are the drops, how long do they take to dry, and how wet is the powder?}
+\tutreadme{The powder leaves with 1.52 \% moisture, on a wet basis. The drops (74 $\mu$m) lose their free water in 0.12 s and stay 6.5 s in the chamber.}
+\tutreadme{$\ast$ Small drops are fast. At this size the heat-transfer coefficient is near 1000 W/(m$^2$ K), because the film around a drop is as thin as the drop. The log prints it with its dimensionless numbers. $\ast$ Hot air, cool drop. While the surface is wet the drop stays at 318 K (45 $^\circ$C) in air that enters at 200 $^\circ$C. This is why sensitive products can be spray dried. $\ast$ The exhaust air sets the end point. With so much time available, the powder reaches equilibrium with the outlet air, 0.0154 kg/kg. A taller chamber would not dry it more.}
+\tutreadme{The water evaporated is a balance on the 40.0 kg/h of dry sugar:}
+\tutreadme{in with the feed 1.500 kg/kg out with the powder 0.0154 kg/kg evaporated 40.0 $\times$ (1.500 - 0.0154) / 3600 = 0.0165 kg/s}
+\tutreadme{With wheelSpeed changed to 10 000 rpm the median particle grows from 39 to 59 $\mu$m and the first drying period doubles, to 0.25 s; the moisture does not change. With the air reduced to 40 kmol/h the exhaust is cooler and more humid, and the powder leaves with 3.4 \% moisture: the air matters more than the disc.}
 \begin{tutgolden}
 \goldrow{stream}{dryingAir}{F}{0.0138888888889}
 \goldrow{stream}{exhaustAir}{F}{0.0148045297784}
@@ -8962,6 +9004,12 @@ This case is ALSO the witness that catches a curation error the pure witnesses c
 A model boundary note: the two units run DIFFERENT thermo worlds on the same global component set (the general heterogeneous-solver contract); each stream leaves in its own unit's world.
 
 \end{tutnarrative}
+\tutreadme{The same feed, 30 kmol/h of ethanol and 70 kmol/h of water at 85 $^\circ$C and 1 atm, is flashed twice. Once with PC-SAFT, an equation of state that knows only the two pure substances; once with NRTL, whose constants were fitted to ethanol-water data. Do they give the same vapor?}
+\tutreadme{They do not. PC-SAFT vaporizes 64.9 \% of the feed and NRTL 44.6 \%.}
+\tutreadme{$\ast$ Water is predicted well. Its K-value (vapor over liquid fraction) is 0.581 with one model and 0.598 with the other. $\ast$ Ethanol is not. Its K-value is 11.5 against 3.33. The prediction makes ethanol too eager to leave a liquid rich in water. $\ast$ Both models know about hydrogen bonds. PC-SAFT carries an association term, with two bonding sites on each molecule. The strength of the bond between ethanol and water is guessed from the pure substances, and there the error enters. $\ast$ The calculation costs time. Two flashes and a diagram take minutes with this equation of state, seconds with NRTL.}
+\tutreadme{The flash balance (Rachford-Rice) must give fractions that add up to 1. With the NRTL values, V/F = 0.4460:}
+\tutreadme{x(ethanol) = 0.30 / [1 + 0.4460 (3.328 - 1)] = 0.147 x(water) = 0.70 / [1 + 0.4460 (0.5983 - 1)] = 0.853 sum = 1.000}
+\tutreadme{The stream table prints 0.147 for ethanol in liqNRTL; the vapor has 3.328 $\times$ 0.147 = 0.490.}
 \begin{tutgolden}
 \goldrow{stream}{feedA}{F}{0.0277777777778}
 \goldrow{stream}{feedB}{F}{0.0277777777778}
@@ -11659,6 +11707,12 @@ Element order in every atoms( ) list is the order of `elements` below: ( C H N O
 Water-gas shift reactor at 800 K, 1 bar. CO + water <$\to$ CO2 + H2 Equimolar feed. The Gibbs-minimisation reactor gives CO conversion \textasciitilde{} 67 \% (CO 0.50 $\to$ 0.164 mole fraction at equilibrium; CO2 = H2 = 0.336), consistent with the independent K(800 K) calculation in Smith, Van Ness, Abbott (Table 13.4).
 
 \end{tutnarrative}
+\tutreadme{A gas with 0.5 kmol/h of CO and 0.5 kmol/h of steam is held at 800 K and 1 bar until nothing changes any more. Only the species that may exist (CO, H2O, CO2, H2) and their atoms are declared; no reaction is. What comes out?}
+\tutreadme{The outlet has 33.6 \% each of CO2 and H2 and 16.4 \% each of CO and H2O: 67 \% of the CO was converted.}
+\tutreadme{$\ast$ The reaction appears by itself. The reactor looks for the composition of lowest Gibbs energy that keeps the atoms of C, H and O. CO and H2O fall together, CO2 and H2 rise together: that is the water-gas shift. $\ast$ Three numbers describe the equilibrium. The result holds one potential per element (lambda\_C, lambda\_H, lambda\_O). The chemical potential of each species is the sum of the potentials of its atoms. $\ast$ The balance is kept to the last digit. One mole of gas enters and one leaves, because this reaction does not change the number of moles. $\ast$ Heat must be removed: 3.44 kW, since the shift is exothermic.}
+\tutreadme{The equilibrium constant from the outlet composition must equal the one from the free energies of formation. At 800 K, $\Delta$G = -9.530 kJ/mol:}
+\tutreadme{from $\Delta$G K = exp(9530 / (8.3145 $\times$ 800)) = 4.19 from the outlet K = (0.3359 $\times$ 0.3359) / (0.1641 $\times$ 0.1641) = 4.19}
+\tutreadme{With T changed to 600 K the CO left falls from 16.4 \% to 7.9 \%; at 1100 K it rises to 25.1 \%. An exothermic reaction goes further when cold. With P changed to 10 bar nothing moves, because the number of moles is the same on both sides. With the steam doubled, 85 \% of the CO is converted.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.000277777777778}
 \goldrow{stream}{products}{F}{0.000277777777778}
@@ -12031,6 +12085,12 @@ the high-pressure equilibrium done RIGHT
 N2 + 3 H2 <$\to$ 2 NH3 at 700 K and 200 bar, a stoichiometric feed. The Gibbs reactor minimises the REAL-gas Gibbs energy: it pulls the fugacity coefficients from the package EoS (SRK here) and adds ln(phi\_i) to each species' chemical potential. At 200 bar this MATTERS -- the fugacity ratio Kphi = phi\_NH3\textasciicircum{}2/(phi\_N2 phi\_H2\textasciicircum{}3) \textasciitilde{} 0.75 shifts the equilibrium toward NH3 (the fewer-moles side): 30.0 \% (ideal) $\to$ 32.4 \% (SRK), toward the measured \textasciitilde{}35-40 \%. Set the package EoS to idealGas and NH3 falls back to 30.0 \%. (A cornerstone of the classic ammonia synthesis loop: the reactor is only quantitative at pressure once fugacity is in.)
 
 \end{tutnarrative}
+\tutreadme{Nitrogen and hydrogen in the proportion 1 to 3 are brought to equilibrium with ammonia at 700 K and 200 bar. The gas follows the Soave-Redlich-Kwong equation of state, so each species enters with its fugacity and not with its partial pressure. How much ammonia forms?}
+\tutreadme{The outlet has 32.4 \% ammonia. An ideal gas would give 30.0 \%.}
+\tutreadme{$\ast$ The gas shrinks. One kmol/h enters and 0.755 kmol/h leaves: four molecules become two. This is why pressure helps. $\ast$ Fugacity helps too. At 200 bar ammonia attracts itself and "feels" less than its partial pressure, while hydrogen feels more. Equilibrium moves to the side of ammonia. $\ast$ Heat comes out: 3.68 kW. The reactor of a real plant spends much of its design on removing it.}
+\tutreadme{The atoms fix the composition once the outlet flow is known. For 1 kmol/h of feed, each kmol of ammonia formed reduces the total by one kmol:}
+\tutreadme{ammonia = 1 - 0.7554 = 0.2446 kmol/h y(NH3) = 0.2446 / 0.7554 = 0.324 y(N2) = (0.25 - 0.2446/2) / 0.7554 = 0.169}
+\tutreadme{With SRK changed to idealGas in constant/thermoPhysPropDict the ammonia falls to 30.0 \%. With the pressure at 100 bar it is 20.6 \%, and at 10 bar only 2.9 \%. With the temperature at 600 K it rises to 60.3 \%; a real reactor stays hotter because the catalyst needs it.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.000277777777778}
 \goldrow{stream}{products}{F}{0.000209823048593}
@@ -12401,6 +12461,12 @@ Method hypotheses (each announced at run time): Lewis = 1; the water loss is neg
 What to look at in the output: T\_water\_out against the wet-bulb floor (T\_wb \textasciitilde{} 293 K): the approach is the tower's real currency -- a tower can never cool BELOW T\_wb. merkelNumber\_chebyshev4 beside the converged integral: the CTI four-point hand method against Simpson on 200 intervals. The gap is the price of the hand method, visible, not hidden. evaporation\_kg\_s = makeup\_kg\_s: the water the cooling COSTS. A tower cools \textasciitilde{}1 \% of L per \textasciitilde{}7 K of range by evaporating it.
 
 \end{tutnarrative}
+\tutreadme{Water at 45 $^\circ$C (1802 kg/h) returns from a condenser and falls through a packing against air at 25 $^\circ$C with 0.0129 kg of water per kg of dry gas. The size of the packing is given by its Merkel number, 1.5. At what temperature does the water leave, and how much of it is lost?}
+\tutreadme{The water leaves at 300.9 K (27.7 $^\circ$C), and 2.4 \% of it evaporates.}
+\tutreadme{$\ast$ The floor is the wet bulb. The air could cool the water at most to its wet-bulb temperature, 293.0 K. The water stops 7.8 K above; that distance, the approach, is what a larger tower buys. $\ast$ Evaporation does the cooling. The air only warms from 25 to 34.5 $^\circ$C, but its water content almost triples, from 0.0129 to 0.0368 kg/kg. $\ast$ Four points are enough. The Merkel number is an integral over the driving force. The four-point hand method (Chebyshev) gives 1.5000, the same as the fine integration.}
+\tutreadme{Two balances with the values of the result block (0.5004 kg/s of water, 0.5058 kg/s of dry gas):}
+\tutreadme{heat 0.5004 $\times$ 4.18 $\times$ (318.15 - 300.87) = 36.1 kW evaporation 0.5058 $\times$ (0.03677 - 0.01286) = 0.0121 kg/s}
+\tutreadme{With merkelNumber changed to 3.0, twice the packing, the water leaves at 297.5 K: the approach only falls from 7.8 to 4.5 K. With 2.0 kmol/h of water in the air instead of 1.3, a humid day, the wet bulb rises to 297.6 K and the water leaves at 303.1 K.}
 \begin{tutgolden}
 \goldrow{stream}{air}{F}{0.0184166666667}
 \goldrow{stream}{coolWater}{F}{0.0271066170923}
@@ -13034,6 +13100,12 @@ the CONDENSER condenses the overhead on the outside of horizontal tubes, cooling
 NOTHING ABOUT THE PROCESS SIDE IS TYPED. The temperatures are the column's own (the top tray's dew point and the distillate's bubble point; the bottoms' bubble point), and every property a film needs -- density, viscosity, conductivity, heat capacity, surface tension, latent heat -- comes from constant/thermoPhysPropDict. That is why this case's package declares LIQUID transport models where column09's declares only a surface tension: delete one and the exchanger it prices refuses by name.
 
 \end{tutnarrative}
+\tutreadme{The condenser of a benzene-toluene column must remove 1312 kW with cooling water inside its tubes. A calculation gives an area; a purchase needs a margin for the uncertainty and a size from a list. The case declares a margin of 10 \% and a stock of four tube lengths and seven shell diameters. Which exchanger is bought?}
+\tutreadme{The calculated area is 42.3 m$^2$. The one bought has 46.7 m$^2$: 128 tubes of 6.096 m in a shell of 0.35 m.}
+\tutreadme{$\ast$ Three areas on one sheet. design/column17/condenser lists the calculated, the required (with margin) and the bought area. The cost uses the last one. $\ast$ The margin has a reason. The film of condensing vapor is known to about 10 \%, and it is the main resistance: 1011 W/(m$^2$ K) outside against 11 470 inside. $\ast$ Stock changes the shape. The calculation used tubes of 4.877 m. With the four lengths on the list, the longest gives the smallest installed area. $\ast$ The shell is rounded up. The bundle needs 0.334 m; the next size on the list is 0.35 m.}
+\tutreadme{required 1.10 $\times$ 42.27 = 46.5 m2 bought 128 tubes $\times$ $\pi$ $\times$ 0.01905 $\times$ 6.096 = 46.7 m2}
+\tutreadme{With the margin area changed to 0.25 the choice becomes 146 tubes, 53.3 m$^2$ and a shell of 0.40 m. With the margin at 0 it is 112 tubes and 40.9 m$^2$, in the same 0.35 m shell as with 10 \%.}
+\tutreadme{First case of bought equipment; line01\_pumped\_drum follows (a pipe diameter chosen from a list). Read by the EduTools chapter "From the calculated to the bought". The stock list is an assumption of this case and not a supplier's catalogue. The overhead is a mixture with about 95 \% benzene, and the extra resistance of a mixed vapor is not counted.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0138888888889}
 \goldrow{stream}{bottoms}{T}{381.514100302}
@@ -13576,6 +13648,12 @@ WHAT THE VALVE PUBLISHES. Besides T\_out and vf, the valve's volumetric flow on 
 Package: the plant's own (Henry for the dissolved gases in ammonia, SRK for the vapour), copied with its case-local Ar-NH3 pair.
 
 \end{tutnarrative}
+\tutreadme{Liquid ammonia (2940 kmol/h, 253 K) leaves a separator at 140 bar with some hydrogen and nitrogen dissolved in it. Two valves in series bring it to 20 bar and then to 1 atm, each followed by a drum that separates the gas. A third valve takes a purge gas from 140 to 2 bar. What comes out of each valve?}
+\tutreadme{After the second valve 5.8 \% of the flow is vapor, the temperature has fallen to 239.2 K and the stream takes 44 times its earlier volume.}
+\tutreadme{$\ast$ Two different kinds of gas. The first valve releases only 0.43 \%, mostly dissolved hydrogen and nitrogen. At the second the pressure falls below the vapor pressure of ammonia, and the ammonia itself boils. $\ast$ Boiling cools the liquid. The second valve takes in no heat, so the heat of vaporization comes out of the liquid: -16.5 K. $\ast$ The first valve warms it. By 2.5 K: a compressed liquid that gives up pressure without doing work heats up a little. $\ast$ Volume is the design problem. The pipe after the second valve carries 0.93 m$^3$/s; the pipe before it, 0.021 m$^3$/s.}
+\tutreadme{The volume after the second valve is that of the vapor plus that of the liquid. With 5.765 \% of the mass as vapor and the densities 0.8771 and 682.4 kg/m$^3$:}
+\tutreadme{volume 0.05765 / 0.8771 + 0.94235 / 682.4 = 0.0671 m3/kg density 1 / 0.0671 = 14.9 kg/m3 ratio 662.8 (before) / 14.9 = 44.5}
+\tutreadme{With the pressure between the two valves changed from 20 to 5 bar, the first valve releases 0.77 \% and the second 5.4 \%; the volume ratio of the last valve falls to 41.5. The final temperature barely moves (239.4 K), because at 1 atm the ammonia boils where it must.}
 \begin{tutgolden}
 \goldrow{stream}{FlashGas}{F}{0.0470384833966}
 \goldrow{stream}{FlashGas}{T}{239.210365895}
@@ -13612,6 +13690,12 @@ feed (5 bar liquid, 2000 kmol/h) $\to$ [P1 pipe] D, L, roughness, dz, fittings $
 Friction factor: Churchill (default) --- one explicit expression for every Re, continuous from laminar to turbulent. Through the transition band (2300 <= Re < 4000) its value is an interpolation, not a prediction: the regime there is not determined by Re, and a pipe in the band is announced in the caveat block. Re \textasciitilde{} 1.5e5 here, so the flow is turbulent and all three $\Delta$P terms (friction, fittings, elevation) matter.
 
 \end{tutnarrative}
+\tutreadme{Water at 27 $^\circ$C and 5 bar flows at 2000 kmol/h (36 t/h) through 50 m of steel pipe of 0.1 m, with two elbows, an open globe valve and a rise of 2 m. At what pressure does it arrive?}
+\tutreadme{$\ast$ The rise takes half. Of the 0.370 bar, 0.195 is height, 0.096 is fittings and 0.079 is friction along 50 m of wall. $\ast$ One valve is worth more than the pipe. The globe valve has a loss coefficient of 10, against 1.8 for the two elbows and 9.6 for the whole straight pipe. $\ast$ The flow is turbulent. The Reynolds number is 149$\times$10\textasciicircum{}3 and the friction factor 0.0193. $\ast$ Pressure is a result. The case gives the pipe and the flow; the outlet pressure follows.}
+\tutreadme{With a density of 996.7 kg/m$^3$ and a velocity of 1.278 m/s, the kinetic term (half the density times the velocity squared) is 814.6 Pa.}
+\tutreadme{friction 0.01929 $\times$ (50/0.1) $\times$ 814.6 = 7.86 kPa fittings (2 $\times$ 0.9 + 10) $\times$ 814.6 = 9.61 kPa height 996.7 $\times$ 9.807 $\times$ 2 = 19.55 kPa total = 37.02 kPa}
+\tutreadme{With the flow doubled to 4000 kmol/h the friction goes from 7.9 to 29.5 kPa, a little less than four times, while the height term stays. With D changed to 0.08 m the friction triples, to 24.2 kPa. With the globe valve replaced by an open gate valve (K = 0.2) the whole line takes 29.0 kPa.}
+\tutreadme{First case of pipe flow; pipe09\_isothermal\_gas\_line follows (a gas, and choking). Read by the EduTools chapters "Flow of a fluid in a line", "What makes a model useful?" and "Orders of magnitude". The friction factor is Churchill's correlation, and no measured line is compared.}
 \begin{tutgolden}
 \goldrow{stream}{downstream}{F}{0.555555555556}
 \goldrow{stream}{feed}{F}{0.555555555556}
@@ -13974,6 +14058,12 @@ pump: dP \textasciitilde{} 1300 / (F 1.807e-5) \textasciitilde{} 7.19e4 / F Pa s
 The sweep straddles that crossing (0.4..1.6 kmol/s); each point is a complete converged pass, and the curves are read off the pump's and the pipe's own published KPIs -- nothing is fitted or interpolated here.
 
 \end{tutnarrative}
+\tutreadme{A pump with 2 kW at the shaft and an efficiency of 0.65 pushes water at 25 $^\circ$C through 50 m of 0.1 m pipe, with fittings and a rise of 2 m. The flow is swept from 0.4 to 1.6 kmol/s. At which flow does the pump give exactly the pressure that the line asks for?}
+\tutreadme{The two curves cross near 0.984 kmol/s, about 64 m$^3$/h, at 0.73 bar.}
+\tutreadme{$\ast$ The pump offers less as the flow grows. In sweep\_pumpSystem.csv the column pump01.dP falls from 1.80 to 0.45 bar. The power is fixed, so more flow means less pressure for each cubic metre. $\ast$ The line asks for more. The column P1.deltaP grows from 0.29 to 1.59 bar. It has a constant part, the 2 m of height, and a part that grows with nearly the square of the flow. $\ast$ The crossing is where the system settles. At a smaller flow the pump has pressure to spare and the flow grows; at a larger one it falls short. $\ast$ The CSV does not pick the point. The difference of the two columns changes sign between 0.9 and 1.0 kmol/s; a straight line between them gives 0.984.}
+\tutreadme{At 1 kmol/s the volume flow of water is 1000 mol/s $\times$ 1.8067$\times$10\textasciicircum{}-5 m$^3$/mol = 0.018067 m$^3$/s.}
+\tutreadme{pump 0.65 $\times$ 2000 W / 0.018067 m3/s = 71 950 Pa line 24.15 + 31.13 + 19.56 kPa = 74 840 Pa}
+\tutreadme{The run prints 71.96 kPa for the pump and 74.84 kPa for the line: 1 kmol/s is slightly too much flow.}
 \begin{tutgolden}
 \goldrow{stream}{delivered}{F}{1}
 \goldrow{stream}{feed}{F}{1}
@@ -14017,6 +14107,12 @@ Mass transfer: k\_film = 5e-5 m/s (typical spacer-enhanced value; a Schock-Mique
 Result (the run; the golden `expected` pins these three): water recovery = 15.6 \% (single pass) observed NaCl rej. = 99.78 \% average water flux = 1.285e-5 m/s = 46.3 LMH feed $\Delta$P = 2 bar (set linearly via dP\_feed\_total) Check by hand: 15.6 \% of \textasciitilde{}10 m$^3$/h is \textasciitilde{}1.56 m$^3$/h of permeate, through 35 m$^2$ = \textasciitilde{}45 LMH, consistent with the 46.3 LMH the run reports.
 
 \end{tutnarrative}
+\tutreadme{Salt water (10.6 t/h with 3.3 \% NaCl, 25 $^\circ$C) enters a spiral-wound element with 35 m$^2$ of reverse-osmosis membrane at 55 bar. The permeate leaves at 1 bar. How much fresh water comes through, and how much salt with it?}
+\tutreadme{The element turns 15.6 \% of the feed into permeate and holds back 99.78 \% of the salt.}
+\tutreadme{$\ast$ Most of the pressure fights the osmosis. The salt water has an osmotic pressure near 28.5 bar. Of the 54 bar across the membrane only about 15 bar pushes water at the inlet. $\ast$ The flux falls along the element. In the table of the log it goes from 1.53$\times$10\textasciicircum{}-5 to 1.05$\times$10\textasciicircum{}-5 m/s in one metre: the water that remains is saltier (0.576 to 0.681 kmol/m$^3$) and has lost 2 bar. $\ast$ Salt piles up at the wall. The water carries salt to the membrane faster than it can diffuse back. On average the wall is 29 \% more concentrated than the bulk.}
+\tutreadme{The flux at the inlet, with the water permeability 1.0$\times$10\textasciicircum{}-6 m/(s bar) of the membrane record:}
+\tutreadme{osmotic pressure 2 $\times$ 575.5 mol/m3 $\times$ 8.3145 $\times$ 298.15 = 28.5 bar at the wall 28.5 $\times$ exp(1.531$\times$10\textasciicircum{}-5 / 5$\times$10\textasciicircum{}-5) = 38.7 bar net pressure 55 - 1 - 38.7 = 15.3 bar flux 1.0$\times$10\textasciicircum{}-6 $\times$ 15.3 = 1.53$\times$10\textasciicircum{}-5 m/s}
+\tutreadme{The first row of the table prints 1.531$\times$10\textasciicircum{}-5 m/s. Along the element the average is 1.285$\times$10\textasciicircum{}-5 m/s, which over 35 m$^2$ is 15.6 \% of the 2.886$\times$10\textasciicircum{}-3 m$^3$/s fed.}
 \begin{tutgolden}
 \goldrow{kpi}{ROunit}{R\_obs\_NaCl}{0.99780925276}
 \goldrow{kpi}{ROunit}{water\_recovery}{0.155813985178}
@@ -15764,6 +15860,12 @@ GOLDEN-CHECKED regression: the SQP now converges to a CERTIFIED KKT optimum (||g
 Two design variables, written through \$references so the SQP can drive them and the trace shows their canonical-SI values.
 
 \end{tutnarrative}
+\tutreadme{A brackish groundwater (12.6 t/h, about 1.4 g/L of salts) goes through reverse-osmosis elements in series. The more water is recovered, the more concentrated the rest, until calcite deposits on the membrane. The optimizer may choose the feed pressure (10 to 30 bar) and the number of elements (3 to 9). What is the largest recovery without scale?}
+\tutreadme{$\ast$ The limit is calcite. At the optimum the saturation index of calcite at the membrane is 0, and that of gypsum -0.96. In optimization\_history.csv the first point, at 14 bar, recovers 52 \% but breaks the limit. $\ast$ Low pressure wins. The pressure stops at its lower bound. A gentle flux carries less salt to the wall, so for the same scaling limit more elements at low pressure recover more than few at high pressure. $\ast$ A price for the limit. The log prints the multiplier of the calcite constraint, 1.18: allowing 0.01 more in the saturation index would give about 1.2 points more of recovery. $\ast$ 6.1 elements cannot be bought. The number is treated as continuous to find the trend; a real design would take 6.}
+\tutreadme{The membrane holds back nearly all the calcium, so it concentrates as the water leaves:}
+\tutreadme{calcium in the feed 0.02641 kmol/h / 12.64 m3/h = 2.09 mol/m3 concentration factor 1 / (1 - 0.3975) = 1.66 in the retentate 2.09 $\times$ 1.66 = 3.47 mol/m3}
+\tutreadme{With the pH in the scaling block changed from 7.0 to 6.8, the recovery rises to 59 \% and the limit becomes the nine elements: this is why plants add acid. At pH 7.5 no design in the range avoids scale, and the log says that the optimum was not reached.}
+\tutreadme{First case of optimization; optim16\_sqp\_dfp\_vs\_bfgs follows with another update formula. Read by the EduTools chapters "Quasi-Newton methods: DFP and BFGS" and "Optimisation of a flowsheet". The optimum belongs to this model; the size of the elements is an estimate, and no measured plant is compared.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.194444444431}
 \goldrow{stream}{permeate}{F}{0.0773377228016}
@@ -15876,6 +15978,12 @@ So this case still demonstrates constrained SQP, shadow prices and a KKT certifi
 sensitivity01\_column\_reflux -- the column01 benzene/toluene column (classical Raoult textbook problem, no azeotrope), reused UNCHANGED as the inner problem of a sensitivity sweep: system/outerDict varies units[0].operation.refluxRatio over R = 1.5 .. 5.0 (10 points) and reads T\_top, T\_bottom, x\_D\_LK, x\_B\_HK and V\_strip (the reboiler-duty proxy) -- the classic purity-vs-energy trade-off, one CSV row per R.
 
 \end{tutnarrative}
+\tutreadme{A column must split 100 kmol/h of an equal mixture of benzene and toluene so that the distillate has at least 98 \% benzene. The number of stages may be 8 to 14 and the reflux ratio 1.5 to 6. Which choice needs the least vapor from the reboiler?}
+\tutreadme{14 stages, the most allowed, with a reflux ratio of 2.90 and 125 kmol/h of vapor.}
+\tutreadme{$\ast$ There is no half stage. The number of stages is an integer, so the run tries each value and, for each, finds the best reflux. integer\_enumeration.csv shows them all. $\ast$ Too few stages cannot do it. With 9, 10 or 11 stages even a reflux of 6 does not reach 98 \%; with 8 the feed stage would fall outside the column. Only 3 of the 7 values work. $\ast$ Each stage saves less. From 12 to 13 stages the vapor falls from 200 to 150 kmol/h, and from 13 to 14 to 125 kmol/h. $\ast$ The purity sits on its limit. At the best point it is 98.0 \%: a purer product would cost vapor and nobody asked for it.}
+\tutreadme{The vapor made in the reboiler is the vapor of the top minus the vapor that comes with the feed. At 370 K the feed is 69.7 \% vapor:}
+\tutreadme{top section (R + 1) D = 3.899 $\times$ 50 = 195.0 kmol/h with the feed 0.697 $\times$ 100 = 69.7 kmol/h reboiler 195.0 - 69.7 = 125.3 kmol/h}
+\tutreadme{With max changed to 18 for the number of stages, the best choice is 18, with 93.5 kmol/h. The answer is always the largest number allowed, because the objective counts heat and not the price of the column. A real optimum needs both.}
 \begin{tutgolden}
 \goldrow{stream}{bottoms}{F}{0.0138888888889}
 \goldrow{stream}{distillate}{F}{0.0138888888889}
@@ -18764,6 +18872,12 @@ Feed: 1.1 kmol/h phenol + 1.0 kmol/h Cl2 (slight phenol excess $\to$ Cl2 limitin
 A single gas-phase conversion reactor: toluene + H2 $\to$ benzene + CH4, 75 \% of the limiting reactant (toluene) per pass. H2 is fed in excess (3:1), as in the real HDA.
 
 \end{tutnarrative}
+\tutreadme{Toluene (100 kmol/h) reacts with hydrogen (300 kmol/h) to give benzene and methane, at 900 K and 35 bar: C7H8 + H2 $\to$ C6H6 + CH4. The rate is not known, only that 75 \% of the toluene reacts in one pass. What leaves the reactor, and how much heat must be removed?}
+\tutreadme{The outlet carries 75 kmol/h of benzene, and 1008 kW must be removed.}
+\tutreadme{$\ast$ One number does the work. With the conversion of toluene and the balanced equation, every outlet flow follows. No volume appears: this reactor cannot say how large it is. $\ast$ Hydrogen is in excess. Three times the need is fed, and 225 kmol/h leaves unused. The excess protects the reactor from coke, and it must be separated and recycled. $\ast$ Moles are conserved here, by accident. Two molecules give two molecules, so 400 kmol/h enter and leave. The atoms are always conserved: reports/balances/elementBalance.csv shows it. $\ast$ The heat of reaction is a result. It comes from the heats of formation at 900 K, -48.37 kJ/mol; it is not typed in the case.}
+\tutreadme{reacted 0.75 $\times$ 100 = 75 kmol/h = 20.83 mol/s toluene 100 - 75 = 25 benzene = methane = 75 kmol/h heat 20.83 $\times$ 48.37 kJ/mol = 1008 kW}
+\tutreadme{With conversion changed to 0.90 the heat rises to 1209 kW, in proportion. With the hydrogen reduced to 50 kmol/h the run stops: toluene is no longer the limiting reactant, and 75 \% of it would need more hydrogen than there is.}
+\tutreadme{First case of reactor selectivity; conversion02\_parallel\_selectivity follows with a second, unwanted reaction. Read by the EduTools chapter "Mole and energy balances of a chemical reactor". The conversion is given by the case, so nothing here predicts it or compares it with a measurement.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.111111111111}
 \goldrow{stream}{product}{F}{0.111111111111}
@@ -18950,6 +19064,12 @@ The multi-reaction grammar `reactions ( a\_to\_b b\_to\_c );` names both steps f
 Feed: pure A at 350 K. Try sweeping V\_R (an outerDict sweep) and watch the B yield rise, peak, and fall as the over-reaction B $\to$ C takes over.
 
 \end{tutnarrative}
+\tutreadme{In a stirred tank of 5 L at 350 K, A turns into B (the product) and B turns into C (waste). Both steps are first order, and the first has a rate constant four times larger. The feed is 1 kmol/h of pure A. How much B leaves, and is the tank the right size?}
+\tutreadme{The outlet has 0.373 kmol/h of B, and 90 \% of what B was made is still B.}
+\tutreadme{$\ast$ Two reactions, one tank. The table of the log gives the extent of each: 0.03835 mol/s for A $\to$ B and 0.01154 mol/s for B $\to$ C. $\ast$ B is made and destroyed in the same liquid. A stirred tank is at its outlet composition everywhere, so B that has formed keeps reacting beside fresh A. $\ast$ Conversion is not the goal. At this size 69 \% of A has reacted. A larger tank converts more A and wastes more B.}
+\tutreadme{The residence time is 207.8 s. The first step is written 5 A $\to$ 3 B, because the invented molar masses are 30 and 50, so each unit of extent takes five of A.}
+\tutreadme{A $\to$ B k1 $\tau$ = 0.4458 extent = 0.4458 $\times$ 0.27778 / (1 + 5 $\times$ 0.4458) = 0.03835 mol/s B $\to$ C k2 $\tau$ = 0.1114 extent = 3 $\times$ 0.03835 $\times$ 0.1114 / (1 + 0.1114) = 0.01153 mol/s B out 3 $\times$ 0.03835 - 0.01154 = 0.1035 mol/s = 0.373 kmol/h}
+\tutreadme{The run prints 0.03835 and 0.01154 mol/s; the last digit of the second is the rounding of the hand values.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.000277777777778}
 \goldrow{stream}{product}{F}{0.000201077442912}
@@ -19173,6 +19293,12 @@ phi(T) = H\_out(T) - H\_in - Q\_ext(T) = 0
 Eliminate the extent and what remains is ONE equation in the temperature, the textbook "heat generated equals heat removed". The generation curve G(T) is a sigmoid (the rate saturates once the reactant is gone); the removal line R(T) = F cp (T - T\_in) is straight (adiabatic: the only sink is the sensible heat that leaves with the product). A straight line can cut a sigmoid THREE times: the extinguished state, an unstable middle state, and the ignited state. Choupo scans, finds them all, prints them, and reports the one nearest `T\_guess`. Change T\_guess and the reactor moves to another branch -- the same equipment, the same feed, a different answer. That is not a numerical defect; it is the physics, and it is why real reactors need a start-up procedure.
 
 \end{tutnarrative}
+\tutreadme{Propylene oxide reacts with water to give propylene glycol in an insulated stirred tank of 1.27 L. The feed enters at 284.3 K. The rate law is the one measured by Furusawa, Nishimura and Miyauchi (1969). At which temperature does the reactor work?}
+\tutreadme{At any of 3 temperatures: 292.5 K, 302.4 K or 336.8 K. The feed, the volume and the insulation are the same in all of them.}
+\tutreadme{$\ast$ Cold and almost idle, or hot and nearly complete. At 292.5 K only 14 \% of the oxide reacts; at 336.8 K, 91 \%. The log lists the three temperatures. $\ast$ Two curves, three crossings. The heat released grows with temperature like an S and then stops, because the oxide runs out. The heat carried away by the liquid is almost a straight line. They can cross three times. $\ast$ The middle state does not last. There a small rise in temperature releases more heat than the flow removes, so the reactor runs away to the hot state; a small fall sends it to the cold one. $\ast$ The start decides. The case reports the state nearest to T\_guess, 340 K. A real reactor chooses in the same way, by how it was started.}
+\tutreadme{The hot state must satisfy both balances. With k = 0.009834 1/s at 336.8 K and a residence time of 987.9 s:}
+\tutreadme{mole balance X = k$\tau$/(1 + k$\tau$) = 9.715/10.715 = 0.907 energy balance full conversion would heat by 57.9 K (log: 342.2 K) 0.907 $\times$ 57.9 = 52.5 K}
+\tutreadme{With T\_guess changed to 290 the same reactor reports the cold state, with 0.000394 mol/s of reaction instead of 0.00252. With the feed at 278 K instead of 284.3 K only one state is left, the cold one: the hot state has gone.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{5.74253055556e-05}
 \goldrow{stream}{feed}{T}{284.3}
@@ -19453,6 +19579,12 @@ THE SECOND KNOB. `declared` carries `temperatureApproach 0;` -- a MAGNITUDE the 
 NOT here, and said: carbon deposition (no carbon species in this list; both reactors carry a pure-solid phase since 2026-09-27 -- the declared pathways with graphite are equil04\_reforming\_carbon\_declared\_pathways, the Gibbs reactor alone is gibbs11\_carbon\_deposition), non-ideal fugacities at 50 bar (every Kp is on the ideal-gas rung; the case declares `fugacityModel idealGas`), and any reactor that is not isothermal.
 
 \end{tutnarrative}
+\tutreadme{A synthesis gas (70 \% H2, 25 \% CO, 5 \% CO2) at 525 K and 50 bar goes to three reactors that all reach equilibrium. One may form any of six species. One is allowed only the synthesis of methanol and the water-gas shift. One has these two and methanation as well. What does each give?}
+\tutreadme{With only the first two reactions, 61.0 \% of the CO becomes methanol. With everything allowed there is practically no methanol: the gas is 45.1 \% methane and 42.7 \% water.}
+\tutreadme{$\ast$ Methanol is not the most stable product. Methane and water are. Methanol is made only because the catalyst does not let methane form. $\ast$ The list of reactions is a statement about the catalyst. The program cannot check it; it computes what follows from it. $\ast$ A complete list equals no list. The reactor with three reactions and the one with none give the same outlet: three reactions are all that six species of three elements can have. $\ast$ The shift runs backwards. Its conversion is -0.87 \%, because the feed has CO2 and no water.}
+\tutreadme{Methanol synthesis, CO + 2 H2 $\to$ CH3OH, in the restricted reactor. The outlet fractions are 0.1435 CO, 0.5653 H2 and 0.2193 methanol:}
+\tutreadme{The run prints 0.001913, computed from the free energies of formation.}
+\tutreadme{With temperatureApproach changed to 20, a common way of saying that a real reactor stops short of equilibrium, the conversion to methanol falls from 61.0 to 44.2 \%. With the feed at 100 bar the run stops: so much water would form with methanation that part of it would condense, and this reactor handles only a gas.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.0277777777778}
 \goldrow{stream}{feed}{T}{525}
@@ -19868,6 +20000,12 @@ The original teaching point of this case (positive feedback, a hot spot \textasc
 The feed is declared at 15 bar, a leftover of the old design (a 454 K product had to be held liquid); at the corrected \textasciitilde{}357.5 K the outlet is liquid at 1 atm too.
 
 \end{tutnarrative}
+\tutreadme{Ethanol and acetic acid (0.5 kmol/h of each) enter a tubular reactor of 5 L at 350 K and form ethyl acetate and water. The wall is insulated, so the heat of reaction stays in the liquid. How far does the reaction go, and how warm does the liquid leave?}
+\tutreadme{It leaves at 359.4 K, 9.4 K warmer, with 77.6 \% of the ethanol converted.}
+\tutreadme{$\ast$ Two profiles rise together. Along the tube (reactor profile in the results) composition and temperature move side by side. The hottest point is the outlet, as always when nothing is cooled. $\ast$ Heat speeds up the reaction. At constant temperature the same tube would convert 64.3 \%. Nine degrees nearly double the rate constant. $\ast$ The brake is the reactant. The reaction warms itself, but the ethanol runs out, so the temperature cannot rise without end. $\ast$ No heat crosses the wall: the energy report closes with zero duty.}
+\tutreadme{The rate constant at the inlet, and what it would give at constant temperature with a residence time of 288.3 s:}
+\tutreadme{k(350 K) = 10\textasciicircum{}8 exp(-70000 / (8.3145 $\times$ 350)) = 0.003575 1/s isothermal X = 1 - exp(-0.003575 $\times$ 288.3) = 0.643 k(359.4 K) = 0.00671 1/s, if the whole tube were that warm: X = 0.855}
+\tutreadme{The run prints k = 0.003575 1/s, and its conversion, 0.776, lies between the two limits, as it must.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.000277777777778}
 \goldrow{stream}{reactorOut}{F}{0.000277777777778}
@@ -20196,6 +20334,12 @@ The economic and atom-economy filters need only molar masses and prices; the Edu
 EduTool: gui/src/ui/methods/RouteScreeningTool.tsx.
 
 \end{tutnarrative}
+\tutreadme{Methanol can be made from CO and hydrogen (A), from CO2 and hydrogen (B), or by burning methane only halfway (C). Each route gets its exact proportion of reactants at 525 K and 50 bar. Without any rate law, what can be said about each one?}
+\tutreadme{Equilibrium lets A convert 52.9 \%, B 21.2 \% and C practically everything. Yet C is the difficult one.}
+\tutreadme{$\ast$ How far it may go. Routes A and B are limited by equilibrium and need a recycle. Route B also makes one mole of water for each mole of methanol. $\ast$ How much heat it makes. 98.4 kJ per mole for A, 58.7 for B, and 255 for the two moles of C. $\ast$ Where the atoms prefer to be. The last reactor takes the feed of C and allows every species. All the oxygen ends in water and CO2, and the methanol is 2$\times$10\textasciicircum{}-10 of the gas. Route C stands only if a catalyst stops the reaction halfway.}
+\tutreadme{Route A, CO + 2 H2 $\to$ CH3OH, with the conversion X = 0.5293 and 1 mol of CO fed with 2 of H2:}
+\tutreadme{moles CO 0.4707, H2 0.9413, methanol 0.5293, total 1.9413 fractions 0.2424, 0.4849, 0.2727 K 0.2727 / (0.2424 $\times$ 0.4849$^2$ $\times$ 50$^2$) = 0.001914}
+\tutreadme{The run prints K = 0.001913, from the free energies of formation; the last digit is the rounding of the fractions.}
 \begin{tutgolden}
 \goldrow{stream}{feedCO2}{F}{0.00111111111111}
 \goldrow{stream}{feedCO2}{T}{525}
@@ -20238,6 +20382,12 @@ Hand check (ideal gas, Cp \textasciitilde{} 29.2 J/(mol$\ast$K), gamma \textasci
 "I need exactly 8 bar at discharge" is a DESIGN question --- it goes in a DesignSpec that manipulates \$W\_shaft with target compressor.P\_out.
 
 \end{tutnarrative}
+\tutreadme{An insulated compressor takes 3.6 kmol/h of air at 1 bar and 25 $^\circ$C. Its motor gives 10 kW and its isentropic efficiency is 0.75. To what pressure does it compress, and how hot is the air?}
+\tutreadme{$\ast$ The pressure is a result. The case gives the machine, power and efficiency. The log shows the search for the pressure that uses exactly the useful 7.5 kW. $\ast$ Compression heats. Even a perfect machine would leave the air at 551 K. This is why large pressure ratios are made in stages with cooling between them. $\ast$ Losses do not vanish. The other 2.5 kW stay in the gas as extra temperature, 82 K, and appear as generated entropy, 4.23 J/(mol K).}
+\tutreadme{The flow is 1 mol/s, so the 10 kW are 10 000 J/mol, of which 7500 would be enough. The remaining 2500 J/mol heat the air at constant pressure from 551.4 to 633.4 K:}
+\tutreadme{logarithmic mean temperature (633.4 - 551.4) / ln(633.4/551.4) = 591 K entropy generated 2500 / 591 = 4.23 J/(mol K)}
+\tutreadme{With eta changed to 1.0 the same power reaches 14.8 bar and the generated entropy is zero. With 0.60 it reaches only 6.3 bar. The outlet temperature is 633.4 K in all three: it depends on the power, not on the losses. With W\_shaft at 20 kW the pressure is 34.5 bar and the air leaves at 947 K, too hot for a machine.}
+\tutreadme{First case of compression; compressor02\_designspec\_pout follows and asks for a given pressure. It is also the second case of the entropy series, after entropy01\_air\_ledger. Read by the EduTools chapters "Entropy" and "Exergy". The air is an ideal gas of N2 and O2; the efficiency is given by the case, and no measured machine is compared.}
 \begin{tutgolden}
 \goldrow{stream}{feed}{F}{0.001}
 \goldrow{stream}{out}{F}{0.001}
@@ -21251,6 +21401,12 @@ One rotary drum, Geankoplis Example 24.2-4: the cycle time is declared, the area
 One press, two inlets (the slurry, the wash water), three outlets (the washed cake, the filtrate, the spent wash).
 
 \end{tutnarrative}
+\tutreadme{A plate-and-frame press with 17.46 m$^2$ filters a slurry of calcium carbonate at 338 kPa. Each cycle collects 3.37 m$^3$ of filtrate, washes the cake with a tenth of that volume and then takes 20 min to open, empty and close. How long is a cycle?}
+\tutreadme{27.7 min, of which filtration takes 4.5 min and washing 3.2 min. The rest is cleaning.}
+\tutreadme{$\ast$ The cake resists more than the cloth. The filtration time has a part that grows with the square of the volume (the cake, 214 s) and a part in proportion to it (the cloth, 54 s). $\ast$ Washing is slow. The wash water is ten times less than the filtrate and takes almost as long. It crosses the whole cake through half the area, so it runs at a quarter of the final filtration rate. $\ast$ Cleaning rules the day. It takes 72 \% of the cycle. One press treats the declared flow with nothing to spare: 0.998 presses are needed.}
+\tutreadme{The log gives the two constants of the filtration law, K = 37.72 s/m\textasciicircum{}6 and B = 16.01 s/m$^3$. With V = 3.37 m$^3$:}
+\tutreadme{filtration 37.72 $\times$ 3.37$^2$/2 + 16.01 $\times$ 3.37 = 214.2 + 54.0 = 268.2 s final rate 1 / (37.72 $\times$ 3.37 + 16.01) = 6.986$\times$10\textasciicircum{}-3 m3/s washing 0.337 / (6.986$\times$10\textasciicircum{}-3 / 4) = 193.0 s cycle 268.2 + 193.0 + 1200 = 1661 s = 27.7 min}
+\tutreadme{The run prints 268.2 s, 193.0 s and 1661 s. The textbook example gives 269.7 s, 194.0 s and 27.73 min.}
 \begin{tutgolden}
 \goldrow{kpi}{press}{Kp\_s\_m6}{37.93}
 \goldrow{kpi}{press}{B\_s\_m3}{16.10}
