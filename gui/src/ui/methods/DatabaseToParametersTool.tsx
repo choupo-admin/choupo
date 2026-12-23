@@ -230,7 +230,7 @@ export function ParityFigure({ kept, dropped, kind }: {
           </g>
         );
       })}
-      <text x={W - R} y={T + 12} fontSize={11} textAnchor="end" fill={INK}>
+      <text x={L + 8} y={T + 12} fontSize={11} textAnchor="start" fill={INK}>
         ● kept   ✕ discarded after stage 1   - - model = measured
       </text>
     </svg>

@@ -289,7 +289,7 @@ export function OpenMolecularToolsTool(): JSX.Element {
         S<sub>r</sub> = {fx(rr298.rot, 2)} and S<sub>v</sub> = {fx(rr298.vib, 3)} J/(mol K), a total of {fx(rr298.total, 2)}, the value
         PySCF prints for the same structure and frequencies.  The record of water in the catalogue carries
         s<sub>298</sub> = {fx(s298, 3)} J/(mol K) at 1 bar, a literature value from calorimetry and spectroscopy; at 101325 Pa it
-        becomes {fx(sStd, 3)} J/(mol K), and the engine prints {fx(eng298, 4)}.  The structure-based total lies
+        becomes {fx(sStd, 3)} J/(mol K), and the engine prints {fx(eng298, 4)}.  The structure-based total lies{" "}
         {rr298.total < (eng298 ?? Infinity) ? "below" : "above"} the engine's by {fx(eng298 !== undefined ? Math.abs(rr298.total - eng298) : null, 2)} J/(mol K)
         ({fx(eng298 !== undefined ? 100 * Math.abs(rr298.total - eng298) / eng298 : null, 2)} %): the geometry was not optimised and the
         frequencies are harmonic and from a small basis, and the record's own uncertainty is 0.010 J/(mol K).  The deviation
@@ -365,7 +365,7 @@ export function OpenMolecularToolsTool(): JSX.Element {
           <Text size="sm">
             The engine reproduces the printed values within the rounding of the table (three significant figures), for both
             models.  The original model exceeds the Dortmund model by {fx(100 * (g3[0]!.orig! / g3[0]!.dort! - 1), 0)} % at 25 °C
-            and by {fx(100 * (g3[3]!.orig! / g3[3]!.dort! - 1), 1)} % at 100 °C: the temperature dependence of the Dortmund
+            and {g3[3]!.orig! < g3[3]!.dort! ? "falls below it by" : "exceeds it by"} {fx(100 * Math.abs(g3[3]!.orig! / g3[3]!.dort! - 1), 1)} % at 100 °C: the temperature dependence of the Dortmund
             interaction parameters and its r<sup>3/4</sup> combinatorial part separate the two at low temperature.
             The groups the catalogue assigns to ethanol are {ethGroups("unifac")} (original) and {ethGroups("unifacDortmund")}
             {" "}(Dortmund); the open library ugropy, run on the SMILES string CCO, returned the same two lists on 2026-11-22.

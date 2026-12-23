@@ -50,6 +50,7 @@ License
       tree, the chapter draws every step, and no arithmetic hides in the tool.
 \*---------------------------------------------------------------------------*/
 
+import { caseComponentScalar } from "../src/case/caseRecordRead.js";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -180,6 +181,15 @@ describe("solvent-mixture: the chapter's hand arithmetic", () => {
     expect(V0).toBeCloseTo(131.6, 1);
     expect(V1).toBeCloseTo(54.1015, 3);
     expect(volumeFractionOfSecond(0.5, V0, V1)).toBeCloseTo(0.2913, 4);
+  });
+  it("the page's reader finds the molar volume an overlay record leaves to the catalogue", () => {
+    //  The case's nitromethane file carries `overlayOf` and no Vliq: read alone it left Example 4 empty.
+    const own = tree("tutorials/props/solvents/solvent02_polystyrene_hexane_blends/constant/components/nitromethane.dat");
+    const raw = { "constant/components/nitromethane.dat": own };
+    expect(caseComponentScalar(raw, "nitromethane", "Vliq")).toBeUndefined();
+    expect(caseComponentScalar(undefined, "nitromethane", "Vliq")! * 1e6).toBeCloseTo(54.1015, 3);
+    expect(tree("gui/src/ui/methods/SolventMixtureTool.tsx"))
+      .toContain('?? caseComponentScalar(undefined, "nitromethane", "Vliq")');
   });
   it("the Teas fractions of a triple sum to one", () => {
     const t = teas({ dD: 17, dP: 6, dH: 8 });

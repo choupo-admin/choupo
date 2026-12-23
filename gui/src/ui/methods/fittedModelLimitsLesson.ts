@@ -82,8 +82,8 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       + "are regressed to measurements: bubble temperatures, vapour compositions, excess enthalpies, the "
       + "two liquids of a split. The relation is defined at every composition and temperature and "
       + "returns a value at each; what the regression supports is narrower, and a pair record states it "
-      + "in two places: the `method` line of its provenance (the kind of measurement regressed) and "
-      + "its `validity` block (the temperature and pressure span of the fitted points). A use is "
+      + "in two places: the method line of its provenance (the kind of measurement regressed) and "
+      + "its validity block (the temperature and pressure span of the fitted points). A use is "
       + "inside the data when the pair, the kind of equilibrium, the composition range and the "
       + "temperature all fall within what was regressed. It leaves the data in one of four ways, "
       + "treated in the sections that follow in order of increasing risk: another composition, another "
@@ -131,10 +131,10 @@ export const FITTED_LIMITS_STEPS: readonly LessonStep[] = [
       { sym: "P_i^{\\mathrm{sat}}", means: "vapour pressure of pure component i at the temperature of the point", unit: "Pa" },
       { sym: "x_1", means: "liquid mole fraction of component 1" },
       { sym: "d", means: "an infinitesimal change (the differential), at constant temperature and pressure" },
-      { sym: "x_2", means: "liquid mole fraction of component 2, 1 - x_1" },
+      { sym: "x_2", means: "liquid mole fraction of component 2, 1 − x₁" },
       { sym: "\\gamma_1", means: "activity coefficient of component 1, computed from the measured point" },
       { sym: "\\gamma_2", means: "activity coefficient of component 2, computed from the measured point" },
-      { sym: "D", means: "net area of ln(gamma_1 / gamma_2) over the measured span of composition, as a percentage of the total area", unit: "%" },
+      { sym: "D", means: "net area of ln(γ₁/γ₂) over the measured span of composition, as a percentage of the total area", unit: "%" },
       { sym: "J", means: "allowance for the temperature range of a constant-pressure set", unit: "%" },
       { sym: "T_{\\max}", means: "highest temperature in the measured set", unit: "K" },
       { sym: "T_{\\min}", means: "lowest temperature in the measured set", unit: "K" },
@@ -215,7 +215,7 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
       + "of mixtures of moderate non-ideality this assumption is usually adequate; for a liquid-liquid "
       + "region of a ternary it often is not, and the plait point and the slopes of the {@tie-line|tie lines} are "
       + "the first to show it. The engine also evaluates an extended form (NRTL.cpp, when a case "
-      + "carries a `ternaryTerms` list): each interaction term gains a part linear in the mole "
+      + "carries a ternaryTerms list): each interaction term gains a part linear in the mole "
       + "fraction of the third component, with one energy \\(\\Delta g_{ijk}\\) per ordered triple, "
       + "below. On a binary edge the third mole fraction is zero and the pair is evaluated unchanged; "
       + "in the excess Gibbs energy the added part carries the product of the three mole fractions, so "
@@ -230,7 +230,7 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
       { sym: "a_{ij}", means: "temperature-independent part of the interaction term of the binary pair" },
       { sym: "b_{ij}", means: "coefficient of the 1/T part of the interaction term of the binary pair", unit: "K" },
       { sym: "x_k", means: "liquid mole fraction of the third component k" },
-      { sym: "\\tau_{ij}^{\\mathrm{ext}}", means: "interaction term of the extended NRTL, used in the place of tau_ij in the relations of the first section" },
+      { sym: "\\tau_{ij}^{\\mathrm{ext}}", means: "interaction term of the extended NRTL, used in the place of the binary term in the relations of the first section" },
       { sym: "\\Delta g_{ijk}", means: "ternary energy of the ordered pair i, j with third component k", unit: "J/mol" },
     ],
   },
@@ -275,7 +275,7 @@ P = x_1\,\gamma_1\,P_1^{\mathrm{sat}} + x_2\,\gamma_2\,P_2^{\mathrm{sat}}`,
     title: "Ternary terms and the spread of the measurements",
     body: "The shipped set of ethanol, water and benzene is the extended NRTL of the ternary section: "
       + "the ethanol-water pair as the catalogue holds it, a second parameter set of the "
-      + "ethanol-benzene and benzene-water records named `ternaryEWB`, and six ternary energies "
+      + "ethanol-benzene and benzene-water records named ternaryEWB, and six ternary energies "
       + "carried by the case props/scan/nrtl_ternary_ethanol_water_benzene. Its header and the two "
       + "pair records give its origin: a least-squares regression made outside the engine to the tie "
       + "lines at 298.15 K of Bancroft and Hubard, to the mutual solubility of benzene and water and "
@@ -375,7 +375,7 @@ export const FITTED_LIMITS_LIMITS: readonly { id: string; title: string; body: s
     body: "The shipped set was regressed outside the engine (the case's README names the script) and "
       + "the engine evaluates it: the tie-line example is an engine run of the shipped case. The table "
       + "of the other values of the non-randomness factor, the search for a third liquid and the "
-      + "plait point of the fit are the architect's note of 2026-11-30, transcribed with its sources "
+      + "plait point of the fit are the record of that regression (2026-11-30), transcribed with its sources "
       + "into gui/src/case/fittedModelLimitsRecorded.json; the page shows them as a reference and "
       + "runs only the value that was kept.",
   },
@@ -419,9 +419,9 @@ export const FITTED_LIMITS_LIMITS: readonly { id: string; title: string; body: s
   {
     id: "bancroft-identity",
     title: "Identity of the 1942 reference",
-    body: "The architect's note names the fitted tie lines by their authors "
+    body: "The record of the regression names the fitted tie lines by their authors "
       + "only. The reference listed below is the paper of those two authors on "
-      + "this subject that Crossref holds; the note itself was not read against "
+      + "this subject that Crossref holds; the record itself was not read against "
       + "its pages.",
   },
 ];

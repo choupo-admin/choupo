@@ -381,7 +381,7 @@ function LandscapeChart({ base, shifted, w, dT }: {
   base: Curve[]; shifted: Curve[]; w: LandscapeWitness; dT: number;
 }): JSX.Element | null {
   if (base.length === 0) return null;
-  const W = 520, H = 260, L = 64, Rr = 16, Tp = 14, B = 40;
+  const W = 520, H = 272, L = 64, Rr = 16, Tp = 26, B = 40;
   const allT = base.flatMap((c) => c.T);
   const allV = [...base, ...shifted].flatMap((c) => c.v)
     .filter((v) => !w.logAxis || v > 0);
@@ -413,7 +413,7 @@ function LandscapeChart({ base, shifted, w, dT }: {
       ))}
       <text x={(W + L) / 2} y={H - 4} fontSize={11} fill={INK}
         textAnchor="middle">physical temperature T [K]</text>
-      <text x={8} y={Tp - 2} fontSize={10} fill={INK}>{w.metricLabel}</text>
+      <text x={8} y={Tp - 14} fontSize={10} fill={INK}>{w.metricLabel}</text>
       {base.map((c, i) => (
         <g key={`b${c.P_Pa}`}>
           <path d={path(c)} fill="none" stroke={SERIES[i % SERIES.length]}

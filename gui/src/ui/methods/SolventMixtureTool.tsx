@@ -189,7 +189,8 @@ function RaPlot({ table, xLabel, r0, selected }: RaPlotProps): JSX.Element {
         {best && (
           <g>
             <circle cx={sx(best.s)} cy={sy(best.Ra)} r={9} fill="none" stroke={TARGET} strokeWidth={2} />
-            <text x={sx(best.s)} y={sy(best.Ra) - 14} fontSize={11} fill={TARGET} textAnchor="middle">
+            <text x={sx(best.s) + (best.s < 0.5 ? 12 : -12)} y={sy(best.Ra) + 24} fontSize={11} fill={TARGET}
+              textAnchor={best.s < 0.5 ? "start" : "end"}>
               minimum Ra {fmt(best.Ra, 3)} at {fmt(best.s, 2)}
             </text>
           </g>
@@ -264,7 +265,7 @@ function TeasTriangle({ table }: { table: BlendTable }): JSX.Element {
       {tgt && (
         <g>
           <circle cx={tgt[0]} cy={tgt[1]} r={6} fill="none" stroke={TARGET} strokeWidth={2} />
-          <text x={tgt[0] + 9} y={tgt[1] + 4} fontSize={11} fill={TARGET}>target</text>
+          <text x={tgt[0] + 9} y={tgt[1] + 16} fontSize={11} fill={TARGET}>target</text>
         </g>
       )}
     </svg>
@@ -497,7 +498,7 @@ export function SolventMixtureTool(): JSX.Element {
             Acetone ({fmt(acet.dD, 3)}, {fmt(acet.dP, 3)}, {fmt(acet.dH, 3)}) MPa½ against the centre
             ({fmt(targetTriple.dD, 3)}, {fmt(targetTriple.dP, 3)}, {fmt(targetTriple.dH, 3)}) MPa½:
             Ra² = 4 × ({fmt(acet.dD - targetTriple.dD, 3)})² + ({fmt(acet.dP - targetTriple.dP, 3)})² + ({fmt(acet.dH - targetTriple.dH, 3)})²
-            = {fmt(distanceTerms(acet, targetTriple).d, 3)} + {fmt(distanceTerms(acet, targetTriple).p, 3)} + {fmt(distanceTerms(acet, targetTriple).h, 3)}
+            = {fmt(distanceTerms(acet, targetTriple).d, 3)} + {fmt(distanceTerms(acet, targetTriple).p, 3)} + {fmt(distanceTerms(acet, targetTriple).h, 3)}{" "}
             = {fmt(distanceSquared(acet, targetTriple), 3)} MPa, so Ra = {fmt(distance(acet, targetTriple), 3)} MPa½
             and RED = {fmt(distance(acet, targetTriple), 3)} / {fmt(tgtReal.R0, 4)} = {fmt(distance(acet, targetTriple) / tgtReal.R0, 3)}.
             The engine's row gives Ra = {fmt(lastRow.Ra, 3)} MPa½ and RED = {fmt(lastRow.RED, 3)}: inside the sphere,
@@ -557,7 +558,10 @@ export function SolventMixtureTool(): JSX.Element {
   const exBasis = (() => {
     const r = rowAt(nitro, 0.5);
     const V0 = caseComponentScalar(rawReal, "nHexane", "Vliq");
-    const V1 = caseComponentScalar(rawReal, "nitromethane", "Vliq");
+    //  The case's nitromethane file is an overlay that adds only the UNIFAC groups:
+    //  its molar volume is the catalogue record's, as the engine merges the two.
+    const V1 = caseComponentScalar(rawReal, "nitromethane", "Vliq")
+      ?? caseComponentScalar(undefined, "nitromethane", "Vliq");
     const phi1 = r?.phi.nitromethane;
     return (
       <Example n={4} title="Mole fraction 0.5 of nitromethane in n-hexane, as a volume fraction">

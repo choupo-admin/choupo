@@ -177,7 +177,7 @@ export function FittedModelLimitsTool(): JSX.Element {
       <Box mt={6}>
         <XYPlot ariaLabel="Partition of ethanol between the benzene-rich and the water-rich liquid against the mole fraction of ethanol in the water-rich liquid"
           xLabel="mole fraction of ethanol in the water-rich liquid"
-          yLabel="partition of ethanol D (mole fraction, benzene-rich over water-rich)"
+          yLabel="partition of ethanol D (mole fractions)"
           series={[
             { name: "measured, Bancroft and Hubard (fitted set)", color: BH, points: xy(fitted, "measured") },
             { name: "measured, Varteressian and Fenske (held out)", color: VF, points: xy(heldOut, "measured") },
@@ -330,7 +330,7 @@ export function FittedModelLimitsTool(): JSX.Element {
   const example5 = (
     <Example n={5} title="Dilute partition of ethanol from the three catalogue pairs"
       origin={["engine", "page", "reference"]} run={recordedRun(scan.case)}
-      note={`scan: scratch copy of the case with NRTL on the three catalogue pairs (${scan.scan}); activity coefficients: Example 3; ratios and percentages: this page; measured partitions: the two cited papers, as the architect's note gives them`}
+      note={`scan: scratch copy of the case with NRTL on the three catalogue pairs (${scan.scan}); activity coefficients: Example 3; ratios and percentages: this page; measured partitions: the two cited papers, as the record of the regression gives them (Example 7)`}
       arithmetic="D from the limit = γ(in water) / γ(in benzene); deviation = 100 (D engine / D measured − 1); γ required = γ(in water) / D measured">
       <Text size="sm">
         Ratio of the two values of Example 3: D = {f(g.ethanolInWater, 2)} / {f(g.ethanolInBenzene, 2)} ={" "}
@@ -408,7 +408,7 @@ export function FittedModelLimitsTool(): JSX.Element {
         {band(devBand("heldOut"))}. The most dilute held-out line carries the largest error, and the two
         laboratories differ from each other by{" "}
         {f(spreadPercent(MEASUREMENT.diluteEnd[0]!.D, MEASUREMENT.diluteEnd[1]!.D), 0)} % in D at that end
-        (Example 5, measured column; its values are those of the architect&apos;s note, and D measured
+        (Example 5, measured column; its values are those of the record of the regression, and D measured
         here is the ratio of the layers the case prints to four decimals). The engine evaluates the set
         and flashes the feeds; the regression of the set was made outside it.
       </Text>
@@ -424,7 +424,7 @@ export function FittedModelLimitsTool(): JSX.Element {
       origin="reference"
       note={`${MEASUREMENT.origin} Fitted tie lines: ${MEASUREMENT.sources.fitted}. Held out: ${MEASUREMENT.sources.notFitted}.`}>
       <Text size="sm" data-fitted-limits-reference="">
-        A record of the regression, transcribed from the architect&apos;s note; the page evaluates only the
+        The record of the regression made outside the engine; the page evaluates only the
         value that was kept (Example 6). Held: {MEASUREMENT.held}. Free: {MEASUREMENT.free}. Regressed to:{" "}
         {MEASUREMENT.residuals}. Pairs alone, before the ternary terms were added, left the partition of
         ethanol in error by {band([MEASUREMENT.pairsOnly.DdevMin_pct, MEASUREMENT.pairsOnly.DdevMax_pct])}.

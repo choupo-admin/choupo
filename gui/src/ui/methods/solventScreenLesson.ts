@@ -114,7 +114,7 @@ export const SOLVENT_SCREEN_STEPS: readonly LessonStep[] = [
     body: "A blend is placed by the {@hansen-blend-average|volume-fraction average} of each parameter, the rule of the sibling chapter, "
       + "and its distance is taken to the same solute.  The engine scans every pair and every triple of the "
       + "pool over a grid of volume fractions and keeps, for each set of solvents, the point of lowest RED, then "
-      + "lists the best of each kind.  The best blends are often two or three solvents that lie outside the "
+      + "lists the best of each kind.  The best blends can be two or three solvents that lie outside the "
       + "sphere on different sides of it: the average falls inside.  A triple whose averaging triangle "
       + "contains the solute reaches a RED near zero on a fine grid, so the list is a shortlist of "
       + "recipes to try, and says nothing about whether the blend is one liquid.",

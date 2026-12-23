@@ -189,9 +189,9 @@ export function SolventScreenTool(): JSX.Element {
     </Box>
   ) : <Waiting what="Running the solventScreen operation with choupoProps in the browser." />;
 
-  // ---- Example 1: the ranked list --------------------------------------------------------------
+  // ---- Example 2: the ranked list --------------------------------------------------------------
   const exList = (
-    <Example n={1} title="Every solvent of the catalogue, ranked">
+    <Example n={2} title="Every solvent of the catalogue, ranked">
       <OriginMark of={["engine"]} note="the pure rows of the CSV: the parameters, the engine's distance and RED, in the engine's order" />
       {ready ? (
         <PanTable>
@@ -218,10 +218,10 @@ export function SolventScreenTool(): JSX.Element {
     </Example>
   );
 
-  // ---- Example 2: one distance by hand -----------------------------------------------------------
+  // ---- Example 1: one distance by hand -----------------------------------------------------------
   const best = table.pure[0];
   const exHand = (
-    <Example n={2} title="The best solvent's distance, recomputed from its triple">
+    <Example n={1} title="The best solvent's distance, recomputed from its triple">
       <OriginMark of={["engine", "page"]}
         arithmetic="Ra² = 4 (δd − δd0)² + (δp − δp0)² + (δh − δh0)², then the square root"
         note="the triples are the engine's rows (the solute's from its record or its row of the shipped run); the engine's Ra is printed beside the hand value" />

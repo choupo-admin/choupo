@@ -1,7 +1,7 @@
 {
   "about": "The numbers behind the EduTool 'fitted-model-limits'.  Two blocks with two origins.  `measurement` is the architect's note (2026-11-30) on a ternary NRTL fit of ethanol / water / benzene made OUTSIDE the engine, transcribed here by hand: the values of the non-randomness factor tried, the plait point, two dilute-end partitions.  The value kept is the set shipped in tutorials/props/scan/nrtl_ternary_ethanol_water_benzene, which the engine evaluates; the other rows were not re-run.  `engine` is written by bin/curate/c551_fitted_model_limits_table.py from choupoProps runs and is never edited by hand.",
   "measurement": {
-    "origin": "The architect's note of 2026-11-30 on a fit made outside the engine (note c551_ternary_measurement.md); transcribed by hand.  A record of the regression: only the value kept is evaluated by the engine, as the shipped set.",
+    "origin": "The record of a regression made outside the engine (2026-11-30), transcribed by hand: only the value kept is evaluated by the engine, as the shipped set.",
     "system": [
       "ethanol",
       "water",

@@ -283,7 +283,7 @@ export const STANDARD_STATE_STEPS: readonly LessonStep[] = [
       + "energy subtracts T·S from U; the {@gibbs-energy|Gibbs energy} subtracts T·S from H.  None is minimised "
       + "because of a principle that nature minimises energy.  The minimum is the second law, written for a "
       + "closed system held at a temperature and a pressure by reservoirs, with expansion work only; the "
-      + "home of the Gibbs energy derives the inequality from the {@entropy-generation|entropy generated}.  At fixed T and P a "
+      + "chapter on the Gibbs energy derives the inequality from the {@entropy-generation|entropy generated}.  At fixed T and P a "
       + "spontaneous change therefore lowers G, and the stable equilibrium is the minimum of G compatible with "
       + "the constraints.  The value of G at the minimum depends on the datum and is not zero in general.",
     formula: String.raw`H = U + P V, \qquad A = U - T S, \qquad G = H - T S`,
