@@ -63,6 +63,7 @@ import { ink } from "../../theme/inks.js";
 import { Plot, PLOT_COLORS, PLOT_CONFIG, darkLayout } from "../plotting/plotly.js";
 import { TornadoPlot } from "../plotting/TornadoPlot.js";
 import { KnobNumber, PanelNote } from "./knobPanel.js";
+import { TexText } from "./lessonStep.js";
 import {
   LessonDocument, blockDomId, type LessonBlock, type LessonDoc, type Piece,
 } from "./lessonDocument.js";
@@ -415,22 +416,22 @@ export function SinesPtaTool(): JSX.Element {
   const ex1 = (
     <Example n={1} title="Cash flow of operating year 2 from the spread">
       <OriginMark of={["page", "assumption"]}
-        arithmetic="CF = 1e-3 [P (s - c_v) - V_m d] / X - F on the inputs as set"
+        arithmetic={<TexText text={String.raw`\(\mathrm{CF} = 10^{-3}\,[P\,(s - c_v) - V_\mathrm{m}\,d]/X - F\) on the inputs as set`} />}
         note="the appraisal's inputs as set; the capacity is documented, the rest are assumptions" />
       <PanTable>
         <Table.Thead><Table.Tr>
           <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>
-          <Table.Tr><Table.Td>spread s</Table.Td><Table.Td>{fx(a.spread, 0)}</Table.Td><Table.Td>US$/t</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>margin per tonne, s − c_v</Table.Td><Table.Td>{fx(spreadMargin, 0)}</Table.Td><Table.Td>US$/t</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>production P</Table.Td><Table.Td>{fx(ref.production, 0)}</Table.Td><Table.Td>kt/yr</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>merchant volume V_m</Table.Td><Table.Td>{fx(ref.merchantVolume, 0)}</Table.Td><Table.Td>kt/yr</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>margin on all tonnes, P (s − c_v)</Table.Td><Table.Td>{fx(1e-3 * ref.production * spreadMargin, 1)}</Table.Td><Table.Td>M US$/yr</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>discount on merchant tonnes, V_m d</Table.Td><Table.Td>{fx(1e-3 * ref.merchantVolume * a.merchantDiscount, 1)}</Table.Td><Table.Td>M US$/yr</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>after the exchange rate X, in EUR</Table.Td><Table.Td>{fx(ref.cashFlow + a.fixedCost, 1)}</Table.Td><Table.Td>M EUR/yr</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td>fixed costs F</Table.Td><Table.Td>{fx(a.fixedCost, 1)}</Table.Td><Table.Td>M EUR/yr</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td><b>cash flow CF</b></Table.Td><Table.Td><b>{fx(ref.cashFlow, 1)}</b></Table.Td><Table.Td>M EUR/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><TexText text={String.raw`spread \(s\)`} /></Table.Td><Table.Td>{fx(a.spread, 0)}</Table.Td><Table.Td>US$/t</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><TexText text={String.raw`margin per tonne, \(s - c_v\)`} /></Table.Td><Table.Td>{fx(spreadMargin, 0)}</Table.Td><Table.Td>US$/t</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><TexText text={String.raw`production \(P\)`} /></Table.Td><Table.Td>{fx(ref.production, 0)}</Table.Td><Table.Td>kt/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><TexText text={String.raw`merchant volume \(V_\mathrm{m}\)`} /></Table.Td><Table.Td>{fx(ref.merchantVolume, 0)}</Table.Td><Table.Td>kt/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><TexText text={String.raw`margin on all tonnes, \(P\,(s - c_v)\)`} /></Table.Td><Table.Td>{fx(1e-3 * ref.production * spreadMargin, 1)}</Table.Td><Table.Td>M US$/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><TexText text={String.raw`discount on merchant tonnes, \(V_\mathrm{m}\,d\)`} /></Table.Td><Table.Td>{fx(1e-3 * ref.merchantVolume * a.merchantDiscount, 1)}</Table.Td><Table.Td>M US$/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><TexText text={String.raw`after the exchange rate \(X\), in EUR`} /></Table.Td><Table.Td>{fx(ref.cashFlow + a.fixedCost, 1)}</Table.Td><Table.Td>M EUR/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><TexText text={String.raw`fixed costs \(F\)`} /></Table.Td><Table.Td>{fx(a.fixedCost, 1)}</Table.Td><Table.Td>M EUR/yr</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><b><TexText text={String.raw`cash flow \(\mathrm{CF}\)`} /></b></Table.Td><Table.Td><b>{fx(ref.cashFlow, 1)}</b></Table.Td><Table.Td>M EUR/yr</Table.Td></Table.Tr>
         </Table.Tbody>
       </PanTable>
       <InEngine id="spread">
@@ -446,11 +447,11 @@ export function SinesPtaTool(): JSX.Element {
   const ex2 = (
     <Example n={2} title="Present value of the capital">
       <OriginMark of={["page", "reference", "assumption"]}
-        arithmetic="PV = sum over j of (C/N_c)(1+i)^-j"
+        arithmetic={<TexText text={String.raw`\(\mathrm{PV} = \sum_j (C/N_\mathrm{c})\,(1+i)^{-j}\)`} />}
         note="the capital is the November 2008 investment (CPI-2019 p. 309); the construction period and the rate are assumptions" />
       <PanTable>
         <Table.Thead><Table.Tr>
-          <Table.Th>construction year j</Table.Th><Table.Th>payment C/N_c [M EUR]</Table.Th>
+          <Table.Th><TexText text={String.raw`construction year \(j\)`} /></Table.Th><Table.Th><TexText text={String.raw`payment \(C/N_\mathrm{c}\) [M EUR]`} /></Table.Th>
           <Table.Th>discount factor</Table.Th><Table.Th>present value [M EUR]</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>
@@ -475,12 +476,12 @@ export function SinesPtaTool(): JSX.Element {
   const ex3 = (
     <Example n={3} title="Merchant share at capacity and in year 2">
       <OriginMark of={["page", "reference", "assumption"]}
-        arithmetic="φ_m = 1 − min(Q_c, P)/P"
+        arithmetic={<TexText text={String.raw`\(\varphi_\mathrm{m} = 1 - \min(Q_\mathrm{c},\, P)/P\)`} />}
         note="the capacity, the contract's maximum and the customer's need are documented (LSB-2012, LSB-2014); the volume taken and the utilisation are assumptions" />
       <PanTable>
         <Table.Thead><Table.Tr>
-          <Table.Th>case</Table.Th><Table.Th>P [kt/yr]</Table.Th>
-          <Table.Th>Q_c [kt/yr]</Table.Th><Table.Th>merchant share</Table.Th>
+          <Table.Th>case</Table.Th><Table.Th><TexText text={String.raw`\(P\) [kt/yr]`} /></Table.Th>
+          <Table.Th><TexText text={String.raw`\(Q_\mathrm{c}\) [kt/yr]`} /></Table.Th><Table.Th>merchant share</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>
           <Table.Tr><Table.Td>nominal capacity, the contract&apos;s maximum</Table.Td>
@@ -558,12 +559,12 @@ export function SinesPtaTool(): JSX.Element {
   const ex5 = (
     <Example n={5} title="Break-even spread from the line NPV(s)">
       <OriginMark of={["page", "assumption"]}
-        arithmetic="s* = −NPV(0)/b, with b the discounted sum of 1e-3 P_k / X"
+        arithmetic={<TexText text={String.raw`\(s^{*} = -\mathrm{NPV}(0)/b\), with \(b\) the discounted sum of \(10^{-3}\,P_k/X\)`} />}
         note="the appraisal's inputs as set" />
       <Text size="sm" data-testid="break-even-line">
-        NPV at s = 0: {fx(npv0, 1)} M EUR.  Slope b = {fx(slope, 4)} M EUR per US$/t.
-        Break-even spread s* = {fx(-npv0 / slope, 1)} US$/t.  The NPV recomputed
-        at s* is {fx(Math.abs(appraise({ ...a, spread: sStar }).npv), 6)} M EUR.
+        NPV at <TexText text={String.raw`\(s = 0\)`} />: {fx(npv0, 1)} M EUR.  Slope <TexText text={String.raw`\(b\)`} /> = {fx(slope, 4)} M EUR per US$/t.
+        Break-even spread <TexText text={String.raw`\(s^{*}\)`} /> = {fx(-npv0 / slope, 1)} US$/t.  The NPV recomputed
+        at <TexText text={String.raw`\(s^{*}\)`} /> is {fx(Math.abs(appraise({ ...a, spread: sStar }).npv), 6)} M EUR.
       </Text>
     </Example>
   );
