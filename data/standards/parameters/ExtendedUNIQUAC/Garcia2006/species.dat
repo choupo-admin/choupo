@@ -1,0 +1,32 @@
+/*--------------------------------*- Choupo -*--------------------------------*\
+  parameters/ExtendedUNIQUAC/Garcia2006/species.dat -- the UNIQUAC volume r
+  and surface area q of water and of each solute of the set.
+
+  PRIMARY: Garcia, Thomsen & Stenby, Geothermics 35 (2006) 239, Table 2,
+  p. 243, "fitted to experimental data"; `bold true` marks the rows printed
+  in bold ("the parameters we obtained": CO2(aq), Ba++, Sr++).  Printed with
+  two decimals; H+ q printed "0.1 x 10^-15".  Transcribed from the printed
+  page, read twice independently, the two readings agreeing cell for cell.
+\*-----------------------------------------------------------------------------*/
+recordType   extendedUNIQUACSpecies;
+schemaVersion 1;
+set          Garcia2006;
+convention   Garcia2006-x;
+table        "Table 2, p. 243";
+
+species
+(
+    { name H2O;     r 0.92;     q 1.40;     }
+    { name CO2aq;   r 0.75;     q 2.45;     bold true; }
+    { name H;       r 0.14;     q 0.1e-15;  }
+    { name Na;      r 1.40;     q 1.20;     }
+    { name Ca;      r 3.87;     q 1.48;     }
+    { name Ba;      r 15.67;    q 14.48;    bold true; }
+    { name Sr;      r 7.14;     q 12.89;    bold true; }
+    { name Mg;      r 5.41;     q 2.54;     }
+    { name OH;      r 9.40;     q 8.88;     }
+    { name Cl;      r 10.39;    q 10.20;    }
+    { name SO4;     r 12.79;    q 12.44;    }
+    { name CO3;     r 10.83;    q 10.77;    }
+    { name HCO3;    r 8.08;     q 8.68;     }
+);

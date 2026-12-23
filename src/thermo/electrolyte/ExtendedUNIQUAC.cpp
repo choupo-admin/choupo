@@ -32,6 +32,7 @@ License
 #include "core/Constants.H"
 #include "core/Dictionary.H"
 #include "thermo/RecordResolver.H"
+#include "thermo/electrolyte/SaltFromCatalogue.H"
 #include "thermo/ThermoAnnounce.H"
 
 #include <algorithm>
@@ -74,18 +75,29 @@ void say(const std::string& key, const std::string& msg)
         std::cerr << "[extendedUNIQUAC] " << msg << "\n";
 }
 
-int chargeOf(const std::string& label)
+//  The charge of a set label is the ENGINE's: the aqueous species record
+//  of that name (species/<label>.dat, case overlay first), the one home of a
+//  species' identity.  The water label is the solvent (charge 0, no record).
+//  A label with no engine record keeps its r, q and pairs in the set (the set
+//  holds what its paper prints) but is refused by name when used: the
+//  engine cannot form a species it has no record of, and no charge is
+//  guessed for it.
+std::string resolveCharge(const std::string& label, int& z)
 {
-    //  The charges of the set's labels.  The species records carry them; the
-    //  set is closed (its `ions` list), so the map is the set's own and a
-    //  label outside it never reaches here (checkSpecies refuses first).
-    static const std::map<std::string, int> z = {
-        { "H2O", 0 }, { "H", 1 }, { "Na", 1 }, { "K", 1 },
-        { "Cl", -1 }, { "SO4", -2 }, { "NO3", -1 }, { "OH", -1 } };
-    const auto it = z.find(label);
-    if (it == z.end())
-        throw std::runtime_error("extendedUNIQUAC: no charge for label '" + label + "'");
-    return it->second;
+    try
+    {
+        const DictPtr rec = findAqueousSpecies(label);
+        if (!rec)
+            return "has no engine species record (species/" + label + ".dat): the"
+                   " engine cannot form it, so its r, q and interactions, printed by"
+                   " the set, are not used";
+        z = static_cast<int>(std::lround(rec->lookupScalar("z")));
+        return "";
+    }
+    catch (const std::exception& e)
+    {
+        return std::string("could not be identified: ") + e.what();
+    }
 }
 
 } // namespace
@@ -100,6 +112,7 @@ ExtendedUNIQUAC::ExtendedUNIQUAC(const std::string& set)
         || s->lookupWord("name") != set || s->lookupWord("model") != "extendedUNIQUAC")
         throw std::runtime_error("extendedUNIQUAC set '" + set + "': set.dat is not an"
             " extendedUNIQUACSet named '" + set + "' of model extendedUNIQUAC.");
+    citation_ = s->lookupWord("citation");
     water_ = s->lookupWord("water");
     const DictPtr fx = s->subDict("fixed");
     zc_   = fx->lookupScalar("z");
@@ -117,10 +130,12 @@ ExtendedUNIQUAC::ExtendedUNIQUAC(const std::string& set)
     const auto tr = w->lookupList("Trange");
     if (tr.size() != 2) throw std::runtime_error(name_ + ": windows Trange needs 2 numbers");
     Tlo_ = tr[0]; Thi_ = tr[1];
+    TrangeSource_ = w->lookupWord("TrangeSource");
     if (w->found("maxMolality"))
     {
         const DictPtr mm = w->subDict("maxMolality");
         for (const auto& k : mm->keys()) maxMolality_[k] = mm->lookupScalar(k);
+        maxMolalitySource_ = w->lookupWord("maxMolalitySource");
     }
     const auto ions = s->lookupWordList("ions");
     if (s->found("withheld")) withheld_ = s->lookupWordList("withheld");
@@ -128,13 +143,14 @@ ExtendedUNIQUAC::ExtendedUNIQUAC(const std::string& set)
     if (complexesDeclared_) complexes_ = s->lookupWordList("complexes");
 
     const DictPtr spd = setRecord(set, "species.dat");
+    tables_ = spd->lookupWord("table");
     for (const auto& e : spd->lookupDictList("species"))
     {
         Sp p;
         p.r = e->lookupScalar("r");
         p.q = e->lookupScalar("q");
         const std::string nm = e->lookupWord("name");
-        p.z = chargeOf(nm);
+        if (nm != water_) p.refused = resolveCharge(nm, p.z);
         if (!(p.r > 0.0) || !(p.q > 0.0))
             throw std::runtime_error(name_ + ": species '" + nm + "' has a non-positive r or q");
         sp_[nm] = p;
@@ -148,6 +164,7 @@ ExtendedUNIQUAC::ExtendedUNIQUAC(const std::string& set)
                 + "' but species.dat carries no r, q for it");
 
     const DictPtr ud = setRecord(set, "interactions.dat");
+    tables_ += "; " + ud->lookupWord("table");
     for (const auto& e : ud->lookupDictList("pairs"))
     {
         const std::string i = e->lookupWord("i"), j = e->lookupWord("j");
@@ -176,9 +193,9 @@ ActivityDomain ExtendedUNIQUAC::validityDomain() const
 {
     ActivityDomain d;
     d.I_max       = 0.0;   // the papers state no ionic-strength bound
-    d.source      = "Thomsen, Rasmussen & Gani, Chem. Eng. Sci. 51 (1996) 3675: no"
-                    " ionic-strength bound stated; the set's temperature window and"
-                    " per-solution concentration limits are in its set.dat";
+    d.source      = citation_ + ": no ionic-strength bound stated; the set's"
+                    " temperature window and per-solution concentration limits are"
+                    " in its set.dat";
     d.subject     = "extended UNIQUAC (" + set_ + ")";
     d.bandLabel   = "stated range";
     d.consequence = "beyond the set's fitted data";
@@ -189,7 +206,10 @@ ActivityDomain ExtendedUNIQUAC::validityDomain() const
 const ExtendedUNIQUAC::Sp& ExtendedUNIQUAC::species(const std::string& label) const
 {
     const auto it = sp_.find(label);
-    if (it != sp_.end()) return it->second;
+    if (it != sp_.end() && it->second.refused.empty()) return it->second;
+    if (it != sp_.end())
+        throw std::runtime_error(name_ + ": species '" + label + "' is printed by the set but "
+            + it->second.refused + ".  Refused -- nothing of it is half-used.");
     std::string ions;
     for (const auto& p : sp_) ions += " " + p.first;
     std::string why = "is not in the set";
@@ -421,7 +441,7 @@ ActivityResult ExtendedUNIQUAC::evaluate(const IonState& st, double T) const
         std::ostringstream o;
         o << name_ << " used at T = " << std::fixed << std::setprecision(2) << T
           << " K, outside the set's window " << Tlo_ << "-" << Thi_
-          << " K (Thomsen, Rasmussen & Gani 1996, p. 3680; A law (A8)): extrapolated";
+          << " K (" << citation_ << ", " << TrangeSource_ << "; A law (A8)): extrapolated";
         say(name_ + "/T/" + std::to_string(static_cast<int>(std::lround(T * 100))), o.str());
     }
     if (st.name.empty()) return res;
@@ -486,6 +506,11 @@ AqueousActivity::PairComplexes ExtendedUNIQUAC::pairComplexes(const std::string&
     pc.hasRecord = true;
     pc.declared  = complexesDeclared_;
     pc.complexes = complexes_;
+    //  A species the set carries with its own r, q and interactions (HSO4-
+    //  and HCO3- of a set that has them) is one of the model's species, not
+    //  an association held inside the ion-ion energies: it is formed.
+    for (const auto& s : sp_)
+        if (s.first != water_ && s.second.refused.empty()) pc.complexes.push_back(s.first);
     return pc;
 }
 
@@ -498,7 +523,7 @@ std::string ExtendedUNIQUAC::domainNote(const IonState& st) const
     {
         o << (o.tellp() > 0 ? "; " : "") << what << " " << v << " mol/kg above the "
           << lim << " mol/kg below which " << set_ << " regards it fully dissociated"
-             " (p. 3675)";
+             " (" << maxMolalitySource_ << ")";
     };
     const auto get = [&](const char* k) { return m.count(k) ? m.at(k) : 0.0; };
     if (maxMolality_.count("OH") && get("OH") > maxMolality_.at("OH"))
@@ -514,8 +539,8 @@ void ExtendedUNIQUAC::announceParameters(const IonState& st, std::ostream& os) c
 {
     std::vector<std::string> s{ water_ };
     for (const auto& nm : st.name) s.push_back(nm);
-    os << "  " << name_ << " parameters in play (Thomsen, Rasmussen & Gani 1996,"
-          " Tables 1-3):\n";
+    os << "  " << name_ << " parameters in play (" << citation_ << ", "
+       << tables_ << "):\n";
     for (const auto& l : s)
     {
         const Sp& p = species(l);
@@ -540,8 +565,13 @@ ExtendedUNIQUAC::Check ExtendedUNIQUAC::verify(int verbosity) const
     const Salt salts[] = { { "Na", 1, "Cl", 1 }, { "K", 1, "OH", 1 }, { "Na", 2, "SO4", 1 },
                            { "H", 1, "NO3", 1 } };
     const double T0 = 298.15;
+    //  A species the set does not carry (or cannot use) takes no part: the
+    //  test is of THIS set's function, over the species it serves.
+    auto usable = [this](const std::string& l)
+    { const auto it = sp_.find(l); return it != sp_.end() && it->second.refused.empty(); };
     for (const auto& sa : salts)
     {
+        if (!usable(sa.c) || !usable(sa.a)) continue;
         const int zc = species(sa.c).z, za = -species(sa.a).z;
         const int nu = sa.nc + sa.na;
         auto ratios = [&](double I, double& rg, double& rp)
@@ -574,9 +604,21 @@ ExtendedUNIQUAC::Check ExtendedUNIQUAC::verify(int verbosity) const
                                std::fabs(extrapolate(p) - 1.0) });
     }
 
-    //  The mixture of (b), (partial) and (c): every species of the set, neutral.
-    const std::vector<std::string> s{ water_, "Na", "K", "H", "Cl", "SO4", "NO3", "OH" };
-    const std::vector<double> n0{ 1.0 / Mw, 1.0, 0.5, 0.01, 1.1, 0.15, 0.1, 0.01 };
+    //  The mixture of (b), (partial) and (c): every usable species of the
+    //  set.  The seven ions of the first set keep their amounts (electrically
+    //  neutral together); any other species of a set enters at 0.1 mol/kg
+    //  (the identities need no electroneutrality).
+    std::vector<std::string> s{ water_ };
+    std::vector<double> n0{ 1.0 / Mw };
+    const std::vector<std::pair<std::string, double>> base{
+        { "Na", 1.0 }, { "K", 0.5 }, { "H", 0.01 }, { "Cl", 1.1 }, { "SO4", 0.15 },
+        { "NO3", 0.1 }, { "OH", 0.01 } };
+    for (const auto& b : base)
+        if (usable(b.first)) { s.push_back(b.first); n0.push_back(b.second); }
+    for (const auto& p : sp_)
+        if (p.first != water_ && usable(p.first)
+            && std::find(s.begin(), s.end(), p.first) == s.end())
+        { s.push_back(p.first); n0.push_back(0.1); }
     const std::size_t N = s.size();
     auto lnA = [&](const std::vector<double>& n, double T)
     {

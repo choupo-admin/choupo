@@ -87,7 +87,12 @@ Description
     difference of the Gibbs function.
 
     REFUSALS.  A species the set does not carry, or a pair it does not
-    print, is refused by name -- never a zero.  The temperature window and
+    print, is refused by name -- never a zero.  A label's charge is its
+    engine species record's (species/<label>.dat); a species the set prints
+    but the engine has no record of keeps its numbers in the set's records
+    and is refused by name at use.  A neutral solute with a record (CO2aq)
+    is served as the papers treat it: unsymmetric, no Debye-Hueckel term of
+    its own (z = 0), in x_w and in the residual and combinatorial sums.  The temperature window and
     the stated concentration limits of the set are announced, never refused.
 \*---------------------------------------------------------------------------*/
 
@@ -165,7 +170,9 @@ public:
     //                  |(phi - 1) / (-|z+ z-| A sqrt I / 3) - 1|, each ratio
     //                  extrapolated to I = 0 from I = 1e-4, 2.5e-5, 6.25e-6 by
     //                  two Richardson steps in sqrt I (the limiting law);
-    //    devGibbsDuhem max over a seven-ion mixture of
+    //    devGibbsDuhem max over a mixture of every usable species of the set
+    //                  (the seven ions of Thomsen1996 at fixed amounts, any
+    //                  other species of a set at 0.1 mol/kg) of
     //                  |sum_j n_j d ln a_j| / sum_j |n_j d ln a_j| for a
     //                  perturbation of each species (water included);
     //    devPartial    max |ln gamma_k - d(n G*/RT)/dn_k| over the same mixture
@@ -180,10 +187,15 @@ public:
     Check verify(int verbosity = 0) const;
 
 private:
-    struct Sp { double r = 0.0, q = 0.0; int z = 0; };
+    //  `refused` non-empty: printed by the set, not usable by the engine
+    //  (no engine species record); the text says why, at use.
+    struct Sp { double r = 0.0, q = 0.0; int z = 0; std::string refused; };
     struct U  { double u0 = 0.0, ut = 0.0; };
 
     std::string set_, name_, pHScale_;
+    //  set.dat `citation`, windows `TrangeSource`, `maxMolalitySource`; the
+    //  species and interactions records' `table`: what the messages cite.
+    std::string citation_, TrangeSource_, maxMolalitySource_, tables_;
     double zc_ = 10.0, b_ = 1.5, Tref_ = 298.15;
     double a0_ = 0.0, a1_ = 0.0, a2_ = 0.0, aT0_ = 273.15, ATlo_ = 0.0, AThi_ = 0.0;
     double Tlo_ = 0.0, Thi_ = 0.0;

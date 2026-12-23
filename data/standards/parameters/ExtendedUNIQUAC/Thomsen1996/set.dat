@@ -32,6 +32,9 @@ convention   Thomsen1996-x;      // mole fraction, water symmetric, solutes unsy
 
 source       "K. Thomsen, P. Rasmussen, R. Gani, Correlation and prediction of thermal properties and phase behaviour for a class of aqueous electrolyte systems, Chem. Eng. Sci. 51 (1996) 3675-3683 (PII 0009-2509(95)00418-1, printed on p. 3675)";
 
+// the short citation the engine's messages give for this set
+citation     "Thomsen, Rasmussen & Gani 1996";
+
 // the label the set uses for the solvent; every other label is an engine
 // species name (species/<name>.dat)
 water        H2O;
@@ -74,6 +77,8 @@ complexes    ( );
 windows
 {
     Trange       ( 273.15 383.15 );    // K
+    TrangeSource "p. 3680";
+    maxMolalitySource "p. 3675";
     maxMolality
     {
         HCl      6;      // mol/kg, p. 3675
