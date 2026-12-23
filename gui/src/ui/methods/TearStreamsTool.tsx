@@ -155,13 +155,12 @@ function OrderDiagram({ g, order, marks, onToggle }: {
               //  WHICH WAY THE LABEL RUNS.  Outward, into the page margin,
               //  wherever there IS a margin: to the left for an inlet, to the
               //  right for the last unit's outlet.  A middle unit's outlet has
-              //  only the 34 px gap before the next box, which no label fits
-              //  in, so it keeps the inward anchor it has always had and sits
-              //  over its own unit -- a pre-existing crowding this slice does
-              //  not make worse and does not pretend to fix.
+              //  only the 34 px gap before the next box: its label is centred
+              //  there, clear of both boxes.
               const outward = inlet
                 || (pos.get(u) ?? 0) === order.length - 1;
-              const anchor = outward === inlet ? "end" : "start";
+              const anchor = !outward ? "middle" : inlet ? "end" : "start";
+              const xLabel = outward ? x : cx(u) + BOX_W / 2 + GAP / 2;
               return (
                 <g key={e.name} style={{ cursor: "pointer" }}
                   onClick={() => onToggle(e.name)}
@@ -186,14 +185,14 @@ function OrderDiagram({ g, order, marks, onToggle }: {
                        was -- every label ran straight across the unit it
                        belongs to, and the moment a verdict word was appended
                        the collision was unreadable.  */}
-                  <text x={x} y={y - 5} textAnchor={anchor}
+                  <text x={xLabel} y={y - 5} textAnchor={anchor}
                     fontSize={8.5} fill={fault ? ink : INK}>{e.name}</text>
                   {/*  The verdict word goes on its own line rather than beside
                        the name.  A stub has only the page margin to write in,
                        and "freshFeed  (UNCONSUMED TEAR)" on one line is wider
                        than any margin that leaves the boxes readable.  */}
                   {fault && (
-                    <text x={x} y={y + 10} textAnchor={anchor}
+                    <text x={xLabel} y={y + 10} textAnchor={anchor}
                       fontSize={8.5} fill={ink}>{fault}</text>
                   )}
                 </g>
@@ -266,7 +265,7 @@ function Rows({ head, rows }: { head: readonly string[]; rows: readonly (readonl
         <tbody>
           {rows.map((r, i) => (
             <tr key={i}>{r.map((c, j) => (
-              <td key={j} style={{ textAlign: j === 0 ? "left" : "right", padding: "2px 10px",
+              <td key={j} style={{ textAlign: j === 0 || /^[a-z]{2,} .* /i.test(c) ? "left" : "right", padding: "2px 10px",
                 fontVariantNumeric: "tabular-nums" }}>{c}</td>))}
             </tr>))}
         </tbody>

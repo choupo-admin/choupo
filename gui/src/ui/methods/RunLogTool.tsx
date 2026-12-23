@@ -716,7 +716,7 @@ export function RunLogTool(): JSX.Element {
         <>
           <Rows head={["event", "line", "text"]}
             rows={events.map(([name, l]) => [name, l ? String(l.n) : "-",
-              l ? l.text.trim().slice(0, 90) : "not printed"])} />
+              l ? l.text.trim().slice(0, 160) : "not printed"])} />
           <Text size="sm">
             The recycle verdict stands at line {convL?.n ?? "-"}, before the final pass at
             line {passL?.n ?? "-"}.  Unit banners printed before the final pass: {before};

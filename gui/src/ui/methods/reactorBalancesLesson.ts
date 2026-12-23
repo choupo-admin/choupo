@@ -319,7 +319,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       { step: "Steady energy balance of the reacting volume, with no shaft work.",
         eq: String.raw`\dot Q = \sum_j F_j\,h_j(T) - \sum_j F_{j0}\,h_j(T_0)` },
       { step: "Isothermal reactor, \\(T = T_0\\): the flows differ by \\(\\nu_j\\,\\xi\\), and "
-        + "\\(\\Delta H_\mathrm{rxn} = \\sum_j \\nu_j h_j\\).",
+        + "\\(\\Delta H_\\mathrm{rxn} = \\sum_j \\nu_j h_j\\).",
         eq: String.raw`\dot Q = \xi\,\Delta H_\mathrm{rxn}(T)` },
       { step: "Adiabatic reactor, \\(\\dot Q = 0\\), with a constant molar heat capacity of the mixture and "
         + "\\(\\xi = F_{A0}X\\) for a coefficient of \\(-1\\) on A.",
@@ -329,7 +329,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       { sym: "T", means: "Temperature of the reactor outlet.", unit: "K" },
       { sym: "T_0", means: "Temperature of the feed.", unit: "K" },
       { sym: "\\Delta T_\\mathrm{ad}", means: "Adiabatic temperature rise at complete conversion of A.", unit: "K" },
-      { sym: "\\Delta H_\mathrm{rxn}", means: "Enthalpy of reaction per mole of A reacted; negative for an exothermic reaction.", unit: "J/mol" },
+      { sym: "\\Delta H_\\mathrm{rxn}", means: "Enthalpy of reaction per mole of A reacted; negative for an exothermic reaction.", unit: "J/mol" },
       { sym: "y_{A0}", means: "Mole fraction of A in the feed.", unit: "-" },
       { sym: "\\bar{c}_p", means: "Mean molar heat capacity of the reacting mixture, per mole of feed.", unit: "J/(mol K)" },
       { sym: "\\dot Q", means: "Heat added to the reactor through its wall, positive into the reactor; negative when heat is removed.", unit: "W" },
@@ -337,7 +337,7 @@ export const REACTOR_STEPS: readonly LessonStep[] = [
       { sym: "F_0", means: "Total molar flow of the feed.", unit: "mol/s" },
     ],
     note: "For a liquid the same rise is written with the concentration of the feed and the volumetric "
-      + "heat capacity: \\(\\Delta T_\\mathrm{ad} = (-\\Delta H_\mathrm{rxn})\\,C_{A0}/(\\rho\\,c_p)\\), with \\(\\rho\\) "
+      + "heat capacity: \\(\\Delta T_\\mathrm{ad} = (-\\Delta H_\\mathrm{rxn})\\,C_{A0}/(\\rho\\,c_p)\\), with \\(\\rho\\) "
       + "the density in kg/m³ and \\(c_p\\) the specific heat capacity in J/(kg K).  A cooled reactor lies "
       + "between the two limits: its balance keeps a term \\(U A (T_c - T)\\) for the heat exchanged with a "
       + "coolant at \\(T_c\\).",

@@ -50,7 +50,8 @@ function LegRows({ legs, label }: { legs: readonly Leg[]; label: string }): JSX.
         <Table.Tr key={`${label}${l.from}${l.to}`} data-leg={`${l.from}-${l.to}`}>
           <Table.Td>{label}</Table.Td>
           <Table.Td>{l.from} → {l.to}</Table.Td>
-          <Table.Td>{l.kind === "isobar" ? "heat at constant P" : "compress at constant T"}</Table.Td>
+          <Table.Td>{l.kind === "isobar" ? (l.Q >= 0 ? "heat at constant P" : "cool at constant P")
+            : (l.Q >= 0 ? "expand at constant T" : "compress at constant T")}</Table.Td>
           <Table.Td>{FORMULA[l.kind]}</Table.Td>
           <Table.Td style={{ textAlign: "right" }}>{g6(l.Q)}</Table.Td>
           <Table.Td style={{ textAlign: "right" }}>{g6(l.dS)}</Table.Td>
@@ -74,7 +75,7 @@ export function StateFunctionExample({ run, busy, err }: { run: RunResult | null
   const engine = { mode: "live", case: STATE_FUNCTION_CASE, busy, runKey: `gas:${p ? 1 : 0}` } as const;
   return (
     <Box p="xs" style={CARD} data-card="example-state-functions">
-      <Title order={5}>Example 3. One gas, two paths and a cycle (engine run)</Title>
+      <Title order={5}>Example 1. One gas, two paths and a cycle (engine run)</Title>
       <Text size="sm" mt={4}>
         One ideal gas, nitrogen with the ideal-gas model of the engine, goes from A (300 K, 1 bar) to B (600 K,
         5 bar) in two ways.  Path 1 heats it at constant pressure to C1 (600 K, 1 bar) and then compresses it at
@@ -146,7 +147,7 @@ export function StateFunctionExample({ run, busy, err }: { run: RunResult | null
                   <Table.Td>cycle</Table.Td><Table.Td>A → A</Table.Td><Table.Td>sum of the four legs</Table.Td>
                   <Table.Td>∮δQ and ∮dS</Table.Td>
                   <Table.Td style={{ textAlign: "right" }}>{g6(p.cycleQ)}</Table.Td>
-                  <Table.Td style={{ textAlign: "right" }}>{fx(9)(p.cycleDS)}</Table.Td>
+                  <Table.Td style={{ textAlign: "right" }}>{fx(4)(p.cycleDS)}</Table.Td>
                 </Table.Tr>
               </Table.Tbody>
             </Table>
@@ -154,7 +155,7 @@ export function StateFunctionExample({ run, busy, err }: { run: RunResult | null
           <OriginMark of="page" arithmetic="∮dS = Σ Δs over the four legs; ∮δQ = Σ Q over the four legs; work done on the gas = −∮δQ, because ∮dU = 0"
             note="the sums are the page's; the entropy sum is zero to the rounding of the engine's printed digits" />
           <Text size="sm" mt={4} data-cycle="">
-            Around the cycle the entropy returns to its starting value, ∮dS = {fx(9)(p.cycleDS)} J/(mol K), and the
+            Around the cycle the entropy returns to its starting value, ∮dS = {fx(4)(p.cycleDS)} J/(mol K), and the
             heat does not: ∮δQ = {g5(p.cycleQ)} J/mol.  The energy of the gas also returns to its value, so this
             net heat is the net work: {g5(p.cycleW)} J/mol of work is done on the gas and the same amount of heat
             leaves it, the cycle of a heat pump.  A property integrates to zero around a closed path, a path

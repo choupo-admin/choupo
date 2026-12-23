@@ -128,7 +128,7 @@ const secondRun = { operationResults: [
   op("turbineOutlet", 354.466736, 0.9498525402, 45571.4019422, 2529.6365, 7.2669062),
 ] } as unknown as RunResult;
 
-/** The gas run of Example 3 and problem 4, built from the case's golden rows (the numbers the engine printed). */
+/** The gas run of Example 1 and problem 4, built from the case's golden rows (the numbers the engine printed). */
 const gasGolden = golden("props/thermo/stateFunction01_two_paths_ideal_gas");
 const gasRun = { operationResults: ["A", "C1", "B", "C2", "D", "E"].map((name) => ({
   name, diagnostics: Object.fromEntries(["T", "P", "H_real", "S_real"].map((k) => [k, gasGolden(`diag ${name} ${k}`)])),

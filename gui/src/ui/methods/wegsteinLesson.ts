@@ -397,7 +397,7 @@ q &= \operatorname{clamp}\!\left( \frac{s}{s - 1},\ q_\mathrm{min},\ q_\mathrm{m
       { sym: "\\mathrm{scale}_i", means: "the characteristic size of variable i, which makes each residual entry dimensionless before the entries are compared" },
       { sym: "r_i", means: "entry i of the tear residual after division by its scale" },
     ],
-    note: "In the engine: Flowsheet.cpp:3915 (the Wegstein test), the norm at Flowsheet.cpp:2133-2142, the pressure "
+    note: "In the engine: Flowsheet.cpp:3974 (the Wegstein test), the norm at Flowsheet.cpp:2133-2142, the pressure "
       + "in bar at Flowsheet.cpp:2038-2043; the Newton scales at Flowsheet.cpp:4141-4160, applied at Flowsheet.cpp:4217, with the engine's own "
       + "comment on the latent under-convergence of the unscaled test at Flowsheet.cpp:4143-4144; the physical "
       + "residuals at Flowsheet.cpp:2149-2154.",
@@ -443,9 +443,8 @@ export const WEGSTEIN_LIMITS: readonly LessonLimit[] = [
     id: "clamp-keys",
     title: "Clamp keys of the engine panel",
     body: "recycleWegsteinQmin and recycleWegsteinQmax are engine keys read from the solverDict.  The "
-      + "witness case carries them commented out, and the engine runs below append them to the "
-      + "solverDict.  Counted on the corpus on 2026-11-19: seven cases select recycleSolver Wegstein "
-      + "and four declare the clamp (swro01 -5, evaporator05 -0.7, membrane27 -100, rankine02 0).",
+      + "witness case carries them commented out, and the engine runs of the chapter append them to the "
+      + "solverDict.",
   },
   {
     id: "state-not-torn",

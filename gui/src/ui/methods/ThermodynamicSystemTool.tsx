@@ -208,7 +208,7 @@ function TurbineExample({ f, busy, err }: { f: DeviceFacts; busy: boolean; err: 
   const ref = isentropicReference(f);
   return (
     <Box p="xs" style={CARD} data-card="example-turbine">
-      <Title order={5}>Example 1. Steam turbine: steady and adiabatic (engine run)</Title>
+      <Title order={5}>Example 3. Steam turbine: steady and adiabatic (engine run)</Title>
       <Text size="sm" mt={4}>
         Superheated steam expands in a turbine to a pressure at which the exhaust is wet.  The case declares
         the shaft work and the isentropic efficiency; the exhaust pressure and the exhaust state are results.
@@ -251,9 +251,9 @@ function CondenserExample({ f, busy, err }: { f: DeviceFacts; busy: boolean; err
   const atWater = generationAt(f, COOLING_WATER_T);
   return (
     <Box p="xs" style={CARD} data-card="example-condenser">
-      <Title order={5}>Example 2. Condenser of that exhaust: steady, with heat (engine run)</Title>
+      <Title order={5}>Example 4. Condenser of that exhaust: steady, with heat (engine run)</Title>
       <Text size="sm" mt={4}>
-        The wet exhaust of Example 1 is condensed to saturated liquid at its own pressure.  One switch is
+        The wet exhaust of Example 3 is condensed to saturated liquid at its own pressure.  One switch is
         thrown: steady.  No shaft crosses the boundary, and the duty is the enthalpy change of the stream.  The case is
         the turbine followed by the condenser, run as shipped.
       </Text>
@@ -374,7 +374,7 @@ function Problems({ runs, busy, err }: { runs: ProblemRuns; busy: boolean; err: 
     <Stack gap="sm" data-problems="">
       <Busy busy={busy} err={err} what="computing the states of the problems" />
       <OriginMark of="engine" run={liveRun(FLASH_WITNESS, busy, `problems:${key}`)}
-        note="problems 1 and 2: every h, s, temperature and vapour fraction of the worked solutions is a state returned by the engine's flashSpec operation for the pairs pressure and enthalpy or pressure and entropy, on water by IAPWS-IF97; problem 3: the engine line is a run of the air heater case as shipped; problem 4: the enthalpy and entropy of the states D, E, C2 and B of the case of Example 3" />
+        note="problems 1 and 2: every h, s, temperature and vapour fraction of the worked solutions is a state returned by the engine's flashSpec operation for the pairs pressure and enthalpy or pressure and entropy, on water by IAPWS-IF97; problem 3: the engine line is a run of the air heater case as shipped; problem 4: the enthalpy and entropy of the states D, E, C2 and B of the case of Example 1" />
       <OriginMark of={["page", "assumption"]}
         assumed={<>the states of the three statements; in problem 3 a constant heat capacity
           of {SYSTEM_PROBLEM.heater.cp} J/(mol K) and a source at {SYSTEM_PROBLEM.heater.Tsource} K</>}

@@ -328,10 +328,10 @@ export function StateFunctionScales({ run, reducedMotion }: { run: RunResult | n
   return (
     <Box p="xs" mt="sm" style={CARD} data-card="state-function-scales" data-animated={motion ? "yes" : "no"}
       data-reduced-motion={reduced ? "yes" : "no"}>
-      <Title order={5}>Example 4. The same change at three scales</Title>
+      <Title order={5}>Example 2. The same change at three scales</Title>
       <Text size="sm" mt={4}>
         One colour per meaning in every panel: path 1, path 2, and the entropy.  The scale control picks the panel in
-        focus; the other two stay visible.  Moving along the two paths of Example 3 is the macroscopic view; doubling
+        focus; the other two stay visible.  Moving along the two paths of Example 1 is the macroscopic view; doubling
         the volume (state A to state D) is counted in the molecular and the quantum panels.
       </Text>
       <Legend />

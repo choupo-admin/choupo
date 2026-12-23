@@ -675,7 +675,8 @@ const FINDING_WORDS = [
 
 export function planFindings(log: string | null | undefined): string[] {
   if (!log) return [];
-  return log.split("\n").map((l) => l.trim())
+  //  In the browser each standard-error line of the engine arrives marked.
+  return log.split("\n").map((l) => l.replace(/^\[stderr\]/, "").trim())
     .filter((l) => FINDING_WORDS.some((w) => l.startsWith(w)));
 }
 
