@@ -7,6 +7,6 @@
 |        |     O ptimization  |                                               |
 \*-----------------------------------------------------------------------------*/
 application  choupoProps;
-tier         tutorial;
+tier         witness;
 description  "Freeze-concentration scan: a 10 mol% ethanol liquor cooled from 0 to -20 C, one SLE flash per kelvin -- the ice point, the liquor concentrating along the freezing-point-depression identity";
 verbosity    3;

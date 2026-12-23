@@ -10,7 +10,7 @@
   methane06_assembled / controlDict
   + the ethane route (two CH3 recombine): the assembled mechanism.
 \*---------------------------------------------------------------------------*/
-tier          tutorial;
+tier          witness;
 application   choupoBatch;
 description   "+ the ethane route (two CH3 recombine): the assembled mechanism (Petersen, Davidson & Hanson 1999, mixture 2, 1244 K, 114.4 atm)";
 verbosity     3;

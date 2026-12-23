@@ -30,7 +30,7 @@
   decay when the OH seed is large.
 \*---------------------------------------------------------------------------*/
 
-tier          tutorial;
+tier          witness;
 application   choupoBatch;
 description   "Flash-photolysis cell: a trace of OH decaying in H2/N2 at 1000 K, 1 bar, isothermal (O Conaire 2004 H2/O2 kinetics); the signal the EduTool how-do-we-know-k fits for k";
 
