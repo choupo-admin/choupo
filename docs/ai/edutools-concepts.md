@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 319 concepts, each with one home section, and 1597 links to them from the prose of 169 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 319 concepts, each with one home section, and 1598 links to them from the prose of 169 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -108,7 +108,7 @@ There are 319 concepts, each with one home section, and 1597 links to them from 
 | Gibbs-Duhem relation (`gibbs-duhem`) | Gibbs-Duhem | `gibbs-chemical-potential`: What cannot vary independently (`step=what-cannot-vary-independently`) | 11 chapters |
 | Equilibrium criterion (`equilibrium-criterion`) | criterion of equilibrium, equilibrium criteria, criterion for equilibrium, equal chemical potentials, equality of the chemical potentials | `gibbs-chemical-potential`: Equilibrium as the minimum of the Gibbs energy (`step=equilibrium-as-the-minimum-of-the-gibbs-energy`) | 3 chapters |
 | Fugacity (`fugacity`) | fugacities | `gibbs-chemical-potential`: The chemical potential on a pressure scale and on a composition scale (`step=the-chemical-potential-on-a-pressure-scale-and-on-a-composition-scale`) | 21 chapters |
-| Vapour pressure (`vapour-pressure`) | vapor pressure | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 34 chapters |
+| Vapour pressure (`vapour-pressure`) | vapor pressure | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 35 chapters |
 | Saturation (`saturation`) | saturation line, saturation curve, saturation pressure, saturation temperature, saturated liquid, saturated vapour, saturated vapor, saturated steam | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 37 chapters |
 | Triple point (`triple-point`) | - | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 6 chapters |
 | Critical point (`critical-point`) | - | `pure-fluid-states`: The saturation line: vapour pressure against temperature (`step=the-saturation-line-vapour-pressure-against-temperature`) | 12 chapters |

@@ -446,6 +446,9 @@ function Freeze(): JSX.Element {
       ))}
       <Label x={61} y={136} anchor="middle">shelves with vials</Label>
       <line x1={108} y1={72} x2={128} y2={72} stroke={VAPOUR_COLOR} strokeWidth={2.4} />
+      {/* the isolation valve between the chamber and the condenser */}
+      <path d="M112,65 L124,79 L124,65 L112,79 Z" {...body} />
+      <Label x={118} y={58} anchor="middle">valve</Label>
       {/* the condenser is a COLD surface, never the colour of the feed */}
       <rect x={128} y={44} width={34} height={56} rx={3} {...body} />
       <path d="M134,52 L156,58 L134,64 L156,70 L134,76 L156,82 L134,88 L156,94" fill="none"

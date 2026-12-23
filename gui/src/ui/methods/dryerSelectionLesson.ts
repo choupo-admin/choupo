@@ -145,7 +145,13 @@ export const DRYER_SELECTION_STEPS: readonly LessonStep[] = [
       + "keeps the flavour better (Mujumdar p.22).  The higher cost of freeze drying comes from the "
       + "vacuum, the cold condenser and the long cycle, not from a lower heat of sublimation; the "
       + "book's sentence to the contrary is checked against its own Chapter 11 in Limits and "
-      + "sources.",
+      + "sources.  The vacuum pump does not carry the water away: the condenser does, because the "
+      + "{@vapour-pressure|vapour pressure} of its ice is below that of the ice in the product.  The pump empties the "
+      + "chamber at the start and then removes the air that leaks in.  Air left inside is swept to "
+      + "the condenser by the vapour and gathers there as a layer the vapour has to diffuse through, "
+      + "so a little of it slows the drying much.  With the air removed, the vapour can flow as fast "
+      + "as the pressure difference drives it, up to the speed of sound in the duct, which is the ceiling "
+      + "of the drying rate.  A valve in that duct separates the chamber from the condenser.",
   },
   {
     n: 3,

@@ -2,7 +2,7 @@
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
   "conceptCount": 319,
-  "linkCount": 1597,
+  "linkCount": 1598,
   "chapterCount": 169,
   "concepts": [
     {
@@ -3413,6 +3413,10 @@
         },
         {
           "tool": "pump-system",
+          "marks": 1
+        },
+        {
+          "tool": "dryer-selection",
           "marks": 1
         },
         {
@@ -14004,7 +14008,7 @@
         },
         {
           "concept": "pitzer-equations",
-          "in": "Pitzer mixing terms"
+          "in": "Two salts with one ion in common"
         },
         {
           "concept": "debye-huckel-limiting-law",
@@ -15169,6 +15173,10 @@
       "marks": [
         {
           "concept": "wet-bulb-temperature",
+          "in": "Heat-sensitive materials"
+        },
+        {
+          "concept": "vapour-pressure",
           "in": "Heat-sensitive materials"
         },
         {

@@ -2297,6 +2297,35 @@
             "evidence": "doc.cfd.direct/openfoam/user-guide-v12/fvsolution: the pitzDaily example p {relTol 0.01} and pFinal {relTol 0}, and the text that the first solutions of a step use the settings with relTol 0.01 and only the last uses the Final ones, read 2026-11-24",
             "date": "2026-11-24"
           }
+        },
+        {
+          "text": "Burden, R. L.; Faires, J. D.; Burden, A. M. (2015). Numerical Analysis, 10th ed. Cengage Learning. ISBN 978-1-305-25366-7.",
+          "url": "https://openlibrary.org/isbn/9781305253667",
+          "note": "The convergence of fixed-point iteration.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9781305253667 fetched 2026-12-23: title, publisher and year 2015 match; the book was not read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Westerberg, A. W.; Hutchison, H. P.; Motard, R. L.; Winter, P. (1979). Process Flowsheeting. Cambridge University Press. ISBN 0-521-22043-2.",
+          "note": "The recycle of a flowsheet as a fixed-point iteration, and its bounded acceleration.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library search (title Process Flowsheeting, author Westerberg): CUP, 1979, ISBN 0521220432; review in Chemie Ingenieur Technik 52(12) 965 (1980), doi 10.1002/cite.330521207 (C259 numerics audit)",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "text": "Nocedal, J.; Wright, S. J. (2006). Numerical Optimization, 2nd ed. Springer Series in Operations Research and Financial Engineering. Springer. ISBN 978-0-387-30303-1.",
+          "doi": "10.1007/978-0-387-40065-5",
+          "note": "The line search and the inexact Newton step.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-0-387-40065-5: authors, title, series and year 2006 matched (the DOI is of the online edition of the same book)",
+            "date": "2026-11-24"
+          }
         }
       ]
     },
@@ -2422,6 +2451,46 @@
             "method": "crossref",
             "evidence": "api.crossref.org/works/10.1016/0378-3812(82)85001-2: author, title, container, volume 9, pages 1-19 and year 1982 matched (C535, 2026-12-06)",
             "date": "2026-12-06"
+          }
+        },
+        {
+          "text": "Golub, G. H.; Van Loan, C. F. (2013). Matrix Computations, 4th ed. Johns Hopkins University Press. ISBN 978-1-4214-0794-4.",
+          "url": "https://openlibrary.org/isbn/9781421407944",
+          "note": "Elimination, its pivoting and the banded and symmetric factorizations.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9781421407944 fetched 2026-12-23: title Matrix computations, Johns Hopkins University Press; the book was not read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Strang, G. (2016). Introduction to Linear Algebra, 5th ed. Wellesley-Cambridge Press. ISBN 978-0-9802327-7-6.",
+          "url": "https://openlibrary.org/isbn/9780980232776",
+          "note": "Eigenvalues and eigenvectors.",
+          "verified": {
+            "method": "catalogue",
+            "evidence": "Open Library ISBN 9780980232776 fetched 2026-12-23: title, publisher and year 2016 match; the book was not read",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Shewchuk, J. R. (1994). An Introduction to the Conjugate Gradient Method Without the Agonizing Pain, edition 1 1/4. School of Computer Science, Carnegie Mellon University.",
+          "url": "https://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf",
+          "note": "Steepest descent and conjugate gradient.",
+          "verified": {
+            "method": "pdf",
+            "evidence": "title page of the PDF opened 2026-12-23: title, author, edition, date 4 August 1994 and school match",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "text": "Nocedal, J.; Wright, S. J. (2006). Numerical Optimization, 2nd ed. Springer Series in Operations Research and Financial Engineering. Springer. ISBN 978-0-387-30303-1.",
+          "doi": "10.1007/978-0-387-40065-5",
+          "note": "The conjugate gradient method.",
+          "verified": {
+            "method": "crossref",
+            "evidence": "api.crossref.org/works/10.1007/978-0-387-40065-5: authors, title, series and year 2006 matched (the DOI is of the online edition of the same book)",
+            "date": "2026-11-24"
           }
         }
       ]

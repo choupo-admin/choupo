@@ -1250,7 +1250,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/fastSlowLesson.ts": 1,
     "gui/src/ui/methods/fluidisedBedsLesson.ts": 2,
     "gui/src/ui/methods/gmpLayoutExercise.ts": 3,
-    "gui/src/ui/methods/ipStrategyLesson.ts": 14,
+    "gui/src/ui/methods/ipStrategyLesson.ts": 9,
     "gui/src/ui/methods/knobPanel.tsx": 1,
     "gui/src/ui/methods/kremserLesson.ts": 1,
     "gui/src/ui/methods/layoutExercise.ts": 1,

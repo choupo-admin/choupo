@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 150 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 156 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -327,3 +327,20 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 150 o
 | data curation | 2 | tutorials/props/curation/curate04_nrtl_methanol_water | a second study held out |
 | data consistency | 1 | tutorials/props/thermo/temperature02_engineers_ladder | a record against its own boiling point |
 | data consistency | 2 | tutorials/props/compare/compare_vle_etoh_water | area and Gibbs-Duhem tests |
+| recycle | 1 (canonical) | tutorials/steady/flowsheets/process03_recycle | tear and relaxation |
+| recycle | 2 * | tutorials/steady/flowsheets/recycle02_dominant_eigenvalue | how fast the tear converges |
+| recycle | 3 * | tutorials/steady/flowsheets/cavett01_recycle_train | several nested recycles |
+| optimization | 1 (canonical) | tutorials/steady/optimisation/optim04_membrane_recovery_scaling | BFGS, shadow prices |
+| optimization | 2 | tutorials/steady/optimisation/optim16_sqp_dfp_vs_bfgs | the other update formula |
+| integer variables | 1 (canonical) | tutorials/steady/optimisation/optim06_integer_stages | enumeration |
+| integer variables | 2 | tutorials/steady/optimisation/optim07_mads_mixed_column | one direct-search run |
+| integer variables | 3 | tutorials/steady/optimisation/optim12_mads_search | a search step |
+| integer variables | 4 | tutorials/steady/optimisation/optim15_column_relaxation_optim06_twin | relaxation of the first step |
+| integer variables | 5 | tutorials/steady/optimisation/optim13_column_relaxation_biegler | the feed stage too |
+| integer variables | 6 | tutorials/steady/optimisation/optim14_column_relaxation_mt1 | two feeds, 39 stages |
+| integer variables | 7 | tutorials/steady/optimisation/optim17_integer_search_column | two integers searched together |
+| expensive runs | 1 * | tutorials/steady/optimisation/optim08_bayesian_membrane | Bayesian optimization |
+| expensive runs | 2 | tutorials/steady/optimisation/optim11_mads_parallel_recycle | evaluations in parallel |
+| Gibbs minimization | 1 | tutorials/steady/gibbs/gibbs14_interior_point | barrier on a condensed phase |
+| water analysis | 1 * | tutorials/steady/flash/analysis01_water_analysis_inlet | base case |
+| water analysis | 2 | tutorials/steady/flash/analysis02_weighted_least_squares | reconciliation by weighted least squares |

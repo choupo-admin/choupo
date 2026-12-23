@@ -222,7 +222,7 @@ From equations and measurements to a verifiable result: property data, regressio
 - Tear streams (where to cut a recycle) (`tear-streams`, C): Where to cut a recycle: tears, declared order and the engine's refusals.
 - Quadratic programming with constraints (active set) (`active-set-qp`, A): The working set of a constrained quadratic programme, and its multipliers.
 - Quasi-Newton methods: DFP and BFGS (`quasi-newton`, A): How an optimiser learns curvature from its steps: DFP and BFGS.
-- Optimisation of a flowsheet (`optimizers`, A): Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices.
+- Optimisation of a flowsheet (`optimizers`, A): Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables (MINLP).
 - Local optima and a bound (`global-optimisation`, A): Local optima of a blend, and the bound that closes the gap.
 - Interior-point method: barrier, filter and restoration (`interior-point`, A): Interior-point optimizer: barrier, filter, restoration and inertia, from recorded runs.
 
