@@ -500,7 +500,7 @@ export interface CertificateRuns {
 const cell = (children: ReactNode, bold = false): JSX.Element =>
   <Table.Td style={{ verticalAlign: "top", fontWeight: bold ? 700 : undefined }}>{children}</Table.Td>;
 
-/** Example 8: the verdicts of the certificate, and one feed judged three ways. */
+/** Example 7: the verdicts of the certificate, and one feed judged three ways. */
 export function CertificateEngineExample({ runs }: { runs: CertificateRuns }): JSX.Element {
   const bin = parseCertificates(runs.binary);
   const ter = parseCertificates(runs.ternary);
@@ -518,8 +518,8 @@ export function CertificateEngineExample({ runs }: { runs: CertificateRuns }): J
     ...(marg ? [marg.sentence] : []),
   ];
   return (
-    <Box px="sm" py={8} data-example={8} style={{ border: `1px solid ${BORDER}`, borderRadius: 4 }}>
-      <Title order={5}>Example 8. One feed judged three ways</Title>
+    <Box px="sm" py={8} data-example={7} style={{ border: `1px solid ${BORDER}`, borderRadius: 4 }}>
+      <Title order={5}>Example 7. One feed judged three ways</Title>
       <Box mt={4} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
         <OriginMark of="engine" run={{ mode: "live", case: "props/thermo/stability02_water_ethanol_benzene", busy: false }}
           note="the logs of the engine's runs of stability01_ethanol_water, stability02_water_ethanol_benzene and vlle08_ll_local_minimum_witness, read line by line; no number on this card is typed" />
@@ -664,17 +664,17 @@ export function TwoRoutes(): JSX.Element {
       caption="Two routes to the same two liquids. Above: the test has already found where a second liquid starts, and the flash goes from there to the answer. Below: the same answer sought again from several starts by comparing values of G."
     >
       <Label x={10} y={20} t="Stability-driven route (the default)" anchor="start" weight={700} size={13} />
-      <Step x={10} y={30} w={150} t="test finds the incipient liquid" c={BLUE} />
-      <Arr x1={162} x2={196} y={47} />
-      <Step x={198} y={30} w={150} t="split from that liquid" c={GREEN} />
-      <Arr x1={350} x2={384} y={47} />
-      <Step x={386} y={30} w={190} t="Newton on equal activities" c={ORANGE} />
+      <Step x={6} y={30} w={178} t="test finds the incipient liquid" c={BLUE} />
+      <Arr x1={186} x2={208} y={47} />
+      <Step x={210} y={30} w={178} t="split from that liquid" c={GREEN} />
+      <Arr x1={390} x2={412} y={47} />
+      <Step x={414} y={30} w={180} t="Newton on equal activities" c={ORANGE} />
       <Label x={10} y={102} t="Minimisation first (model gibbsMinimisation)" anchor="start" weight={700} size={13} />
-      <Step x={10} y={112} w={150} t="start again, from six places" c={BLUE} />
-      <Arr x1={162} x2={196} y={129} />
-      <Step x={198} y={112} w={150} t="compare G, hundreds of times" c={RED} />
-      <Arr x1={350} x2={384} y={129} />
-      <Step x={386} y={112} w={190} t="Newton on equal activities" c={ORANGE} />
+      <Step x={6} y={112} w={178} t="start again, from six places" c={BLUE} />
+      <Arr x1={186} x2={208} y={129} />
+      <Step x={210} y={112} w={178} t="compare G, hundreds of times" c={RED} />
+      <Arr x1={390} x2={412} y={129} />
+      <Step x={414} y={112} w={180} t="Newton on equal activities" c={ORANGE} />
     </Fig>
   );
 }
@@ -694,7 +694,7 @@ export function FlashRoutesTable({ live }: { live: ReturnType<typeof parseStabil
   return (
     <Box data-flash-routes="" style={{ overflowX: "auto" }}>
       <OriginMark of="engine" run={{ mode: "recorded", case: FLASH_ROUTES.case, commit: FLASH_ROUTES.commit }}
-        note="the logs of choupoSolve on vlle01_waterButanol as shipped and with the line `model gibbsMinimisation;` added to the unit (stored; the props case of the figures above cannot carry the word); the run time is the whole process, mostly the reading of the catalogue" />
+        note="the logs of choupoSolve on vlle01_waterButanol as shipped and with the line model gibbsMinimisation; added to the unit (stored; the props case of the figures above cannot carry the word); the run time is the whole process, mostly the reading of the catalogue" />
       <table style={{ borderCollapse: "collapse", fontSize: 13, minWidth: 560 }}>
         <thead><tr>{["", "stability-driven (default)", "minimisation first"].map((h) => <th key={h} style={th}>{h}</th>)}</tr></thead>
         <tbody>{rows.map(([k, x, y]) => (
@@ -717,7 +717,7 @@ export function flashWhyPieces(live: ReturnType<typeof parseStabilityRoute>): Pi
     { kind: "heading", title: "Why this route and not the minimisation" },
     bench(<P>
       The test of the feed has already done the hard part: it has found a composition below the tangent plane, the
-      direction in which a second liquid starts. The earlier route threw that away and searched again, from six places,
+      direction in which a second liquid starts. The minimisation throws that away and searches again, from six places,
       by comparing values of the Gibbs energy. The default route keeps it: from that composition the phase fraction,
       the two compositions and the equal-activity equations follow in a few steps.
     </P>),
@@ -735,7 +735,7 @@ export function flashWhyPieces(live: ReturnType<typeof parseStabilityRoute>): Pi
       What the route can hide: where it finds no pair below the feed&apos;s Gibbs energy, the flash falls back to the
       minimisation and prints a NOTE line, &quot;the route from the incipient phase gave no split (...); falling back
       to the Gibbs minimisation (Nelder-Mead)&quot; (IsothermalFlash.cpp:1146-1149), so the cheaper route never
-      replaces the other silently. The line `model gibbsMinimisation;` selects the minimisation first, for teaching
+      replaces the other silently. The line model gibbsMinimisation; selects the minimisation first, for teaching
       and for a comparison like the one above.
     </P>),
   ];
@@ -764,9 +764,9 @@ export const TRICKS_THREE_WAYS: readonly Trick[] = [
     hides: "A feed with tm between -1e-3 and 0 is called one liquid unless the marginal band catches it.",
     log: "\"unstable = MARGINAL (a split is attempted; it decides)\" (IsothermalFlash.cpp:831-832) and \"a published liquid is marginal: ...\" (IsothermalFlash.cpp:518-525); constants StabilityTest.H:264-275 and the rule StabilityTest.cpp:585-590." },
   { name: "What a substitution counts as converged",
-    what: "A start stops after 100 passes or when the sum of the changes of the mole numbers falls below 1e-6.",
-    why: "The iteration carries no gradient to test, so the size of the step stands in for it.",
-    hides: "A small step is not a flat ground: a slow descent can stop on a slope.",
+    what: "A start stops after 100 passes or when the sum of the changes of the mole numbers falls below 1e-6 and no stationarity residual |ln Y_i + ln gamma_i - h_i| is above 1e-4.",
+    why: "A small step alone is not a flat ground, so the slope at the composition returned is tested as well.",
+    hides: "Close to a critical solution point the step and the slope are both small while the minimum is still some way off; the second-order finish closes that distance.",
     log: "The passes appear as \"substitution steps\" in the work line (StabilityTest.cpp:809-811); the call passes 100 and 1e-6 (IsothermalFlash.cpp:820-821; StabilityTest.cpp:235-243)." },
   { name: "Newton with a shifted Hessian",
     what: "The finish takes Newton steps on tm; when the Hessian is not positive definite, a constant is added to its diagonal (raised tenfold from 1e-3) until the step goes down by a set fraction of the predicted fall (1e-4).",
@@ -834,9 +834,9 @@ export const TRICKS_THREE_WAYS: readonly Trick[] = [
     hides: "The composition returned is the first one found and not the deepest; the converged search of the engine finds the lower value.",
     log: "\"exhibited composition: ...\" and \"tm <= ...\" (StabilityCertificateOp.cpp:103-106; StabilityCertificate.cpp:413-422)." },
   { name: "A stop by name",
-    what: "A model without an interval enclosure of ln gamma (every model but plain NRTL), a feed with a zero mole fraction or an unnormalised feed ends the operation as an error.",
+    what: "A model without an interval enclosure of ln gamma (every model but plain NRTL and UNIQUAC), a feed with a zero mole fraction or an unnormalised feed ends the operation as an error.",
     why: "A made-up verdict would be worse than none.",
-    hides: "Nothing is hidden, but the certificate covers one model family today.",
+    hides: "Nothing is hidden, but the certificate covers two activity models only.",
     log: "\"stabilityCertificate: NOT CERTIFIABLE: <reason>\" with a non-zero exit (StabilityCertificateOp.cpp:88-90; reasons StabilityCertificate.cpp:282-300 and NRTL.cpp:650-655)." },
   { name: "Proven for the model as stored",
     what: "The parameters, the temperature and the feed are taken as the doubles the run holds; the pressure is carried and unused, since an activity model does not depend on it.",

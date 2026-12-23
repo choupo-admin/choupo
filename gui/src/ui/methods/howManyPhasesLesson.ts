@@ -98,12 +98,12 @@ export const PHASES_STEPS: readonly LessonStep[] = [
         + "activity coefficient.", unit: "-" },
       { sym: "a_2", means: "The activity of 1-butanol.", unit: "-" },
       { sym: "a_i", means: "The activity of component i, x_i gamma_i; the engine's "
-        + "`activity` table lists it along the composition.", unit: "-" },
+        + "activity table lists it along the composition.", unit: "-" },
       { sym: "x_i", means: "The mole fraction of component i.", unit: "-" },
       { sym: "\\gamma_i", means: "The activity coefficient of component i from the "
         + "case's activity model (UNIQUAC with the cited parameter set of the case).", unit: "-" },
     ],
-    note: "The engine reports g_mix in J/mol (table `gmix`).  The figures plot g = g_mix/RT, "
+    note: "The engine reports g_mix in J/mol (table gmix).  The figures plot g = g_mix/RT, "
       + "dimensionless, so that the curve, its tangents and the tangent-plane distance share one scale.",
   },
   {
@@ -123,9 +123,9 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       { sym: "z", means: "The composition of the feed, its mole fraction of water; "
         + "the control of the figure.", unit: "-" },
       { sym: "x'", means: "The water mole fraction of the butanol-rich liquid, the "
-        + "left end of the common tangent (the engine's `binodal` table, lower x_1).", unit: "-" },
+        + "left end of the common tangent (the engine's binodal table, lower x_1).", unit: "-" },
       { sym: "x''", means: "The water mole fraction of the water-rich liquid, the "
-        + "right end of the common tangent (`binodal`, higher x_1).", unit: "-" },
+        + "right end of the common tangent (binodal table, higher x_1).", unit: "-" },
       { sym: "\\beta'", means: "The fraction of the feed, in moles, that forms the "
         + "butanol-rich liquid at x'.", unit: "-" },
       { sym: "\\beta''", means: "The fraction of the feed, in moles, that forms the "
@@ -147,7 +147,7 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       { step: "Two compositions share one tangent when both intercepts agree: the common tangent is the statement of equal activities of each component in the two liquids.",
         eq: String.raw`g_{x'}(x_1) = g_{x''}(x_1)` },
     ],
-    note: "The page reads x' and x'' from the engine's liquid-liquid flash (table `binodal`) and "
+    note: "The page reads x' and x'' from the engine's liquid-liquid flash (table binodal) and "
       + "draws the line through them; it runs no search of its own.",
   },
   {
@@ -165,9 +165,9 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "feed, and it is the equilibrium only of a feed for which both lever-rule fractions lie "
       + "between 0 and 1.  The engine's own source states the numerical consequence "
       + "(IsothermalFlash.cpp): an iteration on these equations can converge to the trivial pair "
-      + "with zero {@residual|residual}, a saddle of the Gibbs energy, so its liquid-liquid flash locates the "
-      + "pair by minimising the Gibbs energy and uses the equal-activity equations only to refine "
-      + "it.  In the figure of this section each activity is plotted against composition: inside the "
+      + "with zero {@residual|residual}, a saddle of the Gibbs energy, so its liquid-liquid flash starts "
+      + "them far from the feed, from the second liquid that the stability test finds (the section on the liquid-liquid flash).  "
+      + "In the figure of this section each activity is plotted against composition: inside the "
       + "gap the curves are not monotonic, so one activity level is met at three compositions.",
     formula: String.raw`a_1(x') = a_1(x'') \qquad a_2(x') = a_2(x'') \qquad x' \neq x''`,
     where: [
@@ -251,7 +251,8 @@ export const PHASES_STEPS: readonly LessonStep[] = [
       + "it equals \\(1 - \\exp[-\\mathrm{tm}(y)]\\); it therefore has the stationary compositions and "
       + "the sign of \\(\\mathrm{tm}\\), and at a stationary point it equals \\(1 - S\\).  The "
       + "iteration is the {@fixed-point-iteration|successive substitution} \\(Y_i \\leftarrow \\exp[h_i - \\ln\\gamma_i(y)]\\), "
-      + "at most 100 passes, stopped when \\(\\sum_i|\\Delta Y_i| < 10^{-6}\\).  It is started from "
+      + "at most 100 passes, stopped when \\(\\sum_i|\\Delta Y_i| < 10^{-6}\\) and no component has "
+      + "\\(|\\ln Y_i + \\ln\\gamma_i - h_i|\\) above \\(10^{-4}\\).  It is started from "
       + "each nearly pure component (mole fraction 0.99) and from the feed displaced by 0.05 in mole "
       + "fraction; a caller may add starts.  Three points differ from the textbook procedure, which "
       + "converges each start to a stationary point and decides on the sign there.  (1) The engine "
@@ -425,8 +426,8 @@ export const PHASES_LIMITS: readonly { id: string; title: string; body: string }
     id: "stability-not-split",
     title: "Stability test and phase compositions",
     body: "A negative distance proves instability and gives a starting composition for the "
-      + "phase that forms.  The compositions and amounts of the two liquids come from the flash "
-      + "that minimises G, and the page reads them from its table.",
+      + "phase that forms.  The compositions and amounts of the two liquids come from the liquid-liquid "
+      + "flash, and the page reads them from its table.",
   },
   {
     id: "certificate-model",

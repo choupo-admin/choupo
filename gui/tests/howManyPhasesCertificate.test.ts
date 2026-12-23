@@ -235,7 +235,7 @@ describe("the section as drawn", () => {
     expect(html).toContain("data-three-ways");
     expect(html).toContain("data-marginal");
     for (const w of ["PROVEN STABLE", "UNSTABLE"]) expect(text).toContain(w);
-    expect(html).toContain('data-example="8"');
+    expect(html).toContain('data-example="7"');
     expect(html).toContain('data-example="by-hand"');
     expect(html).toContain("data-flash-routes");
     expect(html).toContain("data-flash-live");
@@ -245,10 +245,10 @@ describe("the section as drawn", () => {
     expect(i("In plain words: a field with a hole")).toBeGreaterThan(-1);
     expect(i("In plain words: a field with a hole")).toBeLessThan(i("Worked by hand"));
     expect(i("Worked by hand")).toBeLessThan(i(PHASES_QUIZ.find((q) => q.id === "search-vs-proof")!.q));
-    expect(i(PHASES_QUIZ.find((q) => q.id === "exhibit-not-lowest")!.q)).toBeLessThan(i("Example 8."));
-    expect(i("Example 8.")).toBeLessThan(i("The tricks nobody mentions"));
+    expect(i(PHASES_QUIZ.find((q) => q.id === "exhibit-not-lowest")!.q)).toBeLessThan(i("Example 7."));
+    expect(i("Example 7.")).toBeLessThan(i("The tricks nobody mentions"));
     expect(i("The tricks nobody mentions")).toBeLessThan(i("Liquid-liquid flash from the stability test"));
-    expect(i("Why this route and not the minimisation")).toBeGreaterThan(i("Example 7."));
+    expect(i("Why this route and not the minimisation")).toBeGreaterThan(i("Example 8."));
     expect(text).not.toContain("nobody tells");
     expect(html.split("data-four-sentences=").length - 1).toBe(2 + 0);
   });

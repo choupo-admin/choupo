@@ -216,16 +216,16 @@ export const MIXTURE_STEPS: readonly LessonStep[] = [
       + "composition between them lowers its Gibbs energy by separating into two liquids.  The condition "
       + "for a single stable liquid is that the second derivative of the Gibbs energy of mixing against "
       + "\\(x_1\\) is positive at every composition, which in terms of the coefficients is the inequality "
-      + "below.  The chapter How many phases takes the construction of the two-liquid equilibrium.",
+      + "below.  The chapter “Phase stability and the tangent plane” takes the construction of the two-liquid equilibrium.",
     formula: String.raw`\text{azeotrope:}\;\; \gamma_1 P_1^{\mathrm{sat}} = \gamma_2 P_2^{\mathrm{sat}} = P, \qquad \text{one liquid:}\;\; \frac{\mathrm{d}^2 (\Delta G^{\mathrm{mix}}/RT)}{\mathrm{d}x_1^2} = \frac{1}{x_1 x_2} + \frac{\mathrm{d}}{\mathrm{d}x_1}\ln\frac{\gamma_1}{\gamma_2} > 0`,
     where: [
       { sym: "\\Delta G^{\\mathrm{mix}}", means: "Gibbs energy of mixing, per mole of mixture.", unit: "J/mol" },
     ],
     leadsTo: {
       tool: "how-many-phases",
-      toolLabel: "How many phases",
+      toolLabel: "Phase stability and the tangent plane",
       stepTitle: "Tangent-plane distance",
-      body: "The chapter How many phases takes the convexity condition of this section to the tangent-plane test "
+      body: "The chapter “Phase stability and the tangent plane” takes the convexity condition of this section to the tangent-plane test "
         + "and the construction of the two liquids.",
     },
     note: "For the symmetric form \\(G^{\\mathrm{E}}/RT = A\\,x_1 x_2\\) the condition fails at \\(x_1 = 1/2\\) "
@@ -353,7 +353,7 @@ const B = MIXTURE_PROBLEM;
 export const MIXTURE_PROBLEMS: readonly MixtureProblem[] = [
   {
     n: 1, title: "Bubble pressure and azeotrope of a Margules mixture",
-    statement: `A binary has \\(\\ln\\gamma_1 = A\\,x_2^2\\) and \\(\\ln\\gamma_2 = A\\,x_1^2\\) with A = ${B.A} `
+    statement: `A binary has ln γ1 = A x2² and ln γ2 = A x1² with A = ${B.A} `
       + `at the temperature of interest, where the pure vapour pressures are ${B.P1} kPa (component 1) and `
       + `${B.P2} kPa (component 2).  The vapour is an ideal gas.  Calculate the bubble pressure and the vapour `
       + `composition of a liquid with x1 = ${B.x1}; decide whether the mixture has an azeotrope, and if it does `
@@ -361,8 +361,8 @@ export const MIXTURE_PROBLEMS: readonly MixtureProblem[] = [
   },
   {
     n: 2, title: "Activity coefficients from the excess Gibbs energy",
-    statement: `A binary has \\(G^{\\mathrm{E}}/RT = ${B.B}\\,x_1 x_2\\).  Derive \\(\\ln\\gamma_1\\) and `
-      + `\\(\\ln\\gamma_2\\) from the derivative of \\(nG^{\\mathrm{E}}/RT\\), evaluate both at x1 = ${B.x1b} and at `
+    statement: `A binary has G^E/RT = B x1 x2 with B = ${B.B}.  Derive ln γ1 and `
+      + `ln γ2 from the derivative of n G^E/RT, evaluate both at x1 = ${B.x1b} and at `
       + "infinite dilution of each component, and check the Gibbs-Duhem equation at that composition from the "
       + "analytic derivatives.",
   },
@@ -377,7 +377,7 @@ export const MIXTURE_PROBLEMS: readonly MixtureProblem[] = [
   },
   {
     n: 4, title: "Two liquids from a symmetric excess Gibbs energy",
-    statement: `A binary has \\(G^{\\mathrm{E}}/RT = A\\,x_1 x_2\\).  For A = ${B.A4a} find whether the liquid of `
+    statement: `A binary has G^E/RT = A x1 x2.  For A = ${B.A4a} find whether the liquid of `
       + "x1 = 0.5 is stable and, if it is not, the two compositions at which the second derivative of the "
       + `Gibbs energy of mixing vanishes.  Repeat the test for A = ${B.A4b}.`,
   },

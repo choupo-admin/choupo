@@ -106,7 +106,7 @@ function Example({ n, title, children }: { n: number; title: string; children: R
   );
 }
 
-/** The lines of the engine's log the chapter quotes (Example 7). */
+/** The lines of the engine's log the chapter quotes (Example 8). */
 export function quotedLines(log: string | null | undefined): string[] {
   if (!log) return [];
   const keep = new RegExp("Michelsen TPD stability test|tm_min|LL flash via Gibbs minimisation|evaluations\\s*:"
@@ -533,9 +533,9 @@ export function HowManyPhasesView({ d, log: rawLog, busy, err, ran, initialFeed 
     </Example>
   );
 
-  // ---- Example 7: the flash's log -------------------------------------------------
+  // ---- Example 8: the flash's log -------------------------------------------------
   const example7 = (
-    <Example n={7} title="Log of the liquid-liquid flash">
+    <Example n={8} title="Log of the liquid-liquid flash">
       <OriginMark of="engine" run={live} note="the log of the engine's run of the case, quoted line by line" />
       {log.length > 0
         ? <Box component="pre" p="xs" style={{ ...BOX, overflowX: "auto", fontSize: 12, margin: 0 }}

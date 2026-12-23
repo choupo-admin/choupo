@@ -92,7 +92,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
       + "probability.  The profile of a mixture is the area-weighted average of the pure profiles.  The "
       + "profile depends on the conformation, the quantum method and basis and the cavity construction, "
       + "so a profile belongs to a named parameter set; the engine reads it from the record and does not "
-      + "recompute it.  Two molecules whose profiles coincide are the same molecule to the model.",
+      + "recompute it.  Two molecules whose profiles, areas and volumes coincide are the same molecule to the model.",
     formula: String.raw`p_i(\sigma) = \frac{A_i(\sigma)}{A_i} \qquad p_S(\sigma) = \frac{\sum_i x_i\,A_i\,p_i(\sigma)}{\sum_i x_i A_i}`,
     where: [
       { sym: "p_i(\\sigma)", means: "fraction of the surface of molecule i at charge density sigma (per bin)", unit: "-" },
@@ -196,7 +196,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
     body: "The {@infinite-dilution-activity-coefficient|infinite-dilution value} \\(\\gamma_i^{\\infty}\\) is the model's value at \\(x_i = 0\\): the "
       + "mixture profile is then that of the solvent, the residual part is the cost of placing one molecule "
       + "of \\(i\\) in it, and the combinatorial part is finite.  It is the quantity the model is "
-      + "usually judged on.  At \\(x_i = 1\\) the residual part vanishes, as step 5 states, and the "
+      + "usually judged on.  At \\(x_i = 1\\) the residual part vanishes, as the section on the residual part states, and the "
       + "combinatorial part vanishes as well because \\(\\phi_i/x_i\\) and \\(\\theta_i/\\phi_i\\) are 1 and "
       + "\\(l_i - \\sum_j x_j l_j = 0\\).  The engine returns \\(\\gamma_i = 1\\) at \\(x_i = 1\\) to the "
       + "precision of the fixed-point solution.",
@@ -216,8 +216,7 @@ export const COSMO_STEPS: readonly LessonStep[] = [
       + "(Ferrarini et al.) refits \\(c_{HB}\\) and \\(\\sigma_{HB}\\) and forms the other two from a standard "
       + "segment radius, a polarisation factor and the vacuum permittivity.  A profile is never run with "
       + "the constants of the other set: the engine stops by name on a variant that does not match the "
-      + "profile, and a mixture uses one variant throughout.  The constants are read for the tables below "
-      + "from the engine source.",
+      + "profile, and a mixture uses one variant throughout.  Example 2 tabulates the two sets.",
     formula: String.raw`a_{eff} = \pi\,r_{eff}^2 \qquad \alpha' = \frac{0.3\,f_{pol}\,a_{eff}^{3/2}}{\varepsilon_0}`,
     where: [
       { sym: "r_{eff}", means: "standard segment radius of the LVPP-HFTZVP-2018 set", unit: "\u00c5" },
@@ -324,7 +323,7 @@ export const COSMO_LIMITS: readonly LessonLimit[] = [
   {
     id: "surrogate-profiles",
     title: "Synthetic profiles of the 2002 set",
-    body: "The profiles of the 2002 set cannot be redistributed in the public tree.  The case "
+    body: "The profiles of the 2002 set cannot be redistributed with the program.  The case "
       + "props/molecular/cosmoSAC01_water_ethanol carries synthetic, Gaussian, class-shaped profiles in "
       + "their place, so a run under the 2002 constants shows the mechanism and its numbers carry no "
       + "validation against measurement.  A copy of the profiles installed with bin/choupo-import-cosmo "

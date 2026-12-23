@@ -124,16 +124,16 @@ function Diagram({ curve, sol, z, comp }: {
       ))}
       <line x1={sx(0)} y1={sy(0)} x2={sx(1)} y2={sy(1)} stroke={INK}
         strokeWidth={1} strokeDasharray="3 3" />
-      <text x={sx(0.86)} y={sy(0.90)} fontSize={10} fill={INK}>y = x</text>
+      <text x={sx(0.90)} y={sy(0.86)} fontSize={10} fill={INK}>y = x</text>
 
       {eqRuns.map((pts, k) => (
         <polyline key={k} points={pts} fill="none" stroke={ACCENT} strokeWidth={2} />
       ))}
-      <text x={sx(0.30)} y={sy(0.62)} fontSize={11} fill={ACCENT}>y*(x)</text>
+      <text x={sx(0.70)} y={sy(0.93)} textAnchor="end" fontSize={11} fill={ACCENT}>y*(x)</text>
 
       <line x1={sx(ax)} y1={sy(ay)} x2={sx(bx)} y2={sy(by)} stroke={HOT}
         strokeWidth={2} />
-      <text x={sx(0.03)} y={sy(0.06)} fontSize={11} fill={HOT}>
+      <text x={sx(1) - 6} y={sy(0.03)} textAnchor="end" fontSize={11} fill={HOT}>
         operating line
       </text>
 
