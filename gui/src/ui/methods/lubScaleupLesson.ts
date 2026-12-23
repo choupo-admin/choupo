@@ -356,7 +356,7 @@ m_\mathrm{ads} &= \rho_b \frac{\pi D^2}{4} L_\mathrm{full}
     note: "None of these is detected by the arithmetic: a curve from a spreading "
       + "front has two times and an area like any other, and the page sizes from "
       + "it without a warning. The capacity check of the loading section detects an "
-      + "incomplete curve only. The witness has a {@langmuir-isotherm|Langmuir} isotherm, which is "
+      + "incomplete curve only. The chapter case has a {@langmuir-isotherm|Langmuir} isotherm, which is "
       + "favourable, at a declared constant temperature.",
   },
 ];
@@ -375,7 +375,7 @@ export const LUB_SCALEUP_LIMITS: readonly LessonLimit[] = [
   {
     id: "isothermal-lab-data",
     title: "Isothermal bed",
-    body: "The witness holds T constant by declaration and the arithmetic "
+    body: "The chapter case holds T constant by declaration and the arithmetic "
       + "assumes the plant bed does too.  Adsorption is exothermic; a large "
       + "bed with a concentrated feed heats where it loads, the affinity "
       + "falls, the zone broadens and arrives early.  A thermal run "
@@ -406,7 +406,7 @@ export const LUB_SCALEUP_LIMITS: readonly LessonLimit[] = [
   {
     id: "single-adsorbate",
     title: "Single adsorbate",
-    body: "The witness feeds one adsorbing species in an inert carrier and "
+    body: "The chapter case feeds one adsorbing species in an inert carrier and "
       + "the arithmetic sizes for one front.  A multi-component feed carries "
       + "one zone per species, the weakly held one displaced ahead of the "
       + "strongly held one, and the bed is sized on whichever breaks through "
@@ -442,12 +442,12 @@ export const LUB_SCALEUP_LIMITS: readonly LessonLimit[] = [
       + "trapezoid over the outlet (integral_anchor_<i>) and its crossings at 5, 50 "
       + "and 95 %, by linear interpolation, are accumulated in the same file on "
       + "every accepted step; retention_factor_<i> and qbar_<i>_final are published "
-      + "by its kpis().  The witness is batch/adsorber/batch13_breakthrough_co2.",
+      + "by its kpis().  The chapter case is batch/adsorber/batch13_breakthrough_co2.",
   },
   {
     id: "model-not-measurement",
     title: "Computed curve and measured curve",
-    body: "The curve drawn by default is the engine's integration of the witness: "
+    body: "The curve drawn by default is the engine's integration of the chapter case: "
       + "a one-dimensional model with a linear driving force, on the engine's "
       + "default second-order van Leer scheme at the declared mesh.  The case's "
       + "own header records what the mesh does to the front (width, unused length, "
@@ -455,8 +455,8 @@ export const LUB_SCALEUP_LIMITS: readonly LessonLimit[] = [
       + "enters through the open case: `constant/experimental/"
       + "breakthrough.csv` (a `t_s,c_over_c0` header, `#` comments allowed, "
       + "one row per sample) is drawn as markers beside the engine's curve and "
-      + "put through the same arithmetic, labelled measured.  No tutorial "
-      + "ships one today.",
+      + "put through the same arithmetic, labelled measured.  The chapter "
+      + "case carries none.",
   },
 ];
 

@@ -114,9 +114,9 @@ export function NogPlot({ R, A }: { R: number; A: number }): JSX.Element {
       <text x={12} y={(T + Hh - B) / 2} fontSize="11" textAnchor="middle" fill={INK}
         transform={`rotate(-90 12 ${(T + Hh - B) / 2})`}>N_OG, dimensionless (axis ends at 60)</text>
       <line x1={x(R)} x2={x(R)} y1={T} y2={Hh - B} stroke={MARK} strokeDasharray="5 3" />
-      <text x={x(R) + 4} y={T + 12} fontSize="10" fill={MARK}>A = R: minimum liquid rate</text>
+      <text x={x(1) + 60} y={T + 14} fontSize="10" fill={MARK}>dashed: A = R, minimum liquid rate</text>
       <line x1={x(1)} x2={x(1)} y1={T} y2={Hh - B} stroke={GRID} />
-      <text x={x(1) + 4} y={T + 24} fontSize="10" fill={INK}>A = 1</text>
+      <text x={x(1) + 60} y={T + 28} fontSize="10" fill={INK}>solid: A = 1</text>
       <path d={path} fill="none" stroke={CURVE} strokeWidth={2} />
       {here !== null && (
         <circle cx={x(A)} cy={y(here)} r={5} fill={MARK} stroke="#000" strokeWidth={0.5} />

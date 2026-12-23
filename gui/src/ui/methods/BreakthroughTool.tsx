@@ -571,9 +571,12 @@ export function BreakthroughTool(): JSX.Element {
     detection.components.forEach((comp) => {
       const m = extractFrontMarkers(unitKpis, comp);
       const tag = many ? ` (${comp})` : "";
-      if (m.t5 !== null) markers.push({ x: m.t5, label: `t_5%${tag}` });
-      if (m.t50 !== null) markers.push({ x: m.t50, label: `t_50%${tag}` });
-      if (m.t95 !== null) markers.push({ x: m.t95, label: `t_95%${tag}` });
+      //  One label, at the last line: the three lines stand closer together
+      //  than their names are wide.
+      const fronts = [["t_5%", m.t5], ["t_50%", m.t50], ["t_95%", m.t95]]
+        .filter((f): f is [string, number] => f[1] !== null);
+      fronts.forEach(([, x], i) => markers.push(i < fronts.length - 1
+        ? { x } : { x, label: `${fronts.map(([n]) => n).join(", ")}${tag}` }));
       if (m.tStoich !== null) {
         const plateau = norm.cIn !== null ? 1 : lastOutlet[comp] ?? 0;
         const wave = idealSquareWave(m.tStoich, t0, tEnd, plateau);

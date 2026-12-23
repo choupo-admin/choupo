@@ -750,7 +750,7 @@ export function ChromatographyTool(): JSX.Element {
         xMax={chrom.tMax} xLabel="time, s" yLabel="c_out, mol/m³" />
       <Group gap="sm" wrap="wrap">
         <Text size="sm">R_s = <b>{fmt(Rs, 3)}</b></Text>
-        <Badge size="sm" variant="light" color={Rs >= 1.5 ? "green" : Rs >= 1 ? "yellow" : "red"}>
+        <Badge size="sm" variant="light" tt="none" color={Rs >= 1.5 ? "green" : Rs >= 1 ? "yellow" : "red"}>
           {Rs >= 1.5 ? "baseline resolution (R_s ≥ 1.5)" : Rs >= 1 ? "1 ≤ R_s < 1.5" : "R_s < 1: overlapping"}
         </Badge>
       </Group>
@@ -940,7 +940,7 @@ export function ChromatographyTool(): JSX.Element {
         from the second cut to the end; the fraction between the cuts belongs to neither.
         &quot;none&quot;: no cut reaches the target. For the default column at a load of 0.8 and
         the 99 % target, the recovery of the first product on {PAGE_CELLS} cells is within three
-        percentage points of that on 400 cells (held by the page&apos;s test); the grid check of
+        percentage points of that on 400 cells; the grid check of
         Example 8 repeats the comparison on {2 * PAGE_CELLS} cells for the column of the controls. Computed in {fmt(sweep.ms / 1000, 2)} s in the browser.
       </PanelNote>
     </Panel>
