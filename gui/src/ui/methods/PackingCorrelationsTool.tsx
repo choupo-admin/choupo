@@ -55,7 +55,7 @@ function NumberCard({ n, extra }: { n: number; extra?: React.ReactNode }): JSX.E
       {rows.length > 0 && (
         <Box style={SCROLL}>
           <Table withTableBorder withColumnBorders fz="xs" data-table={`step${n}`}>
-            <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th><Table.Th>case</Table.Th></Table.Tr></Table.Thead>
+            <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th><Table.Th>case</Table.Th></Table.Tr></Table.Thead>
             <Table.Tbody>
               {rows.map((r, i) => (
                 <Table.Tr key={i} data-number-of={r.by}>

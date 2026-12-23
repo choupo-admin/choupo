@@ -200,7 +200,7 @@ const C_ISO = "var(--mantine-color-orange-6)";
 
 const HEAD = (
   <Table.Thead><Table.Tr>
-    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th>
   </Table.Tr></Table.Thead>
 );
 function Row({ what, value, unit, by }: { what: string; value: string; unit: string; by: string }): JSX.Element {

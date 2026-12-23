@@ -141,7 +141,7 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
       + "transport block.  What the map shows is the spans of the table below: the liquids differ little in density and "
       + "much in viscosity, the gases differ by their molar mass in density and little in viscosity, and the two clouds "
       + "are several powers of ten apart on one axis and fewer on the other.  Hydrogen has a viscosity but no density row, "
-      + "because the property route prints no molar mass yet, and it is listed beside the map and not drawn on it.  The "
+      + "so it is listed beside the map and not drawn on it.  The "
       + "statement fails outside the window of a record's law; every liquid here is inside its own.",
     formula: String.raw`\mu = \nu\,\rho`,
     where: [
@@ -272,9 +272,9 @@ export const ORDERS_STEPS: readonly LessonStep[] = [
     body: "Two shipped lines carry fluids whose densities differ by a large factor, a liquid and a gas at pressure, and "
       + "both have nearly the same {@friction-factor|friction factor}, because both flows are turbulent in a commercial "
       + "pipe, where the factor depends weakly on the {@reynolds-number|Reynolds number}.  The card reads the two factors "
-      + "and the two densities from the golden rows of the two cases.  The first chart draws the curve of the factor "
+      + "and the two densities from the stored results of the two cases.  The first chart draws the curve of the factor "
       + "against the Reynolds number that the pipe unit gives when the flow is multiplied (a recorded run of each line, "
-      + "the golden point of each lying on its curve): the factor falls slowly where the flow is turbulent, and the page's quotient "
+      + "the stored point of each lying on its curve): the factor falls slowly where the flow is turbulent, and the page's quotient "
       + "states by how much over the recorded span.  A well-mixed tank is a "
       + "{@time-constant|time constant}, its volume over its throughput, and the chapter on the tank in time holds its "
       + "run.  The cost of equipment rises with its size less than proportionally; the second chart draws the purchased cost of a stirred tank "
@@ -328,7 +328,7 @@ export const ORDERS_LIMITS: readonly { id: string; title: string; body: string }
     title: "Runs of the chapter",
     body: "Every number is read from a table written from the expected files of nine shipped cases (water and nitrogen, "
       + "the map of fluids, the boiling and the vapour pressure of water, the rate law at four temperatures, three exchangers, "
-      + "and two lines).  The three vapour-pressure curves of step 7 are a recorded run of the case, not golden rows: "
+      + "and two lines).  The three vapour-pressure curves of step 7 are a recorded run of the case, not stored results: "
       + "the case's expected file holds their point counts.  Nothing runs on the page; the test of the chapter holds the "
       + "table equal to the files again.",
   },
@@ -359,7 +359,7 @@ export const ORDERS_LIMITS: readonly { id: string; title: string; body: string }
     id: "drawn",
     title: "What is not drawn",
     body: "The two curves of step ten are recorded runs of shipped cases (the flow of a pipe multiplied; the volume of a stirred tank "
-      + "multiplied with its feed), not golden rows; the cost curve is one equipment class and one cost year, and the chapters that own the "
+      + "multiplied with its feed), not stored results; the cost curve is one equipment class and one cost year, and the chapters that own the "
       + "live figures keep them.",
   },
 ];

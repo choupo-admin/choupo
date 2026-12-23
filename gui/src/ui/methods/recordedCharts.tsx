@@ -202,7 +202,7 @@ export function DotRows({ rows, seriesLabels, xLabel, ariaLabel, id, refX, absen
               {r.values.map((v) => {
                 const k = seriesLabels.findIndex((s) => s.id === v.series), s = seriesLabels[k]!, col = SERIES_COLOURS[k % SERIES_COLOURS.length]!;
                 return v.value === null
-                  ? <text key={v.series} x={W - MR} y={cy + 3 + (k - 0.5) * 10} textAnchor="end" fontSize={8} fill={col} data-absent={`${r.id}-${v.series}`}>{s.label}: {absentWord}</text>
+                  ? <text key={v.series} x={ML + 4} y={cy + 3} textAnchor="start" fontSize={8} fill={col} data-absent={`${r.id}-${v.series}`}>{s.label}: {absentWord}</text>
                   : <g key={v.series} data-dot={`${r.id}-${v.series}`}>{shape(s.marker, px(v.value), cy, false, col, "d")}</g>;
               })}
             </g>

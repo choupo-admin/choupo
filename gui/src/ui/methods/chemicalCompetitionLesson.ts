@@ -64,7 +64,7 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
     body: "One plant has three costs per kilogram, and each answers a different question.  The direct cost of the raw materials, utilities "
       + "and waste is the page's quotient of three rows of the engine by the annual production; below it every kilogram sold loses money "
       + "and the plant is better closed, so it is the short-run floor.  The cash cost is the engine's {@operating-cost|cost of "
-      + "manufacture} without {@depreciation|depreciation} per kilogram, its row `productionCostPerKg`; it adds the fixed cost of running the plant and "
+      + "manufacture} without {@depreciation|depreciation} per kilogram; it adds the fixed cost of running the plant and "
       + "the general expenses that the costing method applies as a factor on the direct cost, and below it the plant loses cash every "
       + "year, although it may run for a time.  The price that covers the cash cost of the last plant needed is the medium-term price of "
       + "this chapter.  The full cost is the price at which the plant's {@net-present-value|net present value} is zero, the engine's price "
@@ -279,8 +279,8 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
       + "come back to the buyer inside the price.  The break-even hydrogen price of the plant is the highest price at which the plant, at the declared product "
       + "price, still repays its capital; a producer whose hydrogen costs more than that is paying for a feedstock the plant cannot afford, and making the "
       + "hydrogen inside the fence is worth its capital only below it.  The table sets each producer's hydrogen cost beside that price (a page difference of two "
-      + "engine rows).  A site where several plants share utilities and feedstocks is a different object, the economics of a chemical network, which is on the "
-      + "roadmap of the project, a chapter still to come.",
+      + "engine rows).  A site where several plants share utilities and feedstocks is a different object, the economics of a chemical "
+      + "network, which this chapter leaves out.",
     leadsTo: {
       tool: "plant-running-cost",
       toolLabel: "Operating cost and cash flow",
@@ -373,7 +373,7 @@ export const COMPETITION_STEPS: readonly LessonStep[] = [
       + "row of the engine shows a licence as a cost: a plant case that declares a royalty as a share of sales for a window of years, after which nothing is paid.  "
       + "That row is a royalty line the appraisal adds on its own.  The costing method of the chapter's flowsheet carries a general allowance for patents and "
       + "royalties inside its factor, so a case that declares a royalty holds both unless the engine is told that the declared line replaces the allowance; "
-      + "the page names the possible double count and asks the engine's owners to settle it.  The royalty of the card belongs to a powder plant, and no royalty of ammonia is "
+      + "the page names the possible double count and leaves it open.  The royalty of the card belongs to a powder plant, and no royalty of ammonia is "
       + "implied.  What happens to a price when the exclusivity ends is the subject of the chapter on patent expiry.",
     leadsTo: {
       tool: "patent-expiry",
@@ -480,6 +480,6 @@ export const COMPETITION_LIMITS: readonly { id: string; title: string; body: str
   {
     id: "licence",
     title: "A royalty row is a line of one appraisal",
-    body: "The royalty of the card belongs to a powder plant of another case, and the possible double count with the costing method's own allowance is open until the engine settles it.",
+    body: "The royalty of the card belongs to a powder plant of another case, and the possible double count with the costing method's own allowance is left open.",
   },
 ];

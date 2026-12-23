@@ -236,7 +236,7 @@ export const RC_LIMITS: readonly { id: string; title: string; body: string }[] =
   {
     id: "recorded",
     title: "Recorded runs",
-    body: "The shipped values are golden rows of the cases.  The variants (the steam level, the column pressure, the return line, the boiling law and the "
+    body: "The shipped values are the stored results of the cases.  The variants (the steam level, the column pressure, the return line, the boiling law and the "
       + "condenser) are recorded native runs of the same two cases with one key changed, held in a table written by a script; the script stops if a run expected "
       + "to be sized is stopped.  The live card of step 6 runs the engine in the browser on the same two cases; its corners were run natively too.",
   },

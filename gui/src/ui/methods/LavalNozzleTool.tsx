@@ -192,7 +192,7 @@ const MassFigure = (): JSX.Element => (
       {[[90, 30, 140, "1"], [320, 65, 105, "2"], [550, 40, 130, "3"]].map(([x, y1, y2, n]) => (
         <g key={String(n)}>
           <line x1={Number(x)} y1={Number(y1)} x2={Number(x)} y2={Number(y2)} stroke={GREY} strokeDasharray="4 3" />
-          <T x={Number(x)} y={Number(y1) - 6} size={11} fill={DIM}>section {n}: area A_{n} (m²)</T>
+          <T x={Number(x)} y={n === "2" ? 42 : Number(y1) - 6} size={11} fill={DIM}>section {n}: area A_{n} (m²)</T>
         </g>
       ))}
       <Arrow x1={105} y1={85} x2={160} y2={85} color={BLUE} />
@@ -341,7 +341,7 @@ const TwoStageFigure = (): JSX.Element => (
       <Arrow x1={285} y1={14} x2={285} y2={40} color={GREY} />
       <T x={292} y={22} anchor="start" size={10} fill={DIM}>cooling water</T>
       <line x1={285} y1={100} x2={285} y2={196} stroke={INK} strokeWidth={2} />
-      <T x={292} y={150} anchor="start" size={10} fill={DIM}>barometric leg</T>
+      <T x={278} y={150} anchor="end" size={10} fill={DIM}>barometric leg</T>
       <rect x={255} y={196} width={60} height={22} fill="none" stroke={INK} strokeWidth={2} />
       <T x={285} y={211} size={10}>hotwell</T>
       <Arrow x1={320} y1={60} x2={370} y2={60} color={GREEN} />

@@ -238,7 +238,7 @@ function BalanceTable({ f }: { f: SeparationFacts }): JSX.Element {
       <Table withTableBorder withColumnBorders fz="xs" data-balance-table="">
         <Table.Thead><Table.Tr>
           <Table.Th>quantity</Table.Th><Table.Th>unit</Table.Th><Table.Th>feed</Table.Th><Table.Th>permeate</Table.Th>
-          <Table.Th>retentate</Table.Th><Table.Th>(feed − permeate − retentate) / feed</Table.Th><Table.Th>number of</Table.Th>
+          <Table.Th>retentate</Table.Th><Table.Th>(feed − permeate − retentate) / feed</Table.Th><Table.Th>origin</Table.Th>
         </Table.Tr></Table.Thead>
         <Table.Tbody>
           {rows.map((r) => (
@@ -266,7 +266,7 @@ function Row({ what, value, unit, by }: { what: string; value: string; unit: str
 
 const HEAD = (
   <Table.Thead><Table.Tr>
-    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th>
   </Table.Tr></Table.Thead>
 );
 
@@ -356,7 +356,7 @@ function ExampleCard({ f, busy, err }: { f: SeparationFacts; busy: boolean; err:
         <Table withTableBorder withColumnBorders fz="xs" data-profile-table="">
           <Table.Thead><Table.Tr>
             <Table.Th>quantity</Table.Th><Table.Th>unit</Table.Th>
-            {labels.map((l) => <Table.Th key={l}>{l}</Table.Th>)}<Table.Th>number of</Table.Th>
+            {labels.map((l) => <Table.Th key={l}>{l}</Table.Th>)}<Table.Th>origin</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             {nodeRow("position along the channel, z", "m", "engine", (x) => g3(x.z))}

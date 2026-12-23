@@ -138,7 +138,7 @@ function Row({ what, value, unit, by }: { what: string; value: string; unit: str
 
 const HEAD = (
   <Table.Thead><Table.Tr>
-    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th>
   </Table.Tr></Table.Thead>
 );
 
@@ -177,7 +177,7 @@ function ProductsCard({ facts, busy }: { facts: { [K in PrincipleMethod]: Method
         <Table withTableBorder withColumnBorders fz="xs" data-table="products" style={{ minWidth: 560 }}>
           <Table.Thead><Table.Tr>
             <Table.Th>quantity</Table.Th>{METHODS.map((m) => <Table.Th key={m}>{PRINCIPLE_UNIT[m].label}</Table.Th>)}
-            <Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+            <Table.Th>unit</Table.Th><Table.Th>origin</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr data-number-of="engine"><Table.Td>feed flow</Table.Td>{METHODS.map((m) => <Table.Td key={m} style={{ textAlign: "right" }}>{g4(facts[m]?.feed.F)}</Table.Td>)}<Table.Td>kmol/h</Table.Td><Table.Td>engine</Table.Td></Table.Tr>

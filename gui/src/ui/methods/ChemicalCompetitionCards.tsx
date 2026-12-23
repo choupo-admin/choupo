@@ -122,7 +122,7 @@ export function Step8(): JSX.Element {
   const rows = costShares();
   return (
     <Frame id="step8" title="Where the cost sits: commodity and two specialties">
-      {recMark("break-even rows of producer C and golden rows of two plant cases")}{pageMark("the variable share V / (V + F)")}
+      {recMark("break-even rows of producer C and stored results of two plant cases")}{pageMark("the variable share V / (V + F)")}
       <OriginMark of="assumption" note="the tablets' prices are the plant cases' own declarations and stand for no market" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="shares">
@@ -336,7 +336,7 @@ export function Step12(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
-      <Text size="xs" c="dimmed" mt={4}>The royalty is an added line of that appraisal; the costing method also carries its own allowance for patents and royalties inside its general-expense factor, so the two may count the same payment twice until the engine is asked whether a declared royalty replaces the allowance.</Text>
+      <Text size="xs" c="dimmed" mt={4}>The royalty is an added line of that appraisal; the costing method also carries its own allowance for patents and royalties inside its general-expense factor, so the two may count the same payment twice unless the declared royalty replaces the allowance.</Text>
     </Frame>
   );
 }
@@ -379,7 +379,7 @@ export function questions(demand: number): Question[] {
     { id: "q6", q: "Who carries the price risk?", step: 10, answer: "a fixed price leaves the seller with the hydrogen cost; a formula that passes the hydrogen cost through leaves the allocation of the estimate" },
     { id: "q7", q: "What does a licence cost?", step: 12, answer: `${mEur(royaltyPerYear())} M EUR per year inside the window on the plant case of the royalty row, for ${ROYALTY.rows.royalty_years} years` },
     { id: "q8", q: "What is the plant worth at the bottom of the cycle?", step: 6, answer: `${mEur(goldenRow("sens_price_ProductNH3_NPV_low"))} M EUR if the lowest monthly price held for the plant's life` },
-    { id: "q9", q: "Which market does a plant serve?", step: 11, answer: t.importer === null ? "its own region at the default knobs" : `${REGION_NAME[t.importer]} imports at the default knobs, priced by ${t.setBy}` },
+    { id: "q9", q: "Which market does a plant serve?", step: 11, answer: t.importer === null ? "its own region at the default knobs" : `${REGION_NAME[t.importer]} imports at the default knobs, ${t.setBy === "local" ? "and its price is set by its own marginal producer" : "and its price is set by the import parity"}` },
     { id: "q10", q: "What must an entrant charge?", step: 13, answer: `its full cost, ${eur(c.full)} EUR/kg at the scale of producer ${BASE_ID}, ${eur(c.full - c.cash)} EUR/kg above an incumbent's running price` },
   ];
 }

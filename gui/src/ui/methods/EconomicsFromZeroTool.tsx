@@ -54,7 +54,7 @@ const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 
 /** PAGE: a money amount in whole currency units, thousands separated by a thin gap. */
 export const money = (x: number | null | undefined): string =>
-  (x === null || x === undefined || !Number.isFinite(x) ? "—" : Math.round(x).toLocaleString("en-US").replace(/,/g, " "));
+  (x === null || x === undefined || !Number.isFinite(x) ? "—" : (Math.round(x) || 0).toLocaleString("en-US").replace(/,/g, "\u00a0"));
 export const frac = (x: number | null | undefined, p = 4): string => (x === null || x === undefined || !Number.isFinite(x) ? "—" : x.toFixed(p));
 const yrs = (x: number | null | undefined): string => (x === null || x === undefined ? "none" : x.toFixed(2));
 
@@ -314,7 +314,7 @@ function IrrCard({ base, run, busy }: { base: Appraisal | null; run: Appraisal |
 function BreakEvenCard({ base, run, busy }: { base: Appraisal | null; run: Appraisal | null; busy: boolean }): JSX.Element {
   const profit = (a: Appraisal | null): string => money(a ? yearOfRow(a, rowOf(a, "incomeStatement", "profitAfterTax"), 1) : null);
   const rows: [string, string, string][] = [
-    ["price of the powder, EUR/kg", frac(base?.eco.breakEvenPrices?.[0]?.declared, 4), frac(breakEvenPrice(base), 10)],
+    ["price of the powder, EUR/kg", frac(base?.eco.breakEvenPrices?.[0]?.declared, 4), frac(breakEvenPrice(base), 4)],
     ["net present value", money(base?.eco.NPV), money(run?.eco.NPV)],
     ["internal rate of return", frac(base?.eco.IRR, 6), frac(run?.eco.IRR, 6)],
     ["discount rate", frac(base?.eco.discountRate), frac(run?.eco.discountRate)],
@@ -352,14 +352,14 @@ function TornadoCard({ a, busy }: { a: Appraisal | null; busy: boolean }): JSX.E
         <Table withTableBorder withColumnBorders fz="xs" data-table="tornado" style={{ minWidth: 520 }}>
           <Table.Thead><Table.Tr><Table.Th>input</Table.Th><Table.Th style={{ textAlign: "right" }}>low end</Table.Th><Table.Th style={{ textAlign: "right" }}>net present value</Table.Th><Table.Th style={{ textAlign: "right" }}>high end</Table.Th><Table.Th style={{ textAlign: "right" }}>net present value</Table.Th><Table.Th style={{ textAlign: "right" }}>swing</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{(t?.bars ?? []).map((b) => (
-            <Table.Tr key={b.input} data-number-of="engine" data-bar={b.input}><Table.Td>{b.input}</Table.Td><Table.Td style={{ textAlign: "right" }}>{frac(b.valueLow, 3)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(b.npvLow)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{frac(b.valueHigh, 3)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(b.npvHigh)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(b.swing)}</Table.Td></Table.Tr>
+            <Table.Tr key={b.input} data-number-of="engine" data-bar={b.input}><Table.Td>{inputWord(b.input)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{inputValue(b.valueLow)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(b.npvLow)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{inputValue(b.valueHigh)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(b.npvHigh)}</Table.Td><Table.Td style={{ textAlign: "right" }}>{money(b.swing)}</Table.Td></Table.Tr>
           ))}</Table.Tbody>
         </Table>
       </Box>
       <svg viewBox={`0 0 ${W} ${22 * ((t?.bars.length ?? 0) + 1)}`} width="100%" style={{ maxWidth: W }} role="img" aria-label="net present value at the two ends of each input" data-chart="tornado">
         {(t?.bars ?? []).map((b, i) => (
           <g key={b.input}>
-            <text x={4} y={16 + 22 * i} fontSize="10" fill="currentColor">{b.input}</text>
+            <text x={4} y={16 + 22 * i} fontSize="10" fill="currentColor">{inputWord(b.input)}</text>
             <rect x={x(Math.min(b.npvLow, b.npvHigh))} y={6 + 22 * i} width={Math.max(1, x(Math.max(b.npvLow, b.npvHigh)) - x(Math.min(b.npvLow, b.npvHigh)))} height={12} fill="var(--mantine-color-blue-6)" />
           </g>
         ))}
@@ -379,6 +379,18 @@ export const RECORDED_REFUSALS = {
   debtFractionZero: "ERROR: economics { financing { ... } }: `debtFraction 0;` must lie strictly between 0 and 1 -- the share of the financed capital the loan lends.  0 is no loan (delete the block); 1 or more leaves the owners nothing invested, and an equity return on nothing has no meaning.",
   depreciationNotice: "EconomicsPass: depreciation 'reducingBalance' not implemented (only straightLine) -- using straightLine.",
 } as const;
+
+/** The words a reader sees for the engine's input keys of the sensitivity; an unknown key is shown as the engine writes it. */
+const INPUT_WORDS: Readonly<Record<string, string>> = {
+  "price.powder": "price of the powder", "price.feed": "price of the feed", FCI: "fixed capital", streamFactor: "stream factor",
+  labourRate: "labour rate", discountRate: "discount rate", taxRate: "tax rate",
+};
+export const inputWord = (key: string): string => INPUT_WORDS[key] ?? key;
+const inputValue = (x: number): string => (Math.abs(x) >= 1000 ? money(x) : frac(x, 3));
+
+/** A value of the question table: a fraction or a price keeps its figures, an amount is rounded, a pure number carries no unit. */
+export const askText = (x: number | null, unit: string): string =>
+  `${x !== null && Number.isFinite(x) && Math.abs(x) < 100 && !Number.isInteger(x) ? String(Number(x.toPrecision(4))) : money(x)}${unit === "-" ? "" : ` ${unit}`}`;
 
 /** ENGINE: a row of the question table read from the runs. */
 export function askValue(from: string, key: string, A: Appraisal | null, R1: Appraisal | null): number | null {
@@ -403,7 +415,7 @@ function Questions({ A, R1 }: { A: Appraisal | null; R1: Appraisal | null }): JS
         <Box key={k.id} p="xs" style={CARD} data-question={k.id} data-open={k.open ? "open" : "answered"}>
           <Title order={6}>{k.q}</Title>
           <Text size="sm">{k.answer}</Text>
-          {k.rows.map((r) => <Text key={r.key} size="xs" c="dimmed" data-number-of="engine">{r.label}: {money(askValue(r.from, r.key, A, R1))} {r.unit}</Text>)}
+          {k.rows.map((r) => <Text key={r.key} size="xs" c="dimmed" data-number-of="engine">{r.label}: {askText(askValue(r.from, r.key, A, R1), r.unit)}</Text>)}
           <Text size="xs" fw={700}>{k.open ? "Declared open" : "Answered by the rows above"}</Text>
         </Box>
       ))}
@@ -430,7 +442,7 @@ export function problemSolutions(A: Appraisal | null, R1: Appraisal | null): Rec
     2: [`Sum of the cash flow times the printed discount factor over the eleven years = ${money(npv)} EUR; the engine's net present value is ${money(A.eco.NPV)} EUR.  The two agree to the rounding of the printed factors.`],
     3: [tx === null ? "No tax rate in the range gives that payback." : `The discounted payback reaches four years at a tax rate of ${frac(tx, 4)}; the base rate gives ${yrs(A.eco.discountedPayback)} years.  The page recomputes the cash flow at another rate from the taxable income of each year and holds that recomputation to the engine's own run at the rate of the tax step.`,
       tx === null ? "" : `Check on the page's table at that rate: payback ${yrs(paybackOf(rowsAtTax(A, tx), A.eco.discountRate))} years.`],
-    4: [worst ? `The input whose worse end leaves the smallest net present value is ${worst.input}: ${money(worseEnd(worst))} EUR, against ${money(R1?.eco.NPV)} EUR at the base values.  No end of any input changes the sign of the net present value.` : ""],
+    4: [worst ? `The input whose worse end leaves the smallest net present value is the ${inputWord(worst.input)}: ${money(worseEnd(worst))} EUR, against ${money(R1?.eco.NPV)} EUR at the base values.  No end of any input changes the sign of the net present value.` : ""],
   };
 }
 

@@ -25,7 +25,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { useState } from "react";
-import { Box, Group, Loader, Slider, Stack, Table, Text, Title } from "@mantine/core";
+import { Box, Button, Group, Loader, Slider, Stack, Table, Text, Title } from "@mantine/core";
 
 import { useMethodRun } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
@@ -64,7 +64,7 @@ function Frame({ id, tag, title, run, arithmetic, children }: {
         <Title order={5}>{title}</Title>
         {t && <Text size="xs" fw={700} data-tag-word={t} title={TAG_WORDS[t]}>[{t}]</Text>}
       </Group>
-      <OriginMark of="engine" run={run} note="the rows marked engine are verdicts and numbers the engine wrote, read from its files or from golden rows" />
+      <OriginMark of="engine" run={run} note="the rows marked engine are verdicts and numbers the engine wrote, read from its files or from the stored results of the case" />
       {arithmetic && <OriginMark of="page" arithmetic={arithmetic} note="every ratio, shortfall and slope marked page is the page's arithmetic on engine numbers" />}
       <Box style={SCROLL}>{children}</Box>
     </Box>
@@ -136,7 +136,7 @@ export function UnitsCard(): JSX.Element {
   return (
     <Frame id="units" tag="units" title="Example 3. Entropy made in each unit of the steam cycle (recorded run)" run={rec(CASES.rankine)}>
       {SIMPLE(["unit", "entropy generated", "unit of the value", "tolerance", "verdict"], "units", units.map((u) => ({
-        key: u.unit, by: "engine", cells: [u.unit, u.value, u.units, u.tolerance, u.outcome],
+        key: u.unit, by: "engine", cells: [u.unit, g4(Number(u.value)), u.units, g3(Number(u.tolerance)), u.outcome],
       })))}
     </Frame>
   );
@@ -174,7 +174,7 @@ export function EfficiencyCard({ eta, setEta, run, busy }: {
         A guess of {ETA_GUESS} where the case has {ETA_CASE}: the work changes by {g3(short)} % (page: two runs, one ratio).
       </Text>
       <Group gap={8} mt={4}>
-        <button type="button" data-stop-button="" onClick={() => setStopped(true)} aria-pressed={stopped} style={{ cursor: "pointer" }}>Show the run with an efficiency above one</button>
+        <Button variant="default" size="compact-xs" data-stop-button="" onClick={() => setStopped(true)} aria-pressed={stopped}>Show the run with an efficiency above one</Button>
       </Group>
       {stopped && (
         <Box data-stop="" mt={4}>
@@ -193,7 +193,7 @@ export function CorrelationCard(): JSX.Element {
   const row = (what: string, a: number | null, b: number | null, unit: string, q: number | null) =>
     ({ key: what, by: "engine", cells: [what, g4(a), g4(b), unit, g4(q)] });
   return (
-    <Frame id="correlation" tag="correlation" title="Example 5. One exchanger, two tube-side correlations (golden rows)" run={rec(CASES.hxGnielinski)}
+    <Frame id="correlation" tag="correlation" title="Example 5. One exchanger, two tube-side correlations (stored results)" run={rec(CASES.hxGnielinski)}
       arithmetic="the ratio of the second run to the first for each quantity, and the logarithm of the duty ratio over the logarithm of the coefficient ratio">
       {SIMPLE(["quantity", "Gnielinski", "Dittus-Boelter", "unit", "ratio (page)"], "correlation", [
         row("tube-side Nusselt number", g.Nu, d.Nu, "-", r.Nu), row("overall coefficient", g.U, d.U, "W/(m2 K)", r.U),
@@ -231,7 +231,7 @@ function PairChart(): JSX.Element {
   const rows = pairRows();
   const W = 520, H = 230, L = 52, R = 14, T = 20, B = 40;
   const xs = (s: number) => L + ((s - 0.5) / 0.5) * (W - L - R);
-  const max = Math.max(...rows.map((r) => r.goldenKmolH ?? 0)) * 1.1;
+  const max = Math.max(...rows.map((r) => r.goldenKmolH ?? 0)) * 1.35;
   const y = (v: number) => T + (1 - v / max) * (H - T - B);
   const pts = rows.map((r) => [xs(Number(r.scale)), y(r.goldenKmolH ?? 0)] as const);
   const ytop = T + 6;
@@ -239,7 +239,9 @@ function PairChart(): JSX.Element {
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="butanol-rich product against the strength of the pair, with the mass closure flat at the top" style={{ width: "100%", maxWidth: 560 }} data-figure="pair-scale">
       <line x1={L} y1={H - B} x2={W - R} y2={H - B} stroke="currentColor" opacity={0.5} />
       <line x1={L} y1={T} x2={L} y2={H - B} stroke="currentColor" opacity={0.5} />
-      <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke="var(--mantine-color-blue-6)" strokeWidth={2} />
+      {/* one liquid on one side and two on the other: no line joins the two kinds of answer */}
+      {pts.slice(1).map((p, i) => ((rows[i]!.goldenKmolH ?? 0) > 0 && (rows[i + 1]!.goldenKmolH ?? 0) > 0
+        ? <line key={rows[i]!.scale} x1={pts[i]![0]} y1={pts[i]![1]} x2={p[0]} y2={p[1]} stroke="var(--mantine-color-blue-6)" strokeWidth={2} /> : null))}
       {rows.map((r, i) => (
         <g key={r.scale}>
           <circle cx={pts[i]![0]} cy={pts[i]![1]} r={4} fill="var(--mantine-color-blue-6)" />
@@ -259,7 +261,7 @@ function PairChart(): JSX.Element {
 export function PairCard(): JSX.Element {
   const rows = pairRows(); const models = modelRows();
   return (
-    <Frame id="pair-strength" tag="pairStrength" title="Example 7. The decanter against the strength of the pair (golden rows and recorded runs)" run={rec(CASES.decanter)}
+    <Frame id="pair-strength" tag="pairStrength" title="Example 7. The decanter against the strength of the pair (stored results and recorded runs)" run={rec(CASES.decanter)}
       arithmetic="the change of the pair's strength and of the product against the cited pair, in per cent; the kmol/s of a golden row in kmol/h; the spread of three products as a share of the largest">
       <PairChart />
       {SIMPLE(["strength of the pair", "change of the pair, %", "butanol-rich, kmol/h", "change of the product, %", "mass closure, %", "min of the tangent-plane distance", "certificate tolerance", "certificate"], "pair-scale",
@@ -290,10 +292,10 @@ const anchorRows = (a: AnchorLine[], id: string): JSX.Element =>
 export function AnchorsCard(): JSX.Element {
   return (
     <Stack gap="xs">
-      <Frame id="anchors-hand" tag="anchorsHand" title="Example 8. The steam cycle's anchor rows: a hand calculation" run={rec(CASES.rankine)} arithmetic="the difference of the engine's row from the anchor row, in per cent">
-        {anchorRows(handAnchors(), "anchors-hand")}
+      <Frame id="anchors-hand" tag="anchorsHand" title="Example 10. The steam cycle's anchor rows: a hand calculation" run={rec(CASES.rankine)} arithmetic="the difference of the engine's row from the anchor row, in per cent">
+        {anchorRows(handAnchors().filter((a) => a.engine !== null), "anchors-hand")}
       </Frame>
-      <Frame id="anchors-plant" tag="anchorsPlant" title="Example 9. The butane splitter's anchor rows: the plant's measurement" run={rec(CASES.splitter)} arithmetic="the difference of the engine's row from the anchor row, in per cent">
+      <Frame id="anchors-plant" tag="anchorsPlant" title="Example 11. The butane splitter's anchor rows: the plant's measurement" run={rec(CASES.splitter)} arithmetic="the difference of the engine's row from the anchor row, in per cent">
         {anchorRows(plantAnchors(), "anchors-plant")}
         <Text size="xs" mt={4} data-anchor-count="">Cases of the tree that carry at least one anchor row: {anchoredCases()} (generated from the golden files; hand checks and published tables are counted with measurements).</Text>
       </Frame>
@@ -319,9 +321,9 @@ export function RecallCard(): JSX.Element {
         {QUESTIONS.map((q) => (
           <Box key={q.id} data-question={q.id}>
             <Text size="sm">{q.q} <Text span size="xs" c="dimmed">({q.steps})</Text></Text>
-            <button type="button" data-reveal={q.id} aria-expanded={!!open[q.id]} style={{ cursor: "pointer" }} onClick={() => setOpen({ ...open, [q.id]: !open[q.id] })}>
+            <Button variant="default" size="compact-xs" data-reveal={q.id} aria-expanded={!!open[q.id]} onClick={() => setOpen({ ...open, [q.id]: !open[q.id] })}>
               {open[q.id] ? "hide the exhibit" : "show the exhibit"}
-            </button>
+            </Button>
             {open[q.id] && <Box mt={4} style={SCROLL}>{q.shown()}</Box>}
           </Box>
         ))}
@@ -335,7 +337,7 @@ export function RecallCard(): JSX.Element {
 export function EosCard(): JSX.Element {
   const rows = eosRows(); const ref = eosReference();
   return (
-    <Frame id="critical-point" tag="criticalPoint" title="Example 8. Three equations of state far from and near the critical point (golden rows)" run={rec(CASES.eosLadder)}
+    <Frame id="critical-point" tag="criticalPoint" title="Example 8. Three equations of state far from and near the critical point (stored results)" run={rec(CASES.eosLadder)}
       arithmetic="the largest volume over the smallest among the three equations at each state">
       {SIMPLE(["equation", "volume at the low-pressure state, m3/mol", "volume at the near-critical state, m3/mol", "roots at the near-critical state"], "eos",
         rows.map((r) => ({ key: r.label, by: "engine", cells: [r.label, g6(r.v450), g6(r.v650), String(r.roots650)] })))}
@@ -352,7 +354,7 @@ export function EosCard(): JSX.Element {
 export function DaviesCard(): JSX.Element {
   const rows = daviesRows(); const hw = hamerWu();
   return (
-    <Frame id="electrolyte-range" tag="electrolyteRange" title="Example 9. Sodium in NaCl brines, the simple law against Pitzer-HMW (golden rows)" run={rec(CASES.davies)}
+    <Frame id="electrolyte-range" tag="electrolyteRange" title="Example 9. Sodium in NaCl brines, the simple law against Pitzer-HMW (stored results)" run={rec(CASES.davies)}
       arithmetic="the coefficient of the simple law over that of Pitzer-HMW at each molality">
       {SIMPLE(["molality, mol/kg", "ionic strength, mol/kg", "simple law", "Pitzer-HMW", "ratio (page)"], "davies",
         rows.map((r) => ({ key: r.m, by: "engine", cells: [r.m, g4(r.I), g6(r.davies), g6(r.hmw), g4(r.ratio)] })))}
