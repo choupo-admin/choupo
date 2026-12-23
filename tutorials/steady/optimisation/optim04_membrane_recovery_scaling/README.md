@@ -35,5 +35,5 @@ the nine elements: this is why plants add acid. At pH 7.5 no design in the range
 that the optimum was not reached.
 
 First case of optimization; `optim16_sqp_dfp_vs_bfgs` follows with another update formula. Read by the EduTools
-chapters "Quasi-Newton methods: DFP and BFGS" and "Optimisation of a flowsheet". The optimum belongs to this
+chapters "Quasi-Newton methods: DFP and BFGS" and "Optimization of a flowsheet". The optimum belongs to this
 model; the size of the elements is an estimate, and no measured plant is compared.

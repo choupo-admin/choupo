@@ -1845,7 +1845,7 @@ their quantity is defined, all with live numbers.  Five problems, optional, come
 waits for an answer, and every number carries its origin mark.
 \declaredanchor{sec:chromatography}
 
-\subsection*{Fluidised beds \quad(\code{tool=fluidised-beds})}\label{sec:edu-fluidised-beds}
+\subsection*{Fluidized beds \quad(\code{tool=fluidised-beds})}\label{sec:edu-fluidised-beds}
 The velocities and structure of a gas-fluidised bed of particles, written as a handbook chapter. The engine lacks a fluidised-bed unit, so every number is the chapter's own arithmetic (\file{gui/src/case/fluidisedBeds.ts}), with Ergun's pressure drop and Schiller and Naumann's terminal velocity written in the form the engine uses. The opening paragraph is the summary: the bed fluidises when the pressure drop equals its weight per unit area, which fixes $u_\mathrm{mf}$, and the regime above it follows from $u/u_\mathrm{mf}$, $\mathrm{Ar}$ and $u_t$. The figure and its controls come first: the bed's pressure drop against the gas velocity, with Ergun's line, the weight line, $u_\mathrm{mf}$ by bisection and Wen and Yu's value. One section per quantity: minimum fluidisation velocity; Geldart's groups on a straight-line approximation of the map; terminal velocity and the regime boundaries ($u_\mathrm{mb}$, $u_c$, $u_\mathrm{se}$); bubbles, bed expansion and gas bypass (Mori and Wen's bubble size, Kunii and Levenspiel's exchange); elutriation and the cut diameter; fixed beds below $u_\mathrm{mf}$. Six worked examples are computed at the controls. Where the engine's terminal velocity (substitution from Stokes' velocity) differs from the chapter's (bisection on $\mathrm{Re}$), both are named. A laboratory tab draws one to three columns side by side; its dots are a drawing. Five optional problems come last. Every constant of the correlations is marked unchecked in \file{docs/design/fluidised-bed-hydrodynamics.md}.
 \declaredanchor{sec:fluidised-bed}
 
@@ -2119,7 +2119,7 @@ the declared stages, to a shelf price.  The engine computes none of the three ca
 as such.  No weight, margin or tax rate is shipped as a fact.  Ten problems with answers.
 \declaredanchor{ch:economics}
 
-\subsection*{Batch plant organisation: lots, campaigns and the Gantt chart \quad(\code{tool=campaign-plan})}\label{sec:edu-campaign-plan}
+\subsection*{Batch plant organization: lots, campaigns and the Gantt chart \quad(\code{tool=campaign-plan})}\label{sec:edu-campaign-plan}
 \noindent\textit{Cases it starts from:} \code{batch/plant/apalutamide01\_tablets} and
 \code{batch/plant/donepezil02\_two\_strengths}, run in the browser; the two illustrative plants are computed in the chapter and run
 no engine.
@@ -2264,7 +2264,7 @@ recorded runs, since the work counters need an environment variable a browser ru
 says so: the printed $|\lambda|_{\max}$ is a Gershgorin bound, not an eigenvalue.  Eight worked examples and seven quantitative problems
 with answers.
 \declaredanchor{ch:stiff-ode}
-\subsection*{Optimisation of a flowsheet: Nelder-Mead, SQP, MADS and Bayesian optimisation \quad(\code{tool=optimizers})}\label{sec:edu-optimizers}
+\subsection*{Optimization of a flowsheet: Nelder-Mead, SQP, MADS and Bayesian optimisation \quad(\code{tool=optimizers})}\label{sec:edu-optimizers}
 A handbook chapter on the optimisation of a flowsheet.  One test problem (stage count and reflux ratio under a purity limit) is drawn
 as a smooth and a stepped landscape; the closed-form optimum and the Lagrange multiplier as a shadow price, $\mathrm{d}f^*/\mathrm{d}p=\lambda$,
 are derived.  Nelder-Mead (with McKinnon's non-stationary termination), SQP and MADS are applied to both landscapes.  The shipped case
@@ -2732,12 +2732,12 @@ Section~\ref{ch:column-network}.
 \declaredanchor{ch:column-network}
 
 \subsection*{The Mixtures family \quad(\code{family=mixtures})}
-Liquid-mixture models is read as one family of eight chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ Mixtures and phase equilibrium $>$ Liquid-mixture models): \emph{A liquid mixture and its vapour: fugacity, activity and the models} (\code{mixture-equilibrium}), \emph{Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)} (\code{four-ways-mixture}), \emph{Local-composition models (Wilson · NRTL · UNIQUAC)} (\code{local-composition}), \emph{UNIFAC (activity coefficients from groups)} (\code{unifac-theory}), \emph{COSMO-SAC} (\code{cosmo-sac-theory}), \emph{Choosing a solvent, or a solvent mixture} (\code{solvent-mixture}), \emph{Binary parameters from measured data} (\code{database-to-parameters}) and \emph{Validity of fitted activity-coefficient models} (\code{fitted-model-limits}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
+Liquid-mixture models is read as one family of eight chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ Mixtures and phase equilibrium $>$ Liquid-mixture models): \emph{A liquid mixture and its vapor: fugacity, activity and the models} (\code{mixture-equilibrium}), \emph{Mixture models by the information they require (NRTL · UNIFAC · COSMO-SAC · PC-SAFT)} (\code{four-ways-mixture}), \emph{Local-composition models (Wilson · NRTL · UNIQUAC)} (\code{local-composition}), \emph{UNIFAC (activity coefficients from groups)} (\code{unifac-theory}), \emph{COSMO-SAC} (\code{cosmo-sac-theory}), \emph{Choosing a solvent, or a solvent mixture} (\code{solvent-mixture}), \emph{Binary parameters from measured data} (\code{database-to-parameters}) and \emph{Validity of fitted activity-coefficient models} (\code{fitted-model-limits}); the order is a suggestion, not a lock.  Since 2026-12-06 they are handbook chapters
 (\file{docs/design/c535-handbook-chapter.md}): the opening paragraph is the summary, the figure and its controls follow at once, one
 section per quantity or model titled by it, worked examples where the quantity is defined, optional problems last, and nothing waits for
 an answer.  Each chapter states the engine's relation with its file and gives the textbook form beside it where they differ.
 
-\subsection*{A liquid mixture and its vapour \quad(\code{tool=mixture-equilibrium})}\label{sec:edu-mixture-equilibrium}
+\subsection*{A liquid mixture and its vapor \quad(\code{tool=mixture-equilibrium})}\label{sec:edu-mixture-equilibrium}
 The first chapter of the Liquid-mixture models family, written as a handbook chapter.  It starts at the system, before any model: a liquid
 mixture in contact with its vapour at fixed temperature and pressure, and the criterion that each component has one fugacity in the two phases,
 $f_i^{\mathrm{L}}=f_i^{\mathrm{V}}$.  The first figure is the closed vessel with the two phases and the equality at the interface.  Sections, each

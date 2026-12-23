@@ -34,6 +34,6 @@ With the pressure of the operation `txy_nrtl` changed to 0.2 bar, the lowest boi
 the azeotrope.
 
 Before it, `flash01_benzene_toluene` (a pair close to ideal); after it, `flash20_ethanol_water_pcsaft` (an
-equation of state for both phases). Read by the EduTools chapters "A liquid mixture and its vapour" and
+equation of state for both phases). Read by the EduTools chapters "A liquid mixture and its vapor" and
 "Consistency of property data". This is a comparison with one measured set: it does not prove that the NRTL
 constants, fitted elsewhere, are independent of similar data.

@@ -35,5 +35,5 @@ answer is always the largest number allowed, because the objective counts heat a
 the column. A real optimum needs both.
 
 First case of integer variables; `optim07_mads_mixed_column` follows and moves both variables in a
-single search. Read by the EduTools chapter "Optimisation of a flowsheet". Raoult's law, an ideal
+single search. Read by the EduTools chapter "Optimization of a flowsheet". Raoult's law, an ideal
 vapor and constant molar overflow; no measured column is compared.
