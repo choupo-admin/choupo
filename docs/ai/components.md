@@ -758,7 +758,7 @@ level up.)
 | `KBr` | 119.002 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `KNO3` | 101.102 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `lacticAcid` | 90.078 | nonvolatile | — | — | — | ✓ | — | — | — | — |   |
-| `LiBr` | 86.85 | nonvolatile | — | — | — | — | — | — | — | — |   |
+| `LiBr` | 86.844 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `LiCl` | 42.394 | nonvolatile | — | — | ✓ | — | — | — | — | — |   |
 | `MgCl2` | 95.205 | nonvolatile | — | — | — | — | — | — | — | — |   |
 | `MgSO4` | 120.37 | nonvolatile | — | — | — | — | — | — | — | — |   |

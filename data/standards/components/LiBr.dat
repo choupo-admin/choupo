@@ -15,6 +15,13 @@
   2.9 to 42.8 C); the NBS tables print them on p. 2-293 (LiBr.H2O cr,
   LiBr.2H2O cr) and curating them is a later act.
 
+  The ideal-gas data of LiBr(g) (formation enthalpy, absolute entropy and
+  the NASA 9-coefficient Cp, 200-6000 K) are in NASA/TP-2002-211556
+  (McBride, Zehe & Gordon 2002), appendix D, p. 144, entry LiBr, and
+  Table B1, p. 23; they are NOT carried.  A salt that is a component has
+  one home here, and the thermoTables import leaves a name components/
+  holds out (thermoTables/NASA-TP-2002-211556/INDEX.md, as for NaOH).
+
   Source of every value: D. D. Wagman et al., The NBS tables of chemical
   thermodynamic properties, J. Phys. Chem. Ref. Data 11 (1982) Suppl. 2,
   Table 98 (Li, prepared 1980), p. 2-292 (PDF p. 300); 298.15 K, 0.1 MPa.
