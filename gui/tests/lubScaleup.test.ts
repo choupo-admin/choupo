@@ -57,7 +57,7 @@ import {
   usedFractionByArea, type Curve,
 } from "../src/ui/methods/lubScaleupMath.js";
 import {
-  DESIGN_KNOB_DEFAULTS, analyseCurve, halfBedOverrides,
+  DESIGN_KNOB_DEFAULTS, analyseCurve, halfBedOverrides, sampledOverrides,
 } from "../src/ui/methods/LubScaleupTool.js";
 import {
   LUB_SCALEUP_LIMITS, LUB_SCALEUP_OPENING, LUB_SCALEUP_QUIZ, LUB_SCALEUP_STEPS,
@@ -251,6 +251,15 @@ describe("readLabColumn -- the witness's own declared column", () => {
     const files = methodCase(BREAKTHROUGH_WITNESS,
       knobOverrides({ u: 0.05, L: 1.25, T: 298, P: 1, endTime: 4200 }));
     expect(readLabColumn(files, "bed").L).toBeCloseTo(1.25, 12);
+  });
+
+  it("the page's runs write 420 samples over the horizon, whatever its length", () => {
+    const at = (endTime: number) => sampledOverrides({ u: 0.05, L: 0.5, T: 298, P: 1, endTime })
+      .find((o) => o.key === "writeInterval");
+    expect(at(4200)).toEqual({ file: "system/controlDict", key: "writeInterval", value: 10 });
+    expect(at(8400)?.value).toBe(20);
+    const files = methodCase(BREAKTHROUGH_WITNESS, sampledOverrides({ u: 0.05, L: 0.5, T: 298, P: 1, endTime: 4200 }));
+    expect(files["system/controlDict"]).toMatch(/^writeInterval\s+10;/m);
   });
 
   it("matches a flattened sectored name on its last segment", () => {

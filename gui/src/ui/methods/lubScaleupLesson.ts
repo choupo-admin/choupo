@@ -118,9 +118,9 @@ f(t) &= \frac{c_\mathrm{out}(t)}{c_\mathrm{in}} \qquad f(t_b) = f_b
       + "fixed levels, 0.05, 0.50 and 0.95 (the KPIs t_breakthrough_5pct, t_50 and "
       + "t_breakthrough_95pct), by the same linear interpolation applied to every "
       + "accepted integration step. The page applies it to the written samples, one "
-      + "per writeInterval of the case, at any criterion. When the front is only a "
-      + "few samples wide the two differ, and the difference is sampling: Example 1 "
-      + "prints both. A measured curve has the same limitation at its own sampling "
+      + "per writeInterval, at any criterion; the runs of this page write 420 samples. "
+      + "When the front is only a few samples wide the two differ, and the difference "
+      + "is sampling: Example 1 prints both. A measured curve has the same limitation at its own sampling "
       + "interval.",
   },
   {

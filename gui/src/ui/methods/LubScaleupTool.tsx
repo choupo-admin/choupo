@@ -94,6 +94,19 @@ import {
 } from "./lubScaleupMath.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 
+// ---- The sampling of the curve ------------------------------------------------
+// The page reads t_b and t_st off the WRITTEN samples.  At the case's own 100 s
+// the front is three samples wide and the page's LUB was 0.0211 m beside the
+// engine's 0.0175 m; the engine writes 420 samples here (10 s at the default
+// horizon) and the two agree within half a per cent.  The interval does not
+// touch the integration: the engine's KPIs are the same to every digit.
+const SAMPLES = 420;
+export function sampledOverrides(values: BreakthroughKnobValues): ScalarOverride[] {
+  const all = knobOverrides(values), end = all.find((o) => o.key === "endTime");
+  return end === undefined ? all
+    : [...all, { file: end.file, key: "writeInterval", value: end.value / SAMPLES }];
+}
+
 // ---- The design specifications ----------------------------------------------
 // These three never touch the engine: the criterion is a specification, the
 // service time and the design flow are the plant's requirements.  Their
@@ -255,7 +268,7 @@ export function halfBedOverrides(
   knobs: BreakthroughKnobValues, nCells: number | null,
 ): ScalarOverride[] | null {
   if (nCells === null) return null;
-  const all = knobOverrides(knobs);
+  const all = sampledOverrides(knobs);
   //  knobOverrides already sets the mesh from the bed length (one cell length for
   //  every bed); the half bed keeps that cell length, so it takes half the cells.
   const cells = all.find((o) => o.key === "nCells")?.value ?? nCells;
@@ -312,7 +325,7 @@ export function LubScaleupTool(): JSX.Element {
   //  The engine runs when the page opens: nothing waits for a button.
   const { result: classroom, err, busy } = useMethodRun(
     src === "classroom" ? BREAKTHROUGH_WITNESS : null,
-    knobOverrides(knobs), knobsKey, "choupoBatch");
+    sampledOverrides(knobs), knobsKey, "choupoBatch");
 
   const result = src === "current" ? appResult : classroom;
   const trajectory: TrajectoryData | undefined = result?.trajectory;
@@ -322,7 +335,7 @@ export function LubScaleupTool(): JSX.Element {
   // (the same clone the engine ran), or the app's open case.
   const files: CaseFiles | null = useMemo(() => {
     if (src === "current") return appFiles ?? null;
-    try { return methodCase(BREAKTHROUGH_WITNESS, knobOverrides(knobs)); }
+    try { return methodCase(BREAKTHROUGH_WITNESS, sampledOverrides(knobs)); }
     catch { return null; }
     // knobsKey is the change signal for `knobs`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
