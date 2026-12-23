@@ -125,6 +125,7 @@ import type { EngineRun } from "./originKinds.js";
 import {
   CARD_TITLES, HotProductCard, LastPercentCard, LoadingCollapseCard, SprayChamberCard, TrayDayCard,
 } from "./DryingCards.js";
+import { niceTicks } from "./axisTicks.js";
 
 /** The chapter's title: the operation (a batch dryer) and its figure. */
 export const CHAPTER_TITLE = "Batch drying: the drying curve";
@@ -712,7 +713,7 @@ function makeFrame(xDom: Domain, yDom: Domain): Frame {
 }
 
 const ticksOf = (d: Domain) =>
-  [0, 0.25, 0.5, 0.75, 1].map((f) => d.lo + f * (d.hi - d.lo));
+  niceTicks(d.lo, d.hi);
 
 function Axes({ frame, xLabel, yLabel }: {
   frame: Frame; xLabel: string; yLabel: string;

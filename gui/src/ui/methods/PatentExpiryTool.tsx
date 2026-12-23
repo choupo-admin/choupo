@@ -53,6 +53,7 @@ import {
   type PatentInputs, type PriceMode,
 } from "./patentExpiryMath.js";
 import { setActiveMethodTool } from "./registry.js";
+import { niceTicks } from "./axisTicks.js";
 
 export const DEEPER_FACTOR_DEFAULT = 0.5;
 
@@ -132,7 +133,7 @@ function LineChart({ series, xLabel, yLabel, yMax, caption, id }: {
   const top = yMax ?? Math.max(...series.flatMap((s) => s.ys), 1e-9) * 1.1;
   const sx = (x: number) => ML + ((x - xMin) / Math.max(xMax - xMin, 1e-9)) * (W - ML - MR);
   const sy = (y: number) => H - MB - (y / top) * (H - MT - MB);
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * top);
+  const ticks = niceTicks(0, top);
   return (
     <Box data-chart={id} style={{ maxWidth: W }}>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={caption}>

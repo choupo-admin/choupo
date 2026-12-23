@@ -67,6 +67,7 @@ import {
 import { OriginMark, type OriginKind } from "./origin.js";
 import { ISO_LIMITS, ISO_OPENING, ISO_QUIZ, ISO_STEPS } from "./adsorptionIsothermsLesson.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { niceTicks } from "./axisTicks.js";
 
 // ---- colours and formatting ---------------------------------------------------------
 
@@ -97,18 +98,7 @@ interface Series {
   dash?: string;
 }
 
-const PW = 560, PH = 350, ML = 70, MR = 14, MT = 14, MB = 54;
-
-function niceTicks(lo: number, hi: number, n = 5): number[] {
-  const span = hi - lo;
-  if (!(span > 0)) return [lo];
-  const raw = span / n;
-  const p = Math.pow(10, Math.floor(Math.log10(raw)));
-  const step = [1, 2, 5, 10].map((m) => m * p).find((s) => span / s <= n + 0.5) ?? 10 * p;
-  const out: number[] = [];
-  for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9 * span; t += step) out.push(Number(t.toPrecision(12)));
-  return out;
-}
+const PW = 560, PH = 350, ML = 70, MR = 26, MT = 14, MB = 54;
 
 /** Ticks of a log axis between 10^lo and 10^hi: the decades, and 2 and 5
  *  within each decade when the axis spans less than three. */

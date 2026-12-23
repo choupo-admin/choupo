@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 50 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 60 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -125,3 +125,17 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 50 of
 | electrolyte activity | 2 * | tutorials/props/electrolyte/bromley_gamma_hamer_wu | one parameter |
 | electrolyte activity | 3 * | tutorials/props/electrolyte/meissner_q_curves | one parameter, a family of curves |
 | electrolyte activity | 4 * | tutorials/props/electrolyte/pitzer_vs_bromley_side_by_side | two models |
+| catalyst pellet | 1 (canonical) * | tutorials/props/reactor/thiele01_sphere_first_order | profile and effectiveness factor against the closed form |
+| catalyst pellet | 2 * | tutorials/props/reactor/thiele02_prater_temperature | temperature rise inside the pellet |
+| pipe flow | 1 (canonical) * | tutorials/steady/hydraulics/pipe01_water_line | elevation, friction, fittings |
+| heat exchange | 2 * | tutorials/steady/heat/heatExchanger02_geometry_U | coefficient from geometry and film correlations |
+| cooling tower | 1 (canonical) * | tutorials/steady/heat/coolingTower01_merkel | coupled heat and mass transfer |
+| film with reaction | 1 (canonical) * | tutorials/props/reactor/reactiveFilm01_testB | first-order film with a finite bulk concentration |
+| rate constant | 1 (canonical) * | tutorials/batch/combustion/kinetics01_oh_decay | pseudo-first-order decay |
+| rate constant | 2 * | tutorials/batch/combustion/kinetics02_h2o2_falloff | pressure fall-off |
+| reactor models | 1 (canonical) * | tutorials/steady/reactors/ladder01_wgs_three_rungs | conversion, equilibrium, approach, Gibbs and tube on one feed |
+| reactor multiplicity | 1 (canonical) * | tutorials/steady/reactors/cstr08_furusawa_bistable | three steady states on a measured rate law |
+| reactor multiplicity | 2 * | tutorials/steady/reactors/cstr06_jacketed | removal line with a coolant |
+| runaway safety | 1 (canonical) * | tutorials/batch/reactor/batch26_cooling_failure | cooling failure, whole charge |
+| runaway safety | 2 * | tutorials/batch/reactor/batch27_semibatch_dosing | dosing and accumulation |
+| runaway safety | 3 * | tutorials/batch/reactor/batch28_dosing_vessel_limit | bounded dosing vessel |

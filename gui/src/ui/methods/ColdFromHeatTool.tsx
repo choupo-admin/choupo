@@ -199,6 +199,7 @@ function HeatRatioCard({ r, busy }: { r: RunResult | null; busy: boolean }): JSX
       <Row what="reversible heat ratio of a heat-driven refrigerator, the bound" value={g4(reversibleHeatRatio(t))} unit="-" by="page" />
       <Row what="coefficient of performance of cooling of the compressor machine of the run (paid in work)" value={g4(compressorCop(r))} unit="-" by="page" />
       <Row what="heat ratio of a real absorption machine" value="not run" unit="" by="reference" />
+      <Row what="hot water that drives a single-stage machine on water and lithium bromide, a typical value (US Department of Energy, DOE/EE-1608, Table 2: 190 °F)" value="88" unit="°C" by="reference" />
     </Frame>
   );
 }

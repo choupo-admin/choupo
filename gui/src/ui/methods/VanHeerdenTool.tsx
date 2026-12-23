@@ -85,6 +85,7 @@ import {
 } from "./lessonDocument.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 import recorded from "./vanHeerdenRecorded.json";
+import { niceTicks } from "./axisTicks.js";
 
 // ---- Detection: which engine surface feeds the tool -------------------------
 // The COLUMN PAIR is the contract, never a unit or a case name (the Merkel
@@ -542,7 +543,7 @@ function VanHeerdenSvg(
     FY1 - ((FY1 - FY0) * (y - yDom.lo)) / (yDom.hi - yDom.lo || 1);
 
   const ticks = (d: Domain) =>
-    [0, 0.25, 0.5, 0.75, 1].map((f) => d.lo + f * (d.hi - d.lo));
+    niceTicks(d.lo, d.hi);
   const xTicks = ticks(xDom);
   const yTicks = ticks(yDom);
 

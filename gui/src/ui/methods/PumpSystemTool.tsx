@@ -112,6 +112,7 @@ import { useStore } from "../../state/store.js";
 import { KnobSlider, PanelNote } from "./knobPanel.js";
 import { PUMP_LIMITS, PUMP_OPENING, PUMP_QUIZ, PUMP_STEPS } from "./pumpSystemLesson.js";
 import { OriginMark, type EngineRun } from "./origin.js";
+import { niceTicks } from "./axisTicks.js";
 
 // ---- Detection: which sweep CSV feeds the tool ------------------------------
 
@@ -453,8 +454,8 @@ function PumpSystemChart({ sweep, op, flat, busy }: {
   const line = (col: number[]) =>
     col.map((p, i) => `${toX(Fd[i]!).toFixed(2)},${toY(p).toFixed(2)}`).join(" ");
 
-  const xTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => xLo + f * (xHi - xLo));
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * yHi);
+  const xTicks = niceTicks(xLo, xHi);
+  const yTicks = niceTicks(0, yHi);
 
   const opX = op ? toX(op.F * KMOLPS_TO_KMOLPH) : 0;
   const opY = op ? toY(op.dP * PA_TO_BAR) : 0;

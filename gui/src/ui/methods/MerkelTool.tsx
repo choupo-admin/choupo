@@ -103,6 +103,7 @@ import { MERKEL_LIMITS, MERKEL_OPENING, MERKEL_QUIZ, MERKEL_STEPS } from "./merk
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark, type EngineRun } from "./origin.js";
 import hotDay from "./merkelHotDayRecorded.json";
+import { niceTicks } from "./axisTicks.js";
 
 // ---- Detection: which units feed the tool -----------------------------------
 
@@ -755,8 +756,8 @@ function MerkelDiagram({ active, busyOverlay }: {
         .map(({ h, i }) => `${toX(Tc[i]!).toFixed(2)},${toY(h).toFixed(2)}`))
       .join(" ");
 
-  const xTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => xLo + f * (xHi - xLo));
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => yLo + f * (yHi - yLo));
+  const xTicks = niceTicks(xLo, xHi);
+  const yTicks = niceTicks(yLo, yHi);
 
   return (
     <Box style={{ minWidth: 0 }}>

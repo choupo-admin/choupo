@@ -51,6 +51,7 @@ import {
   colburnNOG, fenskeStages, hetpFromHog, impliedLambda, kremserStages, logMeanNOG,
   nogByQuadrature, nogCurve, summariseBed,
 } from "./transferUnitMath.js";
+import { niceTicks } from "./axisTicks.js";
 
 export const TRANSFER_UNIT_WITNESS = "ratebased01_schulz_0p10bar";
 
@@ -199,7 +200,7 @@ export function BedProfilePlot({ bed }: { bed: PublishedBed }): JSX.Element | nu
   const line = (f: (r: SegmentFilms) => number) =>
     rows.map((r, i) => `${i ? "L" : "M"}${x(r.z).toFixed(1)},${y(f(r)).toFixed(1)}`).join(" ");
   const last = rows[rows.length - 1]!;
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * hMax);
+  const ticks = niceTicks(0, hMax);
   return (
     <svg viewBox={`0 0 ${W} ${Hh}`} width="100%" role="img" data-plot="hog-along-bed"
       aria-label="H_OG, H_G and lambda H_L against the distance below the top of the bed">

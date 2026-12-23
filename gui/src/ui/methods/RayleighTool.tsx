@@ -102,6 +102,7 @@ import {
 import { KnobNumber, PanelNote } from "./knobPanel.js";
 import { TrajectoryPlot } from "../plotting/TrajectoryPlot.js";
 import { OriginMark, type EngineRun } from "./origin.js";
+import { niceTicks } from "./axisTicks.js";
 
 // ---- Activation -------------------------------------------------------------
 // A predicate over the trajectory: the classical Rayleigh construction needs a
@@ -609,8 +610,8 @@ function ConstructionSvg({ con, pot, busyOverlay }: {
     areaPts.push(`${toX(con.a).toFixed(2)},${toY(0).toFixed(2)}`);
   }
 
-  const xTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => xLo + f * (xHi - xLo));
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * fHi);
+  const xTicks = niceTicks(xLo, xHi);
+  const yTicks = niceTicks(0, fHi);
 
   const marker = (x: number, label: string) => (
     <g>

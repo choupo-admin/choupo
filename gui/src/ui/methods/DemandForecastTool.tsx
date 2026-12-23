@@ -54,6 +54,7 @@ import {
   type DddInputs, type Forecast, type ForecastInputs, type MethodId,
   type Penetration, type Scale, type SeriesKind,
 } from "./demandForecastMath.js";
+import { niceTicks } from "./axisTicks.js";
 
 /** The witnesses: the ammonia plant at its declared ramp-up, and the tablet plant's batch plan. */
 export const RAMP_WITNESS = "steady/economics/economics03_startup_years";
@@ -106,7 +107,7 @@ function LineChart({ series, bands = [], xLabel, yLabel, id, caption }: {
   const top = Math.max(...allY, 1e-9) * 1.08;
   const sx = (x: number) => ML + ((x - xMin) / Math.max(xMax - xMin, 1e-9)) * (W - ML - MR);
   const sy = (y: number) => H - MB - (y / top) * (H - MT - MB);
-  const ticks = [0, 0.25, 0.5, 0.75, 1].map((q) => q * top);
+  const ticks = niceTicks(0, top);
   const xt = Array.from(new Set(xs)).sort((a, b) => a - b).filter((_, k, a) => k % Math.ceil(a.length / 8) === 0);
   return (
     <Box data-chart={id} style={{ maxWidth: W }}>

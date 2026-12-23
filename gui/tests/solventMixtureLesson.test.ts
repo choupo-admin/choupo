@@ -186,10 +186,10 @@ describe("solvent-mixture: the chapter's hand arithmetic", () => {
     //  The case's nitromethane file carries `overlayOf` and no Vliq: read alone it left Example 4 empty.
     const own = tree("tutorials/props/solvents/solvent02_polystyrene_hexane_blends/constant/components/nitromethane.dat");
     const raw = { "constant/components/nitromethane.dat": own };
-    expect(caseComponentScalar(raw, "nitromethane", "Vliq")).toBeUndefined();
-    expect(caseComponentScalar(undefined, "nitromethane", "Vliq")! * 1e6).toBeCloseTo(54.1015, 3);
-    expect(tree("gui/src/ui/methods/SolventMixtureTool.tsx"))
-      .toContain('?? caseComponentScalar(undefined, "nitromethane", "Vliq")');
+    expect(own).not.toMatch(/^Vliq\b/m);
+    expect(caseComponentScalar(raw, "nitromethane", "Vliq")! * 1e6).toBeCloseTo(54.1015, 3);
+    //  A sealed case has no catalogue to read from.
+    expect(caseComponentScalar({ ...raw, "constant/propertyManifest": "sealed true;" }, "nitromethane", "Vliq")).toBeUndefined();
   });
   it("the Teas fractions of a triple sum to one", () => {
     const t = teas({ dD: 17, dP: 6, dH: 8 });

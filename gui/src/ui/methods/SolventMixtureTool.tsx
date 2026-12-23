@@ -56,6 +56,7 @@ import {
   agreesWithSphere, distance, distanceSquared, distanceTerms, hildebrand, mixTriple, rowAt, teas, tripleLength,
   volumeFractionOfSecond, type Triple,
 } from "./solventMixtureHand.js";
+import { niceTicks } from "./axisTicks.js";
 
 /** The bundled witnesses the chapter runs in the browser, and the CSVs their
  *  propsDicts declare.  The names here must match the dicts' `output { file }`
@@ -132,7 +133,7 @@ function RaPlot({ table, xLabel, r0, selected }: RaPlotProps): JSX.Element {
     }
   }
   const sel = selected !== undefined ? rows[selected] : undefined;
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => f * yMax);
+  const yTicks = niceTicks(0, yMax);
   let path = "";
   let pen = false;
   for (const r of rows) {
