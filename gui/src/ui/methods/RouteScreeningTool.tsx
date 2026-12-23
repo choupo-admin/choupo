@@ -260,7 +260,7 @@ export function RouteScreeningTool(): JSX.Element {
       </Box>
       <PanelNote>
         Witness case <code>tutorials/{SCREEN_WITNESS}</code>, run by <code>choupoSolve</code> in the browser.
-        The prices are not sent to the engine; the repository declares no price.
+        The prices are not sent to the engine and are not market data.
       </PanelNote>
     </Box>
   );
@@ -378,8 +378,8 @@ export function RouteScreeningTool(): JSX.Element {
           <Table.Tr><Table.Th>route</Table.Th><Table.Th>K</Table.Th><Table.Th>conversion</Table.Th></Table.Tr>
         </Table.Thead>
         <Table.Tbody>
-          <Table.Tr><Table.Td><b>A</b></Table.Td><Table.Td>{RECORD.KpA}</Table.Td><Table.Td>{RECORD.XA}</Table.Td></Table.Tr>
-          <Table.Tr><Table.Td><b>B</b></Table.Td><Table.Td>{RECORD.KpB}</Table.Td><Table.Td>{RECORD.XB}</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><b>A</b></Table.Td><Table.Td>{RECORD.KpA}</Table.Td><Table.Td>{Number(RECORD.XA).toFixed(5)}</Table.Td></Table.Tr>
+          <Table.Tr><Table.Td><b>B</b></Table.Td><Table.Td>{RECORD.KpB}</Table.Td><Table.Td>{Number(RECORD.XB).toFixed(5)}</Table.Td></Table.Tr>
         </Table.Tbody>
       </PanTable>
       <Text size="sm">

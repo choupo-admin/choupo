@@ -145,7 +145,7 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
     where: [
       { sym: "\\Delta T", means: "temperature approach to equilibrium, declared as temperatureApproach in the "
         + "operation block of the reactor; zero, the default, is true equilibrium", unit: "K" },
-      { sym: "n_\\mathrm{eq}", means: "equilibrium composition function: the minimiser of step 1 at the "
+      { sym: "n_\\mathrm{eq}", means: "equilibrium composition function: the Gibbs-energy minimiser at the "
         + "temperature and pressure it is given", unit: "mol/s" },
       { sym: "\\dot H", means: "enthalpy flow carried by the outlet stream, on the elements and formation datum of "
         + "the engine; the quantity the energy balance and the downstream exchangers use", unit: "J/s" },
@@ -228,14 +228,14 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
       + "case gibbs10_ammonia_fugacity reports an ammonia mole fraction of 32.4 % with the package's SRK "
       + "fugacity coefficients and 30.0 % with an ideal-gas package, from the same minimisation.  A ΔT "
       + "fitted with the ideal-gas package then represents the {@equation-of-state|equation of state} as well as the catalyst, and "
-      + "it carries that error to another pressure.  (The 32.4 % is the recorded golden of the case; the "
+      + "it carries that error to another pressure.  (The 32.4 % is the stored result of the case; the "
       + "30.0 % was obtained by setting the case's fugacityModel to idealGas and running it.)",
   },
   {
     n: 6,
     title: "Fractional approach and effectiveness factor",
     body: "Two quantities carry the name approach to equilibrium, and the engine implements one of them.  The "
-      + "temperature approach of step 3 is a horizontal distance on a plot of conversion against temperature.  "
+      + "temperature approach is a horizontal distance on a plot of conversion against temperature.  "
       + "The fractional approach, the achieved conversion divided by the equilibrium conversion at the same "
       + "temperature and pressure, is a vertical distance and is also called an efficiency (S. Nadiri et al., "
       + "ChemCatChem 2024, e202400890, doi:10.1002/cctc.202400890).  The two are not interchangeable: "
@@ -243,7 +243,7 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
       + "enthalpy, the pressure and the composition, through |δX| ≈ |dX_eq/dT| ΔT.  For a steep equilibrium "
       + "a 10 K approach is a large shortfall in conversion, and for a flat one a small shortfall.  Choupo "
       + "implements the temperature form only, in three places: the gibbsReactor unit, the gibbsMap property "
-      + "operation and, since 2026-09-27, the equilibriumReactor, which takes a declared reaction list and "
+      + "operation and the equilibriumReactor, which takes a declared reaction list and "
       + "reads the approach per reaction on the same sign rule (EquilibriumReactor.cpp; the chapter on "
       + "declared pathways treats it).  A case that declares an approach can mean only this definition.  The "
       + "pellet effectiveness factor η is a separate quantity: the kinetic reactors take η = 1, evaluating "
@@ -260,8 +260,8 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
       { sym: "X_\\mathrm{eq}", means: "equilibrium value of the same quantity at the outlet temperature and "
         + "pressure", unit: "mol/mol" },
     ],
-    note: "The symbol η denotes the fractional approach in this section and the pellet effectiveness factor "
-      + "in the sentence about the kinetic reactors; they are different quantities of different models.",
+    note: "The symbol η with the subscript eq denotes the fractional approach, and η alone the pellet "
+      + "effectiveness factor; they are different quantities of different models.",
   },
   {
     n: 7,
@@ -270,8 +270,8 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
       + "reactors in series.  A Gibbs reactor has no volume and no path: it returns the equilibrium of the "
       + "atoms that enter, at the temperature and pressure it is given.  A cooler changes the temperature and "
       + "moves no atom, so every bed sees the same atom inventory b, and the last bed returns the equilibrium "
-      + "of b at its temperature, which is what one Gibbs reactor at that temperature returns.  On the green "
-      + "ammonia case of the project (150 bar, SRK, 5 K approach), three adiabatic beds with two waste-heat "
+      + "of b at its temperature, which is what one Gibbs reactor at that temperature returns.  For the converter of a green "
+      + "ammonia loop (150 bar, SRK, 5 K approach), three adiabatic beds with two waste-heat "
       + "boilers leave at 736.48 K with an ammonia mole fraction of 0.191745443741; one isothermal Gibbs "
       + "reactor at 736.48 K, fed the same gas, gives 0.191745443739.  Its duty, −30 058 kW, equals the two "
       + "boilers' −30 062 kW to 0.01 %, because enthalpy is a {@exact-differential|state function} and the beds were adiabatic.  "
@@ -280,24 +280,24 @@ n &= n_\mathrm{eq}(T + \Delta T,\; P) && \text{the chemistry is read here}\\
       + "and not of the plant.  A first-pass model of a converter is therefore one Gibbs reactor at the outlet "
       + "temperature with an approach, and its duty is the heat the intercoolers remove.  The number of beds, "
       + "their inlet temperatures against the catalyst limit and their catalyst volumes are questions of "
-      + "rate, which a kinetic {@plug-flow-reactor|plug-flow reactor} answers: in Choupo, plant/ammoniaReactor04_kineticSizing.",
+      + "rate, which a kinetic {@plug-flow-reactor|plug-flow reactor} answers: in Choupo, steady/reactors/ammoniaReactor04_kineticSizing.",
     formula: String.raw`\begin{aligned}
 A\,n_k &= A\,n_\mathrm{feed} = b, \qquad k = 1,\dots,N\\
 n_N &= n_\mathrm{eq}\big(T_N + \Delta T,\; P;\; b\big)
 \end{aligned}`,
     where: [
-      { sym: "A", means: "atom matrix of step 1", unit: "atoms per molecule" },
+      { sym: "A", means: "atom matrix: atoms of each element in each species", unit: "atoms per molecule" },
       { sym: "n_k", means: "molar flows leaving bed k", unit: "mol/s" },
       { sym: "n_\\mathrm{feed}", means: "molar flows entering the first bed", unit: "mol/s" },
       { sym: "b", means: "atom inventory, element by element; neither a bed nor a cooler changes it", unit: "mol/s of atoms" },
       { sym: "k", means: "bed index" },
       { sym: "N", means: "number of beds" },
       { sym: "n_N", means: "molar flows leaving the last bed, the converter outlet", unit: "mol/s" },
-      { sym: "n_\\mathrm{eq}", means: "equilibrium composition function of step 3, written with the atom "
+      { sym: "n_\\mathrm{eq}", means: "equilibrium composition function of the temperature approach, written with the atom "
         + "inventory it conserves", unit: "mol/s" },
       { sym: "T_N", means: "outlet temperature of the last bed, the only temperature on which the converter "
         + "outlet depends", unit: "K" },
-      { sym: "\\Delta T", means: "temperature approach of step 3", unit: "K" },
+      { sym: "\\Delta T", means: "temperature approach to equilibrium", unit: "K" },
       { sym: "P", means: "converter pressure", unit: "Pa" },
     ],
   },
@@ -310,20 +310,20 @@ n_N &= n_\mathrm{eq}\big(T_N + \Delta T,\; P;\; b\big)
       + "commercial process designs\" (US 5,352,428, M. L. Bhakta and B. J. Grotz, C F Braun & Co, 1994).  "
       + "Steam methane reforming: \"between 1 and 60° C., more preferably between 5 and 30° C., most "
       + "preferably between 5 and 20° C.\" (US 11,591,215 B2, Topsoe A/S, 2023); the Johnson Matthey example "
-      + "of step 3 is 12 °C.  Water-gas shift: \"a 50 F. approach to the apparent equilibrium temperature is "
+      + "quoted above is 12 °C.  Water-gas shift: \"a 50 F. approach to the apparent equilibrium temperature is "
       + "a reasonable design value\" (US 3,666,682, J. R. Muenger, Texaco Inc., 1972), about 28 K.  Methanol "
       + "synthesis: no value is given, because no source that could be read back to its words was found.  "
       + "The sources were read on 2026-10-02.  The low end of a range applies to fresh catalyst and the high "
-      + "end to the end of a run (step 5), and a design case states which.  The ammonia figure is quoted per "
-      + "bed; in the single-reactor model of step 7 it applies at the converter outlet, which is where "
-      + "Choupo's green ammonia case declares its 5 K.  A value from the list remains uncalibrated for any "
+      + "end to the end of a run, and a design case states which.  The ammonia figure is quoted per "
+      + "bed; in the single-reactor model it applies at the converter outlet, which is where "
+      + "the case ammoniaPEQ02_feasibility150bar declares its 5 K.  A value from the list remains uncalibrated for any "
       + "particular catalyst.",
     formula: String.raw`\Delta T = \bigl|\, T_\mathrm{eq}(y_\mathrm{out}) - T \,\bigr|`,
     where: [
       { sym: "\\Delta T", means: "temperature approach, as a magnitude; Choupo assigns its direction from "
-        + "the thermicity (step 4)", unit: "K" },
+        + "the thermicity", unit: "K" },
       { sym: "T_\\mathrm{eq}", means: "temperature at which the measured outlet composition would be the "
-        + "equilibrium composition: the plant reading of the approach (step 3)", unit: "K" },
+        + "equilibrium composition: the plant reading of the approach", unit: "K" },
       { sym: "y_\\mathrm{out}", means: "outlet mole fractions", unit: "mol/mol" },
       { sym: "T", means: "real outlet temperature", unit: "K" },
     ],
@@ -372,10 +372,10 @@ export const APPROACH_LIMITS: readonly LessonLimit[] = [
     title: "Values of the approach in the figure",
     body: "The values of ΔT in the figure illustrate the mechanism and are fitted to no measurement.  A real "
       + "approach comes from a plant measurement on a particular catalyst at a particular point in its life.  "
-      + "The corpus cases that declare an approach declare an uncalibrated one: "
+      + "The tutorial cases that declare an approach declare an uncalibrated one: "
       + "ammoniaReactor03_equilibriumApproach carries a magnitude chosen for the reactor-model comparison, "
-      + "ammoniaPEQ_baseCase takes the 5 K of the patent of step 8 at the outlet of its second and third "
-      + "beds, and the five gibbsMap witnesses declare the key at zero so that a control can move it.",
+      + "ammoniaPEQ02_feasibility150bar takes the 5 K of the ammonia patent at the converter "
+      + "outlet, and the five gibbsMap witnesses declare the key at zero so that a control can move it.",
   },
   {
     id: "equilibrium-is-not-the-only-shortfall",
@@ -383,7 +383,7 @@ export const APPROACH_LIMITS: readonly LessonLimit[] = [
     body: "Bypassing, maldistribution, a poisoned inlet layer, a pressure drop that moves the equilibrium and a "
       + "selectivity loss to a species outside the list each make a real outlet differ from equilibrium, and "
       + "none of them is a horizontal shift along the equilibrium curve.  Fitting them into a ΔT lumps them "
-      + "as the first restriction of step 5 states.",
+      + "into one number.",
   },
   {
     id: "readout-verdict",
@@ -392,9 +392,8 @@ export const APPROACH_LIMITS: readonly LessonLimit[] = [
       + "under a declared sense of the metric: more of the product is more conversion for the water-gas "
       + "shift, and less methane is more conversion for the reformer.  The thermicity is read from the sign "
       + "of the published duty of the unshifted run, with the feed temperature moved together with the "
-      + "reactor temperature, so that the duty is the isothermal duty of the transformation.  The "
-      + "functions of ApproachToEquilibriumTool.tsx (verdictOf, thermicityOf, engineSignOf) perform "
-      + "the comparison and nothing else; every other number of the figure is an engine value.",
+      + "reactor temperature, so that the duty is the isothermal duty of the transformation.  Every "
+      + "other number of the figure is an engine value.",
   },
 ];
 

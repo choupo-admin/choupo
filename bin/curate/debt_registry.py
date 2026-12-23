@@ -1222,7 +1222,7 @@ LESSON_ABSENCE_UNCLASSIFIED = {
     "gui/src/ui/methods/flashOperatingLineLesson.ts": 1,
     "gui/src/ui/methods/batchMembraneLesson.ts": 2,
     "gui/src/ui/methods/batchMembraneMath.ts": 6,
-    "gui/src/ui/methods/bjerrumLesson.ts": 3,
+    "gui/src/ui/methods/bjerrumLesson.ts": 1,
     "gui/src/ui/methods/bodeLesson.ts": 4,
     "gui/src/ui/methods/breakthroughLesson.ts": 2,
     "gui/src/ui/methods/bund.ts": 1,

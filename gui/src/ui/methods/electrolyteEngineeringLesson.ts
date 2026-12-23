@@ -40,13 +40,13 @@ export const EE_CITATIONS: readonly { file: string; line: number; contains: stri
 ];
 
 export const EE_OPENING =
-  "A Pitzer record is four fitted numbers per pair of ions and exists for the "
+  "A Pitzer record is three or four fitted numbers per pair of ions and exists for the "
   + "pairs that someone measured. Two older families need less. Bromley's "
   + "equation has one parameter, B, per salt, which can be built from two ion "
   + "values when the salt is absent from the records; Meissner's method has one "
   + "parameter, q, and a family of curves. This chapter runs the three "
   + "families on one salt and one molality grid at 25 °C, draws them beside "
-  + "the critically evaluated tables of the tree, reads what each one costs "
+  + "the critically evaluated tables, reads what each one costs "
   + "in accuracy per salt, and shows where the families part: at high "
   + "molality and for salts of higher charge, where the engine reports an "
   + "extrapolation in a note beside the curve.";
@@ -87,7 +87,11 @@ export const EE_STEPS: readonly LessonStep[] = [
       + "an analytic family of curves in which one number, \\(q\\), selects the "
       + "curve of the salt; for a salt absent from the records the engine estimates q and "
       + "says so.",
-    formula: String.raw`\Gamma = \gamma_\pm^{1/(\lvert z_+z_-\rvert)}, \qquad \log\Gamma = -\frac{A\sqrt{I}}{1+C\sqrt{I}} + \log\left[1 + B_q\left((1+0.1\,I)^{q}-1\right)\right], \qquad B_q = 0.75-0.065\,q, \quad C = 1+0.055\,q\,\exp\left(-0.023\,I^{3}\right)`,
+    formula: String.raw`\begin{aligned}
+\Gamma &= \gamma_\pm^{1/\lvert z_+z_-\rvert} \\
+\log_{10}\Gamma &= -\frac{A\sqrt{I}}{1+C\sqrt{I}} + \log_{10}\left[1 + B_q\left((1+0.1\,I)^{q}-1\right)\right] \\
+B_q &= 0.75-0.065\,q, \qquad C = 1+0.055\,q\,\exp\left(-0.023\,I^{3}\right)
+\end{aligned}`,
     where: [
       { sym: "\\Gamma", means: "reduced activity coefficient of the salt" },
       { sym: "q", means: "Meissner's parameter of the salt: selects the curve, from the pair record or estimated" },
@@ -102,8 +106,8 @@ export const EE_STEPS: readonly LessonStep[] = [
   {
     n: 3,
     title: "Comparison with measured tables at 25 °C",
-    body: "Each family is asked for the activity coefficient of the salt at every molality "
-      + "of the evaluated table of the tree (Hamer and Wu 1972 for NaCl and KCl, Goldberg "
+    body: "Each family is asked for the activity coefficient of the salt at the molalities "
+      + "of rows of the evaluated tables (Hamer and Wu 1972 for NaCl and KCl, Goldberg "
       + "and Nuttall 1978 for CaCl2, Goldberg 1981 for Na2SO4; for NaCl, KCl and CaCl2 the rows of "
       + "the published cases bromley_gamma_hamer_wu and meissner_q_curves, so that one deviation has one value), and the engine "
       + "returns the mean absolute deviation, in per cent, as the diagnostic "
@@ -134,8 +138,8 @@ export const EE_STEPS: readonly LessonStep[] = [
       + "difference, and for Meissner the split of the per-ion coefficients against the "
       + "reduced curve. They prove that the code evaluates the equations it states and that "
       + "its two outputs are consistent with each other. They do not prove that the equations "
-      + "describe the salt: that is the work of the comparison with measurement, section by "
-      + "section, and it is only as wide as the table.",
+      + "describe the salt: that is the work of the comparison with measurement, "
+      + "and it is only as wide as the table.",
   },
 ];
 
@@ -173,7 +177,7 @@ export const EE_LIMITS: readonly LessonLimit[] = [
 ];
 
 /** Open problems at the foot of the chapter: statement and a worked solution apart. The
- *  states are CaCl2 at 3 mol/kg and Na2SO4 at 2 mol/kg; the numbers are read from the run. */
+ *  states are CaCl2 at 2.5 mol/kg and Na2SO4 at 1.5 mol/kg; the numbers are read from the run. */
 export interface EeProblem { n: number; title: string; salt: "CaCl2" | "Na2SO4"; m: number }
 export const EE_PROBLEMS: readonly EeProblem[] = [
   { n: 1, title: "Difference between families", salt: "CaCl2", m: 2.5 },

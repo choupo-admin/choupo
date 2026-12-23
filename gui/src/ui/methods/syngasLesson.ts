@@ -212,8 +212,8 @@ export const SYNGAS_STEPS: readonly LessonStep[] = [
     title: "Reformer pressure in practice",
     body: "If equilibrium were the only consideration a reformer would run at atmospheric pressure.  Industrial "
       + "steam reformers run well above it, for a reason downstream.  Every user of syngas wants it under "
-      + "pressure (in this corpus the methanol route screen feeds its synthesis gas at 50 bar and the ammonia "
-      + "route screen feeds its synthesis at 150 bar), and the reforming reaction doubles the number of moles.  "
+      + "pressure (the case that screens methanol routes feeds its synthesis gas at 50 bar and the case that screens "
+      + "ammonia routes feeds its synthesis at 150 bar), and the reforming reaction doubles the number of moles.  "
       + "Compression work grows with the moles compressed, so compressing the methane before the reformer is "
       + "cheaper than compressing four moles of syngas after it, the steam being raised from water already "
       + "pumped as a liquid.  The cost is the methane slip of Example 2, recovered by a higher temperature, more "
@@ -417,8 +417,8 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
       { sym: "z_i", means: "the feed mole fraction of species i" },
     ],
     note: "The working capacity and the capture, limited by what the feed brings, are evaluated in PSA.cpp "
-      + "(solve).  CO2 removal by a solvent and sulfur removal are described and not run: no case in the "
-      + "corpus carries either.",
+      + "(solve).  CO2 removal by a solvent and sulfur removal are described and not run in this "
+      + "chapter.",
   },
   {
     n: 13,
@@ -491,8 +491,8 @@ a + c &= n_{\ce{CO}} + n_{\ce{CO2}}\\
   {
     n: 16,
     title: "Synthesis gas inside a recycle loop",
-    body: "Each reactor of this chapter stands alone.  The corpus also carries the step in which syngas "
-      + "becomes a product inside a loop: the chapter on the {@limiting-reactant|limiting reactant} follows hydrogen and nitrogen "
+    body: "Each reactor of this chapter stands alone.  The step in which syngas "
+      + "becomes a product inside a loop is treated elsewhere: the chapter on the {@limiting-reactant|limiting reactant} follows hydrogen and nitrogen "
       + "around an ammonia synthesis loop with its purge, where the ratio requirements of the section on "
       + "products are paid for when they are not met.  The four host cases of the examples are bundled "
       + "tutorials and can be opened in their own tabs from the list of benches.",

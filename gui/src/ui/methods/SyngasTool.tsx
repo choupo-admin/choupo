@@ -302,7 +302,7 @@ function Benches(): JSX.Element {
       <Title order={5}>Benches and the edits of each copy</Title>
       <OriginMark of="assumption" note="the edits each copy makes to its host tutorial" />
       <Text size="xs" c="dimmed" mt={4}>
-        No case was written for this chapter.  Each example runs an in-browser copy of a bundled
+        Each example runs an in-browser copy of a bundled
         tutorial, edited as shown; the tutorial on disk is unchanged and each opens in its own tab.
       </Text>
       {ids.map((id) => {

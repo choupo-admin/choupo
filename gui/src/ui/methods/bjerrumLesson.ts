@@ -156,7 +156,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       + "in equal amounts where their curves cross.  With every activity coefficient equal to 1 that happens at the "
       + "pH equal to the exponent of the step that separates them; in activities the first crossing satisfies "
       + "pH = pK_1 + log10(gamma_HCO3 / gamma_CO2), and the second pH = pK_2 + log10(gamma_CO3 / gamma_HCO3).  The "
-      + "exponents are inputs, the records of step 1; no crossing is.  At 298.15 K and 1 mmol/kg of total carbonate "
+      + "exponents are inputs, the records of the two equilibria; no crossing is.  At 298.15 K and 1 mmol/kg of total carbonate "
       + "the crossings of the engine's run lie at pH 6.341 and 10.262, below the exponents 6.352 and 10.329 of the "
       + "records.  The first shift is the activity coefficient of bicarbonate alone (CO2(aq) being neutral); the "
       + "carbonate, with an activity coefficient of 0.90 at that pH, is a trace there and moves nothing.  The second "
@@ -213,7 +213,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       + "relation with a constant enthalpy is therefore not the one evaluated for these two records, and the two "
       + "crossings move by different amounts.  A change of {@ionic-strength|ionic strength} leaves the constants unchanged and lowers "
       + "the activity coefficients, most for the divalent carbonate (Davies), which moves the crossings by the "
-      + "logarithms of step 4.  Davies' relation, with A = 0.51 at 298.15 K and scaled in T by the solvent "
+      + "logarithms of the activity-coefficient ratios.  Davies' relation, with A = 0.51 at 298.15 K and scaled in T by the solvent "
       + "factor of the engine, is the model of the case; it is quoted in the literature as useful to about "
       + "0.5 mol/kg of ionic strength.",
     formula: String.raw`\log_{10}\gamma_z = -A\,z^{2}\left(\frac{\sqrt{I}}{1+\sqrt{I}} - 0.3\,I\right)`,
@@ -223,10 +223,7 @@ a_i &= \gamma_i\,m_i & \mathrm{p}K &= -\log_{10} K
       { sym: "z", means: "charge number of the ion", unit: "-" },
       { sym: "I", means: "ionic strength on the molality basis", unit: "mol/kg" },
     ],
-    note: "The case holds no background-electrolyte control: a second control for the ionic strength at fixed "
-      + "exponents would separate the two mechanisms, and the curated chemistry has no ion-pair record for a "
-      + "background cation that would leave the three-form closure unchanged.  The background-electrolyte knob is "
-      + "not built; the ionic-strength effect is read in Example 7 from the engine's own activity coefficients in "
+    note: "The diagram has no control for a background electrolyte; the ionic-strength effect is read in Example 7 from the engine's own activity coefficients in "
       + "a strong acid at four ionic strengths (a recorded run of the case).",
   },
 ];
@@ -280,7 +277,7 @@ export const BJERRUM_LIMITS: readonly LessonLimit[] = [
   {
     id: "background-electrolyte",
     title: "Background electrolyte",
-    body: "The ionic-strength control is outside the chapter's controls (the knob is not built).  A measured run "
+    body: "The ionic-strength control is outside the chapter's controls.  A run of the engine "
       + "recorded in the case's variables block, 0.5 mol/kg of potassium nitrate, moved the first crossing from "
       + "pH 6.341 to 6.177 with the KHCO3(aq) pair in the chemistry; the chapter reports the effect of the "
       + "activity coefficients alone in Example 7, on the engine's rows.",

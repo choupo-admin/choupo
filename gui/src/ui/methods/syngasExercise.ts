@@ -151,8 +151,8 @@ export const BENCHES: { readonly [B in BenchId]: Bench } = {
   reformer: {
     host: "steady/gibbs/gibbs11_carbon_deposition",
     base: [],
-    about: "two Gibbs reformers at 1000 K and 1 bar on 1 kmol/h of methane -- "
-      + "reformerHigh with 3 kmol/h of steam, reformerLow with 0.8 -- over "
+    about: "two Gibbs reformers at 1000 K and 1 bar on 1 kmol/h of methane, "
+      + "reformerHigh with 3 kmol/h of steam and reformerLow with 0.8, over "
       + "CH4, H2O, CO, CO2, H2 and graphite as a pure solid.",
   },
   oxidation: {
@@ -188,7 +188,7 @@ export const BENCHES: { readonly [B in BenchId]: Bench } = {
         to: "reactions   ( wgs );" },
     ],
     about: "the same equilibrium reactor at 1100 K and 1 bar, fed 1 kmol/h of "
-      + "CO2 and 3 kmol/h of H2, and allowed the shift reaction alone -- which "
+      + "CO2 and 3 kmol/h of H2, and allowed the shift reaction alone, which "
       + "at this temperature runs backwards.",
   },
   psa: {
@@ -284,7 +284,7 @@ export const READOUTS: { readonly [R in ReadoutId]: ReadoutDef } = {
   C_solid: { label: "carbon", unit: "kmol/h", digits: 4,
     meaning: "solid graphite the equilibrium deposits" },
   a_C: { label: "a_C", unit: "-", digits: 3,
-    meaning: "the carbon activity of the gas without the solid" },
+    meaning: "the carbon activity of the outlet gas: one when graphite has formed" },
   CO_kmol_h: { label: "CO out", unit: "kmol/h", digits: 4, meaning: "carbon monoxide leaving" },
   Kp_wgs: { label: "K (shift)", unit: "-", digits: 2,
     meaning: "the shift's equilibrium constant at the reactor temperature" },
@@ -448,20 +448,20 @@ const SMR: SyngasMove = {
 const POX: SyngasMove = {
   id: "pox", label: "partial oxidation", bench: "oxidation", edits: [],
   expect: "Half a mole of oxygen per carbon, preheated to 525 K, adiabatic at 1 bar: the "
-    + "gas leaves at 1063.72 K, too cool to finish the job -- only 0.915 of the methane is "
-    + "converted -- with H2/CO 2.01 and module 1.908.",
+    + "gas leaves at 1063.72 K, too cool to finish the job (only 0.915 of the methane is "
+    + "converted), with H2/CO 2.01 and module 1.908.",
   quotes: [q(0, "T_K", 1063.72), q(0, "X_CH4", 0.915), q(0, "H2_CO", 2.01), q(0, "M", 1.908)] };
 const ATR: SyngasMove = {
   id: "atr", label: "autothermal reforming", bench: "oxidation", edits: [ATR_FEED],
   expect: "A fifth more oxygen (0.6 per carbon) and 0.6 steam per carbon: the outlet rises "
     + "to 1232.06 K, the methane is converted (1.000), H2/CO is 2.39 with the steam's "
-    + "help, and the module drops to 1.800 -- three minus twice the oxygen per carbon.",
+    + "help, and the module drops to 1.800, three minus twice the oxygen per carbon.",
   quotes: [q(0, "T_K", 1232.06), q(0, "X_CH4", 1), q(0, "H2_CO", 2.39), q(0, "M", 1.8)] };
 const CO2R: SyngasMove = {
   id: "co2-reforming", label: "reforming with CO2 and steam", bench: "reformer",
   edits: [CO2_REFORMING], stages: [1],
   expect: "The steam-lean reformer given one CO2 per methane beside its 0.8 steam: no "
-    + "carbon (0.0000 kmol/h of graphite; the activity is 0.652), H2/CO 1.48 and module 0.932 -- the low-ratio gas -- for a "
+    + "carbon (0.0000 kmol/h of graphite; the activity is 0.652), H2/CO 1.48 and module 0.932 (the low-ratio gas), for a "
     + "duty of 64.02 kW.",
   quotes: [q(0, "a_C", 0.652), q(0, "C_solid", 0), q(0, "H2_CO", 1.48), q(0, "M", 0.932),
     q(0, "Q_kW", 64.02)] };
@@ -510,8 +510,8 @@ export const MOVES: { readonly [P in SyngasPart]: readonly SyngasMove[] } = {
       quotes: [q(0, "X_CH4", 1), q(0, "Q_kW", 71.75), q(0, "H2_CO", 4.52), q(0, "M", 3)] },
     { ...SMR, id: "smr-lean", label: "less steam: S/C 2",
       edits: [{ file: "0/feedHigh", from: "water    3 kmol/h;", to: "water    2 kmol/h;" }],
-      expect: "Two steam per methane: 0.957 converted and H2/CO 4.44 -- less steam, less "
-        + "reforming and less shift -- while the module stays at 3.000.",
+      expect: "Two steam per methane: 0.957 converted and H2/CO 4.44 (less steam, less "
+        + "reforming and less shift), while the module stays at 3.000.",
       quotes: [q(0, "X_CH4", 0.957), q(0, "H2_CO", 4.44), q(0, "M", 3)] },
   ],
   routes: [POX, ATR, CO2R],
@@ -547,15 +547,15 @@ export const MOVES: { readonly [P in SyngasPart]: readonly SyngasMove[] } = {
     { ...LOW, id: "dry", label: "CO2 instead of steam",
       edits: [{ file: "0/feedLow", from: "water    0.8 kmol/h;", to: "CO2      1 kmol/h;" }],
       expect: "One CO2 per methane and no steam: H2/CO falls to 1.30, the ratio an oxo "
-        + "plant wants, and 0.4206 kmol/h of graphite deposits -- more than the steam-lean "
+        + "plant wants, and 0.4206 kmol/h of graphite deposits, more than the steam-lean "
         + "reformer laid down.",
       quotes: [q(0, "H2_CO", 1.3), q(0, "C_solid", 0.4206)] },
   ],
   shift: [
     { ...SHIFTED, id: "one-stage", label: "one stage at 480 K",
       edits: [{ file: FS, unit: "hts", from: "operation   { T 650 K; }", to: "operation   { T 480 K; }" }],
-      expect: "The first stage at 480 K leaves 0.0187 kmol/h of CO -- the outlet of the two "
-        + "stages -- and the second stage, at the same temperature, converts nothing further.",
+      expect: "The first stage at 480 K leaves 0.0187 kmol/h of CO, the outlet of the two "
+        + "stages, and the second stage, at the same temperature, converts nothing further.",
       quotes: [q(1, "CO_kmol_h", 0.0187), q(2, "CO_kmol_h", 0.0187)] },
     { ...SHIFTED, id: "no-lts", label: "high-temperature stage only",
       edits: [{ file: FS, unit: "lts", from: "operation   { T 480 K; }", to: "operation   { T 650 K; }" }],
@@ -589,7 +589,7 @@ export const MOVES: { readonly [P in SyngasPart]: readonly SyngasMove[] } = {
     { ...RWGS, id: "rwgs-ft", label: "2.5 H2 per CO2",
       edits: [{ file: "0/feed", from: "H2       3.0 kmol/h;", to: "H2       2.5 kmol/h;" }],
       expect: "2.5 hydrogen per CO2: H2/CO 2.48, closer to a Fischer-Tropsch gas, and the "
-        + "module 1.500 -- (2.5 - 1)/1, as step 11 predicts.",
+        + "module 1.500, (2.5 − 1)/1, as the element balances of the feed predict.",
       quotes: [q(0, "H2_CO", 2.48), q(0, "M", 1.5)] },
     { ...RWGS, id: "rwgs-cool", label: "at 800 K",
       edits: [{ file: FS, unit: "reformer", from: "operation   { T 1100 K; }", to: "operation   { T 800 K; }" }],

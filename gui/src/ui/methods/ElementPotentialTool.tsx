@@ -99,6 +99,12 @@ function Example({ n, title, children }: { n: number; title: string; children: R
 
 const WAIT = <Text size="sm" c="dimmed">The example is evaluated once the engine's run is in hand.</Text>;
 
+/** The routes of the log in words. */
+const ROUTE_WORDS: { readonly [stage: string]: string } = {
+  leastSquaresSeed: "from the least-squares seed", primalSeed: "primal iteration",
+  primalReseed: "from the primal re-seed",
+};
+
 /** A Newton route as the engine logged it: unknowns, |F|, and the step. */
 function NewtonTable({ recs, stage, elements, species, showLnn }: {
   recs: readonly LogRecord[]; stage: string;
@@ -469,8 +475,8 @@ export function ElementPotentialTool(): JSX.Element {
                   {stages.map((s) => {
                     const e = routeEnd(recs, s);
                     return (
-                      <Badge key={s} variant="light" color={e?.converged ? "teal" : "red"}>
-                        {s}: {e?.converged ? "converged" : "stopped"} at iteration {e?.iteration ?? "—"}
+                      <Badge key={s} variant="light" color={e?.converged ? "teal" : "red"} tt="none">
+                        {ROUTE_WORDS[s] ?? s}: {e?.converged ? "converged" : "stopped"} at iteration {e?.iteration ?? "—"}
                       </Badge>
                     );
                   })}
