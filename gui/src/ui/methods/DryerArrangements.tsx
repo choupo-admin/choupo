@@ -65,7 +65,8 @@ export function ArrangementCards(): JSX.Element {
               <ArrangementDrawing id={id} label={c.label.toLowerCase()} />
               <Text size="xs" mt={4}>{c.meets}</Text>
               <Stack gap={2} mt={6} data-engine-case={c.witness}>
-                <Button size="compact-xs" variant="light" w="fit-content"
+                <Button size="compact-xs" variant="light" w="fit-content" h="auto" maw="100%"
+                  styles={{ label: { whiteSpace: "normal", textAlign: "left", overflowWrap: "anywhere" } }}
                   onClick={() => openAppTab(caseTabSearch(c.witness))}>
                   Open the case {c.witness.split("/").pop()}
                 </Button>

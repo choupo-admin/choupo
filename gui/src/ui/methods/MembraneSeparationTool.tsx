@@ -103,11 +103,11 @@ function SeparatorFigure(): JSX.Element {
         <text x={14} y={42} {...tb}>Feed</text>
         <text x={14} y={56} {...t}>m_F, c_F, p_F</text>
         {arrow(406, 72, 486, 72)}
-        <text x={412} y={42} {...tb}>Retentate</text>
-        <text x={412} y={56} {...t}>m_R, c_R, p_R</text>
+        <text x={422} y={42} {...tb}>Retentate</text>
+        <text x={422} y={56} {...t}>m_R, c_R, p_R</text>
         {arrow(406, 134, 486, 134)}
-        <text x={412} y={152} {...tb}>Permeate</text>
-        <text x={412} y={166} {...t}>m_P, c_P, p_P</text>
+        <text x={422} y={152} {...tb}>Permeate</text>
+        <text x={422} y={166} {...t}>m_P, c_P, p_P</text>
         <text x={250} y={196} textAnchor="middle" {...t}>m_F = m_P + m_R   and   m_F w_F,i = m_P w_P,i + m_R w_R,i, for every component i</text>
       </svg>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
@@ -133,7 +133,7 @@ function PolarisationFigure(): JSX.Element {
   }
   return (
     <Box px="sm" py={8} style={CARD} data-card="polarisation-figure" data-figure-bench="">
-      <svg viewBox="0 0 400 190" width="100%" style={{ maxWidth: 480, display: "block" }} role="img"
+      <svg viewBox="0 0 420 190" width="100%" style={{ maxWidth: 480, display: "block" }} role="img"
         aria-label="Concentration of the retained species against distance from the membrane: highest at the wall, falling to the bulk value across the boundary layer">
         <line x1={40} y1={150} x2={380} y2={150} stroke={ink} strokeWidth={1} />
         <line x1={40} y1={20} x2={40} y2={150} stroke={ink} strokeWidth={1} />
@@ -150,7 +150,7 @@ function PolarisationFigure(): JSX.Element {
         <text x={288} y={162} textAnchor="middle" {...t}>δ</text>
         <text x={190} y={124} textAnchor="middle" {...t}>boundary layer of thickness δ</text>
         <text x={190} y={136} textAnchor="middle" {...t}>convection to the wall = back-diffusion</text>
-        <text x={8} y={90} {...t} transform="rotate(-90 8 90)">concentration of the retained species</text>
+        <text x={14} y={85} textAnchor="middle" {...t} transform="rotate(-90 14 85)">concentration of the retained species</text>
       </svg>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
         Concentration polarisation of a retained species.  The permeate carries the solute toward the
@@ -297,7 +297,7 @@ function ExampleCard({ f, busy, err }: { f: SeparationFacts; busy: boolean; err:
       </Text>
       {busy && <Group gap={6}><Loader size="xs" /><Text size="xs" c="dimmed">solving the module</Text></Group>}
       {err && <Text size="xs" c="red" ff="monospace">{err}</Text>}
-      <Title order={6} mt="xs">Balances of Section 1</Title>
+      <Title order={6} mt="xs">Balances on water and salt</Title>
       <OriginMark of="engine" run={liveRun(busy, `bal:${key}`)}
         note="the total mass flows and the molar flows and compositions of the three streams are rows of the run" />
       <OriginMark of="page"
@@ -309,7 +309,7 @@ function ExampleCard({ f, busy, err }: { f: SeparationFacts; busy: boolean; err:
         round-off.  The element creates and consumes neither; it moves water through the barrier and leaves
         most of the salt in the retentate.
       </Text>
-      <Title order={6} mt="xs">Recovery and rejection of Section 2</Title>
+      <Title order={6} mt="xs">Recovery and rejection</Title>
       <OriginMark of="engine" run={liveRun(busy, `perf:${key}`)}
         note="the recovery, the observed rejection, the mean flux, the mean polarisation index and the feed density are kpis of the run" />
       <OriginMark of="page"
@@ -343,13 +343,13 @@ function ExampleCard({ f, busy, err }: { f: SeparationFacts; busy: boolean; err:
         The intrinsic rejection is higher, because the permeate is compared with the wall concentration,
         which exceeds that of the bulk by the factor 1 + Γ.
       </Text>
-      <Title order={6} mt="xs">The flux law of Section 3 with the wall of Section 4</Title>
+      <Title order={6} mt="xs">The flux law with the wall concentration</Title>
       <OriginMark of="engine" run={liveRun(busy, `prof:${key}`)}
         note="the flux, the bulk concentration, the polarisation index and the bulk pressure at each point are columns of the run's profile along the channel; the permeate pressure is that of the permeate stream" />
       <OriginMark of="page"
         arithmetic="c_m = c_b (1 + Γ); π = ν c R T with ν = 2, c in mol/m³ and T = 298.15 K; net force = (p_b − p_P) − π; implied permeability = J_w / net force"
         note="the wall concentration, the osmotic pressures, the net forces and the implied permeabilities are the page's arithmetic on engine numbers" />
-      <OriginMark of="assumption"
+      <OriginMark of="assumption" note="the water permeability of the membrane record is an input of the case"
         assumed={<>the water permeability of the membrane record SW30HR, {g3(DECLARED.A_record * 1e6)} × 10⁻⁶ m/(s bar),
           is declared by the case&apos;s membrane record, fitted to this case; it is an input and not a result</>} />
       <Box style={SCROLL}>
@@ -383,8 +383,8 @@ function ExampleCard({ f, busy, err }: { f: SeparationFacts; busy: boolean; err:
           different value at each point, {g3(spread(n.map((x) => x.A_b)) * 100)} % apart, and
           {" "}{g3((1 - n[0]!.A_b / n[0]!.A_m) * 100)} % below the record at the feed end.  The osmotic pressure
           at the wall is the one the flux obeys; the flux calculated from the bulk concentration is too high
-          by the ratio of the two net forces, {g3(n[0]!.net_b / n[0]!.net_m)} at the feed end, and the error
-          grows along the channel as the polarisation index grows with the flux.
+          by the ratio of the two net forces, {g3(n[0]!.net_b / n[0]!.net_m)} at the feed end, and that ratio
+          grows along the channel: the excess of osmotic pressure at the wall falls with the flux, but the net force falls by a larger fraction.
         </Text>
       ) : (
         <Text size="sm" c="dimmed" data-profile-pending="">

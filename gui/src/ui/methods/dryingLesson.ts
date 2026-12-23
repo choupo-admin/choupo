@@ -219,9 +219,8 @@ Y_\mathrm{sat}(T) &= \frac{M_w}{M_c} \cdot \frac{P_\mathrm{sat}(T)}{P - P_\mathr
       { sym: "T_\\mathrm{wb}", means: "Wet-bulb temperature of the gas, here its adiabatic-saturation "
         + "temperature at Le = 1.  The surface is held at it while X > X_c.", unit: "K" },
       { sym: "T", means: "Dry-bulb temperature of the gas, constant through the run.  The temperature of "
-        + "the charge is not a state of this tray: it is carried at the value the case charged, 300.53 K "
-        + "against a wet bulb of 300.6169 K, a closeness the case was authored to and the engine did "
-        + "not compute.", unit: "K" },
+        + "the charge is not a state of this tray: it is carried at the value the case charged, "
+        + "close to the wet bulb of the gas the case declares; the engine did not compute it.", unit: "K" },
       { sym: "c_c", means: "Specific heat capacity of the dry carrier gas at T.", unit: "J/(kg K)" },
       { sym: "c_v", means: "Specific heat capacity of the moisture vapour at T; c_c + Y c_v is the humid heat.",
         unit: "J/(kg K)" },
@@ -315,8 +314,8 @@ n \ne 1:\quad \Phi &= \left[\,1 - (1 - n)\,\frac{t - t_c}{\tau}\right]^{1/(1 - n
       + "here: the gas temperature acts through \\(a_w\\) only.  A charge that starts below "
       + "\\(X_\\mathrm{eq}\\) would be wetted by the gas and is rejected, since the unit models drying "
       + "only.  The textbook reads the equilibrium moisture content off a measured isotherm at the "
-      + "relative humidity of the gas, which is \\(a_w\\) expressed in per cent.  The chapter Start of "
-      + "this family dries two trays in two gases to their two values of \\(X_\\mathrm{eq}\\).",
+      + "relative humidity of the gas, which is \\(a_w\\) expressed in per cent.  The chapter "
+      + "Equilibrium moisture content dries two trays in two gases to their two values of \\(X_\\mathrm{eq}\\).",
     formula: String.raw`\begin{aligned}
 p_v &= \frac{P\,Y}{Y + M_w/M_c} \qquad a_w = \frac{p_v}{P_\mathrm{sat}(T)}\\[4pt]
 X_\mathrm{eq} &= \frac{X_m\, C\, K\, a_w}{(1 - K a_w)\,(1 - K a_w + C K a_w)}

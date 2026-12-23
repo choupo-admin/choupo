@@ -266,7 +266,7 @@ t_c &= \frac{m_s (X_0 - X_c)}{R_c\, A}
       + "declared temperature and humidity ratio.  For each run the page changes two entries of the "
       + "case and nothing else: the humidity ratio of the gas (`operation.air.Y`) and the end time of the "
       + "run.  The figure and Example 1 are these two runs.  Example 2 is a recorded run of a second "
-      + "case, dryer04_two_rooms; where the recording is absent the example is not drawn.",
+      + "case, dryer04_two_rooms.",
   },
 ];
 
@@ -306,9 +306,9 @@ export const TOWEL_LIMITS: readonly { id: string; title: string; body: string }[
   {
     id: "stored-decision",
     title: "Recorded run of Example 2",
-    body: "The two gases of Example 2 are declared, with a larger k_Y assumed for gas B.  "
+    body: "The two gases of Example 2 are declared, with a larger k_Y assumed for the humid room.  "
       + "The example is a recorded engine run of the case dryer04_two_rooms; it does not respond "
-      + "to the control of the figure, and it is drawn only in a build that carries the recording.",
+      + "to the control of the figure.",
   },
 ];
 

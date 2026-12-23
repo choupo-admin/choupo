@@ -151,7 +151,7 @@ function PlantSection({ st }: { st: PlantState }): JSX.Element {
         <Text size="xs" c="dimmed" data-density-step="">
           The step between the two stages: the first case closes its volume on the density of the initial charge; the second prices the density of the
           concentrate it starts from.  Engine, end of the concentration to start of the wash: V {g4(step.V_end1_L)} → {g4(step.V_start2_L)} L ({g3(step.dV_rel * 100)} %),
-          C {g4(step.C_end1_gL)} → {g4(step.C_start2_gL)} g/L, J_v {g4(step.J_end1)} → {g4(step.J_start2)} L/(m² h).  One quantity, two values: shown, not hidden.
+          C {g4(step.C_end1_gL)} → {g4(step.C_start2_gL)} g/L, J_v {g4(step.J_end1)} → {g4(step.J_start2)} L/(m² h).  Both values are shown.
         </Text>
       )}
       {e && T && prof && li && (
@@ -216,7 +216,7 @@ function EngineTable({ e, li, hand, T, origin, run }: {
     ["permeate of the concentration, L", g4(p0.V_L - e.V_r_L), g4(design.V0_L - handVr)],
     ["salt at the end, ppm", g4(e.points[e.points.length - 1]!.cs_ppm), g4(hand.csf_ppm)],
     ["observed salt rejection R_s (engine) / used by the hand check", g4(e.R_obs_NaCl), g4(design.Rs)],
-    ["polymer lost to the permeate, %", g3(lossEngine), g3(polymerLoss(0, e.VCF, e.diavolumes) * 100)],
+    ["polymer lost to the permeate, %", g3(lossEngine), g3(polymerLoss(1 - li.sievePEG, e.VCF, e.diavolumes) * 100)],
     ["actual / ideal washout of the salt", `${g4(e.washoutActual)} / ${g4(e.washoutIdeal)}`, "ideal = exp[-(1-R) N], a hand law"],
   ];
   return (

@@ -182,7 +182,7 @@ export const UF_STEPS: readonly LessonStep[] = [
       { sym: "R", means: "Rejection of the polymer by the membrane." },
       { sym: "\\mathrm{VCF}", means: "Volume concentration factor, the ratio of the final concentration to the initial one." },
     ],
-    note: "The page integrates the gel law itself; the engine's batch run of the two stages is not in the tree yet.  Nothing here is a measurement.",
+    note: "The engine runs the two stages below; the page's own integral of the gel law stands beside it as a hand check.  Nothing here is a measurement.",
   },
 ];
 
@@ -199,8 +199,8 @@ export const UF_LIMITS: readonly { id: string; title: string; body: string }[] =
   {
     id: "recorded-run",
     title: "Recorded, not live",
-    body: "The page reads a recorded run of the case; the sweep of pressure that produced it is not run in the "
-      + "browser.  The page says so beside every engine number.",
+    body: "The bench reads a recorded run of the case; the sweep of pressure that produced it is not run in the "
+      + "browser.  The plant at the end of the chapter is run in the browser.",
   },
   {
     id: "not-modelled",

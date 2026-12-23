@@ -63,6 +63,11 @@ function ticks(lo: number, hi: number): number[] {
   return out;
 }
 
+/** The mark of a series beside its name in the legend, as it is drawn in the figure. */
+const swatch = (s: Series): string =>
+  s.marker === "square" ? (s.open ? "□" : "■") : s.marker === "triangle" ? (s.open ? "△" : "▲")
+    : s.marker === "circle" ? (s.open ? "○" : "●") : s.dash ? "- -" : "—";
+
 export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt }: {
   id: string; xlabel: string; ylabel: string; xr: [number, number]; yr: [number, number];
   series: Series[]; vlines?: VLine[]; xtickFmt?: (v: number) => string;
@@ -93,10 +98,7 @@ export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt
         ))}
         <rect x={L} y={T} width={W - L - R} height={H - T - B} fill="none" stroke={INK} strokeWidth={0.8} />
         {vlines.map((v, i) => (
-          <g key={`v${i}`}>
-            <line x1={X(v.x)} x2={X(v.x)} y1={T} y2={H - B} stroke={v.color} strokeWidth={1.4} strokeDasharray={v.dash ? "5 3" : undefined} />
-            <text x={X(v.x) + 3} y={T + 12 + 13 * i} fontSize={10.5} fill={v.color}>{v.label}</text>
-          </g>
+          <line key={`v${i}`} x1={X(v.x)} x2={X(v.x)} y1={T} y2={H - B} stroke={v.color} strokeWidth={1.4} strokeDasharray={v.dash ? "5 3" : undefined} />
         ))}
         {series.map((s) => (
           <g key={s.key}>
@@ -107,12 +109,22 @@ export function Plot({ id, xlabel, ylabel, xr, yr, series, vlines = [], xtickFmt
             {s.marker && s.pts.map((p, i) => mk(s, X(p.x), Y(p.y), i))}
           </g>
         ))}
+        {vlines.map((v, i) => {
+          // the label stands on the side of its line where neither the frame nor another line cuts it
+          const wide = 3 + 5.4 * v.label.length, x = X(v.x);
+          const cut = x + wide > W - R || vlines.some((u) => X(u.x) > x && X(u.x) < x + wide);
+          const left = cut && x - wide > L;
+          return (
+            <text key={`l${i}`} x={left ? x - 3 : x + 3} y={T + 12 + 13 * i} fontSize={10.5} fill={v.color} textAnchor={left ? "end" : "start"}
+              stroke="var(--mantine-color-body)" strokeWidth={3} style={{ paintOrder: "stroke" }}>{v.label}</text>
+          );
+        })}
         <text x={(L + W - R) / 2} y={H - 6} fontSize={12} textAnchor="middle" fill={INK}>{xlabel}</text>
         <text transform={`translate(14 ${(T + H - B) / 2}) rotate(-90)`} fontSize={12} textAnchor="middle" fill={INK}>{ylabel}</text>
       </svg>
       <Stack gap={0} mt={2}>
-        {[...series, ...vlines.map((v) => ({ key: v.label, label: v.label, color: v.color }))].map((s) => (
-          <Text key={s.key} size="xs"><Text span fw={700} style={{ color: s.color }}>■</Text> {s.label}</Text>
+        {[...series, ...vlines.map((v): Series => ({ key: v.label, label: v.label, color: v.color, line: true, dash: v.dash, pts: [] }))].map((s) => (
+          <Text key={s.key} size="xs"><Text span fw={700} style={{ color: s.color }}>{swatch(s)}</Text> {s.label}</Text>
         ))}
       </Stack>
     </Box>
@@ -425,8 +437,7 @@ function FiguresSection({ run }: { run: ReturnType<typeof useUfBenchRun> }): JSX
         ]} />
       <Text size="xs" c="dimmed">
         Both lines mark the concentration at which F is largest, which is the concentration that minimises the washing alone.  The one that
-        minimises the whole process depends on how much washing is needed: see the next section.  The professor has not chosen between the
-        two readings above; both are shown.
+        minimises the whole process depends on how much washing is needed: see the section The concentration that minimises the total time.
       </Text>
     </Stack>
   );
@@ -491,7 +502,7 @@ function OptimumSection({ run }: { run: UfRun }): JSX.Element {
         </Table>
       </Box>
       <Text size="xs" c="dimmed">
-        Which reading the report should take is the professor's to settle; the table shows what each one answers.  The total-time optimum is a
+        The three readings answer different questions; the table says which.  The total-time optimum is a
         function of the inputs above, not a fixed number.
       </Text>
       {valid && (

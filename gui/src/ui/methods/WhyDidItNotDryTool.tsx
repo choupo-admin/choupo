@@ -531,9 +531,9 @@ function ExampleHumid({ spec, onSpec, sweep }: {
         arithmetic="the specification against X_eq is an ordering; the time is read off the engine's X(t) column, interpolated between two samples"
         note="five runs of the tray case (choupoBatch), the humidity of its air moved; the specification changes only the reading, not the runs" />
       <Text size="sm">
-        One tray of sugar is dried in air at {airT !== null ? `${g4(airT)} K` : "the temperature its case declares"} and
+        One tray of sugar is dried in nitrogen at {airT !== null ? `${g4(airT)} K` : "the temperature its case declares"} and
         five humidities Y.  Abscissa: time, s.  Ordinate: the moisture X of the solid, kg of water per kg of dry
-        solid.  The dotted line of each colour is X_eq in that air, a result of the engine; the solid line is the
+        solid.  The dotted line of each colour is X_eq in that gas, a result of the engine; the solid line is the
         specification set in the control.
       </Text>
       <Box w={300} maw="100%"><KnobSlider knob={SPEC_KNOB} value={spec} onChange={onSpec} /></Box>

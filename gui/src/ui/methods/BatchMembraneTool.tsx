@@ -398,7 +398,7 @@ export function BatchMembraneTool(): JSX.Element {
           <Text size="xs" fw={600} c="dimmed" tt="uppercase">
             mode: the term Q_d
           </Text>
-          <SegmentedControl size="xs" value={mode} fullWidth
+          <SegmentedControl size="xs" value={mode} fullWidth orientation="vertical"
             onChange={(v) => setMode(
               v === "concentration" ? "concentration" : "constantVolume")}
             data={[
@@ -510,7 +510,7 @@ export function BatchMembraneTool(): JSX.Element {
           type: "scatter", mode: "lines", name: `${s}: run`,
           x, y,
           line: { color: PLOT_COLORS.series[i % PLOT_COLORS.series.length],
-            width: 2 },
+            width: 2, dash: "solid" },
         });
         //  The hand law on the SAME clock, from the run's own R_0.
         const R0 = view.verdicts.find((v) => v.solute === s)?.R0;
@@ -563,7 +563,7 @@ export function BatchMembraneTool(): JSX.Element {
     <Box>
       {refusal}
       <OriginMark of={["engine", "page"]}
-        note="solid curves: the witness run in this browser (choupoBatch); dashed: this chapter's constant-rejection law at the run's own initial R" />
+        note="solid curves: the engine's run in this browser (choupoBatch); dashed: this chapter's constant-rejection law at the run's own initial R" />
       <Box style={{ display: "grid", gap: 14, marginTop: 6,
         gridTemplateColumns: "minmax(200px, 250px) 1fr" }}>
         <Stack gap={8}>{controls}</Stack>
@@ -1077,7 +1077,7 @@ export function BatchMembraneTool(): JSX.Element {
         <Text size="sm">
           {view !== null
             ? <>With the controls as set, the engine&apos;s run ends at VCF = {fmt(view.vcf, 4)}
-              and N = {fmt(view.N, 4)}; the retained solute {view.retained ?? "—"} keeps{" "}
+              {" "}and N = {fmt(view.N, 4)}; the retained solute {view.retained ?? "—"} keeps{" "}
               {pct(retainedRecovery)} of its moles.</>
             : <>The engine&apos;s run appears here when the case holds a batch membrane vessel.</>}
         </Text>

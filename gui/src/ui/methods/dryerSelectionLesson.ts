@@ -314,9 +314,8 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "conditions, not a statement of the books.  In cross-flow the gas curves are not one "
       + "stream running down the length: each point is the gas that left the element at that "
       + "position.  The data are hypothetical teaching values, not a measured dryer.",
-    note: "A figure that is blank means the in-browser engine could not run the case (the "
-      + "WASM bundle is older than the cross-flow option); it is never replaced by numbers "
-      + "typed into the page.",
+    note: "A curve or a row that is blank belongs to a run that did not finish; it is never "
+      + "replaced by numbers typed into the page.",
   },
   {
     n: 8,
@@ -350,7 +349,7 @@ Y = Y_\mathrm{ex} - \frac{S\,(X_\mathrm{in}-X)}{G} \quad \text{(counter-current)
       + "gone, the exhaust saturates or the gas runs out of heat; that unit carries no residence "
       + "time, so it cannot say whether a few seconds are enough, and the drying duct is the "
       + "pneumaticConveyor unit, which dries nothing.  No unit of the engine stands "
-      + "near the agitated vacuum dryer (the batchDryer is a tray in air, not a jacketed vessel under vacuum).  The spray dryer is the engine's sprayDryer unit, and its "
+      + "near the agitated vacuum dryer (the batchDryer is a tray in a gas stream, not a jacketed vessel under vacuum).  The spray dryer is the engine's sprayDryer unit, and its "
       + "case dries a sugar solution.  The fluidised-bed type is nearest to the engine's "
       + "solidDryer, a powder dried toward the moisture set by the hot air and its sorption "
       + "isotherm (water activity and the isotherm are defined in the chapter on equilibrium {@moisture-content|moisture content}); it has no fluidisation or bed height.  The continuous convective dryers "
@@ -390,7 +389,7 @@ Q = \frac{\dot m_\mathrm{w}\,e}{3600},\qquad
         + "units.", unit: "kg/kg" },
       { sym: "Q", means: "The heat duty of the dryer, at the energy per kilogram of "
         + "water of the chosen type: kilograms per hour times kilojoules per kilogram, over the "
-        + "3600 seconds of an hour (the page's one conversion, the function dutyKW of its facts module).",
+        + "3600 seconds of an hour (the page's one conversion).",
         unit: "kW" },
       { sym: "e", means: "The typical energy consumption of the type, kilojoules per "
         + "kilogram of water evaporated (Mujumdar Table 1.4): a range, never one number.",
@@ -519,8 +518,8 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
   {
     id: "transcribed",
     title: "Transcription of the selection tables",
-    body: "Every cell of the handbooks' selection tables was read from the page and is pinned by the "
-      + "test, but a transcription is not a proof that the book is right: Mujumdar's Table "
+    body: "Every cell of the handbooks' selection tables was read from the page of the book, "
+      + "but a transcription is not a proof that the book is right: Mujumdar's Table "
       + "1.5 gives ha in kcal/(h degC m3) for a very rough sizing and warns that the volume "
       + "includes the voids and that the drop in air temperature must be assumed first; "
       + "Towler's Table 10.7 was adapted by him from an older selection guide and its "
@@ -535,7 +534,8 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
       + "rotary shell, a fluidised bed's hydrodynamics or a belt, and there is no drum or "
       + "freeze dryer.  The page reads no number from them, except from the three "
       + "convective-dryer cases of Example 2 (co-current, counter-current, cross-flow), whose "
-      + "profiles and outlets it draws from the engine's run; those carry hypothetical "
+      + "profiles and outlets it draws from the engine's run, and the declared inputs of the tray and "
+      + "spray-dryer cases listed in the section Tests before purchase; all carry hypothetical "
       + "teaching values for the rate coefficient, the critical moisture and the curve, "
       + "not a measured dryer.",
   },
@@ -587,8 +587,8 @@ export const DRYER_SELECTION_LIMITS: readonly LessonLimit[] = [
       + "figure.  The lower ends agree if Towler's unit is read per minute (0.0025 kg/s is 0.15 "
       + "kg/min), but the upper ends do not (Perry's 0.025 kg/s is 1.5 kg/min, against Towler's "
       + "1.0), so the printed unit looks like the error only for the low end; that is a reading, "
-      + "not a proof, and the page keeps both.  A drying flux of about 2.4 kg/(h m2), the order "
-      + "the drying-curve page finds for a tray in warm air, lies between the two books.  Drum: "
+      + "not a proof, and the page keeps both.  A drying flux of about 2.5 kg/(h m2), the order "
+      + "the drying-curve page finds for a tray in warm nitrogen, lies between the two books.  Drum: "
       + "Mujumdar's Chapter 9 (p.206) gives 10 to 30 kg/(m2 h) for materials difficult to dry and "
       + "40 to 50 for easy ones; on the thermal efficiency the books agree, 0.4 to 0.7 against "
       + "the 0.35 to 0.71 that 2257 kJ/kg and Mujumdar's 3,200 to 6,500 kJ/kg imply.  Prints "

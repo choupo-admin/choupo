@@ -159,7 +159,8 @@ export function LoadingCollapseCard({ n, loading, endTime, overridesAt, baseKey 
     const v = xs.filter((x): x is number => x !== null);
     if (v.length < 2) return "—";
     const mean = v.reduce((a, b) => a + b, 0) / v.length;
-    return `${g4(100 * (Math.max(...v) - Math.min(...v)) / mean)} %`;
+    const pct = 100 * (Math.max(...v) - Math.min(...v)) / mean;
+    return pct < 0.001 ? "below 0.001 %" : `${g4(pct)} %`;
   };
   const problems = sweep.errs.filter((e): e is string => !!e);
   return (
@@ -335,8 +336,8 @@ export function LastPercentCard({ n, run, loading, exponent, engine }: {
       {have && a !== null && b !== null && tc !== null && (
         <Text size="sm" mt={6} data-last-ratio="">
           From the break to Φ = 0.25 the engine&apos;s curve takes {g4(a - tc)} s; from there to Φ = 0.05,
-          {" "}{g4(b - a)} s more, {g4((b - a) / (a - tc))} times the first interval, for a fifth as much free
-          moisture removed.
+          {" "}{g4(b - a)} s more, {g4((b - a) / (a - tc))} times the first interval, while a further 0.2 of
+          the free moisture content at X_c is removed, against 0.75 in the first.
         </Text>
       )}
       <Text size="xs" c="dimmed" mt={4}>
@@ -679,7 +680,7 @@ export function SprayChamberCard({ n }: { n: number }): JSX.Element {
                 <Table.Td>{r.f.residence !== null && r.tau !== null && r.tau > 0
                   ? g4(r.f.residence / r.tau) : "—"}</Table.Td>
                 <Table.Td>{r.v
-                  ? <Badge variant="light" color={VERDICT_COLOR[r.v.verdict]} tt="none">
+                  ? <Badge variant="light" color={VERDICT_COLOR[r.v.verdict]} tt="none" style={{ minWidth: "max-content" }}>
                     {r.v.verdict === "not-classified" ? "not classified" : r.v.verdict}</Badge>
                   : sweep.busy ? <Loader size="xs" /> : "—"}</Table.Td>
               </Table.Tr>
