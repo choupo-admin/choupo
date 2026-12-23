@@ -30418,6 +30418,70 @@ re-recorded).
 Single-effect witness: \code{evaporator11\_naoh\_olsson\_50wt} rates
 Geankoplis's Example 32.4-3 (20 $\to$ 50\,wt\,\%).
 
+\subsection{Aqueous lithium bromide: the \texttt{PatekLiBr} model}\label{sec:patek-libr}
+
+The working pair of an absorption chiller is aqueous LiBr near
+60\,wt\,\%, a few kelvin above its crystallisation line.  The model
+\code{PatekLiBr} is the formulation of Patek and
+Klomfar\cite{PatekKlomfar2006}: vapour pressure, density, isobaric heat
+capacity, enthalpy and entropy of the solution at vapour--liquid
+equilibrium as EXPLICIT functions of $T$ and the LiBr mole fraction $x$,
+273~K (or the crystallisation line) to 500~K, 0--75\,wt\,\%.  It is a
+PROPS-LEVEL model: the operation \code{saltSolutionTables} evaluates it; no
+flowsheet package selects it yet.  Coefficients, window, crystallisation
+points and the paper's check values are one record,
+\file{data/standards/parameters/PatekLiBr/LiBr-water.dat}; the reading and
+the measurements below are in \file{docs/design/libr-water-patek2006.md}.
+
+\paragraph{The equations, as implemented.}  Per mole of solution, with
+$u=1-T/T_c$, $T_c=647.096$~K, $T_0=221$~K (Eqs.~(1)--(5), p.~568; Tables
+4--8, pp.~572--573):
+\begin{align}
+  p(T,x) &= p_s(\theta),\qquad
+  \theta = T-\sum_i a_i x^{m_i}(0.4-x)^{n_i}(T/T_c)^{t_i},
+  \label{eq:patek-p}\\
+  \rho(T,x) &= (1-x)\,\rho'(T)+\rho_c\sum_i a_i x^{m_i}(T/T_c)^{t_i},
+  \label{eq:patek-rho}\\
+  Y(T,x) &= (1-x)\,Y'(T)+Y_c\sum_i a_i x^{m_i}(0.4-x)^{n_i}\Bigl(\frac{T_c}{T-T_0}\Bigr)^{t_i},
+  \qquad Y=c_p,\,h,\,s .
+  \label{eq:patek-y}
+\end{align}
+The primed quantities are the saturated pure liquid (Sec.~5, pp.~575--576):
+$p_s$ is the IAPWS saturation equation, read from the tree's water record
+(\file{components/water.dat} \code{vaporPressure}, the same equation and
+numbers; the model refuses reducing constants that differ);
+$\rho'$, $h'$, $s'$ have the form $Y_c[1+\sum\alpha_i u^{\beta_i}]$ and
+$c_p'=c_{p,t}\sum\alpha_i u^{\beta_i}(T/T_t)^{\gamma_i}$.  The mass fraction
+and per-kg values follow from $M_{\mathrm{LiBr}}=0.08685$ and
+$M_w=0.018015268$~kg/mol (Eqs.~(6)--(8)).
+
+\paragraph{Datum.}  The water's is IAPWS-95 ($u=s=0$ for the saturated
+liquid at the triple point, p.~576); the solution's linear term in
+composition is fixed so that $h=s=0$ at $w=0.50$, 273.15~K (p.~571).  This
+is NOT the engine's element datum, and the operation says so.
+
+\paragraph{Crystallisation.}  Below the line the solution is not a liquid.
+The line is Boryta's measured points\cite{Boryta1970} (30, 45.20--70.08\,wt\,\%,
+$-53.6$ to 102.0$^\circ$C), interpolated linearly in $w$.  A state colder
+than the line is refused with the margin in kelvin; inside, the margin
+$T-T_{\text{cryst}}(w)$ is returned with the properties (a lower bound below
+the first point); beyond the last point no margin can be stated and the
+state is refused, although the formulation reaches 75\,wt\,\%.
+
+\paragraph{What it is held to.}  At every load the record's copy of Table~9
+(p.~573; 30 values at six states) is reproduced, each within one unit of
+its last printed digit, or the record is refused (worst: $p$ at $x=0.05$,
+450~K, 0.69 of a digit).  Stated accuracy (Tables 4--8, Sec.~4): $p$ RMS
+2.1\,\%, $\rho$ 0.44\,\%, $c_p$ 0.98\,\%, $h$ $\pm10$~kJ/kg, $s$
+$\pm0.03$~kJ/(kg\,K).  The paper's own water fits against IAPWS-95,
+273.16--500~K (\file{test/libr\_patek\_check.cpp}): $c_p'$ within
+0.056\,\% (stated 0.08), but $h'$ off by 0.41~kJ/kg at 422~K and $s'$ by
+0.0015~kJ/(kg\,K) at 376~K, beyond the stated 0.33 and 0.001.  Table~9 is
+computed with these fits, so they are kept as printed; the excess is a
+twenty-fifth of the solution's own stated uncertainty.
+Bench: \code{props/electrolyte/libr01\_patek\_absorption} (absorber,
+40$^\circ$C and 60\,wt\,\%: $p=0.664$~kPa, margin 17.41~K).
+
 % ---------------------------------------------------------------------
 \section{Liquid-liquid equilibrium by Gibbs minimisation}\label{ch:lle-gibbs}
 
@@ -53297,6 +53361,17 @@ Table~A10.
   State and Tables of Thermodynamic Properties for Methane Covering the Range
   from the Melting Line to 625\,K at Pressures up to 1000\,MPa,
   \emph{J.\ Phys.\ Chem.\ Ref.\ Data} 20 (1991) 1061--1155.
+
+\bibitem{PatekKlomfar2006} Patek, J., \& Klomfar, J.,
+``A computationally effective formulation of the thermodynamic properties of
+LiBr--H$_2$O solutions from 273 to 500 K over full composition range'',
+\emph{Int.\ J.\ Refrig.}, 29, 566--578 (2006), doi:10.1016/j.ijrefrig.2005.10.007.
+The coefficients of the \code{PatekLiBr} model (Eqs.~(1)--(5), (28)--(32)).
+
+\bibitem{Boryta1970} Boryta, D.~A., ``Solubility of lithium bromide in water
+between $-50$ and $+100^\circ$C (45 to 70\,\% lithium bromide)'',
+\emph{J.\ Chem.\ Eng.\ Data}, 15(1), 142--144 (1970).  The crystallisation
+line of the \code{PatekLiBr} model.
 
 \bibitem{OlssonJernqvistAly1997} Olsson, J., Jernqvist, \AA., \& Aly, G.,
 ``Thermophysical Properties of Aqueous NaOH--H$_2$O Solutions at High
