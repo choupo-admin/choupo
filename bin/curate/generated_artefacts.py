@@ -362,6 +362,11 @@ ENTRIES = [
        [PY, "bin/curate/c1033_crystallization_rows.py", "--check"], "build",
        note="C1033 part 1: golden rows and recorded native runs of crystalliser01 to 08 and batch05 (solubility curves, vessel volumes, "
             "size classes, moments in time) read by the chapter crystallization; needs the built engine"),
+    _e("figureRowsRecorded", ["gui/src/ui/methods/figureRowsRecorded.json"],
+       [PY, "bin/curate/c1030_figure_rows.py"],
+       [PY, "bin/curate/c1030_figure_rows.py", "--check"], "build",
+       note="C1030: recorded native runs behind two figures: ammonia01_synthesis_loop at three purge fractions (recycle-and-purge) "
+            "and H_ig, S_ig along the shift reaction (reaction-equilibrium); needs the built engine"),
     _e("exchangerRatingRecorded", ["gui/src/ui/methods/exchangerRatingRecorded.json"],
        [PY, "bin/curate/c633_exchanger_rows.py"],
        [PY, "bin/curate/c633_exchanger_rows.py", "--check"], "build",

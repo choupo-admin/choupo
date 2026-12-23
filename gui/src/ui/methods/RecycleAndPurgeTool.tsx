@@ -31,7 +31,7 @@ License
   the node "Recycle, purge and bypass" (BACKLOG C747; the measurement of the
   empty sub-nodes is docs/reviews/2026-12-20-c747-empty-subnodes.md).
 
-  A handbook chapter of five sections.  Three tables: the two boundaries of
+  A handbook chapter of five sections.  Three figures (C1030) and three tables: the two boundaries of
   an esterification loop, its conversion per pass and overall, and the argon
   and the mole count of an ammonia synthesis loop with a purge.  Every engine
   number is a golden row of a shipped case (recycleAndPurgeFacts); the feed
@@ -39,12 +39,13 @@ License
   and difference is the page's and is marked so.  The page runs nothing.
 \*---------------------------------------------------------------------------*/
 
-import { Box, Group, Table, Text, Title } from "@mantine/core";
+import { Box, Group, Stack, Table, Text, Title } from "@mantine/core";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
-import { LOOP_CASE, PURGE_CASE, loopFacts, purgeFacts, type LoopFacts, type PurgeFacts } from "./recycleAndPurgeFacts.js";
+import { BoundariesFigure, ConversionFigure, PurgeFigure } from "./RecycleAndPurgeFigures.js";
+import { CASE_PURGE_FRACTION, LOOP_CASE, PURGE_CASE, loopFacts, purgeFacts, purgeRuns, type LoopFacts, type PurgeFacts } from "./recycleAndPurgeFacts.js";
 import { RECYCLE_LIMITS, RECYCLE_OPENING, RECYCLE_QUIZ, RECYCLE_STEPS } from "./recycleAndPurgeLesson.js";
 
 /** The Theory Guide section the chapter opens: why a finite conversion per pass is the reason for a recycle. */
@@ -189,9 +190,16 @@ export function RecycleAndPurgeTool(): JSX.Element {
     quiz: RECYCLE_QUIZ,
     limits: RECYCLE_LIMITS,
     blocks: recycleBlocks({
-      boundaries: <BoundariesCard f={f} />,
-      conversion: <ConversionCard f={f} />,
-      argon: <ArgonCard p={p} />,
+      boundaries: <Stack gap="sm"><BoundariesFigure f={f} /><BoundariesCard f={f} /></Stack>,
+      conversion: <Stack gap="sm"><ConversionFigure f={f} /><ConversionCard f={f} /></Stack>,
+      argon: (
+        <Stack gap="sm">
+          <PurgeFigure runs={purgeRuns()} own={CASE_PURGE_FRACTION} />
+          <OriginMark of="engine" run={GOLDEN(PURGE_CASE)} note="the flows of the three loops are recorded runs of the case, two of them with another splitter fraction" />
+          <OriginMark of="page" arithmetic="the argon fraction of the recycled gas, and the argon and the hydrogen of the purge over those of the make-up" />
+          <ArgonCard p={p} />
+        </Stack>
+      ),
       moles: <MolesCard p={p} />,
     }),
   };

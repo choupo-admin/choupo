@@ -60,7 +60,7 @@ export const TANK_STEPS: readonly LessonStep[] = [
     body: "Keep the term the steady balance threw away.  The moles in the tank change at the rate at which the "
       + "inlet brings them less the rate at which the outlet takes them.  When a pump fixes the outlet flow (the engine's "
       + "`mode flow`), a step in the inlet flow changes the difference once and for all, and the moles held "
-      + "grow as a straight line whose slope is that difference.  The volume follows the moles; it is a ramp only "
+      + "grow as a straight line whose slope is that difference; the figure sets the shaded gap of the two flows above the line of the moles it adds.  The volume follows the moles; it is a ramp only "
       + "as long as the molar volume of the contents does not drift, and here it does, because the extra feed is "
       + "richer in ethanol than the tank: the page says so where it shows the level.",
     formula: String.raw`\frac{\mathrm{d}n}{\mathrm{d}t} = F_\mathrm{in} - F_\mathrm{out}`,
@@ -89,7 +89,7 @@ export const TANK_STEPS: readonly LessonStep[] = [
       + "unknown and the answer is a first-order lag.  The tracer fraction in the tank approaches the fraction "
       + "in the feed along an exponential, and the time constant is the residence time \\(\\tau\\), the moles held "
       + "over the molar throughput.  After one \\(\\tau\\) the tank has covered \\(1 - e^{-1}\\) of the way, 63.2 per cent; "
-      + "after five, 99.3 per cent.  The run substitutes the tracer for the carrier so that the throughput never moves.",
+      + "after five, 99.3 per cent.  The two tangents of the figure give \\(\\tau\\) from the curve alone.  The run substitutes the tracer for the carrier so that the throughput never moves.",
     formula: String.raw`\tau\,\frac{\mathrm{d}x}{\mathrm{d}t} = x_\mathrm{in} - x, \qquad \tau = \frac{N}{F}`,
     where: [
       { sym: "x", means: "Tracer mole fraction in the tank, equal to that of the outlet.", unit: "mol/mol" },
@@ -129,7 +129,7 @@ export const TANK_STEPS: readonly LessonStep[] = [
     title: "Integrator or self-regulating: the outlet law decides",
     body: "Run Step 1 again with the outlet through a valve instead of a pump.  The pressure at the valve "
       + "grows with the level, so the outflow grows with the level, and the level rises only until the outflow "
-      + "again equals the inflow: the tank settles.  Near that point the tank behaves as a first-order lag in "
+      + "again equals the inflow: the tank settles.  In the figure the gap of the valve closes and the gap of the pump stays open.  Near that point the tank behaves as a first-order lag in "
       + "the level, with a finite gain; with the pump it behaves as an integrator, with no limit and no {@steady-state|steady "
       + "state} after a step.  This is why a level held by a pump needs a controller and why the chapter on loop "
       + "placement treats it first.  In a Bode diagram the two differ by the phase at low frequency: a lag tends to "

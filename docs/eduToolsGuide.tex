@@ -620,7 +620,9 @@ the water-gas shift (\code{gibbs01\_water\_gas\_shift}: the composition and the 
 (\code{reactionEquilibrium01\_water\_gas\_shift\_K}: $\Delta H^{\circ}$, $\Delta S^{\circ}$, $\Delta G^{\circ}$ and $\ln K$ at seven temperatures).  At
 800~K the quotient of the reactor's equilibrium amounts equals the $K$ of the other route; the page shows both and their ratio.  The extent of each species,
 the chemical potentials, the slope, $K$, the quotient and the rank of the matrix of atoms are the page's declared arithmetic, held to the engine's numbers by a test.
-The curve of $G$ against the extent is not drawn.  The extent of reaction keeps its home in the chapter on reactor balances.  Three open problems close the chapter,
+Two figures share the axis of the extent: the curve of $G$ with its slope at three points and its minimum, beside the straight line of the unmixed gases
+that shows why the minimum lies inside, and the quotient crossing the constant at three temperatures.  The enthalpies and entropies behind the curve are
+a recorded engine run (\code{bin/curate/c1030\_figure\_rows.py}); the marked minimum is the live Gibbs reactor's.  The extent of reaction keeps its home in the chapter on reactor balances.  Three open problems close the chapter,
 each with its worked solution folded apart; it has no multiple-choice questions.  Theory: Section~\ref{sec:reaction-equilibrium-k}.
 \declaredanchor{sec:reaction-equilibrium-k}
 \subsection*{From equations to a result \quad(\code{tool=equations-to-result})}\label{sec:edu-equations-to-result}
@@ -660,7 +662,9 @@ beside the overall conversion, the same extent over the ethanol of the fresh fee
 argon over the purge flow gives); the mole count of that loop, where the moles lost between make-up and exits equal the contraction of the
 converter; and the bypass as the same splitter joined downstream, stated as the balance of the final mixer with no engine number.  Every engine
 number is a golden row; the feed compositions are the cases' stream files, marked as inputs; flows per hour, ratios, sums and differences are page
-arithmetic and marked so.  The page runs no case.  Four concept homes: \code{recycle-ratio}, \code{single-pass-conversion},
+arithmetic and marked so.  Three figures stand beside the tables: the loop with its two boundaries, every band as wide as its flow; the two conversions as one
+length against two; and the ammonia loop at three purge fractions on one scale, the argon drawn apart, from recorded runs
+(\code{bin/curate/c1030\_figure\_rows.py}).  The page runs no case.  Four concept homes: \code{recycle-ratio}, \code{single-pass-conversion},
 \code{overall-conversion}, \code{purge-fraction}.  Six quiz questions and six limits close it.  Theory: Section~\ref{sec:conv-recycle}.
 \declaredanchor{sec:conv-recycle}
 
@@ -718,7 +722,8 @@ a tracer step at constant volume, where the tank covers 63.2\,\% of the step aft
 driven sinusoidally, the point of the Bode tool at $\omega\tau=1$ read from the engine (amplitude ratio 0.7071, phase $-45.18^\circ$ against the continuous
 $-45^\circ$, the gap being the zero-order hold); and the same step with a valve instead of a pump, where the level settles (\code{ctrl24}).  Every
 number is a column of a run; the sums, slopes, covered fractions and the continuous law are page arithmetic and marked so; the Bode point of an
-integrator is a statement of the page.  Four quiz questions and five limits close it.  Theory: Section~\ref{sec:tank-response}.
+integrator is a statement of the page.  Three figures are drawn from the whole trajectories: the gap between the two flows and the moles it piles up;
+the tracer response with the tangents that meet the final value one time constant later; and the pump beside the valve, tank next to curve.  Four quiz questions and five limits close it.  Theory: Section~\ref{sec:tank-response}.
 \declaredanchor{sec:tank-response}
 
 \subsection*{What a run proves and what it assumes \quad(\code{tool=logic-and-measurement})}\label{sec:edu-logic-and-measurement}
@@ -1332,6 +1337,8 @@ $T\,\Delta s_\mathrm{mix}$ of a complete ideal-gas separation; the residual entr
 in an adiabatic compressor (\code{dS\_gen}, a recorded run of \code{compressor01\_air}); the items a reported entropy states.  Where
 the engine is not the textbook, both are named: the stored datum is the absolute third-law entropy at 298.15\,K and the engine
 integrates $c_p/T$ from there; \code{dS\_gen} is the generation only for an adiabatic unit; an IF97 route replaces the whole ledger.
+Two figures: the two blocks, whose equal heats are bands of equal width and whose entropies are not, with the same heats as areas on temperature against
+entropy; and the ledger as steps from the datum, moved by the two controls.
 Six worked examples, three of them live, four problems, the limits and the references.
 \declaredanchor{sec:integral-entropy}
 
@@ -3279,7 +3286,9 @@ destroyed over the work and heat exergy supplied, or work delivered over work de
 exchanger between two process streams.  Six worked examples stand where their quantity is defined: the stream of the table term by term;
 a gas compressed at $T_0$, $R\,T_0\ln(P/P_0)$ beside the engine's number; a stream colder than the environment; the same heat from two
 reservoirs; the exergy destroyed in the compressor of \code{compressor01\_air} from its recorded \code{dS\_gen}; and that compressor's
-second-law efficiency (0.874, its exergy-balance row, a recorded run) beside its isentropic efficiency (0.75).  A flow exergy is negative
+second-law efficiency (0.874, its exergy-balance row, a recorded run) beside its isentropic efficiency (0.75).  Three figures: the two reservoirs through a reversible
+engine, bands to scale; the heat of the control as an area on temperature against entropy, cut by the environment; and the compressor's account of energy
+beside its account of exergy.  A flow exergy is negative
 below $P_0$ where the pressure term outweighs the thermal one, and the table shows it.  Five problems, optional, each with a hint and a
 second try, come last, before the limits and the references.  Chemical exergy is refused by the engine by name and is not computed.
 Nothing waits for an answer, and every number carries its origin mark.
