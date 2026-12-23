@@ -72,7 +72,7 @@ const DEBT = readFileSync(join(HERE, "chapterOrderDebt.tsv"), "utf8")
 
 // The Plotly bundle needs a browser (`self`, `document`) and is the bulk of the load time;
 // no heading is drawn by it, so it is mocked at its two seams (as axisScale.test.ts does).
-vi.mock("plotly.js-basic-dist-min", () => ({ default: {} }));
+vi.mock("plotly.js-cartesian-dist-min", () => ({ default: {} }));
 vi.mock("react-plotly.js/factory", () => ({ default: () => () => null }));
 
 const MODULES = import.meta.glob("../src/ui/methods/*.tsx") as Record<string, () => Promise<unknown>>;

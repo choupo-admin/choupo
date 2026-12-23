@@ -45,6 +45,7 @@ import { useCaseFilesRun } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { XYPlot } from "./AdsorptionIsothermsTool.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { TexText } from "./lessonStep.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import {

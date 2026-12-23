@@ -26,7 +26,7 @@ roadmap, and the three questions to ask first).
 | Build | Vite 5, TypeScript 5 strict |
 | UI | React 18, Mantine v7, @tabler/icons-react |
 | Flowsheet canvas | React Flow (`@xyflow/react` v12) |
-| Plots | Plotly.js basic-dist-min (lazy-loaded chunk) |
+| Plots | Plotly.js cartesian-dist-min (lazy-loaded chunk) |
 | State | Zustand |
 | Tests | Vitest |
 | Solver execution | Web Worker hosting Emscripten WASM (`WasmAdapter`); falls back to `MockAdapter` if `.wasm` is missing |
@@ -423,7 +423,7 @@ through the WASM adapter.
   partial CSVs merged (`mergeTernaryCsvs`, tie-line ids offset per shard).
 - **Rendering** — `plotting/CsvAutoPlot.tsx` dispatches by CSV header;
   `plotting/TernaryPlot.tsx` projects barycentric (x1,x2,x3) onto a 2-D triangle
-  (plotly-basic has no `scatterternary`) and draws either a scalar surface or a
+  (this bundle has no `scatterternary`) and draws either a scalar surface or a
   phase map + tie-lines.
 
 - **Walk-through fixes (C-explorer review).** The compound browser flags

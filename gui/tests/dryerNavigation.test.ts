@@ -29,7 +29,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("plotly.js-basic-dist-min", () => ({ default: {} }));
+vi.mock("plotly.js-cartesian-dist-min", () => ({ default: {} }));
 vi.mock("react-plotly.js/factory", () => ({ default: () => () => null }));
 
 import { aliasesOf, chapterSlug } from "../src/ui/methods/chapters.js";

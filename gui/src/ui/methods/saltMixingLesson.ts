@@ -136,12 +136,12 @@ K_{\mathrm{sp},M} &= m_M\,(m_M + m_N)\;\gamma_M\,\gamma_X
     ],
     note: "The frozen-activity column of Example 2 evaluates the quadratic; "
       + "the full-model column solves the saturation condition with the "
-      + "activity coefficients of the Pitzer mixing terms re-evaluated at every composition.",
+      + "activity coefficients of the {@pitzer-equations|Pitzer} mixing terms re-evaluated at every composition.",
   },
   {
     n: 3,
     title: "Pitzer mixing terms",
-    body: "{@pitzer-equations|Pitzer} writes the excess Gibbs energy as a {@debye-huckel-limiting-law|Debye-Hückel} term plus "
+    body: "Pitzer writes the excess Gibbs energy as a {@debye-huckel-limiting-law|Debye-Hückel} term plus "
       + "a virial series in the molalities. For each salt alone, three "
       + "parameters (β⁽⁰⁾, β⁽¹⁾, C^φ) are regressed from that salt's own "
       + "activity and osmotic data and are held in the catalogue. Two new "

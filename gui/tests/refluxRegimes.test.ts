@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MantineProvider } from "@mantine/core";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("plotly.js-basic-dist-min", () => ({ default: {} }));
+vi.mock("plotly.js-cartesian-dist-min", () => ({ default: {} }));
 vi.mock("react-plotly.js/factory", () => ({ default: () => () => null }));
 
 import { buildMccabe, constantAlphaCurve, defaultSpec, minimumReflux } from "../src/case/mccabeThiele.js";

@@ -259,7 +259,7 @@ describe("readLabColumn -- the witness's own declared column", () => {
     expect(at(4200)).toEqual({ file: "system/controlDict", key: "writeInterval", value: 10 });
     expect(at(8400)?.value).toBe(20);
     const files = methodCase(BREAKTHROUGH_WITNESS, sampledOverrides({ u: 0.05, L: 0.5, T: 298, P: 1, endTime: 4200 }));
-    expect(files["system/controlDict"]).toMatch(/^writeInterval\s+10;/m);
+    expect(String(files.controlDict["writeInterval"])).toBe("10");
   });
 
   it("matches a flattened sectored name on its last segment", () => {

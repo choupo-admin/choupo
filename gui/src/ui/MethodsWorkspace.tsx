@@ -149,7 +149,7 @@ import { hasCaseOpen, useStore } from "../state/store.js";
 import { tabKindFor } from "./tabChrome.js";
 
 // The three run-fed tools are lazy: BreakthroughTool reaches the plotly seam
-// at module scope (plotly.js-basic-dist-min cannot load under node), and
+// at module scope (plotly.js-cartesian-dist-min cannot load under node), and
 // deferring all three keeps this module importable by the vitest node
 // environment and the initial bundle unchanged until a tool is opened.
 const McCabeTool = lazy(() =>

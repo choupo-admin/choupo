@@ -23,7 +23,7 @@ import { BJERRUM_FAMILIES, familyById, splitPhMarkers } from "../src/case/bjerru
 import { secondLawSurface, secondLawBars, leastWorkBar } from "../src/case/secondLawSurface";
 
 vi.mock("@mantine/core", () => ({ useComputedColorScheme: () => "dark" }));
-vi.mock("plotly.js-basic-dist-min", () => ({ default: {} }));
+vi.mock("plotly.js-cartesian-dist-min", () => ({ default: {} }));
 vi.mock("react-plotly.js/factory", () => ({ default: () => "RawPlot" }));
 
 const fx = (p: string) => readFileSync(join(__dirname, "fixtures", "swro01", p), "utf8");

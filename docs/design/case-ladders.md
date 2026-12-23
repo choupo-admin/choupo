@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 140 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 150 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -311,3 +311,19 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 140 o
 | multi-loop control | 1 (canonical) * | tutorials/ctrl/ctrl22_reactor_level_and_temperature | two loops |
 | batch electrodialysis | 1 (canonical) | tutorials/batch/electrodialysis/edbatch01_constant_current | constant current, with an operator's panel |
 | data reconciliation | 1 (canonical) * | tutorials/props/reconciliation/reconcile01_recycle_loop | gross error, exclusion, prior |
+| relief | 1 | tutorials/props/safety/relief01_ammonia_loop_gas | gas at relieving pressure |
+| relief | 2 | tutorials/props/safety/relief02_acetone_fire_case | boiling liquid in a fire |
+| relief | 3 * | tutorials/plant/ammoniaPEQ03_basicDesign | valves sized on a plant |
+| containment | 1 * | tutorials/plant/aceticAcid02_plant | tanks, the bund left to the student |
+| containment | 2 * | tutorials/plant/ammoniaPEQ_baseCase | a bund round a tank farm |
+| containment | 3 * | tutorials/plant/ammonia02_full_plant | impounding in a remote pit |
+| combustion emissions | 1 | tutorials/steady/gibbs/gibbs06_thermal_nox | nitric oxide in a flue gas |
+| iteration | 1 * | tutorials/steady/flash/bubbleT01_ethanol_water | one unknown, Newton |
+| iteration | 2 | tutorials/steady/flowsheets/process03_recycle | one tear, three solvers |
+| electrolytes against published values | 1 | tutorials/props/electrolyte/borate01_felmyWeare | published values with a tolerance |
+| property estimation | 1 | tutorials/props/estimate/estimate_acetone | group contributions |
+| property estimation | 2 | tutorials/props/estimate/estimate_ethanol_benzene | an alcohol and an aromatic |
+| data curation | 1 | tutorials/props/curation/curate02_vle_heldout_ethanol_water | points held out of one series |
+| data curation | 2 | tutorials/props/curation/curate04_nrtl_methanol_water | a second study held out |
+| data consistency | 1 | tutorials/props/thermo/temperature02_engineers_ladder | a record against its own boiling point |
+| data consistency | 2 | tutorials/props/compare/compare_vle_etoh_water | area and Gibbs-Duhem tests |
