@@ -12822,6 +12822,47 @@ Pitzer temperature functions to $300\,^\circ$C.  The differences sit inside the
 engineering band of the family (\S\ref{sec:bromley-engineering}); they are a
 reading, not a validation of either.
 
+\subsection{The two electrolyte tracks: Pitzer and eNRTL on one solution}\label{sec:electrolyte-two-tracks}
+The engine follows two tracks for the activity of salts in water.
+
+\paragraph{Waters near 25~\textdegree C.}
+Membranes, scaling and natural waters hold many ions at once.  They are served by the Pitzer equations (\S\ref{ch:electrolytes} for one salt, \S\ref{ch:pitzer-hmw} for a mixture), with Davies for dilute waters.  The set of pair and mixing
+parameters is kept as it is and is not extended pair by pair.
+
+\paragraph{Broad spectrum.}
+Dilute to very concentrated solutions, other solvents and several salts are served by eNRTL (\S\ref{ch:enrtl}; mixed solvent \S\ref{sec:enrtl-mixed}; several salts \S\ref{sec:enrtl-multisalt}).  One excess Gibbs energy gives the activities,
+the solids, the heat capacity and the heat of mixing.  New data enter the catalogue on this track.  A very concentrated mixture whose properties are known exactly, such as LiBr--water or NaOH--water, is to be served by a formulation of its
+own, chosen from the set of components; until that is built a case names its formulation (\code{OlssonNaOH}).
+
+\paragraph{Doors.}
+For one salt on a grid of molalities the Pitzer track is evaluated by \code{ionActivity} with \code{model pitzerHMW} (\file{src/propertyOps/AqueousIonActivity.H}), and eNRTL by \code{electrolyteActivity} on a package that declares
+\code{activityModel \{ model eNRTL; \}} (\file{src/propertyOps/ElectrolytePackageActivity.H}).  Both write $m$, $\gamma_\pm$, $\phi$ and $a_w$, and both run in one case.  With the evaluated values as reference, the deviation of a model and
+the difference of the tracks are
+\begin{equation}
+  \delta = 100\left(\frac{\gamma_\pm}{\gamma_\pm^{\mathrm{meas}}}-1\right), \qquad
+  \Delta = 100\left(\frac{\gamma_\pm^{\mathrm{eNRTL}}}{\gamma_\pm^{\mathrm{Pitzer}}}-1\right).
+  \label{eq:two-tracks-deviation}
+\end{equation}
+For any true value at least one of the two models is off by half of their difference or more.  The converse fails: the two can agree and share an error, because both were fitted to tables of the same kind
+\cite{HamerWu1972}.
+
+\paragraph{Validity.}
+Every eNRTL record of the catalogue holds at 298.15~K.  Away from it the engine scales $\tau$ by $298.15/T$ and announces the pair as outside its span; a comparison of the tracks is therefore made at 25~\textdegree C only.  Records regressed by this
+project also declare a range of molality (CaCl$_2$: 0.1 to 2~mol/kg; Na$_2$SO$_4$: 0.1 to 1.75~mol/kg).  Beyond the data the two forms separate, because the virial terms of Pitzer grow with $m$ and $m^2$ while the local-composition term levels off.
+For CaCl$_2$ the isopiestic weighings of Stokes (\S\ref{sec:isopiestic-method}) reach beyond the range of the eNRTL record and follow Pitzer \cite{StaplesNuttall1977}.
+
+\paragraph{Refit.}
+The catalogue aims at breadth with reasonable starting values.  A case refits either model to its own table with \code{electrolyteFit} (\file{src/propertyOps/ElectrolyteFit.H}; case \code{electrolyteFit01\_nacl}).  The residuals are
+$\ln\gamma_\pm$ and $\phi$ with equal weight, at one temperature, and \code{heldOut \{ every 4; offset 3; \}} keeps rows aside.  These rows come from the same source: they test the interpolation and validate nothing else.
+
+\paragraph{Enthalpy.}
+The heat of dilution is the temperature slope of the same activity coefficient, $(\partial\ln\gamma_\pm/\partial T)_{P,m}=-\bar L_2/(\nu R T^2)$.  The enthalpy of a \emph{speciated} package omits it today; the run prints the omitted
+amount and does not add it (\S\ref{sec:aqueous-caloric-speciated}).  A single-salt package whose pair record carries a calorimetric fit includes it (\S\ref{sec:aqueous-caloric}).  An eNRTL package has no such fit until its records are
+fitted in temperature.
+
+\paragraph{Source and page.}
+The EduTool \emph{Two tracks on one solution: Pitzer and eNRTL} (\code{tool=electrolyte-side-by-side}) runs four salts on both tracks and prints the deviations.
+
 % ---------------------------------------------------------------------
 \section{Meissner's reduced activity coefficient (the $q$ method)}\label{sec:meissner-q}
 
