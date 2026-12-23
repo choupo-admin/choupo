@@ -213,6 +213,13 @@ ENTRIES = [
             "thickener01 at seven underflow concentrations, of centrifuge01 at half and twice its speed, and of the slurry of "
             "centrifuge02 at three flows in its disc stack and in the bowl of centrifuge01, read by the chapter "
             "solid-liquid-separation; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
+    _e("cycloneTable", ["gui/src/case/cycloneTable.json"],
+       [PY, "bin/curate/c1033_cyclone_runs.py"],
+       [PY, "bin/curate/c1033_cyclone_runs.py", "--check"], "build",
+       note="C1033: native runs of cyclone01 to cyclone06 and bagFilter01 (each KPI held to its golden row), of cyclone01 by five "
+            "models with the standard design declared, at eight body diameters, shared among four and sixteen cyclones and on a finer "
+            "dust, of cyclone04 at six dust loadings, of cyclone05 with its own geometry declared and of the filter on the dust that "
+            "the cyclone lets through, read by the chapter cyclones; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
     _e("waterTarget", ["gui/src/case/waterTarget.json"],
        [PY, "bin/curate/c1012_water_target.py"],
        [PY, "bin/curate/c1012_water_target.py", "--check"], "build",

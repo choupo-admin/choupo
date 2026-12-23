@@ -178,7 +178,7 @@ const THEORY_DEST: Record<string, string> = {
   pressureExchanger: "sec:pressure-exchanger",
   electricLoad: "ch:simple-ops",
   // solids
-  cyclone: "ch:solids-sep",
+  cyclone: "sec:cyclone",
   bagFilter: "ch:solids-sep",
   gasSolidSplitter: "ch:solids-sep",
   crystalliser: "ch:crystalliser",

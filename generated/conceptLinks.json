@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 359,
-  "linkCount": 1629,
-  "chapterCount": 174,
+  "conceptCount": 364,
+  "linkCount": 1634,
+  "chapterCount": 175,
   "concepts": [
     {
       "id": "exact-differential",
@@ -8371,6 +8371,10 @@
           "marks": 1
         },
         {
+          "tool": "cyclones",
+          "marks": 1
+        },
+        {
           "tool": "gas-line",
           "marks": 1
         },
@@ -11168,7 +11172,12 @@
       "toolLabel": "Particle size, milling and screening",
       "key": "size-distribution-by-class-and-cumulative",
       "title": "Size distribution, by class and cumulative",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "cyclones",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "passing-size",
@@ -11291,6 +11300,10 @@
         {
           "tool": "solid-liquid-separation",
           "marks": 1
+        },
+        {
+          "tool": "cyclones",
+          "marks": 1
         }
       ]
     },
@@ -11342,6 +11355,10 @@
         },
         {
           "tool": "fluidised-beds",
+          "marks": 1
+        },
+        {
+          "tool": "cyclones",
           "marks": 1
         }
       ]
@@ -11457,7 +11474,12 @@
       "toolLabel": "Settling, thickening and centrifuging",
       "key": "cut-size-and-water-split-of-a-hydrocyclone",
       "title": "Cut size and water split of a hydrocyclone",
-      "linkedFrom": []
+      "linkedFrom": [
+        {
+          "tool": "cyclones",
+          "marks": 1
+        }
+      ]
     },
     {
       "id": "water-split",
@@ -11471,6 +11493,76 @@
       "toolLabel": "Settling, thickening and centrifuging",
       "key": "cut-size-and-water-split-of-a-hydrocyclone",
       "title": "Cut size and water split of a hydrocyclone",
+      "linkedFrom": []
+    },
+    {
+      "id": "gas-cyclone",
+      "name": "Gas cyclone",
+      "terms": [
+        "gas cyclone",
+        "gas cyclones"
+      ],
+      "not": [],
+      "tool": "cyclones",
+      "toolLabel": "Cyclones for removing dust from a gas",
+      "key": "gas-flow-and-dimensions-of-a-cyclone",
+      "title": "Gas flow and dimensions of a cyclone",
+      "linkedFrom": []
+    },
+    {
+      "id": "cyclone-cut-size",
+      "name": "Cut size of a cyclone",
+      "terms": [
+        "cut size of a cyclone",
+        "cut size of the cyclone"
+      ],
+      "not": [],
+      "tool": "cyclones",
+      "toolLabel": "Cyclones for removing dust from a gas",
+      "key": "cut-size-from-the-flight-of-a-particle",
+      "title": "Cut size from the flight of a particle",
+      "linkedFrom": []
+    },
+    {
+      "id": "grade-efficiency",
+      "name": "Grade efficiency",
+      "terms": [
+        "grade efficiency",
+        "grade-efficiency curve"
+      ],
+      "not": [],
+      "tool": "cyclones",
+      "toolLabel": "Cyclones for removing dust from a gas",
+      "key": "grade-efficiency-by-five-models",
+      "title": "Grade efficiency by five models",
+      "linkedFrom": []
+    },
+    {
+      "id": "inlet-velocity-heads",
+      "name": "Inlet velocity heads",
+      "terms": [
+        "inlet velocity heads",
+        "inlet velocity head"
+      ],
+      "not": [],
+      "tool": "cyclones",
+      "toolLabel": "Cyclones for removing dust from a gas",
+      "key": "pressure-drop-and-fan-power",
+      "title": "Pressure drop and fan power",
+      "linkedFrom": []
+    },
+    {
+      "id": "bag-filter",
+      "name": "Bag filter",
+      "terms": [
+        "bag filter",
+        "bag filters"
+      ],
+      "not": [],
+      "tool": "cyclones",
+      "toolLabel": "Cyclones for removing dust from a gas",
+      "key": "bag-filter-after-the-cyclone",
+      "title": "Bag filter after the cyclone",
       "linkedFrom": []
     },
     {
@@ -19279,6 +19371,33 @@
         {
           "concept": "partition-curve",
           "in": "Cut size and water split of a hydrocyclone"
+        }
+      ]
+    },
+    {
+      "tool": "cyclones",
+      "label": "Cyclones for removing dust from a gas",
+      "homes": 5,
+      "marks": [
+        {
+          "concept": "hydrocyclone",
+          "in": "Gas flow and dimensions of a cyclone"
+        },
+        {
+          "concept": "stokes-law",
+          "in": "Cut size from the flight of a particle"
+        },
+        {
+          "concept": "reynolds-number",
+          "in": "Cut size from the flight of a particle"
+        },
+        {
+          "concept": "partition-curve",
+          "in": "Grade efficiency by five models"
+        },
+        {
+          "concept": "particle-size-distribution",
+          "in": "Efficiency on a dust of many sizes"
         }
       ]
     },

@@ -32,19 +32,19 @@ import {
   pathRadius, pct, perHour, stokesLimit, tph, whole, type ThickView,
 } from "./solidLiquidSeparationFacts.js";
 
-const INK = "var(--mantine-color-dimmed)";
-const LINE = "var(--mantine-color-default-border)";
-const BLUE = "var(--mantine-color-blue-6)", ORANGE = "var(--mantine-color-orange-6)", TEAL = "var(--mantine-color-teal-6)", RED = "var(--mantine-color-red-6)";
-const F = 12;
-const SMALL = { fontSize: F, fill: INK } as const;
-const TEXT = { fontSize: F, fill: "currentColor" } as const;
-const BOLD = { ...TEXT, fontWeight: 700 } as const;
+export const INK = "var(--mantine-color-dimmed)";
+export const LINE = "var(--mantine-color-default-border)";
+export const BLUE = "var(--mantine-color-blue-6)", ORANGE = "var(--mantine-color-orange-6)", TEAL = "var(--mantine-color-teal-6)", RED = "var(--mantine-color-red-6)";
+export const F = 12;
+export const SMALL = { fontSize: F, fill: INK } as const;
+export const TEXT = { fontSize: F, fill: "currentColor" } as const;
+export const BOLD = { ...TEXT, fontWeight: 700 } as const;
 
-type Pt = readonly [number, number];
-const path = (p: readonly Pt[]): string => p.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+export type Pt = readonly [number, number];
+export const path = (p: readonly Pt[]): string => p.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
 
-interface Key { text: string; colour: string; dash?: string; dot?: boolean }
-function Figure({ id, caption, legend, children }: { id: string; caption: string; legend?: readonly Key[]; children: React.ReactNode }): JSX.Element {
+export interface Key { text: string; colour: string; dash?: string; dot?: boolean }
+export function Figure({ id, caption, legend, children }: { id: string; caption: string; legend?: readonly Key[]; children: React.ReactNode }): JSX.Element {
   return (
     <Box data-figure={id}>
       <Box style={{ display: "flex", flexWrap: "wrap", gap: "8px 24px", alignItems: "flex-start" }}>{children}</Box>
@@ -61,7 +61,7 @@ function Figure({ id, caption, legend, children }: { id: string; caption: string
     </Box>
   );
 }
-function Panel({ w, h, label, children }: { w: number; h: number; label: string; children: React.ReactNode }): JSX.Element {
+export function Panel({ w, h, label, children }: { w: number; h: number; label: string; children: React.ReactNode }): JSX.Element {
   return (
     <svg viewBox={`0 0 ${w} ${h}`} style={{ display: "block", flex: `1 1 ${Math.min(w, 330)}px`, maxWidth: w, width: "100%" }} role="img" aria-label={label}>
       <title>{label}</title>
@@ -70,16 +70,16 @@ function Panel({ w, h, label, children }: { w: number; h: number; label: string;
   );
 }
 /** One arrow head per colour; the ids carry the panel's name so that two figures on a page keep their own. */
-function Heads({ id, colours }: { id: string; colours: Record<string, string> }): JSX.Element {
+export function Heads({ id, colours }: { id: string; colours: Record<string, string> }): JSX.Element {
   return <defs>{Object.entries(colours).map(([k, c]) => (
     <marker key={k} id={`${id}-${k}`} markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L8.5,4.5 L0,8.5 z" fill={c} /></marker>
   ))}</defs>;
 }
 
-interface Axis { of: (v: number) => number; ticks: readonly number[]; minor: readonly number[] }
-interface Frame { left: number; right: number; top: number; bottom: number }
-const linear = (lo: number, hi: number, a: number, b: number, n = 5): Axis => ({ of: (v) => a + ((v - lo) / (hi - lo)) * (b - a), ticks: niceTicks(lo, hi, n), minor: [] });
-function logarithmic(lo: number, hi: number, a: number, b: number): Axis {
+export interface Axis { of: (v: number) => number; ticks: readonly number[]; minor: readonly number[] }
+export interface Frame { left: number; right: number; top: number; bottom: number }
+export const linear = (lo: number, hi: number, a: number, b: number, n = 5): Axis => ({ of: (v) => a + ((v - lo) / (hi - lo)) * (b - a), ticks: niceTicks(lo, hi, n), minor: [] });
+export function logarithmic(lo: number, hi: number, a: number, b: number): Axis {
   const l = Math.log10(lo), h = Math.log10(hi), ticks: number[] = [], minor: number[] = [];
   for (let d = Math.floor(l); d <= Math.ceil(h); d++)
     for (let m = 1; m < 10; m++) {
@@ -88,7 +88,7 @@ function logarithmic(lo: number, hi: number, a: number, b: number): Axis {
     }
   return { of: (v) => a + ((Math.log10(v) - l) / (h - l)) * (b - a), ticks, minor };
 }
-function Axes({ f, x, y, xLabel, yLabel, yText = String }: { f: Frame; x: Axis; y: Axis; xLabel: string; yLabel: string; yText?: (v: number) => string }): JSX.Element {
+export function Axes({ f, x, y, xLabel, yLabel, yText = String }: { f: Frame; x: Axis; y: Axis; xLabel: string; yLabel: string; yText?: (v: number) => string }): JSX.Element {
   return (
     <g>
       {y.ticks.map((v) => (

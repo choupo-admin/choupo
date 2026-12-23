@@ -14,7 +14,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 176,
+      "chapterCount": 177,
       "chapters": [
         {
           "tool": "case-assembly",
@@ -729,6 +729,12 @@
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
+          "tool": "cyclones",
+          "label": "Cyclones",
+          "why": "Cut size, grade efficiency, pressure drop and fan power of a cyclone, and when several small ones or a filter do better.",
+          "href": "/app/?workspace=methods&tool=cyclones"
         },
         {
           "tool": "crystallization",
@@ -2572,7 +2578,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 57,
+      "chapterCount": 58,
       "chapters": [
         {
           "tool": "unit-operation-principle",
@@ -2903,6 +2909,12 @@
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
+          "tool": "cyclones",
+          "label": "Cyclones",
+          "why": "Cut size, grade efficiency, pressure drop and fan power of a cyclone, and when several small ones or a filter do better.",
+          "href": "/app/?workspace=methods&tool=cyclones"
         },
         {
           "tool": "crystallization",
@@ -3743,7 +3755,7 @@
       "sequence": false,
       "lookup": false,
       "published": true,
-      "chapterCount": 5,
+      "chapterCount": 6,
       "chapters": [
         {
           "tool": "fluidised-beds",
@@ -3762,6 +3774,12 @@
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        },
+        {
+          "tool": "cyclones",
+          "label": "Cyclones",
+          "why": "Cut size, grade efficiency, pressure drop and fan power of a cyclone, and when several small ones or a filter do better.",
+          "href": "/app/?workspace=methods&tool=cyclones"
         },
         {
           "tool": "crystallization",
@@ -3834,6 +3852,33 @@
           "label": "Filter press",
           "why": "Best volume per cycle of a filter press and its flat maximum.",
           "href": "/app/?workspace=methods&tool=filter-press-cycle"
+        }
+      ],
+      "toWrite": [],
+      "seeAlso": []
+    },
+    {
+      "id": "gas-solid-separation",
+      "title": "Dust and gas",
+      "path": [
+        "edutools",
+        "unit-operations",
+        "solids-operations",
+        "gas-solid-separation"
+      ],
+      "line": null,
+      "intro": null,
+      "entry": null,
+      "sequence": false,
+      "lookup": false,
+      "published": true,
+      "chapterCount": 1,
+      "chapters": [
+        {
+          "tool": "cyclones",
+          "label": "Cyclones",
+          "why": "Cut size, grade efficiency, pressure drop and fan power of a cyclone, and when several small ones or a filter do better.",
+          "href": "/app/?workspace=methods&tool=cyclones"
         }
       ],
       "toWrite": [],
@@ -6337,6 +6382,12 @@
       "id": "solid-liquid-separation",
       "home": "solid-liquid-separation",
       "family": "solid-liquid-separation",
+      "referencedFrom": []
+    },
+    {
+      "id": "cyclones",
+      "home": "gas-solid-separation",
+      "family": null,
       "referencedFrom": []
     },
     {

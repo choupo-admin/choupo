@@ -69,9 +69,9 @@ def render():
         #  ids only: every label is listed once above (keeps the page under the
         #  free-assistant size rule, check_ai_manual_sizes: 30000 bytes).
         steps = ", ".join("`%s`" % s["tool"] for s in f["steps"] if s["tool"] in by_id)
-        #  title and order only: each family's intro is in the app (and the
+        #  title and order only (the family id is the app's, no link on this page uses it): each family's intro is in the app (and the
         #  page must keep room under the 30000-byte rule as chapters are added)
-        o.append("- %s (`%s`): %s." % (f["title"], f["id"], steps))
+        o.append("- %s: %s." % (f["title"], steps))
     return "\n".join(o) + "\n"
 
 

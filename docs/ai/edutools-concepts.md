@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 359 concepts, each with one home section, and 1629 links to them from the prose of 174 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 364 concepts, each with one home section, and 1634 links to them from the prose of 175 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -224,7 +224,7 @@ There are 359 concepts, each with one home section, and 1629 links to them from 
 | Relative gain array (`relative-gain-array`) | relative gain, relative gains, RGA | `loop-placement`: Relative gain array (`step=relative-gain-array`) | 1 chapters |
 | Kinematic viscosity (`kinematic-viscosity`) | momentum diffusivity | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
 | Thermal diffusivity (`thermal-diffusivity`) | - | `dimensionless-groups`: Three diffusivities with one unit (`step=three-diffusivities-with-one-unit`) | 4 chapters |
-| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 13 chapters |
+| Reynolds number (`reynolds-number`) | Reynolds numbers | `dimensionless-groups`: Reynolds number: inertia against viscous diffusion (`step=reynolds-number-inertia-against-viscous-diffusion`) | 14 chapters |
 | Prandtl number (`prandtl-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 3 chapters |
 | Schmidt number (`schmidt-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 2 chapters |
 | Lewis number (`lewis-number`) | - | `dimensionless-groups`: Prandtl, Schmidt and Lewis numbers: ratios of properties (`step=prandtl-schmidt-and-lewis-numbers-ratios-of-properties`) | 8 chapters |
@@ -340,7 +340,7 @@ There are 359 concepts, each with one home section, and 1629 links to them from 
 | Coefficient of variation (`coefficient-of-variation`) | - | `crystallization`: Mean sizes and coefficient of variation (`step=mean-sizes-and-coefficient-of-variation`) | 0 chapters |
 | Closure of the moment equations (`moment-closure`) | moment equations | `crystallization`: Moment equations and their closure (`step=moment-equations-and-their-closure`) | 0 chapters |
 | Equivalent diameter of a particle (`equivalent-diameter`) | equivalent diameter of the particle, volume-equivalent diameter | `particle-size-milling`: Size of an irregular particle (`step=size-of-an-irregular-particle`) | 1 chapters |
-| Particle-size distribution (`particle-size-distribution`) | particle-size distributions, particle size distribution | `particle-size-milling`: Size distribution, by class and cumulative (`step=size-distribution-by-class-and-cumulative`) | 0 chapters |
+| Particle-size distribution (`particle-size-distribution`) | particle-size distributions, particle size distribution | `particle-size-milling`: Size distribution, by class and cumulative (`step=size-distribution-by-class-and-cumulative`) | 1 chapters |
 | Passing size (d10, d50, d80) (`passing-size`) | passing size, passing sizes | `particle-size-milling`: Characteristic sizes d10, d50 and d80, and the mean surface size d32 (`step=characteristic-sizes-d10-d50-and-d80-and-the-mean-surface-size-d32`) | 0 chapters |
 | Mean surface size d32 (Sauter mean diameter) (`mean-surface-size`) | mean surface size, mean surface sizes | `particle-size-milling`: Characteristic sizes d10, d50 and d80, and the mean surface size d32 (`step=characteristic-sizes-d10-d50-and-d80-and-the-mean-surface-size-d32`) | 1 chapters |
 | Specific surface of a powder (`powder-specific-surface`) | specific surface of the powder, surface per volume | `particle-size-milling`: Specific surface (`step=specific-surface`) | 0 chapters |
@@ -348,10 +348,10 @@ There are 359 concepts, each with one home section, and 1629 links to them from 
 | Breakage function (`breakage-function`) | breakage functions | `particle-size-milling`: Breakage as a balance over the size classes (`step=breakage-as-a-balance-over-the-size-classes`) | 0 chapters |
 | Grinding extent (`grinding-extent`) | grinding extents | `particle-size-milling`: Product of a mill: grinding extent and mixing (`step=product-of-a-mill-grinding-extent-and-mixing`) | 0 chapters |
 | Bond work index (`bond-work-index`) | Bond's work index, work index | `particle-size-milling`: Specific energy and Bond's law (`step=specific-energy-and-bond-s-law`) | 0 chapters |
-| Partition curve (`partition-curve`) | partition curves | `particle-size-milling`: Screening: partition curve, cut size and bypass (`step=screening-partition-curve-cut-size-and-bypass`) | 1 chapters |
+| Partition curve (`partition-curve`) | partition curves | `particle-size-milling`: Screening: partition curve, cut size and bypass (`step=screening-partition-curve-cut-size-and-bypass`) | 2 chapters |
 | Cut size of a screen or classifier (`screen-cut-size`) | cut size of a screen, cut size of the screen, cut size of the classifier | `particle-size-milling`: Screening: partition curve, cut size and bypass (`step=screening-partition-curve-cut-size-and-bypass`) | 0 chapters |
 | Circulating load (`circulating-load`) | circulating loads | `particle-size-milling`: Closed circuit and circulating load (`step=closed-circuit-and-circulating-load`) | 0 chapters |
-| Stokes' law (`stokes-law`) | Stokes's law | `solid-liquid-separation`: Settling velocity of one particle (`step=settling-velocity-of-one-particle`) | 2 chapters |
+| Stokes' law (`stokes-law`) | Stokes's law | `solid-liquid-separation`: Settling velocity of one particle (`step=settling-velocity-of-one-particle`) | 3 chapters |
 | Hindered settling (`hindered-settling`) | - | `solid-liquid-separation`: Hindered settling and the batch test (`step=hindered-settling-and-the-batch-test`) | 0 chapters |
 | Batch settling test (`batch-settling-test`) | batch settling tests, settling test | `solid-liquid-separation`: Hindered settling and the batch test (`step=hindered-settling-and-the-batch-test`) | 0 chapters |
 | Thickener (`thickener`) | thickeners | `solid-liquid-separation`: Area of a thickener (`step=area-of-a-thickener`) | 0 chapters |
@@ -359,8 +359,13 @@ There are 359 concepts, each with one home section, and 1629 links to them from 
 | Cut size of a centrifuge (`centrifuge-cut-size`) | cut size of the centrifuge, cut size of a tubular bowl | `solid-liquid-separation`: Radial acceleration and cut size of a tubular bowl (`step=radial-acceleration-and-cut-size-of-a-tubular-bowl`) | 0 chapters |
 | Sigma factor (`sigma-factor`) | Sigma factors | `solid-liquid-separation`: Sigma factor and the disc stack (`step=sigma-factor-and-the-disc-stack`) | 0 chapters |
 | Disc stack (`disc-stack`) | disc stacks, disc-stack centrifuge | `solid-liquid-separation`: Sigma factor and the disc stack (`step=sigma-factor-and-the-disc-stack`) | 0 chapters |
-| Hydrocyclone (`hydrocyclone`) | hydrocyclones | `solid-liquid-separation`: Cut size and water split of a hydrocyclone (`step=cut-size-and-water-split-of-a-hydrocyclone`) | 0 chapters |
+| Hydrocyclone (`hydrocyclone`) | hydrocyclones | `solid-liquid-separation`: Cut size and water split of a hydrocyclone (`step=cut-size-and-water-split-of-a-hydrocyclone`) | 1 chapters |
 | Water split of a hydrocyclone (`water-split`) | water split | `solid-liquid-separation`: Cut size and water split of a hydrocyclone (`step=cut-size-and-water-split-of-a-hydrocyclone`) | 0 chapters |
+| Gas cyclone (`gas-cyclone`) | gas cyclones | `cyclones`: Gas flow and dimensions of a cyclone (`step=gas-flow-and-dimensions-of-a-cyclone`) | 0 chapters |
+| Cut size of a cyclone (`cyclone-cut-size`) | cut size of the cyclone | `cyclones`: Cut size from the flight of a particle (`step=cut-size-from-the-flight-of-a-particle`) | 0 chapters |
+| Grade efficiency (`grade-efficiency`) | grade-efficiency curve | `cyclones`: Grade efficiency by five models (`step=grade-efficiency-by-five-models`) | 0 chapters |
+| Inlet velocity heads (`inlet-velocity-heads`) | inlet velocity head | `cyclones`: Pressure drop and fan power (`step=pressure-drop-and-fan-power`) | 0 chapters |
+| Bag filter (`bag-filter`) | bag filters | `cyclones`: Bag filter after the cyclone (`step=bag-filter-after-the-cyclone`) | 0 chapters |
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 7 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 4 chapters |

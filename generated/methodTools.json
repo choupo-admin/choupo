@@ -801,6 +801,7 @@
         "fluidised-beds",
         "solid-liquid-separation",
         "filter-press-cycle",
+        "cyclones",
         "crystallization",
         "particle-size-milling"
       ],
@@ -928,6 +929,14 @@
           "tools": [
             "solid-liquid-separation",
             "filter-press-cycle"
+          ]
+        },
+        {
+          "id": "gas-solid-separation",
+          "title": "Dust and gas",
+          "entry": "cyclones",
+          "tools": [
+            "cyclones"
           ]
         },
         {
@@ -2454,8 +2463,8 @@
       ]
     }
   ],
-  "liveTools": 176,
-  "registryTools": 176,
+  "liveTools": 177,
+  "registryTools": 177,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -5092,6 +5101,21 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=solid-liquid-separation"
+    },
+    {
+      "id": "cyclones",
+      "label": "Cyclones for removing dust from a gas",
+      "blurb": "Cut size, grade efficiency and pressure drop of gas cyclones.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "Cyclones for a dusty gas: the double spiral and the seven lengths of the standard design; Lapple's cut size derived from the drift of a particle across the layer of gas; the grade efficiency of one cyclone by five models on one graph; the overall efficiency as a sum over the size classes, on two dusts; the effect of the dust loading above the limit loading; the pressure drop in inlet velocity heads and the fan power; cut size against pressure drop for one, four and sixteen cyclones in parallel; and the cyclone in front of a bag filter, by dust load and by emission. One knob runs cyclone01_dust_removal at another body diameter; four worked problems and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page",
+        "reference"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=cyclones"
     },
     {
       "id": "gas-line",
