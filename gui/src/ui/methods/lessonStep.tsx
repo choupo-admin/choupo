@@ -82,6 +82,7 @@ import { Anchor, Box, Text, Title } from "@mantine/core";
 import { renderTex, splitInlineTex } from "./lessonTex.js";
 import { chapterSlug } from "./chapters.js";
 import { ConceptLink, jumpWithReturn } from "./ConceptLink.js";
+import { UsedIn } from "./UsedIn.js";
 import { lessonReferences } from "./lessonReferences.js";
 import { openMethodToolAt, type MethodToolId } from "./registry.js";
 
@@ -346,6 +347,7 @@ export function LessonStepView(
           </Text>
         </Box>
       )}
+      {step.defines && step.defines.length > 0 && <UsedIn ids={step.defines.map((d) => d.id)} />}
     </Box>
   );
 }
@@ -378,6 +380,7 @@ export function LessonLimits(
           <Box key={l.id} mb={8} data-chapter-anchor={chapterSlug(l.title)}>
             <Text size="sm" fw={600}>{l.title}</Text>
             <Text size="sm" c="dimmed"><TexText text={l.body} /></Text>
+            {l.defines && l.defines.length > 0 && <UsedIn ids={l.defines.map((d) => d.id)} />}
           </Box>
         ))}
       </Box>

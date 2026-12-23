@@ -66,6 +66,7 @@ import { OriginMark } from "./origin.js";
 import {
   LessonDocument, type LessonBlock, type LessonDoc, type Piece,
 } from "./lessonDocument.js";
+import { UsedIn } from "./UsedIn.js";
 import { MACHINE as EXERGY_MACHINE } from "./WhatIsExergyTool.js";
 
 const INK = "var(--mantine-color-dimmed)";
@@ -491,15 +492,20 @@ export function entropyBlocks(parts: {
   machines: ReactNode; reporting: ReactNode;
 }): LessonBlock[] {
   const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  //  These sections draw their own body, not LessonStepView: "Used in" is added here (C1032).
+  const used = (n: number): Piece[] => {
+    const d = WHAT_IS_ENTROPY_STEPS.find((s) => s.n === n)!.defines;
+    return d ? [bench(<UsedIn ids={d.map((c) => c.id)} />)] : [];
+  };
   return [
     //  The figure stands before its own text: its top is on the first screen.
-    { id: "balance", title: titleOf(1), pieces: [bench(parts.figure), bench(parts.balance)] },
-    { id: "definition", title: titleOf(2), pieces: [bench(parts.definition)] },
-    { id: "ideal-mixture", title: titleOf(3), pieces: [bench(parts.mixture)] },
-    { id: "mixing", title: titleOf(4), pieces: [bench(parts.mixing)] },
-    { id: "residual", title: titleOf(5), pieces: [bench(parts.residual)] },
-    { id: "machines", title: titleOf(6), pieces: [bench(parts.machines)] },
-    { id: "reporting", title: titleOf(7), pieces: [bench(parts.reporting)] },
+    { id: "balance", title: titleOf(1), pieces: [bench(parts.figure), bench(parts.balance), ...used(1)] },
+    { id: "definition", title: titleOf(2), pieces: [bench(parts.definition), ...used(2)] },
+    { id: "ideal-mixture", title: titleOf(3), pieces: [bench(parts.mixture), ...used(3)] },
+    { id: "mixing", title: titleOf(4), pieces: [bench(parts.mixing), ...used(4)] },
+    { id: "residual", title: titleOf(5), pieces: [bench(parts.residual), ...used(5)] },
+    { id: "machines", title: titleOf(6), pieces: [bench(parts.machines), ...used(6)] },
+    { id: "reporting", title: titleOf(7), pieces: [bench(parts.reporting), ...used(7)] },
   ];
 }
 
