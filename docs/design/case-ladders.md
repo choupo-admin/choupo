@@ -6,7 +6,7 @@ student climbs: one difficulty added per step, the same chemical system where
 possible.  This file changes nothing: no tier, path or case.  The tiers are
 applied from it by the other session.
 
-A star marks a case placed by its name and not yet opened.  Chapters read: 60 of 156 (2026-12-23).
+A star marks a case placed by its name and not yet opened.  Chapters read: 70 of 156 (2026-12-23).
 
 | family | step | case path | what it adds |
 |---|---|---|---|
@@ -139,3 +139,23 @@ A star marks a case placed by its name and not yet opened.  Chapters read: 60 of
 | runaway safety | 1 (canonical) * | tutorials/batch/reactor/batch26_cooling_failure | cooling failure, whole charge |
 | runaway safety | 2 * | tutorials/batch/reactor/batch27_semibatch_dosing | dosing and accumulation |
 | runaway safety | 3 * | tutorials/batch/reactor/batch28_dosing_vessel_limit | bounded dosing vessel |
+| electrolyte activity | 5 | tutorials/props/electrolyte/bromley_kcl_temperature_anchor | temperature, one salt from 40 to 80 °C |
+| electrolyte activity | 6 | tutorials/props/electrolyte/ksp_temperature | solids, solubility products with temperature |
+| salt mixtures | gap | none | mixing parameters fitted under data/curation/mixing (K-Na-Cl, NH4-Na-Cl); no case under tutorials/ |
+| reverse osmosis, ion basis | 1 (canonical) | tutorials/steady/membranes/membrane30_ro_ion_basis_pitzer | six ions through the water activity |
+| reverse osmosis, ion basis | 2 * | tutorials/steady/membranes/membrane30_ro_ion_basis_bromley | the other model, one word changed |
+| sour water | 1 * | tutorials/props/electrolyte/edwards02_table7_vle | ammonia, carbon dioxide and water |
+| sour water | 2 * | tutorials/props/electrolyte/edwards03_table8_vle | ammonia, hydrogen sulfide and water |
+| sour water | 3 (canonical) | tutorials/steady/distillation/stripper01_sour_water | reactive column |
+| sour water | 4 | tutorials/steady/distillation/stripper02_sour_water_h2s | hydrogen sulfide added |
+| exergy | 1 (canonical) | tutorials/props/molecular/exergy01_air_dead_state | physical exergy of air |
+| exergy | 2 * | tutorials/steady/rotating/compressor01_air | exergy destroyed in a machine |
+| transport coefficients | 1 (canonical) | tutorials/props/transport/headNumbers01_water_nitrogen_20C | viscosity, conductivity and diffusivity side by side |
+| friction | 1 (canonical) | tutorials/props/hydraulics/moody01_friction_correlations | friction correlations |
+| friction | 2 | tutorials/props/hydraulics/moody02_correlation_sweeps | sweeps, Nusselt number added |
+| fast and slow | 1 (canonical) | tutorials/unsteady/unsteady07_fast_tank_full | two tanks, both integrated |
+| fast and slow | 2 | tutorials/unsteady/unsteady08_fast_tank_reduced | the small tank as a relation |
+| fast and slow | 3 | tutorials/batch/reactor/batch30_fast_equilibrium_full | fast equilibrium |
+| fast and slow | 4 | tutorials/batch/reactor/batch31_fast_equilibrium_reduced | its reduced law |
+| fast and slow | 5 | tutorials/batch/reactor/batch32_fast_intermediate_full | reactive intermediate |
+| fast and slow | 6 | tutorials/batch/reactor/batch33_fast_intermediate_reduced | its reduced law |
