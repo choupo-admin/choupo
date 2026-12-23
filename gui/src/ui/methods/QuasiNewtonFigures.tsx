@@ -173,7 +173,7 @@ export function SecantChord(): JSX.Element {
       <circle cx={F.px(x1)} cy={F.py(df(x1))} r={4} fill={TEXT} />
       <circle cx={F.px(x2)} cy={F.py(df(x2))} r={4} fill={TEXT} />
       <circle cx={F.px(row.next)} cy={F.py(0)} r={4.5} fill="none" stroke={BLUE} strokeWidth={2} />
-      <T x={F.px(row.next)} y={F.py(0) + 18} anchor="middle" size={11} color={BLUE}>x = {f2(row.next, 3)}</T>
+      <T x={F.px(row.next) + 7} y={F.py(0) + 18} size={11} color={BLUE}>x = {f2(row.next, 3)}</T>
       <T x={F.px(x1) - 8} y={F.py(df(x1)) - 8} anchor="end" size={11}>slope {f2(df(x1), 0)} at x = {f2(x1, 0)}</T>
       <T x={F.px(x2) - 8} y={F.py(df(x2)) - 8} anchor="end" size={11}>slope {f2(df(x2), 0)} at x = {f2(x2, 0)}</T>
       <T x={410} y={52} size={12} weight={700} color={BLUE}>chord: B = ({f2(df(x2), 0)} − {f2(df(x1), 0)}) / ({f2(x2, 0)} − {f2(x1, 0)}) = {f2(B, 0)}</T>
@@ -232,8 +232,8 @@ export function SecantCondition(): JSX.Element {
 
 /** A curvature matrix drawn as its shape: the contour z'Mz = 1 (an ellipse, or two lines where one
  *  direction has no curvature), over the true bowl (dotted). */
-function Bowl({ cx, cy, half, M, color, dash, truth, c = 1 }: {
-  cx: number; cy: number; half: number; M: Mat; color: string; dash?: string; truth?: Mat; c?: number;
+function Bowl({ cx, cy, half, M, color, dash, truth, c = 1, reach = 1.4 }: {
+  cx: number; cy: number; half: number; M: Mat; color: string; dash?: string; truth?: Mat; c?: number; reach?: number;
 }): JSX.Element {
   const k = half / 1.15;                         // data unit -> px
   const sh = shapeOf(M);
@@ -247,8 +247,8 @@ function Bowl({ cx, cy, half, M, color, dash, truth, c = 1 }: {
     shape = (
       <g>
         {[-1, 1].map((sg) => (
-          <line key={sg} x1={cx + k * (sg * off * v[0]! - 1.4 * d[0]!)} y1={cy - k * (sg * off * v[1]! - 1.4 * d[1]!)}
-            x2={cx + k * (sg * off * v[0]! + 1.4 * d[0]!)} y2={cy - k * (sg * off * v[1]! + 1.4 * d[1]!)} stroke={color} strokeWidth={2.2} strokeDasharray={dash} />
+          <line key={sg} x1={cx + k * (sg * off * v[0]! - reach * d[0]!)} y1={cy - k * (sg * off * v[1]! - reach * d[1]!)}
+            x2={cx + k * (sg * off * v[0]! + reach * d[0]!)} y2={cy - k * (sg * off * v[1]! + reach * d[1]!)} stroke={color} strokeWidth={2.2} strokeDasharray={dash} />
         ))}
       </g>
     );
@@ -280,13 +280,13 @@ export function UpdateAnatomy(): JSX.Element {
       <T x={xs[1]! - 90} y={18} size={12} weight={700}>forget what B said along s</T>
       <T x={xs[2]! - 90} y={18} size={12} weight={700}>write in what the step measured</T>
       <Bowl cx={xs[0]!} cy={cy} half={half} M={B0} color={BLUE} truth={A_EXAMPLE} />
-      <Bowl cx={xs[1]!} cy={cy} half={half} M={mid} color={BLUE} truth={A_EXAMPLE} />
+      <Bowl cx={xs[1]!} cy={cy} half={half} M={mid} reach={1.1} color={BLUE} truth={A_EXAMPLE} />
       <Bowl cx={xs[2]!} cy={cy} half={half} M={st.Bnext} color={BLUE} truth={A_EXAMPLE} />
       {xs.map((x, i) => <Arrow key={i} x1={x - 0.7 * 55 * sd[0]!} y1={cy + 0.7 * 55 * sd[1]!} x2={x + 0.7 * 55 * sd[0]!} y2={cy - 0.7 * 55 * sd[1]!} color={ORANGE} width={1.4} dash="4 3" />)}
       <T x={xs[0]! + 28} y={cy - 36} size={11} color={ORANGE}>s</T>
       <T x={xs[0]!} y={206} size={11} anchor="middle">a round bowl: no knowledge</T>
       <T x={xs[1]!} y={206} size={11} anchor="middle">two lines along s: no curvature left along s</T>
-      <T x={xs[2]!} y={206} size={11} anchor="middle">the added: nearer the true bowl</T>
+      <T x={xs[2]!} y={206} size={11} anchor="middle">after the update: nearer the true bowl</T>
       <T x={20} y={232} size={11} color={DIM}>solid: the matrix B drawn as the contour z'Bz = 1; dotted: the true bowl A; dashed arrow: the step s of the worked example.</T>
     </Svg>
   );
@@ -336,7 +336,7 @@ export function PathsOnContours({ fn, runs, w = 640, h = 420, caption }: { fn: F
   const ticksX = [-1, 0, 1].filter((t) => t > fn.box[0] && t < fn.box[1]);
   const ticksY = [0, 1].filter((t) => t > fn.box[2] && t < fn.box[3]);
   return (
-    <Svg id="paths-on-contours" label={`Paths of DFP and BFGS on ${fn.label}, from (${fn.start[0]}, ${fn.start[1]}); contours of the function in grey.`} w={w} h={h}>
+    <Svg id="paths-on-contours" label={`Paths of DFP and BFGS on ${fn.label}, from (${fn.start[0]}, ${fn.start[1]}); contours of the function in grey.`} w={w} h={caption ? h + 16 : h}>
       <rect x={40} y={12} width={w - 60} height={h - 56} fill="none" stroke={GRID} />
       {lines.map((segs, i) => (
         <g key={i} stroke={GRID} strokeWidth={1}>
@@ -357,16 +357,16 @@ export function PathsOnContours({ fn, runs, w = 640, h = 420, caption }: { fn: F
         );
       })}
       <circle cx={F.px(fn.start[0]!)} cy={F.py(fn.start[1]!)} r={6} fill="none" stroke={TEXT} strokeWidth={1.6} />
-      <T x={F.px(fn.start[0]!) + 9} y={F.py(fn.start[1]!) - 6} size={11}>start</T>
+      <T x={F.px(fn.start[0]!)} y={F.py(fn.start[1]!) + 20} size={11} anchor="middle">start</T>
       <path d={`M${F.px(fn.xStar[0]!) - 6},${F.py(fn.xStar[1]!)} h12 M${F.px(fn.xStar[0]!)},${F.py(fn.xStar[1]!) - 6} v12`} stroke={TEXT} strokeWidth={2} />
       <T x={F.px(fn.xStar[0]!) + 9} y={F.py(fn.xStar[1]!) + 14} size={11}>minimum</T>
-      <g transform={`translate(${w - 200},${h - 40})`}>
+      <g transform={`translate(${w - 200},${h - 10})`}>
         <line x1={0} y1={0} x2={26} y2={0} stroke={ORANGE} strokeWidth={2} strokeDasharray="6 4" /><rect x={9} y={-2.6} width={5.2} height={5.2} fill={ORANGE} />
         <T x={32} y={4} size={11}>DFP</T>
         <line x1={80} y1={0} x2={106} y2={0} stroke={BLUE} strokeWidth={2} /><circle cx={93} cy={0} r={2.6} fill={BLUE} />
         <T x={112} y={4} size={11}>BFGS</T>
       </g>
-      {caption && <T x={40} y={h - 8} size={11} color={DIM}>{caption}</T>}
+      {caption && <T x={40} y={h + 10} size={11} color={DIM}>{caption}</T>}
     </Svg>
   );
 }
@@ -378,20 +378,31 @@ export function PathsOnContours({ fn, runs, w = 640, h = 420, caption }: { fn: F
 export function ConstraintsDecide(): JSX.Element {
   const W = 700, H = 260;
   const F = frame(40, 14, 330, 200, [0, 10, 0, 10]);
-  const bowl = (r: number): string => polyline(Array.from({ length: 73 }, (_, i) => { const t = (2 * Math.PI * i) / 72; return [F.px(7.5 + r * 1.3 * Math.cos(t)), F.py(7.2 + r * 0.8 * Math.sin(t))] as [number, number]; }));
+  //  The free minimum lies beyond BOTH constraints, so that both push back at the corner: minus the slope of
+  //  the bowl there is 1.38 times the normal of the limit plus 0.18 times the normal of the bound, both positive.
+  const BOUND = 5, limitAt = (x: number): number => 3.2 + 0.4 * x;
+  const corner: [number, number] = [BOUND, limitAt(BOUND)];
+  const free: [number, number] = [1.8, 7.4];
+  const through = Math.hypot((corner[0] - free[0]) / 1.3, (corner[1] - free[1]) / 0.8);   // the contour of the corner
+  const bowl = (r: number): string => polyline(Array.from({ length: 73 }, (_, i) => { const t = (2 * Math.PI * i) / 72; return [F.px(free[0] + r * 1.3 * Math.cos(t)), F.py(free[1] + r * 0.8 * Math.sin(t))] as [number, number]; }));
   return (
     <Svg id="constraints-decide" label="A sketch: a bowl whose free minimum lies outside the allowed region. A bound and a limit cross at the optimum, which they alone fix, whatever curvature the method has learnt." w={W} h={H}>
       <rect x={40} y={14} width={330} height={200} fill="none" stroke={GRID} />
-      {[0.8, 1.7, 2.6, 3.5].map((r) => <polyline key={r} points={bowl(r)} fill="none" stroke={GRID} strokeWidth={1.2} />)}
-      <circle cx={F.px(7.5)} cy={F.py(7.2)} r={3} fill={TEXT} />
-      <T x={F.px(7.5)} y={F.py(7.2) + 14} anchor="middle" size={10} color={DIM}>free minimum</T>
-      {/* the allowed region: right of the bound x >= 2.4 and under the limit curve */}
-      <line x1={F.px(2.4)} y1={F.py(0)} x2={F.px(2.4)} y2={F.py(10)} stroke={TEAL} strokeWidth={2.4} />
-      <polyline points={polyline(Array.from({ length: 41 }, (_, i) => { const x = (10 * i) / 40; return [F.px(x), F.py(3.2 + 0.4 * x)] as [number, number]; }))} fill="none" stroke={RED} strokeWidth={2.4} strokeDasharray="7 4" />
-      <circle cx={F.px(2.4)} cy={F.py(3.2 + 0.96)} r={5.5} fill={TEXT} />
-      <T x={F.px(2.4) + 9} y={F.py(4.16) + 16} size={11} weight={700}>the optimum</T>
-      <T x={F.px(2.4) + 6} y={F.py(9.5)} size={11} color={TEAL}>bound</T>
-      <T x={F.px(5.2)} y={F.py(3.2 + 0.4 * 5.2) + 16} size={11} anchor="middle" color={RED}>limit</T>
+      <clipPath id="constraints-decide-box"><rect x={40} y={14} width={330} height={200} /></clipPath>
+      <polygon points={polyline([[F.px(BOUND), F.py(0)], [F.px(BOUND), F.py(corner[1])], [F.px(10), F.py(limitAt(10))], [F.px(10), F.py(0)]])} fill={FOG} opacity={0.35} />
+      <g clipPath="url(#constraints-decide-box)">
+        {[0.3, 0.6, 1, 1.4].map((q) => <polyline key={q} points={bowl(q * through)} fill="none" stroke={GRID} strokeWidth={1.2} />)}
+      </g>
+      <T x={F.px(7.6)} y={F.py(1.6)} anchor="middle" size={10} color={DIM}>allowed region</T>
+      <circle cx={F.px(free[0])} cy={F.py(free[1])} r={3} fill={TEXT} />
+      <T x={F.px(free[0])} y={F.py(free[1]) + 14} anchor="middle" size={10} color={DIM}>free minimum</T>
+      {/* the allowed region: right of the bound and under the limit line */}
+      <line x1={F.px(BOUND)} y1={F.py(0)} x2={F.px(BOUND)} y2={F.py(10)} stroke={TEAL} strokeWidth={2.4} />
+      <polyline points={polyline(Array.from({ length: 41 }, (_, i) => { const x = (10 * i) / 40; return [F.px(x), F.py(limitAt(x))] as [number, number]; }))} fill="none" stroke={RED} strokeWidth={2.4} strokeDasharray="7 4" />
+      <circle cx={F.px(corner[0])} cy={F.py(corner[1])} r={5.5} fill={TEXT} />
+      <T x={F.px(corner[0]) + 9} y={F.py(corner[1]) + 18} size={11} weight={700}>the optimum</T>
+      <T x={F.px(BOUND) + 6} y={F.py(9.3)} size={11} color={TEAL}>bound</T>
+      <T x={F.px(8.6)} y={F.py(limitAt(8.6)) - 8} size={11} anchor="middle" color={RED}>limit</T>
       <T x={40} y={232} size={11}>Two active constraints fix both variables: the corner is the answer.</T>
       <T x={40} y={248} size={11} color={DIM}>Sketch of the idea; it is not the contour plot of any shipped case.</T>
       <T x={400} y={50} size={12} weight={700}>What the learnt curvature does here</T>
@@ -421,7 +432,7 @@ export function IterationLoop(): JSX.Element {
   ];
   const mid = (b: { x: number; y: number; w: number }): [number, number] => [b.x + b.w / 2, b.y + 28];
   return (
-    <Svg id="iteration-loop" label="One iteration of the engine's SQP as a loop: measure the slopes, solve the quadratic problem with B, choose the step length, measure s and y, damp or skip and update B, test for the end. Numbers tag the devices of the last section." w={W} h={H}>
+    <Svg id="iteration-loop" label="One iteration of the engine's SQP as a loop: measure the slopes, solve the quadratic problem with B, choose the step length, measure s and y, damp or skip and update B, test for the end. Numbers tag the devices listed below the figure." w={W} h={H}>
       {boxes.map((b, i) => (
         <g key={i}>
           <rect x={b.x} y={b.y} width={b.w} height={56} rx={6} fill="none" stroke={TEXT} strokeWidth={1.4} />
@@ -444,7 +455,7 @@ export function IterationLoop(): JSX.Element {
       <T x={124} y={112} size={10} color={DIM}>no: back to the first box</T>
       <T x={56} y={204} size={10} color={DIM}>yes: the run ends</T>
       <T x={20} y={250} size={12} weight={700}>The first iteration starts from B = I (device 3) and every box can hide something.</T>
-      <T x={20} y={270} size={11} color={DIM}>Numbers refer to the devices listed in the last section; the loop is the engine's own (src/solver/SQP.cpp).</T>
+      <T x={20} y={270} size={11} color={DIM}>Numbers refer to the devices listed below; the loop is the engine's own (src/solver/SQP.cpp).</T>
       <T x={20} y={290} size={11} color={DIM}>The stopping test (8) never looks at B: it reads the measured slopes.</T>
     </Svg>
   );

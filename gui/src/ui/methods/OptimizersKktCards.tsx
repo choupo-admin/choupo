@@ -122,9 +122,9 @@ export function KktStationarityCard(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
-      <Slot id="S-K29" title="Slot S-K29: stationarity component by component">
-        The objective gradient, the gradient of each active row and the multiplier of the active bound, in the units of the case, stand here once the engine prints them
-        (Choupo does not print these parts yet).  The residual of each component is then the sum of the parts, and it is held equal to the printed norm.
+      <Slot id="S-K29" title="What is needed to add the balance up">
+        The objective gradient, the gradient of each active row and the multiplier of the active bound, in the units of the case.
+        The engine does not print these parts, so the sum is not shown; the largest component of that sum in magnitude is the printed norm.
       </Slot>
     </Frame>
   );

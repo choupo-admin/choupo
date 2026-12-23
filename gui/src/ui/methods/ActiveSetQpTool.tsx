@@ -69,7 +69,7 @@ const VW = 420, VH = 360;
 const PAD = 40;
 
 const fmt = (v: number, d = 4): string =>
-  Number.isFinite(v) ? v.toFixed(d) : "-";
+  Number.isFinite(v) ? v.toFixed(d).replace(/^-(0\.?0*)$/, "$1") : "-";
 
 // ---- Knobs ------------------------------------------------------------------
 
@@ -194,20 +194,22 @@ function QpPlot({ qp, path, active, answer }: {
 
 // ---- Tables shared by the figure and the examples ----------------------------
 
-function actionWords(s: QpTrace["steps"][number]): string {
+function actionWords(s: QpTrace["steps"][number], name: (k: number) => string): string {
+  const row = s.row === null || s.row === undefined ? "a row" : name(s.row);
   switch (s.action) {
-    case "add": return `row ${s.row} added: the step ran into it`;
-    case "drop": return `row ${s.row} released: its multiplier is negative`;
+    case "add": return `${row} added: the step ran into it`;
+    case "drop": return `${row} released: its multiplier is negative`;
     case "optimal": return "optimal: step zero, every multiplier non-negative";
     case "step": return "full step, no row blocks";
     case "licq": return "recovery: the working-set rows are linearly dependent";
-    case "admit": return `row ${s.row} admitted: violated at the current point`;
-    case "infeasible": return `infeasible: row ${s.row} still violated, not certified`;
+    case "admit": return `${row} admitted: violated at the current point`;
+    case "infeasible": return `infeasible: ${row} still violated, not certified`;
     default: return "working-set cap reached: the engine stops with an error";
   }
 }
 
-function TraceTable({ trace }: { trace: QpTrace }): JSX.Element {
+function TraceTable({ trace, labels }: { trace: QpTrace; labels: readonly string[] }): JSX.Element {
+  const name = (k: number): string => labels[k] ?? `row ${k}`;
   return (
     <Box style={{ width: "100%", overflowX: "auto" }}>
       <Table striped withTableBorder fz="xs" miw={560}>
@@ -226,7 +228,7 @@ function TraceTable({ trace }: { trace: QpTrace }): JSX.Element {
             <Table.Tr key={s.it}>
               <Table.Td ff="monospace">{s.it}</Table.Td>
               <Table.Td ff="monospace">
-                {s.working.length > 0 ? s.working.map((k) => `row ${k}`).join(", ") : "empty"}
+                {s.working.length > 0 ? s.working.map(name).join(", ") : "empty"}
               </Table.Td>
               <Table.Td ff="monospace">
                 {s.p.length > 0 ? `(${fmt(s.p[0] ?? 0, 3)}, ${fmt(s.p[1] ?? 0, 3)})` : "-"}
@@ -235,7 +237,7 @@ function TraceTable({ trace }: { trace: QpTrace }): JSX.Element {
               <Table.Td ff="monospace">
                 {s.lambda.length > 0 ? s.lambda.map((l) => fmt(l, 3)).join(", ") : "-"}
               </Table.Td>
-              <Table.Td>{actionWords(s)}</Table.Td>
+              <Table.Td>{actionWords(s, name)}</Table.Td>
             </Table.Tr>
           ))}
         </Table.Tbody>
@@ -333,9 +335,9 @@ export function ReleaseExample(): JSX.Element {
       <Text size="sm">
         With both bounds in the working set at the origin, the step is zero and the multipliers are
         ({first.lambda.map((l) => fmt(l, 3)).join(", ")}), both negative: the objective decreases when the
-        point leaves either bound. The most negative one, row {first.row}, is released; the iterations that follow:
+        point leaves either bound. The most negative one, of the row {LABELS[first.row ?? 0]}, is released; the iterations that follow:
       </Text>
-      <TraceTable trace={WARM} />
+      <TraceTable trace={WARM} labels={LABELS} />
       <OriginMark of="page" note="the transcription of the engine's active-set loop, started with both bounds in the working set, as the SQP driver warm-starts it" />
     </>
   );
@@ -434,7 +436,7 @@ export function ActiveSetQpTool(): JSX.Element {
           <PanelNote>
             The warm start is how the SQP driver calls the solver: the active set of the previous
             iteration is the guess for the next. At the origin both bounds are tight and both
-            multipliers are negative, so the rows are released one at a time (section 4).
+            multipliers are negative, so the rows are released one at a time (Example 3).
           </PanelNote>
           <PanelNote>
             B is the identity in every problem drawn here, so the contours are circles; a general
@@ -448,17 +450,17 @@ export function ActiveSetQpTool(): JSX.Element {
             <Badge variant="light" color={trace.converged ? "teal" : "red"}>
               {trace.converged ? trace.reason : "did not settle"}
             </Badge>
-            <Badge variant="outline">
+            <Badge variant="outline" tt="none">
               answer ({fmt(trace.d[0] ?? 0, 4)}, {fmt(trace.d[1] ?? 0, 4)})
             </Badge>
-            <Badge variant="outline">f = {fmt(objective(qp, trace.d), 4)}</Badge>
-            <Badge variant="outline">
+            <Badge variant="outline" tt="none">f = {fmt(objective(qp, trace.d), 4)}</Badge>
+            <Badge variant="outline" tt="none">
               active: {trace.active
                 .map((a, k) => (a ? qp.ineqLabels?.[k] ?? `row ${k}` : null))
                 .filter(Boolean).join(", ") || "none"}
             </Badge>
           </Group>
-          <TraceTable trace={trace} />
+          <TraceTable trace={trace} labels={qp.ineqLabels ?? []} />
           <Box>
             <Text size="xs" c="dimmed" fw={700} mb={4}>constraint values at the answer</Text>
             {qp.Aineq.map((a, k) => {
@@ -504,8 +506,8 @@ export function ActiveSetQpTool(): JSX.Element {
           {rec ? (
             <>
               <Group gap="xs" wrap="wrap">
-                <Badge variant="light">method {rec.method}</Badge>
-                <Badge variant="outline">
+                <Badge variant="light" tt="none">method {rec.method === "weightedLeastSquares" ? "weighted least squares" : rec.method}</Badge>
+                <Badge variant="outline" tt="none">
                   <Tex mode="inline" src={String.raw`\sum \left(\frac{x-m}{\sigma}\right)^2`} /> = {fmt(rec.objective, 4)}
                 </Badge>
                 <Badge variant="outline">
@@ -515,15 +517,15 @@ export function ActiveSetQpTool(): JSX.Element {
                   charge imbalance {fmt(rec.imbalanceBeforePct, 4)} % to {fmt(rec.imbalanceAfterPct, 4)} %
                 </Badge>
                 {rec.maxCorrectionSigma !== null && (
-                  <Badge variant="outline">limit {rec.maxCorrectionSigma} σ</Badge>
+                  <Badge variant="outline" tt="none">limit {rec.maxCorrectionSigma} σ</Badge>
                 )}
               </Group>
               <Box style={{ width: "100%", overflowX: "auto" }}>
                 <Table striped withTableBorder fz="xs" miw={600}>
                   <Table.Thead>
                     <Table.Tr>
-                      <Table.Th>measurement</Table.Th><Table.Th>reported</Table.Th>
-                      <Table.Th>reconciled</Table.Th><Table.Th>σ declared</Table.Th>
+                      <Table.Th>measurement</Table.Th><Table.Th>reported [kmol/h]</Table.Th>
+                      <Table.Th>reconciled [kmol/h]</Table.Th><Table.Th>σ declared</Table.Th>
                       <Table.Th>correction</Table.Th><Table.Th>parts, by law</Table.Th>
                     </Table.Tr>
                   </Table.Thead>
@@ -533,7 +535,7 @@ export function ActiveSetQpTool(): JSX.Element {
                         <Table.Td ff="monospace">{r.label}</Table.Td>
                         <Table.Td ff="monospace">{r.reported.toExponential(4)}</Table.Td>
                         <Table.Td ff="monospace">{r.adjusted.toExponential(4)}</Table.Td>
-                        <Table.Td ff="monospace">{r.sigmaPct} %</Table.Td>
+                        <Table.Td ff="monospace">{Number.isFinite(r.sigmaPct) ? `${r.sigmaPct} %` : "-"}</Table.Td>
                         <Table.Td ff="monospace">
                           {r.correctionSigma >= 0 ? "+" : ""}{fmt(r.correctionSigma, 4)} σ
                           {r.atBound ? " (at its bound)" : ""}

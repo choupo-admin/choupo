@@ -168,7 +168,7 @@ describe("the tricks and the page", () => {
     for (const t of TRICKS) {
       for (const k of ["plain", "why", "hides", "log"] as const) expect(t[k].length, `${t.name} ${k}`).toBeGreaterThan(20);
       for (const c of t.cites) expect(CITATIONS.find((x) => x.id === c), `${t.name}: ${c}`).toBeTruthy();
-      expect(t.log.includes("\"") || /no log line today/.test(t.log), `${t.name} names a line or says none`).toBe(true);
+      expect(t.log.includes("\"") || /no log line/.test(t.log), `${t.name} names a line or says none`).toBe(true);
     }
     expect(new Set(TRICKS.map((t) => t.group))).toEqual(new Set(["parallel", "search", "relaxation"]));
   });

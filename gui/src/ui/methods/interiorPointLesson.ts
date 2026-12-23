@@ -178,7 +178,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
     title: "Barrier problem and central path",
     body: "The problem is: minimise f(x) subject to c(x) = 0 and to bounds, each bound written as a slack "
       + "\\(s_i = g_i(x) \\ge 0\\).  The barrier problem replaces the inequalities by a logarithmic term that tends to "
-      + "infinity at the bound, so that a minimiser of the cushioned objective \\(\\varphi_{\\mu}\\) lies strictly "
+      + "infinity at the bound, so that a minimiser of the barrier objective \\(\\varphi_{\\mu}\\) lies strictly "
       + "inside.  Stationarity of \\(\\varphi_{\\mu}\\) defines the multiplier \\(z_i = \\mu / s_i\\) of each bound, "
       + "and the whole family of barrier minimisers, one for each \\(\\mu > 0\\), is the central path.  The relation "
       + "\\(s_i z_i = \\mu\\) is the perturbed complementarity of the original problem, which at \\(\\mu = 0\\) is "
@@ -202,10 +202,10 @@ export const IPM_STEPS: readonly LessonStep[] = [
       { sym: "\\sum", means: "sum over the bounds" },
       { sym: "\\ln", means: "the natural logarithm: it tends to minus infinity as its argument tends to zero, so the term tends to plus infinity at the bound" },
       { sym: "s_i", means: "the slack of bound i, its distance from the bound: \\(g_i(x)\\), kept positive", unit: "same unit as x" },
-      { sym: "g_i", means: "the function whose positivity is bound i (for the bound x1 \\ge 2, \\(g = x_1 - 2\\))" },
+      { sym: "g_i", means: "the function whose positivity is bound i (for the bound \\(x_1 \\ge 2\\), \\(g = x_1 - 2\\))" },
     ],
     derivation: [
-      { step: "Stationarity of the barrier objective in x, for a problem with only the bounds g_i(x) \\ge 0", eq: String.raw`\nabla f(x) - \mu \sum_{i} \frac{1}{s_i}\,\nabla g_i(x) = 0` },
+      { step: "Stationarity of the barrier objective in x, for a problem with only the bounds \\(g_i(x) \\ge 0\\)", eq: String.raw`\nabla f(x) - \mu \sum_{i} \frac{1}{s_i}\,\nabla g_i(x) = 0` },
       { step: "Defining the multiplier of bound i as \\(z_i = \\mu / s_i\\) turns it into the stationarity condition of the Lagrangian, and gives the perturbed complementarity", eq: String.raw`\nabla f(x) - \sum_{i} z_i\,\nabla g_i(x) = 0, \qquad s_i\, z_i = \mu` },
       { step: "On the HS21 line x2 = 0 the single bound has \\(\\nabla g = 1\\), \\(f' = 0.02\\,x_1\\), and \\(x_1 = 2 + s\\)", eq: String.raw`0.02\,(2 + s)\,s = \mu \;\Rightarrow\; s = \sqrt{1 + 50\mu} - 1` },
     ],
@@ -225,7 +225,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "\\(s\\) and a direction \\(d_s < 0\\) the longest admissible step is \\(\\alpha_{\\max} = \\tau\\,s / (-d_s)\\).",
     formula: String.raw`\mu_{j+1} = \max\left\{ \frac{\varepsilon_{\mathrm{tol}}}{10},\ \min\left\{ \kappa_{\mu}\,\mu_{j},\ \mu_{j}^{\theta_{\mu}} \right\} \right\}`,
     where: [
-      { sym: "\\mu_{j+1}", means: "the barrier parameter after the j-th reduction", unit: "-" },
+      { sym: "\\mu_{j+1}", means: "the barrier parameter after the j-th reduction", unit: "same unit as f" },
       { sym: "\\mu_{j}", means: "the barrier parameter of stage j", unit: "same unit as f" },
       { sym: "\\varepsilon_{\\mathrm{tol}}", means: "the overall tolerance of the run, 1e-8" },
       { sym: "\\kappa_{\\mu}", means: "the linear decrease factor, 0.2" },
@@ -346,13 +346,13 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "potentials are in the optimiser's scaled units, not in J/mol.",
     formula: String.raw`\pi_{e} = -\lambda_{e}`,
     where: [
-      { sym: "n_{i}", means: "the amount of species i", unit: "mol" },
+      { sym: "n_{i}", means: "the amount of species i", unit: "mol/s" },
       { sym: "\\mu_{i}", means: "the {@chemical-potential|chemical potential} of species i", unit: "J/mol" },
       { sym: "R", means: "the gas constant", unit: "J/(mol K)" },
       { sym: "T", means: "the temperature", unit: "K" },
       { sym: "a_{ei}", means: "the number of atoms of element e in species i", unit: "-" },
-      { sym: "b_{e}", means: "the amount of element e in the feed", unit: "mol" },
-      { sym: "\\pi_{e}", means: "the element potential of element e: the decrease of the scaled Gibbs energy per additional atom of e" },
+      { sym: "b_{e}", means: "the amount of element e in the feed", unit: "mol/s" },
+      { sym: "\\pi_{e}", means: "the element potential of element e: the change of the scaled Gibbs energy at the minimum per additional atom of e" },
       { sym: "\\lambda_{e}", means: "the multiplier of the atom balance of element e, in the optimiser's sign convention" },
       { sym: "e", means: "an element of the reactor: C, H or O in gibbs14" },
     ],
@@ -360,7 +360,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
       { step: "Minimise the scaled Gibbs energy under the element balances", eq: String.raw`\min_{n}\ \sum_{i} n_{i}\,\frac{\mu_{i}}{RT} \quad \text{s.t.}\quad \sum_{i} a_{ei}\, n_{i} = b_{e}` },
       { step: "Stationarity in \\(n_i\\), the multiplier \\(\\lambda_e\\) entering with the optimiser's sign", eq: String.raw`\frac{\mu_{i}}{RT} + \sum_{e}\lambda_{e}\, a_{ei} = 0 \;\Rightarrow\; \frac{\mu_{i}}{RT} = \sum_{e}\pi_{e}\, a_{ei}, \quad \pi_{e} = -\lambda_{e}` },
     ],
-    note: "In the engine: InteriorPointGibbs.cpp forms piIP = -lambda (the line marked THE BRIDGE) and the case's `interiorPoint { log ipLog.csv; }` writes the iteration table; Theory Guide section sec:gibbs-interior-point.",
+    note: "In the engine: InteriorPointGibbs.cpp forms piIP = -lambda (the line marked THE BRIDGE) and the case's `interiorPoint { log ipLog.csv; }` writes the iteration table; Theory Guide, 'The interior-point method: model interiorPoint'.",
   },
   {
     n: 7,
@@ -380,7 +380,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "recorded solves.",
     formula: String.raw`\frac{\partial}{\partial n_{i}} \sum_{k} n_{k}\ln\frac{n_{k}}{N} = \ln\frac{n_{i}}{N}`,
     where: [
-      { sym: "F", means: "the mixing part of the reduced Gibbs energy, the sum of n_k ln(n_k/N) over the species", unit: "mol" },
+      { sym: "F", means: "the mixing part of the reduced Gibbs energy, the sum of n_k ln(n_k/N) over the species", unit: "mol/s" },
       { sym: "n_{i}", means: "the amount of species i in the phase", unit: "mol/s" },
       { sym: "n_{k}", means: "the amount of species k in the phase", unit: "mol/s" },
       { sym: "N", means: "the total amount of the phase, \\(\\sum_k n_k\\)", unit: "mol/s" },
@@ -399,7 +399,7 @@ export const IPM_STEPS: readonly LessonStep[] = [
       + "97.5884089805; the engine ends at 97.5875096, which is lower, and the listed point lies strictly inside "
       + "every {@active-constraint|active constraint} by about two parts in ten million, so it is feasible but not the minimum of the "
       + "problem as stated.  A tabulated optimum is a claim about a problem as transcribed, and a method is held to the "
-      + "constraints and the tolerance of the problem as written; Theory Guide section sec:ip-hs-own-rules records "
+      + "constraints and the tolerance of the problem as written; the Theory Guide, 'What was measured: the Hock-Schittkowski set', records "
       + "how the transcription was checked line by line.  Example 7 sets the recorded value of the engine beside the "
       + "listed one, and beside the listed optima of HS21 and WB2000.",
     note: "In the engine: test/interior_point_hs.cpp compares with 97.5875096, the rule stated in its HS116 comment.",
@@ -413,7 +413,7 @@ export const IP_STEP_IDS: Readonly<Record<number, string>> = {
 
 export const IP_LIMITS: readonly LessonLimit[] = [
   { id: "recorded", title: "Recorded runs",
-    body: "The traces are recorded from native runs of a test program (which is not in the browser's bundle); the level curves, the distances to the wall, the corners of the filter and the maxima are arithmetic on those numbers, and are marked so." },
+    body: "The traces are recorded from native runs of a test program (which is not in the browser's bundle); the level curves, the distances to the bound, the corners of the filter and the maxima are arithmetic on those numbers, and are marked so." },
   { id: "rejected-trials", title: "Accepted trials only",
     body: "The trace holds the accepted trial of each iteration and the number of trials the line search needed (ls); rejected trials are absent from the record, so the filter figure shows the accepted sequence and the corners it left." },
   { id: "small-problems", title: "Test problems of two and three unknowns",

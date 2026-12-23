@@ -84,7 +84,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
       { sym: "\\lambda_j", means: "the multiplier of equality row j, of either sign" },
       { sym: "\\mu_i", means: "the multiplier of inequality row i, zero or positive" },
     ],
-    note: "Nocedal and Wright, section 18.1 for the conditions of a constrained problem; the five lines are printed at src/outerDriver/OptimizationDriver.cpp:2075-2091 and computed at src/solver/SQP.cpp:1251-1270.  The multiplier rows of the table are the rows the engine prints at :1849-1861.  The symbol mapping (λ, μ) is stated here once and held by the notation gate.",
+    note: "Nocedal and Wright, section 18.1 for the conditions of a constrained problem; the five lines are printed at src/outerDriver/OptimizationDriver.cpp:2075-2091 and computed at src/solver/SQP.cpp:1251-1270.  The multiplier rows of the table are the rows the engine prints at :1849-1861.  The symbol mapping (λ, μ) is stated here once.",
   },
   {
     n: 28,
@@ -119,7 +119,7 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
       + `The shipped optimum has a second force that the printed rows leave out.  The feed pressure stands at ${BOUND.value.toFixed(0)} Pa, the ${BOUND.bound === "min" ? "minimum" : "maximum"} of its declared box (read from the case's outerDict), `
       + "so a bound is active beside the calcite row.  The solver carries the bound's multiplier into the gradient of the Lagrangian and drops it from the multipliers it returns "
       + "(src/solver/SQP.cpp:1110-1112 and :1249-1256).  The {@residual|residual} printed is therefore the norm of a sum of three terms of which one multiplier is printed, "
-      + "and the page can state the balance but not add it up.  The box under the step names what is needed to add it up.",
+      + "and the page can state the balance but not add it up.  The box under the table names what is needed to add it up.",
     formula: String.raw`\left\lVert\,\nabla f + \sum_i \mu_i\,\nabla g_i + \sum_k \nu_k\,e_k\,\right\rVert_\infty \le \varepsilon_{\mathrm{stat}}`,
     where: [
       { sym: "\\nu_k", means: "the multiplier of the active bound on variable k, of the sign that keeps the variable inside its box" },
@@ -165,12 +165,12 @@ h_j(x) = 0,\qquad g_i(x) &\le 0\\
     n: 32,
     title: "What the certificate says, and what it leaves open",
     body: `A run that prints the five lines has found a first-order point: stationary, feasible, with multipliers of the right sign and complementary.  Three statements stay open.  `
-      + "First, the point is local: the conditions hold at every local minimum, at a saddle point and at a local maximum of a nonconvex problem alike, and a second point of the same problem may print its own certificate with another objective (the section on what the end of a run certifies, step 25).  "
+      + "First, the point is local: the conditions hold at every local minimum, at a saddle point and at a local maximum of a nonconvex problem alike, and a second point of the same problem may print its own certificate with another objective (the section on what the end of a run certifies).  "
       + `Second, the curvature is not read: the matrix the SQP stores is a damped quasi-Newton approximation kept positive definite by construction (src/solver/SQP.cpp:888-893 and :1623-1625), so it cannot witness that the point is a minimum.  `
       + `Third, a run that stopped carries no certificate.  The run at limit ${f4(STOPPED.limit)} ends with status ${STOPPED.status.toLowerCase()} after ${STOPPED.iterations} iterations; the engine prints "${T.sentences.noCertificate.text}" and its returned point is ${String(STOPPED.returnedPoint).toLowerCase()}.  `
       + "The table holds no objective for it: the line the engine prints as the best objective of such a run is the value at an iterate that may violate a constraint, and a reader takes it for a result.  "
       + "Problem 1 below closes the group on the numbers of the table.",
-    note: "OptimizationDriver.cpp:2096-2107 prints the notice that withholds the certificate; the second-order check (a finite-difference Hessian of the Lagrangian on the null space of the active gradients) is not made by Choupo yet.",
+    note: "OptimizationDriver.cpp:2096-2107 prints the notice that withholds the certificate; the second-order check (a finite-difference Hessian of the Lagrangian on the null space of the active gradients) is not made by the engine.",
   },
 ];
 
@@ -183,7 +183,7 @@ export const KKT_PROBLEM: { id: string; title: string; statement: string; soluti
     `Shipped multiplier: ${f5(SHIPPED.objective)} + ${f4(PRED5.dLimit)} x ${f4(multiplierOf("shipped", CALCITE).lambda)} = ${f5(PRED5.byShipped)}.  The run gives ${f5(PRED5.run)}, ${f5(Math.abs(PRED5.errShipped))} above.`,
     `Mean of the end multipliers: ${f5(SHIPPED.objective)} + ${f4(PRED5.dLimit)} x (${f4(multiplierOf("shipped", CALCITE).lambda)} + ${f4(multiplierOf("plus005", CALCITE).lambda)}) / 2 = ${f5(PRED5.byMean)}, ${f5(Math.abs(PRED5.errMean))} below the run.`,
     `The shipped multiplier is nearer, and neither is close, for one reason: the module count goes from ${SHIPPED.nMods.toFixed(3)} to ${convergedOf("plus005").nMods.toFixed(3)} and crosses the whole element ${P7.whole}.  There the constraint is flat (${sci(P7.level, 4)}) while the recovery rises, so the optimal value jumps by a gain between ${f5(P7.gainAtLastFlat)} and ${f5(P7.gainAtRising)}, which no multiplier carries.`,
-    `Both predictions miss by the size of that jump, ${f5(Math.abs(PRED5.errShipped))} to ${f5(Math.abs(PRED5.errMean))}; the step of step 30 stays on one piece and is predicted to ${sci(Math.abs(PRED.errMean), 1)}.`,
+    `The mean misses by ${f5(Math.abs(PRED5.errMean))}, about the size of the jump.  The shipped multiplier overstates the price along the step, and that error partly offsets the jump, so it misses by ${f5(Math.abs(PRED5.errShipped))} only; the step of ${f4(PRED.dLimit)} in the section on the multiplier as a price stays on one piece and is predicted to ${sci(Math.abs(PRED.errMean), 1)}.`,
   ],
 };
 
@@ -192,8 +192,8 @@ export const OPT_KKT_LIMITS: readonly LessonLimit[] = [
     body: "The five lines hold at a stationary point of any kind.  A run states a feasible point with its multipliers of the right sign and complementary; it never states that no better point exists, and it never reads the curvature." },
   { id: "kkt-one-case", title: "One case, recorded",
     body: `Every row of the group is a native run of a scratch copy of ${T.case}, or a plain run of the same copy at a fixed module count.  The reading of the plateau (a maximum over elements) is the page's, from those plain runs; the engine prints no sentence about it.` },
-  { id: "kkt-slot", title: "Stationarity component by component waits for the engine",
-    body: "Step 29 shows the balance and the residual's norm.  The objective gradient, each active row's gradient and the multiplier of an active bound are not printed by Choupo yet, so their sum is not shown in the step." },
+  { id: "kkt-slot", title: "The parts of the stationarity sum are not printed",
+    body: "The section on stationarity as a vector sum shows the balance and the residual's norm.  The objective gradient, each active row's gradient and the multiplier of an active bound are not printed by the engine, so their sum is not shown." },
   { id: "kkt-equality", title: "An equality's multiplier is per unit of the response",
     body: "An equality row enters the solver divided by its tolerance (OptimizationDriver.cpp:1548) and the multiplier is divided by that tolerance again before it is printed (OptimizationDriver.cpp:1922), so the printed value is per unit of the response, in the units of the inequalities' shadow prices.  This is a reading of the source; the shipped case of the group carries inequality rows only, so no run of the group shows it." },
 ];

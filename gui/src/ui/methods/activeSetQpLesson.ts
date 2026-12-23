@@ -132,7 +132,7 @@ export const QP_STEPS: readonly LessonStep[] = [
       + "wherever x is. A primal active-set method needs a start that is feasible for the inequalities, "
       + "and the origin need not be one. Before each solve the most violated inequality joins the working "
       + "set, so that the KKT solve drives it onto its bound as it does an equality; the table shows this "
-      + "as an admit step. Without this check the solver once certified the minimum of x^2/2 with x >= 1 "
+      + "as an admit step. Without this check the loop would certify the minimum of x^2/2 with x >= 1 "
       + "at x = 0.",
   },
   {
@@ -179,14 +179,14 @@ export const QP_STEPS: readonly LessonStep[] = [
       + "holding it, and the row with the most negative multiplier is released from the working set. "
       + "Equality multipliers have either sign and are never released.",
     derivation: [
-      { step: "At a zero step the stationarity of step 2 reads grad + the sum of the multipliers times their rows = 0.",
+      { step: "At a zero step the first block row of the KKT system reads grad + the sum of the multipliers times their rows = 0.",
         eq: String.raw`\mathrm{grad} + \sum_{i \in W} \lambda_i\, a_i = 0` },
       { step: "Let \\(s\\) be a direction that leaves the other working-set rows at their bounds and moves row "
           + "\\(k\\) into the interior: \\(a_i \\cdot s = 0\\) for \\(i \\ne k\\) and \\(a_k \\cdot s = -1\\). "
           + "The slope of the objective along \\(s\\) is then the multiplier of row \\(k\\).",
         eq: String.raw`\mathrm{grad} \cdot s = -\sum_{i \in W} \lambda_i\, a_i \cdot s = \lambda_k` },
       { step: "A negative \\(\\lambda_k\\) therefore lowers the objective when the constraint is left; "
-          + "if every inequality multiplier is non-negative, the conditions of step 1 hold.",
+          + "if every inequality multiplier is non-negative, the optimality conditions of the problem hold.",
         eq: String.raw`\text{all } \lambda_k \ge 0 \;\Rightarrow\; \text{optimal}; \qquad \lambda_k < 0 \;\Rightarrow\; \text{release row } k` },
     ],
     formula: String.raw`\begin{aligned}
@@ -231,7 +231,7 @@ p = 0 \ \text{ and some } \lambda_k < 0 \quad &\Rightarrow \quad \text{release t
     title: "Reconciliation of a laboratory analysis as a quadratic programme",
     body: "A laboratory water analysis lists calcium, chloride, alkalinity and total hardness, each from "
       + "its own instrument with its own uncertainty. The listed values do not balance on charge; in the "
-      + "case of this chapter the cations exceed the anions by 1.58 %, a charge-balance error of 0.78 % "
+      + "case of this chapter the cations exceed the anions by 1.57 %, a charge-balance error of 0.78 % "
       + "of their sum, and no solution carries a net charge. The measurements are moved by the least "
       + "amount, in units of their declared uncertainties, that satisfies the laws the case declares and "
       + "keeps every concentration non-negative. The objective is a weighted sum of squares, so a "
@@ -280,7 +280,7 @@ p = 0 \ \text{ and some } \lambda_k < 0 \quad &\Rightarrow \quad \text{release t
       { step: "Each law is written in the scaled variable and normalised to unit length: its coefficient "
           + "in row \\(r\\) is multiplied by \\(\\sigma_r\\) and the row is divided by the length of the result.",
         eq: String.raw`\tilde{C}_{kr} = \frac{C_{kr}\, \sigma_r}{\lVert C_{k\cdot}\, \sigma \rVert}` },
-      { step: "Stationarity of the Lagrangian, as in step 1, with the identity as Hessian and no linear term.",
+      { step: "Stationarity of the Lagrangian of the scaled problem, with the identity as Hessian and no linear term.",
         eq: String.raw`u + \tilde{C}' \lambda + A_\mathrm{in}' \mu = 0` },
       { step: "One row of it gives the decomposition.",
         eq: String.raw`u_r = -\sum_k \lambda_k\, \tilde{C}_{kr} + \mu_r` },
@@ -367,7 +367,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     correct: 1,
     feedback: "Equalities are always tight and enter one linear system. An inequality is tight or slack, "
       + "and the answer decides which; once the tight ones are known they act as equalities and the slack "
-      + "ones are ignored. The active-set method searches for that list (section 2).",
+      + "ones are ignored. The active-set method searches for that list.",
   },
   {
     id: "drop-sign", steps: [4],
@@ -381,7 +381,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     correct: 2,
     feedback: "A zero step shows that the point is optimal for the working set only. A negative multiplier "
       + "shows that the objective decreases when the point moves off that bound, so the row obstructs the "
-      + "minimum; the row with the most negative multiplier is released (section 4).",
+      + "minimum; the row with the most negative multiplier is released.",
   },
   {
     id: "blocking", steps: [3],
@@ -394,7 +394,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     ],
     correct: 2,
     feedback: "The fraction at which each row would be reached is computed, the smallest is taken, the "
-      + "point moves that far, and the row joins the working set (section 3).",
+      + "point moves that far, and the row joins the working set.",
   },
   {
     id: "multiplier-meaning", steps: [6, 7],
@@ -408,8 +408,8 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     correct: 3,
     feedback: "In scaled variables the stationarity condition makes the correction of each row a sum of "
       + "per-law parts, each a multiplier times a coefficient, and the parts add to the correction with no "
-      + "residue: an identity, not an attribution scheme (section 7). The multiplier is the price of the "
-      + "constraint (section 4).",
+      + "residue: an identity, not an attribution scheme. The multiplier is the price of the "
+      + "constraint.",
   },
   {
     id: "step-length", steps: [3],
@@ -418,7 +418,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     options: ["1", "1/3", "1/5", "1/2"],
     correct: 2,
     feedback: "The slope of the row along p is 1 + 2 * 2 = 5 and its value at x is -1, so alpha = "
-      + "-(-1)/5 = 0.2. The row joins the working set at (0.2, 0.4) (section 3).",
+      + "-(-1)/5 = 0.2. The row joins the working set at (0.2, 0.4).",
   },
   {
     id: "price-of-budget", steps: [1, 4],
@@ -427,7 +427,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     options: ["1.5", "0.25", "1.25", "0.75"],
     correct: 3,
     feedback: "With the budget row active, stationarity gives d = (1 - mu, 2 - mu) and the row gives "
-      + "3 - 2 mu = 1.5, so mu = 0.75 and d = (0.25, 1.25). Both bounds are slack (section 4).",
+      + "3 - 2 mu = 1.5, so mu = 0.75 and d = (0.25, 1.25). Both bounds are slack.",
   },
   {
     id: "no-binding", steps: [2, 5],
@@ -436,7 +436,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     options: ["0", "1", "2", "3"],
     correct: 0,
     feedback: "The unconstrained minimum (0.2, 0.3) satisfies every row, so the first step reaches it with "
-      + "no blocking row and the next iteration finds nothing to release (sections 2 and 5)."
+      + "no blocking row and the next iteration finds nothing to release."
   },
   {
     id: "normalised-row", steps: [7],
@@ -445,7 +445,7 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
     options: ["0.7071", "0.4000", "0.8321", "0.5547"],
     correct: 3,
     feedback: "The row multiplied by sigma is (2, -3), of length sqrt(13) = 3.606, so the normalised row "
-      + "is (0.5547, -0.8321) (section 7).",
+      + "is (0.5547, -0.8321).",
   },
   {
     id: "decomposition-sum", steps: [7],
@@ -453,6 +453,6 @@ export const QP_QUIZ: readonly QuizQuestion[] = [
       + "row whose bound is slack. What is the correction of that row in standard deviations?",
     options: ["0.32", "-1.12", "-0.32", "1.12"],
     correct: 2,
-    feedback: "u = -(1.2 * 0.6 + (-0.5) * 0.8) = -(0.72 - 0.40) = -0.32; the multiplier of a slack bound is zero (section 7).",
+    feedback: "u = -(1.2 * 0.6 + (-0.5) * 0.8) = -(0.72 - 0.40) = -0.32; the multiplier of a slack bound is zero.",
   },
 ];

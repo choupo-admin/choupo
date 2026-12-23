@@ -267,7 +267,8 @@ export const LA_STEPS: readonly LessonStep[] = [
     ],
     note: "In the engine: a pivot that is zero to working precision on the equilibrated matrix stops the "
       + "factorisation with a named error instead of dividing by it (src/solver/LU.cpp:99). For the lines "
-      + "above, δx = (−e/t, e/t) exactly; the amplification of this perturbation is 2/t, half of the bound κ.",
+      + "above, δx = (−e/t, e/t) exactly; "
+      + "the amplification of this perturbation is close to 2√2/t, about 0.7 of the bound κ, which is close to 4/t.",
   },
   {
     n: 5,
@@ -543,13 +544,13 @@ export const LA_QUIZ: readonly QuizQuestion[] = [
     options: [
       "About 1.2",
       "About 10",
-      "About 8.7",
+      "About 8.8",
       "About 67",
     ],
     correct: 2,
     feedback: "Factorisation: (200³ − 200)/3 = 2.67e6 operations. Reused: 2.67e6 + 10·2e2² = 3.07e6. "
-      + "Repeated: 10·2.67e6 = 2.67e7. The ratio is 2.67e7/3.07e6 = 8.7; it tends to 10 as the "
-      + "number of right-hand sides grows.",
+      + "Repeated: 10·(2.67e6 + 4e4) = 2.71e7. The ratio is 2.71e7/3.07e6 = 8.8; with more right-hand "
+      + "sides it tends to (n³/3 + n²)/n², about 68.",
     steps: [2],
   },
   {
@@ -687,7 +688,7 @@ export const LA_QUIZ: readonly QuizQuestion[] = [
     correct: 0,
     feedback: "The pretended bowl is a walking stick: it makes every step go down. Arrival is judged on the real "
       + "ground. The danger is that the true gradient is also zero on a saddle, so a final look at the true "
-      + "curvature is needed; Choupo's SQP does not make that check yet.",
+      + "curvature is needed; Choupo's SQP does not make that check.",
     steps: [6],
   },
 ];

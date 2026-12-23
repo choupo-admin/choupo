@@ -104,6 +104,8 @@ function Example({ n, title, children }: { n: number; title: string; children: R
 }
 
 const f = (v: number, d = 3): string => v.toFixed(d);
+/** The size of an error in one digit; an exact zero is written 0. */
+const err1 = (v: number): string => (v === 0 ? "0" : Math.abs(v).toExponential(1));
 
 /** The example table: rows of text cells. */
 function Rows({ head, rows }: { head: readonly string[]; rows: readonly (readonly string[])[] }): JSX.Element {
@@ -343,7 +345,7 @@ export function RelaxationTool(): JSX.Element {
         <OriginMark of="page" note="relaxationMath on a = 0.5" />
         <Text size="sm">
           w_opt = 1/(1 - {aa}) = <b>{f(wo, 2)}</b>, an over-relaxation.  The first relaxed pass leaves an
-          error of {Math.abs(r.u[1] as number).toExponential(1)}; direct substitution needs{" "}
+          error of {err1(r.u[1] as number)}; direct substitution needs{" "}
           {passesToReduce(aa, 1)} passes for six digits, and the largest factor the engine accepts, w = 1,
           is direct substitution.
         </Text>
@@ -372,7 +374,7 @@ export function RelaxationTool(): JSX.Element {
         <OriginMark of="page" note="relaxationMath newton, a = -1.5" />
         <Text size="sm">
           r(x) has slope a - 1 = {f(aa - 1, 2)}; the step -r/(a - 1) from an error of 1 leaves{" "}
-          {Math.abs(r.u[1] as number).toExponential(1)} after one pass, with no line search needed on a
+          {err1(r.u[1] as number)} after one pass, with no line search needed on a
           linear residual.
         </Text>
       </Example>);

@@ -42,7 +42,7 @@ const TEXT = "var(--mantine-color-text)";
 const INK = "var(--mantine-color-dimmed)";
 
 const recorded = (c: string): EngineRun => ({ mode: "recorded", case: "steady/optimisation/" + c, commit: MINLP_RECORD_COMMIT });
-const golden = (names: string): string => `golden rows of ${names} (${MINLP_CASE_DIR}<case>/expected), read by ${MINLP_GENERATOR}`;
+const golden = (names: string): string => `stored results of ${names} (${MINLP_CASE_DIR}<case>/expected), read by ${MINLP_GENERATOR}`;
 
 function Frame({ id, title, children }: { id: string; title: string; children: React.ReactNode }): JSX.Element {
   return (
@@ -72,7 +72,7 @@ export function MinlpCasesCard(): JSX.Element {
       <OriginMark of={["engine", "page"]} note={golden("optim06, optim07, optim14 and optim17") + "; the boxes are the cases' own outerDict and flowsheetDict lists; the count of columns is the page's enumeration by the engine's rule"} />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-cases="">
-          <Table.Thead><Table.Tr><Table.Th>case</Table.Th><Table.Th>integer decisions y</Table.Th><Table.Th>continuous decisions x</Table.Th><Table.Th>method declared</Table.Th><Table.Th>golden result</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>case</Table.Th><Table.Th>integer decisions y</Table.Th><Table.Th>continuous decisions x</Table.Th><Table.Th>method declared</Table.Th><Table.Th>stored result</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>{rows.map((r) => (
             <Table.Tr key={r.id}><Table.Td>{T.cases[r.id as "optim06"]}</Table.Td><Table.Td>{r.integer}</Table.Td><Table.Td>{r.continuous}</Table.Td><Table.Td>{r.method}</Table.Td><Table.Td>{r.result}</Table.Td></Table.Tr>
           ))}</Table.Tbody>
@@ -135,7 +135,7 @@ export function RelaxationStartCard(): JSX.Element {
       <OriginMark of="engine" note={golden("optim13, optim14 and optim15") + "; the relaxed count of optim14 is read from its recorded run"} />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-corners="">
-          <Table.Thead><Table.Tr><Table.Th>case</Table.Th><Table.Th>relaxed answer</Table.Th><Table.Th>golden column</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>case</Table.Th><Table.Th>relaxed answer</Table.Th><Table.Th>ordinary column stored</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr><Table.Td>{T.cases.optim15}</Table.Td><Table.Td>integral shares: an ordinary column</Table.Td><Table.Td>{g.optim15.nStages} stages, feed stage {g.optim15.feedStage}, R {g.optim15.R.toFixed(4)}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>{T.cases.optim13}</Table.Td><Table.Td>integral shares: an ordinary column</Table.Td><Table.Td>{g.optim13.nStages} stages, feed stage {g.optim13.feedStage}, R {g.optim13.R.toFixed(4)}</Table.Td></Table.Tr>
@@ -163,7 +163,7 @@ export function IntegerFamiliesCard(): JSX.Element {
           ))}</Table.Tbody>
         </Table>
       </Box>
-      <OriginMark of="page" note={`powers of the ${v} values of optim06's integer box; the ratio of two golden rows`} />
+      <OriginMark of="page" note={`powers of the ${v} values of optim06's integer box; the ratio of two stored results`} />
       <Box data-pan-x="" style={{ overflowX: "auto" }}>
         <Table withTableBorder withColumnBorders fz="xs" verticalSpacing={3} data-minlp-costs="">
           <Table.Thead><Table.Tr><Table.Th>integer variables p</Table.Th><Table.Th>exhaustive product, {v} values each</Table.Th><Table.Th>lattice neighbours of radius one</Table.Th></Table.Tr></Table.Thead>
@@ -173,7 +173,7 @@ export function IntegerFamiliesCard(): JSX.Element {
         </Table>
       </Box>
       <Text size="sm" data-minlp-h6="">
-        One integer, both ends in the goldens: the enumeration (optim06) ends at V_strip {em.vEnumeration.toFixed(7)} kmol/s and one MADS run (optim07) at {em.vMads.toFixed(7)},
+        One integer, both ends in the stored results: the enumeration (optim06) ends at V_strip {em.vEnumeration.toFixed(7)} kmol/s and one MADS run (optim07) at {em.vMads.toFixed(7)},
         a ratio of {em.ratio.toFixed(5)}, on the same stage count.
       </Text>
       <Cites ids={["integer", "severalIntegers", "searchUpTo", "madsFloor", "madsAxial", "madsIntStop", "relaxCounts", "bayesRound"]} />
@@ -193,7 +193,7 @@ export function IntegerSearchCard(): JSX.Element {
   };
   return (
     <Frame id="integer-search" title="optim17: two integers, searched by neighbourhood and exhaustively">
-      <OriginMark of="engine" run={recorded(T.cases.optim17)} note={`recorded native runs of optim17 as shipped and of a scratch copy with integerSearch exhaustive, by ${MINLP_GENERATOR}; the design is held to the case's golden rows`} />
+      <OriginMark of="engine" run={recorded(T.cases.optim17)} note={`recorded native runs of optim17 as shipped and of a scratch copy with integerSearch exhaustive, by ${MINLP_GENERATOR}; the design is the one in the case's stored results`} />
       <Text size="sm">
         Objective: the stage count plus {q.weightVstrip} times the stripping vapour in kmol/s, with at least {q.purity} of the light component in the distillate.
         The {q.stagesValues} stage counts and {q.feedValues} feed stages make {q.combinations} combinations.
@@ -267,8 +267,8 @@ export function Mt1StripCard(): JSX.Element {
           <Table.Tbody>
             <Table.Tr><Table.Td>objective, as the engine counts</Table.Td><Table.Td>R + stages = {m.R.toFixed(4)} + {m.nStages}</Table.Td><Table.Td>{f3(m.objectiveEngine)}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>objective, the paper's form</Table.Td><Table.Td>one less (the reboiler); paper {MT1_PAPER.objective}</Table.Td><Table.Td>{f3(m.objectivePaperForm)}, ratio {m.ratioToPaper.toFixed(4)}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>distillate by the balance</Table.Td><Table.Td>{s.byBalance.F.toFixed(0)} x ({s.byBalance.z.toFixed(2)} - {s.xB}) / ({s.xD} - {s.xB})</Table.Td><Table.Td>{f3(s.byBalance.D)} kmol/h; golden {s.goldenD.toFixed(4)}; paper {MT1_PAPER.distillate_kmol_h}</Table.Td></Table.Tr>
-            <Table.Tr><Table.Td>distillate plus bottoms</Table.Td><Table.Td>golden D + golden B, in kmol/h</Table.Td><Table.Td>{s.goldenSum.toFixed(4)}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>distillate by the balance</Table.Td><Table.Td>{s.byBalance.F.toFixed(0)} x ({s.byBalance.z.toFixed(2)} - {s.xB}) / ({s.xD} - {s.xB})</Table.Td><Table.Td>{f3(s.byBalance.D)} kmol/h; stored result {s.goldenD.toFixed(4)}; paper {MT1_PAPER.distillate_kmol_h}</Table.Td></Table.Tr>
+            <Table.Tr><Table.Td>distillate plus bottoms</Table.Td><Table.Td>stored D + stored B, in kmol/h</Table.Td><Table.Td>{s.goldenSum.toFixed(4)}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>feed stages from the bottom</Table.Td><Table.Td>{m.feedsFromTop.map((f) => `${m.nStages} - ${f} + 1`).join("; ")}</Table.Td><Table.Td>{m.feedsFromBottom.join(" and ")}; paper {MT1_PAPER.feedsFromBottom.join(" and ")}</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>neighbourhood</Table.Td><Table.Td>{v.counts.length} counts x 3 x 3 feed positions, two starts each; {v.skipped} skipped</Table.Td><Table.Td>{v.tuples} columns, {v.ran} run, {v.optimisationsRun} optimisations</Table.Td></Table.Tr>
             <Table.Tr><Table.Td>share of the posed space</Table.Td><Table.Td>{v.ran} / {thousands(c.columns)}</Table.Td><Table.Td>{v.percentOfSpace.toFixed(2)} %</Table.Td></Table.Tr>
@@ -320,7 +320,7 @@ export function CertifiesCard(): JSX.Element {
         ))}
       </Box>
       <Box data-minlp-gap="">
-        <OriginMark of={["engine", "page"]} note={"the relaxed objective is read from the recorded run of optim14; the best column's objective is the page's sum of two golden rows"} />
+        <OriginMark of={["engine", "page"]} note={"the relaxed objective is read from the recorded run of optim14; the best column's objective is the page's sum of two stored results"} />
         <Text size="sm">
           MT1: relaxed objective {f3(m.relaxed.objective)}, best ordinary column {f3(m.objectiveEngine)}.  The relaxed value lies {f3(m.relaxedBelowBest)} below, the right sign for a lower bound.  It is a local optimum of the relaxed problem, so it proves no bound.
         </Text>

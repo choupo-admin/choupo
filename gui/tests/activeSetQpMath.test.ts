@@ -256,12 +256,16 @@ calculated
                 species         Cl;
                 reportedValue   7.05158942826e-07 kmol/h;
                 adjustedValue   7.10665659721e-07 kmol/h;
-                uncertaintyPct  5;
                 correctionSigma 0.156183707279;
                 constraintResponsible electroneutrality;
                 atNonNegativityBound  false;
                 causedBy { electroneutrality 0.156183707279; }
             }
+        }
+
+        measured
+        {
+            Cl { amount 7.05158942826e-07 kmol/h; species Cl; uncertainty 5 percent; }
         }
     }
 }
@@ -278,6 +282,8 @@ calculated
     expect(r!.laws[0]!.multiplier).toBeCloseTo(0.3822128484, 9);
     expect(r!.laws[0]!.binding).toBe(true);
     expect(r!.rows).toHaveLength(1);
+    //  the declared uncertainty stands in the `measured` table, not in the adjustment
+    expect(r!.rows[0]!.sigmaPct).toBe(5);
   });
 
   it("keeps the unit off the numbers rather than reading '7.05e-07 kmol/h' as NaN", () => {

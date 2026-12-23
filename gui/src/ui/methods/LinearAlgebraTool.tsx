@@ -261,7 +261,7 @@ export const BOX_CHEATING: readonly string[] = [
   "The gradient says where to go; the Hessian says how far.",
   "On the way the ground is pretended to be a bowl so that the walk never climbs: this is not cheating.",
   "At the end the real ground is examined, to check that the point is really the bottom.",
-  "Choupo does not do the last check yet.",
+  "Choupo does not do the last check.",
 ];
 
 function FourSentences({ id, title, lines }: { id: string; title: string; lines: readonly string[] }): JSX.Element {
@@ -359,7 +359,7 @@ const TRICKS_NEWTON: readonly Trick[] = [
     what: "The full Newton step is shortened by a factor α until the residual norm falls by a set fraction of what the linear model predicted (c1 = 1e-4).",
     why: "Far from a root the linear model is wrong and the full step can overshoot and increase the residual.",
     hides: "A very small α means the model was poor there: the solve may be crawling toward a root it will not reach.",
-    log: "Announced in no log line today: α is a column of every iteration's record (NewtonND.cpp:1146); the constant c1 is at NewtonND.cpp:961." },
+    log: "Announced in no log line: α is a column of every iteration's record (NewtonND.cpp:1146); the constant c1 is at NewtonND.cpp:961." },
   { name: "Levenberg-Marquardt fallback",
     what: "When the line search fails, the step is recomputed from (JᵀJ + μI) d = −JᵀF with μ raised tenfold until the residual falls.",
     why: "Adding μI makes the matrix positive definite and the step a descent step, even where J is nearly singular.",
@@ -374,22 +374,22 @@ const TRICKS_NEWTON: readonly Trick[] = [
     what: "A declared lower and upper bound on each unknown, and a cap on the step, cut the Newton step so that an iterate stays inside the box.",
     why: "A flow, a mole fraction or an absolute temperature is meaningless outside its range, and the models fail there.",
     hides: "A step pinned to a bound is no longer the Newton step: the answer can sit on a bound that the equations alone would not choose.",
-    log: "Announced in no log line today: the cut steps are counted in the result as boundedSteps (NewtonND.cpp:739); the cutting is NewtonND.cpp:528." },
+    log: "Announced in no log line: the cut steps are counted in the result as boundedSteps (NewtonND.cpp:739); the cutting is NewtonND.cpp:528." },
   { name: "Scaling the unknowns (typX)",
     what: "A declared typical size of each unknown replaces the absolute floor of 1 in the finite-difference step of that unknown.",
     why: "An unknown of order 1e-6 and one of order 1e6 need different probe sizes to give a derivative worth using.",
     hides: "With nothing declared the floor is 1, which is a wrong scale for an unknown that is always small.",
-    log: "Announced in no log line today; the rule is described at NewtonND.cpp:153-171 and the declaration at NewtonND.H:305-309." },
+    log: "Announced in no log line; the rule is described at NewtonND.cpp:153-171 and the declaration at NewtonND.H:305-309." },
   { name: "Finite-difference step",
     what: "Each column of J is measured by moving one unknown by h = fdStep × max(|x|, 1), with fdStep = 1e-7, and reading both sides (central difference).",
     why: "The residuals are computed by models with no formula for their derivatives.",
     hides: "Noise in a residual is divided by h and enters J as error; a step too small or too large degrades J without any message.",
-    log: "Announced in no log line today; the default fdStep is NewtonND.H:232 and the rule NewtonND.cpp:153-171." },
+    log: "Announced in no log line; the default fdStep is NewtonND.H:232 and the rule NewtonND.cpp:153-171." },
   { name: "Starting point",
     what: "Newton's method converges to a root near the point it starts from; the start is whatever the case or the caller supplies.",
     why: "Finding a root of many nonlinear equations from nothing is impossible: a method needs a point to start from.",
     hides: "A different start can end at another root, or at none; a converged answer does not say that it is the only one.",
-    log: "No log line announcing the start was found; we do this and it is not yet explained simply here." },
+    log: "No log line announces the start." },
   { name: "What \"converged\" means",
     what: "The solve is converged when the two-norm of the residual vector F is below the tolerance 1e-8 (NewtonND.H:230); the size of the last step is not tested.",
     why: "The residual is the quantity the equations ask to be zero.",
@@ -412,12 +412,12 @@ const TRICKS_HESSIAN: readonly Trick[] = [
     what: "The first curvature table is the identity matrix B₀ = I, so the first step is a steepest-descent step.",
     why: "Nothing has been measured yet, and the identity is positive definite.",
     hides: "The first step is of arbitrary length, as the identity ignores the scale of every unknown.",
-    log: "Announced in no log line today (SQP.cpp:898)." },
+    log: "Announced in no log line (SQP.cpp:898)." },
   { name: "Levenberg-Marquardt term",
     what: "In the Newton solver the matrix JᵀJ + μI replaces J when the line search fails; μI is what makes it positive definite.",
     why: "It gives a descent step where the Jacobian is singular or the model is poor.",
     hides: "A large μ turns the step into a short steepest-descent step.",
-    log: "The same line as in the table of the first section (NewtonND.cpp:1057-1060)." },
+    log: "The same line as in the table of the Newton step (NewtonND.cpp:1057-1060)." },
   { name: "Powell relaxation of the constraints",
     what: "When the linearised constraints cannot all hold inside the box, the QP is asked to remove only a fraction θ of the violation.",
     why: "A QP with no solution gives no step at all.",
@@ -442,7 +442,7 @@ const TRICKS_HESSIAN: readonly Trick[] = [
     what: "The SQP starts from the point the case supplies and keeps every iterate in the declared box.",
     why: "The model is defined only inside its range.",
     hides: "The answer can be a local minimum, not the global one, and the bounds can be what stops the walk.",
-    log: "No log line announcing the start was found; we do this and it is not yet explained simply here." },
+    log: "No log line announces the start." },
   { name: "What \"converged\" means",
     what: "The SQP is converged when the first-order conditions (stationarity, feasibility, complementarity) hold within tolerances and the gradient's error bar is small enough.",
     why: "These conditions are the necessary ones for a minimum with constraints.",
@@ -498,7 +498,7 @@ export function LinearAlgebraTool(): JSX.Element {
           unknown. In a distillation column, if the temperature on tray 3 rises by 1 K, the energy balance of tray 3
           moves a great deal, those of trays 2 and 4 a little, and those of trays 1 and 5 not at all, because a tray is
           connected only to its neighbours and the entry is zero. The zeros leave a band along the diagonal, which
-          is why the structure of the table decides the cost of the solve (section 5). The Newton step then
+          is why the structure of the table decides the cost of the solve (section on block-tridiagonal structure). The Newton step then
           reads
         </P>
         <Tex mode="display" src={String.raw`J\,\Delta x = -F \qquad x_{\mathrm{new}} = x + \Delta x`} />
@@ -521,7 +521,7 @@ export function LinearAlgebraTool(): JSX.Element {
       bench(<P>
         When the equations to be solved are the slopes of a function to be minimised (the gradient equals zero),
         the Jacobian of those equations is the table of second derivatives of the function: the Hessian. Optimising
-        is Newton's method applied to the gradient. Section 6 takes up the Hessian.
+        is Newton's method applied to the gradient. The section on the quadratic form and definiteness takes up the Hessian.
       </P>),
       bench(<HessianBridge />),
       bench(<FourSentences id="jacobian-hessian-end" title="Four sentences" lines={BOX_JACOBIAN_HESSIAN} />),
@@ -634,7 +634,8 @@ export function LinearAlgebraTool(): JSX.Element {
       </P>),
       bench(<P>
         The danger is real all the same. On top of a saddle the real ground is also flat, so a walk that stops
-        there may take a mountain pass between two peaks for the bottom of the valley. Along the ridge the pass dips, across the pass it rises: the two panels together are the saddle.
+        there may take a mountain pass between two peaks for the bottom of the valley. Along
+        the ridge the pass is the lowest point, across the pass it is the highest: the two panels together are the saddle.
       </P>),
       bench(<MountainPassWalker />),
       bench(<P>
@@ -660,7 +661,7 @@ export function LinearAlgebraTool(): JSX.Element {
         positive. Powell's damping mixes the measured change with the table's own prediction when it is not, and the
         update is skipped when even that fails. The quadratic programme solved at every step is a bowl in a box
         only if the table is positive definite, which is why the requirement is stated at ActiveSetQP.H:39.
-        The Theory Guide section sec:sqp-dfp-bfgs gives the equations of the updates.
+        The Theory Guide gives the equations of the DFP and BFGS updates.
       </P>),
       bench(<Stack gap="xs">
         <FourSentences id="jacobian-hessian-end6" title="Four sentences" lines={BOX_JACOBIAN_HESSIAN} />
@@ -691,7 +692,7 @@ export function LinearAlgebraTool(): JSX.Element {
             <Box key={g.sym} style={{ display: "contents" }}>
               <Box component="dt"><Tex mode="inline" src={g.sym} /></Box>
               <Box component="dd" style={{ margin: 0 }}>
-                <Text size="sm"><TexText text={g.means} /> <Text span size="xs" c="dimmed">(section {g.step})</Text></Text>
+                <Text size="sm"><TexText text={g.means} /> <Text span size="xs" c="dimmed">({titleOf(g.step)})</Text></Text>
               </Box>
             </Box>))}
         </Box>
