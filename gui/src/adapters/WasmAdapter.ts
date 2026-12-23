@@ -1252,7 +1252,7 @@ function shapeSummary(l: NonNullable<ResultPayload["layout"]>): Partial<PlantLay
 // Pass the emitted economics block through verbatim (the C++ already shapes it
 // exactly: finite numbers, or null for IRR / payback when none exists).  We only
 // re-assert the known fields so an unexpected payload can't leak untyped keys.
-function shapeEconomics(e: NonNullable<ResultPayload["economics"]>): Economics {
+export function shapeEconomics(e: NonNullable<ResultPayload["economics"]>): Economics {
   const n = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
   const nn = (v: unknown): number | null =>
     typeof v === "number" && Number.isFinite(v) ? v : null;
@@ -1306,6 +1306,9 @@ function shapeEconomics(e: NonNullable<ResultPayload["economics"]>): Economics {
     ...(shapePriceOrigins(e.priceOrigins)),
     //  The plant's books (C524): kept only when the engine wrote them.
     ...(shapeBooks(e.books)),
+    ...(shapeWorkingCapital(e.workingCapital)),
+    ...(shapeFinancing(e.financing)),
+    ...(typeof e.lossYears === "number" ? { lossYears: e.lossYears } : {}),
     //  The annual basis (C264): kept only when the engine wrote it.
     ...(typeof e.operatingHours === "number" && Number.isFinite(e.operatingHours)
       ? { operatingHours: e.operatingHours,
@@ -1314,6 +1317,26 @@ function shapeEconomics(e: NonNullable<ResultPayload["economics"]>): Economics {
             ? { utilityBill: e.utilityBill } : {}) }
       : {}),
   };
+}
+
+//  The itemised working capital and the loan, kept only when the engine wrote
+//  them whole; a payload short of a number is dropped, never drawn at zero.
+function shapeWorkingCapital(w: unknown): { workingCapital?: NonNullable<Economics["workingCapital"]> } {
+  const o = w as Record<string, unknown> | undefined;
+  const ok = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+  if (!o || !Array.isArray(o.assets) || !ok(o.net) || !ok(o.gross) || !ok(o.fractionRule) || !ok(o.fractionUsed)) return {};
+  const lines = (v: unknown) => (Array.isArray(v) ? v as Record<string, unknown>[] : [])
+    .filter((l) => typeof l.key === "string" && ok(l.value))
+    .map((l) => ({ key: l.key as string, label: String(l.label ?? l.key), rule: String(l.rule ?? ""), value: l.value as number }));
+  return { workingCapital: { assets: lines(o.assets), liabilities: lines(o.liabilities),
+    gross: o.gross, net: o.net, fractionRule: o.fractionRule, fractionUsed: o.fractionUsed } };
+}
+function shapeFinancing(f: unknown): { financing?: NonNullable<Economics["financing"]> } {
+  const o = f as Record<string, unknown> | undefined;
+  const ok = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
+  if (!o || !ok(o.equityNPV) || !ok(o.equityInvested) || !ok(o.interestPaidTotal) || !ok(o.loanDrawn) || !ok(o.equityDiscountRate)) return {};
+  return { financing: { equityNPV: o.equityNPV, equityIRR: ok(o.equityIRR) ? o.equityIRR : null, equityInvested: o.equityInvested,
+    interestPaidTotal: o.interestPaidTotal, loanDrawn: o.loanDrawn, equityDiscountRate: o.equityDiscountRate } };
 }
 
 //  The three statements (C524), as the engine wrote them; {} when absent or
@@ -1641,6 +1664,7 @@ interface ResultPayload {
     discountRate?: number; taxRate?: number;
     projectLife?: number; estimateClass?: number; accLo?: number; accHi?: number;
     operatingHours?: number; operatingHoursFrom?: string; utilityBill?: number;
+    workingCapital?: unknown; financing?: unknown; lossYears?: number;
     books?: {
       basis?: string; years?: number[];
       incomeStatement?: unknown; balanceSheet?: unknown; cashFlowStatement?: unknown;

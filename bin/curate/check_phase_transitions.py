@@ -190,6 +190,16 @@ R_GAS = 8.314462618
 TOL_G = 1.0           # J/mol, arms (a)
 TOL_LOGK = 0.05       # log K, arm (b) minerals
 TOL_PIN = 0.05        # J/mol: a pinned residue may not drift by more
+#  ... nor by more than 1e-9 of itself (C1024, 2026-12-23): two KNOWN_OPEN records
+#  (methylIodide, phosgene) whose liquid Cp law explodes above its range give
+#  residues of 1e45 and 1e135 J/mol; held to 0.05 J/mol their 15th digit, which
+#  another CPU's round-off moves, failed the nightly.  1e-9 is still far below
+#  any change of the record.
+TOL_PIN_REL = 1e-9
+
+
+def pin_drifted(v, pin):
+    return abs(v - pin) > max(TOL_PIN, TOL_PIN_REL * abs(pin))
 
 #  The 9 minerals that carry TWO G's: the datum (calorimetric Hf, third-law S)
 #  and a curated logK.  Mineral -> (the solidPhases entry whose polymorph the
@@ -619,7 +629,7 @@ def arm_a(recs, fail, census):
                 fail.append(f"(a) {k}: pinned NaN but now {v:.3f}")
             elif k in pinned:
                 n_pinned += 1
-                if abs(v - pinned[k]) > TOL_PIN:
+                if pin_drifted(v, pinned[k]):
                     fail.append(f"(a) {k}: V-L residue {v:.3f} J/mol drifted from its pin "
                                 f"{pinned[k]:.3f}")
             else:
@@ -632,7 +642,7 @@ def arm_a(recs, fail, census):
             seen.add(k)
             if abs(sl) > TOL_G:
                 if k in pinned:
-                    if abs(sl - pinned[k]) > TOL_PIN:
+                    if pin_drifted(sl, pinned[k]):
                         fail.append(f"(a) {k}: S-L residue {sl:.3f} drifted from pin {pinned[k]:.3f}")
                 else:
                     fail.append(f"(a) {k}: |G_s - G_l| = {abs(sl):.3f} J/mol at the triple "

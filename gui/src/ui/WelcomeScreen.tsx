@@ -143,11 +143,12 @@ export function WelcomeScreen() {
           <Group gap="md" align="center" justify="center" wrap="wrap" style={{ minWidth: 0 }}>
             <img src={LOGO2MARK} alt=""
               style={{ height: "clamp(52px, 14vw, 80px)", display: "block", flexShrink: 0 }} />
-            <Stack gap={3} align="flex-start" style={{ minWidth: 0 }}>
-              <Text fw={800} style={{ fontSize: "clamp(30px, 9vw, 40px)", letterSpacing: 1, lineHeight: 1 }}>
+            {/* On a phone the lockup wraps and the words stand under the mark: centred there, beside it from xs up. */}
+            <Stack gap={3} style={{ minWidth: 0 }}>
+              <Text fw={800} ta={{ base: "center", xs: "left" }} style={{ fontSize: "clamp(30px, 9vw, 40px)", letterSpacing: 1, lineHeight: 1 }}>
                 <span style={{ color: "light-dark(var(--mantine-color-accent-7), var(--mantine-color-accent-4))" }}>C</span>HOUPO<sup style={{ fontSize: "0.38em", fontWeight: 600, verticalAlign: "super", letterSpacing: 0 }}>®</sup>
               </Text>
-              <Text c="dimmed" size="sm" style={{ lineHeight: 1.15 }}>Open-source, glass-box chemical process simulator</Text>
+              <Text c="dimmed" size="sm" ta={{ base: "center", xs: "left" }} style={{ lineHeight: 1.15 }}>Open-source, glass-box chemical process simulator</Text>
             </Stack>
           </Group>
           <Stack gap={4} align="center">

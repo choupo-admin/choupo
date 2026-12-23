@@ -23,7 +23,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { useState } from "react";
-import { Box, Stack, Table, Text, Title } from "@mantine/core";
+import { Box, Button, Stack, Table, Text, Title } from "@mantine/core";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
@@ -33,7 +33,7 @@ import {
 } from "./choosingAModelLesson.js";
 import { CHOOSING_QUIZ, choosingProblemSolutions } from "./choosingAModelQuiz.js";
 import {
-  AAD_ROWS, APPETITE_ROWS, BUTANOLS, COMPONENTS, COST_MODELS, COST_NOT_MEASURED, COST_ORDER, COSMO_AAD_K, CO2_STATES, DAVIES_MOLALITIES, MODEL_TABLE, PCSAFT_COMPONENTS, STATES,
+  AAD_ROWS, APPETITE_ROWS, BUTANOLS, BUTANOL_WORDS, COMPONENTS, COST_MODELS, COST_NOT_MEASURED, COST_ORDER, COSMO_AAD_K, CO2_STATES, DAVIES_MOLALITIES, PCSAFT_COMPONENTS, STATES,
   costRatio, daviesGamma, liquidVolumeRatio, pitzerGamma, unifacGamma, pairShare, pcsaftRefusal, stepRows, wilsonRefusal, type Row,
 } from "./choosingAModelFacts.js";
 
@@ -60,11 +60,11 @@ function NumberCard({ n, extra }: { n: number; extra?: React.ReactNode }): JSX.E
       <Title order={5}>{TITLES[n]}</Title>
       {rows.length > 0 && (
         <>
-          <OriginMark of="engine" run={{ mode: "recorded", case: "tutorials/props/compare/eosLadder01_water_methane_against_reference", commit: "goldens of the cases named in the last column" }} note="the rows marked engine are golden rows of the case named in the last column" />
+          <OriginMark of="engine" run={{ mode: "recorded", case: "tutorials/props/compare/eosLadder01_water_methane_against_reference", commit: "goldens of the cases named in the last column" }} note="the rows marked engine are stored results of the case named in the last column" />
           <OriginMark of="page" arithmetic="a ratio, a difference or a percentage of two engine numbers, a count of the catalogue" note="the rows marked page and catalogue are the page's arithmetic and counts" />
           <Box style={SCROLL}>
             <Table withTableBorder withColumnBorders fz="xs" data-table={`step${n}`}>
-              <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th><Table.Th>source</Table.Th></Table.Tr></Table.Thead>
+              <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th><Table.Th>source</Table.Th></Table.Tr></Table.Thead>
               <Table.Tbody>
                 {rows.map((r, i) => (
                   <Table.Tr key={i} data-number-of={r.by}>
@@ -126,9 +126,9 @@ const appetiteExtra = (
       </Table>
     </Box>
     <Text size="xs" mt={4} data-pcsaft-list="">Records with PC-SAFT parameters: {PCSAFT_COMPONENTS.join(", ")}.  The NRTL pair records are {sig(pairShare(APPETITE_ROWS.find((a) => a.id === "nrtl")!.perPair ?? 0))} % of the pairs that {COMPONENTS} components can form.</Text>
-    <Text size="xs" mt="xs" c="dimmed">The engine's sentence when a loaded component lacks the segment parameters ({MODEL_TABLE.refusals.pcsaft.source}); the component name is filled in by the page:</Text>
+    <Text size="xs" mt="xs" c="dimmed">The engine's sentence when a loaded component lacks the segment parameters; the component name is filled in by the page:</Text>
     <Text size="xs" style={{ fontFamily: "monospace" }} data-sentence="pcsaft">{pcsaftRefusal("CO2")}</Text>
-    <Text size="xs" mt="xs" c="dimmed">The engine's sentence for a Wilson pair that no level of the cascade holds ({MODEL_TABLE.refusals.wilson.source}); the operation and the pair are filled in by the page:</Text>
+    <Text size="xs" mt="xs" c="dimmed">The engine's sentence for a Wilson pair that no level of the cascade holds; the operation and the pair are filled in by the page:</Text>
     <Text size="xs" style={{ fontFamily: "monospace" }} data-sentence="wilson">{wilsonRefusal("nButanol-water")}</Text>
     <Box mt="xs"><LogBars label="Component records held by each family that asks something of a molecule, on a logarithmic axis"
       items={APPETITE_ROWS.filter((a) => a.perComponent !== null && a.perComponent > 0).map((a) => ({ id: a.id, label: a.family, value: a.perComponent! }))} /></Box>
@@ -188,14 +188,14 @@ const daviesChart = (
 
 const unifacExtra = (
   <Box mt="xs" data-extra="unifac-forms">
-    <Text size="xs" c="dimmed">Activity coefficient at infinite dilution in water at 25 degC, two forms of UNIFAC on four isomers (golden rows of unifacDortmund02; no measured value is in the case, so no accuracy is claimed):</Text>
+    <Text size="xs" c="dimmed">Activity coefficient at infinite dilution in water at 25 degC, two forms of UNIFAC on four isomers (stored results of the case unifacDortmund02; no measured value is in the case, so no accuracy is claimed):</Text>
     <Table withTableBorder withColumnBorders fz="xs"><Table.Thead><Table.Tr><Table.Th>isomer</Table.Th><Table.Th>original form</Table.Th><Table.Th>Dortmund form</Table.Th></Table.Tr></Table.Thead>
-      <Table.Tbody>{BUTANOLS.map((b) => <Table.Tr key={b}><Table.Td>{b}</Table.Td><Table.Td>{sig(unifacGamma(b, "unifac"))}</Table.Td><Table.Td>{sig(unifacGamma(b, "dortmund"))}</Table.Td></Table.Tr>)}</Table.Tbody></Table>
+      <Table.Tbody>{BUTANOLS.map((b) => <Table.Tr key={b}><Table.Td>{BUTANOL_WORDS[b]}</Table.Td><Table.Td>{sig(unifacGamma(b, "unifac"))}</Table.Td><Table.Td>{sig(unifacGamma(b, "dortmund"))}</Table.Td></Table.Tr>)}</Table.Tbody></Table>
   </Box>
 );
 
 const SIX_CELLS: readonly [string, string][] = [
-  ["asks", "the parameters, counted"], ["fedBy", "the measurement that produces them"], ["holds", "how many of them the catalogue holds (generated)"],
+  ["asks", "the parameters, counted"], ["fed by", "the measurement that produces them"], ["holds", "how many of them the catalogue holds (generated)"],
   ["costs", "work of one evaluation, as a ratio to a named reference"], ["gives", "a deviation from a measured or reference value, with data set, property and statistic"],
   ["breaks", "a state where the model is importantly wrong, with the engine's number"],
 ];
@@ -223,7 +223,7 @@ function Recall(): JSX.Element {
       {QUESTIONS.map((x, i) => (
         <Box key={i} data-question={i + 1}>
           <Text size="sm">{i + 1}. {x.q}</Text>
-          <button type="button" aria-pressed={open === i} onClick={() => setOpen(open === i ? null : i)} style={{ cursor: "pointer" }}>{open === i ? "hide the exhibit" : "show the exhibit"}</button>
+          <Button variant="default" size="compact-xs" aria-pressed={open === i} onClick={() => setOpen(open === i ? null : i)}>{open === i ? "hide the exhibit" : "show the exhibit"}</Button>
           {open === i && <Text size="xs" c="dimmed" data-exhibit={i + 1}>{x.shows}</Text>}
         </Box>
       ))}

@@ -175,7 +175,7 @@ function Row({ what, value, unit, by }: { what: string; value: string; unit: str
 }
 const HEAD = (
   <Table.Thead><Table.Tr>
-    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th>
+    <Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th>
   </Table.Tr></Table.Thead>
 );
 
@@ -293,7 +293,7 @@ function CarnotTable({ run, busy }: { run: RunResult | null; busy: boolean }): J
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-carnot-table="">
           <Table.Thead><Table.Tr>
-            <Table.Th>efficiency</Table.Th><Table.Th>value</Table.Th><Table.Th>hot / K</Table.Th><Table.Th>cold / K</Table.Th><Table.Th>number of</Table.Th>
+            <Table.Th>efficiency</Table.Th><Table.Th>value</Table.Th><Table.Th>hot / K</Table.Th><Table.Th>cold / K</Table.Th><Table.Th>origin</Table.Th>
           </Table.Tr></Table.Thead>
           <Table.Tbody>
             <Table.Tr data-carnot-row="extreme"><Table.Td>Carnot between the extreme temperatures of the fluid</Table.Td>

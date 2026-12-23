@@ -55,7 +55,7 @@ function NumberCard({ n }: { n: number }): JSX.Element {
       <OriginMark of="assumption" note="the boiler efficiency, the electricity efficiency, the steam temperature and the reference temperature T0, declared by the case" />
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table={`step${n}`}>
-          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>number of</Table.Th><Table.Th>case</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>origin</Table.Th><Table.Th>case</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             {rows.map((r, i) => (
               <Table.Tr key={i} data-number-of={r.by}>

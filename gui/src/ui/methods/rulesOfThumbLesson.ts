@@ -79,7 +79,7 @@ export const RT_STEPS: readonly LessonStep[] = [
       { sym: "k_j", means: "number of options offered by decision j" },
     ],
     derivation: [
-      { step: "Decision 1 offers k_1 options; each is combined with the options of decision 2, giving k_1 k_2 designs." },
+      { step: "Decision 1 offers its own number of options; each is combined with every option of decision 2, giving the product of the two numbers." },
       { step: "Each further decision multiplies the count by its own number of options, which gives the product over all m decisions.", eq: String.raw`N = \prod_{j=1}^{m} k_j` },
     ],
   },

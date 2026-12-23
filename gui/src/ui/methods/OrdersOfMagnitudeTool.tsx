@@ -24,7 +24,7 @@
 \*---------------------------------------------------------------------------*/
 
 import { useState } from "react";
-import { Box, Group, Table, Text, TextInput, Title } from "@mantine/core";
+import { Box, Button, Group, Table, Text, TextInput, Title } from "@mantine/core";
 
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
 import { OriginMark } from "./origin.js";
@@ -51,21 +51,24 @@ const SCROLL = { overflowX: "auto", maxWidth: "100%" } as const;
 const GOLDENS = (c: string): { mode: "recorded"; case: string; commit: string } => ({ mode: "recorded", case: CASE_PATH[c] ?? c, commit: "golden master" });
 
 const engineMark = (c: string): JSX.Element => (
-  <OriginMark of="engine" run={GOLDENS(c)} note={`golden rows of ${CASE_PATH[c] ?? c}`} />
+  <OriginMark of="engine" run={GOLDENS(c)} note={`stored results of ${CASE_PATH[c] ?? c}`} />
 );
 const pageMark = (what: string): JSX.Element => (
   <OriginMark of="page" arithmetic={what} note="a quotient, product or difference of engine rows" />
 );
 
 /** H-6: the estimate is typed first; the engine's value is shown only after it. */
-function Predict({ id, question, unit, engine, headUnitScale = 1 }: {
+function Predict({ id, question, unit, engine, headUnitScale = 1, children }: {
   id: string; question: string; unit: string; engine: number; headUnitScale?: number;
+  /** What states the answer: folded until an estimate is typed (the reader may still open it). */
+  children?: React.ReactNode;
 }): JSX.Element {
   const [text, setText] = useState("");
   const est = Number(text.replace(",", "."));
   const valid = text.trim() !== "" && Number.isFinite(est) && est > 0;
   const value = engine * headUnitScale;
   return (
+    <>
     <Box mt="xs" p="xs" style={CARD} data-predict={id}>
       <Text size="sm">{question}</Text>
       <Group gap="xs" mt={4} align="end">
@@ -80,6 +83,13 @@ function Predict({ id, question, unit, engine, headUnitScale = 1 }: {
         </Box>
       ) : <Text size="xs" c="dimmed">The engine's value appears after an estimate is typed.</Text>}
     </Box>
+    {children && (
+      <details data-predict-fold={id} open={valid || undefined} style={{ marginTop: 6 }}>
+        <summary style={{ cursor: "pointer", fontSize: 13 }}>The numbers of this step{valid ? "" : " (they open with an estimate)"}</summary>
+        {children}
+      </details>
+    )}
+    </>
   );
 }
 
@@ -95,7 +105,7 @@ function Step2(): JSX.Element {
   return (
     <Frame id="step2" title="Water and nitrogen at 293.15 K and 101325 Pa">
       {engineMark(CASE_A)}{pageMark("the quotient of the two engine rows, read as water over gas (the gas over water for the kinematic viscosity and the diffusivity)")}
-      <Predict id="density-ratio" question="How many times denser than the gas is the liquid?" unit="-" engine={rho.ratio} />
+      <Predict id="density-ratio" question="How many times denser than the gas is the liquid?" unit="-" engine={rho.ratio}>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="ratios">
           <Table.Thead><Table.Tr>
@@ -121,9 +131,18 @@ function Step2(): JSX.Element {
         <Text size="sm" data-pressure-density={sig(hp.density)}>Density ratio, water over gas: {sig(hp.density)} (head number {sig(headNumber(hp.density), 2)}).</Text>
         <Text size="sm" data-pressure-kinematic={sig(hp.kinematic)}>Kinematic viscosity, gas over water: {sig(hp.kinematic)} (head number {sig(headNumber(hp.kinematic), 2)}).</Text>
       </Box>
+      </Predict>
     </Frame>
   );
 }
+
+/** Heights of the ruler's labels, in the order of the marks: the three marks of the gas stand within a factor of two of one another. */
+const RULER_LABEL_Y: readonly number[] = [-0.3, -0.3, 0.3, 0.65, -0.62, -0.2];
+/** Where the name of a fluid stands beside its point, for those that would cover a neighbour. */
+const FLUID_LABEL: Readonly<Record<string, string>> = {
+  water: "middle right", cyclohexane: "middle left", methanol: "middle left", benzene: "bottom right", acetone: "bottom center",
+  chloroform: "middle right", methane: "bottom center", nitrogen: "top center", "carbon dioxide": "middle right",
+};
 
 // ---- step 3 ---------------------------------------------------------------------------------
 function Step3(): JSX.Element {
@@ -136,10 +155,11 @@ function Step3(): JSX.Element {
       {engineMark(CASE_A)}{pageMark("viscosity over density; conductivity over density and heat capacity; the groups as quotients; the time as L squared over D")}
       <Box style={{ minWidth: 0, height: 220 }} data-chart="C1">
         <Plot
-          data={marks.map((m) => ({
-            x: [m.value], y: [0], type: "scatter", mode: "markers+text", name: m.label,
-            text: [m.label], textposition: m.id.includes("nu") ? "top center" : "bottom center",
-            marker: { color: m.id.startsWith("D") ? PLOT_COLORS.accent2 : PLOT_COLORS.accent, size: 12 },
+          data={marks.map((m, i) => ({
+            x: [m.value, m.value], y: [0, RULER_LABEL_Y[i] ?? 0.35], type: "scatter", mode: "lines+markers+text", name: m.label,
+            text: ["", m.label], textposition: (RULER_LABEL_Y[i] ?? 0.35) > 0 ? "top center" : "bottom center",
+            line: { color: PLOT_COLORS.grid, width: 1 },
+            marker: { color: m.id.startsWith("D") ? PLOT_COLORS.accent2 : PLOT_COLORS.accent, size: [12, 0] },
             hovertemplate: `${m.label}: %{x:.3g} m2/s<extra></extra>`,
           }))}
           layout={{
@@ -168,12 +188,12 @@ function Step3(): JSX.Element {
       </Box>
       <Group gap={6} mt="xs" data-lengths="">
         {PAGE_INPUTS.lengths_m.map((L) => (
-          <button key={L} type="button" data-length={L} aria-pressed={L === len} onClick={() => setLen(L)}
-            style={{ cursor: "pointer", fontWeight: L === len ? 700 : 400 }}>L = {sig(L, 1)} m</button>
+          <Button key={L} variant={L === len ? "filled" : "default"} size="compact-xs" data-length={L} aria-pressed={L === len} onClick={() => setLen(L)}>L = {sig(L, 1)} m</Button>
         ))}
       </Group>
-      <Predict id="diffusion-time" question="How long does a solute need to cross that length in the liquid?" unit="s" engine={tl} />
+      <Predict id="diffusion-time" question="How long does a solute need to cross that length in the liquid?" unit="s" engine={tl}>
       <Text size="sm" data-times="">Diffusion time, t = L squared over D: liquid {sig(tl, 3)} s, gas {sig(tg, 3)} s (head numbers {sig(headNumber(tl), 2)} and {sig(headNumber(tg), 2)} s).</Text>
+      </Predict>
     </Frame>
   );
 }
@@ -183,11 +203,11 @@ function Step4(): JSX.Element {
   const pts = fluidPoints();
   const sp = spans();
   const cd = cloudDistance();
-  const xs = [0.5, 2000];
+  const xs = [0.3, 6000];
   const trace = (phase: "liquid" | "gas", color: string) => {
     const p = pts.filter((q) => q.phase === phase);
     return { x: p.map((q) => q.rho), y: p.map((q) => q.mu), text: p.map((q) => q.label), type: "scatter", mode: "markers+text",
-      name: phase, textposition: "top center", marker: { color, size: 9 }, hovertemplate: "%{text}: rho %{x:.4g} kg/m3, mu %{y:.3g} Pa s<extra></extra>" };
+      name: phase, textposition: p.map((q) => FLUID_LABEL[q.label] ?? "top center"), marker: { color, size: 9 }, hovertemplate: "%{text}: rho %{x:.4g} kg/m3, mu %{y:.3g} Pa s<extra></extra>" };
   };
   return (
     <Frame id="step4" title="Twelve fluids at 293.15 K and 101325 Pa">
@@ -201,7 +221,7 @@ function Step4(): JSX.Element {
           ]}
           layout={{
             ...darkLayout, margin: { l: 60, r: 20, t: 20, b: 50 },
-            xaxis: { ...darkLayout.xaxis, type: "log", range: [Math.log10(0.5), Math.log10(2000)], title: { text: "density, kg/m3 (log axis)" } },
+            xaxis: { ...darkLayout.xaxis, type: "log", range: [Math.log10(0.3), Math.log10(6000)], title: { text: "density, kg/m3 (log axis)" } },
             yaxis: { ...darkLayout.yaxis, type: "log", range: [-5.5, -0.5], title: { text: "viscosity, Pa s (log axis)" } },
             legend: { ...darkLayout.legend, x: 0.02, y: 0.98, xanchor: "left" },
           }}
@@ -246,11 +266,13 @@ function Step5(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
-      <Predict id="head-of-water" question={`What pressure does a column of water ${PAGE_INPUTS.headOfWater_m} m high exert at its foot?`} unit="kPa" engine={pressureUnderHead()} headUnitScale={0.001} />
+      <Predict id="head-of-water" question={`What pressure does a column of water ${PAGE_INPUTS.headOfWater_m} m high exert at its foot?`} unit="kPa" engine={pressureUnderHead()} headUnitScale={0.001}>
       <Text size="sm" data-head="" mt="xs">
         The line's elevation row over its rise of {sig(PIPE_DZ_M)} m is {sig(pressurePerMetre() / 1000)} kPa per metre, at the water density of that line ({sig(pipeDensity())} kg/m3, 300 K);
         {" "}{sig(PAGE_INPUTS.headOfWater_m)} m of it is {sig(pressureUnderHead() / 1000)} kPa (head number {sig(headNumber(pressureUnderHead() / 1000), 2)} kPa).
       </Text>
+      </Predict>
+      <Text size="sm" mt="xs" data-kwh="">One kilowatt-hour is {KWH_IN_MJ} MJ.</Text>
       <OriginMark of="assumption" assumed={<>1 kWh = {KWH_IN_MJ} MJ: the definition of the unit, exact; no run is behind it</>} note="a definition" />
     </Frame>
   );
@@ -262,10 +284,10 @@ function Step6(): JSX.Element {
   return (
     <Frame id="step6" title="One litre of water: to the boiling point, then evaporated (reference equation)">
       {engineMark(CASE_C)}{pageMark("differences of enthalpies of one case; the mass is the density times the declared volume; the time is energy over the declared power")}
-      <Predict id="kettle-ratio" question="How many times larger is the heat that evaporates water than the heat that brings it to the boil?" unit="-" engine={q.ratio} />
+      <Predict id="kettle-ratio" question="How many times larger is the heat that evaporates water than the heat that brings it to the boil?" unit="-" engine={q.ratio}>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="kettle">
-          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>head number</Table.Th><Table.Th>number of</Table.Th></Table.Tr></Table.Thead>
+          <Table.Thead><Table.Tr><Table.Th>quantity</Table.Th><Table.Th>value</Table.Th><Table.Th>unit</Table.Th><Table.Th>head number</Table.Th><Table.Th>origin</Table.Th></Table.Tr></Table.Thead>
           <Table.Tbody>
             {[
               ["boiling temperature the package finds", q.boilTemperature, "K", "engine"],
@@ -290,6 +312,7 @@ function Step6(): JSX.Element {
           </Table.Tbody>
         </Table>
       </Box>
+      </Predict>
     </Frame>
   );
 }
@@ -304,7 +327,7 @@ function Step7(): JSX.Element {
   return (
     <Frame id="step7" title="Entropy of vaporisation and the vapour pressure of three liquids">
       {engineMark(CASE_C)}{pageMark("latent heat over boiling temperature; the curves are a recorded run of the same case, inside each record's window")}
-      <Predict id="trouton" question="What is the entropy of vaporisation of toluene, a liquid without hydrogen bonds?" unit="J/(mol K)" engine={rows[0]!.entropy} />
+      <Predict id="trouton" question="What is the entropy of vaporisation of toluene, a liquid without hydrogen bonds?" unit="J/(mol K)" engine={rows[0]!.entropy}>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="trouton">
           <Table.Thead><Table.Tr><Table.Th>liquid</Table.Th><Table.Th>boiling temperature, K</Table.Th><Table.Th>latent heat, J/mol</Table.Th><Table.Th>entropy of vaporisation, J/(mol K)</Table.Th><Table.Th>head number</Table.Th></Table.Tr></Table.Thead>
@@ -316,8 +339,8 @@ function Step7(): JSX.Element {
       </Box>
       <Text size="sm" mt="xs" data-trouton-spread={sig(troutonSpread())}>The liquids with hydrogen bonds stand {sig(troutonSpread(), 3)} times above the one without (page quotient of the means).</Text>
       <Group gap={6} mt="xs">
-        <button type="button" data-axis="inverse" aria-pressed={axis === "inverse"} onClick={() => setAxis("inverse")} style={{ cursor: "pointer", fontWeight: axis === "inverse" ? 700 : 400 }}>against 1000 over T</button>
-        <button type="button" data-axis="reduced" aria-pressed={axis === "reduced"} onClick={() => setAxis("reduced")} style={{ cursor: "pointer", fontWeight: axis === "reduced" ? 700 : 400 }}>against T_b over T</button>
+        <Button variant={axis === "inverse" ? "filled" : "default"} size="compact-xs" data-axis="inverse" aria-pressed={axis === "inverse"} onClick={() => setAxis("inverse")}>against 1000 over T</Button>
+        <Button variant={axis === "reduced" ? "filled" : "default"} size="compact-xs" data-axis="reduced" aria-pressed={axis === "reduced"} onClick={() => setAxis("reduced")}>against the boiling temperature over T</Button>
       </Group>
       <Box style={{ minWidth: 0, height: 320 }} data-chart="C3">
         <Plot
@@ -331,6 +354,7 @@ function Step7(): JSX.Element {
           useResizeHandler style={{ width: "100%", height: "100%" }}
         />
       </Box>
+      </Predict>
     </Frame>
   );
 }
@@ -341,7 +365,7 @@ function Step8(): JSX.Element {
   return (
     <Frame id="step8" title="Ten kelvin warmer: the same activation energy at two temperatures">
       {engineMark(CASE_RATE)}{pageMark("the ratio of two rate constants of the case")}
-      <Predict id="rate-ratio" question="By what factor does the rate constant grow for ten kelvin near room temperature?" unit="-" engine={a.room.ratio} />
+      <Predict id="rate-ratio" question="By what factor does the rate constant grow for ten kelvin near room temperature?" unit="-" engine={a.room.ratio}>
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="arrhenius">
           <Table.Thead><Table.Tr><Table.Th>between</Table.Th><Table.Th>k at the lower, kmol/(m3 s)</Table.Th><Table.Th>k at the higher</Table.Th><Table.Th>ratio</Table.Th><Table.Th>head number</Table.Th></Table.Tr></Table.Thead>
@@ -351,6 +375,7 @@ function Step8(): JSX.Element {
           ))}</Table.Tbody>
         </Table>
       </Box>
+      </Predict>
     </Frame>
   );
 }
@@ -361,7 +386,7 @@ function Step9(): JSX.Element {
   return (
     <Frame id="step9" title="Film coefficients on one logarithmic bar, and the resistance that governs">
       {engineMark(CASE_GAS_COOLER)}{engineMark(CASE_HX)}{engineMark(CASE_COND)}{pageMark("the sum of the three resistances of an exchanger, and the quotient of two films")}
-      <Predict id="film-ratio" question="How many times larger is the film coefficient of water across the bundle than that of the gas inside the tubes, in the gas cooler?" unit="-" engine={filmRatio()} />
+      <Predict id="film-ratio" question="How many times larger is the film coefficient of water across the bundle than that of the gas inside the tubes, in the gas cooler?" unit="-" engine={filmRatio()}>
       <Box style={{ minWidth: 0, height: 300 }} data-chart="C4">
         <Plot
           data={[{ x: films.map((f) => f.h), y: films.map((f) => f.label), type: "bar", orientation: "h",
@@ -389,6 +414,7 @@ function Step9(): JSX.Element {
           ))}</Table.Tbody>
         </Table>
       </Box>
+      </Predict>
     </Frame>
   );
 }
@@ -411,14 +437,14 @@ function Step10(): JSX.Element {
       </Box>
       <Text size="sm" mt="xs" data-lines-ratio={sig(L.densityRatio)}>The densities differ by a factor of {sig(L.densityRatio, 3)} (head number {sig(headNumber(L.densityRatio), 2)}) and the friction factors by a factor of {sig(L.water.f / L.gas.f, 3)}.</Text>
       <Text size="sm" mt="xs">Friction factor against Reynolds number on log axes, each point one run of the pipe unit with the flow multiplied
-        (recorded runs); the golden point of each line lies on its curve.</Text>
+        (recorded runs); the stored result of each line lies on its curve.</Text>
       <Box style={{ minWidth: 0, height: 300 }} data-chart="C6">
         <Plot
           data={[
             ...mc.map((c, i) => ({ x: c.points.map((q) => q.Re), y: c.points.map((q) => q.f), type: "scatter", mode: "lines+markers", name: `${c.label}, eps/D ${exp2(c.relativeRoughness)}`,
               line: { color: i === 0 ? PLOT_COLORS.accent : PLOT_COLORS.warm }, hovertemplate: `${c.label}: Re %{x:.3g}, f %{y:.4g}<extra></extra>` })),
-            { x: [L.waterRe, L.gasRe], y: [L.water.f, L.gas.f], type: "scatter", mode: "markers", name: "golden points", marker: { size: 11, symbol: "diamond-open", color: PLOT_COLORS.accent2 },
-              hovertemplate: "golden row: Re %{x:.4g}, f %{y:.4g}<extra></extra>" },
+            { x: [L.waterRe, L.gasRe], y: [L.water.f, L.gas.f], type: "scatter", mode: "markers", name: "stored results", marker: { size: 11, symbol: "diamond-open", color: PLOT_COLORS.accent2 },
+              hovertemplate: "stored result: Re %{x:.4g}, f %{y:.4g}<extra></extra>" },
           ]}
           layout={{
             ...darkLayout, margin: { l: 60, r: 20, t: 20, b: 50 },

@@ -1485,6 +1485,77 @@ def run_full(wt, logdir, results):
                         "    " + x for x in fails[:20]))))
 
 
+def sweep_claims(wt, logdir):
+    """C1025: the claims the full sweep ALREADY observed, read from its log,
+    so the manifest step records them instead of re-running the gates with
+    --only (lote 47, 2026-12-22: 27 gates re-run, about 1h50).
+
+    A sweep row `PASS  <label>  (<text>)` gives gate G's claim only when ALL
+    of these hold, else G is left to --only as before:
+      * G is listed in suite_lanes.txt with the bare argv bin/curate/G.py
+        (the argv --only runs: no scope, no selftest, no flag);
+      * gate_claim.claim_in(text, G) is the whole text (the line marks
+        itself as G's claim, by the one rule the manifest uses), and no
+        other gate answers to it;
+      * the text is not exactly as long as a `cut -c1-N` of bin/runTests
+        (a row cut there may be a cut claim);
+      * every PASS row of G in the log says the same.
+    Measured on the logs of lotes 44, 45 and 46: every claim read this way
+    equals the one --only recorded on the same tree.  The seconds kept are
+    the manifest's own (the sweep row carries none)."""
+    log = logdir / "runTests-full.log"
+    lanes = wt / "bin" / "curate" / "suite_lanes.txt"
+    if not log.is_file() or not lanes.is_file():
+        return {}
+    bare = set()
+    for ln in lanes.read_text().splitlines():
+        parts = [x.strip() for x in ln.split("|", 3)]
+        m = len(parts) >= 3 and re.fullmatch(r"bin/curate/(check_\w+)\.py",
+                                             parts[2])
+        if parts[0] in ("PRE", "POST") and m:
+            bare.add(m.group(1))
+    cuts = {int(n) for n in re.findall(
+        r"cut -c1-(\d+)", (wt / "bin" / "runTests").read_text(errors="replace"))}
+    claim_mod = curate_module(wt, "gate_claim")
+    seen, bad = {}, set()
+    for ln in log.read_text(errors="replace").splitlines():
+        m = re.match(r"PASS  \S+\s+\((.*)\)\s*$", ln)
+        if not m:
+            continue
+        text = m.group(1).strip()
+        #  cut counts BYTES and the row may lose trailing blanks after it:
+        #  a text within a few bytes under a cut width may be a cut claim
+        #  (2026-12-23: three claims cut at 240 read 239 characters)
+        nb = len(m.group(1).encode())
+        if not text or any(n - 4 <= nb <= n for n in cuts):
+            continue
+        hits = [g for g in bare if claim_mod.claim_in(text, g) == text]
+        if len(hits) != 1:
+            continue
+        g = hits[0]
+        if seen.setdefault(g, text) != text:
+            bad.add(g)
+    man_p = wt / "generated" / "gateManifest.json"
+    have = (json.loads(man_p.read_text()).get("gates", {})
+            if man_p.is_file() else {})
+    out = {g: c for g, c in seen.items() if g not in bad}
+    for g in out:
+        OBSERVED_SECS[g] = float(have.get(g, {}).get("seconds") or 0.0)
+    say(f"[{stamp()}] the sweep's log holds the claim of {len(out)} gate(s); "
+        "the manifest step records those and re-runs only the rest")
+    return out
+
+
+def tracked_tree_is_clean(wt):
+    """True when no TRACKED file is modified or staged.  The sweep leaves
+    untracked by-products behind (2026-12-22: a curation proposal .dat); a
+    --only run would observe the gates on that same disk, so they do not
+    make the sweep's observations describe another tree."""
+    rc, out = run(["git", "-C", str(wt), "status", "--porcelain",
+                   "--untracked-files=no"], wt)
+    return rc == 0 and not out.strip()
+
+
 def run_preflight_whole(wt, logdir, results):
     """THE PREFLIGHT (step 6a): `bin/runTests --gates-pre`, the sweep's PRE
     section on this tree -- every gate before the case walk, the GUI tests and
@@ -2212,10 +2283,11 @@ def main(argv):
                     say(f"    {w}")
                 run_full(wt, logdir, verdict["results"])
                 head_gates = git(wt, "rev-parse", "HEAD")
+                observed.update(sweep_claims(wt, logdir))
                 verdict["notes"].append(
                     "--fast then the full sweep ran INSTEAD of scope + gates + --gui; "
-                    "its gate observations are not collected, so the manifest "
-                    "step re-runs the wanted gates with --only")
+                    "the claims its log holds whole are recorded (C1025), the "
+                    "manifest step re-runs only the other wanted gates with --only")
             else:
                 cache = None
                 if plan["cases"]:
@@ -2237,7 +2309,8 @@ def main(argv):
             verdict["manifest"] = refresh_manifest(
                 wt, base_sha, br_sha, observed, logdir, verdict["results"],
                 tree_changed=git(wt, "rev-parse", "HEAD") != head_gates
-                or not tree_is_clean(wt))
+                or not (tracked_tree_is_clean(wt) if sweep
+                        else tree_is_clean(wt)))
             sha = commit(wt, ["generated/gateManifest.json"]
                          if verdict["manifest"] else [],
                          f"integrate {label}: gate-manifest claims "
@@ -2517,7 +2590,12 @@ def runtests_label_argv(wt, label):
     """The argv bin/runTests runs for its row `label`, read from its source:
     the `bin/curate/<x>.py [args]` the row's printf follows, or the
     "<label> <script> [args]" entry of a gate loop.  None when unknown."""
-    lines = (wt / "bin" / "runTests").read_text(errors="replace").splitlines()
+    #  A printf continued with a trailing backslash names its row on the NEXT
+    #  line (20 rows, e.g. model-boundary-ledger-gate, 2026-12-22): join the
+    #  continued lines first, or such a row is "not found" and a red one
+    #  makes the whole preflight run again (C1025).
+    lines = re.sub(r"\\\n\s*", " ", (wt / "bin" / "runTests").read_text(
+        errors="replace")).splitlines()
     q = re.escape(label)
     for i, ln in enumerate(lines):
         m = re.search(r'"' + q + r'\s+(\w+\.py)((?:\s+--?[\w-]+)*)\s*"', ln)
@@ -2526,6 +2604,11 @@ def runtests_label_argv(wt, label):
                 m.group(2).split()
         if re.search(r'printf\s+"FAIL[^"]*"\s+"' + q + r'"', ln):
             for j in range(i - 1, max(0, i - 40), -1):
+                ms = re.findall(r'bin/curate/\w+\.py', lines[j])
+                if len(ms) > 1:
+                    return None       # the row runs two commands (joined
+                    #  lines: utility-limits-gate runs the gate and its
+                    #  --arms); one of them alone would not be the row
                 m = re.search(r'bin/curate/(\w+\.py)"?((?:\s+--?[\w-]+'
                               r'(?:[ =][\w./-]+)?)*)', lines[j])
                 if m:

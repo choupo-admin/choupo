@@ -76,7 +76,7 @@ export function curveFigure(ind: readonly Placed[], demand: number, showPublic: 
   const runs = (p: Placed): boolean => p.from < demand;
   const outline = (name: string, y: number[], color: string, dash?: string) => ({
     x, y, width: w, type: "bar" as const, name, marker: { color: "transparent", line: { color, width: 1.5 } },
-    hovertemplate: `%{text}: ${name} %{y:.4f} EUR/kg<extra></extra>`, text: ind.map((p) => p.id), ...(dash ? {} : {}),
+    hovertemplate: `%{text}: ${name} %{y:.4f} EUR/kg<extra></extra>`, text: ind.map((p) => p.id), textposition: "none" as const, ...(dash ? {} : {}),
   });
   const data = [
     { x, y: ind.map((p) => p.cash), width: w, type: "bar" as const, name: "cash cost", text: ind.map((p) => p.id), textposition: "outside" as const,
@@ -162,7 +162,7 @@ function Step2(): JSX.Element {
   const c = producerById(BASE_ID);
   return (
     <Frame id="step2" title={`Three costs of producer ${BASE_ID}`}>
-      {recMark(`producer ${BASE_ID}: the golden rows of the case`)}{pageMark("the direct variable cost: (C_RM + C_UT + C_WT) over the annual production")}
+      {recMark(`producer ${BASE_ID}: the stored results of the case`)}{pageMark("the direct variable cost: (C_RM + C_UT + C_WT) over the annual production")}
       <Box style={SCROLL}>
         <Table withTableBorder withColumnBorders fz="xs" data-table="three-costs">
           <Table.Thead><Table.Tr><Table.Th>cost</Table.Th><Table.Th>EUR/kg</Table.Th><Table.Th>question it answers</Table.Th><Table.Th>row</Table.Th></Table.Tr></Table.Thead>
@@ -196,7 +196,7 @@ function Step3({ ctx }: { ctx: Ctx }): JSX.Element {
       <Text size="sm" data-marginal={m === "short" ? "short" : m.id} data-market-price={price ?? ""}>
         {m === "short"
           ? "The demand exceeds the production of the industry: no producer on the curve can supply it."
-          : `The marginal producer is ${m.id}; the medium-term price of the constructed market is its cash cost, ${eur(price)} EUR/kg; its direct variable cost, the short-run floor, is ${eur(shortRunFloor(ind, ctx.demand))} EUR/kg.`}
+          : `The vertical line is the demand and the horizontal line the price.  The marginal producer is ${m.id}; the medium-term price of the constructed market is its cash cost, ${eur(price)} EUR/kg; its direct variable cost, the short-run floor, is ${eur(shortRunFloor(ind, ctx.demand))} EUR/kg.`}
       </Text>
     </Frame>
   );
@@ -359,7 +359,7 @@ function Step6({ ctx }: { ctx: Ctx }): JSX.Element {
             </Table.Tbody>
           </Table>
         </Box>
-        <Text size="xs" c="dimmed">The two ends of the year are the case's golden rows; a plant is built when the price is high and meets the low end after the lump.</Text>
+        <Text size="xs" c="dimmed">The two ends of the year are the case's stored results; a plant is built when the price is high and meets the low end after the lump.</Text>
       </Box>
     </Frame>
   );
