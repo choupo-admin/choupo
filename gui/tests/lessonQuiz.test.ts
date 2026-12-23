@@ -157,6 +157,8 @@ import { SC_QUIZ, SC_STEPS } from "../src/ui/methods/stiffChemistryLesson.js";
 import { WHY_QUIZ, WHY_STEPS } from "../src/ui/methods/whyDidItNotDryLesson.js";
 import { TOWEL_QUIZ, TOWEL_STEPS } from "../src/ui/methods/whichTowelLesson.js";
 import { WhyDidItNotDryTool } from "../src/ui/methods/WhyDidItNotDryTool.js";
+import { FD_QUIZ } from "../src/ui/methods/freezeDryingQuiz.js";
+import { FD_STEPS } from "../src/ui/methods/freezeDryingLesson.js";
 import { CRYST_QUIZ } from "../src/ui/methods/crystallizationQuiz.js";
 import { CRYST_STEPS } from "../src/ui/methods/crystallizationLesson.js";
 import { PRESS_QUIZ, PRESS_STEPS } from "../src/ui/methods/filterPressCycleLesson.js";
@@ -390,6 +392,10 @@ const QUIZZES: Partial<Record<MethodToolId, QuizEntry>> = {
     quiz: WHY_QUIZ, quizName: "WHY_QUIZ",
     lesson: WHY_STEPS, lessonName: "WHY_STEPS",
     file: "src/ui/methods/WhyDidItNotDryTool.tsx", tool: WhyDidItNotDryTool,
+  },
+  "freeze-drying": {
+    quiz: FD_QUIZ, quizName: "FD_QUIZ", lesson: FD_STEPS, lessonName: "FD_STEPS",
+    file: "src/ui/methods/FreezeDryingTool.tsx",
   },
   "crystallization": {
     quiz: CRYST_QUIZ, quizName: "CRYST_QUIZ", lesson: CRYST_STEPS, lessonName: "CRYST_STEPS",

@@ -92,7 +92,7 @@ export type MethodToolId =
   | "column-design" | "column-network" | "feed-stage"
   | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
-  | "filter-press-cycle" | "crystallization"
+  | "filter-press-cycle" | "crystallization" | "freeze-drying"
   | "filter-press-cycle"
   | "particle-size-milling"
   | "gas-line"
@@ -1611,6 +1611,17 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "The variables that select a dryer (form of the feed, heat sensitivity, scale, batch or continuous, direct or indirect heat) and a selection tree that applies the rules of Mujumdar, Perry, van 't Land and Towler to them, each rule with the page it was read at. The nine common types drawn and compared, \"not cited\" where the books are silent; co-current, counter-current and cross-flow contact from the engine's own runs, with the balances as the engine solves them; the handbooks' selection tables; the tests that precede a purchase.",
     theory: "ch:drying",
+  },
+  //  C1034 (2026-12-23, Vítor): the condenser takes the water, the pump the gas that stays a gas; the
+  //  choked duct on lavalNozzle.ts, the vapour pressure of ice from phase01_water_full.
+  {
+    id: "freeze-drying", level: "core", blurb: "Condenser, vacuum pump, choked duct, air and valve of a freeze dryer.",
+    label: "Freeze drying: where the vapor goes",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page", "reference", "assumption"],
+    teaches: "Why the condenser of a freeze dryer removes the water vapor and the vacuum pump only the gas that does not condense: the vapor pressures of ice at the temperatures of the product and of the coils; the volume of a kilogram of vapor at the chamber pressure against the volume at the pump; the choked flow of vapor through the duct and the largest drying area it serves, with the duct diameter as a control; the layer of air or nitrogen at the ice and its share of the flow in the duct; the isolation valve and the pressure rise test; the nitrogen bleed that sets the chamber pressure. Seven worked examples, three problems with solutions and a quiz of six.",
+    theory: "sec:freeze-dryer-vapor",
+    fedBy: "gui/src/ui/methods/freezeDryingTable.json (bin/curate/c1034_freeze_drying_rows.py: the sublimation line of phase01_water_full) and the gas records of lavalNozzle.ts",
   },
   //  COMMISSIONED 2026-11-21 (DEV.md 4c C464), Vitor's own story: a home
   //  dehumidifier whose temperature dips every ~4.5 h turned out to be a full

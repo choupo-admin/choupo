@@ -362,6 +362,11 @@ ENTRIES = [
        [PY, "bin/curate/c1033_crystallization_rows.py", "--check"], "build",
        note="C1033 part 1: golden rows and recorded native runs of crystalliser01 to 08 and batch05 (solubility curves, vessel volumes, "
             "size classes, moments in time) read by the chapter crystallization; needs the built engine"),
+    _e("freezeDryingTable", ["gui/src/ui/methods/freezeDryingTable.json"],
+       [PY, "bin/curate/c1034_freeze_drying_rows.py"],
+       [PY, "bin/curate/c1034_freeze_drying_rows.py", "--check"], "build",
+       note="C1034: the sublimation line of phase01_water_full beside the ice law of the record of water, read by the chapter "
+            "freeze-drying; needs the built engine"),
     _e("exchangerRatingRecorded", ["gui/src/ui/methods/exchangerRatingRecorded.json"],
        [PY, "bin/curate/c633_exchanger_rows.py"],
        [PY, "bin/curate/c633_exchanger_rows.py", "--check"], "build",

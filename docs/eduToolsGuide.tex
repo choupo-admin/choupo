@@ -3180,6 +3180,19 @@ and the rate coefficient, critical moisture and curve are hypothetical teaching
 values, not a measured dryer.
 \declaredanchor{ch:drying}
 
+\subsection*{Freeze drying: where the vapor goes \quad(\code{tool=freeze-drying})}\label{sec:edu-freeze-drying}
+A short handbook chapter on the machine that removes water as ice.  It corrects a common idea, that the vacuum pump takes the vapor away: the
+condenser takes the water, and the pump the gas that stays a gas at the coils.  A section of the machine opens the chapter, with the vapor
+stopping at the coils and the nitrogen going on to the pump, and the four pressures of the path.  Then come the vapor pressure of ice at the
+temperatures of the product and of the coils (the sublimation line of \code{phase01\_water\_full}, beside the ice law of the record of water); one kilogram
+of water as vapor, as ice and as gas at the pump, drawn as cubes to one scale; the choked flow through the duct against the pressure of
+the condenser, with the function of the Laval nozzle chapter; the drying area a duct serves, with the diameter of the duct as a control; the layer of gas at the ice
+and the share of gas in the duct; the isolation valve and the pressure rise test; and the nitrogen bleed.  Seven examples, three problems with
+solutions and a quiz of six whose keys are computed.  The rows come from \file{bin/curate/c1034\_freeze\_drying\_rows.py}; the control moves page
+arithmetic, not a run.  Limits stated on the page: an ideal nozzle in place of a duct with its valve, a gas too thin for diffusion laws around thin coils, the
+nitrogen of one pilot dryer, and two schematic figures.  Theory: Section~\ref{sec:freeze-dryer-vapor}.
+\declaredanchor{sec:freeze-dryer-vapor}
+
 \subsection*{Fault detection and diagnosis \quad(\code{tool=fault-diagnosis})}\label{sec:edu-fault-diagnosis}
 A handbook chapter on detecting and naming a plant fault by comparison: a measurement against a limit, against a model (the residual),
 against a redundant sensor, against its own history.  One section per method, each with a diagram, a live figure and a worked example:

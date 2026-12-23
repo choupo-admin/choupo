@@ -2669,6 +2669,47 @@ is \emph{drawn, not asserted}: the CSV carries every $(T,P)$ point and
 its curve tag, so a student sees the kink at the triple point and the
 direction of the melting tilt rather than taking them on faith.
 
+\subsection{The path of the vapor in a freeze dryer}\label{sec:freeze-dryer-vapor}
+
+The EduTool ``Freeze drying: where the vapor goes'' (\code{tool=freeze-drying}) reads the sublimation line of
+\file{phase01\_water\_full} between 213 and 273\,K and does the rest as page arithmetic
+(\file{gui/src/ui/methods/freezeDryingFacts.ts}).  Between those temperatures the constant-$\Hsub$ line lies at most 0.9\,\%
+above the ice law of Murphy \& Koop~\cite{MurphyKoop2005} that the record of water carries, the largest distance at the cold end.
+
+\paragraph{Who removes the water.}  Ice in the product at $T_\mathrm{f}$ sublimes and ice on the condenser at $T_\mathrm{c}$ grows because
+the pressure of the vapor lies between the two vapor pressures,
+$p_\mathrm{ice}(T_\mathrm{f}) > P_\mathrm{ch} > P_\mathrm{c} > p_\mathrm{ice}(T_\mathrm{c})$.  The vacuum pump takes only the gas that stays a gas at the coils,
+saturated with the vapor of their ice.  Per kilogram of water the two volumes are
+\begin{equation}
+  v = \frac{RT}{M P_\mathrm{ch}}, \qquad
+  V_\mathrm{pump} = \frac{w_\mathrm{g} R T_\mathrm{c}}{M_\mathrm{g}\,[P_\mathrm{c} - p_\mathrm{ice}(T_\mathrm{c})]},
+  \label{eq:freeze-dryer-volumes}
+\end{equation}
+with $w_\mathrm{g}$ the mass of non-condensable gas per mass of water.
+
+\paragraph{The duct.}  The largest flow is that of a sonic throat fed from rest at the chamber pressure, the choked flow of
+Section~\ref{sec:laval-nozzle}: proportional to $P_\mathrm{ch}$ and to the open section, and independent of $P_\mathrm{c}$ once
+$P_\mathrm{c}/P_\mathrm{ch}$ is below the critical ratio.  Divided by the sublimation rate per unit of shelf area it gives the drying area a duct can serve.
+This ideal nozzle is a quick upper value for a short duct~\cite{MarchisioGalanBarresi2018}.  It gives too much for a duct ten diameters
+long, and too little when the vapor already moves at the inlet and its static pressure is used as the stagnation pressure~\cite{BarresiMarchisio2018}.
+A butterfly valve lowers the flow further, by an equivalent length that grows with the pressure.
+
+\paragraph{Non-condensable gas.}  At the coils the gas is stagnant.  Its diffusion away from the ice balances the convection toward it,
+which gives, across a layer of thickness $\delta$,
+\begin{equation}
+  N_\mathrm{w} = \frac{D_\mathrm{w} P_\mathrm{c}}{R T \delta}\,
+  \ln\frac{P_\mathrm{c} - p_\mathrm{ice}(T_\mathrm{c})}{p_\mathrm{g,b}},
+  \label{eq:freeze-dryer-layer}
+\end{equation}
+with $p_\mathrm{g,b}$ the partial pressure of the gas outside the layer.  In the duct the gas takes part of the choked flow; the page
+evaluates the mixture with mole-average heat capacity and molar mass, and the flow of water falls while the total mass flow rises
+slightly, as the flow simulations also find~\cite{MarchisioGalanBarresi2018}.
+
+\paragraph{Validity.}  Perfect gas; the vapor at the temperature of the sublimating ice; the heat-capacity ratio of steam at 300\,K, the lowest
+temperature of the record the page shares with the nozzle chapter.  At a few pascals the gas around thin coils is no longer a
+continuum, so Eq.~(\ref{eq:freeze-dryer-layer}) shows the direction and the order of the effect.  The nitrogen per kilogram of
+water is that of one pilot dryer~\cite{BarresiRasettoMarchisio2018}.  No measured dryer is compared.
+
 % ---------------------------------------------------------------------
 \section{Saturated-liquid molar volume: the Rackett equation}\label{ch:rackett}
 
@@ -53313,6 +53354,22 @@ and activity-coefficient models. Chapters 6 (vapour pressure), 8
 \emph{Ind. Eng. Chem.}, 35, 398 (1943). The heat-of-vaporisation
 correlation.
 
+\bibitem{MurphyKoop2005} Murphy, D. M., \& Koop, T., ``Review of the vapour
+pressures of ice and supercooled water for atmospheric applications'',
+\emph{Q.\ J.\ R.\ Meteorol.\ Soc.}, 131, 1539--1565 (2005). Eq.~(7), p.~1542,
+for ice and eq.~(10), p.~1543, for supercooled water, 123--332\,K.
+
+\bibitem{MarchisioGalanBarresi2018} Marchisio, D. L., Galan, M., \& Barresi, A. A., ``Use of computational fluid dynamics for improving
+freeze-dryers design and process understanding. Part 2: Condenser duct and valve modelling'', \emph{Eur.\ J.\ Pharm.\ Biopharm.}, 129, 45--57
+(2018). Eq.~(1) and sections 3.4, 4.1 and 4.2.
+
+\bibitem{BarresiMarchisio2018} Barresi, A. A., \& Marchisio, D. L., ``Computational Fluid Dynamics data for improving freeze-dryers
+design'', \emph{Data in Brief}, 19, 1181--1213 (2018). Sections 2.2.2 and 3.6.
+
+\bibitem{BarresiRasettoMarchisio2018} Barresi, A. A., Rasetto, V., \& Marchisio, D. L., ``Use of computational fluid dynamics for improving
+freeze-dryers design and process understanding. Part 1: Modelling the lyophilisation chamber'', \emph{Eur.\ J.\ Pharm.\ Biopharm.}, 129,
+30--44 (2018). Section 4.1.3 and Fig.~7.
+
 \bibitem{ChhabraRichardson2008} Chhabra, R. P., \& Richardson, J. F. (2008).
 \emph{Non-Newtonian Flow and Applied Rheology: Engineering Applications}, 2nd ed.,
 Butterworth-Heinemann (printed page numbers; Ch.~1--3 and 8).
@@ -53543,11 +53600,6 @@ Constant of Water and Debye--H\"uckel Limiting Law Slopes'', \emph{J.\ Phys.\
 Chem.\ Ref.\ Data}, 19(2), 371--411 (1990). Eqs.~(1a) and (3), Tables~1, 2
 and~5: the permittivity and the Debye--H\"uckel slopes $A_\phi$, $A_H$, $A_J$
 of water between 238 and 573\,K at 0.1\,MPa or the saturation pressure.
-
-\bibitem{MurphyKoop2005} Murphy, D. M., \& Koop, T., ``Review of the vapour
-pressures of ice and supercooled water for atmospheric applications'',
-\emph{Q.\ J.\ R.\ Meteorol.\ Soc.}, 131, 1539--1565 (2005). Eq.~(7), p.~1542,
-for ice and eq.~(10), p.~1543, for supercooled water, 123--332\,K.
 
 \bibitem{HallSternerBodnar1988} Hall, D. L., Sterner, S. M., \& Bodnar, R. J.,
 ``Freezing point depression of NaCl--KCl--H$_2$O solutions'', \emph{Econ.\

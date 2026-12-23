@@ -141,6 +141,9 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "freezeDryingFacts.ts", "ductDiameter", 0.0, None,
+     "the diameter of a duct is a positive length with no upper physical bound, and the choked flow is page arithmetic valid at any section; "
+     "the knob runs 0.1 to 1.2 m, around the 0.1 to 0.8 m of the published dryers (C1034)", False),
     (M + "crystallizationFacts.ts", "volume", 0.0, None,
      "the volume of the vessel is a declared size with no upper physical bound; the solute balance of crystalliser02_msmpr has one root between "
      "S = 1 and the supersaturation of the feed at every volume above zero (recorded natively at 1 to 20 m3 in crystallizationTable.json); the knob runs 1 to 20 m3 (C1033)", False),
