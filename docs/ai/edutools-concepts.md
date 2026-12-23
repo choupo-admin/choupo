@@ -2,7 +2,7 @@
 
 GENERATED from `generated/conceptLinks.json` (the concepts the EduTool lessons declare) by `bin/curate/gen_ai_concepts.py`; do not edit by hand.  The catalogue of tools is `edutools.md`; this page answers a narrower question: which ONE section of which tool explains a concept, so a student is sent there rather than given a second, shorter explanation.
 
-There are 319 concepts, each with one home section, and 1598 links to them from the prose of 169 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
+There are 331 concepts, each with one home section, and 1599 links to them from the prose of 170 chapters (a first mention opens a card that names the home and jumps to it).  The home opens at `https://www.choupo.org/app/?workspace=methods&tool=<tool>&step=<section>`; the app's EduTools home lists the same concepts under "Concepts".
 
 | Concept | Other words that name it | Explained in (tool: section) | Linked from |
 |---|---|---|---|
@@ -101,7 +101,7 @@ There are 319 concepts, each with one home section, and 1598 links to them from 
 | Order of magnitude (`order-of-magnitude`) | orders of magnitude | `orders-of-magnitude`: Estimate, then compute (`step=estimate-then-compute`) | 19 chapters |
 | Diffusion time (`diffusion-time`) | time of diffusion | `orders-of-magnitude`: One ruler for three transports (`step=one-ruler-for-three-transports`) | 1 chapters |
 | Trouton's rule (`trouton-rule`) | entropy of vaporisation | `orders-of-magnitude`: Latent heat, boiling point and vapour pressure (`step=latent-heat-boiling-point-and-vapour-pressure`) | 0 chapters |
-| Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 5 chapters |
+| Logarithmic scale (`logarithmic-scale`) | logarithmic axis | `orders-of-magnitude`: What a logarithmic scale hides, and what a balance does not prove (`step=what-a-logarithmic-scale-hides-and-what-a-balance-does-not-prove`) | 6 chapters |
 | Gibbs energy (`gibbs-energy`) | Gibbs free energy, Gibbs function | `gibbs-chemical-potential`: A potential at fixed temperature and pressure (`step=a-potential-at-fixed-temperature-and-pressure`) | 24 chapters |
 | Chemical potential (`chemical-potential`) | chemical potentials | `gibbs-chemical-potential`: Open systems: what a mole of a component adds (`step=open-systems-what-a-mole-of-a-component-adds`) | 19 chapters |
 | Partial molar property (`partial-molar-property`) | partial molar properties, partial molar volume, partial molar enthalpy, partial molar quantity, partial molar quantities | `gibbs-chemical-potential`: Partial molar properties and the sum over components (`step=partial-molar-properties-and-the-sum-over-components`) | 10 chapters |
@@ -321,6 +321,18 @@ There are 319 concepts, each with one home section, and 1598 links to them from 
 | Volume-fraction average of the Hansen parameters (`hansen-blend-average`) | volume-fraction average | `solvent-mixture`: Mixture of solvents (`step=mixture-of-solvents`) | 1 chapters |
 | Nominal pipe size (`nominal-pipe-size`) | nominal size, nominal sizes | `calculated-to-bought`: Pipe: the next nominal size (`step=pipe-the-next-nominal-size`) | 0 chapters |
 | Ruth's law (`ruth-law`) | Ruth law | `filter-press-cycle`: Constant-pressure cake filtration (`step=constant-pressure-cake-filtration`) | 0 chapters |
+| Equivalent diameter of a particle (`equivalent-diameter`) | equivalent diameter of the particle, volume-equivalent diameter | `particle-size-milling`: Size of an irregular particle (`step=size-of-an-irregular-particle`) | 0 chapters |
+| Particle-size distribution (`particle-size-distribution`) | particle-size distributions, particle size distribution | `particle-size-milling`: Size distribution, by class and cumulative (`step=size-distribution-by-class-and-cumulative`) | 0 chapters |
+| Passing size (d10, d50, d80) (`passing-size`) | passing size, passing sizes | `particle-size-milling`: Characteristic sizes d10, d50 and d80, and the mean surface size d32 (`step=characteristic-sizes-d10-d50-and-d80-and-the-mean-surface-size-d32`) | 0 chapters |
+| Mean surface size d32 (Sauter mean diameter) (`mean-surface-size`) | mean surface size, mean surface sizes | `particle-size-milling`: Characteristic sizes d10, d50 and d80, and the mean surface size d32 (`step=characteristic-sizes-d10-d50-and-d80-and-the-mean-surface-size-d32`) | 0 chapters |
+| Specific surface of a powder (`powder-specific-surface`) | specific surface of the powder, surface per volume | `particle-size-milling`: Specific surface (`step=specific-surface`) | 0 chapters |
+| Selection function (`selection-function`) | selection functions | `particle-size-milling`: Breakage as a balance over the size classes (`step=breakage-as-a-balance-over-the-size-classes`) | 0 chapters |
+| Breakage function (`breakage-function`) | breakage functions | `particle-size-milling`: Breakage as a balance over the size classes (`step=breakage-as-a-balance-over-the-size-classes`) | 0 chapters |
+| Grinding extent (`grinding-extent`) | grinding extents | `particle-size-milling`: Product of a mill: grinding extent and mixing (`step=product-of-a-mill-grinding-extent-and-mixing`) | 0 chapters |
+| Bond work index (`bond-work-index`) | Bond's work index, work index | `particle-size-milling`: Specific energy and Bond's law (`step=specific-energy-and-bond-s-law`) | 0 chapters |
+| Partition curve (`partition-curve`) | partition curves | `particle-size-milling`: Screening: partition curve, cut size and bypass (`step=screening-partition-curve-cut-size-and-bypass`) | 0 chapters |
+| Cut size of a screen or classifier (`screen-cut-size`) | cut size of a screen, cut size of the screen, cut size of the classifier | `particle-size-milling`: Screening: partition curve, cut size and bypass (`step=screening-partition-curve-cut-size-and-bypass`) | 0 chapters |
+| Circulating load (`circulating-load`) | circulating loads | `particle-size-milling`: Closed circuit and circulating load (`step=closed-circuit-and-circulating-load`) | 0 chapters |
 | Friction factor (`friction-factor`) | friction factors | `flow-in-a-line`: Friction factor (`step=friction-factor`) | 6 chapters |
 | Mach number (`mach-number`) | Mach numbers | `laval-nozzle`: Sound: the Mach number (`step=sound-the-mach-number`) | 2 chapters |
 | Tangent-plane distance (`tangent-plane-distance`) | tangent plane distance | `how-many-phases`: Tangent-plane distance (`step=tangent-plane-distance`) | 4 chapters |

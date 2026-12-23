@@ -789,7 +789,8 @@
         "uf-virtual-lab",
         "batch-membrane",
         "fluidised-beds",
-        "filter-press-cycle"
+        "filter-press-cycle",
+        "particle-size-milling"
       ],
       "groups": [
         {
@@ -913,6 +914,14 @@
           "entry": "filter-press-cycle",
           "tools": [
             "filter-press-cycle"
+          ]
+        },
+        {
+          "id": "size-reduction",
+          "title": "Particle size and size reduction",
+          "entry": "particle-size-milling",
+          "tools": [
+            "particle-size-milling"
           ]
         }
       ]
@@ -2391,8 +2400,8 @@
       ]
     }
   ],
-  "liveTools": 171,
-  "registryTools": 171,
+  "liveTools": 172,
+  "registryTools": 172,
   "tools": [
     {
       "id": "thermodynamic-system",
@@ -4954,6 +4963,20 @@
       ],
       "alt": [],
       "href": "/app/?workspace=methods&tool=filter-press-cycle"
+    },
+    {
+      "id": "particle-size-milling",
+      "label": "Particle size, milling and screening",
+      "blurb": "Size distributions, breakage in a mill, screens and the closed circuit.",
+      "level": "core",
+      "discipline": "Separations & phase equilibria",
+      "teaches": "Particle size and its reduction: the equivalent diameters of an irregular particle, the size distribution by class and cumulative, d10, d50, d80 and the mean surface size d32 as a ratio of moments, the specific surface; breakage as a balance over the size classes (selection and breakage functions), the grinding extent with and without mixing, the specific energy beside Bond's law; the partition curve of a screen with its cut size and bypass; and the closed grinding circuit with its circulating load, set beside one pass of the same mill to the same d80. One knob runs the two mills of mill02_bond_crosscheck; four worked problems and a quiz of seven.",
+      "origins": [
+        "engine",
+        "page"
+      ],
+      "alt": [],
+      "href": "/app/?workspace=methods&tool=particle-size-milling"
     },
     {
       "id": "gas-line",

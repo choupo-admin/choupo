@@ -2897,6 +2897,23 @@ engine run at $V_*$ itself.  Seven worked examples, among them the constants of 
 example recorded in the case's anchor rows, the loss of rate by opening early or late and the number of presses; seven problems.
 \declaredanchor{sec:cakeFilter-batchPress}
 
+\subsection*{Particle size, milling and screening \quad(\code{tool=particle-size-milling})}\label{sec:edu-particle-size-milling}
+A handbook chapter on the size of particles and on the two operations that change it, run on seven bundled cases
+(\code{psd01\_grid\_and\_moments}, \code{mill01} to \code{mill03}, \code{screen01}, \code{screen02} and
+\code{circuit01\_herbstFuerstenau\_closedCircuit}).  Nine sections, one per quantity: the equivalent diameters of an irregular
+particle; the size distribution by class and cumulative; $d_{10}$, $d_{50}$, $d_{80}$ and the mean surface size $d_{32} = M_3/M_2$; the
+specific surface $6/d_{32}$; breakage as a balance over the size classes, with its selection and breakage functions; the grinding
+extent and the two limits of mixing; the specific energy beside Bond's law; the partition curve of a screen with its cut size and
+bypass; and the closed circuit.  Five figures: one distribution drawn twice on one size axis, the arrows of the breakage function over
+the bars of the selection function, feed and product of two mills, the partition curve, and the circuit as equipment with the flows of
+the run on its lines.  One control, the specific energy of both mills of \code{mill02\_bond\_crosscheck} (0.5 to 8~kWh/t), runs the
+engine and redraws the product curves.  The shares of the breakage function are read from a run of \code{mill01} with a residence time
+so short that almost nothing breaks twice, and the closed circuit is set beside one pass of the same mill brought to the same $d_{80}$;
+both come from \file{bin/curate/c1033\_milling\_runs.py}.  Four worked problems and a quiz of seven.  Which mill or screen suits a size
+range is left to handbooks.
+Theory: Sections~\ref{sec:size-grid}, \ref{sec:mill}, \ref{sec:mill-bond}, \ref{sec:screen} and \ref{sec:grinding-circuit}.
+\declaredanchor{sec:size-grid}
+
 \subsection*{The Phase equilibrium family \quad(\code{family=phase-equilibrium})}
 Phase equilibrium is read as one family of two chapters, in the order of the curricular tree (\file{docs/design/c674-edutools-home-tree.md}; branch path: 2. Thermodynamics $>$ Mixtures and phase equilibrium $>$ Phase equilibrium): \emph{Phase stability and the tangent plane} (\code{how-many-phases}) and \emph{Pair parameters from the solubility of a solid} (\code{sle-pair}); the order is a suggestion, not a lock.
 

@@ -537,6 +537,12 @@ export const CURRICULUM_TREE: TreeNode =
                 { tool: "filter-press-cycle", label: "Filter press", why: "Best volume per cycle of a filter press and its flat maximum." },
               ],
             },
+            {
+              id: "size-reduction", title: "Particle size and size reduction",
+              children: [
+                { tool: "particle-size-milling", label: "Milling and screening", why: "Size distributions, breakage in a mill, the partition curve of a screen and the closed grinding circuit." },
+              ],
+            },
           ],
         },
       ],

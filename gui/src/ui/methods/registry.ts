@@ -93,6 +93,7 @@ export type MethodToolId =
   | "fitted-model-limits"
   | "control-valve" | "compressor-choice" | "calculated-to-bought"
   | "filter-press-cycle"
+  | "particle-size-milling"
   | "gas-line"
   | "laval-nozzle"
   | "flow-in-a-line"
@@ -2884,6 +2885,16 @@ export const METHOD_TOOLS: MethodTool[] = [
     origins: ["engine", "page", "reference", "assumption"],
     teaches: "Constant-pressure cake filtration: Ruth's law derived, K_p and B from the engine's own properties and set beside the printed answers of the textbook example, the cycle as filtration, washing and a dead time, and the average rate over the whole cycle, whose maximum lies where the time that grows as V squared equals the dead time. Seven worked examples on the engine's run of filter02_caco3_pressWashing, one more engine run at the best volume, the loss of rate by opening early or late, and the number of presses.",
     theory: "sec:cakeFilter-batchPress",
+  },
+  //  C1033 part 3 (2026-12-23): the size distribution, the mill as a balance over the size classes, the screen's partition
+  //  curve and the closed circuit, on native runs of the solids cases (bin/curate/c1033_milling_runs.py).
+  {
+    id: "particle-size-milling", level: "core", blurb: "Size distributions, breakage in a mill, screens and the closed circuit.",
+    label: "Particle size, milling and screening",
+    discipline: "Separations & phase equilibria", kind: "construction", status: "live",
+    origins: ["engine", "page"],
+    teaches: "Particle size and its reduction: the equivalent diameters of an irregular particle, the size distribution by class and cumulative, d10, d50, d80 and the mean surface size d32 as a ratio of moments, the specific surface; breakage as a balance over the size classes (selection and breakage functions), the grinding extent with and without mixing, the specific energy beside Bond's law; the partition curve of a screen with its cut size and bypass; and the closed grinding circuit with its circulating load, set beside one pass of the same mill to the same d80. One knob runs the two mills of mill02_bond_crosscheck; four worked problems and a quiz of seven.",
+    theory: "sec:size-grid",
   },
   //  COMMISSIONED 2026-11-25 (DEV.md 4c C506, the page of its engine half): an
   //  all-vapour inlet to the `pipe` unit is a compressible isothermal gas line.

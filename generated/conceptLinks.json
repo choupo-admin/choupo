@@ -1,9 +1,9 @@
 {
   "note": "DERIVED by loading gui/src/ui/methods/conceptIndex.ts through the project's own Vite config -- the list the application resolves its concept links from.  DO NOT EDIT BY HAND: regenerate with bin/curate/concept_links.mjs.",
   "generatedFrom": "gui/src/ui/methods/*Lesson.ts",
-  "conceptCount": 319,
-  "linkCount": 1598,
-  "chapterCount": 169,
+  "conceptCount": 331,
+  "linkCount": 1599,
+  "chapterCount": 170,
   "concepts": [
     {
       "id": "exact-differential",
@@ -2860,6 +2860,10 @@
         },
         {
           "tool": "bode",
+          "marks": 1
+        },
+        {
+          "tool": "particle-size-milling",
           "marks": 1
         }
       ]
@@ -10784,6 +10788,179 @@
       "linkedFrom": []
     },
     {
+      "id": "equivalent-diameter",
+      "name": "Equivalent diameter of a particle",
+      "terms": [
+        "equivalent diameter of a particle",
+        "equivalent diameter of the particle",
+        "volume-equivalent diameter"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "size-of-an-irregular-particle",
+      "title": "Size of an irregular particle",
+      "linkedFrom": []
+    },
+    {
+      "id": "particle-size-distribution",
+      "name": "Particle-size distribution",
+      "terms": [
+        "particle-size distribution",
+        "particle-size distributions",
+        "particle size distribution"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "size-distribution-by-class-and-cumulative",
+      "title": "Size distribution, by class and cumulative",
+      "linkedFrom": []
+    },
+    {
+      "id": "passing-size",
+      "name": "Passing size (d10, d50, d80)",
+      "terms": [
+        "passing size",
+        "passing sizes"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "characteristic-sizes-d10-d50-and-d80-and-the-mean-surface-size-d32",
+      "title": "Characteristic sizes d10, d50 and d80, and the mean surface size d32",
+      "linkedFrom": []
+    },
+    {
+      "id": "mean-surface-size",
+      "name": "Mean surface size d32 (Sauter mean diameter)",
+      "terms": [
+        "mean surface size",
+        "mean surface sizes"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "characteristic-sizes-d10-d50-and-d80-and-the-mean-surface-size-d32",
+      "title": "Characteristic sizes d10, d50 and d80, and the mean surface size d32",
+      "linkedFrom": []
+    },
+    {
+      "id": "powder-specific-surface",
+      "name": "Specific surface of a powder",
+      "terms": [
+        "specific surface of a powder",
+        "specific surface of the powder",
+        "surface per volume"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "specific-surface",
+      "title": "Specific surface",
+      "linkedFrom": []
+    },
+    {
+      "id": "selection-function",
+      "name": "Selection function",
+      "terms": [
+        "selection function",
+        "selection functions"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "breakage-as-a-balance-over-the-size-classes",
+      "title": "Breakage as a balance over the size classes",
+      "linkedFrom": []
+    },
+    {
+      "id": "breakage-function",
+      "name": "Breakage function",
+      "terms": [
+        "breakage function",
+        "breakage functions"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "breakage-as-a-balance-over-the-size-classes",
+      "title": "Breakage as a balance over the size classes",
+      "linkedFrom": []
+    },
+    {
+      "id": "grinding-extent",
+      "name": "Grinding extent",
+      "terms": [
+        "grinding extent",
+        "grinding extents"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "product-of-a-mill-grinding-extent-and-mixing",
+      "title": "Product of a mill: grinding extent and mixing",
+      "linkedFrom": []
+    },
+    {
+      "id": "bond-work-index",
+      "name": "Bond work index",
+      "terms": [
+        "Bond work index",
+        "Bond's work index",
+        "work index"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "specific-energy-and-bond-s-law",
+      "title": "Specific energy and Bond's law",
+      "linkedFrom": []
+    },
+    {
+      "id": "partition-curve",
+      "name": "Partition curve",
+      "terms": [
+        "partition curve",
+        "partition curves"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "screening-partition-curve-cut-size-and-bypass",
+      "title": "Screening: partition curve, cut size and bypass",
+      "linkedFrom": []
+    },
+    {
+      "id": "screen-cut-size",
+      "name": "Cut size of a screen or classifier",
+      "terms": [
+        "cut size of a screen",
+        "cut size of the screen",
+        "cut size of the classifier"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "screening-partition-curve-cut-size-and-bypass",
+      "title": "Screening: partition curve, cut size and bypass",
+      "linkedFrom": []
+    },
+    {
+      "id": "circulating-load",
+      "name": "Circulating load",
+      "terms": [
+        "circulating load",
+        "circulating loads"
+      ],
+      "not": [],
+      "tool": "particle-size-milling",
+      "toolLabel": "Particle size, milling and screening",
+      "key": "closed-circuit-and-circulating-load",
+      "title": "Closed circuit and circulating load",
+      "linkedFrom": []
+    },
+    {
       "id": "friction-factor",
       "name": "Friction factor",
       "terms": [
@@ -18427,6 +18604,17 @@
       "label": "Cake filtration: the filter-press cycle",
       "homes": 1,
       "marks": []
+    },
+    {
+      "tool": "particle-size-milling",
+      "label": "Particle size, milling and screening",
+      "homes": 12,
+      "marks": [
+        {
+          "concept": "logarithmic-scale",
+          "in": "Size distribution, by class and cumulative"
+        }
+      ]
     },
     {
       "tool": "gas-line",

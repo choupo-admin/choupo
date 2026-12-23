@@ -193,6 +193,12 @@ ENTRIES = [
        note="C1012 S5: rows of the `expected` goldens of hen01_four_stream_mer and hen02_cross_pinch (duties, terminal "
             "temperatures and areas the design specification solved, the pinch pass's own KPIs); no engine is run, the "
             "goldens are what a run printed"),
+    _e("particleSizeMillingTable", ["gui/src/case/particleSizeMillingTable.json"],
+       [PY, "bin/curate/c1033_milling_runs.py"],
+       [PY, "bin/curate/c1033_milling_runs.py", "--check"], "build",
+       note="C1033: native runs of psd01, mill01 to mill03, screen01, screen02 and circuit01 (each KPI held to its golden row), "
+            "of mill01 at a residence time of 0.001 min, of mill02 at five specific energies and of circuit01 without its "
+            "classifier, read by the chapter particle-size-milling; needs the built engine (CHOUPO_BIN or CHOUPO_SOLVE)"),
     _e("waterTarget", ["gui/src/case/waterTarget.json"],
        [PY, "bin/curate/c1012_water_target.py"],
        [PY, "bin/curate/c1012_water_target.py", "--check"], "build",

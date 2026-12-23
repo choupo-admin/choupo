@@ -141,6 +141,10 @@ def knobs(root):
 #  A bound: None (unbounded), a number, ("read", path, regex, scale) or ("expr", "python expression").
 #  In an expression `k("id")` is the file's knob `id` with .min .max .dflt.
 DOMAINS = [
+    (M + "particleSizeMillingFacts.ts", "specificEnergy", 0.5, 8.0,
+     "the specific energy of the two mills of mill02_bond_crosscheck runs over the range of the recorded sweep (0.5 to 8 kWh/t, five "
+     "native runs in particleSizeMillingTable.json): the solid leaves at most 34 K warmer, inside the 298 to 600 K window of the heat "
+     "capacity of calcite, and the first-order rates are the limestone's published ones (C1033)", False),
     (M + "chemicalCompetitionFacts.ts", "demand", 0.0, 3985.9,
      "the demand of the cost-curve chapter lies between zero and the production of the eight producers together, 3985.8 kt/yr "
      "(recorded in chemicalCompetitionTable.json); the knob runs 300 to 3900 kt/yr, and a demand above the production of the industry without producer B "
