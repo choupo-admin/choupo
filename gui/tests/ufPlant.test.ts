@@ -204,6 +204,12 @@ describe("problems 5 to 11 and the mounted page", () => {
     expect(ps[0]!.lines.join(" ")).toContain("3.91");
     expect(ps[2]!.lines.join(" ")).toContain("8");
   });
+  it("Problem 11 places C* inside the tested concentrations and c_g/e beyond them, and names the omission that moves the area most", () => {
+    const text = ps.find((p) => p.n === 11)!.lines.join(" ");
+    const [, lo, hi, cStar, cgE] = text.match(/tested (\S+) to (\S+) g\/L\.  C\* = (\S+) g\/L .* c_g\/e = (\S+) g\/L beyond/)!.map(Number) as number[];
+    expect(cStar!).toBeGreaterThan(lo!); expect(cStar!).toBeLessThanOrEqual(hi!); expect(cgE!).toBeGreaterThan(hi!);
+    expect(text).toContain("k moves the area most");
+  });
   it("the problems carry no reader address", () => {
     const text = ps.map((p) => [p.title, p.statement, ...p.lines, p.error].join(" ")).join(" ");
     expect(/\b(you|your|yours)\b/i.test(text)).toBe(false);

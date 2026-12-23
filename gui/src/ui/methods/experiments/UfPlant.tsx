@@ -379,9 +379,10 @@ export function ufPlantProblems(run: UfRun = RUN): Problem[] {
       statement: "List what the model leaves out when the 0.036 m² of the bench become the area of the plant, and say which omission moves the answer most.",
       lines: [
         `The flux law carries the k = ${g3(k)} L/(m² h) and c_g = ${g3(cg)} g/L fitted at ${g3(run.area_m2 * 1e4)} cm² and a fixed cross-flow; on a plant of many modules in parallel k changes with the velocity along each channel and with the viscosity of the concentrate, while the law holds it fixed.`,
-        `C* = ${g3(CdT)} g/L and c_g/e = ${g3(CdE)} g/L lie above the concentrations tested at the bench (${Math.min(...tested)}-${Math.max(...tested)} g/L): they are extrapolations of the gel law, and the osmotic pressure of the polymer near 100 g/L is not in the model.`,
+        `The bench tested ${Math.min(...tested)} to ${Math.max(...tested)} g/L.  C* = ${g3(CdT)} g/L lies at the top of that range and c_g/e = ${g3(CdE)} g/L beyond it, where the gel law is extrapolated, and the osmotic pressure of the polymer near 100 g/L is not in the model.`,
         "The polymer is taken as fully retained, the salt rejection as constant, the temperature as constant; fouling, cleaning cycles, pressure drop along the channels and the hold-up of the loop are absent, as is the time to refill and the labour outside the run.",
         "The cost sheet prices a single cycle's factors as constants: no price of scale, no learning, no downtime.",
+        `Of these, the fixed k moves the area most: the area of Problem 6 is inversely proportional to k, so a coefficient lower by a fifth asks for ${g3((1 / 0.8 - 1) * 100)} % more area, while moving C_D from ${g3(CdE)} to ${g3(CdT)} g/L changes it only from ${g3(pE.A_req_m2)} to ${g3(pT.A_req_m2)} m².`,
       ],
       error: "Quoting an area to four figures when the film coefficient behind it has the uncertainty of a three-point fit." },
   ];
