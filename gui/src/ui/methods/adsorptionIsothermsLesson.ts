@@ -447,8 +447,8 @@ export const ISO_LIMITS: readonly LessonLimit[] = [
   {
     id: "range",
     title: "Measured range",
-    body: "Outside the concentrations measured, the three models diverge -- Freundlich keeps "
-      + "rising where Langmuir levels off -- and nothing in the data says which is right.  "
+    body: "Outside the concentrations measured, the three models diverge (Freundlich keeps "
+      + "rising where Langmuir levels off), and nothing in the data says which is right.  "
       + "The page shades that region on every plot and marks a batch target that falls in it.",
   },
   {

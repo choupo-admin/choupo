@@ -39,6 +39,7 @@ import { Box, Group, Loader, Stack, Table, Text, Title } from "@mantine/core";
 import { useMethodRun, type DictOverride } from "../../case/methodRun.js";
 import type { RunResult } from "../../adapters/SolverAdapter.js";
 import { LessonDocument, type LessonBlock, type LessonDoc, type Piece } from "./lessonDocument.js";
+import { niceTicks } from "./axisTicks.js";
 import { OriginMark } from "./origin.js";
 import type { EngineRun } from "./originKinds.js";
 import {
@@ -103,7 +104,7 @@ export function AdsorptionSystemFigure(): JSX.Element {
 
 /** The isotherms, as data: a test reads the names, forms and sources. */
 export const ISOTHERM_KINDS = [
-  { id: "henry", name: "Henry (linear)", form: "q = K c", use: "dilute limit of every other form; trace solute; a gate case for a code", source: "the limit of the others", engine: "read by the engine's adsorbent records" },
+  { id: "henry", name: "Henry (linear)", form: "q = K c", use: "dilute limit of the Langmuir, BET and Toth forms; trace solute", source: "the limit of the forms named", engine: "read by the engine's adsorbent records" },
   { id: "langmuir", name: "Langmuir", form: "q = q_max K c / (1 + K c)", use: "uniform surface, one layer, saturation; the standard form for gases on zeolites and carbons", source: "Langmuir 1918", engine: "read by the engine's adsorbent records; extended to mixtures in the bed" },
   { id: "freundlich", name: "Freundlich", form: "q = K_F c^(1/n)", use: "a middle range of concentration, no saturation; dilute liquids on carbon", source: "Freundlich 1907", engine: "fitted on the page of the Isotherm chapter" },
   { id: "bet", name: "BET", form: "q = q_m C x / ((1 - x)(1 - x + C x)), x = p / p_sat", use: "several layers on a surface, near saturation; the surface area from nitrogen at 77 K", source: "Brunauer, Emmett and Teller 1938", engine: "not read by the engine" },
@@ -139,8 +140,9 @@ function IsothermKindsFigure(): JSX.Element {
       </Box>
       <Text size="xs" c="dimmed" mt={4} data-figure-caption="">
         The kinds of isotherm.  q is the loading, c the concentration (the partial pressure p for a gas), q_max
-        the saturation loading, K, K_F, b, t, n, C and E parameters regressed on measured points.  Each form
-        but Freundlich's reduces to the linear one at low concentration; Freundlich's stays a power law.
+        the saturation loading, K, K_F, b, t, n, C and E parameters regressed on measured points.  At low
+        concentration the forms of Langmuir, BET and Toth reduce to the linear one, those of Freundlich and
+        Sips to a power law, and the Dubinin forms to neither.
       </Text>
       <OriginMark of={["reference", "page"]}
         note="the forms and their uses are those of the textbooks and papers in the list below; which of them the engine reads is the page's reading of the engine's adsorbent records" />
@@ -159,17 +161,17 @@ function Chart({ series, xLabel, yLabel, xMax, yMax, marks, aria }: {
   const W = 420, H = 250, ml = 52, mr = 14, mt = 14, mb = 40;
   const X = (v: number): number => ml + (v / xMax) * (W - ml - mr);
   const Y = (v: number): number => H - mb - (v / yMax) * (H - mt - mb);
-  const ticks = [0, 0.25, 0.5, 0.75, 1];
+  const xTicks = niceTicks(0, xMax), yTicks = niceTicks(0, yMax);
   const t = { fontSize: 10, fill: "currentColor" } as const;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" style={{ maxWidth: 520, display: "block", margin: "0 auto" }} role="img" aria-label={aria}>
       <line x1={ml} y1={H - mb} x2={W - mr} y2={H - mb} stroke="currentColor" strokeWidth={1} />
       <line x1={ml} y1={mt} x2={ml} y2={H - mb} stroke="currentColor" strokeWidth={1} />
-      {ticks.map((f) => (
-        <g key={f}>
-          <text x={X(f * xMax)} y={H - mb + 13} textAnchor="middle" {...t}>{g3(f * xMax)}</text>
-          <text x={ml - 5} y={Y(f * yMax) + 3} textAnchor="end" {...t}>{g3(f * yMax)}</text>
-        </g>
+      {xTicks.map((v) => (
+        <text key={`x${v}`} x={X(v)} y={H - mb + 13} textAnchor="middle" {...t}>{v}</text>
+      ))}
+      {yTicks.map((v) => (
+        <text key={`y${v}`} x={ml - 5} y={Y(v) + 3} textAnchor="end" {...t}>{v}</text>
       ))}
       <text x={(ml + W - mr) / 2} y={H - 6} textAnchor="middle" {...t}>{xLabel}</text>
       <text x={12} y={(mt + H - mb) / 2} textAnchor="middle" transform={`rotate(-90 12 ${(mt + H - mb) / 2})`} {...t}>{yLabel}</text>
@@ -332,7 +334,7 @@ function BedCard({ f, busy, err }: { f: BedFacts | null; busy: boolean; err: str
             time of the page, from the loading at the end of the run, is {g4(f.tStPage)} s, within {g3(100 * Math.abs(f.tStRelDiff))} % of
             the engine's {g4(f.tSt)} s.  The page does not close to the figure the engine prints: the engine takes the loading
             in equilibrium with the feed at the feed state, the page the mean loading of a bed that has a
-            pressure drop of {g3(f.dP)} Pa from its inlet to its outlet, and the difference is of that order.  Almost all of R,
+            pressure drop of {g3(f.dP)} Pa from its inlet to its outlet, and the difference is of that order.  Almost all of R,{" "}
             {g3(100 * (1 - f.voidShare))} %, is the solid.
           </Text>
           <Text size="sm" mt={4} data-rates-read="">

@@ -226,9 +226,8 @@ A = \frac{L}{mG},\qquad R = 1 - \frac{y_\mathrm{out}}{y_\mathrm{in}}`,
       { sym: "R", means: "recovery: fraction of the entering solute that is "
         + "absorbed", unit: "-" },
     ],
-    note: "Treybal Eq. (8.50), written for x_in = 0.  A test "
-      + "(tests/transferUnit.test.ts) holds the closed form and the log-mean form to "
-      + "a numerical integral of dy/(y - y*).",
+    note: "Treybal Eq. (8.50), written for x_in = 0.  Example 3 sets the closed form "
+      + "and the log-mean form beside a numerical integral of dy/(y - y*).",
   },
   {
     n: 4,
@@ -269,7 +268,7 @@ A = \frac{L}{mG},\qquad R = 1 - \frac{y_\mathrm{out}}{y_\mathrm{in}}`,
       + "rate.  \\(H_{OG}\\) is not a constant of the packing: it changes with the flows, "
       + "with the physical properties and, through \\(\\lambda H_L\\), with the slope of "
       + "the equilibrium line.  The chapter draws no curve of \\(H_{OG}\\) against flow; "
-      + "the engine's values along one bed are in the last section.",
+      + "the engine's values along one bed are in the section Packed column of the engine.",
     note: "Chilton, T. H. and Colburn, A. P. (1935), Ind. Eng. Chem. 27, "
       + "255-260.  The paper is cited as its record reads on Crossref; "
       + "the statement about constancy is Treybal's, after his Eq. (8.25).",
@@ -326,8 +325,8 @@ N_t = \frac{\ln\!\left[\dfrac{x_T/(1-x_T)}{x_B/(1-x_B)}\right]}{\ln\alpha}\quad\
     n: 7,
     title: "Packed column of the engine",
     body: "The engine computes a packed height in the distillation column, for a "
-      + "binary bed at total reflux; its absorber unit counts theoretical stages by "
-      + "the Kremser method (Absorber.H); the packed absorber (PackedAbsorber.H) integrates "
+      + "binary bed at total reflux; its absorber unit solves the balances of a "
+      + "declared number of ideal stages (Absorber.cpp); the packed absorber (PackedAbsorber.H) integrates "
       + "a plug-flow packed bed of a given height and diameter, cell by cell.  The film "
       + "coefficients, the effective area, the holdup and the pressure drop come from "
       + "the correlation named in the case's packing block: Rocha, Bravo and Fair "
@@ -378,9 +377,8 @@ export const TRANSFER_UNIT_LIMITS: readonly LessonLimit[] = [
       + "lambda (the engine's H_OG = H_G + lambda H_L)." },
   { id: "bed", title: "One bed, a distillation at total reflux",
     body: "The engine panel runs one case.  It does not show an absorber "
-      + "at the A of the sliders, because the packed absorber is not a "
-      + "Choupo unit; the sliders are the page's own arithmetic, held by a "
-      + "test to a numerical integral of the definition." },
+      + "at the A of the sliders: the sliders are the page's own arithmetic, "
+      + "on straight equilibrium and operating lines." },
   { id: "axial", title: "Plug flow of both phases",
     body: "Both numbers assume plug flow of each phase.  A real bed with "
       + "axial mixing or liquid maldistribution needs more packing than "

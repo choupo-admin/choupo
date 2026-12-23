@@ -452,7 +452,7 @@ export const BREAKTHROUGH_LIMITS:
       + "mesh entry below). The identity of the section Stoichiometric front, the integral of "
       + "1 - c_out/c_in equal to t_st, is exact for the conservative scheme, "
       + "and the engine publishes both sides, integral_anchor beside "
-      + "t_stoichiometric; they agree here to a relative gap of 2.5e-8, the "
+      + "t_stoichiometric; they agree here to a few parts in 10⁸, the "
       + "trapezoid being truncated at the end time. The engine prints R_f, "
       + "u_zone and t_st before it integrates and publishes R_f and t_st as "
       + "KPIs (retention_factor_<i>). R_f is measured against the "
@@ -492,16 +492,16 @@ export const BREAKTHROUGH_LIMITS:
       + "and the stream is the explanation; the plotted CO2 "
       + "balance itself closes at machine level. What the assumption distorts "
       + "is the speed at which the front is carried. `flowModel ergun` needs "
-      + "no such stream, and other cases in the corpus run it.",
+      + "no such stream, and other fixed-bed tutorials run it.",
   },
   {
     id: "single-adsorbate",
     title: "Single adsorbate",
     body: "The chapter case feeds 15 % CO2 in helium; helium carries no isotherm "
       + "record on 13X, so it is transported and never adsorbs. The engine's "
-      + "mixture loading IS the competitive extended Langmuir — a strong "
+      + "mixture loading is the competitive extended Langmuir — a strong "
       + "adsorbate suppresses a weak one through the shared site denominator "
-      + "— but no fixed-bed case in the corpus runs two adsorbing species, so "
+      + "— but no fixed-bed tutorial runs two adsorbing species, so "
       + "nothing on this plot exercises it. The roll-up and displacement a "
       + "real multi-component front shows, where a weakly held species is "
       + "pushed out ahead of a strongly held one and briefly leaves at more "
@@ -545,7 +545,7 @@ export const BREAKTHROUGH_LIMITS:
       + "starts each cycle with whatever the last regeneration failed to "
       + "strip, so its usable swing is smaller than q* and its service "
       + "breakthrough time is shorter than the one drawn from a clean bed. "
-      + "The corpus carries the regeneration steps — a concentration-swing "
+      + "The tutorials carry the regeneration steps — a concentration-swing "
       + "purge, a hot purge, cycling to a cyclic steady state — as separate "
       + "cases; none of them is this plot.",
   },

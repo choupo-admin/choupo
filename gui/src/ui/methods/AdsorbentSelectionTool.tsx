@@ -104,13 +104,12 @@ export const DH_KNOB: PanelKnob = {
 /** Wankat takes the feed gas heat capacity as about 1.0 kJ/(kg K). */
 export const CP_FEED = 1.0;
 
-/** A page reference, drawn small.  The title holds what is on the page and
- *  the PDF page of the literature folder, so a reader can open it. */
+/** A page reference, drawn small.  The title holds what is on the page. */
 export function CiteMark({ cite }: { cite: Cite }): JSX.Element {
   const s = SOURCES[cite.src];
   return (
     <Text span size="xs" c="dimmed" data-cite={`${cite.src}:${cite.page}`}
-      title={`${s.cite} -- p. ${cite.page}, PDF page ${cite.pdfPage} of ${s.file}: ${cite.what}`}
+      title={`${s.cite} -- p. ${cite.page}: ${cite.what}`}
       style={{ whiteSpace: "nowrap" }}>
       {" "}[{s.short} p. {cite.page}]
     </Text>
@@ -310,7 +309,8 @@ function Matrix({ open, setOpen }: {
                     {c
                       ? (
                         <Badge variant="light" size="sm" color={ROLE_COLOR[c.role]}
-                          style={{ cursor: "pointer" }}
+                          style={{ cursor: "pointer", maxWidth: "none" }}
+                          styles={{ label: { whiteSpace: "nowrap", overflowWrap: "normal" } }}
                           onClick={() => toggle(s.id)}>
                           {ROLE_WORD[c.role]}
                         </Badge>
@@ -385,8 +385,8 @@ function CountBars(): JSX.Element {
             <Group key={r.id} gap={8} wrap="nowrap" data-count={r.id}>
               <Text size="xs" style={{ width: 150, flexShrink: 0 }}>{a.label}</Text>
               <Box style={{
-                height: 12, borderRadius: 2, minWidth: 2,
-                width: `${(100 * r.count) / top}%`, maxWidth: "55%",
+                height: 12, borderRadius: 2, minWidth: 2, flexShrink: 0,
+                width: `${(55 * r.count) / top}%`,
                 background: r.count > 0 ? "var(--mantine-color-teal-6)" : "transparent",
               }} />
               <Text size="xs">{r.count}{r.dominantIn > 0 ? ` (dominant in ${r.dominantIn})` : ""}</Text>
@@ -863,7 +863,7 @@ export function AdsorbentSelectionTool(): JSX.Element {
       id: "classes", title: "Classes of adsorbent",
       pieces: [
         { kind: "step", n: 1 },
-        { kind: "bench", node: <OriginMark of="reference" note="every value beside its page; PDF page in the tooltip" /> },
+        { kind: "bench", node: <OriginMark of="reference" note="every value beside its page" /> },
         { kind: "bench", node: <AdsorbentTable /> },
       ],
     },

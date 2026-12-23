@@ -196,8 +196,8 @@ export const BATCH_STEPS: readonly LessonStep[] = [
       + "more than half in the first stage.  The page finds the best share of two stages by a "
       + "golden-section search on \\(\\phi\\) in the interval 0 to 1, to \\(10^{-10}\\).  For "
       + "the Freundlich isotherm Treybal gives the condition of least total adsorbent in two "
-      + "stages in closed form (his Eq. 11.13); the page's search satisfies it (held by "
-      + "gui/tests/batchAdsorption.test.ts).  The stages here use fresh adsorbent.",
+      + "stages in closed form (his Eq. 11.13); the page's search satisfies it.  "
+      + "The stages here use fresh adsorbent.",
     derivation: [
       { step: "Stage k receives the liquid from stage k − 1 and its own fresh mass M_k; each "
           + "stage is the single-stage problem:",
@@ -472,8 +472,8 @@ export const BATCH_LIMITS: readonly LessonLimit[] = [
       + "c = 0 and negative at the largest concentration the balance allows, so the root is "
       + "bracketed and halving the bracket converges on it.  The film uptake equation for the "
       + "Langmuir and Freundlich isotherms is integrated by fourth-order Runge-Kutta with step "
-      + "doubling.  The tests check that every time scales as d² at fixed Sh, for all three "
-      + "isotherms, to 1e-6.",
+      + "doubling.  Every time scales as d² at fixed Sh, for all three "
+      + "isotherms.",
   },
   {
     id: "best-split",
@@ -529,8 +529,8 @@ export const BATCH_LIMITS: readonly LessonLimit[] = [
     title: "Sherwood number of a stirred tank.",
     body: "Sh = 2 is a sphere in a liquid that does not move, and it is the default only "
       + "because it is the one value that needs no impeller.  In a stirred tank the film "
-      + "coefficient is far larger -- Sh of tens to about a hundred for particles of a "
-      + "fraction of a millimetre -- and depends on the power per volume and the particle "
+      + "coefficient is far larger, with Sh of tens to about a hundred for particles of a "
+      + "fraction of a millimetre, and depends on the power per volume and the particle "
       + "size; with that dependence the time grows nearer d^1.2 than d² (the stagnant-liquid "
       + "result of the film model).  Sources: Treybal, Eq. 11.29 (particles under 2 mm: Sh − 2 grows as d^0.83, "
       + "so k_L falls as d^−0.17) gives Sh of about 50 for 0.5 mm particles at 1 kW/m³ in "

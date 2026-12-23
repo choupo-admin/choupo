@@ -487,7 +487,7 @@ export const CHROM_LIMITS: readonly LessonLimit[] = [
     id: "numerical-dispersion",
     title: "Numerical schemes behind the peaks",
     body: "The case this page hands the engine declares a first-order "
-      + "upwind scheme (`convectionScheme upwind;` -- the engine's default "
+      + "upwind scheme (`convectionScheme upwind;`; the engine's default "
       + "is a second-order van Leer scheme, which adds no such term), and "
       + "that scheme spreads a band by itself: each cell behaves like one "
       + "more well-mixed plate, adding a plate height of one cell, Δz.  The "

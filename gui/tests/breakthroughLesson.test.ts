@@ -379,7 +379,7 @@ describe("limits: every one kept, titled by a noun phrase, its arithmetic recomp
   it("does not claim competition is absent from the engine, only from the plot", () => {
     const l = BREAKTHROUGH_LIMITS.find((x) => x.id === "single-adsorbate")!;
     expect(prose(l.body)).toContain("competitive extended Langmuir");
-    expect(prose(l.body)).toContain("no fixed-bed case in the corpus runs two adsorbing species");
+    expect(prose(l.body)).toContain("no fixed-bed tutorial runs two adsorbing species");
   });
 
   it("the mesh arithmetic is right, and recomputed from the case", () => {

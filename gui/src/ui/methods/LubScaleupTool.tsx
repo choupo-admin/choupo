@@ -475,11 +475,14 @@ export function LubScaleupTool(): JSX.Element {
         );
       }
     };
-    shade(engine, "rgba(38,198,218,A)", "");
+    //  The curve comes first in the list and is drawn above the areas: the
+    //  first of the traces that share a line style keeps the solid line, and
+    //  the edges of the areas (width 0) are traces of the same style.
     traces.push({
-      type: "scatter", mode: "lines", name: `engine c_out/c_in (${view.comp})`,
+      type: "scatter", mode: "lines", name: `engine c_out/c_in (${view.comp})`, zorder: 1,
       x: engine.curve.t, y: engine.curve.f, line: { color: PLOT_COLORS.accent, width: 2 },
     });
+    shade(engine, "rgba(38,198,218,A)", "");
     if (measured !== null) {
       shade(measured, "rgba(255,183,77,A)", ", measured");
       traces.push({
@@ -495,13 +498,14 @@ export function LubScaleupTool(): JSX.Element {
     const shapes: object[] = [];
     const annotations: object[] = [];
     const mark = (x: number | null, label: string, color: string,
-      dash: "solid" | "dash" | "dot", yPaper: number) => {
+      dash: "solid" | "dash" | "dot", yPaper: number, side: "left" | "right" = "right") => {
       if (x === null) return;
       shapes.push(vline(x, color, dash));
       annotations.push({ x, y: yPaper, yref: "paper", text: label, showarrow: false,
-        xanchor: "left", xshift: 4, font: { size: 11, color } });
+        xanchor: side === "right" ? "left" : "right", xshift: side === "right" ? 4 : -4,
+        font: { size: 11, color } });
     };
-    mark(engine.tB, "t_b (curve)", PLOT_COLORS.accent, "solid", 0.10);
+    mark(engine.tB, "t_b (curve)", PLOT_COLORS.accent, "solid", 0.10, "left");
     mark(engine.stoich.tSt, "t_st (trapezoid)", PLOT_COLORS.accent, "dash", 0.20);
     mark(view.markers.tStoich, "t_st (engine KPI)", PLOT_COLORS.warm2, "dot", 0.30);
     if (measured !== null) {
@@ -557,7 +561,7 @@ export function LubScaleupTool(): JSX.Element {
         <Text size="xs" c="dimmed">
           Outlet concentration over feed concentration against time, at the declared
           constant u, P and T of the column. Light area: capacity used up to t_b; dark
-          area: capacity between t_b and t_st, left unused at breakthrough. Dashed line:
+          area: capacity between t_b and t_st, left unused at breakthrough. Solid vertical line: t_b; dashed line:
           t_st by the trapezoidal rule over the samples; dotted line: the engine&apos;s
           t_st = (L/u) R_f; horizontal line: the criterion.
         </Text>

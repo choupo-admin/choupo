@@ -71,7 +71,7 @@ export const GLASS_ADSORBER_STEPS: readonly LessonStep[] = [
     title: "What the engine computed and what is assumed or drawn",
     body: "Computed by the engine: the breakthrough and stoichiometric times, the pressure drop of the Ergun "
       + "equation, the outlet fraction against time, the loading of the bed.  Computed by the page: the two "
-      + "ratios of step 3.  Assumed, as the case states them: the particle diameters, the porosity and tortuosity "
+      + "ratios of the section Capacity used and the unused bed.  Assumed, as the case states them: the particle diameters, the porosity and tortuosity "
       + "of the particle, the crystal diffusion, the voidage of the extrudates and the three isotherms, which are "
       + "teaching data of a sample, not measurements of a real sample.  The extrudate is drawn as a cylinder of 1.6 by "
       + "3.2 mm; the engine knows a particle only as the sphere of equal volume and a sphericity, and integrates "
