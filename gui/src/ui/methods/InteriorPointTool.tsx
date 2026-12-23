@@ -297,7 +297,8 @@ function FilterPlot({ k }: { k: number }): JSX.Element {
           return <g key={r.it}>{mark}</g>;
         })}
         {pointLabels(rows.slice(0, k + 1).map((r) => ({ x: fx(r.theta), y: fy(r.phi), n: r.it }))).map((l) => (
-          <text key={l.text} x={l.x + 8} y={l.y - 6} fontSize="10" fill={TEXT}>{l.text}</text>
+          <text key={l.text} x={l.x > FW - FR - 18 ? l.x - 8 : l.x + 8} y={l.y - 6} fontSize="10" fill={TEXT}
+            textAnchor={l.x > FW - FR - 18 ? "end" : "start"}>{l.text}</text>
         ))}
         {[-8, -6, -4, -2, 0].map((e) => (
           <text key={e} x={FL + ((e - TH[0]) / (TH[1] - TH[0])) * (FW - FL - FR)} y={FH - FB + 14} fontSize="10" textAnchor="middle" fill={INK}>1e{e}</text>
@@ -506,7 +507,7 @@ export function InteriorPointTool(): JSX.Element {
             Linear algebra without pain
           </Anchor>{" "}(the algebra of the factorisation) and{" "}
           <Anchor component="button" type="button" onClick={() => setActiveMethodTool("optimizers")}>
-            Three ways to optimise a flowsheet
+            Optimisation of a flowsheet
           </Anchor>{" "}(the other optimisers of the engine).
         </Text>)),
   ];

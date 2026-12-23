@@ -401,9 +401,12 @@ export function PretendBowlOverSaddle(): JSX.Element {
   const xw = 0.6, zw = saddleZ(xw, 0);
   const alongX = pts(range(-1.4, 1.4, 40).map((x) => P3(x, 0, saddleZ(x, 0))));
   const w = P3(xw, 0, zw);
-  const depth = 62, half = 80;
-  const bottom: V2 = [w[0], w[1] + depth];
-  const bowl = pts(range(-half, half, 40).map((d) => [w[0] + d, bottom[1] - depth * 0.9 * (d / half) ** 2] as V2));
+  //  The bowl touches the ground at the walker with the walker's own slope, and its bottom is one step ahead.
+  const step = 0.55;
+  const slope = (saddleZ(xw + 1e-4, 0) - saddleZ(xw - 1e-4, 0)) / 2e-4;
+  const bowlZ = (x: number): number => zw + slope * (x - xw) - (slope / step) * (x - xw) ** 2 / 2;
+  const bottom: V2 = P3(xw + step, 0, bowlZ(xw + step));
+  const bowl = pts(range(xw - 0.35, xw + 2 * step, 40).map((x) => P3(x, 0, bowlZ(x))));
   return (
     <Fig id="pretend-bowl" w={560} h={270}
       caption="The pretend bowl: the walker's slope and a bowl-shaped curvature choose the step, which goes down the bowl; the real ground may fall further, and is checked at the end.">
@@ -411,7 +414,7 @@ export function PretendBowlOverSaddle(): JSX.Element {
       <path d={alongX} fill="none" stroke={RED} strokeWidth={3} opacity={0.9} />
       <path d={pts(range(-1.4, 1.4, 40).map((y) => P3(xw, y, saddleZ(xw, y))))} fill="none" stroke={GREEN} strokeWidth={3} opacity={0.9} />
       <path d={bowl} fill="none" stroke={ORANGE} strokeWidth={3} strokeDasharray="7 5" />
-      <Arrow x1={w[0]} y1={w[1] + 6} x2={bottom[0]} y2={bottom[1] - 2} c={ORANGE} w={5} head={14} />
+      <Arrow x1={w[0]} y1={w[1]} x2={bottom[0]} y2={bottom[1] - 2} c={ORANGE} w={4} head={12} />
       <Dot x={w[0]} y={w[1]} c={INK} r={6.5} />
       <Dot x={bottom[0]} y={bottom[1]} c={ORANGE} r={5} />
       <line x1={w[0] - 5} y1={w[1] - 6} x2={w[0] - 50} y2={w[1] - 40} stroke={INK} strokeWidth={1.2} />

@@ -346,7 +346,7 @@ function D13(): JSX.Element {
   const n = 13;
   const pts: [number, number][] = [[40, 78], [70, 70], [100, 84], [130, 76], [160, 80], [190, 66], [220, 72], [250, 34], [280, 28], [310, 22]];
   return (
-    <DiagramFrame n={n} title="A control chart with three-sigma limits, where the mean shifts and a later point crosses the upper limit">
+    <DiagramFrame n={n} title="A control chart with three-sigma limits, where the mean shifts and a later point crosses the upper limit" h={172}>
       <line x1={30} y1={104} x2={380} y2={104} stroke={INK} strokeDasharray="2 3" />
       <Tx x={384} y={108} size={10}>mean</Tx>
       <line x1={30} y1={52} x2={380} y2={52} stroke={RED} strokeDasharray="6 3" />

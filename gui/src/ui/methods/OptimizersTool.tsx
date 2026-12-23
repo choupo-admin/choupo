@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  OptimizersTool -- the handbook chapter "Three ways to optimise a flowsheet"
+  OptimizersTool -- the handbook chapter "Optimisation of a flowsheet"
   (C535, form "handbook").
 
   The chapter treats Nelder-Mead, SQP and MADS on two constructed landscapes,
@@ -804,7 +804,7 @@ export function OptimizersTool(): JSX.Element {
 
   const doc: LessonDoc = {
     form: "handbook",
-    title: "Three ways to optimise a flowsheet",
+    title: "Optimisation of a flowsheet",
     question: OPT_OPENING,
     openingNumber: (
       <Group gap={8} wrap="wrap" align="center" data-opening-number="">

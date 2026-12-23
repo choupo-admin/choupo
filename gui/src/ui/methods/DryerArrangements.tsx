@@ -110,7 +110,7 @@ function Panel({ spec, series }: {
   const [lo, hi] = niceRange(Math.min(...all), Math.max(...all));
   const x = (v: number): number => ML + v * (PW - ML - MR);
   const y = (v: number): number => MT + (1 - (v - lo) / (hi - lo)) * (PH - MT - MB);
-  const yTicks = niceTicks(lo, hi, 4);
+  const yTicks = niceTicks(lo, hi, 5);
   return (
     <Box data-panel={spec.key}>
       <Text size="xs" fw={600}>{spec.title} <Text span size="xs" c="dimmed">[{spec.unit}]</Text></Text>

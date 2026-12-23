@@ -148,8 +148,8 @@ export function ResidualFigure({ fit, held, against, title }: {
         <g transform={`translate(${W - 200} 10)`}>
           <circle cx={6} cy={0} r={3} fill={fitInk} fillOpacity={0.55} stroke={fitInk} />
           <text x={16} y={4} fontSize={10} fill="currentColor">fitted points</text>
-          <path d="M96 -5 L101 0 L96 5 L91 0 Z" fill="none" stroke={heldInk} strokeWidth={1.6} />
-          <text x={108} y={4} fontSize={10} fill="currentColor">held-out points</text>
+          {held.length > 0 && <path d="M96 -5 L101 0 L96 5 L91 0 Z" fill="none" stroke={heldInk} strokeWidth={1.6} />}
+          {held.length > 0 && <text x={108} y={4} fontSize={10} fill="currentColor">held-out points</text>}
         </g>
       </svg>
     </Box>

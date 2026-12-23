@@ -202,7 +202,8 @@ export function NearParallelDiagram(): JSX.Element {
     const jump = dy / (2 * slope);
     return (
       <g>
-        <text x={x0 + 10} y={16} fontWeight={700}>{label}</text>
+        <text x={x0 + 105} y={12} textAnchor="middle" fontWeight={700}
+          stroke="var(--mantine-color-body)" strokeWidth={4} paintOrder="stroke">{label}</text>
         {line(-slope, 0, BLUE)}
         {line(slope, 0, RED)}
         {line(slope, dy, RED, "5 3")}

@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  The "Three ways to optimise a flowsheet" lesson, as DATA.
+  The "Optimisation of a flowsheet" lesson, as DATA.
 
   THE TASK, in one sentence: I have a flowsheet and a target; which optimiser
   can I trust, and how do I read what it tells me?  (C494, 2026-11-24.)

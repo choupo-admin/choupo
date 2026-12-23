@@ -1009,7 +1009,7 @@
         {
           "tool": "optimizers",
           "label": "Optimisation",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices.",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables.",
           "href": "/app/?workspace=methods&tool=optimizers"
         },
         {
@@ -4762,7 +4762,7 @@
         {
           "tool": "optimizers",
           "label": "Optimisation",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices.",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables.",
           "href": "/app/?workspace=methods&tool=optimizers"
         },
         {
@@ -4994,7 +4994,7 @@
         {
           "tool": "optimizers",
           "label": "Optimisation",
-          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices.",
+          "why": "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables.",
           "href": "/app/?workspace=methods&tool=optimizers"
         },
         {

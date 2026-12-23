@@ -428,10 +428,16 @@ export function planViewTraces(s: Setup, d: Derived): { traces: object[]; xmax: 
   const k = s.k;
   const fac = unitFactor(s.unit);
   const xmax = Math.min(10000, Math.max(1.6 * d.activeMax.x, 2 * k.fence, 600));
+  //  Equal scales on the two axes widen the drawn x beyond xmax: the curves go on to the edge of the picture.
+  const xdraw = Math.min(10000, 2.6 * xmax);
   const curves = isoplethLevels(d.activeMax.C * fac)
-    .map((level) => ({ level, c: isopleth(d.r, d.active, k.terrain, level / fac, xmax) }))
+    .map((level) => {
+      const near = isopleth(d.r, d.active, k.terrain, level / fac, xmax);
+      return { level, c: isopleth(d.r, d.active, k.terrain, level / fac, xdraw),
+        lx: near.x[near.top] ?? NaN, ly: near.y[near.top] ?? NaN };
+    })
     .filter((q) => q.c.x.length > 0);
-  const lim = isopleth(d.r, d.active, k.terrain, d.limitG, xmax);
+  const lim = isopleth(d.r, d.active, k.terrain, d.limitG, xdraw);
   const th = Array.from({ length: 73 }, (_, i) => (2 * Math.PI * i) / 72);
   const inside = d.activeMax.x < k.fence;
   const col = CLASS_COLORS[d.active];
@@ -440,7 +446,7 @@ export function planViewTraces(s: Setup, d: Derived): { traces: object[]; xmax: 
       x: curves.flatMap((q) => [...q.c.x, NaN]), y: curves.flatMap((q) => [...q.c.y, NaN]),
       line: { color: col, width: 1.5 }, hoverinfo: "skip" },
     { type: "scatter", mode: "text", name: "concentration of each line", showlegend: false,
-      x: curves.map((q) => q.c.x[q.c.top]!), y: curves.map((q) => q.c.y[q.c.top]!),
+      x: curves.map((q) => q.lx), y: curves.map((q) => q.ly),
       text: curves.map((q) => String(Number(q.level.toPrecision(1)))), textposition: "top left",
       textfont: { size: 11, color: col }, hoverinfo: "skip" },
     { type: "scatter", mode: "lines",
@@ -470,7 +476,7 @@ function PlanView({ s, d }: { s: Setup; d: Derived }): JSX.Element {
           title: { text: `Plan view, class ${d.active}, wind to the right: the red line is the limit`,
             font: { ...darkLayout.font, size: 14 } },
           xaxis: { ...darkLayout.xaxis, range: [-0.2 * xmax, xmax], title: { text: "x downwind  [m]" } },
-          yaxis: { ...darkLayout.yaxis, range: [-0.45 * xmax, 0.45 * xmax], scaleanchor: "x",
+          yaxis: { ...darkLayout.yaxis, range: [-0.52 * xmax, 0.52 * xmax], scaleanchor: "x",
             title: { text: "y across the wind  [m]" } },
           legend: { ...darkLayout.legend, orientation: "h", y: -0.25 },
           margin: { ...darkLayout.margin, b: 120 },

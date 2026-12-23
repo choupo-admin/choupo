@@ -699,11 +699,13 @@ function ColumnSection(
         <polyline points={`${(SHELL_X0 + SHELL_X1) / 2},${SHELL_TOP} `
           + `${(SHELL_X0 + SHELL_X1) / 2},62 330,62`} fill="none"
           stroke={HOT} strokeWidth={2} />
-        <text x={(SHELL_X0 + SHELL_X1) / 2} y={SHELL_TOP - 10}
-          textAnchor="middle" fontSize={11} fill={INK}
+        <text x={(SHELL_X0 + SHELL_X1) / 2 - 6} y={SHELL_TOP - 10}
+          textAnchor="end" fontSize={11} fill={INK}
           stroke="var(--mantine-color-body)" strokeWidth={3} paintOrder="stroke">
-          {nStages} stages: {trays.length} trays + reboiler
-          {condenser === "partial" ? " + partial condenser" : ""}
+          {condenser === "partial" && (
+            <tspan x={(SHELL_X0 + SHELL_X1) / 2 - 6} dy={-13}>{nStages} stages: partial condenser +</tspan>)}
+          <tspan x={(SHELL_X0 + SHELL_X1) / 2 - 6} dy={condenser === "partial" ? 13 : 0}>
+            {condenser === "partial" ? "" : `${nStages} stages: `}{trays.length} trays + reboiler</tspan>
         </text>
         {/* condenser to drum */}
         <line x1={382} y1={78} x2={382} y2={104} stroke={COLD} strokeWidth={2} />
@@ -727,7 +729,7 @@ function ColumnSection(
         <text x={230} y={386} fontSize={10} fill={INK}>boilup V</text>
         {/* steam into the reboiler */}
         <line x1={388} y1={432} x2={388} y2={458} stroke={HOT} strokeWidth={2} />
-        <text x={396} y={456} fontSize={10} fill={INK}>steam</text>
+        <text x={400} y={456} fontSize={10} fill={INK}>steam</text>
         {/* bottoms */}
         <polyline points="434,424 520,424" fill="none" stroke={STEEL}
           strokeWidth={2} />

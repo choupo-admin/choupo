@@ -805,7 +805,7 @@ export const CURRICULUM_TREE: TreeNode =
           children: [
             { tool: "active-set-qp", label: "Quadratic programme", why: "The working set of a constrained quadratic programme, and its multipliers." },
             { tool: "quasi-newton", label: "Quasi-Newton", why: "How an optimiser learns curvature from its steps" },
-            { tool: "optimizers", label: "Optimisation", why: "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices." },
+            { tool: "optimizers", label: "Optimisation", why: "Nelder-Mead, SQP, MADS and Bayesian optimisation, with shadow prices and integer variables." },
             { tool: "global-optimisation", label: "Local optima", why: "A blend with several local optima, two certified answers to one problem, and the bound that closes the gap." },
             { tool: "interior-point", label: "Interior point", why: "Interior-point optimizer" },
           ],

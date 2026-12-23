@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  optimizersMath -- "Three ways to optimise a flowsheet", the arithmetic.
+  optimizersMath -- "Optimisation of a flowsheet", the arithmetic.
 
   TWO TOY LANDSCAPES, DECLARED AS TOYS.  A flowsheet's objective is a
   simulation; these are two functions of two variables a reader can see whole,

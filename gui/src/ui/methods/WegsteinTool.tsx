@@ -106,7 +106,9 @@ export function ErrorPlot({ traces, yLabel = "distance to the answer (scaled)" }
     return Y1 - ((Y1 - Y0) * (e - eLo)) / (eHi - eLo);
   };
   const decades: number[] = [];
-  for (let e = eLo; e <= eHi; ++e) decades.push(e);
+  //  Never more than about ten decades written: the labels would run into one another.
+  const eStep = Math.max(1, Math.ceil((eHi - eLo) / 10));
+  for (let e = eHi; e >= eLo; e -= eStep) decades.push(e);
   const kTicks: number[] = [];
   const kStep = Math.max(1, Math.round(kMax / 8));
   for (let k = 0; k <= kMax; k += kStep) kTicks.push(k);

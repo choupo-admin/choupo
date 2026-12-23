@@ -143,6 +143,7 @@ import {
 import { OriginMark, type EngineRun } from "./origin.js";
 import { gccPockets } from "../../case/gccPockets.js";
 import { SortTh, useSortable } from "../SortableTable.js";
+import { niceTicks } from "./axisTicks.js";
 
 // ---- Where the engine's pinch artefacts live in the run result --------------
 // csvFiles keys are case-root-relative (solverWorker.js walks /case and strips
@@ -326,10 +327,8 @@ function Axes({ frame, xLabel, yLabel, u }: {
 }): JSX.Element {
   // kW keeps the integer ticks; another duty unit spans decades (MW: 0..40)
   const hTickText = (h: number) => u.n(h);
-  const hTicks = [0, 0.25, 0.5, 0.75, 1].map(
-    (f) => frame.hLo + f * (frame.hHi - frame.hLo));
-  const tTicks = [0, 0.25, 0.5, 0.75, 1].map(
-    (f) => frame.tLo + f * (frame.tHi - frame.tLo));
+  const hTicks = niceTicks(frame.hLo, frame.hHi, 6);
+  const tTicks = niceTicks(frame.tLo, frame.tHi, 6);
   return (
     <g>
       {hTicks.map((h) => (

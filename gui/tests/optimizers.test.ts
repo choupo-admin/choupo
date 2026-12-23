@@ -13,7 +13,7 @@
 \*---------------------------------------------------------------------------*/
 
 /*---------------------------------------------------------------------------*\
-  optimizers -- "Three ways to optimise a flowsheet", held to what it claims.
+  optimizers -- "Optimisation of a flowsheet", held to what it claims.
 
     * the toy landscapes: the exact optimum agrees with every method that
       should find it, and the page's SQP is misled by the staircase exactly

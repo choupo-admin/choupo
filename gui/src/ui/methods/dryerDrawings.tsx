@@ -356,7 +356,7 @@ function Belt(): JSX.Element {
       <Arrow x1={35} y1={6} x2={35} y2={22} color={FEED_COLOR} />
       <Label x={41} y={12}>wet feed</Label>
       <Arrow x1={168} y1={72} x2={190} y2={108} color={PRODUCT_COLOR} />
-      <Label x={198} y={128} anchor="end">dry product</Label>
+      <Label x={198} y={120} anchor="end">dry product</Label>
       <Arrow x1={104} y1={30} x2={104} y2={12} color={VAPOUR_COLOR} />
       <Label x={110} y={16}>exhaust</Label>
       <Label x={14} y={136}>hot gas through the layer and the belt,</Label>
@@ -448,7 +448,8 @@ function Freeze(): JSX.Element {
       <line x1={108} y1={72} x2={128} y2={72} stroke={VAPOUR_COLOR} strokeWidth={2.4} />
       {/* the isolation valve between the chamber and the condenser */}
       <path d="M112,65 L124,79 L124,65 L112,79 Z" {...body} />
-      <Label x={118} y={58} anchor="middle">valve</Label>
+      <line x1={118} y1={20} x2={118} y2={63} stroke={VAPOUR_COLOR} strokeWidth={0.8} strokeDasharray="2 2" />
+      <Label x={118} y={16} anchor="middle">valve</Label>
       {/* the condenser is a COLD surface, never the colour of the feed */}
       <rect x={128} y={44} width={34} height={56} rx={3} {...body} />
       <path d="M134,52 L156,58 L134,64 L156,70 L134,76 L156,82 L134,88 L156,94" fill="none"
