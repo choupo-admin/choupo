@@ -83,6 +83,7 @@ import { OriginMark } from "./origin.js";
 import {
   LessonDocument, type LessonBlock, type LessonDoc, type Piece,
 } from "./lessonDocument.js";
+import { UsedIn } from "./UsedIn.js";
 
 const INK = "var(--mantine-color-dimmed)";
 const GRID = "var(--mantine-color-default-border)";
@@ -491,14 +492,19 @@ export function exergyBlocks(parts: {
   destruction: ReactNode; efficiency: ReactNode; other: ReactNode;
 }): LessonBlock[] {
   const bench = (node: ReactNode): Piece => ({ kind: "bench", node });
+  //  These sections draw their own body, not LessonStepView: "Used in" is added here (C1032).
+  const used = (n: number): Piece[] => {
+    const d = WHAT_IS_EXERGY_STEPS.find((s) => s.n === n)!.defines;
+    return d ? [bench(<UsedIn ids={d.map((c) => c.id)} />)] : [];
+  };
   return [
     //  The table stands before its own text: its top is on the first screen.
-    { id: "stream", title: titleOf(1), pieces: [bench(parts.table), bench(parts.stream)] },
-    { id: "dead-state", title: titleOf(2), pieces: [bench(parts.dead)] },
-    { id: "heat", title: titleOf(3), pieces: [bench(parts.heat)] },
-    { id: "destruction", title: titleOf(4), pieces: [bench(parts.destruction)] },
-    { id: "efficiency", title: titleOf(5), pieces: [bench(parts.efficiency)] },
-    { id: "other-terms", title: titleOf(6), pieces: [bench(parts.other)] },
+    { id: "stream", title: titleOf(1), pieces: [bench(parts.table), bench(parts.stream), ...used(1)] },
+    { id: "dead-state", title: titleOf(2), pieces: [bench(parts.dead), ...used(2)] },
+    { id: "heat", title: titleOf(3), pieces: [bench(parts.heat), ...used(3)] },
+    { id: "destruction", title: titleOf(4), pieces: [bench(parts.destruction), ...used(4)] },
+    { id: "efficiency", title: titleOf(5), pieces: [bench(parts.efficiency), ...used(5)] },
+    { id: "other-terms", title: titleOf(6), pieces: [bench(parts.other), ...used(6)] },
   ];
 }
 
