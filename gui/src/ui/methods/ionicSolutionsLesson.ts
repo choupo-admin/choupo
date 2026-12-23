@@ -59,9 +59,9 @@ export const IONIC_STEPS: readonly LessonStep[] = [
       + "case that still has the structure.  The analysis lists two totals, sodium and chloride.  The species are more "
       + "than two: the sodium ion, the chloride ion, the hydrogen ion and the hydroxide ion that water supplies, and "
       + "a neutral hydrochloric acid pair that the data of the case allow.  The engine prints this structure in its own "
-      + "words, in the three lines below the table.  Finding the amount of every species from the totals is "
+      + "words, in the line below the table.  Finding the amount of every species from the totals is "
       + "speciation.  The hydrogen ion is the one extra unknown: the analysis does not give it, and the "
-      + "solution has to supply the equation that fixes it, which is the third step.",
+      + "solution has to supply the equation that fixes it: the balance of electric charge.",
     note: "The species of a case are those its records and its chemistry network declare; a species that is "
       + "not declared is not looked for.  The five of this case are read from the engine's run, not chosen by the page.",
   },
@@ -74,7 +74,7 @@ export const IONIC_STEPS: readonly LessonStep[] = [
       + "written for one kilogram of solvent and for the species of an aqueous phase, with a stoichiometric count of how "
       + "many atoms of the total each species holds.  The balances are linear in the amounts of the species.  The totals "
       + "of the water, hydrogen and oxygen, are not among the unknowns: the solvent is in excess, and the hydrogen ion "
-      + "and the hydroxide ion are fixed by the water equilibrium and by the next step.",
+      + "and the hydroxide ion are fixed by the water equilibrium and by the balance of charge.",
     formula: String.raw`M_k = \sum_j a_{kj}\, m_j \qquad (k = 1, \dots, K)`,
     where: [
       { sym: "M_k", means: "Total of the master species k given by the analysis.", unit: "mol/kg" },
@@ -97,7 +97,7 @@ export const IONIC_STEPS: readonly LessonStep[] = [
       + "cations equals the charge of the anions.  A charge imbalance of a macroscopic solution would be an electric "
       + "field of enormous energy, so the condition holds to the accuracy of the molalities, whatever else is uncertain.  "
       + "Written over the species, it is one more equation, with the charge number of each species as the "
-      + "coefficient.  The material balances of the last step fix the totals but say nothing about the hydrogen ion; "
+      + "coefficient.  The material balances of the totals fix the totals but say nothing about the hydrogen ion; "
       + "electroneutrality is the equation that does, and the engine uses it that way: the pH is not given, it is "
       + "solved.  The page forms the positive and the negative charge from the five molalities and shows that the "
       + "two agree to the digits the engine prints.  The same equation is what is lost when the pH is imposed "
@@ -114,7 +114,7 @@ export const IONIC_STEPS: readonly LessonStep[] = [
       stepTitle: "Electroneutrality and the pH",
       body: "That chapter shows what happens to a speciation diagram when the pH is fixed from outside: the charge equation is dropped, and the diagram describes a solution only if something unwritten carries the charge.",
     },
-    note: "The charge numbers are the page's declaration, held to the species records of the case by a test; "
+    note: "The charge numbers are those of the species records of the case; "
       + "the engine's own {@residual|residual} of the charge balance is in the table beside the page's sums.",
   },
   {
@@ -204,7 +204,7 @@ export const IONIC_STEPS: readonly LessonStep[] = [
       + "exactly that: the neutral hydrochloric acid pair takes a little chloride out of the charge balance, so that "
       + "the hydroxide ion exceeds the hydrogen ion by the amount of the pair, and the activity of the hydrogen ion is a "
       + "little below that of the hydroxide ion.  The page forms the difference of the two molalities and shows that it "
-      + "is the molality of the pair, which follows from the two balances of the earlier steps.",
+      + "is the molality of the pair, which follows from the balance of the chloride total and the balance of charge.",
     formula: String.raw`\mathrm{pH} = -\log_{10} a_{\mathrm{H^+}} = -\log_{10}\!\left(\gamma_{\mathrm{H^+}}\, m_{\mathrm{H^+}} / m^{\circ}\right)`,
     where: [
       { sym: "\\mathrm{pH}", means: "Negative decimal logarithm of the hydrogen ion activity.", unit: "-" },
@@ -219,7 +219,7 @@ export const IONIC_STEPS: readonly LessonStep[] = [
   {
     n: 7,
     title: "Where the subject divides",
-    body: "A solution of ions has the balances of the first two steps, the charge equation of the third, a composition "
+    body: "A solution of ions has one balance for each total, the balance of charge, a composition "
       + "scale and an activity for each ion.  The next questions are about the coefficient of an ion, the pH when "
       + "other acids and bases are present, the solid that forms and the gases that leave.  The table names where "
       + "each is treated.",
@@ -262,7 +262,7 @@ export const IONIC_LIMITS: readonly { id: string; title: string; body: string }[
     title: "One salt, one temperature",
     body: "The run is a single salt at one temperature, with the analysis given as totals and the pH solved.  A "
       + "solution with an acid or a base, or with two salts, has more totals and a different shape of the charge "
-      + "equation, and is read in the chapters named in the last step.",
+      + "equation, and is read in the chapters named in the last section.",
   },
   {
     id: "single-ion",
@@ -274,7 +274,7 @@ export const IONIC_LIMITS: readonly { id: string; title: string; body: string }[
   {
     id: "no-screen",
     title: "The molalities of the minor species are printed, not independently measured",
-    body: "The hydrogen ion, the hydroxide ion and the neutral pair are below one part in a million of the total, and "
+    body: "The hydrogen ion, the hydroxide ion and the neutral pair are below three parts in a million of the total, and "
       + "the page reads them from the engine; no measurement of them is set beside the numbers.",
   },
   {

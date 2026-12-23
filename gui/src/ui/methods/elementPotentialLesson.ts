@@ -77,6 +77,9 @@ export const EP_QUOTED = {
 
 const Q = EP_QUOTED;
 
+/** An exponent written "9.47e7" typeset for a formula. */
+const sci = (s: string): string => s.replace(/e(-?\d+)$/, " \\times 10^{$1}");
+
 /** The opening paragraph: the chapter's summary. */
 export const EP_OPENING =
   "A Gibbs reactor of the element-potential kind finds the equilibrium composition of a gas from the "
@@ -281,7 +284,7 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "15 %.  The least-squares seed takes the feed as the answer, and the fit hands that whole affinity to "
       + `the potentials: water at \\(\\ln n = ${Q.ammoniaSeedLnnWater}\\) and nitrogen at \\(${Q.ammoniaSeedLnnN2}\\), `
       + `that is ${Q.ammoniaSeedNWater} and ${Q.ammoniaSeedNN2} mol/s against ${Q.ammoniaFeedTotal} mol/s fed, `
-      + `\\(|F| = ${Q.ammoniaSeedNormF}\\) mol/s.  The Jacobian of the Newton iteration is a sum over species weighted by their `
+      + `\\(|F| = ${sci(Q.ammoniaSeedNormF)}\\) mol/s.  The Jacobian of the Newton iteration is a sum over species weighted by their `
       + "amounts, and two species now carry every atom (water all the hydrogen and oxygen, nitrogen all the "
       + "nitrogen); the three-by-three block of the elements N, H, O has the rank of two, the Gauss elimination "
       + "meets a zero pivot at iteration 0, and the Newton stops without a step.  The engine then re-seeds from a "
@@ -289,12 +292,12 @@ export const EP_STEPS: readonly LessonStep[] = [
       + "Gordon and McBride), whose matrix is weighted by the current amounts and whose steps are limited so "
       + "that no major species changes by more than a factor \\(e^2\\) at once.  It takes "
       + `${Q.ammoniaPrimalIterations} primal iterations and hands the element-potential Newton a start with `
-      + `\\(|F| = ${Q.ammoniaReseedNormF}\\) mol/s, already below the tolerance, so that Newton converges in `
+      + `\\(|F| = ${sci(Q.ammoniaReseedNormF)}\\) mol/s, already below the tolerance, so that Newton converges in `
       + `${Q.ammoniaReseedIterations} iterations.  On this feed the primal iteration is the solver and the `
       + "element-potential Newton the check; the run log and its caveat block name the route that answered.  "
       + "The equations are the same at 700 K and at 1100 K: what changes is whether the starting point lies "
-      + "close enough to its answer for the Jacobian to be regular.  The temperature at which the "
-      + "least-squares seed alone converges is shown in Example 6.",
+      + "close enough to its answer for the Jacobian to be regular.  The temperature "
+      + "control of Example 6 shows from where the least-squares seed alone converges.",
     formula: String.raw`\Delta\ln n_i = -\frac{\mu_i}{RT} + \sum_k \pi_k A_{ki} + \Delta\ln N`,
     where: [
       { sym: "\\Delta\\ln n_i", means: "the primal step: the change in the logarithm of species i's amount in one primal iteration" },
@@ -331,13 +334,13 @@ export const EP_LIMITS: readonly LessonLimit[] = [
     title: "Duty and first law",
     body: "The reactor of gibbs07 publishes a duty, Q_kW = H_out − H_in, with the feed and both outlets priced in "
       + "the state each stream carries, the pricing of the energy report, so that its first law closes unit by "
-      + "unit and at the plant boundary (check_energy_closure).  The chapter treats the equilibrium and the phase "
+      + "unit and at the plant boundary.  The chapter treats the equilibrium and the phase "
       + "search; the duty is outside it.",
   },
   {
     id: "ideal-gas",
     title: "Ideal gas",
-    body: "Every witness declares `fugacityModel idealGas`.  Under a real {@equation-of-state|equation of state} the engine folds "
+    body: "Every case of this chapter declares `fugacityModel idealGas`.  Under a real {@equation-of-state|equation of state} the engine folds "
       + "ln φ_i into g°/RT and repeats the Newton until φ settles; those passes are logged as `warmStartPass` "
       + "stages and are outside the tables of this chapter.",
   },

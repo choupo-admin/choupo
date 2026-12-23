@@ -184,7 +184,7 @@ export function Panel({ title, origin, originNote, children }: {
 }): JSX.Element {
   return (
     <Box px="sm" py="sm" style={{ border: `1px solid ${GRID}`, borderRadius: 6, minWidth: 0 }}>
-      <Text size="xs" c="dimmed" fw={700} tt="uppercase" mb={4}>{title}</Text>
+      <Text size="xs" c="dimmed" fw={700} mb={4}>{title}</Text>
       <Box mb={8}><OriginMark of={origin} note={originNote} /></Box>
       <Stack gap={10}>{children}</Stack>
     </Box>
@@ -416,7 +416,7 @@ export function ElectrolyteModelsTool(): JSX.Element {
       <Text size="sm">
         For {s.label} the line is ln γ± = −3 × {A_PHI_25} × |{s.zc} × {s.za}| × √I. At the first row of the table,
         m = {fmt(first.m, 2)} mol/kg (I = {fmt(ionicStrength(s, first.m), 2)} mol/kg), it gives
-        γ± = {fmt(dhFirst.gamma, 4)} against the measured {fmt(first.gamma, 4)}
+        γ± = {fmt(dhFirst.gamma, 4)} against the measured {fmt(first.gamma, 4)}{" "}
         ({pct(100 * (dhFirst.gamma - first.gamma) / first.gamma, 1)}), and φ = {fmt(dhFirst.phi, 4)} against{" "}
         {fmt(first.phi, 4)}. A straight line in √I is all the limit contains; the measured coefficient turns and,
         for most salts, rises again.
@@ -546,7 +546,7 @@ export function ElectrolyteModelsTool(): JSX.Element {
                   <Table.Td>{h ? `${fmt(h.aadPct, 2)} % (${h.n} rows)` : "—"}</Table.Td>
                   <Table.Td>
                     <Badge size="xs" variant="light" color={m.inSample.startsWith("yes") ? "yellow" : "gray"}>
-                      {m.inSample.startsWith("yes") ? "in-sample" : "not regressed in this tree"}
+                      {m.inSample.startsWith("yes") ? "in-sample" : "not regressed here"}
                     </Badge>{" "}
                     <Text span size="xs">{m.inSample.replace(/^(yes|no): /, "")}</Text>
                     {rec && <Text size="xs" c="dimmed" style={{ overflowWrap: "anywhere" }}>{rec.file}: source "{rec.source}"</Text>}
@@ -693,7 +693,7 @@ export function ElectrolyteModelsTool(): JSX.Element {
           : <Text size="sm">{runRE.result ? "an answer: the catalogue now holds an eNRTL record for Mg-SO4" : "—"}</Text>}
       </Box>
       <Text size="xs" c="dimmed">
-        The tree holds no MgSO4 table, so the Pitzer values are compared with nothing; one model answers and the
+        No measured table of MgSO4 is held here, so the Pitzer values are compared with nothing; one model answers and the
         other refuses, naming the file it searched for.
       </Text>
       <Wide>

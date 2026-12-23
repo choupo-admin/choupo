@@ -183,15 +183,11 @@ export function ClausGibbsTool(): JSX.Element {
           {bReady ? (
             <XYPlot series={series} tight
               xLabel="boiler temperature, K"
-              yLabel="mole fraction in the boiler outlet gas, mol/mol"
+              yLabel="mole fraction in the outlet gas"
               ariaLabel="Mole fractions of S2 and S8 in the boiler outlet gas against the boiler temperature, computed by the engine by Gibbs-energy minimisation" />
           ) : (
             <Text size="sm" c={INK}>{bSweep.busy ? "the engine is running the case…" : "the engine's runs have yet to arrive"}</Text>
           )}
-          <Group gap={12} mt={4}>
-            <Text size="xs" style={{ color: C_S2 }}>━ S2</Text>
-            <Text size="xs" style={{ color: C_S8 }}>━ S8</Text>
-          </Group>
         </Box>
       </Box>
     </Stack>
@@ -323,7 +319,7 @@ export function ClausGibbsTool(): JSX.Element {
       ) : WAIT}
       {fit && (
         <Text size="sm" data-example-allotrope-fit="">
-          The line through the nine points is Δg° = {fx(fit.a / 1e3, 1)} kJ/mol {fit.b < 0 ? "+" : "−"} T × {fx(Math.abs(fit.b), 1)} J/(mol K),
+          The line through the nine points is Δg° = {fx(fit.a / 1e3, 1)} kJ/mol {fit.b < 0 ? "−" : "+"} T × {fx(Math.abs(fit.b), 1)} J/(mol K),
           that is Δh = {fx(fit.a / 1e3, 1)} kJ/mol and Δs = {fx(-fit.b, 1)} J/(mol K) over 500 K to 900 K.
           {cross !== null ? ` The mole fractions of S2 and S8 are equal near ${cross.toFixed(0)} K at this air rate.` : ""}
         </Text>
@@ -344,7 +340,7 @@ export function ClausGibbsTool(): JSX.Element {
       {furnace && hIn !== undefined && hOut !== undefined ? (
         <Text size="sm" data-example-adiabatic="">
           Enthalpy flow of the feed: {fx(hIn, 3)} kW.  Enthalpy flow of the equilibrium outlet at
-          T = {fx(furnace.T, 2)} K: {fx(hOut, 3)} kW.  The difference is {(hOut - hIn).toExponential(1)} kW, the
+          T = {fx(furnace.T, 2)} K: {fx(hOut, 3)} kW.  The difference is {hOut === hIn ? "0" : (hOut - hIn).toExponential(1)} kW, the
           adiabatic condition with Q̇ = 0.
         </Text>
       ) : WAIT}
@@ -404,7 +400,7 @@ export function ClausGibbsTool(): JSX.Element {
       )}
       <Stack gap={4} data-example-recorded="">
         <OriginMark of="engine" run={{ mode: "recorded", case: "steady/gibbs/claus01_thermal_stage", commit: "7e35907703" }}
-          note="the golden record of the case, at its own controls (air rate 1.00 of stoichiometric, boiler at 600 K)" />
+          note="the stored results of the case, at its own controls (air rate 1.00 of stoichiometric, boiler at 600 K)" />
         <Text size="sm">
           Stored result of the case at its own controls, for comparison with the table above at the same settings.
           Furnace outlet: 1515.34 K; mole per cent S2 10.43, H2S 3.91, SO2 3.75, H2 2.85, CO 0.80, COS 0.037;

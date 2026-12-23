@@ -308,7 +308,7 @@ export function DeclaredPathwaysTool(): JSX.Element {
                 <Table.Td>{sp}</Table.Td>
                 <Table.Td>{fmtY(yOf("gibbs", sp))}</Table.Td>
                 <Table.Td>{fmtY(yOf("complete", sp))}</Table.Td>
-                <Table.Td>{d === null ? "—" : d.toExponential(1)}</Table.Td>
+                <Table.Td>{d === null ? "—" : d === 0 ? "0" : d.toExponential(1)}</Table.Td>
               </Table.Tr>
             );
           })}

@@ -91,7 +91,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "GibbsMethod.cpp) takes \\(\\ln(P/P^\\circ)\\) with the standard pressure of 1 bar, not the pressure "
       + "in pascal.  The result depends on the list of species: a species left out cannot form, however "
       + "favourable its Gibbs energy, and every species on the list needs a standard-state Gibbs energy "
-      + "(section 4).  The engine also tests the gas for supersaturation with a pure liquid for species that "
+      + "(Standard-state Gibbs energy of a species).  The engine also tests the gas for supersaturation with a pure liquid for species that "
       + "have a {@vapour-pressure|vapour pressure}; the sulfur species of this case are declared nonvolatile, so the gas is the "
       + "only phase.",
     formula: String.raw`\min_{n}\; G = \sum_i n_i\,\mu_i \quad \text{subject to} \quad \sum_i A_{ji}\,n_i = b_j,\; n_i \ge 0 \qquad \mu_i = g^{\circ}_i(T) + RT\ln\frac{y_i\,P}{P^{\circ}}`,
@@ -129,7 +129,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     derivation: [
       { step: "Lagrangian of the minimisation, with one multiplier per element balance.",
         eq: String.raw`L = \sum_i n_i\,\mu_i - \sum_j \lambda_j\left(\sum_i A_{ji}\,n_i - b_j\right)` },
-      { step: "Stationarity in n_i, with the ideal-gas chemical potential of section 2.",
+      { step: "Stationarity in n_i, with the ideal-gas chemical potential of the preceding section.",
         eq: String.raw`g^{\circ}_i + RT\ln\frac{n_i\,P}{n_t\,P^{\circ}} = \sum_j \lambda_j\,A_{ji}` },
     ],
     formula: String.raw`n_i = \exp\!\left(\ln n_t - \ln\frac{P}{P^{\circ}} - \frac{g^{\circ}_i}{RT} + \sum_j \pi_j\,A_{ji}\right) \qquad \pi_j = \frac{\lambda_j}{RT}`,
@@ -186,7 +186,7 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "equals that of the feed plus the heat added \\(\\dot Q\\), which is zero here.  The engine "
       + "(GibbsReactor.cpp) iterates on \\(T\\) with a safeguarded one-dimensional Newton method, bounded to "
       + "250 K to 5000 K with a step limited to 200 K; each trial temperature is one complete minimisation of "
-      + "section 3, and a trial at which the minimisation does not converge is treated as infeasible and "
+      + "the element-potential system, and a trial at which the minimisation does not converge is treated as infeasible and "
       + "backtracked.  The outlet enthalpy is priced as the published stream is, on the elements datum "
       + "(enthalpy of formation plus the sensible part), and the inlet at the feed's own temperature and "
       + "pressure.  The seed in the case (operation T) only starts the iteration.  The textbook adiabatic "
@@ -206,10 +206,10 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
     title: "Sulfur allotropes in the furnace and the boiler",
     body: "The boiler is a second gibbsReactor with the same species list and the same elements as the "
       + "furnace, isothermal at the set temperature and pressure.  Its feed is the furnace outlet, so its "
-      + "element totals are those of the furnace outlet.  Only the temperature differs between the two "
+      + "element totals are those of the furnace outlet.  Only the temperature and the pressure (1.5 and 1.4 bar) differ between the two "
       + "minimisations, and the sulfur vapour changes from mostly \\(\\mathrm{S_2}\\) to mostly "
       + "\\(\\mathrm{S_8}\\): both were offered and the minimum of Gibbs energy selects the proportions at "
-      + "each temperature, which determines \\(x\\) of section 1.  The mean molecule size of the elemental "
+      + "each temperature, which determines \\(x\\) of the Claus reaction.  The mean molecule size of the elemental "
       + "sulfur, \\(\\bar{x}\\), measures it.  The boiler's duty is the enthalpy change of the gas between "
       + "the two temperatures, \\(\\dot H_{\\mathrm{out}} - \\dot H_{\\mathrm{in}}\\), negative for cooling.  The gas "
       + "phase is the only phase of the model, so the composition is that of the vapour; the condensation "
@@ -253,10 +253,10 @@ export const CLAUS_STEPS: readonly LessonStep[] = [
       + "catalogue record of carbonyl sulfide has molecular weight, critical constants, a vapour-pressure "
       + "fit and an ideal-gas heat capacity but no formation block, so the case carries an overlay that adds "
       + "the formation block and nothing else; the catalogue continues to supply the remaining fields.  Both "
-      + "case records were written by the import script from the NASA TM-4513 polynomials (McBride, Gordon "
+      + "case records were written from the NASA TM-4513 polynomials (McBride, Gordon "
       + "and Reno, 1993), a public-domain source, and the record of \\(\\mathrm{S_8}\\) is tagged "
-      + "nonvolatile.  Precedence in the engine is case, then catalogue, then local data.  Promoting a record to the catalogue is a curation "
-      + "step with a review; a case-local record travels with its case.",
+      + "nonvolatile.  Precedence in the engine is case, then catalogue, then local data; a case-local record "
+      + "travels with its case.",
   },
 ];
 
@@ -289,7 +289,7 @@ export const CLAUS_QUIZ: readonly QuizQuestion[] = [
   },
   {
     id: "multipliers", steps: [3],
-    q: "How many unknowns remain after the {@stationarity-condition|stationarity condition} is written in terms of the element potentials, for five elements and fourteen species?",
+    q: "How many unknowns remain after the stationarity condition is written in terms of the element potentials, for five elements and fourteen species?",
     options: [
       "Six: one potential per element and the total amount",
       "Fourteen: one per species",

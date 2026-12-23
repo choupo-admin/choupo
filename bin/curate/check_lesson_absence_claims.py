@@ -143,7 +143,7 @@ CLAIMS = [
     (M + "stackDispersionLesson.ts", "A cold jet's momentum rise is not built",
      "a momentum-rise term for a jet with no temperature excess",
      [("absent", M + "stackDispersionMath.ts", r"function \w*[Mm]omentum|momentumFlux|[Mm]omentumRise\s*[=(]")]),
-    (M + "bjerrumLesson.ts", "knob is not built",
+    (M + "bjerrumLesson.ts", "has no control for a background electrolyte",
      "a background-electrolyte knob on the Bjerrum page",
      [("absent", M + "BjerrumTool.tsx", r"[Bb]ackground")]),
     (M + "equilibriumLandscapesLesson.ts", "glucose beside the gases refused",
@@ -304,7 +304,7 @@ def selftest():
             "unclassified absence sentences")
         arm("probe: thing grew in the tree", (M + "BjerrumTool.tsx", "", '\nconst k = "Background";\n'),
             "the tree has it")
-        arm("claim sentence rewritten", (M + "bjerrumLesson.ts", "knob is not built", "knob is built"),
+        arm("claim sentence rewritten", (M + "bjerrumLesson.ts", "has no control for a background electrolyte", "has a control for a background electrolyte"),
             "the sentence is gone")
         arm("a 'not built yet' sentence put back", (M + "FastSlowTool.tsx", "Not on this page: a cascade", "Not built yet: a cascade"),
             "absence sentence(s) in a file with no pin")   # the file's last pinned sentence was rewritten

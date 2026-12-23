@@ -192,10 +192,10 @@ export const SCREEN_SECTIONS: readonly LessonStep[] = [
       { sym: "y_i", means: "the mole fraction of species i at equilibrium", unit: "-" },
       { sym: "P", means: "the reactor pressure", unit: "bar" },
       { sym: "P^\\circ", means: "the standard pressure, 1 bar", unit: "bar" },
-      { sym: "n_i", means: "the amount of species i at the extent \\xi", unit: "kmol" },
+      { sym: "n_i", means: "the amount of species i at the extent \\(\\xi\\)", unit: "kmol" },
       { sym: "n_{i,0}", means: "the amount of species i in the feed", unit: "kmol" },
       { sym: "\\xi", means: "the extent of the reaction, equal to the conversion of every reactant for a stoichiometric feed", unit: "-" },
-      { sym: "n_j", means: "the amount of species j at the extent \\xi (the sum runs over all species)", unit: "kmol" },
+      { sym: "n_j", means: "the amount of species j at the extent \\(\\xi\\) (the sum runs over all species)", unit: "kmol" },
       { sym: "\\Delta H^\\circ", means: "the standard enthalpy of reaction", unit: "J/mol" },
       { sym: "\\Delta H^\\circ_{298}", means: "the standard enthalpy of reaction at 298.15 K", unit: "J/mol" },
       { sym: "\\Delta S^\\circ_{298}", means: "the standard entropy of reaction at 298.15 K", unit: "J/(mol K)" },
@@ -304,7 +304,7 @@ export const SCREEN_LIMITS: readonly LessonLimit[] = [
   {
     id: "prices",
     title: "Prices",
-    body: "The repository curates no prices, and a price with a citation invented for the purpose could not be detected as false. "
+    body: "The prices of the table are not market data and carry no citation. "
       + "The starting values are round numbers chosen to make the arithmetic visible, and the ranking by margin follows whatever "
       + "values are set. Prices that can be cited are required before a ranking is read as a result.",
   },

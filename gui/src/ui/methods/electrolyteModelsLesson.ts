@@ -188,8 +188,8 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "the activity coefficient contains the extended limit \\(f^\\gamma\\), a "
       + "second virial coefficient \\(B^\\gamma\\) that depends on the ionic "
       + "strength through \\(\\beta^{(0)}\\) and \\(\\beta^{(1)}\\), and a "
-      + "third virial coefficient from \\(C^\\phi\\). The records of 2-2 salts "
-      + "add a term in \\(\\beta^{(2)}\\) (Pitzer and Kim 1974), and the "
+      + "third virial coefficient from \\(C^\\phi\\). For 2-2 salts the equation "
+      + "has a further term in \\(\\beta^{(2)}\\) (Pitzer and Kim 1974); the "
       + "catalogue's CaCl\\(_2\\) and MgSO\\(_4\\) records carry one. The "
       + "form is that of Pitzer and Mayorga (1973), eqs 3 and 6-11. The "
       + "parameters are three numbers per salt, four where a record carries "
@@ -200,7 +200,12 @@ export const EM_STEPS: readonly LessonStep[] = [
         eq: String.raw`\ln\gamma_\pm = \lvert z_+ z_-\rvert f^\gamma + m\,\frac{2\nu_+\nu_-}{\nu}\,B^\gamma + m^2\,\frac{2(\nu_+\nu_-)^{3/2}}{\nu}\,C^\gamma` },
       { step: "with the extended limit, the second virial coefficient and "
           + "the third virial coefficient:",
-        eq: String.raw`f^\gamma = -A_\phi\left[\frac{\sqrt{I}}{1+b\sqrt{I}} + \frac{2}{b}\ln\left(1+b\sqrt{I}\right)\right], \qquad B^\gamma = 2\beta^{(0)} + \frac{2\beta^{(1)}}{\alpha_1^2 I}\left[1-\left(1+\alpha_1\sqrt{I}-\frac{\alpha_1^2 I}{2}\right)e^{-\alpha_1\sqrt{I}}\right] + \frac{2\beta^{(2)}}{\alpha_2^2 I}\left[1-\left(1+\alpha_2\sqrt{I}-\frac{\alpha_2^2 I}{2}\right)e^{-\alpha_2\sqrt{I}}\right], \qquad C^\gamma = \tfrac{3}{2}C^\phi` },
+        eq: String.raw`\begin{aligned}
+f^\gamma &= -A_\phi\left[\frac{\sqrt{I}}{1+b\sqrt{I}} + \frac{2}{b}\ln\left(1+b\sqrt{I}\right)\right] \\
+B^\gamma &= 2\beta^{(0)} + \frac{2\beta^{(1)}}{\alpha_1^2 I}\left[1-\left(1+\alpha_1\sqrt{I}-\frac{\alpha_1^2 I}{2}\right)e^{-\alpha_1\sqrt{I}}\right] \\
+&\quad + \frac{2\beta^{(2)}}{\alpha_2^2 I}\left[1-\left(1+\alpha_2\sqrt{I}-\frac{\alpha_2^2 I}{2}\right)e^{-\alpha_2\sqrt{I}}\right] \\
+C^\gamma &= \tfrac{3}{2}C^\phi
+\end{aligned}` },
     ],
     where: [
       { sym: "f^\\gamma", means: "Pitzer's extended Debye-Hückel term" },
@@ -227,8 +232,8 @@ export const EM_STEPS: readonly LessonStep[] = [
     title: "eNRTL",
     body: "eNRTL treats the water and the ion pair as species with interaction "
       + "energies between them: a Pitzer-Debye-Hückel long-range term plus an "
-      + "{@nrtl|NRTL} local-composition term for each ion, averaged like the limit "
-      + "in step 1, on the mole-fraction scale. The local term holds two "
+      + "{@nrtl|NRTL} local-composition term for each ion, averaged like the "
+      + "limiting law, on the mole-fraction scale. The local term holds two "
       + "interaction parameters between water and the salt, "
       + "\\(\\tau_{m,ca}\\) and \\(\\tau_{ca,m}\\), at a non-randomness of "
       + "0.2, and the last factor converts to the molality scale. Another "
@@ -334,8 +339,8 @@ export const EM_STEPS: readonly LessonStep[] = [
       + "and where that disagreement is an honest error bar, is the last chapter "
       + "of this section, \"Two models side by side\".",
     note: "In the engine: the declarations are activityModel edwardsPitzer, eNRTL, "
-      + "pitzerHMW, Pitzer or davies; the mixture route is treated in the chapter on "
-      + "salt mixtures, the acid-gas route in the sour-water chapter.",
+      + "pitzerHMW, Pitzer or davies; the mixture route is treated in the chapter "
+      + "\"Salt solubility\", the acid-gas route in the sour-water chapter.",
   },
   {
     n: 8,
@@ -373,7 +378,7 @@ export const EM_LIMITS: readonly LessonLimit[] = [
       + "the fit worked. For CaCl2 and Na2SO4 the regression held every "
       + "fourth row out; those rows are interleaved points of the same "
       + "source and cannot contradict it. The Pitzer records and the NaCl "
-      + "eNRTL record are not regressed to a table in this tree, but their "
+      + "eNRTL record are not regressed here to a table, but their "
       + "sources fitted them to measurements of the same salts at 25 °C "
       + "(each Pitzer record names its source line, Appelo 2015, Appl. "
       + "Geochem. 55; Chen et al. 1982, Table 1, for the eNRTL record of "

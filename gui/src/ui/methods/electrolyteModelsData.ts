@@ -150,7 +150,7 @@ export function inSampleAgainst(rec: PairRecord | null, t: MeasuredTable): Sampl
     };
   return {
     inSample: false, heldOutRows: false,
-    why: "not regressed to this table in the tree; but the source it names fitted the parameters "
+    why: "not regressed to this table here; but the source it names fitted the parameters "
       + "to measurements of this salt at 25 °C, so the error is the quality of a fit, not a prediction",
   };
 }
