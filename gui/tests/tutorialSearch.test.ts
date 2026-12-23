@@ -41,7 +41,9 @@ import {
 } from "../src/cases/tutorials.js";
 import { searchEnterTarget, searchTutorials } from "../src/cases/tutorialSearch.js";
 import { excerptAround, fold, parseQuery } from "../src/search/textSearch.js";
-import { renderCases, searchResultRows } from "../src/ui/OpenTutorialModal.js";
+import {
+  browsableCategories, renderCases, searchResultRows, shownInBrowser,
+} from "../src/ui/OpenTutorialModal.js";
 
 function entry(name: string, description: string, readme = ""): TutorialEntry {
   const shortName = name.split("/").pop()!;
@@ -213,5 +215,35 @@ describe("every membrane tutorial is reachable", () => {
       expect(found).toContain(rel);
     }
     expect(hits[0]!.bestField).toBe("name");
+  });
+});
+
+describe("the folder browser shows the teaching tiers by default", () => {
+  const names = (gs: { entries: TutorialEntry[] }[]) => gs.flatMap((g) => g.entries.map((e) => e.name)).sort();
+  it("switch off: exactly the tutorial + showcase cases, no empty folder", () => {
+    const expected = TUTORIALS.filter((e) => e.tier === "tutorial" || e.tier === "showcase").map((e) => e.name).sort();
+    const shown = browsableCategories(false);
+    expect(expected.length).toBeGreaterThan(0);
+    expect(expected.length).toBeLessThan(TUTORIALS.length);
+    expect(names(shown)).toEqual(expected);
+    for (const g of shown) expect(g.entries.length, `${g.category}/ drawn empty`).toBeGreaterThan(0);
+    for (const g of shown) {
+      const subs = subclassGroupsFor(g.category);
+      if (!subs) continue;
+      // Every sub-class folder drawn holds a case the switch lets through.
+      const drawn = subs.filter((s) => s.entries.some((e) => shownInBrowser(e, false)));
+      expect(drawn.flatMap((s) => s.entries.filter((e) => shownInBrowser(e, false))).length)
+        .toBe(g.entries.length);
+    }
+  });
+  it("switch on: every case", () => {
+    expect(names(browsableCategories(true))).toEqual(TUTORIALS.map((e) => e.name).sort());
+  });
+  it("a witness case still resolves by name and by search with the switch off", () => {
+    const w = TUTORIALS.find((e) => e.tier === "witness");
+    expect(w).toBeDefined();
+    expect(shownInBrowser(w!, false)).toBe(false);
+    expect(TUTORIALS.find((e) => e.name === w!.name)).toBe(w);
+    expect(searchTutorials(w!.shortName, TUTORIALS).some((h) => h.entry.name === w!.name)).toBe(true);
   });
 });
